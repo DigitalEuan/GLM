@@ -56,7 +56,7 @@
 
 schema: glm-intake-ledger/v1
 created: 31 October 2026
-last_altered: 18 November 2026
+last_altered: 29 November 2026
 items:
 - id: GLM_IMPROVEMENT_ROADMAP
   path: ToDo/GLM_IMPROVEMENT_ROADMAP.md
@@ -3281,3 +3281,19 @@ items:
   last_action: '18 November 2026: moved into ToDo/ and registered'
   next_step: 'triage: write kind, offers (what it claims or offers) and the next step, then `advance
     dimension_ladder triaged`'
+- id: erdos_lefttosolve_study
+  path: ToDo/erdos_lefttosolve_study
+  kind: full study
+  offers: 'A survey of the lefttosolve.com proof desk for the GLM: its rules, the Erdos catalogue
+    as measured (2068 items; 837 open, 1187 known, 44 warm-up), four candidates with their exact Lean
+    targets and verdicts, the finding that three of the four are already solved upstream and the fourth
+    needs the Lam-Thiel-Swiercz order-10 exclusion, an honest fit analysis (no Erdos statement involves
+    the Golay code or Leech lattice, and the desk bans native_decide), and a staged plan holding the
+    choice of lane for the owner.'
+  stage: triaged
+  last_action: '29 November 2026: advanced to triaged'
+  next_step: 'owner''s decision on the lane (the Erdos board, or the desk''s formalize lane which
+    does hold the substrate); then, on any candidate, the desk''s own Step 0 that day (three of the
+    four candidates surveyed are already solved upstream), and `scaffold erdos_lefttosolve_study`
+    with the question in 05-PLAN.md: does exact-search-first reach a submitted Lean proof in fewer
+    attempts than direct formalisation, with no false claims?'
