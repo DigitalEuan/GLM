@@ -1,0 +1,222 @@
+% ============ Section 4: Designed Dimensions ============
+\needspace{0.25\textheight}
+\section{Designed Dimensions: The Designer's Axioms}\label{sec:designed}
+
+\subsection{The pivot: from packing spheres to packing messages}
+
+Here is the study's central observation, hiding in plain sight inside the phrase
+\emph{packing dimension}: the number of distinguishable messages a channel can carry
+is, at bottom, a sphere-packing count. Signals live in a metric space, confusable
+signals sit within a noise radius of each other, and a codebook is exactly a set of
+centres pairwise separated by the noise diameter~--- sphere packing wearing a
+communications hat~\cite{Shannon48,CohnElkies03}.
+
+Mathematicians formalised the converse direction decades ago, under a name that should
+make this study's title blush. For a metric space $(X, d)$, let $N_\varepsilon(X)$
+denote the size of the largest \emph{$\varepsilon$-separated} subset~--- a maximal
+codebook at noise radius $\varepsilon/2$. The growth rate
+\begin{equation}\label{eq:entropy}
+H_\varepsilon(X) \;=\; \log_2 N_\varepsilon(X)
+\end{equation}
+is Kolmogorov and Tikhomirov's \emph{$\varepsilon$-entropy}, introduced in 1961 as a
+lower bound for the description complexity of function
+classes~\cite{KolmogorovTikhomirov61}. The scaling exponent of $H_\varepsilon$ as
+$\varepsilon \to 0$, under the usual boundedness assumptions, is the \emph{upper
+box-counting (Minkowski) dimension}: we must say precisely which, because the name on
+the tin does not always match the contents. Tricot's \emph{packing dimension}~--- the
+dual sibling of Hausdorff dimension, defined by a countable-cover optimisation over
+box dimensions of subsets~--- is bounded above by the upper box dimension and agrees
+with it on the homogeneous, Ahlfors-regular spaces that constitute every designer
+space in this study~\cite{Tricot82,Falconer14}; in general the two differ, and Eq.
+\eqref{eq:infodensity} below defines the \emph{box-counting} exponent, not Tricot's
+packing dimension. We retired the misleading identification after our first draft; the
+information-theoretic object we actually use is the $\varepsilon$-entropy exponent, and
+for the spaces designed here the two agree:
+\begin{equation}\label{eq:infodensity}
+\rho(X) \;:=\; \limsup_{\varepsilon \to 0}\;
+\frac{\log_2 N_\varepsilon(B)}{\log_2 (1/\varepsilon)} ,
+\end{equation}
+the information a space can carry per unit of geometric resolution. The reader who came
+for sphere packing and the reader who came for information theory are, from this point
+on, the same reader.
+
+\subsection{The designer's contract}
+
+What does it mean to \emph{design} a dimension? Our answer is a five-axiom contract.
+A \emph{designer space} is not merely a metric; it is a small universe with an
+economics attached. The axioms below are chosen so that (a) every classical packing
+problem embeds into the framework, and (b) enough pathology is permitted that the
+framework can genuinely surprise us.
+
+\begin{definition}[Designer space]\label{def:designer}
+A \emph{designer space} is a quadruple $(X, d, \mu, K)$ where $(X,d)$ is a separable
+metric space, $\mu$ is a Borel measure on $X$ (the \emph{cost} or \emph{volume}
+measure), and $K$ is a \emph{noise kernel}: for each $x \in X$ and radius $\varepsilon
+> 0$, a distinguished confusion region $K(x, \varepsilon) \subseteq X$~--- think ``the
+set of signals the channel may return when the truth was $x$''~--- satisfying
+$B_d(x, \varepsilon/2) \subseteq K(x, \varepsilon)$, i.e.\ the metric ball of radius
+$\varepsilon/2$ never under-covers the noise. An \emph{$\varepsilon$-code} is a set
+$\mathcal{C} \subseteq X$ whose confusion regions $K(c, \varepsilon)$, $c \in
+\mathcal{C}$, are pairwise disjoint; $M_\varepsilon(X)$ is the maximum size of an
+$\varepsilon$-code, and the \emph{information density} is
+$\rho_\varepsilon(X) := \log_2 M_\varepsilon(X)$.
+\end{definition}
+
+When $K(x,\varepsilon) = B_d(x, \varepsilon)$~--- the ``hard-ball'' channel ---
+$M_\varepsilon$ reduces to the classical packing number and \eqref{eq:infodensity}
+reduces to box dimension. Every softer channel model only shrinks the codebook, which
+is precisely why the metric case is the designer's best case and why the general bounds
+of the previous sections remain the right yardsticks.
+
+\begin{axiom}[Measurability]\label{ax:d1}
+$(X, d, \mu)$ is a standard Borel metric-measure space with $0 < \mu(U) < \infty$ for
+some nonempty open $U$. \emph{Comment:} no information without a probability space to
+average over; this is the axiom that makes ``bits per unit cost'' arithmetic.
+\end{axiom}
+
+\begin{axiom}[Doubling]\label{ax:d2}
+There is a constant $N$ such that every ball of radius $r$ is covered by $N$ balls of
+radius $r/2$. The least such $N$ is the \emph{doubling constant}; its logarithm is the
+\emph{doubling dimension} of $X$. \emph{Comment:} this is the axiom of \emph{finite
+texture}~--- it forbids spaces that hide new detail faster than any fixed-dimensional
+space could. $\R^d$ qualifies with $N = O(2^d)$; fractals and ultrametrics, as we shall
+see, may or may not.
+\end{axiom}
+
+\begin{axiom}[Geodesy]\label{ax:d3}
+For every pair $x, y \in X$ there is an isometric embedding of the interval
+$[0, d(x,y)]$ into $X$ joining $x$ to $y$. \emph{Comment:} signals should be able to
+move continuously; physical channels live on geodesic spaces. This axiom is the
+programme's main sacrifice, and Section~\ref{sec:coexist} shows exactly what it costs.
+Consolidation adds a warning born of the Heisenberg audit: a metric can have an
+associated shortest-curve problem while failing this axiom, because the shortest-curve
+length can strictly exceed the metric distance; the Kor\'anyi gauge is exactly such a
+metric, certified non-geodesic by its own packing
+(Corollary~\ref{cor:nongeodesic}), and any claim made on its behalf is scoped to the
+doubling, homogeneous axioms alone.
+\end{axiom}
+
+\begin{axiom}[Homogeneity]\label{ax:d4}
+The isometry group of $(X, d)$ acts transitively on $X$ (or, in the measure-theoretic
+relaxation, a transitive group acts on $X$ preserving $\mu$). \emph{Comment:} no \emph{point}
+is privileged. We say homogeneity, not isotropy, and the distinction is load-bearing:
+isotropy asks that the stabiliser of a point act transitively on \emph{directions}, a
+strictly stronger condition. Euclidean space is both; the sup-norm spaces of
+Section~\ref{sec:coexist} are homogeneous but not isotropic (their point stabilisers
+treat face, edge, and vertex directions differently); ultrametric spaces may be
+homogeneous without any isotropy at all. Our first draft conflated the two; a referee's
+worth of distance later, the counterexample of Section~\ref{sec:coexist} is precisely a
+homogeneous, non-isotropic, perfect space.
+\end{axiom}
+
+\begin{axiom}[Finite cost]\label{ax:d5}
+The total cost $\mu(X)$ is finite, and the channel's power budget is a $\mu$-measurable
+functional. \emph{Comment:} without a budget the optimizer problem is degenerate ---
+infinite space carries infinite information, which is an observation about infinity, not
+about design. Note the separation this axiom forces: metric symmetry and measure
+symmetry are independent design choices. On $(\R^n, \|\cdot\|_\infty)$ no
+translation-invariant measure has finite total mass; a finite measure with positive
+density (a Gaussian, say) restores Axiom~\ref{ax:d5} while surrendering
+translation-invariance~--- and the perfect cube tilings of Section~\ref{sec:coexist}
+survive intact, since cube boundaries have $\mu$-measure zero for such $\mu$. Axioms
+\ref{ax:d4} and \ref{ax:d5} are therefore stated for the metric and the measure
+separately, and designer spaces must specify which symmetry lives where.
+\end{axiom}
+
+\subsection{The first theorem: doubling caps information density}
+
+Before conjecturing anything, the programme proves something. The following is the
+designed-space version of a classical metric-entropy fact~\cite{KolmogorovTikhomirov61,
+Falconer14}; we prove it in full because the programme's honesty depends on the reader
+being able to see, with their own eyes, exactly where mathematics stops and conjecture
+starts.
+
+\begin{lemma}[Doubling caps the codebook]\label{lem:doubling}
+\provenhere\
+Let $(X, d)$ satisfy Axiom~\ref{ax:d2} with doubling constant $N$. Then for every ball
+$B(x, R)$ and every $\varepsilon \in (0, R)$,
+\begin{equation}\label{eq:doublingbound}
+N_\varepsilon\bigl(B(x,R)\bigr) \;\le\; N^{\,1 + \lceil \log_2 (R/\varepsilon) \rceil}.
+\end{equation}
+Consequently the information density of any designer space satisfying Axiom~\ref{ax:d2}
+obeys $\rho(X) \le \log_2 N$, its doubling dimension.
+\end{lemma}
+
+\begin{proof}
+Cover $B(x, R)$ by $N$ balls of radius $R/2$ (Axiom~\ref{ax:d2}); cover each of those
+by $N$ balls of radius $R/4$; iterate. After $k$ rounds, $B(x,R)$ is covered by $N^k$
+balls of radius $R/2^k$. Choose $k = \lceil \log_2 (2R/\varepsilon) \rceil$, so that
+$R/2^k \le \varepsilon/2$: the cover consists of at most $N^k$ balls of radius
+$\varepsilon/2$. Now let $S$ be any $\varepsilon$-separated subset of $B(x,R)$. Each
+ball of radius $\varepsilon/2$ contains at most one point of $S$~--- two points inside
+one such ball would be within $\varepsilon$ of each other, contradicting separation.
+Hence $|S| \le N^k$. Since $\lceil \log_2 (2R/\varepsilon) \rceil \le \lceil \log_2
+(R/\varepsilon) \rceil + 1$, inequality \eqref{eq:doublingbound} follows. Dividing
+\eqref{eq:doublingbound} by $\log_2 (1/\varepsilon)$ and letting $\varepsilon \to 0$
+gives $\rho(X) \le \log_2 N$, because $(\lceil \log_2(R/\varepsilon)\rceil + 1) /
+\log_2(1/\varepsilon) \to 1$.
+\end{proof}
+
+Lemma~\ref{lem:doubling} is the programme's first conservation law: \emph{under finite
+texture, information density is finite-dimensional}. Euclidean space sits exactly at
+the cap~--- $\R^d$ has doubling constant $2^d$ up to constants and $\rho(\R^d) = d$ ---
+so among doubling spaces the interesting question is never ``can $\rho$ be large?''
+but ``at what \emph{cost} in $\mu$ and geometry is density $d$ purchased?'' That is
+the question the comparison protocol of Definition~\ref{def:phi} makes precise.
+
+\begin{definition}[Comparison model: four objects, never one number]
+\label{def:phi}
+Our first draft compressed every designer-space comparison into a single merit
+functional $\Phi_\varepsilon(X) = \log_2 M_\varepsilon(X)/\mu(X)$, ``information per unit
+cost.'' That definition harbours a scaling loophole: replacing the cost measure $\mu$ by
+$\lambda\mu$ leaves the geometry, the codebook, and every separation property
+untouched, while multiplying $\Phi$ by $1/\lambda$~--- so the unconstrained optimiser
+would be the study that renames its units, not the one that designs a better space.
+Under an independently fixed cost calibration the loophole closes; without one, the
+optimisation is degenerate. We therefore retire the universal $\Phi$ and compare
+designer spaces only after separating four objects that the draft had fused:
+\begin{itemize}
+\item \textbf{Geometry:} the metric space $(X, d)$ and the configurations it permits
+(tilings, packings, symmetry groups);
+\item \textbf{Noise:} either a specified stochastic channel $W(y \mid x)$ or a specified
+adversarial confusion set~--- never a free parameter;
+\item \textbf{Resource:} a fixed cost functional $c \colon X \to [0, \infty)$ with an
+explicit budget $P$, stated in the same units for every space compared;
+\item \textbf{Performance:} code size, error probability, or completion latency, measured
+under the other three.
+\end{itemize}
+For a stochastic channel, the defensible comparison is capacity under the cost
+constraint,
+\begin{equation}\label{eq:capacitycost}
+C_W(P) \;=\; \sup_{\mathbb{E}[c(X)] \le P} \; I(X; Y),
+\end{equation}
+with $W$ and $c$ fixed across all spaces being compared. For adversarial noise, the
+defensible comparison is the maximum code size under the same resource budget with the
+disjoint-confusion requirement~--- the classical packing number, and no transfer of an
+AWGN capacity formula to a hard-ball channel will be tolerated: Shannon's Gaussian
+formula lives on Gaussian channels, and Section~\ref{sec:coexist} keeps it there. What
+remains global in this study is not a merit functional but a \emph{protocol}: fix the
+four objects, then let the spaces compete. Every choice of permitted axioms is a
+different theory; the study's surviving conjectures (Section~\ref{sec:conjectures})
+are statements about how the protocol's outcomes behave as axioms are added and
+removed.
+\end{definition}
+
+\begin{remark}[The currency is load-bearing]\label{rem:currency}
+The demand that the budget be ``stated in the same units for every space compared'' is
+the protocol's most bureaucratic-looking sentence and its most load-bearing one. A norm
+can be rescaled at will, so ``equal budgets'' is not self-instantiating: each reading of
+it~--- equal noise radius, equal noise-ball volume, equal noise second moment~--- is a
+different theory with potentially different winners. Section~\ref{subsec:duality}
+quantifies the warning: the cube-versus-Euclid comparison flips its winner twice across
+the three natural currencies, by gaps of up to $24$ bits, and the reading under which
+the tiling cube wins is exactly the reading a designer could rig by reshaping balls
+rather than packing better. Conjectures in this study therefore name their currency;
+see the ledger's C3 and C6.
+\end{remark}
+
+The rest of the study inhabits the protocol's fates in turn: the Euclidean benchmark
+(\S\ref{subsec:benchmark}), the ultrametric loophole (\S\ref{subsec:ultra}), the
+coexistence counterexample (\S\ref{subsec:cube}), the certified carrier
+computation (\S\ref{sec:computation}), and the attacks on the survivors
+(\S\ref{sec:attacks}).

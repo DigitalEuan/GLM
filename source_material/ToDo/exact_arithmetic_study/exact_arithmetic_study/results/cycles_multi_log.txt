@@ -1,0 +1,6 @@
+0.1 {"steps_run":139856076,"cycle":{"mu":86675177,"period":5638349},"collapse":null,"windowHits":1,"wall_ms":1373}
+0.2 {"steps_run":72747212,"cycle":{"mu":52553877,"period":5638349},"collapse":null,"windowHits":1,"wall_ms":695}
+0.3 {"steps_run":39192780,"cycle":{"mu":17177194,"period":5638349},"collapse":null,"windowHits":0,"wall_ms":357}
+0.37 {"steps_run":31410016,"cycle":{"mu":1360157,"period":14632801},"collapse":null,"windowHits":0,"wall_ms":204}
+0.61 {"steps_run":139856076,"cycle":{"mu":97924593,"period":5638349},"collapse":null,"windowHits":1,"wall_ms":771}
+wrote /home/work/.openclaw/workspace/exact_arithmetic_study/results/controls/js_cycles_multi.json

@@ -1,0 +1,10 @@
+{
+  "mass_equals_hw": true,
+  "parity_conserved": true,
+  "mass_defect_positive": true,
+  "codewords_zero_energy": true,
+  "forbidden_zone": true,
+  "self_dual": true,
+  "nrci_formula": true,
+  "block_independence": true
+}

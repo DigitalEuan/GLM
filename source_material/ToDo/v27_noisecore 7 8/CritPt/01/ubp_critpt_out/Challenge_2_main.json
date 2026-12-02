@@ -1,0 +1,148 @@
+{
+  "problem_id": "Challenge_2_main",
+  "fp_vector": [
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0
+  ],
+  "fp_sw": 12,
+  "fp_lattice": "Dodecad",
+  "fp_nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+  "signals": [],
+  "key_numbers": [
+    1,
+    0,
+    2
+  ],
+  "kb_hits": [
+    {
+      "ubp_id": "MOLECULE_CELLULOSE_001",
+      "lexicon": "[Molecule: Cellulose], [Cellulose is a polysaccharide consisting of linear chains of beta-1,4-linked glucose units. It is the most abundant ",
+      "tags": [
+        "BIOLOGY",
+        "CHROMATIC_SYNTH",
+        "DETERMINISTIC",
+        "HARDENED",
+        "MOLECULE",
+        "PLANT",
+        "POLYMER",
+        "POLYSACCHARIDE",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "27/32",
+      "nrci": "491533/721379"
+    },
+    {
+      "ubp_id": "LAW_RELATIONAL_FREQUENCY_001",
+      "lexicon": "[Law of Witnessing Frequency], [Relational stability is absolute (100%) when the frequency of the Witnessing Field's error-correction exceed",
+      "tags": [
+        "FREQUENCY",
+        "HARDENED",
+        "IMPERATIVE",
+        "NOISE",
+        "RELATIONAL",
+        "SOP_002",
+        "STABILITY",
+        "TIMING",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "25/32",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "LAW_OBSERVER_OOB_001",
+      "lexicon": "[Law of Ontological Observation Bias (OOB)], [Raw substrate data appears as noise until the observer applies the learned bias (beta). This c",
+      "tags": [
+        "HARDENED",
+        "IMPERATIVE",
+        "NRCI",
+        "OBSERVER",
+        "OOB",
+        "SOP_002",
+        "SPECTROSCOPY",
+        "TOPOLOGICAL_V8",
+        "VALIDATION",
+        "VERIFIED"
+      ],
+      "resonance": "25/32",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "MOLECULE_STARCH_001",
+      "lexicon": "[Molecule: Starch], [Starch is a polysaccharide consisting of alpha-1,4-linked glucose units (amylose) and alpha-1,6-branched chains (amylop",
+      "tags": [
+        "BIOLOGY",
+        "ENERGY",
+        "HARDENED",
+        "MOLECULE",
+        "PLANT",
+        "POLYMER",
+        "POLYSACCHARIDE",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "367/480",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    }
+  ],
+  "kernel_type": "formula",
+  "kernel": "import sympy as sp\n\nlambda_plus, lambda_minus = sp.symbols('lambda_plus lambda_minus')\nk_plus, k_minus = sp.symbols('k_plus k_minus')\nalpha = sp.symbols('alpha')\nvbar_b = sp.symbols('vbar_b')\nbeta = s",
+  "ubp_directive": "# Problem setup: Consider a population of genetically identical bacterial cells in balanced growth. Each cell starts with some initial size $v_b$ and grows according to the equation \\begin{equation}     \\frac{dv}{dt} = \\lambda_t v(t), \\end{equation} where the growth rate $\\lambda  [nums: [1, 0, 2]]",
+  "bridge_result": {
+    "agreement": "ORACLE_ONLY",
+    "ubp_solved": false,
+    "oracle_solved": true,
+    "canonical": "[0]",
+    "ubp_mode": null,
+    "oracle_mode": "Oracle SymPy (solve)",
+    "ubp_native_sniff": {
+      "probes": [
+        {
+          "n": 1,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 0,
+          "prime": false,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 2,
+          "prime": true,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        }
+      ]
+    }
+  },
+  "answer_body": "    # UBP \u00d7 CritPt: real-system attempt\n    # Lattice class : Dodecad\n    # NRCI (problem): 0.6814\n    # Agreement     : ORACLE_ONLY\n    # Output arity  : 3\n    # Top KB hits   : MOLECULE_CELLULOSE_001, LAW_RELATIONAL_FREQUENCY_001, LAW_OBSERVER_OOB_001\n    # UBP swarm could not resolve a kernel for this problem.\n    return None, None, None",
+  "seconds": "36891/1000000"
+}

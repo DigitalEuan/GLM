@@ -1,0 +1,344 @@
+{
+  "graded_nrci": {
+    "codeword_signatures": 142,
+    "random_signatures": 160,
+    "random_matching_codeword_sig": 8616,
+    "random_matching_rate": 0.8616,
+    "sample_codeword_matrices": [
+      {
+        "hw": 8,
+        "off_diag_mean": 0.8658053345227305,
+        "off_diag_min": 0.8369337419439584
+      },
+      {
+        "hw": 12,
+        "off_diag_mean": 0.8658053345227305,
+        "off_diag_min": 0.8369337419439584
+      },
+      {
+        "hw": 12,
+        "off_diag_mean": 0.8677831311819739,
+        "off_diag_min": 0.8105006793570322
+      },
+      {
+        "hw": 12,
+        "off_diag_mean": 0.9076587454140445,
+        "off_diag_min": 0.8651490661184823
+      },
+      {
+        "hw": 12,
+        "off_diag_mean": 0.8866555285067056,
+        "off_diag_min": 0.8369337419439584
+      }
+    ]
+  },
+  "intersection_product": {
+    "and_closure_octads": {
+      "pass": 4917,
+      "total": 124750,
+      "rate": 0.03941482965931864,
+      "hw_distribution": {
+        "2": 73799,
+        "4": 46034,
+        "0": 4917
+      }
+    },
+    "and_closure_w12": {
+      "pass": 8,
+      "total": 19900,
+      "rate": 0.0004020100502512563,
+      "hw_distribution": {
+        "4": 3882,
+        "6": 12249,
+        "8": 3761,
+        "0": 8
+      }
+    },
+    "identity_all_ones": true,
+    "annihilator_all_zeros": true,
+    "distributivity": {
+      "pass": 27000,
+      "total": 27000,
+      "rate": 1.0
+    },
+    "hodge_preservation": {
+      "codeword_intersection": 388,
+      "total": 10000,
+      "rate": 0.0388,
+      "syndrome_weight_distribution": {
+        "6": 4734,
+        "8": 2218,
+        "2": 1308,
+        "0": 388,
+        "4": 1015,
+        "12": 16,
+        "10": 321
+      }
+    }
+  },
+  "hodge_filtration": {
+    "sample_size": 10000,
+    "random_syndrome_weight_distribution": {
+      "0": 4,
+      "1": 27,
+      "2": 180,
+      "3": 539,
+      "4": 1243,
+      "5": 1914,
+      "6": 2328,
+      "7": 1904,
+      "8": 1147,
+      "9": 543,
+      "10": 142,
+      "11": 28,
+      "12": 1
+    },
+    "codeword_syndrome_weight_distribution": {
+      "0": 2,
+      "2": 24,
+      "4": 255,
+      "6": 441,
+      "8": 245,
+      "10": 33
+    },
+    "filtration_levels": {
+      "0": {
+        "count_in_sample": 4,
+        "fraction_of_space": 0.0004,
+        "estimated_total_in_space": 6710,
+        "includes_all_codewords": true,
+        "gap": 2614,
+        "precision": 0.6104321907600596
+      },
+      "1": {
+        "count_in_sample": 31,
+        "fraction_of_space": 0.0031,
+        "estimated_total_in_space": 52009,
+        "includes_all_codewords": true,
+        "gap": 47913,
+        "precision": 0.07875559999230902
+      },
+      "2": {
+        "count_in_sample": 211,
+        "fraction_of_space": 0.0211,
+        "estimated_total_in_space": 353999,
+        "includes_all_codewords": true,
+        "gap": 349903,
+        "precision": 0.011570654154390266
+      },
+      "3": {
+        "count_in_sample": 750,
+        "fraction_of_space": 0.075,
+        "estimated_total_in_space": 1258291,
+        "includes_all_codewords": true,
+        "gap": 1254195,
+        "precision": 0.0032552088507348457
+      },
+      "4": {
+        "count_in_sample": 1993,
+        "fraction_of_space": 0.1993,
+        "estimated_total_in_space": 3343699,
+        "includes_all_codewords": true,
+        "gap": 3339603,
+        "precision": 0.0012249906465863106
+      },
+      "5": {
+        "count_in_sample": 3907,
+        "fraction_of_space": 0.3907,
+        "estimated_total_in_space": 6554858,
+        "includes_all_codewords": true,
+        "gap": 6550762,
+        "precision": 0.0006248800507959136
+      },
+      "6": {
+        "count_in_sample": 6235,
+        "fraction_of_space": 0.6235,
+        "estimated_total_in_space": 10460594,
+        "includes_all_codewords": true,
+        "gap": 10456498,
+        "precision": 0.00039156476200108713
+      },
+      "7": {
+        "count_in_sample": 8139,
+        "fraction_of_space": 0.8139,
+        "estimated_total_in_space": 13654976,
+        "includes_all_codewords": true,
+        "gap": 13650880,
+        "precision": 0.0002999639105920069
+      },
+      "8": {
+        "count_in_sample": 9286,
+        "fraction_of_space": 0.9286,
+        "estimated_total_in_space": 15579322,
+        "includes_all_codewords": true,
+        "gap": 15575226,
+        "precision": 0.00026291259658154574
+      },
+      "9": {
+        "count_in_sample": 9829,
+        "fraction_of_space": 0.9829,
+        "estimated_total_in_space": 16490325,
+        "includes_all_codewords": true,
+        "gap": 16486229,
+        "precision": 0.00024838806997436375
+      },
+      "10": {
+        "count_in_sample": 9971,
+        "fraction_of_space": 0.9971,
+        "estimated_total_in_space": 16728562,
+        "includes_all_codewords": true,
+        "gap": 16724466,
+        "precision": 0.0002448506930840798
+      },
+      "11": {
+        "count_in_sample": 9999,
+        "fraction_of_space": 0.9999,
+        "estimated_total_in_space": 16775538,
+        "includes_all_codewords": true,
+        "gap": 16771442,
+        "precision": 0.00024416504555621404
+      },
+      "12": {
+        "count_in_sample": 10000,
+        "fraction_of_space": 1.0,
+        "estimated_total_in_space": 16777216,
+        "includes_all_codewords": true,
+        "gap": 16773120,
+        "precision": 0.000244140625
+      }
+    }
+  },
+  "combined_filter": {
+    "cascade": {
+      "F0_all": {
+        "count_in_sample": 50000,
+        "fraction_of_sample": 1.0,
+        "estimated_total": 16777216,
+        "gap_to_codewords": 16773120
+      },
+      "F1_noise0": {
+        "count_in_sample": 1512,
+        "fraction_of_sample": 0.03024,
+        "estimated_total": 507343,
+        "gap_to_codewords": 503247
+      },
+      "F2_weight": {
+        "count_in_sample": 756,
+        "fraction_of_sample": 0.01512,
+        "estimated_total": 253671,
+        "gap_to_codewords": 249575
+      },
+      "F3_graded_nrci": {
+        "count_in_sample": 748,
+        "fraction_of_sample": 0.01496,
+        "estimated_total": 250987,
+        "gap_to_codewords": 246891
+      },
+      "F4_intersection": {
+        "count_in_sample": 15,
+        "fraction_of_sample": 0.0003,
+        "estimated_total": 5033,
+        "gap_to_codewords": 937
+      },
+      "F5_codeword": {
+        "count_in_sample": 0,
+        "fraction_of_sample": 0.0,
+        "estimated_total": 0,
+        "gap_to_codewords": 0
+      }
+    },
+    "sample_size": 50000,
+    "total_space": 16777216,
+    "f1_sample_vectors": 1512,
+    "f2_sample_vectors": 756,
+    "f3_sample_vectors": 748
+  },
+  "physical_state": {
+    "codeword_states": {
+      "mass": {
+        "mean": 11.96,
+        "stdev": 2.548411269791436,
+        "min": 0,
+        "max": 16
+      },
+      "energy": {
+        "mean": 5.988,
+        "stdev": 1.745810986332713,
+        "min": 0,
+        "max": 10
+      },
+      "coherence": {
+        "mean": 0.6853258454897307,
+        "stdev": 0.04789622541581778,
+        "min": 0.6159605143398686,
+        "max": 1.0
+      },
+      "mass_distribution": {
+        "0": 1,
+        "8": 98,
+        "12": 305,
+        "16": 96
+      }
+    },
+    "random_states": {
+      "mass": {
+        "mean": 12.018,
+        "stdev": 2.5095170850185498,
+        "min": 4,
+        "max": 20
+      },
+      "energy": {
+        "mean": 6.106,
+        "stdev": 1.7154486293678397,
+        "min": 1,
+        "max": 11
+      },
+      "coherence": {
+        "mean": 0.6841137131986571,
+        "stdev": 0.046139979992287486,
+        "min": 0.5620027067316614,
+        "max": 0.8651490661184823
+      },
+      "mass_distribution": {
+        "4": 1,
+        "5": 1,
+        "6": 3,
+        "7": 10,
+        "8": 29,
+        "9": 38,
+        "10": 51,
+        "11": 79,
+        "12": 73,
+        "13": 73,
+        "14": 61,
+        "15": 44,
+        "16": 20,
+        "17": 10,
+        "18": 4,
+        "19": 2,
+        "20": 1
+      }
+    },
+    "sample_size": 500
+  },
+  "null_model": {
+    "golay_weight_filter": {
+      "trials": 50000,
+      "passing": 12458,
+      "codewords": 10,
+      "precision": 0.0008026970621287526
+    },
+    "even_parity_filter": {
+      "trials": 50000,
+      "passing": 25098,
+      "codewords": 7,
+      "precision": 0.00027890668579169653
+    },
+    "syndrome_le_2_filter": {
+      "trials": 50000,
+      "passing": 963,
+      "codewords": 1,
+      "precision": 0.0010384215991692627
+    }
+  }
+}

@@ -1,0 +1,143 @@
+
+========================================================================
+PART 0 -- CONVENTIONS: gauge volume, metric pairing, phase arithmetic
+========================================================================
+  PASS  unit Koranyi-ball volume V(1) = pi^2/8 (25-digit quadrature)   [V(1) = 0.3926990816987241548078304*pi]
+  PASS  dilation homogeneity V(2)/V(1) = 16   [ratio = 16.0]
+Metric pairing gate: d(x,y)=N(x^-1 y) must satisfy the triangle inequality.
+Pinned law (1/2)Im:  x^-1 y = (zy-zx, ty-tx-(1/2)Im(zx conj(zy))).
+(The naive 2Im pairing with the same 16t^2 gauge FAILS the gate -- violations up
+ to 2.2 -- which is why the law is pinned here; see report end for the numbers.)
+  PASS  triangle inequality, pinned (1/2)Im pairing: 300k triples   [max violation -1.49e-03]
+  PASS  naive 2Im pairing FAILS (documented): max violation > 1   [max violation 2.25e+00]
+Phase arithmetic on P = 2Z + 2Z*omega (exact): Im(p conj(p')) = 2*sqrt(3)*(b c - a d)
+for p = 2a+2b*omega, p' = 2c+2d*omega;  hence (1/2)Im(p conj(p')) in sqrt(3)*Z.
+  PASS  Im(p conj(p')) = 2*sqrt(3)*(bc-ad) on P (exhaustive |.|<=3)
+
+========================================================================
+PART 1 -- C8: THE TILE FLOOR (every dimension), THE PLANE EXACT
+========================================================================
+Floor theorem (proven in the paper): T translative tile, B^d subset T  =>
+  centre set X has centre density 1/vol T and the unit balls B^d + x pack,
+  so V_d / vol T <= Delta_d = delta_d * V_d, i.e. vol T >= 1/delta_d.
+
+Equality census: 1/delta_d against the Voronoi-cell volumes of the optimal lattices.
+  d      delta_d      1/delta_d   Voronoi cell          lattice  optimum by
+  1     0.500000       2.000000       2.000000    A1 (interval)  classical
+  PASS  1/delta_1 == Voronoi volume (A1 (interval))   [exact: 2]
+  2     0.288675       3.464102       3.464102   A2 (hexagonal)  Thue/Fejes Toth [FT53]
+  PASS  1/delta_2 == Voronoi volume (A2 (hexagonal))   [exact: 2*sqrt(3)]
+  3     0.176777       5.656854       5.656854         D3 (fcc)  Hales [Hales05,HalesFormal17]
+  PASS  1/delta_3 == Voronoi volume (D3 (fcc))   [exact: 4*sqrt(2)]
+  8     0.062500      16.000000      16.000000               E8  Viazovska [Viazovska17]
+  PASS  1/delta_8 == Voronoi volume (E8)   [exact: 16]
+ 24     1.000000       1.000000       1.000000            Leech  CKMRV [CKMRV17]
+  PASS  1/delta_24 == Voronoi volume (Leech)   [exact: 1]
+
+The plane, exact (Corollary: C8's d=2 clause):
+  PASS  regular hexagon, inradius 1: area = 2*sqrt(3)   [= 3.464102]
+  PASS  density transfer identity Delta_2 = delta_2 * V_2 = pi/sqrt(12)   [= 0.906900]
+  PASS  hexagon floor beats the cube's area 4 (the cube pays at d=2)   [2*sqrt(3)=3.4641 < 4]
+
+========================================================================
+PART 2 -- THE TANGENT-STRUCTURE LEMMA and THE PANCAKE (COIN) STACK
+========================================================================
+LEMMA.  Let (delta, s) = (delta_1, s_1)*(delta_2, s_2) with both summands in the
+unit ball (|delta_i|^4 + 16 s_i^2 <= 1).  If |delta| >= 2 then |delta| = 2,
+delta_1 = delta_2 = delta/2, s_1 = s_2 = 0, Im(delta_1 conj(delta_2)) = 0, so s = 0.
+Proof: |delta_i| <= 1; |delta_1+delta_2| = 2 forces equality in the triangle
+inequality for vectors; the ball constraints then force s_i = 0; the phase of a
+real number is 0.  Hence overlap with |delta| = 2 requires s = 0 EXACTLY, and
+|delta| > 2 is impossible.  [QED -- certified by the case analysis; the numeric
+ sweeps below confirm no witness exists.]
+
+THE COIN STACK:  X = P x (1/2)Z  (hexagonal layers, half-integer t, one coset).
+Pair classes (x^-1 x' = (delta, s), with s = dt - (1/2)Im(p conj(p'))):
+  (i)  same layer, p != p':   |delta| >= 2  -> tangent-or-disjoint (lemma);
+  (ii) p = p', |dt| = m/2:    delta = 0, |s| = m/2; overlap needs m/2 <= 2u
+       with u = sqrt(1-|delta_1|^4)/4 <= 1/4: only m = 1, and then only at
+       delta_1 = 0, s_1 = s_2 = 1/4: ONE tangent point, interiors disjoint;
+  (iii) cross layer, p != p': |delta| >= 2  -> lemma.
+Centre gauge-distance of vertical neighbours: N((0,1/2)) = (16/4)^(1/4) = sqrt(2).
+  PASS  every distinct-planar pair has |delta| >= 2 (exhaustive window)   [min |delta|^2 = 4]
+  PASS  vertical m=1 pair: overlap set = {delta_1 = 0, s_1 = 1/4} exactly (tangent)   [2u = 1/2 = |s| only at |delta_1| = 0]
+  PASS  vertical m>=2 pairs: 2u <= 1/2 < m/2: disjoint
+  PASS  vertical (0,1/2): no interior witness found (tangent)   [best max-violation +0.0678]
+  PASS  vertical (0,0.49): interior overlap witness found (<0)   [best max-violation -0.0133]
+  PASS  => layer spacing 1/2 is exactly optimal among uniform single-coset stacks   [tau < 1/2 overlaps; tau = 1/2 tangent]
+  PASS  300 sampled |delta|>=2 pairs: no interior witness (lemma confirmed numerically)   [max witness closure +43898.3322 (>=0 means disjoint)]
+
+Packing density   theta >= pi^2/(8*sqrt(3)) = 0.712277
+Code-size const   c(H^1) >= 16/sqrt(3)      = 9.237604
+
+========================================================================
+PART 3 -- THE BENCHMARKS: H^1 BEATS ASSOUAD-MATCHED EUCLID BY >= 8/sqrt(3)
+========================================================================
+Assouad-matched threshold  pi^2/64          = 0.154213  (c = 2^4 delta_4 = 2)
+Topologically matched      pi^2*sqrt(2)/128 = 0.109045  (c = 2^3 delta_3 = sqrt(2))
+  PASS  theta_coin > pi^2/64 with EXACT margin factor 8/sqrt(3)   [8/sqrt(3) = 4.618802]
+  PASS  theta_coin > pi^2*sqrt(2)/128 with EXACT margin 16/sqrt(6)   [16/sqrt(6) = 6.531973]
+  PASS  c(H^1) >= 16/sqrt(3) > 2 = c(Euclid-4)
+  PASS  c(H^1) >= 16/sqrt(3) > sqrt(2) = c(Euclid-3)
+  PASS  ratio interval: c(H^1)/c(Euclid-4) in [8/sqrt(3), 64/pi^2]   [[4.6188, 6.4846]]
+  PASS  coin stack density <= 1 (Folner bound respected)   [0.712277 < 1]
+
+========================================================================
+PART 4 -- THE SPIRAL ENVELOPE: why interleaving a second coset fails
+========================================================================
+The vertical reach of two unit balls at planar separation rho:
+  S(rho) = max over ball-constrained splits (d1,s1),(d2,s2), d1+d2 = delta,
+  |delta| = rho, of s1+s2+(1/2)Im(d1 conj(d2)).   S(0) = 1/2 (the pancake height).
+The phase term lets balls CLIMB each other: at rho = 2/sqrt(3) (the hole-coset
+distance, unavoidable in any two-coset stack) the exact perpendicular split
+  d1 = delta(1+i)/2, d2 = delta(1-i)/2, |d_i|^2 = 2/3, Im(d1 conj(d2)) = 2/3
+gives reach (sqrt(5)/6 + 1/3) = (sqrt(5)+2)/6 >= 0.7060.
+  PASS  perpendicular split: |d1| = |d2| = sqrt(2/3) exactly
+  PASS  perpendicular split: d1 + d2 = delta
+  PASS  phase Im(d1 conj(d2)) = 2/3 exactly   [= 2/3]
+  PASS  ball constraint at s_i = sqrt(5)/12: |d_i|^4 + 16 s_i^2 = 1 exactly (tangent)
+  PASS  spiral reach at rho = 2/sqrt(3): S >= (sqrt(5)+2)/6 = 0.7060   [= 0.706011]
+  PASS  reach covers the pigeonhole bound: (sqrt5+2)/6 > 1/(2*sqrt3)   [S >= 0.7060 > 0.2887]
+
+Two-coset hole-stacks (layers alternating P and P+h at spacing tau): the
+same-planar-point class contributes pairs (delta,s) = (h, m*tau - n/sqrt(3)),
+m odd (phase granularity 1/sqrt(3) under the pinned (1/2)Im law).  Pigeonhole:
+min over odd m of dist(m*tau, (1/sqrt3)*Z) <= 1/(2*sqrt3) = 0.2887 < 0.7060 =
+S(2/sqrt3).  Hence EVERY uniform two-coset hole-stack contains an overlapping
+pair: interleaving is dead outright [proven here].
+  PASS  two-coset kill at tau = 0.9428: odd-m class point within the reach   [m=1, n=1, |s|=0.3655 < 0.7060]
+  PASS  two-coset kill at tau = 0.9700: odd-m class point within the reach   [m=1, n=1, |s|=0.3926 < 0.7060]
+  PASS  two-coset kill at tau = 0.8660: odd-m class point within the reach   [m=1, n=1, |s|=0.2887 < 0.7060]
+  PASS  two-coset kill at tau = 1.0000: odd-m class point within the reach   [m=1, n=1, |s|=0.4226 < 0.7060]
+  PASS  two-coset kill at tau = 0.8000: odd-m class point within the reach   [m=1, n=1, |s|=0.2226 < 0.7060]
+  PASS  pigeonhole ceiling 1/(2*sqrt3) = 0.2887 < reach (sqrt5+2)/6 = 0.7060   [0.2887 < 0.7060: no uniform two-coset hole-stack survives]
+  PASS  EXACT witness: balls at (h, 7/10) overlap; each side evaluates to 3536/3600 < 1   [ball value = 221/225 = 0.982222 < 1]
+  PASS  witness product lands exactly on (h, 7/10)   [s = 0.700000]
+  PASS  => every two-coset hole-stack with a class point |s| <= 7/10 is dead   [7/10 covers the pigeonhole bound 1/(2*sqrt3) = 0.2887]
+
+========================================================================
+PART 5 -- NAIVE METRIC-ROUTE STACKS ARE SUBOPTIMAL (the moral)
+========================================================================
+A reader applying Euclidean reflexes -- 'balls pack when centres are >= 2 apart' --
+would run the aligned stack at integer t (theta = pi^2/(16 sqrt3) = 0.3561) and
+stop.  The coin stack doubles it with centres at gauge-distance sqrt(2) < 2.
+In H^1, disjointness is governed by the overlap envelope, not by distance:
+the pancake geometry, not the gauge algebra, decides what confusion costs.
+  PASS  coin stack = 2 x aligned stack exactly   [2 x 0.356139]
+
+========================================================================
+SUMMARY
+========================================================================
+Checks: 42 passed, 0 failed.
+
+Headline numbers (all exact-verified above):
+  C8 tile floor ............ vol T >= 1/delta_d (all d); plane: area >= 2*sqrt(3)
+  equality census .......... 1/delta_d = 2, 2*sqrt3, 4*sqrt2, 16, 1 at d=1,2,3,8,24
+  theta_{H^1} >= ........... pi^2/(8*sqrt3) = 0.712277  [pancake/coin stack, tangent]
+  c(H^1) >= 16/sqrt(3) = 9.2376 > 2 = c(Euclid-4):  ratio >= 8/sqrt(3) = 4.6188
+  ratio pinned in .......... [8/sqrt(3), 64/pi^2] = [4.6188, 6.4846]
+  thresholds cleared ....... pi^2/64 (x 4.6188), pi^2*sqrt2/128 (x 6.5320)
+  tangent-structure lemma .. overlap with |delta| >= 2 requires head-on s = 0
+  spiral envelope .......... S(0) = 1/2; S(2/sqrt3) >= (sqrt(5)+2)/6 = 0.7060
+  two-coset interleaving ... DEAD outright: pigeonhole 1/(2*sqrt3) = 0.2887 < 0.7060
+  naive metric-route stack . pi^2/(16*sqrt3) = 0.3561: exactly half the coin stack

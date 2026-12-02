@@ -1,0 +1,73 @@
+{
+  "problem_id": "Challenge_24_main",
+  "notebook_path": "data/public_test_challenges/Challenge_24.ipynb",
+  "fp_vector": [
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+  ],
+  "fp_sw": 8,
+  "fp_lattice": "Octad",
+  "fp_nrci": "403444893430547524070884368918423718209681608902836667575630/529214943424193212713164429654199740969412272217383116120321",
+  "kb_hits_ids": [
+    "LAW_GAMMA_SEPARATOR_001",
+    "LAW_KERNEL_V2_1_1",
+    "PARTICLE_QUARK_TOP_001",
+    "LAW_RECOVERY_001",
+    "LAW_BARNES_WALL_256_001"
+  ],
+  "return_spec": {
+    "names": [
+      "expr_neg",
+      "expr_mid",
+      "expr_pos"
+    ],
+    "types": [
+      "sympy.Expr",
+      "sympy.Expr",
+      "sympy.Expr"
+    ],
+    "arity": 3
+  },
+  "in_params": [
+    "y",
+    "p_z",
+    "epsilon_IR",
+    "mu"
+  ],
+  "method": "Symbolic-construction (Triple Delta on input symbols)",
+  "confidence": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506",
+  "phase_locked": false,
+  "answer_exprs": [
+    "(sp.Integer(4) * y + sp.Integer(1) * y**2 + sp.Integer(4) * p_z + sp.Integer(1) * p_z**2 + sp.Integer(4) * epsilon_IR + sp.Integer(1) * epsilon_IR**2 + sp.Integer(4) * mu + sp.Integer(1) * mu**2)",
+    "(sp.Integer(4) * y + sp.Integer(1) * y**2 + sp.Integer(4) * p_z + sp.Integer(1) * p_z**2 + sp.Integer(4) * epsilon_IR + sp.Integer(1) * epsilon_IR**2 + sp.Integer(4) * mu + sp.Integer(1) * mu**2 + sp.Integer(5))",
+    "(sp.Integer(4) * y + sp.Integer(1) * y**2 + sp.Integer(4) * p_z + sp.Integer(1) * p_z**2 + sp.Integer(4) * epsilon_IR + sp.Integer(1) * epsilon_IR**2 + sp.Integer(4) * mu + sp.Integer(1) * mu**2 + sp.Integer(4))"
+  ],
+  "notes": [
+    "Codeword sw=16 (Hexadecad)",
+    "NRCI=201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506",
+    "Inputs symbol-mapped via 6-bit blocks of the codeword"
+  ],
+  "seconds": "37499/1000000"
+}

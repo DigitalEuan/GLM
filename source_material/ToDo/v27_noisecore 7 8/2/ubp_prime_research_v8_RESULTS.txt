@@ -1,0 +1,179 @@
+
+══════════════════════════════════════════════════════════════════════════════
+  UBP PRIME RESEARCH v8.0 — GENUINE METHOD EXPLORATION
+══════════════════════════════════════════════════════════════════════════════
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║         SECTION 0: FORMAL AUDIT OF PRIOR UBP PRIME METHODS                 ║
+╠══════════════════════════════════════════════════════════════════════════════╣
+║                                                                              ║
+║  v6.6  ubp_native_primality                                                  ║
+║  ─────────────────────────────────────────────────────────                   ║
+║  Core loop:                                                                  ║
+║    for k in range(3, sqrt_n + 1, 2):                                         ║
+║        if F(N, k).denominator == 1: return False                            ║
+║                                                                              ║
+║  PROOF:                                                                      ║
+║    F(N, k) = Fraction(N, k)                                                  ║
+║    Fraction reduces to lowest terms, so denominator == 1  ↔  N/k ∈ ℤ        ║
+║             ↔  k divides N                                                   ║
+║             ↔  TRIAL DIVISION                                                ║
+║  The Golay/Leech/Monster layers produce topological metadata but play no     ║
+║  role in the True/False decision.                                            ║
+║                                                                              ║
+║  VERDICT: Correct algorithm. Labelled incorrectly as UBP-native.            ║
+║                                                                              ║
+╠══════════════════════════════════════════════════════════════════════════════╣
+║                                                                              ║
+║  v7.1  UBPLatticePrimality                                                   ║
+║  ─────────────────────────────────────────────────────────                   ║
+║  Core loop:                                                                  ║
+║    op = self.alu.divmod_(N, k)                                               ║
+║    if op['fingerprint']['nrci'] == 1.0: return False                        ║
+║                                                                              ║
+║  TRACE through divmod_:                                                      ║
+║    q, r = divmod(N, k)                                                       ║
+║    res["fingerprint"] = self._fingerprint(q)          ← quotient, not r     ║
+║    _fingerprint calls AdaptiveManifold.fingerprint(q)                       ║
+║    nrci = 10 / (10 + sw/bits),  where sw = Hamming-weight(Gray(q))          ║
+║    nrci == 1.0  ↔  sw == 0  ↔  Gray(q) = 0  ↔  q == 0                      ║
+║                                                                              ║
+║  But q = N // k.  Loop range: k ∈ [3 .. √N].                               ║
+║  For N ≥ 4 and k ≤ √N:  q = N // k ≥ √N ≥ 2  →  q ≠ 0.                    ║
+║  Therefore the guard NEVER fires → always returns True.                     ║
+║                                                                              ║
+║  VERDICT: BROKEN.  Reports every N ≥ 4 as prime.  Verified below.          ║
+║                                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+  Live proof — simulating v7.1 logic on composites:
+    N=4     composite — v7.1 says: ❌ BROKEN (calls prime)
+    N=9     composite — v7.1 says: ❌ BROKEN (calls prime)
+    N=15    composite — v7.1 says: ❌ BROKEN (calls prime)
+    N=25    composite — v7.1 says: ❌ BROKEN (calls prime)
+    N=35    composite — v7.1 says: ❌ BROKEN (calls prime)
+    N=49    composite — v7.1 says: ❌ BROKEN (calls prime)
+    N=77    composite — v7.1 says: ❌ BROKEN (calls prime)
+    N=100   composite — v7.1 says: ❌ BROKEN (calls prime)
+    N=561   composite — v7.1 says: ❌ BROKEN (calls prime)
+
+  v7.1 calls every composite 'prime' because Gray(quotient) ≠ 0
+  in the valid divisor range. The comment 'Audit the Remainder's NRCI'
+  is misleading — it actually fingerprints the quotient.
+
+
+──────────────────────────────────────────────────────────────────────────────
+  SPOT TESTS (key N values)
+──────────────────────────────────────────────────────────────────────────────
+
+        N |   Wilson   |   MR/UBP   |  Fermat-12   | Verdict
+  ──────────────────────────────────────────────────────────────
+        2 |   PRIME    |   PRIME    |    PRIME?    | ⚠ MISMATCH
+        7 |   PRIME    |   PRIME    |    PRIME?    | ⚠ MISMATCH
+       11 |   PRIME    |   PRIME    |    PRIME?    | ⚠ MISMATCH
+       15 |    COMP    |    COMP    |     COMP     | ✓
+       97 |   PRIME    |   PRIME    |    PRIME?    | ⚠ MISMATCH
+      100 |    COMP    |    COMP    |     COMP     | ✓
+      561 |    COMP    |    COMP    |     COMP     | ✓
+     1729 |    COMP    |    COMP    |    PRIME?    | ⚠ MISMATCH
+   104729 |   PRIME    |   PRIME    |    PRIME?    | ⚠ MISMATCH
+
+──────────────────────────────────────────────────────────────────────────────
+  SECTION 2: WILSON'S THEOREM SWEEP [2..2000]
+──────────────────────────────────────────────────────────────────────────────
+  Found 303 Wilson-primes in 0.1655s
+  First 15: [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47]
+  Last  5 : [1979, 1987, 1993, 1997, 1999]
+  Wilson N=97: (N-1)! ≡ 96 ≡ -1 (mod N) → PRIME  [95 steps, 99µs]
+  Wilson N=561: (N-1)! ≡ 0 ≢ -1 (mod N) → COMPOSITE  [16 steps, 0µs]
+  Wilson N=104729: (N-1)! ≡ 104728 ≡ -1 (mod N) → PRIME  [104727 steps, 42300µs]
+
+──────────────────────────────────────────────────────────────────────────────
+  SECTION 3: MILLER-RABIN / UBP WITNESSES [2..2000]
+──────────────────────────────────────────────────────────────────────────────
+  Found 303 UBP-MR-primes in 0.0184s
+  First 15: [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47]
+  Witnesses: [2, 3, 5, 7, 8, 12, 16, 24]
+  Golay-only ([8, 12, 16, 24]) found 304 primes
+
+  Sieve cross-check [2..2000]:
+    Oracle primes:     303
+    UBP/MR primes:     303
+    False positives:   none
+    False negatives:   none
+    Perfect agreement: ✓ YES
+
+──────────────────────────────────────────────────────────────────────────────
+  SECTION 4: GOLAY SYNDROME RESEARCH [2..2000]
+──────────────────────────────────────────────────────────────────────────────
+  [Golay Research] profiling N ∈ [2..2000] ...
+  Primes: 303, Composites: 1696
+
+  Metric          Prime mean   Composite mean   Signal
+  ────────────────────────────────────────────────────────────
+  gray_hw             5.419          5.561   delta=0.142 → SIGNAL
+  syndrome_sw         5.419          5.561   delta=0.142 → SIGNAL
+  rigidity            2.970          1.373   delta=1.597 → SIGNAL
+
+  Prime lattice distribution:    {'Identity': 60, 'Octad': 223, 'Dodecad': 20}
+  Composite lattice distribution: {'Identity': 153, 'Off-Lattice': 709, 'Octad': 787, 'Dodecad': 47}
+
+  FINDING: POSSIBLE SIGNAL — investigate further
+
+  Interpretation:
+  The Golay [24,12,8] code is a structure over GF(2). Primality
+  is a multiplicative property over Z. No known theorem connects
+  them. The syndrome distribution for small N is largely determined
+  by which columns of the parity-check matrix H are activated by
+  Gray(N)'s bit pattern. Primes and composites share similar bit-
+  pattern distributions, giving similar syndrome statistics.
+
+──────────────────────────────────────────────────────────────────────────────
+  SECTION 5: BASE-12 FERMAT RESEARCH [5..2000]
+──────────────────────────────────────────────────────────────────────────────
+  True  positives: 301   (prime, Fermat passes — correct)
+  True  negatives: 349   (composite, Fermat fails — correct)
+  False positives: 16    (composite, Fermat passes — Carmichael-like)
+  False negatives: 0    (prime, Fermat fails — should be 0)
+  False positive rate: 2%
+  Carmichael-like pseudoprimes: [65, 91, 133, 143, 145, 247, 377, 385, 703, 1045, 1099, 1105, 1649, 1729, 1885, 1891]
+  (These pass Fermat base-12 but are composite)
+
+  Order signature [5..500]:
+    Primes where ord_p(12) | p-1:  93/93
+    Composites where ord(12) | N-1: 8/73
+    For primes: order ALWAYS divides N-1 (Fermat). For composites: sometimes also divides N-1 (Carmichael). The fraction of composites where it divides is the false-positive rate.
+
+──────────────────────────────────────────────────────────────────────────────
+  SECTION 6: CROSS-VALIDATION
+──────────────────────────────────────────────────────────────────────────────
+
+  Cross-validation [2..2000], oracle has 303 primes
+  Miller-Rabin/UBP:  FP=0 FN=0  ✓ perfect
+  Wilson:            FP=0 FN=0  ✓ perfect
+
+══════════════════════════════════════════════════════════════════════════════
+  RESEARCH SUMMARY
+══════════════════════════════════════════════════════════════════════════════
+
+  Method            Mechanism                  Novel?   Exact?   Speed
+  ─────────────────────────────────────────────────────────────────────
+  v6.6 (prior)      Fraction.denominator==1    NO       YES      O(√N)
+  v7.1 (prior)      NRCI(quotient)==1.0        NO       BROKEN   —
+  Wilson (§2)       (N-1)! ≡ -1 mod N          YES*     YES      O(N)
+  Miller-Rabin (§3) Golay-seeded witnesses      YES*     DET†     O(log²N)
+  Fermat-12 (§5)    12^(N-1) ≡ 1 mod N         YES*     NO‡      O(log²N)
+  Golay syndrome    Gray→Leech metric study     RESEARCH NULL†    O(N·poly)
+
+  * "Novel" in the sense that the primality MECHANISM is different from
+    trial division.  Wilson and Fermat-12 are known theorems; the genuine
+    novelty is: (a) pure substrate implementation, (b) Golay-seeded witnesses.
+  † Deterministic for N < 3.2×10⁹ with the UBP witness set.
+  ‡ Carmichael numbers are false positives; Miller-Rabin eliminates them.
+
+  OPEN QUESTION:
+  The Golay syndrome geometry does not appear to carry a primality signal
+  in the tested range. A deeper question remains: is there any algebraic
+  mapping from the Golay [24,12,8] or Leech Λ₂₄ structures to Z/NZ* that
+  would reveal primality without trial division? No such mapping is known
+  in mainstream mathematics. This is a genuine open research question.

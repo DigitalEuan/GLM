@@ -1,0 +1,19 @@
+== A_gd_threshold_regimes
+{"G-thresh-plus":{"exact_class":"divergent","f64_class":"marginal","m_exact":"-1.000000000000e+0","m_f64":-1},"G-thresh-minus":{"exact_class":"convergent","f64_class":"marginal","m_exact":"-1.000000000000e+0","m_f64":-1},"G-thresh-a3":{"exact_class":"divergent","f64_class":"marginal","m_exact":"-1.000000000000e+0","m_f64":-1},"G-thresh-1e40":{"exact_class":"divergent","f64_class":"marginal","m_exact":"-1.000000000000e+0","m_f64":-1}}
+== B_gd_stagnation
+{"f64":{"step":54,"floor":5.551115123125783e-17},"f32":{"step":25,"floor":2.9802322387695312e-8},"exact":"residual (1-eta)^t (x0-c) never zero"}
+== C_replicator_absorption_f64
+{"x0_0.00001":{"absorbed_step":1058,"final":0},"x0_0.001":{"absorbed_step":1065,"final":0},"x0_0.999":{"absorbed_step":null,"final":0.9999999999999999}}
+== D_replicator_odds_law_exact
+{"holds_40_steps":true,"first_bad_step":null,"statement":"odds_t = odds_0 * (f1/f2)^t exactly in Q"}
+== E_logistic_exact_denominator_bits
+{"x0":"1/10, r=4","denom_bits_steps_0_to_12":[4,5,10,19,38,75,149,298,595,1189,2378,4756,9511],"strictly_increasing":true}
+== F_logistic_f32_mathfround
+{"x0_0.1":{"collapse_step":null,"cycle_period":4344},"x0_0.43028189205141043":{"collapse_step":null,"cycle_period":836},"x0_0.13997770185610536":{"collapse_step":null,"cycle_period":4344},"x0_0.4024303629555023":{"collapse_step":null,"cycle_period":4344}}
+== G_diffusion_mass
+{"exact_mass_identity_holds_12_steps":true,"f64_max_mass_drift_250_steps":6.661338147750939e-16}
+== H_henon_flip_case
+{"x0_0.26_y0_-0.3":{"f64_escape_step":181},"x0_0.26_y0_-0.26":{"f64_escape_step":3809},"x0_-0.46_y0_-0.29":{"f64_escape_step":null},"exact_window_12":{"first_f64_vs_exact_divergence_step_at_1e-10":null,"exact_x_12_head":"1.036585669490e+0"}}
+== A-H_done
+{"note":"fast checks complete"}
+wrote /home/work/.openclaw/workspace/exact_arithmetic_study/results/controls/js_check.json

@@ -1,0 +1,65 @@
+{
+  "problem_id": "Challenge_49_main",
+  "notebook_path": "data/public_test_challenges/Challenge_49.ipynb",
+  "fp_vector": [
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0
+  ],
+  "fp_sw": 12,
+  "fp_lattice": "Dodecad",
+  "fp_nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+  "kb_hits_ids": [
+    "LAW_TOPOLOGICAL_FOLD_001",
+    "LAW_MAGNETIC_RESONANCE_001",
+    "LAW_REFLEX_002",
+    "MATH_GRAVITATIONAL_CONSTANT_001",
+    "LAW_MECH_001"
+  ],
+  "return_spec": {
+    "names": [
+      "varphi"
+    ],
+    "types": [
+      "sympy.Expr"
+    ],
+    "arity": 1
+  },
+  "in_params": [
+    "z",
+    "K"
+  ],
+  "method": "Symbolic-construction (Triple Delta on input symbols)",
+  "confidence": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506",
+  "phase_locked": false,
+  "answer_exprs": [
+    "(sp.Integer(8) * z + sp.Integer(8) * K)"
+  ],
+  "notes": [
+    "Codeword sw=16 (Hexadecad)",
+    "NRCI=201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506",
+    "Inputs symbol-mapped via 12-bit blocks of the codeword"
+  ],
+  "seconds": "10787/500000"
+}

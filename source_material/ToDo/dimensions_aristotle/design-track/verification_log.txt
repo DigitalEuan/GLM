@@ -1,0 +1,127 @@
+VERIFICATION LOG — golay_benchmark.py
+Arithmetic: exact integers over F_2. No floats, no random, no rounding, no numpy.
+Cost model: 1 op = word-level XOR/AND/shift/compare/popcount or 1 table lookup.
+
+Provenance classes:
+  EXH  = exhaustive enumeration; scope states the enumerated set
+  CERT = exact certificate / identity check
+  THM  = mathematical proof (no computation needed beyond cited anchors)
+  FORMAL = proof assistant (none claimed in this project yet)
+
+[PASS] A1  (CERT)
+      claim: generator polynomial g(x) = x^11+x^9+x^7+x^6+x^5+x+1 divides x^23+1 over F_2 (cyclic construction of the [23,12,7] Golay code)
+      scope: exact polynomial division over F_2
+
+[PASS] A2  (EXH)
+      claim: G24 has exactly 4096 codewords; ROWS span a 12-dim code (|span(ROWS)| = 4096 and span == cyclic construction)
+      scope: enumeration of all 2^12 information words
+
+[PASS] A3  (EXH)
+      claim: weight enumerator of G24 == {0:1, 8:759, 12:2576, 16:759, 24:1} (implies 759 octads; 759 = C(24,5)/C(8,5))
+      scope: enumeration of all 4096 codewords
+
+[PASS] A4  (EXH)
+      claim: G24 is self-dual: GG^T = 0 over F_2
+      scope: all 144 pairs of basis rows
+
+[PASS] A5  (EXH)
+      claim: minimum distance d(G24) = 8 (exhaustive over nonzero codewords)
+      scope: all 4095 nonzero codewords
+
+[PASS] A6  (CERT)
+      claim: punctured G23 is perfect: 4096 * sum_{i<=3} C(23,i) = 2^23 (= 8388608 = 8388608)
+      scope: exact integer arithmetic (1+23+253+1771 = 2048)
+
+[PASS] A4b  (EXH)
+      claim: syndrome map annihilates the code: s(c) = 0 for all c in G24
+      scope: all 4096 codewords
+
+[PASS] A7  (EXH)
+      claim: every one of the 4096 syndromes is attained by some vector of weight <= 4  =>  covering radius of G24 is <= 4; combined with A8 (1771 cosets whose min leader weight is exactly 4) it equals 4
+      scope: all 12951 vectors of weight <= 4
+
+[PASS] A8  (EXH)
+      claim: coset leader census by min leader weight == {0:1, 1:24, 2:276, 3:2024, 4:1771}; 1+24+276+2024+1771 = 4096
+      scope: all 12951 vectors of weight <= 4
+
+[PASS] A9  (EXH)
+      claim: each of the 1771 weight-4 leader cosets has EXACTLY 6 leaders; 6*1771 = 10626 = C(24,4): every weight-4 vector is a leader
+      scope: all 10626 weight-4 vectors
+
+[PASS] A10  (EXH)
+      claim: sextet structure verified: in each of 1771 cosets the 6 leaders are pairwise at distance 8 (hence disjoint tetrads), every pairwise XOR is a codeword (an octad), and XOR of all six = 1^24
+      scope: 1771 sextets x 15 pairs (+ XOR-all per sextet)
+
+[PASS] A11  (EXH)
+      claim: three independent implementations (Golay route, raw object scan, constraint-solver baseline) return IDENTICAL ambiguity sets on the entire bounded workload (G==L: 12951/12951, G==C: 12951/12951, L==C: 12951/12951)
+      scope: 12951 corrupted words x 3 systems
+
+[PASS] A11b  (EXH)
+      claim: ambiguity-set sizes by corruption weight: wt<=3 -> size 1 (unique recovery), wt=4 -> size 6 (structural 6-way ambiguity); measured size totals by weight == {0: 1, 1: 24, 2: 276, 3: 2024, 4: 63756}
+      scope: 12951 corrupted words (totals = size x count per weight class)
+
+[PASS] A12  (EXH)
+      claim: invariance of the ambiguity set under code translation: D(x ^ e) = D(e) for all 4096 codewords x and 30 error patterns (candidates are covariant: x + candidates(e)); justifies x = 0 WLOG in the exhaustive workload
+      scope: 4096 x 30 = 122880 decode pairs
+
+[PASS] A13  (EXH)
+      claim: octad count: exactly 759 weight-8 codewords (= C(24,5)/C(8,5) blocks of the Steiner system S(5,8,24))
+      scope: all 4096 codewords (from A3 census)
+
+[PASS] A14  (EXH + THM)
+      claim: erasure completion, k = 8: exactly the 759 octad-shaped erasure sets are ambiguous (exactly 2 completions {0, o}); all other 8-sets complete uniquely (proof: a nonzero codeword supported in the erasure set must have weight 8, hence the set is an octad)
+      scope: all 759 octads x 4096 codewords; non-octad 8-sets by proof from A3/A5
+
+[PASS] A15  (THM)
+      claim: erasure completion, k <= 7: unique completion for every erasure pattern (THEOREM from d = 8; no enumeration needed)
+      scope: proof from A5 (min distance 8)
+
+[PASS] A16  (EXH)
+      claim: Arm A (non-adaptive subset-parity): the 3-bit query matrix with distinct columns identifies the true tetrad in all 10626 = 1771x6 cases; cost = 3 observations, 3 answer bits, 1 round, 9 coordinate touches; meets the information floor ceil(log2 6) = 3 bits => OPTIMAL among all 1-bit-observation protocols
+      scope: 1771 sextets x 6 hypotheses x 3 queries
+
+[PASS] A17  (EXH)
+      claim: Lemma EIO (empirical face): union-of-tetrads parity queries carry ZERO information — answer is 0 for every hypothesis in all 1771x6 = 10626 cases; ambiguity resolution REQUIRES queries that split tetrads (or non-parity observations)
+      scope: 1771 sextets x 6 hypotheses, S = T0 u T1 u T2
+
+[PASS] A18  (EXH + THM)
+      claim: Arm B (guaranteed coordinate witnesses): worst case EXACTLY 5 observations for every one of the 1771 sextets (adversary-always-unflipped is consistent and forces 5; 5 is optimal in this query family).  Gap to the 3-bit floor = 2 observations: the sextet's algebra (differences are octads; tetrads have even weight) makes coordinate-granularity observations strictly weaker than parity.
+      scope: 1771 sextets, adversary simulation; both bounds proven in spec section 3
+
+[PASS] A19  (EXH)
+      claim: Arm C (explicit branch labels): every label (0..5) of every sextet is verifiable by exact certificate check — recompute sextet from syndrome (table lookup), check wt(label-leader) = 4 and syn(leader) = syndrome; 0 observations, 3 transmitted bits, membership-checkable: the certificate proves compatibility with the received word, not that the branch is the true error
+      scope: 1771 sextets x 6 labels
+
+[PASS] S1  (EXH)
+      claim: rho maps G24 into G24 (hence onto): rho is a code automorphism of the extended code (parity of a rotation equals the fixed parity bit)
+      scope: all 4096 codewords
+
+[PASS] S2  (EXH)
+      claim: rho has order 23 on G24 (rho^23 = identity), giving the cyclic subgroup C_23 < Aut(G24)
+      scope: all 4096 codewords
+
+[PASS] S3  (EXH)
+      claim: inverse law: rho^{-1} (rho applied 22 times) composed with rho is the identity on G24
+      scope: all 4096 codewords
+
+[PASS] S4  (EXH)
+      claim: decoding equivariance: D(rho(y)) = rho(D(y)) for all 12951 workload words — the decoder commutes with the symmetry
+      scope: 12951 words x 1 generator
+
+[PASS] S5  (EXH)
+      claim: rho permutes the 1771 sextets (the ambiguity structure is symmetry-invariant: automorphisms preserve the ambiguity partition)
+      scope: all 1771 sextets
+
+TOTAL: 26 / 26 checks passed
+
+Per-system op counts (exact integers, workload-only: full bounded workload of 12951 words):
+  Sys-G (Golay route)        : 971325 ops  (75/decode)
+  Sys-L (raw object scan)    : 159220920 ops  (12294/decode)
+  Sys-C (constraint baseline): 672030042 ops  (51890/decode), one-time prep 945423 ops
+
+Storage (exact bits, fixed naive encodings):
+  Sys-C_basis_bits                 288
+  Sys-L_object_table_bits          98304
+  Sys-G_factored_total             121881
+  Sys-G_raw_total                  357424
+  Sys-Lplus_fullmap_bits           201326592

@@ -1,0 +1,19 @@
+All 10 figures generated. Let me show you each one.All 10 figures generated. Here they are:
+---
+## The 10 Figures
+| Fig | Title | What It Shows |
+|-----|-------|---------------|
+| 1 | **Phase Transition** | AND closure rate drops from 1.0 (4D–12D) to 0.25 (14D) — the critical transition |
+| 2a | **Codeword Distribution** | Allowed weights {0,8,12,16,24} in green, forbidden zone in red |
+| 2b | **NOISE=0 Distribution** | 262,144 vectors, symmetric, peaks at weight 12 |
+| 3 | **Weight = Dimension** | NRCI formula curve with codeword weights marked — the dimensional correspondence |
+| 4a | **Collision Products** | Octad × Octad → weight {0,2,4} — products land in forbidden zone |
+| 4b | **Mass Defect** | Distribution peaked at 18, minimum 12 — always positive |
+| 5a | **E vs MC²** | Scatter plot with perfect fit line and (1+Y/4) correction |
+| 5b | **E/(MC²) Ratio** | Varies from 0.911 to 1.11 across populations |
+| 6 | **Quadrant Symmetry** | Codewords vs random — LLL over-represented (1.43×), HLL under-represented (0.74×) |
+| 7 | **Energy Field** | Syndrome weight distribution — peaks at E=6, ground state at E=0 |
+| 8 | **Wall of Isolation** | Distance distribution — most vectors at d=5-6, wall at d=8 |
+| 9 | **Golay Ladder** | AND closure by dimension — DHC holds at 4D/8D, fails at 24D |
+| 10 | **Complete Mapping** | Summary diagram — data ↔ physics correspondences |
+All figures are in `hodge_study/fig*.png`. The script is `generate_figures.py` — run it anytime to regenerate.

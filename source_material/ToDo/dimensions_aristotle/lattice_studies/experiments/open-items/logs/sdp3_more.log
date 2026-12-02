@@ -1,0 +1,266 @@
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #6016 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #6017 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #6018 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #6019 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #6020 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #6021 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #6022 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #6023 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #6024 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #6025 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #6026 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #6027 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #6028 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #6029 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #6031 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #6033 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #6016 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #6017 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #6018 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #6019 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #6020 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #6021 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #6022 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #6023 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #6024 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #6025 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #6026 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #6027 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #6028 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #6029 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #6031 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #6033 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+L=4 dmin>=5 third=False: optimal (40.9s)
+L=4 dmin>=5 third=True: optimal (39.8s)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #6065 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #6066 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #6067 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #6068 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #6069 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #6070 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #6071 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #6072 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #6073 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #6074 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #6075 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #6076 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #6077 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #6078 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #6080 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #6082 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #6065 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #6066 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #6067 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #6068 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #6069 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #6070 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #6071 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #6072 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #6073 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #6074 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #6075 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #6076 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #6077 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #6078 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #6080 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #6082 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+L=4 dmin>=6 third=False: optimal (42.1s)
+L=4 dmin>=6 third=True: optimal (46.9s)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #6124 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #6125 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #6126 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #6127 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #6128 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #6129 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #6130 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #6131 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #6132 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #6133 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #6134 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #6135 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #6136 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #6137 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #6139 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #6141 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #6124 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #6125 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #6126 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #6127 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #6128 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #6129 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #6130 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #6131 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #6132 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #6133 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #6134 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #6135 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #6136 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #6137 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #6139 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #6141 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+L=4 dmin>=7 third=False: optimal (39.2s)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  prob.solve(solver=solver,verbose=verbose)
+L=4 dmin>=7 third=True: optimal_inaccurate (36.5s)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #5921 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #5922 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #5923 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #5924 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #5925 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #5926 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #5927 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #5928 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #5929 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #5930 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #5931 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #5932 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #5933 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #5934 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #5936 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:77: UserWarning: Constraint #5938 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob=cp.Problem(cp.Minimize(0),cons)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #5921 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #5922 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #5923 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #5924 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #5925 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #5926 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #5927 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #5928 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #5929 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #5930 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #5931 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #5932 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #5933 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #5934 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #5936 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+/workspace/request-project/experiments/open-items/sdp3.py:79: UserWarning: Constraint #5938 contains too many subexpressions. Consider vectorizing your CVXPY code to speed up compilation.
+  prob.solve(solver=solver,verbose=verbose)
+L=4 dmin>=3 third=False: optimal (37.6s)
+L=4 dmin>=3 third=True: optimal_inaccurate (35.2s)

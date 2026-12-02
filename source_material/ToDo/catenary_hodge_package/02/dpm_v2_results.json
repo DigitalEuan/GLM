@@ -1,0 +1,86 @@
+{
+  "mog_aligned": {
+    "total_golay": 4096,
+    "aligned": 128,
+    "aligned_we": {
+      "0": 1,
+      "8": 15,
+      "12": 96,
+      "16": 15,
+      "24": 1
+    },
+    "golay_we": {
+      "0": 1,
+      "8": 759,
+      "12": 2576,
+      "16": 759,
+      "24": 1
+    }
+  },
+  "hexa_extraction": {
+    "clean_extractions": 4,
+    "failed_extractions": 124,
+    "unique_hexa_words": 4,
+    "all_64_represented": false,
+    "fiber_sizes": [
+      1
+    ],
+    "weight_consistent": true
+  },
+  "weight_scaling": {
+    "hexa_to_golay_weights": {
+      "0": [
+        0
+      ],
+      "4": [
+        8
+      ],
+      "6": [
+        12
+      ]
+    },
+    "scaling_factor_4": false,
+    "scaling_factor_2": true
+  },
+  "column_patterns": {
+    "all_codewords": {
+      "(0, 0, 0, 0)": 1536,
+      "(0, 0, 0, 1)": 1536,
+      "(0, 0, 1, 0)": 1536,
+      "(0, 0, 1, 1)": 1536,
+      "(0, 1, 0, 0)": 1536,
+      "(0, 1, 0, 1)": 1536,
+      "(0, 1, 1, 0)": 1536,
+      "(0, 1, 1, 1)": 1536,
+      "(1, 0, 0, 0)": 1536,
+      "(1, 0, 0, 1)": 1536,
+      "(1, 0, 1, 0)": 1536,
+      "(1, 0, 1, 1)": 1536,
+      "(1, 1, 0, 0)": 1536,
+      "(1, 1, 0, 1)": 1536,
+      "(1, 1, 1, 0)": 1536,
+      "(1, 1, 1, 1)": 1536
+    },
+    "aligned_codewords": {
+      "(0, 0, 0, 0)": 96,
+      "(0, 0, 1, 1)": 96,
+      "(0, 1, 0, 1)": 96,
+      "(0, 1, 1, 0)": 96,
+      "(1, 0, 0, 1)": 96,
+      "(1, 0, 1, 0)": 96,
+      "(1, 1, 0, 0)": 96,
+      "(1, 1, 1, 1)": 96
+    }
+  },
+  "macwilliams_structured": {
+    "all_exact": true,
+    "n_points_tested": 21,
+    "W_half": 4.605331480503082
+  },
+  "hexacode_subcode": {
+    "size": 4,
+    "xor_closed": false,
+    "xor_closure_rate": 0.625,
+    "dimension": 2.0
+  }
+}

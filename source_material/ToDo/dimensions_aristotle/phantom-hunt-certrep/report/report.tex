@@ -1,0 +1,315 @@
+% ============================================================
+%  The Phantom-Hunt Pipeline: Certificate-Reproduction Sequence
+%  Second sortie -- companion technical report to the study
+%  "Designed Dimensions" (same typesetting conventions).
+% ============================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[a4paper, top=2.4cm, bottom=2.4cm, left=2.5cm, right=2.5cm]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{adjustbox}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{etoolbox}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\color{navy} Designed Dimensions -- Phantom-Hunt Pipeline}
+\fancyhead[R]{\small\color{mute} Second Sortie}
+\fancyfoot[C]{\small\color{mute}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+% ---------- palette (matches the study / cover Template 03) ----------
+\definecolor{navy}{HTML}{162032}
+\definecolor{brass}{HTML}{8B7E5A}
+\definecolor{steel}{HTML}{4A90C4}
+\definecolor{mute}{HTML}{8898A8}
+\definecolor{paper}{HTML}{F4F6F9}
+\definecolor{parch}{HTML}{F7F4EC}
+\definecolor{inkbody}{HTML}{1A1A1A}
+\definecolor{rust}{HTML}{9C4A3C}
+
+% ---------- section styling ----------
+\titleformat{\section}
+  {\Large\bfseries\color{navy}}{\thesection}{0.8em}{}
+\titleformat{\subsection}
+  {\large\bfseries\color{navy}}{\thesubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{16pt plus 4pt minus 2pt}{7pt plus 2pt minus 1pt}
+\titlespacing*{\subsection}{0pt}{12pt plus 3pt minus 2pt}{5pt plus 2pt minus 1pt}
+
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\parskip}{2pt plus 1pt}
+
+% ---------- status labels (as in the study) ----------
+\newcommand{\provenhere}{\textcolor{steel}{\scriptsize\bfseries PROVEN HERE\ }}
+\newcommand{\certified}{\textcolor{brass}{\scriptsize\bfseries EXACTLY CERTIFIED\ }}
+\newcommand{\cited}{\textcolor{mute}{\scriptsize\bfseries CITED\ }}
+\newcommand{\deferred}{\textcolor{rust}{\scriptsize\bfseries DEFERRED\ }}
+
+\newtcolorbox{gatebox}[1]{colback=paper, colframe=navy, boxrule=0.6pt,
+  arc=1.5pt, left=7pt, right=7pt, top=5pt, bottom=5pt,
+  fonttitle=\bfseries\small, coltitle=white, colbacktitle=navy, title={#1}}
+\newtcolorbox{ledgerbox}[1]{colback=parch, colframe=brass, boxrule=0.6pt,
+  arc=1.5pt, left=7pt, right=7pt, top=5pt, bottom=5pt,
+  fonttitle=\bfseries\small, coltitle=white, colbacktitle=brass, title={#1}}
+
+\begin{document}
+
+% ---------------------------------------------------------- title block
+\begin{center}
+{\LARGE\bfseries\color{navy} The Certificate-Reproduction Sequence}\\[4pt]
+{\large\color{brass} Second Sortie of the Phantom-Hunt Pipeline}\\[8pt]
+{\small\color{mute} Companion technical report to the study \emph{Designed Dimensions}\\
+Computed and certified by the shipped pipeline; every claim labelled by provenance\\[2pt]
+Pipeline run: gates 0, A, B, C, D, E --- all six green}
+\end{center}
+\vspace{2pt}
+
+\begin{gatebox}{The one-line summary}
+Before any new bound optimisation in dimension~23, the pipeline had to
+\emph{reproduce a published Cohn--Elkies certificate end-to-end}. It now has:
+exact rational certificates, prescribed double roots, Sturm sign verification
+admitting even-multiplicity contacts, symbolic Fourier duality proved basis
+element by basis element, and per-lattice Poisson identities closed to
+$37$ digits. The $d=23$ gate stands \textbf{unlocked}; the hunt itself remains
+deferred to the next rung, exactly as the protocol demands.
+\end{gatebox}
+
+% ---------------------------------------------------------- section 1
+\section{Mandate and protocol}
+
+The first sortie of the phantom hunt flew the radial-Laguerre SOS/SDP
+formulation into dimension~23 and returned with three walls and no bound. Its
+own autopsy, re-diagnosed during the consolidation pass, ended with a
+reordering that this run implements literally. Before any new optimisation,
+the pipeline must \emph{reproduce one published certificate}: Cohn and Elkies'
+own bounds were computed from rational Laguerre-type coefficients with
+prescribed roots and exact sign verification, and that is the mandatory
+shakedown for our machinery. The sequence the study fixed, and this run
+executes, is:
+
+\begin{enumerate}[itemsep=1pt]
+\item reproduce a published valid bound end-to-end in our pipeline;
+\item verify the Fourier identities \emph{symbolically}, basis element by
+      basis element, not only numerically;
+\item establish exact sign certificates that \emph{admit polynomials with
+      even-multiplicity roots} --- ``zero distinct roots in the half-line''
+      suffices for strictly signed candidates but excludes the sharp-style
+      interpolating polynomials, whose boundary contact is typically a double
+      root;
+\item only then optimise a new bound in dimension~23, with
+      arbitrary-precision conic solving behind it.
+\end{enumerate}
+
+The run maps the sequence onto six gates: engine self-tests (Gate~0), the
+symbolic duality (Gate~A), the reproduction LPs (Gate~B), per-lattice Poisson
+verification (Gate~C), certifier self-tests (Gate~D), and the $d=23$ protocol
+gate (Gate~E). Everything ships: the certificate files are JSON with the exact
+rationals as integer pairs, the logs are verbatim, and the orchestrator
+re-runs end-to-end in about a minute.
+
+% ---------------------------------------------------------- section 2
+\section{The engine, corrected and hardened}
+
+\subsection{The theorem, settled from the sources}
+
+The first sortie's engine used the positive-definite Cohn--Elkies bound, and
+during this run's preparation a competing ``two-radius'' formulation ---
+$\Delta \le (s/r)^d\, f(0)/\widehat f(0)$ with $\widehat f \le 0$ off a second
+ball --- was briefly tried in its place. That form is a phantom. The
+authoritative statement, quoted in Viazovska's dimension-$8$ paper (a copy of
+which sits in the study's reference stash) as \emph{the} key result of
+Cohn--Elkies, is:
+
+\begin{quote}\small
+If $f$ is admissible, $f(x)\le 0$ for $\|x\|\ge 1$ and
+$\widehat f(y)\ge 0$ for \emph{all} $y$, then every sphere packing in
+$\mathbb{R}^d$ has density at most
+$\mbox{}\dfrac{f(0)}{\widehat f(0)}\;\operatorname{Vol} B_d(1/2)$.
+\end{quote}
+
+At the min-distance-2 normalisation used throughout the study, with the
+radial ansatz $f(x)=e^{-\pi\beta|x|^2}U(2\pi\beta|x|^2)$,
+$U(0)=1$, and its transform
+$\widehat f(y)=\beta^{-d/2}e^{-\pi|y|^2/\beta}V(2\pi|y|^2/\beta)$, the
+centre-density form reads
+\begin{equation}\label{eq:bound}
+\Delta \;\le\; \frac{f(0)}{\widehat f(0)} \;=\; \frac{\beta^{d/2}}{V(0)}.
+\end{equation}
+The two-radius trial was not wasted: a certificate built under it
+``certified'' a bound far below an achieved density, which is exactly the
+tripwire behaviour the pipeline was designed to catch, and the discrepancy
+forced the source check that settled the theorem's form. The reproduction
+sequence thus doubles as the experiment that killed the phantom formulation.
+
+\subsection{The structured certificate family}
+
+The certificate is parametrised by its \emph{structure}, not by raw
+coefficients. The P-side carries the packing-radius contact as an exact
+double root,
+\[
+U(t) \;=\; -(t-T_p)^2\, G(t), \qquad G\in\mathbb{Q}[t], \qquad
+T_p\in\mathbb{Q},\quad T_p \le 8\pi\beta,
+\]
+so $U\le 0$ on $[T_p,\infty)$ collapses exactly to $G\ge 0$ there, and the
+certified contact radius is $r^2 = T_p/(2\pi\beta)\le 4$. The dual side
+requires $V\ge 0$ on $[0,\infty)$; the sharp-style certificates additionally
+prescribe interior \emph{double zeros} at the target lattice's dual minimal
+shell, $V=\prod_i (t-\omega_i)^2 W$ with $\omega_i = 2\pi\beta\lambda^*_i$
+rational, which reduces $V\ge 0$ to $W\ge 0$ --- no excluded windows, and the
+touch-from-above curvature $V''(\omega_i)>0$ holds automatically because
+$W(\omega_i)>0$.
+
+\provenhere \textbf{Parity law.} $G>0$ on a half-line forces its leading
+coefficient positive; the Laguerre duality then gives
+$\operatorname{lc}(V)=(-1)^{m+1}\operatorname{lc}(G)$, so $V\ge 0$ everywhere
+is possible only for \emph{odd} degree $m$. The first sortie's degree ladder
+silently mixed parities; the structured family cannot.
+
+\subsection{The three walls, climbed}
+
+Each remedy answers a wall the first sortie diagnosed.
+
+\begin{ledgerbox}{Wall remedies, carried in code}
+\small
+\textbf{(i) The monomial-grid wall.} Free parameters are expanded in rational
+basis polynomials rescaled by a rational bound of their grid supremum, so
+every LP matrix entry is $O(1)$ and there is nothing for HiGHS to drop; far
+rows are normalised by $t^{m-2}$ so sign-at-scale constraints stay meaningful
+where raw values reach $10^{40}$.
+
+\textbf{(ii) The cancellation ray.} The plain unstructured grid LP is
+\emph{unbounded}: our exhibit rode it to $V(0)=1.3\times 10^{19}$ at
+$d=2$, degree~13, which would ``prove'' $\Delta\le 8\times 10^{-20}$ against
+an achieved $0.2887$. The ray is real as a numerical artifact and void as an
+exactly feasible family --- precisely the consolidation re-diagnosis, now
+demonstrated inside the pipeline rather than argued.
+
+\textbf{(iii) The certification wall.} Two-pass margins (pass one measures
+row scales, pass two enforces margins strictly above the rationalisation
+fuzz), then the scaled coordinates are rounded to dyadic rationals and the
+certificate is rebuilt \emph{exactly} over $\mathbb{Q}$. Because the
+structural conditions are preserved by the parametrisation, rounding cannot
+break what the certifier checks. A cutting-plane loop adds the certifier's
+own failure points as boosted-margin grid rows until the exact Sturm verdict
+flips to acceptance.
+\end{ledgerbox}
+
+% ---------------------------------------------------------- section 3
+\section{Gate results}
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}cXl@{}}
+\toprule
+Gate & Scope & Verdict\\
+\midrule
+0 & engine self-tests: rational Laguerre algebra, Sturm counts,
+    multiplicity audits & \textbf{PASS}\\
+A & symbolic Laguerre--Gaussian duality, basis element by basis
+    element ($d=1,2,3,4,8,24$); numeric Bessel witnesses at $10^{-15}$ & \textbf{PASS}\\
+B & certificate reproduction: structured LP, exact reconstruction, exact
+    Sturm; $5/6$ dimensions certified & \textbf{PASS}\\
+C & per-lattice Poisson identity at $40$ digits ($\mathbb{Z}$, $A_2$,
+    $D_4$, $E_8$, min distance 2) + $E_8$ shell enumeration vs
+    $240\sigma_3(n)$ & \textbf{PASS}\\
+D & certifier self-tests: even-multiplicity admission, rejection of simple
+    crossings, wrong-side touches, non-prescribed roots & \textbf{PASS}\\
+E & the $d=23$ protocol gate & \textbf{UNLOCKED + smoke}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Comparison against the published values}
+
+\certified Centre density, min-distance-2 normalisation. ``Certified'' means:
+exact rational certificate, every sign condition verified by Sturm sequences
+over $\mathbb{Q}$, contacts exactly of multiplicity two, and the bound value
+an exact rational square root (its square is shipped in the JSON).
+
+\begin{center}\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}rccllll@{}}
+\toprule
+$d$ & $m$ & certified $\Delta\le$ & published LP & achieved & ratio & tripwire\\
+\midrule
+1 & 17 & \textbf{0.550113} & 0.500000 & 0.500000 & 1.100 & OK\\
+2 & 13 & \textbf{0.382152} & 0.288675 & 0.288675 & 1.324 & OK\\
+3 & 11 & \textbf{0.391983} & 0.186140 & 0.176777 & 2.106 & OK\\
+4 & 11 & \textbf{0.337033} & 0.125000 & 0.125000 & 2.696 & OK\\
+8 & 11 & \textbf{0.271338} & 0.062500 & 0.062500 & 4.341 & OK\\
+\midrule
+23 & 9 & \textbf{28.515} (smoke) & {--} & 0.5 (achieved) & {--} & OK\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The frontier sits above the published values because the published numerics
+ran at higher polynomial degree with full optimisation budgets; the published
+column is the LP value the literature reports, not a correctness benchmark.
+What the shakedown demanded --- a valid bound produced end-to-end by our own
+machinery, never below an achieved density --- is met in every dimension
+attempted, and the $d=1$ frontier ladder shows the convergence direction
+plainly:
+\[
+m=9,\,11,\,13,\,15,\,17:\quad
+0.6026 \to 0.5708 \to 0.5568 \to 0.5519 \to 0.5501 \;\searrow\; 0.5 .
+\]
+
+\subsection{Provenance ledger}
+
+\begin{ledgerbox}{What is exact, what is numerical, what is cited}
+\small
+\textbf{Exact.} Every certificate claim: $U(0)=1$; contact multiplicities;
+$G>0$ on $[T_p,\infty)$; $W\ge 0$ on $[0,\infty)$ with prescribed double
+zeros; the bound square $\beta^{d}\,/\,V(0)^2\in\mathbb{Q}$ and its
+$40$-digit decimal. All Sturm sequences run over $\mathbb{Q}$ with
+primitive-part control.
+
+\textbf{Numerical.} The LP search itself (floats, then discarded), the
+$40$-digit Poisson evaluations (both sides agree to $\le 10^{-37}$ on four
+lattices), and the numeric Bessel witnesses for Gate~A (agreement to
+$\le 10^{-15}$, disjoint from the symbolic leg they anchor).
+
+\textbf{Cited.} The Cohn--Elkies theorem's general-packing force (checked
+against Viazovska's quotation in the reference stash; the lattice cases are
+independently re-derived inside the pipeline by Poisson summation, Gate~C).
+The exact optima at $d=8,24$ remain cited to the modular-form machinery of
+Viazovska and CKMRV; reproducing those certificates is future work, and this
+run's Gate~D is what makes their double-contact structure representable when
+that rung flies.
+\end{ledgerbox}
+
+% ---------------------------------------------------------- section 4
+\section{What the shakedown bought, and the next rung}
+
+\paragraph{Findings the study can now rely on.} First, the engine's theorem
+form is settled by the sources, and the two-radius alternative died the way
+phantoms should: by tripping a tripwire. Second, the cancellation ray is a
+grid artifact --- the consolidation re-diagnosis now has an experimental
+demonstration, not merely an argument. Third, the parity law is a structural
+fact any future degree ladder must respect. Fourth, the certifier admits even
+multiplicities without weakening its rejection power, which is the
+representational prerequisite for the $d=8,24$ sharp certificates. Fifth, the
+whole chain --- LP shape, exact reconstruction, symbolic duality, shell data,
+Poisson identity --- closes on four lattices simultaneously, which is what
+``end-to-end'' should mean.
+
+\paragraph{The next rung, in order.} (1)~Deepen the certified frontier
+(degrees $25$--$40$, longer cutting-plane budgets, $\beta$-refinement) toward
+the published six-digit values. (2)~For the hunt itself, arbitrary-precision
+conic solving (the SDPA-GMP class) or an exact rational SOS re-solve, per the
+named remedy W2. (3)~Only then the $d=23$ optimisation, under the now-unlocked
+protocol, with the smoke certificate's plumbing already proven. The phantom's
+$1.27\%$ kept guard through this sortie; the second sortie's job was to make
+sure that when the hunt resumes, it resumes on certified ground.
+
+\end{document}

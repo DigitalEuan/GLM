@@ -1,0 +1,134 @@
+{
+  "problem_id": "Challenge_40_main",
+  "fp_vector": [
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1
+  ],
+  "fp_sw": 16,
+  "fp_lattice": "Hexadecad",
+  "fp_nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506",
+  "signals": [],
+  "key_numbers": [
+    1,
+    2
+  ],
+  "kb_hits": [
+    {
+      "ubp_id": "MATH_ELEMENTARY_CHARGE_001",
+      "lexicon": "[Math: Elementary Charge], [The elementary charge (e) is the electric charge carried by a single proton, equal to exactly 1.602176634e-19 co",
+      "tags": [
+        "CHARGE",
+        "CONSTANT",
+        "ELECTROMAGNETISM",
+        "FUNDAMENTAL",
+        "HARDENED",
+        "PHYSICS",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "25/32",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "PARTICLE_HIGGS_BOSON_001",
+      "lexicon": "[Particle: Higgs Boson], [The Higgs boson is a massive scalar boson with zero spin, zero charge, and mass 125100 MeV (125.1 GeV). It is the ",
+      "tags": [
+        "BOSON",
+        "HARDENED",
+        "HIGGS",
+        "MASS_GIVING",
+        "SCALAR_BOSON",
+        "SOP_002",
+        "STANDARD_MODEL",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "117/160",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "PARTICLE_KAON_PLUS_001",
+      "lexicon": "[Particle: Kaon Plus], [The K-plus meson (kaon) is a strange meson composed of an up quark and an anti-strange quark. It has charge +1, mass",
+      "tags": [
+        "HADRON",
+        "HARDENED",
+        "KAON",
+        "MESON",
+        "SOP_002",
+        "STANDARD_MODEL",
+        "STRANGE",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "23/32",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "PARTICLE_PROTON_001",
+      "lexicon": "[Particle: Proton], [The proton is a stable baryon composed of two up quarks and one down quark (uud), bound by the strong force via gluons.",
+      "tags": [
+        "BARYON",
+        "HADRON",
+        "HARDENED",
+        "NUCLEUS",
+        "SOP_002",
+        "STABLE",
+        "STANDARD_MODEL",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "109/160",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    }
+  ],
+  "kernel_type": "formula",
+  "kernel": "import sympy as sp\n\nchi, kappa, sigma, k = sp.symbols('chi kappa sigma k', real=True)\n\ndef answer(chi, kappa, sigma, k):\n    r\"\"\"\n    Return the expression of hydrodynamic mode spectrum $\\omega(k)$ in",
+  "ubp_directive": " # Problem setup: Effective field theory is a powerful tool used to construct phenomenological models via symmetries. The method has recently been extended to dissipative systems via the Schwinger-Keldysh formalism. In this problem we will study the dissipative effective field th  [nums: [1, 2]]",
+  "bridge_result": {
+    "agreement": "UBP_ONLY",
+    "ubp_solved": true,
+    "oracle_solved": false,
+    "canonical": "1",
+    "ubp_mode": "TopologicalALU Power (Topo-Power (NRCI=1.0000))",
+    "oracle_mode": "Oracle Fail",
+    "ubp_native_sniff": {
+      "probes": [
+        {
+          "n": 1,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 2,
+          "prime": true,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        }
+      ]
+    }
+  },
+  "answer_body": "    # UBP \u00d7 CritPt: real-system attempt\n    # Lattice class : Hexadecad\n    # NRCI (problem): 0.7623\n    # Agreement     : UBP_ONLY\n    # Output arity  : 1\n    # Top KB hits   : MATH_ELEMENTARY_CHARGE_001, PARTICLE_HIGGS_BOSON_001, PARTICLE_KAON_PLUS_001\n    return 1",
+  "seconds": "27101/1000000"
+}

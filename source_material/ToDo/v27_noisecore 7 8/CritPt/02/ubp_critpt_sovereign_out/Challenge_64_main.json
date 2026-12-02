@@ -1,0 +1,62 @@
+{
+  "problem_id": "Challenge_64_main",
+  "notebook_path": "data/public_test_challenges/Challenge_64.ipynb",
+  "fp_vector": [
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0
+  ],
+  "fp_sw": 8,
+  "fp_lattice": "Octad",
+  "fp_nrci": "403444893430547524070884368918423718209681608902836667575630/529214943424193212713164429654199740969412272217383116120321",
+  "kb_hits_ids": [
+    "MOLECULE_ISOLEUCINE_001",
+    "PARTICLE_TAU_001",
+    "LAW_MINERAL_003",
+    "LAW_MESON_PION_001",
+    "PARTICLE_ALPHA_001"
+  ],
+  "return_spec": {
+    "names": [
+      "result"
+    ],
+    "types": [
+      "float"
+    ],
+    "arity": 1
+  },
+  "in_params": [],
+  "method": "Lattice-Snap numeric (phase-locked)",
+  "confidence": "1/1",
+  "phase_locked": true,
+  "answer_exprs": [
+    "5.0"
+  ],
+  "notes": [
+    "Selected n=5 via NoiseRegisterV3 Lattice Snap",
+    "NRCI=1/1",
+    "Candidates probed: 13"
+  ],
+  "seconds": "4131/500000"
+}

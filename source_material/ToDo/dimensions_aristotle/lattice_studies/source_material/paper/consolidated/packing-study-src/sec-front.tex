@@ -1,0 +1,137 @@
+% ============ Abstract + reader's guide ============
+\begin{abstract}
+\noindent
+Sphere packing is completely solved in exactly five dimensions: $1$, $2$, $3$, $8$, and $24$.
+This study was commissioned with three intentions: \emph{explore the dimension space
+and see whether 24 is in fact optimal}; \emph{map the dimensions landscape somewhat};
+and \emph{design the optimal dimensions system}. It answers by doing what an honest
+study must: it builds rulers, states conjectures the rulers can kill, and then~--- in
+two cases~--- kills them. After two rounds of attack, a consolidation pass, and a
+final consolidated edition, the study keeps three results as central and says so: the
+two falsifications, a certified carrier computation, and a tile-volume lower bound.
+
+\emph{On the first intention: is 24 optimal?} In the strongest sense, yes, and the
+proof will not expire: the CKMRV theorem settles every packing of $\R^{24}$, lattice
+or otherwise. Whether 24 is optimal \emph{among} dimensions was our own first
+conjecture, and it is false: the \emph{magic margin} $\Psi(d)$~--- the bits by which a
+dimension beats its Minkowski baseline~--- has no global maximiser (Schmidt's lower
+bound forces $\Psi(d) \to \infty$), and an achieved packing in dimension~32 already
+clears the Leech margin. What survives is sharper: an audited staircase with exactly
+one riser among the best-known densities of $d = 1, \ldots, 25$~--- the step into 24,
+by $2V_{24}/V_{23} = 1.0127$~--- forcing a dilemma, either the optimal densities
+genuinely rise into the magic dimension or a twenty-three-dimensional packing denser
+than everything ever built is waiting to be found; and a repaired programme in which
+perfection costs \emph{roundness}, not geodesy (the sup-norm plane is doubling,
+geodesic, homogeneous, and perfectly tiled by its own balls at every scale).
+
+\emph{On the second intention: the map.} The consolidated edition adds
+Section~\ref{sec:map}: the whole census of $d = 1, \ldots, 32$~--- best-known
+packings, published LP anchors, and this study's own exactly certified bounds~--- in
+one table and one figure, sorted into six classes (five exact dimensions; the
+achieved census; six non-lattice graves; the phantom-adjacent $23$; the modular
+window at $32$; the degree frontier $25$--$40$). The known landscape has one summit,
+at exactly $d = 24$, and one upward bump after it, at the modular window.
+
+\emph{On the third intention: the design system.} The repaired programme separates
+geometry, noise, resource, and performance; a tiling-duality theorem proves that
+coding constants are packing constants and that perfection is code-neutral for the
+right ball; the shaping gain acquires an exact Gaussian--uniform entropy price,
+$\tfrac12\log_2(\pi e/6) = 0.2546$ per dimension, a noise-object calculation whose
+capacity consequences consolidation deliberately leaves blank; the tile floor becomes
+a theorem in every dimension (in the plane, exactly $2\sqrt3$, the regular hexagon);
+and the study's centre of gravity is a computation it can actually certify: an
+exhaustive, machine-checked Golay--Leech carrier in which every one of the $42{,}504$
+five-coordinate observations resolves to a unique octad, every emitted Leech minimal
+vector is certified in a unimodular even lattice, and the noise model, within its
+printed tolerance, never guesses: it either decodes uniquely (correctness guaranteed
+for true error weight at most three) or returns a six-branch ambiguity certificate.
+Two closing measurements give the design system its first non-Euclidean data points:
+the Heisenberg group $H^1$ packs left-translated Kor\'anyi balls at density at least
+$\pi^2/(8\sqrt3) = 0.7123$, clearing the Assouad-matched Euclidean benchmark by the
+exact factor $8/\sqrt3 = 4.62$ (provably bounded above by $64/\pi^2$, under the
+declared normalisation contract~--- and the very tangency that certifies the stack
+proves the gauge is \emph{not} geodesic, so the packing is its own disproof of the
+draft's geodesic headline); and the laminated coin stacks carry that advantage nine
+rungs up the Heisenberg filtration $H_n$ (peaking at $16/5$, with $\E_8$ itself
+riding the stack) before the staircase strips it at the tenth~--- disjointness lifts
+through the filtration, density does not.
+
+\emph{The phantom hunt, four sorties in.} The conditional-23 dilemma is guarded by a
+pipeline built, broken, rebuilt, and finally flown past its own walls. The first
+sortie built the radial-Laguerre SOS/SDP machinery and stopped at three
+walls; consolidation re-diagnosed the decisive one (an exactly feasible ``degenerate
+ray'' would drive the Cohn--Elkies bound to zero, contradicting every achieved
+packing). The second sortie flew the prescribed reproduction sequence~--- six gates,
+all green, published-valid bounds certified end to end at $d = 1,2,3,4,8$ on exact
+rational certificates, the parity law proven in passing. The third sortie flew the
+arbitrary-precision conic rung as an exact rational vertex over GMP integers,
+tightening matched-degree bounds by $5$--$31\%$ and measuring the certification wall
+at degree $\sim 21$. The fourth sortie flew the pinned-contact rung the third had
+named: $(r, z)$ treated as free parameters, \textbf{111 exact certificates}, a
+$d{=}4$ record of $0.262035$ ($11.9\%$ deeper; the ratio to the published anchor now
+$2.00$), a $d{=}1$ $m{=}13$ record of $0.546584$, and a measured verdict at
+$d = 23$: the wall is structural~--- three prescribed contacts at degree $13$ cannot
+see the six-contact published configuration that lives near degree $27$~--- and the
+prescribed contacts themselves are load-bearing at the seventh decimal. The
+phantom's $1.27\%$ stands guard over dimension~23 still, behind an open gate on
+machinery every link of which is exactly certified.
+
+The reader should leave agreeing with our motto: a conjecture you cannot kill is a
+conjecture you have not yet met; a conjecture you have killed has paid for the
+expedition.
+\end{abstract}
+
+\vspace{4pt}
+\begin{aside}
+\textbf{How to read this paper (two lanes, one map).} The main lane is narrative: it
+assumes you enjoy mathematics but do not breathe it. The second lane lives in the
+grey boxes marked \emph{Formal Interlude}; there the prose stops apologising, every
+object gets a definition, and every theorem gets a number. The two lanes tell the
+same story, and you may switch at any crossing. Start with the map
+(Section~\ref{sec:map}) if you want the state of every dimension at a glance; read
+front to back if you want to watch the rulers get built and used. Claims are tagged
+throughout: \provenhere{} means the proof is complete and contained in this
+document; \certifiedhere{} means a machine has checked every instance and the
+checking code ships with the paper; \falsifiedhere{} means we state the conjecture,
+then refute it in the same breath; \cited{} means we lean on the literature;
+\openprob{} means nobody, including us, knows.
+\end{aside}
+
+\section*{Provenance and integrity statement}
+\addcontentsline{toc}{section}{Provenance and integrity statement}
+
+Four honesty rules govern everything that follows. First, every numerical claim was
+computed~--- not remembered~--- and the scripts accompany the text; where our early
+drafts misremembered a constant, the script won: eight times now, the latest two
+being caught by this consolidated edition itself. The map-building re-read Cohn and
+Elkies' Table~3 from the arXiv source and found that our printed published column
+had carried $0.186140$ at $d = 3$ where the source prints $0.18616$, and that the
+$d{=}4$ ratio cell had been computed against the achieved density rather than the
+published bound (Table~\ref{tab:certbounds}); the same audit caught the figures'
+achieved-census curve carrying mis-transcribed values at $d = 27, 28, 29$
+($1/\sqrt3, 2/3, 1/\sqrt3$ for the correct $1/\sqrt2, 1, 1/\sqrt2$~--- the
+laminated bounce) with the $d{=}20$ non-lattice record silently dropped, and
+corrected them against the same source. Earlier: two wrong exact pancake volumes
+($V_3$, $V_4$) that the closed-form gate rejected before they could reach print
+(Section~\ref{subsec:attackf}), a group-law convention trap in the Heisenberg audit
+that the triangle-inequality gate caught before it could harden into a theorem
+(Section~\ref{subsec:attacke}), a factor-two slip in $\Delta_{23}$ caught in print
+(Section~\ref{sec:attacks}) and two corrected in Section~\ref{sec:computation}. The
+consolidation pass then caught, by hand and by referee, a further crop that no gate
+had flagged: three trivial-margin endpoints that used $2^d$ where the definition
+says $2^{d-1}$ (Table~\ref{tab:margin}), a snowflake ``distance-set gap'' argument
+that is simply false (the snowflake's distance set is all of $[0,\infty)$; its
+nongeodesy is proved from midpoints instead), a ``degenerate feasible ray'' in the
+SDP sortie that cannot exist as described (Cohn--Elkies consistency), and a
+misattributed author (Reference~\cite{Vance11}). We print those wounds too. Second,
+the two falsifications of Sections~\ref{sec:margin} and~\ref{sec:coexist} refute
+conjectures stated in our own first draft with kill criteria attached, and the
+criteria fired; we have left the wounds visible. Third, the certified computation
+of Section~\ref{sec:computation} is reproducible from a single script with sixty
+individually logged checks; its lattice certificate imports only two classical facts
+(the two-dimensionality of weight-12 modular forms, and the Conway--Sloane
+uniqueness theorem) and proves everything else itself. Fourth, our primary source
+for the classical material is Conway and Sloane's \emph{Sphere Packings, Lattices
+and Groups}~\cite{CS99}~--- ``the bible of the subject, and, like the bible, it
+contains no proofs,'' a charge its authors defend as ``only half true.'' We cite it
+as one cites a friendly giant: often, and with care.

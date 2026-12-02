@@ -1,0 +1,269 @@
+# Exact Computational Exposition of the 3-Class Antipodal Quotient Association Scheme on the Leech Lattice Minimal Vectors
+
+## Abstract
+
+The minimal vectors of the Leech lattice are known to form an association scheme when grouped by inner product. Identifying antipodal vectors yields a natural 3-class quotient scheme on \(98{,}280\) antipodal classes. This exposition records its valencies and the first and second eigenmatrices using exact arithmetic.
+
+With minimal vectors of squared norm \(32\), the absolute inner products between distinct antipodal classes are \(0,8,16\). The corresponding relation valencies are \(46{,}575\), \(47{,}104\), and \(4{,}600\). The first eigenmatrix \(P\) displayed below has integer entries and multiplicities \(1,299,80{,}730,17{,}250\). The second eigenmatrix \(Q=|X|P^{-1}\) has noninteger entries only in the row for the orthogonality relation. The text also gives an exact inner-product formula for octad-supported minimal vectors in terms of Golay octad intersections and sign disagreements.
+
+This is an exact computational exposition of a classical scheme, not a claim to discover a new association scheme. To make the computational results independently auditable, a complete submission should include its intersection matrices or intersection numbers and code for the calculations.
+
+## 1. Introduction
+
+The Leech lattice \(\Lambda_{24}\) is the unique even unimodular rootless lattice in dimension \(24\). Under the scaling used here, its \(196{,}560\) minimal vectors have squared norm \(32\).
+
+The minimal vectors, grouped by their inner products, are known to form an association scheme. Cohn and Kumar discuss this structure in their work on the Leech lattice’s optimality and uniqueness; the underlying theory goes back to the literature on spherical codes and designs. The scheme studied here is the natural quotient obtained by identifying each vector \(v\) with \(-v\). Accordingly, the contribution claimed here is explicit exact tabulation and verification, not discovery of the scheme.
+
+## 2. The antipodal quotient scheme
+
+Let
+
+\[
+
+\Omega=\{v\in\Lambda_{24}:\langle v,v\rangle=32\},\qquad
+
+X=\Omega/\{v\sim -v\}.
+
+\]
+
+Then \(|X|=98{,}280\). For \(x=\{u,-u\}\) and \(y=\{v,-v\}\), define
+
+\[
+
+\iota(x,y)=\frac{|\langle u,v\rangle|}{8}.
+
+\]
+
+This is well defined, since changing either representative’s sign does not change the absolute inner product.
+
+For distinct classes, \(\iota\) takes the values \(0,1,2\); for the same class it is \(4\). Define \(A_0\) to be the identity relation, and let \(A_1,A_2,A_3\) correspond, respectively, to \(\iota=1,0,2\). Their valencies are
+
+\[
+
+k_0=1,\qquad k_1=46{,}575,\qquad k_2=47{,}104,\qquad k_3=4{,}600,
+
+\]
+
+and \(1+46{,}575+47{,}104+4{,}600=98{,}280\).
+
+The scheme is the antipodal fusion of the relations obtained from the signed minimal-vector scheme by identifying opposite vectors and fusing opposite inner-product classes.
+
+## 3. First eigenmatrix
+
+Use the convention that the rows of \(P\) index primitive eigenspaces and its columns index adjacency matrices \(A_0,A_1,A_2,A_3\). The proposed first eigenmatrix and multiplicities are
+
+\[
+
+P=
+
+\begin{pmatrix}
+
+1&46575&47104&4600\\
+
+1&-2025&1024&1000\\
+
+1&-45&64&-20\\
+
+1&243&-320&76
+
+\end{pmatrix},
+
+\qquad
+
+(m_0,m_1,m_2,m_3)=(1,299,80730,17250).
+
+\]
+
+The multiplicities sum to \(98{,}280\). The column orthogonality checks are
+
+\[
+
+\sum_{t=0}^{3}m_t P_{t,i}^{\,2}=98{,}280\,k_i
+
+\qquad (i=0,1,2,3).
+
+\]
+
+The eigenvalues of \(A_1\) listed in this matrix are \(46{,}575,-2{,}025,-45,243\). **The characteristic polynomial consistent with those four eigenvalues is**
+
+\[
+
+\begin{aligned}
+
+\chi_{A_1}(x)
+
+&=(x-46575)(x+2025)(x+45)(x-243)\\
+
+&=x^4-44748x^3-85504410x^2\\
+
+&\quad+19161400500x+1031327690625.
+
+\end{aligned}
+
+\]
+
+The earlier version’s polynomial did not factor into the eigenvalues it listed; its \(x^2\), \(x\), and constant coefficients were incorrect. The corrected polynomial should be checked against the actual intersection matrix \(L_1\), which should be supplied alongside the manuscript.
+
+## 4. Second eigenmatrix
+
+With rows indexed by relations and columns by primitive idempotents, the second eigenmatrix is
+
+\[
+
+Q=98{,}280\,P^{-1}
+
+=
+
+\begin{pmatrix}
+
+1&299&80730&17250\\
+
+1&-13&-78&90\\
+
+1&\frac{13}{2}&\frac{1755}{16}&-\frac{1875}{16}\\
+
+1&65&-351&285
+
+\end{pmatrix}.
+
+\]
+
+It satisfies the entrywise duality relation
+
+\[
+
+Q_{i,t}=\frac{m_tP_{t,i}}{k_i}.
+
+\]
+
+In particular, the fractional entries in the \(A_2\) row follow directly:
+
+\[
+
+\frac{299\cdot1024}{47104}=\frac{13}{2},\qquad
+
+\frac{80730\cdot64}{47104}=\frac{1755}{16},\qquad
+
+\frac{17250\cdot(-320)}{47104}=-\frac{1875}{16}.
+
+\]
+
+The valency \(k_2=47{,}104=2^{11}\cdot23\) accounts for these denominators after cancellation. More precisely, the numerator \(299\cdot1024\) has \(2\)-adic valuation \(10\), while the other two numerators have valuation \(7\); the denominator has valuation \(11\). Thus the reduced denominators are \(2\) and \(16\), respectively. The first version misstated the first numerator’s valuation as \(9\); it is \(10\).
+
+This calculation establishes that \(P\) is integral and \(Q\) is not. It does not by itself establish a broader structural theorem about why such integrality patterns occur.
+
+## 5. Krein parameters
+
+Under the conventions above, the Krein parameters are
+
+\[
+
+q^u_{s,t}=
+
+\frac{m_sm_t}{|X|}
+
+\sum_{i=0}^{3}
+
+\frac{P_{s,i}P_{t,i}P_{u,i}}{k_i^2},
+
+\qquad
+
+E_s\circ E_t=\frac1{|X|}\sum_{u=0}^{3}q^u_{s,t}E_u.
+
+\]
+
+They obey \(q^u_{s,t}=q^u_{t,s}\) and \(q^u_{0,t}=\delta_{t,u}\).
+
+There are \(64\) ordered triples \((s,t,u)\) in total. The subset with \(s,t,u>0\) has \(27\) triples, not \(48\). Any claim about a different count of “nontrivial” parameters should define that subset explicitly.
+
+The previously reported examples include
+
+\[
+
+q^1_{1,1}=\frac{115}{16},\qquad
+
+q^2_{1,1}=\frac{1575}{16},\qquad
+
+q^3_{1,1}=\frac{425}{16},
+
+\]
+
+and
+
+\[
+
+q^2_{2,2}=\frac{465525}{7},\qquad
+
+q^3_{2,2}=\frac{80625}{76},\qquad
+
+q^3_{3,3}=\frac{491625}{224}.
+
+\]
+
+An exhaustive nonnegativity claim should be accompanied by the complete computed parameter table, or by code that generates and checks all parameters exactly. The denominators cannot be attributed to the factorization of \(|X|\) alone: the formula also involves the valencies \(k_i\), and one reported denominator, \(76\), contains a factor \(19\).
+
+## 6. Octad-supported vectors
+
+Let \(\mathcal C_{24}\) be the extended binary Golay code, and let \(M_A,M_B\) be octad supports. Consider vectors supported on an octad of the form
+
+\[
+
+v_A=\sum_{j\in M_A}s_A(j)e_j,\qquad
+
+v_B=\sum_{j\in M_B}s_B(j)e_j,
+
+\qquad s_A(j),s_B(j)\in\{\pm2\},
+
+\]
+
+where \(e_j\) are orthonormal coordinate vectors. Each such vector has squared norm \(32\). The manuscript should specify the chosen Leech-lattice construction and justify that the stated sign constraint makes these vectors members of \(\Lambda_{24}\).
+
+Let \(m=|M_A\cap M_B|\), and let \(d\) be the number of coordinates in the overlap at which the signs disagree. Only overlapping coordinates contribute to the inner product, so
+
+\[
+
+\langle v_A,v_B\rangle
+
+=4(m-d)-4d
+
+=4(m-2d).
+
+\]
+
+For the invariant \(\iota=|\langle v_A,v_B\rangle|/8\), this gives
+
+\[
+
+\boxed{\displaystyle
+
+\iota(v_A,v_B)=\frac{|m-2d|}{2}.}
+
+\]
+
+For all-plus signs, \(d=0\), so intersections of size \(0,2,4\) give invariants \(0,1,2\), respectively. When \(M_A=M_B\), intersection size \(8\) gives invariant \(4\) for all-plus signs. More generally, the invariant is \(4\) exactly when the two vectors determine the same antipodal class; the manuscript should not describe every pair with overlap \(8\) as identical without also accounting for their signs.
+
+## 7. Exact computation and reproducibility
+
+The calculations described here use integer and rational arithmetic rather than floating-point approximations. That is appropriate for exact eigenvalues, matrix inversion, and Krein parameter checks. “Absolute Exactness Protocol” is a label for this computational practice, not an independent mathematical result.
+
+For the computations to be independently reproducible, include:
+
+- the intersection numbers or the full intersection matrices \(L_i\), with the convention used to define their entries;
+
+- the exact inputs and steps used to obtain \(P\), \(Q\), and the multiplicities;
+
+- the complete Krein-parameter results and a script or appendix that verifies them.
+
+Without those materials, the tables and exhaustive-computation claims are reported results rather than independently auditable proofs.
+
+## 8. Conclusion
+
+The antipodal quotient on the \(98{,}280\) classes of minimal Leech-lattice vectors is a natural 3-class association scheme arising from a classical structure. The displayed \(P\) and \(Q\) give an explicit exact tabulation, and the octad-supported inner-product calculation gives the stated invariant formula. The corrected characteristic polynomial is essential: it is the polynomial that actually factors into the four listed \(A_1\) eigenvalues. A complete, reproducible account should provide the intersection matrices and the exact computation supporting the Krein claims.
+
+## References
+
+Cohn, H. and Kumar, A. “Optimality and Uniqueness of the Leech Lattice among Lattices.” *Annals of Mathematics* 170 (2009), 1003–1050.
+
+Delsarte, P., Goethals, J. M., and Seidel, J. J. “Spherical Codes and Designs.” *Geometriae Dedicata* 6 (1977), 363–388.
+
+**Important:** this revision fixes the displayed polynomial, but the polynomial must still be verified against the actual \(L_1\) matrix. The draft does not include that matrix or the full Krein output, so I have not presented those computations as independently verified.

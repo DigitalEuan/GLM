@@ -1,0 +1,321 @@
+{
+  "N": 2996,
+  "P": 428,
+  "baseline": 0.14285714285714285,
+  "nrci24": {
+    "correlation_with_prime": -0.026512789910548385,
+    "best_threshold": 0.6813796908424689,
+    "direction": "le",
+    "balanced_acc": 0.5169392523364486,
+    "sensitivity": 0.8387850467289719,
+    "specificity": 0.19509345794392524
+  },
+  "snap_weight": {
+    "correlation_with_prime": 0.025062375587632003,
+    "best_threshold": 12,
+    "direction": "ge",
+    "balanced_acc": 0.5169392523364486,
+    "sensitivity": 0.8387850467289719,
+    "specificity": 0.19509345794392524
+  },
+  "snap_dist": {
+    "correlation_with_prime": 0.05956248327137523,
+    "best_threshold": 7,
+    "direction": "ge",
+    "balanced_acc": 0.6002725856697819,
+    "sensitivity": 0.5630841121495327,
+    "specificity": 0.6374610591900312
+  },
+  "tpe": {
+    "correlation_with_prime": -0.019728526521209745,
+    "best_threshold": 5,
+    "direction": "le",
+    "balanced_acc": 0.5689252336448598,
+    "sensitivity": 0.5093457943925234,
+    "specificity": 0.6285046728971962
+  },
+  "tpe5": {
+    "correlation_with_prime": -0.021865010950810126,
+    "best_threshold": 5,
+    "direction": "le",
+    "balanced_acc": 0.5771028037383177,
+    "sensitivity": 0.5233644859813084,
+    "specificity": 0.6308411214953271
+  },
+  "curvature": {
+    "correlation_with_prime": -0.014707746711015397,
+    "best_threshold": 0.007773564599327876,
+    "direction": "le",
+    "balanced_acc": 0.5167445482866043,
+    "sensitivity": 0.37616822429906543,
+    "specificity": 0.6573208722741433
+  },
+  "sov_ratio": {
+    "correlation_with_prime": -0.08318028851923857,
+    "best_threshold": 0.9901948429735654,
+    "direction": "le",
+    "balanced_acc": 0.5915109034267912,
+    "sensitivity": 0.5630841121495327,
+    "specificity": 0.6199376947040498
+  },
+  "atomic12": {
+    "n_pos": 1317,
+    "p_prime_given_pos": 0.29233105542900534,
+    "n_neg": 1679,
+    "p_prime_given_neg": 0.02561048243001787
+  },
+  "sovereign": {
+    "n_pos": 1606,
+    "p_prime_given_pos": 0.11643835616438356,
+    "n_neg": 1390,
+    "p_prime_given_neg": 0.17338129496402876
+  },
+  "zeolla_band": {
+    "-1": {
+      "count": 500,
+      "primes": 221,
+      "p_prime": 0.442
+    },
+    "0": {
+      "count": 1997,
+      "primes": 0,
+      "p_prime": 0.0
+    },
+    "1": {
+      "count": 499,
+      "primes": 207,
+      "p_prime": 0.4148296593186373
+    }
+  },
+  "mod30_residues": {
+    "0": {
+      "count": 100,
+      "primes": 0,
+      "p_prime": 0.0
+    },
+    "1": {
+      "count": 99,
+      "primes": 50,
+      "p_prime": 0.5050505050505051
+    },
+    "2": {
+      "count": 99,
+      "primes": 0,
+      "p_prime": 0.0
+    },
+    "3": {
+      "count": 99,
+      "primes": 0,
+      "p_prime": 0.0
+    },
+    "4": {
+      "count": 99,
+      "primes": 0,
+      "p_prime": 0.0
+    },
+    "5": {
+      "count": 100,
+      "primes": 1,
+      "p_prime": 0.01
+    },
+    "6": {
+      "count": 100,
+      "primes": 0,
+      "p_prime": 0.0
+    },
+    "7": {
+      "count": 100,
+      "primes": 55,
+      "p_prime": 0.55
+    },
+    "8": {
+      "count": 100,
+      "primes": 0,
+      "p_prime": 0.0
+    },
+    "9": {
+      "count": 100,
+      "primes": 0,
+      "p_prime": 0.0
+    },
+    "10": {
+      "count": 100,
+      "primes": 0,
+      "p_prime": 0.0
+    },
+    "11": {
+      "count": 100,
+      "primes": 53,
+      "p_prime": 0.53
+    },
+    "12": {
+      "count": 100,
+      "primes": 0,
+      "p_prime": 0.0
+    },
+    "13": {
+      "count": 100,
+      "primes": 54,
+      "p_prime": 0.54
+    },
+    "14": {
+      "count": 100,
+      "primes": 0,
+      "p_prime": 0.0
+    },
+    "15": {
+      "count": 100,
+      "primes": 0,
+      "p_prime": 0.0
+    },
+    "16": {
+      "count": 100,
+      "primes": 0,
+      "p_prime": 0.0
+    },
+    "17": {
+      "count": 100,
+      "primes": 56,
+      "p_prime": 0.56
+    },
+    "18": {
+      "count": 100,
+      "primes": 0,
+      "p_prime": 0.0
+    },
+    "19": {
+      "count": 100,
+      "primes": 48,
+      "p_prime": 0.48
+    },
+    "20": {
+      "count": 100,
+      "primes": 0,
+      "p_prime": 0.0
+    },
+    "21": {
+      "count": 100,
+      "primes": 0,
+      "p_prime": 0.0
+    },
+    "22": {
+      "count": 100,
+      "primes": 0,
+      "p_prime": 0.0
+    },
+    "23": {
+      "count": 100,
+      "primes": 55,
+      "p_prime": 0.55
+    },
+    "24": {
+      "count": 100,
+      "primes": 0,
+      "p_prime": 0.0
+    },
+    "25": {
+      "count": 100,
+      "primes": 0,
+      "p_prime": 0.0
+    },
+    "26": {
+      "count": 100,
+      "primes": 0,
+      "p_prime": 0.0
+    },
+    "27": {
+      "count": 100,
+      "primes": 0,
+      "p_prime": 0.0
+    },
+    "28": {
+      "count": 100,
+      "primes": 0,
+      "p_prime": 0.0
+    },
+    "29": {
+      "count": 100,
+      "primes": 56,
+      "p_prime": 0.56
+    }
+  },
+  "two_gates": [
+    {
+      "name": "Zeolla band only (n in 6k\u00b11)",
+      "tp": 428,
+      "fp": 571,
+      "tn": 1997,
+      "fn": 0,
+      "sensitivity": 1.0,
+      "specificity": 0.7776479750778816,
+      "precision": 0.42842842842842843,
+      "accuracy": 0.8094125500667557
+    },
+    {
+      "name": "Zeolla + Noumenal Atomic12",
+      "tp": 385,
+      "fp": 502,
+      "tn": 2066,
+      "fn": 43,
+      "sensitivity": 0.8995327102803738,
+      "specificity": 0.8045171339563862,
+      "precision": 0.43404735062006766,
+      "accuracy": 0.818090787716956
+    },
+    {
+      "name": "Zeolla + low TPE (<=4)",
+      "tp": 61,
+      "fp": 63,
+      "tn": 2505,
+      "fn": 367,
+      "sensitivity": 0.1425233644859813,
+      "specificity": 0.9754672897196262,
+      "precision": 0.49193548387096775,
+      "accuracy": 0.8564753004005341
+    },
+    {
+      "name": "Mod30 coprime residues only",
+      "tp": 427,
+      "fp": 372,
+      "tn": 2196,
+      "fn": 1,
+      "sensitivity": 0.9976635514018691,
+      "specificity": 0.8551401869158879,
+      "precision": 0.5344180225281602,
+      "accuracy": 0.8755006675567423
+    },
+    {
+      "name": "Mod30 coprime + Noumenal Atomic12",
+      "tp": 384,
+      "fp": 331,
+      "tn": 2237,
+      "fn": 44,
+      "sensitivity": 0.897196261682243,
+      "specificity": 0.8711059190031153,
+      "precision": 0.5370629370629371,
+      "accuracy": 0.8748331108144193
+    },
+    {
+      "name": "Mod30 coprime + low TPE",
+      "tp": 60,
+      "fp": 39,
+      "tn": 2529,
+      "fn": 368,
+      "sensitivity": 0.14018691588785046,
+      "specificity": 0.9848130841121495,
+      "precision": 0.6060606060606061,
+      "accuracy": 0.8641522029372497
+    },
+    {
+      "name": "Light Golay codeword (w<=12) + Zeolla",
+      "tp": 342,
+      "fp": 463,
+      "tn": 2105,
+      "fn": 86,
+      "sensitivity": 0.7990654205607477,
+      "specificity": 0.8197040498442367,
+      "precision": 0.4248447204968944,
+      "accuracy": 0.8167556742323098
+    }
+  ]
+}

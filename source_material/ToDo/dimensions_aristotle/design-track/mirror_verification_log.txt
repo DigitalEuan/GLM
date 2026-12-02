@@ -1,0 +1,102 @@
+VERIFICATION LOG — mirror_benchmark.py (Sextet Mirror)
+Arithmetic: exact integers over F_2. No floats, no random, no rounding, no numpy.
+
+Provenance classes: EXH exhaustive enumeration (scope stated); CERT exact certificate check; THM proof; EMP deterministic instrumented measurement; FORMAL claimed nowhere.
+
+[PASS] M0a  (CERT + EXH)
+      claim: reconstruction: g(x) divides x^23+1 over F_2 and the code has 4096 words with weight enumerator {0:1, 8:759, 12:2576, 16:759, 24:1}
+      scope: exact polynomial division; all 4096 codewords
+
+[PASS] M0b  (EXH)
+      claim: reconstruction: G24 self-dual with minimum distance 8
+      scope: all 144 row pairs; all 4095 nonzero codewords
+
+[PASS] M0c  (EXH)
+      claim: reconstruction: coset census {0:1, 1:24, 2:276, 3:2024, 4:1771}; every weight-4 coset has EXACTLY 6 leaders
+      scope: all 12951 vectors of weight <= 4
+
+[PASS] M1  (EXH)
+      claim: sextet partitions: each of the 1771 sextets partitions the 24 coordinates into six pairwise-disjoint tetrads — every coordinate lies in EXACTLY one tetrad (cover count = 1 for all 24 coordinates, all 1771 sextets)
+      scope: 1771 sextets x 24 coordinates
+
+[PASS] M2  (EXH)
+      claim: tetrad factorization: the 1771x6 = 10626 = C(24,4) tetrads of the sextet system are pairwise DISTINCT — the mirror catalog is a factorization of all 4-subsets of [24] into 1771 classes of 6, each class a partition of [24]
+      scope: all 10626 tetrads
+
+[PASS] M3a  (EXH)
+      claim: mirror decode coverage: every one of the 10626 weight-4 words is contained (as a tetrad) in the sextet its syndrome selects; 10,626/10,626
+      scope: all 10626 weight-4 vectors
+
+[PASS] M3b  (EXH)
+      claim: independent check: the mirror's rebuilt catalog matches the DELIVERED coset_catalog.csv row-by-row (4096 rows: syndrome, min leader weight, leader count, sextet id, leader masks)
+      scope: 4096 catalog rows x 5 fields
+
+[PASS] M4a  (EXH)
+      claim: octad-profile invariants: for ALL 759x1771 = 1344189 (octad, sextet) pairs the six intersections sum to 8, and every pairwise sum a_i + a_j is even (doubly-even certificate of the mirror's algebra)
+      scope: 1344189 profiles x 15 pairs
+
+[PASS] M4b  (EXH + THM)
+      claim: profile (4,4) count is EXACTLY 15 per sextet (the 15 pairwise tetrad unions are octads — the mirror re-certifies the sextet algebra from the profile side); no other profile containing a 4 exists (every octad through a tetrad is a tetrad-pair union, since exactly 5 = 759*70/10626 octads contain a given tetrad)
+      scope: 1771 sextets; per-sextet profile counts
+
+[PASS] M5  (EXH)
+      claim: paired handoff: primary (unique region, wt <= 3: the word is its own unique leader) and mirror (negative space, wt = 4: six-way sextet) partition the bounded-corruption model — 2325 + 1771 = 4096 cosets, disjoint, no word outside both; within the wt<=4 model the pair returns a unique nearest candidate or the complete nearest-candidate set (outside it, miscorrection remains possible — measured in DS-3)
+      scope: all 12951 workload words
+
+[PASS] M6a  (EXH)
+      claim: rho (C_23 generator) permutes the 1771 sextets: the mirror catalog is closed under the code automorphism (independence of the ambiguity structure from the symmetry)
+      scope: all 1771 sextets
+
+[PASS] M6b  (EXH)
+      claim: orbit census of rho on the 1771 sextets: orbit lengths {23: 77} (all divide 23, as required for a C_23 action)
+      scope: orbit decomposition of 1771 sextets
+
+[PASS] M6c  (EXH)
+      claim: label coherence: following a tetrad's canonical label around a full 23-step orbit returns to the starting sextet and label (the mirror's branch labels are well-defined along symmetry orbits)
+      scope: all 1771 sextets (orbit traversal each)
+
+[PASS] M6d  (EXH)
+      claim: profile constancy within orbits: sextets in the same C_23 orbit have IDENTICAL octad-profile count vectors (equivariance of the structure layer)
+      scope: 77 orbits
+
+[PASS] M7a  (EXH)
+      claim: mirror-native Arm A: the 3-query non-adaptive parity protocol (query matrix with 6 distinct columns, one coordinate per participating tetrad) identifies the true tetrad in all 10626 = 1771x6 cases; 3 observations, 3 bits, 1 round, 9 touches — meets the ceil(log2 6) = 3-bit floor
+      scope: 1771 sextets x 6 hypotheses x 3 queries
+
+[PASS] M7b  (EXH + THM)
+      claim: mirror-native Arm B: worst case EXACTLY 5 coordinate reveals for every sextet (adversary both directions — optimal in family, 2 above the information floor: structural, per O5)
+      scope: 1771 sextets
+
+[PASS] M7c  (EXH)
+      claim: mirror-native Arm C: every branch label (0..5) of every sextet carries an exact certificate (syn(tetrad) = syndrome, wt = 4); 0 observations, 3 transmitted bits; membership is independently checkable (certificate = compatibility, not truth; the true branch needs an observation or a trusted label source)
+      scope: 1771 sextets x 6 labels
+
+[PASS] M7d  (EXH)
+      claim: independent check: the mirror's re-measured clarification arms match the DELIVERED clarification_costs.csv row-by-row (1771 rows x 8 cost fields + leaders + syndromes)
+      scope: 1771 CSV rows
+
+[PASS] M8a  (EXH)
+      claim: negative-space weight atlas: the exact weight census of the mirror region (7254016 words) and of the unique region (9523200 words) sum to C(24,w) at EVERY weight 0..24 (the two regions partition the space, weight by weight)
+      scope: 4096 cosets x 4096 codewords = 16777216 words
+
+[PASS] M8b  (EXH + THM)
+      claim: the mirror's deep structure: the negative space contains EXACTLY 113344 weight-6 words (THM: a weight-6 coset word c + e arises exactly when c is an octad with |c n T| = 3 for T = supp(e); the count is measured exhaustively here)
+      scope: 1771 cosets x 4096 codewords
+
+[PASS] M8c  (EXH)
+      claim: coset-uniformity: all 1771 ambiguous cosets share the SAME weight distribution w4:6, w6:64, w8:360, w10:960, w12:1316, w14:960, w16:360, w18:64, w20:6 (the negative space is homogeneous — consistent with M2's factorization, measured here)
+      scope: 1771 cosets x 4096 codewords
+
+[PASS] M9  (EMP)
+      claim: mirror cost accounting (exact counters): per-decode 75 ops over the full workload (remainder 10626); weight-4 decodes add the sextet-card construction (6 tetrad deranks, ~178 ops each at 50-sextet sample); storage encodings: raw 357424 bits, combinatorial 251164 bits, factored 121881 bits; the STRUCTURE LAYER (factorization, profiles, orbits, label coherence) costs ZERO stored bits — it is derived from the syndrome and the catalog on demand
+      scope: 12951 workload words, instrumented; storage = fixed naive encodings
+
+TOTAL: 22 / 22 checks passed
+
+Negative space: 1771/4096 cosets = 43.2373% of the bounded-corruption scenario space (exact 1771/4096).
+Octad-profile census (over 1344189 pairs): {'(4, 4)': 26565, '(3, 1, 1, 1, 1, 1)': 680064, '(2, 2, 2, 2)': 637560}
+C_23 orbit census: {23: 77} (77 orbits)
+Per-coset weight distribution: {'w4': 6, 'w6': 64, 'w8': 360, 'w10': 960, 'w12': 1316, 'w14': 960, 'w16': 360, 'w18': 64, 'w20': 6}
+Mirror-region weight atlas: {'w4': 10626, 'w6': 113344, 'w8': 637560, 'w10': 1700160, 'w12': 2330636, 'w14': 1700160, 'w16': 637560, 'w18': 113344, 'w20': 10626}
+Storage encodings (bits): {'mirror_raw_bits': 357424, 'mirror_combinatorial_bits': 251164, 'mirror_factored_bits': 121881, 'structure_layer_bits': 0}
+Ops per mirror decode (workload average, exact): 75 r10626

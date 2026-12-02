@@ -1,0 +1,73 @@
+{
+  "problem_id": "Challenge_20_main",
+  "notebook_path": "data/public_test_challenges/Challenge_20.ipynb",
+  "fp_vector": [
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "fp_sw": 8,
+  "fp_lattice": "Octad",
+  "fp_nrci": "403444893430547524070884368918423718209681608902836667575630/529214943424193212713164429654199740969412272217383116120321",
+  "kb_hits_ids": [
+    "PARTICLE_ALPHA_001",
+    "MOLECULE_OXYGEN_GAS_001",
+    "PARTICLE_QUARK_UP_001",
+    "MOLECULE_ISOLEUCINE_001",
+    "MOLECULE_LYSINE_001"
+  ],
+  "return_spec": {
+    "names": [
+      "omega_t",
+      "g"
+    ],
+    "types": [
+      "float",
+      "float"
+    ],
+    "arity": 2
+  },
+  "in_params": [
+    "a",
+    "b",
+    "rho",
+    "k",
+    "epsilon_r",
+    "P_0",
+    "w_0",
+    "R"
+  ],
+  "method": "typed_default (no ALU route matched)",
+  "confidence": "0/1",
+  "phase_locked": false,
+  "answer_exprs": [
+    "0.0",
+    "0.0"
+  ],
+  "notes": [
+    "No route produced a Phase-Locked answer.",
+    "Returning typed defaults so the file is still grader-runnable."
+  ],
+  "seconds": "3629/200000"
+}

@@ -1,0 +1,214 @@
+{
+  "problem_id": "Challenge_3_main",
+  "fp_vector": [
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1
+  ],
+  "fp_sw": 8,
+  "fp_lattice": "Octad",
+  "fp_nrci": "403444893430547524070884368918423718209681608902836667575630/529214943424193212713164429654199740969412272217383116120321",
+  "signals": [
+    "anti-de Sitter spacetime",
+    "black hole event horizon"
+  ],
+  "key_numbers": [
+    2,
+    0,
+    1
+  ],
+  "kb_hits": [
+    {
+      "ubp_id": "MATH_PROTON_MASS_001",
+      "lexicon": "[Math: Proton Mass], [The proton mass (mp) is a fundamental physical constant equal to 1.67262192369e-27 kilograms or 938.272 MeV/c^2. It is",
+      "tags": [
+        "CONSTANT",
+        "FUNDAMENTAL",
+        "HARDENED",
+        "MASS",
+        "PHYSICS",
+        "PROTON",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "25/32",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_COSMO_003",
+      "lexicon": "[The Law of the Event Horizon Filter], [The Event Horizon is a parity-selective membrane; Hawking radiation is not random noise but a geomet",
+      "tags": [
+        "BLACK_HOLE",
+        "COSMOLOGY",
+        "FILTER",
+        "HARDENED",
+        "HAWKING_RADIATION",
+        "IMPERATIVE",
+        "PARITY_BIAS",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "V4.2.6"
+      ],
+      "resonance": "29/40",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "LAW_MATH_PHIP_PI",
+      "lexicon": "[The Recursive Power Operator (phi^pi)], [The constant phi raised to the power of pi functions as a high-resonance logic gate. It facilitate",
+      "tags": [
+        "HARDENED",
+        "IMPERATIVE",
+        "LOGIC_GATE",
+        "MATH",
+        "OPERATOR",
+        "PHI_PI",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "VERIFIED"
+      ],
+      "resonance": "23/32",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_LANG_006",
+      "lexicon": "[The Law of the Jera Constant], [The Jera Constant (240\u00b0) is the primary OnBit clock operator; it generates a zero-tension 3-step rhythmic a",
+      "tags": [
+        "CLOCK",
+        "CONSTANT",
+        "HARDENED",
+        "IMPERATIVE",
+        "JERA",
+        "LANGUAGE",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "23/32",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_RESOLUTION_GAP_001",
+      "lexicon": "[Law: The Resolution Gap (RG)], The fundamental mismatch between logarithmic growth (phi) and circular closure (pi). It acts as the primary ",
+      "tags": [
+        "ENSO",
+        "FRICTION",
+        "HARDENED",
+        "IMPERATIVE",
+        "RESOLUTION_GAP",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "111/160",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_STABILITY_SINK_001",
+      "lexicon": "[Law of the Stability Sink (The 3.0 Horizon)], [The 'Ground State' of the 24-bit substrate is the Weight-0 Void, possessing a Stability Inde",
+      "tags": [
+        "HARDENED",
+        "IMPERATIVE",
+        "ONTOLOGY",
+        "PHYSICS",
+        "PI",
+        "SOP_002",
+        "STABILITY",
+        "TOPOLOGICAL_V8",
+        "VOID"
+      ],
+      "resonance": "13/20",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "ELEM_Sb_051",
+      "lexicon": "[Element: Antimony (Sb)], [Antimony (Z=51). A Solid (Phase 3) with Other/Unknown potential. Valence 5. Tension: 4. A Metalloid element in pe",
+      "tags": [
+        "ANTIMONY",
+        "ELEMENT",
+        "HARDENED",
+        "METALLOID",
+        "PERIOD_5",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "293/480",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_SEMANTIC_STACK_001",
+      "lexicon": "[The Law of the Semantic Stack], [Meaning is a hierarchical stack: The Base (6-bit layer) provides ontological grounding, the Concept (12-bi",
+      "tags": [
+        "BASE",
+        "CONCEPT",
+        "HARDENED",
+        "HIERARCHY",
+        "IDEA",
+        "IMPERATIVE",
+        "SEMANTICS",
+        "SOP_002",
+        "STACK",
+        "TOPOLOGICAL_V8",
+        "V4.3"
+      ],
+      "resonance": "289/480",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    }
+  ],
+  "kernel_type": "formula",
+  "kernel": "import sympy as sp\n\nm, r0, eta = sp.symbols('m r0 eta', positive=True)\n\ndef answer(m, eta, r0):\n    r\"\"\"\n    Return expression of the one-point function\n\n    Inputs\n    ----------\n    m: sympy.Symbol,",
+  "ubp_directive": "# Problem setup: In the AdS$_3$/BCFT$_2$ correspondence, consider a setup where the bulk black hole geometry\u2014characterized by an inverse temperature $\\beta = \\frac{2\\pi}{r_0}$\u2014is given by \\begin{equation} ds^2=f(r)d\\tau_E^2+\\frac{dr^2}{f(r)}+r^2 d\\phi^2, \\qquad f(r)=r^2-r_0^2, \\e  [signals: anti-de Sitter spacetime, black hole event horizon]  [nums: [2, 0, 1]]",
+  "bridge_result": {
+    "agreement": "CONFLICT",
+    "ubp_solved": true,
+    "oracle_solved": true,
+    "canonical": "[0]",
+    "ubp_mode": "TopologicalALU Power (Topo-Power (NRCI=1.0000))",
+    "oracle_mode": "Oracle SymPy (solve)",
+    "ubp_native_sniff": {
+      "probes": [
+        {
+          "n": 2,
+          "prime": true,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 0,
+          "prime": false,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 1,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        }
+      ]
+    }
+  },
+  "answer_body": "    # UBP \u00d7 CritPt: real-system attempt\n    # Lattice class : Octad\n    # NRCI (problem): 0.6814\n    # Agreement     : CONFLICT\n    # Output arity  : 1\n    # Top KB hits   : MATH_PROTON_MASS_001, LAW_COSMO_003, LAW_MATH_PHIP_PI\n    return [0]",
+  "seconds": "143/5000"
+}

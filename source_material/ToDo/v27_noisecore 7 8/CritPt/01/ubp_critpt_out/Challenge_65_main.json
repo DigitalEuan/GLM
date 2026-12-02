@@ -1,0 +1,134 @@
+{
+  "problem_id": "Challenge_65_main",
+  "fp_vector": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1
+  ],
+  "fp_sw": 12,
+  "fp_lattice": "Dodecad",
+  "fp_nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+  "signals": [],
+  "key_numbers": [
+    1,
+    2
+  ],
+  "kb_hits": [
+    {
+      "ubp_id": "PARTICLE_PROTON_001",
+      "lexicon": "[Particle: Proton], [The proton is a stable baryon composed of two up quarks and one down quark (uud), bound by the strong force via gluons.",
+      "tags": [
+        "BARYON",
+        "HADRON",
+        "HARDENED",
+        "NUCLEUS",
+        "SOP_002",
+        "STABLE",
+        "STANDARD_MODEL",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "123/160",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "PARTICLE_QUARK_UP_001",
+      "lexicon": "[Particle: Up Quark], [The up quark is a first-generation quark with charge +2/3 and mass ~2.2 MeV. It is one of the two lightest quarks and",
+      "tags": [
+        "FERMION",
+        "FIRST_GENERATION",
+        "HARDENED",
+        "QUARK",
+        "SOP_002",
+        "STANDARD_MODEL",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "121/160",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "PARTICLE_HIGGS_BOSON_001",
+      "lexicon": "[Particle: Higgs Boson], [The Higgs boson is a massive scalar boson with zero spin, zero charge, and mass 125100 MeV (125.1 GeV). It is the ",
+      "tags": [
+        "BOSON",
+        "HARDENED",
+        "HIGGS",
+        "MASS_GIVING",
+        "SCALAR_BOSON",
+        "SOP_002",
+        "STANDARD_MODEL",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "359/480",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_FIELD_TOPOLOGY_001",
+      "lexicon": "[The Law of Discrete Field Topology], [A physical field is the spatial distribution of parity-check requirements in the 24-bit substrate; fo",
+      "tags": [
+        "DISCRETE",
+        "FIELD_THEORY",
+        "HARDENED",
+        "IMPERATIVE",
+        "PHYSICS",
+        "SOP_002",
+        "SYNDROME",
+        "TOPOLOGICAL_V8",
+        "TOPOLOGY"
+      ],
+      "resonance": "117/160",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    }
+  ],
+  "kernel_type": "formula",
+  "kernel": "import sympy as sp\n\npsi = sp.symbols('psi')\ntr = sp.Function('tr')\n\ndef answer(psi, tr):\n    r\"\"\"\n    Return expressions of the indecomposable gauge invariant operators in Sympy format.\n\n    Inputs\n  ",
+  "ubp_directive": "# Problem setup: Consider a fermion field $\\psi$ that is in the adjoint representations of a $U(N)$ gauge group and carries a global $U(1)$ charge 1. Please use the following notation: denote the fermion field by $\\psi$ and the trace of the gauge group representation by $\\text{tr  [nums: [1, 2]]",
+  "bridge_result": {
+    "agreement": "ORACLE_ONLY",
+    "ubp_solved": false,
+    "oracle_solved": true,
+    "canonical": "[0]",
+    "ubp_mode": null,
+    "oracle_mode": "Oracle SymPy (general solve)",
+    "ubp_native_sniff": {
+      "probes": [
+        {
+          "n": 1,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 2,
+          "prime": true,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        }
+      ]
+    }
+  },
+  "answer_body": "    # UBP \u00d7 CritPt: real-system attempt\n    # Lattice class : Dodecad\n    # NRCI (problem): 0.7623\n    # Agreement     : ORACLE_ONLY\n    # Output arity  : 1\n    # Top KB hits   : PARTICLE_PROTON_001, PARTICLE_QUARK_UP_001, PARTICLE_HIGGS_BOSON_001\n    return [0]",
+  "seconds": "17661/1000000"
+}

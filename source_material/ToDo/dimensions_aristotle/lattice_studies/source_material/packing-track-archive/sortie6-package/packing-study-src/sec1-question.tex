@@ -1,0 +1,127 @@
+% ============ Section 1: The Question ============
+\needspace{0.25\textheight}
+\section{The Question: What Would It Mean for 24 to Be Optimal?}\label{sec:question}
+
+In the winter of 1611, Johannes Kepler stacked cannonballs and asked what is the densest
+way to pack equal spheres. By 1998 Thomas Hales had answered it for our own three
+dimensions, in a proof so long that a team of formal-verification specialists spent
+twelve years teaching a computer to trust it~\cite{Hales05,HalesFormal17}. The deeper
+surprise was waiting upstairs: in eight dimensions the $\E_8$ lattice packs spheres with
+an almost impudent elegance, and in twenty-four the Leech lattice~--- built by John
+Leech in 1965 from a perfect error-correcting code that Golay had found in 1949~--- holds
+a density record no competitor has ever seriously threatened~\cite{Leech67,CS99}. In
+March 2016 Viazovska proved that nothing in eight dimensions packs better than
+$\E_8$~\cite{Viazovska17}; within roughly one week, Cohn, Kumar, Miller, Radchenko and
+Viazovska did the same for dimension 24~\cite{CKMRV17}. Sphere packing is now solved in
+exactly five dimensions: $1$, $2$, $3$, $8$, and $24$.
+
+Why those five? Nobody knows. That is the honest answer, and this study is what we
+intend to do about it. First, though, we must interrogate the question itself:
+``sphere packing in 24 dimensions seems to be the optimal'' is, as stated, not yet a
+mathematical sentence. It can be made precise in at least three inequivalent ways, with
+very different statuses, and distinguishing them is the entire point of this section.
+
+\subsection{Three senses of ``24 is optimal''}
+
+\paragraph{Sense 1: exact optimality at $d=24$ (a theorem).}
+The strongest true statement is local: \emph{in dimension 24, no packing of congruent
+balls of any kind~--- lattice, periodic, or wild~--- beats the Leech lattice.} This is
+the CKMRV theorem, and it is fully proved~\cite{CKMRV17}. The analogous statement holds
+in dimensions 1, 2, 3 (trivially, by Fejes T\'oth, and by Hales respectively) and 8
+(Viazovska)~\cite{FT53,Hales05,Viazovska17}. In this sense 24 is not ``the optimal
+dimension''; it is merely one of the five dimensions in which we know the answer exactly.
+Everything else about dimension 24 is inference, conjecture, or noise~--- and the rest of
+this study is about turning that noise into signal.
+
+\paragraph{Sense 2: 24 as the maximiser of a density merit functional (a falsified conjecture).}
+Raw density is a terrible ruler: $\Delta_d$ decays to zero with $d$, so every dimension
+eventually looks empty and the low dimensions always ``win'' (Section~\ref{sec:margin}
+computes this honestly). The interesting question is whether a dimension \emph{beats its
+benchmark}: given the general bounds that constrain every dimension, does $d = 24$
+outperform its own era's expectations by the largest margin? We define a precise
+functional~--- the \emph{magic margin} $\Psi(d)$, the number of bits by which the optimal
+density at $d$ exceeds the Minkowski baseline~--- and the numbers are startling: the Leech
+lattice beats its benchmark by $2^{13.98}$, about sixteen thousand times, while the
+runner-up among exactly-solved dimensions, $\E_8$, manages only $2^{5.02}$. Our first
+draft conjectured that no dimension ever beats this. That conjecture was \emph{false}, and
+Section~\ref{sec:margin} falsifies it with classical machinery~--- the margin is
+unbounded~--- while showing what remains true: among the exactly solved dimensions, 24
+still wins, and by a lot. A falsified conjecture that leaves a sharper question behind is
+worth two that survive.
+
+\paragraph{Sense 3: 24 as the last of the magic-function dimensions (folklore).}
+The proofs in dimensions 8 and 24 work because those two spaces admit what the community
+calls \emph{magic functions}: interpolating kernels built from modular forms that certify
+the LP bound with equality. The machinery is rigid, delicate, and widely believed not to
+exist in most other dimensions; if that belief is correct, 8 and 24 are the final entries
+in a table filled in since Kepler. This sense is the most poetic and the least formal; we
+treat it as a research-guiding heuristic (Section~\ref{sec:programme}, W3), not a theorem.
+
+\begin{remark}[On proving things ``indefinitely'']
+The commissioning question asked whether one could ``prove this indefinitely.'' We read
+that as \emph{prove once and for all}. Sense~1 is proved, for $d = 24$, as of 2016, and
+its proof will not expire. Senses~2 and~3 are families of statements~--- some true, some
+false, some out of reach of present tools~--- and the correct move is to convert the
+slogan into specific conjectures with kill criteria, then attack the conjectures. A
+question that cannot fail cannot succeed either.
+\end{remark}
+
+\begin{interlude}{I -- Packings, lattices, and the two densities}
+\label{int:defs}
+Everything in this paper rests on four objects, defined here once and used without further
+ceremony. Throughout, $V_d(r) = \pi^{d/2} r^d / \Gamma(\tfrac{d}{2}+1)$ denotes the volume
+of a $d$-ball of radius $r$.
+
+\textbf{Packing and density.} A \emph{sphere packing} in $\R^d$ is a set $P = \{x_i\}$ of
+centres with pairwise distances $|x_i - x_j| \ge 2\rad$; the balls $B(x_i, \rad)$ of equal
+radius $\rad$ are then disjoint. Its (upper) density is
+\begin{equation}\label{eq:density}
+\Delta(P) \;=\; \limsup_{R \to \infty}\;
+\frac{\bigl|\, P \cap B(0,R) \,\bigr|\, V_d(\rad)}{V_d(R)} ,
+\end{equation}
+the fraction of space covered by the balls in the large. The optimal density of the
+dimension is $\Delta_d := \sup_P \Delta(P)$ over all packings, lattice or otherwise.
+
+\textbf{Lattices.} A \emph{lattice} $\Lambda \subset \R^d$ is the integer span of $d$
+linearly independent vectors; its \emph{determinant} $\det \Lambda$ is the volume of its
+fundamental domain. A lattice is a packing when its nonzero vectors have norm at least
+$2\rad$. A lattice is \emph{unimodular} when $\det \Lambda = 1$.
+
+\textbf{Centre density.} Conway and Sloane's convention~\cite{CS99}, which we adopt,
+normalises the \emph{packing radius to one}: rescale any packing so each ball has radius
+$1$ (equivalently, minimal distance between centres $2$); the \emph{centre density} $\delta$
+is then the number of centres per unit volume. It equals the density divided by the volume
+of the unit ball, $\delta = \Delta / V_d(1)$, which is the scale-invariant form of the same
+statement. For a lattice of minimum \emph{squared} norm $m$ (meaning $|v|^2 \ge m$ for
+$v \ne 0$) and determinant $\det$, the radius-one normalisation scales lengths by $2/\sqrt{m}$,
+so
+\begin{equation*}
+\delta(\Lambda) \;=\; \frac{(m/4)^{d/2}}{\det \Lambda} \;=\; \frac{\Delta}{V_d(1)}:
+\end{equation*}
+the smaller the determinant, the more centres per volume. A word of warning that saved us
+from a printed error: an older draft of this study used the \emph{minimum-distance-one}
+normalisation (radius $1/2$), which exceeds Conway--Sloane's $\delta$ by a factor of
+exactly $2^d$. The number $2^{24} = 16{,}777{,}216$ that floats around the internet as
+``the Leech lattice's centre density'' is that rescaled value; in the convention of the
+book on our desk, the Leech lattice packs at centre density exactly $1$~--- one centre per
+unit volume, a fact we find far more beautiful than the big number. Centre density is the
+packing theorist's preferred yardstick because it is scale-invariant.
+
+\textbf{The two champions.} The $\E_8$ root lattice is the unique (up to scaling)
+unimodular even lattice in dimension 8: $240$ minimal vectors of squared norm $2$, centre
+density $1/16$, kissing number $240$. The Leech lattice $\Lambda_{24}$ is the unique
+unimodular even lattice in dimension 24 with no vectors of squared norm below $4$: it has
+$196{,}560$ minimal vectors of squared norm $4$, centre density exactly $1$, kissing
+number $196{,}560$, and covering radius $\sqrt{2}$~\cite{Leech67,CS99}. Their
+exact optimal densities, now theorems, are
+\begin{equation}\label{eq:exact}
+\Delta_8 \;=\; \frac{V_8(\sqrt{2}/2)}{\det \E_8} \;=\; \frac{\pi^4}{384} \;\approx\; 0.2537,
+\qquad
+\Delta_{24} \;=\; \frac{V_{24}(1)}{\det \Lambda_{24}} \;=\; \frac{\pi^{12}}{12!} \;\approx\; 0.001930 .
+\end{equation}
+We emphasize $\pi^4/384$ because popular retellings sometimes garble it: the number
+$1/16$ that floats around is the \emph{centre density} of $\E_8$, not the density~--- the
+two are related by $\Delta = \delta \cdot V_8(1) = \tfrac{1}{16}\cdot\tfrac{\pi^4}{24} =
+\pi^4/384$. Our computation script agrees with \eqref{eq:exact}; the folklore, on
+this point, does not.
+\end{interlude}

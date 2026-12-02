@@ -1,0 +1,244 @@
+{
+  "problem_id": "Challenge_69_main",
+  "fp_vector": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0
+  ],
+  "fp_sw": 12,
+  "fp_lattice": "Dodecad",
+  "fp_nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+  "signals": [
+    "entanglement entropy von Neumann"
+  ],
+  "key_numbers": [
+    0,
+    1,
+    10,
+    11,
+    8,
+    4,
+    2
+  ],
+  "kb_hits": [
+    {
+      "ubp_id": "LAW_GAMMA_SEPARATOR_001",
+      "lexicon": "Law of Topological Shear (The Gamma Separator), The geometric proof that 100% of prime numbers exhibit a Topological Shear (Gamma) > 0.008 w",
+      "tags": [
+        "GAMMA",
+        "HARDENED",
+        "PRIMES",
+        "SHEAR",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "TOPOLOGY"
+      ],
+      "resonance": "3/4",
+      "nrci": "1613779573722190096283537475673694872838726435611346670302520/2494169923677709916779497900824127032156841078813171810115357"
+    },
+    {
+      "ubp_id": "PARTICLE_PHOTON_001",
+      "lexicon": "[Particle: Photon], [The photon is the massless gauge boson that mediates the electromagnetic force. It travels at the speed of light (c = 2",
+      "tags": [
+        "BOSON",
+        "ELECTROMAGNETIC",
+        "GAUGE_BOSON",
+        "HARDENED",
+        "LIGHT",
+        "MASSLESS",
+        "SOP_002",
+        "STANDARD_MODEL",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "11/16",
+      "nrci": "403444893430547524070884368918423718209681608902836667575630/529214943424193212713164429654199740969412272217383116120321"
+    },
+    {
+      "ubp_id": "LAW_TOPOLOGICAL_TENACITY_001",
+      "lexicon": "Law of Topological Tenacity (The Ghost Filter), The principle that true prime numbers possess non-zero 'Lock Pressure,' representing the bin",
+      "tags": [
+        "GHOSTS",
+        "HARDENED",
+        "PHASE_LOCK",
+        "PRIMES",
+        "SOP_002",
+        "TENACITY",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "11/16",
+      "nrci": "403444893430547524070884368918423718209681608902836667575630/529214943424193212713164429654199740969412272217383116120321"
+    },
+    {
+      "ubp_id": "LAW_MINERAL_002",
+      "lexicon": "[The Law of the 12-Sigma Void], [The mineral manifold is a binary landscape; matter either falls into the Coherence Basin or is rejected by ",
+      "tags": [
+        "BIMODAL",
+        "HARDENED",
+        "IMPERATIVE",
+        "MINERAL",
+        "SIGMA",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "VOID"
+      ],
+      "resonance": "11/16",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_ENTROPIC_CAPTURE_001",
+      "lexicon": "[Law: Informational Capture (The Siren Song)], Defines the 'Stickiness' of entropy. Stable identities (Octads) are captured by high-entropy ",
+      "tags": [
+        "CAPTURE",
+        "DECAY",
+        "ENTROPY",
+        "FRUSTRATION",
+        "HARDENED",
+        "ISOTOPE",
+        "SOP_002",
+        "STICKINESS",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "11/20",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_COMP_011",
+      "lexicon": "[The Law of Computational Mode Shifts], [Physical phase transitions are reconfigurations of the substrate's operational geometry; active inf",
+      "tags": [
+        "COMPLEXITY",
+        "ENTANGLEMENT",
+        "HARDENED",
+        "IMPERATIVE",
+        "MAGNETISM",
+        "MODE_SHIFT",
+        "PHASE_TRANSITION",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "V4.2.6"
+      ],
+      "resonance": "21/40",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_KINETICS_001",
+      "lexicon": "[The Law of Computational Amplification], [Reaction rates are computational throughputs; at low energy (C < 100), linear operators dominate ",
+      "tags": [
+        "AMPLIFICATION",
+        "ARRHENIUS",
+        "CHEMISTRY",
+        "HARDENED",
+        "IMPERATIVE",
+        "KINETICS",
+        "PHASE_TRANSITION",
+        "QUADRATIC",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "21/40",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_QUANTUM_SNAP_001",
+      "lexicon": "[Law of Quantum-Geometric Collapse], [Measurement is the resolution of geometric ambiguity. A superposition state (Psi) is a high-entropy ve",
+      "tags": [
+        "COLLAPSE",
+        "HARDENED",
+        "IMPERATIVE",
+        "LOGIC",
+        "MEASUREMENT",
+        "QUANTUM",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "21/40",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    }
+  ],
+  "kernel_type": "formula",
+  "kernel": "def answer():\n    r\"\"\"\n    Return the value of $f(\\frac{1}{8}) + f(\\frac{1}{4}) + f(\\frac{1}{2})$.\n\n    Inputs\n    ----------\n    None\n\n    Outputs\n    ----------\n    sum: float\n        Value of $f(\\f",
+  "ubp_directive": "  # Problem setup: Suppose the quantum amplitude damping channel acting on a qubit system is defined by \\begin{align*}     \\mathcal A_{\\gamma}\\begin{pmatrix}         \\rho_{00} & \\rho_{01} \\\\         \\rho_{10} & \\rho_{11}     \\end{pmatrix} = \\begin{pmatrix}         \\rho_{00}+ \\gam  [signals: entanglement entropy von Neumann]  [nums: [0, 1, 10, 11, 8, 4, 2]]",
+  "bridge_result": {
+    "agreement": "NEITHER",
+    "ubp_solved": false,
+    "oracle_solved": false,
+    "canonical": "UNRESOLVED",
+    "ubp_mode": null,
+    "oracle_mode": "Oracle Fail",
+    "ubp_native_sniff": {
+      "probes": [
+        {
+          "n": 0,
+          "prime": false,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 1,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 10,
+          "prime": false,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 11,
+          "prime": true,
+          "sw": 8,
+          "lattice": "Octad",
+          "nrci": "403444893430547524070884368918423718209681608902836667575630/529214943424193212713164429654199740969412272217383116120321"
+        },
+        {
+          "n": 8,
+          "prime": false,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 4,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 2,
+          "prime": true,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        }
+      ]
+    }
+  },
+  "answer_body": "    # UBP \u00d7 CritPt: real-system attempt\n    # Lattice class : Dodecad\n    # NRCI (problem): 0.6814\n    # Agreement     : NEITHER\n    # Output arity  : 1\n    # Top KB hits   : LAW_GAMMA_SEPARATOR_001, PARTICLE_PHOTON_001, LAW_TOPOLOGICAL_TENACITY_001\n    # UBP swarm could not resolve a kernel for this problem.\n    return None",
+  "seconds": "6617/250000"
+}

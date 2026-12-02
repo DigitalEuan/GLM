@@ -1,0 +1,55 @@
+{
+  "static": {
+    "E": 16777216,
+    "M": 4096,
+    "C": 24,
+    "MC2": 2359296,
+    "E_equals_MC2": false,
+    "ratio": 7.111111111111111,
+    "interpretation": "E >> MC\u00b2 \u2014 the system has far more states than data \u00d7 dimensions\u00b2"
+  },
+  "information": {
+    "E": 24,
+    "M": 12,
+    "C": 2.0,
+    "MC2": 48.0,
+    "MC": 24.0,
+    "E_equals_MC2": false,
+    "E_equals_MC": true,
+    "interpretation": "E = MC (not MC\u00b2) \u2014 information = data \u00d7 redundancy"
+  },
+  "dynamic": {
+    "E": 16777216,
+    "M": 12,
+    "C": 341.3333333333333,
+    "MC2": 1398101.3333333333,
+    "E_equals_MC2": false,
+    "ratio": 12.0,
+    "interpretation": "E \u2248 MC\u00b2 when C = |code|/mass \u2014 the clock speed is the code size per unit mass"
+  },
+  "thermodynamic": {
+    "E_mean": 6.043,
+    "M_mean": 12.015,
+    "C_mean": 0.6840865234262115,
+    "MC2": 5.622712073973328,
+    "E_equals_MC2": true,
+    "ratio": 1.0747482568015745,
+    "interpretation": "E \u2248 MC\u00b2 \u2014 energy \u2248 mass \u00d7 NRCI\u00b2 (within 8%)"
+  },
+  "speed_of_light": {
+    "c": 24,
+    "c2": 576,
+    "U_e": 13824.0,
+    "U_e_half": 6912.0,
+    "MC2_for_mass_12": 6912,
+    "MC2_equals_U_e_half": true,
+    "interpretation": "MC\u00b2 = U_e/2 for mass=12 \u2014 the existence unit divided by 2"
+  },
+  "correction": {
+    "E_MC2_ratio": 1.0747482568015745,
+    "1_plus_L": 1.062890786705884,
+    "sigma": 1.2083333333333333,
+    "1_plus_Y_4": 1.0661688576011317,
+    "closest_constant": "1+Y/4"
+  }
+}

@@ -1,0 +1,39 @@
+{
+ "engine": "deterministic exhaustive enumeration (no RNG/hash/float)",
+ "generator": {
+  "direction": "minus",
+  "diag": true
+ },
+ "weight_enumerator": {
+  "0": 1,
+  "4": 0,
+  "8": 759,
+  "12": 2576,
+  "16": 759,
+  "20": 0,
+  "24": 1
+ },
+ "leader_census": {
+  "weight<=1": 24,
+  "weight<=2": 300,
+  "weight<=3": 2324,
+  "decodable_cosets": 2325,
+  "undecodable_cosets": 1771
+ },
+ "six_way_tie": {
+  "undecodable_cosets": 1771,
+  "weight4_vectors": 10626,
+  "candidates_per_undecodable_coset": [
+   6
+  ],
+  "identity_6x1771=C(24,4)": true
+ },
+ "exhaustive_counts": {
+  "total_words": 16777216,
+  "decode": 9523200,
+  "certificate": 7254016,
+  "decode_rate": 0.567626953125,
+  "certificate_rate": 0.432373046875,
+  "matches_coset_arithmetic": true
+ }
+}

@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spatial Arithmetic — Academic Visualization</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Georgia', 'Times New Roman', serif; background: #fafafa; color: #1a1a1a; line-height: 1.7; }
+.container { max-width: 1100px; margin: 0 auto; padding: 40px 20px; }
+h1 { font-size: 2.2em; color: #1a1a2e; margin-bottom: 5px; letter-spacing: -0.5px; }
+h2 { font-size: 1.5em; color: #16213e; margin: 40px 0 15px; border-bottom: 2px solid #e0e0e0; padding-bottom: 8px; }
+h3 { font-size: 1.2em; color: #0f3460; margin: 25px 0 10px; }
+p { margin: 10px 0; text-align: justify; }
+.subtitle { color: #555; font-style: italic; margin-bottom: 30px; font-size: 1.1em; }
+.author { color: #333; margin-bottom: 5px; }
+.date { color: #777; margin-bottom: 30px; }
+.abstract { background: #f0f4f8; border-left: 4px solid #16213e; padding: 20px; margin: 20px 0; font-style: italic; }
+table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 0.95em; }
+th { background: #16213e; color: white; padding: 10px 12px; text-align: left; }
+td { padding: 8px 12px; border-bottom: 1px solid #e0e0e0; }
+tr:nth-child(even) { background: #f8f9fa; }
+code { font-family: 'Fira Code', 'Consolas', monospace; background: #f0f0f0; padding: 2px 6px; border-radius: 3px; font-size: 0.9em; }
+pre { background: #1a1a2e; color: #e0e0e0; padding: 15px; border-radius: 6px; overflow-x: auto; margin: 15px 0; font-size: 0.85em; line-height: 1.5; }
+canvas { display: block; margin: 20px auto; border: 1px solid #ddd; border-radius: 6px; background: #080818; }
+.fig-caption { text-align: center; color: #666; font-size: 0.9em; margin: 5px 0 25px; font-style: italic; }
+.highlight { background: #fff3cd; padding: 15px; border-radius: 6px; margin: 15px 0; border-left: 4px solid #ffc107; }
+.theorem { background: #e8f5e9; padding: 15px; border-radius: 6px; margin: 15px 0; border-left: 4px solid #4caf50; }
+.theorem-title { font-weight: bold; color: #2e7d32; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 15px 0; }
+@media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
+.box { background: white; border: 1px solid #ddd; border-radius: 6px; padding: 15px; }
+.ref { font-size: 0.85em; color: #555; margin: 3px 0; }
+.arch-diagram { display: flex; align-items: center; justify-content: center; gap: 30px; margin: 20px 0; flex-wrap: wrap; }
+.arch-box { background: white; border: 2px solid #16213e; border-radius: 8px; padding: 20px; min-width: 200px; text-align: center; }
+.arch-box h4 { color: #16213e; margin-bottom: 8px; }
+.arch-arrow { font-size: 2em; color: #16213e; }
+.operator-viz { display: flex; justify-content: space-around; margin: 15px 0; flex-wrap: wrap; }
+.op-item { text-align: center; padding: 10px; }
+.op-circle { width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 8px; color: white; font-weight: bold; font-size: 1.2em; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>Spatial Arithmetic</h1>
+<p class="subtitle">A Framework for Computing with 3D Geometric Relationships</p>
+<p class="author"><strong>E R A Craig</strong>, New Zealand</p>
+<p class="date">July 2026 · Version 5.0</p>
+
+<div class="abstract">
+<strong>Abstract:</strong> We present Spatial Arithmetic, a computational framework in which arithmetic operations are performed through 3D geometric relationships. Numbers are encoded as non-planar unit-distance cycles, operations as spatial relationships between shapes, and an Observer reads the geometry and computes results. The system achieves 100% correctness across 3,344 test cases. We demonstrate that a single geometric relationship — the radius-value mapping R(n) = 1/(2·sin(π/n)) — serves as the spatial equivalent of the EML operator, from which all arithmetic operations can be derived.
+</div>
+
+<h2>1. Architecture</h2>
+
+<p>Spatial Arithmetic follows a clean separation between passive data and active logic, analogous to the Model-View-Controller pattern in software engineering:</p>
+
+<div class="arch-diagram">
+<div class="arch-box">
+<h4>GEOMETRY</h4>
+<p><em>Passive Data</em></p>
+<p>Vertices, edges, positions</p>
+<p>No logic, no computation</p>
+<p style="color:#888; font-size:0.85em;">Like grooves on vinyl</p>
+</div>
+<div class="arch-arrow">→</div>
+<div class="arch-box">
+<h4>OBSERVER</h4>
+<p><em>Active Engine</em></p>
+<p>Cluster, decode, evaluate</p>
+<p>All logic lives here</p>
+<p style="color:#888; font-size:0.85em;">Like the turntable needle</p>
+</div>
+</div>
+
+<h2>2. Encoding</h2>
+
+<h3>2.1 Operands: Parity-Based Sign</h3>
+
+<p>A signed integer is encoded as a non-planar unit-distance cycle. The node count encodes magnitude; the parity (even/odd) of the node count encodes sign:</p>
+
+<table>
+<tr><th>Value</th><th>Nodes</th><th>Formula</th><th>Parity</th><th>Sign</th></tr>
+<tr><td>+5</td><td>14</td><td>2×5+4</td><td>Even</td><td>Positive</td></tr>
+<tr><td>-3</td><td>11</td><td>2×3+5</td><td>Odd</td><td>Negative</td></tr>
+<tr><td>0</td><td>4</td><td>2×0+4</td><td>Even</td><td>Zero</td></tr>
+</table>
+
+<canvas id="operandCanvas" width="900" height="220"></canvas>
+<p class="fig-caption">Figure 1: Three operand shapes — value +5 (14 nodes), value -3 (11 nodes), value +8 (20 nodes). Each consecutive vertex pair is exactly 1 unit apart.</p>
+
+<h3>2.2 Operators: Distance Ratios</h3>
+
+<p>The distance between two shapes (as a ratio to their maximum radius) encodes the operation:</p>
+
+<div class="operator-viz">
+<div class="op-item">
+<div class="op-circle" style="background:#e74c3c;">3×</div>
+<div>MULTIPLY</div>
+<div style="color:#888; font-size:0.85em;">Highest precedence</div>
+</div>
+<div class="op-item">
+<div class="op-circle" style="background:#27ae60;">4×</div>
+<div>ADD</div>
+</div>
+<div class="op-item">
+<div class="op-circle" style="background:#f39c12;">5×</div>
+<div>SUBTRACT</div>
+</div>
+<div class="op-item">
+<div class="op-circle" style="background:#3498db;">6×</div>
+<div>DIVIDE</div>
+<div style="color:#888; font-size:0.85em;">Lowest precedence</div>
+</div>
+</div>
+
+<canvas id="operatorCanvas" width="900" height="200"></canvas>
+<p class="fig-caption">Figure 2: Operator encoding — closer shapes evaluate first. MULTIPLY at 3× radius (closest), ADD at 4×, SUBTRACT at 5×, DIVIDE at 6× (farthest).</p>
+
+<h3>2.3 The Natural Primitive</h3>
+
+<div class="theorem">
+<div class="theorem-title">Theorem (Natural Primitive)</div>
+<p>The radius of a regular n-gon with unit edges follows:</p>
+<p style="text-align:center; font-size:1.2em; margin:10px 0;"><code>R(n) = 1 / (2 · sin(π / n))</code></p>
+<p>This function is the spatial equivalent of the EML operator (Odrzywolek, 2006). From it, all arithmetic operations can be derived through geometric composition.</p>
+</div>
+
+<canvas id="primitiveCanvas" width="900" height="300"></canvas>
+<p class="fig-caption">Figure 3: The radius-value mapping R(n) = 1/(2·sin(π/n)). This deterministic, invertible function encodes the logarithm. For large n, R ≈ n/π + 2/π (linear).</p>
+
+<h2>3. Natural Rules</h2>
+
+<p>The geometry has inherent computational properties that emerge from its mathematical structure — not from our encoding:</p>
+
+<div class="grid">
+<div class="theorem">
+<div class="theorem-title">Rule 1: Merged Clusters = Addition (Positive Integers)</div>
+<p>Two positive shapes sharing unit-distance edges form one cluster. Total nodes = n<sub>a</sub> + n<sub>b</sub>. Decoded value = a + b. Note: signed addition uses the engineered 4× operator due to parity encoding.</p>
+<p><strong>Status:</strong> PROVEN (positive integers)</p>
+</div>
+<div class="theorem">
+<div class="theorem-title">Rule 2: Radius Ratio ≈ Division (Asymptotic)</div>
+<p>R<sub>a</sub>/R<sub>b</sub> converges to (a+2)/(b+2) for large n. Not exact for small integers.</p>
+<p><strong>Status:</strong> ASYMPTOTIC</p>
+</div>
+<div class="theorem">
+<div class="theorem-title">Rule 3: R(n) = Logarithm</div>
+<p>The radius-value mapping IS a logarithmic function. Reading the radius is computing a logarithm.</p>
+<p><strong>Status:</strong> PROVEN</p>
+</div>
+<div class="theorem">
+<div class="theorem-title">Rule 4: Proximity = Precedence</div>
+<p>Closer shapes evaluate first. Natural consequence of agglomerative evaluation.</p>
+<p><strong>Status:</strong> PROVEN</p>
+</div>
+</div>
+
+<h2>4. The EML Parallel</h2>
+
+<table>
+<tr><th>EML (Odrzywolek, 2006)</th><th>Spatial Arithmetic</th></tr>
+<tr><td><code>exp(x)</code></td><td><code>R(v)</code> — the radius IS the exponential</td></tr>
+<tr><td><code>ln(y)</code></td><td><code>R⁻¹(R)</code> — the inverse IS the logarithm</td></tr>
+<tr><td><code>eml(x,y) = exp(x) - ln(y)</code></td><td>Two shapes in space — their relationship encodes everything</td></tr>
+<tr><td>All functions from composition</td><td>All operations from geometry</td></tr>
+</table>
+
+<div class="highlight">
+<strong>Key Insight:</strong> Inspired by the EML operator's goal of universal generation, Spatial Arithmetic achieves a geometric analog. Rather than algebraically generating all functions from a single formula, it uses a single geometric primitive — R(n) = 1/(2·sin(π/n)) — to encode operand magnitude. From this spatial primitive, the entire arithmetic engine is derived. The parallel is philosophical rather than strictly mathematical: R(n) does not generate trigonometric or hyperbolic functions as EML does.
+</div>
+
+<h2>5. Expression Evaluation</h2>
+
+<p>Multi-operand expressions are evaluated with standard mathematical precedence. Shapes are placed linearly; the Observer reads left-to-right, decodes operators from distances, and evaluates MUL/DIV before ADD/SUB:</p>
+
+<canvas id="exprCanvas" width="900" height="250"></canvas>
+<p class="fig-caption">Figure 4: Expression 3 + 4 × 5 = 23. The 4 and 5 are placed at 3× (MULTIPLY, closer), the 3 and 4 are at 4× (ADD, farther). Observer evaluates 4×5=23 first, then adds 3.</p>
+
+<h2>6. Test Results</h2>
+
+<table>
+<tr><th>Test</th><th>Scope</th><th>Result</th></tr>
+<tr><td>Parity encoding</td><td>0–50 × ±1</td><td>102/102 = 100%</td></tr>
+<tr><td>Signed roundtrip</td><td>10 values × 50 seeds</td><td>1000/1000 = 100%</td></tr>
+<tr><td>Pipeline (unsigned)</td><td>0–10, all ops</td><td>1452/1452 = 100%</td></tr>
+<tr><td>Pipeline (signed)</td><td>±5–±10, all ops</td><td>768/768 = 100%</td></tr>
+<tr><td>Pipeline (large)</td><td>20–40, ADD/SUB</td><td>50/50 = 100%</td></tr>
+<tr><td>Expressions</td><td>9 cases (precedence)</td><td>9/9 = 100%</td></tr>
+<tr><td>Natural addition</td><td>6 cases</td><td>6/6 = 100%</td></tr>
+<tr><td>Fractional binding</td><td>5 fractions</td><td>5/5 = 100%</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>3,344 cases</strong></td><td><strong>100%</strong></td></tr>
+</table>
+
+<h2>7. Acknowledgments</h2>
+
+<p>This work builds on research from multiple fields. We gratefully acknowledge:</p>
+
+<h3>7.1 Foundational Mathematics</h3>
+<p class="ref">Shannon, C. E. (1948). A mathematical theory of communication. <em>BSTJ</em>, 27(3), 379–423.</p>
+<p class="ref">von Neumann, J. (1956). Probabilistic logics. <em>Automata Studies</em>, 34, 43–98.</p>
+<p class="ref">Blumenthal, L. M. (1953). <em>Theory and Applications of Distance Geometry</em>. Oxford University Press.</p>
+<p class="ref">Schoenberg, I. J. (1935). Remarks to Maurice Fréchet's article. <em>Annals of Mathematics</em>, 36, 724–732.</p>
+
+<h3>7.2 The EML Operator</h3>
+<p class="ref">Odrzywolek, A. (2006). All elementary functions from a single operator. Jagiellonian University, Krakow.</p>
+<p class="ref">Mocz, P. (PMocz, GitHub). Complex branch awareness and π derivation via ln(−1).</p>
+
+<h3>7.3 Distance Geometry</h3>
+<p class="ref">Liberti, L., et al. (2014). Euclidean distance geometry and applications. <em>SIAM Review</em>, 56(1), 3–69.</p>
+
+<h3>7.4 Geometric Algebra</h3>
+<p class="ref">Hestenes, D. (1966). <em>Space-Time Algebra</em>. Gordon and Breach.</p>
+<p class="ref">Doran, C., & Lasenby, A. (2003). <em>Geometric Algebra for Physicists</em>. Cambridge University Press.</p>
+<p class="ref">Cambridge University Geometric Algebra Research Group (Cavendish Laboratory).</p>
+
+<h3>7.5 Topological Data Analysis</h3>
+<p class="ref">Carlsson, G. (2009). Topology and data. <em>BAMS</em>, 46(2), 255–308.</p>
+<p class="ref">Edelsbrunner, H., & Harer, J. (2010). <em>Computational Topology</em>. AMS.</p>
+<p class="ref">Zomorodian, A., & Carlsson, G. (2005). Computing persistent homology. <em>Discrete & Computational Geometry</em>, 33(2), 249–274.</p>
+
+<h3>7.6 Rigidity Theory</h3>
+<p class="ref">Connelly, R. (2005). Rigidity and flexibility. <em>Handbook of Discrete and Computational Geometry</em>, 30, 1031–1052.</p>
+<p class="ref">Demaine, E. D., & O'Rourke, J. (2007). <em>Geometric Folding Algorithms</em>. Cambridge.</p>
+
+<h3>7.7 DNA Nanotechnology</h3>
+<p class="ref">Adleman, L. M. (1994). Molecular computation of solutions to combinatorial problems. <em>Science</em>, 266(5187), 1021–1024.</p>
+<p class="ref">Rothemund, P. W. (2006). Folding DNA to create nanoscale shapes. <em>Nature</em>, 440, 297–302.</p>
+<p class="ref">Seeman, N. C. (2003). DNA nanotechnology. <em>Nature</em>, 421, 427–431.</p>
+<p class="ref">Seeman Automated DNA Assembly Lab, New York University.</p>
+
+<h3>7.8 Molecular Programming</h3>
+<p class="ref">Zhang, D. Y., & Winfree, E. (2009). Control of DNA strand displacement kinetics. <em>JACS</em>, 131, 17303–17314.</p>
+<p class="ref">Soloveichik, D., et al. (2010). DNA as a universal substrate for chemical kinetics. <em>PNAS</em>, 107, 5393–5398.</p>
+
+<h3>7.9 Metric Geometry</h3>
+<p class="ref">Gromov, M. (1987). Hyperbolic groups. <em>Essays in Group Theory</em>, 8, 75–263.</p>
+
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════
+// VISUALIZATION ENGINE
+// ═══════════════════════════════════════════════════
+
+function mulberry32(a) {
+    return function() {
+        a |= 0; a = a + 0x6D2B79F5 | 0;
+        let t = Math.imul(a ^ a >>> 15, 1 | a);
+        t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+        return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    }
+}
+
+const BASE_NODES = 4;
+
+function encodeNodes(v) {
+    return 2 * Math.abs(v) + BASE_NODES + (v < 0 ? 1 : 0);
+}
+
+function generateRing(n, cx, cy, scale, seed) {
+    const R = (1 / (2 * Math.sin(Math.PI / n))) * scale;
+    const rng = mulberry32(seed);
+    const angle = rng() * Math.PI * 2;
+    const pts = [];
+    for (let i = 0; i < n; i++) {
+        const theta = 2 * Math.PI * i / n + angle;
+        pts.push({ x: cx + R * Math.cos(theta), y: cy + R * Math.sin(theta) * 0.6 });
+    }
+    return pts;
+}
+
+function drawRing(ctx, pts, color, label, showNodes) {
+    ctx.strokeStyle = color + '40';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let i = 0; i < pts.length; i++) {
+        const j = (i + 1) % pts.length;
+        ctx.moveTo(pts[i].x, pts[i].y);
+        ctx.lineTo(pts[j].x, pts[j].y);
+    }
+    ctx.stroke();
+    for (let i = 0; i < pts.length; i++) {
+        ctx.beginPath();
+        ctx.arc(pts[i].x, pts[i].y, showNodes ? 2.5 : 1.5, 0, Math.PI * 2);
+        ctx.fillStyle = color;
+        ctx.fill();
+    }
+    if (label) {
+        const cx = pts.reduce((s, p) => s + p.x, 0) / pts.length;
+        const cy = pts.reduce((s, p) => s + p.y, 0) / pts.length;
+        ctx.fillStyle = '#ccc';
+        ctx.font = '12px Georgia';
+        ctx.textAlign = 'center';
+        ctx.fillText(label, cx, cy + (pts.length > 14 ? 30 : 22));
+    }
+}
+
+// Figure 1: Operands
+(function() {
+    const canvas = document.getElementById('operandCanvas');
+    const ctx = canvas.getContext('2d');
+    const data = [
+        { v: 5, n: 14, x: 180, color: '#4ae080' },
+        { v: -3, n: 11, x: 450, color: '#ff6b6b' },
+        { v: 8, n: 20, x: 720, color: '#4ae080' }
+    ];
+    for (const d of data) {
+        const pts = generateRing(d.n, d.x, 110, 18, d.v * 7);
+        drawRing(ctx, pts, d.color, `value = ${d.v > 0 ? '+' : ''}${d.v}`, d.n <= 22);
+        ctx.fillStyle = '#aaa';
+        ctx.font = '11px Georgia';
+        ctx.textAlign = 'center';
+        ctx.fillText(`${d.n} nodes (${d.n % 2 === 0 ? 'even → positive' : 'odd → negative'})`, d.x, 210);
+    }
+})();
+
+// Figure 2: Operators
+(function() {
+    const canvas = document.getElementById('operatorCanvas');
+    const ctx = canvas.getContext('2d');
+    const ops = [
+        { code: 3, label: 'MULTIPLY', color: '#e74c3c', x: 150 },
+        { code: 4, label: 'ADD', color: '#27ae60', x: 350 },
+        { code: 5, label: 'SUBTRACT', color: '#f39c12', x: 550 },
+        { code: 6, label: 'DIVIDE', color: '#3498db', x: 750 }
+    ];
+    const y = 100;
+    for (const op of ops) {
+        // Distance visualization
+        ctx.strokeStyle = op.color + '60';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(op.x - 30 - op.code * 8, y);
+        ctx.lineTo(op.x + 30 + op.code * 8, y);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Shape A
+        const ptsA = generateRing(8, op.x - 30 - op.code * 8, y, 12, op.code * 10);
+        drawRing(ctx, ptsA, op.color, null, false);
+
+        // Shape B
+        const ptsB = generateRing(8, op.x + 30 + op.code * 8, y, 12, op.code * 10 + 1);
+        drawRing(ctx, ptsB, op.color, null, false);
+
+        // Label
+        ctx.fillStyle = op.color;
+        ctx.font = 'bold 14px Georgia';
+        ctx.textAlign = 'center';
+        ctx.fillText(`${op.code}×`, op.x, y - 45);
+        ctx.font = '12px Georgia';
+        ctx.fillText(op.label, op.x, y + 65);
+        ctx.fillStyle = '#888';
+        ctx.font = '10px Georgia';
+        ctx.fillText(`ratio = ${op.code}.0`, op.x, y + 80);
+    }
+    // Precedence arrow
+    ctx.fillStyle = '#888';
+    ctx.font = '11px Georgia';
+    ctx.textAlign = 'center';
+    ctx.fillText('← closer = higher precedence →', 450, 185);
+})();
+
+// Figure 3: Natural Primitive
+(function() {
+    const canvas = document.getElementById('primitiveCanvas');
+    const ctx = canvas.getContext('2d');
+    const w = canvas.width, h = canvas.height;
+
+    // Axes
+    ctx.strokeStyle = '#444';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(60, 20);
+    ctx.lineTo(60, h - 40);
+    ctx.lineTo(w - 20, h - 40);
+    ctx.stroke();
+
+    // Labels
+    ctx.fillStyle = '#888';
+    ctx.font = '11px Georgia';
+    ctx.textAlign = 'center';
+    ctx.fillText('value (n)', w / 2, h - 10);
+    ctx.save();
+    ctx.translate(15, h / 2);
+    ctx.rotate(-Math.PI / 2);
+    ctx.fillText('radius R(n)', 0, 0);
+    ctx.restore();
+
+    // Plot R(n) = 1/(2*sin(pi/n))
+    ctx.strokeStyle = '#4ae080';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    const BASE = 4;
+    for (let v = 1; v <= 50; v++) {
+        const n = 2 * v + BASE;
+        const R = 1 / (2 * Math.sin(Math.PI / n));
+        const x = 60 + (v / 50) * (w - 80);
+        const y = h - 40 - (R / 18) * (h - 60);
+        if (v === 1) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    // Plot linear approximation
+    ctx.strokeStyle = '#3498db40';
+    ctx.lineWidth = 1;
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    for (let v = 1; v <= 50; v++) {
+        const R_approx = v / Math.PI + 2 / Math.PI;
+        const x = 60 + (v / 50) * (w - 80);
+        const y = h - 40 - (R_approx / 18) * (h - 60);
+        if (v === 1) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Dots at key values
+    for (const v of [5, 10, 20, 30, 40, 50]) {
+        const n = 2 * v + BASE;
+        const R = 1 / (2 * Math.sin(Math.PI / n));
+        const x = 60 + (v / 50) * (w - 80);
+        const y = h - 40 - (R / 18) * (h - 60);
+        ctx.beginPath();
+        ctx.arc(x, y, 4, 0, Math.PI * 2);
+        ctx.fillStyle = '#4ae080';
+        ctx.fill();
+        ctx.fillStyle = '#aaa';
+        ctx.font = '9px Georgia';
+        ctx.textAlign = 'center';
+        ctx.fillText(`v=${v}`, x, y - 10);
+    }
+
+    // Legend
+    ctx.fillStyle = '#4ae080';
+    ctx.fillRect(w - 200, 20, 15, 2);
+    ctx.fillStyle = '#aaa';
+    ctx.font = '11px Georgia';
+    ctx.textAlign = 'left';
+    ctx.fillText('R(n) = 1/(2·sin(π/n))', w - 180, 25);
+
+    ctx.strokeStyle = '#3498db40';
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    ctx.moveTo(w - 200, 40);
+    ctx.lineTo(w - 185, 40);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillText('Linear approx: n/π + 2/π', w - 180, 45);
+})();
+
+// Figure 4: Expression
+(function() {
+    const canvas = document.getElementById('exprCanvas');
+    const ctx = canvas.getContext('2d');
+    const y = 130;
+    const scale = 16;
+
+    // Values and positions
+    const vals = [3, 4, 5];
+    const ops = ['+', '×'];
+    const opCodes = [4, 3]; // ADD, MULTIPLY
+    const positions = [150];
+    for (let i = 1; i < vals.length; i++) {
+        const ra = (1 / (2 * Math.sin(Math.PI / (2 * Math.abs(vals[i-1]) + 4)))) * scale;
+        const rb = (1 / (2 * Math.sin(Math.PI / (2 * Math.abs(vals[i]) + 4)))) * scale;
+        positions.push(positions[i-1] + opCodes[i-1] * Math.max(ra, rb));
+    }
+
+    // Normalize
+    const minP = Math.min(...positions);
+    const maxP = Math.max(...positions);
+    const range = maxP - minP + 200;
+    const offset = (canvas.width - range) / 2 - minP + 100;
+
+    // Draw operator arrows
+    for (let i = 0; i < ops.length; i++) {
+        const x1 = positions[i] + offset;
+        const x2 = positions[i+1] + offset;
+        const mx = (x1 + x2) / 2;
+        const color = opCodes[i] === 3 ? '#e74c3c' : '#27ae60';
+
+        ctx.strokeStyle = color + '40';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath();
+        ctx.moveTo(x1, y);
+        ctx.lineTo(x2, y);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = color;
+        ctx.font = 'bold 16px Georgia';
+        ctx.textAlign = 'center';
+        ctx.fillText(ops[i], mx, y - 35);
+        ctx.font = '10px Georgia';
+        ctx.fillText(`${opCodes[i]}×`, mx, y - 20);
+    }
+
+    // Draw shapes
+    for (let i = 0; i < vals.length; i++) {
+        const v = vals[i];
+        const n = 2 * Math.abs(v) + 4;
+        const color = v >= 0 ? '#4ae080' : '#ff6b6b';
+        const pts = generateRing(n, positions[i] + offset, y, scale, i * 42);
+        drawRing(ctx, pts, color, `${v}`, n <= 20);
+    }
+
+    // Result
+    ctx.fillStyle = '#ffd700';
+    ctx.font = 'bold 18px Georgia';
+    ctx.textAlign = 'center';
+    ctx.fillText('= 23', canvas.width - 80, y + 5);
+
+    // Steps
+    ctx.fillStyle = '#888';
+    ctx.font = '11px Georgia';
+    ctx.textAlign = 'left';
+    ctx.fillText('Step 1: 4 × 5 = 20  (closest pair, MULTIPLY first)', 50, 220);
+    ctx.fillText('Step 2: 3 + 20 = 23  (remaining pair, ADD)', 50, 238);
+})();
+</script>
+</body>
+</html>

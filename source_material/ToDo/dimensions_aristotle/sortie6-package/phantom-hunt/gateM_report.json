@@ -1,0 +1,52 @@
+{
+ "N": 30,
+ "checks": {
+  "M1_eisenstein": true,
+  "M2_delta_two_engines": true,
+  "M3_tau_691": true,
+  "M4_leech_theta": true,
+  "M5_shell_decomposition": true,
+  "M6_thetaE8": true
+ },
+ "leech_shells": {
+  "4": 196560,
+  "6": 16773120,
+  "8": 398034000,
+  "10": 4629381120,
+  "12": 34417656000,
+  "14": 187489935360,
+  "16": 814879774800,
+  "18": 2975551488000,
+  "20": 9486551299680,
+  "22": 27052945920000,
+  "24": 70486236999360,
+  "26": 169931095326720
+ },
+ "M5_detail": {
+  "frames_1104": 1104,
+  "octad_type": 97152,
+  "pm1_type": 98304,
+  "total": 196560,
+  "octad_type_from_census": 97152
+ },
+ "M6_detail": {
+  "2": {
+   "enumerated": 240,
+   "240sigma3": 240
+  },
+  "4": {
+   "enumerated": 2160,
+   "240sigma3": 2160
+  },
+  "6": {
+   "enumerated": 6720,
+   "240sigma3": 6720
+  },
+  "8": {
+   "enumerated": 17520,
+   "240sigma3": 17520
+  }
+ },
+ "ok": true,
+ "time": 0.2
+}

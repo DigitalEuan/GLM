@@ -1,0 +1,169 @@
+% ============================================================
+%  Designed Dimensions: The Geometry of Optimal Information
+%  A ground-up study of packing, the magic of 24, and the
+%  design of optimal information spaces.
+%  Body document -- cover is generated separately (Template 03)
+%  and merged as page 0 via pypdf.
+% ============================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[a4paper, top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm]{geometry}
+% left and right margins are symmetric (2.5cm each) as required
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{adjustbox}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{multicol}
+\usepackage{etoolbox}
+\apptocmd{\thebibliography}{\emergencystretch=2em \hbadness=4000}{}{}  % balanced justification in references
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage[numbers,sort&compress]{natbib}
+
+% ---------- palette (matches cover Template 03 / figures) ----------
+\definecolor{navy}{HTML}{162032}
+\definecolor{brass}{HTML}{8B7E5A}
+\definecolor{steel}{HTML}{4A90C4}
+\definecolor{mute}{HTML}{8898A8}
+\definecolor{paper}{HTML}{F4F6F9}
+\definecolor{parch}{HTML}{F7F4EC}
+\definecolor{inkbody}{HTML}{1A1A1A}
+\definecolor{rust}{HTML}{9C4A3C}
+
+% ---------- headers / footers ----------
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\color{navy} Designed Dimensions}
+\fancyfoot[C]{\small\color{mute}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+% ---------- section styling ----------
+\titleformat{\section}
+  {\Large\bfseries\color{navy}}{\thesection}{0.8em}{}
+\titleformat{\subsection}
+  {\large\bfseries\color{navy}}{\thesubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{16pt plus 4pt minus 2pt}{7pt plus 2pt minus 1pt}
+\titlespacing*{\subsection}{0pt}{12pt plus 3pt minus 2pt}{5pt plus 2pt minus 1pt}
+
+% ---------- orphan / widow control ----------
+\widowpenalty=10000
+\clubpenalty=10000
+
+% ---------- float pages: top-align lone floats (avoids centred voids) ----------
+\makeatletter
+\setlength{\@fptop}{0pt}
+\makeatother
+
+% ---------- hyperref LAST ----------
+\usepackage[
+  colorlinks=true,
+  linkcolor=navy,
+  citecolor=brass,
+  urlcolor=steel,
+  bookmarks=true,
+  bookmarksnumbered=true,
+  unicode=true
+]{hyperref}
+
+\hypersetup{
+  pdftitle={Designed Dimensions: The Geometry of Optimal Information},
+  pdfauthor={Z.ai},
+  pdfsubject={Sphere packing, dimension 24, two falsified conjectures, and a certified Golay--Leech computation},
+  pdfkeywords={sphere packing, Leech lattice, E8, Viazovska, magic margin, Golay code, certified computation, metric entropy, lattice codes}
+}
+
+% ---------- theorem environments ----------
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{axiom}[theorem]{Axiom}
+\newtheorem{programme}[theorem]{Programme}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{openquestion}[theorem]{Open Question}
+
+% gap marker for flagged proof attempts
+\newcommand{\gap}[2]{%
+  \par\smallskip\noindent
+  \begin{tcolorbox}[colframe=brass, colback=parch, boxrule=0.6pt, arc=1.5pt,
+    left=6pt, right=6pt, top=4pt, bottom=4pt]
+    \small\textbf{\color{brass}Gap #1.}\ #2
+  \end{tcolorbox}\smallskip}
+
+% formal interlude box (the "second lane")
+\newtcolorbox{interlude}[1]{%
+  breakable, enhanced,
+  colframe=navy, colback=paper,
+  boxrule=0.7pt, arc=2pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt,
+  title={\textbf{Formal Interlude #1}},
+  fonttitle=\bfseries\color{white},
+  colbacktitle=navy,
+  before skip=14pt, after skip=14pt}
+
+% aside box (the Conway voice)
+\newtcolorbox{aside}{%
+  breakable, enhanced,
+  colframe=brass, colback=parch,
+  boxrule=0.6pt, arc=2pt,
+  left=8pt, right=8pt, top=5pt, bottom=5pt,
+  before skip=10pt, after skip=10pt}
+
+% status tags for claims
+\newcommand{\provenhere}{\textcolor{steel}{\textsc{[proven here]}}}
+\newcommand{\falsifiedhere}{\textcolor{rust}{\textsc{[falsified here]}}}
+\newcommand{\certifiedhere}{\textcolor{steel}{\textsc{[machine-checked]}}}
+\newcommand{\attempt}{\textcolor{brass}{\textsc{[proof attempt]}}}
+\newcommand{\cited}{\textcolor{mute}{\textsc{[cited]}}}
+\newcommand{\openprob}{\textcolor{brass}{\textsc{[open]}}}
+
+% short helpers
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathrm{E}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\rad}{\rho}
+\newcommand{\Acal}{\mathcal{A}}
+\newcommand{\Dcal}{\mathcal{D}}
+\newcommand{\Xcal}{\mathcal{X}}
+\newcommand{\Lcal}{\mathcal{L}}
+
+\setlist[itemize]{leftmargin=1.6em, itemsep=2pt, topsep=4pt}
+\setlist[enumerate]{leftmargin=1.9em, itemsep=2pt, topsep=4pt}
+
+\begin{document}
+
+% NO TITLE PAGE HERE -- cover generated via HTML/Playwright, merged as page 0
+\pagenumbering{roman}
+\tableofcontents
+\newpage
+\pagenumbering{arabic}
+
+\input{sec-front}
+\input{sec1-question}
+\input{sec2-map}
+\input{sec2-magic}
+\input{sec3-margin}
+\input{sec4-designed}
+\input{sec5-coexist}
+\input{sec6-computation}
+\input{sec7-attacks}
+\input{sec7-conjectures}
+\input{sec8-programme}
+
+\input{refs-inline}
+
+\end{document}

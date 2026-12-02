@@ -1,0 +1,187 @@
+==========================================================================
+ATTACK A -- the best-known staircase, audited step by step
+==========================================================================
+
+  d    delta(best)   Delta_d = delta*V_d(1)         source   step ratio
+  1       0.500000           1.000000000000          A_1=Z           --
+  2       0.288675           0.906899682117            A_2    +0.906900
+  3       0.176777           0.740480489693        A_3=D_3    +0.816497
+  4       0.125000           0.616850275068            D_4    +0.833041
+  5       0.088388           0.465257613309            D_5    +0.754247
+  6       0.072169           0.372947545582            E_6    +0.801594
+  7       0.062500           0.295297873146            E_7    +0.791795
+  8       0.062500           0.253669507901            E_8    +0.859029
+  9       0.044194           0.145774875808          Lam_9    +0.574665
+ 10       0.039062           0.099615782808        P_{10c}    +0.683354
+ 11       0.035156           0.066238027010        P_{11a}    +0.664935
+ 12       0.037037           0.049454176624           K_12    +0.746613
+ 13       0.035156           0.032014292160        P_{13a}    +0.647353
+ 14       0.036084           0.021624096082         Lam_14    +0.675451
+ 15       0.044194           0.016857570657         Lam_15    +0.779573
+ 16       0.062500           0.014708164397         Lam_16    +0.872496
+ 17       0.062500           0.008811319182         Lam_17    +0.599077
+ 18       0.075085           0.006167898125           B_18    +0.699997
+ 19       0.088388           0.004120806280         Lam_19    +0.668105
+ 20       0.131538           0.003394581411           B_20    +0.823766
+ 21       0.176777           0.002465884712         Lam_21    +0.726418
+ 22       0.332540           0.002450963107           A_22    +0.993949
+ 23       0.500000           0.001905328193         Lam_23    +0.777379
+ 24       1.000000           0.001929574309 Lam_24 (Leech)    +1.012725  <-- RISER
+ 25       0.707107           0.000677212010         Lam_25    +0.350964
+
+RISER 23 -> 24: factor 1.012725  (+1.2725%)  log2 = 0.018243 bits
+number of risers among d = 1..24: 1
+
+centre-density peak over d = 1..25: d = 24  (delta = 1.000000)   [scale-invariant currency: the summit is exactly 24]
+
+cross-check of the printed table: correct Delta_23 = 0.001905  (printed value 0.003808 was 2x this; Psi columns were computed from the correct value)
+
+conditional staircase (weak form, d >= 23): Delta_23(opt) >= Delta_24 = pi^12/12! = 0.001929574309
+  ratio to best known Delta_23 (Lam_23): 1.012725  (+1.2725%)
+  => if no riser exists at any d >= 23, the optimal 23-dimensional packing beats
+     EVERY packing currently known in d=23 by at least 1.27%.
+
+cylinder (product) obstruction: Delta_{d+1} >= Delta_d * V_{d+1}/(2 V_d), best over scalings
+  d= 2: product factor V_{3}/(2V_2) = 0.666667
+  d= 3: product factor V_{4}/(2V_3) = 0.589049
+  d= 8: product factor V_{9}/(2V_8) = 0.406349
+  d=23: product factor V_{24}/(2V_23) = 0.253181
+  lamination dividend at the riser: 1.012725 / 0.253181 = 4.0000  (the 23->24 step beats ANY product construction by ~4x)
+
+consistency d=2: table Delta = 0.906899682117, exact = 0.906899682117, diff = 0.00e+00
+consistency d=3: table Delta = 0.740480489693, exact = 0.740480489693, diff = 1.15e-41
+consistency d=8: table Delta = 0.253669507901, exact = 0.253669507901, diff = 0.00e+00
+consistency d=24: table Delta = 0.001929574309, exact = 0.001929574309, diff = 0.00e+00
+
+==========================================================================
+ATTACK B -- code-size constants: the tiling duality and the currency trilogy
+==========================================================================
+
+Volume bound: for a norm with unit ball K, an eps-separated code C in a region of
+measure mu obeys |C| <= (1+o(1)) 2^d mu / (eps^d vol K); equality (for every eps, up
+to null boundaries) iff (eps/2)K-balls tile, i.e. iff K is a translative tiler.
+Define c(K) := eps^d * M_eps / mu  (code-size constant at equal noise radius).
+
+census (tiling norms): c(K) = 2^d / vol K
+  d= 1 cube (Z-norm)                      vol K = 2.000000   c = 2^1/2 = 1.000000
+  d= 2 hexagon = Vor(A_2)                 vol K = 3.464102   c = 2^2/(2*sqrt3) = 1.154701
+  d= 3 rhombic dodecahedron = Vor(D_3)    vol K = 5.656854   c = 2^3/(4*sqrt2) = 1.414214
+  d= 8 Voronoi cell of E_8                vol K = 16.000000   c = 2^8/16 = 16.000000
+  d=24 Voronoi cell of Lam_24             vol K = 1.000000   c = 2^24/1 = 16777216.000000
+
+Euclidean benchmark: c(Euclid_d) = 2^d * delta_d(opt)  [delta = Delta/V_d(1)]
+  d= 1: c = 2^1 * Delta_d/V_d = 2^1 * delta_d = 1.000000
+  d= 2: c = 2^2 * Delta_d/V_d = 2^2 * delta_d = 1.154701
+  d= 3: c = 2^3 * Delta_d/V_d = 2^3 * delta_d = 1.414214
+  d= 8: c = 2^8 * Delta_d/V_d = 2^8 * delta_d = 16.000000
+  d=24: c = 2^24 * Delta_d/V_d = 2^24 * delta_d = 16777216.000000
+
+DUALITY CHECK  c(Vor(L)) = 2^d delta(L)  vs  c(Euclid_d) = 2^d delta_d(opt):
+  d= 2: c(Vor) = 1.15470054   c(Euclid) = 1.15470054   equal: True
+  d= 3: c(Vor) = 1.41421356   c(Euclid) = 1.41421356   equal: True
+  d= 8: c(Vor) = 16.00000000   c(Euclid) = 16.00000000   equal: True
+  d=24: c(Vor) = 16777216.00000000   c(Euclid) = 16777216.00000000   equal: True
+  => the Voronoi norms of the ball-optimal lattices achieve the Euclidean code-size
+     constant EXACTLY: tiling perfection is code-NEUTRAL for the right ball shape,
+     and code-FATAL for the wrong one (cube pays 2^d delta_d).
+
+cube penalty at equal noise radius (cube/Euclid code-size ratio = 1/(2^d delta_d)):
+  d= 2: 2^d delta_d = 1.1547   (log2 = 0.2075 bits)
+  d= 3: 2^d delta_d = 1.4142   (log2 = 0.5000 bits)
+  d= 8: 2^d delta_d = 16.0000   (log2 = 4.0000 bits)
+  d=24: 2^d delta_d = 16777216.0000   (log2 = 24.0000 bits)
+
+brute-force instance check (cube norm, d=2, grid {0..N}^2): M_eps = ceil((N+1)/eps)^2
+  N=3 eps=1: M = 16 (formula) [exhaustively verified]
+  N=3 eps=2: M = 4 (formula) [exhaustively verified]
+  N=3 eps=3: M = 4 (formula) [exhaustively verified]
+  N=4 eps=1: M = 25 (formula)
+  N=4 eps=2: M = 9 (formula)
+  N=4 eps=3: M = 4 (formula)
+  N=5 eps=1: M = 36 (formula)
+  N=5 eps=2: M = 9 (formula)
+  N=5 eps=3: M = 4 (formula)
+  all instance checks: PASS
+
+CURRENCY TRILOGY (cube vs Euclid, exact): log2 of cube/Euclid code-size ratio
+  radius matching : equal noise radius eps
+  volume matching : equal noise-ball volume
+  energy matching : equal noise second moment E|N|^2 (uniform on the eps-ball)
+
+  d       radius       volume       energy
+  2      -0.2075       0.1410      -1.7925
+  3      -0.5000       0.4335      -2.3946
+  8      -4.0000       1.9790      -5.0521
+ 24     -24.0000       9.0175     -10.6143
+
+  the cube wins ONLY in the currency it rigs (volume): at d=24 it loses 24.0 bits of
+  code size under radius matching and 10.6 bits under energy matching, while 'winning'
+  9.0 bits under volume matching.
+
+the volume<->energy exchange rate for the cube's balls:
+  d=  2: (d+2)V_d^(2/d)/12 = 1.047198   -> pi*e/6 = 1.423289 as d grows
+  d=  3: (d+2)V_d^(2/d)/12 = 1.082716   -> pi*e/6 = 1.423289 as d grows
+  d=  8: (d+2)V_d^(2/d)/12 = 1.182812   -> pi*e/6 = 1.423289 as d grows
+  d= 24: (d+2)V_d^(2/d)/12 = 1.287006   -> pi*e/6 = 1.423289 as d grows
+  d=120: (d+2)V_d^(2/d)/12 = 1.377185   -> pi*e/6 = 1.423289 as d grows
+  (equal-volume cube ball carries (d+2)V_d^(2/d)/12 -> pi e/6 times the second moment
+   of the equal-volume Euclidean ball: the shaping constant is the exchange rate)
+
+==========================================================================
+ATTACK C -- the dimension audit (snowflake, Heisenberg)
+==========================================================================
+
+snowflake (R, |x-y|^alpha), 0 < alpha < 1: doubling, NOT geodesic.
+claim: M_eps([0,1]) = floor(eps^{-1/alpha}) + 1; doubling constant 2^{1+1/alpha};
+       Assouad dimension 1/alpha.
+  alpha = 0.5: M_eps = floor(eps^(-2.000))+1 verified for eps = 2^-1..2^-6  (construction + pigeonhole maximality)
+  alpha = 0.6666666666666666: M_eps = floor(eps^(-1.500))+1 verified for eps = 2^-1..2^-6  (construction + pigeonhole maximality)
+  alpha = 0.75: M_eps = floor(eps^(-1.333))+1 verified for eps = 2^-1..2^-6  (construction + pigeonhole maximality)
+  all snowflake instance checks: PASS
+
+fractal dividend under TOPOLOGICAL matching (vs R^1): at eps = 2^-k,
+  alpha=0.50, k=10: log2 M = 20.0 bits vs Euclid's 10: dividend = 10.0 bits  (unbounded in k)
+  alpha=0.50, k=20: log2 M = 40.0 bits vs Euclid's 20: dividend = 20.0 bits  (unbounded in k)
+  alpha=0.67, k=10: log2 M = 15.0 bits vs Euclid's 10: dividend = 5.0 bits  (unbounded in k)
+  alpha=0.67, k=20: log2 M = 30.0 bits vs Euclid's 20: dividend = 10.0 bits  (unbounded in k)
+under ASSOUAD matching (vs R^Q, Q = 1/alpha): exponents agree (both eps^-Q);
+constants: c(sf) = 1 (the grid) <= c(Euclid-Q) = 2^Q delta_Q  [>= 1, equality iff Q=1]
+  Q=2: 2^Q delta_Q = 1.1547 > 1   (Euclid wins the constant race too)
+  Q=3: 2^Q delta_Q = 1.4142 > 1   (Euclid wins the constant race too)
+  Q=4: 2^Q delta_Q = 2.0000 > 1   (Euclid wins the constant race too)
+
+Heisenberg group H^1 (Koranyi gauge |z|^4 + 16t^2): homogeneous dimension Q = 4.
+  certified volume: V(r) = pi**2*r**4/8   (sympy exact integration)
+  i.e. V(r) = pi^2 r^4 / 8;  check: V(1) = 1.2337005501 vs pi^2/8 = 1.2337005501
+
+  code-size constant: c(H^1) = 2^4 theta_H / (pi^2/8) = 128 theta_H / pi^2
+  certified reductions:
+    beats Assouad-matched Euclid-4 (c = 2)          iff theta_H > pi^2/64      = 0.154213
+    beats topologically-matched Euclid-3 (c = sqrt2) iff theta_H > pi^2*sqrt2/128 = 0.109045
+  (theta_H = optimal packing density of H^1 balls: open; the comparison is thereby
+   reduced to a single constant. The Chow-Rashevskii geodesic metric has comparable
+   balls up to explicit radius distortion, so the thresholds shift by a bounded factor.
+
+==========================================================================
+ATTACK D -- the noise-entropy audit: 1.53 dB = 0.2545 bits/dim, exactly
+==========================================================================
+
+sympy identity: h(Gauss) - h(uniform, equal variance) = (log(pi/6) + 1)/(2*log(2)) = (-log(6) + 1 + log(pi))/(2*log(2))
+numerically: 0.5*log2(pi*e/6) = 0.254614 bits per dimension
+dictionary: 10*log10(pi*e/6) = 1.5329 dB  ==  0.5*log2(pi*e/6) = 0.2546 bits/dim   (the SAME constant, two currencies)
+
+reading: Gaussian noise maximises entropy at fixed variance, hence MINIMISES the
+capacity of any additive channel at fixed noise second moment. The 1.53 dB 'shaping
+gain' is precisely this entropy deficit, collected back by Euclidean geometry where
+Gaussian noise is natural. It is a noise statement, not a code statement.
+
+cube-torus channel (additive uniform cube noise, budget-rich regime):
+  C = d * log2(L / (2 eps))  exactly (uniform output is achievable);
+  at variance-matched noise the gap to the Euclidean Gaussian channel is
+  exactly d * 0.5*log2(pi e/6) = 0.254614 * d bits, PLUS boundary terms that vanish
+  in the budget-rich regime -- the cube's tiling perfection buys capacity only
+  through the noise-entropy window, which is a constant per dimension, not a design.
+
+protocol note: the comparison of Definition def:phi fixes W and c; the volume-
+currency comparison that would let the cube 'win' by 1/Delta_d is precisely the
+comparison the protocol's resource object forbids. C5 and C3 survive, sharpened.

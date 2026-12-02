@@ -1,0 +1,33 @@
+PHANTOM-HUNT CERTIFICATE-REPRODUCTION PACKAGE -- MANIFEST
+Generated: 2026-10-07 03:34 UTC
+Run verdict: gates 0, A, B, C, D, E -- all PASS (E: unlocked + smoke)
+
+sha256                                                                 bytes  file
+----------------------------------------------------------------------------------------------------
+de37db6d36744c68eb4e8cec0295ad3a7977a094ed5037b15248bacdac16b448        4626  README.md
+c27afa1a0483bf24c4daf950aa9d788783aa3f05d31c937d7f4038ecf6318b27       17290  certs/d1_cert.json
+d7abe74ecad9d8656683fec2f93b21925a2869fadfb945cc6f9ccfd75d741a25       11361  certs/d2_cert.json
+b7ad5f95ab35e54a7360c2a618ae382d3b3ccd2615056e91659d5dd27c3b8d99        8583  certs/d3_cert.json
+04df03db9afe5070332ed00784cba53477edd8c8c6955c7e91ec0c9177aaf441        8912  certs/d4_cert.json
+8dc54ea9652675883cce07002b83a2cd76f808a81b74e1798cffcfc9a1a60e65        8132  certs/d8_cert.json
+ca871a421af3bed66f19c63c8e3428efbe7847a87f7f4e2ecbd950284b31ca40         798  comparison_table.csv
+52376df0cb0570379b97b5d4fca511024a57a827affa6833382cf65e081f7901        1767  gate_report.md
+18e4fb88162bcf14428776aa1a1e343bed30234dc4aadb9aa2168244f0e2c4ab       55169  gate_verdicts.json
+fee0532f2f01959a24820e27f5903eb21c01e4dc917c7bc873f39a2930d94ea5         483  logs/gate0_engine.log
+0919e56cb4740be2a86644bf850e5afcdb82b28c32b482dd83c936dba6b2145e        2609  logs/gateA_duality.log
+17d9414405b5cd91fcbc3bfe101a0641075261e1b7b72df47025456fd7f94170        4635  logs/gateB_reproduction.log
+5777285a6724dd15242a075a0c8a011239f07cebe473f8dd22e02151efbaef77        1567  logs/gateC_poisson.log
+c2aa45fc4d3f35fb8cef9ae2c5be972445ace249cf4c6097530409a0311491c1         760  logs/gateD_certifier.log
+71c16c021c5662072e7a697111760c2f95a2de8e1746e73428648dc039b8879d        1147  logs/gateE_d23gate.log
+8c6afb031b2c4945fb9655719a6e7f6a3df470743565edcca6de40c9e98473f4       80601  report/report.pdf
+30a13ef18a508fd90021efc47affb05b53fcb4de7aee9a3d633376dce55ff104       15010  report/report.tex
+9439bea3a664fbc0c43098d1cb5f8b9241c0757a09dfce795e55c567950cb287        2960  src/diag_plain_lp.py
+3328aff4417f43a88c16924b0233433ff1fefc6793c263da970104433caaa9ac        3097  src/hunt_d23.py
+9c3e430910ad0a00e09ba82c0f9ba5dbe64f4af517abb8daedfac204affc53c4       10148  src/ph_core.py
+49f2eead2b7db9eab451b3ce9b6168b87de26df505488882135ec8162ac76917       10076  src/ph_duality.py
+24660819375493b638b100dbcd953be4bbb17f3a78bae1cb3e2216d07a2ba4a3       11192  src/ph_lattices.py
+1806837e736e256918634624815c7c8fb4e01db88056a7bd9c8f6edc48f8520c       18998  src/ph_lp.py
+a26d10aa2bb1c859f0c063c62849551bb98b1850cabe374756f6ec3dec4aa663       20506  src/run_gates.py
+43068b1390ab9ca563732fa135c89eca16c3496761b3ec57f95a3672dc8ea37e        1941  src/smoke_core.py
+----------------------------------------------------------------------------------------------------
+25 files, 302368 bytes

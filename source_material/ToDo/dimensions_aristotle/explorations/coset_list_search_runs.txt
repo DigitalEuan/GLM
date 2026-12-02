@@ -1,0 +1,17 @@
+EXPLORATORY simulated-annealing runs of coset_list_search.c (4 seeds, no distance constraint; 2 seeds with d>=7 constraint).
+Each line: best (max weight<=4 words per coset) found, its minimum distance, and the coset-count histogram.
+== sa_free_1.log
+restart 9 it 18240: maxlist 6 dmin 5 ss 180393 A=3487,1487,1790,383,976,4002,476,739,1882,2234,2354,2345,
+ 0:18 1:250 2:868 3:1446 4:1024 5:409 6:81
+== sa_free_2.log
+restart 153 it 19051: maxlist 6 dmin 5 ss 181767 A=3231,1859,285,108,1988,3632,2266,3421,1043,1848,3755,1466,
+ 0:16 1:267 2:898 3:1342 4:1091 5:394 6:88
+== sa_free_3.log
+restart 49 it 19926: maxlist 6 dmin 5 ss 179697 A=1000,729,3308,1839,1934,3659,3926,919,1778,458,2768,2287,
+ 0:15 1:263 2:852 3:1431 4:1055 5:409 6:71
+== sa_free_4.log
+restart 132 it 19301: maxlist 6 dmin 5 ss 177813 A=3645,2355,3288,1972,1253,563,3349,1499,861,3217,3063,655,
+ 0:16 1:231 2:869 3:1452 4:1090 5:362 6:76
+== sa_d7_5.log
+== sa_d7_6.log
+d>=7 runs: no feasible code reached within the run (no output).

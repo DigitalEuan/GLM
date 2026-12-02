@@ -1,0 +1,75 @@
+﻿# Study Brief: HPSKL v0
+**Working Title:** Adaptive Packing and Discrimination of Finite-Dimensional Quantum States via Lattice-Derived Codebooks
+
+
+## 1. Executive Summary
+The Holographic Phase-Space Kissing Lattice (HPSKL) concept is often discussed in speculative terms. This study brief re-frames HPSKL as a rigorous, testable quantum information research program. **HPSKL v0** abandons claims of infinite-dimensional reality manipulation, focusing instead on a finite, bounded hypothesis: *Can a codebook derived from the minimal vectors of the 24-dimensional Leech lattice provide a Pareto-optimal advantage in quantum state discrimination and adaptive packing under realistic noise channels?* 
+
+
+This brief defines the precise mathematical objects, experimental baselines, resource accounting, and strict falsification criteria required to evaluate this hypothesis.
+
+
+## 2. Core Mathematical Framework (The v0 Object)
+The testbed is strictly bounded to ensure reproducibility and computational feasibility.
+
+
+*   **Hilbert Space:** 5 qubits, $\mathcal{H} \cong \mathbb{C}^{32}$.
+*   **Subspace Restriction:** A 24-dimensional real-amplitude subspace, $\mathbb{R}^{24} \subset \mathbb{C}^{32}$.
+*   **State Construction:** Let $\Lambda_{24}^{\min}$ be the minimal vectors of the Leech lattice (squared norm 4). We embed each antipodal pair as a single pure physical state to respect projective Hilbert space:
+    $$|\psi_x\rangle = \frac{x}{2} \in \mathbb{R}^{24}, \quad \text{where } x \in \Lambda_{24}^{\min} \text{ and } x \sim -x$$
+*   **Distance Metric:** Distinguishability is evaluated using the Bures distance. For pure states, this reduces to:
+    $$d_B(|\psi\rangle, |\phi\rangle) = \sqrt{2\left(1 - |\langle\psi|\phi\rangle|\right)}$$
+    *Note: Von Neumann entropy remains a separate state property; it is explicitly **not** modeled as the geometric radius of a Bures ball.*
+*   **Noise Model (Phase 1):** The 5-qubit depolarizing channel:
+    $$\mathcal{N}_p(\rho) = (1-p)\rho + p\,\frac{I_{32}}{32}$$
+
+
+## 3. Modular Research Plan
+To prevent conflating distinct physical phenomena, the research is strictly divided into four independent modules. **No causal or functional links between modules are claimed until an explicit mathematical construction proves them.**
+
+
+### Module I: Information Geometry & State Packing
+*   **Precise Object:** A finite codebook $\mathcal{C} = \{\rho_i\}_{i=1}^M$ of 5-qubit states, evaluated for minimum pairwise post-noise Bures distance: $\min_{i \neq j} d_B(\mathcal{N}_p(\rho_i), \mathcal{N}_p(\rho_j))$.
+*   **Experiment:** Compare equal-size codebooks ($M \in \{16, 64, 256\}$) before and after the depolarizing channel. Measure actual message-discrimination error using optimal or near-optimal POVMs (e.g., Pretty Good Measurement).
+*   **Baselines & Cost:** Product-state codes, random spherical codes. Metrics must include state-preparation gate count, copies per message ($N$), and decoder computational resources.
+*   **Falsification:** The Leech-derived codebook demonstrates no Pareto benefit in discrimination error or minimum distance at equal $M$, noise level $p$, and preparation/measurement budget.
+
+
+### Module II: Adaptive Representation & Effective Dimension
+*   **Precise Object:** An empirical, scale-dependent dimension defined by the slope of $\log N_\epsilon$ against $\log(1/\epsilon)$, where $N_\epsilon$ is the covering number of the represented state family at resolution $\epsilon$.
+*   **Experiment:** Implement a deterministic adaptive procedure that adds or refines codewords in regions of the state space exhibiting large uncovered areas or poor post-noise separation. Compare its covering and recovery curves against fixed codebooks.
+*   **Baselines & Cost:** Fixed-size Leech-derived, product-state, and non-adaptive codebooks. Strict accounting of adaptive search, storage, and decoding overhead.
+*   **Falsification:** Adaptation fails to improve the rate–distortion or recovery–resource frontier, or the alleged scale-dependent structure vanishes under finer measurements. (This tests *effective* dimension, not a change in physical Hilbert space dimension).
+
+
+### Module III: Quantum Error Correction (QEC)
+*   **Precise Object:** A declared logical code subspace with projector $P$. Approximate correctability of an error set $\{E_k\}$ is assessed via the Knill-Laflamme conditions: $P E_i^\dagger E_j P \approx c_{ij}P$, evaluated against a declared fidelity target.
+*   **Experiment:** Send codebook states through $\mathcal{N}_p$. Test decoding with $N$ copies. Separately, define a logical subspace and test its specific recovery conditions.
+*   **Baselines & Cost:** Standard state-discrimination measurements, plus a conventional quantum code (e.g., a small surface code or repetition code) for the identical QEC task. Count circuit depth, ancillas, and recovery complexity.
+*   **Falsification:** The recovery claim fails its declared fidelity/error target, or does not beat the conventional baseline at equal resource cost. *A well-separated codebook alone does not establish a valid QEC code.*
+
+
+### Module IV: Causal Modeling (Deferred)
+*   **Precise Object:** Recovery of causal relations under explicitly time-ordered, correlated noise or interventions, measured by an intervention-prediction error score.
+*   **Condition for Activation:** This module is only initiated *after* Modules I–III demonstrate a viable encoding/recovery system.
+*   **Falsification:** The geometric encoding does not improve causal prediction or intervention recovery over a standard causal graphical model under the same data and resource limits. A path-integral saddle point is not evidence that the system computes causality.
+
+
+## 4. Critical Distinctions & Guardrails
+To maintain scientific rigor, the following distinctions are strictly enforced in all reporting:
+1.  **Geometry $\neq$ Decoding Guarantee:** Bures separation is a useful geometric statistic, but it does not guarantee operational distinguishability. Under full-rank depolarizing noise, distinct outputs have overlapping support. The measurable question is strictly how error scales with the number of copies $N$ and the resource budget.
+2.  **"Entropic Kissing" as a Contact Graph:** The metaphorical "kissing number" is rigorously defined as the degree distribution of a contact graph $E_\tau$, where $(i,j) \in E_\tau$ iff $d_B(\mathcal{N}(\rho_i), \mathcal{N}(\rho_j)) \leq \tau$. If this contact structure is no better predicted by the proposed entropy variable than by ordinary geometry and the noise model, the hypothesis is rejected. Shared coordinates do not imply informational separation.
+3.  **Network Depth $\neq$ Spatial Dimension:** In Module III, tensor network depth (e.g., MERA or HaPPY-inspired encoders) is treated strictly as a circuit depth and bond dimension resource. It is not automatically equated to an "extra spatial dimension" unless a specific holographic reconstruction property is mathematically proven and empirically verified.
+
+
+## 5. Expected Contributions & Novelty
+The components of this proposal (Bures–Wasserstein geometry, quantum state discrimination, MERA, holographic QEC) have established precedents. The novelty of HPSKL v0 lies **not in the combination of these names, but in a specific, reproducible adaptive packing-and-recovery construction**. 
+
+
+By using a Leech-derived codebook as a bounded candidate, this research provides a clear, empirical test of whether highly symmetric, high-dimensional lattice geometries offer tangible advantages in finite-dimensional quantum state discrimination and adaptive resource allocation.
+
+
+## 6. Immediate Next Steps (Phase 1a)
+1.  **Computational Prototype:** Write a script to generate a manageable subset of $\Lambda_{24}^{\min}$, map them to the 24D real subspace of $\mathbb{C}^{32}$, and compute the pairwise pre- and post-noise Bures distance matrices.
+2.  **Baseline Generation:** Generate equivalent-sized random spherical codes and product-state codebooks for direct comparison.
+3.  **Metric Evaluation:** Plot the minimum pairwise distance and the degree distribution of the contact graph $E_\tau$ as a function of the depolarizing parameter $p$.

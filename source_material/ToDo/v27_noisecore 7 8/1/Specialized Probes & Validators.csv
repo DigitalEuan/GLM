@@ -1,0 +1,7 @@
+﻿Probe / Test,Purpose,Key Results,Insight
+Lattice-Lock / IdentitySnap Probe,Test if primes snap to Golay codewords vs. composites.,Primes: 7 (24" snaps), 13/17/97 ("3 snaps). Ghost 9: 3 snaps.,❌ Identity snaps alone are insufficient; composites can mimic prime snaps.
+Gradient/Curvature Probe (Γ),Measure neighborhood variance of Leech Symmetry Tax across bit-flips.,Primes maintain Γ > 0.008. Ghosts show decay as N increases.,"✅ Strong separating metric. Primes are ""sustainable complexity"" on the manifold."
+72-bit Recursive Shard Audit,Test high-dimensional friction (TRF) across split segments.,Prime TRF: 1.00000000. Composite TRF: 0.95504969.,✅ Proves topological stability scales to 72-bit horizons. Primes show zero friction.
+Base-12 Fermat Research,Modular exponentiation baseline (a^(n-1) ≡ 1 mod n).,"301 TP, 349 TN, "16 FP" (Carmichael-like: 65, 91, 1729, etc.).","⚠️ 2% false positive rate. Useful classical baseline, but not UBP-sovereign."
+UBP-MR & Wilson Cross-Validation,Miller-Rabin & Wilson Theorem verification against UBP results.,"FP = 0, FN = 0" for both.,✅ Perfect cross-validation. Confirms UBP engine aligns with established number theory.
+Monster Seed Audit,Map NRCI & lattice weight of first 15 sovereign primes.,Most show Weight 0", NRCI "1.0000. Exceptions: 41 (Wt 8", NRCI "0.76).,"✅ Validates that early primes occupy high-symmetry anchors, but topology diversifies quickly."

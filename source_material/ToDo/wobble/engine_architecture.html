@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>GLM-TDCE Architecture</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    font-family: "Latin Modern Roman", Georgia, serif;
+    background: #FFFFFF;
+    color: #1A1A1A;
+  }
+  .canvas {
+    width: 1400px;
+    padding: 32px 48px;
+    background: #FFFFFF;
+  }
+  .title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #0B2545;
+    font-family: "Latin Modern Sans", Arial, sans-serif;
+    text-align: center;
+    margin-bottom: 6px;
+  }
+  .subtitle {
+    font-size: 12px;
+    color: #5A6271;
+    text-align: center;
+    margin-bottom: 22px;
+    font-style: italic;
+  }
+  .pipeline {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .stage {
+    display: grid;
+    grid-template-columns: 90px 1fr 220px;
+    align-items: stretch;
+    background: #F7F9FC;
+    border: 1px solid #D9E0EA;
+    border-left: 4px solid #0B5394;
+    border-radius: 4px;
+    min-height: 92px;
+    overflow: hidden;
+  }
+  .stage-num {
+    background: #0B5394;
+    color: #FFFFFF;
+    font-family: "Latin Modern Sans", Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8px 6px;
+    line-height: 1.25;
+  }
+  .stage-body {
+    padding: 12px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+  }
+  .stage-name {
+    font-family: "Latin Modern Sans", Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: #0B2545;
+  }
+  .stage-math {
+    font-family: "Latin Modern Roman", Georgia, serif;
+    font-size: 13px;
+    color: #1A1A1A;
+    font-style: italic;
+  }
+  .stage-desc {
+    font-size: 11.5px;
+    color: #3D4756;
+    line-height: 1.45;
+    margin-top: 2px;
+  }
+  .stage-facts {
+    background: #FFFFFF;
+    border-left: 1px solid #D9E0EA;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+  }
+  .fact-label {
+    font-size: 9px;
+    text-transform: uppercase;
+    color: #7A8494;
+    letter-spacing: 0.8px;
+    font-weight: 600;
+    font-family: "Latin Modern Sans", Arial, sans-serif;
+  }
+  .fact-value {
+    font-size: 11.5px;
+    color: #1A1A1A;
+    font-family: "Latin Modern Mono", "Courier New", monospace;
+    font-weight: 600;
+  }
+  .arrow {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 26px;
+    position: relative;
+  }
+  .arrow-line {
+    width: 2px;
+    height: 14px;
+    background: #6B7785;
+    position: relative;
+  }
+  .arrow-line::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0; height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 7px solid #6B7785;
+  }
+  .arrow-label {
+    position: absolute;
+    left: calc(50% + 12px);
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 10.5px;
+    color: #5A6271;
+    font-style: italic;
+    font-family: "Latin Modern Roman", Georgia, serif;
+    white-space: nowrap;
+  }
+  .layer-1 { border-left-color: #4F6D8C; }
+  .layer-1 .stage-num { background: #4F6D8C; }
+  .layer-1 .stage-name { color: #4F6D8C; }
+  .layer-2 { border-left-color: #2E7D8F; }
+  .layer-2 .stage-num { background: #2E7D8F; }
+  .layer-2 .stage-name { color: #2E7D8F; }
+  .layer-3 { border-left-color: #0B5394; }
+  .layer-3 .stage-num { background: #0B5394; }
+  .layer-3 .stage-name { color: #0B5394; }
+  .layer-4 { border-left-color: #6B4A8F; }
+  .layer-4 .stage-num { background: #6B4A8F; }
+  .layer-4 .stage-name { color: #6B4A8F; }
+  .footer {
+    margin-top: 18px;
+    padding-top: 12px;
+    border-top: 1px solid #D9E0EA;
+    font-size: 10.5px;
+    color: #5A6271;
+    text-align: center;
+    font-style: italic;
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="title">GLM-TDCE: Thermo-Dynamic Carrier Engine Architecture</div>
+  <div class="subtitle">A 4-stage mechanical pipeline translating continuous targets into discrete lattice snaps, with thermo-info TAX tracking and dyadic escalation</div>
+
+  <div class="pipeline">
+
+    <div class="stage layer-1">
+      <div class="stage-num">Stage 1<br>Drive</div>
+      <div class="stage-body">
+        <div class="stage-name">Delta-Sigma Accumulator (Mechanical Drive &amp; Dashpot)</div>
+        <div class="stage-math">e[n] = e[n-1] + (x* - snap(y[n-1]))</div>
+        <div class="stage-desc">Eccentric input arm pushes the continuous target into the frame. A fluid dashpot and spring accumulate unabsorbed displacement strain as exact-rational error. No float is constructed; the accumulator lives in Q.</div>
+      </div>
+      <div class="stage-facts">
+        <div class="fact-label">State</div><div class="fact-value">Fraction (Q)</div>
+        <div class="fact-label">No float</div><div class="fact-value">guaranteed</div>
+        <div class="fact-label">Feedback</div><div class="fact-value">error loop</div>
+      </div>
+    </div>
+
+    <div class="arrow"><div class="arrow-line"></div><div class="arrow-label">continuous recoil ("wobble")</div></div>
+
+    <div class="stage layer-2">
+      <div class="stage-num">Stage 2<br>Escapement</div>
+      <div class="stage-body">
+        <div class="stage-name">Modular Escapements (mod 2 / 4 / 8 / 144 / 256)</div>
+        <div class="stage-math">parity = (x mod 2) | (x mod 4) | (x mod 8) | (x mod 144) | (x mod 256)</div>
+        <div class="stage-desc">Stepped gear rings enforce structural parity at multiple resolutions. Mod 2 = binary toggle, mod 4 = quadrant, mod 8 = octad gate (Golay), mod 144 = harmonic drum, mod 256 = dyadic ring. The parity signature is a 5-bit structural filter.</div>
+      </div>
+      <div class="stage-facts">
+        <div class="fact-label">Moduli</div><div class="fact-value">2, 4, 8, 144, 256</div>
+        <div class="fact-label">Parity bits</div><div class="fact-value">5</div>
+        <div class="fact-label">Filter</div><div class="fact-value">structural</div>
+      </div>
+    </div>
+
+    <div class="arrow"><div class="arrow-line"></div><div class="arrow-label">filtered impulse</div></div>
+
+    <div class="stage layer-3">
+      <div class="stage-num">Stage 3<br>Snap</div>
+      <div class="stage-body">
+        <div class="stage-name">Leech Lattice Snap (24-Axis Gimbal)</div>
+        <div class="stage-math">snap(x) = argmin_{v in &Lambda;<sub>24</sub>} ||x - v||<sup>2</sup></div>
+        <div class="stage-desc">Spring snaps the 24-D gimbal into the nearest of 196,560 Leech minimal vectors. The squared distance becomes the TAX strain for this step. Within packing radius (weight &le; 3): unique snap. At deep hole (weight 4): ambiguous, system reports all six.</div>
+      </div>
+      <div class="stage-facts">
+        <div class="fact-label">Snap space</div><div class="fact-value">196,560 vectors</div>
+        <div class="fact-label">Packing r.</div><div class="fact-value">&radic;8 &asymp; 2.83</div>
+        <div class="fact-label">TAX source</div><div class="fact-value">d&sup2; / 32</div>
+      </div>
+    </div>
+
+    <div class="arrow"><div class="arrow-line"></div><div class="arrow-label">strain overflow</div></div>
+
+    <div class="stage layer-4">
+      <div class="stage-num">Stage 4<br>Escalate</div>
+      <div class="stage-body">
+        <div class="stage-name">Dyadic Escalation (Trip-Lever to Higher Plane)</div>
+        <div class="stage-math">if TAX > 4: plane &larr; plane + 1 (&Lambda;<sub>24</sub> &rarr; Griess V<sub>2</sub> &rarr; Moonshine V<sup>&#9837;</sup>)</div>
+        <div class="stage-desc">When strain exceeds local capacity, the trip-lever lifts the gimbal to the next mechanical plane. Lower planes process standard rationals; higher planes handle algebraic products and Moonshine-graded structures. Each escalation is logged with its strain witness.</div>
+      </div>
+      <div class="stage-facts">
+        <div class="fact-label">Threshold</div><div class="fact-value">TAX &gt; 4</div>
+        <div class="fact-label">Planes</div><div class="fact-value">3 (Leech/Griess/Moon)</div>
+        <div class="fact-label">Log</div><div class="fact-value">strain witness</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    All stages operate under the UBP: no floats, exact arithmetic over Q, standard library only. The mechanical analogy is not decoration &mdash; each stage corresponds to a measurable computational operation, and the TAX cost tracks the thermodynamic work dissipated at each snap.
+  </div>
+</div>
+</body>
+</html>

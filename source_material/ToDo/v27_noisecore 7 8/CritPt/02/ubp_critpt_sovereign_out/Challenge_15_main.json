@@ -1,0 +1,66 @@
+{
+  "problem_id": "Challenge_15_main",
+  "notebook_path": "data/public_test_challenges/Challenge_15.ipynb",
+  "fp_vector": [
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0
+  ],
+  "fp_sw": 8,
+  "fp_lattice": "Octad",
+  "fp_nrci": "403444893430547524070884368918423718209681608902836667575630/529214943424193212713164429654199740969412272217383116120321",
+  "kb_hits_ids": [
+    "LAW_TOPOLOGICAL_ERASURE_001",
+    "PARTICLE_ALPHA_001",
+    "MOLECULE_STARCH_001",
+    "LAW_ELEMENT_ARCHITECTURE_001",
+    "LAW_TETHER_001"
+  ],
+  "return_spec": {
+    "names": [
+      "S0"
+    ],
+    "types": [
+      "sympy.Expr"
+    ],
+    "arity": 1
+  },
+  "in_params": [
+    "N",
+    "p",
+    "l"
+  ],
+  "method": "Symbolic-construction (Triple Delta on input symbols)",
+  "confidence": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+  "phase_locked": false,
+  "answer_exprs": [
+    "(sp.Integer(2) * N + sp.Integer(5) * p + sp.Integer(2) * p**2 + sp.Integer(5) * l + sp.Integer(2) * l**2)"
+  ],
+  "notes": [
+    "Codeword sw=12 (Dodecad)",
+    "NRCI=268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+    "Inputs symbol-mapped via 8-bit blocks of the codeword"
+  ],
+  "seconds": "13493/500000"
+}

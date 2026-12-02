@@ -1,0 +1,97 @@
+{
+ "henon_crisis_a1.427": {
+  "n": 100,
+  "flips": 46,
+  "flip_rate": 0.46,
+  "bootstrap_95ci": [
+   0.36,
+   0.56
+  ],
+  "directions": {
+   "f64_esc_only": 45,
+   "dec_esc_only": 1
+  },
+  "escape_time_absdiff_when_both_escape": {
+   "mean": 1.0,
+   "max": 1
+  }
+ },
+ "logistic_r4": {
+  "f32_collapse_rate_20k": {
+   "n": 100,
+   "rate": 0.18,
+   "bootstrap_95ci": [
+    0.11,
+    0.26
+   ]
+  },
+  "f64_window_hits_per_step": 0.0,
+  "f64_predicted_hazard": 2.126310039707722e-08
+ },
+ "gd_threshold_eta2": {
+  "n": 100,
+  "classification_errors_f64": 43,
+  "error_rate": 0.43,
+  "bootstrap_95ci": [
+   0.33,
+   0.53
+  ],
+  "delta_exponent_range": [
+   10,
+   21
+  ]
+ },
+ "gd_stagnation_floors": {
+  "f32": {
+   "step": 24,
+   "floor": 2.9802322387695312e-08
+  },
+  "f64": {
+   "step": 53,
+   "floor": 5.551115123125783e-17
+  },
+  "dec25": {
+   "step": 82,
+   "floor": "1E-25"
+  },
+  "dec50": {
+   "step": 167,
+   "floor": "0E-50"
+  },
+  "dec100": {
+   "step": 333,
+   "floor": "0E-100"
+  },
+  "exact": {
+   "floor": "never 0: residual = (1-eta)^t (x0-c) != 0"
+  }
+ },
+ "replicator_absorption_f64": {
+  "n": 100,
+  "absorption_rate": 1.0,
+  "bootstrap_95ci": [
+   1.0,
+   1.0
+  ],
+  "absorption_steps": {
+   "min": 1058,
+   "median": 1064,
+   "max": 1065
+  },
+  "exact_semantics": "0 < x_t < 1 strictly for all t (no absorbing state)"
+ },
+ "diffusion_f64": {
+  "n": 100,
+  "steps": 250,
+  "mass_drift_max": {
+   "min": 2.220446049250313e-16,
+   "median": 8.881784197001252e-16,
+   "max": 2.6645352591003757e-15,
+   "mean": 1.1235457009206583e-15
+  },
+  "activation_pattern_change_steps": {
+   "count": 99,
+   "note": "exact semantics: mass conserved identically; pattern change step decidable exactly"
+  }
+ }
+}

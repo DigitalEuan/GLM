@@ -1,0 +1,42 @@
+=== Part 0: exec void_complex.py lines 1..1412 ===
+base loaded at 40s; candidates: 16
+
+=== Part A: corrected b-pool inner-product coefficient ===
+[PASS] CP-A1 : corrected census validated against direct dots on the AB probe X: delivered formula mismatches = 98304/196560, corrected = 0/196560 (b-pool coefficient 2 -> 4)  -- 1s
+
+=== Part B: parity law + corrected deep verification ===
+[PASS] CP-B1 : AB (corrected): |B|=46 even=True, involution closed=True, nearest=48 even=True, doubles=24 (law 1+|B|/2=True), rank=24, match=A1^24, marks=True  -- 5s
+
+=== Part C: re-audit of the 16 delivered candidate classes ===
+  AA       deep=True |B|=46 nearest=48 rank=24 vertex=True match=A1^24 marks=True (4.8s)
+  AC       deep=True |B|=46 nearest=48 rank=24 vertex=True match=A1^24 marks=True (5.0s)
+  AB       deep=True |B|=46 nearest=48 rank=24 vertex=True match=A1^24 marks=True (5.0s)
+  CC0      deep=True |B|=46 nearest=48 rank=24 vertex=True match=A1^24 marks=True (5.0s)
+  CC2      deep=True |B|=46 nearest=48 rank=24 vertex=True match=A1^24 marks=True (5.0s)
+  CC4      deep=True |B|=46 nearest=48 rank=24 vertex=True match=A1^24 marks=True (4.9s)
+  CBout    deep=True |B|=46 nearest=48 rank=24 vertex=True match=A1^24 marks=True (5.0s)
+  BB0      deep=True |B|=46 nearest=48 rank=24 vertex=True match=A1^24 marks=True (5.1s)
+  BB1      deep=True |B|=46 nearest=48 rank=24 vertex=True match=A1^24 marks=True (5.0s)
+  BB2      deep=True |B|=46 nearest=48 rank=24 vertex=True match=A1^24 marks=True (5.0s)
+  BB3      deep=True |B|=46 nearest=48 rank=24 vertex=True match=A1^24 marks=True (5.0s)
+  BB4      deep=True |B|=46 nearest=48 rank=24 vertex=True match=A1^24 marks=True (5.1s)
+  BB5      deep=True |B|=46 nearest=48 rank=24 vertex=True match=A1^24 marks=True (4.9s)
+  BB6      deep=True |B|=46 nearest=48 rank=24 vertex=True match=A1^24 marks=True (5.0s)
+  BB7      deep=True |B|=46 nearest=48 rank=24 vertex=True match=A1^24 marks=True (5.0s)
+  BB8      deep=True |B|=46 nearest=48 rank=24 vertex=True match=A1^24 marks=True (5.0s)
+erratum vs delivered CSV: 14 classes changed
+   AC: boundary 30->46; match ->A1^24
+   AB: boundary 23->46; nearest 25->48; match ->A1^24
+   CC2: boundary 22->46; nearest 24->48; match ->A1^24
+   CC4: boundary 30->46; match ->A1^24
+   CBout: boundary 23->46; nearest 25->48; match ->A1^24
+   BB0: boundary 14->46; nearest 16->48; match ->A1^24
+   BB1: boundary 14->46; nearest 16->48; match ->A1^24
+   BB2: boundary 14->46; nearest 16->48; match ->A1^24
+   BB3: boundary 22->46; nearest 24->48; match ->A1^24
+   BB4: boundary 22->46; nearest 24->48; match ->A1^24
+   BB5: boundary 14->46; nearest 16->48; match ->A1^24
+   BB6: boundary 30->46; match ->A1^24
+   BB7: boundary 22->46; nearest 24->48; match ->A1^24
+   BB8: boundary 14->46; nearest 16->48; match ->A1^24
+[PASS] CP-C1 : re-audit of 16 classes: 16 rank-24 vertices, 16 diagram-matched (corrected census)

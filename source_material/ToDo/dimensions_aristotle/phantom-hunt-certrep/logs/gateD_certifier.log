@@ -1,0 +1,12 @@
+==============================================================================
+GATE D -- CERTIFIER SELF-TESTS (even-multiplicity admission)
+==============================================================================
+  U = -(t-4)^2 (t+1): boundary double contact admitted (mult=2, taylor<0): PASS
+  U = +(t-4)^2 (t+1): wrong-side touch rejected (taylor=5.0 > 0): PASS
+  U = (t-4)(-t-7): simple crossing has mult=1 != 2 -> rejected: PASS
+  V = (t-2)^2 (t^2+1): exact division by (t-2)^2, W(0)=1>0, no roots in (0,oo) -> admitted: PASS
+  V = (t-2)(t^2+1): division by (t-2)^2 leaves remainder -> rejected: PASS
+  V = (t-2)^2 (t-4): W = t-4 has 1 simple root in (0,oo) -> rejected: PASS
+  G = 5 - t on [3, oo): root at 5 -> rejected: PASS
+
+GATE D VERDICT: PASS

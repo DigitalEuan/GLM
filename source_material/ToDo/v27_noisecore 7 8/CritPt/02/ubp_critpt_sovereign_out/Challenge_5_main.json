@@ -1,0 +1,64 @@
+{
+  "problem_id": "Challenge_5_main",
+  "notebook_path": "data/public_test_challenges/Challenge_5.ipynb",
+  "fp_vector": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0
+  ],
+  "fp_sw": 8,
+  "fp_lattice": "Octad",
+  "fp_nrci": "403444893430547524070884368918423718209681608902836667575630/529214943424193212713164429654199740969412272217383116120321",
+  "kb_hits_ids": [
+    "LAW_PROJECTION_DOT_001",
+    "PARTICLE_ALPHA_001",
+    "MOLECULE_STARCH_001",
+    "LAW_CHEM_007",
+    "LAW_COMP_004"
+  ],
+  "return_spec": {
+    "names": [
+      "g_alpha"
+    ],
+    "types": [
+      "sympy.Expr"
+    ],
+    "arity": 1
+  },
+  "in_params": [
+    "alpha"
+  ],
+  "method": "Symbolic-construction (Triple Delta on input symbols)",
+  "confidence": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506",
+  "phase_locked": false,
+  "answer_exprs": [
+    "(sp.Integer(16) * alpha + sp.Integer(1) * alpha**2)"
+  ],
+  "notes": [
+    "Codeword sw=16 (Hexadecad)",
+    "NRCI=201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506",
+    "Inputs symbol-mapped via 24-bit blocks of the codeword"
+  ],
+  "seconds": "10071/1000000"
+}

@@ -1,0 +1,257 @@
+% ============ Section 5: Perfection and coexistence ============
+\needspace{0.25\textheight}
+\section{Perfection and Coexistence: a Dichotomy, Falsified, and What Replaces It}\label{sec:coexist}
+
+This section contains the study's most instructive failure and its most instructive
+success. The failure: our first draft conjectured that packing perfection and geodesic
+geometry cannot coexist, flagged the gap where its proof attempt died~--- and the
+conjecture was wrong anyway, killed not at the gap but by a counterexample that had been
+sitting in every undergraduate's linear-algebra course. The success: what replaces the
+dead dichotomy is a sharper question with a classical theorem already guarding one side
+of it.
+
+\subsection{The Euclidean benchmark: Shannon already designed the optimal space}
+\label{subsec:benchmark}
+
+\cited\ Before attempting original geometry, the programme owes the reader an account
+of why Euclidean space is the default. The answer is a theorem that predates the
+programme by seventy years and deserves to be restated in its language. For the
+$d$-dimensional additive white Gaussian noise channel with power $P$ \emph{per
+coordinate} and per-coordinate noise variance $\sigma^2$, Shannon's capacity is
+\begin{equation}\label{eq:shannon}
+C(d) \;=\; \frac{d}{2}\, \log_2\!\left(1 + \frac{P}{\sigma^2}\right)
+\quad \text{bits per channel use,}
+\end{equation}
+the power convention being load-bearing: if $P_{\mathrm{tot}}$ denotes \emph{total}
+power across all $d$ coordinates, the formula reads
+$C(d) = \tfrac{d}{2}\log_2\!\bigl(1 + P_{\mathrm{tot}}/(d\sigma^2)\bigr)$, and the two
+readings differ the moment the budget is held fixed while $d$ grows~--- an ambiguity
+that changed this study's own arithmetic once already (an earlier printing of
+Proposition~\ref{prop:dbbits}'s neighbourhood used one reading where the other was
+meant). Under a \emph{per-coordinate} budget, capacity is linear in $d$; under a
+\emph{total} budget held fixed while $d$ grows, the same formula saturates:
+$C(d) \to P_{\mathrm{tot}}/(2\sigma^2 \ln 2)$. We
+state every budget below in the per-coordinate convention and say so.
+The formula carries two remarkable design implications~\cite{Shannon48}. First,
+\emph{under the per-coordinate convention, capacity is linear in $d$}: no dimension is
+privileged, information density per
+coordinate is dimension-free, and the search for a magically informative dimension is
+~--- at the Shannon layer~--- structurally doomed. Second, the formula contains no
+geometry whatsoever: it is the same for every arrangement of the signal space, because
+Gaussian noise is its own worst enemy and random codes achieve capacity without any
+design at all.
+
+Geometry re-enters through the back door, as an $O(1)$ correction, through a door we
+must label carefully. Practical codes must be \emph{structured}, and the best structure
+is a lattice; Erez and Zamir proved that lattice coding and decoding achieve the full
+Gaussian capacity \eqref{eq:shannon}~\cite{ErezZamir04}, so structure costs nothing
+asymptotically. What structure \emph{can} win is the constant: shaping. The best
+lattices concentrate energy with normalized second moment approaching $1/(2\pi e)$ of
+that of the hypercube, for a \emph{shaping gain} of at most
+\begin{equation}\label{eq:shaping}
+10 \log_{10}\!\left( \frac{\pi e}{6} \right) \;\approx\; 1.53\ \text{dB},
+\end{equation}
+due to Zamir and Feder's analysis of optimal shaping~\cite{Zamir14} and asymptotically
+achieved by the Rogers--Goodman sphere-bound. Two scoping warnings, both learned the
+hard way. The $1.53$~dB is a \emph{shaping-gain comparison}~--- a power efficiency
+factor between lattice codebooks of equal rate~--- not a universal ceiling on geometric
+benefits, and it cannot be added to a rate measured in bits; a decibel is not a bit.
+And \eqref{eq:shannon} is a statement about Gaussian channels: in the protocol of
+Definition~\ref{def:phi} it belongs to the row whose noise object is $W(y \mid x) =
+\mathcal{N}$, and it will not be transferred to hard-ball or adversarial channels,
+where the maximum code size under a budget is the honest quantity. After seven decades
+of coding theory, the total geometric dividend available to any designer of
+\emph{Gaussian} channels is one and a half decibels: Euclidean space, for the canonical
+channel, is \emph{self-designing}.
+
+\begin{remark}[Where 24 appears in the benchmark]
+The Leech lattice is not the capacity champion of dimension 24~--- no lattice is, since
+capacity is geometry-free~--- but it is the shaping and quantization champion of
+everything practical: Leech-constellation modulations have been workhorses of
+voiceband modems and deep-space links precisely because its centre density $1$ (in the
+Conway--Sloane convention; Section~\ref{sec:question}) and its covering radius $\sqrt2$
+against minimum distance $2$ make it the best known quantizer of its
+dimension~\cite{CS99}. The magic margin of Section~\ref{sec:margin} is the packing
+shadow of that engineering fact.
+\end{remark}
+
+\subsection{The ultrametric loophole: perfection is designable}
+\label{subsec:ultra}
+
+\provenhere\ Now the positive surprise, and the study's favourite theorem. Recall that
+an \emph{ultrametric} space satisfies the strong triangle inequality $d(x,z) \le
+\max(d(x,y), d(y,z))$, whose defining consequence is that \emph{open balls nest like
+Russian dolls}: any two balls of equal radius are either disjoint or identical, and
+every point inside a ball is a centre of it.
+
+\begin{lemma}[Ultrametric perfection]\label{lem:ultra}
+\provenhere\
+Let $(X, d, \mu)$ be an ultrametric designer space in which the $\mu$-measure of a ball
+of radius $r$ depends only on $r$. Place one centre in every ball of radius $\rad$ of
+some finite partition of $X$, and let the packing balls be the balls of radius $\rad$
+centred at those points. Then the packing is \emph{perfect}: the packing balls cover
+$X$ up to measure zero, so the packing density is exactly $1$. This holds at
+\emph{every} scale $\rad$ simultaneously. Moreover, if every ball of radius $r$ splits
+into exactly $m$ balls of radius $r/2$ (the \emph{m-ary self-similar} case), the
+information density is exactly $\rho(X) = \log_2 m$.
+\end{lemma}
+
+\begin{proof}
+The key property of ultrametrics used three times below: if $y \in B(x, r)$, then
+$B(y, r) = B(x, r)$. (Proof: $z \in B(y,r)$ gives $d(z,x) \le \max(d(z,y), d(y,x)) \le
+r$, so $B(y,r) \subseteq B(x,r)$, and the reverse inclusion is symmetric.)
+
+\emph{Packing.} Two packing balls $B(c_1, \rad)$, $B(c_2, \rad)$ with $c_1 \ne c_2$
+chosen from distinct partition balls are either disjoint or equal. If they were equal,
+then $c_1 \in B(c_2, \rad)$, so $c_1$ lies in the partition ball containing $c_2$ ---
+but the partition balls are disjoint ultrametric balls of the same radius, hence
+$c_1 = c_2$ or the partition would have merged them, a contradiction. So the packing
+balls are pairwise disjoint.
+
+\emph{Coverage.} Let $y \in X$ be arbitrary, lying in partition ball $B$ of radius
+$\rad$, with chosen centre $c \in B$. Since $c \in B$ and $y \in B$, and every point of
+an ultrametric ball is a centre of it, $B(c, \rad) = B$. Hence $y \in B(c, \rad)$:
+every point is covered by \emph{exactly one} packing ball. The packing is a perfect
+tiling, density $1$, at every scale.
+
+\emph{Information density.} In the $m$-ary self-similar case, a ball of radius $r =
+2^{-k}$ (normalising the top scale to $1$) contains exactly $m^{j}$ balls of radius $r/
+2^{j}$ for every $j \ge 0$. A maximal $\varepsilon$-code with $\varepsilon = 2^{-K}$
+then has exactly $m^{K}$ points (one per level-$K$ ball, by the tiling just proved).
+Thus $\log_2 M_\varepsilon = K \log_2 m = \log_2(1/\varepsilon)\,\log_2 m$, and
+$\rho(X) = \log_2 m$ exactly.
+\end{proof}
+
+\begin{corollary}[Perfection's price, self-similar case]\label{cor:price}
+\provenhere\
+The distance set of the $m$-ary self-similar ultrametric is $\{0\} \cup \{2^{-k} : k
+\ge 0\}$, a discrete set. A geodesic from $x$ to $y$ would realise every intermediate
+distance $t \in [0, d(x,y)]$ as $d(x, \gamma(t))$~--- impossible when that interval is
+uncountable and the distance set is countable. Hence the $m$-ary ultrametric contains
+no nontrivial geodesics: perfection, in the ultrametric world, purchases itself at the
+price of every path.
+\end{corollary}
+
+Our first draft over-read these two results. Lemma~\ref{lem:ultra} and
+Corollary~\ref{cor:price} show that \emph{one family} of perfect spaces is
+non-geodesic; together with the (correct) fact that no Euclidean dimension $\ge 2$
+packs perfectly, they tempt a grand dichotomy: perfection and geodesy are
+incompatible. We stated that dichotomy as a conjecture, attempted a proof, flagged the
+gap where it died, and published the wound. The wound was the best thing in the draft,
+because the conjecture was false. Here is the counterexample.
+
+\subsection{The coexistence counterexample}\label{subsec:cube}
+
+\begin{proposition}[Perfect packing and geodesy coexist]\label{prop:cube}
+\falsifiedhere\
+Let $X = \R^n$ with the supremum metric $d(x, y) = \|x - y\|_\infty$. Then:
+\begin{enumerate}
+\item $(X, d)$ is a geodesic metric space: for any $x, y$ the straight segment
+$\gamma(t) = (1-t)x + ty$ satisfies $d(\gamma(s), \gamma(t)) = |s - t|\,d(x, y)$;
+\item it is doubling (a cube of side $2r$ is covered by $2^n$ half-size cubes) and
+homogeneous under translations (Axiom~\ref{ax:d4}); it is \emph{not} isotropic;
+\item for every radius $r > 0$, the centres $C_r = (2r)\Z^n$ place radius-$r$ balls
+(cubes!) that are interior-disjoint and cover $\R^n$ exactly: a perfect packing of
+density $1$ at every scale, with overlaps confined to null boundaries when closed balls
+are used.
+\end{enumerate}
+Consequently, Conjecture~5.4 of our first draft~--- that no designer space satisfying
+the doubling, geodesic, and homogeneity axioms is perfect at every scale~--- is false
+under its own axioms, and the proof attempt died not at its flagged gap but one
+assumption earlier.
+\end{proposition}
+
+\begin{proof}
+(1) is a one-line computation: $\|\gamma(s) - \gamma(t)\|_\infty = |s-t|\,
+\|x-y\|_\infty$. For (2), a cube of side $2r$ is covered by its $2^n$ dyadic
+half-cubes, each an $r$-ball, so the doubling constant is at most $2^n$; translations
+act transitively; the point stabiliser (signed permutations) sends coordinate
+directions only to coordinate directions, so a facet direction is not a vertex
+direction and the space is not isotropic. For (3), two open cubes with centres
+$c \ne c'$ in $(2r)\Z^n$ differ by $2rk$ in some coordinate, $k \ne 0$, so the open
+coordinate intervals are disjoint and so are the cubes. Coverage: round each coordinate
+of $y$ to the nearest multiple of $2r$; the centre $c$ then satisfies $|y_i - c_i| \le
+r$ for every $i$, so $y \in c + [-r, r]^n$. Interior-disjoint closed cubes cover, with
+overlaps confined to null boundary hyperplanes, and the density is $1$.
+\end{proof}
+
+The counterexample does not merely survive the axioms; it thrives under them. It is
+doubling with an explicit constant, geodesic with explicit geodesics, homogeneous, and
+if one insists on the literal finite-cost condition of Axiom~\ref{ax:d5}, a finite
+measure with positive density (a Gaussian) provides finite total mass while the cube
+boundaries~--- the only places the tiling overlaps~--- have measure zero, so the
+packing remains perfect up to null sets. What the Gaussian costs is
+translation-invariance of $\mu$: metric symmetry and measure symmetry must be specified
+separately, which is exactly why Axioms~\ref{ax:d4} and~\ref{ax:d5} now state them
+separately. Perfection and geodesy coexist at every scale, in every dimension, with
+the axioms untouched. The dichotomy, as stated, is dead.
+
+\subsection{What replaces the dichotomy: the shape of the ball}\label{subsec:shape}
+
+The contrast the draft was groping toward is not \emph{continuous versus disconnected}.
+It is \emph{round balls versus tiling-compatible balls}. The sup-norm's balls are
+cubes~--- polytopes with flat faces~--- and flatness is what permits the tiling. The
+classical theory of translative tilers says precisely this, and it is old:
+
+\begin{theorem}[Venkov; McMullen]\label{thm:venkov}
+\cited\
+If a convex body $K \subset \R^n$ tiles $\R^n$ by translates (every point covered),
+then $K$ is a centrally symmetric polytope~\cite{Venkov54,McMullen80}; see the survey
+of G.~Fejes T\'oth~\cite{FT22} for the modern statement. In particular, if the unit
+ball of a normed space is not a centrally symmetric polytope~--- strictly convex balls
+such as every $\ell_p$ with $1 < p < \infty$, smooth balls of every flavour~--- then
+congruent balls in that norm cannot tile the space. Schmidt's earlier theorem gives
+the quantitative version for smooth bodies: their optimal packing density is strictly
+below one~\cite{Schmidt61}.
+\end{theorem}
+
+Theorem~\ref{thm:venkov} is the repaired dichotomy's first half, and it is a theorem:
+\emph{roundness forces a positive packing deficit} in normed spaces. One honest caveat,
+printed rather than buried: Venkov--McMullen classifies \emph{tilings} (full coverage),
+while ``perfect packing'' asks for density $1$ up to measure zero. For strictly convex
+and smooth balls the gap is closed by Schmidt's density theorem~\cite{Schmidt61};
+whether some exotic non-smooth, non-polytopal unit ball could admit an a.e.-tiling
+without tiling is open~--- a special case of the question we now promote to
+conjecture.
+
+\begin{conjecture}[Which homogeneous geodesic spaces admit ball tilings?]\label{conj:tiling}
+\openprob\
+Classify the homogeneous geodesic metric spaces that admit perfect packings of
+congruently-shaped balls at every scale. In particular: (a) beyond normed spaces with
+polytopal unit balls, do any doubling homogeneous geodesic spaces admit ball tilings?
+(b) among normed spaces with strictly convex unit balls, is the packing deficit
+uniformly bounded below by a function of the geometry~--- say, of the modulus of
+convexity? (c) does every tiling-compatible ball shape force some failure of isotropy?
+\emph{Post-attack note:} Section~\ref{sec:attacks} resolves the performance reading of
+(c)~--- tiling forces \emph{no} code-size deficit; see the tiling duality,
+Corollary~\ref{cor:duality}~--- and the ledger's Conjecture~\ref{conj:c7} carries the
+refined form, with a new child conjecture (C8) on which tiling bodies sit at the cap.
+\end{conjecture}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{figs/fig3_shapes.png}
+\caption{The designer's real fork is ball shape, not continuity. (a) Round balls in
+$\ell_2$: even the optimal packing leaks; the deficit is forced by roundness
+(Theorem~\ref{thm:venkov}, Schmidt~\cite{Schmidt61}). (b) Cubes in $\ell_\infty$
+(Proposition~\ref{prop:cube}): doubling, geodesic, homogeneous, and perfectly tiled at
+every scale~--- the falsifier. (c) The ultrametric loophole (Lemma~\ref{lem:ultra}):
+perfection at every scale, but no paths at all. The old dichotomy collapsed
+``continuous'' into ``Euclidean''; the repaired question separates the two.}
+\label{fig:noiseballs}
+\end{figure}
+
+\begin{aside}
+The Leech lattice keeps its role as a hinge between worlds, but the hinge is now
+labelled correctly. Its binary ancestor is the \emph{punctured} Golay code: $4{,}096$
+codewords of length $23$ whose radius-3 Hamming balls tile the $2^{23}$-point cube
+\emph{exactly}~--- a perfect code in the strict sense, with
+$4096\sum_{j=0}^{3}\binom{23}{j} = 4096 \cdot 2048 = 2^{23}$. The \emph{extended}
+$[24,12,8]$ code from which the Leech lattice is actually built is not a perfect
+radius-3 packing of the $2^{24}$-cube: its radius-3 balls cover only
+$4096 \cdot 2325 = 9{,}523{,}200$ of the $16{,}777{,}216$ words, and full decoding
+needs radius four, where overlaps appear~--- in a structure of remarkable elegance that
+Section~\ref{sec:computation} dissects and certifies. Perfection, denied to Euclidean
+geometry, survives in the discrete scaffolding; the extended code's genius lies
+elsewhere, in the \emph{controlled ambiguity} it builds on top of the perfect core.
+\end{aside}

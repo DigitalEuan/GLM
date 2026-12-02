@@ -1,0 +1,73 @@
+{
+  "problem_id": "Challenge_29_main",
+  "notebook_path": "data/public_test_challenges/Challenge_29.ipynb",
+  "fp_vector": [
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1
+  ],
+  "fp_sw": 12,
+  "fp_lattice": "Dodecad",
+  "fp_nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+  "kb_hits_ids": [
+    "PARTICLE_LAMBDA_001",
+    "MATH_PROTON_MASS_001",
+    "LAW_PHYSICS_003_REFINED",
+    "PARTICLE_ALPHA_001",
+    "LAW_MAT_ATOMIC_001"
+  ],
+  "return_spec": {
+    "names": [
+      "t",
+      "U"
+    ],
+    "types": [
+      "sympy.Expr",
+      "sympy.Expr"
+    ],
+    "arity": 2
+  },
+  "in_params": [
+    "lambda_",
+    "E",
+    "W",
+    "alpha",
+    "m",
+    "a_s",
+    "hbar"
+  ],
+  "method": "Symbolic-construction (Triple Delta on input symbols)",
+  "confidence": "403444893430547524070884368918423718209681608902836667575630/529214943424193212713164429654199740969412272217383116120321",
+  "phase_locked": true,
+  "answer_exprs": [
+    "(sp.Integer(1) * lambda_ + sp.Integer(1) * lambda_**2 + sp.Integer(2) * E + sp.Integer(1) * E**2 + sp.Integer(1) * W + sp.Integer(1) * alpha + sp.Integer(1) * a_s)",
+    "(sp.Integer(1) * lambda_ + sp.Integer(1) * lambda_**2 + sp.Integer(2) * E + sp.Integer(1) * E**2 + sp.Integer(1) * W + sp.Integer(1) * alpha + sp.Integer(1) * a_s + sp.Integer(1))"
+  ],
+  "notes": [
+    "Codeword sw=8 (Octad)",
+    "NRCI=403444893430547524070884368918423718209681608902836667575630/529214943424193212713164429654199740969412272217383116120321",
+    "Inputs symbol-mapped via 3-bit blocks of the codeword"
+  ],
+  "seconds": "3099/200000"
+}

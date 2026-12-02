@@ -1,0 +1,183 @@
+{
+  "problem_id": "Challenge_28_main",
+  "fp_vector": [
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+  ],
+  "fp_sw": 12,
+  "fp_lattice": "Dodecad",
+  "fp_nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+  "signals": [
+    "Bose Fermi statistics"
+  ],
+  "key_numbers": [],
+  "kb_hits": [
+    {
+      "ubp_id": "PARTICLE_PHOTON_001",
+      "lexicon": "[Particle: Photon], [The photon is the massless gauge boson that mediates the electromagnetic force. It travels at the speed of light (c = 2",
+      "tags": [
+        "BOSON",
+        "ELECTROMAGNETIC",
+        "GAUGE_BOSON",
+        "HARDENED",
+        "LIGHT",
+        "MASSLESS",
+        "SOP_002",
+        "STANDARD_MODEL",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "37/48",
+      "nrci": "403444893430547524070884368918423718209681608902836667575630/529214943424193212713164429654199740969412272217383116120321"
+    },
+    {
+      "ubp_id": "PARTICLE_GRAVITON_001",
+      "lexicon": "[Particle: Graviton], [The graviton is the hypothetical massless gauge boson that would mediate the gravitational force in a quantum theory ",
+      "tags": [
+        "BOSON",
+        "GAUGE_BOSON",
+        "GRAVITY",
+        "HARDENED",
+        "HYPOTHETICAL",
+        "QUANTUM_GRAVITY",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "37/48",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_CKM_SHEAR_001",
+      "lexicon": "[Law of Generational CKM Shear], [Quark mixing elements are geometric leakage factors between generational shells. V_cb represents the secon",
+      "tags": [
+        "CKM",
+        "HARDENED",
+        "IMPERATIVE",
+        "MIXING",
+        "PHYSICS",
+        "QUARK",
+        "SHEAR",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "61/80",
+      "nrci": "403444893430547524070884368918423718209681608902836667575630/529214943424193212713164429654199740969412272217383116120321"
+    },
+    {
+      "ubp_id": "LAW_FOLDED_CALCULUS_001",
+      "lexicon": "[Law: Folded Calculus (Unified Identity)], The definitive mathematical system for discrete substrates. It unifies John Gabriel's algebraic d",
+      "tags": [
+        "CALCULUS",
+        "FOLDING",
+        "GABRIEL",
+        "HARDENED",
+        "IMPERATIVE",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "UNIFICATION"
+      ],
+      "resonance": "91/120",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "PARTICLE_QUARK_TOP_001",
+      "lexicon": "[Particle: Top Quark], [The top quark is the heaviest known elementary particle with mass ~172760 MeV (172.76 GeV). It is a third-generation",
+      "tags": [
+        "FERMION",
+        "HARDENED",
+        "HEAVIEST",
+        "QUARK",
+        "SOP_002",
+        "STANDARD_MODEL",
+        "THIRD_GENERATION",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "19/30",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "PARTICLE_TAU_NEUTRINO_001",
+      "lexicon": "[Particle: Tau Neutrino], [The tau neutrino is a third-generation neutral lepton with mass <18.2 MeV. It is produced in tau lepton decay. Ta",
+      "tags": [
+        "FERMION",
+        "HARDENED",
+        "LEPTON",
+        "NEUTRINO",
+        "SOP_002",
+        "STANDARD_MODEL",
+        "THIRD_GENERATION",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "137/240",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "MOLECULE_RIBOSE_001",
+      "lexicon": "[Molecule: Ribose], [D-Ribose is a pentose monosaccharide with molecular formula C5H10O5. It is the sugar component of RNA, ATP, NAD+, and F",
+      "tags": [
+        "BIOLOGY",
+        "HARDENED",
+        "MOLECULE",
+        "PENTOSE",
+        "RNA",
+        "SOP_002",
+        "SUGAR",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "13/24",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "ELEM_Fm_100",
+      "lexicon": "[Element: Fermium (Fm)], [Fermium (Z=100). A Solid (Phase 3) with Other/Unknown potential. Valence 2. Tension: 6. An f-block element, deep o",
+      "tags": [
+        "ACTINIDE",
+        "ELEMENT",
+        "FERMIUM",
+        "HARDENED",
+        "PERIOD_7",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "31/60",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    }
+  ],
+  "kernel_type": "formula",
+  "kernel": "def answer():\n    r\"\"\"\n    Return the values of the exponents of the leading power law dependence on the Fermi momentum\n    of the correction along $y$ direction per unit volume, the quasiparticle sca",
+  "ubp_directive": "# Problem setup: Consider a four-dimensional hypercubic lattice with lattice spacing $a$ and nearest-neighbor hopping amplitude $t$. The system includes an on-site Hubbard interaction of strength $U$, and the chemical potential is near the bottom of the conduction band.  The Hubb  [signals: Bose Fermi statistics]",
+  "bridge_result": {
+    "agreement": "ORACLE_ONLY",
+    "ubp_solved": false,
+    "oracle_solved": true,
+    "canonical": "[0]",
+    "ubp_mode": null,
+    "oracle_mode": "Oracle SymPy (general solve)",
+    "ubp_native_sniff": {
+      "probes": []
+    }
+  },
+  "answer_body": "    # UBP \u00d7 CritPt: real-system attempt\n    # Lattice class : Dodecad\n    # NRCI (problem): 0.7623\n    # Agreement     : ORACLE_ONLY\n    # Output arity  : 3\n    # Top KB hits   : PARTICLE_PHOTON_001, PARTICLE_GRAVITON_001, LAW_CKM_SHEAR_001\n    # UBP swarm could not resolve a kernel for this problem.\n    return None, None, None",
+  "seconds": "23039/1000000"
+}

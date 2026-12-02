@@ -1,0 +1,62 @@
+{
+  "problem_id": "Challenge_56_main",
+  "notebook_path": "data/public_test_challenges/Challenge_56.ipynb",
+  "fp_vector": [
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0
+  ],
+  "fp_sw": 12,
+  "fp_lattice": "Dodecad",
+  "fp_nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+  "kb_hits_ids": [
+    "LAW_ELEMENT_ARCHITECTURE_001",
+    "LAW_BIO_MANA_SIM_001",
+    "PARTICLE_HIGGS_BOSON_001",
+    "LAW_CONTINUOUS_LIMIT_001",
+    "LAW_FIELD_TOPOLOGY_001"
+  ],
+  "return_spec": {
+    "names": [
+      "lambda_inv"
+    ],
+    "types": [
+      "list[float]"
+    ],
+    "arity": 1
+  },
+  "in_params": [],
+  "method": "Lattice-Snap numeric (phase-locked)",
+  "confidence": "1/1",
+  "phase_locked": true,
+  "answer_exprs": [
+    "[float(1)]"
+  ],
+  "notes": [
+    "Selected n=1 via NoiseRegisterV3 Lattice Snap",
+    "NRCI=1/1",
+    "Candidates probed: 18"
+  ],
+  "seconds": "13383/500000"
+}

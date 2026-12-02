@@ -1,0 +1,62 @@
+{
+  "problem_id": "Challenge_41_main",
+  "notebook_path": "data/public_test_challenges/Challenge_41.ipynb",
+  "fp_vector": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+  ],
+  "fp_sw": 8,
+  "fp_lattice": "Octad",
+  "fp_nrci": "403444893430547524070884368918423718209681608902836667575630/529214943424193212713164429654199740969412272217383116120321",
+  "kb_hits_ids": [
+    "REACTION_COMBUSTION_METHANE_001",
+    "LAW_PROTO_001",
+    "LAW_SCALING_RESILIENCE_001",
+    "PARTICLE_QUARK_TOP_001",
+    "LAW_FOCAL_PIVOT_001"
+  ],
+  "return_spec": {
+    "names": [
+      "delta_E_fs"
+    ],
+    "types": [
+      "float"
+    ],
+    "arity": 1
+  },
+  "in_params": [],
+  "method": "Lattice-Snap numeric (phase-locked)",
+  "confidence": "1/1",
+  "phase_locked": true,
+  "answer_exprs": [
+    "2.0"
+  ],
+  "notes": [
+    "Selected n=2 via NoiseRegisterV3 Lattice Snap",
+    "NRCI=1/1",
+    "Candidates probed: 3"
+  ],
+  "seconds": "13631/500000"
+}

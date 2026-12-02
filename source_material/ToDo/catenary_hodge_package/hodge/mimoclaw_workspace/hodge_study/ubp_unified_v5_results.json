@@ -1,0 +1,1503 @@
+{
+  "version": "UBP_Unified_v6.0",
+  "engines": {
+    "golay": "GolayCodeEngine (unified, 4096 codewords)",
+    "leech": "LeechLatticeEngine (\u039b\u2082\u2084, full)",
+    "monster": "MonsterGroup (26 sporadics)",
+    "barnes_wall": "BarnesWallEngine (256/512/1024)",
+    "particle_phys": "UBPSourceCodeParticlePhysics (50-term \u03c0)",
+    "construction": "TriadActivationEngine (D/X/N/J)"
+  },
+  "calibration": {
+    "substrate_hw": 9,
+    "baseline_syndrome_weight": 7,
+    "elastic_limit": 12,
+    "curve": {
+      "0": {
+        "syndrome_weight": 7,
+        "displacement": 0,
+        "monotone": true
+      },
+      "1": {
+        "syndrome_weight": 3,
+        "displacement": 4,
+        "monotone": true
+      },
+      "2": {
+        "syndrome_weight": 2,
+        "displacement": 5,
+        "monotone": true
+      },
+      "3": {
+        "syndrome_weight": 1,
+        "displacement": 6,
+        "monotone": true
+      },
+      "4": {
+        "syndrome_weight": 0,
+        "displacement": 7,
+        "monotone": true
+      },
+      "5": {
+        "syndrome_weight": 1,
+        "displacement": 6,
+        "monotone": false
+      },
+      "6": {
+        "syndrome_weight": 2,
+        "displacement": 5,
+        "monotone": false
+      },
+      "7": {
+        "syndrome_weight": 3,
+        "displacement": 4,
+        "monotone": false
+      },
+      "8": {
+        "syndrome_weight": 3,
+        "displacement": 4,
+        "monotone": true
+      },
+      "9": {
+        "syndrome_weight": 3,
+        "displacement": 4,
+        "monotone": true
+      },
+      "10": {
+        "syndrome_weight": 3,
+        "displacement": 4,
+        "monotone": true
+      },
+      "11": {
+        "syndrome_weight": 3,
+        "displacement": 4,
+        "monotone": true
+      },
+      "12": {
+        "syndrome_weight": 3,
+        "displacement": 4,
+        "monotone": true
+      }
+    },
+    "description": {
+      "hamming_weight": 9,
+      "nearest_codeword_weight": 8,
+      "estimated_syndrome_distance": 1,
+      "lattice_type": "Octad",
+      "nrci_exact": "10/13",
+      "nrci_approx": 0.7692307692307693
+    },
+    "engine_mode": "GolayCodeEngine (unified)"
+  },
+  "summary": {
+    "total": 37,
+    "noise_solved": 37,
+    "correct": 37,
+    "unsupported": 0,
+    "noise_coverage": "100%",
+    "noise_accuracy": "100%",
+    "triad": "{'golay_active': True, 'leech_active': True, 'monster_active': True, 'stable_count': 35, 'sporadic_count': 26, 'thresholds': {'golay': 12, 'leech': 24, 'monster': 26}, 'level': 3}"
+  },
+  "categories": {
+    "arithmetic": {
+      "total": 3,
+      "correct": 3
+    },
+    "number_theory": {
+      "total": 13,
+      "correct": 13
+    },
+    "combinatorics": {
+      "total": 5,
+      "correct": 5
+    },
+    "sequence": {
+      "total": 2,
+      "correct": 2
+    },
+    "statistics": {
+      "total": 2,
+      "correct": 2
+    },
+    "vector": {
+      "total": 4,
+      "correct": 4
+    },
+    "mathnet_kernel": {
+      "total": 4,
+      "correct": 4
+    },
+    "physics": {
+      "total": 2,
+      "correct": 2
+    },
+    "linalg": {
+      "total": 2,
+      "correct": 2
+    }
+  },
+  "triad": {
+    "golay_active": true,
+    "leech_active": true,
+    "monster_active": true,
+    "stable_count": 35,
+    "sporadic_count": 26,
+    "thresholds": {
+      "golay": 12,
+      "leech": 24,
+      "monster": 26
+    },
+    "level": 3
+  },
+  "results": [
+    {
+      "operation": "MUL",
+      "inputs": {
+        "a": 17,
+        "b": 23
+      },
+      "result": 391,
+      "fingerprint": {
+        "nrci": 0.9877,
+        "sw": 3,
+        "lattice": "Identity",
+        "bits": 24,
+        "nrci_exact": "80/81",
+        "on_lattice": false,
+        "bw256": {
+          "dim": 256,
+          "micro_nrci": 0.9877,
+          "macro_nrci": 0.2667894883372357,
+          "noisy_nrci": 0.2764413800373276,
+          "relative_coherence": 0.27011186426772876,
+          "clarity": "LOW",
+          "decoder_gain": -0.009651891700091886,
+          "seed_hw": 3,
+          "vector_hw": 84,
+          "vector_norm_sq": 336,
+          "anchor": 0.323214
+        },
+        "monster_grade": "M23"
+      },
+      "time_us": 5,
+      "mode": "SV",
+      "op_number": 1,
+      "id": "NC_01",
+      "problem": "Compute 17 \u00d7 23.",
+      "expected": "391",
+      "category": "arithmetic",
+      "correct": true,
+      "verdict": "\u2713 CORRECT"
+    },
+    {
+      "operation": "DIVMOD",
+      "inputs": {
+        "a": 127,
+        "b": 7
+      },
+      "result": [
+        18,
+        1
+      ],
+      "fingerprint": {
+        "nrci": 0.9836,
+        "sw": 4,
+        "lattice": "Identity",
+        "bits": 24,
+        "nrci_exact": "60/61",
+        "on_lattice": false,
+        "bw256": {
+          "dim": 256,
+          "micro_nrci": 0.9836,
+          "macro_nrci": 0.2923038001032701,
+          "noisy_nrci": 0.2923038001032701,
+          "relative_coherence": 0.29717751128839986,
+          "clarity": "LOW",
+          "decoder_gain": 0.0,
+          "seed_hw": 4,
+          "vector_hw": 74,
+          "vector_norm_sq": 296,
+          "anchor": 0.323214
+        },
+        "monster_grade": "M24"
+      },
+      "time_us": 3,
+      "mode": "SV",
+      "op_number": 2,
+      "quotient": 18,
+      "remainder": 1,
+      "id": "NC_02",
+      "problem": "Compute 127 divided by 7. Give quotient and remainder.",
+      "expected": "(18, 1)",
+      "category": "arithmetic",
+      "correct": true,
+      "verdict": "\u2713 CORRECT"
+    },
+    {
+      "operation": "SUM_SERIES",
+      "inputs": {
+        "n": 20
+      },
+      "result": 210,
+      "fingerprint": {
+        "nrci": 0.9756,
+        "sw": 6,
+        "lattice": "Octad",
+        "bits": 24,
+        "nrci_exact": "40/41",
+        "on_lattice": false,
+        "bw256": {
+          "dim": 256,
+          "micro_nrci": 0.9756,
+          "macro_nrci": 0.2535124868924287,
+          "noisy_nrci": 0.2535124868924287,
+          "relative_coherence": 0.2598528975937154,
+          "clarity": "LOW",
+          "decoder_gain": 0.0,
+          "seed_hw": 6,
+          "vector_hw": 90,
+          "vector_norm_sq": 360,
+          "anchor": 0.323214
+        },
+        "monster_grade": "Co2"
+      },
+      "time_us": 1,
+      "mode": "SV",
+      "op_number": 3,
+      "id": "NC_03",
+      "problem": "Compute the sum of integers from 1 to 20.",
+      "expected": "210",
+      "category": "arithmetic",
+      "correct": true,
+      "verdict": "\u2713 CORRECT"
+    },
+    {
+      "operation": "GCD",
+      "inputs": {
+        "a": 252,
+        "b": 198
+      },
+      "result": 18,
+      "fingerprint": {
+        "nrci": 0.9836,
+        "sw": 4,
+        "lattice": "Identity",
+        "bits": 24,
+        "nrci_exact": "60/61",
+        "on_lattice": false,
+        "bw256": {
+          "dim": 256,
+          "micro_nrci": 0.9836,
+          "macro_nrci": 0.2923038001032701,
+          "noisy_nrci": 0.2923038001032701,
+          "relative_coherence": 0.29717751128839986,
+          "clarity": "LOW",
+          "decoder_gain": 0.0,
+          "seed_hw": 4,
+          "vector_hw": 74,
+          "vector_norm_sq": 296,
+          "anchor": 0.323214
+        },
+        "monster_grade": "M24"
+      },
+      "time_us": 4,
+      "mode": "SV",
+      "op_number": 4,
+      "id": "NC_04",
+      "problem": "Find the GCD of 252 and 198.",
+      "expected": "18",
+      "category": "number_theory",
+      "correct": true,
+      "verdict": "\u2713 CORRECT"
+    },
+    {
+      "operation": "GCD",
+      "inputs": {
+        "a": 360,
+        "b": 252
+      },
+      "result": 36,
+      "fingerprint": {
+        "nrci": 0.9836,
+        "sw": 4,
+        "lattice": "Identity",
+        "bits": 24,
+        "nrci_exact": "60/61",
+        "on_lattice": false,
+        "bw256": {
+          "dim": 256,
+          "micro_nrci": 0.9836,
+          "macro_nrci": 0.25778884588061296,
+          "noisy_nrci": 0.25778884588061296,
+          "relative_coherence": 0.2620870738924491,
+          "clarity": "LOW",
+          "decoder_gain": 0.0,
+          "seed_hw": 4,
+          "vector_hw": 88,
+          "vector_norm_sq": 352,
+          "anchor": 0.323214
+        },
+        "monster_grade": "M24"
+      },
+      "time_us": 2,
+      "mode": "SV",
+      "op_number": 5,
+      "id": "NC_05",
+      "problem": "Find the GCD of 360 and 252.",
+      "expected": "36",
+      "category": "number_theory",
+      "correct": true,
+      "verdict": "\u2713 CORRECT"
+    },
+    {
+      "operation": "LCM",
+      "inputs": {
+        "a": 12,
+        "b": 18
+      },
+      "result": 36,
+      "fingerprint": {
+        "nrci": 0.9836,
+        "sw": 4,
+        "lattice": "Identity",
+        "bits": 24,
+        "nrci_exact": "60/61",
+        "on_lattice": false,
+        "bw256": {
+          "dim": 256,
+          "micro_nrci": 0.9836,
+          "macro_nrci": 0.25778884588061296,
+          "noisy_nrci": 0.25778884588061296,
+          "relative_coherence": 0.2620870738924491,
+          "clarity": "LOW",
+          "decoder_gain": 0.0,
+          "seed_hw": 4,
+          "vector_hw": 88,
+          "vector_norm_sq": 352,
+          "anchor": 0.323214
+        },
+        "monster_grade": "M24"
+      },
+      "time_us": 3,
+      "mode": "SV",
+      "op_number": 6,
+      "id": "NC_06",
+      "problem": "Find the LCM of 12 and 18.",
+      "expected": "36",
+      "category": "number_theory",
+      "correct": true,
+      "verdict": "\u2713 CORRECT"
+    },
+    {
+      "operation": "LCM",
+      "inputs": {
+        "a": 4,
+        "b": 6
+      },
+      "result": 12,
+      "fingerprint": {
+        "nrci": 0.9917,
+        "sw": 2,
+        "lattice": "Identity",
+        "bits": 24,
+        "nrci_exact": "120/121",
+        "on_lattice": false,
+        "bw256": {
+          "dim": 256,
+          "micro_nrci": 0.9917,
+          "macro_nrci": 0.3530846023107349,
+          "noisy_nrci": 0.3451111132718337,
+          "relative_coherence": 0.35603973208705747,
+          "clarity": "HIGH",
+          "decoder_gain": 0.00797348903890119,
+          "seed_hw": 2,
+          "vector_hw": 56,
+          "vector_norm_sq": 224,
+          "anchor": 0.323214
+        },
+        "monster_grade": "M22"
+      },
+      "time_us": 2,
+      "mode": "SV",
+      "op_number": 7,
+      "id": "NC_07",
+      "problem": "Find the LCM of 4 and 6.",
+      "expected": "12",
+      "category": "number_theory",
+      "correct": true,
+      "verdict": "\u2713 CORRECT"
+    },
+    {
+      "operation": "IS_PRIME",
+      "result": true,
+      "nrci": 0.516736839339145,
+      "pressure": 0.48326316066085495,
+      "fingerprint": {
+        "nrci": 0.9877,
+        "sw": 3,
+        "lattice": "Identity",
+        "bits": 24,
+        "nrci_exact": "80/81",
+        "on_lattice": false,
+        "bw256": {
+          "dim": 256,
+          "micro_nrci": 0.9877,
+          "macro_nrci": 0.2667894883372357,
+          "noisy_nrci": 0.2764413800373276,
+          "relative_coherence": 0.27011186426772876,
+          "clarity": "LOW",
+          "decoder_gain": -0.009651891700091886,
+          "seed_hw": 3,
+          "vector_hw": 84,
+          "vector_norm_sq": 336,
+          "anchor": 0.323214
+        },
+        "monster_grade": "M23"
+      },
+      "mode": "SV",
+      "op_number": 8,
+      "id": "NC_08",
+      "problem": "Is 97 a prime number?",
+      "expected": "True",
+      "category": "number_theory",
+      "correct": true,
+      "verdict": "\u2713 CORRECT"
+    },
+    {
+      "operation": "IS_PRIME",
+      "result": true,
+      "nrci": 0.516736839339145,
+      "pressure": 0.48326316066085495,
+      "fingerprint": {
+        "nrci": 0.9959,
+        "sw": 1,
+        "lattice": "Identity",
+        "bits": 24,
+        "nrci_exact": "240/241",
+        "on_lattice": false,
+        "bw256": {
+          "dim": 256,
+          "micro_nrci": 0.9959,
+          "macro_nrci": 0.3530846023107349,
+          "noisy_nrci": 0.3232142749901492,
+          "relative_coherence": 0.35453820896750166,
+          "clarity": "HIGH",
+          "decoder_gain": 0.029870327320585695,
+          "seed_hw": 1,
+          "vector_hw": 56,
+          "vector_norm_sq": 224,
+          "anchor": 0.323214
+        },
+        "monster_grade": "M12"
+      },
+      "mode": "SV",
+      "op_number": 9,
+      "id": "NC_09",
+      "problem": "Is 127 prime?",
+      "expected": "True",
+      "category": "number_theory",
+      "correct": true,
+      "verdict": "\u2713 CORRECT"
+    },
+    {
+      "operation": "IS_PRIME",
+      "result": false,
+      "nrci": 0.516736839339145,
+      "pressure": 0.48326316066085495,
+      "fingerprint": {
+        "nrci": 0.9796,
+        "sw": 5,
+        "lattice": "Octad",
+        "bits": 24,
+        "nrci_exact": "48/49",
+        "on_lattice": false,
+        "bw256": {
+          "dim": 256,
+          "micro_nrci": 0.9796,
+          "macro_nrci": 0.24937569047001878,
+          "noisy_nrci": 0.24149432057282788,
+          "relative_coherence": 0.2545688959473446,
+          "clarity": "LOW",
+          "decoder_gain": 0.007881369897190908,
+          "seed_hw": 5,
+          "vector_hw": 92,
+          "vector_norm_sq": 368,
+          "anchor": 0.323214
+        },
+        "monster_grade": "Co1"
+      },
+      "mode": "SV",
+      "op_number": 10,
+      "id": "NC_10",
+      "problem": "Is 91 prime?",
+      "expected": "False",
+      "category": "number_theory",
+      "correct": true,
+      "verdict": "\u2713 CORRECT"
+    },
+    {
+      "operation": "MODPOW",
+      "inputs": {
+        "base": 7,
+        "exp": 100,
+        "mod": 13
+      },
+      "result": 9,
+      "fingerprint": {
+        "nrci": 0.9877,
+        "sw": 3,
+        "lattice": "Identity",
+        "bits": 24,
+        "nrci_exact": "80/81",
+        "on_lattice": false,
+        "bw256": {
+          "dim": 256,
+          "micro_nrci": 0.9877,
+          "macro_nrci": 0.3530846023107349,
+          "noisy_nrci": 0.3165200178109518,
+          "relative_coherence": 0.357481626314402,
+          "clarity": "HIGH",
+          "decoder_gain": 0.036564584499783066,
+          "seed_hw": 3,
+          "vector_hw": 56,
+          "vector_norm_sq": 224,
+          "anchor": 0.323214
+        },
+        "monster_grade": "M23"
+      },
+      "time_us": 4,
+      "mode": "SV",
+      "op_number": 11,
+      "id": "NC_11",
+      "problem": "Compute 7^100 mod 13.",
+      "expected": "9",
+      "category": "number_theory",
+      "correct": true,
+      "verdict": "\u2713 CORRECT"
+    },
+    {
+      "operation": "MODPOW",
+      "inputs": {
+        "base": 5,
+        "exp": 13,
+        "mod": 7
+      },
+      "result": 5,
+      "fingerprint": {
+        "nrci": 0.9877,
+        "sw": 3,
+        "lattice": "Identity",
+        "bits": 24,
+        "nrci_exact": "80/81",
+        "on_lattice": false,
+        "bw256": {
+          "dim": 256,
+          "micro_nrci": 0.9877,
+          "macro_nrci": 0.3530846023107349,
+          "noisy_nrci": 0.37019045258612954,
+          "relative_coherence": 0.357481626314402,
+          "clarity": "HIGH",
+          "decoder_gain": -0.017105850275394643,
+          "seed_hw": 3,
+          "vector_hw": 56,
+          "vector_norm_sq": 224,
+          "anchor": 0.323214
+        },
+        "monster_grade": "M23"
+      },
+      "time_us": 2,
+      "mode": "SV",
+      "op_number": 12,
+      "id": "NC_12",
+      "problem": "Compute 5^13 mod 7.",
+      "expected": "5",
+      "category": "number_theory",
+      "correct": true,
+      "verdict": "\u2713 CORRECT"
+    },
+    {
+      "operation": "MODPOW",
+      "inputs": {
+        "base": 2,
+        "exp": 10,
+        "mod": 1000
+      },
+      "result": 24,
+      "fingerprint": {
+        "nrci": 0.9917,
+        "sw": 2,
+        "lattice": "Identity",
+        "bits": 24,
+        "nrci_exact": "120/121",
+        "on_lattice": false,
+        "bw256": {
+          "dim": 256,
+          "micro_nrci": 0.9917,
+          "macro_nrci": 0.3530846023107349,
+          "noisy_nrci": 0.29800369420996137,
+          "relative_coherence": 0.35603973208705747,
+          "clarity": "HIGH",
+          "decoder_gain": 0.05508090810077352,
+          "seed_hw": 2,
+          "vector_hw": 56,
+          "vector_norm_sq": 224,
+          "anchor": 0.323214
+        },
+        "monster_grade": "M22"
+      },
+      "time_us": 2,
+      "mode": "SV",
+      "op_number": 13,
+      "id": "NC_13",
+      "problem": "Compute 2^10 mod 1000.",
+      "expected": "24",
+      "category": "number_theory",
+      "correct": true,
+      "verdict": "\u2713 CORRECT"
+    },
+    {
+      "operation": "EXTENDED_GCD",
+      "inputs": {
+        "a": 35,
+        "b": 15
+      },
+      "result": [
+        5,
+        1,
+        -2
+      ],
+      "fingerprint": {
+        "nrci": 0.9467,
+        "sw": 36,
+        "lattice": "Extended",
+        "bits": 64,
+        "nrci_exact": "160/169",
+        "on_lattice": false
+      },
+      "time_us": 4,
+      "mode": "SV",
+      "op_number": 14,
+      "gcd": 5,
+      "bezout_x": 1,
+      "bezout_y": -2,
+      "id": "NC_14",
+      "problem": "Find the extended GCD of 35 and 15.",
+      "expected": "(5, 1, -2)",
+      "category": "number_theory",
+      "correct": true,
+      "verdict": "\u2713 CORRECT"
+    },
+    {
+      "operation": "MOD_INV",
+      "inputs": {
+        "a": 3,
+        "m": 7
+      },
+      "result": 5,
+      "fingerprint": {
+        "nrci": 0.9877,
+        "sw": 3,
+        "lattice": "Identity",
+        "bits": 24,
+        "nrci_exact": "80/81",
+        "on_lattice": false,
+        "bw256": {
+          "dim": 256,
+          "micro_nrci": 0.9877,
+          "macro_nrci": 0.3530846023107349,
+          "noisy_nrci": 0.37019045258612954,
+          "relative_coherence": 0.357481626314402,
+          "clarity": "HIGH",
+          "decoder_gain": -0.017105850275394643,
+          "seed_hw": 3,
+          "vector_hw": 56,
+          "vector_norm_sq": 224,
+          "anchor": 0.323214
+        },
+        "monster_grade": "M23"
+      },
+      "time_us": 28,
+      "mode": "SV",
+      "op_number": 16,
+      "id": "NC_15",
+      "problem": "Find the modular inverse of 3 modulo 7.",
+      "expected": "5",
+      "category": "number_theory",
+      "correct": true,
+      "verdict": "\u2713 CORRECT"
+    },
+    {
+      "operation": "CHOOSE",
+      "inputs": {
+        "n": 10,
+        "k": 3
+      },
+      "result": 120,
+      "fingerprint": {
+        "nrci": 0.9917,
+        "sw": 2,
+        "lattice": "Identity",
+        "bits": 24,
+        "nrci_exact": "120/121",
+        "on_lattice": false,
+        "bw256": {
+          "dim": 256,
+          "micro_nrci": 0.9917,
+          "macro_nrci": 0.3530846023107349,
+          "noisy_nrci": 0.3451111132718337,
+          "relative_coherence": 0.35603973208705747,
+          "clarity": "HIGH",
+          "decoder_gain": 0.00797348903890119,
+          "seed_hw": 2,
+          "vector_hw": 56,
+          "vector_norm_sq": 224,
+          "anchor": 0.323214
+        },
+        "monster_grade": "M22"
+      },
+      "time_us": 5,
+      "mode": "SV",
+      "op_number": 17,
+      "id": "NC_16",
+      "problem": "How many ways can you choose 3 items from 10? (combination)",
+      "expected": "120",
+      "category": "combinatorics",
+      "correct": true,
+      "verdict": "\u2713 CORRECT"
+    },
+    {
+      "operation": "PERM",
+      "inputs": {
+        "n": 6,
+        "k": 4
+      },
+      "result": 360,
+      "fingerprint": {
+        "nrci": 0.9756,
+        "sw": 6,
+        "lattice": "Octad",
+        "bits": 24,
+        "nrci_exact": "40/41",
+        "on_lattice": false,
+        "bw256": {
+          "dim": 256,
+          "micro_nrci": 0.9756,
+          "macro_nrci": 0.2868178566647785,
+          "noisy_nrci": 0.2868178566647785,
+          "relative_coherence": 0.2939912429938279,
+          "clarity": "LOW",
+          "decoder_gain": 0.0,
+          "seed_hw": 6,
+          "vector_hw": 76,
+          "vector_norm_sq": 304,
+          "anchor": 0.323214
+        },
+        "monster_grade": "Co2"
+      },
+      "time_us": 3,
+      "mode": "SV",
+      "op_number": 18,
+      "id": "NC_17",
+      "problem": "How many ways can you arrange 4 items from 6? (permutation)",
+      "expected": "360",
+      "category": "combinatorics",
+      "correct": true,
+      "verdict": "\u2713 CORRECT"
+    },
+    {
+      "operation": "FACTORIAL",
+      "inputs": {
+        "n": 6
+      },
+      "result": 720,
+      "fingerprint": {
+        "nrci": 0.9756,
+        "sw": 6,
+        "lattice": "Octad",
+        "bits": 24,
+        "nrci_exact": "40/41",
+        "on_lattice": false,
+        "bw256": {
+          "dim": 256,
+          "micro_nrci": 0.9756,
+          "macro_nrci": 0.2535124868924287,
+          "noisy_nrci": 0.2535124868924287,
+          "relative_coherence": 0.2598528975937154,
+          "clarity": "LOW",
+          "decoder_gain": 0.0,
+          "seed_hw": 6,
+          "vector_hw": 90,
+          "vector_norm_sq": 360,
+          "anchor": 0.323214
+        },
+        "monster_grade": "Co2"
+      },
+      "time_us": 2,
+      "mode": "SV",
+      "op_number": 19,
+      "id": "NC_18",
+      "problem": "Compute 6 factorial.",
+      "expected": "720",
+      "category": "combinatorics",
+      "correct": true,
+      "verdict": "\u2713 CORRECT"
+    },
+    {
+      "operation": "CHOOSE",
+      "inputs": {
+        "n": 8,
+        "k": 3
+      },
+      "result": 56,
+      "fingerprint": {
+        "nrci": 0.9917,
+        "sw": 2,
+        "lattice": "Identity",
+        "bits": 24,
+        "nrci_exact": "120/121",
+        "on_lattice": false,
+        "bw256": {
+          "dim": 256,
+          "micro_nrci": 0.9917,
+          "macro_nrci": 0.3530846023107349,
+          "noisy_nrci": 0.3451111132718337,
+          "relative_coherence": 0.35603973208705747,
+          "clarity": "HIGH",
+          "decoder_gain": 0.00797348903890119,
+          "seed_hw": 2,
+          "vector_hw": 56,
+          "vector_norm_sq": 224,
+          "anchor": 0.323214
+        },
+        "monster_grade": "M22"
+      },
+      "time_us": 3,
+      "mode": "SV",
+      "op_number": 20,
+      "id": "NC_19",
+      "problem": "Compute the binomial coefficient C(8, 3).",
+      "expected": "56",
+      "category": "combinatorics",
+      "correct": true,
+      "verdict": "\u2713 CORRECT"
+    },
+    {
+      "operation": "CHOOSE",
+      "inputs": {
+        "n": 5,
+        "k": 2
+      },
+      "result": 10,
+      "fingerprint": {
+        "nrci": 0.9836,
+        "sw": 4,
+        "lattice": "Identity",
+        "bits": 24,
+        "nrci_exact": "60/61",
+        "on_lattice": false,
+        "bw256": {
+          "dim": 256,
+          "micro_nrci": 0.9836,
+          "macro_nrci": 0.2923038001032701,
+          "noisy_nrci": 0.2923038001032701,
+          "relative_coherence": 0.29717751128839986,
+          "clarity": "LOW",
+          "decoder_gain": 0.0,
+          "seed_hw": 4,
+          "vector_hw": 74,
+          "vector_norm_sq": 296,
+          "anchor": 0.323214
+        },
+        "monster_grade": "M24"
+      },
+      "time_us": 2,
+      "mode": "SV",
+      "op_number": 21,
+      "id": "NC_20",
+      "problem": "How many ways can you choose 2 items from 5? (combination)",
+      "expected": "10",
+      "category": "combinatorics",
+      "correct": true,
+      "verdict": "\u2713 CORRECT"
+    },
+    {
+      "operation": "FIBONACCI",
+      "inputs": {
+        "n": 15
+      },
+      "result": 610,
+      "fingerprint": {
+        "nrci": 0.9756,
+        "sw": 6,
+        "lattice": "Octad",
+        "bits": 24,
+        "nrci_exact": "40/41",
+        "on_lattice": false,
+        "bw256": {
+          "dim": 256,
+          "micro_nrci": 0.9756,
+          "macro_nrci": 0.2535124868924287,
+          "noisy_nrci": 0.2535124868924287,
+          "relative_coherence": 0.2598528975937154,
+          "clarity": "LOW",
+          "decoder_gain": 0.0,
+          "seed_hw": 6,
+          "vector_hw": 90,
+          "vector_norm_sq": 360,
+          "anchor": 0.323214
+        },
+        "monster_grade": "Co2"
+      },
+      "time_us": 5,
+      "mode": "SV",
+      "op_number": 22,
+      "id": "NC_21",
+      "problem": "Compute Fibonacci(15).",
+      "expected": "610",
+      "category": "sequence",
+      "correct": true,
+      "verdict": "\u2713 CORRECT"
+    },
+    {
+      "operation": "FIBONACCI",
+      "inputs": {
+        "n": 10
+      },
+      "result": 55,
+      "fingerprint": {
+        "nrci": 0.9877,
+        "sw": 3,
+        "lattice": "Identity",
+        "bits": 24,
+        "nrci_exact": "80/81",
+        "on_lattice": false,
+        "bw256": {
+          "dim": 256,
+          "micro_nrci": 0.9877,
+          "macro_nrci": 0.2667894883372357,
+          "noisy_nrci": 0.2764413800373276,
+          "relative_coherence": 0.27011186426772876,
+          "clarity": "LOW",
+          "decoder_gain": -0.009651891700091886,
+          "seed_hw": 3,
+          "vector_hw": 84,
+          "vector_norm_sq": 336,
+          "anchor": 0.323214
+        },
+        "monster_grade": "M23"
+      },
+      "time_us": 3,
+      "mode": "SV",
+      "op_number": 23,
+      "id": "NC_22",
+      "problem": "Compute Fibonacci(10).",
+      "expected": "55",
+      "category": "sequence",
+      "correct": true,
+      "verdict": "\u2713 CORRECT"
+    },
+    {
+      "operation": "MEAN",
+      "inputs": {
+        "data": [
+          "4",
+          "8",
+          "6",
+          "5",
+          "3",
+          "2",
+          "8",
+          "9",
+          "2",
+          "5"
+        ]
+      },
+      "result": "26/5",
+      "fingerprint": {
+        "nrci": 0.9817,
+        "sw": 8,
+        "lattice": "Octad",
+        "bits": 43,
+        "nrci_exact": "215/219",
+        "on_lattice": true
+      },
+      "time_us": 21,
+      "mode": "SV",
+      "op_number": 24,
+      "id": "NC_23",
+      "problem": "Find the mean of the dataset: 4, 8, 6, 5, 3, 2, 8, 9, 2, 5.",
+      "expected": "5.2",
+      "category": "statistics",
+      "correct": true,
+      "verdict": "\u2713 CORRECT"
+    },
+    {
+      "operation": "VARIANCE",
+      "inputs": {
+        "data": [
+          "2",
+          "4",
+          "4",
+          "4",
+          "5",
+          "5",
+          "7",
+          "9"
+        ]
+      },
+      "result": "4",
+      "fingerprint": {
+        "nrci": 0.9903,
+        "sw": 4,
+        "lattice": "Identity",
+        "bits": 41,
+        "nrci_exact": "205/207",
+        "on_lattice": false
+      },
+      "time_us": 41,
+      "mode": "SV",
+      "op_number": 25,
+      "id": "NC_24",
+      "problem": "Find the variance of the dataset: 2, 4, 4, 4, 5, 5, 7, 9.",
+      "expected": "4.0",
+      "category": "statistics",
+      "correct": true,
+      "verdict": "\u2713 CORRECT"
+    },
+    {
+      "operation": "DOT_PRODUCT",
+      "inputs": {
+        "v1": [
+          "3",
+          "-1",
+          "4"
+        ],
+        "v2": [
+          "2",
+          "5",
+          "-3"
+        ]
+      },
+      "result": "-11",
+      "fingerprint": {
+        "nrci": 0.988,
+        "sw": 5,
+        "lattice": "Octad",
+        "bits": 41,
+        "nrci_exact": "82/83",
+        "on_lattice": false
+      },
+      "time_us": 13,
+      "mode": "SV",
+      "op_number": 26,
+      "id": "NC_25",
+      "problem": "Compute the dot product of <3, -1, 4> and <2, 5, -3>.",
+      "expected": "-11",
+      "category": "vector",
+      "correct": true,
+      "verdict": "\u2713 CORRECT"
+    },
+    {
+      "operation": "VECTOR_MAGNITUDE",
+      "inputs": {
+        "v": [
+          "3",
+          "4",
+          "12"
+        ]
+      },
+      "result": "13",
+      "fingerprint": {
+        "nrci": 0.988,
+        "sw": 5,
+        "lattice": "Octad",
+        "bits": 41,
+        "nrci_exact": "82/83",
+        "on_lattice": false
+      },
+      "time_us": 13,
+      "mode": "SV",
+      "op_number": 27,
+      "id": "NC_26",
+      "problem": "Find the magnitude of the vector <3, 4, 12>.",
+      "expected": "13",
+      "category": "vector",
+      "correct": true,
+      "verdict": "\u2713 CORRECT"
+    },
+    {
+      "operation": "VECTOR_MAGNITUDE",
+      "inputs": {
+        "v": [
+          "5",
+          "12"
+        ]
+      },
+      "result": "13",
+      "fingerprint": {
+        "nrci": 0.988,
+        "sw": 5,
+        "lattice": "Octad",
+        "bits": 41,
+        "nrci_exact": "82/83",
+        "on_lattice": false
+      },
+      "time_us": 9,
+      "mode": "SV",
+      "op_number": 28,
+      "id": "NC_27",
+      "problem": "Find the magnitude of the vector <5, 12>.",
+      "expected": "13",
+      "category": "vector",
+      "correct": true,
+      "verdict": "\u2713 CORRECT"
+    },
+    {
+      "operation": "CROSS_PRODUCT",
+      "inputs": {
+        "v1": [
+          "1",
+          "2",
+          "3"
+        ],
+        "v2": [
+          "4",
+          "5",
+          "6"
+        ]
+      },
+      "result": "(-3, 6, -3)",
+      "fingerprint": {
+        "nrci": 0.9567,
+        "sw": 29,
+        "lattice": "Extended",
+        "bits": 64,
+        "nrci_exact": "640/669",
+        "on_lattice": false
+      },
+      "time_us": 13,
+      "mode": "SV",
+      "op_number": 29,
+      "id": "NC_28",
+      "problem": "Compute the cross product of <1, 2, 3> and <4, 5, 6>.",
+      "expected": "(-3, 6, -3)",
+      "category": "vector",
+      "correct": true,
+      "verdict": "\u2713 CORRECT"
+    },
+    {
+      "operation": "CRT",
+      "inputs": {
+        "r1": 2,
+        "m1": 3,
+        "r2": 3,
+        "m2": 5
+      },
+      "result": [
+        8,
+        15
+      ],
+      "fingerprint": {
+        "nrci": 0.9453,
+        "sw": 37,
+        "lattice": "Extended",
+        "bits": 64,
+        "nrci_exact": "640/677",
+        "on_lattice": false
+      },
+      "time_us": 3,
+      "mode": "SV",
+      "op_number": 30,
+      "id": "NC_29",
+      "problem": "Chinese Remainder Theorem: x\u22612(mod 3), x\u22613(mod 5).",
+      "expected": "(8, 15)",
+      "category": "number_theory",
+      "correct": true,
+      "verdict": "\u2713 CORRECT"
+    },
+    {
+      "operation": "MODPOW",
+      "inputs": {
+        "base": 2,
+        "exp": 3,
+        "mod": 7
+      },
+      "result": 1,
+      "fingerprint": {
+        "nrci": 0.9959,
+        "sw": 1,
+        "lattice": "Identity",
+        "bits": 24,
+        "nrci_exact": "240/241",
+        "on_lattice": false,
+        "bw256": {
+          "dim": 256,
+          "micro_nrci": 0.9959,
+          "macro_nrci": 0.3530846023107349,
+          "noisy_nrci": 0.37938035133111275,
+          "relative_coherence": 0.35453820896750166,
+          "clarity": "HIGH",
+          "decoder_gain": -0.02629574902037785,
+          "seed_hw": 1,
+          "vector_hw": 56,
+          "vector_norm_sq": 224,
+          "anchor": 0.323214
+        },
+        "monster_grade": "M12"
+      },
+      "time_us": 2,
+      "mode": "SV",
+      "op_number": 31,
+      "id": "NC_30",
+      "problem": "Verify: compute 2^3 mod 7. (Period of 2^n mod 7 test)",
+      "expected": "1",
+      "category": "mathnet_kernel",
+      "correct": true,
+      "verdict": "\u2713 CORRECT"
+    },
+    {
+      "operation": "LCM_MANY",
+      "result": 420,
+      "fingerprint": {
+        "nrci": 0.9756,
+        "sw": 6,
+        "lattice": "Octad",
+        "bits": 24,
+        "nrci_exact": "40/41",
+        "on_lattice": false,
+        "bw256": {
+          "dim": 256,
+          "micro_nrci": 0.9756,
+          "macro_nrci": 0.2535124868924287,
+          "noisy_nrci": 0.2535124868924287,
+          "relative_coherence": 0.2598528975937154,
+          "clarity": "LOW",
+          "decoder_gain": 0.0,
+          "seed_hw": 6,
+          "vector_hw": 90,
+          "vector_norm_sq": 360,
+          "anchor": 0.323214
+        },
+        "monster_grade": "Co2"
+      },
+      "mode": "SV",
+      "inputs": {
+        "numbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "id": "NC_31",
+      "problem": "Compute lcm(1,2,3,4,5,6,7). (MN_NT_005 kernel)",
+      "expected": "420",
+      "category": "mathnet_kernel",
+      "correct": true,
+      "verdict": "\u2713 CORRECT"
+    },
+    {
+      "operation": "IS_PRIME",
+      "result": true,
+      "nrci": 0.6159605143398686,
+      "pressure": 0.38403948566013135,
+      "fingerprint": {
+        "nrci": 0.9796,
+        "sw": 5,
+        "lattice": "Octad",
+        "bits": 24,
+        "nrci_exact": "48/49",
+        "on_lattice": false,
+        "bw256": {
+          "dim": 256,
+          "micro_nrci": 0.9796,
+          "macro_nrci": 0.3232142749901492,
+          "noisy_nrci": 0.2715296888635033,
+          "relative_coherence": 0.3299451561761425,
+          "clarity": "HIGH",
+          "decoder_gain": 0.051684586126645865,
+          "seed_hw": 5,
+          "vector_hw": 64,
+          "vector_norm_sq": 256,
+          "anchor": 0.323214
+        },
+        "monster_grade": "Co1"
+      },
+      "mode": "SV",
+      "op_number": 32,
+      "id": "NC_32",
+      "problem": "Is 1013 prime? (MN_NT_004 kernel)",
+      "expected": "True",
+      "category": "mathnet_kernel",
+      "correct": true,
+      "verdict": "\u2713 CORRECT"
+    },
+    {
+      "operation": "PIPELINE",
+      "result": 342,
+      "fingerprint": {
+        "nrci": 0.9677,
+        "sw": 8,
+        "lattice": "Octad",
+        "bits": 24,
+        "nrci_exact": "30/31",
+        "on_lattice": true,
+        "bw256": {
+          "dim": 256,
+          "micro_nrci": 0.9677,
+          "macro_nrci": 0.22381080333851328,
+          "noisy_nrci": 0.22381080333851328,
+          "relative_coherence": 0.23128118563450786,
+          "clarity": "LOW",
+          "decoder_gain": 0.0,
+          "seed_hw": 8,
+          "vector_hw": 106,
+          "vector_norm_sq": 424,
+          "anchor": 0.323214
+        },
+        "monster_grade": "Fi22"
+      },
+      "mode": "SV",
+      "inputs": {},
+      "id": "NC_33",
+      "problem": "Compute (2^10 + 2) / 3. (MN_COMB_004 roots-of-unity kernel)",
+      "expected": "342",
+      "category": "mathnet_kernel",
+      "correct": true,
+      "verdict": "\u2713 CORRECT"
+    },
+    {
+      "operation": "KINEMATICS_S",
+      "inputs": {
+        "v0": 0.0,
+        "a": 10.0,
+        "t": 2.0
+      },
+      "result": 20.0,
+      "result_exact": "20",
+      "fingerprint": {
+        "nrci": 0.9836,
+        "sw": 4,
+        "lattice": "Identity",
+        "bits": 24,
+        "nrci_exact": "60/61",
+        "on_lattice": false,
+        "bw256": {
+          "dim": 256,
+          "micro_nrci": 0.9836,
+          "macro_nrci": 0.2923038001032701,
+          "noisy_nrci": 0.2923038001032701,
+          "relative_coherence": 0.29717751128839986,
+          "clarity": "LOW",
+          "decoder_gain": 0.0,
+          "seed_hw": 4,
+          "vector_hw": 74,
+          "vector_norm_sq": 296,
+          "anchor": 0.323214
+        },
+        "monster_grade": "M24"
+      },
+      "mode": "SV",
+      "op_number": 1,
+      "id": "NC_34",
+      "problem": "Compute the displacement: starts from rest, a=10, t=2.",
+      "expected": "20.0",
+      "category": "physics",
+      "correct": true,
+      "verdict": "\u2713 CORRECT"
+    },
+    {
+      "operation": "SCHWARZSCHILD",
+      "inputs": {
+        "m": 2e+30
+      },
+      "result": 2974.4051105719273,
+      "result_exact": "98773091427331795957975204922384169078047269826171688644380462517221635273626476519110199269048491553503290094185327110833001245813718556083279879321016994048727971306455290075958325221587993833761744472332911679914510115514005167607050198802594173124417251104128883742654345062665542006784711264191554670815827820155124952840491625552910779872555686712460908169812459870997429763099005409999921122969242586758328456613588700148094537635258487665428651993729050739287279178529667138865190020316031867835651550647335264223766421048999056446709638619563219931596624303561098818755573428855686123774470348411074601782255104796596099769556293492748058909859162283445390384791864299963720906850108089420394989492176108029249144378208576464734579991815036528637172650576578435826358436379535875984926215503792891901477921197722268512852427935512637966152788788932504094040634086505982415865726775305919470249173877326703748447840145017005916476682425119912676717715018183319764542680971997542424924922638209763676188005952620141481920311779852894463429887394883725880725975980293720000000000000000000000000000000000000000000000000000000000/33207679436893995344226156931305520393039722632668975886256478348826424502140258336120108721100322232687231706916264115852742256477102881573309287708146835605117062241024546406741713238600941954651881614507773795335426697088629113945653005210242392094252312172158022093099947585907667162425663430865157310016727458116854305316843303401094033886225462716879782378557603160869400706178426977049301344872559989753784364217735004148217177445406949683699728813634967975691158004252609617268030173665248735238114590942223524584998801267627478677731434298314275871011486295288601152009278868839399006234537516245902781129288624847023644219043346164333805187264946296105790101136078459679312133758009816628880374149200921637368613859985105099700476831585872744563547413062865749962106035929235289056984156931855767131009796862615231431376263305930295008962412248745649771021179177658726208429892913714622432453716995107275447830170404727303500855642229061261864999331910270241237780882024471135155274098127524928781210902150320810809890892500266430841206530679277568805477577954759699513496403583089384488950215082061992158130764702014497",
+      "fingerprint": {
+        "nrci": 0.9569,
+        "sw": 18,
+        "lattice": "Hexadecad",
+        "bits": 40,
+        "nrci_exact": "200/209",
+        "on_lattice": false
+      },
+      "mode": "SV",
+      "op_number": 2,
+      "id": "NC_35",
+      "problem": "Compute the Schwarzschild radius for a black hole of m=2x10^30 kg.",
+      "expected": "2970.46",
+      "category": "physics",
+      "correct": true,
+      "verdict": "\u2713 CORRECT"
+    },
+    {
+      "operation": "DET_2X2",
+      "result": -14,
+      "result_exact": "-14",
+      "fingerprint": {
+        "nrci": 0.9917,
+        "sw": 2,
+        "lattice": "Identity",
+        "bits": 24,
+        "nrci_exact": "120/121",
+        "on_lattice": false,
+        "bw256": {
+          "dim": 256,
+          "micro_nrci": 0.9917,
+          "macro_nrci": 0.3530846023107349,
+          "noisy_nrci": 0.4099079853107265,
+          "relative_coherence": 0.35603973208705747,
+          "clarity": "HIGH",
+          "decoder_gain": -0.05682338299999158,
+          "seed_hw": 2,
+          "vector_hw": 56,
+          "vector_norm_sq": 224,
+          "anchor": 0.323214
+        },
+        "monster_grade": "M22"
+      },
+      "id": "NC_36",
+      "problem": "Compute the determinant of [[3, 8], [4, 6]].",
+      "expected": "-14",
+      "category": "linalg",
+      "correct": true,
+      "verdict": "\u2713 CORRECT"
+    },
+    {
+      "operation": "DET_3X3",
+      "result": -3,
+      "result_exact": "-3",
+      "fingerprint": {
+        "nrci": 0.9959,
+        "sw": 1,
+        "lattice": "Identity",
+        "bits": 24,
+        "nrci_exact": "240/241",
+        "on_lattice": false,
+        "bw256": {
+          "dim": 256,
+          "micro_nrci": 0.9959,
+          "macro_nrci": 0.3530846023107349,
+          "noisy_nrci": 0.3232142749901492,
+          "relative_coherence": 0.35453820896750166,
+          "clarity": "HIGH",
+          "decoder_gain": 0.029870327320585695,
+          "seed_hw": 1,
+          "vector_hw": 56,
+          "vector_norm_sq": 224,
+          "anchor": 0.323214
+        },
+        "monster_grade": "M12"
+      },
+      "id": "NC_37",
+      "problem": "Compute the determinant of [[1,2,3],[4,5,6],[7,8,10]].",
+      "expected": "-3",
+      "category": "linalg",
+      "correct": true,
+      "verdict": "\u2713 CORRECT"
+    }
+  ]
+}

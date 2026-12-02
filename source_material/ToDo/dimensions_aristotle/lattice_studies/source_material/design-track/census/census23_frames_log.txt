@@ -1,0 +1,48 @@
+=== census23_frames_log.txt -- frame-engine status record ===
+NOTE: this is a STATUS RECORD, not engine output.  The delivered engine
+(census_frames.py) writes census23_frames.json + census23_frames_log.txt
+incrementally when a run completes; no run has completed yet, so no
+census23_frames.json exists.  Nothing below is a computed check result.
+Status text mirrors ledger v1.4 rows CP-CONV / CP-SRC / CP-FR exactly.
+
+=== Status: the remaining 22 sourced deep-hole types ===
+[open]  22 of 23 sourced Niemeier types not yet realized as certified
+        deep-hole vertices; only the d = 2 family is closed (CP-RE16:
+        all 16 candidate classes are A1^24-type rank-24 vertices).
+[open]  A2^12 pilot did NOT converge within the rung budget (two tool
+        timeouts; background pilot banked no type).  NO NEGATIVE CLAIM
+        is made; the 22 constructions gate nothing.
+
+=== Scoping (CP-CONV, proved) ===
+[note]  General deep-hole parametrization: v = X/n, |X|^2 = 16 n^2,
+        clearance 16 iff dist^2(X, n Lx) = 16 n^2.
+[note]  Frame condition: n mu^2 - 2 <mu, X> = 16 (n - m).
+[note]  The 22 types have n > 2 (non-half-lattice centers; cf.
+        Borcherds' A2^12 remark) -- the d = 2 family cannot reach them.
+
+=== Sourcing (CP-SRC, in-hand) ===
+[note]  Hole convention: Cartan from derived affine diagram D_T;
+        d2(v,w) = 16 (2 - C_vw) with R^2 = 16 -- reproduces the
+        certified A1^24 match.
+[note]  Borcherds' R = 2 sqrt(2) vs our sqrt(2) = pure scale
+        (his Lambda = 2 x ours).  No claim depends on the choice.
+
+=== Engine (CP-FR, delivered) ===
+[note]  census_frames.py (download/design-track/ + scripts/design-track/):
+        per-type exact Cartan target Gram; hyperplane candidate pools
+        from one census of the seed node u_a (minimal and norm-48 pools);
+        component 0 placed by search with X = component-0 mark sum
+        (checked |X|^2 = 16 h^2); components 1.. placed with the LAST
+        node of each component SOLVED from the mark-sum equation;
+        full exact Gram + per-component mark-sum verification; then
+        X_frame / g must deep_verify_fixed() to a rank-24 deep vertex
+        whose nearest-set diagram iso-matches D_T with consistent marks.
+[note]  Hard constraints honored: no floats, no randomness, no numpy,
+        no square roots (pure integer / Fraction arithmetic).
+[note]  Dependencies: void_load.py, census_base.py (same directory).
+
+=== Next rung (unchanged from ledger v1.4) ===
+[note]  Widen seed families in census_frames.py (a0/c0 -> all three
+        pools x structural classes) or source center representatives
+        per type; the verifier (void_load.classify_center at general D)
+        is ready as-is.

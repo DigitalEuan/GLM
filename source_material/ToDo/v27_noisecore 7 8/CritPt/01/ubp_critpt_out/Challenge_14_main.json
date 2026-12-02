@@ -1,0 +1,230 @@
+{
+  "problem_id": "Challenge_14_main",
+  "fp_vector": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1
+  ],
+  "fp_sw": 12,
+  "fp_lattice": "Dodecad",
+  "fp_nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+  "signals": [
+    "spin chain Ising Heisenberg"
+  ],
+  "key_numbers": [
+    1,
+    2,
+    0,
+    3,
+    100
+  ],
+  "kb_hits": [
+    {
+      "ubp_id": "LAW_VORTEX_DYNAMICS_001",
+      "lexicon": "[Law of Elemental Vortex Divergence], [Defines the periodic table as an open-ended vortex rather than a closed torus. As Atomic Number (Z) i",
+      "tags": [
+        "EVOLUTION",
+        "HARDENED",
+        "IMPERATIVE",
+        "LOGIC",
+        "PHYSICS",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "VERIFIED",
+        "VORTEX"
+      ],
+      "resonance": "3/4",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "REACTION_PHOTOSYNTHESIS_001",
+      "lexicon": "[Reaction: Photosynthesis], [Photosynthesis is the process by which plants, algae, and cyanobacteria convert light energy into chemical ener",
+      "tags": [
+        "BIOLOGY",
+        "ENERGY",
+        "HARDENED",
+        "OXYGEN",
+        "PHOTOSYNTHESIS",
+        "PLANTS",
+        "REACTION",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "59/80",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "LAW_CHEM_003",
+      "lexicon": "[The Law of the Information Coordinate], [The Information Coordinate (alpha) is the geometric exponent that collapses chemical periodicity i",
+      "tags": [
+        "ALPHA_COORDINATE",
+        "CHEMISTRY",
+        "HARDENED",
+        "IMPERATIVE",
+        "PERIODICITY",
+        "SCALING",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "7/10",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_NEUTRINO_003",
+      "lexicon": "[The Law of the Neutrino Geometric Lock], [The active neutrino mass sum is a locked geometric coordinate representing one vertical column of",
+      "tags": [
+        "COSMOLOGY",
+        "HARDENED",
+        "IMPERATIVE",
+        "MASS",
+        "MOG",
+        "NEUTRINO",
+        "SOP_002",
+        "TAX",
+        "TOPOLOGICAL_V8",
+        "V4.2.6"
+      ],
+      "resonance": "7/10",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "PARTICLE_PROTON_001",
+      "lexicon": "[Particle: Proton], [The proton is a stable baryon composed of two up quarks and one down quark (uud), bound by the strong force via gluons.",
+      "tags": [
+        "BARYON",
+        "HADRON",
+        "HARDENED",
+        "NUCLEUS",
+        "SOP_002",
+        "STABLE",
+        "STANDARD_MODEL",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "47/80",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "MOLECULE_LYSINE_001",
+      "lexicon": "[Molecule: Lysine], [Lysine (Lys, K) is a positively charged essential amino acid with molecular formula C6H14N2O2 and molar mass 146.19 g/m",
+      "tags": [
+        "AMINO_ACID",
+        "BIOLOGY",
+        "COLLAGEN",
+        "ESSENTIAL",
+        "HARDENED",
+        "MOLECULE",
+        "POSITIVE",
+        "PROTEIN",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "47/80",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "PARTICLE_NEUTRON_001",
+      "lexicon": "[Particle: Neutron], [The neutron is a baryon composed of one up quark and two down quarks (udd), bound by the strong force. It has zero cha",
+      "tags": [
+        "BARYON",
+        "HADRON",
+        "HARDENED",
+        "NEUTRAL",
+        "NUCLEUS",
+        "SOP_002",
+        "STANDARD_MODEL",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "21/40",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "PARTICLE_HIGGS_BOSON_001",
+      "lexicon": "[Particle: Higgs Boson], [The Higgs boson is a massive scalar boson with zero spin, zero charge, and mass 125100 MeV (125.1 GeV). It is the ",
+      "tags": [
+        "BOSON",
+        "HARDENED",
+        "HIGGS",
+        "MASS_GIVING",
+        "SCALAR_BOSON",
+        "SOP_002",
+        "STANDARD_MODEL",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "21/40",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    }
+  ],
+  "kernel_type": "formula",
+  "kernel": "def answer():\n    r\"\"\"\n    Return the value of J.\n\n    Inputs\n    ----------\n    None\n\n    Outputs\n    ----------\n    J: float, value of the coupling constant $J$, when n = 3 and y = 0 in a $100 \\time",
+  "ubp_directive": "# Problem setup: Consider the following spin model on a torus \\begin{equation} Z^{(n)}_{\\text{RM},\\ \\alpha}\\left[J\\right]=\\sum_{\\left\\{\\eta_{ij}=\\pm 1\\right\\}}P[\\eta]\\sum_{\\left\\{ \\sigma^{(f)}=\\pm1\\right\\}|_{f=1, \\dots n-1} }e^{J\\sum_{f=1}^{n-1}\\sum_{\\langle i,\\ j\\rangle}\\eta_{ij  [signals: spin chain Ising Heisenberg]  [nums: [1, 2, 0, 3, 100]]",
+  "bridge_result": {
+    "agreement": "BOTH_AGREE",
+    "ubp_solved": true,
+    "oracle_solved": true,
+    "canonical": "Eq(y(x), C1 + m*p*x)",
+    "ubp_mode": "TopologicalALU Power (Topo-Power (NRCI=1.0000))",
+    "oracle_mode": "Oracle SymPy (ODE)",
+    "ubp_native_sniff": {
+      "probes": [
+        {
+          "n": 1,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 2,
+          "prime": true,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 0,
+          "prime": false,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 3,
+          "prime": true,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 100,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        }
+      ]
+    }
+  },
+  "answer_body": "    # UBP \u00d7 CritPt: real-system attempt\n    # Lattice class : Dodecad\n    # NRCI (problem): 0.6814\n    # Agreement     : BOTH_AGREE\n    # Output arity  : 1\n    # Top KB hits   : LAW_VORTEX_DYNAMICS_001, REACTION_PHOTOSYNTHESIS_001, LAW_CHEM_003\n    import sympy as sp\n    return sp.sympify('Eq(y(x), C1 + m*p*x)')",
+  "seconds": "26009/125000"
+}

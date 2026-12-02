@@ -1,0 +1,66 @@
+{
+  "problem_id": "Challenge_51_main",
+  "notebook_path": "data/public_test_challenges/Challenge_51.ipynb",
+  "fp_vector": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1
+  ],
+  "fp_sw": 16,
+  "fp_lattice": "Hexadecad",
+  "fp_nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506",
+  "kb_hits_ids": [
+    "PARTICLE_PROTON_001",
+    "PARTICLE_POSITRON_001",
+    "LAW_MECH_001",
+    "LAW_META_002",
+    "PARTICLE_QUARK_UP_001"
+  ],
+  "return_spec": {
+    "names": [
+      "Omega"
+    ],
+    "types": [
+      "sympy.Expr"
+    ],
+    "arity": 1
+  },
+  "in_params": [
+    "x",
+    "g",
+    "lambda_"
+  ],
+  "method": "Symbolic-construction (Triple Delta on input symbols)",
+  "confidence": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+  "phase_locked": false,
+  "answer_exprs": [
+    "(sp.Integer(5) * x + sp.Integer(2) * x**2 + sp.Integer(3) * g + sp.Integer(4) * lambda_)"
+  ],
+  "notes": [
+    "Codeword sw=12 (Dodecad)",
+    "NRCI=268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+    "Inputs symbol-mapped via 8-bit blocks of the codeword"
+  ],
+  "seconds": "9543/250000"
+}

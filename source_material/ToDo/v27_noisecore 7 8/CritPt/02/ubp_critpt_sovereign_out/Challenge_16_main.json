@@ -1,0 +1,62 @@
+{
+  "problem_id": "Challenge_16_main",
+  "notebook_path": "data/public_test_challenges/Challenge_16.ipynb",
+  "fp_vector": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0
+  ],
+  "fp_sw": 12,
+  "fp_lattice": "Dodecad",
+  "fp_nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+  "kb_hits_ids": [
+    "LAW_ELEMENT_ARCHITECTURE_001",
+    "LAW_VTE_QUANTIZATION_001",
+    "LAW_ONTOLOGICAL_FRICTION_001",
+    "LAW_MATH_SEVEN_001",
+    "ELEM_Ac_089"
+  ],
+  "return_spec": {
+    "names": [
+      "U_c"
+    ],
+    "types": [
+      "float"
+    ],
+    "arity": 1
+  },
+  "in_params": [],
+  "method": "Lattice-Snap numeric (phase-locked)",
+  "confidence": "1/1",
+  "phase_locked": true,
+  "answer_exprs": [
+    "2.0"
+  ],
+  "notes": [
+    "Selected n=2 via NoiseRegisterV3 Lattice Snap",
+    "NRCI=1/1",
+    "Candidates probed: 24"
+  ],
+  "seconds": "12487/500000"
+}

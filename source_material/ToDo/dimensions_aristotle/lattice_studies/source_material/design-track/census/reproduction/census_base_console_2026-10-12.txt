@@ -1,0 +1,96 @@
+=== Part 0: exec void_complex.py lines 1..1412 ===
+
+Part 1: G24 via the certified cyclic generator (design-track convention)
+[PASS] VP-A1 : g(x) = x^11+x^10+x^6+x^5+x^4+x^2+1 divides x^23+1 over F2 (cyclic [23,12,7] Golay construction; reciprocal-QR labeling chosen for sourced-generator compatibility)
+[PASS] VP-A2 : cyclic code has 4096 words
+[PASS] VP-A3 : weight enumerator = {0:1, 8:759, 12:2576, 16:759, 24:1}  -- {0: 1, 8: 759, 12: 2576, 16: 759, 24: 1}
+[PASS] VP-A4 : G24 self-dual (GG^T = 0 over F2)
+[PASS] VP-A5 : 759 octads
+[PASS] VP-A6 : octads form S(5,8,24): every 5-subset in exactly one octad  -- 1s
+
+Part 2: integer model Lx (sqrt(8)*Lambda_24): pools, HNF basis, certificate
+[PASS] VP-B1 : type-a pool = 1,104 vectors
+[PASS] VP-B2 : type-c pool = 97,152 = 759 x 128 (even minus-sign patterns)
+[PASS] VP-B3 : type-b pool = 98,304 = 24 x 2 x 2048
+[PASS] VP-B4 : row-HNF basis of span(a u c_plus) has 24 rows  -- 0s
+[PASS] VP-B5 : det span(a u c_plus) = 2^37 exactly (the even sublattice)  -- det = 2^37
+[PASS] VP-B6 : adding one odd minimal vector gives 24 rows
+[PASS] VP-B7 : det Lx = 2^36 exactly  =>  Lambda = Lx/sqrt(8) is unimodular
+[PASS] VP-B8 : Gram diagonal divisible by 16 and all entries by 8  =>  Lambda = Lx/sqrt(8) is even and integral
+[PASS] VP-B10 : adjugate certificate: ADJ @ B = det * I (exact)
+[PASS] VP-C1 : union of pools has 196,560 rows
+[PASS] VP-C2 : all 196,560 pool vectors are lattice vectors of Lx  -- 6s
+[PASS] VP-C3 : the 196,560 pool vectors are pairwise distinct
+[PASS] VP-C4 : every pool vector has norm^2 = 32 (norm 4 in Lambda)
+[PASS] VP-C5 : theta argument: N2 >= 196,560 (measured) forces a = -720, N1 = 0 (no roots), N2 = 196,560 exactly; min norm of Lambda = 4; by CS uniqueness (sourced) Lambda is the Leech lattice
+
+[checkpoint] Phase A core complete at 8s
+
+Part 3: certified symmetry: coordinate permutations and sign flips
+[PASS] VP-D1 : rho (23-cycle, fixes coordinate 23) permutes the 4096 codewords: rho in Aut(G24)
+[PASS] VP-D2 : mu: i -> 2i mod 23 permutes the codewords (QR multiplier)
+[PASS] VP-D3 : certified permutation group: exact order = 244823040 (Schreier-Sims); every generator preserves the 759-octad set; target |M24| = 244,823,040 = 2^10*3^3*5*7*11*23; generators: rho, mu + 2 accepted candidates; 4 total  -- is_full_M24 = True
+[PASS] VP-D4 : 13 sign-flip generators (12 codeword supports + global minus) are lattice automorphisms: diag(eps) maps the 24 basis rows into Lx
+[PASS] VP-D5 : the 13 sign-flip supports generate exactly G24 under XOR (4096 supports) => certified diagonal sign group has order 2^12
+
+[checkpoint] symmetry certified at 8s
+
+Part 4: geometry machinery: full a-census, boundary set, shell checks
+[PASS] VP-E0 : Cauchy-Schwarz bound: vectors with norm^2 >= 64 satisfy dist^2(c,v) >= (8-4)^2 = 16 for every deep center (|c|^2 = 16), so only norms 32 and 48 need explicit checks
+
+Part 5: pool orbits under the certified group Gamma
+[PASS] VP-E1 : type-a pool is a single Gamma-orbit (1,104 vectors)  -- 0s
+[PASS] VP-E2 : type-c pool is a single Gamma-orbit (97,152 vectors)  -- 5s
+[PASS] VP-E3 : type-b pool is a single Gamma-orbit (98,304 vectors)  -- 6s
+[PASS] VP-E4 : sourced table: 23 rooted Niemeier types with Coxeter numbers 2,3,4,5,6,6,7,8,9,10,10,12,12,13,14,16,18,18,22,25,30,30,46 (Wikipedia 'Niemeier lattice', consistent with SPLAG Table 16.1)
+[PASS] VP-E5 : extended diagrams built for all 23 sourced types: |nodes| = 24 + #components and the derived marks sum to the Coxeter number per component (exact derivation from explicit root systems)
+
+Part 6: deep-hole census: d = 2 family (midpoints of orthogonal minimal pairs)
+candidate classes: 16
+base loaded at 57s; candidates: 16
+
+=== Part A: corrected b-pool inner-product coefficient ===
+[PASS] CP-A1 : corrected census validated against direct dots on the AB probe X: delivered formula mismatches = 98304/196560, corrected = 0/196560 (b-pool coefficient 2 -> 4)  -- 2s
+
+=== Part B: parity law + corrected deep verification ===
+[PASS] CP-B1 : AB (corrected): |B|=46 even=True, involution closed=True, nearest=48 even=True, doubles=24 (law 1+|B|/2=True), rank=24, match=A1^24, marks=True  -- 5s
+
+=== Part C: re-audit of the 16 delivered candidate classes ===
+  AA       deep=True |B|=46 nearest=48 rank=24 vertex=True match=A1^24 marks=True (4.9s)
+  AC       deep=True |B|=46 nearest=48 rank=24 vertex=True match=A1^24 marks=True (5.1s)
+  AB       deep=True |B|=46 nearest=48 rank=24 vertex=True match=A1^24 marks=True (5.1s)
+  CC0      deep=True |B|=46 nearest=48 rank=24 vertex=True match=A1^24 marks=True (5.2s)
+  CC2      deep=True |B|=46 nearest=48 rank=24 vertex=True match=A1^24 marks=True (5.3s)
+  CC4      deep=True |B|=46 nearest=48 rank=24 vertex=True match=A1^24 marks=True (5.2s)
+  CBout    deep=True |B|=46 nearest=48 rank=24 vertex=True match=A1^24 marks=True (5.2s)
+  BB0      deep=True |B|=46 nearest=48 rank=24 vertex=True match=A1^24 marks=True (5.2s)
+  BB1      deep=True |B|=46 nearest=48 rank=24 vertex=True match=A1^24 marks=True (5.2s)
+  BB2      deep=True |B|=46 nearest=48 rank=24 vertex=True match=A1^24 marks=True (5.2s)
+  BB3      deep=True |B|=46 nearest=48 rank=24 vertex=True match=A1^24 marks=True (5.2s)
+  BB4      deep=True |B|=46 nearest=48 rank=24 vertex=True match=A1^24 marks=True (5.2s)
+  BB5      deep=True |B|=46 nearest=48 rank=24 vertex=True match=A1^24 marks=True (5.0s)
+  BB6      deep=True |B|=46 nearest=48 rank=24 vertex=True match=A1^24 marks=True (5.1s)
+  BB7      deep=True |B|=46 nearest=48 rank=24 vertex=True match=A1^24 marks=True (5.2s)
+  BB8      deep=True |B|=46 nearest=48 rank=24 vertex=True match=A1^24 marks=True (5.2s)
+erratum vs delivered CSV: 14 classes changed
+   AC: boundary 30->46; match ->A1^24
+   AB: boundary 23->46; nearest 25->48; match ->A1^24
+   CC2: boundary 22->46; nearest 24->48; match ->A1^24
+   CC4: boundary 30->46; match ->A1^24
+   CBout: boundary 23->46; nearest 25->48; match ->A1^24
+   BB0: boundary 14->46; nearest 16->48; match ->A1^24
+   BB1: boundary 14->46; nearest 16->48; match ->A1^24
+   BB2: boundary 14->46; nearest 16->48; match ->A1^24
+   BB3: boundary 22->46; nearest 24->48; match ->A1^24
+   BB4: boundary 22->46; nearest 24->48; match ->A1^24
+   BB5: boundary 14->46; nearest 16->48; match ->A1^24
+   BB6: boundary 30->46; match ->A1^24
+   BB7: boundary 22->46; nearest 24->48; match ->A1^24
+   BB8: boundary 14->46; nearest 16->48; match ->A1^24
+[PASS] CP-C1 : re-audit of 16 classes: 16 rank-24 vertices, 16 diagram-matched (corrected census)
+
+census_base done at 147s: 3/3 checks PASS
+
+real	2m27.166s
+user	2m22.160s
+sys	0m0.330s

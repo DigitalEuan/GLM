@@ -1,0 +1,87 @@
+{
+ "gd_regime_mpmath": {
+  "G-thresh-plus": {
+   "mp80": {
+    "m": "-1.0",
+    "class": "divergent"
+   },
+   "mp160": {
+    "m": "-1.0",
+    "class": "divergent"
+   },
+   "mp320": {
+    "m": "-1.0",
+    "class": "divergent"
+   },
+   "exact": {
+    "class": "divergent"
+   }
+  },
+  "G-thresh-minus": {
+   "mp80": {
+    "m": "-1.0",
+    "class": "convergent"
+   },
+   "mp160": {
+    "m": "-1.0",
+    "class": "convergent"
+   },
+   "mp320": {
+    "m": "-1.0",
+    "class": "convergent"
+   },
+   "exact": {
+    "class": "convergent"
+   }
+  },
+  "G-thresh-a3": {
+   "mp80": {
+    "m": "-1.0",
+    "class": "marginal"
+   },
+   "mp160": {
+    "m": "-1.0",
+    "class": "divergent"
+   },
+   "mp320": {
+    "m": "-1.0",
+    "class": "divergent"
+   },
+   "exact": {
+    "class": "divergent"
+   }
+  },
+  "G-thresh-1e40": {
+   "mp80": {
+    "m": "-1.0",
+    "class": "marginal"
+   },
+   "mp160": {
+    "m": "-1.0",
+    "class": "divergent"
+   },
+   "mp320": {
+    "m": "-1.0",
+    "class": "divergent"
+   },
+   "exact": {
+    "class": "divergent"
+   }
+  }
+ },
+ "logistic_mpmath320_vs_decimal": {
+  "dec25": {
+   "first_15digit_disagreement_vs_mpmath320": 38
+  },
+  "dec50": {
+   "first_15digit_disagreement_vs_mpmath320": 121
+  },
+  "dec100": {
+   "first_15digit_disagreement_vs_mpmath320": null
+  }
+ },
+ "henon_mpmath160_vs_dec50": {
+  "ic": 40,
+  "escape_decision_flips": 14
+ }
+}

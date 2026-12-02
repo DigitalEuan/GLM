@@ -1,0 +1,7 @@
+==============================================================================
+SORTIE 3 -- FRONTIER DEEPENING (degrees 25-40) toward the published
+six-digit Cohn-Elkies values; exact certificates throughout.
+engines: ph_conic refined solver | workers: 2
+==============================================================================
+
+STAGE R -- published-degree reproduction (contact configs A/B/C x beta ladder)

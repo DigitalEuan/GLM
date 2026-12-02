@@ -1,0 +1,72 @@
+{
+  "problem_id": "Challenge_19_main",
+  "notebook_path": "data/public_test_challenges/Challenge_19.ipynb",
+  "fp_vector": [
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0
+  ],
+  "fp_sw": 12,
+  "fp_lattice": "Dodecad",
+  "fp_nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+  "kb_hits_ids": [
+    "LAW_RELATIONAL_FREQUENCY_001",
+    "PARTICLE_QUARK_UP_001",
+    "LAW_OMEGA_ASYMMETRY_001",
+    "LAW_HEMISPHERIC_REDUNDANCY_001",
+    "LAW_ELEMENT_ARCHITECTURE_001"
+  ],
+  "return_spec": {
+    "names": [
+      "original"
+    ],
+    "types": [
+      "sympy.Expr"
+    ],
+    "arity": 1
+  },
+  "in_params": [
+    "r_1",
+    "r_2",
+    "mu",
+    "eta",
+    "phi_1",
+    "phi_2",
+    "theta",
+    "nu",
+    "Omega"
+  ],
+  "method": "Symbolic-construction (Triple Delta on input symbols)",
+  "confidence": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+  "phase_locked": false,
+  "answer_exprs": [
+    "(sp.Integer(2) * r_1 + sp.Integer(2) * r_1**2 + sp.Integer(2) * r_2 + sp.Integer(2) * r_2**2 + sp.Integer(1) * mu + sp.Integer(1) * mu**2 + sp.Integer(2) * eta + sp.Integer(2) * eta**2 + sp.Integer(1) * phi_2 + sp.Integer(1) * phi_2**2 + sp.Integer(1) * theta + sp.Integer(1) * theta**2 + sp.Integer(1) * nu + sp.Integer(1) * nu**2)"
+  ],
+  "notes": [
+    "Codeword sw=12 (Dodecad)",
+    "NRCI=268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+    "Inputs symbol-mapped via 2-bit blocks of the codeword"
+  ],
+  "seconds": "6039/250000"
+}

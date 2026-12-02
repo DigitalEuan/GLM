@@ -1,0 +1,216 @@
+% ============ Section 3: The Magic Margin, falsified and repaired ============
+\needspace{0.25\textheight}
+\section{The Magic Margin: a Conjecture, Its Execution, and What Survives}\label{sec:margin}
+
+Talk of dimensions being ``magical'' is cheap; the trick is to build a ruler that the
+magic cannot escape. This section builds such a ruler, computes the numbers honestly,
+watches our favourite conjecture die by its own kill criterion, and keeps the piece of
+the truth that the corpse was guarding.
+
+\subsection{Why raw density flatters low dimensions}
+
+The naive ranking~--- which dimension packs densest?~--- is decided by dimensions so
+small they barely deserve the word: $\Delta_1 = 1$, $\Delta_2 \approx 0.907$,
+$\Delta_3 \approx 0.740$. Density is doomed to decay with dimension (the
+Kabatiansky--Levenshtein asymptote bounds it by $2^{-(0.5990 + o(1))d}$ as $d \to
+\infty$~\cite{KL78}), so by $d = 24$ even the miracle lattice covers less than $0.2\%$
+of space: ranking dimensions by raw density answers a question nobody asked. We want a
+\emph{handicap system} instead: each dimension measured against the performance the
+general theory says is available, and the magic in the \emph{excess}.
+
+\subsection{The ruler}
+
+\begin{definition}[Magic margin]\label{def:psi}
+For $d \ge 2$ with optimal density $\Delta_d$, the \emph{magic margin} is
+\begin{equation}\label{eq:psi}
+\Psi(d) \;:=\; \log_2\!\left( \frac{2^{\,d-1}\, \Delta_d}{\zeta(d)} \right) \;=\;
+\log_2 \Delta_d \;-\; \log_2 \mathrm{Mi}(d),
+\qquad \mathrm{Mi}(d) := \frac{\zeta(d)}{2^{d-1}},
+\end{equation}
+the number of bits by which the optimal density exceeds the \emph{Minkowski baseline}
+$\mathrm{Mi}(d)$~--- the density that the Minkowski--Hlawka theorem guarantees to
+\emph{lattices} in every dimension~\cite{Minkowski05,Hlawka44}. Where $\Delta_d$ is
+unknown, $\Psi(d)$ is an interval: a certified lower end from any achieved packing, and
+the trivial upper end $\log_2(2^{d-1}/\zeta(d)) = d - 1 - \log_2 \zeta(d)$ coming from
+$\Delta_d < 1$. We report
+intervals, never inferred optima.
+\end{definition}
+
+Two remarks on the design of this ruler. First, the Minkowski baseline is the natural
+``par score'' because it is available in \emph{every} dimension~--- including the ones
+nobody has solved~--- so $\Psi$ extends coherently beyond the five solved cases; note
+that by construction the baseline itself sits at $\Psi = 0$ for all $d$. Second, $\Psi$
+deliberately rewards densities that outrun the $2^{-d}$ exponential decay of the
+baseline, which is precisely the phenomenon we are trying to isolate. Whether the excess
+can grow without bound is not a matter of taste: it is decidable, and it decided against
+us.
+
+\subsection{Falsification: the margin has no global maximum}\label{subsec:unbounded}
+
+Our first draft contained the following conjecture, stated with a kill criterion
+attached: \emph{$\Psi(d) \le \Psi(24) \approx 13.98$ for all $d \ge 2$, with equality only
+at $d = 24$.} The kill criterion read: ``a proven lower bound in any $d$ with $\Psi(d) >
+13.98$ kills it.'' We did not need to wait for a new packing. The machinery that kills it
+is sixty years old.
+
+\begin{proposition}[The Minkowski-normalised margin is unbounded]\label{prop:unbounded}
+\falsifiedhere\
+There is no global maximum of $\Psi$. In fact, for every constant $c$ with $0 < c <
+\ln\sqrt{2} \approx 0.3466$ there is an $n_0$ such that, for all $d \ge n_0$,
+\begin{equation}\label{eq:schmidt}
+\Delta_d \;\ge\; \delta_L(B^d) \;\ge\; c\, d\, 2^{-d},
+\qquad\text{hence}\qquad
+\Psi(d) \;\ge\; \log_2\!\left( \frac{c\, d}{2\,\zeta(d)} \right) \;\longrightarrow\; \infty .
+\end{equation}
+Dimension~24 has the largest margin among the four nontrivial exactly solved dimensions
+considered here, but not among all dimensions.
+\end{proposition}
+
+\begin{proof}
+The lower bound $\Delta_d \ge c\,d\,2^{-d}$ for all sufficiently large $d$ is the
+Schmidt refinement of the Minkowski--Hlawka theorem: for every centrally symmetric
+convex body $K$ (the ball included) the lattice-packing density obeys $\delta_L(K) \ge
+c\,d\,2^{-d}$ for any fixed $c < \ln\sqrt{2}$ and $d \ge n_0(c)$~\cite{Schmidt63}, as
+recorded in the survey of G.~Fejes T\'oth~\cite{FT22}; the ball-specific constants were
+subsequently improved by Ball, Vance, and Venkatesh~\cite{Vance11,Venkatesh13}. Since
+$\Psi$ is an increasing function of $\Delta_d$ at fixed $d$, substituting the bound into
+\eqref{eq:psi} gives $\Psi(d) \ge \log_2(cd/(2\zeta(d)))$; as $d \to \infty$ the
+numerator grows linearly while $\zeta(d) \to 1$, so the right-hand side diverges
+logarithmically. No bounded $\Psi$ can therefore have a maximiser. The second sentence
+is arithmetic on the exactly solved dimensions (Table~\ref{tab:margin}): $13.98 > 5.02 >
+1.30 > 0.14$.
+\end{proof}
+
+\begin{remark}[What the proof does not need]\label{rem:cheap}
+The falsification requires neither a newly discovered packing nor any unresolved optimal
+density; the classical lower bounds suffice on their own. With $c = 1/3$ (permitted,
+since $1/3 < \ln\sqrt{2}$), the Schmidt envelope crosses the Leech margin $\Psi(24) =
+13.98$ near $d \approx 97{,}000$. This is an \emph{envelope crossing}, not a certified
+dimension: Schmidt's theorem is asymptotic, with a threshold $n_0(c)$ it does not
+specify, so it certifies nothing at any finite $d$~--- what crosses near $97{,}000$ is
+the lower-bound envelope, a curve drawn by taking the limit statement at face value,
+and the honest content is only that some finite threshold exists.
+Venkatesh's improvements in his exceptional dimensions $d = p^k - 1$
+push the envelope's crossing below $30{,}000$~\cite{Venkatesh13,FT22}, with the same
+caveat. The conjecture was not
+merely false; it was false \emph{in principle, provably, and without any new
+mathematics}. That is what our kill criterion was for.
+\end{remark}
+
+\begin{remark}[A finding about the ruler, not a failure of the research]\label{rem:ruler}
+Read positively, Proposition~\ref{prop:unbounded} says the Minkowski normalisation is
+designed to measure \emph{excess over a fixed baseline}, and excess over a fixed baseline
+is unbounded in a world where the proven lower bounds decay like $c\,d\,2^{-d}$ while
+the baseline decays like $2^{-d}$: the polynomial factor $d$ is the whole story. (We
+do not know the true decay rate of $\Delta_d$; the Kabatiansky--Levenshtein exponent
+$0.599$ is an \emph{upper-bound} exponent, a ceiling on the density, not a measurement
+of it.) The interesting object was never the global supremum of $\Psi$ but
+the \emph{finite-range} quantity
+\begin{equation}\label{eq:finite}
+\Psi^*_D \;:=\; \max_{2 \le d \le D} \Psi(d),
+\end{equation}
+together with the certified intervals that pin it from below and above
+(Table~\ref{tab:margin}). We will not choose a new normalisation merely to make Leech
+win; we will simply report what each ruler sees, and the section's figures show the
+ruler's full behaviour, warts included.
+\end{remark}
+
+\subsection{The certified picture}
+
+\begin{table}[htbp]
+\centering
+\caption{Certified margins. ``Exact'' rows use proven optima; every other row reports a
+certified interval: the lower end from the densest \emph{achieved} packing in
+Conway--Sloane's Table~1.1~\cite{CS99} (each an attained, hence unconditional, lower
+bound), the upper end from $\Delta_d < 1$. No inferred optima appear anywhere. The final
+column converts the lower end to the excess factor over the Minkowski baseline.
+\emph{Erratum} (caught by the step-by-step audit of Attack A,
+Section~\ref{sec:attacks}): an earlier printing of this table gave
+$\Delta_{23} \ge 0.003808$, a transcription slip of exactly a factor of two; the correct
+value $0.001905$ was used by the $\Psi$ columns all along. A second erratum (caught by
+review): three upper endpoints used $2^d$ where Definition~\ref{def:psi} says
+$2^{d-1}$; the trivial upper end is $d - 1 - \log_2\zeta(d)$, i.e.\ $22.00$ at $d = 23$,
+$24.00$ at $d = 25$, and $31.00$ at $d = 32$, as now printed.}
+\label{tab:margin}
+\footnotesize
+\begin{tabular}{@{}cllccl@{}}
+\toprule
+$d$ & $\Delta_d$ certified & status & $\Psi(d)$ interval [bits] & $\Psi$ lower ($\times$ Mi) & lattice \\
+\midrule
+2  & $\pi/\sqrt{12} = 0.9069$   & exact (Thue; Fejes T\'oth) & $0.141$          & $1.1\times$        & $A_2$ \\
+3  & $\pi/\sqrt{18} = 0.7405$   & exact (Hales)              & $1.301$          & $2.5\times$        & $A_3 = D_3$ \\
+4  & $\ge 0.6169$               & achieved                   & $[2.189,\ 2.886]$& $\ge 4.55\times$    & $D_4$ \\
+5  & $\ge 0.4652$               & achieved                   & $[2.843,\ 3.948]$& $\ge 7.17\times$    & $D_5$ \\
+6  & $\ge 0.3730$               & achieved                   & $[3.553,\ 4.975]$& $\ge 11.73\times$   & $E_6$ \\
+7  & $\ge 0.2953$               & achieved                   & $[4.229,\ 5.988]$& $\ge 18.75\times$   & $E_7$ \\
+8  & $\pi^4/384 = 0.2537$       & exact (Viazovska)          & $5.015$          & $32.3\times$       & $E_8$ \\
+16 & $\ge 0.01471$              & achieved                   & $[8.913,\ 15.00]$& $\ge 482\times$    & $\Lambda_{16}$ \\
+23 & $\ge 0.001905$             & achieved                   & $[12.96,\ 22.00]$& $\ge 7{,}987\times$& $\Lambda_{23}$ \\
+24 & $\pi^{12}/12! = 0.001930$  & exact (CKMRV)              & $13.98$          & $16{,}186\times$   & $\Lambda_{24}$ \\
+25 & $\ge 0.000677$             & achieved                   & $[13.47,\ 24.00]$& $\ge 11{,}362\times$& $\Lambda_{25}$ \\
+32 & $\ge 1.104\times 10^{-5}$  & achieved                   & $[14.53,\ 31.00]$& $\ge 23{,}710\times$& $\mathrm{Q}_{32}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:margin} and Figures~\ref{fig:certified}--\ref{fig:margin} tell the story
+in one honest glance. The exact dimensions carry exact margins; the achieved dimensions
+carry certified intervals; and the interval geometry makes the falsified conjecture
+visible even without Proposition~\ref{prop:unbounded}: the achieved packing
+$\mathrm{Q}_{32}$ in dimension~32~--- recorded in Conway--Sloane's own tables with centre
+density $3^{16}/2^{24} \approx 2.566$~\cite{CS99}~--- already delivers $\Psi \ge 14.53$
+bits, clearing the Leech value of $13.98$ by more than half a bit. Dimension~24 remains
+the champion among \emph{exactly solved} dimensions, and its lead over the achieved
+curve at nearby dimensions is real; but the ruler's ceiling is provably not at~24. The
+Kabatiansky--Levenshtein asymptote, which our first draft drew as a ``forbidden zone,''
+appears in Figure~\ref{fig:certified} with its true epistemic status: a statement about
+$d \to \infty$ that carries no finite-dimensional content whatsoever~--- evaluating its
+exponent at $d = 24$ would ``forbid'' the Leech lattice itself, which is not a
+contradiction in nature but a category error in the drafter.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{figs/fig1_certified.png}
+\caption{What is actually certified, and nothing more. Filled points: proven optima.
+Open points: densest known packings~--- each an \emph{achieved} packing, hence an
+unconditional lower bound on $\Delta_d$ (data: Conway--Sloane Table~1.1~\cite{CS99},
+cross-checked row for row against Cohn--Elkies Table~3; census corrected in this
+edition~--- the $d = 27, 28, 29$ values had been mis-transcribed in earlier
+printings and the $d = 20$ non-lattice record dropped).
+Dotted brass: the Schmidt-type lower envelope $c\,d\,2^{-d}$~\cite{Schmidt63}, which
+eventually overtakes every fixed margin (Proposition~\ref{prop:unbounded}). Dashed navy:
+the Kabatiansky--Levenshtein asymptote~\cite{KL78}, drawn with its honest epistemic
+status~--- an asymptotic statement, not a finite-dimensional bound. There is no
+``forbidden zone'': evaluating an asymptotic exponent at $d = 24$ would wrongly exclude
+the Leech lattice, which is a lesson about asymptotics, not about packing.}
+\label{fig:certified}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.93\textwidth]{figs/fig2_margin_unbounded.png}
+\caption{(a) The margin $\Psi$ against dimension: filled points are exact, open points
+certified lower bounds from achieved packings (Table~\ref{tab:margin}). The Leech value
+$13.98$ is the maximum among exactly solved dimensions; the achieved packing
+$\mathrm{Q}_{32}$ at $d = 32$ already clears it. (b) The Schmidt/Rogers lower envelope
+$\log_2(c\,d/2\zeta(d))$ rises without bound and crosses $\Psi(24)$ near $d \approx
+10^5$: Proposition~\ref{prop:unbounded}, drawn as an \emph{envelope crossing}~--- the
+asymptotic threshold $n_0(c)$ is unspecified, so the crossing locates the envelope,
+not a certified dimension.}
+\label{fig:margin}
+\end{figure}
+
+\begin{remark}[What $\Psi$ still measures]\label{rem:still}
+We are not claiming that $\Psi$ is the unique or canonically correct ruler; competing
+choices (excess over Rogers' non-lattice bound~\cite{Rogers64}, excess over Venkatesh's
+guarantees~\cite{Venkatesh13}, centre-density ratios under any fixed convention) give
+compatible but not identical rankings, and Proposition~\ref{prop:unbounded} goes through
+for the whole Rogers-lineage family, since any baseline of the form
+$\mathrm{const} \cdot 2^{-d}$ is outrun by $c\,d\,2^{-d}$. What survives the
+falsification is a precise, finite question~--- how large is $\Psi^*_D$ of
+\eqref{eq:finite}?~--- together with a striking fact: the exactly solved dimensions are
+not where the achieved margin peaks, yet they are the only dimensions where the margin
+is \emph{proven}. The magic of 24, on this ruler, is a statement about exact
+solvability; Section~\ref{sec:computation} locates that magic where it actually lives,
+in the certificate structure that made the exact theorem possible at all.
+\end{remark}

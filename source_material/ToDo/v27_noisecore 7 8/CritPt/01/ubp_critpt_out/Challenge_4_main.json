@@ -1,0 +1,171 @@
+{
+  "problem_id": "Challenge_4_main",
+  "fp_vector": [
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1
+  ],
+  "fp_sw": 16,
+  "fp_lattice": "Hexadecad",
+  "fp_nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506",
+  "signals": [],
+  "key_numbers": [
+    800,
+    50,
+    0,
+    30,
+    60,
+    1,
+    2
+  ],
+  "kb_hits": [
+    {
+      "ubp_id": "ELEM_Ne_010",
+      "lexicon": "[Element: Neon (Ne)], [Neon (Z=10). A Gas (Phase 1) with FCC/Cubic potential. Valence 8. Tension: 3. A noble gas closure at period 2, full s",
+      "tags": [
+        "ELEMENT",
+        "HARDENED",
+        "NEON",
+        "NOBLE_GAS",
+        "PERIOD_2",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "359/480",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "ELEM_Xe_054",
+      "lexicon": "[Element: Xenon (Xe)], [Xenon (Z=54). A Gas (Phase 1) with FCC/Cubic potential. Valence 8. Tension: 9. A noble gas closure at period 5, full",
+      "tags": [
+        "ELEMENT",
+        "HARDENED",
+        "NOBLE_GAS",
+        "PERIOD_5",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "XENON"
+      ],
+      "resonance": "359/480",
+      "nrci": "403444893430547524070884368918423718209681608902836667575630/529214943424193212713164429654199740969412272217383116120321"
+    },
+    {
+      "ubp_id": "ELEM_Rn_086",
+      "lexicon": "[Element: Radon (Rn)], [Radon (Z=86). A Gas (Phase 1) with FCC/Cubic potential. Valence 8. Tension: 9. A noble gas closure at period 6, full",
+      "tags": [
+        "ELEMENT",
+        "HARDENED",
+        "NOBLE_GAS",
+        "PERIOD_6",
+        "RADON",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "359/480",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "MOLECULE_MAGNESIUM_OXIDE_001",
+      "lexicon": "[Molecule: Magnesium Oxide], [Magnesium oxide (MgO, magnesia) is a white crystalline solid with molar mass 40.30 g/mol. It has a very high m",
+      "tags": [
+        "ANTACID",
+        "HARDENED",
+        "IONIC",
+        "MOLECULE",
+        "OXIDE",
+        "REFRACTORY",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "347/480",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    }
+  ],
+  "kernel_type": "formula",
+  "kernel": "def answer():\n    r\"\"\"\n    Return the OAM and helicity of the 23rd harmonic order.\n\n    Inputs\n    ----------\n    None\n\n    Outputs\n    ----------\n    harmonic_23 : set[tuples[int, int]]\n        A set",
+  "ubp_directive": "  # Problem setup: High-harmonic generation (HHG) is a nonlinear optical process in which intense laser fields interact with gas-phase atoms or molecules to produce coherent extreme ultraviolet (EUV) radiation. In this setup, a sequence of time-delayed laser pulses are focused in  [nums: [800, 50, 0, 30, 60, 1, 2]]",
+  "bridge_result": {
+    "agreement": "NEITHER",
+    "ubp_solved": false,
+    "oracle_solved": false,
+    "canonical": "UNRESOLVED",
+    "ubp_mode": null,
+    "oracle_mode": "Oracle Fail",
+    "ubp_native_sniff": {
+      "probes": [
+        {
+          "n": 800,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 50,
+          "prime": false,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 0,
+          "prime": false,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 30,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 60,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 1,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 2,
+          "prime": true,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        }
+      ]
+    }
+  },
+  "answer_body": "    # UBP \u00d7 CritPt: real-system attempt\n    # Lattice class : Hexadecad\n    # NRCI (problem): 0.616\n    # Agreement     : NEITHER\n    # Output arity  : 1\n    # Top KB hits   : ELEM_Ne_010, ELEM_Xe_054, ELEM_Rn_086\n    # UBP swarm could not resolve a kernel for this problem.\n    return None",
+  "seconds": "29001/1000000"
+}

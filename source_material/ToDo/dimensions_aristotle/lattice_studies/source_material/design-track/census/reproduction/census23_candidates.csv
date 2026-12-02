@@ -1,0 +1,17 @@
+class,phi2_num,phi2_den,is_deep,boundary_min,nearest_total,n48_extra,nearest_rank,is_vertex,edges,doubles,diagram_match,marks_consistent,time_s
+AA,64,4,True,46,48,0,24,True,0,24,A1^24,True,4.9
+AC,64,4,True,46,48,0,24,True,0,24,A1^24,True,5.1
+AB,64,4,True,46,48,0,24,True,0,24,A1^24,True,5.1
+CC0,64,4,True,46,48,0,24,True,0,24,A1^24,True,5.2
+CC2,64,4,True,46,48,0,24,True,0,24,A1^24,True,5.3
+CC4,64,4,True,46,48,0,24,True,0,24,A1^24,True,5.2
+CBout,64,4,True,46,48,0,24,True,0,24,A1^24,True,5.2
+BB0,64,4,True,46,48,0,24,True,0,24,A1^24,True,5.2
+BB1,64,4,True,46,48,0,24,True,0,24,A1^24,True,5.2
+BB2,64,4,True,46,48,0,24,True,0,24,A1^24,True,5.2
+BB3,64,4,True,46,48,0,24,True,0,24,A1^24,True,5.2
+BB4,64,4,True,46,48,0,24,True,0,24,A1^24,True,5.2
+BB5,64,4,True,46,48,0,24,True,0,24,A1^24,True,5.0
+BB6,64,4,True,46,48,0,24,True,0,24,A1^24,True,5.1
+BB7,64,4,True,46,48,0,24,True,0,24,A1^24,True,5.2
+BB8,64,4,True,46,48,0,24,True,0,24,A1^24,True,5.2

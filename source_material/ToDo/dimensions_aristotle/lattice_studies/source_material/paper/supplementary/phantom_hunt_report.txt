@@ -1,0 +1,39 @@
+==============================================================================
+PHANTOM HUNT, FIRST SORTIE -- SOS/SDP Cohn-Elkies upper bounds (radial)
+basis: generalized Laguerre L_j^(d/2-1) (radial FT-invariant sector,
+eigenvalue +1);
+sign constraints exact (Markov-Lucas SOS); certificate: exact Sturm
+sequences over Q; bound delta = b^{d/2}/R(0)
+==============================================================================
+
+FT-identity check (d=8): fhat(0) numeric 22.490629 vs claimed 22.490629; fhat(3/sqrt(b)) numeric 0.000000 vs claimed 0.000000
+
+--- d = 2 (Laguerre degree ladder to j = 6) ---
+  no certified bound found up to degree 6 (98s)
+
+--- d = 8 (Laguerre degree ladder to j = 6) ---
+  no certified bound found up to degree 6 (61s)
+
+--- d = 23 (Laguerre degree ladder to j = 6) ---
+  no certified bound found up to degree 6 (74s)
+
+==============================================================================
+THE d = 23 VERDICT
+==============================================================================
+  WALLS (diagnosed this sortie, in order of discovery):
+   (i) monomial-grid LP: HiGHS drops entries below 1e-9; the Laguerre/
+       Hermite coefficient matrices span 30-40 orders of magnitude, so
+       dropped entries are load-bearing -> spurious unbounded/infeasible;
+   (ii) SOS-SDP: a degenerate cancellation ray (Q(0)=1 held by coeffi-
+       cients tending to infinity, i.e. f(0)=1 with f-hat(0) -> 0 relative
+       scale) makes the SDP supremum vacuous; a coefficient box blocks
+       the ray but the solver then rides the box within tolerance;
+   (iii) the certification wall: float-SDP solutions are feasible only to
+       the solver tolerance; the true polynomial pairs violate the sign
+       constraints at large w (coefficient fuzz x w^m amplification), so
+       exact Sturm verification correctly rejects every candidate. A
+       margin eps cannot close the gap because the fuzz is relative to
+       the same polynomial scale as the margin witness.
+  REMEDY (named, W2): arbitrary-precision conic solving (SDPA-GMP class)
+  or an exact rational SOS re-solve; the formulation, the FT gate and
+  the Sturm machinery here are certified-correct and await that rung.

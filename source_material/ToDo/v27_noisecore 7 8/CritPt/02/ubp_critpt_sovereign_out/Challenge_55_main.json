@@ -1,0 +1,65 @@
+{
+  "problem_id": "Challenge_55_main",
+  "notebook_path": "data/public_test_challenges/Challenge_55.ipynb",
+  "fp_vector": [
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1
+  ],
+  "fp_sw": 16,
+  "fp_lattice": "Hexadecad",
+  "fp_nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506",
+  "kb_hits_ids": [
+    "PARTICLE_PROTON_001",
+    "LAW_COMP_HRHF_001",
+    "PARTICLE_Z_BOSON_001",
+    "PARTICLE_QUARK_UP_001",
+    "PARTICLE_NEUTRON_001"
+  ],
+  "return_spec": {
+    "names": [
+      "sigma_1",
+      "sigma_40"
+    ],
+    "types": [
+      "float",
+      "float"
+    ],
+    "arity": 2
+  },
+  "in_params": [],
+  "method": "Lattice-Snap numeric (phase-locked)",
+  "confidence": "1/1",
+  "phase_locked": true,
+  "answer_exprs": [
+    "1.0",
+    "1.0"
+  ],
+  "notes": [
+    "Selected n=1 via NoiseRegisterV3 Lattice Snap",
+    "NRCI=1/1",
+    "Candidates probed: 9"
+  ],
+  "seconds": "5127/250000"
+}

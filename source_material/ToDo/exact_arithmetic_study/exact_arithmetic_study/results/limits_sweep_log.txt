@@ -1,0 +1,32 @@
+f32_bitwise: {"n": 2000000, "mismatches": 0} battery: {'logistic_L-nominal': None, 'logistic_L-dyadic': None, 'logistic_L-r39': None, 'henon_H-crisis': None, 'henon_H-classic': None, 'gd_G-thresh-plus': None, 'gd_G-thresh-minus': None, 'gd_G-thresh-a3': None, 'gd_G-thresh-1e40': None, 'gd_G-stagnation': None, 'gd_G-clean': None, 'repl_R-absorb': None, 'repl_R-odds': None, 'repl_R-stagnate': None, 'diff_P-nominal': None}
+lowp logistic: {
+ "float16": {
+  "orbits": 200,
+  "collapsed": 67,
+  "cycle_periods": {
+   "40": 133
+  },
+  "entry_steps": {
+   "min": 1,
+   "median": 49,
+   "max": 115
+  },
+  "predicted_2^(p/2)": 45
+ },
+ "bfloat16": {
+  "orbits": 200,
+  "collapsed": 185,
+  "cycle_periods": {
+   "4": 13,
+   "1": 2
+  },
+  "entry_steps": {
+   "min": 1,
+   "median": 15,
+   "max": 37
+  },
+  "predicted_2^(p/2)": 16
+ },
+ "law_check": "2^(p/2): p=8 -> 16, p=11 -> 45, p=24 -> 4096 (measured 4344), p=53 -> 9.5e7 (measured entry 8.7e7)"
+}
+exit=0

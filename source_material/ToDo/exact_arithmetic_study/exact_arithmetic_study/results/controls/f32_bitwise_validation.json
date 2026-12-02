@@ -1,0 +1,23 @@
+{
+ "random_ops": {
+  "n": 2000000,
+  "mismatches": 0
+ },
+ "full_battery_2000_steps_first_divergence": {
+  "logistic_L-nominal": null,
+  "logistic_L-dyadic": null,
+  "logistic_L-r39": null,
+  "henon_H-crisis": null,
+  "henon_H-classic": null,
+  "gd_G-thresh-plus": null,
+  "gd_G-thresh-minus": null,
+  "gd_G-thresh-a3": null,
+  "gd_G-thresh-1e40": null,
+  "gd_G-stagnation": null,
+  "gd_G-clean": null,
+  "repl_R-absorb": null,
+  "repl_R-odds": null,
+  "repl_R-stagnate": null,
+  "diff_P-nominal": null
+ }
+}

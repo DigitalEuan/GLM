@@ -1,0 +1,28 @@
+{
+  "league": 3,
+  "formula": "\u03c1_\u039b = n\u00b2 \u00d7 Y^18 / K^21",
+  "parameters": {
+    "n": 6,
+    "Y": 0.264675430404527,
+    "K": 196560,
+    "activation_bits": 18,
+    "non_correctable_bits": 21
+  },
+  "result": {
+    "rho": 1.004037171505269e-120,
+    "log10": -119.99825020842528,
+    "target_log10": -120,
+    "residual_dex": 0.0017497915747242132
+  },
+  "decomposition": {
+    "n_squared": 36,
+    "Y_18": 4.062985792849067e-11,
+    "K_21_log10": 111.16339801291251,
+    "total_log10": -119.99825020842528
+  },
+  "lean4_verified": [
+    "nrci formula",
+    "octad normSq=32",
+    "sqrt(196560)=443"
+  ]
+}

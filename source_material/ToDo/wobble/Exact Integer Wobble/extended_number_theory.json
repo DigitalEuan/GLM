@@ -1,0 +1,1437 @@
+{
+  "sturmian": [
+    {
+      "target": "1/2",
+      "t": 0.5,
+      "measured_entropy": 1.0,
+      "theoretical_entropy": 1.0,
+      "error": 0.0
+    },
+    {
+      "target": "1/3",
+      "t": 0.3333333333333333,
+      "measured_entropy": 0.9169567260822411,
+      "theoretical_entropy": 0.9182958340544896,
+      "error": 0.0013391079722484545
+    },
+    {
+      "target": "1/5",
+      "t": 0.2,
+      "measured_entropy": 0.7219280948873623,
+      "theoretical_entropy": 0.7219280948873623,
+      "error": 0.0
+    },
+    {
+      "target": "1/7",
+      "t": 0.14285714285714285,
+      "measured_entropy": 0.5894527611178121,
+      "theoretical_entropy": 0.5916727785823273,
+      "error": 0.002220017464515167
+    },
+    {
+      "target": "1/11",
+      "t": 0.09090909090909091,
+      "measured_entropy": 0.43646981706410287,
+      "theoretical_entropy": 0.4394969869215134,
+      "error": 0.0030271698574105277
+    },
+    {
+      "target": "1/13",
+      "t": 0.07692307692307693,
+      "measured_entropy": 0.38792567937193734,
+      "theoretical_entropy": 0.39124356362925566,
+      "error": 0.0033178842573183265
+    },
+    {
+      "target": "1/17",
+      "t": 0.058823529411764705,
+      "measured_entropy": 0.3194539658094462,
+      "theoretical_entropy": 0.3227569588973982,
+      "error": 0.003302993087952011
+    },
+    {
+      "target": "1/19",
+      "t": 0.05263157894736842,
+      "measured_entropy": 0.2948328193632007,
+      "theoretical_entropy": 0.2974722489192895,
+      "error": 0.002639429556088757
+    },
+    {
+      "target": "1/23",
+      "t": 0.043478260869565216,
+      "measured_entropy": 0.2513881446901185,
+      "theoretical_entropy": 0.2580186686648155,
+      "error": 0.006630523974696989
+    },
+    {
+      "target": "1/29",
+      "t": 0.034482758620689655,
+      "measured_entropy": 0.2140710681042187,
+      "theoretical_entropy": 0.21639693245126462,
+      "error": 0.0023258643470459306
+    },
+    {
+      "target": "1/31",
+      "t": 0.03225806451612903,
+      "measured_entropy": 0.2043246709802796,
+      "theoretical_entropy": 0.205592508185083,
+      "error": 0.001267837204803418
+    },
+    {
+      "target": "1/37",
+      "t": 0.02702702702702703,
+      "measured_entropy": 0.17391711692221742,
+      "theoretical_entropy": 0.1792560669283215,
+      "error": 0.005338950006104071
+    },
+    {
+      "target": "1/41",
+      "t": 0.024390243902439025,
+      "measured_entropy": 0.16334554318340233,
+      "theoretical_entropy": 0.1654270339962668,
+      "error": 0.0020814908128644616
+    },
+    {
+      "target": "1/43",
+      "t": 0.023255813953488372,
+      "measured_entropy": 0.15252732850878192,
+      "theoretical_entropy": 0.15935006268563445,
+      "error": 0.00682273417685253
+    },
+    {
+      "target": "1/47",
+      "t": 0.02127659574468085,
+      "measured_entropy": 0.14144054254182067,
+      "theoretical_entropy": 0.1485494904303482,
+      "error": 0.007108947888527534
+    },
+    {
+      "target": "1/53",
+      "t": 0.018867924528301886,
+      "measured_entropy": 0.13005884617909685,
+      "theoretical_entropy": 0.13503620280212764,
+      "error": 0.004977356623030782
+    },
+    {
+      "target": "1/59",
+      "t": 0.01694915254237288,
+      "measured_entropy": 0.11835001140827503,
+      "theoretical_entropy": 0.12394986771100759,
+      "error": 0.0055998563027325615
+    },
+    {
+      "target": "1/61",
+      "t": 0.01639344262295082,
+      "measured_entropy": 0.11835001140827503,
+      "theoretical_entropy": 0.12068101401352381,
+      "error": 0.0023310026052487803
+    },
+    {
+      "target": "1/67",
+      "t": 0.014925373134328358,
+      "measured_entropy": 0.10627369308465984,
+      "theoretical_entropy": 0.11190990870168403,
+      "error": 0.005636215617024196
+    },
+    {
+      "target": "1/71",
+      "t": 0.014084507042253521,
+      "measured_entropy": 0.10627369308465984,
+      "theoretical_entropy": 0.10679203237584187,
+      "error": 0.0005183392911820295
+    },
+    {
+      "target": "1/73",
+      "t": 0.0136986301369863,
+      "measured_entropy": 0.09377790984777166,
+      "theoretical_entropy": 0.10441907800540785,
+      "error": 0.010641168157636188
+    },
+    {
+      "target": "1/79",
+      "t": 0.012658227848101266,
+      "measured_entropy": 0.09377790984777166,
+      "theoretical_entropy": 0.09794058271817413,
+      "error": 0.004162672870402465
+    },
+    {
+      "target": "1/83",
+      "t": 0.012048192771084338,
+      "measured_entropy": 0.09377790984777166,
+      "theoretical_entropy": 0.09408443883267345,
+      "error": 0.0003065289849017855
+    },
+    {
+      "target": "1/89",
+      "t": 0.011235955056179775,
+      "measured_entropy": 0.08079313589591118,
+      "theoretical_entropy": 0.0888796956845758,
+      "error": 0.008086559788664613
+    },
+    {
+      "target": "1/97",
+      "t": 0.010309278350515464,
+      "measured_entropy": 0.08079313589591118,
+      "theoretical_entropy": 0.08283655281361223,
+      "error": 0.0020434169177010464
+    },
+    {
+      "target": "\u221a2-1",
+      "t": 0.41421356237309515,
+      "measured_entropy": 0.9785531675659291,
+      "theoretical_entropy": 0.9786600843501596,
+      "error": 0.0001069167842304708
+    },
+    {
+      "target": "\u03c6-1",
+      "t": 0.6180339887498949,
+      "measured_entropy": 0.9594423211075276,
+      "theoretical_entropy": 0.9594187282227441,
+      "error": 2.3592884783485424e-05
+    },
+    {
+      "target": "\u03c0-3",
+      "t": 0.14159265358979312,
+      "measured_entropy": 0.584238811642856,
+      "theoretical_entropy": 0.5883946786550941,
+      "error": 0.004155867012238135
+    },
+    {
+      "target": "e-2",
+      "t": 0.7182818284590451,
+      "measured_entropy": 0.8581616590006764,
+      "theoretical_entropy": 0.8577813898517768,
+      "error": 0.000380269148899659
+    }
+  ],
+  "mantissa": [
+    {
+      "category": "dyadic",
+      "target": "1/2",
+      "k": 1,
+      "steps_to_zero": 1,
+      "predicted": 1,
+      "match": true
+    },
+    {
+      "category": "dyadic",
+      "target": "1/4",
+      "k": 2,
+      "steps_to_zero": 2,
+      "predicted": 2,
+      "match": true
+    },
+    {
+      "category": "dyadic",
+      "target": "3/4",
+      "k": 2,
+      "steps_to_zero": 2,
+      "predicted": 2,
+      "match": true
+    },
+    {
+      "category": "dyadic",
+      "target": "1/8",
+      "k": 3,
+      "steps_to_zero": 3,
+      "predicted": 3,
+      "match": true
+    },
+    {
+      "category": "dyadic",
+      "target": "3/8",
+      "k": 3,
+      "steps_to_zero": 3,
+      "predicted": 3,
+      "match": true
+    },
+    {
+      "category": "dyadic",
+      "target": "5/8",
+      "k": 3,
+      "steps_to_zero": 3,
+      "predicted": 3,
+      "match": true
+    },
+    {
+      "category": "dyadic",
+      "target": "1/16",
+      "k": 4,
+      "steps_to_zero": 4,
+      "predicted": 4,
+      "match": true
+    },
+    {
+      "category": "dyadic",
+      "target": "3/16",
+      "k": 4,
+      "steps_to_zero": 4,
+      "predicted": 4,
+      "match": true
+    },
+    {
+      "category": "dyadic",
+      "target": "5/16",
+      "k": 4,
+      "steps_to_zero": 4,
+      "predicted": 4,
+      "match": true
+    },
+    {
+      "category": "dyadic",
+      "target": "1/32",
+      "k": 5,
+      "steps_to_zero": 5,
+      "predicted": 5,
+      "match": true
+    },
+    {
+      "category": "dyadic",
+      "target": "3/32",
+      "k": 5,
+      "steps_to_zero": 5,
+      "predicted": 5,
+      "match": true
+    },
+    {
+      "category": "dyadic",
+      "target": "5/32",
+      "k": 5,
+      "steps_to_zero": 5,
+      "predicted": 5,
+      "match": true
+    },
+    {
+      "category": "dyadic",
+      "target": "1/64",
+      "k": 6,
+      "steps_to_zero": 6,
+      "predicted": 6,
+      "match": true
+    },
+    {
+      "category": "dyadic",
+      "target": "3/64",
+      "k": 6,
+      "steps_to_zero": 6,
+      "predicted": 6,
+      "match": true
+    },
+    {
+      "category": "dyadic",
+      "target": "5/64",
+      "k": 6,
+      "steps_to_zero": 6,
+      "predicted": 6,
+      "match": true
+    },
+    {
+      "category": "dyadic",
+      "target": "1/128",
+      "k": 7,
+      "steps_to_zero": 7,
+      "predicted": 7,
+      "match": true
+    },
+    {
+      "category": "dyadic",
+      "target": "3/128",
+      "k": 7,
+      "steps_to_zero": 7,
+      "predicted": 7,
+      "match": true
+    },
+    {
+      "category": "dyadic",
+      "target": "5/128",
+      "k": 7,
+      "steps_to_zero": 7,
+      "predicted": 7,
+      "match": true
+    },
+    {
+      "category": "dyadic",
+      "target": "1/256",
+      "k": 8,
+      "steps_to_zero": 8,
+      "predicted": 8,
+      "match": true
+    },
+    {
+      "category": "dyadic",
+      "target": "3/256",
+      "k": 8,
+      "steps_to_zero": 8,
+      "predicted": 8,
+      "match": true
+    },
+    {
+      "category": "dyadic",
+      "target": "5/256",
+      "k": 8,
+      "steps_to_zero": 8,
+      "predicted": 8,
+      "match": true
+    },
+    {
+      "category": "dyadic",
+      "target": "1/512",
+      "k": 9,
+      "steps_to_zero": 9,
+      "predicted": 9,
+      "match": true
+    },
+    {
+      "category": "dyadic",
+      "target": "3/512",
+      "k": 9,
+      "steps_to_zero": 9,
+      "predicted": 9,
+      "match": true
+    },
+    {
+      "category": "dyadic",
+      "target": "5/512",
+      "k": 9,
+      "steps_to_zero": 9,
+      "predicted": 9,
+      "match": true
+    },
+    {
+      "category": "dyadic",
+      "target": "1/1024",
+      "k": 10,
+      "steps_to_zero": 10,
+      "predicted": 10,
+      "match": true
+    },
+    {
+      "category": "dyadic",
+      "target": "3/1024",
+      "k": 10,
+      "steps_to_zero": 10,
+      "predicted": 10,
+      "match": true
+    },
+    {
+      "category": "dyadic",
+      "target": "5/1024",
+      "k": 10,
+      "steps_to_zero": 10,
+      "predicted": 10,
+      "match": true
+    },
+    {
+      "category": "odd_prime",
+      "target": "1/3",
+      "period": 2,
+      "reaches_zero": false,
+      "orbit_sample": [
+        1,
+        2
+      ]
+    },
+    {
+      "category": "odd_prime",
+      "target": "1/5",
+      "period": 4,
+      "reaches_zero": false,
+      "orbit_sample": [
+        1,
+        2,
+        4,
+        3
+      ]
+    },
+    {
+      "category": "odd_prime",
+      "target": "1/7",
+      "period": 3,
+      "reaches_zero": false,
+      "orbit_sample": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "category": "odd_prime",
+      "target": "1/11",
+      "period": 10,
+      "reaches_zero": false,
+      "orbit_sample": [
+        1,
+        2,
+        4,
+        8,
+        5,
+        10,
+        9,
+        7,
+        3,
+        6
+      ]
+    },
+    {
+      "category": "odd_prime",
+      "target": "1/13",
+      "period": 12,
+      "reaches_zero": false,
+      "orbit_sample": [
+        1,
+        2,
+        4,
+        8,
+        3,
+        6,
+        12,
+        11,
+        9,
+        5,
+        10,
+        7
+      ]
+    },
+    {
+      "category": "odd_prime",
+      "target": "1/17",
+      "period": 8,
+      "reaches_zero": false,
+      "orbit_sample": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        15,
+        13,
+        9
+      ]
+    },
+    {
+      "category": "odd_prime",
+      "target": "1/19",
+      "period": 18,
+      "reaches_zero": false,
+      "orbit_sample": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        13,
+        7,
+        14,
+        9,
+        18,
+        17,
+        15,
+        11,
+        3,
+        6
+      ]
+    },
+    {
+      "category": "odd_prime",
+      "target": "1/23",
+      "period": 11,
+      "reaches_zero": false,
+      "orbit_sample": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        9,
+        18,
+        13,
+        3,
+        6,
+        12
+      ]
+    },
+    {
+      "category": "odd_prime",
+      "target": "1/29",
+      "period": 28,
+      "reaches_zero": false,
+      "orbit_sample": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        3,
+        6,
+        12,
+        24,
+        19,
+        9,
+        18,
+        7,
+        14,
+        28
+      ]
+    },
+    {
+      "category": "odd_prime",
+      "target": "1/31",
+      "period": 5,
+      "reaches_zero": false,
+      "orbit_sample": [
+        1,
+        2,
+        4,
+        8,
+        16
+      ]
+    },
+    {
+      "category": "odd_prime",
+      "target": "1/37",
+      "period": 36,
+      "reaches_zero": false,
+      "orbit_sample": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        27,
+        17,
+        34,
+        31,
+        25,
+        13,
+        26,
+        15,
+        30
+      ]
+    },
+    {
+      "category": "odd_prime",
+      "target": "1/41",
+      "period": 20,
+      "reaches_zero": false,
+      "orbit_sample": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        23,
+        5,
+        10,
+        20,
+        40,
+        39,
+        37,
+        33,
+        25
+      ]
+    },
+    {
+      "category": "odd_prime",
+      "target": "1/43",
+      "period": 14,
+      "reaches_zero": false,
+      "orbit_sample": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        21,
+        42,
+        41,
+        39,
+        35,
+        27,
+        11,
+        22
+      ]
+    },
+    {
+      "category": "odd_prime",
+      "target": "1/47",
+      "period": 23,
+      "reaches_zero": false,
+      "orbit_sample": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        17,
+        34,
+        21,
+        42,
+        37,
+        27,
+        7,
+        14,
+        28
+      ]
+    }
+  ],
+  "harmony": [
+    {
+      "n": 1,
+      "ratio": "3/2",
+      "nearest_2m": "2",
+      "diff": "1/2",
+      "closes": false
+    },
+    {
+      "n": 2,
+      "ratio": "9/4",
+      "nearest_2m": "2",
+      "diff": "1/4",
+      "closes": false
+    },
+    {
+      "n": 3,
+      "ratio": "27/8",
+      "nearest_2m": "4",
+      "diff": "5/8",
+      "closes": false
+    },
+    {
+      "n": 4,
+      "ratio": "81/16",
+      "nearest_2m": "4",
+      "diff": "17/16",
+      "closes": false
+    },
+    {
+      "n": 5,
+      "ratio": "243/32",
+      "nearest_2m": "8",
+      "diff": "13/32",
+      "closes": false
+    },
+    {
+      "n": 6,
+      "ratio": "729/64",
+      "nearest_2m": "16",
+      "diff": "295/64",
+      "closes": false
+    },
+    {
+      "n": 7,
+      "ratio": "2187/128",
+      "nearest_2m": "16",
+      "diff": "139/128",
+      "closes": false
+    },
+    {
+      "n": 8,
+      "ratio": "6561/256",
+      "nearest_2m": "32",
+      "diff": "1631/256",
+      "closes": false
+    },
+    {
+      "n": 9,
+      "ratio": "19683/512",
+      "nearest_2m": "32",
+      "diff": "3299/512",
+      "closes": false
+    },
+    {
+      "n": 10,
+      "ratio": "59049/1024",
+      "nearest_2m": "64",
+      "diff": "6487/1024",
+      "closes": false
+    },
+    {
+      "n": 11,
+      "ratio": "177147/2048",
+      "nearest_2m": "64",
+      "diff": "46075/2048",
+      "closes": false
+    },
+    {
+      "n": 12,
+      "ratio": "531441/4096",
+      "nearest_2m": "128",
+      "diff": "7153/4096",
+      "closes": false
+    },
+    {
+      "n": 13,
+      "ratio": "1594323/8192",
+      "nearest_2m": "256",
+      "diff": "502829/8192",
+      "closes": false
+    },
+    {
+      "n": 14,
+      "ratio": "4782969/16384",
+      "nearest_2m": "256",
+      "diff": "588665/16384",
+      "closes": false
+    },
+    {
+      "n": 15,
+      "ratio": "14348907/32768",
+      "nearest_2m": "512",
+      "diff": "2428309/32768",
+      "closes": false
+    },
+    {
+      "n": 16,
+      "ratio": "43046721/65536",
+      "nearest_2m": "512",
+      "diff": "9492289/65536",
+      "closes": false
+    },
+    {
+      "n": 17,
+      "ratio": "129140163/131072",
+      "nearest_2m": "1024",
+      "diff": "5077565/131072",
+      "closes": false
+    },
+    {
+      "n": 18,
+      "ratio": "387420489/262144",
+      "nearest_2m": "2048",
+      "diff": "149450423/262144",
+      "closes": false
+    },
+    {
+      "n": 19,
+      "ratio": "1162261467/524288",
+      "nearest_2m": "2048",
+      "diff": "88519643/524288",
+      "closes": false
+    },
+    {
+      "n": 20,
+      "ratio": "3486784401/1048576",
+      "nearest_2m": "4096",
+      "diff": "808182895/1048576",
+      "closes": false
+    },
+    {
+      "n": 21,
+      "ratio": "10460353203/2097152",
+      "nearest_2m": "4096",
+      "diff": "1870418611/2097152",
+      "closes": false
+    },
+    {
+      "n": 22,
+      "ratio": "31381059609/4194304",
+      "nearest_2m": "8192",
+      "diff": "2978678759/4194304",
+      "closes": false
+    },
+    {
+      "n": 23,
+      "ratio": "94143178827/8388608",
+      "nearest_2m": "8192",
+      "diff": "25423702091/8388608",
+      "closes": false
+    },
+    {
+      "n": 24,
+      "ratio": "282429536481/16777216",
+      "nearest_2m": "16384",
+      "diff": "7551629537/16777216",
+      "closes": false
+    },
+    {
+      "n": 25,
+      "ratio": "847288609443/33554432",
+      "nearest_2m": "32768",
+      "diff": "252223018333/33554432",
+      "closes": false
+    },
+    {
+      "n": 26,
+      "ratio": "2541865828329/67108864",
+      "nearest_2m": "32768",
+      "diff": "342842572777/67108864",
+      "closes": false
+    },
+    {
+      "n": 27,
+      "ratio": "7625597484987/134217728",
+      "nearest_2m": "65536",
+      "diff": "1170495537221/134217728",
+      "closes": false
+    },
+    {
+      "n": 28,
+      "ratio": "22876792454961/268435456",
+      "nearest_2m": "65536",
+      "diff": "5284606410545/268435456",
+      "closes": false
+    },
+    {
+      "n": 29,
+      "ratio": "68630377364883/536870912",
+      "nearest_2m": "131072",
+      "diff": "1738366812781/536870912",
+      "closes": false
+    },
+    {
+      "n": 30,
+      "ratio": "205891132094649/1073741824",
+      "nearest_2m": "262144",
+      "diff": "75583844616007/1073741824",
+      "closes": false
+    },
+    {
+      "n": 31,
+      "ratio": "617673396283947/2147483648",
+      "nearest_2m": "262144",
+      "diff": "54723442862635/2147483648",
+      "closes": false
+    },
+    {
+      "n": 32,
+      "ratio": "1853020188851841/4294967296",
+      "nearest_2m": "524288",
+      "diff": "398779624833407/4294967296",
+      "closes": false
+    },
+    {
+      "n": 33,
+      "ratio": "5559060566555523/8589934592",
+      "nearest_2m": "524288",
+      "diff": "1055460939185027/8589934592",
+      "closes": false
+    },
+    {
+      "n": 34,
+      "ratio": "16677181699666569/17179869184",
+      "nearest_2m": "1048576",
+      "diff": "1337216809815415/17179869184",
+      "closes": false
+    },
+    {
+      "n": 35,
+      "ratio": "50031545098999707/34359738368",
+      "nearest_2m": "1048576",
+      "diff": "14002748080035739/34359738368",
+      "closes": false
+    },
+    {
+      "n": 36,
+      "ratio": "150094635296999121/68719476736",
+      "nearest_2m": "2097152",
+      "diff": "5979447221143249/68719476736",
+      "closes": false
+    },
+    {
+      "n": 37,
+      "ratio": "450283905890997363/137438953472",
+      "nearest_2m": "4194304",
+      "diff": "126176846412426125/137438953472",
+      "closes": false
+    },
+    {
+      "n": 38,
+      "ratio": "1350851717672992089/274877906944",
+      "nearest_2m": "4194304",
+      "diff": "197930213066145113/274877906944",
+      "closes": false
+    },
+    {
+      "n": 39,
+      "ratio": "4052555153018976267/549755813888",
+      "nearest_2m": "8388608",
+      "diff": "559130865408411637/549755813888",
+      "closes": false
+    },
+    {
+      "n": 40,
+      "ratio": "12157665459056928801/1099511627776",
+      "nearest_2m": "8388608",
+      "diff": "2934293422202152993/1099511627776",
+      "closes": false
+    },
+    {
+      "n": 41,
+      "ratio": "36472996377170786403/2199023255552",
+      "nearest_2m": "16777216",
+      "diff": "420491770248316829/2199023255552",
+      "closes": false
+    },
+    {
+      "n": 42,
+      "ratio": "109418989131512359209/4398046511104",
+      "nearest_2m": "33554432",
+      "diff": "38154963458164053719/4398046511104",
+      "closes": false
+    },
+    {
+      "n": 43,
+      "ratio": "328256967394537077627/8796093022208",
+      "nearest_2m": "33554432",
+      "diff": "33109062215184251771/8796093022208",
+      "closes": false
+    },
+    {
+      "n": 44,
+      "ratio": "984770902183611232881/17592186044416",
+      "nearest_2m": "67108864",
+      "diff": "195820718533800070543/17592186044416",
+      "closes": false
+    },
+    {
+      "n": 45,
+      "ratio": "2954312706550833698643/35184372088832",
+      "nearest_2m": "67108864",
+      "diff": "593129465116011091795/35184372088832",
+      "closes": false
+    },
+    {
+      "n": 46,
+      "ratio": "8862938119652501095929/70368744177664",
+      "nearest_2m": "134217728",
+      "diff": "581794846086789331463/70368744177664",
+      "closes": false
+    },
+    {
+      "n": 47,
+      "ratio": "26588814358957503287787/140737488355328",
+      "nearest_2m": "134217728",
+      "diff": "7699348427478922433003/140737488355328",
+      "closes": false
+    },
+    {
+      "n": 48,
+      "ratio": "79766443076872509863361/281474976710656",
+      "nearest_2m": "268435456",
+      "diff": "4208579350958186444225/281474976710656",
+      "closes": false
+    },
+    {
+      "n": 49,
+      "ratio": "239299329230617529590083/562949953421312",
+      "nearest_2m": "536870912",
+      "diff": "62932125673039764086461/562949953421312",
+      "closes": false
+    },
+    {
+      "n": 50,
+      "ratio": "717897987691852588770249/1125899906842624",
+      "nearest_2m": "536870912",
+      "diff": "113435077884538001417161/1125899906842624",
+      "closes": false
+    }
+  ],
+  "golay_census": {
+    "census": {
+      "0": 1,
+      "1": 24,
+      "2": 276,
+      "3": 2024,
+      "4": 1771
+    },
+    "total": 4096,
+    "mean_weight": 3.3525390625,
+    "lean_mean": "3433/1024",
+    "unique": 2325,
+    "ambiguous": 1771,
+    "mean_gt_three": true,
+    "mean_lt_four": true
+  },
+  "cesaro": [
+    {
+      "N": 10,
+      "bound": "12/5",
+      "target": "1/4096",
+      "bound_gt_target": true
+    },
+    {
+      "N": 50,
+      "bound": "12/25",
+      "target": "1/4096",
+      "bound_gt_target": true
+    },
+    {
+      "N": 100,
+      "bound": "6/25",
+      "target": "1/4096",
+      "bound_gt_target": true
+    },
+    {
+      "N": 500,
+      "bound": "6/125",
+      "target": "1/4096",
+      "bound_gt_target": true
+    },
+    {
+      "N": 1000,
+      "bound": "3/125",
+      "target": "1/4096",
+      "bound_gt_target": true
+    },
+    {
+      "N": 5000,
+      "bound": "3/625",
+      "target": "1/4096",
+      "bound_gt_target": true
+    },
+    {
+      "N": 10000,
+      "bound": "3/1250",
+      "target": "1/4096",
+      "bound_gt_target": true
+    }
+  ],
+  "nrci": [
+    {
+      "name": "zero (vacuum)",
+      "hw": 0,
+      "tax": 0.0,
+      "nrci": 1.0,
+      "regime": "OnBit"
+    },
+    {
+      "name": "weight 1",
+      "hw": 1,
+      "tax": 0.38967543040452696,
+      "nrci": 0.9624939746179006,
+      "regime": "OnBit"
+    },
+    {
+      "name": "weight 2",
+      "hw": 2,
+      "tax": 0.7793508608090539,
+      "nrci": 0.9276996480704073,
+      "regime": "OnBit"
+    },
+    {
+      "name": "weight 8 (octad)",
+      "hw": 8,
+      "tax": 3.1174034432362157,
+      "nrci": 0.7623459965437248,
+      "regime": "Coherent"
+    },
+    {
+      "name": "weight 12",
+      "hw": 12,
+      "tax": 4.676105164854324,
+      "nrci": 0.6813796908424689,
+      "regime": "Coherent"
+    },
+    {
+      "name": "weight 16",
+      "hw": 16,
+      "tax": 6.234806886472431,
+      "nrci": 0.6159605143398686,
+      "regime": "Coherent"
+    },
+    {
+      "name": "weight 24 (full)",
+      "hw": 24,
+      "tax": 9.352210329708647,
+      "nrci": 0.516736839339145,
+      "regime": "Coherent"
+    }
+  ],
+  "reversible": {
+    "verified": true
+  },
+  "extended_primes": [
+    {
+      "p": 3,
+      "t": 0.3333333333333333,
+      "predicted_ones": 166,
+      "measured_ones": 166,
+      "max_zero_run": 2,
+      "zero_run_bound": 3.0,
+      "max_one_run": 1,
+      "one_run_bound": 1.4999999999999998,
+      "theoretical_entropy": 0.9182958340544896,
+      "period": 2
+    },
+    {
+      "p": 5,
+      "t": 0.2,
+      "predicted_ones": 100,
+      "measured_ones": 100,
+      "max_zero_run": 4,
+      "zero_run_bound": 5.0,
+      "max_one_run": 1,
+      "one_run_bound": 1.25,
+      "theoretical_entropy": 0.7219280948873623,
+      "period": 4
+    },
+    {
+      "p": 7,
+      "t": 0.14285714285714285,
+      "predicted_ones": 71,
+      "measured_ones": 71,
+      "max_zero_run": 6,
+      "zero_run_bound": 7.0,
+      "max_one_run": 1,
+      "one_run_bound": 1.1666666666666665,
+      "theoretical_entropy": 0.5916727785823273,
+      "period": 3
+    },
+    {
+      "p": 11,
+      "t": 0.09090909090909091,
+      "predicted_ones": 45,
+      "measured_ones": 45,
+      "max_zero_run": 10,
+      "zero_run_bound": 11.0,
+      "max_one_run": 1,
+      "one_run_bound": 1.1,
+      "theoretical_entropy": 0.4394969869215134,
+      "period": 10
+    },
+    {
+      "p": 13,
+      "t": 0.07692307692307693,
+      "predicted_ones": 38,
+      "measured_ones": 38,
+      "max_zero_run": 12,
+      "zero_run_bound": 13.0,
+      "max_one_run": 1,
+      "one_run_bound": 1.0833333333333333,
+      "theoretical_entropy": 0.39124356362925566,
+      "period": 12
+    },
+    {
+      "p": 17,
+      "t": 0.058823529411764705,
+      "predicted_ones": 29,
+      "measured_ones": 29,
+      "max_zero_run": 16,
+      "zero_run_bound": 17.0,
+      "max_one_run": 1,
+      "one_run_bound": 1.0625,
+      "theoretical_entropy": 0.3227569588973982,
+      "period": 8
+    },
+    {
+      "p": 19,
+      "t": 0.05263157894736842,
+      "predicted_ones": 26,
+      "measured_ones": 26,
+      "max_zero_run": 18,
+      "zero_run_bound": 19.0,
+      "max_one_run": 1,
+      "one_run_bound": 1.0555555555555556,
+      "theoretical_entropy": 0.2974722489192895,
+      "period": 18
+    },
+    {
+      "p": 23,
+      "t": 0.043478260869565216,
+      "predicted_ones": 21,
+      "measured_ones": 21,
+      "max_zero_run": 22,
+      "zero_run_bound": 23.0,
+      "max_one_run": 1,
+      "one_run_bound": 1.0454545454545454,
+      "theoretical_entropy": 0.2580186686648155,
+      "period": 11
+    },
+    {
+      "p": 29,
+      "t": 0.034482758620689655,
+      "predicted_ones": 17,
+      "measured_ones": 17,
+      "max_zero_run": 28,
+      "zero_run_bound": 29.0,
+      "max_one_run": 1,
+      "one_run_bound": 1.0357142857142856,
+      "theoretical_entropy": 0.21639693245126462,
+      "period": 28
+    },
+    {
+      "p": 31,
+      "t": 0.03225806451612903,
+      "predicted_ones": 16,
+      "measured_ones": 16,
+      "max_zero_run": 30,
+      "zero_run_bound": 31.0,
+      "max_one_run": 1,
+      "one_run_bound": 1.0333333333333332,
+      "theoretical_entropy": 0.205592508185083,
+      "period": 5
+    },
+    {
+      "p": 37,
+      "t": 0.02702702702702703,
+      "predicted_ones": 13,
+      "measured_ones": 13,
+      "max_zero_run": 36,
+      "zero_run_bound": 37.0,
+      "max_one_run": 1,
+      "one_run_bound": 1.0277777777777777,
+      "theoretical_entropy": 0.1792560669283215,
+      "period": 36
+    },
+    {
+      "p": 41,
+      "t": 0.024390243902439025,
+      "predicted_ones": 12,
+      "measured_ones": 12,
+      "max_zero_run": 40,
+      "zero_run_bound": 41.0,
+      "max_one_run": 1,
+      "one_run_bound": 1.0250000000000001,
+      "theoretical_entropy": 0.1654270339962668,
+      "period": 20
+    },
+    {
+      "p": 43,
+      "t": 0.023255813953488372,
+      "predicted_ones": 11,
+      "measured_ones": 11,
+      "max_zero_run": 42,
+      "zero_run_bound": 43.0,
+      "max_one_run": 1,
+      "one_run_bound": 1.023809523809524,
+      "theoretical_entropy": 0.15935006268563445,
+      "period": 14
+    },
+    {
+      "p": 47,
+      "t": 0.02127659574468085,
+      "predicted_ones": 10,
+      "measured_ones": 10,
+      "max_zero_run": 46,
+      "zero_run_bound": 47.0,
+      "max_one_run": 1,
+      "one_run_bound": 1.0217391304347827,
+      "theoretical_entropy": 0.1485494904303482,
+      "period": 23
+    },
+    {
+      "p": 53,
+      "t": 0.018867924528301886,
+      "predicted_ones": 9,
+      "measured_ones": 9,
+      "max_zero_run": 52,
+      "zero_run_bound": 53.0,
+      "max_one_run": 1,
+      "one_run_bound": 1.0192307692307692,
+      "theoretical_entropy": 0.13503620280212764,
+      "period": 52
+    },
+    {
+      "p": 59,
+      "t": 0.01694915254237288,
+      "predicted_ones": 8,
+      "measured_ones": 8,
+      "max_zero_run": 58,
+      "zero_run_bound": 59.0,
+      "max_one_run": 1,
+      "one_run_bound": 1.0172413793103448,
+      "theoretical_entropy": 0.12394986771100759,
+      "period": 58
+    },
+    {
+      "p": 61,
+      "t": 0.01639344262295082,
+      "predicted_ones": 8,
+      "measured_ones": 8,
+      "max_zero_run": 60,
+      "zero_run_bound": 61.0,
+      "max_one_run": 1,
+      "one_run_bound": 1.0166666666666666,
+      "theoretical_entropy": 0.12068101401352381,
+      "period": 60
+    },
+    {
+      "p": 67,
+      "t": 0.014925373134328358,
+      "predicted_ones": 7,
+      "measured_ones": 7,
+      "max_zero_run": 66,
+      "zero_run_bound": 67.0,
+      "max_one_run": 1,
+      "one_run_bound": 1.0151515151515151,
+      "theoretical_entropy": 0.11190990870168403,
+      "period": 66
+    },
+    {
+      "p": 71,
+      "t": 0.014084507042253521,
+      "predicted_ones": 7,
+      "measured_ones": 7,
+      "max_zero_run": 70,
+      "zero_run_bound": 71.0,
+      "max_one_run": 1,
+      "one_run_bound": 1.0142857142857142,
+      "theoretical_entropy": 0.10679203237584187,
+      "period": 35
+    },
+    {
+      "p": 73,
+      "t": 0.0136986301369863,
+      "predicted_ones": 6,
+      "measured_ones": 6,
+      "max_zero_run": 72,
+      "zero_run_bound": 73.0,
+      "max_one_run": 1,
+      "one_run_bound": 1.0138888888888888,
+      "theoretical_entropy": 0.10441907800540785,
+      "period": 9
+    },
+    {
+      "p": 79,
+      "t": 0.012658227848101266,
+      "predicted_ones": 6,
+      "measured_ones": 6,
+      "max_zero_run": 78,
+      "zero_run_bound": 79.0,
+      "max_one_run": 1,
+      "one_run_bound": 1.0128205128205128,
+      "theoretical_entropy": 0.09794058271817413,
+      "period": 39
+    },
+    {
+      "p": 83,
+      "t": 0.012048192771084338,
+      "predicted_ones": 6,
+      "measured_ones": 6,
+      "max_zero_run": 82,
+      "zero_run_bound": 83.0,
+      "max_one_run": 1,
+      "one_run_bound": 1.0121951219512195,
+      "theoretical_entropy": 0.09408443883267345,
+      "period": 82
+    },
+    {
+      "p": 89,
+      "t": 0.011235955056179775,
+      "predicted_ones": 5,
+      "measured_ones": 5,
+      "max_zero_run": 88,
+      "zero_run_bound": 89.0,
+      "max_one_run": 1,
+      "one_run_bound": 1.0113636363636365,
+      "theoretical_entropy": 0.0888796956845758,
+      "period": 11
+    },
+    {
+      "p": 97,
+      "t": 0.010309278350515464,
+      "predicted_ones": 5,
+      "measured_ones": 5,
+      "max_zero_run": 96,
+      "zero_run_bound": 97.0,
+      "max_one_run": 1,
+      "one_run_bound": 1.0104166666666665,
+      "theoretical_entropy": 0.08283655281361223,
+      "period": 48
+    }
+  ]
+}

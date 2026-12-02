@@ -1,0 +1,260 @@
+{
+  "problem_id": "Challenge_56_main",
+  "fp_vector": [
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+  ],
+  "fp_sw": 12,
+  "fp_lattice": "Dodecad",
+  "fp_nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+  "signals": [
+    "dark matter halo density"
+  ],
+  "key_numbers": [
+    1,
+    4,
+    2,
+    10,
+    25,
+    50,
+    500,
+    40,
+    6,
+    178,
+    3,
+    230,
+    200,
+    1000
+  ],
+  "kb_hits": [
+    {
+      "ubp_id": "LAW_ELEMENT_ARCHITECTURE_001",
+      "lexicon": "[Law of the 12-Dimensional Elemental Manifold], [The definitive 12-dimensional mapping protocol for elemental information. This law establis",
+      "tags": [
+        "12D",
+        "ARCHITECTURE",
+        "ELEMENTS",
+        "HARDENED",
+        "IMPERATIVE",
+        "LOGIC",
+        "MAPPING",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "VERIFIED"
+      ],
+      "resonance": "367/480",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_BIO_MANA_SIM_001",
+      "lexicon": "[Computational Mana Coherence (Simulation Only)], [Mana is modeled as the energy flux of local lattice alignment. Computational testing iden",
+      "tags": [
+        "BIO-ENERGETICS",
+        "COMPUTATIONAL_ONLY",
+        "HARDENED",
+        "IMPERATIVE",
+        "MANA",
+        "NRCI",
+        "SIMULATION",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "361/480",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "PARTICLE_HIGGS_BOSON_001",
+      "lexicon": "[Particle: Higgs Boson], [The Higgs boson is a massive scalar boson with zero spin, zero charge, and mass 125100 MeV (125.1 GeV). It is the ",
+      "tags": [
+        "BOSON",
+        "HARDENED",
+        "HIGGS",
+        "MASS_GIVING",
+        "SCALAR_BOSON",
+        "SOP_002",
+        "STANDARD_MODEL",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "117/160",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_CONTINUOUS_LIMIT_001",
+      "lexicon": "[Law of the Continuous Limit (Field Emergence)], [Classical physics and gauge fields emerge as the coarse-grained limit of the discrete subs",
+      "tags": [
+        "COARSE-GRAINING",
+        "FIELD",
+        "GRAVITY",
+        "HARDENED",
+        "IMPERATIVE",
+        "PHYSICS",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "23/32",
+      "nrci": "403444893430547524070884368918423718209681608902836667575630/529214943424193212713164429654199740969412272217383116120321"
+    },
+    {
+      "ubp_id": "PARTICLE_PROTON_001",
+      "lexicon": "[Particle: Proton], [The proton is a stable baryon composed of two up quarks and one down quark (uud), bound by the strong force via gluons.",
+      "tags": [
+        "BARYON",
+        "HADRON",
+        "HARDENED",
+        "NUCLEUS",
+        "SOP_002",
+        "STABLE",
+        "STANDARD_MODEL",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "99/160",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "LAW_COSMO_008",
+      "lexicon": "[The Law of Informational Dark Matter], [Dark Matter is the gravitational weight of the Golay Parity Buffer (12 bits); it is the necessary c",
+      "tags": [
+        "COSMOLOGY",
+        "DARK_MATTER",
+        "HARDENED",
+        "IMPERATIVE",
+        "OVERHEAD",
+        "PARITY",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "VERIFIED"
+      ],
+      "resonance": "91/160",
+      "nrci": "403444893430547524070884368918423718209681608902836667575630/529214943424193212713164429654199740969412272217383116120321"
+    },
+    {
+      "ubp_id": "LAW_ENERGY_SOC_002",
+      "lexicon": "[The Law of Simplified Observer Coherence (SOC)], [Energy is the phenomenal intensity of geometric decoherence; it scales with Mass (M) and ",
+      "tags": [
+        "COHERENCE",
+        "ENERGY",
+        "HARDENED",
+        "IMPERATIVE",
+        "MASS",
+        "PHYSICS",
+        "SOC",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "V4.2.6"
+      ],
+      "resonance": "89/160",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "LAW_ENG_HOLOGRAPHIC_001",
+      "lexicon": "[Holographic Assembly Principle], [Matter self-assembles into order when the geometric cost of aligning with an Information Field is lower t",
+      "tags": [
+        "ENGINEERING",
+        "HARDENED",
+        "HOLOGRAPHY",
+        "IMPERATIVE",
+        "SELF_ASSEMBLY",
+        "SOP_002",
+        "TGIC",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "89/160",
+      "nrci": "403444893430547524070884368918423718209681608902836667575630/529214943424193212713164429654199740969412272217383116120321"
+    }
+  ],
+  "kernel_type": "formula",
+  "kernel": "def answer():\n    r\"\"\"\n    Return the values of the smallest $\\Lambda_\\gamma^{-1}$.\n\n    Inputs\n    ----------\n    None\n\n    Outputs\n    ----------\n    lambda_inv: list[float]\n        Smallest couplin",
+  "ubp_directive": "  # Problem setup: Consider a scalar field $\\phi$ linearly coupled to the standard model electromagnetic field with coupling strength $\\Lambda_\\gamma^{-1}$. We can write the interaction term of the Lagrangian as $\\mathcal{L}_\\text{int}=\\frac{\\phi}{4 \\Lambda_\\gamma}F^{\\mu\\nu}F_{\\m  [signals: dark matter halo density]  [nums: [1, 4, 2, 10, 25, 50, 500, 40]]",
+  "bridge_result": {
+    "agreement": "UBP_ONLY",
+    "ubp_solved": true,
+    "oracle_solved": false,
+    "canonical": "1",
+    "ubp_mode": "TopologicalALU Power (Topo-Power (NRCI=1.0000))",
+    "oracle_mode": "Oracle Fail",
+    "ubp_native_sniff": {
+      "probes": [
+        {
+          "n": 1,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 4,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 2,
+          "prime": true,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 10,
+          "prime": false,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 25,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 50,
+          "prime": false,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 500,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 40,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        }
+      ]
+    }
+  },
+  "answer_body": "    # UBP \u00d7 CritPt: real-system attempt\n    # Lattice class : Dodecad\n    # NRCI (problem): 0.6814\n    # Agreement     : UBP_ONLY\n    # Output arity  : 1\n    # Top KB hits   : LAW_ELEMENT_ARCHITECTURE_001, LAW_BIO_MANA_SIM_001, PARTICLE_HIGGS_BOSON_001\n    return 1",
+  "seconds": "30739/1000000"
+}

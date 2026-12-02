@@ -1,0 +1,46 @@
+{
+  "league": 4,
+  "function": "M(z) = exp(z) \u00b7 z^\u03b1 \u00b7 \u03c6",
+  "path": "unit circle z = e^(i\u03b8), \u03b8 \u2208 [0, 2\u03c0)",
+  "winding_numbers": {
+    "0": 0,
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 4,
+    "5": 5,
+    "6": 6,
+    "7": 7,
+    "8": 8,
+    "9": 9,
+    "10": 10,
+    "11": 11,
+    "12": 12,
+    "13": 13
+  },
+  "key_results": {
+    "alpha_1_winding": 1,
+    "meaning": "full 13D Hull",
+    "alpha_12_winding": 12,
+    "alpha_13_winding": 13
+  },
+  "monodromy_constant": {
+    "formula": "\u0394M = 2\u03c0i\u00b7e\u00b7\u03c6 = 2i\u00b7\u2133",
+    "magnitude": 27.635160454352985,
+    "triadic_monad": 13.817580227176492,
+    "exact_relationship": "|\u0394M| = 2\u2133"
+  },
+  "decomposition": {
+    "exp_z": {
+      "winding": 0,
+      "meaning": "12 systematic bits"
+    },
+    "ln_z": {
+      "winding": 1,
+      "meaning": "1 domain pivot"
+    },
+    "phi": {
+      "role": "algebraic coupling constant"
+    }
+  }
+}

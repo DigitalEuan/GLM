@@ -1,0 +1,136 @@
+{
+  "problem_id": "Challenge_49_main",
+  "fp_vector": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1
+  ],
+  "fp_sw": 16,
+  "fp_lattice": "Hexadecad",
+  "fp_nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506",
+  "signals": [],
+  "key_numbers": [
+    1,
+    2
+  ],
+  "kb_hits": [
+    {
+      "ubp_id": "LAW_TOPOLOGICAL_FOLD_001",
+      "lexicon": "[Law of Topological Folding], The process by which a 24-bit Field vector is compressed into a 12-bit Noumenal Seed. This law proves that the",
+      "tags": [
+        "FOLDING",
+        "GEOMETRY",
+        "HARDENED",
+        "INFORMATION_THEORY",
+        "PI",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "Y_CONSTANT"
+      ],
+      "resonance": "419/480",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_MAGNETIC_RESONANCE_001",
+      "lexicon": "[Law of Magnetic Resonance (MRI)], [This law defines the geometric conditions for long-range magnetic ordering. Magnetism is a resonance phe",
+      "tags": [
+        "HARDENED",
+        "IMPERATIVE",
+        "LOGIC",
+        "MAGNETISM",
+        "PHYSICS",
+        "RESONANCE",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "VERIFIED"
+      ],
+      "resonance": "27/32",
+      "nrci": "403444893430547524070884368918423718209681608902836667575630/529214943424193212713164429654199740969412272217383116120321"
+    },
+    {
+      "ubp_id": "LAW_REFLEX_002",
+      "lexicon": "[The Law of Self-Healing Logic], [Logical coherence can be restored by abstracting a noisy state into geometry space; the Y-constant acts as",
+      "tags": [
+        "ABSTRACTION",
+        "COHERENCE",
+        "HARDENED",
+        "HEALING",
+        "IMPERATIVE",
+        "LOGIC",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "V4.2.6"
+      ],
+      "resonance": "25/32",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "MATH_GRAVITATIONAL_CONSTANT_001",
+      "lexicon": "[Math: Gravitational Constant], [The gravitational constant (G) is a fundamental physical constant equal to 6.67430e-11 N m^2 kg^-2. It appe",
+      "tags": [
+        "CONSTANT",
+        "FUNDAMENTAL",
+        "GRAVITY",
+        "HARDENED",
+        "MATH",
+        "PHYSICS",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "25/32",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    }
+  ],
+  "kernel_type": "formula",
+  "kernel": "import sympy as sp\n\nz, K = sp.symbols('z K')\n\ndef answer(z, K):\n    r\"\"\"\n    Return the expression of $\\varphi$ in Sympy format.\n\n    Inputs\n    ----------\n    z: sympy.Symbol, defined as $\\log_2 t$\n ",
+  "ubp_directive": "  # Problem setup: In a long-range dispersal model, a cluster of species can grow from a single seed. The cluster expands into space with long-range power-law interactions. In one dimension, the asymptotic size of the cluster,  denoted by $\\ell(t)$, satisfies a self-consistent eq  [nums: [1, 2]]",
+  "bridge_result": {
+    "agreement": "UBP_ONLY",
+    "ubp_solved": true,
+    "oracle_solved": false,
+    "canonical": "1",
+    "ubp_mode": "TopologicalALU Power (Topo-Power (NRCI=1.0000))",
+    "oracle_mode": "Oracle Fail",
+    "ubp_native_sniff": {
+      "probes": [
+        {
+          "n": 1,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 2,
+          "prime": true,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        }
+      ]
+    }
+  },
+  "answer_body": "    # UBP \u00d7 CritPt: real-system attempt\n    # Lattice class : Hexadecad\n    # NRCI (problem): 0.616\n    # Agreement     : UBP_ONLY\n    # Output arity  : 1\n    # Top KB hits   : LAW_TOPOLOGICAL_FOLD_001, LAW_MAGNETIC_RESONANCE_001, LAW_REFLEX_002\n    return 1",
+  "seconds": "22157/1000000"
+}

@@ -1,0 +1,33 @@
+==============================================================================
+GATE C -- PER-LATTICE POISSON VERIFICATION (40 digits) + E8 SHELLS
+==============================================================================
+  [C:1] Z scaled to min distance 2: shells |L|=3 |L*|=15 (lambda <= 63)
+      sum_L f       = 0.9999999697891425920554
+      sum_L* fhat/V = 0.9999999697891425920554
+      rel err       = 5.3e-38  -> PASS
+      chain S1 <= f(0): PASS
+  [C:2] A2 scaled to min distance 2: shells |L|=7 |L*|=62 (lambda <= 63)
+      sum_L f       = 0.9999694659354746335515
+      sum_L* fhat/V = 0.9999694659354746335515
+      rel err       = 1.48e-37  -> PASS
+      chain S1 <= f(0): PASS
+  [C:4] sqrt2 * D4: shells |L|=15 |L*|=126 (lambda <= 63)
+      sum_L f       = 0.9881185950249229323945
+      sum_L* fhat/V = 0.9881185950249229323945
+      rel err       = 1.89e-37  -> PASS
+      chain S1 <= f(0): PASS
+  [C:8] sqrt2 * E8: shells |L|=14 |L*|=59 (lambda <= 59)
+      sum_L f       = 0.998005130681828583429
+      sum_L* fhat/V = 0.998005130681828583429
+      rel err       = 1.45e-37  -> PASS
+      chain S1 <= f(0): PASS
+
+  [C:x] E8 shell cross-enumeration vs 240 sigma_3(n):
+      |x|^2 = 2: enumerated     240  formula     240  PASS
+      |x|^2 = 4: enumerated    2160  formula    2160  PASS
+      |x|^2 = 6: enumerated    6720  formula    6720  PASS
+      |x|^2 = 8: enumerated   17520  formula   17520  PASS
+      |x|^2 = 10: enumerated   30240  formula   30240  PASS
+      |x|^2 = 12: enumerated   60480  formula   60480  PASS
+
+GATE C VERDICT: PASS

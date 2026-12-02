@@ -1,0 +1,65 @@
+{
+  "problem_id": "Challenge_34_main",
+  "notebook_path": "data/public_test_challenges/Challenge_34.ipynb",
+  "fp_vector": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0
+  ],
+  "fp_sw": 8,
+  "fp_lattice": "Octad",
+  "fp_nrci": "403444893430547524070884368918423718209681608902836667575630/529214943424193212713164429654199740969412272217383116120321",
+  "kb_hits_ids": [
+    "LAW_REFLEX_002",
+    "LAW_BARNES_WALL_256_001",
+    "LAW_BIO_QUANTUM_001",
+    "LAW_GAMMA_SEPARATOR_001",
+    "LAW_GHOST_HEALING_001"
+  ],
+  "return_spec": {
+    "names": [
+      "expectation"
+    ],
+    "types": [
+      "sympy.Expr"
+    ],
+    "arity": 1
+  },
+  "in_params": [
+    "a",
+    "b"
+  ],
+  "method": "Symbolic-construction (Triple Delta on input symbols)",
+  "confidence": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+  "phase_locked": false,
+  "answer_exprs": [
+    "(sp.Integer(5) * a + sp.Integer(1) * a**2 + sp.Integer(7) * b + sp.Integer(1) * b**2)"
+  ],
+  "notes": [
+    "Codeword sw=12 (Dodecad)",
+    "NRCI=268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+    "Inputs symbol-mapped via 12-bit blocks of the codeword"
+  ],
+  "seconds": "11099/500000"
+}

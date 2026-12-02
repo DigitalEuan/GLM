@@ -1,0 +1,183 @@
+{
+  "problem_id": "Challenge_50_main",
+  "fp_vector": [
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0
+  ],
+  "fp_sw": 12,
+  "fp_lattice": "Dodecad",
+  "fp_nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+  "signals": [],
+  "key_numbers": [
+    0,
+    123,
+    1,
+    2,
+    4,
+    3,
+    7,
+    8,
+    9,
+    40
+  ],
+  "kb_hits": [
+    {
+      "ubp_id": "REACTION_PHOTOSYNTHESIS_001",
+      "lexicon": "[Reaction: Photosynthesis], [Photosynthesis is the process by which plants, algae, and cyanobacteria convert light energy into chemical ener",
+      "tags": [
+        "BIOLOGY",
+        "ENERGY",
+        "HARDENED",
+        "OXYGEN",
+        "PHOTOSYNTHESIS",
+        "PLANTS",
+        "REACTION",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "127/160",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "LAW_GEO_SEAM_002",
+      "lexicon": "[The Law of Hemispheric Resonance], [Radically distinct systems (d>=8) can only merge if they share a resonant 12-bit hemisphere, tricking t",
+      "tags": [
+        "GEOMETRY",
+        "HARDENED",
+        "HEMISPHERE",
+        "IMPERATIVE",
+        "RESONANCE",
+        "SEAMS",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "TROJAN"
+      ],
+      "resonance": "119/160",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "PARTICLE_QUARK_UP_001",
+      "lexicon": "[Particle: Up Quark], [The up quark is a first-generation quark with charge +2/3 and mass ~2.2 MeV. It is one of the two lightest quarks and",
+      "tags": [
+        "FERMION",
+        "FIRST_GENERATION",
+        "HARDENED",
+        "QUARK",
+        "SOP_002",
+        "STANDARD_MODEL",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "349/480",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "MATH_NUMBER_ONE_001",
+      "lexicon": "[ One (1) ], [ Mathematical primitive: MATH_NUMBER_ONE_001 ]",
+      "tags": [
+        "HARDENED",
+        "IDENTITY",
+        "NUMBER",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "UNIT"
+      ],
+      "resonance": "349/480",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    }
+  ],
+  "kernel_type": "formula",
+  "kernel": "def answer():\n    r\"\"\"\n    Return the number of configurations at time $t=3$\n\n    Inputs\n    ----------\n    None\n\n    Outputs\n    ----------\n    a40_3: integer, the number of configurations at time $t",
+  "ubp_directive": "# Problem setup: Let $S_n $ be the permutation group of order $n$, where $n$ is a positive integer. Consider the following splitting and merging events: 1. At $ t = 0 $, there is one permutation $ w_0 = (123 \\cdots n) \\in S_n$. 2. At $ t = 1 $, $ w_0 $ splits into $ w_1 w_2 $. 3.  [nums: [0, 123, 1, 2, 4, 3, 7, 8]]",
+  "bridge_result": {
+    "agreement": "CONFLICT",
+    "ubp_solved": true,
+    "oracle_solved": true,
+    "canonical": "[0]",
+    "ubp_mode": "Native P(n,k)",
+    "oracle_mode": "Oracle SymPy (general solve)",
+    "ubp_native_sniff": {
+      "probes": [
+        {
+          "n": 0,
+          "prime": false,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 123,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 1,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 2,
+          "prime": true,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 4,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 3,
+          "prime": true,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 7,
+          "prime": true,
+          "sw": 8,
+          "lattice": "Octad",
+          "nrci": "403444893430547524070884368918423718209681608902836667575630/529214943424193212713164429654199740969412272217383116120321"
+        },
+        {
+          "n": 8,
+          "prime": false,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        }
+      ]
+    }
+  },
+  "answer_body": "    # UBP \u00d7 CritPt: real-system attempt\n    # Lattice class : Dodecad\n    # NRCI (problem): 0.6814\n    # Agreement     : CONFLICT\n    # Output arity  : 1\n    # Top KB hits   : REACTION_PHOTOSYNTHESIS_001, LAW_GEO_SEAM_002, PARTICLE_QUARK_UP_001\n    return [0]",
+  "seconds": "327/8000"
+}

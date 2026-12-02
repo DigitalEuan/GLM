@@ -1,0 +1,135 @@
+% ============ Section 2: Five Magic Dimensions + the magic functions ============
+\needspace{0.25\textheight}
+\section{Five Magic Dimensions, and the Functions That Explain Them}\label{sec:magic}
+
+\subsection{The scoreboard}
+
+As of this writing, the sphere-packing problem is solved exactly in five dimensions, and
+only in five. Dimension 1 is trivial~--- intervals tile the line, $\Delta_1 = 1$. Dimension
+2 was settled by Thue and, in full generality, by Fejes T\'oth: the hexagonal honeycomb
+wins, $\Delta_2 = \pi/\sqrt{12} \approx 0.9069$~\cite{FT53}. Dimension 3 fell to Hales in
+the Kepler conjecture: the face-centred cubic lattice (and its Barlow cousins) wins,
+$\Delta_3 = \pi/\sqrt{18} \approx 0.7405$~\cite{Hales05,HalesFormal17}. Then a leap of
+sixteen dimensions: dimension 8 fell to Viazovska in March 2016
+($\Delta_8 = \pi^4/384$, the $\E_8$ lattice)~\cite{Viazovska17}, and dimension 24 to
+Cohn, Kumar, Miller, Radchenko and Viazovska one week later
+($\Delta_{24} = \pi^{12}/12!$, the Leech lattice)~\cite{CKMRV17}. In every other
+dimension~--- 4, 5, 6, 7, 9 through 23, and everything beyond 24~--- even the statement
+``the best known packing is the best possible'' remains open.
+
+The pattern is not merely that solutions are rare; it is that the solved dimensions are
+\emph{structurally} singular. Dimensions 8 and 24 support the two most symmetrical
+objects in Euclidean geometry~--- the $\E_8$ root system and the Leech lattice, whose
+automorphism groups are as large as lattice theory allows~--- and Conway and Sloane's
+tables show the pair holding density records by margins no other lattice family
+approaches~\cite{CS99}. It is exactly this singularity that makes ``24 is optimal''
+feel true even before it is made precise, and it is the job of a serious study to say
+what the feeling is worth.
+
+\subsection{The magic functions, briefly and then less briefly}
+
+The engine behind the 2016 breakthroughs is a linear-programming bound going back to
+Cohn and Elkies~\cite{CohnElkies03}. Its virtue is uncomfortable: it is \emph{almost}
+strong enough to prove optimality in dimensions 8 and 24, and for a decade that ``almost''
+was the most tantalising gap in the field. Cohn and Elkies computed~--- numerically ---
+admissible functions whose bounds matched $\E_8$ and Leech to within $10^{-5}$, which is
+the numerical signature of a theorem that has not yet agreed to be one. Viazovska's
+insight was that the matching function exists \emph{exactly}, and can be written down
+using the theory of modular forms.
+
+\begin{interlude}{II -- The Cohn--Elkies bound and the interpolation trick}
+\label{int:magic}
+\textbf{The LP bound} \cite{CohnElkies03}. Let $f \colon \R^d \to \R$ be a nonzero radial
+Schwartz function whose Fourier transform (unitary convention, $\hat{f}(\xi) = \int f(x)
+e^{-2\pi i \langle x,\xi\rangle}\dd x$) satisfies $\hat{f}(\xi) \ge 0$ for all $\xi$, and
+suppose
+\begin{equation}\label{eq:lpcond}
+f(x) \;\le\; 0 \quad \text{whenever } |x| \;\ge\; r .
+\end{equation}
+Then any packing whose centres are pairwise separated by at least $r$ has density
+\begin{equation}\label{eq:lp}
+\Delta \;\le\; \frac{V_d(r/2)\, f(0)}{\hat f(0)} .
+\end{equation}
+The proof is two lines of Poisson summation against a lattice, plus a limiting argument
+for arbitrary packings; we omit it with a clear conscience because it is proved in the
+source and used everywhere below. The bound is an \emph{equality} for $\E_8$ and Leech:
+for $\E_8$ there is an $f$ with $f(0) = \hat f(0) = 1$ and $f(x) \le 0$ for $|x| \ge
+\sqrt{2}$, giving $\Delta_8 \le V_8(\sqrt{2}/2) = \pi^4/384$ exactly; for Leech the same
+holds with $r = 2$, giving $\Delta_{24} \le V_{24}(1) = \pi^{12}/12!$ exactly
+\cite{Viazovska17,CKMRV17}. Optimality is thus certified by a \emph{single function};
+the entire difficulty is constructing it.
+
+\textbf{Why the function is hard to find.} A function satisfying \eqref{eq:lpcond} whose
+bound \eqref{eq:lp} is tight must, by the equality analysis, have a zero of even
+multiplicity at the critical radius, be an eigenfunction of the Fourier transform (or be
+built from such), and decay like a Schwartz function. These constraints are jointly
+outrageous~--- so outrageous that in most dimensions the right response is to conjecture
+that no such function exists.
+
+\textbf{Viazovska's interpolation, accurately told.} The construction
+of~\cite{Viazovska17} does not manufacture a new eigenfunction by multiplying an old one
+by a polynomial~--- that device fails, because the Fourier transform of $|x|^2 g$ is
+$-\Delta \hat{g}$, not a quadratic multiple of $\hat{g}$, so the eigenfunction property is
+lost the moment the quadratic is applied. What Viazovska actually builds, for $d = 8$, is
+a \emph{pair} of radial Schwartz functions $a, b \colon \R^8 \to i\R$, each defined as an
+explicit, everywhere-convergent integral of weakly holomorphic modular forms, with two
+miraculous properties~\cite{Viazovska17}, \S4: first, they are Fourier
+\emph{eigenfunctions} with opposite eigenvalues,
+\begin{equation}\label{eq:eigenpair}
+\widehat{a} \;=\; a, \qquad \widehat{b} \;=\; -b,
+\end{equation}
+and second, both vanish doubly at every point of the $\E_8$ lattice of length greater than
+$\sqrt{2}$. The master function is a \emph{fixed linear combination}
+\begin{equation}\label{eq:interp}
+g \;=\; \tfrac{\pi i}{8640}\, a \;+\; \tfrac{i}{240\pi}\, b ,
+\end{equation}
+with the constants already dictated by the construction. The eigenvalue bookkeeping is
+the whole engine: Fourier's linearity gives $\widehat{g} = \tfrac{\pi i}{8640}a -
+\tfrac{i}{240\pi}b$, so $g$ and $\widehat{g}$ are two different pairings of the same
+eigenfunction pair. The shared double-zero factor $\sin^2(\pi r^2/2)$, visible in the
+explicit integral representation for $r > \sqrt{2}$, then forces $g(r) \le 0$ for $|x| \ge
+\sqrt{2}$ and $\widehat{g}(x) \ge 0$ everywhere \emph{simultaneously}, with $g(0) =
+\widehat{g}(0) = 1$~\cite{Viazovska17}, Thm.~3 and \S5. The search for a two-condition
+miracle collapses into the arithmetic of one linear combination. In dimension 24 the same
+scheme runs on a quartet of eigenfunctions built from the module generated by $E_4$ and
+$\Delta$~\cite{CKMRV17}.
+
+\textbf{Where modular forms enter.} Eigenfunctions of the Fourier transform with
+prescribed zeros are constructed as Laplace transforms of weakly holomorphic
+quasimodular forms on the upper half-plane. The cast: the Eisenstein series
+$E_4, E_6$ (which generate the graded ring of modular forms for $\mathrm{SL}_2(\Z)$),
+the quasimodular $E_2$, and the discriminant cusp form
+\begin{equation}\label{eq:disc}
+\Delta(\tau) \;=\; \tfrac{1}{1728}\bigl(E_4^3 - E_6^2\bigr) \;=\; q - 24q^2 + 196q^3 - \cdots ,
+\end{equation}
+whose zeros and roots of unity structure encode exactly the interpolation point. In
+dimension 8 the relevant interpolation point is $\tau = i$, whose shadow in $\R^8$ is
+the magic radius $\sqrt{2}$; in dimension 24 the analysis runs on the module generated
+by $E_4$ and $\Delta$~\cite{Viazovska17,CKMRV17}. One verifiable taste of why 24 is
+special: the Leech theta series is not merely some weight-12 form~--- it is
+\begin{equation}\label{eq:theta}
+\Theta_{\Lambda_{24}}(q) \;=\; E_4^3 - 720\,\Delta
+\;=\; 1 + 196{,}560\,q^{2} + 16{,}773{,}120\,q^{3} + \cdots ,
+\end{equation}
+as the reader can check by multiplying out \eqref{eq:disc} (the $q^2$ coefficient,
+$179{,}280 + 720 \times 24 = 196{,}560$, is the kissing number itself). In dimensions 8
+and 24, packing theory and modular-form arithmetic are not analogous; they are the same
+arithmetic happening in two rooms.
+
+\textbf{Why not every dimension.} The interpolation needs a modular form with a simple
+zero at exactly the right point with exactly the right order, and the ring of available
+forms is generated by $E_4, E_6$ regardless of $d$~--- so the constraint is a rigid
+numerology between $d$, the weight $d/2$, and the roots of $\Delta$ and its kin. For
+$d \notin \{1,2,3,8,24\}$ the numerology has so far refused to cooperate, and there is
+growing (if informal) consensus that for most dimensions it always will. Making that
+consensus precise is work-package W3 of Section~\ref{sec:programme}.
+\end{interlude}
+
+\begin{aside}
+A historical footnote worth the ink: the dimension-24 paper was written in about a week.
+Cohn, Kumar and Miller had spent a decade sitting on numerical evidence that the Leech
+LP bound should be tight, and Radchenko and Viazovska's interpolation machinery turned
+that decade of hope into a theorem before the month was out~\cite{CKMRV17}. In a field
+where the Kepler conjecture took 401 years, a seven-day proof is a sociological anomaly:
+the bottleneck was never effort, it was the \emph{idea shape}.
+\end{aside}

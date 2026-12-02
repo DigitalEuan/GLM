@@ -1,0 +1,229 @@
+% ============ Section 8: Work programme + Coda ============
+\needspace{0.25\textheight}
+\section{A Work Programme and a Coda}\label{sec:programme}
+
+\subsection{Four work packages}
+
+A study earns the name by specifying what a research group should actually \emph{do}.
+Table~\ref{tab:wp} lays out four packages, ordered by dependency rather than ambition,
+and rebuilt around this study's strongest claim: certified geometric computation under
+explicit noise and cost constraints, with the Golay/Leech carrier as the concrete
+centre. Each package has a milestone (what counts as done) and a kill criterion (what
+counts as dead)~--- the same discipline we demand of the conjectures, and the same
+discipline that has already buried two of them.
+
+\begin{table}[htbp]
+\centering
+\caption{The Designed Dimensions work programme.}
+\label{tab:wp}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{4.9cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+WP & Title & Milestone & Kill criterion \\
+\midrule
+W1 & Formal verification &
+Lean formalisations of Propositions~\ref{prop:unbounded} and~\ref{prop:cube} (an
+inequality against a classical bound; an explicit construction) and of the Steiner core
+($\lambda_5 = 1$ on all $42{,}504$ five-subsets). &
+If formalisation stalls on depth rather than labour, the tags are downgraded and the
+ledger amended. \\
+\addlinespace
+W2 & Certified library; margin verification; the phantom hunt &
+Certificate library from the companion script; $\Psi^*_D$ certified for $d \le 32$ via
+semidefinite programming (Bachoc--Vallentin lineage~\cite{BachocVallentin08});
+Venkatesh constructions audited~\cite{Venkatesh13}; the phantom hunt: SDP upper bounds
+on $\Delta_{23}$ pushed toward $\pi^{12}/12!$ and $d{=}23$ lattice searches
+(Proposition~\ref{prop:conditional}); the first sortie flown
+(Section~\ref{subsec:hunt})~--- the radial-Laguerre SOS/SDP pipeline built, its
+Fourier identity verified to seven digits, and the float rung's walls diagnosed;
+consolidation re-diagnosed the ``degenerate cancellation ray'' as a formulation error
+(an exactly feasible ray would contradict Cohn--Elkies consistency), and the named
+next rung is now two-stepped: \emph{reproduce one published certificate} (rational
+Laguerre coefficients, prescribed roots, Sturm sign verification admitting
+even-multiplicity roots~\cite{CohnElkies03}), \emph{then} arbitrary-precision conic
+solving for new bounds; the reproduction rung has since flown \emph{and passed}~---
+all six gates green, certified bounds at $d = 1,2,3,4,8$, the parity law, the
+$d{=}23$ protocol gate unlocked (Section~\ref{subsec:certrep})~--- and the conic
+rung itself has since flown as the third sortie (Section~\ref{subsec:sortie3}):
+the search's optimum is now an exact rational vertex over GMP integers, every
+matched-degree bound it certifies tightened (by $12\%$ at $d{=}4$, $31\%$ at
+$d{=}3$), the certified frontier deepened ($d{=}1$ to $m{=}19$; $d{=}2$ deeper at
+$m{=}11$ than sortie-2 reached at $m{=}13$), the parity law confirmed empirically
+at even degrees $22$--$28$, and the certification wall measured (degree $\sim 21$
+at this sandbox's budget)~--- so the remaining gate between the pipeline and new
+$d{=}23$ bounds is exactly the pinned-contact construction or the SOS/SDP pass at
+degrees $25$--$40$; the fourth sortie then retired the float scout outright
+(Section~\ref{subsec:sortie4}): an exact rational simplex steers the search,
+cuts come from exact sign brackets, the Poisson gate is re-proved by rigorous
+rational intervals, RNS/CRT audits check every vertex, and six certificates were
+re-flown with zero floating-point operations~--- including a new deepest
+$d{=}1$ bound ($0.538432$ at $m{=}11$, beating the float-scouted engine) and a
+$d{=}23$ certificate at $m{=}13$ in ten seconds. &
+Intervals collapse to points for $d \le 32$: atlas complete. Phantom caught, or
+$\Delta_{23} < \Delta_{24}$ certified: the dilemma closes. No comparison possible under
+Definition~\ref{def:phi}: protocol redone. \\
+\addlinespace
+W3 & Magic-function hunting &
+Does any doubling geodesic space other than $\R^d$ admit a modular-form-certifiable
+LP-tight eigenfunction pair $\widehat{a} = a$, $\widehat{b} = -b$ with the required
+double zeros? &
+If the numerology of Interlude II refuses all designer spaces, Sense-3 optimality of
+$\{8, 24\}$ graduates from folklore to theorem-shaped evidence. \\
+\addlinespace
+W4 & Shape, tilings, and the two constants &
+Deficit quantification vs.\ modulus of convexity (C7b); ball-tiling classification;
+$p$-adic and Cantor channels (Lemma~\ref{lem:ultra} as toy model); both named constant
+hunts \emph{resolved one way in Attack E}: $\theta_{H^1} \ge \pi^2/(8\sqrt3)$ certified
+with the code-size ratio pinned in $[8/\sqrt3,\, 64/\pi^2]$ (Theorem~\ref{thm:h1pack}),
+and C8's floor proven in all dimensions with the plane exact at $2\sqrt{3}$
+(Theorem~\ref{thm:floor}); the filtration test flown within step 2 (Attack F):
+certified wins at $n = 1, \ldots, 9$, peak $16/5$ at $n = 4$, below par from $n = 10$
+(Table~\ref{tab:ladder}). &
+Ultrametric channels reduce to tree codes and deficit quantification stalls: honest
+survey. The kill clause fired: both constants fell and the C3/C6/C8 entries were
+rewritten in the same session. Residual triggers: an upper bound on $\theta_{H^1}$
+below the coin stack, a non-coin-stack engine certifying a win at any $n \ge 10$ of the
+filtration, or C8 attained in a new dimension: rewrite again. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The packages are deliberately interlocking: W1 makes the study's two falsifications and
+its carrier certificate machine-eternal, W2 turns the repaired margin question into an
+atlas and hunts the phantom record that Attack A conjured into obligation-land, W3
+attempts the only known route to Viazovska-strength optimality outside
+Euclidean space, and W4 develops the one designer family where we can compute
+everything while quantifying the deficit that Theorem~\ref{thm:venkov} promises~--- its
+two named constants already banked by Attack E, with the envelope questions
+(Question~\ref{openq:theta}) queued behind them. A group of two to four people could
+run W1 and W4 in parallel within a year; W2 and W3 are multi-year bets, and the study
+says so.
+
+\subsection{Prime levels and the $p$-adic lens}
+\label{subsec:primes}
+
+The consolidation said stop expanding, and this section obeys in spirit: it adds
+no new conjectures to the ledger. It records, in the study's own vocabulary,
+the two directions the referee's menu pushed hardest, because both are load-bearing
+for the work programme and both are cheaper to state honestly than to rediscover.
+
+\paragraph{Prime levels, and what they would buy.} The magic functions of
+dimensions 8 and 24 live on the full modular group; the referee's suggestion of
+prime-number roots moves the algebra to level-$p$ congruence subgroups
+$\Gamma_0(p)$, and the study already banked one profit of exactly this kind:
+Quebbemann's $2$-modular extremal lattice $\mathrm{Q}_{32}$, whose margin
+$\Psi \ge 14.53$ bits clears the Leech lattice's $13.98$ (Section~\ref{sec:margin}
+and Proposition~\ref{prop:unbounded}). The $p$-modular bootstrap for
+$p = 3, 5, 7$~--- $p$-modular lattices and their LP bounds~--- is W3-adjacent
+open ground, and the three-point LP bounds of Cohn, de Laat and
+Salmon~\cite{CohnDeLaatSalmon} sharpen the same envelope from the correlation
+side. What the study adds is the standard caution about odd dimensions: the
+interpolating form's weight is $k = d/2$, so $d = 5$ and $d = 7$ demand
+\emph{half-integral} weight~--- the metaplectic cover of
+$\mathrm{SL}_2(\mathbb{R})$, $\Gamma_0(4)$, and quadratic multiplier systems.
+The honest scope statement is this: the Shimura correspondence maps half-integral
+Hecke eigenvalues to integral ones at the level of Fourier coefficients and
+Galois representations; it does \emph{not} map radial Schwartz functions on
+$\mathbb{R}^d$ to radial Schwartz functions on $\mathbb{R}^{2d}$, so the
+tempting ``double the dimension to double the weight'' shortcut fails twice
+over~--- the product $\mathbb{R}^d \times \mathbb{R}^d$ codes on hypercylinders
+rather than spheres, and a product of single-variable factors puts its zero
+hypersurfaces on torus boundaries instead of radial contact double roots. The
+reflection that works is algebraic, not spatial.
+
+\paragraph{The $p$-adic lens.} The study's ultrametric lemma
+(Lemma~\ref{lem:ultra})~--- density $\Delta = 1$ at every scale, information
+density $\rho(X) = \log_2 m$ bits per halving on the $m$-ary tree~--- is the
+toy model of a machinery the literature has fully built
+\cite{Kozyrev02,VladimirovVolovichZelenov,Khrennikov}. On $\mathbb{Q}_p$ the
+balls are clopen, so Kozyrev's $p$-adic wavelets are compactly supported in
+\emph{both} time and frequency simultaneously~--- the exact alias-free
+behaviour the Heisenberg uncertainty principle forbids on $\mathbb{R}$~--- and
+the Vladimirov operator plays the Laplacian. The Bruhat--Tits tree $T_p$
+(the symmetric space of $\mathrm{PGL}_2(\mathbb{Q}_p)$) is a multiresolution
+lens with no edge overlap: walking a vertex is zooming one $p$-adic digit, and
+the boundary at infinity is $\mathbb{P}^1(\mathbb{Q}_p)$. And the adele ring
+bridges the two worlds the study keeps separate: Tate's factorisation makes the
+global Fourier transform a product of the archimedean piece and the local
+$p$-adic pieces, so the Euclidean channel and the $p$-adic channels are
+\emph{local factors of one adelic object}~--- a factorisation of transforms,
+which is a bridge for identities and explicitly not yet a transfer of packing
+constants. The W4 clause on $p$-adic and Cantor channels stands, upgraded from
+toy model to installed literature: what the study's certification discipline
+adds is the demand that any adelic packing comparison print its
+Haar-normalisation contract exactly as Remark~\ref{rem:normcontract} does for
+the Heisenberg group.
+
+\subsection{The consolidation; and the coda}
+
+A referee's instruction closed this pass, and it is recorded here as the programme's
+operating rule: \emph{stop expanding; consolidate proofs and definitions.} The study
+keeps three results as central~--- the two falsifications (Proposition~\ref{prop:unbounded}
+and Proposition~\ref{prop:cube}), the independently verified carrier computation
+(Section~\ref{sec:computation}), and the tile-volume lower bound
+(Theorem~\ref{thm:floor})~--- and treats the Heisenberg construction as a separate,
+promising packing result until its comparison protocol is repaired: the Kor\'anyi
+packing stands (Theorem~\ref{thm:h1pack}), its geodesic headline is withdrawn
+(Corollary~\ref{cor:nongeodesic}), its cross-space ratio is labelled conditional on
+the stated normalisation (Remark~\ref{rem:normcontract}), and the Carnot--Carath\'eodory
+comparison is a fresh experiment with explicit inclusions. And the consolidation's one
+prescribed computation has already been executed: the certificate-reproduction
+sequence that the SDP re-diagnosis made mandatory flew gate by gate and passed in
+full (Section~\ref{subsec:certrep})~--- the programme shrinking before it grows,
+exactly as instructed. The next publication is
+planned accordingly: \emph{Section~\ref{sec:computation} becomes the main paper}~---
+evenness and unimodularity, the exhibited shell, and the modular-form coefficient
+comparison form a certification chain compact enough to be the whole story~--- with
+the attacks and the programme as companions.
+
+The commissioning question asked whether we could prove, once and for all, that
+dimension 24 is optimal~--- and, if not, whether we could build dimensions of our own
+that are optimal by design. The honest answers have changed since our first draft, and
+they have changed in the direction of less magic and more mathematics. Dimension 24 is
+proven optimal in the only sense in which a single dimension can be: nothing in
+$\R^{24}$ packs better than the Leech lattice, by a proof that will not expire. Whether
+24 is optimal \emph{among} dimensions was our conjecture; it is false as stated, the
+margin it guarded is unbounded, and what survives is a finite, certified question about
+$\Psi^*_D$. And dimensions of our own can indeed be built~--- but perfection does not
+cost geodesy, as we first believed; it costs \emph{roundness}, which is a different and
+more interesting price.
+
+The revised central claim of this study is therefore the following. \emph{Designed
+geometry changes both the shape of confusion regions and the structure of computation.
+We separate these effects~--- geometry, noise, resource, performance~--- falsify two
+overbroad optimality conjectures by their own kill criteria, build an exact
+Golay--Leech computation with independently checkable correctness and explicitly
+bounded noise tolerance, and then turn the same discipline on the survivors: one
+audited staircase whose only riser lands on 24 and conscripts a phantom
+twenty-three-dimensional record, one tiling duality proving that coding constants are
+packing constants and that perfection is code-neutral for the right ball, one
+currency declared load-bearing, one entropy identity fixing the Gaussian--uniform
+exchange rate between decibels and bits~--- a noise-object calculation, deliberately
+not a capacity claim~--- and, in the closing attack, one tile floor proven in every
+dimension under its containment hypothesis (no tiling norm whose unit ball contains
+the Euclidean unit ball ever beats the Euclidean benchmark; the plane's floor is
+exactly $2\sqrt3$), one certified constant-factor win for an explicit Kor\'anyi-ball
+packing in a doubling homogeneous metric space, earned by a stack whose balls touch
+at gauge distance $\sqrt2$ and stated under a declared normalisation contract, and
+one filtration test flown: the certified advantage survives nine rungs of $H_n$
+(peaking at $16/5$, with $\E_8$ itself riding the stack) and dies at the tenth,
+stripped by the same staircase whose only riser lands on 24~--- disjointness lifts
+through the filtration, but density does not.} The progression is deliberate: repair the definitions, publish the
+counterexamples, certify the carrier computation, measure robustness and cost against
+a conventional decoder, then attack the survivors with the same weapons. Every next
+claim the programme makes is something its code and its Lean development can actually
+earn.
+
+Every object in this paper~--- Kepler's cannonballs, $\E_8$'s 240 kisses, the Leech
+lattice's 196{,}560, the perfect $[23,12,7]$ code and its extended sibling with its
+six-way ties, the magic functions of 2016~--- is a negotiation between two perfections:
+the combinatorial perfection of the tiling and the geometric perfection of continuous
+space. The negotiation is subtler than we first drew it: the cube tilings show the deal
+closes in geodesic space if the balls are willing to be polytopes; the round balls show
+what fee roundness charges; and the Golay certificate shows the most valuable commodity
+in the exchange is not perfection but \emph{accountable ambiguity}~--- error models
+that say exactly when they know, and hand you the branch list when they do not. This
+study has tried for the other half of the bible's famous half-truth: a few theorems
+proved in full, two conjectures killed by their own criteria, one computation certified
+end to end, and a programme any reader with a laptop can begin to kill. That is what a
+study can prove indefinitely~--- not a conclusion, but a method that refuses to stop.

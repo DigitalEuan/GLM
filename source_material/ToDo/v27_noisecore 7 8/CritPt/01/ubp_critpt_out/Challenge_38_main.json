@@ -1,0 +1,162 @@
+{
+  "problem_id": "Challenge_38_main",
+  "fp_vector": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1
+  ],
+  "fp_sw": 8,
+  "fp_lattice": "Octad",
+  "fp_nrci": "403444893430547524070884368918423718209681608902836667575630/529214943424193212713164429654199740969412272217383116120321",
+  "signals": [],
+  "key_numbers": [
+    0,
+    2,
+    3,
+    4,
+    1
+  ],
+  "kb_hits": [
+    {
+      "ubp_id": "LAW_ELEMENT_ARCHITECTURE_001",
+      "lexicon": "[Law of the 12-Dimensional Elemental Manifold], [The definitive 12-dimensional mapping protocol for elemental information. This law establis",
+      "tags": [
+        "12D",
+        "ARCHITECTURE",
+        "ELEMENTS",
+        "HARDENED",
+        "IMPERATIVE",
+        "LOGIC",
+        "MAPPING",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "VERIFIED"
+      ],
+      "resonance": "3/4",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_ONTOLOGICAL_FRICTION_001",
+      "lexicon": "[Law of Ontological Friction (The Shaving)], [Defines the geometric discrepancy between the 24-bit substrate and the ideal 2pi circle as the",
+      "tags": [
+        "FRICTION",
+        "HARDENED",
+        "IMPERATIVE",
+        "MOG",
+        "OBSERVER",
+        "ONTOLOGY",
+        "PHYSICS",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "161/240",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_FORCE_003",
+      "lexicon": "[The Law of the Weak Horizon (Layer-Crossing)], [The Weak Force is the computational overhead of inter-layer information transfer; the Z-bos",
+      "tags": [
+        "GOLAY_RADIUS",
+        "HARDENED",
+        "IMPERATIVE",
+        "PHYSICS",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "V4.2.6",
+        "WEAK_FORCE",
+        "W_BOSON",
+        "Z_BOSON"
+      ],
+      "resonance": "161/240",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "ELEM_Ac_089",
+      "lexicon": "[Element: Actinium (Ac)], [Actinium (Z=89). A Solid (Phase 3) with FCC/Cubic potential. Valence 2. Tension: 8. An f-block element, deep orbi",
+      "tags": [
+        "ACTINIDE",
+        "ACTINIUM",
+        "ELEMENT",
+        "HARDENED",
+        "PERIOD_7",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "51/80",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    }
+  ],
+  "kernel_type": "formula",
+  "kernel": "import sympy as sp\n\nT, U = sp.symbols('T U')\n\ndef answer(T):\n    \"\"\"\n    Return the temperature dependence of the energy phase space integral in SymPy format.\n\n    Inputs\n    ----------\n    T: sympy.S",
+  "ubp_directive": "# Problem setup: The Hamiltonian for the Hatsugai-Kohmoto (HK) model is $$ H = \\sum_{k,\\sigma} (\\varepsilon_k-\\mu) n_{k \\sigma} + U \\sum_{k}n_{k \\uparrow} n_{k \\downarrow}. $$ The first term represents the non-interacting part, which corresponds to a non-interacting band $0<\\vare  [nums: [0, 2, 3, 4, 1]]",
+  "bridge_result": {
+    "agreement": "UBP_ONLY",
+    "ubp_solved": true,
+    "oracle_solved": false,
+    "canonical": "2",
+    "ubp_mode": "TopologicalALU Addition (Topo-Golay)",
+    "oracle_mode": "Oracle Fail",
+    "ubp_native_sniff": {
+      "probes": [
+        {
+          "n": 0,
+          "prime": false,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 2,
+          "prime": true,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 3,
+          "prime": true,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 4,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 1,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        }
+      ]
+    }
+  },
+  "answer_body": "    # UBP \u00d7 CritPt: real-system attempt\n    # Lattice class : Octad\n    # NRCI (problem): 0.6814\n    # Agreement     : UBP_ONLY\n    # Output arity  : 1\n    # Top KB hits   : LAW_ELEMENT_ARCHITECTURE_001, LAW_ONTOLOGICAL_FRICTION_001, LAW_FORCE_003\n    return 2",
+  "seconds": "18791/500000"
+}

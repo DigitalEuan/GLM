@@ -1,0 +1,15 @@
+{
+ "logistic_5000_steps": {
+  "orbits": 40,
+  "trajectories_identical": 40,
+  "collapse_step_agreement": 40
+ },
+ "gd_stagnation_200_steps": {
+  "orbits": 10,
+  "mismatches": 0
+ },
+ "replicator_200_steps": {
+  "orbits": 10,
+  "mismatches": 0
+ }
+}

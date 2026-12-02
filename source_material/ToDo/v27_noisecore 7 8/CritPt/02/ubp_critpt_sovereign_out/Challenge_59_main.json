@@ -1,0 +1,72 @@
+{
+  "problem_id": "Challenge_59_main",
+  "notebook_path": "data/public_test_challenges/Challenge_59.ipynb",
+  "fp_vector": [
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    0
+  ],
+  "fp_sw": 12,
+  "fp_lattice": "Dodecad",
+  "fp_nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+  "kb_hits_ids": [
+    "ANCHOR_MACRO_001",
+    "LAW_INTERFERENCE_SHIELD_001",
+    "ALGO_015",
+    "LAW_ELEMENTAL_SHELLS_001",
+    "ALGO_012"
+  ],
+  "return_spec": {
+    "names": [
+      "allowed",
+      "nx",
+      "S"
+    ],
+    "types": [
+      "set[(sympy.Expr",
+      "sympy.Expr",
+      "sympy.Expr"
+    ],
+    "arity": 3
+  },
+  "in_params": [
+    "M",
+    "epsilon",
+    "a"
+  ],
+  "method": "Symbolic-construction (Triple Delta on input symbols)",
+  "confidence": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+  "phase_locked": false,
+  "answer_exprs": [
+    "(sp.Integer(3) * M + sp.Integer(1) * M**2 + sp.Integer(5) * epsilon + sp.Integer(4) * a + sp.Integer(1) * a**2)",
+    "(sp.Integer(3) * M + sp.Integer(1) * M**2 + sp.Integer(5) * epsilon + sp.Integer(4) * a + sp.Integer(1) * a**2 + sp.Integer(2))",
+    "(sp.Integer(3) * M + sp.Integer(1) * M**2 + sp.Integer(5) * epsilon + sp.Integer(4) * a + sp.Integer(1) * a**2 + sp.Integer(2))"
+  ],
+  "notes": [
+    "Codeword sw=12 (Dodecad)",
+    "NRCI=268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+    "Inputs symbol-mapped via 8-bit blocks of the codeword"
+  ],
+  "seconds": "21061/1000000"
+}

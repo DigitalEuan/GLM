@@ -1,0 +1,62 @@
+{
+  "problem_id": "Challenge_48_main",
+  "notebook_path": "data/public_test_challenges/Challenge_48.ipynb",
+  "fp_vector": [
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1
+  ],
+  "fp_sw": 12,
+  "fp_lattice": "Dodecad",
+  "fp_nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+  "kb_hits_ids": [
+    "REACTION_CELLULAR_RESPIRATION_001",
+    "LAW_SEMANTIC_CHORD_001",
+    "LAW_KERNEL_V2_1_1",
+    "LAW_ZETA_INVERSE_RESONANCE_001",
+    "LAW_COMP_HRHF_001"
+  ],
+  "return_spec": {
+    "names": [
+      "F_eta"
+    ],
+    "types": [
+      "float"
+    ],
+    "arity": 1
+  },
+  "in_params": [],
+  "method": "Lattice-Snap numeric (phase-locked)",
+  "confidence": "1/1",
+  "phase_locked": true,
+  "answer_exprs": [
+    "1.0"
+  ],
+  "notes": [
+    "Selected n=1 via NoiseRegisterV3 Lattice Snap",
+    "NRCI=1/1",
+    "Candidates probed: 21"
+  ],
+  "seconds": "2473/125000"
+}

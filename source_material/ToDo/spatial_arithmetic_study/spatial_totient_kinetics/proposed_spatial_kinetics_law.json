@@ -1,0 +1,52 @@
+{
+  "7e93cfd9103c87289d0a46629a2ed646468c54567f91f0cc489d507d6c1b2984": {
+    "ubp_id": "LAW_SPATIAL_TOTIENT_KINETICS_001",
+    "lexicon": "Law of Totient Sub-Cycle Kinetics, The principle that the internal loop structure of a regular N-gon is an exact topological function C(N) = floor(N/2) - phi(N)/2. Spatial addition reactions A + B = C conserve, bind, or release sub-cycles according to the Totient Defect Equation, where Exothermic reactions (Delta C < 0) release bound loop potential as macro-spatial relaxation.",
+    "math": "C(N)=floor(N/2)-phi(N)/2|DeltaC=OddPair+(phi(A)+phi(B)-phi(A+B))/2",
+    "atlas": {
+      "hierarchy": "IMPERATIVE.SPATIAL_ARITHMETIC",
+      "vector": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+      "nrci_score": 0.68138,
+      "tax": "125770049993645688642280060735776022759730663314546448544691/26896326228703168271392291261228247880645440593522444505042",
+      "weight": 12,
+      "tilt": 136.5444
+    },
+    "tags": [
+      "CLOSED_FORM",
+      "HARDENED",
+      "IMPERATIVE",
+      "KINETICS",
+      "SOP_002",
+      "SPATIAL_ARITHMETIC",
+      "TOPOLOGICAL_V8",
+      "TOTIENT"
+    ],
+    "fingerprint": "7e93cfd9103c87289d0a46629a2ed646468c54567f91f0cc489d507d6c1b2984"
+  }
+}

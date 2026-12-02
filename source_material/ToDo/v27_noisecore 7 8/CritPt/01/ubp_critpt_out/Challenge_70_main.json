@@ -1,0 +1,157 @@
+{
+  "problem_id": "Challenge_70_main",
+  "fp_vector": [
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1
+  ],
+  "fp_sw": 16,
+  "fp_lattice": "Hexadecad",
+  "fp_nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506",
+  "signals": [],
+  "key_numbers": [
+    4,
+    2,
+    0,
+    11,
+    3
+  ],
+  "kb_hits": [
+    {
+      "ubp_id": "LAW_BARNES_WALL_256_001",
+      "lexicon": "[Law: The 256D Macro-State], The 256-dimensional Barnes-Wall lattice (BW_256) is the computational sweet spot for macro-state entanglement. ",
+      "tags": [
+        "BARNES_WALL",
+        "ENTANGLEMENT",
+        "HARDENED",
+        "MACRO_STATE",
+        "SHA256",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "403/480",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "LAW_PHYSICS_STRONG_SNAP_001",
+      "lexicon": "[Law of the Strong Interaction (Lattice Snap)], [The vacuum exerts an active 'Strong Force' on any state within the correction radius (d <= ",
+      "tags": [
+        "ANNIHILATION",
+        "HARDENED",
+        "IMPERATIVE",
+        "MATTER",
+        "PHYSICS",
+        "SNAP",
+        "SOP_002",
+        "STRONG_FORCE",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "337/480",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_GAMMA_SEPARATOR_001",
+      "lexicon": "Law of Topological Shear (The Gamma Separator), The geometric proof that 100% of prime numbers exhibit a Topological Shear (Gamma) > 0.008 w",
+      "tags": [
+        "GAMMA",
+        "HARDENED",
+        "PRIMES",
+        "SHEAR",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "TOPOLOGY"
+      ],
+      "resonance": "107/160",
+      "nrci": "1613779573722190096283537475673694872838726435611346670302520/2494169923677709916779497900824127032156841078813171810115357"
+    },
+    {
+      "ubp_id": "LAW_QUANTUM_SNAP_001",
+      "lexicon": "[Law of Quantum-Geometric Collapse], [Measurement is the resolution of geometric ambiguity. A superposition state (Psi) is a high-entropy ve",
+      "tags": [
+        "COLLAPSE",
+        "HARDENED",
+        "IMPERATIVE",
+        "LOGIC",
+        "MEASUREMENT",
+        "QUANTUM",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "21/32",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    }
+  ],
+  "kernel_type": "formula",
+  "kernel": "def answer():\n    r\"\"\"\n    Return the value of $\\text{tr}(N^{\\otimes n}\\psi^{\\otimes 4})$.\n\n    Inputs\n    ----------\n    None\n\n    Outputs\n    ----------\n    trace: float, $\\text{tr}(N^{\\otimes n}\\ps",
+  "ubp_directive": "# Problem setup: Put $4n$ qubits on a lattice of $n$ rows and $4$ columns. Let $N:=\\int_{U(2)}U^{\\otimes 4}(S\\otimes S)(U^\\dagger)^{\\otimes 4}dU$ act on the $4$-qubit space of each row, where $S=|00\\rangle\\langle00|+|11\\rangle\\langle11|$, and $|\\psi\\rangle$ is a pure state on the  [nums: [4, 2, 0, 11, 3]]",
+  "bridge_result": {
+    "agreement": "CONFLICT",
+    "ubp_solved": true,
+    "oracle_solved": true,
+    "canonical": "[0]",
+    "ubp_mode": "TopologicalALU Power (Topo-Power (NRCI=1.0000))",
+    "oracle_mode": "Oracle SymPy (general solve)",
+    "ubp_native_sniff": {
+      "probes": [
+        {
+          "n": 4,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 2,
+          "prime": true,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 0,
+          "prime": false,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 11,
+          "prime": true,
+          "sw": 8,
+          "lattice": "Octad",
+          "nrci": "403444893430547524070884368918423718209681608902836667575630/529214943424193212713164429654199740969412272217383116120321"
+        },
+        {
+          "n": 3,
+          "prime": true,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        }
+      ]
+    }
+  },
+  "answer_body": "    # UBP \u00d7 CritPt: real-system attempt\n    # Lattice class : Hexadecad\n    # NRCI (problem): 0.616\n    # Agreement     : CONFLICT\n    # Output arity  : 1\n    # Top KB hits   : LAW_BARNES_WALL_256_001, LAW_PHYSICS_STRONG_SNAP_001, LAW_GAMMA_SEPARATOR_001\n    return [0]",
+  "seconds": "16583/1000000"
+}

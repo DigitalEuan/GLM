@@ -1,0 +1,273 @@
+{
+  "conservation": {
+    "xor_parity_conservation": {
+      "pass": 19900,
+      "total": 19900,
+      "rate": 1.0
+    },
+    "xor_weight_mod2_conservation": {
+      "pass": 19900,
+      "total": 19900,
+      "rate": 1.0
+    },
+    "and_mass_defect": {
+      "mean": 17.833469387755102,
+      "min": 12,
+      "max": 24,
+      "distribution": {
+        "12": 3,
+        "14": 60,
+        "16": 305,
+        "18": 552,
+        "20": 279,
+        "22": 25,
+        "24": 1
+      },
+      "always_positive": true
+    }
+  },
+  "thermodynamics": {
+    "boltzmann": {
+      "kT": 3.1851041294880775,
+      "mean_mass": 12.034,
+      "energy_nrci": {
+        "0": {
+          "mean_nrci": 0.6595732986749354,
+          "count": 3
+        },
+        "1": {
+          "mean_nrci": 0.6896819364492871,
+          "count": 24
+        },
+        "2": {
+          "mean_nrci": 0.6837082226059893,
+          "count": 68
+        },
+        "3": {
+          "mean_nrci": 0.6911649896947187,
+          "count": 267
+        },
+        "4": {
+          "mean_nrci": 0.6835903029576427,
+          "count": 588
+        },
+        "5": {
+          "mean_nrci": 0.6816742147552042,
+          "count": 945
+        },
+        "6": {
+          "mean_nrci": 0.683520396233469,
+          "count": 1158
+        },
+        "7": {
+          "mean_nrci": 0.6821096359593898,
+          "count": 941
+        },
+        "8": {
+          "mean_nrci": 0.685277938749786,
+          "count": 601
+        },
+        "9": {
+          "mean_nrci": 0.6843969860862436,
+          "count": 306
+        },
+        "10": {
+          "mean_nrci": 0.6873792643672424,
+          "count": 79
+        },
+        "11": {
+          "mean_nrci": 0.6846039332637597,
+          "count": 19
+        },
+        "12": {
+          "mean_nrci": 0.7195924876565641,
+          "count": 1
+        }
+      },
+      "energy_counts": {
+        "0": 3,
+        "1": 24,
+        "2": 68,
+        "3": 267,
+        "4": 588,
+        "5": 945,
+        "6": 1158,
+        "7": 941,
+        "8": 601,
+        "9": 306,
+        "10": 79,
+        "11": 19,
+        "12": 1
+      },
+      "mean_residual": 1.4695249672410349,
+      "fit_quality": "POOR"
+    }
+  },
+  "phase_transitions": {
+    "closure_rates": {
+      "4": 1.0,
+      "6": 1.0,
+      "8": 1.0,
+      "10": 1.0,
+      "12": 1.0,
+      "14": 0.24653061224489795,
+      "16": 0.0783673469387755,
+      "18": 0.02857142857142857,
+      "20": 0.02040816326530612,
+      "22": 0.012244897959183673,
+      "24": 0.005714285714285714
+    },
+    "max_discontinuity": {
+      "value": 0.7534693877551021,
+      "at_dimension": "12-14"
+    },
+    "is_phase_transition": true
+  },
+  "symmetry_breaking": {
+    "codeword_quadrants": {
+      "HHH": 972,
+      "HHL": 687,
+      "HLH": 687,
+      "HLL": 262,
+      "LHH": 687,
+      "LHL": 262,
+      "LLH": 262,
+      "LLL": 277
+    },
+    "random_quadrants": {
+      "HHH": 2620,
+      "HHL": 1426,
+      "HLH": 1486,
+      "HLL": 868,
+      "LHH": 1475,
+      "LHL": 837,
+      "LLH": 815,
+      "LLL": 473
+    },
+    "chi2_codeword": 1066.796875,
+    "chi2_random": 2498.9152,
+    "symmetry_broken": true,
+    "quadrant_preferences": {
+      "LLL": {
+        "codeword_frac": 0.067626953125,
+        "random_frac": 0.0473,
+        "ratio": 1.4297453091966172
+      },
+      "LLH": {
+        "codeword_frac": 0.06396484375,
+        "random_frac": 0.0815,
+        "ratio": 0.784844708588957
+      },
+      "HHH": {
+        "codeword_frac": 0.2373046875,
+        "random_frac": 0.262,
+        "ratio": 0.9057430820610687
+      },
+      "LHL": {
+        "codeword_frac": 0.06396484375,
+        "random_frac": 0.0837,
+        "ratio": 0.7642155764635604
+      },
+      "HLH": {
+        "codeword_frac": 0.167724609375,
+        "random_frac": 0.1486,
+        "ratio": 1.1286985826043068
+      },
+      "HLL": {
+        "codeword_frac": 0.06396484375,
+        "random_frac": 0.0868,
+        "ratio": 0.7369221630184332
+      },
+      "LHH": {
+        "codeword_frac": 0.167724609375,
+        "random_frac": 0.1475,
+        "ratio": 1.137115995762712
+      },
+      "HHL": {
+        "codeword_frac": 0.167724609375,
+        "random_frac": 0.1426,
+        "ratio": 1.1761894065568022
+      }
+    }
+  },
+  "topology": {
+    "perturbation": {
+      "1": {
+        "still_codeword": 0,
+        "total": 200,
+        "mean_min_distance": 6.94,
+        "mean_weight_change": -0.07
+      },
+      "2": {
+        "still_codeword": 0,
+        "total": 200,
+        "mean_min_distance": 6.24,
+        "mean_weight_change": -0.21
+      },
+      "3": {
+        "still_codeword": 0,
+        "total": 200,
+        "mean_min_distance": 6.12,
+        "mean_weight_change": -0.14
+      },
+      "4": {
+        "still_codeword": 0,
+        "total": 200,
+        "mean_min_distance": 6.09,
+        "mean_weight_change": 0.03
+      }
+    },
+    "self_duality": {
+      "pass": 4950,
+      "total": 4950,
+      "is_self_dual": true
+    }
+  },
+  "forbidden_zone": {
+    "weight_distribution": {
+      "0": 1,
+      "8": 759,
+      "12": 2576,
+      "16": 759,
+      "24": 1
+    },
+    "forbidden_weights": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      9,
+      10,
+      11,
+      13,
+      14,
+      15,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "wt2_forbidden": true,
+    "wt4_forbidden": true,
+    "gap": {
+      "start": 1,
+      "end": -1,
+      "size": -1
+    },
+    "collision_products": {
+      "0": 48,
+      "2": 718,
+      "4": 459
+    },
+    "collision_forbidden": [
+      2,
+      4
+    ]
+  }
+}

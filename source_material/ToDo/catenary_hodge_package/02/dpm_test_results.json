@@ -1,0 +1,309 @@
+{
+  "hexacode": {
+    "n_codewords": 64,
+    "expected": 64,
+    "weight_enumerator": {
+      "0": 1,
+      "4": 45,
+      "6": 18
+    },
+    "expected_we": {
+      "0": 1,
+      "4": 45,
+      "6": 18
+    },
+    "we_correct": true,
+    "min_distance": 4,
+    "expected_d": 4,
+    "d_correct": true,
+    "linear": true,
+    "scalar_closed": true,
+    "generator_matrix": [
+      [
+        1,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        0,
+        1,
+        2,
+        3
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        3,
+        2
+      ]
+    ],
+    "all_pass": true
+  },
+  "mog_bridge": {
+    "hexacode_codewords": 64,
+    "mog_in_golay": 1,
+    "unique_mog_vectors": 64,
+    "round_trip_ok": 1,
+    "round_trip_fail": 0,
+    "golay_mog_aligned": 2,
+    "lossless": false
+  },
+  "macwilliams": {
+    "identity_holds": true,
+    "count_check_W1_eq_2k": true,
+    "W_1": 4096,
+    "expected_2k": 4096,
+    "test_points": [
+      {
+        "x": "1/2",
+        "lhs": 4.605331480503082,
+        "rhs": 4.605331480503082,
+        "exact_match": true
+      },
+      {
+        "x": "1",
+        "lhs": 4096.0,
+        "rhs": 4096.0,
+        "exact_match": true
+      },
+      {
+        "x": "2",
+        "lhs": 77264641.0,
+        "rhs": 77264641.0,
+        "exact_match": true
+      },
+      {
+        "x": "-1/2",
+        "lhs": 4.605331480503082,
+        "rhs": 4.605331480503082,
+        "exact_match": true
+      },
+      {
+        "x": "1/10",
+        "lhs": 1.0000075925760759,
+        "rhs": 1.0000075925760759,
+        "exact_match": true
+      },
+      {
+        "x": "3",
+        "lhs": 316475969536.0,
+        "rhs": 316475969536.0,
+        "exact_match": true
+      },
+      {
+        "x": "7/3",
+        "lhs": 1332054404.3467228,
+        "rhs": 1332054404.3467228,
+        "exact_match": true
+      },
+      {
+        "x": "1/3",
+        "lhs": 1.1205484152939875,
+        "rhs": 1.1205484152939875,
+        "exact_match": true
+      },
+      {
+        "x": "5/2",
+        "lhs": 5474597972.164621,
+        "rhs": 5474597972.164621,
+        "exact_match": true
+      }
+    ]
+  },
+  "macwilliams_at_Y": {
+    "Y_value": 0.26467543040452696,
+    "macwilliams_at_Y": {
+      "lhs": 1.0185838168603076,
+      "rhs": 1.0185838168603076,
+      "ratio": 1.0,
+      "ratio_is_1": true
+    },
+    "power_tests": [
+      {
+        "k": 1,
+        "x": "Y^1",
+        "lhs": 1.0185838168603076,
+        "rhs": 1.0185838168603076,
+        "ratio": 1.0,
+        "ratio_is_1": true
+      },
+      {
+        "k": 2,
+        "x": "Y^2",
+        "lhs": 1.0000004402458997,
+        "rhs": 1.0000004402458997,
+        "ratio": 1.0,
+        "ratio_is_1": true
+      },
+      {
+        "k": 3,
+        "x": "Y^3",
+        "lhs": 1.0000000000106015,
+        "rhs": 1.0000000000106015,
+        "ratio": 1.0,
+        "ratio_is_1": true
+      },
+      {
+        "k": 4,
+        "x": "Y^4",
+        "lhs": 1.0000000000000002,
+        "rhs": 1.0000000000000002,
+        "ratio": 1.0,
+        "ratio_is_1": true
+      },
+      {
+        "k": 6,
+        "x": "Y^6",
+        "lhs": 1.0,
+        "rhs": 1.0,
+        "ratio": 1.0,
+        "ratio_is_1": true
+      },
+      {
+        "k": 8,
+        "x": "Y^8",
+        "lhs": 1.0,
+        "rhs": 1.0,
+        "ratio": 1.0,
+        "ratio_is_1": true
+      },
+      {
+        "k": 12,
+        "x": "Y^12",
+        "lhs": 1.0,
+        "rhs": 1.0,
+        "ratio": 1.0,
+        "ratio_is_1": true
+      }
+    ],
+    "verdict": "MacWilliams identity is a THEOREM \u2014 it holds at all points by construction. The question is whether physical constants SELECT specific points."
+  },
+  "hexacode_macwilliams": {
+    "identity_holds": false,
+    "count_check_W1_eq_2k": false,
+    "W_1": 64,
+    "expected_2k": 8,
+    "test_points": [
+      {
+        "x": "1/2",
+        "lhs": 4.09375,
+        "rhs": 2.25,
+        "exact_match": false
+      },
+      {
+        "x": "1",
+        "lhs": 64.0,
+        "rhs": 8.0,
+        "exact_match": false
+      },
+      {
+        "x": "2",
+        "lhs": 1873.0,
+        "rhs": 144.0,
+        "exact_match": false
+      },
+      {
+        "x": "-1/2",
+        "lhs": 4.09375,
+        "rhs": 32.75,
+        "exact_match": false
+      },
+      {
+        "x": "1/10",
+        "lhs": 1.004518,
+        "rhs": 5.882768,
+        "exact_match": false
+      },
+      {
+        "x": "3",
+        "lhs": 16768.0,
+        "rhs": 2096.0,
+        "exact_match": false
+      },
+      {
+        "x": "7/3",
+        "lhs": 4239.802469135802,
+        "rhs": 381.6406035665295,
+        "exact_match": false
+      },
+      {
+        "x": "1/3",
+        "lhs": 1.5802469135802468,
+        "rhs": 2.8751714677640603,
+        "exact_match": false
+      },
+      {
+        "x": "5/2",
+        "lhs": 6153.34375,
+        "rhs": 604.25,
+        "exact_match": false
+      }
+    ]
+  },
+  "weight_relationship": {
+    "hexacode_mog_weights": {
+      "0": 1,
+      "8": 45,
+      "12": 18
+    },
+    "golay_full_weights": {
+      "0": 1,
+      "8": 759,
+      "12": 2576,
+      "16": 759,
+      "24": 1
+    },
+    "hexacode_subcode_size": 64,
+    "golay_full_size": 4096,
+    "ratio": "64/4096 = 1/64 = 2^(12-6) = 2^(k_hexacode)"
+  },
+  "information_sets": {
+    "n_tested": 200,
+    "n_info_sets": 105,
+    "fraction": 0.525
+  },
+  "framework": {
+    "method_1_information_set": {
+      "description": "Restrict codeword to k coordinates that form an information set",
+      "source_dim": 12,
+      "target_dim": 24,
+      "map": "E: GF(2)^12 \u2192 GF(2)^24 (encoding)",
+      "inverse": "P: GF(2)^24 \u2192 GF(2)^12 (restriction to info set)",
+      "preserves": "Information content (bijective on codewords)",
+      "lossless": true,
+      "status": "PROVEN",
+      "constraint": "Must select an information set (not all 12-subsets work)",
+      "fraction_of_subsets_that_work": "~50% (Golay is not MDS)"
+    },
+    "method_2_hexacode_mog": {
+      "description": "Map between GF(4)^6 and GF(2)^24 via the Miracle Octad Generator",
+      "source_dim": 6,
+      "target_dim": 24,
+      "effective_source_bits": 12,
+      "map": "MOG: GF(4)^6 \u2192 GF(2)^24",
+      "inverse": "Inverse MOG: GF(2)^24 \u2192 GF(4)^6 (for MOG-aligned codewords)",
+      "preserves": "Algebraic structure (linear code over GF(4) \u2194 linear code over GF(2))",
+      "lossless": true,
+      "status": "PROVEN",
+      "constraint": "Only works for MOG-aligned Golay codewords (not all 4096)",
+      "key_identity": "6 columns \u00d7 4 rows = 24, 3 info symbols \u00d7 4 bits = 12"
+    },
+    "method_3_macwilliams": {
+      "description": "Weight enumerator determines dual weight enumerator via functional equation",
+      "source": "W(x) = \u03a3 A\u1d62 x\u2071 (weight enumerator of code C)",
+      "target": "W*(x) = (1/2^k)(1+x)^n W((1-x)/(1+x)) (weight enumerator of C\u22a5)",
+      "preserves": "Weight distribution (exact algebraic identity)",
+      "lossless": true,
+      "status": "PROVEN",
+      "constraint": "For self-dual codes, W = W* (fixed point of transform)",
+      "physical_interpretation": "Conservation law for the code's weight structure"
+    }
+  }
+}

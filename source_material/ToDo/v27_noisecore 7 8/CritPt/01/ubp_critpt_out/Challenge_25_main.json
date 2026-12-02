@@ -1,0 +1,234 @@
+{
+  "problem_id": "Challenge_25_main",
+  "fp_vector": [
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1
+  ],
+  "fp_sw": 16,
+  "fp_lattice": "Hexadecad",
+  "fp_nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506",
+  "signals": [
+    "particle quantum field"
+  ],
+  "key_numbers": [
+    10,
+    1232,
+    2,
+    1,
+    5,
+    16,
+    200,
+    30
+  ],
+  "kb_hits": [
+    {
+      "ubp_id": "PARTICLE_QUARK_DOWN_001",
+      "lexicon": "[Particle: Down Quark], [The down quark is a first-generation quark with charge -1/3 and mass ~4.7 MeV. Together with the up quark it forms ",
+      "tags": [
+        "FERMION",
+        "FIRST_GENERATION",
+        "HARDENED",
+        "QUARK",
+        "SOP_002",
+        "STANDARD_MODEL",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "27/32",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "PARTICLE_PROTON_001",
+      "lexicon": "[Particle: Proton], [The proton is a stable baryon composed of two up quarks and one down quark (uud), bound by the strong force via gluons.",
+      "tags": [
+        "BARYON",
+        "HADRON",
+        "HARDENED",
+        "NUCLEUS",
+        "SOP_002",
+        "STABLE",
+        "STANDARD_MODEL",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "25/32",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "LAW_SEMANTIC_RESONANCE_001",
+      "lexicon": "[Law: Semantic Resonance], Defines the closure of the Lexical Gap via Triple Delta synthesis. A semantic operator (Word) is the XOR differen",
+      "tags": [
+        "ALGORITHM",
+        "HARDENED",
+        "LANGUAGE",
+        "RESONANCE",
+        "SOP_002",
+        "SOP_004",
+        "TOPOLOGICAL_V8",
+        "TRIPLE_DELTA"
+      ],
+      "resonance": "25/32",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "LAW_TIME_CYCLE_001",
+      "lexicon": "[The Law of the Long Count], [Periodicity is a function of rational resonance. 'Chaos' is simply a deterministic cycle length (e.g., 10^54) ",
+      "tags": [
+        "CHAOS",
+        "CYCLE",
+        "ENTROPY",
+        "HARDENED",
+        "IMPERATIVE",
+        "LONG_COUNT",
+        "PERIODICITY",
+        "SOP_002",
+        "TIME",
+        "TOPOLOGICAL_V8",
+        "Y_CONSTANT"
+      ],
+      "resonance": "117/160",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "LAW_BIO_QUANTUM_001",
+      "lexicon": "[The Law of Bio-Quantum Energy Transfer], [Energy transfer between quantum and biological realms is a function of active OffBits (M) and mul",
+      "tags": [
+        "BIOLOGY",
+        "ENERGY",
+        "HARDENED",
+        "IMPERATIVE",
+        "INTERFACE",
+        "QUANTUM",
+        "RESONANCE",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "49/80",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "PARTICLE_ALPHA_001",
+      "lexicon": "[Particle: Alpha Particle], [The alpha particle is a helium-4 nucleus consisting of two protons and two neutrons. It has charge +2, mass 372",
+      "tags": [
+        "ALPHA",
+        "HARDENED",
+        "HELIUM",
+        "NUCLEUS",
+        "RADIOACTIVITY",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "7/12",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "PARTICLE_QUARK_TOP_001",
+      "lexicon": "[Particle: Top Quark], [The top quark is the heaviest known elementary particle with mass ~172760 MeV (172.76 GeV). It is a third-generation",
+      "tags": [
+        "FERMION",
+        "HARDENED",
+        "HEAVIEST",
+        "QUARK",
+        "SOP_002",
+        "STANDARD_MODEL",
+        "THIRD_GENERATION",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "11/20",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    }
+  ],
+  "kernel_type": "formula",
+  "kernel": "import sympy as sp\nfrom sympy.physics.units import speed_of_light as c\n\nz, t_v, m_p, E_s, E_pL_Ep, L_s, L_X_lim, sigma_hat_p_pi, beta, bar_Delta, bar_epsilon_Delta, f_x = sp.symbols(\n    'z, t_v, m_p,",
+  "ubp_directive": "# Problem setup:  A distant energetic astrophysical object contains a single, spherical emission blob moving relativistically down its jet with bulk Doppler factor $\\delta$. Inside the blob, shock-accelerated protons interact with the blob's own synchrotron photon field. The resu  [signals: particle quantum field]  [nums: [10, 1232, 2, 1, 5, 16, 200, 30]]",
+  "bridge_result": {
+    "agreement": "ORACLE_ONLY",
+    "ubp_solved": false,
+    "oracle_solved": true,
+    "canonical": "None",
+    "ubp_mode": null,
+    "oracle_mode": "Oracle SymPy (factor)",
+    "ubp_native_sniff": {
+      "probes": [
+        {
+          "n": 10,
+          "prime": false,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 1232,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 2,
+          "prime": true,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 1,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 5,
+          "prime": true,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 16,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 200,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 30,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        }
+      ]
+    }
+  },
+  "answer_body": "    # UBP \u00d7 CritPt: real-system attempt\n    # Lattice class : Hexadecad\n    # NRCI (problem): 0.6814\n    # Agreement     : ORACLE_ONLY\n    # Output arity  : 1\n    # Top KB hits   : PARTICLE_QUARK_DOWN_001, PARTICLE_PROTON_001, LAW_SEMANTIC_RESONANCE_001\n    import sympy as sp\n    return sp.sympify('None')",
+  "seconds": "3649/62500"
+}

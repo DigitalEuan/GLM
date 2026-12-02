@@ -1,0 +1,150 @@
+{
+  "problem_id": "Challenge_34_main",
+  "fp_vector": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+  ],
+  "fp_sw": 12,
+  "fp_lattice": "Dodecad",
+  "fp_nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+  "signals": [],
+  "key_numbers": [
+    2,
+    1,
+    0,
+    3
+  ],
+  "kb_hits": [
+    {
+      "ubp_id": "LAW_REFLEX_002",
+      "lexicon": "[The Law of Self-Healing Logic], [Logical coherence can be restored by abstracting a noisy state into geometry space; the Y-constant acts as",
+      "tags": [
+        "ABSTRACTION",
+        "COHERENCE",
+        "HARDENED",
+        "HEALING",
+        "IMPERATIVE",
+        "LOGIC",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "V4.2.6"
+      ],
+      "resonance": "349/480",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_BARNES_WALL_256_001",
+      "lexicon": "[Law: The 256D Macro-State], The 256-dimensional Barnes-Wall lattice (BW_256) is the computational sweet spot for macro-state entanglement. ",
+      "tags": [
+        "BARNES_WALL",
+        "ENTANGLEMENT",
+        "HARDENED",
+        "MACRO_STATE",
+        "SHA256",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "347/480",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "LAW_BIO_QUANTUM_001",
+      "lexicon": "[The Law of Bio-Quantum Energy Transfer], [Energy transfer between quantum and biological realms is a function of active OffBits (M) and mul",
+      "tags": [
+        "BIOLOGY",
+        "ENERGY",
+        "HARDENED",
+        "IMPERATIVE",
+        "INTERFACE",
+        "QUANTUM",
+        "RESONANCE",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "23/32",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "LAW_GAMMA_SEPARATOR_001",
+      "lexicon": "Law of Topological Shear (The Gamma Separator), The geometric proof that 100% of prime numbers exhibit a Topological Shear (Gamma) > 0.008 w",
+      "tags": [
+        "GAMMA",
+        "HARDENED",
+        "PRIMES",
+        "SHEAR",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "TOPOLOGY"
+      ],
+      "resonance": "113/160",
+      "nrci": "1613779573722190096283537475673694872838726435611346670302520/2494169923677709916779497900824127032156841078813171810115357"
+    }
+  ],
+  "kernel_type": "formula",
+  "kernel": "import sympy as sp\n\na, b = sp.symbols('a b')\n\ndef answer(a, b):\n    r\"\"\"\n    Return the expression of the expectation value in SymPy format.\n\n    Inputs\n    ----------\n    a: sympy.Symbol, single-qubi",
+  "ubp_directive": "# Problem setup: We will explore a simple example of a quantum tensor network, a tensor network made of unitary tensors that can be executed as a quantum circuit on a quantum computer. In particular, we will perform a numerical computation of a quantum matrix product state (qMPS)  [nums: [2, 1, 0, 3]]",
+  "bridge_result": {
+    "agreement": "UBP_ONLY",
+    "ubp_solved": true,
+    "oracle_solved": false,
+    "canonical": "2",
+    "ubp_mode": "TopologicalALU Multiply (Topo-Arithmetic)",
+    "oracle_mode": "Oracle Fail",
+    "ubp_native_sniff": {
+      "probes": [
+        {
+          "n": 2,
+          "prime": true,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 1,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 0,
+          "prime": false,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 3,
+          "prime": true,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        }
+      ]
+    }
+  },
+  "answer_body": "    # UBP \u00d7 CritPt: real-system attempt\n    # Lattice class : Dodecad\n    # NRCI (problem): 0.7623\n    # Agreement     : UBP_ONLY\n    # Output arity  : 1\n    # Top KB hits   : LAW_REFLEX_002, LAW_BARNES_WALL_256_001, LAW_BIO_QUANTUM_001\n    return 2",
+  "seconds": "12291/500000"
+}

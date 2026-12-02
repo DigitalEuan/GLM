@@ -1,0 +1,80 @@
+{
+  "codewords": {
+    "count": 4096,
+    "mass_distribution": {
+      "0": 1,
+      "8": 759,
+      "12": 2576,
+      "16": 759,
+      "24": 1
+    },
+    "energy_distribution": {
+      "0": 4096
+    },
+    "quadrant_distribution": {
+      "HHH": 972,
+      "HHL": 687,
+      "HLH": 687,
+      "HLL": 262,
+      "LHH": 687,
+      "LHL": 262,
+      "LLH": 262,
+      "LLL": 277
+    },
+    "all_ground_state": true,
+    "all_zero_energy": true
+  },
+  "random": {
+    "count": 2000,
+    "wall_distance_mean": 5.302,
+    "wall_distance_distribution": {
+      "0": 1,
+      "1": 1,
+      "2": 5,
+      "3": 62,
+      "4": 309,
+      "5": 760,
+      "6": 666,
+      "7": 193,
+      "8": 3
+    },
+    "weighted_wall": {
+      "0": 0.1361665524858896,
+      "1": 0.11532133080053884,
+      "2": 0.8120795068170332,
+      "3": 8.842658045324521,
+      "4": 45.66019755337625,
+      "5": 114.69982523158988,
+      "6": 99.13960112122159,
+      "7": 28.370669788192455,
+      "8": 0.5906838667988509
+    },
+    "quadrant_distribution": {
+      "HHH": 523,
+      "HHL": 288,
+      "HLH": 282,
+      "HLL": 172,
+      "LHH": 296,
+      "LHL": 186,
+      "LLH": 151,
+      "LLL": 102
+    }
+  },
+  "collisions": {
+    "octad_x_octad": {
+      "count": 435,
+      "product_mass_dist": {
+        "2": 107,
+        "4": 328
+      },
+      "ground_state_products": 0,
+      "mean_mass_defect": 12.491954022988505
+    }
+  },
+  "holographic": {
+    "codewords_even_parity": 128,
+    "codewords_balanced": 68,
+    "random_even_parity": 4,
+    "random_balanced": 1
+  }
+}

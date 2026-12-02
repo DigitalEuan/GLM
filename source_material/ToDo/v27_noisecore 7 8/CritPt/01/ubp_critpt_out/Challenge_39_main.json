@@ -1,0 +1,145 @@
+{
+  "problem_id": "Challenge_39_main",
+  "fp_vector": [
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+  ],
+  "fp_sw": 12,
+  "fp_lattice": "Dodecad",
+  "fp_nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+  "signals": [],
+  "key_numbers": [
+    0,
+    1,
+    2
+  ],
+  "kb_hits": [
+    {
+      "ubp_id": "PARTICLE_PROTON_001",
+      "lexicon": "[Particle: Proton], [The proton is a stable baryon composed of two up quarks and one down quark (uud), bound by the strong force via gluons.",
+      "tags": [
+        "BARYON",
+        "HADRON",
+        "HARDENED",
+        "NUCLEUS",
+        "SOP_002",
+        "STABLE",
+        "STANDARD_MODEL",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "13/16",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "LAW_VECTOR_HARNESS_001",
+      "lexicon": "[Law: VECTOR Harness], The definitive protocol for stabilizing UBP atoms against ontological drift. Utilizes a Rational Unscented Kalman Fil",
+      "tags": [
+        "GARCH",
+        "HARDENED",
+        "HUDSON_CONSTANT",
+        "KALMAN",
+        "SOP_002",
+        "STABILITY",
+        "TOPOLOGICAL_V8",
+        "VECTOR"
+      ],
+      "resonance": "377/480",
+      "nrci": "3227559147444380192567074951347389745677452871222693340605040/4611029697374482767632155619440925996034490167682704274596641"
+    },
+    {
+      "ubp_id": "MOLECULE_PHOSPHORIC_ACID_001",
+      "lexicon": "[Molecule: Phosphoric Acid], [Phosphoric acid (H3PO4) is a triprotic inorganic acid with three ionisable protons. Molar mass 97.99 g/mol. It",
+      "tags": [
+        "ACID",
+        "BIOLOGY",
+        "CHROMATIC_SYNTH",
+        "DETERMINISTIC",
+        "HARDENED",
+        "INORGANIC",
+        "MOLECULE",
+        "PHOSPHATE",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "61/80",
+      "nrci": "491533/721379"
+    },
+    {
+      "ubp_id": "LAW_STABILITY_SINK_001",
+      "lexicon": "[Law of the Stability Sink (The 3.0 Horizon)], [The 'Ground State' of the 24-bit substrate is the Weight-0 Void, possessing a Stability Inde",
+      "tags": [
+        "HARDENED",
+        "IMPERATIVE",
+        "ONTOLOGY",
+        "PHYSICS",
+        "PI",
+        "SOP_002",
+        "STABILITY",
+        "TOPOLOGICAL_V8",
+        "VOID"
+      ],
+      "resonance": "61/80",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    }
+  ],
+  "kernel_type": "formula",
+  "kernel": "import sympy as sp\n\nn, np = sp.symbols('n n_prime', integer=True, nonnegative=True)\ng, gamma = sp.symbols('g gamma', positive=True)\nalpha = sp.symbols('alpha')\n\ndef answer(n, np, g, gamma, alpha):\n   ",
+  "ubp_directive": "# Problem setup: Consider a three-level atom with two ground states, $|b\\rangle$ and $|d\\rangle$, and a single excited state $|e\\rangle$. The atom is placed in a lossless cavity that is prepared in a coherent state, i.e., $\\hat \\rho_c(t=0) = |\\alpha\\rangle\\langle\\alpha|$. The cav  [nums: [0, 1, 2]]",
+  "bridge_result": {
+    "agreement": "UBP_ONLY",
+    "ubp_solved": true,
+    "oracle_solved": false,
+    "canonical": "1",
+    "ubp_mode": "Native C(n,k)",
+    "oracle_mode": "Oracle Fail",
+    "ubp_native_sniff": {
+      "probes": [
+        {
+          "n": 0,
+          "prime": false,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 1,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 2,
+          "prime": true,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        }
+      ]
+    }
+  },
+  "answer_body": "    # UBP \u00d7 CritPt: real-system attempt\n    # Lattice class : Dodecad\n    # NRCI (problem): 0.6814\n    # Agreement     : UBP_ONLY\n    # Output arity  : 1\n    # Top KB hits   : PARTICLE_PROTON_001, LAW_VECTOR_HARNESS_001, MOLECULE_PHOSPHORIC_ACID_001\n    return 1",
+  "seconds": "36647/1000000"
+}

@@ -1,0 +1,136 @@
+{
+  "problem_id": "Challenge_68_main",
+  "fp_vector": [
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "fp_sw": 16,
+  "fp_lattice": "Hexadecad",
+  "fp_nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506",
+  "signals": [],
+  "key_numbers": [
+    1,
+    0
+  ],
+  "kb_hits": [
+    {
+      "ubp_id": "LAW_GAMMA_SEPARATOR_001",
+      "lexicon": "Law of Topological Shear (The Gamma Separator), The geometric proof that 100% of prime numbers exhibit a Topological Shear (Gamma) > 0.008 w",
+      "tags": [
+        "GAMMA",
+        "HARDENED",
+        "PRIMES",
+        "SHEAR",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "TOPOLOGY"
+      ],
+      "resonance": "7/10",
+      "nrci": "1613779573722190096283537475673694872838726435611346670302520/2494169923677709916779497900824127032156841078813171810115357"
+    },
+    {
+      "ubp_id": "LAW_MATH_REGIMES_001",
+      "lexicon": "[The Law of Transcendental Regimes], [Mathematical constants are not uniform; they occupy discrete coherence regimes. Pi is Subcoherent (Noi",
+      "tags": [
+        "COHERENCE",
+        "CONSTANTS",
+        "HARDENED",
+        "IMPERATIVE",
+        "MATH",
+        "PHI",
+        "PI",
+        "REGIMES",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "19/30",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_MINERAL_002",
+      "lexicon": "[The Law of the 12-Sigma Void], [The mineral manifold is a binary landscape; matter either falls into the Coherence Basin or is rejected by ",
+      "tags": [
+        "BIMODAL",
+        "HARDENED",
+        "IMPERATIVE",
+        "MINERAL",
+        "SIGMA",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "VOID"
+      ],
+      "resonance": "5/8",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_MINERAL_003",
+      "lexicon": "[The Law of the 12-Sigma Void], [The mineral manifold is a binary landscape; matter either falls into the Coherence Basin or is rejected by ",
+      "tags": [
+        "BIMODAL",
+        "HARDENED",
+        "IMPERATIVE",
+        "MINERAL",
+        "SIGMA",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "V4.2.6",
+        "VOID"
+      ],
+      "resonance": "5/8",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    }
+  ],
+  "kernel_type": "formula",
+  "kernel": "def answer():\n    r\"\"\"\n    Return the value of $\\frac{d}{dt} D^{\\mathrm{std}}_f(\\rho_t \\|\\sigma)$ at $t = 0.5$.\n\n    Inputs\n    ----------\n    None\n\n    Outputs\n    ----------\n    first_derivative: fl",
+  "ubp_directive": "# Problem setup: The quantum $f$-divergence is defined by \\begin{align*}     D^{\\mathrm{std}}_f(\\rho \\|\\sigma) =  \\int_0^\\infty \\mathrm{tr}\\bigl[ (\\rho - \\sigma) \\frac{1}{L_\\rho + s R_\\sigma}(\\rho-\\sigma) \\bigr] d\\mu(s), \\end{align*} where $\\mu$ a positive measure on $(0,\\infty)$  [nums: [1, 0]]",
+  "bridge_result": {
+    "agreement": "UBP_ONLY",
+    "ubp_solved": true,
+    "oracle_solved": false,
+    "canonical": "1",
+    "ubp_mode": "TopologicalALU Addition (Topo-Golay)",
+    "oracle_mode": "Oracle Fail",
+    "ubp_native_sniff": {
+      "probes": [
+        {
+          "n": 1,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 0,
+          "prime": false,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        }
+      ]
+    }
+  },
+  "answer_body": "    # UBP \u00d7 CritPt: real-system attempt\n    # Lattice class : Hexadecad\n    # NRCI (problem): 0.616\n    # Agreement     : UBP_ONLY\n    # Output arity  : 1\n    # Top KB hits   : LAW_GAMMA_SEPARATOR_001, LAW_MATH_REGIMES_001, LAW_MINERAL_002\n    return 1",
+  "seconds": "2193/200000"
+}

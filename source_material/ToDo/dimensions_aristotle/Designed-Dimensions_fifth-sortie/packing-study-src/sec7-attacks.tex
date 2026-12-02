@@ -1,0 +1,1336 @@
+% ============ Section 7: Six attacks on the survivors ============
+\needspace{0.25\textheight}
+\section{Six Attacks on the Survivors}\label{sec:attacks}
+
+Killing two conjectures bought us the right to keep the other five, but tenancy in this
+programme is not hereditary. The live entries of the ledger
+(Section~\ref{sec:conjectures} states them in full) were therefore subjected to the same
+discipline that killed their siblings: each was attacked~--- with data, with theorems, with
+certified computation~--- before being allowed to stand. This section reports six attacks.
+Their outcome is not what a press release would want. One conjecture is empirically dead
+at the level of best-known data and survives only as a conditional obligation that
+\emph{demands an unknown packing}; one is revealed to be a statement about units as much
+as about geometry, and its surviving form is sharper for it; one loses a clause to a
+snowflake; one loose end that has dangled since Shannon~--- what, precisely, is a
+decibel worth in bits?~--- gets closed with an identity; and the final attack turns on
+the two constants the work programme itself had named, both of which fall, both in one
+direction: the tile floor becomes a theorem in every dimension, and the Heisenberg group
+turns out to pack its Kor\'anyi balls at a density clearing the Assouad-matched
+benchmark by a certified factor of at least $8/\sqrt3$~--- an explicit packing of
+left-translated Kor\'anyi balls in a doubling, homogeneous metric space, and nothing
+more: the consolidation pass of Section~\ref{sec:programme} withdraws the geodesic
+headline (the gauge is not geodesic, and the packing itself is the disproof) and
+labels the cross-space ratio conditional on the stated normalisation. The sixth attack
+flies the filtration test that two of the survivors had jointly named: the certified
+Kor\'anyi-packing advantage survives nine rungs of the growth ladder $H_n$ and loses
+certification at the tenth, stripped by the same audited staircase that Attack A
+flew~--- and the mechanism hands the study its sharpest lesson: disjointness lifts,
+density does not. Every number below is either exact arithmetic on
+Conway--Sloane's own table, an exhaustive instance check, or a symbolic identity; the
+scripts ship with the paper.
+
+\subsection{Attack A: the staircase has one riser, and it lands on 24}\label{subsec:riser}
+
+C2, the Staircase, conjectures that the optimal density strictly decreases:
+$\Delta_{d+1} < \Delta_d$ for all $d$. Before attacking it with theorems, we attacked it
+with the book. Table~1.1(a) of Conway--Sloane~\cite{CS99} lists the densest packings
+\emph{presently known} in every dimension up to $48$~--- a 1999 table: a census of
+\emph{achieved} packings as the book went to press, not a current-record survey, and we
+use it only as such~--- in the scale-invariant centre-density currency; converting to
+packing density ($\Delta_d = \delta_d\, V_d(1)$) and auditing all
+twenty-four steps from $d=1$ to $d=25$ gives Figure~\ref{fig:attacks}(a). The result is a
+surprise of exactly the kind this programme exists to catch:
+
+\begin{remark}[The audited staircase]\label{rem:riser}
+\certifiedhere\
+Among the best-known packing densities for $d = 1, \ldots, 25$, exactly one step rises:
+\begin{equation}\label{eq:riser}
+\Delta_{24} \;>\; \Delta_{23}:
+\qquad
+\frac{\Delta_{24}}{\Delta_{23}}
+\;=\; \frac{1 \cdot V_{24}(1)}{\tfrac12\, V_{23}(1)}
+\;=\; \frac{2\,V_{24}}{V_{23}}
+\;=\; 1.012725\ldots
+\end{equation}
+The best known $23$-dimensional packing is the laminated lattice $\Lambda_{23}$ (centre
+density $\tfrac12$; the non-lattice column of Table~1.1 is empty at $d = 23$), and the
+Leech lattice in one dimension up covers \emph{more} of space than anything known one
+dimension down. Every other step falls. In the scale-invariant currency the picture is
+starker still: the best-known centre densities climb monotonically from
+$1/16$ at $d = 16$ to a peak of \emph{exactly} $1$ at $d = 24$, and fall away after
+($\delta_{25} = 1/\sqrt{2}$). In the only currency packing theorists trust, dimension 24
+is the summit of the known world.
+\end{remark}
+
+(An erratum travels with this audit: an earlier printing of our own Table~\ref{tab:margin}
+gave $\Delta_{23} \ge 0.003808$, a slip of exactly a factor two; the $\Psi$ columns had
+used the correct $0.001905$ throughout. The audit caught its own paper. We print the
+wound.)
+
+The riser is not yet a falsification: C2 speaks of \emph{optimal} densities, and
+$\Lambda_{23}$ is not known to be optimal. But the riser sharpens C2 into a dilemma that
+did not exist before the audit. To state it we need one construction, which we record
+because it bounds what any proof of the staircase could hope to use.
+
+\begin{lemma}[The cylinder obstruction]\label{lem:cylinder}
+\provenhere\
+Let $A$ be any packing of $d$-dimensional unit balls with density $\Delta(A)$, and let
+$t\,\Z$ be a copy of the integer line scaled by $t > 0$. Then the product lattice
+$A \times t\,\Z$, packed with $(d{+}1)$-balls of radius $\min(1, t/2)$, has density at
+most $\Delta(A)\cdot V_{d+1}/(2V_d)$, attained at $t = 2$. Consequently no product
+construction can ever prove $\Delta_{d+1} \ge \Delta_d$: the best it delivers is the
+factor $V_{d+1}/2V_d < 1$, which at $d = 23$ equals $0.2532$.
+\end{lemma}
+
+\begin{proof}
+The minimal vectors of $A \times t\,\Z$ have squared norm $\min(4, t^2)$, so the packing
+balls have radius $\min(1, t/2)$ and the density is
+$V_{d+1}(\min(1,t/2))\,/\,(t \det A)$. For $t \le 2$ this equals
+$t^{d}\,V_{d+1}(1)\,/\,2^{d+1}\det A$, which is increasing in $t$; for $t \ge 2$ it is
+$V_{d+1}(1)/(t\det A)$, decreasing. The maximum is at $t = 2$:
+$V_{d+1}(1)/(2\det A) = \Delta(A)\,V_{d+1}/(2V_d)$, since $\Delta(A) = V_d/\det A$.
+\end{proof}
+
+Lemma~\ref{lem:cylinder} says the staircase, if true, is a theorem about
+\emph{lamination}~--- about placing each new layer into the holes of the last~--- and
+about nothing weaker. At the magic step the point sharpens into an identity: the achieved
+riser $2V_{24}/V_{23}$ exceeds the product ceiling $V_{24}/2V_{23}$ by \emph{exactly} $4$,
+the square of the centre-density ratio $\delta_{24}/\delta_{23} = 2$. Lamination into
+dimension 24 pays quadruple what stacking could; that is what the magic is worth at the
+level of constructions.
+
+Now the dilemma.
+
+\begin{proposition}[What the staircase owes dimension 23]\label{prop:conditional}
+\provenhere\
+Exactly one of the following holds. (i)~$\Delta_{23} < \Delta_{24}$: the optimal
+densities genuinely \emph{rise} into the magic dimension, and the Staircase C2 is false at
+its headline step. (ii)~$\Delta_{23} \ge \Delta_{24} = \pi^{12}/12!$: then the optimal
+$23$-dimensional packing is at least
+\begin{equation}\label{eq:condgap}
+\frac{\Delta_{24}}{\Delta(\Lambda_{23})} \;=\; 1.012725\ldots
+\end{equation}
+times denser than $\Lambda_{23}$~--- that is, denser than \emph{every packing, lattice or
+otherwise, currently known in dimension 23}, by a margin of at least $1.27\%$.
+\end{proposition}
+
+\begin{proof}
+The two cases are exhaustive and exclusive. In case (ii), $\Delta_{24}$ is the
+CKMRV~\cite{CKMRV17} exact optimum, and $\Delta(\Lambda_{23}) = \tfrac12 V_{23}$ is the
+best density achieved by any known packing in $d = 23$ (Conway--Sloane, Table~1.1,
+non-lattice column empty at 23~\cite{CS99}); the ratio is the multiplicative gap between
+the conditional optimum and the known world, computed exactly.
+\end{proof}
+
+Either the staircase breaks on the magic dimension's doorstep, or there is a
+twenty-three-dimensional packing nobody has ever built. This is, as far as we can tell, a
+new conditional obligation in the literature's economy: the classical conjecture
+``$\Delta_d < 1$ for $d \ge 2$'' has often been paired informally with decay folklore,
+but we have not seen printed that \emph{monotonicity itself would force a record to
+fall}. The hunt for that phantom packing is work-package W2's newest target.
+
+\begin{aside}
+Read the riser as a confession about our rulers. The magic margin $\Psi$ of
+Section~\ref{sec:margin} compares each dimension to its Minkowski baseline; the staircase
+audit compares each dimension to its \emph{neighbour}. The two rulers disagree about
+where the interesting event is~--- $\Psi$ says the excess over par is largest far away,
+the staircase says the only place the known world \emph{rises} is the step into 24~---
+and both agree that something special happens at exactly one address. Magic, on current
+evidence, has gravity: it pulls the best-known densities of its neighbouring dimensions
+up toward itself (the centre densities climb $d = 16 \to 24$) and lets them fall beyond.
+\end{aside}
+
+\subsection{The phantom hunt, first sortie: the SDP rung and its three walls}\label{subsec:hunt}
+
+Proposition~\ref{prop:conditional} names a phantom: an unknown 23-dimensional packing
+at least $1.27\%$ denser than everything on file. The ledger's W2 names the tool that
+could cage it: upper bounds. This subsection reports the hunt's first sortie~--- the
+SDP rung built, its Fourier machinery verified, and its certification stopped by
+three walls that are themselves findings. We publish the walls: they are the next
+rung's blueprint.
+
+\paragraph{The formulation, and its verification.}
+The Cohn--Elkies linear bound~\cite{CohnElkies03} is the rung's engine: if $\widehat
+{f} \ge 0$ pointwise and $f \le 0$ outside $|x| \ge 2$ (radius-one normalisation),
+then $\delta \le f(0)/\widehat f(0)$~--- a two-line torus-Poisson argument, which we
+prove in the companion script's documentation rather than cite. The correct radial
+ansatz is a Gaussian times the \emph{generalised Laguerre} basis of the right order,
+\begin{equation}\label{eq:laguerre}
+f(x) \;=\; e^{-\pi\beta|x|^2}\,Q\bigl(2\pi\beta|x|^2\bigr),
+\qquad Q(t) \;=\; \sum_{j=0}^{m} a_j\,L_j^{(d/2-1)}(t),
+\end{equation}
+because the Laguerre--Gaussian functions of this exact argument are the radial
+Fourier-eigenbasis: with $s = 2\pi|y|^2/\beta$,
+\begin{equation}\label{eq:lagft}
+\widehat f(y) \;=\; \beta^{-d/2} e^{-\pi|y|^2/\beta}\,R(s),
+\qquad R(s) \;=\; \sum_{j=0}^{m} a_j (-1)^j L_j^{(d/2-1)}(s),
+\end{equation}
+an identity we verify numerically through radial Bessel integration before trusting
+it (the script's \emph{FT gate}: at $d = 8$, $\widehat f(0)$ numeric
+$22.490629$ against claimed $22.490629$). Admissibility becomes two exact sign
+constraints~--- $R(s) \ge 0$ for all $s \ge 0$, and $Q(t) \le 0$ for all
+$t \ge 8\pi\beta$~--- and univariate nonnegativity on a half-line is \emph{exactly}
+sum-of-squares (Markov--Lucas), so the search is a semidefinite programme with Gram
+matrices of size $m/2 + 1$: tiny. The certificate is exact: round $(\beta, a)$ to
+rationals, rebuild $R$ and $Q$ over $\mathbb{Q}$, and verify the two sign
+constraints by Sturm's theorem (zero distinct roots in the open half-line, strict
+endpoint signs). Nothing in the chain rests on floating-point faith; the final bound
+is computed from the exact rationals with $\pi$ carried to forty digits.
+
+\paragraph{The three walls.}
+The sortie then hit three walls, in order of discovery, each with a distinct
+diagnosis that the next rung needs:
+\begin{enumerate}
+\item \emph{The monomial-grid wall.} Our first implementation ran the programme as a
+linear programme over monomial coefficients with grid constraints. The solvers drop
+matrix entries below $10^{-9}$; the Laguerre and Hermite coefficient matrices span
+thirty to forty orders of magnitude, so the dropped entries were load-bearing and
+the solver returned spurious ``unbounded'' and ``infeasible'' verdicts~--- including
+bounds \emph{below} densities already achieved, which is how we caught it.
+\item \emph{The degenerate-ray wall, re-diagnosed in consolidation.} Our first report
+described a ``degenerate feasible ray'': a family with $f(0) = 1$ held by cancelling
+coefficients tending to infinity, $\widehat f(0)$ growing without bound, and the
+supremum therefore vacuous. That diagnosis was wrong, and the error is instructive
+enough to print. An exactly admissible family with $f(0) = 1$ and $\widehat f(0)
+\to \infty$ cannot exist: the Cohn--Elkies bound would read $\Delta_d \le
+f(0)/\widehat f(0) \to 0$, forcing the optimal density to zero~--- contradicting every
+achieved packing of positive density, Minkowski--Hlawka's $c/d$ included. The feasible
+set of the exactly formulated programme is therefore bounded in the objective, and
+what we observed was the signature of a missing constraint, a numerical
+infeasibility, or a normalisation error in our encoding~--- with the coefficient box
+we imposed acting as a search restriction that masked the bug rather than the
+mathematical explanation. The wall is real as an observation and void as a theorem
+about the SDP.
+\item \emph{The certification wall.} The decisive one. Float-SDP solutions are
+feasible only to the solver's tolerance; the \emph{exact} polynomial pairs they
+encode violate the sign constraints at large arguments (coefficient fuzz of order
+$10^{-10}$ times the row scale, amplified by $w^{m}$ in the polynomial values), so
+the Sturm verifier~--- correctly, and this is its glory~--- rejects every candidate.
+A margin $\varepsilon$ on the SOS side cannot close the gap, because the fuzz is
+relative to the same polynomial scale as the margin witness: at degree~8 the
+$Q$-side fuzz reaches order~$10^{2}$ while the family cannot support margins above
+order~$10^{-1}$. The wall is double precision itself.
+\end{enumerate}
+
+\begin{aside}
+What the sortie certified, precisely: the formulation (the FT gate passes to seven
+digits); the certificate machinery (exact Sturm sequences over $\mathbb{Q}$, shipped
+and reproducible); and the walls, with their diagnoses~--- including the
+re-diagnosis of wall~(ii) above, which consolidation owes to a referee's consistency
+argument. What it did not certify: any upper bound at $d = 23$. And consolidation
+reorders the next rung. Before any new optimisation, the pipeline must \emph{reproduce
+one published certificate}: Cohn and Elkies' own bounds were computed from rational
+Laguerre-type coefficients with prescribed roots and exact sign verification
+\cite{CohnElkies03}, and that is the mandatory shakedown for our machinery. The
+sequence is: (1)~reproduce a published valid bound end-to-end in our pipeline;
+(2)~verify the Fourier identities \emph{symbolically}, basis element by basis element,
+not only numerically; (3)~establish exact sign certificates that admit polynomials
+with even-multiplicity roots~--- ``zero distinct roots in the half-line'' is
+sufficient for strictly signed candidates, but it excludes the sharp-style
+interpolating polynomials, whose boundary contact is typically a double root, and the
+exact optima at $d = 8, 24$ live exactly on such degenerate contacts; (4)~only then
+optimise a new bound in dimension~23, with arbitrary-precision conic solving
+(the SDPA-GMP class) or an exact rational SOS re-solve behind it. The first sortie
+mapped the cage to the solver-precision; the second sortie has since flown the
+sequence above, gate by gate, and every gate returned green
+(Section~\ref{subsec:certrep}). The phantom's $1.27\%$ stands guard over
+dimension~23 still~--- but behind an open gate, on exactly certified machinery.
+\end{aside}
+
+\subsection{The phantom hunt, second sortie: the gates, flown and green}\label{subsec:certrep}
+
+Consolidation's prescription was concrete, so we flew it: reproduce one published
+certificate, prove the Fourier identity symbolically, teach the certifier to sign
+polynomials whose boundary contact is a double root, and only then touch $d = 23$.
+The second sortie ran the sequence as six gates and every gate returned green. We
+report the run here because it is the study's method turned on its own machinery, and
+because two of the gates taught us structure we had not expected; the pipeline, the
+exact certificates, and the forty-digit logs ship with the text.
+
+\paragraph{The gates.}
+Gate~0 self-tests the exact engine: rational Laguerre algebra and Sturm sequences
+over $\mathbb{Q}$, with no floating point anywhere in a certificate chain. Gate~A
+discharges step~(2) outright: the Laguerre--Gaussian duality
+\eqref{eq:laguerre}--\eqref{eq:lagft} is proved \emph{symbolically}, basis element by
+basis element, for every $d = 1, \ldots, 24$, with the numerical Bessel witnesses
+agreeing to $10^{-15}$ as a backstop rather than a warrant. Gate~C audits the dual
+side: Poisson summation verified lattice by lattice at forty digits on $\Z$, $A_2$,
+$D_4$ and $\E_8$ (residuals $\le 10^{-37}$), and the classical shell census
+$\#\{v \in \E_8 : |v|^2 = 2n\} = 240\,\sigma_3(n)$ re-derived exactly. Gate~C also
+caught two bookkeeping bugs on the way to green~--- a coset cap in the $D_4$ dual
+convolution, a half-integer pruning rule at $\E_8$~--- which is the audit doing its
+job: the forty-digit agreement is the post-mortem, not the first try. Gate~D is
+step~(3): the certifier now \emph{admits} half-line contacts of even multiplicity~---
+the sharp-style interpolants that a ``zero distinct roots'' test wrongly
+rejects~--- while its self-tests confirm that everything invalid stays rejected.
+Gate~E guards step~(4): the $d = 23$ protocol gate, wired to open only if all five
+upstream gates pass. It opened.
+
+\begin{table}[htbp]
+\centering
+\caption{The certificate-reproduction gates. The ``role'' column names the step of
+the consolidation sequence (Section~\ref{subsec:hunt}) that each gate serves.}
+\label{tab:gates}
+\scriptsize
+\renewcommand{\arraystretch}{0.93}
+\begin{tabularx}{\textwidth}{@{}cl>{\raggedright\arraybackslash}Xl@{}}
+\toprule
+Gate & Role & Scope & Verdict \\
+\midrule
+0 & engine & exact rational Laguerre algebra; Sturm sequences over $\mathbb{Q}$ & PASS \\
+A & step (2) & symbolic Laguerre--Gaussian duality, basis element by basis element, $d \le 24$ & PASS \\
+B & step (1) & structured certificates; exact reconstruction; exact Sturm verification & PASS \\
+C & dual audit & forty-digit Poisson per lattice ($\Z$, $A_2$, $D_4$, $\E_8$); shell census $240\sigma_3(n)$ & PASS \\
+D & step (3) & even-multiplicity admission; rejection power intact & PASS \\
+E & guards (4) & $d{=}23$ protocol gate: unlocked on gates 0--D; smoke certificate flown & OPEN \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{What Gate~B certified.}
+The certificate family is shaped the way Cohn and Elkies' own bounds are:
+$U = -(t - T_p)^2 G$ and $V = \prod_{\omega} (t - \omega)^2 W$, with double contacts
+prescribed at the packing radius and the dual radius, rational Laguerre
+coefficients, LP rows normalised in the far field, margins set in two passes above
+the rationalisation fuzz, and the final rationals recovered by exact dyadic
+reconstruction. ``Certified'' then means what it says: every sign condition verified
+by Sturm's theorem over $\mathbb{Q}$, every contact exactly of multiplicity two,
+every bound value the square root of an exact rational. Five dimensions closed
+within the rung's degree budget $m \le 17$:
+
+\begin{table}[htbp]
+\centering
+\caption{Gate~B: certified centre-density bounds against the published
+Cohn--Elkies LP values and the achieved densities, in the min-distance-2
+normalisation (balls of radius~1) throughout. Every certified value is an
+exact rational square root; the tripwire~--- no bound may fall below an
+achieved density~--- held in every row. (The published column has been
+corrected twice against Cohn--Elkies' Table~3 as read from the arXiv source:
+the $d=4$ and $d=8$ entries had carried the achieved densities $0.125$ and
+$0.0625$ where the published LP values are $0.13126$ and $0.06251$
+(Section~\ref{subsec:sortie3}), and the $d=3$ entry had carried $0.186140$
+where the source prints $0.18616$, while the $d{=}4$ ratio column had been
+computed against the achieved density rather than the published bound (now
+$2.57$)~--- see Section~\ref{subsec:sortie4}.)}
+\label{tab:certbounds}
+\scriptsize
+\renewcommand{\arraystretch}{0.93}
+\begin{tabular}{@{}ccllll@{}}
+\toprule
+$d$ & $m$ & certified $\le$ & published LP & achieved & ratio \\
+\midrule
+1 & 17 & 0.550113 & 0.500000 & 0.500000 & 1.10 \\
+2 & 13 & 0.382152 & 0.288675 & 0.288675 & 1.32 \\
+3 & 11 & 0.391983 & 0.186160 & 0.176777 & 2.11 \\
+4 & 11 & 0.337033 & 0.131260 & 0.125000 & 2.57 \\
+8 & 11 & 0.271338 & 0.062510 & 0.062500 & 4.34 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The ratio column is the honest reading of the rung: the certified frontier sits
+\emph{above} the published six-digit LP values at every certified degree, because
+the published certificates live at degrees and budgets this rung did not attempt.
+Matching them is a degree-and-budget question for the next rung, not a correctness
+question. That the machinery converges is visible in the $d = 1$ ladder, which
+descends monotonically toward the sharp value as the degree grows: $0.6026 \to
+0.5708 \to 0.5568 \to 0.5519 \to 0.5501$ at $m = 9, 11, 13, 15, 17$, against $1/2$
+exact.
+
+\paragraph{What the gates taught.}
+Two findings earn print. First, \provenhere{} \textbf{the parity law}: a polynomial
+$G > 0$ on a half-line has positive leading coefficient, and the Laguerre duality
+forces $\operatorname{lc}(V) = (-1)^{m+1}\operatorname{lc}(G)$, so a certificate
+pair with $V \ge 0$ everywhere can exist only at \emph{odd} degree $m$. The first
+sortie's degree ladder silently mixed parities; the structured family cannot.
+Reproduction earns its keep precisely here: the published certificates' shape was
+never a convenience~--- it was a constraint we had been missing.
+
+Second, wall~(ii) is now dead as an observation too. The unstructured grid LP, flown
+at $d = 2$, $m = 13$, $\beta = 1$, rode its cancellation ray to $V(0) = 1.276 \times
+10^{19}$; the ``bound'' would have read $f(0)/\widehat{f}(0) \approx 7.8 \times
+10^{-20}$~--- eighteen orders of magnitude below the achieved hexagonal density,
+which is the tripwire firing exactly as designed. The ray is real as a numerical
+event of the unstructured encoding and void as a theorem about the exactly
+formulated programme, precisely as the consistency argument demanded; and the
+prescribed-root structure that gates the whole rung is thereby shown to be
+load-bearing, not cosmetic.
+
+\paragraph{The gate at $d = 23$.}
+With gates 0--D green, gate E unlocked~--- and, per protocol, the rung flew a
+\emph{smoke} certificate only: one structured low-degree LP, no optimisation sweep.
+The smoke closed exactly certified, centre density $\le 28.515043$ at $m = 9$ (an
+exact rational square root under the Sturm chain; the tripwire against the laminated
+lattice's centre density $1/2$ held): a valid but weak first certificate, whose
+point is that the full chain~--- formulation, duality, reconstruction, sign
+certification~--- now closes end to end in the target dimension. The hunt itself
+remains where consolidation put it: the next rung is arbitrary-precision conic
+solving (the SDPA-GMP class) or an exact rational SOS re-solve, and only then the
+optimisation sweep whose target is Proposition~\ref{prop:conditional}'s phantom. The
+phantom's $1.27\%$ stands guard over dimension~23 still~--- but it stands behind an
+open gate, on machinery every step of which is exactly certified.
+
+\subsection{The third sortie: the conic rung flown, the frontier deepened}
+\label{subsec:sortie3}
+
+Consolidation's sequence ended with a rung this study could only name:
+\emph{arbitrary-precision conic solving}, with SDPA-GMP~\cite{CohnElkies03} as the
+eponym, and only then a $d = 23$ optimisation. The third sortie flew it. The SDPA-GMP
+binary itself is not available in this study's sandbox, so the rung was realised
+in-house in the same precision class: the grid conic program is scouted by a float LP,
+its active system is \emph{re-solved as an exact rational linear system over GMP
+integers} (the pipeline's $\mathbb{Q}$-arithmetic, now carrying the search's own
+optimum rather than merely auditing it), and the exact vertex is reconstructed
+dyadically and handed to the unchanged Sturm arbiter. The practical consequence is
+that the margins can drop from sortie-2's float-fuzz floors ($\sim 3 \cdot 10^{-4}$)
+to dyadic-fuzz floors ($2^{-40}$ and beyond), and tighter margins mean tighter
+certified bounds at the same degree. Mining the published record for this sortie also
+corrected the ledger: Cohn and Elkies' Table~3 prints the true six-digit LP anchors
+($d{=}4$: $0.13126$; $d{=}8$: $0.06251$, within $1.000001$ of $\E_8$ at their
+$m{=}11$; $d{=}23$: $0.71601$; $d{=}24$: $1.01998$), and their construction
+(Section~7 and Appendix~C of their paper) turns out to be the \emph{same} pipeline in
+everything but notation~--- prescribed double roots, nearby rational $2\pi r^2$,
+exact rationals, Sturm~--- with the normalisation $f(0) = \widehat{f}(0)$, which in
+our variables reads $V(0) = 1$ and bound $\beta^{d/2}$. The published certificates
+live inside our certificate family.
+
+\begin{table}[htbp]
+\centering
+\caption{The conic rung's matched-degree yield: the exact rational vertex
+refinement against the sortie-2 engine at identical structure (same $\beta$, same
+prescribed dual contact, same degree). Every value is an exact rational square root
+under the Sturm chain; the tripwire held in every attempt of the sortie
+(seventy-plus, no violations).}
+\label{tab:sortie3}
+\scriptsize
+\renewcommand{\arraystretch}{0.93}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$d$ & $m$ & sortie-2 engine & conic rung (exact vertex) & gain \\
+\midrule
+1 & 9  & 0.602600 & 0.593362 & 1.5\% \\
+1 & 11 & 0.570800 & 0.539906 & 5.4\% \\
+2 & 11 & 0.382152$^{a}$ & 0.363743 & 4.8\% \\
+3 & 11 & 0.391983 & 0.271386 & 30.8\% \\
+4 & 11 & 0.337033 & 0.297433 & 11.7\% \\
+\bottomrule
+\multicolumn{5}{@{}p{0.93\textwidth}@{}}{\scriptsize $^{a}$\,sortie-2's $d{=}2$ certificate stood at $m{=}13$ ($0.382152$); the rung reaches deeper at $m{=}11$ than sortie-2 did at $m{=}13$.}
+\end{tabular}
+\end{table}
+
+Three findings earn print. First, the rung \emph{works and pays}: at every matched
+degree where it certifies (Table~\ref{tab:sortie3}), the exact-vertex certificate is
+tighter than the sortie-2 certificate~--- by $12\%$ at $d{=}4$, by $31\%$ at
+$d{=}3$~--- and at $d{=}2$ the rung's $m{=}11$ certificate ($0.363743$) beats
+sortie-2's $m{=}13$ one. The $d{=}1$ ladder now climbs degrees --- $m = 19$
+certifies where sortie-2 stopped at $17$ --- and its high-degree rows descend
+toward the pipeline's deepest $d{=}1$ certificate, which remains $0.539906$ at
+$m = 11$: the ladder approaches its mark from above ($0.549345$ at $m = 19$)
+but does not pass it inside this sortie's budget. Second, the parity law held at the boundary exactly as proven:
+even-degree attempts at $m = 22, 26, 28$ were rejected by the certifier in every
+configuration tried, while the neighbouring odd degrees certified~--- the law is now
+empirically load-bearing, not merely derived. Third, the wall is finally
+\emph{measured} rather than guessed. The degree-$25$--$40$ frontier is real but
+budget-bound: past roughly $m \simeq 21$ the cutting-plane loop stops converging to
+an exactly certifiable candidate within this sandbox's compute (two cores, eight-odd
+cutting rounds, Sturm cost exploding past degree $\sim 25$), and the $d{=}23$ hunt
+rows at $m = 13$--$21$ with the published contact structures all landed on that
+wall~--- so the smoke certificate ($28.515043$ at $m = 9$, Section~\ref{subsec:certrep})
+remains the deepest exactly certified $d{=}23$ bound this pipeline holds. The gap
+between our certified frontier and the published six-digit values is therefore
+unchanged in direction and sharpened in description: it is a degree-and-budget
+question whose next step is now pinned to one of two named tools~--- Cohn--Elkies'
+own fully pinned contact construction (five to six forced double roots with their
+$(r, z)$ nonlinear optimisation, all inside our family) or a genuine SOS/SDP pass at
+degrees $25$--$40$~--- running on machinery whose every link, sortie-3 included, is
+exactly certified.
+
+\subsection{The fourth sortie: the pinned contacts, swept}\label{subsec:sortie4}
+
+The third sortie left the frontier at a named fork: Cohn--Elkies' own fully
+pinned contact construction, whose $(r, z)$ nonlinear optimisation over
+forced double roots was said to be ``all inside our family.'' The fourth
+sortie flew it. In our variables the pinned contacts are the packing-radius
+contact $T_p$ (the $r$ of the published tables) and the prescribed dual
+contacts $\omega_1, \ldots, \omega_k$ (their $z$); sortie 3 had flown fixed
+structures, this sortie treated $(r, z)$ as \emph{free parameters} and swept
+a bounded neighbourhood around each certified sortie-3 configuration, with
+every candidate handed to the unchanged arbiter~--- exact rational vertex
+over GMP integers, dyadic reconstruction, Sturm sequences over $\mathbb{Q}$.
+The yield: \textbf{111 exact certificates} across $d = 1, 3, 4, 23$, zero
+tripwire violations, and one new record.
+
+\begin{table}[htbp]
+\centering
+\caption{The pinned-contact rung's yield (the fourth sortie). Each row:
+rows certified in the sweep, the deepest new certificate against the
+sortie-3 mark at the same degree, and the pipeline's deepest certified
+bound after the sortie. Every value is an exact rational square root under
+the Sturm chain; the tripwire (no bound below an achieved density) held in
+every one of the $111$ certifications.}
+\label{tab:sortie4}
+\scriptsize
+\renewcommand{\arraystretch}{0.93}
+\begin{tabular}{@{}cclll@{}}
+\toprule
+$d$ & rows & deepest new certificate & vs.\ sortie-3 at matched degree & pipeline deepest after \\
+\midrule
+1  & 46 & $0.546584$ ($m{=}13$, $\beta{=}1.0$, $z{\times}1.15$) & $-1.8\%$ (was $0.556758$) & $0.539906$ @ $m{=}11$ (III) \\
+3  & 7  & $0.298533$ ($m{=}11$, $c{=}0.4$, $\beta{=}1.1$)       & $+10.0\%$ (no gain)       & $0.271386$ @ $m{=}11$ (III) \\
+4  & 45 & $\mathbf{0.262035}$ ($m{=}11$, $\beta{=}1.2$, $z{\times}1.15$) & $\mathbf{-11.9\%}$ (was $0.297433$) & $\mathbf{0.262035}$ @ $m{=}11$ (IV) \\
+23 & 13 & $1108.74$ ($m{=}13$, $\beta{\times}0.95$)             & ---                       & $28.515$ @ $m{=}9$ (II, smoke) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three findings earn print, one of them a record. First, \textbf{the rung
+pays at $d = 4$}: the sweep's best row ($\beta = 1.2$~--- a width sortie 3
+never tried at this dimension~--- with the dual contact widened
+$15\%$ and the packing contact pulled to $0.95$ of the cap) certifies the
+$d{=}4$ bound at $0.262035$, an $11.9\%$ improvement on
+the third sortie's $0.297433$, halving the ratio to the published anchor,
+which now stands at $2.00$ to the printed precision. The certificate is an exact
+rational square root, ships in the sortie's ledger, and takes the $d{=}4$
+certified frontier to its deepest point of the study. At $d = 1$ the rung
+sets a new $m{=}13$ record ($0.546584$, $-1.8\%$) without displacing the
+pipeline's deepest ($0.539906$ at $m{=}11$): at fixed degree the contact
+sweep refines; across degrees the wall stands.
+
+Second, \textbf{the $d{=}23$ wall is structural, not merely budgetal.} The
+sweep certified $13$ rows at $m = 13$ around the certified triple-contact
+structure ($\omega \in \{37.05, 49.94, 63.41\}$~--- the first three of the
+published table's six dual contacts) and none landed better than $39$
+times the $m{=}9$ smoke certificate ($28.515043$), let alone the published
+$0.71601$. The feasible cone is sharply narrow: most of the
+neighbourhood~--- tighter contacts, wider dual scales, widths away from the
+certified one~--- is pass-one \emph{infeasible} before certification even
+begins, and the rows that certify pay for width in $V(0)$. The reading is
+now measured: the triple-contact structure at $m = 13$ cannot see the
+six-contact published configuration, which (per the same source's own
+contact table) lives at degree $m \approx 27$. The fork has resolved to one
+prong: \emph{degree}~--- the fully pinned six-contact construction at
+$m = 25$--$40$, or an SOS/SDP pass at those degrees~--- with the $(r, z)$
+machinery of this sortie already in hand and exactly certified.
+
+Third, \textbf{the contacts are load-bearing at the seventh decimal}. An
+anchor-reproduction row of the sweep~--- the sortie-3 $d{=}1$ configuration
+rebuilt from its printed parameters~--- fell off the certified vertex and
+dropped to the sortie-2 fallback ($0.570787$ where sortie 3 holds
+$0.539906$): the reconstruction had rounded the prescribed dual contact
+$\pi/2$ to six decimals where the sortie's own convention carries seven
+($1.570797$ against $1.5707964$). A $10^{-7}$ shift of a prescribed
+contact moved the certified bound by $5.7\%$. Nothing in the machinery was
+wrong~--- the structured family is simply that sensitive to where its
+double roots sit, which is the empirical content of the claim that the
+published certificates' contact structure is geometry and not decoration.
+(The sweep also watched the certifier police its own author: $T_p$ pinned
+at the $8\pi\beta$ cap must round \emph{down}, and the invalid-structure
+gate rejected every ceil-rounded row before it could fake a certificate.)
+
+Mining the published record for this sortie also closed the ledger's
+remaining transcription debt. The same source table, read verbatim from
+the arXiv source, pins the published $d{=}3$ anchor at $0.18616$~--- the
+second sortie's table had carried $0.186140$~--- and settles the $d{=}4$
+ratio column at $2.57$ against the published bound (it had been computed
+against the achieved density). The corrected entries print in
+Table~\ref{tab:certbounds}; the errata travel with the provenance
+statement.
+
+\subsection{The fifth sortie: the six contacts, deciphered and flown}\label{subsec:sortie5}
+
+The fourth sortie resolved the fork to one prong~--- the fully pinned
+six-contact construction at degrees $25$--$40$~--- and the fifth sortie
+flew it, under three engine upgrades each aimed at a measured wall:
+Bareiss fraction-free elimination over GMP integers for both the equality
+system and the exact active-set vertex (the phase-one coefficient
+explosion), pair-bracketed cuts with the dual grid seeded at the gaps
+between prescribed contacts (the twin roots), and the tie audit~---
+contact ties are recorded as geometric structure and never cut away. The
+selftest asserts exact equality of the new condition-row builder with the
+old one, Bareiss against rational elimination, and the pipeline's own
+$m{=}13$ record re-certified to all printed digits ($1431.935029$) in
+under a second.
+
+Then the sortie did what sorties are for: it read the primary source
+again, and the six-contact construction turned out to have been
+misunderstood by us in three ways at once. First, the published table's
+``using $m = 6$'' counts forced double \emph{zeros}, not degree; the
+polynomial space runs to degree $4m{+}2 = 26$, matching the $m \approx
+27$ our estimate had inferred. Second, the construction lives at the
+self-dual width $\beta = 1$: the tables' $2\pi r^2$ and $2\pi z_i^2$
+columns are literal polynomial-variable values, so the contact radius is
+$1.9716 < 2$, which the bound tolerates (for $T_p \le 8\pi\beta$ the
+bound is $r$-independent)~--- and our sortie-3/4 anchor $\beta =
+24.41314/(8\pi)$, our own rationalisation of ``the contact sits at
+$r = 2$,'' was a misreading. Third, the six $z$-values are the first six
+shell positions of the dual lattice $\Lambda_{23}^\ast$, and the
+published construction forces a \emph{seventh} double zero~--- the
+isodual $r$-contact~--- on the dual side as well (for the isodual
+$E_8$ and Leech it merges with the first shell; for non-isodual
+$\Lambda_{23}$ it stands apart), the whole certificate being a \emph{linear
+solve} in the Fourier-self-dual even sector, Sturm-verified afterwards in
+the authors' own words: ``it is not clear a priori that $f$ must satisfy
+all the hypotheses, but it happens in all of our numerical examples.''
+
+The feasibility atlas that followed is the sortie's measured map. At the
+published two-decimal contact values, our structural-double-root family
+($\kappa = 2$, six or seven contacts) is pass-one infeasible at every
+degree $25$--$35$~--- the forced primal double root \emph{excludes} the
+published polynomial, whose primal side carries no contact at all. The
+free-primal family ($\kappa = 0$) with the first \emph{four} shell
+contacts is feasible from $m = 25$ up; the fifth shell is infeasible at
+every degree tried ($31$--$39$) and locally unrecoverable ($\pm 2.6\%$
+sweep); the isodual $r$-zero at its rounded position kills every
+combination it joins. The certification side then measured the wall that
+remains: at degrees $21$ and above the cutting-plane loop does not
+converge at sandbox budget in \emph{any} family flown ($\kappa=2$
+four-shell at $17$--$25$, $\kappa=0$ at $25$--$31$, $\kappa=1$ with the
+LP's own touches pinned at $29$)~--- the exact candidates oscillate
+between one and fourteen primal-side violations with the cut set
+saturated past $260$ points, because the LP optima are degenerate: the
+emergent contact set must be \emph{prescribed} at full precision (the
+published construction's vanishing-determinant degeneracy, optimised
+before rationalisation) rather than discovered cut by cut. The even
+degree control at $m = 28$ failed in three seconds, exactly as the parity
+law demands. Thirteen ledger rows banked, zero tripwire violations, none
+certified~--- the wall held.
+
+The verdict is therefore not a failure but a narrowing to a single named
+computation. The six-contact rung at degrees $25$--$40$ now reads: restore
+the contact degeneracy (float-optimise the seven contact positions until
+the even-sector system's determinant vanishes~--- precisely the
+pre-rationalisation optimisation the published construction performed),
+rationalise the result, and hand it to the unchanged Sturm arbiter, every
+link of which is now exactly certified and regression-tested; or the
+SOS/SDP pass at those degrees. The sortie also left the machinery
+stronger than it found it: the fractional-free vertex solve, the
+bracketed cuts, the tie ledger, and a core-routine hardening (the
+Laguerre transform's coefficient cancellation, caught by the even sector
+the first time it was exercised) are all in the pipeline's permanent
+toolkit.
+
+\subsection{Attack B: the tiling duality; perfection is code-neutral}\label{subsec:duality}
+
+C3 (no free lunch) and C7(c) (does tiling-compatible ball shape force a price?) both
+compare designer spaces under a budget. We attacked with the comparison the protocol's
+adversarial row actually licenses: maximum code size at a fixed noise radius and fixed
+measure budget. The attack produced a theorem that reorganises the whole discussion.
+
+\begin{theorem}[The code-size cap and its achievers]\label{thm:cap}
+\provenhere\
+Let $\|\cdot\|$ be a norm on $\R^d$ with unit ball $K$, let $\varepsilon > 0$, and let
+$\Omega \subseteq \R^d$ be a measurable region of measure $\mu = \mu(\Omega)$. Then
+\begin{equation}\label{eq:cap}
+M_\varepsilon(\Omega) \;\le\; \bigl(1 + o(1)\bigr)\,
+\frac{2^d\,\mu}{\varepsilon^d\,\mathrm{vol}\,K},
+\end{equation}
+where $o(1)$ is the boundary error as $\Omega$ grows. Writing
+$c(\|\cdot\|) := \limsup_{\mu \to \infty}\, \varepsilon^d M_\varepsilon(\Omega)/\mu$ for
+the \emph{code-size constant}, one has
+$c(\|\cdot\|) = 2^d\,\theta(K)/\mathrm{vol}\,K$, where $\theta(K)$ is the optimal packing
+density of $K$-translates. In particular the cap $2^d/\mathrm{vol}\,K$ is achieved if and
+only if $K$ tiles $\R^d$ by translations~\cite{Venkov54,McMullen80}; and for every norm,
+$c(\|\cdot\|) = 2^d\,\delta_K$, where $\delta_K = \theta(K)/\mathrm{vol}\,K$ is the
+centre density of the best $K$-packing: \emph{the coding constant is the packing
+constant wearing a different hat}.
+\end{theorem}
+
+\begin{proof}
+Disjointness of the confusion regions makes the $(\varepsilon/2)$-balls around a code an
+$K$-packing inside the $\varepsilon/2$-neighbourhood of $\Omega$, whose volume is
+$\mu + o(\mu)$ as $\Omega$ grows; dividing by $\mathrm{vol}((\varepsilon/2)K) =
+(\varepsilon/2)^d \mathrm{vol}\,K$ gives \eqref{eq:cap} with $\theta(K)$ in place of the
+cap, by the classical identification of maximum packing counts with $\theta(K)$ at large
+scale~\cite{Rogers64,CS99}. The cap $\theta(K) \le 1$ is equality exactly when
+$K$-translates cover~\cite{Venkov54,McMullen80}. The centre-density form is
+$\theta(K)/\mathrm{vol}\,K$ by definition.
+\end{proof}
+
+Theorem~\ref{thm:cap} unifies the paper's two halves in one line: a normed designer
+space codes well exactly when its noise ball packs densely. The consequences for C3 and
+C7 are immediate and, we think, delightful.
+
+\begin{corollary}[The tiling duality]\label{cor:duality}
+\provenhere\
+For a lattice $L$ with Voronoi cell $\mathcal{V}(L)$, the Voronoi norm has unit ball
+$\mathcal{V}(L)$, which tiles by translations, and
+\begin{equation}\label{eq:duality}
+c(\text{Vor}(L)) \;=\; \frac{2^d}{\det L} \;=\; 2^d\,\delta(L).
+\end{equation}
+Hence the Voronoi norm of a ball-optimal lattice achieves the Euclidean code-size
+constant $c(\R^d, \ell_2) = 2^d\,\delta_d$ \emph{exactly}. Certified census:
+\end{corollary}
+
+\begin{table}[htbp]
+\centering
+\caption{The tiling-duality census (exact; radius-one convention). Every tiling norm
+sits at the cap $c = 2^d/\mathrm{vol}\,K$ of Theorem~\ref{thm:cap}; the Voronoi norms of
+the ball-optimal lattices sit exactly at the Euclidean benchmark $2^d\delta_d$. The cube
+is a tiling norm too~--- and pays $2^d\delta_d$ for the privilege.}
+\label{tab:census}
+\footnotesize
+\begin{tabular}{@{}llccl@{}}
+\toprule
+unit ball $K$ & $d$ & $\mathrm{vol}\,K$ & $c(K) = 2^d/\mathrm{vol}\,K$ & $2^d \delta_d$ (Euclid) \\
+\midrule
+cube $B_\infty$ & any & $2^d$ & $1$ & $2^d \delta_d$ \\
+hexagon $= \mathcal{V}(A_2)$ & 2 & $2\sqrt{3} \approx 3.464$ & $2/\sqrt{3} = 1.1547$ & $1.1547$ \checkmark \\
+rhombic dodecahedron $= \mathcal{V}(D_3)$ & 3 & $4\sqrt{2} \approx 5.657$ & $\sqrt{2} = 1.4142$ & $1.4142$ \checkmark \\
+$\mathcal{V}(E_8)$ & 8 & $16$ & $16$ & $16$ \checkmark \\
+$\mathcal{V}(\Lambda_{24})$ & 24 & $1$ & $2^{24} = 16{,}777{,}216$ & $16{,}777{,}216$ \checkmark \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The census falsifies the tempting reading of our own falsifier. The cube of
+Proposition~\ref{prop:cube} is not the representative of tiling-perfection; it is the
+\emph{worst} member of the tiling family. At equal noise radius the cube concedes a
+factor $2^d\delta_d$ to Euclidean space~--- $2^{24} \approx 1.7 \times 10^7$ in dimension
+24~--- while the Voronoi norm of the very lattice that solved packing concedes
+\emph{nothing at all}: tiling perfection is code-\emph{neutral} for the right ball shape.
+What survives of C7(c) is therefore neither ``tiling forces a deficit'' nor ``tiling is
+free'', but a classification problem, which we promote to the ledger as C8: \emph{which}
+tiling bodies sit at the cap most cheaply~--- equivalently, is
+$\min \mathrm{vol}\,K$ over centrally symmetric translative tiles (inradius normalised to
+one) equal to $1/\delta_d$, the Voronoi cell of the densest lattice? Equality at
+$d = 1, 2, 3, 8, 24$ is certified by Table~\ref{tab:census}; if C8 holds in general, then
+no tiling norm ever beats the Euclidean benchmark, and C3's adversarial half acquires a
+proof for the entire polytopal world.
+
+The attack also exposed something we had glossed: \emph{the winner depends on the
+currency}. Definition~\ref{def:phi} insists the resource budget be ``stated in the same
+units for every space compared,'' and Attack B shows the insistence is not bureaucracy.
+Fix the noise \emph{radius} $\varepsilon$: Euclid beats the cube by $2^d\delta_d$ bits'
+worth of code. Fix the noise \emph{ball volume}: every tiling norm reaches the cap, and
+the cube \emph{beats} Euclid by $1/\Delta_d \approx 518$ in dimension 24. Fix the noise
+\emph{second moment} (uniform on the $\varepsilon$-ball): the cube loses again, by
+$\log_2\!\bigl(1/((\frac{d+2}{12})^{d/2} V_d/2^d\Delta_d)\bigr) \approx 10.6$ bits at
+$d = 24$. Figure~\ref{fig:attacks}(b) draws the trilogy. The volume currency is the one
+the cube rigs~--- it is the unique reading of ``same units'' under which a designer wins
+by renaming ball shapes rather than by packing better~--- and it is precisely the reading
+the protocol's resource object exists to forbid. C3, scoped to the radius and energy
+currencies that the protocol actually licenses, survives its first serious engagement;
+what the attack adds is the demand that the ledger say \emph{which} currency a survival
+is claimed in. (The bridge between the currencies is the shaping constant: an
+equal-volume cube ball carries $(d{+}2)V_d^{2/d}/12 \to \pi e/6$ times the second moment
+of the equal-volume Euclidean ball. Even the exchange rate between currencies is
+$\pi e/6$.)
+
+\subsection{Attack C: the dimension audit; geodesy is not the gate}\label{subsec:dimaudit}
+
+C6 conjectures that exponential advantage over the Euclidean benchmarks exists
+\emph{iff} the doubling axiom is dropped~--- the ``if'' supplied by ultrametric
+perfection (Lemma~\ref{lem:ultra}). The biconditional hides an assumption that deserves
+its own trial: that geodesy and doubling together form the complementary cage. We
+audited two spaces that break the cage in different places.
+
+\begin{proposition}[The snowflake loophole]\label{prop:snowflake}
+\certifiedhere\
+Fix $0 < \alpha < 1$ and let $X = (\R, d_\alpha)$ with $d_\alpha(x,y) = |x-y|^\alpha$.
+Then: (i)~$X$ is doubling with constant $2^{1 + 1/\alpha}$ (cover the Euclidean ball of
+radius $(2r)^{1/\alpha}$ by $2 \cdot 2^{1/\alpha}$ balls of radius $r^{1/\alpha}$);
+(ii)~$X$ is homogeneous but \emph{not} geodesic~--- proved from the failure of metric
+midpoints, not from gaps in the distance set (there are none: $t \mapsto t^\alpha$
+maps $[0,\infty)$ onto $[0,\infty)$, so every intermediate distance is attained as a
+\emph{value}; what fails is the midpoint \emph{property}: for $x = 0$, $y = 1$, a
+midpoint $z$ would need $|z|^\alpha = |1-z|^\alpha = \tfrac12$, forcing
+$|z| = |1-z| = 2^{-1/\alpha}$ and hence $1 = |z| + |1-z| = 2^{1-1/\alpha} < 1$, a
+contradiction); (iii)~the maximum
+$\varepsilon$-code in $[0,1]$ has exactly
+$M_\varepsilon = \lfloor \varepsilon^{-1/\alpha} \rfloor + 1$ points (grid at spacing
+$\varepsilon^{1/\alpha}$; pigeonhole for maximality), instance-checked for
+$\alpha \in \{\tfrac12, \tfrac23, \tfrac34\}$, $\varepsilon = 2^{-k}$, $k \le 6$;
+(iv)~the Assouad dimension is $1/\alpha$.
+\end{proposition}
+
+The snowflake keeps doubling~--- the axiom C6 names~--- and still clears the Euclidean
+line by an unbounded margin \emph{if} budgets are matched topologically: at
+$\varepsilon = 2^{-k}$ it carries $k/\alpha$ bits where $\R$ carries $k$, a dividend of
+$k(1/\alpha - 1)$ bits that grows without bound. The dividend, however, is booked in a
+currency the audit itself disqualifies: the snowflake's Assouad dimension is $1/\alpha$,
+and against equal-dimensional Euclidean space the exponent advantage
+evaporates completely and even the constant race is lost. The matching comparison is
+stated only where the reference family exists: for $\alpha = 1/Q$ with $Q$ an integer
+$\ge 2$ (so $1/\alpha = Q \in \mathbb{N}$ and $\R^Q$ is defined),
+$c(\text{snowflake}) = 1 \le 2^{Q}\delta_Q = c(\text{Euclid-}Q)$, with equality only at
+$Q = 1$ (the grid bound $\Delta_Q \ge V_Q/2^Q$). Doubling without geodesy is therefore
+\emph{not} a route to advantage under the protocol's dimension currency; it is a route to
+pretending one's fractal is one-dimensional.
+
+The geodesic side of the cage gets its own audit, and it begins with a separation
+that consolidation makes explicit. The Heisenberg group $H^1$ carries \emph{two
+different distance-like objects}, and the protocol of Definition~\ref{def:phi}
+treats them as two different noise kernels on one geometry. The sub-Riemannian
+(Chow--Rashevskii, Carnot--Carath\'eodory) metric is doubling, geodesic, and
+homogeneous, with homogeneous dimension $Q = 4 > 3$~\cite{Montgomery02}: geodesy does
+\emph{not} force $Q = d$. The Kor\'anyi gauge $d(x,y) = N(x^{-1}y)$, $N(z,t) =
+(|z|^4 + 16t^2)^{1/4}$, is doubling and homogeneous but \emph{not geodesic}~--- it has
+an associated shortest-curve problem, but the shortest-curve length can strictly
+exceed the metric distance (Ascher--Schikorra discuss exactly this distinction
+\cite{AscherSchikorra22}), and our own packing below is a self-contained disproof of
+gauge geodesy: interior-disjoint unit balls at centre distance $\sqrt2 < 2$ violate
+the midpoint property that every geodesic metric space satisfies. All Heisenberg
+packing statements in this study are statements about \emph{left translates of
+Kor\'anyi balls}; the Carnot--Carath\'eodory metric remains the underlying geodesic
+geometry, available as a different noise kernel under the protocol. For the Kor\'anyi
+gauge the unit-ball volume is elementary and we certify it by
+exact integration: $V(r) = \int_{|z|^4 + 16t^2 \le r^4} \dd z\,\dd t = \pi^2 r^4/8$. The
+entire C3/C6 comparison in $H^1$ then collapses to a single constant:
+
+\begin{remark}[A certified reduction]\label{rem:thetaH}
+\certifiedhere\
+$c(H^1) = 2^4\,\theta_{H^1}/(\pi^2/8) = 128\,\theta_{H^1}/\pi^2$, where
+$\theta_{H^1}$ is the optimal packing density of Kor\'anyi unit balls (open). Hence the
+Kor\'anyi kernel beats the Assouad-matched Euclidean benchmark ($c = 2^4\delta_4 = 2$)
+if and only if
+$\theta_{H^1} > \pi^2/64 = 0.1542$, and beats topologically-matched Euclid-3
+($c = 2^3\delta_3 = \sqrt{2}$) if and only if $\theta_{H^1} > \pi^2\sqrt{2}/128 =
+0.1090$. A remark on scope, forced by consolidation: the Carnot--Carath\'eodory
+metric is a \emph{different noise kernel}, and bi-Lipschitz equivalence between the
+kernels preserves dimension and controls constants; it does \emph{not} preserve a
+particular numerical advantage. A comparison on the geodesic kernel therefore
+requires explicit inclusion constants between the two balls, their conversion
+through the gauge's fourth-power homogeneity, and a fresh count~--- we do not claim
+one here. The reduction above is stated for the Kor\'anyi kernel, and the Kor\'anyi
+constant is what W4 hunts. We have not found the reduction in the literature; it is
+Attack C's deliverable.
+\end{remark}
+
+Verdict on C6: the biconditional as stated is mis-scoped. Geodesy is not the gate
+(the snowflake breaks through with doubling intact; the Carnot--Carath\'eodory
+Heisenberg metric is geodesic with $Q > d$ and gains at most constants); the gate is
+the \emph{dimension currency}, and against
+Assouad-matched Euclid no doubling design of any flavour is known to gain more than a
+constant. The ledger's repaired C6 keeps the certified half (ultrametric advantage is
+real and non-doubling is its only known engine) and re-scopes the converse accordingly.
+
+\subsection{Attack D: the shaping constant, translated into bits}\label{subsec:shapingbits}
+
+C5 (Shannon self-design, scoped) survives from the first draft with a flagged residual:
+the converse assumes Euclidean signal space. Our attack was aimed at the other flagged
+object, the scoping warning that ``a decibel is not a bit''~--- the study's rule that the
+shaping gain of \eqref{eq:shaping} may not be added to a rate. The attack closed the rule
+with an identity.
+
+\begin{proposition}[The dB--bits dictionary: a noise-object calculation]\label{prop:dbbits}
+\certifiedhere\
+At equal per-dimension second moment, the differential entropy gap between Gaussian
+noise and uniform noise is exactly
+\begin{equation}\label{eq:dbbits}
+h(\mathcal{N}_{\mathrm{G}}) - h(\mathcal{N}_{\mathrm{U}})
+\;=\; \tfrac12 \log_2\!\frac{2\pi e\,\sigma^2}{12\,\sigma^2}
+\;=\; \frac12 \log_2 \frac{\pi e}{6}
+\;=\; 0.2546 \text{ bits per dimension,}
+\end{equation}
+whose power form is $10\log_{10}(\pi e/6) = 1.53$~dB: \emph{the same constant in two
+currencies}. This is a statement about the \emph{noise objects alone}: Gaussian is the
+maximum-entropy distribution at fixed variance, so the identity prices uniform noise
+against the entropic extreme. It is deliberately \emph{not} a capacity statement, and
+the first draft's universal reading~--- ``any additive noise of equal variance
+delivers up to $\tfrac12\log_2(\pi e/6)$ bits per dimension more''~--- is withdrawn as
+false. Fixed variance bounds differential entropy from \emph{above}, not below: a
+continuous noise can concentrate most of its mass in extremely narrow peaks while
+holding variance fixed, driving $h(N)$ to arbitrarily negative values, so there is no
+universal Gaussian--uniform entropy-gap ceiling across additive noises. And a
+noise-entropy difference is not a capacity difference in the first place: for
+independent signal and noise,
+$I(X; X+N) = h(X+N) - h(N)$, and \emph{both} terms respond to the noise law~--- a
+heavier-tailed $N$ lowers $h(N)$ and changes $h(X+N)$ simultaneously. Capacity
+comparisons must be made channel by channel, with both terms on the table.
+\end{proposition}
+
+What survives is the scoping, sharpened. The $1.53$~dB was never a bonus that clever
+geometry wins from Shannon; the identity \eqref{eq:dbbits} is the exact entropy
+\emph{tax} that Gaussian noise pays for being maximal-entropy, computed for the one
+pair of noises (Gaussian, uniform) where the calculation closes. The cube-torus
+capacity statement of the first draft~--- a ``variance-matched gap to
+\eqref{eq:shannon} of exactly $d\cdot\tfrac12\log_2(\pi e/6)$ plus boundary terms''~---
+is likewise withdrawn: it read a noise-entropy gap as a capacity gap, ignoring the
+$h(X+N)$ side of the identity. C5 survives its attack with its residual gap made
+precise and its converse \emph{re-aimed}: a geometry-free converse can no longer be
+hunted in the entropy gap, because entropy gaps at fixed variance are one-sided and
+capacity has two terms; it must bound $I(X;X+N) = h(X+N) - h(N)$ directly, channel by
+channel, at matched budgets. The decibel and
+the bit, at last, have a published exchange rate \emph{for the noise objects}; what
+may not be done with it has grown longer, and is printed above.
+
+\subsection{Attack E: the two named constants}\label{subsec:attacke}
+
+When the four preceding attacks were entered in the ledger, the work programme did
+something unusual for a research agenda: it named its own next two numbers. W4's kill
+criterion lists them verbatim~--- $\theta_{H^1} \gtrless \pi^2/64$, the single constant on
+which the Heisenberg comparison of Remark~\ref{rem:thetaH} turns, and C8's area floor in
+the plane~--- and attaches a clause we now honour to the letter: ``if $\theta_{H^1}$ or
+C8 falls, the C3/C6/C8 entries are rewritten in the same session.'' Both constants fall
+in this section, each through one face of the study's method: C8's floor by a two-line
+theorem that works in \emph{every} dimension, and $\theta_{H^1}$ by a packing whose
+certificate exposed a geometric phenomenon we did not expect when we wrote the remark.
+Neither falls in both directions: what falls is the half that performance depends on.
+
+\begin{theorem}[The tile floor]\label{thm:floor}
+\provenhere\
+Let $T$ be a bounded measurable set that tiles $\R^d$ by translations~--- $T + X$
+partitions $\R^d$ up to null sets, for a discrete centre set $X$~--- and suppose $T$
+contains the \emph{Euclidean unit ball} $B^d$ after a translation. Then
+\begin{equation}\label{eq:floor}
+\operatorname{vol} T \;\ge\; \frac{1}{\delta_d},
+\end{equation}
+where $\delta_d$ is the centre density of the densest packing. The containment
+hypothesis is the load-bearing one, and every comparison below inherits it literally:
+``equal noise radius'' alone, with an arbitrarily rescaled norm, does \emph{not}
+imply that $T$ contains the same Euclidean ball, and the floor is a statement about
+tiles that do. Consequently (by Corollary~\ref{cor:duality}), every tiling norm whose
+unit ball contains the Euclidean unit ball satisfies the bound
+$c(K) = 2^d/\operatorname{vol} K \le 2^d\delta_d$: under the radius currency~--- where
+containment of the same Euclidean ball is exactly what makes the two noise objects
+commensurable~--- \emph{no tiling norm beats the Euclidean code-size benchmark
+$2^d\delta_d$, in any dimension whatsoever}: the performance half of C8 is a theorem,
+not a conjecture.
+\end{theorem}
+
+\begin{proof}
+The tiling forces $X$ to have centre density exactly $1/\operatorname{vol} T$: each
+centre owns one tile, so a large region meeting the tiling contains
+$\operatorname{vol}(\Omega)/\operatorname{vol} T \cdot (1+o(1))$ centres. Because
+$B^d \subseteq T$ (the containment hypothesis, after translating $T$), the unit balls
+$\{B^d + x\}_{x\in X}$ are interior-disjoint~--- each
+sits inside its own tile~--- so they form a packing of density
+$V_d/\operatorname{vol} T$. No packing beats the optimum:
+$V_d/\operatorname{vol} T \le \Delta_d = \delta_d V_d$, which is \eqref{eq:floor}.
+\end{proof}
+
+\begin{corollary}[C8 in the plane; the kill criterion fires]\label{cor:c8plane}
+\provenhere\
+Every translative tile of inradius one has area at least $2\sqrt{3}$, and the floor is
+attained by the regular hexagon: equality forces the centre set to be an optimal
+planar packing, which Thue--Fejes T\'oth identifies with the hexagonal
+lattice~\cite{FT53}, so the hexagonal Voronoi tiling achieves $2\sqrt3$ and nothing
+can go below it. What consolidation narrows is the uniqueness story, in three tiers.
+First, the \emph{area floor} is unconditional: the proof above is complete for all
+measurable tiles containing the unit disk. Second, an \emph{equality classification
+for convex tiles} is a separate problem that we do not settle here: we exhibit no
+proof that a convex equality case must be the regular hexagon, and we withdraw the
+claim. Third, for \emph{arbitrary measurable tiles, uniqueness as stated is false}:
+starting from the regular hexagonal fundamental tile, exchange small boundary pieces
+with neighbouring translates~--- volume, translative tiling, and the contained unit
+disk all survive the exchange~--- and the resulting tile is not a Voronoi hexagon of
+anything. Equality of area does not force equality of shape outside the convex
+world, and probably not inside it without more work. In general the floor
+\eqref{eq:floor} is \emph{attained} in the dimensions where an optimal packing's
+Voronoi cells tile by translations~--- $d = 1, 2, 3, 8, 24$ (Table~\ref{tab:census})~---
+so C8's equality list is witnessed wherever packing itself is solved. What remains of
+C8 is its tightness
+question in the remaining dimensions, and six visible graves: the dimensions where the
+densest \emph{known} packings (1999 census~\cite{CS99}) are non-lattice
+($10, 11, 13, 18, 20, 22$), at which C8
+will fail if those records are optimal and no translative-tiling rival exists.
+\end{corollary}
+
+The Heisenberg hunt needed ground rules, and the ground rules turned out to be the
+discovery. We pin the Kor\'anyi gauge $N(z,t) = (|z|^4 + 16t^2)^{1/4}$ on $H^1$ with
+group law $(z,t)(z',t') = (z+z',\, t+t' + \tfrac12\,\mathrm{Im}(z\overline{z}'))$~--- the
+pairing under which $d(x,y) = N(x^{-1}y)$ is a metric (Kor\'anyi's
+theorem~\cite{Folland89,Montgomery02}; the companion
+script gates it numerically over $3\times10^5$ triples, and documents that the naive
+$2\,\mathrm{Im}$ pairing with the same gauge \emph{fails} it, with violations above
+$2$~--- a convention trap we stepped in and are marking for the next reader). The unit
+ball is the pancake of Remark~\ref{rem:thetaH}: radius one in the $z$-plane, half-height
+$\tfrac14$ in $t$, volume $\pi^2/8$. W4 asked for the packing density $\theta_{H^1}$ of
+these pancakes. The certificate rests on one structural lemma.
+
+\begin{lemma}[Tangent structure]\label{lem:tangent}
+\provenhere\
+Let $(\delta, s) = (\delta_1, s_1)\cdot(\delta_2, s_2)$ with both factors in the closed
+unit gauge ball ($|\delta_i|^4 + 16 s_i^2 \le 1$). If $|\delta| \ge 2$, then
+$|\delta| = 2$, $\delta_1 = \delta_2 = \delta/2$, $s_1 = s_2 = 0$, and $s = 0$: two unit
+pancakes whose centres differ by $|\delta| \ge 2$ in the $z$-plane can only meet
+head-on, at one point, and only when the $t$-separation vanishes exactly.
+\end{lemma}
+
+\begin{proof}
+The ball constraints give $|\delta_i| \le 1$, hence $|\delta_1+\delta_2| \le 2$, with
+equality only when both vectors are unit and parallel; the constraints then force
+$s_i = 0$, and $\delta_1\overline{\delta_2}$ is real, which kills the phase term of the
+group law. Any larger $|\delta|$ is unreachable, and any other configuration at
+$|\delta| = 2$ has slack in the ball inequalities, i.e.\ strictly interior contact.
+\end{proof}
+
+\begin{theorem}[The coin stack; $\theta_{H^1}$ certified]\label{thm:h1pack}
+\certifiedhere\
+Let $P = 2\Z + 2\Z\omega$ ($\omega = e^{i\pi/3}$) be the hexagonal lattice of planar
+minimum distance $2$, and let $X = P \times \tfrac12\Z \subset H^1$. Then the Kor\'anyi
+pancakes
+$\{B(x)\}_{x\in X}$ have pairwise disjoint interiors. Hence
+\begin{equation}\label{eq:h1theta}
+\theta_{H^1} \;\ge\; \frac{\pi^2/8}{\sqrt3} \;=\; \frac{\pi^2}{8\sqrt3}
+\;=\; 0.7123\ldots,
+\qquad
+c(H^1) \;\ge\; \frac{16}{\sqrt3} \;=\; 9.2376\ldots\; >\; 2,
+\end{equation}
+where $\theta_{H^1}$ is the packing density of left-translated Kor\'anyi unit balls in
+Haar measure, and the benchmark $c = 2$ is Euclid-$4$'s code-size constant under the
+normalisation contract of Remark~\ref{rem:normcontract} below. With
+the trivial upper bound $\theta_{H^1} \le 1$ (F\o lner counting), the ratio
+$c(H^1)/c(\mathrm{Euclid\text{-}4})$ is pinned inside
+$[\,8/\sqrt3,\; 64/\pi^2\,] = [\,4.62,\; 6.48\,]$, \emph{conditional on that
+contract}.
+\end{theorem}
+
+\begin{proof}
+Write $x = (p, k/2)$, $x' = (p', k'/2)$, so $x^{-1}x' = (\delta, s)$. If $p \ne p'$ then
+$|\delta| \ge 2$ (hexagonal minimum), and Lemma~\ref{lem:tangent} leaves only the
+head-on tangency $|\delta| = 2$, $s = 0$: interiors disjoint. If $p = p'$, then
+$(\delta, s) = (0, (k-k')/2)$, and an overlap would split as
+$(\delta_1, s_1)\cdot(-\delta_1, s_2)$ with $s_1 + s_2 = (k-k')/2$ and
+$|s_i| \le u := (1-|\delta_1|^4)^{1/2}/4 \le \tfrac14$; for $|k-k'| \ge 2$ this is
+impossible ($|s| \ge 1 > 2u$), and for $|k-k'| = 1$ it forces $\delta_1 = 0$,
+$s_1 = s_2 = \tfrac14$: a single tangent point $(p, k/2 + \tfrac14)$, interiors
+disjoint. The centre set has Haar density $1/\sqrt3$ (two layers per unit $t$, each of
+planar density $1/2\sqrt3$), so the packing density is $(\pi^2/8)/\sqrt3$, and the cap
+of Remark~\ref{rem:thetaH} converts it: $c(H^1) = 128\,\theta_{H^1}/\pi^2 \ge 16/\sqrt3$.
+Dilating the stack gives the same density for balls of every radius, since the gauge is
+homogeneous. All identities were verified exactly; the script ships with the paper
+(42 checks).
+\end{proof}
+
+\begin{remark}[Normalisation contract]\label{rem:normcontract}
+\provenhere\
+The packing-fraction bound $\theta_{H^1} \ge \pi^2/(8\sqrt3)$ is a statement in Haar
+measure alone: it is calibration-free, and we certify it as it stands. The
+\emph{cross-space} code-count ratio $8/\sqrt3$ is a stronger claim and needs one more
+line of contract: comparing a count per unit Haar volume on a group of topological
+dimension three against a count per unit volume of $\R^4$
+requires saying how Haar volume is calibrated against four-dimensional Euclidean
+volume, and matching Assouad dimension alone does not fix that calibration~--- it
+fixes only the exponent. Our contract, stated once and used everywhere: unit Haar
+measure $\dd z\,\dd t$ on $H^1$ (so the unit pancake has volume $\pi^2/8$), unit
+Lebesgue measure on $\R^4$, code sizes counted per unit measure at matched noise
+radius in each space's own metric, benchmark $2^Q\delta_Q$ with $Q = 4$. Under this
+contract the ratio is $\ge 8/\sqrt3$ and $\le 64/\pi^2$. A different calibration
+shifts the ratio by the calibration constant, which is exactly why the ratio is
+reported as \emph{conditional on the stated measure and resource normalisation}, not
+as an intrinsic superiority of the geometry.
+\end{remark}
+
+\begin{corollary}[The gauge fails its own geodesy axiom]\label{cor:nongeodesic}
+\provenhere\
+The Kor\'anyi metric $d(x,y) = N(x^{-1}y)$ does not satisfy the geodesy axiom
+(Axiom~\ref{ax:d3}). In any geodesic metric space, $d(x,y) < 2r$ forces the open
+balls $B(x,r)$ and $B(y,r)$ to meet: any midpoint $m$ of a geodesic from $x$ to $y$
+satisfies $d(x,m) = d(m,y) = d(x,y)/2 < r$. The coin stack's vertical neighbours sit
+at $d = \sqrt2 < 2 = 2r$ with $r = 1$, and their unit balls are interior-disjoint by
+Theorem~\ref{thm:h1pack}~--- so no midpoint exists, and the metric is not geodesic.
+The packing is its own disproof: Kor\'anyi's shortest-curve problem exists, but
+shortest-curve length can strictly exceed the metric distance (cf.\
+\cite{AscherSchikorra22}). The certified packing result therefore stands on a
+doubling, homogeneous, \emph{non-geodesic} metric space, exactly as the four-object
+protocol requires it to be stated; the Carnot--Carath\'eodory metric, which \emph{is}
+geodesic, is a different noise kernel whose comparison requires explicit inclusions
+and a fresh count (Remark~\ref{rem:thetaH}).
+\end{corollary}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.94\textwidth]{figs/fig6_constants.png}
+\caption{Attack E. (a)~The coin stack of Theorem~\ref{thm:h1pack}, drawn in one row of
+the $z$-plane: hexagonal layers at half-integer $t$, exactly tangent. Vertical
+neighbours sit at gauge distance $N = \sqrt2 \approx 1.41 < 2$, yet their unit balls
+are interior-disjoint~--- in the Heisenberg group, disjointness is not controlled by
+centre distance. (b)~The certified ladder: the coin stack clears the Assouad-matched
+benchmark threshold $\pi^2/64$ by the exact factor $8/\sqrt3$ (conditional on the
+normalisation contract of Remark~\ref{rem:normcontract}), and the resulting
+code-size ratio is pinned in $[8/\sqrt3,\, 64/\pi^2]$.}
+\label{fig:constants}
+\end{figure}
+
+\begin{remark}[Distance is not the law; the spiral envelope]\label{rem:spiral}
+\certifiedhere\
+Every structural fact about this packing contradicts Euclidean reflexes. The vertical
+neighbours of the coin stack sit at gauge distance $\sqrt2$, well inside the classical
+``safety'' radius $2$: the metric lower bound is simply not the law that governs
+overlap. The honest governor is an \emph{overlap envelope}: centres differing by
+$(\delta, s)$ can overlap only when $|s| \le S(|\delta|)$, and $S$ is not
+monotone~--- $S(0) = \tfrac12$ (the pancake height), but the group-law phase lets balls
+\emph{climb} each other: at planar separation $\rho = 2/\sqrt3$ the exact split
+$\delta_1 = \delta(1{+}i)/2$, $\delta_2 = \delta(1{-}i)/2$, $s_i = \sqrt5/12$ reaches
+$S \ge (\sqrt5+2)/6 = 0.7060\ldots$ with both ball constraints tight. This kills every
+attempt to interleave a second coset into the stack: in a two-coset stack the
+same-planar-point class $(\delta, s) = (1 + i/\sqrt3,\; m\tau - n/\sqrt3)$ (odd $m$) is
+unavoidable, pigeonhole puts some odd $m$ within $1/(2\sqrt3) = 0.2887$ of the phase
+lattice, and the exact rational witness~--- both sides evaluating to
+$3536/3600 < 1$~--- destroys every class point with $|s| \le 7/10$. \emph{Every uniform
+two-coset hole-stack therefore contains an overlapping pair.} A reader applying
+Euclidean reflexes would have run the aligned stack at integer spacing and stopped at
+$\pi^2/(16\sqrt3) = 0.3561$: the coin stack beats it by exactly a factor of two. The
+pancake geometry, not the gauge algebra, decides what confusion costs~--- this study's
+whole thesis, caught happening.
+\end{remark}
+
+\begin{openquestion}[The true value of $\theta_{H^1}$]\label{openq:theta}
+\openprob\
+Is the coin stack optimal among all packings of Kor\'anyi unit balls? The certified
+interval is $\pi^2/(8\sqrt3) \le \theta_{H^1} \le 1$: a factor $1.40$ of room. Every
+layered densification we can formulate dies on the spiral envelope of
+Remark~\ref{rem:spiral}; a genuinely non-layered construction, or any upper bound below
+$1$, would move C3's constant. And a sentence we withdraw, on the record: an earlier
+printing said ``the win survives any such shift'' about the Carnot--Carath\'eodory
+metric, on the strength of the $4.6$ factor. That was wrong in principle. A
+bi-Lipschitz equivalence between kernels preserves dimension and controls constants;
+it does not carry a numerical advantage across. The CC-metric comparison requires
+explicit inclusion constants between the two unit balls, their conversion through the
+gauge's fourth-power homogeneity, and a fresh code-count~--- a separate experiment,
+not a corollary of this one.
+\end{openquestion}
+
+Verdict. W4's clause demanded that if either named constant fell, the C3/C6/C8 entries
+be rewritten in the same session. Both fell, both one way, and the rewrite is done in
+Section~\ref{sec:conjectures}: C8's performance content is now a theorem
+(Theorem~\ref{thm:floor}), with only its tightness question open; C3's adversarial
+clause acquires its first certified constant~--- an explicit packing of left-translated
+Kor\'anyi balls in a doubling, homogeneous metric space, clearing the Assouad-matched
+benchmark by $8/\sqrt3$ under the normalisation contract, and provably unable to beat
+it by more than $64/\pi^2$; and C6's gate, the dimension currency, now has an audited
+data point: the first non-Euclidean traveller through it crosses while holding
+a constant advantage~--- on a non-geodesic kernel, the gauge having failed its own
+geodesy axiom by Corollary~\ref{cor:nongeodesic}~--- and the advantage is bounded.
+
+\subsection{Attack F: the filtration test; disjointness lifts, density does not}\label{subsec:attackf}
+
+Two ledger entries end with the same instruction. C3's kill criterion hunts ``an
+unbounded factor''; C6's says ``the test is growth along a filtration of step-$p$
+groups.'' Both name one experiment, and the cheapest version of it is already underfoot:
+the Heisenberg filtration. For $n \ge 1$ let $H_n = \mathbb{C}^n \times \R$ carry the
+pinned group law and Kor\'anyi gauge
+\begin{equation}\label{eq:hn}
+(z,t)\cdot(z',t') \;=\; \bigl(z+z',\; t+t' + \tfrac12\,\mathrm{Im}\langle z, z'\rangle\bigr),
+\qquad
+N(z,t) \;=\; \bigl(|z|^4 + 16t^2\bigr)^{1/4},
+\end{equation}
+where $\langle z, z'\rangle = \sum_j z_j \overline{z_j'}$ and $|\cdot|$ is the Hermitian
+norm: $H_1$ is the group of Attack E, $H_n$ has topological dimension $2n+1$ and
+homogeneous dimension $Q = 2n+2$, and $d(x,y) = N(x^{-1}y)$ is a metric for every $n$
+(Kor\'anyi's theorem~\cite{Folland89,Montgomery02}; the script gates the triangle
+inequality over $1.2\times 10^5$ triples in $\mathbb{C}^2$ and $\mathbb{C}^3$). The unit
+ball is still a pancake~--- radius one in the $z$-sphere, half-height $\tfrac14$ in $t$
+--- but its volume now depends on $n$.
+
+\begin{lemma}[The pancake volumes]\label{lem:vn}
+\certifiedhere\
+The Haar volume of the unit Kor\'anyi ball in $H_n$ is
+\begin{equation}\label{eq:vn}
+V_n \;=\; \int_{|z|^4+16t^2\le 1} \dd z\,\dd t
+\;=\; \frac{\pi^n}{4}\,
+\frac{\Gamma(n/2)\,\Gamma(3/2)}{\Gamma(n)\,\Gamma(n/2+3/2)},
+\end{equation}
+exactly: $V_1 = \pi^2/8$, $V_2 = \pi^2/6$ (the fattest pancake), $V_3 = \pi^4/64$,
+$V_4 = \pi^4/90$, $V_5 = \pi^6/1536$; the sequence peaks at $n = 2$ and decays
+superexponentially ($V_{12} < 3.3 \times 10^{-4}$). The closed form is certified
+against 30-digit radial quadrature for $n \le 12$; two earlier ``exact values''
+($\pi^5/64$ and $\pi^4/45$) died in this gate before print.
+\end{lemma}
+
+\begin{theorem}[Laminated coin stacks]\label{thm:filtration}
+\provenhere\
+Let $Z \subseteq \mathbb{C}^n$ be a $2$-separated set of centres ($|z - z'| \ge 2$ for
+distinct $z, z' \in Z$) with centre density $\delta(Z)$ per unit $2n$-volume~--- a
+lattice or periodic packing of minimum distance two. Then
+$X = Z \times \tfrac12\Z \subseteq H_n$ carries unit pancakes with pairwise disjoint
+interiors, at Haar centre density $2\,\delta(Z)$; consequently, taking $Z$ best known
+in dimension $2n$,
+\begin{equation}\label{eq:hnstack}
+\theta_{H_n} \;\ge\; 2\,\delta_{2n}\,V_n,
+\qquad
+c(H_n) \;\ge\; 2^{2n+3}\,\delta_{2n},
+\qquad
+\frac{c(H_n)}{c(\mathrm{Euclid}\text{-}Q)} \;\ge\; \frac{2\,\delta_{2n}}{\delta_{2n+2}},
+\end{equation}
+with $Q = 2n+2$ and $c(\mathrm{Euclid}\text{-}Q) = 2^Q\delta_Q$ the Assouad-matched
+benchmark. At $n = 1$ the theorem \emph{is} Theorem~\ref{thm:h1pack}: $8/\sqrt3$, no
+more and no less.
+\end{theorem}
+
+\begin{proof}
+Interior overlap of two unit balls forces $N(x^{-1}x') < 2$ (the triangle inequality,
+strictly). Write $x = (z, k/2)$, $x' = (z', k'/2)$. If $z \ne z'$, then
+$x^{-1}x' = (\delta, s)$ with $|\delta| = |z' - z| \ge 2$~--- separation, and the
+single coset leaves no other way to differ~--- so $|\delta|^4 + 16s^2 \ge 16$:
+contradiction. If $z = z'$, then $(\delta, s) = (0, (k-k')/2)$, and a common point $y$
+splits $x^{-1}x' = (\delta_1, s_1)\cdot(\delta_2, s_2)$ with $\delta_2 = -\delta_1$;
+the phase term vanishes ($\mathrm{Im}\langle\delta_1, \delta_2\rangle =
+-\mathrm{Im}\,|\delta_1|^2 = 0$), so $s_1 + s_2 = (k-k')/2$, and both factors lie in
+the closed unit ball: $|s_i| \le (1 - |\delta_1|^4)^{1/2}/4 \le \tfrac14$, in every
+$\mathbb{C}^n$, since only $|\delta_1|$ enters. For $|k - k'| \ge 2$ this is
+impossible; for $|k - k'| = 1$ it forces $\delta_1 = 0$ and $s_1 = s_2 = \pm\tfrac14$:
+one tangent point, interiors disjoint. The centre set is a product, so its Haar density
+is (layers) $\times$ (vertical) $= \delta(Z) \cdot 2$; each centre owns Haar volume
+$V_n$; and Remark~\ref{rem:thetaH} converts density to code-size at $Q = 2n+2$. The
+script verifies the metric gates, the separations (exhaustive windows), the tangent
+splits (exact), and the end-to-end absence of interior witnesses on the dangerous
+boundary (45 checks, all passing).
+\end{proof}
+
+The theorem's reach is best measured by what it does \emph{not} license.
+
+\begin{remark}[Disjointness is not density]\label{rem:hologram}
+\certifiedhere\
+The $H^1$ coin stack, embedded as $P \times \tfrac12\Z$ in the $z_1$-plane of $H_n$, is
+\emph{still} interior-disjoint for every $n$~--- the proof above never used $n = 1$.
+But its count inside a radius-$R$ ball is $\#\bigl(B_R \cap X\bigr) =
+\frac{\pi^2}{8\sqrt3}R^4\,(1+o(1))$ \emph{regardless of $n$}: the vertical direction
+donates the missing dimension ($|k| \lesssim R^2/2$ layers, each contributing a planar
+slice~--- the count is the same semicircle integral Attack E certified), while the
+ball's Haar volume is $V_nR^{2n+2}$. The embedded stack's density is therefore
+$\sim R^{-2n} \to 0$: from $n = 2$ onward the classical coin stack is a
+\emph{hologram}~--- perfectly disjoint, and occupying no space at all (the script
+verifies both the count and the $R^{-2n}$ law exactly at $R = 10$). Disjointness lifts
+through the filtration; density does not. The positive-density lift must spread its
+layers over all $2n$ horizontal directions, and there the laminated determinants take
+their toll.
+\end{remark}
+
+Instantiating the layer at the best-known packing of each even dimension~--- Conway and
+Sloane's table, the very data Attack A staircase-audited~--- gives the certified ladder
+of Table~\ref{tab:ladder} and Figure~\ref{fig:filtration}.
+
+\begin{table}[tbp]
+\centering
+\caption{The certified filtration ladder (Attack F). Layer $=$ best-known packing of
+dimension $2n$ (what the stack rides); benchmark $=$ best-known packing of dimension
+$Q = 2n+2$ (what the code-size must beat); both from the Conway--Sloane table as
+audited in Attack A, both in the same best-known convention as Attack E. Wins at
+$n = 1, \ldots, 9$; below par from $n = 10$. Computed exactly in
+\texttt{attack\_f\_certify.py} (45 checks).}
+\label{tab:ladder}
+\scriptsize
+\begin{tabular}{@{}clcclll@{}}
+\toprule
+$n$ & $Q$ & layer $Z_{2n}$ & $\delta_{2n}$ & $\delta_{2n+2}$ &
+$\theta(H_n) \ge$ & ratio $\ge 2\delta_{2n}/\delta_{2n+2}$ \\
+\midrule
+1 & 4 & $A_2$ & $\tfrac{1}{2\sqrt3}$ & $\tfrac18$ &
+$\tfrac{\pi^2}{8\sqrt3} = 0.7123$ & $8/\sqrt3 = 4.619$ \\
+2 & 6 & $D_4$ & $\tfrac18$ & $\tfrac{1}{8\sqrt3}$ &
+$\tfrac{\pi^2}{24} = 0.4112$ & $2\sqrt3 = 3.464$ \\
+3 & 8 & $E_6$ & $\tfrac{1}{8\sqrt3}$ & $\tfrac1{16}$ &
+$\tfrac{\pi^4}{256\sqrt3} = 0.2197$ & $4/\sqrt3 = 2.309$ \\
+4 & 10 & $E_8$ & $\tfrac1{16}$ & $\tfrac5{128}$ &
+$\tfrac{\pi^4}{720} = 0.1353$ & $16/5 = 3.200$ \\
+5 & 12 & $P_{10c}$ & $\tfrac5{128}$ & $\tfrac1{27}$ &
+$5\pi^6/98304 = 0.0489$ & $135/64 = 2.109$ \\
+6 & 14 & $K_{12}$ & $\tfrac1{27}$ & $\tfrac{1}{16\sqrt3}$ &
+$0.0226$ & $32\sqrt3/27 = 2.053$ \\
+7 & 16 & $\Lambda_{14}$ & $\tfrac{1}{16\sqrt3}$ & $\tfrac1{16}$ &
+$0.0093$ & $2/\sqrt3 = 1.155$ \\
+8 & 18 & $\Lambda_{16}$ & $\tfrac1{16}$ & $\tfrac{3^9}{4^9}$ &
+$0.0060$ & $2^{15}/3^9 = 1.665$ \\
+9 & 20 & $B_{18}$ & $\tfrac{3^9}{4^9}$ & $\tfrac{7^{10}}{2^{31}}$ &
+$0.0024$ & $1.142$ \\
+10 & 22 & $B_{20}$ & $\tfrac{7^{10}}{2^{31}}$ & $0.3325$ &
+$0.0013$ & \textcolor{rust}{$0.791$: below par} \\
+11 & 24 & $A_{22}$ & $0.3325$ & $1$ (Leech) &
+$0.0009$ & \textcolor{rust}{$0.665$: below par} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.94\textwidth]{figs/fig7_filtration.png}
+\caption{Attack F. (a)~The certified ratio ladder along the Heisenberg filtration
+$H_n$: each bar is the certified interval for
+$c(H_n)/c(\mathrm{Euclid}\text{-}Q)$, with $Q = 2n+2$, on a logarithmic scale~--- the
+lower end is $2\delta_{2n}/\delta_{2n+2}$ (a theorem), the upper end the F\o lner
+ceiling (which explodes). Certified wins at $n = 1, \ldots, 9$; the peak rung is
+$n = 4$, where $\E_8$ itself rides the stack; below par from $n = 10$. (b)~Why it dies:
+the layer currency $\delta_{2n}$ against the benchmark bar $\delta_{2n+2}/2$. The
+benchmark's climb into the magic dimension~--- $A_{22}$'s record, then the Leech
+lattice's exactly $1$~--- outruns the layer side at $n = 10$: Attack A's staircase,
+met again one filtration over.}
+\label{fig:filtration}
+\end{figure}
+
+\begin{remark}[Verdict: the staircase meets the engine]\label{rem:filtverdict}
+\certifiedhere\
+The ladder reads: certified wins at every rung $n = 1, \ldots, 9$~--- $8/\sqrt3$,
+$2\sqrt3$, $4/\sqrt3$, $16/5$, $2.11$, $2.05$, $2/\sqrt3$, $1.66$, $1.14$~--- and below
+par from $n = 10$. The peak certified rung is $n = 4$, where the layer is $\E_8$
+itself: an eight-dimensional lattice riding inside a nine-dimensional group, outcoding
+ten-dimensional space by the exact factor $16/5$. The first two rungs halve
+\emph{exactly} ($\delta_6 = \delta_4/\sqrt3$, so ratio$_2 = \mathrm{ratio}_1/2$), and
+no rung beats $n = 1$. The death has a named cause: the benchmark's centre density is
+the staircase of Attack A, and its climb into the magic dimension is steepest exactly
+where the engine dies~--- $\delta_{20} = 7^{10}/2^{31} \approx 0.1315$ jumps to
+$A_{22}$'s $\approx 0.3325$ (a factor $2.53$), then to the Leech lattice's exactly $1$.
+At $n = 10$ the bar clears the layer side and no certified win survives; the death is
+robust (even the lattice column alone at $d = 22$ kills $n = 10$) and it is not a
+loss: the F\o lner ceiling pins the ratio only by $1/(V_n\delta_{2n+2})$, which
+explodes, so the true fate of $H_n$ for $n \ge 10$ is open. What the attack certifies
+is the shape of the evidence: the only engine that has ever produced a certified
+Heisenberg advantage is now measured along the whole accessible filtration, its
+certified worth decays like $12^{-n/2}/\delta_{2n+2} \to 0$, and the unbounded growth
+that C3 and C6 ask for is nowhere visible in it. Magic has gravity~--- Attack A's
+aside~--- and here the gravity of 24 reaches one filtration over and takes the
+engine's certification with it.
+\end{remark}
+
+\begin{openquestion}[$\theta_{H_n}$ for $n \ge 2$; multi-coset laminations]\label{openq:hn}
+\openprob\
+Is the laminated stack optimal among all pancake packings? At $n = 2$ the certified
+interval is already $\pi^2/24 = 0.4112 \le \theta_{H_2} \le 1$. And can a second coset
+pay? In $H^1$ every uniform two-coset stack dies (Remark~\ref{rem:spiral}); for
+$n \ge 2$ the overlap envelope gains a phase dividend from the extra
+coordinates~--- our numeric envelope stays above the vertical granularity $\tfrac14$
+out to planar separations $\rho \approx 1.96$~--- so the planar pigeonhole kill does
+not lift automatically, and we certify no verdict in either direction.
+\end{openquestion}
+
+\subsection{What the attacks taught}\label{subsec:lessons}
+
+Five lessons, paid for in full. First, \emph{audit the book}: the single riser
+$23 \to 24$ was sitting in Conway--Sloane's own table, one conversion away from view,
+alongside a factor-two error in our own printing of it. Second, \emph{the currency is a
+hypothesis}: three of the survivors were wounded not in their mathematics but in
+their units~--- the staircase empirically fails among best-known data, the no-free-lunch
+conjecture flips winner under volume matching, the exceptional-dimensions biconditional
+dissolves under Assouad matching~--- and the repaired ledger now names its currency in
+every entry. Third, \emph{the dictionary is the discovery}: coding constants are packing
+constants (Theorem~\ref{thm:cap}), tiling perfection is code-neutral for the right ball
+(Table~\ref{tab:census}), and the shaping constant is a noise-entropy gap
+\eqref{eq:dbbits}~--- a statement about noise objects whose capacity consequences
+were, on consolidation, deliberately left blank. The study's two halves~--- packing and
+communication~--- were one
+subject wearing two hats before this section; now it is one theorem wearing two hats.
+Fourth, \emph{distance is not the law}: the Heisenberg audit found unit balls
+interior-disjoint at gauge distance $\sqrt2$ (Theorem~\ref{thm:h1pack}) and an overlap
+envelope that no metric inequality predicts (Remark~\ref{rem:spiral})~--- what governs
+confusion is the geometry of the ball, not the algebra of the gauge. The same finding
+cut both ways in consolidation: the very tangency that certifies the packing also
+certifies that the Kor\'anyi gauge is not geodesic (Corollary~\ref{cor:nongeodesic}),
+so the packing stands on a doubling homogeneous metric space and the geodesic headline
+was withdrawn~--- the study's founding instinct turned into a theorem, a profit margin
+of $8/\sqrt3$ under the stated normalisation, and one over-claimed adjective
+surrendered.
+Fifth, and looking cheapest of the five, \emph{disjointness is not density}: the winning
+$H^1$ packing embeds, interior-disjoint to this day, in every $H_n$ of the
+filtration~--- and counts for nothing beyond $n = 1$, because its centre set is a
+measure-zero slice (Remark~\ref{rem:hologram}). What the protocol prices is the Haar
+count, the Haar count has an exchange rate with dimension, and no amount of contact
+geometry can pay it. (The lesson was audited too: two wrong exact pancake volumes died
+in the closed-form gate before they could reach print.)
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.94\textwidth]{figs/fig5_attacks.png}
+\caption{The two headline results of the attacks. (a)~Attack A: the best-known
+staircase, audited step by step from Conway--Sloane Table~1.1~\cite{CS99} (filled:
+proven optima; open: achieved packings). Exactly one of twenty-four steps rises~--- the
+step into 24, by $2V_{24}/V_{23} = 1.0127$, exactly four times what any product
+construction could deliver (Lemma~\ref{lem:cylinder}). The brass diamond marks
+Proposition~\ref{prop:conditional}'s conditional obligation: if the staircase holds at
+this step, the optimal 23-dimensional packing beats everything currently known there by
+$\ge 1.27\%$. (b)~Attack B: the cube-vs-Euclid code-size ratio, $\log_2 M^{\rm
+cube}/M^{\rm Euclid}$, under three readings of ``equal budget.'' The cube wins only in
+the currency it rigs (volume); under radius matching it pays $24.0$ bits at $d = 24$,
+under energy matching $10.6$.}
+\label{fig:attacks}
+\end{figure}

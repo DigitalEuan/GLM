@@ -1,0 +1,186 @@
+{
+  "problem_id": "Challenge_33_main",
+  "fp_vector": [
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+  ],
+  "fp_sw": 16,
+  "fp_lattice": "Hexadecad",
+  "fp_nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506",
+  "signals": [],
+  "key_numbers": [
+    1,
+    2,
+    4,
+    3,
+    5,
+    6,
+    0,
+    10,
+    81,
+    9,
+    8
+  ],
+  "kb_hits": [
+    {
+      "ubp_id": "LAW_CHEM_007",
+      "lexicon": "[The Law of Alpha-Clustering (4-Bit Resonance)], [Nuclear stability peaks every 4 units of atomic mass/charge, corresponding to the tetrahed",
+      "tags": [
+        "ALPHA",
+        "CHEMISTRY",
+        "CLUSTERING",
+        "HARDENED",
+        "IMPERATIVE",
+        "NUCLEAR",
+        "RESONANCE",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "V4.2.6"
+      ],
+      "resonance": "25/32",
+      "nrci": "403444893430547524070884368918423718209681608902836667575630/529214943424193212713164429654199740969412272217383116120321"
+    },
+    {
+      "ubp_id": "LAW_TETHER_001",
+      "lexicon": "[The Law of Universal Tethering], [All physical identity is tethered to the Alpha-Omega Axis; the Y-Constant is the gear ratio to 3D space.]",
+      "tags": [
+        "AXIS",
+        "GEAR_RATIO",
+        "HARDENED",
+        "IDENTITY",
+        "IMPERATIVE",
+        "SOP_002",
+        "TETHER",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "25/32",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "PARTICLE_ALPHA_001",
+      "lexicon": "[Particle: Alpha Particle], [The alpha particle is a helium-4 nucleus consisting of two protons and two neutrons. It has charge +2, mass 372",
+      "tags": [
+        "ALPHA",
+        "HARDENED",
+        "HELIUM",
+        "NUCLEUS",
+        "RADIOACTIVITY",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "23/32",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_FULCRUM_001",
+      "lexicon": "[The Law of the Miracle Fulcrum], [The Alpha-Omega Axis (237/83) is the zero-friction fulcrum where binary and integer logic merge.]",
+      "tags": [
+        "ADD",
+        "ALPHA_OMEGA",
+        "FULCRUM",
+        "HARDENED",
+        "IMPERATIVE",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "XOR"
+      ],
+      "resonance": "23/32",
+      "nrci": "403444893430547524070884368918423718209681608902836667575630/529214943424193212713164429654199740969412272217383116120321"
+    }
+  ],
+  "kernel_type": "formula",
+  "kernel": "def answer():\n    r\"\"\"\n    Return the value of a + 10b + 100c and s, and the kinds of particles that will form crystal state.\n\n    Inputs\n    ----------\n    None\n\n    Outputs\n    ----------\n    crysta",
+  "ubp_directive": "# Problem setup:  Consider the Hamiltonian for three kinds of particles labeled by $A$, $B$, $C$:  $ H = -\\frac{1}{2} \\sum_i \\left( v\\nabla_{A_i}^{\\alpha} + w\\nabla_{B_i}^{\\beta} + w\\nabla_{C_i}^{\\beta} \\right) + \\sum_{i<j} \\frac{z}{|\\mathbf{r}_{A_i} - \\mathbf{r}_{A_j}|^{\\gamma}}  [nums: [1, 2, 4, 3, 5, 6, 0, 10]]",
+  "bridge_result": {
+    "agreement": "CONFLICT",
+    "ubp_solved": true,
+    "oracle_solved": true,
+    "canonical": "[0]",
+    "ubp_mode": "TopologicalALU Addition (Topo-Golay)",
+    "oracle_mode": "Oracle SymPy (general solve)",
+    "ubp_native_sniff": {
+      "probes": [
+        {
+          "n": 1,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 2,
+          "prime": true,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 4,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 3,
+          "prime": true,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 5,
+          "prime": true,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 6,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 0,
+          "prime": false,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 10,
+          "prime": false,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        }
+      ]
+    }
+  },
+  "answer_body": "    # UBP \u00d7 CritPt: real-system attempt\n    # Lattice class : Hexadecad\n    # NRCI (problem): 0.7623\n    # Agreement     : CONFLICT\n    # Output arity  : 3\n    # Top KB hits   : LAW_CHEM_007, LAW_TETHER_001, PARTICLE_ALPHA_001\n    # UBP swarm could not resolve a kernel for this problem.\n    return None, None, None",
+  "seconds": "34939/1000000"
+}

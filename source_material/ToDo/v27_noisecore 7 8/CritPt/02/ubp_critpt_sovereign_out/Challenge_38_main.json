@@ -1,0 +1,64 @@
+{
+  "problem_id": "Challenge_38_main",
+  "notebook_path": "data/public_test_challenges/Challenge_38.ipynb",
+  "fp_vector": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1
+  ],
+  "fp_sw": 12,
+  "fp_lattice": "Dodecad",
+  "fp_nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+  "kb_hits_ids": [
+    "LAW_ELEMENT_ARCHITECTURE_001",
+    "LAW_ONTOLOGICAL_FRICTION_001",
+    "LAW_FORCE_003",
+    "ELEM_Ac_089",
+    "LAW_CKM_SHEAR_001"
+  ],
+  "return_spec": {
+    "names": [
+      "I"
+    ],
+    "types": [
+      "sympy.Expr"
+    ],
+    "arity": 1
+  },
+  "in_params": [
+    "T"
+  ],
+  "method": "Symbolic-construction (Triple Delta on input symbols)",
+  "confidence": "403444893430547524070884368918423718209681608902836667575630/529214943424193212713164429654199740969412272217383116120321",
+  "phase_locked": true,
+  "answer_exprs": [
+    "(sp.Integer(8) * T + sp.Integer(1) * T**2)"
+  ],
+  "notes": [
+    "Codeword sw=8 (Octad)",
+    "NRCI=403444893430547524070884368918423718209681608902836667575630/529214943424193212713164429654199740969412272217383116120321",
+    "Inputs symbol-mapped via 24-bit blocks of the codeword"
+  ],
+  "seconds": "24591/1000000"
+}

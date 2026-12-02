@@ -1,0 +1,209 @@
+{
+  "problem_id": "Challenge_55_main",
+  "fp_vector": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0
+  ],
+  "fp_sw": 12,
+  "fp_lattice": "Dodecad",
+  "fp_nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+  "signals": [
+    "particle quantum field"
+  ],
+  "key_numbers": [
+    0,
+    1,
+    10,
+    2,
+    40
+  ],
+  "kb_hits": [
+    {
+      "ubp_id": "PARTICLE_PROTON_001",
+      "lexicon": "[Particle: Proton], [The proton is a stable baryon composed of two up quarks and one down quark (uud), bound by the strong force via gluons.",
+      "tags": [
+        "BARYON",
+        "HADRON",
+        "HARDENED",
+        "NUCLEUS",
+        "SOP_002",
+        "STABLE",
+        "STANDARD_MODEL",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "191/240",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "LAW_COMP_HRHF_001",
+      "lexicon": "[The Law of the Harmonic Drill], [Computational resistance is a helical vector; instability (variance) reveals 'cracks' in the problem space",
+      "tags": [
+        "COMPUTATION",
+        "HARDENED",
+        "HARMONIC_DRILL",
+        "HELICAL",
+        "IMPERATIVE",
+        "OPTIMIZATION",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "VARIANCE"
+      ],
+      "resonance": "179/240",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "PARTICLE_Z_BOSON_001",
+      "lexicon": "[Particle: Z Boson], [The Z boson is a massive neutral gauge boson that mediates the weak nuclear force. It has zero charge, mass 91187 MeV ",
+      "tags": [
+        "BOSON",
+        "GAUGE_BOSON",
+        "HARDENED",
+        "NEUTRAL",
+        "SOP_002",
+        "STANDARD_MODEL",
+        "TOPOLOGICAL_V8",
+        "WEAK_FORCE",
+        "Z_BOSON"
+      ],
+      "resonance": "59/80",
+      "nrci": "134481631143515841356961456306141239403227202967612222525210/260251681137161529999241517041917262162957866282158671069901"
+    },
+    {
+      "ubp_id": "PARTICLE_QUARK_UP_001",
+      "lexicon": "[Particle: Up Quark], [The up quark is a first-generation quark with charge +2/3 and mass ~2.2 MeV. It is one of the two lightest quarks and",
+      "tags": [
+        "FERMION",
+        "FIRST_GENERATION",
+        "HARDENED",
+        "QUARK",
+        "SOP_002",
+        "STANDARD_MODEL",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "83/120",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "LAW_BIO_QUANTUM_001",
+      "lexicon": "[The Law of Bio-Quantum Energy Transfer], [Energy transfer between quantum and biological realms is a function of active OffBits (M) and mul",
+      "tags": [
+        "BIOLOGY",
+        "ENERGY",
+        "HARDENED",
+        "IMPERATIVE",
+        "INTERFACE",
+        "QUANTUM",
+        "RESONANCE",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "49/80",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "PARTICLE_ALPHA_001",
+      "lexicon": "[Particle: Alpha Particle], [The alpha particle is a helium-4 nucleus consisting of two protons and two neutrons. It has charge +2, mass 372",
+      "tags": [
+        "ALPHA",
+        "HARDENED",
+        "HELIUM",
+        "NUCLEUS",
+        "RADIOACTIVITY",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "7/12",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "PARTICLE_QUARK_TOP_001",
+      "lexicon": "[Particle: Top Quark], [The top quark is the heaviest known elementary particle with mass ~172760 MeV (172.76 GeV). It is a third-generation",
+      "tags": [
+        "FERMION",
+        "HARDENED",
+        "HEAVIEST",
+        "QUARK",
+        "SOP_002",
+        "STANDARD_MODEL",
+        "THIRD_GENERATION",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "11/20",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    }
+  ],
+  "kernel_type": "formula",
+  "kernel": "def answer():\n    r\"\"\"\n    Return the values of $\\sigma_m(E)$ with $m=2$.\n\n    Inputs\n    ----------\n    None\n\n    Outputs\n    ----------\n    sigma_1 : float, $\\sigma_m(E)$ with $m=2$ in the limit of ",
+  "ubp_directive": "# Problem setup: This problem addresses inelastic neutron scattering from a 1D harmonic oscillator. Because phonons in a crystal lattice can be modeled as harmonic oscillators, this setup effectively captures the essential physics of inelastic neutron scattering from phonons in a  [signals: particle quantum field]  [nums: [0, 1, 10, 2, 40]]",
+  "bridge_result": {
+    "agreement": "UBP_ONLY",
+    "ubp_solved": true,
+    "oracle_solved": false,
+    "canonical": "1",
+    "ubp_mode": "TopologicalALU Addition (Topo-Golay)",
+    "oracle_mode": "Oracle Fail",
+    "ubp_native_sniff": {
+      "probes": [
+        {
+          "n": 0,
+          "prime": false,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 1,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 10,
+          "prime": false,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 2,
+          "prime": true,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 40,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        }
+      ]
+    }
+  },
+  "answer_body": "    # UBP \u00d7 CritPt: real-system attempt\n    # Lattice class : Dodecad\n    # NRCI (problem): 0.6814\n    # Agreement     : UBP_ONLY\n    # Output arity  : 2\n    # Top KB hits   : PARTICLE_PROTON_001, LAW_COMP_HRHF_001, PARTICLE_Z_BOSON_001\n    # UBP swarm could not resolve a kernel for this problem.\n    return None, None",
+  "seconds": "25141/1000000"
+}

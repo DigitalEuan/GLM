@@ -1,0 +1,68 @@
+{
+  "problem_id": "Challenge_39_main",
+  "notebook_path": "data/public_test_challenges/Challenge_39.ipynb",
+  "fp_vector": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "fp_sw": 16,
+  "fp_lattice": "Hexadecad",
+  "fp_nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506",
+  "kb_hits_ids": [
+    "PARTICLE_PROTON_001",
+    "LAW_VECTOR_HARNESS_001",
+    "MOLECULE_PHOSPHORIC_ACID_001",
+    "LAW_STABILITY_SINK_001",
+    "LAW_BIO_HYSTERESIS_001"
+  ],
+  "return_spec": {
+    "names": [
+      "coherence"
+    ],
+    "types": [
+      "sympy.Expr"
+    ],
+    "arity": 1
+  },
+  "in_params": [
+    "n",
+    "np",
+    "g",
+    "gamma",
+    "alpha"
+  ],
+  "method": "Symbolic-construction (Triple Delta on input symbols)",
+  "confidence": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+  "phase_locked": false,
+  "answer_exprs": [
+    "(sp.Integer(3) * n + sp.Integer(1) * n**2 + sp.Integer(2) * g + sp.Integer(1) * g**2 + sp.Integer(4) * gamma + sp.Integer(2) * gamma**2 + sp.Integer(2) * alpha + sp.Integer(2) * alpha**2)"
+  ],
+  "notes": [
+    "Codeword sw=12 (Dodecad)",
+    "NRCI=268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+    "Inputs symbol-mapped via 4-bit blocks of the codeword"
+  ],
+  "seconds": "7953/250000"
+}

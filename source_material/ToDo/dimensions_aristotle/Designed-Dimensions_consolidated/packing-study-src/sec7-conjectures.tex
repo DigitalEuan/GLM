@@ -1,0 +1,335 @@
+% ============ Section 8: The Conjecture Ledger, audited ============
+\needspace{0.25\textheight}
+\section{The Conjecture Ledger: Two Dead, Four Refined, One Born and Bounded}\label{sec:conjectures}
+
+Everything in this study has been preparation for the statements below~--- and, in two
+cases, for their deaths. Each conjecture is stated so that a competent referee (or a
+script) could refute it with a finite amount of work; that is the standard a conjecture
+must meet to earn a place in the programme. The ledger format is deliberate: entries
+carry one of four statuses, the two entries marked \falsifiedhere{} died by their own
+kill criteria during the writing of this study, and the survivors now carry the
+scars of Section~\ref{sec:attacks}'s six attacks~--- every one of them is stated more
+precisely than when it was born, one new conjecture was spawned mid-battle, and that
+newcomer (C8) has already had its performance half proven and its plane case exact.
+The six attacks of Section~\ref{sec:attacks} also flew the filtration test that two
+entries had jointly named, and its outcome is recorded below: the certified Heisenberg
+advantage survives nine rungs of the ladder $H_n$ and loses certification at the tenth,
+stripped by the same staircase that Attack A audited.
+A conjecture that cannot be killed cannot be trusted either.
+
+\begin{conjecture}[$C^{\dagger}$: the magic margin is maximised at 24; RETIRED]\label{conj:deadmargin}
+\falsifiedhere\
+$\Psi(d) \le \Psi(24) \approx 13.98$ bits for all $d \ge 2$. \emph{Evidence at
+statement:} exact verification at $d = 2, 3, 8, 24$; the Kabatiansky--Levenshtein
+asymptote looked like a ceiling. \emph{Cause of death:} Proposition~\ref{prop:unbounded}~--- Schmidt's
+$c\,d\,2^{-d}$ bound forces $\Psi(d) \to \infty$, with an envelope crossing near
+$d \approx 10^5$ (the asymptotic threshold $n_0(c)$ is unspecified, so this certifies
+the \emph{envelope}, not any finite dimension) and an achieved crossing
+($\mathrm{Q}_{32}$) already in
+Table~\ref{tab:margin}. \emph{Estate:} the finite-range $\Psi^*_D$ of
+\eqref{eq:finite} and the certified intervals.
+\end{conjecture}
+
+\begin{conjecture}[$C^{\dagger\dagger}$: perfection excludes geodesy; RETIRED]\label{conj:deaddichotomy}
+\falsifiedhere\
+No designer space satisfying the doubling, geodesic, and homogeneity axioms admits a
+perfect packing at every scale. \emph{Evidence at statement:} ultrametric perfection costs all geodesics
+(Lemma~\ref{lem:ultra}, Corollary~\ref{cor:price}); no Euclidean dimension $\ge 2$
+packs perfectly. \emph{Cause of death:} Proposition~\ref{prop:cube}. \emph{Estate:}
+the ball-shape dichotomy of Theorem~\ref{thm:venkov}, the tiling duality of
+Corollary~\ref{cor:duality}, and Conjectures~\ref{conj:c7} and~\ref{conj:c8}.
+\end{conjecture}
+
+\begin{conjecture}[Staircase; refined after Attack A]\label{conj:c2}
+\openprob\ One live clause and one settled clause. (a)~\emph{The dilemma of the magic
+step}
+(Proposition~\ref{prop:conditional}, proven): either the optimal densities genuinely
+rise into dimension 24 ($\Delta_{23} < \Delta_{24} = \pi^{12}/12!$, killing the
+staircase at its headline step), or the optimal $23$-dimensional packing is at least
+$1.27\%$ denser than every packing currently known~--- a phantom record that W2 now
+hunts. (b)~$\Delta_d < 1$ for every $d \ge 2$: \emph{proved here, and not open} (an
+earlier printing listed this clause among the open problems; consolidation withdraws
+that): in any unit-ball packing, take a ball $B(x)$; only countably many boundary
+directions are tangencies with other balls, so some boundary arc of $B(x)$ consists of
+points at distance strictly greater than one from every other centre; the outer half
+of a thin shell over that arc is an open uncovered set, of positive measure, so no
+packing covers space. The exact theorems at $d = 2, 3, 8, 24$ and Schmidt's smooth-body
+bound~\cite{Schmidt61} strengthen this to quantitative deficits where they apply.
+\emph{Wound taken (Attack A):} the strict staircase is \emph{empirically dead at
+the level of best-known data}~--- among $d = 1, \ldots, 25$ exactly one step rises
+($\Delta_{24}/\Delta_{23} = 2V_{24}/V_{23} = 1.0127$), and the centre densities peak at
+exactly 24~--- so any surviving version must be a statement about optima only, and it
+must overcome the cylinder obstruction (Lemma~\ref{lem:cylinder}): no proof by product
+constructions exists, since products lose $V_{d+1}/2V_d$ at every step.
+\emph{Kill criterion:} exhibit $d$ with $\Delta_{d+1} > \Delta_d$ for the true optima,
+exhibit the phantom of clause~(a), or exhibit a ball tiling of $\R^d$ for some
+$d \ge 4$.
+\end{conjecture}
+
+\begin{conjecture}[Designed ceiling; no free lunch, currency declared]\label{conj:c3}
+\openprob\ Under the comparison protocol of Definition~\ref{def:phi}, with the resource
+budget matched in the \emph{radius} or \emph{energy} currency (equal noise radius, or
+equal noise second moment~--- Section~\ref{subsec:duality}), among designer spaces
+satisfying Axioms~\ref{ax:d1}--\ref{ax:d5} with doubling dimension $Q$ and Gaussian
+noise row, no design beats the Shannon--Euclidean benchmark \eqref{eq:shannon} by more
+than the shaping constant of \eqref{eq:shaping}; and for adversarial noise rows, no
+doubling homogeneous design (geodesic or not~--- the only measured data point,
+the Kor\'anyi packing, is non-geodesic) beats the maximum-code-size of
+Assouad-matched Euclidean space by more than a constant.
+\emph{Wound taken (Attack B):} under the \emph{volume} currency~--- the one reading of
+``equal budget'' a designer can rig by reshaping balls~--- the tiling cube beats Euclid
+by $1/\Delta_d \approx 518$ at $d = 24$ (Figure~\ref{fig:attacks}b); the currency
+declaration is therefore load-bearing, not bureaucratic. \emph{Reinforcement gained:}
+Theorem~\ref{thm:cap} and Corollary~\ref{cor:duality} prove that the coding constant of
+any norm is $2^d\theta(K)/\mathrm{vol}\,K$~--- the packing constant in disguise~--- so
+the adversarial half of C3 is now \emph{equivalent to a packing statement}: no normed
+design beats the Euclidean benchmark by more than a constant iff no norm's
+$K$-packing centre density beats $\delta_d$ by more than a constant. Under the radius
+currency this holds for every tiling norm unconditionally~--- Theorem~\ref{thm:floor}
+closed the polytopal world outright.
+\emph{Certified constant (Attack E):} the adversarial clause now has its first measured
+candidate. The Heisenberg group $H^1$~--- doubling, homogeneous, with the Kor\'anyi
+gauge as noise kernel; the gauge is \emph{not} geodesic (Corollary~\ref{cor:nongeodesic},
+proved by the packing itself)~--- carries
+the coin stack of Theorem~\ref{thm:h1pack}: $\theta_{H^1} \ge \pi^2/(8\sqrt3)$, whence
+$c(H^1) \ge 16/\sqrt3$ against the Assouad-matched benchmark $2$: a certified win by
+the exact factor $8/\sqrt3 = 4.62$, bounded above by $64/\pi^2 = 6.48$ (F\o lner)~---
+all under the normalisation contract of Remark~\ref{rem:normcontract}, which the
+entry hereby declares: the ratio is conditional on the stated measure and resource
+normalisation, not an intrinsic superiority of the geometry. A Carnot--Carath\'eodory
+(genuinely geodesic) comparison is a separate, unrepaired experiment.
+The clause ``by more than a constant'' therefore survives on both flanks: the win is
+real, and it is a constant.
+\emph{Kill criterion:} exhibit any doubling, homogeneous designer space (geodesic or
+not) whose
+certified protocol performance (radius- or energy-matched) beats the benchmark by an
+\emph{unbounded} factor; the Heisenberg constant is settled one way
+(Remark~\ref{rem:thetaH}, Theorem~\ref{thm:h1pack}), so the search moves to step-$p$
+filtrations and to upper bounds on $\theta_{H^1}$ below $1
+$ (Question~\ref{openq:theta}).
+\emph{Wound taken (Attack F):} the step-2 filtration is now flown. The laminated coin
+stacks (Theorem~\ref{thm:filtration}) certify $c(H_n) \ge 2^{2n+3}\delta_{2n}$:
+bench-beating wins at every rung $n = 1, \ldots, 9$ (peak $16/5$ at $n = 4$, with
+$\E_8$ riding the stack), below par from $n = 10$, where $A_{22}$'s staircase climb
+strips the engine (Table~\ref{tab:ladder}). The clause ``by more than a constant''
+survives with an engine whose certified worth provably decays like
+$12^{-n/2}/\delta_{2n+2} \to 0$: unbounded advantage along $H_n$ now has no supporting
+data and a named mechanism against it, while the open windows are $\theta_{H_n}$ for
+$n \ge 2$ (Question~\ref{openq:hn}) and step $p \ge 3$.
+\end{conjecture}
+
+\begin{conjecture}[Shannon self-design, scoped]\label{conj:c5}
+\cited\ For additive Gaussian-noise channels with power constraints, the Euclidean
+designer space with lattice codes is information-theoretically optimal: no designer
+space of any geometry improves the asymptotic delivered rate of \eqref{eq:shannon} by
+more than $O(1)$ shaping constants~--- a rate measured in bits, to which no decibel
+figure may be added. \emph{Status:} essentially a theorem~--- Shannon's
+converse~\cite{Shannon48} plus Erez--Zamir achievability~\cite{ErezZamir04}~--- stated
+as a conjecture only to flag the residual gap: the converse assumes Euclidean signal
+space, and a fully geometry-free converse for arbitrary designer spaces is not in the
+literature in this form. \emph{Sharpened and re-aimed by Attack D:}
+Proposition~\ref{prop:dbbits}
+identifies the exact exchange rate between the currencies~---
+$\tfrac12\log_2(\pi e/6) = 0.2546$ bits per dimension $=$ $1.53$~dB~--- as a
+\emph{noise-object} calculation, and consolidation withdraws the draft's plan of
+hunting the geometry-free converse inside that gap: fixed variance bounds entropy from
+above only, so no universal Gaussian--uniform dividend exists, and capacity
+$I(X;X+N) = h(X+N)-h(N)$ has two moving terms. The converse must be proved channel by
+channel, bounding $I$ directly at matched budgets; the entropy identity is the
+collateral that the exchange rate between dB and bits is exact where it applies.
+\emph{Kill criterion:} a geometry-free channel whose optimal codes live strictly off
+Euclidean space and beat \eqref{eq:shannon} super-constantly at protocol-matched
+budgets.
+\end{conjecture}
+
+\begin{conjecture}[Exceptional designed dimensions; re-scoped]\label{conj:c6}
+\openprob\ Repaired after Attack C, which found the original biconditional mis-scoped:
+\emph{geodesy is not the gate.} The snowflake spaces $(\R, |x-y|^\alpha)$ are doubling
+with constant $2^{1+1/\alpha}$, non-geodesic, and carry an unbounded
+\emph{topological-currency} dividend $k(1/\alpha - 1)$ bits at $\varepsilon = 2^{-k}$
+(Proposition~\ref{prop:snowflake})~--- yet against Assouad-matched Euclid the dividend
+evaporates entirely and even the constant race is lost ($c = 1 \le 2^Q\delta_Q$; the
+matching is stated for $\alpha = 1/Q$ with $Q$ integral, where the reference family
+$\R^Q$ exists). The
+Heisenberg group with the Carnot--Carath\'eodory metric is doubling, geodesic,
+homogeneous, with $Q = 4 > 3$~--- geodesy does not force $Q = d$; its Kor\'anyi gauge
+is doubling, homogeneous, and \emph{not geodesic} (Corollary~\ref{cor:nongeodesic}),
+and gains at
+most a constant (Remark~\ref{rem:thetaH})~--- \emph{and Attack E measured the constant}:
+the coin stack of Theorem~\ref{thm:h1pack} gives $c(H^1) \ge 16/\sqrt3$, a certified
+win of the constant race by the exact factor $8/\sqrt3$, provably bounded by
+$64/\pi^2$, under the declared normalisation contract (Remark~\ref{rem:normcontract}).
+The repaired statement: \emph{unbounded
+advantage over Assouad-matched Euclidean space exists iff doubling is dropped.} The
+``if'' direction is proved here: ultrametric designer spaces achieve perfect packing
+(Lemma~\ref{lem:ultra}) with information density $\log_2 m$ per halving at zero waste.
+The ``only if'' direction is C3 in protocol-dressed form, with the snowflake and
+Heisenberg audits as its first two boundary theorems~--- one losing the constant race,
+one winning it, within bounds~--- and Attack F as the third: along the step-2
+filtration $H_n$ (Kor\'anyi kernels throughout) the certified engine's ratio
+$2\delta_{2n}/\delta_{2n+2}$ is bounded
+by $8/\sqrt3$ on every rung where it certifies anything at all, and loses certification
+at $n = 10$ (Remark~\ref{rem:filtverdict}). The only known non-Euclidean
+advantage does not grow along the filtration~--- it decays; growth, if it exists, needs
+a non-coin-stack engine or a group of step $p \ge 3$. In this precise sense the Leech
+lattice~--- the Euclidean object that most nearly achieves perfection~--- is the last
+echo of a freedom that full doubling would forbid.
+\emph{Kill criterion:} a doubling homogeneous family (geodesic or not) whose
+code-size ratio to Assouad-matched Euclid grows without bound; the step-1 Heisenberg
+ratio is certified finite ($\le 64/\pi^2$ under the declared contract), so the test is
+growth along a filtration of step-$p$ groups.
+\end{conjecture}
+
+\begin{conjecture}[Promoted: shape, not continuity; partly resolved]\label{conj:c7}
+\openprob\ Conjecture~\ref{conj:tiling}, restated for the ledger: the obstruction to
+perfection is the \emph{shape of the ball}, not the continuity of the space.
+Clause~(c) is now \emph{resolved} by the tiling duality (Corollary~\ref{cor:duality}):
+tiling-compatible ball shapes force \emph{no} performance deficit~--- the Voronoi norms
+of the ball-optimal lattices sit exactly at the Euclidean code-size constant~--- while
+the isotropy half of (c) is Venkov's theorem in the translative case (a tiling body is
+a centrally symmetric polytope~\cite{Venkov54,McMullen80}, hence not round) and, for
+general congruent-ball tilings in $d \ge 4$, is exactly clause~(b) of C2 in disguise.
+Remaining open: (a) classify homogeneous geodesic spaces admitting ball tilings;
+(b) prove a uniform packing deficit for strictly convex unit balls in terms of the
+modulus of convexity. \emph{Status:} Theorem~\ref{thm:venkov} and
+Schmidt's smooth-body deficit~\cite{Schmidt61} guard one half; the duality theorem
+guards the other; Proposition~\ref{prop:cube} keeps the question honest.
+\emph{Kill criterion:} (a) or (b) resolved negatively by construction.
+\end{conjecture}
+
+\begin{conjecture}[Born in Attack B, floored in Attack E: minimal tiling cells]\label{conj:c8}
+\provenhere\ (floor) \ \openprob\ (tightness)\ Among centrally symmetric convex bodies that tile $\R^d$ by translations,
+normalised to inradius one, is the minimal volume $1/\delta_d$~--- the volume of the
+Voronoi cell of the densest lattice? \emph{Resolved in performance (Attack E,
+proven here): Theorem~\ref{thm:floor} proves $\operatorname{vol} K \ge 1/\delta_d$ for
+\emph{every} translative tile containing the Euclidean unit ball (inradius at least
+one), in every dimension, with no convexity or
+symmetry hypotheses~--- so no tiling norm whose unit ball contains the Euclidean unit
+ball beats the Euclidean benchmark under the radius currency, and C3's polytopal
+clause is closed unconditionally.} The plane is exact: area
+at least $2\sqrt3$, attained by the regular hexagon (Corollary~\ref{cor:c8plane}~---
+this ledger's own kill criterion, fired and honoured; the uniqueness claims are
+narrowed to the three tiers recorded there). Equality in the census
+dimensions $d = 1, 2, 3, 8, 24$ is certified by Table~\ref{tab:census}. Via
+Corollary~\ref{cor:duality}, what attacked C3 through tiling norms is now a proof:
+perfection never pays. The cube, with volume $2^d$ against the floor $1/\delta_d$
+($2^{24}$ times the Leech cell), loses the displayed comparison of
+Table~\ref{tab:census} by that factor~--- though ``worst member of the family'' would
+overstate it: elongated rectangular tiles of inradius one have arbitrarily large
+volume, so no tiler claims the title; the cube is simply the family's most symmetrical
+loser. \emph{Consolidation narrowing:} the floor's hypothesis is containment of the
+Euclidean unit ball, and every comparison corollary inherits that containment
+literally (Theorem~\ref{thm:floor}); the plane's uniqueness claims are narrowed to the
+three tiers of Corollary~\ref{cor:c8plane} (area floor unconditional; convex
+equality classification open; measurable uniqueness false by boundary exchange).
+\emph{Remaining open (tightness):} whether the floor is attained in any dimension
+beyond $1, 2, 3, 8, 24$~--- equivalently, whether some optimal packing has
+translationally tiling Voronoi cells. The six dimensions whose best-known records are
+non-lattice ($10, 11, 13, 18, 20, 22$) are conditional graves: if those records are
+optimal and no translative rival exists, C8 fails there.
+\emph{Kill criterion (residual):} exhibit a translative tiler $K$ with inradius one
+and $\operatorname{vol} K < 1/\delta_d$ in a dimension where $\delta_d$ is exactly
+known~--- impossible where the exact optima live, by Theorem~\ref{thm:floor}; or
+prove attainment in a new dimension.
+\end{conjecture}
+
+\begin{table}[htbp]
+\centering
+\caption{Audit of claims: where every load-bearing statement in this study stands.}
+\label{tab:status}
+\scriptsize
+\renewcommand{\arraystretch}{0.93}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}Xl@{}}
+\toprule
+Claim & Content & Status \\
+\midrule
+Thm.~\eqref{eq:exact} & $\Delta_8 = \pi^4/384$, $\Delta_{24} = \pi^{12}/12!$ exact & \cited\ \cite{Viazovska17,CKMRV17} \\
+Interl.~II & Cohn--Elkies LP bound \eqref{eq:lp} with equality at 8, 24; Viazovska eigenfunction-pair construction & \cited\ \cite{CohnElkies03,Viazovska17} \\
+Prop.~\ref{prop:unbounded} & $\Psi$ unbounded; no global max at 24 & \provenhere\ (Schmidt~\cite{Schmidt63}) \\
+Table~\ref{tab:margin} & certified margin intervals; $\mathrm{Q}_{32}$ clears $\Psi(24)$ & \provenhere\ (computed) \\
+Riser audit & $\Delta_{24}/\Delta_{23} = 2V_{24}/V_{23} = 1.0127$: the only riser in $d \le 25$ & \certifiedhere\ \cite{CS99} \\
+Lem.~\ref{lem:doubling} & doubling $\Rightarrow \rho \le \log_2 N$ & \provenhere \\
+Prop.~\ref{prop:cube} & $\ell_\infty$: geodesic + doubling + homogeneous + perfect & \provenhere\ (falsifier) \\
+Thm.~\ref{thm:venkov} & translative tilers are centrally symmetric polytopes & \cited\ \cite{Venkov54,McMullen80} \\
+Schmidt deficit & smooth bodies: $\delta(K) < 1$ & \cited\ \cite{Schmidt61} \\
+Lem.~\ref{lem:ultra} & ultrametric $\Rightarrow$ perfect packing, $\rho = \log_2 m$ & \provenhere \\
+Cor.~\ref{cor:price} & $m$-ary ultrametrics have no geodesics & \provenhere \\
+Lem.~\ref{lem:cylinder} & products lose $V_{d+1}/2V_d$; lamination beats stacking by exactly 4 at $23{\to}24$ & \provenhere \\
+Prop.~\ref{prop:conditional} & staircase dilemma: riser at the magic step or a phantom 23-dim record & \provenhere\ \cite{CKMRV17,CS99} \\
+Thm.~\ref{thm:cap}, Cor.~\ref{cor:duality} & coding constant $= 2^d\theta(K)/\mathrm{vol}\,K$; Voronoi-optimal norms match Euclid exactly & \provenhere \\
+Table~\ref{tab:census} & duality census, $d = 2, 3, 8, 24$: tiling perfection is code-neutral & \certifiedhere \\
+Currency trilogy & cube vs.\ Euclid flips winner under radius/volume/energy matching & \certifiedhere\ (Fig.~\ref{fig:attacks}b) \\
+Prop.~\ref{prop:snowflake} & snowflake: doubling, non-geodesic, $M_\varepsilon = \lfloor\varepsilon^{-1/\alpha}\rfloor + 1$ & \certifiedhere \\
+Remark~\ref{rem:thetaH} & $V(r) = \pi^2r^4/8$; comparison reduced to $\theta_{H^1} \gtrless \pi^2/64$, settled one way; the two Heisenberg kernels separated & \certifiedhere\ \cite{Montgomery02,AscherSchikorra22} \\
+Thm.~\ref{thm:floor}, Cor.~\ref{cor:c8plane} & tile floor: $\operatorname{vol} K \ge 1/\delta_d$ (all $d$; hypothesis: tile $\supseteq B^d$); plane exact $2\sqrt3$; uniqueness tiers & \provenhere \\
+Lem.~\ref{lem:tangent}, Thm.~\ref{thm:h1pack} & coin stack (Kor\'anyi balls): $\theta_{H^1} \ge \pi^2/(8\sqrt3)$; ratio $\in [8/\sqrt3,\, 64/\pi^2]$ under the declared contract & \certifiedhere \\
+Rem.~\ref{rem:normcontract}, Cor.~\ref{cor:nongeodesic} & Haar--Euclid calibration declared; the gauge fails its own geodesy axiom (midpoint test) & \provenhere \\
+Rem.~\ref{rem:spiral} & overlap envelope $S$; disjoint at gauge distance $\sqrt2$; two-coset stacking dies & \certifiedhere \\
+Lem.~\ref{lem:vn}, Thm.~\ref{thm:filtration} & pancake volumes $V_n$ exact; laminated stacks: $\theta_{H_n} \ge 2\delta_{2n}V_n$ & \provenhere\ + \certifiedhere \\
+Table~\ref{tab:ladder} & filtration ladder: wins $n = 1..9$ (peak $16/5$, $\E_8$ layers), below par from $n = 10$ ($A_{22}$) & \certifiedhere \\
+Rem.~\ref{rem:hologram} & the naive lift stays interior-disjoint at Haar density $\sim R^{-2n} \to 0$ & \certifiedhere \\
+Prop.~\ref{prop:dbbits} & $\tfrac12\log_2(\pi e/6) = 0.2546$ bits/dim $=$ $1.53$~dB: the Gaussian--uniform entropy gap (noise-object calculation, not capacity) & \certifiedhere \\
+Hunt sorties I--IV & radial-Laguerre SOS/SDP pipeline; walls diagnosed and the ``degenerate ray'' buried as a grid artifact; reproduction gates all green (Table~\ref{tab:gates}): symbolic duality $d \le 24$, certified bounds $d = 1,2,3,4,8$, parity law, $d{=}23$ gate open; the conic rung flown (Table~\ref{tab:sortie3}): exact rational vertex over GMP integers, matched-degree bounds $5$--$31\%$ tighter, wall measured at degree $\sim 21$; the pinned contacts swept (Table~\ref{tab:sortie4}): $111$ exact certificates, $d{=}4$ record $0.262035$, $d{=}23$ wall structural, contacts load-bearing at the $7$th decimal & \certifiedhere\ (pipeline) / \openprob\ (bounds) \\
+Table~\ref{tab:certified} & Golay/Leech certificate: $42{,}504$ completions, $2^{24}$ classification, $\det = 2^{36}$, $\Theta = E_4^3 - 720\Delta$ & \certifiedhere \\
+Eq.~\eqref{eq:shaping} & shaping gain $\le \pi e/6 \approx 1.53$ dB (a power factor, not a rate) & \cited\ \cite{Zamir14} \\
+Eq.~\eqref{eq:shannon} & Gaussian capacity $= \tfrac{d}{2}\log_2(1+\mathrm{SNR})$ (Gaussian rows only) & \cited\ \cite{Shannon48} \\
+Lattice codes achieve \eqref{eq:shannon} & & \cited\ \cite{ErezZamir04} \\
+Ledger & $C^{\dagger}, C^{\dagger\dagger}$ retired (\falsifiedhere); C2, C3, C5, C6, C7 live, refined (\openprob); C8 floor proven, tightness open & mixed \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Falsification criteria, live entries, post-attack. A conjecture that cannot be
+killed by a listed test is removed from the programme; two entries already have
+tombstones in this section.}
+\label{tab:falsify}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+ & Kill criterion (refutation) & Confirmation path \\
+\midrule
+C2 & Exhibit $d$ with $\Delta_{d+1} > \Delta_d$ for true optima; exhibit the phantom
+23-dimensional packing of Proposition~\ref{prop:conditional}; or tile $\R^d$ by balls
+for some $d \ge 4$. & Phantom hunt: SDP upper bounds on $\Delta_{23}$ toward $\pi^{12}/12!$; new
+lattice searches in $d = 23$; staircase testing via LP bounds and lattice lower
+bounds, $d \le 48$. Sorties I--III flown (Sections~\ref{subsec:hunt}--\ref{subsec:sortie3}):
+the radial-Laguerre SOS/SDP pipeline built, its walls named and re-diagnosed, the
+reproduction gates green, the exact-vertex conic rung flown; the fourth sortie
+(Section~\ref{subsec:sortie4}) swept the pinned contacts and measured the $d{=}23$
+wall as structural --- the corridor between the achieved $0.5$ and the certified
+cage remains open at both ends, with the fully pinned six-contact construction at
+degrees $25$--$40$ the named next rung. \\
+C3 & A doubling homogeneous designer space (geodesic or not) whose certified radius- or
+energy-matched performance beats the benchmark by an unbounded factor. & Constant
+settled one way (Attack E): $\theta_{H^1} \ge \pi^2/(8\sqrt3)$, win $\ge 8/\sqrt3$ and
+$\le 64/\pi^2$ under the declared normalisation contract (Kor\'anyi kernel;
+Carnot--Carath\'eodory comparison unrepaired); the polytopal world is closed
+(Theorem~\ref{thm:floor}); the step-2
+filtration flown (Attack F): wins $n \le 9$, below par from $n = 10$, the engine
+decaying like $12^{-n/2}/\delta_{2n+2}$; remaining: non-coin-stack engines, step
+$p \ge 3$, upper bounds on $\theta_{H_n}$ (Questions~\ref{openq:theta},~\ref{openq:hn}). \\
+C5 & A geometry-free channel whose optimal codes live strictly off any Euclidean space,
+beating \eqref{eq:shannon} super-constantly at matched budgets. & Geometry-free
+converses: extend Shannon's converse to designer spaces; bound
+$I(X;X+N) = h(X+N) - h(N)$ directly, channel by channel~--- entropy gaps at fixed
+variance are one-sided and are not capacity gaps (Proposition~\ref{prop:dbbits}). \\
+C6 & A doubling homogeneous family whose ratio to Assouad-matched Euclid grows without
+bound. & Ultrametric information theory (W4): $p$-adic channels, Cantor codes;
+step-$p$ Heisenberg filtrations: step 2 is flown (Attack F)~--- the certified ratio is
+bounded by $8/\sqrt3$ on nine rungs and decays, so growth, if any, needs a
+non-coin-stack engine or step $p \ge 3$, from the certified base
+$[8/\sqrt3,\,64/\pi^2]$ at $n = 1$. \\
+C7 & A tiling of any normed space by strictly convex balls; or a convexity modulus with
+no deficit bound. & Deficit quantification via LP bounds on normed planes and 3-space
+(W4); classification of ball tilings on homogeneous geodesic spaces. \\
+C8 & A translative tiler with inradius one and $\mathrm{vol}\,K < 1/\delta_d$ where
+$\delta_d$ is exact; or a proof in $d = 2$ (area $\ge 2\sqrt{3}$). & \emph{Both
+criteria fired in Attack E:} the $d = 2$ clause is proven (Corollary~\ref{cor:c8plane})
+and the first clause is dead wherever the optima are exact (Theorem~\ref{thm:floor}).
+Remaining: attainment beyond $d = 1,2,3,8,24$; extend the duality census to
+$\Lambda_{16}$, $\Lambda_{25}$, $\mathrm{Q}_{32}$. \\
+\bottomrule
+\end{tabularx}
+\end{table}

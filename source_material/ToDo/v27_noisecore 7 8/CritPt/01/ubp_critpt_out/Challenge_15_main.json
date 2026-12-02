@@ -1,0 +1,152 @@
+{
+  "problem_id": "Challenge_15_main",
+  "fp_vector": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0
+  ],
+  "fp_sw": 12,
+  "fp_lattice": "Dodecad",
+  "fp_nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+  "signals": [],
+  "key_numbers": [
+    1,
+    3,
+    2,
+    0
+  ],
+  "kb_hits": [
+    {
+      "ubp_id": "LAW_TOPOLOGICAL_ERASURE_001",
+      "lexicon": "Law of Topological Erasure (Information Horizon Collapse), The geometric phenomenon where the 24-bit manifold actively deletes the high-orde",
+      "tags": [
+        "ERASURE",
+        "GOLAY",
+        "HARDENED",
+        "INFORMATION_LOSS",
+        "PRIMES",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "TOPOLOGY"
+      ],
+      "resonance": "31/40",
+      "nrci": "161377957372219009628353747567369487283872643561134667030252/287148007365864698270633808303145510043603306875681115574943"
+    },
+    {
+      "ubp_id": "PARTICLE_ALPHA_001",
+      "lexicon": "[Particle: Alpha Particle], [The alpha particle is a helium-4 nucleus consisting of two protons and two neutrons. It has charge +2, mass 372",
+      "tags": [
+        "ALPHA",
+        "HARDENED",
+        "HELIUM",
+        "NUCLEUS",
+        "RADIOACTIVITY",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "3/4",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "MOLECULE_STARCH_001",
+      "lexicon": "[Molecule: Starch], [Starch is a polysaccharide consisting of alpha-1,4-linked glucose units (amylose) and alpha-1,6-branched chains (amylop",
+      "tags": [
+        "BIOLOGY",
+        "ENERGY",
+        "HARDENED",
+        "MOLECULE",
+        "PLANT",
+        "POLYMER",
+        "POLYSACCHARIDE",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "17/24",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_ELEMENT_ARCHITECTURE_001",
+      "lexicon": "[Law of the 12-Dimensional Elemental Manifold], [The definitive 12-dimensional mapping protocol for elemental information. This law establis",
+      "tags": [
+        "12D",
+        "ARCHITECTURE",
+        "ELEMENTS",
+        "HARDENED",
+        "IMPERATIVE",
+        "LOGIC",
+        "MAPPING",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "VERIFIED"
+      ],
+      "resonance": "11/16",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    }
+  ],
+  "kernel_type": "formula",
+  "kernel": "import sympy as sp\n\nN, l = sp.symbols('N l', positive=True, integer=True)\np = sp.symbols('p', real=True)\n\ndef answer(N, p, l):\n    r\"\"\"\n    Return the expression of $\\mathcal{S}_{0}$ in Sympy format.\n",
+  "ubp_directive": "# Problem setup: The Hamiltonian is \\begin{equation} H=\\sum_{i=1}^N\\left[\\boldsymbol{S}_{i}\\cdot\\boldsymbol{S}_{i+1}+\\frac{1}{3}\\left(\\boldsymbol{S}_{i}\\cdot\\boldsymbol{S}_{i+1}\\right)^{2}\\right],\\ \\end{equation} where $\\boldsymbol{S}_i=(S_{x, i},\\ S_{y, i},\\ S_{z, i})$ is the $3  [nums: [1, 3, 2, 0]]",
+  "bridge_result": {
+    "agreement": "UBP_ONLY",
+    "ubp_solved": true,
+    "oracle_solved": false,
+    "canonical": "1",
+    "ubp_mode": "TopologicalALU Power (Topo-Power (NRCI=1.0000))",
+    "oracle_mode": "Oracle Fail",
+    "ubp_native_sniff": {
+      "probes": [
+        {
+          "n": 1,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 3,
+          "prime": true,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 2,
+          "prime": true,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 0,
+          "prime": false,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        }
+      ]
+    }
+  },
+  "answer_body": "    # UBP \u00d7 CritPt: real-system attempt\n    # Lattice class : Dodecad\n    # NRCI (problem): 0.616\n    # Agreement     : UBP_ONLY\n    # Output arity  : 1\n    # Top KB hits   : LAW_TOPOLOGICAL_ERASURE_001, PARTICLE_ALPHA_001, MOLECULE_STARCH_001\n    return 1",
+  "seconds": "15759/500000"
+}

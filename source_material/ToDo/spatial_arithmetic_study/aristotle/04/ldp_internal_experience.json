@@ -1,0 +1,118 @@
+{
+  "codeword_observation": {
+    "mass": 12,
+    "energy": 0,
+    "is_minimum": true,
+    "is_saddle": false
+  },
+  "noncodeword_observation": {
+    "mass": 10,
+    "energy": 6,
+    "is_minimum": false,
+    "is_saddle": true
+  },
+  "energy_field": {
+    "mean": 6.0488,
+    "stdev": 1.7313632085729442,
+    "distribution": {
+      "0": 1,
+      "1": 15,
+      "2": 73,
+      "3": 267,
+      "4": 564,
+      "5": 960,
+      "6": 1136,
+      "7": 949,
+      "8": 673,
+      "9": 251,
+      "10": 97,
+      "11": 14
+    },
+    "ground_state_fraction": 0.0002
+  },
+  "gradient_field": {
+    "mean_gradient": 3.0445,
+    "can_descend_fraction": 0.9995,
+    "gradient_direction_distribution": {
+      "0": 379,
+      "1": 256,
+      "2": 178,
+      "3": 158,
+      "4": 143,
+      "5": 129,
+      "6": 115,
+      "7": 106,
+      "8": 96,
+      "9": 81,
+      "10": 85,
+      "11": 53,
+      "12": 46,
+      "13": 44,
+      "14": 44,
+      "15": 29,
+      "16": 26,
+      "17": 8,
+      "18": 11,
+      "19": 8,
+      "20": 1,
+      "21": 3
+    }
+  },
+  "attraction_field": {
+    "mean_force": 0.036808235544217686,
+    "max_force": 0.25,
+    "min_force": 0.015625,
+    "mean_direction": [
+      -0.037,
+      0.015,
+      -0.006
+    ]
+  },
+  "relaxation": {
+    "reached_ground": 100,
+    "total": 100,
+    "mean_steps": 3.81
+  },
+  "collision": {
+    "count": 435,
+    "mean_mass_lost": 13.388505747126437,
+    "mean_energy_change": 5.4206896551724135,
+    "ground_state_products": 19
+  },
+  "internal_mapping": {
+    "what_data_sees": {
+      "its_own_state": "mass, charge, energy, position, NRCI",
+      "its_neighbors": "24 vectors at Hamming distance 1, with their energies",
+      "the_gradient": "direction of steepest descent in energy",
+      "the_field": "syndrome vector (12-bit) \u2014 the local energy gradient",
+      "the_attractors": "codewords \u2014 ground states it's drawn toward",
+      "the_forbidden_zone": "weights 1-7, 9-11 \u2014 states that cannot be ground"
+    },
+    "what_data_feels": {
+      "at_rest": "codeword \u2014 energy=0, all neighbors have higher energy (minimum)",
+      "excited": "non-codeword \u2014 energy>0, some neighbors have lower energy",
+      "falling": "relaxation \u2014 energy decreases toward 0",
+      "colliding": "AND \u2014 mass decreases, products land in forbidden zone",
+      "transferring": "XOR \u2014 mass redistributes, parity conserved"
+    },
+    "the_fields": {
+      "energy": "E(v) = syndrome_weight(v) \u2014 scalar field",
+      "gradient": "\u2207E = direction of steepest descent \u2014 vector field",
+      "attraction": "F(v) = \u03a3 1/d\u00b2 toward codewords \u2014 vector field",
+      "coherence": "NRCI(v) \u2014 scalar field (structural, not thermal)",
+      "syndrome": "H\u00b7v \u2014 12-dimensional vector field"
+    },
+    "the_forces": {
+      "gravity": "attraction toward codewords (1/d\u00b2)",
+      "gradient": "steepest descent in energy landscape",
+      "repulsion": "forbidden zone pushes mass away from {1-7, 9-11}",
+      "conservation": "XOR preserves parity and weight mod 2"
+    },
+    "what_data_cannot_see": {
+      "time": "no internal clock; processing is discrete (ticks are external)",
+      "temperature": "NRCI is structural; no thermal distribution",
+      "other_vectors": "can only see neighbors (distance 1) directly",
+      "the_whole_space": "can only sample, not enumerate"
+    }
+  }
+}

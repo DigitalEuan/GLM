@@ -1,0 +1,303 @@
+{
+  "meta": {
+    "deliverable": "Design-track Deliverable 3: executable benchmark",
+    "arithmetic": "exact integers over F_2; no floats, no random, no rounding, no numpy",
+    "cost_model": "1 op = bitwise XOR/AND/shift/compare/popcount on a machine word, or 1 table lookup",
+    "workload": "all 12951 words of weight <= 4 (x = 0 WLOG by A12); covers all 4096 cosets"
+  },
+  "anchors": [
+    {
+      "id": "A1",
+      "claim": "generator polynomial g(x) = x^11+x^9+x^7+x^6+x^5+x+1 divides x^23+1 over F_2 (cyclic construction of the [23,12,7] Golay code)",
+      "class": "CERT",
+      "scope": "exact polynomial division over F_2",
+      "pass": true
+    },
+    {
+      "id": "A2",
+      "claim": "G24 has exactly 4096 codewords; ROWS span a 12-dim code (|span(ROWS)| = 4096 and span == cyclic construction)",
+      "class": "EXH",
+      "scope": "enumeration of all 2^12 information words",
+      "pass": true
+    },
+    {
+      "id": "A3",
+      "claim": "weight enumerator of G24 == {0:1, 8:759, 12:2576, 16:759, 24:1} (implies 759 octads; 759 = C(24,5)/C(8,5))",
+      "class": "EXH",
+      "scope": "enumeration of all 4096 codewords",
+      "pass": true
+    },
+    {
+      "id": "A4",
+      "claim": "G24 is self-dual: GG^T = 0 over F_2",
+      "class": "EXH",
+      "scope": "all 144 pairs of basis rows",
+      "pass": true
+    },
+    {
+      "id": "A5",
+      "claim": "minimum distance d(G24) = 8 (exhaustive over nonzero codewords)",
+      "class": "EXH",
+      "scope": "all 4095 nonzero codewords",
+      "pass": true
+    },
+    {
+      "id": "A6",
+      "claim": "punctured G23 is perfect: 4096 * sum_{i<=3} C(23,i) = 2^23 (= 8388608 = 8388608)",
+      "class": "CERT",
+      "scope": "exact integer arithmetic (1+23+253+1771 = 2048)",
+      "pass": true
+    },
+    {
+      "id": "A4b",
+      "claim": "syndrome map annihilates the code: s(c) = 0 for all c in G24",
+      "class": "EXH",
+      "scope": "all 4096 codewords",
+      "pass": true
+    },
+    {
+      "id": "A7",
+      "claim": "every one of the 4096 syndromes is attained by some vector of weight <= 4  =>  covering radius of G24 is <= 4; combined with A8 (1771 cosets whose min leader weight is exactly 4) it equals 4",
+      "class": "EXH",
+      "scope": "all 12951 vectors of weight <= 4",
+      "pass": true
+    },
+    {
+      "id": "A8",
+      "claim": "coset leader census by min leader weight == {0:1, 1:24, 2:276, 3:2024, 4:1771}; 1+24+276+2024+1771 = 4096",
+      "class": "EXH",
+      "scope": "all 12951 vectors of weight <= 4",
+      "pass": true
+    },
+    {
+      "id": "A9",
+      "claim": "each of the 1771 weight-4 leader cosets has EXACTLY 6 leaders; 6*1771 = 10626 = C(24,4): every weight-4 vector is a leader",
+      "class": "EXH",
+      "scope": "all 10626 weight-4 vectors",
+      "pass": true
+    },
+    {
+      "id": "A10",
+      "claim": "sextet structure verified: in each of 1771 cosets the 6 leaders are pairwise at distance 8 (hence disjoint tetrads), every pairwise XOR is a codeword (an octad), and XOR of all six = 1^24",
+      "class": "EXH",
+      "scope": "1771 sextets x 15 pairs (+ XOR-all per sextet)",
+      "pass": true
+    },
+    {
+      "id": "A11",
+      "claim": "three independent implementations (Golay route, raw object scan, constraint-solver baseline) return IDENTICAL ambiguity sets on the entire bounded workload (G==L: 12951/12951, G==C: 12951/12951, L==C: 12951/12951)",
+      "class": "EXH",
+      "scope": "12951 corrupted words x 3 systems",
+      "pass": true
+    },
+    {
+      "id": "A11b",
+      "claim": "ambiguity-set sizes by corruption weight: wt<=3 -> size 1 (unique recovery), wt=4 -> size 6 (structural 6-way ambiguity); measured size totals by weight == {0: 1, 1: 24, 2: 276, 3: 2024, 4: 63756}",
+      "class": "EXH",
+      "scope": "12951 corrupted words (totals = size x count per weight class)",
+      "pass": true
+    },
+    {
+      "id": "A12",
+      "claim": "invariance of the ambiguity set under code translation: D(x ^ e) = D(e) for all 4096 codewords x and 30 error patterns (candidates are covariant: x + candidates(e)); justifies x = 0 WLOG in the exhaustive workload",
+      "class": "EXH",
+      "scope": "4096 x 30 = 122880 decode pairs",
+      "pass": true
+    },
+    {
+      "id": "A13",
+      "claim": "octad count: exactly 759 weight-8 codewords (= C(24,5)/C(8,5) blocks of the Steiner system S(5,8,24))",
+      "class": "EXH",
+      "scope": "all 4096 codewords (from A3 census)",
+      "pass": true
+    },
+    {
+      "id": "A14",
+      "claim": "erasure completion, k = 8: exactly the 759 octad-shaped erasure sets are ambiguous (exactly 2 completions {0, o}); all other 8-sets complete uniquely (proof: a nonzero codeword supported in the erasure set must have weight 8, hence the set is an octad)",
+      "class": "EXH + THM",
+      "scope": "all 759 octads x 4096 codewords; non-octad 8-sets by proof from A3/A5",
+      "pass": true
+    },
+    {
+      "id": "A15",
+      "claim": "erasure completion, k <= 7: unique completion for every erasure pattern (THEOREM from d = 8; no enumeration needed)",
+      "class": "THM",
+      "scope": "proof from A5 (min distance 8)",
+      "pass": true
+    },
+    {
+      "id": "A16",
+      "claim": "Arm A (non-adaptive subset-parity): the 3-bit query matrix with distinct columns identifies the true tetrad in all 10626 = 1771x6 cases; cost = 3 observations, 3 answer bits, 1 round, 9 coordinate touches; meets the information floor ceil(log2 6) = 3 bits => OPTIMAL among all 1-bit-observation protocols",
+      "class": "EXH",
+      "scope": "1771 sextets x 6 hypotheses x 3 queries",
+      "pass": true
+    },
+    {
+      "id": "A17",
+      "claim": "Lemma EIO (empirical face): union-of-tetrads parity queries carry ZERO information \u2014 answer is 0 for every hypothesis in all 1771x6 = 10626 cases; ambiguity resolution REQUIRES queries that split tetrads (or non-parity observations)",
+      "class": "EXH",
+      "scope": "1771 sextets x 6 hypotheses, S = T0 u T1 u T2",
+      "pass": true
+    },
+    {
+      "id": "A18",
+      "claim": "Arm B (guaranteed coordinate witnesses): worst case EXACTLY 5 observations for every one of the 1771 sextets (adversary-always-unflipped is consistent and forces 5; 5 is optimal in this query family).  Gap to the 3-bit floor = 2 observations: the sextet's algebra (differences are octads; tetrads have even weight) makes coordinate-granularity observations strictly weaker than parity.",
+      "class": "EXH + THM",
+      "scope": "1771 sextets, adversary simulation; both bounds proven in spec section 3",
+      "pass": true
+    },
+    {
+      "id": "A19",
+      "claim": "Arm C (explicit branch labels): every label (0..5) of every sextet is verifiable by exact certificate check \u2014 recompute sextet from syndrome (table lookup), check wt(label-leader) = 4 and syn(leader) = syndrome; 0 observations, 3 transmitted bits, membership-checkable: the certificate proves compatibility with the received word, not that the branch is the true error",
+      "class": "EXH",
+      "scope": "1771 sextets x 6 labels",
+      "pass": true
+    },
+    {
+      "id": "S1",
+      "claim": "rho maps G24 into G24 (hence onto): rho is a code automorphism of the extended code (parity of a rotation equals the fixed parity bit)",
+      "class": "EXH",
+      "scope": "all 4096 codewords",
+      "pass": true
+    },
+    {
+      "id": "S2",
+      "claim": "rho has order 23 on G24 (rho^23 = identity), giving the cyclic subgroup C_23 < Aut(G24)",
+      "class": "EXH",
+      "scope": "all 4096 codewords",
+      "pass": true
+    },
+    {
+      "id": "S3",
+      "claim": "inverse law: rho^{-1} (rho applied 22 times) composed with rho is the identity on G24",
+      "class": "EXH",
+      "scope": "all 4096 codewords",
+      "pass": true
+    },
+    {
+      "id": "S4",
+      "claim": "decoding equivariance: D(rho(y)) = rho(D(y)) for all 12951 workload words \u2014 the decoder commutes with the symmetry",
+      "class": "EXH",
+      "scope": "12951 words x 1 generator",
+      "pass": true
+    },
+    {
+      "id": "S5",
+      "claim": "rho permutes the 1771 sextets (the ambiguity structure is symmetry-invariant: automorphisms preserve the ambiguity partition)",
+      "class": "EXH",
+      "scope": "all 1771 sextets",
+      "pass": true
+    }
+  ],
+  "anchors_pass": 26,
+  "anchors_total": 26,
+  "systems": {
+    "Sys-G_golay_route": {
+      "storage_bits": 357424,
+      "storage_note": "syndrome table 4096 x 25 (kind+payload) + sextet catalog 1771 x 6 x 24",
+      "ops_total_workload": 971325,
+      "ops_per_decode_exact": 75,
+      "ops_per_decode_remainder": 0
+    },
+    "Sys-L_direct_lookup": {
+      "storage_bits": 98304,
+      "storage_note": "raw object table: all 4096 codewords",
+      "ops_total_workload": 159220920,
+      "ops_per_decode_exact": 12294,
+      "ops_per_decode_remainder": 1326
+    },
+    "Sys-C_constraint_baseline": {
+      "storage_bits": 288,
+      "storage_note": "12x24 constraint basis only",
+      "prep_ops_one_time": 945423,
+      "ops_total_workload": 672030042,
+      "ops_per_decode_exact": 51890,
+      "ops_per_decode_remainder": 2652
+    },
+    "variants_analytic": {
+      "Sys-G_factored_bits": 121881,
+      "Sys-G_factored_note": "unique leaders stored as-is; sextets stored as ONE tetrad + expansion procedure (partner tetrads recovered from octads through it)",
+      "Sys-Lplus_bits": 201326592,
+      "Sys-Lplus_note": "full 2^24-entry decode map, 12 bits per entry (coset index); analytic, not materialized"
+    }
+  },
+  "agreement": {
+    "G_equals_L": 12951,
+    "G_equals_C": 12951,
+    "L_equals_C": 12951,
+    "workload": 12951
+  },
+  "ambiguity_sizes_by_weight": {
+    "0": 1,
+    "1": 24,
+    "2": 276,
+    "3": 2024,
+    "4": 63756
+  },
+  "clarification": {
+    "ambiguous_cases": 1771,
+    "hypotheses_per_case": 6,
+    "information_floor_bits": 3,
+    "arm_A_parity": {
+      "observations": 3,
+      "answer_bits": 3,
+      "rounds": 1,
+      "coord_touches": 9,
+      "adaptive": false,
+      "verified_cases": 10626,
+      "status": "meets floor; OPTIMAL"
+    },
+    "arm_B_coordinates": {
+      "worst_case": 5,
+      "best_case": 1,
+      "floor_this_family": 5,
+      "status": "worst case 5 proven optimal in family; 2 above information floor"
+    },
+    "arm_C_labels": {
+      "observations": 0,
+      "transmitted_bits": 3,
+      "certificate_check": "recompute sextet from syndrome + wt/syndrome consistency (~26 ops)",
+      "status": "floor met; independently checkable branch membership via exact certificate check"
+    },
+    "lemma_EIO": "union-of-tetrads parity queries are information-free (even-intersection obstruction); verified on 10626 cases"
+  },
+  "symmetry": {
+    "scope": "cyclic subgroup C_23 generated by rho (ONE generator operationalized; full M24 action = future work)",
+    "automorphism_exhaustive": 4096,
+    "equivariance_exhaustive": 12951,
+    "sextet_invariance": 1771,
+    "semantic_note": "code automorphisms are NOT meaning-preserving maps; no semantic equivalences are claimed at this stage"
+  },
+  "optimality_statements": [
+    {
+      "id": "OPT-1",
+      "task": "recovery, wt(e) <= 3",
+      "claim": "exact unique recovery is achievable and is optimal among ALL decoders",
+      "bound": "spheres of radius 3 disjoint since d = 8 >= 2*3+1"
+    },
+    {
+      "id": "OPT-2",
+      "task": "recovery, wt(e) = 4",
+      "claim": "unique recovery impossible (witness: tetrad error, octad codeword at distance 4 as well); outputting the exact 6-element ambiguity set is optimal",
+      "bound": "impossibility witness (sextet structure)"
+    },
+    {
+      "id": "OPT-3",
+      "task": "clarification, parity query family",
+      "claim": "3 answer bits, 1 round, non-adaptive \u2014 meets the log2(6) floor exactly",
+      "bound": "information floor ceil(log2 6) = 3 bits"
+    },
+    {
+      "id": "OPT-4",
+      "task": "clarification, coordinate-reveal family",
+      "claim": "worst case 5 observations, and 5 is optimal within this family (adversary both directions)",
+      "bound": "adversary lower bound 5 = achieved upper bound 5"
+    },
+    {
+      "id": "OPT-5",
+      "task": "system-level storage/latency",
+      "claim": "NO optimality claim; Pareto frontier description only ('best measured among these candidates')",
+      "bound": "none proven; storage-latency lower bounds out of scope"
+    }
+  ]
+}

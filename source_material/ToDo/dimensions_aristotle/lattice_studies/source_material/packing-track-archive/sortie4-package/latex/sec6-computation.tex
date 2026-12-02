@@ -1,0 +1,246 @@
+% ============ Section 6: The certified carrier computation ============
+\needspace{0.25\textheight}
+\section{The Certified Carrier: Golay and Leech, Machine-Checked}\label{sec:computation}
+
+A geometry-free capacity conjecture is a promissory note; a computation whose every
+instance is checkable is cash. This section is the study's centre of gravity, and the
+consolidation pass says so in print: of the three results the study now keeps as
+central~--- the two falsifications of Sections~\ref{sec:margin} and~\ref{sec:coexist},
+this certified carrier computation, and the tile-volume floor of
+Theorem~\ref{thm:floor}~--- this one carries the most weight, and the next publication
+is planned around it as the main paper. Here is an exhaustive,
+machine-verified account of the Golay/Leech carrier~--- the combinatorial engine inside
+the Leech lattice~--- including the correction of a genuine error in our own first
+draft, a protocol executed on every one of its $42{,}504$ inputs, and a lattice
+certificate whose chain is compact enough to state in one breath: the lattice is even
+and unimodular, its norm-$4$ shell is exhibited and counted, and a two-line
+modular-form coefficient comparison forces the theta series and, with it, the
+uniqueness theorem. The checking code ships
+with the paper; its sixty checks are logged individually.
+
+\subsection{A correction, in print, before it is built upon}\label{subsec:correction}
+
+Our first draft contained a boxed passage asserting that the extended binary Golay
+code is ``a perfect code in the Hamming metric: $4{,}096$ codewords whose radius-3
+Hamming balls tile the $2^{24}$-point cube exactly.'' That assertion conflates the two
+Golay codes, and we correct it before building anything on either. The \emph{perfect}
+code is the length-23 binary Golay code with parameters $[23, 12, 7]$:
+\begin{equation}\label{eq:perfectgolay}
+4096\sum_{j=0}^{3}\binom{23}{j} \;=\; 4096\,(1 + 23 + 253 + 1771)
+\;=\; 4096 \cdot 2048 \;=\; 2^{23},
+\end{equation}
+an exact tiling of the $2^{23}$-cube by radius-3 balls~--- and our script verifies the
+tiling instance by instance, all $8{,}388{,}608$ words covered exactly once. The
+\emph{extended} length-24 code has parameters $[24, 12, 8]$ and covering radius four.
+Its radius-3 balls cover only
+\begin{equation}\label{eq:extendedcover}
+4096\sum_{j=0}^{3}\binom{24}{j} \;=\; 4096 \cdot 2325 \;=\; 9{,}523{,}200
+\;<\; 2^{24} :
+\end{equation}
+a coverage fraction of $2325/4096 \approx 56.77\%$. The extended Golay code is
+\emph{not} a perfect radius-three packing of the full binary cube. The correction is
+not a demotion but a promotion: the extended code supplies \emph{controlled ambiguity
+and branching} where the draft had falsely claimed a perfect tiling, and the ambiguity
+has exactly the structure of the Steiner system underneath it.
+
+\subsection{The specification and its protocol}\label{subsec:protocol}
+
+The carrier experiment takes a five-coordinate observation and returns a minimal Leech
+vector:
+\begin{equation}\label{eq:spec}
+F \;\subset\; \{0, \ldots, 23\}, \quad |F| = 5
+\quad\longmapsto\quad
+\text{the unique octad } O \supset F
+\quad\longmapsto\quad
+v_O \in \Lambda_{24}, \quad \|v_O\|^2 = 4 .
+\end{equation}
+The specification is honest exactly because each arrow can fail, so the protocol tests
+each one, on \emph{every} input, and records the outcome:
+\begin{enumerate}
+\item \textbf{Existence and uniqueness:} for each of the $\binom{24}{5} = 42{,}504$
+five-subsets $F$, exactly one octad contains $F$;
+\item \textbf{Search agreement:} the orbit-driven search (affine solve over the code,
+then a coset scan) returns that octad, for all $42{,}504$ inputs;
+\item \textbf{Schedule invariance:} coprime scheduling steps $1, 3, 5, 7, 11$ change
+neither the answer nor its certificate;
+\item \textbf{Emission validity:} the emitted vector $v_O = \tfrac{1}{\sqrt2}\,
+\chi_O$ (and its $128$-vector sign orbit) satisfies the lattice membership conditions
+and has squared norm $4$;
+\item \textbf{Independent audit:} $759\binom{8}{5} = \binom{24}{5} = 42{,}504$,
+checked as a theorem and re-checked as a census.
+\end{enumerate}
+The code itself is generated from the quadratic-residue matrix, and the generator is
+certified by its own weight enumerator: the script accepts a generator only if the
+$4{,}096$ codewords it produces have the classical weight distribution
+$1 + 759\,x^8 + 2576\,x^{12} + 759\,x^{16} + x^{24}$~\cite{CS99}. Nothing in the chain
+is trusted; everything in the chain is counted. Table~\ref{tab:certified} reports the
+outcome of all sixty checks.
+
+\begin{table}[htbp]
+\centering
+\caption{The certified quantities. Every row is machine-checked by the companion
+script; total runtime $21.6$\,s single-threaded on a laptop-class core.}
+\label{tab:certified}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}Xl@{}}
+\toprule
+Layer & Certified statement & Check \\
+\midrule
+Code & $|C| = 4096$; $d_{\min} = 8$; weight enumerator $1{+}759x^8{+}2576x^{12}{+}759x^{16}{+}x^{24}$ & PASS \\
+Steiner & $759$ octads; $\lambda_5 = 1$ ($42{,}504/42{,}504$ exhaustive); $\lambda_4 = 5$; $\lambda_3 = 21$; $\lambda_2 = 77$; $\lambda_1 = 253$ & PASS \\
+Audit & $759\binom{8}{5} = 42{,}504 = \binom{24}{5}$; \ $759\binom{8}{4} = 53{,}130 = 5\binom{24}{4}$ & PASS \\
+Completion & unique octad returned for all $42{,}504$ five-subsets; invariant under coprime steps $1,3,5,7,11$; $188\,\mu$s per chain & PASS \\
+Ties & every weight-4 word has exactly $6$ weight-4 partners; the $6$ supports partition the $24$ coordinates (sextets); $1{,}771$ distinct sextets $= \binom{23}{3}$ & PASS \\
+Cube & of all $2^{24}$ words: $9{,}523{,}200$ ($56.77\%$) decode uniquely within radius 3; $7{,}254{,}016$ ($43.23\%$) sit at distance exactly $4$ from exactly $6$ codewords; nothing else occurs; covering radius $4$ & PASS \\
+Puncture & the $[23,12,7]$ code's radius-3 balls tile the $2^{23}$ cube exactly: $4096 \cdot 2048 = 2^{23}$ & PASS \\
+Lattice & $\det L_x = 2^{36}$ exactly (unimodular $L = L_x/\sqrt8$); integral Gram with even diagonal (even); $196{,}560$ distinct norm-4 vectors; $\Theta_L = E_4^3 - 720\,\Delta$; no roots & PASS \\
+Emission & $42{,}504/42{,}504$ chains emit an octad-supported norm-4 lattice vector & PASS \\
+Receiver & unique decode within radius 3 (correctness guaranteed for true error weight $\le 3$); six-branch certificates outside; syndrome path $\sim$$2.6$k bit-ops vs $\sim$$98$k for brute force ($37\times$) & PASS \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{The lattice certificate}\label{subsec:latticecert}
+
+The fourth row of Table~\ref{tab:certified} deserves its own subsection, because it is
+where combinatorics becomes geometry. The script constructs a lattice
+$L = \tfrac{1}{\sqrt8}\,L_x$ from explicit integer generators~--- the three classical
+orbits of Leech minimal vectors in Conway--Sloane coordinates: type-$a$ vectors
+$(\pm4, \pm4, 0^{22})$ on every coordinate pair ($1{,}104$ of them), type-$c$ vectors
+$(\pm2)^8$ with an even number of sign flips supported on each octad ($759 \times 128 =
+97{,}152$), and the type-$b$ family $(\pm3, \pm1^{23})$ driven by the code ($24 \times
+2 \times 2^{11} = 98{,}304$ candidates). It then proves, with no appeal to memory:
+\begin{enumerate}
+\item the span of the type-$a$ and all-plus type-$c$ generators has determinant
+exactly $2^{37}$ (computed by exact Hermite normal form); this is the \emph{even
+part}~--- the index-two sublattice of integral vectors;
+\item adjoining a single odd type-$b$ vector yields determinant exactly $2^{36}$: the
+index-two extension $L_x$;
+\item $L_x/\sqrt8$ is therefore \emph{unimodular}; the Gram matrix is integral with
+even diagonal, so the lattice is \emph{even};
+\item all $1{,}104 + 97{,}152 + 98{,}304 = 196{,}560$ candidate minimal vectors lie in
+$L_x$ (membership tested exactly through the adjugate identity
+$\mathrm{adj}(M)\,x \equiv 0 \pmod{\det}$), are pairwise distinct, and have squared
+norm $32$ in $x$-coordinates~--- norm $4$ in $L$.
+\end{enumerate}
+Now the classical bookkeeping takes over, and it needs only two cited facts. The space
+of modular forms of weight 12 for $\mathrm{SL}_2(\Z)$ is two-dimensional, spanned by
+$E_4^3$ and $\Delta = (E_4^3 - E_6^2)/1728$~\cite{CS99}; hence the theta series of any
+even unimodular 24-lattice is $\Theta_L = E_4^3 + a\,\Delta$ for some integer $a$, and
+the norm-4 shell size is $N_2 = 179{,}280 - 24a$. Our lattice has $N_2 \ge 196{,}560$,
+so $a \le -720$, so the root count $N_1 = 720 + a \le 0$~--- and a count cannot be
+negative: $a = -720$ exactly, $N_1 = 0$, $N_2 = 196{,}560$ exactly, and $\Theta_L =
+E_4^3 - 720\,\Delta$ is the theta series of the Leech lattice, coefficients
+$1 + 196{,}560\,q^2 + 16{,}773{,}120\,q^3 + \cdots$ and all. By the uniqueness of the
+even unimodular 24-lattice without roots~\cite{CS99}, $L$ is isometric to
+$\Lambda_{24}$. Every lattice claim made anywhere in this study therefore inherits from
+a certificate whose only imports are two textbook facts; everything else the machine
+proved.
+
+\subsection{Ambiguity as structure: the ties, and the bit that resolves them}
+\label{subsec:ties}
+
+The cube classification of Table~\ref{tab:certified} is the robustness story, and it
+could not be simpler to state. A received 24-bit word is either within distance three
+of a codeword~--- unique, since $d_{\min} = 8$ keeps radius-3 balls disjoint~--- or it
+sits at distance exactly four from \emph{exactly six} codewords. There is no third
+behaviour anywhere in the cube; the script counted all $16{,}777{,}216$ words. The
+six-way ties are not noise in the ambiguity: each tied word $w$ lies in a weight-4
+coset, and the six weight-4 words of that coset are $e$ and $e + O$ for the five octads
+$O$ containing $\mathrm{supp}(e)$~--- the $\lambda_4 = 5$ phenomenon of the Steiner
+system wearing a decoder's coat. The six supports partition the $24$ coordinates (a
+\emph{sextet}, in the classical vocabulary; $1{,}771 = \binom{23}{3}$ of them), and
+that partition is what makes the ambiguity \emph{resolvable}: one additional
+observation~--- ``the true error touches coordinate $x$''~--- selects the unique branch
+whose support contains $x$, because the supports are disjoint.
+
+Consolidation repairs the sentence our first draft used to crown this mechanism, and
+the repair is worth printing because it measures the structure honestly. We wrote:
+``a single structured bit collapses a six-way tie; the geometry beats the raw counting
+that would demand $\lceil\log_2 6\rceil$ bits.'' That accounting was wrong. If a
+coordinate $x$ is supplied \emph{with the guarantee that the true error touches it},
+the choice of $x$ already carries branch information: for a fixed coordinate, the
+yes/no question ``does the error touch $x$?'' separates one branch from the other
+five~--- a ``yes'' resolves the tie outright, a ``no'' does not~--- so the witness is
+not one bit among six but a pointer into the sextet partition. The honest statement:
+\emph{a guaranteed error-location witness selects one branch because the sextet
+supports are disjoint; the communication cost includes the witness coordinate, or the
+protocol producing it.} Nothing is free, and the geometry's contribution is the
+disjointness that makes a small witness \emph{sufficient}, not a suspension of
+counting. The repair suggests the next experiment the programme should run: compare
+adaptive
+membership queries, coordinate witnesses, and ordinary branch labels on the same
+six-way ties, \emph{counting every transmitted symbol}~--- including the symbols spent
+producing the witness.
+
+One distinction must be made explicit, because our first draft blurred it: \emph{the
+wobble schedules the computation; Golay incidence supplies the constraint.} The
+coprime-step scheduler orders the coset scan and makes the search reproducible across
+schedules; it is the computation's choreography. The computational advantage, such as
+it is, comes from the incidence geometry of the Steiner system~--- the affine solve and
+the $2^{2^k}$-small coset it needs~--- and not from any noise-based trick. The
+scheduler alone establishes no advantage whatsoever, and we claim none.
+
+\subsection{The receiver model: explicit tolerance, no silent guesses}\label{subsec:receiver}
+
+The decoder we certify accepts a 24-bit received word only when it lies within
+distance three of a codeword; minimum distance eight guarantees unique decoding in
+that region, and the syndrome table~--- $2{,}613$ bit-operations per word against
+$\sim$$98{,}304$ for brute-force nearest-codeword search, a $37\times$ saving~--- does
+the lookup. Outside the acceptance region the decoder returns an \emph{ambiguity
+certificate}: the six candidate codewords, their supports, and the sextet they
+partition. Within the model it never silently chooses. And the model's boundary must
+be printed with the same care as its interior, because consolidation caught our
+first draft claiming more than the mathematics gives. The guarantee is
+\emph{conditional}: correctness holds when the actual error weight is at most three.
+Under unrestricted corruption~--- errors of weight four and beyond, which no receiver
+of this code can model away~--- a unique nearest codeword is not necessarily the
+transmitted one: a weight-4 error moves the received word to distance exactly four
+from the truth and possibly within distance three of an impostor, and unique-neighbour
+acceptance then miscorrects \emph{silently}. The receiver's honesty is conditional
+honesty, and the conditions are the specification: inside the acceptance region,
+correct with certainty when the true error obeys the model; outside it, certificates
+instead of guesses; beyond the model, the usual fragility of any unique-decoding rule,
+now stated in print rather than implied by the word ``never.''
+
+This scoping suggests the robustness-and-cost measurement the carrier line queues
+next: against a
+conventional bounded-distance decoder, compare error-detection and miscorrection
+rates under weight-4 and weight-5 corruptions, and price the certificate path
+(transmit, then resolve) against plain branch labels, counting every symbol. A
+fully deterministic exhaustive audit over \emph{all} $2^{24} = 16{,}777{,}216$
+received words~--- no sampling, no randomness, no hash-seeded anything: every
+word classified exactly by a precomputed leader table~--- reproduced the
+classification rates ($56.7627\%$ decode, $43.2373\%$ certificate), proved that
+every undecodable coset carries \emph{exactly} six minimum-weight candidates
+(six times the $1771$ undecodable cosets is precisely $\binom{24}{4} = 10{,}626$:
+the six-way tie is a theorem of the coset geometry, not an observation), and the
+exhaustive classification agrees with the coset arithmetic
+$4096 \cdot 12{,}951 = 9{,}523{,}200 + 6 \times 7{,}254{,}016$ incidence by incidence.
+This is the noise robustness the study promises: explicitly bounded acceptance
+regions, certificates instead of guesses, and every threshold visible in the
+specification.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.93\textwidth]{figs/fig4_ties.png}
+\caption{The certified carrier computation. Five-coordinate observations complete to a
+unique octad ($42{,}504/42{,}504$ machine-checked); four-coordinate observations leave
+exactly five compatible octads, resolved by any fifth coordinate; the extended code's
+noise model decodes uniquely on $56.77\%$ of the cube and emits six-branch ambiguity
+certificates on the remaining $43.23\%$, with no third behaviour. The tie structure is
+the Steiner structure: the six branches of a tied word are the error and its five
+octad partners.}
+\label{fig:ties}
+\end{figure}
+
+\begin{aside}
+A word about what this section does not claim: not that the Golay/Leech carrier is the
+\emph{best} possible carrier, but that it is \emph{certified}~--- every input behaviour
+enumerated, every emission lattice-verified, the two imports of the whole edifice one
+sentence each. Conway and Sloane devote a chapter of the bible to the construction this
+script re-derives by force~\cite{CS99}; the difference is not understanding but
+accountability. When Section~\ref{sec:conjectures} conjectures about designer spaces,
+this is the standard those conjectures will be held to: not plausibility, but
+certificates.
+\end{aside}

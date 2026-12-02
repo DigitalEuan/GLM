@@ -1,0 +1,67 @@
+{
+  "problem_id": "Challenge_40_main",
+  "notebook_path": "data/public_test_challenges/Challenge_40.ipynb",
+  "fp_vector": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0
+  ],
+  "fp_sw": 8,
+  "fp_lattice": "Octad",
+  "fp_nrci": "403444893430547524070884368918423718209681608902836667575630/529214943424193212713164429654199740969412272217383116120321",
+  "kb_hits_ids": [
+    "MATH_ELEMENTARY_CHARGE_001",
+    "PARTICLE_HIGGS_BOSON_001",
+    "PARTICLE_KAON_PLUS_001",
+    "PARTICLE_PROTON_001",
+    "LAW_MATH_REVERSIBILITY_001"
+  ],
+  "return_spec": {
+    "names": [
+      "omega"
+    ],
+    "types": [
+      "set[sympy.Expr]"
+    ],
+    "arity": 1
+  },
+  "in_params": [
+    "chi",
+    "kappa",
+    "sigma",
+    "k"
+  ],
+  "method": "Symbolic-construction (Triple Delta on input symbols)",
+  "confidence": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506",
+  "phase_locked": false,
+  "answer_exprs": [
+    "(sp.Integer(4) * chi + sp.Integer(1) * chi**2 + sp.Integer(4) * kappa + sp.Integer(1) * kappa**2 + sp.Integer(4) * sigma + sp.Integer(2) * sigma**2 + sp.Integer(4) * k + sp.Integer(1) * k**2)"
+  ],
+  "notes": [
+    "Codeword sw=16 (Hexadecad)",
+    "NRCI=201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506",
+    "Inputs symbol-mapped via 6-bit blocks of the codeword"
+  ],
+  "seconds": "4513/200000"
+}

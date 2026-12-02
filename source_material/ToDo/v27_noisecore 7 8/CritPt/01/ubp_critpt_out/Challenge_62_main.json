@@ -1,0 +1,152 @@
+{
+  "problem_id": "Challenge_62_main",
+  "fp_vector": [
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1
+  ],
+  "fp_sw": 8,
+  "fp_lattice": "Octad",
+  "fp_nrci": "403444893430547524070884368918423718209681608902836667575630/529214943424193212713164429654199740969412272217383116120321",
+  "signals": [],
+  "key_numbers": [
+    1,
+    0,
+    3,
+    2
+  ],
+  "kb_hits": [
+    {
+      "ubp_id": "LAW_BIO_QUANTUM_001",
+      "lexicon": "[The Law of Bio-Quantum Energy Transfer], [Energy transfer between quantum and biological realms is a function of active OffBits (M) and mul",
+      "tags": [
+        "BIOLOGY",
+        "ENERGY",
+        "HARDENED",
+        "IMPERATIVE",
+        "INTERFACE",
+        "QUANTUM",
+        "RESONANCE",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "3/4",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "LAW_QUANTUM_TOGGLE_001",
+      "lexicon": "[The Law of Quantum Toggle Dynamics], [Quantum persistence is maintained by a 0.1 Hz resonance snap that resets ontological drift before the",
+      "tags": [
+        "HARDENED",
+        "HORIZON",
+        "IMPERATIVE",
+        "PERSISTENCE",
+        "QUANTUM",
+        "RESONANCE",
+        "SOP_002",
+        "TOGGLE",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "3/4",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "PARTICLE_GRAVITON_001",
+      "lexicon": "[Particle: Graviton], [The graviton is the hypothetical massless gauge boson that would mediate the gravitational force in a quantum theory ",
+      "tags": [
+        "BOSON",
+        "GAUGE_BOSON",
+        "GRAVITY",
+        "HARDENED",
+        "HYPOTHETICAL",
+        "QUANTUM_GRAVITY",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "3/4",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "PARTICLE_QUARK_TOP_001",
+      "lexicon": "[Particle: Top Quark], [The top quark is the heaviest known elementary particle with mass ~172760 MeV (172.76 GeV). It is a third-generation",
+      "tags": [
+        "FERMION",
+        "HARDENED",
+        "HEAVIEST",
+        "QUARK",
+        "SOP_002",
+        "STANDARD_MODEL",
+        "THIRD_GENERATION",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "3/4",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    }
+  ],
+  "kernel_type": "formula",
+  "kernel": "import sympy as sp\n\nphi = sp.symbols('phi')\nk = sp.symbols('k', integer=True)\n\ndef answer(phi, k, k_value):\n    r\"\"\"\n    Return the violation as a function of $\\phi$ for the case $k=1$, and the expres",
+  "ubp_directive": "  # Problem setup: Quantum superposition of a single particle can be demonstrated by the interference pattern observed in a double-slit experiment. Although it has been shown that no genuine triple-slit interference exists for a single quantum particle, an $N$-slit experiment can  [nums: [1, 0, 3, 2]]",
+  "bridge_result": {
+    "agreement": "NEITHER",
+    "ubp_solved": false,
+    "oracle_solved": false,
+    "canonical": "UNRESOLVED",
+    "ubp_mode": null,
+    "oracle_mode": "Oracle Fail",
+    "ubp_native_sniff": {
+      "probes": [
+        {
+          "n": 1,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 0,
+          "prime": false,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 3,
+          "prime": true,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 2,
+          "prime": true,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        }
+      ]
+    }
+  },
+  "answer_body": "    # UBP \u00d7 CritPt: real-system attempt\n    # Lattice class : Octad\n    # NRCI (problem): 0.616\n    # Agreement     : NEITHER\n    # Output arity  : 3\n    # Top KB hits   : LAW_BIO_QUANTUM_001, LAW_QUANTUM_TOGGLE_001, PARTICLE_GRAVITON_001\n    # UBP swarm could not resolve a kernel for this problem.\n    return None, None, None",
+  "seconds": "9807/250000"
+}

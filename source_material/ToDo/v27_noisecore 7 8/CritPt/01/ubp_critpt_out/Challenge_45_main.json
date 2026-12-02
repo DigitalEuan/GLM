@@ -1,0 +1,127 @@
+{
+  "problem_id": "Challenge_45_main",
+  "fp_vector": [
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+  ],
+  "fp_sw": 12,
+  "fp_lattice": "Dodecad",
+  "fp_nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+  "signals": [],
+  "key_numbers": [
+    2
+  ],
+  "kb_hits": [
+    {
+      "ubp_id": "LAW_TETHER_001",
+      "lexicon": "[The Law of Universal Tethering], [All physical identity is tethered to the Alpha-Omega Axis; the Y-Constant is the gear ratio to 3D space.]",
+      "tags": [
+        "AXIS",
+        "GEAR_RATIO",
+        "HARDENED",
+        "IDENTITY",
+        "IMPERATIVE",
+        "SOP_002",
+        "TETHER",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "117/160",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "PARTICLE_DEUTERON_001",
+      "lexicon": "[Particle: Deuteron], [The deuteron is the nucleus of deuterium (heavy hydrogen), consisting of one proton and one neutron. It has charge +1",
+      "tags": [
+        "DEUTERIUM",
+        "HARDENED",
+        "HYDROGEN",
+        "NUCLEAR",
+        "NUCLEUS",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "23/32",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "MATH_FINE_STRUCTURE_CONSTANT_001",
+      "lexicon": "[Math: Fine Structure Constant], [The fine structure constant (alpha) is a dimensionless fundamental constant approximately equal to 1/137.0",
+      "tags": [
+        "CONSTANT",
+        "DIMENSIONLESS",
+        "ELECTROMAGNETISM",
+        "FUNDAMENTAL",
+        "HARDENED",
+        "PHYSICS",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "23/32",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_CHEM_007",
+      "lexicon": "[The Law of Alpha-Clustering (4-Bit Resonance)], [Nuclear stability peaks every 4 units of atomic mass/charge, corresponding to the tetrahed",
+      "tags": [
+        "ALPHA",
+        "CHEMISTRY",
+        "CLUSTERING",
+        "HARDENED",
+        "IMPERATIVE",
+        "NUCLEAR",
+        "RESONANCE",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "V4.2.6"
+      ],
+      "resonance": "111/160",
+      "nrci": "403444893430547524070884368918423718209681608902836667575630/529214943424193212713164429654199740969412272217383116120321"
+    }
+  ],
+  "kernel_type": "formula",
+  "kernel": "def answer(mc_x, mc_y, mv_x, mv_y):\n    r\"\"\"\n    Return the value of the goniopolarity condition.\n\n    Inputs\n    ----------\n    mc_x, mc_y, mv_x, mv_y: float\n        Effective masses $m_{c/v,\\alpha}$",
+  "ubp_directive": "  # Problem setup: In goniopolar materials, the thermal power can be n-type in one direction and p-type in another direction.  # Main problem: Consider a two-band 2D intrinsic semiconductor under temperature $T$. The conduction band has a dispersion $E_c= \\Delta/2+\\sum_{\\alpha=x,  [nums: [2]]",
+  "bridge_result": {
+    "agreement": "CONFLICT",
+    "ubp_solved": true,
+    "oracle_solved": true,
+    "canonical": "[0]",
+    "ubp_mode": "TopologicalALU Power (Topo-Power (NRCI=1.0000))",
+    "oracle_mode": "Oracle SymPy (general solve)",
+    "ubp_native_sniff": {
+      "probes": [
+        {
+          "n": 2,
+          "prime": true,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        }
+      ]
+    }
+  },
+  "answer_body": "    # UBP \u00d7 CritPt: real-system attempt\n    # Lattice class : Dodecad\n    # NRCI (problem): 0.6814\n    # Agreement     : CONFLICT\n    # Output arity  : 1\n    # Top KB hits   : LAW_TETHER_001, PARTICLE_DEUTERON_001, MATH_FINE_STRUCTURE_CONSTANT_001\n    return [0]",
+  "seconds": "19803/1000000"
+}

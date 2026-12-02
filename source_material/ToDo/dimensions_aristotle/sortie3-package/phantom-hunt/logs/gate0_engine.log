@@ -1,0 +1,9 @@
+==============================================================================
+GATE 0 -- EXACT ENGINE SELF-TESTS
+==============================================================================
+[0.1] Laguerre basis rational coefficients: PASS
+[0.2] monomial <-> Laguerre exact round trips (alpha = 1/2, 3, 11): PASS
+[0.3] Sturm distinct-root counts on half-lines: PASS
+[0.4] exact multiplicity audits: PASS
+[0.5] half-line positivity certifier accept/reject: PASS
+GATE 0 VERDICT: PASS

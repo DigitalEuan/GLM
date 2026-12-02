@@ -1,0 +1,419 @@
+{
+ "user_observation": "1/3 then *3 never returns 1.0; precision does not fix it; only keeping the value as a process/function does",
+ "pairs": [
+  "1/3",
+  "2/3",
+  "1/7",
+  "2/7",
+  "100/3",
+  "1000/3",
+  "1/49",
+  "1/11",
+  "7/11",
+  "22/7"
+ ],
+ "matrix": {
+  "1/3": {
+   "float16 (p=11)": {
+    "roundtrip_exact": true,
+    "result": "1.0"
+   },
+   "bfloat16 (p=8)": {
+    "roundtrip_exact": true,
+    "result": "1.0"
+   },
+   "float32 (p=24)": {
+    "roundtrip_exact": true,
+    "result": "1.0"
+   },
+   "float64 (p=53)": {
+    "roundtrip_exact": true,
+    "result": "1.0"
+   },
+   "decimal-25": {
+    "roundtrip_exact": false,
+    "result": "0.9999999999999999999999999"
+   },
+   "decimal-50": {
+    "roundtrip_exact": false,
+    "result": "0.99999999999999999999999999999999999999999999999999"
+   },
+   "decimal-100": {
+    "roundtrip_exact": false,
+    "result": "0.9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999"
+   },
+   "exact rational (process)": {
+    "roundtrip_exact": true,
+    "result": "1"
+   }
+  },
+  "2/3": {
+   "float16 (p=11)": {
+    "roundtrip_exact": true,
+    "result": "2.0"
+   },
+   "bfloat16 (p=8)": {
+    "roundtrip_exact": true,
+    "result": "2.0"
+   },
+   "float32 (p=24)": {
+    "roundtrip_exact": true,
+    "result": "2.0"
+   },
+   "float64 (p=53)": {
+    "roundtrip_exact": true,
+    "result": "2.0"
+   },
+   "decimal-25": {
+    "roundtrip_exact": true,
+    "result": "2.000000000000000000000000"
+   },
+   "decimal-50": {
+    "roundtrip_exact": true,
+    "result": "2.0000000000000000000000000000000000000000000000000"
+   },
+   "decimal-100": {
+    "roundtrip_exact": true,
+    "result": "2.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "exact rational (process)": {
+    "roundtrip_exact": true,
+    "result": "2"
+   }
+  },
+  "1/7": {
+   "float16 (p=11)": {
+    "roundtrip_exact": true,
+    "result": "1.0"
+   },
+   "bfloat16 (p=8)": {
+    "roundtrip_exact": true,
+    "result": "1.0"
+   },
+   "float32 (p=24)": {
+    "roundtrip_exact": true,
+    "result": "1.0"
+   },
+   "float64 (p=53)": {
+    "roundtrip_exact": true,
+    "result": "1.0"
+   },
+   "decimal-25": {
+    "roundtrip_exact": false,
+    "result": "0.9999999999999999999999997"
+   },
+   "decimal-50": {
+    "roundtrip_exact": false,
+    "result": "0.99999999999999999999999999999999999999999999999998"
+   },
+   "decimal-100": {
+    "roundtrip_exact": true,
+    "result": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "exact rational (process)": {
+    "roundtrip_exact": true,
+    "result": "1"
+   }
+  },
+  "2/7": {
+   "float16 (p=11)": {
+    "roundtrip_exact": true,
+    "result": "2.0"
+   },
+   "bfloat16 (p=8)": {
+    "roundtrip_exact": true,
+    "result": "2.0"
+   },
+   "float32 (p=24)": {
+    "roundtrip_exact": true,
+    "result": "2.0"
+   },
+   "float64 (p=53)": {
+    "roundtrip_exact": true,
+    "result": "2.0"
+   },
+   "decimal-25": {
+    "roundtrip_exact": true,
+    "result": "2.000000000000000000000000"
+   },
+   "decimal-50": {
+    "roundtrip_exact": true,
+    "result": "2.0000000000000000000000000000000000000000000000000"
+   },
+   "decimal-100": {
+    "roundtrip_exact": true,
+    "result": "2.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "exact rational (process)": {
+    "roundtrip_exact": true,
+    "result": "2"
+   }
+  },
+  "100/3": {
+   "float16 (p=11)": {
+    "roundtrip_exact": true,
+    "result": "100.0"
+   },
+   "bfloat16 (p=8)": {
+    "roundtrip_exact": true,
+    "result": "100.0"
+   },
+   "float32 (p=24)": {
+    "roundtrip_exact": true,
+    "result": "100.0"
+   },
+   "float64 (p=53)": {
+    "roundtrip_exact": true,
+    "result": "100.0"
+   },
+   "decimal-25": {
+    "roundtrip_exact": false,
+    "result": "99.99999999999999999999999"
+   },
+   "decimal-50": {
+    "roundtrip_exact": false,
+    "result": "99.999999999999999999999999999999999999999999999999"
+   },
+   "decimal-100": {
+    "roundtrip_exact": false,
+    "result": "99.99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999"
+   },
+   "exact rational (process)": {
+    "roundtrip_exact": true,
+    "result": "100"
+   }
+  },
+  "1000/3": {
+   "float16 (p=11)": {
+    "roundtrip_exact": true,
+    "result": "1000.0"
+   },
+   "bfloat16 (p=8)": {
+    "roundtrip_exact": true,
+    "result": "1000.0"
+   },
+   "float32 (p=24)": {
+    "roundtrip_exact": true,
+    "result": "1000.0"
+   },
+   "float64 (p=53)": {
+    "roundtrip_exact": true,
+    "result": "1000.0"
+   },
+   "decimal-25": {
+    "roundtrip_exact": false,
+    "result": "999.9999999999999999999999"
+   },
+   "decimal-50": {
+    "roundtrip_exact": false,
+    "result": "999.99999999999999999999999999999999999999999999999"
+   },
+   "decimal-100": {
+    "roundtrip_exact": false,
+    "result": "999.9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999"
+   },
+   "exact rational (process)": {
+    "roundtrip_exact": true,
+    "result": "1000"
+   }
+  },
+  "1/49": {
+   "float16 (p=11)": {
+    "roundtrip_exact": false,
+    "result": "0.99951171875"
+   },
+   "bfloat16 (p=8)": {
+    "roundtrip_exact": true,
+    "result": "1.0"
+   },
+   "float32 (p=24)": {
+    "roundtrip_exact": true,
+    "result": "1.0"
+   },
+   "float64 (p=53)": {
+    "roundtrip_exact": false,
+    "result": "0.9999999999999999"
+   },
+   "decimal-25": {
+    "roundtrip_exact": false,
+    "result": "0.9999999999999999999999999"
+   },
+   "decimal-50": {
+    "roundtrip_exact": false,
+    "result": "0.99999999999999999999999999999999999999999999999999"
+   },
+   "decimal-100": {
+    "roundtrip_exact": false,
+    "result": "0.9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999"
+   },
+   "exact rational (process)": {
+    "roundtrip_exact": true,
+    "result": "1"
+   }
+  },
+  "1/11": {
+   "float16 (p=11)": {
+    "roundtrip_exact": false,
+    "result": "0.99951171875"
+   },
+   "bfloat16 (p=8)": {
+    "roundtrip_exact": true,
+    "result": "1.0"
+   },
+   "float32 (p=24)": {
+    "roundtrip_exact": true,
+    "result": "1.0"
+   },
+   "float64 (p=53)": {
+    "roundtrip_exact": true,
+    "result": "1.0"
+   },
+   "decimal-25": {
+    "roundtrip_exact": true,
+    "result": "1.000000000000000000000000"
+   },
+   "decimal-50": {
+    "roundtrip_exact": true,
+    "result": "1.0000000000000000000000000000000000000000000000000"
+   },
+   "decimal-100": {
+    "roundtrip_exact": true,
+    "result": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "exact rational (process)": {
+    "roundtrip_exact": true,
+    "result": "1"
+   }
+  },
+  "7/11": {
+   "float16 (p=11)": {
+    "roundtrip_exact": true,
+    "result": "7.0"
+   },
+   "bfloat16 (p=8)": {
+    "roundtrip_exact": true,
+    "result": "7.0"
+   },
+   "float32 (p=24)": {
+    "roundtrip_exact": true,
+    "result": "7.0"
+   },
+   "float64 (p=53)": {
+    "roundtrip_exact": true,
+    "result": "7.0"
+   },
+   "decimal-25": {
+    "roundtrip_exact": true,
+    "result": "7.000000000000000000000000"
+   },
+   "decimal-50": {
+    "roundtrip_exact": true,
+    "result": "7.0000000000000000000000000000000000000000000000000"
+   },
+   "decimal-100": {
+    "roundtrip_exact": true,
+    "result": "7.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "exact rational (process)": {
+    "roundtrip_exact": true,
+    "result": "7"
+   }
+  },
+  "22/7": {
+   "float16 (p=11)": {
+    "roundtrip_exact": true,
+    "result": "22.0"
+   },
+   "bfloat16 (p=8)": {
+    "roundtrip_exact": true,
+    "result": "22.0"
+   },
+   "float32 (p=24)": {
+    "roundtrip_exact": true,
+    "result": "22.0"
+   },
+   "float64 (p=53)": {
+    "roundtrip_exact": true,
+    "result": "22.0"
+   },
+   "decimal-25": {
+    "roundtrip_exact": true,
+    "result": "22.00000000000000000000000"
+   },
+   "decimal-50": {
+    "roundtrip_exact": true,
+    "result": "22.000000000000000000000000000000000000000000000000"
+   },
+   "decimal-100": {
+    "roundtrip_exact": true,
+    "result": "22.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "exact rational (process)": {
+    "roundtrip_exact": true,
+    "result": "22"
+   }
+  }
+ },
+ "failure_counts": {
+  "float16 (p=11)": {
+   "failures_of_10": 2
+  },
+  "bfloat16 (p=8)": {
+   "failures_of_10": 0
+  },
+  "float32 (p=24)": {
+   "failures_of_10": 0
+  },
+  "float64 (p=53)": {
+   "failures_of_10": 1
+  },
+  "decimal-25": {
+   "failures_of_10": 5
+  },
+  "decimal-50": {
+   "failures_of_10": 5
+  },
+  "decimal-100": {
+   "failures_of_10": 4
+  },
+  "exact rational (process)": {
+   "failures_of_10": 0
+  }
+ },
+ "max_abs_residual": {
+  "float16 (p=11)": {
+   "max_exact_residual": "1/2048",
+   "worst_pair": "1/49"
+  },
+  "bfloat16 (p=8)": {
+   "max_exact_residual": "0",
+   "worst_pair": null
+  },
+  "float32 (p=24)": {
+   "max_exact_residual": "0",
+   "worst_pair": null
+  },
+  "float64 (p=53)": {
+   "max_exact_residual": "1/9007199254740992",
+   "worst_pair": "1/49"
+  },
+  "decimal-25": {
+   "max_exact_residual": "1/10000000000000000000000",
+   "worst_pair": "1000/3"
+  },
+  "decimal-50": {
+   "max_exact_residual": "1/100000000000000000000000000000000000000000000000",
+   "worst_pair": "1000/3"
+  },
+  "decimal-100": {
+   "max_exact_residual": "1/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "worst_pair": "1000/3"
+  },
+  "exact rational (process)": {
+   "max_exact_residual": "0",
+   "worst_pair": null
+  }
+ },
+ "process_representation": "exact rational stores the ratio (numerator, denominator): (n/d)*d == n is an identity, at every step, for every pair - no expansion exists",
+ "nuance": "a finite expansion sometimes accidentally round-trips (e.g. float64 (1/3)*3 == 1.0) because two roundings cancel; that is worse than failing: it hides the error. The failure set differs per representation; only the process representation is identically exact."
+}

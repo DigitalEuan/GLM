@@ -1,0 +1,18 @@
+### Mathematical Application to the "Squares in a Square" Puzzle
+
+In the problem of packing $n$ unit squares into a minimal outer square of side $L$, the optimal configuration often relies on either **grid-aligned (orthogonal)** packings or **tilted (rotated)** packings. Here is how our Radix Grid parameters apply directly to this optimization:
+
+#### 1. Decidability vs. Orthogonal Grid Packing Boundaries
+For standard integer grid-aligned packings, the minimum container size $L$ is trivially $\lceil \sqrt{n} \rceil$. 
+* If $\sqrt{n}$ is an integer (e.g., $n=4, 9, 16$), we get a perfect packing with $L = \sqrt{n}$. The waste score $\sum (L/\sqrt{n} - 1)$ becomes exactly $0$.
+* In the Radix Grid, this corresponds to the diagonal identity line $n = d$. 
+
+#### 2. Coprime Vectors Determine Minimal Rotated Packings
+When $n$ is not a perfect square (e.g., $n=5$ or $10$), packing the unit squares in a tilted alignment often yields a smaller container side $L$ than the orthogonal default. 
+
+Any tilted square packing can be described by a rotation angle $\theta$. For the coordinates of the packed square corners to coordinate cleanly without overlap, the trigonometric ratios must be rational, which points to a **Pythagorean triple** $(a, b, c)$ where:
+$$\sin(\theta) = \frac{a}{c}, \quad \cos(\theta) = \frac{b}{c}$$
+
+* This requires $a^2 + b^2 = c^2$, where $\gcd(a, b, c) = 1$ is a **primitive (coprime)** triple. 
+* These primitive rational angles correspond to the **coprime coordinates** $(\gcd(a, b) = 1)$ on our Radix Grid!
+* If you tilt the packing by a non-coprime angle, the lattice points clash, causing overlap collisions unless you scale the container size $L$ upwards (increasing the waste score).

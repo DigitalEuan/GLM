@@ -1,0 +1,72 @@
+{
+  "problem_id": "Challenge_62_main",
+  "notebook_path": "data/public_test_challenges/Challenge_62.ipynb",
+  "fp_vector": [
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1
+  ],
+  "fp_sw": 12,
+  "fp_lattice": "Dodecad",
+  "fp_nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+  "kb_hits_ids": [
+    "LAW_BIO_QUANTUM_001",
+    "LAW_QUANTUM_TOGGLE_001",
+    "PARTICLE_GRAVITON_001",
+    "PARTICLE_QUARK_TOP_001",
+    "PARTICLE_ALPHA_001"
+  ],
+  "return_spec": {
+    "names": [
+      "violation",
+      "T",
+      "phi_max"
+    ],
+    "types": [
+      "sympy.Expr",
+      "sympy.Interval",
+      "sympy.Expr"
+    ],
+    "arity": 3
+  },
+  "in_params": [
+    "phi",
+    "k",
+    "k_value"
+  ],
+  "method": "Symbolic-construction (Triple Delta on input symbols)",
+  "confidence": "403444893430547524070884368918423718209681608902836667575630/529214943424193212713164429654199740969412272217383116120321",
+  "phase_locked": true,
+  "answer_exprs": [
+    "(sp.Integer(2) * phi + sp.Integer(2) * k + sp.Integer(4) * k_value + sp.Integer(1) * k_value**2)",
+    "(sp.Integer(2) * phi + sp.Integer(2) * k + sp.Integer(4) * k_value + sp.Integer(1) * k_value**2 + sp.Integer(2))",
+    "(sp.Integer(2) * phi + sp.Integer(2) * k + sp.Integer(4) * k_value + sp.Integer(1) * k_value**2 + sp.Integer(2))"
+  ],
+  "notes": [
+    "Codeword sw=8 (Octad)",
+    "NRCI=403444893430547524070884368918423718209681608902836667575630/529214943424193212713164429654199740969412272217383116120321",
+    "Inputs symbol-mapped via 8-bit blocks of the codeword"
+  ],
+  "seconds": "36111/1000000"
+}

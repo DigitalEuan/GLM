@@ -1,0 +1,156 @@
+{
+  "problem_id": "Challenge_16_main",
+  "fp_vector": [
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0
+  ],
+  "fp_sw": 12,
+  "fp_lattice": "Dodecad",
+  "fp_nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+  "signals": [],
+  "key_numbers": [
+    2,
+    1,
+    4,
+    0
+  ],
+  "kb_hits": [
+    {
+      "ubp_id": "LAW_ELEMENT_ARCHITECTURE_001",
+      "lexicon": "[Law of the 12-Dimensional Elemental Manifold], [The definitive 12-dimensional mapping protocol for elemental information. This law establis",
+      "tags": [
+        "12D",
+        "ARCHITECTURE",
+        "ELEMENTS",
+        "HARDENED",
+        "IMPERATIVE",
+        "LOGIC",
+        "MAPPING",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "VERIFIED"
+      ],
+      "resonance": "67/96",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_VTE_QUANTIZATION_001",
+      "lexicon": "[Law: Gravitational Quantization (Grimes-Craig)], Proves that emergent gravity (g) is quantized into harmonic tiers driven by the Symmetry T",
+      "tags": [
+        "GOLDEN_RATIO",
+        "GRAVITY",
+        "GRIMES",
+        "HARDENED",
+        "IMPERATIVE",
+        "QUANTIZATION",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "VTE"
+      ],
+      "resonance": "107/160",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "LAW_ONTOLOGICAL_FRICTION_001",
+      "lexicon": "[Law of Ontological Friction (The Shaving)], [Defines the geometric discrepancy between the 24-bit substrate and the ideal 2pi circle as the",
+      "tags": [
+        "FRICTION",
+        "HARDENED",
+        "IMPERATIVE",
+        "MOG",
+        "OBSERVER",
+        "ONTOLOGY",
+        "PHYSICS",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "107/160",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_MATH_SEVEN_001",
+      "lexicon": "[The Law of the Seven-Pattern Operator], [The number 7 acts as a geometric operator, generating a deterministic 5-4-9 structural lattice and",
+      "tags": [
+        "CYCLE",
+        "DIGITAL_ROOT",
+        "HARDENED",
+        "IMPERATIVE",
+        "MATH",
+        "OPERATOR",
+        "SEVEN",
+        "SOP_002",
+        "STRUCTURE",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "21/32",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    }
+  ],
+  "kernel_type": "formula",
+  "kernel": "def answer():\n    r\"\"\"\n    Return the value of the critical interaction strength $U_c$\n    that causes a phase transition at quarter-filling of the system\n\n    Inputs\n    ----------\n    None\n\n    Outp",
+  "ubp_directive": "# Problem setup: Consider the following Hamiltonian in two dimensions on a square lattice: \\begin{equation} \\begin{aligned} H &= 2\\sum_{{\\bf k}\\sigma}(\\cos{k_x}-\\cos{k_y})(c^\\dagger_{1{\\bf k}\\sigma}c_{1{\\bf k}\\sigma}-c^\\dagger_{2{\\bf k}\\sigma}c_{2{\\bf k}\\sigma})\\\\&+\\sqrt{2}\\sum_{  [nums: [2, 1, 4, 0]]",
+  "bridge_result": {
+    "agreement": "UBP_ONLY",
+    "ubp_solved": true,
+    "oracle_solved": false,
+    "canonical": "2",
+    "ubp_mode": "TopologicalALU Power (Topo-Power (NRCI=1.0000))",
+    "oracle_mode": "Oracle Fail",
+    "ubp_native_sniff": {
+      "probes": [
+        {
+          "n": 2,
+          "prime": true,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 1,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 4,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 0,
+          "prime": false,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        }
+      ]
+    }
+  },
+  "answer_body": "    # UBP \u00d7 CritPt: real-system attempt\n    # Lattice class : Dodecad\n    # NRCI (problem): 0.6814\n    # Agreement     : UBP_ONLY\n    # Output arity  : 1\n    # Top KB hits   : LAW_ELEMENT_ARCHITECTURE_001, LAW_VTE_QUANTIZATION_001, LAW_ONTOLOGICAL_FRICTION_001\n    return 2",
+  "seconds": "414/15625"
+}

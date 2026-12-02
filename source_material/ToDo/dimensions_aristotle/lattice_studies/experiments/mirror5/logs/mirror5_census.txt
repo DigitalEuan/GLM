@@ -1,0 +1,13 @@
+0 {1: 1}
+1 {4: 6, 5: 18}
+2 {1: 18, 2: 24, 3: 135, 4: 90, 5: 9}
+3 {1: 114, 2: 182, 3: 1206, 4: 522}
+4 {1: 180, 2: 486, 3: 4659, 4: 3978, 5: 1323}
+weight distribution {0: 1, 5: 18, 6: 28, 8: 186, 9: 648, 10: 492, 12: 648, 13: 1212, 14: 468, 16: 189, 17: 168, 18: 36, 21: 2}
+max N 5
+hist [(0, 18), (1, 313), (2, 346), (3, 2000), (4, 1149), (5, 270)]
+cosets with no word of weight<=4: 18
+weight 0 errors uniquely minimal in coset: 1 of 1
+weight 1 errors uniquely minimal in coset: 24 of 24
+weight 2 errors uniquely minimal in coset: 276 of 276
+weight 3 errors uniquely minimal in coset: 1338 of 2024

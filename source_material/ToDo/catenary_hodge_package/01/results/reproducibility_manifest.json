@@ -1,0 +1,53 @@
+{
+  "project": "Project Catenary-Hodge",
+  "version": "1.0.0",
+  "run_mode": "full",
+  "python_version": "3.12.13",
+  "platform": "Linux-5.10.134-013.8.3.kangaroo.al8.x86_64-x86_64-with-glibc2.41",
+  "started_at": "2026-07-22 23:44:17 UTC",
+  "modules": {
+    "catenary_hodge.modules.module1_catenary_profile_ladder": {
+      "name": "Module 1: Catenary Profile Ladder",
+      "elapsed_seconds": 1.54,
+      "success": true
+    },
+    "catenary_hodge.modules.module2_ghost_state_renormalization": {
+      "name": "Module 2: Ghost State Renormalization",
+      "elapsed_seconds": 71.74,
+      "success": true
+    },
+    "catenary_hodge.modules.module3_z4_quaternary_projection": {
+      "name": "Module 3: Z_4 Quaternary Projection",
+      "elapsed_seconds": 0.19,
+      "success": true
+    },
+    "catenary_hodge.modules.module4_relativistic_dispersion_audit": {
+      "name": "Module 4: Relativistic Dispersion Audit",
+      "elapsed_seconds": 1.07,
+      "success": true
+    },
+    "catenary_hodge.modules.module5_leech_harmonic_projection": {
+      "name": "Module 5: Leech Harmonic Projection",
+      "elapsed_seconds": 4.03,
+      "success": true
+    },
+    "catenary_hodge.capstone.master_system": {
+      "name": "Capstone: 3-Axis Master System",
+      "elapsed_seconds": 0.15,
+      "success": true
+    }
+  },
+  "figures_elapsed_seconds": 2.88,
+  "tests_passed": true,
+  "tests_elapsed_seconds": 12.44,
+  "result_files": {
+    "capstone_master_system.json": "d330a28114b8afe4d5b1d026a7ff1eab515ee6fedd22d0843aea4eadc5d376aa",
+    "module1_catenary_ladder.json": "29fc488f449d66abcb79725d5ddbb2c16c041cbd9107631ce28d27b70e83da16",
+    "module2_ghost_states.json": "53378432ef6225ae389e60050e70bf072f36f9ed2dfdbe40aec77c8c41680c53",
+    "module3_z4_projection.json": "89827496a7f989c0a703c93e819da579561801cb1f88feeb10de615c9edbd894",
+    "module4_dispersion.json": "97b72312f4267fe137d74a8abfe149513fb39754e32f6c26ba0632681a27bddf",
+    "module5_leech_harmonic.json": "035666d4464a6a942d941e5c7481f548d76a75a8582f1a655a962874db1ff5ef",
+    "reproducibility_manifest.json": "f18a1cd9ae5fde4940d9095f78543db5f7586d1fdac1e04683e4998a9a130756"
+  },
+  "finished_at": "2026-07-22 23:45:51 UTC"
+}

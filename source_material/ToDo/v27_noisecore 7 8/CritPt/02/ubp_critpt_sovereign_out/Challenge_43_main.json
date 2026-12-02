@@ -1,0 +1,71 @@
+{
+  "problem_id": "Challenge_43_main",
+  "notebook_path": "data/public_test_challenges/Challenge_43.ipynb",
+  "fp_vector": [
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0
+  ],
+  "fp_sw": 12,
+  "fp_lattice": "Dodecad",
+  "fp_nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+  "kb_hits_ids": [
+    "MATH_ELEMENTARY_CHARGE_001",
+    "PARTICLE_POSITRON_001",
+    "LAW_PARTICLE_RESONANCE_001",
+    "LAW_CHEM_PERIODIC_001",
+    "MOLECULE_CELLULOSE_001"
+  ],
+  "return_spec": {
+    "names": [
+      "charge_nontrivial_a",
+      "charge_trivial_a",
+      "charge_nontrivial_b",
+      "charge_trivial_b"
+    ],
+    "types": [
+      "float",
+      "float",
+      "float",
+      "float"
+    ],
+    "arity": 4
+  },
+  "in_params": [],
+  "method": "Lattice-Snap numeric (phase-locked)",
+  "confidence": "1/1",
+  "phase_locked": true,
+  "answer_exprs": [
+    "4.0",
+    "4.0",
+    "4.0",
+    "4.0"
+  ],
+  "notes": [
+    "Selected n=4 via NoiseRegisterV3 Lattice Snap",
+    "NRCI=1/1",
+    "Candidates probed: 9"
+  ],
+  "seconds": "19423/1000000"
+}

@@ -1,0 +1,58 @@
+\contentsline {section}{Provenance and integrity statement}{2}{Doc-Start}%
+\contentsline {section}{\numberline {1}The Question: What Would It Mean for 24 to Be Optimal?}{3}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Three senses of ``24 is optimal''}{3}{subsection.1.1}%
+\contentsline {paragraph}{Sense 1: exact optimality at $d=24$ (a theorem).}{3}{paragraph*.1}%
+\contentsline {paragraph}{Sense 2: 24 as the maximiser of a density merit functional (a falsified conjecture).}{3}{paragraph*.2}%
+\contentsline {paragraph}{Sense 3: 24 as the last of the magic-function dimensions (folklore).}{3}{paragraph*.3}%
+\contentsline {section}{\numberline {2}The Map: the Dimension Landscape as We Find It}{5}{section.2}%
+\contentsline {subsection}{\numberline {2.1}What a map may honestly show}{5}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}The six classes, and what the map shows}{5}{subsection.2.2}%
+\contentsline {paragraph}{The classes.}{5}{paragraph*.4}%
+\contentsline {paragraph}{What the map shows.}{5}{paragraph*.5}%
+\contentsline {paragraph}{What the map does not show.}{8}{paragraph*.6}%
+\contentsline {section}{\numberline {3}Five Magic Dimensions, and the Functions That Explain Them}{8}{section.3}%
+\contentsline {subsection}{\numberline {3.1}The scoreboard}{8}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}The magic functions, briefly and then less briefly}{9}{subsection.3.2}%
+\contentsline {section}{\numberline {4}The Magic Margin: a Conjecture, Its Execution, and What Survives}{10}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Why raw density flatters low dimensions}{10}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}The ruler}{11}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Falsification: the margin has no global maximum}{11}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}The certified picture}{12}{subsection.4.4}%
+\contentsline {section}{\numberline {5}Designed Dimensions: The Designer's Axioms}{14}{section.5}%
+\contentsline {subsection}{\numberline {5.1}The pivot: from packing spheres to packing messages}{14}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}The designer's contract}{15}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}The first theorem: doubling caps information density}{16}{subsection.5.3}%
+\contentsline {section}{\numberline {6}Perfection and Coexistence: a Dichotomy, Falsified, and What Replaces It}{17}{section.6}%
+\contentsline {subsection}{\numberline {6.1}The Euclidean benchmark: Shannon already designed the optimal space}{17}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}The ultrametric loophole: perfection is designable}{18}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}The coexistence counterexample}{19}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.4}What replaces the dichotomy: the shape of the ball}{20}{subsection.6.4}%
+\contentsline {section}{\numberline {7}The Certified Carrier: Golay and Leech, Machine-Checked}{21}{section.7}%
+\contentsline {subsection}{\numberline {7.1}A correction, in print, before it is built upon}{21}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}The specification and its protocol}{22}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.3}The lattice certificate}{22}{subsection.7.3}%
+\contentsline {subsection}{\numberline {7.4}Ambiguity as structure: the ties, and the bit that resolves them}{23}{subsection.7.4}%
+\contentsline {subsection}{\numberline {7.5}The receiver model: explicit tolerance, no silent guesses}{24}{subsection.7.5}%
+\contentsline {section}{\numberline {8}Six Attacks on the Survivors}{25}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Attack A: the staircase has one riser, and it lands on 24}{25}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}The phantom hunt, first sortie: the SDP rung and its three walls}{27}{subsection.8.2}%
+\contentsline {paragraph}{The formulation, and its verification.}{27}{paragraph*.7}%
+\contentsline {paragraph}{The three walls.}{27}{paragraph*.8}%
+\contentsline {subsection}{\numberline {8.3}The phantom hunt, second sortie: the gates, flown and green}{28}{subsection.8.3}%
+\contentsline {paragraph}{The gates.}{29}{paragraph*.9}%
+\contentsline {paragraph}{What Gate\nobreakspace {}B certified.}{29}{paragraph*.10}%
+\contentsline {paragraph}{What the gates taught.}{30}{paragraph*.11}%
+\contentsline {paragraph}{The gate at $d = 23$.}{30}{paragraph*.12}%
+\contentsline {subsection}{\numberline {8.4}The third sortie: the conic rung flown, the frontier deepened}{30}{subsection.8.4}%
+\contentsline {subsection}{\numberline {8.5}The fourth sortie: the pinned contacts, swept}{31}{subsection.8.5}%
+\contentsline {subsection}{\numberline {8.6}The fifth sortie: the six contacts, deciphered and flown}{32}{subsection.8.6}%
+\contentsline {subsection}{\numberline {8.7}Attack B: the tiling duality; perfection is code-neutral}{33}{subsection.8.7}%
+\contentsline {subsection}{\numberline {8.8}Attack C: the dimension audit; geodesy is not the gate}{35}{subsection.8.8}%
+\contentsline {subsection}{\numberline {8.9}Attack D: the shaping constant, translated into bits}{36}{subsection.8.9}%
+\contentsline {subsection}{\numberline {8.10}Attack E: the two named constants}{37}{subsection.8.10}%
+\contentsline {subsection}{\numberline {8.11}Attack F: the filtration test; disjointness lifts, density does not}{40}{subsection.8.11}%
+\contentsline {subsection}{\numberline {8.12}What the attacks taught}{42}{subsection.8.12}%
+\contentsline {section}{\numberline {9}The Conjecture Ledger: Two Dead, Four Refined, One Born and Bounded}{44}{section.9}%
+\contentsline {section}{\numberline {10}A Work Programme and a Coda}{47}{section.10}%
+\contentsline {subsection}{\numberline {10.1}Four work packages}{47}{subsection.10.1}%
+\contentsline {subsection}{\numberline {10.2}The consolidation; and the coda}{47}{subsection.10.2}%

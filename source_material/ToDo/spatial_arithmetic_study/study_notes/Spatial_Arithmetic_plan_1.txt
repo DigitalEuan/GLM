@@ -1,0 +1,236 @@
+# Full Study Plan: Spatial Arithmetic — From Concept to Working Script
+
+Based on the complete body of work documented in the reference content, here is a structured study plan that follows the proven path while incorporating every lesson already learned the hard way. The plan is organized into four phases, each with clear milestones, go/no-go gates, and explicit "watch out for" items drawn from what actually went wrong before.
+
+---
+
+## Phase 1: Information-Carrying Capacity of Bit-Relationships
+
+**Goal:** Establish, rigorously and exhaustively, that relationships between bits carry distinguishable information beyond the raw bit values themselves.
+
+**Experiment 1 — Relational Lenses Over an N-bit Register**
+
+- Exhaustively enumerate all 2^N states (N=8, so all 256 states — no sampling, no statistics, every single state checked).
+- Implement four "lenses" (interpretation functions) over the same 8 bits:
+  - **L1 RAW** — baseline, bits read directly as a value.
+  - **L2 ADJACENCY** — bits on a ring; record which adjacent pairs have equal value (genuine relational read).
+  - **L3 XOR-CHAIN** — pairwise XORs between consecutive bits (Gray-code-style differential relational encoding).
+  - **L4 GRAPH-DEGREE** — build an equality graph (edge if bit_i == bit_j within ring-distance 2); output is the degree sequence.
+- For each lens, compute: (a) distinct output count (alphabet size), (b) Shannon entropy of the lens output, (c) mutual information I(STATE; LENS_OUTPUT).
+- Key test: compute the **joint** of all four lenses and verify it **never exceeds** 8 bits of entropy (H(joint) <= H(X) = 8), confirming conservation of information while showing exactly how much each relational lens recovers.
+- Also compute the **relational-only joint** (all lenses except L1 RAW) to show what percentage of source entropy is recoverable from relationships alone.
+
+**Gate:** Confirms that relational lenses each recover meaningful entropy individually, and that the relational-only joint recovers a high percentage of the full source entropy — establishing that the "relational read" is a real, quantifiable phenomenon, not hand-waving.
+
+---
+
+**Experiment 2 — Relational Computation (Not Just Storage)**
+
+- Implement an N-input MAJORITY function two ways:
+  - **Method A (value-based):** sum bit values, compare to N/2 (conventional).
+  - **Method B (relational):** build an equality graph over the N bits (edge iff bit_i == bit_j), compute each node's degree. The winner is any node whose degree >= N/2 — no arithmetic sum ever computed.
+- Verify exhaustive correctness (full 2^N truth table, not sampling) for N = 3, 5, 7, 9, 11 (odd N for majority).
+- Include full-adder carry (N=3) as a concrete real-world gate.
+- Measure real operation counts and wall-clock time for both methods as N grows.
+
+**Gate:** Method B must be **identical** to Method A over every possible input for every tested N, demonstrating that relational computation produces exactly the same result as conventional arithmetic.
+
+---
+
+## Phase 2: Live System Validation
+
+**Goal:** Test whether the real UBP substrate (GolayCodeEngine, LeechLatticeEngine) responds differently to bit patterns with real relational structure versus true-random patterns.
+
+**Experiment 3 — Focused Null Model Protocol**
+
+Three sets of 5,000 vectors each, all 24-bit:
+- **Set A (true random):** 24 independently random bits.
+- **Set B (repeated-block):** 12 random bits, second 12 forced to copy (bits[i] == bits[i+12] — simplest non-trivial relational constraint, 12 true degrees of freedom in a 24-bit register).
+- **Set C (XOR-chain):** 12 random source bits, second 12 are pairwise XOR of neighboring source bits (differential/Gray relational encoding).
+
+For every vector: run through the real pipeline (Golay snap_to_codeword, Hamming weight, Leech symmetry_tax, NRCI). Classify into lattice classes. Report per set: empirical distribution, mean NRCI, and the Octad false-positive rate.
+
+**Gate:** The three sets must produce **measurably different** distribution profiles or NRCI means, confirming the live system sees relational structure as distinct from noise.
+
+---
+
+## Phase 3: Spatial Geometry — Building the Arithmetic Engine
+
+This is the core engineering phase. Each sub-experiment adds one mechanism, tested head-to-head against a simpler alternative, with measured improvement or measured failure.
+
+### 3A: The Grammar — Shape = Operand, Spatial Relation = Operator
+
+**Goal:** Define and validate a concrete encoding grammar.
+
+- **Operand encoding:** a connected cluster of nodes where consecutive nodes are exactly UNIT apart. Operand value = node count.
+- **Operator encoding:** centroid distance between clusters, rounded to the nearest multiple of UNIT, mapped via fixed lookup table to an opcode.
+- **Critical constraint to validate first:** the maximum mutually-equidistant point set in 3D is 4 (regular tetrahedron). This means operand encoding must use **chains** (unit-distance paths), not regular simplices, for values above 4.
+
+**Experiment 5 — Exhaustive Grammar Validation**
+
+- Implement make_chain, centroid, build_scene, observe_scene.
+- Opcode table: 5*UNIT = ADD, 6*UNIT = MULTIPLY, 7*UNIT = SUBTRACT, 8*UNIT = DIVIDE.
+- Verify separability: opcode distances must sit clearly above any possible intra-cluster distance.
+- Exhaustive correctness: all operand pairs 1..4, all 4 opcodes, 20 random spatial layouts each — verify exact (operand_a, operand_b, op, result) decode.
+- Noise tolerance sweep: test positional jitter at levels 0.0 through 0.1 UNIT, 200 trials each.
+
+**Watch out for:** Opcode distance 2*UNIT is NOT safe — the inter-cluster gap is barely bigger than the intra-cluster edges themselves. Minimum safe opcode multiple is 5*UNIT for this chain-based encoding.
+
+**Gate:** 100% correctness at zero noise across all operand pairs and opcodes.
+
+---
+
+### 3B: Topology Upgrade — Ring vs. Chain
+
+**Goal:** Prove ring topology is strictly better than chains.
+
+**Experiment 6, Step A — Topology Resilience**
+
+- For ring (regular n-gon with UNIT edges) and chain (path with UNIT edges), independently drop each edge with probability p.
+- Test n = 3, 5, 8, 12, 20 at p = 0.02, 0.05, 0.10, 0.20.
+- Measure: probability the shape remains one connected component of the correct size.
+
+**Expected result:** Ring is always equal or better. At n=8, p=0.10: ring ~82% vs chain ~47%.
+
+**Gate:** Ring must win or tie at every tested (n, p) combination.
+
+---
+
+### 3C: Cluster Detection — Hysteresis vs. Single Threshold
+
+**Goal:** Prove dual-threshold hysteresis is strictly better for cluster detection.
+
+**Experiment 6, Step B — Hysteresis Clustering**
+
+- Implement dual-threshold (Canny-style): strong band (always trusted) + weak band (only trusted to rescue an orphan, never to bridge two different established clusters).
+- Test on n=8 ring operands under increasing jitter (0.0 to 0.05 UNIT), 300 trials per level.
+- Compare: naive single-threshold vs. hysteresis.
+
+**Expected result:** Hysteresis roughly doubles correct-detection rates under jitter.
+
+**Gate:** Hysteresis must be equal or better at every jitter level.
+
+---
+
+### 3D: Operator Zones — Relative vs. Absolute
+
+**Goal:** Prove relative-radius opcode zones eliminate the physical overlap failure that destroys fixed-absolute zones as operands grow.
+
+**Experiment 6, Step C — Relative Operator Zones**
+
+- Old scheme: opcode = round(centroid_distance / UNIT), fixed bands.
+- New scheme: opcode = round(centroid_distance / max(radius_a, radius_b)), same bands.
+- Test operand sizes n = 2 through 30, checking real cluster detection on the merged scene.
+- Failure mode to catch: two different operand rings physically overlapping and merging into one component.
+
+**Expected result:** Fixed-absolute fails at 13-16% once rings reach ~18 nodes. Relative-radius gives 0% failure across every size tested.
+
+**Gate:** Relative-radius must show 0% failure across n=10 through n=30 in statistical testing (200 random orientations per size).
+
+---
+
+### 3E: Remove the Noise That Was Never There
+
+**Critical discovery documented in the content:** every jitter level tested was an arbitrary stress test, not a measurement. Real floating-point precision deviation is ~5e-15, twelve orders of magnitude below anything tested. There is no sensor, no physical measurement, no noisy channel — it's pure computation.
+
+**Experiment 10a — Strip Hysteresis, Strip Merge Logic**
+
+- Remove all hysteresis and fragment-merge logic.
+- Use a single tight tolerance (1e-9) matched to actual float precision.
+- Exhaustive test: operand pairs 3..15, all 4 opcodes, 10 random placements each.
+
+**Expected result:** 100.0000% correctness with ~40 lines of code removed "for free."
+
+**Gate:** Must achieve 100.0000% across 6,760+ test cases with the simplified code.
+
+**Lesson to internalize:** An engineering arms race against an invented noise source is not just wasted effort — it actively hides the real system's behavior. Always verify whether a noise source actually exists before engineering against it.
+
+---
+
+### 3F: Genuine 3D Shapes — The Twisted Ring
+
+**Goal:** Move operand geometry out of 2D planes and into the full 3D space, unlocking a new channel (handedness/chirality) for free.
+
+**Experiment 10b — Helical Unit-Distance Cycles**
+
+- Implement make_twisted_ring: vertices on a circle in x,y, oscillating in z with a chosen integer twist frequency. Solve numerically for the scale factor that makes consecutive edges exactly UNIT.
+- Verify non-planarity (covariance eigenvalue test: smallest eigenvalue must be >> 0 for twisted, ~0 for flat).
+- Verify edge-length accuracy (max error must be within float precision).
+- Verify handedness decode: discrete torsion measure (sum of signed triple products of consecutive edge vectors) — rotation/translation invariant, sign-flips under mirror reflection.
+- Test: 500 random combinations of n (4-15), twist frequency (+/-1,2,3), random 3D placement — decode sign from torsion, compare to ground truth.
+
+**Expected result:** 100% correct sign decode. This gives the system negative operands for free.
+
+**Gate:** Sign decode must be 100% accurate across all 500 trials.
+
+---
+
+### 3G: Quaternion/Rotation Operator Channel (Optional Extension)
+
+**Goal:** Test a second, independent operator channel using relative 3D orientation.
+
+**Experiment 8 — SO(3) Orientation as Opcode Channel**
+
+- Implement quaternion arithmetic (multiply, conjugate, normalize, relative angle).
+- Verify the S3 double cover (q and -q give identical angle readout) costs exactly one bit.
+- Test relative-rotation angle as opcode selection with a fixed angle-bin lookup table.
+- Measure noise tolerance: perturb both quaternions, renormalize onto S3, check if the same opcode decodes.
+
+**Note:** This is real and tested in the content, but was deliberately left out of the final script because the distance-based channel alone is sufficient for the POC. Include in the study as a validated extension, not a dependency.
+
+**Gate:** If included, must show the angle channel is a working, independent opcode mechanism with measurable noise tolerance.
+
+---
+
+## Phase 4: Integration — The Working Script
+
+**Goal:** Assemble only the validated, winning mechanisms into a single self-contained script.
+
+### What goes IN (all three earned their place):
+
+1. **Ring topology** — proven resilient, strictly better than chains, zero extra code complexity.
+2. **Hysteresis cluster detection** — proven under jitter, roughly doubles correct-detection rates.
+3. **Relative-radius opcode zones** — proven to eliminate overlap failures as operands scale.
+
+### What stays OUT (real but not needed for the POC):
+
+- Quaternion rotation channel (solves a problem the POC doesn't have yet).
+- Bijective value-address embedding (different problem — "which specific object" vs. "what value").
+- Twisted rings / handedness (validated, available, but adds complexity the POC doesn't require).
+
+### What the script must do:
+
+- Encode two numbers as physical ring shapes in 3D.
+- Place them apart by a distance that encodes the operation (relative to shape radius).
+- Have an Observer decode both operands and the operation correctly.
+- No answer table, no cheating.
+- Self-test on run: exhaustive operand pairs 3-12, ADD & MULTIPLY (SUBTRACT/DIVIDE wired in for free), multiple random placements, multiple jitter levels.
+- Print a worked example.
+
+### Known limits to document honestly:
+
+- At jitter 0.02 UNIT (which is far above the real noise floor), remaining failures are 100% fragmentation into 4+ pieces — an honest, known ceiling, not a mystery.
+- The fix for higher accuracy would be a smarter multi-way merge (not another threshold tweak).
+- Operands 1 and 2 are handled as trivial fallback shapes but were not the focus of testing.
+
+---
+
+## Study Checkpoints Summary
+
+| Checkpoint | Experiment(s) | Gate Condition |
+|---|---|---|
+| Relational information is real | 1 | Relational-only joint recovers high % of source entropy |
+| Relational computation works | 2 | Method B identical to Method A, all inputs, all N |
+| Live system sees structure | 3 | Measurably different distributions across A/B/C |
+| Grammar is sound | 5 | 100% correctness, zero noise |
+| Ring > Chain | 6A | Ring wins at every (n, p) |
+| Hysteresis > Naive | 6B | Equal or better at every jitter level |
+| Relative > Absolute zones | 6C | 0% overlap failure, n=10..30 |
+| Noise was invented | 10A | 100% with ~40 lines removed |
+| 3D shapes unlock chirality | 10B | 100% sign decode |
+| Quaternion channel validated | 8 | Working independent opcode mechanism (if included) |
+| Final script works | spatial_arithmetic.py | Self-tests pass, clean self-documentation |
+
+---
+
+Each phase has a clear exit criterion before proceeding to the next. The single most important lesson from the entire prior body of work is in the boundary between 3D and 3E: **do not engineer against noise sources you have not measured to exist.** Every phase should start with a direct measurement of the actual precision/noise floor before building any tolerance engineering.

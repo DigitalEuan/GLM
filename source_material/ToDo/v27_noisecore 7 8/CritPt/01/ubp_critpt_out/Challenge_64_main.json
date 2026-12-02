@@ -1,0 +1,228 @@
+{
+  "problem_id": "Challenge_64_main",
+  "fp_vector": [
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0
+  ],
+  "fp_sw": 12,
+  "fp_lattice": "Dodecad",
+  "fp_nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+  "signals": [
+    "spin chain Ising Heisenberg"
+  ],
+  "key_numbers": [
+    5,
+    1,
+    2,
+    3,
+    4
+  ],
+  "kb_hits": [
+    {
+      "ubp_id": "MOLECULE_ISOLEUCINE_001",
+      "lexicon": "[Molecule: Isoleucine], [Isoleucine (Ile, I) is a nonpolar essential amino acid with molecular formula C6H13NO2 and molar mass 131.17 g/mol.",
+      "tags": [
+        "AMINO_ACID",
+        "BCAA",
+        "BIOLOGY",
+        "ESSENTIAL",
+        "HARDENED",
+        "MOLECULE",
+        "NONPOLAR",
+        "PROTEIN",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "27/40",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "PARTICLE_TAU_001",
+      "lexicon": "[Particle: Tau Lepton (Stratum 24)], The tau lepton is the Stratum 24 manifestation of the lepton family. Using Mass Point Geometry (MPG), i",
+      "tags": [
+        "HARDENED",
+        "LEPTON",
+        "MASS_POINT_GEOMETRY",
+        "SOP_002",
+        "STRATUM_24",
+        "TAU",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "49/80",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "LAW_MINERAL_003",
+      "lexicon": "[The Law of the 12-Sigma Void], [The mineral manifold is a binary landscape; matter either falls into the Coherence Basin or is rejected by ",
+      "tags": [
+        "BIMODAL",
+        "HARDENED",
+        "IMPERATIVE",
+        "MINERAL",
+        "SIGMA",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "V4.2.6",
+        "VOID"
+      ],
+      "resonance": "3/5",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_MESON_PION_001",
+      "lexicon": "[Law of Mesic Resonance (Pion)], [The Pion is the primary resonance of the nuclear force. Its mass ratio is a direct decimal scaling of the ",
+      "tags": [
+        "HARDENED",
+        "IMPERATIVE",
+        "MESON",
+        "PHYSICS",
+        "PION",
+        "RESONANCE",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "47/80",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "PARTICLE_PROTON_001",
+      "lexicon": "[Particle: Proton], [The proton is a stable baryon composed of two up quarks and one down quark (uud), bound by the strong force via gluons.",
+      "tags": [
+        "BARYON",
+        "HADRON",
+        "HARDENED",
+        "NUCLEUS",
+        "SOP_002",
+        "STABLE",
+        "STANDARD_MODEL",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "47/80",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "MOLECULE_LYSINE_001",
+      "lexicon": "[Molecule: Lysine], [Lysine (Lys, K) is a positively charged essential amino acid with molecular formula C6H14N2O2 and molar mass 146.19 g/m",
+      "tags": [
+        "AMINO_ACID",
+        "BIOLOGY",
+        "COLLAGEN",
+        "ESSENTIAL",
+        "HARDENED",
+        "MOLECULE",
+        "POSITIVE",
+        "PROTEIN",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "47/80",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "PARTICLE_NEUTRON_001",
+      "lexicon": "[Particle: Neutron], [The neutron is a baryon composed of one up quark and two down quarks (udd), bound by the strong force. It has zero cha",
+      "tags": [
+        "BARYON",
+        "HADRON",
+        "HARDENED",
+        "NEUTRAL",
+        "NUCLEUS",
+        "SOP_002",
+        "STANDARD_MODEL",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "21/40",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "PARTICLE_HIGGS_BOSON_001",
+      "lexicon": "[Particle: Higgs Boson], [The Higgs boson is a massive scalar boson with zero spin, zero charge, and mass 125100 MeV (125.1 GeV). It is the ",
+      "tags": [
+        "BOSON",
+        "HARDENED",
+        "HIGGS",
+        "MASS_GIVING",
+        "SCALAR_BOSON",
+        "SOP_002",
+        "STANDARD_MODEL",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "21/40",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    }
+  ],
+  "kernel_type": "formula",
+  "kernel": "def answer():\n    r\"\"\"\n    Return the values of the 5-point correlation function\n\n    Inputs\n    ----------\n    None\n\n    Outputs\n    ----------\n    corr_1, corr_2: float, the 5-point correlation func",
+  "ubp_directive": "# Problem setup: We consider the two-dimensional Ising conformal field theory.  # Main problem:  Compute the 5-point correlation function $\\langle\\epsilon(x_1)\\epsilon(x_2)\\epsilon(x_3)\\sigma(x_4)\\sigma(x_5)\\rangle$ at  (1) $x_1=1+i$, $x_2=2$, $x_3=3$, $x_4=4$, $x_5=5$.  (2) $x_1  [signals: spin chain Ising Heisenberg]  [nums: [5, 1, 2, 3, 4]]",
+  "bridge_result": {
+    "agreement": "NEITHER",
+    "ubp_solved": false,
+    "oracle_solved": false,
+    "canonical": "UNRESOLVED",
+    "ubp_mode": null,
+    "oracle_mode": "Oracle Fail",
+    "ubp_native_sniff": {
+      "probes": [
+        {
+          "n": 5,
+          "prime": true,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 1,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 2,
+          "prime": true,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 3,
+          "prime": true,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 4,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        }
+      ]
+    }
+  },
+  "answer_body": "    # UBP \u00d7 CritPt: real-system attempt\n    # Lattice class : Dodecad\n    # NRCI (problem): 0.6814\n    # Agreement     : NEITHER\n    # Output arity  : 1\n    # Top KB hits   : MOLECULE_ISOLEUCINE_001, PARTICLE_TAU_001, LAW_MINERAL_003\n    # UBP swarm could not resolve a kernel for this problem.\n    return None",
+  "seconds": "227/15625"
+}

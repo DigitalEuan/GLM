@@ -1,0 +1,68 @@
+{
+  "problem_id": "Challenge_7_main",
+  "notebook_path": "data/public_test_challenges/Challenge_7.ipynb",
+  "fp_vector": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+  ],
+  "fp_sw": 8,
+  "fp_lattice": "Octad",
+  "fp_nrci": "403444893430547524070884368918423718209681608902836667575630/529214943424193212713164429654199740969412272217383116120321",
+  "kb_hits_ids": [
+    "LAW_QLH_LATTICE_001",
+    "ELEM_H_002",
+    "LAW_QUANTUM_TOGGLE_001",
+    "MATH_PLANCK_CONSTANT_001",
+    "LAW_GAMMA_SEPARATOR_001"
+  ],
+  "return_spec": {
+    "names": [
+      "QFI"
+    ],
+    "types": [
+      "sympy.Expr"
+    ],
+    "arity": 1
+  },
+  "in_params": [
+    "F",
+    "k",
+    "n",
+    "d",
+    "q"
+  ],
+  "method": "Symbolic-construction (Triple Delta on input symbols)",
+  "confidence": "403444893430547524070884368918423718209681608902836667575630/529214943424193212713164429654199740969412272217383116120321",
+  "phase_locked": true,
+  "answer_exprs": [
+    "(sp.Integer(1) * F + sp.Integer(1) * k + sp.Integer(2) * n + sp.Integer(1) * n**2 + sp.Integer(1) * d + sp.Integer(2) * q + sp.Integer(1) * q**2)"
+  ],
+  "notes": [
+    "Codeword sw=8 (Octad)",
+    "NRCI=403444893430547524070884368918423718209681608902836667575630/529214943424193212713164429654199740969412272217383116120321",
+    "Inputs symbol-mapped via 4-bit blocks of the codeword"
+  ],
+  "seconds": "40407/1000000"
+}

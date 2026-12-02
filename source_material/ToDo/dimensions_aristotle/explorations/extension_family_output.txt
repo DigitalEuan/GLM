@@ -1,0 +1,8 @@
+    1 codes | cosets hit 4096 | max list 6 | silent wt-4     0 | profile ((1, 2325), (6, 1771))
+   23 codes | cosets hit 4096 | max list 6 | silent wt-4  2695 | profile ((1, 785), (2, 1540), (5, 1540), (6, 231))
+  253 codes | cosets hit 4096 | max list 6 | silent wt-4  3920 | profile ((1, 785), (2, 420), (3, 1120), (4, 1120), (5, 420), (6, 231))
+ 1771 codes | cosets hit 4096 | max list 6 | silent wt-4  4375 | profile ((1, 645), (2, 560), (3, 1120), (4, 1120), (5, 560), (6, 91))
+ 1771 codes | cosets hit 4096 | max list 6 | silent wt-4  4480 | profile ((1, 645), (2, 560), (3, 1120), (4, 1120), (5, 560), (6, 91))
+  253 codes | cosets hit 4096 | max list 6 | silent wt-4  4935 | profile ((1, 785), (2, 420), (3, 1120), (4, 1120), (5, 420), (6, 231))
+   23 codes | cosets hit 4096 | max list 6 | silent wt-4  6160 | profile ((1, 785), (2, 1540), (5, 1540), (6, 231))
+    1 codes | cosets hit 4096 | max list 6 | silent wt-4  8855 | profile ((1, 2325), (6, 1771))

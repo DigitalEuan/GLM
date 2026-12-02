@@ -1,0 +1,57 @@
+Designed Dimensions -- the sixth sortie (the walls and the windows)
+====================================================================
+
+Contents
+--------
+Designed-Dimensions_Study.pdf      the study, 56 pages incl. cover
+                                   (new: Section 7.7 "The sixth sortie: the
+                                   walls and the windows", Table 8 flight
+                                   ledger, eq. (25) the Leech theta identity;
+                                   status table now "Hunt sorties I-VI";
+                                   Section 9.2 Gate-M backing; Section 6
+                                   census resonance; cover re-cut)
+
+packing-study-src/                 full LaTeX source (main + sections + refs
+                                   + cover.html)
+
+phantom-hunt/src/
+  ph_isolate.py                    VAS topological root isolation (Vincent
+                                   continued fractions, Descartes + Moebius;
+                                   exact isolating intervals on the whole
+                                   half-line)
+  ph_bareiss.py                    fraction-free simplex: adjugate/determinant
+                                   state, Sylvester exact-division rank-one
+                                   updates, O(n^2) adjugate trial swaps,
+                                   Wolfe-style visited-set anti-cycling
+  sortie6_engine.py                shim: VAS cuts (+ Bareiss simplex under
+                                   BAREISS=1) over the sortie-4 engine
+  sortie6_run.py                   the wall-attack runner (10-job matrix)
+  ph_gateM.py                      Gate M: the modular window
+                                   (E4/E6/Delta two exact engines, tau mod
+                                   691, Theta_Lambda24 = E6^2 + 1008*Delta,
+                                   196560 = 1104 + 759*128 + 98304,
+                                   theta_E8 = E4)
+  ph_qfield.py                     quadratic-field certificates: the CE
+                                   odd/even construction over Q(sqrt(s)),
+                                   K-certification reduced to Q via
+                                   gcd(A,B) + Sturm + exact K-signs
+  sortie6_qrun.py                  the algebraic flatness probes
+  smoke6_isolate.py, smoke6_bareiss.py
+                                   validation batteries (ALL PASS)
+
+phantom-hunt/
+  sortie6_ledger.jsonl             the flight ledger (10 rows: 4 certified,
+                                   6 named walls with the wall MOVED)
+  sortie6_qledger.jsonl            the algebraic probe ledger (Q0 3/3 PASS,
+                                   flat over Q(sqrt2)/Q(sqrt3) at delta<=1/64)
+  gateM_report.json                Gate M machine report (PASS, 0.2 s)
+  SORTIE6_REPORT.md                the sortie-6 run report
+  certs_sortie6/                   the four exact certificates
+  logs/                            run + gate logs
+
+Doctrine: no floats, no randomness, no hashing anywhere. Every certificate
+is an exact rational/algebraic object verified by Sturm sequences over Q.
+
+Rebuild: cd packing-study-src && tectonic main.tex; merge cover.html via
+Playwright; python3 src/sortie6_run.py (BAREISS=1) and src/ph_gateM.py and
+src/sortie6_qrun.py re-run the flights.

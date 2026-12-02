@@ -1,0 +1,150 @@
+{
+  "problem_id": "Challenge_58_main",
+  "fp_vector": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+  ],
+  "fp_sw": 12,
+  "fp_lattice": "Dodecad",
+  "fp_nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+  "signals": [],
+  "key_numbers": [
+    182,
+    0,
+    1,
+    2
+  ],
+  "kb_hits": [
+    {
+      "ubp_id": "LAW_ELEMENT_ARCHITECTURE_001",
+      "lexicon": "[Law of the 12-Dimensional Elemental Manifold], [The definitive 12-dimensional mapping protocol for elemental information. This law establis",
+      "tags": [
+        "12D",
+        "ARCHITECTURE",
+        "ELEMENTS",
+        "HARDENED",
+        "IMPERATIVE",
+        "LOGIC",
+        "MAPPING",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "VERIFIED"
+      ],
+      "resonance": "3/4",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "ELEM_Al_013",
+      "lexicon": "[Element: Aluminum (Al)], [Aluminum (Z=13). A Solid (Phase 3) with FCC/Cubic potential. Valence 3. Tension: 6. A Post Transition element in ",
+      "tags": [
+        "ALUMINIUM",
+        "ELEMENT",
+        "HARDENED",
+        "PERIOD_3",
+        "POST_TRANSITION_METAL",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "179/240",
+      "nrci": "403444893430547524070884368918423718209681608902836667575630/529214943424193212713164429654199740969412272217383116120321"
+    },
+    {
+      "ubp_id": "LAW_HEMISPHERIC_COHERENCE_001",
+      "lexicon": "[Law of Hemispheric Coherence (The Di Biase Bridge)], [The functional bridge between hemispheres (Noumenal/Phenomenal) requires a noise floo",
+      "tags": [
+        "BIOLOGY",
+        "BRAIN",
+        "DIBIASE",
+        "ERROR_CORRECTION",
+        "HARDENED",
+        "IMPERATIVE",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "43/60",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "ELEM_Hg_080",
+      "lexicon": "[Element: Mercury (Hg)], [Mercury (Z=80). A Liquid (Phase 2) with Other/Unknown potential. Valence 2. Tension: 1. A d-block transition metal",
+      "tags": [
+        "ELEMENT",
+        "HARDENED",
+        "MERCURY",
+        "PERIOD_6",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "TRANSITION_METAL"
+      ],
+      "resonance": "17/24",
+      "nrci": "403444893430547524070884368918423718209681608902836667575630/529214943424193212713164429654199740969412272217383116120321"
+    }
+  ],
+  "kernel_type": "formula",
+  "kernel": "def answer():\n    r\"\"\"\n    Return the BNS number(s).\n\n    Inputs\n    ----------\n    None\n\n    Outputs\n    ----------\n    BNS_numbers: set[str], set of the BNS numbers of all possible magnetic space gr",
+  "ubp_directive": "# Problem setup: Consider a condensed matter system going through a magnetic phase transition. Above the transition, the space group of the system is \\#182, and the atoms we are interested in are located at the Wyckoff position c. Below the transition, the magnetic order is out-o  [nums: [182, 0, 1, 2]]",
+  "bridge_result": {
+    "agreement": "NEITHER",
+    "ubp_solved": false,
+    "oracle_solved": false,
+    "canonical": "UNRESOLVED",
+    "ubp_mode": null,
+    "oracle_mode": "Oracle Fail",
+    "ubp_native_sniff": {
+      "probes": [
+        {
+          "n": 182,
+          "prime": false,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 0,
+          "prime": false,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 1,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 2,
+          "prime": true,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        }
+      ]
+    }
+  },
+  "answer_body": "    # UBP \u00d7 CritPt: real-system attempt\n    # Lattice class : Dodecad\n    # NRCI (problem): 0.6814\n    # Agreement     : NEITHER\n    # Output arity  : 1\n    # Top KB hits   : LAW_ELEMENT_ARCHITECTURE_001, ELEM_Al_013, LAW_HEMISPHERIC_COHERENCE_001\n    # UBP swarm could not resolve a kernel for this problem.\n    return None",
+  "seconds": "9663/500000"
+}

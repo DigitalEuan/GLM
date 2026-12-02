@@ -1,0 +1,142 @@
+{
+  "problem_id": "Challenge_24_main",
+  "fp_vector": [
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0
+  ],
+  "fp_sw": 16,
+  "fp_lattice": "Hexadecad",
+  "fp_nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506",
+  "signals": [],
+  "key_numbers": [
+    2,
+    1,
+    0
+  ],
+  "kb_hits": [
+    {
+      "ubp_id": "LAW_GAMMA_SEPARATOR_001",
+      "lexicon": "Law of Topological Shear (The Gamma Separator), The geometric proof that 100% of prime numbers exhibit a Topological Shear (Gamma) > 0.008 w",
+      "tags": [
+        "GAMMA",
+        "HARDENED",
+        "PRIMES",
+        "SHEAR",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "TOPOLOGY"
+      ],
+      "resonance": "25/32",
+      "nrci": "1613779573722190096283537475673694872838726435611346670302520/2494169923677709916779497900824127032156841078813171810115357"
+    },
+    {
+      "ubp_id": "LAW_KERNEL_V2_1_1",
+      "lexicon": "[UBP Kernel v2.1.1 (Stable)], [The v2.1.1 Kernel features discrete geometric thresholds (8/12/16) and a divergent failsafe to prevent semant",
+      "tags": [
+        "FAILSAFE",
+        "HARDENED",
+        "IMPERATIVE",
+        "KERNEL",
+        "PRODUCTION",
+        "SOP_002",
+        "STABLE",
+        "TOPOLOGICAL_V8",
+        "V2.1.1"
+      ],
+      "resonance": "367/480",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "PARTICLE_QUARK_TOP_001",
+      "lexicon": "[Particle: Top Quark], [The top quark is the heaviest known elementary particle with mass ~172760 MeV (172.76 GeV). It is a third-generation",
+      "tags": [
+        "FERMION",
+        "HARDENED",
+        "HEAVIEST",
+        "QUARK",
+        "SOP_002",
+        "STANDARD_MODEL",
+        "THIRD_GENERATION",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "23/32",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "LAW_RECOVERY_001",
+      "lexicon": "[The Law of Resonance Recovery], [Nuclear stability in superheavy elements is a 'Resonance Recovery' event where shell and core symmetries r",
+      "tags": [
+        "126",
+        "HARDENED",
+        "IMPERATIVE",
+        "ISLAND",
+        "NUCLEAR",
+        "SOP_002",
+        "STABILITY",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "23/32",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    }
+  ],
+  "kernel_type": "formula",
+  "kernel": "import sympy as sp\n\ny, p_z, epsilon_IR, mu = sp.symbols('y p_z epsilon_IR mu')\n\ndef answer(y, p_z, epsilon_IR, mu):\n    r\"\"\"\n    Return the expressions of $\\tilde{f}_q^{(1)}(y,p_z,\\epsilon_{\\rm IR},\\m",
+  "ubp_directive": "# Problem setup: In the framework of large-momentum effective theory (LaMET), the parton distribution function (PDF) $f(x ,\\mu)$ can be expanded with fixed large momentum $p_z$ in the LaMET framework. The expansion formula is \\begin{align} \\begin{aligned} f(x, \\mu)&=\\int_{-\\infty  [nums: [2, 1, 0]]",
+  "bridge_result": {
+    "agreement": "NEITHER",
+    "ubp_solved": false,
+    "oracle_solved": false,
+    "canonical": "UNRESOLVED",
+    "ubp_mode": null,
+    "oracle_mode": "Oracle Error: 'NoneType' object has no attribute 'expand'",
+    "ubp_native_sniff": {
+      "probes": [
+        {
+          "n": 2,
+          "prime": true,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 1,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 0,
+          "prime": false,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        }
+      ]
+    }
+  },
+  "answer_body": "    # UBP \u00d7 CritPt: real-system attempt\n    # Lattice class : Hexadecad\n    # NRCI (problem): 0.6814\n    # Agreement     : NEITHER\n    # Output arity  : 3\n    # Top KB hits   : LAW_GAMMA_SEPARATOR_001, LAW_KERNEL_V2_1_1, PARTICLE_QUARK_TOP_001\n    # UBP swarm could not resolve a kernel for this problem.\n    return None, None, None",
+  "seconds": "2587/62500"
+}

@@ -1,0 +1,70 @@
+{
+  "problem_id": "Challenge_30_main",
+  "notebook_path": "data/public_test_challenges/Challenge_30.ipynb",
+  "fp_vector": [
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1
+  ],
+  "fp_sw": 12,
+  "fp_lattice": "Dodecad",
+  "fp_nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+  "kb_hits_ids": [
+    "LAW_MATH_PHIP_PI",
+    "LAW_COSMOS_001_REFINED",
+    "LAW_TOPOLOGY_003",
+    "LAW_MACRO_RESILIENCE_001",
+    "LAW_PHYSICS_CHARGE_001"
+  ],
+  "return_spec": {
+    "names": [
+      "expr"
+    ],
+    "types": [
+      "sympy.Expr"
+    ],
+    "arity": 1
+  },
+  "in_params": [
+    "phi",
+    "psi",
+    "phi_star",
+    "psi_star",
+    "d_P",
+    "d_B",
+    "d"
+  ],
+  "method": "Symbolic-construction (Triple Delta on input symbols)",
+  "confidence": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+  "phase_locked": false,
+  "answer_exprs": [
+    "(sp.Integer(1) * phi + sp.Integer(3) * psi + sp.Integer(2) * psi**2 + sp.Integer(1) * phi_star + sp.Integer(3) * d_P + sp.Integer(2) * d_P**2 + sp.Integer(2) * d + sp.Integer(1) * d**2)"
+  ],
+  "notes": [
+    "Codeword sw=12 (Dodecad)",
+    "NRCI=268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+    "Inputs symbol-mapped via 3-bit blocks of the codeword"
+  ],
+  "seconds": "3957/200000"
+}

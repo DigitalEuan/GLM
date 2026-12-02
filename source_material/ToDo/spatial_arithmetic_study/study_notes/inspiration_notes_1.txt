@@ -1,0 +1,42 @@
+﻿**Unit quaternions form S³ (the 3-sphere), which parameterizes 3D rotations via the double cover of SO(3).** This space carries elliptic (non-Euclidean) geometry because it is the 3-dimensional hypersphere with constant positive curvature.
+
+
+The "movement" visualizes navigation through this rotation space (or a related projection/embedding of S³). In 3D engines, orientations are unit quaternions **q** with **|q| = 1**. A point in the visualization corresponds to a rotation, and paths or camera movement explore geodesics or trajectories in this manifold. Freya Holmér implements the core transformation in a vertex shader from S³ coordinates into the displayed space.
+
+
+**Key math elements:**
+- A quaternion is **q = w + x i + y j + z k**, with **i² = j² = k² = ijk = -1**.
+- Unit quaternions satisfy **w² + x² + y² + z² = 1** (equation of S³ in ℝ⁴).
+- Rotation of a vector **v** by **q**: **v' = q v q⁻¹** (where **v** is treated as a pure quaternion 0 + xi + yj + zk, and **q⁻¹ = conjugate(q)** for unit q).
+- The space is non-Euclidean: distances/angles follow the geometry of S³ (or RP³ after identifying **q** ~ **-q**). Geodesics are great circles on the hypersphere.
+- Visualization often uses stereographic projection or custom mappings to render 4D → 3D, with the central sphere and twisting colored bands representing orientations, axes, or transformed objects (e.g., a fixed sphere deformed by the current rotation).
+
+
+Freya's real-time demo maps S³ points (likely parameterized by hyperspherical coordinates) through shader math to produce the dynamic, ribbon-like structures seen in the clip. This is an intuitive way to "fly through" the space of all possible 3D orientations. For deeper intuition, explore resources like 3Blue1Brown's quaternion visualizations or Freya's own talks on geometric algebra/quaternions.
+
+
+====
+
+
+Math.
+
+
+“Who would suspect... that on the average, the number of ways of expressing a positive integer n as a sum of two integral squares, x² + y² = n, 
+
+
+        is π.” 
+
+
+- Ross Honsberger, Mathematical Gems III, 1985
+
+
+====
+
+
+- The Gaussian ∫_{-∞}^{∞} e^{-x²} dx equals √π. 
+- The Lorentzian ∫_{-∞}^{∞} 1/(x² + 1) dx totals π. 
+- The sinc function ∫_{-∞}^{∞} sin(x)/x dx also equals π. 
+These identities, established through techniques such as contour integration, link analysis across mathematics. 
+
+
+Engineers apply the sinc integral within the sampling theorem to perfectly reconstruct continuous-time signals from discrete samples in digital communications systems.

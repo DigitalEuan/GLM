@@ -1,0 +1,162 @@
+{
+  "problem_id": "Challenge_48_main",
+  "fp_vector": [
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+  ],
+  "fp_sw": 12,
+  "fp_lattice": "Dodecad",
+  "fp_nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+  "signals": [],
+  "key_numbers": [
+    1,
+    0,
+    2,
+    10,
+    3
+  ],
+  "kb_hits": [
+    {
+      "ubp_id": "REACTION_CELLULAR_RESPIRATION_001",
+      "lexicon": "[Reaction: Cellular Respiration], [Cellular respiration is the process by which cells break down glucose to produce ATP. The overall equatio",
+      "tags": [
+        "ATP",
+        "BIOLOGY",
+        "ENERGY",
+        "HARDENED",
+        "MITOCHONDRIA",
+        "REACTION",
+        "RESPIRATION",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "17/20",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "LAW_SEMANTIC_CHORD_001",
+      "lexicon": "[The Law of Holographic Meaning], [Semantic identity is not a scalar but a chord; a vertical stack of Syntax, Semantics, and Context vectors",
+      "tags": [
+        "CHORD",
+        "HARDENED",
+        "IMPERATIVE",
+        "LANGUAGE",
+        "MEANING",
+        "SEMANTICS",
+        "SOP_002",
+        "STACK",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "169/240",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_KERNEL_V2_1_1",
+      "lexicon": "[UBP Kernel v2.1.1 (Stable)], [The v2.1.1 Kernel features discrete geometric thresholds (8/12/16) and a divergent failsafe to prevent semant",
+      "tags": [
+        "FAILSAFE",
+        "HARDENED",
+        "IMPERATIVE",
+        "KERNEL",
+        "PRODUCTION",
+        "SOP_002",
+        "STABLE",
+        "TOPOLOGICAL_V8",
+        "V2.1.1"
+      ],
+      "resonance": "169/240",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_ZETA_INVERSE_RESONANCE_001",
+      "lexicon": "[Law: Zeta Inverse Resonance], The principle that Riemann Zeta zeros act as destructive interference masks (Anti-Primes) in the 24-bit subst",
+      "tags": [
+        "DESTRUCTIVE_INTERFERENCE",
+        "HARDENED",
+        "PRIMES",
+        "RESONANCE",
+        "SIEVE",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "TOPOLOGY",
+        "ZETA"
+      ],
+      "resonance": "161/240",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    }
+  ],
+  "kernel_type": "formula",
+  "kernel": "def answer():\n    r\"\"\"\n    Return the expression of the analytic continuation $F(\\eta)$ in Sympy format\n\n    Inputs\n    ----------\n    None\n\n    Outputs\n    ----------\n    F_eta: float\n        Analyti",
+  "ubp_directive": "# Problem setup: Let $Z(n, \\eta)$ denote a replica partition function defined for positive integers $n$ by \\begin{equation} Z(n, \\eta) = \\sum_{\\vec{x} \\in \\mathbb{Z}^{n-1}} \\exp\\left( -\\eta \\pi\\, \\vec{x}^\\top K \\vec{x} \\right), \\end{equation} where $\\eta > 0$ is a real parameter,  [nums: [1, 0, 2, 10, 3]]",
+  "bridge_result": {
+    "agreement": "CONFLICT",
+    "ubp_solved": true,
+    "oracle_solved": true,
+    "canonical": "[0]",
+    "ubp_mode": "TopologicalALU Power (Topo-Power (NRCI=1.0000))",
+    "oracle_mode": "Oracle SymPy (solve)",
+    "ubp_native_sniff": {
+      "probes": [
+        {
+          "n": 1,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 0,
+          "prime": false,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 2,
+          "prime": true,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 10,
+          "prime": false,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 3,
+          "prime": true,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        }
+      ]
+    }
+  },
+  "answer_body": "    # UBP \u00d7 CritPt: real-system attempt\n    # Lattice class : Dodecad\n    # NRCI (problem): 0.6814\n    # Agreement     : CONFLICT\n    # Output arity  : 1\n    # Top KB hits   : REACTION_CELLULAR_RESPIRATION_001, LAW_SEMANTIC_CHORD_001, LAW_KERNEL_V2_1_1\n    return [0]",
+  "seconds": "24103/1000000"
+}

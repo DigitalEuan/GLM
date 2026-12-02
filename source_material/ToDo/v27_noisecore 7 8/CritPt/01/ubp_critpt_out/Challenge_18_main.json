@@ -1,0 +1,141 @@
+{
+  "problem_id": "Challenge_18_main",
+  "fp_vector": [
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1
+  ],
+  "fp_sw": 12,
+  "fp_lattice": "Dodecad",
+  "fp_nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+  "signals": [],
+  "key_numbers": [
+    0,
+    1,
+    2
+  ],
+  "kb_hits": [
+    {
+      "ubp_id": "REACTION_PHOTOSYNTHESIS_001",
+      "lexicon": "[Reaction: Photosynthesis], [Photosynthesis is the process by which plants, algae, and cyanobacteria convert light energy into chemical ener",
+      "tags": [
+        "BIOLOGY",
+        "ENERGY",
+        "HARDENED",
+        "OXYGEN",
+        "PHOTOSYNTHESIS",
+        "PLANTS",
+        "REACTION",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "119/160",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "PARTICLE_QUARK_UP_001",
+      "lexicon": "[Particle: Up Quark], [The up quark is a first-generation quark with charge +2/3 and mass ~2.2 MeV. It is one of the two lightest quarks and",
+      "tags": [
+        "FERMION",
+        "FIRST_GENERATION",
+        "HARDENED",
+        "QUARK",
+        "SOP_002",
+        "STANDARD_MODEL",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "113/160",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "LAW_PHI_ORBIT_1953",
+      "lexicon": "[The Law of the Phi Orbit], The geometric proof that true spiral growth in the 24-bit substrate is achieved via a 1-bit spatial shift combin",
+      "tags": [
+        "DYNAMICS",
+        "HARDENED",
+        "IMPERATIVE",
+        "ORBIT",
+        "PHI",
+        "SOP_002",
+        "SPIRAL",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "65/96",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "PARTICLE_ALPHA_001",
+      "lexicon": "[Particle: Alpha Particle], [The alpha particle is a helium-4 nucleus consisting of two protons and two neutrons. It has charge +2, mass 372",
+      "tags": [
+        "ALPHA",
+        "HARDENED",
+        "HELIUM",
+        "NUCLEUS",
+        "RADIOACTIVITY",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "21/32",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    }
+  ],
+  "kernel_type": "formula",
+  "kernel": "import sympy as sp\n\nepsilon0 = sp.symbols('epsilon0', positive=True)   # vacuum permittivity\nk, z_R, d0 = sp.symbols('k z_R d0')\nalpha_1, alpha_2 = sp.symbols('alpha_1 alpha_2')\nE_1, E_2 = sp.symbols(",
+  "ubp_directive": "# Problem Setup  Two dielectric nanoparticles are deeply trapped in two Gaussian optical traps that propagate along the $z$-axis, both characterized by the wave vector $k$ and the Rayleigh range $z_R$. Suppose the focal planes of these traps are located at $z=0$, and the nanopart  [nums: [0, 1, 2]]",
+  "bridge_result": {
+    "agreement": "ORACLE_ONLY",
+    "ubp_solved": false,
+    "oracle_solved": true,
+    "canonical": "[0]",
+    "ubp_mode": null,
+    "oracle_mode": "Oracle SymPy (general solve)",
+    "ubp_native_sniff": {
+      "probes": [
+        {
+          "n": 0,
+          "prime": false,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 1,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 2,
+          "prime": true,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        }
+      ]
+    }
+  },
+  "answer_body": "    # UBP \u00d7 CritPt: real-system attempt\n    # Lattice class : Dodecad\n    # NRCI (problem): 0.6814\n    # Agreement     : ORACLE_ONLY\n    # Output arity  : 2\n    # Top KB hits   : REACTION_PHOTOSYNTHESIS_001, PARTICLE_QUARK_UP_001, LAW_PHI_ORBIT_1953\n    # UBP swarm could not resolve a kernel for this problem.\n    return None, None",
+  "seconds": "2321/100000"
+}

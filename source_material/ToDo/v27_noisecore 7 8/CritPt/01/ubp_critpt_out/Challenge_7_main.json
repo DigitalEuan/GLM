@@ -1,0 +1,206 @@
+{
+  "problem_id": "Challenge_7_main",
+  "fp_vector": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+  ],
+  "fp_sw": 8,
+  "fp_lattice": "Octad",
+  "fp_nrci": "403444893430547524070884368918423718209681608902836667575630/529214943424193212713164429654199740969412272217383116120321",
+  "signals": [
+    "entanglement entropy von Neumann"
+  ],
+  "key_numbers": [
+    1,
+    2
+  ],
+  "kb_hits": [
+    {
+      "ubp_id": "LAW_QLH_LATTICE_001",
+      "lexicon": "[Law: Quantum-Leech Hybrid (QLH)], [The 32-dimensional hybrid lattice (L24 + E8) that expands the error-correction radius to t=4, enabling b",
+      "tags": [
+        "HARDENED",
+        "LATTICE",
+        "MECHANISM",
+        "QUANTUM",
+        "RESILIENCE",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "V6.4.0"
+      ],
+      "resonance": "13/16",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "ELEM_H_002",
+      "lexicon": "[Element: Deuterium (2H)], [A stable isotope of Hydrogen with one neutron. In the UBP, it represents a triadic state where the neutron induc",
+      "tags": [
+        "DEUTERIUM",
+        "HARDENED",
+        "HYDROGEN",
+        "ISOTOPE",
+        "SOP_002",
+        "SUBSTANCE",
+        "TOPOLOGICAL_V8",
+        "V6.4.0"
+      ],
+      "resonance": "13/16",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_QUANTUM_TOGGLE_001",
+      "lexicon": "[The Law of Quantum Toggle Dynamics], [Quantum persistence is maintained by a 0.1 Hz resonance snap that resets ontological drift before the",
+      "tags": [
+        "HARDENED",
+        "HORIZON",
+        "IMPERATIVE",
+        "PERSISTENCE",
+        "QUANTUM",
+        "RESONANCE",
+        "SOP_002",
+        "TOGGLE",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "3/4",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "MATH_PLANCK_CONSTANT_001",
+      "lexicon": "[Math: Planck Constant], [The Planck constant (h) is a fundamental physical constant equal to 6.62607015e-34 joule-seconds. It relates the e",
+      "tags": [
+        "CONSTANT",
+        "FUNDAMENTAL",
+        "HARDENED",
+        "MATH",
+        "PHYSICS",
+        "QUANTUM",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "3/4",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "LAW_ENTROPIC_CAPTURE_001",
+      "lexicon": "[Law: Informational Capture (The Siren Song)], Defines the 'Stickiness' of entropy. Stable identities (Octads) are captured by high-entropy ",
+      "tags": [
+        "CAPTURE",
+        "DECAY",
+        "ENTROPY",
+        "FRUSTRATION",
+        "HARDENED",
+        "ISOTOPE",
+        "SOP_002",
+        "STICKINESS",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "11/20",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_COMP_011",
+      "lexicon": "[The Law of Computational Mode Shifts], [Physical phase transitions are reconfigurations of the substrate's operational geometry; active inf",
+      "tags": [
+        "COMPLEXITY",
+        "ENTANGLEMENT",
+        "HARDENED",
+        "IMPERATIVE",
+        "MAGNETISM",
+        "MODE_SHIFT",
+        "PHASE_TRANSITION",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "V4.2.6"
+      ],
+      "resonance": "21/40",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_KINETICS_001",
+      "lexicon": "[The Law of Computational Amplification], [Reaction rates are computational throughputs; at low energy (C < 100), linear operators dominate ",
+      "tags": [
+        "AMPLIFICATION",
+        "ARRHENIUS",
+        "CHEMISTRY",
+        "HARDENED",
+        "IMPERATIVE",
+        "KINETICS",
+        "PHASE_TRANSITION",
+        "QUADRATIC",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "21/40",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_QUANTUM_SNAP_001",
+      "lexicon": "[Law of Quantum-Geometric Collapse], [Measurement is the resolution of geometric ambiguity. A superposition state (Psi) is a high-entropy ve",
+      "tags": [
+        "COLLAPSE",
+        "HARDENED",
+        "IMPERATIVE",
+        "LOGIC",
+        "MEASUREMENT",
+        "QUANTUM",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "21/40",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    }
+  ],
+  "kernel_type": "formula",
+  "kernel": "import sympy as sp\n\nF, k, n, d, q = sp.symbols('F k n d q')\n\ndef answer(F, k, n, d, q):\n    r\"\"\"\n    Return the expression of the quantum Fisher information for $\\theta_1$ in Sympy format.\n\n    Inputs",
+  "ubp_directive": "# Problem setup:  Consider a noisy distributed quantum sensing scenario as follows. The quantum sensor network contains $d$ sensor nodes, and each node contains $n$ sensor qubits. There is a potentially different parameter to be encoded on each sensor node locally. Our sensing ob  [signals: entanglement entropy von Neumann]  [nums: [1, 2]]",
+  "bridge_result": {
+    "agreement": "ORACLE_ONLY",
+    "ubp_solved": false,
+    "oracle_solved": true,
+    "canonical": "Eq(y(x), C1 + d*x)",
+    "ubp_mode": null,
+    "oracle_mode": "Oracle SymPy (ODE)",
+    "ubp_native_sniff": {
+      "probes": [
+        {
+          "n": 1,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 2,
+          "prime": true,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        }
+      ]
+    }
+  },
+  "answer_body": "    # UBP \u00d7 CritPt: real-system attempt\n    # Lattice class : Octad\n    # NRCI (problem): 0.6814\n    # Agreement     : ORACLE_ONLY\n    # Output arity  : 1\n    # Top KB hits   : LAW_QLH_LATTICE_001, ELEM_H_002, LAW_QUANTUM_TOGGLE_001\n    import sympy as sp\n    return sp.sympify('Eq(y(x), C1 + d*x)')",
+  "seconds": "2581/40000"
+}

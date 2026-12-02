@@ -1,0 +1,17 @@
+=== part f32val
+wrote /home/work/.openclaw/workspace/exact_arithmetic_study/results/controls/f32_validation.json
+=== part mpmath
+wrote /home/work/.openclaw/workspace/exact_arithmetic_study/results/controls/mpmath_controls.json
+=== part caps
+wrote /home/work/.openclaw/workspace/exact_arithmetic_study/results/controls/denominator_caps.json
+Terminated
+exit=143
+Terminated
+exit=143
+=== part intervals
+wrote /home/work/.openclaw/workspace/exact_arithmetic_study/results/controls/interval_arithmetic.json
+=== part perturb
+wrote /home/work/.openclaw/workspace/exact_arithmetic_study/results/controls/perturbation_battery.json
+=== part longrun
+wrote /home/work/.openclaw/workspace/exact_arithmetic_study/results/controls/longrun_structure.json
+exit=0

@@ -1,0 +1,212 @@
+{
+  "problem_id": "Challenge_41_main",
+  "fp_vector": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+  ],
+  "fp_sw": 12,
+  "fp_lattice": "Dodecad",
+  "fp_nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+  "signals": [
+    "particle quantum field",
+    "stochastic diffusion equation",
+    "Bose Fermi statistics"
+  ],
+  "key_numbers": [
+    2,
+    122,
+    10
+  ],
+  "kb_hits": [
+    {
+      "ubp_id": "REACTION_COMBUSTION_METHANE_001",
+      "lexicon": "[Reaction: Methane Combustion], [The combustion of methane is the primary reaction in natural gas burning: CH4 + 2O2 \u2192 CO2 + 2H2O. It releas",
+      "tags": [
+        "COMBUSTION",
+        "ENERGY",
+        "EXOTHERMIC",
+        "HARDENED",
+        "METHANE",
+        "REACTION",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "23/32",
+      "nrci": "403444893430547524070884368918423718209681608902836667575630/529214943424193212713164429654199740969412272217383116120321"
+    },
+    {
+      "ubp_id": "LAW_PROTO_001",
+      "lexicon": "[The Singularity Check (Hybrid Navigation)], [A navigational protocol that compares UBP Noumenal generation (finite container) against Stand",
+      "tags": [
+        "EVENT_HORIZON",
+        "HARDENED",
+        "HYBRID_PROTOCOL",
+        "IMPERATIVE",
+        "METHODOLOGY",
+        "RETROCAUSAL_PRESSURE",
+        "SINGULARITY_CHECK",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "23/32",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_SCALING_RESILIENCE_001",
+      "lexicon": "[Law of Scaling Resilience (Holographic Healing)], Moving from the 24D micro-state to the 256D macro-bulk provides a 2.33x increase in error",
+      "tags": [
+        "BARNES_WALL",
+        "HARDENED",
+        "HEALING",
+        "MACRO_PHYSICS",
+        "RESILIENCE",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "341/480",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "PARTICLE_QUARK_TOP_001",
+      "lexicon": "[Particle: Top Quark], [The top quark is the heaviest known elementary particle with mass ~172760 MeV (172.76 GeV). It is a third-generation",
+      "tags": [
+        "FERMION",
+        "HARDENED",
+        "HEAVIEST",
+        "QUARK",
+        "SOP_002",
+        "STANDARD_MODEL",
+        "THIRD_GENERATION",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "113/160",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "REACTION_CELLULAR_RESPIRATION_001",
+      "lexicon": "[Reaction: Cellular Respiration], [Cellular respiration is the process by which cells break down glucose to produce ATP. The overall equatio",
+      "tags": [
+        "ATP",
+        "BIOLOGY",
+        "ENERGY",
+        "HARDENED",
+        "MITOCHONDRIA",
+        "REACTION",
+        "RESPIRATION",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "13/20",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "LAW_BIO_QUANTUM_001",
+      "lexicon": "[The Law of Bio-Quantum Energy Transfer], [Energy transfer between quantum and biological realms is a function of active OffBits (M) and mul",
+      "tags": [
+        "BIOLOGY",
+        "ENERGY",
+        "HARDENED",
+        "IMPERATIVE",
+        "INTERFACE",
+        "QUANTUM",
+        "RESONANCE",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "49/80",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "PARTICLE_PROTON_001",
+      "lexicon": "[Particle: Proton], [The proton is a stable baryon composed of two up quarks and one down quark (uud), bound by the strong force via gluons.",
+      "tags": [
+        "BARYON",
+        "HADRON",
+        "HARDENED",
+        "NUCLEUS",
+        "SOP_002",
+        "STABLE",
+        "STANDARD_MODEL",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "47/80",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "MATH_ELECTRON_MASS_001",
+      "lexicon": "[Math: Electron Mass], [The electron mass (me) is a fundamental physical constant equal to 9.1093837015e-31 kilograms or 0.51099895 MeV/c^2.",
+      "tags": [
+        "CONSTANT",
+        "ELECTRON",
+        "FUNDAMENTAL",
+        "HARDENED",
+        "MASS",
+        "PHYSICS",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "47/80",
+      "nrci": "403444893430547524070884368918423718209681608902836667575630/529214943424193212713164429654199740969412272217383116120321"
+    }
+  ],
+  "kernel_type": "formula",
+  "kernel": "def answer():\n    r\"\"\"\n    Return the value one should add to the total energy per electron.\n\n    Inputs\n    ----------\n    None\n\n    Outputs\n    ----------\n    delta_E_fs : float, the value one shoul",
+  "ubp_directive": "# Problem setup: In a real-space quantum Monte Carlo simulation of a crystal, only a finite number of N electrons can be simulated on a computer. This is typically done by tiling a few unit cells of the materials into a supercell with volume $\\Omega$. Using periodic boundary cond  [signals: particle quantum field, stochastic diffusion equation, Bose Fermi statistics]  [nums: [2, 122, 10]]",
+  "bridge_result": {
+    "agreement": "NEITHER",
+    "ubp_solved": false,
+    "oracle_solved": false,
+    "canonical": "UNRESOLVED",
+    "ubp_mode": null,
+    "oracle_mode": "Oracle Fail",
+    "ubp_native_sniff": {
+      "probes": [
+        {
+          "n": 2,
+          "prime": true,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 122,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 10,
+          "prime": false,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        }
+      ]
+    }
+  },
+  "answer_body": "    # UBP \u00d7 CritPt: real-system attempt\n    # Lattice class : Dodecad\n    # NRCI (problem): 0.6814\n    # Agreement     : NEITHER\n    # Output arity  : 1\n    # Top KB hits   : REACTION_COMBUSTION_METHANE_001, LAW_PROTO_001, LAW_SCALING_RESILIENCE_001\n    # UBP swarm could not resolve a kernel for this problem.\n    return None",
+  "seconds": "1603/50000"
+}

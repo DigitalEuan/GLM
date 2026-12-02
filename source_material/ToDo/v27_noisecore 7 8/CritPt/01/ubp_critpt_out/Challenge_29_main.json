@@ -1,0 +1,127 @@
+{
+  "problem_id": "Challenge_29_main",
+  "fp_vector": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0
+  ],
+  "fp_sw": 8,
+  "fp_lattice": "Octad",
+  "fp_nrci": "403444893430547524070884368918423718209681608902836667575630/529214943424193212713164429654199740969412272217383116120321",
+  "signals": [],
+  "key_numbers": [
+    90
+  ],
+  "kb_hits": [
+    {
+      "ubp_id": "PARTICLE_LAMBDA_001",
+      "lexicon": "[Particle: Lambda Baryon], [The lambda baryon is the lightest strange baryon, composed of up, down, and strange quarks (uds). It has zero ch",
+      "tags": [
+        "BARYON",
+        "HADRON",
+        "HARDENED",
+        "HYPERON",
+        "SOP_002",
+        "STANDARD_MODEL",
+        "STRANGE",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "25/32",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "MATH_PROTON_MASS_001",
+      "lexicon": "[Math: Proton Mass], [The proton mass (mp) is a fundamental physical constant equal to 1.67262192369e-27 kilograms or 938.272 MeV/c^2. It is",
+      "tags": [
+        "CONSTANT",
+        "FUNDAMENTAL",
+        "HARDENED",
+        "MASS",
+        "PHYSICS",
+        "PROTON",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "113/160",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_PHYSICS_003_REFINED",
+      "lexicon": "[The Law of Binary-Observer Hierarchy], [The Hierarchy Problem is a volumetric scaling effect; the 10^42 gap is the 8-bit Octad capacity of ",
+      "tags": [
+        "GRAVITY",
+        "HARDENED",
+        "HIERARCHY",
+        "IMPERATIVE",
+        "LEECH_LATTICE",
+        "OBSERVER",
+        "OCTAD",
+        "PHYSICS",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "107/160",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "PARTICLE_ALPHA_001",
+      "lexicon": "[Particle: Alpha Particle], [The alpha particle is a helium-4 nucleus consisting of two protons and two neutrons. It has charge +2, mass 372",
+      "tags": [
+        "ALPHA",
+        "HARDENED",
+        "HELIUM",
+        "NUCLEUS",
+        "RADIOACTIVITY",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "21/32",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    }
+  ],
+  "kernel_type": "formula",
+  "kernel": "import sympy as sp\nimport sympy.physics.quantum.constants\n\nlambda_ = sp.symbols('lambda')\nE       = sp.symbols('E')\nW       = sp.symbols('W')\nalpha   = sp.symbols('alpha')\nm       = sp.symbols('m')\na_",
+  "ubp_directive": "# Problem setup:  Fermionic atoms trapped in an optical lattice are used to simulate the Hubbard model. Specifically, two pairs of counter-propagating beams intersect at 90 degrees. The beams have equal wavelength $\\lambda$, amplitude $E$, beam waists $W$, and are polarized norma  [nums: [90]]",
+  "bridge_result": {
+    "agreement": "ORACLE_ONLY",
+    "ubp_solved": false,
+    "oracle_solved": true,
+    "canonical": "Eq(y(x), C1 + E*x)",
+    "ubp_mode": null,
+    "oracle_mode": "Oracle SymPy (ODE)",
+    "ubp_native_sniff": {
+      "probes": [
+        {
+          "n": 90,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        }
+      ]
+    }
+  },
+  "answer_body": "    # UBP \u00d7 CritPt: real-system attempt\n    # Lattice class : Octad\n    # NRCI (problem): 0.616\n    # Agreement     : ORACLE_ONLY\n    # Output arity  : 2\n    # Top KB hits   : PARTICLE_LAMBDA_001, MATH_PROTON_MASS_001, LAW_PHYSICS_003_REFINED\n    # UBP swarm could not resolve a kernel for this problem.\n    return None, None",
+  "seconds": "39161/1000000"
+}

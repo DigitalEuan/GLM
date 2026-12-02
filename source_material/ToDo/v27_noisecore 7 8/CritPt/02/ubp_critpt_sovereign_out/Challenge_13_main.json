@@ -1,0 +1,62 @@
+{
+  "problem_id": "Challenge_13_main",
+  "notebook_path": "data/public_test_challenges/Challenge_13.ipynb",
+  "fp_vector": [
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1
+  ],
+  "fp_sw": 8,
+  "fp_lattice": "Octad",
+  "fp_nrci": "403444893430547524070884368918423718209681608902836667575630/529214943424193212713164429654199740969412272217383116120321",
+  "kb_hits_ids": [
+    "PARTICLE_ELECTRON_001",
+    "LAW_BRIDGE_CONTRACT_001",
+    "PARTICLE_GRAVITON_001",
+    "LAW_HEMISPHERIC_REDUNDANCY_001",
+    "LAW_GHOST_HEALING_001"
+  ],
+  "return_spec": {
+    "names": [
+      "values"
+    ],
+    "types": [
+      "set[tuple[float"
+    ],
+    "arity": 1
+  },
+  "in_params": [],
+  "method": "Lattice-Snap numeric (phase-locked)",
+  "confidence": "1/1",
+  "phase_locked": true,
+  "answer_exprs": [
+    "(1,)"
+  ],
+  "notes": [
+    "Selected n=1 via NoiseRegisterV3 Lattice Snap",
+    "NRCI=1/1",
+    "Candidates probed: 9"
+  ],
+  "seconds": "13721/1000000"
+}

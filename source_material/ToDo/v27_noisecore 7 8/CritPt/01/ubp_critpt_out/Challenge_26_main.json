@@ -1,0 +1,241 @@
+{
+  "problem_id": "Challenge_26_main",
+  "fp_vector": [
+    1,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1
+  ],
+  "fp_sw": 12,
+  "fp_lattice": "Dodecad",
+  "fp_nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+  "signals": [
+    "particle quantum field"
+  ],
+  "key_numbers": [
+    1,
+    2,
+    0,
+    10,
+    4,
+    5,
+    9
+  ],
+  "kb_hits": [
+    {
+      "ubp_id": "LAW_PROTO_001",
+      "lexicon": "[The Singularity Check (Hybrid Navigation)], [A navigational protocol that compares UBP Noumenal generation (finite container) against Stand",
+      "tags": [
+        "EVENT_HORIZON",
+        "HARDENED",
+        "HYBRID_PROTOCOL",
+        "IMPERATIVE",
+        "METHODOLOGY",
+        "RETROCAUSAL_PRESSURE",
+        "SINGULARITY_CHECK",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "29/32",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_FIELD_CARFE_001",
+      "lexicon": "[The Law of Adelic Field Expansion (CARFE)], [The CARFE equation governs the recursive expansion of 24-bit codewords into 6D field topologie",
+      "tags": [
+        "ADELIC",
+        "CARFE",
+        "COUPLING",
+        "FIELD",
+        "HARDENED",
+        "IMPERATIVE",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "27/32",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "PARTICLE_MUON_NEUTRINO_001",
+      "lexicon": "[Particle: Muon Neutrino], [The muon neutrino is a second-generation neutral lepton with mass <0.17 MeV. It is produced in muon decay and pi",
+      "tags": [
+        "FERMION",
+        "HARDENED",
+        "LEPTON",
+        "NEUTRINO",
+        "SECOND_GENERATION",
+        "SOP_002",
+        "STANDARD_MODEL",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "25/32",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "MATH_ELEMENTARY_CHARGE_001",
+      "lexicon": "[Math: Elementary Charge], [The elementary charge (e) is the electric charge carried by a single proton, equal to exactly 1.602176634e-19 co",
+      "tags": [
+        "CHARGE",
+        "CONSTANT",
+        "ELECTROMAGNETISM",
+        "FUNDAMENTAL",
+        "HARDENED",
+        "PHYSICS",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "25/32",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "LAW_BIO_QUANTUM_001",
+      "lexicon": "[The Law of Bio-Quantum Energy Transfer], [Energy transfer between quantum and biological realms is a function of active OffBits (M) and mul",
+      "tags": [
+        "BIOLOGY",
+        "ENERGY",
+        "HARDENED",
+        "IMPERATIVE",
+        "INTERFACE",
+        "QUANTUM",
+        "RESONANCE",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "49/80",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "PARTICLE_PROTON_001",
+      "lexicon": "[Particle: Proton], [The proton is a stable baryon composed of two up quarks and one down quark (uud), bound by the strong force via gluons.",
+      "tags": [
+        "BARYON",
+        "HADRON",
+        "HARDENED",
+        "NUCLEUS",
+        "SOP_002",
+        "STABLE",
+        "STANDARD_MODEL",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "47/80",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "PARTICLE_ALPHA_001",
+      "lexicon": "[Particle: Alpha Particle], [The alpha particle is a helium-4 nucleus consisting of two protons and two neutrons. It has charge +2, mass 372",
+      "tags": [
+        "ALPHA",
+        "HARDENED",
+        "HELIUM",
+        "NUCLEUS",
+        "RADIOACTIVITY",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "7/12",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "PARTICLE_QUARK_TOP_001",
+      "lexicon": "[Particle: Top Quark], [The top quark is the heaviest known elementary particle with mass ~172760 MeV (172.76 GeV). It is a third-generation",
+      "tags": [
+        "FERMION",
+        "HARDENED",
+        "HEAVIEST",
+        "QUARK",
+        "SOP_002",
+        "STANDARD_MODEL",
+        "THIRD_GENERATION",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "11/20",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    }
+  ],
+  "kernel_type": "formula",
+  "kernel": "def answer():\n    r\"\"\"\n    Return the value of the dimensionless cavity shift.\n\n    Inputs\n    ----------\n    None\n\n    Outputs\n    ----------\n    delta: float, dimensionless cavity shift, $\\Delta \\om",
+  "ubp_directive": "# Problem setup: Consider an electron (charge $-e$ and mass $m$) in a perfectly spherical conducting cavity of radius $R$. The electron is subject to a uniform magnetic field $\\mathbf{B} = B\\hat{\\mathbf{z}}$ as well as a quadrupole electric potential, which confines it to the cen  [signals: particle quantum field]  [nums: [1, 2, 0, 10, 4, 5, 9]]",
+  "bridge_result": {
+    "agreement": "ORACLE_ONLY",
+    "ubp_solved": false,
+    "oracle_solved": true,
+    "canonical": "-2.7182818285",
+    "ubp_mode": null,
+    "oracle_mode": "Oracle SymPy (eval)",
+    "ubp_native_sniff": {
+      "probes": [
+        {
+          "n": 1,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 2,
+          "prime": true,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 0,
+          "prime": false,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 10,
+          "prime": false,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 4,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 5,
+          "prime": true,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 9,
+          "prime": false,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        }
+      ]
+    }
+  },
+  "answer_body": "    # UBP \u00d7 CritPt: real-system attempt\n    # Lattice class : Dodecad\n    # NRCI (problem): 0.7623\n    # Agreement     : ORACLE_ONLY\n    # Output arity  : 1\n    # Top KB hits   : LAW_PROTO_001, LAW_FIELD_CARFE_001, PARTICLE_MUON_NEUTRINO_001\n    import sympy as sp\n    return sp.sympify('-2.7182818285')",
+  "seconds": "703/12500"
+}

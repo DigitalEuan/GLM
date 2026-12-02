@@ -1,0 +1,67 @@
+{
+  "problem_id": "Challenge_28_main",
+  "notebook_path": "data/public_test_challenges/Challenge_28.ipynb",
+  "fp_vector": [
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+  ],
+  "fp_sw": 8,
+  "fp_lattice": "Octad",
+  "fp_nrci": "403444893430547524070884368918423718209681608902836667575630/529214943424193212713164429654199740969412272217383116120321",
+  "kb_hits_ids": [
+    "PARTICLE_PHOTON_001",
+    "PARTICLE_GRAVITON_001",
+    "LAW_CKM_SHEAR_001",
+    "LAW_FOLDED_CALCULUS_001",
+    "LAW_ELEMENT_ARCHITECTURE_001"
+  ],
+  "return_spec": {
+    "names": [
+      "exponent_correction",
+      "exponent_quasiparticle",
+      "exponent_transport"
+    ],
+    "types": [
+      "float",
+      "float",
+      "float"
+    ],
+    "arity": 3
+  },
+  "in_params": [],
+  "method": "typed_default (no ALU route matched)",
+  "confidence": "0/1",
+  "phase_locked": false,
+  "answer_exprs": [
+    "0.0",
+    "0.0",
+    "0.0"
+  ],
+  "notes": [
+    "No route produced a Phase-Locked answer.",
+    "Returning typed defaults so the file is still grader-runnable."
+  ],
+  "seconds": "10189/500000"
+}

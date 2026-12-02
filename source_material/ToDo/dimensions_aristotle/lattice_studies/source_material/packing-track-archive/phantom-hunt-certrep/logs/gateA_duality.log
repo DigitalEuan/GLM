@@ -1,0 +1,45 @@
+==============================================================================
+GATE A -- SYMBOLIC FOURIER DUALITY, BASIS ELEMENT BY BASIS ELEMENT
+==============================================================================
+[A1] Gaussian lemma (complete-the-square + int e^-pi c u^2 = c^-1/2): PASS  (1/sqrt(c))
+[A2] d= 1: Laguerre generating coefficients z^0..z^8: 9/9 exact -> PASS
+[A3] d= 1: prefactor=True, inv-c=True, exponent=True -> PASS
+[A2] d= 2: Laguerre generating coefficients z^0..z^8: 9/9 exact -> PASS
+[A3] d= 2: prefactor=True, inv-c=True, exponent=True -> PASS
+[A2] d= 3: Laguerre generating coefficients z^0..z^8: 9/9 exact -> PASS
+[A3] d= 3: prefactor=True, inv-c=True, exponent=True -> PASS
+[A2] d= 4: Laguerre generating coefficients z^0..z^8: 9/9 exact -> PASS
+[A3] d= 4: prefactor=True, inv-c=True, exponent=True -> PASS
+[A2] d= 8: Laguerre generating coefficients z^0..z^8: 9/9 exact -> PASS
+[A3] d= 8: prefactor=True, inv-c=True, exponent=True -> PASS
+[A2] d=24: Laguerre generating coefficients z^0..z^8: 9/9 exact -> PASS
+[A3] d=24: prefactor=True, inv-c=True, exponent=True -> PASS
+
+[A4] independent numeric witnesses (radial Bessel integrals, split at zeros):
+     d=1, j=3, beta=1: worst rel err 1.39e-16 -> PASS
+       y=0.0: numeric -0.3125 vs claimed -0.3125
+       y=0.9: numeric -0.0923501227105 vs claimed -0.0923501227105
+       y=1.9: numeric 0.0159595895405 vs claimed 0.0159595895405
+     d=2, j=4, beta=1: worst rel err 8.88e-16 -> PASS
+       y=0.0: numeric 1.0 vs claimed 1.0
+       y=0.9: numeric -0.124070882739 vs claimed -0.124070882739
+       y=1.9: numeric 0.0558431053049 vs claimed 0.0558431053049
+     d=3, j=3, beta=1: worst rel err 4.44e-16 -> PASS
+       y=0.0: numeric -2.1875 vs claimed -2.1875
+       y=0.9: numeric -0.257386516066 vs claimed -0.257386516066
+       y=1.9: numeric 0.0135561184832 vs claimed 0.0135561184832
+     d=4, j=4, beta=1: worst rel err 2.31e-15 -> PASS
+       y=0.0: numeric 5.0 vs claimed 5.0
+       y=0.9: numeric 0.134705412692 vs claimed 0.134705412692
+       y=1.9: numeric 0.0433981125928 vs claimed 0.0433981125928
+     d=8, j=5, beta=1: worst rel err 9.07e-15 -> PASS
+       y=0.0: numeric -56.0 vs claimed -56.0
+       y=0.9: numeric -0.39208169307 vs claimed -0.39208169307
+       y=1.9: numeric 0.0401993502899 vs claimed 0.0401993502899
+     d=8, j=2, beta=2: worst rel err 8.97e-43 -> PASS
+       y=0.0: numeric 0.625 vs claimed 0.625
+       y=0.9: numeric 0.00900537330374 vs claimed 0.00900537330374
+       y=1.9: numeric 0.00379156851113 vs claimed 0.00379156851113
+
+GATE A VERDICT: PASS
+GATE A VERDICT: PASS

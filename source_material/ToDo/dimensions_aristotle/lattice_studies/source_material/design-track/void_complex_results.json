@@ -1,0 +1,1228 @@
+{
+ "phases": {},
+ "hole_types": [
+  {
+   "class": "AA",
+   "phi2_num": 64,
+   "phi2_den": 4,
+   "is_deep": true,
+   "time_s": 0.5148160457611084,
+   "nearest_total": 48,
+   "boundary_min": 46,
+   "n48_extra": 0,
+   "gram_multiset": {
+    "0": 23,
+    "16": 1012
+   },
+   "edges": 0,
+   "doubles": 24,
+   "nearest_rank": 24,
+   "is_vertex": true,
+   "diagram_match": "A1^24",
+   "components": [
+    [
+     "A",
+     1
+    ],
+    [
+     "A",
+     1
+    ],
+    [
+     "A",
+     1
+    ],
+    [
+     "A",
+     1
+    ],
+    [
+     "A",
+     1
+    ],
+    [
+     "A",
+     1
+    ],
+    [
+     "A",
+     1
+    ],
+    [
+     "A",
+     1
+    ],
+    [
+     "A",
+     1
+    ],
+    [
+     "A",
+     1
+    ],
+    [
+     "A",
+     1
+    ],
+    [
+     "A",
+     1
+    ],
+    [
+     "A",
+     1
+    ],
+    [
+     "A",
+     1
+    ],
+    [
+     "A",
+     1
+    ],
+    [
+     "A",
+     1
+    ],
+    [
+     "A",
+     1
+    ],
+    [
+     "A",
+     1
+    ],
+    [
+     "A",
+     1
+    ],
+    [
+     "A",
+     1
+    ],
+    [
+     "A",
+     1
+    ],
+    [
+     "A",
+     1
+    ],
+    [
+     "A",
+     1
+    ],
+    [
+     "A",
+     1
+    ]
+   ],
+   "marks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "marks_consistent": true
+  },
+  {
+   "class": "AC",
+   "phi2_num": 64,
+   "phi2_den": 4,
+   "is_deep": true,
+   "time_s": 0.5259501934051514,
+   "nearest_total": 48,
+   "boundary_min": 30,
+   "n48_extra": 16,
+   "gram_multiset": {
+    "0": 15,
+    "16": 420
+   },
+   "edges": 256,
+   "doubles": 72,
+   "nearest_rank": 17,
+   "is_vertex": false,
+   "diagram_match": null,
+   "marks_consistent": null
+  },
+  {
+   "class": "AB",
+   "phi2_num": 64,
+   "phi2_den": 4,
+   "is_deep": true,
+   "time_s": 0.5598526000976562,
+   "nearest_total": 25,
+   "boundary_min": 23,
+   "n48_extra": 0,
+   "gram_multiset": {
+    "16": 253
+   },
+   "edges": 0,
+   "doubles": 1,
+   "nearest_rank": 24,
+   "is_vertex": true,
+   "diagram_match": null,
+   "marks_consistent": null
+  },
+  {
+   "class": "CC0",
+   "phi2_num": 64,
+   "phi2_den": 4,
+   "is_deep": true,
+   "time_s": 0.7089517116546631,
+   "nearest_total": 48,
+   "boundary_min": 46,
+   "n48_extra": 0,
+   "gram_multiset": {
+    "0": 23,
+    "16": 1012
+   },
+   "edges": 0,
+   "doubles": 24,
+   "nearest_rank": 24,
+   "is_vertex": true,
+   "diagram_match": "A1^24",
+   "components": [
+    [
+     "A",
+     1
+    ],
+    [
+     "A",
+     1
+    ],
+    [
+     "A",
+     1
+    ],
+    [
+     "A",
+     1
+    ],
+    [
+     "A",
+     1
+    ],
+    [
+     "A",
+     1
+    ],
+    [
+     "A",
+     1
+    ],
+    [
+     "A",
+     1
+    ],
+    [
+     "A",
+     1
+    ],
+    [
+     "A",
+     1
+    ],
+    [
+     "A",
+     1
+    ],
+    [
+     "A",
+     1
+    ],
+    [
+     "A",
+     1
+    ],
+    [
+     "A",
+     1
+    ],
+    [
+     "A",
+     1
+    ],
+    [
+     "A",
+     1
+    ],
+    [
+     "A",
+     1
+    ],
+    [
+     "A",
+     1
+    ],
+    [
+     "A",
+     1
+    ],
+    [
+     "A",
+     1
+    ],
+    [
+     "A",
+     1
+    ],
+    [
+     "A",
+     1
+    ],
+    [
+     "A",
+     1
+    ],
+    [
+     "A",
+     1
+    ]
+   ],
+   "marks": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "marks_consistent": true
+  },
+  {
+   "class": "CC2",
+   "phi2_num": 64,
+   "phi2_den": 4,
+   "is_deep": true,
+   "time_s": 0.5528006553649902,
+   "nearest_total": 24,
+   "boundary_min": 22,
+   "n48_extra": 0,
+   "gram_multiset": {
+    "0": 11,
+    "16": 220
+   },
+   "edges": 0,
+   "doubles": 12,
+   "nearest_rank": 12,
+   "is_vertex": false,
+   "diagram_match": null,
+   "marks_consistent": null
+  },
+  {
+   "class": "CC4",
+   "phi2_num": 64,
+   "phi2_den": 4,
+   "is_deep": true,
+   "time_s": 0.5172896385192871,
+   "nearest_total": 48,
+   "boundary_min": 30,
+   "n48_extra": 16,
+   "gram_multiset": {
+    "0": 15,
+    "16": 420
+   },
+   "edges": 256,
+   "doubles": 72,
+   "nearest_rank": 17,
+   "is_vertex": false,
+   "diagram_match": null,
+   "marks_consistent": null
+  },
+  {
+   "class": "CBout",
+   "phi2_num": 64,
+   "phi2_den": 4,
+   "is_deep": true,
+   "time_s": 0.6838514804840088,
+   "nearest_total": 25,
+   "boundary_min": 23,
+   "n48_extra": 0,
+   "gram_multiset": {
+    "16": 253
+   },
+   "edges": 0,
+   "doubles": 1,
+   "nearest_rank": 24,
+   "is_vertex": true,
+   "diagram_match": null,
+   "marks_consistent": null
+  },
+  {
+   "class": "BB0",
+   "phi2_num": 64,
+   "phi2_den": 4,
+   "is_deep": true,
+   "time_s": 0.5739545822143555,
+   "nearest_total": 16,
+   "boundary_min": 14,
+   "n48_extra": 0,
+   "gram_multiset": {
+    "0": 7,
+    "16": 84
+   },
+   "edges": 0,
+   "doubles": 8,
+   "nearest_rank": 8,
+   "is_vertex": false,
+   "diagram_match": null,
+   "marks_consistent": null
+  },
+  {
+   "class": "BB1",
+   "phi2_num": 64,
+   "phi2_den": 4,
+   "is_deep": true,
+   "time_s": 0.583075761795044,
+   "nearest_total": 16,
+   "boundary_min": 14,
+   "n48_extra": 0,
+   "gram_multiset": {
+    "0": 7,
+    "16": 84
+   },
+   "edges": 0,
+   "doubles": 8,
+   "nearest_rank": 8,
+   "is_vertex": false,
+   "diagram_match": null,
+   "marks_consistent": null
+  },
+  {
+   "class": "BB2",
+   "phi2_num": 64,
+   "phi2_den": 4,
+   "is_deep": true,
+   "time_s": 0.5683960914611816,
+   "nearest_total": 16,
+   "boundary_min": 14,
+   "n48_extra": 0,
+   "gram_multiset": {
+    "0": 7,
+    "16": 84
+   },
+   "edges": 0,
+   "doubles": 8,
+   "nearest_rank": 8,
+   "is_vertex": false,
+   "diagram_match": null,
+   "marks_consistent": null
+  },
+  {
+   "class": "BB3",
+   "phi2_num": 64,
+   "phi2_den": 4,
+   "is_deep": true,
+   "time_s": 0.5621511936187744,
+   "nearest_total": 24,
+   "boundary_min": 22,
+   "n48_extra": 0,
+   "gram_multiset": {
+    "0": 11,
+    "16": 220
+   },
+   "edges": 0,
+   "doubles": 12,
+   "nearest_rank": 12,
+   "is_vertex": false,
+   "diagram_match": null,
+   "marks_consistent": null
+  },
+  {
+   "class": "BB4",
+   "phi2_num": 64,
+   "phi2_den": 4,
+   "is_deep": true,
+   "time_s": 0.5585579872131348,
+   "nearest_total": 24,
+   "boundary_min": 22,
+   "n48_extra": 0,
+   "gram_multiset": {
+    "0": 11,
+    "16": 220
+   },
+   "edges": 0,
+   "doubles": 12,
+   "nearest_rank": 12,
+   "is_vertex": false,
+   "diagram_match": null,
+   "marks_consistent": null
+  },
+  {
+   "class": "BB5",
+   "phi2_num": 64,
+   "phi2_den": 4,
+   "is_deep": true,
+   "time_s": 0.47150301933288574,
+   "nearest_total": 16,
+   "boundary_min": 14,
+   "n48_extra": 0,
+   "gram_multiset": {
+    "0": 7,
+    "16": 84
+   },
+   "edges": 0,
+   "doubles": 8,
+   "nearest_rank": 8,
+   "is_vertex": false,
+   "diagram_match": null,
+   "marks_consistent": null
+  },
+  {
+   "class": "BB6",
+   "phi2_num": 64,
+   "phi2_den": 4,
+   "is_deep": true,
+   "time_s": 0.5343222618103027,
+   "nearest_total": 48,
+   "boundary_min": 30,
+   "n48_extra": 16,
+   "gram_multiset": {
+    "0": 15,
+    "16": 420
+   },
+   "edges": 256,
+   "doubles": 72,
+   "nearest_rank": 17,
+   "is_vertex": false,
+   "diagram_match": null,
+   "marks_consistent": null
+  },
+  {
+   "class": "BB7",
+   "phi2_num": 64,
+   "phi2_den": 4,
+   "is_deep": true,
+   "time_s": 0.556657075881958,
+   "nearest_total": 24,
+   "boundary_min": 22,
+   "n48_extra": 0,
+   "gram_multiset": {
+    "0": 11,
+    "16": 220
+   },
+   "edges": 0,
+   "doubles": 12,
+   "nearest_rank": 12,
+   "is_vertex": false,
+   "diagram_match": null,
+   "marks_consistent": null
+  },
+  {
+   "class": "BB8",
+   "phi2_num": 64,
+   "phi2_den": 4,
+   "is_deep": true,
+   "time_s": 0.5789909362792969,
+   "nearest_total": 16,
+   "boundary_min": 14,
+   "n48_extra": 0,
+   "gram_multiset": {
+    "0": 7,
+    "16": 84
+   },
+   "edges": 0,
+   "doubles": 8,
+   "nearest_rank": 8,
+   "is_vertex": false,
+   "diagram_match": null,
+   "marks_consistent": null
+  }
+ ],
+ "map_tests": {
+  "M1": {
+   "definition": "sextet coset -> the 6 leader lifts x_T/2 (Gamma-equivariant as a set map).  The reported value is min dist^2 over the minimal vectors and the origin (a lower bound for phi^2); deep-hole depth is 16.",
+   "first_sextet_syndrome": 12,
+   "leader_depths": [
+    [
+     "0xf",
+     400,
+     4,
+     false,
+     0
+    ],
+    [
+     "0x1490",
+     8432,
+     4,
+     false,
+     0
+    ],
+    [
+     "0x824020",
+     560,
+     4,
+     false,
+     0
+    ],
+    [
+     "0x400a40",
+     1323387949520,
+     4,
+     false,
+     0
+    ],
+    [
+     "0x98100",
+     1088,
+     4,
+     false,
+     0
+    ],
+    [
+     "0x342000",
+     1322132029408,
+     4,
+     false,
+     0
+    ]
+   ]
+  },
+  "Q_orbits": {},
+  "M2_raw": {
+   "deep_hole_syndromes": [
+    [
+     "AA",
+     "0x3db"
+    ],
+    [
+     "AC",
+     "0x2d"
+    ],
+    [
+     "AB",
+     "0x884"
+    ],
+    [
+     "CC0",
+     "0x18e"
+    ],
+    [
+     "CC2",
+     "0xf5"
+    ],
+    [
+     "CC4",
+     "0x887"
+    ],
+    [
+     "CBout",
+     "0x20c"
+    ],
+    [
+     "BB0",
+     "0x778"
+    ],
+    [
+     "BB1",
+     "0x255"
+    ],
+    [
+     "BB2",
+     "0xcf9"
+    ],
+    [
+     "BB3",
+     "0x668"
+    ],
+    [
+     "BB4",
+     "0x9cb"
+    ],
+    [
+     "BB5",
+     "0x776"
+    ],
+    [
+     "BB6",
+     "0xa93"
+    ],
+    [
+     "BB7",
+     "0x417"
+    ],
+    [
+     "BB8",
+     "0x778"
+    ]
+   ]
+  },
+  "M2": {
+   "definition": "M24-orbits (in the syndrome space Q = F2^24/G24) of the verified deep-hole classes vs the 1,771 sextet classes",
+   "deep_orbit_sizes": {
+    "AA": 2024,
+    "AC": 1771,
+    "AB": 1771,
+    "CC0": 1771,
+    "CC2": 1771,
+    "CC4": 1771,
+    "CBout": 2024,
+    "BB0": 2024,
+    "BB1": 2024,
+    "BB2": 2024,
+    "BB3": 2024,
+    "BB4": 2024,
+    "BB5": 1771,
+    "BB6": 2024,
+    "BB7": 1771,
+    "BB8": 2024
+   },
+   "intersection_with_sextet_classes": {
+    "AA": 0,
+    "AC": 1771,
+    "AB": 1771,
+    "CC0": 1771,
+    "CC2": 1771,
+    "CC4": 1771,
+    "CBout": 0,
+    "BB0": 0,
+    "BB1": 0,
+    "BB2": 0,
+    "BB3": 0,
+    "BB4": 0,
+    "BB5": 1771,
+    "BB6": 0,
+    "BB7": 1771,
+    "BB8": 0
+   }
+  },
+  "M3": {
+   "definition": "octad-profile census: the 15 pairwise-union octads of the canonical sextet measured at the octad points chi_O",
+   "sampled": [
+    [
+     "0x149f",
+     8,
+     1,
+     false
+    ],
+    [
+     "0x82402f",
+     8,
+     1,
+     false
+    ],
+    [
+     "0x400a4f",
+     8,
+     1,
+     false
+    ]
+   ],
+   "note": "full 15-octad census per sextet x 1771 sextets is Gamma-reduced to the canonical sextet by equivariance"
+  }
+ },
+ "errata": [
+  {
+   "id": "ERR-VP-1",
+   "claim": "Void-Complex Protocol v1 stated |M24| = 311,351,040 as a literature anchor",
+   "correction": "|M24| = 244,823,040 = 2^10 * 3^3 * 5 * 7 * 11 * 23 (certified here by Schreier-Sims exact order VP-D3)",
+   "status": "fixed in protocol v1.1"
+  }
+ ],
+ "checks": [
+  {
+   "id": "VP-A1",
+   "claim": "g(x) = x^11+x^10+x^6+x^5+x^4+x^2+1 divides x^23+1 over F2 (cyclic [23,12,7] Golay construction; reciprocal-QR labeling chosen for sourced-generator compatibility)",
+   "class": "CERT",
+   "scope": "exact F2 polynomial division",
+   "pass": true
+  },
+  {
+   "id": "VP-A2",
+   "claim": "cyclic code has 4096 words",
+   "class": "EXH",
+   "scope": "all 2^12 information words",
+   "pass": true
+  },
+  {
+   "id": "VP-A3",
+   "claim": "weight enumerator = {0:1, 8:759, 12:2576, 16:759, 24:1}",
+   "class": "EXH",
+   "scope": "all 4096 codewords",
+   "pass": true
+  },
+  {
+   "id": "VP-A4",
+   "claim": "G24 self-dual (GG^T = 0 over F2)",
+   "class": "EXH",
+   "scope": "144 basis pairs",
+   "pass": true
+  },
+  {
+   "id": "VP-A5",
+   "claim": "759 octads",
+   "class": "EXH",
+   "scope": "weight-8 codewords",
+   "pass": true
+  },
+  {
+   "id": "VP-A6",
+   "claim": "octads form S(5,8,24): every 5-subset in exactly one octad",
+   "class": "EXH",
+   "scope": "42,504 five-subsets",
+   "pass": true
+  },
+  {
+   "id": "VP-B1",
+   "claim": "type-a pool = 1,104 vectors",
+   "class": "EXH",
+   "scope": "C(24,2) x 4",
+   "pass": true
+  },
+  {
+   "id": "VP-B2",
+   "claim": "type-c pool = 97,152 = 759 x 128 (even minus-sign patterns)",
+   "class": "EXH",
+   "scope": "759 octads x 128 sign patterns",
+   "pass": true
+  },
+  {
+   "id": "VP-B3",
+   "claim": "type-b pool = 98,304 = 24 x 2 x 2048",
+   "class": "EXH",
+   "scope": "24 x 2 x |codewords containing i0|",
+   "pass": true
+  },
+  {
+   "id": "VP-B4",
+   "claim": "row-HNF basis of span(a u c_plus) has 24 rows",
+   "class": "CERT",
+   "scope": "1,863 generators, pure-integer xgcd HNF",
+   "pass": true
+  },
+  {
+   "id": "VP-B5",
+   "claim": "det span(a u c_plus) = 2^37 exactly (the even sublattice)",
+   "class": "CERT",
+   "scope": "Bareiss determinant",
+   "pass": true
+  },
+  {
+   "id": "VP-B6",
+   "claim": "adding one odd minimal vector gives 24 rows",
+   "class": "CERT",
+   "scope": "index-2 extension",
+   "pass": true
+  },
+  {
+   "id": "VP-B7",
+   "claim": "det Lx = 2^36 exactly  =>  Lambda = Lx/sqrt(8) is unimodular",
+   "class": "CERT",
+   "scope": "Bareiss determinant; det(Lambda) = 2^36 / 8^12 = 1",
+   "pass": true
+  },
+  {
+   "id": "VP-B8",
+   "claim": "Gram diagonal divisible by 16 and all entries by 8  =>  Lambda = Lx/sqrt(8) is even and integral",
+   "class": "CERT",
+   "scope": "24x24 Gram entries of the HNF basis",
+   "pass": true
+  },
+  {
+   "id": "VP-B10",
+   "claim": "adjugate certificate: ADJ @ B = det * I (exact)",
+   "class": "CERT",
+   "scope": "24x24 identity check",
+   "pass": true
+  },
+  {
+   "id": "VP-C1",
+   "claim": "union of pools has 196,560 rows",
+   "class": "EXH",
+   "scope": "1104 + 97152 + 98304",
+   "pass": true
+  },
+  {
+   "id": "VP-C2",
+   "claim": "all 196,560 pool vectors are lattice vectors of Lx",
+   "class": "CERT",
+   "scope": "196,560 membership tests (v.ADJ == 0 mod 2^36)",
+   "pass": true
+  },
+  {
+   "id": "VP-C3",
+   "claim": "the 196,560 pool vectors are pairwise distinct",
+   "class": "EXH",
+   "scope": "set cardinality",
+   "pass": true
+  },
+  {
+   "id": "VP-C4",
+   "claim": "every pool vector has norm^2 = 32 (norm 4 in Lambda)",
+   "class": "EXH",
+   "scope": "196,560 norm computations",
+   "pass": true
+  },
+  {
+   "id": "VP-C5",
+   "claim": "theta argument: N2 >= 196,560 (measured) forces a = -720, N1 = 0 (no roots), N2 = 196,560 exactly; min norm of Lambda = 4; by CS uniqueness (sourced) Lambda is the Leech lattice",
+   "class": "THM",
+   "scope": "E4^3 = 1 + 720q + 179280q^2 + ...; Delta = q - 24q^2 + 196632q^3 - ...",
+   "pass": true
+  },
+  {
+   "id": "VP-D1",
+   "claim": "rho (23-cycle, fixes coordinate 23) permutes the 4096 codewords: rho in Aut(G24)",
+   "class": "EXH",
+   "scope": "all 4096 codewords",
+   "pass": true
+  },
+  {
+   "id": "VP-D2",
+   "claim": "mu: i -> 2i mod 23 permutes the codewords (QR multiplier)",
+   "class": "EXH",
+   "scope": "all 4096 codewords",
+   "pass": true
+  },
+  {
+   "id": "VP-D3",
+   "claim": "certified permutation group: exact order = 244823040 (Schreier-Sims); every generator preserves the 759-octad set; target |M24| = 244,823,040 = 2^10*3^3*5*7*11*23; generators: rho, mu + 2 accepted candidates; 4 total",
+   "class": "CERT",
+   "scope": "octad-preservation (759 checks/generator) + exact chain order",
+   "pass": true
+  },
+  {
+   "id": "VP-D4",
+   "claim": "13 sign-flip generators (12 codeword supports + global minus) are lattice automorphisms: diag(eps) maps the 24 basis rows into Lx",
+   "class": "CERT",
+   "scope": "13 x 24 basis images",
+   "pass": true
+  },
+  {
+   "id": "VP-D5",
+   "claim": "the 13 sign-flip supports generate exactly G24 under XOR (4096 supports) => certified diagonal sign group has order 2^12",
+   "class": "EXH",
+   "scope": "2^13 XOR-span",
+   "pass": true
+  },
+  {
+   "id": "VP-E0",
+   "claim": "Cauchy-Schwarz bound: vectors with norm^2 >= 64 satisfy dist^2(c,v) >= (8-4)^2 = 16 for every deep center (|c|^2 = 16), so only norms 32 and 48 need explicit checks",
+   "class": "THM",
+   "scope": "(|v|-|c|)^2 >= 16 iff |v| >= 8; Lx norms are 32,48,64,... (even Lambda norms 4,6,8,...)",
+   "pass": true
+  },
+  {
+   "id": "VP-E1",
+   "claim": "type-a pool is a single Gamma-orbit (1,104 vectors)",
+   "class": "CERT",
+   "scope": "BFS orbit under the certified generators",
+   "pass": true
+  },
+  {
+   "id": "VP-E2",
+   "claim": "type-c pool is a single Gamma-orbit (97,152 vectors)",
+   "class": "CERT",
+   "scope": "BFS orbit",
+   "pass": true
+  },
+  {
+   "id": "VP-E3",
+   "claim": "type-b pool is a single Gamma-orbit (98,304 vectors)",
+   "class": "CERT",
+   "scope": "BFS orbit",
+   "pass": true
+  },
+  {
+   "id": "VP-E4",
+   "claim": "sourced table: 23 rooted Niemeier types with Coxeter numbers 2,3,4,5,6,6,7,8,9,10,10,12,12,13,14,16,18,18,22,25,30,30,46 (Wikipedia 'Niemeier lattice', consistent with SPLAG Table 16.1)",
+   "class": "DEF",
+   "scope": "literature anchor [W]",
+   "pass": true
+  },
+  {
+   "id": "VP-E5",
+   "claim": "extended diagrams built for all 23 sourced types: |nodes| = 24 + #components and the derived marks sum to the Coxeter number per component (exact derivation from explicit root systems)",
+   "class": "CERT",
+   "scope": "23 types; cross-validates the sourced Coxeter numbers [W]",
+   "pass": true
+  },
+  {
+   "id": "VP-F1",
+   "claim": "d = 2 census: 16 candidate classes; deep holes found = ['AA', 'AC', 'AB', 'CC0', 'CC2', 'CC4', 'CBout', 'BB0', 'BB1', 'BB2', 'BB3', 'BB4', 'BB5', 'BB6', 'BB7', 'BB8']",
+   "class": "EXH",
+   "scope": "all orthogonal-pair invariant classes",
+   "pass": true
+  },
+  {
+   "id": "VP-G1",
+   "claim": "-8-pair degrees constant per pool (by the certified pool transitivity): d_a = 47104, d_c = 47104, d_b = 47104 => P(-8 pairs) = 9258762240",
+   "class": "CERT",
+   "scope": "3 x 196,560 exact dot products + pool orbits",
+   "pass": true
+  },
+  {
+   "id": "VP-G2",
+   "claim": "norm-48 shell identity: tau (representations per norm-48 vector) homogeneous on 3 type-combination samples (tau = [552, 552, 552]); P(-8) = 9258762240; modular-form count N3 = E4^3 - 720*Delta at q^4 = 16773120; identity P = tau * N3: True",
+   "class": "EMP+THM",
+   "scope": "design-identity x modular-form x pair-census triple cross-check",
+   "pass": true
+  },
+  {
+   "id": "VP-G3",
+   "claim": "coset bridge (measured): the F2-span S_c of the 759 octad-vector classes alpha(2 chi_O) mod 2 in Lx/2Lx has rank 23 (NOT the 12-dim code - the naive bridge is refuted); the code image under Phi is G24 by construction (alpha(sum e_i b_i) = e); 2048 of 4096 codeword labels lie in S_c; missing pivot bits = [0]",
+   "class": "CERT",
+   "scope": "F2 Gaussian rank of 759 labels; membership of all 4096 codewords",
+   "pass": true
+  },
+  {
+   "id": "VP-G4",
+   "claim": "syndrome map annihilates the code",
+   "class": "EXH",
+   "scope": "4096 codewords",
+   "pass": true
+  },
+  {
+   "id": "VP-G5",
+   "claim": "1,771 weight-4 cosets (sextets): the 10,626 weight-4 words fall into 1,771 syndrome classes of exactly 6 leaders each",
+   "class": "EXH",
+   "scope": "C(24,4) = 10,626 words",
+   "pass": true
+  },
+  {
+   "id": "VP-H1",
+   "claim": "M1 verdict: the 6 leader-lift points of the canonical sextet have phi^2 = [(400, 4), (560, 4), (1088, 4), (8432, 4), (1322132029408, 4), (1323387949520, 4)] (deep at 16: False)",
+   "class": "EXH",
+   "scope": "6 deep_verify runs on the certified leader lifts",
+   "pass": true
+  },
+  {
+   "id": "VP-G6",
+   "claim": "dual basis: 12 preimages d_i with syn(d_i) = e_i (syndrome map surjective with certified right-inverse)",
+   "class": "CERT",
+   "scope": "F2 elimination on the 24 syndrome columns",
+   "pass": true
+  },
+  {
+   "id": "VP-H2",
+   "claim": "M2 verdict: deep-hole syndrome orbits (sizes {'AA': 2024, 'AC': 1771, 'AB': 1771, 'CC0': 1771, 'CC2': 1771, 'CC4': 1771, 'CBout': 2024, 'BB0': 2024, 'BB1': 2024, 'BB2': 2024, 'BB3': 2024, 'BB4': 2024, 'BB5': 1771, 'BB6': 2024, 'BB7': 1771, 'BB8': 2024}) vs the 1,771 sextet classes; total intersections = 12397",
+   "class": "EXH",
+   "scope": "syndrome-orbit BFS under the certified M24 action",
+   "pass": true
+  },
+  {
+   "id": "VP-H3",
+   "claim": "the certified M24 (order 244823040) acts on the 1,771 sextet classes with orbit size 1771 (TRANSITIVE - one orbit)",
+   "class": "CERT",
+   "scope": "syndrome-orbit BFS",
+   "pass": true
+  },
+  {
+   "id": "VP-H4",
+   "claim": "M3 census: the union octads sit at phi^2 = [(8, 1)] at the octad points chi_O (deep = 16: False)",
+   "class": "EXH",
+   "scope": "3 sampled union octads of the canonical sextet",
+   "pass": true
+  },
+  {
+   "id": "VP-H5",
+   "claim": "census equivariance: phi^2(gamma c) = 16 for the verified deep hole under 3 certified generators",
+   "class": "CERT",
+   "scope": "3 deep_verify runs",
+   "pass": true
+  }
+ ],
+ "group": {
+  "order": 244823040,
+  "n_gens": 4,
+  "is_full_M24": true
+ },
+ "sourced": {
+  "deep_hole_classification": "23 deep-hole orbits <-> 23 rooted Niemeier lattices [Borcherds Cor 2.7.2; CPS 1982]",
+  "hole_count": "307 hole types = 23 deep + 284 shallow [CS Cellular Structure]",
+  "covering_radius": "R(Lambda_24) = sqrt(2) in min-norm-4 normalization (= 16 in Lx scale) [CPS 1982]",
+  "niemeier_types": [
+   [
+    "A1^24",
+    2
+   ],
+   [
+    "A2^12",
+    3
+   ],
+   [
+    "A3^8",
+    4
+   ],
+   [
+    "A4^6",
+    5
+   ],
+   [
+    "A5^4D4",
+    6
+   ],
+   [
+    "D4^6",
+    6
+   ],
+   [
+    "A6^4",
+    7
+   ],
+   [
+    "A7^2D5^2",
+    8
+   ],
+   [
+    "A8^3",
+    9
+   ],
+   [
+    "A9^2D6",
+    10
+   ],
+   [
+    "D6^4",
+    10
+   ],
+   [
+    "E6^4",
+    12
+   ],
+   [
+    "A11D7E6",
+    12
+   ],
+   [
+    "A12^2",
+    13
+   ],
+   [
+    "D8^3",
+    14
+   ],
+   [
+    "A15D9",
+    16
+   ],
+   [
+    "A17E7",
+    18
+   ],
+   [
+    "D10E7^2",
+    18
+   ],
+   [
+    "D12^2",
+    22
+   ],
+   [
+    "A24",
+    25
+   ],
+   [
+    "D16E8",
+    30
+   ],
+   [
+    "E8^3",
+    30
+   ],
+   [
+    "D24",
+    46
+   ]
+  ]
+ },
+ "bridge": {
+  "rank_S_c": 23,
+  "missing_pivots": [
+   0
+  ],
+  "codewords_in_S_c": 2048,
+  "complement_vector": "0x1"
+ },
+ "configuration": {
+  "choice": "the certified Thread-B integer model Lx (sqrt(8)-scaled) with the HNF basis coordinate-labeling for the coset bridge",
+  "rationale": "reuses the 60/60 certified chain; no new geometry; the bridge test (VP-G3) certifies the code sits inside Lx/2Lx exactly as the octad-vector classes"
+ }
+}

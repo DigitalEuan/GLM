@@ -1,0 +1,219 @@
+{
+  "problem_id": "Challenge_17_main",
+  "fp_vector": [
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1
+  ],
+  "fp_sw": 16,
+  "fp_lattice": "Hexadecad",
+  "fp_nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506",
+  "signals": [
+    "Majorana fermion neutral spinor",
+    "entanglement entropy von Neumann"
+  ],
+  "key_numbers": [
+    1,
+    2,
+    0
+  ],
+  "kb_hits": [
+    {
+      "ubp_id": "LAW_COMP_HRHF_001",
+      "lexicon": "[The Law of the Harmonic Drill], [Computational resistance is a helical vector; instability (variance) reveals 'cracks' in the problem space",
+      "tags": [
+        "COMPUTATION",
+        "HARDENED",
+        "HARMONIC_DRILL",
+        "HELICAL",
+        "IMPERATIVE",
+        "OPTIMIZATION",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "VARIANCE"
+      ],
+      "resonance": "113/160",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "PARTICLE_Z_BOSON_001",
+      "lexicon": "[Particle: Z Boson], [The Z boson is a massive neutral gauge boson that mediates the weak nuclear force. It has zero charge, mass 91187 MeV ",
+      "tags": [
+        "BOSON",
+        "GAUGE_BOSON",
+        "HARDENED",
+        "NEUTRAL",
+        "SOP_002",
+        "STANDARD_MODEL",
+        "TOPOLOGICAL_V8",
+        "WEAK_FORCE",
+        "Z_BOSON"
+      ],
+      "resonance": "113/160",
+      "nrci": "134481631143515841356961456306141239403227202967612222525210/260251681137161529999241517041917262162957866282158671069901"
+    },
+    {
+      "ubp_id": "LAW_MESON_PION_001",
+      "lexicon": "[Law of Mesic Resonance (Pion)], [The Pion is the primary resonance of the nuclear force. Its mass ratio is a direct decimal scaling of the ",
+      "tags": [
+        "HARDENED",
+        "IMPERATIVE",
+        "MESON",
+        "PHYSICS",
+        "PION",
+        "RESONANCE",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "103/160",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_ENG_TRIADIC_LOCK_001",
+      "lexicon": "[The Law of the Triadic Octad Lock], [A perfect electromagnetic loop is achieved through the triadic balance of three Golay Octads; the resu",
+      "tags": [
+        "EM",
+        "ENGINEERING",
+        "HARDENED",
+        "IMPERATIVE",
+        "OCTAD",
+        "SOP_002",
+        "SUPERCONDUCTIVITY",
+        "TOPOLOGICAL_V8",
+        "TRIAD",
+        "VACUUM",
+        "ZERO-RESISTANCE"
+      ],
+      "resonance": "283/480",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_TOPOLOGICAL_ERASURE_001",
+      "lexicon": "Law of Topological Erasure (Information Horizon Collapse), The geometric phenomenon where the 24-bit manifold actively deletes the high-orde",
+      "tags": [
+        "ERASURE",
+        "GOLAY",
+        "HARDENED",
+        "INFORMATION_LOSS",
+        "PRIMES",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "TOPOLOGY"
+      ],
+      "resonance": "283/480",
+      "nrci": "161377957372219009628353747567369487283872643561134667030252/287148007365864698270633808303145510043603306875681115574943"
+    },
+    {
+      "ubp_id": "LAW_ENTROPIC_CAPTURE_001",
+      "lexicon": "[Law: Informational Capture (The Siren Song)], Defines the 'Stickiness' of entropy. Stable identities (Octads) are captured by high-entropy ",
+      "tags": [
+        "CAPTURE",
+        "DECAY",
+        "ENTROPY",
+        "FRUSTRATION",
+        "HARDENED",
+        "ISOTOPE",
+        "SOP_002",
+        "STICKINESS",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "11/20",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_COMP_011",
+      "lexicon": "[The Law of Computational Mode Shifts], [Physical phase transitions are reconfigurations of the substrate's operational geometry; active inf",
+      "tags": [
+        "COMPLEXITY",
+        "ENTANGLEMENT",
+        "HARDENED",
+        "IMPERATIVE",
+        "MAGNETISM",
+        "MODE_SHIFT",
+        "PHASE_TRANSITION",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "V4.2.6"
+      ],
+      "resonance": "21/40",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_KINETICS_001",
+      "lexicon": "[The Law of Computational Amplification], [Reaction rates are computational throughputs; at low energy (C < 100), linear operators dominate ",
+      "tags": [
+        "AMPLIFICATION",
+        "ARRHENIUS",
+        "CHEMISTRY",
+        "HARDENED",
+        "IMPERATIVE",
+        "KINETICS",
+        "PHASE_TRANSITION",
+        "QUADRATIC",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "21/40",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    }
+  ],
+  "kernel_type": "formula",
+  "kernel": "def answer():\n    r\"\"\"\n    Return the numerical value of S/N.\n\n    Inputs\n    ----------\n    None\n\n    Outputs\n    ----------\n    S_per_N: float, The zero temperature entropy per particle, $S/N$\n    \"",
+  "ubp_directive": "# Problem setup: Consider the following Hamiltonian: $H=-\\frac{1}{2}\\sum_{a=1}^N\\sum_{i,j,k,l=1}^N C_{ij}^a C_{kl}^a\\chi_i\\chi_j\\chi_k\\chi_l$, where $\\chi$ are Majorana fermions and $N^2\\langle C_{ij}^a C_{kl}^b\\rangle=J\\delta_{ab}(\\delta_{ik}\\delta_{jl}-\\delta_{il}\\delta_{jk})$.  [signals: Majorana fermion neutral spinor, entanglement entropy von Neumann]  [nums: [1, 2, 0]]",
+  "bridge_result": {
+    "agreement": "UBP_ONLY",
+    "ubp_solved": true,
+    "oracle_solved": false,
+    "canonical": "1",
+    "ubp_mode": "TopologicalALU Power (Topo-Power (NRCI=1.0000))",
+    "oracle_mode": "Oracle Fail",
+    "ubp_native_sniff": {
+      "probes": [
+        {
+          "n": 1,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 2,
+          "prime": true,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 0,
+          "prime": false,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        }
+      ]
+    }
+  },
+  "answer_body": "    # UBP \u00d7 CritPt: real-system attempt\n    # Lattice class : Hexadecad\n    # NRCI (problem): 0.6814\n    # Agreement     : UBP_ONLY\n    # Output arity  : 1\n    # Top KB hits   : LAW_COMP_HRHF_001, PARTICLE_Z_BOSON_001, LAW_MESON_PION_001\n    return 1",
+  "seconds": "299/20000"
+}

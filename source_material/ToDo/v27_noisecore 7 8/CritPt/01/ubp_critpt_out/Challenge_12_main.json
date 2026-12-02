@@ -1,0 +1,188 @@
+{
+  "problem_id": "Challenge_12_main",
+  "fp_vector": [
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1
+  ],
+  "fp_sw": 16,
+  "fp_lattice": "Hexadecad",
+  "fp_nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506",
+  "signals": [],
+  "key_numbers": [
+    1,
+    2,
+    3,
+    4,
+    34,
+    23,
+    12,
+    13
+  ],
+  "kb_hits": [
+    {
+      "ubp_id": "LAW_UNIFIED_FIELD_001",
+      "lexicon": "[The Law of the Unified Noumenon], [The Unified Field is the zero-tension state of the substrate (The Noumenon); all fundamental forces are ",
+      "tags": [
+        "HARDENED",
+        "IMPERATIVE",
+        "NOUMENON",
+        "PHYSICS",
+        "SOP_002",
+        "SYMMETRY",
+        "TOE",
+        "TOPOLOGICAL_V8",
+        "UNIFICATION"
+      ],
+      "resonance": "119/160",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_ENG_TRIADIC_LOCK_001",
+      "lexicon": "[The Law of the Triadic Octad Lock], [A perfect electromagnetic loop is achieved through the triadic balance of three Golay Octads; the resu",
+      "tags": [
+        "EM",
+        "ENGINEERING",
+        "HARDENED",
+        "IMPERATIVE",
+        "OCTAD",
+        "SOP_002",
+        "SUPERCONDUCTIVITY",
+        "TOPOLOGICAL_V8",
+        "TRIAD",
+        "VACUUM",
+        "ZERO-RESISTANCE"
+      ],
+      "resonance": "23/32",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_INTERFACE_ADDRESS_001",
+      "lexicon": "[Law of Fractal Phase Lock], [Perfect resonance (R=1.0) is achieved when the command frequency is tuned to the fractal address (n) of the ta",
+      "tags": [
+        "FRACTAL",
+        "HARDENED",
+        "IMPERATIVE",
+        "INTERFACE",
+        "PHASE_LOCK",
+        "PHI",
+        "RESONANCE",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "VERIFIED"
+      ],
+      "resonance": "23/32",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_HYBRID_STEREOSCOPY_002",
+      "lexicon": "[The Law of Hybrid Stereoscopy (Myo Oo Refinement)], The integration of the 29-channel NCC spectral map with the 24-bit UBP spatial core. Th",
+      "tags": [
+        "BARYON_BASE",
+        "GEAR_RATIO",
+        "HARDENED",
+        "NCC",
+        "PARTICLE_PHYSICS",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "UNIFICATION"
+      ],
+      "resonance": "23/32",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    }
+  ],
+  "kernel_type": "formula",
+  "kernel": "import sympy as sp\n\nt, k_12, k_13, k_23, k_34, N, q = sp.symbols('t k_{12} k_{13} k_{23} k_{34} N q')\n\ndef answer(t, k_12, k_13, k_23, k_34, N, q):\n    r\"\"\"\n    Return the expression of the phase betw",
+  "ubp_directive": "  # Problem setup: Consider $Z_N$ ($N$ is any integer) parafermion zero-mode operators on four sites $\\alpha_i$ with $i=1,2,3,4$ and a four-stage tunneling process described by  $ H_{34}\\rightarrow H_{23} \\rightarrow H_{12}\\rightarrow H_{13}\\rightarrow H_{34}, $  where $ H_{ij}=t  [nums: [1, 2, 3, 4, 34, 23, 12, 13]]",
+  "bridge_result": {
+    "agreement": "ORACLE_ONLY",
+    "ubp_solved": false,
+    "oracle_solved": true,
+    "canonical": "Eq(y(x), C1 + Z_N*x)",
+    "ubp_mode": null,
+    "oracle_mode": "Oracle SymPy (ODE)",
+    "ubp_native_sniff": {
+      "probes": [
+        {
+          "n": 1,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 2,
+          "prime": true,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 3,
+          "prime": true,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 4,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 34,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 23,
+          "prime": true,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 12,
+          "prime": false,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 13,
+          "prime": true,
+          "sw": 8,
+          "lattice": "Octad",
+          "nrci": "403444893430547524070884368918423718209681608902836667575630/529214943424193212713164429654199740969412272217383116120321"
+        }
+      ]
+    }
+  },
+  "answer_body": "    # UBP \u00d7 CritPt: real-system attempt\n    # Lattice class : Hexadecad\n    # NRCI (problem): 0.6814\n    # Agreement     : ORACLE_ONLY\n    # Output arity  : 1\n    # Top KB hits   : LAW_UNIFIED_FIELD_001, LAW_ENG_TRIADIC_LOCK_001, LAW_INTERFACE_ADDRESS_001\n    import sympy as sp\n    return sp.sympify('Eq(y(x), C1 + Z_N*x)')",
+  "seconds": "37857/500000"
+}

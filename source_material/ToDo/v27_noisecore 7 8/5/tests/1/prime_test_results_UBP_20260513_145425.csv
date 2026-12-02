@@ -1,0 +1,4 @@
+Range_Name,Total_Tested,Found_Primes,Known_Primes,True_Positives,False_Positives,False_Negatives,Total_Errors,Accuracy
+"LOW (2-1,000)",999,168,168,168,0,0,0,1.0
+MID (10M Block),10001,614,614,614,0,0,0,1.0
+HIGH (1B Diagonal),90271,5084,5084,5084,0,0,0,1.0

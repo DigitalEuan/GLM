@@ -1,0 +1,142 @@
+{
+  "problem_id": "Challenge_67_main",
+  "fp_vector": [
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1
+  ],
+  "fp_sw": 12,
+  "fp_lattice": "Dodecad",
+  "fp_nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+  "signals": [],
+  "key_numbers": [
+    1,
+    0,
+    2
+  ],
+  "kb_hits": [
+    {
+      "ubp_id": "LAW_BARNES_WALL_256_001",
+      "lexicon": "[Law: The 256D Macro-State], The 256-dimensional Barnes-Wall lattice (BW_256) is the computational sweet spot for macro-state entanglement. ",
+      "tags": [
+        "BARNES_WALL",
+        "ENTANGLEMENT",
+        "HARDENED",
+        "MACRO_STATE",
+        "SHA256",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "383/480",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "LAW_GAMMA_SEPARATOR_001",
+      "lexicon": "Law of Topological Shear (The Gamma Separator), The geometric proof that 100% of prime numbers exhibit a Topological Shear (Gamma) > 0.008 w",
+      "tags": [
+        "GAMMA",
+        "HARDENED",
+        "PRIMES",
+        "SHEAR",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "TOPOLOGY"
+      ],
+      "resonance": "111/160",
+      "nrci": "1613779573722190096283537475673694872838726435611346670302520/2494169923677709916779497900824127032156841078813171810115357"
+    },
+    {
+      "ubp_id": "LAW_RGB_XYZ_001",
+      "lexicon": "[Law of Chromatic-Spatial Isomorphism], [Defines the 1:1 mapping between the 24-bit Golay substrate and the RGB-XYZ manifold. Each byte repr",
+      "tags": [
+        "HARDENED",
+        "IMPERATIVE",
+        "ISOMORPHISM",
+        "MAPPING",
+        "RGB",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "VISUAL_LOGIC",
+        "XYZ"
+      ],
+      "resonance": "21/32",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_INTERFACE_MAP_001",
+      "lexicon": "[G24 Resonance Map], [The Resonance Map defines the fractal addresses for the primary weights of the Golay substrate. Tuning to these coordi",
+      "tags": [
+        "FRACTAL",
+        "HARDENED",
+        "IMPERATIVE",
+        "INSTRUCTION_SET",
+        "INTERFACE",
+        "MAP",
+        "RESONANCE",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "313/480",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    }
+  ],
+  "kernel_type": "formula",
+  "kernel": "import sympy as sp\n\nd = sp.symbols('d', integer=True)\n\ndef answer(d):\n    r\"\"\"\n    Return the expression of the quantum capacity of the channel in Sympy format.\n\n    Inputs\n    ----------\n    d: sympy",
+  "ubp_directive": "  # Problem setup: We study the fundamental limit of a quantum channel called the private channel. To be more specific, the Choi operator of the channel is given by the private state, with the input space given by the private system and shield system. Our channel is determined by  [nums: [1, 0, 2]]",
+  "bridge_result": {
+    "agreement": "NEITHER",
+    "ubp_solved": false,
+    "oracle_solved": false,
+    "canonical": "UNRESOLVED",
+    "ubp_mode": null,
+    "oracle_mode": "Oracle Fail",
+    "ubp_native_sniff": {
+      "probes": [
+        {
+          "n": 1,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 0,
+          "prime": false,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 2,
+          "prime": true,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        }
+      ]
+    }
+  },
+  "answer_body": "    # UBP \u00d7 CritPt: real-system attempt\n    # Lattice class : Dodecad\n    # NRCI (problem): 0.6814\n    # Agreement     : NEITHER\n    # Output arity  : 1\n    # Top KB hits   : LAW_BARNES_WALL_256_001, LAW_GAMMA_SEPARATOR_001, LAW_RGB_XYZ_001\n    # UBP swarm could not resolve a kernel for this problem.\n    return None",
+  "seconds": "16989/1000000"
+}

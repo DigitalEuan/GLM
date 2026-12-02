@@ -1,0 +1,19 @@
+==============================================================================
+THE d = 23 PROTOCOL GATE
+==============================================================================
+  VERDICT: UNLOCKED.  All reproduction gates passed:
+    gate0: PASS
+    gateA: PASS
+    gateB: PASS
+    gateC: PASS
+    gateD: PASS
+  Per protocol, this rung flies the SMOKE certificate only
+  (one structured low-degree LP, no optimisation sweep); the full
+  hunt (SDPA-GMP class / exact rational SOS) is the next rung.
+
+  SMOKE CERTIFICATE (d=23, m=9, beta=1, kappa=2):
+    Delta_23 <= 28.515043   [exactly Sturm-certified]
+    bound square (exact rational): 1193787061450451968049040076802775776300759140619275998920358904409873486845641492652312760316736634738034586461543165678771605792540786225214995345338024329216000000000000000000/1468178296147786079926172932407903161537026160366679128372667456560547628648948758290613793667006214559435650692319057640059084485589981021504989287989239871574390332767540041
+    tripwire vs Lambda_23 achieved centre density (0.5): OK
+    full hunt: DEFERRED to the next rung, per protocol.
+GATE E VERDICT: UNLOCKED+SMOKED

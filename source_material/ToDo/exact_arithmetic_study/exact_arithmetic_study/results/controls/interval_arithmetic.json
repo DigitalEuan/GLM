@@ -1,0 +1,27 @@
+{
+ "logistic_interval": {
+  "initial_width": "1e-30",
+  "steps_to_vacuous_width>1": null,
+  "steps_feasible_exact_endpoints": 17,
+  "denominator_bits_at_stop": 6486741,
+  "analytic_extrapolation": "width grows ~4x/step (measured 4e-30 -> 1.7e-20 over 16 steps) -> width > 1 near step ~50; exact-endpoint rationals infeasible at step 17",
+  "widths_sampled": [
+   4e-30,
+   1.024e-27,
+   2.62144e-25,
+   6.7108864e-23,
+   1.7179869184e-20
+  ],
+  "verdict": "interval branch feasible only for a short window; wrapping/denominator growth make it vacuous before 250 steps"
+ },
+ "henon_interval": {
+  "steps_to_vacuous_width>1": null,
+  "steps_feasible_exact_endpoints": 17,
+  "denominator_bits_at_stop": 1568370,
+  "note": "same structure as logistic: exact-endpoint rationals infeasible long before the width is vacuous"
+ },
+ "gd_interval": {
+  "steps_until_interval_straddles_c": 64,
+  "verdict": "certified sign of gradient for the early window; exact branch already gives the closed form x_t = m^t x_0"
+ }
+}

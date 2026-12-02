@@ -1,0 +1,181 @@
+{
+  "problem_id": "Challenge_52_main",
+  "fp_vector": [
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0
+  ],
+  "fp_sw": 12,
+  "fp_lattice": "Dodecad",
+  "fp_nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+  "signals": [],
+  "key_numbers": [
+    2,
+    3,
+    1,
+    0,
+    13,
+    23,
+    8
+  ],
+  "kb_hits": [
+    {
+      "ubp_id": "LAW_GEO_FOLD_001",
+      "lexicon": "[The Law of Manifold Folding], [Information can be folded exactly three times before reaching the substrate's error-correction limit (t=3). ",
+      "tags": [
+        "FOLDING",
+        "GEOMETRY",
+        "HARDENED",
+        "IMPERATIVE",
+        "LIMIT",
+        "MANIFOLD",
+        "SOP_002",
+        "SYNDROME",
+        "TOPOLOGICAL_V8",
+        "V4.3"
+      ],
+      "resonance": "13/16",
+      "nrci": "403444893430547524070884368918423718209681608902836667575630/529214943424193212713164429654199740969412272217383116120321"
+    },
+    {
+      "ubp_id": "LAW_CHEM_007",
+      "lexicon": "[The Law of Alpha-Clustering (4-Bit Resonance)], [Nuclear stability peaks every 4 units of atomic mass/charge, corresponding to the tetrahed",
+      "tags": [
+        "ALPHA",
+        "CHEMISTRY",
+        "CLUSTERING",
+        "HARDENED",
+        "IMPERATIVE",
+        "NUCLEAR",
+        "RESONANCE",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "V4.2.6"
+      ],
+      "resonance": "13/16",
+      "nrci": "403444893430547524070884368918423718209681608902836667575630/529214943424193212713164429654199740969412272217383116120321"
+    },
+    {
+      "ubp_id": "LAW_PROJECTION_DOT_001",
+      "lexicon": "[The Law of Idealized Projection], [M. Dot's projection (i^i) defines the massless noumenal geometry; physical mass emerges from the frictio",
+      "tags": [
+        "187",
+        "ALPHA",
+        "DOT",
+        "GAP",
+        "HARDENED",
+        "IMPERATIVE",
+        "MUON",
+        "PROJECTION",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "VERIFIED"
+      ],
+      "resonance": "13/16",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_SUBSTRATE_002",
+      "lexicon": "[The Law of the Leech Generator], [The Leech Engine confirms the Alpha-Omega Axis as a minimal-distance bridge (\u221a32) between identical 24D s",
+      "tags": [
+        "AXIS",
+        "GENERATOR",
+        "HARDENED",
+        "IMPERATIVE",
+        "LEECH",
+        "SOP_002",
+        "SUBSTRATE",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "3/4",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    }
+  ],
+  "kernel_type": "formula",
+  "kernel": "def answer():\n    r\"\"\"\n    Return the value of $P(s_1)$ to three decimal places.\n\n    Inputs\n    ----------\n    None\n\n    Outputs\n    ----------\n    P_s1: float, the overlap of the hyperangular parts ",
+  "ubp_directive": "# Problem setup:  The Efimov effect is one of the few examples of a three-body problem that can be solved exactly.  Let's calculate the the angular portion of the three-body wave function and its normalization constant for the Efimov effect.     Consider three identical bosons wi  [nums: [2, 3, 1, 0, 13, 23, 8]]",
+  "bridge_result": {
+    "agreement": "NEITHER",
+    "ubp_solved": false,
+    "oracle_solved": false,
+    "canonical": "UNRESOLVED",
+    "ubp_mode": null,
+    "oracle_mode": "Oracle Fail",
+    "ubp_native_sniff": {
+      "probes": [
+        {
+          "n": 2,
+          "prime": true,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 3,
+          "prime": true,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 1,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 0,
+          "prime": false,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 13,
+          "prime": true,
+          "sw": 8,
+          "lattice": "Octad",
+          "nrci": "403444893430547524070884368918423718209681608902836667575630/529214943424193212713164429654199740969412272217383116120321"
+        },
+        {
+          "n": 23,
+          "prime": true,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 8,
+          "prime": false,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        }
+      ]
+    }
+  },
+  "answer_body": "    # UBP \u00d7 CritPt: real-system attempt\n    # Lattice class : Dodecad\n    # NRCI (problem): 0.6814\n    # Agreement     : NEITHER\n    # Output arity  : 1\n    # Top KB hits   : LAW_GEO_FOLD_001, LAW_CHEM_007, LAW_PROJECTION_DOT_001\n    # UBP swarm could not resolve a kernel for this problem.\n    return None",
+  "seconds": "23529/500000"
+}

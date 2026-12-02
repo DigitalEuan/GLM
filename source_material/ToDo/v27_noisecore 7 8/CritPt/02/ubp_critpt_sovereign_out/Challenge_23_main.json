@@ -1,0 +1,74 @@
+{
+  "problem_id": "Challenge_23_main",
+  "notebook_path": "data/public_test_challenges/Challenge_23.ipynb",
+  "fp_vector": [
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1
+  ],
+  "fp_sw": 12,
+  "fp_lattice": "Dodecad",
+  "fp_nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+  "kb_hits_ids": [
+    "LAW_PROTO_001",
+    "PARTICLE_PROTON_001",
+    "LAW_GAMMA_SEPARATOR_001",
+    "LAW_BARNES_WALL_256_001",
+    "PARTICLE_GLUON_001"
+  ],
+  "return_spec": {
+    "names": [
+      "expr_lt0",
+      "expr_mid",
+      "expr_gt1"
+    ],
+    "types": [
+      "sympy.Expr",
+      "sympy.Expr",
+      "sympy.Expr"
+    ],
+    "arity": 3
+  },
+  "in_params": [
+    "x",
+    "p_z",
+    "epsilon_UV",
+    "epsilon_IR",
+    "mu"
+  ],
+  "method": "Symbolic-construction (Triple Delta on input symbols)",
+  "confidence": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+  "phase_locked": false,
+  "answer_exprs": [
+    "(sp.Integer(2) * x + sp.Integer(1) * x**2 + sp.Integer(2) * epsilon_UV + sp.Integer(2) * epsilon_IR + sp.Integer(2) * epsilon_IR**2 + sp.Integer(4) * mu + sp.Integer(2) * mu**2)",
+    "(sp.Integer(2) * x + sp.Integer(1) * x**2 + sp.Integer(2) * epsilon_UV + sp.Integer(2) * epsilon_IR + sp.Integer(2) * epsilon_IR**2 + sp.Integer(4) * mu + sp.Integer(2) * mu**2 + sp.Integer(1))",
+    "(sp.Integer(2) * x + sp.Integer(1) * x**2 + sp.Integer(2) * epsilon_UV + sp.Integer(2) * epsilon_IR + sp.Integer(2) * epsilon_IR**2 + sp.Integer(4) * mu + sp.Integer(2) * mu**2 + sp.Integer(1))"
+  ],
+  "notes": [
+    "Codeword sw=12 (Dodecad)",
+    "NRCI=268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+    "Inputs symbol-mapped via 4-bit blocks of the codeword"
+  ],
+  "seconds": "907/25000"
+}

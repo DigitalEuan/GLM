@@ -1,0 +1,67 @@
+Did the First Principles task provide us any insight to assist with this overall ubp-constants-study? I have pasted below my glm3_paper.py paper/script where I am using "MOG-cubes" (10 in the space around the lattice) to deterministically encode meaning about a subject like the work 'hot' (in our case we could say the Subject is Pi, Phi or e) - to capture "meaning" I have to have multiple mog-cubes and move them with Monster mathematics which appears to be the motion instructions like rotate, scale and move -/+ in that space (basically the same **operations** of Pi, Phi and e) - I bring this in as I feel we are doing something similar here - seeing the projection of this "higher dimensional" space or the "Subject Objects" in that space, so I wonder if we can determine what the "higher dimensional" attributes and determined information required to project Pi. Phi or e are - all of the preferably, one at a Time then together, then multiplied as in the previous investigations. I can see a larger Subject Object that has higher dimensional dynamics (like movement as I interpret it) projecting down to that lattice level where we have lost the full information about the **whole** Subject Object and what it is **doing through Time** - this is **why** they are infinite and "transcendental" perhaps. Can we investigate this fully with First Principles and Lean4 mathematics? - if so how?
+
+====
+
+How do I now run a study to do the best possible to answer the following questions and points?
+
+## The suggested 'How I would build it in Lean, in order' does sound reasonable but a small step. the part 'trdeg ℚ(π, e), which is 1 or 2' would be 1 then 2 then neither if it is Mod2.
+
+## Numerical coincidences, have the application of showing me where the system needs development and how to apply it in practice, so the "trouble" any study gets into is perfect for development when correctly recorded.
+
+## Co₀ and M₂₄ are finite groups acting linearly on the lattice - I am using Co₀ in the GLM as that provides the "chain of levels" link required to join the lattice and start exploring it - this is because the have "eigenvalue" is that correct?
+
+## 1. 
+Lattice Shear **is** the multiplication? - 'Fiber multiplication'?
+
+## 2. 
+'flow' is this Time but in operational or binary steps? perhaps they may have levels like our computational steps, lattice steps, monster steps - and further up the "chain of levels", each would likely have "shortcuts" available at certain locations, costing less to skip over rather than take the "correct" path - like with 3D you could swing across the geometric space we can use a "swing" across higher dimensional spaces also. I think this is relevant:
+/-!
+# The cost quanta of the tile calculus
+
+The tile method prices operations in a single quantum `Q`.  This file fixes
+that quantum and proves the two facts about it that the rest of the
+development uses:
+
+* `Y`, `Q` — the read quantum `Y = 1/(π + 2/π)` and the activation quantum
+  `Q = Y + 1/8`, both positive (`Y_pos`, `Q_pos`);
+* `readCost_le_amgm`, `Y_lt_amgm` — the read cost is capped at `1/(2√2)` by
+  AM–GM, with equality only at `Π = √2`, and `Y` is strictly below the cap;
+* `nrci_calibrated`, `nrci_ladder`, `nrci_cal_strictAnti` — with the budget
+  calibrated to `B = 8Q`, the coherence index of a weight-`n` tile is
+  `8/(8+n)` whatever `Q` is, giving the ladder `1, 1/2, 2/5, 1/3, 1/4` at the
+  weights `0, 8, 12, 16, 24` of the Golay code, strictly decreasing in weight.
+
+Nothing below depends on the particular value of `Q`; `Tax.lean` uses only
+`Q_pos`.
+-/
+
+## 3. 
+A continuous one-parameter rotation, and its period - could be a number and it's decimals, like a clock/Mod2 rotation with the decimals counting actual periods infinitely.
+π is "Rotation" but not the optimal one, it has an infinite Fiber over it. 'ObserverY.lean' which is in this project already has `Y[Π] = 1/(Π + Δ/Π)` and more than just the following: ' * the vacuum is the *unique* state of perfect coherence (`tax_eq_zero_iff`,
+  `nrci_eq_one_iff`);
+* the read-cost operator `Y[Π] = 1/(Π + Δ/Π)` is bounded above by `1/(2√Δ)`
+  and has no positive lower bound (`readCost_le_amgm`, `readCost_le_inv`), so
+  `Y` is a *chosen* value at `Π = π`, not an extremal one (`Y_lt_amgm`);
+* `Q` really is the activation quantum: it is the exact minimum tax of a
+  nonzero pattern, attained precisely at a single `±1` coordinate
+  (`Q_le_tax`, `tax_eq_Q_iff`);
+* `TAX = HW · Q` holds *exactly* on patterns with entries in `{-1,0,1}` and
+  nowhere else (`tax_eq_hw_mul_Q_iff`), which is the sharp form of §5;
+* `NRCI` is a strictly decreasing function of the tax alone, with values in
+  `(0,1]` (`coh_strictAnti`, `coh_pos`, `coh_le_one`), and the coherence budget
+  is a pure scale (`nrciB_eq_coh`);'
+
+## 4. 
+φ we have a finite fibre over this one - 'Shear', eigenvalue φ. Scale/self-similarity.
+finite: degree 2 over ℚ Is this over the single quantum `Q`?
+If the framework has been treating φ as though it were on a par with e and π when it is not, then how exactly should it be treating it? - the cheapest possible self-similarity an integer lattice can support, is that the full story there?
+
+## 5. 
+e the time-1 value of the flow generated by the identity vector field. Accumulation/translation-in-log.
+
+So when φ shears π is the rotation of it in this higher dimensional space and e is the count/history/cost weight. To run the inference backwards from 13 to the seeds we would have to actually construct this full operation and watch it somehow (the 'Y' read operation?). As with the GLM to obtain "meaning" - "one cube cannot carry meaning, you need several and you need to move them".
+
+## 6. 
+If we are inputting the seeds I have to question the method used to "input" the information - are we inputting information in binary code, pattern, resonance or otherwise? I imagine we would have to know the "chain of levels" for any given type of "action" required to understand this. According to my other research an important perspective is to think of the initial state of the system as "perfect" - zero error or cost and perfect coherence, any information "input" into this substrate is an error until corrected, the information about what happens and how much it cost and why is the Time it takes to process each step of the "chain of levels" so some things are occurring at different rates than others - "frequency and resonance".
+
+

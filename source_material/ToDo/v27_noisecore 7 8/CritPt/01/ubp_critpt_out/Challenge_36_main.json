@@ -1,0 +1,137 @@
+{
+  "problem_id": "Challenge_36_main",
+  "fp_vector": [
+    1,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+  ],
+  "fp_sw": 8,
+  "fp_lattice": "Octad",
+  "fp_nrci": "403444893430547524070884368918423718209681608902836667575630/529214943424193212713164429654199740969412272217383116120321",
+  "signals": [],
+  "key_numbers": [
+    1,
+    2
+  ],
+  "kb_hits": [
+    {
+      "ubp_id": "LAW_TOPOLOGICAL_ERASURE_001",
+      "lexicon": "Law of Topological Erasure (Information Horizon Collapse), The geometric phenomenon where the 24-bit manifold actively deletes the high-orde",
+      "tags": [
+        "ERASURE",
+        "GOLAY",
+        "HARDENED",
+        "INFORMATION_LOSS",
+        "PRIMES",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "TOPOLOGY"
+      ],
+      "resonance": "29/40",
+      "nrci": "161377957372219009628353747567369487283872643561134667030252/287148007365864698270633808303145510043603306875681115574943"
+    },
+    {
+      "ubp_id": "LAW_MATH_PHIP_PI",
+      "lexicon": "[The Recursive Power Operator (phi^pi)], [The constant phi raised to the power of pi functions as a high-resonance logic gate. It facilitate",
+      "tags": [
+        "HARDENED",
+        "IMPERATIVE",
+        "LOGIC_GATE",
+        "MATH",
+        "OPERATOR",
+        "PHI_PI",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "VERIFIED"
+      ],
+      "resonance": "7/10",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "REACTION_PHOTOSYNTHESIS_001",
+      "lexicon": "[Reaction: Photosynthesis], [Photosynthesis is the process by which plants, algae, and cyanobacteria convert light energy into chemical ener",
+      "tags": [
+        "BIOLOGY",
+        "ENERGY",
+        "HARDENED",
+        "OXYGEN",
+        "PHOTOSYNTHESIS",
+        "PLANTS",
+        "REACTION",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "11/16",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "REACTION_CELLULAR_RESPIRATION_001",
+      "lexicon": "[Reaction: Cellular Respiration], [Cellular respiration is the process by which cells break down glucose to produce ATP. The overall equatio",
+      "tags": [
+        "ATP",
+        "BIOLOGY",
+        "ENERGY",
+        "HARDENED",
+        "MITOCHONDRIA",
+        "REACTION",
+        "RESPIRATION",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "11/16",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    }
+  ],
+  "kernel_type": "formula",
+  "kernel": "import sympy as sp\n\nk, n = sp.symbols('k n')\nX_tot = sp.symbols('X_tot')\n\ndef answer(k, n, X_tot):\n    r\"\"\"\n    Return the expression of $\\mathbb E\\left[C^2\\right]$ in Sympy format,\n    and the minima",
+  "ubp_directive": "# Problem setup: In the following autocatalytic reaction cycle, each component catalyzes the production of the next one in a cycle \\begin{equation}     X_{i-1} \\xrightarrow{\\; k\\;}X_{i-1}+ X_i, \\end{equation} for $1<i\\leq n$ and \\begin{equation}     X_n \\xrightarrow{\\; k\\;}X_n+ X  [nums: [1, 2]]",
+  "bridge_result": {
+    "agreement": "NEITHER",
+    "ubp_solved": false,
+    "oracle_solved": false,
+    "canonical": "UNRESOLVED",
+    "ubp_mode": null,
+    "oracle_mode": "Oracle Fail",
+    "ubp_native_sniff": {
+      "probes": [
+        {
+          "n": 1,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 2,
+          "prime": true,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        }
+      ]
+    }
+  },
+  "answer_body": "    # UBP \u00d7 CritPt: real-system attempt\n    # Lattice class : Octad\n    # NRCI (problem): 0.6814\n    # Agreement     : NEITHER\n    # Output arity  : 2\n    # Top KB hits   : LAW_TOPOLOGICAL_ERASURE_001, LAW_MATH_PHIP_PI, REACTION_PHOTOSYNTHESIS_001\n    # UBP swarm could not resolve a kernel for this problem.\n    return None, None",
+  "seconds": "26509/1000000"
+}

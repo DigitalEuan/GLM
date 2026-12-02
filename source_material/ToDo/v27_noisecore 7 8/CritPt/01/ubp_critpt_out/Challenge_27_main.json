@@ -1,0 +1,150 @@
+{
+  "problem_id": "Challenge_27_main",
+  "fp_vector": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1
+  ],
+  "fp_sw": 12,
+  "fp_lattice": "Dodecad",
+  "fp_nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+  "signals": [],
+  "key_numbers": [
+    1,
+    2,
+    10,
+    6
+  ],
+  "kb_hits": [
+    {
+      "ubp_id": "PARTICLE_PROTON_001",
+      "lexicon": "[Particle: Proton], [The proton is a stable baryon composed of two up quarks and one down quark (uud), bound by the strong force via gluons.",
+      "tags": [
+        "BARYON",
+        "HADRON",
+        "HARDENED",
+        "NUCLEUS",
+        "SOP_002",
+        "STABLE",
+        "STANDARD_MODEL",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "29/32",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "PARTICLE_HIGGS_BOSON_001",
+      "lexicon": "[Particle: Higgs Boson], [The Higgs boson is a massive scalar boson with zero spin, zero charge, and mass 125100 MeV (125.1 GeV). It is the ",
+      "tags": [
+        "BOSON",
+        "HARDENED",
+        "HIGGS",
+        "MASS_GIVING",
+        "SCALAR_BOSON",
+        "SOP_002",
+        "STANDARD_MODEL",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "27/32",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_VECTOR_HARNESS_001",
+      "lexicon": "[Law: VECTOR Harness], The definitive protocol for stabilizing UBP atoms against ontological drift. Utilizes a Rational Unscented Kalman Fil",
+      "tags": [
+        "GARCH",
+        "HARDENED",
+        "HUDSON_CONSTANT",
+        "KALMAN",
+        "SOP_002",
+        "STABILITY",
+        "TOPOLOGICAL_V8",
+        "VECTOR"
+      ],
+      "resonance": "61/80",
+      "nrci": "3227559147444380192567074951347389745677452871222693340605040/4611029697374482767632155619440925996034490167682704274596641"
+    },
+    {
+      "ubp_id": "PARTICLE_NEUTRON_001",
+      "lexicon": "[Particle: Neutron], [The neutron is a baryon composed of one up quark and two down quarks (udd), bound by the strong force. It has zero cha",
+      "tags": [
+        "BARYON",
+        "HADRON",
+        "HARDENED",
+        "NEUTRAL",
+        "NUCLEUS",
+        "SOP_002",
+        "STANDARD_MODEL",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "23/32",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    }
+  ],
+  "kernel_type": "formula",
+  "kernel": "def answer():\n    r\"\"\"\n    Return the value of $\\xi^2_{\\rm opt}$ in decibel.\n\n    Inputs\n    ----------\n    None\n\n    Outputs\n    ----------\n    xi_opt_2: float, the Wineland spin squeezing parameter ",
+  "ubp_directive": "# Problem setup: Consider a one-axis twisting interaction described by the Hamiltonian $\\hat{H}=\\chi\\hat{S}^z\\hat{S}^z$, where $\\hat{S}^z=\\sum_{j=1}^N \\hat{S}^z_j$ is the total spin operator constructed by summing over $N$ spin-$1/2$ operators. Apart from the one-axis twisting in  [nums: [1, 2, 10, 6]]",
+  "bridge_result": {
+    "agreement": "CONFLICT",
+    "ubp_solved": true,
+    "oracle_solved": true,
+    "canonical": "0.5",
+    "ubp_mode": "TopologicalALU Power (Topo-Power (NRCI=1.0000))",
+    "oracle_mode": "Oracle SymPy (eval)",
+    "ubp_native_sniff": {
+      "probes": [
+        {
+          "n": 1,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 2,
+          "prime": true,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 10,
+          "prime": false,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 6,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        }
+      ]
+    }
+  },
+  "answer_body": "    # UBP \u00d7 CritPt: real-system attempt\n    # Lattice class : Dodecad\n    # NRCI (problem): 0.616\n    # Agreement     : CONFLICT\n    # Output arity  : 1\n    # Top KB hits   : PARTICLE_PROTON_001, PARTICLE_HIGGS_BOSON_001, LAW_VECTOR_HARNESS_001\n    import sympy as sp\n    return sp.sympify('0.5')",
+  "seconds": "767/25000"
+}

@@ -1,0 +1,223 @@
+{
+  "problem_id": "Challenge_60_main",
+  "fp_vector": [
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0
+  ],
+  "fp_sw": 16,
+  "fp_lattice": "Hexadecad",
+  "fp_nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506",
+  "signals": [
+    "particle quantum field"
+  ],
+  "key_numbers": [
+    1,
+    0,
+    3,
+    2
+  ],
+  "kb_hits": [
+    {
+      "ubp_id": "LAW_PROJECTION_DOT_001",
+      "lexicon": "[The Law of Idealized Projection], [M. Dot's projection (i^i) defines the massless noumenal geometry; physical mass emerges from the frictio",
+      "tags": [
+        "187",
+        "ALPHA",
+        "DOT",
+        "GAP",
+        "HARDENED",
+        "IMPERATIVE",
+        "MUON",
+        "PROJECTION",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "VERIFIED"
+      ],
+      "resonance": "25/32",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_COMPLEX_EML_001",
+      "lexicon": "[Law: Complex EML Extension], Extends the Universal Continuous Gate to the complex plane. Proves that eml(z1, z2) = exp(z1) - ln(z2) generat",
+      "tags": [
+        "ALU",
+        "COMPLEX",
+        "EML",
+        "EULER",
+        "HARDENED",
+        "PHASE",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "371/480",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_QUANTUM_PROB_002",
+      "lexicon": "[The Law of the Quantum Probability Constant], [The probability of a quantum state toggle is governed by the ratio e/12 (approx 0.2265); thi",
+      "tags": [
+        "2/3",
+        "DODECAD",
+        "EULER",
+        "HARDENED",
+        "IMPERATIVE",
+        "PROBABILITY",
+        "QUANTUM",
+        "SOP_002",
+        "STABILITY",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "121/160",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "LAW_INTERFACE_ADDRESS_001",
+      "lexicon": "[Law of Fractal Phase Lock], [Perfect resonance (R=1.0) is achieved when the command frequency is tuned to the fractal address (n) of the ta",
+      "tags": [
+        "FRACTAL",
+        "HARDENED",
+        "IMPERATIVE",
+        "INTERFACE",
+        "PHASE_LOCK",
+        "PHI",
+        "RESONANCE",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "VERIFIED"
+      ],
+      "resonance": "359/480",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_BIO_QUANTUM_001",
+      "lexicon": "[The Law of Bio-Quantum Energy Transfer], [Energy transfer between quantum and biological realms is a function of active OffBits (M) and mul",
+      "tags": [
+        "BIOLOGY",
+        "ENERGY",
+        "HARDENED",
+        "IMPERATIVE",
+        "INTERFACE",
+        "QUANTUM",
+        "RESONANCE",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "49/80",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "PARTICLE_PROTON_001",
+      "lexicon": "[Particle: Proton], [The proton is a stable baryon composed of two up quarks and one down quark (uud), bound by the strong force via gluons.",
+      "tags": [
+        "BARYON",
+        "HADRON",
+        "HARDENED",
+        "NUCLEUS",
+        "SOP_002",
+        "STABLE",
+        "STANDARD_MODEL",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "47/80",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "PARTICLE_ALPHA_001",
+      "lexicon": "[Particle: Alpha Particle], [The alpha particle is a helium-4 nucleus consisting of two protons and two neutrons. It has charge +2, mass 372",
+      "tags": [
+        "ALPHA",
+        "HARDENED",
+        "HELIUM",
+        "NUCLEUS",
+        "RADIOACTIVITY",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "7/12",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "PARTICLE_QUARK_TOP_001",
+      "lexicon": "[Particle: Top Quark], [The top quark is the heaviest known elementary particle with mass ~172760 MeV (172.76 GeV). It is a third-generation",
+      "tags": [
+        "FERMION",
+        "HARDENED",
+        "HEAVIEST",
+        "QUARK",
+        "SOP_002",
+        "STANDARD_MODEL",
+        "THIRD_GENERATION",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "11/20",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    }
+  ],
+  "kernel_type": "formula",
+  "kernel": "import sympy as sp\n\nDelta_k_sq, gamma = sp.symbols('Delta_k_sq gamma')\n\ndef answer(Delta_k_sq, gamma):\n    r\"\"\"\n    Return the expression of the quantum Fisher information in Sympy format.\n\n    Inputs",
+  "ubp_directive": "  # Problem setup: In this problem, we want to consider the resolution of single-lens imaging of thermal sources. The quantum state radiated by the thermal sources can be expressed as  $$ \\rho_s=\\int D \\alpha \\Phi(\\alpha)|\\alpha\\rangle\\langle\\alpha|, $$     where $\\Phi(\\alpha)$ i  [signals: particle quantum field]  [nums: [1, 0, 3, 2]]",
+  "bridge_result": {
+    "agreement": "ORACLE_ONLY",
+    "ubp_solved": false,
+    "oracle_solved": true,
+    "canonical": "[0]",
+    "ubp_mode": null,
+    "oracle_mode": "Oracle SymPy (general solve)",
+    "ubp_native_sniff": {
+      "probes": [
+        {
+          "n": 1,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 0,
+          "prime": false,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 3,
+          "prime": true,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 2,
+          "prime": true,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        }
+      ]
+    }
+  },
+  "answer_body": "    # UBP \u00d7 CritPt: real-system attempt\n    # Lattice class : Hexadecad\n    # NRCI (problem): 0.6814\n    # Agreement     : ORACLE_ONLY\n    # Output arity  : 1\n    # Top KB hits   : LAW_PROJECTION_DOT_001, LAW_COMPLEX_EML_001, LAW_QUANTUM_PROB_002\n    return [0]",
+  "seconds": "2133/50000"
+}

@@ -1,0 +1,178 @@
+{
+  "problem_id": "Challenge_63_main",
+  "fp_vector": [
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1
+  ],
+  "fp_sw": 8,
+  "fp_lattice": "Octad",
+  "fp_nrci": "403444893430547524070884368918423718209681608902836667575630/529214943424193212713164429654199740969412272217383116120321",
+  "signals": [],
+  "key_numbers": [
+    1,
+    5,
+    0,
+    2,
+    4,
+    10,
+    3
+  ],
+  "kb_hits": [
+    {
+      "ubp_id": "LAW_TERRESTRIAL_GRID_001",
+      "lexicon": "[The Law of Terrestrial Resonance (Triadic Snap)], [The planetary grid coheres via a 3.066s 'Triadic Snap'; Ley Lines are the standing parit",
+      "tags": [
+        "GEOPHYSICS",
+        "HARDENED",
+        "IMPERATIVE",
+        "LEY_LINES",
+        "PLANETARY",
+        "SCHUMANN",
+        "SNAP",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "TRIADIC"
+      ],
+      "resonance": "25/32",
+      "nrci": "403444893430547524070884368918423718209681608902836667575630/529214943424193212713164429654199740969412272217383116120321"
+    },
+    {
+      "ubp_id": "PARTICLE_DEUTERON_001",
+      "lexicon": "[Particle: Deuteron], [The deuteron is the nucleus of deuterium (heavy hydrogen), consisting of one proton and one neutron. It has charge +1",
+      "tags": [
+        "DEUTERIUM",
+        "HARDENED",
+        "HYDROGEN",
+        "NUCLEAR",
+        "NUCLEUS",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "25/32",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "MOLECULE_VALINE_001",
+      "lexicon": "[Molecule: Valine], [Valine (Val, V) is a nonpolar essential amino acid with molecular formula C5H11NO2 and molar mass 117.15 g/mol. It has ",
+      "tags": [
+        "AMINO_ACID",
+        "BCAA",
+        "BIOLOGY",
+        "ESSENTIAL",
+        "HARDENED",
+        "MOLECULE",
+        "NONPOLAR",
+        "PROTEIN",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "25/32",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_BIO_MANA_SIM_001",
+      "lexicon": "[Computational Mana Coherence (Simulation Only)], [Mana is modeled as the energy flux of local lattice alignment. Computational testing iden",
+      "tags": [
+        "BIO-ENERGETICS",
+        "COMPUTATIONAL_ONLY",
+        "HARDENED",
+        "IMPERATIVE",
+        "MANA",
+        "NRCI",
+        "SIMULATION",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "71/96",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    }
+  ],
+  "kernel_type": "formula",
+  "kernel": "def answer():\n    r\"\"\"\n    Return the while noise robustness\n\n    Inputs\n    ----------\n    None\n\n    Outputs\n    ----------\n    eta_1: float, the white noise robustness for question 1, $\\eta$\n    eta",
+  "ubp_directive": "# Problem setup: Quantum contextuality, like Bell nonlocality, is a key signature of nonclassicality in quantum information. There are two widely accepted notions of quantum contextuality: Kochen-Specker (KS) contextuality and Spekkens' generalized contextuality.  The simplest KS  [nums: [1, 5, 0, 2, 4, 10, 3]]",
+  "bridge_result": {
+    "agreement": "NEITHER",
+    "ubp_solved": false,
+    "oracle_solved": false,
+    "canonical": "UNRESOLVED",
+    "ubp_mode": null,
+    "oracle_mode": "Oracle Fail",
+    "ubp_native_sniff": {
+      "probes": [
+        {
+          "n": 1,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 5,
+          "prime": true,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 0,
+          "prime": false,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 2,
+          "prime": true,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 4,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 10,
+          "prime": false,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 3,
+          "prime": true,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        }
+      ]
+    }
+  },
+  "answer_body": "    # UBP \u00d7 CritPt: real-system attempt\n    # Lattice class : Octad\n    # NRCI (problem): 0.6814\n    # Agreement     : NEITHER\n    # Output arity  : 2\n    # Top KB hits   : LAW_TERRESTRIAL_GRID_001, PARTICLE_DEUTERON_001, MOLECULE_VALINE_001\n    # UBP swarm could not resolve a kernel for this problem.\n    return None, None",
+  "seconds": "25137/500000"
+}

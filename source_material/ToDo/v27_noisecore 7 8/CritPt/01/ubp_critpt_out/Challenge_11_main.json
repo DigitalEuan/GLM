@@ -1,0 +1,207 @@
+{
+  "problem_id": "Challenge_11_main",
+  "fp_vector": [
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0
+  ],
+  "fp_sw": 8,
+  "fp_lattice": "Octad",
+  "fp_nrci": "403444893430547524070884368918423718209681608902836667575630/529214943424193212713164429654199740969412272217383116120321",
+  "signals": [
+    "Majorana fermion neutral spinor",
+    "renormalization group flow beta function"
+  ],
+  "key_numbers": [
+    1,
+    2
+  ],
+  "kb_hits": [
+    {
+      "ubp_id": "LAW_SEMANTIC_RESONANCE_001",
+      "lexicon": "[Law: Semantic Resonance], Defines the closure of the Lexical Gap via Triple Delta synthesis. A semantic operator (Word) is the XOR differen",
+      "tags": [
+        "ALGORITHM",
+        "HARDENED",
+        "LANGUAGE",
+        "RESONANCE",
+        "SOP_002",
+        "SOP_004",
+        "TOPOLOGICAL_V8",
+        "TRIPLE_DELTA"
+      ],
+      "resonance": "73/96",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "LAW_CONST_002",
+      "lexicon": "[The Law of Bit-Saturated Constants], [Physical constants are the bit-saturated limits of the 24-bit substrate; the final precision of reali",
+      "tags": [
+        "CONSTANTS",
+        "HARDENED",
+        "IMPERATIVE",
+        "LSB",
+        "PRECISION",
+        "QUANTIZATION",
+        "SATURATION",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "V4.2.6"
+      ],
+      "resonance": "359/480",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "LAW_MATH_PHIP_PI",
+      "lexicon": "[The Recursive Power Operator (phi^pi)], [The constant phi raised to the power of pi functions as a high-resonance logic gate. It facilitate",
+      "tags": [
+        "HARDENED",
+        "IMPERATIVE",
+        "LOGIC_GATE",
+        "MATH",
+        "OPERATOR",
+        "PHI_PI",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "VERIFIED"
+      ],
+      "resonance": "23/32",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "PARTICLE_Z_BOSON_001",
+      "lexicon": "[Particle: Z Boson], [The Z boson is a massive neutral gauge boson that mediates the weak nuclear force. It has zero charge, mass 91187 MeV ",
+      "tags": [
+        "BOSON",
+        "GAUGE_BOSON",
+        "HARDENED",
+        "NEUTRAL",
+        "SOP_002",
+        "STANDARD_MODEL",
+        "TOPOLOGICAL_V8",
+        "WEAK_FORCE",
+        "Z_BOSON"
+      ],
+      "resonance": "113/160",
+      "nrci": "134481631143515841356961456306141239403227202967612222525210/260251681137161529999241517041917262162957866282158671069901"
+    },
+    {
+      "ubp_id": "PARTICLE_AXION_001",
+      "lexicon": "[Particle: Axion], The 'Lattice Cleaner'. A Weight-8 Octad anchor residing in the Stability Sink (3.11). It resolves the Strong CP problem b",
+      "tags": [
+        "AXION",
+        "BSM",
+        "DARK_MATTER",
+        "HARDENED",
+        "PARTICLE",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "111/160",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "MOLECULE_CELLULOSE_001",
+      "lexicon": "[Molecule: Cellulose], [Cellulose is a polysaccharide consisting of linear chains of beta-1,4-linked glucose units. It is the most abundant ",
+      "tags": [
+        "BIOLOGY",
+        "CHROMATIC_SYNTH",
+        "DETERMINISTIC",
+        "HARDENED",
+        "MOLECULE",
+        "PLANT",
+        "POLYMER",
+        "POLYSACCHARIDE",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "99/160",
+      "nrci": "491533/721379"
+    },
+    {
+      "ubp_id": "MOLECULE_SERINE_001",
+      "lexicon": "[Molecule: Serine], [Serine (Ser, S) is a polar amino acid with molecular formula C3H7NO3 and molar mass 105.09 g/mol. It has a hydroxyl gro",
+      "tags": [
+        "AMINO_ACID",
+        "BIOLOGY",
+        "HARDENED",
+        "MOLECULE",
+        "POLAR",
+        "PROTEIN",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "89/160",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "MOLECULE_PROLINE_001",
+      "lexicon": "[Molecule: Proline], [Proline (Pro, P) is a cyclic amino acid with molecular formula C5H9NO2 and molar mass 115.13 g/mol. Its side chain is ",
+      "tags": [
+        "AMINO_ACID",
+        "BIOLOGY",
+        "COLLAGEN",
+        "CYCLIC",
+        "HARDENED",
+        "MOLECULE",
+        "PROTEIN",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "89/160",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    }
+  ],
+  "kernel_type": "formula",
+  "kernel": "import sympy as sp\n\nDelta, x, K, m = sp.symbols('Delta x K m')\n\ndef answer(Delta, x, K, m):\n    r\"\"\"\n    Return the expressions of the beta functions in Sympy format.\n\n    Inputs\n    ----------\n    De",
+  "ubp_directive": "  # Problem setup: Consider a (1+1)-D Lagrangian that consists of a Majorana fermion $\\chi$ and boson $\\phi$ with compactification radius $\\sqrt{\\frac{K}{m}}$:  $\\\\ L=\\frac{i}{2}\\bar{\\chi}\\not\\!{\\partial}\\chi+\\frac{m}{2\\pi K}(\\partial_\\mu \\phi)^2+\\frac{\\Delta}{2}i\\bar{\\chi}\\chi\\c  [signals: Majorana fermion neutral spinor, renormalization group flow beta function]  [nums: [1, 2]]",
+  "bridge_result": {
+    "agreement": "UBP_ONLY",
+    "ubp_solved": true,
+    "oracle_solved": false,
+    "canonical": "1",
+    "ubp_mode": "TopologicalALU Power (Topo-Power (NRCI=1.0000))",
+    "oracle_mode": "Oracle Fail",
+    "ubp_native_sniff": {
+      "probes": [
+        {
+          "n": 1,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 2,
+          "prime": true,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        }
+      ]
+    }
+  },
+  "answer_body": "    # UBP \u00d7 CritPt: real-system attempt\n    # Lattice class : Octad\n    # NRCI (problem): 0.6814\n    # Agreement     : UBP_ONLY\n    # Output arity  : 2\n    # Top KB hits   : LAW_SEMANTIC_RESONANCE_001, LAW_CONST_002, LAW_MATH_PHIP_PI\n    # UBP swarm could not resolve a kernel for this problem.\n    return None, None",
+  "seconds": "2471/125000"
+}

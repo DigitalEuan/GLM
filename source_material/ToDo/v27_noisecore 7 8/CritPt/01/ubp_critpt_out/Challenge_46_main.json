@@ -1,0 +1,226 @@
+{
+  "problem_id": "Challenge_46_main",
+  "fp_vector": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1
+  ],
+  "fp_sw": 12,
+  "fp_lattice": "Dodecad",
+  "fp_nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+  "signals": [
+    "spin chain Ising Heisenberg"
+  ],
+  "key_numbers": [
+    1,
+    0,
+    10,
+    2,
+    26
+  ],
+  "kb_hits": [
+    {
+      "ubp_id": "LAW_ELEMENT_ARCHITECTURE_001",
+      "lexicon": "[Law of the 12-Dimensional Elemental Manifold], [The definitive 12-dimensional mapping protocol for elemental information. This law establis",
+      "tags": [
+        "12D",
+        "ARCHITECTURE",
+        "ELEMENTS",
+        "HARDENED",
+        "IMPERATIVE",
+        "LOGIC",
+        "MAPPING",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "VERIFIED"
+      ],
+      "resonance": "121/160",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "ELEM_H_002",
+      "lexicon": "[Element: Deuterium (2H)], [A stable isotope of Hydrogen with one neutron. In the UBP, it represents a triadic state where the neutron induc",
+      "tags": [
+        "DEUTERIUM",
+        "HARDENED",
+        "HYDROGEN",
+        "ISOTOPE",
+        "SOP_002",
+        "SUBSTANCE",
+        "TOPOLOGICAL_V8",
+        "V6.4.0"
+      ],
+      "resonance": "361/480",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "PARTICLE_DEUTERON_001",
+      "lexicon": "[Particle: Deuteron], [The deuteron is the nucleus of deuterium (heavy hydrogen), consisting of one proton and one neutron. It has charge +1",
+      "tags": [
+        "DEUTERIUM",
+        "HARDENED",
+        "HYDROGEN",
+        "NUCLEAR",
+        "NUCLEUS",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "23/32",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_BARNES_WALL_256_001",
+      "lexicon": "[Law: The 256D Macro-State], The 256-dimensional Barnes-Wall lattice (BW_256) is the computational sweet spot for macro-state entanglement. ",
+      "tags": [
+        "BARNES_WALL",
+        "ENTANGLEMENT",
+        "HARDENED",
+        "MACRO_STATE",
+        "SHA256",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "23/32",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "PARTICLE_PROTON_001",
+      "lexicon": "[Particle: Proton], [The proton is a stable baryon composed of two up quarks and one down quark (uud), bound by the strong force via gluons.",
+      "tags": [
+        "BARYON",
+        "HADRON",
+        "HARDENED",
+        "NUCLEUS",
+        "SOP_002",
+        "STABLE",
+        "STANDARD_MODEL",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "47/80",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "MOLECULE_LYSINE_001",
+      "lexicon": "[Molecule: Lysine], [Lysine (Lys, K) is a positively charged essential amino acid with molecular formula C6H14N2O2 and molar mass 146.19 g/m",
+      "tags": [
+        "AMINO_ACID",
+        "BIOLOGY",
+        "COLLAGEN",
+        "ESSENTIAL",
+        "HARDENED",
+        "MOLECULE",
+        "POSITIVE",
+        "PROTEIN",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "47/80",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "PARTICLE_NEUTRON_001",
+      "lexicon": "[Particle: Neutron], [The neutron is a baryon composed of one up quark and two down quarks (udd), bound by the strong force. It has zero cha",
+      "tags": [
+        "BARYON",
+        "HADRON",
+        "HARDENED",
+        "NEUTRAL",
+        "NUCLEUS",
+        "SOP_002",
+        "STANDARD_MODEL",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "21/40",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "PARTICLE_HIGGS_BOSON_001",
+      "lexicon": "[Particle: Higgs Boson], [The Higgs boson is a massive scalar boson with zero spin, zero charge, and mass 125100 MeV (125.1 GeV). It is the ",
+      "tags": [
+        "BOSON",
+        "HARDENED",
+        "HIGGS",
+        "MASS_GIVING",
+        "SCALAR_BOSON",
+        "SOP_002",
+        "STANDARD_MODEL",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "21/40",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    }
+  ],
+  "kernel_type": "formula",
+  "kernel": "def answer():\n    r\"\"\"\n    Return the energies of the scar states and the corresponding base-10 logarithms\n    of their squared overlaps with the $Z_2$ state.\n\n    Inputs\n    ----------\n    None\n\n    ",
+  "ubp_directive": "# Problem setup: The PXP model is a one-dimensional spin chain with a Rydberg blockade constraint. We use $|1\\rangle$ to denote the excited state and $|0\\rangle$ for the ground state. The Rydberg blockade forbids adjacent $1$s. The system's Hamiltonian is given by \\begin{equation  [signals: spin chain Ising Heisenberg]  [nums: [1, 0, 10, 2, 26]]",
+  "bridge_result": {
+    "agreement": "ORACLE_ONLY",
+    "ubp_solved": false,
+    "oracle_solved": true,
+    "canonical": "Eq(y(x), C1 + x)",
+    "ubp_mode": null,
+    "oracle_mode": "Oracle SymPy (ODE)",
+    "ubp_native_sniff": {
+      "probes": [
+        {
+          "n": 1,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 0,
+          "prime": false,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 10,
+          "prime": false,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 2,
+          "prime": true,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 26,
+          "prime": false,
+          "sw": 8,
+          "lattice": "Octad",
+          "nrci": "403444893430547524070884368918423718209681608902836667575630/529214943424193212713164429654199740969412272217383116120321"
+        }
+      ]
+    }
+  },
+  "answer_body": "    # UBP \u00d7 CritPt: real-system attempt\n    # Lattice class : Dodecad\n    # NRCI (problem): 0.616\n    # Agreement     : ORACLE_ONLY\n    # Output arity  : 2\n    # Top KB hits   : LAW_ELEMENT_ARCHITECTURE_001, ELEM_H_002, PARTICLE_DEUTERON_001\n    # UBP swarm could not resolve a kernel for this problem.\n    return None, None",
+  "seconds": "9353/200000"
+}

@@ -1,0 +1,144 @@
+{
+  "problem_id": "Challenge_22_main",
+  "fp_vector": [
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0
+  ],
+  "fp_sw": 12,
+  "fp_lattice": "Dodecad",
+  "fp_nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+  "signals": [],
+  "key_numbers": [
+    2,
+    0,
+    1
+  ],
+  "kb_hits": [
+    {
+      "ubp_id": "LAW_ENG_HOLOGRAPHIC_001",
+      "lexicon": "[Holographic Assembly Principle], [Matter self-assembles into order when the geometric cost of aligning with an Information Field is lower t",
+      "tags": [
+        "ENGINEERING",
+        "HARDENED",
+        "HOLOGRAPHY",
+        "IMPERATIVE",
+        "SELF_ASSEMBLY",
+        "SOP_002",
+        "TGIC",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "11/16",
+      "nrci": "403444893430547524070884368918423718209681608902836667575630/529214943424193212713164429654199740969412272217383116120321"
+    },
+    {
+      "ubp_id": "LAW_SUBSTRATE_010",
+      "lexicon": "[The Law of the Universal Invariant], [All physical and biological information states project onto a universal hypersphere with squared norm",
+      "tags": [
+        "GEOMETRY",
+        "HARDENED",
+        "IMPERATIVE",
+        "INVARIANT",
+        "NORM12",
+        "SOP_002",
+        "SUBSTRATE",
+        "TOPOLOGICAL_V8",
+        "UNIFICATION",
+        "V4.2.6"
+      ],
+      "resonance": "31/48",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "LAW_ALPHA_LAMBDA_HORIZON_001",
+      "lexicon": "[ Law of the Alpha-Lambda Horizon ], [ The geometric proof that the Cosmological Constant (Lambda) is the 24-bit leak of the Observer (Y/U_e",
+      "tags": [
+        "COSMOLOGY",
+        "ELECTRON_G2",
+        "HARDENED",
+        "LAMBDA",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "UNIFIED_FIELD"
+      ],
+      "resonance": "31/48",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "LAW_GATEWAY_002",
+      "lexicon": "[The Law of the Correctable Manifold], [The universe is a self-correcting gateway; 56.76% of all informational states are tethered to the Go",
+      "tags": [
+        "CORRECTION",
+        "FIDELITY",
+        "GATEWAY",
+        "HARDENED",
+        "IMPERATIVE",
+        "MANIFOLD",
+        "PROBABILITY",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "71/120",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    }
+  ],
+  "kernel_type": "formula",
+  "kernel": "import sympy as sp\n\nx = sp.symbols('x')\n\ndef answer(x):\n    r\"\"\"\n    Return the expression of $f(x)$ in Sympy format.\n\n    Inputs\n    ----------\n    x : sympy.Symbol, optimization variable $x\\in[0,1]$",
+  "ubp_directive": "# Problem setup:  Optimize the Holevo information over cq states $\\chi=\\sum_x p_x|x\\rangle\\langle x|\\otimes\\rho_x$, where \\begin{equation} \\rho_x=\\left(\\begin{array}{ccc} \\gamma_x \\cos ^2 \\theta & 0 & 0 \\\\ 0 & \\left(1-\\gamma_x\\right) \\cos ^2 \\theta & \\sqrt{1-\\gamma_x} \\cos \\theta  [nums: [2, 0, 1]]",
+  "bridge_result": {
+    "agreement": "UBP_ONLY",
+    "ubp_solved": true,
+    "oracle_solved": false,
+    "canonical": "1",
+    "ubp_mode": "TopologicalALU Power (Topo-Power (NRCI=1.0000))",
+    "oracle_mode": "Oracle Fail",
+    "ubp_native_sniff": {
+      "probes": [
+        {
+          "n": 2,
+          "prime": true,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 0,
+          "prime": false,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 1,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        }
+      ]
+    }
+  },
+  "answer_body": "    # UBP \u00d7 CritPt: real-system attempt\n    # Lattice class : Dodecad\n    # NRCI (problem): 0.6814\n    # Agreement     : UBP_ONLY\n    # Output arity  : 1\n    # Top KB hits   : LAW_ENG_HOLOGRAPHIC_001, LAW_SUBSTRATE_010, LAW_ALPHA_LAMBDA_HORIZON_001\n    return 1",
+  "seconds": "20521/1000000"
+}

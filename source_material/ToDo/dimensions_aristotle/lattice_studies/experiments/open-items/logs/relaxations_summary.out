@@ -1,0 +1,30 @@
+# Recorded outputs of lp3.py and sdp3.py (floating point; HiGHS / Clarabel).  "optimal" means the
+# relaxation is FEASIBLE, i.e. it cannot rule the design out.  Sanity rows first.
+## lp3.py  (point types with 1st/2nd/3rd moments + triple-configuration counts, LP)
+L=4 dmin>=1 third=False #types=105 #cfg=2925 status=0 feasible
+L=4 dmin>=1 third=True  #types=105 #cfg=2925 status=0 feasible
+L=5 dmin>=6 third=False #types=28  #cfg=1822 status=0 feasible
+L=5 dmin>=6 third=True  #types=28  #cfg=1822 status=0 feasible
+L=5 dmin>=7 third=False #types=14  #cfg=1530 status=0 feasible
+L=5 dmin>=7 third=True  #types=14  #cfg=1530 status=0 feasible
+L=5 dmin>=1 third=False #types=196 #cfg=2925 status=0 feasible
+L=5 dmin>=1 third=True  #types=196 #cfg=2925 status=0 feasible
+## sdp3.py  (Schrijver 2005 Terwilliger-algebra SDP on triples + point-type moments, SDP)
+L=6 dmin>=8 third=False: optimal (34.5s)        <- sanity: Golay exists, must be feasible
+L=6 dmin>=8 third=True: optimal (33.8s)
+L=5 dmin>=8 third=False: infeasible (31.9s)     <- sanity: proved impossible in Lean (Mirror.lean)
+L=5 dmin>=8 third=True: infeasible (31.2s)
+L=5 dmin>=7 third=False: optimal_inaccurate (40.7s)
+L=5 dmin>=7 third=True: optimal_inaccurate (42.0s)
+L=5 dmin>=6 third=False: optimal (39.1s)
+L=5 dmin>=6 third=True: optimal (39.0s)
+L=4 dmin>=1 third=False: optimal (35.4s)
+L=4 dmin>=1 third=True: optimal (37.5s)
+L=4 dmin>=5 third=False: optimal (40.9s)
+L=4 dmin>=5 third=True: optimal (39.8s)
+L=4 dmin>=6 third=False: optimal (42.1s)
+L=4 dmin>=6 third=True: optimal (46.9s)
+L=4 dmin>=7 third=False: optimal (39.2s)
+L=4 dmin>=7 third=True: optimal_inaccurate (36.5s)
+L=4 dmin>=3 third=False: optimal (37.6s)
+L=4 dmin>=3 third=True: optimal_inaccurate (35.2s)

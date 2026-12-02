@@ -1,0 +1,120 @@
+{
+  "problem_id": "Challenge_20_main",
+  "fp_vector": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1
+  ],
+  "fp_sw": 12,
+  "fp_lattice": "Dodecad",
+  "fp_nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+  "signals": [],
+  "key_numbers": [],
+  "kb_hits": [
+    {
+      "ubp_id": "PARTICLE_ALPHA_001",
+      "lexicon": "[Particle: Alpha Particle], [The alpha particle is a helium-4 nucleus consisting of two protons and two neutrons. It has charge +2, mass 372",
+      "tags": [
+        "ALPHA",
+        "HARDENED",
+        "HELIUM",
+        "NUCLEUS",
+        "RADIOACTIVITY",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "29/40",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "MOLECULE_OXYGEN_GAS_001",
+      "lexicon": "[Molecule: Oxygen Gas], [Dioxygen (O2) is a diatomic molecule with molar mass 32.00 g/mol. It is the second most abundant gas in Earth's atm",
+      "tags": [
+        "ATMOSPHERE",
+        "CHROMATIC_SYNTH",
+        "COMBUSTION",
+        "COMPOUND",
+        "DETERMINISTIC",
+        "DIATOMIC",
+        "GAS",
+        "HARDENED",
+        "MOLECULE",
+        "RESPIRATION",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "11/16",
+      "nrci": "491533/721379"
+    },
+    {
+      "ubp_id": "PARTICLE_QUARK_UP_001",
+      "lexicon": "[Particle: Up Quark], [The up quark is a first-generation quark with charge +2/3 and mass ~2.2 MeV. It is one of the two lightest quarks and",
+      "tags": [
+        "FERMION",
+        "FIRST_GENERATION",
+        "HARDENED",
+        "QUARK",
+        "SOP_002",
+        "STANDARD_MODEL",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "53/80",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "MOLECULE_ISOLEUCINE_001",
+      "lexicon": "[Molecule: Isoleucine], [Isoleucine (Ile, I) is a nonpolar essential amino acid with molecular formula C6H13NO2 and molar mass 131.17 g/mol.",
+      "tags": [
+        "AMINO_ACID",
+        "BCAA",
+        "BIOLOGY",
+        "ESSENTIAL",
+        "HARDENED",
+        "MOLECULE",
+        "NONPOLAR",
+        "PROTEIN",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "53/80",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    }
+  ],
+  "kernel_type": "formula",
+  "kernel": "import numpy as np\nfrom scipy.constants import c\n\ndef answer(a, b, rho, k, epsilon_r, P_0, w_0, R):\n    r\"\"\"\n    Return the values of $\\omega_t$ and $g$.\n\n    Inputs\n    ----------\n    a, b: float, Th",
+  "ubp_directive": "# Problem setup: Two identical dielectric ellipsoids are confined in two Gaussian optical tweezers that propagate along the $z$-axis, are separated by a distance $R$ along the $x$-axis, and are also linearly polarized along the $x$-axis. The trapping lasers have wave vector $k$, ",
+  "bridge_result": {
+    "agreement": "ORACLE_ONLY",
+    "ubp_solved": false,
+    "oracle_solved": true,
+    "canonical": "[0]",
+    "ubp_mode": null,
+    "oracle_mode": "Oracle SymPy (general solve)",
+    "ubp_native_sniff": {
+      "probes": []
+    }
+  },
+  "answer_body": "    # UBP \u00d7 CritPt: real-system attempt\n    # Lattice class : Dodecad\n    # NRCI (problem): 0.6814\n    # Agreement     : ORACLE_ONLY\n    # Output arity  : 2\n    # Top KB hits   : PARTICLE_ALPHA_001, MOLECULE_OXYGEN_GAS_001, PARTICLE_QUARK_UP_001\n    # UBP swarm could not resolve a kernel for this problem.\n    return None, None",
+  "seconds": "3969/200000"
+}

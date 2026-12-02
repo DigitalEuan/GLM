@@ -1,0 +1,129 @@
+{
+  "problem_id": "Challenge_44_main",
+  "fp_vector": [
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1
+  ],
+  "fp_sw": 12,
+  "fp_lattice": "Dodecad",
+  "fp_nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+  "signals": [],
+  "key_numbers": [
+    1
+  ],
+  "kb_hits": [
+    {
+      "ubp_id": "LAW_GHOST_HEALING_001",
+      "lexicon": "[Law of Ghost Healing (ARX Restoration)], [Biological systems maintain coherence through 'Ghost Healing.' When the primary 24-bit substrate ",
+      "tags": [
+        "ARX",
+        "BIOLOGY",
+        "GHOST",
+        "HARDENED",
+        "HEALING",
+        "IMPERATIVE",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "149/240",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_ONTOLOGICAL_FRICTION_001",
+      "lexicon": "[Law of Ontological Friction (The Shaving)], [Defines the geometric discrepancy between the 24-bit substrate and the ideal 2pi circle as the",
+      "tags": [
+        "FRICTION",
+        "HARDENED",
+        "IMPERATIVE",
+        "MOG",
+        "OBSERVER",
+        "ONTOLOGY",
+        "PHYSICS",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "49/80",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_STORAGE_CRYSTAL_001",
+      "lexicon": "[Law of Crystalline Storage], [Data is most stable when stored as a packed binary lattice authenticated by a cryptographic hash. This create",
+      "tags": [
+        "BINARY",
+        "HARDENED",
+        "HMAC",
+        "IMPERATIVE",
+        "RESILIENCE",
+        "SHAKE256",
+        "SOP_002",
+        "STORAGE",
+        "TOPOLOGICAL_V8",
+        "V3.0"
+      ],
+      "resonance": "143/240",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_STABILITY_ISLAND_001",
+      "lexicon": "[Law of the Stability Island (Geometric Reset)], [Defines the 'Geometric Reset' at the 2048-bit boundary. As the Elemental Vortex diverges, ",
+      "tags": [
+        "HARDENED",
+        "IMPERATIVE",
+        "LOGIC",
+        "PREDICTION",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "VERIFIED",
+        "VORTEX_LINK"
+      ],
+      "resonance": "47/80",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    }
+  ],
+  "kernel_type": "formula",
+  "kernel": "def answer():\n    r\"\"\"\n    Return the total number of degenerate ground states, how many of those lie in the flux-free sector and the value of ground state energy.\n\n    Inputs\n    ----------\n    None\n",
+  "ubp_directive": "# Problem setup: Consider the Kitaev honeycomb model at the isotropic limit (assuming $J_x=J_y=J_z=1$) on a 3x2 Bravais lattice with periodic boundary conditions.  # Main problem: How many degenerate ground states are there? How many of them are in the flux-free sector? Compute t  [nums: [1]]",
+  "bridge_result": {
+    "agreement": "NEITHER",
+    "ubp_solved": false,
+    "oracle_solved": false,
+    "canonical": "UNRESOLVED",
+    "ubp_mode": null,
+    "oracle_mode": "Oracle Fail",
+    "ubp_native_sniff": {
+      "probes": [
+        {
+          "n": 1,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        }
+      ]
+    }
+  },
+  "answer_body": "    # UBP \u00d7 CritPt: real-system attempt\n    # Lattice class : Dodecad\n    # NRCI (problem): 0.7623\n    # Agreement     : NEITHER\n    # Output arity  : 3\n    # Top KB hits   : LAW_GHOST_HEALING_001, LAW_ONTOLOGICAL_FRICTION_001, LAW_STORAGE_CRYSTAL_001\n    # UBP swarm could not resolve a kernel for this problem.\n    return None, None, None",
+  "seconds": "5069/500000"
+}

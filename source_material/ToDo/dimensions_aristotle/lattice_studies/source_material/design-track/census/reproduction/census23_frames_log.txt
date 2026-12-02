@@ -1,0 +1,4 @@
+census_frames start; base load 57s
+=== type A2^12 ===
+  A2^12 OPEN after 1 ua trials (1907s)
+certified types: 0/1 -> []

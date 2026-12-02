@@ -1,0 +1,73 @@
+
+========================================================================
+Part 1: G24 via the certified cyclic generator (design-track convention)
+========================================================================
+[PASS] VP-A1 : g(x) = x^11+x^10+x^6+x^5+x^4+x^2+1 divides x^23+1 over F2 (cyclic [23,12,7] Golay construction; reciprocal-QR labeling chosen for sourced-generator compatibility)
+[PASS] VP-A2 : cyclic code has 4096 words
+[PASS] VP-A3 : weight enumerator = {0:1, 8:759, 12:2576, 16:759, 24:1}  -- {0: 1, 8: 759, 12: 2576, 16: 759, 24: 1}
+[PASS] VP-A4 : G24 self-dual (GG^T = 0 over F2)
+[PASS] VP-A5 : 759 octads
+[PASS] VP-A6 : octads form S(5,8,24): every 5-subset in exactly one octad  -- 2s
+
+========================================================================
+Part 2: integer model Lx (sqrt(8)*Lambda_24): pools, HNF basis, certificate
+========================================================================
+[PASS] VP-B1 : type-a pool = 1,104 vectors
+[PASS] VP-B2 : type-c pool = 97,152 = 759 x 128 (even minus-sign patterns)
+[PASS] VP-B3 : type-b pool = 98,304 = 24 x 2 x 2048
+[PASS] VP-B4 : row-HNF basis of span(a u c_plus) has 24 rows  -- 0s
+[PASS] VP-B5 : det span(a u c_plus) = 2^37 exactly (the even sublattice)  -- det = 2^37
+[PASS] VP-B6 : adding one odd minimal vector gives 24 rows
+[PASS] VP-B7 : det Lx = 2^36 exactly  =>  Lambda = Lx/sqrt(8) is unimodular
+[PASS] VP-B8 : Gram diagonal divisible by 16 and all entries by 8  =>  Lambda = Lx/sqrt(8) is even and integral
+[PASS] VP-B10 : adjugate certificate: ADJ @ B = det * I (exact)
+[PASS] VP-C1 : union of pools has 196,560 rows
+[PASS] VP-C2 : all 196,560 pool vectors are lattice vectors of Lx  -- 6s
+[PASS] VP-C3 : the 196,560 pool vectors are pairwise distinct
+[PASS] VP-C4 : every pool vector has norm^2 = 32 (norm 4 in Lambda)
+[PASS] VP-C5 : theta argument: N2 >= 196,560 (measured) forces a = -720, N1 = 0 (no roots), N2 = 196,560 exactly; min norm of Lambda = 4; by CS uniqueness (sourced) Lambda is the Leech lattice
+
+========================================================================
+Part 3: certified symmetry: coordinate permutations and sign flips
+========================================================================
+[PASS] VP-D1 : rho (23-cycle, fixes coordinate 23) permutes the 4096 codewords: rho in Aut(G24)
+[PASS] VP-D2 : mu: i -> 2i mod 23 permutes the codewords (QR multiplier)
+[PASS] VP-D3 : certified permutation group: exact order = 244823040 (Schreier-Sims); every generator preserves the 759-octad set; target |M24| = 244,823,040 = 2^10*3^3*5*7*11*23; generators: rho, mu + 2 accepted candidates; 4 total  -- is_full_M24 = True
+[PASS] VP-D4 : 13 sign-flip generators (12 codeword supports + global minus) are lattice automorphisms: diag(eps) maps the 24 basis rows into Lx
+[PASS] VP-D5 : the 13 sign-flip supports generate exactly G24 under XOR (4096 supports) => certified diagonal sign group has order 2^12
+
+========================================================================
+Part 4: geometry machinery: full a-census, boundary set, shell checks
+========================================================================
+[PASS] VP-E0 : Cauchy-Schwarz bound: vectors with norm^2 >= 64 satisfy dist^2(c,v) >= (8-4)^2 = 16 for every deep center (|c|^2 = 16), so only norms 32 and 48 need explicit checks
+
+========================================================================
+Part 5: pool orbits under the certified group Gamma
+========================================================================
+[PASS] VP-E1 : type-a pool is a single Gamma-orbit (1,104 vectors)  -- 0s
+[PASS] VP-E2 : type-c pool is a single Gamma-orbit (97,152 vectors)  -- 4s
+[PASS] VP-E3 : type-b pool is a single Gamma-orbit (98,304 vectors)  -- 4s
+[PASS] VP-E4 : sourced table: 23 rooted Niemeier types with Coxeter numbers 2,3,4,5,6,6,7,8,9,10,10,12,12,13,14,16,18,18,22,25,30,30,46 (Wikipedia 'Niemeier lattice', consistent with SPLAG Table 16.1)
+[PASS] VP-E5 : extended diagrams built for all 23 sourced types: |nodes| = 24 + #components and the derived marks sum to the Coxeter number per component (exact derivation from explicit root systems)
+
+========================================================================
+Part 6: deep-hole census: d = 2 family (midpoints of orthogonal minimal pairs)
+========================================================================
+[PASS] VP-F1 : d = 2 census: 16 candidate classes; deep holes found = ['AA', 'AC', 'AB', 'CC0', 'CC2', 'CC4', 'CBout', 'BB0', 'BB1', 'BB2', 'BB3', 'BB4', 'BB5', 'BB6', 'BB7', 'BB8']
+
+========================================================================
+Part 7: shell identity, coset bridge, sextet map tests
+========================================================================
+[PASS] VP-G1 : -8-pair degrees constant per pool (by the certified pool transitivity): d_a = 47104, d_c = 47104, d_b = 47104 => P(-8 pairs) = 9258762240
+[PASS] VP-G2 : norm-48 shell identity: tau (representations per norm-48 vector) homogeneous on 3 type-combination samples (tau = [552, 552, 552]); P(-8) = 9258762240; modular-form count N3 = E4^3 - 720*Delta at q^4 = 16773120; identity P = tau * N3: True
+[PASS] VP-G3 : coset bridge (measured): the F2-span S_c of the 759 octad-vector classes alpha(2 chi_O) mod 2 in Lx/2Lx has rank 23 (NOT the 12-dim code - the naive bridge is refuted); the code image under Phi is G24 by construction (alpha(sum e_i b_i) = e); 2048 of 4096 codeword labels lie in S_c; missing pivot bits = [0]  -- complement residue = 0x1
+[PASS] VP-G4 : syndrome map annihilates the code
+[PASS] VP-G5 : 1,771 weight-4 cosets (sextets): the 10,626 weight-4 words fall into 1,771 syndrome classes of exactly 6 leaders each
+[PASS] VP-H1 : M1 verdict: the 6 leader-lift points of the canonical sextet have phi^2 = [(400, 4), (560, 4), (1088, 4), (8432, 4), (1322132029408, 4), (1323387949520, 4)] (deep at 16: False)  -- M1 is a measured map verdict; either outcome is a study result
+[PASS] VP-G6 : dual basis: 12 preimages d_i with syn(d_i) = e_i (syndrome map surjective with certified right-inverse)
+[PASS] VP-H2 : M2 verdict: deep-hole syndrome orbits (sizes {'AA': 2024, 'AC': 1771, 'AB': 1771, 'CC0': 1771, 'CC2': 1771, 'CC4': 1771, 'CBout': 2024, 'BB0': 2024, 'BB1': 2024, 'BB2': 2024, 'BB3': 2024, 'BB4': 2024, 'BB5': 1771, 'BB6': 2024, 'BB7': 1771, 'BB8': 2024}) vs the 1,771 sextet classes; total intersections = 12397
+[PASS] VP-H3 : the certified M24 (order 244823040) acts on the 1,771 sextet classes with orbit size 1771 (TRANSITIVE - one orbit)  -- 0s
+[PASS] VP-H4 : M3 census: the union octads sit at phi^2 = [(8, 1)] at the octad points chi_O (deep = 16: False)
+[PASS] VP-H5 : census equivariance: phi^2(gamma c) = 16 for the verified deep hole under 3 certified generators
+
+TOTAL: 43 checks, 43 pass, 0 fail

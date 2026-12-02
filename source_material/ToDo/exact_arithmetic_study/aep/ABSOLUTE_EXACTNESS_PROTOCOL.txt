@@ -1,0 +1,49 @@
+# THE ABSOLUTE EXACTNESS PROTOCOL (AEP)
+
+### Lossless Rational Substrates in Deterministic Systems
+
+
+---
+
+## PREAMBLE: THE EPISTEMOLOGICAL BASELINE
+
+IEEE 754 floating-point arithmetic is a lossy compression algorithm applied to continuous space. It introduces cumulative noise, obscures topological signatures (like prime factorizations and lattice resolutions), and forces the observer to rely on arbitrary "epsilon" tolerances.
+
+Floating-point math can hide the structural skeleton of an operation behind a noisy shadow. Therefore, this system shall operate exclusively on a 100% visible, arbitrary-precision, integer-and-rational-only environment.
+
+---
+
+## ZERO-TOLERANCE AXIOMS
+
+1. Purity: The `float` data type is prohibited from existing in the system’s memory state. All scalar values must be represented as arbitrary-precision integers (`int`) or normalized rational pairs (`numerator/denominator`).
+
+2. Operator Purity: The standard division operator (`/`) is banned. It triggers IEEE 754 conversion. Only integer floor division (`//`), modulo (`%`), `divmod()`, and explicit rational cross-multiplication are permitted.
+
+3. Algorithmic Visibility: No "black box" C-extensions are to be used for core mathematical operations if they obscure the base primitives. The Euclidean algorithm for Greatest Common Divisor (GCD) must be implemented in pure, auditable Python (`a, b = b, a % b`) to ensure 100% visibility of the normalization step.
+
+---
+
+## VECTORS OF CONTAMINATION & STRICT MITIGATIONS
+
+Floats do not just appear in code; they sneak in through side doors. The following vectors are explicitly identified and blocked.
+
+* Python’s `1 / 2` evaluates to `0.5` (a float).
+= Strict linting and AST (Abstract Syntax Tree) enforcement. The `/` character is banned in the codebase for mathematical operations. All divisions must use `//` or be encapsulated within the `PureRational` class.
+
+* Standard JSON and CSV parsers automatically convert `0.333` or `1e-5` into floats upon ingestion
+= The Mitigation: Custom Ingestion Parsers. All external data must be ingested as raw strings. The system shall parse strings directly into integers or rational fractions (e.g., parsing `"1/3"` or `"333/1000"`). If an external API sends a float, it is rejected at the gateway with a `TypeError`.
+
+* Using `math.sqrt()`, `math.sin()`, or `numpy` arrays, which silently route calculations through the CPU’s Floating Point Unit (FPU).
+= The Mitigation: The `math` and `numpy` modules are blacklisted for state transformations. If a square root is required, it must be handled algebraically (e.g., storing the state as $x^2 = 2$ rather than calculating $x \approx 1.414$) or bounded using exact integer inequalities.
+
+---
+
+## ARTICLE III: DOMAIN-SPECIFIC IMPERATIVES
+
+* 2D Square Packing & Lattice Topology: In packing problems, the denominator of the exact rational state represents the fundamental lattice resolution. Floats obliterate the prime factorization of this denominator, hiding the geometric symmetries. Exact math reveals the exact grid size required for perfect tessellation.
+
+* Wolfram’s Rule 30 & Discrete Automata: Cellular automata operate on strict Boolean/Integer state spaces. Calculating Hamming distances or Jaccard similarities using floats smears the discrete boundaries with continuous noise. Exact integers preserve the true Information Entropy and allow for the deterministic proof of periodicity.
+
+* Erdős & Diophantine Resonance: Number theory relies on the exactness of integer relationships. When tracking a sequence to see if it hits an integer, exact math will show the denominator shrinking to `1` at the exact moment of resonance. Floats will only show a number "very close" to an integer, making it impossible to distinguish true mathematical resonance from binary coincidence.
+
+* Error Correction (Leech Lattice / Golay Codes): These structures rely on perfect geometric and algebraic symmetry. Cumulative float drift will eventually push a coordinate across a decision boundary, causing a silent failure in the error-correction decoding. Exact math guarantees the structural integrity of the lattice across infinite iterations.

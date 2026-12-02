@@ -1,0 +1,22 @@
+{
+ "cap_2^17": {
+  "death_step": 15,
+  "denom_bits_strictly_increasing": true
+ },
+ "cap_2^19": {
+  "death_step": 17,
+  "denom_bits_strictly_increasing": true
+ },
+ "cap_2^21": {
+  "death_step": 19,
+  "denom_bits_strictly_increasing": true
+ },
+ "cap_2^23": {
+  "death_step": 21,
+  "denom_bits_strictly_increasing": true
+ },
+ "cap_2^25": {
+  "death_step": 23,
+  "denom_bits_strictly_increasing": true
+ }
+}

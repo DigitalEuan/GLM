@@ -1,0 +1,64 @@
+{
+  "problem_id": "Challenge_67_main",
+  "notebook_path": "data/public_test_challenges/Challenge_67.ipynb",
+  "fp_vector": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1
+  ],
+  "fp_sw": 12,
+  "fp_lattice": "Dodecad",
+  "fp_nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+  "kb_hits_ids": [
+    "LAW_BARNES_WALL_256_001",
+    "LAW_GAMMA_SEPARATOR_001",
+    "LAW_RGB_XYZ_001",
+    "LAW_INTERFACE_MAP_001",
+    "LAW_QUANTUM_PROB_002"
+  ],
+  "return_spec": {
+    "names": [
+      "quantum_capacity"
+    ],
+    "types": [
+      "sympy.Expr"
+    ],
+    "arity": 1
+  },
+  "in_params": [
+    "d"
+  ],
+  "method": "Symbolic-construction (Triple Delta on input symbols)",
+  "confidence": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+  "phase_locked": false,
+  "answer_exprs": [
+    "(sp.Integer(12) * d + sp.Integer(2) * d**2)"
+  ],
+  "notes": [
+    "Codeword sw=12 (Dodecad)",
+    "NRCI=268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+    "Inputs symbol-mapped via 24-bit blocks of the codeword"
+  ],
+  "seconds": "15749/1000000"
+}

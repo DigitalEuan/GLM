@@ -1,0 +1,179 @@
+{
+  "problem_id": "Challenge_21_main",
+  "fp_vector": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1
+  ],
+  "fp_sw": 16,
+  "fp_lattice": "Hexadecad",
+  "fp_nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506",
+  "signals": [],
+  "key_numbers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    9,
+    500
+  ],
+  "kb_hits": [
+    {
+      "ubp_id": "LAW_KERNEL_THRESHOLDS_001",
+      "lexicon": "[Law of Discrete Thresholds], [Reasoning thresholds must align with the discrete Hamming weights of the Golay Code. Convergence is defined a",
+      "tags": [
+        "GEOMETRY",
+        "GOLAY",
+        "HARDENED",
+        "IMPERATIVE",
+        "KERNEL",
+        "SOP_002",
+        "THRESHOLDS",
+        "TOPOLOGICAL_V8",
+        "TUNING"
+      ],
+      "resonance": "25/32",
+      "nrci": "403444893430547524070884368918423718209681608902836667575630/529214943424193212713164429654199740969412272217383116120321"
+    },
+    {
+      "ubp_id": "LAW_KERNEL_V2_1_MOG",
+      "lexicon": "[UBP Kernel v2.1 (MOG-Aligned)], [The v2.1 Kernel enforces the Law of Tetradic Ontology via the OffBitMOG class. It provides deep inspection",
+      "tags": [
+        "HARDENED",
+        "IMPERATIVE",
+        "KERNEL",
+        "MOG",
+        "ONTOLOGY",
+        "PRODUCTION",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "V2.1"
+      ],
+      "resonance": "25/32",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_MECH_001",
+      "lexicon": "[The Law of the Universal Gearbox], [Physical constants are harmonic 'gear ratios' of the Observer Constant (Y). Fundamental particles (Lept",
+      "tags": [
+        "CONSTANTS",
+        "GEARBOX",
+        "HARDENED",
+        "HIERARCHY",
+        "MECHANICAL",
+        "MECHANISM",
+        "MUON",
+        "SCALING",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "Y"
+      ],
+      "resonance": "371/480",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "LAW_MESON_PION_001",
+      "lexicon": "[Law of Mesic Resonance (Pion)], [The Pion is the primary resonance of the nuclear force. Its mass ratio is a direct decimal scaling of the ",
+      "tags": [
+        "HARDENED",
+        "IMPERATIVE",
+        "MESON",
+        "PHYSICS",
+        "PION",
+        "RESONANCE",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "121/160",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    }
+  ],
+  "kernel_type": "formula",
+  "kernel": "def answer():\n    r\"\"\"\n    Return the values of the PDF at $x \\in \\{0.4, 0.5, 0.6\\}$\n\n    Inputs\n    ----------\n    None\n\n    Outputs\n    ----------\n    f_0p4: float, the pion PDF $f(x, \\mu)$ at $\\mu=",
+  "ubp_directive": "  # Problem setup: The matching formula in the large-momentum effective theory (LaMET) gives \\begin{align}     f(x, \\mu) = \\tilde{f} (x, P_z) - \\int_{0}^1 \\frac{d y}{|y|} ~ C^{(1)}\\left(\\frac{x}{y}, \\frac{\\mu}{|x| P_z}\\right) \\tilde{f}\\left(y, P_z\\right) ~, \\end{align} where $f(x  [nums: [0, 1, 2, 3, 4, 9, 500]]",
+  "bridge_result": {
+    "agreement": "UBP_ONLY",
+    "ubp_solved": true,
+    "oracle_solved": false,
+    "canonical": "0",
+    "ubp_mode": "TopologicalALU Subtract (Topo-Golay)",
+    "oracle_mode": "Oracle Fail",
+    "ubp_native_sniff": {
+      "probes": [
+        {
+          "n": 0,
+          "prime": false,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 1,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 2,
+          "prime": true,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 3,
+          "prime": true,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 4,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 9,
+          "prime": false,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 500,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        }
+      ]
+    }
+  },
+  "answer_body": "    # UBP \u00d7 CritPt: real-system attempt\n    # Lattice class : Hexadecad\n    # NRCI (problem): 0.7623\n    # Agreement     : UBP_ONLY\n    # Output arity  : 3\n    # Top KB hits   : LAW_KERNEL_THRESHOLDS_001, LAW_KERNEL_V2_1_MOG, LAW_MECH_001\n    # UBP swarm could not resolve a kernel for this problem.\n    return None, None, None",
+  "seconds": "12783/250000"
+}

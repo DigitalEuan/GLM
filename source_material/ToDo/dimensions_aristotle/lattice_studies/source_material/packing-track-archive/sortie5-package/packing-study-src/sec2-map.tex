@@ -1,0 +1,190 @@
+% ============ Section 2: The Map ============
+\needspace{0.25\textheight}
+\section{The Map: the Dimension Landscape as We Find It}\label{sec:map}
+
+The commissioning brief for this study named three intentions: \emph{explore
+the dimension space to see whether 24 is in fact optimal}; \emph{map the
+dimensions landscape somewhat}; and \emph{design the optimal dimensions
+system}. The first intention is the business of Sections~\ref{sec:question}
+and~\ref{sec:margin} (rulers, and what they kill) and of the riser audit and
+phantom dilemma of Section~\ref{sec:attacks}; the third is the business of
+Sections~\ref{sec:designed}, \ref{sec:computation} and~\ref{sec:programme}
+(axioms, a certified carrier, and a work programme). This section is the
+map~--- the one place where everything the study and its literature can
+honestly say about every dimension at once is set down in a single table and
+a single figure, so that the rest of the paper can be read against it.
+
+\subsection{What a map may honestly show}
+
+Only five dimensions have proven optimal densities: $1$, $2$, $3$, $8$, and
+$24$. Everywhere else the map is a census of the \emph{known}~--- achieved
+packings (each an unconditional lower bound), published upper bounds (each a
+certified ceiling), and our own sortie certificates (a second, independent
+family of ceilings on exactly rational machinery). We draw three kinds of
+mark and no others, in the scale-invariant centre-density normalisation
+(minimum distance $2$ between centres~--- Conway and Sloane's radius-one
+convention; Section~\ref{sec:question}, Interlude~I). The best-known column
+is Cohn and Elkies' Table~3 census, read from the arXiv source of
+\cite{CohnElkies03} and cross-checked equal, row for row, to Conway--Sloane's
+Table~1.1~\cite{CS99}: the two giants agree, which is the only reason a map
+can be drawn at all. The upper-bound columns are the published LP anchors of
+the same source and this study's sortie certificates
+(Tables~\ref{tab:certbounds},~\ref{tab:sortie3}, and~\ref{tab:sortie4}).
+
+\begin{table}[htbp]
+\centering
+\caption{The dimension landscape, $d = 1, \ldots, 32$. Centre densities in
+the min-distance-2 normalisation. ``Best known'' is the achieved census
+(Cohn--Elkies Table~3 $=$ Conway--Sloane Table~1.1~\cite{CohnElkies03,CS99});
+``published LP'' is the same source's six-figure anchor; ``certified here''
+is the deepest exactly rational bound of this study's sorties
+(Sections~\ref{subsec:certrep}--\ref{subsec:sortie4}), a \emph{second,
+independent} ceiling held at the boldface degrees. Classes: \emph{exact} =
+proven optimum; \emph{grave}$^\dagger$ = best known record is non-lattice
+(the C8 conditional graves); \emph{phantom} = the conditional-23 step of
+Proposition~\ref{prop:conditional}; \emph{modular} = Quebbemann's
+2-modular record~\cite{CS99}. Every entry is a bound; no inferred optima
+appear anywhere.}
+\label{tab:map}
+\scriptsize
+\renewcommand{\arraystretch}{0.92}
+\begin{tabular}{@{}rlllll@{}}
+\toprule
+$d$ & best known $\delta$ & record & published LP \cite{CohnElkies03} & certified here $\le$ & class \\
+\midrule
+1  & $0.50000$          & $\Z$ (trivial)      & $0.50000$ & \textbf{0.539906} (III, $m{=}11$) & exact \\
+2  & $0.28868$          & $A_2$               & $0.28868$ & \textbf{0.363743} (III, $m{=}11$) & exact \\
+3  & $0.17678$          & $A_3 = D_3$         & $0.18616$ & \textbf{0.271386} (III, $m{=}11$) & exact \\
+4  & $0.12500$          & $D_4$               & $0.13126$ & \textbf{0.262035} (IV, $m{=}11$)  & achieved \\
+5  & $0.08839$          & $D_5$               & $0.09975$ & & \\
+6  & $0.07217$          & $E_6$               & $0.08084$ & & \\
+7  & $0.06250$          & $E_7$               & $0.06933$ & & \\
+8  & $0.06250$          & $E_8$               & $0.06251$ & \textbf{0.271338} (II--III, $m{=}11$) & exact \\
+9  & $0.04419$          & laminated           & $0.05900$ & & \\
+10 & $0.03906$          & non-lattice         & $0.05804$ & & grave$^\dagger$ \\
+11 & $0.03516$          & non-lattice         & $0.05932$ & & grave$^\dagger$ \\
+12 & $0.03704$          & laminated ($1/27$)  & $0.06279$ & & \\
+13 & $0.03516$          & non-lattice         & $0.06870$ & & grave$^\dagger$ \\
+14 & $0.03608$          & laminated           & $0.07750$ & & \\
+15 & $0.04419$          & laminated           & $0.08999$ & & \\
+16 & $0.06250$          & $\Lambda_{16}$      & $0.10738$ & & \\
+17 & $0.06250$          & laminated           & $0.13150$ & & \\
+18 & $0.07508$          & non-lattice         & $0.16503$ & & grave$^\dagger$ \\
+19 & $0.08839$          & laminated           & $0.21202$ & & \\
+20 & $0.13154$          & non-lattice         & $0.27855$ & & grave$^\dagger$ \\
+21 & $0.17678$          & laminated           & $0.37389$ & & \\
+22 & $0.33254$          & non-lattice         & $0.51231$ & & grave$^\dagger$ \\
+23 & $0.50000$          & $\Lambda_{23}$      & $0.71601$ & $28.515$ (II, $m{=}9$) & phantom \\
+24 & $1.00000$          & $\Lambda_{24}$      & $1.01998$ & & exact \\
+25 & $0.70711$          & $\Lambda_{25}$      & $1.48001$ & & \\
+26 & $0.57735$          & laminated           & $2.18614$ & & \\
+27 & $0.70711$          & $\Lambda_{27}$      & $3.28537$ & & \\
+28 & $1.00000$          & laminated           & $5.02059$ & & \\
+29 & $0.70711$          & laminated           & $7.79782$ & & \\
+30 & $1.00000$          & laminated           & $12.30390$ & & \\
+31 & $1.20950$          & non-lattice         & $19.71397$ & & \\
+32 & $2.56580$          & $\mathrm{Q}_{32}$   & $32.06222$ & & modular \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+(The careful reader will have noticed what row~4 does not say. $D_4$ is the
+most beautiful lattice in its dimension and the row carries a certificate
+of our own, and still its class is only \emph{achieved}: the optimum in
+dimension~4 is an open problem, one of the oldest in the subject. That is
+what ``exact'' costs~--- the class is earned by a proof, never by a
+beautiful lattice.)
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figs/fig_map_landscape.png}
+\caption{The landscape, drawn once. Navy filled points: the five exact
+optima. Open points: the achieved census (best-known packings; Cohn--Elkies
+Table~3, equal to Conway--Sloane Table~1.1). Brass crosses and dashes: the
+published LP anchors~\cite{CohnElkies03}. Rust squares with arrows: this
+study's deepest exactly certified bounds (sorties II--IV; the circled square
+at $d{=}4$ is new in this edition, $0.262035$ at $m{=}11$). The rust tick at
+$d{=}23$ is the phantom line $0.5064$~--- one-and-a-quarter percent above
+the achieved $0.5$, visually merged at map scale, which is itself the
+honest statement about how little separates a magic dimension's neighbour
+from a record that has never been built. The grey arrow is our $d{=}23$
+certificate: valid, exactly certified, and some forty times above
+the published anchor~--- the degree-and-budget wall of
+Section~\ref{subsec:sortie3}, drawn where it lives. The shaded band is the
+degree frontier $25$--$40$ where certification stalls at this sandbox's
+budget.}
+\label{fig:map}
+\end{figure}
+
+\subsection{The six classes, and what the map shows}
+
+\paragraph{The classes.} The map sorts its rows into six classes, and the
+classes are the study's own findings turned into geography. \emph{Exact}:
+the five dimensions with proofs that will not expire. \emph{Achieved}: the
+rows where a packing exists and an anchor bounds it from above, and that is
+all anyone knows. \emph{Graves}$^\dagger$: dimensions $10, 11, 13, 18, 20,
+22$, whose best-known records are non-lattice~--- C8's conditional graves
+(Section~\ref{sec:conjectures}): if those records are optimal and no
+translative rival exists, the tile floor's equality census ends at $24$.
+\emph{Phantom}: dimension $23$, which Proposition~\ref{prop:conditional}
+either deprives of its record or owes a packing nobody has ever built.
+\emph{Modular}: dimension $32$, where Quebbemann's 2-modular lattice
+$\mathrm{Q}_{32}$ posts a centre density $3^{16}/2^{24}$ and a margin
+$\Psi \ge 14.53$ bits that already clears the Leech value
+(Table~\ref{tab:margin})~--- the first of the modular windows
+$d = 2^k$-adjacent that Conway--Sloane flag out to $40$, $48$, and
+$72$~\cite{CS99}. And the frontier band of Figure~\ref{fig:map}: degrees
+$25$--$40$, where the published anchors are computed and our exactly
+certified machinery stalls at this sandbox's budget
+(Section~\ref{subsec:sortie3}).
+
+\paragraph{What the map shows.} Four features earn their ink. First, the
+\emph{summit-and-cliff shape}: the census falls monotonically from $d = 1$
+to a valley floor near $d = 11$--$13$, climbs steeply through the teens and
+twenties, crests at \emph{exactly} $d = 24$, and falls away~--- then bumps
+again at the modular window $d = 32$. In the only currency the subject
+trusts, the known world has one summit, and it is the magic dimension.
+Second, the \emph{certified frontier} (rust squares): where this study
+holds independent ceilings, they sit above the published anchors by factors
+$1.08$--$4.34$~--- not a correctness gap but a degree-and-budget gap, and
+the new $d{=}4$ certificate of the fourth sortie
+(Section~\ref{subsec:sortie4}) closes it to a factor of exactly $2.00$ at
+$m = 11$. Third, the \emph{phantom gap}: at $d = 23$ the published anchor
+($0.71601$) and the achieved record ($0.5$) bracket a corridor in which a
+record packing may or may not live; the phantom line of the figure is that
+corridor's floor, and the hunt's four sorties are the corridor's only
+surveyors. Fourth, the \emph{modular bump}: the census turns \emph{upward}
+at $d = 32$, the one place after the summit where the known curve rises
+against the general decay~--- magic's gravity, reaching for the next
+window.
+
+\paragraph{What the map does not show.} It does not show optima: outside
+the five exact rows, every point is a bound. It does not show the far
+future: the Kabatiansky--Levenshtein asymptote is a statement about $d \to
+\infty$ with no finite-dimensional content (Figure~\ref{fig:certified}), so
+the map carries no ``forbidden zone'', and the Schmidt--Rogers envelope says
+only that some finite threshold exists beyond which lower bounds overtake
+every fixed margin (Proposition~\ref{prop:unbounded}). And it does not show
+the design space: that is the business of
+Sections~\ref{sec:designed},~\ref{sec:computation}
+and~\ref{sec:programme}, whose axioms, carrier computation, and work
+programme are the study's answer to the commissioning brief's third
+intention. The map is the territory as known; the design system is the
+territory as it might be made.
+
+\begin{aside}
+A word on sources, because a map is only as good as its census. The
+best-known column and the published anchors both come from one table in one
+paper~--- Cohn and Elkies' Table~3, printed in 2003 and read by us from the
+arXiv source in the fourth sortie~--- and that table's census is, row for
+row, the Conway--Sloane Table~1.1 of 1999. The record \emph{names} come from
+the same sources: root lattices to $E_8$, laminated lattices
+$\Lambda_9$--$\Lambda_{25}$ after it, the non-lattice records at the grave
+dimensions, Quebbemann's $\mathrm{Q}_{32}$ at the modular window. Nothing
+on the map is inferred; everything on it is either achieved, published, or
+certified by a script that ships with this text. Where the map is silent
+(the certified column at most degrees), that silence is the finding: an
+independent ceiling family exists, and extending it is a degree-and-budget
+programme, not a research gamble~--- the difference between an unexplored
+corridor and an unexplored continent.
+\end{aside}

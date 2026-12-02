@@ -1,0 +1,10 @@
+{
+ "types": {
+  "A2^12": {
+   "type": "A2^12",
+   "status": "open",
+   "ua_trials": 1,
+   "budget_s": 1500
+  }
+ }
+}

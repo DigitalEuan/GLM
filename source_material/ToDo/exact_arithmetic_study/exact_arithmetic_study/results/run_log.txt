@@ -1,0 +1,80 @@
+[logistic_L-nominal] steps=250 exact_death=19 maxgap(f64,exact)=4.113e-12 maxgap(f64,dec100)=9.982e-01
+[logistic_L-dyadic] steps=250 exact_death=None maxgap(f64,exact)=0.000e+00 maxgap(f64,dec100)=0.000e+00
+[logistic_L-r39] steps=250 exact_death=14 maxgap(f64,exact)=1.401e-13 maxgap(f64,dec100)=8.564e-01
+[henon_H-crisis] steps=250 exact_death=17 maxgap(f64,exact)=3.575e-13 maxgap(f64,dec100)=2.349e+00
+[henon_H-classic] steps=250 exact_death=20 maxgap(f64,exact)=6.189e-15 maxgap(f64,dec100)=2.297e+00
+[gd_G-thresh-plus] steps=250 exact_death=None maxgap(f64,exact)=0.000e+00 maxgap(f64,dec100)=0.000e+00
+    regime: {'f64': 'marginal', 'f32': 'marginal', 'dec25': 'divergent', 'dec50': 'divergent', 'dec100': 'divergent', 'exact': 'divergent'}
+[gd_G-thresh-minus] steps=250 exact_death=None maxgap(f64,exact)=0.000e+00 maxgap(f64,dec100)=0.000e+00
+    regime: {'f64': 'marginal', 'f32': 'marginal', 'dec25': 'convergent', 'dec50': 'convergent', 'dec100': 'convergent', 'exact': 'convergent'}
+[gd_G-thresh-a3] steps=250 exact_death=None maxgap(f64,exact)=0.000e+00 maxgap(f64,dec100)=0.000e+00
+    regime: {'f64': 'marginal', 'f32': 'marginal', 'dec25': 'marginal', 'dec50': 'divergent', 'dec100': 'divergent', 'exact': 'divergent'}
+[gd_G-thresh-1e40] steps=250 exact_death=None maxgap(f64,exact)=0.000e+00 maxgap(f64,dec100)=0.000e+00
+    regime: {'f64': 'marginal', 'f32': 'marginal', 'dec25': 'marginal', 'dec50': 'divergent', 'dec100': 'divergent', 'exact': 'divergent'}
+[gd_G-stagnation] steps=250 exact_death=None maxgap(f64,exact)=5.551e-17 maxgap(f64,dec100)=5.551e-17
+    events[f64]: {'G2_stagnation_step': 54}
+    regime: {'f64': 'convergent', 'f32': 'convergent', 'dec25': 'convergent', 'dec50': 'convergent', 'dec100': 'convergent', 'exact': 'convergent'}
+[gd_G-clean] steps=250 exact_death=None maxgap(f64,exact)=0.000e+00 maxgap(f64,dec100)=0.000e+00
+    regime: {'f64': 'convergent', 'f32': 'convergent', 'dec25': 'convergent', 'dec50': 'convergent', 'dec100': 'convergent', 'exact': 'convergent'}
+[repl_R-absorb] steps=250 exact_death=16 maxgap(f64,exact)=4.235e-22 maxgap(f64,dec100)=4.235e-22
+[repl_R-odds] steps=250 exact_death=None maxgap(f64,exact)=3.331e-16 maxgap(f64,dec100)=3.331e-16
+    events[f64]: {'R3_stagnation_step': 94}
+[repl_R-stagnate] steps=250 exact_death=17 maxgap(f64,exact)=1.110e-16 maxgap(f64,dec100)=1.110e-16
+    events[f64]: {'R3_stagnation_step': 45}
+[diff_P-nominal] steps=250 exact_death=None maxgap(f64,exact)=2.220e-16 maxgap(f64,dec100)=2.220e-16
+wrote results/results_250/summary.json
+[logistic_L-nominal] steps=2000 exact_death=19 maxgap(f64,exact)=4.113e-12 maxgap(f64,dec100)=9.989e-01
+[logistic_L-dyadic] steps=2000 exact_death=None maxgap(f64,exact)=0.000e+00 maxgap(f64,dec100)=0.000e+00
+[logistic_L-r39] steps=2000 exact_death=14 maxgap(f64,exact)=1.401e-13 maxgap(f64,dec100)=8.769e-01
+[henon_H-crisis] steps=2000 exact_death=17 maxgap(f64,exact)=3.575e-13 maxgap(f64,dec100)=2.580e+00
+[henon_H-classic] steps=2000 exact_death=20 maxgap(f64,exact)=6.189e-15 maxgap(f64,dec100)=2.548e+00
+[gd_G-thresh-plus] steps=2000 exact_death=None maxgap(f64,exact)=0.000e+00 maxgap(f64,dec100)=0.000e+00
+    regime: {'f64': 'marginal', 'f32': 'marginal', 'dec25': 'divergent', 'dec50': 'divergent', 'dec100': 'divergent', 'exact': 'divergent'}
+[gd_G-thresh-minus] steps=2000 exact_death=None maxgap(f64,exact)=0.000e+00 maxgap(f64,dec100)=0.000e+00
+    regime: {'f64': 'marginal', 'f32': 'marginal', 'dec25': 'convergent', 'dec50': 'convergent', 'dec100': 'convergent', 'exact': 'convergent'}
+[gd_G-thresh-a3] steps=2000 exact_death=None maxgap(f64,exact)=0.000e+00 maxgap(f64,dec100)=0.000e+00
+    regime: {'f64': 'marginal', 'f32': 'marginal', 'dec25': 'marginal', 'dec50': 'divergent', 'dec100': 'divergent', 'exact': 'divergent'}
+[gd_G-thresh-1e40] steps=2000 exact_death=None maxgap(f64,exact)=0.000e+00 maxgap(f64,dec100)=0.000e+00
+    regime: {'f64': 'marginal', 'f32': 'marginal', 'dec25': 'marginal', 'dec50': 'divergent', 'dec100': 'divergent', 'exact': 'divergent'}
+[gd_G-stagnation] steps=2000 exact_death=None maxgap(f64,exact)=5.551e-17 maxgap(f64,dec100)=5.551e-17
+    events[f64]: {'G2_stagnation_step': 54}
+    regime: {'f64': 'convergent', 'f32': 'convergent', 'dec25': 'convergent', 'dec50': 'convergent', 'dec100': 'convergent', 'exact': 'convergent'}
+[gd_G-clean] steps=2000 exact_death=None maxgap(f64,exact)=4.941e-324 maxgap(f64,dec100)=4.941e-324
+    events[f64]: {'G2_stagnation_step': 1075}
+    regime: {'f64': 'convergent', 'f32': 'convergent', 'dec25': 'convergent', 'dec50': 'convergent', 'dec100': 'convergent', 'exact': 'convergent'}
+[repl_R-absorb] steps=2000 exact_death=16 maxgap(f64,exact)=4.235e-22 maxgap(f64,dec100)=4.235e-22
+    events[f64]: {'R1_absorbing_state_step': 1058, 'R3_stagnation_step': 1059}
+[repl_R-odds] steps=2000 exact_death=None maxgap(f64,exact)=3.331e-16 maxgap(f64,dec100)=3.331e-16
+    events[f64]: {'R3_stagnation_step': 94}
+    events[dec100]: {'R3_stagnation_step': 569}
+[repl_R-stagnate] steps=2000 exact_death=17 maxgap(f64,exact)=1.110e-16 maxgap(f64,dec100)=1.110e-16
+    events[f64]: {'R3_stagnation_step': 45}
+    events[dec100]: {'R3_stagnation_step': 321}
+[diff_P-nominal] steps=2000 exact_death=None maxgap(f64,exact)=5.274e-16 maxgap(f64,dec100)=5.274e-16
+wrote results/results_2000/summary.json
+[logistic_L-nominal] steps=250 exact_death=19 maxgap(f64,exact)=8.873e-14 maxgap(f64,dec100)=9.954e-01
+[logistic_L-dyadic] steps=250 exact_death=None maxgap(f64,exact)=0.000e+00 maxgap(f64,dec100)=0.000e+00
+[logistic_L-r39] steps=250 exact_death=14 maxgap(f64,exact)=1.811e-13 maxgap(f64,dec100)=8.733e-01
+[henon_H-crisis] steps=250 exact_death=17 maxgap(f64,exact)=2.234e-13 maxgap(f64,dec100)=2.397e+00
+[henon_H-classic] steps=250 exact_death=20 maxgap(f64,exact)=5.523e-15 maxgap(f64,dec100)=2.458e+00
+[gd_G-thresh-plus] steps=250 exact_death=None maxgap(f64,exact)=0.000e+00 maxgap(f64,dec100)=0.000e+00
+    regime: {'f64': 'marginal', 'f32': 'marginal', 'dec25': 'divergent', 'dec50': 'divergent', 'dec100': 'divergent', 'exact': 'divergent'}
+[gd_G-thresh-minus] steps=250 exact_death=None maxgap(f64,exact)=0.000e+00 maxgap(f64,dec100)=0.000e+00
+    regime: {'f64': 'marginal', 'f32': 'marginal', 'dec25': 'convergent', 'dec50': 'convergent', 'dec100': 'convergent', 'exact': 'convergent'}
+[gd_G-thresh-a3] steps=250 exact_death=None maxgap(f64,exact)=0.000e+00 maxgap(f64,dec100)=0.000e+00
+    regime: {'f64': 'marginal', 'f32': 'marginal', 'dec25': 'marginal', 'dec50': 'divergent', 'dec100': 'divergent', 'exact': 'divergent'}
+[gd_G-thresh-1e40] steps=250 exact_death=None maxgap(f64,exact)=0.000e+00 maxgap(f64,dec100)=0.000e+00
+    regime: {'f64': 'marginal', 'f32': 'marginal', 'dec25': 'marginal', 'dec50': 'divergent', 'dec100': 'divergent', 'exact': 'divergent'}
+[gd_G-stagnation] steps=250 exact_death=None maxgap(f64,exact)=1.110e-16 maxgap(f64,dec100)=1.110e-16
+    events[f64]: {'G2_stagnation_step': 54}
+    regime: {'f64': 'convergent', 'f32': 'convergent', 'dec25': 'convergent', 'dec50': 'convergent', 'dec100': 'convergent', 'exact': 'convergent'}
+[gd_G-clean] steps=250 exact_death=None maxgap(f64,exact)=0.000e+00 maxgap(f64,dec100)=0.000e+00
+    regime: {'f64': 'convergent', 'f32': 'convergent', 'dec25': 'convergent', 'dec50': 'convergent', 'dec100': 'convergent', 'exact': 'convergent'}
+[repl_R-absorb] steps=250 exact_death=16 maxgap(f64,exact)=8.470e-22 maxgap(f64,dec100)=8.470e-22
+[repl_R-odds] steps=250 exact_death=None maxgap(f64,exact)=1.665e-16 maxgap(f64,dec100)=1.665e-16
+    events[f64]: {'R3_stagnation_step': 96}
+[repl_R-stagnate] steps=250 exact_death=17 maxgap(f64,exact)=1.110e-16 maxgap(f64,dec100)=1.110e-16
+    events[f64]: {'R3_stagnation_step': 45}
+[diff_P-nominal] steps=250 exact_death=None maxgap(f64,exact)=1.110e-16 maxgap(f64,dec100)=1.110e-16
+wrote results/results_250_orderb/summary.json
+exit=0

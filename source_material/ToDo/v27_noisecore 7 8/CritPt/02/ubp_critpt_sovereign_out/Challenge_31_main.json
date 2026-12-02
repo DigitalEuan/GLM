@@ -1,0 +1,65 @@
+{
+  "problem_id": "Challenge_31_main",
+  "notebook_path": "data/public_test_challenges/Challenge_31.ipynb",
+  "fp_vector": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1
+  ],
+  "fp_sw": 16,
+  "fp_lattice": "Hexadecad",
+  "fp_nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506",
+  "kb_hits_ids": [
+    "MATH_AVOGADRO_CONSTANT_001",
+    "LAW_PHYSICS_003_REFINED",
+    "LAW_STABILITY_ISLAND_001",
+    "LAW_ENTROPIC_CAPTURE_001",
+    "LAW_GAMMA_SEPARATOR_001"
+  ],
+  "return_spec": {
+    "names": [
+      "Ra_c",
+      "kx"
+    ],
+    "types": [
+      "float",
+      "float"
+    ],
+    "arity": 2
+  },
+  "in_params": [],
+  "method": "Lattice-Snap numeric (phase-locked)",
+  "confidence": "1/1",
+  "phase_locked": true,
+  "answer_exprs": [
+    "1.0",
+    "1.0"
+  ],
+  "notes": [
+    "Selected n=1 via NoiseRegisterV3 Lattice Snap",
+    "NRCI=1/1",
+    "Candidates probed: 1"
+  ],
+  "seconds": "12579/1000000"
+}

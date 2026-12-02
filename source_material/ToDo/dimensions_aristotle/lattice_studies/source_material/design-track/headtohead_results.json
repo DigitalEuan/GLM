@@ -1,0 +1,307 @@
+{
+  "meta": {
+    "deliverable": "Design-track correction-and-validation pass (DS-3): mirror audit, oracle contract, head-to-head vs candidate-list decoder, adversarial suite, dominance recompute",
+    "arithmetic": "exact integers over F_2; no floats, no random, no rounding, no numpy (percentages by integer long division)",
+    "cost_model": "1 op = word-level XOR/AND/shift/compare/popcount or 1 table lookup (D3 conventions)",
+    "related_artifacts": [
+      "golay_benchmark.py (D3)",
+      "mirror_benchmark.py (DS-2)",
+      "coset_catalog.csv",
+      "clarification_costs.csv"
+    ]
+  },
+  "armA_audit_v1": {
+    "implemented_label_codes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "excluded_codes": [
+      6,
+      7
+    ],
+    "mask_incidences": 7,
+    "distinct_sensor_coords": 5,
+    "documented_touches": 9,
+    "selection_ok": 10626,
+    "single_flip_detected": 7084,
+    "single_flip_total": 31878,
+    "single_flip_detected_fraction": "22.2222%",
+    "per_branch_detection": [
+      0,
+      0,
+      1771,
+      1771,
+      1771,
+      1771
+    ],
+    "defect": "documented 9 touches vs implemented 7; two branches (labels 000, 001) never detect single flips"
+  },
+  "armA_v2": {
+    "label_codes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "excluded_codes": [
+      0,
+      7
+    ],
+    "mask_incidences": 9,
+    "distinct_sensor_coords": 6,
+    "selection_ok": 10626,
+    "single_flip_detected": 10626,
+    "single_flip_fraction": "33.3333%",
+    "double_flip_detected": 10626,
+    "triple_flip_detected": 0,
+    "triple_flip_silent_swap": "j -> 5-j (antipodal branch)"
+  },
+  "oracle_contract": {
+    "hidden_object": "the true error e (equivalently the true branch of the received word's sextet)",
+    "queries": "parity probes <m, e> over agreed representative-coordinate masks (3 coords per mask, one per participating tetrad)",
+    "answerer": "external observation channel with access to e; answers error-free by assumption",
+    "not_computable_from_y": "for m in G24 the answer is a coset invariant (zero branch info, T1); for m outside G24 the answer needs <m, c> which the decoder does not know (T2) \u2014 every informative answer is an external observation",
+    "mask_agreement": "single fixed 3x6 codebook + canonical assignment rule, agreed a priori, sextet-independent; per-decode masks derived from the shared catalog (zero persistent bits)",
+    "touch_accounting": "9 mask-coordinate incidences = 6 distinct sensor coordinates (one per tetrad) x re-reads; earlier '9 touches' documented a design the code did not implement",
+    "cost_scope": "3 answer bits meet ceil(log2 6) under THIS oracle model only; total protocol cost adds 6 sensor touches + O(1) codebook agreement + decoder ops; not a minimum-total-cost claim"
+  },
+  "head_to_head": {
+    "identical_candidates": "4096/4096 cosets",
+    "storage_delta_persistent_bits": 0,
+    "one_time_derivation_ops": 63756,
+    "certificate_ops_column_convention": 77,
+    "certificate_ops_byte_table": 10,
+    "evidence_update_ops": 13,
+    "observations": "0 (list decoder) vs 3 (mirror, on demand)",
+    "communication": "3 answer bits + O(1) a-priori codebook",
+    "selection_correct": "10626/10626 = 100.0000%",
+    "benefit": "selection + consistency checking under a declared interface; NOT an extension of the corruption guarantee"
+  },
+  "covariance_repair": {
+    "leader_valued": "D(x+e) = D(e) (set equality)",
+    "candidate_valued": "D_cand(x+e) = x + D_cand(e) (covariance)",
+    "proof": "cosets are translation classes; candidates are y+leaders (algebraic, 2 lines)",
+    "emp": "138138 leader x generator pairs + full-x sweeps"
+  },
+  "dominance_recompute": {
+    "G_minus": {
+      "storage_bits": 121881,
+      "avg_ops_weighted": 2110,
+      "unique_ops": 75,
+      "ambiguous_ops": 2556,
+      "expansion_ops_avg": 2481,
+      "expansion_ops_range": [
+        2398,
+        2630
+      ]
+    },
+    "G": {
+      "storage_bits": 357424,
+      "avg_ops_weighted": 75
+    },
+    "verdict": "five points remain mutually non-dominated with materialisation charged and equivalent outputs"
+  },
+  "adversarial": {
+    "wrong_label_accepted": 53130,
+    "wrong_label_total": 8855,
+    "wrong_label_correct": 0,
+    "beyond_model": {
+      "wt5": {
+        "undetected_codeword": 0,
+        "unique_miscorrect": 42504,
+        "wrong_6_list": 0,
+        "truth_in_list": 0,
+        "mirror_flagged": 0,
+        "mirror_silent_misroute": 0
+      },
+      "wt6": {
+        "undetected_codeword": 0,
+        "unique_miscorrect": 21252,
+        "wrong_6_list": 113344,
+        "truth_in_list": 0,
+        "mirror_flagged": 33860,
+        "mirror_silent_misroute": 79484
+      },
+      "wt7": {
+        "undetected_codeword": 0,
+        "unique_miscorrect": 346104,
+        "wrong_6_list": 0,
+        "truth_in_list": 0,
+        "mirror_flagged": 0,
+        "mirror_silent_misroute": 0
+      },
+      "wt8": {
+        "undetected_codeword": 759,
+        "unique_miscorrect": 97152,
+        "wrong_6_list": 637560,
+        "truth_in_list": 0,
+        "mirror_flagged": 158968,
+        "mirror_silent_misroute": 478592
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "H0a",
+      "claim": "construction anchors: g | x^23+1; |G24| = 4096; weight enumerator {0:1, 8:759, 12:2576, 16:759, 24:1}; self-duality GG^T = 0 (rebuilt independently for this pass)",
+      "class": "CERT+EXH",
+      "scope": "4096 codewords; 144 row pairs",
+      "pass": true
+    },
+    {
+      "id": "H1",
+      "claim": "independent reconstruction of the full coset catalog matches the DELIVERED coset_catalog.csv row-by-row (4096 rows x 5 fields: min leader weight, leader count, sextet id, leader masks)",
+      "class": "EXH",
+      "scope": "4096 catalog rows; 1771 sextets",
+      "pass": true
+    },
+    {
+      "id": "H2",
+      "claim": "AUDIT of the delivered Arm-A implementation: the implemented query matrix uses labels {0..5} (binary j), 7 mask-coordinate incidences, 5 distinct sensor coordinates \u2014 while every delivered artifact documents 9 touches (D3-A16, M7a, clarification_costs.csv); selection itself is correct on all 10626 cases",
+      "class": "EXH (audit)",
+      "scope": "1771 sextets x 6 hypotheses",
+      "pass": true
+    },
+    {
+      "id": "H3",
+      "claim": "MEASURED DEFECT of the delivered codebook (excluded {6,7}): a single flipped answer bit is NEVER detected on the two branches labelled 000 and 001 (their 1-neighbourhoods contain no excluded code) and detected on exactly 1 of 3 flips for the other four branches: 7084 of 31878 single-flips detected (= 4/18 per sextet)",
+      "class": "EXH",
+      "scope": "1771 sextets x 6 branches x 3 single flips",
+      "pass": true
+    },
+    {
+      "id": "H4",
+      "claim": "CORRECTED Arm-A protocol (v2): labels {1..6} on ascending canonical tetrads, excluded antipodal codes {0,7}; 9 mask-coordinate incidences and 6 distinct sensor coordinates per sextet (matches the documented 9-touch accounting); selection correct on all 10626 cases with honest answers",
+      "class": "EXH",
+      "scope": "1771 sextets x 6 hypotheses",
+      "pass": true
+    },
+    {
+      "id": "H5",
+      "claim": "v2 single-flip detection is UNIFORM and exact: every branch has exactly one excluded neighbour (antipodal excluded pair), so 10626 of 31878 = exactly 1/3 of single flips are flagged as inconsistent evidence, for every branch alike; the all-zero answer pattern is now an invalid code (detectable no-evidence)",
+      "class": "EXH+THM",
+      "scope": "1771 sextets x 6 branches x 3 single flips",
+      "pass": true
+    },
+    {
+      "id": "H6",
+      "claim": "v2 higher-flip profiles (measured exactly): double flips flagged 10626/31878 (exactly 1/3 for every branch; the silent 2/3 misroute to ADJACENT branches \u2014 12 distinct ordered misroute pairs); triple flips flagged 0/10626 = 0: the 3-bit complement of a valid code is again valid, and the swap is exactly the antipodal branch j -> 5-j on all cases",
+      "class": "EXH",
+      "scope": "1771 sextets x 6 branches x C(3,k) flips, k = 2, 3",
+      "pass": true
+    },
+    {
+      "id": "H7",
+      "claim": "v2 codebook excludes {0,7}: both truncated-evidence patterns (all answers zero; all answers one) are INVALID codes and are flagged rather than silently routed to a branch",
+      "class": "DEF+EXH",
+      "scope": "codebook over F_2^3",
+      "pass": true
+    },
+    {
+      "id": "H8",
+      "claim": "THM+EMP (information contract, T1): for every mask m that is a G24 codeword, the parity answer <m, e> is a coset invariant (<m, y> = <m, e> by self-duality) \u2014 the signature is IDENTICAL for all six branches: zero branch information, computable from y alone and therefore useless.  Verified on all 4096 codeword masks x 177 sextets x 6 leaders; the proof (self-duality) is two lines",
+      "class": "THM+EMP",
+      "scope": "4096 codeword masks x 177 sextets x 6 leaders",
+      "pass": true
+    },
+    {
+      "id": "H9",
+      "claim": "Lemma EIO re-verified: union-of-tetrads parity queries answer 0 on every hypothesis in all 10626 cases (even-intersection obstruction) \u2014 unchanged by this pass",
+      "class": "EXH",
+      "scope": "1771 sextets x 6 hypotheses",
+      "pass": true
+    },
+    {
+      "id": "H10",
+      "claim": "THM+EMP (information contract, T2): for any mask m NOT in G24 some octad O has <m, O> = 1 (octads span G24); every octad is a pairwise union of two tetrads of exactly 35 sextets (1771x15 = 759x35), so m distinguishes branches in some sextet \u2014 BUT its answer <m, e> is NOT computable from y (<m, y> = <m, c> + <m, e> with unknown <m, c>): every informative answer is an EXTERNAL observation.  Measured: each wt-1 mask distinguishes branches in all 1771 sextets (5 of its 15 pairwise octads contain the touched coordinate)",
+      "class": "THM+EMP",
+      "scope": "24 wt-1 masks x 1771 sextets x 5 basis octads",
+      "pass": true
+    },
+    {
+      "id": "H11",
+      "claim": "HEAD-TO-HEAD, identical candidates: for every one of the 4096 cosets the mirror card's candidate completions are IDENTICAL to the ordinary candidate-list decoder's output (unique region: 1 candidate; mirror region: the same 6 candidates, ascending)",
+      "class": "EXH",
+      "scope": "all 4096 cosets (x=0 WLOG; covariance certified in H12)",
+      "pass": true
+    },
+    {
+      "id": "H12",
+      "claim": "head-to-head cost accounting (word-RAM ops, measured): base decode 75 ops for BOTH systems (same routing); the mirror adds ZERO persistent bits \u2014 its structure layer is derived from the shared catalog: one-time derivation 63756 ops over all 1771 sextets (~36 ops/sextet), per-resolution marginal cost = certificate 77 ops (column-loop convention; 10 with byte tables) + evidence update 13 ops; observations 0 -> 3; communication 3 answer bits + an a-priori sextet-independent codebook (O(1), zero per-decode mask bits)",
+      "class": "EMP",
+      "scope": "1771 sextets instrumented; D3 op conventions",
+      "pass": true
+    },
+    {
+      "id": "H13",
+      "claim": "HEAD-TO-HEAD, final correctness with identical 3-bit evidence: the mirror consumes the evidence through its declared interface (admissible questions -> evidence update -> checked result) and returns ONE checked candidate, correct in 10626/10626 = 100.0000% of all ambiguous cases; the ordinary candidate-list decoder has no defined consumption of the same 3 bits and still outputs 6 candidates \u2014 the measured benefit is selection + consistency checking at the accounted marginal cost, NOT an extension of the corruption guarantee",
+      "class": "EXH",
+      "scope": "1771 sextets x 6 true branches, honest oracle",
+      "pass": true
+    },
+    {
+      "id": "H14",
+      "claim": "COVARIANCE (repairs D3-A12), output-typed and algebraic: for leader-valued D the ambiguity set is translation-invariant, D(x+e) = D(e); for codeword-candidate outputs it is COVARIANT, D_cand(x+e) = x + D_cand(e).  Proof: cosets are translation classes (e ~ e' iff e+e' in G24) and candidate lists are y+leaders (two lines); computation may only support it.  EMP: all 10626 leaders x 13 translation generators (= 138138 pairs; complete by the generation argument \u2014 translations form a group generated by the 12 basis rows + 1^24)",
+      "class": "THM+EXH",
+      "scope": "10626 leaders x 13 generators",
+      "pass": true
+    },
+    {
+      "id": "H15",
+      "claim": "covariance full-x sweeps on a deterministic sample: all 4096 translations x (all 6 leaders of the first 100 sextets + one leader of every wt<=2 coset) \u2014 no exceptions",
+      "class": "EXH",
+      "scope": "100x6 + 301 leaders x 4096 translations",
+      "pass": true
+    },
+    {
+      "id": "H16",
+      "claim": "DOMINANCE RECOMPUTE (G- materialisation charged): the factored encoding's expansion procedure (partners from octads through the stored tetrad, 12x24 basis ONLY \u2014 no helper index) reproduces the stored sextet for all 1771 entries (outputs equivalent to Sys-G) at 2481 ops average per ambiguous decode (range 2398..2630); the earlier '75 ops for G and G- alike' display omitted this materialisation",
+      "class": "EXH+EMP",
+      "scope": "1771 factored entries expanded and compared",
+      "pass": true
+    },
+    {
+      "id": "H17",
+      "claim": "recomputed 5-point frontier on (storage bits, workload-weighted ops/decode) with materialisation charged and equivalent outputs: G- = (121881 bits, 2110 ops avg) vs G = (357424 bits, 75 ops avg) \u2014 the two now trade off properly (G- cheaper storage, strictly slower ambiguous decodes); all five points remain mutually NON-DOMINATED; the previous 'identical latency' display is corrected",
+      "class": "EMP",
+      "scope": "5 systems x pairwise dominance",
+      "pass": true
+    },
+    {
+      "id": "H18",
+      "claim": "MEMBERSHIP IS NOT TRUTH (measured): across all 53130 (sextet, true branch, presented branch) scenarios with presented != true, a well-formed but wrong branch label passes the exact certificate in 53130 cases and yields the true answer in 0 of them \u2014 the certificate proves compatibility with the received word, never that the branch is the actual error; identifying the true branch requires an additional observation (Arm A) or a trusted/authenticated label source (Arm C)",
+      "class": "EXH",
+      "scope": "1771 sextets x 6 true branches x 5 wrong presentations",
+      "pass": true
+    },
+    {
+      "id": "H19",
+      "claim": "invalid labels: the two out-of-codebook 3-bit labels are rejected outright (no branch to index); foreign tetrads (wt-4 vectors outside the received word's sextet) fail the syndrome check \u2014 all 10626 cross-sextet probes rejected",
+      "class": "EXH",
+      "scope": "1771 sextets x 2 invalid codes + 1771 x 6 foreign tetrads",
+      "pass": true
+    },
+    {
+      "id": "H20",
+      "claim": "BEYOND THE MODEL (exhaustive wt 5..8, x = 0 WLOG): wt-5: 42504/42504 unique-path miscorrections (a wt-5 coset contains no wt-4 vector: e+l has weight in {9,7,5,3,1}, never a codeword weight) ; wt-7: 346104/346104 unique-path miscorrections (e+l in {11,9,7,5,3}); wt-8: 759 undetected (e in G24, syndrome 0); the true codeword appears in the 6-candidate list for NO beyond-model error (leaders have weight <= 4); on wt-6/8 errors landing in wt-4 cosets the honest out-of-model evidence is FLAGGED inconsistent in a measured subset (mirror_flagged) and silently misroutes in the rest",
+      "class": "EXH",
+      "scope": "C(24,5..8) = 1,258,675 errors exhaustively",
+      "pass": true
+    },
+    {
+      "id": "H21",
+      "claim": "COMPLETE ROUTING RULE IS NOT A COMPLETE CORRECTNESS GUARANTEE (measured): outside the wt<=4 model the paired system still returns well-formed outputs (a unique nearest candidate or the complete 6-candidate set) whose truth rate is NOT guaranteed: measured truth-in-list 0 across all 1,258,675 beyond-model errors; the guarantee statement is therefore bounded exactly as reviewed: 'correct recovery guaranteed under the stated error-weight bound; outside it, a unique nearest candidate can still miscorrect'",
+      "class": "EXH",
+      "scope": "summary of H20 across wt 5..8",
+      "pass": true
+    }
+  ],
+  "checks_pass": 22,
+  "checks_total": 22
+}

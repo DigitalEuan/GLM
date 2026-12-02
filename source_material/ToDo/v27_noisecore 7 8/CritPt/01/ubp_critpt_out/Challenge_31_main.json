@@ -1,0 +1,130 @@
+{
+  "problem_id": "Challenge_31_main",
+  "fp_vector": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1
+  ],
+  "fp_sw": 12,
+  "fp_lattice": "Dodecad",
+  "fp_nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+  "signals": [],
+  "key_numbers": [
+    1
+  ],
+  "kb_hits": [
+    {
+      "ubp_id": "MATH_AVOGADRO_CONSTANT_001",
+      "lexicon": "[Math: Avogadro Constant], [The Avogadro constant (NA) is a fundamental physical constant equal to exactly 6.02214076e23 per mole. It is the",
+      "tags": [
+        "CHEMISTRY",
+        "CONSTANT",
+        "FUNDAMENTAL",
+        "HARDENED",
+        "MATH",
+        "MOLE",
+        "PHYSICS",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "119/160",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_PHYSICS_003_REFINED",
+      "lexicon": "[The Law of Binary-Observer Hierarchy], [The Hierarchy Problem is a volumetric scaling effect; the 10^42 gap is the 8-bit Octad capacity of ",
+      "tags": [
+        "GRAVITY",
+        "HARDENED",
+        "HIERARCHY",
+        "IMPERATIVE",
+        "LEECH_LATTICE",
+        "OBSERVER",
+        "OCTAD",
+        "PHYSICS",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "107/160",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_STABILITY_ISLAND_001",
+      "lexicon": "[Law of the Stability Island (Geometric Reset)], [Defines the 'Geometric Reset' at the 2048-bit boundary. As the Elemental Vortex diverges, ",
+      "tags": [
+        "HARDENED",
+        "IMPERATIVE",
+        "LOGIC",
+        "PREDICTION",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "VERIFIED",
+        "VORTEX_LINK"
+      ],
+      "resonance": "307/480",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_ENTROPIC_CAPTURE_001",
+      "lexicon": "[Law: Informational Capture (The Siren Song)], Defines the 'Stickiness' of entropy. Stable identities (Octads) are captured by high-entropy ",
+      "tags": [
+        "CAPTURE",
+        "DECAY",
+        "ENTROPY",
+        "FRUSTRATION",
+        "HARDENED",
+        "ISOTOPE",
+        "SOP_002",
+        "STICKINESS",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "301/480",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    }
+  ],
+  "kernel_type": "formula",
+  "kernel": "def answer():\n    r\"\"\"\n    Return the value of critical Rayleigh number and associated critical horizontal wavenumber.\n\n    Inputs\n    ----------\n    None\n\n    Outputs\n    ----------\n    Ra_c: float, ",
+  "ubp_directive": "  # Problem setup: Consider flow between two parallel plates heated from below and cooled from above (i.e., Rayleigh-Benard convection) with Prandtl number $Pr=1$ and horizontally periodic boundary conditions. The boundary condition on the top wall is free-slip with fixed tempera  [nums: [1]]",
+  "bridge_result": {
+    "agreement": "NEITHER",
+    "ubp_solved": false,
+    "oracle_solved": false,
+    "canonical": "UNRESOLVED",
+    "ubp_mode": null,
+    "oracle_mode": "Oracle Fail",
+    "ubp_native_sniff": {
+      "probes": [
+        {
+          "n": 1,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        }
+      ]
+    }
+  },
+  "answer_body": "    # UBP \u00d7 CritPt: real-system attempt\n    # Lattice class : Dodecad\n    # NRCI (problem): 0.6814\n    # Agreement     : NEITHER\n    # Output arity  : 2\n    # Top KB hits   : MATH_AVOGADRO_CONSTANT_001, LAW_PHYSICS_003_REFINED, LAW_STABILITY_ISLAND_001\n    # UBP swarm could not resolve a kernel for this problem.\n    return None, None",
+  "seconds": "14427/1000000"
+}

@@ -1,0 +1,238 @@
+{
+  "problem_id": "Challenge_6_main",
+  "fp_vector": [
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0
+  ],
+  "fp_sw": 12,
+  "fp_lattice": "Dodecad",
+  "fp_nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+  "signals": [
+    "particle quantum field",
+    "topological invariant Chern"
+  ],
+  "key_numbers": [
+    2,
+    1,
+    3,
+    4,
+    0,
+    60
+  ],
+  "kb_hits": [
+    {
+      "ubp_id": "LAW_PHYSICS_002",
+      "lexicon": "[The Barroso Interface (Cloud-Lattice Friction)], [Describes the generation of ontological friction (turbulence/mass) when a continuous info",
+      "tags": [
+        "BARROSO_INTERFACE",
+        "CLOUD_MODEL",
+        "CONTINUOUS_DISCRETE",
+        "HARDENED",
+        "HORIZON_TURBULENCE",
+        "IMPERATIVE",
+        "SOP_002",
+        "TOPOLOGICAL_FRICTION",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "61/80",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "REACTION_PHOTOSYNTHESIS_001",
+      "lexicon": "[Reaction: Photosynthesis], [Photosynthesis is the process by which plants, algae, and cyanobacteria convert light energy into chemical ener",
+      "tags": [
+        "BIOLOGY",
+        "ENERGY",
+        "HARDENED",
+        "OXYGEN",
+        "PHOTOSYNTHESIS",
+        "PLANTS",
+        "REACTION",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "3/4",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "REACTION_CELLULAR_RESPIRATION_001",
+      "lexicon": "[Reaction: Cellular Respiration], [Cellular respiration is the process by which cells break down glucose to produce ATP. The overall equatio",
+      "tags": [
+        "ATP",
+        "BIOLOGY",
+        "ENERGY",
+        "HARDENED",
+        "MITOCHONDRIA",
+        "REACTION",
+        "RESPIRATION",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "3/4",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "LAW_PARTICLE_RESONANCE_001",
+      "lexicon": "[Law of Particle-Geometric Resonance], [Fundamental particle properties are emergent eigenvalues of the 24-bit substrate. Mass ratios and mi",
+      "tags": [
+        "HARDENED",
+        "IMPERATIVE",
+        "MASS",
+        "MIXING",
+        "PARTICLE",
+        "PHYSICS",
+        "RESONANCE",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "3/4",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_BIO_QUANTUM_001",
+      "lexicon": "[The Law of Bio-Quantum Energy Transfer], [Energy transfer between quantum and biological realms is a function of active OffBits (M) and mul",
+      "tags": [
+        "BIOLOGY",
+        "ENERGY",
+        "HARDENED",
+        "IMPERATIVE",
+        "INTERFACE",
+        "QUANTUM",
+        "RESONANCE",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "49/80",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "PARTICLE_PROTON_001",
+      "lexicon": "[Particle: Proton], [The proton is a stable baryon composed of two up quarks and one down quark (uud), bound by the strong force via gluons.",
+      "tags": [
+        "BARYON",
+        "HADRON",
+        "HARDENED",
+        "NUCLEUS",
+        "SOP_002",
+        "STABLE",
+        "STANDARD_MODEL",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "47/80",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "PARTICLE_ALPHA_001",
+      "lexicon": "[Particle: Alpha Particle], [The alpha particle is a helium-4 nucleus consisting of two protons and two neutrons. It has charge +2, mass 372",
+      "tags": [
+        "ALPHA",
+        "HARDENED",
+        "HELIUM",
+        "NUCLEUS",
+        "RADIOACTIVITY",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "7/12",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_COHERENCE_GCI_001",
+      "lexicon": "[The Law of the Global Coherence Invariant], [Global coherence is a cyclic invariant; system stability oscillates with a period defined by t",
+      "tags": [
+        "COHERENCE",
+        "COSINE",
+        "CYCLE",
+        "GCI",
+        "HARDENED",
+        "IMPERATIVE",
+        "INVARIANT",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "93/160",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    }
+  ],
+  "kernel_type": "formula",
+  "kernel": "def answer():\n    r\"\"\"\n    Return the value of the Chern numbers of the top three bands and the gauge\u2013invariant Wannier spread TrG.\n\n    Inputs\n    ----------\n    None\n\n    Outputs\n    ----------\n    ",
+  "ubp_directive": "# Problem setup: For twisted bilayer MoTe$_2$, we can build the following simplified continuum model at $\\text{K}$ valley: \\begin{equation} \\mathcal{H} = \\int d^2 r\\ ( c^\\dagger_{\\boldsymbol{r},b}, c^\\dagger_{\\boldsymbol{r},t})\\left( \\begin{array}{cc} \\frac{\\hbar^2 \\nabla^2}{2 m^  [signals: particle quantum field, topological invariant Chern]  [nums: [2, 1, 3, 4, 0, 60]]",
+  "bridge_result": {
+    "agreement": "CONFLICT",
+    "ubp_solved": true,
+    "oracle_solved": true,
+    "canonical": "Eq(y(x), C1 + _2*x)",
+    "ubp_mode": "TopologicalALU Power (Topo-Power (NRCI=1.0000))",
+    "oracle_mode": "Oracle SymPy (ODE)",
+    "ubp_native_sniff": {
+      "probes": [
+        {
+          "n": 2,
+          "prime": true,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 1,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 3,
+          "prime": true,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 4,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 0,
+          "prime": false,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 60,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        }
+      ]
+    }
+  },
+  "answer_body": "    # UBP \u00d7 CritPt: real-system attempt\n    # Lattice class : Dodecad\n    # NRCI (problem): 0.616\n    # Agreement     : CONFLICT\n    # Output arity  : 2\n    # Top KB hits   : LAW_PHYSICS_002, REACTION_PHOTOSYNTHESIS_001, REACTION_CELLULAR_RESPIRATION_001\n    # UBP swarm could not resolve a kernel for this problem.\n    return None, None",
+  "seconds": "15823/200000"
+}

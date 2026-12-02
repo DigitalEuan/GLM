@@ -1,0 +1,119 @@
+{
+  "problem_id": "Challenge_59_main",
+  "fp_vector": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0
+  ],
+  "fp_sw": 12,
+  "fp_lattice": "Dodecad",
+  "fp_nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+  "signals": [],
+  "key_numbers": [
+    100
+  ],
+  "kb_hits": [
+    {
+      "ubp_id": "ANCHOR_MACRO_001",
+      "lexicon": "[Anchor: The First Macro-Anchor (Index 2)], The specific 24-bit Golay basis vector that serves as the Ground State for the 256D manifold. It",
+      "tags": [
+        "ANCHOR",
+        "BW256",
+        "GROUND_STATE",
+        "HARDENED",
+        "MACRO_STATE",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "191/240",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "LAW_INTERFERENCE_SHIELD_001",
+      "lexicon": "[Law of the Interference Shield], [The Interference Shield is the central white-hole of a belief manifold. It acts as a non-interactive spin",
+      "tags": [
+        "HARDENED",
+        "IMPERATIVE",
+        "INTERFERENCE",
+        "MECHANISM",
+        "SHIELD",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "3/4",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "ALGO_015",
+      "lexicon": "[ Vector Addition ], [ The 'Flow' of information through the 24D lattice. ]",
+      "tags": [
+        "ALGO",
+        "HARDENED",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "3/4",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "LAW_ELEMENTAL_SHELLS_001",
+      "lexicon": "[Law of Elemental Shells], The Periodic Table is a 3D volumetric structure distributed across the concentric shells of the Leech Lattice. El",
+      "tags": [
+        "CHEMISTRY",
+        "HARDENED",
+        "LEECH_LATTICE",
+        "PERIODIC_TABLE",
+        "SHELLS",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "11/15",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    }
+  ],
+  "kernel_type": "formula",
+  "kernel": "import sympy as sp\n\nM = sp.symbols('M')\nepsilon = sp.symbols('epsilon')\na = sp.symbols('a')\n\ndef answer(M, epsilon, a):\n    r\"\"\"\n    Return the expressions of the $n_x$ criteria for structural factor ",
+  "ubp_directive": "# Problem setup:  Consider a simple cubic crystal with a static periodic strain field of long wavelength described by a displacement vector $\\vec{u}=\\vec{\\varepsilon}\\sin(\\vec{Q}\\cdot\\vec{r})$, where $\\vec{u}(\\vec{r})$ is the vector displacement from the perfect-crystal position   [nums: [100]]",
+  "bridge_result": {
+    "agreement": "NEITHER",
+    "ubp_solved": false,
+    "oracle_solved": false,
+    "canonical": "UNRESOLVED",
+    "ubp_mode": null,
+    "oracle_mode": "Oracle Fail",
+    "ubp_native_sniff": {
+      "probes": [
+        {
+          "n": 100,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        }
+      ]
+    }
+  },
+  "answer_body": "    # UBP \u00d7 CritPt: real-system attempt\n    # Lattice class : Dodecad\n    # NRCI (problem): 0.7623\n    # Agreement     : NEITHER\n    # Output arity  : 3\n    # Top KB hits   : ANCHOR_MACRO_001, LAW_INTERFERENCE_SHIELD_001, ALGO_015\n    # UBP swarm could not resolve a kernel for this problem.\n    return None, None, None",
+  "seconds": "2913/125000"
+}

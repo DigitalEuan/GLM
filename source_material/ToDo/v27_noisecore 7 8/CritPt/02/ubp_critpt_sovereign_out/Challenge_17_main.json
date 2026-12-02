@@ -1,0 +1,62 @@
+{
+  "problem_id": "Challenge_17_main",
+  "notebook_path": "data/public_test_challenges/Challenge_17.ipynb",
+  "fp_vector": [
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0
+  ],
+  "fp_sw": 12,
+  "fp_lattice": "Dodecad",
+  "fp_nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+  "kb_hits_ids": [
+    "LAW_COMP_HRHF_001",
+    "LAW_MESON_PION_001",
+    "LAW_ENG_TRIADIC_LOCK_001",
+    "LAW_TOPOLOGICAL_ERASURE_001",
+    "LAW_PROTO_001"
+  ],
+  "return_spec": {
+    "names": [
+      "S_per_N"
+    ],
+    "types": [
+      "float"
+    ],
+    "arity": 1
+  },
+  "in_params": [],
+  "method": "Lattice-Snap numeric (phase-locked)",
+  "confidence": "1/1",
+  "phase_locked": true,
+  "answer_exprs": [
+    "1.0"
+  ],
+  "notes": [
+    "Selected n=1 via NoiseRegisterV3 Lattice Snap",
+    "NRCI=1/1",
+    "Candidates probed: 5"
+  ],
+  "seconds": "11009/1000000"
+}

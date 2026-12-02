@@ -1,0 +1,77 @@
+{
+  "problem_id": "Challenge_2_main",
+  "notebook_path": "data/public_test_challenges/Challenge_2.ipynb",
+  "fp_vector": [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1
+  ],
+  "fp_sw": 12,
+  "fp_lattice": "Dodecad",
+  "fp_nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+  "kb_hits_ids": [
+    "MOLECULE_CELLULOSE_001",
+    "LAW_RELATIONAL_FREQUENCY_001",
+    "LAW_OBSERVER_OOB_001",
+    "MOLECULE_STARCH_001",
+    "REACTION_CELLULAR_RESPIRATION_001"
+  ],
+  "return_spec": {
+    "names": [
+      "Lambda",
+      "answer_beta",
+      "answer_sigma2"
+    ],
+    "types": [
+      "sympy.Expr",
+      "the answer for $\\beta$",
+      "the answer for $\\sigma^2$"
+    ],
+    "arity": 3
+  },
+  "in_params": [
+    "lambda_plus",
+    "lambda_minus",
+    "k_plus",
+    "k_minus",
+    "alpha",
+    "vbar_b",
+    "beta",
+    "sigma2"
+  ],
+  "method": "Lattice-Snap numeric (phase-locked)",
+  "confidence": "1/1",
+  "phase_locked": true,
+  "answer_exprs": [
+    "sp.sympify('1')",
+    "1.0",
+    "1.0"
+  ],
+  "notes": [
+    "Selected n=1 via NoiseRegisterV3 Lattice Snap",
+    "NRCI=1/1",
+    "Candidates probed: 10"
+  ],
+  "seconds": "16677/500000"
+}

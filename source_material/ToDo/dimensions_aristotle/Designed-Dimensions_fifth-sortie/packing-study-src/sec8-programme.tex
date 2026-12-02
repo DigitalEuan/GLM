@@ -1,0 +1,178 @@
+% ============ Section 8: Work programme + Coda ============
+\needspace{0.25\textheight}
+\section{A Work Programme and a Coda}\label{sec:programme}
+
+\subsection{Four work packages}
+
+A study earns the name by specifying what a research group should actually \emph{do}.
+Table~\ref{tab:wp} lays out four packages, ordered by dependency rather than ambition,
+and rebuilt around this study's strongest claim: certified geometric computation under
+explicit noise and cost constraints, with the Golay/Leech carrier as the concrete
+centre. Each package has a milestone (what counts as done) and a kill criterion (what
+counts as dead)~--- the same discipline we demand of the conjectures, and the same
+discipline that has already buried two of them.
+
+\begin{table}[htbp]
+\centering
+\caption{The Designed Dimensions work programme.}
+\label{tab:wp}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{4.9cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+WP & Title & Milestone & Kill criterion \\
+\midrule
+W1 & Formal verification &
+Lean formalisations of Propositions~\ref{prop:unbounded} and~\ref{prop:cube} (an
+inequality against a classical bound; an explicit construction) and of the Steiner core
+($\lambda_5 = 1$ on all $42{,}504$ five-subsets). &
+If formalisation stalls on depth rather than labour, the tags are downgraded and the
+ledger amended. \\
+\addlinespace
+W2 & Certified library; margin verification; the phantom hunt &
+Certificate library from the companion script; $\Psi^*_D$ certified for $d \le 32$ via
+semidefinite programming (Bachoc--Vallentin lineage~\cite{BachocVallentin08});
+Venkatesh constructions audited~\cite{Venkatesh13}; the phantom hunt: SDP upper bounds
+on $\Delta_{23}$ pushed toward $\pi^{12}/12!$ and $d{=}23$ lattice searches
+(Proposition~\ref{prop:conditional}). Four sorties flown (Sections~\ref{subsec:hunt},
+\ref{subsec:certrep}, \ref{subsec:sortie3}, \ref{subsec:sortie4}): the pipeline built
+and its walls named; the reproduction gates flown and passed (symbolic duality,
+certified bounds $d = 1,2,3,4,8$, the parity law); the exact-vertex conic rung flown
+(GMP integers, matched-degree bounds $5$--$31\%$ tighter); the pinned contacts swept
+($111$ exact certificates, the $d{=}4$ record $0.262035$ at ratio $2.00$ to the
+published anchor, the $d{=}23$ wall measured \emph{structural}, the prescribed
+contacts load-bearing at the $7$th decimal; the six-contact construction deciphered
+and its feasibility atlas measured (Section~\ref{subsec:sortie5})). The remaining
+rung, narrowed to one named computation: restore the even-sector contact
+degeneracy, rationalise, certify~--- or an SOS/SDP pass at those
+degrees~--- on machinery every link of which is exactly certified. &
+Intervals collapse to points for $d \le 32$: atlas complete. Phantom caught, or
+$\Delta_{23} < \Delta_{24}$ certified: the dilemma closes. No comparison possible under
+Definition~\ref{def:phi}: protocol redone. \\
+\addlinespace
+W3 & Magic-function hunting &
+Does any doubling geodesic space other than $\R^d$ admit a modular-form-certifiable
+LP-tight eigenfunction pair $\widehat{a} = a$, $\widehat{b} = -b$ with the required
+double zeros? &
+If the numerology of Interlude II refuses all designer spaces, Sense-3 optimality of
+$\{8, 24\}$ graduates from folklore to theorem-shaped evidence. \\
+\addlinespace
+W4 & Shape, tilings, and the two constants &
+Deficit quantification vs.\ modulus of convexity (C7b); ball-tiling classification;
+$p$-adic and Cantor channels (Lemma~\ref{lem:ultra} as toy model); both named constant
+hunts \emph{resolved one way in Attack E}: $\theta_{H^1} \ge \pi^2/(8\sqrt3)$ certified
+with the code-size ratio pinned in $[8/\sqrt3,\, 64/\pi^2]$ (Theorem~\ref{thm:h1pack}),
+and C8's floor proven in all dimensions with the plane exact at $2\sqrt{3}$
+(Theorem~\ref{thm:floor}); the filtration test flown within step 2 (Attack F):
+certified wins at $n = 1, \ldots, 9$, peak $16/5$ at $n = 4$, below par from $n = 10$
+(Table~\ref{tab:ladder}). &
+Ultrametric channels reduce to tree codes and deficit quantification stalls: honest
+survey. The kill clause fired: both constants fell and the C3/C6/C8 entries were
+rewritten in the same session. Residual triggers: an upper bound on $\theta_{H^1}$
+below the coin stack, a non-coin-stack engine certifying a win at any $n \ge 10$ of the
+filtration, or C8 attained in a new dimension: rewrite again. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The packages are deliberately interlocking: W1 makes the study's two falsifications and
+its carrier certificate machine-eternal, W2 turns the repaired margin question into an
+atlas and hunts the phantom record that Attack A conjured into obligation-land, W3
+attempts the only known route to Viazovska-strength optimality outside
+Euclidean space, and W4 develops the one designer family where we can compute
+everything while quantifying the deficit that Theorem~\ref{thm:venkov} promises~--- its
+two named constants already banked by Attack E, with the envelope questions
+(Question~\ref{openq:theta}) queued behind them. A group of two to four people could
+run W1 and W4 in parallel within a year; W2 and W3 are multi-year bets, and the study
+says so.
+
+\subsection{The consolidation; and the coda}
+
+A referee's instruction closed this pass, and it is recorded here as the programme's
+operating rule: \emph{stop expanding; consolidate proofs and definitions.} The study
+keeps three results as central~--- the two falsifications (Proposition~\ref{prop:unbounded}
+and Proposition~\ref{prop:cube}), the independently verified carrier computation
+(Section~\ref{sec:computation}), and the tile-volume lower bound
+(Theorem~\ref{thm:floor})~--- and treats the Heisenberg construction as a separate,
+promising packing result until its comparison protocol is repaired: the Kor\'anyi
+packing stands (Theorem~\ref{thm:h1pack}), its geodesic headline is withdrawn
+(Corollary~\ref{cor:nongeodesic}), its cross-space ratio is labelled conditional on
+the stated normalisation (Remark~\ref{rem:normcontract}), and the Carnot--Carath\'eodory
+comparison is a fresh experiment with explicit inclusions. And the consolidation's one
+prescribed computation has already been executed: the certificate-reproduction
+sequence that the SDP re-diagnosis made mandatory flew gate by gate and passed in
+full (Section~\ref{subsec:certrep})~--- the programme shrinking before it grows,
+exactly as instructed. The consolidated edition adds the two artefacts a study
+needs once its results stop moving: a map (Section~\ref{sec:map})~--- the whole
+census, published anchors, and certified frontier of $d = 1, \ldots, 32$ in one
+table and one figure, with the landscape's six classes and its one summit~--- and
+a fourth sortie (Section~\ref{subsec:sortie4}) that flew the pinned-contact rung
+the third sortie had named, sweeping the $(r,z)$ contacts for $111$ new exact
+certificates, a $d{=}4$ record, and a measured (structural) reading of the
+$d{=}23$ wall; and a fifth sortie (Section~\ref{subsec:sortie5}) that deciphered
+the published six-contact construction (a linear solve in the Fourier-self-dual
+sector at $\beta = 1$ on the $\Lambda_{23}^\ast$ shells plus an isodual contact),
+measured its feasibility atlas at the printed contact values, and saturated the
+cutting plane at degrees $21{+}$~--- narrowing the remaining rung to one named
+computation: restore the contact degeneracy, rationalise, certify. The next publication is
+planned accordingly: \emph{Section~\ref{sec:computation} becomes the main paper}~---
+evenness and unimodularity, the exhibited shell, and the modular-form coefficient
+comparison form a certification chain compact enough to be the whole story~--- with
+the attacks and the programme as companions.
+
+The commissioning question asked whether we could prove, once and for all, that
+dimension 24 is optimal~--- and, if not, whether we could build dimensions of our own
+that are optimal by design. The honest answers have changed since our first draft, and
+they have changed in the direction of less magic and more mathematics. Dimension 24 is
+proven optimal in the only sense in which a single dimension can be: nothing in
+$\R^{24}$ packs better than the Leech lattice, by a proof that will not expire. Whether
+24 is optimal \emph{among} dimensions was our conjecture; it is false as stated, the
+margin it guarded is unbounded, and what survives is a finite, certified question about
+$\Psi^*_D$. And dimensions of our own can indeed be built~--- but perfection does not
+cost geodesy, as we first believed; it costs \emph{roundness}, which is a different and
+more interesting price.
+
+The revised central claim of this study is therefore the following. \emph{Designed
+geometry changes both the shape of confusion regions and the structure of computation.
+We separate these effects~--- geometry, noise, resource, performance~--- falsify two
+overbroad optimality conjectures by their own kill criteria, build an exact
+Golay--Leech computation with independently checkable correctness and explicitly
+bounded noise tolerance, and then turn the same discipline on the survivors: one
+audited staircase whose only riser lands on 24 and conscripts a phantom
+twenty-three-dimensional record, one tiling duality proving that coding constants are
+packing constants and that perfection is code-neutral for the right ball, one
+currency declared load-bearing, one entropy identity fixing the Gaussian--uniform
+exchange rate between decibels and bits~--- a noise-object calculation, deliberately
+not a capacity claim~--- and, in the closing attack, one tile floor proven in every
+dimension under its containment hypothesis (no tiling norm whose unit ball contains
+the Euclidean unit ball ever beats the Euclidean benchmark; the plane's floor is
+exactly $2\sqrt3$), one certified constant-factor win for an explicit Kor\'anyi-ball
+packing in a doubling homogeneous metric space, earned by a stack whose balls touch
+at gauge distance $\sqrt2$ and stated under a declared normalisation contract, and
+one filtration test flown: the certified advantage survives nine rungs of $H_n$
+(peaking at $16/5$, with $\E_8$ itself riding the stack) and dies at the tenth,
+stripped by the same staircase whose only riser lands on 24~--- disjointness lifts
+through the filtration, but density does not~--- and, in the consolidated edition,
+one pinned-contact sweep flown (111 exact rational certificates, a $d{=}4$ record
+at ratio $2.00$ to the published anchor, the $d{=}23$ wall measured structural,
+and the prescribed contacts shown load-bearing at the seventh decimal) and one
+landscape map drawn (Section~\ref{sec:map}): the census, the anchors, and the
+certified frontier of $d = 1, \ldots, 32$ in a single table, summit at exactly
+24.} The progression is deliberate: repair the definitions, publish the
+counterexamples, certify the carrier computation, measure robustness and cost against
+a conventional decoder, then attack the survivors with the same weapons. Every next
+claim the programme makes is something its code and its Lean development can actually
+earn.
+
+Every object in this paper~--- Kepler's cannonballs, $\E_8$'s 240 kisses, the Leech
+lattice's 196{,}560, the perfect $[23,12,7]$ code and its extended sibling with its
+six-way ties, the magic functions of 2016~--- is a negotiation between two perfections:
+the combinatorial perfection of the tiling and the geometric perfection of continuous
+space. The negotiation is subtler than we first drew it: the cube tilings show the deal
+closes in geodesic space if the balls are willing to be polytopes; the round balls show
+what fee roundness charges; and the Golay certificate shows the most valuable commodity
+in the exchange is not perfection but \emph{accountable ambiguity}~--- error models
+that say exactly when they know, and hand you the branch list when they do not. This
+study has tried for the other half of the bible's famous half-truth: a few theorems
+proved in full, two conjectures killed by their own criteria, one computation certified
+end to end, and a programme any reader with a laptop can begin to kill. That is what a
+study can prove indefinitely~--- not a conclusion, but a method that refuses to stop.

@@ -1,0 +1,147 @@
+{
+  "problem_id": "Challenge_5_main",
+  "fp_vector": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1
+  ],
+  "fp_sw": 16,
+  "fp_lattice": "Hexadecad",
+  "fp_nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506",
+  "signals": [],
+  "key_numbers": [
+    0,
+    1,
+    2
+  ],
+  "kb_hits": [
+    {
+      "ubp_id": "LAW_PROJECTION_DOT_001",
+      "lexicon": "[The Law of Idealized Projection], [M. Dot's projection (i^i) defines the massless noumenal geometry; physical mass emerges from the frictio",
+      "tags": [
+        "187",
+        "ALPHA",
+        "DOT",
+        "GAP",
+        "HARDENED",
+        "IMPERATIVE",
+        "MUON",
+        "PROJECTION",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "VERIFIED"
+      ],
+      "resonance": "121/160",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "PARTICLE_ALPHA_001",
+      "lexicon": "[Particle: Alpha Particle], [The alpha particle is a helium-4 nucleus consisting of two protons and two neutrons. It has charge +2, mass 372",
+      "tags": [
+        "ALPHA",
+        "HARDENED",
+        "HELIUM",
+        "NUCLEUS",
+        "RADIOACTIVITY",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "23/32",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "MOLECULE_STARCH_001",
+      "lexicon": "[Molecule: Starch], [Starch is a polysaccharide consisting of alpha-1,4-linked glucose units (amylose) and alpha-1,6-branched chains (amylop",
+      "tags": [
+        "BIOLOGY",
+        "ENERGY",
+        "HARDENED",
+        "MOLECULE",
+        "PLANT",
+        "POLYMER",
+        "POLYSACCHARIDE",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "23/32",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_CHEM_007",
+      "lexicon": "[The Law of Alpha-Clustering (4-Bit Resonance)], [Nuclear stability peaks every 4 units of atomic mass/charge, corresponding to the tetrahed",
+      "tags": [
+        "ALPHA",
+        "CHEMISTRY",
+        "CLUSTERING",
+        "HARDENED",
+        "IMPERATIVE",
+        "NUCLEAR",
+        "RESONANCE",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "V4.2.6"
+      ],
+      "resonance": "111/160",
+      "nrci": "403444893430547524070884368918423718209681608902836667575630/529214943424193212713164429654199740969412272217383116120321"
+    }
+  ],
+  "kernel_type": "formula",
+  "kernel": "import sympy as sp\n\nalpha = sp.symbols('alpha', real=True)\n\ndef answer(alpha):\n    r\"\"\"\n    Return the expression of the derivative $g(\\alpha)$ in Sympy format\n\n    Inputs\n    ----------\n    alpha: sy",
+  "ubp_directive": "# Problem setup: Let $\\alpha \\in [0, 1]$ be a real parameter. Define the function $f(n, \\alpha)$ for complex $n$ by \\begin{equation} f(n, \\alpha) = (1 + \\alpha)^{n - 1} \\, {}_2F_1\\left( \\frac{1 - n}{2}, 1 - \\frac{n}{2}; 2; \\left( \\frac{2\\sqrt{\\alpha}}{1 + \\alpha} \\right)^2 \\right  [nums: [0, 1, 2]]",
+  "bridge_result": {
+    "agreement": "CONFLICT",
+    "ubp_solved": true,
+    "oracle_solved": true,
+    "canonical": "[0]",
+    "ubp_mode": "TopologicalALU Addition (Topo-Golay)",
+    "oracle_mode": "Oracle SymPy (solve)",
+    "ubp_native_sniff": {
+      "probes": [
+        {
+          "n": 0,
+          "prime": false,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 1,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 2,
+          "prime": true,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        }
+      ]
+    }
+  },
+  "answer_body": "    # UBP \u00d7 CritPt: real-system attempt\n    # Lattice class : Hexadecad\n    # NRCI (problem): 0.616\n    # Agreement     : CONFLICT\n    # Output arity  : 1\n    # Top KB hits   : LAW_PROJECTION_DOT_001, PARTICLE_ALPHA_001, MOLECULE_STARCH_001\n    return [0]",
+  "seconds": "1423/100000"
+}

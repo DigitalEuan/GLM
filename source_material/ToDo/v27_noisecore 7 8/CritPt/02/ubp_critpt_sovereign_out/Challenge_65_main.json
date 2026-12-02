@@ -1,0 +1,65 @@
+{
+  "problem_id": "Challenge_65_main",
+  "notebook_path": "data/public_test_challenges/Challenge_65.ipynb",
+  "fp_vector": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1
+  ],
+  "fp_sw": 12,
+  "fp_lattice": "Dodecad",
+  "fp_nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+  "kb_hits_ids": [
+    "PARTICLE_PROTON_001",
+    "PARTICLE_QUARK_UP_001",
+    "PARTICLE_HIGGS_BOSON_001",
+    "LAW_FIELD_TOPOLOGY_001",
+    "LAW_PHYSICS_CHARGE_001"
+  ],
+  "return_spec": {
+    "names": [
+      "operators"
+    ],
+    "types": [
+      "set[sympy.Expr]"
+    ],
+    "arity": 1
+  },
+  "in_params": [
+    "psi",
+    "tr"
+  ],
+  "method": "Symbolic-construction (Triple Delta on input symbols)",
+  "confidence": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+  "phase_locked": false,
+  "answer_exprs": [
+    "(sp.Integer(7) * psi + sp.Integer(1) * psi**2 + sp.Integer(5) * tr + sp.Integer(1) * tr**2)"
+  ],
+  "notes": [
+    "Codeword sw=12 (Dodecad)",
+    "NRCI=268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+    "Inputs symbol-mapped via 12-bit blocks of the codeword"
+  ],
+  "seconds": "277/20000"
+}

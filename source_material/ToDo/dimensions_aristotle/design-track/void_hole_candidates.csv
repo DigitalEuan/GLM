@@ -1,0 +1,17 @@
+class,phi2_num,phi2_den,is_deep,boundary_min,nearest_total,diagram_match,marks_consistent,time_s
+AA,64,4,True,46,48,A1^24,True,0.5
+AC,64,4,True,30,48,,,0.5
+AB,64,4,True,23,25,,,0.6
+CC0,64,4,True,46,48,A1^24,True,0.7
+CC2,64,4,True,22,24,,,0.6
+CC4,64,4,True,30,48,,,0.5
+CBout,64,4,True,23,25,,,0.7
+BB0,64,4,True,14,16,,,0.6
+BB1,64,4,True,14,16,,,0.6
+BB2,64,4,True,14,16,,,0.6
+BB3,64,4,True,22,24,,,0.6
+BB4,64,4,True,22,24,,,0.6
+BB5,64,4,True,14,16,,,0.5
+BB6,64,4,True,30,48,,,0.5
+BB7,64,4,True,22,24,,,0.6
+BB8,64,4,True,14,16,,,0.6

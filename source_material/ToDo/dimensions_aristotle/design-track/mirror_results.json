@@ -1,0 +1,266 @@
+{
+  "meta": {
+    "deliverable": "Design-track addendum: the Sextet Mirror (paired negative-space system)",
+    "arithmetic": "exact integers over F_2; no floats, no random, no rounding, no numpy (percentages by integer division)",
+    "cost_model": "1 op = word-level XOR/AND/shift/compare/popcount or 1 table lookup (D3 conventions)",
+    "related_artifacts": [
+      "golay_benchmark.py (D3)",
+      "results.json (D3)",
+      "coset_catalog.csv",
+      "clarification_costs.csv"
+    ]
+  },
+  "negative_space": {
+    "ambiguous_cosets": 1771,
+    "total_cosets": 4096,
+    "ambiguous_coset_fraction": "43.2373%",
+    "fraction_exact": "1771/4096",
+    "distribution_conditioning": {
+      "note": "the bare percentage is an ambiguous COSET fraction (uniform over syndromes, or over all 2^24 words since cosets have equal size) \u2014 not a corruption-scenario probability unless a distribution is declared (CV-FRAC, DS-3)",
+      "uniform_syndrome_or_word": "43.2373%",
+      "uniform_wt_le_4_workload": "82.0477%",
+      "exactly_wt_4": "100.0000%",
+      "wt_le_3": "0.0000%"
+    },
+    "words_in_mirror_region": 7254016,
+    "unique_cosets": 2325,
+    "unique_fraction": "56.7626%"
+  },
+  "checks": [
+    {
+      "id": "M0a",
+      "claim": "reconstruction: g(x) divides x^23+1 over F_2 and the code has 4096 words with weight enumerator {0:1, 8:759, 12:2576, 16:759, 24:1}",
+      "class": "CERT + EXH",
+      "scope": "exact polynomial division; all 4096 codewords",
+      "pass": true
+    },
+    {
+      "id": "M0b",
+      "claim": "reconstruction: G24 self-dual with minimum distance 8",
+      "class": "EXH",
+      "scope": "all 144 row pairs; all 4095 nonzero codewords",
+      "pass": true
+    },
+    {
+      "id": "M0c",
+      "claim": "reconstruction: coset census {0:1, 1:24, 2:276, 3:2024, 4:1771}; every weight-4 coset has EXACTLY 6 leaders",
+      "class": "EXH",
+      "scope": "all 12951 vectors of weight <= 4",
+      "pass": true
+    },
+    {
+      "id": "M1",
+      "claim": "sextet partitions: each of the 1771 sextets partitions the 24 coordinates into six pairwise-disjoint tetrads \u2014 every coordinate lies in EXACTLY one tetrad (cover count = 1 for all 24 coordinates, all 1771 sextets)",
+      "class": "EXH",
+      "scope": "1771 sextets x 24 coordinates",
+      "pass": true
+    },
+    {
+      "id": "M2",
+      "claim": "tetrad factorization: the 1771x6 = 10626 = C(24,4) tetrads of the sextet system are pairwise DISTINCT \u2014 the mirror catalog is a factorization of all 4-subsets of [24] into 1771 classes of 6, each class a partition of [24]",
+      "class": "EXH",
+      "scope": "all 10626 tetrads",
+      "pass": true
+    },
+    {
+      "id": "M3a",
+      "claim": "mirror decode coverage: every one of the 10626 weight-4 words is contained (as a tetrad) in the sextet its syndrome selects; 10,626/10,626",
+      "class": "EXH",
+      "scope": "all 10626 weight-4 vectors",
+      "pass": true
+    },
+    {
+      "id": "M3b",
+      "claim": "independent check: the mirror's rebuilt catalog matches the DELIVERED coset_catalog.csv row-by-row (4096 rows: syndrome, min leader weight, leader count, sextet id, leader masks)",
+      "class": "EXH",
+      "scope": "4096 catalog rows x 5 fields",
+      "pass": true
+    },
+    {
+      "id": "M4a",
+      "claim": "octad-profile invariants: for ALL 759x1771 = 1344189 (octad, sextet) pairs the six intersections sum to 8, and every pairwise sum a_i + a_j is even (doubly-even certificate of the mirror's algebra)",
+      "class": "EXH",
+      "scope": "1344189 profiles x 15 pairs",
+      "pass": true
+    },
+    {
+      "id": "M4b",
+      "claim": "profile (4,4) count is EXACTLY 15 per sextet (the 15 pairwise tetrad unions are octads \u2014 the mirror re-certifies the sextet algebra from the profile side); no other profile containing a 4 exists (every octad through a tetrad is a tetrad-pair union, since exactly 5 = 759*70/10626 octads contain a given tetrad)",
+      "class": "EXH + THM",
+      "scope": "1771 sextets; per-sextet profile counts",
+      "pass": true
+    },
+    {
+      "id": "M5",
+      "claim": "paired handoff: primary (unique region, wt <= 3: the word is its own unique leader) and mirror (negative space, wt = 4: six-way sextet) partition the bounded-corruption model \u2014 2325 + 1771 = 4096 cosets, disjoint, no word outside both; within the wt<=4 model the pair returns a unique nearest candidate or the complete nearest-candidate set (outside it, miscorrection remains possible \u2014 measured in DS-3)",
+      "class": "EXH",
+      "scope": "all 12951 workload words",
+      "pass": true
+    },
+    {
+      "id": "M6a",
+      "claim": "rho (C_23 generator) permutes the 1771 sextets: the mirror catalog is closed under the code automorphism (independence of the ambiguity structure from the symmetry)",
+      "class": "EXH",
+      "scope": "all 1771 sextets",
+      "pass": true
+    },
+    {
+      "id": "M6b",
+      "claim": "orbit census of rho on the 1771 sextets: orbit lengths {23: 77} (all divide 23, as required for a C_23 action)",
+      "class": "EXH",
+      "scope": "orbit decomposition of 1771 sextets",
+      "pass": true
+    },
+    {
+      "id": "M6c",
+      "claim": "label coherence: following a tetrad's canonical label around a full 23-step orbit returns to the starting sextet and label (the mirror's branch labels are well-defined along symmetry orbits)",
+      "class": "EXH",
+      "scope": "all 1771 sextets (orbit traversal each)",
+      "pass": true
+    },
+    {
+      "id": "M6d",
+      "claim": "profile constancy within orbits: sextets in the same C_23 orbit have IDENTICAL octad-profile count vectors (equivariance of the structure layer)",
+      "class": "EXH",
+      "scope": "77 orbits",
+      "pass": true
+    },
+    {
+      "id": "M7a",
+      "claim": "mirror-native Arm A: the 3-query non-adaptive parity protocol (query matrix with 6 distinct columns, one coordinate per participating tetrad) identifies the true tetrad in all 10626 = 1771x6 cases; 3 observations, 3 bits, 1 round, 9 touches \u2014 meets the ceil(log2 6) = 3-bit floor",
+      "class": "EXH",
+      "scope": "1771 sextets x 6 hypotheses x 3 queries",
+      "pass": true
+    },
+    {
+      "id": "M7b",
+      "claim": "mirror-native Arm B: worst case EXACTLY 5 coordinate reveals for every sextet (adversary both directions \u2014 optimal in family, 2 above the information floor: structural, per O5)",
+      "class": "EXH + THM",
+      "scope": "1771 sextets",
+      "pass": true
+    },
+    {
+      "id": "M7c",
+      "claim": "mirror-native Arm C: every branch label (0..5) of every sextet carries an exact certificate (syn(tetrad) = syndrome, wt = 4); 0 observations, 3 transmitted bits; membership is independently checkable (certificate = compatibility, not truth; the true branch needs an observation or a trusted label source)",
+      "class": "EXH",
+      "scope": "1771 sextets x 6 labels",
+      "pass": true
+    },
+    {
+      "id": "M7d",
+      "claim": "independent check: the mirror's re-measured clarification arms match the DELIVERED clarification_costs.csv row-by-row (1771 rows x 8 cost fields + leaders + syndromes)",
+      "class": "EXH",
+      "scope": "1771 CSV rows",
+      "pass": true
+    },
+    {
+      "id": "M8a",
+      "claim": "negative-space weight atlas: the exact weight census of the mirror region (7254016 words) and of the unique region (9523200 words) sum to C(24,w) at EVERY weight 0..24 (the two regions partition the space, weight by weight)",
+      "class": "EXH",
+      "scope": "4096 cosets x 4096 codewords = 16777216 words",
+      "pass": true
+    },
+    {
+      "id": "M8b",
+      "claim": "the mirror's deep structure: the negative space contains EXACTLY 113344 weight-6 words (THM: a weight-6 coset word c + e arises exactly when c is an octad with |c n T| = 3 for T = supp(e); the count is measured exhaustively here)",
+      "class": "EXH + THM",
+      "scope": "1771 cosets x 4096 codewords",
+      "pass": true
+    },
+    {
+      "id": "M8c",
+      "claim": "coset-uniformity: all 1771 ambiguous cosets share the SAME weight distribution w4:6, w6:64, w8:360, w10:960, w12:1316, w14:960, w16:360, w18:64, w20:6 (the negative space is homogeneous \u2014 consistent with M2's factorization, measured here)",
+      "class": "EXH",
+      "scope": "1771 cosets x 4096 codewords",
+      "pass": true
+    },
+    {
+      "id": "M9",
+      "claim": "mirror cost accounting (exact counters): per-decode 75 ops over the full workload (remainder 10626); weight-4 decodes add the sextet-card construction (6 tetrad deranks, ~178 ops each at 50-sextet sample); storage encodings: raw 357424 bits, combinatorial 251164 bits, factored 121881 bits; the STRUCTURE LAYER (factorization, profiles, orbits, label coherence) costs ZERO stored bits \u2014 it is derived from the syndrome and the catalog on demand",
+      "class": "EMP",
+      "scope": "12951 workload words, instrumented; storage = fixed naive encodings",
+      "pass": true
+    }
+  ],
+  "checks_pass": 22,
+  "checks_total": 22,
+  "structure_layer": {
+    "sextets": 1771,
+    "tetrads_total": 10626,
+    "tetrads_distinct": 10626,
+    "octad_profile_census": {
+      "(4, 4)": 26565,
+      "(3, 1, 1, 1, 1, 1)": 680064,
+      "(2, 2, 2, 2)": 637560
+    },
+    "profile_44_per_sextet": 15,
+    "orbit_census": {
+      "23": 77
+    },
+    "num_orbits": 77,
+    "per_coset_weight_distribution": {
+      "w4": 6,
+      "w6": 64,
+      "w8": 360,
+      "w10": 960,
+      "w12": 1316,
+      "w14": 960,
+      "w16": 360,
+      "w18": 64,
+      "w20": 6
+    },
+    "label_coherence": "verified along all orbits (M6c)"
+  },
+  "weight_atlas": {
+    "mirror_region": {
+      "w4": 10626,
+      "w6": 113344,
+      "w8": 637560,
+      "w10": 1700160,
+      "w12": 2330636,
+      "w14": 1700160,
+      "w16": 637560,
+      "w18": 113344,
+      "w20": 10626
+    },
+    "unique_region": {
+      "w0": 1,
+      "w1": 24,
+      "w2": 276,
+      "w3": 2024,
+      "w5": 42504,
+      "w6": 21252,
+      "w7": 346104,
+      "w8": 97911,
+      "w9": 1307504,
+      "w10": 261096,
+      "w11": 2496144,
+      "w12": 373520,
+      "w13": 2496144,
+      "w14": 261096,
+      "w15": 1307504,
+      "w16": 97911,
+      "w17": 346104,
+      "w18": 21252,
+      "w19": 42504,
+      "w21": 2024,
+      "w22": 276,
+      "w23": 24,
+      "w24": 1
+    },
+    "partition_identity": "mirror + unique = C(24,w) at every weight"
+  },
+  "costs": {
+    "ops_per_decode_exact": 75,
+    "ops_per_decode_remainder": 10626,
+    "avg_derank_ops_sampled": 178,
+    "storage_bits": {
+      "mirror_raw_bits": 357424,
+      "mirror_combinatorial_bits": 251164,
+      "mirror_factored_bits": 121881,
+      "structure_layer_bits": 0
+    },
+    "note": "the mirror inherits the carrier's encoding; the structure layer is derived, not stored; clarification adds 3 bits (floor-met) when resolution is demanded"
+  },
+  "glm_operational_note": "the mirror turns structural ambiguity into a first-class object: the sextet card (6 labeled tetrads + 3-bit query protocol + exact certificate). Application pattern for dialogue systems: ask, don't guess \u2014 and that membership checking is not truth checking. This is a design-pattern statement (DEF class), not a claim about any production system."
+}

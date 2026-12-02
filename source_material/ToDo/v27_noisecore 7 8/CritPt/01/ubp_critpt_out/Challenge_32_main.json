@@ -1,0 +1,139 @@
+{
+  "problem_id": "Challenge_32_main",
+  "fp_vector": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1
+  ],
+  "fp_sw": 16,
+  "fp_lattice": "Hexadecad",
+  "fp_nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506",
+  "signals": [],
+  "key_numbers": [
+    0,
+    1
+  ],
+  "kb_hits": [
+    {
+      "ubp_id": "LAW_MAGNETIC_RESONANCE_001",
+      "lexicon": "[Law of Magnetic Resonance (MRI)], [This law defines the geometric conditions for long-range magnetic ordering. Magnetism is a resonance phe",
+      "tags": [
+        "HARDENED",
+        "IMPERATIVE",
+        "LOGIC",
+        "MAGNETISM",
+        "PHYSICS",
+        "RESONANCE",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "VERIFIED"
+      ],
+      "resonance": "127/160",
+      "nrci": "403444893430547524070884368918423718209681608902836667575630/529214943424193212713164429654199740969412272217383116120321"
+    },
+    {
+      "ubp_id": "MATH_AVOGADRO_CONSTANT_001",
+      "lexicon": "[Math: Avogadro Constant], [The Avogadro constant (NA) is a fundamental physical constant equal to exactly 6.02214076e23 per mole. It is the",
+      "tags": [
+        "CHEMISTRY",
+        "CONSTANT",
+        "FUNDAMENTAL",
+        "HARDENED",
+        "MATH",
+        "MOLE",
+        "PHYSICS",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "25/32",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_COMP_011",
+      "lexicon": "[The Law of Computational Mode Shifts], [Physical phase transitions are reconfigurations of the substrate's operational geometry; active inf",
+      "tags": [
+        "COMPLEXITY",
+        "ENTANGLEMENT",
+        "HARDENED",
+        "IMPERATIVE",
+        "MAGNETISM",
+        "MODE_SHIFT",
+        "PHASE_TRANSITION",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "V4.2.6"
+      ],
+      "resonance": "349/480",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "MATH_BOLTZMANN_CONSTANT_001",
+      "lexicon": "[Math: Boltzmann Constant], [The Boltzmann constant (kB) is a fundamental physical constant equal to exactly 1.380649e-23 joules per kelvin.",
+      "tags": [
+        "CONSTANT",
+        "FUNDAMENTAL",
+        "HARDENED",
+        "MATH",
+        "PHYSICS",
+        "SOP_002",
+        "STATISTICAL_MECHANICS",
+        "THERMODYNAMICS",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "23/32",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    }
+  ],
+  "kernel_type": "formula",
+  "kernel": "def answer():\n    r\"\"\"\n    Return the value of the critical Rayleigh number and associated critical horizontal wavenumber\n\n    Inputs\n    ----------\n    None\n\n    Outputs\n    ----------\n    Ra_c: floa",
+  "ubp_directive": "  # Problem setup: Consider natural convection in a porous medium modeled by Darcy's law (i.e., Rayleigh-Darcy convection) with horizontal periodic boundary conditions. The boundary condition on the top wall is free (constant pressure) and at constant temperature. The boundary co  [nums: [0, 1]]",
+  "bridge_result": {
+    "agreement": "NEITHER",
+    "ubp_solved": false,
+    "oracle_solved": false,
+    "canonical": "UNRESOLVED",
+    "ubp_mode": null,
+    "oracle_mode": "Oracle Fail",
+    "ubp_native_sniff": {
+      "probes": [
+        {
+          "n": 0,
+          "prime": false,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 1,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        }
+      ]
+    }
+  },
+  "answer_body": "    # UBP \u00d7 CritPt: real-system attempt\n    # Lattice class : Hexadecad\n    # NRCI (problem): 0.616\n    # Agreement     : NEITHER\n    # Output arity  : 3\n    # Top KB hits   : LAW_MAGNETIC_RESONANCE_001, MATH_AVOGADRO_CONSTANT_001, LAW_COMP_011\n    # UBP swarm could not resolve a kernel for this problem.\n    return None, None, None",
+  "seconds": "1437/62500"
+}

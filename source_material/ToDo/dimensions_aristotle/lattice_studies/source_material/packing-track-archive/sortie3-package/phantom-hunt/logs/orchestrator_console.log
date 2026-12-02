@@ -1,0 +1,195 @@
+==============================================================================
+PHANTOM-HUNT PIPELINE -- CERTIFICATE-REPRODUCTION SEQUENCE
+(second sortie; gates 0, A, B, C, D, E)
+==============================================================================
+==============================================================================
+GATE 0 -- EXACT ENGINE SELF-TESTS
+==============================================================================
+[0.1] Laguerre basis rational coefficients: PASS
+[0.2] monomial <-> Laguerre exact round trips (alpha = 1/2, 3, 11): PASS
+[0.3] Sturm distinct-root counts on half-lines: PASS
+[0.4] exact multiplicity audits: PASS
+[0.5] half-line positivity certifier accept/reject: PASS
+GATE 0 VERDICT: PASS
+==============================================================================
+GATE A -- SYMBOLIC FOURIER DUALITY, BASIS ELEMENT BY BASIS ELEMENT
+==============================================================================
+[A1] Gaussian lemma (complete-the-square + int e^-pi c u^2 = c^-1/2): PASS  (1/sqrt(c))
+[A2] d= 1: Laguerre generating coefficients z^0..z^8: 9/9 exact -> PASS
+[A3] d= 1: prefactor=True, inv-c=True, exponent=True -> PASS
+[A2] d= 2: Laguerre generating coefficients z^0..z^8: 9/9 exact -> PASS
+[A3] d= 2: prefactor=True, inv-c=True, exponent=True -> PASS
+[A2] d= 3: Laguerre generating coefficients z^0..z^8: 9/9 exact -> PASS
+[A3] d= 3: prefactor=True, inv-c=True, exponent=True -> PASS
+[A2] d= 4: Laguerre generating coefficients z^0..z^8: 9/9 exact -> PASS
+[A3] d= 4: prefactor=True, inv-c=True, exponent=True -> PASS
+[A2] d= 8: Laguerre generating coefficients z^0..z^8: 9/9 exact -> PASS
+[A3] d= 8: prefactor=True, inv-c=True, exponent=True -> PASS
+[A2] d=24: Laguerre generating coefficients z^0..z^8: 9/9 exact -> PASS
+[A3] d=24: prefactor=True, inv-c=True, exponent=True -> PASS
+
+[A4] independent numeric witnesses (radial Bessel integrals, split at zeros):
+     d=1, j=3, beta=1: worst rel err 1.39e-16 -> PASS
+       y=0.0: numeric -0.3125 vs claimed -0.3125
+       y=0.9: numeric -0.0923501227105 vs claimed -0.0923501227105
+       y=1.9: numeric 0.0159595895405 vs claimed 0.0159595895405
+     d=2, j=4, beta=1: worst rel err 8.88e-16 -> PASS
+       y=0.0: numeric 1.0 vs claimed 1.0
+       y=0.9: numeric -0.124070882739 vs claimed -0.124070882739
+       y=1.9: numeric 0.0558431053049 vs claimed 0.0558431053049
+     d=3, j=3, beta=1: worst rel err 4.44e-16 -> PASS
+       y=0.0: numeric -2.1875 vs claimed -2.1875
+       y=0.9: numeric -0.257386516066 vs claimed -0.257386516066
+       y=1.9: numeric 0.0135561184832 vs claimed 0.0135561184832
+     d=4, j=4, beta=1: worst rel err 2.31e-15 -> PASS
+       y=0.0: numeric 5.0 vs claimed 5.0
+       y=0.9: numeric 0.134705412692 vs claimed 0.134705412692
+       y=1.9: numeric 0.0433981125928 vs claimed 0.0433981125928
+     d=8, j=5, beta=1: worst rel err 9.07e-15 -> PASS
+       y=0.0: numeric -56.0 vs claimed -56.0
+       y=0.9: numeric -0.39208169307 vs claimed -0.39208169307
+       y=1.9: numeric 0.0401993502899 vs claimed 0.0401993502899
+     d=8, j=2, beta=2: worst rel err 8.97e-43 -> PASS
+       y=0.0: numeric 0.625 vs claimed 0.625
+       y=0.9: numeric 0.00900537330374 vs claimed 0.00900537330374
+       y=1.9: numeric 0.00379156851113 vs claimed 0.00379156851113
+
+GATE A VERDICT: PASS
+GATE A VERDICT: PASS
+==============================================================================
+GATE B -- CERTIFICATE REPRODUCTION (prescribed-root structured LP,
+     exact rational reconstruction, exact Sturm certification)
+==============================================================================
+
+[B0] the cancellation ray, exhibited (consolidation re-diagnosis):
+     d=2, m=13, beta=1: plain grid LP rode the ray to V(0) = 1.276e+19 (bound would read 1.0:1.276e+19 -> Delta ~ 7.83e-20, absurd): the ray is a grid artifact, exactly infeasible
+     -> the unstructured grid LP is unbounded: the 'degenerate
+        cancellation ray' of the first sortie is real as a numerical
+        artifact and void as an exactly feasible family (the exact
+        sign constraints fail between grid points).  The structured
+        family + margins + exact certification below is the cure.
+
+  d= 1 m= 9 beta=1.0   omega=dual: CERTIFIED 0.602562  (0s)
+  d= 1 m=11 beta=1.0   omega=dual: CERTIFIED 0.570787  (0s)
+  d= 1 m=13 beta=1.0   omega=dual: CERTIFIED 0.556758  (0s)
+  d= 1 m=15 beta=1.0   omega=dual: CERTIFIED 0.551901  (1s)
+  d= 1 m=17 beta=1.0   omega=dual: CERTIFIED 0.550113  (2s)
+  d= 2 m= 9 beta=1.0   omega=dual: CERTIFIED 0.460628  (0s)
+  d= 2 m=11 beta=1.0   omega=dual: CERTIFIED 0.400823  (0s)
+  d= 2 m=13 beta=1.0   omega=dual: CERTIFIED 0.382152  (0s)
+  d= 2 m=15 beta=1.0   omega=dual: no cert (W has 2 distinct roots in (0, oo))  (21s)
+  d= 2 m=11 beta=1.2   omega=dual: CERTIFIED 0.390186  (0s)
+  d= 3 m= 9 beta=1.0   omega=0.25: CERTIFIED 0.408517  (0s)
+  d= 3 m= 9 beta=1.0   omega=0.4: no cert (pass-2 LP: The problem is infeasible. (HiGHS)  (0s)
+  d= 3 m= 9 beta=1.0   omega=0.55: no cert (pass-2 LP: The problem is infeasible. (HiGHS)  (0s)
+  d= 3 m=11 beta=1.0   omega=0.25: CERTIFIED 0.391983  (0s)
+  d= 3 m=11 beta=1.0   omega=0.4: no cert (pass-2 LP: The problem is infeasible. (HiGHS)  (0s)
+  d= 3 m=11 beta=1.0   omega=0.55: no cert (pass-2 LP: The problem is infeasible. (HiGHS)  (0s)
+  d= 3 m=13 beta=1.0   omega=0.25: no cert (G-side: 1 distinct roots of G in (T, oo))  (4s)
+  d= 3 m=13 beta=1.0   omega=0.4: no cert (pass-2 LP: The problem is infeasible. (HiGHS)  (0s)
+  d= 3 m=13 beta=1.0   omega=0.55: no cert (pass-2 LP: The problem is infeasible. (HiGHS)  (0s)
+  d= 4 m= 9 beta=1.0   omega=dual: CERTIFIED 0.419954  (0s)
+  d= 4 m=11 beta=1.0   omega=dual: CERTIFIED 0.337033  (0s)
+  d= 4 m=13 beta=1.0   omega=dual: no cert (G-side: 1 distinct roots of G in (T, oo))  (4s)
+  d= 4 m= 9 beta=1.5   omega=dual: CERTIFIED 0.472873  (0s)
+  d= 4 m=11 beta=1.5   omega=dual: CERTIFIED 0.397020  (0s)
+  d= 4 m=13 beta=1.5   omega=dual: CERTIFIED 0.372572  (0s)
+  d= 8 m= 9 beta=0.85  omega=dual: no cert (pass-2 LP: The problem is infeasible. (HiGHS)  (0s)
+  d= 8 m=11 beta=0.85  omega=dual: no cert (pass-2 LP: The problem is infeasible. (HiGHS)  (0s)
+  d= 8 m=13 beta=0.85  omega=dual: no cert (pass-2 LP: The problem is infeasible. (HiGHS)  (0s)
+  d= 8 m=11 beta=1.0   omega=dual: no cert (G-side: 1 distinct roots of G in (T, oo))  (2s)
+  d= 8 m=13 beta=1.0   omega=dual: CERTIFIED 0.419304  (4s)
+  d= 8 m=11 beta=1.2   omega=dual: CERTIFIED 0.271338  (0s)
+  d= 8 m=13 beta=1.2   omega=dual: no cert (G-side: 1 distinct roots of G in (T, oo))  (4s)
+  d=24 m= 9 beta=1.0   omega=none: no cert (G-side: 1 distinct roots of G in (T, oo))  (1s)
+
+  scan finished in 47s; 5/6 dimensions hold exact certificates
+  frontier ladder d=1: m=9: 0.6026, m=11: 0.5708, m=13: 0.5568, m=15: 0.5519, m=17: 0.5501
+  frontier ladder d=2: m=9: 0.4606, m=11: 0.3902, m=11: 0.4008, m=13: 0.3822
+  frontier ladder d=3: m=9: 0.4085, m=11: 0.3920
+  frontier ladder d=4: m=9: 0.4200, m=9: 0.4729, m=11: 0.3370, m=11: 0.3970, m=13: 0.3726
+  frontier ladder d=8: m=11: 0.2713, m=13: 0.4193
+
+  comparison against the published Cohn-Elkies LP values
+  (centre density, min-distance-2 normalisation):
+    d= 1: our certified Delta <= 0.550113   published LP 0.500000   achieved 0.500000   ratio ours/published = 1.100   tripwire OK
+    d= 2: our certified Delta <= 0.382152   published LP 0.288675   achieved 0.288675   ratio ours/published = 1.324   tripwire OK
+    d= 3: our certified Delta <= 0.391983   published LP 0.186140   achieved 0.176777   ratio ours/published = 2.106   tripwire OK
+    d= 4: our certified Delta <= 0.337033   published LP 0.125000   achieved 0.125000   ratio ours/published = 2.696   tripwire OK
+    d= 8: our certified Delta <= 0.271338   published LP 0.062500   achieved 0.062500   ratio ours/published = 4.341   tripwire OK
+    d=24: no certificate this rung (degree/budget frontier; see report)
+
+GATE B VERDICT: PASS
+==============================================================================
+GATE C -- PER-LATTICE POISSON VERIFICATION (40 digits) + E8 SHELLS
+==============================================================================
+  [C:1] Z scaled to min distance 2: shells |L|=3 |L*|=15 (lambda <= 63)
+      sum_L f       = 0.9999999697891425920554
+      sum_L* fhat/V = 0.9999999697891425920554
+      rel err       = 5.3e-38  -> PASS
+      chain S1 <= f(0): PASS
+  [C:2] A2 scaled to min distance 2: shells |L|=7 |L*|=62 (lambda <= 63)
+      sum_L f       = 0.9999694659354746335515
+      sum_L* fhat/V = 0.9999694659354746335515
+      rel err       = 1.48e-37  -> PASS
+      chain S1 <= f(0): PASS
+  [C:4] sqrt2 * D4: shells |L|=15 |L*|=126 (lambda <= 63)
+      sum_L f       = 0.9881185950249229323945
+      sum_L* fhat/V = 0.9881185950249229323945
+      rel err       = 1.89e-37  -> PASS
+      chain S1 <= f(0): PASS
+  [C:8] sqrt2 * E8: shells |L|=14 |L*|=59 (lambda <= 59)
+      sum_L f       = 0.998005130681828583429
+      sum_L* fhat/V = 0.998005130681828583429
+      rel err       = 1.45e-37  -> PASS
+      chain S1 <= f(0): PASS
+
+  [C:x] E8 shell cross-enumeration vs 240 sigma_3(n):
+      |x|^2 = 2: enumerated     240  formula     240  PASS
+      |x|^2 = 4: enumerated    2160  formula    2160  PASS
+      |x|^2 = 6: enumerated    6720  formula    6720  PASS
+      |x|^2 = 8: enumerated   17520  formula   17520  PASS
+      |x|^2 = 10: enumerated   30240  formula   30240  PASS
+      |x|^2 = 12: enumerated   60480  formula   60480  PASS
+
+GATE C VERDICT: PASS
+==============================================================================
+GATE D -- CERTIFIER SELF-TESTS (even-multiplicity admission)
+==============================================================================
+  U = -(t-4)^2 (t+1): boundary double contact admitted (mult=2, taylor<0): PASS
+  U = +(t-4)^2 (t+1): wrong-side touch rejected (taylor=5.0 > 0): PASS
+  U = (t-4)(-t-7): simple crossing has mult=1 != 2 -> rejected: PASS
+  V = (t-2)^2 (t^2+1): exact division by (t-2)^2, W(0)=1>0, no roots in (0,oo) -> admitted: PASS
+  V = (t-2)(t^2+1): division by (t-2)^2 leaves remainder -> rejected: PASS
+  V = (t-2)^2 (t-4): W = t-4 has 1 simple root in (0,oo) -> rejected: PASS
+  G = 5 - t on [3, oo): root at 5 -> rejected: PASS
+
+GATE D VERDICT: PASS
+==============================================================================
+THE d = 23 PROTOCOL GATE
+==============================================================================
+  VERDICT: UNLOCKED.  All reproduction gates passed:
+    gate0: PASS
+    gateA: PASS
+    gateB: PASS
+    gateC: PASS
+    gateD: PASS
+  Per protocol, this rung flies the SMOKE certificate only
+  (one structured low-degree LP, no optimisation sweep); the full
+  hunt (SDPA-GMP class / exact rational SOS) is the next rung.
+
+  SMOKE CERTIFICATE (d=23, m=9, beta=1, kappa=2):
+    Delta_23 <= 28.515043   [exactly Sturm-certified]
+    bound square (exact rational): 1193787061450451968049040076802775776300759140619275998920358904409873486845641492652312760316736634738034586461543165678771605792540786225214995345338024329216000000000000000000/1468178296147786079926172932407903161537026160366679128372667456560547628648948758290613793667006214559435650692319057640059084485589981021504989287989239871574390332767540041
+    tripwire vs Lambda_23 achieved centre density (0.5): OK
+    full hunt: DEFERRED to the next rung, per protocol.
+GATE E VERDICT: UNLOCKED+SMOKED
+
+all gates finished in 67s; verdicts:
+  gate0: True
+  gateA: True
+  gateB: True
+  gateC: True
+  gateD: True
+  gateE: True
+report: scripts/phantom-hunt/gate_report.md

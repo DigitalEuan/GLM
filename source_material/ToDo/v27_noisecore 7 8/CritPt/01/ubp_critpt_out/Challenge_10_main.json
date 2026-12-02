@@ -1,0 +1,249 @@
+{
+  "problem_id": "Challenge_10_main",
+  "fp_vector": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1
+  ],
+  "fp_sw": 12,
+  "fp_lattice": "Dodecad",
+  "fp_nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+  "signals": [
+    "tetrad first-order gravity",
+    "torsion Einstein-Cartan",
+    "cosmological inflation e-folds",
+    "topological invariant Chern"
+  ],
+  "key_numbers": [
+    3,
+    1,
+    0,
+    2,
+    4,
+    10,
+    6,
+    15,
+    8
+  ],
+  "kb_hits": [
+    {
+      "ubp_id": "LAW_ALPHA_LAMBDA_HORIZON_001",
+      "lexicon": "[ Law of the Alpha-Lambda Horizon ], [ The geometric proof that the Cosmological Constant (Lambda) is the 24-bit leak of the Observer (Y/U_e",
+      "tags": [
+        "COSMOLOGY",
+        "ELECTRON_G2",
+        "HARDENED",
+        "LAMBDA",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "UNIFIED_FIELD"
+      ],
+      "resonance": "27/32",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "LAW_KISSING_EXPANSION_001",
+      "lexicon": "[Law of Leech Lattice Expansion], The geometric proof that the 4,096 binary Golay codewords are the informational seeds that deterministical",
+      "tags": [
+        "EXPANSION",
+        "GOLAY",
+        "HARDENED",
+        "KISSING_NUMBER",
+        "LEECH_LATTICE",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "131/160",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_TOPOLOGICAL_ERASURE_001",
+      "lexicon": "Law of Topological Erasure (Information Horizon Collapse), The geometric phenomenon where the 24-bit manifold actively deletes the high-orde",
+      "tags": [
+        "ERASURE",
+        "GOLAY",
+        "HARDENED",
+        "INFORMATION_LOSS",
+        "PRIMES",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "TOPOLOGY"
+      ],
+      "resonance": "25/32",
+      "nrci": "161377957372219009628353747567369487283872643561134667030252/287148007365864698270633808303145510043603306875681115574943"
+    },
+    {
+      "ubp_id": "LAW_CHEM_003",
+      "lexicon": "[The Law of the Information Coordinate], [The Information Coordinate (alpha) is the geometric exponent that collapses chemical periodicity i",
+      "tags": [
+        "ALPHA_COORDINATE",
+        "CHEMISTRY",
+        "HARDENED",
+        "IMPERATIVE",
+        "PERIODICITY",
+        "SCALING",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "25/32",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_VOLUMETRIC_REBATE_001",
+      "lexicon": "[Law: Volumetric Rebate], The structural efficiency discount awarded by the Leech Lattice. Compact 3D manifolds receive a metabolic rebate p",
+      "tags": [
+        "EFFICIENCY",
+        "HARDENED",
+        "SOP_002",
+        "SYMMETRY_REBATE",
+        "TOPOLOGICAL_V8",
+        "V6_CORE",
+        "VOLUMETRIC_BIAS"
+      ],
+      "resonance": "319/480",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "MATH_GRAVITATIONAL_CONSTANT_001",
+      "lexicon": "[Math: Gravitational Constant], [The gravitational constant (G) is a fundamental physical constant equal to 6.67430e-11 N m^2 kg^-2. It appe",
+      "tags": [
+        "CONSTANT",
+        "FUNDAMENTAL",
+        "GRAVITY",
+        "HARDENED",
+        "MATH",
+        "PHYSICS",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "13/20",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_GRAVITY_001",
+      "lexicon": "[The Law of Informational Gravity], [Gravity is the cumulative cost of maintaining global coherence across the bitfield.]",
+      "tags": [
+        "COHERENCE",
+        "FORCE",
+        "GRAVITY",
+        "HARDENED",
+        "IMPERATIVE",
+        "LEECH",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "49/80",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "PARTICLE_ELECTRON_001",
+      "lexicon": "[Particle: Electron], [The electron is a stable first-generation lepton with charge -1 and mass 0.511 MeV. It is a fundamental constituent o",
+      "tags": [
+        "FERMION",
+        "FIRST_GENERATION",
+        "HARDENED",
+        "LEPTON",
+        "SOP_002",
+        "STABLE",
+        "STANDARD_MODEL",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "47/80",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    }
+  ],
+  "kernel_type": "formula",
+  "kernel": "def answer():\n    r\"\"\"\n    Return the number of e-folds achieved at $t = 25000$.\n\n    Inputs\n    ----------\n    None\n\n    Outputs\n    ----------\n    efolds: float, number of e-folds at $t = 25000$\n   ",
+  "ubp_directive": "# Problem setup: In order to introduce torsion to the system, one can use the first-order formulation of general relativity. We define a local reference frame at each point of the $(3+1)$-dimensional manifold $\\mathcal{M}$, the tetrad $e^A_\\mu$, such that the metric can be writte  [signals: tetrad first-order gravity, torsion Einstein-Cartan, cosmological inflation e-folds, topological invariant C",
+  "bridge_result": {
+    "agreement": "CONFLICT",
+    "ubp_solved": true,
+    "oracle_solved": true,
+    "canonical": "4",
+    "ubp_mode": "TopologicalALU Power (Topo-Power (NRCI=1.0000))",
+    "oracle_mode": "Oracle SymPy (eval)",
+    "ubp_native_sniff": {
+      "probes": [
+        {
+          "n": 3,
+          "prime": true,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 1,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 0,
+          "prime": false,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 2,
+          "prime": true,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 4,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 10,
+          "prime": false,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 6,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 15,
+          "prime": false,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        }
+      ]
+    }
+  },
+  "answer_body": "    # UBP \u00d7 CritPt: real-system attempt\n    # Lattice class : Dodecad\n    # NRCI (problem): 0.6814\n    # Agreement     : CONFLICT\n    # Output arity  : 1\n    # Top KB hits   : LAW_ALPHA_LAMBDA_HORIZON_001, LAW_KISSING_EXPANSION_001, LAW_TOPOLOGICAL_ERASURE_001\n    return 4",
+  "seconds": "2697/50000"
+}

@@ -1,0 +1,337 @@
+{
+  "ladder": {
+    "rung_4": {
+      "name": "Trivial [4,2,2]",
+      "n": 4,
+      "k": 2,
+      "d": 2,
+      "codewords": 4,
+      "weight_distribution": {
+        "0": 1,
+        "2": 2,
+        "4": 1
+      },
+      "is_self_dual": true,
+      "rate": 0.5,
+      "d_over_n": 0.5
+    },
+    "rung_8": {
+      "name": "Extended Hamming [8,4,4]",
+      "n": 8,
+      "k": 4,
+      "d": 4,
+      "codewords": 16,
+      "weight_distribution": {
+        "0": 1,
+        "4": 14,
+        "8": 1
+      },
+      "is_self_dual": true,
+      "rate": 0.5,
+      "d_over_n": 0.5,
+      "blocks_weight_d": 14
+    },
+    "rung_24": {
+      "name": "Extended Golay [24,12,8]",
+      "n": 24,
+      "k": 12,
+      "d": 8,
+      "codewords": 4096,
+      "weight_distribution": {
+        "0": 1,
+        "8": 759,
+        "12": 2576,
+        "16": 759,
+        "24": 1
+      },
+      "is_self_dual": true,
+      "rate": 0.5,
+      "d_over_n": 0.3333333333333333,
+      "blocks_weight_d": 759,
+      "steiner": true
+    }
+  },
+  "lattice_alignment": {
+    "4D (D\u2084)": {
+      "codeword_nrci_mean": 0.9301370905648242,
+      "codeword_nrci_stdev": 0.0477392702290606,
+      "random_nrci_mean": 0.9272099121750994,
+      "random_nrci_stdev": 0.03420556916820157,
+      "theoretical_nrci_by_weight": {
+        "0": 1.0,
+        "2": 0.9276996480704072,
+        "4": 0.8651490661184823
+      },
+      "nrci_matches_theory": true
+    },
+    "8D (E\u2088)": {
+      "codeword_nrci_mean": 0.8671520576376548,
+      "codeword_nrci_stdev": 0.04234460848376675,
+      "random_nrci_mean": 0.8666477435588228,
+      "random_nrci_stdev": 0.04260876817707658,
+      "theoretical_nrci_by_weight": {
+        "0": 1.0,
+        "4": 0.8651490661184823,
+        "8": 0.7623459965437248
+      },
+      "nrci_matches_theory": true
+    },
+    "24D (Leech)": {
+      "codeword_nrci_mean": 0.6842982085474087,
+      "codeword_nrci_stdev": 0.04506306039091932,
+      "random_nrci_mean": 0.686793228086629,
+      "random_nrci_stdev": 0.04718279933712621,
+      "theoretical_nrci_by_weight": {
+        "0": 1.0,
+        "8": 0.7623459965437248,
+        "12": 0.6813796908424689,
+        "16": 0.6159605143398686,
+        "24": 0.516736839339145
+      },
+      "nrci_matches_theory": true
+    }
+  },
+  "hodge_at_rungs": {
+    "rung_4": {
+      "name": "Trivial [4,2,2]",
+      "n": 4,
+      "k": 2,
+      "d": 2,
+      "codewords": 4,
+      "weight_distribution": {
+        "0": 1,
+        "2": 2,
+        "4": 1
+      },
+      "nrci_by_weight": {
+        "0": {
+          "count": 1,
+          "theoretical_nrci": 1.0
+        },
+        "2": {
+          "count": 2,
+          "theoretical_nrci": 0.9276996480704072
+        },
+        "4": {
+          "count": 1,
+          "theoretical_nrci": 0.8651490661184823
+        }
+      },
+      "intersection_product": {
+        "and_closure_pass": 1,
+        "and_closure_total": 1,
+        "and_closure_rate": 1.0,
+        "hw_distribution": {
+          "0": 1
+        }
+      },
+      "syndrome_weight_distribution": {
+        "0": 477,
+        "1": 1024,
+        "2": 499
+      },
+      "dhc_gap": {
+        "f2_weight_pass": 2471,
+        "f4_intersection_pass": 1241,
+        "f2_estimated": 7,
+        "f4_estimated": 3,
+        "f4_gap": 0
+      }
+    },
+    "rung_8": {
+      "name": "Hamming [8,4,4]",
+      "n": 8,
+      "k": 4,
+      "d": 4,
+      "codewords": 16,
+      "weight_distribution": {
+        "0": 1,
+        "4": 14,
+        "8": 1
+      },
+      "nrci_by_weight": {
+        "0": {
+          "count": 1,
+          "theoretical_nrci": 1.0
+        },
+        "4": {
+          "count": 14,
+          "theoretical_nrci": 0.8651490661184823
+        },
+        "8": {
+          "count": 1,
+          "theoretical_nrci": 0.7623459965437248
+        }
+      },
+      "intersection_product": {
+        "and_closure_pass": 7,
+        "and_closure_total": 91,
+        "and_closure_rate": 0.07692307692307693,
+        "hw_distribution": {
+          "0": 7,
+          "2": 84
+        }
+      },
+      "syndrome_weight_distribution": {
+        "0": 270,
+        "1": 263,
+        "2": 715,
+        "3": 752
+      },
+      "dhc_gap": {
+        "f2_weight_pass": 1457,
+        "f4_intersection_pass": 316,
+        "f2_estimated": 74,
+        "f4_estimated": 16,
+        "f4_gap": 0
+      }
+    },
+    "rung_24": {
+      "name": "Golay [24,12,8]",
+      "n": 24,
+      "k": 12,
+      "d": 8,
+      "codewords": 4096,
+      "weight_distribution": {
+        "0": 1,
+        "8": 759,
+        "12": 2576,
+        "16": 759,
+        "24": 1
+      },
+      "nrci_by_weight": {
+        "0": {
+          "count": 1,
+          "theoretical_nrci": 1.0
+        },
+        "8": {
+          "count": 759,
+          "theoretical_nrci": 0.7623459965437248
+        },
+        "12": {
+          "count": 2576,
+          "theoretical_nrci": 0.6813796908424689
+        },
+        "16": {
+          "count": 759,
+          "theoretical_nrci": 0.6159605143398686
+        },
+        "24": {
+          "count": 1,
+          "theoretical_nrci": 0.516736839339145
+        }
+      },
+      "intersection_product": {
+        "and_closure_pass": 47,
+        "and_closure_total": 1225,
+        "and_closure_rate": 0.03836734693877551,
+        "hw_distribution": {
+          "0": 47,
+          "2": 698,
+          "4": 480
+        }
+      },
+      "dhc_gap": {
+        "f2_weight_pass": 1274,
+        "f4_intersection_pass": 127,
+        "f2_estimated": 4274834,
+        "f4_estimated": 426141,
+        "f4_gap": 422045
+      }
+    }
+  },
+  "near_miss_deep": {
+    "near_miss_count": 1314,
+    "octad_fingerprints": {
+      "mean_intersecting_octads": 753.274,
+      "mean_intersection_weight": 4.044758587210287,
+      "sample_size": 500
+    },
+    "codeword_intersections": {
+      "mean_intersecting_codewords": 199.75,
+      "sample_size": 100
+    },
+    "weight_class_stats": {
+      "8": {
+        "count": 535,
+        "mean_syndrome_weight": 6.18
+      },
+      "12": {
+        "count": 187,
+        "mean_syndrome_weight": 6.28
+      },
+      "16": {
+        "count": 592,
+        "mean_syndrome_weight": 5.78
+      }
+    },
+    "clustering": {
+      "mean_pairwise_distance": 12.128735632183908,
+      "sample_size": 435
+    }
+  },
+  "refined_intersection": {
+    "F4_any_codeword": {
+      "pass_in_sample": 432,
+      "codewords_in_sample": 1,
+      "estimated_total": 144955,
+      "gap": 140859,
+      "precision": 0.0023148148148148147
+    },
+    "F4_weight_0_or_8": {
+      "pass_in_sample": 432,
+      "codewords_in_sample": 1,
+      "estimated_total": 144955,
+      "gap": 140859,
+      "precision": 0.0023148148148148147
+    },
+    "F4_weight_in_spectrum": {
+      "pass_in_sample": 432,
+      "codewords_in_sample": 1,
+      "estimated_total": 144955,
+      "gap": 140859,
+      "precision": 0.0023148148148148147
+    },
+    "F4_weight_is_octad": {
+      "pass_in_sample": 210,
+      "codewords_in_sample": 0,
+      "estimated_total": 70464,
+      "gap": 66368,
+      "precision": 0.0
+    },
+    "F4_weight_is_zero": {
+      "pass_in_sample": 222,
+      "codewords_in_sample": 1,
+      "estimated_total": 74490,
+      "gap": 70394,
+      "precision": 0.0045045045045045045
+    }
+  },
+  "blind_spot_audit": {
+    "false_negatives": {
+      "noise_check": 3840,
+      "weight_check": 0
+    },
+    "gap_vectors": {
+      "count": 453,
+      "fraction_of_filtered": 0.09958232578588701,
+      "syndrome_weight_distribution": {
+        "2": 12,
+        "4": 115,
+        "6": 202,
+        "8": 107,
+        "10": 17
+      }
+    },
+    "metric_separability": {
+      "syndrome_weight_cohens_d": -0.009617989062653732,
+      "hamming_weight_cohens_d": -0.013899421563301219,
+      "nrci_cohens_d": 0.08053965062970798,
+      "best_metric": "nrci"
+    },
+    "blind_spots": {
+      "false_positive_rate": 0.09958232578588701,
+      "structural_blind_spot": "Gap vectors pass NOISE=0 + weight filter but have high syndrome weight \u2014 the algebraic condition (syndrome=0) is invisible to geometric filters"
+    }
+  }
+}

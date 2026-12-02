@@ -1,0 +1,150 @@
+{
+  "problem_id": "Challenge_54_main",
+  "fp_vector": [
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0
+  ],
+  "fp_sw": 12,
+  "fp_lattice": "Dodecad",
+  "fp_nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111",
+  "signals": [],
+  "key_numbers": [
+    171,
+    174,
+    400,
+    600
+  ],
+  "kb_hits": [
+    {
+      "ubp_id": "LAW_BARNES_WALL_256_001",
+      "lexicon": "[Law: The 256D Macro-State], The 256-dimensional Barnes-Wall lattice (BW_256) is the computational sweet spot for macro-state entanglement. ",
+      "tags": [
+        "BARNES_WALL",
+        "ENTANGLEMENT",
+        "HARDENED",
+        "MACRO_STATE",
+        "SHA256",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "13/16",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "ANCHOR_MACRO_001",
+      "lexicon": "[Anchor: The First Macro-Anchor (Index 2)], The specific 24-bit Golay basis vector that serves as the Ground State for the 256D manifold. It",
+      "tags": [
+        "ANCHOR",
+        "BW256",
+        "GROUND_STATE",
+        "HARDENED",
+        "MACRO_STATE",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "63/80",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "REACTION_PHOTOSYNTHESIS_001",
+      "lexicon": "[Reaction: Photosynthesis], [Photosynthesis is the process by which plants, algae, and cyanobacteria convert light energy into chemical ener",
+      "tags": [
+        "BIOLOGY",
+        "ENERGY",
+        "HARDENED",
+        "OXYGEN",
+        "PHOTOSYNTHESIS",
+        "PLANTS",
+        "REACTION",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "37/48",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    },
+    {
+      "ubp_id": "LAW_VTE_QUANTIZATION_001",
+      "lexicon": "[Law: Gravitational Quantization (Grimes-Craig)], Proves that emergent gravity (g) is quantized into harmonic tiers driven by the Symmetry T",
+      "tags": [
+        "GOLDEN_RATIO",
+        "GRAVITY",
+        "GRIMES",
+        "HARDENED",
+        "IMPERATIVE",
+        "QUANTIZATION",
+        "SOP_002",
+        "TOPOLOGICAL_V8",
+        "VTE"
+      ],
+      "resonance": "7/10",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    }
+  ],
+  "kernel_type": "formula",
+  "kernel": "def answer():\n    r\"\"\"\n    Return the values of all magic wavelengths from 400 nm to 600 nm and associated transition types for Yb 171 and Yb 174.\n\n    Inputs\n    ----------\n    None\n\n    Outputs\n    ",
+  "ubp_directive": "# Problem setup: A magic wavelength is a special wavelength of light at which the AC Stark shift is the same for two atomic states, typically involving an optical transition. Here we want to find the magic wavelengths for imaging ytterbium (Yb) atoms using the green-light transit  [nums: [171, 174, 400, 600]]",
+  "bridge_result": {
+    "agreement": "NEITHER",
+    "ubp_solved": false,
+    "oracle_solved": false,
+    "canonical": "UNRESOLVED",
+    "ubp_mode": null,
+    "oracle_mode": "Oracle Fail",
+    "ubp_native_sniff": {
+      "probes": [
+        {
+          "n": 171,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 174,
+          "prime": false,
+          "sw": 8,
+          "lattice": "Octad",
+          "nrci": "403444893430547524070884368918423718209681608902836667575630/529214943424193212713164429654199740969412272217383116120321"
+        },
+        {
+          "n": 400,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 600,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        }
+      ]
+    }
+  },
+  "answer_body": "    # UBP \u00d7 CritPt: real-system attempt\n    # Lattice class : Dodecad\n    # NRCI (problem): 0.6814\n    # Agreement     : NEITHER\n    # Output arity  : 2\n    # Top KB hits   : LAW_BARNES_WALL_256_001, ANCHOR_MACRO_001, REACTION_PHOTOSYNTHESIS_001\n    # UBP swarm could not resolve a kernel for this problem.\n    return None, None",
+  "seconds": "18021/1000000"
+}

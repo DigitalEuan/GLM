@@ -1,0 +1,207 @@
+{
+  "problem_id": "Challenge_35_main",
+  "fp_vector": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0
+  ],
+  "fp_sw": 8,
+  "fp_lattice": "Octad",
+  "fp_nrci": "403444893430547524070884368918423718209681608902836667575630/529214943424193212713164429654199740969412272217383116120321",
+  "signals": [],
+  "key_numbers": [
+    12,
+    2,
+    0,
+    1,
+    2048,
+    6,
+    1024,
+    5,
+    512,
+    3072,
+    2560,
+    1536,
+    256,
+    1280,
+    768,
+    128,
+    640,
+    384,
+    64,
+    320,
+    192,
+    32,
+    160,
+    96,
+    16,
+    80,
+    48,
+    8,
+    40,
+    24,
+    4,
+    20
+  ],
+  "kb_hits": [
+    {
+      "ubp_id": "LAW_NUM_COLLATZ_001",
+      "lexicon": "[The Law of Algorithmic Annealing], [Collatz trajectories are not simple decays; they are search algorithms that must temporarily increase S",
+      "tags": [
+        "ANNEALING",
+        "COLLATZ",
+        "COMPLEXITY",
+        "HARDENED",
+        "IMPERATIVE",
+        "NUMBER_THEORY",
+        "SEARCH",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "27/32",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "PARTICLE_DEUTERON_001",
+      "lexicon": "[Particle: Deuteron], [The deuteron is the nucleus of deuterium (heavy hydrogen), consisting of one proton and one neutron. It has charge +1",
+      "tags": [
+        "DEUTERIUM",
+        "HARDENED",
+        "HYDROGEN",
+        "NUCLEAR",
+        "NUCLEUS",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "27/32",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_TOP_KISSING_001",
+      "lexicon": "[Law of Top-Quark Kissing Resonance], [The Top Quark mass is the energy required to saturate the first shell of the Leech Lattice. Its mass ",
+      "tags": [
+        "HARDENED",
+        "IMPERATIVE",
+        "KISSING_NUMBER",
+        "PHYSICS",
+        "QUARK",
+        "SOP_002",
+        "TOP",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "127/160",
+      "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+    },
+    {
+      "ubp_id": "LAW_BIO_QUANTUM_001",
+      "lexicon": "[The Law of Bio-Quantum Energy Transfer], [Energy transfer between quantum and biological realms is a function of active OffBits (M) and mul",
+      "tags": [
+        "BIOLOGY",
+        "ENERGY",
+        "HARDENED",
+        "IMPERATIVE",
+        "INTERFACE",
+        "QUANTUM",
+        "RESONANCE",
+        "SOP_002",
+        "TOPOLOGICAL_V8"
+      ],
+      "resonance": "25/32",
+      "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+    }
+  ],
+  "kernel_type": "formula",
+  "kernel": "def answer():\n    \"\"\"\n    Return the numerical values of the coefficients.\n\n    Inputs\n    ----------\n    None\n\n    Output\n    ----------\n    coeffs: list[float], coefficients in front of the Pauli op",
+  "ubp_directive": "# Problem setup: In quantum mechanics, we are often interested in solving the problem of finding the ground state given a Hamiltonian or finding the symmetries of a quantum system. However, we can also attempt to solve the \"inverse problem\" of finding a Hamiltonian for a given st  [nums: [12, 2, 0, 1, 2048, 6, 1024, 5]]",
+  "bridge_result": {
+    "agreement": "NEITHER",
+    "ubp_solved": false,
+    "oracle_solved": false,
+    "canonical": "UNRESOLVED",
+    "ubp_mode": null,
+    "oracle_mode": "Oracle Fail",
+    "ubp_native_sniff": {
+      "probes": [
+        {
+          "n": 12,
+          "prime": false,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 2,
+          "prime": true,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 0,
+          "prime": false,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        },
+        {
+          "n": 1,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 2048,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 6,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 1024,
+          "prime": false,
+          "sw": 12,
+          "lattice": "Dodecad",
+          "nrci": "268963262287031682713922912612282478806454405935224445050420/394733312280677371356202973348058501566185069249770893595111"
+        },
+        {
+          "n": 5,
+          "prime": true,
+          "sw": 16,
+          "lattice": "Hexadecad",
+          "nrci": "201722446715273762035442184459211859104840804451418333787815/327492496708919450677722245194987881864571467765964782332506"
+        }
+      ]
+    }
+  },
+  "answer_body": "    # UBP \u00d7 CritPt: real-system attempt\n    # Lattice class : Octad\n    # NRCI (problem): 0.6814\n    # Agreement     : NEITHER\n    # Output arity  : 1\n    # Top KB hits   : LAW_NUM_COLLATZ_001, PARTICLE_DEUTERON_001, LAW_TOP_KISSING_001\n    # UBP swarm could not resolve a kernel for this problem.\n    return None",
+  "seconds": "571/5000"
+}

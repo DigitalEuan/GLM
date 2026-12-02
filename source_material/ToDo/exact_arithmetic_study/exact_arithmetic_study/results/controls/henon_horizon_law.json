@@ -1,0 +1,22 @@
+{
+ "horizon_500": {
+  "n": 60,
+  "flips_dec50_vs_mp320": 5,
+  "rate": 0.08333333333333333
+ },
+ "horizon_1000": {
+  "n": 60,
+  "flips_dec50_vs_mp320": 9,
+  "rate": 0.15
+ },
+ "horizon_2000": {
+  "n": 60,
+  "flips_dec50_vs_mp320": 21,
+  "rate": 0.35
+ },
+ "horizon_6000": {
+  "n": 60,
+  "flips_dec50_vs_mp320": 30,
+  "rate": 0.5
+ }
+}
