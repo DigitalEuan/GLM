@@ -912,9 +912,11 @@ projection with global-max angle acceptance (monotone in the worst overlap). Exa
 the 10-dp renders, full pair scans: **staircase −5.620326e-3 at 10.997** (pair 20/21, two cells of a
 full axis row), **insert −1.108732e-1 at 10.996783398** (pair 66/110), **tectonic −1.742315e-1
 (n = 111) and −2.151798e-1 (n = 112) at 11.6** (adjacent ribbon diamonds). At the staircase jam the
-angle pass accepted **0 rotations in 300 sweeps** — a torque-free local minimum. No collision-free
-state with L < 11 − 1e-8 exists, so no rational snap / Fraction repair was entered; no C1–C4 pass,
-no removal closure; `submission.csv` and the root `WHITEBOARD.md` untouched. Score stands at
+angle pass accepted **0 rotations in 300 sweeps** — a torque-free local minimum. **None of the four
+probed states is collision-free** at its target side (the minimum gaps above), so the run did not
+enter its rational snap / Fraction repair step; this measures the four probes, not the existence of a
+packing below 11. No C1–C4 pass, no removal closure; `submission.csv` and the root `WHITEBOARD.md`
+untouched. Score stands at
 **22.208484395** (555 beats, 445 grid ties). Run 170's two attempts are labelled probes in doc 122.
 Full report: `123-PHYSICAL-SHEAR-DEFECT-111.md`.
 

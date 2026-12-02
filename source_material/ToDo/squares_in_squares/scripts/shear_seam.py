@@ -35,11 +35,19 @@ USAGE
   python3 scripts/shear_seam.py insert --iters 2500
   python3 scripts/shear_seam.py tectonic --iters 2500 --shrink 0.002
   python3 scripts/shear_seam.py staircase --iters 2500
+  python3 scripts/shear_seam.py --scan workspace/push/shear_probe_poses/staircase_10997.json
+
+The `--scan` mode renders a pose dump at 10 dp (12 dp for the angle) and checks
+every pair against all four separating axes in exact Fraction arithmetic, i.e.
+the same scan that produced the minimum gaps in doc 123.  It prints the
+full-pair minimum and its pair, then the gate's first refusal (H.verify stops at
+the first negative pair, so it is not the minimum).
 """
 from __future__ import annotations
 
 import json
 import math
+import os
 import sys
 import time
 
@@ -349,7 +357,70 @@ def insert_seed(n=110):
     return xy, th, side
 
 
+def exact_scan(path: str) -> int:
+    """Full-pair exact scan of a pose dump; the numbers in doc 123 come from here.
+
+    The dump is rendered exactly as the gate renders it (10 dp centres, 12 dp
+    angle, `cos_dec`/`sin_dec`), then every pair is tested on all four
+    separating axes in `Fraction`.  The minimum over the pairs is the physical
+    clearance gap reported in doc 123; `import_house163.verify` is also run for
+    its first-refusal verdict, but its value is *not* the minimum.
+    """
+    from decimal import Decimal as D
+    from fractions import Fraction as F
+
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import import_house163 as H
+
+    p = json.load(open(path))
+    cells = [(f"{x:.10f}", f"{y:.10f}", f"{t:.12f}")
+             for (x, y), t in zip(p["xy"], p["th"])]
+    pose = [(F(a), F(b), H.cos_dec(D(c)), H.sin_dec(D(c)))
+            for a, b, c in cells]
+    n = len(pose)
+    if n == 0:
+        print(f"scan {path}: empty pose")
+        return 2
+
+    mn = None
+    at = None
+    for i in range(n):
+        xi, yi, ci, si = pose[i]
+        for j in range(i + 1, n):
+            xj, yj, cj, sj = pose[j]
+            dx, dy = xi - xj, yi - yj
+            best = None
+            for ux, uy in ((ci, si), (-si, ci), (cj, sj), (-sj, cj)):
+                gap = abs(dx * ux + dy * uy) - (
+                    abs(ux * ci + uy * si) + abs(ux * -si + uy * ci)
+                    + abs(ux * cj + uy * sj) + abs(ux * -sj + uy * cj)) / 2
+                if best is None or gap > best:
+                    best = gap
+            if mn is None or best < mn:
+                mn, at = best, (i, j)
+
+    ok, first, ext, first_at = H.verify(pose)
+    print(f"scan {path}")
+    print(f"  n {n}  side {p['side']:.9f}")
+    print(f"  full-pair exact min gap {float(mn):+.6e} at pair {at}")
+    if ok:
+        print(f"  gate passes; min slack {float(first):+.6e}")
+    else:
+        print(f"  gate refuses; first refused pair {first_at} "
+              f"at {float(first):+.6e}")
+        if ext is not None:
+            print(f"  rendered extent {float(ext):.9f}")
+    return 0 if ok else 1
+
+
 def main() -> int:
+    if "--scan" in sys.argv:
+        k = sys.argv.index("--scan")
+        path = sys.argv[k + 1] if k + 1 < len(sys.argv) else ""
+        if not path:
+            print("usage: shear_seam.py --scan <pose.json>")
+            return 2
+        return exact_scan(path)
     mode = sys.argv[1] if len(sys.argv) > 1 else "insert"
     iters = 2500
     shrink = 0.002
