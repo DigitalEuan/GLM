@@ -73,6 +73,7 @@ import sys
 
 import numpy as np
 from scipy.optimize import linprog
+from scipy.sparse import csr_matrix
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -175,7 +176,18 @@ def solve(xy, th, L, free=None, branch=None, pad=0.0, move=0.6, free_span=2.0):
         """Column of square i's dx (dy is +1), or None if it is frozen."""
         return None if i not in idx else 2 + 2 * idx[i]
 
-    A, b = [], []
+    # The constraint matrix is 4 entries per row and n(n-1)/2 rows: dense it costs
+    # n^2 * 3n doubles (~4 GB at n = 450), which the 4 GB host cannot hold.  It is
+    # built as coordinate triples and handed over sparse, which is the same LP.
+    ai, aj, av = [], [], []
+
+    def push(entries, rhs):
+        r = len(b)
+        for c, v in entries:
+            ai.append(r); aj.append(int(c)); av.append(float(v))
+        b.append(rhs)
+
+    b: list[float] = []
     for i in range(n):
         for j in range(i + 1, n):
             flipped = (i, j) in branch
@@ -195,27 +207,23 @@ def solve(xy, th, L, free=None, branch=None, pad=0.0, move=0.6, free_span=2.0):
                 if flipped and need > 0.0:
                     return None                 # a flip with nothing to move
                 continue                        # already separated at L0
-            row = np.zeros(nv)
+            ent = []
             if vj is not None:
-                row[vj] += sgn * q[0]
-                row[vj + 1] += sgn * q[1]
+                ent += [(vj, -sgn * q[0]), (vj + 1, -sgn * q[1])]
             if vi is not None:
-                row[vi] -= sgn * q[0]
-                row[vi + 1] -= sgn * q[1]
+                ent += [(vi, sgn * q[0]), (vi + 1, sgn * q[1])]
             # the packing condition is  row.x >= need ; linprog asks for <=
-            A.append(-row)
-            b.append(-need)
+            push(ent, -need)
     for i in range(n):
         v = var_of(i)
         for ax in (0, 1):
             for sg in (1.0, -1.0):
-                row = np.zeros(nv)
-                row[ax] = sg
+                ent = [(ax, sg)]
                 if v is not None:
-                    row[v + ax] = sg
-                A.append(row)
-                b.append(L / 2 - h[i] - sg * float(xy[i][ax]))
-    res = linprog(np.zeros(nv), A_ub=np.array(A), b_ub=np.array(b),
+                    ent.append((v + ax, sg))
+                push(ent, L / 2 - h[i] - sg * float(xy[i][ax]))
+    A_ub = csr_matrix((av, (ai, aj)), shape=(len(b), nv))
+    res = linprog(np.zeros(nv), A_ub=A_ub, b_ub=np.array(b),
                   bounds=[(-move, move)] * 2
                   + [(-free_span * L, free_span * L)] * (2 * len(free)),
                   method="highs")

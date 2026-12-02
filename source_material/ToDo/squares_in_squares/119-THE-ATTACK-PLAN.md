@@ -457,3 +457,63 @@ The solver has produced no legal pose at a 0.05–0.09 % gap in ~20 minutes of s
 residual would need `regularize.py` (§3B) to become a pose the table can accept. The solver's ceiling is
 5.7× the next 0.01 (0.0569 across the 554), so it stays worth one proper attempt with the machinery §3C
 named — `proposal_anneal` and its collective moves — but it is not the likely source of the next 0.01.
+
+---
+
+## 10. Executed, 2 December 2026 — order item 3: the certificate now reaches above 400
+
+Kaggle recorded **22.2094882722** for the repaired file (§9), matching the local 22.2094882722658…,
+so the submission channel is closed for the moment and the plan returns to its own order.
+
+### A. The 40-row screen: 40 / 40, no candidate
+
+Slice: the 40 beating rows above n = 400 with the most head (n = 401…496, head 0.025632 → 0.022624),
+each tested at `L0 − 10⁻⁶` in the declared-axis frozen-angle LP and adjudicated by the float-free gate.
+
+* **40 / 40 refused at `L0 − 10⁻⁶`** — every one certified as the frozen-angle optimum of its own
+  declaration. **Zero candidates**, so nothing was promoted and the score is unchanged.
+* Certificate union: **231 of 554** beaten rows (was 191), max certified n = **496** (was 382).
+  **323 rows remain untested**, all above 400.
+
+The answer to §3D is therefore the plan's *good* branch, not the free-win branch: no translation slack
+above 400 on this sample. Combined with §3C — the n = 127 target needs **32 of 127 cells turned by > 5°**
+(max 34.9°) — the remaining 0.0569 is rotational, not translatory. That is one premise of the plan
+proved rather than assumed, at the price of one screen.
+
+### B. The instrument had to be fixed first: the LP was dense, and 4 GB is not enough
+
+`declp.solve` built `A_ub` as a list of `np.zeros(nv)` rows and then `np.array(A)`. At n = 450 that is
+101,025 rows × 902 columns of float64 — 0.73 GB as a list, 1.46 GB peak after the copy — and `linprog`
+copies it again into its own form. The process was OOM-killed (**exit 137**) at n = 448 in 8 s, on a 4 GB
+cgroup, while n = 410 was fine.
+
+Patched to build the same constraints as coordinate triples and hand `linprog` a **CSR matrix**; the
+constraint set, bounds, objective and method are unchanged, so it is the same LP. Validation:
+
+| check | result |
+|---|---|
+| `frozen_opt.py --selftest` (controls 1–3: feasible at L0; n = 5 refuses L0 − 0.5; n = 294 refuses L0 − 10⁻⁶) | **OK** |
+| n = 382 re-run (certified before the change at 6.2 s) | certified again, same verdict |
+| n = 448, the row that was OOM-killed | **certified, 7.1 s** |
+
+Per-row cost after the fix is 7–17 s, so the remaining **323 rows cost ~45 min** — 10 shell-bounded
+chunks. That is cheap enough to close the certificate on all 554, but this run does not claim it: 40 rows
+were declared and 40 were run.
+
+### C. Where the plan stands
+
+| order item | state |
+|---|---|
+| 1 import the 30 | **done** — +0.007940304, 27 rows, 4 refusals (§7, §9B) |
+| 2 `regularize.py` | **not started** — the instrument that would turn a 38–77 % near-miss into a legal pose; the only route that makes the solver's residuals count |
+| 3 40-row LP screen above 400 | **done this run** — 40/40 certified, zero candidates |
+| 4 labelled solver test | answered: 0/5 legal; criterion re-scored as a distance does not fire (§8) |
+| 5 the sweep | **blocked on 4** — still not justified |
+
+**Next step is item 2, and it is a build, not a run.** The solver's n = 127 residual is 2.3·10⁻³ of side
+with 32 cells turned by > 5°: that is a pose shaped like the target, held illegal by overlaps of order
+10⁻³. A KKT-frame projection that snaps to exact rational spinors and inflates by ~10⁻⁹ is the only
+thing standing between that residual and a table entry — and §9C's arithmetic (2.2·10⁻³ on ~110 rows =
+0.01) is exactly the size of residual the solver already reaches. Acceptance for the build, stated before
+it: the projection must hold 10⁻⁹ on a planted pose (a known packing pushed 10⁻³ off legality, then
+recovered) and must not report success on any of the 250 refused rows without an exact certificate.
