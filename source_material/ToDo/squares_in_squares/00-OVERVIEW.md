@@ -9,9 +9,9 @@ This is the working repository for the **TCT competition table**: a
 squares into the smallest square container, scored as
 `Σ (L(n)/√n − 1)` over `n = 1..1000`.
 
-**Current canonical score: 22.209488272** (rounded **22.209488**; set by the run-140
-n = 90 promotion, after the run-47
-re-score, 554/1000 rows beat grid, gap to the reported leader 0.163635).
+**Current canonical score: 22.208484418** (rounded **22.208484**; set by the run-168
+field import of n = 179, 202, 263, after the run-163 house import and the run-47
+re-score, 555/1000 rows beat grid, gap to the reported leader 0.163635).
 Enforced by `scripts/sqscore.py`'s `guard()` and checked against every document
 by `scripts/record_guard.py` since Run 52. Run 15's 22.823536, Run 32's
 22.645991 and Run 36's 22.642386651 remain historical milestones.

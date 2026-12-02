@@ -1,7 +1,7 @@
 # 05-MECHANICS.md — the clear picture (Run 37, 2026-11-08)
 
 *What is actually happening inside this system, measured on the
-delivered frontier (Run 163: score 22.209488272, 555/1000 beat grid; the
+delivered frontier (Run 168: score 22.208484418, 555/1000 beat grid; the
 measurements below were taken at runs 36–37, when the frontier was 22.642386651 — historical).
 Companion measurements live in `workspace/push/layer_settle37.json`,
 `exact_replay37.json`, `leech_map.json` (run 37 refresh) and the

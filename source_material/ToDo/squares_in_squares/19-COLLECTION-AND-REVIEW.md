@@ -51,7 +51,7 @@ Record as it stands at run 67:
 
 | item | state |
 | --- | --- |
-| delivered table | **22.209488272, 555 beats, 445 grid, 1000 rows**, asserted by `sqscore.guard` |
+| delivered table | **22.208484418, 555 beats, 445 grid, 1000 rows**, asserted by `sqscore.guard` |
 | `record_guard.py` | **OK** — 34 documents, 153 totals scanned; 93 historical totals quoted below title blocks are inventoried, not claimed |
 | documents quoting an old total | all carry an explicit historical/stale tag; none presented as current |
 | `04-RUN-LOG.md` | entries through **run 67** (52–61 in §10 here, 62–67 in §12) |
@@ -493,9 +493,11 @@ and §4.2. In a project whose product is a trustworthy record, that is worth mor
 than one more search campaign.
 
 **Implemented at run 52** — `scripts/record_guard.py`, exit 1 on a violation.
-Two fatal rules: R1, a line that claims currency (current/canonical/submission
-score/delivered table/latest score/stands at) must quote 22.209488272; R2, the
-first total in a document's title block must be the current one. A line opts out
+Three fatal rules: R1, a line that claims currency (current/canonical/submission
+score/delivered table/latest score/stands at) must quote 22.208484418; R2, the
+first total in a document's title block must be the current one; R4, `table.json`'s
+`src` must match the pose it names (`grid` ⇒ every angle 0, and an axis pose lies
+at the grid side). A line opts out
 by carrying an explicit tag (historical / stale / superseded / withdrawn), which
 is the convention the prose already uses; a line that quotes the current score
 is never a violation, so score-history arrows stay legal. Two notes are

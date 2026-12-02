@@ -5,7 +5,7 @@ r"""record_guard.py — the record guard (`19-COLLECTION-AND-REVIEW.md` §7).
 *stale* score from being read as current: ten documents quote a total from
 before Run 47, and `00-OVERVIEW.md` called 22.642386651 canonical for nine runs.
 
-Two fatal rules:
+Three fatal rules:
 
   R1 currency   a line that asserts currency (current / canonical / delivered /
                 latest / "the score is" / "scores") and quotes a total must
@@ -24,6 +24,13 @@ Two fatal rules:
                 to score literals (`2x.xxxxxx`), so "553 / 1000" was never even
                 counted as a claim when row 90 moved it to 554.
 
+  R4 src/pose  `table.json`'s `src` must agree with the pose it names: a row
+                labelled `grid` must have every angle exactly 0, and a row whose
+                angles are all 0 must sit at the grid side (`|L - ceil(sqrt n)|`
+                ≤ 2e-9, the a 1e-9 pad).  Run 168 found eleven rows labelled `grid`
+                carrying 13–331-angle busyaprime / de Winter poses; nothing had
+                checked the label against the state.
+
 A line opts out explicitly by carrying one of TAGS ("historical", "stale",
 "superseded", "withdrawn"): that is the convention the prose already uses. A
 document opts out of R2 by being listed in HISTORICAL — for documents whose job
@@ -41,6 +48,7 @@ from __future__ import annotations
 
 import glob
 import json
+import math
 import os
 import re
 import subprocess
@@ -52,7 +60,7 @@ sys.path.insert(0, HERE)
 
 import sqscore                  # noqa: E402
 
-CANON = "22.20948"              # prefix of 22.209488272 and every rounding of it
+CANON = "22.20848"              # prefix of 22.208484418 and every rounding of it
 SCORE_RE = re.compile(r"(?<![\d.])2[0-9]\.\d{5,9}(?![\d])")
 #: R3: a beat fraction, and the vocabulary that makes a line a *claim* about it
 BEAT_RE = re.compile(r"(?<![\d.])(\d{3})\s*/\s*1000(?![\d])")
@@ -98,6 +106,24 @@ def stale_paragraphs(lines) -> set:
             out.add(i)
         para.append(line)
     return out
+
+
+def src_angle_violations():
+    """R4: rows whose `src` label disagrees with their angles / side."""
+    path = os.path.join(ROOT, "workspace/submission/table.json")
+    tab = json.load(open(path))
+    bad = []
+    for key, row in tab.items():
+        n = int(key)
+        angles = [float(a) for _, _, a in row["state"]]
+        K = math.ceil(math.sqrt(n))
+        if row.get("src") == "grid" and any(a != 0.0 for a in angles):
+            bad.append((n, "grid", f"labelled grid but {sum(a != 0.0 for a in angles)}"
+                        f" of {len(angles)} angles are nonzero"))
+        if all(a == 0.0 for a in angles) and abs(float(row["L"]) - K) > 2e-9:
+            bad.append((n, row.get("src"), f"all angles 0 but L={row['L'][:16]}"
+                        f" is not the grid side {K}"))
+    return bad
 
 
 def stale_score_quoted(line: str) -> bool:
@@ -175,9 +201,14 @@ def main() -> int:
             for m in BEAT_RE.finditer(line):
                 bad.append((name, i, m.group(0), "R3 beat count", line.strip()))
 
+    # ---- R4: the src label and the pose it names (run 168)
+    src_bad = src_angle_violations()
+    for n, src, why in src_bad:
+        bad.append(("workspace/submission/table.json", n, str(src), "R4 src/pose", why))
+
     print(f"[record_guard] delivered {cur}, beats {s['beats']}, "
           f"rows {s['rows']}; scanned {len(docs)} docs, {claims} totals, "
-          f"{beat_claims} beat counts")
+          f"{beat_claims} beat counts, {len(src_bad)} src/pose claims")
     for name, i, lit, kind, text in bad:
         print(f"  {name}:{i}: {lit}  [{kind}]\n      {text[:110]}")
     if bad:

@@ -7,7 +7,7 @@ constructions only**). This document reviews; it changes no row, and `submission
 
 ## 0. The one-paragraph answer
 
-The delivered table is **555 beats and 445 ties for 22.209488272**: the beats carry **15.105728** and
+The delivered table was **555 beats and 445 ties for 22.209488272** (at that time): the beats carry **15.105728** and
 the ties **7.103760**. Every tie is axis-aligned and every beat uses at least two direction classes, so
 on this table the vacuum is exactly the single-class set (and one half of that is a theorem, §8). The
 frontier is the band `r = 5..26` in `r = K² − n`; the 293 open ties are worth **4.6029**; the leader's
@@ -15,7 +15,7 @@ frontier is the band `r = 5..26` in `r = K² − n`; the 293 open ties are worth
 adds 4,000 rows, **805 beats, all produced by 33 seeds through the exact closure**, and no new phase:
 1,972 upper-half rows have no construction at all and 1,223 lower-half rows are untouched. The failures
 repeat in five ways — wrong object, wrong region, wrong tool, representation limit, instrument defect —
-and the only certain gain on the board is **+0.008891** from 30 stale catalogue rows. The attached
+and the catalogue's 30-row claim (**+0.008891**) was already 89 % banked by run 163 — 26 rows, 0.007940304 — so the residual run 168 banked is **0.001004**. The attached
 division-history investigation contributes one exact structural reading, one theorem that explains the
 repeated relaxation failures, and no side law.
 
@@ -174,7 +174,7 @@ CSV alone; the union has not been re-tallied since the 27-row house import, and 
 | Source import — Mishapolk register (run 30) | 207 rows, verified bounds at all 1000 n | **−0.173983**, the largest move in the project |
 | Source import — house records (run 163) | 27 rows, exact certificates | **−0.007940304** (22.217428576 → 22.209488272) |
 | Source import — de Winter `n = 90` (run 140) | 1 row, exact rational certificate | **−0.000628** |
-| Catalogue re-read (run 159) | 30 rows where the published bound is above ours | **+0.008891 certain, unclaimed** |
+| Catalogue re-read (run 159) | 30 rows where the published bound is above ours | 26 rows banked by run 163 (0.007940304); 3 field-stated rows banked by run 168 (0.001004); n = 260 below the C2 floor |
 | Analytic families — Göbel strip, diamond+staircase | 34 + 18 + 2 rows; 17 + 5 family finds | rows, not score moves |
 | Removal closure + L-extension | 18 + 18 rows in 1..1000; **772 rows above 1000 from 31 parents** | the multiplier, not the seed |
 | Chain (`chain3`) | 88 rows, exact staircase law | 414 staircase rows total; 6 one-band-above |
@@ -223,7 +223,7 @@ count). A fifth is live and harmless today: **11 rows labelled `grid` are not gr
 angles. The label is stale, the score is unaffected, and `record_guard` does not test it. A one-line
 assertion (`src == "grid" ⇒ every angle 0`) would have caught it.
 
-**(f) The stale source.** 30 catalogue rows where the world improved after our snapshot, worth 0.008891;
+**(f) The stale source.** 30 catalogue rows where the world improved after our snapshot, worth 0.008891 in all -- 26 already banked by run 163 (0.007940304), three field-stated rows banked by run 168 (0.001004), n = 260 below the C2 floor;
 17 survey drifts between the PDF and the live table, 0 transcription errors. This is a *maintenance*
 failure, and it is the only certain gain on the board.
 
@@ -329,9 +329,10 @@ is not convex in general. The exact gate is not caution; for this class it is th
 
 ## 11. Direction, ranked
 
-**D1 — Re-fetch the catalogue and bank the 30 stale rows. +0.008891, certain.** No search, no new
-mathematics; the rows are already ours to claim and the bound has moved in our favour. Cost: a network
-fetch and 30 gated promotions. Falsifier: the live table no longer shows those improvements.
+**D1 — Bank the catalogue's residual. +0.001004, done (run 168).** No search, no new mathematics: 26
+of the 30 rows were already banked by run 163 (0.007940304, which this review had double-counted as
+unclaimed); run 168 banked the three number-field rows (n = 179, 202, 263) and n = 260 is below the
+1e-9 C2 floor. Falsifier: the live table no longer shows those improvements.
 
 **D2 — Attack `r = 5..12` as a defect problem, not a family problem.** A row at `r ≤ 12` is a `K×K` grid
 with `r` cells missing; a record there is a pose that absorbs a 12-cell defect inside `K − ε`. That is a
