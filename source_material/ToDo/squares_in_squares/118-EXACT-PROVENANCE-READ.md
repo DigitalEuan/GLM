@@ -228,14 +228,71 @@ computed from the tie rows only, which is where the scale shows; the 554 beat ro
 +2·10⁻⁹ scale on their sides, so the quoted 22.217428576 is low by a similar amount *on their behalf*
 as well. No candidate was searched, no pose was re-solved, and nothing was promoted.
 
-## 7. Next, in order
+## 7. The `--word` mode: what the vocabulary certifies, measured
+
+`pocket_insert.py --word` now seeks and adjudicates in the word vocabulary. New in the script:
+`to_words` (angle → `snap_certify.snap_t` → rational spinor, centres on the 1e9 grid),
+`first_quadrant` (the translation the exact judges need), `word_repair` (20 sweeps of
+`snap_certify`'s simultaneous relaxation, then a worst-pair closure with a 1e-9 bump, under a 20 s
+box), `word_judge` (a `Q` certificate built and re-verified by `verify_certificates`, `adjudicate`'s
+1e-8 beat, `interval_verifier` as the second judge, disagreement reported and never averaged), and
+`--census` with its ledger `workspace/push/pocket_word_census.json`.
+
+Convention, and the debugging pass it cost: the third column is the angle θ in radians;
+`snap_t(θ)` returns `tan(θ/2)`; `spinor(t)` returns `(cos θ, sin θ)`. So the angle comes back as
+`atan2(s, c)`, not `2·atan2(s, c)` — a doubled reconstruction snaps a 45° cell to 90° and shows up as
+a census of 446/1,000 instead of 750/1,000.
+
+**The census.** Snapping every delivered row to words and gating the snapped pose (`packlib.verify`,
+the float gate `true_geom` agrees with): **750 of 1,000 rows stay pack-legal**. The 250 that break do
+so by at most **9.83·10⁻⁶**, and the snap moves a row's own side by at most **5.17·10⁻⁷** (27 rows move
+by more than 10⁻⁹). The vocabulary is therefore not the blocker for three quarters of the table: those
+rows are already `Q` sentences and need no search at all. The 250 are rows where a zero-clearance
+contact is broken by a 10⁻¹⁰ move.
+
+**What the exact route does with the broken rows.** Re-gated exactly, ascending from n = 1, under the
+same 20 s box as a search candidate:
+
+| row | closure steps | cost in side | verdict |
+|---|---|---|---|
+| 28 | 545 (12.3 s) | +1.01·10⁻⁷ | certified at the delivered side (L 5.824444719 vs 5.824444618) |
+| 39 | 73 (2.3 s) | +2.65·10⁻⁹ | certified at the delivered side (L 6.810722087 vs 6.810722085) |
+| 54 | 351 (20.1 s) | — | refused: the exact gate still has overlaps (residual 7.5·10⁻¹⁰) |
+| 105, 107, 110 | 72–119 (20.2–20.6 s) | — | refused the same way (residual 6.7·10⁻¹⁰ to 7.0·10⁻⁹) |
+
+Two of the six are certifiable — C1 true, the certificate re-verified, `interval_verifier` agreeing —
+and the other four run out of the time box with residuals at 10⁻¹⁰–10⁻⁹ rather than failing on
+principle. Legality is decidable exactly; closing the last 10⁻⁹ on a 100-cell pose is a question of
+budget, not of vocabulary. The cost is not uniform: 1.01·10⁻⁷ on row 28 exceeds the 10⁻⁸ beat floor,
+so a certified row here is a row that *costs* 10⁻⁷, and nothing in this section promotes it.
+
+**The search trials.** Re-running `--word` on 29 → 30 and 55 → 56 (8 cells, 2 restarts, 8 s): both
+candidates are not pack-legal (best objective 0.0101 and 0.0214, L 5.9669 and 7.9729) and both are
+refused by name — 20 sweeps plus 106 and 33 closure steps leave residual 2.87·10⁻² and 2.38·10⁻². The
+delivered seed of row 29 is itself word-legal after the snap (L = 5.933833…, zero violations), which
+is the useful half of the result: the *starting point* is a sentence even where the search is not.
+
+**One defect found in the adjudicator, not fixed here.** `snap_certify.angle_of` returns `2θ`: for the
+word `(3/5, 4/5)` it gives 1.854590436003, whose pose angle is 0.927295218. `certificate` builds the
+rotation by θ (`[c, −s, s, c]`), and `verify_certificates` agrees with `qsqrt2` on the same poses, so
+the doubling is in `angle_of`/`render` only — `snap_certify`'s CSV writer would emit every rotated
+angle doubled. No script in `scripts/` calls it, so it is recorded here rather than patched: that file
+belongs to another pipeline.
+
+**Limitations.** The census is a float screen in `packlib`; the exact gate was run on six rows, not on
+all 250. The 20 s box is a chosen budget, not a property of the vocabulary. `--word` still adjudicates
+the best *float* candidate, it does not search the vocabulary directly. No `--word` candidate has yet
+beaten a delivered row.
+
+## 8. Next, in order
 
 1. **Run the two judges over the 552 expressible rows** (`exact_words` word per cell →
-   `interval_verifier`) and record how many certify. That number is the honest C1 coverage of the
-   delivered table, and it is one command away.
-2. **Add `--word` to `pocket_insert.py`** (§3) and re-run the five refused trials of doc 116 in it.
-   The 29 → 30 residual was 0.006773; in `t` the candidate is a sentence whether or not it packs, so
-   the trial becomes adjudicable rather than merely measurable.
+   `interval_verifier`) and record how many certify. §7 answers the easier half of it (750 of 1,000
+   rows survive the snap in `packlib`'s float gate); the exact gate over all of them is still open.
+2. **Close the 250 broken rows** (§7): the exact route certifies two of six sampled rows and runs out
+   of its 20 s box on the rest. A float pre-repair before the snap, or a closure that bumps the worst
+   pair only when it is the same pair as last time, are both worth trying before the vocabulary is
+   blamed again.
 3. **Decide the clearance's status in the record.** 5.34·10⁻⁸ of the quoted score is the guard's. Say so
    in `00-OVERVIEW.md` beside the score, or make `record_guard` assert the clearance-removed score too;
    either way the next reader should not have to rediscover it.
