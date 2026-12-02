@@ -51,6 +51,7 @@ by `scripts/record_guard.py` since Run 52. Run 15's 22.823536, Run 32's
 ## Where to read next
 
 - `DIRECTORS-NOTE.md` — **the standing card: orientation, no-float definition, proved leverage, open leads, C1–C4 gate** (added run 116)
+- `118-EXACT-PROVENANCE-READ.md` — the exact read of the delivered table: which numbers the packings decide, which the clearance decides, and the 448 of 1,000 rows the exact-word vocabulary cannot judge (run 162)
 - `01-LAYERS.md` — the layer lattice and its Lean formalisation
 - `02-EXACT-VERIFICATION.md` — exact verification, what broke, what was fixed, what remains
 - `03-REPRODUCE.md` — every command, in order
