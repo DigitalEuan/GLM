@@ -665,3 +665,20 @@ Also: fix the `src` label on the 11 rows tagged `grid` that are not grid poses, 
    the mixed insert fails C1 by 3.67e-2. The defect needs a *lattice law* for the tilted class (a
    house163-style word), not a translation of a tight record. Do not sweep.
 
+---
+
+## Run 171 (2026-12-02) — the shear seam measured
+
+1. **The defect word is a torque-free jam.** At the exact staircase compressed to 10.997 the coupled
+   (x, y, θ) pass accepts **0 rotations**; the exact minimum gap is −5.62e-3, on a full axis row
+   (pair 20/21). Below 11 the 11-cell rows must break, and the ten-cell defect corner only touches
+   rows 8–11.
+2. **The ribbon is over-dense by construction.** A unit square is at least 1 wide in every
+   direction (√2 at 45°), and 11–12 ribbon cells need 11–12 units of seam while the 10-tall plates
+   offer at most 10. A notched plate word must make the notch out of the defect cells themselves;
+   do not slide two full plates.
+3. **The n = 110 pocket is closed to insertion.** The best all-angle void is half-side 0.327, so a
+   unit square overlaps by ≥ 0.173; the coupled descent reaches −1.11e-1, not zero. Do not retry
+   insertion; the next D2 attempt needs a global constructor (a house163-style word), not a local
+   repair of an existing record.
+
