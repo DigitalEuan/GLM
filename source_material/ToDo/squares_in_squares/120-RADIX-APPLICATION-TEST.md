@@ -132,18 +132,33 @@ never be exactly inside it except trivially.
 decimal angle approaches a small-denominator spinor. They measure approximation quality, nothing else, and
 are now printed under that label. The refutation of C3 does not rest on them: n = 5 is closed-form.
 
-### 8.2 Construct in the subfamily and certify — `scripts/pythagorean_certify.py`
+### 8.2 Construct in the subfamily and certify — all 1000 rows
 
-Snap each row's delivered pose to rational spinors (`q ≤ 100` and `q ≤ 1000`) with exact rational centres,
-then ask the float-free gate whether it is legal at the row's own side. Sampled rows, 13 of them:
+`scripts/pythagorean_certify.py` snaps each row's pose to rational spinors and gates it exactly at the
+row's own side. Centres are kept **exact at 1e-12** (the CSV's own resolution), so the only substitution is
+the angle; an earlier 1e-10 quantisation made 69 axis-aligned rows fail on a 5e-11 centre shift, which was
+an artifact of the instrument, not of the table. The fast gate selects candidate pairs by each square's
+bounding box (a superset of the exact prune) and runs the certified `QS.pair_axes` on those; it returns
+identical verdicts to `QS.gate` on n = 5, 127, 132, 600, 1000, and the script refuses to run if they differ.
 
-* **legal at their own side: 5** — n = 25, 50, 100, 400, 1000 (both caps give the same 5);
-* **illegal after snapping: 8** — n = 5, 10, 127, 132, 200, 269, 600, 800.
+| | q ≤ 100 | q ≤ 1000 |
+|---|---|---|
+| axis-aligned rows legal at their own side | **445 / 445** | **445 / 445** |
+| tilted rows legal at their own side | **5 / 555** | **8 / 555** |
+| total | 450 / 1000 | 453 / 1000 |
+| failing tilted rows: median overshoot | 1.0·10⁻⁵ | 5.2·10⁻⁸ |
+| failing tilted rows: max overshoot | 9.8·10⁻⁴ | 7.1·10⁻⁵ |
 
-So the subfamily is a genuine exact-construction class, but a **minority** one: it certifies the rows whose
-poses are already axis-aligned or loose, and it cannot rescue a dense tilted pose by snapping alone. The
-5-square row fails at `q ≤ 100` because 45° has no small-denominator rational direction — which is the
-same fact as §3, seen from the construction side.
+The tilted rows that do certify are `q ≤ 100` → {50, 171, 198, 230, 487}; `q ≤ 1000` adds {5, 202, 680}.
+
+**Reading.** The subfamily certifies every axis-aligned row trivially — the snap is the identity — and
+**1–1.4 % of the tilted rows**. A tenfold larger denominator buys 3 rows and cuts the median overshoot by
+200×, which is the signature of a representation limit, not a search failure: the delivered tilted poses are
+not near small-denominator rational directions, exactly as §8.1 predicted (137 rows needed q ≥ 10⁸ in the
+screen). So the subfamily is a real exact-construction class with a sharp boundary — the grid plus a
+handful of loose tilts — and it cannot certify a dense tilted packing by snapping alone. The concrete
+negative is that 547 tilted rows still miss by a median 5·10⁻⁸ at q ≤ 1000: small, but not zero, so this
+route yields no certificate for them.
 
 ### 8.3 The exact chain law over all 1000 rows — `scripts/chain_law_exact.py`
 
@@ -157,6 +172,11 @@ comparison of the table's sides, with the import ledger's 1e-9 inflation carried
 | rows attaining it with equality (the staircase) | **414** (= the 445 grid rows minus the 31 perfect squares) |
 | rows strictly below it | **586** |
 | rows exactly one band above *any* smaller existing row (stronger inheritance form) | **6** — 731←679, 732←679, 733←680, 789←734, 963←903, 964←903 |
+
+The parent search in the last row first used exact equality on the inflated sides, which is the same bug the
+margin exists to prevent, so it was rerun as `|L(n) − L(parent) − 1| ≤ 2·10⁻⁹`. The count is unchanged at
+6 with the same parents, so the number was not an artifact; the code now measures it the same way as the
+bound itself.
 
 **What extends, and what it says.** The chain law's exact content on this table *is* the staircase: 414
 rows whose exactness is inherited from an exact square parent with no search, and not one row above the
