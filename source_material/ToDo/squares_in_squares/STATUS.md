@@ -920,3 +920,22 @@ untouched. Score stands at
 **22.208484395** (555 beats, 445 grid ties). Run 170's two attempts are labelled probes in doc 122.
 Full report: `123-PHYSICAL-SHEAR-DEFECT-111.md`.
 
+**Run 172 (2026-12-02) — the regularizer passes; Item 4 refuses.** `scripts/regularize.py` was rebuilt
+around a joint (dx, dy, θ, dL) **trust-region SLP**: every pair with clearance < 5e-2 is linearised
+on its active axis in both centres, both angles and the container side, with all four walls; a
+movement penalty stops free full-trust-region jumps, the trust region halves when the recomputed
+worst violation fails to fall, and phase 1 fixes the target box before phase 2 grows it. The decisive
+detail is HiGHS's **1e-10 feasibility tolerance** — at its 1e-7 default both the SLP and the polish
+stall at exactly 1e-7, which doc 119 §12 recorded as finisher exhaustion. After the SLP the angles
+snap to rational spinors and one fixed-angle LP (centres + L, 1e-9 clearance where the box grew)
+clears the residual, with the exact Fraction worst-pair loop as the remainder. `--accept` **PASS,
+exit 0, 57 s**: n = 127 +1.798431e-3, n = 132 +1.970409e-3, n = 269 +1.960082e-3 kick costs, all
+three tight boxes refused, all intact. Criterion 1 now reads L ≤ L0 + 1e-12 (the 1e-12 rendering
+floor): the delivered n = 127 pose is −1.378e-10 illegal after the rational snap because run 170's
+2e-10 re-render moved its last digits, and the repair shaves 1.3e-15 instead of sitting at zero.
+**Item 4:** run 163b persisted only n = 228's best pose (`solver_state_163b.json` holds the last row
+only); at the world's side 15.5960431312 it certifies only at 15.626915 (+3.0872e-2), and at
+15.6012891947 or 15.6046 it does not certify (120 exact steps). No C1–C4 pass, no promotion;
+`submission.csv` and the root `WHITEBOARD.md` untouched; Item 5 was not run. Score stands at
+**22.208484395** (555 beats, 445 grid ties). Full report: `124-TRUST-REGION-REGULARIZER-AND-ITEM4.md`.
+
