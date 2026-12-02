@@ -36,11 +36,12 @@ Run 32 fix: the score/gap figures are computed from the live table
 (were hardcoded to the run-27 score, so the run-30 refresh printed the
 stale gap 0.7656 instead of 0.5916).
 """
+import os
 import json
 import math
 import sys
 
-W = "/home/z/my-project"
+W = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TAB = f"{W}/workspace/submission/table.json"
 OUT = (sys.argv[1] if len(sys.argv) > 1
        else f"{W}/workspace/push/root_audit.json")

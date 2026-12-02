@@ -41,8 +41,8 @@ SUBMISSION = os.path.join(ROOT, "workspace/submission/submission.csv")
 
 #: delivered table, recomputed after the run-140 n = 90 promotion (was 22.218056945,
 #: 553 beats; the promoted row-90 certificate is `import_n090.py` + `promote_n090.py`)
-DELIVERED_SCORE = Decimal("22.217428576")
-DELIVERED_BEATS = 554
+DELIVERED_SCORE = Decimal("22.209488272")
+DELIVERED_BEATS = 555
 DELIVERED_ROWS = 1000
 TOL = Decimal("1e-6")
 

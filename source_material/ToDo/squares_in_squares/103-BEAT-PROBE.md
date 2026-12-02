@@ -19,7 +19,7 @@ family whose reach was already one row short, and the null is measured, not inhe
 re-finds all **19** ties at exactly their delivered side when the delivered side is allowed (§4).
 
 **Nothing promoted, and C1–C4 was not entered — there is no candidate.** `submission.csv` and root
-`WHITEBOARD.md` are untouched; the delivered total stands at **22.217428576** (554 beats, 446 ties).
+`WHITEBOARD.md` are untouched; the delivered total stands at **22.217428576** (554 beats, 446 ties). *(at that time)*
 
 ## 1. What was asked
 

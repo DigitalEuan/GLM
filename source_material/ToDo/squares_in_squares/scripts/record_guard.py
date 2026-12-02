@@ -52,7 +52,7 @@ sys.path.insert(0, HERE)
 
 import sqscore                  # noqa: E402
 
-CANON = "22.21742"              # prefix of 22.217428576 and every rounding of it
+CANON = "22.20948"              # prefix of 22.209488272 and every rounding of it
 SCORE_RE = re.compile(r"(?<![\d.])2[0-9]\.\d{5,9}(?![\d])")
 #: R3: a beat fraction, and the vocabulary that makes a line a *claim* about it
 BEAT_RE = re.compile(r"(?<![\d.])(\d{3})\s*/\s*1000(?![\d])")

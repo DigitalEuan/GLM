@@ -16,7 +16,7 @@ The gate says the solver can find genuine tilted packings that beat the integer 
 ten squares, and cannot at thirty-nine. Under the brief's own rule — *do not proceed to `n > 100`
 until the solver passes this calibration gate* — the run stops here. **No target row was run, no
 candidate was produced, nothing was promoted**, `submission.csv` and root `WHITEBOARD.md` are
-untouched, and the score is still **22.217428576** (554 beats, 446 grid ties).
+untouched, and the score is still **22.217428576** (554 beats, 446 grid ties). *(at that time)*
 
 A gate that cannot fail is decoration. This one failed, and the rest of this document is what it
 bought.

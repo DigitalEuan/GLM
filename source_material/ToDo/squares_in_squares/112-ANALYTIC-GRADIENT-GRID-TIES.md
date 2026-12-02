@@ -17,7 +17,7 @@ still refuses the `n > 100` run**, and no row was searched or promoted.
 
 The important sentence in that block is the first one: **the arithmetic problem is solved.** What is
 left is a search problem, and the section 4 records the evidence that says so. Nothing was promoted;
-`submission.csv` and root `WHITEBOARD.md` are untouched; the score is still **22.217428576** (554
+`submission.csv` and root `WHITEBOARD.md` are untouched; the score is still **22.217428576** (554 *(at that time)*
 beats, 446 grid ties).
 
 ## 1. The analytic gradient

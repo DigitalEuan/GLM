@@ -6,8 +6,8 @@ The latest state represented by the surviving run records is **Run 52**,
 dated 2026-11-18, which re-scores and guards the run-47 table. The canonical
 reported values are:
 
-- score: **22.217428576** (rounded: **22.217429**);
-- rows beating the grid: **554/1000** (553 before the run-140 promotion of row 90);
+- score: **22.209488272** (rounded: **22.209488**);
+- rows beating the grid: **555/1000** (554 before the run-163 import of 27 rows);
 - reported leaderboard gap: **0.163635**.
 
 ## Historical milestones

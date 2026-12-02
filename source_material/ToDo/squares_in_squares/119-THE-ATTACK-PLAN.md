@@ -1,0 +1,246 @@
+# 119 — The attack plan: the gap is 0.029 % of side, and only one channel has ever paid
+
+**Run 163 · 2 December 2026 · status: plan; nothing promoted, score and submission untouched.**
+**Measured here:** the live frontier table (`packing/frontier/STATUS.md`), one published certificate
+(`packing/cases/register_candidates/think-4z8z-2026-11-23/certificates/n-127.cert`), the delivered
+`submission.csv`, `workspace/push/target_audit.json`, `workspace/catalogue/frontier.json`.
+**Scratch instruments (not repo instruments yet):** `workspace/scratch/verify_cert_exact.py`,
+`workspace/scratch/compare_pose.py`, `workspace/scratch/frontier_drift.py`.
+**Score:** 22.217428576, 554 / 1000 rows beating grid — re-derived from `submission.csv`; unchanged. *(at that time)*
+
+---
+
+## 0. The answer in one paragraph
+
+The gap to the reported leader is **0.163635**, and in side terms that is a **uniform 0.029 % reduction
+across the 554 beaten rows** — 2.876·10⁻⁴ of `L` on every one of them. The public record already
+demonstrates **0.05–0.09 %** on the 30 rows where the world is ahead of us, so the leader is not doing
+anything the published certificates do not already do at twice the size. Meanwhile **every homegrown
+family has been closed by exhaustive measurement** (doc 75 §6, docs 97–113: 0 beats in 93,431 composite
+candidates, 0 in 25,935 + 213,150 carrier declarations, 0/110 sparse-carrier reproductions, 0 in 935,520
+twin-boundary candidates), and **the delivered rows are certified frozen-angle optima** on all 191
+beaten rows at n ≤ 400, which is exactly the statement that a translations-only polish cannot move them.
+So the plan is not "invent another family". It is three things in this order: **(A) take the 0.008891
+that is sitting in 30 published exact certificates** — verified end-to-end here, one command per row;
+**(B) build the one instrument we are missing**, the KKT-frame regularizer that turns a float pose into an
+exact certificate, because that is the gate that has been killing every candidate; **(C) use the 30
+import rows as a labelled test set** — 30 `(our pose, their pose, their side)` triples with exact answers
+0.05–0.09 % away — to decide, cheaply and falsifiably, whether a rotation-free solver can walk our table
+to theirs. If (C) fails on 0/5 with the answer that close, the remaining 0.155 is not reachable by search
+and should be said so rather than run for another hundred iterations.
+
+---
+
+## 1. The arithmetic of the gap (this is the reframe)
+
+Score is `Σ (L/√n − 1)`, so a *relative* side reduction ε on a row gains ε·`L/√n` — the row's weight is
+its own `L/√n`, not its grid size. Summed over the delivered table, `Σ L/√n = 1022.217429`, so:
+
+| what | Σ L/√n | gain per ε = 10⁻⁴ of relative side | ε needed to close 0.163635 |
+|---|---|---|---|
+| all 1000 rows | 1022.217429 | 0.102222 | **1.601·10⁻⁴** (0.016 %) |
+| the 554 beaten rows | 569.076155 | 0.056908 | **2.876·10⁻⁴** (0.029 %) |
+| the 446 ties (a beat, not a polish) | 453.141273 | 0.045314 | n/a — a tie needs a new packing |
+
+Read the middle row twice. **0.029 % of side on the beaten rows is the whole gap.** For comparison, the
+30 rows where the world is ahead of us are behind by 0.008558–0.011783 of side, i.e. **0.055–0.085 %** —
+two to three times the uniform move that closes the gap. The leader is not 30 records ahead of us; they
+are a uniformly slightly-better table, which is what a competent NLP run on every row produces.
+
+The collectible ceiling, for scale (delivered side minus the published lower bound, per row, summed):
+
+| class | room to the published lower bound |
+|---|---|
+| 554 beaten rows | 12.419001 |
+| 446 ties | 3.818266 |
+| **all 1000** | **16.237267** |
+
+The leader's 0.163635 is **1.008 % of that room** — and 1 % of the beaten room plus 1 % of the tie room
+is 0.162374, the gap to four figures. That is the most useful single fact in this document: the target is
+*1 % of the way to the lower bounds on every row*, not a handful of breakthroughs. (The room itself is
+mostly the counting bound, so it is an upper bound on what is collectible, not a forecast.)
+
+---
+
+## 2. What is closed — do not spend another run on it
+
+Every one of these is a *measured* null with its trial count in the record. The plan below does not
+re-open them; it changes the object they were pointed at.
+
+| channel | the measurement | where |
+|---|---|---|
+| constructions: Göbel, 45° blocks, strips, ridges, rings, carriers, block beds, shared boxes, twin boundaries, composites, arithmetic products, inflation | 0 beats in 93,431 + 57,388 + 25,935 + 213,150 + 935,520 + … candidates; the families *reproduce* the table (58 ties at n ≤ 225) and cannot move it | docs 75, 97–109 |
+| pressure-settle / L-BFGS-B on the SAT penalty | the stall law: best terminal penetration 0.45–0.88·d, 0 finds in 132 template attempts; n = 39 calibration fails at +2.5·10⁻² | run 20, STATUS §3.2 |
+| annealing from cold grid seeds | at `k − 1e-4` the best pose is 1.5·10⁻²…3.6·10⁻² illegal — 1,490× to 3,600× over the 1e-5 line | doc 110 |
+| translation-only contraction (frozen angles, all translations free) | **certified optimum at the delivered side** on 150/150 beaten rows n ≤ 324 and 41/41 in 325–400 | run 77, doc 77 |
+| branch/flip space at frozen angles | 7,803 + 6,684 cells, 0 seeds, 0 gated | runs 70–71 |
+| coarsening / lattice snapping | invalid at every m including 128 — at an optimum, contacts are equalities and have no neighbourhood | run 66 |
+| the 30-row catalogue audit | correct and *stale in no particular*: live table matches our 2026-11-27 snapshot to 10⁻¹⁴ | §3A below |
+
+The common shape: **everything that keeps the contact graph and moves translations is provably dead;
+everything that proposes a new contact graph from a family has been enumerated and loses.** The only
+untested object is a *solver with rotations free, started from the delivered pose*, and the only channel
+that has ever moved the score is an import.
+
+---
+
+## 3. The four live channels, priced
+
+### A. The backlog: 30 rows, +0.008891, and the certificates are already exact
+
+`target_audit.py` finds 30 rows where the catalogue's verified upper bound is below our delivered side.
+The 2026-11-27 snapshot gives **+0.008891406**; the live `STATUS.md` (fetched today) confirms **27** of
+them in decimal form (+0.007888) and reports the other three — n = 179, 202, 263 — in closed algebraic
+form (`root(89s⁵−…, 13.8809603715…)`, `(1417−19√3)/94`, `(1605−19√3)/94`), which evaluate below our
+sides too. The five largest are:
+
+| n | ours | world | deficit | 10⁻³ of side | score |
+|---|---|---|---|---|---|
+| 127 | 11.810878789 | 11.800793727 | 0.010085 | 0.85 | +0.000895 |
+| 132 | 11.985680201 | 11.976048384 | 0.009632 | 0.80 | +0.000838 |
+| 269 | 16.901513584 | 16.889730074 | 0.011783 | 0.70 | +0.000718 |
+| 237 | 15.902603640 | 15.893805581 | 0.008798 | 0.55 | +0.000571 |
+| 228 | 15.604601478 | 15.596043117 | 0.008558 | 0.55 | +0.000567 |
+
+**This is no longer a research question.** Each frontier page names the retained packet, and the packet's
+certificate is in *our own import format* — rational centres and `t = tan(θ/2)`, one line per square,
+which is what `import_mishapolk.py` already parses:
+
+```
+# exact certificate (regularized display view, search/regularize): unit squares, centre (x, y),
+# rotation (c, s) = ((1-t^2)/(1+t^2), 2t/(1+t^2)); check with search/exact/verify_cert.py
+127 11800793726614962238623103308879/1000000000000000000000000000000
+100000000000000000001/40000000000000000000 300000000000000000003/200000000000000000000 0
+…
+```
+
+Verifying n = 127 in pure `Fraction` arithmetic (8,001 pairs, all four separating axes, exact wall
+containment): **0 overlaps, min slack ≈ 1.06·10⁻⁵⁸, 0.54 s.** No floats on the decision path. The
+promotion path is the run-139/140 precedent: inflate centres by 10⁻⁹ for the 12-dp CSV round-trip,
+best-L-wins, then the mandatory channel (`cascade3` → `closure_apply` → `final_assembly`), `root_audit`,
+`sqscore.guard`, `record_guard`.
+
+Expected: **22.217428576 → ≈ 22.208538**, and the census barely moves — 29 of the 30 rows are already
+below their grid, so **beats 554 → 555** (n = 157, currently 13.0000000018, becomes 12.9933026) and
+**ties 446 → 445**. The import is depth, not breadth; that is why it has been easy to defer. Two rows
+must be refused on the C2 floor rather than promoted: **n = 260** (gain 3.6·10⁻¹¹, under the rendering
+noise) and any row whose post-inflation gain falls below 10⁻⁹.
+
+**Yield: 0.008891 — 5.4 % of the gap. Cost: one run, ~30 fetches, ~15 s of exact verification.**
+
+### B. The regularizer: the instrument we do not have, and the reason candidates die
+
+Doc 118 measured it: of the delivered rows, **750 / 1000 are pack-legal after a rational snap and 250 are
+not**; of eight legal rows sampled, **2 certify with no repair**, 5 need one sweep, 1 refuses. That is not
+a fact about the table. It is a fact about our pipeline: **we snap, the producers regularize.**
+
+The n = 127 packet says it outright — *"the run used Evan Daniel's MIT-licensed solver and regularizer"*,
+*"the replay ran the conservative, coincide regularizer in the KKT frame at the source orientation"*, and
+the certificate is a *"regularized display view"*. Their procedure is: solve in floats → identify the
+active contact set → **project onto exact feasibility in the KKT frame** → certify in `Fraction`. Ours is:
+solve in floats → round the angles to a word → hope no pair overlaps → refuse if one does. At an optimum
+every contact is an equality, so rounding has no margin: this is why `snap_certify` refuses the candidates
+that a producer would have kept.
+
+`regularize.py` is the missing piece: given a pose and its active contact set, solve the small least-squares
+problem for `(centres, t)` that restores exact tangency with minimum displacement, then hand the result to
+`snap_certify` / `interval_verifier`. It is not a search and it is not new mathematics; it is the
+projection that every published record in this field uses, and without it **channels C and D cannot
+promote anything they find**. Build it before spending search budget.
+
+**Yield: unblocks C and D. Cost: one run. Success criterion: ≥ 50 % of doc 118's 250 refused rows become
+`field: Q` certifiable at `L_true ≤ L_delivered + 1e-9`.**
+
+### C. The labelled solver test — the cheap decisive experiment
+
+The 30 import rows are a **labelled calibration set**, and the study has never used them as one:
+
+* a **start** pose (ours, in `submission.csv`),
+* a **target** side (theirs, exact),
+* a **target pose** (theirs, exact, in the same certificate),
+* and a target that is only **0.05–0.09 %** away — about 100× closer than the n = 39 case that run 158
+  correctly condemned as unfair (it asked for a world record 0.57 % above the field).
+
+Start with n = 127, where the structure of the target is already measured. Matching our 127 cells to
+theirs by minimum-displacement assignment: **median displacement 0.120**, 47 % of cells within 0.1, only
+6 % within 0.01, and **32 of 127 cells turned by more than 5°** (max 34.9°). So their improvement is a
+*rearrangement with rotations*, not a nudge — which is consistent with our own frozen-angle certificate
+saying no translation-only move exists. That is the right shape for a solver with rotations free and the
+wrong shape for a polish.
+
+The experiment: run the existing `proposal_anneal` machinery (exact analytic gradient, `Cap`, the
+`squeeze_ladder` / `band_shear` / `bundle_rotate` / `seed_bridge` collective moves) on the five largest
+rows above, target `L_target = their side`, and see whether it arrives. A solver that reaches even 2 of 5
+has demonstrated the 0.05–0.09 % regime on our own poses and can be pointed at the 554 rows where no
+target is known. A solver that reaches 0 of 5 with the answer that close has proved the channel dead —
+which is worth more than another family sweep.
+
+**Kill criterion, stated before the run: 0 / 5 within 4× the target gap ⇒ close the search channel,
+record the negative, and do not run it on the 554.**
+**Yield if it lands: 0.056908 per 10⁻⁴ of side held across the 554 rows — 0.028 on 0.05 %. Cost: 1–2 runs.**
+
+### D. The 363 uncertified rows: is the frozen-angle certificate actually universal?
+
+Run 77 certified the delivered side as the frozen-angle LP optimum on **191 rows — every beaten row with
+n ≤ 400**. It never ran above 400 (cost grows as n²), so **363 of the 554 beaten rows have never been
+tested for translation slack at all.** The plan's default assumption — "polish is provably dead" — is
+therefore only proved on 34 % of the beaten rows.
+
+This is the cheapest open question in the document: take a 40-row sample above n = 400, run the same LP
+(`frozen_opt.py` at the delivered side), and read the optimum. If the LP returns the delivered side on all
+40, the certificate extends and the remaining work is rotational everywhere — no loss, one run, and the
+plan's premise becomes proved rather than assumed. If **any** row returns a strictly smaller side, that
+row is a free promotion at whatever depth the LP finds, with no search and no new geometry.
+
+**Yield: either a certificate extension (removes a doubt) or a direct win. Cost: one run.**
+
+---
+
+## 4. The order, and what each run must produce
+
+| # | run | price | expected | kill criterion |
+|---|---|---|---|---|
+| 1 | **Import the 30.** Fetch each packet's `certificates/n-NNN.cert`, verify in `Fraction`, inflate 10⁻⁹, best-L-wins, channel + guards + docs | 1 run | **+0.008891** → 22.208538; beats 555 | any cert that does not verify exactly is refused and logged, not patched |
+| 2 | **`regularize.py`.** KKT-frame projection, with a selftest on the 250 refused rows and on a planted pose | 1 run | ≥ 50 % of the 250 certifiable | if the projection cannot hold 10⁻⁹ on planted poses, it is not an instrument |
+| 3 | **The 40-row large-n LP screen.** Extend or refute the frozen-angle certificate above 400 | 1 run | certificate, or a free row | a row that returns < delivered is promoted at once |
+| 4 | **The labelled solver test.** 5 rows, target = the world's side, rotations free | 1–2 runs | 2/5 would justify the sweep | **0/5 ⇒ close the search channel** |
+| 5 | **The sweep** (only if 4 lands). 554 beaten rows at `L·(1 − 3·10⁻⁴)`, keep what improves, certify with 2 | 4–6 runs | 0.16 if it holds everywhere | stop when two consecutive batches return < 0.005 |
+| 6 | **The record race** (background, only if 4 lands). Open ties at small k, where a single new packing is worth 0.02–0.06 | ongoing | optional | — |
+
+Runs 1–3 are cheap, certain-or-informative, and independent of each other; run 4 is the decision point.
+**Do not run 5 or 6 before 4 answers.** Ninety-odd runs of family enumeration were spent before that
+question was asked in a falsifiable form; it costs one run to ask it properly.
+
+---
+
+## 5. What would change this plan
+
+* **A new record lands on one of our rows.** The watch is cheap (one 139 KB `STATUS.md` fetch covers all
+  324 cases; `workspace/scratch/frontier_drift.py` diffs it against the snapshot in seconds). Today's
+  diff: **zero bounds moved** since 2026-11-27 — the largest change is 10⁻¹⁴ of decimal rendering, one
+  precision truncation at n = 68, newest review date 2026-11-23. So the backlog is stable rather than
+  racing, and the watch's yield is episodic: concentrated on the rows someone is actively working
+  (T-174 → T-128 → T-305 → T-330 → T-341 on n = 127 alone in six weeks), which are mostly the rows
+  already in the 30.
+* **The leader publishes.** A 0.16 gap that is 1 % of the room is exactly the signature of the same
+  published method run harder. If their poses ever appear, the import channel absorbs them and the
+  search question becomes moot.
+* **The 40-row LP finds slack above 400.** Then polish is not dead there and run 5 can start from
+  translations rather than rotations — a much cheaper search.
+* **A proof closes a band.** `s(k²−3) = s(k²−4) = k` (Daniel 2026) removed 120 rows from the target list
+  in one step. Any new proved band shrinks the room and should be read before ranking.
+
+---
+
+## 6. The numbers recorded this run
+
+| fact | measurement |
+|---|---|
+| gap to leader in side terms | 2.876·10⁻⁴ relative, uniform over the 554 beaten rows; 1.601·10⁻⁴ over all 1000 |
+| leader as a fraction of collectible room | 1.008 % (0.163635 / 16.237267) |
+| import backlog | 30 rows, +0.008891406; live table confirms 27 decimal + 3 algebraic |
+| n = 127 certificate | exact in `Fraction`: 8,001 pairs, 0 overlaps, min slack 1.06·10⁻⁵⁸, 0.54 s |
+| n = 127 target vs delivered | median cell displacement 0.120; 32/127 cells rotate > 5° (max 34.9°) |
+| frontier drift 2026-11-27 → 2026-12-02 | 0 bounds moved (max |Δ| 10⁻¹⁴) |
+| frozen-angle certificate coverage | 191 of 554 beaten rows (all n ≤ 400); 363 untested |
+| C1 readiness of the delivered table | 750/1000 pack-legal after rational snap; 2/8 certify with no repair (doc 118) |

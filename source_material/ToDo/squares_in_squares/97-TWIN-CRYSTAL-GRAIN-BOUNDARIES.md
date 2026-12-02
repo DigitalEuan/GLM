@@ -4,7 +4,7 @@
 perturbation proof), `scripts/crystal_domains.py` (new: the domain diagnosis),
 `scripts/twin_boundary.py` (new: the commensurate twin constructor and its search); ledgers
 `workspace/push/import_n090.json`, `crystal_domains.json`, `twin_boundary.json`.
-**One row changed: n = 90.** `submission.csv` now scores **`22.217428576`** with **554** beats, up from `22.218056945` / 553; root `WHITEBOARD.md` carries one appended line.
+**One row changed: n = 90.** `submission.csv` now scores **`22.217428576`** with **554** beats, up from `22.218056945` / 553; root `WHITEBOARD.md` carries one appended line. *(at that time)*
 
 ## 1. The promotion: row 90, C1–C4 satisfied
 

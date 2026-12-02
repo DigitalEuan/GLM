@@ -16,7 +16,7 @@ needs a carrier with a void in it, and the delivered rows have one: **0 of 110**
 lattices, with the larger class a union of **4-54** lattice translates.
 
 **Nothing promoted.** `submission.csv` and root `WHITEBOARD.md` are untouched; the delivered total
-stands at **22.217428576** / 554 beats / 446 ties.
+stands at **22.217428576** / 554 beats / 446 ties. *(at that time)*
 
 ## 1. What was asked
 

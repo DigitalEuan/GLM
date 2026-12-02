@@ -25,7 +25,7 @@ it, and it costs one pass), but it is not doing any work yet, and the run-145 cl
 needed it was an artefact of §8's defect.
 
 **Nothing promoted.** `submission.csv` and root `WHITEBOARD.md` are untouched; the delivered total
-stands at **22.217428576** / 554 beats / 446 ties. No sweep was run: the entry gate now permits one,
+stands at **22.217428576** / 554 beats / 446 ties. No sweep was run: the entry gate now permits one, *(at that time)*
 and §6 prices it.
 
 ## 1. What was asked
