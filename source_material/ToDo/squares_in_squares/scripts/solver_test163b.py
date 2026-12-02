@@ -42,6 +42,12 @@ OUT = ROOT / "workspace/push/solver_test163b.json"
 STATE = ROOT / "workspace/push/solver_state_163b.json"
 
 
+def state_file(n):
+    """One checkpoint per row.  The old combined `store["_state"]` was overwritten by
+    every invocation, so only the last row's pose survived (doc 124 §3A)."""
+    return ROOT / f"workspace/push/solver_state_163b_{int(n)}.json"
+
+
 def bounds(L, n):
     return [(0.0, L), (0.0, L), (None, None)] * n
 
@@ -90,7 +96,10 @@ def side_of(z, n):
 
 def save(store):
     OUT.write_text(json.dumps(store, indent=1) + "\n")
-    STATE.write_text(json.dumps(store.get("_state", {}), indent=1) + "\n")
+    state = store.get("_state", {})
+    STATE.write_text(json.dumps(state, indent=1) + "\n")
+    for k, v in state.items():
+        state_file(k).write_text(json.dumps({str(k): v}, indent=1) + "\n")
 
 
 def main() -> int:
@@ -123,11 +132,13 @@ def main() -> int:
 
     n = int(sys.argv[sys.argv.index("--row") + 1])
     budget = float(sys.argv[sys.argv.index("--budget") + 1]) if "--budget" in sys.argv else 280.0
+    hard = float(sys.argv[sys.argv.index("--hard") + 1]) if "--hard" in sys.argv else 0.0
     resume = "--resume" in sys.argv
     L = tgt[n]
     i, j = pair_index(n)
     rng = np.random.default_rng(n + 7)
     t0 = time.time()
+    deadline = t0 + hard if hard > 0 else None
 
     st = np.asarray(before[n], dtype=float)
     L_start = sqscore.extent(st)
@@ -143,18 +154,26 @@ def main() -> int:
     rounds = 0
     latched = False
 
-    if resume and str(n) in state and state[str(n)].get("z"):
-        z = np.asarray(state[str(n)]["z"], dtype=float)
+    one = {}
+    if state_file(n).exists():
+        one = json.loads(state_file(n).read_text()).get(str(n), {})
+    elif str(n) in state:
+        one = state[str(n)]
+    if resume and one.get("z"):
+        z = np.asarray(one["z"], dtype=float)
         best_z = z.copy()
-        best_E = float(state[str(n)]["E"])
-        rounds = int(state[str(n)].get("rounds", 0))
-        latched = bool(state[str(n)].get("latched"))
+        best_E = float(one["E"])
+        rounds = int(one.get("rounds", 0))
+        latched = bool(one.get("latched"))
         print(f"  resumed at E {best_E:.3e} after {rounds} rounds")
 
     if not latched and not resume:
         # ---- phase 1: continuation ladder from our side down to theirs
         steps = 16
         for k in range(1, steps + 1):
+            if deadline is not None and time.time() >= deadline:
+                print(f"  hard cap {hard:.0f}s reached in the ladder")
+                break
             Lk = L_start + (L - L_start) * k / steps
             for _ in range(4):
                 z, E = relax(z, n, i, j, Lk, 500)
@@ -171,7 +190,8 @@ def main() -> int:
         print(f"  ladder done in {time.time()-t0:.1f}s: E {best_E:.3e} at L_target")
 
     # ---- phase 2: push at L_target until the budget runs out
-    while not latched and time.time() - t0 < budget:
+    while (not latched and time.time() - t0 < budget
+           and (deadline is None or time.time() < deadline)):
         rounds += 1
         if rounds % 3 == 1:
             p = best_z.reshape(n, 3).copy()
@@ -200,8 +220,8 @@ def main() -> int:
            "closed_frac": (L_start - side_best) / gap if gap else 0.0,
            "rounds": rounds, "seconds": time.time() - t0}
     store["rows"][str(n)] = rec
-    store["_state"] = {str(n): {"z": best_z.tolist(), "E": best_E,
-                                "rounds": rounds, "latched": latched}}
+    store.setdefault("_state", {})[str(n)] = {"z": best_z.tolist(), "E": best_E,
+                                               "rounds": rounds, "latched": latched}
     save(store)
     print(f"  E {best_E:.3e}  side_best {side_best:.9f}  need {side_best-L:+.3e}  "
           f"pen {rec['pen_worst']:.3e}  closed {100*rec['closed_frac']:.2f}%  "

@@ -31,10 +31,11 @@ exact inflation or the exact distance (`min_side`) when it is not.  A refusal wi
 answer: it says how far a proposal is from counting, which a float energy never did.
 
 THE ACCEPTANCE TEST (doc 119 §10), run by `--accept` before the module reports anything else:
-  1. the undisturbed delivered pose certifies at its own side with no inflation
-     (L <= L0 + 1e-12, the rendering floor).  Run 170's 2e-10 re-render makes the
-     rational snap of the delivered n = 127 pose 1.4e-10 illegal, so a literal
-     L == L0 test would fail a repair that actually shaves side;
+  1. the undisturbed delivered pose certifies at its own side.  The criterion is
+     STRICT (L <= L0).  For the rendered DELIVERED CSV a named `render_floor`
+     sub-check also allows L <= L0 + 1e-12: run 170's 2e-10 re-render makes the
+     rational snap of n = 127 1.4e-10 illegal, so a literal L == L0 test would
+     fail a repair that shaves 1.3e-15.  `--strict` disables the sub-check;
   2. a planted pose, kicked 1e-3 in its positions, is illegal before and certifiable after, and its
      proved side exceeds the original by no more than the kick itself (4e-3);
   3. a box 1e-2 tighter than the target is refused — certified, but `legal_at_target` false;
@@ -85,6 +86,8 @@ import snap_certify as SC  # noqa: E402
 
 Q = F
 EXACT = 10 ** 30          # centres are kept as proposed, not rounded to a grid
+RENDER_FLOOR = Q(1, 10 ** 12)   # the named 2e-10 re-render allowance (acceptance only;
+                                # `certify.legal_at_target` and C2 stay strict)
 GRID = 10 ** 12           # exact-polish positions are re-snapped to this grid: un-rounded,
                           # the rational displacements grow astronomical denominators
 
@@ -403,6 +406,7 @@ def separate(cells, words, L_target, steps=200):
     tc = np.array([math.atan2(float(s), float(c)) for c, s in ww])
     Lc = L
     grew = L > float(L_target) + 1e-12
+    cleared = False
     for _ in range(4):
         step = _slp(xc, yc, tc, Lc, 0.5, 0.0, 0.02,
                     margin=1e-9 if grew else 0.0, grow=grew)
@@ -414,7 +418,44 @@ def separate(cells, words, L_target, steps=200):
         cc = [(SC.snap_pos(Decimal(repr(float(xc[i]))), GRID),
                SC.snap_pos(Decimal(repr(float(yc[i]))), GRID)) for i in range(n)]
         if SC.worst_pair(cc, ww) is None:
-            return cc, ww, True, 0, len(hist) - 1
+            cleared = True
+            break
+
+    # phase-2 minimal-side bisection: the growth LP stops at whatever side its
+    # penalty needs (+3.1e-2 on n = 228).  Once a legal pose exists, bisect the
+    # side between the target (infeasible) and the pose extent (feasible) with
+    # the angles frozen; each trial is one centre LP + the exact gate.
+    if cleared and grew:
+        lo = float(L_target)
+        hi = float(extent(cc, ww))
+        best = cc
+        bx, by = xc.copy(), yc.copy()
+        for _ in range(6):
+            mid = 0.5 * (lo + hi)
+            got = None
+            for _try in range(2):
+                step = _slp(bx, by, tc, mid, 0.5, 0.0, 0.02,
+                            margin=1e-9, grow=False)
+                if step is None:
+                    break
+                xn = bx + step[0:3 * n:3]
+                yn = by + step[1:3 * n:3]
+                cand = [(SC.snap_pos(Decimal(repr(float(xn[i]))), GRID),
+                         SC.snap_pos(Decimal(repr(float(yn[i]))), GRID))
+                        for i in range(n)]
+                if SC.worst_pair(cand, ww) is None:
+                    got = (xn, yn, cand)
+                    break
+                bx, by = xn, yn
+            if got is not None:
+                bx, by, best = got
+                hi = mid
+            else:
+                lo = mid
+        cc = best
+
+    if cleared:
+        return cc, ww, True, 0, len(hist) - 1
 
     margin = Q(1, 10 ** 12)
     for k in range(steps):
@@ -505,8 +546,10 @@ def accept() -> int:
 
         # 1. undisturbed: certified at its own side, inflation exactly zero
         r0 = regularize(n, deliv[n], L0)
-        intact = (bool(r0.get("certified"))
-                  and Q(r0["L"]) <= L0 + Q(1, 10 ** 12))
+        intact_strict = bool(r0.get("certified")) and Q(r0["L"]) <= L0
+        render_floor = (bool(r0.get("certified"))
+                        and Q(r0["L"]) <= L0 + RENDER_FLOOR)
+        intact = intact_strict if "--strict" in sys.argv else (intact_strict or render_floor)
 
         # 2. planted kick: illegal before, certified after, cost <= the kick
         knocked = plant(deliv[n])
@@ -524,7 +567,8 @@ def accept() -> int:
 
         good = intact and kick_ok and refused
         ok &= good
-        print(f"n={n:<4} L0={float(L0):.9f} intact={intact} broken={broken} "
+        print(f"n={n:<4} L0={float(L0):.9f} intact={intact} "
+              f"intact_strict={intact_strict} render_floor={render_floor} broken={broken} "
               f"kick_cost={float(cost) if cost is not None else 'n/a'} "
               f"certified={r.get('certified')} tight_refused={refused} steps={r.get('steps')}  "
               f"{'PASS' if good else 'FAIL'}")

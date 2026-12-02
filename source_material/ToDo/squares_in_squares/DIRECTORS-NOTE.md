@@ -60,6 +60,16 @@
  certify at 15.601289 or 15.6046, so no C1–C4 pass, no promotion, and Item 5 is still not justified.
  Report 124.
 
+**Run 173 (2026-12-02) — strict acceptance, bisected side, bounded Item 4.** Criterion 1 is strict
+ (L ≤ L0) with the 2e-10 render allowance as a named `render_floor` sub-check; phase 2 bisects the
+ side, cutting the planted kicks to **2.810028e-4 / 5.233878e-4 / 6.710343e-4** and n = 228's
+ overshoot from +3.087242e-2 to **+2.894273e-2**; `--accept` PASS. `solver_test163b.py` now saves
+ `solver_state_163b_<n>.json` per row and takes `--hard`; a 180 s-capped regeneration gives n = 127
+ (76.77% of its gap closed) and n = 132 (48.17%). Neither converts at the world's side: regularize
+ certifies n = 127 at **11.811847778 (+1.105405e-2)** and n = 132 at **12.003329198 (+2.728081e-2)**,
+ both above the delivered 11.8007937288 / 11.9760483858, so C1 fails at the target and C2/C3 refuse;
+ no promotion, Item 5 not run. Report 125.
+
 **[corrected] in §2 below.** The compression statement is about the *frontier pose* of each band, not about
 `n = k² − 1`, and its operative content is: the largest square that fits that pose's free space is
 `0.9994–0.9999` of a cell, i.e. every void in it is a squashed unit cell.
