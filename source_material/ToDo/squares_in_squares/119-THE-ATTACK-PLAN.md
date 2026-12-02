@@ -517,3 +517,67 @@ thing standing between that residual and a table entry — and §9C's arithmetic
 0.01) is exactly the size of residual the solver already reaches. Acceptance for the build, stated before
 it: the projection must hold 10⁻⁹ on a planted pose (a known packing pushed 10⁻³ off legality, then
 recovered) and must not report success on any of the 250 refused rows without an exact certificate.
+
+---
+
+## 11. Executed, 2 December 2026 — order item 2: the regularizer is built, and its gate FAILS
+
+§10 set the acceptance test before the build, so the result is reported against it, not around it.
+
+### A. What was built
+
+`scripts/regularize.py`. Four stages, each doing one job:
+
+| stage | arithmetic | what it may do |
+|---|---|---|
+| snap | exact | orientations → rational spinors (continued fraction on `sin/(1+cos)`), centres → exact rationals |
+| propose | floats | damped Jacobi on the four SAT axes of every pair — no box, so it cannot fight the walls |
+| separate | exact | repeatedly take the **deepest** overlapping pair, move both cells apart along the pair's own best axis in `Q` |
+| decide | exact | the float-free gate, then a `verify_certificates` document re-verified by the same verifier the delivery path uses |
+
+No tolerance anywhere: a pose is certified only if the exact gate finds no overlapping pair, and every
+success carries a certificate that has been re-verified. The instrument's numerical loss is therefore
+**zero by construction**, not 10⁻⁹ — it cannot report a 10⁻¹⁰-illegal pose.
+
+### B. The gate
+
+| criterion | n = 127 | n = 132 |
+|---|---|---|
+| 1. undisturbed pose certifies at its own side, inflation **exactly 0** | **PASS** | **PASS** |
+| 2. planted 10⁻³ kick: illegal before, certified after, cost ≤ 4·10⁻³ | **FAIL** | **FAIL** |
+| 3. box 10⁻² tighter refused | **FAIL** (no certificate to compare) | **FAIL** |
+
+`--accept` therefore exits 1, and §10's rule applies: the module may not report a regularized pose.
+Criterion 1 matters and is not trivial — the delivered table snaps to exact rational spinors and certifies
+at its own side with zero inflation, which is the "no loss on what was already legal" half of the test.
+
+### C. Why it fails — the finding, not an excuse
+
+The separation only ever **pushes pairs apart**. A legal pose certainly exists at `L0 + 10⁻³` — the
+original arrangement, untranslated — but reaching it requires cells to move **towards** each other as
+well: it is a least-squares projection onto the contact set (minimise ‖δ‖² subject to every gap ≥ 0), and
+one-way separation cannot express it. On a pose where all 127 cells are in exact contact there is no
+slack to work in, so every step's overshoot creates a new deepest pair:
+
+* 60 steps → still overlapping, side `L0 + 1.8·10⁻³`;
+* 200 steps (100 % overshoot per cell) → still overlapping, side `L0 + 2.0·10⁻³`;
+* 400 steps (50 % overshoot) → still overlapping, side `L0 + 1.9·10⁻³`.
+
+Three other constructions were measured and abandoned before this, and are recorded in the module:
+
+| construction | measured failure |
+|---|---|
+| fixed-angle LP at the target (`declp.solve`) | refuses every side of the kicked pose: it declares each pair on its **tightest** axis, which for an overlap is the wrong axis |
+| same LP, declared on the **loosest** axis | also refuses every side — neither declaration is a repair |
+| `snap_certify`'s clamped exact closure | stalls: the clamp returns every cell to a wall the pose is already touching |
+| clamped vectorised Jacobi at the target box | stalls at 7·10⁻⁷ of penetration, independent of iterations |
+
+### D. What this changes in the plan
+
+* Item 2 is **not** done. The next attempt is a **QP projection** — SLSQP or projected gradient on the
+  exact gaps — reusing this file's snap, gate and certificate, and the same `--accept` gate. Nothing else
+  in the plan moves until `--accept` prints PASS.
+* **Item 4's near-misses still cannot be converted.** The solver's 2.3·10⁻³ residual on n = 127 stays a
+  float energy, not a table entry. So the 0.0569 pool remains out of reach and item 5 (the sweep) stays
+  blocked — unchanged by this run, and now for a stated reason rather than an assumed one.
+* The import channel remains the only route with a measured rate (§9C). Nothing here touches it.
