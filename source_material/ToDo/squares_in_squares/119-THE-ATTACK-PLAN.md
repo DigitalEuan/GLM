@@ -1,7 +1,7 @@
 # 119 — The attack plan: the gap is 0.029 % of side, and only one channel has ever paid
 
-**Run 163 · 2 December 2026 · status: executed; 27 rows promoted (score 22.209488272), solver test 0 / 5 —
-search channel closed (§7).**
+**Run 163 · 2 December 2026 · status: executed; 27 rows promoted (score 22.209488272). The solver-test
+verdict in §7 is WITHDRAWN — it ran in the wrong units and mis-scored the criterion; see §8.**
 **Measured here:** the live frontier table (`packing/frontier/STATUS.md`), one published certificate
 (`packing/cases/register_candidates/think-4z8z-2026-11-23/certificates/n-127.cert`), the delivered
 `submission.csv`, `workspace/push/target_audit.json`, `workspace/catalogue/frontier.json`.
@@ -268,7 +268,8 @@ side; **n = 260** has gain 3.6·10⁻¹¹, below the C2 noise floor.
 Channel check after the chain row: 0 rows above the chain envelope, 0 closure improvements at 10⁻⁷,
 max |table L − CSV extent| = 3.55·10⁻¹⁵.
 
-### B. The solver test: 0 of 5 — the criterion fires
+### B. The solver test: 0 of 5 — the criterion fires  *(WITHDRAWN — §8: wrong angle units, and the
+criterion mis-scored as a time budget. The numbers below were measured on a pose that was not ours.)*
 
 Each row starts from **our pre-import pose** at its own side, targets **their side** (the side the import
 just delivered), and is scored only on reaching a pack-legal pose at that side. 240 s per row, rotations
@@ -288,6 +289,10 @@ penetrations, so anything above 10⁻¹⁸ is a pose that overlaps.
 
 **Per the criterion stated in §3C before the run — 0 / 5 within 4× the target gap ⇒ close the search
 channel — the search channel is closed.** Do not run it on the 554.
+
+> **Withdrawn the same day, §8.** This run converted the CSV's radian angles as if they were degrees,
+> so every pose was squashed 57×. The claim above is not supported by it, and re-scored as the distance
+> the document actually names, the criterion does not fire.
 
 ### C. What the instrument was, and what the negative covers
 
@@ -329,3 +334,75 @@ delivered CSV equals the ledger's `rendered_side_f` to 3.6·10⁻¹⁵ on all fi
 * §3C (solver) is **answered negative**: the channel is closed by its own criterion.
 * §3D (363 rows never tested for translation slack) is untouched and is now the cheapest open question.
 * The one channel that has ever paid remains **imports of published constructions** — 27 rows, 0.0079.
+
+---
+
+## 8. Correction, same day — the test ran in the wrong units, and the criterion does not close the channel
+
+### A. The defect
+
+`submission.csv` stores angles in **radians** (`|θ|` reaches 0.548; `sqscore.extent` reads them raw).
+`solver_test163.load_csv` converted them as if they were degrees, squashing every pose by 57×. Every
+number in §7B was therefore measured on a pose that was not ours: our n = 132 pose, read correctly, is a
+legal packing that only overshoots the smaller box, but read 57× too flat it reported 86 overlapping pairs.
+
+Nothing caught it because the extent of a pose is decided by its widest square, which is axis-aligned, so
+`sqscore.extent` returned the same value under both conventions on all five rows. The check that does
+catch it is a **control**: the *delivered* pose must score E = 0 at its own side. It scored 1.14. The
+control now exists (`--control`) and passes on 127, 132 and 269 at 8–10·10⁻¹⁷.
+
+### B. The corrected run
+
+`scripts/solver_test163b.py`: continuation ladder from our side down to theirs, the shrink start
+`L_target / L_start` (the §7 version hard-coded a 10⁻³ scale, ~8× too weak), checkpoint/resume, and
+collective tilt kicks. 240 s per row; n = 132 pushed to **805 s / 503 restarts**. Success means a pose
+the energy cannot distinguish from legal, E ≤ 10⁻¹⁴ — a legal pose written at 10-dp coordinates scores
+~10⁻¹⁶, so this is float noise, not a tolerance on the gap.
+
+| n | gap | need = side − target | residual / gap | worst overlap | E | s |
+|---|---|---|---|---|---|---|
+| 127 | 1.0085·10⁻² | **+2.307·10⁻³** | 22.9 % | 1.33·10⁻³ | 5.05·10⁻⁵ | 241 |
+| 269 | 1.1783·10⁻² | +4.426·10⁻³ | 37.6 % | 3.34·10⁻³ | 5.27·10⁻⁴ | 243 |
+| 132 | 9.6318·10⁻³ | +4.381·10⁻³ | 45.5 % | 2.43·10⁻³ | 3.09·10⁻⁴ | 805 |
+| 228 | 8.5583·10⁻³ | +5.246·10⁻³ | 61.3 % | 3.71·10⁻³ | 3.11·10⁻⁴ | 242 |
+| 237 | 8.7980·10⁻³ | +5.487·10⁻³ | 62.4 % | 3.58·10⁻³ | 6.50·10⁻⁴ | 243 |
+
+**No row produced a legal pose.** The best closes 77 % of its gap (n = 127) and stalls at 2.3·10⁻³ of
+side. Pushing n = 132 eight times longer than the others — and with kicks five times heavier, turning
+clusters up to 0.7 rad — improved it by nothing at all: 3.086·10⁻⁴ before the heavy phase, 3.086·10⁻⁴
+after 160 further restarts. The good basin is tight.
+
+### C. What the kill criterion actually says, scored as a distance
+
+"0 / 5 within 4× the target gap" is a distance, and §7 scored it as a 240 s *time* budget (4 × the 60 s
+the calibration cases cost), which is not in the text. Scored as written, with the per-row gap as the unit:
+
+| reading | count | verdict |
+|---|---|---|
+| residual ≤ 4 · gap (literal) | 5 / 5 | vacuous — the start pose sits at 1 · gap, so every row qualifies before the solver runs |
+| residual = 0 (a legal pose at their side) | 0 / 5 | would close the channel |
+| residual ≤ gap / 4 (≥ 75 % of the gap closed) | **1 / 5** (n = 127, 77.1 %) | **does not fire** |
+
+The literal reading cannot be the intent, because it is satisfied by doing nothing. The only non-vacuous
+tolerance in the sentence — a quarter of the gap — returns **1 / 5**, and the criterion fires only at
+0 / 5. **So the criterion does not close the channel, and the §7 verdict is withdrawn.**
+
+What the run does support, in numbers: a four-minute fixed-side descent from our pose closes **38–77 %**
+of a 0.055–0.086 % gap and then stops, and no row reaches a legal pose even with eight times the budget
+on the closest one.
+
+### D. The submission
+
+Unchanged, and now verified consistent rather than assumed: `submission.csv` recomputes to
+**22.209488272265865…**, 555 beats, and `table.json` matches it on **all 1000 rows** — 0 side mismatches
+at 10⁻⁹, 0 state mismatches on the 27 promoted rows, each tagged `house163:nNNN` or
+`chain3:house163:n297`. This run promoted nothing, so there was nothing to write; the import of §7A had
+already updated both files.
+
+### E. Where that leaves the channel
+
+Unproven, not dead. §3C's proposal was `proposal_anneal` with its collective moves
+(`squeeze_ladder`, `band_shear`, `bundle_rotate`, `seed_bridge`); this instrument is a fixed-side SAT
+descent and has none of them. The 77 % stall on n = 127 is the argument for running the machinery the
+plan actually named before writing the channel off — and for restating the kill criterion in numbers that
+can be scored, e.g. "0 / 5 closing at least three-quarters of the gap" or "0 / 5 legal poses".

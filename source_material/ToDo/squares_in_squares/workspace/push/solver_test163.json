@@ -58,5 +58,6 @@
  },
  "excluded": {
   "157": "smoke run on the defective post-import backup; not a test row, discarded"
- }
+ },
+ "invalid": "every row here was solved with angles converted degrees->radians; the CSV stores radians. See doc 119 \u00a78 and solver_test163b.py."
 }
