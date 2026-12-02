@@ -703,7 +703,8 @@ Also: fix the `src` label on the 11 rows tagged `grid` that are not grid poses, 
 1. **The regularizer is clean and does what it says.** `--accept` exits 0; the strict/floor split is
    explicit; the bisection reports the minimal fixed-angle side. If a near-miss is a few 1e-3 illegal,
    expect a certificate at a few 1e-4 above the target after a kick, but **not** after a solver
-   near-miss: n = 127 lands at +1.1e-2 and n = 132 at +2.7e-2.
+   near-miss: n = 127 lands at +1.1e-2 and n = 132 at +2.6e-2, and the near-miss's own basin (anchored at its
+own extent) is confirmed jammed — the SLP reduces the total but worsens the max.
 2. **The next 0.01 is a rearrangement, not a repair.** Node: the missing distance is one order of
    magnitude larger than the kick regime. Item 5 stays blocked; the useful next object is a
    constructor or a solver that reaches the target side, not another projection.

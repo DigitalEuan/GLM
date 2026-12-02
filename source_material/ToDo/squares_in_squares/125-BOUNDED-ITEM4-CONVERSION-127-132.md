@@ -1,17 +1,19 @@
 # 125 — Bounded Item 4: n = 127 and n = 132, and the cleaned acceptance
 
 Run 173 · 2026-12-02 · governed by `DIRECTORS-NOTE.md`
+(addendum: near-miss-first anchor and total-merit SLP, same day)
 
 ## 0. The answer in one paragraph
 
-**The acceptance is clean and still passes, and the growth overshoot is now measured rather than
-guessed.** Criterion 1 is strict (`L ≤ L0`), with the 2e-10 render allowance gated as a named
-`render_floor` sub-check; the phase-2 bisection cuts the planted-kick costs from 1.8–2.0e-3 to
-**2.81e-4 / 5.23e-4 / 6.71e-4**, and on n = 228 the overshoot falls from +0.030872 to **+0.028943**.
-`solver_test163b.py` now writes one checkpoint per row, and a **180 s hard cap** regenerated n = 127
-(76.77% of its gap closed) and n = 132 (48.17%). Neither converts at the world's side: n = 127
-certifies only at **+0.011054**, n = 132 at **+0.027281**, both worse than the delivered sides, so
-**no C1–C4 pass, no promotion, and Item 5 was not run**.
+**The acceptance is clean and still passes; the minimal-side report now starts from the near-miss
+itself, and that is what proves the growth phase is not a target-anchor artefact.** Criterion 1 is
+strict (`L ≤ L0`), with the 2e-10 render allowance gated as a named `render_floor` sub-check. The
+phase-2 bisection cuts the planted-kick costs to **2.566e-4 / 5.708e-4 / 6.125e-4**. The SLP now
+accepts on the **total** violation (the LP's own objective) instead of the max: on n = 127 the anchor
+attempt then runs 52 iterations instead of 3, but it still cannot legalize the near-miss — it drives
+the total from 6.37e-2 to 3.93e-2 while the deepest pair *worsens* from 1.19e-3 to 2.47e-3. The
+fallback growth certifies n = 127 only at **+1.1114e-2** and n = 132 at **+2.6200e-2**, both above the
+delivered sides, so **no C1–C4 pass, no promotion, and Item 5 was not run**.
 
 ## 1. Acceptance cleanup
 
@@ -24,25 +26,37 @@ certifies only at **+0.011054**, n = 132 at **+0.027281**, both worse than the d
 
 `--strict` disables the floor. Measured: n = 127 `intact_strict = False`, `render_floor = True`
 (the 1.3e-15 repair of the −1.378e-10 snap left by run 170's 2e-10 re-render); n = 132 and n = 269
-pass the strict test. The output prints both names, so a future reader sees which one carried the row.
+pass the strict test.
 
-### B. Phase-2 bisection
+### B. The SLP merit, and the near-miss-first anchor
+
+Two changes matter for the minimal-side report.
+
+1. **The merit is the total, not the max.** The LP minimises the sum of its slate slacks; the old
+   line search accepted only if the *max* violation fell. On a pose with 181 overlapping pairs the LP
+   reduces the total while the deepest pair stays put, so every trial looked like a failure, the
+   trust region collapsed after three accepted steps, and the near-miss was declared jammed at every
+   side. The acceptance now uses the total; the max remains the stopping test (< 1e-10).
+2. **The anchor is the pose's own box.** `separate` computes the exact extent of the input pose; if it
+   is above the target, it first runs the no-growth SLP **in that box, from that pose**. The outcome
+   is recorded in `anchor` (`side`, `ok`, `max`, `total`, `iters`) whether it succeeds or not, and
+   only then does the target-anchored phase 1/2 run. This is the "start from the near-miss itself"
+   report.
+
+### C. Bisection
 
 After the growth LP finds a legal pose, `separate` bisects the side between the target (infeasible)
 and the pose extent (feasible) with the angles frozen: six iterations, each one centre LP at the
-mid side with the 1e-9 clearance and the exact gate. The returned pose is the smallest one the fixed
-angles allow; the reported `L` is its exact extent.
+mid side with the 1e-9 clearance and the exact gate.
 
 | row | before bisection | after bisection |
 |---|---:|---:|
-| n = 127 kick | +1.798431e-3 | **+2.810028e-4** |
-| n = 132 kick | +1.970409e-3 | **+5.233878e-4** |
-| n = 269 kick | +1.960082e-3 | **+6.710343e-4** |
-| n = 228 near-miss | +3.087242e-2 | **+2.894273e-2** |
+| n = 127 kick | +1.798431e-3 | **+2.566488e-4** |
+| n = 132 kick | +1.970409e-3 | **+5.708041e-4** |
+| n = 269 kick | +1.960082e-3 | **+6.125238e-4** |
 
 `python3 scripts/regularize.py --accept` → **PASS, exit 0** (n = 127, 132, 269; tight boxes refused;
-all certificates verified). The n = 228 row shows the bisection is not a magic shrink: for that pose
-family the fixed-angle minimum really is +2.89e-2, not the +5.2e-3 the solver was missing.
+all certificates verified).
 
 ## 2. Checkpoint fix and the bounded regeneration
 
@@ -56,40 +70,46 @@ and takes `--hard <seconds>` for a cap that includes the continuation ladder.
 | 127 | 180 s | 4.793e-5 | 11.803136476 | +2.343e-3 | **76.77%** | 99 |
 | 132 | 180 s | 2.960e-4 | 11.981040869 | +4.992e-3 | **48.17%** | 88 |
 
-Both poses are saved (`solver_state_163b_127.json`, `_132.json`). The 127 row reproduces run 163b's
-77.1% within a minute; the 132 row is weaker than the 805 s run's 54.5%, as the cap requires.
+Both poses are saved. The 127 row reproduces run 163b's 77.1% within a minute; the 132 row is weaker
+than the 805 s run's 54.5%, as the 180 s cap requires.
 
-## 3. Conversion and the C1–C4 gate
+## 3. Conversion, the anchor, and the C1–C4 gate
 
-Each saved pose went through `regularize` at the world's side. The certificate at the reported side
-verifies in exact arithmetic; the side is the bisected fixed-angle minimum.
+Each saved pose went through `regularize` at the world's side. The record now carries the anchor
+attempt at the pose's own extent, then the fallback certificate.
 
-| n | world's side | near-miss side_best | regularized L | inflation | legal at target | delivered L |
-|---:|---:|---:|---:|---:|---|---:|
-| 127 | 11.800793729 | 11.803136476 | **11.811847778** | **+1.105405e-2** | **false** | 11.8007937288 |
-| 132 | 11.976048386 | 11.981040869 | **12.003329198** | **+2.728081e-2** | **false** | 11.9760483858 |
+| n | world's side | near-miss side_best | **anchor** (own side) | anchor max | anchor total | fallback L | inflation |
+|---:|---:|---:|---|---:|---:|---:|---:|
+| 127 | 11.800793729 | 11.803136476 | 11.803136436, **ok=False** | 2.466e-3 | 3.932e-2 | **11.811907453** | **+1.111372e-2** |
+| 132 | 11.976048386 | 11.981040869 | 11.981040627, **ok=False** | 3.914e-3 | 1.232e-1 | **12.002248398** | **+2.620001e-2** |
+| 228 | 15.5960431312 | 15.601289195 | 15.601289191, **ok=False** | 8.217e-3 | 1.263e-1 | **15.626187373** | **+3.014424e-2** |
 
-Adjudication:
+### A. What the anchor proves
 
-* **C1** (exact SAT at the candidate side): the certificate verifies at 11.811847778 / 12.003329198,
-  but **not at the world's side** — `legal_at_target = false` — so there is no candidate at the
-  target.
-* **C2** (delivered side − rendered side > 1e-9): fails for both, because the regularized side is
-  **above** the delivered side (11.811848 > 11.800794; 12.003329 > 11.976048).
-* **C3** (positive verified `sqscore` gain): fails with C2.
-* **C4**: not reached.
+The growth phase's +1.1e-2 / +2.6e-2 is **not** an artefact of anchoring at the target. Starting
+from the near-miss at its own extent — the smallest box that contains it — the SLP cannot legalize
+it either. It reduces the total (6.37e-2 → 3.93e-2 on n = 127) but the deepest pair gets *worse*
+(1.19e-3 → 2.47e-3), and the same happens at +1e-3, +2e-3, +5e-3 and +1.1e-2 of extra room. The
+near-miss's contact graph is jammed in its own basin; the +1.1e-2 is the nearest legal pose the
+growth phase reaches from the original pose, not a starting-point mistake. This is the same
+conclusion the solver reached from the other side (0/5 legal poses at the target), now measured with
+the repair instrument itself.
+
+### B. Adjudication
+
+* **C1** (exact SAT at the candidate side): certificates verify at 11.811907453 / 12.002248398 /
+  15.626187373, but **not at the world's side** (`legal_at_target = false` for all three).
+* **C2** (delivered side − rendered side > 1e-9): fails — the fallback side is **above** the delivered
+  side (11.811907 > 11.800794; 12.002248 > 11.976048; 15.626187 > 15.596043).
+* **C3**: fails with C2. **C4**: not reached.
 
 **No promotion. `submission.csv` and the root `WHITEBOARD.md` are untouched; the score stands at
 22.208484395 (555 beats, 445 grid ties). Item 5 was not run.**
 
-The shape of the negative is worth keeping: the regularizer turns a **1e-3 planted kick** into a
-certificate at 2.8e-4–6.7e-4 of side, but it cannot turn a **2.3e-3 / 5.0e-3 near-miss** into a pose
-at the world's side — it legalizes at 1.1e-2 / 2.7e-2. The missing 1e-2 is a rearrangement, not a
-repair, which is the same conclusion doc 119 §8 reached from the other side.
-
 ## 4. Record and guards
 
-- `scripts/regularize.py`: strict/floor sub-checks, the bisection, the updated docstring.
+- `scripts/regularize.py`: strict/floor sub-checks, total-merit SLP, near-miss-first anchor,
+  bisection, updated docstring.
 - `scripts/solver_test163b.py`: per-row checkpoints, `--hard`.
 - This report; `04-RUN-LOG.md` row 173; `STATUS.md`, `NEXT_STEPS.md`, `DIRECTORS-NOTE.md`.
 - Guards: `sqscore.py --guard`, `record_guard.py` (R4), `cert_tally.py`, `glm_wheels.py --audit`,

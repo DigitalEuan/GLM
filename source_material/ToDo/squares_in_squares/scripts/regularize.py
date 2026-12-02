@@ -213,6 +213,21 @@ def _violation(x, y, th, L, P=None):
     return max(v, 0.0, -float(W.min()))
 
 
+def _total_violation(x, y, th, L, P=None):
+    """Sum of all pair and wall deficits — the quantity the LP's slacks model.
+
+    The SLP used to accept only on the MAX violation, which is not what the LP
+    minimises: on a pose with 181 overlapping pairs the LP can reduce the total
+    while the deepest pair stays put, so every line-search trial looked like a
+    failure and the trust region collapsed.  The merit is now the total; the
+    max stays the stopping test.
+    """
+    P = _pairs(x, y, th) if P is None else P
+    pg = np.maximum(0.0, -P["g"]) if P["g"].size else np.zeros(1)
+    wg = np.maximum(0.0, -_walls(x, y, th, L))
+    return float(pg.sum() + wg.sum())
+
+
 def _slp(x, y, th, L, dpos, dang, dL, margin=0.0, grow=True):
     """One linearised step.  Returns delta (3n+1) or None.
 
@@ -333,6 +348,7 @@ def trust_region(x, y, th, L, iters=SLP_ITERS, grow=True):
     n = len(x)
     dpos, dang, dL = TR_POS, TR_ANG, TR_L
     v = _violation(x, y, th, L)
+    tot = _total_violation(x, y, th, L)
     hist = [v]
     for _ in range(iters):
         if v < 1e-10:
@@ -346,22 +362,23 @@ def trust_region(x, y, th, L, iters=SLP_ITERS, grow=True):
                 break
             continue
         moved = False
-        v_old = v
+        tot_old = tot
         for alpha in (1.0, 0.5, 0.25, 0.125, 0.0625):
             xn = x + alpha * step[0:3 * n:3]
             yn = y + alpha * step[1:3 * n:3]
             tn = th + alpha * step[2:3 * n:3]
             Ln = L + alpha * step[3 * n]
             vn = _violation(xn, yn, tn, Ln)
-            if vn < v_old - 1e-14:
-                x, y, th, L, v = xn, yn, tn, Ln, vn
+            tn2 = _total_violation(xn, yn, tn, Ln)
+            if tn2 < tot_old - 1e-14:
+                x, y, th, L, v, tot = xn, yn, tn, Ln, vn, tn2
                 hist.append(v)
                 moved = True
                 if alpha < 1.0:
                     dpos *= 0.7
                     dang *= 0.7
                     dL *= 0.7
-                elif vn < 0.5 * v_old:
+                elif tn2 < 0.5 * tot_old:
                     dpos = min(2.0 * dpos, 5e-2)
                     dang = min(2.0 * dang, 1e-1)
                     dL = min(2.0 * dL, 5e-2)
@@ -387,12 +404,28 @@ def separate(cells, words, L_target, steps=200):
     y = np.array([float(b) for _, b in cells])
     L = float(L_target)
     x0, y0, th0 = x.copy(), y.copy(), th.copy()
-    # phase 1: solve in the target box (dL = 0).  Only if the target box itself
-    # cannot hold a legal pose do we let the container grow (the tight-box
-    # control and the kick's residual are distinguished here, not by weight).
-    x, y, th, L, v, hist = trust_region(x, y, th, L, grow=False)
-    if v > 1e-9:
-        x, y, th, L, v, hist = trust_region(x0, y0, th0, float(L_target), grow=True)
+    # near-miss-first: if the pose does not fit the target box, try to repair it
+    # in ITS OWN box before anchoring at the target.  Starting at the target
+    # cuts the pose with the walls and can send the growth phase to a distant
+    # basin; this attempt is the near-miss's own basin, and its outcome is
+    # reported in `anchor` even when it fails.
+    L_own = float(extent(cells, words))
+    anchor = {"side": L_own, "ok": False, "max": None, "total": None, "iters": 0}
+    x, y, th, L, v, hist = x0, y0, th0, L, None, [0.0]
+    if L_own > float(L_target) + 1e-12:
+        xa, ya, ta, La, va, ha = trust_region(x0.copy(), y0.copy(), th0.copy(),
+                                              L_own, grow=False)
+        anchor.update(max=va, total=_total_violation(xa, ya, ta, La),
+                      iters=len(ha) - 1)
+        if va <= 1e-9:
+            anchor["ok"] = True
+            x, y, th, L, hist = xa, ya, ta, La, ha
+    if not anchor["ok"]:
+        # phase 1: solve in the target box (dL = 0).  Only if the target box
+        # itself cannot hold a legal pose do we let the container grow.
+        x, y, th, L, v, hist = trust_region(x0, y0, th0, float(L_target), grow=False)
+        if v > 1e-9:
+            x, y, th, L, v, hist = trust_region(x0, y0, th0, float(L_target), grow=True)
 
     prop = [(Q(Decimal(repr(float(x[i])))), Q(Decimal(repr(float(y[i])))),
              Q(Decimal(repr(float(th[i]))))) for i in range(n)]
@@ -455,13 +488,13 @@ def separate(cells, words, L_target, steps=200):
         cc = best
 
     if cleared:
-        return cc, ww, True, 0, len(hist) - 1
+        return cc, ww, True, 0, len(hist) - 1, anchor
 
     margin = Q(1, 10 ** 12)
     for k in range(steps):
         w = SC.worst_pair(cc, ww)
         if w is None:
-            return cc, ww, True, k, len(hist) - 1
+            return cc, ww, True, k, len(hist) - 1, anchor
         pen, i, j, (qx, qy), _owner = w
         d = (pen + margin) / Q(2)
         xi, yi = cc[i]
@@ -472,7 +505,7 @@ def separate(cells, words, L_target, steps=200):
             x0, y0 = cc[idx]
             cc[idx] = (SC.snap_pos(Decimal(str(_dec(x0 + sg * sgn * d * qx))), GRID),
                        SC.snap_pos(Decimal(str(_dec(y0 + sg * sgn * d * qy))), GRID))
-    return cc, ww, SC.worst_pair(cc, ww) is None, steps, len(hist) - 1
+    return cc, ww, SC.worst_pair(cc, ww) is None, steps, len(hist) - 1, anchor
 
 
 def certify(n, cells, words, L_target, steps=120):
@@ -493,7 +526,7 @@ def certify(n, cells, words, L_target, steps=120):
                     "legal_at_target": True, "min_side": str(L2), "steps": 0,
                     "certificate": cert,
                     "contact_slack": str(g0["clearance"]) if g0.get("clearance") is not None else None}
-    cc, ww, ok, k, slp_it = separate(cells, words, L_target, steps)
+    cc, ww, ok, k, slp_it, anchor = separate(cells, words, L_target, steps)
     if not ok:
         return {"n": n, "ok": False, "certified": False, "stage": "no-certificate",
                 "L_target": str(L_target), "why": "separation did not converge", "steps": k}
@@ -509,7 +542,7 @@ def certify(n, cells, words, L_target, steps=120):
     rec = {"n": n, "ok": good, "certified": good, "L_target": str(L_target), "L": str(L2),
            "inflation": str(_dec(L2 - L_target)), "legal_at_target": L2 <= L_target,
            "min_side": str(L2), "steps": k, "slp_iterations": slp_it,
-           "certificate": cert,
+           "anchor": anchor, "certificate": cert,
            "contact_slack": str(g["clearance"]) if g.get("clearance") is not None else None}
     if not good:
         rec["why"] = "gate or certificate refused"

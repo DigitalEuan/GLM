@@ -62,11 +62,13 @@
 
 **Run 173 (2026-12-02) — strict acceptance, bisected side, bounded Item 4.** Criterion 1 is strict
  (L ≤ L0) with the 2e-10 render allowance as a named `render_floor` sub-check; phase 2 bisects the
- side, cutting the planted kicks to **2.810028e-4 / 5.233878e-4 / 6.710343e-4** and n = 228's
- overshoot from +3.087242e-2 to **+2.894273e-2**; `--accept` PASS. `solver_test163b.py` now saves
+ side, cutting the planted kicks to **2.566488e-4 / 5.708041e-4 / 6.125238e-4**; the merit is the total
+ violation and the near-miss is anchored in its own box first — n = 127 at 11.803136436 fails
+ (max 2.466e-3, total 3.932e-2), n = 132 at 11.981040627 fails (max 3.914e-3), n = 228 at
+ 15.601289191 fails (max 8.217e-3), so the larger growth side is not a target-anchor artefact; `--accept` PASS. `solver_test163b.py` now saves
  `solver_state_163b_<n>.json` per row and takes `--hard`; a 180 s-capped regeneration gives n = 127
  (76.77% of its gap closed) and n = 132 (48.17%). Neither converts at the world's side: regularize
- certifies n = 127 at **11.811847778 (+1.105405e-2)** and n = 132 at **12.003329198 (+2.728081e-2)**,
+ certifies n = 127 at **11.811907453 (+1.111372e-2)** and n = 132 at **12.002248398 (+2.620001e-2)**,
  both above the delivered 11.8007937288 / 11.9760483858, so C1 fails at the target and C2/C3 refuse;
  no promotion, Item 5 not run. Report 125.
 
