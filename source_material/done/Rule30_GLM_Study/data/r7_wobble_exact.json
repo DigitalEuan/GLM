@@ -1,0 +1,135 @@
+{
+ "instrument": "wobble_exact.py",
+ "input": {
+  "path": "data/cc_1M.npy",
+  "sha256": "b04356029f1796ba607e6cace4e20c70d401bfc40adb36d1cb625d0850fcfaba",
+  "cells": 1000000
+ },
+ "regeneration": {
+  "checked_cells": 512,
+  "matches_rule30": true
+ },
+ "cells": 1000000,
+ "ones": 500768,
+ "density": "15649/31250",
+ "density_minus_half": "12/15625",
+ "D_at_N": 1536,
+ "window_sup": {
+  "10": {
+   "argmax_n": 6,
+   "absD": 4,
+   "sup_squared": "8/3",
+   "sup_ratio": 1.632993161855452
+  },
+  "100": {
+   "argmax_n": 6,
+   "absD": 4,
+   "sup_squared": "8/3",
+   "sup_ratio": 1.632993161855452
+  },
+  "1000": {
+   "argmax_n": 6,
+   "absD": 4,
+   "sup_squared": "8/3",
+   "sup_ratio": 1.632993161855452
+  },
+  "10000": {
+   "argmax_n": 1462,
+   "absD": 80,
+   "sup_squared": "3200/731",
+   "sup_ratio": 2.092263123863766
+  },
+  "100000": {
+   "argmax_n": 24979,
+   "absD": 419,
+   "sup_squared": "175561/24979",
+   "sup_ratio": 2.6511023761445713
+  },
+  "1000000": {
+   "argmax_n": 24979,
+   "absD": 419,
+   "sup_squared": "175561/24979",
+   "sup_ratio": 2.6511023761445713
+  }
+ },
+ "decade_sup": {
+  "[1,9]": {
+   "argmax_n": 6,
+   "absD": 4,
+   "sup_ratio": 1.632993161855452
+  },
+  "[10,99]": {
+   "argmax_n": 10,
+   "absD": 4,
+   "sup_ratio": 1.2649110640673518
+  },
+  "[100,999]": {
+   "argmax_n": 288,
+   "absD": 26,
+   "sup_ratio": 1.532064692570853
+  },
+  "[1000,9999]": {
+   "argmax_n": 1462,
+   "absD": 80,
+   "sup_ratio": 2.092263123863766
+  },
+  "[10000,99999]": {
+   "argmax_n": 24979,
+   "absD": 419,
+   "sup_ratio": 2.6511023761445713
+  },
+  "[100000,999999]": {
+   "argmax_n": 964778,
+   "absD": 1744,
+   "sup_ratio": 1.7755495017136467
+  },
+  "[1000000,1000000]": {
+   "argmax_n": 1000000,
+   "absD": 1536,
+   "sup_ratio": 1.536
+  }
+ },
+ "overall_sup": {
+  "argmax_n": 24979,
+  "absD": 419,
+  "sup_squared": "175561/24979",
+  "sup_ratio": 2.6511023761445713
+ },
+ "attaining_sup": 1,
+ "count_ratio_above": {
+  "1.54": 103018,
+  "1.6": 72686,
+  "1.7": 23065,
+  "2.0": 5827
+ },
+ "pointwise_power": {
+  "1/2": 2,
+  "3/4": 2,
+  "4/5": 2,
+  "5/6": 2,
+  "7/8": 2,
+  "9/10": 2
+ },
+ "milestones_reported_by_r7": {
+  "100": {
+   "ratio": 0.4,
+   "running_sup": 1.632993161855452
+  },
+  "1000": {
+   "ratio": 1.2016655108639842,
+   "running_sup": 1.632993161855452
+  },
+  "10000": {
+   "ratio": 0.64,
+   "running_sup": 2.092263123863766
+  },
+  "100000": {
+   "ratio": 0.6198064213930023,
+   "running_sup": 2.6511023761445713
+  },
+  "1000000": {
+   "ratio": 1.536,
+   "running_sup": 2.6511023761445713
+  }
+ }
+}

@@ -28,6 +28,7 @@ and its evidence ledger `claims.csv` has 428 rows.
 | Read | For |
 |---|---|
 | **[`RULE30_STUDY.md`](RULE30_STUDY.md)** | **the one document to read first**: the journey (Rounds 1–49), the best findings, the map of the package, the merge into the GLM, the YAML preparation, what is open |
+| [`EXACT_PROVENANCE_REVIEW.md`](EXACT_PROVENANCE_REVIEW.md) | the exact read of the Round 7 accumulator: the quoted 0.40–1.54 interval is two sampled points, and the windowed supremum is 2.6511 at n = 24,979 (1 December 2026) |
 | [`MERGE_INTO_GLM.md`](MERGE_INTO_GLM.md) | how to merge the package into the GLM repository, and the gates to run after |
 | [`study/`](study/README.md) | the study as YAML, for the GLM to read: findings, rounds, open questions, lessons, every module, the ledger, every document |
 | [`tools/STUDY_YAML.md`](tools/STUDY_YAML.md) | the study YAML parser/creator for this and all future study documents |
