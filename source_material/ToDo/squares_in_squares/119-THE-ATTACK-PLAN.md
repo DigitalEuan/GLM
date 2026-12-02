@@ -406,3 +406,54 @@ Unproven, not dead. §3C's proposal was `proposal_anneal` with its collective mo
 descent and has none of them. The 77 % stall on n = 127 is the argument for running the machinery the
 plan actually named before writing the channel off — and for restating the kill criterion in numbers that
 can be scored, e.g. "0 / 5 closing at least three-quarters of the gap" or "0 / 5 legal poses".
+
+---
+
+## 9. The submission's `id` column, and where the next 0.01 actually is
+
+### A. Kaggle's "Duplicate ID values" — the import numbered rows per block
+
+The upload was rejected: **`Duplicate ID values found in submission`**. The `id` column is global —
+row `i` of block `n` must carry `id = n(n−1)/2 + i` — and the house import numbered each rewritten block
+from 0. That collided **332 ids** and left **6,368 ids missing**, while every study guard stayed green
+because they all check geometry, never identity.
+
+Fixed by recomputing `id = n(n−1)/2 + square_id` over all 500,500 rows: ids are now unique and cover
+0…500,499 with no gap, the geometry columns are **byte-identical** (0 diffs against the pre-fix file),
+and the score is unchanged at **22.2094882722658694566586…**.
+
+`scripts/submission_check.py` now gates this before an upload: block shape, `id` uniqueness and formula,
+`square_id` order, radian range, CSV↔table sides at 10⁻⁹, and the total. It passes on the fixed file and
+reports 6,369 problems on the broken one.
+
+### B. The 27 promoted rows, re-verified in the correct units
+
+The import never had the §8 units bug: `import_house163.cos_dec` expands its argument as **radians**, and
+the importer builds poses from the witnesses' rational spinors, not from CSV angles. Replayed anyway, from
+the CSV as stored (raw radians, exact `Fraction` arithmetic):
+
+* **27 / 27 exact-legal**, zero overlaps, minimum slack > 0;
+* every rendered side matches the ledger's `rendered_side_f` to **< 10⁻⁹**;
+* the 27 rows contribute 0.906230 to the total — consistent with the banked +0.007940304.
+
+So the banked score stands: **22.209488272, 555 beats, 445 ties.**
+
+### C. Where the next 0.01 comes from
+
+The score is Σ (L/√n − 1), so gain is `ΔL/√n` per row, and only the **554 beaten rows** can supply it —
+the 445 grid rows sit at exactly `k` and are worth ~0 until they beat, which no import has done.
+
+| route | measured rate | rows needed for 0.01 | status |
+|---|---|---|---|
+| imports of published poses | 27 rows → **+0.007940304** (≈ 2.9·10⁻⁴ per row) | **≈ 35 rows** at the same average | the fetched batch is exhausted: 30 seen, 27 applied, 4 refused |
+| solver at a fixed side | 0 legal poses; 38–77 % of the gap closed | — | unproven; best residual 2.3·10⁻³ (n = 127), still an overlap |
+
+In side terms: at n ≈ 600 one unit of `ΔL` is worth 0.041, so 0.01 needs **Σ ΔL ≈ 0.245** — that is
+2.2·10⁻³ on ~110 rows, or 4.4·10⁻⁴ on all 554. The solver's n = 127 residual is exactly that order
+(2.3·10⁻³), which is why 110 rows is the honest target if the stall can be turned into a legal pose.
+
+**Answer: imports, if another published batch exists — they are the only route with a measured rate.**
+The solver has produced no legal pose at a 0.05–0.09 % gap in ~20 minutes of search, and even its best
+residual would need `regularize.py` (§3B) to become a pose the table can accept. The solver's ceiling is
+5.7× the next 0.01 (0.0569 across the 554), so it stays worth one proper attempt with the machinery §3C
+named — `proposal_anneal` and its collective moves — but it is not the likely source of the next 0.01.
