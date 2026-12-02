@@ -76,12 +76,19 @@ def ensure_start():
 
 
 def load_csv(path):
-    """n -> [(x, y, theta_radians)] .  The CSV stores degrees; the solver works in radians."""
+    """n -> [(x, y, theta)] with theta in RADIANS, exactly as the CSV stores it.
+
+    `submission.csv` holds angles in radians, not degrees: the values reach 0.548 and are
+    read by `sqscore.extent` as raw radians.  Converting degrees->radians here was a real
+    bug — it squashed every pose by 57x, made the house's own legal pose report E = 1.14,
+    and invalidated the first solver run.  The control (`--control`) now catches it: the
+    delivered pose must give E = 0 at its own side.
+    """
     per = {}
     with open(path) as f:
         for r in csv.DictReader(f):
             per.setdefault(int(r["n"]), []).append(
-                (float(r["x"]), float(r["y"]), math.radians(float(r["angle"]))))
+                (float(r["x"]), float(r["y"]), float(r["angle"])))
     return per
 
 
