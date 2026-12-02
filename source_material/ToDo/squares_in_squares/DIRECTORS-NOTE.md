@@ -72,6 +72,17 @@
  both above the delivered 11.8007937288 / 11.9760483858, so C1 fails at the target and C2/C3 refuse;
  no promotion, Item 5 not run. Report 125.
 
+**Run 174 (2026-12-02) — jam-escape stop-gate refused; discrete template scan refused.** The
+ n = 127 stop-gate ran 12 collective trials in 9.9 s (cap 90): cluster rotations ±0.02/0.05/0.10 rad,
+ cluster shifts, and ±0.03 rad relief on the ten deepest pairs, each followed by the anchor SLP at
+ 11.8007937288. Best residual **5.788e-3** (vs the 1e-9 gate); rotations 4.1e-2…4.4e-1; **no trial
+ legalized**, so no SAT/C1–C4. With the run-173 anchor, the **Item 4 near-miss repair channel is
+ closed as a documented negative**. The discrete scan ran **1,140 LP trials** (190 each on n = 111,
+ 112, 134, 135, 159, 160) at K − 1e-8 from a loose (K + 0.01) state over axis/strip/diagonal/two-zone
+ templates at seven rational spinors and three shifts: **1,134 infeasible; six feasible (axis) with
+ exact overlap +1.00e-8, refused; 0 candidates; no C1–C4, no promotion**; score 22.208484395
+ (555/445), Item 5 not run. Report 126.
+
 **[corrected] in §2 below.** The compression statement is about the *frontier pose* of each band, not about
 `n = k² − 1`, and its operative content is: the largest square that fits that pose's free space is
 `0.9994–0.9999` of a cell, i.e. every void in it is a squashed unit cell.

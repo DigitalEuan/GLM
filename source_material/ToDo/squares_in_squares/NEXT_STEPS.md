@@ -711,3 +711,16 @@ own extent) is confirmed jammed — the SLP reduces the total but worsens the ma
 3. **Checkpoints are fixed.** Every future solver batch writes `solver_state_163b_<n>.json`; run the
    conversion test on all five rows before spending a long budget on any one.
 
+## Run 174 (2026-12-02) — the repair channel is closed; the template scan is a negative
+
+1. **Item 4 is closed, not deferred.** The near-miss fails the unperturbed anchor SLP, the 12-trial
+   collective-move stop-gate (best residual 5.788e-3 vs 1e-9), and the growth phase's +1.11e-2
+   certificate. Reopening it requires a zero-overlap construction, not a projection or a local move.
+2. **The discrete template scan is a negative for the tested family.** 1,140 fixed-angle LP trials on
+   n = 111/112/134/135/159/160 at K − 1e-8: 1,134 LP-infeasible; the six feasible points are the axis
+   relaxation with exact overlap +1.00e-8, refused by the gate. The translation-only LP cannot spend
+   the compression as anything but penetration from these templates.
+3. **What remains is constructive.** A from-scratch two-zone/tilted-strip layout with zero-overlap
+   slack at the target side, then the fixed-angle LP only as a finisher. Do not re-run the same
+   rotation/shift sweep.
+

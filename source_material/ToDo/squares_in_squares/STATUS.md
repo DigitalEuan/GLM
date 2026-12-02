@@ -959,3 +959,17 @@ both above the delivered 11.8007937288 / 11.9760483858, so C1 fails at the targe
 No promotion; `submission.csv` and the root `WHITEBOARD.md` untouched; Item 5 not run. Score
 **22.208484395** (555 beats, 445 grid ties). Report: `125-BOUNDED-ITEM4-CONVERSION-127-132.md`.
 
+**Run 174 (2026-12-02) — jam-escape stop-gate refused; discrete template scan refused.** The n = 127
+near-miss stop-gate (`scripts/jam_escape_gate.py`) ran 12 deterministic collective trials — cluster
+rotations ±0.02/0.05/0.10 rad, cluster shifts, and ±0.03 rad relief on the ten deepest pairs — each
+followed by the no-growth anchor SLP at the delivered side 11.8007937288. The best residual was
+**5.788e-3** (cluster10 shift +0.005), the rotations made it worse (4.1e-2…4.4e-1), and **no trial
+legalized**; the batch used 9.9 s of its 90 s cap, so no exact SAT or C1–C4 was entered. With run
+173's anchor failure, the **Item 4 near-miss repair channel for n = 127/132/228 is closed as a
+documented negative**. The discrete scan (`scripts/discrete_scan.py`) ran **1,140 fixed-angle LP
+trials** (190 each on n = 111, 112, 134, 135, 159, 160) at L = K − 1e-8 from a loose (K + 0.01) state,
+over axis / strip / diagonal / two-zone templates at seven rational spinors t = p/q and three seam
+shifts: **1,134 LP-infeasible, six feasible (axis only) with exact-gate overlap +1.00e-8 refused, 0
+candidates**. No promotion; score **22.208484395** (555 beats, 445 grid ties); `submission.csv` and
+`WHITEBOARD.md` untouched; Item 5 not run. Report: `126-JAM-ESCAPE-GATE-AND-DISCRETE-LP-SCAN.md`.
+
