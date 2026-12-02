@@ -729,9 +729,10 @@ own extent) is confirmed jammed — the SLP reduces the total but worsens the ma
 1. **The constructor exists and is exact.** `parametric_tiling.py` builds the five named families from
    scratch in Fractions, with analytic bboxes; selftest 8/8. It is the instrument to extend, not a
    failed probe.
-2. **The families tie at best.** 6.49M constructions over 509 band rows: 0 grid beats, 0 delivered
-   beats; best margins K+2.6e-2…K+0.52. The sub-K gap is not reachable by block+strip or corner-diamond
-   geometry (`c+s ≥ 1`).
+2. **The families tie at best.** 12.72M constructions over 509 band rows: 0 grid beats; the six rows
+   at L = K (n = 42, 56, 57, 72, 73, 74) beat the delivered side only by its 1.8e-9 render pad and were
+   not promoted. Best true margins are K+2.6e-2…K+0.52; the block+strip and corner-notch families reach
+   at best a tie because every strip has `c+s ≥ 1`.
 3. **The remaining open ties need a non-parametric rearrangement.** Do not re-run A–F sweeps; the next
    constructive idea must leave the axis-block-plus-strip model (e.g. a true multi-domain staggered
    lattice with two independent seam directions), or the band stays closed.

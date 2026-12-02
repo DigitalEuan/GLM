@@ -86,9 +86,11 @@
 **Run 175 (2026-12-02) — from-scratch parametric tilings, zero beats.** `scripts/parametric_tiling.py`
 constructs exact-Fraction axis-block + rational-spinor-strip families (A/C/D/E/G/O, plus a bounded
  staggered F) with integer-exact bboxes and zero overlap by construction; selftest **8/8**. The sweep
- enumerated **6,101,756** main + **389,655** staggered constructions across **509** rows of the
- r = K²−n ∈ 5..26 band: **0 grid beats, 0 delivered-side beats**. Best: ties at K (n = 5, 10, 11, 17,
- 26, 37, 50); K = 11..14 margins +2.76e-2…+2.58e-2; from K = 22 the corner diamond gives K+0.5166571.
+ enumerated **12,326,500** main (A–I, including the true two-zone L-channel H and the corner-notched
+ I) + **389,655** staggered constructions across **509** rows of the r = K²−n ∈ 5..26 band: **0 grid
+ beats**. Best: ties at K (n = 5, 10, 11, 17, 26, 37, 50; I ties K = 7..9); six rows (n = 42, 56, 57,
+ 72, 73, 74) reach L = K and beat the delivered side only by its 1.8e-9 render pad, not promoted;
+ K = 11..14 margins +2.76e-2…+2.58e-2; from K = 22 the corner diamond gives K+0.5166571.
  No C1–C4, no promotion; score 22.208484395 (555/445); Item 5 not run. Report 127.
 
 **[corrected] in §2 below.** The compression statement is about the *frontier pose* of each band, not about

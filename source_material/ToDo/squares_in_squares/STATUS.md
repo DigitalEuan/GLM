@@ -977,11 +977,13 @@ candidates**. No promotion; score **22.208484395** (555 beats, 445 grid ties); `
 `scripts/parametric_tiling.py` constructs exact-Fraction layouts from axis blocks and tilted strips at
 primitive rational spinors (`p<q≤30`, `d=p²+q²`) with integer-exact bounding boxes and zero overlap by
 construction; the exact `qsqrt2` gate confirms every emitted layout and `--selftest` passes **8/8**
-(including n = 5 at 2.707106782 < 3 and n = 10 at 3.707106783 < 4). The sweep enumerated **6,101,756**
-main-family constructions (A/C/D/E/G/O) plus **389,655** staggered two-strip constructions (F) over
+(including n = 5 at 2.707106782 < 3 and n = 10 at 3.707106783 < 4). The sweep enumerated **12,326,500**
+main-family constructions (A/C/D/E/G/H/I/O) plus **389,655** staggered two-strip constructions (F) over
 **509** rows of the r = K²−n ∈ 5..26 band in n ≤ 1000: **0 rows beat the grid and 0 beat the delivered
-side**. The best the families reach is a tie at K (n = 5, 10, 11, 17, 26, 37, 50); for K = 11..14 the
-margin is +2.76e-2…+2.58e-2, and from K = 22 it is the corner diamond's K + 0.5166571. No C1–C4 was
+side**. The best the families reach is a tie at K (n = 5, 10, 11, 17, 26, 37, 50, and I ties K = 7..9 at
+n = 37/50/65); six rows (n = 42, 56, 57, 72, 73, 74) reach L = K and beat the delivered side only by
+the CSV's 1.8e-9 render pad, so they are not promoted. For K = 11..14 the margin is +2.76e-2…+2.58e-2,
+and from K = 22 it is the corner diamond's K + 0.5166571. No C1–C4 was
 entered; no promotion; score **22.208484395** (555 beats, 445 grid ties); `submission.csv` and
 `WHITEBOARD.md` untouched; Item 5 not run. Report: `127-FROM-SCRATCH-PARAMETRIC-TILINGS.md`.
 

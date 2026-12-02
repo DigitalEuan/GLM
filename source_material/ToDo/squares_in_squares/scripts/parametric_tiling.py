@@ -149,6 +149,39 @@ def layouts():
                                 yield ("G", (p, q, a, b, m2, e), n,
                                        max(a * den + m2 * cn + sn + e * den,
                                            b * den + m2 * sn + cn + e * den), den)
+                            # H: true two-zone L-channel, rectangular far block
+                            for e in (1, 2, 3):
+                                for f in (1, 2, 3):
+                                    mh = n - ab - e * f
+                                    if mh < 1 or mh > 2 * K + 4:
+                                        continue
+                                    yield ("H", (p, q, a, b, mh, e, f), n,
+                                           max(a * den + mh * cn + sn + e * den,
+                                               b * den + mh * sn + cn + f * den), den)
+    # I: corner-notched block + corridor + far block
+    for p in range(1, QMAX):
+        for q in range(p + 1, QMAX + 1):
+            if math.gcd(p, q) != 1:
+                continue
+            den, cn, sn = p * p + q * q, q * q - p * p, 2 * p * q
+            for K in range(5, KMAX + 1):
+                for r in range(5, 27):
+                    n = K * K - r
+                    if n < 1 or n > NMAX:
+                        continue
+                    a = K - 1
+                    for k in (1, 2, 3):
+                        if a - k < 1:
+                            continue
+                        A = a * a - k * k
+                        for e in (1, 2, 3):
+                            m = n - A - e * e
+                            if m < 1 or m > 2 * K + 4:
+                                continue
+                            yield ("I", (p, q, a, k, m, e), n,
+                                   max(a * den,
+                                       (a - k) * den + m * cn + sn + e * den,
+                                       (a - k) * den + m * sn + cn + e * den), den)
     # O: the corner diamond (a x a block with the top-right cell removed + 1)
     for p in range(1, QMAX):
         for q in range(p + 1, QMAX + 1):
@@ -184,6 +217,26 @@ def build(fam, prm, n):
         base = block(a, b) + strip_top(a, b, m, c, s)
         y0 = Q(b) + m * s + c
         base += [(Q(2 * i + 1, 2), y0 + Q(2 * j + 1, 2), Q(1), Q(0))
+                 for j in range(e) for i in range(e)]
+        cells = base
+    elif fam == "H":
+        a, b, m, e, f = prm[2], prm[3], prm[4], prm[5], prm[6]
+        h = (c + s) / 2
+        base = block(a, b)
+        base += [(Q(a) + h + i * c, Q(b) + h + i * s, c, s) for i in range(m)]
+        x0, y0 = Q(a) + m * c + s, Q(b) + m * s + c
+        base += [(x0 + Q(2 * i + 1, 2), y0 + Q(2 * j + 1, 2), Q(1), Q(0))
+                 for j in range(f) for i in range(e)]
+        cells = base
+    elif fam == "I":
+        a, k, m, e = prm[2], prm[3], prm[4], prm[5]
+        h = (c + s) / 2
+        base = [q0 for q0 in block(a, a)
+                if not (q0[0] >= Q(2 * (a - k) + 1, 2) and q0[1] >= Q(2 * (a - k) + 1, 2))]
+        x0, y0 = Q(a - k), Q(a - k)
+        base += [(x0 + h + i * c, y0 + h + i * s, c, s) for i in range(m)]
+        xe, ye = x0 + m * c + s, y0 + m * s + c
+        base += [(xe + Q(2 * i + 1, 2), ye + Q(2 * j + 1, 2), Q(1), Q(0))
                  for j in range(e) for i in range(e)]
         cells = base
     elif fam == "G":
@@ -328,9 +381,10 @@ def selftest():
     # 1. every family's emitted layout is exactly non-overlapping
     cases = [("A", (1, 2, 2, 2, 1)), ("C", (1, 2, 2, 2, 1)),
              ("D", (1, 2, 2, 2, 1, 2)), ("E", (1, 2, 2, 2, 1, 2)),
-             ("O", (1, 2, 2))]
+             ("G", (1, 2, 2, 2, 1, 2)), ("H", (1, 2, 2, 2, 1, 2, 3)),
+             ("I", (1, 2, 3, 1, 1, 1)), ("O", (1, 2, 2))]
     for fam, prm in cases:
-        n = 5 if fam in ("A", "C") else (8 if fam in ("D", "E") else 4)
+        n = {"A": 5, "C": 5, "D": 8, "E": 8, "G": 8, "H": 7, "I": 8, "O": 4}[fam]
         cells = build(fam, prm, n)
         g = exact_gate(cells)
         print(f"  {fam} {prm}: N={len(cells)} L={float(g['L']):.9f} "
@@ -362,7 +416,7 @@ def selftest():
               f"(<3={g['L'] < 3}, <4={g['L'] < 4})")
         assert g["ok"] and g["L"] < (3 if n == 5 else 4)
         ok += 1
-    print(f"selftest: {ok}/8 PASS")
+    print(f"selftest: {ok}/11 PASS")
 
 
 def main():
