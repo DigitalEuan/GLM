@@ -944,13 +944,17 @@ Criterion 1 **strict** (`L ≤ L0`) and gates the 2e-10 render allowance as an e
 `render_floor` sub-check (`L ≤ L0 + 1e-12`, `--strict` disables it): n = 127 is strict False / floor
 True at 1.3e-15, n = 132 and n = 269 are strict True. Phase 2 now **bisects the side** after the
 growth LP (six fixed-angle centre LPs), so it reports the minimal legal side instead of the
-overshoot: the planted kicks fall from 1.8–2.0e-3 to **2.810028e-4 / 5.233878e-4 / 6.710343e-4**,
-and n = 228's near-miss from +3.087242e-2 to **+2.894273e-2**. `--accept` PASS, exit 0.
+overshoot: the planted kicks fall from 1.8–2.0e-3 to **2.566488e-4 / 5.708041e-4 / 6.125238e-4**,
+and the SLP now accepts on the total violation (the LP's objective) while the max stays the stop
+test. The near-miss is anchored in its own box first (`anchor`): n = 127 at 11.803136436 fails with
+max 2.466e-3 and total 3.932e-2; n = 132 at 11.981040627 fails with max 3.914e-3 and total 1.232e-1;
+n = 228 at 15.601289191 fails with max 8.217e-3. The near-miss basin is jammed, so the growth phase's
+larger side is not a target-anchor artefact. `--accept` PASS, exit 0.
 `solver_test163b.py` writes one checkpoint per row (`solver_state_163b_<n>.json`, no more overwriting
 `store["_state"]`) and takes `--hard`; a 180 s-capped regeneration produced n = 127 (E 4.793e-5,
 side_best 11.803136476, need +2.343e-3, closed **76.77%**) and n = 132 (E 2.960e-4, side_best
 11.981040869, need +4.992e-3, closed **48.17%**). At the world's side neither converts: n = 127
-certifies only at **11.811847778 (+1.105405e-2)** and n = 132 at **12.003329198 (+2.728081e-2)**,
+certifies only at **11.811907453 (+1.111372e-2)** and n = 132 at **12.002248398 (+2.620001e-2)**,
 both above the delivered 11.8007937288 / 11.9760483858, so C1 fails at the target and C2/C3 refuse.
 No promotion; `submission.csv` and the root `WHITEBOARD.md` untouched; Item 5 not run. Score
 **22.208484395** (555 beats, 445 grid ties). Report: `125-BOUNDED-ITEM4-CONVERSION-127-132.md`.
