@@ -5,7 +5,7 @@ the right rows. The first has a hard answer — `n = 118` at `11 - 1e-4` is **im
 second has a measured one: the ten-row list of runs 154–158 was aimed entirely at rows whose side is
 **proved** to be `k`, while the leader's advantage over us is not in those rows at all.
 
-Nothing was promoted and `submission.csv` is untouched; the score stands at **22.217428576** (554 beats,
+Nothing was promoted and `submission.csv` is untouched; the score stands at **22.217428576** (554 beats, *(at that time)*
 446 ties). But three stale facts were found and fixed, and the targeting instrument that stops this from
 happening again is now in the repo.
 

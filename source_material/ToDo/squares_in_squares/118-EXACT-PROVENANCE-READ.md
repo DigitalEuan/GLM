@@ -3,7 +3,7 @@
 **Run 162 · 1 December 2026 · status: audit complete, nothing promoted, score and submission untouched.**
 **Instruments:** `scripts/provenance_read.py` (new, `--selftest`), `scripts/exact_words.py` (run 151), `scripts/interval_verifier.py` (doc 72 §5), `scripts/true_geom.py`, `scripts/sqscore.py`, `scripts/record_guard.py`.
 **Ledger:** `workspace/push/provenance_read.json`.
-**Score:** 22.217428576, 554 / 1000 rows beating grid — unchanged and re-derived here from `submission.csv` alone.
+**Score:** 22.217428576, 554 / 1000 rows beating grid — unchanged and re-derived here from `submission.csv` alone. *(at that time)*
 
 ---
 

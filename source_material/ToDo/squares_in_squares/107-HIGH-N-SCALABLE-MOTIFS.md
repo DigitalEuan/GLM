@@ -18,7 +18,7 @@ A negative margin means the candidate is *above* the delivered side; a positive 
 near-zero margins are the point: they are the same construction on both sides of the comparison, and
 they agree to within the 12-decimal rendering noise of the CSV (row 5's side, for instance, is 1.3e-9
 away from its exact `2 + √2/2`). Nothing was promoted; `submission.csv` and root `WHITEBOARD.md` are
-untouched and the total stands at **22.217428576** (554 beats, 446 grid ties).
+untouched and the total stands at **22.217428576** (554 beats, 446 grid ties). *(at that time)*
 
 ---
 

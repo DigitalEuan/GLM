@@ -25,7 +25,7 @@ hint, and **every one of the five is refused by the same obstruction**. The verd
 2 of 110, refused, no sweep.
 
 **Nothing promoted.** `submission.csv` and root `WHITEBOARD.md` are untouched; the delivered total
-stands at **22.217428576** / 554 beats / 446 ties.
+stands at **22.217428576** / 554 beats / 446 ties. *(at that time)*
 
 ## 1. What was asked
 

@@ -27,11 +27,11 @@ had no rule mentioning beats at all. So the drift survived a green guard:
 
 | document | line | said | is |
 | --- | --- | --- | --- |
-| `README.md` | 48 | `Puzzles beating the plain grid \| **553 / 1000**` | **554 / 1000** |
+| `README.md`  (at that time) | 48 | `Puzzles beating the plain grid \| **553 / 1000**` | **554 / 1000** |
 | `STATUS.md` | 386 | same row, plus `Grid-tied \| 447` and `Total improvement \| −6.719613` | **554 / 1000**, 446, −6.720241 |
 | `STATUS.md` | 569 | same row | **554 / 1000** |
-| `REPRODUCE.md` | 6 | `553/1000 rows beating grid` | `554/1000 ...` |
-| `00-OVERVIEW.md` | 14 | `553/1000 rows beat grid` | `554/1000 ...` |
+| `REPRODUCE.md`  (at that time) | 6 | `553/1000 rows beating grid` | `554/1000 ...` |
+| `00-OVERVIEW.md`  (at that time) | 14 | `553/1000 rows beat grid` | `554/1000 ...` |
 
 **R3 (new).** A line that counts the beats must quote `sqscore.summarise()`'s own count when it is a
 *claim*: a markdown table row, a currency sentence, or a line that names the current score. A line that

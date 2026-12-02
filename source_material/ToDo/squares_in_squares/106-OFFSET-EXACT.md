@@ -14,7 +14,7 @@ replaces it with a decision, in exact arithmetic, over the **whole** legal domai
   in §4).
 
 Nothing was promoted: no candidate exists to promote, so C1–C4 was never entered, `submission.csv` and
-root `WHITEBOARD.md` are untouched, and the delivered total stands at **22.217428576** (554 beats, 446
+root `WHITEBOARD.md` are untouched, and the delivered total stands at **22.217428576** (554 beats, 446 *(at that time)*
 grid ties).
 
 Two defects in run 149's own framing were found while widening this run, and both are fixed below: its

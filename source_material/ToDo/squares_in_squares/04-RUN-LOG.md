@@ -1,7 +1,7 @@
 # Run Log — Condensed Ledger
 
 Full JSON ledgers: `download/run<N>_outcomes.json`. Current score:
-**22.217428576** (554/1000 rows beat grid; guarded by `sqscore.guard`, run 140).
+**22.209488272** (555/1000 rows beat grid; guarded by `sqscore.guard`, run 140).
 The table below is the run history: the 22.887471 figure it opens with is historical,
 superseded at run 47 by the audit re-score.
 
@@ -4227,7 +4227,7 @@ every non-degenerate spinor is priced out there and 90 degrees is forced; at
 
 **Verdict.** 0 promotable, nothing promoted, `submission.csv` and root
 `WHITEBOARD.md` untouched. The gain recorded this run is **0.000000000**: the
-delivered total stands at **22.217428576** (554 beats, 446 grid ties). The value is
+delivered total stands at **22.217428576** (554 beats, 446 grid ties). The value is *(at that time)*
 structural — two grains cannot do it, at any interface, for counts where the seam
 is worth less than the tilt — which points the next instrument at *many* short
 grain contacts (the delivered rows carry 2-9 orientation classes), not at a better
@@ -4349,7 +4349,7 @@ domains), which corrects doc 99 §9's carrier while keeping its mechanism and it
 
 No sparse-carrier constructor was written (it needs its own carrier spec, count law and controls).
 **Refused: the sweep. Promoted: nothing. `submission.csv` and root `WHITEBOARD.md` untouched; the
-delivered total stands at 22.217428576 (554 beats, 446 ties).**
+delivered total stands at 22.217428576 (554 beats, 446 ties).** *(at that time)*
 
 Checks: `shared_box --selftest` 9; `shared_box` entry test + census (0/110, 0/110); `tilt_audit
 --selftest` 8; `interleaved_boundary` 9; `twin_boundary` 5; `notch136`; `glm_plan` 5; `pure_slide`;
@@ -4413,7 +4413,7 @@ The band-restricted counter (one pass for the whole window), the offset-keyed co
 that early exit keep the 110-row sweep at **5 m 24 s** in `Q(√2)`.
 
 **Refused: the sweep. Promoted: nothing. `submission.csv` and root `WHITEBOARD.md` untouched; the
-delivered total stands at 22.217428576 (554 beats, 446 ties).** Doc 101.
+delivered total stands at 22.217428576 (554 beats, 446 ties).** Doc 101. *(at that time)*
 
 Checks: `seam_carrier --selftest` 9; `seam_carrier` entry test 2/110 (fail) + ledger; `shared_box
 --selftest` 9; `tilt_audit --selftest` 8; `interleaved_boundary` 9; `twin_boundary` 5; `notch136`;
@@ -4460,7 +4460,7 @@ gate now **authorises a sweep**, and the question it must ask is not "can the fa
 table" but "can it reach a row's count at a side below the delivered one" — the count law prunes it
 (`K ≈ √n`) and the independent splits cost one pass per `(K, kx)`, ~1.5 s per row at n ≈ 900. **No
 sweep ran in this visit; nothing promoted**: `submission.csv` and root `WHITEBOARD.md` untouched, the
-delivered total stands at **22.217428576** (554 beats, 446 ties). Doc 102.
+delivered total stands at **22.217428576** (554 beats, 446 ties). Doc 102. *(at that time)*
 
 
 ## Run 146 — 2026-11-26 — the beat probe: 0 beats in 949,243 trials, and the 48 was a counting defect
@@ -4497,7 +4497,7 @@ the delivered side *included* re-finds **19 / 19** ties at exactly their deliver
 below (same declarations as the entry test), so the search can find a tie and finds none lower.
 **The family only explains the table — 19 of 110 rows tied, 0 beaten — and only its symmetric part.**
 No candidate, so **C1–C4 was not entered**; `submission.csv` and root `WHITEBOARD.md` untouched; the
-delivered total stands at **22.217428576** (554 beats, 446 ties). Doc 103. **What this redirects:**
+delivered total stands at **22.217428576** (554 beats, 446 ties). Doc 103. **What this redirects:** *(at that time)*
 more translates per axis (`r` runs, `r−1` positive gaps — the law and the bed rule survive unchanged
 and this probe prices them), and a finer side law `a + b√2` for the 28 out-of-group rows. **Do not
 sweep this family:** its reach is 19 ties and none of its parameters moves a side down.
@@ -4531,7 +4531,7 @@ already returned 0 in 949,243 trials) searches 183 (row, side) windows and **124
 **19/19** ties at exactly their delivered side. **Extra translates buy no reach**: the gap shrinks as
 `r` grows and the block beds more of the carrier, so the count surface grows without the side
 falling. No candidate, so **C1–C4 was not entered**; `submission.csv` and root `WHITEBOARD.md`
-untouched; the delivered total stands at **22.217428576** (554 beats, 446 grid ties).
+untouched; the delivered total stands at **22.217428576** (554 beats, 446 grid ties). *(at that time)*
 
 **Run 148 (2026-11-26) — the carrier's ceiling: the whole surface swept, and the block's position
 spent.** Runs 145–147 *visited* the block-bedded carrier (19/110 reproduced, then 949,243 and 124,176
@@ -4556,7 +4556,7 @@ so the seam gap is under one unit and the block always beds cells — the least 
 forbid a shortcut: the reachable bed is **not an interval** (a symmetric declaration takes only even
 values, `{8, 10, 12}`) and it **steps by up to 4**, so offsets must be enumerated, not bisected.
 **No candidate, so C1–C4 was not entered**; `submission.csv` and root `WHITEBOARD.md` untouched; the
-delivered total stands at **22.217428576** (554 beats, 446 grid ties). Doc 105.
+delivered total stands at **22.217428576** (554 beats, 446 grid ties). Doc 105. *(at that time)*
 
 **Run 149 (2026-11-26) — the block's position decided, not sampled; and three run-148 claims
 corrected.** Run 148's third measurement was a *probe* (40 sides × 7×7 offsets × every declaration =

@@ -21,7 +21,7 @@ sys.path.insert(0, HERE)
 import packlib as P
 from cascade2 import bbox_wh, normalize
 
-SUB = "/home/z/my-project/workspace/submission"
+SUB = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + "/workspace/submission"
 
 def band_cells(state, Lnext):
     lox, loy, hix, hiy = bbox_wh(state)

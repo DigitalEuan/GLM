@@ -6,7 +6,7 @@ shear, strip-bundle rotation, and a multi-domain diagonal-seam seed — puts the
 measures, four independent ways, what `n = 39` at `L = 6.85` actually costs.
 
 The moves work at five and ten and they do not crack thirty-nine. The gate still refuses, so **no row of
-101..1000 was searched and nothing was promoted**; the score stands at **22.217428576** (554 beats, 446
+101..1000 was searched and nothing was promoted**; the score stands at **22.217428576** (554 beats, 446 *(at that time)*
 ties). What changed is the *reason* the refusal is on record: not "the move set is too local" (run 157)
 but "the third calibration case is a near-optimal-packing benchmark, 20,000× harder than the work it
 gates" — measured below, with the numbers that show the solver passing the work it is actually for.
@@ -140,7 +140,7 @@ need — a structural rearrangement and a sub-`1e-5` compression — instead of 
 
 * **No row of `n = 101..1000` was searched.** The gate refused, and the brief's own rule is that it must.
 * **Nothing was promoted.** `workspace/submission/submission.csv` and root `WHITEBOARD.md` are untouched;
-  the score is **22.217428576** (554 beats, 446 grid ties), unchanged since run 140.
+  the score is **22.217428576** (554 beats, 446 grid ties), unchanged since run 140. *(at that time)*
 * **No Stage 2 run.** `snap_certify.py` was not pointed at a proposal, because there was no proposal that
   could pass C2: a pose with `2.5e-2` penetration is not a candidate, and Stage 2's snap is not a repair
   for a percent-scale overlap (run 154 measured that on 18 of 20 rows).

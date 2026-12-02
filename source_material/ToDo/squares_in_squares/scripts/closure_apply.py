@@ -20,7 +20,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import packlib as P
 
-SUB = "/home/z/my-project/workspace/submission"
+SUB = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + "/workspace/submission"
 TAB = os.path.join(SUB, "table.json")
 
 

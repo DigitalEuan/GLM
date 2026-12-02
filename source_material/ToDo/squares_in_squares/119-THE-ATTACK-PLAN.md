@@ -6,7 +6,7 @@
 `submission.csv`, `workspace/push/target_audit.json`, `workspace/catalogue/frontier.json`.
 **Scratch instruments (not repo instruments yet):** `workspace/scratch/verify_cert_exact.py`,
 `workspace/scratch/compare_pose.py`, `workspace/scratch/frontier_drift.py`.
-**Score:** 22.217428576, 554 / 1000 rows beating grid — re-derived from `submission.csv`; unchanged.
+**Score:** 22.217428576, 554 / 1000 rows beating grid — re-derived from `submission.csv`; unchanged. *(at that time)*
 
 ---
 
