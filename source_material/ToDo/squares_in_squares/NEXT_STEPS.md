@@ -628,3 +628,25 @@ certificate.
 Score 22.823536149 → 22.819977568 (runs 26–27) → **22.645990613**
 (run 30); beats-grid 543; runs 31–32 unchanged (analysis, campaign
 null, recovery); submission.csv rebuilt and round-trip verified.
+
+---
+
+## Run 167 (2026-12-02) — the direction list, re-ranked
+
+Doc 121 reviews the data through n = 5000 and ranks the work that is left. The short form:
+
+1. **D1 — bank the 30 stale catalogue rows: +0.008891, certain.** The only certain gain; needs a
+   re-fetch and 30 gated promotions.
+2. **D2 — attack `r = 5..12` as a defect problem.** A row at `r ≤ 12` is a `K×K` grid missing `r` cells;
+   a record there is a pose that absorbs a 12-cell defect inside `K − ε`. Every family built so far
+   lives at `r ≥ 8√K + 21` and cannot reach the band. Start with one hand-built sentence at n = 111/112.
+3. **D3 — finish the certificate ledger.** 231 beat rows carry the frozen-angle certificate; the union
+   has not been re-tallied since the 27-row house import.
+4. **D4 — index by class census, target `c = 2` (109 rows) first.** Do not rank by `c`: the correlation
+   with depth is −0.32.
+5. **D5 — add the stabiliser/orbit check** before any enumeration (the defect class of runs 145–147).
+6. **D6 — every relaxation is a proposal; the exact gate decides.** Doc 121 §9d gives the theorem behind
+   the rule, not just the habit.
+
+Also: fix the `src` label on the 11 rows tagged `grid` that are not grid poses, and assert
+`src == "grid" ⇒ every angle 0` in `record_guard`.

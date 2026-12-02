@@ -323,3 +323,13 @@ python3 scripts/symmetry_audit.py      # D4 census + SAT measures (122s)
 python3 scripts/p1p_insert31.py         # P1' at 356/395/355 (null, 17 cells)
 python3 scripts/deliver31.py            # this run's deliverables
 ```
+
+## A24. Run 167: the 5,000-row review
+
+```bash
+python3 scripts/fivek_review.py --write   # ~3 s; prints §1–§5 of doc 121, writes workspace/push/fivek_review.json
+```
+
+Reads `workspace/submission/table.json` (n = 1..1000) and `workspace/push/extended_table_5000.json`
+(n = 1001..5000). Beat/tie is an exact `Fraction` decision at the 1e-8 margin; the axis test is exact
+`theta == 0.0`; the score is 40-digit `Decimal`; the class census is a 1e-9 screen and is labelled so.

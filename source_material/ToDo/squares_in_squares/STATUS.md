@@ -831,3 +831,24 @@ only explains the table — 19 of 110 tied, 0 beaten.** No candidate, so **C1–
 `submission.csv` and root `WHITEBOARD.md` untouched; the delivered total stands at **22.217428576** *(at that time)*
 (554 beats, 446 ties). Next: `r` runs per axis (same law, bigger count surface, priced by this probe)
 and a rational-`b` side law for the 28 out-of-group rows. **Do not sweep this family.**
+
+**Run 167 (2026-12-02) — the 5,000-row review.** `scripts/fivek_review.py` decomposes the delivered
+table exactly: **555 beats / 445 ties**, score **22.209488272** = **15.105728** (beats) + **7.103760**
+(ties), with all 445 ties axis-aligned and all 555 beats carrying at least two direction classes — so on
+this table `c = 1` ⇔ tie, and the forward half is a one-line area proof. The `r = K² − n` frontier is
+recomputed bucket for bucket against doc 114: `0/31` at `r = 0`, `19/19` at `r = 26`, **342/342** at
+`r ≥ 27`; the only difference is `r = 12`, 7/25 now against 6/25 then, the extra row being **n = 132**
+from the run-163 house import. The 1001..5000 window is a **construction census**, not a record table:
+4,000 rows, **805 beats**, **33 seeds → 772 closure rows** through **31 parents** (median run 23, longest
+59), every beat in the lower half of its band (`j ≤ k`), **0 of 1,972** upper-half rows constructed, sum
+depth 36.1851. The review groups the data five ways (status, `r`, class census, source lever,
+certification status), names five repeated failure causes (wrong object, wrong region, wrong tool,
+representation limit, instrument defect) and ranks six directions; the only certain gain on the board is
+**+0.008891** from 30 stale catalogue rows. It also records a live instrument gap: **11 rows labelled
+`grid` are not grid poses** (n = 90, 423, 465, 556, 604, 655, 707, 761, 818, 876, 936; 13–331 distinct
+angles), harmless to the score and not tested by `record_guard`. The attached division-history
+investigation is answered in full: it supplies the **class census** as a real grouping (perfect on
+beat/tie), a **theorem** that explains why every convex relaxation of the legal set failed (mixed-class
+flip graphs are not polytope graphs, and all 555 beats are mixed-class), and **no side law**; its fibre
+degree is a word-complex quantity and must not be used as a pose orbit count. No row changed,
+`submission.csv` untouched. Doc 121.
