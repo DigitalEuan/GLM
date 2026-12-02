@@ -159,14 +159,15 @@ max **898** at n = 998).
 |---|---:|---|
 | proved optimal (152 ties + 4 below-grid) | **156** | 114 |
 | imported exact certificates | 31 | 116, 163, 168–169 |
-| frozen-angle certificate union (max n = 496) | 201 valid + 31 imported = 232 | 118/119, 121 |
+| frozen-angle certificate union (max n = 534) | 213 valid + 31 imported = 244 | 118/119, 121, 122 |
 | rational-spinor subfamily legal at own side (`q ≤ 1000`) | 453 (445 axis + 8 tilted) | 120 §8.2 |
 | one-band-above chain parents | 6 | 120 §8.3 |
 
 The open remainder is the 293 open ties (4.6029) plus the beat rows outside the current certificate
-union. The re-tally (`cert_tally.py`, D3) is **232 of 555**: 201 frozen-angle certificates still valid
-at the delivered side, plus 31 imported exact rows, disjoint. The other **323** beats rest on the decimal
-CSV alone. Doc 119's 231/554 was never a union with the 27 imports — those 27 were among the 231, and
+union. The re-tally (`cert_tally.py`, D3) is **244 of 555**: 213 frozen-angle certificates still valid
+at the delivered side (243 issued; 30 stale), plus 31 imported exact rows, disjoint. The other **311**
+beats rest on the decimal CSV alone. Run 170 added 12 certificates (the lowest-n open beats and the open
+`c = 2` rows) and re-rendered the 29 witnessed imports at 2e-10 (report 122). Doc 119's 231/554 was never a union with the 27 imports — those 27 were among the 231, and
 their certificates went stale when the house import moved their sides.
 
 ## 5. Methods, and what each actually yielded
@@ -181,7 +182,7 @@ their certificates went stale when the house import moved their sides.
 | Removal closure + L-extension | 18 + 18 rows in 1..1000; **772 rows above 1000 from 31 parents** | the multiplier, not the seed |
 | Chain (`chain3`) | 88 rows, exact staircase law | 414 staircase rows total; 6 one-band-above |
 | Exact gate | every shipped row; 500,500-row CSV round trip | the score is legal at all |
-| Frozen-angle certificate | 201 valid + 31 imported = 232 rows | proof coverage, no score |
+| Frozen-angle certificate | 213 valid + 31 imported = 244 rows | proof coverage, no score |
 | Rational-spinor subfamily | 453/1000 | a construction class, no promotion |
 
 **Every score move since run 9 has been an import.** No analytic family, carrier, solver or search has
@@ -346,14 +347,15 @@ right first step is one hand-built sentence at n = 111 or 112, certified, not an
 proof that no shear absorbs fewer than `8√K + 21` cells — which would close the band and move the target
 upward.
 
-**D3 — Finish the certificate ledger.** Re-tallied after runs 168–169 (`cert_tally.py`, ledger
-`workspace/push/cert_tally.json`): **232 of 555** beats carry a certificate — **201** frozen-angle
-certificates still valid at the delivered side, plus **31** imported exact rows, disjoint (the 30 stale
-frozen certificates are exactly the rows the imports replaced: the 26 house rows, n = 179, 202, 263 and
-n = 260). **323** beats rest on the decimal CSV. Max certified n = **496** (frozen), 332 (imported). The
-old "231 + 27, 324 rest" framing double-counted the imports: the 27 were among the 231, so the union was
-232 and the rest 323. Extending the union is a certainty gain (C1/C3), not a score gain. Cost: moderate;
-the instrument exists (`frozen_opt`, `snap_certify`, `pythagorean_certify`).
+**D3 — Finish the certificate ledger.** Re-tallied after run 170 (`cert_tally.py`, ledger
+`workspace/push/cert_tally.json`): **244 of 555** beats carry a certificate — **213** frozen-angle
+certificates still valid at the delivered side (243 issued; 30 stale), plus **31** imported exact rows,
+disjoint (the 30 stale frozen certificates are exactly the rows the imports replaced: the 26 house rows,
+n = 179, 202, 263 and n = 260). **311** beats rest on the decimal CSV. Max certified n = **534**
+(frozen), 332 (imported). Run 170 certified a declared 12-row tranche (`frozen_opt --rows`: the lowest-n
+open beats 419–423, 457 and the open c = 2 rows 486, 489, 493, 530, 531, 534), 12/12. Extending the
+union is a certainty gain (C1/C3), not a score gain. Cost: one LP per row, 6–12 s; the instrument exists
+(`frozen_opt --rows`, `snap_certify`, `pythagorean_certify`).
 
 **D4 — Index by census and use it to choose targets.** Add `(c, e, M, F)` to the row ledger; target the
 109 two-class rows first (smallest mixed object), then `c = 3` (24 rows). Do **not** rank by `c`: the

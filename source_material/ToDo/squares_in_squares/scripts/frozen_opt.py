@@ -117,18 +117,29 @@ def selftest(per: dict) -> int:
     return 0
 
 
-def run(top: int, max_n: int, min_n: int = 1, write: bool = True) -> int:
+def run(top: int, max_n: int, min_n: int = 1, write: bool = True,
+        only=None) -> int:
     per = SQ.load()
     SQ.guard(per, quiet=True)
     with open(CENSUS) as f:
         census = json.load(f)
-    cand = [r for r in census["rows"]
-            if r["beat"] and min_n <= r["n"] <= max_n]
-    cand.sort(key=lambda r: -r["head"])
-    slice_rows = cand[:top]
-    band = f"n <= {max_n}" if min_n <= 1 else f"{min_n} <= n <= {max_n}"
-    print(f"slice: the {len(slice_rows)} beating rows with the most head, "
-          f"{band} (of {len(cand)} eligible)")
+    if only:
+        want = set(only)
+        slice_rows = [r for r in census["rows"] if r["n"] in want]
+        missing = want - {r["n"] for r in slice_rows}
+        assert not missing, sorted(missing)
+        assert all(r["beat"] for r in slice_rows), "--rows names a tie"
+        slice_rows.sort(key=lambda r: r["n"])
+        min_n, max_n = min(want), max(want)
+        band = f"declared rows {min_n}..{max_n}"
+    else:
+        cand = [r for r in census["rows"]
+                if r["beat"] and min_n <= r["n"] <= max_n]
+        cand.sort(key=lambda r: -r["head"])
+        slice_rows = cand[:top]
+        band = f"n <= {max_n}" if min_n <= 1 else f"{min_n} <= n <= {max_n}"
+    print(f"slice: {len(slice_rows)} beating rows, {band} "
+          f"(of {len(slice_rows) if only else len(cand)} eligible)")
     print(f"{'n':>5} {'head':>9} {'L0':>11} {'certified':>9} {'s':>6}  verdict")
     out = {"rows": []}
     n_cert = 0
@@ -168,8 +179,10 @@ def run(top: int, max_n: int, min_n: int = 1, write: bool = True) -> int:
     for r in out["rows"]:
         merged[r["n"]] = r
     slices = [s for s in slices
-              if (s.get("min_n") or 1, s.get("max_n")) != (min_n, max_n)]
+              if (s.get("min_n") or 1, s.get("max_n"), s.get("rows")) !=
+              (min_n, max_n, sorted(only) if only else None)]
     slices.append({"min_n": min_n, "max_n": max_n, "top": top,
+                   "rows": sorted(only) if only else None,
                    "tried": len(slice_rows), "certified": n_cert,
                    "seconds_total": round(sum(r["seconds"]
                                              for r in out["rows"]), 1)})
@@ -193,9 +206,13 @@ def run(top: int, max_n: int, min_n: int = 1, write: bool = True) -> int:
 
 
 def _args(argv):
-    top, max_n, min_n, write = 12, 150, 1, True
+    top, max_n, min_n, write, only = 12, 150, 1, True, None
     i = 0
     while i < len(argv):
+        if argv[i] == "--rows" and i + 1 < len(argv):
+            only = [int(x) for x in argv[i + 1].split(",") if x.strip()]
+            i += 2
+            continue
         if argv[i] == "--top" and i + 1 < len(argv):
             top = int(argv[i + 1]); i += 2; continue
         if argv[i] == "--max-n" and i + 1 < len(argv):
@@ -205,15 +222,15 @@ def _args(argv):
         if argv[i] == "--no-write":
             write = False
         i += 1
-    return top, min_n, max_n, write
+    return top, min_n, max_n, write, only
 
 
 def main() -> int:
     per = SQ.load()
     if "--selftest" in sys.argv:
         return selftest(per)
-    top, min_n, max_n, write = _args(sys.argv[1:])
-    return run(top, max_n, min_n, write)
+    top, min_n, max_n, write, only = _args(sys.argv[1:])
+    return run(top, max_n, min_n, write, only)
 
 
 if __name__ == "__main__":

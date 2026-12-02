@@ -14,10 +14,10 @@
 
 | claim | verdict | source |
 | --- | --- | --- |
-| score `22.217428576`, 554 rows below `ceil(√n)` | confirmed (re-checked after the run-140 n = 90 promotion; was `22.218056945`, 553) | `sqscore.py` `guard()` |
-| 446 rows tied to `L = k` (the standard grid), 30 bands `k = 3..32` | confirmed (446 includes n = 1; 445 at n >= 2; row 90 left the grid ties when it was promoted in run 140; 30 frontier bands, band 32 clamped at n = 1000). Run 159 splits them: **152 rows are locked by proof** (`r <= 4` or a proved case, `2.5008` of score) and **293 are open** (`4.6029`) | doc 75 §2, run 115, doc 114 §2 |
-| 303 tied / 21 ahead / 0 behind the Squares Project catalogue | **[corrected in run 159]** the 0-behind reading was true of the September snapshot. Against the catalogue retrieved 2026-11-27 we are **21 ahead, 273 tied, 30 behind**, worth `+0.008891` of score; the import list is `workspace/push/target_audit.json` | doc 114 §3, `workspace/catalogue/frontier.json` |
-| 552 rows hold standalone zero-clearance `galois-certificate/1` proofs | confirmed (552 of 554 beaten rows certified; the promoted row 90 carries the project's exact rational certificate instead, re-verified by `import_n090.py`) | `verify_certificates.py`, run 106 |
+| score `22.208484395`, 555 rows below `ceil(√n)` | confirmed (run 170, after the house and field imports of runs 159–170 and the 2e-10 re-render; was `22.217428576`, 554) | `sqscore.py` `guard()` |
+| 445 rows tied to `L = k` (the standard grid), 30 bands `k = 3..32` | confirmed (445 at n >= 2, after runs 140–170; 446 before the n = 90 promotion; row 90 left the grid ties when it was promoted in run 140; 30 frontier bands, band 32 clamped at n = 1000). Run 159 splits them: **152 rows are locked by proof** (`r <= 4` or a proved case, `2.5008` of score) and **293 are open** (`4.6029`) | doc 75 §2, run 115, doc 114 §2 |
+| the 30 catalogue rows whose published bound was above ours | **[corrected in run 170]** all 30 are imported and banked (26 in run 163, n = 179/202/263 in run 168, n = 260 in run 169); the 2026-11-27 ahead/tied/behind split is historical and must be re-fetched before it is quoted again | doc 121 D1, doc 122 §1 |
+| 244 rows hold standalone zero-clearance certificates | confirmed (244 of 555 beats: **213** frozen-angle certificates still valid at the delivered side + **31** imported exact rows, disjoint; the 30 frozen certificates that went stale are all rows now carrying an imported exact certificate) | `cert_tally.py`, run 170; doc 122 §3 |
 | 613 core decision functions, 0 float offenders | confirmed | `glm_wheels.py --audit` |
 | **"Grid-frontier rows (`n = k² − 1`) are uniformly compressed"** | **WRONG** — the frontier row of band k is `m* = k² − j*` with `j* = 18…26` at `k >= 21` (e.g. band 23: `m* = 509`, `j* = 20`; band 32: `m* = 998`, `j* = 26`). `n = k² − 1` is not a frontier row anywhere in the table | doc 75 §2 |
 | mixed rational spinors certify without a `Quad(d)` word | confirmed: axis + 3-4-5 + 5-12-13 passes the exact `field: "Q"` certificate and C2; `interval_verifier` has an exact `spin(c,s)` direction | `snap_certify` control 9, `interval_verifier` control 8, doc 117 |
@@ -26,6 +26,18 @@
 | Block45 / Block45Half / ridge beat the grid on 369 already-beaten counts, and come within `+0.0711` on n = 212, 242, 243, 244 | confirmed (0 of 444 unbeaten rows beaten; median deficit `+0.6066`) | doc 75 §6, `grid_families.py` |
 | `1e-9` face-squeeze saved `−7.89e-9`, `submission_candidate.csv` only | confirmed | run 108 |
 | fixed-box `3×3` (`6 → 7`) block swaps blocked by `s(7) = 3` | confirmed (short by `2.2e-5…8.9e-5`, proved impossible) | doc 75 §5, `block_swap.py` |
+
+**Run 170 (2026-12-02).** Three results, one score move.
+1. **Import re-render (D3A).** Every imported exact row with a witness (29) re-rendered at `1 + 2e-10`:
+   all pass the exact SAT, side gains **8.6e-9…1.36e-8** (> 1e-9), **+2.241e-8** of score; table/CSV D0
+   3.55e-15, channel 0/0. Score `22.208484417841 → 22.208484395432`.
+2. **D3 tranche (D3B).** 12 declared rows (the lowest-n open beats and the open `c = 2` rows) certified:
+   **12/12**; ledger **243** issued / **213** valid / 30 stale; union **244 of 555**, **311 rest**; max n
+   **534**.
+3. **D2 n = 111/112 defect.** The staircase word (`11² − 10`, exact) gates at exactly **11.0** — a tie,
+   not a beat; the mixed insert (n = 110 beat + one square, `c = 17`) is refused by **C1** at
+   **−3.6732e-2**. No promotion; the defect needs a lattice law for the tilted class, not a translation of
+   a tight pose. Report 122.
 
 **[corrected] in §2 below.** The compression statement is about the *frontier pose* of each band, not about
 `n = k² − 1`, and its operative content is: the largest square that fits that pose's free space is
@@ -39,8 +51,7 @@
 We are developing the **Geometric Language Machine (GLM)** and testing it on the 1,000-row *Squares in
 Squares* packing problem (`n = 1..1000` unit squares in a minimal square of side `L`). The Kaggle leaderboard
 score is a **public, falsifiable proof of progress — not a ceiling**: better packings exist, and our goal is to
-discover genuine geometric/algebraic structures that beat our current `22.217428576` baseline (`554` rows below `ceil(√n)`, `446` rows currently tied to the `L = k` standard grid; `30` bands `k = 3..32`; `303` tied
-and `21` ahead of the Squares Project catalogue, `0` behind).
+discover genuine geometric/algebraic structures that beat our current `22.208484395` baseline (`555` rows below `ceil(√n)`, `445` rows currently tied to the `L = k` standard grid; `30` bands `k = 3..32`; the 30 catalogue rows that were ahead are now imported, so the catalogue comparison awaits a re-fetch).
 
 ## 1. CORE OPERATING DEFINITION: "NO FLOATS" (GLM NATIVE WORK)
 - **What "No Floats" Means Here:** Any operation that introduces rounding drift **or** hides its reasoning

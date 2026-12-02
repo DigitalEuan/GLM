@@ -650,3 +650,18 @@ Doc 121 reviews the data through n = 5000 and ranks the work that is left. The s
 
 Also: fix the `src` label on the 11 rows tagged `grid` that are not grid poses, and assert
 `src == "grid" ⇒ every angle 0` in `record_guard`.
+
+---
+
+## Run 170 (2026-12-02) — D3 closed by a tranche, the defect put to the gate
+
+1. **D1 is complete.** All 30 catalogue rows are banked (26 in run 163; n = 179/202/263 in run 168;
+   n = 260 in run 169) and the 29 witnessed imports are re-rendered at 2e-10 (run 170, +2.241e-8).
+   The next catalogue comparison needs a fresh fetch; do not quote the 2026-11-27 split.
+2. **D3 tranche done.** 244 of 555 beats carry a certificate (213 frozen-valid + 31 imported); 311
+   rest. Next tranche: the remaining open `c = 2` rows (35 were open, 6 certified here) and the
+   lowest-n open beats. One LP per row, 6–12 s.
+3. **D2 is still open, and the board says why.** The n = 111 staircase word is an exact tie at 11.0;
+   the mixed insert fails C1 by 3.67e-2. The defect needs a *lattice law* for the tilted class (a
+   house163-style word), not a translation of a tight record. Do not sweep.
+

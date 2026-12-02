@@ -336,11 +336,33 @@
    "tried": 1,
    "certified": 1,
    "seconds_total": 15.9
+  },
+  {
+   "min_n": 419,
+   "max_n": 534,
+   "top": 12,
+   "rows": [
+    419,
+    420,
+    421,
+    422,
+    423,
+    457,
+    486,
+    489,
+    493,
+    530,
+    531,
+    534
+   ],
+   "tried": 12,
+   "certified": 12,
+   "seconds_total": 107.3
   }
  ],
  "summary": {
-  "rows": 231,
-  "certified": 231,
+  "rows": 243,
+  "certified": 243,
   "candidates": 0
  },
  "rows": [
@@ -2435,6 +2457,56 @@
    "verdict": "optimal (declared-axis, frozen angles)"
   },
   {
+   "n": 419,
+   "L0": 20.942682819164105,
+   "eps": 1e-06,
+   "self_feasible": true,
+   "certified": true,
+   "seconds": 10.46,
+   "head": 0.022542898135838096,
+   "verdict": "optimal (declared-axis, frozen angles)"
+  },
+  {
+   "n": 420,
+   "L0": 20.961293021876106,
+   "eps": 1e-06,
+   "self_feasible": true,
+   "certified": true,
+   "seconds": 7.58,
+   "head": 0.022203873548666223,
+   "verdict": "optimal (declared-axis, frozen angles)"
+  },
+  {
+   "n": 421,
+   "L0": 20.9745761177432,
+   "eps": 1e-06,
+   "self_feasible": true,
+   "certified": true,
+   "seconds": 7.04,
+   "head": 0.021607580941442578,
+   "verdict": "optimal (declared-axis, frozen angles)"
+  },
+  {
+   "n": 422,
+   "L0": 20.983570195483,
+   "eps": 1e-06,
+   "self_feasible": true,
+   "certified": true,
+   "seconds": 7.84,
+   "head": 0.020805461460081612,
+   "verdict": "optimal (declared-axis, frozen angles)"
+  },
+  {
+   "n": 423,
+   "L0": 20.993728477748103,
+   "eps": 1e-06,
+   "self_feasible": true,
+   "certified": true,
+   "seconds": 6.94,
+   "head": 0.02006338192226318,
+   "verdict": "optimal (declared-axis, frozen angles)"
+  },
+  {
    "n": 442,
    "L0": 21.535533909606,
    "eps": 1e-06,
@@ -2585,6 +2657,16 @@
    "verdict": "optimal (declared-axis, frozen angles)"
   },
   {
+   "n": 457,
+   "L0": 21.859831338203104,
+   "eps": 1e-06,
+   "self_feasible": true,
+   "certified": true,
+   "seconds": 11.21,
+   "head": 0.022136894998553744,
+   "verdict": "optimal (declared-axis, frozen angles)"
+  },
+  {
    "n": 485,
    "L0": 22.53553390961,
    "eps": 1e-06,
@@ -2595,6 +2677,16 @@
    "verdict": "optimal (declared-axis, frozen angles)"
   },
   {
+   "n": 486,
+   "L0": 22.53553390973,
+   "eps": 1e-06,
+   "self_feasible": true,
+   "certified": true,
+   "seconds": 6.13,
+   "head": 0.022184778358462873,
+   "verdict": "optimal (declared-axis, frozen angles)"
+  },
+  {
    "n": 487,
    "L0": 22.571428573340103,
    "eps": 1e-06,
@@ -2602,6 +2694,16 @@
    "certified": true,
    "seconds": 13.09,
    "head": 0.022737548668016184,
+   "verdict": "optimal (declared-axis, frozen angles)"
+  },
+  {
+   "n": 489,
+   "L0": 22.60660171971,
+   "eps": 1e-06,
+   "self_feasible": true,
+   "certified": true,
+   "seconds": 9.91,
+   "head": 0.02218729966373354,
    "verdict": "optimal (declared-axis, frozen angles)"
   },
   {
@@ -2622,6 +2724,16 @@
    "certified": true,
    "seconds": 6.34,
    "head": 0.023527190979222193,
+   "verdict": "optimal (declared-axis, frozen angles)"
+  },
+  {
+   "n": 493,
+   "L0": 22.7071067830981,
+   "eps": 1e-06,
+   "self_feasible": true,
+   "certified": true,
+   "seconds": 6.21,
+   "head": 0.022465427345959212,
    "verdict": "optimal (declared-axis, frozen angles)"
   },
   {
@@ -2652,6 +2764,36 @@
    "certified": true,
    "seconds": 15.9,
    "head": 0.022623747614897022,
+   "verdict": "optimal (declared-axis, frozen angles)"
+  },
+  {
+   "n": 530,
+   "L0": 23.535533907848,
+   "eps": 1e-06,
+   "self_feasible": true,
+   "certified": true,
+   "seconds": 10.87,
+   "head": 0.022297311019322256,
+   "verdict": "optimal (declared-axis, frozen angles)"
+  },
+  {
+   "n": 531,
+   "L0": 23.535533909734,
+   "eps": 1e-06,
+   "self_feasible": true,
+   "certified": true,
+   "seconds": 10.85,
+   "head": 0.021313368719733335,
+   "verdict": "optimal (declared-axis, frozen angles)"
+  },
+  {
+   "n": 534,
+   "L0": 23.606601721626,
+   "eps": 1e-06,
+   "self_feasible": true,
+   "certified": true,
+   "seconds": 12.27,
+   "head": 0.021453789701088036,
    "verdict": "optimal (declared-axis, frozen angles)"
   }
  ]
