@@ -74,6 +74,7 @@ sys.path.insert(0, HERE)
 
 import numpy as np  # noqa: E402
 
+import declp  # noqa: E402
 import snap_certify as SC  # noqa: E402
 
 Q = F
@@ -143,54 +144,90 @@ def rebase(cells, words):
 
 
 # ------------------------------------------------------------------ the core ---
-def jacobi(cells, th, iters=250, damp=1.0):
-    """Damped Jacobi on the four SAT axes, NO box: floats that propose, never decide."""
-    x = np.array([float(p[0]) for p in cells])
-    y = np.array([float(p[1]) for p in cells])
-    c, s = np.cos(np.asarray(th, dtype=float)), np.sin(np.asarray(th, dtype=float))
-    n = len(x)
-    iu = np.triu_indices(n, 1)
-    for _ in range(iters):
-        dx = x[iu[1]] - x[iu[0]]
-        dy = y[iu[1]] - y[iu[0]]
-        ux = np.stack([c[iu[0]], -s[iu[0]], c[iu[1]], -s[iu[1]]])
-        uy = np.stack([s[iu[0]], c[iu[0]], s[iu[1]], c[iu[1]]])
-        t = dx * ux + dy * uy
-        gap = (np.abs(t)
-               - 0.5 * (np.abs(ux * c[iu[0]] + uy * s[iu[0]])
-                        + np.abs(ux * -s[iu[0]] + uy * c[iu[0]]))
-               - 0.5 * (np.abs(ux * c[iu[1]] + uy * s[iu[1]])
-                        + np.abs(ux * -s[iu[1]] + uy * c[iu[1]])))
-        k = np.argmax(gap, axis=0)
-        best = gap[k, np.arange(len(k))]
-        bad = best < 0
-        if not bad.any():
-            break
-        pen = -best[bad]
-        qx = ux[k, np.arange(len(k))][bad]
-        qy = uy[k, np.arange(len(k))][bad]
-        sg = np.where(t[k, np.arange(len(k))][bad] >= 0, 1.0, -1.0)
-        st = 0.5 * damp * pen
-        ax, ay = np.zeros(n), np.zeros(n)
-        np.add.at(ax, iu[0][bad], -sg * st * qx)
-        np.add.at(ay, iu[0][bad], -sg * st * qy)
-        np.add.at(ax, iu[1][bad], sg * st * qx)
-        np.add.at(ay, iu[1][bad], sg * st * qy)
-        x, y = x + ax, y + ay
-    return [(float(x[i]), float(y[i])) for i in range(n)]
+def qp_project(cells, th, weights=(1e2, 1e4, 1e6), iters=300):
+    """Two-sided least-squares projection onto the contact set.
 
+    Minimise  ||x - x0||^2 + w * sum(max(0, -gap)^2)  over the centres, anchored at the pose it was
+    handed, by L-BFGS with an analytic gradient and w continued upward.  Unlike a one-way separation this
+    may PULL cells together as well as push them apart, which is exactly what recovering a tight pose
+    needs: the anchor makes the nearest legal arrangement a minimum rather than a direction it cannot
+    move in.  Floats only — it proposes centres; the exact gate decides.
+    """
+    from scipy.optimize import minimize
+
+    n = len(cells)
+    x0 = np.array([[float(p[0]), float(p[1])] for p in cells]).ravel()
+    c, s = np.cos(np.asarray(th, dtype=float)), np.sin(np.asarray(th, dtype=float))
+    lo, hi = np.triu_indices(n, 1)
+    ux = np.stack([c[lo], -s[lo], c[hi], -s[hi]])
+    uy = np.stack([s[lo], c[lo], s[hi], c[hi]])
+    hs = (0.5 * (np.abs(ux * c[lo] + uy * s[lo]) + np.abs(ux * -s[lo] + uy * c[lo]))
+          + 0.5 * (np.abs(ux * c[hi] + uy * s[hi]) + np.abs(ux * -s[hi] + uy * c[hi])))
+    col = np.arange(len(lo))
+
+    def fg(v, w):
+        x = v.reshape(n, 2)
+        dx = x[hi, 0] - x[lo, 0]
+        dy = x[hi, 1] - x[lo, 1]
+        t = dx * ux + dy * uy
+        gap = np.abs(t) - hs
+        k = np.argmax(gap, axis=0)
+        best = gap[k, col]
+        viol = best < 0
+        f = float(np.sum((v - x0) ** 2) + w * np.sum(best[viol] ** 2))
+        g = 2.0 * (v - x0)
+        if viol.any():
+            d = 2.0 * w * best[viol]                 # d(penalty)/d(gap), gap negative
+            qx = ux[k, col][viol]
+            qy = uy[k, col][viol]
+            sg = np.sign(t[k, col][viol])
+            gx, gy = np.zeros(n), np.zeros(n)
+            np.add.at(gx, lo[viol], -sg * d * qx)
+            np.add.at(gy, lo[viol], -sg * d * qy)
+            np.add.at(gx, hi[viol], sg * d * qx)
+            np.add.at(gy, hi[viol], sg * d * qy)
+            g[0::2] += gx
+            g[1::2] += gy
+        return f, g
+
+    v = x0.copy()
+    for w in weights:
+        v = minimize(fg, v, args=(w,), jac=True, method="L-BFGS-B",
+                     options={"maxiter": iters, "maxfun": iters * 2,
+                              "ftol": 1e-18, "gtol": 1e-14}).x
+    x = v.reshape(n, 2)
+    return [(float(x[i, 0]), float(x[i, 1])) for i in range(n)]
 
 GRID = 10 ** 12           # centres are re-snapped after every move: un-rounded, the rational
                           # displacements grow to astronomical denominators within ~50 steps and
                           # each worst-pair scan then takes seconds (measured, not feared).
 
 
-def separate(cells, words, steps=120, jac_iters=250):
-    """Exact worst-pair separation, no box.  -> (cells, ok, steps).  Moves are rational, then gridded."""
+def two_sided(cells, words, L_target, pad=1e-10):
+    """QP to feasibility, then retract into the target box with the fixed-angle LP.
+
+    The QP (anchor + overlap penalty) is the two-sided part: it can pull cells together.  It settles at
+    a legal pose of whatever side the penalty needs, so the LP then retracts the box — and the LP is
+    trustworthy here precisely because the pose handed to it is (nearly) legal, so its argmin-gap
+    declaration is the binding axis rather than the wrong one.  `pad` leaves the clearance the exact snap
+    needs; it costs 1e-10 of side, which is inside §10's 1e-9 budget.
+    """
     th = [math.atan2(float(s), float(c)) for c, s in words]
-    cells = [(Q(Decimal(repr(float(x)))), Q(Decimal(repr(float(y)))))
-             for x, y in jacobi(cells, th, jac_iters)]
-    margin = Q(1, 10 ** 10)          # keeps the pair clear after the 1e-12 re-snap
+    q = qp_project(cells, th)
+    xy = np.array([[a, b] for a, b in q])
+    thv = np.array(th)
+    for extra in (Q(1, 10 ** 9), Q(1, 10 ** 6)):
+        sol = declp.solve(xy, thv, float(Q(L_target) + extra), free=None, pad=pad)
+        if sol is not None:
+            return [(float(a), float(b)) for a, b in sol], True
+    return q, False
+
+
+def separate(cells, words, L_target, steps=60):
+    """Two-sided projection, then exact steps for the snap residual.  -> (cells, ok, steps)."""
+    proj, retracted = two_sided(cells, words, L_target)
+    cells = [(Q(Decimal(repr(float(x)))), Q(Decimal(repr(float(y))))) for x, y in proj]
+    margin = Q(1, 10 ** 11)
     for k in range(steps):
         w = SC.worst_pair(cells, words)
         if w is None:
@@ -211,7 +248,22 @@ def separate(cells, words, steps=120, jac_iters=250):
 def certify(n, cells, words, L_target, steps=120):
     """Separate, measure, translate, gate, certificate.  `certified` only if the verifier accepts."""
     L_target = Q(L_target)
-    cc, ok, k = separate(cells, words, steps)
+    # A pose that is already legal at the target must not be touched: inflation exactly zero.
+    g0 = gate(cells, words)
+    if g0["ok"] and extent(cells, words) <= L_target:
+        L2 = extent(cells, words)
+        cert = SC.certificate(cells, words, n, L2)
+        try:
+            summ = SC.VC.verify_certificate(cert)
+        except SC.VC.Failure:
+            summ = {"ok": False}
+        if summ["ok"]:
+            return {"n": n, "ok": True, "certified": True, "L_target": str(L_target),
+                    "L": str(L2), "inflation": str(_dec(L2 - L_target)),
+                    "legal_at_target": True, "min_side": str(L2), "steps": 0,
+                    "certificate": cert,
+                    "contact_slack": str(g0["clearance"]) if g0.get("clearance") is not None else None}
+    cc, ok, k = separate(cells, words, L_target, steps)
     if not ok:
         return {"n": n, "ok": False, "certified": False, "stage": "no-certificate",
                 "L_target": str(L_target), "why": "separation did not converge", "steps": k}
