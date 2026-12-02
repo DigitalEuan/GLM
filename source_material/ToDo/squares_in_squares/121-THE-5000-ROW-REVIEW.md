@@ -15,7 +15,7 @@ frontier is the band `r = 5..26` in `r = K² − n`; the 293 open ties are worth
 adds 4,000 rows, **805 beats, all produced by 33 seeds through the exact closure**, and no new phase:
 1,972 upper-half rows have no construction at all and 1,223 lower-half rows are untouched. The failures
 repeat in five ways — wrong object, wrong region, wrong tool, representation limit, instrument defect —
-and the catalogue's 30-row claim (**+0.008891**) was already 89 % banked by run 163 — 26 rows, 0.007940304 — so the residual run 168 banked is **0.001004**. The attached
+and the catalogue's 30-row claim (**+0.008891**) was already 89 % banked by run 163 — 26 rows, 0.007940304 — so the residual **0.001004** was banked by runs 168–169 (the three number-field rows and n = 260). The attached
 division-history investigation contributes one exact structural reading, one theorem that explains the
 repeated relaxation failures, and no side law.
 
@@ -158,14 +158,16 @@ max **898** at n = 998).
 | set | rows | doc |
 |---|---:|---|
 | proved optimal (152 ties + 4 below-grid) | **156** | 114 |
-| imported exact certificates | 27 | 116/118 |
-| frozen-angle certificate union (max n = 496) | 231 | 118/119 |
+| imported exact certificates | 31 | 116, 163, 168–169 |
+| frozen-angle certificate union (max n = 496) | 201 valid + 31 imported = 232 | 118/119, 121 |
 | rational-spinor subfamily legal at own side (`q ≤ 1000`) | 453 (445 axis + 8 tilted) | 120 §8.2 |
 | one-band-above chain parents | 6 | 120 §8.3 |
 
-The open remainder is the 293 open ties (4.6029) plus the beat rows outside the 231-row certificate
-union. Doc 119 records that union as 231 of 554 beats, so roughly 320 beat rows still rest on the decimal
-CSV alone; the union has not been re-tallied since the 27-row house import, and that re-tally is D3.
+The open remainder is the 293 open ties (4.6029) plus the beat rows outside the current certificate
+union. The re-tally (`cert_tally.py`, D3) is **232 of 555**: 201 frozen-angle certificates still valid
+at the delivered side, plus 31 imported exact rows, disjoint. The other **323** beats rest on the decimal
+CSV alone. Doc 119's 231/554 was never a union with the 27 imports — those 27 were among the 231, and
+their certificates went stale when the house import moved their sides.
 
 ## 5. Methods, and what each actually yielded
 
@@ -174,12 +176,12 @@ CSV alone; the union has not been re-tallied since the 27-row house import, and 
 | Source import — Mishapolk register (run 30) | 207 rows, verified bounds at all 1000 n | **−0.173983**, the largest move in the project |
 | Source import — house records (run 163) | 27 rows, exact certificates | **−0.007940304** (22.217428576 → 22.209488272) |
 | Source import — de Winter `n = 90` (run 140) | 1 row, exact rational certificate | **−0.000628** |
-| Catalogue re-read (run 159) | 30 rows where the published bound is above ours | 26 rows banked by run 163 (0.007940304); 3 field-stated rows banked by run 168 (0.001004); n = 260 below the C2 floor |
+| Catalogue re-read (run 159) | 30 rows where the published bound is above ours | 26 rows banked by run 163 (0.007940304); 4 rows banked by runs 168–169 (0.001003854); n = 260's run-163 refusal was a 1e-9-inflation artefact |
 | Analytic families — Göbel strip, diamond+staircase | 34 + 18 + 2 rows; 17 + 5 family finds | rows, not score moves |
 | Removal closure + L-extension | 18 + 18 rows in 1..1000; **772 rows above 1000 from 31 parents** | the multiplier, not the seed |
 | Chain (`chain3`) | 88 rows, exact staircase law | 414 staircase rows total; 6 one-band-above |
 | Exact gate | every shipped row; 500,500-row CSV round trip | the score is legal at all |
-| Frozen-angle certificate | 231 rows | proof coverage, no score |
+| Frozen-angle certificate | 201 valid + 31 imported = 232 rows | proof coverage, no score |
 | Rational-spinor subfamily | 453/1000 | a construction class, no promotion |
 
 **Every score move since run 9 has been an import.** No analytic family, carrier, solver or search has
@@ -223,7 +225,7 @@ count). A fifth is live and harmless today: **11 rows labelled `grid` are not gr
 angles. The label is stale, the score is unaffected, and `record_guard` does not test it. A one-line
 assertion (`src == "grid" ⇒ every angle 0`) would have caught it.
 
-**(f) The stale source.** 30 catalogue rows where the world improved after our snapshot, worth 0.008891 in all -- 26 already banked by run 163 (0.007940304), three field-stated rows banked by run 168 (0.001004), n = 260 below the C2 floor;
+**(f) The stale source.** 30 catalogue rows where the world improved after our snapshot, worth 0.008891 in all -- 26 already banked by run 163 (0.007940304), the other four banked by runs 168–169 (0.001003854: three number-field rows and n = 260, whose run-163 refusal was a render-inflation artefact, not a score floor);
 17 survey drifts between the PDF and the live table, 0 transcription errors. This is a *maintenance*
 failure, and it is the only certain gain on the board.
 
@@ -329,10 +331,11 @@ is not convex in general. The exact gate is not caution; for this class it is th
 
 ## 11. Direction, ranked
 
-**D1 — Bank the catalogue's residual. +0.001004, done (run 168).** No search, no new mathematics: 26
-of the 30 rows were already banked by run 163 (0.007940304, which this review had double-counted as
-unclaimed); run 168 banked the three number-field rows (n = 179, 202, 263) and n = 260 is below the
-1e-9 C2 floor. Falsifier: the live table no longer shows those improvements.
+**D1 — Bank the catalogue's residual. +0.001004, done (runs 168–169).** No search, no new mathematics:
+26 of the 30 rows were already banked by run 163 (0.007940304, which this review had double-counted as
+unclaimed); run 168 banked the three number-field rows (n = 179, 202, 263) and run 169 banked n = 260 at
+a 2e-10 render inflation (run 163's refusal was a side-margin miss, not a score floor). Falsifier: the
+live table no longer shows those improvements.
 
 **D2 — Attack `r = 5..12` as a defect problem, not a family problem.** A row at `r ≤ 12` is a `K×K` grid
 with `r` cells missing; a record there is a pose that absorbs a 12-cell defect inside `K − ε`. That is a
@@ -343,10 +346,14 @@ right first step is one hand-built sentence at n = 111 or 112, certified, not an
 proof that no shear absorbs fewer than `8√K + 21` cells — which would close the band and move the target
 upward.
 
-**D3 — Finish the certificate ledger.** 231 of 555 beats carry a frozen-angle certificate and 27 carry an
-imported exact one; 324 beating rows rest on the decimal CSV. Extending the union is a certainty gain
-(C1/C3), not a score gain, and it is the difference between a verified score and a legal file. Cost:
-moderate; the instrument exists (`snap_certify`, `pythagorean_certify`).
+**D3 — Finish the certificate ledger.** Re-tallied after runs 168–169 (`cert_tally.py`, ledger
+`workspace/push/cert_tally.json`): **232 of 555** beats carry a certificate — **201** frozen-angle
+certificates still valid at the delivered side, plus **31** imported exact rows, disjoint (the 30 stale
+frozen certificates are exactly the rows the imports replaced: the 26 house rows, n = 179, 202, 263 and
+n = 260). **323** beats rest on the decimal CSV. Max certified n = **496** (frozen), 332 (imported). The
+old "231 + 27, 324 rest" framing double-counted the imports: the 27 were among the 231, so the union was
+232 and the rest 323. Extending the union is a certainty gain (C1/C3), not a score gain. Cost: moderate;
+the instrument exists (`frozen_opt`, `snap_certify`, `pythagorean_certify`).
 
 **D4 — Index by census and use it to choose targets.** Add `(c, e, M, F)` to the row ledger; target the
 109 two-class rows first (smallest mixed object), then `c = 3` (24 rows). Do **not** rank by `c`: the
