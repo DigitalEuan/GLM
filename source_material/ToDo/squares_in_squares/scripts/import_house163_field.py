@@ -7,8 +7,10 @@ stated over an algebraic number field, not over Q: `side`, every centre
 coordinate and every spinor component is an element of `Q(alpha)`, written as a
 coefficient vector in the power basis `1, alpha, alpha^2, ...`, with `alpha` the
 real root of `minimal_polynomial` inside `isolating_interval`.  `n = 260` is
-rational and was refused on C2 by run 163 itself (its possible gain is 8.0e-10,
-below the 1e-9 floor); this script records that refusal instead of retrying it.
+rational and was refused by run 163 for a *side-margin* reason: its catalogue
+side is 1.2927e-8 below ours, but run 163's 1+1e-9 render inflation put the
+rendered side 2.733e-9 *above* ours, so C2 (a side margin, not a score floor)
+failed.  `bank_n260.py` re-renders it at 2e-10 and banks it.
 
 WHAT THIS ADDS.  `parse_witness` in `import_house163.py` refuses a field-stated
 file by design.  This script parses it, evaluates every field element at 100
@@ -202,13 +204,14 @@ def main() -> int:
         if "kind: algebraic-number-field" not in text:
             if n == 260:
                 rec = {"n": n, "applied": False, "src": "house163:n260",
-                       "why": "rational witness refused by run 163 on C2: possible "
-                              "gain 8.02e-10 (catalogue 1.29e-8 below our side over "
-                              "sqrt(260)) is below the 1e-9 floor"}
+                       "why": "rational witness; run 163's 1+1e-9 render inflation "
+                              "put the rendered side 2.733e-9 above ours (C2 is a "
+                              "side margin, not a score floor); banked separately "
+                              "by bank_n260.py at 2e-10"}
                 refused += 1
                 rows.append(rec)
-                print(f"  n={n:4d}: not field-stated; run 163's C2 refusal stands",
-                      flush=True)
+                print(f"  n={n:4d}: rational; run 163's C2 miss was inflation, "
+                      f"see bank_n260.py", flush=True)
             continue
 
         parsed = parse_field(path)

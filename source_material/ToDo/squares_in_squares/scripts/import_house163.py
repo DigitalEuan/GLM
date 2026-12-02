@@ -376,7 +376,7 @@ def main() -> int:
         else:
             refused += 1
             rec["why"] = (f"rendered illegal at {at}") if not ok else \
-                f"C2: gain {float(cur - side):.3e} <= 1e-9"
+                f"C2: side margin {float(cur - side):.3e} <= 1e-9"
         rows.append(rec)
         print(f"  n={n:4d}: {float(cur):.9f} -> {float(side):.9f}  "
               f"gain {float(gain):+.6f}  slack "
