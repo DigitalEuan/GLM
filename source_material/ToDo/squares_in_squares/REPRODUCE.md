@@ -2,8 +2,8 @@
 
 > **Snapshot note (2026-11-18):** The first verification block below is the
 > historical Run 15 chain. The canonical state represented by the latest run
-> records is Run 163: score **22.209488272** (rounded **22.209488**), with
-> 554/1000 rows beating grid — recompute it with `python3 scripts/sqscore.py`,
+> records is Run 168: score **22.208484418** (rounded **22.208484**), with
+> 555/1000 rows beating grid — recompute it with `python3 scripts/sqscore.py`,
 > which asserts those numbers. The Run 15/35/36 records remain in
 > `RECONCILIATION.md`.
 

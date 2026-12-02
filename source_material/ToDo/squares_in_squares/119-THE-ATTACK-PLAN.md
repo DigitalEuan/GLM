@@ -1,6 +1,6 @@
 # 119 — The attack plan: the gap is 0.029 % of side, and only one channel has ever paid
 
-**Run 163 · 2 December 2026 · status: executed; 27 rows promoted (score 22.209488272). The solver-test
+**Run 163 · 2 December 2026 · status: executed; 27 rows promoted (score at that time 22.209488272). The solver-test
 verdict in §7 is WITHDRAWN — it ran in the wrong units and mis-scored the criterion; see §8.**
 **Measured here:** the live frontier table (`packing/frontier/STATUS.md`), one published certificate
 (`packing/cases/register_candidates/think-4z8z-2026-11-23/certificates/n-127.cert`), the delivered
