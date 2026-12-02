@@ -912,9 +912,46 @@ projection with global-max angle acceptance (monotone in the worst overlap). Exa
 the 10-dp renders, full pair scans: **staircase −5.620326e-3 at 10.997** (pair 20/21, two cells of a
 full axis row), **insert −1.108732e-1 at 10.996783398** (pair 66/110), **tectonic −1.742315e-1
 (n = 111) and −2.151798e-1 (n = 112) at 11.6** (adjacent ribbon diamonds). At the staircase jam the
-angle pass accepted **0 rotations in 300 sweeps** — a torque-free local minimum. No collision-free
-state with L < 11 − 1e-8 exists, so no rational snap / Fraction repair was entered; no C1–C4 pass,
-no removal closure; `submission.csv` and the root `WHITEBOARD.md` untouched. Score stands at
+angle pass accepted **0 rotations in 300 sweeps** — a torque-free local minimum. **None of the four
+probed states is collision-free** at its target side (the minimum gaps above), so the run did not
+enter its rational snap / Fraction repair step; this measures the four probes, not the existence of a
+packing below 11. No C1–C4 pass, no removal closure; `submission.csv` and the root `WHITEBOARD.md`
+untouched. Score stands at
 **22.208484395** (555 beats, 445 grid ties). Run 170's two attempts are labelled probes in doc 122.
 Full report: `123-PHYSICAL-SHEAR-DEFECT-111.md`.
+
+**Run 172 (2026-12-02) — the regularizer passes; Item 4 refuses.** `scripts/regularize.py` was rebuilt
+around a joint (dx, dy, θ, dL) **trust-region SLP**: every pair with clearance < 5e-2 is linearised
+on its active axis in both centres, both angles and the container side, with all four walls; a
+movement penalty stops free full-trust-region jumps, the trust region halves when the recomputed
+worst violation fails to fall, and phase 1 fixes the target box before phase 2 grows it. The decisive
+detail is HiGHS's **1e-10 feasibility tolerance** — at its 1e-7 default both the SLP and the polish
+stall at exactly 1e-7, which doc 119 §12 recorded as finisher exhaustion. After the SLP the angles
+snap to rational spinors and one fixed-angle LP (centres + L, 1e-9 clearance where the box grew)
+clears the residual, with the exact Fraction worst-pair loop as the remainder. `--accept` **PASS,
+exit 0, 57 s**: n = 127 +1.798431e-3, n = 132 +1.970409e-3, n = 269 +1.960082e-3 kick costs, all
+three tight boxes refused, all intact. Criterion 1 now reads L ≤ L0 + 1e-12 (the 1e-12 rendering
+floor): the delivered n = 127 pose is −1.378e-10 illegal after the rational snap because run 170's
+2e-10 re-render moved its last digits, and the repair shaves 1.3e-15 instead of sitting at zero.
+**Item 4:** run 163b persisted only n = 228's best pose (`solver_state_163b.json` holds the last row
+only); at the world's side 15.5960431312 it certifies only at 15.626915 (+3.0872e-2), and at
+15.6012891947 or 15.6046 it does not certify (120 exact steps). No C1–C4 pass, no promotion;
+`submission.csv` and the root `WHITEBOARD.md` untouched; Item 5 was not run. Score stands at
+**22.208484395** (555 beats, 445 grid ties). Full report: `124-TRUST-REGION-REGULARIZER-AND-ITEM4.md`.
+
+**Run 173 (2026-12-02) — bounded Item 4 and the cleaned acceptance.** `regularize.py` now keeps
+Criterion 1 **strict** (`L ≤ L0`) and gates the 2e-10 render allowance as an explicitly named
+`render_floor` sub-check (`L ≤ L0 + 1e-12`, `--strict` disables it): n = 127 is strict False / floor
+True at 1.3e-15, n = 132 and n = 269 are strict True. Phase 2 now **bisects the side** after the
+growth LP (six fixed-angle centre LPs), so it reports the minimal legal side instead of the
+overshoot: the planted kicks fall from 1.8–2.0e-3 to **2.810028e-4 / 5.233878e-4 / 6.710343e-4**,
+and n = 228's near-miss from +3.087242e-2 to **+2.894273e-2**. `--accept` PASS, exit 0.
+`solver_test163b.py` writes one checkpoint per row (`solver_state_163b_<n>.json`, no more overwriting
+`store["_state"]`) and takes `--hard`; a 180 s-capped regeneration produced n = 127 (E 4.793e-5,
+side_best 11.803136476, need +2.343e-3, closed **76.77%**) and n = 132 (E 2.960e-4, side_best
+11.981040869, need +4.992e-3, closed **48.17%**). At the world's side neither converts: n = 127
+certifies only at **11.811847778 (+1.105405e-2)** and n = 132 at **12.003329198 (+2.728081e-2)**,
+both above the delivered 11.8007937288 / 11.9760483858, so C1 fails at the target and C2/C3 refuse.
+No promotion; `submission.csv` and the root `WHITEBOARD.md` untouched; Item 5 not run. Score
+**22.208484395** (555 beats, 445 grid ties). Report: `125-BOUNDED-ITEM4-CONVERSION-127-132.md`.
 

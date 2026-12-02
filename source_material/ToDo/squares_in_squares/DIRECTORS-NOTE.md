@@ -49,6 +49,27 @@
  plates are 10 tall; at the staircase jam the angle pass accepts **0 rotations** (torque-free). No
  candidate, no closure, score 22.208484395. Report 123.
 
+**Run 172 (2026-12-02) — Item 2 passes, Item 4 refuses.** `regularize.py --accept` exits 0 in 57 s.
+ The joint (dx, dy, dθ, dL) trust-region SLP over every pair with clearance < 5e-2 and all walls, at
+ HiGHS 1e-10 feasibility (its 1e-7 default was the §12 "finisher exhausted" stall), certifies the
+ planted 1e-3 kicks at **+1.798e-3 / +1.970e-3 / +1.960e-3** and refuses the 1e-2-tighter boxes. One
+ fixed-angle LP polish then clears the rational-snap residual, with exact Fraction worst-pair repair.
+ Criterion 1 now reads L ≤ L0 + 1e-12: run 170's 2e-10 re-render makes the delivered n = 127 snap
+ −1.378e-10 illegal and the repair shaves 1.3e-15. **Item 4:** run 163b persisted only n = 228's best
+ pose; at the world's side 15.596043 it certifies only at 15.626915 (+3.0872e-2), and it does not
+ certify at 15.601289 or 15.6046, so no C1–C4 pass, no promotion, and Item 5 is still not justified.
+ Report 124.
+
+**Run 173 (2026-12-02) — strict acceptance, bisected side, bounded Item 4.** Criterion 1 is strict
+ (L ≤ L0) with the 2e-10 render allowance as a named `render_floor` sub-check; phase 2 bisects the
+ side, cutting the planted kicks to **2.810028e-4 / 5.233878e-4 / 6.710343e-4** and n = 228's
+ overshoot from +3.087242e-2 to **+2.894273e-2**; `--accept` PASS. `solver_test163b.py` now saves
+ `solver_state_163b_<n>.json` per row and takes `--hard`; a 180 s-capped regeneration gives n = 127
+ (76.77% of its gap closed) and n = 132 (48.17%). Neither converts at the world's side: regularize
+ certifies n = 127 at **11.811847778 (+1.105405e-2)** and n = 132 at **12.003329198 (+2.728081e-2)**,
+ both above the delivered 11.8007937288 / 11.9760483858, so C1 fails at the target and C2/C3 refuse;
+ no promotion, Item 5 not run. Report 125.
+
 **[corrected] in §2 below.** The compression statement is about the *frontier pose* of each band, not about
 `n = k² − 1`, and its operative content is: the largest square that fits that pose's free space is
 `0.9994–0.9999` of a cell, i.e. every void in it is a squashed unit cell.

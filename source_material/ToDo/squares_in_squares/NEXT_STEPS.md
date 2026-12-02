@@ -682,3 +682,31 @@ Also: fix the `src` label on the 11 rows tagged `grid` that are not grid poses, 
    insertion; the next D2 attempt needs a global constructor (a house163-style word), not a local
    repair of an existing record.
 
+---
+
+## Run 172 (2026-12-02) — Item 2 passes, Item 4 answers one fifth
+
+1. **The regularizer is an instrument now.** `--accept` exits 0 on 127/132/269 in 57 s, kick costs
+   1.80e-3–1.97e-3 (budget 4e-3), tight boxes refused. If a future run reports the finisher
+   "exhausted", read the LP tolerance first: 1e-7 stalls at 1e-7, 1e-10 does not.
+2. **Item 4 is not answered.** Only n = 228's near-miss was saved; it does not convert at the world's
+   side (certifies at +3.09e-2). Before another solver batch, **save every best pose** — one JSON entry
+   per n — so the conversion test can run on all of them.
+3. **Item 5 stays blocked.** No near-miss converts at the target, so the 554-row sweep is still not
+   justified. The next useful run is a solver batch that persists all five best poses, then Item 4
+   again with the new regularizer.
+
+---
+
+## Run 173 (2026-12-02) — the conversion gap is 1e-2, not 1e-3
+
+1. **The regularizer is clean and does what it says.** `--accept` exits 0; the strict/floor split is
+   explicit; the bisection reports the minimal fixed-angle side. If a near-miss is a few 1e-3 illegal,
+   expect a certificate at a few 1e-4 above the target after a kick, but **not** after a solver
+   near-miss: n = 127 lands at +1.1e-2 and n = 132 at +2.7e-2.
+2. **The next 0.01 is a rearrangement, not a repair.** Node: the missing distance is one order of
+   magnitude larger than the kick regime. Item 5 stays blocked; the useful next object is a
+   constructor or a solver that reaches the target side, not another projection.
+3. **Checkpoints are fixed.** Every future solver batch writes `solver_state_163b_<n>.json`; run the
+   conversion test on all five rows before spending a long budget on any one.
+

@@ -104,9 +104,12 @@ state sits in a torque-free local minimum. The two failing pairs are instructive
 
 ## 4. Adjudication
 
-There is **no collision-free candidate with L < 11 − 1e-8**, so no rational snap
-and no Fraction repair were entered (the snap/repair path is implemented only for
-a collision-free pose). No candidate passes C1–C4; no removal closure was
+**None of the four probed states is collision-free**: the full-pair exact scans
+above return negative minimum gaps, so the run did not enter its rational snap /
+Fraction repair step (that step is defined only for a collision-free pose). This
+**measures the four probes, not the existence question** — it is not a proof
+that no packing of 111 or 112 unit squares fits below 11, only that these four
+constructions do not. No candidate passes C1–C4; no removal closure was
 triggered; `submission.csv` and the root `WHITEBOARD.md` are untouched. The score
 stands at **22.208484395** (555 beats, 445 grid ties).
 
@@ -116,7 +119,8 @@ with the exact gaps above recorded there and here.
 ## 5. Record and guards
 
 - New instrument: `scripts/shear_seam.py` (two solvers, four seeds, compression
-  ladder, pose dump). Discovery only — floats propose, the exact gate disposes.
+  ladder, pose dump, and `--scan` for the full-pair exact minimum). Discovery
+  only — floats propose, the exact gate disposes.
 - Docs: this file; doc 122's §4 probe note; `04-RUN-LOG.md` row 171; `STATUS.md`,
   `NEXT_STEPS.md`, `DIRECTORS-NOTE.md`.
 - Guards: `sqscore.py --guard`, `record_guard.py` (R4), `cert_tally.py`,
@@ -131,5 +135,18 @@ python3 scripts/shear_seam.py tectonic --iters 400 --side 11.6 --shrink 0.02
 python3 scripts/shear_seam.py tectonic --extra 1 --iters 400 --side 11.6 --shrink 0.02
 ```
 
-The pose dump is `/tmp/shear_pose_<mode>.json`; the exact scan above renders it
-at 10 dp and checks every pair in `Fraction` arithmetic.
+The pose dump is `/tmp/shear_pose_<mode>.json`. The four probe poses are committed
+at their measured sides under `workspace/push/shear_probe_poses/`, and the
+numbers in §2 are reproduced directly from them:
+
+```
+python3 scripts/shear_seam.py --scan workspace/push/shear_probe_poses/staircase_10997.json
+python3 scripts/shear_seam.py --scan workspace/push/shear_probe_poses/insert_1099678.json
+python3 scripts/shear_seam.py --scan workspace/push/shear_probe_poses/tectonic111_116.json
+python3 scripts/shear_seam.py --scan workspace/push/shear_probe_poses/tectonic112_116.json
+```
+
+`--scan` renders the dump exactly as the gate does (10 dp centres, 12 dp angle,
+`cos_dec`/`sin_dec`), checks every pair on all four axes in `Fraction`, and
+prints the full-pair minimum with its pair; it also prints `import_house163.verify`'s
+first refusal, which is not the minimum.
