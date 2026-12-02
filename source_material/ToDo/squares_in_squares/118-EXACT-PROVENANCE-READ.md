@@ -236,7 +236,8 @@ as well. No candidate was searched, no pose was re-solved, and nothing was promo
 `snap_certify`'s simultaneous relaxation, then a worst-pair closure with a 1e-9 bump, under a 20 s
 box), `word_judge` (a `Q` certificate built and re-verified by `verify_certificates`, `adjudicate`'s
 1e-8 beat, `interval_verifier` as the second judge, disagreement reported and never averaged), and
-`--census` with its ledger `workspace/push/pocket_word_census.json`.
+`--census` with its ledger `workspace/push/pocket_word_census.json` (`--census-reuse` runs the exact
+stages on a saved screen, which is what makes the sampling above repeatable in under a minute).
 
 Convention, and the debugging pass it cost: the third column is the angle θ in radians;
 `snap_t(θ)` returns `tan(θ/2)`; `spinor(t)` returns `(cos θ, sin θ)`. So the angle comes back as
@@ -244,27 +245,43 @@ Convention, and the debugging pass it cost: the third column is the angle θ in 
 a census of 446/1,000 instead of 750/1,000.
 
 **The census.** Snapping every delivered row to words and gating the snapped pose (`packlib.verify`,
-the float gate `true_geom` agrees with): **750 of 1,000 rows stay pack-legal**. The 250 that break do
-so by at most **9.83·10⁻⁶**, and the snap moves a row's own side by at most **5.17·10⁻⁷** (27 rows move
-by more than 10⁻⁹). The vocabulary is therefore not the blocker for three quarters of the table: those
-rows are already `Q` sentences and need no search at all. The 250 are rows where a zero-clearance
-contact is broken by a 10⁻¹⁰ move.
+the float gate `true_geom` agrees with): **750 of 1,000 rows stay overlap-free**. The 250 that break do
+so by at most **9.83·10⁻⁶**. That number is about overlaps only. The snap also moves a row's own side,
+by at most **5.17·10⁻⁷**, and it *shrinks or holds* the side in only **183** of the 1,000 rows — 64 of
+the 275 overlap-free rows with n ≤ 300. So "three quarters of the table are already sentences" is true
+in the separation sense and false in the side sense: the snap moves each coordinate by ~10⁻¹⁰, and a
+row sitting on a zero-clearance contact at its own side usually grows by a hair when that contact is
+quantised.
 
-**What the exact route does with the broken rows.** Re-gated exactly, ascending from n = 1, under the
-same 20 s box as a search candidate:
+**Do the overlap-free rows certify?** Spread sample of eight, each gated legal *before* and after the
+snap, each adjudicated against its own delivered side:
 
-| row | closure steps | cost in side | verdict |
-|---|---|---|---|
-| 28 | 545 (12.3 s) | +1.01·10⁻⁷ | certified at the delivered side (L 5.824444719 vs 5.824444618) |
-| 39 | 73 (2.3 s) | +2.65·10⁻⁹ | certified at the delivered side (L 6.810722087 vs 6.810722085) |
-| 54 | 351 (20.1 s) | — | refused: the exact gate still has overlaps (residual 7.5·10⁻¹⁰) |
-| 105, 107, 110 | 72–119 (20.2–20.6 s) | — | refused the same way (residual 6.7·10⁻¹⁰ to 7.0·10⁻⁹) |
+| n | repair | outcome |
+|---|---|---|
+| 1 | none | certified (a single cell: nothing to repair) |
+| 257 | none | certified at the delivered side (drift −3.6·10⁻¹⁵) |
+| 36, 72, 108, 143, 219 | 1 relaxation sweep, 0.02–0.32 s | certified at the delivered side |
+| 181 | 20 s box exhausted | refused: the exact gate still has overlaps |
 
-Two of the six are certifiable — C1 true, the certificate re-verified, `interval_verifier` agreeing —
-and the other four run out of the time box with residuals at 10⁻¹⁰–10⁻⁹ rather than failing on
-principle. Legality is decidable exactly; closing the last 10⁻⁹ on a 100-cell pose is a question of
-budget, not of vocabulary. The cost is not uniform: 1.01·10⁻⁷ on row 28 exceeds the 10⁻⁸ beat floor,
-so a certified row here is a row that *costs* 10⁻⁷, and nothing in this section promotes it.
+**Two of eight certify with no repair**, seven of eight certify in all. The stronger reading — that the
+750 are certifiable as they stand — does not survive the exact gate: they are overlap-free, but most sit
+a few 10⁻¹⁰ *above* their delivered side, and one sweep of the closure brings them back. The earlier
+version of this section said the 183 shrank or held and then called all 750 certifiable; this is the
+measurement that corrects it.
+
+**The 250 broken rows.** Same adjudication against the row's own side, all six sampled — n = 28, 39, 54,
+105, 107, 110: **none certifies**, each exhausting the 20 s box with 65–678 closure steps and residual
+overlaps. With the looser search container (`k − 1e-5`) two of them did certify in an earlier run (L
+5.824444719 and 6.810722087, i.e. **+1.01·10⁻⁷** and **+2.65·10⁻⁹** over the delivered side); at the side
+the table actually claims, they do not. "Certified inside the grid box" is not "certified at no cost",
+and the difference is exactly the 10⁻⁷ that row 28 was paying.
+
+**The two-judge check earns its place.** Its first real disagreement was the caller's fault:
+`interval_verifier` was handed the search container `k − 1e-5`, and refused legal poses whose snap had
+cost them 2·10⁻⁹ of side — a wall failure, not an overlap. It now judges legality alone, with the
+container left to the gate, and `inconclusive` (which is what an exact contact produces) is no longer
+scored as disagreement. The remaining report is the one that matters: a judge may say `certified`
+against a gate that sees overlaps, or `refused` against a gate that sees none.
 
 **The search trials.** Re-running `--word` on 29 → 30 and 55 → 56 (8 cells, 2 restarts, 8 s): both
 candidates are not pack-legal (best objective 0.0101 and 0.0214, L 5.9669 and 7.9729) and both are
@@ -279,20 +296,22 @@ the doubling is in `angle_of`/`render` only — `snap_certify`'s CSV writer woul
 angle doubled. No script in `scripts/` calls it, so it is recorded here rather than patched: that file
 belongs to another pipeline.
 
-**Limitations.** The census is a float screen in `packlib`; the exact gate was run on six rows, not on
-all 250. The 20 s box is a chosen budget, not a property of the vocabulary. `--word` still adjudicates
-the best *float* candidate, it does not search the vocabulary directly. No `--word` candidate has yet
-beaten a delivered row.
+**Limitations.** The census is a float screen in `packlib`; the exact gate was run on fourteen rows
+(eight overlap-free, six broken), not on all 750 or all 250. The sample stops at n = 300 because the
+exact judges are O(n²) in interval and `Fraction` arithmetic — a 998-cell row ran past 200 s in
+`interval_verifier` alone. The 20 s box is a chosen budget, not a property of the vocabulary. `--word`
+still adjudicates the best *float* candidate; it does not search the vocabulary directly. No `--word`
+candidate has yet beaten a delivered row.
 
 ## 8. Next, in order
 
 1. **Run the two judges over the 552 expressible rows** (`exact_words` word per cell →
    `interval_verifier`) and record how many certify. §7 answers the easier half of it (750 of 1,000
    rows survive the snap in `packlib`'s float gate); the exact gate over all of them is still open.
-2. **Close the 250 broken rows** (§7): the exact route certifies two of six sampled rows and runs out
-   of its 20 s box on the rest. A float pre-repair before the snap, or a closure that bumps the worst
-   pair only when it is the same pair as last time, are both worth trying before the vocabulary is
-   blamed again.
+2. **Close the 250 broken rows** (§7): none of the six sampled certifies at its own delivered side, and
+   every one exhausts the 20 s box. A float pre-repair before the snap, or a closure that bumps the
+   worst pair only when it is the same pair as last time, are both worth trying before the vocabulary
+   is blamed again.
 3. **Decide the clearance's status in the record.** 5.34·10⁻⁸ of the quoted score is the guard's. Say so
    in `00-OVERVIEW.md` beside the score, or make `record_guard` assert the clearance-removed score too;
    either way the next reader should not have to rediscover it.

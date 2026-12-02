@@ -84,6 +84,9 @@ WORD_REPAIR_SECONDS = 20.0
 #: near-miss (< 1e-5); beyond this the snap cannot close the gap and the repair is
 #: spent for nothing, so it is refused by name instead.
 WORD_REPAIR_MAX_OVERLAP = 1e-3
+#: the exact judges are O(n^2) in `Fraction`/interval arithmetic: a 998-cell row ran
+#: past 200 s in `interval_verifier` alone, so the census sample stops here and says so.
+WORD_CERTIFY_NMAX = 300
 #: the target side is `k - 1e-5`, exactly (the same margin the float box uses)
 TARGET_MARGIN = F(1, 100_000)
 #: measured direct pockets from run 160 (`frontier_census.py --at`), used as seeds
@@ -170,73 +173,95 @@ def word_repair(cells, words, target, sweeps=WORD_REPAIR_SWEEPS,
     return cells, ran, steps, residual
 
 
-def word_judge(cells, words, k, delivered, qmax=WORD_QMAX, float_worst_pen=None):
-    """Snap, repair and adjudicate one word candidate. Every number is exact.
+def word_judge(cells, words, k, delivered, qmax=WORD_QMAX, float_worst_pen=None,
+               target=None):
+    """Snap, repair only if needed, and adjudicate one word candidate exactly.
 
-    `qsqrt2.gate` decides legality, `snap_certify.adjudicate` decides C1 (the
-    `field: "Q"` certificate re-verified by `verify_certificates`) and C2 (a
-    strict beat of the delivered side at 1e-8), and `interval_verifier.verify`
-    is run on the same rational pose as an independent second judge.  A
-    disagreement between the two judges is reported, never averaged.
+    `qsqrt2.gate` decides legality.  A pose the snap already makes legal is *not
+    repaired*: it is already a `Q` sentence, and `repaired: False` is the fact the
+    census reports.  Otherwise `word_repair` runs under its own time box, and the
+    repaired pose is gated again.
+
+    The verdict is then exact: a `snap_certify` `field: "Q"` certificate built for
+    the pose's own side and re-verified by `verify_certificates` (C1), the 1e-8
+    beat by `adjudicate` (C2), and `interval_verifier.verify` as an independent
+    second judge.  A disagreement between the judges is recorded, never averaged.
 
     `float_worst_pen` is `packlib`'s worst penetration for the same candidate.
     When it is deeper than `WORD_REPAIR_MAX_OVERLAP` the exact repair is not
     attempted: the snap cannot close that gap, and the trial says so by name
     rather than spending the budget to conclude the same thing.
+
+    `target` is the declared container side: `k - 1e-5` for a search candidate
+    (anything legal inside is a beat by 1e-5) and the row's own delivered side
+    when certifying a delivered row.  `interval_verifier` is given **no**
+    container: it judges legality, and the box is the gate's own `L` against
+    `target`.  Handing it the search box made it refuse legal poses whose snap
+    had cost them 2e-9 of side -- a disagreement of the caller's making, not the
+    geometry's.
     """
-    target = Q(k) - Q(TARGET_MARGIN)
+    target = (Q(k) - Q(TARGET_MARGIN)) if target is None else Q(target)
     # `adjudicate` needs `delivered` as a `Decimal`; take it from the float through
     # `repr`, so the comparison is on the side the table actually states
     delivered = None if delivered is None else Decimal(repr(float(delivered)))
     cells = first_quadrant(cells, words)
     pre = QS.gate(cells, words, Q)
-    if float_worst_pen is not None and float_worst_pen < -WORD_REPAIR_MAX_OVERLAP:
-        return {"target_side": str(target), "seed_gate_ok": bool(pre["ok"]),
-                "seed_violations": int(pre["violations"]),
-                "repair_iters": 0, "repair_closure": 0, "repair_seconds": 0.0,
-                "repair_budget": None, "repair_residual": None,
-                "float_worst_pen": float(float_worst_pen),
-                "gate_ok": False, "violations": int(pre["violations"]),
-                "L": str(pre["L"]), "inside": False,
-                "max_spinor_denominator": max(c.denominator for c, s in words),
-                "qmax": int(qmax),
-                "iv_verdict": "not run (not near-legal)", "iv_inconclusive": 0,
-                "judges_agree": None, "certifiable": False,
-                "verdict": ("refused: float candidate overlaps by more than "
-                            f"{WORD_REPAIR_MAX_OVERLAP:g}; no exact repair attempted")}
-    t0 = time.time()
-    repaired, sweeps, closure_steps, residual = word_repair(cells, words, target)
-    elapsed = time.time() - t0
-    post = QS.gate(repaired, words, Q)
-    iv = IV.verify([(x, y, ("spin", c, s))
-                    for (x, y), (c, s) in zip(repaired, words)], target)
-    out = {"target_side": str(target),
+    # a pose with no pairs (n = 1) has no penetration to report, and `packlib`
+    # returns a non-finite sentinel for it: that is not an overlap
+    near_legal = (float_worst_pen is None or not math.isfinite(float_worst_pen)
+                  or float_worst_pen >= -WORD_REPAIR_MAX_OVERLAP)
+    clean = bool(pre["ok"] and pre["L"] <= target)
+    # one record for every outcome: the pose, what repair (if any) ran, and the verdict
+    out = {"target_side": str(target), "qmax": int(qmax),
            "seed_gate_ok": bool(pre["ok"]),
-           "seed_violations": int(pre["violations"]),
-           "repair_iters": int(sweeps),
-           "repair_closure": int(closure_steps),
-           "repair_seconds": round(elapsed, 2),
-           "repair_budget": {"sweeps": int(WORD_REPAIR_SWEEPS),
-                             "seconds": float(WORD_REPAIR_SECONDS),
-                             "bump": str(WORD_REPAIR_BUMP)},
-           "repair_residual": str(residual),
-           "gate_ok": bool(post["ok"]), "violations": int(post["violations"]),
-           "L": str(post["L"]), "inside": bool(post["L"] <= target),
-           "max_spinor_denominator": max(c.denominator for c, s in words),
-           "qmax": int(qmax),
+           "seed_violations": int(pre["violations"]), "seed_L": str(pre["L"]),
            "float_worst_pen": None if float_worst_pen is None else float(float_worst_pen),
-           "iv_verdict": iv["verdict"], "iv_inconclusive": int(iv["inconclusive"]),
-           "verdict": None}
-    # the two exact judges must agree on legality; a disagreement is a defect
-    out["judges_agree"] = (out["iv_verdict"] == "certified") == bool(out["gate_ok"])
-    out["C1"] = None
-    out["beats"] = False
-    if not post["ok"]:
+           "max_spinor_denominator": max(c.denominator for c, s in words),
+           "repaired": False, "repair_iters": 0, "repair_closure": 0,
+           "repair_seconds": 0.0, "repair_budget": None,
+           "repair_residual": str(Q(0)) if clean else None}
+    repaired = cells
+    if not clean and near_legal:
+        t0 = time.time()
+        repaired, sweeps, closure_steps, residual = word_repair(cells, words, target)
+        out.update({"repaired": True, "repair_iters": int(sweeps),
+                    "repair_closure": int(closure_steps),
+                    "repair_seconds": round(time.time() - t0, 2),
+                    "repair_budget": {"sweeps": int(WORD_REPAIR_SWEEPS),
+                                      "seconds": float(WORD_REPAIR_SECONDS),
+                                      "bump": str(WORD_REPAIR_BUMP)},
+                    "repair_residual": str(residual)})
+    post = QS.gate(repaired, words, Q)
+    iv = None
+    if near_legal:
+        iv = IV.verify([(x, y, ("spin", c, s))
+                        for (x, y), (c, s) in zip(repaired, words)])
+    out.update({"gate_ok": bool(post["ok"]), "violations": int(post["violations"]),
+                "L": str(post["L"]), "inside": bool(post["L"] <= target),
+                "iv_verdict": iv["verdict"] if iv else "not run (not near-legal)",
+                "iv_inconclusive": int(iv["inconclusive"]) if iv else 0,
+                "C1": None, "beats": False, "certifiable": False})
+    # The two exact judges agree unless one contradicts the other: `certified`
+    # against a gate that sees overlaps, or `refused` against a gate that sees none.
+    # `inconclusive` is not a verdict on legality -- `interval_verifier` reports it
+    # for any exact contact, and the delivered table is full of exact contacts.
+    if iv is None:
+        out["judges_agree"] = None
+    elif iv["verdict"] == "certified":
+        out["judges_agree"] = bool(post["ok"])
+    elif iv["verdict"] == "refused":
+        out["judges_agree"] = not bool(post["ok"])
+    else:
+        out["judges_agree"] = True
+    if not near_legal:
+        out["verdict"] = ("refused: float candidate overlaps by more than "
+                          f"{WORD_REPAIR_MAX_OVERLAP:g}; no exact repair attempted")
+    elif not post["ok"]:
         out["verdict"] = "refused: the exact gate has overlaps"
     elif post["L"] > target:
         out["verdict"] = "refused: needs a bigger box than k - 1e-5"
     else:
-        # A legal pose is *certifiable* whether or not it beats: the Q certificate is
+        # A legal pose is *certifiable* whether or not it beats: the certificate is
         # built and re-verified for the pose's own side.  `adjudicate` only builds one
         # once the 1e-8 beat holds, and a snap that lands on the delivered side is
         # exactly the case D1 needs (a certifiable row at no measurable cost).
@@ -247,6 +272,12 @@ def word_judge(cells, words, k, delivered, qmax=WORD_QMAX, float_worst_pen=None)
         except Exception as e:                                  # noqa: BLE001
             out["C1"] = False
             out["certificate_error"] = str(e)
+        if delivered is not None:
+            # the cost of the snap, exactly: a certified pose may still sit above the
+            # side the table claims, and that is a number the reader needs separately
+            dlv = Q(F(delivered))
+            out["cost_vs_delivered"] = str(post["L"] - dlv)
+            out["fits_delivered"] = bool(post["L"] <= dlv)
         if out["C1"] and delivered is not None:
             # the beat, exactly, by `snap_certify`'s own C2 (cell count first: its
             # `verify_certificates` refuses any `N` that differs from `len(cells)`)
@@ -256,13 +287,19 @@ def word_judge(cells, words, k, delivered, qmax=WORD_QMAX, float_worst_pen=None)
             out["margin"] = v.get("margin")
             if out["beats"]:
                 out["verdict"] = f"certified and beats the delivered side by {v['margin']}"
-            else:
+            elif out["fits_delivered"]:
                 out["verdict"] = ("certified at the delivered side "
                                   f"(L {v.get('L_dec')}, no 1e-8 beat)")
+            else:
+                out["verdict"] = ("certified, but over the delivered side by "
+                                  f"{out['cost_vs_delivered']}")
         elif out["C1"]:
             out["verdict"] = "certified (no delivered side to beat)"
-    out["certifiable"] = bool(out["C1"] and out["gate_ok"] and out["inside"]
-                              and out["judges_agree"])
+    # `certifiable` is exact legality: the certificate verified and the judges agreed.
+    # Whether the pose fits the declared container is `inside`; what it costs against
+    # the delivered side is `cost_vs_delivered`.  Neither is folded in here.
+    out["certifiable"] = bool(out["C1"] and out["gate_ok"]
+                              and out["judges_agree"] is True)
     return out
 
 
@@ -575,7 +612,7 @@ def solve(per, m, cells=16, restarts=12, margin=1e-5, seconds=20.0, seed=1,
     return out
 
 
-def word_census(per, qmax=WORD_QMAX, exact_rows=0):
+def word_census(per, qmax=WORD_QMAX, exact_rows=0, certify_rows=0, screen=None):
     """Snap every delivered row to words and gate it: float screen, then exact.
 
     The screen rebuilds the snapped pose as floats (`theta = atan2(s, c)`, the pose
@@ -586,45 +623,88 @@ def word_census(per, qmax=WORD_QMAX, exact_rows=0):
     it.  The drift is how far the snap moves the row's own side; it is bounded by the
     12-dp table's rounding plus the rational fit of each angle, not by the repair.
     """
-    rows, refused, drift_max = [], [], 0.0
-    for n in sorted(per):
-        row = per[n]
-        cells, words = to_words([q[0] for q in row], [q[1] for q in row],
-                                [q[2] for q in row], qmax)
-        cells = first_quadrant(cells, words)
-        tri = [(float(x), float(y), math.atan2(float(s), float(c)))
-               for (x, y), (c, s) in zip(cells, words)]
-        chk = P.verify(tri, tol=1e-9)
-        side = SQ.extent(row)
-        drift = abs(float(chk["L"]) - float(side))
-        drift_max = max(drift_max, drift)
-        rec = {"n": n, "legal": bool(chk["ok"]), "worst_pen": float(chk["worst_pen"]),
-               "side": float(chk["L"]), "delivered": float(side), "drift": drift,
-               "max_spinor_denominator": max(c.denominator for c, s in words)}
-        rows.append(rec)
-        if not chk["ok"]:
-            refused.append(rec)
-    exact = []
+    if screen is None:
+        rows = []
+        for n in sorted(per):
+            row = per[n]
+            cells, words = to_words([q[0] for q in row], [q[1] for q in row],
+                                    [q[2] for q in row], qmax)
+            cells = first_quadrant(cells, words)
+            tri = [(float(x), float(y), math.atan2(float(s), float(c)))
+                   for (x, y), (c, s) in zip(cells, words)]
+            chk = P.verify(tri, tol=1e-9)
+            side = SQ.extent(row)
+            rows.append({"n": n, "legal": bool(chk["ok"]),
+                         "worst_pen": float(chk["worst_pen"]),
+                         "side": float(chk["L"]), "delivered": float(side),
+                         "drift": float(chk["L"]) - float(side),
+                         "max_spinor_denominator": max(c.denominator for c, s in words)})
+    else:
+        # a saved census record: same rows, no second 3-minute float pass
+        rows = screen["rows"]
+    refused = [r for r in rows if not r["legal"]]
+    drift_max = max((abs(r["drift"]) for r in rows), default=0.0)
+    # a reused screen keeps whatever exact stages already ran, so the two stages can be
+    # invoked in separate runs without either erasing the other's record
+    exact = ([] if exact_rows or screen is None else list(screen.get("exact", [])))
     for rec in refused[:exact_rows]:
         n = rec["n"]
         row = per[n]
         cells, words = to_words([q[0] for q in row], [q[1] for q in row],
                                 [q[2] for q in row], qmax)
-        w = word_judge(cells, words, SQ.grid(n), SQ.extent(row),
-                       qmax=qmax, float_worst_pen=rec["worst_pen"])
+        w = word_judge(cells, words, SQ.grid(n), SQ.extent(row), qmax=qmax,
+                       float_worst_pen=rec["worst_pen"],
+                       target=Q(Decimal(repr(float(SQ.extent(row))))))
         exact.append({"n": n, "certifiable": bool(w["certifiable"]),
                       "C1": w.get("C1"), "beats": bool(w.get("beats")),
+                      "cost": w.get("cost_vs_delivered"),
+                      "fits_delivered": w.get("fits_delivered"),
                       "L": str(w["L"]), "delivered": str(SQ.extent(row)),
                       "closure": w["repair_closure"], "seconds": w["repair_seconds"],
                       "residual": w["repair_residual"],
                       "iv_verdict": w["iv_verdict"], "verdict": w["verdict"]})
+    # A spread sample of the rows the snap left legal, adjudicated exactly.  Each
+    # row is gated before the snap as well, so the sample states its own control.
+    legal_rows = [r for r in rows if r["legal"] and r["n"] <= WORD_CERTIFY_NMAX]
+    certify = ([] if certify_rows or screen is None
+               else list(screen.get("certify", [])))
+    if certify_rows and legal_rows:
+        step = max(1, len(legal_rows) // certify_rows)
+        for rec in legal_rows[::step][:certify_rows]:
+            n = rec["n"]
+            row = per[n]
+            before = P.verify([(float(x), float(y), float(t)) for x, y, t in row],
+                              tol=1e-9)
+            cells, words = to_words([q[0] for q in row], [q[1] for q in row],
+                                    [q[2] for q in row], qmax)
+            # the container that matters for a delivered row is its own side
+            side = Q(Decimal(repr(float(SQ.extent(row)))))
+            w = word_judge(cells, words, SQ.grid(n), SQ.extent(row), qmax=qmax,
+                           float_worst_pen=rec["worst_pen"], target=side)
+            certify.append({"n": n, "legal_before": bool(before["ok"]),
+                            "legal_after": bool(rec["legal"]),
+                            "certifiable": bool(w["certifiable"]),
+                            "C1": w.get("C1"), "beats": bool(w.get("beats")),
+                            "repaired": bool(w["repaired"]),
+                            "repair_iters": w["repair_iters"],
+                            "repair_closure": w["repair_closure"],
+                            "seconds": w["repair_seconds"],
+                            "L": str(w["L"]), "delivered": str(SQ.extent(row)),
+                            "drift": float(F(w["L"])) - float(SQ.extent(row)),
+                            "iv_verdict": w["iv_verdict"],
+                            "judges_agree": w["judges_agree"],
+                            "verdict": w["verdict"]})
     pens = [r["worst_pen"] for r in refused]
-    return {"qmax": int(qmax), "rows": len(rows),
+    return {"qmax": int(qmax), "row_count": len(rows), "rows": rows,
             "legal": len(rows) - len(refused), "refused": len(refused),
             "deepest_refused_pen": max(pens) if pens else 0.0,
             "max_drift": drift_max,
-            "drift_over_1e9": sum(1 for r in rows if r["drift"] > 1e-9),
-            "refused_rows": refused, "exact": exact}
+            "drift_over_1e9": sum(1 for r in rows if abs(r["drift"]) > 1e-9),
+            "drift_negative": sum(1 for r in rows if r["drift"] <= 0),
+            "certify_sampled": len(certify),
+            "certify_no_repair": sum(1 for c in certify
+                                     if c["certifiable"] and not c["repaired"]),
+            "refused_rows": refused, "exact": exact, "certify": certify}
 
 
 def selftest():
@@ -683,8 +763,8 @@ def selftest():
     print("pocket_insert selftest: planted 3x3-minus-centre accepts the ninth cell "
           "(module selection + packlib gate), the analytic pair/box gradient "
           "matches central differences, and --word turns a delivered angle into its "
-          "rational spinor, certifies the mixed pose (C1+C2, two exact judges) and "
-          "refuses the same words in a box too small for them")
+          "rational spinor, certifies the mixed pose (Q certificate and the beat, two "
+          "exact judges) and refuses the same words in a box too small for them")
 
 
 def main(argv=None):
@@ -703,18 +783,43 @@ def main(argv=None):
                     help="snap every delivered row to words and gate it")
     ap.add_argument("--census-exact", type=int, default=0,
                     help="re-gate this many refused census rows exactly")
+    ap.add_argument("--census-certify", type=int, default=0,
+                    help="adjudicate this many legal census rows exactly")
+    ap.add_argument("--census-reuse", action="store_true",
+                    help="reuse the saved float screen and run only the exact stages")
     a = ap.parse_args(argv)
     if a.selftest:
         selftest()
         return 0
     per = SQ.load()
     if a.census:
-        t0 = time.time()
-        res = word_census(per, qmax=a.qmax, exact_rows=a.census_exact)
-        print(f"word snap: {res['legal']} of {res['rows']} delivered rows stay pack-legal "
-              f"({time.time() - t0:.0f}s); {res['refused']} refuse, deepest "
-              f"{res['deepest_refused_pen']:.2e}, max side drift {res['max_drift']:.2e} "
-              f"({res['drift_over_1e9']} rows over 1e-9)")
+        saved = (json.load(open(CENSUS_OUT))
+                 if a.census_reuse and os.path.exists(CENSUS_OUT) else None)
+        # two phases, and the screen is written first: the exact stages are slow enough
+        # that a killed run should still leave the census on disk for `--census-reuse`
+        if saved is None:
+            t0 = time.time()
+            screen = word_census(per, qmax=a.qmax)
+            print(f"word snap: {screen['legal']} of {screen['row_count']} delivered rows stay "
+                  f"pack-legal ({time.time() - t0:.0f}s); {screen['refused']} refuse, "
+                  f"deepest {screen['deepest_refused_pen']:.2e}, max side drift "
+                  f"{screen['max_drift']:.2e} ({screen['drift_over_1e9']} rows over 1e-9, "
+                  f"{screen['drift_negative']} rows shrink or hold)")
+            json.dump(screen, open(CENSUS_OUT, "w"), indent=1)
+        else:
+            screen = saved
+        if a.census_exact or a.census_certify:
+            res = word_census(per, qmax=a.qmax, exact_rows=a.census_exact,
+                              certify_rows=a.census_certify, screen=screen)
+        else:
+            res = screen
+        if res["certify_sampled"]:
+            print(f"  legal sample: {res['certify_no_repair']} of "
+                  f"{res['certify_sampled']} certify with no repair")
+        for c in res["certify"]:
+            print(f"  n={c['n']}: before {c['legal_before']} after {c['legal_after']} "
+                  f"repaired {c['repaired']} C1 {c['C1']} certifiable {c['certifiable']} "
+                  f"drift {c['drift']:+.2e} {c['seconds']}s -> {c['verdict'][:52]}")
         for e in res["exact"]:
             print(f"  n={e['n']}: certifiable {e['certifiable']} C1 {e['C1']} "
                   f"beats {e['beats']} closure {e['closure']} {e['seconds']}s "
