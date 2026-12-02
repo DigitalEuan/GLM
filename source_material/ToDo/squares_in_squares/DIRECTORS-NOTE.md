@@ -39,6 +39,16 @@
    **−3.6732e-2**. No promotion; the defect needs a lattice law for the tilted class, not a translation of
    a tight pose. Report 122.
 
+**Run 171 (2026-12-02) — the physical shear seam.** The coupled (x, y, θ) attack on the n = 111/112
+ defect is run and refused. The tectonic word (two 5×10 plates + 11 diamonds at t = 1/2; 12 diamonds
+ for n = 112) and the n = 110 + 1 insert both fail the exact gate; the exact minimum gaps (full pair
+ scan, not the gate's first refusal) are **−5.620326e-3** (staircase at 10.997, pair 20/21), **−1.108732e-1**
+ (insert at 10.996783398, pair 66/110), **−1.742315e-1** (tectonic n = 111 at 11.6) and **−2.151798e-1**
+ (n = 112). Two structural facts are now measured: a unit square is ≥ 1 wide in every direction, so a
+ ribbon cannot fit a channel < 1 (√2 at 45°), and 11–12 ribbon cells need 11–12 units of seam while the
+ plates are 10 tall; at the staircase jam the angle pass accepts **0 rotations** (torque-free). No
+ candidate, no closure, score 22.208484395. Report 123.
+
 **[corrected] in §2 below.** The compression statement is about the *frontier pose* of each band, not about
 `n = k² − 1`, and its operative content is: the largest square that fits that pose's free space is
 `0.9994–0.9999` of a cell, i.e. every void in it is a squashed unit cell.

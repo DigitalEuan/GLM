@@ -902,3 +902,19 @@ geometry). The mixed insert (the n = 110 beat plus one square in its largest voi
 by **C1** at **−3.6732e-2**. No D2 promotion; `submission.csv` and the root `WHITEBOARD.md` are
 unchanged by D2. Full report: `122-D3-TALLY-AND-D2-DEFECT-111.md`.
 
+**Run 171 (2026-12-02) — the physical shear-seam defect.** `scripts/shear_seam.py` builds the
+tectonic word (two 5×10 axis plates, 50 + 50, plus 11 diamonds at the rational spinor t = 1/2,
+(3/5, 4/5), laid along the seam; a twelfth diamond gives the n = 112 variant) and the insert word
+(the n = 110 beat plus one square; the all-angle void scan gives a maximum half-side of 0.327 at 2°,
+so a unit square overlaps by at least 0.173). Two coupled (x, y, θ) dynamics were run: rigid-body
+impulses (unstable — 7.4e-2 by sweep 500 then 1.56e-1 at 11.05, discarded) and position-based
+projection with global-max angle acceptance (monotone in the worst overlap). Exact minimum gaps of
+the 10-dp renders, full pair scans: **staircase −5.620326e-3 at 10.997** (pair 20/21, two cells of a
+full axis row), **insert −1.108732e-1 at 10.996783398** (pair 66/110), **tectonic −1.742315e-1
+(n = 111) and −2.151798e-1 (n = 112) at 11.6** (adjacent ribbon diamonds). At the staircase jam the
+angle pass accepted **0 rotations in 300 sweeps** — a torque-free local minimum. No collision-free
+state with L < 11 − 1e-8 exists, so no rational snap / Fraction repair was entered; no C1–C4 pass,
+no removal closure; `submission.csv` and the root `WHITEBOARD.md` untouched. Score stands at
+**22.208484395** (555 beats, 445 grid ties). Run 170's two attempts are labelled probes in doc 122.
+Full report: `123-PHYSICAL-SHEAR-DEFECT-111.md`.
+

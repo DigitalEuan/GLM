@@ -99,6 +99,14 @@ are disjoint from both sets.
 
 ## 4. D2 — the n = 111 / n = 112 defect, tested
 
+> **Run 171 reclassification.** The two constructions below are **probes**, not
+> bounds. The coupled (x, y, θ) relaxation in doc 123 measures their exact
+> minimum gaps at the target sides: staircase **−5.620326e-3** at 10.997 and
+> insert **−1.108732e-1** at 10.996783398 (full exact scans; the gate's
+> first-refusal value is not the minimum). The tectonic plate/ribbon family is
+> also refused: **−1.742315e-1** (n = 111) and **−2.151798e-1** (n = 112) at
+> 11.6. No candidate closes.
+
 **The defect.** n = 111 is 11² − 10 (r = 10); n = 112 is 11² − 9 (r = 9). A record
 there is a pose of that many unit squares in a square of side **L < 11**, i.e. a
 word that absorbs the missing cells inside K − ε.
