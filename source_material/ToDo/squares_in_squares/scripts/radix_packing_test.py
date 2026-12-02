@@ -109,8 +109,18 @@ def main() -> int:
           f"(sin 45 = cos 45 = sqrt(2)/2, IRRATIONAL)")
     print(f"    => C3 is FALSE at n = 5: the first non-square row already contradicts it.")
 
+    # ---- C3, exactly: a theorem, not a scan --------------------------------------------------------
+    zero_only = [k for k in ang if all(a == 0 for a in ang[k])]
+    print(f"    EXACT: of {len(ang)} rows, {len(zero_only)} have every recorded angle exactly 0; every other")
+    print(f"    row has a nonzero RATIONAL angle (the CSV stores 12-dp decimals).")
+    print(f"    Theorem (Lindemann-Weierstrass): if theta is rational and both cos theta and sin theta are")
+    print(f"    rational, then theta = 0.  Proof: e^(i theta) = cos + i sin is algebraic, i theta is algebraic,")
+    print(f"    and e^alpha is transcendental for every nonzero algebraic alpha, so i theta = 0.")
+    print(f"    => no row with a nonzero recorded angle can be exactly a rational-spinor pose at that angle.")
+    print(f"    The scan below is a NUMERICAL SCREEN, not a decision: it measures how close each decimal")
+    print(f"    angle comes to a small-denominator spinor, which is a statement about approximation only.")
     # the denominators the delivered angles actually need: a rational-spinor pose is small q
-    need = {}
+    need = {}   # SCREEN: float, does not decide anything
     for k in beats:
         worst = 0
         for theta in ang[k]:

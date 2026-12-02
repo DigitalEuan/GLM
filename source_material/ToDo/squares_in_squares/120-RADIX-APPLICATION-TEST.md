@@ -102,3 +102,71 @@ Two candidates, in order of cost:
    of `n/d` exactly; the packing analogue is the exact comparison `L(n) < L(n-1)`-style chain laws, which
    the study already certifies in `Fraction` (`chain3`). Extending the chain law's exact-decidability over
    more rows is a float-free application that does not depend on the false necessity claim.
+
+---
+
+## 8. Addendum after review — the angle test made exact, and the two constructions run
+
+### 8.1 The angle test is a theorem now, and the scan was a screen
+
+The review was right: the §3 denominator scan multiplied floats (`math.tan`, `Fraction(t)` on a float,
+`math.atan` back), so the document's "no floats decide anything" was true of C1/C2/C4 and false of that
+scan. It is now split in two, and only the first decides anything.
+
+**Exact, by theorem.** Of the 1000 rows, **445** have every recorded angle exactly `0`; every other row
+carries a **nonzero rational** angle (the CSV stores 12-dp decimals, read as exact Fractions).
+
+> **Theorem (Lindemann–Weierstrass).** If θ ∈ ℚ and both cos θ and sin θ are rational, then θ = 0.
+> *Proof.* e^{iθ} = cos θ + i sin θ ∈ ℚ(i) is algebraic, iθ is algebraic, and e^α is transcendental for
+> every nonzero algebraic α; hence iθ = 0.
+
+> **Corollary.** No row with a nonzero recorded angle is exactly a rational-spinor pose *at that angle*.
+> The rational-spinor representation is always an approximation, whose error is measurable.
+
+That is a stronger statement than the paper's claim and it inverts its emphasis: a rational **direction**
+is an *irrational angle*. "Rational sin and cosine" is a statement about the pose's representation, not
+about a rational number of radians — which is why the subfamily is constructible and why the CSV can
+never be exactly inside it except trivially.
+
+**Screen, labelled.** The `177 of 555 / 137 need q ≥ 1e8` figures are a float screen of how closely a
+decimal angle approaches a small-denominator spinor. They measure approximation quality, nothing else, and
+are now printed under that label. The refutation of C3 does not rest on them: n = 5 is closed-form.
+
+### 8.2 Construct in the subfamily and certify — `scripts/pythagorean_certify.py`
+
+Snap each row's delivered pose to rational spinors (`q ≤ 100` and `q ≤ 1000`) with exact rational centres,
+then ask the float-free gate whether it is legal at the row's own side. Sampled rows, 13 of them:
+
+* **legal at their own side: 5** — n = 25, 50, 100, 400, 1000 (both caps give the same 5);
+* **illegal after snapping: 8** — n = 5, 10, 127, 132, 200, 269, 600, 800.
+
+So the subfamily is a genuine exact-construction class, but a **minority** one: it certifies the rows whose
+poses are already axis-aligned or loose, and it cannot rescue a dense tilted pose by snapping alone. The
+5-square row fails at `q ≤ 100` because 45° has no small-denominator rational direction — which is the
+same fact as §3, seen from the construction side.
+
+### 8.3 The exact chain law over all 1000 rows — `scripts/chain_law_exact.py`
+
+The chain construction (`chain_convert`) fills the 1-wide band of the `(L+1)` box, so its provable content
+is `L(n) ≤ L(k²) + 1` with `k = isqrt(n)`, and `L(k²) = k` is proved (C2). Every comparison is a rational
+comparison of the table's sides, with the import ledger's 1e-9 inflation carried as the exact margin 2e-9.
+
+| statement | result |
+|---|---|
+| `L(n) ≤ L(k²) + 1` on all 1000 rows | **holds, 0 violations** |
+| rows attaining it with equality (the staircase) | **414** (= the 445 grid rows minus the 31 perfect squares) |
+| rows strictly below it | **586** |
+| rows exactly one band above *any* smaller existing row (stronger inheritance form) | **6** — 731←679, 732←679, 733←680, 789←734, 963←903, 964←903 |
+
+**What extends, and what it says.** The chain law's exact content on this table *is* the staircase: 414
+rows whose exactness is inherited from an exact square parent with no search, and not one row above the
+bound. The 586 rows below it cannot be reached by band filling, which is precisely why the search channel
+exists. The stronger form is nearly empty (6 rows), so "one band above an existing row" is not a route to
+new exact rows — the band fill is a *proof of a bound*, not a generator.
+
+### 8.4 The boundary, kept
+
+With the angle test moved to a theorem, the sentence that survives review is the one from §6, and it is
+now the only place exactness is asserted:
+
+> exact objects are cheap to decide; exact searches are not.

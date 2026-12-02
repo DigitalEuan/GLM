@@ -581,3 +581,41 @@ Three other constructions were measured and abandoned before this, and are recor
   float energy, not a table entry. So the 0.0569 pool remains out of reach and item 5 (the sweep) stays
   blocked — unchanged by this run, and now for a stated reason rather than an assumed one.
 * The import channel remains the only route with a measured rate (§9C). Nothing here touches it.
+
+---
+
+## 12. Item 2 settled, 2 December 2026 — the two-sided projection, committed as a documented negative
+
+The one-way separation of §11 was replaced by a two-sided projection on request, and held to the same
+`--accept` gate before anything else was claimed.
+
+### A. What replaced what
+
+| stage | §11 (one-way) | now (two-sided) |
+|---|---|---|
+| propose | unboxed damped Jacobi | **QP**: minimise `‖x − x₀‖² + w·Σ max(0, −gap)²` with analytic gradient, L-BFGS, w continued 1e2 → 1e4 → 1e6 |
+| retract | — | the fixed-angle LP at the target box, valid now because the pose handed to it is nearly legal |
+| finish | exact worst-pair steps | the same, 60 steps, for the 1e-12 snap residual |
+| decide | float-free gate + certificate | unchanged |
+
+### B. The gate
+
+| criterion | n = 127 | n = 132 |
+|---|---|---|
+| 1. undisturbed pose certifies at its own side, inflation **exactly 0** | **PASS** | **PASS** |
+| 2. planted 1e-3 kick: illegal before, certified after, cost ≤ 4e-3 | **PASS — certified, cost 1.086·10⁻⁹, 13 exact steps, 5 s** | **FAIL** — finisher exhausted (120 steps) |
+| 3. box 1e-2 tighter refused (certified, but not at the target) | **FAIL** — finisher exhausted | **FAIL** |
+
+The QP + LP retraction therefore **does** convert a 1e-3-kicked 127-square pose into an exact certificate
+1.1·10⁻⁹ above the original side — the regime §10 asked for, and the first time this instrument has closed
+it. The gate as a whole still fails, so the module reports nothing.
+
+Two changes were tried and reverted because they made it worse, both measured: QP weights to 1e12 with
+800 iterations (all four cases failed), and a 1e-9 finisher margin (overshoot, all four failed).
+
+### C. Decision
+
+Committed as a **documented negative**, not reverted: the two-sided projection is real progress with a
+measured pass at n = 127 and a stated remaining failure, and `--accept` still exits 1 so nothing downstream
+can mistake it for an instrument. The next attempt is a second QP seeded from the LP pose at higher weight
+for the residual, or a per-case print to see why n = 132's QP converges worse. The sweep stays blocked.
