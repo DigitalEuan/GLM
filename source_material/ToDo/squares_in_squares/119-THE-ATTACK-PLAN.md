@@ -1,12 +1,13 @@
 # 119 — The attack plan: the gap is 0.029 % of side, and only one channel has ever paid
 
-**Run 163 · 2 December 2026 · status: plan; nothing promoted, score and submission untouched.**
+**Run 163 · 2 December 2026 · status: executed; 27 rows promoted (score 22.209488272), solver test 0 / 5 —
+search channel closed (§7).**
 **Measured here:** the live frontier table (`packing/frontier/STATUS.md`), one published certificate
 (`packing/cases/register_candidates/think-4z8z-2026-11-23/certificates/n-127.cert`), the delivered
 `submission.csv`, `workspace/push/target_audit.json`, `workspace/catalogue/frontier.json`.
 **Scratch instruments (not repo instruments yet):** `workspace/scratch/verify_cert_exact.py`,
 `workspace/scratch/compare_pose.py`, `workspace/scratch/frontier_drift.py`.
-**Score:** 22.217428576, 554 / 1000 rows beating grid — re-derived from `submission.csv`; unchanged. *(at that time)*
+**Score at plan time:** 22.217428576, 554 / 1000 rows beating grid — re-derived from `submission.csv`. *(at that time; after the import this run: 22.209488272, 555 / 1000 — §7)*
 
 ---
 
@@ -244,3 +245,87 @@ question was asked in a falsifiable form; it costs one run to ask it properly.
 | frontier drift 2026-11-27 → 2026-12-02 | 0 bounds moved (max |Δ| 10⁻¹⁴) |
 | frozen-angle certificate coverage | 191 of 554 beaten rows (all n ≤ 400); 363 untested |
 | C1 readiness of the delivered table | 750/1000 pack-legal after rational snap; 2/8 certify with no repair (doc 118) |
+
+---
+
+## 7. Executed, 2 December 2026 — the import banked, and the solver test answered 0 / 5
+
+### A. The import: +0.007940304, banked and pushed
+
+27 rows promoted of the 30 fetched: **26 house records and 1 chain row** (n = 332, from n = 297).
+Score **22.217428576 → 22.209488272** (−0.007940304); **beats 554 → 555**, ties 446 → 445.
+
+Per-row gains reproduce the §2 audit (n = 127 +0.000895, 132 +0.000838, 269 +0.000718, 237 +0.000571,
+228 +0.000567, 157 +0.000535, …); the tightest promoted slack is 6.4·10⁻¹² (n = 228) and the rendered
+slacks are ≈ +9.1·10⁻¹⁰. C3 green: `sqscore.py` guard 22.209488272 / 555 / 445, `record_guard.py`
+127 docs, 521 totals, 20 beat counts. Independent replay: 27/27 promoted rows pack-legal from the
+written CSV.
+
+**Four refused by name**, not silently dropped: **n = 179, 202, 263** are field-stated
+(`kind: algebraic-number-field`) and cannot be transcribed without inventing 20 digits of a rational
+side; **n = 260** has gain 3.6·10⁻¹¹, below the C2 noise floor.
+
+Channel check after the chain row: 0 rows above the chain envelope, 0 closure improvements at 10⁻⁷,
+max |table L − CSV extent| = 3.55·10⁻¹⁵.
+
+### B. The solver test: 0 of 5 — the criterion fires
+
+Each row starts from **our pre-import pose** at its own side, targets **their side** (the side the import
+just delivered), and is scored only on reaching a pack-legal pose at that side. 240 s per row, rotations
+free, container side pinned at the target.
+
+| n | start side | target side | gap | % of target | E start | E best | restarts | s |
+|---|---|---|---|---|---|---|---|---|
+| 127 | 11.810878789 | 11.800793737 | 1.0085·10⁻² | 0.0855 | 1.24 | 2.24·10⁻² | 530 | 240 |
+| 132 | 11.985680201 | 11.976048395 | 9.6318·10⁻³ | 0.0804 | 0.932 | **4.95·10⁻⁴** | 527 | 240 |
+| 269 | 16.901513584 | 16.889730090 | 1.1783·10⁻² | 0.0698 | 3.18 | 1.07·10⁻² | 165 | 241 |
+| 237 | 15.902603640 | 15.893805596 | 8.7980·10⁻³ | 0.0554 | 2.25 | 1.01·10⁻² | 203 | 241 |
+| 228 | 15.604601477 | 15.596043131 | 8.5583·10⁻³ | 0.0549 | 4.90 | 4.17·10⁻² | 170 | 240 |
+
+**Zero of five reached.** The closest, n = 132, ended at E = 4.95·10⁻⁴ — a residual penetration of 0.022
+in its worst pair. That is visible progress and still no legal pose: the energy is a sum of squares of
+penetrations, so anything above 10⁻¹⁸ is a pose that overlaps.
+
+**Per the criterion stated in §3C before the run — 0 / 5 within 4× the target gap ⇒ close the search
+channel — the search channel is closed.** Do not run it on the 554.
+
+### C. What the instrument was, and what the negative covers
+
+The instrument is **not** `proposal_anneal`. §3C named it, but its collective moves assume a movable
+container, and the question here is a feasibility one at a *pinned* side. `scripts/solver_test163.py`
+instead minimises the SAT energy
+
+> f = Σ_pairs max(0, −m)² + Σ_walls max(0, out)²,  m = max(|a|,|b|,|e|,|f|) − ½ − (|cos Δ| + |sin Δ|)/2
+
+over (x, y, θ) with L = L_target, by L-BFGS-B with a shrink start and tilt-kick restarts.
+
+Two gradient defects were caught by the finite-difference gate **before any target row ran** — a missing
+`sign()` on the selected projection, and the same sign dropped from the θ term — and the final analytic
+gradient agrees with a batched central difference to 1.2·10⁻⁸ at 0.86 ms. The check is the reason to
+believe the negative: a solver descending a wrong gradient would have "failed" for no reason.
+
+The honest scope of the verdict: it closes **a 240 s fixed-side descent from our pose with rotations
+free**, at 165–530 restarts per row. It does not prove that no global rearrangement reaches those sides —
+their poses are rearrangements (32 of 127 n = 127 cells turned > 5°), not nudges. But a move that is
+invisible to half a thousand restarts from a pose 0.05–0.09 % away is not a channel we can work; it is a
+construction we either find in closed form or do not find.
+
+### D. A defect found on the way, and the fix
+
+`workspace/push/submission_before_house163.csv` — written to preserve the pre-import poses — is
+**byte-identical to the post-import `submission.csv`** (both md5 `1d5a5f8f…`). The "backup" was written
+after the import, so it preserves nothing; a test run from it started already at the target and reported
+a vacuous `feasible = True` on a smoke row (n = 157), which is how the defect was caught. The smoke run
+is discarded and its row removed from `solver_test163.json`.
+
+The true pre-import poses were recovered from git — commit `524de67`, the last delivery before the import
+— into `workspace/push/start_before_house163.csv` (md5 `e0edb449…`). Verified: its side exceeds the
+delivered side by 8.6·10⁻³–1.2·10⁻² on the five rows (0.055–0.086 %), and `sqscore.extent` of the
+delivered CSV equals the ledger's `rendered_side_f` to 3.6·10⁻¹⁵ on all five.
+
+### E. Where this leaves the plan
+
+* §3A (import) is **done**: +0.007940304 banked, four refusals recorded.
+* §3C (solver) is **answered negative**: the channel is closed by its own criterion.
+* §3D (363 rows never tested for translation slack) is untouched and is now the cheapest open question.
+* The one channel that has ever paid remains **imports of published constructions** — 27 rows, 0.0079.
