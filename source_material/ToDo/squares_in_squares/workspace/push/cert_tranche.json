@@ -1,0 +1,40 @@
+{
+ "note": "next D3 slice: uncertified c = 2 rows first, then the lowest-n uncertified beats; run frozen_opt.py --rows with `rows`",
+ "certified_before": {
+  "frozen_valid": 201,
+  "imported": 31,
+  "union": 232,
+  "rest": 322
+ },
+ "open_two_class": 35,
+ "open_beats": 322,
+ "rows": [
+  419,
+  420,
+  421,
+  422,
+  423,
+  457,
+  486,
+  489,
+  493,
+  530,
+  531,
+  534
+ ],
+ "classes": {
+  "419": 134,
+  "420": 39,
+  "421": 47,
+  "422": 53,
+  "423": 43,
+  "457": 57,
+  "486": 2,
+  "489": 2,
+  "493": 2,
+  "530": 2,
+  "531": 2,
+  "534": 2
+ },
+ "command": "python3 scripts/frozen_opt.py --rows 419,420,421,422,423,457,486,489,493,530,531,534"
+}
