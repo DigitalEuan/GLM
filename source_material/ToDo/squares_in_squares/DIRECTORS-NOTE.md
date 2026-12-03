@@ -83,6 +83,24 @@
  exact overlap +1.00e-8, refused; 0 candidates; no C1–C4, no promotion**; score 22.208484395
  (555/445), Item 5 not run. Report 126.
 
+**Run 177 (2026-12-03) — the regime guard, and the composite scan: the open band is defect-bound.**
+`synthesis_census.EXPECTED` + `regime_counts()` make doc 128's twelve checkpoint entries executable, and
+`record_guard` gains **R5**: the fast path is asserted against the full trigonometric census (beats, ties,
+9-dp score), and a planted drift (294 open ties / 554 beats) fires exactly those two keys — so a promotion
+in the frontier band can no longer leave the taxonomy silently stale. `scripts/composite_scan.py` then runs
+the first exact composite scan over the 293 open ties: **1,306,998** constructions in **5.3 s**, decided in
+`Decimal` and integers with no solver and no relaxation, pruned by the **defect budget**
+`Σe_i ≤ L² − N ⇒ Σe_i < r` (replication needs `k²e₀ < r(N)`; a four-join needs `Σe_i < r`, and the four
+smallest defects sum to `14.963426676`, so **213 of the 293 are excluded by theorem** and the other 80
+reduce to the nine rows with `e < 6`). Result: **0 of the 293 beaten**. Replication beats its own ceiling
+at four saturated rows (best `n₀ = 241, k = 2 → N = 964`, `L = 31.974234194 < 32`) but sits `0.4387`
+above the delivered side there; the 20,800 four-quadrant joins reach `K + 0.242641` at best; the 1,285,974
+border tilings include 4,370 ceiling beats, the best at `n = 677` (`26.520815282` vs `K = 27`,
+`−0.479184718`) — which is the delivered construction re-derived, not a beat. The closest approach
+anywhere is `1.5e-8` of side at `n = 332`, worth `8.2e-10` (under the 1e-9 floor) at a row that is not an
+open tie. No C1–C4 (no candidate), no promotion; score 22.208484395 (555/445), certificates 244; guards
+green (`sqscore`, `record_guard` R1–R5, `cert_tally`, `glm_wheels --audit` 708 / 0). Report 129.
+
 **Run 176 (2026-12-03) — the exact system definition (doc 128) and the visual milestone.** The synthesis
 run writes `128-EXACT-SYSTEM-DEFINITION.md`: the state and the two predicate families with proofs
 (containment is two interval tests; separation is the four-axis SAT disjunction), the spinor alphabet

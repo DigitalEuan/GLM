@@ -39,6 +39,8 @@
    "class_unstable": 269
   }
  },
+ "ties_locked": 152,
+ "ties_open": 293,
  "law1": {
   "c1_beats": 0,
   "min_classes_beat": 2,

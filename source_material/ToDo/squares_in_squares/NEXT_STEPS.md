@@ -753,3 +753,23 @@ own extent) is confirmed jammed — the SLP reduces the total but worsens the ma
    that is *not* a single-seam block+strip (families A–I are closed at `L ≥ K`); the two-zone L-channel and
    the corner notch are already spent, so the open direction is an interleaved multi-domain lattice with
    two independent seam directions, or block sizes off the `K−4…K−1` grid.
+
+## Run 177 (2026-12-03) — the composite channel is closed by a theorem
+
+1. **The regime taxonomy can no longer drift.** `record_guard` R5 re-derives doc 128's twelve integers
+   from `submission.csv` on every call; the fast path is asserted against the full trigonometric census,
+   and a planted drift (294 open / 554 beats) fires exactly those two keys. A promotion inside the
+   frontier band can no longer leave the checkpoint stale.
+2. **Defect budget.** For components with counts `n_i` and bbox sides `L_i` in a box of side `L`:
+   `Σ(L_i² − n_i) ≤ L² − N`, and a grid beat (`L < K`) gives `Σe_i < r`. Replication therefore needs
+   `k²e₀ < r(N)`, and a four-component join needs `Σe_i < r ≤ 26`. The four smallest defects already sum
+   to `14.963426676`, so **213 of the 293 open ties are excluded by theorem** and the other 80 reduce to
+   the nine rows with `e < 6` (`n = 5, 10, 11, 17, 18, 19, 26, 27, 28`).
+3. **The enumeration is exhaustive and empty.** 1,306,998 constructions — 224 replications, 20,800
+   four-quadrant leaves, 1,285,974 border tilings — decided in `Decimal` in 5.3 s: **0 of the 293 open
+   ties beaten**, at any side, by any margin. Replication does beat the ceiling at four saturated rows
+   (best `n = 964`, `31.974234194` vs `K = 32`) but sits `0.4387` above the delivered side there.
+4. **What to try instead.** Produce a *new* low-defect pose **inside** the band (`e < r` at the target
+   row) rather than rearranging our own beats: every composite inherits its components' defects, and the
+   delivered beats' defects (median `22.469`) nearly exhaust the largest budget in the band. Stop
+   re-running replications and 4-quadrant joins — the theorem covers them.

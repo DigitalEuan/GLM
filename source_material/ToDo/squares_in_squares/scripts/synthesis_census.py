@@ -46,6 +46,76 @@ TAU_HI = TAU * 100
 TILT = F(1, 10 ** 6)
 #: a class counts as 45-degree when |sin 2theta| >= this.
 FORTY_FIVE = F(999, 1000)
+#: a row is a beat iff its side is below K by more than this (sqscore.is_beat's rule).
+BEAT_TOL = Decimal("1e-12")
+#: the catalogue's proved rows inside the frontier band, as a fallback (run 176).
+PROVED_FALLBACK = (10, 11, 44, 59, 76, 95)
+CATALOGUE = os.path.join(ROOT, "workspace/catalogue/frontier.json")
+
+#: Doc 128's checkpoint.  A run that moves the table must update the doc and this
+#: dict together; `record_guard` R5 compares them with the CSV on every run.
+EXPECTED = {
+    "score": "22.208484395",
+    "beats": 555,
+    "ties": 445,
+    "grid_lock": 149,
+    "frontier": 509,
+    "saturated": 342,
+    "grid_lock_beats": 1,
+    "frontier_beats": 212,
+    "saturated_beats": 342,
+    "ties_locked": 152,
+    "ties_open": 293,
+    "certificates": 244,
+}
+
+
+def proved_rows():
+    """Catalogue rows with `status: proved` (the fallback if the ledger is absent)."""
+    try:
+        cases = json.load(open(CATALOGUE))["cases"]
+    except Exception:                                   # noqa: BLE001
+        return set(PROVED_FALLBACK)
+    return {int(k) for k, v in cases.items() if v.get("status") == "proved"}
+
+
+def regime_counts():
+    """Doc 128's regime counts, from `table.json` L against K — exact, no trigonometry.
+
+    The table's L is the pose's own side to 3.56e-31 (D0 in doc 128), so this fast path
+    agrees with the full `census()`; the census asserts that agreement rather than
+    assuming it.  Used by `record_guard` R5, which runs on every guard call.
+    """
+    tab = json.load(open(TABLE))
+    L = {n: Decimal(tab[str(n)]["L"]) for n in range(1, 1001)}
+    proved = proved_rows()
+    counts = {"grid_lock": 0, "frontier": 0, "saturated": 0,
+              "grid_lock_beats": 0, "frontier_beats": 0, "saturated_beats": 0,
+              "beats": 0, "ties": 0, "ties_locked": 0, "ties_open": 0}
+    score = Decimal(0)
+    for n in range(1, 1001):
+        K = SQ.grid(n)
+        r = K * K - n
+        beat = L[n] < K - BEAT_TOL
+        bucket = ("grid_lock" if r <= 4 else
+                  "frontier" if r <= 26 else "saturated")
+        counts[bucket] += 1
+        counts[f"{bucket}_beats"] += 1 if beat else 0
+        counts["beats" if beat else "ties"] += 1
+        if not beat:
+            locked = r <= 4 or n in proved
+            counts["ties_locked" if locked else "ties_open"] += 1
+        score += L[n] / Decimal(n).sqrt() - Decimal(1)
+    import cert_tally
+    counts["certificates"] = cert_tally.tally()["union"]
+    counts["score"] = f"{score:.9f}"
+    return counts
+
+
+def check_expected():
+    """[(key, expected, got)] for every drifted entry of doc 128's checkpoint."""
+    got = regime_counts()
+    return [(k, v, got[k]) for k, v in EXPECTED.items() if str(got[k]) != str(v)]
 
 
 def load():
@@ -115,6 +185,10 @@ def census(write_json=False):
     worst_d0 = max(abs(r["L"] - (r["side_lo"] + r["side_hi"]) / 2) for r in rows)
     assert worst_d0 <= Decimal("1e-9"), worst_d0
     s = SQ.guard(quiet=True)
+    # the fast path (table L only) must agree with this trigonometric census
+    fast = regime_counts()
+    assert fast["beats"] == s["beats"] and fast["ties"] == s["grid"], (fast, s)
+    assert fast["score"] == f"{s['score']:.9f}", (fast["score"], s["score"])
 
     buckets = {"grid_lock": [], "frontier": [], "saturated": []}
     for row in rows:
@@ -147,6 +221,13 @@ def census(write_json=False):
         }
         assert len(b) == len(beats) + len(ties)
         assert len(b) == len(c1) + len(c2)
+    proved = proved_rows()
+    locked = sum(1 for r in rows if not r["beat"]
+                 and (r["r"] <= 4 or r["n"] in proved))
+    open_ties = sum(1 for r in rows if not r["beat"]) - locked
+    ledger["ties_locked"] = locked
+    ledger["ties_open"] = open_ties
+    print(f"ties: {locked} locked by proof (r <= 4 or catalogue), {open_ties} open")
 
     # ---- the three laws, decided on the delivered table -------------------
     print()

@@ -31,6 +31,16 @@ Three fatal rules:
                 carrying 13–331-angle busyaprime / de Winter poses; nothing had
                 checked the label against the state.
 
+  R5 regime   doc 128's checkpoint is a *record* too: the three regime counts
+                (149 grid-lock / 509 frontier / 342 saturated), the beat split
+                (1 / 212 / 342), the tie split (152 locked + 293 open), the totals
+                (555 beats, 445 ties) and the certificate union (244) are re-derived
+                from `submission.csv` + `table.json` + the catalogue on every run
+                and compared with `synthesis_census.EXPECTED`.  Before run 177 a
+                promotion could move a row from a tie to a beat and leave doc 128's
+                taxonomy silently wrong: R3 only anchors beat counts to
+                `sqscore`, and none of the regime integers is a beat count.
+
 A line opts out explicitly by carrying one of TAGS ("historical", "stale",
 "superseded", "withdrawn"): that is the convention the prose already uses. A
 document opts out of R2 by being listed in HISTORICAL — for documents whose job
@@ -206,8 +216,21 @@ def main() -> int:
     for n, src, why in src_bad:
         bad.append(("workspace/submission/table.json", n, str(src), "R4 src/pose", why))
 
+    # ---- R5: doc 128's regime taxonomy must still describe the delivered table (run 177)
+    import synthesis_census as SC
+    counts = SC.regime_counts()
+    drift = SC.check_expected()
+    for key, exp, got in drift:
+        bad.append(("128-EXACT-SYSTEM-DEFINITION.md", "-", f"{key}={got}",
+                    "R5 regime",
+                    f"doc 128 (with synthesis_census.EXPECTED) records {key} = {exp}; "
+                    f"the table now gives {got} — update the doc and EXPECTED together"))
+
     print(f"[record_guard] delivered {cur}, beats {s['beats']}, "
-          f"rows {s['rows']}; scanned {len(docs)} docs, {claims} totals, "
+          f"rows {s['rows']}; regimes {counts['grid_lock']}/{counts['frontier']}/"
+          f"{counts['saturated']}, ties {counts['ties_locked']} locked + "
+          f"{counts['ties_open']} open, certificates {counts['certificates']}; "
+          f"scanned {len(docs)} docs, {claims} totals, "
           f"{beat_claims} beat counts, {len(src_bad)} src/pose claims")
     for name, i, lit, kind, text in bad:
         print(f"  {name}:{i}: {lit}  [{kind}]\n      {text[:110]}")
