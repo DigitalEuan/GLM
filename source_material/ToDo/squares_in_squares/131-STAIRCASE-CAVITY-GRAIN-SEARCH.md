@@ -278,3 +278,43 @@ The two live directions are unchanged in kind but sharper in number:
    `w·s ≥ w_min` and `2K−1−r ≤ 0`, i.e. `r ≥ 2K−1 ≈ 43–63` — above the band's ceiling of 26, which is
    why the motif cannot live there. A row at `r ≥ 2K−1` is a saturated row; if one is ever beaten, the
    cavity construction becomes available, and the machinery here is ready for it.
+
+---
+
+## 10. Probe (run 180): the 353 tie rows, read and poked
+
+The brief asked whether the remaining "untouched" grids can be improved at all. The list of 353 rows
+(12–13, 20–22, … 937–958, 999–1000) is exactly **every non-beat row with `r ≥ 3`** — the 92 non-beats
+excluded from it are the `r ≤ 2` rows. Its composition is not uniform:
+
+| class | rows | can it be beaten? |
+|---|---|---|
+| `r ≤ 4` (grid lock) | **56** (28 at `r = 3`, 28 at `r = 4`) | **no** — proved impossible |
+| catalogue-proved | **4** (44, 59, 76, 95) | no |
+| open ties | **293** | unknown — this is the frontier |
+
+So 60 of the 353 cannot move by any construction, and the real target is the 293 the last sixteen runs
+have attacked. Three checks this run:
+
+* **Ledger sweep.** Every `workspace/push/*.json` and `*.jsonl` record with an `n` in the list and a side
+  below `K(n)` was extracted. **0 are legal** (residual < 1e-6); the 174 hits are this run's own doomed
+  cavity seeds (`n = 1000` at 31.95 with 0.329 penetration and friends). No unpromoted candidate exists.
+* **Interleaved-boundary probe.** The constructor that produced the nearby beats
+  (`interleaved_boundary.py`: exact in integers, structurally pruned, re-decided by the independent SAT)
+  was widened from its 9 × 9 substrate default to 22 × 22 and aimed at the cheapest open ties. `n = 466`
+  returns a **legal** 466-cell pose at side **23.0** against `K = 22`; `n = 510` returns **26.0** against
+  `23`. Both are butted sums, not compressions. Above `n = 605` it builds **nothing**: its tilted block
+  is capped at 10 × 10 = 100 cells over a substrate of at most 484, so `n ≤ 584` is a structural limit,
+  not a parameter.
+* **What the neighbouring beats actually are.** `n = 998` sits 0.013761 below `K = 32` with **997 of its
+  998 squares tilted**; `n = 730` sits 0.479 below with 289 tilted. Beats in this band are "rotate
+  nearly everything and compensate at the boundary", not "insert a few diamonds" — which is why bound
+  (i), `#tilted ≥ K − r + (K−1)ε` at `L = K − ε` (only 4 at 466/510, 7 at 999, 8 at 1000), is a weak
+  constraint and gives no attack surface.
+
+**Verdict: move on from this row set as a search target.** A win there is worth ~0.4 of side (the area
+law `L ≥ sqrt(K²−r)` allows any gain from 1e-9 up to `r/(2K) = 0.39…0.50`), so it is a jump, not a
+nudge, and sixteen runs with ~20M exact constructions have found none. The row set needs a *new
+constructor* — a large-n interleaved grain (substrate ≥ 20 × 20, grains of 100+ cells, staircase
+boundary) — not another sweep of the existing ones. The other productive direction is the one that has
+actually moved the score since run 168: tighter exact poses at the **555 already-beaten rows**.
