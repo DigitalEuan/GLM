@@ -987,3 +987,22 @@ and from K = 22 it is the corner diamond's K + 0.5166571. No C1–C4 was
 entered; no promotion; score **22.208484395** (555 beats, 445 grid ties); `submission.csv` and
 `WHITEBOARD.md` untouched; Item 5 not run. Report: `127-FROM-SCRATCH-PARAMETRIC-TILINGS.md`.
 
+
+**Run 176 (2026-12-03) — the exact system definition and the visual milestone.** The synthesis run writes
+`128-EXACT-SYSTEM-DEFINITION.md`, the canonical definition of the system: the state and the two predicate
+families with proofs (containment is two interval tests per cell; separation is the four-axis SAT
+disjunction per pair), the spinor alphabet (`c² + s² = 1` identically, `c + s = 1 + 2p(q−p)/(p²+q²) ≥ 1`,
+`Q(√2)` for the one 45° case), and the five-stage reduction — construct at exact spinors, snap to a
+rational word, bracket with rational enclosures, polish at fixed angles by LP, decide with the exact gate —
+with its claims *and* its limits (no minimum is assumed rational: `n = 39` is a degree-5 Galois pose, and
+a `q ≤ 32` snap quantises to ~1e-3 rad). `scripts/synthesis_census.py` re-decides the delivered table:
+D0 `max |L − extent| = 3.56e-31`; **149** grid-lock rows (`r ≤ 4`; one beat, `n = 5`), **509** frontier
+rows (`r = 5..26`; 212 beats, 297 ties, 4 catalogue-proved → **293 open**), **342** saturated rows
+(`r ≥ 27`; **342/342 beaten**); score `2.556334846 + 12.858207539 + 6.793942010 = 22.208484395`; beat rate
+`0/120` at `r ≤ 3` rising to `100 %` from `r = 27`; frontier `j*(K)` 4 → 26. The three laws are re-decided
+on the table (445/445 ties single-class axis with zero tilted cells; 555/555 beats carry a tilted class;
+157/555 carry a 45° class; the class count is stable on 626 of the 1,000 rows, and every unstable row is a beat).
+`scripts/render_best_solves.py` writes seven showcase SVGs (`n = 5, 10, 39, 118, 127, 272, 730`) plus the
+grid-vs-multi-class comparison into `workspace/visuals/`, with Decimal geometry and the SAT contact test
+(selftest 4/4). No promotion; `submission.csv` and the root `WHITEBOARD.md` untouched; score
+**22.208484395** (555 beats, 445 grid ties, 244/555 certificates). Report: `128-EXACT-SYSTEM-DEFINITION.md`.

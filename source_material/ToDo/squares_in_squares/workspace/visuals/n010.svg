@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="640" viewBox="0 0 560 640" role="img" aria-label="n = 10 — L = 3.7071067826480 vs grid K = 4">
+<style>
+  .bg { fill: #ffffff; }
+  .box { fill: none; stroke: #0b3d91; stroke-width: 1.6; stroke-dasharray: 6 4; }
+  .cell { stroke: #1b2733; stroke-width: 0.45; stroke-linejoin: round; }
+  .contact { stroke: #d9480f; stroke-width: 0.7; stroke-dasharray: 1.6 1.9; opacity: 0.5; }
+  .dot { fill: #d9480f; opacity: 0.8; }
+  .title { fill: #10202f; }
+  .sub { fill: #4a5a6a; }
+  .mono { fill: #10202f; }
+  .label { fill: #0b3d91; }
+  .key { fill: #33415c; }
+</style>
+<rect class="bg" x="0" y="0" width="100%" height="100%"/>
+<text class="title" x="34" y="30" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="15" font-weight="600">n = 10 — L = 3.7071067826480 vs grid K = 4</text>
+<text class="sub" x="34" y="50" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="400">eight axis cells plus two at 45 degrees; proved optimal 3 + 1/sqrt(2)</text>
+<text class="sub" x="34" y="66" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="400">10 unit squares · 2 orientation classes · 11 active SAT contacts</text>
+<rect class="box" x="50.500" y="70.000" width="459.000" height="459.000"/>
+<text class="label" x="50.500" y="545.000" font-family="'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="500">L = 3.7071067826480   K = 4</text>
+<line class="contact" x1="112.408" y1="131.908" x2="236.224" y2="131.908"/>
+<line class="contact" x1="112.408" y1="131.908" x2="112.408" y2="255.724"/>
+<line class="contact" x1="236.224" y1="131.908" x2="112.408" y2="255.724"/>
+<line class="contact" x1="236.224" y1="131.908" x2="323.776" y2="255.724"/>
+<line class="contact" x1="112.408" y1="255.724" x2="236.224" y2="343.276"/>
+<line class="contact" x1="447.592" y1="467.092" x2="323.776" y2="467.092"/>
+<line class="contact" x1="447.592" y1="467.092" x2="447.592" y2="343.276"/>
+<line class="contact" x1="323.776" y1="467.092" x2="447.592" y2="343.276"/>
+<line class="contact" x1="323.776" y1="467.092" x2="236.224" y2="343.276"/>
+<line class="contact" x1="447.592" y1="343.276" x2="323.776" y2="255.724"/>
+<line class="contact" x1="323.776" y1="255.724" x2="236.224" y2="343.276"/>
+<polygon class="cell" points="50.500,193.816 174.316,193.816 174.316,70.000 50.500,70.000" fill="#dbe4ee"/>
+<polygon class="cell" points="174.316,193.816 298.132,193.816 298.132,70.000 174.316,70.000" fill="#dbe4ee"/>
+<polygon class="cell" points="50.500,317.632 174.316,317.632 174.316,193.816 50.500,193.816" fill="#dbe4ee"/>
+<polygon class="cell" points="385.684,193.816 509.500,193.816 509.500,70.000 385.684,70.000" fill="#dbe4ee"/>
+<polygon class="cell" points="385.684,529.000 509.500,529.000 509.500,405.184 385.684,405.184" fill="#dbe4ee"/>
+<polygon class="cell" points="261.868,529.000 385.684,529.000 385.684,405.184 261.868,405.184" fill="#dbe4ee"/>
+<polygon class="cell" points="385.684,405.184 509.500,405.184 509.500,281.368 385.684,281.368" fill="#dbe4ee"/>
+<polygon class="cell" points="50.500,529.000 174.316,529.000 174.316,405.184 50.500,405.184" fill="#dbe4ee"/>
+<polygon class="cell" points="323.776,343.276 411.327,255.724 323.776,168.173 236.224,255.724" fill="#c1666b"/>
+<polygon class="cell" points="236.224,430.827 323.776,343.276 236.224,255.724 148.673,343.276" fill="#c1666b"/>
+<rect x="34.000" y="551.000" width="9" height="9" fill="#dbe4ee" stroke="#33415c" stroke-width="0.4"/>
+<text class="key" x="47.000" y="559.000" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.5" font-weight="400">c0 · axis · 8</text>
+<rect x="157.000" y="551.000" width="9" height="9" fill="#c1666b" stroke="#33415c" stroke-width="0.4"/>
+<text class="key" x="170.000" y="559.000" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.5" font-weight="400">c1 · 45.000&#176; · 2</text>
+<circle class="dot" cx="174.316" cy="131.908" r="1.5"/>
+<circle class="dot" cx="112.408" cy="193.816" r="1.5"/>
+<circle class="dot" cx="174.316" cy="193.816" r="1.5"/>
+<circle class="dot" cx="280.000" cy="193.816" r="1.5"/>
+<circle class="dot" cx="174.316" cy="299.500" r="1.5"/>
+<circle class="dot" cx="385.684" cy="467.092" r="1.5"/>
+<circle class="dot" cx="447.592" cy="405.184" r="1.5"/>
+<circle class="dot" cx="385.684" cy="405.184" r="1.5"/>
+<circle class="dot" cx="280.000" cy="405.184" r="1.5"/>
+<circle class="dot" cx="385.684" cy="299.500" r="1.5"/>
+<circle class="dot" cx="280.000" cy="299.500" r="1.5"/>
+<text class="sub" x="34" y="628" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11" font-weight="400">11 active contacts (dots)</text>
+</svg>

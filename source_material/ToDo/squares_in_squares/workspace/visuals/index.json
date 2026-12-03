@@ -1,0 +1,68 @@
+{
+ "source": "workspace/submission/submission.csv",
+ "rows": {
+  "5": {
+   "L": "2.707106782448000000000000000000000000000",
+   "K": 3,
+   "classes": 2,
+   "contacts": 4,
+   "gain": "0.13098582891898130891692402731285193405070332115582",
+   "file": "workspace/visuals/n005.svg",
+   "note": "the 45-degree corner diamond: four axis cells plus one at 45 degrees"
+  },
+  "10": {
+   "L": "3.707106782648000000000000000000000000000",
+   "K": 4,
+   "classes": 2,
+   "contacts": 11,
+   "gain": "0.092620967804707112060473649553304189903696040443513",
+   "file": "workspace/visuals/n010.svg",
+   "note": "eight axis cells plus two at 45 degrees; proved optimal 3 + 1/sqrt(2)"
+  },
+  "39": {
+   "L": "6.810722084774000000000000000000000000000",
+   "K": 7,
+   "classes": 3,
+   "contacts": 68,
+   "gain": "0.030308723121215171778986634196941666191098258351671",
+   "file": "workspace/visuals/n039.svg",
+   "note": "degree-5 Galois pose (Schadt 2026): three classes, two of them tilted"
+  },
+  "118": {
+   "L": "11.00000000181800000000000000000000000000",
+   "K": 11,
+   "classes": 1,
+   "contacts": 409,
+   "gain": "-1.6736046553391518801724351657010689460872941937174E-10",
+   "file": "workspace/visuals/n118.svg",
+   "note": "the proved k^2-3 row (r = 3): the grid boundary the tilts must beat"
+  },
+  "127": {
+   "L": "11.800793728800000000000000000000000000000",
+   "K": 12,
+   "classes": 13,
+   "contacts": 301,
+   "gain": "0.017676698146583171337706378459356857280483946065075",
+   "file": "workspace/visuals/n127.svg",
+   "note": "thirteen orientation classes: the largest near-miss in the table"
+  },
+  "272": {
+   "L": "16.965501179022716168363317407337664837829",
+   "K": 17,
+   "classes": 27,
+   "contacts": 707,
+   "gain": "0.0020917982771855224143496834366679551595921898221877",
+   "file": "workspace/visuals/n272.svg",
+   "note": "twenty-seven classes: a saturated-band two-domain interlock"
+  },
+  "730": {
+   "L": "27.52081528402000000000000000000000000000",
+   "K": 28,
+   "classes": 2,
+   "contacts": 2576,
+   "gain": "0.017735422029375155856558574159347489051720587792350",
+   "file": "workspace/visuals/n730.svg",
+   "note": "the high-n two-class winner: one axis lattice plus one tilted grain"
+  }
+ }
+}

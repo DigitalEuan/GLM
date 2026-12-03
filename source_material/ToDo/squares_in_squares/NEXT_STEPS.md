@@ -737,3 +737,19 @@ own extent) is confirmed jammed — the SLP reduces the total but worsens the ma
    constructive idea must leave the axis-block-plus-strip model (e.g. a true multi-domain staggered
    lattice with two independent seam directions), or the band stays closed.
 
+## Run 176 (2026-12-03) — the definition is the deliverable
+
+1. **The system now has one canonical statement.** Doc 128 fixes the vocabulary (state, spinor, deficit,
+   branch, regime) and proves the two predicate families, so a future run can say which part of the
+   definition it is changing instead of re-deriving it.
+2. **The regime numbers are measured, not quoted.** `synthesis_census.py` re-decides all 1,000 rows:
+   149 grid-lock / 509 frontier / 342 saturated; 152 locked ties + 293 open; score decomposition
+   2.556335 + 12.858208 + 6.793942; beat rate 0/120 at `r ≤ 3` and 100 % from `r = 27`; frontier
+   `j*(K)` 4…26. Any later claim about "the open band" should quote this table.
+3. **The laws are sharpened where the tolerance bites.** The robust form of Multi-Class Necessity is about
+   tilted *cells*, not classes: 445/445 ties have none, 555/555 beats have one. The class count is a
+   1e-6-rad description that changes on 374 rows, every one of them a beat.
+4. **The next constructive target is unchanged and now better framed.** Beat `K` in `r = 5..26` with a word
+   that is *not* a single-seam block+strip (families A–I are closed at `L ≥ K`); the two-zone L-channel and
+   the corner notch are already spent, so the open direction is an interleaved multi-domain lattice with
+   two independent seam directions, or block sizes off the `K−4…K−1` grid.

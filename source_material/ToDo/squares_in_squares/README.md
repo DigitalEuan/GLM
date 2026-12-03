@@ -191,3 +191,10 @@ round-trip stability with ~2e-9 clearance). Every mathematical claim in
 the Leech layer is machine-verified with exact integer computation; no
 floats anywhere in the lattice math. Λ16's kissing number 7320 is cited
 (SPLAG), not verified — marked as such everywhere it appears.
+
+**Canonical milestone (run 176).** [`128-EXACT-SYSTEM-DEFINITION.md`](128-EXACT-SYSTEM-DEFINITION.md) is
+the definitive statement of the system: the exact state and predicate definitions with proofs, the spinor
+alphabet and the five-stage reduction, the measured regime taxonomy (149 grid-lock / 509 frontier / 342
+saturated rows; 152 locked + 293 open ties; 555 beats, score 22.208484395), the three structural laws, and
+the SVG showcase in [`workspace/visuals/`](workspace/visuals/) (seven non-trivial solves plus the
+grid-vs-multi-class comparison). Read it before the run reports; the run log below is its history.
