@@ -134,7 +134,7 @@ decision and whose earlier stages are allowed to be approximate **because** the 
 |---|---|---|---|
 | 0. construct | `parametric_tiling.py`, `block_bed.py`, `seam_carrier.py`, `interleaved_boundary.py` | a layout from a word (block × strip × diamond) with an **integer-exact** bounding box `L_num/d` | yes by construction |
 | 1. snap | `snap_certify.py` | nearest rational spinor `t = p/q`, `q ≤ 32`, written as a `field: "Q"` frame | yes after the snap; the snap itself changes the pose |
-| 2. bracket | `interval_verifier.py`, `tilt_audit.py` | rational enclosure of `cos θ, sin θ, |sin 2θ|` for the **delivered decimal** angles (Machin π, Taylor series with rational tails, `EPS = 1e-45`) | enclosure, not a point |
+| 2. bracket | `interval_verifier.py`, `tilt_audit.py` | rational enclosure of `cos θ`, `sin θ` and `abs(sin 2θ)` for the **delivered decimal** angles (Machin π, Taylor series with rational tails, `EPS = 1e-45`) | enclosure, not a point |
 | 3. polish | `regularize.py`, `pocket_insert.py` | fixed-angle LP/SLP over centres at `L`, worst-pair Fraction repair | LP with rational data → rational vertex |
 | 4. decide | `qsqrt2.gate`, `verify_certificates.py`, `snap_certify` | `ok`, `clearance`, `contacts`, `violations` — and for a promoted row a standalone `galois-certificate/1` | yes, tolerance-free |
 
