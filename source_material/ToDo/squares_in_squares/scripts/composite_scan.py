@@ -8,8 +8,11 @@ exact Decimal function of the components' sides, and every candidate row is deci
 by comparing that side with `K` and with the delivered side.
 
 THE DEFECT BUDGET (the theorem that prunes the scan, and the reason it is small)
-  A container of side L holds disjoint components C_i with bbox side L_i and cell
-  count n_i, total N = sum n_i.  Then sum L_i^2 <= L^2, so
+  A container of side L holds components C_i with BBOX-DISJOINT bounding boxes (side
+  L_i, cell count n_i, total N = sum n_i).  Disjoint squares do not imply this on
+  their own, and without it the budget is false: run 179's audit finds 551 of the
+  555 delivered beats violating the per-square version, so the hypothesis is not
+  decoration.  Given it, sum L_i^2 <= L^2, so
 
       sum e_i <= L^2 - N,      e_i = L_i^2 - n_i  (the component's bbox defect).
 

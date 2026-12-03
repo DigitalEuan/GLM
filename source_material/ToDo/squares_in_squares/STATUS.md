@@ -1060,3 +1060,35 @@ ties, 244 certificates); guards green (`sqscore`, `record_guard` R1–R5, `cert_
 `glm_wheels --audit` 708 functions / 0 offenders, `diamond_wrap --selftest` 10/10). Report:
 `130-DIAMOND-GENERALIZATION-AND-WRAPUP.md`, which also carries the study summary — every constructive
 channel is now closed with a number, and the remaining target is a new low-defect pose inside the band.
+
+## Run 179 — the staircase cavity, and the budget that was not there
+
+The run was sent to build the motif the best solves appear to wear (wall-anchored axis staircase shell,
+tilted core flexing 21°–45° along the spine, rattlers) and test it on the largest-deficit open ties. It
+built the generator, then the audit refused the premise. **The per-square defect budget
+`Σ((|c|+|s|)²−1) ≤ L²−n` is false: 551 of the 555 delivered beats violate it** (worst `n = 636`: defect
+324.000 against slack 25.926; `n = 730`: 289.000 against 27.395). The integral fails because a rotated
+square's chord tapers to its vertices, so overlapping bboxes — which the best solves exploit — are what
+it forbids. The exact **component** form for bbox-disjoint components is run 177's and stands; the
+per-square form is retired, and `composite_scan`'s docstring now carries the hypothesis. Bound (i)
+`#tilted ≥ n − (K−1)L` survives (**0** violations in 555) but is weak in the band.
+
+With the budget gone, a **capacity lemma** closes the motif using only one number: a tilted square at
+21.2° is `w_min = 343/265 = 1.294340` wide, while the shell's spacing is `s = (L−1)/(K−2) ≈ 1.03`. A
+`w`-deep seam leaves `core(w) = (2K−1−r) + (K−2)w` squares to place in a cavity of width `(w+1)s−1`,
+which holds `⌊(L−1)/w_min⌋·⌊((w+1)s−1)/w_min⌋` — fewer than the core at **every** depth, because the
+capacity slope `L·s/w_min² = 13.76…19.71` is below `K−2 = 20…30`. **40 of 40** open ties with `r ≥ 18`
+are refused at depths 0–4 (closest gap −25); at `n = 1000` the core is `39 + 30w` against capacity
+`0, 0, 23, 46, 69`. The lemma is angle-sharp: a one-cell cavity can host only a grain within ~1.9° of
+the axis, so the brief's 20°–45° window is not marginal but two orders of magnitude away.
+
+Thirteen settlement builds at the brief's targets (`n = 1000` at three `δ` plus the S spine, the five
+largest-`r` rows, the four smallest-`K` rows) stall at **0.2689…0.4369** of penetration in **14.1 s**,
+with the pose exactly filling the box and **0** poses under the 1e-6 floor — so `regularize.py` and
+C1–C4 were not entered and nothing was promoted. The generator is control-tested **9/9** in 1.1 s
+(exact shell gate, exact counts, the flex walking all seven spinors); total wall clock **16.2 s**.
+
+`submission.csv` and the root `WHITEBOARD.md` untouched; score **22.208484395** (555 beats, 445 ties,
+244 certificates); guards green (`sqscore` 22.208484395/555/445, `record_guard` R1–R5, `cert_tally`
+244 of 555, `glm_wheels --audit` 708 functions / 0 offenders). Report:
+`131-STAIRCASE-CAVITY-GRAIN-SEARCH.md`.
