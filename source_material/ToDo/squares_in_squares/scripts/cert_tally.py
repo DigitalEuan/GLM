@@ -45,7 +45,13 @@ OUT = ROOT / "workspace/push/cert_tally.json"
 TOL = 1e-9
 
 
-def main() -> int:
+def tally() -> dict:
+    """The certificate ledger record, computed from the delivered table.
+
+    Separated from `main()` in run 177 so `record_guard`'s regime rule can read the
+    union without parsing printed text.  The assertions and the arithmetic are the
+    run-170 ones, unchanged; this function prints nothing.
+    """
     tab = json.load(open(TAB))
     L = {int(k): float(v["L"]) for k, v in tab.items()}
     K = {n: math.ceil(math.sqrt(n)) for n in L}
@@ -78,24 +84,27 @@ def main() -> int:
     union = valid | set(imported)
     rest = beats - union
     assert len(valid) + len(imported) == len(union), "the sources overlap"
+    return {"beats": len(beats), "frozen_issued": len(issued),
+            "frozen_valid": sorted(valid), "frozen_stale": sorted(
+                ({"n": r["n"], "L0": r["L0"], "L_now": L[r["n"]]} for r in stale),
+                key=lambda r: r["n"]),
+            "imported": sorted(imported), "union": len(union),
+            "rest": len(rest), "max_n_frozen": max(valid),
+            "max_n_imported": max(imported)}
 
-    print(f"beats {len(beats)}")
-    print(f"frozen certificates issued {len(issued)}; valid {len(valid)}; "
-          f"stale {len(stale)}")
-    print("  stale: " + ", ".join(f"n={r['n']} ({r['L0']:.6f} -> {L[r['n']]:.6f})"
-                                  for r in sorted(stale, key=lambda r: r["n"])))
-    print(f"imported exact {len(imported)}: "
-          + ", ".join(str(n) for n in sorted(imported)))
-    print(f"union {len(union)} of {len(beats)} beats; {len(rest)} rest on the "
-          f"decimal CSV")
-    print(f"max n: frozen {max(valid)}; imported {max(imported)}")
-    rec = {"beats": len(beats), "frozen_issued": len(issued),
-           "frozen_valid": sorted(valid), "frozen_stale": sorted(
-               ({"n": r["n"], "L0": r["L0"], "L_now": L[r["n"]]} for r in stale),
-               key=lambda r: r["n"]),
-           "imported": sorted(imported), "union": len(union),
-           "rest": len(rest), "max_n_frozen": max(valid),
-           "max_n_imported": max(imported)}
+
+def main() -> int:
+    rec = tally()
+    print(f"beats {rec['beats']}")
+    print(f"frozen certificates issued {rec['frozen_issued']}; "
+          f"valid {len(rec['frozen_valid'])}; stale {len(rec['frozen_stale'])}")
+    print("  stale: " + ", ".join(f"n={r['n']} ({r['L0']:.6f} -> {r['L_now']:.6f})"
+                                  for r in rec["frozen_stale"]))
+    print(f"imported exact {len(rec['imported'])}: "
+          + ", ".join(str(n) for n in rec["imported"]))
+    print(f"union {rec['union']} of {rec['beats']} beats; {rec['rest']} rest on "
+          f"the decimal CSV")
+    print(f"max n: frozen {rec['max_n_frozen']}; imported {rec['max_n_imported']}")
     if "--write" in sys.argv:
         json.dump(rec, open(OUT, "w"), indent=1)
         print("ledger ->", OUT.relative_to(ROOT))

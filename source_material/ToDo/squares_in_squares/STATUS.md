@@ -1006,3 +1006,23 @@ on the table (445/445 ties single-class axis with zero tilted cells; 555/555 bea
 grid-vs-multi-class comparison into `workspace/visuals/`, with Decimal geometry and the SAT contact test
 (selftest 4/4). No promotion; `submission.csv` and the root `WHITEBOARD.md` untouched; score
 **22.208484395** (555 beats, 445 grid ties, 244/555 certificates). Report: `128-EXACT-SYSTEM-DEFINITION.md`.
+
+**Run 177 (2026-12-03) — the regime guard R5 and the composite tiling scan.** Doc 128's taxonomy becomes
+executable: `synthesis_census.EXPECTED` holds the twelve checkpoint entries and `regime_counts()`
+re-derives them from the CSV in `Decimal` (score 22.208484395, 555 beats, 445 ties, 149/509/342 regimes
+with 1/212/342 beats, 152 locked + 293 open ties, 244 certificates); `record_guard` **R5** compares them
+on every call, the census asserts the fast path equals the full trigonometric census (beats, ties, 9-dp
+score), and a planted drift (294 open / 554 beats) returns exactly those two violations. Then
+`scripts/composite_scan.py` runs the first exact composite scan over the 293 open ties: **1,306,998**
+constructions in **5.3 s**, no solver and no relaxation, pruned by the **defect budget**
+`Σe_i ≤ L² − N ⇒ Σe_i < r` (a `k×k` copy needs `k²e₀ < r(N)`; a four-component join needs `Σe_i < r`,
+and the four smallest defects sum to `14.963426676`, so 213 of the 293 are excluded by theorem and the
+other 80 reduce to the nine rows with `e < 6`). Replication (224 constructions, four of which beat their
+own ceiling — best `n₀ = 241, k = 2 → N = 964` at `L = 31.974234194 < 32`, but `0.4387` above the
+delivered side there), 4-quadrant joins (20,800 leaves, none beating its own ceiling) and border tilings
+(1,285,974, of which 4,370 beat their own ceiling) beat **none** of the 293. The closest approach
+anywhere is `1.5e-8` of side at `n = 332` — worth `8.2e-10` of score (under the 1e-9 floor) at a row that
+is not an open tie. No C1–C4 entered (no candidate), no promotion; `submission.csv` and the root
+`WHITEBOARD.md` untouched; guards green (`sqscore` 22.208484395 / 555 / 445, `cert_tally` 244 of 555,
+`glm_wheels --audit` 708 functions / 0 offenders, `composite_scan --selftest` 4/4). Report:
+`129-REGIME-GUARDS-AND-COMPOSITE-TILING.md`.

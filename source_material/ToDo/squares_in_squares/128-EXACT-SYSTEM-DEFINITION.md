@@ -13,6 +13,12 @@ they merely failed to find.
 > structural laws; §4 is what transfers to exact-provenance computation and the GLM; §5 is the visual
 > showcase; §6–§7 are the ledger and the reproduction. Every number in §2 and §3 is computed by
 > `scripts/synthesis_census.py` from the delivered CSV and `table.json`, not asserted from memory.
+>
+> **Run 177 update.** The counts below are now *enforced*: `synthesis_census.EXPECTED` records this
+> document's twelve checkpoint entries and `record_guard` **R5** re-derives them from the CSV on every
+> guard call (and the census asserts the fast path equals the full census). Report 129 also closes the
+> composite channel for three families with a defect-budget theorem: 1,306,998 replication and tiling
+> constructions beat **0 of the 293 open ties**. Nothing in §2 or §3 changed.
 
 ---
 
