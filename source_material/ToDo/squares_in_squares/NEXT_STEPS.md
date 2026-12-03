@@ -773,3 +773,30 @@ own extent) is confirmed jammed — the SLP reduces the total but worsens the ma
    row) rather than rearranging our own beats: every composite inherits its components' defects, and the
    delivered beats' defects (median `22.469`) nearly exhaust the largest budget in the band. Stop
    re-running replications and 4-quadrant joins — the theorem covers them.
+
+## Run 178 (2026-12-03) — the diamond frame is closed, and so is the relaxation channel
+
+1. **The `n = 5` seed is a family, and it is exactly tight.** `n = m² + 4p²`, `L = 2p + m/√2`: an `m × m`
+   grain at 45° (bbox exactly `m√2`) between four `p × p` upright pockets. The pocket's inner corner sits
+   on the diamond's boundary for every `(m, p)` (`|dx| + |dy| = L − 2p = m/√2`), so the layout has four
+   exact point contacts and no rounding anywhere; the delivered `n = 5` row is `(1, 1)` up to its
+   1.26e-9 render pad. Feasibility is `m ≤ 2√2 p`, and `m√2 ≤ L < K ≤ 32` caps `m` at 22 — the brief's
+   `m = 1..22` is the arithmetic range, not a sample.
+2. **The sweep is exhaustive and empty.** 371 `(m, p)` pairs with `n ≤ 1000`, 230 feasible, 53 gated
+   exactly, **15 ceiling beats — every one at `m = 1`** (`n = 4p² + 1`, the Block45 law, all already
+   delivered and all better in the table), **64 open-tie rows, 0 beaten**. The closest is `n = 20` at
+   `L − K = √2 − 1 = 0.414214`; the family's own slack `m(2√2p − m/2)` exceeds the row's deficit on every
+   member with `m ≥ 2`, which is the same statement as `L > K`.
+3. **The gate economy is a theorem, not a shortcut.** A hit needs `K(m') > L` for some tie `m' ≤ N`, and
+   `K` is non-decreasing, so `L − K(N) ≥ 0` rules out every tie at once; removal closure is non-trivial
+   only where `floor(L)² ≤ N`, and for this family that happens only at `m = 1` (where the only row in the
+   window is the member itself).
+4. **The bottom-up relaxation channel is now measured.** Coupled `(x, y, θ)` dynamics from a diamond-grain
+   seed at `L = K − 0.005` on the five largest-`r` open ties stall at `1.097e-3 … 2.485e-3` of
+   penetration, unchanged from 300 to 800 iterations, with the pose inside the box and 16–18 tilted
+   squares left — three orders of magnitude above the 1e-6 that enters the exact path. 0 candidates, so
+   `regularize.py` and C1–C4 were not entered.
+5. **What is left.** Not a rearrangement: the band's deficit `r ≤ 25` must pay for the packing's own slack
+   `L² − n`, and every family the record owns (seams, parametrics, composites, diamond frames) spends
+   more than that. The open direction is still the one doc 129 §6 named — a **new low-defect pose inside
+   the band**, i.e. a contact graph nobody has written down, with `L² − n < r` at the target row.

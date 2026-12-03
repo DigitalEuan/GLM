@@ -83,6 +83,30 @@
  exact overlap +1.00e-8, refused; 0 candidates; no C1–C4, no promotion**; score 22.208484395
  (555/445), Item 5 not run. Report 126.
 
+**Run 178 (2026-12-03) — the `n = 5` diamond frame generalised; the wrap test stalls.** The delivered
+`n = 5` row is an exactly tight `(m, p) = (1, 1)` member of `n = m² + 4p²`, `L = 2p + m/√2`: an `m × m`
+grain of unit squares at 45° (bounding box exactly `m√2`) centred between four `p × p` corner pockets,
+whose inner corner `(p, p)` lies on the diamond's boundary — four exact point contacts, nothing rounded.
+`scripts/diamond_wrap.py` enumerates all **371** `(m, p)` with `n ≤ 1000` (`m = 1..31`, covering the
+brief's `m = 1..22`, which is the arithmetic range at `K ≤ 32`): **230 feasible** (`m ≤ 2√2 p`), **53
+gated exactly** (45 by `qsqrt2.gate` in full; control 10 requires the conservative pair gate and the full
+gate to agree, checked to `n = 580`), **15 beat their own ceiling — all at `m = 1`** (`n = 4p² + 1`, the
+Block45 law; the table is better on every one by `0.0316…0.1863` except `n = 5`, better by the 1.26e-9
+render pad), **64 are rows that are still open ties, and 0 of the 293 are beaten** — the closest by
+`√2 − 1 = 0.414214` at `n = 20`, whose slack `8√2 − 2 = 9.313708` is 1.86× the row's deficit `r = 5`.
+The sweep is pruned exactly: a hit needs `K(N) > L`, so a member with margin `≥ 0` cannot close onto a
+tie and needs no gate, and removal closure collapses to the row itself (`floor(L)² ≤ N` only at `m = 1`).
+Part 2 seeds the five largest-`r` open ties (`999/25, 937/24, 1000/24, 877/23, 938/23` — `n = 998` is a
+delivered beat at `31.986238620`, not an open tie, and no open tie has `r = 26`) at `L = K − 0.005` with a
+central 4 × 4 grain plus free upright squares, and runs coupled `(x, y, θ)` dynamics (min-translation
+projection, a per-square `θ` fan, a cold full-step stage): residuals **1.097e-3 … 2.485e-3**, unchanged
+by a 2.7× iteration increase, pose inside the box, 16–18 tilted squares left, **0 candidates below 1e-6**.
+The C1 route is control-tested end to end (the kicked `n = 5` pose repaired to `9.59e-14`, gated,
+certified). No C1–C4, no promotion; score 22.208484395 (555/445), certificates 244; guards green
+(`sqscore`, `record_guard` R1–R5, `cert_tally`, `glm_wheels --audit` 708 / 0, `diamond_wrap --selftest`
+10/10). Report 130, which also carries the study summary: every constructive channel is now closed with a
+number, and the remaining target is a new low-defect pose inside the band.
+
 **Run 177 (2026-12-03) — the regime guard, and the composite scan: the open band is defect-bound.**
 `synthesis_census.EXPECTED` + `regime_counts()` make doc 128's twelve checkpoint entries executable, and
 `record_guard` gains **R5**: the fast path is asserted against the full trigonometric census (beats, ties,

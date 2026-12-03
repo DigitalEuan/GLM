@@ -1026,3 +1026,37 @@ is not an open tie. No C1–C4 entered (no candidate), no promotion; `submission
 `WHITEBOARD.md` untouched; guards green (`sqscore` 22.208484395 / 555 / 445, `cert_tally` 244 of 555,
 `glm_wheels --audit` 708 functions / 0 offenders, `composite_scan --selftest` 4/4). Report:
 `129-REGIME-GUARDS-AND-COMPOSITE-TILING.md`.
+
+**Run 178 (2026-12-03) — the `n = 5` diamond frame generalised, and the bottom-up wrap test.** The
+delivered `n = 5` pose is read exactly as an `(m, p) = (1, 1)` member of the family `n = m² + 4p²`,
+`L = 2p + m/√2` (an `m × m` grain of unit squares at 45° with bounding box exactly `m√2`, centred
+between four `p × p` upright corner pockets). The construction is **exactly tight for every `(m, p)`**:
+the pocket's inner corner `(p, p)` satisfies `|dx| + |dy| = L − 2p = m/√2`, so each pocket meets the
+diamond at one exact point (control 3 machine-checks 140 inner corners at slack exactly 0).
+`scripts/diamond_wrap.py` enumerates all **371** `(m, p)` with `n ≤ 1000` in integers and `Q(√2)`
+(float-free, **15.2 s**): **230 feasible** (`m ≤ 2√2 p`), **53 gated exactly** (45 by `qsqrt2.gate` in
+full), **15 beat their own ceiling and all are `m = 1`** — `n = 4p² + 1`, the known Block45 law, which
+the table already dominates by `0.031576686` (n = 17), `0.108487170` (37), `0.171572873` (65 … 577) and
+`0.186291497` (677, 785, 901); the only side the family wins is `n = 5`, by the 1.26e-9 render pad.
+**64 of the 293 open ties are rows of the family, and 0 are beaten**: every one has `L > K`, the closest
+by `√2 − 1 = 0.414214` at `n = 20` (`L = 4 + √2 = 5.414214` vs `K = 5`; slack `8√2 − 2 = 9.313708`
+against `r = 5`), the median by `4.071068` and the worst by `6.727922`. The sweep is pruned exactly
+rather than heuristically: a hit needs `K(N) > L` for some tie `m' ≤ N` and `K` is non-decreasing, so a
+member with `L − K(N) ≥ 0` cannot close onto a tie and needs no gate — which is why 53 gates suffice for
+230 members, and why removal closure collapses to the row itself (`floor(L)² ≤ N` only at `m = 1`).
+Part 2 attacks the five largest-deficit open ties (`999/25, 937/24, 1000/24, 877/23, 938/23`; `n = 998`
+is a delivered beat at `31.986238620`, not an open tie, and no open tie has `r = 26`) with a bottom-up
+seed at `L = K − 0.005` — a central 4 × 4 diamond grain plus free upright squares on a jittered lattice,
+corner-notched, no strip template and no declared contact — and coupled `(x, y, θ)` dynamics
+(min-translation separation projection, a per-square 5-point `θ` fan on the 40 most-penetrating squares,
+`2e-4` escapes, then a 200-pass cold stage). Ten relaxations in **23.5 s** stall at **1.097e-3 …
+2.485e-3** of penetration with the pose inside the box (needed side exactly `K − 0.005`) and 16–18 tilted
+squares left; the residual is unchanged at 800 iterations, so it is a local minimum of the projection and
+not an unfinished run. **0 candidates below 1e-6**, so `regularize.py` was not entered and C1–C4 not
+reached; the C1 route is control-tested end to end (the delivered `n = 5` pose kicked `1e-7`, repaired to
+`9.59e-14` by the cold stage, snapped, gated `ok` and certified `field: "Q"`). No promotion;
+`submission.csv` and the root `WHITEBOARD.md` untouched; score **22.208484395** (555 beats, 445 grid
+ties, 244 certificates); guards green (`sqscore`, `record_guard` R1–R5, `cert_tally` 244 of 555,
+`glm_wheels --audit` 708 functions / 0 offenders, `diamond_wrap --selftest` 10/10). Report:
+`130-DIAMOND-GENERALIZATION-AND-WRAPUP.md`, which also carries the study summary — every constructive
+channel is now closed with a number, and the remaining target is a new low-defect pose inside the band.
