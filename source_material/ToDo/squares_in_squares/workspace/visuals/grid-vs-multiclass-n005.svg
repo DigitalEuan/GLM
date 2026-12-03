@@ -31,7 +31,7 @@
 <circle class="dot" cx="236.667" cy="221.333" r="1.6"/>
 <circle class="dot" cx="153.333" cy="263.000" r="1.6"/>
 <text class="sub" x="510.000" y="96.000" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="400">the multi-class pose</text>
-<text class="mono" x="510.000" y="114.000" font-family="'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="500">L = 2 + ½√2 = 2.7071067811865475 — two classes, 4 contacts</text>
+<text class="mono" x="510.000" y="114.000" font-family="'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="500">optimum 2 + ½√2 (delivered 2.707106782448)</text>
 <rect class="box" x="510.000" y="162.408" width="225.592" height="225.592"/>
 <polygon class="cell" points="622.796,334.129 681.722,275.204 622.796,216.278 563.871,275.204" fill="#c1666b"/>
 <polygon class="cell" points="510.000,388.000 593.333,388.000 593.333,304.667 510.000,304.667" fill="#dbe4ee"/>
@@ -42,6 +42,6 @@
 <circle class="dot" cx="658.361" cy="310.769" r="1.6"/>
 <circle class="dot" cx="587.231" cy="239.639" r="1.6"/>
 <circle class="dot" cx="658.361" cy="239.639" r="1.6"/>
-<text class="sub" x="40" y="412" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.5" font-weight="400">dashed: the container of side L · left: the 5-cell grid at L = K = 3 · right: the delivered pose at L = 2.7071067811865475,</text>
+<text class="sub" x="40" y="412" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.5" font-weight="400">dashed: the container of side L · left: the 5-cell grid at L = K = 3 · right: the pose whose exact optimum is 2 + ½√2 = 2.7071067811865475,</text>
 <text class="sub" x="40" y="428" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.5" font-weight="400">which is 0.2928932188134525 below K — the diamond pays for the two corner columns the grid cannot use.</text>
 </svg>

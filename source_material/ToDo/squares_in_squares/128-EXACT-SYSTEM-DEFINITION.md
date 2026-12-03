@@ -121,8 +121,9 @@ The second is the exact content of the strip-footprint law (§3.3): a tilted cel
 **Where `√2` enters.** `θ = 45°` needs `t = tan 22.5° = √2 − 1 ∉ Q`. That single case is why the field
 tower exists: `qsqrt2.Q2` is `a + b√2` with `a, b ∈ Q`, and `exact_field.Quad(d)` generalises it to
 `Q(√d)`. The zero test is exact (`sign(a + b√2)` compares `a²` with `2b²` in the mixed-sign case), so a
-45° contact is decided by integers. The delivered 45° rows are exactly of this kind: `n = 5` has
-`L = 2 + ½√2` and `n = 10` has `L = 3 + ½√2`, both in `Q(√2)`.
+45° contact is decided by integers. The 45° rows are exactly of this kind: `n = 5` and `n = 10` have the exact optima
+`2 + ½√2` and `3 + ½√2` (delivered with the 1.3e-9 render pad, `2.707106782448` and
+`3.707106782648`), both in `Q(√2)`.
 
 ### 1.4 The reduction pipeline
 

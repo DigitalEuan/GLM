@@ -266,7 +266,7 @@ def comparison(width=900, height=452):
             ("the grid: 5 cells in a 3 x 3 box", grid, Decimal(K),
              f"L = K = 3 — one orientation class, {len(grid_con)} contacts", 1),
             ("the multi-class pose", delivered, sides[n],
-             f"L = 2 + ½√2 = 2.7071067811865475 — two classes, {len(del_con)} contacts", 2)):
+             "optimum 2 + ½√2 (delivered 2.707106782448)", 1)):
         cls, groups, _, n_axis = classes_of(pose)
         sc = Decimal(250) / Decimal(K)
         ox, oy = (Decimal(70) if not panels else Decimal(510)), Decimal(388)
@@ -296,7 +296,8 @@ def comparison(width=900, height=452):
             T("sub", 40, 52, "Same scale. The grid needs a full 3 x 3 cell (L = 3); four "
               "axis cells plus one at 45&#176; close the box at 2 + ½√2.", "12", SANS)]
     tail = [T("sub", 40, 412, "dashed: the container of side L · left: the 5-cell grid "
-              "at L = K = 3 · right: the delivered pose at L = 2.7071067811865475,", "10.5", SANS),
+              "at L = K = 3 · right: the pose whose exact optimum is 2 + ½√2 = 2.7071067811865475,",
+              "10.5", SANS),
             T("sub", 40, 428, "which is 0.2928932188134525 below K — the diamond pays for "
               "the two corner columns the grid cannot use.", "10.5", SANS), "</svg>"]
     return "\n".join(head + panels + tail)

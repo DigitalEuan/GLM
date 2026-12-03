@@ -197,4 +197,4 @@ the definitive statement of the system: the exact state and predicate definition
 alphabet and the five-stage reduction, the measured regime taxonomy (149 grid-lock / 509 frontier / 342
 saturated rows; 152 locked + 293 open ties; 555 beats, score 22.208484395), the three structural laws, and
 the SVG showcase in [`workspace/visuals/`](workspace/visuals/) (seven non-trivial solves plus the
-grid-vs-multi-class comparison). Read it before the run reports; the run log below is its history.
+grid-vs-multi-class comparison). Read it before the run reports; `04-RUN-LOG.md` is its history.
