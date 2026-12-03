@@ -711,3 +711,45 @@ own extent) is confirmed jammed — the SLP reduces the total but worsens the ma
 3. **Checkpoints are fixed.** Every future solver batch writes `solver_state_163b_<n>.json`; run the
    conversion test on all five rows before spending a long budget on any one.
 
+## Run 174 (2026-12-02) — the repair channel is closed; the template scan is a negative
+
+1. **Item 4 is closed, not deferred.** The near-miss fails the unperturbed anchor SLP, the 12-trial
+   collective-move stop-gate (best residual 5.788e-3 vs 1e-9), and the growth phase's +1.11e-2
+   certificate. Reopening it requires a zero-overlap construction, not a projection or a local move.
+2. **The discrete template scan is a negative for the tested family.** 1,140 fixed-angle LP trials on
+   n = 111/112/134/135/159/160 at K − 1e-8: 1,134 LP-infeasible; the six feasible points are the axis
+   relaxation with exact overlap +1.00e-8, refused by the gate. The translation-only LP cannot spend
+   the compression as anything but penetration from these templates.
+3. **What remains is constructive.** A from-scratch two-zone/tilted-strip layout with zero-overlap
+   slack at the target side, then the fixed-angle LP only as a finisher. Do not re-run the same
+   rotation/shift sweep.
+
+## Run 175 (2026-12-02) — the parametric families are grid-dominated
+
+1. **The constructor exists and is exact.** `parametric_tiling.py` builds the five named families from
+   scratch in Fractions, with analytic bboxes; selftest 8/8. It is the instrument to extend, not a
+   failed probe.
+2. **The families tie at best.** 12.72M constructions over 509 band rows: 0 grid beats; the six rows
+   at L = K (n = 42, 56, 57, 72, 73, 74) beat the delivered side only by its 1.8e-9 render pad and were
+   not promoted. Best true margins are K+2.6e-2…K+0.52; the block+strip and corner-notch families reach
+   at best a tie because every strip has `c+s ≥ 1`.
+3. **The remaining open ties need a non-parametric rearrangement.** Do not re-run A–F sweeps; the next
+   constructive idea must leave the axis-block-plus-strip model (e.g. a true multi-domain staggered
+   lattice with two independent seam directions), or the band stays closed.
+
+## Run 176 (2026-12-03) — the definition is the deliverable
+
+1. **The system now has one canonical statement.** Doc 128 fixes the vocabulary (state, spinor, deficit,
+   branch, regime) and proves the two predicate families, so a future run can say which part of the
+   definition it is changing instead of re-deriving it.
+2. **The regime numbers are measured, not quoted.** `synthesis_census.py` re-decides all 1,000 rows:
+   149 grid-lock / 509 frontier / 342 saturated; 152 locked ties + 293 open; score decomposition
+   2.556335 + 12.858208 + 6.793942; beat rate 0/120 at `r ≤ 3` and 100 % from `r = 27`; frontier
+   `j*(K)` 4…26. Any later claim about "the open band" should quote this table.
+3. **The laws are sharpened where the tolerance bites.** The robust form of Multi-Class Necessity is about
+   tilted *cells*, not classes: 445/445 ties have none, 555/555 beats have one. The class count is a
+   1e-6-rad description that changes on 374 rows, every one of them a beat.
+4. **The next constructive target is unchanged and now better framed.** Beat `K` in `r = 5..26` with a word
+   that is *not* a single-seam block+strip (families A–I are closed at `L ≥ K`); the two-zone L-channel and
+   the corner notch are already spent, so the open direction is an interleaved multi-domain lattice with
+   two independent seam directions, or block sizes off the `K−4…K−1` grid.

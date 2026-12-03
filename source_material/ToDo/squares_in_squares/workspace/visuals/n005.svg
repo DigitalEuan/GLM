@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="640" viewBox="0 0 560 640" role="img" aria-label="n = 5 — L = 2.7071067824480 vs grid K = 3">
+<style>
+  .bg { fill: #ffffff; }
+  .box { fill: none; stroke: #0b3d91; stroke-width: 1.6; stroke-dasharray: 6 4; }
+  .cell { stroke: #1b2733; stroke-width: 0.45; stroke-linejoin: round; }
+  .contact { stroke: #d9480f; stroke-width: 0.7; stroke-dasharray: 1.6 1.9; opacity: 0.5; }
+  .dot { fill: #d9480f; opacity: 0.8; }
+  .title { fill: #10202f; }
+  .sub { fill: #4a5a6a; }
+  .mono { fill: #10202f; }
+  .label { fill: #0b3d91; }
+  .key { fill: #33415c; }
+</style>
+<rect class="bg" x="0" y="0" width="100%" height="100%"/>
+<text class="title" x="34" y="30" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="15" font-weight="600">n = 5 — L = 2.7071067824480 vs grid K = 3</text>
+<text class="sub" x="34" y="50" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="400">the 45-degree corner diamond: four axis cells plus one at 45 degrees</text>
+<text class="sub" x="34" y="66" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="400">5 unit squares · 2 orientation classes · 4 active SAT contacts</text>
+<rect class="box" x="50.500" y="70.000" width="459.000" height="459.000"/>
+<text class="label" x="50.500" y="545.000" font-family="'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="500">L = 2.7071067824480   K = 3</text>
+<line class="contact" x1="280.000" y1="299.500" x2="135.277" y2="444.223"/>
+<line class="contact" x1="280.000" y1="299.500" x2="424.723" y2="444.223"/>
+<line class="contact" x1="280.000" y1="299.500" x2="135.277" y2="154.777"/>
+<line class="contact" x1="280.000" y1="299.500" x2="424.723" y2="154.777"/>
+<polygon class="cell" points="280.000,419.393 399.893,299.500 280.000,179.607 160.107,299.500" fill="#c1666b"/>
+<polygon class="cell" points="50.500,529.000 220.054,529.000 220.054,359.446 50.500,359.446" fill="#dbe4ee"/>
+<polygon class="cell" points="339.946,529.000 509.500,529.000 509.500,359.446 339.946,359.446" fill="#dbe4ee"/>
+<polygon class="cell" points="50.500,239.554 220.054,239.554 220.054,70.000 50.500,70.000" fill="#dbe4ee"/>
+<polygon class="cell" points="339.946,239.554 509.500,239.554 509.500,70.000 339.946,70.000" fill="#dbe4ee"/>
+<rect x="34.000" y="551.000" width="9" height="9" fill="#dbe4ee" stroke="#33415c" stroke-width="0.4"/>
+<text class="key" x="47.000" y="559.000" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.5" font-weight="400">c0 · axis · 4</text>
+<rect x="157.000" y="551.000" width="9" height="9" fill="#c1666b" stroke="#33415c" stroke-width="0.4"/>
+<text class="key" x="170.000" y="559.000" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.5" font-weight="400">c1 · 45.000&#176; · 1</text>
+<circle class="dot" cx="207.638" cy="371.862" r="1.5"/>
+<circle class="dot" cx="352.362" cy="371.862" r="1.5"/>
+<circle class="dot" cx="207.638" cy="227.138" r="1.5"/>
+<circle class="dot" cx="352.362" cy="227.138" r="1.5"/>
+<text class="sub" x="34" y="628" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11" font-weight="400">4 active contacts (dots)</text>
+</svg>

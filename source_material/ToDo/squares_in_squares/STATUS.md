@@ -959,3 +959,50 @@ both above the delivered 11.8007937288 / 11.9760483858, so C1 fails at the targe
 No promotion; `submission.csv` and the root `WHITEBOARD.md` untouched; Item 5 not run. Score
 **22.208484395** (555 beats, 445 grid ties). Report: `125-BOUNDED-ITEM4-CONVERSION-127-132.md`.
 
+**Run 174 (2026-12-02) — jam-escape stop-gate refused; discrete template scan refused.** The n = 127
+near-miss stop-gate (`scripts/jam_escape_gate.py`) ran 12 deterministic collective trials — cluster
+rotations ±0.02/0.05/0.10 rad, cluster shifts, and ±0.03 rad relief on the ten deepest pairs — each
+followed by the no-growth anchor SLP at the delivered side 11.8007937288. The best residual was
+**5.788e-3** (cluster10 shift +0.005), the rotations made it worse (4.1e-2…4.4e-1), and **no trial
+legalized**; the batch used 9.9 s of its 90 s cap, so no exact SAT or C1–C4 was entered. With run
+173's anchor failure, the **Item 4 near-miss repair channel for n = 127/132/228 is closed as a
+documented negative**. The discrete scan (`scripts/discrete_scan.py`) ran **1,140 fixed-angle LP
+trials** (190 each on n = 111, 112, 134, 135, 159, 160) at L = K − 1e-8 from a loose (K + 0.01) state,
+over axis / strip / diagonal / two-zone templates at seven rational spinors t = p/q and three seam
+shifts: **1,134 LP-infeasible, six feasible (axis only) with exact-gate overlap +1.00e-8 refused, 0
+candidates**. No promotion; score **22.208484395** (555 beats, 445 grid ties); `submission.csv` and
+`WHITEBOARD.md` untouched; Item 5 not run. Report: `126-JAM-ESCAPE-GATE-AND-DISCRETE-LP-SCAN.md`.
+
+**Run 175 (2026-12-02) — from-scratch parametric tilings: 6.49M constructions, zero beats.**
+`scripts/parametric_tiling.py` constructs exact-Fraction layouts from axis blocks and tilted strips at
+primitive rational spinors (`p<q≤30`, `d=p²+q²`) with integer-exact bounding boxes and zero overlap by
+construction; the exact `qsqrt2` gate confirms every emitted layout and `--selftest` passes **8/8**
+(including n = 5 at 2.707106782 < 3 and n = 10 at 3.707106783 < 4). The sweep enumerated **12,326,500**
+main-family constructions (A/C/D/E/G/H/I/O) plus **389,655** staggered two-strip constructions (F) over
+**509** rows of the r = K²−n ∈ 5..26 band in n ≤ 1000: **0 rows beat the grid and 0 beat the delivered
+side**. The best the families reach is a tie at K (n = 5, 10, 11, 17, 26, 37, 50, and I ties K = 7..9 at
+n = 37/50/65); six rows (n = 42, 56, 57, 72, 73, 74) reach L = K and beat the delivered side only by
+the CSV's 1.8e-9 render pad, so they are not promoted. For K = 11..14 the margin is +2.76e-2…+2.58e-2,
+and from K = 22 it is the corner diamond's K + 0.5166571. No C1–C4 was
+entered; no promotion; score **22.208484395** (555 beats, 445 grid ties); `submission.csv` and
+`WHITEBOARD.md` untouched; Item 5 not run. Report: `127-FROM-SCRATCH-PARAMETRIC-TILINGS.md`.
+
+
+**Run 176 (2026-12-03) — the exact system definition and the visual milestone.** The synthesis run writes
+`128-EXACT-SYSTEM-DEFINITION.md`, the canonical definition of the system: the state and the two predicate
+families with proofs (containment is two interval tests per cell; separation is the four-axis SAT
+disjunction per pair), the spinor alphabet (`c² + s² = 1` identically, `c + s = 1 + 2p(q−p)/(p²+q²) ≥ 1`,
+`Q(√2)` for the one 45° case), and the five-stage reduction — construct at exact spinors, snap to a
+rational word, bracket with rational enclosures, polish at fixed angles by LP, decide with the exact gate —
+with its claims *and* its limits (no minimum is assumed rational: `n = 39` is a degree-5 Galois pose, and
+a `q ≤ 32` snap quantises to ~1e-3 rad). `scripts/synthesis_census.py` re-decides the delivered table:
+D0 `max |L − extent| = 3.56e-31`; **149** grid-lock rows (`r ≤ 4`; one beat, `n = 5`), **509** frontier
+rows (`r = 5..26`; 212 beats, 297 ties, 4 catalogue-proved → **293 open**), **342** saturated rows
+(`r ≥ 27`; **342/342 beaten**); score `2.556334846 + 12.858207539 + 6.793942010 = 22.208484395`; beat rate
+`0/120` at `r ≤ 3` rising to `100 %` from `r = 27`; frontier `j*(K)` 4 → 26. The three laws are re-decided
+on the table (445/445 ties single-class axis with zero tilted cells; 555/555 beats carry a tilted class;
+157/555 carry a 45° class; the class count is stable on 626 of the 1,000 rows, and every unstable row is a beat).
+`scripts/render_best_solves.py` writes seven showcase SVGs (`n = 5, 10, 39, 118, 127, 272, 730`) plus the
+grid-vs-multi-class comparison into `workspace/visuals/`, with Decimal geometry and the SAT contact test
+(selftest 4/4). No promotion; `submission.csv` and the root `WHITEBOARD.md` untouched; score
+**22.208484395** (555 beats, 445 grid ties, 244/555 certificates). Report: `128-EXACT-SYSTEM-DEFINITION.md`.

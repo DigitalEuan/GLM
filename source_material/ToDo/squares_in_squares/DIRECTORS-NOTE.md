@@ -72,6 +72,48 @@
  both above the delivered 11.8007937288 / 11.9760483858, so C1 fails at the target and C2/C3 refuse;
  no promotion, Item 5 not run. Report 125.
 
+**Run 174 (2026-12-02) — jam-escape stop-gate refused; discrete template scan refused.** The
+ n = 127 stop-gate ran 12 collective trials in 9.9 s (cap 90): cluster rotations ±0.02/0.05/0.10 rad,
+ cluster shifts, and ±0.03 rad relief on the ten deepest pairs, each followed by the anchor SLP at
+ 11.8007937288. Best residual **5.788e-3** (vs the 1e-9 gate); rotations 4.1e-2…4.4e-1; **no trial
+ legalized**, so no SAT/C1–C4. With the run-173 anchor, the **Item 4 near-miss repair channel is
+ closed as a documented negative**. The discrete scan ran **1,140 LP trials** (190 each on n = 111,
+ 112, 134, 135, 159, 160) at K − 1e-8 from a loose (K + 0.01) state over axis/strip/diagonal/two-zone
+ templates at seven rational spinors and three shifts: **1,134 infeasible; six feasible (axis) with
+ exact overlap +1.00e-8, refused; 0 candidates; no C1–C4, no promotion**; score 22.208484395
+ (555/445), Item 5 not run. Report 126.
+
+**Run 176 (2026-12-03) — the exact system definition (doc 128) and the visual milestone.** The synthesis
+run writes `128-EXACT-SYSTEM-DEFINITION.md`: the state and the two predicate families with proofs
+(containment is two interval tests; separation is the four-axis SAT disjunction), the spinor alphabet
+(`c² + s² = 1`, `c + s = 1 + 2p(q−p)/(p²+q²) ≥ 1`, `√2` for the 45° corner), and the five-stage
+reduction (construct → snap → bracket → fixed-angle LP → exact gate) with its claims *and* its limits
+(`n = 39` is a degree-5 pose; snapping is not faithful for arbitrary angles). `scripts/synthesis_census.py`
+re-decides the table: D0 `max |L − extent| = 3.56e-31`; regimes **149 / 509 / 342** rows (grid-lock
+`r ≤ 4` with 1 beat `n = 5`; frontier `r = 5..26` with 212 beats and 297 ties, **4 catalogue-proved →
+293 open**; saturated `r ≥ 27` with **342/342 beaten**); score `2.556334846 + 12.858207539 +
+6.793942010 = 22.208484395`; beat rate `0/120` at `r ≤ 3`, `1/29` at `r = 4`, monotone to `19/19` at
+`r = 26`, `100 %` from `r = 27`; frontier `j*(K) = 4…26`. The three laws are re-decided on the table:
+**445/445 ties are single-class axis poses with zero tilted cells**, **555/555 beats carry a tilted
+class** (minimum `c = 2`), **157/555 carry a 45° class**; the class count is tolerance-stable on 626 of the 1,000
+rows (all ties stable, the 374 unstable all beats), so the robust form of Law 1 is the tilted-cell one.
+`scripts/render_best_solves.py` writes seven showcase SVGs (`n = 5, 10, 39, 118, 127, 272, 730`) plus the
+grid-vs-multi-class comparison into `workspace/visuals/`, with Decimal geometry and the four-axis SAT
+contact test (selftest 4/4; the drawn bbox equals the table `L` to 1e-9 on all seven). No promotion;
+`submission.csv` and the root `WHITEBOARD.md` untouched; score **22.208484395** (555 beats, 445 grid
+ties, 244/555 certificates); guards green (`sqscore`, `record_guard` 135 docs / 561 totals,
+`cert_tally` 244/555, `glm_wheels --audit` 708 functions / 0 offenders). Doc 128.
+
+**Run 175 (2026-12-02) — from-scratch parametric tilings, zero beats.** `scripts/parametric_tiling.py`
+constructs exact-Fraction axis-block + rational-spinor-strip families (A/C/D/E/G/O, plus a bounded
+ staggered F) with integer-exact bboxes and zero overlap by construction; selftest **8/8**. The sweep
+ enumerated **12,326,500** main (A–I, including the true two-zone L-channel H and the corner-notched
+ I) + **389,655** staggered constructions across **509** rows of the r = K²−n ∈ 5..26 band: **0 grid
+ beats**. Best: ties at K (n = 5, 10, 11, 17, 26, 37, 50; I ties K = 7..9); six rows (n = 42, 56, 57,
+ 72, 73, 74) reach L = K and beat the delivered side only by its 1.8e-9 render pad, not promoted;
+ K = 11..14 margins +2.76e-2…+2.58e-2; from K = 22 the corner diamond gives K+0.5166571.
+ No C1–C4, no promotion; score 22.208484395 (555/445); Item 5 not run. Report 127.
+
 **[corrected] in §2 below.** The compression statement is about the *frontier pose* of each band, not about
 `n = k² − 1`, and its operative content is: the largest square that fits that pose's free space is
 `0.9994–0.9999` of a cell, i.e. every void in it is a squashed unit cell.
@@ -114,7 +156,12 @@ discover genuine geometric/algebraic structures that beat our current `22.208484
     stale states (`k = 23` 0.7534, `k = 32` 0.7171); the delivered k = 32 pocket is 0.7328 and the k = 23
     CSV scan is 0.7320. `provenance_repair.py` now makes the CSV state the table's, and `record_guard`
     calls its guard.
-  - *Existing family baseline:* `Block45`, `Block45Half` and `ridge` beat the grid on `369` already-beaten
+  - *Regime split of the 445 ties (run 176, doc 128 §2):* **149** rows at `r ≤ 4` (148 ties + the `n = 5`
+  beat), **509** rows in `r = 5..26` (212 beats, 297 ties, of which **4** are catalogue-proved → **293
+  open**), **342** rows at `r ≥ 27` (**all 342 beaten**); the score decomposes `2.556335 + 12.858208 +
+  6.793942`; the beat rate is `0/120` at `r ≤ 3` and `100 %` from `r = 27`; the frontier `j*(K)` runs
+  `4…26`; every tie is a single-class axis pose with zero tilted cells and every beat carries a tilted class.
+- *Existing family baseline:* `Block45`, `Block45Half` and `ridge` beat the grid on `369` already-beaten
     counts and come within **`+0.0711`** of beating it on four near-miss rows (`n = 212, 242, 243, 244`);
     on the `444` unbeaten rows they cover, they beat the base **zero** times (median deficit `+0.6066`, max
     `+0.7071 = ½√2`).

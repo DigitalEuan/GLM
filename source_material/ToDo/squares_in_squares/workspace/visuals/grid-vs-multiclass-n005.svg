@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="452" viewBox="0 0 900 452" role="img" aria-label="grid versus multi-class at n = 5">
+<style>
+  .bg { fill: #ffffff; }
+  .box { fill: none; stroke: #0b3d91; stroke-width: 1.6; stroke-dasharray: 6 4; }
+  .cell { stroke: #1b2733; stroke-width: 0.45; stroke-linejoin: round; }
+  .contact { stroke: #d9480f; stroke-width: 0.7; stroke-dasharray: 1.6 1.9; opacity: 0.5; }
+  .dot { fill: #d9480f; opacity: 0.8; }
+  .title { fill: #10202f; }
+  .sub { fill: #4a5a6a; }
+  .mono { fill: #10202f; }
+  .label { fill: #0b3d91; }
+  .key { fill: #33415c; }
+</style>
+<rect class="bg" x="0" y="0" width="100%" height="100%"/>
+<text class="title" x="40" y="32" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="15" font-weight="600">How a multi-class motif breaks the grid boundary — n = 5</text>
+<text class="sub" x="40" y="52" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="400">Same scale. The grid needs a full 3 x 3 cell (L = 3); four axis cells plus one at 45&#176; close the box at 2 + ½√2.</text>
+<text class="sub" x="70.000" y="96.000" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="400">the grid: 5 cells in a 3 x 3 box</text>
+<text class="mono" x="70.000" y="114.000" font-family="'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="500">L = K = 3 — one orientation class, 8 contacts</text>
+<rect class="box" x="70.000" y="138.000" width="250.000" height="250.000"/>
+<polygon class="cell" points="70.000,221.333 153.333,221.333 153.333,138.000 70.000,138.000" fill="#dbe4ee"/>
+<polygon class="cell" points="153.333,221.333 236.667,221.333 236.667,138.000 153.333,138.000" fill="#dbe4ee"/>
+<polygon class="cell" points="236.667,221.333 320.000,221.333 320.000,138.000 236.667,138.000" fill="#dbe4ee"/>
+<polygon class="cell" points="70.000,304.667 153.333,304.667 153.333,221.333 70.000,221.333" fill="#dbe4ee"/>
+<polygon class="cell" points="153.333,304.667 236.667,304.667 236.667,221.333 153.333,221.333" fill="#dbe4ee"/>
+<circle class="dot" cx="153.333" cy="179.667" r="1.6"/>
+<circle class="dot" cx="111.667" cy="221.333" r="1.6"/>
+<circle class="dot" cx="153.333" cy="221.333" r="1.6"/>
+<circle class="dot" cx="236.667" cy="179.667" r="1.6"/>
+<circle class="dot" cx="153.333" cy="221.333" r="1.6"/>
+<circle class="dot" cx="195.000" cy="221.333" r="1.6"/>
+<circle class="dot" cx="236.667" cy="221.333" r="1.6"/>
+<circle class="dot" cx="153.333" cy="263.000" r="1.6"/>
+<text class="sub" x="510.000" y="96.000" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" font-weight="400">the multi-class pose</text>
+<text class="mono" x="510.000" y="114.000" font-family="'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="500">optimum 2 + ½√2 (delivered 2.707106782448)</text>
+<rect class="box" x="510.000" y="162.408" width="225.592" height="225.592"/>
+<polygon class="cell" points="622.796,334.129 681.722,275.204 622.796,216.278 563.871,275.204" fill="#c1666b"/>
+<polygon class="cell" points="510.000,388.000 593.333,388.000 593.333,304.667 510.000,304.667" fill="#dbe4ee"/>
+<polygon class="cell" points="652.259,388.000 735.592,388.000 735.592,304.667 652.259,304.667" fill="#dbe4ee"/>
+<polygon class="cell" points="510.000,245.741 593.333,245.741 593.333,162.408 510.000,162.408" fill="#dbe4ee"/>
+<polygon class="cell" points="652.259,245.741 735.592,245.741 735.592,162.408 652.259,162.408" fill="#dbe4ee"/>
+<circle class="dot" cx="587.231" cy="310.769" r="1.6"/>
+<circle class="dot" cx="658.361" cy="310.769" r="1.6"/>
+<circle class="dot" cx="587.231" cy="239.639" r="1.6"/>
+<circle class="dot" cx="658.361" cy="239.639" r="1.6"/>
+<text class="sub" x="40" y="412" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.5" font-weight="400">dashed: the container of side L · left: the 5-cell grid at L = K = 3 · right: the pose whose exact optimum is 2 + ½√2 = 2.7071067811865475,</text>
+<text class="sub" x="40" y="428" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.5" font-weight="400">which is 0.2928932188134525 below K — the diamond pays for the two corner columns the grid cannot use.</text>
+</svg>
