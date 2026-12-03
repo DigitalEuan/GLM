@@ -1,5 +1,6 @@
 # The Geometric Language Machine: A Unified Substrate for Exact Computation, Physical Calibration, and Semantic Reasoning
 
+https://github.com/DigitalEuan/GLM
 
 ## Tier 0 — the coarse read
 

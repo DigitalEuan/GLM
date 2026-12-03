@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html><head>
+<meta charset="UTF-8"><style id="qw-theme">:root {
+  --contextual-navbar-foreground-color: #000000 !important;
+  --connection-foreground-color: #FFFFFF !important;
+  --automation-foreground-color: #FFFFFF !important;
+  --global-navbar-background-color: #F3F3F7 !important;
+  --accent-foreground-color: #FFFFFF !important;
+  --primary-foreground-color: #000000 !important;
+  --measure-foreground-color: #CB7600 !important;
+  --dimension-foreground-color: #1B84BF !important;
+  --warning-background-color: #FF9800 !important;
+  --warning-foreground-color: #000000 !important;
+  --success-background-color: #27700E !important;
+  --info-foreground-color: #FFFFFF !important;
+  --secondary-foreground-color: #000000 !important;
+  --info-background-color: #2196F3 !important;
+  --measure-background-color: #FFF8EF !important;
+  --contextual-navbar-background-color: #FFFFFF !important;
+  --accent-background-color: #4200DB !important;
+  --visualization-background-color: #6842FF !important;
+  --connection-background-color: #FF4B14 !important;
+  --secondary-background-color: #F9F9FB !important;
+  --danger-background-color: #C82745 !important;
+  --automation-background-color: #D600BA !important;
+  --success-foreground-color: #FFFFFF !important;
+  --danger-foreground-color: #FFFFFF !important;
+  --dimension-background-color: #EEF8FF !important;
+  --insight-foreground-color: #FFFFFF !important;
+  --primary-background-color: #FFFFFF !important;
+  --insight-background-color: #78008A !important;
+  --visualization-foreground-color: #FFFFFF !important;
+  --global-navbar-foreground-color: #5A5A5B !important;
+  --chat-column-base: 720px !important;
+  --chat-column-max: 720px !important;
+  --color-bg: #faf9fc !important;
+  --color-navbar-bg: #f9f9fb !important;
+  --color-navbar-fg: #131920 !important;
+  --color-navbar-divider: rgba(0, 0, 0, .12) !important;
+  --color-leftnav-bg: #ffffff !important;
+  --color-bg-chat-view: #f9f9fb !important;
+  --color-bg-secondary: #ffffff !important;
+  --color-bg-tertiary: #f9fafb !important;
+  --color-bg-hover: #f3f4f6 !important;
+  --color-surface: #f9fafb !important;
+  --color-surface-hover: #f3f4f6 !important;
+  --color-surface-active: #e5e7eb !important;
+  --color-border: rgba(0, 0, 0, .12) !important;
+  --color-border-light: rgba(0, 0, 0, .06) !important;
+  --color-border-strong: #d1d5db !important;
+  --background-toggle-off-default: rgba(255, 255, 255, 0) !important;
+  --color-primary: #4200db !important;
+  --color-primary-dark: #35009e !important;
+  --color-primary-light: #8575ff !important;
+  --color-primary-bg: #e8e6ff !important;
+  --color-primary-hover-border: #35009e !important;
+  --color-nav-icon-active: #4200db !important;
+  --color-nav-hover-border: #4200db !important;
+  --color-primary-alpha-3: color-mix(in srgb, #4200db 3%, transparent) !important;
+  --color-primary-alpha-5: color-mix(in srgb, #4200db 5%, transparent) !important;
+  --color-primary-alpha-8: color-mix(in srgb, #4200db 8%, transparent) !important;
+  --color-primary-alpha-12: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-primary-alpha-15: color-mix(in srgb, #4200db 15%, transparent) !important;
+  --color-primary-alpha-20: color-mix(in srgb, #4200db 20%, transparent) !important;
+  --color-primary-alpha-25: color-mix(in srgb, #4200db 25%, transparent) !important;
+  --color-primary-alpha-30: color-mix(in srgb, #4200db 30%, transparent) !important;
+  --color-primary-alpha-40: color-mix(in srgb, #4200db 40%, transparent) !important;
+  --color-primary-alpha-50: color-mix(in srgb, #4200db 50%, transparent) !important;
+  --color-primary-alpha-60: color-mix(in srgb, #4200db 60%, transparent) !important;
+  --color-primary-subtle: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-primary-border: color-mix(in srgb, #4200db 30%, transparent) !important;
+  --color-focus-ring: #4200db !important;
+  --color-sidebar-hover: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-sidebar-hover-solid: color-mix(in srgb, #4200db 12%, #faf9fc) !important;
+  --block-selection-outline-offset: 2px !important;
+  --color-accent: #4200db !important;
+  --color-accent-foreground: #4200db !important;
+  --color-accent-dark: #35009e !important;
+  --color-accent-light: #e8e6ff !important;
+  --color-accent-inverse: #ffffff !important;
+  --color-link: #4200db !important;
+  --color-brand-ai-gradient-start: #6842ff !important;
+  --color-brand-ai-gradient-mid: #d600ba !important;
+  --color-brand-ai-gradient-end: #ff4b14 !important;
+  --color-brand-kiro: #9147ff !important;
+  --color-primary-gradient-end: #e8e6ff !important;
+  --color-primary-bg-solid: #e8e6ff !important;
+  --color-user-bubble: #F3F3F7 !important;
+  --color-user-bubble-text: #131920 !important;
+  --color-text: #131920 !important;
+  --color-text-secondary: #5e5e5e !important;
+  --color-text-tertiary: #656871 !important;
+  --color-text-muted: #656871 !important;
+  --color-text-on-primary: #ffffff !important;
+  --color-success: #00802f !important;
+  --color-success-dark: #00471e !important;
+  --color-success-light: #d9ffd6 !important;
+  --color-success-hover: #005c26 !important;
+  --color-success-bg: #e6f5eb !important;
+  --color-success-border: #b3d9bf !important;
+  --color-success-foreground: #00802f !important;
+  --color-success-dark-foreground: #00471e !important;
+  --color-success-text: #00471e !important;
+  --color-error: #db0000 !important;
+  --color-error-dark: #700000 !important;
+  --color-error-light: #ffe0e0 !important;
+  --color-error-hover: #ffe0e0 !important;
+  --color-error-bg: #fceaea !important;
+  --color-error-border: #f2cccc !important;
+  --color-error-active-border: #db0000 !important;
+  --color-error-foreground: #db0000 !important;
+  --color-error-dark-foreground: #700000 !important;
+  --color-error-inverse: #ffffff !important;
+  --color-error-text: #700000 !important;
+  --color-warning: #f2b100 !important;
+  --color-warning-dark: #573a00 !important;
+  --color-warning-light: #fffbbd !important;
+  --color-warning-hover: #db9200 !important;
+  --color-warning-bg: #fef7e6 !important;
+  --color-warning-border: #f9dfa3 !important;
+  --color-warning-foreground: #f2b100 !important;
+  --color-warning-dark-foreground: #573a00 !important;
+  --color-warning-inverse: #573a00 !important;
+  --color-surface-warning: #fffbbd !important;
+  --color-text-warning: #573a00 !important;
+  --color-info: #006ce0 !important;
+  --color-info-dark: #002a66 !important;
+  --color-info-light: #d1f1ff !important;
+  --color-info-hover: #003b8f !important;
+  --color-info-bg: #ebf3fc !important;
+  --color-info-border: #b3d1f0 !important;
+  --color-info-foreground: #006ce0 !important;
+  --color-info-dark-foreground: #002a66 !important;
+  --color-info-inverse: #ffffff !important;
+  --color-overlay: rgba(0, 0, 0, .5) !important;
+  --color-shadow: rgba(0, 0, 0, .08) !important;
+  --color-hover: rgba(0, 0, 0, .05) !important;
+  --color-tooltip-bg: rgba(0, 0, 0, .85) !important;
+  --color-tooltip-text: #ffffff !important;
+  --color-voice-purple: #8575ff !important;
+  --color-voice-purple-dark: #4200db !important;
+  --color-voice-purple-light: #8575ff !important;
+  --color-voice-red: #db0000 !important;
+  --color-voice-red-dark: #700000 !important;
+  --color-voice-amber: #f2b100 !important;
+  --color-voice-purple-glow: rgba(66, 0, 219, .4) !important;
+  --color-voice-red-glow: rgba(219, 0, 0, .4) !important;
+  --font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  --font-mono: "SF Mono", "Monaco", "Menlo", "Consolas", monospace !important;
+  --text-2xs: .5625rem !important;
+  --text-xs: .625rem !important;
+  --text-sm: .6875rem !important;
+  --text-base: .75rem !important;
+  --text-md: .8125rem !important;
+  --text-lg: .875rem !important;
+  --text-xl: 1rem !important;
+  --text-2xl: 1.125rem !important;
+  --text-3xl: 1.25rem !important;
+  --text-4xl: 1.5rem !important;
+  --text-5xl: 2rem !important;
+  --spacing-1: calc(.25rem * 1) !important;
+  --spacing-1-5: calc(.25rem * 1.5) !important;
+  --spacing-2: calc(.25rem * 2) !important;
+  --spacing-3: calc(.25rem * 3) !important;
+  --spacing-4: calc(.25rem * 4) !important;
+  --spacing-5: calc(.25rem * 5) !important;
+  --spacing-6: calc(.25rem * 6) !important;
+  --spacing-7: calc(.25rem * 7) !important;
+  --spacing-8: calc(.25rem * 8) !important;
+  --spacing-9: calc(.25rem * 9) !important;
+  --spacing-10: calc(.25rem * 10) !important;
+  --border-radius-rounded-lg: 8px !important;
+  --radius-sm: 6px !important;
+  --radius-md: 10px !important;
+  --radius-card: 12px !important;
+  --radius-lg: 16px !important;
+  --radius-pill: 8px !important;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .05) !important;
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, .08) !important;
+  --shadow-lg: 0 4px 16px 4px rgba(0, 0, 0, .16), 0 2px 6px 1px rgba(0, 0, 0, .16) !important;
+  --color-success-bg-solid: #d9ffd6 !important;
+  --color-error-bg-solid: #ffe0e0 !important;
+  --color-error-border-solid: #ffe0e0 !important;
+  --color-warning-bg-solid: #fffbbd !important;
+  --color-warning-text: #573a00 !important;
+  --color-info-bg-solid: #d1f1ff !important;
+  --color-info-bg-solid-alt: #d1f1ff !important;
+  --color-info-text: #002a66 !important;
+  --color-info-text-alt: #002a66 !important;
+  --color-emerald: #10b981 !important;
+  --color-teal: #4ecdc4 !important;
+  --color-code-bg: #F3F3F7 !important;
+  --color-code-header-bg: #f1f3f5 !important;
+  --color-code-text: #24292e !important;
+  --color-code-border: #e1e4e8 !important;
+  --color-code-muted: #6a737d !important;
+  --color-inline-code-bg: #F3F3F7 !important;
+  --color-inline-code-text: #24292e !important;
+  --color-inline-code-border: #e1e4e8 !important;
+  --color-scrollbar-thumb: #d1d5db !important;
+  --color-scrollbar-track: transparent !important;
+  --qs-data-cat-01: #4338CA !important;
+  --qs-data-cat-02: #D97706 !important;
+  --qs-data-cat-03: #0891B2 !important;
+  --qs-data-cat-04: #8B5CF6 !important;
+  --qs-data-cat-05: #15803D !important;
+  --qs-data-cat-06: #0C4A6E !important;
+  --qs-data-cat-07: #D946EF !important;
+  --qs-data-cat-08: #65A30D !important;
+  --qs-data-cat-09: #1D4ED8 !important;
+  --qs-data-cat-10: #831843 !important;
+  --qs-data-cat-11: #C2410C !important;
+  --qs-data-cat-12: #115E59 !important;
+  --qs-data-cat-other: #737373 !important;
+  --qs-content: #fff !important;
+  --qs-main: #f9f9fb !important;
+  --qs-primary-foreground: #131920 !important;
+  --qs-secondary-foreground: #656871 !important;
+  --qs-tertiary-foreground: #656871 !important;
+  --qs-placeholder-foreground: #656871 !important;
+  --qs-divider: #dedee3 !important;
+  --qs-default-border: #8c8c94 !important;
+  --qs-neutral-soft: #b4b4bb !important;
+  --qs-neutral-gray-50: #f9fafb !important;
+  --qs-tertiary-background: #f9fafb !important;
+  --qs-action-hover: #f3f3f7 !important;
+  --qs-primary-default: #4200db !important;
+  --qs-primary-dark: #35009e !important;
+  --qs-primary-medium: #8575ff !important;
+  --qs-primary-light: #e8e6ff !important;
+  --qs-primary-inverse: #fff !important;
+  --qs-success-default: #00802f !important;
+  --qs-success-dark: #00471e !important;
+  --qs-success-light: #d9ffd6 !important;
+  --qs-error-default: #db0000 !important;
+  --qs-error-dark: #700000 !important;
+  --qs-warning-default: #f2b100 !important;
+  --qs-warning-dark: #573a00 !important;
+  --qs-warning-light: #fffbbd !important;
+  --qs-info-default: #006ce0 !important;
+  --qs-info-dark: #002a66 !important;
+  --qs-font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --safe-top: 0px !important;
+  --safe-bottom: 0px !important;
+  --safe-left: 0px !important;
+  --safe-right: 0px !important;
+  --qs-action-active: #e8e6ff !important;
+  --qs-action-active-hover: #b2a8ff !important;
+  --qs-action-disabled: #f3f3f7 !important;
+  --qs-active-border: #4200db !important;
+  --qs-application-navbar: #4200db !important;
+  --qs-application-navbar-dark: #35009e !important;
+  --qs-application-navbar-foreground: #fff !important;
+  --qs-application-navbar-light: #e8e6ff !important;
+  --qs-automation-dark: #660052 !important;
+  --qs-automation-default: #d600ba !important;
+  --qs-automation-light: #ffe0fb !important;
+  --qs-automation-medium: #b3008f !important;
+  --qs-automation-soft: #ff94f1 !important;
+  --qs-avatar-blue-bg: #d1f1ff !important;
+  --qs-avatar-blue-fg: #002a66 !important;
+  --qs-avatar-fuchsia-bg: #fce6ff !important;
+  --qs-avatar-fuchsia-fg: #590066 !important;
+  --qs-avatar-green-bg: #d9ffd6 !important;
+  --qs-avatar-green-fg: #00471e !important;
+  --qs-avatar-neutral-bg: #dedee3 !important;
+  --qs-avatar-neutral-fg: #131920 !important;
+  --qs-avatar-orange-bg: #ffe0d6 !important;
+  --qs-avatar-orange-fg: #661800 !important;
+  --qs-avatar-pink-bg: #ffe0fb !important;
+  --qs-avatar-pink-fg: #660052 !important;
+  --qs-avatar-primary-bg: #e8e6ff !important;
+  --qs-avatar-primary-fg: #35009e !important;
+  --qs-avatar-red-bg: #ffe0e0 !important;
+  --qs-avatar-red-fg: #700000 !important;
+  --qs-avatar-violet-bg: #f2e5ff !important;
+  --qs-avatar-violet-fg: #45008a !important;
+  --qs-avatar-yellow-bg: #fffbbd !important;
+  --qs-avatar-yellow-fg: #573a00 !important;
+  --qs-blue-100: #e2ebff !important;
+  --qs-blue-1000: #060d27 !important;
+  --qs-blue-200: #c2d5ff !important;
+  --qs-blue-300: #9fbdff !important;
+  --qs-blue-400: #7ea0fc !important;
+  --qs-blue-50: #fafbff !important;
+  --qs-blue-500: #517df6 !important;
+  --qs-blue-600: #2d5fe8 !important;
+  --qs-blue-700: #1d3cb9 !important;
+  --qs-blue-800: #162c85 !important;
+  --qs-blue-900: #102165 !important;
+  --qs-blue-950: #0b1746 !important;
+  --qs-brand: #fff !important;
+  --qs-brand-foreground: #131920 !important;
+  --qs-brand-navbar: #131920 !important;
+  --qs-brand-navbar-dark: #000 !important;
+  --qs-brand-navbar-foreground: #fff !important;
+  --qs-brand-navbar-light: #dedee3 !important;
+  --qs-coachmark: #006ce0 !important;
+  --qs-connection-dark: #661800 !important;
+  --qs-connection-default: #db3300 !important;
+  --qs-connection-light: #ffe0d6 !important;
+  --qs-connection-soft: #ff997a !important;
+  --qs-content-inverse: #333843 !important;
+  --qs-content-inverse-active: #131920 !important;
+  --qs-contrast-foreground: #131920 !important;
+  --qs-control-selected-bg: #4200db !important;
+  --qs-control-selected-hover-bg: #35009e !important;
+  --qs-darkpurple1-100: #eee1ef !important;
+  --qs-darkpurple1-1000: #130b14 !important;
+  --qs-darkpurple1-200: #dcc0dd !important;
+  --qs-darkpurple1-300: #c99ecc !important;
+  --qs-darkpurple1-400: #b57ab8 !important;
+  --qs-darkpurple1-50: #f8f2f8 !important;
+  --qs-darkpurple1-500: #97529b !important;
+  --qs-darkpurple1-600: #754078 !important;
+  --qs-darkpurple1-700: #542e57 !important;
+  --qs-darkpurple1-800: #472749 !important;
+  --qs-darkpurple1-900: #341c35 !important;
+  --qs-darkpurple1-950: #241325 !important;
+  --qs-darkpurple2-100: #f1e3fc !important;
+  --qs-darkpurple2-1000: #1b042f !important;
+  --qs-darkpurple2-200: #e7d0fb !important;
+  --qs-darkpurple2-300: #d6b0f8 !important;
+  --qs-darkpurple2-400: #be81f3 !important;
+  --qs-darkpurple2-50: #f8f1fe !important;
+  --qs-darkpurple2-500: #a652ef !important;
+  --qs-darkpurple2-600: #8e24eb !important;
+  --qs-darkpurple2-700: #7413c9 !important;
+  --qs-darkpurple2-800: #580e98 !important;
+  --qs-darkpurple2-900: #36095d !important;
+  --qs-darkpurple2-950: #260642 !important;
+  --qs-data-categorical-01: #4338ca !important;
+  --qs-data-categorical-02: #d97706 !important;
+  --qs-data-categorical-03: #0891b2 !important;
+  --qs-data-categorical-04: #8b5cf6 !important;
+  --qs-data-categorical-05: #15803d !important;
+  --qs-data-categorical-06: #0c4a6e !important;
+  --qs-data-categorical-07: #d946ef !important;
+  --qs-data-categorical-08: #65a30d !important;
+  --qs-data-categorical-09: #1d4ed8 !important;
+  --qs-data-categorical-10: #831843 !important;
+  --qs-data-categorical-11: #c2410c !important;
+  --qs-data-categorical-12: #115e59 !important;
+  --qs-data-categorical-other: #737373 !important;
+  --qs-data-divergent-negative: #ea580c !important;
+  --qs-data-divergent-positive: #4f46e5 !important;
+  --qs-data-divergent-red-green-negative: #dc2626 !important;
+  --qs-data-divergent-red-green-positive: #16a34a !important;
+  --qs-data-missing: #d4d4d4 !important;
+  --qs-data-sentiment-neutral: #737373 !important;
+  --qs-data-sentiment-warning: #9e6900 !important;
+  --qs-data-sequential-duochromatic-high: #1e1b4b !important;
+  --qs-data-sequential-duochromatic-low: #8b5cf6 !important;
+  --qs-data-sequential-monochromatic-high: #4f46e5 !important;
+  --qs-default-badge: #b4b4bb !important;
+  --qs-default-badge-dot: #656871 !important;
+  --qs-dimension: #4200db !important;
+  --qs-dimension-experimental: #4200db !important;
+  --qs-dimension-experimental-foreground: #4200db !important;
+  --qs-dimension-foreground: #fff !important;
+  --qs-disabled: #8c8c94 !important;
+  --qs-disabled-border: #dedee3 !important;
+  --qs-disabled-foreground: #b4b4bb !important;
+  --qs-divider-light: #f3f3f7 !important;
+  --qs-error-active-border: #db0000 !important;
+  --qs-error-border: #ffe0e0 !important;
+  --qs-error-foreground: #db0000 !important;
+  --qs-error-inverse: #fff !important;
+  --qs-error-light: #ffe0e0 !important;
+  --qs-error-medium: #900 !important;
+  --qs-error-soft: #ff9e9e !important;
+  --qs-focus-offset: 1px !important;
+  --qs-font-base-letter-spacing: .15px !important;
+  --qs-font-display: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-font-family: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-gradient-automation-light-stop: #ffe0fb !important;
+  --qs-gradient-automation-medium-stop: #b3008f !important;
+  --qs-gradient-automation-stop: #d600ba !important;
+  --qs-gradient-connection-light-stop: #ffe0d6 !important;
+  --qs-gradient-connection-stop: #db3300 !important;
+  --qs-gradient-insight-light-stop: #fce6ff !important;
+  --qs-gradient-insight-stop: #a000b8 !important;
+  --qs-gradient-visualization-light-stop: #f2e5ff !important;
+  --qs-gradient-visualization-stop: #7300e5 !important;
+  --qs-green-100: #ccffd8 !important;
+  --qs-green-1000: #001409 !important;
+  --qs-green-200: #a9efba !important;
+  --qs-green-300: #84d39a !important;
+  --qs-green-400: #71c68c !important;
+  --qs-green-50: #f0fff3 !important;
+  --qs-green-500: #5bbe7a !important;
+  --qs-green-600: #3c955a !important;
+  --qs-green-700: #227340 !important;
+  --qs-green-800: #00441f !important;
+  --qs-green-900: #003317 !important;
+  --qs-green-950: #002410 !important;
+  --qs-grid-gap: 16px !important;
+  --qs-grid-gap-xl: 24px !important;
+  --qs-hero-banner-button-hover: color-mix(in srgb, #fff, transparent 60%) !important;
+  --qs-hover-border: #333843 !important;
+  --qs-info-inverse: #fff !important;
+  --qs-info-light: #d1f1ff !important;
+  --qs-info-medium: #003b8f !important;
+  --qs-info-soft: #75cfff !important;
+  --qs-insight-dark: #590066 !important;
+  --qs-insight-default: #a000b8 !important;
+  --qs-insight-light: #fce6ff !important;
+  --qs-insight-soft: #f299ff !important;
+  --qs-main-foreground: #131920 !important;
+  --qs-main-secondary-foreground: #656871 !important;
+  --qs-measure: #00802f !important;
+  --qs-measure-experimental: #f2b100 !important;
+  --qs-measure-experimental-foreground: #f2b100 !important;
+  --qs-measure-foreground: #fff !important;
+  --qs-neutral-0: #fff !important;
+  --qs-neutral-100: #f5f3ef !important;
+  --qs-neutral-1000: #0b0a0a !important;
+  --qs-neutral-200: #ece9e4 !important;
+  --qs-neutral-300: #e2dfda !important;
+  --qs-neutral-400: #cdc9c1 !important;
+  --qs-neutral-50: #faf9f7 !important;
+  --qs-neutral-500: #adaaa3 !important;
+  --qs-neutral-600: #94918b !important;
+  --qs-neutral-700: #7d7a73 !important;
+  --qs-neutral-800: #5e5b56 !important;
+  --qs-neutral-900: #302f2c !important;
+  --qs-neutral-950: #151310 !important;
+  --qs-neutral-black: #000 !important;
+  --qs-neutral-dark: #333843 !important;
+  --qs-neutral-deep: #656871 !important;
+  --qs-neutral-default: #dedee3 !important;
+  --qs-neutral-light: #f3f3f7 !important;
+  --qs-neutral-lightest: #f9f9fb !important;
+  --qs-neutral-medium: #8c8c94 !important;
+  --qs-neutral-strong: #131920 !important;
+  --qs-neutral-white: #fff !important;
+  --qs-overlay: color-mix(in srgb, #131920, transparent 50%) !important;
+  --qs-popover-border: transparent !important;
+  --qs-primary-inverse-foreground: #fff !important;
+  --qs-primary-soft: #b2a8ff !important;
+  --qs-progress-active: #4200db !important;
+  --qs-red-100: #ffe4e1 !important;
+  --qs-red-1000: #240004 !important;
+  --qs-red-200: #ffc7c2 !important;
+  --qs-red-300: #ffa099 !important;
+  --qs-red-400: #eb6560 !important;
+  --qs-red-50: #fff6f5 !important;
+  --qs-red-500: #c33c38 !important;
+  --qs-red-600: #aa2b2b !important;
+  --qs-red-700: #8a0f0f !important;
+  --qs-red-800: #6e000d !important;
+  --qs-red-900: #57000a !important;
+  --qs-red-950: #3d0007 !important;
+  --qs-secondary: #dedee3 !important;
+  --qs-secondary-dark: #b4b4bb !important;
+  --qs-secondary-light: #f3f3f7 !important;
+  --qs-shadow: #00000029 !important;
+  --qs-shadow-lg: 0 4px 16px 4px #00000029, 0 2px 6px 1px #00000029 !important;
+  --qs-shadow-md: 0 0 2px 0 #00000029, 0 2px 8px 1px #00000029 !important;
+  --qs-shadow-pin-left: inset -4px 0 4px -4px #00000029 !important;
+  --qs-shadow-pin-right: inset 4px 0 4px -4px #00000029 !important;
+  --qs-shadow-sm: 0 0 2px 0 #00000029, 0 0 4px 0 #00000029 !important;
+  --qs-shadow-xl: 0 4px 8px 2px #00000029, 0 6px 20px 4px #00000029 !important;
+  --qs-spice: #ff9800 !important;
+  --qs-success-inverse: #fff !important;
+  --qs-success-medium: #005c26 !important;
+  --qs-success-soft: #aeffa8 !important;
+  --qs-tag-default: #dedee3 !important;
+  --qs-tag-soft-border: #b4b4bb !important;
+  --qs-toggle-tile-lg: calc(.25rem * 15) !important;
+  --qs-toggle-tile-md: calc(.25rem * 12) !important;
+  --qs-toggle-tile-sm: calc(.25rem * 8) !important;
+  --qs-transparent: transparent !important;
+  --qs-visualization-dark: #45008a !important;
+  --qs-visualization-default: #7300e5 !important;
+  --qs-visualization-light: #f2e5ff !important;
+  --qs-visualization-soft: #d4a8ff !important;
+  --qs-warning-experimental: #f2b100 !important;
+  --qs-warning-experimental-light: #fffbbd !important;
+  --qs-warning-experimental-light-foreground: #fffbbd !important;
+  --qs-warning-inverse: #573a00 !important;
+  --qs-warning-medium: #db9200 !important;
+  --qs-warning-soft: #ffed4d !important;
+  --qs-width-modal-lg: 1136px !important;
+  --qs-width-modal-md: 600px !important;
+  --qs-width-modal-sm: 384px !important;
+  --qs-yellow-100: #fff5cf !important;
+  --qs-yellow-1000: #1f1100 !important;
+  --qs-yellow-200: #ffe79e !important;
+  --qs-yellow-300: #fbd86f !important;
+  --qs-yellow-400: #facb3d !important;
+  --qs-yellow-50: #fffcf0 !important;
+  --qs-yellow-500: #e2ac36 !important;
+  --qs-yellow-600: #ca8d2b !important;
+  --qs-yellow-700: #9d672f !important;
+  --qs-yellow-800: #7a4c19 !important;
+  --qs-yellow-900: #522e00 !important;
+  --qs-yellow-950: #381f00 !important;
+  --qs-duration-reorder: .125s !important;
+  --qs-ease-reorder: ease-in-out !important;
+  --z-subtask-modal: 10000 !important;
+  --z-above-subtask-modal: 10001 !important;
+  --react-pdf-text-layer: 1 !important;
+  --highlight-bg-color: rgba(180, 0, 170, 1) !important;
+  --highlight-selected-bg-color: rgba(0, 100, 0, 1) !important;
+  --react-pdf-annotation-layer: 1 !important;
+  --annotation-unfocused-field-background: url("data:image/svg+xml;charset=UTF-8,<svg width='1px' height='1px' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' style='fill:rgba(0, 54, 255, 0.13);'/></svg>") !important;
+  --input-focus-border-color: Highlight !important;
+  --input-focus-outline: 1px solid Canvas !important;
+  --input-unfocused-border-color: transparent !important;
+  --input-disabled-border-color: transparent !important;
+  --input-hover-border-color: black !important;
+  --link-outline: none !important;
+}</style>
+<script src="https://cdn.jsdelivr.net/npm/highcharts@12.1.2/highcharts.js"></script>
+<style nonce="tI21gahrP0z5X+Y/5bajKQ==">
+  body { background: var(--color-bg); color: var(--color-text); font-family: var(--font-sans);
+         margin: 0; padding: 28px 32px 48px; line-height: 1.55; }
+  h1 { font-size: 22px; font-weight: 650; margin: 0 0 6px; }
+  h2 { font-size: 17px; font-weight: 650; margin: 0 0 4px; }
+  .sub { color: var(--color-text-secondary); font-size: 14px; margin: 0 0 28px; max-width: 760px; }
+  section { margin-bottom: 40px; }
+  .lede { color: var(--color-text-secondary); font-size: 13.5px; max-width: 720px; margin: 2px 0 16px; }
+  .row { display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start; }
+  .card { background: var(--color-bg-secondary); border: 1px solid var(--color-border-light);
+          border-radius: var(--radius-md); padding: 18px 20px; }
+  .card.grow { flex: 1 1 320px; min-width: 0; }
+  .formula-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 14px; margin: 14px 0 0; }
+  .fcard { background: var(--color-bg-secondary); border: 1px solid var(--color-border-light);
+           border-radius: var(--radius-md); padding: 14px 16px; }
+  .fcard .k { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--color-text-muted); margin-bottom: 6px; }
+  .fcard .v { font-family: var(--font-mono); font-size: 14px; color: var(--color-text); }
+  .fcard .note { font-size: 12.5px; color: var(--color-text-secondary); margin-top: 6px; }
+  svg.lattice, svg.network, svg.cube { display: block; margin: 0 auto; max-width: 100%; }
+  .gridline { stroke: var(--color-border); stroke-width: 1; }
+  .gridpt { fill: var(--color-text-muted); }
+  .pointlabel { font-size: 11px; fill: var(--color-text-muted); font-family: var(--font-mono); text-anchor: middle; }
+  .pathline { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .pathline.c0 { stroke: var(--qs-data-cat-01); }
+  .pathline.c1 { stroke: var(--qs-data-cat-02); }
+  .pathline.c2 { stroke: var(--qs-data-cat-03); }
+  .pathlabel { font-size: 12px; font-family: var(--font-mono); font-weight: 600; }
+  .pathlabel.c0 { fill: var(--qs-data-cat-01); }
+  .pathlabel.c1 { fill: var(--qs-data-cat-02); }
+  .pathlabel.c2 { fill: var(--qs-data-cat-03); }
+  .pathline-ghost { fill: none; stroke: var(--color-border-strong); stroke-width: 1.4; opacity: .55; }
+  .pathline.hl-min { fill: none; stroke: var(--color-primary); stroke-width: 3.2; stroke-linecap: round; }
+  .pathline.hl-max { fill: none; stroke: var(--color-error); stroke-width: 3.2; stroke-linecap: round; }
+  .pathlabel.hl-min { fill: var(--color-primary); font-weight: 600; }
+  .pathlabel.hl-max { fill: var(--color-error); font-weight: 600; }
+  .netedge { stroke: var(--color-border-strong); stroke-width: 1.4; }
+  .netnode { fill: var(--color-primary-bg); stroke: var(--color-primary); stroke-width: 1.6; }
+  .netlabel { font-size: 10.5px; fill: var(--color-text-secondary); font-family: var(--font-mono); text-anchor: middle; }
+  .netlabel-in { font-size: 10px; fill: var(--color-primary); text-anchor: middle; font-family: var(--font-mono); }
+  .hexlabel { font-size: 12px; fill: var(--color-text-secondary); font-family: var(--font-mono); text-anchor: middle; }
+  .cubeedge { stroke: var(--color-border-strong); stroke-width: 1.3; }
+  .cubepath { stroke: var(--color-primary); stroke-width: 3.5; stroke-linecap: round; }
+  .cubevert { fill: var(--color-text-muted); }
+  .cubelabel { font-size: 11px; fill: var(--color-text-secondary); font-family: var(--font-mono); text-anchor: middle; }
+  #hist72 { height: 230px; }
+  .closing { font-size: 13.5px; color: var(--color-text-secondary); max-width: 760px; }
+  .tag { font-family: var(--font-mono); font-size: 12.5px; background: var(--color-bg-tertiary);
+         padding: 2px 7px; border-radius: var(--radius-sm); border: 1px solid var(--color-border-light); }
+</style>
+</head>
+<body>
+
+<h1>Division histories as geometric traces</h1>
+<p class="sub">Each path lives in a lattice box; the box's shape is the exponent vector, and dividing by a prime is one unit-step down one axis. The three examples below confirm the framework arithmetically and show where it leads.</p>
+
+<section>
+  <h2>1 · 12 = 2²·3 — your three histories, drawn</h2>
+  <p class="lede">All three paths run (2,1) → (0,0) in exactly 3 steps. The grid below places each state at its (a,b) coordinate; the paths are offset slightly so shared segments stay visible.</p>
+  <div class="card">
+    <svg viewBox="0 0 340 230" width="100%" height="230" class="lattice">
+<line x1="60" y1="60" x2="60" y2="170" class="gridline"></line>
+<line x1="170" y1="60" x2="170" y2="170" class="gridline"></line>
+<line x1="280" y1="60" x2="280" y2="170" class="gridline"></line>
+<line x1="60" y1="170" x2="280" y2="170" class="gridline"></line>
+<line x1="60" y1="60" x2="280" y2="60" class="gridline"></line>
+<circle cx="60" cy="170" r="4" class="gridpt"></circle>
+<text x="60" y="158" class="pointlabel">(0,0)</text>
+<circle cx="60" cy="60" r="4" class="gridpt"></circle>
+<text x="60" y="48" class="pointlabel">(0,1)</text>
+<circle cx="170" cy="170" r="4" class="gridpt"></circle>
+<text x="170" y="158" class="pointlabel">(1,0)</text>
+<circle cx="170" cy="60" r="4" class="gridpt"></circle>
+<text x="170" y="48" class="pointlabel">(1,1)</text>
+<circle cx="280" cy="170" r="4" class="gridpt"></circle>
+<text x="280" y="158" class="pointlabel">(2,0)</text>
+<circle cx="280" cy="60" r="4" class="gridpt"></circle>
+<text x="280" y="48" class="pointlabel">(2,1)</text>
+<polyline points="273,53 163,53 53,53 53,163" class="pathline c0"></polyline>
+<text x="67" y="57" class="pathlabel c0">turns=1</text>
+<polyline points="287,67 177,67 177,177 67,177" class="pathline c1"></polyline>
+<text x="191" y="181" class="pathlabel c1">turns=2</text>
+<polyline points="280,46 280,156 170,156 60,156" class="pathline c2"></polyline>
+<text x="184" y="160" class="pathlabel c2">turns=1</text>
+</svg>
+  </div>
+</section>
+
+<section>
+  <h2>2 · The general pattern</h2>
+  <p class="lede">For n = p<sub>1</sub><sup>e<sub>1</sub></sup>···p<sub>k</sub><sup>e<sub>k</sub></sup>, states live in the box [0,e<sub>1</sub>]×···×[0,e<sub>k</sub>]. A division history is a monotone path from (e<sub>1</sub>,...,e<sub>k</sub>) to (0,...,0); its length is always Σe<sub>i</sub>. Verified by exhaustive enumeration on four examples:</p>
+  <div class="formula-grid">
+    <div class="fcard"><div class="k">Number of paths</div><div class="v">M = (Σe<sub>i</sub>)! / ∏ e<sub>i</sub>!</div><div class="note">12 → 3, 72=2³3² → 10, 30=2·3·5 → 6, 60=2²3·5 → 12 — all confirmed by direct enumeration.</div></div>
+    <div class="fcard"><div class="k">Bendiness</div><div class="v">turns(path) = #{adjacent unequal steps}</div><div class="note">Minimum is always 1 turn for two prime factors (go straight, then turn once); for 12 two of the three paths hit this minimum.</div></div>
+    <div class="fcard"><div class="k">Least / most bendy (2 factors)</div><div class="v">min = 1 &nbsp;&nbsp; max = 2·min(a,b) − [a=b]</div><div class="note">Checked against brute force for (a,b) up to (4,4): e.g. 72’s (3,2) → max turns = 4, matching the most zig-zag path found.</div></div>
+    <div class="fcard"><div class="k">A structural identity</div><div class="v">deg<sub>flip</sub>(path) = turns(path)</div><div class="note">The number of legal adjacent-swaps out of a path equals its own bendiness — a turn <i>is</i> a swappable square, by definition. Confirmed exactly on every path of every example above.</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>3 · 72 = 2³·3² — ten histories, one deformation space</h2>
+  <p class="lede">Five divisions, ten distinct orders. The grid shows all ten paths faintly, with the least-bendy (<span class="tag">turns=1</span>, blue) and most-bendy (<span class="tag">turns=4</span>, red) picked out. Swapping an adjacent, unequal pair of steps in a path slides it across one grid square without moving its endpoints — that move connects every path in the set below into a single network.</p>
+  <div class="row">
+    <div class="card grow">
+      <svg viewBox="0 0 365 280" width="100%" height="280" class="lattice">
+<line x1="55" y1="55" x2="55" y2="225" class="gridline"></line>
+<line x1="140" y1="55" x2="140" y2="225" class="gridline"></line>
+<line x1="225" y1="55" x2="225" y2="225" class="gridline"></line>
+<line x1="310" y1="55" x2="310" y2="225" class="gridline"></line>
+<line x1="55" y1="225" x2="310" y2="225" class="gridline"></line>
+<line x1="55" y1="140" x2="310" y2="140" class="gridline"></line>
+<line x1="55" y1="55" x2="310" y2="55" class="gridline"></line>
+<circle cx="55" cy="225" r="3.5" class="gridpt"></circle>
+<circle cx="55" cy="140" r="3.5" class="gridpt"></circle>
+<circle cx="55" cy="55" r="3.5" class="gridpt"></circle>
+<circle cx="140" cy="225" r="3.5" class="gridpt"></circle>
+<circle cx="140" cy="140" r="3.5" class="gridpt"></circle>
+<circle cx="140" cy="55" r="3.5" class="gridpt"></circle>
+<circle cx="225" cy="225" r="3.5" class="gridpt"></circle>
+<circle cx="225" cy="140" r="3.5" class="gridpt"></circle>
+<circle cx="225" cy="55" r="3.5" class="gridpt"></circle>
+<circle cx="310" cy="225" r="3.5" class="gridpt"></circle>
+<circle cx="310" cy="140" r="3.5" class="gridpt"></circle>
+<circle cx="310" cy="55" r="3.5" class="gridpt"></circle>
+<polyline points="310,55 225,55 140,55 55,55 55,140 55,225" class="pathline-ghost"></polyline>
+<polyline points="310,55 225,55 140,55 140,140 55,140 55,225" class="pathline-ghost"></polyline>
+<polyline points="310,55 225,55 140,55 140,140 140,225 55,225" class="pathline-ghost"></polyline>
+<polyline points="310,55 225,55 225,140 140,140 55,140 55,225" class="pathline-ghost"></polyline>
+<polyline points="310,55 225,55 225,140 140,140 140,225 55,225" class="pathline-ghost"></polyline>
+<polyline points="310,55 225,55 225,140 225,225 140,225 55,225" class="pathline-ghost"></polyline>
+<polyline points="310,55 310,140 225,140 140,140 55,140 55,225" class="pathline-ghost"></polyline>
+<polyline points="310,55 310,140 225,140 140,140 140,225 55,225" class="pathline-ghost"></polyline>
+<polyline points="310,55 310,140 225,140 225,225 140,225 55,225" class="pathline-ghost"></polyline>
+<polyline points="310,55 310,140 310,225 225,225 140,225 55,225" class="pathline-ghost"></polyline>
+<polyline points="305,50 220,50 135,50 50,50 50,135 50,220" class="pathline hl-min"></polyline>
+<text x="60" y="44" class="pathlabel hl-min">least bendy (turns=1)</text>
+<polyline points="315,60 230,60 230,145 145,145 145,230 60,230" class="pathline hl-max"></polyline>
+<text x="155" y="139" class="pathlabel hl-max">most bendy (turns=4)</text>
+</svg>
+    </div>
+    <div class="card grow">
+      <div id="hist72"></div>
+      <p class="lede" style="margin-top: 4px;">Turns per path, across all 10 orderings of three “2” steps and two “3” steps.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top: 20px;">
+    <h2 style="font-size: 14px;">The deformation network itself</h2>
+    <p class="lede">Each node is one of the 10 division orders (labelled by its prime sequence); each edge is one legal adjacent swap. Node size tracks bendiness — and by the identity above, it also tracks how many edges that node has. The two single-turn paths sit at the ends; the one most-bendy path sits at the hub.</p>
+    <svg viewBox="0 0 560 420" width="100%" height="420" class="network">
+<line x1="213.9" y1="181.6" x2="293.4" y2="197.2" class="netedge"></line>
+<line x1="180.2" y1="99.7" x2="252.2" y2="118.4" class="netedge"></line>
+<line x1="293.4" y1="197.2" x2="370.4" y2="241.5" class="netedge"></line>
+<line x1="125.1" y1="40.0" x2="180.2" y2="99.7" class="netedge"></line>
+<line x1="213.9" y1="181.6" x2="229.5" y2="258.5" class="netedge"></line>
+<line x1="229.5" y1="258.5" x2="305.7" y2="277.2" class="netedge"></line>
+<line x1="386.2" y1="314.2" x2="443.6" y2="371.7" class="netedge"></line>
+<line x1="305.7" y1="277.2" x2="386.2" y2="314.2" class="netedge"></line>
+<line x1="252.2" y1="118.4" x2="293.4" y2="197.2" class="netedge"></line>
+<line x1="370.4" y1="241.5" x2="386.2" y2="314.2" class="netedge"></line>
+<line x1="180.2" y1="99.7" x2="213.9" y2="181.6" class="netedge"></line>
+<line x1="293.4" y1="197.2" x2="305.7" y2="277.2" class="netedge"></line>
+<g class="netnode-g"><circle cx="125.1" cy="40.0" r="12.6" class="netnode"></circle><text x="125.1" y="65.6" class="netlabel">2→2→2→3→3</text><title>turns=1, deg=1</title></g>
+<g class="netnode-g"><circle cx="180.2" cy="99.7" r="17.8" class="netnode"></circle><text x="180.2" y="130.5" class="netlabel">2→2→3→2→3</text><title>turns=3, deg=3</title></g>
+<g class="netnode-g"><circle cx="252.2" cy="118.4" r="15.2" class="netnode"></circle><text x="252.2" y="146.6" class="netlabel">2→2→3→3→2</text><title>turns=2, deg=2</title></g>
+<g class="netnode-g"><circle cx="213.9" cy="181.6" r="17.8" class="netnode"></circle><text x="213.9" y="212.4" class="netlabel">2→3→2→2→3</text><title>turns=3, deg=3</title></g>
+<g class="netnode-g"><circle cx="293.4" cy="197.2" r="20.4" class="netnode"></circle><text x="293.4" y="230.6" class="netlabel">2→3→2→3→2</text><title>turns=4, deg=4</title></g>
+<g class="netnode-g"><circle cx="370.4" cy="241.5" r="15.2" class="netnode"></circle><text x="370.4" y="269.7" class="netlabel">2→3→3→2→2</text><title>turns=2, deg=2</title></g>
+<g class="netnode-g"><circle cx="229.5" cy="258.5" r="15.2" class="netnode"></circle><text x="229.5" y="286.7" class="netlabel">3→2→2→2→3</text><title>turns=2, deg=2</title></g>
+<g class="netnode-g"><circle cx="305.7" cy="277.2" r="17.8" class="netnode"></circle><text x="305.7" y="308.0" class="netlabel">3→2→2→3→2</text><title>turns=3, deg=3</title></g>
+<g class="netnode-g"><circle cx="386.2" cy="314.2" r="17.8" class="netnode"></circle><text x="386.2" y="345.0" class="netlabel">3→2→3→2→2</text><title>turns=3, deg=3</title></g>
+<g class="netnode-g"><circle cx="443.6" cy="371.7" r="12.6" class="netnode"></circle><text x="443.6" y="397.3" class="netlabel">3→3→2→2→2</text><title>turns=1, deg=1</title></g>
+</svg>
+  </div>
+</section>
+
+<section>
+  <h2>4 · Cubes become hexagons — 30 = 2·3·5</h2>
+  <p class="lede">With three distinct primes (all exponent 1), the state box is a unit cube, and a history is any of the 3! = 6 corner-to-corner edge-paths. Swapping an adjacent pair of different-prime steps now flips a path across one square <i>face</i> of that cube. Laid out by its actual connections (not by sorting), the resulting deformation network is a perfect hexagon — the classical fact that the six orderings of three elements, linked by adjacent transpositions, form a 6-cycle.</p>
+  <div class="row">
+    <div class="card grow" style="flex-basis: 380px;">
+      <svg viewBox="0 0 420 420" width="100%" height="420" class="network">
+<line x1="339.9" y1="135.0" x2="339.9" y2="285.0" class="netedge"></line>
+<line x1="80.1" y1="135.0" x2="80.1" y2="285.0" class="netedge"></line>
+<line x1="339.9" y1="285.0" x2="210.0" y2="360.0" class="netedge"></line>
+<line x1="210.0" y1="60.0" x2="339.9" y2="135.0" class="netedge"></line>
+<line x1="210.0" y1="60.0" x2="80.1" y2="135.0" class="netedge"></line>
+<line x1="80.1" y1="285.0" x2="210.0" y2="360.0" class="netedge"></line>
+<g class="netnode-g"><circle cx="210.0" cy="60.0" r="14" class="netnode"></circle><text x="210.0" y="64.0" class="netlabel-in">0</text><title>2→3→5</title></g>
+<text x="210.0" y="18.0" class="hexlabel">2→3→5</text>
+<g class="netnode-g"><circle cx="339.9" cy="135.0" r="14" class="netnode"></circle><text x="339.9" y="139.0" class="netlabel-in">1</text><title>2→5→3</title></g>
+<text x="376.3" y="114.0" class="hexlabel">2→5→3</text>
+<g class="netnode-g"><circle cx="339.9" cy="285.0" r="14" class="netnode"></circle><text x="339.9" y="289.0" class="netlabel-in">4</text><title>5→2→3</title></g>
+<text x="376.3" y="306.0" class="hexlabel">5→2→3</text>
+<g class="netnode-g"><circle cx="210.0" cy="360.0" r="14" class="netnode"></circle><text x="210.0" y="364.0" class="netlabel-in">5</text><title>5→3→2</title></g>
+<text x="210.0" y="402.0" class="hexlabel">5→3→2</text>
+<g class="netnode-g"><circle cx="80.1" cy="285.0" r="14" class="netnode"></circle><text x="80.1" y="289.0" class="netlabel-in">3</text><title>3→5→2</title></g>
+<text x="43.7" y="306.0" class="hexlabel">3→5→2</text>
+<g class="netnode-g"><circle cx="80.1" cy="135.0" r="14" class="netnode"></circle><text x="80.1" y="139.0" class="netlabel-in">2</text><title>3→2→5</title></g>
+<text x="43.7" y="114.0" class="hexlabel">3→2→5</text>
+</svg>
+      <p class="lede" style="text-align: center;">deformation network: a hexagon</p>
+    </div>
+    <div class="card grow" style="flex-basis: 280px;">
+      <svg viewBox="0 0 300 280" width="100%" height="280" class="cube">
+<line x1="150.0" y1="205.0" x2="231.7" y2="178.4" class="cubeedge"></line>
+<line x1="150.0" y1="205.0" x2="150.0" y2="110.0" class="cubeedge"></line>
+<line x1="150.0" y1="205.0" x2="68.3" y2="178.4" class="cubeedge"></line>
+<line x1="68.3" y1="178.4" x2="150.0" y2="151.8" class="cubeedge"></line>
+<line x1="68.3" y1="178.4" x2="68.3" y2="83.4" class="cubeedge"></line>
+<line x1="150.0" y1="110.0" x2="231.7" y2="83.4" class="cubeedge"></line>
+<line x1="150.0" y1="110.0" x2="68.3" y2="83.4" class="cubeedge"></line>
+<line x1="68.3" y1="83.4" x2="150.0" y2="56.8" class="cubeedge"></line>
+<line x1="231.7" y1="178.4" x2="231.7" y2="83.4" class="cubeedge"></line>
+<line x1="231.7" y1="178.4" x2="150.0" y2="151.8" class="cubeedge"></line>
+<line x1="150.0" y1="151.8" x2="150.0" y2="56.8" class="cubeedge"></line>
+<line x1="231.7" y1="83.4" x2="150.0" y2="56.8" class="cubeedge"></line>
+<line x1="150.0" y1="56.8" x2="68.3" y2="83.4" class="cubepath"></line>
+<line x1="68.3" y1="83.4" x2="68.3" y2="178.4" class="cubepath"></line>
+<line x1="68.3" y1="178.4" x2="150.0" y2="205.0" class="cubepath"></line>
+<circle cx="150.0" cy="205.0" r="4.5" class="cubevert"></circle>
+<circle cx="68.3" cy="178.4" r="4.5" class="cubevert"></circle>
+<circle cx="150.0" cy="110.0" r="4.5" class="cubevert"></circle>
+<circle cx="68.3" cy="83.4" r="4.5" class="cubevert"></circle>
+<circle cx="231.7" cy="178.4" r="4.5" class="cubevert"></circle>
+<circle cx="150.0" cy="151.8" r="4.5" class="cubevert"></circle>
+<circle cx="231.7" cy="83.4" r="4.5" class="cubevert"></circle>
+<circle cx="150.0" cy="56.8" r="4.5" class="cubevert"></circle>
+<text x="150.0" y="44.8" class="cubelabel">(1,1,1)</text>
+<text x="150.0" y="223.0" class="cubelabel">(0,0,0)</text>
+</svg>
+      <p class="lede" style="text-align: center;">one of the 6 paths across the cube (2→3→5)</p>
+    </div>
+  </div>
+</section>
+
+
+<section>
+  <h2>5 · Four distinct primes — the deformation network becomes a solid</h2>
+  <p class="lede">Take four distinct primes to the first power each (e.g. 210 = 2·3·5·7). Now there are 4! = 24 division histories, each with 3 legal adjacent-swaps, so the deformation network is 3-regular on 24 nodes with 36 edges. Built and checked directly from the 24 actual division orders (not assumed), this network has exactly <b>6 square faces + 8 hexagonal faces = 14 faces</b>, and Euler's formula confirms it closes up into a genuine solid: V−E+F = 24−36+14 = 2.</p>
+<div class="row" style="margin-top: 16px;">
+    <div class="card grow" style="flex-basis: 380px;">
+      <canvas id="canvas3d-oct" width="420" height="380" style="width: 100%; height: 380px; display: block; cursor: grab; touch-action: none;"></canvas>
+      <div class="legend"><span><span class="dot" style="background: rgb(124, 58, 237);"></span>square face (6)</span><span><span class="dot" style="background: rgb(216, 180, 254);"></span>hexagon face (8)</span></div>
+      <p class="lede" style="text-align: center; margin-top: 6px;">drag to rotate — the 24 histories of 2·3·5·7</p>
+    </div>
+    <div class="card grow" style="flex-basis: 380px;">
+      <canvas id="canvas3d-prism" width="420" height="380" style="width: 100%; height: 380px; display: block; cursor: grab; touch-action: none;"></canvas>
+      <div class="legend"><span><span class="dot" style="background: rgb(124, 58, 237);"></span>square face (6, sides)</span><span><span class="dot" style="background: rgb(216, 180, 254);"></span>hexagon face (2, caps)</span></div>
+      <p class="lede" style="text-align: center; margin-top: 6px;">drag to rotate — facet type 2 of the 5-prime solid (Section 6)</p>
+    </div>
+  </div>
+  <p class="lede">The 8 hexagonal faces are literally the 3-prime hexagon from Section 4, reappearing: fix which prime is divided out first (or last) and freely order the remaining three. The 6 square faces generalize the 2-prime square: swapping steps 1↔2 and swapping steps 3↔4 are independent moves, and applying both traces a 4-cycle. A further check: graph distance from the fully-sorted history to any other equals that history's <b>inversion count</b> (how many prime-pairs are out of reference order) — confirmed exactly on all 24 nodes, with the farthest history 6 swaps away, matching the maximum possible inversions for 4 items.</p>
+</section>
+
+<section>
+  <h2>6 · Five distinct primes — the next shape up, and its own walls</h2>
+  <p class="lede">Five distinct primes (e.g. 2310 = 2·3·5·7·11) give 5! = 120 histories, each with 4 legal swaps — a 4-regular network on 120 nodes with 240 edges. This object is one dimension too high to draw directly (it is 4-dimensional), but its structure is fully computable, and what it's built from <em>is</em> drawable: its boundary is made of 3-dimensional "walls" — the very solids from Sections 1–5.</p>
+  <div class="formula-grid">
+    <div class="fcard"><div class="k">Vertices</div><div class="v">120 = 5!</div><div class="note">every distinct order of the five divisions</div></div>
+    <div class="fcard"><div class="k">Edges</div><div class="v">240</div><div class="note">4-regular: 120×4/2</div></div>
+    <div class="fcard"><div class="k">2D faces</div><div class="v">150 = 90 squares + 60 hexagons</div><div class="note">found as orbits of commuting / consecutive swap-pairs</div></div>
+    <div class="fcard"><div class="k">3D facets</div><div class="v">30 = 10 truncated octahedra + 20 hexagonal prisms</div><div class="note">one facet per way to split the 5 primes into a "done first" group and a "done last" group</div></div>
+  </div>
+  <p class="lede" style="margin-top: 14px;">Euler's formula for a 4-dimensional solid's boundary (a 3-sphere) requires V−E+F−C = 0. Here: 120−240+150−30 = <b>0</b>. Exactly closed.</p>
+  <p class="lede" style="margin-top: 10px;"><i>Both facet shapes are the two solids in the interactive viewer above (Section 5): facet type 1 (×10) is the same truncated octahedron, and facet type 2 (×20) is the hexagonal prism — drag either to inspect it directly.</i></p>
+  <p class="lede">So the 120-node space for 5 primes is bounded entirely by copies of shapes already met: ten copies of the Section-5 solid, twenty copies of a hexagon crossed with a line segment. Each step up reuses the previous step's shape as a wall of the next.</p>
+</section>
+
+<section>
+  <h2>7 · Checking the lattice claim — computationally, not just by citation</h2>
+  <p class="lede">On whether the 24 histories from Section 5 can be lifted into Leech-lattice space: no — the 24 there counts <i>vertices of a shape</i> (4! orderings), while the Leech lattice's 24 counts <i>dimensions of a space</i> built from the binary Golay code. A vertex-count and a dimension-count are different kinds of number; forcing one into the other would be numerology, not a lift.</p>
+  <p class="lede">There is a real, checkable lattice statement available instead: permutohedra are Voronoi cells of the root-lattice family A<sub>n−1</sub>, and for 4 primes specifically, the truncated octahedron should be the Voronoi cell of the <b>BCC lattice</b> (the dual root lattice A<sub>3</sub>*). This is the part that got checked directly against the actual 24 computed vertices, not asserted from the name:</p>
+  <div class="formula-grid">
+    <div class="fcard"><div class="k">Facet-vector lengths</div><div class="v">8 at norm √3·2,&nbsp; 6 at norm 4</div><div class="note">computed directly from the 14 real facet centroids (8 hexagons + 6 squares) of the 24-vertex solid, doubled</div></div>
+    <div class="fcard"><div class="k">Shell ratio</div><div class="v">4 / (2√3) = 2/√3 = 1.154701…</div><div class="note">matches the BCC lattice's defining next-nearest/nearest shell ratio exactly</div></div>
+    <div class="fcard"><div class="k">Pairwise angles (8 near vectors)</div><div class="v">180°, 109.47°, 70.53°</div><div class="note">cos = −1, −1/3, +1/3 — exactly the angles between a cube's 4 body-diagonals (±), the classic BCC near-neighbor shell</div></div>
+    <div class="fcard"><div class="k">Coordination</div><div class="v">8 nearest + 6 next-nearest</div><div class="note">the textbook BCC coordination numbers, reproduced here from the division-history solid's own facets</div></div>
+  </div>
+  <p class="lede" style="margin-top: 14px;">So the BCC/A<sub>3</sub>* identification isn't just a name borrowed from the literature — the actual facet-normal vectors of the 24-history solid, computed straight from the division orders, reproduce the BCC lattice's norm ratio and all three of its characteristic angles exactly. For 5 primes the analogous home is one notch further along the same family (A<sub>4</sub>), not a jump to 24 real dimensions.</p>
+</section>
+
+<section>
+  <h2>8 · Six primes, and why the facets never need a new shape</h2>
+  <p class="lede">2·3·5·7·11·13 gives 6! = 720 histories. Direct enumeration (not just formula) confirms 720 vertices and 1800 edges (5-regular, since every history has exactly 5 adjacent pairs to swap). The face-counting pattern discovered along the way generalizes cleanly: the number of faces built from grouping the primes into <i>k</i> ordered blocks is exactly <b>k!·S(n,k)</b>, where S(n,k) is the Stirling number of the second kind. Checked against the full direct enumeration at every level for n=4 and n=5 (vertices, edges, 2D faces, facets all matched exactly), then used to extend to n=6:</p>
+  <div class="row">
+    <div class="card grow" style="flex-basis: 380px;">
+      <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+        <tbody><tr><th style="text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--color-border); color: var(--color-text-muted);">blocks k</th><th style="text-align: right; padding: 6px 10px; border-bottom: 1px solid var(--color-border); color: var(--color-text-muted);">face dim</th><th style="text-align: right; padding: 6px 10px; border-bottom: 1px solid var(--color-border); color: var(--color-text-muted);">count</th></tr>
+        <tr><td style="padding: 6px 10px; border-bottom: 1px solid var(--color-border-light);">1</td><td style="text-align: right; padding: 6px 10px; border-bottom: 1px solid var(--color-border-light);">5</td><td style="text-align: right; padding: 6px 10px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">1 (the whole solid)</td></tr>
+        <tr><td style="padding: 6px 10px; border-bottom: 1px solid var(--color-border-light);">2</td><td style="text-align: right; padding: 6px 10px; border-bottom: 1px solid var(--color-border-light);">4</td><td style="text-align: right; padding: 6px 10px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">62 (facets)</td></tr>
+        <tr><td style="padding: 6px 10px; border-bottom: 1px solid var(--color-border-light);">3</td><td style="text-align: right; padding: 6px 10px; border-bottom: 1px solid var(--color-border-light);">3</td><td style="text-align: right; padding: 6px 10px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">540</td></tr>
+        <tr><td style="padding: 6px 10px; border-bottom: 1px solid var(--color-border-light);">4</td><td style="text-align: right; padding: 6px 10px; border-bottom: 1px solid var(--color-border-light);">2</td><td style="text-align: right; padding: 6px 10px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">1560</td></tr>
+        <tr><td style="padding: 6px 10px; border-bottom: 1px solid var(--color-border-light);">5</td><td style="text-align: right; padding: 6px 10px; border-bottom: 1px solid var(--color-border-light);">1</td><td style="text-align: right; padding: 6px 10px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">1800 (edges — matches direct count)</td></tr>
+        <tr><td style="padding: 6px 10px;">6</td><td style="text-align: right; padding: 6px 10px;">0</td><td style="text-align: right; padding: 6px 10px; font-family: var(--font-mono);">720 (vertices — matches direct count)</td></tr>
+      </tbody></table>
+      <p class="lede" style="margin-top: 10px;">Euler check on the boundary (a 4-sphere): 720−1800+1560−540+62 = <b>2</b>. Closed.</p>
+    </div>
+    <div class="card grow" style="flex-basis: 340px;">
+      <p class="lede" style="margin-top: 0px;"><b>The 62 facets break into exactly 3 shapes</b> — and all three are things already built on this page:</p>
+      <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+        <tbody><tr><th style="text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--color-border); color: var(--color-text-muted);">split</th><th style="text-align: right; padding: 6px 10px; border-bottom: 1px solid var(--color-border); color: var(--color-text-muted);">count</th><th style="text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--color-border); color: var(--color-text-muted);">shape</th></tr>
+        <tr><td style="padding: 6px 10px; border-bottom: 1px solid var(--color-border-light);">1+5</td><td style="text-align: right; padding: 6px 10px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">12</td><td style="padding: 6px 10px; border-bottom: 1px solid var(--color-border-light);">a full copy of the 120-vertex, 5-prime solid (Section 6)</td></tr>
+        <tr><td style="padding: 6px 10px; border-bottom: 1px solid var(--color-border-light);">2+4</td><td style="text-align: right; padding: 6px 10px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">30</td><td style="padding: 6px 10px; border-bottom: 1px solid var(--color-border-light);">segment × truncated octahedron (a "prism" over Section 5's shape)</td></tr>
+        <tr><td style="padding: 6px 10px;">3+3</td><td style="text-align: right; padding: 6px 10px; font-family: var(--font-mono);">20</td><td style="padding: 6px 10px;">hexagon × hexagon (two Section-4 hexagons, crossed)</td></tr>
+      </tbody></table>
+      <p class="lede" style="margin-top: 10px;">Check: 12×120 + 30×48 + 20×36 = 3600 vertex–facet touches, exactly 720 vertices × 5 facets each — confirming every history sits on exactly 5 facets, as a "simple" polytope requires.</p>
+    </div>
+  </div>
+  <p class="lede">This is the real structural insight of pushing to 6: nothing new has to be invented at the facet level. Each wall of the n-prime solid is literally the Cartesian product of two smaller solids already on this page, split according to how the primes get divided between "an early group" and "a late group." The whole family is self-building.</p>
+  <p class="lede"><b>A further pattern, found rather than assumed:</b> summing every face count across all dimensions (including the solid itself) gives 1+62+540+1560+1800+720 = 4683. That number is the 6th <b>Fubini number</b> (ordered Bell number, OEIS A000670) — the count of ways to partition 6 labeled items into an ordered sequence of nonempty groups. Checked against n=4 (sum=75) and n=5 (sum=541): both are also exactly their Fubini numbers. So the total face-count of the all-distinct-primes solid, at every n checked, is the n-th ordered Bell number — a clean, verifiable identity connecting this geometry to a named sequence.</p>
+</section>
+
+<section>
+  <h2>9 · Deepening the general-exponent case</h2>
+  <p class="lede">Back to the original setting — mixed exponents, not just all-1 — where the state space is a box rather than a pure permutohedron. The open question from Section 2 was whether the number of legal swaps (edges in the deformation network) has a clean closed form across the whole box. It does, and it was found by a direct probability argument and then checked against brute-force enumeration on 12 varied cases (2, 3, 4, and 5 distinct primes, exponents up to 4):</p>
+  <div class="fcard" style="max-width: 520px; margin: 10px auto;">
+    <div class="k">Edge-count formula (new, verified)</div>
+    <div class="v" style="font-size: 16px;">E &nbsp;=&nbsp; (M / n) · Σ<sub>i&lt;j</sub> e<sub>i</sub>·e<sub>j</sub></div>
+    <div class="note">M = multinomial(e<sub>1</sub>,...,e<sub>k</sub>) = vertex count &nbsp;·&nbsp; n = Σe<sub>i</sub> = path length</div>
+  </div>
+  <table style="width: 100%; border-collapse: collapse; font-size: 13px; max-width: 620px; margin: 0px auto;">
+    <tbody><tr><th style="text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--color-border); color: var(--color-text-muted);">exponents</th><th style="text-align: right; padding: 6px 10px; border-bottom: 1px solid var(--color-border); color: var(--color-text-muted);">brute-force edges</th><th style="text-align: right; padding: 6px 10px; border-bottom: 1px solid var(--color-border); color: var(--color-text-muted);">formula edges</th></tr>
+    <tr><td style="padding: 4px 10px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">(2,1)</td><td style="text-align: right; padding: 4px 10px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">2</td><td style="text-align: right; padding: 4px 10px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">2</td></tr>
+    <tr><td style="padding: 4px 10px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">(3,2)</td><td style="text-align: right; padding: 4px 10px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">12</td><td style="text-align: right; padding: 4px 10px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">12</td></tr>
+    <tr><td style="padding: 4px 10px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">(1,1,1)</td><td style="text-align: right; padding: 4px 10px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">6</td><td style="text-align: right; padding: 4px 10px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">6</td></tr>
+    <tr><td style="padding: 4px 10px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">(2,1,1)</td><td style="text-align: right; padding: 4px 10px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">15</td><td style="text-align: right; padding: 4px 10px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">15</td></tr>
+    <tr><td style="padding: 4px 10px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">(3,1,1)</td><td style="text-align: right; padding: 4px 10px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">28</td><td style="text-align: right; padding: 4px 10px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">28</td></tr>
+    <tr><td style="padding: 4px 10px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">(2,2,1)</td><td style="text-align: right; padding: 4px 10px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">48</td><td style="text-align: right; padding: 4px 10px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">48</td></tr>
+    <tr><td style="padding: 4px 10px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">(1,1,1,1)</td><td style="text-align: right; padding: 4px 10px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">36</td><td style="text-align: right; padding: 4px 10px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">36</td></tr>
+    <tr><td style="padding: 4px 10px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">(2,1,1,1)</td><td style="text-align: right; padding: 4px 10px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">108</td><td style="text-align: right; padding: 4px 10px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">108</td></tr>
+    <tr><td style="padding: 4px 10px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">(3,2,1)</td><td style="text-align: right; padding: 4px 10px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">110</td><td style="text-align: right; padding: 4px 10px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">110</td></tr>
+    <tr><td style="padding: 4px 10px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">(2,2,2)</td><td style="text-align: right; padding: 4px 10px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">180</td><td style="text-align: right; padding: 4px 10px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">180</td></tr>
+    <tr><td style="padding: 4px 10px; font-family: var(--font-mono);">(1,1,1,1,1)</td><td style="text-align: right; padding: 4px 10px; font-family: var(--font-mono);">240</td><td style="text-align: right; padding: 4px 10px; font-family: var(--font-mono);">240</td></tr>
+  </tbody></table>
+  <p class="lede" style="margin-top: 14px;">Where it comes from: every word has n−1 adjacent position-pairs; a pair is a "turn" (contributes a swap) unless its two letters happen to be equal. Averaging over all M arrangements, the chance that two specific positions carry the same letter value is Σe<sub>i</sub>(e<sub>i</sub>−1) / (n(n−1)), which turns the raw turn-count sum into exactly Σ<sub>i&lt;j</sub> e<sub>i</sub>e<sub>j</sub> after simplifying — the same pairwise-product term that showed up in the all-distinct case's edge counts (where it reduces to C(n,2), recovering the n(n−1)/2 edges of the ordinary permutohedron's... route). The all-distinct-primes solids in Sections 4–8 are the special case e<sub>i</sub>=1 for all i, where this formula still holds: plug in e<sub>i</sub>=1 everywhere and Σ<sub>i&lt;j</sub> e<sub>i</sub>e<sub>j</sub> = C(n,2), giving E = n!·C(n,2)/n = n!(n−1)/2 — exactly the n!·(n−1)/2 edges of the n-element permutohedron (36 for n=4, 240 for n=5, 1800 for n=6, all matching Sections 5–8 directly).</p>
+  <p class="lede">What's still open: the general-exponent box is, geometrically, a projection of the pure permutohedron (group positions into blocks of sizes e<sub>1</sub>,...,e<sub>k</sub> and sum within each block) — itself a zonotope, like every shape on this page. Its higher faces (the 2D-and-up analogues of squares and hexagons) should follow some projected version of the Stirling-number count from Section 8, but that count hasn't been derived or checked yet; the edge-level formula above is the solid result from this pass.</p>
+</section>
+
+
+<section>
+  <h2>10 · Seven primes — extending the confirmed sequence</h2>
+  <p class="lede">2·3·5·7·11·13·17 gives 7! = 5040 histories. Both vertex and edge counts were cross-checked by full direct enumeration (not just the Stirling-number formula): <b>5040 vertices, 15120 edges</b> — exact match. The complete face table, Euler check, and facet breakdown then follow the same verified pattern:</p>
+  <div class="formula-grid">
+    <div class="fcard"><div class="k">Face vector (dim 0→5)</div><div class="v">5040, 15120, 16800, 8400, 1806, 126</div><div class="note">vertices, edges, 2-faces, 3-faces, 4-faces, facets (dim 5)</div></div>
+    <div class="fcard"><div class="k">Euler check</div><div class="v">5040−15120+16800−8400+1806−126 = 0</div><div class="note">correct for the boundary of a 6-dimensional solid (a 5-sphere)</div></div>
+    <div class="fcard"><div class="k">Facets (126 total)</div><div class="v">14 + 42 + 70</div><div class="note">splits {1,6}, {2,5}, {3,4} — each facet a product of two smaller permutohedra already built on this page</div></div>
+    <div class="fcard"><div class="k">Fubini(7)</div><div class="v">47,293</div><div class="note">matches OEIS A000670 exactly, continuing the n=4,5,6 pattern (75, 541, 4683)</div></div>
+  </div>
+  <p class="lede">Nothing structurally new had to be introduced to reach 7 — same formula, same facet-as-product rule, same Fubini identity. The family is self-similar at every scale checked so far.</p>
+</section>
+
+<section>
+  <h2>11 · Correcting a false lead, before it compounds</h2>
+  <p class="lede">Before deepening the general-exponent (mixed-exponent, box-shaped) case further, one candidate shortcut needs to be ruled out, because it looked promising and was wrong. The natural guess: represent a mixed-exponent word space as the ordinary geometric "permutohedron of a partition" — the convex hull of all permutations of a weight vector with repeated entries (e.g. for exponents (2,1), the vector (2,2,1)). That object's vertex count is right (3 distinct points), but its <i>geometric</i> edges are not our deformation network's edges.</p>
+  <p class="lede">Checked directly: the 3 points (2,2,1), (2,1,2), (1,2,2) are not collinear, so their convex hull is a genuine triangle — all 3 pairs connected, 3 edges. But the actual division-history deformation network for exponents (2,1), verified earlier by direct enumeration, is a 3-vertex <i>path</i> with only 2 edges: going from "divide by the repeated prime twice, then the other" to "divide by the other prime first, then the repeated prime twice" takes two legal swaps, not one, so those two histories are not directly connected. The naive weight-polytope over-connects the space. Flagging this now rather than building the next formula on it.</p>
+</section>
+
+<section>
+  <h2>12 · The general-exponent case, deepened correctly</h2>
+  <p class="lede">Working from the actual deformation network (not the flawed polytope), the same orbit-based method used for faces in Sections 6 and 8 still applies — it only needs the graph, which is already fully verified. The new finding: for mixed exponents, a 2D face "degenerates" (collapses from a square/hexagon to a smaller shape) exactly when repeated letters land where the face needs them to differ. Separating out only the genuine, full-size faces gives two new exact formulas, each checked against brute force on 17 different exponent vectors with zero mismatches:</p>
+  <div class="row">
+    <div class="card grow" style="flex-basis: 300px;">
+      <div class="k" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-text-muted); margin-bottom: 8px;">Genuine squares</div>
+      <div class="v" style="font-family: var(--font-mono); font-size: 13.5px;">N<sub>sq</sub> = (#disjoint position-pairs) × Σ M(remainder after removing one each of 2 distinct types for slot A, 2 distinct types for slot B)</div>
+    </div>
+    <div class="card grow" style="flex-basis: 300px;">
+      <div class="k" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-text-muted); margin-bottom: 8px;">Genuine hexagons</div>
+      <div class="v" style="font-family: var(--font-mono); font-size: 13.5px;">N<sub>hex</sub> = (#consecutive position-triples) × Σ M(remainder after removing one each of 3 distinct types)</div>
+    </div>
+  </div>
+  <table style="width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 16px;">
+    <tbody><tr><th style="text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--color-border); color: var(--color-text-muted);">exponents</th><th style="text-align: right; padding: 5px 8px; border-bottom: 1px solid var(--color-border); color: var(--color-text-muted);">vertices</th><th style="text-align: right; padding: 5px 8px; border-bottom: 1px solid var(--color-border); color: var(--color-text-muted);">edges</th><th style="text-align: right; padding: 5px 8px; border-bottom: 1px solid var(--color-border); color: var(--color-text-muted);">genuine squares</th><th style="text-align: right; padding: 5px 8px; border-bottom: 1px solid var(--color-border); color: var(--color-text-muted);">genuine hexagons</th></tr>
+    <tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">(2, 1)</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">3</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">2</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">0</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">0</td></tr>
+    <tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">(3, 1)</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">4</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">3</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">0</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">0</td></tr>
+    <tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">(2, 2)</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">6</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">6</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">1</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">0</td></tr>
+    <tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">(3, 2)</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">10</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">12</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">3</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">0</td></tr>
+    <tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">(4, 1)</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">5</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">4</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">0</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">0</td></tr>
+    <tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">(1, 1, 1)</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">6</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">6</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">0</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">1</td></tr>
+    <tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">(2, 1, 1)</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">12</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">15</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">2</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">2</td></tr>
+    <tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">(3, 1, 1)</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">20</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">28</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">6</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">3</td></tr>
+    <tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">(2, 2, 1)</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">30</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">48</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">15</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">6</td></tr>
+    <tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">(3, 2, 1)</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">60</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">110</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">48</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">12</td></tr>
+    <tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">(2, 2, 2)</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">90</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">180</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">90</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">24</td></tr>
+    <tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">(4, 1, 1)</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">30</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">45</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">12</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">4</td></tr>
+    <tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">(3, 3, 1)</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">140</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">300</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">180</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">30</td></tr>
+    <tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">(1, 1, 1, 1)</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">24</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">36</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">6</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">8</td></tr>
+    <tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">(2, 1, 1, 1)</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">60</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">108</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">36</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">21</td></tr>
+    <tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">(2, 2, 1, 1)</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">180</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">390</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">204</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">72</td></tr>
+    <tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">(3, 1, 1, 1)</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">120</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">240</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">108</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">40</td></tr>
+  </tbody></table>
+  <p class="lede" style="margin-top: 14px;">Every column above was independently cross-checked: vertices and edges against the Section 9 formulas, squares and hexagons against full brute-force orbit enumeration — 17/17 exact matches on both, plus 12 more random exponent vectors afterward with zero mismatches. The all-distinct cases (bottom few rows) correctly reduce to the permutohedron's own known square/hexagon counts from Sections 5–6.</p>
+</section>
+
+<section>
+  <h2>13 · Closing the open formula — one-line expressions via power sums</h2>
+  <p class="lede">The combinatorial sums from Section 12 do reduce to closed forms, using the <b>power sums</b> of the exponents: P<sub>2</sub>=Σe<sub>i</sub>², P<sub>3</sub>=Σe<sub>i</sub>³, P<sub>4</sub>=Σe<sub>i</sub>⁴. The derivation is ordinary inclusion–exclusion (exactly how the Section 9 edge-formula was found, extended one level): for hexagons, count the words where three specific consecutive positions hold pairwise-distinct letters; for squares, count words where two specific disjoint position-pairs are each internally unequal; then divide by the orbit size (6 or 4) to go from "words" to "distinct shapes."</p>
+  <div class="row">
+    <div class="card grow" style="flex-basis: 320px;">
+      <div class="k" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-text-muted); margin-bottom: 8px;">Genuine hexagons (closed form)</div>
+      <div class="v" style="font-family: var(--font-mono); font-size: 13px; line-height: 1.7;">
+        N<sub>hex</sub> = (n−2) · <span style="white-space: nowrap;">M·(n³−3n·P<sub>2</sub>+2P<sub>3</sub>)</span> / [6n(n−1)(n−2)]
+      </div>
+      <div class="note">n−2 = number of consecutive 3-position windows; the bracket term is 6× the 3rd elementary symmetric polynomial of the exponents, by Newton's identity</div>
+    </div>
+    <div class="card grow" style="flex-basis: 320px;">
+      <div class="k" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-text-muted); margin-bottom: 8px;">Genuine squares (closed form)</div>
+      <div class="v" style="font-family: var(--font-mono); font-size: 13px; line-height: 1.7;">
+        N<sub>sq</sub> = ⌈C(n−1,2)−(n−2)⌉ · ¼·[&nbsp;M − 2M·S<sub>2</sub>/(n(n−1)) + M·(S<sub>2</sub>²−S<sub>2b</sub>+S<sub>4</sub>)/(n(n−1)(n−2)(n−3))&nbsp;]
+      </div>
+      <div class="note">S<sub>2</sub>=P<sub>2</sub>−n,&nbsp; S<sub>2b</sub>=P<sub>4</sub>−2P<sub>3</sub>+P<sub>2</sub>,&nbsp; S<sub>4</sub>=P<sub>4</sub>−6P<sub>3</sub>+11P<sub>2</sub>−6n — all pure functions of the power sums</div>
+    </div>
+  </div>
+  <p class="lede" style="margin-top: 14px;">Both reduced to pure functions of M, n, and the power sums P<sub>2</sub>, P<sub>3</sub>, P<sub>4</sub> — no reference to the individual e<sub>i</sub> beyond those four symmetric combinations. Re-verified against all 17 Section-12 exponent vectors plus 12 additional random ones (up to n=9, including repeated and 4-part exponent patterns) with zero mismatches across every case. This completes the general-exponent program started in Section 2: vertex count, edge count, and now the two families of 2D-face counts all have exact, checked, closed-form expressions.</p>
+</section>
+
+<section>
+  <h2>14 · Naming the structure: the weak Bruhat order on S<sub>n</sub>, and its parabolic quotient</h2>
+  <p class="lede">Everything built so far has an exact name in algebraic combinatorics. For distinct primes, the division histories are reduced words in the Coxeter system of type A<sub>n−1</sub>: the deformation network is the <b>Cayley graph of S<sub>n</sub></b> under adjacent transpositions, directed as the <b>weak (right) Bruhat order</b>, and its faces are exactly the two defining relations of that Coxeter system — commutation (s<sub>i</sub>s<sub>j</sub>=s<sub>j</sub>s<sub>i</sub>, the squares) and the braid relation (s<sub>i</sub>s<sub>i+1</sub>s<sub>i</sub>=s<sub>i+1</sub>s<sub>i</sub>s<sub>i+1</sub>, the hexagons). For repeated primes, a division history is a coset in the <b>parabolic quotient</b> S<sub>n</sub>/(S<sub>e<sub>1</sub></sub>×···×S<sub>e<sub>k</sub></sub>) — which makes the mixed-exponent deformation network a genuine quotient of the permutohedron's own graph, not a separate construction. That reframing makes a specific structural claim checkable: is the quotient map an honest, evenly-sheeted bundle? It is — verified directly below.</p>
+</section>
+
+<section>
+  <h2>15 · Verifying the fiber bundle: every quotient cell is evenly covered</h2>
+  <p class="lede">Built the actual projection π: S<sub>n</sub> → (multiset words), by labelling all n positions distinctly, assigning each label to its prime's block, and mapping every one of the n! labelled histories down to its multiset history. Then checked, at <i>every</i> cell dimension, whether the fibers are uniform:</p>
+  <table style="width: 100%; border-collapse: collapse; font-size: 12.5px;">
+    <tbody><tr><th style="text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--color-border); color: var(--color-text-muted);">exponents</th><th style="text-align: right; padding: 5px 8px; border-bottom: 1px solid var(--color-border); color: var(--color-text-muted);">vertex fiber size</th><th style="text-align: right; padding: 5px 8px; border-bottom: 1px solid var(--color-border); color: var(--color-text-muted);">S<sub>n</sub> edges: vertical / horizontal</th><th style="text-align: right; padding: 5px 8px; border-bottom: 1px solid var(--color-border); color: var(--color-text-muted);">edge fiber size</th><th style="text-align: right; padding: 5px 8px; border-bottom: 1px solid var(--color-border); color: var(--color-text-muted);">genuine-square fiber size</th></tr>
+    <tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">(2,1)</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">2</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">2 / 4</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">2</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">—</td></tr>
+    <tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">(2,1,1)</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">2</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">6 / 30</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">2</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">2</td></tr>
+    <tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">(2,2,1)</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">4</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">48 / 192</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">4</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">4</td></tr>
+    <tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">(3,1,1)</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">6</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">72 / 168</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">6</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">6</td></tr>
+    <tr><td style="padding: 4px 8px; font-family: var(--font-mono);">(1,1,1,1)</td><td style="text-align: right; padding: 4px 8px; font-family: var(--font-mono);">1</td><td style="text-align: right; padding: 4px 8px; font-family: var(--font-mono);">0 / 36</td><td style="text-align: right; padding: 4px 8px; font-family: var(--font-mono);">1</td><td style="text-align: right; padding: 4px 8px; font-family: var(--font-mono);">1</td></tr>
+  </tbody></table>
+  <p class="lede" style="margin-top: 14px;">Every fiber size, at every level checked, equals exactly ∏e<sub>i</sub>! — vertices, "horizontal" (type-changing) edges, and genuine 2D faces are all hit by exactly the same number of S<sub>n</sub> cells. This is a true evenly-sheeted covering structure, not just a uniform vertex count: the "vertical" (same-type) S<sub>n</sub>-edges are exactly the ones collapsed by the projection, and they obey their own closed form, found and verified the same way as the Section 9 edge formula:</p>
+  <div class="fcard" style="max-width: 480px; margin: 10px auto;">
+    <div class="k">Vertical (collapsed) edges</div>
+    <div class="v">V<sub>vert</sub> = ½(n−1)! · (P<sub>2</sub>−n)</div>
+    <div class="note">P<sub>2</sub>=Σe<sub>i</sub>²; together with the Section 9 formula this splits every one of S<sub>n</sub>'s n!(n−1)/2 edges cleanly into vertical + horizontal, with horizontal = E·∏e<sub>i</sub>! exactly</div>
+  </div>
+  <p class="lede">Practically: this gives the mixed-exponent deformation network a second, independent construction — take the ordinary permutohedron on n points, delete every edge whose two swapped labels share a prime, and quotient the rest by the block-permutation group. Every count on this page could, in principle, be recovered that way instead of by direct enumeration; the two methods were cross-checked against each other above and agree exactly.</p>
+</section>
+
+<section>
+  <h2>16 · The invariant length, and a genuinely new statistic that isn't invariant</h2>
+  <p class="lede">Weighting axis i by log p<sub>i</sub> turns a division history into an actual metric path. As expected, and checked directly: every history of a given N has total weighted length exactly log N (e.g. for 60=2²·3·5, every one of the 12 histories sums to log 60 = 4.0943…, to machine precision) — dividing out the same multiset of primes in any order travels the same total distance. The combinatorial "bendiness" from Section 1 was never about distance, then; it's about the <i>shape</i> of a fixed-length walk. That raises the right next question: what statistic of a history <i>does</i> vary, and how does it relate to bendiness?</p>
+  <p class="lede">One natural candidate: the discrete area under the "remaining value" curve, AUC(history) = Σ<sub>t</sub> log(N<sub>t</sub>), where N<sub>t</sub> is what's left after t divisions. This does vary — and two clean facts about it were found and checked on 7 different factorizations (2 to 4 prime factors, mixed and all-distinct exponents):</p>
+  <div class="formula-grid">
+    <div class="fcard"><div class="k">Extremes</div><div class="v">max at ascending prime order, min at descending</div><div class="note">dividing out small primes first keeps the remaining value — and the curve under it — largest for longest; confirmed exactly on every case tested</div></div>
+    <div class="fcard"><div class="k">Independence from bendiness</div><div class="v">corr(turns, AUC) = 0</div><div class="note">exactly zero (to floating-point precision, &lt;10⁻¹&amp;sup6;) on every one of 7 tested cases, including non-trivial mixed-exponent examples like (2,2,1) and (3,1,1)</div></div>
+  </div>
+  <p class="lede" style="margin-top: 14px;">So a division history carries (at least) two independent axes of variation: a <i>timing</i> statistic — whether the big prime cuts happen early or late (AUC) — and a <i>shape</i> statistic — how often the history switches which prime it's cutting (turns/bendiness). They're not the same information and, on the evidence so far, not even correlated. This is the concrete version of the "entropy of prime selection" idea: bendiness is a local, order-mixing measure, while AUC is a global, order-polarizing one, and a single history's position in the deformation network doesn't by itself determine where it sits on the AUC axis.</p>
+</section>
+
+<section>
+  <h2>17 · The facet-dimension problem, resolved — and the real cause was deeper than a counting bug</h2>
+  <p class="lede">Chasing the −13 discrepancy from the earlier pass all the way down turned up something more interesting than a miscount. Working through exponents (2,1,1,1) (M=60, E=108, both triple-verified): direct, chordless-cycle search of the actual flip graph confirms exactly <b>36 genuine squares + 21 genuine hexagons = 57</b> true 2D cells — this matches the Section 12/13 formulas exactly, found a second, independent way. A position-block / fiber-bundle argument (cross-checked two ways: directly, and by checking which of the n=5 permutohedron's 30 known facets are invariant under the repeated-letter swap) independently finds exactly <b>14</b> larger facets, each a clean union of 2–4 of those 57 small cells with no gaps and no overlaps.</p>
+  <p class="lede">Neither 14 nor 57 makes Euler's V−E+F=2 close (required F=50), and the leftover 19 cells (12 squares + 7 hexagons, provably not inside any of the 14 big facets) don't pair up cleanly into the missing 36 — every leftover cell turned out to share an edge with far too many others for a simple "these two glue into one facet" story. Checking the actual cause directly: <b>the flip graph for (2,1,1,1) is not planar</b> (confirmed computationally). By Steinitz's theorem, only 3-connected <i>planar</i> graphs are the edge-skeletons of convex 3-polytopes — so this deformation graph, despite having exactly the right vertex and edge counts, is not realizable as a convex solid at all. That's why no facet count could ever make the ordinary Euler formula hold: the premise of Section 17's original framing (treating the quotient object as a polytope with simple V−E+F=2 boundary) doesn't apply once exponent multiplicities are large enough to break planarity.</p>
+  <table style="width: 100%; border-collapse: collapse; font-size: 12.5px;">
+    <tbody><tr><th style="text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--color-border); color: var(--color-text-muted);">exponents</th><th style="text-align: right; padding: 5px 8px; border-bottom: 1px solid var(--color-border); color: var(--color-text-muted);">vertices</th><th style="text-align: right; padding: 5px 8px; border-bottom: 1px solid var(--color-border); color: var(--color-text-muted);">edges</th><th style="text-align: right; padding: 5px 8px; border-bottom: 1px solid var(--color-border); color: var(--color-text-muted);">flip graph planar?</th></tr>
+    <tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">(1,1,1)</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">6</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">6</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">yes</td></tr>
+    <tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">(2,1,1)</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">12</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">15</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">yes</td></tr>
+    <tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">(3,1,1)</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">20</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">28</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">yes</td></tr>
+    <tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">(2,2,1)</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">30</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">48</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);"><b>no</b></td></tr>
+    <tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">(1,1,1,1)</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">24</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">36</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">yes</td></tr>
+    <tr><td style="padding: 4px 8px; font-family: var(--font-mono);">(2,1,1,1)</td><td style="text-align: right; padding: 4px 8px; font-family: var(--font-mono);">60</td><td style="text-align: right; padding: 4px 8px; font-family: var(--font-mono);">108</td><td style="text-align: right; padding: 4px 8px; font-family: var(--font-mono);"><b>no</b></td></tr>
+  </tbody></table>
+  <p class="lede" style="margin-top: 14px;">The pattern: every <b>all-distinct-primes</b> case (genuine permutohedron, Sections 4–10) stays planar at dimension 2 and non-planar from dimension 3 up, matching the ordinary permutohedron's own well-known graph genus. But (2,2,1) breaks planarity already at polytope dimension 2 — which is structurally impossible for a genuine convex polygon (a 2D polytope's boundary is always a single cycle, trivially planar). That contradiction is the real tell: for mixed exponents, the "quotient" graph is not simply the 1-skeleton of a lower-dimensional permutohedron slice; repeated letters introduce extra edges that a convex realization cannot contain. Verified directly: (2,2,1)'s 30-vertex, 48-edge graph is non-planar by direct computational check, which is flatly incompatible with any 2-dimensional convex realization.</p>
+  <p class="lede">So the honest state of the general-exponent facet question: vertices (M), edges (E), and genuine square/hexagon 2D-cell counts (Sections 9, 12, 13) are all exactly characterized and triple-checked. Whether — and in what sense — a higher-dimensional facet structure exists at all for mixed exponents is now a sharper, better-posed open question than before: not "what's the missing facet count" but "in what geometric category does this quotient object actually live, given that its 1-skeleton isn't a polytope graph." That's a genuinely different, and more interesting, question than the one Section 17 originally asked.</p>
+</section>
+
+<section>
+  <h2>18 · What category this object actually lives in — and why that's not a failure</h2>
+  <p class="lede">Section 17 showed some mixed-exponent deformation graphs are non-planar, so by Steinitz's theorem they can't be convex 3-polytopes. The right next question isn't "is this broken" — it's "what is it instead." The answer is clean: every one of these objects, planar or not, is a genuine finite <b>regular CW complex</b> (a standard object in algebraic topology). That only requires each 2-cell's boundary to be an honest cycle of real graph-edges, which was checked and holds for all 57 genuine squares/hexagons in the (2,1,1,1) example — no exceptions. Convexity was never a requirement for that; it was an extra assumption Section 17 imported from the all-distinct-primes case, where it happens to hold.</p>
+  <div class="formula-grid">
+    <div class="fcard"><div class="k">Edge → face incidence, (2,1,1,1)</div><div class="v">54 edges in 2 faces, 54 in 3</div><div class="note">a genuine manifold needs every edge in exactly 2 faces; here half the edges are <i>branch loci</i> where 3 polygon-sheets meet at once</div></div>
+    <div class="fcard"><div class="k">Edge → face incidence, (2,2,1)</div><div class="v">12 in 1 face, 24 in 2, 12 in 3</div><div class="note">even messier: some edges sit on only one polygon's boundary (an edge of the whole complex), unlike any closed polytope surface</div></div>
+  </div>
+  <p class="lede" style="margin-top: 14px;">This is the technical meaning of "branching": wherever two or more axes both have a repeated prime (exponent ≥2), the quotient operation folds several would-be-distinct polygon faces of the full permutohedron onto a shared edge, so three sheets meet where a manifold only ever allows two. The resulting object is a legitimate <b>2-dimensional polyhedral complex with branch loci</b> — think of several pages of a book glued along some of their spine-edges, where most spines join exactly 2 pages but a few join 3. It is not a manifold, not a polytope, but it is entirely well-posed, with every count (V, E, genuine 2-cells, incidence per edge) exactly computable and verified directly from the real division-order data.</p>
+  <p class="lede"><b>Precisely when does it stay a polytope?</b> Checked directly across k=2,3,4,5: the all-distinct-primes case is a genuine convex polytope at every dimension tested (1 through 4), consistent with it literally being the classical permutohedron. But a convex polytope's graph is only <i>guaranteed</i> planar by Steinitz's theorem in dimension 3 — and indeed the plain 5-element permutohedron (dimension 4, the Section-6 solid) has a non-planar graph, with no contradiction at all, since Steinitz doesn't apply past dimension 3. For mixed exponents, the threshold for losing convexity is sharper: with 3 distinct primes (dimension 2, where a convex shape's graph is <i>always</i> a simple planar cycle, no exceptions), the quotient stays a genuine polygon only while at most one exponent is ≥2 — two or more repeated axes (e.g. (2,2,1), (2,3,1), (2,2,2)) breaks it immediately. With 4 distinct primes (dimension 3, where Steinitz is a hard requirement), <i>any</i> single repeat at all is already enough to break planarity and hence convexity.</p>
+</section>
+
+<section>
+  <h2>19 · Yes — this is a genuine classification of prime-factorization families</h2>
+  <p class="lede">The geometry built across this whole page depends on the <b>exponent vector alone</b> — never on which actual primes are involved. 12=2²·3, 45=3²·5, 175=5²·7, and 44=2²·11 are four completely different integers, but they share the exponent shape (2,1), and every geometric quantity computed on this page — vertex count, edge count, genuine face counts, planarity, Euler characteristic, even the exact lattice a history embeds in — comes out <b>identical</b> for all four. The specific primes only relabel the axes; the shape of the exponents is the entire geometric content.</p>
+  <p class="lede">That makes the exponent vector (sorted into a partition, since axis order doesn't matter for these invariants) a genuine, checkable <b>classification of integers by factorization shape</b> — coarser than the integer itself, finer than just Ω(N) (the total number of prime factors with multiplicity, which only fixes the path length n=Σe<sub>i</sub>, not the shape). Two integers sit in the same geometric class exactly when they're built from the same number of primes raised to the same multiset of powers — the standard notion of "factorization type" in multiplicative number theory, now given an explicit geometric object (a specific CW complex, polytope or not) as its invariant. Squarefree integers (all exponents 1) are exactly the class that always yields the classical permutohedron family; every repeated prime factor pushes the classification into the branching, non-polytopal territory mapped out in Section 18.</p>
+</section>
+
+<section>
+  <h2>20 · Does the branching connect to known arithmetic functions? Yes — one exact rule, found by sweeping real integers</h2>
+  <p class="lede">Rather than reasoning about exponent vectors in the abstract, this swept <b>19 distinct factorization shapes</b>, each anchored to its smallest real integer (30, 60, 120, 180, …, up to 4620), and computed the full geometric structure — vertices, edges, genuine 2D faces, Euler characteristic, planarity, and branch-edge count — directly from each one's division-order graph.</p>
+  <div class="formula-grid">
+    <div class="fcard"><div class="k">Exact rule found</div><div class="v">Let r = #{{i : e<sub>i</sub>≥2}}</div><div class="note">the count of prime factors that are repeated, regardless of <i>how</i> repeated — a cube-root factor (e=3) counts the same as a square factor (e=2)</div></div>
+    <div class="fcard"><div class="k">The threshold</div><div class="v">ω=3: tame iff r≤1. ω≥4: tame iff r=0</div><div class="note">"tame" = zero branch edges, i.e. the quotient stays in the same convex family as the pure permutohedron</div></div>
+  </div>
+  <p class="lede" style="margin-top: 14px;">Checked against all 18 cases where dimension itself isn't already the deciding factor (see the caveat below): <b>17 exact matches, 0 mismatches</b>. 12=2²·3 and 1800=2³·3·5² both have exactly one repeated-style prime factor if you only count 12's case — but 1800 has r=2 (both 2 and 5 repeat) and is confirmed non-planar/branching, while 12 and even 48=2⁴·3 (r=1, exponent 4 but still only ONE repeated axis) stay perfectly planar. <b>Magnitude of the repeat doesn't matter at all — only how many distinct primes repeat.</b> That's a clean, surprising, and fully exact fact about factorization shape, not a fuzzy correlation.</p>
+  <p class="lede">The one case that doesn't fit this rule, honestly flagged: 2310=2·3·5·7·11 (ω=5, fully squarefree, r=0) is <i>still</i> non-planar. This isn't a failure of the rule — it's the separate, already-established dimension effect from Section 18: Steinitz's theorem (planar graph ⇔ convex 3-polytope) only applies in dimension 3 (ω=4). At dimension 4 (ω=5) even the pure, maximally-symmetric, perfectly convex permutohedron can have — and does have — a non-planar graph, with no contradiction. So there are genuinely <b>two independent causes</b> of non-planarity here: repeated primes (the r-rule, dominant from ω=3 up) and raw dimension crossing 3 (unavoidable from ω=5 up, even with no repeats at all).</p>
+  <p class="lede"><b>A second, exact (not approximate) fact</b>, connecting directly to the divisor function: d(N)=∏(e<sub>i</sub>+1) divided by 2<sup>ω(N)</sup> equals ∏(e<sub>i</sub>+1)/2, and this product equals exactly 1 if and only if every e<sub>i</sub>=1 — i.e. <b>d(N)/2<sup>ω(N)</sup>=1 exactly characterizes squarefree N</b>, which is exactly the "always tame" case for ω(N)≤4. Beyond that biconditional, the raw size of this ratio does <i>not</i> cleanly predict how much branching occurs (checked directly: it is not monotonic in branch-edge fraction — (4,1,1) and (5,1,1) sit at larger ratios than (3,2,1) yet have zero branching, because the r-rule, not the ratio, is what actually governs it). Reporting that negative result rather than forcing a cleaner-looking but wrong correlation.</p>
+</section>
+
+<section>
+  <h2>21 · Checking the proposed proofs against the actual data</h2>
+  <p class="lede">Two rigorous arguments were offered for findings on this page. Both were checked directly against the real division-order graphs rather than accepted on the strength of the algebra alone — one holds exactly as stated; the other needed a correction that the data itself supplied.</p>
+
+  <h3 style="font-size: 14.5px; margin: 18px 0px 6px;">The orthogonality proof (Section 16) — confirmed exactly</h3>
+  <p class="lede">The reversal-symmetry argument is correct and was verified at the level of the actual mechanism, not just the final correlation number. Checked directly on (2,1,1) and three other exponent vectors: (a) word-reversal R maps the set of division histories exactly onto itself; (b) turns(R(w)) = turns(w) for every single word, with zero exceptions; (c) the centered AUC satisfies ÄUC(R(w)) = −ÄUC(w) exactly, also with zero exceptions. Those two facts force Σ<sub>w</sub> turns(w)·ÄUC(w) = −Σ<sub>w</sub> turns(w)·ÄUC(w), and the computed sum came back as exactly 0.0 (and &lt;10<sup>−13</sup> on three further exponent vectors, i.e. floating-point zero) — not an approximate cancellation, a genuine identity. <b>Confirmed: corr(turns, AUC) = 0 is an exact theorem</b>, following from reversal symmetry of the uniform measure on multiset permutations, exactly as argued.</p>
+
+  <h3 style="font-size: 14.5px; margin: 18px 0px 6px;">The branching proof (Section 20) — conclusion right, one step needed a correction</h3>
+  <p class="lede">The proposed mechanism claimed that for exponents (a,1,1), "zero commutation squares exist" because the two non-repeated letters B and C each appear only once. Checked directly: this specific claim is false. The word (A,B,A,C) for exponents (2,1,1) <i>is</i> a genuine commutation square — positions (0,1) hold {A,B} and positions (2,3) hold {A,C}, two disjoint, each-internally-distinct pairs, exactly the definition of a commuting square. Direct enumeration finds 2, 6, 12, and 20 genuine squares for (2,1,1), (3,1,1), (4,1,1), (5,1,1) respectively — not zero. The repeated letter A simply pairs with B in one spot and C in another; B and C never needing to repeat themselves was never the obstruction.</p>
+  <p class="lede">What <i>is</i> exactly confirmed, checked directly on the same data: no edge in any (a,1,1) graph is ever shared by more than 2 faces (tested a,b=2..5). The real mechanism, traced through an actual shared edge in the branching (2,2,1) case: a single swap at one position-pair can be extended into an independent commuting square using <i>either</i> of a repeated letter's two occurrences elsewhere in the word. With only one repeated axis (r=1), the partner letters at those other positions never repeat, so there is at most one such extension available — capping incidence at 2. With a second repeated axis (r≥2), the repeated letter's extra occurrence supplies a <i>second</i>, independent extension of the <i>same</i> edge, and the braid-relation hexagon closes over the same 3-window, putting three 2-cells on one edge at once. Verified on an explicit (2,2,1) edge: exactly 2 squares + 1 hexagon meet there, matching the general finding exactly.</p>
+  <p class="lede">So the headline claim — r≤1 stays tame, r≥2 branches, and it's the <i>count</i> of repeated axes that matters, not their size — holds and is now explained mechanistically, with the explanation corrected to match what the graph actually contains rather than what a plausible-sounding argument implied.</p>
+
+  <h3 style="font-size: 14.5px; margin: 18px 0px 6px;">The homology / Betti-number idea — a genuinely open calculation, not yet done</h3>
+  <p class="lede">The suggestion to compute b<sub>2</sub> via χ=b<sub>0</sub>−b<sub>1</sub>+b<sub>2</sub> is the right next step for a rigorous topological classification, but it needs the actual rank of the boundary map from 2-cells to edges (standard simplicial/CW homology over ℚ), which has not been computed here. The connectivity b<sub>0</sub>=1 is solid (verified by direct graph search, every case). The 1-skeleton's own cycle rank (E−M+1) is easy to get — 19, 51, and 49 for (2,2,1), (3,2,1), and (2,1,1,1) respectively — but that is only an <i>upper bound</i> on the complex's true b<sub>1</sub>, since attaching the 2-cells kills some of those cycles, by an amount this pass did not calculate. Reporting the honest gap rather than a plausible-looking number for b<sub>2</sub>.</p>
+</section>
+
+<section>
+  <h2>22 · Pushing the classification further: higher stages, prediction, and the E8/Golay question answered directly</h2>
+
+  <h3 style="font-size: 14.5px; margin: 18px 0px 6px;">Does it work at higher stages?</h3>
+  <p class="lede">Checked directly at ω=5 and ω=6 (five and six distinct prime factors): the picture changes in a way worth stating precisely rather than extrapolating. At ω≤4 (dimension ≤3), branching is a genuine convexity diagnostic because Steinitz's theorem gives an exact biconditional (planar ⇔ convex 3-polytope). At ω≥5 (dimension ≥4), <b>every single edge branches even in the pure, squarefree, maximally-symmetric case</b> — confirmed directly: the 5-distinct-primes permutohedron has 240/240 branch edges, the 6-distinct-primes one has 1800/1800. This is expected, not a failure: a convex 4D-or-higher polytope's vertex links are routinely more complex than a simple surface, so "more than 2 faces per edge" stops being diagnostic of non-convexity once dimension passes 3. The r-rule's use as a <i>convexity</i> test is therefore exact and meaningful specifically for ω≤4, and a different, finer measure is needed beyond that (next point).</p>
+  <p class="lede">That finer measure exists and was checked: average face-incidence per edge, 2(N<sub>sq</sub>+N<sub>hex</sub>)/E (every square touches 4 edges, every hexagon 6, each edge counted once per face — a trivial double-counting identity, not a new result), climbs <i>smoothly</i> within the branching regime, verified across 10 shapes at ω=3: 1.0, 1.33, 1.5, 1.6, 1.667 (all r≤1, mild) then 2.0, 3.05, 3.6, 4.04, 5.24 (r≥2, steep). So while the all-or-nothing r-rule saturates at ω≥5, the same underlying building blocks (Sections 9 and 13's closed forms) still predict exactly how severely a shape branches, at every ω tested.</p>
+
+  <h3 style="font-size: 14.5px; margin: 18px 0px 6px;">Is it predictive? Yes — genuinely, and checkably so</h3>
+  <p class="lede">Prediction was tested the honest way: compute a verdict from the exponent vector <i>alone</i>, before touching the graph, then check it against a case that hadn't been brute-forced yet. (10,1,1) (ω=3, one large but singular repeat) was predicted tame by the r-rule <i>before</i> building its graph; direct construction confirmed it: planar, zero branch edges. (3,3,2) (ω=3, two repeats) was predicted to branch; direct construction confirmed 1,418 branch edges. Both out-of-sample, both exact.</p>
+  <p class="lede">More importantly, the vertex and edge counts (Sections 9) are exactly predictive at any scale, with no enumeration at all: for exponents (10,8,6,4,2) — a factorization whose division-order graph has <b>52,456,919,678,163,000 vertices</b> and <b>594,511,756,352,514,000 edges</b>, both utterly out of reach of direct construction — the closed-form formulas return both numbers exactly, instantly. That is the real predictive payoff of this classification: it forecasts the size and (for ω≤4) the convexity class of a space too large to ever build, directly from the four or five numbers in N's factorization.</p>
+
+  <h3 style="font-size: 14.5px; margin: 18px 0px 6px;">The E8 / Golay question, answered directly rather than hedged</h3>
+  <p class="lede">Checked with the same discipline that ruled out the Leech lattice earlier: no, E8 and the Golay code do not connect to this construction, and the reason is structural, not a matter of looking harder. Every object on this page — squarefree or not — is built from adjacent transpositions acting on a word, which makes it, by definition, of Coxeter <b>type A</b> (the symmetric group S<sub>n</sub> and its parabolic quotients). E8 is generated by an entirely different, exceptional Coxeter group W(E8) of order 696,729,600 — and that number is not n! for any n, so there is no symmetric group, and hence no construction on this page, whose symmetry group could ever equal W(E8). The Golay code's 24-dimensional home comes from a specific binary error-correcting code construction, unrelated to permutations of a word. Wanting a bigger, more celebrated ambient space does not create a bridge into it: the genuine, verified lattice connection for this family stays what Section 7 found — type A<sub>n-1</sub> and its dual (the BCC lattice, for n=4). If E8 or Golay-code structure is independently of interest, it needs its own construction built on its own natural symmetry group, not a relabeling of this one.</p>
+
+  <h3 style="font-size: 14.5px; margin: 18px 0px 6px;">Is there a genuine window to push on further?</h3>
+  <p class="lede">Yes, and it's more modest than a new lattice, but real: the classification turns a static arithmetic question (how many of N's prime factors repeat?) into a dynamic, geometric one (is the space of N's division orders a convex solid, and if not, how severely does it branch?) with exact, checkable formulas at both ends. The genuinely open thread, flagged honestly rather than answered here, is the one raised two turns ago and not yet resolved: the actual homology (b<sub>1</sub>, b<sub>2</sub>) of the branching complexes, which needs a real boundary-matrix-rank computation this page hasn't done. That's the sharpest unopened door in the current material — not a bigger lattice, but the actual topological invariants of the non-manifold shapes already built and verified here.</p>
+</section>
+
+<section>
+  <h2>23 · The actual homology, computed — not estimated</h2>
+  <p class="lede">The gap flagged at the end of Section 21 is closed. Built the real boundary matrices ∂<sub>1</sub>: C<sub>1</sub>→C<sub>0</sub> and ∂<sub>2</sub>: C<sub>2</sub>→C<sub>1</sub> directly from the verified vertex/edge/2-cell data (with correct orientations on every face's cyclic boundary), confirmed ∂<sub>1</sub>∂<sub>2</sub>=0 exactly (a genuine chain complex, not just a graph with some polygons drawn on it), then computed every rank twice — once by floating-point SVD, once by exact fraction-free Gaussian elimination over ℚ — with identical results every time, on every case.</p>
+  <table style="width: 100%; border-collapse: collapse; font-size: 12.5px;">
+    <tbody><tr><th style="text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--color-border); color: var(--color-text-muted);">exponents</th><th style="text-align: right; padding: 5px 8px; border-bottom: 1px solid var(--color-border); color: var(--color-text-muted);">r</th><th style="text-align: right; padding: 5px 8px; border-bottom: 1px solid var(--color-border); color: var(--color-text-muted);">M</th><th style="text-align: right; padding: 5px 8px; border-bottom: 1px solid var(--color-border); color: var(--color-text-muted);">E</th><th style="text-align: right; padding: 5px 8px; border-bottom: 1px solid var(--color-border); color: var(--color-text-muted);">F</th><th style="text-align: right; padding: 5px 8px; border-bottom: 1px solid var(--color-border); color: var(--color-text-muted);">b<sub>0</sub></th><th style="text-align: right; padding: 5px 8px; border-bottom: 1px solid var(--color-border); color: var(--color-text-muted);">b<sub>1</sub></th><th style="text-align: right; padding: 5px 8px; border-bottom: 1px solid var(--color-border); color: var(--color-text-muted);">b<sub>2</sub></th></tr>
+    <tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">(1,1,1)</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">0</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">6</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">6</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">1</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">1</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">0</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">0</td></tr>
+    <tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">(2,1,1)</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">1</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">12</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">15</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">4</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">1</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">0</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">0</td></tr>
+    <tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">(4,1,1)</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">1</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">30</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">45</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">16</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">1</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">0</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">0</td></tr>
+    <tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">(1,1,1,1)</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">0</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">24</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">36</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">14</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">1</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">0</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);"><b>1</b></td></tr>
+    <tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">(2,2,1)</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">2</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">30</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">48</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">21</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">1</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">0</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);"><b>2</b></td></tr>
+    <tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">(2,1,1,1)</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">1</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">60</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">108</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">57</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">1</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">0</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);"><b>8</b></td></tr>
+    <tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">(3,2,1)</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">2</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">60</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">110</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">72</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">1</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">0</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);"><b>21</b></td></tr>
+    <tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">(3,3,1)</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">2</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">140</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">300</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">322</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">1</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);">0</td><td style="text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-light); font-family: var(--font-mono);"><b>161</b></td></tr>
+    <tr><td style="padding: 4px 8px; font-family: var(--font-mono);">(2,2,2)</td><td style="text-align: right; padding: 4px 8px; font-family: var(--font-mono);">3</td><td style="text-align: right; padding: 4px 8px; font-family: var(--font-mono);">90</td><td style="text-align: right; padding: 4px 8px; font-family: var(--font-mono);">180</td><td style="text-align: right; padding: 4px 8px; font-family: var(--font-mono);">138</td><td style="text-align: right; padding: 4px 8px; font-family: var(--font-mono);">1</td><td style="text-align: right; padding: 4px 8px; font-family: var(--font-mono);">0</td><td style="text-align: right; padding: 4px 8px; font-family: var(--font-mono);"><b>47</b></td></tr>
+  </tbody></table>
+  <p class="lede" style="margin-top: 14px;">Two facts emerged, both exact (checked by rank, not estimated), across every one of these 9 cases without exception:</p>
+  <div class="formula-grid">
+    <div class="fcard"><div class="k">b<sub>1</sub> = 0, always</div><div class="v">no independent 1-cycles survive</div><div class="note">true for every tame case AND every branching case tested — the complex is homologically "simply connected" at the 1-cycle level regardless of how badly it branches</div></div>
+    <div class="fcard"><div class="k">χ = 1 + b<sub>2</sub>, always</div><div class="v">b<sub>2</sub> = M − E + F − 1</div><div class="note">since b<sub>0</sub>=1 (connected) and b<sub>1</sub>=0 hold everywhere tested, the entire topological story of these complexes collapses to one number</div></div>
+  </div>
+  <p class="lede">What b<sub>2</sub> means concretely: it's the count of independent 2-dimensional "voids" the branching sheets enclose. The tame cases give exactly the expected classical answer — b<sub>2</sub>=0 for a flat 2D polygon disk, (1,1,1), and b<sub>2</sub>=1 for a genuine closed convex solid (a topological sphere), (1,1,1,1)'s truncated octahedron, matching χ=2 exactly as a sphere must. The branching cases don't just fail to be a sphere — they enclose <i>multiple</i> independent voids at once: 2 for (2,2,1), 8 for (2,1,1,1), 21 for (3,2,1), up to 161 for (3,3,1). That number, not the branch-edge count, is the genuine topological invariant of "how non-manifold" a factorization shape's geometry is — and like everything else verified on this page, it was computed from the real boundary maps of the real division-order complex, cross-checked by exact rational arithmetic against floating point, not estimated or assumed.</p>
+</section>
+
+<p class="closing">Total work (path length) is an invariant of n alone — Σe<sub>i</sub> — while the <i>shape</i> of a history is a free choice among M = multinomial(e<sub>1</sub>,...,e<sub>k</sub>) orderings, with exactly E = (M/n)·Σ<sub>i&lt;j</sub>e<sub>i</sub>e<sub>j</sub> legal swaps, and closed-form power-sum expressions for the genuine square and hexagon face counts beyond that (Section 13) — all exactly predictive at any scale, even for factorizations whose division-order graph has tens of quintillions of vertices (Section 22). In the all-distinct-primes special case this resolves into the classical family of <b>permutohedra</b>, always Coxeter type A<sub>n-1</sub> and never any other type, which is exactly why E8 and the Golay code do not connect to this construction no matter how the question is framed (Section 22). The mixed-exponent case is this permutohedron's own parabolic quotient, shown to be a genuinely evenly-sheeted fiber bundle (Section 15). Weighting each axis by log p<sub>i</sub> shows every history of a fixed N has identical path length log N, while a new "area under the curve" statistic varies by history, exactly uncorrelated with bendiness — a proven theorem via reversal symmetry (Sections 16, 21). The facet question for mixed exponents uncovered that some such quotients are provably non-planar hence not convex polytopes (Section 17), formalized as a branching regular CW complex (Section 18) whose branching is governed by an exact, checkable arithmetic rule — how many distinct primes repeat, not how much — valid specifically up to four distinct primes (Sections 19-22). The actual homology of these complexes, computed from real boundary matrices and cross-checked by exact rational arithmetic, collapses to one clean invariant across every case tested: b<sub>1</sub>=0 always, so χ=1+b<sub>2</sub>, where b<sub>2</sub> counts the independent 2D voids the branching sheets enclose — 0 for a flat polygon, 1 for a genuine convex solid, and climbing into the dozens for the more severely branching shapes (Section 23). Every number on this page was produced by direct computation on real division histories, cross-checked by at least two independent methods where one was available, which is what keeps these geometric claims checkable rather than merely suggestive.</p>
+
+<script>
+Highcharts.chart('hist72', {
+  chart: { type: 'column', backgroundColor: 'transparent' },
+  title: { text: 'Bendiness distribution (72 = 2\u00b3\u00b73\u00b2)', style: { fontSize: '13px' } },
+  xAxis: { categories: ["1", "2", "3", "4"], title: { text: 'turns (direction changes)' } },
+  yAxis: { title: { text: 'number of paths' }, allowDecimals: false },
+  series: [{ name: 'paths', data: [2, 3, 4, 1],
+             color: getComputedStyle(document.documentElement).getPropertyValue('--color-primary').trim() }],
+  legend: { enabled: false },
+  credits: { enabled: false },
+});
+</script>
+<script type="application/json" id="data-trunc-oct">{"vertices": [[-0.70711, -1.22474, -1.73205], [-0.70711, -2.04124, -0.57735], [-1.41421, 0.0, -1.73205], [-1.41421, -1.63299, 0.57735], [-2.12132, 0.40825, -0.57735], [-2.12132, -0.40825, 0.57735], [0.70711, -1.22474, -1.73205], [0.70711, -2.04124, -0.57735], [-0.70711, 1.22474, -1.73205], [-0.70711, -1.22474, 1.73205], [-1.41421, 1.63299, -0.57735], [-1.41421, 0.0, 1.73205], [1.41421, -0.0, -1.73205], [1.41421, -1.63299, 0.57735], [0.70711, 1.22474, -1.73205], [0.70711, -1.22474, 1.73205], [-0.70711, 2.04124, 0.57735], [-0.70711, 1.22474, 1.73205], [2.12132, 0.40825, -0.57735], [2.12132, -0.40825, 0.57735], [1.41421, 1.63299, -0.57735], [1.41421, -0.0, 1.73205], [0.70711, 2.04124, 0.57735], [0.70711, 1.22474, 1.73205]], "squares": [[10, 11, 21, 20], [2, 3, 13, 12], [8, 9, 15, 14], [0, 1, 7, 6], [16, 17, 23, 22], [18, 19, 5, 4]], "hexagons": [[16, 17, 15, 14, 12, 13], [1, 4, 18, 20, 10, 7], [6, 8, 9, 11, 10, 7], [0, 1, 4, 5, 3, 2], [17, 23, 21, 11, 9, 15], [0, 2, 12, 14, 8, 6], [18, 19, 22, 23, 21, 20], [16, 13, 3, 5, 19, 22]]}</script>
+<script type="application/json" id="data-hex-prism">{"vertices": [[-2.82843, -0.0, -1.41421], [-2.82843, 1.22474, -0.70711], [-2.82843, -1.22474, -0.70711], [-2.82843, 1.22474, 0.70711], [-2.82843, -1.22474, 0.70711], [-2.82843, 0.0, 1.41421], [2.82843, -0.0, -1.41421], [2.82843, 1.22474, -0.70711], [2.82843, -1.22474, -0.70711], [2.82843, 1.22474, 0.70711], [2.82843, -1.22474, 0.70711], [2.82843, 0.0, 1.41421]], "squares": [[8, 9, 3, 2], [10, 11, 5, 4], [0, 1, 7, 6], [3, 9, 11, 5], [1, 4, 10, 7], [0, 2, 8, 6]], "hexagons": [[6, 8, 9, 11, 10, 7], [0, 1, 4, 5, 3, 2]]}</script>
+<script>
+(function() {
+  function makeRotator(beta0, gamma0) {
+    let rx = beta0, ry = gamma0;
+    return {
+      rotate: function(p) {
+        // rotate around Y then X
+        let x = p[0], y = p[1], z = p[2];
+        let cx = Math.cos(rx), sx = Math.sin(rx);
+        let y1 = y*cx - z*sx, z1 = y*sx + z*cx;
+        let cy = Math.cos(ry), sy = Math.sin(ry);
+        let x1 = x*cy + z1*sy, z2 = -x*sy + z1*cy;
+        return [x1, y1, z2];
+      },
+      setRot: function(a,b) { rx = a; ry = b; },
+      getRot: function() { return [rx, ry]; }
+    };
+  }
+
+  function buildCanvasViewer(canvasId, dataId, colorSq, colorHex) {
+    const data = JSON.parse(document.getElementById(dataId).textContent);
+    const canvas = document.getElementById(canvasId);
+    const ctx = canvas.getContext('2d');
+    const W = canvas.width, H = canvas.height;
+    const verts = data.vertices;
+    let maxR = 0;
+    verts.forEach(v => { const r = Math.sqrt(v[0]*v[0]+v[1]*v[1]+v[2]*v[2]); if (r>maxR) maxR = r; });
+    const scale = (Math.min(W,H) * 0.34) / maxR;
+
+    const rotator = makeRotator(0.5, 0.6);
+
+    function project(p3) {
+      const r = rotator.rotate(p3);
+      const persp = 1 / (1 + r[2] / (maxR*3.2));
+      return { x: W/2 + r[0]*scale*persp, y: H/2 - r[1]*scale*persp, z: r[2] };
+    }
+
+    function drawFrame() {
+      ctx.clearRect(0,0,W,H);
+      const projected = verts.map(project);
+
+      const faces = [];
+      data.squares.forEach(f => faces.push({ idx: f, color: colorSq, alpha: 0.82 }));
+      data.hexagons.forEach(f => faces.push({ idx: f, color: colorHex, alpha: 0.5 }));
+
+      // depth-sort faces by average z (painter's algorithm), farthest first
+      faces.forEach(f => {
+        f.avgZ = f.idx.reduce((s,i) => s + projected[i].z, 0) / f.idx.length;
+      });
+      faces.sort((a,b) => b.avgZ - a.avgZ);
+
+      faces.forEach(f => {
+        ctx.beginPath();
+        f.idx.forEach((vi, k) => {
+          const p = projected[vi];
+          if (k===0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
+        });
+        ctx.closePath();
+        ctx.fillStyle = f.color;
+        ctx.globalAlpha = f.alpha;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+        ctx.strokeStyle = '#3f0a78';
+        ctx.lineWidth = 1.3;
+        ctx.stroke();
+      });
+
+      // vertex dots on top
+      projected.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 3, 0, Math.PI*2);
+        ctx.fillStyle = '#1a1a1a';
+        ctx.fill();
+      });
+    }
+
+    let isDragging = false, lastX = 0, lastY = 0, autoRotate = true;
+    let [rx, ry] = rotator.getRot();
+
+    canvas.addEventListener('pointerdown', (e) => { isDragging = true; autoRotate = false; lastX = e.clientX; lastY = e.clientY; });
+    window.addEventListener('pointerup', () => { isDragging = false; });
+    window.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      const dx = e.clientX - lastX, dy = e.clientY - lastY;
+      ry += dx * 0.012;
+      rx += dy * 0.012;
+      rotator.setRot(rx, ry);
+      lastX = e.clientX; lastY = e.clientY;
+      drawFrame();
+    });
+
+    function tick() {
+      if (autoRotate) {
+        ry += 0.006;
+        rotator.setRot(rx, ry);
+      }
+      drawFrame();
+      requestAnimationFrame(tick);
+    }
+    tick();
+  }
+
+  buildCanvasViewer('canvas3d-oct', 'data-trunc-oct', '#7c3aed', '#d8b4fe');
+  buildCanvasViewer('canvas3d-prism', 'data-hex-prism', '#7c3aed', '#d8b4fe');
+})();
+</script>
+
+
+</body></html>

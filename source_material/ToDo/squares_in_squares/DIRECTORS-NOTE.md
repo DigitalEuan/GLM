@@ -496,6 +496,24 @@ Keep `submission.csv` and root `WHITEBOARD.md` untouched until a candidate passe
 - **C4 (Honest Ledger):** log exact numbers, wins **and refusals**, cleanly — a refused candidate is a
   result and is recorded as one.
 
+### The defect budget: component form only (run 179)
+The inequality `Σ e_i ≤ L² − N` is exact only for **bbox-disjoint components** (`e_i = L_i² − n_i`),
+which is how run 177's replication, guillotine and border families place theirs; that pruning stands.
+The **per-square** form `Σ((|c|+|s|)² − 1) ≤ L² − n` is **false**, and the delivered catalogue is the
+counterexample: 551 of the 555 beats violate it (`n = 636`: 324.000 against 25.926; `n = 730`: 289.000
+against 27.395; `n = 272`: 57.286 against 15.828). A rotated square's chord tapers to its vertices, so
+`∫ chord dy = 1`, not `w²`, and overlapping bboxes — which the best solves exploit — are exactly what
+the per-square form forbids. **Do not spend a per-square defect against `L² − n`.** The surviving
+budget is the component form, with bbox-disjointness stated out loud.
+
+### Capacity, not budget, prices a cavity (run 179)
+A tilted square at 21.2° is `w_min = 343/265 = 1.294340` wide; the shell's cell spacing is
+`s = (L−1)/(K−2) ≈ 1.03`. So a `w`-deep seam leaves `core(w) = (2K−1−r) + (K−2)w` squares for a cavity
+that holds `⌊(L−1)/w_min⌋·⌊((w+1)s−1)/w_min⌋`, and capacity is below core at every depth
+(`L·s/w_min² = 13.76…19.71 < K−2 = 20…30`). The staircase-cavity + flexing-core motif is refused at
+**40 of 40** open ties with `r ≥ 18` at depths 0–4, and only ~1.9° of tilt can live in a one-cell
+cavity at all. Price a cavity this way before building one.
+
 ## 5. HOW TO USE THIS CARD IN A RUN
 1. Open with the orientation above; re-read §2 before proposing a route (most routes are already priced).
 2. Pick from §3, or bring a new structural angle and say which priced route it changes.

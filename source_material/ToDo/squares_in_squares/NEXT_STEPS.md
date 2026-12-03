@@ -800,3 +800,18 @@ own extent) is confirmed jammed — the SLP reduces the total but worsens the ma
    `L² − n`, and every family the record owns (seams, parametrics, composites, diamond frames) spends
    more than that. The open direction is still the one doc 129 §6 named — a **new low-defect pose inside
    the band**, i.e. a contact graph nobody has written down, with `L² − n < r` at the target row.
+6. **The defect budget is retired in its per-square form (run 179).** `Σ((|c|+|s|)²−1) ≤ L²−n` fails on
+   **551 of the 555** delivered beats (`n = 636`: 324.000 against 25.926; `n = 730`: 289.000 against
+   27.395) — the chord of a rotated square tapers, so the integral that produced the bound is wrong.
+   The **component** form `Σ(L_i²−n_i) ≤ L²−N` is exact for bbox-disjoint components and is what run
+   177 used; any argument that spends a per-square defect against `L²−n` must be re-derived.
+7. **The staircase-cavity motif is closed by capacity, not by budget.** With `w_min = 343/265 = 1.294340`
+   and the shell's spacing `s = (L−1)/(K−2) ≈ 1.03`, a `w`-deep seam leaves `core(w) = (2K−1−r)+(K−2)w`
+   squares for a cavity that holds `⌊(L−1)/w_min⌋·⌊((w+1)s−1)/w_min⌋`; capacity is below core at every
+   depth (`L·s/w_min² = 13.76…19.71 < K−2`), so **40 of 40** open ties with `r ≥ 18` are refused at
+   depths 0–4, and thirteen settlement builds stall at 0.27–0.44 with 0 candidates. The lemma is
+   angle-sharp: the cavity hosts only a grain within ~1.9° of the axis.
+8. **What that leaves open.** A shell whose cells are *clustered* rather than lattice-spaced could widen
+   a cavity without paying `(K−2)` cells per unit width — bound (i) caps the axis count at `(K−1)²`, so
+   the trade is at constant total, and the exchange rate against `w_min` is a one-row integer program.
+   The other route is a row with `r ≥ 2K−1 ≈ 43–63`, where the cavity construction becomes available.
