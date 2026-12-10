@@ -39,6 +39,8 @@ which drifts fails a run rather than misleading a reader.
 
 from __future__ import annotations
 
+import contextlib
+import io
 import json
 import tempfile
 import unittest
@@ -617,6 +619,72 @@ class TestTheDocumentsGateRecord(unittest.TestCase):
                 self.assertIsNone(gt.unchanged_since_pass())
             finally:
                 gt.GATE_PATH = original
+
+
+class TestTheOwnersLockOnTheDocumentsCheck(unittest.TestCase):
+    """The owner's lock holds the pass and never stands in for a verdict.
+
+    A session working through ``source_material/ToDo/`` is not finishing the
+    tree, so the owner locked the documents check (10 December 2026): the
+    commands say ``locked`` and stop.  What is pinned here is that a lock is
+    honoured, that a damaged or foreign lock still holds (the safe
+    direction), and that a locked check never prints ``current``.
+    """
+
+    def test_a_lock_holds_until_it_is_released(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "lock.json"
+            original = gt.LOCK_PATH
+            gt.LOCK_PATH = path
+            try:
+                self.assertIsNone(gt.locked())
+                gt.lock("the items are read, not finished")
+                held = gt.locked()
+                self.assertEqual("the items are read, not finished",
+                                 held["why"])
+                self.assertEqual("the owner", held["by"])
+                self.assertTrue(gt.unlock())
+                self.assertIsNone(gt.locked())
+                self.assertFalse(gt.unlock())
+            finally:
+                gt.LOCK_PATH = original
+
+    def test_a_damaged_or_foreign_lock_still_holds(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "lock.json"
+            original = gt.LOCK_PATH
+            gt.LOCK_PATH = path
+            try:
+                path.write_text("not json", encoding="utf-8")
+                self.assertIsNotNone(gt.locked())
+                path.write_text(json.dumps({"schema": gt.LOCK_SCHEMA + 1,
+                                            "why": "another round"}),
+                                encoding="utf-8")
+                self.assertIsNotNone(gt.locked())
+            finally:
+                gt.LOCK_PATH = original
+
+    def test_a_locked_check_says_deferred_and_never_current(self):
+        from glm_universal.corpus import __main__ as cm
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "lock.json"
+            original = gt.LOCK_PATH
+            gt.LOCK_PATH = path
+            try:
+                gt.lock("the items are read, not finished")
+                out = io.StringIO()
+                with contextlib.redirect_stdout(out):
+                    code = cm.main(["--check"])
+                text = out.getvalue()
+                lines = [line.strip() for line in text.splitlines()
+                         if line.strip()]
+                self.assertEqual(3, code)
+                self.assertIn("locked:", text)
+                self.assertEqual("deferred", lines[-1])
+                #  No line of the output is the word the pass prints.
+                self.assertNotIn("current", lines)
+            finally:
+                gt.LOCK_PATH = original
 
 
 # ===========================================================================

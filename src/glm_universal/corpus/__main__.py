@@ -23,6 +23,11 @@ or a generated artefact was stale, ``2`` if the arguments were not understood,
 ``3`` if ``--check --develop`` could not compare the documents and named what
 it deferred (a stale derived artefact, or a stale measurement cache).
 
+*Last altered 10 December 2026 (the owner's lock on the documents check:
+``--lock WHY`` holds the check and ``--unlock`` releases it; while it is held,
+``--check``, ``--refresh``, ``--write`` and ``--remeasure`` say the check is
+deferred and do not run, and nothing they print says the tree is current).*
+
 *Last altered 9 December 2026 (the development gate: ``--check --develop``
 reports a stale measurement cache without failing on it, so intake and
 development work is not held by a two-hour re-take; the release gate is
@@ -252,7 +257,23 @@ def main(argv: Optional[List[str]] = None) -> int:
                         help="feature radius for --ask (default 2)")
     parser.add_argument("--json", action="store_true",
                         help="emit JSON instead of text")
+    parser.add_argument("--lock", metavar="WHY", default=None,
+                        help="hold the documents check: record why and do not "
+                             "run it until --unlock (the owner's decision)")
+    parser.add_argument("--unlock", action="store_true",
+                        help="release the owner's lock on the documents check")
     args = parser.parse_args(argv)
+
+    if args.lock is not None:
+        data = gt.lock(args.lock)
+        print(f"locked: {data['why']}")
+        print("  the documents check, --refresh, --write and --remeasure are "
+              "held until --unlock")
+        return 0
+
+    if args.unlock:
+        print("unlocked" if gt.unlock() else "there was no lock to release")
+        return 0
 
     if args.ask is not None:
         answer = ad.retrieve(args.ask, feature_radius=args.radius)
@@ -274,6 +295,22 @@ def main(argv: Optional[List[str]] = None) -> int:
         for item in answer["ranked"]:
             print(f"  {item.name}  (overlap {item.overlap})")
         return 0
+
+    #  The owner's lock: while it is held the full pass is deferred, because a
+    #  session reading ``source_material/ToDo/`` is not finishing the tree.
+    #  Exit 3 is the tree's word for "deferred, and named" -- the same code
+    #  ``--check --develop`` returns -- and the printed lines never say the
+    #  tree is current.
+    held = gt.locked()
+    if held is not None and not (args.ask is not None or args.json):
+        print(f"locked: {held.get('why')}")
+        print(f"  held by {held.get('by')} at {held.get('at')}; the documents "
+              f"check is deferred, not passed -- nothing here says the tree "
+              f"is current")
+        print("  run --unlock to take the check again, or --lock WHY to "
+              "change the reason")
+        print("deferred")
+        return 3
 
     if args.refresh:
         return _refresh(reuse=not args.full)

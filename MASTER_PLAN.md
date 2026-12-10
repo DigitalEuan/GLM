@@ -187,6 +187,61 @@ as everything else: only the open phase is state.
 
 ---
 
+## Phase 196 — the items read, the documents check locked, and the first part reproduced
+
+**Phase 196** is taken: the owner added `hiding_in_floats` to
+`source_material/ToDo/`, and with it a decision that changes what a round
+gates. A session that reads an item does not finish the tree, so the full
+documents check bought nothing there and cost the round. The check is now
+held by the owner's lock, and the item's first part was measured instead.
+
+*Taken 10 December 2026.*
+
+What the item is
+----------------
+
+331 files in seven packages on what floating point hides:
+`atlas_of_exact-arithmetic_discoveries` (ten cross-domain witnesses, each with
+its float failure and its exact reveal, with Lean and outputs), `Process-Based
+Exact Arithmetic`, `elf` (a Santa 2026 elf-program solver whose own report
+reads 1,000 of 1,000 puzzles valid at 196,967 instructions), `model_sketch` (a
+reachability-boundary study with `Boundary.lean` and a recompute script),
+`pirg_lattice` (an exact-rational decision lattice with a soundness test),
+`sqloop` and `square_packing` (a square-packing improvement loop reading a
+score of 22.208484395 down to 22.206110528, and its report). It is filed in
+`INTAKE.yaml` at *triaged*, with its kind, what it offers and its next step
+written down; nothing was copied, moved or altered in `source_material/`.
+
+The lock, and why it is one
+---------------------------
+
+The owner's decision of 10 December 2026: *running massive time-consuming
+corpus checks is buying us nothing but wasted time; the corpus checks can be
+done later when the feature is enabled again.* `corpus --lock WHY` writes
+`.glm_corpus_gate_lock.json` and `corpus --unlock` removes it. While it is
+there, `--check`, `--refresh`, `--write` and `--remeasure` print `locked:`,
+say the check is *deferred, not passed*, and stop with exit 3 — the same code
+`--check --develop` uses for a deferral. A lock that cannot be read still
+holds: the safe direction is to defer. `brief` prints the lock where it printed
+the gate and no longer offers the gate as the next action, and `AGENTS.md` §5
+carries the note, so a later session reads the decision rather than
+discovering it. Nothing about the check itself was loosened: released, it runs
+as before, and `tests/test_corpus.py` holds the lock's three properties.
+
+The first part, measured
+------------------------
+
+`model_sketch/reachability_boundary.py` names its own recompute, so it went
+first. In a scratch copy of the folder, `python3 -I reachability_boundary.py`
+passes all 5 of the study's pre-registered checks — cbrt(2) enclosed at
+2^-21 with the cube check, the budget refusal `UNDECIDED_WITHIN_BUDGET`, pi
+under 10^-14 at t = 10, Omega refused `NO_CERTIFICATE` at the final wall, and
+a falsely shrunk bound rejected — and its four printed lines are identical to
+the supplied `reachability_boundary_output.txt`. That is a reproduction of the
+runtime mirror, not of the proof: `RequestProject/GLM/Boundary.lean` is not in
+this tree and no Lean toolchain or build record is here, so the study's Lean
+claim is neither checked nor refuted, and nothing in it is Lean verified.
+
 ## Phase 195 — the stored measurements swept, and the census taken in smaller slices
 
 **Phase 195** is taken: the corpus gate had not been current since 9 December

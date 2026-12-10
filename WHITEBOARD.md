@@ -5,17 +5,14 @@
 **Question.** If this session stopped now, what would the next one need to
 know to carry the round on?
 
-**Verdict.** The gate is current. The address books and the Lean measurements
-are fresh, three stored measurements were re-taken (the document tree, the
-budget reading and the frozen baseline), and the census now closes: `--rows`
-lets a caller take a slice smaller than the 1,200 default, so the census was
-taken in slices of 300 rows on this 4-CPU workspace and finished. Both evidence
-censuses were re-taken against the fresh file. What comes next is a guard on
-the remaining stored measurements, not another measurement of the census.
+**Verdict.** The documents check is locked by the owner, so no pass of it is
+claimed here: a session reading `source_material/ToDo/` does not spend the
+round on the corpus. `hiding_in_floats` arrived, is filed and triaged, and its
+first part reproduces — **5 of 5** pre-registered marks, matching its supplied
+output line for line. What comes next is the item's own parts, one at a time.
 
-**Deciding figure.** **9,845** queries taken in **33** slices of **300** rows —
-where one slice of 1,200 ran past 33 minutes; and **2,977** units in the live
-document address book against the **1,506** the frozen snapshot holds.
+**Deciding figure.** **5 of 5** marks of `model_sketch`'s reachability
+boundary reproduced in a scratch copy, and **331** files in the item.
 
 **Recomputed by.** `glm_universal.reasoning.corpus_resample.census_progress`
 
@@ -33,9 +30,10 @@ on the corpus digest, so a document that moves drops every slice it holds.
 `evidence-model` takes its measurement serially under `GLM_EVIDENCE_JOBS=1` on
 this runner; its four-worker pool dies with `BrokenProcessPool`.
 
-**What comes next.** The gate is current, so what comes next is a guard on the
-remaining stored measurements by what they quote, then the column 3 of the
-frames, reverse, Python and engineering surfaces.
+**What comes next.** The lock stays until the owner releases it, so what comes
+next is the next part of `hiding_in_floats` — `pirg_lattice`'s soundness test
+and `elf`'s 1,000-puzzle run are the next two that name their own recompute —
+and not another pass of the corpus check.
 
 The two books, for the session that comes next: the live document address book
 holds **2,977** units and the frozen document-tree snapshot holds **1,506**, so
@@ -113,6 +111,33 @@ repository keeps: the state document holds what *is*, the plan holds what
 *happened*, and this holds only what is *in flight*.
 
 ## Status
+
+**The items read, and the documents check locked (10 December 2026).** The
+owner added `hiding_in_floats` to `source_material/ToDo/` — **331** files in
+seven packages on what floating point hides — and it is filed in
+`INTAKE.yaml`, triaged (kind, offers, next step) and at *triaged* in the
+ledger. The same day the owner decided that the full documents check buys
+nothing while items are read and costs the round, so it is locked: `corpus
+--lock "why"` holds it, `corpus --unlock` releases it, and while it is held
+`--check`, `--refresh`, `--write` and `--remeasure` print `locked:` and stop
+with exit 3 — deferred, and named; nothing they print says the tree is
+current. The note is in `AGENTS.md` §5, `brief` prints the lock where it
+printed the gate, and the lock file is `.glm_corpus_gate_lock.json`.
+
+**The first part of the item, measured.** `model_sketch/reachability_boundary.py`
+names its own recompute (`python3 -I reachability_boundary.py`), so it was taken
+first: in a scratch copy it passes **5 of 5** of its pre-registered checks
+(cbrt(2) enclosed at 2^-21, the budget refusal, pi under 10^-14 at t = 10,
+Omega refused `NO_CERTIFICATE`, a mutated bound rejected) and its four printed
+lines match the supplied `reachability_boundary_output.txt` exactly. The Lean
+it cites (`RequestProject/GLM/Boundary.lean`) is not in this tree, and no
+build record exists here, so nothing in it is Lean verified. Resume: copy the
+folder, then run that command.
+
+*Last altered 10 December 2026 (the items read and the documents check locked:
+`hiding_in_floats` adopted and triaged, the owner's lock honoured by
+`corpus --lock`/`--unlock` and by `brief`, and the item's first part reproduced
+at 5 of 5 marks).*
 
 **The census in pieces, and the development gate (9 December 2026).**
 `corpus_resample`'s census is 9,723 queries kept 340 places down, and it does

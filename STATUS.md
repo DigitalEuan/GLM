@@ -13,6 +13,10 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 10 December 2026 (Phase 196: `hiding_in_floats` filed and triaged,
+and the owner's lock on the documents check -- the gate is deferred now, not
+claimed current, and the note is in `AGENTS.md` §5).*
+
 *Last altered 10 December 2026 (Phase 195, the corpus sweep: the "Just closed"
 paragraph carries it, and §1's known failures are now the three census caches the
 sweep could not finish rather than the thirty it started from).*
@@ -131,7 +135,20 @@ ledger as a local-only item).
 Every part of the owner's plan of 19 October 2026 has been taken (§2.0); the
 next round starts from §2.1.
 
-**Just closed: Phase 195 — the stored measurements swept, and the census taken in
+**Just closed: Phase 196 — the items read, the documents check locked, and the
+first part reproduced** (10 December 2026; record in `MASTER_PLAN.md` "Phase
+196"; Phase 195's record is there too). `hiding_in_floats` was added by the
+owner — 331 files in seven packages on what floating point hides — and is
+filed in `INTAKE.yaml` at *triaged*, with its kind, what it offers and its next
+step. By the owner's decision the documents check is now locked: `corpus
+--lock`/`--unlock` hold and release it, `--check`, `--refresh`, `--write` and
+`--remeasure` print `locked:` and stop with exit 3, `brief` prints the lock
+instead of the gate, and nothing they print says the tree is current. The
+item's first part was measured instead: `model_sketch`'s reachability boundary
+passes 5 of 5 pre-registered checks and prints exactly what its supplied
+output holds; its Lean is not in this tree and not verified.
+
+**Phase 195 — the stored measurements swept, and the census taken in
 smaller slices** (10 December 2026; record in `MASTER_PLAN.md` "Phase
 195"). `corpus --refresh` rebuilt the Lean address book (222 decoded, 19,468
 reused, no drift), the lexical and document books (2,976 units) and the Lean

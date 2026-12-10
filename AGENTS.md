@@ -21,6 +21,10 @@ It does not replace [`ITERATE.md`](ITERATE.md) (the operating manual) or
 [`PROJECT_DIRECTIVES.md`](PROJECT_DIRECTIVES.md) (the rules, each with the
 instrument that enforces it). It says what to run first and what not to break.
 
+*Last altered 10 December 2026 (§5: the owner's lock on the documents check --
+while items are read from `source_material/ToDo/` the full pass is deferred,
+and `corpus --lock`/`--unlock` hold and release it).*
+
 *Last altered 5 December 2026 (Phase 194: §5 -- Lean as the final check,
 `intake lean-defer`, and absorption measured on the machine by `intake use`).*
 
@@ -162,6 +166,18 @@ suite hours, the evaluation tens of minutes: run what moved, scope the
 evaluation, run anything longer than a minute in the background with a log
 outside the tree, and write the resume command on
 [`WHITEBOARD.md`](WHITEBOARD.md).
+
+**The documents check is locked (the owner's decision, 10 December 2026).**
+Running the corpus checks after every `source_material/ToDo/` item buys
+nothing and costs the round: an item is read, not finished, and the whole
+tree is not what moved. So the check is held. While the lock is there,
+`corpus --check`, `--refresh`, `--write` and `--remeasure` print `locked:` and
+stop with exit 3 — deferred, and named; nothing they print says the tree is
+current, and `brief` prints the lock where it used to print the gate. The lock
+lives in `.glm_corpus_gate_lock.json`; `corpus --lock WHY` holds it and
+`corpus --unlock` releases it. The owner releases it when the corpus gate is
+wanted again, and the checks are then run as before, in the order `ITERATE.md`
+§0.1 gives.
 
 ## 6. Using the machine, not just maintaining it
 

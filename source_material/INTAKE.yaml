@@ -4527,3 +4527,23 @@ items:
   next_step: 'I3''s instrument `glm_universal.reasoning.bit_cost`: the mean flips per step, the largest
     step and the Gray cost of a 24-bit ordering, against the bars the study fixed; then the owner''s
     `scripts/rebuild_lean.sh` for I2'
+- id: hiding_in_floats
+  path: ToDo/hiding_in_floats
+  kind: full study
+  offers: 'Seven supplied packages on what floating point hides: `atlas_of_exact-arithmetic_discoveries`
+    (ten cross-domain witnesses, each with its float failure, its exact/TCT reveal, Lean and outputs);
+    `Process-Based Exact Arithmetic` (a study, scripts and Lean); `elf` (a Santa 2026 elf-program
+    solver: 1,000 of 1,000 puzzles valid, 196,967 instructions); `model_sketch` (a reachability-boundary
+    study with `Boundary.lean` and a 5-of-5 recompute script); `pirg_lattice` (an exact-rational decision
+    lattice with a soundness test); `sqloop` and `square_packing` (a square-packing improvement loop
+    reading 22.208484395 down to 22.206110528, and its report).'
+  stage: triaged
+  evidence:
+  - 'filed 10 December 2026 (commit e93976c8, "hiding in floats add"): 331 files, supplied byte as
+    supplied. Read at triage: every package names its own recompute, and the item states no single
+    deciding figure across the seven parts.'
+  last_action: '10 December 2026: advanced to triaged'
+  next_step: 'take the part that names its own recompute first: `model_sketch/reachability_boundary.py`
+    (`python3 -I reachability_boundary.py`), whose study claims 5 of 5 pre-registered marks on the
+    computable wall. The Lean it cites (`RequestProject/GLM/Boundary.lean`) can be checked statically
+    only here -- no toolchain is installed, so no file is Lean verified.'
