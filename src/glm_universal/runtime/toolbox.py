@@ -35,6 +35,10 @@ llvq` takes its shells from the Golay census of `reasoning/leech_shells.py`;
 seven wiring-census declarations removed because the `study` query kind's
 import of the corpus package now reaches them by the census's rule -- see
 :data:`MEASUREMENT_ONLY`).
+Last altered 10 December 2026 (the roadmap round, P4: `tool dialogue`, the
+ typed multi-turn state of the roadmap's P4 -- a clarification request where a
+ reference is ambiguous, two scales never added, and a refusal carried forward.
+ The command the record's `glm_use` entry records.)
 Last altered 10 December 2026 (the roadmap round: `tool plan`, the typed
  derivation planner of the roadmap's P3 run over the thirty pre-registered
  derivation tasks -- the answer composed from the premises, or the refusal at
@@ -527,6 +531,51 @@ def _compare(arg: str) -> ToolResult:
         f"{answer['rounded']}.",
         {"left": left, "right": right, "order": answer["order"],
          "decided_at": answer["decided_at"], "rounded": answer["rounded"]})
+
+
+def _dialogue(arg: str) -> ToolResult:
+    """One declared dialogue, replayed turn by turn (the roadmap round's P4).
+
+    ``tool dialogue C1`` replays dialogue C1 of the thirty declared in
+    :mod:`glm_universal.reasoning.dialogue_tasks` and prints what each turn
+    came to: the answer, a clarification request, a refusal, or a refusal
+    carried from an earlier turn.  ``tool dialogue`` gives the census.
+    """
+    from ..reasoning import dialogue_state as ds
+    from ..reasoning import dialogue_tasks as dt
+    key = arg.strip().upper()
+    if not key:
+        report = ds.dialogue_report()
+        census = dt.report()
+        return ToolResult(
+            True, f"dialogues: {census['cases']} declared, 6 each of "
+            f"{len(dt.GROUPS)} groups -- distractor, tie, scale, clarify, "
+            f"carry; the layer holds {report['held']} of {report['of']} marks, "
+            f"with {len(report['wrong'])} confident wrong antecedent(s) and no "
+            f"silent refusal. Name a dialogue for it turn by turn, as "
+            f"`tool dialogue C1`.",
+            {"dialogues": census["cases"], "groups": census["groups"],
+             "marks": [(m["mark"], m["held"], m["of"]) for m in report["marks"]]})
+    #  A short id: D, T, C, Q, R for the group and the case's place in it.
+    short = {"D": "distractor", "T": "tie", "C": "scale",
+             "Q": "clarify", "R": "carry"}
+    by_key = {c[0]: c for c in dt.all_cases()}
+    case = by_key.get(key)
+    if case is None and len(key) == 2 and key[0] in short \
+            and key[1] in "123456":
+        group = dict(dt.ALL_CASES)[short[key[0]]]
+        case = group[int(key[1]) - 1]
+        if case is not None:
+            key = case[0]
+    if case is None:
+        known = ", ".join(c[0] for c in dt.all_cases())
+        return ToolResult(False, f"refused: no dialogue named {arg.strip()!r}; "
+                          f"the thirty are {known}")
+    got = ds.outcome_of(ds.Dialogue(ds._session()), case[1])
+    text = ds.render_dialogue(key)
+    return ToolResult(True, text,
+                      {"dialogue": key, "declared": list(case[2]),
+                       "got": list(got["outcome"])})
 
 
 def _plan(arg: str) -> ToolResult:
@@ -2095,6 +2144,14 @@ TOOLS: Tuple[Tool, ...] = (
          "under the 23-cycle", "derive", (),
          "studies/SEXTET_ATLAS_STUDY.md", _sextet,
          takes="four coordinates, 'orbits', or nothing for the census"),
+    Tool("dialogue", "reasoning.dialogue_state", "one of the thirty declared "
+         "multi-turn dialogues replayed turn by turn over the discourse layer: "
+         "the row a follow-up binds, a column over a set, a clarification "
+         "request naming the rows that answer, an exact sum of two answers on "
+         "one scale, a refusal of two scales, or a refusal carried forward",
+         "talk", (),
+         "studies/DIALOGUE_STATE_STUDY.md", _dialogue,
+         takes="a dialogue id such as C1, or nothing for the census"),
     Tool("plan", "reasoning.derivation_planner", "a typed derivation plan run "
          "over one of the thirty pre-registered tasks: the answer composed from "
          "the premises with the steps that reached it, or the refusal at the "
@@ -2315,6 +2372,7 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
     (r"(?:what is |what's )?(?:the )?sextet (?:atlas|census)", "tool sextet"),
     (r"(?:the )?sextet orbits", "tool sextet orbits"),
     (r"(?:the )?sextet (?:of|holding|for) ([\d,\s]+)", "tool sextet {1}"),
+    (r"(?:run |replay )?(?:the )?dialogue (\w+)", "tool dialogue {1}"),
     (r"(?:run |execute )?(?:the )?derivation task (\w+)", "tool plan {1}"),
     (r"(?:what does |how does )?(?:the )?derivation plan (?:say |answer |give )?"
      r"(?:for |on |of )?(\w+)$", "tool plan {1}"),

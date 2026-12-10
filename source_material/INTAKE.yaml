@@ -89,11 +89,11 @@ items:
   glm_gain:
     gives: a typed derivation planner that answers the 30 pre-registered tasks exactly and refuses
       a control by naming the first unmet precondition
-    reaches: '`tool plan <id>` on the answering path, through `reasoning/derivation_planner` over
-      the thirty tasks of `reasoning/derivation_tasks`'
-    shows: '`studies/DERIVATION_PLANNER_STUDY` §4: 6 of 6 solvable tasks answered with the key''s
-      own text, 0 confident wrong answers, 24 of 24 controls refused at their own first precondition
-      with the witness the task names, and 20 tests'
+    reaches: '`tool dialogue <id>` on the answering path, through `reasoning/dialogue_state` over
+      the 30 declared dialogues of `reasoning/dialogue_tasks`'
+    shows: '`studies/DIALOGUE_STATE_STUDY` §4: 30 dialogues, 5 of 5 marks, 0 confident wrong antecedents,
+      0 silent refusals, 0 of 18 new cases as declared by the older layer, 0 of 12 old ones moved,
+      and 23 tests'
   disposition:
     decision: helps
     basis: 'reviewed 10 December 2026: the audit is dated 24 September 2026 against commit 7ba4f97,
@@ -111,6 +111,7 @@ items:
   tests:
   - tests/test_derivation_tasks.py
   - tests/test_derivation_planner.py
+  - tests/test_dialogue_state.py
   test_results:
   - test: tests/test_derivation_tasks.py
     result: pass
@@ -127,15 +128,28 @@ items:
     detail: 'passed (exit 0): every collected test passed (pytest); 20 passed'
     date: 10 December 2026
     fingerprint: sha256:cee618b60670a613cad4989e4d545e06df60b0b53d21c4284cf94b52a115be98
-  glm_use:
-    command: .venv/bin/python src/GLM.py -q "run derivation task S1"
+  - test: tests/test_derivation_tasks.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 12 passed'
     date: 10 December 2026
-    shows: 'the typed derivation planner on the answering path: task S1 answered 6 m/s with the steps
-      that reached it, from premises that hold 150 and 25'
+    fingerprint: sha256:270f05e6bcca6bcb20dbbed5a1f24f5562b3c280913f047a8ac4c3e535d6b3ea
+  - test: tests/test_derivation_planner.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 20 passed'
+    date: 10 December 2026
+    fingerprint: sha256:270f05e6bcca6bcb20dbbed5a1f24f5562b3c280913f047a8ac4c3e535d6b3ea
+  - test: tests/test_dialogue_state.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 23 passed'
+    date: 10 December 2026
+    fingerprint: sha256:270f05e6bcca6bcb20dbbed5a1f24f5562b3c280913f047a8ac4c3e535d6b3ea
+  glm_use:
+    command: .venv/bin/python src/GLM.py -q "run dialogue Q1"
+    date: 10 December 2026
+    shows: 'typed multi-turn state on the answering path: dialogue Q1 answered a comparison''s two
+      rows with an ask naming C and O, instead of one antecedent or a bare refusal'
     status: pass
-    output: 'ANSWER  S1 (solvable): A train covers 150 m in 25 s. What is its speed? Answer 6 m/s,
-      by read distance -> read time -> divide distance by time. Every value is an exact rational.
-      [read as `tool plan S1`]'
+    output: declared ask ('C', 'O'); got ('ask', ('C', 'O')) [read as `tool dialogue Q1`]
   parts:
   - part: P0 reproducible release and evaluation hygiene
     status: closed
@@ -165,12 +179,15 @@ items:
     note: 'the planner answers all thirty tasks: 6 of 6 solvable exact, 0 confident wrong, 24 of 24
       controls refused at their own first precondition.'
   - part: P4 typed multi-turn state and set-valued references
-    status: open
+    status: absorbed
     studies:
-    - CONVERSATION_STUDY
-    - CONVERSATION_LICENSING_STUDY
-    note: the licensed follow-up layer exists; typed discourse state and set-valued answers do not.
-      Planned as round 2.
+    - DIALOGUE_STATE_STUDY
+    absorbed_into:
+    - reasoning/dialogue_state
+    - reasoning/dialogue_tasks
+    - runtime/toolbox
+    note: 30 declared dialogues in five groups; an ask where a reference is ambiguous, two scales
+      never added, and a refusal carried forward.
   - part: P5 external-ground-truth validation
     status: open
     note: 'no layer yet: the registers are checked against themselves. It needs the owner''s choice
@@ -205,12 +222,12 @@ items:
     answers are exact rationals: 6 m/s, 8 g/cm^3, 2500 m, 1.6 m (the greatest of three heights), 18
     g/mol and 8/9. `check()` holds: 30 tasks, six per kind, unique ids, every control names its first
     unmet precondition and expects a refusal, no solvable task names one. 12 tests pass.'
-  last_action: '10 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "run derivation task
-    S1" -- the typed derivation planner on the answering path: task S1 answered 6 m/s with the steps
-    that reached it, from premises that hold 150 and 25'
-  next_step: 'P4, typed multi-turn state and set-valued references: 30 pre-registered dialogues, zero
-    confident wrong antecedents, a named reason for every unresolved reference. Then the adversarial
-    half of P2.'
+  last_action: '10 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "run dialogue Q1" --
+    typed multi-turn state on the answering path: dialogue Q1 answered a comparison''s two rows with
+    an ask naming C and O, instead of one antecedent or a bare refusal'
+  next_step: 'Round 3, the adversarial half of P2: an independently authored adversarial set (ambiguous
+    names, cross-scale comparisons, missing fields, near matches, underdetermined equations), zero
+    confident wrong answers first and coverage second.'
 - id: HISTORY_RECORDED_NOW_V4_STUDY
   path: ToDo/HISTORY_RECORDED_NOW_V4_STUDY.md
   kind: full study

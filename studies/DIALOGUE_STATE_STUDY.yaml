@@ -1,0 +1,94 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 10 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: 30 dialogues in five groups of six, 5 of 5 marks, 0 confident wrong antecedents, 0 silent
+  refusals, 0 of 18 new cases as declared before the round, 0 of 12 old ones moved, and 23 tests.
+directives:
+- D7
+- D21
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - reasoning/dialogue_state.py
+  - reasoning/dialogue_tasks.py
+  - runtime/toolbox.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: DIALOGUE_STATE_STUDY.md
+  test:
+  - test_dialogue_state.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: DIALOGUE_STATE_STUDY
+junctions: []
+last_altered: 10 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - A1
+  - A2
+  - A3
+  - A4
+  - A5
+  - A6
+  - A7
+  met: []
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: 'The roadmap''s P4 asks for typed multi-turn state rather than a fourth collection of surface
+  patterns: 30 declared dialogues with distractor turns, tied answers, conflicting scales, clarification
+  requests and refusal carry-forward, zero confident wrong antecedents, and an explicit reason for every
+  unresolved reference. Does a layer that keeps what each turn meant meet that bar?'
+recomputed_by: '`glm_universal.reasoning.dialogue_state.dialogue_report`'
+related:
+- DISCOURSE_STATE_STUDY
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-what-was-already-there-and-what-the-roadmap-says-is-missing
+  heading: 1. What was already there, and what the roadmap says is missing
+- anchor: 2-the-bar-declared-before-the-layer-was-written
+  heading: 2. The bar, declared before the layer was written
+- anchor: 3-what-the-machine-answers
+  heading: 3. What the machine answers
+- anchor: 4-the-measurement
+  heading: 4. The measurement
+- anchor: 5-against-the-glm
+  heading: 5. Against the GLM
+- anchor: 6-what-it-gives-the-machine
+  heading: 6. What it gives the machine
+- anchor: 7-re-running-it
+  heading: 7. Re-running it
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: Typed multi-turn state — an ask where a reference is ambiguous, two scales never added, a refusal
+  carried
+verdict: 'It does: the layer keeps one typed state per turn and puts three behaviours on the answering
+  path — an ambiguity returns an ask that names the candidates instead of answering or refusing, two turns
+  on different scales are refused with both scales named while one scale is summed exactly, and a follow-up
+  after a refusal carries that refusal''s reason instead of walking past it. All five declared marks held,
+  with 0 confident wrong antecedents and 0 silent refusals, and the layer before it gets none of the 18
+  new cases as declared while the 12 older ones do not move.'
+wobble_deps: []

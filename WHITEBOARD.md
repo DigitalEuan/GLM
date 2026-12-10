@@ -6,14 +6,17 @@
 know to carry the round on?
 
 **Verdict.** The documents check is locked by the owner, so no pass of it is
-claimed here. The roadmap's P3 is built: `tool plan` runs a typed derivation
-over the thirty pre-registered tasks and holds all three declared marks -- 6 of
-6 solvable tasks answered with the key's own text, 0 confident wrong answers,
-and 24 of 24 controls refused at their own first precondition with the witness
-the task names.
+claimed here. The roadmap's P4 is built: `tool dialogue` keeps a typed state
+per turn and replays 30 declared dialogues, and it holds all five declared
+marks -- 6 of 6 distractor dialogues binding the row that answers, 6 of 6 tie
+dialogues answered as a column, 6 of 6 scale dialogues (3 refused with both
+scales named, 3 summed exactly), 6 of 6 ambiguous references turned into an
+ask naming the candidates, and 6 of 6 follow-ups after a refusal carrying that
+refusal's reason. No refusal is silent and no antecedent is wrong.
 
-**Deciding figure.** 6 of 6 solvable exact, 0 wrong, 24 of 24 controls refused
-at their own first precondition, 3 of 3 marks, and 20 tests.
+**Deciding figure.** 30 dialogues, 5 of 5 marks, 0 confident wrong
+antecedents, 0 silent refusals, 0 of 18 new cases as declared by the layer
+before the round, 0 of 12 old ones moved, and 23 tests.
 
 **Recomputed by.** `glm_universal.reasoning.exact_bound.bound_report`
 
@@ -45,7 +48,37 @@ module, so the two cannot drift apart.
 and the figure above are grounded in the body below, and
 `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
-## The roadmap round — P3, the typed derivation planner
+## The roadmap round — round 2, P4: typed multi-turn state
+
+The roadmap's P4 asks for typed state rather than a fourth collection of
+surface patterns.  `tool dialogue <id>` now keeps one state per turn -- the
+intent, the rows it named, the candidates a reference was weighed over, the
+scale and exact value of an answer, and the reason it was refused -- and
+replays one of 30 declared dialogues.
+
+Three things the older layer could not do, and the bar for each declared
+before the layer was written:
+
+* **An ask.**  A reference several rows answer is neither answered nor
+  refused: the machine asks which is meant and names them.  It computes
+  nothing, and the refusal contract is unchanged.
+* **Two scales are never added.**  Two answers on different scales are refused
+  `scale-conflict` with both scales named.  On one scale the sum is exact.
+* **A refusal is carried.**  The older layer walks past a refusal and binds an
+  older turn, which answers a question the user did not ask.  The refusal now
+  stands for the next follow-up, with its reason named.
+
+The 30 dialogues are six each of five kinds: distractor, tie, scale, clarify
+and carry.  All five marks held, with 0 confident wrong antecedents and 0
+silent refusals; the older layer gets 0 of the 18 new cases as declared, and
+the 12 old cases do not move.  An ambiguous reference is turned into a
+question rather than forced to one row, and the refusal's reason is named on
+the next turn.  Two defects were found in the layer while measuring
+and both were the layer's: a refusal in the middle of a dialogue stopped the
+replay, and a bound turn reported no row in its state.  No declaration was
+changed.  23 tests pass.
+
+## The roadmap round — round 1, P3: the typed derivation planner
 
 The roadmap was reviewed first, and its parts now say where they stand: P0
 closed, P1 absorbed, P2 split into its held-out half (done, `SEMANTIC_PLAN_STUDY`)
@@ -87,22 +120,22 @@ through the typed planner, against 2, 1 and 17 through the grammar.
 What is left is planned in three rounds, and the full view is in the artifact
 "GLM roadmap — reviewed, 10 December 2026".
 
-### Round 2 — P4, typed multi-turn state (`GLM_IMPROVEMENT_ROADMAP`)
+### Round 3 — the adversarial half of P2 (`GLM_IMPROVEMENT_ROADMAP`)
 
-Where the next session starts, round 1 being done and committed. P1 is absorbed,
-P2's held-out half is done and its adversarial half is round 3, and P4 is the
-next part with no blocker: no Lean build, no owner's data, no hardware. Its bar
-is the item's own: 30 pre-registered dialogues with distractor turns, ties,
-conflicting scales and refusal carry-forward, zero confident wrong antecedents,
-and a named reason for every unresolved reference. `CONVERSATION_STUDY` and
-`CONVERSATION_LICENSING_STUDY` hold the licensed follow-up layer it builds on.
+Where the next session starts, rounds 1 and 2 being done and committed. P3 and
+P4 are absorbed; P2's held-out half is done (`SEMANTIC_PLAN_STUDY`) and its
+adversarial half is left. Its bar is the roadmap's own for the adversarial set:
+ambiguous names, cross-scale comparisons, missing fields, misleading near
+matches, underdetermined equations and questions whose answer the registers do
+not hold -- judged on zero confident wrong answers first and coverage second,
+with the refusal reasons calibrated. The sets must be authored and versioned
+apart from the code that answers them.
 
-The work is typed discourse state rather than a fourth collection of regular
-expressions: recent entities, the intent, the answer set, the selected fields,
-the scale, the unresolved ambiguity and the refusal reason. A follow-up such as
-"the one before that" or "both of them" then reads as an operation over that
-state, and a set-valued referent goes to a set-capable operation instead of
-being forced to one antecedent.
+The work is an adversarial set: questions built to be close to ones the
+machine answers, where the right outcome is a refusal with a named reason. Each
+case gets its expected outcome written first, and the measurement counts
+confident wrong answers before coverage, so a gain that comes from guessing
+reads as a loss.
 
 ### Round 2 and round 3, after it
 

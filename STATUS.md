@@ -13,6 +13,12 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 10 December 2026 (the roadmap round, P4: typed multi-turn state as
+`tool dialogue` over 30 declared dialogues -- an ask where a reference is
+ambiguous, two scales never added, and a refusal carried forward; all five
+marks held (`studies/DIALOGUE_STATE_STUDY.md`), and its `glm_use` recorded from
+`GLM.py -q`).*
+
 *Last altered 10 December 2026 (the roadmap round: the roadmap reviewed and its
 parts aligned, then P3 built -- the typed derivation planner as `tool plan` over
 the thirty pre-registered tasks, all three marks held
