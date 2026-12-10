@@ -1,0 +1,91 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 10 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: 'The count of the item''s rows that its own rule could produce: **1 of 6**, against the
+  6 of 6 the item reports. Two counts, no float (D7).'
+directives:
+- D7
+- D22
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - reasoning/nowmoment_ladder.py
+  - substrate/construction_ladder.py
+  lean:
+  - AxiomAuditAll
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: NOWMOMENT_V4_STUDY.md
+  test:
+  - test_construction_ladder.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: NOWMOMENT_V4_STUDY
+junctions: []
+last_altered: 10 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - I1
+  - I2
+  - I3
+  - I4
+  met: []
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: 'Does the item''s Phase 1 — the Construction Ladder wired into the query loop — do what it claims:
+  resolve a query at the **first rung whose ambiguity is 1 or less**?'
+recomputed_by: '`glm_universal.reasoning.nowmoment_ladder.audit`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 0-what-this-document-is
+  heading: 0. What this document is
+- anchor: 1-what-the-item-offers-and-what-is-taken-from-it
+  heading: 1. What the item offers, and what is taken from it
+- anchor: 2-the-questions
+  heading: 2. The questions
+- anchor: 3-the-marks-declared-before-the-code
+  heading: 3. The marks, declared before the code
+- anchor: 4-controls
+  heading: 4. Controls
+- anchor: 5-lean-obligations
+  heading: 5. Lean obligations
+- anchor: 6-what-this-round-does-not-do
+  heading: 6. What this round does not do
+- anchor: 7-files
+  heading: 7. Files
+- anchor: 8-the-measurement
+  heading: 8. The measurement
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: HISTORY RECORDED NOW V4 STUDY — intake study (draft)
+verdict: '**The rule and the table do not hold together, and the table is the part that fails.** The item
+  states the rule — a query resolves at the first rung whose ambiguity is 1 or less — and gives six queries
+  with the rung that resolved each. Read against the item''s own rung ambiguities, **3 of the 6 rows resolve
+  at Z, which the item calls high — 4,096 cosets**, so no rule of this kind could have made them; 2 resolve
+  at D, whose ambiguity the item gives as "medium" with no number; and **1 of 6** (the TAX query, at C)
+  is what the rule yields. So the item''s **6/6** and the rule''s own **1/6** are different numbers.'
+wobble_deps: []

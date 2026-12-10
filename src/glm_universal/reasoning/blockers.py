@@ -51,6 +51,8 @@ Exactness
 ---------
 Counts are integers and rates are :class:`~fractions.Fraction`.  No float is
 constructed anywhere in this module.
+
+*Last altered 7 December 2026 (§5e round: a measurement takes the session it measures against from its caller, so no reasoning module names the runtime and the Lean development leaves its closure; studies/ITERATION_COST_STUDY.md §5l).*
 """
 
 from __future__ import annotations
@@ -235,15 +237,22 @@ def _score_asking(session, text: str, expect: str) -> Dict[str, object]:
     }
 
 
-def run_probe() -> Dict[str, object]:
+def run_probe(session) -> Dict[str, object]:
     """Ask every declared question, canonically and in paraphrase, and score.
 
     Nothing about the questions, the expected fragments, the scoring rule or
     the pass mark is decided here: they are :data:`PROBE` and
     :data:`PASS_MARK`, declared above.
+
+    ``session`` is required -- this module measures, so it asks the session
+    its caller supplies rather than building one.  Building one here put
+    :mod:`glm_universal.runtime.session` in the closure of every module that
+    reaches the probe, and with it the eleven report families, the Lean
+    address book and the Lean tree: §5e, measured in
+    ``studies/ITERATION_COST_STUDY.md`` §5l.  The command that does build one
+    for this study is ``tools blockers --write``, which passes it to
+    :func:`write_measurements`.
     """
-    from ..runtime.session import GeometricSession
-    session = GeometricSession()
     rows: List[Dict[str, object]] = []
     for question in PROBE:
         canonical = _score_asking(session, question.question, question.expect)
@@ -393,7 +402,7 @@ VOCABULARY_EXPERIMENT: Dict[str, object] = {
 }
 
 
-def vocabulary_experiment() -> Dict[str, object]:
+def vocabulary_experiment(session) -> Dict[str, object]:
     """The declared experiment, run: coverage before and after, and the probe.
 
     Nothing is decided here.  The baseline, the prediction and the rule for
@@ -403,7 +412,7 @@ def vocabulary_experiment() -> Dict[str, object]:
     """
     baseline = dict(VOCABULARY_EXPERIMENT["baseline"])           # type: ignore[arg-type]
     lexicon = lexicon_coverage()
-    probe = run_probe()
+    probe = run_probe(session)
     canonical = probe["canonical"]                               # type: ignore[index]
     was_missing = int(baseline["content_words"]) - int(baseline["in_lexicon"])
     gained = int(lexicon["in_lexicon"]) - int(baseline["in_lexicon"])
@@ -712,11 +721,11 @@ BLOCKERS: Tuple[Dict[str, str], ...] = (
 )
 
 
-def blockers_report() -> Dict[str, object]:
+def blockers_report(session) -> Dict[str, object]:
     """Every blocker with its measurement taken, and the probe's outcome."""
-    probe = run_probe()
+    probe = run_probe(session)
     lexicon = lexicon_coverage()
-    vocabulary = vocabulary_experiment()
+    vocabulary = vocabulary_experiment(session)
     python = python_addressing()
     ledger = faculty_ledger()
     unrecognised = sum(
@@ -798,19 +807,26 @@ def _freeze(value: object) -> object:
     return value
 
 
-def measure() -> Dict[str, object]:
-    """The whole study, recomputed."""
-    payload = dict(blockers_report())
+def measure(session) -> Dict[str, object]:
+    """The whole study, recomputed against ``session``."""
+    payload = dict(blockers_report(session))
     payload["source_digest"] = module_digest()
     return payload
 
 
-def write_measurements(path: Optional[Path] = None) -> Path:
-    """Take the measurements and store them beside their digest."""
+def write_measurements(session, path: Optional[Path] = None) -> Path:
+    """Take the measurements against ``session`` and store them beside theirs.
+
+    The *caller* supplies the session (``tools blockers --write`` builds one),
+    so this module still names no runtime -- and the sign-off ledger, which
+    follows imports, still records it as depending on the stored file rather
+    than on the machine that wrote it (§5e; ``studies/ITERATION_COST_STUDY.md``
+    §5l).  The command that calls it is the one ``corpus --check`` names.
+    """
     target = Path(path) if path is not None else DATA_PATH
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(
-        json.dumps(_freeze(measure()), indent=1, sort_keys=True,
+        json.dumps(_freeze(measure(session)), indent=1, sort_keys=True,
                    ensure_ascii=False) + "\n", encoding="utf-8")
     return target
 
@@ -849,8 +865,4 @@ def current() -> Optional[Dict[str, object]]:
     if stored is None or stored.get("source_digest") != module_digest():
         return None
     return stored
-
-
-if __name__ == "__main__":                      # pragma: no cover
-    print(f"wrote {write_measurements()}")
     print(f"digest {module_digest()}")

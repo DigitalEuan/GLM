@@ -7,18 +7,26 @@
 
 **Verdict.** Everything is exact `int` / `fractions.Fraction` / `F_2`; nothing here imports `random`.
 
-**Deciding figure.** <!--figure:reasoning-modules-->242<!--/figure--> modules, one frozen data file, and a runnable audit.
+**Deciding figure.** <!--figure:reasoning-modules-->261<!--/figure--> modules, one frozen data file, and a runnable audit.
 
 **Recomputed by.** `glm_universal.reasoning.reasoning_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 7 December 2026 (the conversation-licensing round): `trajectory_licensing.py` added and counted here — the licence tag, the demotion set and the missing-node proposer of `CONVERSATION_LICENSING_STUDY.md` §2, its row written below. The count is 249.*
+
+*Last altered 6 December 2026 (the exact-arithmetic round): three modules added and counted here — `exact_arithmetic.py` (the supplied battery's exact engine), `exact_arithmetic_study.py` (its §8 measurement) and `dynamics_read.py` (the `dynamics` query kind's answer, read from the engine). Then the machine-reading round's first step: `machine_reading_frozen.py`, the frozen path taken before the membership file is written. The count is 248.*
+
+*Last altered 5 December 2026 (the intake round): the row and the count for `dimension_ladder.py` (244 modules), the record packings in 1 to 24 dimensions absorbed from the intake.*
+
 *Last altered 31 October 2026 (repository check: run commands rewritten to start from the repository root, `PYTHONPATH=src` and `src/GLM.py`; the module count, which had stood at 184 since an earlier round, brought to the tree's 239.)*
+
+*Last altered 8 December 2026 (the cache sweep): the prose count brought to the figure's 251, the prose having stood at 249; no module was added or removed by this round.*
 
 **Parent:** [`../README.md`](../README.md) · **Repository root:**
 [`../../README.md`](../../../README.md)
 
-**Status: implemented (GLM-3+ Step 3, extended since).** **242 modules**, one
+**Status: implemented (GLM-3+ Step 3, extended since).** **251 modules**, one
 frozen data file,
 and a runnable audit. Everything is exact `int` / `fractions.Fraction` /
 `F_2`; nothing here imports `random`; nothing here imports a third-party
@@ -107,6 +115,7 @@ Sections 1–4 below describe these in detail.
 | `containers.py` | the instrument behind the first companion study: eight constants profiled through three containers — the exact generator and the number of steps it needs to reach a stated precision (an integer comparison, no logarithm), the delta-sigma stream and its statistics, and the 24-dimensional projection tested against the convex hull of the Leech minimal vectors with a certificate on both sides rather than a sample | `report containers` |
 | `companion.py` | the two companion preprints turned into a live claim ledger, finer than `catalog.py`'s because the preprints state the projection, the indexing and the alphabet their summary omits: 49 testable claims, each recomputed and given one of the same four verdicts | `report companion` |
 | `higher_lattices.py` | the `24 -> 32 -> 48` ladder of extremal even unimodular lattices: the Barnes-Wall rung `BW_32` by Construction D over `RM(1,5) < RM(3,5)` with its 146,880 minimal vectors and three-resolution address, and the 48-dimensional ternary rung `P_48p` with its centre density `(3/2)^24`, every quantity built rather than quoted | `report lattices` |
+| `dimension_ladder.py` | the record sphere packings in dimensions 1 to 24, exactly: the centre density and the gain over the grid as rationals (`delta²`, `g² = delta² 4ⁿ`), the two proved sets kept apart (packings `(1, 2, 3, 8, 24)`, lattices `(1..8, 24)`), the ties E8 = BW16 = Λ₁₇ and Leech = 16 × E8 in `delta`, the non-monotonicity at 12 and 13, and the plane-to-lattice bridge `D₃ = L × Z` verified both ways on an enumerated box with the `(111)/(001)` section ratio `4/3`; three perturbation controls, and no float or square root anywhere | `tools dimension-ladder` |
 | `shell_sigma.py` | delta-sigma with a *large* alphabet — a Leech shell rather than a bit or a codeword: the matched rule and the separating certificate, each with its law in `ShellSigma.lean`, and a temperature read off a deterministic loop with no randomness anywhere | `report shells` |
 | `lean_address.py` | a deterministic Leech address for every declaration of the Lean development: the 24-coordinate feature map, the scale sweep, exact read-back, and the three-scheme separation measurement that says how much of "nearby address" is meaning and how much is arithmetic. It **builds** the address book, which means reading every source of the development | `report lean` |
 | `lean_book.py` | the other half: it **answers** from the book `lean_address.py` writes, opening one generated file and naming no source of the development, so a reader that only needs what the book records does not depend on the tree it came from | — |
@@ -145,6 +154,7 @@ Sections 1–4 below describe these in detail.
 | `probe_oracle.py` | blocker 1's own experiment, run: each of the twenty pre-registered probe questions hand-written into the query grammar, with the field that must carry the answer declared beside it, and every question classified `parsed` (a query answers it), `surface` (a register row or a shipped function holds it and no query kind returns it) or `absent` (nothing holds it). No measurement cache: twenty live queries take seconds | `python3 -m glm_universal.tools oracle` |
 | `role_binding.py` | role–filler binding: a typed relation between two named carriers written as one 24-bit word, `bind(role, a, b) = role · parity(a) ⊕ parity(a) ⊕ parity(b)`. Exclusive-or is a group operation, so unbinding is the same operation again and the filler's *reading* comes back with no side condition; turning that reading into a **name** is a second and strictly weaker step, which refuses under `ambiguous-recovery` or `no-carrier` whenever the register's parity readings do not separate the filler. The supplied elementwise-product binding is kept beside it as the refuted control | `python3 -m glm_universal.tools binding` |
 | `typed_plans.py` | the typed question planner's measurement: the frozen probe, its paraphrases and the pre-registered held-out, adversarial and stress sets asked through `GeometricSession.ask` and through the planner (`runtime/semantic_plan.py`), scored against labels written before the planner existed, every gain classified as a table read, an address or a derivation; the report is stored behind a digest (`python3 -m glm_universal.tools plans --write`) |
+| `trajectory_licensing.py` | the licence tag and the demotion set of `CONVERSATION_LICENSING_STUDY.md` §2: the declared chains tagged by the register's own admission test, asked in the order that can refuse, with the byte-for-byte control, the answers strict mode gives up, and the missing-node proposer read under the supplied `nearest-held` rule and the declared `midpoint-exact` one | (study instrument) |
 
 ---
 

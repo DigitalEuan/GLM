@@ -38,6 +38,10 @@ per schema, the YAML key each tier-0 field is stored under;
 :func:`mirror_target` finds a manifest's document beside it (it looked at the
 repository root, so no manifest's mirror was ever found); ``yaml_files`` skips
 schema definitions (``*.schema.yaml``), which are not manifests.*
+
+*Last altered 4 December 2026 (the agent-development round): the
+``glm-work/v1`` schema is registered -- the work register ``WORK.yaml`` that
+:mod:`glm_universal.session` reads and ``corpus --check`` validates.*
 """
 from __future__ import annotations
 
@@ -271,6 +275,60 @@ def _validate_glm_study_card_v1(data: Mapping[str, Any]) -> List[str]:
     return errors
 
 
+def _validate_glm_work_v1(data: Mapping[str, Any]) -> List[str]:
+    """Validator for ``glm-work/v1`` -- the work register (``WORK.yaml``).
+
+    *Created 4 December 2026 (the agent-development round).*  The register
+    holds the open work of ``STATUS.md`` §2.1 as rows a session can read; the
+    stages it allows come from :data:`glm_universal.constants.WORK_STAGES`,
+    which :mod:`glm_universal.session` reads too.
+    """
+    from ..constants import WORK_STAGES
+    errors: List[str] = []
+    if data.get("schema") != "glm-work/v1":
+        errors.append(
+            f"schema must be 'glm-work/v1', got {data.get('schema')!r}")
+    _require(data, "last_altered", (str,), errors)
+    items = data.get("items")
+    if not isinstance(items, list):
+        errors.append("field items must be a list")
+        return errors
+    seen: List[str] = []
+    for i, row in enumerate(items):
+        if not isinstance(row, Mapping):
+            errors.append(f"items[{i}] must be a dict")
+            continue
+        for name in ("id", "title", "stage"):
+            value = row.get(name)
+            if not isinstance(value, str) or not value.strip():
+                errors.append(f"items[{i}].{name} must be a non-empty string")
+        stage = row.get("stage")
+        if isinstance(stage, str) and stage not in WORK_STAGES:
+            errors.append(
+                f"items[{i}].stage {stage!r} is not one of "
+                f"{', '.join(WORK_STAGES)}")
+        studies = row.get("studies") or []
+        if not isinstance(studies, list) or any(
+                not isinstance(s, str) for s in studies):
+            errors.append(f"items[{i}].studies must be a list of strings")
+        row_id = row.get("id")
+        if isinstance(row_id, str):
+            if row_id in seen:
+                errors.append(f"items[{i}].id {row_id!r} is used twice")
+            seen.append(row_id)
+    waiting = data.get("waiting")
+    if waiting is not None:
+        if not isinstance(waiting, list):
+            errors.append("field waiting must be a list")
+        else:
+            for i, row in enumerate(waiting):
+                if not isinstance(row, Mapping):
+                    errors.append(f"waiting[{i}] must be a dict")
+                elif not isinstance(row.get("title"), str):
+                    errors.append(f"waiting[{i}].title must be a string")
+    return errors
+
+
 # ---------------------------------------------------------------------------
 # A validator for the JSON-Schema subset the study schema file uses
 # ---------------------------------------------------------------------------
@@ -414,6 +472,12 @@ def _validate_glm_study_manifest_v1(data: Mapping[str, Any]) -> List[str]:
 # ---------------------------------------------------------------------------
 
 YAML_SCHEMAS: Dict[str, YamlSchema] = {
+    "glm-work/v1": YamlSchema(
+        name="glm-work/v1",
+        validator=_validate_glm_work_v1,
+        written_fields=("schema", "last_altered", "items", "waiting"),
+        mirror_fields=(),
+    ),
     "glm-study/v1": YamlSchema(
         name="glm-study/v1",
         validator=_validate_glm_study_v1,

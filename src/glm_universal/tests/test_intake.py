@@ -1,6 +1,11 @@
 """The intake pipeline (directive D22), pinned.
 
 *Created 31 October 2026 (repository check; directive D22).*
+*Last altered 5 December 2026 (the adopt round): ``adopt`` -- a record at
+``received`` for an item already filed in ``ToDo/``, written by the tool and
+moving nothing, refused for an item already recorded, an item filed in
+``done/``, an unknown kind, or one description spread over a batch.
+*Last altered 5 December 2026 (Phase 194): a promotion to ``absorbed`` refuses without a ``glm_use`` record and passes with one, the use record keeps a failing run, and the owner's deferred Lean check passes the two Lean stages over.*
 *Last altered 31 October 2026: the build-record gate, staged code,
 ``absorb-staged`` and the staged reports; the study gate's synchronised
 manifest, the finished measurement and its acceptance decision, test
@@ -15,6 +20,10 @@ that confirms them; the fallback runner's setup and teardown hooks (a failing
 ``confirm-build`` (whole and partial absorption ahead of the build record, by
 the owner's decision, on the measurements and a standalone Lean check); the
 real ledger's wheel items read in either register state.*
+*Last altered 5 December 2026 (the intake round): an item that owes no Lean
+file -- ``lean-none`` and the ``lean_not_owed`` record field that carries the
+two Lean stages for it, refused where the item names Lean files, the study is
+not closed, or the reason is empty.*
 
 ``glm_universal.intake`` files supplied material under
 ``source_material/ToDo/`` and ``source_material/done/`` and moves an item along
@@ -67,6 +76,14 @@ The demo is accepted when it answers 3 of 3.
 
 Yes: 3 of 3 marks.
 """
+
+#: The GLM-use record an absorption is measured by (Phase 194): the command
+#: that reaches the item through the GLM, the day, what the run showed and that
+#: it passed.  The scratch tree records it rather than runs it.
+GLM_USE = {"command": "python3 -m glm_universal.tools --help",
+           "date": "5 December 2026",
+           "shows": "the scratch wheel answers through the toolbox",
+           "status": "pass"}
 
 #: The acceptance decision of an item measured by DEMO_STUDY.
 ACCEPT_DEMO = {"study": "DEMO_STUDY", "criterion": "The demo is accepted when it answers 3 of 3",
@@ -234,6 +251,61 @@ class TestRegisterAndCheck(Scratch):
         self.assertTrue(any("[tested] no test named" in e for e in errors))
 
 
+class TestAdopt(Scratch):
+    """An item already filed in ``ToDo/`` gets its record from the tool."""
+
+    def test_adopt_records_an_item_already_filed_and_moves_nothing(self):
+        _write(self.lay.todo / "stray" / "part.py", "print(1)\n")
+        self.assertTrue(any("ToDo/stray is filed but has no intake record" in e
+                            for e in self.errors()))
+        recs = actions.adopt(layout=self.lay)
+        self.assertEqual([r["id"] for r in recs], ["stray"])
+        self.assertEqual(recs[0]["path"], "ToDo/stray")
+        self.assertEqual(recs[0]["stage"], "received")
+        self.assertIn("adopted", recs[0]["last_action"])
+        self.assertTrue((self.lay.todo / "stray" / "part.py").is_file())
+        self.assertEqual(self.errors(), [])
+
+    def test_adopt_keeps_the_description_of_the_one_item_named(self):
+        _write(self.lay.todo / "note 2.md", "an idea\n")
+        recs = actions.adopt(["note 2.md"], self.lay, kind="concept note", offers="an idea")
+        self.assertEqual(recs[0]["id"], "note_2")
+        self.assertEqual(recs[0]["kind"], "concept note")
+        self.assertEqual(recs[0]["offers"], "an idea")
+        self.assertEqual(self.record("note_2")["stage"], "received")
+        #  A record is not an admission: the triaged gate still has to pass.
+        self.assertTrue(actions.advance("note_2", "triaged", self.lay, run=False)["ok"])
+
+    def test_adopt_refuses_what_it_cannot_record(self):
+        _write(self.lay.todo / "a.md", "x\n")
+        _write(self.lay.todo / "b.md", "y\n")
+        _write(self.lay.todo / "c.md", "w\n")
+        _write(self.lay.done / "finished.md", "z\n")
+        data = ledger.load(self.lay)
+        data["items"].append({"id": "b", "path": "ToDo/b.md", "stage": "received"})
+        ledger.save(data, self.lay)
+        with self.assertRaises(LedgerError):
+            actions.adopt(["b.md"], self.lay)          # already recorded
+        with self.assertRaises(LedgerError):
+            actions.adopt(["missing"], self.lay)       # nothing filed by that name
+        with self.assertRaises(LedgerError):
+            actions.adopt(["finished.md"], self.lay)   # filed in done/, closed there not adopted
+        with self.assertRaises(LedgerError):
+            actions.adopt(["a.md"], self.lay, kind="nonsense")
+        with self.assertRaises(LedgerError):
+            actions.adopt(layout=self.lay, offers="for which one?")  # two items, one description
+        self.assertEqual([r["id"] for r in ledger.load(self.lay)["items"]], ["b"])
+
+    def test_the_command_line_has_it(self):
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            with self.assertRaises(SystemExit) as exit_:
+                intake_main(["adopt", "--help"])
+        self.assertEqual(exit_.exception.code, 0)
+        self.assertIn("--kind", buf.getvalue())
+        self.assertIn("--offers", buf.getvalue())
+
+
 class TestGates(Scratch):
 
     def test_lean_states(self):
@@ -328,6 +400,13 @@ class TestGates(Scratch):
         self.edit("note", absorbed_into=["reasoning/nowhere"])
         self.assertFalse(actions.advance("note", "absorbed", self.lay, run=False)["ok"])
         self.edit("note", absorbed_into=["reasoning/demo_mod"])
+        # Absorption is measured on the machine: no GLM-use record, no absorption.
+        report = actions.advance("note", "absorbed", self.lay, run=False)
+        self.assertFalse(report["ok"])
+        self.assertTrue(any("glm_use" in p for p in report["problems"]), report["problems"])
+        actions.record_use("note", "python3 -m glm_universal.tools --help",
+                           "the GLM reaches the module and its figures recompute",
+                           self.lay, runner=lambda c: ("pass", "usage: tools"))
         self.assertTrue(actions.advance("note", "absorbed", self.lay, run=False)["ok"])
         rec = self.record("note")
         self.assertEqual(rec["path"], "done/note.md")
@@ -336,6 +415,55 @@ class TestGates(Scratch):
         self.assertEqual(self.errors(), [])
         with self.assertRaises(LedgerError):
             actions.advance("note", "absorbed", self.lay)
+
+    def test_the_use_record_is_a_run_and_a_failing_run_is_refused(self):
+        self.new_item()
+        with self.assertRaises(LedgerError):
+            actions.record_use("note", "", "what it shows", self.lay,
+                               runner=lambda c: ("pass", "ok"))
+        with self.assertRaises(LedgerError):
+            actions.record_use("note", "python3 -m glm_universal.tools --help", "",
+                               self.lay, runner=lambda c: ("pass", "ok"))
+        seen = []
+
+        def failing(command):
+            seen.append(command)
+            return "exit 1", "ImportError: no module named demo_mod"
+
+        with self.assertRaises(LedgerError):
+            actions.record_use("note", "python3 -m glm_universal.tools --help",
+                               "the machine reaches it", self.lay, runner=failing)
+        entry = self.record("note")["glm_use"]
+        self.assertEqual(entry["status"], "exit 1")          # the run is what is recorded
+        self.assertEqual(seen, ["python3 -m glm_universal.tools --help"])
+        rec = actions.record_use("note", "python3 -m glm_universal.tools --help",
+                                 "the machine reaches it", self.lay,
+                                 runner=lambda c: ("pass", "usage: tools"))
+        self.assertEqual(rec["glm_use"]["status"], "pass")
+        self.assertEqual(rec["glm_use"]["shows"], "the machine reaches it")
+        self.assertEqual(rec["glm_use"]["output"], "usage: tools")
+
+    def test_the_lean_check_can_be_deferred_to_the_end_of_the_line(self):
+        self.new_item()
+        self.edit("note", kind="concept note", offers="an idea", next_step="study it",
+                  stage="study_drafted", studies=["DEMO_STUDY"],
+                  tests=["tests/test_demo_mod.py"])
+        with self.assertRaises(LedgerError):      # nothing named: not a deferral of anything
+            actions.lean_defer("note", "Lean is the final check", "no toolchain", self.lay)
+        self.edit("note", lean=["Held"])          # not in the scratch build tree
+        with self.assertRaises(LedgerError):      # the why is the record
+            actions.lean_defer("note", "Lean is the final check", "", self.lay)
+        actions.lean_defer("note", "Lean is the final check",
+                           "no toolchain in this session; the build comes before the "
+                           "result is trusted", self.lay)
+        rec = self.record("note")
+        self.assertTrue(gates.skips_lean(rec))
+        problems = gates.evidence_problems(rec, self.lay, "measured")
+        self.assertFalse([p for p in problems if "[lean_written]" in p], problems)
+        self.assertFalse([p for p in problems if "[lean_verified]" in p], problems)
+        without = {k: v for k, v in rec.items() if k != "lean_deferred"}
+        self.assertTrue([p for p in gates.evidence_problems(without, self.lay, "measured")
+                         if "[lean_written]" in p])
 
     def test_close_needs_a_reason_evidence_and_no_open_part(self):
         self.new_item()
@@ -371,6 +499,21 @@ class TestGates(Scratch):
         self.assertEqual(actions.run_test("item:absent.py", rec, self.lay)[0], "error")
         self.assertEqual(sorted(p.name for p in (self.lay.todo / "kit").iterdir()),
                          ["bad.py", "check.py"])        # the item is unchanged
+
+    def test_a_dangling_link_in_the_item_does_not_stop_the_scratch_copy(self):
+        """7 December 2026: an item may carry a relative link to a sibling folder
+        it was supplied without. The scratch copy copies a link as a link, so a
+        test runs and the item keeps every byte and every link as supplied."""
+        folder = self.lay.material / "linked"
+        _write(folder / "ok.py", "print('linked item ran')\n")
+        (folder / "missing_target.py").symlink_to("nowhere/Nothing.py")
+        actions.register(str(folder), self.lay)
+        rec = self.record("linked")
+        self.assertEqual(actions.run_test("item:ok.py", rec, self.lay, timeout=120)[0],
+                         "pass")
+        kept = self.lay.todo / "linked" / "missing_target.py"
+        self.assertTrue(kept.is_symlink())
+        self.assertEqual(os.readlink(kept), "nowhere/Nothing.py")
 
     def test_a_detail_never_copies_what_the_test_printed(self):
         """The ledger records an outcome in the intake's own words (exit
@@ -527,6 +670,68 @@ class TestLeanCarriedAsOwed(Scratch):
         self.assertEqual(self.errors(), [])
 
 
+class TestAnItemThatOwesNoLean(Scratch):
+    """A supplied note that states no finite claim to prove owes no Lean file,
+    and the two Lean stages of the ladder would otherwise be unpassable for it:
+    the record says so -- the closed study, the reason, the date -- and the
+    stages then pass as owed nothing."""
+
+    def drafted(self) -> None:
+        self.new_item()
+        self.edit("note", kind="concept note", offers="an idea",
+                  next_step="measure it", stage="tested",
+                  studies=["DEMO_STUDY"], tests=["tests/test_demo_mod.py"])
+        self.record_current_pass("note")
+
+    def test_the_record_carries_the_lean_stages_without_a_lean_file(self):
+        self.drafted()
+        self.assertFalse(actions.advance("note", "lean_written", self.lay,
+                                         run=False)["ok"])
+        actions.lean_none("note", "DEMO_STUDY", "the note states no finite claim",
+                          self.lay)
+        self.assertTrue(actions.advance("note", "lean_written", self.lay,
+                                        run=False)["ok"])
+        self.assertTrue(actions.advance("note", "lean_verified", self.lay,
+                                        run=False)["ok"])
+        self.assertEqual(self.errors(), [])
+
+    def test_the_decision_names_a_closed_study_and_a_reason(self):
+        self.drafted()
+        with self.assertRaises(LedgerError):
+            actions.lean_none("note", "DEMO_STUDY", "   ", self.lay)
+        with self.assertRaises(LedgerError):
+            actions.lean_none("note", "", "no claim", self.lay)
+        with self.assertRaises(LedgerError):
+            actions.lean_none("note", "NO_SUCH_STUDY", "no claim", self.lay)
+        self.assertNotIn("lean_not_owed", self.record("note"))
+
+    def test_an_item_that_names_lean_files_is_refused(self):
+        self.drafted()
+        self.edit("note", lean=["Demo"])
+        with self.assertRaises(LedgerError):
+            actions.lean_none("note", "DEMO_STUDY", "no claim", self.lay)
+
+    def test_a_study_that_is_not_closed_is_refused(self):
+        self.drafted()
+        path = self.lay.studies / "DEMO_STUDY.yaml"
+        path.write_text(path.read_text(encoding="utf-8").replace(
+            "status: closed", "status: open"), encoding="utf-8")
+        with self.assertRaises(LedgerError):
+            actions.lean_none("note", "DEMO_STUDY", "no claim", self.lay)
+
+    def test_the_command_line_has_it(self):
+        #  ``intake_main`` reads the repository's own layout, so the scratch
+        #  repository cannot be driven through it; the parser's registration is
+        #  what this holds, and the action above is held against a scratch tree.
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            with self.assertRaises(SystemExit) as exit_:
+                intake_main(["lean-none", "--help"])
+        self.assertEqual(exit_.exception.code, 0)
+        self.assertIn("--study", buf.getvalue())
+        self.assertIn("--why", buf.getvalue())
+
+
 class TestStagedCode(Scratch):
     """Code waits in <item>/staged/ until absorption installs it."""
 
@@ -547,7 +752,8 @@ class TestStagedCode(Scratch):
         self.edit("kit", kind="code", offers="a wheel", next_step="build it", stage="measured",
                   studies=["DEMO_STUDY"], tests=[ref],
                   lean=["Demo"], lean_build="scratch", measured="DEMO_STUDY: 3 of 3 marks",
-                  acceptance=dict(ACCEPT_DEMO), absorbed_into=["wheels/kit_wheel"], parts=parts)
+                  acceptance=dict(ACCEPT_DEMO), absorbed_into=["wheels/kit_wheel"], parts=parts,
+                  glm_use=dict(GLM_USE))
         self.record_current_pass("kit")
         return item
 
@@ -1100,7 +1306,8 @@ class TestCurrentTestResults(Scratch):
                   measured="DEMO_STUDY: 3 of 3 marks", acceptance=dict(ACCEPT_DEMO),
                   absorbed_into=["wheels/kit_wheel"],
                   parts=[{"part": "the wheel", "status": "staged",
-                          "absorbed_into": ["wheels/kit_wheel"]}])
+                          "absorbed_into": ["wheels/kit_wheel"]}],
+                  glm_use=dict(GLM_USE))
         self.record_current_pass("kit")
         self.write_evidence()
 
@@ -1520,6 +1727,40 @@ class TestTheRealLedger(unittest.TestCase):
             self.assertIsNone(W.provisional_status(wid))
         self.assertEqual(W.provision_wheel("IW").status,
                          W.provisional_status("IW") or "absorbed")
+
+    def test_the_ledger_file_carries_no_yaml_anchor(self):
+        """An anchor makes two fields one object, so a write to one edits the other.
+
+        The head's ledger carried 42 of them; this round removed them and this
+        test keeps them out.  The check reads the parser's events, not the text:
+        an evidence string may contain ``*P3`` as emphasis, and no regex should
+        have to tell that from an alias.
+        """
+        import yaml
+        text = self.lay.ledger.read_text(encoding="utf-8")
+        events = list(yaml.parse(text))
+        aliases = [e for e in events if isinstance(e, yaml.events.AliasEvent)]
+        self.assertEqual(aliases, [], f"INTAKE.yaml uses {len(aliases)} YAML alias(es)")
+        anchors = [e for e in events if getattr(e, "anchor", None)]
+        self.assertEqual(anchors, [], f"INTAKE.yaml declares {len(anchors)} YAML anchor(s)")
+
+    def test_no_two_fields_share_one_object(self):
+        import yaml
+        seen = {}
+
+        def walk(node, where):
+            if isinstance(node, (dict, list)):
+                self.assertNotIn(id(node), seen,
+                                 f"one object shared between {seen.get(id(node))} and {where}")
+                seen[id(node)] = where
+                if isinstance(node, dict):
+                    for key, value in node.items():
+                        walk(value, f"{where}.{key}")
+                else:
+                    for index, value in enumerate(node):
+                        walk(value, f"{where}[{index}]")
+
+        walk(yaml.safe_load(self.lay.ledger.read_text(encoding="utf-8")), "ledger")
 
     def test_report_and_cli(self):
         report = actions.intake_report(self.lay)

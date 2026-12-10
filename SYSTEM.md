@@ -14,7 +14,11 @@
 
 *Last altered 31 October 2026 (repository check: every command run from the repository root with `PYTHONPATH=src`; 22 directives, live verdict 22 of 22; rows for the intake, the study manifests, the study index and links, the Lean static check and the two owner-run scripts; the rows re-measured on the rebuilt modules, and the absorbed wheels; later the same day the new wheels staged until the owner's Lean build, and the intake rows: Lean written / Lean verified, the build record, staged code; then the new wheels installed provisionally by the owner's decision).*
 
+*Also 6 December 2026 (the exact-arithmetic round: the paragraph on the decision about a dynamical case — the `dynamics` query kind announced where the ordering and extremum operations are, with the four domains, the off-battery decisions and the `report dynamics` re-read; the report-subjects count follows it to 68).*
+
 *Last altered 1 November 2026 (Phase 186: the intake-capability row; the intake items absorbed ahead of the owner's Lean build, and the paragraph on the hypothesis engine, `tool derive` and the next-term reading).*
+
+*Last altered 7 December 2026 (the layer question: `tool layer`, `reasoning/frame_layers.py` and `tests/test_frame_layers.py`, from the projection-check round of `pi_phi_e_deepdive_results`; the paragraph sits beside the frame-operator one, whose module and stored measurement are untouched).*
 
 ---
 
@@ -40,16 +44,16 @@ runs locally, and their logs in `scripts/logs/` are read by the next round.
 | instrument | command | result |
 |---|---|---|
 | test suite | `python3 -m pytest src/glm_universal/tests -q` | **<!--figure:suite-->(not yet measured: suite)<!--/figure-->**, zero failures |
-| end-to-end CLI evaluation | `python3 -m glm_universal.evaluation --jobs 8` | **<!--figure:evaluation-case-count-->237<!--/figure--> / <!--figure:evaluation-case-count-->237<!--/figure-->** — 149 answered, 28 refused as expected (all `boundary`, no `gap`), 0 unexpected refusals, 0 confidently wrong, 0 errored |
+| end-to-end CLI evaluation | `python3 -m glm_universal.evaluation --jobs 8` | **<!--figure:evaluation-case-count-->245<!--/figure--> / <!--figure:evaluation-case-count-->245<!--/figure-->** — 149 answered, 28 refused as expected (all `boundary`, no `gap`), 0 unexpected refusals, 0 confidently wrong, 0 errored |
 | benchmark suites | `python3 -m glm_universal.benchmarks` | **2,389 / 2,390** across 5 suites, every suite above its baseline |
 | capability probes | `python3 -m glm_universal.capabilities` | 33 probes — 20 hold, 13 break, 0 errored, 0 surprises |
-| Lean development | `lake build` (repository root) | <!--figure:lean-files-->418 Lean files<!--/figure-->, **0 `sorry`** |
+| Lean development | `lake build` (repository root) | <!--figure:lean-files-->433 Lean files<!--/figure-->, **0 `sorry`** |
 | figures | `python3 -m glm_universal.figures --write` | regenerates `FIGURES.md`; every documented count |
 | corpus | `python3 -m glm_universal.corpus --check` | the tier contract, the archive partition, the coverage claim of `ENTRY.md`, every generated block and every derived cache — **current**, no drift |
 | construction ladder | `python3 -m glm_universal.tools ladder` | **462 / 568** queries named correctly with **0** wrong on the eleven-rung ladder, against **327** for the note's five rungs and **283** for the best single rung |
 | norm-family ladder | `python3 -m glm_universal.tools normladder` | the repaired **<!--figure:normesc-rungs-->10<!--/figure-->**-rung norm ladder names **<!--figure:normesc-correct-->467<!--/figure-->** of **<!--figure:normesc-queries-->568<!--/figure-->** correctly with **<!--figure:normesc-wrong-->0<!--/figure-->** wrong; the full **<!--figure:normesc-family-rungs-->12<!--/figure-->**-rung family it repairs answers **<!--figure:normesc-family-wrong-->1<!--/figure-->** wrongly and is **not safe** |
-| escalated operations | `python3 -m glm_universal.tools operations` | **<!--figure:opesc-count-->7<!--/figure-->** operations other than retrieval measured against substrate-removed controls; every one gains, and **one of them — program text — answers <!--figure:opesc-program-wrong-->13<!--/figure--> queries wrongly and is reported unsafe** |
-| second reading | `python3 -m glm_universal.tools second-reading` | **<!--figure:secondread-adopted-->1<!--/figure-->** of **<!--figure:secondread-configurations-->6<!--/figure-->** declared guard configurations is adopted — `<!--figure:secondread-shipped-->strict+margin<!--/figure-->` takes the program-text operation to **<!--figure:secondread-program-correct-->366<!--/figure-->** correct and **<!--figure:secondread-program-wrong-->0<!--/figure-->** wrong, giving up **<!--figure:secondread-given-up-->150<!--/figure-->** answers where matched refusal removes **<!--figure:secondread-matched-removes-->2<!--/figure-->** of the thirteen |
+| escalated operations | `python3 -m glm_universal.tools operations` | **<!--figure:opesc-count-->7<!--/figure-->** operations other than retrieval measured against substrate-removed controls; every one gains, and **one of them — program text — answers <!--figure:opesc-program-wrong-->14<!--/figure--> queries wrongly and is reported unsafe** |
+| second reading | `python3 -m glm_universal.tools second-reading` | **<!--figure:secondread-adopted-->1<!--/figure-->** of **<!--figure:secondread-configurations-->6<!--/figure-->** declared guard configurations is adopted — `<!--figure:secondread-shipped-->strict+margin<!--/figure-->` takes the program-text operation to **<!--figure:secondread-program-correct-->422<!--/figure-->** correct and **<!--figure:secondread-program-wrong-->0<!--/figure-->** wrong, giving up **<!--figure:secondread-given-up-->105<!--/figure-->** answers where matched refusal removes **<!--figure:secondread-matched-removes-->3<!--/figure-->** of the thirteen |
 | field surface | `python3 -m glm_universal.tools fieldsurface` | the surface answers **<!--figure:fieldsurface-moved-->9<!--/figure-->** of the **<!--figure:fieldsurface-held-->10<!--/figure-->** questions the oracle found held and unreachable — exactly the **<!--figure:fieldsurface-predicted-->9<!--/figure-->** declared reachable before the run — taking the probe from **<!--figure:fieldsurface-parsed-before-->6<!--/figure-->** parsed to **<!--figure:fieldsurface-parsed-after-->15<!--/figure-->**; it is `table`, not reasoning |
 | ordering operation | `python3 -m glm_universal.tools ordering` | the operation answers **<!--figure:ordering-answered-->4<!--/figure-->** of the **<!--figure:ordering-declared-count-->7<!--/figure-->** comparisons declared before the run and refuses **<!--figure:ordering-refused-->3<!--/figure-->** under **<!--figure:ordering-reasons-->3<!--/figure-->** named reasons — **<!--figure:ordering-as-declared-->7<!--/figure-->** of **<!--figure:ordering-declared-count-->7<!--/figure-->** as declared — and closes the last held-and-unreachable probe question, taking it to **<!--figure:ordering-parsed-after-->16<!--/figure-->** parsed |
 | typed planner | `python3 -m glm_universal.tools plans` | the frozen probe through the planner scores **<!--figure:plans-probe-correct-->19<!--/figure-->** correct, **<!--figure:plans-probe-wrong-->0<!--/figure-->** wrong, **<!--figure:plans-probe-refused-->1<!--/figure-->** refused; **<!--figure:plans-held-correct-->86<!--/figure-->** correct and **<!--figure:plans-held-correct-refusal-->22<!--/figure-->** correct refusals of **<!--figure:plans-held-total-->110<!--/figure-->** held-out questions with **<!--figure:plans-held-wrong-->1<!--/figure-->** wrong; the hostile stress set **<!--figure:plans-stress-wrong-->0<!--/figure-->** wrong |
@@ -197,8 +201,8 @@ taken from a run that selects them.
 The package is `glm_universal` **v1.23.0**: eleven sub-packages, 152 modules,
 **<!--figure:registers-->8 registers<!--/figure-->** holding 1,143 carriers (physics 726, chemistry 118, molecules
 51, mathematics 22, lexicon 149, spatial 28, harmonics 28, economics 21) beside
-a 45-class comparison register, **<!--figure:query-kinds-->31 query kinds<!--/figure-->**
-one of which dispatches **<!--figure:report-subjects-->67 report subjects<!--/figure-->**, and 3 tasks.
+a 45-class comparison register, **<!--figure:query-kinds-->32 query kinds<!--/figure-->**
+one of which dispatches **<!--figure:report-subjects-->68 report subjects<!--/figure-->**, and 3 tasks.
 
 ---
 
@@ -281,16 +285,16 @@ proved in `RequestProject/GLM/NormFamily.lean`. Write-ups:
 **<!--figure:opesc-count-->7<!--/figure-->** operations other than retrieval
 are measured under the same discipline against substrate-removed controls;
 every one gains, and one of them — program text — used to answer
-**<!--figure:opesc-program-wrong-->13<!--/figure-->** queries wrongly. A second
+**<!--figure:opesc-program-wrong-->14<!--/figure-->** queries wrongly. A second
 reading at another layer removes all thirteen:
 `<!--figure:secondread-shipped-->strict+margin<!--/figure-->`, the
 **<!--figure:secondread-adopted-->1<!--/figure-->** of
 **<!--figure:secondread-configurations-->6<!--/figure-->** declared
 configurations that meets all four pre-registered marks, answers
-**<!--figure:secondread-program-correct-->366<!--/figure-->** correctly and
+**<!--figure:secondread-program-correct-->422<!--/figure-->** correctly and
 **<!--figure:secondread-program-wrong-->0<!--/figure-->** wrongly, giving up
-**<!--figure:secondread-given-up-->150<!--/figure-->** answers where matched
-refusal removes only **<!--figure:secondread-matched-removes-->2<!--/figure-->**
+**<!--figure:secondread-given-up-->105<!--/figure-->** answers where matched
+refusal removes only **<!--figure:secondread-matched-removes-->3<!--/figure-->**
 of the thirteen. What the guards promise rather than score is proved in
 `RequestProject/GLM/SecondReading.lean`. Write-ups:
 [`OPERATION_ESCALATION_STUDY.md`](studies/OPERATION_ESCALATION_STUDY.md),
@@ -1242,6 +1246,21 @@ register (`D0(Br2)`), and its refinement budget. Recomputed by `tools
 frame-operators`. Write-up:
 [`FRAME_OPERATOR_STUDY.md`](studies/FRAME_OPERATOR_STUDY.md).
 
+**The layer question.** Since 7 December 2026 `tool layer FAMILY [NAME=VALUE …]
+? VALUE` asks those same eight families where a named seed is allowed to
+enter: a member's character value is the exact trace of its 2×2 matrix and its
+order is decided, not bounded — a 2×2 rational matrix of finite order has an
+integer trace with |trace| ≤ 2 and a determinant of ±1, and a 2×2 integer one
+has order 1, 2, 3, 4 or 6 — so π and e are refused on every one of the 23
+members the module declares, no member of the 23 carries φ either, and φ is
+admitted at the rotation of order ten, where `reasoning/frame_layers.py`
+checks ζ¹⁰ = 1 and ζ + ζ⁻¹ satisfying y² − y − 1 = 0 in ℤ[ζ₁₀]. Every answer
+carries its control, the same operator with the layer constraint removed,
+which attaches the value and gives no reading. The Lean statements are
+`GLM.SeedLayers.*`; recomputed by `glm_universal.reasoning.frame_layers.check`,
+tested by `tests/test_frame_layers.py`. Write-up:
+[`PI_PHI_E_DEEPDIVE_RESULTS_STUDY.md`](studies/PI_PHI_E_DEEPDIVE_RESULTS_STUDY.md).
+
 **Colour grids, objects and the frame plane.** Since Phase 178 `tool induce`
 sends a task whose grids carry more than two colours or change shape to
 `reasoning/colour_induction.py`: the eight symmetries, gravity, crops,
@@ -1427,8 +1446,8 @@ so a confident wrong answer is worse than a refusal). Write-up:
 [`CAPABILITY_ASSESSMENT.md`](CAPABILITY_ASSESSMENT.md).
 
 **The Lean development, addressed.** `reasoning/lean_address.py` gives each of
-the <!--figure:lean-declarations-->9,604<!--/figure--> declarations a deterministic Leech address computed from 24 structural
-counts of its statement. Read back exactly <!--figure:lean-declarations-->9,604<!--/figure-->/<!--figure:lean-declarations-->9,604<!--/figure--> with 0 coordinate errors;
+the <!--figure:lean-declarations-->9,845<!--/figure--> declarations a deterministic Leech address computed from 24 structural
+counts of its statement. Read back exactly <!--figure:lean-declarations-->9,845<!--/figure-->/<!--figure:lean-declarations-->9,845<!--/figure--> with 0 coordinate errors;
 3989 distinct addresses, and the quantiser adds no conflation of its own;
 nearest-by-address shares a file 817 times against 35 for a SHA-256 control and
 29 for a seeded reshuffle, with chance at ≈ 0.80 %. `report lean`.
@@ -1473,8 +1492,8 @@ twenty questions rather than three samples. `tools oracle`. Write-up:
 **The field surface, and what it was worth.** `runtime/fields.py` answers one
 named field of one named row — `field atomic_weight_u of carbon` — over
 <!--figure:fieldsurface-tables-->14<!--/figure--> declared tables holding
-<!--figure:fieldsurface-rows-->20,270<!--/figure--> rows and
-<!--figure:fieldsurface-pairs-->115,567<!--/figure--> addressable `(row,
+<!--figure:fieldsurface-rows-->21,067<!--/figure--> rows and
+<!--figure:fieldsurface-pairs-->119,980<!--/figure--> addressable `(row,
 field)` pairs: the element and molecule source rows, one table per register's
 carrier attributes, the Lean address book, the package's own top-level
 definitions, and a registry of declared zero-argument functions whose returned
@@ -1538,6 +1557,27 @@ run it folds <!--figure:extremum-answered-->4<!--/figure--> and refuses
 <!--figure:extremum-refused-->4<!--/figure-->, every one as declared.
 `tools extremum`. Write-up:
 [`COLUMN_EXTREMUM_STUDY.md`](studies/COLUMN_EXTREMUM_STUDY.md).
+
+**The decision about a dynamical case.** `reasoning/dynamics_read.py` answers
+a question about one of the supplied exact-arithmetic battery's four dynamical
+domains — `gradient descent`, `logistic orbit`, `diffused field`,
+`replicator` — by building the case out of the numbers the question wrote and
+asking the exact engine's own predicate: the `dynamics` query kind.
+`is the gradient descent with eta = 2.5 and a = 1 convergent, divergent or
+marginal?` answers **divergent**, because `1 - eta*a = -1.5` exactly and
+`|1 - eta*a| > 1`; the logistic question answers from the rising denominators
+of the orbit, one step per two bits of the cap, and names the step the cap
+ends the branch; the diffusion question answers the telescoping sum the
+correction adds; the replicator question answers the odds law's positivity at
+every step. **Nothing is looked up by case name** — `eta = 0.4, a = 3` is
+convergent and `eta = 0.25, a = 8` is marginal, and neither is a case the
+battery holds — which is why `report dynamics` re-reads eight decisions, four
+of them parameter sets the battery never ran, and gets eight distinct answers.
+The question that names too little is refused rather than defaulted: an
+omitted `eta` is not `eta = 2`. The nine decisions of `EXACT_ARITHMETIC_STUDY`
+§4 come out 9 of 9 certified, the binary64 control right once; the measurement
+is §8 and the kind is §9. Write-up:
+[`EXACT_ARITHMETIC_STUDY.md`](studies/EXACT_ARITHMETIC_STUDY.md).
 
 **The scales, written down.** `reasoning/scale_conversion.py` holds the
 declared table the two operations above did not have: one row per scale,
@@ -1670,7 +1710,7 @@ units reach `PROJECT_DIRECTIVES.md` (120 before Phase 78; see
 [`studies/ITERATION_COST_STUDY.md`](studies/ITERATION_COST_STUDY.md) §5g).
 
 The seven instruments in the ledger beside the
-<!--figure:test-files-->264 test files<!--/figure--> are `lean-build`,
+<!--figure:test-files-->287 test files<!--/figure--> are `lean-build`,
 `lean-sorry-free`, `capabilities`, `benchmarks`, `evaluation`, `replay` and
 `figures`. `replay` (Phase 174) is the evaluation's replay gate of Phase 171,
 column 3 run for every case expected answered, so the close runs it when what
@@ -1728,7 +1768,7 @@ rg -n 'sorry|admit' -g '*.lean' glm_lean             # expect nothing
 PYTHONPATH=src GLM_EXHAUSTIVE=1 python3 -m pytest src/glm_universal/tests -q
 PYTHONPATH=src python3 -m glm_universal.capabilities           # 33 probes
 PYTHONPATH=src python3 -m glm_universal.benchmarks             # 5 suites
-PYTHONPATH=src python3 -m glm_universal.evaluation --jobs 8    # <!--figure:evaluation-cases-->237 CLI cases<!--/figure-->
+PYTHONPATH=src python3 -m glm_universal.evaluation --jobs 8    # <!--figure:evaluation-cases-->245 CLI cases<!--/figure-->
 PYTHONPATH=src python3 -m glm_universal.figures --write        # regenerate FIGURES.md
 PYTHONPATH=src python3 -m glm_universal.corpus --refresh       # every derived artefact
 PYTHONPATH=src python3 -m glm_universal.corpus --check          # exit 1 on any drift

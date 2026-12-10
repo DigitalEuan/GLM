@@ -35,6 +35,11 @@ Both halves are **computed, not listed**:
 So a new study with a cache, or a renamed sub-command, cannot leave a stale
 figure with no way to find it.
 
+*Last altered 7 December 2026 (a cache may name its own re-take command in a
+module constant ``RETAKE``, read by ``declared_commands``; ``machine_reading_frozen``
+names the module CLI that writes one part at a time, so the census no longer
+reports it unreachable and the gate can pass).*
+
 *Last altered 31 October 2026 (repository check): usage commands rewritten to start from the repository root (``PYTHONPATH=src``).*
 """
 
@@ -66,6 +71,7 @@ __all__ = [
     "cache_states",
     "cached_modules",
     "commands_by_module",
+    "declared_commands",
     "module_path",
 ]
 
@@ -101,6 +107,31 @@ def cached_modules() -> Tuple[str, ...]:
             out.append(path.stem if directory == REASONING
                        else f"{directory.name}.{path.stem}")
     return tuple(out)
+
+
+def _module(name: str):
+    """The module a cache name stands for."""
+    return importlib.import_module(
+        f"glm_universal.{name}" if "." in name
+        else f"glm_universal.reasoning.{name}")
+
+
+def declared_commands() -> Dict[str, str]:
+    """``module -> the command it names for itself``.
+
+    A cache need not be re-taken by a ``tools`` sub-command: one that takes its
+    figures one part at a time, or that is a module's own baseline, names its
+    entry point in a module constant ``RETAKE``.  The census reads it in
+    preference to reporting the cache unreachable, so every cache still names
+    one command a session can run (D16: the check reports the cost, it does
+    not pay it).
+    """
+    out: Dict[str, str] = {}
+    for name in cached_modules():
+        declared = getattr(_module(name), "RETAKE", None)
+        if isinstance(declared, str) and declared:
+            out[name] = declared
+    return out
 
 
 def module_path(name: str) -> Path:
@@ -228,6 +259,7 @@ def cache_states() -> Tuple[Dict[str, object], ...]:
         except Exception:  # pragma: no cover - a cache that cannot be read
             fresh = False
         command = commands.get(name)
+        declared = getattr(module, "RETAKE", None)
         drift_of = getattr(module, "corpus_drift", None)
         try:
             drift = bool(drift_of()) if callable(drift_of) else False
@@ -239,7 +271,9 @@ def cache_states() -> Tuple[Dict[str, object], ...]:
             "drift": drift,
             "command": command,
             "retake": (f"PYTHONPATH=src python3 -m glm_universal.tools "
-                       f"{command} --write" if command else None),
+                       f"{command} --write" if command
+                       else (declared if isinstance(declared, str)
+                             and declared else None)),
         })
     return tuple(rows)
 
@@ -249,7 +283,7 @@ def cache_census() -> Dict[str, object]:
     rows = cache_states()
     stale = tuple(row for row in rows if not row["fresh"])
     unreachable = tuple(row["module"] for row in rows
-                        if row["command"] is None)
+                        if row["retake"] is None)
     return {
         "caches": len(rows),
         "fresh": len(rows) - len(stale),

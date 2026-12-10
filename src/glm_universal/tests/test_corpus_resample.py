@@ -4,11 +4,17 @@ in ``studies/CORPUS_RESAMPLE_STUDY.md`` before the module existed.
 
 The census-sized figures are read from the stored measurements when they are
 current (``tools corpus-resample --write``), and re-taken otherwise.
+
+*Last altered 9 December 2026 (the census is taken in slices: five tests for
+the slice store; one of them takes a slice of three queries in a scratch
+directory and checks it against the live rows).*
 """
 
 from __future__ import annotations
 
+import json
 import unittest
+from array import array
 from fractions import Fraction
 from pathlib import Path
 
@@ -132,6 +138,86 @@ class TestTheMarks(unittest.TestCase):
             for mode, v in verdicts[rid].items():
                 with self.subTest(reading=rid, mode=mode):
                     self.assertNotEqual("effect", v["verdict"])
+
+
+class TestTheCensusInPieces(unittest.TestCase):
+    """The census is stored in slices while it is taken.
+
+    The store is a cache, not a second definition: a slice holds the rows a
+    single unsliced pass would have computed, in the same order, and a slice
+    taken under another shape is refused rather than read.
+    """
+
+    def test_a_slice_round_trips(self):
+        blocks = {mode: {scheme: array("H", range(6))
+                         for scheme in crs.SCHEMES}
+                  for mode in crs.MODES}
+        back = crs._unslice(crs._slice_bytes(blocks))
+        for mode in crs.MODES:
+            for scheme in crs.SCHEMES:
+                with self.subTest(mode=mode, scheme=scheme):
+                    self.assertEqual(list(blocks[mode][scheme]),
+                                     list(back[mode][scheme]))
+
+    def test_a_slice_taken_under_another_shape_is_refused(self):
+        blocks = {mode: {scheme: array("H", range(3))
+                         for scheme in crs.SCHEMES}
+                  for mode in crs.MODES}
+        head, sep, rest = crs._slice_bytes(blocks).partition(b"\n")
+        header = json.loads(head.decode("utf-8"))
+        header["schemes"] = list(crs.SCHEMES[:-1])
+        broken = json.dumps(header).encode("utf-8") + sep + rest
+        with self.assertRaises(ValueError):
+            crs._unslice(broken)
+
+    def test_the_slices_cover_every_query_once(self):
+        for count in (0, 1, crs.SLICE_ROWS, crs.SLICE_ROWS + 1,
+                      3 * crs.SLICE_ROWS):
+            starts = crs._starts(count)
+            covered = sum(min(crs.SLICE_ROWS, count - start) for start in starts)
+            with self.subTest(count=count):
+                self.assertEqual(count, covered)
+
+    def test_the_slice_size_is_the_callers(self):
+        """`--rows` names how many queries a slice holds (10 December 2026)."""
+        self.assertEqual((0, 25, 50), crs._starts(60, 25))
+        covered = sum(min(25, 60 - start) for start in crs._starts(60, 25))
+        self.assertEqual(60, covered)
+        with self.assertRaises(ValueError):
+            crs._starts(10, 0)
+
+    def test_the_store_is_a_cache_beside_the_inputs(self):
+        self.assertEqual("corpus_resample_census", crs.CENSUS_DIR.name)
+        self.assertEqual("_derived", crs.CENSUS_DIR.parent.name)
+
+    def test_a_stored_slice_holds_what_the_row_computes(self):
+        """Three queries, both modes: the stored slice is the rows a pass gives.
+
+        The store is a cache, so this is its one claim -- a slice read back is
+        the rows the census would have computed, name for name and order for
+        order -- and it is checked against the live rows rather than assumed.
+        """
+        import tempfile
+        from unittest import mock
+        names = crs._names()
+        queries = tuple(n for n in names if rt.relatives(n))
+        taken = queries[:3]
+        self.assertEqual(3, len(taken))
+        with tempfile.TemporaryDirectory() as scratch:
+            with mock.patch.object(crs, "CENSUS_DIR", Path(scratch)):
+                crs._take_slice(names, queries, 0, len(taken))
+                top = crs.depth()
+                blocks = crs._read_slice(0, len(taken), top)
+                for i, query in enumerate(taken):
+                    for mode in crs.MODES:
+                        live = crs._query_row((query, mode, None))
+                        for scheme in crs.SCHEMES:
+                            with self.subTest(query=query, mode=mode,
+                                              scheme=scheme):
+                                stored = [names[j] for j in
+                                          blocks[mode][scheme][i * top:
+                                                               (i + 1) * top]]
+                                self.assertEqual(list(live[scheme]), stored)
 
 
 class TestTheLeanFile(unittest.TestCase):

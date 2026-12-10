@@ -1,0 +1,120 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 7 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: 41 of 41 round trips, 16 of 16 interior reads, and 9 of 9 expressions agreeing while
+  the left-to-right control separates 3.
+directives:
+- D7
+- D21
+- D22
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - corpus/lean_deliveries.py
+  - lean_check.py
+  - reasoning/lean_address.py
+  - reasoning/machine_reading_frozen.py
+  - reasoning/meta_evidence.py
+  - reasoning/salvage_second.py
+  - reasoning/spatial_arithmetic.py
+  - runtime/parser.py
+  - runtime/session.py
+  - runtime/tct_engine.py
+  - runtime/toolbox.py
+  - tools.py
+  lean:
+  - AxiomAuditAll
+  - Cube/HexTiles
+  - Cube/Stabiliser
+  - Cube/Surface
+  - SeedLayers
+  - SpatialArithmetic
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: SPATIAL_ARITHMETIC_STUDY.md
+  test:
+  - test_axiom_guard.py
+  - test_dates.py
+  - test_exactness.py
+  - test_lean_address.py
+  - test_lean_deliveries.py
+  - test_query_escalation.py
+  - test_session.py
+  - test_spatial_arithmetic.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: SPATIAL_ARITHMETIC_STUDY
+junctions: []
+last_altered: 4 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - I1
+  - I2
+  - I3
+  - I4
+  - I5
+  - I6
+  met:
+  - I1
+  - I2
+  - I3
+  - I4
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: Does the supplied item `spatial_arithmetic_study` help the GLM as it offers, once its tests
+  pass, its finite claims are proved in Lean and its help is measured?
+recomputed_by: (hand-written argument; nothing to recompute)
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 0-what-this-document-is
+  heading: 0. What this document is
+- anchor: 1-what-the-item-offers-and-what-is-taken-from-it
+  heading: 1. What the item offers, and what is taken from it
+- anchor: 2-the-questions
+  heading: 2. The questions
+- anchor: 3-the-marks-declared-before-the-code
+  heading: 3. The marks, declared before the code
+- anchor: 4-controls
+  heading: 4. Controls
+- anchor: 5-lean-obligations
+  heading: 5. Lean obligations
+- anchor: 6-what-this-round-does-not-do
+  heading: 6. What this round does not do
+- anchor: 7-files
+  heading: 7. Files
+- anchor: 8-the-measurement
+  heading: 8. The measurement
+- anchor: 9-the-readings
+  heading: 9. The readings
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: Spatial Arithmetic — the encoding, the operator channel and the precedence claim
+verdict: 'measured: six marks are read in §9 — I1 to I4 met, I5 written and statically checked with its
+  build record owed, I6 read on the declared scope and not claimed — the review cut two of §4''s declarations,
+  the flat copy of the Cube surface layer is retired so that every Lean name has one definition, and the
+  help is zero.'
+wobble_deps: []

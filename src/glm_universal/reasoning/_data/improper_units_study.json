@@ -7,7 +7,7 @@
  ],
  "lean": {
   "declared": 9,
-  "held": true,
+  "held": false,
   "sorry": 0,
   "theorems": 9
  },
@@ -49,7 +49,7 @@
   "thomas",
   "lorentz_units"
  ],
- "source_digest": "9cf4b089db3440547d1d2f9364ea3c40d627e4750503ac34df209fabdadec9cd",
+ "source_digest": "c64ccb12a7816db7e24c9d71ab7cdca99104b731420084b48330fb56cf0d1527",
  "synthetic": {
   "by_demos": {
    "1": {

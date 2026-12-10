@@ -21,6 +21,10 @@ Everything here reads the snapshot ``_data/document_tree_frozen.json``, never
 the live documents.  Integers, masks and :class:`~fractions.Fraction` only
 (D7); no random source.  The Lean half is
 ``RequestProject/GLM/DocumentTree.lean``.
+
+*Last altered 10 December 2026 (``freeze`` reads the address book's own
+verdict, so a stale book is refused with the reason and the repairing command
+instead of a ``KeyError`` naming one section).*
 """
 
 from __future__ import annotations
@@ -87,13 +91,23 @@ def _canonical(units: Sequence[Mapping[str, object]]) -> str:
 
 
 def freeze(path: Optional[Path] = None) -> Path:
-    """Take the snapshot from the live corpus.  Refuses a stale address book."""
+    """Take the snapshot from the live corpus.  Refuses a stale address book.
+
+    The book's own verdict is read, not the shape of what it returned: a book
+    that is present but describes an earlier corpus answers for the sections
+    it holds and is silent about the ones added since, so freezing from it
+    failed with a ``KeyError`` naming a section rather than with the reason.
+    A stale or absent book now stops the freeze and names the command that
+    repairs it (10 December 2026).
+    """
     from ..corpus import address as ca
+    state = ca.cache_state()
+    if not state["fresh"]:
+        raise RuntimeError(
+            f"the document address book is {state['verdict']}: run "
+            "`python3 -m glm_universal.corpus --write` before freezing")
     lexical = ca.addresses("lexical")
     structural = ca.addresses("structural")
-    if not lexical or not structural:
-        raise RuntimeError("the document address book is stale: run "
-                           "`corpus --refresh` before freezing")
     vectors = ca.vector_table()
     members: Dict[str, List[str]] = {}
     for unit in ca.units():

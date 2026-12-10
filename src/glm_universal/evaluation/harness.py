@@ -30,6 +30,8 @@ outcome is one of
 divided by the number of cases, so a run that is right about everything scores
 ``1`` and a run that is confidently wrong about everything scores ``-1``.
 
+*Last altered 6 December 2026 (the machine-reading round: :data:`MEMORY_HEAVY` -- the corpus-knowledge cases run one at a time, after the parallel batch, because each holds the corpus's count cache and four at once were killed by the kernel; `studies/MACHINE_READING_STUDY.md` §4.2).*
+
 *Last altered 14 November 2026 (Phase 188: ``default_jobs`` -- the default worker count is the machine's usable CPUs, capped at 8; `studies/ITERATION_LANE_STUDY.md`).*
 """
 
@@ -235,15 +237,38 @@ def run_case(case: EvalCase, timeout: int = 300) -> CaseResult:
         stopped_at=stopped, milliseconds=milliseconds)
 
 
+#: The cases that may not run beside each other.  Every case is its own
+#: process, and the corpus-knowledge ones each load the corpus's count cache --
+#: 290 MB on 6 December 2026 -- so four of them at once were killed by the
+#: kernel (return code -9, no answer, no error text) and a fifth, started on a
+#: cold cache, spent two minutes rebuilding it beside three others that were
+#: rebuilding it too.  They run one at a time, after the parallel batch, and
+#: the order of the returned results is the order of the cases asked.
+MEMORY_HEAVY: Tuple[str, ...] = ("corpus",)
+
+
+def memory_heavy(case: EvalCase) -> bool:
+    """Whether a case holds the corpus's count cache while it runs."""
+    return any(case.id.startswith(prefix) for prefix in MEMORY_HEAVY)
+
+
 def run_all(cases: Sequence[EvalCase] = CASES, jobs: Optional[int] = None,
             timeout: int = 300) -> Tuple[CaseResult, ...]:
     """Run every case, in parallel processes, and return the results in order."""
     if jobs is None:
         jobs = default_jobs()
-    if jobs <= 1:
+    heavy = [case for case in cases if memory_heavy(case)]
+    light = [case for case in cases if not memory_heavy(case)]
+    if jobs <= 1 or not light:
         return tuple(run_case(case, timeout) for case in cases)
+    done: Dict[str, CaseResult] = {}
     with ThreadPoolExecutor(max_workers=jobs) as pool:
-        return tuple(pool.map(lambda c: run_case(c, timeout), cases))
+        for case, result in zip(
+                light, pool.map(lambda c: run_case(c, timeout), light)):
+            done[case.id] = result
+    for case in heavy:
+        done[case.id] = run_case(case, timeout)
+    return tuple(done[case.id] for case in cases)
 
 
 def evaluation_report(cases: Sequence[EvalCase] = CASES,

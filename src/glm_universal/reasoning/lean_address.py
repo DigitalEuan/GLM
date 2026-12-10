@@ -897,6 +897,23 @@ def features_of(decl: Declaration, cites: int = 0, cited_by: int = 0
     return tuple(_clamp(v) for v in vector)
 
 
+def feature_vectors() -> Dict[str, Tuple[int, ...]]:
+    """The feature vector of every declaration the tree holds, from the tree.
+
+    The citation counts are the current graph's; a declaration the graph does
+    not name is cited 0 times and cites 0, which is what the graph says about
+    it rather than an error.
+    """
+    graph = citation_graph()
+    fan_out: Dict[str, int] = {name: 0 for name in graph}
+    for targets in graph.values():
+        for target in targets:
+            fan_out[target] = fan_out.get(target, 0) + 1
+    return {d.name: features_of(d, len(graph.get(d.name, ())),
+                                fan_out.get(d.name, 0))
+            for d in declarations()}
+
+
 @memo
 def feature_table() -> Dict[str, Tuple[int, ...]]:
     """Every declaration's feature vector, citation counts included.
@@ -905,17 +922,22 @@ def feature_table() -> Dict[str, Tuple[int, ...]]:
     path that only needs the vectors does not walk the development.  Falls
     back to recomputing from the tree when no book (or no stored features)
     is available.
+
+    *Last altered 4 December 2026 (the agent-development round):* the stored
+    table is served only when its names **are** the tree's declarations.  It
+    is keyed by declaration name, so a Lean file added or removed since the
+    book was written makes it a table of a different tree -- and reusing it
+    is what raised ``KeyError: 'GLM.AdversarialDialogue.HeadSet'`` in
+    ``corpus --refresh`` on a tree where that file had returned and the
+    ``GLM.CentWheels.Supplied.W21_*`` declarations had gone.  A stored result
+    is reused only where it describes what it is reused for (D4).
     """
     stored = _lb.features()
     if stored:
-        return {name: tuple(vec) for name, vec in stored.items()}
-    graph = citation_graph()
-    fan_out: Dict[str, int] = {name: 0 for name in graph}
-    for source, targets in graph.items():
-        for target in targets:
-            fan_out[target] = fan_out.get(target, 0) + 1
-    return {d.name: features_of(d, len(graph[d.name]), fan_out[d.name])
-            for d in declarations()}
+        names = {d.name for d in declarations()}
+        if set(stored) == names:
+            return {name: tuple(vec) for name, vec in stored.items()}
+    return feature_vectors()
 
 
 # ===========================================================================

@@ -76,6 +76,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from .. import integrity
+from . import declared_causes as dc
 from . import timed_question as tq
 
 __all__ = [
@@ -147,15 +148,9 @@ NEW_CASES: Tuple[str, ...] = (
     "nearest-tie-question", "nearest-tie-reply", "nearest-tie-confirmed",
     "nearest-tie-contradicted", "nearest-tie-no-tie")
 
-#: The tree causes the F1 frozen-path mark declares (mirrors
-#: ``answering_question.TREE_CAUSES``).
-TREE_CAUSES: Dict[str, str] = {
-    "report-lean": "the tree: the Lean declaration count, measured live",
-    "report-retrieval": "the tree: the address-book index over the Lean declarations",
-    "report-relay": "the tree: the stack relay's strides are drawn from the Lean declarations",
-    "report-anonymous": "the tree: the anonymous register's queries are the relay's strides",
-    "report-generated": "the tree: the overlay's stored bytes, measured live",
-}
+#: The tree causes the F1 frozen-path mark declares, from the one place they
+#: are declared (:mod:`glm_universal.reasoning.declared_causes`, D21).
+TREE_CAUSES: Dict[str, str] = dc.tree_causes()
 
 #: The junction causes the F1 mark declares (Phase 150 entry).
 JUNCTION_CAUSES: Dict[str, str] = {

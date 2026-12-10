@@ -1,0 +1,308 @@
+# The work register (glm-work/v1) -- the open work, machine-readable.
+#
+# Created 4 December 2026 (the agent-development round).
+#
+# This file is the join between the two faces the repository already had:
+# STATUS.md §2.1 says what is open, in prose, and studies/*.yaml says what each
+# study found.  Neither is a place a session can read in one command.  A row
+# here names one open line, the studies that state it, and what is next.
+#
+# Rules kept by `python3 -m glm_universal.tools brief --check`:
+#
+# * every §2.1 item of STATUS.md has a row here, and every row with
+#   `section: "2.1"` has its title in §2.1 -- taking a line means deleting it
+#   in both places in the same edit (DIRECTIVE D1);
+# * every study named here has a manifest in studies/;
+# * `stage` is one of: ready (a round can take it now), ongoing (a standing
+#   programme worked phase by phase), blocked-owner (needs the owner's machine
+#   or decision), parked (the owner set it aside), measured (done, awaiting the
+#   close), done.
+#
+# `waiting` lists what a session here cannot do for itself (§2.3 of STATUS.md);
+# it is reported first because a round that plans around it does not stall.
+#
+# Also 6 December 2026 (the machine-reading round's first step: line 2 names
+# MACHINE_READING_STUDY, whose pre-registration and frozen path are §3-§4 of
+# it).
+#
+# Also 7 December 2026 (the same round's eighth step: the §5e repair -- the three
+# measurement modules off the Lean development at the cause (the session a
+# required argument of the six reports, runtime/__init__ lazy, TASKS hoisted to
+# constants), and §5a re-measured at a median of 229, a worst of 238 and an
+# excess of 101; the corpus gate still stands behind the thirty stale
+# measurement caches, machine_reading_frozen and the cost-planner block).
+#
+# Last altered 7 December 2026 (the §5e repair: the three measurement modules
+# off the Lean development, §5a at 229 / 238 / 101).
+#
+# Last altered 7 December 2026 (the machine-reading row: M2 settled as M2′ and
+# M4 and M5 read under the supplied rule as well as the declared one).
+#
+# Also 7 December 2026 (the same round: line 2 records the intake's next gate,
+# `lean-none` against CONVERSATION_LICENSING_STUDY, and the item at Lean
+# written; then the same round's second half: the item's two open parts settled
+# — licensing absorbed, the proposer closed — the item filed in done/, and the
+# next ToDo item triaged; then that item's study drafted, its baseline taken and
+# the item at tested).
+#
+# Also 7 December 2026 (the same round's fourth step: the five failures of
+# tests/test_lean_address.py cleared -- the flat Cube surface layer retired (128
+# names had two definitions), the citation scan taught to join a name split
+# across a line break, LEAN_ADDRESS_STUDY.md's block re-measured at 9,723
+# declarations -- so I6 is read on the declared scope, still unclaimed
+# package-wide while 30 measurement caches stand stale).
+#
+# Also 7 December 2026 (the same round's fourth step: line 2 records the
+# projection-check round -- the exact layer check written over the package's
+# frame operators, M3 and M4 read and met, and the byte identity stated as a
+# digest match rather than asserted).
+#
+# Also 7 December 2026 (the same round's fifth step: that item is wrapped up --
+# its stale test pins brought level, its module read again and what could be cut
+# cut, `advance lean_verified`, `intake use` through `tool layer`, `accept` with
+# the study's own criterion and result, and `advance measured` then `absorbed`
+# into `reasoning/frame_layers`, filed in done/). Then the next ToDo item is
+# taken: `spatial_arithmetic_study` triaged, its pre-registration fixed
+# (SPATIAL_ARITHMETIC_STUDY, six marks declared before any code), its baseline
+# taken in a scratch copy and its own test named and passing, so it stands at
+# *tested*. The intake's item-test scratch copy now copies a link as a link --
+# this item carries one that dangles -- so that the test could run without a
+# supplied file being touched).
+#
+# Also 7 December 2026 (the same round's sixth step: the absorbed item's
+# acceptance record carries the clean prose reading instead of the squashed
+# table -- the study says what the numbers are in a sentence, and the ledger
+# quotes that sentence -- and the dangling-link copy is covered by a test in
+# tests/test_intake.py. Then `spatial_arithmetic_study`'s I2 to I4 are read:
+# reasoning/spatial_arithmetic.py holds the bijection on 41 values, the
+# threshold reading (16 of 16 interior reads, ties to the even neighbour) and
+# the precedence check (9 of 9 agreeing, 3 of 9 separated by the left-to-right
+# control, 4 of 4 placement controls), declared measurement-only in the wiring
+# census because the round installs no surface; 15 tests, the manifest's marks
+# moved to met [I1..I4] and the ledger's next step says what is open).
+#
+# Also 7 December 2026 (the same round's seventh step, a cleanup: the three
+# reasoning modules the wiring census still listed as undeclared --
+# exact_arithmetic_study, machine_reading_frozen and trajectory_licensing --
+# are declared measurement-only with the reason each one's own study gives, so
+# `tool wiring` answers instead of refusing and its English route (already in
+# TOOL_PHRASES) now reaches it; tests/test_connected_two.py passes whole. Then
+# I5: §4 of RequestProject/GLM/SpatialArithmetic.lean added -- the final
+# script's ratio table 3 to 6, its ordering, the radius-free reading and the
+# precedence with its control -- the encoding claim being already in the file
+# from an earlier round; lean_check OK and the file already in AxiomAuditAll;
+# the build record stays the owner's, and the record notes the one step of
+# drift between that file's clearance table (4 to 7) and the final script's
+# ratio table (3 to 6)).
+#
+# Also 7 December 2026 (the same round's eighth step: I6 settled -- the
+# regression gate run on the scope the study declares, 174 passed, 1 skipped,
+# 0 failed, with the five pre-existing failures of test_dates and test_exactness
+# named rather than waved through, so the mark is read and not claimed while
+# they stand -- and the item advanced tested -> Lean written on lean_check OK;
+# then the next ToDo item prepared: squares_in_squares triaged, its kind
+# corrected to 'code' (the ledger's own vocabulary; 'working project' was not a
+# kind and blocked its gate) and its next step rewritten to a baseline from its
+# own verifier, with the two drifts named -- SQUARES_IN_SQUARES_STATE is not in
+# this tree's STATUS.md, and its historical run scripts still point at
+# /home/z/my-project).
+#
+# Also 7 December 2026 (the round's ninth step: the review and the repair).
+# Read with fresh eyes, §4 of SpatialArithmetic.lean was cut from six
+# declarations to four: `ratio_at_any_radius` was no §5 obligation and its
+# docstring claimed a geometry the identity does not show; `twoPass_is_standard`
+# was `rfl`, a restatement of the definition; and `twoPass` read `a * b + c`
+# while its docstring said `1 + 2 × 3`, so it now reads `a + b * c` and
+# `readings_separate` proves 7 against the control's 9. The intake
+# dangling-link test and the four census declarations stay: each pins a real
+# fix or is forced by the wiring gate. Then the five failures the previous
+# reading named were fixed at their causes -- the dates pair by rewording a
+# sentence in test_lean_address.py whose `Created` made the tool read the
+# stored table as the file's creation, the exactness three by taking three
+# modules' digests from integrity.file_digest instead of their own `hashlib`
+# (D21), the values unchanged -- and the gate re-ran at 195 passed, 1 skipped,
+# exactness 27 of 27. I6 is still not claimed: tests/test_lean_address.py holds
+# five pre-existing failures (128 names declared twice across Cube/Surface.lean
+# and CubeSurface.lean, the citation scanner reading names split across a line
+# break, and LEAN_ADDRESS_STUDY.md's generated block waiting on corpus
+# --refresh), which the ledger's next step names with their repairs.
+
+# Also 9 December 2026 (the corpus census in pieces, and the development gate).
+# `corpus_resample`'s census is 9,723 queries at depth 340, which no command
+# here can hold open: it is now taken in slices of 1,200 queries
+# (`tools corpus-resample --parts census`, one slice per call, resumed from the
+# store under `_derived/corpus_resample_census/`, dropped when the measurement
+# is written), and the rows are stored rather than the tallies, so no figure
+# depends on where the census was cut (CORPUS_RESAMPLE_STUDY.md §8).
+# `corpus --check --develop` is the development gate: a stale measurement cache
+# is reported with its re-take command and the pass ends `deferred` with exit
+# 3, a stale derived artefact is named as "the documents were not compared",
+# and neither is ever recorded as a pass; the release gate `--check --all` is
+# unchanged (CORPUS_RESAMPLE_STUDY.md §9). The order this imposes: the
+# `corpus_resample` measurement must be re-taken before `evidence_model` and
+# `evidence_in_use`, both of which quote `_data/corpus_resample.json`.
+
+# Also 10 December 2026 (the corpus sweep: `corpus --refresh` rebuilt the Lean
+# address book, the lexical book, the document book and the Lean measurements;
+# `document-tree`, `budget-reading` and `machine_reading_frozen` were re-taken
+# and are current; nine studies' tier-0 contracts were repaired and
+# `document_tree.freeze` now refuses a stale book instead of raising a KeyError,
+# and `planner.in_worker` keeps a pool worker from opening a pool of its own, so
+# the stale sandbox-planner report can be regenerated (`GLM_PLANNER_JOBS=1` is
+# the same reading from the other side).
+# The census did not close: one slice of 1,200 queries ran 33 minutes without
+# finishing on this 4-CPU workspace, where its note records about ten, so
+# `corpus_resample` and the two evidence censuses stay stale and the gate stays
+# not current. Row 7 carries the measured cost and the resume command.)
+
+schema: glm-work/v1
+last_altered: 10 December 2026
+
+items:
+
+  - id: repository-check
+    marker: "0"
+    title: "repository check and fix"
+    section: "2.1"
+    stage: blocked-owner
+    studies: [INTAKE_PIPELINE_STUDY]
+    read: "STATUS.md §2.1 item 0, §1b; studies/INTAKE_PIPELINE_STUDY.md"
+    next: "Its remainder is the owner's Lean build and the intake items waiting on it; nothing here can move it further."
+
+  - id: platform
+    marker: "0a"
+    title: "The platform round of 13 November 2026 — the plan this repository is worked to"
+    section: "2.1"
+    stage: ongoing
+    studies: [ITERATION_LANE_STUDY, CHAT_SURFACE_STUDY]
+    read: "STATUS.md §2.1 item 0a (the seven-phase table); studies/ITERATION_LANE_STUDY.md"
+    next: "P4 (intake) and P5 (the chat surface: the carriers the evaluation's questions name) are the open phases; P2 waits on the owner's Lean build."
+
+  - id: ties
+    marker: "1"
+    title: "The question at the other three ties"
+    section: "2.1"
+    stage: parked
+    studies: [NEAREST_QUESTION_STUDY, ANSWERING_QUESTION_STUDY]
+    read: "NEAREST_QUESTION_STUDY.md §7.4; ANSWERING_QUESTION_STUDY.md §7.5"
+    next: "The owner postponed it until more ties accumulate or a higher mechanism carries them."
+
+  - id: machine-reading
+    marker: "2"
+    title: "The machine's reading, the rest"
+    section: "2.1"
+    stage: ready
+    studies: [MACHINE_READING_STUDY, TOOL_MACHINE_STUDY, FOLD_MACHINE_STUDY, LEECH_SHELLS_STUDY, LEECH_KISSING_STUDY, LEECH_SHELL_COUNT_STUDY, PI_MACHINE_STUDY, CONVERSATION_LICENSING_STUDY]
+    read: "MACHINE_READING_STUDY.md §3-§4; TOOL_MACHINE_STUDY.md §7.4; FOLD_MACHINE_STUDY.md §7.4; LEECH_SHELLS_STUDY.md §7.3; LEECH_SHELL_COUNT_STUDY.md §7.3"
+    next: "this round is complete (L1 to L3 taken, M1 to M6 read: the frozen 245 re-asked twice, 245 identical both times, 0 moved; the perturbation moves one line and one member) and the next item is taken: `conversation_experiment`'s two open parts are declared in CONVERSATION_LICENSING_STUDY.md §2 (M1 to M5, M1 first) with its baseline in §3, taken before any code; M1 to M5 are taken (7 December 2026: 7 chains, 4 demoted with one cause each, 3 untouched; the control byte-identical on 3 of 3 chains; M2's *exactly* clause refuted on `mixed:2`, amendment proposed in §5 and not applied; 3 answers given up, each naming its step; the proposer 2 admitted of 4, both admissions the transition's own source, and a two-renderings bug found and fixed). The M2 amendment is settled in §5 as M2′ — every demotion has a stated cause, 5 demotions with 0 unstated, M2 kept missed as measured — and M2 is re-read against it; M4 and M5 are read under the supplied proposer's own nearest-held rule as well as the declared midpoint-exact one, both readings in §6, and neither yields a new carrier. The licensing part's intake gate is passed: `tests/test_trajectory_licensing.py` is named in the ledger and `intake advance conversation_experiment` moved the item study_drafted -> tested (7 December 2026, 20 passed), with the stage and the study reference recorded in INTAKE.yaml. The two Lean stages are then settled: `intake lean-none conversation_experiment --study CONVERSATION_LICENSING_STUDY` (7 December 2026) records that neither open part states a finite claim to prove — the study's §8 says the round claims no Lean obligation and the two parts add none — so the Lean stages pass as owed nothing, and `intake advance conversation_experiment lean_written` moved the item tested -> Lean written. Next: both parts are settled (7 December 2026): the licensing part is absorbed and the missing-node proposer closed. `intake use` ran its read-out through the package (5 demotions, 0 unstated, 3 answers given up, 0 unnamed), `accept` recorded the criterion and result quoted from CONVERSATION_LICENSING_STUDY, and `advance` took the item Lean written -> measured -> absorbed with `reasoning/trajectory_licensing.py` and its 20 tests in the tree; the proposer's claim is refuted under both rules (0 new carriers), so it is closed. The eight supplied scripts were re-run before that: five exit 0, three (v3 to v5) stop at the author's `/home/z`, so the ledger's tests are narrowed to the licensing test and the stop is recorded in §10. The next intake is readied — `pi_phi_e_deepdive_results` triaged from received (kind Lean) — and then taken (7 December 2026): its study is drafted as PI_PHI_E_DEEPDIVE_RESULTS_STUDY with four marks declared (the refined 196-check script, the self-test the item does carry, the projection constraint as an exact check over the package's frame operators, and the help with its control), and its baseline is taken: the archived 5.4.0 script reports 143 checks and 0 failed, `--audit` is unrecognized, and `scripts/` holds only a README, so the refined audit layer the README describes is missing from the item. Its own test (`item:archive/data/ubp_unified_v5.py --test`) is named and `intake advance` moved it study drafted -> tested. That decision is recorded on 7 December 2026: `intake lean-none pi_phi_e_deepdive_results --study PI_PHI_E_DEEPDIVE_RESULTS_STUDY` stores the reason (no Lean obligation of this round: M3 measured in the package's exact arithmetic, the item's Lean tree the owner's build to verify) and `intake advance` moved the item tested -> Lean written. The file supplied with the round was then run beside the archived one, each in its own scratch copy: it is byte for byte the item's own 5.4.0 (168,572 bytes, sha256 f02fccf8...), so `--test` reports 143 passed and 0 failed while `--audit` and `--evidence` are unrecognized arguments -- M1 is missed and M2 is met in PI_PHI_E_DEEPDIVE_RESULTS_STUDY (§8 the two runs, §9 the readings). The projection-check round is then taken (7 December 2026): `reasoning/frame_layers.py` writes the exact M3 check over the package's eight frame-operator families, every member built by `frame_operators.apply` and read in `Fraction` arithmetic -- 23 members, 11 of finite order with orders 1, 2 and 4, a character value that is an integer on every one of the 11, 0 non-integer values, π, e and φ refused on all 23, and φ admitted at the rotation of order ten, where the module verifies ζ¹⁰ = 1 and ζ + ζ⁻¹ satisfying y² - y - 1 = 0 in ℤ[ζ₁₀]. `tool layer` is the surface (M4): the question is answered after the constraint and not before -- `tool frame` refuses the same question as not a pair of rationals -- and every answer carries its control, the same operator with the constraint removed, which attaches the value and gives no reading. `tests/test_frame_layers.py` holds the 14 tests, the module and `tests/test_frame_operators.py` pass together (24 of 24), and the study records M3 and M4 met in §9 with the byte identity stated as a digest match, f02fccf8... on both files. The manifest is regenerated (marks met M2, M3, M4; missed M1; code reasoning/frame_layers.py), the ledger's next step is `advance lean_verified` under the lean-none record and then the measured gate, and the two stale pins of tests/test_connected_machine.py are brought level in the same round (the contract count moved 237 -> 245, the census literal set given the tool module an earlier round had added), so that file passes whole; the new module was then read again for what could be cut, and the redundant wrapper, alias, tally fields and duplicated glyph table went."
+
+  - id: corpus-fine
+    marker: "3"
+    title: "The corpus, read more finely"
+    section: "2.1"
+    stage: ready
+    studies: [CONFIDENCE_CURVE_STUDY, CORPUS_DEFINITIONS_STUDY, CORPUS_KNOWLEDGE_STUDY]
+    read: "CONFIDENCE_CURVE_STUDY.md §7.4; CORPUS_DEFINITIONS_STUDY.md §7.4; CORPUS_KNOWLEDGE_STUDY.md §7.5"
+    next: "Put the declared modes (balanced, sure) into `continue` and the guarded predictor with a label on every answer, under a frozen-path comparison; then a grade that predicts agreement."
+
+  - id: friction-four
+    marker: "4"
+    title: "Friction, the fourth pass"
+    section: "2.1"
+    stage: ready
+    studies: [THERMO_FRICTION_STUDY, FRICTION_TWO_STUDY]
+    read: "THERMO_FRICTION_STUDY.md §7.5; FRICTION_TWO_STUDY.md §7.7"
+    next: "An attractor census over prompts (the self-made valley read as a basin), and a friction sample frozen by address so every friction measurement is reproducible across rounds."
+
+  - id: domain-wheels
+    marker: "5"
+    title: "The domain wheels, the rest"
+    section: "2.1"
+    stage: ready
+    studies: [CONTEXT_FRAMES_STUDY, DOMAIN_WHEELS_STUDY]
+    read: "CONTEXT_FRAMES_STUDY.md §7.5; DOMAIN_WHEELS_STUDY.md §7.5"
+    next: "Read the six declared contexts through the language descriptions and offer them at a `nearest` tie; declare the other couplings; take the naive control wheel pair by wheel pair."
+
+  - id: source-tiers
+    marker: "6"
+    title: "The source tiers, in use"
+    section: "2.1"
+    stage: ready
+    studies: [SOURCE_TIERS_STUDY]
+    read: "SOURCE_TIERS_STUDY.md §7.5"
+    next: "Ship the confirmed reading (the whole corpus's answer, given only where the written tier counted it) with a label on every supplied-tier answer, and give the held-out folds a digest-based deal."
+
+  - id: evidence-rest
+    marker: "7"
+    title: "The evidence model, in use, the rest"
+    section: "2.1"
+    stage: ready
+    studies: [QUOTED_MEASUREMENTS_STUDY, EVIDENCE_IN_USE_STUDY, EVIDENCE_MODEL_STUDY]
+    read: "QUOTED_MEASUREMENTS_STUDY.md §3; EVIDENCE_IN_USE_STUDY.md §7.5; EVIDENCE_MODEL_STUDY.md §7.5"
+    next: "The census is taken: `corpus-resample --rows 300 --parts census` in 33 slices, `--write`, then `evidence-model` (9 of 9 marks, serially under `GLM_EVIDENCE_JOBS=1`) and `evidence-in-use` (6 of 7, U3 missed), so all three files are current (10 December 2026). Next: guard the remaining stored measurements by what they quote, and give the frames, reverse, Python and engineering surfaces their column 3."
+
+  - id: dialogue-rest
+    marker: "8"
+    title: "Dialogue, the rest"
+    section: "2.1"
+    stage: ready
+    studies: [STACKED_DIALOGUE_STUDY, RESUMED_DIALOGUE_STUDY, ADVERSARIAL_DIALOGUE_STUDY]
+    read: "STACKED_DIALOGUE_STUDY.md §7.3; RESUMED_DIALOGUE_STUDY.md §7.4; ADVERSARIAL_DIALOGUE_STUDY.md §7.4"
+    next: "A measured window rather than a declared constant; a way to point at an older open question (no topic, no `the first question`); and a true reply that is no option read as evidence."
+
+  - id: rule-induction
+    marker: "9"
+    title: "Rule induction, the rest"
+    section: "2.1"
+    stage: ready
+    studies: [COLOUR_INDUCTION_STUDY, PIPELINE_KIT_STUDY, PIPELINE_ASK_STUDY]
+    read: "COLOUR_INDUCTION_STUDY.md §9; PIPELINE_KIT_STUDY.md §7.4; PIPELINE_ASK_STUDY.md §7.4"
+    next: "A wider vocabulary that pays its way on real grids, measured on a fresh held-out ARC set; the separating example asked for on colour tasks; chains of three or more steps under a declared cost per step."
+
+  - id: frame-operators
+    marker: "10"
+    title: "Frame operators, the rest"
+    section: "2.1"
+    stage: ready
+    studies: [IMPROPER_FRAME_STUDY, IMPROPER_UNITS_STUDY, FRAME_OPERATOR_STUDY]
+    read: "IMPROPER_FRAME_STUDY.md §7.4; IMPROPER_UNITS_STUDY.md §7.3; FRAME_OPERATOR_STUDY.md §9"
+    next: "Hold `tool frame`'s ask open across turns as Phase 173 does; 3+1 dimensions; and settle what κ names and whether the tick budget is 27 or 24 + 8Q before any further TAX reading."
+
+  - id: lorentzian-rest
+    marker: "11"
+    title: "The Lorentzian evidence space, the rest"
+    section: "2.1"
+    stage: ready
+    studies: [LORENTZIAN_EVIDENCE_STUDY, LORENTZIAN_MAJORITY_STUDY]
+    read: "LORENTZIAN_EVIDENCE_STUDY.md §8; LORENTZIAN_MAJORITY_STUDY.md §7"
+    next: "A plurality rule for sources whose wrong examples are independent, and weights from a source's standing; the evidence space on Leech-level address ties and the other 22 deep-hole types."
+
+waiting:
+
+  - id: lean-build
+    title: "Run scripts/rebuild_lean.sh and scripts/check_repository.sh on a machine with Lean and pytest, and send back scripts/logs/"
+    section: "2.3"
+    way: owner
+    studies: [INTAKE_PIPELINE_STUDY]
+    next: "Until that build record exists, no item is Lean verified and the three absorbed ahead of the build stay provisional."
+
+  - id: confirm-build
+    title: "When the build passes, confirm Rule30_GLM_Study, cent_compiler_v12 and glm_wheels_bundle"
+    section: "2.3"
+    way: owner
+    studies: [INTAKE_CAPABILITY_STUDY, CENT_WHEELS_STUDY]
+    next: "`python3 -m glm_universal.intake confirm-build <id>` for each; each removes the item from the provisional register."
+
+  - id: supplied-files
+    title: "Move GLM-main.zip and Lorentz boosts.pdf into source_material/done/"
+    section: "2.3"
+    way: owner
+    studies: [CORPUS_KNOWLEDGE_STUDY]
+    next: "The ledger already records them there; the files are kept out of version control by the owner's instruction."
+
+  - id: decisions
+    title: "Four decisions: junction coordinates, register-world write-back, the aluminium melting point, the planner's DC power question"
+    section: "2.3"
+    way: owner
+    studies: [COORDINATE_JUNCTION_STUDY, REGISTER_WORLD_STUDY, CELSIUS_REGISTER_STUDY, TYPED_OPERATORS_STUDY]
+    next: "Each study's §7.4 or §6 states the choice; none is a measurement a session here can settle."

@@ -4,13 +4,13 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 31 October 2026 (study_manifest --sync).
+# Last altered 9 December 2026 (study_manifest --sync).
 
 controls: []
-deciding_figure: 8 of 8 measured marks and L1; held-out walks 256/256 certified under the rule (frozen
+deciding_figure: 7 of 8 measured marks and L1; held-out walks 256/256 certified under the rule (frozen
   walk reading 225), 0 disagreements, 0 type disagreements with Phase 124 over 256 centres; 0 readings
   at the budget, median 25 and maximum 174 starts; battery 11/11 as declared, column 3 8/8, mutants 16/16
-  rejected; frozen path 202/202 same status, 199 same text.
+  rejected; frozen path 202/202 same status, 189 same text.
 directives: []
 evidence: []
 faculty: unknown
@@ -41,7 +41,7 @@ follow_ups: []
 hand_fields: []
 id: BUDGET_READING_STUDY
 junctions: []
-last_altered: 31 October 2026
+last_altered: 9 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -111,6 +111,6 @@ verdict: Yes. Under the budget rule every one of the 256 held-out walks has its 
   the walk's own patience reading certified 225. Wherever the patience reading had certified, the rule
   gives the same type and the same vertex set, and no reading ran to the budget. The answering path now
   reads a hole on request (the `hole` kind), and `report deep holes` reads under the rule with the same
-  five types. The frozen path keeps all 202 statuses; the only moved texts have declared causes. 8 of
-  8 measured marks were met, and L1 by the build.
+  five types. The frozen path keeps all 202 statuses and 189 of their texts; one moved text has no declared
+  cause, so 7 of 8 measured marks were met, and L1 by the build.
 wobble_deps: []

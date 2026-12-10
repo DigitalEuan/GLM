@@ -1,0 +1,100 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 8 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: 1,771 and 10,626 — the two numbers the atlas claim adds to figures the tree already states
+  (1,771 weight-4 cosets, 10,626 weight-4 errors), with the octad profile 15 / 384 / 360 and 77 C23 orbits
+  as the two the tree does not state at all.
+directives:
+- D22
+evidence: []
+faculty: unknown
+file_refs:
+  code: []
+  lean:
+  - AxiomAuditAll
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: DIMENSIONS_ARISTOTLE_STUDY.md
+  test:
+  - test_sextet_atlas.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: DIMENSIONS_ARISTOTLE_STUDY
+junctions: []
+last_altered: 8 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - I1
+  - I2
+  - I3
+  - I5
+  - I6
+  - I4
+  met:
+  - I3
+  missed:
+  - I1
+  - I2
+  - I5
+  - I6
+  - I4
+perturbations: []
+phase: 0
+predecessors: []
+question: Does the supplied item `dimensions_aristotle` help the GLM as it offers, once its tests pass,
+  its finite claims are proved in Lean and its help is measured?
+recomputed_by: (hand-written argument; nothing to recompute)
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 0-what-this-document-is
+  heading: 0. What this document is
+- anchor: 1-what-the-item-offers-and-what-is-taken-from-it
+  heading: 1. What the item offers, and what is taken from it
+- anchor: 2-the-questions
+  heading: 2. The questions
+- anchor: 3-the-marks-declared-before-the-code
+  heading: 3. The marks, declared before the code
+- anchor: 4-controls
+  heading: 4. Controls
+- anchor: 5-lean-obligations
+  heading: 5. Lean obligations
+- anchor: 6-what-this-round-does-not-do
+  heading: 6. What this round does not do
+- anchor: 7-files
+  heading: 7. Files
+- anchor: 8-the-measurement
+  heading: 8. The measurement
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: Designed dimensions (Aristotle) — the sextet atlas and Lemma EIO, re-derived on the package's own
+  Golay substrate
+verdict: 'Measured, and the atlas holds: the package is read and its headline claims censused against
+  the tree, four of the five already stated here, and the one claim this round pre-registers — the **atlas
+  reading** — is re-derived on the Golay code the tree holds and reproduces every figure. 1,771 partition
+  classes of the 24 coordinates into six tetrads; the octad profile 15 / 384 / 360 for every one of them;
+  C23 acting as 77 orbits x 23 with no fixed class; Lemma EIO, a parity along a union of tetrads carries
+  zero information, on all 10,626 four-subsets. The controls separate: a shuffled partition is never a
+  class, and a parity along triads does split the six branches on all 10,626. Left open: the item''s own
+  tests, its Lean, and the help it gives.'
+wobble_deps: []

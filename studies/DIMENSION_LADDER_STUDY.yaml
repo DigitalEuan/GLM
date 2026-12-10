@@ -1,0 +1,110 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 5 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: 8 of 8 marks (I1 and M1–M7); `18/18` determinant identities, `24/24` gain identities,
+  `171`/`1,201`/`8,403` bijection points both ways, `(111)/(001) = 4/3` with `3 · 4/3 = 4 = det D₃`, and
+  3 of 3 perturbation controls refused.
+directives:
+- D7
+- D22
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - reasoning/dimension_ladder.py
+  - reasoning/higher_lattices.py
+  - tools.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: DIMENSION_LADDER_STUDY.md
+  test:
+  - test_dimension_ladder.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: DIMENSION_LADDER_STUDY
+junctions: []
+last_altered: 5 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - I1
+  - M1
+  - M2
+  - M3
+  - M4
+  - M5
+  - M6
+  - M7
+  met:
+  - I1
+  - M1
+  - M2
+  - M3
+  - M4
+  - M5
+  - M6
+  - M7
+  missed: []
+perturbations: []
+phase: 193
+predecessors: []
+question: In each dimension from 1 to 24, which sphere packing is the record, is it proved optimal (among
+  all packings, and among lattices), and how much denser is it than the integer grid — and can the package
+  answer that exactly, with every stored value reproducing itself?
+recomputed_by: '`glm_universal.reasoning.dimension_ladder.ladder_report`'
+related:
+- HIGHER_LATTICE_STUDY
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 0-what-this-document-is
+  heading: 0. What this document is
+- anchor: 1-what-the-item-offers-and-what-is-taken-from-it
+  heading: 1. What the item offers, and what is taken from it
+- anchor: 2-the-questions
+  heading: 2. The questions
+- anchor: 3-the-marks-declared-before-the-code
+  heading: 3. The marks, declared before the code
+- anchor: 4-controls
+  heading: 4. Controls
+- anchor: 5-lean-obligations
+  heading: 5. Lean obligations
+- anchor: 6-what-this-round-does-not-do
+  heading: 6. What this round does not do
+- anchor: 7-files
+  heading: 7. Files
+- anchor: 8-faculties
+  heading: 8. Faculties
+- anchor: 9-the-measurement
+  heading: 9. The measurement
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: The dimension ladder, 1 to 24 — the record packing, its status, and what the dimension buys
+verdict: 'The record is now a table of 24 rows whose exact invariants reproduce themselves: 18 determinant
+  identities hold, the gain over the grid is exact on all 24, E8, BW16 and Λ₁₇ tie at `1/256` in centre
+  density while the Leech lattice is 256× E8 in `δ²` (16× in `δ`), the record''s centre density is *not*
+  monotone (12 is denser than 13, and 11 ties 13), and the two questions the note is built to keep apart
+  are kept apart: proved among packings is `(1, 2, 3, 8, 24)`, proved among lattices `(1..8, 24)`, so
+  19 dimensions have no proved packing and 15 no proved lattice. The 2D-to-3D step is verified rather
+  than quoted: `D₃ = L × Z` both ways on an enumerated box, and the section ratio between the `(111)`
+  and `(001)` layers is exactly `4/3`.'
+wobble_deps: []

@@ -38,6 +38,8 @@ field of one row.  Writing ``field abstract_concrete of energy`` would score
 is precisely what the locus rule exists to refuse.  So the prediction this
 round tests is not *ten*: it is *nine, and one that needs an operation
 rather than a surface*.
+
+*Last altered 7 December 2026 (§5e round: a measurement takes the session it measures against from its caller, so no reasoning module names the runtime and the Lean development leaves its closure; studies/ITERATION_COST_STUDY.md §5l).*
 """
 
 from __future__ import annotations
@@ -174,16 +176,20 @@ def smuggling_audit(translations: Sequence[Translation] | None = None
     return tuple(rows)
 
 
-def surface_report(session=None) -> Dict[str, object]:
+def surface_report(session) -> Dict[str, object]:
     """Both readings of the twenty questions, and what the surface moved.
 
     Returns the frozen reading, the reading with the field surface, the
     questions that moved between them, the census of what the surface
     addresses, and the verdict in integers.
+
+    ``session`` is the session the reading is taken against, and it is
+    required: this module measures, so it does not build one.  Building it
+    here put :mod:`glm_universal.runtime.session` -- and through it the
+    eleven report families, the Lean address book and the Lean tree -- in
+    the closure of every module that reaches this one, which is the §5e
+    leak ``studies/ITERATION_COST_STUDY.md`` §5l measures.
     """
-    if session is None:
-        from ..runtime.session import GeometricSession
-        session = GeometricSession()
     before = oracle_report(session)
     after = oracle_report(session, translations_after())
     before_class = {str(row["key"]): str(row["class"])

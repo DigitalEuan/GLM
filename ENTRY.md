@@ -343,9 +343,12 @@ made against a list rather than a hope.
   session note's own name during the October 2026 reorganisation and was
   renamed on 31 October 2026 so that the name `ARISTOTLE_SUMMARY.md` again
   means only the working note at the root.
-* [`ARISTOTLE_SUMMARY.md`](ARISTOTLE_SUMMARY.md) — the working notes left by
-  the sessions that built this repository. Rewritten after every session, so
-  since Phase 111 it is outside the corpus the checks read.
+* `ARISTOTLE_SUMMARY.md` — the working notes left by the sessions that built
+  this repository. Rewritten after every session, so since Phase 111 it is
+  outside the corpus the checks read. It is a session note rather than a
+  document of the repository, and it is not in every checkout (this one has
+  none), so on 4 December 2026 the link was dropped: a link to a file that is
+  not there reads as a broken one, and `corpus --check` counted it as one.
 * `source_material/` — what was supplied rather than written here, kept exactly
   as received: `ToDo/` holds what is still to be taken through the intake, `done/`
   what has been absorbed or closed, and `INTAKE.yaml` records every item and its stage

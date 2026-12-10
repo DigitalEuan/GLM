@@ -100,24 +100,24 @@ not written down here; it is emitted:
 <!-- generated: lean-corpus -->
 | kind | count |
 |---|---|
-| abbrev | 85 |
-| def | 2,338 |
+| abbrev | 79 |
+| def | 2,418 |
 | example | 27 |
-| inductive | 64 |
-| instance | 58 |
-| lemma | 285 |
-| structure | 78 |
-| theorem | 6,669 |
-| **total** | **9,604** |
+| inductive | 65 |
+| instance | 57 |
+| lemma | 292 |
+| structure | 80 |
+| theorem | 6,827 |
+| **total** | **9,845** |
 
-9,604 declarations across 411 files, the largest being `Wheels/CentWheels.lean` with 281.
+9,845 declarations across 427 files, the largest being `Wheels/CentWheels.lean` with 330.
 <!-- end generated -->
 
 Written into a sentence, so that a reader who stops here has the size of what
 follows: the reader addresses
-<!--figure:lean-declarations-->9,604<!--/figure--> declarations over
-<!--figure:lean-declaration-files-->412<!--/figure--> files, which is every
-file of <!--figure:lean-files-->418 Lean files<!--/figure--> the development
+<!--figure:lean-declarations-->9,845<!--/figure--> declarations over
+<!--figure:lean-declaration-files-->427<!--/figure--> files, which is every
+file of <!--figure:lean-files-->433 Lean files<!--/figure--> the development
 holds — no Lean file of this repository is outside the corpus this study
 measures.
 
@@ -251,11 +251,11 @@ below half a scale unit in every coordinate.
 <!-- generated: lean-readback -->
 |  | measured |
 |---|---|
-| declarations checked | 9,476 |
-| read back exactly | **9,476 / 9,476** (rate 1) |
-| coordinates checked | 227,424 |
+| declarations checked | 9,845 |
+| read back exactly | **9,845 / 9,845** (rate 1) |
+| coordinates checked | 236,280 |
 | coordinate errors | **0** |
-| moved by the decoder | 9,476 / 9,476 |
+| moved by the decoder | 9,845 / 9,845 |
 | worst observed residual | **3**, at `GLM.AffineOutput.const_ratio_closed_form` |
 | half a scale step | `9/2` |
 | covering radius | 4 |
@@ -278,9 +278,9 @@ declaration" is, at this point, a statement about the feature map alone.
 <!-- generated: lean-injectivity -->
 | scheme | distinct addresses | distinct feature vectors | classes | declarations conflated | quantisation adds conflation? |
 |---|---|---|---|---|---|
-| `feature` | 7,729 / 9,476 | 7,729 | 803 | 2,550 | no |
-| `hash_control` | **9,476 / 9,476** | 7,729 | 0 | 0 | — |
-| `shuffled` | 7,634 / 9,476 | 7,729 | 893 | 2,735 | yes |
+| `feature` | 8,005 / 9,845 | 8,005 | 826 | 2,666 | no |
+| `hash_control` | **9,845 / 9,845** | 8,005 | 0 | 0 | — |
+| `shuffled` | 8,005 / 9,845 | 8,005 | 826 | 2,666 | no |
 <!-- end generated -->
 
 Two things to read off this table.
@@ -304,11 +304,32 @@ the sense that a reader shown only the 24 counts would also fail to tell the
 members apart:
 
 <!-- generated: lean-classes -->
-803 classes: 528 pairs, 115 triples, 64 classes of 4, 27 classes of 5, 18 classes of 6, 10 classes of 7, 8 classes of 8, 7 classes of 9, 5 classes of 10, 3 classes of 12, 3 classes of 13, 2 classes of 14, 1 class of 15, 2 classes of 17, 1 class of 19, 1 class of 20, 2 classes of 21, 1 class of 23, 1 class of 25, 1 class of 26, 1 class of 30, 1 class of 32, 1 class of 34.
+826 classes: 540 pairs, 119 triples, 68 classes of 4, 28 classes of 5, 18 classes of 6, 10 classes of 7, 9 classes of 8, 8 classes of 9, 3 classes of 10, 4 classes of 12, 2 classes of 13, 2 classes of 14, 1 class of 15, 1 class of 16, 3 classes of 17, 2 classes of 19, 1 class of 25, 2 classes of 29, 3 classes of 30, 1 class of 34, 1 class of 36.
 
 The widest, written out, because the point they make can only be read from the names:
 
 ```
+36  GLM.CentWheels.Supplied.W22_axiom_2_coords,
+    GLM.CentWheels.Supplied.W25_axiom_1_coords,
+    GLM.CentWheels.Supplied.W25_axiom_2_coords,
+    GLM.CentWheels.Supplied.W35_axiom_1_coords,
+    GLM.CentWheels.Supplied.W35_axiom_2_coords,
+    GLM.CentWheels.W11Dom.coords, GLM.CentWheels.W12Dom.coords,
+    GLM.CentWheels.W13Dom.coords, GLM.CentWheels.W14Dom.coords,
+    GLM.CentWheels.W15Dom.coords, GLM.CentWheels.W16.coords,
+    GLM.CentWheels.W17.coords, GLM.CentWheels.W18.coords,
+    GLM.CentWheels.W19.coords, GLM.CentWheels.W20.coords,
+    GLM.CentWheels.W21.coords, GLM.CentWheels.W22.coords,
+    GLM.CentWheels.W23.coords, GLM.CentWheels.W24.coords,
+    GLM.CentWheels.W25.coords, GLM.CentWheels.W26.coords,
+    GLM.CentWheels.W27.coords, GLM.CentWheels.W28.coords,
+    GLM.CentWheels.W29.coords, GLM.CentWheels.W32.coords,
+    GLM.CentWheels.W33.coords, GLM.CentWheels.W34.coords,
+    GLM.CentWheels.W36.coords, GLM.CentWheels.W37.coords,
+    GLM.CentWheels.W38.coords, GLM.CentWheels.W39.coords,
+    GLM.CentWheels.W40.coords, GLM.CentWheels.W41.coords,
+    GLM.CentWheels.W42.coords, GLM.CentWheels.W4Ext.coords,
+    GLM.CentWheels.W6Ext.coords
 34  GLM.Rule30.PipelineData.amortCheck_2_1_11,
     GLM.Rule30.PipelineData.amortCheck_2_2_3,
     GLM.Rule30.PipelineData.amortCheck_2_3_2,
@@ -343,27 +364,33 @@ The widest, written out, because the point they make can only be read from the n
     GLM.Rule30.SlackCert.rangeCheck_four_2,
     GLM.Rule30.SlackCert.rangeCheck_four_4,
     GLM.Rule30.SlackCert.rangeCheck_four_8
-32  GLM.CentWheels.Supplied.W21_axiom_2_coords,
-    GLM.CentWheels.Supplied.W22_axiom_2_coords,
-    GLM.CentWheels.Supplied.W25_axiom_1_coords,
-    GLM.CentWheels.Supplied.W25_axiom_2_coords,
-    GLM.CentWheels.Supplied.W29_axiom_2_coords,
-    GLM.CentWheels.Supplied.W32_axiom_2_coords,
-    GLM.CentWheels.Supplied.W34_axiom_1_coords,
-    GLM.CentWheels.Supplied.W34_axiom_2_coords,
-    GLM.CentWheels.Supplied.W35_axiom_1_coords,
-    GLM.CentWheels.Supplied.W35_axiom_2_coords,
-    GLM.CentWheels.W11Dom.coords, GLM.CentWheels.W12Dom.coords,
-    GLM.CentWheels.W13Dom.coords, GLM.CentWheels.W14Dom.coords,
-    GLM.CentWheels.W15Dom.coords, GLM.CentWheels.W16.coords,
-    GLM.CentWheels.W17.coords, GLM.CentWheels.W18.coords,
-    GLM.CentWheels.W19.coords, GLM.CentWheels.W20.coords,
-    GLM.CentWheels.W21.coords, GLM.CentWheels.W22.coords,
-    GLM.CentWheels.W23.coords, GLM.CentWheels.W24.coords,
-    GLM.CentWheels.W25.coords, GLM.CentWheels.W28.coords,
-    GLM.CentWheels.W29.coords, GLM.CentWheels.W32.coords,
-    GLM.CentWheels.W33.coords, GLM.CentWheels.W34.coords,
-    GLM.CentWheels.W4Ext.coords, GLM.CentWheels.W6Ext.coords
+30  GLM.CentWheels.W11Dom.dim, GLM.CentWheels.W12Dom.dim,
+    GLM.CentWheels.W15Dom.dim, GLM.CentWheels.W16.dim,
+    GLM.CentWheels.W17.dim, GLM.CentWheels.W18.dim, GLM.CentWheels.W19.dim,
+    GLM.CentWheels.W20.dim, GLM.CentWheels.W21.dim, GLM.CentWheels.W22.dim,
+    GLM.CentWheels.W23.dim, GLM.CentWheels.W24.dim, GLM.CentWheels.W25.dim,
+    GLM.CentWheels.W26.dim, GLM.CentWheels.W27.dim, GLM.CentWheels.W28.dim,
+    GLM.CentWheels.W29.dim, GLM.CentWheels.W32.dim, GLM.CentWheels.W33.dim,
+    GLM.CentWheels.W34.dim, GLM.CentWheels.W36.dim, GLM.CentWheels.W37.dim,
+    GLM.CentWheels.W38.dim, GLM.CentWheels.W39.dim, GLM.CentWheels.W40.dim,
+    GLM.CentWheels.W41.dim, GLM.CentWheels.W42.dim,
+    GLM.CentWheels.W4Ext.dim, GLM.CentWheels.W6Ext.dim,
+    GLM.IntakeChecks.Derivability.massAcceleration
+30  GLM.CentWheels.W13Dom.q_W13_01, GLM.CentWheels.W13Dom.q_W13_02,
+    GLM.CentWheels.W13Dom.q_W13_03, GLM.CentWheels.W17.q_H17_1,
+    GLM.CentWheels.W17.q_H17_2, GLM.CentWheels.W17.q_W17_01,
+    GLM.CentWheels.W17.q_W17_02, GLM.CentWheels.W17.q_W17_03,
+    GLM.CentWheels.W18.q_H18_1, GLM.CentWheels.W18.q_H18_2,
+    GLM.CentWheels.W18.q_W18_01, GLM.CentWheels.W18.q_W18_02,
+    GLM.CentWheels.W18.q_W18_03, GLM.CentWheels.W29.q_H29_1,
+    GLM.CentWheels.W29.q_W29_01, GLM.CentWheels.W29.q_W29_02,
+    GLM.CentWheels.W29.q_W29_03, GLM.CentWheels.W32.q_W32_01,
+    GLM.CentWheels.W32.q_W32_02, GLM.CentWheels.W34.q_H34_1,
+    GLM.CentWheels.W34.q_H34_2, GLM.CentWheels.W34.q_W34_01,
+    GLM.CentWheels.W34.q_W34_03, GLM.CentWheels.W37.q_W37_01,
+    GLM.CentWheels.W37.q_W37_02, GLM.CentWheels.W37.q_W37_03,
+    GLM.CentWheels.W37.q_W37_04, GLM.CentWheels.W6Ext.q_W6_01,
+    GLM.CentWheels.W6Ext.q_W6_02, GLM.CentWheels.W6Ext.q_W6_03
 30  GLM.Rule30.PipelineData.sharpA_2_1_11,
     GLM.Rule30.PipelineData.sharpA_2_2_3,
     GLM.Rule30.PipelineData.sharpA_2_3_2,
@@ -394,56 +421,23 @@ The widest, written out, because the point they make can only be read from the n
     GLM.Rule30.PipelineData.sharp_4_3_29,
     GLM.Rule30.PipelineData.sharp_4_4_14,
     GLM.Rule30.PipelineData.sharp_4_5_9
-26  GLM.CentWheels.W13Dom.q_W13_01, GLM.CentWheels.W13Dom.q_W13_02,
-    GLM.CentWheels.W13Dom.q_W13_03, GLM.CentWheels.W17.q_H17_1,
-    GLM.CentWheels.W17.q_H17_2, GLM.CentWheels.W17.q_W17_01,
-    GLM.CentWheels.W17.q_W17_02, GLM.CentWheels.W17.q_W17_03,
-    GLM.CentWheels.W18.q_H18_1, GLM.CentWheels.W18.q_H18_2,
-    GLM.CentWheels.W18.q_W18_01, GLM.CentWheels.W18.q_W18_02,
-    GLM.CentWheels.W18.q_W18_03, GLM.CentWheels.W29.q_H29_1,
-    GLM.CentWheels.W29.q_W29_01, GLM.CentWheels.W29.q_W29_02,
-    GLM.CentWheels.W29.q_W29_03, GLM.CentWheels.W32.q_W32_01,
-    GLM.CentWheels.W32.q_W32_02, GLM.CentWheels.W34.q_H34_1,
-    GLM.CentWheels.W34.q_H34_2, GLM.CentWheels.W34.q_W34_01,
-    GLM.CentWheels.W34.q_W34_03, GLM.CentWheels.W6Ext.q_W6_01,
-    GLM.CentWheels.W6Ext.q_W6_02, GLM.CentWheels.W6Ext.q_W6_03
-25  GLM.Rule30.Mathieu.Census.card_dodecad,
-    GLM.Rule30.Mathieu.Census.card_eight_seven,
-    GLM.Rule30.Mathieu.Census.card_eight_umbral,
-    GLM.Rule30.Mathieu.Census.card_eleven_octad,
-    GLM.Rule30.Mathieu.Census.card_eleven_seven,
-    GLM.Rule30.Mathieu.Census.card_eleven_umbral,
-    GLM.Rule30.Mathieu.Census.card_heptad_special,
-    GLM.Rule30.Mathieu.Census.card_heptad_umbral,
-    GLM.Rule30.Mathieu.Census.card_hexad_special,
-    GLM.Rule30.Mathieu.Census.card_hexad_umbral,
-    GLM.Rule30.Mathieu.Census.card_nine_octad,
-    GLM.Rule30.Mathieu.Census.card_nine_seven,
-    GLM.Rule30.Mathieu.Census.card_nine_umbral,
-    GLM.Rule30.Mathieu.Census.card_octad,
-    GLM.Rule30.Mathieu.Census.card_ten_octad,
-    GLM.Rule30.Mathieu.Census.card_ten_seven,
-    GLM.Rule30.Mathieu.Census.card_ten_umbral,
-    GLM.Rule30.Mathieu.Census.card_twelve_octad_seven,
-    GLM.Rule30.Mathieu.Census.card_twelve_octad_umbral,
-    GLM.Rule30.Mathieu.Census.card_weight0,
-    GLM.Rule30.Mathieu.Census.card_weight1,
-    GLM.Rule30.Mathieu.Census.card_weight2,
-    GLM.Rule30.Mathieu.Census.card_weight3,
-    GLM.Rule30.Mathieu.Census.card_weight4,
-    GLM.Rule30.Mathieu.Census.card_weight5
-23  GLM.CentWheels.W12Dom.q_W12_01, GLM.CentWheels.W12Dom.q_W12_02,
-    GLM.CentWheels.W12Dom.q_W12_03, GLM.CentWheels.W14Dom.q_W14_01,
-    GLM.CentWheels.W14Dom.q_W14_02, GLM.CentWheels.W14Dom.q_W14_03,
-    GLM.CentWheels.W20.q_H20_1, GLM.CentWheels.W20.q_H20_2,
-    GLM.CentWheels.W20.q_W20_01, GLM.CentWheels.W20.q_W20_02,
-    GLM.CentWheels.W20.q_W20_03, GLM.CentWheels.W22.q_W22_01,
-    GLM.CentWheels.W22.q_W22_02, GLM.CentWheels.W23.q_H23_1,
-    GLM.CentWheels.W23.q_H23_2, GLM.CentWheels.W23.q_W23_01,
-    GLM.CentWheels.W23.q_W23_02, GLM.CentWheels.W23.q_W23_03,
-    GLM.CentWheels.W25.q_H25_1, GLM.CentWheels.W25.q_H25_2,
-    GLM.CentWheels.W25.q_W25_01, GLM.CentWheels.W25.q_W25_02,
-    GLM.CentWheels.W25.q_W25_03
+29  GLM.CentWheels.W11Dom.axioms_balanced,
+    GLM.CentWheels.W12Dom.axioms_balanced,
+    GLM.CentWheels.W15Dom.axioms_balanced,
+    GLM.CentWheels.W16.axioms_balanced, GLM.CentWheels.W17.axioms_balanced,
+    GLM.CentWheels.W18.axioms_balanced, GLM.CentWheels.W19.axioms_balanced,
+    GLM.CentWheels.W20.axioms_balanced, GLM.CentWheels.W21.axioms_balanced,
+    GLM.CentWheels.W22.axioms_balanced, GLM.CentWheels.W23.axioms_balanced,
+    GLM.CentWheels.W24.axioms_balanced, GLM.CentWheels.W25.axioms_balanced,
+    GLM.CentWheels.W26.axioms_balanced, GLM.CentWheels.W27.axioms_balanced,
+    GLM.CentWheels.W28.axioms_balanced, GLM.CentWheels.W29.axioms_balanced,
+    GLM.CentWheels.W32.axioms_balanced, GLM.CentWheels.W33.axioms_balanced,
+    GLM.CentWheels.W34.axioms_balanced, GLM.CentWheels.W36.axioms_balanced,
+    GLM.CentWheels.W37.axioms_balanced, GLM.CentWheels.W38.axioms_balanced,
+    GLM.CentWheels.W39.axioms_balanced, GLM.CentWheels.W40.axioms_balanced,
+    GLM.CentWheels.W41.axioms_balanced, GLM.CentWheels.W42.axioms_balanced,
+    GLM.CentWheels.W4Ext.axioms_balanced,
+    GLM.CentWheels.W6Ext.axioms_balanced
 ```
 <!-- end generated -->
 
@@ -490,27 +484,27 @@ The third table is on *all* pairs, not just nearest ones.
 <!-- generated: lean-neighbours -->
 | scheme | nearest shares a file | rate | mean tie size |
 |---|---|---|---|
-| `feature` | **2,213 / 9,604** | ≈ **23.04 %** | 2.73 |
-| `hash_control` | 44 / 9,604 | ≈ 0.46 % | 1.01 |
-| `shuffled` | 27 / 9,604 | ≈ 0.28 % | 2.74 |
-| *chance* | — | ≈ 0.45 % | — |
+| `feature` | **2,290 / 9,845** | ≈ **23.26 %** | 2.87 |
+| `hash_control` | 40 / 9,845 | ≈ 0.41 % | 1.00 |
+| `shuffled` | 29 / 9,845 | ≈ 0.29 % | 2.87 |
+| *chance* | — | ≈ 0.43 % | — |
 
 | scheme | nearest is cited, either way | rate |
 |---|---|---|
-| `feature` | **336 / 9,604** | ≈ **3.50 %** |
-| `hash_control` | 7 / 9,604 | ≈ 0.07 % |
-| `shuffled` | 3 / 9,604 | ≈ 0.03 % |
+| `feature` | **335 / 9,845** | ≈ **3.40 %** |
+| `hash_control` | 5 / 9,845 | ≈ 0.05 % |
+| `shuffled` | 1 / 9,845 | ≈ 0.01 % |
 | *chance* | — | ≈ 0.05 % |
 
 | scheme | mean d² within a file | mean d² across files | ratio |
 |---|---|---|---|
-| `feature` | 5,646.1 | 7,779.5 | **0.726** |
-| `hash_control` | 54,218.3 | 54,036.3 | 1.003 |
-| `shuffled` | 7,690.2 | 7,765.0 | 0.990 |
+| `feature` | 5,489.1 | 7,767.7 | **0.707** |
+| `hash_control` | 54,042.9 | 53,995.5 | 1.001 |
+| `shuffled` | 7,769.4 | 7,757.9 | 1.001 |
 
-Against closed-form chance the feature encoding runs 51.6× on the file test and 70.2× on the citation test, from an encoding that is never shown a file name.
+Against closed-form chance the feature encoding runs 54.1× on the file test and 71.2× on the citation test, from an encoding that is never shown a file name.
 
-Over 205,844 same-file pairs and 45,907,762 cross-file pairs.  The feature encoding beats the hash control: yes; beats the seeded reshuffle: yes; beats closed-form chance: yes.
+Over 208,506 same-file pairs and 48,248,584 cross-file pairs.  The feature encoding beats the hash control: yes; beats the seeded reshuffle: yes; beats closed-form chance: yes.
 <!-- end generated -->
 
 The two controls do exactly what they are there for.

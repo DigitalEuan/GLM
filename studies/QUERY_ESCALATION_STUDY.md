@@ -24,7 +24,7 @@ Yes, and at no cost to what the runtime already does: over the whole evaluation 
 The same reading, recomputed rather than written:
 
 <!-- generated: queryesc-tier -->
-**Both gates hold.**  Over the whole evaluation set of 237 cases, all 181 the runtime answers directly come back identical through the loop, at the first rung and for the first rung's cost — 0 answers moved and 0 principled refusals were converted into answers.  Of the 50 declared refusals, **15** are classified non-escalatable before the ladder is climbed.
+**Both gates hold.**  Over the whole evaluation set of 245 cases, all 188 the runtime answers directly come back identical through the loop, at the first rung and for the first rung's cost — 0 answers moved and 0 principled refusals were converted into answers.  Of the 51 declared refusals, **15** are classified non-escalatable before the ladder is climbed.
 
 The loop buys something: of the 18 declared probes, 8 are answered and 4 of those are reached *above* the first rung — 'nearest to k_B', 'describe energie', 'describe oxigen', 'nearest to velocty' — at a cost of 3, 5, 5, 5 against 1 for a direct answer.  2 refusals are certified absences within the declared radius of 2 edits.
 <!-- end generated -->
@@ -206,8 +206,8 @@ it, so when a source moves the block says so and the corpus check fails.*
 <!-- generated: queryesc-safety -->
 | check | reading |
 |---|---|
-| evaluation cases run both ways | 237 |
-| answered by the direct path | 181 |
+| evaluation cases run both ways | 245 |
+| answered by the direct path | 188 |
 | answers that moved | 0 |
 | answers that cost more than the first rung | 0 |
 | principled refusals converted into answers | 0 |
@@ -298,18 +298,19 @@ Answered by rung: L1 4, L2 1, L3 3.  Gate 2 asks for at least one probe resolvin
 | nearest-tie-no-tie | nearest | absent | yes | refused at L3 |
 | scales-different-quantity | ordering | absent | yes | refused at L1 |
 | scales-quantity-with-holes | extremum | absent | yes | refused at L1 |
+| dynamics-missing-parameter | dynamics | absent | yes | refused at L1 |
 
-15 of 50 declared refusals are non-escalatable, decided by 14 declared markers before any rung above the first is run.  The 35 that were climbed — describe-unknown-word, report-unknown-subject, field-unknown-field, field-missing-value, field-unknown-row, ordering-nominal, ordering-across-scales, ordering-unreadable, extremum-holes, extremum-two-tables, extremum-nominal, extremum-absent, carrier-tie, carrier-flagged, carrier-not-a-word, carrier-tag-width, locate-uncertified, locate-ambiguous, locate-unknown, locate-junction-crowded, locate-dimension, locate-reply-contradicted, locate-reply-no-tie, hole-lattice-point, hole-malformed, corpus-unmentioned, corpus-address-phrase, study-unknown, sequence-unheld, sequence-next-junction, nearest-address-ambiguous, nearest-tie-contradicted, nearest-tie-no-tie, scales-different-quantity, scales-quantity-with-holes — are absences, and the ladder returned a refusal at the top of the tower for each of them, which is a stronger statement than the refusal at the first rung was.
+15 of 51 declared refusals are non-escalatable, decided by 14 declared markers before any rung above the first is run.  The 36 that were climbed — describe-unknown-word, report-unknown-subject, field-unknown-field, field-missing-value, field-unknown-row, ordering-nominal, ordering-across-scales, ordering-unreadable, extremum-holes, extremum-two-tables, extremum-nominal, extremum-absent, carrier-tie, carrier-flagged, carrier-not-a-word, carrier-tag-width, locate-uncertified, locate-ambiguous, locate-unknown, locate-junction-crowded, locate-dimension, locate-reply-contradicted, locate-reply-no-tie, hole-lattice-point, hole-malformed, corpus-unmentioned, corpus-address-phrase, study-unknown, sequence-unheld, sequence-next-junction, nearest-address-ambiguous, nearest-tie-contradicted, nearest-tie-no-tie, scales-different-quantity, scales-quantity-with-holes, dynamics-missing-parameter — are absences, and the ladder returned a refusal at the top of the tower for each of them, which is a stronger statement than the refusal at the first rung was.
 <!-- end generated -->
 
 ### 7.5 What the round establishes
 
 <!-- generated: queryesc-establishes -->
-**Escalation is a step of the loop and costs nothing where it is not needed.**  All 181 directly answered evaluation cases come back identical, at the first rung, for the first rung's cost.
+**Escalation is a step of the loop and costs nothing where it is not needed.**  All 188 directly answered evaluation cases come back identical, at the first rung, for the first rung's cost.
 
 **A refusal now carries its layer.**  Every refusal reports the rung it was made at and whether the ladder was climbed; 2 of the probes return an absence certified within 2 edits of an enumerated index, which is a refusal that knows its own radius rather than a shrug.
 
-**The rule against converting a principled refusal holds, and it bites.**  15 of the 50 declared refusals are non-escalatable and are never climbed; none of them is answered at any rung.
+**The rule against converting a principled refusal holds, and it bites.**  15 of the 51 declared refusals are non-escalatable and are never climbed; none of them is answered at any rung.
 
 **The loop has instances rather than only machinery.**  4 declared probes resolve above the first rung: one by resolving a constant through the reference layer, the rest by a lookup that names its layer.  Each is reported as more expensive than a direct answer, which is the point of charging for rungs.
 <!-- end generated -->

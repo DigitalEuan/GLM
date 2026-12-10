@@ -94,7 +94,7 @@
  },
  "met": 8,
  "rest_hold_again": false,
- "source_digest": "86c4a9e561f658a6e6cbe10a0509b7640c6b6d30b6a6e6d02a08c5f1c324740e",
+ "source_digest": "b72fd6e1736a62e3a1069a69d42cc7ac68d1d85c7fcbfdacc7f5b64d2a8248df",
  "switches": "tool_machine.ON off; fold_machine.ON off and on",
  "synthetic": {
   "admitted": 2458,

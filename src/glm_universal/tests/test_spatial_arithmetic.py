@@ -1,0 +1,112 @@
+"""SPATIAL_ARITHMETIC_STUDY §9, the reading, held where it stands.
+
+The module ``reasoning/spatial_arithmetic.py`` reads three claims of the
+supplied item exactly: the encoding is a bijection on a declared range (I2),
+the operator channel carries one integer read at a threshold (I3), and the
+expressions agree with exact arithmetic under standard precedence while the
+left-to-right control separates three of them (I4).  Created 7 December 2026.
+"""
+
+from fractions import Fraction
+
+import pytest
+
+from glm_universal.reasoning import spatial_arithmetic as sa
+
+
+def test_the_encoding_is_a_bijection_on_the_declared_range():
+    r = sa.bijection()
+    assert r["range"] == (-20, 20)
+    assert r["values"] == r["node_counts"] == 41
+    assert r["injective"] is True
+    assert r["left_inverse"] is True
+    assert r["node_span"] == (4, 45)
+
+
+def test_the_node_counts_agree_with_the_item_table():
+    assert sa.nodes(5) == 14
+    assert sa.nodes(-3) == 11
+    assert sa.nodes(0) == 4
+    assert sa.decode(14) == 5 and sa.decode(11) == -3 and sa.decode(4) == 0
+
+
+def test_a_count_below_the_base_decodes_as_zero():
+    assert sa.decode(3) == sa.decode(0) == 0
+    assert sa.bijection()["below_base"] == 0
+
+
+def test_every_value_round_trips_through_its_count():
+    for v in range(-20, 21):
+        assert sa.decode(sa.nodes(v)) == v
+
+
+def test_the_table_has_four_distinct_multipliers_in_order():
+    assert sorted(sa.OPCODES) == [3, 4, 5, 6]
+    assert len(set(sa.OPCODES.values())) == 4
+    assert sa.check()["table_distinct"] is True
+
+
+def test_the_threshold_holds_inside_the_half_interval():
+    r = sa.threshold()
+    assert r["interior_reads"] == 16 and r["interior_equal"] is True
+    for m in sa.OPCODES:
+        assert r["interior"][str(m)] == [m, m, m, m]
+
+
+def test_the_ties_land_on_the_even_neighbour():
+    r = sa.threshold()
+    assert r["ties"] == {"3+1/2": 4, "4+1/2": 4, "5+1/2": 6, "6+1/2": 6}
+    assert r["ties_in_table"] == 4
+
+
+def test_a_ratio_far_outside_the_table_reads_nothing():
+    assert sa.opcode(Fraction(17, 2)) is None
+    assert sa.threshold()["outside"] is None
+    assert sa.opcode(Fraction(3)) == 3 and sa.opcode(Fraction(7)) is None
+
+
+def test_the_nine_expressions_agree_with_the_items_own_answers():
+    r = sa.precedence()
+    assert r["expressions"] == r["agree_with_item"] == 9
+    assert [row["expression"] for row in r["rows"]] == \
+        [e[2] for e in sa.EXPRESSIONS]
+
+
+def test_the_left_to_right_control_separates_three_of_nine():
+    r = sa.precedence()
+    assert r["separated_count"] == 3
+    assert r["separated"] == ["10-2x3", "1+2x3+4", "-5+3x(-2)"]
+
+
+def test_division_is_exact_and_uses_no_float():
+    assert sa.evaluate((7, 3), ("divide",)) == Fraction(7, 3)
+    assert isinstance(sa.evaluate((7, 3), ("divide",)), Fraction)
+    assert sa.evaluate((10, 4), ("divide",)) == Fraction(5, 2)
+
+
+def test_precedence_and_left_reading_differ_only_where_announced():
+    for values, ops, text, _answer in sa.EXPRESSIONS:
+        std = sa.evaluate(values, ops, "precedence")
+        left = sa.evaluate(values, ops, "left")
+        assert (std != left) == (text in ("10-2x3", "1+2x3+4", "-5+3x(-2)"))
+
+
+def test_the_reading_does_not_depend_on_the_arrangement_size():
+    for m in sa.OPCODES:
+        c = sa.reading_across_radii(m)
+        assert c["same"] is True
+        assert set(c["reads"].values()) == {m}
+    assert sa.check()["placement_agrees"] == sa.check()["placement_controls"] == 4
+
+
+def test_the_check_reports_every_figure_once():
+    r = sa.check()
+    assert r["bijection"]["values"] == 41
+    assert r["threshold"]["interior_reads"] == 16
+    assert r["precedence"]["agree_with_item"] == 9
+    assert r["precedence"]["separated_count"] == 3
+
+
+def test_a_divide_by_zero_is_an_error_not_a_float():
+    with pytest.raises(ZeroDivisionError):
+        sa.evaluate((1, 0), ("divide",))

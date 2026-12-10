@@ -1,5 +1,8 @@
 """``glm_universal.corpus.cost`` -- what one iteration of this repository costs.
 
+Last altered 10 December 2026 (``planner_cost`` reads the store at render time:
+see its docstring).
+
 Why this module exists
 ----------------------
 Everything this project claims is recomputed from the tree, which is the
@@ -113,9 +116,17 @@ def address_book_cost() -> Dict[str, object]:
     }
 
 
-@memo
 def planner_cost() -> Dict[str, object]:
-    """How many times a document check takes the planner's report."""
+    """How many times a document check takes the planner's report.
+
+    Not memoised, and quoted by its design rather than by the store's state
+    (altered 10 December 2026): the store's verdict is read at
+    render time, after the pass that takes the report has taken it. Memoised,
+    the value was whatever the store said when the cost was first asked for --
+    stale, in the pass that was about to make it fresh -- so the block wrote
+    "one report, stale" and the next pass wrote "none, fresh", and the two
+    never settled.
+    """
     from ..sandbox import planner as pl
 
     state = pl.report_cache_state()
@@ -123,6 +134,15 @@ def planner_cost() -> Dict[str, object]:
         "blocks_quoting_the_report": len(PLANNER_BLOCKS),
         "blocks": PLANNER_BLOCKS,
         "reports_per_check_before": len(PLANNER_BLOCKS),
+        #  The design, stated as two fixed numbers (altered 10 December 2026):
+        #  a check takes no report while the planner's code is unchanged and
+        #  one when it has changed. The live ``reports_per_check_now`` below
+        #  tells the same story about the store as it stands *now*, so a block
+        #  that quotes it changes whenever the store moves -- and the store
+        #  moves when the documents move, which is every write. The blocks
+        #  quote the design, not the minute.
+        "reports_per_check_unchanged": 0,
+        "reports_per_check_changed": 1,
         "reports_per_check_now": 0 if state["fresh"] else 1,
         "store": state["verdict"],
         "evaluation_cases_per_report": _evaluation_cases(),

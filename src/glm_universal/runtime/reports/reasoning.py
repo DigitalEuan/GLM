@@ -6,6 +6,11 @@ itself (:mod:`glm_universal.reasoning.search_loop`), and the address book used
 as a retrieval index, measured against its controls
 (:mod:`glm_universal.reasoning.retrieval`).
 
+*Last altered 6 December 2026 (the exact-arithmetic round: ``report dynamics``,
+-- the ``dynamics`` query kind's decisions re-read, the battery's four and
+four parameter sets it never ran).*
+
+
 Every method here is a solver for one ``report <subject>`` query.  They are
 mixed into :class:`glm_universal.runtime.session.GeometricSession`,
 which is where ``self`` comes from.  Splitting them out of the session keeps
@@ -96,6 +101,54 @@ class ReasoningReports:
                       if report["unreached"] else "; every route reached"),
             steps=tuple(steps), expected=expected,
             script_spec={"template": "report_routes", "args": {}},
+            payload={"report": jsonable(report)})
+
+    # -- a decision about a dynamical case (6 December 2026) ---------------
+
+    def _report_dynamics(self, query: Query) -> Solution:
+        """Wires dynamics_read.report -- the kind's decisions, re-read now.
+
+        The four cases the supplied battery holds and four parameter sets it
+        never ran, one per domain.  The off-battery rows are what makes this a
+        measurement rather than a reading: an answer stored per case name has
+        no name to look up here, and two of them decide differently from the
+        declared row beside them (``eta = 0.4, a = 3`` is convergent where the
+        battery's threshold case is divergent; ``eta = 0.25, a = 8`` is
+        marginal, the one regime the battery reaches only through a decimal
+        the floats cannot tell from 2).
+        """
+        from ...reasoning import dynamics_read as dr
+        report = dr.report()
+        steps = []
+        for row in report["rows"]:
+            if row["case"]:
+                label = f"{row['case']} (the battery)"
+            else:
+                seen = ", ".join(f"{k} = {v}" for k, v in row["params"].items())
+                label = (f"{row['domain']} off-battery: "
+                         + (seen if len(seen) <= 60 else seen[:57] + "..."))
+            verdict = (row["answer"].split(":")[0] if ":" in row["answer"]
+                       else row["answer"])
+            steps.append(Step(label, f"read exactly: {row['answer']}", verdict))
+        steps.append(Step(
+            "what the off-battery rows prove",
+            "A decision stored per case name cannot answer a parameter set the "
+            "battery never ran.  Every row above was computed by the exact "
+            "engine from its own decimal-string inputs, so the count of "
+            "distinct answers is a measurement and not the size of a table.",
+            f"{report['distinct']} distinct answers among {report['cases']}"))
+        return Solution(
+            query=query, kind="report",
+            answer=f"report dynamics: {report['cases']} decisions re-read -- "
+                   f"{report['declared']} the supplied battery holds and "
+                   f"{report['off_battery']} parameter sets it never ran -- "
+                   f"and {report['distinct']} distinct answers",
+            steps=tuple(steps),
+            expected={"cases": str(report["cases"]),
+                      "declared": str(report["declared"]),
+                      "off_battery": str(report["off_battery"]),
+                      "distinct": str(report["distinct"])},
+            script_spec={"template": "report_dynamics", "args": {}},
             payload={"report": jsonable(report)})
 
     # -- the archive's search loop, measured ------------------------------

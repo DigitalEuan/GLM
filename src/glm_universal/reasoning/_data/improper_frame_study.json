@@ -15,7 +15,7 @@
  ],
  "lean": {
   "declared": 19,
-  "held": true,
+  "held": false,
   "sorry": 0,
   "theorems": 19
  },
@@ -45,7 +45,7 @@
   "lorentz_units"
  ],
  "queries": 30,
- "source_digest": "f4da52431a0ecec601374b4a1e75c423c429dd08ac9ef02a97b84605e1a5d67f",
+ "source_digest": "72766b0034618b9758f766cea6dbdb1b37a72fb5020e97b38ad499e14fca6297",
  "synthetic": {
   "by_demos": {
    "1": {

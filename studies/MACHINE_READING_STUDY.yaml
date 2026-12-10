@@ -1,0 +1,94 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 7 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: 245 evaluation answers and 197 planner questions over six sets frozen before the change;
+  241 of 243 passed on arrival, both reds are closed and the record now reads 193 answered and 51 refused
+  with none wrong, and one line `@<set>.<row>=member;` parses back to the pair it was written from.
+directives:
+- D15
+- D16
+- D22
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - evaluation/harness.py
+  - evaluation/stepwise_five_cases.py
+  - reasoning/machine_reading_frozen.py
+  - reasoning/register_files.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: MACHINE_READING_STUDY.md
+  test:
+  - test_carried_read.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: MACHINE_READING_STUDY
+junctions: []
+last_altered: 6 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - M1
+  - M2
+  - M3
+  - M4
+  - M5
+  - M6
+  met:
+  - M2
+  - M3
+  - M4
+  - M5
+  - M6
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: Can the machine read which rows belong to a declared set — a membership file, `@<set>.<row>=member;`
+  — so that the typed planner answers over a set's rows rather than one row at a time, and can it do so
+  without moving an answer the tree already pins?
+recomputed_by: '`glm_universal.reasoning.machine_reading_frozen.state`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-the-step-and-why-it-is-first
+  heading: 1. The step, and why it is first
+- anchor: 2-what-the-membership-file-is
+  heading: 2. What the membership file is
+- anchor: 3-pre-registration-declared-6-december-2026-before-any-code
+  heading: 3. Pre-registration — declared 6 December 2026, before any code
+- anchor: 4-the-frozen-path
+  heading: 4. The frozen path
+- anchor: 5-what-this-does-not-claim
+  heading: 5. What this does not claim
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: 'The machine''s reading, the rest: the membership file'
+verdict: The line kind, the ladder, the controls, the pass marks and the perturbation were declared before
+  the code; the frozen path of §4 was taken on a tree that was not all green and its two reds are closed;
+  the membership line parses (§4.4); a whole set reads back with its members and its three refusals named
+  (§4.7); the planner answers over a set's rows where it refused at L0 (§4.8); the frozen 245 were re-asked
+  with every movement declared (§4.9); and the perturbation moved one line and one member (§4.10) — L1,
+  L2 and L3 of §3 taken, M1 to M6 met.
+wobble_deps: []

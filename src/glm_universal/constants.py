@@ -42,6 +42,14 @@ change any value.  The consolidation is the structural face of D6
 data") extended to constants: nothing fundamental is typed in two
 places.*
 
+*Last altered 7 December 2026 (§5e round: a measurement takes the session it measures against from its caller, so no reasoning module names the runtime and the Lean development leaves its closure; studies/ITERATION_COST_STUDY.md §5l).*
+
+*Last altered 6 December 2026 (the exact-arithmetic round): the supplied
+battery's window -- :data:`EXACT_ARITHMETIC_CASES`,
+:data:`EXACT_ARITHMETIC_STEPS` and :data:`EXACT_ARITHMETIC_CAP_BITS` -- so
+that the package test of ``studies/EXACT_ARITHMETIC_STUDY.md`` §5 and any
+reader of the same window take it from one place (D21).*
+
 *Last altered 31 October 2026 (repository check): directive D21 (the owner's
 instruction that this module is the single source of constants); the shared
 paths of the reorganised tree (the Lean development and its holding folder,
@@ -65,6 +73,15 @@ from typing import (
 )
 
 from .integrity import sha256_hex
+
+#: The canonical names of the worked end-to-end tasks ``task <name>`` runs.
+#: Defined here (D21: one definition per constant) because three modules read
+#: it and two of them must not import the runtime session to do so --
+#: ``language/build.py``, which the parser reaches, and ``runtime/session.py``,
+#: which re-exports it.  A measurement that imported the session to reach this
+#: tuple carried all 429 Lean files (§5e; ``studies/ITERATION_COST_STUDY.md``
+#: §5l).
+TASKS: Tuple[str, ...] = ("grid", "physics", "concepts")
 
 __all__ = [
     # Schema
@@ -100,6 +117,10 @@ __all__ = [
     "SENTENCE_PATTERN_NAMES",
     # Integrity
     "NULL_MODEL_SEED",
+    # Exact arithmetic (the supplied battery's window)
+    "EXACT_ARITHMETIC_CASES",
+    "EXACT_ARITHMETIC_STEPS",
+    "EXACT_ARITHMETIC_CAP_BITS",
     # Paths
     "REPOSITORY_ROOT",
     "PACKAGE_ROOT",
@@ -343,6 +364,28 @@ NULL_MODEL_SEED: str = "glm-null-model"
 
 
 # ---------------------------------------------------------------------------
+# Exact arithmetic: the window of the supplied battery
+# (studies/EXACT_ARITHMETIC_STUDY.md §5; D21)
+# ---------------------------------------------------------------------------
+
+#: The number of cases the supplied exact-arithmetic battery runs.  The item's
+#: ``PREREGISTRATION.md`` says 12 and lists 14; its runner runs 15, and the
+#: stored ``results/results_250/summary.json`` holds 15, so 15 is what a
+#: reader of the battery counts.
+EXACT_ARITHMETIC_CASES: int = 15
+
+#: The step count of the battery's recorded run (``results/results_250``): the
+#: horizon every stored decision of ``studies/EXACT_ARITHMETIC_STUDY.md`` §4
+#: is read at.
+EXACT_ARITHMETIC_STEPS: int = 250
+
+#: The exact branch's denominator-bit cap, ``2^20``: the window inside which
+#: the denominator-growth certificate is claimed, and the cap every stored
+#: death step is measured against.
+EXACT_ARITHMETIC_CAP_BITS: int = 2 ** 20
+
+
+# ---------------------------------------------------------------------------
 # Paths
 # ---------------------------------------------------------------------------
 
@@ -422,6 +465,50 @@ SOURCE_DONE_DIR: Path = SOURCE_MATERIAL_DIR / "done"
 
 #: The intake ledger: one record per supplied item, with its stage.
 INTAKE_LEDGER: Path = SOURCE_MATERIAL_DIR / "INTAKE.yaml"
+
+#: The formula-wheel candidate table: 3,370 Smith-chart matching networks with
+#: their physical figures.  The item's open blind-ranking part reads it.
+#: (Added 9 December 2026, the formula-wheel round.)
+FORMULA_WHEEL_CANDIDATES: Path = (
+    SOURCE_TODO_DIR / "formula_wheel" / "glm_smith_matching_candidates.csv")
+
+#: The work register: the open work of ``STATUS.md`` §2.1, machine-readable.
+#: It is the join between the To-Do list and the study manifests, and
+#: ``python3 -m glm_universal.tools brief --check`` fails when the two drift.
+#: (Added 4 December 2026, the agent-development round.)
+WORK_REGISTER: Path = REPOSITORY_ROOT / "WORK.yaml"
+
+#: The To-Do list the work register is checked against.
+STATUS_DOCUMENT: Path = REPOSITORY_ROOT / "STATUS.md"
+
+#: What a work-register row may say about the work: a round can take it
+#: (``ready``), it is a standing programme (``ongoing``), it needs the owner's
+#: machine or decision (``blocked-owner``), the owner set it aside
+#: (``parked``), it is done and awaiting the close (``measured``), or done.
+#: Read by ``corpus/yaml.py``'s register validator and by
+#: ``glm_universal.session``, so the two cannot disagree.
+WORK_STAGES: Tuple[str, ...] = (
+    "ready", "ongoing", "blocked-owner", "parked", "measured", "done",
+)
+
+#: The workspace virtual environment's interpreter, when one has been made.
+VENV_PYTHON: Path = REPOSITORY_ROOT / ".venv" / "bin" / "python"
+
+#: The order a round must run in when documents and measurements both move,
+#: in one sentence: write, render to a stable digest, then measure.  It is the
+#: epilog of ``brief --help`` and the rule stated at the top of
+#: :mod:`glm_universal.session`, so the next session meets it before it pays
+#: for it -- every stored measurement is guarded by the digest of the corpus
+#: it read, and one taken before the render settles is stale on arrival.
+#: (Added 5 December 2026, after a re-take pass was thrown away for exactly
+#: this reason.)
+DIGEST_ORDER: str = (
+    "Order of a round: write the documents and the code first; run `corpus "
+    "--refresh` until the render settles (a refresh that rewrites a document "
+    "changes the digest every measurement is guarded by); then re-take the "
+    "stale measurements `brief` names, each with its own command; then "
+    "`corpus --check`. A measurement taken before the render settles is "
+    "stale on arrival, and it is paid for twice.")
 
 #: The one wheels folder (directive D5 and the intake rule): every wheel the
 #: GLM uses lives in this package.

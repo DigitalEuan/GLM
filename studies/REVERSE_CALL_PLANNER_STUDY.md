@@ -174,11 +174,11 @@ evaluation, 188 cases at the last reading.
 <!-- generated: plannersandbox-fallback -->
 | reading | value |
 |---|---|
-| evaluation cases | 237 |
-| the runtime answers | 181 |
-| the runtime refuses | 56 |
+| evaluation cases | 245 |
+| the runtime answers | 188 |
+| the runtime refuses | 57 |
 | of those, classified principled | 10 |
-| the planner is consulted on | 46 |
+| the planner is consulted on | 47 |
 | principled refusals reaching the planner | 0 |
 | answers the runtime does not give | 0 |
 | **safety gate** | **True** |

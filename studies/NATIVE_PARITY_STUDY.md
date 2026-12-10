@@ -235,32 +235,32 @@ current reading. The document mark is a draw, not a result either way.
 <!-- generated: nativeparity-lean -->
 | queries | ranking | hit@1 | hit@3 | hit@5 | hit@10 | precision@5 | MRR@10 |
 |---|---|---|---|---|---|---|---|
-| declarations | *address* — the shipped raw Leech distance | 54 | 71 | 81 | 97 | 16.5 % | 0.321 |
-| declarations | *features* — the raw structural vector (the standard) | 53 | 70 | 79 | 94 | 16.0 % | 0.318 |
-| declarations | *features2* — raw structural, then raw lexical (like for like) | 59 | 77 | 84 | 97 | 17.7 % | 0.344 |
-| declarations | **native** — read-back, then Leech distance, then name | 55 | 72 | 80 | 97 | 16.1 % | 0.325 |
-| declarations | **native2** — structural book, then lexical book, each in two layers | 59 | 77 | 84 | 97 | 17.7 % | 0.344 |
-| goals | *address* — the shipped raw Leech distance | 6 | 12 | 16 | 21 | 5.1 % | 0.100 |
-| goals | *features* — the raw structural vector (the standard) | 9 | 14 | 15 | 22 | 5.1 % | 0.121 |
-| goals | *features2* — raw structural, then raw lexical (like for like) | 9 | 16 | 17 | 24 | 5.5 % | 0.130 |
-| goals | **native** — read-back, then Leech distance, then name | 9 | 13 | 15 | 20 | 5.0 % | 0.115 |
-| goals | **native2** — structural book, then lexical book, each in two layers | 9 | 16 | 17 | 23 | 5.5 % | 0.129 |
+| declarations | *address* — the shipped raw Leech distance | 59 | 75 | 82 | 92 | 15.7 % | 0.340 |
+| declarations | *features* — the raw structural vector (the standard) | 58 | 69 | 78 | 90 | 15.6 % | 0.326 |
+| declarations | *features2* — raw structural, then raw lexical (like for like) | 59 | 77 | 83 | 97 | 16.2 % | 0.346 |
+| declarations | **native** — read-back, then Leech distance, then name | 59 | 74 | 80 | 91 | 15.7 % | 0.336 |
+| declarations | **native2** — structural book, then lexical book, each in two layers | 59 | 77 | 83 | 97 | 16.3 % | 0.346 |
+| goals | *address* — the shipped raw Leech distance | 4 | 8 | 9 | 17 | 2.6 % | 0.068 |
+| goals | *features* — the raw structural vector (the standard) | 7 | 10 | 12 | 16 | 3.8 % | 0.092 |
+| goals | *features2* — raw structural, then raw lexical (like for like) | 8 | 11 | 13 | 20 | 4.2 % | 0.104 |
+| goals | **native** — read-back, then Leech distance, then name | 4 | 11 | 12 | 17 | 3.8 % | 0.077 |
+| goals | **native2** — structural book, then lexical book, each in two layers | 8 | 11 | 13 | 20 | 4.2 % | 0.104 |
 
-204 declaration queries and 101 goal queries over 9,341 declarations.  The read-back is exact for 9,341 of 9,341 stored addresses and 101 of 101 goal addresses (largest residue 3, covering radius 4).  `native` at least matches `features` on the declarations: yes; on the goals: no.  `native2` at least matches `features`: yes and yes; and `features2`, like for like: yes and no.
+203 declaration queries and 101 goal queries over 9,723 declarations.  The read-back is exact for 9,723 of 9,723 stored addresses and 101 of 101 goal addresses (largest residue 3, covering radius 4).  `native` at least matches `features` on the declarations: yes; on the goals: no.  `native2` at least matches `features`: yes and yes; and `features2`, like for like: yes and yes.
 <!-- end generated -->
 
 <!-- generated: nativeparity-documents -->
 | ranking | queries with a hit at 5 | precision@5 |
 |---|---|---|
-| *lexical* — the shipped raw Leech distance | 10 / 60 | 3.7 % |
-| **lexical_native** — read-back, then Leech distance, then name | 10 / 60 | 4.0 % |
-| **lexical_native2** — lexical book, then structural book, each in two layers | 10 / 60 | 4.0 % |
-| *lexical_raw* — the raw lexical vector (the standard) | 10 / 60 | 4.0 % |
-| *lexical_raw2* — raw lexical, then raw structural (like for like) | 10 / 60 | 4.0 % |
-| *text* — word overlap, ties by name (the shipped live ranking) | 41 / 60 | 30.0 % |
-| **text_native** — word overlap, ties by lexical Leech distance | 41 / 60 | 30.0 % |
+| *lexical* — the shipped raw Leech distance | 7 / 60 | 2.7 % |
+| **lexical_native** — read-back, then Leech distance, then name | 7 / 60 | 2.7 % |
+| **lexical_native2** — lexical book, then structural book, each in two layers | 8 / 60 | 3.0 % |
+| *lexical_raw* — the raw lexical vector (the standard) | 7 / 60 | 2.7 % |
+| *lexical_raw2* — raw lexical, then raw structural (like for like) | 8 / 60 | 3.0 % |
+| *text* — word overlap, ties by name (the shipped live ranking) | 42 / 60 | 31.7 % |
+| **text_native** — word overlap, ties by lexical Leech distance | 42 / 60 | 31.7 % |
 
-60 section queries over 2,750 sections; the read-back is exact for 2,750 of 2,750 lexical addresses.  `lexical_native` at least matches `lexical_raw`: yes; `lexical_native2` at least matches it: yes, and `lexical_raw2` like for like: yes; `text_native` at least matches `text`: yes.
+60 section queries over 2,887 sections; the read-back is exact for 2,887 of 2,887 lexical addresses.  `lexical_native` at least matches `lexical_raw`: yes; `lexical_native2` at least matches it: yes, and `lexical_raw2` like for like: yes; `text_native` at least matches `text`: yes.
 <!-- end generated -->
 
 ### 3.3 The live document ranking
@@ -306,10 +306,10 @@ The read-back scorer meets its mark (24 of 24, all minimal, all verified, the sa
 | **N4b** | `text_native` ≥ `text` (documents, the live ranking) | met |
 | **N5** | `readback` scorer: 24 of 24, minimal, verified, same proposals | met |
 | **N6** | `native2` ≥ `features` (declarations and goals) | met |
-| **N7** | `native2` ≥ `features2`, like for like | **not met** |
+| **N7** | `native2` ≥ `features2`, like for like | met |
 | **N8** | `lexical_native2` ≥ `lexical_raw` and `lexical_raw2` | met |
 
-7 of 10 marks met.
+8 of 10 marks met.
 <!-- end generated -->
 
 **Re-read at the close of Phase 71.** Phase 71's Lean file moved the corpus

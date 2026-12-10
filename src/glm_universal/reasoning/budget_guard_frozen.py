@@ -28,6 +28,12 @@ Exactness
 ---------
 Strings, booleans and ints only.
 
+*Last altered 9 December 2026 (the settling round): the nine causes every
+frozen path of the shared evaluation declares are read from
+``reasoning.declared_causes`` instead of typed here (D21); the causes this
+baseline alone needs and the two it words for itself stay beside it, and every
+reported string is unchanged.*
+
 *Last altered 31 October 2026 (repository check): the record names the cases
 whose status changed (``status_changed``), and ``report-directives`` and the
 three ``report hole`` reports of Phase 149 gained declared causes; the causes
@@ -44,6 +50,7 @@ from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
 from .. import integrity
+from . import declared_causes as dc
 
 __all__ = [
     "BASELINE_PATH", "DATA_PATH", "DECLARED_CAUSES", "UNGUARDED",
@@ -56,16 +63,11 @@ BASELINE_PATH: Path = _HERE / "_data" / "budget_guard_baseline.json"
 DATA_PATH: Path = _HERE / "_data" / "budget_guard_frozen.json"
 
 #: Why a baseline case's text may move, declared before the measurement.
-DECLARED_CAUSES: Dict[str, str] = {
-    # the tree measures itself
-    "report-lean": "the tree: the Lean declaration count, measured live",
-    "report-retrieval": "the tree: the address-book index over the Lean "
-                        "declarations",
-    "report-relay": "the tree: the stack relay's strides are drawn from the "
-                    "Lean declarations",
-    "report-anonymous": "the tree: the anonymous register's queries are the "
-                        "relay's strides",
-    "report-generated": "the tree: the overlay's stored bytes, measured live",
+#: The causes every frozen path of the shared evaluation declares are in
+#: :mod:`glm_universal.reasoning.declared_causes` (one place, D21); this
+#: module adds the ones its own baseline needs, and overrides an entry only
+#: where its baseline saw the change from another point.
+DECLARED_CAUSES: Dict[str, str] = dc.merged({
     # the new kind
     "unknown-nonsense": "Phase 147: the list of query kinds the refusal names "
                         "gains 'hole'; 31 October 2026: and the four lookup "
@@ -80,23 +82,7 @@ DECLARED_CAUSES: Dict[str, str] = {
                                "new ones",
     "report-routes": "Phase 147: the route table lists the query kinds, which "
                      "gain 'hole'",
-    # Added 31 October 2026 (repository check), after a re-take found this
-    # text moved: the report counts the standing rules, measured live, and the
-    # register grew from the baseline's 16 to 22 (D17-D22, the last added on
-    # 31 October 2026).  The answer's status and form are unchanged.
-    "report-directives": "the tree: the directives register, measured live "
-                         "(16 standing rules at the baseline, 22 now)",
-    # Added 31 October 2026 (repository check), after a re-take found these
-    # three texts moved: Phase 149 (HOLE_REPORTS_L5_STUDY.md) came after this
-    # baseline and gives each of the three reports the L5 clause, keeping the
-    # round's own text verbatim as its prefix.
-    "report-hole-classifier": "Phase 149: the report keeps its round's text "
-                              "and adds the L5 clause",
-    "report-hole-ladder": "Phase 149: the report keeps its round's text and "
-                          "adds the L5 clause",
-    "report-hole-failures": "Phase 149: the report keeps its round's text and "
-                            "adds the L5 clause",
-}
+})
 
 #: The functions that read the construction ladder without the guard: the
 #: measurement modules' own readings (Phases 125-129).

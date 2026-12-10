@@ -1,0 +1,85 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 10 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: '**The pair (reactive power, plain imaginary part) for `V = 1`, `I = j`: `-1` and `+1`.**
+  One operator carries the conjugation; the other does not; the sign is the whole difference. Exact integers
+  (D7).'
+directives:
+- D7
+- D22
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - engineering/operators.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: FORMULA_WHEEL_OPERATORS_STUDY.md
+  test:
+  - test_operators.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: FORMULA_WHEEL_OPERATORS_STUDY
+junctions: []
+last_altered: 10 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared: []
+  met: []
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: The item's Priority 5 asks for *typed dot products, cross products, tensor contractions, conjugation,
+  real and imaginary projections, complex magnitude and phase, and frame assumptions*, and says in the
+  same breath that **ordinary multiplication must not stand for every physical operator**. Does the tree
+  hold those operators, with the conjugation and the projections kept distinct from a plain product, and
+  with no float where the exact answer does not exist?
+recomputed_by: '`glm_universal.engineering.operators.operator_checks`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 0-what-this-document-is
+  heading: 0. What this document is
+- anchor: 1-what-was-built
+  heading: 1. What was built
+- anchor: 2-the-operator-that-carries-the-difference
+  heading: 2. The operator that carries the difference
+- anchor: 3-the-refusals-are-part-of-the-operator
+  heading: 3. The refusals are part of the operator
+- anchor: 4-the-checks
+  heading: 4. The checks
+- anchor: 5-what-is-left
+  heading: 5. What is left
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: formula_wheel — Priority 5, the typed operators
+verdict: '**Built.** One module, `engineering/operators.py`, holds them over the tree''s exact complex
+  number `GaussQ` (a pair of rationals), and `operator_checks()` returns **17** named checks, each a definition
+  held against the operator; 21 tests pass. The operator that carries the difference is complex power:
+  for `V = 1` and `I = j`, `V·conj(I) = -j` and `V·I = +j`, so the two differ in the **sign of the reactive
+  part**, the defect the item''s W2 wheel names, where dimensions cannot tell real, reactive, apparent
+  and complex power apart: the conjugation makes the difference. Where an answer is not rational the operator
+  **refused** it, because an operator that invented an answer would break D7: `|1 + j|` and `sqrt(1 +
+  j)` are refused, while `|3 + 4j| = 5` and `sqrt(3 + 4j) = 2 + j` are exact.'
+wobble_deps: []

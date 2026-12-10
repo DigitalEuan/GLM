@@ -55,7 +55,7 @@
  },
  "R5": {
   "read": [],
-  "tried": 4977
+  "tried": 5145
  },
  "R6": {
   "first_false": 13,
@@ -70,7 +70,7 @@
  "lean": {
   "declared": 10,
   "file": "RequestProject/GLM/ResumedDialogue.lean",
-  "held": true,
+  "held": false,
   "met": true,
   "sorry": 0,
   "theorems": 10
@@ -91,7 +91,7 @@
   "nearest": 48
  },
  "met": 9,
- "source_digest": "161d0c421cdd9f1801b834ddcf67516880c22939f6fda835896615d982359a3d",
+ "source_digest": "63e65924fe26196457fddb61584ddecb82fd9e02314c47a9fb0d5d5aca5591a7",
  "taken": 9,
  "ties": {
   "locate": 3,

@@ -1,6 +1,21 @@
 """``glm_universal.intake.actions`` -- what the intake commands do.
 
 *Created 31 October 2026 (repository check; directive D22).*
+*Last altered 9 December 2026 (the wobble round): ``run_test`` makes an item's
+foreign paths portable -- :func:`make_portable` points every quoted absolute
+path in a scratch copy at the copy, the run folder or a module of
+:mod:`.compat`, records each move in the result's ``detail``, and never writes
+the item's own bytes; an ``item:`` reference resolves to the longest prefix of
+its words that the copy holds, so a script in a folder with a space can be
+named as a test.*
+*Last altered 5 December 2026 (the adopt round): ``adopt`` -- the record of an
+item already filed in ``ToDo/`` with no record in the ledger, written by the
+tool (no file moved), so the ledger and the folders are never reconciled by
+hand; ``unadopted`` names what it would take.
+*Last altered 5 December 2026 (Phase 194): ``record_use`` -- the GLM-use
+record a promotion to ``absorbed`` needs, written by running the command; and
+``lean_defer`` -- the owner's decision that the Lean check comes at the end of
+the line, so ``advance`` passes the two Lean stages over.
 *Last altered 31 October 2026: ``lean_written`` runs the static check;
 ``lean_verified`` and every later promotion need the current build record;
 staged code, its overlay and ``absorb_staged``; every test result records the
@@ -23,6 +38,10 @@ decision to carry an item's written and statically checked Lean files past
 ``lean_verified`` while no toolchain is available, recorded as ``lean_owed``
 so the stages above it are not blocked and every reading of the intake says
 the build is still to come; ``confirm_build`` records the build that ends it.*
+*Last altered 5 December 2026 (the intake round): ``lean_none`` -- the record
+of an item that owes no Lean file at all (a supplied note that states no
+finite claim to prove), against the closed study whose Lean obligations
+section says none, so that the two Lean stages are not unpassable for it.*
 
 Each action reads the ledger, acts, and writes the ledger back with the day's
 date in ``last_action``.  An action that would break a rule is refused with a
@@ -32,6 +51,8 @@ that fails during :func:`advance` still records the test results it took
 
 ``register``  a new item: moved (or copied) into ``ToDo/``, with a stub record
               at ``received``.
+``adopt``     an item already filed in ``ToDo/``: its record at ``received``,
+              written here rather than by hand, and no file moved or copied.
 ``scaffold``  a draft study pair ``studies/<ID>_STUDY.md`` + ``.yaml`` in the
               house shape: the Tier-0 block, the questions, the marks declared
               before the code, the Lean obligations.  Never overwrites.
@@ -113,16 +134,19 @@ from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 from .. import constants as C
 from . import gates
 from .ledger import (
-    AHEAD_FIELD, AHEAD_STATE, KINDS, LEAN_OWED_FIELD, STAGE_NAMES, STAGES, TERMINAL, Layout,
+    AHEAD_FIELD, AHEAD_STATE, GLM_USE_FIELD, KINDS, LEAN_DEFERRED_FIELD, LEAN_OWED_FIELD,
+    STAGE_NAMES, STAGES, TERMINAL, Layout,
     LedgerError, as_list, folder_items, item_location, load, load_provisional, loose_items,
     record_by_id, save, save_provisional, stage_index, stage_key, today,
 )
 
 __all__ = [
     "item_id_for", "study_id_for", "status_rows", "status_table",
-    "intake_report", "register", "scaffold", "advance", "retest", "accept", "close",
+    "intake_report", "register", "adopt", "unadopted", "scaffold", "advance", "retest",
+    "accept", "close",
     "run_test", "run_lean_check", "next_gate", "staged_overlay", "install_staged",
     "absorb_staged", "provisional", "absorb_ahead", "confirm_build", "defer_lean",
+    "record_use", "lean_defer",
 ]
 
 #: A test runner: ``(ref, command, cwd, env, timeout) -> (result, detail)``
@@ -295,6 +319,85 @@ def _stamp(rec: Dict[str, Any], what: str, day: Optional[datetime.date]) -> None
     rec["last_action"] = f"{today(day)}: {what}"
 
 
+# ---------------------------------------------------------------------------
+# adopt
+# ---------------------------------------------------------------------------
+
+def _received(rid: str, rel: str, kind: Optional[str], offers: Optional[str]) -> Dict[str, Any]:
+    """The stub record of an item filed at ``rel``: no evidence yet, triage next."""
+    rec: Dict[str, Any] = {
+        "id": rid,
+        "path": rel,
+        "kind": kind or "",
+        "offers": offers or "",
+        "stage": "received",
+        "next_step": "triage: write kind, offers (what it claims or offers) and the next step, "
+                     "then `advance " + rid + " triaged`",
+    }
+    if Path(rel).suffix.lower() in (".zip", ".pdf"):
+        rec["local_only"] = True
+    return rec
+
+
+def unadopted(layout: Optional[Layout] = None) -> List[Path]:
+    """Every item filed directly in ``ToDo/`` that the ledger does not name."""
+    lay = layout or Layout.default()
+    named = {str(r.get("path") or "") for r in load(lay).get("items", [])}
+    return [p for rel, p in folder_items(lay).items()
+            if rel.startswith("ToDo/") and rel not in named]
+
+
+def adopt(names: Sequence[str] = (), layout: Optional[Layout] = None, *,
+          kind: Optional[str] = None, offers: Optional[str] = None,
+          day: Optional[datetime.date] = None) -> List[Dict[str, Any]]:
+    """Give records at ``received`` to items already filed in ``ToDo/``.
+
+    ``names`` are items already filed there (the folder or file name, or a
+    path to it); with none, every item :func:`unadopted` names is adopted in
+    turn.  Nothing is moved or copied -- :func:`register` is what files new
+    material -- so an item that reached ``ToDo/`` before the ledger named it
+    gets its record from the tool rather than by hand.  ``kind`` and
+    ``offers`` describe one item and are refused for a batch."""
+    lay = layout or Layout.default()
+    if kind is not None and kind not in KINDS:
+        raise LedgerError(f"kind {kind!r} is not one of {', '.join(KINDS)}")
+    data = load(lay)
+    named = {str(r.get("path") or ""): r.get("id") for r in data.get("items", [])}
+    filed = folder_items(lay)
+    if names:
+        chosen: List[Tuple[str, Path]] = []
+        for name in names:
+            rel = "ToDo/" + Path(str(name)).name
+            if rel not in filed:
+                where = "done/" + Path(str(name)).name
+                hint = ("; it is filed in done/, where a finished item is closed with "
+                        "`intake close`" if where in filed
+                        else "; nothing is filed under ToDo/ by that name")
+                raise LedgerError(f"cannot adopt {name}{hint}")
+            if rel in named:
+                raise LedgerError(f"{rel} already has a record ({named[rel]}); adopt names "
+                                  "only items the ledger does not")
+            chosen.append((rel, filed[rel]))
+    else:
+        chosen = [("ToDo/" + p.name, p) for p in unadopted(lay)]
+    if (kind is not None or offers is not None) and len(chosen) != 1:
+        raise LedgerError("kind and offers describe one item; name the one item they are for")
+    ids = set(named.values())
+    out: List[Dict[str, Any]] = []
+    for rel, path in chosen:
+        rid = item_id_for(path.name)
+        if rid in ids:
+            raise LedgerError(f"id {rid} is taken; adopt the item under a name of its own")
+        rec = _received(rid, rel, kind, offers)
+        _stamp(rec, "adopted from ToDo/ with no record in the ledger (no file moved)", day)
+        data.setdefault("items", []).append(rec)
+        ids.add(rid)
+        out.append(rec)
+    if out:
+        save(data, lay, day)
+    return out
+
+
 def register(path: str, layout: Optional[Layout] = None, *, item_id: Optional[str] = None,
              kind: Optional[str] = None, offers: Optional[str] = None,
              day: Optional[datetime.date] = None, copy: Optional[bool] = None) -> Dict[str, Any]:
@@ -336,17 +439,7 @@ def register(path: str, layout: Optional[Layout] = None, *, item_id: Optional[st
             shutil.copy2(src, dest)
     else:
         shutil.move(str(src), str(dest))
-    rec: Dict[str, Any] = {
-        "id": rid,
-        "path": f"ToDo/{src.name}",
-        "kind": kind or "",
-        "offers": offers or "",
-        "stage": "received",
-        "next_step": "triage: write kind, offers (what it claims or offers) and the next step, "
-                     "then `advance " + rid + " triaged`",
-    }
-    if dest.suffix.lower() in (".zip", ".pdf"):
-        rec["local_only"] = True
+    rec = _received(rid, f"ToDo/{src.name}", kind, offers)
     _stamp(rec, ("copied" if do_copy else "moved") + f" into ToDo/ and registered", day)
     data.setdefault("items", []).append(rec)
     save(data, lay, day)
@@ -687,6 +780,122 @@ def _package_test_command(path: Path, layout: Layout) -> List[str]:
     return [sys.executable, "-m", "glm_universal.intake.fallback_tests", str(path)]
 
 
+#  Path portability, 9 December 2026: an item is often studied on another
+#  machine and carried back to ``ToDo/``, so its scripts still name folders
+#  under that machine's home (``/home/z/my-project/research/...``).  That is not
+#  a claim about the item.  The intake copies the item, points every quoted
+#  absolute path at the copy -- a folder the copy holds, the run folder, or a
+#  module of `:mod:`.compat` the item names and did not bring -- and records
+#  what it moved.  The item's own bytes are never touched (D22).
+_QUOTED_PATH = re.compile(r"""(?P<q>["'])(?P<path>/(?:[A-Za-z0-9_.\-]+/)+[A-Za-z0-9_.\-]*)(?P=q)""")
+#  Folders that name the running system, not the author's: left alone.
+_SYSTEM_ROOTS = {"tmp", "dev", "proc", "sys", "usr", "bin", "sbin", "etc", "var",
+                 "lib", "boot", "lib64"}
+_COMPAT = Path(__file__).resolve().parent / "compat"
+#: Where a package an item names is installed once, to be copied into each run.
+_LIBS_CACHE = Path(tempfile.gettempdir()) / "glm-intake-libs"
+
+
+def install_libs(packages: Sequence[str], into: Path) -> List[str]:
+    """Install the third-party packages a record's ``libs`` names, once, below
+    :data:`_LIBS_CACHE`, and copy them into ``into`` (a folder of the run).
+    Returns the ``name version`` of each, in the order asked.
+
+    Nothing is installed into the repository or its virtual environment: the
+    package stays standard library and PyYAML, and an item that needs numpy
+    gets numpy beside its scratch copy for as long as the test runs.
+    """
+    done: List[str] = []
+    for spec in packages:
+        name = str(spec).split("==")[0].strip()
+        if not name:
+            continue
+        #  The cache is keyed by the whole spec, so a pinned `numpy==2.5.5`
+        #  never picks up a later release installed for another item.
+        key = str(spec).replace("==", "-").replace(" ", "")
+        cache = _LIBS_CACHE / key
+        holder = cache / "holder"
+        cache.mkdir(parents=True, exist_ok=True)
+        if not any(cache.glob(f"{name}*")):
+            holder.mkdir(parents=True, exist_ok=True)
+            p = subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--no-input",
+                                "--target", str(holder), str(spec)], capture_output=True, text=True)
+            if p.returncode != 0:
+                return done
+            for child in holder.iterdir():
+                shutil.move(str(child), str(cache / child.name))
+            shutil.rmtree(holder, ignore_errors=True)
+        version = ""
+        for info in cache.glob(f"{name}-*.dist-info"):
+            version = info.name[: -len(".dist-info")].split("-", 1)[1]
+            break
+        for child in sorted(cache.iterdir()):
+            dest = into / child.name
+            if dest.exists():
+                continue
+            if child.is_dir():
+                shutil.copytree(child, dest)
+            else:
+                shutil.copy2(child, dest)
+        done.append(f"{name} {version}".strip())
+    return done
+
+
+def make_portable(root: Path, out: Path, keep: Sequence[Path] = ()) -> List[str]:
+    """Rewrite the absolute paths quoted in ``root``'s ``.py`` files so the copy
+    runs here.  Returns one short line per move, ``file: old -> new``.
+
+    A path is pointed at the deepest suffix of itself that ``root`` holds
+    (``/home/z/proj/data`` becomes ``<copy>/data`` when the copy has ``data``),
+    else at ``out`` (a folder of the run, which also holds this module's
+    :mod:`.compat` modules) when it names a folder, else at ``out/<name>`` when
+    it names a file.  A path under ``keep`` -- the repository -- and one under a
+    system folder are left as they are.  Only the scratch copy is written.
+    """
+    moved: List[str] = []
+    kept = [p.resolve() for p in keep]
+
+    def target_for(literal: str) -> Optional[Path]:
+        parts = [p for p in literal.split("/") if p]
+        if len(parts) < 2 or parts[0] in _SYSTEM_ROOTS:
+            return None
+        if any(literal.startswith(str(k)) for k in kept):
+            return None
+        for n in range(len(parts), 1, -1):
+            candidate = root.joinpath(*parts[-n:])
+            if candidate.exists():
+                return candidate
+        if "." in parts[-1]:
+            return out / parts[-1]
+        return out
+
+    for path in sorted(root.rglob("*.py")):
+        if not path.is_file() or path.is_symlink():
+            continue
+        try:
+            text = path.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError):
+            continue
+
+        def swap(match: "re.Match[str]") -> str:
+            literal = match.group("path")
+            target = target_for(literal)
+            if target is None or literal.rstrip("/") == target.as_posix():
+                return match.group(0)
+            tail = "/".join([p for p in literal.split("/") if p][-2:])
+            shown = target.name or target.as_posix()
+            if target.parent == out:
+                shown = f"_out/{shown}" if target != out else "_out"
+            moved.append(f"{path.relative_to(root).as_posix()}: {tail} -> {shown}")
+            quote = match.group("q")
+            return f"{quote}{target.as_posix()}{quote}"
+
+        new = _QUOTED_PATH.sub(swap, text)
+        if new != text:
+            path.write_text(new, encoding="utf-8")
+    return moved
+
+
 def _env(extra: Sequence[Path]) -> Dict[str, str]:
     env = dict(os.environ)
     paths = [str(p) for p in extra] + [str(C.PACKAGE_ROOT.parent)]
@@ -733,18 +942,45 @@ def run_test(ref: str, rec: Mapping[str, Any], layout: Layout, *, timeout: int =
             scratch = Path(tmp) / item.name
             ignore = shutil.ignore_patterns("__pycache__", "*.pyc", ".lake")
             if item.is_dir():
-                shutil.copytree(item, scratch, ignore=ignore)
+                #  7 December 2026: links are copied as links, not followed.  An
+                #  item may carry a relative link to a sibling folder it was
+                #  supplied without (spatial_arithmetic_study's ARC_AGI script
+                #  link is one); following it makes the scratch copy fail and
+                #  dereferencing would put a different file in the item's place.
+                shutil.copytree(item, scratch, ignore=ignore, symlinks=True)
                 script = scratch / rel if rel not in ("", ".") else None
                 root = scratch
             else:
                 shutil.copy2(item, scratch)
                 script = scratch if rel in ("", ".") else Path(tmp) / rel
                 root = Path(tmp)
+            out = Path(tmp) / "_out"
+            out.mkdir(exist_ok=True)
+            for module in sorted(_COMPAT.glob("*.py")):
+                shutil.copy2(module, out / module.name)
+            moved = make_portable(root, out, keep=[layout.root]) if root.is_dir() else []
+            libs = install_libs([str(x) for x in (rec.get("libs") or [])], out)
+            if script is None or not script.exists():
+                #  A script whose folder holds a space (`Exact Integer Wobble/`)
+                #  cannot be named by splitting the reference on whitespace: the
+                #  longest prefix of the words that the copy holds is the path.
+                rest = ref[len("item:"):].strip().split()
+                for i in range(len(rest), 0, -1):
+                    candidate = root / " ".join(rest[:i])
+                    if candidate.exists():
+                        script, args = candidate, rest[i:]
+                        break
             if script is None or not script.exists():
                 return "error", f"{ref}: no such script in the item"
             cwd = script.parent
-            return run(ref, [sys.executable, str(script), *args], cwd,
-                       _env([cwd, root] if cwd != root else [root]), timeout)
+            result, detail = run(ref, [sys.executable, str(script), *args], cwd,
+                                 _env([cwd, root, out] if cwd != root else [root, out]),
+                                 timeout)
+            if moved:
+                detail += "; %d path(s) made portable: %s" % (len(moved), ", ".join(moved))
+            if libs:
+                detail += "; libs in the run folder: " + ", ".join(libs)
+            return result, detail
     if ref.startswith("staged:"):
         rel = ref[len("staged:"):].strip().split(" ", 1)[0]
         source = gates.staged_test_path(ref, rec, layout)
@@ -920,6 +1156,10 @@ def advance(item_id: str, stage: str, layout: Optional[Layout] = None, *,
     if stage_index(target) <= stage_index(current):
         raise LedgerError(f"{item_id} is already at {STAGE_NAMES[current]}")
     through = STAGES[stage_index(current) + 1: stage_index(target) + 1]
+    if gates.skips_lean(rec):
+        #  The owner has deferred the Lean check to the end of the line: the
+        #  two Lean stages are passed over, not failed.
+        through = tuple(s for s in through if s not in ("lean_written", "lean_verified"))
     report: Dict[str, Any] = {"id": item_id, "from": current, "to": target, "ran": [],
                               "problems": [], "ok": False}
     tests = [str(x).strip() for x in as_list(rec.get("tests"))]
@@ -948,7 +1188,7 @@ def advance(item_id: str, stage: str, layout: Optional[Layout] = None, *,
     # Promotion to Lean verified or beyond re-reads the build record every
     # time: an item measured or absorbed later must still be verified by the
     # build of the files as they now stand.
-    fresh = stage_index(target) >= stage_index("lean_verified")
+    fresh = stage_index(target) >= stage_index("lean_verified") and not gates.skips_lean(rec)
     installed: List[str] = []
     open_first = target == "absorbed" and any(
         isinstance(p, Mapping) and p.get("status") == "open" for p in as_list(rec.get("parts")))
@@ -967,7 +1207,8 @@ def advance(item_id: str, stage: str, layout: Optional[Layout] = None, *,
             parked = Path(tempfile.mkdtemp(prefix="glm-intake-parked-"))
             if staged_dir is not None and staged_dir.is_dir():
                 shutil.move(str(staged_dir), str(parked / gates.STAGED_DIR))
-            report["problems"] += gates.evidence_problems(rec, lay, target, fresh=fresh)
+            report["problems"] += gates.evidence_problems(rec, lay, target, fresh=fresh,
+                                                          current=True)
             if report["problems"] and (parked / gates.STAGED_DIR).is_dir():
                 shutil.move(str(parked / gates.STAGED_DIR), str(staged_dir))
             shutil.rmtree(parked, ignore_errors=True)
@@ -1438,6 +1679,146 @@ def confirm_build(item_id: str, layout: Optional[Layout] = None, *,
 # ---------------------------------------------------------------------------
 # retest
 # ---------------------------------------------------------------------------
+
+def lean_none(item_id: str, study: str, why: str,
+              layout: Optional[Layout] = None, *,
+              day: Optional[datetime.date] = None) -> Dict[str, Any]:
+    """Record that an item owes no Lean file (5 December 2026, the intake round).
+
+    A supplied note that states no finite claim to prove has nothing for the
+    build to check, and the two Lean stages of the ladder would otherwise be
+    unpassable for it.  The record then says so explicitly -- the closed study
+    the decision was taken against, why, and the date -- and the Lean stages
+    pass as owed nothing.  Refused when the item names Lean files, when the
+    study is not a closed one, or when the reason is empty.
+    """
+    from .ledger import LEAN_NONE_FIELD, today
+
+    lay = layout or Layout.default()
+    data = load(lay)
+    rec = record_by_id(data, item_id)
+    if rec.get("stage") in TERMINAL:
+        raise LedgerError(f"{item_id} is {rec.get('stage')}; its intake is finished")
+    lean = [str(n) for n in as_list(rec.get("lean"))]
+    if lean:
+        raise LedgerError(
+            f"{item_id} names Lean files ({', '.join(lean)}); an item that owns "
+            "Lean cannot record that it owes none")
+    sid = str(study or "").strip()
+    if not sid:
+        raise LedgerError("name the study the decision was taken against (--study)")
+    if not str(why or "").strip():
+        raise LedgerError("say why the item owes no Lean (--why)")
+    problems = gates.study_problems(sid, lay)
+    if problems:
+        raise LedgerError(f"study {sid} does not hold: {problems[0]}")
+    status = gates.study_status(sid, lay)
+    if status != "closed":
+        raise LedgerError(f"study {sid} is {status!r}, not closed: its Lean "
+                          "obligations are not settled")
+    rec[LEAN_NONE_FIELD] = {"study": sid, "why": str(why).strip(),
+                            "date": today(day)}
+    _stamp(rec, f"Lean: none owed ({sid}) -- {str(why).strip()}", day)
+    save(data, lay, day)
+    return rec
+
+
+def _run_use_command(command: str, layout: Layout, timeout: int) -> Tuple[str, str]:
+    """Run the GLM-use command in the repository; ``(status, last line)``."""
+    import os
+
+    env = dict(os.environ)
+    src = str(layout.root / "src")
+    env["PYTHONPATH"] = (src + os.pathsep + env["PYTHONPATH"]) if env.get("PYTHONPATH") else src
+    try:
+        proc = subprocess.run(command, shell=True, cwd=str(layout.root), env=env,
+                              capture_output=True, text=True, timeout=timeout)
+    except (OSError, subprocess.SubprocessError) as error:
+        return "fail", f"{type(error).__name__}: {error}"
+    out = [line.strip() for line in (proc.stdout or "").splitlines() if line.strip()]
+    err = [line.strip() for line in (proc.stderr or "").splitlines() if line.strip()]
+    detail = out[-1] if out else (err[-1] if err else "")
+    return ("pass" if proc.returncode == 0 else f"exit {proc.returncode}"), detail
+
+
+def record_use(item_id: str, command: str, shows: str,
+               layout: Optional[Layout] = None, *,
+               runner: Optional[Callable[[str], Tuple[str, str]]] = None,
+               day: Optional[datetime.date] = None,
+               timeout: int = 600) -> Dict[str, Any]:
+    """Record what the item gives the machine, by running the GLM on it
+    (5 December 2026, Phase 194).
+
+    An item is absorbed for what it lets the GLM do, and that is measured on
+    the machine: ``command`` is run here, against this repository (with
+    ``src`` on the path), and its exit status and last line of output are
+    stored with the day and what the run was meant to show.  The entry is
+    therefore an outcome, not a claim.  A run that does not pass is recorded
+    and then refused, so the record says what happened either way.  Returns
+    the record.
+    """
+    from .ledger import today
+
+    lay = layout or Layout.default()
+    data = load(lay)
+    rec = record_by_id(data, item_id)
+    if rec.get("stage") == "closed":
+        raise LedgerError(f"{item_id} is closed; it gives the machine nothing to measure")
+    cmd = str(command or "").strip()
+    if not cmd:
+        raise LedgerError("name the command that reaches the item through the GLM "
+                          "(--command)")
+    if not str(shows or "").strip():
+        raise LedgerError("say what the run was meant to show (--shows)")
+    status, detail = (runner or (lambda c: _run_use_command(c, lay, timeout)))(cmd)
+    rec[GLM_USE_FIELD] = {"command": cmd, "date": today(day),
+                          "shows": str(shows).strip(), "status": status,
+                          "output": str(detail)[:400]}
+    _stamp(rec, f"GLM use {status}: {cmd} -- {str(shows).strip()}", day)
+    save(data, lay, day)
+    if status != "pass":
+        raise LedgerError(f"the GLM-use command ended {status}: {str(detail)[:200]}")
+    return rec
+
+
+def lean_defer(item_id: str, decision: str, why: str,
+               layout: Optional[Layout] = None, *,
+               day: Optional[datetime.date] = None) -> Dict[str, Any]:
+    """Defer an item's Lean check to the end of the line (Phase 194).
+
+    The build is the last check before a result is trusted out in the world,
+    not a toll gate on the way there, and a toolchain the session does not
+    have must not stop the machine being developed.  The record keeps the
+    owner's decision, the day and why; the two Lean stages are then passed
+    over, every reading of the intake says the check is outstanding, and
+    ``intake confirm-build`` (or a later ``advance <id> lean_verified``) still
+    closes it.  Refused when the item names no Lean file -- an item that owes
+    none records ``lean_not_owed`` against its study -- and when it is
+    finished.
+    """
+    from .ledger import today
+
+    lay = layout or Layout.default()
+    data = load(lay)
+    rec = record_by_id(data, item_id)
+    if rec.get("stage") == "closed":
+        raise LedgerError(f"{item_id} is closed; nothing about it is still owing")
+    lean = [str(n) for n in as_list(rec.get("lean"))]
+    if not lean:
+        raise LedgerError(
+            f"{item_id} names no Lean file: a deferral is for an item whose Lean "
+            "is written and checked later (an item that owes none records "
+            "`lean-none` against its study)")
+    if not str(decision or "").strip():
+        raise LedgerError("record the decision to defer the check (--decision)")
+    if not str(why or "").strip():
+        raise LedgerError("say why the check comes later (--why)")
+    rec[LEAN_DEFERRED_FIELD] = {"decision": str(decision).strip(),
+                                "why": str(why).strip(), "date": today(day)}
+    _stamp(rec, f"Lean check deferred to the end of the line -- {str(why).strip()}", day)
+    save(data, lay, day)
+    return rec
+
 
 def retest(item_id: str, layout: Optional[Layout] = None, *, only_stale: bool = False,
            day: Optional[datetime.date] = None, timeout: int = 1800,

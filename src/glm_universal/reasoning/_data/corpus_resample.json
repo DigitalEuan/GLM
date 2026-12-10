@@ -1,413 +1,436 @@
 {
- "census": 9341,
- "corpus_digest": "c52bbb7de6943497d93bde20bfbbc456f746ffa379393a1cd9e93ce0bf30ed18",
- "depth": 291,
+ "census": 9845,
+ "corpus_digest": "e538a5ab58443f0424c738cb801a460ef0e6e19666b5cc0e757eaf3f3c8738a7",
+ "depth": 340,
  "drop_queries": {
   "declarations": [
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   202,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   202,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   202,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   202,
-   203,
-   203,
-   203,
-   203,
-   202,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   204,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   205,
+   204,
+   201,
+   205,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   204,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   205,
+   201,
+   201,
+   201,
+   204,
+   201,
+   201,
+   201,
+   201,
+   204,
+   204,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   205,
+   204,
+   201,
+   204,
+   201,
+   201,
+   201,
+   201,
+   201,
+   204,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   200,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   204,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   205,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   204,
+   201,
+   201,
+   204,
+   204,
+   201,
+   204,
+   201,
+   201,
+   201,
+   201,
+   205,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   205,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   205,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   204,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   204,
+   204,
+   205,
+   204,
+   204,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   204,
+   201,
+   201,
+   204,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
    201,
    203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   202,
-   203,
-   203,
-   202,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   202,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   202,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   202,
-   203,
-   203,
-   202,
-   202,
-   203,
-   202,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   202,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
+   201,
+   201,
+   201,
+   201,
+   205,
+   201,
+   201,
+   201,
    204,
-   204,
-   204,
-   204,
-   204,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   202,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   204,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   204,
-   202,
-   202,
-   203,
-   202,
-   202,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   202,
-   203,
-   203,
-   202,
-   203,
-   203,
-   203,
-   203,
-   204,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   204,
-   204,
-   204,
-   204,
-   204,
-   204,
-   204,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   205,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
    201,
    203,
-   203,
-   203,
-   203,
-   202,
-   203,
-   203,
-   203,
-   202,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   202,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201
   ],
   "goals": [
    101,
@@ -432,258 +455,10 @@
    101,
    101,
    101,
-   100,
    101,
    101,
    101,
    101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   102,
-   101,
-   101,
-   102,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   102,
-   101,
-   101,
-   101,
-   101,
-   100,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   100,
-   102,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   102,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   102,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   100,
-   101,
-   102,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   100,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   101,
-   102,
-   101,
-   101,
-   101,
-   101,
-   102,
    101,
    101,
    101,
@@ -748,6 +523,64 @@
    101,
    101,
    101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   102,
    101,
    101,
    101,
@@ -782,6 +615,50 @@
    101,
    101,
    101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
    102,
    101,
    101,
@@ -808,1674 +685,1935 @@
    101,
    101,
    101,
-   100,
    101,
    101,
    101,
    101,
-   100
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   102,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   102,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101,
+   101
   ]
  },
  "faithfulness": {
-  "corpus": 9341,
+  "corpus": 9845,
   "met": true,
   "mismatches": [],
-  "pool": 9341
+  "pool": 9845
  },
- "files": 404,
+ "files": 427,
  "filter_check": {
   "files": [
    {
     "differ": 0,
     "file": "Wheels/CentWheels.lean",
-    "queries": 202
+    "queries": 203
    },
    {
     "differ": 0,
     "file": "Rule30/DiagCertFour1.lean",
-    "queries": 204
+    "queries": 201
    },
    {
     "differ": 0,
     "file": "Address.lean",
-    "queries": 203
+    "queries": 201
    },
    {
     "differ": 0,
-    "file": "Retrieval.lean",
-    "queries": 203
+    "file": "RateRepair.lean",
+    "queries": 201
    },
    {
     "differ": 0,
     "file": "ZeroStorageV5.lean",
-    "queries": 203
+    "queries": 201
    }
   ],
   "met": true
  },
  "held_fixed": {
-  "baseline_changed": 0,
+  "baseline_changed": 110,
   "files": [
    {
-    "changed": 9,
+    "changed": 119,
     "file": "Address.lean"
    },
    {
-    "changed": 18,
+    "changed": 128,
     "file": "AddressRead.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "Admission.lean"
    },
    {
-    "changed": 7,
+    "changed": 112,
+    "file": "AdversarialDialogue.lean"
+   },
+   {
+    "changed": 117,
     "file": "AffineOutput.lean"
    },
    {
-    "changed": 2,
+    "changed": 112,
     "file": "Agree.lean"
    },
    {
-    "changed": 13,
+    "changed": 123,
     "file": "AlignmentPoints.lean"
    },
    {
-    "changed": 3,
+    "changed": 113,
     "file": "Anonymous.lean"
    },
    {
-    "changed": 6,
+    "changed": 116,
     "file": "AnsweringQuestion.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "AstIndex.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "AxiomGuard.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "BudgetReading.lean"
    },
    {
-    "changed": 22,
+    "changed": 132,
     "file": "Calibration.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "CarriedFork.lean"
    },
    {
-    "changed": 1,
+    "changed": 111,
     "file": "CarriedRead.lean"
    },
    {
-    "changed": 3,
+    "changed": 113,
     "file": "Cascade.lean"
    },
    {
-    "changed": 9,
+    "changed": 119,
     "file": "CellGuard.lean"
    },
    {
-    "changed": 3,
+    "changed": 113,
     "file": "CelsiusRegister.lean"
    },
    {
-    "changed": 8,
+    "changed": 118,
     "file": "CertifiedStreams.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "CitationScope.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "CognitionRoundTwo.lean"
    },
    {
-    "changed": 13,
+    "changed": 123,
     "file": "ColumnExtremum.lean"
    },
    {
-    "changed": 1,
+    "changed": 111,
     "file": "Combiner.lean"
    },
    {
-    "changed": 11,
+    "changed": 121,
     "file": "Comparative.lean"
    },
    {
-    "changed": 4,
+    "changed": 114,
     "file": "Completion.lean"
    },
    {
-    "changed": 1,
+    "changed": 111,
     "file": "ComposedRadicals.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "Computable.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "ConditionalInduction.lean"
    },
    {
-    "changed": 4,
+    "changed": 114,
     "file": "ConfidenceFloor.lean"
    },
    {
-    "changed": 4,
+    "changed": 114,
     "file": "ConfigurationReading.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "Conjugate.lean"
    },
    {
-    "changed": 145,
+    "changed": 293,
     "file": "ConnectedMachine.lean"
    },
    {
-    "changed": 8,
+    "changed": 118,
     "file": "ConstantBound.lean"
    },
    {
-    "changed": 83,
+    "changed": 194,
     "file": "Constants.lean"
    },
    {
-    "changed": 16,
+    "changed": 126,
     "file": "ConstructionLadder.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "Controller.lean"
    },
    {
-    "changed": 37,
+    "changed": 147,
     "file": "Conversation.lean"
    },
    {
-    "changed": 5,
+    "changed": 115,
     "file": "CoordinateJunction.lean"
    },
    {
-    "changed": 13,
+    "changed": 123,
     "file": "CoordinateOrder.lean"
    },
    {
-    "changed": 4,
+    "changed": 114,
     "file": "CopyLemma.lean"
    },
    {
-    "changed": 1,
+    "changed": 111,
     "file": "Corpus.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "CorpusDefinitions.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "CorpusKnowledge.lean"
    },
    {
-    "changed": 1,
+    "changed": 111,
     "file": "CorpusResample.lean"
    },
    {
-    "changed": 22,
+    "changed": 132,
     "file": "CounterLasso.lean"
    },
    {
-    "changed": 44,
+    "changed": 154,
     "file": "Cube/HexTiles.lean"
    },
    {
-    "changed": 21,
+    "changed": 131,
     "file": "Cube/Stabiliser.lean"
    },
    {
-    "changed": 45,
+    "changed": 155,
     "file": "Cube/Surface.lean"
    },
    {
-    "changed": 15,
+    "changed": 125,
     "file": "Cube/Tax.lean"
    },
    {
-    "changed": 1,
+    "changed": 111,
     "file": "Cube/Three.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "CubicRadicals.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "CubicTrig.lean"
    },
    {
-    "changed": 22,
+    "changed": 132,
     "file": "Cumulative.lean"
    },
    {
-    "changed": 5,
+    "changed": 115,
     "file": "CumulativityRule.lean"
    },
    {
-    "changed": 6,
+    "changed": 116,
     "file": "DeclaredFrames.lean"
    },
    {
-    "changed": 5,
+    "changed": 115,
     "file": "DecoderConfidence.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "DeepHoleClassifier.lean"
    },
    {
-    "changed": 20,
+    "changed": 130,
     "file": "DeepHoleEscalation.lean"
    },
    {
-    "changed": 5,
+    "changed": 115,
     "file": "DeepHoleFailure.lean"
    },
    {
-    "changed": 33,
+    "changed": 143,
     "file": "DeltaSigma.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "Denotation.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "Derivations.lean"
    },
    {
-    "changed": 4,
+    "changed": 114,
     "file": "DerivationsTwo.lean"
    },
    {
-    "changed": 24,
+    "changed": 133,
     "file": "DesignedSubstrate.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "DimensionCarrier.lean"
    },
    {
-    "changed": 6,
+    "changed": 116,
     "file": "DiscourseState.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "Distinction.lean"
    },
    {
-    "changed": 1,
+    "changed": 111,
     "file": "DocumentTree.lean"
    },
    {
-    "changed": 2,
+    "changed": 112,
     "file": "DomainWheels.lean"
    },
    {
-    "changed": 3,
+    "changed": 113,
     "file": "EllipticCertificate.lean"
    },
    {
-    "changed": 8,
+    "changed": 118,
     "file": "Endianness.lean"
    },
    {
-    "changed": 1,
+    "changed": 111,
     "file": "EngineeringWheels.lean"
    },
    {
-    "changed": 29,
+    "changed": 139,
     "file": "Escalation.lean"
    },
    {
-    "changed": 3,
+    "changed": 113,
     "file": "Escalation/GolayTies.lean"
    },
    {
-    "changed": 2,
+    "changed": 112,
     "file": "Escalation/LayerStack.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "Escalation/LeechResidue.lean"
    },
    {
-    "changed": 2,
+    "changed": 112,
     "file": "Escalation/MasterStep.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "Escalation/Niemeier.lean"
    },
    {
-    "changed": 1,
+    "changed": 111,
     "file": "Escalation/Rule30Parity.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "EscalationLoop.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "EvidenceInUse.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
+    "file": "ExactArithmetic.lean"
+   },
+   {
+    "changed": 110,
     "file": "ExplanationAnchors.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "Extraspecial.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "Facets.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "Feedback.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "FieldSurface.lean"
    },
    {
-    "changed": 49,
+    "changed": 159,
     "file": "FitCapacity.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "Foundations.lean"
    },
    {
-    "changed": 1,
+    "changed": 111,
     "file": "Friction.lean"
    },
    {
-    "changed": 2,
+    "changed": 112,
     "file": "FrictionTwo.lean"
    },
    {
-    "changed": 5,
+    "changed": 115,
     "file": "FrobeniusRadicals.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "Gen2.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "Gen3.lean"
    },
    {
-    "changed": 27,
+    "changed": 93,
+    "file": "GhostAlignment.lean"
+   },
+   {
+    "changed": 90,
+    "file": "GhostCensusCount.lean"
+   },
+   {
+    "changed": 93,
+    "file": "GhostColumn.lean"
+   },
+   {
+    "changed": 98,
+    "file": "GhostDistance.lean"
+   },
+   {
+    "changed": 127,
+    "file": "Golay/Abstract.lean"
+   },
+   {
+    "changed": 117,
+    "file": "Golay/AbstractSteiner.lean"
+   },
+   {
+    "changed": 137,
     "file": "Golay/Census.lean"
    },
    {
-    "changed": 4,
+    "changed": 114,
     "file": "Golay/Cesaro.lean"
    },
    {
-    "changed": 399,
+    "changed": 516,
     "file": "Golay/Code.lean"
    },
    {
-    "changed": 3,
+    "changed": 113,
     "file": "Golay/CubeMirror.lean"
    },
    {
-    "changed": 18,
+    "changed": 128,
     "file": "Golay/Dynamics.lean"
    },
    {
-    "changed": 54,
+    "changed": 163,
     "file": "Golay/Sextet.lean"
    },
    {
-    "changed": 10,
+    "changed": 120,
     "file": "GolayBoundary.lean"
    },
    {
-    "changed": 0,
+    "changed": 112,
+    "file": "GolayDeepHole.lean"
+   },
+   {
+    "changed": 110,
     "file": "GolayMOG.lean"
    },
    {
-    "changed": 44,
+    "changed": 157,
     "file": "GolayWeightEnum.lean"
    },
    {
-    "changed": 2,
+    "changed": 113,
     "file": "GrayJump.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "GridTension.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "Harmony.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "Heisenberg.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "HeldPrecision.lean"
    },
    {
-    "changed": 3,
+    "changed": 113,
     "file": "HexRung.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "HigherLattices.lean"
    },
    {
-    "changed": 3,
+    "changed": 113,
     "file": "HoleBounds.lean"
    },
    {
-    "changed": 3,
+    "changed": 113,
     "file": "HoleReportsL5.lean"
    },
    {
-    "changed": 8,
+    "changed": 118,
     "file": "HullExpansion.lean"
    },
    {
-    "changed": 3,
+    "changed": 113,
     "file": "HypothesisEngine/Benchmarks.lean"
    },
    {
-    "changed": 3,
+    "changed": 113,
     "file": "HypothesisEngine/BenchmarksData.lean"
    },
    {
-    "changed": 1,
+    "changed": 111,
     "file": "HypothesisEngine/DialogueChecks.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "HypothesisEngine/GateLoop.lean"
    },
    {
-    "changed": 2,
+    "changed": 112,
     "file": "HypothesisEngine/GateLoopData.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "HypothesisEngine/NeedsWheel.lean"
    },
    {
-    "changed": 7,
+    "changed": 117,
     "file": "HypothesisEngine/TaxChecks.lean"
    },
    {
-    "changed": 6,
+    "changed": 116,
     "file": "HypothesisEngine/TaxChecksData.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "HypothesisEngine/Wheel.lean"
    },
    {
-    "changed": 13,
+    "changed": 123,
     "file": "HypothesisEngine/WheelChecksData.lean"
    },
    {
-    "changed": 1,
+    "changed": 111,
     "file": "ImperativeGrammar.lean"
    },
    {
-    "changed": 3,
+    "changed": 113,
     "file": "InertCounter.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
+    "file": "IntakeChecks/Derivability.lean"
+   },
+   {
+    "changed": 92,
+    "file": "IntakeChecks/LeechLeanCodec.lean"
+   },
+   {
+    "changed": 92,
+    "file": "IntakeChecks/LeechLeanGolay.lean"
+   },
+   {
+    "changed": 110,
+    "file": "IntakeChecks/NextTerm.lean"
+   },
+   {
+    "changed": 110,
+    "file": "IntakeChecks/RuleThirtyBits.lean"
+   },
+   {
+    "changed": 110,
+    "file": "IntakeChecks/SporadicOrderCheck.lean"
+   },
+   {
+    "changed": 110,
     "file": "IntegerDecision.lean"
    },
    {
-    "changed": 6,
+    "changed": 116,
     "file": "Irrational.lean"
    },
    {
-    "changed": 13,
+    "changed": 123,
     "file": "KappaAnchor.lean"
    },
    {
-    "changed": 23,
+    "changed": 133,
     "file": "LDP.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "LLVQTable.lean"
    },
    {
-    "changed": 7,
+    "changed": 117,
     "file": "LatticeCompletion.lean"
    },
    {
-    "changed": 5,
+    "changed": 115,
     "file": "LawAbsorption.lean"
    },
    {
-    "changed": 18,
+    "changed": 127,
     "file": "LawRegister.lean"
    },
    {
-    "changed": 41,
+    "changed": 151,
     "file": "LayerChain.lean"
    },
    {
-    "changed": 164,
+    "changed": 274,
     "file": "Layers.lean"
    },
    {
-    "changed": 1,
+    "changed": 113,
+    "file": "LeechShellCount.lean"
+   },
+   {
+    "changed": 122,
+    "file": "LeechShells.lean"
+   },
+   {
+    "changed": 111,
     "file": "Lightspeed.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "LogBucket.lean"
    },
    {
-    "changed": 14,
+    "changed": 118,
+    "file": "LorentzImproper.lean"
+   },
+   {
+    "changed": 128,
+    "file": "LorentzPlane.lean"
+   },
+   {
+    "changed": 121,
+    "file": "LorentzUnits.lean"
+   },
+   {
+    "changed": 124,
     "file": "LorentzianEvidence.lean"
    },
    {
-    "changed": 22,
+    "changed": 132,
     "file": "LorentzianLift.lean"
    },
    {
-    "changed": 6,
+    "changed": 116,
     "file": "LucasCertificate.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "Mantissa.lean"
    },
    {
-    "changed": 1,
+    "changed": 111,
     "file": "MeasurandKinds.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "MeasurandRegister.lean"
    },
    {
-    "changed": 44,
+    "changed": 154,
     "file": "MeasureView.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "MetaAnswers.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "ModeAlgebra.lean"
    },
    {
-    "changed": 2,
+    "changed": 112,
     "file": "NameCoordinate.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "NativeParity.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "NativeWords.lean"
    },
    {
-    "changed": 6,
+    "changed": 116,
     "file": "NearestAddress.lean"
    },
    {
-    "changed": 9,
+    "changed": 119,
     "file": "NearestFraction.lean"
    },
    {
-    "changed": 6,
+    "changed": 118,
     "file": "NearestQuestion.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "Niemeier.lean"
    },
    {
-    "changed": 11,
+    "changed": 121,
     "file": "NonShannon.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "NonlinearElimination.lean"
    },
    {
-    "changed": 19,
+    "changed": 129,
     "file": "NormFamily.lean"
    },
    {
-    "changed": 5,
+    "changed": 115,
     "file": "NowReceipt.lean"
    },
    {
-    "changed": 6,
+    "changed": 116,
     "file": "OnDemandView.lean"
    },
    {
-    "changed": 18,
+    "changed": 128,
     "file": "OperationsLadder.lean"
    },
    {
-    "changed": 1,
+    "changed": 111,
     "file": "OscillatorJunction.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "PCGS.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "Packing.lean"
    },
    {
-    "changed": 8,
+    "changed": 118,
     "file": "Permutation.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "PiMachine.lean"
    },
    {
-    "changed": 4,
+    "changed": 114,
     "file": "PipelineAsk.lean"
    },
    {
-    "changed": 11,
+    "changed": 121,
     "file": "PipelineInduction.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "PipelineKit/Analogy.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "PipelineKit/Fields.lean"
    },
    {
-    "changed": 3,
+    "changed": 113,
     "file": "PipelineKit/Golay.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "PipelineKit/Lattices.lean"
    },
    {
-    "changed": 14,
+    "changed": 124,
     "file": "PipelineKit/Leech.lean"
    },
    {
-    "changed": 4,
+    "changed": 114,
     "file": "PipelineKit/Permutation.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "PipelineKit/Pless.lean"
    },
    {
-    "changed": 6,
+    "changed": 116,
     "file": "PlacementGuard.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "PlanStore.lean"
    },
    {
-    "changed": 6,
+    "changed": 116,
     "file": "PlannerLadder.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "PlannerLoop.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "Platonic.lean"
    },
    {
-    "changed": 4,
+    "changed": 114,
     "file": "PocklingtonCertificate.lean"
    },
    {
-    "changed": 2,
+    "changed": 112,
     "file": "PrimalityCertificate.lean"
    },
    {
-    "changed": 2,
+    "changed": 112,
     "file": "PrimitiveDegree.lean"
    },
    {
-    "changed": 5,
+    "changed": 115,
     "file": "PrimitiveRadicals.lean"
    },
    {
-    "changed": 3,
+    "changed": 113,
     "file": "ProbeBudget.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "ProbeOracle.lean"
    },
    {
-    "changed": 15,
+    "changed": 125,
     "file": "ProtectedTag.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "PythonSpeech.lean"
    },
    {
-    "changed": 4,
+    "changed": 114,
     "file": "QuadraticLasso.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "QuarticResolvent.lean"
    },
    {
-    "changed": 39,
+    "changed": 149,
     "file": "Question.lean"
    },
    {
-    "changed": 6,
+    "changed": 116,
     "file": "QuestionNested.lean"
    },
    {
-    "changed": 2,
+    "changed": 112,
     "file": "QuestionSetB.lean"
    },
    {
-    "changed": 1,
+    "changed": 111,
     "file": "QuestionSetBAnswers.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "QuestionSetBMatrix.lean"
    },
    {
-    "changed": 1,
+    "changed": 111,
     "file": "QuinticRadicals.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "RatePosterior.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "RateRepair.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "RationalBoost.lean"
    },
    {
-    "changed": 12,
+    "changed": 122,
     "file": "Reachable.lean"
    },
    {
-    "changed": 10,
+    "changed": 119,
     "file": "ReadQuantum.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "ReasoningLoop.lean"
    },
    {
-    "changed": 1,
+    "changed": 111,
     "file": "Recipe.lean"
    },
    {
-    "changed": 5,
+    "changed": 115,
     "file": "RegisterWorld.lean"
    },
    {
-    "changed": 6,
+    "changed": 116,
     "file": "Relaxation.lean"
    },
    {
-    "changed": 1,
+    "changed": 111,
     "file": "Relay.lean"
    },
    {
-    "changed": 4,
+    "changed": 116,
+    "file": "ResumedDialogue.lean"
+   },
+   {
+    "changed": 114,
     "file": "Retrieval.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "ReverseTCT.lean"
    },
    {
-    "changed": 2,
+    "changed": 112,
     "file": "ReverseTCTThree.lean"
    },
    {
-    "changed": 6,
+    "changed": 116,
     "file": "ReverseTCTTwo.lean"
    },
    {
-    "changed": 10,
+    "changed": 122,
     "file": "Reversible.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "RobinBoth.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "RoleBinding.lean"
    },
    {
-    "changed": 77,
+    "changed": 187,
     "file": "Rule30/ANF.lean"
    },
    {
-    "changed": 4,
+    "changed": 114,
     "file": "Rule30/ANFData.lean"
    },
    {
-    "changed": 7,
+    "changed": 117,
     "file": "Rule30/AdicPeriod.lean"
    },
    {
-    "changed": 12,
+    "changed": 122,
     "file": "Rule30/AdicTower.lean"
    },
    {
-    "changed": 6,
+    "changed": 116,
     "file": "Rule30/AdicTowerData.lean"
    },
    {
-    "changed": 101,
+    "changed": 211,
     "file": "Rule30/AdjacentColumns.lean"
    },
    {
-    "changed": 78,
+    "changed": 188,
     "file": "Rule30/AmortizedHalving.lean"
    },
    {
-    "changed": 1,
+    "changed": 111,
     "file": "Rule30/ArrowIndependence.lean"
    },
    {
-    "changed": 7,
+    "changed": 117,
     "file": "Rule30/BarrierDiagonalsData.lean"
    },
    {
-    "changed": 627,
+    "changed": 737,
     "file": "Rule30/Basic.lean"
    },
    {
-    "changed": 3,
+    "changed": 113,
     "file": "Rule30/BlackRunWindow.lean"
    },
    {
-    "changed": 3,
+    "changed": 113,
     "file": "Rule30/ChemistryLab.lean"
    },
    {
-    "changed": 10,
+    "changed": 120,
     "file": "Rule30/ChiralLeak.lean"
    },
    {
-    "changed": 8,
+    "changed": 118,
     "file": "Rule30/ColumnInverse.lean"
    },
    {
-    "changed": 52,
+    "changed": 162,
     "file": "Rule30/Compute.lean"
    },
    {
-    "changed": 8,
+    "changed": 118,
     "file": "Rule30/ConeGeometry.lean"
    },
    {
-    "changed": 42,
+    "changed": 152,
     "file": "Rule30/ConeSeparation.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "Rule30/ConjectureLoop.lean"
    },
    {
-    "changed": 22,
+    "changed": 132,
     "file": "Rule30/ConjectureLoopData.lean"
    },
    {
-    "changed": 9,
+    "changed": 119,
     "file": "Rule30/DegreeData.lean"
    },
    {
-    "changed": 25,
+    "changed": 135,
     "file": "Rule30/DiagCert.lean"
    },
    {
-    "changed": 1,
+    "changed": 111,
     "file": "Rule30/DiagCertFour1.lean"
    },
    {
-    "changed": 1,
+    "changed": 111,
     "file": "Rule30/DiagCertFour2.lean"
    },
    {
-    "changed": 1,
+    "changed": 111,
     "file": "Rule30/DiagCertFour4.lean"
    },
    {
-    "changed": 1,
+    "changed": 111,
     "file": "Rule30/DiagCertFour8.lean"
    },
    {
-    "changed": 1,
+    "changed": 111,
     "file": "Rule30/DiagCertFourRest.lean"
    },
    {
-    "changed": 1,
+    "changed": 111,
     "file": "Rule30/DiagCertThree.lean"
    },
    {
-    "changed": 1,
+    "changed": 111,
     "file": "Rule30/DiagCertTwo.lean"
    },
    {
-    "changed": 7,
+    "changed": 117,
     "file": "Rule30/DiagonalCoupling.lean"
    },
    {
-    "changed": 2,
+    "changed": 112,
     "file": "Rule30/DiagonalSearch.lean"
    },
    {
-    "changed": 24,
+    "changed": 134,
     "file": "Rule30/DiagonalSearchData.lean"
    },
    {
-    "changed": 28,
+    "changed": 138,
     "file": "Rule30/Diagonals.lean"
    },
    {
-    "changed": 36,
+    "changed": 146,
     "file": "Rule30/DriveWheel.lean"
    },
    {
-    "changed": 4,
+    "changed": 114,
     "file": "Rule30/DriveWheelData.lean"
    },
    {
-    "changed": 20,
+    "changed": 130,
     "file": "Rule30/EchoBound.lean"
    },
    {
-    "changed": 152,
+    "changed": 262,
     "file": "Rule30/ElementaryCA.lean"
    },
    {
-    "changed": 28,
+    "changed": 138,
     "file": "Rule30/Ergodic.lean"
    },
    {
-    "changed": 29,
+    "changed": 139,
     "file": "Rule30/FiniteState.lean"
    },
    {
-    "changed": 38,
+    "changed": 148,
     "file": "Rule30/Frontier.lean"
    },
    {
-    "changed": 5,
+    "changed": 115,
     "file": "Rule30/Funnel.lean"
    },
    {
-    "changed": 4,
+    "changed": 114,
     "file": "Rule30/HalfLineLightCone.lean"
    },
    {
-    "changed": 273,
+    "changed": 383,
     "file": "Rule30/HalfLineMachine.lean"
    },
    {
-    "changed": 14,
+    "changed": 124,
     "file": "Rule30/HalfLineMachineData.lean"
    },
    {
-    "changed": 5,
+    "changed": 115,
     "file": "Rule30/HankelKronecker.lean"
    },
    {
-    "changed": 14,
+    "changed": 124,
     "file": "Rule30/Injector.lean"
    },
    {
-    "changed": 6,
+    "changed": 116,
     "file": "Rule30/InjectorAnalogies.lean"
    },
    {
-    "changed": 1,
+    "changed": 111,
     "file": "Rule30/InjectorData.lean"
    },
    {
-    "changed": 2,
+    "changed": 112,
     "file": "Rule30/InnerSurvivorData.lean"
    },
    {
-    "changed": 8,
+    "changed": 118,
     "file": "Rule30/Invariance.lean"
    },
    {
-    "changed": 2,
+    "changed": 112,
     "file": "Rule30/LatticeConeFraction.lean"
    },
    {
-    "changed": 78,
+    "changed": 188,
     "file": "Rule30/LeftDiagonalPeriods.lean"
    },
    {
-    "changed": 31,
+    "changed": 141,
     "file": "Rule30/LeftDiagonalPeriodsData.lean"
    },
    {
-    "changed": 4,
+    "changed": 114,
     "file": "Rule30/LeftWhiteCompactness.lean"
    },
    {
-    "changed": 21,
+    "changed": 131,
     "file": "Rule30/LeftWhiteLift.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "Rule30/LocalRuleInduction.lean"
    },
    {
-    "changed": 11,
+    "changed": 121,
     "file": "Rule30/MachineModel.lean"
    },
    {
-    "changed": 5,
+    "changed": 115,
     "file": "Rule30/MachineModelData.lean"
    },
    {
-    "changed": 71,
+    "changed": 181,
     "file": "Rule30/MathieuCensus.lean"
    },
    {
-    "changed": 29,
+    "changed": 139,
     "file": "Rule30/MathieuCensusOrbits.lean"
    },
    {
-    "changed": 14,
+    "changed": 124,
     "file": "Rule30/MathieuMOG.lean"
    },
    {
-    "changed": 142,
+    "changed": 252,
     "file": "Rule30/MathieuOrbits.lean"
    },
    {
-    "changed": 112,
+    "changed": 222,
     "file": "Rule30/MathieuOrbitsData.lean"
    },
    {
-    "changed": 25,
+    "changed": 135,
     "file": "Rule30/MathieuRule30Data.lean"
    },
    {
-    "changed": 7,
+    "changed": 117,
     "file": "Rule30/NoConstantColumn.lean"
    },
    {
-    "changed": 16,
+    "changed": 126,
     "file": "Rule30/Observer.lean"
    },
    {
-    "changed": 7,
+    "changed": 117,
     "file": "Rule30/OnePeriodicColumn.lean"
    },
    {
-    "changed": 7,
+    "changed": 117,
     "file": "Rule30/OneRunFamily.lean"
    },
    {
-    "changed": 7,
+    "changed": 117,
     "file": "Rule30/ParityReduction.lean"
    },
    {
-    "changed": 15,
+    "changed": 125,
     "file": "Rule30/ParityReductionData.lean"
    },
    {
-    "changed": 82,
+    "changed": 192,
     "file": "Rule30/PeriodTwoHalfLine.lean"
    },
    {
-    "changed": 10,
+    "changed": 120,
     "file": "Rule30/PeriodTwoHalfLineData.lean"
    },
    {
-    "changed": 14,
+    "changed": 124,
     "file": "Rule30/Perspective.lean"
    },
    {
-    "changed": 4,
+    "changed": 114,
     "file": "Rule30/PhaseSpace32.lean"
    },
    {
-    "changed": 8,
+    "changed": 118,
     "file": "Rule30/Pipeline.lean"
    },
    {
-    "changed": 6,
+    "changed": 116,
     "file": "Rule30/PipelineData.lean"
    },
    {
-    "changed": 11,
+    "changed": 121,
     "file": "Rule30/PlanSearch.lean"
    },
    {
-    "changed": 5,
+    "changed": 115,
     "file": "Rule30/PostEdgeSpec.lean"
    },
    {
-    "changed": 33,
+    "changed": 143,
     "file": "Rule30/PowerSeriesLadder.lean"
    },
    {
-    "changed": 24,
+    "changed": 134,
     "file": "Rule30/PowerSeriesLadderData.lean"
    },
    {
-    "changed": 58,
+    "changed": 168,
     "file": "Rule30/PrefixSearch.lean"
    },
    {
-    "changed": 14,
+    "changed": 124,
     "file": "Rule30/PrefixSearchData.lean"
    },
    {
-    "changed": 64,
+    "changed": 174,
     "file": "Rule30/Prizes.lean"
    },
    {
-    "changed": 1,
+    "changed": 111,
     "file": "Rule30/Problem3Quantifiers.lean"
    },
    {
-    "changed": 9,
+    "changed": 119,
     "file": "Rule30/ProofRoutes.lean"
    },
    {
-    "changed": 15,
+    "changed": 125,
     "file": "Rule30/ProofRoutesData.lean"
    },
    {
-    "changed": 63,
+    "changed": 173,
     "file": "Rule30/ReadAngle.lean"
    },
    {
-    "changed": 12,
+    "changed": 122,
     "file": "Rule30/RightDiagonalBalance.lean"
    },
    {
-    "changed": 7,
+    "changed": 117,
     "file": "Rule30/RuleSpace.lean"
    },
    {
-    "changed": 22,
+    "changed": 132,
     "file": "Rule30/RunBoundData.lean"
    },
    {
-    "changed": 6,
+    "changed": 116,
     "file": "Rule30/RunBoundEighteen.lean"
    },
    {
-    "changed": 5,
+    "changed": 115,
     "file": "Rule30/RunBoundPeriods.lean"
    },
    {
-    "changed": 25,
+    "changed": 135,
     "file": "Rule30/RunBoundSearch.lean"
    },
    {
-    "changed": 17,
+    "changed": 127,
     "file": "Rule30/RunCountGeneral.lean"
    },
    {
-    "changed": 9,
+    "changed": 119,
     "file": "Rule30/RunCountLaw.lean"
    },
    {
-    "changed": 13,
+    "changed": 123,
     "file": "Rule30/SeedBoundary.lean"
    },
    {
-    "changed": 8,
+    "changed": 118,
     "file": "Rule30/ShortcutNetwork.lean"
    },
    {
-    "changed": 12,
+    "changed": 122,
     "file": "Rule30/ShortcutNetworkData.lean"
    },
    {
-    "changed": 4,
+    "changed": 114,
     "file": "Rule30/SidewaysPeriodTwo.lean"
    },
    {
-    "changed": 11,
+    "changed": 121,
     "file": "Rule30/SidewaysView.lean"
    },
    {
-    "changed": 9,
+    "changed": 119,
     "file": "Rule30/SlackCert.lean"
    },
    {
-    "changed": 2,
+    "changed": 112,
     "file": "Rule30/SlackCertFour1.lean"
    },
    {
-    "changed": 2,
+    "changed": 112,
     "file": "Rule30/SlackCertFour2.lean"
    },
    {
-    "changed": 2,
+    "changed": 112,
     "file": "Rule30/SlackCertFour4.lean"
    },
    {
-    "changed": 2,
+    "changed": 112,
     "file": "Rule30/SlackCertFour8.lean"
    },
    {
-    "changed": 2,
+    "changed": 112,
     "file": "Rule30/SlackCertFourRest.lean"
    },
    {
-    "changed": 3,
+    "changed": 113,
     "file": "Rule30/SlackCertThreeTwo.lean"
    },
    {
-    "changed": 3,
+    "changed": 113,
     "file": "Rule30/Spectral.lean"
    },
    {
-    "changed": 27,
+    "changed": 137,
     "file": "Rule30/SpinLattice.lean"
    },
    {
-    "changed": 2,
+    "changed": 112,
     "file": "Rule30/SpinQuaternion.lean"
    },
    {
-    "changed": 11,
+    "changed": 121,
     "file": "Rule30/SpinSweep.lean"
    },
    {
-    "changed": 68,
+    "changed": 178,
     "file": "Rule30/TestCountLaw.lean"
    },
    {
-    "changed": 33,
+    "changed": 143,
     "file": "Rule30/TestCountLawData.lean"
    },
    {
-    "changed": 31,
+    "changed": 141,
     "file": "Rule30/TestCountPeriods.lean"
    },
    {
-    "changed": 18,
+    "changed": 128,
     "file": "Rule30/TestCountPeriodsData.lean"
    },
    {
-    "changed": 11,
+    "changed": 121,
     "file": "Rule30/TestHalving.lean"
    },
    {
-    "changed": 13,
+    "changed": 123,
     "file": "Rule30/TestHalvingData.lean"
    },
    {
-    "changed": 7,
+    "changed": 117,
     "file": "Rule30/TileLeads.lean"
    },
    {
-    "changed": 14,
+    "changed": 124,
     "file": "Rule30/TopMonomial.lean"
    },
    {
-    "changed": 13,
+    "changed": 123,
     "file": "Rule30/Transients.lean"
    },
    {
-    "changed": 18,
+    "changed": 128,
     "file": "Rule30/TransientsData.lean"
    },
    {
-    "changed": 12,
+    "changed": 122,
     "file": "Rule30/Triangles.lean"
    },
    {
-    "changed": 5,
+    "changed": 115,
     "file": "Rule30/TrianglesData.lean"
    },
    {
-    "changed": 30,
+    "changed": 140,
     "file": "Rule30/TuningByEar.lean"
    },
    {
-    "changed": 11,
+    "changed": 121,
     "file": "Rule30/TuningByEarData.lean"
    },
    {
-    "changed": 20,
+    "changed": 130,
     "file": "Rule30/TurnCost.lean"
    },
    {
-    "changed": 12,
+    "changed": 122,
     "file": "Rule30/TurnCostData.lean"
    },
    {
-    "changed": 20,
+    "changed": 130,
     "file": "Rule30/Unpredictability.lean"
    },
    {
-    "changed": 16,
+    "changed": 126,
     "file": "Rule30/WeightGrowth.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "Rule30/WheelInduction.lean"
    },
    {
-    "changed": 29,
+    "changed": 139,
     "file": "Rule30/WhiteDiagonals.lean"
    },
    {
-    "changed": 17,
+    "changed": 127,
     "file": "Rule30/WholeCone.lean"
    },
    {
-    "changed": 104,
+    "changed": 214,
     "file": "Rule30/Wobble.lean"
    },
    {
-    "changed": 7,
+    "changed": 117,
     "file": "Rule30/WobbleCertificate.lean"
    },
    {
-    "changed": 13,
+    "changed": 123,
     "file": "Rule30/WobbleLenses.lean"
    },
    {
-    "changed": 5,
+    "changed": 115,
     "file": "Rule30/WobbleLensesData.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "Rule30/WobbleNormalized.lean"
    },
    {
-    "changed": 17,
+    "changed": 127,
     "file": "Rule30/XorAlternatives.lean"
    },
    {
-    "changed": 14,
+    "changed": 124,
     "file": "Rule30/XorAlternativesData.lean"
    },
    {
-    "changed": 15,
+    "changed": 125,
     "file": "Sakuma.lean"
    },
    {
-    "changed": 19,
+    "changed": 129,
     "file": "ScaleConversion.lean"
    },
    {
-    "changed": 20,
+    "changed": 130,
     "file": "ScaledLadder.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "SearchLoop.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "SecondReading.lean"
    },
    {
-    "changed": 12,
+    "changed": 122,
     "file": "SecondView.lean"
    },
    {
-    "changed": 12,
+    "changed": 122,
     "file": "SeedLayers.lean"
    },
    {
-    "changed": 13,
+    "changed": 123,
     "file": "SeedRoles.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "SemanticPlan.lean"
    },
    {
-    "changed": 3,
+    "changed": 113,
     "file": "Semantics/Grounding.lean"
    },
    {
-    "changed": 8,
+    "changed": 118,
     "file": "Semantics/Meaning.lean"
    },
    {
-    "changed": 3,
+    "changed": 113,
     "file": "ShareSeparation.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "ShellSigma.lean"
    },
    {
-    "changed": 14,
+    "changed": 124,
     "file": "Shortcut/Decoder.lean"
    },
    {
-    "changed": 5,
+    "changed": 115,
     "file": "Shortcut/FactorMap.lean"
    },
    {
-    "changed": 53,
+    "changed": 163,
     "file": "Shortcut/Golay.lean"
    },
    {
-    "changed": 14,
+    "changed": 124,
     "file": "Shortcut/GolayWeights.lean"
    },
    {
-    "changed": 50,
+    "changed": 160,
     "file": "Shortcut/GrayCode.lean"
    },
    {
-    "changed": 40,
+    "changed": 150,
     "file": "Shortcut/Leech.lean"
    },
    {
-    "changed": 12,
+    "changed": 122,
     "file": "Shortcut/Shortcut.lean"
    },
    {
-    "changed": 9,
+    "changed": 119,
     "file": "Shortcut/Substrate.lean"
    },
    {
-    "changed": 16,
+    "changed": 125,
     "file": "ShortestTag.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "SignFactor.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "SpatialArithmetic.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "Stability.lean"
    },
    {
-    "changed": 12,
+    "changed": 122,
     "file": "Stack.lean"
    },
    {
-    "changed": 26,
+    "changed": 113,
+    "file": "StackedDialogue.lean"
+   },
+   {
+    "changed": 135,
     "file": "Steiner.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "StepCost.lean"
    },
    {
-    "changed": 7,
+    "changed": 117,
     "file": "StepwiseFrames.lean"
    },
    {
-    "changed": 1,
+    "changed": 111,
     "file": "StepwisePlanner.lean"
    },
    {
-    "changed": 1,
+    "changed": 111,
     "file": "StepwiseWiden.lean"
    },
    {
-    "changed": 2,
+    "changed": 112,
     "file": "StrayBlind.lean"
    },
    {
-    "changed": 7,
+    "changed": 117,
     "file": "Sturmian.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "SubstrateCognition.lean"
    },
    {
-    "changed": 11,
+    "changed": 121,
     "file": "Superposition.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "SymbolicParameters.lean"
    },
    {
-    "changed": 11,
+    "changed": 121,
     "file": "TaxConservation.lean"
    },
    {
-    "changed": 5,
+    "changed": 115,
     "file": "ThirdSort.lean"
    },
    {
-    "changed": 1,
+    "changed": 111,
     "file": "TieBreak.lean"
    },
    {
-    "changed": 12,
+    "changed": 125,
     "file": "TimedQuestion.lean"
    },
    {
-    "changed": 8,
+    "changed": 118,
     "file": "ToolValues.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "Totient.lean"
    },
    {
-    "changed": 7,
+    "changed": 117,
     "file": "Tower.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "Transcendental.lean"
    },
    {
-    "changed": 4,
+    "changed": 114,
     "file": "Triad.lean"
    },
    {
-    "changed": 15,
+    "changed": 124,
     "file": "TriadCensus.lean"
    },
    {
-    "changed": 8,
+    "changed": 118,
     "file": "TriadChance.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "TypedOperators.lean"
    },
    {
-    "changed": 7,
+    "changed": 117,
     "file": "VOA.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "Vagueness.lean"
    },
    {
-    "changed": 1,
+    "changed": 111,
     "file": "Wheels/CentWheels.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "Wheels/IntegerWheel.lean"
    },
    {
-    "changed": 0,
+    "changed": 110,
     "file": "Wheels/SporadicOrders.lean"
    },
    {
-    "changed": 6,
+    "changed": 116,
     "file": "Wobble.lean"
    },
    {
-    "changed": 0,
+    "changed": 112,
+    "file": "WobbleBits.lean"
+   },
+   {
+    "changed": 110,
     "file": "WobbleLandscape.lean"
    },
    {
-    "changed": 5,
+    "changed": 115,
     "file": "ZeroStorage.lean"
    },
    {
-    "changed": 18,
+    "changed": 128,
     "file": "ZeroStorageV5.lean"
    }
   ],
-  "files_with_change": 310,
-  "largest": 627,
-  "total": 6205
+  "files_with_change": 427,
+  "largest": 737,
+  "total": 53214
  },
  "lean_file": "RequestProject/GLM/CorpusResample.lean",
  "marks": {
@@ -2483,57 +2621,60 @@
   "M2": true,
   "M3": true,
   "M4": false,
-  "M5": true
+  "M5": false
  },
- "met": 4,
+ "met": 3,
  "offset_queries": {
   "declarations": [
-   204,
-   204,
-   204,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203,
-   203
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   201,
+   200,
+   200,
+   200,
+   200
   ],
   "goals": [
    101,
@@ -2577,6 +2718,11 @@
    101,
    101,
    101,
+   101,
+   101,
+   101,
+   101,
+   100,
    100,
    100,
    100,
@@ -2631,220 +2777,220 @@
    100
   ]
  },
- "pool": 9341,
- "source_digest": "4d4d5041d5042f22dd3f9f9b4e74ceed70a6a369b50a473600aa763696c781c0",
+ "pool": 9845,
+ "source_digest": "2ccfe6f42f296ea3066867e20f40b0bed457c5c7a527dac2a34ce87851f4df77",
  "strides": {
-  "declarations": 46,
-  "goals": 93
+  "declarations": 49,
+  "goals": 98
  },
  "study": "studies/CORPUS_RESAMPLE_STUDY.md",
  "verdicts": {
   "a": {
    "declarations": {
     "discordance": {
-     "first_only": 341,
-     "second_only": 222,
+     "first_only": 378,
+     "second_only": 235,
      "sign_test": {
-      "__fraction__": "141785784757981553779773227222897908528648875653364860746108435375838301377190556570984081620338747770668043444166645408452412589135948622820057114715861431696435/235872651551346334515097161311766805682307576276027526773512893765351510149509303255382920323603672971341773439422740306235661539370299539535089640714543502728087207936"
+      "__fraction__": "1112356825242544071464725972254651988298026561625320983639951484183844285725525282023662550137821455788010199231710836309188369104532215948449967516132047246378912078383057489/132784498204191774672397051638117156832398279431757980799861034550100889965213060684790625566307321417222332371561625253836644834413176809852379994691646837985957817708848304757932032"
      }
     },
     "opposite_file_drops": {
-     "__fraction__": "5/404"
+     "__fraction__": "2/427"
     },
     "opposite_offsets": {
-     "__fraction__": "1/23"
+     "__fraction__": "1/49"
     },
     "per_k": {
      "1": {
       "ge_file_drops": {
-       "__fraction__": "71/202"
+       "__fraction__": "337/427"
       },
       "ge_offsets": {
-       "__fraction__": "19/46"
+       "__fraction__": "4/7"
       },
       "gt_file_drops": {
-       "__fraction__": "91/404"
+       "__fraction__": "293/427"
       },
       "gt_offsets": {
-       "__fraction__": "8/23"
+       "__fraction__": "3/7"
       },
       "lt_file_drops": {
-       "__fraction__": "131/202"
+       "__fraction__": "90/427"
       },
       "lt_offsets": {
-       "__fraction__": "27/46"
+       "__fraction__": "3/7"
       }
      },
      "10": {
       "ge_file_drops": {
-       "__fraction__": "193/202"
+       "__fraction__": "60/61"
       },
       "ge_offsets": {
-       "__fraction__": "20/23"
+       "__fraction__": "43/49"
       },
       "gt_file_drops": {
-       "__fraction__": "381/404"
+       "__fraction__": "401/427"
       },
       "gt_offsets": {
-       "__fraction__": "19/23"
+       "__fraction__": "38/49"
       },
       "lt_file_drops": {
-       "__fraction__": "9/202"
+       "__fraction__": "1/61"
       },
       "lt_offsets": {
-       "__fraction__": "3/23"
+       "__fraction__": "6/49"
       }
      },
      "3": {
       "ge_file_drops": {
-       "__fraction__": "387/404"
+       "__fraction__": "414/427"
       },
       "ge_offsets": {
-       "__fraction__": "19/23"
+       "__fraction__": "45/49"
       },
       "gt_file_drops": {
-       "__fraction__": "191/202"
+       "__fraction__": "58/61"
       },
       "gt_offsets": {
-       "__fraction__": "17/23"
+       "__fraction__": "44/49"
       },
       "lt_file_drops": {
-       "__fraction__": "17/404"
+       "__fraction__": "13/427"
       },
       "lt_offsets": {
-       "__fraction__": "4/23"
+       "__fraction__": "4/49"
       }
      },
      "5": {
       "ge_file_drops": {
-       "__fraction__": "399/404"
+       "__fraction__": "59/61"
       },
       "ge_offsets": {
-       "__fraction__": "20/23"
+       "__fraction__": "43/49"
       },
       "gt_file_drops": {
-       "__fraction__": "389/404"
+       "__fraction__": "396/427"
       },
       "gt_offsets": {
-       "__fraction__": "35/46"
+       "__fraction__": "41/49"
       },
       "lt_file_drops": {
-       "__fraction__": "5/404"
+       "__fraction__": "2/61"
       },
       "lt_offsets": {
-       "__fraction__": "3/23"
+       "__fraction__": "6/49"
       }
      }
     },
     "share_file_drops": {
-     "__fraction__": "35/101"
+     "__fraction__": "321/427"
     },
     "share_offsets": {
-     "__fraction__": "15/46"
+     "__fraction__": "23/49"
     },
     "verdict": "draw"
    },
    "goals": {
     "discordance": {
-     "first_only": 267,
-     "second_only": 228,
+     "first_only": 277,
+     "second_only": 241,
      "sign_test": {
-      "__fraction__": "4477333971654939054712579461099920830105539632135273395940870887354920396428514588407816780585505078148816990124179508115658025509798936457530996379/51146728248377216718956089012931236753385031969422887335676427626502090568823039920051095192592252455482604439493126109519019633529459266458258243584"
+      "__fraction__": "1662730323790481417433783854531484121510389828391334217456138962814545699134513118312494807251802513415600241265680813339852244153950423665826314215177025/13407807929942597099574024998205846127479365820592393377723561443721764030073546976801874298166903427690031858186486050853753882811946569946433649006084096"
      }
     },
     "opposite_file_drops": {
-     "__fraction__": "11/101"
+     "__fraction__": "39/427"
     },
     "opposite_offsets": {
-     "__fraction__": "20/93"
+     "__fraction__": "25/98"
     },
     "per_k": {
      "1": {
       "ge_file_drops": {
-       "__fraction__": "207/404"
+       "__fraction__": "249/427"
       },
       "ge_offsets": {
-       "__fraction__": "11/31"
+       "__fraction__": "33/98"
       },
       "gt_file_drops": {
-       "__fraction__": "147/404"
+       "__fraction__": "160/427"
       },
       "gt_offsets": {
-       "__fraction__": "23/93"
+       "__fraction__": "17/98"
       },
       "lt_file_drops": {
-       "__fraction__": "197/404"
+       "__fraction__": "178/427"
       },
       "lt_offsets": {
-       "__fraction__": "20/31"
+       "__fraction__": "65/98"
       }
      },
      "10": {
       "ge_file_drops": {
-       "__fraction__": "97/101"
+       "__fraction__": "356/427"
       },
       "ge_offsets": {
-       "__fraction__": "67/93"
+       "__fraction__": "65/98"
       },
       "gt_file_drops": {
-       "__fraction__": "311/404"
+       "__fraction__": "260/427"
       },
       "gt_offsets": {
-       "__fraction__": "41/93"
+       "__fraction__": "39/98"
       },
       "lt_file_drops": {
-       "__fraction__": "4/101"
+       "__fraction__": "71/427"
       },
       "lt_offsets": {
-       "__fraction__": "26/93"
+       "__fraction__": "33/98"
       }
      },
      "3": {
       "ge_file_drops": {
-       "__fraction__": "195/404"
+       "__fraction__": "54/61"
       },
       "ge_offsets": {
-       "__fraction__": "2/3"
+       "__fraction__": "65/98"
       },
       "gt_file_drops": {
-       "__fraction__": "159/404"
+       "__fraction__": "339/427"
       },
       "gt_offsets": {
-       "__fraction__": "46/93"
+       "__fraction__": "53/98"
       },
       "lt_file_drops": {
-       "__fraction__": "209/404"
+       "__fraction__": "7/61"
       },
       "lt_offsets": {
-       "__fraction__": "1/3"
+       "__fraction__": "33/98"
       }
      },
      "5": {
       "ge_file_drops": {
-       "__fraction__": "267/404"
+       "__fraction__": "236/427"
       },
       "ge_offsets": {
-       "__fraction__": "2/3"
+       "__fraction__": "65/98"
       },
       "gt_file_drops": {
-       "__fraction__": "1/2"
+       "__fraction__": "142/427"
       },
       "gt_offsets": {
-       "__fraction__": "44/93"
+       "__fraction__": "23/49"
       },
       "lt_file_drops": {
-       "__fraction__": "137/404"
+       "__fraction__": "191/427"
       },
       "lt_offsets": {
-       "__fraction__": "1/3"
+       "__fraction__": "33/98"
       }
      }
     },
     "share_file_drops": {
-     "__fraction__": "113/404"
+     "__fraction__": "115/427"
     },
     "share_offsets": {
-     "__fraction__": "4/31"
+     "__fraction__": "19/98"
     },
     "verdict": "draw"
    }
@@ -2852,209 +2998,209 @@
   "b": {
    "declarations": {
     "discordance": {
-     "first_only": 94,
-     "second_only": 146,
+     "first_only": 98,
+     "second_only": 164,
      "sign_test": {
-      "__fraction__": "421823040201758367523171708037887148059297861972568442295875527086875/441711766194596082395824375185729628956870974218904739530401550323154944"
+      "__fraction__": "12619411489392531584228053971747318434404983767138622488233261300591089431/231584178474632390847141970017375815706539969331281128078915168015826259279872"
      }
     },
     "opposite_file_drops": {
-     "__fraction__": "37/202"
+     "__fraction__": "87/427"
     },
     "opposite_offsets": {
-     "__fraction__": "1/2"
+     "__fraction__": "26/49"
     },
     "per_k": {
      "1": {
       "ge_file_drops": {
-       "__fraction__": "247/404"
+       "__fraction__": "43/427"
       },
       "ge_offsets": {
-       "__fraction__": "6/23"
+       "__fraction__": "10/49"
       },
       "gt_file_drops": {
-       "__fraction__": "197/404"
+       "__fraction__": "22/427"
       },
       "gt_offsets": {
-       "__fraction__": "3/23"
+       "__fraction__": "1/7"
       },
       "lt_file_drops": {
-       "__fraction__": "157/404"
+       "__fraction__": "384/427"
       },
       "lt_offsets": {
-       "__fraction__": "17/23"
+       "__fraction__": "39/49"
       }
      },
      "10": {
       "ge_file_drops": {
-       "__fraction__": "133/404"
+       "__fraction__": "41/61"
       },
       "ge_offsets": {
-       "__fraction__": "11/23"
+       "__fraction__": "16/49"
       },
       "gt_file_drops": {
-       "__fraction__": "53/404"
+       "__fraction__": "97/427"
       },
       "gt_offsets": {
-       "__fraction__": "5/23"
+       "__fraction__": "8/49"
       },
       "lt_file_drops": {
-       "__fraction__": "271/404"
+       "__fraction__": "20/61"
       },
       "lt_offsets": {
-       "__fraction__": "12/23"
+       "__fraction__": "33/49"
       }
      },
      "3": {
       "ge_file_drops": {
-       "__fraction__": "331/404"
+       "__fraction__": "345/427"
       },
       "ge_offsets": {
-       "__fraction__": "9/23"
+       "__fraction__": "18/49"
       },
       "gt_file_drops": {
-       "__fraction__": "135/202"
+       "__fraction__": "39/61"
       },
       "gt_offsets": {
-       "__fraction__": "5/23"
+       "__fraction__": "11/49"
       },
       "lt_file_drops": {
-       "__fraction__": "73/404"
+       "__fraction__": "82/427"
       },
       "lt_offsets": {
-       "__fraction__": "14/23"
+       "__fraction__": "31/49"
       }
      },
      "5": {
       "ge_file_drops": {
-       "__fraction__": "307/404"
+       "__fraction__": "312/427"
       },
       "ge_offsets": {
-       "__fraction__": "17/46"
+       "__fraction__": "20/49"
       },
       "gt_file_drops": {
-       "__fraction__": "237/404"
+       "__fraction__": "248/427"
       },
       "gt_offsets": {
-       "__fraction__": "7/23"
+       "__fraction__": "9/49"
       },
       "lt_file_drops": {
-       "__fraction__": "97/404"
+       "__fraction__": "115/427"
       },
       "lt_offsets": {
-       "__fraction__": "29/46"
+       "__fraction__": "29/49"
       }
      }
     },
     "share_file_drops": {
-     "__fraction__": "69/404"
+     "__fraction__": "3/61"
     },
     "share_offsets": {
-     "__fraction__": "1/23"
+     "__fraction__": "0/1"
     },
     "verdict": "draw"
    },
    "goals": {
     "discordance": {
-     "first_only": 167,
-     "second_only": 135,
+     "first_only": 184,
+     "second_only": 143,
      "sign_test": {
-      "__fraction__": "37824353349420509153525361965460669884193415936948624318923056618669594962917895597492543/509258994083621521567111422102344540262867098416484062659035112338595324940834176545849344"
+      "__fraction__": "14318768946784516972578395172224926256518132255058354817564497056121389232393747264085600991435/533996758980227520598755426542388028650676130589163192486760401955554931445160137505740521734144"
      }
     },
     "opposite_file_drops": {
-     "__fraction__": "47/202"
+     "__fraction__": "31/427"
     },
     "opposite_offsets": {
-     "__fraction__": "13/93"
+     "__fraction__": "25/98"
     },
     "per_k": {
      "1": {
       "ge_file_drops": {
-       "__fraction__": "155/202"
+       "__fraction__": "319/427"
       },
       "ge_offsets": {
-       "__fraction__": "50/93"
+       "__fraction__": "26/49"
       },
       "gt_file_drops": {
-       "__fraction__": "53/101"
+       "__fraction__": "24/61"
       },
       "gt_offsets": {
-       "__fraction__": "34/93"
+       "__fraction__": "15/49"
       },
       "lt_file_drops": {
-       "__fraction__": "47/202"
+       "__fraction__": "108/427"
       },
       "lt_offsets": {
-       "__fraction__": "43/93"
+       "__fraction__": "23/49"
       }
      },
      "10": {
       "ge_file_drops": {
-       "__fraction__": "55/202"
+       "__fraction__": "380/427"
       },
       "ge_offsets": {
-       "__fraction__": "58/93"
+       "__fraction__": "34/49"
       },
       "gt_file_drops": {
-       "__fraction__": "45/404"
+       "__fraction__": "5/7"
       },
       "gt_offsets": {
-       "__fraction__": "11/31"
+       "__fraction__": "24/49"
       },
       "lt_file_drops": {
-       "__fraction__": "147/202"
+       "__fraction__": "47/427"
       },
       "lt_offsets": {
-       "__fraction__": "35/93"
+       "__fraction__": "15/49"
       }
      },
      "3": {
       "ge_file_drops": {
-       "__fraction__": "205/404"
+       "__fraction__": "388/427"
       },
       "ge_offsets": {
-       "__fraction__": "64/93"
+       "__fraction__": "33/49"
       },
       "gt_file_drops": {
-       "__fraction__": "34/101"
+       "__fraction__": "49/61"
       },
       "gt_offsets": {
-       "__fraction__": "46/93"
+       "__fraction__": "3/7"
       },
       "lt_file_drops": {
-       "__fraction__": "199/404"
+       "__fraction__": "39/427"
       },
       "lt_offsets": {
-       "__fraction__": "29/93"
+       "__fraction__": "16/49"
       }
      },
      "5": {
       "ge_file_drops": {
-       "__fraction__": "257/404"
+       "__fraction__": "382/427"
       },
       "ge_offsets": {
-       "__fraction__": "65/93"
+       "__fraction__": "34/49"
       },
       "gt_file_drops": {
-       "__fraction__": "169/404"
+       "__fraction__": "347/427"
       },
       "gt_offsets": {
-       "__fraction__": "49/93"
+       "__fraction__": "23/49"
       },
       "lt_file_drops": {
-       "__fraction__": "147/404"
+       "__fraction__": "45/427"
       },
       "lt_offsets": {
-       "__fraction__": "28/93"
+       "__fraction__": "15/49"
       }
      }
     },
     "share_file_drops": {
-     "__fraction__": "31/202"
+     "__fraction__": "272/427"
     },
     "share_offsets": {
-     "__fraction__": "19/93"
+     "__fraction__": "2/7"
     },
     "verdict": "draw"
    }
@@ -3062,10 +3208,10 @@
   "c": {
    "declarations": {
     "discordance": {
-     "first_only": 281,
-     "second_only": 76,
+     "first_only": 323,
+     "second_only": 87,
      "sign_test": {
-      "__fraction__": "3308127956229157604558152422108959266854054986077554028434760117451792805594185/36695977855841144185773134324833391052745039826692497979801421430190766017415756929120296849762010984873984"
+      "__fraction__": "110172599042262881809621644049841979419550674374262037522697912575885127535081777315226207/20657999024695268717247353376024094994637646342633788102645274852325180976134729557037162826241102651487225375781979947008"
      }
     },
     "opposite_file_drops": {
@@ -3077,42 +3223,42 @@
     "per_k": {
      "1": {
       "ge_file_drops": {
-       "__fraction__": "291/404"
+       "__fraction__": "424/427"
       },
       "ge_offsets": {
-       "__fraction__": "19/23"
+       "__fraction__": "41/49"
       },
       "gt_file_drops": {
-       "__fraction__": "59/101"
+       "__fraction__": "59/61"
       },
       "gt_offsets": {
-       "__fraction__": "31/46"
+       "__fraction__": "5/7"
       },
       "lt_file_drops": {
-       "__fraction__": "113/404"
+       "__fraction__": "3/427"
       },
       "lt_offsets": {
-       "__fraction__": "4/23"
+       "__fraction__": "8/49"
       }
      },
      "10": {
       "ge_file_drops": {
-       "__fraction__": "1/1"
+       "__fraction__": "424/427"
       },
       "ge_offsets": {
-       "__fraction__": "1/1"
+       "__fraction__": "47/49"
       },
       "gt_file_drops": {
-       "__fraction__": "403/404"
+       "__fraction__": "423/427"
       },
       "gt_offsets": {
-       "__fraction__": "45/46"
+       "__fraction__": "45/49"
       },
       "lt_file_drops": {
-       "__fraction__": "0/1"
+       "__fraction__": "3/427"
       },
       "lt_offsets": {
-       "__fraction__": "0/1"
+       "__fraction__": "2/49"
       }
      },
      "3": {
@@ -3120,36 +3266,36 @@
        "__fraction__": "1/1"
       },
       "ge_offsets": {
-       "__fraction__": "1/1"
+       "__fraction__": "48/49"
       },
       "gt_file_drops": {
-       "__fraction__": "403/404"
+       "__fraction__": "425/427"
       },
       "gt_offsets": {
-       "__fraction__": "45/46"
+       "__fraction__": "47/49"
       },
       "lt_file_drops": {
        "__fraction__": "0/1"
       },
       "lt_offsets": {
-       "__fraction__": "0/1"
+       "__fraction__": "1/49"
       }
      },
      "5": {
       "ge_file_drops": {
-       "__fraction__": "1/1"
+       "__fraction__": "426/427"
       },
       "ge_offsets": {
        "__fraction__": "1/1"
       },
       "gt_file_drops": {
-       "__fraction__": "1/1"
+       "__fraction__": "421/427"
       },
       "gt_offsets": {
-       "__fraction__": "45/46"
+       "__fraction__": "47/49"
       },
       "lt_file_drops": {
-       "__fraction__": "0/1"
+       "__fraction__": "1/427"
       },
       "lt_offsets": {
        "__fraction__": "0/1"
@@ -3157,114 +3303,114 @@
      }
     },
     "share_file_drops": {
-     "__fraction__": "291/404"
+     "__fraction__": "421/427"
     },
     "share_offsets": {
-     "__fraction__": "19/23"
+     "__fraction__": "39/49"
     },
     "verdict": "draw"
    },
    "goals": {
     "discordance": {
-     "first_only": 213,
-     "second_only": 75,
+     "first_only": 222,
+     "second_only": 87,
      "sign_test": {
-      "__fraction__": "11017866506172740976869729361873442826393173791692815021170504678840191/62165404551223330269422781018352605012557018849668464680057997111644937126566671941632"
+      "__fraction__": "75334891821351326061228064766001627506999010163591620343092863296409417018377/8148143905337944345073782753637512644205873574663745002544561797417525199053346824733589504"
      }
     },
     "opposite_file_drops": {
-     "__fraction__": "0/1"
+     "__fraction__": "1/61"
     },
     "opposite_offsets": {
-     "__fraction__": "5/93"
+     "__fraction__": "1/14"
     },
     "per_k": {
      "1": {
       "ge_file_drops": {
-       "__fraction__": "75/101"
+       "__fraction__": "51/61"
       },
       "ge_offsets": {
-       "__fraction__": "46/93"
+       "__fraction__": "57/98"
       },
       "gt_file_drops": {
-       "__fraction__": "60/101"
+       "__fraction__": "319/427"
       },
       "gt_offsets": {
-       "__fraction__": "34/93"
+       "__fraction__": "18/49"
       },
       "lt_file_drops": {
-       "__fraction__": "26/101"
+       "__fraction__": "10/61"
       },
       "lt_offsets": {
-       "__fraction__": "47/93"
+       "__fraction__": "41/98"
       }
      },
      "10": {
       "ge_file_drops": {
-       "__fraction__": "403/404"
+       "__fraction__": "419/427"
       },
       "ge_offsets": {
-       "__fraction__": "86/93"
+       "__fraction__": "83/98"
       },
       "gt_file_drops": {
-       "__fraction__": "98/101"
+       "__fraction__": "374/427"
       },
       "gt_offsets": {
-       "__fraction__": "21/31"
+       "__fraction__": "31/49"
       },
       "lt_file_drops": {
-       "__fraction__": "1/404"
+       "__fraction__": "8/427"
       },
       "lt_offsets": {
-       "__fraction__": "7/93"
+       "__fraction__": "15/98"
       }
      },
      "3": {
       "ge_file_drops": {
-       "__fraction__": "161/202"
+       "__fraction__": "405/427"
       },
       "ge_offsets": {
-       "__fraction__": "80/93"
+       "__fraction__": "6/7"
       },
       "gt_file_drops": {
-       "__fraction__": "227/404"
+       "__fraction__": "361/427"
       },
       "gt_offsets": {
-       "__fraction__": "22/31"
+       "__fraction__": "69/98"
       },
       "lt_file_drops": {
-       "__fraction__": "41/202"
+       "__fraction__": "22/427"
       },
       "lt_offsets": {
-       "__fraction__": "13/93"
+       "__fraction__": "1/7"
       }
      },
      "5": {
       "ge_file_drops": {
-       "__fraction__": "197/202"
+       "__fraction__": "59/61"
       },
       "ge_offsets": {
-       "__fraction__": "82/93"
+       "__fraction__": "40/49"
       },
       "gt_file_drops": {
-       "__fraction__": "335/404"
+       "__fraction__": "388/427"
       },
       "gt_offsets": {
-       "__fraction__": "70/93"
+       "__fraction__": "67/98"
       },
       "lt_file_drops": {
-       "__fraction__": "5/202"
+       "__fraction__": "2/61"
       },
       "lt_offsets": {
-       "__fraction__": "11/93"
+       "__fraction__": "9/49"
       }
      }
     },
     "share_file_drops": {
-     "__fraction__": "119/202"
+     "__fraction__": "340/427"
     },
     "share_offsets": {
-     "__fraction__": "12/31"
+     "__fraction__": "41/98"
     },
     "verdict": "draw"
    }
@@ -3272,209 +3418,209 @@
   "d": {
    "declarations": {
     "discordance": {
-     "first_only": 58,
-     "second_only": 85,
+     "first_only": 62,
+     "second_only": 101,
      "sign_test": {
-      "__fraction__": "20441137998670073080752019557225128799173/696898287454081973172991196020261297061888"
+      "__fraction__": "256012085868446224300917543765972487393281821/91343852333181432387730302044767688728495783936"
      }
     },
     "opposite_file_drops": {
-     "__fraction__": "85/404"
+     "__fraction__": "101/427"
     },
     "opposite_offsets": {
-     "__fraction__": "9/23"
+     "__fraction__": "22/49"
     },
     "per_k": {
      "1": {
       "ge_file_drops": {
-       "__fraction__": "59/101"
+       "__fraction__": "181/427"
       },
       "ge_offsets": {
-       "__fraction__": "17/46"
+       "__fraction__": "18/49"
       },
       "gt_file_drops": {
-       "__fraction__": "81/202"
+       "__fraction__": "73/427"
       },
       "gt_offsets": {
-       "__fraction__": "4/23"
+       "__fraction__": "10/49"
       },
       "lt_file_drops": {
-       "__fraction__": "42/101"
+       "__fraction__": "246/427"
       },
       "lt_offsets": {
-       "__fraction__": "29/46"
+       "__fraction__": "31/49"
       }
      },
      "10": {
       "ge_file_drops": {
-       "__fraction__": "141/202"
+       "__fraction__": "356/427"
       },
       "ge_offsets": {
-       "__fraction__": "25/46"
+       "__fraction__": "22/49"
       },
       "gt_file_drops": {
-       "__fraction__": "27/101"
+       "__fraction__": "38/61"
       },
       "gt_offsets": {
-       "__fraction__": "11/46"
+       "__fraction__": "11/49"
       },
       "lt_file_drops": {
-       "__fraction__": "61/202"
+       "__fraction__": "71/427"
       },
       "lt_offsets": {
-       "__fraction__": "21/46"
+       "__fraction__": "27/49"
       }
      },
      "3": {
       "ge_file_drops": {
-       "__fraction__": "81/101"
+       "__fraction__": "174/427"
       },
       "ge_offsets": {
-       "__fraction__": "11/23"
+       "__fraction__": "20/49"
       },
       "gt_file_drops": {
-       "__fraction__": "249/404"
+       "__fraction__": "13/61"
       },
       "gt_offsets": {
-       "__fraction__": "13/46"
+       "__fraction__": "10/49"
       },
       "lt_file_drops": {
-       "__fraction__": "20/101"
+       "__fraction__": "253/427"
       },
       "lt_offsets": {
-       "__fraction__": "12/23"
+       "__fraction__": "29/49"
       }
      },
      "5": {
       "ge_file_drops": {
-       "__fraction__": "285/404"
+       "__fraction__": "300/427"
       },
       "ge_offsets": {
-       "__fraction__": "25/46"
+       "__fraction__": "25/49"
       },
       "gt_file_drops": {
-       "__fraction__": "147/404"
+       "__fraction__": "137/427"
       },
       "gt_offsets": {
-       "__fraction__": "13/46"
+       "__fraction__": "10/49"
       },
       "lt_file_drops": {
-       "__fraction__": "119/404"
+       "__fraction__": "127/427"
       },
       "lt_offsets": {
-       "__fraction__": "21/46"
+       "__fraction__": "24/49"
       }
      }
     },
     "share_file_drops": {
-     "__fraction__": "147/404"
+     "__fraction__": "9/61"
     },
     "share_offsets": {
-     "__fraction__": "3/46"
+     "__fraction__": "3/49"
     },
     "verdict": "draw"
    },
    "goals": {
     "discordance": {
-     "first_only": 140,
-     "second_only": 68,
+     "first_only": 153,
+     "second_only": 75,
      "sign_test": {
-      "__fraction__": "137115064300345450894945944080455346348084917127380124227/205688069665150755269371147819668813122841983204197482918576128"
+      "__fraction__": "14188854359030162183535811396559970428808346282878840640447093/53919893334301279589334030174039261347274288845081144962207220498432"
      }
     },
     "opposite_file_drops": {
-     "__fraction__": "5/101"
+     "__fraction__": "26/427"
     },
     "opposite_offsets": {
-     "__fraction__": "4/31"
+     "__fraction__": "9/49"
     },
     "per_k": {
      "1": {
       "ge_file_drops": {
-       "__fraction__": "187/202"
+       "__fraction__": "377/427"
       },
       "ge_offsets": {
-       "__fraction__": "20/31"
+       "__fraction__": "5/7"
       },
       "gt_file_drops": {
-       "__fraction__": "163/202"
+       "__fraction__": "292/427"
       },
       "gt_offsets": {
-       "__fraction__": "41/93"
+       "__fraction__": "5/14"
       },
       "lt_file_drops": {
-       "__fraction__": "15/202"
+       "__fraction__": "50/427"
       },
       "lt_offsets": {
-       "__fraction__": "11/31"
+       "__fraction__": "2/7"
       }
      },
      "10": {
       "ge_file_drops": {
-       "__fraction__": "47/101"
+       "__fraction__": "395/427"
       },
       "ge_offsets": {
-       "__fraction__": "23/31"
+       "__fraction__": "41/49"
       },
       "gt_file_drops": {
-       "__fraction__": "31/202"
+       "__fraction__": "298/427"
       },
       "gt_offsets": {
-       "__fraction__": "25/93"
+       "__fraction__": "24/49"
       },
       "lt_file_drops": {
-       "__fraction__": "54/101"
+       "__fraction__": "32/427"
       },
       "lt_offsets": {
-       "__fraction__": "8/31"
+       "__fraction__": "8/49"
       }
      },
      "3": {
       "ge_file_drops": {
-       "__fraction__": "83/101"
+       "__fraction__": "390/427"
       },
       "ge_offsets": {
-       "__fraction__": "74/93"
+       "__fraction__": "38/49"
       },
       "gt_file_drops": {
-       "__fraction__": "201/404"
+       "__fraction__": "324/427"
       },
       "gt_offsets": {
-       "__fraction__": "56/93"
+       "__fraction__": "27/49"
       },
       "lt_file_drops": {
-       "__fraction__": "18/101"
+       "__fraction__": "37/427"
       },
       "lt_offsets": {
-       "__fraction__": "19/93"
+       "__fraction__": "11/49"
       }
      },
      "5": {
       "ge_file_drops": {
-       "__fraction__": "367/404"
+       "__fraction__": "55/61"
       },
       "ge_offsets": {
-       "__fraction__": "80/93"
+       "__fraction__": "75/98"
       },
       "gt_file_drops": {
-       "__fraction__": "119/202"
+       "__fraction__": "312/427"
       },
       "gt_offsets": {
-       "__fraction__": "17/31"
+       "__fraction__": "27/49"
       },
       "lt_file_drops": {
-       "__fraction__": "37/404"
+       "__fraction__": "6/61"
       },
       "lt_offsets": {
-       "__fraction__": "13/93"
+       "__fraction__": "23/98"
       }
      }
     },
     "share_file_drops": {
-     "__fraction__": "129/404"
+     "__fraction__": "326/427"
     },
     "share_offsets": {
-     "__fraction__": "13/31"
+     "__fraction__": "23/49"
     },
     "verdict": "draw"
    }
@@ -3482,209 +3628,209 @@
   "e": {
    "declarations": {
     "discordance": {
-     "first_only": 83,
-     "second_only": 130,
+     "first_only": 89,
+     "second_only": 146,
      "sign_test": {
-      "__fraction__": "5137707310677040883471054881444899827412908814961185786045059/3291009114642412084309938365114701009965471731267159726697218048"
+      "__fraction__": "839092747863643244126416496003926333196298126414608538145952003385/3450873173395281893717377931138512726225554486085193277581262111899648"
      }
     },
     "opposite_file_drops": {
-     "__fraction__": "291/404"
+     "__fraction__": "361/427"
     },
     "opposite_offsets": {
-     "__fraction__": "33/46"
+     "__fraction__": "41/49"
     },
     "per_k": {
      "1": {
       "ge_file_drops": {
-       "__fraction__": "219/404"
+       "__fraction__": "38/61"
       },
       "ge_offsets": {
-       "__fraction__": "11/46"
+       "__fraction__": "19/49"
       },
       "gt_file_drops": {
-       "__fraction__": "79/202"
+       "__fraction__": "153/427"
       },
       "gt_offsets": {
-       "__fraction__": "7/46"
+       "__fraction__": "5/49"
       },
       "lt_file_drops": {
-       "__fraction__": "185/404"
+       "__fraction__": "23/61"
       },
       "lt_offsets": {
-       "__fraction__": "35/46"
+       "__fraction__": "30/49"
       }
      },
      "10": {
       "ge_file_drops": {
-       "__fraction__": "117/202"
+       "__fraction__": "313/427"
       },
       "ge_offsets": {
-       "__fraction__": "11/23"
+       "__fraction__": "19/49"
       },
       "gt_file_drops": {
-       "__fraction__": "93/404"
+       "__fraction__": "159/427"
       },
       "gt_offsets": {
-       "__fraction__": "6/23"
+       "__fraction__": "9/49"
       },
       "lt_file_drops": {
-       "__fraction__": "85/202"
+       "__fraction__": "114/427"
       },
       "lt_offsets": {
-       "__fraction__": "12/23"
+       "__fraction__": "30/49"
       }
      },
      "3": {
       "ge_file_drops": {
-       "__fraction__": "151/202"
+       "__fraction__": "79/427"
       },
       "ge_offsets": {
-       "__fraction__": "21/46"
+       "__fraction__": "18/49"
       },
       "gt_file_drops": {
-       "__fraction__": "121/202"
+       "__fraction__": "38/427"
       },
       "gt_offsets": {
-       "__fraction__": "5/23"
+       "__fraction__": "10/49"
       },
       "lt_file_drops": {
-       "__fraction__": "51/202"
+       "__fraction__": "348/427"
       },
       "lt_offsets": {
-       "__fraction__": "25/46"
+       "__fraction__": "31/49"
       }
      },
      "5": {
       "ge_file_drops": {
-       "__fraction__": "193/404"
+       "__fraction__": "169/427"
       },
       "ge_offsets": {
-       "__fraction__": "19/46"
+       "__fraction__": "17/49"
       },
       "gt_file_drops": {
-       "__fraction__": "113/404"
+       "__fraction__": "66/427"
       },
       "gt_offsets": {
-       "__fraction__": "13/46"
+       "__fraction__": "8/49"
       },
       "lt_file_drops": {
-       "__fraction__": "211/404"
+       "__fraction__": "258/427"
       },
       "lt_offsets": {
-       "__fraction__": "27/46"
+       "__fraction__": "32/49"
       }
      }
     },
     "share_file_drops": {
-     "__fraction__": "193/404"
+     "__fraction__": "169/427"
     },
     "share_offsets": {
-     "__fraction__": "19/46"
+     "__fraction__": "17/49"
     },
     "verdict": "draw"
    },
    "goals": {
     "discordance": {
-     "first_only": 182,
-     "second_only": 103,
+     "first_only": 194,
+     "second_only": 113,
      "sign_test": {
-      "__fraction__": "3246417025190961450820296481014089944895967170360680398748645292914521756868049/971334446112864535459730953411759453321203419526069760625906204869452142602604249088"
+      "__fraction__": "35932677373654269505454026448606879206997949507962534780104709002507826453908143994687/8148143905337944345073782753637512644205873574663745002544561797417525199053346824733589504"
      }
     },
     "opposite_file_drops": {
-     "__fraction__": "153/404"
+     "__fraction__": "194/427"
     },
     "opposite_offsets": {
-     "__fraction__": "43/93"
+     "__fraction__": "22/49"
     },
     "per_k": {
      "1": {
       "ge_file_drops": {
-       "__fraction__": "181/202"
+       "__fraction__": "376/427"
       },
       "ge_offsets": {
-       "__fraction__": "65/93"
+       "__fraction__": "69/98"
       },
       "gt_file_drops": {
-       "__fraction__": "161/202"
+       "__fraction__": "332/427"
       },
       "gt_offsets": {
-       "__fraction__": "47/93"
+       "__fraction__": "53/98"
       },
       "lt_file_drops": {
-       "__fraction__": "21/202"
+       "__fraction__": "51/427"
       },
       "lt_offsets": {
-       "__fraction__": "28/93"
+       "__fraction__": "29/98"
       }
      },
      "10": {
       "ge_file_drops": {
-       "__fraction__": "43/101"
+       "__fraction__": "377/427"
       },
       "ge_offsets": {
-       "__fraction__": "59/93"
+       "__fraction__": "37/49"
       },
       "gt_file_drops": {
-       "__fraction__": "65/404"
+       "__fraction__": "40/61"
       },
       "gt_offsets": {
-       "__fraction__": "1/3"
+       "__fraction__": "47/98"
       },
       "lt_file_drops": {
-       "__fraction__": "58/101"
+       "__fraction__": "50/427"
       },
       "lt_offsets": {
-       "__fraction__": "34/93"
+       "__fraction__": "12/49"
       }
      },
      "3": {
       "ge_file_drops": {
-       "__fraction__": "317/404"
+       "__fraction__": "54/61"
       },
       "ge_offsets": {
-       "__fraction__": "74/93"
+       "__fraction__": "81/98"
       },
       "gt_file_drops": {
-       "__fraction__": "227/404"
+       "__fraction__": "262/427"
       },
       "gt_offsets": {
-       "__fraction__": "19/31"
+       "__fraction__": "55/98"
       },
       "lt_file_drops": {
-       "__fraction__": "87/404"
+       "__fraction__": "7/61"
       },
       "lt_offsets": {
-       "__fraction__": "19/93"
+       "__fraction__": "17/98"
       }
      },
      "5": {
       "ge_file_drops": {
-       "__fraction__": "175/202"
+       "__fraction__": "368/427"
       },
       "ge_offsets": {
-       "__fraction__": "74/93"
+       "__fraction__": "73/98"
       },
       "gt_file_drops": {
-       "__fraction__": "251/404"
+       "__fraction__": "233/427"
       },
       "gt_offsets": {
-       "__fraction__": "50/93"
+       "__fraction__": "27/49"
       },
       "lt_file_drops": {
-       "__fraction__": "27/202"
+       "__fraction__": "59/427"
       },
       "lt_offsets": {
-       "__fraction__": "19/93"
+       "__fraction__": "25/98"
       }
      }
     },
     "share_file_drops": {
-     "__fraction__": "175/202"
+     "__fraction__": "368/427"
     },
     "share_offsets": {
-     "__fraction__": "74/93"
+     "__fraction__": "73/98"
     },
     "verdict": "draw"
    }
@@ -3692,10 +3838,10 @@
   "f": {
    "declarations": {
     "discordance": {
-     "first_only": 321,
-     "second_only": 69,
+     "first_only": 365,
+     "second_only": 72,
      "sign_test": {
-      "__fraction__": "373991367848106732686239234205701438874540032522392821349653834381265728837039/630432099142311667396464641602297820881275828327447146687172694467931548343955369782628260078158650252906047844909056"
+      "__fraction__": "134591879378764497737771274937458363473496317593922928109911176084023765476175568701/44362715105933037753254626946289339254982993206013065202727673289833940924890009968639590497666233249558259375382457149263586525184"
      }
     },
     "opposite_file_drops": {
@@ -3707,39 +3853,39 @@
     "per_k": {
      "1": {
       "ge_file_drops": {
-       "__fraction__": "319/404"
+       "__fraction__": "1/1"
       },
       "ge_offsets": {
-       "__fraction__": "45/46"
+       "__fraction__": "48/49"
       },
       "gt_file_drops": {
-       "__fraction__": "109/202"
+       "__fraction__": "425/427"
       },
       "gt_offsets": {
-       "__fraction__": "43/46"
+       "__fraction__": "44/49"
       },
       "lt_file_drops": {
-       "__fraction__": "85/404"
+       "__fraction__": "0/1"
       },
       "lt_offsets": {
-       "__fraction__": "1/46"
+       "__fraction__": "1/49"
       }
      },
      "10": {
       "ge_file_drops": {
-       "__fraction__": "1/1"
+       "__fraction__": "426/427"
       },
       "ge_offsets": {
        "__fraction__": "1/1"
       },
       "gt_file_drops": {
-       "__fraction__": "1/1"
+       "__fraction__": "423/427"
       },
       "gt_offsets": {
-       "__fraction__": "1/1"
+       "__fraction__": "47/49"
       },
       "lt_file_drops": {
-       "__fraction__": "0/1"
+       "__fraction__": "1/427"
       },
       "lt_offsets": {
        "__fraction__": "0/1"
@@ -3753,10 +3899,10 @@
        "__fraction__": "1/1"
       },
       "gt_file_drops": {
-       "__fraction__": "100/101"
+       "__fraction__": "1/1"
       },
       "gt_offsets": {
-       "__fraction__": "22/23"
+       "__fraction__": "1/1"
       },
       "lt_file_drops": {
        "__fraction__": "0/1"
@@ -3767,134 +3913,134 @@
      },
      "5": {
       "ge_file_drops": {
-       "__fraction__": "399/404"
+       "__fraction__": "1/1"
       },
       "ge_offsets": {
-       "__fraction__": "22/23"
+       "__fraction__": "1/1"
       },
       "gt_file_drops": {
-       "__fraction__": "199/202"
+       "__fraction__": "1/1"
       },
       "gt_offsets": {
-       "__fraction__": "22/23"
+       "__fraction__": "1/1"
       },
       "lt_file_drops": {
-       "__fraction__": "5/404"
+       "__fraction__": "0/1"
       },
       "lt_offsets": {
-       "__fraction__": "1/23"
+       "__fraction__": "0/1"
       }
      }
     },
     "share_file_drops": {
-     "__fraction__": "157/202"
+     "__fraction__": "426/427"
     },
     "share_offsets": {
-     "__fraction__": "43/46"
+     "__fraction__": "48/49"
     },
-    "verdict": "draw"
+    "verdict": "effect"
    },
    "goals": {
     "discordance": {
-     "first_only": 217,
-     "second_only": 158,
+     "first_only": 226,
+     "second_only": 172,
      "sign_test": {
-      "__fraction__": "12966020574860085073901096277188736486116966660783950470283873058266990805804896628414936853507341519293144253/4809815209520810450717656262224562232065397860164239095208531909697964083434718092213655548692006303809402830848"
+      "__fraction__": "315241366483296275891294471207962424002596685270704817457754769504944318464257011463947693861514876408599787678956289/40347654345107946713373737062547060536401653012956617387979052445947619094013143666088208645002153616185987062074179584"
      }
     },
     "opposite_file_drops": {
-     "__fraction__": "9/404"
+     "__fraction__": "66/427"
     },
     "opposite_offsets": {
-     "__fraction__": "4/31"
+     "__fraction__": "25/98"
     },
     "per_k": {
      "1": {
       "ge_file_drops": {
-       "__fraction__": "43/101"
+       "__fraction__": "5/7"
       },
       "ge_offsets": {
-       "__fraction__": "44/93"
+       "__fraction__": "22/49"
       },
       "gt_file_drops": {
-       "__fraction__": "81/404"
+       "__fraction__": "4/7"
       },
       "gt_offsets": {
-       "__fraction__": "9/31"
+       "__fraction__": "15/49"
       },
       "lt_file_drops": {
-       "__fraction__": "58/101"
+       "__fraction__": "2/7"
       },
       "lt_offsets": {
-       "__fraction__": "49/93"
+       "__fraction__": "27/49"
       }
      },
      "10": {
       "ge_file_drops": {
-       "__fraction__": "100/101"
+       "__fraction__": "55/61"
       },
       "ge_offsets": {
-       "__fraction__": "80/93"
+       "__fraction__": "36/49"
       },
       "gt_file_drops": {
-       "__fraction__": "191/202"
+       "__fraction__": "299/427"
       },
       "gt_offsets": {
-       "__fraction__": "64/93"
+       "__fraction__": "47/98"
       },
       "lt_file_drops": {
-       "__fraction__": "1/101"
+       "__fraction__": "6/61"
       },
       "lt_offsets": {
-       "__fraction__": "13/93"
+       "__fraction__": "13/49"
       }
      },
      "3": {
       "ge_file_drops": {
-       "__fraction__": "125/202"
+       "__fraction__": "333/427"
       },
       "ge_offsets": {
-       "__fraction__": "2/3"
+       "__fraction__": "34/49"
       },
       "gt_file_drops": {
-       "__fraction__": "33/101"
+       "__fraction__": "243/427"
       },
       "gt_offsets": {
-       "__fraction__": "41/93"
+       "__fraction__": "51/98"
       },
       "lt_file_drops": {
-       "__fraction__": "77/202"
+       "__fraction__": "94/427"
       },
       "lt_offsets": {
-       "__fraction__": "1/3"
+       "__fraction__": "15/49"
       }
      },
      "5": {
       "ge_file_drops": {
-       "__fraction__": "315/404"
+       "__fraction__": "376/427"
       },
       "ge_offsets": {
-       "__fraction__": "70/93"
+       "__fraction__": "37/49"
       },
       "gt_file_drops": {
-       "__fraction__": "179/404"
+       "__fraction__": "331/427"
       },
       "gt_offsets": {
-       "__fraction__": "49/93"
+       "__fraction__": "53/98"
       },
       "lt_file_drops": {
-       "__fraction__": "89/404"
+       "__fraction__": "51/427"
       },
       "lt_offsets": {
-       "__fraction__": "23/93"
+       "__fraction__": "12/49"
       }
      }
     },
     "share_file_drops": {
-     "__fraction__": "127/404"
+     "__fraction__": "278/427"
     },
     "share_offsets": {
-     "__fraction__": "29/93"
+     "__fraction__": "33/98"
     },
     "verdict": "draw"
    }
@@ -3902,105 +4048,105 @@
   "g": {
    "declarations": {
     "discordance": {
-     "first_only": 101,
-     "second_only": 98,
+     "first_only": 112,
+     "second_only": 106,
      "sign_test": {
-      "__fraction__": "89115063434173982075697108636637142173324613401997885101171/100433627766186892221372630771322662657637687111424552206336"
+      "__fraction__": "1209389708728053678202165704930838276721484365235848597137616469/1645504557321206042154969182557350504982735865633579863348609024"
      }
     },
     "opposite_file_drops": {
-     "__fraction__": "5/404"
+     "__fraction__": "120/427"
     },
     "opposite_offsets": {
-     "__fraction__": "3/46"
+     "__fraction__": "9/49"
     },
     "per_k": {
      "1": {
       "ge_file_drops": {
-       "__fraction__": "331/404"
+       "__fraction__": "46/61"
       },
       "ge_offsets": {
-       "__fraction__": "16/23"
+       "__fraction__": "34/49"
       },
       "gt_file_drops": {
-       "__fraction__": "251/404"
+       "__fraction__": "199/427"
       },
       "gt_offsets": {
-       "__fraction__": "21/46"
+       "__fraction__": "23/49"
       },
       "lt_file_drops": {
-       "__fraction__": "73/404"
+       "__fraction__": "15/61"
       },
       "lt_offsets": {
-       "__fraction__": "7/23"
+       "__fraction__": "15/49"
       }
      },
      "10": {
       "ge_file_drops": {
-       "__fraction__": "377/404"
+       "__fraction__": "40/61"
       },
       "ge_offsets": {
-       "__fraction__": "15/23"
+       "__fraction__": "32/49"
       },
       "gt_file_drops": {
-       "__fraction__": "179/202"
+       "__fraction__": "138/427"
       },
       "gt_offsets": {
-       "__fraction__": "11/23"
+       "__fraction__": "22/49"
       },
       "lt_file_drops": {
-       "__fraction__": "27/404"
+       "__fraction__": "21/61"
       },
       "lt_offsets": {
-       "__fraction__": "8/23"
+       "__fraction__": "17/49"
       }
      },
      "3": {
       "ge_file_drops": {
-       "__fraction__": "307/404"
+       "__fraction__": "188/427"
       },
       "ge_offsets": {
-       "__fraction__": "29/46"
+       "__fraction__": "33/49"
       },
       "gt_file_drops": {
-       "__fraction__": "241/404"
+       "__fraction__": "92/427"
       },
       "gt_offsets": {
-       "__fraction__": "21/46"
+       "__fraction__": "20/49"
       },
       "lt_file_drops": {
-       "__fraction__": "97/404"
+       "__fraction__": "239/427"
       },
       "lt_offsets": {
-       "__fraction__": "17/46"
+       "__fraction__": "16/49"
       }
      },
      "5": {
       "ge_file_drops": {
-       "__fraction__": "345/404"
+       "__fraction__": "251/427"
       },
       "ge_offsets": {
-       "__fraction__": "27/46"
+       "__fraction__": "29/49"
       },
       "gt_file_drops": {
-       "__fraction__": "139/202"
+       "__fraction__": "136/427"
       },
       "gt_offsets": {
-       "__fraction__": "19/46"
+       "__fraction__": "19/49"
       },
       "lt_file_drops": {
-       "__fraction__": "59/404"
+       "__fraction__": "176/427"
       },
       "lt_offsets": {
-       "__fraction__": "19/46"
+       "__fraction__": "20/49"
       }
      }
     },
     "share_file_drops": {
-     "__fraction__": "221/404"
+     "__fraction__": "67/427"
     },
     "share_offsets": {
-     "__fraction__": "4/23"
+     "__fraction__": "10/49"
     },
     "verdict": "draw"
    }
@@ -4008,105 +4154,105 @@
   "h": {
    "goals": {
     "discordance": {
-     "first_only": 44,
-     "second_only": 88,
+     "first_only": 51,
+     "second_only": 102,
      "sign_test": {
-      "__fraction__": "27262631881039299393273849741965323/170141183460469231731687303715884105728"
+      "__fraction__": "32498474677593892529613915760169227780557/713623846352979940529142984724747568191373312"
      }
     },
     "opposite_file_drops": {
-     "__fraction__": "181/404"
+     "__fraction__": "360/427"
     },
     "opposite_offsets": {
-     "__fraction__": "37/93"
+     "__fraction__": "41/98"
     },
     "per_k": {
      "1": {
       "ge_file_drops": {
-       "__fraction__": "94/101"
+       "__fraction__": "67/427"
       },
       "ge_offsets": {
-       "__fraction__": "23/31"
+       "__fraction__": "73/98"
       },
       "gt_file_drops": {
-       "__fraction__": "83/404"
+       "__fraction__": "2/427"
       },
       "gt_offsets": {
-       "__fraction__": "25/93"
+       "__fraction__": "9/49"
       },
       "lt_file_drops": {
-       "__fraction__": "7/101"
+       "__fraction__": "360/427"
       },
       "lt_offsets": {
-       "__fraction__": "8/31"
+       "__fraction__": "25/98"
       }
      },
      "10": {
       "ge_file_drops": {
-       "__fraction__": "93/202"
+       "__fraction__": "24/61"
       },
       "ge_offsets": {
-       "__fraction__": "56/93"
+       "__fraction__": "29/49"
       },
       "gt_file_drops": {
-       "__fraction__": "73/404"
+       "__fraction__": "43/427"
       },
       "gt_offsets": {
-       "__fraction__": "17/93"
+       "__fraction__": "13/49"
       },
       "lt_file_drops": {
-       "__fraction__": "109/202"
+       "__fraction__": "37/61"
       },
       "lt_offsets": {
-       "__fraction__": "37/93"
+       "__fraction__": "20/49"
       }
      },
      "3": {
       "ge_file_drops": {
-       "__fraction__": "87/404"
+       "__fraction__": "117/427"
       },
       "ge_offsets": {
-       "__fraction__": "16/31"
+       "__fraction__": "57/98"
       },
       "gt_file_drops": {
-       "__fraction__": "11/202"
+       "__fraction__": "22/427"
       },
       "gt_offsets": {
-       "__fraction__": "6/31"
+       "__fraction__": "13/98"
       },
       "lt_file_drops": {
-       "__fraction__": "317/404"
+       "__fraction__": "310/427"
       },
       "lt_offsets": {
-       "__fraction__": "15/31"
+       "__fraction__": "41/98"
       }
      },
      "5": {
       "ge_file_drops": {
-       "__fraction__": "81/101"
+       "__fraction__": "36/427"
       },
       "ge_offsets": {
-       "__fraction__": "49/93"
+       "__fraction__": "51/98"
       },
       "gt_file_drops": {
-       "__fraction__": "26/101"
+       "__fraction__": "5/427"
       },
       "gt_offsets": {
-       "__fraction__": "16/93"
+       "__fraction__": "11/49"
       },
       "lt_file_drops": {
-       "__fraction__": "20/101"
+       "__fraction__": "391/427"
       },
       "lt_offsets": {
-       "__fraction__": "44/93"
+       "__fraction__": "47/98"
       }
      }
     },
     "share_file_drops": {
-     "__fraction__": "11/202"
+     "__fraction__": "2/427"
     },
     "share_offsets": {
-     "__fraction__": "5/31"
+     "__fraction__": "17/98"
     },
     "verdict": "draw"
    }
@@ -4114,10 +4260,10 @@
   "i": {
    "declarations": {
     "discordance": {
-     "first_only": 367,
-     "second_only": 50,
+     "first_only": 382,
+     "second_only": 51,
      "sign_test": {
-      "__fraction__": "22610139972199222392056417464528068489945305486759161908036656213/21153791001287955166461289857048673274508949854856999017108761448780985319561963066406054734070889115122918784800747465736192"
+      "__fraction__": "625615584813301108512441024769782547323093876801341170240339155157/693167423530203714894603546035770925859109268843954143792619895153655326951406405759993601526034894524347802740350892957243539456"
      }
     },
     "opposite_file_drops": {
@@ -4129,22 +4275,22 @@
     "per_k": {
      "1": {
       "ge_file_drops": {
-       "__fraction__": "401/404"
+       "__fraction__": "1/1"
       },
       "ge_offsets": {
-       "__fraction__": "45/46"
+       "__fraction__": "1/1"
       },
       "gt_file_drops": {
-       "__fraction__": "100/101"
+       "__fraction__": "419/427"
       },
       "gt_offsets": {
-       "__fraction__": "45/46"
+       "__fraction__": "1/1"
       },
       "lt_file_drops": {
-       "__fraction__": "3/404"
+       "__fraction__": "0/1"
       },
       "lt_offsets": {
-       "__fraction__": "1/46"
+       "__fraction__": "0/1"
       }
      },
      "10": {
@@ -4155,10 +4301,10 @@
        "__fraction__": "1/1"
       },
       "gt_file_drops": {
-       "__fraction__": "401/404"
+       "__fraction__": "425/427"
       },
       "gt_offsets": {
-       "__fraction__": "45/46"
+       "__fraction__": "1/1"
       },
       "lt_file_drops": {
        "__fraction__": "0/1"
@@ -4175,7 +4321,7 @@
        "__fraction__": "1/1"
       },
       "gt_file_drops": {
-       "__fraction__": "403/404"
+       "__fraction__": "1/1"
       },
       "gt_offsets": {
        "__fraction__": "1/1"
@@ -4195,7 +4341,7 @@
        "__fraction__": "1/1"
       },
       "gt_file_drops": {
-       "__fraction__": "100/101"
+       "__fraction__": "1/1"
       },
       "gt_offsets": {
        "__fraction__": "1/1"
@@ -4209,114 +4355,114 @@
      }
     },
     "share_file_drops": {
-     "__fraction__": "401/404"
+     "__fraction__": "1/1"
     },
     "share_offsets": {
-     "__fraction__": "45/46"
+     "__fraction__": "1/1"
     },
     "verdict": "effect"
    },
    "goals": {
     "discordance": {
-     "first_only": 146,
+     "first_only": 154,
      "second_only": 35,
      "sign_test": {
-      "__fraction__": "19588823758556253786086863996348306951/766247770432944429179173513575154591809369561091801088"
+      "__fraction__": "102766245204081015688592061222112002211/196159429230833773869868419475239575503198607639501078528"
      }
     },
     "opposite_file_drops": {
-     "__fraction__": "3/202"
+     "__fraction__": "26/427"
     },
     "opposite_offsets": {
-     "__fraction__": "4/93"
+     "__fraction__": "3/98"
     },
     "per_k": {
      "1": {
       "ge_file_drops": {
-       "__fraction__": "99/101"
+       "__fraction__": "255/427"
       },
       "ge_offsets": {
-       "__fraction__": "85/93"
+       "__fraction__": "45/49"
       },
       "gt_file_drops": {
-       "__fraction__": "189/404"
+       "__fraction__": "101/427"
       },
       "gt_offsets": {
-       "__fraction__": "58/93"
+       "__fraction__": "57/98"
       },
       "lt_file_drops": {
-       "__fraction__": "2/101"
+       "__fraction__": "172/427"
       },
       "lt_offsets": {
-       "__fraction__": "8/93"
+       "__fraction__": "4/49"
       }
      },
      "10": {
       "ge_file_drops": {
-       "__fraction__": "323/404"
+       "__fraction__": "416/427"
       },
       "ge_offsets": {
-       "__fraction__": "82/93"
+       "__fraction__": "46/49"
       },
       "gt_file_drops": {
-       "__fraction__": "97/202"
+       "__fraction__": "337/427"
       },
       "gt_offsets": {
-       "__fraction__": "59/93"
+       "__fraction__": "34/49"
       },
       "lt_file_drops": {
-       "__fraction__": "81/404"
+       "__fraction__": "11/427"
       },
       "lt_offsets": {
-       "__fraction__": "11/93"
+       "__fraction__": "3/49"
       }
      },
      "3": {
       "ge_file_drops": {
-       "__fraction__": "389/404"
+       "__fraction__": "332/427"
       },
       "ge_offsets": {
-       "__fraction__": "83/93"
+       "__fraction__": "13/14"
       },
       "gt_file_drops": {
-       "__fraction__": "87/101"
+       "__fraction__": "158/427"
       },
       "gt_offsets": {
-       "__fraction__": "19/31"
+       "__fraction__": "5/7"
       },
       "lt_file_drops": {
-       "__fraction__": "15/404"
+       "__fraction__": "95/427"
       },
       "lt_offsets": {
-       "__fraction__": "10/93"
+       "__fraction__": "1/14"
       }
      },
      "5": {
       "ge_file_drops": {
-       "__fraction__": "401/404"
+       "__fraction__": "241/427"
       },
       "ge_offsets": {
-       "__fraction__": "85/93"
+       "__fraction__": "44/49"
       },
       "gt_file_drops": {
-       "__fraction__": "94/101"
+       "__fraction__": "116/427"
       },
       "gt_offsets": {
-       "__fraction__": "71/93"
+       "__fraction__": "33/49"
       },
       "lt_file_drops": {
-       "__fraction__": "3/404"
+       "__fraction__": "186/427"
       },
       "lt_offsets": {
-       "__fraction__": "8/93"
+       "__fraction__": "5/49"
       }
      }
     },
     "share_file_drops": {
-     "__fraction__": "78/101"
+     "__fraction__": "18/61"
     },
     "share_offsets": {
-     "__fraction__": "67/93"
+     "__fraction__": "73/98"
     },
     "verdict": "draw"
    }
@@ -4331,98 +4477,98 @@
      }
     },
     "opposite_file_drops": {
-     "__fraction__": "71/101"
+     "__fraction__": "52/61"
     },
     "opposite_offsets": {
-     "__fraction__": "27/46"
+     "__fraction__": "5/7"
     },
     "per_k": {
      "1": {
       "ge_file_drops": {
-       "__fraction__": "99/101"
+       "__fraction__": "423/427"
       },
       "ge_offsets": {
-       "__fraction__": "22/23"
+       "__fraction__": "47/49"
       },
       "gt_file_drops": {
-       "__fraction__": "39/404"
+       "__fraction__": "19/427"
       },
       "gt_offsets": {
-       "__fraction__": "3/23"
+       "__fraction__": "5/49"
       },
       "lt_file_drops": {
-       "__fraction__": "2/101"
+       "__fraction__": "4/427"
       },
       "lt_offsets": {
-       "__fraction__": "1/23"
+       "__fraction__": "2/49"
       }
      },
      "10": {
       "ge_file_drops": {
-       "__fraction__": "199/202"
+       "__fraction__": "1/1"
       },
       "ge_offsets": {
-       "__fraction__": "45/46"
+       "__fraction__": "1/1"
       },
       "gt_file_drops": {
-       "__fraction__": "5/101"
+       "__fraction__": "13/427"
       },
       "gt_offsets": {
-       "__fraction__": "2/23"
+       "__fraction__": "2/49"
       },
       "lt_file_drops": {
-       "__fraction__": "3/202"
+       "__fraction__": "0/1"
       },
       "lt_offsets": {
-       "__fraction__": "1/46"
+       "__fraction__": "0/1"
       }
      },
      "3": {
       "ge_file_drops": {
-       "__fraction__": "403/404"
+       "__fraction__": "425/427"
       },
       "ge_offsets": {
-       "__fraction__": "45/46"
+       "__fraction__": "48/49"
       },
       "gt_file_drops": {
-       "__fraction__": "43/404"
+       "__fraction__": "10/427"
       },
       "gt_offsets": {
-       "__fraction__": "2/23"
+       "__fraction__": "3/49"
       },
       "lt_file_drops": {
-       "__fraction__": "1/404"
+       "__fraction__": "2/427"
       },
       "lt_offsets": {
-       "__fraction__": "1/46"
+       "__fraction__": "1/49"
       }
      },
      "5": {
       "ge_file_drops": {
-       "__fraction__": "391/404"
+       "__fraction__": "419/427"
       },
       "ge_offsets": {
-       "__fraction__": "22/23"
+       "__fraction__": "47/49"
       },
       "gt_file_drops": {
-       "__fraction__": "11/202"
+       "__fraction__": "27/427"
       },
       "gt_offsets": {
-       "__fraction__": "3/46"
+       "__fraction__": "3/49"
       },
       "lt_file_drops": {
-       "__fraction__": "13/404"
+       "__fraction__": "8/427"
       },
       "lt_offsets": {
-       "__fraction__": "1/23"
+       "__fraction__": "2/49"
       }
      }
     },
     "share_file_drops": {
-     "__fraction__": "71/101"
+     "__fraction__": "52/61"
     },
     "share_offsets": {
-     "__fraction__": "27/46"
+     "__fraction__": "5/7"
     },
     "verdict": "fails"
    },
@@ -4435,38 +4581,38 @@
      }
     },
     "opposite_file_drops": {
-     "__fraction__": "97/101"
+     "__fraction__": "414/427"
     },
     "opposite_offsets": {
-     "__fraction__": "29/31"
+     "__fraction__": "87/98"
     },
     "per_k": {
      "1": {
       "ge_file_drops": {
-       "__fraction__": "403/404"
+       "__fraction__": "1/1"
       },
       "ge_offsets": {
-       "__fraction__": "92/93"
+       "__fraction__": "48/49"
       },
       "gt_file_drops": {
-       "__fraction__": "1/404"
+       "__fraction__": "0/1"
       },
       "gt_offsets": {
        "__fraction__": "0/1"
       },
       "lt_file_drops": {
-       "__fraction__": "1/404"
+       "__fraction__": "0/1"
       },
       "lt_offsets": {
-       "__fraction__": "1/93"
+       "__fraction__": "1/49"
       }
      },
      "10": {
       "ge_file_drops": {
-       "__fraction__": "399/404"
+       "__fraction__": "419/427"
       },
       "ge_offsets": {
-       "__fraction__": "92/93"
+       "__fraction__": "95/98"
       },
       "gt_file_drops": {
        "__fraction__": "0/1"
@@ -4475,58 +4621,58 @@
        "__fraction__": "0/1"
       },
       "lt_file_drops": {
-       "__fraction__": "5/404"
+       "__fraction__": "8/427"
       },
       "lt_offsets": {
-       "__fraction__": "1/93"
+       "__fraction__": "3/98"
       }
      },
      "3": {
       "ge_file_drops": {
-       "__fraction__": "1/1"
+       "__fraction__": "426/427"
       },
       "ge_offsets": {
-       "__fraction__": "91/93"
+       "__fraction__": "95/98"
       },
       "gt_file_drops": {
-       "__fraction__": "0/1"
+       "__fraction__": "1/427"
       },
       "gt_offsets": {
-       "__fraction__": "0/1"
+       "__fraction__": "1/98"
       },
       "lt_file_drops": {
-       "__fraction__": "0/1"
+       "__fraction__": "1/427"
       },
       "lt_offsets": {
-       "__fraction__": "2/93"
+       "__fraction__": "3/98"
       }
      },
      "5": {
       "ge_file_drops": {
-       "__fraction__": "100/101"
+       "__fraction__": "424/427"
       },
       "ge_offsets": {
-       "__fraction__": "92/93"
+       "__fraction__": "97/98"
       },
       "gt_file_drops": {
-       "__fraction__": "5/404"
+       "__fraction__": "0/1"
       },
       "gt_offsets": {
-       "__fraction__": "1/93"
+       "__fraction__": "1/98"
       },
       "lt_file_drops": {
-       "__fraction__": "1/101"
+       "__fraction__": "3/427"
       },
       "lt_offsets": {
-       "__fraction__": "1/93"
+       "__fraction__": "1/98"
       }
      }
     },
     "share_file_drops": {
-     "__fraction__": "97/101"
+     "__fraction__": "414/427"
     },
     "share_offsets": {
-     "__fraction__": "29/31"
+     "__fraction__": "87/98"
     },
     "verdict": "fails"
    }

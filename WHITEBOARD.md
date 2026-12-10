@@ -5,20 +5,74 @@
 **Question.** If this session stopped now, what would the next one need to
 know to carry the round on?
 
-**Verdict.** The platform round of 13 November 2026 is in flight: the repair,
-the filing, the corpus gates, the Lean registry, the chat surface and the
-iteration lane are done, and what remain open are P2, the Lean toolchain and the
-owner's build record, and P5's third line, *carriers the evaluation's questions
-name*.
+**Verdict.** The gate is current. The address books and the Lean measurements
+are fresh, three stored measurements were re-taken (the document tree, the
+budget reading and the frozen baseline), and the census now closes: `--rows`
+lets a caller take a slice smaller than the 1,200 default, so the census was
+taken in slices of 300 rows on this 4-CPU workspace and finished. Both evidence
+censuses were re-taken against the fresh file. What comes next is a guard on
+the remaining stored measurements, not another measurement of the census.
 
-**Deciding figure.** `intake check` reports 0 errors, `lean_check` is **OK**,
-and the chat surface's study reports 4 of 4 marks.
+**Deciding figure.** **9,845** queries taken in **33** slices of **300** rows —
+where one slice of 1,200 ran past 33 minutes; and **2,977** units in the live
+document address book against the **1,506** the frozen snapshot holds.
 
-**Recomputed by.** (hand-written argument; nothing to recompute)
+**Recomputed by.** `glm_universal.reasoning.corpus_resample.census_progress`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict
 and the figure above are grounded in the body below, and
 `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+**The slice size, and what it cost.** `corpus-resample --parts census --rows N`
+lets a caller take one slice of N queries; the store records that N and a later
+`--write` with no `--rows` finishes the census at the same size. Measured on
+this workspace: 40 rows in 40 seconds, 300 rows in 230 to 287 seconds, and
+1,200 rows past 33 minutes. The census of 9,845 queries then took 33 slices of
+300 rows and closed. Do not edit a document between slices: the store is keyed
+on the corpus digest, so a document that moves drops every slice it holds.
+`evidence-model` takes its measurement serially under `GLM_EVIDENCE_JOBS=1` on
+this runner; its four-worker pool dies with `BrokenProcessPool`.
+
+**What comes next.** The gate is current, so what comes next is a guard on the
+remaining stored measurements by what they quote, then the column 3 of the
+frames, reverse, Python and engineering surfaces.
+
+The two books, for the session that comes next: the live document address book
+holds **2,977** units and the frozen document-tree snapshot holds **1,506**, so
+a new freeze is a new measurement, not a repair of that one. The document-tree
+measurement is taken from the snapshot on purpose, and its report says the live
+corpus has moved since.
+
+*Last altered 10 December 2026 (the census finished after `corpus-resample
+--rows` made the slice the caller's: 9,845 queries in 33 slices of 300, the
+report fresh, and both evidence censuses re-taken against it).*
+
+*Last altered 10 December 2026 (the corpus sweep: the address books and the
+Lean measurements rebuilt, three caches re-taken, nine studies' tier contracts
+repaired, `freeze` taught to refuse a stale book, `planner.in_worker` taught to
+take its rows inside a pool worker so the report can be regenerated at all, and
+the census left with its store in place and one slice measured at 33 minutes).*
+
+*Last altered 9 December 2026 (the census in pieces and the development gate:
+`corpus-resample --parts census` takes the census one slice of 1,200 queries at
+a time and `corpus --check --develop` is the cheap gate that ends `deferred` and
+is never recorded as a pass; `corpus_resample` must be re-taken before the two
+evidence censuses).*
+
+*Last altered 8 December 2026 (the `dimensions_aristotle` round: `tests/test_sextet_atlas.py`
+re-derived the atlas — 1,771 classes, the octad profile 15 / 384 / 360, C23 as 77
+orbits of 23 on the cyclic model of the same code, Lemma EIO on 10,626 of
+10,626 — and the record advanced to *tested*).*
+
+*Last altered 7 December 2026 (the §5e repair: the session made a required
+argument of the six measurement reports, `runtime/__init__` lazy, `ask` moved to
+`runtime/ask.py`, the task tuple hoisted to `constants.TASKS`, and §5a
+re-measured at a median of 229, a worst of 238 and an excess of 101).*
+
+*Last altered 7 December 2026 (the round's state written up at the head of
+[§ Status](#status): the spatial-arithmetic item at *Lean written*, the Cube
+layer's flat duplicates retired, the address book at 9,723 declarations over 420
+files, and the cache debt that keeps I6 to its declared scope).*
 
 *Last altered 15 November 2026 (Phase 189: the two received Lean deliveries censused and triaged — `lean_to_add` and `leechlean` are at *triaged*, 0 of 163 item-local imports resolving, the port and the build owed to the owner's machine).*
 
@@ -60,11 +114,176 @@ repository keeps: the state document holds what *is*, the plan holds what
 
 ## Status
 
-**Round in flight: the platform round of 13 November 2026** (the plan is
-[`STATUS.md`](STATUS.md) §2.1 item 0a), with **Phase 187** taken on 14 November
-2026. Working branch `freebuff/42d4bc4f5e39502a40d110e9`.
+**The census in pieces, and the development gate (9 December 2026).**
+`corpus_resample`'s census is 9,723 queries kept 340 places down, and it does
+not finish inside one command or one session here. It is now taken in slices
+of 1,200 queries: `--parts census` takes one slice per call and stops, and the
+next run continues from the store under `_derived/corpus_resample_census/`.
+The store holds the *rows*, not the tallies, so the tally code is the same
+code and no figure can depend on where the census was cut. The store's key
+covers the module digest, the corpus digest, the depth, the pool and the query
+list, and `write_measurements()` deletes it when the measurement is written
+([`studies/CORPUS_RESAMPLE_STUDY.md`](studies/CORPUS_RESAMPLE_STUDY.md) §8).
 
-**Done, and committed or ready to commit:**
+The development gate is `corpus --check --develop`: a stale measurement cache
+is reported with the command that re-takes it and the pass ends `deferred`
+with exit **3**; a stale derived artefact is named as *the documents were not
+compared* and also exits 3. Neither is recorded as a pass. `--check --all` is
+the release gate and is unchanged (§9 of the same study).
+
+* **The order this imposes.** `corpus_resample` must be re-taken **before**
+  `evidence_model` and `evidence_in_use`: both quote
+  `reasoning/_data/corpus_resample.json`, so a census taken first would quote a
+  file that is about to change.
+* **In flight now.** The resumable run, in the background:
+
+```
+PYTHONPATH=src .venv/bin/python -m glm_universal.tools corpus-resample --write > /tmp/resample_run.log 2>&1
+```
+
+  Started 9 December 2026; a second run continues from the stored slices after
+  a stop, so the resume command is the same command.
+
+**Taken while the census runs: `catenary_hodge_package` (9 December 2026).**
+The next item of `source_material/ToDo/` is scaffolded and its study filled:
+[`studies/CATENARY_HODGE_PACKAGE_STUDY.md`](studies/CATENARY_HODGE_PACKAGE_STUDY.md),
+marks I1 to I6 fixed before any code, the record at *study drafted*. The
+census of §1 narrows it to one claim: the package's code results are already
+the tree's (`substrate/mog.py` derives the Golay code, its weight enumerator
+and the MOG alignment over all 4,096 codewords; the sextet atlas is
+`DIMENSIONS_ARISTOTLE_STUDY.md`), so what it can still give is its
+**ghost-state census** — 262,144 = 8⁶ vectors satisfying NOISE=0, 4,096
+codewords and 258,048 ghosts on the tree's alignment — and its own numbers
+refuse the bound-state reading (mean ghost radius 3.73 against a random 3.34,
+octad hits uniform at χ² = 3.62 on 758 degrees of freedom). Its two recorded
+failures stay as controls. Baseline: its 18 tests run in a scratch copy give
+**15 passed, 3 failed**, all three on a missing `mpmath`. Next: name the test
+in the ledger and `advance catenary_hodge_package tested`.
+
+**Round in flight: the spatial-arithmetic round of 7 December 2026** — the item
+`spatial_arithmetic_study`, at *Lean written*, with its study
+[`studies/SPATIAL_ARITHMETIC_STUDY.md`](studies/SPATIAL_ARITHMETIC_STUDY.md).
+The spatial-arithmetic round of 7 December 2026 is in flight: its reading, its
+two Lean files, its query kind and its I6 gate are done, and what remain are
+I5's build record and the package-wide gate behind the thirty stale measurement
+caches. Working branch `freebuff/1c4495dac4c80fdbc340144f`.
+
+* **Done in it.** I1 to I4 met: the reading is
+  `reasoning/spatial_arithmetic.py`, `GLM/SpatialArithmetic.lean` and
+  `GLM/GolayMOG.lean` are in the build and imported by `AxiomAuditAll.lean`,
+  `lean_check` is **OK** (427 files, 9,696 declarations, no
+  duplicate-declaration warning), and the query kind answers the nine declared
+  decisions. I6's gate, `tests/test_lean_address.py`, is green at 71 passed and
+  1 skipped.
+* **The Cube layer's duplicates retired.** `GLM/CubeSurface.lean` (102
+  declarations, 80 of its names shared with the re-homed file) and
+  `GLM/CubeStabiliser.lean` (48, all 48 shared) are deleted, and the re-homed
+  `Cube/Surface.lean` + `Cube/Stabiliser.lean` kept — the pair
+  `salvage_second.py` reads and `ENTRY.md` calls the extended form, with every
+  `GF(4)` definition already in `Cube/HexTiles.lean`. The address book is
+  re-built at 9,723 declarations over 420 files, `corpus --remeasure` and
+  `corpus --write` re-took the study's table, and `figures --write
+  --with-tests` re-rendered at 426 files and 105,288 lines.
+* **The scanner fixed at its cause.** Python joins adjacent string literals at
+  compile time, so a citation split across a line break was never a citation to
+  a scan of the file's text; `test_lean_address.py` now joins them before it
+  scans, and records the two names it cannot check (`Supplied.W21_`, the
+  generic `mono_2`) as illustrations.
+* **Owed, and what resumes it.** I6 is claimed on the declared scope, not
+  package-wide: 30 stored measurement caches were taken against a tree that has
+  moved (each line of `corpus --check` names its own re-take), and
+  `machine_reading_frozen` is counted by the cache census with no re-taking
+  command in `tools.py`, so the gate cannot pass until one exists. I5 is the
+  owner's `scripts/rebuild_lean.sh` build record, or `intake lean-defer`.
+* **The §5e repair (7 December 2026).**
+  `test_no_module_on_the_answering_path_reads_the_development` passes: the
+  three modules the rule names — `field_surface.py`, `probe_oracle.py` and
+  `coordinate_order.py` — no longer reach the Lean development at all, and the
+  repair was made at the cause rather than in the ledger or the test. Three
+  leaks, each measured before it was touched. (a) Every measurement module
+  built its own session (`GeometricSession()` when none was passed), which
+  names `runtime.session` and through it the eleven report families,
+  `reasoning/lean_address.py` and the corpus. (b) `runtime/__init__.py`
+  imported `parser`, `session` and `tct_engine` eagerly, so
+  `from ..runtime import fields` — which `coordinate_order` does — loaded the
+  session. (c) `language/build.py` read `TASKS` out of `runtime.session`, which
+  the parser reaches. What changed: `surface_report`, `translate`,
+  `oracle_report`, `comparison_report`, `conversion_report` and
+  `extremum_report` take `session` as a **required** argument, built by
+  `tools.py` and `corpus/render.py` at their call sites and by `tools blockers
+  --write`, so no measurement module names the runtime; `runtime/__init__.py`
+  loads its submodules on first use (PEP 562) with `ask()` in
+  `runtime/ask.py`; and the task tuple has one definition, `constants.TASKS`,
+  which `runtime/session.py` re-exports (D21). The closures: `field_surface`
+  47 files carrying **1** Lean file, `probe_oracle` 46/**1**, `coordinate_order`
+  115/**12** — each was 1,133 files and 429 Lean files. §5a re-measured over the
+  suite as it stands: 272 units, 424 Lean file names, 257 units naming any Lean
+  file, a **median of 229** (was 236), a **worst single file of 238** (was
+  243), **229** units taking the whole development, and the median excess
+  re-recorded at **101** (229 against half of 257, 128) in
+  `tests/test_corpus.py`. The selectivity property still holds. What now keeps
+  229 units on the whole development is the **ledger**: a bare `.lean` token in
+  a module's code is resolved to every file, and `signoff/rules.py` is in all
+  272 closures. Checks run: the §5e test and both §5a tests (3 passed, 13
+  subtests), the six measurement modules' own test files (188 passed, 255
+  subtests), `tools blockers --write` re-took its cache, and `corpus --write`
+  rendered §5a at exactly those six figures.
+* **The next intake item, `dimensions_aristotle` (7 December 2026).** It was
+  already at *triaged*; this round tested that triage and narrowed it. Its five
+  headline results were censused against the tree: the six-fold tie is a sextet
+  (`GEOMETRIC_AMBIGUITY_STUDY.md`), the 1,771 weight-4 cosets lift to certified
+  A₁²⁴ deep holes (`CARRIED_FORK_STUDY.md` K4a), and the 10,626 weight-4 errors
+  and the 7,254,016-word six-way census are the decoder's own floor
+  (`DESIGNED_SUBSTRATE_STUDY.md` S2, S7) — so what the package can still give
+  is its **atlas**: 1,771 partition classes of the 24 coordinates into six
+  tetrads, the octad profile 15 / 384 / 360, C23 as 77 orbits x 23, and Lemma
+  EIO on all 10,626 four-subsets. `studies/DIMENSIONS_ARISTOTLE_STUDY.md` is
+  drafted and filled (§1 the census and the narrowing, §2 Q4-Q5, §3 marks I1-I6
+  fixed before any code, §4 the shuffled-partition and wrong-parity controls,
+  §5 the five Lean obligations, §6 what it leaves),   its manifest synced, and
+  its record advanced to *study drafted*.
+* **The atlas re-derived (8 December 2026).** `tests/test_sextet_atlas.py`, 14
+  tests, 6.5 s, all passing, on the code the tree holds and nothing else: the
+  10,626 four-subsets each in exactly five octads; **1,771 classes** of six
+  tetrads whose 15 pairwise unions are octads; the **octad profile 15 / 384 /
+  360** for every one of the 1,771 with no other profile, the totals 26,565 /
+  680,064 / 637,560 and each of the 759 octads a pair union in 35 classes;
+  **Lemma EIO on 10,626 of 10,626**, and not by self-duality — the 56,672 odd
+  unions are no codewords at all and answer zero too; and **C23 as 77 orbits of
+  23** with no fixed class, shown on the cyclic model of the same code (built
+  from a degree-11 divisor of `x^23+1`), whose census is checked equal to the
+  tree's. The controls behave: 1,000 shuffled partitions, none a sextet (981
+  with no octad pair union, 19 with one) and a triad parity that separates the
+  six branches on all 10,626. Mark I3 met, the record at *tested*, §8 of the
+  study written. **Next:** the six-label budget derived from EIO and the class
+  count rather than fed the measured 6 (I5), then the five Lean obligations of
+  the study's §5. **The debt left.** The thirty-one stale measurement caches are
+  the only debt the round leaves on the package-wide gate; each names the command
+  that re-takes it.
+* **A block that cannot settle, found while tidying this one.**
+  `ITERATION_COST_STUDY.md`'s `cost-planner` block reports
+  `reports_per_check_now`, read from the planner report store's state
+  (`sandbox/planner.report_cache_state`). Rendering the five blocks that quote
+  that report is what re-takes it and makes the store fresh, so a pass reads a
+  state the same pass changes: `--write` records one value and the next
+  `--check`, in a fresh process, renders the other — 0 when the store is fresh,
+  1 when it is stale. `corpus --check` therefore names
+  `studies/ITERATION_COST_STUDY.md` as a stale block after a write whichever
+  value the write left there. The repair is to count the takes rather than
+  read the store's state; the document is not wrong, the reading is.
+
+```
+PYTHONPATH=src python3 -m glm_universal.corpus --check    # names each stale cache
+PYTHONPATH=src python3 -m glm_universal.corpus --write    # then, planner last, GLM_PLANNER_JOBS=2
+```
+
+**Previous round: the platform round of 13 November 2026** (the plan is
+[`STATUS.md`](STATUS.md) §2.1 item 0a), with **Phase 187** taken on 14 November
+2026. Its remainder — P2, the Lean toolchain and the owner's build record, and
+P5's third line, *carriers the evaluation's questions name* — is where that
+round left it.
+
+**Done there, and committed or ready to commit:**
 
 * **P0, the repair** (`cb64b00`). `main` carried unresolved `git stash pop`
   conflicts from `8a7ddca` in six files; the five Python modules are restored
@@ -172,13 +391,16 @@ GLM-systems focus:
    (now `lean_legacy_citation_graph`) and `tiebreak_report` (now
    `stack_tiebreak_report`) are now `DerivedStore`-backed too, both fresh on
    the current tree; closes the caching follow-up.
-4. **Investigate the pre-existing `lean_address` duplicate-name failures** —
-   *investigated this round.* Root cause is not the parser: 128 duplicate
-   full names arise because multiple Lean files share a namespace (e.g.
-   `Cube/Stabiliser.lean` and `CubeStabiliser.lean` both `namespace GLM.CubeStab`),
-   so `declarations()` yields 9604 entries for 9476 unique names. Consolidating
-   these held copies would change the tree digest and require a rebuild (owner's
-   Lean toolchain), so left untouched; recorded rather than hidden.
+4. **Consolidate the two copies of the Cube surface layer** — *done this round.*
+   The duplicates were not a parser fault: 128 full names were declared twice
+   because the tree held a flat copy of two `mog_cube_1` files beside their
+   re-homed versions (`Cube/Surface.lean` / `CubeSurface.lean`, 80 names;
+   `Cube/Stabiliser.lean` / `CubeStabiliser.lean`, 48). The flat pair was
+   retired and the re-homed pair kept — `salvage_second.py` already read it,
+   `ENTRY.md` records it as the re-verified and extended form, and
+   `Cube/HexTiles.lean` already holds every `GF(4)` definition the flat surface
+   declared — `AxiomAuditAll.lean` regenerated, address book rebuilt at 9,723
+   declarations over 420 files. `tests/test_lean_address.py` is green.
 5. **Refresh the iteration-cost study's blast-radius table** — *blocked.*
    The table rows can be updated to the current 264-unit tree, but
    `test_the_ledger_is_selective` still fails: median_single_file (231) is far

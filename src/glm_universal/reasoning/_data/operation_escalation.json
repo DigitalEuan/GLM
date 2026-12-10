@@ -943,35 +943,35 @@
   {
    "best_rung": "2D",
    "best_rung_score": {
-    "correct": 344,
+    "correct": 332,
     "queries": 576,
-    "refused": 232,
-    "wrong": 0
+    "refused": 240,
+    "wrong": 4
    },
    "carriers": 144,
    "contract": "answer only when the rung's cell is non-empty and every carrier in it carries the same label; otherwise refuse and try the next rung. A query the whole ladder refuses is refused, never guessed.",
    "control_label_prior": {
-    "correct": 232,
+    "correct": 116,
     "queries": 576,
     "refused": 0,
-    "wrong": 344
+    "wrong": 460
    },
    "control_substrate_removed": {
-    "correct": 54,
+    "correct": 32,
     "queries": 576,
-    "refused": 346,
-    "wrong": 176
+    "refused": 294,
+    "wrong": 250
    },
    "escalation": {
-    "correct": 503,
+    "correct": 513,
     "queries": 576,
-    "refused": 60,
-    "wrong": 13
+    "refused": 49,
+    "wrong": 14
    },
-   "gain_over_best_rung": 159,
-   "gain_over_control": 449,
-   "gain_over_prior": 271,
-   "labels": 5,
+   "gain_over_best_rung": 181,
+   "gain_over_control": 481,
+   "gain_over_prior": 397,
+   "labels": 10,
    "ladder": [
     "8C",
     "8A",
@@ -1002,30 +1002,30 @@
     1
    ],
    "operation": "program",
-   "oracle": 512,
+   "oracle": 523,
    "per_rung": {
     "2A": {
-     "correct": 74,
+     "correct": 82,
      "queries": 576,
-     "refused": 494,
-     "wrong": 8
+     "refused": 488,
+     "wrong": 6
     },
     "2C": {
-     "correct": 94,
+     "correct": 117,
      "queries": 576,
-     "refused": 482,
-     "wrong": 0
+     "refused": 456,
+     "wrong": 3
     },
     "2D": {
-     "correct": 344,
+     "correct": 332,
      "queries": 576,
-     "refused": 232,
-     "wrong": 0
+     "refused": 240,
+     "wrong": 4
     },
     "4A": {
-     "correct": 20,
+     "correct": 28,
      "queries": 576,
-     "refused": 556,
+     "refused": 548,
      "wrong": 0
     },
     "4C": {
@@ -1047,27 +1047,27 @@
      "wrong": 0
     },
     "A": {
-     "correct": 179,
+     "correct": 215,
      "queries": 576,
-     "refused": 397,
-     "wrong": 0
+     "refused": 360,
+     "wrong": 1
     },
     "A/2": {
-     "correct": 118,
+     "correct": 95,
      "queries": 576,
-     "refused": 458,
+     "refused": 481,
      "wrong": 0
     },
     "C": {
-     "correct": 181,
+     "correct": 209,
      "queries": 576,
-     "refused": 390,
-     "wrong": 5
+     "refused": 361,
+     "wrong": 6
     },
     "D": {
-     "correct": 226,
+     "correct": 224,
      "queries": 576,
-     "refused": 350,
+     "refused": 352,
      "wrong": 0
     },
     "Z": {
@@ -1077,23 +1077,23 @@
      "wrong": 0
     }
    },
-   "prior_label": "'Calibration.lean'",
+   "prior_label": "'Admission.lean'",
    "queries": 576,
    "question": "given a perturbed feature vector of a Lean declaration, name the file it is written in",
    "resolving_rung": {
-    "2A": 28,
-    "2C": 83,
-    "2D": 170,
-    "4A": 12,
+    "2A": 17,
+    "2C": 102,
+    "2D": 157,
+    "4A": 16,
     "4C": 16,
-    "A": 32,
-    "A/2": 12,
-    "C": 131,
-    "D": 29,
-    "None": 60,
-    "Z": 3
+    "A": 36,
+    "A/2": 5,
+    "C": 150,
+    "D": 22,
+    "None": 49,
+    "Z": 6
    },
-   "rungs_disagree": 9,
+   "rungs_disagree": 14,
    "safe": false,
    "title": "program text: which file is this declaration from?",
    "verdict": "escalation helps",
@@ -1101,7 +1101,7 @@
   }
  ],
  "operations_measured": 7,
- "source_digest": "75d8abe7264c4e08d1349fad8f1d705dfa1ab782f03a28d0d148adbca6898010",
+ "source_digest": "0ffcfc267d7f67e42047763577898194baaab2aa4e42fa3895e523146d983760",
  "unsafe": [
   "program"
  ]

@@ -43,7 +43,7 @@ register rather than tabulated.  The counts here are the ones
 
 ## The query kinds
 
-`parser.KINDS` is the authoritative list: **<!--figure:query-kinds-->31 query kinds<!--/figure-->** — twenty-three
+`parser.KINDS` is the authoritative list: **<!--figure:query-kinds-->32 query kinds<!--/figure-->** — twenty-three
 answering kinds plus `unknown`, the honest fallback.
 
 | Kind | Surface | What it does | Wired in |
@@ -75,7 +75,7 @@ answering kinds plus `unknown`, the honest fallback.
 
 ## The `report` subjects
 
-`session.REPORT_SUBJECTS` is the authoritative list: **<!--figure:report-subjects-->67 report subjects<!--/figure-->**.
+`session.REPORT_SUBJECTS` is the authoritative list: **<!--figure:report-subjects-->68 report subjects<!--/figure-->**.
 Every subject recomputes its facts on demand and has a Three Column Thinking
 template that reproduces them in a fresh interpreter.
 

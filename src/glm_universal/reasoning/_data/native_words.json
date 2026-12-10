@@ -1,6 +1,6 @@
 {
  "all_met": false,
- "corpus_digest": "933450be6902fef6b4f667ea811ba26e89da1c11d45c092098f89320f0f42aae",
+ "corpus_digest": "55786391240274a82dc10912d03f2dda154eb444112eb7096689a0afae4c6de1",
  "documents": {
   "answered": true,
   "injective": true,
@@ -8,312 +8,312 @@
   "queries": 60,
   "schemes": {
    "classes": {
-    "hits": 37,
+    "hits": 36,
     "precision_at_5": {
-     "__fraction__": "17/75"
+     "__fraction__": "19/75"
     }
    },
    "letters": {
-    "hits": 40,
+    "hits": 46,
     "precision_at_5": {
-     "__fraction__": "29/100"
+     "__fraction__": "97/300"
     }
    },
    "lexical": {
-    "hits": 10,
+    "hits": 7,
     "precision_at_5": {
-     "__fraction__": "11/300"
+     "__fraction__": "2/75"
     }
    },
    "parts": {
-    "hits": 38,
+    "hits": 45,
     "precision_at_5": {
-     "__fraction__": "17/60"
+     "__fraction__": "8/25"
     }
    },
    "text": {
-    "hits": 41,
+    "hits": 42,
     "precision_at_5": {
-     "__fraction__": "3/10"
+     "__fraction__": "19/60"
     }
    },
    "text_leech": {
-    "hits": 41,
+    "hits": 42,
     "precision_at_5": {
-     "__fraction__": "3/10"
+     "__fraction__": "19/60"
     }
    },
    "text_parts": {
-    "hits": 41,
+    "hits": 42,
     "precision_at_5": {
-     "__fraction__": "3/10"
+     "__fraction__": "19/60"
     }
    },
    "text_shipped": {
-    "hits": 41,
+    "hits": 42,
     "precision_at_5": {
-     "__fraction__": "3/10"
+     "__fraction__": "19/60"
     }
    },
    "words_native": {
-    "hits": 41,
+    "hits": 42,
     "precision_at_5": {
-     "__fraction__": "3/10"
+     "__fraction__": "19/60"
     }
    }
   },
   "top_values_agree": 60,
-  "units": 2750,
-  "vocabulary": 17917
+  "units": 2887,
+  "vocabulary": 18768
  },
  "lean": {
   "declarations": {
-   "queries": 204,
+   "queries": 203,
    "schemes": {
     "classes": {
      "hits": {
-      "1": 110,
-      "10": 154,
-      "3": 139,
-      "5": 144
+      "1": 100,
+      "10": 149,
+      "3": 122,
+      "5": 133
      },
      "mrr_at_10": {
-      "__fraction__": "317659/514080"
+      "__fraction__": "36146/63945"
      },
      "precision_at_5": {
-      "__fraction__": "61/170"
+      "__fraction__": "344/1015"
      },
-     "queries": 204
+     "queries": 203
     },
     "letters": {
      "hits": {
-      "1": 137,
-      "10": 179,
-      "3": 171,
-      "5": 175
+      "1": 143,
+      "10": 182,
+      "3": 170,
+      "5": 176
      },
      "mrr_at_10": {
-      "__fraction__": "2861/3808"
+      "__fraction__": "8807/11368"
      },
      "precision_at_5": {
-      "__fraction__": "134/255"
+      "__fraction__": "531/1015"
      },
-     "queries": 204
+     "queries": 203
     },
     "lexical": {
      "hits": {
-      "1": 77,
-      "10": 119,
-      "3": 98,
+      "1": 68,
+      "10": 129,
+      "3": 94,
       "5": 108
      },
      "mrr_at_10": {
-      "__fraction__": "56467/128520"
+      "__fraction__": "26969/63945"
      },
      "precision_at_5": {
-      "__fraction__": "81/340"
+      "__fraction__": "207/1015"
      },
-     "queries": 204
+     "queries": 203
     },
     "parts": {
      "hits": {
-      "1": 136,
-      "10": 180,
-      "3": 167,
-      "5": 174
+      "1": 143,
+      "10": 183,
+      "3": 170,
+      "5": 178
      },
      "mrr_at_10": {
-      "__fraction__": "38305/51408"
+      "__fraction__": "199013/255780"
      },
      "precision_at_5": {
-      "__fraction__": "9/17"
+      "__fraction__": "109/203"
      },
-     "queries": 204
+     "queries": 203
     },
     "text": {
      "hits": {
-      "1": 138,
-      "10": 174,
-      "3": 164,
-      "5": 166
+      "1": 140,
+      "10": 176,
+      "3": 165,
+      "5": 171
      },
      "mrr_at_10": {
-      "__fraction__": "63361/85680"
+      "__fraction__": "64159/85260"
      },
      "precision_at_5": {
-      "__fraction__": "53/102"
+      "__fraction__": "514/1015"
      },
-     "queries": 204
+     "queries": 203
     },
     "text_leech": {
      "hits": {
-      "1": 138,
-      "10": 179,
-      "3": 167,
-      "5": 175
+      "1": 144,
+      "10": 185,
+      "3": 174,
+      "5": 183
      },
      "mrr_at_10": {
-      "__fraction__": "409/544"
+      "__fraction__": "5591/7105"
      },
      "precision_at_5": {
-      "__fraction__": "137/255"
+      "__fraction__": "110/203"
      },
-     "queries": 204
+     "queries": 203
     },
     "text_parts": {
      "hits": {
-      "1": 138,
-      "10": 179,
-      "3": 169,
-      "5": 173
+      "1": 142,
+      "10": 185,
+      "3": 173,
+      "5": 181
      },
      "mrr_at_10": {
-      "__fraction__": "386417/514080"
+      "__fraction__": "1108/1421"
      },
      "precision_at_5": {
-      "__fraction__": "551/1020"
+      "__fraction__": "110/203"
      },
-     "queries": 204
+     "queries": 203
     },
     "words_native": {
      "hits": {
-      "1": 139,
-      "10": 179,
-      "3": 170,
-      "5": 173
+      "1": 142,
+      "10": 183,
+      "3": 174,
+      "5": 180
      },
      "mrr_at_10": {
-      "__fraction__": "13871/18360"
+      "__fraction__": "66329/85260"
      },
      "precision_at_5": {
-      "__fraction__": "55/102"
+      "__fraction__": "109/203"
      },
-     "queries": 204
+     "queries": 203
     }
    },
-   "top_values_agree": 204
+   "top_values_agree": 203
   },
-  "declarations_in_corpus": 9341,
+  "declarations_in_corpus": 9723,
   "goals": {
    "queries": 101,
    "schemes": {
     "classes": {
      "hits": {
-      "1": 52,
-      "10": 76,
-      "3": 66,
-      "5": 68
+      "1": 45,
+      "10": 66,
+      "3": 55,
+      "5": 58
      },
      "mrr_at_10": {
-      "__fraction__": "18902/31815"
+      "__fraction__": "129737/254520"
      },
      "precision_at_5": {
-      "__fraction__": "192/505"
+      "__fraction__": "143/505"
      },
      "queries": 101
     },
     "letters": {
      "hits": {
-      "1": 70,
-      "10": 89,
-      "3": 81,
-      "5": 85
+      "1": 63,
+      "10": 84,
+      "3": 79,
+      "5": 80
      },
      "mrr_at_10": {
-      "__fraction__": "21409/28280"
+      "__fraction__": "25711/36360"
      },
      "precision_at_5": {
-      "__fraction__": "286/505"
+      "__fraction__": "234/505"
      },
      "queries": 101
     },
     "lexical": {
      "hits": {
-      "1": 23,
-      "10": 49,
-      "3": 32,
-      "5": 40
+      "1": 13,
+      "10": 42,
+      "3": 22,
+      "5": 32
      },
      "mrr_at_10": {
-      "__fraction__": "1856/6363"
+      "__fraction__": "25399/127260"
      },
      "precision_at_5": {
-      "__fraction__": "71/505"
+      "__fraction__": "43/505"
      },
      "queries": 101
     },
     "parts": {
      "hits": {
-      "1": 69,
-      "10": 92,
-      "3": 83,
-      "5": 87
+      "1": 58,
+      "10": 81,
+      "3": 74,
+      "5": 78
      },
      "mrr_at_10": {
-      "__fraction__": "21537/28280"
+      "__fraction__": "8003/12120"
      },
      "precision_at_5": {
-      "__fraction__": "57/101"
+      "__fraction__": "229/505"
      },
      "queries": 101
     },
     "text": {
      "hits": {
-      "1": 71,
-      "10": 89,
-      "3": 85,
-      "5": 88
+      "1": 59,
+      "10": 81,
+      "3": 72,
+      "5": 77
      },
      "mrr_at_10": {
-      "__fraction__": "10961/14140"
+      "__fraction__": "13997/21210"
      },
      "precision_at_5": {
-      "__fraction__": "58/101"
+      "__fraction__": "229/505"
      },
      "queries": 101
     },
     "text_leech": {
      "hits": {
-      "1": 71,
-      "10": 92,
-      "3": 84,
-      "5": 88
+      "1": 57,
+      "10": 85,
+      "3": 75,
+      "5": 79
      },
      "mrr_at_10": {
-      "__fraction__": "8213/10605"
+      "__fraction__": "1981/3030"
      },
      "precision_at_5": {
-      "__fraction__": "293/505"
+      "__fraction__": "229/505"
      },
      "queries": 101
     },
     "text_parts": {
      "hits": {
-      "1": 70,
-      "10": 92,
-      "3": 84,
-      "5": 88
+      "1": 58,
+      "10": 84,
+      "3": 74,
+      "5": 78
      },
      "mrr_at_10": {
-      "__fraction__": "5459/7070"
+      "__fraction__": "2669/4040"
      },
      "precision_at_5": {
-      "__fraction__": "58/101"
+      "__fraction__": "233/505"
      },
      "queries": 101
     },
     "words_native": {
      "hits": {
-      "1": 72,
-      "10": 91,
-      "3": 84,
-      "5": 88
+      "1": 61,
+      "10": 84,
+      "3": 77,
+      "5": 81
      },
      "mrr_at_10": {
-      "__fraction__": "16531/21210"
+      "__fraction__": "1393/2020"
      },
      "precision_at_5": {
-      "__fraction__": "292/505"
+      "__fraction__": "237/505"
      },
      "queries": 101
     }
@@ -321,23 +321,23 @@
    "top_values_agree": 101
   },
   "injective": true,
-  "vocabulary": 10863
+  "vocabulary": 11181
  },
  "lean_file": "RequestProject/GLM/NativeWords.lean",
  "marks": {
   "W1": true,
-  "W2": false,
+  "W2": true,
   "W3": true,
   "W4": false,
   "W5": true,
   "W6": false
  },
- "met": 3,
+ "met": 4,
  "observed": {
   "letters_vs_parts": false,
-  "letters_vs_text": false,
+  "letters_vs_text": true,
   "words_native_vs_text_parts": false
  },
- "source_digest": "e54e7beee8e31e9dc29f15c6f2b8eea9297fbb9b3afde0e56bcadd05e25da4a8",
+ "source_digest": "2a3db2e63203224b7f2a00f863c47e2d3091fdcfce36c6b88b90f70d73997f19",
  "study": "studies/NATIVE_WORDS_STUDY.md"
 }

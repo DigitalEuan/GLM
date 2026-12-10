@@ -1,5 +1,10 @@
 """``glm_universal.corpus.render`` -- prose that is emitted, not stored.
 
+Last altered 10 December 2026 (the two planner-cost blocks quote the design --
+none while the planner's code is unchanged, one when it has changed -- rather
+than the stored report's state, which moved with the documents and left the
+block changing on every write).
+
 ``glm_universal.figures`` established the move for numbers: every count the
 documentation quotes is recomputed by one function and written into one
 generated file, so a stale figure is a test failure rather than a discovery.
@@ -28,6 +33,8 @@ That is the split the feedback asked for: what was thought of stays prose, what
 was measured becomes output.
 
 Nothing here is a float, and nothing here writes unless asked to.
+
+*Last altered 7 December 2026 (§5e round: a measurement takes the session it measures against from its caller, so no reasoning module names the runtime and the Lean development leaves its closure; studies/ITERATION_COST_STUDY.md §5l).*
 
 *Last altered 31 October 2026 (repository check): the external generators'
 paths and commands follow the ``src/`` layout.*
@@ -2853,8 +2860,8 @@ def block_cost_tier() -> str:
         f"{_thousands(addresses['decodes_now'])}.**  The planner's report, "
         f"one pass over {planner['evaluation_cases_per_report']} evaluation "
         f"cases, is quoted by {planner['blocks_quoting_the_report']} generated "
-        f"blocks and is now taken {planner['reports_per_check_now']} times per "
-        f"check instead of {planner['reports_per_check_before']}.  "
+        f"blocks and is now taken once per change to that code rather than "
+        f"{planner['reports_per_check_before']} times per check.  "
         f"{figures['in_the_corpus']} figures inside sentences, across "
         f"{figures['documents']} documents, are emitted rather than typed.")
 
@@ -2894,9 +2901,14 @@ def block_cost_planner() -> str:
              f"{planner['evaluation_cases_per_report']} |",
              f"| reports taken per check, before | "
              f"{planner['reports_per_check_before']} |",
-             f"| reports taken per check, now | "
-             f"{planner['reports_per_check_now']} |",
-             f"| stored report | {planner['store']} |",
+             f"| reports taken per check, now, planner unchanged | "
+             f"{planner['reports_per_check_unchanged']} |",
+             f"| reports taken per check, now, planner changed | "
+             f"{planner['reports_per_check_changed']} |",
+             "",
+             "The store's own verdict is deliberately not quoted here: a "
+             "block that quoted it would move whenever the store did, and the "
+             "store moves with the documents that quote it.",
              "",
              "The store is keyed on the import closure of "
              "`glm_universal.sandbox.planner` -- the code the report is "
@@ -3068,7 +3080,8 @@ def _oracle() -> Mapping[str, object]:
     global _oracle_cache
     if _oracle_cache is None:
         from ..reasoning import probe_oracle as po
-        _oracle_cache = po.oracle_report()
+        from ..runtime.session import GeometricSession
+        _oracle_cache = po.oracle_report(GeometricSession())
     return _oracle_cache
 
 
@@ -3144,7 +3157,8 @@ def _fieldsurface() -> Mapping[str, object]:
     global _fieldsurface_cache
     if _fieldsurface_cache is None:
         from ..reasoning import field_surface as fs
-        _fieldsurface_cache = fs.surface_report()
+        from ..runtime.session import GeometricSession
+        _fieldsurface_cache = fs.surface_report(GeometricSession())
     return _fieldsurface_cache
 
 
@@ -3217,7 +3231,8 @@ def _ordering() -> Mapping[str, object]:
     global _ordering_cache
     if _ordering_cache is None:
         from ..reasoning import coordinate_order as cord
-        _ordering_cache = cord.comparison_report()
+        from ..runtime.session import GeometricSession
+        _ordering_cache = cord.comparison_report(GeometricSession())
     return _ordering_cache
 
 
@@ -3292,7 +3307,8 @@ def _extremum() -> Mapping[str, object]:
     global _extremum_cache
     if _extremum_cache is None:
         from ..reasoning import column_extremum as cx
-        _extremum_cache = cx.extremum_report()
+        from ..runtime.session import GeometricSession
+        _extremum_cache = cx.extremum_report(GeometricSession())
     return _extremum_cache
 
 
@@ -3343,7 +3359,8 @@ def _scales() -> Mapping[str, object]:
     global _scales_cache
     if _scales_cache is None:
         from ..reasoning import scale_conversion as sc
-        _scales_cache = sc.conversion_report()
+        from ..runtime.session import GeometricSession
+        _scales_cache = sc.conversion_report(GeometricSession())
     return _scales_cache
 
 

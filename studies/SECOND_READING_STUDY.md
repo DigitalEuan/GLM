@@ -6,7 +6,7 @@
 
 **Verdict.** Exactly one of the six declared configurations is adopted: the strict guard against the metric second reading removes every wrong answer the program-text operation gave, keeps most of the correct ones, and beats a matched-refusal control that gives up the same number of answers; the veto guard never reaches safety, and the code-layer reading is too silent to guard with.
 
-**Deciding figure.** <!--figure:secondread-adopted-->1<!--/figure--> of <!--figure:secondread-configurations-->6<!--/figure--> declared configurations is adopted — `<!--figure:secondread-shipped-->strict+margin<!--/figure-->`, which answers <!--figure:secondread-program-correct-->366<!--/figure--> of the program operation's queries correctly, <!--figure:secondread-program-wrong-->0<!--/figure--> wrongly, and gives up <!--figure:secondread-given-up-->150<!--/figure--> answers to remove all thirteen wrong ones, where refusing the same number at random removes <!--figure:secondread-matched-removes-->2<!--/figure-->.
+**Deciding figure.** <!--figure:secondread-adopted-->1<!--/figure--> of <!--figure:secondread-configurations-->6<!--/figure--> declared configurations is adopted — `<!--figure:secondread-shipped-->strict+margin<!--/figure-->`, which answers <!--figure:secondread-program-correct-->422<!--/figure--> of the program operation's queries correctly, <!--figure:secondread-program-wrong-->0<!--/figure--> wrongly, and gives up <!--figure:secondread-given-up-->105<!--/figure--> answers to remove all thirteen wrong ones, where refusing the same number at random removes <!--figure:secondread-matched-removes-->3<!--/figure-->.
 
 **Recomputed by.** `glm_universal.reasoning.second_reading.measure`
 
@@ -159,9 +159,9 @@ cheapest by refusals, and the others are reported beside it.
 | `harmony` | the escalated ladder | 96 | 95 | 0 | 1 |
 |  | the code layer | 96 | 16 | 0 | 80 |
 |  | the metric layer | 96 | 96 | 0 | 0 |
-| `program` | the escalated ladder | 576 | 503 | 13 | 60 |
-|  | the code layer | 576 | 24 | 16 | 536 |
-|  | the metric layer | 576 | 384 | 0 | 192 |
+| `program` | the escalated ladder | 576 | 513 | 14 | 49 |
+|  | the code layer | 576 | 28 | 8 | 540 |
+|  | the metric layer | 576 | 450 | 0 | 126 |
 
 Read alone, before any guard: the primary reading is the one the previous round shipped, and the two second readings are declared in §2.
 
@@ -199,12 +199,12 @@ stops being true, so the study cannot quietly become a study of nothing.
 <!-- generated: secondread-marks -->
 | configuration | program correct | program wrong | program refused | M1 | M2 | M3 | M4 | verdict |
 |---|---|---|---|---|---|---|---|---|
-| `strict+both` | 19 | 0 | 557 | yes | no | no | no | not adopted |
-| `strict+code` | 21 | 0 | 555 | yes | no | yes | no | not adopted |
-| `strict+margin` | 366 | 0 | 210 | yes | yes | yes | yes | **adopted** |
-| `veto+both` | 490 | 9 | 77 | no | yes | yes | yes | not adopted |
-| `veto+code` | 490 | 13 | 73 | no | yes | no | yes | not adopted |
-| `veto+margin` | 503 | 9 | 64 | no | yes | yes | yes | not adopted |
+| `strict+both` | 25 | 0 | 551 | yes | no | yes | no | not adopted |
+| `strict+code` | 25 | 0 | 551 | yes | no | yes | no | not adopted |
+| `strict+margin` | 422 | 0 | 154 | yes | yes | yes | yes | **adopted** |
+| `veto+both` | 505 | 7 | 64 | no | yes | yes | yes | not adopted |
+| `veto+code` | 505 | 14 | 57 | no | yes | no | yes | not adopted |
+| `veto+margin` | 513 | 7 | 56 | no | yes | yes | yes | not adopted |
 
 The marks are those of §4, fixed before the measurement: **M1** safety: on the program-text operation the guarded reading answers nothing wrongly; **M2** cost: on the program-text operation the guarded reading keeps at least 252 correct answers, half of the 503 the unguarded escalation gets; **M3** better than refusing more: the guard removes strictly more wrong answers than the matched-refusal control removes for the same number of answers given up; **M4** no damage elsewhere: on each other operation the guard introduces no wrong answer and loses at most half the correct answers.
 
@@ -234,7 +234,7 @@ records, mark by mark:
   answers and the register operation from 541 to 176. `strict+margin` keeps
   366 and damages nothing: no other operation loses a quarter of its answers,
   let alone half. Its refusals are the other side of that figure — it refuses
-  <!--figure:secondread-program-refused-->210<!--/figure--> of the 576
+  <!--figure:secondread-program-refused-->154<!--/figure--> of the 576
   program-text queries, which is what buying safety costs on this sample.
 * **The guard is not just refusing more.** `strict+margin` gives up 150
   answers and removes all 13 wrong ones. Refusing 150 answers chosen by a
@@ -246,14 +246,14 @@ records, mark by mark:
 <!-- generated: secondread-controls -->
 | configuration | answers given up | wrong answers removed | matched refusal removes | matched refusal correct / wrong | reshuffled-label guard correct / wrong |
 |---|---|---|---|---|---|
-| `strict+both` | 497 | 13 | 13 | 19 / 0 | 6 / 0 |
-| `strict+code` | 495 | 13 | 12 | 20 / 1 | 10 / 0 |
-| `strict+margin` | 150 | 13 | 2 | 355 / 11 | 46 / 1 |
-| `veto+both` | 17 | 4 | 0 | 486 / 13 | 301 / 10 |
-| `veto+code` | 13 | 0 | 0 | 490 / 13 | 493 / 13 |
-| `veto+margin` | 4 | 4 | 0 | 499 / 13 | 304 / 10 |
+| `strict+both` | 502 | 14 | 13 | 24 / 1 | 0 / 0 |
+| `strict+code` | 502 | 14 | 13 | 24 / 1 | 4 / 0 |
+| `strict+margin` | 105 | 14 | 3 | 411 / 11 | 47 / 0 |
+| `veto+both` | 15 | 7 | 1 | 499 / 13 | 234 / 12 |
+| `veto+code` | 8 | 0 | 1 | 506 / 13 | 492 / 14 |
+| `veto+margin` | 7 | 7 | 1 | 507 / 13 | 234 / 12 |
 
-Control B read alone on the same operation: the code layer with its labels reshuffled answers 12 correctly and 12 wrongly, and the metric layer reshuffled 50 correctly and 207 wrongly — which is what a second opinion looks like when the relation between the geometry and the label has been destroyed.
+Control B read alone on the same operation: the code layer with its labels reshuffled answers 4 correctly and 24 wrongly, and the metric layer reshuffled 49 correctly and 293 wrongly — which is what a second opinion looks like when the relation between the geometry and the label has been destroyed.
 <!-- end generated -->
 
 The matched-refusal column is the one that matters, and it separates the

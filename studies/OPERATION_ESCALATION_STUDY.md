@@ -4,9 +4,9 @@
 
 **Question.** The construction ladder improves geometric addressing: given a perturbed carrier it names the carrier. Does the same escalation discipline improve any *other* faculty — meaning, dimensional reasoning, the chemistry and physics registers, small-integer structure, program text, and equation checking — or is addressing the only thing it buys?
 
-**Verdict.** All seven operations gain from escalation over their best single rung, and one of them loses the refusal contract while doing it: the program-text operation answers <!--figure:opesc-program-correct-->503<!--/figure--> of <!--figure:opesc-program-queries-->576<!--/figure--> queries correctly and <!--figure:opesc-program-wrong-->13<!--/figure--> wrongly, which is a failure and is reported as one.
+**Verdict.** All seven operations gain from escalation over their best single rung, and one of them loses the refusal contract while doing it: the program-text operation answers <!--figure:opesc-program-correct-->513<!--/figure--> of <!--figure:opesc-program-queries-->576<!--/figure--> queries correctly and <!--figure:opesc-program-wrong-->14<!--/figure--> wrongly, which is a failure and is reported as one.
 
-**Deciding figure.** <!--figure:opesc-count-->7<!--/figure--> operations measured; every one beats its best single rung and its substrate-removed control; one — program text — answers <!--figure:opesc-program-wrong-->13<!--/figure--> of <!--figure:opesc-program-queries-->576<!--/figure--> queries wrongly.
+**Deciding figure.** <!--figure:opesc-count-->7<!--/figure--> operations measured; every one beats its best single rung and its substrate-removed control; one — program text — answers <!--figure:opesc-program-wrong-->14<!--/figure--> of <!--figure:opesc-program-queries-->576<!--/figure--> queries wrongly.
 
 **Recomputed by.** `glm_universal.reasoning.operation_escalation.measure`
 
@@ -85,7 +85,7 @@ them.
 | `chemistry` | 96 | 96 | 0 | 0 | `8A` at 94 | 24 | 2 | +2 |
 | `physics` | 96 | 82 | 0 | 14 | `Z` at 48 | 24 | 7 | +34 |
 | `harmony` | 96 | 95 | 0 | 1 | `4A` at 80 | 40 | 19 | +15 |
-| `program` | 576 | 503 | 13 | 60 | `2D` at 344 | 232 | 54 | +159 |
+| `program` | 576 | 513 | 14 | 49 | `2D` at 332 | 116 | 32 | +181 |
 | `equation` | 192 | 136 | 0 | 56 | `Z` at 96 | 96 | 12 | +40 |
 
 The refusal contract is the same for all of them: answer only when the rung's cell is non-empty and every carrier in it carries the same label; otherwise refuse and try the next rung. A query the whole ladder refuses is refused, never guessed.

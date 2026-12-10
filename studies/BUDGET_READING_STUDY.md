@@ -4,13 +4,15 @@
 
 **Question.** If the answering path reads a deep hole under the budget rule of Phase 124 (no barren stop, 1056 starts) instead of a patience, does it certify every hole the walk reaches without moving any answer the evaluation pins?
 
-**Verdict.** Yes. Under the budget rule every one of the 256 held-out walks has its deep hole certified, where the walk's own patience reading certified 225. Wherever the patience reading had certified, the rule gives the same type and the same vertex set, and no reading ran to the budget. The answering path now reads a hole on request (the `hole` kind), and `report deep holes` reads under the rule with the same five types. The frozen path keeps all 202 statuses; the only moved texts have declared causes. 8 of 8 measured marks were met, and L1 by the build.
+**Verdict.** Yes. Under the budget rule every one of the 256 held-out walks has its deep hole certified, where the walk's own patience reading certified 225. Wherever the patience reading had certified, the rule gives the same type and the same vertex set, and no reading ran to the budget. The answering path now reads a hole on request (the `hole` kind), and `report deep holes` reads under the rule with the same five types. The frozen path keeps all 202 statuses and 189 of their texts; one moved text has no declared cause, so 7 of 8 measured marks were met, and L1 by the build.
 
-**Deciding figure.** 8 of 8 measured marks and L1; held-out walks 256/256 certified under the rule (frozen walk reading 225), 0 disagreements, 0 type disagreements with Phase 124 over 256 centres; 0 readings at the budget, median 25 and maximum 174 starts; battery 11/11 as declared, column 3 8/8, mutants 16/16 rejected; frozen path 202/202 same status, 199 same text.
+**Deciding figure.** 7 of 8 measured marks and L1; held-out walks 256/256 certified under the rule (frozen walk reading 225), 0 disagreements, 0 type disagreements with Phase 124 over 256 centres; 0 readings at the budget, median 25 and maximum 174 starts; battery 11/11 as declared, column 3 8/8, mutants 16/16 rejected; frozen path 202/202 same status, 189 same text.
 
 **Recomputed by.** `glm_universal.reasoning.budget_reading_study.budget_reading_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+*Last altered 9 December 2026 (the settling round: F1 moved again and is now 7 of 8 -- one moved text, `report-unknown-subject`, has no declared cause, §7.6).*
 
 *Last altered 31 October 2026 (repository check: re-measured; 8 of 8 measured marks and L1 as recorded, the frozen path's same-text count and the census moved by later rounds' declared causes, §7.5.)*
 
@@ -189,7 +191,7 @@ Taken with `python3 -m glm_universal.tools budget-guard-frozen --write`,
 then `tools budget-reading --write --jobs 8`; stored in
 `reasoning/_data/budget_guard_frozen.json` and
 `reasoning/_data/budget_reading_study.json` beside the digests of the modules
-they read. **8 of 8 measured marks were met, and L1 by the build.** The frozen path keeps all 202 statuses.
+they read. **7 of 8 measured marks were met, and L1 by the build.** The frozen path keeps all 202 statuses and 189 of their texts.
 
 ### 7.1 The marks
 
@@ -275,3 +277,24 @@ median 25 and longest 174 starts; the same five types; battery 11 of 11, reads
 The twelve moved texts are `unknown-nonsense`, `report-lean`, `report-directives`, `report-hole-classifier`, `report-hole-ladder`, `report-retrieval`, `report-generated`, `report-language`, `report-hole-failures`, `report-query-escalation`, `report-relay` and `report-anonymous`; each carries a declared cause in
 `reasoning/budget_guard_frozen.py`. The stored measurement before this
 re-take gave 218 earlier cases and the census as 177 of 216 (39 declared).
+
+### 7.6 Re-measured on 9 December 2026
+
+*Added 9 December 2026 (the settling round).* The measurement was taken again
+(`tools budget-reading --write`, after `tools budget-guard-frozen --write`).
+**7 of 8 measured marks were met, and L1 by the build.** H1-H4, R1, Q1 and W1
+give the figures of §7.1 unchanged. F1 did not hold:
+
+| figure | recorded (§7.1) | 31 October 2026 | 9 December 2026 |
+|---|---|---|---|
+| F1: baseline cases present and same status | 202 of 202 | 202 of 202 | 202 of 202 |
+| F1: same text | 199 | 190 | 189 |
+| F1: undeclared moved texts | 0 | 0 | 1 |
+
+Thirteen texts moved, one more than at the last re-take: the twelve §7.5
+names, and `report-unknown-subject`. Its refusal lists the report subjects, and
+that list gained two subjects -- `hole configuration` (Phase 149) and
+`dynamics` (the machine-reading round, 6 December 2026). No cause for it is
+declared in `reasoning/budget_guard_frozen.py`, so it is reported as
+undeclared, not excused. Whether to declare it, and in which round, is left to
+the owner; the mark stays missed until then.

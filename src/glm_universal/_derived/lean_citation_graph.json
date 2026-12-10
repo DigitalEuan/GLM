@@ -1,5 +1,5 @@
 {
- "input_digest": "51da0a4e3e291171846a08236082b686e92383acfc1cc1fd8ff943242901bd52",
+ "input_digest": "c969214b9892c7a9037640d8dfcb76cb75c4ad1861ad364647d96af2686ab3b9",
  "name": "lean_citation_graph",
  "payload": {
   "GLM.Address.Conflates": [
@@ -216,6 +216,38 @@
   "GLM.Admission.route_unique": [
    "GLM.Admission.Route",
    "GLM.Admission.route"
+  ],
+  "GLM.AdversarialDialogue.ContradictoryOn": [],
+  "GLM.AdversarialDialogue.HeadSet": [],
+  "GLM.AdversarialDialogue.adversary_least": [
+   "GLM.AdversarialDialogue.HeadSet",
+   "GLM.AdversarialDialogue.after"
+  ],
+  "GLM.AdversarialDialogue.adversary_live_subset": [
+   "GLM.AdversarialDialogue.after"
+  ],
+  "GLM.AdversarialDialogue.adversary_resolved_mem": [
+   "GLM.AdversarialDialogue.after"
+  ],
+  "GLM.AdversarialDialogue.after": [],
+  "GLM.AdversarialDialogue.conflicting_replies_contradict": [
+   "GLM.AdversarialDialogue.after"
+  ],
+  "GLM.AdversarialDialogue.consistent_lie_confirmed": [
+   "GLM.AdversarialDialogue.after"
+  ],
+  "GLM.AdversarialDialogue.consistent_lie_live": [
+   "GLM.AdversarialDialogue.after"
+  ],
+  "GLM.AdversarialDialogue.consistent_lie_resolves": [
+   "GLM.AdversarialDialogue.after"
+  ],
+  "GLM.AdversarialDialogue.contradicted_iff_inconsistent": [
+   "GLM.AdversarialDialogue.ContradictoryOn",
+   "GLM.AdversarialDialogue.after"
+  ],
+  "GLM.AdversarialDialogue.repeat_reply_idem": [
+   "GLM.AdversarialDialogue.after"
   ],
   "GLM.AffineOutput.const_diff_closed_form": [
    "GLM.AffineOutput.diff"
@@ -1137,21 +1169,6 @@
   "GLM.CelsiusRegister.register_strictly_increasing": [
    "GLM.CelsiusRegister.its90Celsius"
   ],
-  "GLM.CentWheels.Supplied.W21_axiom_2": [],
-  "GLM.CentWheels.Supplied.W21_axiom_2_coords": [],
-  "GLM.CentWheels.Supplied.W21_axiom_2_dim": [],
-  "GLM.CentWheels.Supplied.W21_axiom_2_residual": [
-   "GLM.CentWheels.Supplied.W21_axiom_2",
-   "GLM.CentWheels.Supplied.W21_axiom_2_dim",
-   "GLM.CentWheels.dimL",
-   "GLM.CentWheels.dimL_apply"
-  ],
-  "GLM.CentWheels.Supplied.W21_axiom_2_unbalanced": [
-   "GLM.CentWheels.Supplied.W21_axiom_2",
-   "GLM.CentWheels.Supplied.W21_axiom_2_dim",
-   "GLM.CentWheels.Supplied.W21_axiom_2_residual",
-   "GLM.CentWheels.dimL"
-  ],
   "GLM.CentWheels.Supplied.W22_axiom_2": [],
   "GLM.CentWheels.Supplied.W22_axiom_2_coords": [],
   "GLM.CentWheels.Supplied.W22_axiom_2_dim": [],
@@ -1195,66 +1212,6 @@
    "GLM.CentWheels.Supplied.W25_axiom_2",
    "GLM.CentWheels.Supplied.W25_axiom_2_dim",
    "GLM.CentWheels.Supplied.W25_axiom_2_residual",
-   "GLM.CentWheels.dimL"
-  ],
-  "GLM.CentWheels.Supplied.W29_axiom_2": [],
-  "GLM.CentWheels.Supplied.W29_axiom_2_coords": [],
-  "GLM.CentWheels.Supplied.W29_axiom_2_dim": [],
-  "GLM.CentWheels.Supplied.W29_axiom_2_residual": [
-   "GLM.CentWheels.Supplied.W29_axiom_2",
-   "GLM.CentWheels.Supplied.W29_axiom_2_dim",
-   "GLM.CentWheels.dimL",
-   "GLM.CentWheels.dimL_apply"
-  ],
-  "GLM.CentWheels.Supplied.W29_axiom_2_unbalanced": [
-   "GLM.CentWheels.Supplied.W29_axiom_2",
-   "GLM.CentWheels.Supplied.W29_axiom_2_dim",
-   "GLM.CentWheels.Supplied.W29_axiom_2_residual",
-   "GLM.CentWheels.dimL"
-  ],
-  "GLM.CentWheels.Supplied.W32_axiom_2": [],
-  "GLM.CentWheels.Supplied.W32_axiom_2_coords": [],
-  "GLM.CentWheels.Supplied.W32_axiom_2_dim": [],
-  "GLM.CentWheels.Supplied.W32_axiom_2_residual": [
-   "GLM.CentWheels.Supplied.W32_axiom_2",
-   "GLM.CentWheels.Supplied.W32_axiom_2_dim",
-   "GLM.CentWheels.dimL",
-   "GLM.CentWheels.dimL_apply"
-  ],
-  "GLM.CentWheels.Supplied.W32_axiom_2_unbalanced": [
-   "GLM.CentWheels.Supplied.W32_axiom_2",
-   "GLM.CentWheels.Supplied.W32_axiom_2_dim",
-   "GLM.CentWheels.Supplied.W32_axiom_2_residual",
-   "GLM.CentWheels.dimL"
-  ],
-  "GLM.CentWheels.Supplied.W34_axiom_1": [],
-  "GLM.CentWheels.Supplied.W34_axiom_1_coords": [],
-  "GLM.CentWheels.Supplied.W34_axiom_1_dim": [],
-  "GLM.CentWheels.Supplied.W34_axiom_1_residual": [
-   "GLM.CentWheels.Supplied.W34_axiom_1",
-   "GLM.CentWheels.Supplied.W34_axiom_1_dim",
-   "GLM.CentWheels.dimL",
-   "GLM.CentWheels.dimL_apply"
-  ],
-  "GLM.CentWheels.Supplied.W34_axiom_1_unbalanced": [
-   "GLM.CentWheels.Supplied.W34_axiom_1",
-   "GLM.CentWheels.Supplied.W34_axiom_1_dim",
-   "GLM.CentWheels.Supplied.W34_axiom_1_residual",
-   "GLM.CentWheels.dimL"
-  ],
-  "GLM.CentWheels.Supplied.W34_axiom_2": [],
-  "GLM.CentWheels.Supplied.W34_axiom_2_coords": [],
-  "GLM.CentWheels.Supplied.W34_axiom_2_dim": [],
-  "GLM.CentWheels.Supplied.W34_axiom_2_residual": [
-   "GLM.CentWheels.Supplied.W34_axiom_2",
-   "GLM.CentWheels.Supplied.W34_axiom_2_dim",
-   "GLM.CentWheels.dimL",
-   "GLM.CentWheels.dimL_apply"
-  ],
-  "GLM.CentWheels.Supplied.W34_axiom_2_unbalanced": [
-   "GLM.CentWheels.Supplied.W34_axiom_2",
-   "GLM.CentWheels.Supplied.W34_axiom_2_dim",
-   "GLM.CentWheels.Supplied.W34_axiom_2_residual",
    "GLM.CentWheels.dimL"
   ],
   "GLM.CentWheels.Supplied.W35_axiom_1": [],
@@ -1886,6 +1843,74 @@
    "GLM.CentWheels.not_derivable_of_dot",
    "GLM.ConnectedMachine.Derivable"
   ],
+  "GLM.CentWheels.W26.ax": [],
+  "GLM.CentWheels.W26.axioms_balanced": [
+   "GLM.CentWheels.W26.ax",
+   "GLM.CentWheels.W26.dim",
+   "GLM.CentWheels.dimL",
+   "GLM.CentWheels.dimL_apply"
+  ],
+  "GLM.CentWheels.W26.coords": [],
+  "GLM.CentWheels.W26.dim": [],
+  "GLM.CentWheels.W26.q_W26_01": [
+   "GLM.CentWheels.W26.ax",
+   "GLM.CentWheels.derivable_of_combo",
+   "GLM.ConnectedMachine.Derivable"
+  ],
+  "GLM.CentWheels.W26.q_W26_02": [
+   "GLM.CentWheels.W26.ax",
+   "GLM.CentWheels.derivable_of_combo",
+   "GLM.ConnectedMachine.Derivable"
+  ],
+  "GLM.CentWheels.W26.q_W26_03": [
+   "GLM.CentWheels.W26.ax",
+   "GLM.CentWheels.derivable_of_combo",
+   "GLM.ConnectedMachine.Derivable"
+  ],
+  "GLM.CentWheels.W26.q_W26_04": [
+   "GLM.CentWheels.W26.ax",
+   "GLM.CentWheels.derivable_of_combo",
+   "GLM.ConnectedMachine.Derivable"
+  ],
+  "GLM.CentWheels.W26.q_W26_N1": [
+   "GLM.CentWheels.W26.ax",
+   "GLM.CentWheels.not_derivable_of_dot",
+   "GLM.ConnectedMachine.Derivable"
+  ],
+  "GLM.CentWheels.W27.ax": [],
+  "GLM.CentWheels.W27.axioms_balanced": [
+   "GLM.CentWheels.W27.ax",
+   "GLM.CentWheels.W27.dim",
+   "GLM.CentWheels.dimL",
+   "GLM.CentWheels.dimL_apply"
+  ],
+  "GLM.CentWheels.W27.coords": [],
+  "GLM.CentWheels.W27.dim": [],
+  "GLM.CentWheels.W27.q_W27_01": [
+   "GLM.CentWheels.W27.ax",
+   "GLM.CentWheels.derivable_of_combo",
+   "GLM.ConnectedMachine.Derivable"
+  ],
+  "GLM.CentWheels.W27.q_W27_02": [
+   "GLM.CentWheels.W27.ax",
+   "GLM.CentWheels.derivable_of_combo",
+   "GLM.ConnectedMachine.Derivable"
+  ],
+  "GLM.CentWheels.W27.q_W27_03": [
+   "GLM.CentWheels.W27.ax",
+   "GLM.CentWheels.derivable_of_combo",
+   "GLM.ConnectedMachine.Derivable"
+  ],
+  "GLM.CentWheels.W27.q_W27_04": [
+   "GLM.CentWheels.W27.ax",
+   "GLM.CentWheels.derivable_of_combo",
+   "GLM.ConnectedMachine.Derivable"
+  ],
+  "GLM.CentWheels.W27.q_W27_N1": [
+   "GLM.CentWheels.W27.ax",
+   "GLM.CentWheels.not_derivable_of_dot",
+   "GLM.ConnectedMachine.Derivable"
+  ],
   "GLM.CentWheels.W28.ax": [],
   "GLM.CentWheels.W28.axioms_balanced": [
    "GLM.CentWheels.W28.ax",
@@ -2103,6 +2128,209 @@
   ],
   "GLM.CentWheels.W34.q_W34_N1": [
    "GLM.CentWheels.W34.ax",
+   "GLM.CentWheels.not_derivable_of_dot",
+   "GLM.ConnectedMachine.Derivable"
+  ],
+  "GLM.CentWheels.W36.ax": [],
+  "GLM.CentWheels.W36.axioms_balanced": [
+   "GLM.CentWheels.W36.ax",
+   "GLM.CentWheels.W36.dim",
+   "GLM.CentWheels.dimL",
+   "GLM.CentWheels.dimL_apply"
+  ],
+  "GLM.CentWheels.W36.coords": [],
+  "GLM.CentWheels.W36.dim": [],
+  "GLM.CentWheels.W36.q_W36_01": [
+   "GLM.CentWheels.W36.ax",
+   "GLM.CentWheels.derivable_of_combo",
+   "GLM.ConnectedMachine.Derivable"
+  ],
+  "GLM.CentWheels.W36.q_W36_02": [
+   "GLM.CentWheels.W36.ax",
+   "GLM.CentWheels.derivable_of_combo",
+   "GLM.ConnectedMachine.Derivable"
+  ],
+  "GLM.CentWheels.W36.q_W36_03": [
+   "GLM.CentWheels.W36.ax",
+   "GLM.CentWheels.not_derivable_of_dot",
+   "GLM.ConnectedMachine.Derivable"
+  ],
+  "GLM.CentWheels.W36.q_W36_04": [
+   "GLM.CentWheels.W36.ax",
+   "GLM.CentWheels.not_derivable_of_dot",
+   "GLM.ConnectedMachine.Derivable"
+  ],
+  "GLM.CentWheels.W37.ax": [],
+  "GLM.CentWheels.W37.axioms_balanced": [
+   "GLM.CentWheels.W37.ax",
+   "GLM.CentWheels.W37.dim",
+   "GLM.CentWheels.dimL",
+   "GLM.CentWheels.dimL_apply"
+  ],
+  "GLM.CentWheels.W37.coords": [],
+  "GLM.CentWheels.W37.dim": [],
+  "GLM.CentWheels.W37.q_W37_01": [
+   "GLM.CentWheels.W37.ax",
+   "GLM.CentWheels.derivable_of_combo",
+   "GLM.ConnectedMachine.Derivable"
+  ],
+  "GLM.CentWheels.W37.q_W37_02": [
+   "GLM.CentWheels.W37.ax",
+   "GLM.CentWheels.derivable_of_combo",
+   "GLM.ConnectedMachine.Derivable"
+  ],
+  "GLM.CentWheels.W37.q_W37_03": [
+   "GLM.CentWheels.W37.ax",
+   "GLM.CentWheels.derivable_of_combo",
+   "GLM.ConnectedMachine.Derivable"
+  ],
+  "GLM.CentWheels.W37.q_W37_04": [
+   "GLM.CentWheels.W37.ax",
+   "GLM.CentWheels.derivable_of_combo",
+   "GLM.ConnectedMachine.Derivable"
+  ],
+  "GLM.CentWheels.W38.ax": [],
+  "GLM.CentWheels.W38.axioms_balanced": [
+   "GLM.CentWheels.W38.ax",
+   "GLM.CentWheels.W38.dim",
+   "GLM.CentWheels.dimL",
+   "GLM.CentWheels.dimL_apply"
+  ],
+  "GLM.CentWheels.W38.coords": [],
+  "GLM.CentWheels.W38.dim": [],
+  "GLM.CentWheels.W38.q_W38_01": [
+   "GLM.CentWheels.W38.ax",
+   "GLM.CentWheels.derivable_of_combo",
+   "GLM.ConnectedMachine.Derivable"
+  ],
+  "GLM.CentWheels.W38.q_W38_02": [
+   "GLM.CentWheels.W38.ax",
+   "GLM.CentWheels.derivable_of_combo",
+   "GLM.ConnectedMachine.Derivable"
+  ],
+  "GLM.CentWheels.W38.q_W38_03": [
+   "GLM.CentWheels.W38.ax",
+   "GLM.CentWheels.derivable_of_combo",
+   "GLM.ConnectedMachine.Derivable"
+  ],
+  "GLM.CentWheels.W38.q_W38_N1": [
+   "GLM.CentWheels.W38.ax",
+   "GLM.CentWheels.not_derivable_of_dot",
+   "GLM.ConnectedMachine.Derivable"
+  ],
+  "GLM.CentWheels.W39.ax": [],
+  "GLM.CentWheels.W39.axioms_balanced": [
+   "GLM.CentWheels.W39.ax",
+   "GLM.CentWheels.W39.dim",
+   "GLM.CentWheels.dimL",
+   "GLM.CentWheels.dimL_apply"
+  ],
+  "GLM.CentWheels.W39.coords": [],
+  "GLM.CentWheels.W39.dim": [],
+  "GLM.CentWheels.W39.q_W39_01": [
+   "GLM.CentWheels.W39.ax",
+   "GLM.CentWheels.derivable_of_combo",
+   "GLM.ConnectedMachine.Derivable"
+  ],
+  "GLM.CentWheels.W39.q_W39_02": [
+   "GLM.CentWheels.W39.ax",
+   "GLM.CentWheels.derivable_of_combo",
+   "GLM.ConnectedMachine.Derivable"
+  ],
+  "GLM.CentWheels.W39.q_W39_03": [
+   "GLM.CentWheels.W39.ax",
+   "GLM.CentWheels.derivable_of_combo",
+   "GLM.ConnectedMachine.Derivable"
+  ],
+  "GLM.CentWheels.W39.q_W39_N1": [
+   "GLM.CentWheels.W39.ax",
+   "GLM.CentWheels.not_derivable_of_dot",
+   "GLM.ConnectedMachine.Derivable"
+  ],
+  "GLM.CentWheels.W40.ax": [],
+  "GLM.CentWheels.W40.axioms_balanced": [
+   "GLM.CentWheels.W40.ax",
+   "GLM.CentWheels.W40.dim",
+   "GLM.CentWheels.dimL",
+   "GLM.CentWheels.dimL_apply"
+  ],
+  "GLM.CentWheels.W40.coords": [],
+  "GLM.CentWheels.W40.dim": [],
+  "GLM.CentWheels.W40.q_W40_01": [
+   "GLM.CentWheels.W40.ax",
+   "GLM.CentWheels.derivable_of_combo",
+   "GLM.ConnectedMachine.Derivable"
+  ],
+  "GLM.CentWheels.W40.q_W40_02": [
+   "GLM.CentWheels.W40.ax",
+   "GLM.CentWheels.derivable_of_combo",
+   "GLM.ConnectedMachine.Derivable"
+  ],
+  "GLM.CentWheels.W40.q_W40_03": [
+   "GLM.CentWheels.W40.ax",
+   "GLM.CentWheels.derivable_of_combo",
+   "GLM.ConnectedMachine.Derivable"
+  ],
+  "GLM.CentWheels.W40.q_W40_N1": [
+   "GLM.CentWheels.W40.ax",
+   "GLM.CentWheels.not_derivable_of_dot",
+   "GLM.ConnectedMachine.Derivable"
+  ],
+  "GLM.CentWheels.W41.ax": [],
+  "GLM.CentWheels.W41.axioms_balanced": [
+   "GLM.CentWheels.W41.ax",
+   "GLM.CentWheels.W41.dim",
+   "GLM.CentWheels.dimL",
+   "GLM.CentWheels.dimL_apply"
+  ],
+  "GLM.CentWheels.W41.coords": [],
+  "GLM.CentWheels.W41.dim": [],
+  "GLM.CentWheels.W41.q_W41_01": [
+   "GLM.CentWheels.W41.ax",
+   "GLM.CentWheels.derivable_of_combo",
+   "GLM.ConnectedMachine.Derivable"
+  ],
+  "GLM.CentWheels.W41.q_W41_02": [
+   "GLM.CentWheels.W41.ax",
+   "GLM.CentWheels.derivable_of_combo",
+   "GLM.ConnectedMachine.Derivable"
+  ],
+  "GLM.CentWheels.W41.q_W41_03": [
+   "GLM.CentWheels.W41.ax",
+   "GLM.CentWheels.derivable_of_combo",
+   "GLM.ConnectedMachine.Derivable"
+  ],
+  "GLM.CentWheels.W41.q_W41_N1": [
+   "GLM.CentWheels.W41.ax",
+   "GLM.CentWheels.not_derivable_of_dot",
+   "GLM.ConnectedMachine.Derivable"
+  ],
+  "GLM.CentWheels.W42.ax": [],
+  "GLM.CentWheels.W42.axioms_balanced": [
+   "GLM.CentWheels.W42.ax",
+   "GLM.CentWheels.W42.dim",
+   "GLM.CentWheels.dimL",
+   "GLM.CentWheels.dimL_apply"
+  ],
+  "GLM.CentWheels.W42.coords": [],
+  "GLM.CentWheels.W42.dim": [],
+  "GLM.CentWheels.W42.q_W42_01": [
+   "GLM.CentWheels.W42.ax",
+   "GLM.CentWheels.derivable_of_combo",
+   "GLM.ConnectedMachine.Derivable"
+  ],
+  "GLM.CentWheels.W42.q_W42_02": [
+   "GLM.CentWheels.W42.ax",
+   "GLM.CentWheels.derivable_of_combo",
+   "GLM.ConnectedMachine.Derivable"
+  ],
+  "GLM.CentWheels.W42.q_W42_03": [
+   "GLM.CentWheels.W42.ax",
+   "GLM.CentWheels.derivable_of_combo",
+   "GLM.ConnectedMachine.Derivable"
+  ],
+  "GLM.CentWheels.W42.q_W42_N1": [
+   "GLM.CentWheels.W42.ax",
    "GLM.CentWheels.not_derivable_of_dot",
    "GLM.ConnectedMachine.Derivable"
   ],
@@ -4063,27 +4291,22 @@
    "GLM.CounterLasso.testStep"
   ],
   "GLM.CubeMOG.Col": [],
-  "GLM.CubeMOG.F4": [],
   "GLM.CubeMOG.Grid": [
    "GLM.CubeMOG.Col"
   ],
-  "GLM.CubeMOG.IsHex": [
-   "GLM.CubeMOG.F4",
-   "GLM.CubeMOG.combo"
-  ],
   "GLM.CubeMOG.IsMog": [
    "GLM.CubeMOG.Grid",
-   "GLM.CubeMOG.IsHex",
    "GLM.CubeMOG.par",
    "GLM.CubeMOG.symbols",
-   "GLM.CubeMOG.topPar"
+   "GLM.CubeMOG.topPar",
+   "GLM.GolayHex.IsHex"
   ],
   "GLM.CubeMOG.IsMogB": [
    "GLM.CubeMOG.Grid",
-   "GLM.CubeMOG.combo",
    "GLM.CubeMOG.par",
    "GLM.CubeMOG.symbols",
-   "GLM.CubeMOG.topPar"
+   "GLM.CubeMOG.topPar",
+   "GLM.GolayHex.combo"
   ],
   "GLM.CubeMOG.IsMog_gxor": [
    "GLM.CubeMOG.Grid",
@@ -4101,16 +4324,7 @@
    "GLM.CubeMOG.IsMog"
   ],
   "GLM.CubeMOG.Params": [
-   "GLM.CubeMOG.F4"
-  ],
-  "GLM.CubeMOG._example_107": [
-   "GLM.CubeMOG.IsHex"
-  ],
-  "GLM.CubeMOG._example_165": [
-   "GLM.CubeMOG.Grid"
-  ],
-  "GLM.CubeMOG._example_197": [
-   "GLM.CubeMOG.IsMog"
+   "GLM.GolayHex.F4"
   ],
   "GLM.CubeMOG._example_55": [
    "GLM.CubeMOG.Grid"
@@ -4118,27 +4332,18 @@
   "GLM.CubeMOG._example_87": [
    "GLM.CubeMOG.IsMog"
   ],
-  "GLM.CubeMOG.add4": [
-   "GLM.CubeMOG.F4"
-  ],
-  "GLM.CubeMOG.add4_comm": [
-   "GLM.CubeMOG.F4"
-  ],
-  "GLM.CubeMOG.add4_self": [
-   "GLM.CubeMOG.F4"
-  ],
   "GLM.CubeMOG.bit0": [
-   "GLM.CubeMOG.F4"
+   "GLM.GolayHex.F4"
   ],
   "GLM.CubeMOG.bit1": [
-   "GLM.CubeMOG.F4"
+   "GLM.GolayHex.F4"
   ],
   "GLM.CubeMOG.build": [
-   "GLM.CubeMOG.F4",
    "GLM.CubeMOG.Grid",
    "GLM.CubeMOG.colOf",
-   "GLM.CubeMOG.combo",
-   "GLM.CubeMOG.xor6"
+   "GLM.CubeMOG.xor6",
+   "GLM.GolayHex.F4",
+   "GLM.GolayHex.combo"
   ],
   "GLM.CubeMOG.buildP": [
    "GLM.CubeMOG.Grid",
@@ -4150,58 +4355,58 @@
    "GLM.CubeMOG.buildP",
    "GLM.CubeMOG.build_symbols",
    "GLM.CubeMOG.colOf_top",
-   "GLM.CubeMOG.combo",
    "GLM.CubeMOG.combo_injective",
-   "GLM.CubeMOG.symbols"
+   "GLM.CubeMOG.symbols",
+   "GLM.GolayHex.combo"
   ],
   "GLM.CubeMOG.build_add": [
-   "GLM.CubeMOG.F4",
    "GLM.CubeMOG.build",
    "GLM.CubeMOG.colOf_xor",
-   "GLM.CubeMOG.combo",
    "GLM.CubeMOG.combo_add",
    "GLM.CubeMOG.gxor",
    "GLM.CubeMOG.xor6",
-   "GLM.CubeMOG.xor6_xor"
+   "GLM.CubeMOG.xor6_xor",
+   "GLM.GolayHex.F4",
+   "GLM.GolayHex.combo"
   ],
   "GLM.CubeMOG.build_isMog": [
-   "GLM.CubeMOG.F4",
    "GLM.CubeMOG.IsMog",
    "GLM.CubeMOG.build",
    "GLM.CubeMOG.build_symbols",
    "GLM.CubeMOG.build_topPar",
-   "GLM.CubeMOG.colOf_par"
+   "GLM.CubeMOG.colOf_par",
+   "GLM.GolayHex.F4"
   ],
   "GLM.CubeMOG.build_symbols": [
-   "GLM.CubeMOG.F4",
    "GLM.CubeMOG.build",
    "GLM.CubeMOG.colOf_symb",
-   "GLM.CubeMOG.combo",
    "GLM.CubeMOG.symbols",
-   "GLM.CubeMOG.xor6"
+   "GLM.CubeMOG.xor6",
+   "GLM.GolayHex.F4",
+   "GLM.GolayHex.combo"
   ],
   "GLM.CubeMOG.build_top": [
-   "GLM.CubeMOG.F4",
    "GLM.CubeMOG.build",
-   "GLM.CubeMOG.colOf_top"
+   "GLM.CubeMOG.colOf_top",
+   "GLM.GolayHex.F4"
   ],
   "GLM.CubeMOG.build_topPar": [
-   "GLM.CubeMOG.F4",
    "GLM.CubeMOG.build",
    "GLM.CubeMOG.build_top",
    "GLM.CubeMOG.topPar",
-   "GLM.CubeMOG.xor6"
+   "GLM.CubeMOG.xor6",
+   "GLM.GolayHex.F4"
   ],
   "GLM.CubeMOG.colOf": [
    "GLM.CubeMOG.Col",
-   "GLM.CubeMOG.F4",
    "GLM.CubeMOG.bit0",
-   "GLM.CubeMOG.bit1"
+   "GLM.CubeMOG.bit1",
+   "GLM.GolayHex.F4"
   ],
   "GLM.CubeMOG.colOf_par": [
-   "GLM.CubeMOG.F4",
    "GLM.CubeMOG.colOf",
-   "GLM.CubeMOG.par"
+   "GLM.CubeMOG.par",
+   "GLM.GolayHex.F4"
   ],
   "GLM.CubeMOG.colOf_roundtrip": [
    "GLM.CubeMOG.Col",
@@ -4210,34 +4415,30 @@
    "GLM.CubeMOG.symb"
   ],
   "GLM.CubeMOG.colOf_symb": [
-   "GLM.CubeMOG.F4",
    "GLM.CubeMOG.colOf",
-   "GLM.CubeMOG.symb"
+   "GLM.CubeMOG.symb",
+   "GLM.GolayHex.F4"
   ],
   "GLM.CubeMOG.colOf_top": [
-   "GLM.CubeMOG.F4",
-   "GLM.CubeMOG.colOf"
+   "GLM.CubeMOG.colOf",
+   "GLM.GolayHex.F4"
   ],
   "GLM.CubeMOG.colOf_xor": [
-   "GLM.CubeMOG.F4",
-   "GLM.CubeMOG.colOf"
-  ],
-  "GLM.CubeMOG.combo": [
-   "GLM.CubeMOG.F4",
-   "GLM.CubeMOG.hexGen"
+   "GLM.CubeMOG.colOf",
+   "GLM.GolayHex.F4"
   ],
   "GLM.CubeMOG.combo_add": [
-   "GLM.CubeMOG.F4",
-   "GLM.CubeMOG.combo"
+   "GLM.GolayHex.F4",
+   "GLM.GolayHex.combo"
   ],
   "GLM.CubeMOG.combo_injective": [
-   "GLM.CubeMOG.F4",
-   "GLM.CubeMOG.combo"
+   "GLM.GolayHex.F4",
+   "GLM.GolayHex.combo"
   ],
   "GLM.CubeMOG.combo_min_dist": [
-   "GLM.CubeMOG.F4",
-   "GLM.CubeMOG.combo",
-   "GLM.CubeMOG.hexDist"
+   "GLM.CubeMOG.hexDist",
+   "GLM.GolayHex.F4",
+   "GLM.GolayHex.combo"
   ],
   "GLM.CubeMOG.face_erasure_correctable": [
    "GLM.CubeMOG.Grid",
@@ -4251,75 +4452,54 @@
   ],
   "GLM.CubeMOG.fibre_card": [
    "GLM.CubeMOG.Col",
-   "GLM.CubeMOG.F4",
-   "GLM.CubeMOG.symb"
+   "GLM.CubeMOG.symb",
+   "GLM.GolayHex.F4"
   ],
   "GLM.CubeMOG.gxor": [
    "GLM.CubeMOG.Grid"
   ],
   "GLM.CubeMOG.hexDist": [
-   "GLM.CubeMOG.F4"
+   "GLM.GolayHex.F4"
   ],
   "GLM.CubeMOG.hexDist_comm": [
-   "GLM.CubeMOG.F4",
-   "GLM.CubeMOG.hexDist"
+   "GLM.CubeMOG.hexDist",
+   "GLM.GolayHex.F4"
   ],
   "GLM.CubeMOG.hexDist_triangle": [
-   "GLM.CubeMOG.F4",
-   "GLM.CubeMOG.hexDist"
-  ],
-  "GLM.CubeMOG.hexGen": [
-   "GLM.CubeMOG.F4"
+   "GLM.CubeMOG.hexDist",
+   "GLM.GolayHex.F4"
   ],
   "GLM.CubeMOG.hexacode_ambiguous_at_two": [
-   "GLM.CubeMOG.F4",
-   "GLM.CubeMOG.IsHex",
-   "GLM.CubeMOG.hexDist"
-  ],
-  "GLM.CubeMOG.hexacode_card": [
-   "GLM.CubeMOG.F4",
-   "GLM.CubeMOG.IsHex"
-  ],
-  "GLM.CubeMOG.hexacode_mds": [
-   "GLM.CubeMOG.F4",
-   "GLM.CubeMOG.IsHex",
-   "GLM.CubeMOG.hexacode_mds_card",
-   "GLM.CubeMOG.incoming"
-  ],
-  "GLM.CubeMOG.hexacode_mds_card": [
-   "GLM.CubeMOG.F4",
-   "GLM.CubeMOG.IsHex",
-   "GLM.CubeMOG.incoming"
+   "GLM.CubeMOG.hexDist",
+   "GLM.GolayHex.F4",
+   "GLM.GolayHex.IsHex"
   ],
   "GLM.CubeMOG.hexacode_min_dist": [
-   "GLM.CubeMOG.F4",
-   "GLM.CubeMOG.IsHex",
    "GLM.CubeMOG.combo_min_dist",
-   "GLM.CubeMOG.hexDist"
+   "GLM.CubeMOG.hexDist",
+   "GLM.GolayHex.F4",
+   "GLM.GolayHex.IsHex"
   ],
   "GLM.CubeMOG.hexacode_unique_decode": [
-   "GLM.CubeMOG.F4",
-   "GLM.CubeMOG.IsHex",
    "GLM.CubeMOG.hexDist",
    "GLM.CubeMOG.hexDist_comm",
    "GLM.CubeMOG.hexDist_triangle",
-   "GLM.CubeMOG.hexacode_min_dist"
+   "GLM.CubeMOG.hexacode_min_dist",
+   "GLM.GolayHex.F4",
+   "GLM.GolayHex.IsHex"
   ],
   "GLM.CubeMOG.hexpass_card": [
-   "GLM.CubeMOG.F4",
    "GLM.CubeMOG.Grid",
-   "GLM.CubeMOG.IsHex",
-   "GLM.CubeMOG.hexacode_card",
    "GLM.CubeMOG.symbols",
-   "GLM.CubeMOG.symbols_fibre_card"
-  ],
-  "GLM.CubeMOG.incoming": [
-   "GLM.CubeMOG.F4"
+   "GLM.CubeMOG.symbols_fibre_card",
+   "GLM.GolayHex.F4",
+   "GLM.GolayHex.IsHex",
+   "GLM.GolayHex.hexacode_card"
   ],
   "GLM.CubeMOG.isHex_iff_info": [
-   "GLM.CubeMOG.F4",
-   "GLM.CubeMOG.IsHex",
-   "GLM.CubeMOG.combo"
+   "GLM.GolayHex.F4",
+   "GLM.GolayHex.IsHex",
+   "GLM.GolayHex.combo"
   ],
   "GLM.CubeMOG.isMogB_iff": [
    "GLM.CubeMOG.Grid",
@@ -4332,10 +4512,10 @@
    "GLM.CubeMOG.IsMog",
    "GLM.CubeMOG.build",
    "GLM.CubeMOG.colOf_roundtrip",
-   "GLM.CubeMOG.combo",
    "GLM.CubeMOG.symb",
    "GLM.CubeMOG.topPar",
-   "GLM.CubeMOG.xor6"
+   "GLM.CubeMOG.xor6",
+   "GLM.GolayHex.combo"
   ],
   "GLM.CubeMOG.mem_mogCode": [
    "GLM.CubeMOG.Grid",
@@ -4352,7 +4532,7 @@
   "GLM.CubeMOG.mogBasis": [
    "GLM.CubeMOG.Grid",
    "GLM.CubeMOG.build",
-   "GLM.CubeMOG.w"
+   "GLM.GolayHex.w"
   ],
   "GLM.CubeMOG.mogBasis_isMog": [
    "GLM.CubeMOG.IsMog",
@@ -4399,24 +4579,14 @@
   ],
   "GLM.CubeMOG.mog_subset_hexpass": [
    "GLM.CubeMOG.Grid",
-   "GLM.CubeMOG.IsHex",
    "GLM.CubeMOG.IsMog",
-   "GLM.CubeMOG.symbols"
+   "GLM.CubeMOG.symbols",
+   "GLM.GolayHex.IsHex"
   ],
   "GLM.CubeMOG.mog_weight_enumerator": [
    "GLM.CubeMOG.Params",
    "GLM.CubeMOG.buildP",
    "GLM.CubeMOG.wtG"
-  ],
-  "GLM.CubeMOG.mul4": [
-   "GLM.CubeMOG.F4",
-   "GLM.CubeMOG.add4"
-  ],
-  "GLM.CubeMOG.mul4_comm": [
-   "GLM.CubeMOG.F4"
-  ],
-  "GLM.CubeMOG.outgoing": [
-   "GLM.CubeMOG.F4"
   ],
   "GLM.CubeMOG.par": [
    "GLM.CubeMOG.Col"
@@ -4427,14 +4597,14 @@
   ],
   "GLM.CubeMOG.parity_layer_factor": [
    "GLM.CubeMOG.Grid",
-   "GLM.CubeMOG.IsHex",
    "GLM.CubeMOG.IsMog",
    "GLM.CubeMOG.hexpass_card",
    "GLM.CubeMOG.mog_card",
-   "GLM.CubeMOG.symbols"
+   "GLM.CubeMOG.symbols",
+   "GLM.GolayHex.IsHex"
   ],
   "GLM.CubeMOG.rowLabel": [
-   "GLM.CubeMOG.F4"
+   "GLM.GolayHex.F4"
   ],
   "GLM.CubeMOG.selG": [
    "GLM.CubeMOG.Grid",
@@ -4480,32 +4650,27 @@
    "GLM.CubeMOG.gxor",
    "GLM.CubeMOG.selL"
   ],
-  "GLM.CubeMOG.step": [
-   "GLM.CubeMOG.F4",
-   "GLM.CubeMOG.w",
-   "GLM.CubeMOG.w2"
-  ],
   "GLM.CubeMOG.symb": [
    "GLM.CubeMOG.Col",
-   "GLM.CubeMOG.F4",
-   "GLM.CubeMOG.rowLabel"
+   "GLM.CubeMOG.rowLabel",
+   "GLM.GolayHex.F4"
   ],
   "GLM.CubeMOG.symb_xor": [
    "GLM.CubeMOG.Col",
    "GLM.CubeMOG.symb"
   ],
   "GLM.CubeMOG.symbols": [
-   "GLM.CubeMOG.F4",
    "GLM.CubeMOG.Grid",
-   "GLM.CubeMOG.symb"
+   "GLM.CubeMOG.symb",
+   "GLM.GolayHex.F4"
   ],
   "GLM.CubeMOG.symbols_fibre_card": [
    "GLM.CubeMOG.Col",
-   "GLM.CubeMOG.F4",
    "GLM.CubeMOG.Grid",
    "GLM.CubeMOG.fibre_card",
    "GLM.CubeMOG.symb",
-   "GLM.CubeMOG.symbols"
+   "GLM.CubeMOG.symbols",
+   "GLM.GolayHex.F4"
   ],
   "GLM.CubeMOG.topPar": [
    "GLM.CubeMOG.Grid"
@@ -4534,22 +4699,6 @@
    "GLM.CubeMOG.IsMog",
    "GLM.CubeMOG.twoFaces_weight",
    "GLM.CubeMOG.wtG"
-  ],
-  "GLM.CubeMOG.update_linear": [
-   "GLM.CubeMOG.F4",
-   "GLM.CubeMOG.IsHex",
-   "GLM.CubeMOG.incoming",
-   "GLM.CubeMOG.outgoing",
-   "GLM.CubeMOG.step"
-  ],
-  "GLM.CubeMOG.update_matrix_order_three": [
-   "GLM.CubeMOG.step"
-  ],
-  "GLM.CubeMOG.w": [
-   "GLM.CubeMOG.F4"
-  ],
-  "GLM.CubeMOG.w2": [
-   "GLM.CubeMOG.F4"
   ],
   "GLM.CubeMOG.wtG": [
    "GLM.CubeMOG.Grid"
@@ -4856,16 +5005,16 @@
    "GLM.CubeStab.PreservesMogB"
   ],
   "GLM.CubeTax.Syn": [
-   "GLM.CubeMOG.F4"
+   "GLM.GolayHex.F4"
   ],
   "GLM.CubeTax.add4_eq_zero": [
-   "GLM.CubeMOG.F4"
+   "GLM.GolayHex.F4"
   ],
   "GLM.CubeTax.add4_self": [
-   "GLM.CubeMOG.F4"
+   "GLM.GolayHex.F4"
   ],
   "GLM.CubeTax.add4_shuffle": [
-   "GLM.CubeMOG.F4"
+   "GLM.GolayHex.F4"
   ],
   "GLM.CubeTax.and_is_priced": [
    "GLM.CubeMOG.IsMog",
@@ -4883,8 +5032,8 @@
   ],
   "GLM.CubeTax.cellList": [],
   "GLM.CubeTax.combo_info": [
-   "GLM.CubeMOG.F4",
-   "GLM.CubeMOG.combo"
+   "GLM.GolayHex.F4",
+   "GLM.GolayHex.combo"
   ],
   "GLM.CubeTax.covering_radius_ge_four": [
    "GLM.CubeMOG.Grid",
@@ -4983,17 +5132,16 @@
   ],
   "GLM.CubeTax.synd": [
    "GLM.CubeMOG.Grid",
-   "GLM.CubeMOG.combo",
    "GLM.CubeMOG.par",
    "GLM.CubeMOG.symbols",
    "GLM.CubeMOG.topPar",
    "GLM.CubeTax.Syn",
-   "GLM.CubeTax.lift3"
+   "GLM.CubeTax.lift3",
+   "GLM.GolayHex.combo"
   ],
   "GLM.CubeTax.synd_eq_zero_iff": [
    "GLM.CubeMOG.Grid",
    "GLM.CubeMOG.IsMog",
-   "GLM.CubeMOG.combo",
    "GLM.CubeMOG.par",
    "GLM.CubeMOG.symbols",
    "GLM.CubeMOG.topPar",
@@ -5002,7 +5150,8 @@
    "GLM.CubeTax.combo_info",
    "GLM.CubeTax.lift3",
    "GLM.CubeTax.synZero",
-   "GLM.CubeTax.synd"
+   "GLM.CubeTax.synd",
+   "GLM.GolayHex.combo"
   ],
   "GLM.CubeTax.synd_gxor": [
    "GLM.CubeMOG.Grid",
@@ -5440,7 +5589,9 @@
   "GLM.DimensionCarrier.carrier_box_maximal_in_radius": [],
   "GLM.DimensionCarrier.carrier_box_maximal_in_rank": [],
   "GLM.DimensionCarrier.carrier_card": [],
-  "GLM.DimensionCarrier.carrier_embeds": [],
+  "GLM.DimensionCarrier.carrier_embeds": [
+   "GLM.DimensionCarrier.carrier_card"
+  ],
   "GLM.DimensionCarrier.carrier_fits_24_bits": [
    "GLM.DimensionCarrier.carrier_card"
   ],
@@ -6512,6 +6663,55 @@
   "GLM.EvidenceInUse.read_keeps_answer": [
    "GLM.EvidenceInUse.Routed",
    "GLM.EvidenceInUse.read"
+  ],
+  "GLM.ExactArithmetic.aperiodicity_den": [],
+  "GLM.ExactArithmetic.boundary_multiplier": [],
+  "GLM.ExactArithmetic.gd_threshold": [],
+  "GLM.ExactArithmetic.half_never_converges": [
+   "GLM.ExactArithmetic.towardRun",
+   "GLM.ExactArithmetic.toward_deviation"
+  ],
+  "GLM.ExactArithmetic.mass_identity": [
+   "GLM.ExactArithmetic.telescoping_zero"
+  ],
+  "GLM.ExactArithmetic.multiplierRun": [
+   "GLM.ExactArithmetic.multiplierStep"
+  ],
+  "GLM.ExactArithmetic.multiplierStep": [],
+  "GLM.ExactArithmetic.multiplier_law": [
+   "GLM.ExactArithmetic.multiplierRun",
+   "GLM.ExactArithmetic.multiplierStep"
+  ],
+  "GLM.ExactArithmetic.oddsRun": [
+   "GLM.ExactArithmetic.oddsStep"
+  ],
+  "GLM.ExactArithmetic.oddsStep": [],
+  "GLM.ExactArithmetic.replicator_odds": [
+   "GLM.ExactArithmetic.oddsRun",
+   "GLM.ExactArithmetic.oddsStep"
+  ],
+  "GLM.ExactArithmetic.shareRun": [
+   "GLM.ExactArithmetic.shareStep"
+  ],
+  "GLM.ExactArithmetic.shareStep": [],
+  "GLM.ExactArithmetic.share_between": [
+   "GLM.ExactArithmetic.shareStep"
+  ],
+  "GLM.ExactArithmetic.share_no_absorption": [
+   "GLM.ExactArithmetic.shareRun",
+   "GLM.ExactArithmetic.share_between"
+  ],
+  "GLM.ExactArithmetic.telescoping_zero": [],
+  "GLM.ExactArithmetic.towardRun": [
+   "GLM.ExactArithmetic.towardStep"
+  ],
+  "GLM.ExactArithmetic.towardStep": [],
+  "GLM.ExactArithmetic.towardStep_deviation": [
+   "GLM.ExactArithmetic.towardStep"
+  ],
+  "GLM.ExactArithmetic.toward_deviation": [
+   "GLM.ExactArithmetic.towardRun",
+   "GLM.ExactArithmetic.towardStep_deviation"
   ],
   "GLM.ExplanationAnchors.be8_unbound": [],
   "GLM.ExplanationAnchors.chain_dne_fails": [],
@@ -8223,6 +8423,153 @@
   "GLM.Gen3.vec_self_add": [
    "GLM.Gen3.HP",
    "GLM.Gen3.self_add"
+  ],
+  "GLM.GhostCensus.Ghost": [
+   "GLM.Golay24.IsCodeword",
+   "GLM.Golay24.Word"
+  ],
+  "GLM.GhostCensus.NoiseZero": [
+   "GLM.Golay24.Word"
+  ],
+  "GLM.GhostCensus._example_35": [
+   "GLM.Golay24.Word"
+  ],
+  "GLM.GhostCensus._example_37": [
+   "GLM.Golay24.Word"
+  ],
+  "GLM.GhostCensus.alignedCodewords": [],
+  "GLM.GhostCensus.assemble": [
+   "GLM.Golay24.Word"
+  ],
+  "GLM.GhostCensus.assemble_injective": [],
+  "GLM.GhostCensus.assemble_inter": [],
+  "GLM.GhostCensus.assemble_noiseZero": [],
+  "GLM.GhostCensus.biUnion_inter_column": [
+   "GLM.Golay24.Word"
+  ],
+  "GLM.GhostCensus.card_eq_sum_columns": [
+   "GLM.Golay24.Word"
+  ],
+  "GLM.GhostCensus.cast_eq_zero_of_parity": [],
+  "GLM.GhostCensus.codeMasks": [],
+  "GLM.GhostCensus.codeMasks_are_codewords": [
+   "GLM.Golay24.IsCodeword"
+  ],
+  "GLM.GhostCensus.codeMasks_nodup": [],
+  "GLM.GhostCensus.codeword_even": [
+   "GLM.Golay24.IsCodeword",
+   "GLM.Golay24.Word"
+  ],
+  "GLM.GhostCensus.codeword_parity": [
+   "GLM.Golay24.IsCodeword",
+   "GLM.Golay24.Word"
+  ],
+  "GLM.GhostCensus.col_sum_one": [
+   "GLM.Golay24.col"
+  ],
+  "GLM.GhostCensus.column": [
+   "GLM.Golay24.Word"
+  ],
+  "GLM.GhostCensus.columnCells": [],
+  "GLM.GhostCensus.columnCells_inj": [],
+  "GLM.GhostCensus.columnCells_ne": [],
+  "GLM.GhostCensus.columnOf": [],
+  "GLM.GhostCensus.columnOf_cell": [],
+  "GLM.GhostCensus.columnPattern": [
+   "GLM.Golay24.Word"
+  ],
+  "GLM.GhostCensus.columnPattern_even": [],
+  "GLM.GhostCensus.columnPattern_inj": [],
+  "GLM.GhostCensus.columnPattern_parity": [],
+  "GLM.GhostCensus.columnPattern_sizes": [],
+  "GLM.GhostCensus.columnPattern_subset": [],
+  "GLM.GhostCensus.columnPatterns": [
+   "GLM.Golay24.Word"
+  ],
+  "GLM.GhostCensus.columnPatterns_card": [],
+  "GLM.GhostCensus.columnWeightMask": [],
+  "GLM.GhostCensus.column_card": [],
+  "GLM.GhostCensus.column_disjoint": [],
+  "GLM.GhostCensus.columnsEven": [],
+  "GLM.GhostCensus.columns_cover": [],
+  "GLM.GhostCensus.eight_to_the_six": [],
+  "GLM.GhostCensus.eq_biUnion_inter_columns": [
+   "GLM.Golay24.Word"
+  ],
+  "GLM.GhostCensus.evenMasks": [],
+  "GLM.GhostCensus.even_sum": [],
+  "GLM.GhostCensus.ghost_distance_at_least_two": [
+   "GLM.Golay24.IsCodeword",
+   "GLM.Golay24.Word",
+   "GLM.Golay24.hdist"
+  ],
+  "GLM.GhostCensus.ghost_distance_even": [
+   "GLM.Golay24.IsCodeword",
+   "GLM.Golay24.Word",
+   "GLM.Golay24.hdist"
+  ],
+  "GLM.GhostCensus.ghost_distance_ne_zero": [
+   "GLM.Golay24.IsCodeword",
+   "GLM.Golay24.Word",
+   "GLM.Golay24.hdist",
+   "GLM.Golay24.hdist_eq_zero_iff"
+  ],
+  "GLM.GhostCensus.ghost_distance_statement": [
+   "GLM.Golay24.IsCodeword",
+   "GLM.Golay24.Word",
+   "GLM.Golay24.hdist"
+  ],
+  "GLM.GhostCensus.ghost_not_codeword": [
+   "GLM.Golay24.IsCodeword",
+   "GLM.Golay24.Word"
+  ],
+  "GLM.GhostCensus.hdist_parity": [
+   "GLM.Golay24.IsCodeword",
+   "GLM.Golay24.Word",
+   "GLM.Golay24.hdist",
+   "GLM.Golay24.syn_symmDiff"
+  ],
+  "GLM.GhostCensus.identityColumns": [],
+  "GLM.GhostCensus.identityColumns_ok": [],
+  "GLM.GhostCensus.identity_aligned": [],
+  "GLM.GhostCensus.identity_ghost_count": [],
+  "GLM.GhostCensus.image_rowsOf": [
+   "GLM.Golay24.Word"
+  ],
+  "GLM.GhostCensus.maskWeight": [],
+  "GLM.GhostCensus.no_weight_four": [],
+  "GLM.GhostCensus.noiseZero_card": [
+   "GLM.Golay24.Word"
+  ],
+  "GLM.GhostCensus.noiseZero_even": [
+   "GLM.Golay24.Word"
+  ],
+  "GLM.GhostCensus.noiseZero_iff_assembled": [
+   "GLM.Golay24.Word"
+  ],
+  "GLM.GhostCensus.noiseZero_parity": [
+   "GLM.Golay24.Word"
+  ],
+  "GLM.GhostCensus.pattern_complete": [
+   "GLM.Golay24.Word"
+  ],
+  "GLM.GhostCensus.rowMask": [],
+  "GLM.GhostCensus.rowSet": [],
+  "GLM.GhostCensus.rowSet_complete": [],
+  "GLM.GhostCensus.rowsOf": [
+   "GLM.Golay24.Word"
+  ],
+  "GLM.GhostCensus.sum_syn_eq": [
+   "GLM.Golay24.Word",
+   "GLM.Golay24.col",
+   "GLM.Golay24.syn"
+  ],
+  "GLM.GhostCensus.treeColumns": [],
+  "GLM.GhostCensus.treeColumns_ok": [],
+  "GLM.GhostCensus.tree_aligned": [],
+  "GLM.GhostCensus.tree_ghost_count": [],
+  "GLM.GhostCensus.wordOfMask": [
+   "GLM.Golay24.Word"
   ],
   "GLM.Golay.IsNearest": [
    "GLM.Golay.hdist"
@@ -10948,6 +11295,61 @@
   ],
   "GLM.GolayAbstract.zeroOn": [
    "GLM.GolayAbstract.V"
+  ],
+  "GLM.GolayDeepHole.dbl": [
+   "GLM.Golay24.Word"
+  ],
+  "GLM.GolayDeepHole.dbl_isLeech": [
+   "GLM.Golay24.IsCodeword",
+   "GLM.Golay24.Word",
+   "GLM.Golay24.golay_doubly_even",
+   "GLM.Golay24.wt",
+   "GLM.GolayDeepHole.dbl",
+   "GLM.LeechShells.IsLeech"
+  ],
+  "GLM.GolayDeepHole.dbl_sub_sq": [
+   "GLM.Golay24.Word",
+   "GLM.GolayDeepHole.dbl"
+  ],
+  "GLM.GolayDeepHole.four_le_sq": [],
+  "GLM.GolayDeepHole.golay_tie_deep_hole": [
+   "GLM.Golay24.IsCodeword",
+   "GLM.Golay24.Word",
+   "GLM.Golay24.hdist",
+   "GLM.GolayDeepHole.dbl",
+   "GLM.GolayDeepHole.leech_dist_coset_weight",
+   "GLM.LeechShells.IsLeech",
+   "GLM.normSq"
+  ],
+  "GLM.GolayDeepHole.leech_dist_coset_weight": [
+   "GLM.Golay24.IsCodeword",
+   "GLM.Golay24.Word",
+   "GLM.GolayDeepHole.dbl",
+   "GLM.GolayDeepHole.dbl_isLeech",
+   "GLM.GolayDeepHole.normSq_dbl_sub",
+   "GLM.LeechShells.IsLeech",
+   "GLM.normSq"
+  ],
+  "GLM.GolayDeepHole.leech_far": [
+   "GLM.Golay24.IsCodeword",
+   "GLM.Golay24.Word",
+   "GLM.GolayDeepHole.dbl",
+   "GLM.GolayDeepHole.four_le_sq",
+   "GLM.GolayDeepHole.one_le_sq",
+   "GLM.LeechShells.IsLeech",
+   "GLM.normSq"
+  ],
+  "GLM.GolayDeepHole.normSq_dbl_sub": [
+   "GLM.Golay24.Word",
+   "GLM.GolayDeepHole.dbl",
+   "GLM.GolayDeepHole.dbl_sub_sq",
+   "GLM.normSq"
+  ],
+  "GLM.GolayDeepHole.one_le_sq": [],
+  "GLM.GolayDeepHole.summed_score_le": [
+   "GLM.Golay24.IsCodeword",
+   "GLM.Golay24.Word",
+   "GLM.Golay24.hdist"
   ],
   "GLM.GolayHex.F4": [],
   "GLM.GolayHex.IsHex": [
@@ -15739,6 +16141,300 @@
    "GLM.Golay24.Word",
    "GLM.Golay24.isCodeword_symmDiff"
   ],
+  "GLM.LeechLeanCodec.addVec": [],
+  "GLM.LeechLeanCodec.bumpAt": [],
+  "GLM.LeechLeanCodec.decode": [],
+  "GLM.LeechLeanCodec.expected": [],
+  "GLM.LeechLeanCodec.flip_breaks": [],
+  "GLM.LeechLeanCodec.glue_stays": [],
+  "GLM.LeechLeanCodec.golayWords": [],
+  "GLM.LeechLeanCodec.inLeech": [
+   "GLM.support"
+  ],
+  "GLM.LeechLeanCodec.kwTheoremAddr": [],
+  "GLM.LeechLeanCodec.minvec_stays": [],
+  "GLM.LeechLeanCodec.pairwiseDistinct": [],
+  "GLM.LeechLeanCodec.parityOf": [],
+  "GLM.LeechLeanCodec.roundtrip": [],
+  "GLM.LeechLeanCodec.sameParity": [],
+  "GLM.LeechLeanCodec.slice": [],
+  "GLM.LeechLeanCodec.slice_in_leech": [],
+  "GLM.LeechLeanCodec.slice_injective": [],
+  "GLM.LeechLeanCodec.sumOf": [],
+  "GLM.LeechLeanCodec.supAux": [],
+  "GLM.LeechLeanCodec.support": [
+   "GLM.support"
+  ],
+  "GLM.LeechLeanCodec.ticks": [],
+  "GLM.LeechLeanCodec.ticks_in_slice": [],
+  "GLM.LeechLeanGolay.B": [],
+  "GLM.LeechLeanGolay.all_ones_mem": [],
+  "GLM.LeechLeanGolay.bitMask_testBit": [],
+  "GLM.LeechLeanGolay.bitMask_testBit_all": [],
+  "GLM.LeechLeanGolay.codeword": [],
+  "GLM.LeechLeanGolay.codeword_injective": [],
+  "GLM.LeechLeanGolay.codeword_testBit": [],
+  "GLM.LeechLeanGolay.codewords": [],
+  "GLM.LeechLeanGolay.codewords_length": [],
+  "GLM.LeechLeanGolay.encBits": [],
+  "GLM.LeechLeanGolay.encBits_testBit": [],
+  "GLM.LeechLeanGolay.octad_count": [],
+  "GLM.LeechLeanGolay.popcount": [],
+  "GLM.LeechLeanGolay.rowMask": [],
+  "GLM.LeechLeanGolay.rowMask_testBit": [],
+  "GLM.LeechLeanGolay.rowMask_testBit_all": [],
+  "GLM.LeechLeanGolay.rowParity": [],
+  "GLM.LeechLeanGolay.weightHist": [],
+  "GLM.LeechLeanGolay.weight_histogram": [],
+  "GLM.LeechLeanGolay.weights_only": [],
+  "GLM.LeechShellCount.GF": [],
+  "GLM.LeechShellCount.Rep": [
+   "GLM.LeechShellCount.GF"
+  ],
+  "GLM.LeechShellCount.bound_of_normSq": [
+   "GLM.normSq"
+  ],
+  "GLM.LeechShellCount.card_fib": [
+   "GLM.LeechShellCount.coeff_prod",
+   "GLM.LeechShellCount.fib",
+   "GLM.LeechShellCount.pat",
+   "GLM.LeechShellCount.patternGF",
+   "GLM.LeechShellCount.prod_pattern"
+  ],
+  "GLM.LeechShellCount.card_shellSet": [
+   "GLM.Golay24.codewords",
+   "GLM.LeechShellCount.fib",
+   "GLM.LeechShellCount.isLeech_iff",
+   "GLM.LeechShellCount.mem_fib",
+   "GLM.LeechShellCount.pat_inj",
+   "GLM.LeechShellCount.shellSet"
+  ],
+  "GLM.LeechShellCount.cast_sum_iff": [],
+  "GLM.LeechShellCount.cls": [],
+  "GLM.LeechShellCount.coeffAt": [],
+  "GLM.LeechShellCount.coeffAt_rep": [
+   "GLM.LeechShellCount.GF",
+   "GLM.LeechShellCount.Rep",
+   "GLM.LeechShellCount.coeffAt",
+   "GLM.LeechShellCount.mul_coeff",
+   "GLM.LeechShellCount.sum_range_list"
+  ],
+  "GLM.LeechShellCount.coeff_prod": [
+   "GLM.LeechShellCount.gfOne",
+   "GLM.LeechShellCount.vecSet",
+   "GLM.LeechShellCount.vexpo"
+  ],
+  "GLM.LeechShellCount.expo": [],
+  "GLM.LeechShellCount.fib": [
+   "GLM.LeechShellCount.pat",
+   "GLM.LeechShellCount.vecSet",
+   "GLM.LeechShellCount.vexpo"
+  ],
+  "GLM.LeechShellCount.gfOne": [
+   "GLM.LeechShellCount.GF",
+   "GLM.LeechShellCount.cls",
+   "GLM.LeechShellCount.expo"
+  ],
+  "GLM.LeechShellCount.idx_lt": [],
+  "GLM.LeechShellCount.isLeech_iff": [
+   "GLM.Golay24.codewords",
+   "GLM.LeechShellCount.cast_sum_iff",
+   "GLM.LeechShellCount.pat",
+   "GLM.LeechShells.IsLeech"
+  ],
+  "GLM.LeechShellCount.leech_shell_sizes": [
+   "GLM.LeechShellCount.shellFast_correct",
+   "GLM.LeechShellCount.shellFast_values",
+   "GLM.LeechShells.IsLeech",
+   "GLM.normSq"
+  ],
+  "GLM.LeechShellCount.mem_fib": [
+   "GLM.LeechShellCount.cls",
+   "GLM.LeechShellCount.fib",
+   "GLM.LeechShellCount.pat",
+   "GLM.LeechShellCount.vecSet",
+   "GLM.LeechShellCount.vexpo_eq",
+   "GLM.normSq"
+  ],
+  "GLM.LeechShellCount.mulArr": [],
+  "GLM.LeechShellCount.mul_coeff": [
+   "GLM.LeechShellCount.GF"
+  ],
+  "GLM.LeechShellCount.ofFn_getElem!": [],
+  "GLM.LeechShellCount.oneArr": [],
+  "GLM.LeechShellCount.pat": [],
+  "GLM.LeechShellCount.pat_inj": [
+   "GLM.LeechShellCount.pat"
+  ],
+  "GLM.LeechShellCount.patternArr": [
+   "GLM.LeechShellCount.mulArr",
+   "GLM.LeechShellCount.oneArr",
+   "GLM.LeechShellCount.powArr"
+  ],
+  "GLM.LeechShellCount.patternArr_eq": [
+   "GLM.LeechShellCount.gfOne",
+   "GLM.LeechShellCount.mulArr",
+   "GLM.LeechShellCount.oneArr",
+   "GLM.LeechShellCount.patternArr",
+   "GLM.LeechShellCount.patternGF",
+   "GLM.LeechShellCount.powArr",
+   "GLM.LeechShellCount.rep_mul",
+   "GLM.LeechShellCount.rep_one",
+   "GLM.LeechShellCount.rep_pow"
+  ],
+  "GLM.LeechShellCount.patternGF": [
+   "GLM.LeechShellCount.gfOne"
+  ],
+  "GLM.LeechShellCount.pick": [
+   "GLM.LeechShellCount.unitArr"
+  ],
+  "GLM.LeechShellCount.powArr": [
+   "GLM.LeechShellCount.mulArr"
+  ],
+  "GLM.LeechShellCount.powTab": [
+   "GLM.LeechShellCount.mulArr"
+  ],
+  "GLM.LeechShellCount.prod_pattern": [
+   "GLM.LeechShellCount.gfOne"
+  ],
+  "GLM.LeechShellCount.rep_mul": [
+   "GLM.LeechShellCount.GF",
+   "GLM.LeechShellCount.Rep",
+   "GLM.LeechShellCount.idx_lt",
+   "GLM.LeechShellCount.mulArr",
+   "GLM.LeechShellCount.mul_coeff",
+   "GLM.LeechShellCount.ofFn_getElem!",
+   "GLM.LeechShellCount.sum_range_list"
+  ],
+  "GLM.LeechShellCount.rep_one": [
+   "GLM.LeechShellCount.Rep",
+   "GLM.LeechShellCount.cls",
+   "GLM.LeechShellCount.expo",
+   "GLM.LeechShellCount.gfOne",
+   "GLM.LeechShellCount.idx_lt",
+   "GLM.LeechShellCount.ofFn_getElem!",
+   "GLM.LeechShellCount.oneArr"
+  ],
+  "GLM.LeechShellCount.rep_pow": [
+   "GLM.LeechShellCount.GF",
+   "GLM.LeechShellCount.Rep",
+   "GLM.LeechShellCount.idx_lt",
+   "GLM.LeechShellCount.ofFn_getElem!",
+   "GLM.LeechShellCount.powArr",
+   "GLM.LeechShellCount.rep_mul"
+  ],
+  "GLM.LeechShellCount.rep_powTab": [
+   "GLM.LeechShellCount.GF",
+   "GLM.LeechShellCount.Rep",
+   "GLM.LeechShellCount.pick",
+   "GLM.LeechShellCount.powTab",
+   "GLM.LeechShellCount.rep_mul",
+   "GLM.LeechShellCount.rep_unit"
+  ],
+  "GLM.LeechShellCount.rep_unit": [
+   "GLM.LeechShellCount.Rep",
+   "GLM.LeechShellCount.rep_one",
+   "GLM.LeechShellCount.rep_pow",
+   "GLM.LeechShellCount.unitArr"
+  ],
+  "GLM.LeechShellCount.shellArr": [
+   "GLM.LeechShellCount.patternArr"
+  ],
+  "GLM.LeechShellCount.shellArr_correct": [
+   "GLM.LeechShellCount.patternArr_eq",
+   "GLM.LeechShellCount.shellArr",
+   "GLM.LeechShellCount.shell_card_gf",
+   "GLM.LeechShells.IsLeech",
+   "GLM.normSq"
+  ],
+  "GLM.LeechShellCount.shellCount_correct": [
+   "GLM.LeechShellCount.shellFast_correct",
+   "GLM.LeechShellCount.shellFast_eq_shellCount",
+   "GLM.LeechShells.IsLeech",
+   "GLM.normSq"
+  ],
+  "GLM.LeechShellCount.shellFast": [
+   "GLM.LeechShellCount.coeffAt",
+   "GLM.LeechShellCount.oneArr",
+   "GLM.LeechShellCount.pick",
+   "GLM.LeechShellCount.powTab"
+  ],
+  "GLM.LeechShellCount.shellFast_correct": [
+   "GLM.LeechShellCount.shellFast",
+   "GLM.LeechShellCount.shellFast_term",
+   "GLM.LeechShellCount.shell_card_gf",
+   "GLM.LeechShells.IsLeech",
+   "GLM.normSq"
+  ],
+  "GLM.LeechShellCount.shellFast_eq_shellCount": [
+   "GLM.LeechShellCount.shellFast"
+  ],
+  "GLM.LeechShellCount.shellFast_term": [
+   "GLM.LeechShellCount.coeffAt",
+   "GLM.LeechShellCount.coeffAt_rep",
+   "GLM.LeechShellCount.oneArr",
+   "GLM.LeechShellCount.patternGF",
+   "GLM.LeechShellCount.pick",
+   "GLM.LeechShellCount.powTab",
+   "GLM.LeechShellCount.rep_one",
+   "GLM.LeechShellCount.rep_powTab"
+  ],
+  "GLM.LeechShellCount.shellFast_values": [
+   "GLM.LeechShellCount.shellFast"
+  ],
+  "GLM.LeechShellCount.shellSet": [
+   "GLM.LeechShells.IsLeech",
+   "GLM.normSq"
+  ],
+  "GLM.LeechShellCount.shellSet_eq": [
+   "GLM.LeechShellCount.bound_of_normSq",
+   "GLM.LeechShellCount.shellSet",
+   "GLM.LeechShells.IsLeech",
+   "GLM.normSq"
+  ],
+  "GLM.LeechShellCount.shell_card_gf": [
+   "GLM.LeechShellCount.card_fib",
+   "GLM.LeechShellCount.card_shellSet",
+   "GLM.LeechShellCount.patternGF",
+   "GLM.LeechShellCount.shellSet_eq",
+   "GLM.LeechShellCount.sum_codewords",
+   "GLM.LeechShells.IsLeech",
+   "GLM.normSq"
+  ],
+  "GLM.LeechShellCount.sum_by_weight": [],
+  "GLM.LeechShellCount.sum_codewords": [
+   "GLM.Golay24.codewords",
+   "GLM.Golay24.golay_weight_mem",
+   "GLM.LeechShellCount.sum_by_weight"
+  ],
+  "GLM.LeechShellCount.sum_range_list": [],
+  "GLM.LeechShellCount.unitArr": [],
+  "GLM.LeechShellCount.vecSet": [
+   "GLM.LeechShellCount.cls"
+  ],
+  "GLM.LeechShellCount.vexpo": [
+   "GLM.LeechShellCount.expo"
+  ],
+  "GLM.LeechShellCount.vexpo_eq": [
+   "GLM.LeechShellCount.expo",
+   "GLM.LeechShellCount.vexpo",
+   "GLM.normSq"
+  ],
+  "GLM.LeechShells.IsLeech": [
+   "GLM.Golay24.IsCodeword"
+  ],
+  "GLM.LeechShells.minimal_even_support": [
+   "GLM.Golay24.IsCodeword",
+   "GLM.LeechShells.IsLeech",
+   "GLM.LeechShells.normSq",
+   "GLM.LeechShells.support"
+  ],
+  "GLM.LeechShells.minimal_odd_pattern": [
+   "GLM.LeechShells.IsLeech",
+   "GLM.LeechShells.normSq"
+  ],
+  "GLM.LeechShells.normSq": [],
+  "GLM.LeechShells.support": [],
   "GLM.Lightspeed.Dim": [],
   "GLM.Lightspeed.NA": [],
   "GLM.Lightspeed.NA_pos": [
@@ -16113,6 +16809,293 @@
   "GLM.LogBucket.strict_order_preserved_by_scaling": [
    "GLM.LogBucket.distSq",
    "GLM.LogBucket.distSq_smul"
+  ],
+  "GLM.LorentzImproper.IsProperOrtho": [
+   "GLM.LorentzPlane.IsLorentz"
+  ],
+  "GLM.LorentzImproper.crossEta": [],
+  "GLM.LorentzImproper.det_eta": [
+   "GLM.LorentzPlane.eta"
+  ],
+  "GLM.LorentzImproper.det_parity": [
+   "GLM.LorentzImproper.parity"
+  ],
+  "GLM.LorentzImproper.det_reflect": [
+   "GLM.LorentzImproper.reflect"
+  ],
+  "GLM.LorentzImproper.det_timeRev": [
+   "GLM.LorentzImproper.timeRev"
+  ],
+  "GLM.LorentzImproper.householder": [],
+  "GLM.LorentzImproper.householder_det": [
+   "GLM.LorentzImproper.householder"
+  ],
+  "GLM.LorentzImproper.householder_fixes": [
+   "GLM.LorentzImproper.householder"
+  ],
+  "GLM.LorentzImproper.householder_flips": [
+   "GLM.LorentzImproper.householder"
+  ],
+  "GLM.LorentzImproper.householder_lorentz": [
+   "GLM.LorentzImproper.householder",
+   "GLM.LorentzPlane.IsLorentz",
+   "GLM.LorentzPlane.eta"
+  ],
+  "GLM.LorentzImproper.lorentz_det_sq": [
+   "GLM.LorentzImproper.det_eta",
+   "GLM.LorentzPlane.IsLorentz"
+  ],
+  "GLM.LorentzImproper.lorentz_four_components": [
+   "GLM.LorentzImproper.IsProperOrtho",
+   "GLM.LorentzImproper.det_parity",
+   "GLM.LorentzImproper.det_timeRev",
+   "GLM.LorentzImproper.lorentz_det_sq",
+   "GLM.LorentzImproper.lorentz_time_ne_zero",
+   "GLM.LorentzImproper.mul_parity_00",
+   "GLM.LorentzImproper.mul_timeRev_00",
+   "GLM.LorentzImproper.parity_mul_self",
+   "GLM.LorentzImproper.timeRev_mul_self",
+   "GLM.LorentzPlane.IsLorentz"
+  ],
+  "GLM.LorentzImproper.lorentz_time_ne_zero": [
+   "GLM.LorentzImproper.lorentz_time_sq",
+   "GLM.LorentzPlane.IsLorentz"
+  ],
+  "GLM.LorentzImproper.lorentz_time_sq": [
+   "GLM.LorentzPlane.IsLorentz",
+   "GLM.LorentzPlane.eta"
+  ],
+  "GLM.LorentzImproper.mul_parity_00": [
+   "GLM.LorentzImproper.parity"
+  ],
+  "GLM.LorentzImproper.mul_timeRev_00": [
+   "GLM.LorentzImproper.timeRev"
+  ],
+  "GLM.LorentzImproper.parity": [],
+  "GLM.LorentzImproper.parity_lorentz": [
+   "GLM.LorentzImproper.parity",
+   "GLM.LorentzPlane.IsLorentz",
+   "GLM.LorentzPlane.eta"
+  ],
+  "GLM.LorentzImproper.parity_mul_self": [
+   "GLM.LorentzImproper.parity"
+  ],
+  "GLM.LorentzImproper.plane_partner": [
+   "GLM.LorentzImproper.crossEta",
+   "GLM.LorentzImproper.householder",
+   "GLM.LorentzImproper.householder_det",
+   "GLM.LorentzImproper.householder_fixes",
+   "GLM.LorentzImproper.householder_flips",
+   "GLM.LorentzImproper.householder_lorentz",
+   "GLM.LorentzImproper.lorentz_det_sq",
+   "GLM.LorentzPlane.IsLorentz"
+  ],
+  "GLM.LorentzImproper.reflect": [],
+  "GLM.LorentzImproper.reflect_eq": [
+   "GLM.LorentzImproper.parity",
+   "GLM.LorentzImproper.reflect",
+   "GLM.LorentzPlane.rot"
+  ],
+  "GLM.LorentzImproper.reflect_lorentz": [
+   "GLM.LorentzImproper.parity_lorentz",
+   "GLM.LorentzImproper.reflect",
+   "GLM.LorentzImproper.reflect_eq",
+   "GLM.LorentzPlane.IsLorentz",
+   "GLM.LorentzPlane.lorentz_mul",
+   "GLM.LorentzPlane.rot_lorentz"
+  ],
+  "GLM.LorentzImproper.reflection_agrees_on_plane": [
+   "GLM.LorentzImproper.parity"
+  ],
+  "GLM.LorentzImproper.timeRev": [],
+  "GLM.LorentzImproper.timeRev_flips_time": [
+   "GLM.LorentzImproper.timeRev"
+  ],
+  "GLM.LorentzImproper.timeRev_lorentz": [
+   "GLM.LorentzImproper.timeRev",
+   "GLM.LorentzPlane.IsLorentz",
+   "GLM.LorentzPlane.eta"
+  ],
+  "GLM.LorentzImproper.timeRev_mul_self": [
+   "GLM.LorentzImproper.timeRev"
+  ],
+  "GLM.LorentzPlane.IsLorentz": [
+   "GLM.LorentzPlane.eta"
+  ],
+  "GLM.LorentzPlane.boostTo": [],
+  "GLM.LorentzPlane.boostTo_lorentz": [
+   "GLM.LorentzPlane.IsLorentz",
+   "GLM.LorentzPlane.boostTo",
+   "GLM.LorentzPlane.eta",
+   "GLM.LorentzPlane.minkowski"
+  ],
+  "GLM.LorentzPlane.boostTo_rest": [
+   "GLM.LorentzPlane.boostTo",
+   "GLM.LorentzPlane.rest"
+  ],
+  "GLM.LorentzPlane.boostTo_symm": [
+   "GLM.LorentzPlane.boostTo"
+  ],
+  "GLM.LorentzPlane.boostX": [
+   "GLM.LorentzPlane.boostXOf",
+   "GLM.LorentzPlane.ca",
+   "GLM.LorentzPlane.sb"
+  ],
+  "GLM.LorentzPlane.boostXOf": [],
+  "GLM.LorentzPlane.boostXOf_lorentz": [
+   "GLM.LorentzPlane.IsLorentz",
+   "GLM.LorentzPlane.boostXOf",
+   "GLM.LorentzPlane.eta"
+  ],
+  "GLM.LorentzPlane.boostX_lorentz": [
+   "GLM.LorentzPlane.IsLorentz",
+   "GLM.LorentzPlane.boostX",
+   "GLM.LorentzPlane.boostXOf_lorentz",
+   "GLM.LorentzPlane.ca_sq_sub_sb_sq"
+  ],
+  "GLM.LorentzPlane.boostY": [
+   "GLM.LorentzPlane.boostYOf",
+   "GLM.LorentzPlane.ca",
+   "GLM.LorentzPlane.sb"
+  ],
+  "GLM.LorentzPlane.boostYOf": [],
+  "GLM.LorentzPlane.boostYOf_lorentz": [
+   "GLM.LorentzPlane.IsLorentz",
+   "GLM.LorentzPlane.boostYOf",
+   "GLM.LorentzPlane.eta"
+  ],
+  "GLM.LorentzPlane.boostY_lorentz": [
+   "GLM.LorentzPlane.IsLorentz",
+   "GLM.LorentzPlane.boostY",
+   "GLM.LorentzPlane.boostYOf_lorentz",
+   "GLM.LorentzPlane.ca_sq_sub_sb_sq"
+  ],
+  "GLM.LorentzPlane.ca": [],
+  "GLM.LorentzPlane.ca_sq_sub_sb_sq": [
+   "GLM.LorentzPlane.ca",
+   "GLM.LorentzPlane.sb"
+  ],
+  "GLM.LorentzPlane.eta": [],
+  "GLM.LorentzPlane.lorentz_mul": [
+   "GLM.LorentzPlane.IsLorentz"
+  ],
+  "GLM.LorentzPlane.minkowski": [],
+  "GLM.LorentzPlane.minkowski_eta": [
+   "GLM.LorentzPlane.eta",
+   "GLM.LorentzPlane.minkowski"
+  ],
+  "GLM.LorentzPlane.minkowski_preserved": [
+   "GLM.LorentzPlane.IsLorentz",
+   "GLM.LorentzPlane.minkowski",
+   "GLM.LorentzPlane.minkowski_eta"
+  ],
+  "GLM.LorentzPlane.rest": [],
+  "GLM.LorentzPlane.rot": [],
+  "GLM.LorentzPlane.rot_lorentz": [
+   "GLM.LorentzPlane.IsLorentz",
+   "GLM.LorentzPlane.eta",
+   "GLM.LorentzPlane.rot"
+  ],
+  "GLM.LorentzPlane.sb": [],
+  "GLM.LorentzPlane.thomas": [
+   "GLM.LorentzPlane.boostX",
+   "GLM.LorentzPlane.boostY"
+  ],
+  "GLM.LorentzPlane.thomasBoost": [],
+  "GLM.LorentzPlane.thomasCos": [],
+  "GLM.LorentzPlane.thomasSin": [],
+  "GLM.LorentzPlane.thomas_apply_rest": [
+   "GLM.LorentzPlane.boostTo_rest",
+   "GLM.LorentzPlane.rest",
+   "GLM.LorentzPlane.thomas",
+   "GLM.LorentzPlane.thomasBoost",
+   "GLM.LorentzPlane.thomas_eq"
+  ],
+  "GLM.LorentzPlane.thomas_eq": [
+   "GLM.LorentzPlane.boostTo",
+   "GLM.LorentzPlane.boostX",
+   "GLM.LorentzPlane.boostXOf",
+   "GLM.LorentzPlane.boostY",
+   "GLM.LorentzPlane.boostYOf",
+   "GLM.LorentzPlane.ca",
+   "GLM.LorentzPlane.rot",
+   "GLM.LorentzPlane.sb",
+   "GLM.LorentzPlane.thomas",
+   "GLM.LorentzPlane.thomasBoost",
+   "GLM.LorentzPlane.thomasCos",
+   "GLM.LorentzPlane.thomasSin"
+  ],
+  "GLM.LorentzPlane.thomas_lorentz": [
+   "GLM.LorentzPlane.IsLorentz",
+   "GLM.LorentzPlane.boostX_lorentz",
+   "GLM.LorentzPlane.boostY_lorentz",
+   "GLM.LorentzPlane.lorentz_mul",
+   "GLM.LorentzPlane.thomas"
+  ],
+  "GLM.LorentzPlane.thomas_not_symm": [
+   "GLM.LorentzPlane.boostX",
+   "GLM.LorentzPlane.boostXOf",
+   "GLM.LorentzPlane.boostY",
+   "GLM.LorentzPlane.boostYOf",
+   "GLM.LorentzPlane.ca",
+   "GLM.LorentzPlane.sb",
+   "GLM.LorentzPlane.thomas"
+  ],
+  "GLM.LorentzPlane.thomas_rotation_ne_one": [
+   "GLM.LorentzPlane.rot",
+   "GLM.LorentzPlane.thomasCos",
+   "GLM.LorentzPlane.thomasSin"
+  ],
+  "GLM.LorentzPlane.thomas_wigner": [
+   "GLM.LorentzPlane.rest",
+   "GLM.LorentzPlane.rot",
+   "GLM.LorentzPlane.thomas",
+   "GLM.LorentzPlane.thomas_apply_rest"
+  ],
+  "GLM.LorentzUnits.IsConformal": [
+   "GLM.LorentzPlane.eta"
+  ],
+  "GLM.LorentzUnits.conformal_det_sign": [
+   "GLM.LorentzImproper.lorentz_det_sq",
+   "GLM.LorentzPlane.IsLorentz",
+   "GLM.LorentzUnits.det_smul_three"
+  ],
+  "GLM.LorentzUnits.conformal_eight": [
+   "GLM.LorentzImproper.IsProperOrtho",
+   "GLM.LorentzImproper.lorentz_four_components",
+   "GLM.LorentzImproper.parity",
+   "GLM.LorentzImproper.timeRev",
+   "GLM.LorentzUnits.IsConformal",
+   "GLM.LorentzUnits.conformal_split"
+  ],
+  "GLM.LorentzUnits.conformal_ratio": [
+   "GLM.LorentzPlane.eta",
+   "GLM.LorentzUnits.IsConformal"
+  ],
+  "GLM.LorentzUnits.conformal_split": [
+   "GLM.LorentzPlane.IsLorentz",
+   "GLM.LorentzUnits.IsConformal"
+  ],
+  "GLM.LorentzUnits.conformal_time_sign": [],
+  "GLM.LorentzUnits.det_smul_three": [],
+  "GLM.LorentzUnits.scaled_plane_partner": [
+   "GLM.LorentzImproper.crossEta",
+   "GLM.LorentzImproper.householder",
+   "GLM.LorentzImproper.plane_partner",
+   "GLM.LorentzPlane.IsLorentz",
+   "GLM.LorentzUnits.det_smul_three"
+  ],
+  "GLM.LorentzUnits.smul_lorentz_conformal": [
+   "GLM.LorentzPlane.IsLorentz",
+   "GLM.LorentzUnits.IsConformal"
+  ],
+  "GLM.LorentzUnits.two_parity_conformal": [
+   "GLM.LorentzImproper.det_parity",
+   "GLM.LorentzImproper.parity",
+   "GLM.LorentzImproper.parity_lorentz",
+   "GLM.LorentzUnits.IsConformal",
+   "GLM.LorentzUnits.det_smul_three",
+   "GLM.LorentzUnits.smul_lorentz_conformal"
   ],
   "GLM.LorentzianEvidence.agree_on_iff": [
    "GLM.LorentzianEvidence.agree_on_iff_symmDiff"
@@ -21084,6 +22067,94 @@
   "GLM.Relay.take_prefix_take": [],
   "GLM.Relay.window": [
    "GLM.Relay.Plan"
+  ],
+  "GLM.ResumedDialogue.State": [],
+  "GLM.ResumedDialogue.State.init": [
+   "GLM.ResumedDialogue.State"
+  ],
+  "GLM.ResumedDialogue.Turn": [],
+  "GLM.ResumedDialogue.Turn.isUnrelated": [
+   "GLM.ResumedDialogue.Turn"
+  ],
+  "GLM.ResumedDialogue.agrees_without_unrelated": [
+   "GLM.ResumedDialogue.Turn",
+   "GLM.ResumedDialogue.Turn.isUnrelated",
+   "GLM.ResumedDialogue.run",
+   "GLM.ResumedDialogue.runOld",
+   "GLM.ResumedDialogue.step",
+   "GLM.ResumedDialogue.stepOld"
+  ],
+  "GLM.ResumedDialogue.foldl_strip": [
+   "GLM.ResumedDialogue.State",
+   "GLM.ResumedDialogue.Turn",
+   "GLM.ResumedDialogue.Turn.isUnrelated",
+   "GLM.ResumedDialogue.step",
+   "GLM.ResumedDialogue.strip"
+  ],
+  "GLM.ResumedDialogue.newest_supersedes": [
+   "GLM.ResumedDialogue.run"
+  ],
+  "GLM.ResumedDialogue.old_rule_drops": [
+   "GLM.ResumedDialogue.runOld"
+  ],
+  "GLM.ResumedDialogue.reply_closes": [
+   "GLM.ResumedDialogue.Turn.isUnrelated",
+   "GLM.ResumedDialogue.run",
+   "GLM.ResumedDialogue.run_strip",
+   "GLM.ResumedDialogue.strip"
+  ],
+  "GLM.ResumedDialogue.resumed_least": [
+   "GLM.AdversarialDialogue.adversary_least",
+   "GLM.NearestQuestion.HeadSet",
+   "GLM.ResumedDialogue.Turn",
+   "GLM.ResumedDialogue.run",
+   "GLM.TimedQuestion.after"
+  ],
+  "GLM.ResumedDialogue.resumed_live_eq": [
+   "GLM.ResumedDialogue.Turn",
+   "GLM.ResumedDialogue.run",
+   "GLM.ResumedDialogue.run_strip",
+   "GLM.ResumedDialogue.strip",
+   "GLM.TimedQuestion.after"
+  ],
+  "GLM.ResumedDialogue.resumed_reads": [
+   "GLM.ResumedDialogue.run"
+  ],
+  "GLM.ResumedDialogue.run": [
+   "GLM.ResumedDialogue.State",
+   "GLM.ResumedDialogue.State.init",
+   "GLM.ResumedDialogue.Turn",
+   "GLM.ResumedDialogue.step"
+  ],
+  "GLM.ResumedDialogue.runOld": [
+   "GLM.ResumedDialogue.State",
+   "GLM.ResumedDialogue.State.init",
+   "GLM.ResumedDialogue.Turn",
+   "GLM.ResumedDialogue.stepOld"
+  ],
+  "GLM.ResumedDialogue.run_strip": [
+   "GLM.ResumedDialogue.State.init",
+   "GLM.ResumedDialogue.Turn",
+   "GLM.ResumedDialogue.foldl_strip",
+   "GLM.ResumedDialogue.run",
+   "GLM.ResumedDialogue.strip"
+  ],
+  "GLM.ResumedDialogue.run_unrelated": [
+   "GLM.ResumedDialogue.Turn",
+   "GLM.ResumedDialogue.run",
+   "GLM.ResumedDialogue.step"
+  ],
+  "GLM.ResumedDialogue.step": [
+   "GLM.ResumedDialogue.State",
+   "GLM.ResumedDialogue.Turn"
+  ],
+  "GLM.ResumedDialogue.stepOld": [
+   "GLM.ResumedDialogue.State",
+   "GLM.ResumedDialogue.Turn",
+   "GLM.ResumedDialogue.step"
+  ],
+  "GLM.ResumedDialogue.strip": [
+   "GLM.ResumedDialogue.Turn"
   ],
   "GLM.Retrieval.Entry": [],
   "GLM.Retrieval.Prec": [
@@ -37062,6 +38133,7 @@
   "GLM.SpatialArithmetic.jump_traverses_iff_coprime": [
    "GLM.SpatialArithmetic.jump_orbit_card"
   ],
+  "GLM.SpatialArithmetic.leftToRight": [],
   "GLM.SpatialArithmetic.natural_add_identity": [
    "GLM.SpatialArithmetic.baseNodes",
    "GLM.SpatialArithmetic.nodeCount"
@@ -37088,10 +38160,18 @@
   "GLM.SpatialArithmetic.operatorCode_injective": [
    "GLM.SpatialArithmetic.operatorCode"
   ],
+  "GLM.SpatialArithmetic.ratioMultipliers": [],
+  "GLM.SpatialArithmetic.ratioMultipliers_nodup": [],
+  "GLM.SpatialArithmetic.ratioMultipliers_ordered": [],
+  "GLM.SpatialArithmetic.readings_separate": [
+   "GLM.SpatialArithmetic.leftToRight",
+   "GLM.SpatialArithmetic.twoPass"
+  ],
   "GLM.SpatialArithmetic.sin_pi_div_pos": [],
   "GLM.SpatialArithmetic.subCycle_count": [
    "GLM.SpatialArithmetic.coprime_half_count"
   ],
+  "GLM.SpatialArithmetic.twoPass": [],
   "GLM.SpatialArithmetic.two_mul_lt_of_coprime": [],
   "GLM.Spin.SamePlane": [],
   "GLM.Spin.collectedCount": [],
@@ -37315,6 +38395,101 @@
   ],
   "GLM.Stability.sq_dist_sub_sq_dist_add": [],
   "GLM.Stability.two_mul_add_two_mul_le_of_sq": [],
+  "GLM.StackedDialogue.State": [],
+  "GLM.StackedDialogue.State.init": [
+   "GLM.StackedDialogue.State"
+  ],
+  "GLM.StackedDialogue.age": [],
+  "GLM.StackedDialogue.age_iter_ge": [
+   "GLM.StackedDialogue.age",
+   "GLM.StackedDialogue.age_mem"
+  ],
+  "GLM.StackedDialogue.age_mem": [
+   "GLM.StackedDialogue.age"
+  ],
+  "GLM.StackedDialogue.bound": [
+   "GLM.StackedDialogue.State"
+  ],
+  "GLM.StackedDialogue.bound_fits": [
+   "GLM.StackedDialogue.State",
+   "GLM.StackedDialogue.bound"
+  ],
+  "GLM.StackedDialogue.bound_newest": [
+   "GLM.StackedDialogue.State",
+   "GLM.StackedDialogue.bound"
+  ],
+  "GLM.StackedDialogue.findIdx_bound": [
+   "GLM.StackedDialogue.State",
+   "GLM.StackedDialogue.bound"
+  ],
+  "GLM.StackedDialogue.findIdx_of_bound": [
+   "GLM.StackedDialogue.State",
+   "GLM.StackedDialogue.bound",
+   "GLM.StackedDialogue.bound_fits"
+  ],
+  "GLM.StackedDialogue.newest_fit_agrees": [
+   "GLM.StackedDialogue.State",
+   "GLM.StackedDialogue.bound"
+  ],
+  "GLM.StackedDialogue.older_answered": [
+   "GLM.StackedDialogue.State.init",
+   "GLM.StackedDialogue.run",
+   "GLM.StackedDialogue.step"
+  ],
+  "GLM.StackedDialogue.reply_closes_one": [
+   "GLM.StackedDialogue.State",
+   "GLM.StackedDialogue.bound",
+   "GLM.StackedDialogue.findIdx_of_bound",
+   "GLM.StackedDialogue.reply_erases",
+   "GLM.StackedDialogue.step"
+  ],
+  "GLM.StackedDialogue.reply_erases": [
+   "GLM.StackedDialogue.State",
+   "GLM.StackedDialogue.step"
+  ],
+  "GLM.StackedDialogue.reply_reads": [
+   "GLM.StackedDialogue.State",
+   "GLM.StackedDialogue.bound",
+   "GLM.StackedDialogue.findIdx_bound",
+   "GLM.StackedDialogue.findIdx_of_bound",
+   "GLM.StackedDialogue.step"
+  ],
+  "GLM.StackedDialogue.resumed_rule_loses": [
+   "GLM.ResumedDialogue.run"
+  ],
+  "GLM.StackedDialogue.run": [
+   "GLM.ResumedDialogue.Turn",
+   "GLM.StackedDialogue.State",
+   "GLM.StackedDialogue.State.init",
+   "GLM.StackedDialogue.step"
+  ],
+  "GLM.StackedDialogue.stacked_least": [
+   "GLM.AdversarialDialogue.adversary_least",
+   "GLM.NearestQuestion.HeadSet",
+   "GLM.ResumedDialogue.Turn",
+   "GLM.StackedDialogue.run",
+   "GLM.TimedQuestion.after"
+  ],
+  "GLM.StackedDialogue.step": [
+   "GLM.ResumedDialogue.Turn",
+   "GLM.StackedDialogue.State",
+   "GLM.StackedDialogue.age"
+  ],
+  "GLM.StackedDialogue.unfit_unread": [
+   "GLM.StackedDialogue.State",
+   "GLM.StackedDialogue.bound",
+   "GLM.StackedDialogue.step"
+  ],
+  "GLM.StackedDialogue.unrelated_within_window": [
+   "GLM.StackedDialogue.State",
+   "GLM.StackedDialogue.age",
+   "GLM.StackedDialogue.step"
+  ],
+  "GLM.StackedDialogue.window_closes": [
+   "GLM.StackedDialogue.age",
+   "GLM.StackedDialogue.age_iter_ge",
+   "GLM.StackedDialogue.age_mem"
+  ],
   "GLM.StepCost.GradedCost": [],
   "GLM.StepCost.GradedCost.total": [
    "GLM.StepCost.GradedCost"
@@ -38857,6 +40032,35 @@
    "GLM.Wheel.assertion",
    "GLM.Wheel.ring"
   ],
+  "GLM.WobbleBits.binary_cliff_end": [
+   "GLM.Reversible.flipCount",
+   "GLM.Reversible.flipCount_allones"
+  ],
+  "GLM.WobbleBits.binary_cliff_inside": [
+   "GLM.Reversible.flipCount",
+   "GLM.Reversible.flipCount_even",
+   "GLM.Reversible.flipCount_odd"
+  ],
+  "GLM.WobbleBits.binary_cycle_total": [
+   "GLM.Reversible.flipCount",
+   "GLM.Reversible.sum_flipCount"
+  ],
+  "GLM.WobbleBits.binary_cycle_total_24": [
+   "GLM.Reversible.flipCount"
+  ],
+  "GLM.WobbleBits.carryCount": [],
+  "GLM.WobbleBits.delta_sigma_bound": [],
+  "GLM.WobbleBits.delta_sigma_residue": [],
+  "GLM.WobbleBits.gray_distance_one": [
+   "GLM.GrayJump.d2",
+   "GLM.GrayJump.d2_succ"
+  ],
+  "GLM.WobbleBits.gray_step_one": [
+   "GLM.Reversible.gray",
+   "GLM.Reversible.gray_single_bit"
+  ],
+  "GLM.WobbleBits.residue": [],
+  "GLM.WobbleBits.residue_lt": [],
   "GLM.Y": [],
   "GLM.Y_gt_quarter": [
    "GLM.Y",

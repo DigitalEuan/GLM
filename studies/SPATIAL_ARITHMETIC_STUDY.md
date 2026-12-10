@@ -1,0 +1,168 @@
+# Spatial Arithmetic — the encoding, the operator channel and the precedence claim
+
+## Tier 0 — the coarse read
+
+**Question.** Does the supplied item `spatial_arithmetic_study` help the GLM as it offers, once its tests pass, its finite claims are proved in Lean and its help is measured?
+
+**Verdict.** measured: six marks are read in §9 — I1 to I4 met, I5 written and statically checked with its build record owed, I6 read on the declared scope and not claimed — the review cut two of §4's declarations, the flat copy of the Cube surface layer is retired so that every Lean name has one definition, and the help is zero.
+
+**Deciding figure.** 41 of 41 round trips, 16 of 16 interior reads, and 9 of 9 expressions agreeing while the left-to-right control separates 3.
+
+**Recomputed by.** (hand-written argument; nothing to recompute)
+
+*Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+---
+
+*Created 7 December 2026 by `python3 -m glm_universal.intake scaffold spatial_arithmetic_study` (directive D22). Every passage still marked as to be written is filled in, and the marks of §3 fixed, before any code of the round exists; the intake's measured gate refuses the study while any is left.*
+
+## 0. What this document is
+
+A **pre-registration** for the intake of one supplied item. Not yet measured: no mark has been taken, and no module of the round exists. The marks of §3 are fixed here, before the code that reads them; the baseline in §8 is taken from the item as supplied, in a scratch copy, so that nothing of it is altered to read it.
+
+The item is [`source_material/ToDo/spatial_arithmetic_study`](../source_material/ToDo/spatial_arithmetic_study) (kind: full study, 14 MB); its record is `spatial_arithmetic_study` in [`source_material/INTAKE.yaml`](../source_material/INTAKE.yaml), where it stands at *triaged*.
+
+*Created 7 December 2026 by `python3 -m glm_universal.intake scaffold spatial_arithmetic_study` (directive D22); its sections filled and its marks fixed the same day, before any code of this round.*
+
+## 1. What the item offers, and what is taken from it
+
+Spatial Arithmetic: computing with 3D geometric relationships, with its ARC-AGI part and paper
+
+The arithmetic core is one script, `experiments/spatial_arithmetic_final.py` (28 KB), which carries both the engine and the item's own tests. Four claims are taken, each quoted from the README or read off the script:
+
+* **(a) operand encoding.** A number is a non-planar unit-distance cycle; `encode_operand` gives it `n = 2|v| + 4` nodes, `+1` when the value is negative, and `decode_operand` returns `±((n − 4) // 2)`, the sign from the parity of `n − 4`. The README states the decode as `value = ±((nodes - 4) / 2)` and gives the table `+5 → 14`, `−3 → 11`, `0 → 4`.
+* **(b) the operator channel.** `OPCODE_TABLE` reads the distance between two shapes, as a ratio to the larger radius and rounded to an integer, into one of four operations: `3 → MULTIPLY`, `4 → ADD`, `5 → SUBTRACT`, `6 → DIVIDE`.
+* **(c) precedence.** `observe_expression` decodes every operand and opcode, then evaluates in two passes (multipliers 3 and 6 first, then 4 and 5). The README justifies this by placement: "By placing MULTIPLY closer than ADD, `3 + 4 × 5` naturally evaluates as `3 + (4 × 5) = 23`".
+* **(d) exactness.** Division returns `Fraction`, "exact rational arithmetic with no floating-point error".
+
+Its stated figures are taken as claims to check, not as evidence: parity 42/42, the unsigned pipeline 1452/1452, the signed pipeline 768/768, expressions 9/9.
+
+**Left for another round.** The `ARC_AGI/04` corpus (361 files of encodings, tables and benchmark data), `PAPER.html`, `demo.html`, `STUDY.md`'s survey of what is not yet built, and the superseded scripts `spatial_arithmetic_v2.py` to `v4.py` — none of them changes the four claims above, and the item's own file list marks them as earlier versions or a separate programme. `ubp_eml_alu_sovereign.py` and the `aristotle/` folders are likewise left: they are the engine the encoding came from, not the claim taken.
+
+## 2. The questions
+
+* **Q1.** Do the item's own tests pass where it stands, and is the figure it prints its own (§8)?
+* **Q2.** Is the encoding of (a) a bijection between the integers of a declared range and the node counts it gives them — and is the decode its left inverse on every one?
+* **Q3.** What carries the operation: the geometry, or an integer read off it? The channel is `round(d / radius)` into a four-entry table, so the question is what happens to the reading as the ratio moves, and where the precedence of (c) is decided.
+* **Q4.** Does taking it into the GLM help, on a figure measured against the GLM without it, and does any of it pay its way as a surface?
+* **Q5.** Are its finite and arithmetical claims proved in Lean (§5)?
+
+## 3. The marks, declared before the code
+
+| Mark | What is measured | Met when |
+|---|---|---|
+| I1 | the item's own tests | `experiments/spatial_arithmetic_final.py` exits 0 in a scratch copy, reporting 0 failures, the counts being the run's own and not the README's |
+| I2 | the encoding is a bijection | over the declared range −20 to 20 (41 values), `n(v) = 2\|v\| + 4 + [v < 0]` is injective and `±((n − 4) // 2)` is its left inverse on all 41, checked in integer arithmetic only (D7) and written independently of the item's script |
+| I3 | the operator channel is one integer, read at a threshold | the reading is unchanged while the ratio stays inside `(m − ½, m + ½)` for the table's `m`, and no round returns a multiplier outside {3, 4, 5, 6} when the ratio is held within ½ of one of them; declared as the check that the channel carries one integer and not a continuum |
+| I4 | precedence is the table's, not the arrangement's | the nine declared expressions agree with exact `Fraction` arithmetic under standard precedence on all nine, and the precedence pass depends only on the decoded multipliers — a scene rebuilt with the same multipliers in the same order and different distances gives the same answer, which is the control |
+| I5 | the Lean obligations of §5 | every file is in the build, imported by `AxiomAuditAll.lean`, and the build record of `scripts/rebuild_lean.sh` matches it and every file it imports; the stages may pass under `intake lean-defer` if the owner defers the build |
+| I6 | no regression, and the help | the package's tests pass after the round; the help is stated as the figure I3 and I4 give, with the control of §4 — if no surface pays its way, the round records that and installs nothing, which is a result and not a failure to reach one |
+
+## 4. Controls
+
+* **The GLM without the item.** The same nine expressions evaluated in the package's own `Fraction` arithmetic under standard precedence. It is the reference the item's answers are compared against in I4, and it is computed without any geometry.
+* **The geometry removed.** The same expressions evaluated from the decoded labels and multipliers alone — no shapes, no distances, no rounding. If the item's answers and these agree on all nine, the geometry carried no information the labels did not; the control does not decide whether the encoding is *valid*, only whether it is *load-bearing* for the answer.
+* **The arrangement permuted.** A scene built with the same multipliers in the same order but different gap distances (within ½ of each multiplier) must give the same answer. This is the control I4 names: it separates the table from the placement.
+* **The threshold off by half.** Ratios moved to `m ± ½` are the boundary; moved to `m ± ½ ± ε` they fall to a neighbouring multiplier. The round reports which side each declared perturbation lands, rather than asserting robustness it has not measured.
+
+## 5. Lean obligations
+
+One file, `RequestProject/GLM/SpatialArithmetic.lean`, imported by `AxiomAuditAll.lean`, stating the two claims that are finite and arithmetical. The file was already in the tree, and it already carries the encoding — `nodeCount`, `decodeNodeCount`, `nodeCount_roundtrip` and `nodeCount_injective` — because an earlier round formalised the same codec from the two archive scripts the item was built on; this round adds the section that reads the *final* script's table, and records one step of drift between the two (see §9).
+
+1. `n(v) = 2|v| + 4 + [v < 0]` is injective on ℤ, and `±((n(v) − 4) // 2) = v` for every `v` — the encoding is a bijection onto its image, which is I2's claim without the range bound.
+2. The four multipliers are distinct and strictly ordered `3 < 4 < 5 < 6`, and the two-pass evaluation applied to a three-operand expression gives the same value as the parenthesisation standard precedence names — which is I4's arithmetic content, stated on a symbolic expression rather than on the nine cases.
+
+Neither needs an enumeration or a decision procedure beyond `omega`; the range bound of 41 values in I2 stays in the Python check, where it belongs. Nothing in §1's (b) or (c) about *shape* is a Lean claim, and the round does not pretend otherwise.
+
+## 6. What this round does not do
+
+It does not port the geometry. Nothing of the round reads a coordinate or a float: the node count and the rounded multiplier are integers, and every comparison is exact (D7). It does not reproduce the `ARC_AGI/04` corpus's benchmarks, the paper, or the interactive demo, and it does not take `STUDY.md`'s list of built-but-unintegrated channels (the dihedral angle channel, fractional binding) — those are offers for a later round, named in §1 as left.
+
+It also does not assume the item pays its way. The four claims taken are an encoding and a lookup; the GLM already carries exact rational arithmetic, so the honest outcome may be *measured and not installed*, recorded in §8 with the reason. That is written here, before the reading, so that it cannot be read as a retreat after one.
+
+## 7. Files
+
+* The item, `source_material/ToDo/spatial_arithmetic_study`:
+  * `.DS_Store`
+  * `ARC_AGI/.DS_Store`
+  * `ARC_AGI/04/.DS_Store`
+  * `ARC_AGI/04/20.08.26bak_README.md`
+  * `ARC_AGI/04/BENCHMARKS.md`
+  * `ARC_AGI/04/CALIBRATION_LOG.md`
+  * `ARC_AGI/04/Elements encoding experiment:test_Barnes256.txt`
+  * `ARC_AGI/04/MOG_experiment_1.txt`
+  * `ARC_AGI/04/README.md`
+  * `ARC_AGI/04/bak_4.8.26_README.md`
+  * `ARC_AGI/04/data/benchmark_20260802_164212.json`
+  * `ARC_AGI/04/data/benchmark_final_20260802_165333.json`
+  * `ARC_AGI/04/data/bond_encodings.json`
+  * `ARC_AGI/04/data/e1_e2_kb_pair_sweep.json`
+  * `ARC_AGI/04/data/e3_kb_reactions.json`
+  * `ARC_AGI/04/data/e4_balance_study.json`
+  * `ARC_AGI/04/data/e5_per_bit_leech_wide_search.json`
+  * `ARC_AGI/04/data/e6_composite_metric.json`
+  * `ARC_AGI/04/data/e6_seed_offset_sweep.json`
+  * `ARC_AGI/04/data/e6_stacked_mog_search.json`
+  * `ARC_AGI/04/data/e7_encoding_spec_study.json`
+  * `ARC_AGI/04/data/element_encodings.json`
+  * `ARC_AGI/04/data/golay_mog_results.json`
+  * `ARC_AGI/04/data/learned_patterns.json`
+  * `ARC_AGI/04/data/molecule_encodings.json`
+  * `ARC_AGI/04/data/training_bond_geometry.json`
+  * `ARC_AGI/04/data/training_full_table.json`
+  * `ARC_AGI/04/data/training_log.json`
+  * `ARC_AGI/04/data/training_run_001.json`
+  * `ARC_AGI/04/data/training_run_002.json`
+  * `ARC_AGI/04/data/training_run_003_molecules.json`
+  * `ARC_AGI/04/data/training_run_004_bonds.json`
+  * `ARC_AGI/04/elements.md`
+  * `ARC_AGI/04/encoding_definition_attempt_03-08.26/.DS_Store`
+  * `ARC_AGI/04/encoding_definition_attempt_03-08.26/ARISTOTLE_SUMMARY.md`
+  * `ARC_AGI/04/encoding_definition_attempt_03-08.26/GOLAY_MOG_PERIODIC_TABLE_PLAN.md`
+  * `ARC_AGI/04/encoding_definition_attempt_03-08.26/LIGHTSPEED_STUDY_SYNTHESIS.md`
+  * `ARC_AGI/04/encoding_definition_attempt_03-08.26/README.md`
+  * `ARC_AGI/04/encoding_definition_attempt_03-08.26/RequestProject/.gitkeep`
+  * `ARC_AGI/04/encoding_definition_attempt_03-08.26/RequestProject/GolayMOG.lean`
+  * `... and 361 more`
+* The intake record: `source_material/INTAKE.yaml`, id `spatial_arithmetic_study`.
+
+## 8. The measurement
+
+The baseline only, taken 7 December 2026 in a scratch copy (`/tmp/sa_measure/item`, outside the tree) so that nothing of the item was altered to read it: `experiments/spatial_arithmetic_final.py` exits 0 with `✓ ALL TESTS PASSED`, 10 test blocks, 19 check marks and 0 failure marks, and prints its own figures — `1452/1452 = 100.0%` for the unsigned pipeline and `768/768 = 100.0%` for the signed one. The counts are the run's own; the README's 42/42 parity figure and 9/9 expression figure are claims §3 checks and this baseline does not settle.
+
+One thing of the tree has to be said here, because it is a property of what was supplied and not of what the round does: `ARC_AGI/04/scripts/ubp_unified_v5.py` is a relative link to `../../GMHGL/ubp_unified_v5.py`, a folder the item was not supplied with, so the link dangles. It is recorded, not repaired (D22: files byte as supplied, links as supplied). The intake's scratch copy for an item's own test now copies a link as a link rather than following it — without that the whole copy failed on this one entry — so the test above runs, and no file of the item was touched to make it run.
+
+All six marks are read in §9; I5's build record is owed there, and the manifest's `marks` moves only for what §9 reads.
+
+## 9. The readings
+
+Four of the six marks are met here — I1 to I4 — with I5 written and statically checked and its build record still owed, and I6 read on the scope §3 declares and not claimed.
+
+Taken 7 December 2026 in `reasoning/spatial_arithmetic.py`, exact throughout — integers and `Fraction`, no float on a path that feeds a reading (D7) — with `tests/test_spatial_arithmetic.py` holding the fifteen tests that keep each figure where it stands.
+
+**I1 is met.** The item's own test, `item:experiments/spatial_arithmetic_final.py` in the ledger, runs in the intake's scratch copy and exits 0: 10 test blocks, 19 check marks, 0 failure marks, and the script's own `1452/1452` and `768/768`. The counts are the run's own, as the mark asks; nothing in this study supplied them.
+
+**I2 is met.** Over −20 to 20, `n(v) = 2|v| + 4 + [v < 0]` gives 41 distinct node counts and `±((n − 4) // 2)` returns every value. The check is written independently of the item's script and reads no coordinate: the counts are integers, and the round trip is integer arithmetic.
+
+| what is measured | reading |
+|---|---|
+| values read | 41, from −20 to 20 |
+| distinct node counts | 41, spanning 4 to 45 |
+| round trips through `n` and back | 41 of 41 |
+| counts below the base (3, 2, 1, 0) | each decodes to 0, as the item's own guard does |
+
+**I3 is met.** The channel is `round(d / radius)` into four multipliers, so the question is what it carries. Over `m` in 3, 4, 5 and 6, every ratio at `m ± 3/8` and at `m ± 49/100` — sixteen interior reads — returns `m`, and no ratio inside the half-interval returns anything else. At exactly the boundary the tie rule decides, and the round reports where each tie lands rather than claiming a half-open interval it has not measured: 3.5 reads 4, 4.5 reads 4, 5.5 reads 6 and 6.5 reads 6, all four inside the table, while 8.5 falls outside it and reads nothing. One integer, read at a threshold.
+
+**I4 is met.** The nine expressions of the item's own test agree with exact `Fraction` arithmetic under standard precedence on all nine, and the left-to-right control separates exactly three of them — `10-2x3`, `1+2x3+4` and `-5+3x(-2)` — which is what a precedence claim has to show: agreement where the readings coincide says nothing, and these three are where they do not. The placement control closes the second half: a gap of `m × r` between shapes of radius `r` gives the ratio `m` exactly, so all four multipliers read the same at radii 1, 3 and 5, and the answer does not depend on how large the arrangement is. Division is exact by construction (`7/3` is `Fraction(7, 3)`, not a float), and division by zero raises rather than producing one.
+
+**What the three readings together say.** The encoding is a linear bijection between the integers and the node counts at or above 4 — the geometry gives a shape one integer and nothing more — and the operation is one integer read off a distance and looked up in a four-entry table, with the precedence taken from the table's order rather than from the arrangement. So the item's four claims hold, and what holds is an encoding and a lookup. The GLM already carries exact rational arithmetic, so the round **installs nothing**: the reading is a measurement, `reasoning/spatial_arithmetic.py`, and no surface rests on it. That is the outcome §6 said could be the honest one, written before the reading was taken.
+
+**I5 is written and statically checked; its mark is not met here.** The encoding claim of §5 was already in `RequestProject/GLM/SpatialArithmetic.lean` — `nodeCount_roundtrip` and `nodeCount_injective` state exactly I2's arithmetic, with `even_nodeCount_iff_nonneg` saying where the sign is kept — and this round added §4 of that file for the final script's table and its precedence: `ratioMultipliers_nodup` and `ratioMultipliers_ordered` (3, 4, 5, 6 distinct and strictly ordered) and `readings_separate` (`1 + 2 × 3` is 7 where the left-to-right control reads 9). A review of that first draft cut two of its declarations: `ratio_at_any_radius` (`m · r / r = m`) was not one of §5's obligations and its docstring claimed a geometric fact about arrangements that the identity does not establish, and `twoPass_is_standard` stated `twoPass a b c = a * b + c` by `rfl`, which restates the definition rather than proving anything. The review also corrected `twoPass` itself: it read `a * b + c`, so the docstring's `1 + 2 × 3` was false of the term it named, and it now reads `a + b * c`. No `sorry`, no `axiom`, no `native_decide`; `python3 -m glm_universal.lean_check` reports OK, and the file is in `AxiomAuditAll.lean`'s import list, which `tests/test_axiom_guard.py` checks. I5's met-when also asks for the build record of `scripts/rebuild_lean.sh`, which runs on the owner's machine, so the build record is owed and the mark is written and statically checked rather than met, `intake lean-defer` being the owner's route past it.
+
+One finding belongs to the record rather than to a mark. The file's §2 formalises an *earlier* version of the codec, where the operation is a clearance in edge lengths of `4, 5, 6, 7`; the script the item supplies reads a *distance ratio* of `3, 4, 5, 6`. The same four operations, one step apart: the round proves the ordering and the precedence for the table the final script actually has, and says where the older table sits, rather than relabelling the formalisation to match.
+
+**I6 is read on 7 December 2026: its gate is green on the scope §3 declares, and the package-wide sentence it asks for is still not true.** The gate it names is that the package's tests pass after the round, and the first reading of it was withheld because five failures stood: two in `tests/test_dates.py` and three in `tests/test_exactness.py`. All five were repaired rather than waived. The dates pair had one cause — a sentence in `tests/test_lean_address.py` about the stored address table began with the word `Created 4 December 2026`, the dates tool reads any such phrase as the file's creating, and the file's own older stamp of 31 October 2026 then read as “altered before it was made”; the sentence now states the table's date as prose and no stamp was moved. The exactness three had one cause too — `corpus/lean_deliveries.py`, `reasoning/machine_reading_frozen.py` and `reasoning/meta_evidence.py` each opened a `hashlib` entry point of their own, which the digest inventory reported as an undeclared site and which the D3 rule forbids the kernel outright; all three now take their digest from `integrity.file_digest`, the package's one digest layer (D21), the value each computes unchanged. Re-run after both repairs the gate reads **195 passed, 1 skipped, 0 failed, 205 subtests** over the nine files named above plus `tests/test_lean_deliveries.py` and `tests/test_dates.py`, with `tests/test_exactness.py` 27 of 27.
+
+What then kept the mark open was a different five, in `tests/test_lean_address.py` — a file the declared scope never covered, red for pre-existing reasons of its own. Three followed from the Lean tree holding two copies of one layer: `RequestProject/GLM/Cube/Surface.lean` and `RequestProject/GLM/CubeSurface.lean` both sat in `AxiomAuditAll.lean` and declared 80 of the same names, and `Cube/Stabiliser.lean` and `CubeStabiliser.lean` 48 more, so `test_no_duplicate_names`, `test_names_are_fully_qualified_and_unique` and `test_the_shuffle_is_a_permutation_of_the_feature_addresses` failed on them — 128 names declared twice, 9,873 declarations for 9,745 of them. The pair retired is the flat one, and which copy is canonical was already recorded rather than decided here: `salvage_second.py` reads `Cube/Surface.lean` and `Cube/Stabiliser.lean`, `ENTRY.md` calls that pair the re-verified and extended form the restoring round left, and `Cube/HexTiles.lean` already carries every `GF(4)` definition the flat surface declared for itself, so the 22 names it did not repeat were not lost with it. `lean_check --write-audit` regenerated `AxiomAuditAll.lean`'s import list without the two modules and reports OK on 427 files and 9,696 declarations, with no duplicate-declaration warning; the address book rebuilt at **9,723 declarations over 420 files**, and every name is now declared once. The fourth was the citation scanner: Python joins adjacent string literals at compile time, so a name broken across two lines to keep the width is one name in the source, and the scan now joins the fragments before it looks for names — it had read `GLM.SeedLayers.lattice_` as a whole citation because `character_ne_pi` sat on the next line. Two of the names it reported are illustrations rather than citations — `lean_address.py` names a family that had gone from the tree, and `session.py` gives one example of how a name splits into words — and both are now recorded as illustrations; `test_session.py` joins the fixture list, because the declarations it hands the context reader are made up. The fifth was this study's neighbour: `corpus --remeasure` wrote fresh measurements of the 9,723 declarations and `corpus --write` regenerated `LEAN_ADDRESS_STUDY.md`'s block, which now states **9,723 declarations checked**, with `FIGURES.md` re-rendered at 426 files and 105,288 lines. Re-run, the gate reads **266 passed, 2 skipped, 0 failed, 228 subtests** across the ten files, `tests/test_lean_address.py` alone reading 71 passed and 23 subtests, and `figures --check` matches a fresh computation. That is the gate green on what §3 declares, and the package-wide sentence the mark asks for is still not true — for a reason this round did not make and cannot repair in its own time. Thirty of the tree's fifty-nine measurement caches are stale: their digests moved when `runtime/parser.py`, `runtime/session.py`, `runtime/tct_engine.py` and `runtime/toolbox.py` were edited earlier in this session, and restoring the two retired Cube files leaves the count at thirty unchanged, which is how the retirement is cleared of being the cause. A stale cache fails the test that asserts it — `tests/test_query_escalation.py` passes seventeen cases and then errors on `the measurement cache is absent or stale; re-take it with … tools queryesc --write` — and re-taking a single cache here takes more than three minutes, so the close's stage 0 is hours of work and is named as owed rather than run. `corpus --check` is red for a second and separate reason that no re-take clears: `machine_reading_frozen` is a cached module with no re-taking command in `tools.py`, and the census counts a cache without a command as a failure by construction, so that gate cannot pass in this tree at all. Both are written into the ledger's next step; neither is a failure of the item's arithmetic, and neither is hidden.
+
+The help half of I6 is stated, and the help is zero. No surface is installed, and what the round contributes is the finding: the item's four claims are an encoding and a lookup the package already carries in exact arithmetic. §6 said before the reading that this could be the honest outcome, so it is recorded as one.

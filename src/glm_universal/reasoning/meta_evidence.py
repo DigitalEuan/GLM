@@ -32,6 +32,10 @@ The module sits below the frame layer on purpose: everything that imports
 the frames takes the whole Lean development into its closure
 (``studies/ITERATION_COST_STUDY.md`` §5k), and this one reads only the
 stored address book.
+
+*Last altered 7 December 2026 (the review: a study's digest is taken from
+``integrity.file_digest``, so the module no longer opens a second `hashlib`
+entry point for itself, D21).*
 """
 
 from __future__ import annotations
@@ -42,6 +46,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable, Dict, List, Optional, Sequence, Tuple
 
+from .. import integrity
 from ..substrate.mog import GOLAY_MASKS
 
 __all__ = ["Topic", "Dispute", "Answer", "TOPICS", "names_machine",
@@ -205,7 +210,6 @@ def _quote_compute(rel: str, fragment: str) -> Optional[Tuple[str, str]]:
 # symbolic-parameters study it rests on) move 48 units, because each unit's
 # closure names the study.  A stored copy, keyed on the study's digest, takes
 # that cost out: a fresh study is re-read once and the copy is rewritten.
-import hashlib as _hashlib
 import json as _json
 
 _META_QUOTES_PATH = PACKAGE / "reasoning" / "_data" / "meta_quotes.json"
@@ -228,7 +232,7 @@ def _meta_quotes_load() -> None:
 def _study_digest(rel: str) -> Optional[str]:
     p = _path(rel)
     try:
-        return _hashlib.sha256(p.read_bytes()).hexdigest()
+        return integrity.file_digest(p)
     except OSError:
         return None
 

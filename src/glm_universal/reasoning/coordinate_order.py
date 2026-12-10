@@ -49,6 +49,8 @@ weakest interesting kind -- one exact subtraction over two addressed readings
 parses English.
 
 The machine-checked half is ``RequestProject/GLM/CoordinateOrder.lean``.
+
+*Last altered 7 December 2026 (§5e round: a measurement takes the session it measures against from its caller, so no reasoning module names the runtime and the Lean development leaves its closure; studies/ITERATION_COST_STUDY.md §5l).*
 """
 
 from __future__ import annotations
@@ -429,17 +431,17 @@ def order_translations():
     return _order_translations()
 
 
-def comparison_report(session=None) -> Dict[str, object]:
+def comparison_report(session) -> Dict[str, object]:
     """What the ordering operation answers, refuses, and closes.
 
     Three things, in one reading: the declared comparison set with the
     outcome of each against what was declared for it; the probe question the
     field surface left open, re-scored through the same oracle; and the
     verdict in integers.
+
+    ``session`` is required -- this module measures, so it does not build
+    one (§5e; ``studies/ITERATION_COST_STUDY.md`` §5l).
     """
-    if session is None:
-        from ..runtime.session import GeometricSession
-        session = GeometricSession()
     from .blockers import PROBE
     from .field_surface import SURFACE_KEYS, translations_after
     from .probe_oracle import oracle_report

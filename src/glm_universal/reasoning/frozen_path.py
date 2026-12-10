@@ -31,6 +31,11 @@ Exactness
 ---------
 Strings and booleans only.
 
+*Last altered 9 December 2026 (the settling round): the nine causes every
+frozen path of the shared evaluation declares are read from
+``reasoning.declared_causes`` instead of typed here (D21); the causes this
+baseline alone needs stay beside it, and every reported string is unchanged.*
+
 *Last altered 31 October 2026 (repository check): four declared causes added
 (``report-directives`` and the three ``report hole`` reports of Phase 149),
 after a re-take found those texts moved for exactly those reasons The causes
@@ -47,6 +52,7 @@ from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
 from .. import integrity
+from . import declared_causes as dc
 
 __all__ = [
     "BASELINE_PATH", "DATA_PATH", "DECLARED_CAUSES", "baseline", "measure",
@@ -60,8 +66,11 @@ DATA_PATH: Path = _HERE / "_data" / "lattice_frozen_path.json"
 
 #: Why a case's answer text may differ from the baseline.  Declared from the
 #: cause of each difference, never from its size; a case whose text moved
-#: for any other reason is ``undeclared`` and fails B5.
-DECLARED_CAUSES: Dict[str, str] = {
+#: for any other reason is ``undeclared`` and fails B5.  The causes every
+#: frozen path of the shared evaluation declares are in
+#: :mod:`glm_universal.reasoning.declared_causes` (one place, D21); this
+#: module adds the ones its own baseline needs.
+DECLARED_CAUSES: Dict[str, str] = dc.merged({
     "report-unknown-subject": "this round: the list of report subjects in "
                               "the refusal gains 'hole configuration'",
     "report-pipeline": "this round: the pipeline gains the lattice-completion "
@@ -71,14 +80,12 @@ DECLARED_CAUSES: Dict[str, str] = {
                        "October 2026) and the evaluation questions of the "
                        "undescribed kinds (158 at the baseline, 207 on 31 "
                        "October 2026), which gain each new kind and case",
-    "report-lean": "the tree: the Lean declaration count, measured live",
+    # This baseline words the two retrieval causes for itself; the rest of the
+    # tree's causes are the shared ones.
     "report-retrieval": "the tree: the address-book index over the Lean "
                         "declarations, measured live",
     "report-relay": "the tree: the stack relay's query strides are drawn "
                     "from the Lean declarations",
-    "report-anonymous": "the tree: the anonymous register's queries are the "
-                        "relay's strides",
-    "report-generated": "the tree: the overlay's stored bytes, measured live",
     "report-query-escalation": "this round: the query-escalation report "
                                "counts the evaluation cases, which gain the "
                                "new one, and it is re-taken over them",
@@ -86,19 +93,7 @@ DECLARED_CAUSES: Dict[str, str] = {
                         "refusal names gains 'carrier', 'locate', 'hole' and "
                         "(31 October 2026) the four lookup kinds 'corpus', "
                         "'tool', 'study' and 'sequence'",
-    # Added 31 October 2026 (repository check): a re-take found these four
-    # texts moved, each by exactly the change named (checked by diffing the
-    # baseline answer against the live one; the same four causes are declared
-    # in budget_guard_frozen.DECLARED_CAUSES).
-    "report-directives": "the tree: the directives register, measured live "
-                         "(16 standing rules at the baseline, 22 now)",
-    "report-hole-classifier": "Phase 149: the report keeps its round's text "
-                              "and adds the L5 clause",
-    "report-hole-ladder": "Phase 149: the report keeps its round's text and "
-                          "adds the L5 clause",
-    "report-hole-failures": "Phase 149: the report keeps its round's text and "
-                            "adds the L5 clause",
-}
+})
 
 _SOURCES: Tuple[str, ...] = (
     "reasoning/frozen_path.py",

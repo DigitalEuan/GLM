@@ -16,6 +16,9 @@ Parent study: the Geometric Language Machine (GLM) https://github.com/DigitalEua
 3. radix_grid_pure_int/ - investigation into aep with radix consideration
 
 4. architectural_mathematical_findings/
+
 - Architectural & Mathematical Findings.txt - Architectural & Mathematical Findings using aep
+- v2 updates this document
 
 5. SKILL_v3.md - SKILL for AI direction
+6. exact_arithmetic_visibility_study_002 - this study written up

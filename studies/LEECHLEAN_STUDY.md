@@ -1,0 +1,127 @@
+# leechlean — intake study (draft)
+
+## Tier 0 — the coarse read
+
+**Question.** Does the supplied item `leechlean` help the GLM as it offers, once its tests pass, its finite claims are proved in Lean and its help is measured?
+
+**Verdict.** **Half taken.** The Lean half is in the tree: six files, imported by `AxiomAuditAll.lean`, read by `lean_check` (434 files, 9,818 declarations, OK) and read again by `tests/test_leech_lean.py` (8 tests) — **audited here, not built**, because this workspace has no Lean build to run. The Python half is left (§1), and the measurement of the help is not taken.
+
+Three things the round can already say. The import bug that stopped the item building as supplied is fixed and pinned by a test: the codec imports `LeechLeanGolay`, not `LechLeanGolay`. The codec's codeword literal is the extended Golay code: 4,096 distinct 24-bit words, each zero or of weight at least eight, closed under XOR with its twelve `[I12 | B]` rows. And the six files carry their claims in `theorem` form with no `sorry`, `admit`, `native_decide` or `axiom` outside a comment.
+
+**Deciding figure.** The measurement is declared in §3 (I3) and not taken: the share of the corpus's Lean files that the item's part lexer round-trips **byte-exact**, and whether every part gets a distinct address. Until the Python half is ported, no figure exists.
+
+**Recomputed by.** `glm_universal.lean_check.check_tree`
+
+*Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+---
+
+*Created 9 December 2026 by `python3 -m glm_universal.intake scaffold leechlean` (directive D22). Every passage still marked as to be written is filled in, and the marks of §3 fixed, before any code of the round exists; the intake's measured gate refuses the study while any is left. Last altered 9 December 2026: Tier 0, §1 and the §3 marks filled from the six files in the tree and from `tests/test_leech_lean.py`. Last altered 10 December 2026: the tier-0 verdict reworded to the body's own words (audited here, not built) and the recomputed-by cell made a name that resolves.*
+
+## 0. What this document is
+
+A **pre-registration** for the intake of one supplied item. Not yet measured: this is a draft pre-registration written at intake. No mark has been taken, and no module of the round exists.
+
+The item is [`source_material/ToDo/leechlean`](../source_material/ToDo/leechlean) (kind: code); its record is `leechlean` in [`source_material/INTAKE.yaml`](../source_material/INTAKE.yaml), where it stands at *tested*.
+
+## 1. What the item offers, and what is taken from it
+
+A Python package that addresses the recurring parts of Lean 4 files on the Leech lattice — a byte-exact part lexer (442/442 corpus files round-trip), part-to-address with an injective codebook of 39,992 parts, the Lambda/2Lambda coset layer with error correction of corrupted address streams, files as address paths over ticks, the lattice-graph of joinings, and the move algebra between addresses — with eighteen measured reports and a demo per layer.  Its codec demo runs on this workspace with numpy alone and reproduces its claim (1,686 of 1,686 ticks on the lattice, byte-exact round trip).  Its six study Lean files: four are already the tree's own `GLM/IntakeChecks/` copies and two are new (42 declaration names); one of the new two imports `RequestProject.GLM.IntakeChecks.LechLeanGolay`, a misspelled module that exists nowhere, so it cannot build as supplied.  Measured by studies/scripts/lean_to_add_census.py.
+
+**This round takes the six Lean files, and only them.** They are in the tree at `src/lean/RequestProject/GLM/IntakeChecks/`, imported by `AxiomAuditAll.lean`, and each one carries its claim as a theorem:
+
+| file | what it states |
+|---|---|
+| `Derivability` | `Derivable` over ℚ: a law follows from axioms when a combination of them equals it (`derivable_of_combination`), and fails when a linear functional separates it (`not_derivable_of_functional`), with a force example and an energy-not-from-speed example |
+| `LeechLeanCodec` | the 4,096-codeword literal, `support`, `sameParity`, `parityOf`, `inLeech`, and the part slices |
+| `LeechLeanGolay` | the parity block `B`, `rowMask`, `codeword`, `codewords`, and that the message→codeword map is injective, by `testBit` |
+| `NextTerm` | `agreed`, `nextTerm`, and that an agreed next term is sound (`nextTerm_sound`), witnessed (`nextTerm_witness`), and absent when the candidates split (`nextTerm_none_of_split`) |
+| `RuleThirtyBits` | Rule 30 as Wolfram states it (`rule30_wolfram`), the integer step and its two `testBit` laws, and 64 centre bits |
+| `SporadicOrderCheck` | 26 sporadic group orders, none repeated, each factorised (`order_M11`, `order_M12`, `order_J1`, `order_M22`, …) by `norm_num` |
+
+**What is left is the Python half**: the `leechlean` bridge (13 modules, a codebook of 39,992 parts, the coset layer, the lattice graph, the move algebra) and its eighteen reports. Two reasons. The package already has an address layer, and its own study measured it: `ADDRESS_RETRIEVAL_STUDY` found the address a real index and **beaten decisively by plain text**. So a second address layer is not the next step to absorb; it is a measurement to make before absorbing, and that is exactly what §3's I3 declares. And the item's Python half needs numpy at run time, which the package does not carry on a result path.
+
+So this round takes the formal half, fixes the import that stopped it building, and leaves the engine for a round that measures it rather than adopts it.
+
+## 2. The questions
+
+* **Q1.** Do the item's own tests pass where it stands (`tests/test_leech_lean.py`)?
+* **Q2.** Are its finite and arithmetical claims proved in Lean (§5)?
+* **Q3.** Does taking it into the GLM help, on a figure measured against the GLM without it?
+* TO WRITE: the item's own questions.
+
+## 3. The marks, declared before the code
+
+| Mark | What is measured | Met when |
+|---|---|---|
+| I1 | the item's named tests | every named test passes (`intake advance leechlean tested`) — **met 9 December 2026**: `tests/test_leech_lean.py`, 8 tests, all passing, which read the six files: present, imported by the audit, every import resolving, the codec's import spelled right, 4,096 distinct codewords, distance, XOR closure, and no hole outside a comment |
+| I2 | the Lean obligations of §5 | every file is in the build, imported by `AxiomAuditAll.lean`, and the build record of `scripts/rebuild_lean.sh` (a passing `lake build`) matches it and every file it imports — **half met 9 December 2026**: all six are in the tree and imported by the audit, `lean_check` reads 434 files and 9,818 declarations, OK; the build record is the owner's, and nothing here is *built* |
+| I3 | the help it gives | **the figure:** the share of the corpus's Lean files that the item's part lexer round-trips byte-exact, and whether every part receives a distinct address. **The control:** the package's existing text path over the same files, and the item's codebook with its addresses permuted. **The bar:** every file round-trips byte-exact with no file changed, every part gets a distinct address, and the permuted control must lose the addressing — otherwise the addresses carry nothing a position does not. Not taken: the Python half is not ported |
+| I4 | no regression | the package's tests pass after absorption — the Lean half adds six files and two import lines, and `lean_check` and the touched tests are run |
+
+## 4. Controls
+
+TO WRITE: the GLM without the item, on the same frozen inputs; a shuffled or ablated variant of the item where one makes sense.
+
+## 5. Lean obligations
+
+* `RequestProject.GLM.IntakeChecks.Derivability` — audited
+* `RequestProject.GLM.IntakeChecks.LeechLeanCodec` — audited
+* `RequestProject.GLM.IntakeChecks.LeechLeanGolay` — audited
+* `RequestProject.GLM.IntakeChecks.NextTerm` — audited
+* `RequestProject.GLM.IntakeChecks.RuleThirtyBits` — audited
+* `RequestProject.GLM.IntakeChecks.SporadicOrderCheck` — audited
+
+## 6. What this round does not do
+
+TO WRITE.
+
+## 7. Files
+
+* The item, `source_material/ToDo/leechlean`:
+  * `.DS_Store`
+  * `2_LEECHLEAN_STUDY/Derivability.lean`
+  * `2_LEECHLEAN_STUDY/GLM Integration of Leechlean S - Z.webloc`
+  * `2_LEECHLEAN_STUDY/INTAKE_snapshot.yaml`
+  * `2_LEECHLEAN_STUDY/LEECHLEAN_STUDY.md`
+  * `2_LEECHLEAN_STUDY/LEECHLEAN_STUDY.yaml`
+  * `2_LEECHLEAN_STUDY/LeechLeanCodec.lean`
+  * `2_LEECHLEAN_STUDY/LeechLeanGolay.lean`
+  * `2_LEECHLEAN_STUDY/NextTerm.lean`
+  * `2_LEECHLEAN_STUDY/RuleThirtyBits.lean`
+  * `2_LEECHLEAN_STUDY/SCRIPTS_USED.md`
+  * `2_LEECHLEAN_STUDY/SUMMARY.md`
+  * `2_LEECHLEAN_STUDY/SporadicOrderCheck.lean`
+  * `2_LEECHLEAN_STUDY/intake_check_final.txt`
+  * `2_LEECHLEAN_STUDY/intake_record_final.txt`
+  * `2_LEECHLEAN_STUDY/leech_lean.py`
+  * `2_LEECHLEAN_STUDY/leech_lean_study.py`
+  * `2_LEECHLEAN_STUDY/leech_lean_tools.py`
+  * `2_LEECHLEAN_STUDY/leechlean_codec_compile.log`
+  * `2_LEECHLEAN_STUDY/leechlean_complete.log`
+  * `2_LEECHLEAN_STUDY/leechlean_report.json`
+  * `2_LEECHLEAN_STUDY/leechlean_round_final.patch`
+  * `2_LEECHLEAN_STUDY/test_leech_lean.py`
+  * `2_LEECHLEAN_STUDY/test_leech_lean_study.py`
+  * `2_LEECHLEAN_STUDY/test_leech_lean_tools.py`
+  * `2_LEECHLEAN_STUDY/test_leechlean_in_glm.py`
+  * `3_leech_bridge/export_from_codebook.py`
+  * `3_leech_bridge/leechlean/__init__.py`
+  * `3_leech_bridge/leechlean/addressing.py`
+  * `3_leech_bridge/leechlean/codec.py`
+  * `3_leech_bridge/leechlean/correction.py`
+  * `3_leech_bridge/leechlean/cosets.py`
+  * `3_leech_bridge/leechlean/embed.py`
+  * `3_leech_bridge/leechlean/lattice_graph.py`
+  * `3_leech_bridge/leechlean/lean_parts.py`
+  * `3_leech_bridge/leechlean/leech_core.py`
+  * `3_leech_bridge/leechlean/library.py`
+  * `3_leech_bridge/leechlean/moves.py`
+  * `3_leech_bridge/leechlean/parts_stats.py`
+  * `3_leech_bridge/out/codebook.json`
+  * `... and 67 more`
+* The intake record: `source_material/INTAKE.yaml`, id `leechlean`.
+
+## 8. The measurement
+
+Not yet taken.

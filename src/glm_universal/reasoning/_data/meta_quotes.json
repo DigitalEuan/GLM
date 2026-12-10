@@ -18,7 +18,7 @@
   }
  },
  "studies/GLM_ACADEMIC_PAPER.md": {
-  "digest": "5a7772a396b5cdf2ba3cd8b0880075e21828a46ae2664743d07c1899a2852d68",
+  "digest": "a9219cb0196829231530783f46fff9376bc989da32903dca58feacc1dab9abf2",
   "quotes": {
    "**Column 2 (Mathematics):** The identical logical steps as exact equations over \u211a, \u2124, or \ud835\udd3d\u2082": [
     "2.3 Three Column Thinking (TCT)",
@@ -90,10 +90,6 @@
     "It has 4,096 codewords, minimum Hamming distance 8, and forms a Steiner system S(5, 8, 24) \u2014 meaning any 5 coordinates are contained in exactly one codeword of weight 8 (an *octad*)."
    ],
    "any 5 coordinates are contained in exactly one codeword of weight 8 (an *octad*) (altered)": null,
-   "evaluation scores": [
-    "17.5 Refusal is an answer",
-    "The evaluation scores this asymmetrically \u2014 an honest refusal `+1`, a confidently wrong answer `\u22121` \u2014 so the machine is built to prefer the first."
-   ],
    "no such sentence here": null,
    "tries the surfaces of a declared catalogue (`runtime/toolbox.py`) in order": [
     "19.1 One path to every surface (Phase 66)",
@@ -125,7 +121,7 @@
   }
  },
  "studies/LEAN_ADDRESS_STUDY.md": {
-  "digest": "d2b96738cf725b6b4ea6b58fe65a731f0d232e5fd7cc8ffbd7d108d679e3e6f0",
+  "digest": "7a1b6440cbddf5ebf5c4fbdb10eae9c24768e91f2dce7958b8255879652eec5c",
   "quotes": {
    "Coordinates are integers, distances are integers (squared Euclidean), and every rate is an exact `Fraction`.": [
     "1. The question",

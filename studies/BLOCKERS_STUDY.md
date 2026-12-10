@@ -136,7 +136,7 @@ is the measurement behind blocker 4.
 | **the lexicon is small and closed** | words the lexicon does not hold cannot be grounded, and most words of an ordinary question are not in it | `lexicon.coverage` = 19/23 | add the missing content words of the probe to the lexicon with their primitives, and re-run the probe; if the score does not move, the blocker is the parser and not the vocabulary |
 | **answers are fields, not compositions** | the registers hold values; the system has one measured operation that composes two of them into a third, and it composes exponents only | `faculty.derived_count` = 2 | extend the equation operation from checking a claim to solving one -- given two operands and the claim, emit the third exponent vector -- and measure exactness against the register |
 | **surface form decides whether a question is answered** | the same question in two phrasings is not the same query to the system | `probe.stable` = 17 | paraphrase each probe question three ways rather than one and report the spread; a faculty that is stable under paraphrase would show equal scores |
-| **program text is a register the system does not have** | the Lean development is addressed; this package's own Python is not addressed by anything, and nothing reads a script as a carrier | `python.nearest_shares_module` = 112 | the experiment in python_addressing is that smallest experiment, run here: address 240 functions by 24 syntax counts and measure nearest-neighbour module agreement against a digest control and chance |
+| **program text is a register the system does not have** | the Lean development is addressed; this package's own Python is not addressed by anything, and nothing reads a script as a carrier | `python.nearest_shares_module` = 65 | the experiment in python_addressing is that smallest experiment, run here: address 240 functions by 24 syntax counts and measure nearest-neighbour module agreement against a digest control and chance |
 | **the refusal contract buys safety at the cost of coverage** | the ladder refuses rather than answering wrongly, and the price is the refused queries; nothing in the system reduces that price except a better reading | `escalation.refused` = 101 | measure whether a second, independent reading -- the lexical address book -- answers any of the queries the ladder refuses, which would show refusals are a single-channel limit rather than an information limit |
 <!-- end generated -->
 
@@ -152,11 +152,11 @@ ask how often a function's nearest neighbour comes from the same module.
 <!-- generated: blockers-python -->
 | reading | nearest neighbour shares a module | of | rate |
 |---|---|---|---|
-| 24 syntax counts, quantised to the nearest point of rung `A` | 112 | 240 | 46.7 % |
-| a digest of the function's own name, quantised the same way | 34 | 240 | 14.2 % |
-| chance — two functions drawn at random | — | 240 | 17.6 % |
+| 24 syntax counts, quantised to the nearest point of rung `A` | 65 | 240 | 27.1 % |
+| a digest of the function's own name, quantised the same way | 13 | 240 | 5.4 % |
+| chance — two functions drawn at random | — | 240 | 7.6 % |
 
-240 functions over 12 modules, addressed by 24 counts of syntax and nothing else — no name, no module, no path.  the vector holds syntax counts only -- no name, no module, no path -- so a rate above chance is the geometry carrying something about the code.
+240 functions over 18 modules, addressed by 24 counts of syntax and nothing else — no name, no module, no path.  the vector holds syntax counts only -- no name, no module, no path -- so a rate above chance is the geometry carrying something about the code.
 
 Beside it, the vocabulary measurement: of the 69 content words the probe uses, the lexicon holds 57 and does not hold 12 — a coverage of 82.6 % against a lexicon of 149 words.
 <!-- end generated -->

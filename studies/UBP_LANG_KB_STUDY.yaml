@@ -1,0 +1,93 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 10 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: '**The count of entries whose exact grade equals `popcount / 24`**, against the same
+  count when the grades are paired with the vectors of *other* entries. If the grade is a popcount in
+  disguise, the first count is every entry and the second falls away; if the two counts agree, the grade
+  says something the bits do not. No float is needed for either count (D7). Not taken.'
+directives:
+- D7
+- D22
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - reasoning/ubp_lexicon.py
+  lean:
+  - AxiomAuditAll
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: UBP_LANG_KB_STUDY.md
+  test: []
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: UBP_LANG_KB_STUDY
+junctions: []
+last_altered: 10 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - I1
+  - I2
+  - I3
+  - I4
+  met:
+  - I3
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: Does the supplied lexicon — the combined table and the system table it folds with — give the
+  GLM a usable tagged concept vocabulary, and does its exact grade measure the concept or only count the
+  vector's bits?
+recomputed_by: '`glm_universal.reasoning.ubp_lexicon.report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 0-what-this-document-is
+  heading: 0. What this document is
+- anchor: 1-what-the-item-offers-and-what-is-taken-from-it
+  heading: 1. What the item offers, and what is taken from it
+- anchor: 2-the-questions
+  heading: 2. The questions
+- anchor: 3-the-marks-declared-before-the-code
+  heading: 3. The marks, declared before the code
+- anchor: 4-controls
+  heading: 4. Controls
+- anchor: 5-lean-obligations
+  heading: 5. Lean obligations
+- anchor: 6-what-this-round-does-not-do
+  heading: 6. What this round does not do
+- anchor: 7-files
+  heading: 7. Files
+- anchor: 8-the-measurement
+  heading: 8. The measurement
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: ubp lang kb combined v4 — intake study (draft)
+verdict: '**The fold is taken; the measure is not.** `reasoning/ubp_lexicon.py` takes the two tables as
+  one: **1,838 entries**, **1,792 distinct ids**, **1,838 distinct addresses**, with **45 ids appearing
+  more than once** (44 in the combined table, one in the system table), each kept with the rows that carry
+  it. One exception is recorded: `LAW_GRAVITY_RESONANCE_001` has an **empty vector**, not 24 bits, so
+  the grade is not a popcount of 24 bits. 12 tests pass. Whether the grade is a measure is the question
+  left, and it is declared in the marks.'
+wobble_deps: []

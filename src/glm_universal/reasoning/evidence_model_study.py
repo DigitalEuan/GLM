@@ -1,6 +1,11 @@
 """``glm_universal.reasoning.evidence_model_study`` -- the marks of
 ``studies/EVIDENCE_MODEL_STUDY.md`` (Phase 169).
 
+*Last altered 9 December 2026 (the settling round): the machine-reading
+baseline is a record of the same answers, not an input to them, and is no
+longer counted among the stores this census quotes -- counting it made a cycle
+in which neither side could be current.*
+
 *Created 20 October 2026.  Last altered 20 October 2026 (Phase 174: the
 census records the stored measurements its answers quote, ``quoted``, and
 its digest covers them -- ``studies/QUOTED_MEASUREMENTS_STUDY.md``).*
@@ -61,9 +66,15 @@ _SOURCES: Tuple[str, ...] = (
     "reasoning/lean_address.py",
 )
 
-#: The caches downstream of this one, never counted as quoted: the Phase 171
-#: census digests this file, so counting it here would make a cycle.
-_DOWNSTREAM: Tuple[Path, ...] = (_HERE / "_data" / "evidence_in_use_study.json",)
+#: The stores never counted as quoted: the Phase 171 census digests this file,
+#: so counting it here would make a cycle; and the machine-reading baseline is
+#: a record of the same answers, made before this one and read by no answer,
+#: which excludes this file from its own digest for the same reason
+#: (``machine_reading_frozen.store_digest``).
+_DOWNSTREAM: Tuple[Path, ...] = (
+    _HERE / "_data" / "evidence_in_use_study.json",
+    _HERE / "_data" / "machine_reading_baseline.json",
+)
 
 _SESSION = None
 

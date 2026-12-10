@@ -7,11 +7,11 @@
   ]
  },
  "R3": {
-  "refused": 50,
-  "with_reason": 50
+  "refused": 51,
+  "with_reason": 51
  },
  "R4": {
-  "answered": 187,
+  "answered": 194,
   "unclassified": []
  },
  "R5": {
@@ -40,14 +40,14 @@
    "GLM.TimedQuestion.contradicted_not_truthful",
    "GLM.TimedQuestion.resolved_eq_truth"
   ],
-  "declarations": 9476,
+  "declarations": 9845,
   "undeclared": []
  },
  "R6": {
-  "answered": 187,
+  "answered": 194,
   "failed": [],
-  "replayable": 174,
-  "verified": 174
+  "replayable": 181,
+  "verified": 181
  },
  "R7": {
   "history_ok": 8,
@@ -59,11 +59,11 @@
   "define": [
    {
     "ambiguity": [],
-    "answer": "The Golay code is generated here from the 12x12 symmetric parity block B of the GLM substrate (``Golay/Code.lean`` / ``substrate/mog.py``), the code being the row space of [I_12 | B] over GF(2).",
+    "answer": "The Golay code is a [24, 12, 8]_2 code with weight distribution: weight 0: 1 codeword (the zero codeword) weight 8: 759 codewords weight 12: 2576 codewords weight 16: 759 codewords weight 24: 1 codeword (the all-ones codeword) Total: 4096 c",
     "boundary": "corpus:strong",
     "budget": {
-     "documents": 277,
-     "mentions": 658
+     "documents": 495,
+     "mentions": 1120
     },
     "candidates": [],
     "evidence": [
@@ -79,7 +79,7 @@
     "theorems": [],
     "theorems_declared": [],
     "witness": [
-     "source_material/ToDo/leechlean/3_leech_bridge/leechlean/leech_core.py#p0.s4",
+     "source_material/done/Rule30_GLM_Study/scripts/r30_lorentzian_lift.py#p12.s1",
      "pattern=copula:is",
      "strength=2",
      "source=archive or supplied",
@@ -88,11 +88,11 @@
    },
    {
     "ambiguity": [],
-    "answer": "The Leech lattice, the Golay code and the MOG all live in 24 coordinates.",
-    "boundary": "corpus:weak",
+    "answer": "The Leech lattice is a set of points in Z^24 with a rigid legality condition, and the repository already uses it that way: the extended Golay code C (24 bits, 4096 words, minimum distance 8) generates the lattice, and `src/lean/RequestProje",
+    "boundary": "corpus:strong",
     "budget": {
-     "documents": 290,
-     "mentions": 803
+     "documents": 460,
+     "mentions": 1213
     },
     "candidates": [],
     "evidence": [
@@ -108,11 +108,11 @@
     "theorems": [],
     "theorems_declared": [],
     "witness": [
-     "studies/INFINITE_VALUES_STUDY.md#p56.s1",
-     "pattern=gloss:,",
-     "strength=3",
-     "source=state document",
-     "support=3"
+     "source_material/ToDo/squares_in_squares/scripts/leech_address.py#p0.s2",
+     "pattern=copula:is",
+     "strength=2",
+     "source=archive or supplied",
+     "support=5"
     ]
    },
    {
@@ -120,8 +120,8 @@
     "answer": "*Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and glm_universal.corpus.checks.tier_report fails if they stop being.*",
     "boundary": "corpus:strong",
     "budget": {
-     "documents": 289,
-     "mentions": 492
+     "documents": 307,
+     "mentions": 528
     },
     "candidates": [],
     "evidence": [
@@ -149,8 +149,8 @@
     "answer": "* the register is *derived* -- every class names a quantity the physics register already holds, and the dimension, unit and EXT10 exponents in a class carrier are read from there rather than typed a second time; * the carrier round trips, s",
     "boundary": "corpus:strong",
     "budget": {
-     "documents": 614,
-     "mentions": 3800
+     "documents": 712,
+     "mentions": 4128
     },
     "candidates": [],
     "evidence": [
@@ -270,39 +270,39 @@
   ]
  },
  "R9": {
-  "fields_ok": 237,
-  "results": 237
+  "fields_ok": 245,
+  "results": 245
  },
- "cases": 237,
+ "cases": 245,
  "census": {
   "by_boundary": {
-   "certified": 174,
+   "certified": 181,
    "checkable": 5,
-   "refused": 50,
+   "refused": 51,
    "uncertified": 8
   },
   "by_evidence": {
-   "computation": 31,
+   "computation": 37,
    "corpus": 7,
    "lattice": 44,
-   "register": 78,
-   "self-report": 69,
+   "register": 79,
+   "self-report": 70,
    "tool": 8
   },
   "by_status": {
-   "answered": 182,
+   "answered": 189,
    "contradicted": 3,
    "open": 5,
-   "refused": 47
+   "refused": 48
   },
   "by_surface": {
-   "planner": 229,
+   "planner": 237,
    "toolbox": 8
   },
-  "steps": 860,
+  "steps": 887,
   "with_candidates": 23,
   "with_theorems": 26,
-  "with_witness": 179
+  "with_witness": 186
  },
  "errors": [],
  "marks": {
@@ -376,6 +376,7 @@
   "reasoning/_data/lorentzian_evidence_study.json",
   "reasoning/_data/lorentzian_lift_study.json",
   "reasoning/_data/lorentzian_majority_study.json",
+  "reasoning/_data/meta_quotes.json",
   "reasoning/_data/native_parity.json",
   "reasoning/_data/native_words.json",
   "reasoning/_data/nearest_address_study.json",
@@ -1187,6 +1188,35 @@
     "plane0_weight=1",
     "round_trip_ok=True",
     "value=describe=water"
+   ]
+  },
+  {
+   "ambiguity": [],
+   "answer": "set electronegativity_present: 95 of 118 rows -- H, Li, Be, B, C, N, O, F, Na, Mg, Al, Si, and 83 more",
+   "boundary": "certified",
+   "budget": {
+    "steps": 2
+   },
+   "candidates": [],
+   "evidence": [
+    "register"
+   ],
+   "expect": "answer",
+   "history": [],
+   "id": "describe-declared-set",
+   "kind": "describe",
+   "ok_flag": true,
+   "question": "describe electronegativity_present",
+   "refusal": "",
+   "replayed": true,
+   "status": "answered",
+   "surface": "planner",
+   "theorems": [],
+   "theorems_declared": [],
+   "witness": [
+    "count=95",
+    "first=H, Li, Be",
+    "universe=118"
    ]
   },
   {
@@ -3537,7 +3567,7 @@
   },
   {
    "ambiguity": [],
-   "answer": "report capabilities: 33 probes, 20 hold, 13 break, 0 errored; surprises none",
+   "answer": "report capabilities: 36 probes, 23 hold, 13 break, 0 errored; surprises none",
    "boundary": "certified",
    "budget": {
     "steps": 4
@@ -3561,8 +3591,8 @@
    "witness": [
     "breaks=13",
     "errors=0",
-    "holds=20",
-    "probes=33",
+    "holds=23",
+    "probes=36",
     "surprises=()",
     "verdict_algebra_product_is_associative=breaks",
     "verdict_carrier_non_dyadic_denominator=breaks",
@@ -3596,7 +3626,10 @@
     "verdict_semantics_open_vocabulary=breaks",
     "verdict_semantics_refuses_an_ambiguous_term=holds",
     "verdict_substrate_repair_radius=breaks",
-    "verdict_tax_conservation_above_bits=breaks"
+    "verdict_tax_conservation_above_bits=breaks",
+    "verdict_vision_cross_domain_names_every_operation=holds",
+    "verdict_vision_filter_cuts_before_verifying=holds",
+    "verdict_vision_understand_builds_the_rule=holds"
    ]
   },
   {
@@ -4421,10 +4454,10 @@
     "claim_count=39",
     "confirmed=26",
     "core_clean=True",
-    "core_modules=382",
+    "core_modules=403",
     "not_implemented=0",
     "not_reproduced=4",
-    "outside_core_violations=25",
+    "outside_core_violations=26",
     "rate_rows=20",
     "refuted=9",
     "section_0=1",
@@ -4664,7 +4697,7 @@
   },
   {
    "ambiguity": [],
-   "answer": "report lean: 9604 declarations of the Lean development carry a deterministic Leech address, read back exactly 9476/9476 times with 0 coordinate errors; 7729 addresses are distinct and the quantiser adds no conflation of its own; the nearest declaration by address shares a file 2213 times against 44 for a SHA-256 control and a chance rate of 102922/23056803",
+   "answer": "report lean: 9845 declarations of the Lean development carry a deterministic Leech address, read back exactly 9845/9845 times with 0 coordinate errors; 8005 addresses are distinct and the quantiser adds no conflation of its own; the nearest declaration by address shares a file 2290 times against 40 for a SHA-256 control and a chance rate of 104253/24228545",
    "boundary": "certified",
    "budget": {
     "steps": 6
@@ -4687,25 +4720,25 @@
    "theorems_declared": [],
    "witness": [
     "cache_verdict=fresh",
-    "collision_classes=803",
-    "control_same_file=44",
+    "collision_classes=826",
+    "control_same_file=40",
     "coordinate_errors=0",
     "covering_radius=4",
-    "declarations=9604",
-    "distinct_addresses=7729",
-    "distinct_features=7729",
+    "declarations=9845",
+    "distinct_addresses=8005",
+    "distinct_features=8005",
     "feature_beats_control=True",
-    "feature_linked=336",
-    "feature_same_file=2213",
-    "files=411",
+    "feature_linked=335",
+    "feature_same_file=2290",
+    "files=427",
     "hash_is_chance_like=True",
-    "largest_class=34",
-    "linked_chance=11486/23056803",
-    "moved=9476",
-    "read_back_exact=9476",
-    "same_file_chance=102922/23056803",
+    "largest_class=36",
+    "linked_chance=4633/9691418",
+    "moved=9845",
+    "read_back_exact=9845",
+    "same_file_chance=104253/24228545",
     "scale=9",
-    "shuffled_same_file=27",
+    "shuffled_same_file=29",
     "worst_residual=3"
    ]
   },
@@ -4990,7 +5023,7 @@
   },
   {
    "ambiguity": [],
-   "answer": "report retrieval: the address book used as an index over 9604 Lean declarations, scored on 201 queries against every control.  The address finds a relative in its top 5 for 74 of them -- 427/25 times the closed-form chance of 11/500 -- and beats the digest (4/201), the seeded reshuffle (2/67), a random ranking (2/201) and name search (35/201).  It is beaten decisively by a plain lexical search over the statement text (54/67), ranking the raw feature vectors without any lattice scores 74/201, and an address book built from the identifiers rather than the syntax reaches 98/201 -- so the separation is the feature map's and the ceiling is the projection into twenty four capped integers, not the decoder.  No address shortlist improves on the text control at any size.  What the lattice does earn is exactness: the completeness bound of RequestProject/GLM/Retrieval.lean holds on 489751 pairs with 0 violations, so a radius search prunes the corpus to 3265/244902 of itself while provably keeping every feature-close declaration, and an empty shortlist is a proof of absence",
+   "answer": "report retrieval: the address book used as an index over 9845 Lean declarations, scored on 201 queries against every control.  The address finds a relative in its top 5 for 81 of them -- 911/50 times the closed-form chance of 11/500 -- and beats the digest (5/201), the seeded reshuffle (2/67), a random ranking (11/201) and name search (38/201).  It is beaten decisively by a plain lexical search over the statement text (56/67), ranking the raw feature vectors without any lattice scores 83/201, and an address book built from the identifiers rather than the syntax reaches 113/201 -- so the separation is the feature map's and the ceiling is the projection into twenty four capped integers, not the decoder.  No address shortlist improves on the text control at any size.  What the lattice does earn is exactness: the completeness bound of RequestProject/GLM/Retrieval.lean holds on 502044 pairs with 0 violations, so a radius search prunes the corpus to 224/9845 of itself while provably keeping every feature-close declaration, and an empty shortlist is a proof of absence",
    "boundary": "certified",
    "budget": {
     "steps": 6
@@ -5012,26 +5045,26 @@
    "theorems": [],
    "theorems_declared": [],
    "witness": [
-    "address_hit_rate=74/201",
-    "chance=490851480805241051/22774344505215343920",
-    "corpus=9604",
-    "digest_hit_rate=4/201",
-    "features_hit_rate=74/201",
+    "address_hit_rate=27/67",
+    "chance=3421953433821507019/154679084321314211568",
+    "corpus=9845",
+    "digest_hit_rate=5/201",
+    "features_hit_rate=83/201",
     "goal_features_reproduced=0",
     "goal_queries=101",
     "hybrid_beats_text=False",
     "k=5",
     "lean_file=RequestProject/GLM/Retrieval.lean",
-    "lexical_hit_rate=98/201",
-    "mean_shortlist=6530/51",
-    "name_hit_rate=35/201",
-    "pairs_checked=489751",
+    "lexical_hit_rate=113/201",
+    "mean_shortlist=224/1",
+    "name_hit_rate=38/201",
+    "pairs_checked=502044",
     "queries=201",
-    "random_hit_rate=2/201",
+    "random_hit_rate=11/201",
     "shuffled_hit_rate=2/67",
-    "text_hit_rate=54/67",
-    "times_chance=8384584544208634080/490851480805241051",
-    "times_chance_rounded=427/25",
+    "text_hit_rate=56/67",
+    "times_chance=62333362338440055408/3421953433821507019",
+    "times_chance_rounded=911/50",
     "verdict_address_beats_chance=True",
     "verdict_address_beats_digest=True",
     "verdict_address_beats_name=True",
@@ -5040,7 +5073,7 @@
     "verdict_address_beats_text=False",
     "verdict_guarantee_holds=True",
     "verdict_hybrid_beats_text=False",
-    "verdict_lattice_matches_raw_features=True",
+    "verdict_lattice_matches_raw_features=False",
     "verdict_lexical_beats_structural=True",
     "verdict_lexical_beats_text=False",
     "verdict_text_beats_address=True",
@@ -5049,7 +5082,7 @@
   },
   {
    "ambiguity": [],
-   "answer": "report generated: how much of the substrate can be generated instead of stored, and whether the generated copy is the same object.  Generating is right in principle -- the stored tables audited here cost 9449445 bytes against 24648 for their generators, a ratio of 3149815/8216 to one, every regenerated object checked identical -- and 16949169/16968934 of the overlay's own stored bytes are already caches with a digest.  But the proposed on-the-fly Leech sieve is sound and badly incomplete: it keeps 1152 of the 196560 minimal vectors, because 'all coordinates agree mod 4' is not the Golay condition of Construction C; the repaired sieve agrees with the package's membership test on all 196656 vectors tested.  The snap built on it returned a non-lattice point on 4 of 4 targets in general position, where an exact coset decoder is always inside and within the covering radius.  Of the script's closed-form constants 0 of 3 accuracy claims hold.  The general statements are proved in RequestProject/GLM/ZeroStorage.lean",
+   "answer": "report generated: how much of the substrate can be generated instead of stored, and whether the generated copy is the same object.  Generating is right in principle -- the stored tables audited here cost 9449445 bytes against 24648 for their generators, a ratio of 3149815/8216 to one, every regenerated object checked identical -- and 17444746/17464511 of the overlay's own stored bytes are already caches with a digest.  But the proposed on-the-fly Leech sieve is sound and badly incomplete: it keeps 1152 of the 196560 minimal vectors, because 'all coordinates agree mod 4' is not the Golay condition of Construction C; the repaired sieve agrees with the package's membership test on all 196656 vectors tested.  The snap built on it returned a non-lattice point on 4 of 4 targets in general position, where an exact coset decoder is always inside and within the covering radius.  Of the script's closed-form constants 0 of 3 accuracy claims hold.  The general statements are proved in RequestProject/GLM/ZeroStorage.lean",
    "boundary": "certified",
    "budget": {
     "steps": 7
@@ -5080,8 +5113,8 @@
     "fix_checked=196656",
     "fix_exact=True",
     "minimal_vectors=196560",
-    "repo_generated_bytes=16949169",
-    "repo_generated_fraction=16949169/16968934",
+    "repo_generated_bytes=17444746",
+    "repo_generated_fraction=17444746/17464511",
     "repo_primary_bytes=19765",
     "sextet_confirmed=200",
     "sextet_distinct_outputs=1",
@@ -5165,7 +5198,7 @@
     "stage_wobble-landscape=6",
     "stage_zero-storage=6",
     "stages=studied,implemented,wired,tested,formalised,verified",
-    "total_tests=3320"
+    "total_tests=3328"
    ]
   },
   {
@@ -5581,7 +5614,7 @@
   },
   {
    "ambiguity": [],
-   "answer": "report language: 7 of 30 answerable query kinds -- derive, measure, task, compare by slot shape, verify, analogy, compare by infix shape and comparative by nested shape -- are described rather than hand-written, in 7 slots and 8 operands over 47 and 39 surface forms that cost 15, 13 and 4 decisions about English, all of them counted; every one of those kinds is now read off its description by the runtime with its hand-written branch deleted and frozen in `language.legacy`, and over corpora of 947, 201 and 628 questions generated from the registers that reading gives the same kind and the same options as the deleted branches 947, 201 and 480 times with 0 disagreements, declines all 217 evaluation questions of the undescribed kinds and all 20 narrowing witnesses the branches misread, and round-trips every written question back to the slots it was written from; the 148 questions the nested shape reads and its branch did not are the one declared widening, accounted for with 0 left over, so the round is recorded as described",
+   "answer": "report language: 7 of 31 answerable query kinds -- derive, measure, task, compare by slot shape, verify, analogy, compare by infix shape and comparative by nested shape -- are described rather than hand-written, in 7 slots and 8 operands over 47 and 39 surface forms that cost 15, 13 and 4 decisions about English, all of them counted; every one of those kinds is now read off its description by the runtime with its hand-written branch deleted and frozen in `language.legacy`, and over corpora of 947, 201 and 628 questions generated from the registers that reading gives the same kind and the same options as the deleted branches 947, 201 and 480 times with 0 disagreements, declines all 225 evaluation questions of the undescribed kinds and all 20 narrowing witnesses the branches misread, and round-trips every written question back to the slots it was written from; the 148 questions the nested shape reads and its branch did not are the one declared widening, accounted for with 0 left over, so the round is recorded as described",
    "boundary": "certified",
    "budget": {
     "steps": 9
@@ -5626,13 +5659,13 @@
     "nested_widened=148",
     "openings=17",
     "openings_disjoint=True",
-    "outside=217",
+    "outside=225",
     "phrasings=47",
     "preamble_forms=48",
     "round_trips=947",
     "shape_families=3",
     "slots=7",
-    "undescribed_kinds=23",
+    "undescribed_kinds=24",
     "undescribed_parts=3",
     "verdict=described",
     "widening_unexplained=0",
@@ -5759,7 +5792,37 @@
   },
   {
    "ambiguity": [],
-   "answer": "report query escalation: over 237 evaluation cases no answer moves and no principled refusal is converted (safety = True), and 4 of 18 declared probes resolve above the first rung, 2 of the refusals as certified absences",
+   "answer": "report dynamics: 8 decisions re-read -- 4 the supplied battery holds and 4 parameter sets it never ran -- and 8 distinct answers",
+   "boundary": "certified",
+   "budget": {
+    "steps": 9
+   },
+   "candidates": [],
+   "evidence": [
+    "self-report"
+   ],
+   "expect": "answer",
+   "history": [],
+   "id": "report-dynamics",
+   "kind": "report",
+   "ok_flag": true,
+   "question": "report dynamics",
+   "refusal": "",
+   "replayed": true,
+   "status": "answered",
+   "surface": "planner",
+   "theorems": [],
+   "theorems_declared": [],
+   "witness": [
+    "cases=8",
+    "declared=4",
+    "distinct=8",
+    "off_battery=4"
+   ]
+  },
+  {
+   "ambiguity": [],
+   "answer": "report query escalation: over 245 evaluation cases no answer moves and no principled refusal is converted (safety = True), and 4 of 18 declared probes resolve above the first rung, 2 of the refusals as certified absences",
    "boundary": "certified",
    "budget": {
     "steps": 5
@@ -5783,7 +5846,7 @@
    "witness": [
     "answers_moved=0",
     "cache=fresh",
-    "cases=237",
+    "cases=245",
     "certified_absences=2",
     "principled_refusals_converted=0",
     "probes=18",
@@ -5794,7 +5857,7 @@
   },
   {
    "ambiguity": [],
-   "answer": "report relay: the machine's faculties arranged as a stack rather than scored one at a time.  Gated on the text layer's own confidence -- below 1/10 it is judged to have no evidence for the query -- the two geometric address books carry it, and at k = 5 against the text control the stack reads: the tuning stride 332 -> 335 of 401 (ahead), a disjoint held-out stride 332 -> 336 of 400 (ahead) and bare goal queries 664 -> 668 of 801 (ahead), carrying 11 queries it misses and losing 0.  The same relay to a digest and a reshuffle carries 2, so the gain is the substrate's rather than the list padding's, and the gate fires on only 38 of 1602 queries.  In the grid register the same mechanism runs over 50 ARC puzzles with a generator, a visual filter and a cross-domain check: the filter removes 346/363 of the proposals before the verification gate sees them, and the relay solves 2 against the leading faculty's 1",
+   "answer": "report relay: the machine's faculties arranged as a stack rather than scored one at a time.  Gated on the text layer's own confidence -- below 1/10 it is judged to have no evidence for the query -- the two geometric address books carry it, and at k = 5 against the text control the stack reads: the tuning stride 335 -> 338 of 411 (ahead), a disjoint held-out stride 333 -> 336 of 410 (ahead) and bare goal queries 668 -> 671 of 821 (ahead), carrying 9 queries it misses and losing 0.  The same relay to a digest and a reshuffle carries 0, so the gain is the substrate's rather than the list padding's, and the gate fires on only 36 of 1642 queries.  In the grid register the same mechanism runs over 50 ARC puzzles with a generator, a visual filter and a cross-domain check: the filter removes 346/363 of the proposals before the verification gate sees them, and the relay solves 2 against the leading faculty's 1",
    "boundary": "certified",
    "budget": {
     "steps": 4
@@ -5816,23 +5879,23 @@
    "theorems": [],
    "theorems_declared": [],
    "witness": [
-    "carried=11",
-    "corpus=9604",
+    "carried=9",
+    "corpus=9845",
     "gate=1/10",
-    "goal_fired=19",
-    "goal_leader_hits=664",
-    "goal_queries=801",
-    "goal_relay_hits=668",
-    "holdout_fired=7",
-    "holdout_leader_hits=332",
-    "holdout_queries=400",
+    "goal_fired=18",
+    "goal_leader_hits=668",
+    "goal_queries=821",
+    "goal_relay_hits=671",
+    "holdout_fired=9",
+    "holdout_leader_hits=333",
+    "holdout_queries=410",
     "holdout_relay_hits=336",
     "lean_file=RequestProject/GLM/Relay.lean",
     "lost=0",
-    "tuning_fired=12",
-    "tuning_leader_hits=332",
-    "tuning_queries=401",
-    "tuning_relay_hits=335",
+    "tuning_fired=9",
+    "tuning_leader_hits=335",
+    "tuning_queries=411",
+    "tuning_relay_hits=338",
     "verdict_carried_outnumber_lost=True",
     "verdict_gain_holds_across_the_gate=True",
     "verdict_gain_never_below_across_the_gate=True",
@@ -5852,7 +5915,7 @@
   },
   {
    "ambiguity": [],
-   "answer": "report anonymous: the register where the geometric address is the only faculty left reading.  Rename every identifier of a query outside a declared vocabulary and at k = 5 over 801 queries the text search falls 664 -> 49 of 801 and the identifier address book 291 -> 18 of 801, against the 17 hits chance gives, while the structural address holds 97 -> 95 of 801 -- more than twice any other faculty here.  A renaming cannot move a count of the syntax (801 of 801 queries keep every syntax coordinate, and the rest move only the six that count type words), so the stack's existing gate fires on 493 of 801 and lifts the leader 49 -> 85.  The carry set is a class, not a residue.  Standing, read off the measurement: 1 of its 12 checks fails (text_is_within_twice_chance)",
+   "answer": "report anonymous: the register where the geometric address is the only faculty left reading.  Rename every identifier of a query outside a declared vocabulary and at k = 5 over 821 queries the text search falls 668 -> 39 of 821 and the identifier address book 301 -> 23 of 821, against the 17 hits chance gives, while the structural address holds 112 -> 112 of 821 -- more than twice any other faculty here.  A renaming cannot move a count of the syntax (821 of 821 queries keep every syntax coordinate, and the rest move only the six that count type words), so the stack's existing gate fires on 501 of 821 and lifts the leader 39 -> 69.  The carry set is a class, not a residue.  Standing, read off the measurement: 1 of its 12 checks fails (text_is_within_twice_chance)",
    "boundary": "certified",
    "budget": {
     "steps": 4
@@ -5874,26 +5937,26 @@
    "theorems": [],
    "theorems_declared": [],
    "witness": [
-    "anonymous_address_hits=95",
-    "anonymous_digest_hits=21",
-    "anonymous_lexical_hits=18",
+    "anonymous_address_hits=112",
+    "anonymous_digest_hits=26",
+    "anonymous_lexical_hits=23",
     "anonymous_name_hits=7",
-    "anonymous_random_hits=12",
-    "anonymous_text_hits=49",
-    "chance_at_5=409243100968902877/18777406020254750880",
-    "corpus=9604",
-    "fired=493",
-    "invariant_queries=801",
-    "leader_hits=49",
+    "anonymous_random_hits=37",
+    "anonymous_text_hits=39",
+    "chance_at_5=4578222972666191539/210599549299832450576",
+    "corpus=9845",
+    "fired=501",
+    "invariant_queries=821",
+    "leader_hits=39",
     "lean_file=RequestProject/GLM/Anonymous.lean",
-    "plain_address_hits=97",
-    "plain_digest_hits=15",
-    "plain_lexical_hits=291",
-    "plain_name_hits=135",
-    "plain_random_hits=12",
-    "plain_text_hits=664",
-    "queries=801",
-    "relay_hits=85",
+    "plain_address_hits=112",
+    "plain_digest_hits=22",
+    "plain_lexical_hits=301",
+    "plain_name_hits=142",
+    "plain_random_hits=37",
+    "plain_text_hits=668",
+    "queries=821",
+    "relay_hits=69",
     "verdict_address_holds=True",
     "verdict_address_is_above_twice_chance=True",
     "verdict_address_is_the_clear_leader=True",
@@ -8272,7 +8335,7 @@
   },
   {
    "ambiguity": [],
-   "answer": "The corpus says: The Golay code is generated here from the 12x12 symmetric parity block B of the GLM substrate (``Golay/Code.lean`` / ``substrate/mog.py``), the code being the row space of [I_12 | B] over GF(2). [source_material/ToDo/leechlean/3_leech_bridge/leechlean/leech_core.py#p0.s4] Also: (archive or supplied, copula:is) The Golay code is a [24, 12, 8]_2 code with weight distribution: weight 0: 1 codeword (the zero codeword) weight 8: 759 codewords weight 12: 2576 codewords weight 16: 759 codewords weight 24: 1 codeword (the all-ones codeword) Total: 4096 c [source_material/done/Rule30_GLM_Study/scripts/r30_lorentzian_lift.py#p12.s1] (archive or supplied, copula:is) A Golay code is spanned by its octads, so it is the sum of the cyclic G-modules generated by weight-8 vectors; only modules all of whose words have weight in {0,8,12,16,24} can occur. [source_material/ToDo/lean_to_add/mog_cube_1/glm_clean/exp7_cube_surface.py#p10.s1]",
+   "answer": "The corpus says: The Golay code is a [24, 12, 8]_2 code with weight distribution: weight 0: 1 codeword (the zero codeword) weight 8: 759 codewords weight 12: 2576 codewords weight 16: 759 codewords weight 24: 1 codeword (the all-ones codeword) Total: 4096 codewords. [source_material/done/Rule30_GLM_Study/scripts/r30_lorentzian_lift.py#p12.s1] Also: (data file, copula:is) The Golay code is a [24, 12, 8]_2 code with weight distribution: weight 0: 1 codeword (the zero codeword) weight 8: 759 codewords weight 12: 2576 codewords weight 16: 759 codewords weight 24: 1 codeword (the all-ones codeword) Total: 4096 c [src/glm_universal/reasoning/_data/evidence_model_study.json#p0.s0] (archive or supplied, copula:is) A Golay code is spanned by its octads, so it is the sum of the cyclic G-modules generated by weight-8 vectors; only modules all of whose words have weight in {0,8,12,16,24} can occur. [source_material/ToDo/lean_to_add/mog_cube_1/glm_clean/exp7_cube_surface.py#p10.s1]",
    "boundary": "certified",
    "budget": {
     "steps": 1
@@ -8294,12 +8357,12 @@
    "theorems": [],
    "theorems_declared": [],
    "witness": [
-    "context=24,12,binary,extended,lattice,leech,weight,lean,substrate,glm,mog,one",
-    "documents=277",
-    "head=source_material/ToDo/leechlean/3_leech_bridge/leechlean/leech_core.py#p0.s4",
-    "mentions=658",
+    "context=24,12,binary,extended,weight,lattice,leech,lean,substrate,codeword,parity,bit",
+    "documents=495",
+    "head=source_material/done/Rule30_GLM_Study/scripts/r30_lorentzian_lift.py#p12.s1",
+    "mentions=1120",
     "pattern=copula:is",
-    "ranking=source_material/ToDo/leechlean/3_leech_bridge/leechlean/leech_core.py#p0.s4 | source_material/done/Rule30_GLM_Study/scripts/r30_lorentzian_lift.py#p12.s1 | source_material/ToDo/lean_to_add/mog_cube_1/glm_clean/exp7_cube_surface.py#p10.s1",
+    "ranking=source_material/done/Rule30_GLM_Study/scripts/r30_lorentzian_lift.py#p12.s1 | src/glm_universal/reasoning/_data/evidence_model_study.json#p0.s0 | source_material/ToDo/lean_to_add/mog_cube_1/glm_clean/exp7_cube_surface.py#p10.s1",
     "reading=define",
     "strength=2",
     "support=4",
@@ -8308,7 +8371,7 @@
   },
   {
    "ambiguity": [],
-   "answer": "a digest addresses … integrity never meaning (the corpus's own most frequent continuation; stopped: end of sentence). Witnesses: integrity (22/31, DIGEST.md#p7.s7); never (14/24, DIGEST.md#p7.s7); meaning (16/16, DIGEST.md#p7.s7)",
+   "answer": "a digest addresses … integrity never meaning d3 (the corpus's own most frequent continuation; stopped: end of sentence). Witnesses: integrity (23/33, AGENTS.md#p20.s9); never (16/25, AGENTS.md#p20.s9); meaning (18/18, AGENTS.md#p20.s9); d3 (11/28, AGENTS.md#p20.s9)",
    "boundary": "certified",
    "budget": {
     "steps": 1
@@ -8330,12 +8393,12 @@
    "theorems": [],
    "theorems_declared": [],
    "witness": [
-    "continuation=integrity never meaning",
-    "counts=22/31,14/24,16/16",
+    "continuation=integrity never meaning d3",
+    "counts=23/33,16/25,18/18,11/28",
     "prefix=a digest addresses",
     "reading=continue",
     "stop=end",
-    "witnesses=DIGEST.md#p7.s7 | DIGEST.md#p7.s7 | DIGEST.md#p7.s7"
+    "witnesses=AGENTS.md#p20.s9 | AGENTS.md#p20.s9 | AGENTS.md#p20.s9 | AGENTS.md#p20.s9"
    ]
   },
   {
@@ -8355,7 +8418,7 @@
    "kind": "corpus",
    "ok_flag": false,
    "question": "corpus define zyxwv",
-   "refusal": "corpus (define): the corpus mentions 'zyxwv' in 6 sentences of 5 documents but no sentence defines it by a declared pattern",
+   "refusal": "corpus (define): the corpus mentions 'zyxwv' in 7 sentences of 6 documents but no sentence defines it by a declared pattern",
    "replayed": null,
    "status": "refused",
    "surface": "planner",
@@ -8365,7 +8428,7 @@
   },
   {
    "ambiguity": [],
-   "answer": "'seven' sits at the Leech point (72, 54, 26, 26, 54, 62, 0, 0, 54, 0, 46, 0, 18, 26, 0, 26, 44, 62, 0, 0, 36, 0, 44, -2) (read back exactly: True), from its positional company 'the _' 8, 'a _' 6, '1 _' 3, 'is _' 3, 'and _' 6, 'of _' 7, 'by _' 6, 'in _' 5, '_ the' 2, '_ a' 3, '_ is' 3, '_ and' 5, '_ of' 7, '_ by' 4, '_ in' 5. Its nearest words on the lattice (squared distance): six (2608), four (2656), three (2928), two (3408), ten (3408), nearest (4768), data (5008), five (5360), domain (5728), tools (6128).",
+   "answer": "'seven' sits at the Leech point (72, 54, 26, 20, 54, 0, 62, 0, 54, 36, 72, 0, 18, 28, 28, -2, 36, 0, 64, 0, 36, 46, 0, 0) (read back exactly: True), from its positional company 'the _' 8, 'a _' 6, 'is _' 3, '1 _' 2, 'and _' 6, 'of _' 7, 'by _' 6, 'in _' 4, 'to _' 8, '_ the' 2, '_ a' 3, '_ is' 3, '_ and' 4, '_ of' 7, '_ by' 4, '_ in' 5. Its nearest words on the lattice (squared distance): three (4448), ten (4544), four (5216), twelve (5664), working (6304), five (6736), nine (7600), two (7648), six (7744), token (7888).",
    "boundary": "certified",
    "budget": {
     "steps": 1
@@ -8387,9 +8450,9 @@
    "theorems": [],
    "theorems_declared": [],
    "witness": [
-    "address=72,54,26,26,54,62,0,0,54,0,46,0,18,26,0,26,44,62,0,0,36,0,44,-2",
-    "anchors=the,a,1,is,and,of,2,0,by,t,in,n",
-    "coordinates=8,6,3,3,6,7,0,0,6,0,5,0,2,3,0,3,5,7,0,0,4,0,5,0",
+    "address=72,54,26,20,54,0,62,0,54,36,72,0,18,28,28,-2,36,0,64,0,36,46,0,0",
+    "anchors=the,a,is,1,and,0,of,2,by,in,to,n",
+    "coordinates=8,6,3,2,6,0,7,0,6,4,8,0,2,3,3,0,4,0,7,0,4,5,0,0",
     "readback=True",
     "reading=address",
     "word=seven"
@@ -8422,7 +8485,7 @@
   },
   {
    "ambiguity": [],
-   "answer": "LEECH_SHELLS_STUDY (Phase 164) — The Leech shells from the lattice's definition — the shapes proved, every shell counted from the Golay census; phase 164; status closed; faculty unknown; last altered 31 October 2026; Question: Can the GLM define the Leech lattice by Conway's construction from the Golay code, prove the shapes of its minimal vectors from that definition, and count every shell from the Golay census alone — checked against the theta series, which uses no Golay code — instead of reading the shells from a stored table?; Verdict: Yes. The minimal shapes are proved in Lean from Conway's definition, and every shell is counted from the Golay census walked from the generator, agreeing with the theta series on every shell through norm 14; the stored table's norm-12 shell was wrong and is corrected.; Deciding figure: 6 of 6 marks; the weight census `1, 759, 2576, 759, 1` walked from the generator; 8 of 8 shells agreeing with the theta series `E₄³ − 720Δ` through norm 14; the norm-12 shell 34,408,430,950 → 34,417,656,000.; Recomputed by: `glm_universal.reasoning.leech_shells.shell_report`; Marks: 6 declared (L1, S1, S2, S3, T1, F1); met 6; Builds on: LLVQ_TABLE_STUDY, TOOL_MACHINE_STUDY; Built on by: LEECH_KISSING_STUDY, LEECH_SHELL_COUNT_STUDY; Also links to: GLM_ACADEMIC_PAPER, LEECH_KISSING_STUDY, LEECH_SHELL_COUNT_STUDY, PI_MACHINE_STUDY; Code: reasoning/leech_shells.py, reasoning/llvq.py, substrate/leech2.py; Tests: test_leech_shells.py; Lean missing: LeechMachine, LeechShells, ToolMachine; Prose: studies/LEECH_SHELLS_STUDY.md",
+   "answer": "LEECH_SHELLS_STUDY (Phase 164) — The Leech shells from the lattice's definition — the shapes proved, every shell counted from the Golay census; phase 164; status closed; faculty unknown; last altered 31 October 2026; Question: Can the GLM define the Leech lattice by Conway's construction from the Golay code, prove the shapes of its minimal vectors from that definition, and count every shell from the Golay census alone — checked against the theta series, which uses no Golay code — instead of reading the shells from a stored table?; Verdict: Yes. The minimal shapes are proved in Lean from Conway's definition, and every shell is counted from the Golay census walked from the generator, agreeing with the theta series on every shell through norm 14; the stored table's norm-12 shell was wrong and is corrected.; Deciding figure: 6 of 6 marks; the weight census `1, 759, 2576, 759, 1` walked from the generator; 8 of 8 shells agreeing with the theta series `E₄³ − 720Δ` through norm 14; the norm-12 shell 34,408,430,950 → 34,417,656,000.; Recomputed by: `glm_universal.reasoning.leech_shells.shell_report`; Marks: 6 declared (L1, S1, S2, S3, T1, F1); met 6; Builds on: LLVQ_TABLE_STUDY, TOOL_MACHINE_STUDY; Built on by: LEECH_KISSING_STUDY, LEECH_SHELL_COUNT_STUDY; Also links to: GLM_ACADEMIC_PAPER, LEECH_KISSING_STUDY, LEECH_SHELL_COUNT_STUDY, PI_MACHINE_STUDY; Code: reasoning/leech_shells.py, reasoning/llvq.py, substrate/leech2.py; Tests: test_leech_shells.py; Lean: LeechShells; Lean missing: LeechMachine, ToolMachine; Prose: studies/LEECH_SHELLS_STUDY.md",
    "boundary": "certified",
    "budget": {
     "steps": 2
@@ -8445,7 +8508,7 @@
    "theorems_declared": [],
    "witness": [
     "code=0",
-    "lines=14",
+    "lines=15",
     "named=LEECH_SHELLS_STUDY,LLVQ_TABLE_STUDY,TOOL_MACHINE_STUDY,LEECH_KISSING_STUDY,LEECH_SHELL_COUNT_STUDY,GLM_ACADEMIC_PAPER,PI_MACHINE_STUDY"
    ]
   },
@@ -8688,7 +8751,7 @@
   },
   {
    "ambiguity": [],
-   "answer": "derive: not derivable -- none of the 30 wheels derives it, and no single wheel's axioms name all of its quantities (each wheel is asked on its own; pooling the axioms of different wheels conflates their quantities). Named by: force: W5, W6; power: W1, W2, W4, W5, W15; time: W11, W15, W16, W23, W28, W29 [absorbed ahead of the build: absorbed by the owner's decision of 1 November 2026 (intake item cent_compiler_v12) on its measurements and a standalone Lean check; the owner's build (scripts/rebuild_lean.sh) has still to confirm its Lean (IntakeChecks/Derivability, Wheels/CentWheels)] [read as `tool derive power = force * time`]",
+   "answer": "derive: not derivable -- none of the 39 wheels derives it, and no single wheel's axioms name all of its quantities (each wheel is asked on its own; pooling the axioms of different wheels conflates their quantities). Named by: force: W5, W6, W40; power: W1, W2, W4, W5, W15; time: W11, W15, W16, W23, W28, W29 [absorbed ahead of the build: absorbed by the owner's decision of 1 November 2026 (intake item cent_compiler_v12) on its measurements and a standalone Lean check; the owner's build (scripts/rebuild_lean.sh) has still to confirm its Lean (IntakeChecks/Derivability, Wheels/CentWheels)] [read as `tool derive power = force * time`]",
    "boundary": "uncertified",
    "budget": {
     "steps": 1
@@ -9328,8 +9391,173 @@
    "theorems": [],
    "theorems_declared": [],
    "witness": []
+  },
+  {
+   "ambiguity": [],
+   "answer": "divergent",
+   "boundary": "certified",
+   "budget": {
+    "steps": 3
+   },
+   "candidates": [],
+   "evidence": [
+    "computation"
+   ],
+   "expect": "answer",
+   "history": [],
+   "id": "dynamics-regime-above",
+   "kind": "dynamics",
+   "ok_flag": true,
+   "question": "is the gradient descent with eta = 2.5 and a = 1 convergent, divergent or marginal?",
+   "refusal": "",
+   "replayed": true,
+   "status": "answered",
+   "surface": "planner",
+   "theorems": [],
+   "theorems_declared": [],
+   "witness": [
+    "answer=divergent",
+    "domain=gd"
+   ]
+  },
+  {
+   "ambiguity": [],
+   "answer": "convergent",
+   "boundary": "certified",
+   "budget": {
+    "steps": 3
+   },
+   "candidates": [],
+   "evidence": [
+    "computation"
+   ],
+   "expect": "answer",
+   "history": [],
+   "id": "dynamics-regime-below",
+   "kind": "dynamics",
+   "ok_flag": true,
+   "question": "is the gradient descent with eta = 1.5 and a = 1 convergent, divergent or marginal?",
+   "refusal": "",
+   "replayed": true,
+   "status": "answered",
+   "surface": "planner",
+   "theorems": [],
+   "theorems_declared": [],
+   "witness": [
+    "answer=convergent",
+    "domain=gd"
+   ]
+  },
+  {
+   "ambiguity": [],
+   "answer": "no: the denominator bits hold at 3 for every step to step 250, so there is no growth to certify",
+   "boundary": "certified",
+   "budget": {
+    "steps": 3
+   },
+   "candidates": [],
+   "evidence": [
+    "computation"
+   ],
+   "expect": "answer",
+   "history": [],
+   "id": "dynamics-certificate-dyadic",
+   "kind": "dynamics",
+   "ok_flag": true,
+   "question": "does the logistic orbit from 0.25 at rate 4 carry a non-periodicity certificate inside the denominator window?",
+   "refusal": "",
+   "replayed": true,
+   "status": "answered",
+   "surface": "planner",
+   "theorems": [],
+   "theorems_declared": [],
+   "witness": [
+    "answer=no: the denominator bits hold at 3 for every step to step 250, so there is no growth to certify",
+    "domain=logistic"
+   ]
+  },
+  {
+   "ambiguity": [],
+   "answer": "yes: one and the same mass 114310515873015873015873015873/62500000000000000000000000000 at every step to step 250",
+   "boundary": "certified",
+   "budget": {
+    "steps": 3
+   },
+   "candidates": [],
+   "evidence": [
+    "computation"
+   ],
+   "expect": "answer",
+   "history": [],
+   "id": "dynamics-conservation",
+   "kind": "dynamics",
+   "ok_flag": true,
+   "question": "is the sum of the diffused field conserved exactly by the telescoping correction?",
+   "refusal": "",
+   "replayed": true,
+   "status": "answered",
+   "surface": "planner",
+   "theorems": [],
+   "theorems_declared": [],
+   "witness": [
+    "answer=yes: one and the same mass 114310515873015873015873015873/62500000000000000000000000000 at every step to step 250",
+    "domain=diff"
+   ]
+  },
+  {
+   "ambiguity": [],
+   "answer": "no: 0 < x < 1 with both fitnesses positive at every step to step 16, so no absorbing state is reached inside the window",
+   "boundary": "certified",
+   "budget": {
+    "steps": 3
+   },
+   "candidates": [],
+   "evidence": [
+    "computation"
+   ],
+   "expect": "answer",
+   "history": [],
+   "id": "dynamics-absorbing",
+   "kind": "dynamics",
+   "ok_flag": true,
+   "question": "does the two-strategy replicator with payoff matrix [[2,1],[1,2]] from 0.00001 have an absorbing state?",
+   "refusal": "",
+   "replayed": true,
+   "status": "answered",
+   "surface": "planner",
+   "theorems": [],
+   "theorems_declared": [],
+   "witness": [
+    "answer=no: 0 < x < 1 with both fitnesses positive at every step to step 16, so no absorbing state is reached inside the window",
+    "domain=repl"
+   ]
+  },
+  {
+   "ambiguity": [],
+   "answer": "",
+   "boundary": "refused",
+   "budget": {
+    "steps": 1
+   },
+   "candidates": [],
+   "evidence": [
+    "computation"
+   ],
+   "expect": "refusal",
+   "history": [],
+   "id": "dynamics-missing-parameter",
+   "kind": "dynamics",
+   "ok_flag": false,
+   "question": "is the gradient descent with its rate left out convergent, divergent or marginal?",
+   "refusal": "dynamics: a gd decision needs eta, a; this question gives none of eta, a",
+   "replayed": null,
+   "status": "refused",
+   "surface": "planner",
+   "theorems": [],
+   "theorems_declared": [],
+   "witness": []
   }
  ],
- "source_digest": "108a3d9a20f16a48c8abcb4bed61dffea4b3c50172dade9d5d461995043422b3",
+ "source_digest": "b249721121780163332db494e0413b8297e37d1f10b2f696f8ea967d15cf04a9",
  "taken": 9
 }

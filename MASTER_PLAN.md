@@ -5,7 +5,7 @@
 
 **Question.** What has each phase of the wiring plan delivered, and what does the next round start from?
 
-**Verdict.** Phase 191 is closed: an item's written and statically checked Lean files can be carried
+**Verdict.** **Phase 194** is taken: the intake pipeline now treats Lean as the final check and measures absorption on the machine — `lean_deferred` (`intake lean-defer`) passes the two Lean stages over by the owner's decision, and a promotion to `absorbed` needs `glm_use`, a GLM command run and recorded by `intake use`; the first item taken under it is the ladder, reached from the answering path as `tool dimension ladder [n|bridge]`. Phase 193 is closed: the intake item `dimension_ladder` absorbed as a measurement — the record sphere packing in each dimension 1 to 24, its status and its gain over the grid held exactly in `reasoning/dimension_ladder.py`, 8 of 8 marks, three perturbation controls refused and the A₂-in-D₃ bridge verified both ways on an enumerated box. Phase 192 is closed: the repository made readable to a session — `WORK.yaml` (the work register, `glm-work/v1`), `tools brief` (the register, the manifests, the stored gates and the next action in one read) and [`AGENTS.md`](AGENTS.md) (the standing instruction), with `brief --check` holding 13 rows against `STATUS.md` §2.1 and 208 study manifests; it moves none of derive, address or refuse, and its record says so. Phase 191 is closed: an item's written and statically checked Lean files can be carried
 past *Lean verified* as `lean_owed`, so the stages above the build record are reachable while the build
 is still owed, and `confirm-build` records the build that ends the flag. Phase 190 is closed: three of the thirteen missing Lean files rebuilt as proposed files
 (`lean_recovery` in the intake) from the API their six held consumers call and the theorem names their
@@ -29,8 +29,8 @@ addressing. Each item says what was built, where it lives, and how to see it
 recompute itself.
 
 Everything below is reachable from the package's public API and from the query
-runtime — **<!--figure:query-kinds-->31 query kinds<!--/figure-->**, **<!--figure:report-subjects-->67 report subjects<!--/figure-->** and **<!--figure:registers-->8 registers<!--/figure-->** — is
-covered by the test suite (<!--figure:test-files-->264 test files<!--/figure-->),
+runtime — **<!--figure:query-kinds-->32 query kinds<!--/figure-->**, **<!--figure:report-subjects-->68 report subjects<!--/figure-->** and **<!--figure:registers-->8 registers<!--/figure-->** — is
+covered by the test suite (<!--figure:test-files-->287 test files<!--/figure-->),
 and — where it is a report or a task — has a generated column-3 script that
 recomputes the claim in a **fresh interpreter** and fails if anything differs.
 
@@ -187,6 +187,292 @@ as everything else: only the open phase is state.
 
 ---
 
+## Phase 195 — the stored measurements swept, and the census taken in smaller slices
+
+**Phase 195** is taken: the corpus gate had not been current since 9 December
+2026, because four rounds had added files after its last pass. The round
+re-took what one session could re-take, repaired the tier contract where the
+check failed, and finished the census after teaching it to take a smaller slice.
+
+*Taken 10 December 2026.*
+
+What the refresh rebuilt
+------------------------
+
+`corpus --refresh` rebuilt the Lean address book (222 decoded, 19,468 reused,
+16 re-decoded as a check, no drift), the lexical book, the document address
+book (1,153 decoded, 4,799 reused, 16 re-checked, no drift: 2,977 units, where
+the frozen snapshot holds 1,506) and the Lean measurements. Three caches were
+re-taken and are current: `tools document-tree --write` (from its frozen
+snapshot, whose state now reads `fresh`), `tools budget-reading --write`, and
+`machine_reading_frozen --write --parts sets,plans` (sets 6, plans 25).
+
+The tier contract
+-----------------
+
+`corpus --check` failed the tier contract on nine studies: the verdict named
+words the body never used (`CATENARY_HODGE_PACKAGE_STUDY`,
+`HIDDEN_MEMORY_STUDY`, `LEECHLEAN_STUDY`, `NOWMOMENT_V4_STUDY`,
+`UBP_LANG_KB_STUDY`, `WOBBLE_BIT_REVERSIBILITY_STUDY`, both formula-wheel
+studies), and six `Recomputed by` cells carried prose where the check needs a
+name that resolves. Each was repaired at the cause: the verdict reworded to the
+words its own body uses, the cell made a dotted name that imports. No claim was
+weakened; `GENERALIZATION_LAYER_STUDY` keeps its stated absence, now spelled as
+the declared string rather than as a name that cannot resolve.
+
+`document_tree.freeze` now refuses a stale address book with the book's own
+verdict and the command that repairs it. It previously refused only an absent
+book, so a present but stale one froze from the sections it held and died with
+`KeyError: studies/CATENARY_HODGE_PACKAGE_STUDY.md#tier-0-the-coarse-read`.
+`tests/test_document_tree.py` holds the refusal in place.
+
+The report that could not be regenerated
+----------------------------------------
+
+`corpus --write` and `corpus --refresh` both died with
+`BrokenProcessPool` once the stored sandbox-planner report went stale. The
+renderer renders blocks in a process pool, one of those blocks asks the planner
+for its fallback rows, and `fallback_rows` opened a pool of its own, which a
+worker of a pool may not do. `planner.in_worker()` now reads both signs -- a
+daemonic process, or a process with a parent -- and a worker takes its rows in
+its own process instead (`tests/test_planner_worker.py`, 2 tests).
+`GLM_PLANNER_JOBS=1` is the same reading from the other side, and the refresh
+that regenerated the report ran in 13 minutes under it.
+
+The census, and the slice size it needed
+----------------------------------------
+
+`tools corpus-resample --write --parts census` takes one slice and stores it.
+One slice of 1,200 queries ran 33 minutes without finishing on this 4-CPU
+workspace, where `SLICE_ROWS`'s note records about ten minutes on a four-core
+host. The slice size is now the caller's: `--rows N` is a parameter throughout
+(`_rows`, `_starts`, `_key`, `_store`, `census_progress`,
+`take_census_slice`), 1,200 stays the default, and the store records its own
+`slice_rows` so a later `--write` with no `--rows` finishes the census at the
+size it was cut at. A store cut at another size is dropped, never mixed.
+
+Measured here: 40 rows in 40 seconds, and 300 rows in 230 to 287 seconds over
+ten slices. The census — 9,845 declaration and goal queries over 427 files —
+then took 33 slices of 300 and finished; `corpus-resample --write` tallied them
+in 14 minutes and the file is fresh. `evidence-model --write` followed (9 of 9
+marks) and `evidence-in-use --write` last (6 of 7, U3 missed; its evaluation
+answered 244 of 245 cases). `evidence-model`'s own four-worker pool died twice
+with `BrokenProcessPool` on this runner, so its measurement was taken serially
+under `GLM_EVIDENCE_JOBS=1`.
+
+## Phase 194 — Lean as the final check, and absorption measured on the machine
+
+**Phase 194** is taken: the intake pipeline learns what the owner asked for on
+5 December 2026 — *Lean can be viewed as a final check (before real-world
+testing/observation) - let's not let it hold up this system and repository from
+development*, and *the absorb process should involve testing using the GLM
+system to see if it can be used to increase reasoning function/scope or general
+operations improvements* — so the two Lean stages are passed over when the
+owner defers the check (`lean_deferred`, `intake lean-defer`), and a promotion
+to `absorbed` now needs `glm_use`: a command that reaches the item through the
+GLM, run and recorded by `intake use`, with the gain it showed.  The first item
+absorbed under the new gate is Phase 193's ladder, reached from the answering
+path as `tool dimension ladder [n|bridge]`.
+
+*Taken 5 December 2026 (the owner's instruction on the pipeline).*
+
+What the line was
+-----------------
+
+The ladder ran `received → triaged → study drafted → tested → Lean written →
+Lean verified → measured → absorbed`, and four devices had already been added
+to get past the build record: `absorb-ahead` (absorb on a standalone Lean check
+by the owner's decision), `lean_owed` (carry an item past *Lean verified*), and
+`lean_not_owed` (an item that owes no Lean at all).  Every one of them was a
+way around a stage that sat in the middle of the line, and the item's own
+contribution to the machine — what the GLM can now do with it — was nowhere in
+the gate.
+
+What was built
+--------------
+
+* **`lean_deferred`** (`intake lean-defer <id> --decision ... --why ...`) — the
+  owner's decision that the item's named Lean files are checked at the end of
+  the line; the two Lean stages are then passed over by `advance` and by
+  `evidence_problems`, the deferral itself is what the ledger checks, and
+  `check` prints it as outstanding.  Refused for an item that names no Lean
+  file (that is `lean_not_owed`) or a closed one.
+* **`glm_use`** (`intake use <id> --command ... --shows ...`) — the command is
+  *run* in the repository with `src` on the path, and its exit status and last
+  line of output are stored with the day and what the run was meant to show.  A
+  promotion to `absorbed` requires it (`gates.glm_use_problems`); a record
+  absorbed before the gate existed is named by `check` as a note, because its
+  absorption cannot be re-measured after the fact.
+* **`tool dimension ladder`** (`runtime/toolbox.py`) — the absorbed ladder
+  reached from the answering path: one rung, the D₃ bridge, or the census, every
+  figure recomputed by the module when asked; English routes
+  (*"what is the record sphere packing in dimension 8"*).
+* **`dimension_ladder`'s `glm_use`** — the answering path put to it and
+  recorded: `src/GLM.py -q "what is the record sphere packing in dimension 8"`
+  answers the E8 rung (`δ² = 1/256`, kissing 240, packing and lattice proved)
+  as `tool dimension ladder 8`.
+* **`tests/test_intake.py`** — 83 tests: the whole line now refuses to absorb
+  without the use record and passes with it, the use record keeps a failing
+  run, and the deferral passes the Lean stages over.
+
+*Written 5 December 2026.*
+
+---
+
+## Phase 193 — the dimension ladder: the record packing in 1 to 24 dimensions, held exactly
+
+**Phase 193** is taken: the intake item `dimension_ladder` absorbed as a
+measurement — `reasoning/dimension_ladder.py` holds the record sphere packing
+for each dimension 1 to 24 with its exact centre density and gain over the
+grid, the two proved sets kept apart, and the A₂-in-D₃ bridge verified rather
+than quoted; 8 of 8 marks, 24 tests, three perturbation controls refused.
+
+*Taken 5 December 2026 (the intake round).*
+
+What it found first
+-------------------
+
+The package could say what the lattices in 24, 32 and 48 dimensions are
+(`reasoning/higher_lattices.py`) but held **no row for the record packing in
+any dimension**: asked `the record sphere packing in dimension 13, is it
+proved`, the corpus returned 1 of 208 studies (`GLM_ACADEMIC_PAPER`, matched on
+the words *record*, *packing*, *dimension*, *proved*) and no section — the
+document address book was stale at the time, so that half of the control was
+not taken. Nothing in the tree could say that dimension 13's record is a
+72-centre packing, that it is not a lattice, and that nothing about it is
+proved.
+
+What was built
+--------------
+
+* **`reasoning/dimension_ladder.py`** — the 24-row table (`centres`, `mu`,
+  the integral Gram determinant where there is one, `delta²` as a `Fraction`),
+  the gain `g² = delta² 4ⁿ`, the two proved sets, the laminated-rung flag, the
+  bridge (`phi3`, `phi3_inv`, `psi`, `psi_inv`, exact Gram determinants and
+  minimal shells by enumeration), and `ladder_report()` — the function the
+  study names as *Recomputed by*. No float and no square root is formed
+  anywhere: a display value is an exact fraction and the reader takes the
+  root.
+* **`tools dimension-ladder [--json] [--selftest]`** — the table and the
+  verdicts, or the whole report as JSON, with a non-zero exit if a
+  perturbation is ever accepted.
+* **`tests/test_dimension_ladder.py`** — 24 tests: the table's shape and
+  classical values, the six checks, the maps' refusals, the three controls, and
+  that the report carries no float.
+* **`studies/DIMENSION_LADDER_STUDY.md`** and its manifest — marks I1 and
+  M1–M7 declared before the module existed, all met.
+* The intake record `dimension_ladder`: `received` → `triaged` →
+  `study_drafted` → `tested` → `measured` → `absorbed`, its three named tests
+  (the package test and the item's own `rungs.py --selftest` and `bridge.py`)
+  run by the intake again at absorption, and the item filed in `done/` byte as
+  supplied.
+* **`intake lean-none`, and the record field `lean_not_owed`
+  (`{study, why, date}`)** — the gate this item found missing.  The ladder
+  required a Lean file of every item at `lean_written`, so a supplied note
+  that states no finite claim of its own could never reach `measured` and
+  could never be absorbed.  The record now says so explicitly, against the
+  closed study whose Lean obligations section says none is owed, and the two
+  Lean stages pass as owed nothing; the decision is refused where the item
+  names Lean files, where the study is not closed, or where the reason is
+  empty.  Six tests in `test_intake.py` hold it.
+
+What it measured
+----------------
+
+18 determinant identities; 24 gain identities, the gain squared being `2⁸`,
+`2²⁴` and `2⁴⁸` at 8, 16 and 24 and the eight-rung spans multiplying it by
+`2¹⁶` and `2²⁴`; `E8 = BW16 = Λ₁₇ = 1/256` with the Leech lattice 256× E8 in
+`delta²` (16× in `delta`); `delta²` at 12 over 13 equal to `65536/59049` while
+11 and 13 tie — the record's density is not monotone; packing proved in
+`(1, 2, 3, 8, 24)` and lattices in `(1..8, 24)`, so 19 dimensions have no
+proved packing, 15 no proved lattice, and 10 whose record is not `Λₙ`;
+`(111)/(001) = 4/3` with `3 · 4/3 = 4 = det D₃`; the bijections on `[-3,3]ⁿ`
+carrying 171, 1,201 and 8,403 points both ways. Three controls — a swapped
+12/13 pair, a falsely proved dimension 9, a K₁₂ determinant of 727 — are each
+refused by the check they break. The E8 and Leech rows are cross-checked
+against `higher_lattices.centre_density`, the one place the package can
+compute the same number twice.
+
+Faculties. *Derivation*: the table's numbers are now a function of
+`(centres, mu, det)` in the package, so a wrong row is a failing test rather
+than a stale quotation, and the ladder's status is data the GLM can read —
+which of the 24 dimensions the literature has settled, and which question
+(packings or lattices) each settlement answers.
+
+What it did not do
+------------------
+
+It moves no other faculty: no parser query kind was wired, no answer changed,
+and no Lean file was written — the item makes no new mathematical claim and
+its identities are arithmetic. The rows are the supplied note's table, so the
+six dimensions above 17 carry no determinant and their density is checked only
+by the gain identity; the corpus address book was not refreshed here, so the
+section half of the corpus control is owed to the next `corpus --refresh`.
+
+## Phase 192 — the repository made readable to a session: the work register, the brief and the standing instruction
+
+**Phase 192** is taken: the repository made readable to a session — `WORK.yaml` (the work register, `glm-work/v1`), `tools brief` (the register, the manifests, the stored gates and the next action in one read) and [`AGENTS.md`](AGENTS.md) (the standing instruction), with `brief --check` holding 13 rows against `STATUS.md` §2.1 and 208 study manifests; it moves none of derive, address or refuse, and its record says so.
+
+*Taken 4 December 2026 (the agent-development round).*
+
+What it found first
+-------------------
+
+The workspace as supplied could not read its own YAML: PyYAML was absent, so
+`corpus.study_index` returned **0** studies of the **208** manifests, the
+intake ledger refused (`PyYAML is needed to read the intake ledger`), and
+`corpus --check` failed in `cost.address_book_cost` with
+`KeyError: 'GLM.AdversarialDialogue.HeadSet'` — a Lean address book reused
+after the file was held. The `.glm_signoff.json` on the tree was written under
+schema 5 and therefore signs nothing under schema 6: the tree arrived unclosed.
+All three are now what `tools brief` reports first, rather than a surprise
+inside a gate.
+
+What was built
+--------------
+
+* **`WORK.yaml`** — one row per open `STATUS.md` §2.1 line: the studies that
+  state it, where to read, what is next, and its stage (`ready`, `ongoing`,
+  `blocked-owner`, `parked`, `measured`, `done`); plus `waiting`, the four
+  things only the owner can do (§2.3). Its schema `glm-work/v1` is registered
+  in `corpus/yaml.py`, so `corpus --check` validates it like any manifest, and
+  `constants.WORK_STAGES` is its one definition of the stages (D21).
+* **`glm_universal.session`** — the brief: the environment, the corpus gate
+  record, the sign-off ledger, the register joined to the manifests and to
+  `STATUS.md` §2.1, the manifests' own figures (732 marks met of 868 declared,
+  42 studies that left a mark missed, 55 Lean citations owed), the intake
+  queue, and **the next action** with its commands. It takes no measurement,
+  runs no subprocess and writes nothing.
+* **`tools brief [--json] [--check]`** — the command a round runs first and
+  again after every gate. `--check` fails when the register, `STATUS.md` §2.1
+  and the manifests disagree, naming the row and the item.
+* **[`AGENTS.md`](AGENTS.md)** — the standing instruction for a session: the
+  first three commands, the seven-step loop, the rules that must not break
+  (D7, D17, D21, D22, the refresh hazard), what this workspace cannot do
+  (Lean), and where a finding goes.
+* **[`ITERATE.md`](ITERATE.md) §0.6** — the same loop stated in the operating
+  manual, next to §0.4 (Lean) and §0.5 (this workspace).
+
+What it measured
+----------------
+
+`brief` prints: 13 register rows (10 ready, 1 ongoing, 1 blocked-owner, 1
+parked), 4 waiting on the owner; 208 manifests with 732 of 868 declared marks
+met; 55 Lean citations missing or held; 14 intake items in `ToDo/`. `brief
+--check` holds. `tests/test_session.py` is **21 tests**, all passing: the
+STATUS parser on a synthetic section, the register's validators, the three
+joins, the order of the next action, the brief's shape and render, and the
+repository's own register against its own `STATUS.md` and manifests — that
+last one is the invariant the round has to keep true.
+
+What it did not do
+------------------
+
+It moved no faculty: nothing here derives, addresses or refuses better than it
+did, and this paragraph is the D15 statement of that. The sign-off was not
+re-taken here (`signoff --close` re-takes the answer censuses and the frozen
+paths: hours on this machine), and the Lean build is still the owner's.
+
 ## Phase 191 — Lean carried as owed: the stages above the build record, without a toolchain
 
 Phase 191 is closed: an item's Lean files, written, in the build tree and
@@ -263,10 +549,12 @@ disagree about what a file declares:
   name modules the tree already holds (`GLM/Distinction`, `FitCapacity`,
   `Packing`, `Triad`, `Layers`), so a port must read the pair before it moves
   anything;
-* the tree already carries flat copies of two `mog_cube_1` files
+* the tree carried flat copies of two `mog_cube_1` files
   (`GLM/CubeStabiliser.lean`, `GLM/CubeSurface.lean`) beside their re-homed
-  versions, which is where `lean_check`'s duplicate-declaration warnings come
-  from: a copy-in has been tried once already;
+  versions, which is where `lean_check`'s duplicate-declaration warnings came
+  from: a copy-in had been tried once already. The flat pair was retired on
+  7 December 2026, the re-homed pair kept, and each of the 128 names now has
+  one definition;
 * `leechlean`'s `LeechLeanCodec.lean` imports
   `RequestProject.GLM.IntakeChecks.LechLeanGolay`, a misspelled module that
   exists nowhere, so that file cannot build as supplied;
@@ -576,14 +864,14 @@ measurement.
   the study manifests `studies/*.yaml`) and `sequence` (the integer and
   Monster wheels, installed provisionally: each answer says so) —
   so the parser's kinds and the evaluation's agree again
-  (<!--figure:query-kinds-->31 query kinds<!--/figure-->,
-  <!--figure:evaluation-case-count-->237<!--/figure--> evaluation cases);
+  (<!--figure:query-kinds-->32 query kinds<!--/figure-->,
+  <!--figure:evaluation-case-count-->245<!--/figure--> evaluation cases);
   the session's lookups split into `runtime/reports/address.py` and
   `runtime/reports/lookup.py`; the corpus reader reads module docstrings; the
   study manifests synchronised with their studies (204); every relative link
   of the written documents repointed to where its file now lives (2,500
   links, 0 broken); the Lean address book rebuilt
-  (<!--figure:lean-declarations-->9,604<!--/figure--> declarations).
+  (<!--figure:lean-declarations-->9,845<!--/figure--> declarations).
 * **The intake and the wheels.** `source_material/ToDo/` and `done/`, the
   ledger `source_material/INTAKE.yaml` and the gates of `python3 -m
   glm_universal.intake` (`register`, `scaffold`, `advance`, `retest`,
@@ -9374,7 +9662,7 @@ chemistry, physics, harmony and program-text classifications and the equation
 check — each with a stated refusal contract and each against a control with the
 substrate removed and against a label prior. Every one gains; the program-text
 operation is **unsafe**, answering
-**<!--figure:opesc-program-wrong-->13<!--/figure-->** of
+**<!--figure:opesc-program-wrong-->14<!--/figure-->** of
 **<!--figure:opesc-program-queries-->576<!--/figure-->** wrongly.
 
 **The blockers, with a pre-registered probe.** `reasoning/blockers.py` declares

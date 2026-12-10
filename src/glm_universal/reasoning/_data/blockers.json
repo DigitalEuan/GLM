@@ -55,9 +55,9 @@
   "probe.canonical.wrong": 1,
   "probe.stable": 17,
   "probe.unrecognised": 11,
-  "python.chance": "1259/7170",
-  "python.digest_control": 34,
-  "python.nearest_shares_module": 112,
+  "python.chance": "1093/14340",
+  "python.digest_control": 13,
+  "python.nearest_shares_module": 65,
   "vocabulary.prediction_held": true,
   "vocabulary.score_moved_by": 0,
   "vocabulary.words_added": 54
@@ -637,11 +637,11 @@
   "beats_chance": true,
   "beats_control": true,
   "chance": {
-   "__fraction__": "1259/7170"
+   "__fraction__": "1093/14340"
   },
-  "digest_control": 34,
+  "digest_control": 13,
   "expected_by_chance": {
-   "__fraction__": "10072/239"
+   "__fraction__": "4372/239"
   },
   "features": [
    "arguments",
@@ -670,15 +670,15 @@
    "name_length"
   ],
   "functions": 240,
-  "modules": 12,
-  "nearest_shares_module": 112,
+  "modules": 18,
+  "nearest_shares_module": 65,
   "rate": {
-   "__fraction__": "7/15"
+   "__fraction__": "13/48"
   },
   "reading": "the vector holds syntax counts only -- no name, no module, no path -- so a rate above chance is the geometry carrying something about the code",
   "usable": true
  },
- "source_digest": "4a7ef4083a6733a785b4cada572c724d9eba6e94fbb3523c2ee6867fdd59d573",
+ "source_digest": "7418f36dc9c60ecd9a5c5f52cbead9537c0955c3bdacde3202c076c0b387872b",
  "unrecognised": 11,
  "vocabulary": {
   "baseline": {

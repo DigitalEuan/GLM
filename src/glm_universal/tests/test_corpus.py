@@ -32,6 +32,8 @@ which drifts fails a run rather than misleading a reader.
   rate is a :class:`~fractions.Fraction` and every distance an ``int``.
 
 *Last altered 31 October 2026 (repository check): usage commands rewritten to start from the repository root (``PYTHONPATH=src``).*
+*Last altered 7 December 2026 (§5a re-measured: 272 units, 424 Lean file names, a median of 236 against an any-Lean-file row of 257, so the recorded median excess is 108; ITERATION_COST_STUDY.md §5l).*
+
 *Last altered 1 November 2026 (Phase 186): the recorded median excess is 24 (ITERATION_COST_STUDY.md §5l).*
 """
 
@@ -475,8 +477,15 @@ class TestTheIterationCost(unittest.TestCase):
     #: any-Lean-file row, as recorded (Phase 115: by one; re-measured 31
     #: October 2026 after the reorganisation: by 23, every glob unit reaching
     #: the ledger's tree walk; 1 November 2026, Phase 186: by 24, three of its
-    #: five new test files taking the whole development -- ITERATION_COST_STUDY.md §5l).
-    RECORDED_MEDIAN_EXCESS = 24
+    #: five new test files taking the whole development; 7 December 2026: by
+    #: 108 (236 against half of 257, 128), the `*.lean` walk in
+    #: `reasoning/lean_tree.py` now reaching 221 of the 272 units and
+    #: `signoff/rules.py` every one of them; and 7 December 2026 again, after
+    #: the §5e repair took the answering path off the runtime: by 101 (229
+    #: against half of 257, 128), the three modules §5e names carrying 1, 1
+    #: and 12 Lean files where they carried all 429 -- ITERATION_COST_STUDY.md
+    #: §5l, closing paragraph).
+    RECORDED_MEDIAN_EXCESS = 101
 
     def test_no_module_on_the_answering_path_reads_the_development(self):
         """The §5e rule, pinned at the modules that have broken it.
@@ -640,9 +649,13 @@ class TestEveryStoredMeasurementIsAccountedFor(unittest.TestCase):
     def test_every_cache_names_the_command_that_re_takes_it(self):
         census = ca.cache_census()
         self.assertEqual((), census["without_a_command"])
+        # A ``tools`` sub-command, or the command the cache's own module names
+        # in ``RETAKE`` -- either way one command a session can run, and one
+        # that exists: the sub-command test below pins the first kind.
         commands = ca.commands_by_module()
+        declared = ca.declared_commands()
         for name in ca.cached_modules():
-            self.assertIn(name, commands)
+            self.assertTrue(name in commands or name in declared, name)
 
     def test_the_commands_are_sub_commands_the_tool_actually_has(self):
         from glm_universal import tools

@@ -1,0 +1,93 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 10 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: 'Exact correctness on the 30 pre-registered derivation tasks: at least **90% of the solvable
+  tasks exact** — with six solvable tasks that is **all six** — **0** confident wrong answers on any of
+  the 30, and **all 24** controls refused with a reason that names the **first unmet precondition**. Every
+  figure is a count of tasks, with no float on the path (D7).'
+directives:
+- D7
+- D22
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - reasoning/derivation_tasks.py
+  - reasoning/typed_plans.py
+  - runtime/semantic_plan.py
+  lean:
+  - AxiomAuditAll
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: GENERALIZATION_LAYER_STUDY.md
+  test:
+  - test_derivation_tasks.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: GENERALIZATION_LAYER_STUDY
+junctions: []
+last_altered: 10 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - I1
+  - I2
+  - I3
+  - I4
+  met:
+  - I1
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: Does the roadmap's P3 — typed compositional derivation — help the GLM as the roadmap offers
+  it, once its 30 tasks run, its finite claims are proved in Lean and its help is measured against the
+  GLM without it?
+recomputed_by: (hand-written argument; nothing to recompute)
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 0-what-this-document-is
+  heading: 0. What this document is
+- anchor: 1-what-the-item-offers-and-what-is-taken-from-it
+  heading: 1. What the item offers, and what is taken from it
+- anchor: 2-the-questions
+  heading: 2. The questions
+- anchor: 3-the-marks-declared-before-the-code
+  heading: 3. The marks, declared before the code
+- anchor: 4-controls
+  heading: 4. Controls
+- anchor: 5-lean-obligations
+  heading: 5. Lean obligations
+- anchor: 6-what-this-round-does-not-do
+  heading: 6. What this round does not do
+- anchor: 7-files
+  heading: 7. Files
+- anchor: 8-the-measurement
+  heading: 8. The measurement
+status: open
+successors: []
+superseded_by: ''
+supersedes: []
+title: GLM IMPROVEMENT ROADMAP — intake study (draft)
+verdict: 'Not yet measured: this is the pre-registration for **P3 only**, written before any module of
+  the round exists. P1 (typed semantic IR and planner) and P2 (held-out evaluation) are already absorbed
+  in `SEMANTIC_PLAN_STUDY`, so P3 is the first open package by the roadmap''s own order.'
+wobble_deps: []

@@ -13,6 +13,16 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 10 December 2026 (Phase 195, the corpus sweep: the "Just closed"
+paragraph carries it, and §1's known failures are now the three census caches the
+sweep could not finish rather than the thirty it started from).*
+
+*Last altered 7 December 2026 (§1's test-suite row states the corpus gate's three
+known failures instead of claiming zero: the thirty stale measurement caches,
+`machine_reading_frozen`'s missing re-taking command, and the `cost-planner`
+block that reads a state the same pass changes — §5e itself is repaired, the
+three measurement modules off the Lean development).*
+
 *Last altered 31 October 2026 (repository check: §1 commands from the repository root, §1b replaced by the repository-check status, §2.1 item 0 taken and its remainder stated, §2.2 the Lean-corpus reports and the iteration cost re-measured, §2.3 the owner's two scripts and the missing Lean files; later the same day the two wheel items held back from absorption until the owner's Lean build, the build-record gate and `scripts/apply_reorganisation.sh` made content-checked; then the intake's acceptance decisions and current test results, its test runner where pytest is absent, and the two scripts' exit status; then, by the owner's decision, the two wheel items installed provisionally in the wheels folder, marked as such until the Lean build log confirms them; then the result model's Lean declaration lookup restored and its census re-taken).*
 
 *Last altered 1 November 2026 (repository check: §1 records the final hand run of the whole test suite and of the other gates on the final tree, and the six tests that wait on the Lean build; the two planner fallback tests re-counted).*
@@ -121,7 +131,20 @@ ledger as a local-only item).
 Every part of the owner's plan of 19 October 2026 has been taken (§2.0); the
 next round starts from §2.1.
 
-**Just closed: Phase 186 — the intake items absorbed where they measurably
+**Just closed: Phase 195 — the stored measurements swept, and the census taken in
+smaller slices** (10 December 2026; record in `MASTER_PLAN.md` "Phase
+195"). `corpus --refresh` rebuilt the Lean address book (222 decoded, 19,468
+reused, no drift), the lexical and document books (2,976 units) and the Lean
+measurements; `document-tree`, `budget-reading` and `machine_reading_frozen` were
+re-taken and are current; nine studies' tier-0 contracts were repaired at their
+cause; `document_tree.freeze` now refuses a stale address book with the book's
+verdict rather than dying on a `KeyError`. The census then closed: `--rows`
+makes the slice the caller's (300 rows took 230 to 287 seconds where 1,200 ran
+past 33 minutes), so 9,845 queries were taken in 33 slices and both evidence
+censuses were re-taken against the fresh file — `evidence-model` at 9 of 9 marks,
+`evidence-in-use` at 6 of 7 (U3 missed, 244 of 245 evaluation cases answered).
+
+**Before it, Phase 186 — the intake items absorbed where they measurably
 help** (1 November 2026;
 [`INTAKE_CAPABILITY_STUDY.md`](studies/INTAKE_CAPABILITY_STUDY.md), record in
 `MASTER_PLAN.md` "Phase 186"), from the owner's request of that day and the
@@ -213,19 +236,19 @@ earlier; each is recorded in `MASTER_PLAN.md`.
 
 | instrument | command | result |
 |---|---|---|
-| test suite | `PYTHONPATH=src python3 -m pytest src/glm_universal/tests -q` | **<!--figure:suite-->(not yet measured: suite)<!--/figure-->**, zero failures |
-| end-to-end CLI evaluation | `PYTHONPATH=src python3 -m glm_universal.evaluation --jobs 8` | **<!--figure:evaluation-case-count-->237<!--/figure-->** cases — 0 confidently wrong, every refusal a `boundary` |
+| test suite | `PYTHONPATH=src python3 -m pytest src/glm_universal/tests -q` | **<!--figure:suite-->(not yet measured: suite)<!--/figure-->**, and the corpus gate's known failures: the thirty stale measurement caches, `machine_reading_frozen` (counted by the cache census with no re-taking command in `tools.py`), and the `cost-planner` block that cannot settle (7 December 2026) |
+| end-to-end CLI evaluation | `PYTHONPATH=src python3 -m glm_universal.evaluation --jobs 8` | **<!--figure:evaluation-case-count-->245<!--/figure-->** cases — 0 confidently wrong, every refusal a `boundary` |
 | benchmark suites | `PYTHONPATH=src python3 -m glm_universal.benchmarks` | **2,389 / 2,390** across 5 suites |
 | capability probes | `PYTHONPATH=src python3 -m glm_universal.capabilities` | 33 probes — 20 hold, 13 break, 0 surprises |
-| Lean development | `scripts/rebuild_lean.sh` (`lake build` from the repository root) | <!--figure:lean-files-->418 Lean files<!--/figure-->, **0 `sorry`** |
+| Lean development | `scripts/rebuild_lean.sh` (`lake build` from the repository root) | <!--figure:lean-files-->433 Lean files<!--/figure-->, **0 `sorry`** |
 | corpus | `PYTHONPATH=src python3 -m glm_universal.corpus --check` | the tier contract, the coverage claim of `ENTRY.md`, every generated block and every derived cache |
 
 The package holds **<!--figure:registers-->8 registers<!--/figure-->** beside a 45-class comparison register,
-**<!--figure:query-kinds-->31 query kinds<!--/figure-->** one of which
-dispatches **<!--figure:report-subjects-->67 report subjects<!--/figure-->**, and 3 tasks. The Lean development is
+**<!--figure:query-kinds-->32 query kinds<!--/figure-->** one of which
+dispatches **<!--figure:report-subjects-->68 report subjects<!--/figure-->**, and 3 tasks. The Lean development is
 addressed declaration by declaration: `reasoning/lean_address.py` gives each of
-the <!--figure:lean-declarations-->9,604<!--/figure--> declarations a deterministic Leech address computed from 24 structural
-counts of its statement. Read back exactly <!--figure:lean-declarations-->9,604<!--/figure-->/<!--figure:lean-declarations-->9,604<!--/figure--> with 0 coordinate errors
+the <!--figure:lean-declarations-->9,845<!--/figure--> declarations a deterministic Leech address computed from 24 structural
+counts of its statement. Read back exactly <!--figure:lean-declarations-->9,845<!--/figure-->/<!--figure:lean-declarations-->9,845<!--/figure--> with 0 coordinate errors
 (`report lean`). The other forty-odd instruments, each with its command and its
 current figure, are the table in [`SYSTEM.md`](SYSTEM.md) §1.
 
@@ -278,11 +301,11 @@ to end and repaired. What that left:
   (answered from the study manifests, `studies/*.yaml`) and `sequence` (the
   Integer and Monster wheels, installed provisionally: every answer from them
   says so) — make
-  **<!--figure:query-kinds-->31 query kinds<!--/figure-->**, and the evaluation
-  set has <!--figure:evaluation-case-count-->237<!--/figure--> cases. The
+  **<!--figure:query-kinds-->32 query kinds<!--/figure-->**, and the evaluation
+  set has <!--figure:evaluation-case-count-->245<!--/figure--> cases. The
   manifests are synchronised with their studies, every relative link in the
   written documents resolves, the Lean address book holds
-  <!--figure:lean-declarations-->9,604<!--/figure--> declarations, and building
+  <!--figure:lean-declarations-->9,845<!--/figure--> declarations, and building
   a session no longer imports the walk of the whole Lean development (the
   sign-off ledger's closure test).
 * **The intake.** `source_material/ToDo/` (not yet taken through) and
@@ -322,7 +345,7 @@ to end and repaired. What that left:
   9,341 declarations of the build tree, none undeclared
   (`studies/EVIDENCE_MODEL_STUDY.md` §7.6; at Phase 186, 23 against 9,400),
   and the evidence-in-use census is 7 of 7. The evaluation answers all
-  <!--figure:evaluation-case-count-->237<!--/figure--> cases (the 227 of the
+  <!--figure:evaluation-case-count-->245<!--/figure--> cases (the 227 of the
   repository check in 176 s on eight processes; with Phase 186's ten, in 242 s
   on six): the three Lean-corpus reports that had passed the 300-second
   limit at 9,341 declarations were made fast without moving an answer
@@ -331,7 +354,7 @@ to end and repaired. What that left:
   `src/glm_universal/tests/README.md`, with no row marked lost; with the
   provisional wheels' three test files and the migration script's test, the suite had
   255 files at the repository check, and Phase 186 added five:
-  <!--figure:test-files-->264 test files<!--/figure-->.
+  <!--figure:test-files-->287 test files<!--/figure-->.
 * **The owner-run checks.** `scripts/rebuild_lean.sh` (the Lean build and
   axiom audit) and `scripts/check_repository.sh` (tests under pytest,
   evaluation, corpus check, Lean tree check), each writing its log to

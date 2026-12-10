@@ -549,6 +549,17 @@
    "layer": "L1",
    "query": "largest temperature",
    "tag": "absent"
+  },
+  {
+   "answered": false,
+   "answered_as_prose": false,
+   "cost": 1,
+   "escalatable": true,
+   "id": "dynamics-missing-parameter",
+   "kind": "dynamics",
+   "layer": "L1",
+   "query": "is the gradient descent with its rate left out convergent, divergent or marginal?",
+   "tag": "absent"
   }
  ],
  "evaluation": [
@@ -877,6 +888,21 @@
    "escalated": false,
    "expect": "answer",
    "id": "describe-water",
+   "kind": "describe",
+   "layer": "L1",
+   "refusal_tag": null,
+   "same_answer": true
+  },
+  {
+   "answer": "set electronegativity_present: 95 of 118 rows -- H, Li, Be, B, C, N, O, F, Na, Mg, Al, Si, and 83 more",
+   "answered": true,
+   "comparable": true,
+   "cost": 1,
+   "direct_answer": "set electronegativity_present: 95 of 118 rows -- H, Li, Be, B, C, N, O, F, Na, Mg, Al, Si, and 83 more",
+   "direct_ok": true,
+   "escalated": false,
+   "expect": "answer",
+   "id": "describe-declared-set",
    "kind": "describe",
    "layer": "L1",
    "refusal_tag": null,
@@ -1348,11 +1374,11 @@
    "same_answer": true
   },
   {
-   "answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'extremum', 'carrier', 'locate', 'hole', 'corpus', 'tool', 'study', 'sequence'].",
+   "answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'dynamics', 'extremum', 'carrier', 'locate', 'hole', 'corpus', 'tool', 'study', 'sequence'].",
    "answered": false,
    "comparable": true,
    "cost": 1,
-   "direct_answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'extremum', 'carrier', 'locate', 'hole', 'corpus', 'tool', 'study', 'sequence'].",
+   "direct_answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'dynamics', 'extremum', 'carrier', 'locate', 'hole', 'corpus', 'tool', 'study', 'sequence'].",
    "direct_ok": false,
    "escalated": false,
    "expect": "answer",
@@ -1423,11 +1449,11 @@
    "same_answer": true
   },
   {
-   "answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'extremum', 'carrier', 'locate', 'hole', 'corpus', 'tool', 'study', 'sequence'].",
+   "answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'dynamics', 'extremum', 'carrier', 'locate', 'hole', 'corpus', 'tool', 'study', 'sequence'].",
    "answered": false,
    "comparable": true,
    "cost": 1,
-   "direct_answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'extremum', 'carrier', 'locate', 'hole', 'corpus', 'tool', 'study', 'sequence'].",
+   "direct_answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'dynamics', 'extremum', 'carrier', 'locate', 'hole', 'corpus', 'tool', 'study', 'sequence'].",
    "direct_ok": false,
    "escalated": false,
    "expect": "refusal",
@@ -2128,11 +2154,11 @@
    "same_answer": true
   },
   {
-   "answer": "report lean: 9604 declarations of the Lean development carry a deterministic Leech address, read back exactly 9476/9476 times with 0 coordinate errors; 7729 addresses are distinct and the quantiser adds no conflation of its own; the nearest declaration by address shares a file 2213 times against 44 for a SHA-256 control and a chance rate of 102922/23056803",
+   "answer": "report lean: 9723 declarations of the Lean development carry a deterministic Leech address, read back exactly 9723/9723 times with 0 coordinate errors; 7912 addresses are distinct and the quantiser adds no conflation of its own; the nearest declaration by address shares a file 2267 times against 40 for a SHA-256 control and a chance rate of 69152/15754501",
    "answered": true,
    "comparable": true,
    "cost": 1,
-   "direct_answer": "report lean: 9604 declarations of the Lean development carry a deterministic Leech address, read back exactly 9476/9476 times with 0 coordinate errors; 7729 addresses are distinct and the quantiser adds no conflation of its own; the nearest declaration by address shares a file 2213 times against 44 for a SHA-256 control and a chance rate of 102922/23056803",
+   "direct_answer": "report lean: 9723 declarations of the Lean development carry a deterministic Leech address, read back exactly 9723/9723 times with 0 coordinate errors; 7912 addresses are distinct and the quantiser adds no conflation of its own; the nearest declaration by address shares a file 2267 times against 40 for a SHA-256 control and a chance rate of 69152/15754501",
    "direct_ok": true,
    "escalated": false,
    "expect": "answer",
@@ -2233,11 +2259,11 @@
    "same_answer": true
   },
   {
-   "answer": "report retrieval: the address book used as an index over 9604 Lean declarations, scored on 201 queries against every control.  The address finds a relative in its top 5 for 74 of them -- 427/25 times the closed-form chance of 11/500 -- and beats the digest (4/201), the seeded reshuffle (2/67), a random ranking (2/201) and name search (35/201).  It is beaten decisively by a plain lexical search over the statement text (54/67), ranking the raw feature vectors without any lattice scores 74/201, and an address book built from the identifiers rather than the syntax reaches 98/201 -- so the separation is the feature map's and the ceiling is the projection into twenty four capped integers, not the decoder.  No address shortlist improves on the text control at any size.  What the lattice does earn is exactness: the completeness bound of RequestProject/GLM/Retrieval.lean holds on 489751 pairs with 0 violations, so a radius search prunes the corpus to 3265/244902 of itself while provably keeping every feature-close declaration, and an empty shortlist is a proof of absence",
+   "answer": "report retrieval: the address book used as an index over 9723 Lean declarations, scored on 203 queries against every control.  The address finds a relative in its top 5 for 82 of them -- 919/50 times the closed-form chance of 11/500 -- and beats the digest (6/203), the seeded reshuffle (4/203), a random ranking (3/203) and name search (36/203).  It is beaten decisively by a plain lexical search over the statement text (171/203), ranking the raw feature vectors without any lattice scores 78/203, and an address book built from the identifiers rather than the syntax reaches 108/203 -- so the separation is the feature map's and the ceiling is the projection into twenty four capped integers, not the decoder.  No address shortlist improves on the text control at any size.  What the lattice does earn is exactness: the completeness bound of RequestProject/GLM/Retrieval.lean holds on 495822 pairs with 0 violations, so a radius search prunes the corpus to 6527/495873 of itself while provably keeping every feature-close declaration, and an empty shortlist is a proof of absence",
    "answered": true,
    "comparable": true,
    "cost": 1,
-   "direct_answer": "report retrieval: the address book used as an index over 9604 Lean declarations, scored on 201 queries against every control.  The address finds a relative in its top 5 for 74 of them -- 427/25 times the closed-form chance of 11/500 -- and beats the digest (4/201), the seeded reshuffle (2/67), a random ranking (2/201) and name search (35/201).  It is beaten decisively by a plain lexical search over the statement text (54/67), ranking the raw feature vectors without any lattice scores 74/201, and an address book built from the identifiers rather than the syntax reaches 98/201 -- so the separation is the feature map's and the ceiling is the projection into twenty four capped integers, not the decoder.  No address shortlist improves on the text control at any size.  What the lattice does earn is exactness: the completeness bound of RequestProject/GLM/Retrieval.lean holds on 489751 pairs with 0 violations, so a radius search prunes the corpus to 3265/244902 of itself while provably keeping every feature-close declaration, and an empty shortlist is a proof of absence",
+   "direct_answer": "report retrieval: the address book used as an index over 9723 Lean declarations, scored on 203 queries against every control.  The address finds a relative in its top 5 for 82 of them -- 919/50 times the closed-form chance of 11/500 -- and beats the digest (6/203), the seeded reshuffle (4/203), a random ranking (3/203) and name search (36/203).  It is beaten decisively by a plain lexical search over the statement text (171/203), ranking the raw feature vectors without any lattice scores 78/203, and an address book built from the identifiers rather than the syntax reaches 108/203 -- so the separation is the feature map's and the ceiling is the projection into twenty four capped integers, not the decoder.  No address shortlist improves on the text control at any size.  What the lattice does earn is exactness: the completeness bound of RequestProject/GLM/Retrieval.lean holds on 495822 pairs with 0 violations, so a radius search prunes the corpus to 6527/495873 of itself while provably keeping every feature-close declaration, and an empty shortlist is a proof of absence",
    "direct_ok": true,
    "escalated": false,
    "expect": "answer",
@@ -2248,11 +2274,11 @@
    "same_answer": true
   },
   {
-   "answer": "report generated: how much of the substrate can be generated instead of stored, and whether the generated copy is the same object.  Generating is right in principle -- the stored tables audited here cost 9449445 bytes against 24648 for their generators, a ratio of 3149815/8216 to one, every regenerated object checked identical -- and 16949169/16968934 of the overlay's own stored bytes are already caches with a digest.  But the proposed on-the-fly Leech sieve is sound and badly incomplete: it keeps 1152 of the 196560 minimal vectors, because 'all coordinates agree mod 4' is not the Golay condition of Construction C; the repaired sieve agrees with the package's membership test on all 196656 vectors tested.  The snap built on it returned a non-lattice point on 4 of 4 targets in general position, where an exact coset decoder is always inside and within the covering radius.  Of the script's closed-form constants 0 of 3 accuracy claims hold.  The general statements are proved in RequestProject/GLM/ZeroStorage.lean",
+   "answer": "report generated: how much of the substrate can be generated instead of stored, and whether the generated copy is the same object.  Generating is right in principle -- the stored tables audited here cost 9449445 bytes against 24648 for their generators, a ratio of 3149815/8216 to one, every regenerated object checked identical -- and 17281501/17301266 of the overlay's own stored bytes are already caches with a digest.  But the proposed on-the-fly Leech sieve is sound and badly incomplete: it keeps 1152 of the 196560 minimal vectors, because 'all coordinates agree mod 4' is not the Golay condition of Construction C; the repaired sieve agrees with the package's membership test on all 196656 vectors tested.  The snap built on it returned a non-lattice point on 4 of 4 targets in general position, where an exact coset decoder is always inside and within the covering radius.  Of the script's closed-form constants 0 of 3 accuracy claims hold.  The general statements are proved in RequestProject/GLM/ZeroStorage.lean",
    "answered": true,
    "comparable": true,
    "cost": 1,
-   "direct_answer": "report generated: how much of the substrate can be generated instead of stored, and whether the generated copy is the same object.  Generating is right in principle -- the stored tables audited here cost 9449445 bytes against 24648 for their generators, a ratio of 3149815/8216 to one, every regenerated object checked identical -- and 16949169/16968934 of the overlay's own stored bytes are already caches with a digest.  But the proposed on-the-fly Leech sieve is sound and badly incomplete: it keeps 1152 of the 196560 minimal vectors, because 'all coordinates agree mod 4' is not the Golay condition of Construction C; the repaired sieve agrees with the package's membership test on all 196656 vectors tested.  The snap built on it returned a non-lattice point on 4 of 4 targets in general position, where an exact coset decoder is always inside and within the covering radius.  Of the script's closed-form constants 0 of 3 accuracy claims hold.  The general statements are proved in RequestProject/GLM/ZeroStorage.lean",
+   "direct_answer": "report generated: how much of the substrate can be generated instead of stored, and whether the generated copy is the same object.  Generating is right in principle -- the stored tables audited here cost 9449445 bytes against 24648 for their generators, a ratio of 3149815/8216 to one, every regenerated object checked identical -- and 17281501/17301266 of the overlay's own stored bytes are already caches with a digest.  But the proposed on-the-fly Leech sieve is sound and badly incomplete: it keeps 1152 of the 196560 minimal vectors, because 'all coordinates agree mod 4' is not the Golay condition of Construction C; the repaired sieve agrees with the package's membership test on all 196656 vectors tested.  The snap built on it returned a non-lattice point on 4 of 4 targets in general position, where an exact coset decoder is always inside and within the covering radius.  Of the script's closed-form constants 0 of 3 accuracy claims hold.  The general statements are proved in RequestProject/GLM/ZeroStorage.lean",
    "direct_ok": true,
    "escalated": false,
    "expect": "answer",
@@ -2338,11 +2364,11 @@
    "same_answer": true
   },
   {
-   "answer": "report: unknown subject 'nonsense subject'.  Try one of: relations, leech distribution, theta, subalgebra, information loss, golay decoding, superposition, leech construction, facets, monster stack, multiresolution, migration, state migration, concept store, fusion, benchmarks, semantics, infinite values, capabilities, analogies, conjugates, completion, vagueness, admission, transform decoder, deep holes, units, molecules, chemistry coverage, blueprint, reversible, mantissa, engine, noise, signature, drift, catalog, containers, companion, lattices, shells, llvq, harmony, economics, lean, directives, pipeline, escalation, measure, names, recipe, language, searchloop, retrieval, relay, anonymous, controller, generated, landscape, hole classifier, hole ladder, hole failures, hole configuration, cumulativity, query escalation, review sweep, routes",
+   "answer": "report: unknown subject 'nonsense subject'.  Try one of: relations, leech distribution, theta, subalgebra, information loss, golay decoding, superposition, leech construction, facets, monster stack, multiresolution, migration, state migration, concept store, fusion, benchmarks, semantics, infinite values, capabilities, analogies, conjugates, completion, vagueness, admission, transform decoder, deep holes, units, molecules, chemistry coverage, blueprint, reversible, mantissa, engine, noise, signature, drift, catalog, containers, companion, lattices, shells, llvq, harmony, economics, lean, directives, pipeline, escalation, measure, names, recipe, language, searchloop, retrieval, relay, anonymous, controller, generated, landscape, hole classifier, hole ladder, hole failures, hole configuration, cumulativity, query escalation, review sweep, routes, dynamics",
    "answered": false,
    "comparable": true,
    "cost": 1,
-   "direct_answer": "report: unknown subject 'nonsense subject'.  Try one of: relations, leech distribution, theta, subalgebra, information loss, golay decoding, superposition, leech construction, facets, monster stack, multiresolution, migration, state migration, concept store, fusion, benchmarks, semantics, infinite values, capabilities, analogies, conjugates, completion, vagueness, admission, transform decoder, deep holes, units, molecules, chemistry coverage, blueprint, reversible, mantissa, engine, noise, signature, drift, catalog, containers, companion, lattices, shells, llvq, harmony, economics, lean, directives, pipeline, escalation, measure, names, recipe, language, searchloop, retrieval, relay, anonymous, controller, generated, landscape, hole classifier, hole ladder, hole failures, hole configuration, cumulativity, query escalation, review sweep, routes",
+   "direct_answer": "report: unknown subject 'nonsense subject'.  Try one of: relations, leech distribution, theta, subalgebra, information loss, golay decoding, superposition, leech construction, facets, monster stack, multiresolution, migration, state migration, concept store, fusion, benchmarks, semantics, infinite values, capabilities, analogies, conjugates, completion, vagueness, admission, transform decoder, deep holes, units, molecules, chemistry coverage, blueprint, reversible, mantissa, engine, noise, signature, drift, catalog, containers, companion, lattices, shells, llvq, harmony, economics, lean, directives, pipeline, escalation, measure, names, recipe, language, searchloop, retrieval, relay, anonymous, controller, generated, landscape, hole classifier, hole ladder, hole failures, hole configuration, cumulativity, query escalation, review sweep, routes, dynamics",
    "direct_ok": false,
    "escalated": false,
    "expect": "refusal",
@@ -2398,11 +2424,11 @@
    "same_answer": true
   },
   {
-   "answer": "report language: 7 of 30 answerable query kinds -- derive, measure, task, compare by slot shape, verify, analogy, compare by infix shape and comparative by nested shape -- are described rather than hand-written, in 7 slots and 8 operands over 47 and 39 surface forms that cost 15, 13 and 4 decisions about English, all of them counted; every one of those kinds is now read off its description by the runtime with its hand-written branch deleted and frozen in `language.legacy`, and over corpora of 947, 201 and 628 questions generated from the registers that reading gives the same kind and the same options as the deleted branches 947, 201 and 480 times with 0 disagreements, declines all 217 evaluation questions of the undescribed kinds and all 20 narrowing witnesses the branches misread, and round-trips every written question back to the slots it was written from; the 148 questions the nested shape reads and its branch did not are the one declared widening, accounted for with 0 left over, so the round is recorded as described",
+   "answer": "report language: 7 of 31 answerable query kinds -- derive, measure, task, compare by slot shape, verify, analogy, compare by infix shape and comparative by nested shape -- are described rather than hand-written, in 7 slots and 8 operands over 47 and 39 surface forms that cost 15, 13 and 4 decisions about English, all of them counted; every one of those kinds is now read off its description by the runtime with its hand-written branch deleted and frozen in `language.legacy`, and over corpora of 947, 201 and 628 questions generated from the registers that reading gives the same kind and the same options as the deleted branches 947, 201 and 480 times with 0 disagreements, declines all 225 evaluation questions of the undescribed kinds and all 20 narrowing witnesses the branches misread, and round-trips every written question back to the slots it was written from; the 148 questions the nested shape reads and its branch did not are the one declared widening, accounted for with 0 left over, so the round is recorded as described",
    "answered": true,
    "comparable": true,
    "cost": 1,
-   "direct_answer": "report language: 7 of 30 answerable query kinds -- derive, measure, task, compare by slot shape, verify, analogy, compare by infix shape and comparative by nested shape -- are described rather than hand-written, in 7 slots and 8 operands over 47 and 39 surface forms that cost 15, 13 and 4 decisions about English, all of them counted; every one of those kinds is now read off its description by the runtime with its hand-written branch deleted and frozen in `language.legacy`, and over corpora of 947, 201 and 628 questions generated from the registers that reading gives the same kind and the same options as the deleted branches 947, 201 and 480 times with 0 disagreements, declines all 217 evaluation questions of the undescribed kinds and all 20 narrowing witnesses the branches misread, and round-trips every written question back to the slots it was written from; the 148 questions the nested shape reads and its branch did not are the one declared widening, accounted for with 0 left over, so the round is recorded as described",
+   "direct_answer": "report language: 7 of 31 answerable query kinds -- derive, measure, task, compare by slot shape, verify, analogy, compare by infix shape and comparative by nested shape -- are described rather than hand-written, in 7 slots and 8 operands over 47 and 39 surface forms that cost 15, 13 and 4 decisions about English, all of them counted; every one of those kinds is now read off its description by the runtime with its hand-written branch deleted and frozen in `language.legacy`, and over corpora of 947, 201 and 628 questions generated from the registers that reading gives the same kind and the same options as the deleted branches 947, 201 and 480 times with 0 disagreements, declines all 225 evaluation questions of the undescribed kinds and all 20 narrowing witnesses the branches misread, and round-trips every written question back to the slots it was written from; the 148 questions the nested shape reads and its branch did not are the one declared widening, accounted for with 0 left over, so the round is recorded as described",
    "direct_ok": true,
    "escalated": false,
    "expect": "answer",
@@ -2458,11 +2484,26 @@
    "same_answer": true
   },
   {
-   "answer": "report query escalation: over 237 evaluation cases no answer moves and no principled refusal is converted (safety = True), and 4 of 18 declared probes resolve above the first rung, 2 of the refusals as certified absences",
+   "answer": "report dynamics: 8 decisions re-read -- 4 the supplied battery holds and 4 parameter sets it never ran -- and 8 distinct answers",
    "answered": true,
    "comparable": true,
    "cost": 1,
-   "direct_answer": "report query escalation: over 237 evaluation cases no answer moves and no principled refusal is converted (safety = True), and 4 of 18 declared probes resolve above the first rung, 2 of the refusals as certified absences",
+   "direct_answer": "report dynamics: 8 decisions re-read -- 4 the supplied battery holds and 4 parameter sets it never ran -- and 8 distinct answers",
+   "direct_ok": true,
+   "escalated": false,
+   "expect": "answer",
+   "id": "report-dynamics",
+   "kind": "report",
+   "layer": "L1",
+   "refusal_tag": null,
+   "same_answer": true
+  },
+  {
+   "answer": "report query escalation: the stored measurement is stale, so no figure is reported rather than one taken from code that has moved; run `python3 -m glm_universal.tools queryesc --write` to re-take it",
+   "answered": true,
+   "comparable": true,
+   "cost": 1,
+   "direct_answer": "report query escalation: the stored measurement is stale, so no figure is reported rather than one taken from code that has moved; run `python3 -m glm_universal.tools queryesc --write` to re-take it",
    "direct_ok": true,
    "escalated": false,
    "expect": "answer",
@@ -2473,11 +2514,11 @@
    "same_answer": true
   },
   {
-   "answer": "report relay: the machine's faculties arranged as a stack rather than scored one at a time.  Gated on the text layer's own confidence -- below 1/10 it is judged to have no evidence for the query -- the two geometric address books carry it, and at k = 5 against the text control the stack reads: the tuning stride 332 -> 335 of 401 (ahead), a disjoint held-out stride 332 -> 336 of 400 (ahead) and bare goal queries 664 -> 668 of 801 (ahead), carrying 11 queries it misses and losing 0.  The same relay to a digest and a reshuffle carries 2, so the gain is the substrate's rather than the list padding's, and the gate fires on only 38 of 1602 queries.  In the grid register the same mechanism runs over 50 ARC puzzles with a generator, a visual filter and a cross-domain check: the filter removes 346/363 of the proposals before the verification gate sees them, and the relay solves 2 against the leading faculty's 1",
+   "answer": "report relay: the machine's faculties arranged as a stack rather than scored one at a time.  Gated on the text layer's own confidence -- below 1/10 it is judged to have no evidence for the query -- the two geometric address books carry it, and at k = 5 against the text control the stack reads: the tuning stride 332 -> 335 of 406 (ahead), a disjoint held-out stride 327 -> 333 of 405 (ahead) and bare goal queries 659 -> 664 of 811 (ahead), carrying 14 queries it misses and losing 0.  The same relay to a digest and a reshuffle carries 0, so the gain is the substrate's rather than the list padding's, and the gate fires on only 46 of 1622 queries.  In the grid register the same mechanism runs over 50 ARC puzzles with a generator, a visual filter and a cross-domain check: the filter removes 346/363 of the proposals before the verification gate sees them, and the relay solves 2 against the leading faculty's 1",
    "answered": true,
    "comparable": true,
    "cost": 1,
-   "direct_answer": "report relay: the machine's faculties arranged as a stack rather than scored one at a time.  Gated on the text layer's own confidence -- below 1/10 it is judged to have no evidence for the query -- the two geometric address books carry it, and at k = 5 against the text control the stack reads: the tuning stride 332 -> 335 of 401 (ahead), a disjoint held-out stride 332 -> 336 of 400 (ahead) and bare goal queries 664 -> 668 of 801 (ahead), carrying 11 queries it misses and losing 0.  The same relay to a digest and a reshuffle carries 2, so the gain is the substrate's rather than the list padding's, and the gate fires on only 38 of 1602 queries.  In the grid register the same mechanism runs over 50 ARC puzzles with a generator, a visual filter and a cross-domain check: the filter removes 346/363 of the proposals before the verification gate sees them, and the relay solves 2 against the leading faculty's 1",
+   "direct_answer": "report relay: the machine's faculties arranged as a stack rather than scored one at a time.  Gated on the text layer's own confidence -- below 1/10 it is judged to have no evidence for the query -- the two geometric address books carry it, and at k = 5 against the text control the stack reads: the tuning stride 332 -> 335 of 406 (ahead), a disjoint held-out stride 327 -> 333 of 405 (ahead) and bare goal queries 659 -> 664 of 811 (ahead), carrying 14 queries it misses and losing 0.  The same relay to a digest and a reshuffle carries 0, so the gain is the substrate's rather than the list padding's, and the gate fires on only 46 of 1622 queries.  In the grid register the same mechanism runs over 50 ARC puzzles with a generator, a visual filter and a cross-domain check: the filter removes 346/363 of the proposals before the verification gate sees them, and the relay solves 2 against the leading faculty's 1",
    "direct_ok": true,
    "escalated": false,
    "expect": "answer",
@@ -2488,11 +2529,11 @@
    "same_answer": true
   },
   {
-   "answer": "report anonymous: the register where the geometric address is the only faculty left reading.  Rename every identifier of a query outside a declared vocabulary and at k = 5 over 801 queries the text search falls 664 -> 49 of 801 and the identifier address book 291 -> 18 of 801, against the 17 hits chance gives, while the structural address holds 97 -> 95 of 801 -- more than twice any other faculty here.  A renaming cannot move a count of the syntax (801 of 801 queries keep every syntax coordinate, and the rest move only the six that count type words), so the stack's existing gate fires on 493 of 801 and lifts the leader 49 -> 85.  The carry set is a class, not a residue.  Standing, read off the measurement: 1 of its 12 checks fails (text_is_within_twice_chance)",
+   "answer": "report anonymous: the register where the geometric address is the only faculty left reading.  Rename every identifier of a query outside a declared vocabulary and at k = 5 over 811 queries the text search falls 659 -> 39 of 811 and the identifier address book 290 -> 20 of 811, against the 17 hits chance gives, while the structural address holds 112 -> 112 of 811 -- more than twice any other faculty here.  A renaming cannot move a count of the syntax (811 of 811 queries keep every syntax coordinate, and the rest move only the six that count type words), so the stack's existing gate fires on 495 of 811 and lifts the leader 39 -> 71.  The carry set is a class, not a residue.  Standing, read off the measurement: 1 of its 12 checks fails (text_is_within_twice_chance)",
    "answered": true,
    "comparable": true,
    "cost": 1,
-   "direct_answer": "report anonymous: the register where the geometric address is the only faculty left reading.  Rename every identifier of a query outside a declared vocabulary and at k = 5 over 801 queries the text search falls 664 -> 49 of 801 and the identifier address book 291 -> 18 of 801, against the 17 hits chance gives, while the structural address holds 97 -> 95 of 801 -- more than twice any other faculty here.  A renaming cannot move a count of the syntax (801 of 801 queries keep every syntax coordinate, and the rest move only the six that count type words), so the stack's existing gate fires on 493 of 801 and lifts the leader 49 -> 85.  The carry set is a class, not a residue.  Standing, read off the measurement: 1 of its 12 checks fails (text_is_within_twice_chance)",
+   "direct_answer": "report anonymous: the register where the geometric address is the only faculty left reading.  Rename every identifier of a query outside a declared vocabulary and at k = 5 over 811 queries the text search falls 659 -> 39 of 811 and the identifier address book 290 -> 20 of 811, against the 17 hits chance gives, while the structural address holds 112 -> 112 of 811 -- more than twice any other faculty here.  A renaming cannot move a count of the syntax (811 of 811 queries keep every syntax coordinate, and the rest move only the six that count type words), so the stack's existing gate fires on 495 of 811 and lifts the leader 39 -> 71.  The carry set is a class, not a residue.  Standing, read off the measurement: 1 of its 12 checks fails (text_is_within_twice_chance)",
    "direct_ok": true,
    "escalated": false,
    "expect": "answer",
@@ -3598,11 +3639,11 @@
    "same_answer": true
   },
   {
-   "answer": "The corpus says: The Golay code is generated here from the 12x12 symmetric parity block B of the GLM substrate (``Golay/Code.lean`` / ``substrate/mog.py``), the code being the row space of [I_12 | B] over GF(2). [source_material/ToDo/leechlean/3_leech_bridge/leechlean/leech_core.py#p0.s4] Also: (archive or supplied, copula:is) The Golay code is a [24, 12, 8]_2 code with weight distribution: weight 0: 1 codeword (the zero codeword) weight 8: 759 codewords weight 12: 2576 codewords weight 16: 759 codewords weight 24: 1 codeword (the all-ones codeword) Total: 4096 c [source_material/done/Rule30_GLM_Study/scripts/r30_lorentzian_lift.py#p12.s1] (archive or supplied, copula:is) A Golay code is spanned by its octads, so it is the sum of the cyclic G-modules generated by weight-8 vectors; only modules all of whose words have weight in {0,8,12,16,24} can occur. [source_material/ToDo/lean_to_add/mog_cube_1/glm_clean/exp7_cube_surface.py#p10.s1]",
+   "answer": "The corpus says: The Golay code is a [24, 12, 8]_2 code with weight distribution: weight 0: 1 codeword (the zero codeword) weight 8: 759 codewords weight 12: 2576 codewords weight 16: 759 codewords weight 24: 1 codeword (the all-ones codeword) Total: 4096 codewords. [source_material/done/Rule30_GLM_Study/scripts/r30_lorentzian_lift.py#p12.s1] Also: (archive or supplied, copula:is) A Golay code is spanned by its octads, so it is the sum of the cyclic G-modules generated by weight-8 vectors; only modules all of whose words have weight in {0,8,12,16,24} can occur. [source_material/ToDo/lean_to_add/mog_cube_1/glm_clean/exp7_cube_surface.py#p10.s1] (archive or supplied, copula:is) The Golay code is generated here from the 12x12 symmetric parity block B of the GLM substrate (``Golay/Code.lean`` / ``substrate/mog.py``), the code being the row space of [I_12 | B] over GF(2). [source_material/ToDo/leechlean/3_leech_bridge/leechlean/leech_core.py#p0.s4]",
    "answered": true,
    "comparable": true,
    "cost": 1,
-   "direct_answer": "The corpus says: The Golay code is generated here from the 12x12 symmetric parity block B of the GLM substrate (``Golay/Code.lean`` / ``substrate/mog.py``), the code being the row space of [I_12 | B] over GF(2). [source_material/ToDo/leechlean/3_leech_bridge/leechlean/leech_core.py#p0.s4] Also: (archive or supplied, copula:is) The Golay code is a [24, 12, 8]_2 code with weight distribution: weight 0: 1 codeword (the zero codeword) weight 8: 759 codewords weight 12: 2576 codewords weight 16: 759 codewords weight 24: 1 codeword (the all-ones codeword) Total: 4096 c [source_material/done/Rule30_GLM_Study/scripts/r30_lorentzian_lift.py#p12.s1] (archive or supplied, copula:is) A Golay code is spanned by its octads, so it is the sum of the cyclic G-modules generated by weight-8 vectors; only modules all of whose words have weight in {0,8,12,16,24} can occur. [source_material/ToDo/lean_to_add/mog_cube_1/glm_clean/exp7_cube_surface.py#p10.s1]",
+   "direct_answer": "The corpus says: The Golay code is a [24, 12, 8]_2 code with weight distribution: weight 0: 1 codeword (the zero codeword) weight 8: 759 codewords weight 12: 2576 codewords weight 16: 759 codewords weight 24: 1 codeword (the all-ones codeword) Total: 4096 codewords. [source_material/done/Rule30_GLM_Study/scripts/r30_lorentzian_lift.py#p12.s1] Also: (archive or supplied, copula:is) A Golay code is spanned by its octads, so it is the sum of the cyclic G-modules generated by weight-8 vectors; only modules all of whose words have weight in {0,8,12,16,24} can occur. [source_material/ToDo/lean_to_add/mog_cube_1/glm_clean/exp7_cube_surface.py#p10.s1] (archive or supplied, copula:is) The Golay code is generated here from the 12x12 symmetric parity block B of the GLM substrate (``Golay/Code.lean`` / ``substrate/mog.py``), the code being the row space of [I_12 | B] over GF(2). [source_material/ToDo/leechlean/3_leech_bridge/leechlean/leech_core.py#p0.s4]",
    "direct_ok": true,
    "escalated": false,
    "expect": "answer",
@@ -3613,11 +3654,11 @@
    "same_answer": true
   },
   {
-   "answer": "a digest addresses … integrity never meaning (the corpus's own most frequent continuation; stopped: end of sentence). Witnesses: integrity (22/31, DIGEST.md#p7.s7); never (14/24, DIGEST.md#p7.s7); meaning (16/16, DIGEST.md#p7.s7)",
+   "answer": "a digest addresses … integrity never meaning d3 (the corpus's own most frequent continuation; stopped: end of sentence). Witnesses: integrity (23/33, AGENTS.md#p20.s9); never (16/25, AGENTS.md#p20.s9); meaning (18/18, AGENTS.md#p20.s9); d3 (9/28, AGENTS.md#p20.s9)",
    "answered": true,
    "comparable": true,
    "cost": 1,
-   "direct_answer": "a digest addresses … integrity never meaning (the corpus's own most frequent continuation; stopped: end of sentence). Witnesses: integrity (22/31, DIGEST.md#p7.s7); never (14/24, DIGEST.md#p7.s7); meaning (16/16, DIGEST.md#p7.s7)",
+   "direct_answer": "a digest addresses … integrity never meaning d3 (the corpus's own most frequent continuation; stopped: end of sentence). Witnesses: integrity (23/33, AGENTS.md#p20.s9); never (16/25, AGENTS.md#p20.s9); meaning (18/18, AGENTS.md#p20.s9); d3 (9/28, AGENTS.md#p20.s9)",
    "direct_ok": true,
    "escalated": false,
    "expect": "answer",
@@ -3628,11 +3669,11 @@
    "same_answer": true
   },
   {
-   "answer": "unsolved: corpus (define): the corpus mentions 'zyxwv' in 6 sentences of 5 documents but no sentence defines it by a declared pattern",
+   "answer": "unsolved: corpus (define): the corpus mentions 'zyxwv' in 7 sentences of 6 documents but no sentence defines it by a declared pattern",
    "answered": false,
    "comparable": true,
    "cost": 1,
-   "direct_answer": "unsolved: corpus (define): the corpus mentions 'zyxwv' in 6 sentences of 5 documents but no sentence defines it by a declared pattern",
+   "direct_answer": "unsolved: corpus (define): the corpus mentions 'zyxwv' in 7 sentences of 6 documents but no sentence defines it by a declared pattern",
    "direct_ok": false,
    "escalated": false,
    "expect": "refusal",
@@ -3643,11 +3684,11 @@
    "same_answer": true
   },
   {
-   "answer": "'seven' sits at the Leech point (72, 54, 26, 26, 54, 62, 0, 0, 54, 0, 46, 0, 18, 26, 0, 26, 44, 62, 0, 0, 36, 0, 44, -2) (read back exactly: True), from its positional company 'the _' 8, 'a _' 6, '1 _' 3, 'is _' 3, 'and _' 6, 'of _' 7, 'by _' 6, 'in _' 5, '_ the' 2, '_ a' 3, '_ is' 3, '_ and' 5, '_ of' 7, '_ by' 4, '_ in' 5. Its nearest words on the lattice (squared distance): six (2656), four (3424), three (4144), nearest (4656), two (4720), ten (5520), five (6144), wheel (7392), python (7632), data (7680).",
+   "answer": "'seven' sits at the Leech point (72, 54, 26, 18, 54, 64, 0, 0, 54, 36, 72, 0, 18, 26, 26, 0, 34, 62, 0, -2, 36, 46, 0, 0) (read back exactly: True), from its positional company 'the _' 8, 'a _' 6, 'is _' 3, '1 _' 2, 'and _' 6, 'of _' 7, 'by _' 6, 'in _' 4, 'to _' 8, '_ the' 2, '_ a' 3, '_ is' 3, '_ and' 4, '_ of' 7, '_ by' 4, '_ in' 5. Its nearest words on the lattice (squared distance): ten (4496), three (4736), four (5184), twelve (5616), working (6304), five (6672), six (6880), two (7312), history (7840), reasoning (8176).",
    "answered": true,
    "comparable": true,
    "cost": 1,
-   "direct_answer": "'seven' sits at the Leech point (72, 54, 26, 26, 54, 62, 0, 0, 54, 0, 46, 0, 18, 26, 0, 26, 44, 62, 0, 0, 36, 0, 44, -2) (read back exactly: True), from its positional company 'the _' 8, 'a _' 6, '1 _' 3, 'is _' 3, 'and _' 6, 'of _' 7, 'by _' 6, 'in _' 5, '_ the' 2, '_ a' 3, '_ is' 3, '_ and' 5, '_ of' 7, '_ by' 4, '_ in' 5. Its nearest words on the lattice (squared distance): six (2656), four (3424), three (4144), nearest (4656), two (4720), ten (5520), five (6144), wheel (7392), python (7632), data (7680).",
+   "direct_answer": "'seven' sits at the Leech point (72, 54, 26, 18, 54, 64, 0, 0, 54, 36, 72, 0, 18, 26, 26, 0, 34, 62, 0, -2, 36, 46, 0, 0) (read back exactly: True), from its positional company 'the _' 8, 'a _' 6, 'is _' 3, '1 _' 2, 'and _' 6, 'of _' 7, 'by _' 6, 'in _' 4, 'to _' 8, '_ the' 2, '_ a' 3, '_ is' 3, '_ and' 4, '_ of' 7, '_ by' 4, '_ in' 5. Its nearest words on the lattice (squared distance): ten (4496), three (4736), four (5184), twelve (5616), working (6304), five (6672), six (6880), two (7312), history (7840), reasoning (8176).",
    "direct_ok": true,
    "escalated": false,
    "expect": "answer",
@@ -3673,11 +3714,11 @@
    "same_answer": true
   },
   {
-   "answer": "LEECH_SHELLS_STUDY (Phase 164) — The Leech shells from the lattice's definition — the shapes proved, every shell counted from the Golay census; phase 164; status closed; faculty unknown; last altered 31 October 2026; Question: Can the GLM define the Leech lattice by Conway's construction from the Golay code, prove the shapes of its minimal vectors from that definition, and count every shell from the Golay census alone — checked against the theta series, which uses no Golay code — instead of reading the shells from a stored table?; Verdict: Yes. The minimal shapes are proved in Lean from Conway's definition, and every shell is counted from the Golay census walked from the generator, agreeing with the theta series on every shell through norm 14; the stored table's norm-12 shell was wrong and is corrected.; Deciding figure: 6 of 6 marks; the weight census `1, 759, 2576, 759, 1` walked from the generator; 8 of 8 shells agreeing with the theta series `E₄³ − 720Δ` through norm 14; the norm-12 shell 34,408,430,950 → 34,417,656,000.; Recomputed by: `glm_universal.reasoning.leech_shells.shell_report`; Marks: 6 declared (L1, S1, S2, S3, T1, F1); met 6; Builds on: LLVQ_TABLE_STUDY, TOOL_MACHINE_STUDY; Built on by: LEECH_KISSING_STUDY, LEECH_SHELL_COUNT_STUDY; Also links to: GLM_ACADEMIC_PAPER, LEECH_KISSING_STUDY, LEECH_SHELL_COUNT_STUDY, PI_MACHINE_STUDY; Code: reasoning/leech_shells.py, reasoning/llvq.py, substrate/leech2.py; Tests: test_leech_shells.py; Lean missing: LeechMachine, LeechShells, ToolMachine; Prose: studies/LEECH_SHELLS_STUDY.md",
+   "answer": "LEECH_SHELLS_STUDY (Phase 164) — The Leech shells from the lattice's definition — the shapes proved, every shell counted from the Golay census; phase 164; status closed; faculty unknown; last altered 31 October 2026; Question: Can the GLM define the Leech lattice by Conway's construction from the Golay code, prove the shapes of its minimal vectors from that definition, and count every shell from the Golay census alone — checked against the theta series, which uses no Golay code — instead of reading the shells from a stored table?; Verdict: Yes. The minimal shapes are proved in Lean from Conway's definition, and every shell is counted from the Golay census walked from the generator, agreeing with the theta series on every shell through norm 14; the stored table's norm-12 shell was wrong and is corrected.; Deciding figure: 6 of 6 marks; the weight census `1, 759, 2576, 759, 1` walked from the generator; 8 of 8 shells agreeing with the theta series `E₄³ − 720Δ` through norm 14; the norm-12 shell 34,408,430,950 → 34,417,656,000.; Recomputed by: `glm_universal.reasoning.leech_shells.shell_report`; Marks: 6 declared (L1, S1, S2, S3, T1, F1); met 6; Builds on: LLVQ_TABLE_STUDY, TOOL_MACHINE_STUDY; Built on by: LEECH_KISSING_STUDY, LEECH_SHELL_COUNT_STUDY; Also links to: GLM_ACADEMIC_PAPER, LEECH_KISSING_STUDY, LEECH_SHELL_COUNT_STUDY, PI_MACHINE_STUDY; Code: reasoning/leech_shells.py, reasoning/llvq.py, substrate/leech2.py; Tests: test_leech_shells.py; Lean: LeechShells; Lean missing: LeechMachine, ToolMachine; Prose: studies/LEECH_SHELLS_STUDY.md",
    "answered": true,
    "comparable": true,
    "cost": 1,
-   "direct_answer": "LEECH_SHELLS_STUDY (Phase 164) — The Leech shells from the lattice's definition — the shapes proved, every shell counted from the Golay census; phase 164; status closed; faculty unknown; last altered 31 October 2026; Question: Can the GLM define the Leech lattice by Conway's construction from the Golay code, prove the shapes of its minimal vectors from that definition, and count every shell from the Golay census alone — checked against the theta series, which uses no Golay code — instead of reading the shells from a stored table?; Verdict: Yes. The minimal shapes are proved in Lean from Conway's definition, and every shell is counted from the Golay census walked from the generator, agreeing with the theta series on every shell through norm 14; the stored table's norm-12 shell was wrong and is corrected.; Deciding figure: 6 of 6 marks; the weight census `1, 759, 2576, 759, 1` walked from the generator; 8 of 8 shells agreeing with the theta series `E₄³ − 720Δ` through norm 14; the norm-12 shell 34,408,430,950 → 34,417,656,000.; Recomputed by: `glm_universal.reasoning.leech_shells.shell_report`; Marks: 6 declared (L1, S1, S2, S3, T1, F1); met 6; Builds on: LLVQ_TABLE_STUDY, TOOL_MACHINE_STUDY; Built on by: LEECH_KISSING_STUDY, LEECH_SHELL_COUNT_STUDY; Also links to: GLM_ACADEMIC_PAPER, LEECH_KISSING_STUDY, LEECH_SHELL_COUNT_STUDY, PI_MACHINE_STUDY; Code: reasoning/leech_shells.py, reasoning/llvq.py, substrate/leech2.py; Tests: test_leech_shells.py; Lean missing: LeechMachine, LeechShells, ToolMachine; Prose: studies/LEECH_SHELLS_STUDY.md",
+   "direct_answer": "LEECH_SHELLS_STUDY (Phase 164) — The Leech shells from the lattice's definition — the shapes proved, every shell counted from the Golay census; phase 164; status closed; faculty unknown; last altered 31 October 2026; Question: Can the GLM define the Leech lattice by Conway's construction from the Golay code, prove the shapes of its minimal vectors from that definition, and count every shell from the Golay census alone — checked against the theta series, which uses no Golay code — instead of reading the shells from a stored table?; Verdict: Yes. The minimal shapes are proved in Lean from Conway's definition, and every shell is counted from the Golay census walked from the generator, agreeing with the theta series on every shell through norm 14; the stored table's norm-12 shell was wrong and is corrected.; Deciding figure: 6 of 6 marks; the weight census `1, 759, 2576, 759, 1` walked from the generator; 8 of 8 shells agreeing with the theta series `E₄³ − 720Δ` through norm 14; the norm-12 shell 34,408,430,950 → 34,417,656,000.; Recomputed by: `glm_universal.reasoning.leech_shells.shell_report`; Marks: 6 declared (L1, S1, S2, S3, T1, F1); met 6; Builds on: LLVQ_TABLE_STUDY, TOOL_MACHINE_STUDY; Built on by: LEECH_KISSING_STUDY, LEECH_SHELL_COUNT_STUDY; Also links to: GLM_ACADEMIC_PAPER, LEECH_KISSING_STUDY, LEECH_SHELL_COUNT_STUDY, PI_MACHINE_STUDY; Code: reasoning/leech_shells.py, reasoning/llvq.py, substrate/leech2.py; Tests: test_leech_shells.py; Lean: LeechShells; Lean missing: LeechMachine, ToolMachine; Prose: studies/LEECH_SHELLS_STUDY.md",
    "direct_ok": true,
    "escalated": false,
    "expect": "answer",
@@ -3733,11 +3774,11 @@
    "same_answer": true
   },
   {
-   "answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'extremum', 'carrier', 'locate', 'hole', 'corpus', 'tool', 'study', 'sequence'].",
+   "answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'dynamics', 'extremum', 'carrier', 'locate', 'hole', 'corpus', 'tool', 'study', 'sequence'].",
    "answered": false,
    "comparable": true,
    "cost": 1,
-   "direct_answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'extremum', 'carrier', 'locate', 'hole', 'corpus', 'tool', 'study', 'sequence'].",
+   "direct_answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'dynamics', 'extremum', 'carrier', 'locate', 'hole', 'corpus', 'tool', 'study', 'sequence'].",
    "direct_ok": false,
    "escalated": false,
    "expect": "answer",
@@ -3748,11 +3789,11 @@
    "same_answer": true
   },
   {
-   "answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'extremum', 'carrier', 'locate', 'hole', 'corpus', 'tool', 'study', 'sequence'].",
+   "answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'dynamics', 'extremum', 'carrier', 'locate', 'hole', 'corpus', 'tool', 'study', 'sequence'].",
    "answered": false,
    "comparable": true,
    "cost": 1,
-   "direct_answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'extremum', 'carrier', 'locate', 'hole', 'corpus', 'tool', 'study', 'sequence'].",
+   "direct_answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'dynamics', 'extremum', 'carrier', 'locate', 'hole', 'corpus', 'tool', 'study', 'sequence'].",
    "direct_ok": false,
    "escalated": false,
    "expect": "answer",
@@ -3763,11 +3804,11 @@
    "same_answer": true
   },
   {
-   "answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'extremum', 'carrier', 'locate', 'hole', 'corpus', 'tool', 'study', 'sequence'].",
+   "answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'dynamics', 'extremum', 'carrier', 'locate', 'hole', 'corpus', 'tool', 'study', 'sequence'].",
    "answered": false,
    "comparable": true,
    "cost": 1,
-   "direct_answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'extremum', 'carrier', 'locate', 'hole', 'corpus', 'tool', 'study', 'sequence'].",
+   "direct_answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'dynamics', 'extremum', 'carrier', 'locate', 'hole', 'corpus', 'tool', 'study', 'sequence'].",
    "direct_ok": false,
    "escalated": false,
    "expect": "refusal",
@@ -3778,11 +3819,11 @@
    "same_answer": true
   },
   {
-   "answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'extremum', 'carrier', 'locate', 'hole', 'corpus', 'tool', 'study', 'sequence'].",
+   "answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'dynamics', 'extremum', 'carrier', 'locate', 'hole', 'corpus', 'tool', 'study', 'sequence'].",
    "answered": false,
    "comparable": true,
    "cost": 1,
-   "direct_answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'extremum', 'carrier', 'locate', 'hole', 'corpus', 'tool', 'study', 'sequence'].",
+   "direct_answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'dynamics', 'extremum', 'carrier', 'locate', 'hole', 'corpus', 'tool', 'study', 'sequence'].",
    "direct_ok": false,
    "escalated": false,
    "expect": "answer",
@@ -3793,11 +3834,11 @@
    "same_answer": true
   },
   {
-   "answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'extremum', 'carrier', 'locate', 'hole', 'corpus', 'tool', 'study', 'sequence'].",
+   "answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'dynamics', 'extremum', 'carrier', 'locate', 'hole', 'corpus', 'tool', 'study', 'sequence'].",
    "answered": false,
    "comparable": true,
    "cost": 1,
-   "direct_answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'extremum', 'carrier', 'locate', 'hole', 'corpus', 'tool', 'study', 'sequence'].",
+   "direct_answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'dynamics', 'extremum', 'carrier', 'locate', 'hole', 'corpus', 'tool', 'study', 'sequence'].",
    "direct_ok": false,
    "escalated": false,
    "expect": "answer",
@@ -3868,11 +3909,11 @@
    "same_answer": true
   },
   {
-   "answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'extremum', 'carrier', 'locate', 'hole', 'corpus', 'tool', 'study', 'sequence'].",
+   "answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'dynamics', 'extremum', 'carrier', 'locate', 'hole', 'corpus', 'tool', 'study', 'sequence'].",
    "answered": false,
    "comparable": true,
    "cost": 1,
-   "direct_answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'extremum', 'carrier', 'locate', 'hole', 'corpus', 'tool', 'study', 'sequence'].",
+   "direct_answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'dynamics', 'extremum', 'carrier', 'locate', 'hole', 'corpus', 'tool', 'study', 'sequence'].",
    "direct_ok": false,
    "escalated": false,
    "expect": "answer",
@@ -4103,6 +4144,96 @@
    "expect": "refusal",
    "id": "scales-quantity-with-holes",
    "kind": "extremum",
+   "layer": "L1",
+   "refusal_tag": "absent",
+   "same_answer": true
+  },
+  {
+   "answer": "divergent",
+   "answered": true,
+   "comparable": true,
+   "cost": 1,
+   "direct_answer": "divergent",
+   "direct_ok": true,
+   "escalated": false,
+   "expect": "answer",
+   "id": "dynamics-regime-above",
+   "kind": "dynamics",
+   "layer": "L1",
+   "refusal_tag": null,
+   "same_answer": true
+  },
+  {
+   "answer": "convergent",
+   "answered": true,
+   "comparable": true,
+   "cost": 1,
+   "direct_answer": "convergent",
+   "direct_ok": true,
+   "escalated": false,
+   "expect": "answer",
+   "id": "dynamics-regime-below",
+   "kind": "dynamics",
+   "layer": "L1",
+   "refusal_tag": null,
+   "same_answer": true
+  },
+  {
+   "answer": "no: the denominator bits hold at 3 for every step to step 250, so there is no growth to certify",
+   "answered": true,
+   "comparable": true,
+   "cost": 1,
+   "direct_answer": "no: the denominator bits hold at 3 for every step to step 250, so there is no growth to certify",
+   "direct_ok": true,
+   "escalated": false,
+   "expect": "answer",
+   "id": "dynamics-certificate-dyadic",
+   "kind": "dynamics",
+   "layer": "L1",
+   "refusal_tag": null,
+   "same_answer": true
+  },
+  {
+   "answer": "yes: one and the same mass 114310515873015873015873015873/62500000000000000000000000000 at every step to step 250",
+   "answered": true,
+   "comparable": true,
+   "cost": 1,
+   "direct_answer": "yes: one and the same mass 114310515873015873015873015873/62500000000000000000000000000 at every step to step 250",
+   "direct_ok": true,
+   "escalated": false,
+   "expect": "answer",
+   "id": "dynamics-conservation",
+   "kind": "dynamics",
+   "layer": "L1",
+   "refusal_tag": null,
+   "same_answer": true
+  },
+  {
+   "answer": "no: 0 < x < 1 with both fitnesses positive at every step to step 16, so no absorbing state is reached inside the window",
+   "answered": true,
+   "comparable": true,
+   "cost": 1,
+   "direct_answer": "no: 0 < x < 1 with both fitnesses positive at every step to step 16, so no absorbing state is reached inside the window",
+   "direct_ok": true,
+   "escalated": false,
+   "expect": "answer",
+   "id": "dynamics-absorbing",
+   "kind": "dynamics",
+   "layer": "L1",
+   "refusal_tag": null,
+   "same_answer": true
+  },
+  {
+   "answer": "unsolved: dynamics: a gd decision needs eta, a; this question gives none of eta, a",
+   "answered": false,
+   "comparable": true,
+   "cost": 1,
+   "direct_answer": "unsolved: dynamics: a gd decision needs eta, a; this question gives none of eta, a",
+   "direct_ok": false,
+   "escalated": false,
+   "expect": "refusal",
+   "id": "dynamics-missing-parameter",
+   "kind": "dynamics",
    "layer": "L1",
    "refusal_tag": "absent",
    "same_answer": true
@@ -4663,14 +4794,14 @@
  ],
  "radius": 2,
  "safety": {
-  "answered_directly": 181,
+  "answered_directly": 188,
   "answers_costing_more_than_the_first_rung": [],
   "answers_moved": [],
-  "cases": 237,
+  "cases": 245,
   "holds": true,
   "principled_refusals_converted": []
  },
- "source_digest": "d95be545828159aa30e0ffa1b678ce4fb74dfa12cfc2fb7bc8006fb2e7eb8c9a",
+ "source_digest": "262b5bf0fa1341e8c7c21442a81585e268891d733d0dd98465f365cde7b85595",
  "tallest_ladder": 3,
  "utility": {
   "answered": 8,

@@ -141,6 +141,10 @@
     "id": "report-generated"
    },
    {
+    "cause": "undeclared",
+    "id": "report-unknown-subject"
+   },
+   {
     "cause": "Phases 147-148 and 31 October 2026: the language report counts the query kinds (25 at the baseline, 30 now) and the evaluation questions of the undescribed kinds (182 at the baseline, 207 now), which gain the new kinds and the new cases",
     "id": "report-language"
    },
@@ -163,8 +167,10 @@
   ],
   "present": 202,
   "same_status": 202,
-  "same_text": 190,
-  "undeclared": []
+  "same_text": 189,
+  "undeclared": [
+   "report-unknown-subject"
+  ]
  },
  "heldout": {
   "agreement_disagreements": [],
@@ -367,16 +373,16 @@
   "walks": 256
  },
  "marks": {
-  "F1": true,
+  "F1": false,
   "H1": true,
   "H2": true,
   "H3": true,
   "H4": true,
   "Q1": true,
   "R1": true,
-  "W1": true
+  "W1": false
  },
- "met": 8,
+ "met": 6,
  "questions": {
   "answered": 8,
   "as_declared": 11,
@@ -5410,7 +5416,7 @@
    "seed": 23440960
   }
  ],
- "source_digest": "f9004c61ee5fde379e7c895867bc6626fffb8124396712c1d62fef9b03a10cb4",
+ "source_digest": "5dc81c69baccde66edb9eeeca3016d0474dd3812180f19ed37cf41d1da0b4e4a",
  "taken": 8,
  "wiring": {
   "census": {
@@ -5431,6 +5437,7 @@
     "document_tree",
     "evidence_in_use_study",
     "evidence_model_study",
+    "exact_arithmetic_study",
     "fold_machine_study",
     "frame_operator_study",
     "frame_plane_study",
@@ -5444,6 +5451,7 @@
     "lorentzian_evidence_study",
     "lorentzian_lift_study",
     "lorentzian_majority_study",
+    "machine_reading_frozen",
     "nearest_address_study",
     "nearest_question_study",
     "operations",
@@ -5457,19 +5465,30 @@
     "quoted_measurements_study",
     "resumed_dialogue_study",
     "reversibility",
+    "spatial_arithmetic",
     "stacked_dialogue_study",
     "stray_blind",
     "ties_ladder_frozen",
     "tool_machine_study",
+    "trajectory_licensing",
     "wobble_registry"
    ],
-   "reached": 195,
-   "reasoning": 242,
+   "reached": 202,
+   "reasoning": 261,
    "stale_declarations": [],
-   "undeclared": []
+   "undeclared": [
+    "derivation_tasks",
+    "formula_wheel_ranking",
+    "hidden_memory",
+    "noisecore_engine",
+    "noisecore_primality",
+    "nowmoment_ladder",
+    "substrate_inspection",
+    "ubp_lexicon"
+   ]
   },
   "diverted": [],
-  "earlier_cases": 232,
+  "earlier_cases": 240,
   "hole_reading_reached": true
  }
 }

@@ -48,8 +48,6 @@ import RequestProject.GLM.Cube.Stabiliser
 import RequestProject.GLM.Cube.Surface
 import RequestProject.GLM.Cube.Tax
 import RequestProject.GLM.Cube.Three
-import RequestProject.GLM.CubeStabiliser
-import RequestProject.GLM.CubeSurface
 import RequestProject.GLM.CubicRadicals
 import RequestProject.GLM.CubicTrig
 import RequestProject.GLM.Cumulative
@@ -81,6 +79,7 @@ import RequestProject.GLM.Escalation.Niemeier
 import RequestProject.GLM.Escalation.Rule30Parity
 import RequestProject.GLM.EscalationLoop
 import RequestProject.GLM.EvidenceInUse
+import RequestProject.GLM.ExactArithmetic
 import RequestProject.GLM.ExplanationAnchors
 import RequestProject.GLM.Extraspecial
 import RequestProject.GLM.Facets
@@ -93,6 +92,10 @@ import RequestProject.GLM.FrictionTwo
 import RequestProject.GLM.FrobeniusRadicals
 import RequestProject.GLM.Gen2
 import RequestProject.GLM.Gen3
+import RequestProject.GLM.GhostAlignment
+import RequestProject.GLM.GhostCensusCount
+import RequestProject.GLM.GhostColumn
+import RequestProject.GLM.GhostDistance
 import RequestProject.GLM.Golay.Abstract
 import RequestProject.GLM.Golay.AbstractSteiner
 import RequestProject.GLM.Golay.Census
@@ -132,6 +135,8 @@ import RequestProject.GLM.IntakeChecks.Derivability
 import RequestProject.GLM.IntakeChecks.NextTerm
 import RequestProject.GLM.IntakeChecks.RuleThirtyBits
 import RequestProject.GLM.IntakeChecks.SporadicOrderCheck
+import RequestProject.GLM.IntakeChecks.LeechLeanGolay
+import RequestProject.GLM.IntakeChecks.LeechLeanCodec
 import RequestProject.GLM.IntegerDecision
 import RequestProject.GLM.Irrational
 import RequestProject.GLM.KappaAnchor
@@ -421,6 +426,7 @@ import RequestProject.GLM.Wheels.CentWheels
 import RequestProject.GLM.Wheels.IntegerWheel
 import RequestProject.GLM.Wheels.SporadicOrders
 import RequestProject.GLM.Wobble
+import RequestProject.GLM.WobbleBits
 import RequestProject.GLM.WobbleLandscape
 import RequestProject.GLM.ZeroStorage
 import RequestProject.GLM.ZeroStorageV5
@@ -429,7 +435,8 @@ import RequestProject.Main
 /-!
 # Whole-development axiom audit (Phase 176)
 
-*Created 21 October 2026. Last altered 31 October 2026 (repository check: the import list is
+*Created 21 October 2026. Last altered 6 December 2026 (`ExactArithmetic` added in the sorted place,
+the Lean obligations of §5 of `studies/EXACT_ARITHMETIC_STUDY.md`, directive D22). Before that, 31 October 2026 (repository check: the import list is
 regenerated from the tree by `python3 -m glm_universal.lean_check --write-audit`; it now names the
 Rule 30 files, and the files held in `src/lean/awaiting_recovery/` are left out until what they
 import is recovered; `Wheels/CentWheels` was added to the list by hand in the sorted place, the

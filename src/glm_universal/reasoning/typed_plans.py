@@ -35,6 +35,8 @@ dimensional check is ``derive``.
 Exact and float-free.  The figures are cached beside the digest of the
 sources they were taken from (:func:`current`), and re-taken with
 ``python3 -m glm_universal.tools plans --write``.
+
+*Last altered 7 December 2026 (§5e round: a measurement takes the session it measures against from its caller, so no reasoning module names the runtime and the Lean development leaves its closure; studies/ITERATION_COST_STUDY.md §5l).*
 """
 
 from __future__ import annotations
@@ -170,7 +172,7 @@ def plans_report(session=None) -> Dict[str, object]:
     passed = (frozen["correct"] >= PASS_MARK["correct_at_least"]
               and frozen["wrong"] <= PASS_MARK["wrong_at_most"])
 
-    bare_probe = dict(run_probe()["canonical"])              # type: ignore[arg-type]
+    bare_probe = dict(run_probe(session)["canonical"])        # type: ignore[arg-type]
     held = ("paraphrases", "compositions", "adversarial")
     held_planned = {v: sum(tallies[s]["planned"][v] for s in held)
                     for v in _VERDICTS}
