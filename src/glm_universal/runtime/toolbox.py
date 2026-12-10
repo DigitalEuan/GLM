@@ -35,6 +35,12 @@ llvq` takes its shells from the Golay census of `reasoning/leech_shells.py`;
 seven wiring-census declarations removed because the `study` query kind's
 import of the corpus package now reaches them by the census's rule -- see
 :data:`MEASUREMENT_ONLY`).
+Last altered 10 December 2026 (Phase 195: `tool mix`, the exact dial between
+the bundle and the hard selection promoted out of the attention sandbox --
+`reasoning/register_mix.py` behind `tool mix <row> at <temperature>` and its
+English routes, printing the shipped distance selector's own answer beside the
+dial's, with the depth the exponential needed and the refusal above the budget;
+the command the intake item `attention`'s `glm_use` entry records).
 Last altered 7 December 2026 (the spatial arithmetic reading: `reasoning/
 spatial_arithmetic.py` declared measurement-only, the intake item's encoding
 read exactly and no surface installed).
@@ -380,6 +386,84 @@ def _law_register(arg: str) -> ToolResult:
                       f"{r['formulas_admitted']} pass the look-elsewhere test "
                       f"({', '.join(r['admitted'])})",
                       {k: v for k, v in r.items()})
+
+
+def _register_mix(arg: str) -> ToolResult:
+    """The exact dial between the bundle and the hard selection (Phase 195).
+
+    ``tool mix <row> [at <temperature>]``: the weights temperature puts on
+    every row of the lexicon register, the attended mixture's top row, the
+    effective support, the depth the exponential needed and the bits the
+    weights cost -- all recomputed by
+    :mod:`glm_universal.reasoning.register_mix`, and refused by name above
+    the declared depth budget.
+    """
+    from fractions import Fraction as _F
+
+    from ..reasoning import register_mix as rm
+    default = _F(1)
+    text = arg.strip()
+    temperature = default
+    if " at " in text.lower():
+        head, _, tail = text.lower().partition(" at ")
+        text, temperature_text = text[:len(head)], tail
+        temperature_text = temperature_text.replace("temperature ", "").strip()
+        try:
+            temperature = _F(temperature_text)
+        except (ValueError, ZeroDivisionError):
+            return ToolResult(False, f"refused: the temperature {tail!r} is not a "
+                              "rational number; give one, as 1/4 or 4")
+    elif len(text.split()) == 2 and "/" in text.split()[1]:
+        head, _, tail = text.partition(" ")
+        text = head
+        temperature = _F(tail)
+    if not text:
+        report = rm.mix_report()
+        return ToolResult(
+            True, f"mix: the dial over the {report['domain']} register at "
+            f"temperatures {', '.join(report['temperatures'])}; {report['queries']} "
+            f"queries asked, the cold end equals the bundle on "
+            f"{report['cold_end_equals_bundle']['equal']} of "
+            f"{report['cold_end_equals_bundle']['asked']}, the support falls on "
+            f"{report['support_falls']['rows_fell']} of {report['queries']}, and every "
+            f"turn below its depth is refused: {report['refused_below_depth']} of "
+            f"{report['depth_rises']['asked']}. Name a row to dial it.",
+            {"marks": dict(report["marks"]), "holds": report["holds"]})
+    rows = rm.register_rows(_session())
+    lookup = {name.lower(): (name, vec) for name, vec in rows}
+    if text.lower() not in lookup:
+        return ToolResult(False, f"refused: no row named {text!r} in the lexicon "
+                          "register")
+    name, query = lookup[text.lower()]
+    try:
+        answer = rm.mix(rows, query, temperature)
+    except rm.MixRefusal as refusal:
+        return ToolResult(False, f"refused: {refusal}")
+    plain = (f"; the nearest by the shipped distance is "
+             f"{_nearest_name(query, rows)}")
+    return ToolResult(
+        True, f"mix: the query {name} over {len(rows)} rows at temperature "
+        f"{temperature}: the top row is {answer['top1']} with weight "
+        f"{rm.as_decimal(answer['weights'][answer['top1']])}, the effective "
+        f"support is {rm.as_decimal(answer['participation'])} rows, the exponential "
+        f"needed depth {answer['depth']} and the weights cost {answer['bits']} "
+        f"bits{plain}. Exact everywhere but the exponential, which is bounded.",
+        {"top1": answer["top1"], "temperature": str(temperature),
+         "participation": str(answer["participation"]), "depth": answer["depth"],
+         "bits": answer["bits"], "score_range": str(answer["score_range"])})
+
+
+def _nearest_name(query, rows) -> str:
+    """The shipped metric's own answer, named beside the dial's."""
+    from ..reasoning import metric as _m
+    best = min(rows, key=lambda nv: (_m.distance2(query, nv[1]), nv[0]))
+    return best[0]
+
+
+def _session():
+    """One session per call: the tool recomputes, it does not cache."""
+    from ..runtime.session import GeometricSession
+    return GeometricSession()
 
 
 def _dimension_ladder(arg: str) -> ToolResult:
@@ -1650,6 +1734,13 @@ TOOLS: Tuple[Tool, ...] = (
          "proved, the ties, and the D3 bridge", "derive", (),
          "studies/DIMENSION_LADDER_STUDY.md", _dimension_ladder,
          takes="a dimension 1-24, 'bridge', or nothing for the census"),
+    Tool("mix", "reasoning.register_mix", "the exact dial between the bundle "
+         "and the hard selection: the weights a temperature puts on a "
+         "register's rows, the attended mixture's top row, the effective "
+         "support, the exponential's computed depth and the weights' bit "
+         "cost", "derive", (),
+         "studies/REGISTER_MIX_STUDY.md", _register_mix,
+         takes="a lexicon row, optionally 'at' a rational temperature"),
     Tool("machine", "reasoning.batch_speech", "GLM-BAT, an old-style batch "
          "machine learnt as a language: a question about a program, answered "
          "from a run with a certificate, or refused by name", "derive",
@@ -1834,6 +1925,8 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
      r"(?:dimension )?(\d+)", "tool dimension ladder {1}"),
     (r"(?:what is |what's |give me |give )?(?:the )?dimension ladder(?: in "
      r"dimension (\d+))?", "tool dimension ladder {1}"),
+    (r"mix (\w+) at (?:temperature )?(\S+)", "tool mix {1} at {2}"),
+    (r"mix (\w+)(?: at temperature)?", "tool mix {1}"),
     (r"(?:what is |what's |give me |give |compute )?(?:the )?first (\d+) "
      r"terms of the continued fraction (?:expansion )?of (.+)",
      "tool continued fraction {2} terms {1}"),

@@ -6,25 +6,53 @@
 know to carry the round on?
 
 **Verdict.** The documents check is locked by the owner, so no pass of it is
-claimed here. `hiding_in_floats` is filed and triaged, three of its parts
-reproduce and are recorded as ledger test results — **5 of 5** marks of
-`model_sketch`, **26 of 26** groups of `pirg_lattice`'s application test, and
-**8 of 8** atlas scripts — and the owner's reading that prompted them found
-the triage asking what an item is about and not what it gives the machine, so
-20 of 20 open records carried no `glm_gain`, which is now asked before an item
-can leave triage. The sweep that followed read every one of those 20 to a
-decision: 13 helps, 6 declined, 1 elsewhere, 0 covered.
+claimed here. The attention dial is promoted out of the sandbox as `tool mix`
+and meets all four declared marks — the cold end is the bundle on 12 of 12
+queries, 48 of 48 turns are distributions, the support falls on 12 of 12 and
+36 of 36 turns are refused one term below the computed depth — while the top of
+the dial still leaves 43 to 149 rows attended, so the shipped selector stays
+the semantic answer and the tool prints it beside its own. The sweep before it
+read 20 of 20 open records to a decision: 13 helps, 6 declined, 1 elsewhere.
 
-**Deciding figure.** **5 of 5**, **26 of 26** and **8 of 8** recorded by
-`intake retest` with its fingerprints, and **20** of **20** open records read
-to a decision, with **13** of them helps, in the **331** files the owner
-supplied.
+**Deciding figure.** 12 of 12, 48 of 48, 36 of 36 and 0 of 12 — the dial's top
+row is the query's nearest neighbour on none of the twelve queries, at any
+temperature inside the budget — with 13 tests passing.
 
-**Recomputed by.** `glm_universal.reasoning.corpus_resample.census_progress`
+**Recomputed by.** `glm_universal.reasoning.register_mix.mix_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict
 and the figure above are grounded in the body below, and
 `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+## Phase 195 — the attention dial promoted
+
+The two attention studies ended in the sandbox with the same opening: the
+construction is an exact dial between the coordinatewise bundle and the hard
+selection, and both ends are faculties the substrate already ships. The
+promotion takes the dial and nothing else: `reasoning/register_mix.py`
+(the two-sided Cauchy-Schwarz scale, the Taylor softmax at a rational
+temperature with the depth computed from the measured range, the cost
+instruments, the refusal above 96 terms) behind `tool mix <row> at
+<temperature>`, with the sentence router and `GLM.py -q` reaching it.
+
+The bar was written before the run (`studies/REGISTER_MIX_STUDY.md` §2, four
+marks) and every mark held: the cold end is the bundle on 12 of 12 queries at
+depth 0; 48 of 48 turns are distributions of positive rationals summing to 1;
+the effective support falls on 12 of 12; and 36 of 36 turns are refused one
+term below the computed depth. Through the tool, 48 of 48 turns answered with 0
+mismatched figures.
+
+The honest negative, measured: at temperature 64 the support over the twelve
+queries never falls below 43.5 rows (149 rows for `energy` gives 136.6), and the
+dial's top row is the query's nearest neighbour on **0 of 12** queries at every
+temperature it can answer at. The exact dial cannot reach the hard end inside
+the depth budget, because the scores are bounded in `[0, 2]`. The dial meets
+every declared mark, and it is still not a selector: at the top of the dial 43
+to 149 rows are attended at once, so the shipped selector stays the semantic
+answer. The gain is an instrument — an exact, costed mixture, with the shipped
+selector's answer printed beside it — not a better selector. 13 tests pass
+(`tests/test_register_mix.py`), including the cross-check that the promoted
+softmax equals the sandbox bench's at the same depth.
 
 **The slice size, and what it cost.** `corpus-resample --parts census --rows N`
 lets a caller take one slice of N queries; the store records that N and a later

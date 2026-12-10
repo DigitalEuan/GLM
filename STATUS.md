@@ -13,6 +13,14 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 10 December 2026 (Phase 195, the attention round: the intake item
+`attention` taken the rest of the way -- the dial promoted out of the sandbox as
+`reasoning/register_mix` behind `tool mix`, its bar declared before the run and
+all four marks held (`studies/REGISTER_MIX_STUDY.md`), the GLM use recorded
+from `GLM.py -q`, and the record kept at `tested` because the finite claims
+still wait on a Lean toolchain. `ubp_system_kb` was left alone, as the owner
+asked).*
+
 *Last altered 10 December 2026 (Phase 196: `hiding_in_floats` filed and triaged,
 ten of its parts recorded as ledger test results (5 of 5 marks, 26 of 26 groups,
 8 of 8 atlas scripts) with a new `item:-m <module>` test form for package tests,

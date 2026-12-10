@@ -166,6 +166,9 @@ class TestTheToolbox(unittest.TestCase):
                                    # earlier round without moving this
                                    # literal set.
                                    "frame_layers", "dimension_ladder",
+                                   # 10 December 2026: tool mix, the attention
+                                   # dial promoted out of the sandbox.
+                                   "register_mix",
                                    # Phase 186: tool rule30 and tool
                                    # conjecture (the Rule 30 study's
                                    # hypothesis engine) and tool derive

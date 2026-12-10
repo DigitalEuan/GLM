@@ -469,21 +469,28 @@ items:
   offers: An exact attention simulator and an aggregation bench on the GLM substrate, with their experiments,
     figures and two study documents.
   glm_gain:
-    gives: the exact cost of an attention construction in whole-number counts (transpose 1, softmax
-      3, matrix product 19, inverse 6 at d = 24) and the bench's aggregation figures
-    reaches: as the sandbox reports the `report` subject reaches; promotion to the answering path
-      is the open part
-    shows: the bench's declared pass mark on the same session, and the marks of the two studies
+    gives: an exact rational mixture over a named register at a declared rational temperature -- the
+      weights, the attended mixture, the exponential's depth computed from the measured score range,
+      its remaining error bounded, the weights' bit cost and the effective support -- with the cold
+      end the shipped bundle exactly and a refusal above the 96-term depth budget; and, beside it,
+      the shipped distance selector's own answer, because the dial is an instrument and not a selector
+    reaches: '`tool mix <row> at <temperature>` on the answering path: `reasoning/register_mix` behind
+      `runtime.toolbox`, the sentence router ("mix energy at 4"), and `GLM.py -q`'
+    shows: '`studies/REGISTER_MIX_STUDY` §4-§5: 12 of 12 cold ends exactly the bundle at depth 0,
+      48 of 48 turns rational distributions, 12 of 12 supports falling, 36 of 36 refusals one term
+      below the computed depth, and 48 of 48 tool turns answered with 0 mismatched figures'
   disposition:
     decision: helps
-    basis: The simulator and the bench are in the package as absorbed sandbox modules (`sandbox/attention_simulator`,
-      `sandbox/aggregation_bench`); the open part is promotion out of the sandbox onto the answering
-      path.
+    basis: Promoted on 10 December 2026 -- the sandbox modules stay as the studies' record, and the
+      dial is now `reasoning/register_mix` with `tool mix` on the answering path, meeting all four
+      declared marks; the record stays at `tested` because no Lean toolchain is here for its finite
+      claims, and the study measured that the dial does not beat the shipped selector.
     date: 10 December 2026
   stage: tested
   studies:
   - ATTENTION_SIMULATOR_STUDY
   - AGGREGATION_BENCH_STUDY
+  - REGISTER_MIX_STUDY
   tests:
   - call:glm_universal.sandbox.attention_simulator.attention_report
   test_results:
@@ -566,6 +573,16 @@ items:
   - 'feasibility: Y2 = X A X^T needs n <= 2d, so n <= 48 at d = 24 (the literal maximum the report
     gives)'
   - 'the coverage boundary at d = 3: refused at n = 7, passed at n = 6'
+  glm_use:
+    command: .venv/bin/python src/GLM.py -q "mix energy at 4"
+    date: 10 December 2026
+    shows: 'the dial answers through the machine''s own surface: 149 rows, top row completeness at
+      0.006961, depth 19, with the shipped nearest (energy) printed beside it'
+    status: pass
+    output: 'ANSWER  mix: the query energy over 149 rows at temperature 4: the top row is completeness
+      with weight 0.006961, the effective support is 148.947740 rows, the exponential needed depth
+      19 and the weights cost 915 bits; the nearest by the shipped distance is energy. Exact everywhere
+      but the exponential, which is bounded. [read as `tool mix energy at 4`]'
   parts:
   - part: the simulator and the bench as sandbox modules
     status: absorbed
@@ -577,11 +594,21 @@ items:
     - sandbox/aggregation_bench
     note: sandboxed (not on the answering path); attention_simulator.py is byte-identical to the item's,
       aggregation_bench.py differs only by a float-free refusal message
-  - part: promotion out of the sandbox
-    status: open
-  last_action: '1 November 2026: tests run again: 1 of 1 passed'
+  - part: promotion out of the sandbox (the dial)
+    status: absorbed
+    studies:
+    - REGISTER_MIX_STUDY
+    absorbed_into:
+    - reasoning/register_mix
+    - runtime/toolbox
+    note: 'the exact dial only: scoring, computed-depth Taylor softmax, cold end, cost instruments
+      and the depth refusal, with `tool mix` as its one question; the full `U`, the elementary operation
+      ports and the fifteen-method bench stay in the sandbox as the studies'' record.'
+  last_action: '10 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "mix energy at 4" --
+    the dial answers through the machine''s own surface: 149 rows, top row completeness at 0.006961,
+    depth 19, with the shipped nearest (energy) printed beside it'
   next_step: Lean verification of the finite claims in lean_obligations (the studies cite only Constants.lean);
-    then measure promotion against the GLM without it.
+    the promotion itself is done and measured.
 - id: cent_compiler_v12
   path: ToDo/cent_compiler_v12
   kind: full study
