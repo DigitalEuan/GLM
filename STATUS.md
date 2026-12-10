@@ -14,8 +14,10 @@
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
 *Last altered 10 December 2026 (Phase 196: `hiding_in_floats` filed and triaged,
-and the owner's lock on the documents check -- the gate is deferred now, not
-claimed current, and the note is in `AGENTS.md` §5).*
+its first two parts recorded as ledger test results (5 of 5 marks, 26 of 26
+groups) with a new `item:-m <module>` test form for package tests, and the
+owner's lock on the documents check -- the gate is deferred now, not claimed
+current, and the note is in `AGENTS.md` §5).*
 
 *Last altered 10 December 2026 (Phase 195, the corpus sweep: the "Just closed"
 paragraph carries it, and §1's known failures are now the three census caches the
@@ -144,9 +146,13 @@ step. By the owner's decision the documents check is now locked: `corpus
 --lock`/`--unlock` hold and release it, `--check`, `--refresh`, `--write` and
 `--remeasure` print `locked:` and stop with exit 3, `brief` prints the lock
 instead of the gate, and nothing they print says the tree is current. The
-item's first part was measured instead: `model_sketch`'s reachability boundary
-passes 5 of 5 pre-registered checks and prints exactly what its supplied
-output holds; its Lean is not in this tree and not verified.
+item's parts were measured instead. Two are now ledger test results, not
+readings: `model_sketch`'s reachability boundary passes 5 of 5 pre-registered
+checks and prints exactly what its supplied output holds, and `pirg_lattice`'s
+application test passes 26 of 26 groups. The second needed a new test form —
+`item:-m <module>`, a module of the item's copy run from its root — because a
+package test with relative imports cannot run as a file. Neither part is Lean
+verified: no Lean file of the item is in this tree and no build record exists.
 
 **Phase 195 — the stored measurements swept, and the census taken in
 smaller slices** (10 December 2026; record in `MASTER_PLAN.md` "Phase

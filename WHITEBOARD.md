@@ -8,11 +8,13 @@ know to carry the round on?
 **Verdict.** The documents check is locked by the owner, so no pass of it is
 claimed here: a session reading `source_material/ToDo/` does not spend the
 round on the corpus. `hiding_in_floats` arrived, is filed and triaged, and its
-first part reproduces — **5 of 5** pre-registered marks, matching its supplied
-output line for line. What comes next is the item's own parts, one at a time.
+first two parts reproduce and are recorded as ledger test results — **5 of 5**
+pre-registered marks of `model_sketch` and **26 of 26** groups of
+`pirg_lattice`'s application test. What comes next is the item's next part.
 
-**Deciding figure.** **5 of 5** marks of `model_sketch`'s reachability
-boundary reproduced in a scratch copy, and **331** files in the item.
+**Deciding figure.** **5 of 5** marks and **26 of 26** groups, both recorded by
+`intake retest` with a fingerprint over the item, in the **331** files the owner
+supplied.
 
 **Recomputed by.** `glm_universal.reasoning.corpus_resample.census_progress`
 
@@ -124,20 +126,37 @@ with exit 3 — deferred, and named; nothing they print says the tree is
 current. The note is in `AGENTS.md` §5, `brief` prints the lock where it
 printed the gate, and the lock file is `.glm_corpus_gate_lock.json`.
 
-**The first part of the item, measured.** `model_sketch/reachability_boundary.py`
+**The first part of the item, measured and recorded.** `model_sketch/reachability_boundary.py`
 names its own recompute (`python3 -I reachability_boundary.py`), so it was taken
 first: in a scratch copy it passes **5 of 5** of its pre-registered checks
 (cbrt(2) enclosed at 2^-21, the budget refusal, pi under 10^-14 at t = 10,
 Omega refused `NO_CERTIFICATE`, a mutated bound rejected) and its four printed
-lines match the supplied `reachability_boundary_output.txt` exactly. The Lean
-it cites (`RequestProject/GLM/Boundary.lean`) is not in this tree, and no
-build record exists here, so nothing in it is Lean verified. Resume: copy the
-folder, then run that command.
+lines match the supplied `reachability_boundary_output.txt` exactly. It is now
+a ledger test result, not a reading: `intake retest hiding_in_floats` runs it
+from a fresh copy of the item and records the pass with a fingerprint over the
+item as it stands. The Lean it cites (`RequestProject/GLM/Boundary.lean`) is
+not in this tree, and no build record exists here, so nothing in it is Lean
+verified.
+
+**The second part: `pirg_lattice`'s soundness test.** Its `app_test` runs as
+`python -m pirg_lattice.app_test` and cannot run as a file — its imports are
+relative, so `python app_test.py` fails with `ImportError: attempted relative
+import with no known parent package`. The intake could not run such a test at
+all, so `item:` gained one form, `item:-m <module> [args]`, which runs a module
+of the item's scratch copy with `python -m` from its root. With it the test is
+recorded: **26 of 26** groups pass, covering the radix split and termination
+decisions, `orbit(1/7) = 142857`, the decision certificates (including the
+straddling-polarity regression and the 2^-60 margins, below any float), the
+Hensel anchors with split-prime honesty, the totient closed form, rational
+reconstruction, the E5b cap-step law replayed from the supplied results, and
+the D9 round-trip failure. Both results stand in `INTAKE.yaml` with their
+fingerprints. Resume: `intake retest hiding_in_floats`.
 
 *Last altered 10 December 2026 (the items read and the documents check locked:
 `hiding_in_floats` adopted and triaged, the owner's lock honoured by
-`corpus --lock`/`--unlock` and by `brief`, and the item's first part reproduced
-at 5 of 5 marks).*
+`corpus --lock`/`--unlock` and by `brief`, and the item's first two parts
+reproduced and recorded as ledger test results, 5 of 5 marks and 26 of 26
+groups).*
 
 **The census in pieces, and the development gate (9 December 2026).**
 `corpus_resample`'s census is 9,723 queries kept 340 places down, and it does

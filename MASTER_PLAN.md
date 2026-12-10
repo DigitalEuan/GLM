@@ -237,10 +237,31 @@ passes all 5 of the study's pre-registered checks — cbrt(2) enclosed at
 2^-21 with the cube check, the budget refusal `UNDECIDED_WITHIN_BUDGET`, pi
 under 10^-14 at t = 10, Omega refused `NO_CERTIFICATE` at the final wall, and
 a falsely shrunk bound rejected — and its four printed lines are identical to
-the supplied `reachability_boundary_output.txt`. That is a reproduction of the
-runtime mirror, not of the proof: `RequestProject/GLM/Boundary.lean` is not in
-this tree and no Lean toolchain or build record is here, so the study's Lean
-claim is neither checked nor refuted, and nothing in it is Lean verified.
+the supplied `reachability_boundary_output.txt`. It is recorded as a ledger
+test result (`item:model_sketch/reachability_boundary.py`), so the pass carries
+the item's fingerprint and is checked evidence rather than a reading. That is a
+reproduction of the runtime mirror, not of the proof:
+`RequestProject/GLM/Boundary.lean` is not in this tree and no Lean toolchain or
+build record is here, so the study's Lean claim is neither checked nor refuted,
+and nothing in it is Lean verified.
+
+The second part, and the test form it asked for
+-----------------------------------------------
+
+`pirg_lattice`'s application test is a package test: its docstring says
+`python -m pirg_lattice.app_test`, and run as a file it dies on its own relative
+imports (`ImportError: attempted relative import with no known parent
+package`). The intake's `item:` form runs a script, so this test could not be
+recorded at all. `item:` therefore gained one form — `item:-m <module> [args]`,
+said in the field guide at the head of `INTAKE.yaml` — which runs a module of
+the item's scratch copy with `python -m` from that copy's root. With it the
+test is recorded: **26 of 26** groups pass, from the radix split and the
+termination decisions through `orbit(1/7) = 142857`, the decision certificates
+(the straddling-polarity regression and the 2^-60 margins, below any float
+granularity), the Hensel anchors with split-prime honesty, the totient closed
+form, rational reconstruction, the E5b cap-step law replayed from the item's
+own results, and the D9 round-trip failure. Nothing in the item was changed:
+the run copies it to a scratch folder, as every `item:` test does.
 
 ## Phase 195 — the stored measurements swept, and the census taken in smaller slices
 

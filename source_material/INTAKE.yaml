@@ -4538,12 +4538,86 @@ items:
     lattice with a soundness test); `sqloop` and `square_packing` (a square-packing improvement loop
     reading 22.208484395 down to 22.206110528, and its report).'
   stage: triaged
+  tests:
+  - item:model_sketch/reachability_boundary.py
+  - item:-m pirg_lattice.app_test
+  test_results:
+  - test: item:model_sketch/reachability_boundary.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; 28 path(s) made portable: elf/check_public.py:
+      scripts/arc -> _out, elf/check_public.py: v10/ssc10 -> _out, elf/check_public.py: v9/orbit9
+      -> _out, elf/check_public.py: v9/motifs.json -> _out/motifs.json, elf/check_public.py: upload/practice_puzzles.csv
+      -> _out/practice_puzzles.csv, elf/dump_program.py: v10/ssc10 -> _out, elf/dump_program.py: v9/motifs.json
+      -> _out/motifs.json, elf/dump_program.py: santa2026_resonant/engine_checkpoint.jsonl -> _out/engine_checkpoint.jsonl,
+      elf/dump_program.py: upload/puzzles.csv -> _out/puzzles.csv, elf/finalize_readme.py: download/santa2026_resonant
+      -> _out, elf/finalize_readme.py: v10/out_v10.jsonl -> _out/out_v10.jsonl, elf/merge_update.py:
+      scripts/arc -> _out, elf/merge_update.py: download/santa2026_resonant -> _out, elf/merge_update.py:
+      upload/puzzles.csv -> _out/puzzles.csv, elf/merge_update.py: santa2026_resonant/engine_checkpoint.jsonl
+      -> _out/engine_checkpoint.jsonl, elf/merge_update.py: v10/out_v10.jsonl -> _out/out_v10.jsonl,
+      elf/run_v10.py: scripts/arc -> _out, elf/run_v10.py: v10/ssc10 -> _out, elf/run_v10.py: v9/motifs.json
+      -> _out/motifs.json, elf/run_v10.py: upload/puzzles.csv -> _out/puzzles.csv, elf/sample_scored.py:
+      scripts/arc -> _out, elf/sample_scored.py: v10/ssc10 -> _out, elf/sample_scored.py: v9/motifs.json
+      -> _out/motifs.json, elf/sample_scored.py: santa2026_resonant/engine_checkpoint.jsonl -> _out/engine_checkpoint.jsonl,
+      elf/sample_scored.py: upload/puzzles.csv -> _out/puzzles.csv, elf/trace_puzzle.py: v10/ssc10
+      -> _out, elf/trace_puzzle.py: v9/motifs.json -> _out/motifs.json, elf/trace_puzzle.py: my-project/upload
+      -> _out'
+    date: 10 December 2026
+    fingerprint: sha256:1ef04303c5b795fe052099fa638eb3de83a052475dce5ae5f05f4cd688188890
+  - test: item:-m pirg_lattice.app_test
+    result: error
+    detail: 'item:-m pirg_lattice.app_test: the copy holds no package ''pirg_lattice.app_test'' to
+      run as a module'
+    date: 10 December 2026
+    fingerprint: sha256:1ef04303c5b795fe052099fa638eb3de83a052475dce5ae5f05f4cd688188890
+  - test: item:model_sketch/reachability_boundary.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; 28 path(s) made portable: elf/check_public.py:
+      scripts/arc -> _out, elf/check_public.py: v10/ssc10 -> _out, elf/check_public.py: v9/orbit9
+      -> _out, elf/check_public.py: v9/motifs.json -> _out/motifs.json, elf/check_public.py: upload/practice_puzzles.csv
+      -> _out/practice_puzzles.csv, elf/dump_program.py: v10/ssc10 -> _out, elf/dump_program.py: v9/motifs.json
+      -> _out/motifs.json, elf/dump_program.py: santa2026_resonant/engine_checkpoint.jsonl -> _out/engine_checkpoint.jsonl,
+      elf/dump_program.py: upload/puzzles.csv -> _out/puzzles.csv, elf/finalize_readme.py: download/santa2026_resonant
+      -> _out, elf/finalize_readme.py: v10/out_v10.jsonl -> _out/out_v10.jsonl, elf/merge_update.py:
+      scripts/arc -> _out, elf/merge_update.py: download/santa2026_resonant -> _out, elf/merge_update.py:
+      upload/puzzles.csv -> _out/puzzles.csv, elf/merge_update.py: santa2026_resonant/engine_checkpoint.jsonl
+      -> _out/engine_checkpoint.jsonl, elf/merge_update.py: v10/out_v10.jsonl -> _out/out_v10.jsonl,
+      elf/run_v10.py: scripts/arc -> _out, elf/run_v10.py: v10/ssc10 -> _out, elf/run_v10.py: v9/motifs.json
+      -> _out/motifs.json, elf/run_v10.py: upload/puzzles.csv -> _out/puzzles.csv, elf/sample_scored.py:
+      scripts/arc -> _out, elf/sample_scored.py: v10/ssc10 -> _out, elf/sample_scored.py: v9/motifs.json
+      -> _out/motifs.json, elf/sample_scored.py: santa2026_resonant/engine_checkpoint.jsonl -> _out/engine_checkpoint.jsonl,
+      elf/sample_scored.py: upload/puzzles.csv -> _out/puzzles.csv, elf/trace_puzzle.py: v10/ssc10
+      -> _out, elf/trace_puzzle.py: v9/motifs.json -> _out/motifs.json, elf/trace_puzzle.py: my-project/upload
+      -> _out'
+    date: 10 December 2026
+    fingerprint: sha256:c99387bc4fdb0d4f6fa1b8eaafe96ae766d629d5b71d53bef99897b15f1d736f
+  - test: item:-m pirg_lattice.app_test
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion'
+    date: 10 December 2026
+    fingerprint: sha256:c99387bc4fdb0d4f6fa1b8eaafe96ae766d629d5b71d53bef99897b15f1d736f
   evidence:
   - 'filed 10 December 2026 (commit e93976c8, "hiding in floats add"): 331 files, supplied byte as
     supplied. Read at triage: every package names its own recompute, and the item states no single
     deciding figure across the seven parts.'
-  last_action: '10 December 2026: advanced to triaged'
-  next_step: 'take the part that names its own recompute first: `model_sketch/reachability_boundary.py`
-    (`python3 -I reachability_boundary.py`), whose study claims 5 of 5 pre-registered marks on the
-    computable wall. The Lean it cites (`RequestProject/GLM/Boundary.lean`) can be checked statically
-    only here -- no toolchain is installed, so no file is Lean verified.'
+  - 'measured 10 December 2026, and recorded as a ledger test result rather than a reading:
+    `item:model_sketch/reachability_boundary.py` ran in a scratch copy of the item (exit 0, pass,
+    fingerprint over the item as it stands), and the script asserts its own five pre-registered marks
+    before it prints `VERIFIED True` -- cbrt(2) enclosed at 2^-21 with the cube check, the budget
+    refusal `UNDECIDED_WITHIN_BUDGET`, pi enclosed under 10^-14 at t = 10, Omega refused
+    `NO_CERTIFICATE` at the final wall, and a falsely shrunk bound rejected. Its four printed lines
+    equal the supplied `reachability_boundary_output.txt` line for line. The Lean it cites
+    (`RequestProject/GLM/Boundary.lean`) is not in this tree and there is no build record, so the
+    study''s Lean claim is neither checked nor refuted here.'
+  - 'measured 10 December 2026: `item:-m pirg_lattice.app_test` (a new test form, see the field
+    guide) ran the item''s own application test from a scratch copy -- exit 0, 26 of 26 groups passed:
+    the radix split and the termination decisions, orbit(1/7) = 142857 with its period, the decision
+    certificates including the straddling-polarity regression and the 2^-60 margins, the Hensel
+    anchors with split-prime honesty, the totient closed form, rational reconstruction, the E5b
+    cap-step law replayed from the supplied results, and the D9 round-trip failure. The file cannot
+    run as a script (`python app_test.py` fails on its relative imports), so the module form is why
+    it could be recorded here at all.'
+  last_action: '10 December 2026: tests run again: 2 of 2 passed'
+  next_step: 'the next part that names its own recompute: `elf` (its own report reads 1,000 of 1,000
+    puzzles valid at 196,967 instructions) or the ten witnesses of
+    `atlas_of_exact-arithmetic_discoveries`; the item stays at *triaged* until one part is promoted
+    to *tested*. No file is Lean verified here -- no toolchain and no build record.'
