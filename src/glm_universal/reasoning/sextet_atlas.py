@@ -282,10 +282,9 @@ def class_of(points: Sequence[int]) -> Dict[str, object]:
         "tetrads": sorted(points_of(t) for t in sextet),
         "octads": sorted(points_of(o) for o in octads),
         "profile": data["per_class"].get(sextet),
-        #  The orbit count is a fact of the cyclic labelling of the same code
-        #  (a 23-cycle does not preserve this labelling's octads), so it is
-        #  reported by the census, not attached to one class here.
-        "orbits_in_the_cyclic_model": len(orbits()),
+        #  No orbit count here: it is a fact of the cyclic labelling of the
+        #  same code, and building that atlas to repeat it would cost the
+        #  caller a second derivation for a figure the census already gives.
     }
 
 

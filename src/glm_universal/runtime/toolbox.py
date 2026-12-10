@@ -454,7 +454,7 @@ def _sextet(arg: str) -> ToolResult:
     tetrads = "; ".join("{" + ",".join(str(p) for p in t) + "}"
                         for t in answer["tetrads"])
     return ToolResult(
-        True, f"sextet of {{{','.join(str(p) for p in answer['tetrad'])} }}: the "
+        True, f"sextet of {{{','.join(str(p) for p in answer['tetrad'])}}}: the "
         f"six tetrads are {tetrads}; the five octads that carry it are "
         + "; ".join("{" + ",".join(str(p) for p in o) + "}"
                     for o in answer["octads"])

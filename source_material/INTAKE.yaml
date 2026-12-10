@@ -4303,6 +4303,11 @@ items:
     detail: 'passed (exit 0): every collected test passed (pytest); 20 passed'
     date: 10 December 2026
     fingerprint: sha256:668a541e667e5c0e89c9a8c6180f2116d768b95cda33a991ced980f15811f39f
+  - test: tests/test_sextet_atlas.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 20 passed'
+    date: 10 December 2026
+    fingerprint: sha256:f52b06c72165cc8bf428d63f60c90374d544bca23d01f0bc520a8e805010648b
   glm_use:
     command: .venv/bin/python src/GLM.py -q "what is the sextet atlas"
     date: 10 December 2026
@@ -4324,9 +4329,7 @@ items:
     - runtime/toolbox
     note: the derivation moved out of `tests/test_sextet_atlas.py` into the module, so the two cannot
       drift apart; `tool sextet` answers the census, one tetrad's class, and the 77 orbits of 23.
-  last_action: '10 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "what is the sextet
-    atlas" -- the atlas on the answering path: 1,771 classes of six tetrads, the profile 15 / 384
-    / 360 on every class, EIO on 10,626 of 10,626, and 77 orbits of 23'
+  last_action: '10 December 2026: tests run again: 1 of 1 passed'
   next_step: the Lean obligations L1-L5 of study section 5 written in the package idiom as finite
     decisions over the enumerated sets, statically checked and owed to the owner's build; and mark
     I5, the six-label budget derived from EIO and the class count rather than fed the measured 6
