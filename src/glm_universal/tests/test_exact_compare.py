@@ -30,9 +30,12 @@ class TestTheComparison:
             assert answer["rounded"] != answer["order"]
 
     def test_the_certificate_separates_the_two(self):
-        answer = ec.compare_notation("1/3 + 2^-60", "1/3")
+        #  A process against a rational: the certificate is the two
+        #  enclosures and the slack, at the precision it took.
+        answer = ec.compare_notation("sqrt(2)", "1.4142135623730951")
         certificate = answer["certificate"]
-        assert certificate["left_at"] - certificate["right_at"] > certificate["slack"]
+        assert (abs(certificate["left_at"] - certificate["right_at"])
+                > certificate["slack"])
         assert certificate["slack"] == Fraction(2) ** (-answer["decided_at"])
 
     def test_the_budget_is_spent_before_a_refusal(self):
@@ -43,6 +46,15 @@ class TestTheComparison:
         assert "not separated within 40 bits" in small["reason"]
         large = ec.compare_notation(near_pi, "pi", budget=96)
         assert large["order"] == "above"
+
+    def test_two_exact_rationals_are_decided_at_no_budget(self):
+        #  The repair of the study's §6a: 0.1 + 0.2 and 0.3 are both 3/10,
+        #  and the process comparison would have called that "undecided".
+        answer = ec.compare_notation("0.1 + 0.2", "0.3")
+        assert answer["order"] == "equal"
+        assert answer["exact_rationals"] is True
+        assert answer["certificate"]["left_at"] == Fraction(3, 10)
+        assert ec.compare_notation("0.1 + 0.2", "0.31")["order"] == "below"
 
     def test_a_process_against_itself_is_never_decided(self):
         answer = ec.compare_notation("pi", "pi", budget=96)
@@ -91,6 +103,13 @@ class TestTheTool:
         #  reached through the module's own budget.
         assert result.ok
         assert "is above" in result.text
+
+    def test_the_router_answers_an_equal_pair_without_a_budget(self):
+        result = run_tool("tool compare 0.1 + 0.2, 0.3")
+        assert result.ok
+        assert "is equal to 0.3" in result.text
+        assert "needs no budget" in result.text
+        assert "A binary64 would answer equal" in result.text
 
     def test_the_sentence_router_reaches_the_tool(self):
         from glm_universal.runtime.toolbox import phrase_tool

@@ -56,7 +56,15 @@ The bar was declared before the run (`studies/EXACT_COMPARE_STUDY.md` §2, five
 marks) and every mark held: 4 of 4 witness pairs right with the rounded answer
 differing on each, 100 of 100 random rational pairs agreeing with Fraction,
 the refusal and the decision, the router and the refusal of a notation it does
-not read, and no float literal or `float()` call in the module. 12 tests pass.
+not read, and no float literal or `float()` call in the module.
+
+The owner's question on 10 December ("are we trapped by mantissa or rounding
+artefacts?") found one artefact in the tool itself: `0.1 + 0.2` against `0.3`
+was answered "undecided at 96 bits" when both sides are the rational `3/10` and
+the order is a fact. That was the module's own boundary, not a float's. The
+repair (the study's §6a) decides two exact rationals directly, at no budget;
+the process case still spends the budget, which is right where only a
+converging process is held. 14 tests pass.
 
 ## The dimensions round — the sextet atlas on the answering path
 

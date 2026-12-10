@@ -107,6 +107,25 @@ def compare_notation(
         raise ValueError("compare_notation: budget must be >= 0")
     a = er.parse_real(left)
     b = er.parse_real(right)
+    #  Two rationals known exactly have a decidable order at no precision at
+    #  all: ``compare`` would spend the whole budget and then report
+    #  "undecided" for 0.1 + 0.2 against 0.3, which is the very boundary
+    #  artefact this module exists to prevent (see the study's §6a).
+    if a.exact is not None and b.exact is not None:
+        order = (a.exact > b.exact) - (a.exact < b.exact)
+        return {
+            "left": left,
+            "right": right,
+            "order": {1: "above", -1: "below", 0: "equal"}[order],
+            "decided_at": 0,
+            "exact_rationals": True,
+            "certificate": {
+                "left_at": a.exact,
+                "right_at": b.exact,
+                "slack": Fraction(0),
+            },
+            "rounded": rounded_answer(left, right),
+        }
     for k in range(0, budget + 1):
         order = er.compare(a, b, k)
         if order != 0:

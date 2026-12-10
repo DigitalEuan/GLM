@@ -500,6 +500,15 @@ def _compare(arg: str) -> ToolResult:
             {"left": left, "right": right, "order": "undecided",
              "budget": answer["budget"], "rounded": answer["rounded"]})
     certificate = answer["certificate"]
+    if answer.get("exact_rationals"):
+        relation = "equal to" if answer["order"] == "equal" else answer["order"]
+        return ToolResult(
+            True, f"{left} is {relation} {right}: both sides are "
+            f"rationals known exactly ({certificate['left_at']} and "
+            f"{certificate['right_at']}), so the order needs no budget. "
+            f"A binary64 would answer {answer['rounded']}.",
+            {"left": left, "right": right, "order": answer["order"],
+             "exact_rationals": True, "rounded": answer["rounded"]})
     return ToolResult(
         True, f"{left} is {answer['order']} {right}: decided at "
         f"{answer['decided_at']} bits, with {left} at "

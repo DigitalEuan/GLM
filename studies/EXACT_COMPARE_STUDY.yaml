@@ -9,12 +9,13 @@
 controls: []
 deciding_figure: 4 of 4 witnesses answered with the rounded answer differing, 100 of 100 random pairs
   agreeing with Fraction, 1 refusal at a small budget and 1 decision at a larger one, 5 of 5 marks, and
-  12 tests.
+  14 tests.
 directives: []
 evidence: []
 faculty: unknown
 file_refs:
   code:
+  - reasoning/exact_arithmetic_study.py
   - reasoning/exact_compare.py
   - reasoning/exact_real.py
   - runtime/toolbox.py
@@ -76,6 +77,8 @@ sections:
   heading: 4. The measurement
 - anchor: 5-against-the-glm
   heading: 5. Against the GLM
+- anchor: 6a-the-repair-the-tool-was-trapped-by-its-own-boundary
+  heading: '6a. The repair: the tool was trapped by its own boundary'
 - anchor: 6-what-it-gives-the-machine
   heading: 6. What it gives the machine
 - anchor: 7-re-running-it
