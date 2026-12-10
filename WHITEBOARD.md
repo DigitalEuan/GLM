@@ -13,7 +13,7 @@ rational it sits within and that bound, and it holds all five declared marks:
 float on the path.
 
 **Deciding figure.** 20 of 20 bound checks, a worst gap of 0.952099 of the
-stated bound, 5 of 5 marks, and 18 tests.
+stated bound, 5 of 5 marks, and 15 tests.
 
 **Recomputed by.** `glm_universal.reasoning.exact_bound.bound_report`
 
@@ -45,6 +45,25 @@ module, so the two cannot drift apart.
 and the figure above are grounded in the body below, and
 `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+## Next — the typed derivation planner (`GLM_IMPROVEMENT_ROADMAP`, P3)
+
+Where the next session starts. The item is a plan, its P1 and P2 are absorbed,
+and P3 is the only part with no blocker: no Lean build, no owner's data, no
+hardware. Its 30 pre-registered tasks are already declared in
+`reasoning/derivation_tasks.py` with 12 tests passing, so the bar exists before
+any code is written -- the item's own: six of six solvable tasks exact, 0
+confident wrong answers, and 24 of 24 controls refused by naming the first
+unmet precondition.
+
+The build is the planner those tasks call: a typed derivation that answers from
+the declared set and refuses a control by the precondition it breaks. Then a
+`Tool(...)` entry and a `TOOL_PHRASES` route, a study declaring the same three
+marks, and an `intake use` run through `GLM.py -q`, as the last five rounds did.
+
+The two items that cannot move here: `glm_vision_experiments_v14` waits on the
+owner's 50 ARC training puzzles, and `formula_wheel`'s ranking part on
+calibrated VNA traces.
+
 ## The floats round, second part — the bound given its own question
 
 The first part left one part of the item open: a bound that shrinks to zero.
@@ -61,8 +80,9 @@ The bar was declared before the run (`studies/EXACT_BOUND_STUDY.md` §2, five
 marks) and every mark held: 20 of 20 checks against an approximation 64 bits
 further on, with the worst gap 0.952099 of the stated bound; every bound
 exactly `2**-k` at six depths; three refusals by name and one zero bound; the
-router through `GLM.py -q`; and no float literal or `float()` call. 18 tests
-pass.
+router through `GLM.py -q`; and no float literal or `float()` call. 15 tests
+pass. The decimal in the answer is `exact_forms.decimal`, the package's one
+writer (D21), not a second copy.
 
 ## The floats round — an order question answered exactly
 

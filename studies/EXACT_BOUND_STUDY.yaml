@@ -9,8 +9,9 @@
 controls: []
 deciding_figure: 20 of 20 bound checks on five constants at four depths, a worst gap of 0.952099 of the
   stated bound, every bound exactly `2**-k` at six depths, 3 of 3 refusals and 1 exact value with a bound
-  of 0, 5 of 5 marks, and 18 tests.
-directives: []
+  of 0, 5 of 5 marks, and 15 tests.
+directives:
+- D21
 evidence: []
 faculty: unknown
 file_refs:

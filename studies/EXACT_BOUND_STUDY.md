@@ -6,7 +6,7 @@
 
 **Verdict.** It gives a named real to k bits, with the rational it sits within and that bound stated as its certificate: `tool bound pi to 12 bits` answers with a rational within `1/4096`, the interval it names, and no float anywhere on the path. A rational the package holds exactly answers with a bound of zero, and a depth past the declared cap is refused by name. All five declared marks held: 20 of 20 checks of the bound against a deeper approximation, every bound exactly `2**-k`, the three refusals, the router through `GLM.py -q`, and no float literal or `float()` call.
 
-**Deciding figure.** 20 of 20 bound checks on five constants at four depths, a worst gap of 0.952099 of the stated bound, every bound exactly `2**-k` at six depths, 3 of 3 refusals and 1 exact value with a bound of 0, 5 of 5 marks, and 18 tests.
+**Deciding figure.** 20 of 20 bound checks on five constants at four depths, a worst gap of 0.952099 of the stated bound, every bound exactly `2**-k` at six depths, 3 of 3 refusals and 1 exact value with a bound of 0, 5 of 5 marks, and 15 tests.
 
 **Recomputed by.** `glm_universal.reasoning.exact_bound.bound_report`
 
@@ -103,8 +103,11 @@ All five hold; `holds` is true.
   `min(bits, 64)` places, the decimal written by integer division.
 * A depth past the cap, a negative depth, a notation the module does not read
   and a question with no depth are each refused with the reason.
-* 18 tests pass in `tests/test_exact_bound.py`, and the bound is checked against a
+* 15 tests pass in `tests/test_exact_bound.py`, and the bound is checked against a
   deeper approximation on five constants at four depths, 20 checks in all.
+* The decimal in the answer is `exact_forms.decimal`, the package's one writer
+  (D21), not a second copy: cutting a rational to places by integer division was
+  already defined there.
 
 ## 6. What it gives the machine
 

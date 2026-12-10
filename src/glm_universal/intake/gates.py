@@ -406,6 +406,16 @@ def test_path(ref: str, item: Optional[Path], layout: Layout) -> Optional[Path]:
         rel = ref[len("item:"):].strip()
         if rel in ("", "."):
             return item
+        #  10 December 2026: an item's own test may be a module run from the
+        #  item's root (`item:-m pirg_lattice.app_test`), which has no path of
+        #  its own; the dotted name is read as the file it runs.
+        if rel.startswith("-m "):
+            dotted = rel[3:].strip()
+            if dotted:
+                base0 = item if item.is_dir() else item.parent
+                candidate = base0 / (dotted.replace(".", "/") + ".py")
+                if candidate.is_file():
+                    return candidate
         base = item if item.is_dir() else item.parent
         #  A script's folder may hold a space (`Exact Integer Wobble/`), so the
         #  path is the longest prefix of the words that the item holds, not the

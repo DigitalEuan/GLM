@@ -23,33 +23,17 @@ from fractions import Fraction
 from typing import Dict, List
 
 from . import exact_real as er
+#  The decimal writer is the package's own (D21): `exact_forms.decimal` cuts a
+#  rational to a stated number of places with integer division, so this module
+#  carries no second copy of it.
+from .exact_forms import decimal
 
-__all__ = ["BIT_CAP", "bound_notation", "decimal_digits", "bound_report"]
+__all__ = ["BIT_CAP", "bound_notation", "bound_report"]
 
 #: The deepest precision a question may ask for.  Declared, not discovered:
 #: ``at(k)`` is exact arithmetic over integers with roughly ``k`` bits, so a
 #: hundred thousand bits is a slow question rather than a wrong one.
 BIT_CAP = 4096
-
-
-def decimal_digits(value: Fraction, digits: int) -> str:
-    """The first ``digits`` decimal places of ``value``, by integer division.
-
-    Written out because a float conversion would be the very artefact this
-    module refuses: ``10**digits`` is an integer, and so is every step.
-    """
-    if not isinstance(value, Fraction):
-        raise TypeError("decimal_digits: value must be a Fraction")
-    if not isinstance(digits, int) or isinstance(digits, bool) or digits < 0:
-        raise ValueError("decimal_digits: digits must be a non-negative int")
-    negative = value < 0
-    magnitude = abs(value)
-    scale = 10 ** digits
-    whole, rest = divmod(magnitude.numerator * scale, magnitude.denominator)
-    sign = "-" if negative else ""
-    if digits == 0:
-        return f"{sign}{whole}"
-    return f"{sign}{whole // scale}.{whole % scale:0{digits}d}"
 
 
 def bound_notation(text: str, bits: int) -> Dict[str, object]:
@@ -76,7 +60,7 @@ def bound_notation(text: str, bits: int) -> Dict[str, object]:
             "bound": Fraction(0),
             "exact": True,
             "interval": (value.exact, value.exact),
-            "decimal": decimal_digits(value.exact, min(bits, 64)),
+            "decimal": decimal(value.exact, min(bits, 64)),
         }
     rational = value.at(bits)
     bound = Fraction(2) ** (-bits)
@@ -87,7 +71,7 @@ def bound_notation(text: str, bits: int) -> Dict[str, object]:
         "bound": bound,
         "exact": False,
         "interval": (rational - bound, rational + bound),
-        "decimal": decimal_digits(rational, min(bits, 64)),
+        "decimal": decimal(rational, min(bits, 64)),
     }
 
 
@@ -120,7 +104,7 @@ def _check_marks() -> List[Dict[str, object]]:
         "held": held,
         "of": len(constants) * len(depths),
         "worst_gap_over_bound": worst_ratio,
-        "worst_gap_over_bound_decimal": decimal_digits(worst_ratio, 6),
+        "worst_gap_over_bound_decimal": decimal(worst_ratio, 6),
     })
 
     #  B2 -- the bound shrinks exactly with the bits asked for.

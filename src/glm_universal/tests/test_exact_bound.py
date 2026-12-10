@@ -68,18 +68,13 @@ class TestTheBound:
 
 
 class TestTheDecimal:
-    def test_a_third_to_five_places(self):
-        assert eb.decimal_digits(Fraction(1, 3), 5) == "0.33333"
+    """The decimal in the answer is the package's one writer, not a second copy."""
 
-    def test_a_negative_value_keeps_its_sign(self):
-        assert eb.decimal_digits(Fraction(-1, 2), 1) == "-0.5"
-
-    def test_no_places_gives_the_whole_part(self):
-        assert eb.decimal_digits(Fraction(7, 2), 0) == "3"
-
-    def test_a_float_is_refused_as_input(self):
-        with pytest.raises(TypeError):
-            eb.decimal_digits(0.5, 2)
+    def test_the_answer_uses_exact_forms_decimal(self):
+        from glm_universal.reasoning.exact_forms import decimal
+        answer = eb.bound_notation("pi", 12)
+        assert answer["decimal"] == decimal(answer["rational"], 12)
+        assert not hasattr(eb, "decimal_digits")
 
 
 class TestTheTool:
