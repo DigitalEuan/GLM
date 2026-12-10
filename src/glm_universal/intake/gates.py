@@ -154,7 +154,8 @@ from typing import Any, Dict, List, Mapping, Optional, Tuple
 from .. import lean_check
 from ..integrity import file_digest, sha256_hex
 from .ledger import (
-    AHEAD_FIELD, AHEAD_STATE, GLM_GAIN_FIELD, GLM_USE_FIELD, KINDS, LEAN_DEFERRED_FIELD,
+    AHEAD_FIELD, AHEAD_STATE, DISPOSITION_FIELD, DISPOSITIONS, GLM_GAIN_FIELD,
+    GLM_USE_FIELD, KINDS, LEAN_DEFERRED_FIELD,
     LEAN_NONE_FIELD, LEAN_OWED_FIELD,
     PART_STATUSES, STAGES,
     UNFINISHED_PART_STATUSES, Layout, LedgerError, as_list, folder_items, item_location,
@@ -163,7 +164,7 @@ from .ledger import (
 
 __all__ = [
     "lean_state", "test_path", "module_path", "study_exists", "stage_problems",
-    "glm_gain_problems", "GLM_GAIN_KEYS",
+    "glm_gain_problems", "GLM_GAIN_KEYS", "disposition_problems",
     "evidence_problems", "check", "deciding_figure", "latest_results",
     "build_problems", "STAGED_DIR", "staged_root", "staged_files", "staged_test_path",
     "staged_module_path", "study_problems", "measurement_problems", "test_fingerprint",
@@ -752,6 +753,32 @@ def glm_gain_problems(rec: Mapping[str, Any]) -> List[str]:
     return out
 
 
+def disposition_problems(rec: Mapping[str, Any]) -> List[str]:
+    """What is missing from the record's ``disposition`` (empty when complete).
+
+    The owner's instruction of 10 December 2026: the material is read and
+    worked, and then it either helps -- and is absorbed -- or it is already
+    covered or not helpful, and that is noted.  A ``helps`` decision also needs
+    the gain written down (:func:`glm_gain_problems`), because the item is then
+    on its way to absorption.
+    """
+    data = rec.get(DISPOSITION_FIELD)
+    if not isinstance(data, Mapping):
+        return [f"not written down ({', '.join(DISPOSITIONS)}, with the basis)"]
+    out: List[str] = []
+    decision = str(data.get("decision") or "").strip()
+    if decision not in DISPOSITIONS:
+        out.append(f"decision {decision!r} is not one of {', '.join(DISPOSITIONS)}")
+    unknown = sorted(str(k) for k in data if k not in ("decision", "basis", "date"))
+    if unknown:
+        out.append(f"unknown key(s): {', '.join(unknown)}")
+    if not str(data.get("basis") or "").strip():
+        out.append("basis (the study, module, measurement or instruction it rests on) is empty")
+    if decision == "helps":
+        out += [f"{p} ({GLM_GAIN_FIELD})" for p in glm_gain_problems(rec)]
+    return out
+
+
 def stage_problems(rec: Mapping[str, Any], stage: str, layout: Layout,
                    fresh: bool = False, current: bool = False) -> List[str]:
     """What is missing for ``rec`` to stand at ``stage`` itself (this stage's
@@ -1195,6 +1222,10 @@ def check(data: Mapping[str, Any], layout: Optional[Layout] = None) -> Dict[str,
             warnings.append(f"{rid}: no `{GLM_GAIN_FIELD}` -- nothing in the record says what "
                             "the item would give the GLM, where it would be reached or what "
                             "would show it, and no promotion is made until it does")
+        if rec.get("stage") not in ("absorbed", "closed") and disposition_problems(rec):
+            warnings.append(f"{rid}: no `{DISPOSITION_FIELD}` -- the item has not been "
+                            "read to a decision (helps, covered, declined or elsewhere); "
+                            "" + "; ".join(disposition_problems(rec)))
         use = rec.get(GLM_USE_FIELD)
         if rec.get("stage") == "absorbed" and not isinstance(use, Mapping) \
                 and not str(rec.get(LEGACY_FIELD) or "").strip():

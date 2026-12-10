@@ -170,6 +170,14 @@ leave triage, and `intake check` names the 19 open records that still lack it.
 The count is `reasoning.intake_census.intake_census` and the finding is
 `studies/INTAKE_TRIAGE_STUDY.md`.
 
+Every one of the 20 open records was then read to a decision, recorded as its
+`disposition` with the basis it rests on: 13 helps (each now carrying
+`glm_gain`), 6 declined with the reason, 1 elsewhere (the owner's active
+project), 0 already covered. The declined names what it does not give: a claim
+its own rule cannot make, a hypothesis its own benchmark leaves unsupported, a
+vocabulary whose grade is only a popcount, a survey that names none of the
+substrate, and marks missed with tests failing.
+
 **Phase 195 — the stored measurements swept, and the census taken in
 smaller slices** (10 December 2026; record in `MASTER_PLAN.md` "Phase
 195"). `corpus --refresh` rebuilt the Lean address book (222 decoded, 19,468

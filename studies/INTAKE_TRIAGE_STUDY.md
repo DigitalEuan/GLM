@@ -10,6 +10,10 @@
 
 **Recomputed by.** `glm_universal.reasoning.intake_census.intake_census`
 
+*Last altered 10 December 2026 (§8, the sweep: all 20 open records read to a
+decision — 13 helps, 6 declined, 1 elsewhere — and `disposition` added to the
+ledger, with marks M6 and M7).*
+
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
 *Created 10 December 2026 (the intake-triage round: the owner's reading that ToDo items were being taken in without their contents being used, and the question of what `item:model_sketch/reachability_boundary.py` gave the machine).*
@@ -101,12 +105,41 @@ tool, a query kind, a report, a check, a table, a refusal reason);
 | **M3** | the gap is named, not estimated | met: all 20 open records lacked `glm_gain` |
 | **M4** | a record cannot leave triage without the field | met: the triage gate refuses an incomplete `glm_gain` on a promotion |
 | **M5** | the case is answered in the record, not in prose alone | met: `hiding_in_floats` carries its `glm_gain`, and the field says the item reaches nothing today |
+| **M6** | every open record is read to a decision, not only looked at | met: 20 of 20 carry a `disposition` — 13 helps, 6 declined, 1 elsewhere, 0 covered |
+| **M7** | a `helps` decision cannot stand without the gain written down | met: the disposition gate asks for `glm_gain` when the decision is helps |
 
 ## 7. What this leaves
 
-Nineteen open records still say nothing about what they would give the
-machine, and no promotion for any of them will be made until they do. That is
-the next work on the intake list, item by item: read the contents, decide what
-the machine would gain, and write the three parts. The tests already recorded
-are not wasted — they are evidence a later study can cite — but they are not
-progress, and this study is the record of the difference.
+Nineteen open records said nothing about what they would give the machine when
+this study was written. The next instruction — *read each item, see whether it
+can help, absorb it if it can, note it if it is covered or not helpful* — was
+taken the same day, and its decision field is `disposition`.
+
+## 8. The sweep of the open records (10 December 2026)
+
+Every one of the 20 open records was read to a decision, and the decision is
+in the record with its basis. The counts are `intake_census`'s own:
+
+| decision | records | what it means |
+|---|---|---|
+| **helps** | 13 | the item has a capability the machine can use; it carries `glm_gain` and goes on towards absorption |
+| **declined** | 6 | read and found not to help as it stands, with the reason: a claim its own rule cannot make, a hypothesis its own benchmark unsupported, a grade that is only a popcount, marks missed, tests failing |
+| **elsewhere** | 1 | `squares_in_squares`, an active project of its own by the owner's instruction |
+| **covered** | 0 | nothing was found already covered by the tree |
+
+The six declined are `HISTORY_RECORDED_NOW_V4_STUDY`, `hidden_memory`,
+`erdos_lefttosolve_study`, `catenary_hodge_package`, `ubp_lang_kb_combined_v4`
+and `ubp_system_kb`. None is closed: a decided record keeps its negative result
+where a reader can find it, and closing is a separate act with its own reason
+and evidence. The 13 helps split by what they wait on: the owner's Lean build
+(five: `lean_to_add`, `lean_recovery`, `leechlean`, `wobble`,
+`spatial_arithmetic_study`), the owner's data (one: `formula_wheel`'s ranking),
+an existing part's promotion (four: `attention`, `cent_compiler_v12`,
+`glm_vision_experiments_v14`, `dimensions_aristotle`), and the build of a
+declared plan (three: `GLM_IMPROVEMENT_ROADMAP`, `exact_arithmetic_study`,
+`hiding_in_floats`).
+
+The point of the sweep is not the tally. It is that the question *what does
+this give the machine?* is now answered in the record for every open item,
+with the basis that answers it, and that the answer can be checked: `intake
+check` names any open record without one.

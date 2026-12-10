@@ -46,9 +46,14 @@ def intake_census(layout: Optional[il.Layout] = None
     """The intake's population, and how much of it records a capability.
 
     Returns ``{records, stages, open, with_studies, with_measured,
-    with_acceptance, with_glm_use, with_gain, parts, no_gain, holds}``.
+    with_acceptance, with_glm_use, with_gain, parts, no_gain, holds,
+    by_disposition, no_disposition, disposition_holds}``.
     ``no_gain`` names the open records whose triage says nothing about what
     the item would give the GLM, and ``holds`` is true when there are none.
+    ``by_disposition`` counts the decisions the open records carry -- helps,
+    covered, declined or elsewhere -- and ``no_disposition`` names those still
+    without one (the owner's instruction of 10 December 2026: an item is read
+    to a decision, not only looked at).
     """
     lay = layout or il.Layout.default()
     data = il.load(lay)
@@ -66,6 +71,15 @@ def intake_census(layout: Optional[il.Layout] = None
                     if str(rec.get("stage")) not in il.TERMINAL]
     no_gain = sorted(str(rec.get("id")) for rec in open_records
                      if ig.glm_gain_problems(rec))
+    by_disposition: Dict[str, int] = {decision: 0 for decision in il.DISPOSITIONS}
+    no_disposition: List[str] = []
+    for rec in open_records:
+        data_ = rec.get(il.DISPOSITION_FIELD)
+        decision = str(data_.get("decision") or "") if isinstance(data_, Mapping) else ""
+        if ig.disposition_problems(rec):
+            no_disposition.append(str(rec.get("id")))
+        elif decision in by_disposition:
+            by_disposition[decision] += 1
     return {
         "records": len(records),
         "stages": stages,
@@ -79,4 +93,7 @@ def intake_census(layout: Optional[il.Layout] = None
         "parts": parts,
         "no_gain": no_gain,
         "holds": not no_gain,
+        "by_disposition": by_disposition,
+        "no_disposition": sorted(no_disposition),
+        "disposition_holds": not no_disposition,
     }

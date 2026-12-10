@@ -57,6 +57,39 @@ class TestTheTriageGain(unittest.TestCase):
                                                current=True))
 
 
+class TestTheDisposition(unittest.TestCase):
+    """Every open item is read to a decision, not only looked at."""
+
+    def test_a_decision_with_a_basis_is_complete(self):
+        rec = {"disposition": {"decision": "declined",
+                               "basis": "its own study says the claim fails",
+                               "date": "10 December 2026"}}
+        self.assertEqual([], ig.disposition_problems(rec))
+
+    def test_a_decision_without_a_basis_is_named(self):
+        rec = {"disposition": {"decision": "declined", "basis": "  "}}
+        self.assertTrue(any("basis" in problem
+                            for problem in ig.disposition_problems(rec)))
+
+    def test_an_unknown_decision_is_named(self):
+        rec = {"disposition": {"decision": "maybe", "basis": "a hunch"}}
+        self.assertTrue(any("maybe" in problem
+                            for problem in ig.disposition_problems(rec)))
+
+    def test_helps_also_needs_the_gain(self):
+        rec = {"disposition": {"decision": "helps", "basis": "a study"}}
+        self.assertTrue(any("glm_gain" in problem
+                            for problem in ig.disposition_problems(rec)))
+        rec["glm_gain"] = {"gives": "a bound", "reaches": "a tool",
+                           "shows": "a question"}
+        self.assertEqual([], ig.disposition_problems(rec))
+
+    def test_the_open_records_add_up_to_the_decisions(self):
+        data = ic.intake_census()
+        decided = sum(data["by_disposition"].values())
+        self.assertEqual(data["open"], decided + len(data["no_disposition"]))
+
+
 class TestTheCensus(unittest.TestCase):
     """The counts are the ledger's, and the gap is named rather than guessed."""
 

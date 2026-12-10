@@ -132,6 +132,7 @@ __all__ = [
     "LedgerError", "UNFINISHED_PART_STATUSES", "PROVISIONAL_SCHEMA", "load_provisional",
     "save_provisional", "AHEAD_FIELD", "AHEAD_STATE", "LEAN_OWED_FIELD",
     "GLM_USE_FIELD", "LEAN_DEFERRED_FIELD", "GLM_GAIN_FIELD",
+    "DISPOSITION_FIELD", "DISPOSITIONS",
 ]
 
 #: The record that the absorbed work was put to the machine, not only to its
@@ -155,6 +156,20 @@ LEAN_DEFERRED_FIELD = "lean_deferred"
 #: (Added 10 December 2026, the intake-triage round; a promotion to *triaged*
 #: or beyond requires it, and ``check`` names the records triaged before it.)
 GLM_GAIN_FIELD = "glm_gain"
+
+#: What the session decided about the item, after reading it -- ``{decision,
+#: basis, date}``.  The owner's instruction of 10 December 2026: an item is
+#: development material, so it is read and worked, and then it either helps --
+#: and is absorbed -- or it is already covered or not helpful, and that is
+#: noted.  ``helps`` (the capability is real and the item goes on to
+#: absorption), ``covered`` (the tree already holds it), ``declined`` (it does
+#: not help) and ``elsewhere`` (it is an active project of its own, worked
+#: outside this intake).  ``basis`` says which study, module, measurement or
+#: instruction the decision rests on; ``helps`` also needs ``glm_gain``.
+DISPOSITION_FIELD = "disposition"
+
+#: The decisions a disposition may record.
+DISPOSITIONS: Tuple[str, ...] = ("helps", "covered", "declined", "elsewhere")
 
 #: The ledger's schema tag.
 SCHEMA = "glm-intake-ledger/v1"
@@ -226,7 +241,8 @@ LEAN_NONE_FIELD = "lean_not_owed"
 
 #: The fields of a record, in the order they are written.
 FIELD_ORDER: Tuple[str, ...] = (
-    "id", "path", "local_only", "kind", "offers", "glm_gain", "stage", "studies", "tests", "libs",
+    "id", "path", "local_only", "kind", "offers", "glm_gain", "disposition",
+    "stage", "studies", "tests", "libs",
     "test_results", "lean", "lean_check", "lean_build", "lean_owed",
     "lean_not_owed", "lean_deferred", "ahead_of_build",
     "lean_obligations",

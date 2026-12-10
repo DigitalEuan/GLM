@@ -12,11 +12,13 @@ reproduce and are recorded as ledger test results — **5 of 5** marks of
 **8 of 8** atlas scripts — and the owner's reading that prompted them found
 the triage asking what an item is about and not what it gives the machine, so
 20 of 20 open records carried no `glm_gain`, which is now asked before an item
-can leave triage.
+can leave triage. The sweep that followed read every one of those 20 to a
+decision: 13 helps, 6 declined, 1 elsewhere, 0 covered.
 
 **Deciding figure.** **5 of 5**, **26 of 26** and **8 of 8** recorded by
-`intake retest` with its fingerprints over the item, and **20** of **20** open
-records without `glm_gain`, in the **331** files the owner supplied.
+`intake retest` with its fingerprints, and **20** of **20** open records read
+to a decision, with **13** of them helps, in the **331** files the owner
+supplied.
 
 **Recomputed by.** `glm_universal.reasoning.corpus_resample.census_progress`
 
@@ -156,6 +158,25 @@ leave triage and never failed on an older record: those are named by `intake
 check`, as 19 still are. The count is `intake_census`, and the finding is
 `studies/INTAKE_TRIAGE_STUDY.md`.
 
+**The sweep: every open record read to a decision.** The owner's next
+instruction was that these items are development material: read them, work
+with them, and let a helpful one be absorbed, while one that is covered or
+not helpful is noted. So each of the 20 open records was read to a
+`disposition` — a decision, its basis and the day — and the count is
+`intake_census`'s own: **13** helps, **6** declined, **1** elsewhere, **0**
+covered. A helps decision also needs `glm_gain` written, and 13 records carry
+one now.
+
+The six declined are named with the reason in the record: a claim its own rule
+cannot make (`HISTORY_RECORDED_NOW_V4_STUDY`), a hypothesis its own benchmark
+leaves unsupported (`hidden_memory`), a vocabulary whose grade is only a
+popcount (`ubp_lang_kb_combined_v4`, `ubp_system_kb`), a survey whose material
+names none of the substrate and is three-quarters solved upstream
+(`erdos_lefttosolve_study`), and marks missed with tests failing
+(`catenary_hodge_package`). `squares_in_squares` is elsewhere by the owner's
+instruction. None is closed: a negative keeps its place where a reader can
+find it, and closing has its own reason and evidence.
+
 **The third part: the atlas, and its verifier.** All eight of the atlas's
 scripts ran and each one's printed text equals its supplied output file line
 for line — the Gauss map's `GAUSS_F31_F32_STEPS=30` and `GAUSS_VERIFIED=True`,
@@ -194,9 +215,9 @@ fingerprints. Resume: `intake retest hiding_in_floats`.
 `hiding_in_floats` adopted and triaged, the owner's lock honoured by
 `corpus --lock`/`--unlock` and by `brief`, three of the item's parts reproduced
 and recorded as ledger test results -- 5 of 5 marks, 26 of 26 groups, 8 of 8
-scripts -- the atlas verifier's byte-order-mark defect recorded, and the
-triage's missing question found and fixed: `glm_gain`, and 20 of 20 open
-records without it).*
+scripts -- the atlas verifier's byte-order-mark defect recorded, the triage's
+missing question found and fixed (`glm_gain`), and all 20 open records read to
+a `disposition`: 13 helps, 6 declined, 1 elsewhere).*
 
 **The census in pieces, and the development gate (9 December 2026).**
 `corpus_resample`'s census is 9,723 queries kept 340 places down, and it does

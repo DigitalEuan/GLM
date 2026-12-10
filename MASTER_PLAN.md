@@ -274,6 +274,37 @@ existed (19 after `hiding_in_floats` was given its own). The numbers are
 recomputed by `reasoning.intake_census.intake_census` and the finding is
 `studies/INTAKE_TRIAGE_STUDY.md`, whose five marks hold.
 
+The sweep: every open record read to a decision
+----------------------------------------------
+
+The instruction that followed the review was the rule the intake exists for:
+the items are development material, so read them, work with them, and let a
+helpful one be absorbed, while one that is already covered or not helpful is
+noted. So all 20 open records were read to a `disposition` — the decision, the
+basis it rests on and the day — and the count is `intake_census`'s own: 13
+helps, 6 declined, 1 elsewhere, 0 covered. A *helps* decision also needs
+`glm_gain`, so 13 records now say what the item would give the machine, where
+it would be reached and what would show it.
+
+The six declined carry their reason in the record rather than in a memory: a
+claim its own rule cannot make (`HISTORY_RECORDED_NOW_V4_STUDY`), a hypothesis
+its own benchmark leaves unsupported (`hidden_memory`), a vocabulary whose
+grade is a popcount and not a score (`ubp_lang_kb_combined_v4`,
+`ubp_system_kb`), a survey that names none of the substrate and is
+three-quarters solved upstream (`erdos_lefttosolve_study`), and marks missed
+with two tests failing (`catenary_hodge_package`). `squares_in_squares` is
+*elsewhere*: an active project of its own, by the owner's instruction of the
+same day. None of the 20 is closed; a negative keeps its place, and closing
+has its own reason and evidence.
+
+The 13 that help wait on four different things: the owner's Lean build
+(`lean_to_add`, `lean_recovery`, `leechlean`, `wobble`,
+`spatial_arithmetic_study`, `exact_arithmetic_study`), the owner's measured
+traces (`formula_wheel`), the promotion of a part already in the package
+(`attention`, `cent_compiler_v12`, `glm_vision_experiments_v14`,
+`dimensions_aristotle`), and the build of a declared plan
+(`GLM_IMPROVEMENT_ROADMAP`, `hiding_in_floats`).
+
 The third part: the atlas, and the verifier that cannot read it
 --------------------------------------------------------------
 

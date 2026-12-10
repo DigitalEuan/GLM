@@ -86,6 +86,19 @@ items:
     IR and planner; P2 held-out and adversarial evaluation; P3 typed compositional derivation; P4
     typed multi-turn state; P5 external-ground-truth validation; P6 a program-text register; P7 sparse
     chemistry completion.'
+  glm_gain:
+    gives: a typed derivation planner that answers the 30 pre-registered tasks exactly and refuses
+      a control by naming the first unmet precondition
+    reaches: as `reasoning/derivation_tasks.py`, declared, behind a tool on the answering path once
+      the planner is written
+    shows: six of six solvable exact, 0 confident wrong answers and 24 of 24 controls refused, against
+      the study's own bars
+  disposition:
+    decision: helps
+    basis: P1 and P2 are absorbed (SEMANTIC_PLAN_STUDY); P3's 30 pre-registered tasks are declared
+      in `reasoning/derivation_tasks.py` with 12 tests passing, and the typed derivation planner is
+      the next build.
+    date: 10 December 2026
   stage: study_drafted
   studies:
   - SEMANTIC_PLAN_STUDY
@@ -146,6 +159,12 @@ items:
   kind: full study
   offers: 'History recorded in the now, v4: NowMoment wired into the live query loop ("6 of 6 resolved"),
     deep-hole superpositions resolved by 32D/48D escalation, a differential tax, a zero-storage rollback.'
+  disposition:
+    decision: declined
+    basis: Its own rule yields 1 of 6 where the item claims 6 of 6 (audited 9 December 2026, `NOWMOMENT_V4_STUDY`);
+      the audited ladder is `reasoning/nowmoment_ladder.py` and that part is closed, and the other
+      three phases need code the item does not carry.
+    date: 10 December 2026
   stage: study_drafted
   studies:
   - NOWMOMENT_V4_STUDY
@@ -449,6 +468,18 @@ items:
   kind: code
   offers: An exact attention simulator and an aggregation bench on the GLM substrate, with their experiments,
     figures and two study documents.
+  glm_gain:
+    gives: the exact cost of an attention construction in whole-number counts (transpose 1, softmax
+      3, matrix product 19, inverse 6 at d = 24) and the bench's aggregation figures
+    reaches: as the sandbox reports the `report` subject reaches; promotion to the answering path
+      is the open part
+    shows: the bench's declared pass mark on the same session, and the marks of the two studies
+  disposition:
+    decision: helps
+    basis: The simulator and the bench are in the package as absorbed sandbox modules (`sandbox/attention_simulator`,
+      `sandbox/aggregation_bench`); the open part is promotion out of the sandbox onto the answering
+      path.
+    date: 10 December 2026
   stage: tested
   studies:
   - ATTENTION_SIMULATOR_STUDY
@@ -558,6 +589,17 @@ items:
     an abstract operation into atomic steps, enumerates physical implementations, escalates through
     five fidelity layers and emits a SPICE netlist; 31 JSON wheels (72 axioms, 119 cases), 22 application
     proposals, a framework and a validation report.'
+  glm_gain:
+    gives: 'a cross-domain derivation: an abstract operation decomposed into atomic steps, its physical
+      implementation, and the Lean name of each step'
+    reaches: as `tool derive` and `tool cent`, whose wheels are installed provisionally
+    shows: the law marks already measured, and the open parts when the build record verifies the Lean
+  disposition:
+    decision: helps
+    basis: The wheels are installed provisionally by the owner's decision and `tool derive` answers
+      from them (63 of 64 laws right, 0 of 51 not-a-laws wrong); the open parts (cent, cent_compiler)
+      and the owner's build record remain.
+    date: 10 December 2026
   stage: lean_written
   studies:
   - CENT_WHEELS_STUDY
@@ -1329,6 +1371,17 @@ items:
   kind: code
   offers: The formula-wheel session record with three scripts (formula wheel v2, the suite, the multi-domain
     evidence suite) and a table of Smith-chart matching candidates.
+  glm_gain:
+    gives: a formula answer read from 3,370 Smith-chart candidates, and exact magnitude, quarter-turn
+      phase and integer or rational powers
+    reaches: as `tool derive`'s formula wheels and `engineering/operators.py`
+    shows: FORMULA_WHEEL_OPERATORS_STUDY's marks; the ranking part waits on the owner's measured traces
+  disposition:
+    decision: helps
+    basis: The formula wheels are absorbed and the typed operators are built (`engineering/operators.py`,
+      Priority 5, 9 December 2026); the open ranking part needs calibrated VNA traces the session
+      does not have.
+    date: 10 December 2026
   stage: study_drafted
   studies:
   - ENGINEERING_LANGUAGE_STUDY
@@ -1413,6 +1466,17 @@ items:
   kind: code
   offers: 'The consolidated self-inspecting agent of fourteen vision experiments: a filter, an understanding
     and a cross-domain check, applied to the GLM''s own substrate.'
+  glm_gain:
+    gives: a filter and an understanding pass over the GLM's own substrate that cut a candidate set
+      before answering
+    reaches: as the port the item's evidence names, behind a study
+    shows: a declared pass mark on the 50 ARC training puzzles, with controls
+  disposition:
+    decision: helps
+    basis: The port is in the package and its own docstring states what it leaves out, as the owner
+      instructed on 9 December 2026; no study exists for it yet, and the study against the 50 ARC
+      training puzzles is the next step.
+    date: 10 December 2026
   stage: triaged
   tests:
   - tests/test_vision_faculties.py
@@ -2237,6 +2301,12 @@ items:
   offers: A directive to test whether a binary memory state helps the GLM detect and exploit hidden
     state that one observation cannot reveal (after 'The extraction of work from hidden degrees of
     freedom'), explicitly not as evidence of physical friction.
+  disposition:
+    decision: declined
+    basis: Its own study reports H1 unsupported on the benchmark -- the best register's gain stays
+      below the floor -- so the item does not help; the negative result stands in `HIDDEN_MEMORY_STUDY`
+      and its Lean lane is unwritten.
+    date: 10 December 2026
   stage: tested
   studies:
   - HIDDEN_MEMORY_STUDY
@@ -3484,6 +3554,17 @@ items:
     own, 28 share a name with a different tree file, and the tree already carries flat copies of two
     of its files (`GLM/CubeStabiliser.lean`, `GLM/CubeSurface.lean`).  Measured by studies/scripts/lean_to_add_census.py;
     the census is studies/LEAN_DELIVERIES_CENSUS_STUDY.md.'
+  glm_gain:
+    gives: 'the owner''s own Lean developments in the build: the cube surface as the MOG, the hexacode,
+      the measurand register and the Projection layer'
+    reaches: as declared Lean in the build tree, imported by the axiom audit, once ported
+    shows: '`lean_check` on each ported sub-project, then the owner''s build record'
+  disposition:
+    decision: helps
+    basis: 79 Lean files, 1,999 declarations, 0 `sorry`, at three roots (the MOG-cube semantics layer
+      first); nothing of it is in the tree yet, and the port is one sub-project at a time, each ending
+      in `lean_check --write-audit`.
+    date: 10 December 2026
   stage: triaged
   last_action: '15 November 2026: advanced to triaged'
   next_step: 'the port, one sub-project at a time, each ending in `lean_check --write-audit` and a
@@ -3505,6 +3586,18 @@ items:
     byte-exact round trip).  Its six study Lean files: four are already the tree''s own `GLM/IntakeChecks/`
     copies and two are new (42 declaration names); one of the new two imports `RequestProject.GLM.IntakeChecks.LechLeanGolay`,
     a misspelled module that exists nowhere, so it cannot build as supplied.  Measured by studies/scripts/lean_to_add_census.py.'
+  glm_gain:
+    gives: 'addressing of the parts of a Lean file: a byte-exact lexer, an injective codebook of parts,
+      and the part-to-address map'
+    reaches: as the part-to-address book beside the declaration address book, and six Lean files at
+      Lean written
+    shows: the study's marks on the bridge, and `confirm-build` when the owner's build verifies the
+      six files
+  disposition:
+    decision: helps
+    basis: Six Lean files are at Lean written (`LEECHLEAN_STUDY`) and the lexer and codebook are measured
+      (442 of 442 files round-trip, 39,992 parts); the build record and the Python bridge remain.
+    date: 10 December 2026
   stage: lean_written
   studies:
   - LEECHLEAN_STUDY
@@ -3576,6 +3669,12 @@ items:
     verifier (packlib, W36), the pressure-settling search layer (W37, measured null on this landscape),
     the import scripts for the public catalogues, the propagation closure and a 500,500-row submission
     whose working file scores 22.218057 by its own verifier.'
+  disposition:
+    decision: elsewhere
+    basis: 'The owner''s instruction of 10 December 2026: an active project elsewhere, to be updated
+      there. The earlier probe is recorded (22.218057 working against 22.642387 documented) and no
+      further work is taken here.'
+    date: 10 December 2026
   stage: triaged
   tests:
   - 'scripts/packlib.py (the item''s own self-tests: self-tests passed)'
@@ -3618,6 +3717,17 @@ items:
     (LeechShells.lean, LorentzPlane.lean, AdversarialDialogue.lean), rebuilt from their consumers'
     API, the studies' semantics and the studies' declared theorem names; LeechShells is partial by
     design and names what it owes.
+  glm_gain:
+    gives: the three Lean files the build needs (LeechShells, LorentzPlane, AdversarialDialogue),
+      stated as the API their consumers call
+    reaches: as proposed files in the intake, taken into the build tree when the build accepts them
+    shows: '`lean_check` passing on each, and the build record naming them'
+  disposition:
+    decision: helps
+    basis: Phase 190 rebuilt the three Lean files the build needs and the tree does not have, from
+      their consumers' API and the studies' theorem names; LeechShells is partial and names what it
+      owes, and only the owner's build can verify them.
+    date: 10 December 2026
   stage: triaged
   lean:
   - LeechShells
@@ -3752,6 +3862,12 @@ items:
     needs the Lam-Thiel-Swiercz order-10 exclusion, an honest fit analysis (no Erdos statement involves
     the Golay code or Leech lattice, and the desk bans native_decide), and a staged plan holding the
     choice of lane for the owner.'
+  disposition:
+    decision: declined
+    basis: The item's own survey finds that no Erdos statement involves the Golay code or the Leech
+      lattice, and three of its four candidates are already solved upstream; the lane is the owner's
+      to choose, and nothing here helps the machine today.
+    date: 10 December 2026
   stage: triaged
   last_action: '29 November 2026: advanced to triaged'
   next_step: 'owner''s decision on the lane (the Erdos board, or the desk''s formalize lane which
@@ -3771,6 +3887,11 @@ items:
     hodge is TGIC_v2 discrete Hodge dynamics with the discrete Hodge conjecture. It brings 18 pytest
     tests, Fraction-exact constants, a reproducibility manifest, and two honest FAILs (Z4 closure
     0.4x against a >2x target; dispersion R^2 0.0001 against 0.95)'
+  disposition:
+    decision: declined
+    basis: Its study misses I3, I4 and I3b and 2 of its 5 named tests fail; nothing of it is in the
+      package, and the Lean lane decision is open. It does not help as it stands.
+    date: 10 December 2026
   stage: tested
   studies:
   - CATENARY_HODGE_PACKAGE_STUDY
@@ -3826,6 +3947,17 @@ items:
     (finite checks by native_decide); and its own source audit: the flagship 60/60 certifier imports
     numpy and samples 100k random pairs for closure, several named deliverables are missing from the
     upload, and the void-complex census cannot be reproduced from it'
+  glm_gain:
+    gives: the full 2^24 census of the Golay code (9,523,200 uniquely decodable, 7,254,016 six-way
+      ambiguous, covering radius 4) and the sextet atlas
+    reaches: as the re-derivation in `tests/test_sextet_atlas.py` and the study's marks
+    shows: the atlas re-derived and the two benchmarks re-run byte-identically
+  disposition:
+    decision: helps
+    basis: The 8 December round re-derived the atlas in `tests/test_sextet_atlas.py` (1,771 classes,
+      the octad profile 15/384/360), and the 2^24 census and the two benchmarks re-run byte-identically;
+      the Lean marks I1 to I6 are the debt.
+    date: 10 December 2026
   stage: tested
   studies:
   - DIMENSIONS_ARISTOTLE_STUDY
@@ -3855,6 +3987,16 @@ items:
     the replicator odds law and denominator-growth certificates, over 12 cases x 6 semantics under
     a pre-registration, with controls, an independent JS check and a stated limit (no finite precision
     certifies a basin decision past its horizon)'
+  glm_gain:
+    gives: 'exact arithmetic as evidence: division histories as geometric traces, the exact stability
+      threshold eta = 2/a, the conservation identity and denominator-growth certificates'
+    reaches: as the query kind that answers the nine decisions, and the battery's 12 cases x 6 semantics
+    shows: I1 and I3 met on the pre-registered cases, and the build record for the Lean
+  disposition:
+    decision: helps
+    basis: I1 and I3 are met and the query kind already answers the nine decisions (`EXACT_ARITHMETIC_STUDY`);
+      the owner's build record is what remains before absorption can be decided.
+    date: 10 December 2026
   stage: lean_written
   studies:
   - EXACT_ARITHMETIC_STUDY
@@ -4012,6 +4154,16 @@ items:
   kind: full study
   offers: 'Spatial Arithmetic: computing with 3D geometric relationships, with its ARC-AGI part and
     paper'
+  glm_gain:
+    gives: '3D geometric arithmetic as a computation: spatial operators over the substrate, with the
+      ARC-AGI part'
+    reaches: as the study's modules behind the tools, four of six marks met
+    shows: I1 to I4 met and I5 statically checked; I6 is not claimed until the build record
+  disposition:
+    decision: helps
+    basis: At Lean written on 7 December 2026 with four of its six marks met (I1 to I4); I5 is written
+      and statically checked and I6 is read on its declared scope, not claimed.
+    date: 10 December 2026
   stage: lean_written
   studies:
   - SPATIAL_ARITHMETIC_STUDY
@@ -4105,6 +4257,12 @@ items:
     VOCABULARY and LINGUISTIC on 87, then the M_*/I_* and domain tags on a few dozen each. What it
     offers the GLM is a tagged concept vocabulary over the Golay code ambient space; what it does
     not offer is a measure -- see evidence.'
+  disposition:
+    decision: declined
+    basis: Its own study measures the grade as a rank of the vector's popcount rather than as a score,
+      so what the table adds is a popcount with a sign, which the package already computes; whether
+      the tagged entries help retrieval was left open and was not answered here.
+    date: 10 December 2026
   stage: study_drafted
   studies:
   - UBP_LANG_KB_STUDY
@@ -4187,6 +4345,12 @@ items:
     three separate nothing. What it offers the GLM is a second tagged vocabulary over the Golay code
     ambient space that shares no entry with `ubp_lang_kb_combined_v4`; what it does not offer is a
     measure of its own -- see evidence.'
+  disposition:
+    decision: declined
+    basis: The fold into `ubp_lang_kb_combined_v4` is done, and the same measure was taken on the
+      folded table (no grade is a share of 24; the grade is a strictly decreasing function of the
+      popcount). It adds nothing over the combined table.
+    date: 10 December 2026
   stage: triaged
   tests:
   - tests/test_ubp_lexicon.py
@@ -4275,6 +4439,18 @@ items:
     dyadic, prime and irrational fractions carries reflectance arrays. What it offers the GLM is a
     measured comparison of exact-integer and floating representations with a control; what it does
     not offer is a claim the tree does not already carry -- see evidence.'
+  glm_gain:
+    gives: 'bit cost as a measurable: the mean flips per step, the largest step, and the Gray cost
+      of a 24-bit ordering, against declared bars'
+    reaches: as `reasoning/bit_cost`, the instrument the study names
+    shows: the instrument's three figures against the bars, and the five Lean claims when the build
+      verifies WobbleBits
+  disposition:
+    decision: helps
+    basis: '`WOBBLE_BIT_REVERSIBILITY_STUDY` carries four studies and `WobbleBits.lean` is written
+      and statically checked; I3''s instrument `reasoning/bit_cost` is the next step and the build
+      record is owed.'
+    date: 10 December 2026
   stage: lean_written
   studies:
   - WOBBLE_BIT_REVERSIBILITY_STUDY
@@ -4538,22 +4714,24 @@ items:
     lattice with a soundness test); `sqloop` and `square_packing` (a square-packing improvement loop
     reading 22.208484395 down to 22.206110528, and its report).'
   glm_gain:
-    gives: 'answers with a stated bound and a named refusal: an exact rational
-      enclosure whose bound shrinks to zero (a cube root, pi), and the honest
-      refusal where no bound exists (an uncomputable limit, or a budget too
-      small for the precision asked); plus an exact decision that says
-      inconclusive rather than guess, and the witnesses that show a float
-      answering the same question wrongly.'
-    reaches: 'not reached yet. The natural reach is the refusal path and a bound
-      on the answering path (a tool), the witnesses as a report subject, and
-      the decision oracle as the comparison under query kinds that already ask
-      whether one quantity is below another. Nothing of the item is in the
-      package, so today the machine reaches none of it.'
-    shows: 'a study per part, with marks and an `intake use` command run through
-      the GLM: a question of the form "is 1/3 + 2^-60 below 1/3" answered "no"
-      with its certificate where the float answer says yes; and a question about
-      an uncomputable limit refused with the item''s own reason instead of a
-      number.'
+    gives: 'answers with a stated bound and a named refusal: an exact rational enclosure whose bound
+      shrinks to zero (a cube root, pi), and the honest refusal where no bound exists (an uncomputable
+      limit, or a budget too small for the precision asked); plus an exact decision that says inconclusive
+      rather than guess, and the witnesses that show a float answering the same question wrongly.'
+    reaches: not reached yet. The natural reach is the refusal path and a bound on the answering path
+      (a tool), the witnesses as a report subject, and the decision oracle as the comparison under
+      query kinds that already ask whether one quantity is below another. Nothing of the item is in
+      the package, so today the machine reaches none of it.
+    shows: 'a study per part, with marks and an `intake use` command run through the GLM: a question
+      of the form "is 1/3 + 2^-60 below 1/3" answered "no" with its certificate where the float answer
+      says yes; and a question about an uncomputable limit refused with the item''s own reason instead
+      of a number.'
+  disposition:
+    decision: helps
+    basis: Three of its parts reproduce as ledger test results (5 of 5 marks, 26 of 26 groups, 8 of
+      8 scripts) and its gain is written; `Process-Based Exact Arithmetic` and the four `study4_*`
+      packing scripts are unmeasured.
+    date: 10 December 2026
   stage: triaged
   tests:
   - item:model_sketch/reachability_boundary.py
@@ -4836,28 +5014,27 @@ items:
     at all.'
   - 'measured 10 December 2026, the atlas part: all eight of its scripts ran in a scratch copy (exit
     0) and each one''s printed text equals its supplied output file line for line -- `tct_01_gauss`
-    (`GAUSS_F31_F32_STEPS=30`, `GAUSS_VERIFIED=True`), `tct_02_to_10_col3` and `tct_11_to_14_col3` (one line
-    each), `study_01_gauss_map` (18 lines), `study_02_to_05` (36), `study_06_to_10` (31),
+    (`GAUSS_F31_F32_STEPS=30`, `GAUSS_VERIFIED=True`), `tct_02_to_10_col3` and `tct_11_to_14_col3`
+    (one line each), `study_01_gauss_map` (18 lines), `study_02_to_05` (36), `study_06_to_10` (31),
     `study_11_to_14` (16) and `study_controls_01_to_10` (20). All eight are ledger test results now.
     So the ten cross-domain findings of the atlas reproduce on this machine as its own outputs say.'
   - 'found 10 December 2026, and not repaired (the item is supplied, D22): the atlas''s own verifier
     `verify_column3.py` refuses every script in its own folder. Each `.py` file carries a UTF-8 BOM
-    (U+FEFF) and the verifier reads the source with `encoding="utf-8"`, so `ast.parse` raises
-    `SyntaxError: invalid non-printable character U+FEFF` and it reports UBP AUDIT FAILED. Python
-    itself runs the files because the interpreter skips a BOM; the verifier does not. The repair is
-    one word in the supplied file (`utf-8-sig`), so it is the owner''s to make.'
+    (U+FEFF) and the verifier reads the source with `encoding="utf-8"`, so `ast.parse` raises `SyntaxError:
+    invalid non-printable character U+FEFF` and it reports UBP AUDIT FAILED. Python itself runs the
+    files because the interpreter skips a BOM; the verifier does not. The repair is one word in the
+    supplied file (`utf-8-sig`), so it is the owner''s to make.'
   - 'audited 10 December 2026, with the BOM stripped in a scratch copy so the verifier could read
     them: the three column-3 scripts pass the item''s own UBP audit and return `GAUSS_VERIFIED=True`,
     `CS_2_TO_10_VERIFIED=True` and `CS_11_TO_14_VERIFIED=True`; the five `study_*` scripts each break
-    its D7 rule -- one float literal or a `float()` call each (study_01 line 47 `float()`,
-    study_02_to_05 line 12 `1.0`, study_06_to_10 line 57 `0.85`, study_11_to_14 line 161 `2.0`,
-    study_controls_01_to_10 line 24 `2584.0`). That split is what those scripts are for: the column-3
-    scripts derive the claim exactly, and the study scripts materialise an f32/f64 value to show it
-    failing. The audit is aimed at the former, so a clean audit of the study scripts was never
-    available.'
+    its D7 rule -- one float literal or a `float()` call each (study_01 line 47 `float()`, study_02_to_05
+    line 12 `1.0`, study_06_to_10 line 57 `0.85`, study_11_to_14 line 161 `2.0`, study_controls_01_to_10
+    line 24 `2584.0`). That split is what those scripts are for: the column-3 scripts derive the claim
+    exactly, and the study scripts materialise an f32/f64 value to show it failing. The audit is aimed
+    at the former, so a clean audit of the study scripts was never available.'
   last_action: '10 December 2026: tests run again: 10 of 10 passed'
-  next_step: 'the atlas part is measured; what is left of this item''s unmeasured parts is
-    `Process-Based Exact Arithmetic` (its scripts carry their own tests) and `model_sketch`''s four
-    `study4_*` packing scripts. `elf` and `square_packing`/`sqloop` are left alone: the owner says
-    both are active projects elsewhere. The item stays at *triaged* until one part is promoted to
-    *tested*. No file is Lean verified here -- no toolchain and no build record.'
+  next_step: 'the atlas part is measured; what is left of this item''s unmeasured parts is `Process-Based
+    Exact Arithmetic` (its scripts carry their own tests) and `model_sketch`''s four `study4_*` packing
+    scripts. `elf` and `square_packing`/`sqloop` are left alone: the owner says both are active projects
+    elsewhere. The item stays at *triaged* until one part is promoted to *tested*. No file is Lean
+    verified here -- no toolchain and no build record.'
