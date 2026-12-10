@@ -6,23 +6,55 @@
 know to carry the round on?
 
 **Verdict.** The documents check is locked by the owner, so no pass of it is
-claimed here. The attention dial is promoted out of the sandbox as `tool mix`
-and meets all four declared marks — the cold end is the bundle on 12 of 12
-queries, 48 of 48 turns are distributions, the support falls on 12 of 12 and
-36 of 36 turns are refused one term below the computed depth — while the top of
-the dial still leaves 43 to 149 rows attended, so the shipped selector stays
-the semantic answer and the tool prints it beside its own. The sweep before it
-read 20 of 20 open records to a decision: 13 helps, 6 declined, 1 elsewhere.
+claimed here. The vision item's self-inspection is promoted as `tool inspect`
+and holds all five declared marks — 149 of 149 lexicon rows well formed, the
+geometry exact on 149 by a second path, the nearest three right on 149, 2
+refusals by name, and a perturbed carrier moving the answer — and no lexicon
+row is a decodable meaning. Its grid half is not promoted: the ARC puzzles are
+not here. The round also found and repaired a reader defect: both new readers
+read rational carriers through `int()`, so the attention figures were re-taken.
 
-**Deciding figure.** 12 of 12, 48 of 48, 36 of 36 and 0 of 12 — the dial's top
-row is the query's nearest neighbour on none of the twelve queries, at any
-temperature inside the budget — with 13 tests passing.
+**Deciding figure.** 149 of 149 rows well formed, 149 exact, 149 nearest
+right, 0 of 149 decodable as a meaning, and 2 refusals, with 10 tests passing.
 
-**Recomputed by.** `glm_universal.reasoning.register_mix.mix_report`
+**Recomputed by.** `glm_universal.reasoning.substrate_inspection.inspection_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict
 and the figure above are grounded in the body below, and
 `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+## The vision round — the machine looks at its own substrate
+
+`glm_vision_experiments_v14`'s own directive was that the GLM could look at its
+substrate to consider things. That self-inspection is now `tool inspect`: one
+row of a register, read three ways. The carrier's shape and kind index; the
+codec's decode verdict and its own reason; support, peak coordinate and the
+exact squared length in the plain and the Griess form; the three nearest rows
+by the shipped metric; and the operations that reach it. A constructed meaning
+(`number`, `day`, `mask`, `compound`) is looked at the item's three ways as
+before.
+
+The bar was declared before the run (`studies/VISION_INSPECTION_STUDY.md` §2,
+five marks) and every mark held: 149 of 149 rows well formed, the geometry
+exact on 149 by a second path (`<v, v>` × 8 equals the sum of squares), the
+nearest three right on 149, 2 refusals by name, and the perturbed carrier
+moving the answer. The figure worth keeping: **0 of 149** lexicon rows are a
+decodable meaning — 135 carry kind index 0 and 14 index 1, and the codec's
+checksum refuses every one. The machine now says that with the codec's own
+reason instead of pretending the row is a word it can define.
+
+The grid half — filter, understand, cross-domain over ARC puzzles — is not
+promoted. The puzzles are not in this workspace, and the one puzzle the port
+measures shows the filter cutting 1 of 13 candidates. That is recorded in the
+intake record as why it cannot be used here, not counted as a gain. 10 tests
+pass.
+
+**One defect repaired on the way.** Both new readers took `Fraction(int(c))`
+from the carriers, and **every carrier on this substrate is a rational** — the
+lexicon rows are eighths. The truncation changed no mark, but it changed the
+attention figures (bits 915 → 1,105 at temperature 4; `energy`'s support 16 →
+23 coordinates), so `REGISTER_MIX_STUDY.md` §6a records the repair and the
+re-taken table. The readers now take `Fraction(c)`.
 
 ## Phase 195 — the attention dial promoted
 

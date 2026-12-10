@@ -13,6 +13,15 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 10 December 2026 (the vision round: `glm_vision_experiments_v14`
+taken the rest of the way -- the self-inspection half promoted as `tool inspect`
+with its bar declared before the run and all five marks held
+(`studies/VISION_INSPECTION_STUDY.md`), its `glm_use` recorded from `GLM.py -q`,
+and the grid half recorded as one that cannot be used here -- the ARC puzzles
+are not in this workspace. The round also repaired a defect it found: both new
+readers took `Fraction(int(c))` and every carrier is a rational, so the
+attention figures were re-taken (`REGISTER_MIX_STUDY.md` §6a)).*
+
 *Last altered 10 December 2026 (Phase 195, the attention round: the intake item
 `attention` taken the rest of the way -- the dial promoted out of the sandbox as
 `reasoning/register_mix` behind `tool mix`, its bar declared before the run and

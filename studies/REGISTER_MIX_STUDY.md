@@ -95,9 +95,9 @@ One turn of the dial, `energy` as the query, reads:
 | temperature | top row | its weight | effective support | depth | bits |
 |---|---|---|---|---|---|
 | 0 | `abstract` (all tied) | 0.006711 | 149.000000 | 0 | 9 |
-| 1 | `completeness` | 0.006773 | 148.996736 | 15 | 771 |
-| 4 | `completeness` | 0.006961 | 148.947740 | 19 | 915 |
-| 64 | `completeness` | 0.011554 | 136.576162 | 36 | 1,780 |
+| 1 | `completeness` | 0.006773 | 148.996736 | 15 | 921 |
+| 4 | `completeness` | 0.006961 | 148.947739 | 19 | 1,105 |
+| 64 | `completeness` | 0.011554 | 136.576067 | 36 | 2,139 |
 
 The figure that decides what this is: even at temperature 64 the attention is
 *almost the bundle*.  Support 136.6 of 149 rows for `energy`, top weight
@@ -167,6 +167,19 @@ The tool was asked through the machine's own surface, not the module:
 * **Open:** Lean (§3 of the attention study's obligations still stands — no
   Lean toolchain here), and the record stays at `tested` for that reason; the
   part `attention_promoted` is absorbed on the strength of the marks above.
+
+## 6a. One repair the promotion forced
+
+The first run of this report read the register through `Fraction(int(c))`, and
+**every carrier on this substrate is a rational, not an integer** — the lexicon
+rows are eighths.  The truncation moved nothing that the four marks measure
+(the support still falls, the cold end is still the bundle), but it moved the
+carriers and the bit costs: `energy`'s support read 16 coordinates where the
+carrier has 23, and the weight cost at temperature 4 read 915 bits where it is
+1,105.  The readers now take `Fraction(c)`; the table of §4 is the repaired run,
+and the same defect was found and repaired in the inspection reader of
+`reasoning/substrate_inspection` in the round that followed.  No mark was
+weakened to absorb the change.
 
 ## 7. Re-running it
 

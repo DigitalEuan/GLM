@@ -35,6 +35,11 @@ llvq` takes its shells from the Golay census of `reasoning/leech_shells.py`;
 seven wiring-census declarations removed because the `study` query kind's
 import of the corpus package now reaches them by the census's rule -- see
 :data:`MEASUREMENT_ONLY`).
+Last altered 10 December 2026 (the vision round: `tool inspect`, the self-
+inspection of `glm_vision_experiments_v14` -- one register row's carrier, decode
+verdict, exact squared length, nearest three and operations, or a constructed
+`number`/`day`/`mask`/`compound` meaning, with its English routes; the command
+the intake item `glm_vision_experiments_v14`'s `glm_use` entry records).
 Last altered 10 December 2026 (Phase 195: `tool mix`, the exact dial between
 the bundle and the hard selection promoted out of the attention sandbox --
 `reasoning/register_mix.py` behind `tool mix <row> at <temperature>` and its
@@ -386,6 +391,75 @@ def _law_register(arg: str) -> ToolResult:
                       f"{r['formulas_admitted']} pass the look-elsewhere test "
                       f"({', '.join(r['admitted'])})",
                       {k: v for k, v in r.items()})
+
+
+def _inspect(arg: str) -> ToolResult:
+    """The GLM looking at its own substrate (the vision item's self-inspection).
+
+    ``tool inspect <row> [in <register>]`` inspects one row of a register:
+    the carrier's shape and kind index, whether it is a decodable meaning or a
+    plain carrier, its exact squared length, its three nearest rows and the
+    operations that reach it.  ``tool inspect number 42``, ``day 20701``,
+    ``mask 0x5A5A5A`` and ``compound 6:6,1:12,8:6`` inspect a constructed
+    meaning the three ways the item's faculties give: what it is, what can be
+    done with it, and whether its carrier is well formed.
+    """
+    from ..reasoning import substrate_inspection as si
+    text = arg.strip()
+    if not text:
+        report = si.inspection_report()
+        return ToolResult(
+            True, f"inspect: {report['rows']} rows looked at in "
+            f"{', '.join(report['domains'])} -- carrier well formed on "
+            f"{report['well_formed']} of {report['rows']}, geometry exact on "
+            f"{report['geometry_exact']}, the nearest three right on "
+            f"{report['nearest_three_exact']}, {report['refused']} refusals, "
+            f"and {report['kinds_well_formed']} of the "
+            f"{len(report['kinds'])} meaning kinds well formed. Name a row to "
+            "look at it.",
+            {"marks": dict(report["marks"]), "holds": report["holds"]})
+    parts = text.split()
+    head = parts[0].lower()
+    if head in ("number", "day", "calendar_day", "mask", "modulator_target",
+                "compound"):
+        rest = text[len(parts[0]):].strip()
+        if not rest:
+            return ToolResult(False, f"refused: `inspect {parts[0]}` needs a "
+                              "value after it")
+        try:
+            if head in ("number",):
+                item = si.inspect_meaning("number", int(rest))
+            elif head in ("day", "calendar_day"):
+                item = si.inspect_meaning("calendar_day", int(rest))
+            elif head in ("mask", "modulator_target"):
+                item = si.inspect_meaning("modulator_target", int(rest, 0))
+            else:
+                formula = tuple((int(part.split(":")[0]), int(part.split(":")[1]))
+                                for part in rest.replace(" ", "").split(","))
+                item = si.inspect_meaning("compound", formula)
+        except (ValueError, IndexError) as exc:
+            return ToolResult(False, f"refused: {rest!r} is not a value this "
+                              f"kind takes ({type(exc).__name__})")
+        if item.description.startswith("unknown kind"):
+            return ToolResult(False, f"refused: {item.description}")
+        return ToolResult(
+            True, f"inspect {item.target}: is {item.description} can "
+            f"{item.imagined} checked {item.checked}", item.as_dict())
+    domain = "lexicon"
+    name = text
+    if " in " in text.lower():
+        name, _, domain = text.rpartition(" in ")
+        domain = domain.strip().lower().replace(" register", "")
+        name = name.strip()
+    try:
+        item = si.inspect_row(domain, name)
+    except si.InspectionRefusal as refusal:
+        return ToolResult(False, f"refused: {refusal}")
+    return ToolResult(
+        True, f"inspect {item.name} in the {item.domain} register: {item.carrier}; "
+        f"{item.described}; {item.geometry}; nearest "
+        + ", ".join(f"{n} at {d}" for n, d in item.neighbourhood)
+        + f"; it can take {item.operations}.", item.as_dict())
 
 
 def _register_mix(arg: str) -> ToolResult:
@@ -1741,6 +1815,12 @@ TOOLS: Tuple[Tool, ...] = (
          "cost", "derive", (),
          "studies/REGISTER_MIX_STUDY.md", _register_mix,
          takes="a lexicon row, optionally 'at' a rational temperature"),
+    Tool("inspect", "reasoning.substrate_inspection", "the GLM looking at its "
+         "own substrate: a register row's carrier, kind index, decode verdict, "
+         "exact squared length, nearest three rows and the operations that "
+         "reach it, or a constructed meaning looked at the item's three ways",
+         "derive", (), "studies/VISION_INSPECTION_STUDY.md", _inspect,
+         takes="a register row, optionally 'in <register>', or number/day/mask/compound"),
     Tool("machine", "reasoning.batch_speech", "GLM-BAT, an old-style batch "
          "machine learnt as a language: a question about a program, answered "
          "from a run with a certificate, or refused by name", "derive",
@@ -1925,6 +2005,11 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
      r"(?:dimension )?(\d+)", "tool dimension ladder {1}"),
     (r"(?:what is |what's |give me |give )?(?:the )?dimension ladder(?: in "
      r"dimension (\d+))?", "tool dimension ladder {1}"),
+    (r"inspect (?:the )?row (\w+) in (?:the )?(\w+) register",
+     "tool inspect {1} in {2}"),
+    (r"inspect (?:the )?row (\w+)", "tool inspect {1}"),
+    (r"inspect (number|day|mask|compound) (.+)", "tool inspect {1} {2}"),
+    (r"what is (\w+) in the (\w+) register", "tool inspect {1} in {2}"),
     (r"mix (\w+) at (?:temperature )?(\S+)", "tool mix {1} at {2}"),
     (r"mix (\w+)(?: at temperature)?", "tool mix {1}"),
     (r"(?:what is |what's |give me |give |compute )?(?:the )?first (\d+) "

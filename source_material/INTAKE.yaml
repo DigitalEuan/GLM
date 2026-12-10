@@ -1494,20 +1494,30 @@ items:
   offers: 'The consolidated self-inspecting agent of fourteen vision experiments: a filter, an understanding
     and a cross-domain check, applied to the GLM''s own substrate.'
   glm_gain:
-    gives: a filter and an understanding pass over the GLM's own substrate that cut a candidate set
-      before answering
-    reaches: as the port the item's evidence names, behind a study
-    shows: a declared pass mark on the 50 ARC training puzzles, with controls
+    gives: 'an answer about one row of the GLM''s own substrate: the carrier''s shape and kind index,
+      whether the codec can decode it and its own reason if not, the exact squared length in the plain
+      and the Griess form, the three nearest rows with exact distances, and the operations that reach
+      it -- plus the four meaning kinds the item carries, each looked at the item''s three ways'
+    reaches: '`tool inspect <row> [in <register>]` and `tool inspect number|day|mask|compound ...`
+      on the answering path: `reasoning/substrate_inspection` behind `runtime.toolbox`, the sentence
+      router and `GLM.py -q`'
+    shows: '`studies/VISION_INSPECTION_STUDY` §4: 149 of 149 lexicon rows well formed, the geometry
+      exact on 149 by a second path, the nearest three right on 149, 2 refusals by name, the perturbed
+      carrier moving the answer, and 0 of 149 rows decodable as a meaning'
   disposition:
     decision: helps
-    basis: The port is in the package and its own docstring states what it leaves out, as the owner
-      instructed on 9 December 2026; no study exists for it yet, and the study against the 50 ARC
-      training puzzles is the next step.
+    basis: 'Promoted on 10 December 2026: the self-inspection half is `tool inspect` and holds every
+      mark of `studies/VISION_INSPECTION_STUDY`; the grid half stays a library, because the ARC puzzles
+      are not in this workspace and the filter cuts only 1 of 13 candidates on the one puzzle the
+      port measures -- recorded as why it cannot be used here, not counted as a gain.'
     date: 10 December 2026
-  stage: triaged
+  stage: tested
+  studies:
+  - VISION_INSPECTION_STUDY
   tests:
   - tests/test_vision_faculties.py
   - tests/test_substrate_inspection.py
+  - tests/test_vision_inspection.py
   test_results:
   - test: 'item:'
     result: fail
@@ -1539,6 +1549,64 @@ items:
     detail: 'passed (exit 0): every collected test passed (pytest); 7 passed'
     date: 9 December 2026
     fingerprint: sha256:22359e95819ac05d9e6325517d1af8aed2d11d3578a8a7efdc2902e0f6766814
+  - test: tests/test_vision_faculties.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 14 passed'
+    date: 10 December 2026
+    fingerprint: sha256:dcf152b2d64ab0eab25376e77a758b50bb9a2dcc9c27354a2aac8117e392b815
+  - test: tests/test_substrate_inspection.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 7 passed'
+    date: 10 December 2026
+    fingerprint: sha256:dcf152b2d64ab0eab25376e77a758b50bb9a2dcc9c27354a2aac8117e392b815
+  - test: tests/test_vision_inspection.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 10 passed'
+    date: 10 December 2026
+    fingerprint: sha256:dcf152b2d64ab0eab25376e77a758b50bb9a2dcc9c27354a2aac8117e392b815
+  - test: tests/test_vision_faculties.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 14 passed'
+    date: 10 December 2026
+    fingerprint: sha256:845f1828de7300b4d20e6e4e1dbf6ad4324e977ad70fbe80a801891222d27596
+  - test: tests/test_substrate_inspection.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 7 passed'
+    date: 10 December 2026
+    fingerprint: sha256:845f1828de7300b4d20e6e4e1dbf6ad4324e977ad70fbe80a801891222d27596
+  - test: tests/test_vision_inspection.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 10 passed'
+    date: 10 December 2026
+    fingerprint: sha256:845f1828de7300b4d20e6e4e1dbf6ad4324e977ad70fbe80a801891222d27596
+  glm_use:
+    command: .venv/bin/python src/GLM.py -q "inspect the row energy"
+    date: 10 December 2026
+    shows: 'the machine looks at its own substrate: 24 coordinates, kind index 0, not a decodable
+      meaning, 23 live coordinates, norm^2 = 37317/16, and its three nearest rows with exact distances'
+    status: pass
+    output: 'ANSWER  inspect energy in the lexicon register: carrier well-formed: 24 coords (yes),
+      kind index 0 = none of the meaning kinds; not a decodable meaning (DecodeError: meaning: checksum
+      mismatch -- the carrier is not the carrier of any meaning); support 23 of 24 coordinates, peak
+      coordinate 23 at 45; norm^2 = 37317/16 exactly; the substrate''s own <v, v> = 37317/128, which
+      is norm^2 / 8; nearest forc'
+  parts:
+  - part: the self-inspection promoted onto the answering path
+    status: absorbed
+    studies:
+    - VISION_INSPECTION_STUDY
+    absorbed_into:
+    - reasoning/substrate_inspection
+    - runtime/toolbox
+    note: '`tool inspect` reads one register row (carrier, kind index, decode verdict, exact squared
+      length, three nearest, operations) and the four meaning kinds; the grid half is not in this
+      part.'
+  - part: the grid half (filter, understand, cross-domain)
+    status: open
+    absorbed_into:
+    - reasoning/vision_faculties
+    note: 'a library with its own tests and no tool: the ARC training puzzles are not in this workspace,
+      so the filter''s 1-of-13 cut cannot be measured at scale here.'
   evidence:
   - 'triaged again 9 December 2026, the item''s open question settled: it is NOT close-able. `reasoning/vision_stack.py`
     is the same relay mechanism in the ARC grid register (`geometry`, `recolour`, `shape` faculties
@@ -1582,10 +1650,10 @@ items:
     about the pairs, so a rule that works only at those cut points would look like understanding when
     it is a lookup. The port keeps the plain recolour, which the pairs force. So the three faculties
     here are the item''s three minus those two parts.'
-  last_action: '9 December 2026: tests run again: 2 of 2 passed'
-  next_step: 'the item''s own study: declare what the three faculties are measured against (the 50
-    ARC training puzzles), the pass mark and the controls, then run it -- the filter''s 1-of-13 cut
-    is the first thing to measure at scale'
+  last_action: '10 December 2026: tests run again: 3 of 3 passed'
+  next_step: 'the grid half at scale: the filter''s 1-of-13 cut needs the 50 ARC training puzzles,
+    which are not in this workspace, so it waits on the owner supplying them; the self-inspection
+    half is promoted and measured'
 - id: glm_wheels_bundle
   path: done/glm_wheels_bundle
   kind: code

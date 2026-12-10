@@ -16,6 +16,7 @@ faculty: unknown
 file_refs:
   code:
   - reasoning/register_mix.py
+  - reasoning/substrate_inspection.py
   - runtime/toolbox.py
   lean: []
   lean_held: []
@@ -72,6 +73,8 @@ sections:
   heading: 5. Against the GLM
 - anchor: 6-what-it-gives-the-machine
   heading: 6. What it gives the machine
+- anchor: 6a-one-repair-the-promotion-forced
+  heading: 6a. One repair the promotion forced
 - anchor: 7-re-running-it
   heading: 7. Re-running it
 status: closed

@@ -36,6 +36,11 @@ module refuses by name rather than trade exactness for reach.
 *Created 10 December 2026 (the attention round: the simulator and the bench
 promoted out of the sandbox, with the bar of
 ``studies/REGISTER_MIX_STUDY.md`` §2 declared before any measurement).*
+
+*Last altered 10 December 2026: `register_rows` takes `Fraction(c)`, not
+`Fraction(int(c))` -- every carrier on this substrate is a rational, and the
+truncation moved the carriers and the bit costs; `REGISTER_MIX_STUDY.md` §6a
+records the repair and the repaired figures.*
 """
 from __future__ import annotations
 
@@ -252,8 +257,10 @@ def register_rows(session: Any, domain: str = "lexicon"
     """A register's rows as exact rational vectors, by name."""
     rows: List[Tuple[str, Tuple[Fraction, ...]]] = []
     for obj in session.register(domain):
+        #  Read exactly: the carriers are rationals (eighths, mostly), and
+        #  `int()` would truncate every one of them toward zero.
         rows.append((str(obj.name),
-                     tuple(Fraction(int(c)) for c in obj.carrier)))
+                     tuple(Fraction(c) for c in obj.carrier)))
     if not rows:
         raise MixRefusal(f"the {domain} register is empty")
     return rows
