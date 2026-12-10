@@ -4537,6 +4537,23 @@ items:
     study with `Boundary.lean` and a 5-of-5 recompute script); `pirg_lattice` (an exact-rational decision
     lattice with a soundness test); `sqloop` and `square_packing` (a square-packing improvement loop
     reading 22.208484395 down to 22.206110528, and its report).'
+  glm_gain:
+    gives: 'answers with a stated bound and a named refusal: an exact rational
+      enclosure whose bound shrinks to zero (a cube root, pi), and the honest
+      refusal where no bound exists (an uncomputable limit, or a budget too
+      small for the precision asked); plus an exact decision that says
+      inconclusive rather than guess, and the witnesses that show a float
+      answering the same question wrongly.'
+    reaches: 'not reached yet. The natural reach is the refusal path and a bound
+      on the answering path (a tool), the witnesses as a report subject, and
+      the decision oracle as the comparison under query kinds that already ask
+      whether one quantity is below another. Nothing of the item is in the
+      package, so today the machine reaches none of it.'
+    shows: 'a study per part, with marks and an `intake use` command run through
+      the GLM: a question of the form "is 1/3 + 2^-60 below 1/3" answered "no"
+      with its certificate where the float answer says yes; and a question about
+      an uncomputable limit refused with the item''s own reason instead of a
+      number.'
   stage: triaged
   tests:
   - item:model_sketch/reachability_boundary.py

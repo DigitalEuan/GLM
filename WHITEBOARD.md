@@ -6,17 +6,17 @@
 know to carry the round on?
 
 **Verdict.** The documents check is locked by the owner, so no pass of it is
-claimed here: a session reading `source_material/ToDo/` does not spend the
-round on the corpus. `hiding_in_floats` arrived, is filed and triaged, and
-three of its parts reproduce and are recorded as ledger test results — **5 of
-5** marks of `model_sketch`, **26 of 26** groups of `pirg_lattice`'s
-application test, and **8 of 8** atlas scripts, each printing its supplied
-output exactly. The atlas's own verifier refuses every script as supplied, and
-that is recorded, not repaired.
+claimed here. `hiding_in_floats` is filed and triaged, three of its parts
+reproduce and are recorded as ledger test results — **5 of 5** marks of
+`model_sketch`, **26 of 26** groups of `pirg_lattice`'s application test, and
+**8 of 8** atlas scripts — and the owner's reading that prompted them found
+the triage asking what an item is about and not what it gives the machine, so
+20 of 20 open records carried no `glm_gain`, which is now asked before an item
+can leave triage.
 
-**Deciding figure.** **5 of 5**, **26 of 26** and **8 of 8**, each recorded by
-`intake retest` with its fingerprints over the item, in the **331** files the
-owner supplied.
+**Deciding figure.** **5 of 5**, **26 of 26** and **8 of 8** recorded by
+`intake retest` with its fingerprints over the item, and **20** of **20** open
+records without `glm_gain`, in the **331** files the owner supplied.
 
 **Recomputed by.** `glm_universal.reasoning.corpus_resample.census_progress`
 
@@ -140,6 +140,22 @@ item as it stands. The Lean it cites (`RequestProject/GLM/Boundary.lean`) is
 not in this tree, and no build record exists here, so nothing in it is Lean
 verified.
 
+**The review: the triage asked the wrong question.** The owner's reading was
+that items were being taken in without their contents being used, and the
+count says so. The ledger holds 60 records; 49 name a study, 27 carry a
+measurement, 6 carry an acceptance decision and 4 carry a `glm_use` — a
+command that reached an item through the GLM. The stages above triage asked
+the machine for something and those gates held; triage asked only what the
+item was about. So all 20 open records carried no `glm_gain`: nothing said
+what the item would give the machine, where it would be reached or what would
+show it. A round of passing tests looked like progress and was not, and the
+`model_sketch` script the owner asked about is the case in point — it ran, its
+5 marks held, and the machine gained nothing it can reach. The fix is a record
+field of three parts (`gives`, `reaches`, `shows`), asked before an item can
+leave triage and never failed on an older record: those are named by `intake
+check`, as 19 still are. The count is `intake_census`, and the finding is
+`studies/INTAKE_TRIAGE_STUDY.md`.
+
 **The third part: the atlas, and its verifier.** All eight of the atlas's
 scripts ran and each one's printed text equals its supplied output file line
 for line — the Gauss map's `GAUSS_F31_F32_STEPS=30` and `GAUSS_VERIFIED=True`,
@@ -176,9 +192,11 @@ fingerprints. Resume: `intake retest hiding_in_floats`.
 
 *Last altered 10 December 2026 (the items read and the documents check locked:
 `hiding_in_floats` adopted and triaged, the owner's lock honoured by
-`corpus --lock`/`--unlock` and by `brief`, and three of the item's parts
-reproduced and recorded as ledger test results -- 5 of 5 marks, 26 of 26 groups,
-8 of 8 scripts -- with the atlas verifier's byte-order-mark defect recorded).*
+`corpus --lock`/`--unlock` and by `brief`, three of the item's parts reproduced
+and recorded as ledger test results -- 5 of 5 marks, 26 of 26 groups, 8 of 8
+scripts -- the atlas verifier's byte-order-mark defect recorded, and the
+triage's missing question found and fixed: `glm_gain`, and 20 of 20 open
+records without it).*
 
 **The census in pieces, and the development gate (9 December 2026).**
 `corpus_resample`'s census is 9,723 queries kept 340 places down, and it does

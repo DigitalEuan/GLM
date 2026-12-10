@@ -43,7 +43,10 @@ with its evidence (checked by :mod:`glm_universal.intake.gates`):
 
 =================  ==========================================================
 ``received``       the item is in ``ToDo/`` and has a record
-``triaged``        its kind and what it claims or offers are written down
+``triaged``        its kind and what it claims or offers are written down,
+                   and what it would give the GLM -- ``glm_gain``: the
+                   capability, where the machine would reach it, and what
+                   would show it (added 10 December 2026)
 ``study_drafted``  a study pair ``studies/<ID>_STUDY.md`` + ``.yaml`` exists
 ``tested``         named tests exist, and their dated results are recorded
 ``lean_written``   named Lean files are in the build tree, imported by the
@@ -128,7 +131,7 @@ __all__ = [
     "load", "save", "record_by_id", "item_location", "folder_items",
     "LedgerError", "UNFINISHED_PART_STATUSES", "PROVISIONAL_SCHEMA", "load_provisional",
     "save_provisional", "AHEAD_FIELD", "AHEAD_STATE", "LEAN_OWED_FIELD",
-    "GLM_USE_FIELD", "LEAN_DEFERRED_FIELD",
+    "GLM_USE_FIELD", "LEAN_DEFERRED_FIELD", "GLM_GAIN_FIELD",
 ]
 
 #: The record that the absorbed work was put to the machine, not only to its
@@ -141,6 +144,17 @@ GLM_USE_FIELD = "glm_use"
 #: of the line -- ``{decision, date, why}`` -- so the two Lean stages are passed
 #: over while the check is outstanding.  (Added 5 December 2026, Phase 194.)
 LEAN_DEFERRED_FIELD = "lean_deferred"
+
+#: What the item would give the GLM, in three parts -- ``{gives, reaches,
+#: shows}`` -- written at triage: the capability itself (*gives*), where the
+#: machine would reach it (*reaches*: a tool, a query kind, a report, a check,
+#: a table, a refusal reason), and the evidence that would show it (*shows*:
+#: the measurement or the marks a study of it would carry).  Without it a
+#: record says what the item is about and nothing about what the machine
+#: would gain, so a passing test reads as progress when it is not.
+#: (Added 10 December 2026, the intake-triage round; a promotion to *triaged*
+#: or beyond requires it, and ``check`` names the records triaged before it.)
+GLM_GAIN_FIELD = "glm_gain"
 
 #: The ledger's schema tag.
 SCHEMA = "glm-intake-ledger/v1"
@@ -212,7 +226,7 @@ LEAN_NONE_FIELD = "lean_not_owed"
 
 #: The fields of a record, in the order they are written.
 FIELD_ORDER: Tuple[str, ...] = (
-    "id", "path", "local_only", "kind", "offers", "stage", "studies", "tests", "libs",
+    "id", "path", "local_only", "kind", "offers", "glm_gain", "stage", "studies", "tests", "libs",
     "test_results", "lean", "lean_check", "lean_build", "lean_owed",
     "lean_not_owed", "lean_deferred", "ahead_of_build",
     "lean_obligations",

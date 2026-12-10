@@ -245,6 +245,35 @@ reproduction of the runtime mirror, not of the proof:
 build record is here, so the study's Lean claim is neither checked nor refuted,
 and nothing in it is Lean verified.
 
+The review: the triage asked the wrong question
+-----------------------------------------------
+
+The owner read the last two rounds and said what they were: items taken in
+without their contents being used, and 10 passing tests that gave the machine
+nothing. The count agrees. Of 60 records, 49 name a study, 27 carry a
+measurement, 6 carry an acceptance decision, and 4 carry a `glm_use` — a
+command that actually reached an item through the GLM. The stages above triage
+ask the machine for something — a study, dated results, a deciding figure, a
+use — and those gates have held. Triage asked only for `kind` and `offers`,
+both of which describe the item. So all 20 open records said nothing about
+what the item would give the machine, where it would be reached, or what would
+show it, and a round of test passes read as progress.
+
+The case the owner named is exactly that. `model_sketch`'s recompute ran, its
+five marks held and its printed lines matched its supplied output, and the
+record stood at *triaged* before and after: no module installed, no tool, query
+kind or report reaching it, no study, and its Lean file not in the tree. What
+the run bought is knowledge for the owner, not a capability.
+
+The fix is one field, `glm_gain`, with three parts: *gives* (the capability),
+*reaches* (where the machine would reach it: a tool, a query kind, a report, a
+check, a table, a refusal reason), and *shows* (what would demonstrate it).
+A promotion to *triaged* or beyond is refused while it is incomplete; `check`
+names, as a note and never a failure, the open records triaged before the field
+existed (19 after `hiding_in_floats` was given its own). The numbers are
+recomputed by `reasoning.intake_census.intake_census` and the finding is
+`studies/INTAKE_TRIAGE_STUDY.md`, whose five marks hold.
+
 The third part: the atlas, and the verifier that cannot read it
 --------------------------------------------------------------
 

@@ -16,9 +16,10 @@
 *Last altered 10 December 2026 (Phase 196: `hiding_in_floats` filed and triaged,
 ten of its parts recorded as ledger test results (5 of 5 marks, 26 of 26 groups,
 8 of 8 atlas scripts) with a new `item:-m <module>` test form for package tests,
-the atlas verifier's byte-order-mark defect recorded, and the owner's lock on the
-documents check -- the gate is deferred now, not claimed current, and the note is
-in `AGENTS.md` §5).*
+the atlas verifier's byte-order-mark defect recorded, the triage's missing
+question found and fixed (`glm_gain`, `studies/INTAKE_TRIAGE_STUDY.md`), and the
+owner's lock on the documents check -- the gate is deferred now, not claimed
+current, and the note is in `AGENTS.md` §5).*
 
 *Last altered 10 December 2026 (Phase 195, the corpus sweep: the "Just closed"
 paragraph carries it, and §1's known failures are now the three census caches the
@@ -159,6 +160,15 @@ its folder, because each file carries a UTF-8 byte-order mark that the verifier
 does not skip. `elf`, `square_packing` and `sqloop` are left alone: they are
 active projects elsewhere. Nothing in the item is Lean verified: no Lean file
 of it is in this tree and no build record exists.
+
+The round then reviewed what the intake was asking. Of 60 records, 49 name a
+study, 27 carry a measurement, 6 carry an acceptance decision and only 4 carry
+a `glm_use`; the stages above triage have held, but triage asked only what an
+item is about, so all 20 open records said nothing about what it would give the
+machine. A new field `glm_gain` — *gives*, *reaches*, *shows* — is required to
+leave triage, and `intake check` names the 19 open records that still lack it.
+The count is `reasoning.intake_census.intake_census` and the finding is
+`studies/INTAKE_TRIAGE_STUDY.md`.
 
 **Phase 195 — the stored measurements swept, and the census taken in
 smaller slices** (10 December 2026; record in `MASTER_PLAN.md` "Phase

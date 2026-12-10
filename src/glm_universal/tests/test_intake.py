@@ -273,7 +273,13 @@ class TestAdopt(Scratch):
         self.assertEqual(recs[0]["kind"], "concept note")
         self.assertEqual(recs[0]["offers"], "an idea")
         self.assertEqual(self.record("note_2")["stage"], "received")
-        #  A record is not an admission: the triaged gate still has to pass.
+        #  A record is not an admission: the triaged gate still has to pass,
+        #  and since 10 December 2026 that includes what the item would give
+        #  the GLM (glm_gain: gives, reaches, shows).
+        self.assertFalse(actions.advance("note_2", "triaged", self.lay, run=False)["ok"])
+        self.edit("note_2", glm_gain={"gives": "an exact bound",
+                                       "reaches": "a tool on the answering path",
+                                       "shows": "a question it answers with a bound"})
         self.assertTrue(actions.advance("note_2", "triaged", self.lay, run=False)["ok"])
 
     def test_adopt_refuses_what_it_cannot_record(self):
@@ -322,6 +328,14 @@ class TestGates(Scratch):
         self.assertFalse(report["ok"])
         self.assertEqual(self.record("note")["stage"], "received")
         self.edit("note", kind="concept note", offers="an idea", next_step="study it")
+        #  Since 10 December 2026 triage also asks what the item gives the
+        #  machine: without it the promotion is refused and says why.
+        refused = actions.advance("note", "triaged", self.lay, run=False)
+        self.assertFalse(refused["ok"])
+        self.assertTrue(any("glm_gain" in problem for problem in refused["problems"]))
+        self.edit("note", glm_gain={"gives": "an exact bound",
+                                    "reaches": "a tool on the answering path",
+                                    "shows": "a question it answers with a bound"})
         self.assertTrue(actions.advance("note", "triaged", self.lay, run=False)["ok"])
         with self.assertRaises(LedgerError):
             actions.advance("note", "received", self.lay)

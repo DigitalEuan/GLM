@@ -304,7 +304,9 @@ lost, rebuilt from the records and re-measured where their code could be:
 [`SOURCE_TIERS_STUDY.md`](studies/SOURCE_TIERS_STUDY.md) ·
 [`STUDY_LEDGER_STUDY.md`](studies/STUDY_LEDGER_STUDY.md) ·
 [`COLOUR_INDUCTION_STUDY.md`](studies/COLOUR_INDUCTION_STUDY.md); and the intake itself,
-[`INTAKE_PIPELINE_STUDY.md`](studies/INTAKE_PIPELINE_STUDY.md).
+[`INTAKE_PIPELINE_STUDY.md`](studies/INTAKE_PIPELINE_STUDY.md) ·
+[`INTAKE_TRIAGE_STUDY.md`](studies/INTAKE_TRIAGE_STUDY.md) (10 December 2026: what the intake was
+asking, and the `glm_gain` it now asks at triage).
 
 **Taken through the intake (31 October 2026), absorption waiting on the Lean build.** Supplied
 material checked, given Lean files and measured; by the owner's decision its wheels are in
