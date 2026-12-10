@@ -6,22 +6,43 @@
 know to carry the round on?
 
 **Verdict.** The documents check is locked by the owner, so no pass of it is
-claimed here. The cent compiler is on the answering path as `tool compile` and
-holds six of the seven declared marks: 5 of 5 formulas compiled with their
-steps ending at the target, 5 of 5 with the cheapest proposal first, 5 of 5
-with a real netlist, and 4 of 5 with a clean certificate. The seventh fails
-because the compiler's own certificate is partial on the square-root formula,
-and the answer names the two gaps. The compiler also accepts any symbol as a
-quantity, so the tool adds the guard the compiler lacks.
+claimed here. The Golay code's sextet atlas is on the answering path as `tool
+sextet` and holds all six declared marks: 1,771 classes of six tetrads, the
+octad profile 15 / 384 / 360 on every class, Lemma EIO on 10,626 of 10,626,
+77 orbits of 23, 50 of 50 tetrad queries answered and 4 of 4 wrong-sized
+subsets refused, in 3.5 seconds. The derivation moved out of its test into the
+module, so the two cannot drift apart.
 
-**Deciding figure.** 5 of 5, 5 of 5, 5 of 5, 4 of 5, 2 refusals and 2 unknown
-symbols caught, with 9 tests passing.
+**Deciding figure.** 1,771 classes, 10,626 tetrads, 759 octads, 77 orbits of
+23, 50 of 50 and 4 of 4, in 3.5 seconds, with 20 tests passing.
 
-**Recomputed by.** `glm_universal.reasoning.physical_compiler.compile_report`
+**Recomputed by.** `glm_universal.reasoning.sextet_atlas.atlas_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict
 and the figure above are grounded in the body below, and
 `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+## The dimensions round — the sextet atlas on the answering path
+
+The 8 December round re-derived the sextet atlas of the Golay code inside a
+test. That is a measurement, not a faculty: nothing in the package could answer
+a question about a sextet. The derivation now lives in
+`reasoning/sextet_atlas`, and `tool sextet` answers three questions: the census,
+one tetrad's class, and the 77 orbits of 23.
+
+The bar was declared before the run (`studies/SEXTET_ATLAS_STUDY.md` §2, six
+marks) and every mark held: 759 octads; 10,626 tetrads, each in exactly five
+octads; 1,771 classes of six tetrads, each a partition of the 24 coordinates;
+the octad profile 15 / 384 / 360 on every class, totalling 26,565 / 680,064 /
+637,560; Lemma EIO on 10,626 of 10,626; the 23-cycle acting as 77 orbits of 23
+with no fixed class; 50 of 50 sampled tetrad queries answered with their six
+tetrads, five octads and profile; 4 of 4 wrong-sized subsets refused; and the
+whole census in 3.5 seconds.
+
+The test now asserts against the module, so the two cannot drift apart: 20
+tests pass, the 14 from 8 December and 6 for the tool. The item's 2^24 census
+stays the study's measurement and is not a tool answer, and the Lean marks I1
+to I6 remain its debt.
 
 ## The cent round — the compiler on the answering path
 

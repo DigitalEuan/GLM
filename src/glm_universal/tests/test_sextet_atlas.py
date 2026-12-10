@@ -1,46 +1,16 @@
 """The sextet atlas, re-derived on the Golay substrate this tree already holds.
 
-What is measured, and on which substrate
-----------------------------------------
-``studies/DIMENSIONS_ARISTOTLE_STUDY.md`` fixed its marks (*§3*, I3) before
-this file existed, so the figures below are pre-registered (D13).  Mark I3 is
-the atlas, and it names five figures:
-
-* **1,771** partition classes of the 24 coordinates into six tetrads;
-* the octad profile **15 / 384 / 360** per class -- ``(4,4)``,
-  ``(3,1,1,1,1,1)`` and ``(2,2,2,2)``, the 759 octads classified by how they
-  meet the six tetrads of one sextet;
-* **C23** acting on the classes as **77 orbits x 23**, with no fixed sextet;
-* Lemma **EIO** -- a parity along a union of tetrads carries zero information
-  -- on **10,626 of 10,626** four-subsets.
-
-The first figures and EIO are computed from the tree's own octads
-(:data:`glm_universal.substrate.mog.OCTAD_MASKS`) and nothing else: a tetrad is
-a C(24,4) four-subset, the octad system carries each one in exactly five
-octads, and the five complements of those octads are the other five tetrads of
-its class.  No figure of the supplied item is read: the item's numbers are the
-*claim*, and the assertions here are the re-derivation of it.
-
-**Why C23 is exhibited on a second labelling.**  A 23-cycle acts on the atlas
-only if it is an automorphism of the code, and the tree's coordinates are not
-labelled cyclically -- the rotation the item uses does not preserve
-``mog.OCTAD_MASKS`` (a 23-cycle fixing a coordinate is in M24 only if it does).
-So the action is shown on the standard cyclic model of the *same* code, built
-here from the generator polynomial of the [23,12,7] quadratic-residue code
-extended by a parity coordinate.  That model is checked to be the same code
-with the same atlas in the same census -- 4,096 words, 759 octads, 1,771
-classes, profile 15 / 384 / 360, EIO on 10,626 of 10,626 -- so these are two
-labellings of one atlas and the orbit count transfers.  It cannot be freed by
-relabelling in any case: a permutation of order 23 has orbits of size 1 and 23
-on 24 coordinates, so it cannot preserve a tetrad (4 points), so no sextet is
-fixed, and 1,771 = 77 x 23.
-
-The controls are *§4*'s: a **shuffled partition** (1,000 seeded draws, none a
-sextet, so a random partition reproduces neither the count nor the profile),
-and a **wrong parity** (a union of *triads* does split tetrads, and separates
-the six branches on every one of the 10,626).
+The derivation moved into :mod:`glm_universal.reasoning.sextet_atlas` on
+10 December 2026, when the atlas was promoted onto the answering path as
+``tool sextet``; this file keeps the assertions, so the module and the study
+cannot drift apart.  The figures were pre-registered in
+``studies/DIMENSIONS_ARISTOTLE_STUDY.md`` §3 (mark I3) before either file
+existed (D13), and the bar of the promotion is
+``studies/SEXTET_ATLAS_STUDY.md`` §2.
 
 *Created 8 December 2026 (intake ``dimensions_aristotle``, mark I3).*
+*Last altered 10 December 2026 (the dimensions round: the computation moved to
+`reasoning/sextet_atlas`; the assertions are unchanged).*
 """
 
 from __future__ import annotations
@@ -48,206 +18,34 @@ from __future__ import annotations
 import random
 import unittest
 from collections import Counter
-from functools import lru_cache
 from itertools import combinations
-from typing import Dict, FrozenSet, List, Tuple
 
-from glm_universal.substrate.mog import GOLAY_MASKS, OCTAD_MASKS
+from glm_universal.reasoning import sextet_atlas as SA
 
-N = 24
-FULL = (1 << N) - 1
-LOW23 = (1 << 23) - 1
-
-#: The figures the study declared before this file existed (D13).
-TETRADS = 10_626           # C(24, 4), the weight-4 error patterns
-SEXTETS = 1_771            # TETRADS / 6, the partition classes
-OCTADS = 759               # the weight-8 codewords
-CLASSES_PER_OCTAD = 35     # sextets in which an octad is a union of two tetrads
-PROFILE = (15, 384, 360)   # (4,4) / (3,1,1,1,1,1) / (2,2,2,2) per class
-C23_ORBITS = 77            # SEXTETS / 23
+#  The module's own names, under the names these assertions were written with.
+N = SA.N
+FULL = SA.FULL
+LOW23 = SA.LOW23
+TETRADS = SA.TETRADS
+SEXTETS = SA.SEXTETS
+OCTADS = SA.OCTADS
+CLASSES_PER_OCTAD = SA.CLASSES_PER_OCTAD
+PROFILE = SA.PROFILE
+C23_ORBITS = SA.C23_ORBITS
 SHUFFLES = 1_000
 
-
-# ===========================================================================
-# 1.  MASKS
-# ===========================================================================
-
-def _mask(points) -> int:
-    m = 0
-    for i in points:
-        m |= 1 << i
-    return m
-
-
-def _points(mask: int) -> List[int]:
-    return [i for i in range(N) if (mask >> i) & 1]
+_mask = SA.mask_of
+_points = SA.points_of
+_weight = SA._weight
+_union = SA._union
+_tree_atlas = SA.atlas
+_cyclic_atlas = SA._cyclic_atlas
+_cyclic_code = SA.cyclic_code
+_rho = SA.rho
+_generator_polynomial = SA._generator_polynomial
+_polymul = SA._polymul
 
 
-def _weight(mask: int) -> int:
-    return mask.bit_count()
-
-
-def _union(parts) -> int:
-    m = 0
-    for p in parts:
-        m |= p
-    return m
-
-
-# ===========================================================================
-# 2.  THE ATLAS OF ONE LABELLING OF THE CODE
-# ===========================================================================
-
-@lru_cache(maxsize=1)
-def _tree_code() -> Tuple[int, ...]:
-    """The tree's 4,096 codewords, sorted, as the substrate states them."""
-    return tuple(sorted(GOLAY_MASKS))
-
-
-@lru_cache(maxsize=None)
-def _atlas(code: Tuple[int, ...]) -> Dict[str, object]:
-    """Everything the atlas says about one labelling of the Golay code.
-
-    Built from the code alone: the octads are its weight-8 words, a tetrad is
-    a four-subset carried by exactly five of them, and the class of a tetrad is
-    that tetrad plus the five complements.  Nothing is assumed about sextets;
-    they are discovered, and the census below is what discovery produced.
-
-    Returns the tetrad table, the classes, the per-class octad profile, the
-    profile totals, the octad-to-class incidence, and Lemma EIO's count -- over
-    every class, every union of its tetrads and every one of its six branches.
-    """
-    octads = tuple(w for w in code if _weight(w) == 8)
-    in_code = frozenset(code)
-
-    octads_of_tetrad: Dict[int, List[int]] = {}
-    for octad in octads:
-        for support in combinations(_points(octad), 4):
-            octads_of_tetrad.setdefault(_mask(support), []).append(octad)
-
-    classes: Dict[FrozenSet[int], None] = {}
-    for tetrad in octads_of_tetrad:
-        parts = frozenset([tetrad] +
-                          [octad ^ tetrad for octad in octads_of_tetrad[tetrad]])
-        classes.setdefault(parts, None)
-
-    per_class: Dict[FrozenSet[int], Tuple[int, int, int]] = {}
-    totals: Counter = Counter()
-    pair_unions: Counter = Counter()
-    eio_held = eio_total = 0
-    odd_queries = odd_in_code = even_queries = even_in_code = 0
-
-    for sextet in classes:
-        parts = sorted(sextet)
-        counts = Counter(
-            tuple(sorted((_weight(octad & part) for part in parts), reverse=True))
-            for octad in octads)
-        totals.update(counts)
-        per_class[sextet] = (counts[(4, 4, 0, 0, 0, 0)],
-                             counts[(3, 1, 1, 1, 1, 1)],
-                             counts[(2, 2, 2, 2, 0, 0)])
-        for a, b in combinations(parts, 2):
-            pair_unions[a | b] += 1
-
-        queries = []
-        for k in range(1, 7):
-            for combo in combinations(parts, k):
-                union = _union(combo)
-                queries.append(union)
-                if k % 2:
-                    odd_queries += 1
-                    odd_in_code += union in in_code
-                else:
-                    even_queries += 1
-                    even_in_code += union in in_code
-        for tetrad in parts:
-            eio_total += 1
-            if all(len({_weight(union & part) & 1 for part in parts}) == 1
-                   for union in queries):
-                eio_held += 1
-
-    return {
-        "octads": octads,
-        "octads_of_tetrad": octads_of_tetrad,
-        "classes": tuple(per_class),
-        "per_class": per_class,
-        "totals": dict(totals),
-        "pair_unions": dict(pair_unions),
-        "eio_held": eio_held,
-        "eio_total": eio_total,
-        "odd_queries": odd_queries,
-        "odd_in_code": odd_in_code,
-        "even_queries": even_queries,
-        "even_in_code": even_in_code,
-    }
-
-
-@lru_cache(maxsize=1)
-def _tree_atlas() -> Dict[str, object]:
-    return _atlas(_tree_code())
-
-
-# ===========================================================================
-# 3.  THE CYCLIC MODEL OF THE SAME CODE
-# ===========================================================================
-
-def _polymul(a: int, b: int) -> int:
-    """Carry-less product of two F_2 polynomials held in the bits of an int."""
-    product = 0
-    while b:
-        if b & 1:
-            product ^= a
-        b >>= 1
-        a <<= 1
-    return product
-
-
-def _polymod(a: int, modulus: int) -> int:
-    """``a`` reduced modulo ``modulus`` over F_2."""
-    degree = modulus.bit_length() - 1
-    while a and a.bit_length() - 1 >= degree:
-        a ^= modulus << (a.bit_length() - 1 - degree)
-    return a
-
-
-@lru_cache(maxsize=1)
-def _generator_polynomial() -> int:
-    """A degree-11 divisor of ``x^23 + 1``: the QR code's generator.
-
-    ``x^23 + 1 = (x + 1) * Phi_23`` over F_2, and ``Phi_23`` splits into two
-    irreducible factors of degree 11 (the order of 2 mod 23 is 11), so exactly
-    two such divisors exist.  Both give the perfect [23,12,7] code; the smaller
-    is taken so the choice is deterministic rather than copied.
-    """
-    modulus = (1 << 23) | 1
-    divisors = [g for g in range(1 << 11, 1 << 12)
-                if _polymod(modulus, g) == 0]
-    assert len(divisors) == 2, f"x^23+1 has {len(divisors)} degree-11 divisors"
-    return divisors[0]
-
-
-@lru_cache(maxsize=1)
-def _cyclic_code() -> Tuple[int, ...]:
-    """The same code in the cyclic labelling: bits 0..22 = Z23, bit 23 = parity."""
-    g = _generator_polynomial()
-    words = sorted({_polymul(message, g) for message in range(1 << 12)})
-    assert len(words) == 1 << 12 and max(words) < (1 << 23)
-    return tuple(sorted(word | ((_weight(word) & 1) << 23) for word in words))
-
-
-def _rho(mask: int) -> int:
-    """One step of C23: ``x -> x * x`` on Z23, the parity coordinate fixed."""
-    low = mask & LOW23
-    return (((low << 1) & LOW23) | (low >> 22)) | ((mask >> 23) & 1) << 23
-
-
-@lru_cache(maxsize=1)
-def _cyclic_atlas() -> Dict[str, object]:
-    return _atlas(_cyclic_code())
-
-
-# ===========================================================================
-# 4.  THE CENSUS: 1,771 CLASSES
 # ===========================================================================
 
 class TestTheCensus(unittest.TestCase):
@@ -450,3 +248,60 @@ class TestC23(unittest.TestCase):
 
 if __name__ == "__main__":  # pragma: no cover
     unittest.main()
+
+
+# ===========================================================================
+# 9.  THE TOOL: THE ATLAS ON THE ANSWERING PATH
+# ===========================================================================
+
+class TestTheTool(unittest.TestCase):
+    """`tool sextet`, the atlas reached from the machine's own surface."""
+
+    def test_the_census_answers(self):
+        from glm_universal.runtime import toolbox
+        answer = toolbox.run_tool("tool sextet")
+        self.assertTrue(answer.ok)
+        self.assertIn("1771 classes of 6 tetrads", answer.text)
+        self.assertIn("10626 of 10626", answer.text)
+        self.assertIn("77 orbits of 23", answer.text)
+        self.assertTrue(answer.figures["holds"])
+
+    def test_one_tetrad_answers_with_its_class(self):
+        from glm_universal.runtime import toolbox
+        answer = toolbox.run_tool("tool sextet 1,2,3,4")
+        self.assertTrue(answer.ok)
+        self.assertEqual(len(answer.figures["tetrads"]), 6)
+        self.assertEqual(len(answer.figures["octads"]), 5)
+        self.assertEqual(tuple(answer.figures["profile"]), PROFILE)
+        self.assertIn([1, 2, 3, 4], answer.figures["tetrads"])
+
+    def test_the_orbits_answer(self):
+        from glm_universal.runtime import toolbox
+        answer = toolbox.run_tool("tool sextet orbits")
+        self.assertTrue(answer.ok)
+        self.assertEqual(answer.figures["orbits"], C23_ORBITS)
+        self.assertEqual(answer.figures["lengths"], [23])
+
+    def test_a_wrong_sized_subset_is_refused(self):
+        from glm_universal.runtime import toolbox
+        for bad in ("tool sextet 1,2,3", "tool sextet 1,2,3,4,5",
+                    "tool sextet 0,0,1,2", "tool sextet 22,23,24,25"):
+            answer = toolbox.run_tool(bad)
+            self.assertFalse(answer.ok, bad)
+            self.assertIn("refused", answer.text)
+
+    def test_the_english_routes_reach_it(self):
+        from glm_universal.runtime import toolbox
+        self.assertEqual(toolbox.phrase_tool("the sextet of 1,2,3,4"),
+                         "tool sextet 1,2,3,4")
+        self.assertEqual(toolbox.phrase_tool("what is the sextet atlas"),
+                         "tool sextet")
+        self.assertEqual(toolbox.phrase_tool("the sextet orbits"),
+                         "tool sextet orbits")
+
+    def test_the_report_holds_every_mark(self):
+        report = SA.atlas_report()
+        self.assertTrue(report["holds"])
+        self.assertTrue(all(report["marks"].values()))
+        self.assertEqual(report["sextets"], SEXTETS)
+        self.assertEqual(report["eio_held"], TETRADS)

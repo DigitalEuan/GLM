@@ -35,6 +35,10 @@ llvq` takes its shells from the Golay census of `reasoning/leech_shells.py`;
 seven wiring-census declarations removed because the `study` query kind's
 import of the corpus package now reaches them by the census's rule -- see
 :data:`MEASUREMENT_ONLY`).
+Last altered 10 December 2026 (the dimensions round: `tool sextet`, the Golay
+code's sextet atlas -- the census, one tetrad's class and the 77 orbits of 23,
+recomputed by `reasoning/sextet_atlas` from the code's own octads; the command
+the intake item `dimensions_aristotle`'s `glm_use` entry records).
 Last altered 10 December 2026 (the cent round: `tool compile`, the cent
 compiler on the answering path -- one relation compiled into its atomic steps,
 the implementations enumerated, the cheapest with its components and cost, the
@@ -397,6 +401,66 @@ def _law_register(arg: str) -> ToolResult:
                       f"{r['formulas_admitted']} pass the look-elsewhere test "
                       f"({', '.join(r['admitted'])})",
                       {k: v for k, v in r.items()})
+
+
+def _sextet(arg: str) -> ToolResult:
+    """The sextet atlas of the Golay code (the dimensions round).
+
+    ``tool sextet`` gives the census; ``tool sextet 1,2,3,4`` gives the class
+    of one tetrad -- its six tetrads, the five octads that carry it and its
+    profile; ``tool sextet orbits`` gives the 77 orbits of 23.  Every figure is
+    recomputed by :mod:`glm_universal.reasoning.sextet_atlas` from the tree's
+    own octads.
+    """
+    from ..reasoning import sextet_atlas as sa
+    text = arg.strip()
+    if not text:
+        report = sa.atlas_report()
+        figures = sa.census()
+        return ToolResult(
+            True, f"sextet atlas: {figures['octads']} octads; "
+            f"{figures['tetrads']} tetrads, each in {figures['octads_per_tetrad'][0]} "
+            f"octads; {figures['sextets']} classes of "
+            f"{figures['tetrads_per_sextet'][0]} tetrads; the octad profile "
+            f"{figures['profile'][0][0]} / {figures['profile'][0][1]} / "
+            f"{figures['profile'][0][2]} on every class, totalling "
+            + ", ".join(f"{k} {v}" for k, v in figures["profile_totals"].items())
+            + f"; every octad is a pair union in {figures['classes_per_octad'][0]} "
+            f"classes; Lemma EIO holds on {figures['eio_held']} of "
+            f"{figures['eio_total']} tetrads; and the 23-cycle acts as "
+            f"{figures['orbits']} orbits of {figures['orbit_lengths'][0]}. "
+            f"Name four coordinates for one class, or ask for the orbits.",
+            {"marks": dict(report["marks"]), "holds": report["holds"],
+             "sextets": figures["sextets"]})
+    if text.lower() in ("orbits", "the orbits", "orbit"):
+        found = sa.orbits()
+        lengths = sorted({len(o) for o in found})
+        return ToolResult(
+            True, f"sextet orbits: {len(found)} orbits of {lengths[0]} classes "
+            f"under the 23-cycle, on the cyclic model of the same code; no "
+            f"class is fixed, because a 23-cycle cannot preserve a tetrad of "
+            f"four points.",
+            {"orbits": len(found), "lengths": lengths})
+    numbers = [part for part in text.replace(",", " ").split() if part]
+    try:
+        points = [int(part) for part in numbers]
+    except ValueError:
+        return ToolResult(False, f"refused: {text!r} is not a list of "
+                          "coordinates; give four, as 1,2,3,4")
+    try:
+        answer = sa.class_of(points)
+    except sa.AtlasRefusal as refusal:
+        return ToolResult(False, f"refused: {refusal}")
+    tetrads = "; ".join("{" + ",".join(str(p) for p in t) + "}"
+                        for t in answer["tetrads"])
+    return ToolResult(
+        True, f"sextet of {{{','.join(str(p) for p in answer['tetrad'])} }}: the "
+        f"six tetrads are {tetrads}; the five octads that carry it are "
+        + "; ".join("{" + ",".join(str(p) for p in o) + "}"
+                    for o in answer["octads"])
+        + f"; its octad profile is {answer['profile']}.",
+        {"tetrad": answer["tetrad"], "tetrads": answer["tetrads"],
+         "octads": answer["octads"], "profile": answer["profile"]})
 
 
 def _compile(arg: str) -> ToolResult:
@@ -1873,6 +1937,12 @@ TOOLS: Tuple[Tool, ...] = (
          "cost", "derive", (),
          "studies/REGISTER_MIX_STUDY.md", _register_mix,
          takes="a lexicon row, optionally 'at' a rational temperature"),
+    Tool("sextet", "reasoning.sextet_atlas", "the sextet atlas of the Golay "
+         "code: the 1,771 classes of six tetrads, the octad profile 15 / 384 / "
+         "360, Lemma EIO on 10,626 of 10,626 tetrads, and the 77 orbits of 23 "
+         "under the 23-cycle", "derive", (),
+         "studies/SEXTET_ATLAS_STUDY.md", _sextet,
+         takes="four coordinates, 'orbits', or nothing for the census"),
     Tool("compile", "reasoning.physical_compiler", "the cent compiler: one "
          "relation compiled into its atomic steps, the physical implementations "
          "enumerated, the cheapest with its components and cost, the five "
@@ -2069,6 +2139,9 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
      r"(?:dimension )?(\d+)", "tool dimension ladder {1}"),
     (r"(?:what is |what's |give me |give )?(?:the )?dimension ladder(?: in "
      r"dimension (\d+))?", "tool dimension ladder {1}"),
+    (r"(?:what is |what's )?(?:the )?sextet (?:atlas|census)", "tool sextet"),
+    (r"(?:the )?sextet orbits", "tool sextet orbits"),
+    (r"(?:the )?sextet (?:of|holding|for) ([\d,\s]+)", "tool sextet {1}"),
     (r"compile (?:the )?(?:formula |relation )?(.+)", "tool compile {1}"),
     (r"inspect (?:the )?row (\w+) in (?:the )?(\w+) register",
      "tool inspect {1} in {2}"),

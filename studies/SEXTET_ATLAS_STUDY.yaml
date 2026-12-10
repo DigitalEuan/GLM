@@ -1,0 +1,89 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 10 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: 1,771 classes, 10,626 tetrads, 759 octads, the profile 15 / 384 / 360 on every class,
+  EIO on 10,626 of 10,626, 77 orbits of 23, and 50 of 50 tetrad queries answered with 4 of 4 wrong-sized
+  subsets refused.
+directives: []
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - reasoning/sextet_atlas.py
+  - runtime/toolbox.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: SEXTET_ATLAS_STUDY.md
+  test:
+  - test_sextet_atlas.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: SEXTET_ATLAS_STUDY
+junctions: []
+last_altered: 10 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - S1
+  - S2
+  - S3
+  - S4
+  - S5
+  - S6
+  met: []
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: 'The intake item `dimensions_aristotle` states the sextet structure of the Golay code: 1,771
+  ways to split the 24 coordinates into six tetrads, the octad profile 15 / 384 / 360, a 23-cycle acting
+  as 77 orbits of 23, and Lemma EIO. The 8 December round re-derived all of it inside a test file. What
+  does it give the machine, and can the machine be asked?'
+recomputed_by: '`glm_universal.reasoning.sextet_atlas.atlas_report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-what-was-already-taken-and-what-was-not
+  heading: 1. What was already taken, and what was not
+- anchor: 2-the-bar-declared-before-any-measurement
+  heading: 2. The bar, declared before any measurement
+- anchor: 3-what-the-machine-answers
+  heading: 3. What the machine answers
+- anchor: 4-the-measurement
+  heading: 4. The measurement
+- anchor: 5-against-the-glm
+  heading: 5. Against the GLM
+- anchor: 6-what-it-gives-the-machine
+  heading: 6. What it gives the machine
+- anchor: 7-re-running-it
+  heading: 7. Re-running it
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: The sextet atlas — the Golay code's six-way split, on the answering path
+verdict: 'It gives answers about the code''s own six-way structure, computed from the code''s octads and
+  nothing else: the census (759 octads, 10,626 tetrads each in five octads, 1,771 classes of six, the
+  profile 15 / 384 / 360 on every class, EIO on 10,626 of 10,626, 77 orbits of 23), and for any four coordinates
+  the class they belong to — its six tetrads, the five octads that carry it, and its profile. That is
+  now `tool sextet`, and it holds all six declared marks in 3.5 seconds. The derivation moved out of the
+  test into `reasoning/sextet_atlas`, so the module and the test cannot drift apart.'
+wobble_deps: []
