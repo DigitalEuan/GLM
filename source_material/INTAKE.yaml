@@ -617,10 +617,16 @@ items:
     five fidelity layers and emits a SPICE netlist; 31 JSON wheels (72 axioms, 119 cases), 22 application
     proposals, a framework and a validation report.'
   glm_gain:
-    gives: 'a cross-domain derivation: an abstract operation decomposed into atomic steps, its physical
-      implementation, and the Lean name of each step'
-    reaches: as `tool derive` and `tool cent`, whose wheels are installed provisionally
-    shows: the law marks already measured, and the open parts when the build record verifies the Lean
+    gives: 'a relation compiled: its atomic steps in order, the physical implementations enumerated
+      with the delta-sigma count, the cheapest one with its components and cost, the five fidelity
+      layers, a SPICE netlist and the certificate''s checks and gaps -- with the compiler''s own boundary
+      (a declared proposal, not a fabricated device) carried in every answer'
+    reaches: '`tool compile <formula>` on the answering path, through `cent_bridge.compile_formula`;
+      the fifteen formula wheels still answer through `tool derive`'
+    shows: '`studies/CENT_COMPILER_STUDY` §4: 5 of 5 formulas compiled with their steps ending at
+      the target, 5 of 5 cheapest-first, 5 of 5 with a real netlist, 4 of 5 with a clean certificate
+      (the square-root formula''s is partial, two gaps), 2 refusals and 2 unknown symbols caught by
+      the guard'
   disposition:
     decision: helps
     basis: The wheels are installed provisionally by the owner's decision and `tool derive` answers
@@ -631,7 +637,9 @@ items:
   studies:
   - CENT_WHEELS_STUDY
   - INTAKE_CAPABILITY_STUDY
+  - CENT_COMPILER_STUDY
   tests:
+  - tests/test_physical_compiler.py
   - item:cent test
   - item:tests/show_work.py
   - tests/test_cent_wheels.py
@@ -1046,6 +1054,194 @@ items:
       0 skipped of 9 collected'
     date: 17 November 2026
     fingerprint: sha256:8a59d3eb3614db3e182678b3539aee9ed7c9c1ae7dbdaf6e772d652f5fc35e35
+  - test: tests/test_physical_compiler.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 9 passed'
+    date: 10 December 2026
+    fingerprint: sha256:d08af528c7dc4db86409c3353342bc7893666730152301b8e14a2174faa531f7
+  - test: item:cent test
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; 73 path(s) made portable: cent_compiler/webui.py:
+      api/health -> _out, cent_compiler/webui.py: api/wheels -> _out, cent_compiler/webui.py: api/wheels
+      -> _out, cent_compiler/webui.py: api/wheels -> _out, cent_compiler/webui.py: api/concepts ->
+      _out, cent_compiler/webui.py: api/discover -> _out, cent_compiler/webui.py: api/design -> _out,
+      cent_compiler/webui.py: api/solve -> _out, cent_compiler/webui.py: api/compare -> _out, cent_compiler/webui.py:
+      api/physical -> _out, cent_compiler/webui.py: api/fabricate -> _out, cent_compiler/webui.py:
+      api/dynamics -> _out, cent_compiler/webui.py: api/report -> _out, cent_compiler/webui.py: api/eval
+      -> _out, cent_compiler/webui.py: api/report -> _out, cent_compiler/webui.py: api/eval -> _out,
+      cent_compiler/webui.py: api/solve -> _out, cent_compiler/webui.py: api/compare -> _out, cent_compiler/webui.py:
+      api/physical -> _out, cent_compiler/webui.py: api/fabricate -> _out, cent_compiler/webui.py:
+      api/dynamics -> _out, cent_compiler/webui.py: api/report -> _out, cent_compiler/webui.py: api/eval
+      -> _out, cent_compiler/webui.py: api/compare -> _out, cent_compiler/webui.py: api/physical ->
+      _out, cent_compiler/webui.py: api/fabricate -> _out, cent_compiler/webui.py: api/dynamics ->
+      _out, tests/test_webui.py: api/report -> _out, tests/test_webui.py: api/design -> _out, tests/test_webui.py:
+      api/solve -> _out, tests/test_webui.py: api/physical -> _out, tests/test_webui.py: api/fabricate
+      -> _out, tests/test_webui.py: api/dynamics -> _out, tests/test_webui.py: api/compare -> _out,
+      tests/test_webui.py: api/health -> _out, tests/test_webui.py: api/report -> _out, tests/test_webui.py:
+      files/velocity.material.json -> _out/velocity.material.json, tests/test_webui.py: files/nope.material.json
+      -> _out/nope.material.json, tests/test_webui.py: api/eval -> _out, tests/test_webui.py: api/eval
+      -> _out, tests/test_webui.py: api/eval -> _out, tests/test_webui.py: api/report -> _out, tests/test_webui.py:
+      api/report -> _out, tests/test_webui.py: api/report -> _out, tests/test_webui.py: api/nope ->
+      _out, tests/test_webui.py: api/report -> _out, tests/test_webui.py: api/wheels -> _out, tests/test_webui.py:
+      wheels/W1 -> _out, tests/test_webui.py: wheels/W38 -> _out, tests/test_webui.py: wheels/W36
+      -> _out, tests/test_webui.py: wheels/W41 -> _out, tests/test_webui.py: wheels/W26 -> _out, tests/test_webui.py:
+      wheels/W27 -> _out, tests/test_webui.py: wheels/W99 -> _out, tests/test_webui.py: api/concepts
+      -> _out, tests/test_webui.py: api/discover -> _out, tests/test_webui.py: api/design -> _out,
+      tests/test_webui.py: api/compare -> _out, tests/test_webui.py: api/compare -> _out, tests/test_webui.py:
+      api/solve -> _out, tests/test_webui.py: api/physical -> _out, tests/test_webui.py: api/physical
+      -> _out, tests/test_webui.py: api/physical -> _out, tests/test_webui.py: api/fabricate -> _out,
+      tests/test_webui.py: api/fabricate -> _out, tests/test_webui.py: api/fabricate -> _out, tests/test_webui.py:
+      api/dynamics -> _out, tests/test_webui.py: api/dynamics -> _out, tests/test_webui.py: api/dynamics
+      -> _out, tests/test_webui.py: api/dynamics -> _out, tests/test_webui.py: api/solve -> _out,
+      tests/test_webui.py: api/solve -> _out, tests/test_webui.py: api/solve -> _out'
+    date: 10 December 2026
+    fingerprint: sha256:d08af528c7dc4db86409c3353342bc7893666730152301b8e14a2174faa531f7
+  - test: item:tests/show_work.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; 73 path(s) made portable: cent_compiler/webui.py:
+      api/health -> _out, cent_compiler/webui.py: api/wheels -> _out, cent_compiler/webui.py: api/wheels
+      -> _out, cent_compiler/webui.py: api/wheels -> _out, cent_compiler/webui.py: api/concepts ->
+      _out, cent_compiler/webui.py: api/discover -> _out, cent_compiler/webui.py: api/design -> _out,
+      cent_compiler/webui.py: api/solve -> _out, cent_compiler/webui.py: api/compare -> _out, cent_compiler/webui.py:
+      api/physical -> _out, cent_compiler/webui.py: api/fabricate -> _out, cent_compiler/webui.py:
+      api/dynamics -> _out, cent_compiler/webui.py: api/report -> _out, cent_compiler/webui.py: api/eval
+      -> _out, cent_compiler/webui.py: api/report -> _out, cent_compiler/webui.py: api/eval -> _out,
+      cent_compiler/webui.py: api/solve -> _out, cent_compiler/webui.py: api/compare -> _out, cent_compiler/webui.py:
+      api/physical -> _out, cent_compiler/webui.py: api/fabricate -> _out, cent_compiler/webui.py:
+      api/dynamics -> _out, cent_compiler/webui.py: api/report -> _out, cent_compiler/webui.py: api/eval
+      -> _out, cent_compiler/webui.py: api/compare -> _out, cent_compiler/webui.py: api/physical ->
+      _out, cent_compiler/webui.py: api/fabricate -> _out, cent_compiler/webui.py: api/dynamics ->
+      _out, tests/test_webui.py: api/report -> _out, tests/test_webui.py: api/design -> _out, tests/test_webui.py:
+      api/solve -> _out, tests/test_webui.py: api/physical -> _out, tests/test_webui.py: api/fabricate
+      -> _out, tests/test_webui.py: api/dynamics -> _out, tests/test_webui.py: api/compare -> _out,
+      tests/test_webui.py: api/health -> _out, tests/test_webui.py: api/report -> _out, tests/test_webui.py:
+      files/velocity.material.json -> _out/velocity.material.json, tests/test_webui.py: files/nope.material.json
+      -> _out/nope.material.json, tests/test_webui.py: api/eval -> _out, tests/test_webui.py: api/eval
+      -> _out, tests/test_webui.py: api/eval -> _out, tests/test_webui.py: api/report -> _out, tests/test_webui.py:
+      api/report -> _out, tests/test_webui.py: api/report -> _out, tests/test_webui.py: api/nope ->
+      _out, tests/test_webui.py: api/report -> _out, tests/test_webui.py: api/wheels -> _out, tests/test_webui.py:
+      wheels/W1 -> _out, tests/test_webui.py: wheels/W38 -> _out, tests/test_webui.py: wheels/W36
+      -> _out, tests/test_webui.py: wheels/W41 -> _out, tests/test_webui.py: wheels/W26 -> _out, tests/test_webui.py:
+      wheels/W27 -> _out, tests/test_webui.py: wheels/W99 -> _out, tests/test_webui.py: api/concepts
+      -> _out, tests/test_webui.py: api/discover -> _out, tests/test_webui.py: api/design -> _out,
+      tests/test_webui.py: api/compare -> _out, tests/test_webui.py: api/compare -> _out, tests/test_webui.py:
+      api/solve -> _out, tests/test_webui.py: api/physical -> _out, tests/test_webui.py: api/physical
+      -> _out, tests/test_webui.py: api/physical -> _out, tests/test_webui.py: api/fabricate -> _out,
+      tests/test_webui.py: api/fabricate -> _out, tests/test_webui.py: api/fabricate -> _out, tests/test_webui.py:
+      api/dynamics -> _out, tests/test_webui.py: api/dynamics -> _out, tests/test_webui.py: api/dynamics
+      -> _out, tests/test_webui.py: api/dynamics -> _out, tests/test_webui.py: api/solve -> _out,
+      tests/test_webui.py: api/solve -> _out, tests/test_webui.py: api/solve -> _out'
+    date: 10 December 2026
+    fingerprint: sha256:d08af528c7dc4db86409c3353342bc7893666730152301b8e14a2174faa531f7
+  - test: tests/test_cent_wheels.py
+    result: fail
+    detail: 'failed (exit 1): a test failed (pytest); 1 failed, 36 passed'
+    date: 10 December 2026
+    fingerprint: sha256:d08af528c7dc4db86409c3353342bc7893666730152301b8e14a2174faa531f7
+  - test: tests/test_wheels.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 34 passed'
+    date: 10 December 2026
+    fingerprint: sha256:d08af528c7dc4db86409c3353342bc7893666730152301b8e14a2174faa531f7
+  - test: tests/test_derive_query.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 9 passed'
+    date: 10 December 2026
+    fingerprint: sha256:d08af528c7dc4db86409c3353342bc7893666730152301b8e14a2174faa531f7
+  - test: tests/test_physical_compiler.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 9 passed'
+    date: 10 December 2026
+    fingerprint: sha256:d08af528c7dc4db86409c3353342bc7893666730152301b8e14a2174faa531f7
+  - test: item:cent test
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; 73 path(s) made portable: cent_compiler/webui.py:
+      api/health -> _out, cent_compiler/webui.py: api/wheels -> _out, cent_compiler/webui.py: api/wheels
+      -> _out, cent_compiler/webui.py: api/wheels -> _out, cent_compiler/webui.py: api/concepts ->
+      _out, cent_compiler/webui.py: api/discover -> _out, cent_compiler/webui.py: api/design -> _out,
+      cent_compiler/webui.py: api/solve -> _out, cent_compiler/webui.py: api/compare -> _out, cent_compiler/webui.py:
+      api/physical -> _out, cent_compiler/webui.py: api/fabricate -> _out, cent_compiler/webui.py:
+      api/dynamics -> _out, cent_compiler/webui.py: api/report -> _out, cent_compiler/webui.py: api/eval
+      -> _out, cent_compiler/webui.py: api/report -> _out, cent_compiler/webui.py: api/eval -> _out,
+      cent_compiler/webui.py: api/solve -> _out, cent_compiler/webui.py: api/compare -> _out, cent_compiler/webui.py:
+      api/physical -> _out, cent_compiler/webui.py: api/fabricate -> _out, cent_compiler/webui.py:
+      api/dynamics -> _out, cent_compiler/webui.py: api/report -> _out, cent_compiler/webui.py: api/eval
+      -> _out, cent_compiler/webui.py: api/compare -> _out, cent_compiler/webui.py: api/physical ->
+      _out, cent_compiler/webui.py: api/fabricate -> _out, cent_compiler/webui.py: api/dynamics ->
+      _out, tests/test_webui.py: api/report -> _out, tests/test_webui.py: api/design -> _out, tests/test_webui.py:
+      api/solve -> _out, tests/test_webui.py: api/physical -> _out, tests/test_webui.py: api/fabricate
+      -> _out, tests/test_webui.py: api/dynamics -> _out, tests/test_webui.py: api/compare -> _out,
+      tests/test_webui.py: api/health -> _out, tests/test_webui.py: api/report -> _out, tests/test_webui.py:
+      files/velocity.material.json -> _out/velocity.material.json, tests/test_webui.py: files/nope.material.json
+      -> _out/nope.material.json, tests/test_webui.py: api/eval -> _out, tests/test_webui.py: api/eval
+      -> _out, tests/test_webui.py: api/eval -> _out, tests/test_webui.py: api/report -> _out, tests/test_webui.py:
+      api/report -> _out, tests/test_webui.py: api/report -> _out, tests/test_webui.py: api/nope ->
+      _out, tests/test_webui.py: api/report -> _out, tests/test_webui.py: api/wheels -> _out, tests/test_webui.py:
+      wheels/W1 -> _out, tests/test_webui.py: wheels/W38 -> _out, tests/test_webui.py: wheels/W36
+      -> _out, tests/test_webui.py: wheels/W41 -> _out, tests/test_webui.py: wheels/W26 -> _out, tests/test_webui.py:
+      wheels/W27 -> _out, tests/test_webui.py: wheels/W99 -> _out, tests/test_webui.py: api/concepts
+      -> _out, tests/test_webui.py: api/discover -> _out, tests/test_webui.py: api/design -> _out,
+      tests/test_webui.py: api/compare -> _out, tests/test_webui.py: api/compare -> _out, tests/test_webui.py:
+      api/solve -> _out, tests/test_webui.py: api/physical -> _out, tests/test_webui.py: api/physical
+      -> _out, tests/test_webui.py: api/physical -> _out, tests/test_webui.py: api/fabricate -> _out,
+      tests/test_webui.py: api/fabricate -> _out, tests/test_webui.py: api/fabricate -> _out, tests/test_webui.py:
+      api/dynamics -> _out, tests/test_webui.py: api/dynamics -> _out, tests/test_webui.py: api/dynamics
+      -> _out, tests/test_webui.py: api/dynamics -> _out, tests/test_webui.py: api/solve -> _out,
+      tests/test_webui.py: api/solve -> _out, tests/test_webui.py: api/solve -> _out'
+    date: 10 December 2026
+    fingerprint: sha256:d08af528c7dc4db86409c3353342bc7893666730152301b8e14a2174faa531f7
+  - test: item:tests/show_work.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; 73 path(s) made portable: cent_compiler/webui.py:
+      api/health -> _out, cent_compiler/webui.py: api/wheels -> _out, cent_compiler/webui.py: api/wheels
+      -> _out, cent_compiler/webui.py: api/wheels -> _out, cent_compiler/webui.py: api/concepts ->
+      _out, cent_compiler/webui.py: api/discover -> _out, cent_compiler/webui.py: api/design -> _out,
+      cent_compiler/webui.py: api/solve -> _out, cent_compiler/webui.py: api/compare -> _out, cent_compiler/webui.py:
+      api/physical -> _out, cent_compiler/webui.py: api/fabricate -> _out, cent_compiler/webui.py:
+      api/dynamics -> _out, cent_compiler/webui.py: api/report -> _out, cent_compiler/webui.py: api/eval
+      -> _out, cent_compiler/webui.py: api/report -> _out, cent_compiler/webui.py: api/eval -> _out,
+      cent_compiler/webui.py: api/solve -> _out, cent_compiler/webui.py: api/compare -> _out, cent_compiler/webui.py:
+      api/physical -> _out, cent_compiler/webui.py: api/fabricate -> _out, cent_compiler/webui.py:
+      api/dynamics -> _out, cent_compiler/webui.py: api/report -> _out, cent_compiler/webui.py: api/eval
+      -> _out, cent_compiler/webui.py: api/compare -> _out, cent_compiler/webui.py: api/physical ->
+      _out, cent_compiler/webui.py: api/fabricate -> _out, cent_compiler/webui.py: api/dynamics ->
+      _out, tests/test_webui.py: api/report -> _out, tests/test_webui.py: api/design -> _out, tests/test_webui.py:
+      api/solve -> _out, tests/test_webui.py: api/physical -> _out, tests/test_webui.py: api/fabricate
+      -> _out, tests/test_webui.py: api/dynamics -> _out, tests/test_webui.py: api/compare -> _out,
+      tests/test_webui.py: api/health -> _out, tests/test_webui.py: api/report -> _out, tests/test_webui.py:
+      files/velocity.material.json -> _out/velocity.material.json, tests/test_webui.py: files/nope.material.json
+      -> _out/nope.material.json, tests/test_webui.py: api/eval -> _out, tests/test_webui.py: api/eval
+      -> _out, tests/test_webui.py: api/eval -> _out, tests/test_webui.py: api/report -> _out, tests/test_webui.py:
+      api/report -> _out, tests/test_webui.py: api/report -> _out, tests/test_webui.py: api/nope ->
+      _out, tests/test_webui.py: api/report -> _out, tests/test_webui.py: api/wheels -> _out, tests/test_webui.py:
+      wheels/W1 -> _out, tests/test_webui.py: wheels/W38 -> _out, tests/test_webui.py: wheels/W36
+      -> _out, tests/test_webui.py: wheels/W41 -> _out, tests/test_webui.py: wheels/W26 -> _out, tests/test_webui.py:
+      wheels/W27 -> _out, tests/test_webui.py: wheels/W99 -> _out, tests/test_webui.py: api/concepts
+      -> _out, tests/test_webui.py: api/discover -> _out, tests/test_webui.py: api/design -> _out,
+      tests/test_webui.py: api/compare -> _out, tests/test_webui.py: api/compare -> _out, tests/test_webui.py:
+      api/solve -> _out, tests/test_webui.py: api/physical -> _out, tests/test_webui.py: api/physical
+      -> _out, tests/test_webui.py: api/physical -> _out, tests/test_webui.py: api/fabricate -> _out,
+      tests/test_webui.py: api/fabricate -> _out, tests/test_webui.py: api/fabricate -> _out, tests/test_webui.py:
+      api/dynamics -> _out, tests/test_webui.py: api/dynamics -> _out, tests/test_webui.py: api/dynamics
+      -> _out, tests/test_webui.py: api/dynamics -> _out, tests/test_webui.py: api/solve -> _out,
+      tests/test_webui.py: api/solve -> _out, tests/test_webui.py: api/solve -> _out'
+    date: 10 December 2026
+    fingerprint: sha256:d08af528c7dc4db86409c3353342bc7893666730152301b8e14a2174faa531f7
+  - test: tests/test_cent_wheels.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 37 passed'
+    date: 10 December 2026
+    fingerprint: sha256:d08af528c7dc4db86409c3353342bc7893666730152301b8e14a2174faa531f7
+  - test: tests/test_wheels.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 34 passed'
+    date: 10 December 2026
+    fingerprint: sha256:d08af528c7dc4db86409c3353342bc7893666730152301b8e14a2174faa531f7
+  - test: tests/test_derive_query.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 9 passed'
+    date: 10 December 2026
+    fingerprint: sha256:d08af528c7dc4db86409c3353342bc7893666730152301b8e14a2174faa531f7
   lean:
   - Wheels/CentWheels
   - IntakeChecks/Derivability
@@ -1082,6 +1278,17 @@ items:
     refused; 5 supplied axioms fail at SI7 (W22 axiom 2, W25 axioms 1-2 and W35 axioms 1-2), 0 absorbed;
     W22-03 settled not derivable; 16 of 17 marks met or reported, E2 not met (the supplied W4 also
     omits the repository case W4-M1)'
+  glm_use:
+    command: .venv/bin/python src/GLM.py -q "compile velocity = (2 * energy / mass)^(1/2)"
+    date: 10 December 2026
+    shows: 'the compiler on the answering path: 3 atomic steps, 40 implementations (10 delta-sigma),
+      the cheapest at cost 9, a 20-line netlist ending .END, and the certificate''s two gaps named'
+    status: pass
+    output: 'ANSWER  compile velocity = (2 * energy / mass)^(1/2): the steps are scale(energy, 2/1)
+      -> _scale1 ; div(_scale1, mass) -> _div2 ; sqrt(_div2) -> velocity (3 of them: 1 atomic, 2 composite);
+      40 implementations, 10 delta-sigma; the cheapest is rank 1, electrical/temporal, cost 9, from
+      resistor divider, op-amp + multiplier in feedback (a/b), op-amp + analog multiplier in feedback
+      loop; fidelity ideal'
   acceptance:
     study: CENT_WHEELS_STUDY
     criterion: A supplied formula wheel (W16–W42) is absorbed when, after rule R, it has at least
@@ -1108,6 +1315,18 @@ items:
     decision: accept
     date: 31 October 2026
   parts:
+  - part: the compiler on the answering path
+    status: absorbed
+    studies:
+    - CENT_COMPILER_STUDY
+    absorbed_into:
+    - reasoning/physical_compiler
+    - cent_bridge
+    - runtime/toolbox
+    note: '`tool compile` compiles one relation through the supplied compiler: the atomic steps, the
+      implementations enumerated, the cheapest proposal, the five fidelity layers, the netlist and
+      the certificate with its gaps; the compiler runs as supplied and needs numpy (its own requirements),
+      installed in this checkout on 10 December 2026.'
   - part: wheels/W16.json ... W42.json, wheels/index.json (the new formula wheels W16-W29, W32-W34,
       W36-W42)
     status: absorbed
@@ -1253,15 +1472,20 @@ items:
       so the span statement is over Q for exponents as well
     - 'W22-03 (diffusion_coefficient = diffusion_flux / concentration_gradient): settle whether it
       is derivable; the engine says no, the wheel says yes'
-  last_action: '17 November 2026: tests run again: 5 of 5 passed'
-  next_step: 'owner: run scripts/rebuild_lean.sh; when its build record verifies the Lean files, `python3
-    -m glm_universal.intake confirm-build cent_compiler_v12`; the open part(s) (cent, cent_compiler/*.py
-    (the compiler: grammar, pattern matcher, substrate library, cost function, isomorphism gate, hypothesis
-    bridge, simulators, delta-sigma, its own wheel copies) and tests/ (test_all.py, show_work.py,
-    test_applications.py, extract_wheels.py, generate_new_wheels.py), cent_compiler/spice_emitter.py
-    and examples/*.cir (the SPICE emission, 22 netlists), applications/proposal_01 ... proposal_22
-    (the 22 application proposals), expansion/, CENT_FRAMEWORK.md, VALIDATION_REPORT.md, README.md,
-    examples/demo_output.txt (notes and reports)) stay open: measure them or close them'
+  last_action: '10 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "compile velocity =
+    (2 * energy / mass)^(1/2)" -- the compiler on the answering path: 3 atomic steps, 40 implementations
+    (10 delta-sigma), the cheapest at cost 9, a 20-line netlist ending .END, and the certificate''s
+    two gaps named'
+  next_step: 'the compiler is on the answering path (`tool compile`, 10 December 2026), and its two
+    certificate gaps are the compiler''s own open work; owner: run scripts/rebuild_lean.sh; when its
+    build record verifies the Lean files, `python3 -m glm_universal.intake confirm-build cent_compiler_v12`;
+    the open part(s) (cent, cent_compiler/*.py (the compiler: grammar, pattern matcher, substrate
+    library, cost function, isomorphism gate, hypothesis bridge, simulators, delta-sigma, its own
+    wheel copies) and tests/ (test_all.py, show_work.py, test_applications.py, extract_wheels.py,
+    generate_new_wheels.py), cent_compiler/spice_emitter.py and examples/*.cir (the SPICE emission,
+    22 netlists), applications/proposal_01 ... proposal_22 (the 22 application proposals), expansion/,
+    CENT_FRAMEWORK.md, VALIDATION_REPORT.md, README.md, examples/demo_output.txt (notes and reports))
+    stay open: measure them or close them'
 - id: conversation_experiment
   path: done/conversation_experiment
   kind: code

@@ -170,6 +170,9 @@ class TestTheToolbox(unittest.TestCase):
                                    # dial promoted out of the sandbox; and tool
                                    # inspect, the vision item's self-inspection.
                                    "register_mix", "substrate_inspection",
+                                   # 10 December 2026: tool compile, the cent
+                                   # compiler on the answering path.
+                                   "physical_compiler",
                                    # Phase 186: tool rule30 and tool
                                    # conjecture (the Rule 30 study's
                                    # hypothesis engine) and tool derive

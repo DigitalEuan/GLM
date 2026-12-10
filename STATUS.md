@@ -13,6 +13,15 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 10 December 2026 (the cent round: `cent_compiler_v12` taken the
+rest of the way -- the compiler promoted as `tool compile` with its bar
+declared before the run and six of seven marks held
+(`studies/CENT_COMPILER_STUDY.md`; the seventh fails because the compiler's own
+certificate is partial on the square-root formula), its `glm_use` recorded from
+`GLM.py -q`, and two repairs: `.venv` skipped by the corpus walk, and
+`Wheels/CentWheels.lean` regenerated from its generator after three lines had
+drifted).*
+
 *Last altered 10 December 2026 (the vision round: `glm_vision_experiments_v14`
 taken the rest of the way -- the self-inspection half promoted as `tool inspect`
 with its bar declared before the run and all five marks held

@@ -83,14 +83,21 @@ def _run(command: Sequence[str], *, timeout: int) -> Dict[str, Any]:
         raise CentError(f"cent {' '.join(command)} could not be run: {exc}") from exc
     if completed.returncode != 0:
         detail = (completed.stderr or "").strip().splitlines()
+        #  The compiler's *first* line is its reason ("parse: invalid
+        #  syntax ..."); the last is the usage example.
         raise CentError(
             f"cent {' '.join(command)} failed with exit {completed.returncode}: "
-            f"{detail[-1] if detail else 'no stderr'}"
+            f"{detail[0] if detail else 'no stderr'}"
         )
     try:
         payload = json.loads(completed.stdout)
     except json.JSONDecodeError as exc:
-        raise CentError(f"cent {' '.join(command)} did not return JSON") from exc
+        #  The compiler answers a malformed input in prose even under
+        #  `--json`; its first line is the reason, and it is passed on.
+        lines = (completed.stdout or completed.stderr or "").strip().splitlines()
+        reason = lines[0] if lines else "no output"
+        raise CentError(
+            f"cent {' '.join(command)} did not return JSON: {reason}") from exc
     if not isinstance(payload, dict):
         raise CentError(f"cent {' '.join(command)} returned {type(payload).__name__}, not an object")
     return payload
@@ -125,6 +132,27 @@ def propose(operation: str, *, target: str = "glm-reference", top: int = 3,
     if trial:
         command.append("--trial")
     return _run(command, timeout=timeout)
+
+
+def compile_formula(formula: str, *, top: int = 6,
+                    timeout: int = 180) -> Dict[str, Any]:
+    """Compile one formula through the whole pipeline (``cent compile``).
+
+    Returns the compiler's ``cent-compile/1`` payload: the GBP DAG of atomic
+    steps, the DC enumeration of physical implementations, the cost ranking,
+    the five-layer fidelity trace, the netlist and the output certificate.
+    Every ranked implementation is a *declared proposal*; the payload says so
+    in its own boundary block, and :mod:`glm_universal.reasoning.
+    physical_compiler` passes that on rather than dropping it.
+    """
+    payload = _run(["compile", formula, "--top", str(int(top))], timeout=timeout)
+    if payload.get("schema") != "cent-compile/1":
+        raise CentError(
+            f"cent compile returned schema {payload.get('schema')!r}, not cent-compile/1")
+    if not payload.get("ok"):
+        raise CentError(f"cent compile refused {formula!r}: "
+                        f"{payload.get('error') or payload.get('notes') or 'no reason given'}")
+    return payload
 
 
 def originate(*, search: str = "analogies", timeout: int = 180) -> Dict[str, Any]:

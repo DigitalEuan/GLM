@@ -6,22 +6,56 @@
 know to carry the round on?
 
 **Verdict.** The documents check is locked by the owner, so no pass of it is
-claimed here. The vision item's self-inspection is promoted as `tool inspect`
-and holds all five declared marks — 149 of 149 lexicon rows well formed, the
-geometry exact on 149 by a second path, the nearest three right on 149, 2
-refusals by name, and a perturbed carrier moving the answer — and no lexicon
-row is a decodable meaning. Its grid half is not promoted: the ARC puzzles are
-not here. The round also found and repaired a reader defect: both new readers
-read rational carriers through `int()`, so the attention figures were re-taken.
+claimed here. The cent compiler is on the answering path as `tool compile` and
+holds six of the seven declared marks: 5 of 5 formulas compiled with their
+steps ending at the target, 5 of 5 with the cheapest proposal first, 5 of 5
+with a real netlist, and 4 of 5 with a clean certificate. The seventh fails
+because the compiler's own certificate is partial on the square-root formula,
+and the answer names the two gaps. The compiler also accepts any symbol as a
+quantity, so the tool adds the guard the compiler lacks.
 
-**Deciding figure.** 149 of 149 rows well formed, 149 exact, 149 nearest
-right, 0 of 149 decodable as a meaning, and 2 refusals, with 10 tests passing.
+**Deciding figure.** 5 of 5, 5 of 5, 5 of 5, 4 of 5, 2 refusals and 2 unknown
+symbols caught, with 9 tests passing.
 
-**Recomputed by.** `glm_universal.reasoning.substrate_inspection.inspection_report`
+**Recomputed by.** `glm_universal.reasoning.physical_compiler.compile_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict
 and the figure above are grounded in the body below, and
 `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+## The cent round — the compiler on the answering path
+
+The owner's reading was right: the item was partly taken. Fifteen formula
+wheels answer through `tool derive`, and `cent_bridge` already reached the
+compiler's `discover`, `propose` and `originate`. What was not on the answering
+path is the compiler's central act — compile a relation — and that is now
+`tool compile`.
+
+One relation, as the machine answers it: `scale`, `div`, `sqrt` as the atomic
+steps; 40 implementations, 10 of them delta-sigma; the cheapest at cost 9 from
+three components; five fidelity layers, all pass; a 20-line netlist ending
+`.END`; and the certificate `partial` with two gaps named. The compiler's own
+sentence travels with every answer: a declared proposal, not a fabricated or
+measured device.
+
+The bar was declared before the run (`studies/CENT_COMPILER_STUDY.md` §2, seven
+marks) and six held: 5 of 5 formulas compiled with their steps ending at the
+target, 5 of 5 cheapest-first, 5 of 5 with a real netlist, 5 of 5 with
+consistent counts, two identical runs, and 2 refusals. The seventh fails on
+purpose: the square-root formula's certificate is partial, so 4 of 5 are clean,
+and the answer names the gaps instead of hiding them.
+
+The compiler accepts any symbol as a quantity — measured: it compiled
+`nonsense` before the guard existed — so the tool refuses a symbol that is not
+one of the GLM's 149 quantities. That guard is the tool's, not the compiler's,
+and the study says so.
+
+**Two repairs the round forced.** `numpy` (the item's own requirement) put
+three licence files under `.venv/` into the corpus walk, so `.venv` is now a
+skipped directory; and `Wheels/CentWheels.lean` had drifted from its generator
+on three lines (`simp` where the generator emits `norm_num`), so the file was
+regenerated and its 37 tests pass — the owner's build record is what confirms
+those lines compile.
 
 ## The vision round — the machine looks at its own substrate
 

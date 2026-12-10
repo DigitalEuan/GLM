@@ -35,6 +35,12 @@ llvq` takes its shells from the Golay census of `reasoning/leech_shells.py`;
 seven wiring-census declarations removed because the `study` query kind's
 import of the corpus package now reaches them by the census's rule -- see
 :data:`MEASUREMENT_ONLY`).
+Last altered 10 December 2026 (the cent round: `tool compile`, the cent
+compiler on the answering path -- one relation compiled into its atomic steps,
+the implementations enumerated, the cheapest with its components and cost, the
+five fidelity layers, the SPICE netlist and the certificate with its gaps, with
+the compiler's boundary carried in the answer; the command the intake item
+`cent_compiler_v12`'s `glm_use` entry records).
 Last altered 10 December 2026 (the vision round: `tool inspect`, the self-
 inspection of `glm_vision_experiments_v14` -- one register row's carrier, decode
 verdict, exact squared length, nearest three and operations, or a constructed
@@ -391,6 +397,58 @@ def _law_register(arg: str) -> ToolResult:
                       f"{r['formulas_admitted']} pass the look-elsewhere test "
                       f"({', '.join(r['admitted'])})",
                       {k: v for k, v in r.items()})
+
+
+def _compile(arg: str) -> ToolResult:
+    """The cent compiler on the answering path (the cent round).
+
+    ``tool compile <formula>`` compiles one relation through the supplied
+    compiler: its atomic steps, the implementations enumerated, the cheapest
+    one with its components and cost, the fidelity layers, the SPICE netlist
+    and the certificate's checks and gaps.  A symbol that is not a quantity
+    the GLM knows is refused here, because the compiler would take it as one.
+    """
+    from ..reasoning import physical_compiler as pc
+    text = arg.strip()
+    if not text:
+        report = pc.compile_report()
+        return ToolResult(
+            True, f"compile: {report['compiled']} of {len(report['formulas'])} "
+            f"declared formulas compiled, the steps ending at the target on "
+            f"{report['ends_at_target']}, the top proposal cheapest on "
+            f"{report['cheapest_first']}, a real netlist on "
+            f"{report['netlist_real']}, a clean certificate on "
+            f"{report['certificate_clean']}, {report['refused']} refusals, and "
+            f"the guard refusing {report['guarded']} unknown symbols. Name a "
+            "formula to compile it.",
+            {"marks": dict(report["marks"]), "holds": report["holds"]})
+    try:
+        answer = pc.explain(text)
+    except pc.CompilerRefusal as refusal:
+        return ToolResult(False, f"refused: {refusal}")
+    top = answer["top"]
+    layers = ", ".join(f"{name} {status}" for name, status in answer["fidelity"])
+    gaps = answer["certificate"]["gaps"]
+    boundary = answer["boundary"].get("claim") or "a declared proposal"
+    return ToolResult(
+        True, f"compile {answer['relation']}: the steps are {answer['steps']} "
+        f"({answer['step_count']} of them: {answer['atomic']} atomic, "
+        f"{answer['composite']} composite); {answer['implementations']} "
+        f"implementations, {answer['delta_sigma']} delta-sigma; the cheapest is "
+        f"rank {top['rank']}, {top['domain']}/{top['carrier']}, cost {top['cost']}, "
+        f"from {', '.join(top['components'])}; fidelity {layers}; the netlist is "
+        f"{answer['netlist']['template']} ({answer['netlist']['status']}), "
+        f"{answer['netlist']['lines']} lines and {answer['netlist']['elements']} "
+        f"elements, ending .END; the certificate is "
+        f"{answer['certificate']['status']}"
+        + (f" with gaps {', '.join(gaps)}" if gaps else " with no gaps")
+        + f". {boundary}",
+        {"target": answer["target"], "steps": answer["step_count"],
+         "implementations": answer["implementations"],
+         "delta_sigma": answer["delta_sigma"], "top_cost": top["cost"],
+         "netlist_elements": answer["netlist"]["elements"],
+         "certificate": answer["certificate"]["status"],
+         "gaps": list(gaps)})
 
 
 def _inspect(arg: str) -> ToolResult:
@@ -1815,6 +1873,12 @@ TOOLS: Tuple[Tool, ...] = (
          "cost", "derive", (),
          "studies/REGISTER_MIX_STUDY.md", _register_mix,
          takes="a lexicon row, optionally 'at' a rational temperature"),
+    Tool("compile", "reasoning.physical_compiler", "the cent compiler: one "
+         "relation compiled into its atomic steps, the physical implementations "
+         "enumerated, the cheapest with its components and cost, the five "
+         "fidelity layers, a SPICE netlist and the certificate's checks and gaps",
+         "derive", (), "studies/CENT_COMPILER_STUDY.md", _compile,
+         takes="a relation, as 'velocity = (2 * energy / mass)^(1/2)'"),
     Tool("inspect", "reasoning.substrate_inspection", "the GLM looking at its "
          "own substrate: a register row's carrier, kind index, decode verdict, "
          "exact squared length, nearest three rows and the operations that "
@@ -2005,6 +2069,7 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
      r"(?:dimension )?(\d+)", "tool dimension ladder {1}"),
     (r"(?:what is |what's |give me |give )?(?:the )?dimension ladder(?: in "
      r"dimension (\d+))?", "tool dimension ladder {1}"),
+    (r"compile (?:the )?(?:formula |relation )?(.+)", "tool compile {1}"),
     (r"inspect (?:the )?row (\w+) in (?:the )?(\w+) register",
      "tool inspect {1} in {2}"),
     (r"inspect (?:the )?row (\w+)", "tool inspect {1}"),

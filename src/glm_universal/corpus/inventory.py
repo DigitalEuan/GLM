@@ -87,6 +87,10 @@ REPOSITORY_ROOT = _HERE.parent.parent.parent.parent
 SKIP_DIRECTORIES = frozenset({
     ".git", ".lake", ".pytest_cache", "__pycache__", "node_modules",
     "source_material", "lake-packages", ".ipynb_checkpoints",
+    #  The virtual environment is installed, not written: a package's own
+    #  licence files are not documents of this system.  Added 10 December 2026
+    #  when the cent compiler's `numpy` brought three of them into the walk.
+    ".venv",
 })
 
 #: Root-level working notes rewritten between sessions; never part of the
