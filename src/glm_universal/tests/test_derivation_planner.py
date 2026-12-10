@@ -1,0 +1,146 @@
+"""The typed derivation planner over the thirty pre-registered tasks.
+
+Created 10 December 2026 (the roadmap round, P3).  The marks are those of
+``studies/DERIVATION_PLANNER_STUDY.md`` §2, declared before the module was
+written; the answer key is ``reasoning.derivation_tasks``, which was declared
+on 9 December and is not touched here.
+"""
+
+from __future__ import annotations
+
+from fractions import Fraction
+
+import pytest
+
+from glm_universal.reasoning import derivation_planner as dp
+from glm_universal.reasoning import derivation_tasks as dt
+from glm_universal.runtime.toolbox import phrase_tool, run_tool
+
+
+def _task(task_id: str):
+    return next(t for t in dt.TASKS if t.id == task_id)
+
+
+def _run(task_id: str):
+    task = _task(task_id)
+    if task.kind == "solvable" and dp._asked_law(task.question) == "fraction":
+        return dp._fraction_row(task)
+    return dp.plan_task(task)
+
+
+class TestTheAnswers:
+    def test_the_six_solvable_answers_are_the_keys(self):
+        for task_id, answer in (("S1", "6 m/s"), ("S2", "8 g/cm^3"),
+                                ("S3", "2500 m"), ("S4", "1.6 m"),
+                                ("S5", "18 g/mol"), ("S6", "8/9")):
+            got = _run(task_id)
+            assert got["ok"], task_id
+            assert got["answer"] == answer, task_id
+
+    def test_the_answer_carries_its_plan(self):
+        got = _run("S1")
+        assert got["plan"] == ["read distance", "read time", "divide distance by time"]
+        assert got["law"] == "speed"
+
+    def test_a_composed_answer_is_not_in_the_premises(self):
+        #  S2's answer is not any premise's value; it is divided out.
+        got = _run("S2")
+        assert got["value"] == "8"
+        assert "8" not in [value for _n, value, _u, _s in _task("S2").premises]
+
+
+class TestTheRefusals:
+    def test_every_control_is_refused_at_its_own_precondition(self):
+        for task in dt.TASKS:
+            if task.kind == "solvable":
+                continue
+            got = _run(task.id)
+            assert not got["ok"], task.id
+            assert got["precondition"] == dp.KIND_TO_PRECONDITION[task.kind], task.id
+            assert dp._names(str(got["witness"]), task.first_unmet), task.id
+
+    def test_a_hole_is_named_before_a_mixed_unit(self):
+        #  M4 has a hole and three units; the hole is the first unmet.
+        got = _run("M4")
+        assert got["precondition"] == "data"
+        assert got["witness"] == "height b"
+
+    def test_a_wrong_law_is_quoted(self):
+        got = _run("L1")
+        assert got["precondition"] == "law"
+        assert "speed = distance / time" in got["text"]
+
+    def test_the_asked_quantity_is_read_before_the_named_law(self):
+        #  L3 asks for metres and names the molar mass law; the law is wrong,
+        #  and reading the tail as the asked quantity would have hidden that.
+        got = _run("L3")
+        assert got["precondition"] == "law"
+        assert got["witness"] == "molar mass = sum of element masses"
+
+    def test_a_law_without_its_subject_is_refused(self):
+        got = _run("L6")
+        assert got["precondition"] == "law"
+        assert got["witness"] == "the mass fraction law"
+
+
+class TestTheRendering:
+    def test_an_integer(self):
+        assert dp.render(Fraction(6)) == "6"
+
+    def test_a_terminating_decimal_loses_its_trailing_zeros(self):
+        assert dp.render(Fraction(8, 5)) == "1.6"
+        assert dp.render(Fraction(5, 2)) == "2.5"
+
+    def test_a_repeating_value_stays_a_fraction(self):
+        assert dp.render(Fraction(8, 9)) == "8/9"
+
+    def test_a_negative_terminating_value(self):
+        assert dp.render(Fraction(-1, 4)) == "-0.25"
+
+
+class TestTheTool:
+    def test_the_census_names_the_marks(self):
+        got = run_tool("tool plan")
+        assert got.ok
+        assert "30 pre-registered" in got.text
+        assert "3 of 3 marks" in got.text
+
+    def test_one_task_answers_with_its_steps(self):
+        got = run_tool("tool plan S3")
+        assert got.ok
+        assert "2500 m" in got.text
+        assert "read length -> read factor -> multiply" in got.text
+
+    def test_one_task_refuses_with_its_precondition(self):
+        got = run_tool("tool plan W2")
+        assert got.ok
+        assert "Refused at the unit precondition" in got.text
+        assert "kg" in got.text
+
+    def test_an_unknown_task_is_refused(self):
+        got = run_tool("tool plan ZZ")
+        assert not got.ok
+        assert "no task named" in got.text
+
+    def test_the_sentence_routes_reach_the_tool(self):
+        assert phrase_tool("run derivation task S1") == "tool plan S1"
+        assert phrase_tool("derivation task M4") == "tool plan M4"
+        assert phrase_tool("what does the derivation plan say for S4") == "tool plan S4"
+
+
+class TestTheMarks:
+    def test_the_report_holds_all_three(self):
+        report = dp.planner_report()
+        assert report["holds"], [m for m in report["marks"] if not m["holds"]]
+        assert report["held"] == 3
+
+    def test_no_float_on_the_path(self):
+        from glm_universal.reasoning import exactness
+        import pathlib
+        sites = exactness.module_float_sites(pathlib.Path(dp.__file__))
+        assert not sites
+
+    def test_the_answer_key_is_untouched(self):
+        #  The planner reads the tasks; it does not define its own key.
+        assert dt.check() == ()
+        assert len(dt.TASKS) == len(dt.KINDS) * dt.PER_KIND

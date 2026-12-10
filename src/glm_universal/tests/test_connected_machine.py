@@ -178,8 +178,10 @@ class TestTheToolbox(unittest.TestCase):
                                    "sextet_atlas",
                                    # 10 December 2026: tool compare, the order
                                    # question answered exactly or refused; and
-                                   # tool bound, a real to k bits with its bound.
+                                   # tool bound, a real to k bits with its bound;
+                                   # and tool plan, the typed derivation planner.
                                    "exact_compare", "exact_bound",
+                                   "derivation_planner",
                                    # Phase 186: tool rule30 and tool
                                    # conjecture (the Rule 30 study's
                                    # hypothesis engine) and tool derive

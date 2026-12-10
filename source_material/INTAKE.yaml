@@ -89,19 +89,20 @@ items:
   glm_gain:
     gives: a typed derivation planner that answers the 30 pre-registered tasks exactly and refuses
       a control by naming the first unmet precondition
-    reaches: as `reasoning/derivation_tasks.py`, declared, behind a tool on the answering path once
-      the planner is written
-    shows: six of six solvable exact, 0 confident wrong answers and 24 of 24 controls refused, against
-      the study's own bars
+    reaches: '`tool plan <id>` on the answering path, through `reasoning/derivation_planner` over
+      the thirty tasks of `reasoning/derivation_tasks`'
+    shows: '`studies/DERIVATION_PLANNER_STUDY` §4: 6 of 6 solvable tasks answered with the key''s
+      own text, 0 confident wrong answers, 24 of 24 controls refused at their own first precondition
+      with the witness the task names, and 20 tests'
   disposition:
     decision: helps
-    basis: 'reviewed 10 December 2026: the audit is dated 24 September 2026 against commit
-      7ba4f97, so its figures are stale -- 177 evaluation cases and 24 query kinds where the
-      tree now has 245 cases and 32 kinds, and 126 Lean files where it now has 433 with no
-      sorry. Its P0 complaints are gone (no tracked .pyc, the commands run); P1 is absorbed
-      and passes its bar (the frozen probe 19 correct, 0 wrong, 1 refused of 20); P2 is
-      halfway (the held-out layer exists, the adversarial set does not); P3 is the next
-      build; P4 is part done; P5 open; P6 a sandbox as the item asks; P7 partly'
+    basis: 'reviewed 10 December 2026: the audit is dated 24 September 2026 against commit 7ba4f97,
+      so its figures are stale -- 177 evaluation cases and 24 query kinds where the tree now has 245
+      cases and 32 kinds, and 126 Lean files where it now has 433 with no sorry. Its P0 complaints
+      are gone (no tracked .pyc, the commands run); P1 is absorbed and passes its bar (the frozen
+      probe 19 correct, 0 wrong, 1 refused of 20); P2 is halfway (the held-out layer exists, the adversarial
+      set does not); P3 is the next build; P4 is part done; P5 open; P6 a sandbox as the item asks;
+      P7 partly'
     date: 10 December 2026
   stage: study_drafted
   studies:
@@ -109,13 +110,38 @@ items:
   - GENERALIZATION_LAYER_STUDY
   tests:
   - tests/test_derivation_tasks.py
+  - tests/test_derivation_planner.py
   test_results:
   - test: tests/test_derivation_tasks.py
     result: pass
     detail: 'passed (exit 0): every collected test passed (pytest); 12 passed'
     date: 9 December 2026
     fingerprint: sha256:82b3903deb6e92e24fa7868b7df339e8288b12914e2d8d88b750f6ccb5759a30
+  - test: tests/test_derivation_tasks.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 12 passed'
+    date: 10 December 2026
+    fingerprint: sha256:cee618b60670a613cad4989e4d545e06df60b0b53d21c4284cf94b52a115be98
+  - test: tests/test_derivation_planner.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 20 passed'
+    date: 10 December 2026
+    fingerprint: sha256:cee618b60670a613cad4989e4d545e06df60b0b53d21c4284cf94b52a115be98
+  glm_use:
+    command: .venv/bin/python src/GLM.py -q "run derivation task S1"
+    date: 10 December 2026
+    shows: 'the typed derivation planner on the answering path: task S1 answered 6 m/s with the steps
+      that reached it, from premises that hold 150 and 25'
+    status: pass
+    output: 'ANSWER  S1 (solvable): A train covers 150 m in 25 s. What is its speed? Answer 6 m/s,
+      by read distance -> read time -> divide distance by time. Every value is an exact rational.
+      [read as `tool plan S1`]'
   parts:
+  - part: P0 reproducible release and evaluation hygiene
+    status: closed
+    note: 'done in the tree on 10 December 2026: no tracked .pyc file remains and the documented commands
+      run. What is left is the owner''s -- the Lean build and the corpus check locked while the ToDo
+      sweep runs -- so it is closed as a work package.'
   - part: P1 typed semantic IR and planner; P2 held-out evaluation
     status: absorbed
     studies:
@@ -123,20 +149,45 @@ items:
     absorbed_into:
     - runtime/semantic_plan
     - reasoning/typed_plans
-    lean:
-    - SemanticPlan
-  - part: P0 reproducible release and evaluation hygiene
+  - part: P2 the adversarial set and the safety dashboard
     status: open
+    studies:
+    - GENERALIZATION_LAYER_STUDY
+    note: the held-out layer exists and the 245-case contract set is the regression half; the adversarial
+      set and the separate dashboard do not. Planned as round 3.
   - part: P3 typed compositional derivation (30 preregistered tasks)
-    status: open
+    status: absorbed
+    studies:
+    - DERIVATION_PLANNER_STUDY
+    absorbed_into:
+    - reasoning/derivation_planner
+    - runtime/toolbox
+    note: 'the planner answers all thirty tasks: 6 of 6 solvable exact, 0 confident wrong, 24 of 24
+      controls refused at their own first precondition.'
   - part: P4 typed multi-turn state and set-valued references
     status: open
+    studies:
+    - CONVERSATION_STUDY
+    - CONVERSATION_LICENSING_STUDY
+    note: the licensed follow-up layer exists; typed discourse state and set-valued answers do not.
+      Planned as round 2.
   - part: P5 external-ground-truth validation
     status: open
+    note: 'no layer yet: the registers are checked against themselves. It needs the owner''s choice
+      of authoritative sources before a round can start.'
   - part: P6 program-text register
     status: open
+    studies:
+    - SECOND_READING_STUDY
+    - PYTHON_SPEECH_STUDY
+    note: 'a sandbox by the item''s own instruction: it stays off the answering path until P5 gives
+      it a source to be checked against.'
   - part: P7 sparse chemistry completion
     status: open
+    studies:
+    - ELEMENT_COMPLETION_STUDY
+    note: 1,257 of 1,652 cells filled; 210 stay explicitly unresolved, and the package must not fill
+      them silently. It waits on sources for those cells.
   evidence:
   - 'taken 9 December 2026, the next package by the roadmap''s own order: P1 (typed semantic IR and
     planner) and P2 (held-out evaluation) are already absorbed in SEMANTIC_PLAN_STUDY, so the first
@@ -154,10 +205,12 @@ items:
     answers are exact rationals: 6 m/s, 8 g/cm^3, 2500 m, 1.6 m (the greatest of three heights), 18
     g/mol and 8/9. `check()` holds: 30 tasks, six per kind, unique ids, every control names its first
     unmet precondition and expects a refusal, no solvable task names one. 12 tests pass.'
-  last_action: '9 December 2026: tests run again: 1 of 1 passed'
-  next_step: 'P3, the typed derivation planner over the 30 pre-registered tasks: six of six
-    solvable exact, 0 confident wrong, 24 of 24 controls refused by naming the first unmet
-    precondition. Then P4 (30 dialogues) and the adversarial half of P2.'
+  last_action: '10 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "run derivation task
+    S1" -- the typed derivation planner on the answering path: task S1 answered 6 m/s with the steps
+    that reached it, from premises that hold 150 and 25'
+  next_step: 'P4, typed multi-turn state and set-valued references: 30 pre-registered dialogues, zero
+    confident wrong antecedents, a named reason for every unresolved reference. Then the adversarial
+    half of P2.'
 - id: HISTORY_RECORDED_NOW_V4_STUDY
   path: ToDo/HISTORY_RECORDED_NOW_V4_STUDY.md
   kind: full study

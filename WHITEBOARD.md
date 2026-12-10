@@ -6,14 +6,14 @@
 know to carry the round on?
 
 **Verdict.** The documents check is locked by the owner, so no pass of it is
-claimed here. A named real is answered to k bits as `tool bound`, with the
-rational it sits within and that bound, and it holds all five declared marks:
-20 of 20 checks on five constants at four depths, every bound exactly `2**-k`,
-3 refusals and 1 value held exactly with a bound of zero, the router, and no
-float on the path.
+claimed here. The roadmap's P3 is built: `tool plan` runs a typed derivation
+over the thirty pre-registered tasks and holds all three declared marks -- 6 of
+6 solvable tasks answered with the key's own text, 0 confident wrong answers,
+and 24 of 24 controls refused at their own first precondition with the witness
+the task names.
 
-**Deciding figure.** 20 of 20 bound checks, a worst gap of 0.952099 of the
-stated bound, 5 of 5 marks, and 15 tests.
+**Deciding figure.** 6 of 6 solvable exact, 0 wrong, 24 of 24 controls refused
+at their own first precondition, 3 of 3 marks, and 20 tests.
 
 **Recomputed by.** `glm_universal.reasoning.exact_bound.bound_report`
 
@@ -45,6 +45,34 @@ module, so the two cannot drift apart.
 and the figure above are grounded in the body below, and
 `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+## The roadmap round — P3, the typed derivation planner
+
+The roadmap was reviewed first, and its parts now say where they stand: P0
+closed, P1 absorbed, P2 split into its held-out half (done, `SEMANTIC_PLAN_STUDY`)
+and its adversarial half (open), P3 to P7 open with their studies named.
+
+Round 1 is P3, and it is done.  The roadmap's own words for it are kept: answers
+it composes rather than looks up.  `tool plan <id>` reads one task's premises,
+checks four preconditions in a declared order -- the law, a hole, the unit, the
+unknown count -- then composes the answer exactly, or fails at the first
+precondition that does not hold and names it. The order is part of the claim: a
+plan on the wrong law is not a plan, a hole has no unit to check, and a mixed
+column cannot be compared even when every entry is known.
+
+The bar was declared before the module was written and all three marks held:
+6 of 6 solvable tasks answered with the key's own text (6 m/s, 8 g/cm^3,
+2500 m, 1.6 m, 18 g/mol, 8/9), 0 confident wrong answers, and 24 of 24 controls
+refused at their own first precondition with the task's own witness. Two of
+the answers are nowhere in the premises: the density is divided out of 2400 g
+and 300 cm^3, and the oxygen share of water is 16 over 18, written 8/9 because
+it does not terminate.
+
+Two defects were found and fixed while measuring, and both were the planner's,
+not the key's: the fraction law checked the unit of every premise including the
+formula, and the asked quantity was read from the `using the law` tail, so L3
+answered with the law it was asked to use. 20 tests pass, one of them exactly
+that case.
+
 ## Next — the roadmap reviewed, and three rounds planned
 
 The item `GLM_IMPROVEMENT_ROADMAP` was reviewed on 10 December 2026. It is dated
@@ -59,20 +87,22 @@ through the typed planner, against 2, 1 and 17 through the grammar.
 What is left is planned in three rounds, and the full view is in the artifact
 "GLM roadmap — reviewed, 10 December 2026".
 
-### Round 1 — P3, the typed derivation planner (`GLM_IMPROVEMENT_ROADMAP`)
+### Round 2 — P4, typed multi-turn state (`GLM_IMPROVEMENT_ROADMAP`)
 
-Where the next session starts. The item is a plan, its P1 and P2 are absorbed,
-and P3 is the only part with no blocker: no Lean build, no owner's data, no
-hardware. Its 30 pre-registered tasks are already declared in
-`reasoning/derivation_tasks.py` with 12 tests passing, so the bar exists before
-any code is written -- the item's own: six of six solvable tasks exact, 0
-confident wrong answers, and 24 of 24 controls refused by naming the first
-unmet precondition.
+Where the next session starts, round 1 being done and committed. P1 is absorbed,
+P2's held-out half is done and its adversarial half is round 3, and P4 is the
+next part with no blocker: no Lean build, no owner's data, no hardware. Its bar
+is the item's own: 30 pre-registered dialogues with distractor turns, ties,
+conflicting scales and refusal carry-forward, zero confident wrong antecedents,
+and a named reason for every unresolved reference. `CONVERSATION_STUDY` and
+`CONVERSATION_LICENSING_STUDY` hold the licensed follow-up layer it builds on.
 
-The build is the planner those tasks call: a typed derivation that answers from
-the declared set and refuses a control by the precondition it breaks. Then a
-`Tool(...)` entry and a `TOOL_PHRASES` route, a study declaring the same three
-marks, and an `intake use` run through `GLM.py -q`, as the last five rounds did.
+The work is typed discourse state rather than a fourth collection of regular
+expressions: recent entities, the intent, the answer set, the selected fields,
+the scale, the unresolved ambiguity and the refusal reason. A follow-up such as
+"the one before that" or "both of them" then reads as an operation over that
+state, and a set-valued referent goes to a set-capable operation instead of
+being forced to one antecedent.
 
 ### Round 2 and round 3, after it
 

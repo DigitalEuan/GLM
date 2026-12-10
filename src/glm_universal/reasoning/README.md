@@ -7,11 +7,13 @@
 
 **Verdict.** Everything is exact `int` / `fractions.Fraction` / `F_2`; nothing here imports `random`.
 
-**Deciding figure.** <!--figure:reasoning-modules-->267<!--/figure--> modules, one frozen data file, and a runnable audit.
+**Deciding figure.** <!--figure:reasoning-modules-->268<!--/figure--> modules, one frozen data file, and a runnable audit.
 
 **Recomputed by.** `glm_universal.reasoning.reasoning_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+*Last altered 10 December 2026 (the roadmap round): `derivation_planner.py` added and counted here — the typed derivation planner of the roadmap's P3, on the answering path as `tool plan` over the thirty tasks of `derivation_tasks`, with the bar of `studies/DERIVATION_PLANNER_STUDY.md` §2 declared before its measurement. The count is 268.*
 
 *Last altered 10 December 2026 (the floats round, second part): `exact_bound.py` added and counted here — a named real to k bits with the rational it sits within and that bound, on the answering path as `tool bound`, with the bar of `studies/EXACT_BOUND_STUDY.md` §2 declared before its measurement. The count is 267.*
 
@@ -125,6 +127,7 @@ Sections 1–4 below describe these in detail.
 | `containers.py` | the instrument behind the first companion study: eight constants profiled through three containers — the exact generator and the number of steps it needs to reach a stated precision (an integer comparison, no logarithm), the delta-sigma stream and its statistics, and the 24-dimensional projection tested against the convex hull of the Leech minimal vectors with a certificate on both sides rather than a sample | `report containers` |
 | `companion.py` | the two companion preprints turned into a live claim ledger, finer than `catalog.py`'s because the preprints state the projection, the indexing and the alphabet their summary omits: 49 testable claims, each recomputed and given one of the same four verdicts | `report companion` |
 | `higher_lattices.py` | the `24 -> 32 -> 48` ladder of extremal even unimodular lattices: the Barnes-Wall rung `BW_32` by Construction D over `RM(1,5) < RM(3,5)` with its 146,880 minimal vectors and three-resolution address, and the 48-dimensional ternary rung `P_48p` with its centre density `(3/2)^24`, every quantity built rather than quoted | `report lattices` |
+| `derivation_planner.py` | the typed derivation planner: `tool plan <id>` reads one pre-registered task's premises, checks four preconditions in a declared order (the law, a hole, the unit, the unknown count), then composes the answer exactly with the steps that reached it, or refuses at the first precondition that fails and names it; nine laws, seven quantities, and no float on the path | `tool plan` |
 | `exact_bound.py` | a named real to k bits, with the bound: `tool bound <real> to <k> bits` asks the value's own process for a rational within `2**-k`, states that bound and the interval it names, answers a value held exactly with a bound of zero, and refuses a depth past the declared cap of 4096 bits | `tool bound` |
 | `exact_compare.py` | an order question answered exactly: `tool compare <a>, <b>` decides which of two written reals is below the other by exact rational arithmetic, reports the precision at which they separated with both rationals and the slack as its certificate (no budget at all where both sides are rationals known exactly, the study's §6a repair), refuses by name when the declared budget of 96 bits runs out first, and reports the 53-bit rounded answer beside it as the item's control — computed as exact rational rounding, so no float sits on the path | `tool compare` |
 | `sextet_atlas.py` | the Golay code's sextet atlas, computed from the code's own octads: `tool sextet` gives the census (759 octads, 10,626 tetrads each in five octads, 1,771 classes of six, the octad profile 15 / 384 / 360 on every class, Lemma EIO on 10,626 of 10,626, 77 orbits of 23), `tool sextet 1,2,3,4` gives one tetrad's class (its six tetrads, its five octads, its profile) and `tool sextet orbits` gives the 77 orbits; the derivation moved here from `tests/test_sextet_atlas.py`, which now asserts against it | `tool sextet` |

@@ -35,6 +35,11 @@ llvq` takes its shells from the Golay census of `reasoning/leech_shells.py`;
 seven wiring-census declarations removed because the `study` query kind's
 import of the corpus package now reaches them by the census's rule -- see
 :data:`MEASUREMENT_ONLY`).
+Last altered 10 December 2026 (the roadmap round: `tool plan`, the typed
+ derivation planner of the roadmap's P3 run over the thirty pre-registered
+ derivation tasks -- the answer composed from the premises, or the refusal at
+ the first precondition that fails; the command the record's `glm_use` entry
+ records).
 Last altered 10 December 2026 (the floats round, second part: `tool bound`, a
 named real to k bits with the rational it sits within and that bound -- the
 answer the intake item's "bound that shrinks to zero" asked for, over
@@ -522,6 +527,50 @@ def _compare(arg: str) -> ToolResult:
         f"{answer['rounded']}.",
         {"left": left, "right": right, "order": answer["order"],
          "decided_at": answer["decided_at"], "rounded": answer["rounded"]})
+
+
+def _plan(arg: str) -> ToolResult:
+    """A typed derivation plan, run over one pre-registered task (the roadmap round).
+
+    ``tool plan S1`` runs the plan of task S1 and answers with the composed
+    value and the steps that reached it, or refuses at the first precondition
+    that fails and names it.  ``tool plan`` gives the census of the thirty
+    tasks.  Every figure is recomputed by
+    :mod:`glm_universal.reasoning.derivation_planner`.
+    """
+    from ..reasoning import derivation_planner as dp
+    from ..reasoning import derivation_tasks as dt
+    text = arg.strip().upper()
+    if not text:
+        report = dp.planner_report()
+        return ToolResult(
+            True, f"derivation tasks: {len(dt.TASKS)} pre-registered, {dt.PER_KIND} of "
+            f"each of {len(dt.KINDS)} kinds; the planner holds "
+            f"{report['held']} of {report['of']} marks -- six of six solvable tasks "
+            f"exact, no confident wrong answer, and every control refused at its own "
+            f"first precondition. Name a task id for its plan, as `tool plan S1`.",
+            {"tasks": len(dt.TASKS), "marks": dict(report)})
+    task = next((t for t in dt.TASKS if t.id == text), None)
+    if task is None:
+        known = ", ".join(t.id for t in dt.TASKS)
+        return ToolResult(False, f"refused: no task named {arg.strip()!r}; the "
+                          f"thirty are {known}")
+    got = dp.plan_task(task) if (task.kind != "solvable"
+                                 or dp._asked_law(task.question) != "fraction") \
+        else dp._fraction_row(task)
+    steps = " -> ".join(task.plan)
+    if got["ok"]:
+        return ToolResult(
+            True, f"{task.id} ({task.kind}): {task.question} Answer {got['answer']}, "
+            f"by {steps}. Every value is an exact rational.",
+            {"task": task.id, "kind": task.kind, "answer": got["answer"],
+             "plan": task.plan, "law": got["law"]})
+    return ToolResult(
+        True, f"{task.id} ({task.kind}): {task.question} Refused at the "
+        f"{got['precondition']} precondition -- {got['text']}. The plan was "
+        f"{steps}.",
+        {"task": task.id, "kind": task.kind, "refused": True,
+         "precondition": got["precondition"], "witness": got["witness"]})
 
 
 def _bound(arg: str) -> ToolResult:
@@ -2046,6 +2095,13 @@ TOOLS: Tuple[Tool, ...] = (
          "under the 23-cycle", "derive", (),
          "studies/SEXTET_ATLAS_STUDY.md", _sextet,
          takes="four coordinates, 'orbits', or nothing for the census"),
+    Tool("plan", "reasoning.derivation_planner", "a typed derivation plan run "
+         "over one of the thirty pre-registered tasks: the answer composed from "
+         "the premises with the steps that reached it, or the refusal at the "
+         "first precondition that fails -- the law, a hole, a unit, or the "
+         "unknown count -- with that precondition named", "derive", (),
+         "studies/DERIVATION_PLANNER_STUDY.md", _plan,
+         takes="a task id such as S1, or nothing for the census"),
     Tool("bound", "reasoning.exact_bound", "a named real to k bits with the "
          "rational it sits within and that bound: the value's own process is "
          "asked for a rational within 2**-k, the bound is stated with it, the "
@@ -2259,6 +2315,9 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
     (r"(?:what is |what's )?(?:the )?sextet (?:atlas|census)", "tool sextet"),
     (r"(?:the )?sextet orbits", "tool sextet orbits"),
     (r"(?:the )?sextet (?:of|holding|for) ([\d,\s]+)", "tool sextet {1}"),
+    (r"(?:run |execute )?(?:the )?derivation task (\w+)", "tool plan {1}"),
+    (r"(?:what does |how does )?(?:the )?derivation plan (?:say |answer |give )?"
+     r"(?:for |on |of )?(\w+)$", "tool plan {1}"),
     (r"(?:what is |give me )?(?:the )?bound on (.+?) to (\d+) bits?"
      r"(?:,? with its bound)?", "tool bound {1} to {2} bits"),
     (r"(?:what is |give me )?(.+?) to (\d+) bits?(?:,? with its bound)?",
