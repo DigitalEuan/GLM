@@ -6,7 +6,18 @@
 know to carry the round on?
 
 **Verdict.** The documents check is locked by the owner, so no pass of it is
-claimed here. An order question is answered exactly as `tool compare` and holds
+claimed here. A named real is answered to k bits as `tool bound`, with the
+rational it sits within and that bound, and it holds all five declared marks:
+20 of 20 checks on five constants at four depths, every bound exactly `2**-k`,
+3 refusals and 1 value held exactly with a bound of zero, the router, and no
+float on the path.
+
+**Deciding figure.** 20 of 20 bound checks, a worst gap of 0.952099 of the
+stated bound, 5 of 5 marks, and 18 tests.
+
+**Recomputed by.** `glm_universal.reasoning.exact_bound.bound_report`
+
+**Verdict (the compare round).** An order question is answered exactly as `tool compare` and holds
 all five declared marks: 4 of 4 witness pairs where a binary64 answers equal
 and the truth is not equal, 100 of 100 random rational pairs agreeing with
 Fraction, the refusal at a small budget and the decision at a larger one, the
@@ -33,6 +44,25 @@ module, so the two cannot drift apart.
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict
 and the figure above are grounded in the body below, and
 `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+## The floats round, second part — the bound given its own question
+
+The first part left one part of the item open: a bound that shrinks to zero.
+The machinery was already here -- every process in `reasoning/exact_real`
+promises `at(k)` within `2**-k` -- but no question reached it, so the promise
+was never an answer.
+
+`tool bound pi to 12 bits` now asks it. The answer is a rational, the bound
+`1/4096`, and the interval that bound names; the decimal is written by integer
+division, so no float is built anywhere. Where the package holds the value
+exactly the bound is zero, because nothing was approximated.
+
+The bar was declared before the run (`studies/EXACT_BOUND_STUDY.md` §2, five
+marks) and every mark held: 20 of 20 checks against an approximation 64 bits
+further on, with the worst gap 0.952099 of the stated bound; every bound
+exactly `2**-k` at six depths; three refusals by name and one zero bound; the
+router through `GLM.py -q`; and no float literal or `float()` call. 18 tests
+pass.
 
 ## The floats round — an order question answered exactly
 

@@ -177,8 +177,9 @@ class TestTheToolbox(unittest.TestCase):
                                    # code's sextet atlas.
                                    "sextet_atlas",
                                    # 10 December 2026: tool compare, the order
-                                   # question answered exactly or refused.
-                                   "exact_compare",
+                                   # question answered exactly or refused; and
+                                   # tool bound, a real to k bits with its bound.
+                                   "exact_compare", "exact_bound",
                                    # Phase 186: tool rule30 and tool
                                    # conjecture (the Rule 30 study's
                                    # hypothesis engine) and tool derive

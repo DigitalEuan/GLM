@@ -35,6 +35,11 @@ llvq` takes its shells from the Golay census of `reasoning/leech_shells.py`;
 seven wiring-census declarations removed because the `study` query kind's
 import of the corpus package now reaches them by the census's rule -- see
 :data:`MEASUREMENT_ONLY`).
+Last altered 10 December 2026 (the floats round, second part: `tool bound`, a
+named real to k bits with the rational it sits within and that bound -- the
+answer the intake item's "bound that shrinks to zero" asked for, over
+`reasoning/exact_real`'s processes; the command the record's `glm_use` entry
+records).
 Last altered 10 December 2026 (the floats round: `tool compare`, an order
 question answered exactly -- the precision it took, both rationals and the
 slack as the certificate, a refusal by name when the budget runs out first, and
@@ -517,6 +522,48 @@ def _compare(arg: str) -> ToolResult:
         f"{answer['rounded']}.",
         {"left": left, "right": right, "order": answer["order"],
          "decided_at": answer["decided_at"], "rounded": answer["rounded"]})
+
+
+def _bound(arg: str) -> ToolResult:
+    """A named real to k bits, with the rational and the bound (the floats round).
+
+    ``tool bound pi to 12 bits`` answers with a rational within ``2**-12`` of
+    pi and states that bound, read from :mod:`glm_universal.reasoning.exact_bound`
+    over the processes of :mod:`glm_universal.reasoning.exact_real`.  Where the
+    module holds the value exactly, the bound is zero.
+    """
+    import re as _re
+    from ..reasoning import exact_bound as eb
+    text = arg.strip()
+    match = _re.fullmatch(r"(.+?)\s+to\s+(\d+)\s*bits?(?:,?\s*with its bound)?",
+                          text, _re.IGNORECASE)
+    if not match:
+        return ToolResult(
+            False, "refused: give a written real and a depth, as 'tool bound pi "
+            "to 12 bits'; the depth is the number of bits the bound is stated in")
+    notation, bits_text = match.group(1).strip(), match.group(2)
+    try:
+        answer = eb.bound_notation(notation, int(bits_text))
+    except ValueError as error:
+        return ToolResult(False, f"refused: {error}")
+    if answer["exact"]:
+        return ToolResult(
+            True, f"{notation} to {answer['bits']} bits: the rational "
+            f"{answer['rational']} is the value itself, so its bound is 0 -- "
+            f"nothing was approximated. A binary64 cannot hold it at all.",
+            {"notation": notation, "bits": answer["bits"],
+             "rational": answer["rational"], "bound": answer["bound"],
+             "exact": True})
+    return ToolResult(
+        True, f"{notation} to {answer['bits']} bits: the rational "
+        f"{answer['rational']} ({answer['decimal']}...) is within "
+        f"{answer['bound']} (2**-{answer['bits']}) of {notation}, so the value "
+        f"lies in [{answer['interval'][0]}, {answer['interval'][1]}]. The bound "
+        f"is the module's own contract, not a measurement: deeper bits give a "
+        f"smaller bound. A binary64 cannot answer past 53 bits of precision.",
+        {"notation": notation, "bits": answer["bits"],
+         "rational": answer["rational"], "bound": answer["bound"],
+         "exact": False})
 
 
 def _compile(arg: str) -> ToolResult:
@@ -1999,6 +2046,13 @@ TOOLS: Tuple[Tool, ...] = (
          "under the 23-cycle", "derive", (),
          "studies/SEXTET_ATLAS_STUDY.md", _sextet,
          takes="four coordinates, 'orbits', or nothing for the census"),
+    Tool("bound", "reasoning.exact_bound", "a named real to k bits with the "
+         "rational it sits within and that bound: the value's own process is "
+         "asked for a rational within 2**-k, the bound is stated with it, the "
+         "interval is given, an exact rational answers with a bound of zero, "
+         "and a depth past the declared cap is refused", "derive", (),
+         "studies/EXACT_BOUND_STUDY.md", _bound,
+         takes="a written real and a depth, as 'pi to 12 bits'"),
     Tool("compare", "reasoning.exact_compare", "an order question answered "
          "exactly: which of two written reals is below the other, the precision "
          "at which they separated with both rationals as its certificate, the "
@@ -2205,6 +2259,10 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
     (r"(?:what is |what's )?(?:the )?sextet (?:atlas|census)", "tool sextet"),
     (r"(?:the )?sextet orbits", "tool sextet orbits"),
     (r"(?:the )?sextet (?:of|holding|for) ([\d,\s]+)", "tool sextet {1}"),
+    (r"(?:what is |give me )?(?:the )?bound on (.+?) to (\d+) bits?"
+     r"(?:,? with its bound)?", "tool bound {1} to {2} bits"),
+    (r"(?:what is |give me )?(.+?) to (\d+) bits?(?:,? with its bound)?",
+     "tool bound {1} to {2} bits"),
     (r"is (.+?) (?:below|less than|smaller than|under) (.+)",
      "tool compare {1}, {2}"),
     (r"compare (.+?) (?:with|and|to) (.+)", "tool compare {1}, {2}"),
