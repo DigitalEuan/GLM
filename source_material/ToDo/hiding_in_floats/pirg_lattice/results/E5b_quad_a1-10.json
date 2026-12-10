@@ -1,0 +1,36 @@
+{
+ "model": "x<-x^2+1/10",
+ "x0": 0.2,
+ "rows": [
+  {
+   "log2_budget": 8,
+   "cap_step": 7,
+   "certified_window": 6,
+   "bits_at_cap": 359
+  },
+  {
+   "log2_budget": 10,
+   "cap_step": 9,
+   "certified_window": 8,
+   "bits_at_cap": 1442
+  },
+  {
+   "log2_budget": 12,
+   "cap_step": 11,
+   "certified_window": 10,
+   "bits_at_cap": 5777
+  },
+  {
+   "log2_budget": 14,
+   "cap_step": 13,
+   "certified_window": 12,
+   "bits_at_cap": 23115
+  },
+  {
+   "log2_budget": 16,
+   "cap_step": 15,
+   "certified_window": 14,
+   "bits_at_cap": 92466
+  }
+ ]
+}

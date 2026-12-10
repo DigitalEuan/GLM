@@ -1,0 +1,32 @@
+================ CASE STUDY 6: SIMPLEX LP PIVOT ================
+delta=+10^-6: exact=1/1000000 (>0 OPTIMAL), f32=9.835e-07 (<0 PIVOT? False)
+delta=+10^-7: exact=1/10000000 (>0 OPTIMAL), f32=5.960e-08 (<0 PIVOT? False)
+delta=+10^-8: exact=1/100000000 (>0 OPTIMAL), f32=-2.980e-08 (<0 PIVOT? True)
+delta=+10^-9: exact=1/1000000000 (>0 OPTIMAL), f32=-2.980e-08 (<0 PIVOT? True)
+delta=+10^-10: exact=1/10000000000 (>0 OPTIMAL), f32=-2.980e-08 (<0 PIVOT? True)
+
+================ CASE STUDY 7: PAGERANK ULP COLLAPSE ================
+extra= 1: exact(2-1)=4.714e-10 | f32: 2>1? False, 2==1? True (diff=0.000e+00)
+extra= 5: exact(2-1)=2.357e-09 | f32: 2>1? True, 2==1? False (diff=7.451e-09)
+extra=10: exact(2-1)=4.714e-09 | f32: 2>1? True, 2==1? False (diff=7.451e-09)
+extra=20: exact(2-1)=9.428e-09 | f32: 2>1? True, 2==1? False (diff=1.490e-08)
+extra=50: exact(2-1)=2.357e-08 | f32: 2>1? True, 2==1? False (diff=1.490e-08)
+
+================ CASE STUDY 8: BRANCHING PROCESS R0=1 ================
+Exact: R0=50000000000000001/50000000000000000, q*=99999999999999997/100000000000000003, survival=6/100000000000000003 (~6.000e-17)
+f64:   R0=1.0, survival=1.1102230246251565e-16
+
+================ CASE STUDY 9: ROTATION & AUDIO PHASE ================
+Rot step    1000: f32 norm^2=1.000054 | f64 norm^2=1.000000000000048
+Rot step   10000: f32 norm^2=1.000509 | f64 norm^2=1.000000000000485
+Rot step  100000: f32 norm^2=1.005064 | f64 norm^2=1.000000000004702
+Rot step 1000000: f32 norm^2=1.051200 | f64 norm^2=1.000000000047061
+Audio sample    1200: exact=0 | f32=0.999993 | f64=1.000e+00
+Audio sample   48000: exact=0 | f32=0.999723 | f64=1.000e+00
+Audio sample 1200000: exact=0 | f32=0.993086 | f64=1.000e+00
+
+================ CASE STUDY 10: CURRENCY & CENT TRUNCATION ================
+Trips=   1: exact=100000000 cents | floor-trunc=99999999 cents (lost=1 cents = $0.01)
+Trips=  10: exact=100000000 cents | floor-trunc=99999985 cents (lost=15 cents = $0.15)
+Trips= 100: exact=100000000 cents | floor-trunc=99999843 cents (lost=157 cents = $1.57)
+Trips=1000: exact=100000000 cents | floor-trunc=99998420 cents (lost=1580 cents = $15.80)

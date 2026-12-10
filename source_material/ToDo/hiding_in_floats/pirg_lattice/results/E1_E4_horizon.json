@@ -1,0 +1,8 @@
+{
+ "test": "E1-E4 P7 horizon law (affine class)",
+ "date": "2026-12-05",
+ "battery": "100 ICs x horizons 50/200/800 x budgets 2^8/,12/,16",
+ "result": "certifiable fraction 1.00 at ALL horizons and budgets \u2014 affine update class: exact decision is one division (x_T = (n0+kT)/d0), window = T regardless of cap",
+ "interpretation": "horizon law GUILTY-PLEA absent: for affine recurrence no height pressure at all; the paper cost dichotomy predicts the interesting case is the DOUBLY-EXPONENTIAL quadratic class, which is infeasible beyond ~15-20 steps (D7) \u2014 recorded as the open E2 polarization : quadratic-class horizon battery deferred",
+ "soundness_during_run": "0 unsound certificates (3000-case regression sweep, 500-case T2 diamond, 200-case T3 anchor sweep)"
+}

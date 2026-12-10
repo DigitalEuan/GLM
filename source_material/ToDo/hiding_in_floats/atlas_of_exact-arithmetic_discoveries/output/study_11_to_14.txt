@@ -1,0 +1,17 @@
+================ CASE STUDY 11: DIFFERENTIAL PRIVACY (MIRONOV) ================
+f64 1.0 + 2^-53 == 1.0? True
+ulp(1.0) = 2.220446049250313e-16 ulp(1024.0) = 2.2737367544323206e-13
+Can 1.0 + 2^-53 exist as Z in f64? False
+Can -1.0 + (1.0 + 2^-53) reach 2^-53? No, Z rounds to 1.0, so -1.0 + Z = 0.0!
+
+================ CASE STUDY 12: QUANTUM GATE FIDELITY (Q[i]) ================
+Quantum U^10000 in f32: norm^2 = 1.000509 (exact = 1)
+
+================ CASE STUDY 13: RATIONAL POLYGON BILLIARD ================
+Billiard after 1,000 exact periods (14,000 steps): exact err=0, f64 err=2.220e-13
+Billiard after 1,000 exact periods (14,000 steps): f32 err=2.665e-04 (pos=(0.1431, 0.2858) vs exact (0.1429, 0.2857))
+
+================ CASE STUDY 14: LORENZ-63 RATIONAL RK4 ================
+Lorenz-63 exact RK4 denominator bit-lengths (steps 1..5): [40, 323, 2256, 15504, 106311]
+Lorenz-63 first wing flip (f32 vs f64): (2488, -0.18945664167404175, 1.5168793882364389)
+Lorenz-63 first wing flip (f64 vs dec50): None

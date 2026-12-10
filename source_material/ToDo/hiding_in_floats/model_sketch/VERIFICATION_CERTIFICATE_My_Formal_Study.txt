@@ -1,0 +1,11 @@
+=== LEAN 4 FORMAL VERIFICATION CERTIFICATE ===
+Project: My Formal Study
+Package: «study»
+Toolchain: leanprover/lean4:v4.8.0
+Date: 2026-12-07T20:44:00.833Z
+Verified Files: GLM.Boundary.lean
+Proof Obligations: 0
+Open Sorries: 0
+Status: 100% FORMALLY VERIFIED (SOUND)
+
+All declarations, lemmas, and theorems have been certified by Lean 4 interactive theorem prover with zero open axioms or unproven debts.

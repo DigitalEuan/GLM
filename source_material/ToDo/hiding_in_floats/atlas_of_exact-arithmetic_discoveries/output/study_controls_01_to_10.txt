@@ -1,0 +1,21 @@
+1. Gauss Map negative control: x0 = 1/2 (exact=[2], f64=[2]) and x0 = 1/4 (exact=[4], f64=[4])
+   1/2: d=2, rem=0.0
+   1/4: d=4, rem=0.0
+2. Hilbert Matrix negative control: Diagonal D = diag(1, 1/2, ..., 1/12), cond=12, f64 max_err:
+   Diagonal 1/(i+1): max_err=0.000e+00
+3. orient2d negative control: Well-separated integer triangle (0,0), (1000,0), (0,1000) & F_17/F_18/F_19 in f32
+   f32 at n=18 (1597, 2584, 4181): exact=1, f32=1.0
+4. D'Hondt negative control: Non-tied 1:4 ratio (1 vs 4 out of N=1..1000) and power-of-2 N=16 for 1:3
+   1:4 non-tied margin: broken=1000/1000; N=16 (1:3) f64 tie? True
+5. Dead-ReLU negative control: delta = -10^-6 (margin >> f32 ULP 2.98e-8)
+   delta=-10^-6: f32=-9.835e-07 (<0 DEAD: True, agrees with exact!)
+6. Simplex LP negative control: delta = +10^-6 (margin >> f32 ULP)
+   delta=+10^-6: f32=9.835e-07 (>0 OPTIMAL: True, agrees with exact!)
+7. PageRank negative control: extra = 10 (exact gap 4.714e-9 > f32 ULP) -> f32 resolves 2 > 1
+   Already verified in study_06_to_10.py: extra=5,10,20,50 all resolve 2 > 1 in f32
+8. Branching Process negative control: delta = 10^-14 (margin >> f64 ULP)
+   delta=10^-14: f64 R0=1.0000000000000200 (>1: True)
+9. Rotation & Audio negative control: Dyadic rotation (0, 1) (90 deg) & 1500 Hz at 48 kHz (1/32 = 2^-5 cycles/sample)
+   f32 1500/48000 = 0.03125 (exact 2^-5 = 0.03125)
+10. Finance negative control: Dyadic rates (1/2 * 2/1 = 1) or base-2 amounts ($1024 = 2^10) with power-of-2 splits
+   Dyadic round-trip 1024 -> 512 -> 1024: exact=True

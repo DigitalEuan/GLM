@@ -1,0 +1,11 @@
+warm start: imported 10 rows from the table
+targets 53-55,69-71 | 2 worker(s) | live view: results/attack_csv/report.html
+1380 episodes in 540 s
+
+   n          side   grid     reference        gap
+  53   7.822875656      8   7.822875657  -1.74e-09
+  54   7.846667193      8   7.846667195  -1.74e-09
+  55   7.945771008      8   7.945771009  -1.75e-09
+  69   8.827194656      9   8.827194658  -1.77e-09
+  70   8.880960372      9   8.880960373  -1.77e-09
+  71   8.944071558      9   8.944071559  -1.78e-09

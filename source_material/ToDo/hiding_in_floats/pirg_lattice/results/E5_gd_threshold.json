@@ -1,0 +1,1408 @@
+{
+ "f64_wrong": 47,
+ "pirg_unsound": 0,
+ "pirg_inconclusive": 0,
+ "note": "cert_event<=>converge; cert_not_event<=>{diverge,marginal}; cert_not_event at exact boundary is TRUE (marginal is not converge)",
+ "cases": [
+  {
+   "d_exp": 0,
+   "truth": "marginal",
+   "f64": "marginal",
+   "f64_wrong": false,
+   "verdict": "cert_not_event",
+   "pirg_sound": true,
+   "br": [
+    1,
+    1,
+    2,
+    1
+   ]
+  },
+  {
+   "d_exp": -13.0,
+   "truth": "diverge",
+   "f64": "diverge",
+   "f64_wrong": false,
+   "verdict": "cert_not_event",
+   "pirg_sound": true,
+   "br": [
+    2,
+    1,
+    131073,
+    65536
+   ]
+  },
+  {
+   "d_exp": -17.0,
+   "truth": "converge",
+   "f64": "marginal",
+   "f64_wrong": true,
+   "verdict": "cert_event",
+   "pirg_sound": true,
+   "br": [
+    131071,
+    65536,
+    2,
+    1
+   ]
+  },
+  {
+   "d_exp": -17.0,
+   "truth": "diverge",
+   "f64": "marginal",
+   "f64_wrong": true,
+   "verdict": "cert_not_event",
+   "pirg_sound": true,
+   "br": [
+    2,
+    1,
+    131073,
+    65536
+   ]
+  },
+  {
+   "d_exp": -10.0,
+   "truth": "converge",
+   "f64": "converge",
+   "f64_wrong": false,
+   "verdict": "cert_event",
+   "pirg_sound": true,
+   "br": [
+    131071,
+    65536,
+    2,
+    1
+   ]
+  },
+  {
+   "d_exp": -11.0,
+   "truth": "diverge",
+   "f64": "diverge",
+   "f64_wrong": false,
+   "verdict": "cert_not_event",
+   "pirg_sound": true,
+   "br": [
+    2,
+    1,
+    131073,
+    65536
+   ]
+  },
+  {
+   "d_exp": -21.0,
+   "truth": "diverge",
+   "f64": "marginal",
+   "f64_wrong": true,
+   "verdict": "cert_not_event",
+   "pirg_sound": true,
+   "br": [
+    2,
+    1,
+    131073,
+    65536
+   ]
+  },
+  {
+   "d_exp": -10.0,
+   "truth": "diverge",
+   "f64": "diverge",
+   "f64_wrong": false,
+   "verdict": "cert_not_event",
+   "pirg_sound": true,
+   "br": [
+    2,
+    1,
+    131073,
+    65536
+   ]
+  },
+  {
+   "d_exp": -13.0,
+   "truth": "converge",
+   "f64": "converge",
+   "f64_wrong": false,
+   "verdict": "cert_event",
+   "pirg_sound": true,
+   "br": [
+    131071,
+    65536,
+    2,
+    1
+   ]
+  },
+  {
+   "d_exp": -11.0,
+   "truth": "converge",
+   "f64": "converge",
+   "f64_wrong": false,
+   "verdict": "cert_event",
+   "pirg_sound": true,
+   "br": [
+    131071,
+    65536,
+    2,
+    1
+   ]
+  },
+  {
+   "d_exp": -10.0,
+   "truth": "diverge",
+   "f64": "diverge",
+   "f64_wrong": false,
+   "verdict": "cert_not_event",
+   "pirg_sound": true,
+   "br": [
+    2,
+    1,
+    131073,
+    65536
+   ]
+  },
+  {
+   "d_exp": -13.0,
+   "truth": "diverge",
+   "f64": "diverge",
+   "f64_wrong": false,
+   "verdict": "cert_not_event",
+   "pirg_sound": true,
+   "br": [
+    2,
+    1,
+    131073,
+    65536
+   ]
+  },
+  {
+   "d_exp": -18.0,
+   "truth": "diverge",
+   "f64": "marginal",
+   "f64_wrong": true,
+   "verdict": "cert_not_event",
+   "pirg_sound": true,
+   "br": [
+    2,
+    1,
+    131073,
+    65536
+   ]
+  },
+  {
+   "d_exp": -10.0,
+   "truth": "converge",
+   "f64": "converge",
+   "f64_wrong": false,
+   "verdict": "cert_event",
+   "pirg_sound": true,
+   "br": [
+    131071,
+    65536,
+    2,
+    1
+   ]
+  },
+  {
+   "d_exp": -11.0,
+   "truth": "diverge",
+   "f64": "diverge",
+   "f64_wrong": false,
+   "verdict": "cert_not_event",
+   "pirg_sound": true,
+   "br": [
+    2,
+    1,
+    131073,
+    65536
+   ]
+  },
+  {
+   "d_exp": -13.0,
+   "truth": "diverge",
+   "f64": "diverge",
+   "f64_wrong": false,
+   "verdict": "cert_not_event",
+   "pirg_sound": true,
+   "br": [
+    2,
+    1,
+    131073,
+    65536
+   ]
+  },
+  {
+   "d_exp": -10.0,
+   "truth": "converge",
+   "f64": "converge",
+   "f64_wrong": false,
+   "verdict": "cert_event",
+   "pirg_sound": true,
+   "br": [
+    131071,
+    65536,
+    2,
+    1
+   ]
+  },
+  {
+   "d_exp": -17.0,
+   "truth": "diverge",
+   "f64": "marginal",
+   "f64_wrong": true,
+   "verdict": "cert_not_event",
+   "pirg_sound": true,
+   "br": [
+    2,
+    1,
+    131073,
+    65536
+   ]
+  },
+  {
+   "d_exp": -13.0,
+   "truth": "converge",
+   "f64": "converge",
+   "f64_wrong": false,
+   "verdict": "cert_event",
+   "pirg_sound": true,
+   "br": [
+    131071,
+    65536,
+    2,
+    1
+   ]
+  },
+  {
+   "d_exp": -14.0,
+   "truth": "converge",
+   "f64": "converge",
+   "f64_wrong": false,
+   "verdict": "cert_event",
+   "pirg_sound": true,
+   "br": [
+    131071,
+    65536,
+    2,
+    1
+   ]
+  },
+  {
+   "d_exp": -12.0,
+   "truth": "diverge",
+   "f64": "diverge",
+   "f64_wrong": false,
+   "verdict": "cert_not_event",
+   "pirg_sound": true,
+   "br": [
+    2,
+    1,
+    131073,
+    65536
+   ]
+  },
+  {
+   "d_exp": -15.0,
+   "truth": "converge",
+   "f64": "converge",
+   "f64_wrong": false,
+   "verdict": "cert_event",
+   "pirg_sound": true,
+   "br": [
+    131071,
+    65536,
+    2,
+    1
+   ]
+  },
+  {
+   "d_exp": -16.0,
+   "truth": "diverge",
+   "f64": "marginal",
+   "f64_wrong": true,
+   "verdict": "cert_not_event",
+   "pirg_sound": true,
+   "br": [
+    2,
+    1,
+    131073,
+    65536
+   ]
+  },
+  {
+   "d_exp": -16.0,
+   "truth": "converge",
+   "f64": "marginal",
+   "f64_wrong": true,
+   "verdict": "cert_event",
+   "pirg_sound": true,
+   "br": [
+    131071,
+    65536,
+    2,
+    1
+   ]
+  },
+  {
+   "d_exp": -10.0,
+   "truth": "diverge",
+   "f64": "diverge",
+   "f64_wrong": false,
+   "verdict": "cert_not_event",
+   "pirg_sound": true,
+   "br": [
+    2,
+    1,
+    131073,
+    65536
+   ]
+  },
+  {
+   "d_exp": -14.0,
+   "truth": "diverge",
+   "f64": "diverge",
+   "f64_wrong": false,
+   "verdict": "cert_not_event",
+   "pirg_sound": true,
+   "br": [
+    2,
+    1,
+    131073,
+    65536
+   ]
+  },
+  {
+   "d_exp": -21.0,
+   "truth": "converge",
+   "f64": "marginal",
+   "f64_wrong": true,
+   "verdict": "cert_event",
+   "pirg_sound": true,
+   "br": [
+    131071,
+    65536,
+    2,
+    1
+   ]
+  },
+  {
+   "d_exp": -18.0,
+   "truth": "diverge",
+   "f64": "marginal",
+   "f64_wrong": true,
+   "verdict": "cert_not_event",
+   "pirg_sound": true,
+   "br": [
+    2,
+    1,
+    131073,
+    65536
+   ]
+  },
+  {
+   "d_exp": -18.0,
+   "truth": "converge",
+   "f64": "marginal",
+   "f64_wrong": true,
+   "verdict": "cert_event",
+   "pirg_sound": true,
+   "br": [
+    131071,
+    65536,
+    2,
+    1
+   ]
+  },
+  {
+   "d_exp": -13.0,
+   "truth": "converge",
+   "f64": "converge",
+   "f64_wrong": false,
+   "verdict": "cert_event",
+   "pirg_sound": true,
+   "br": [
+    131071,
+    65536,
+    2,
+    1
+   ]
+  },
+  {
+   "d_exp": -21.0,
+   "truth": "diverge",
+   "f64": "marginal",
+   "f64_wrong": true,
+   "verdict": "cert_not_event",
+   "pirg_sound": true,
+   "br": [
+    2,
+    1,
+    131073,
+    65536
+   ]
+  },
+  {
+   "d_exp": -17.0,
+   "truth": "diverge",
+   "f64": "marginal",
+   "f64_wrong": true,
+   "verdict": "cert_not_event",
+   "pirg_sound": true,
+   "br": [
+    2,
+    1,
+    131073,
+    65536
+   ]
+  },
+  {
+   "d_exp": -12.0,
+   "truth": "converge",
+   "f64": "converge",
+   "f64_wrong": false,
+   "verdict": "cert_event",
+   "pirg_sound": true,
+   "br": [
+    131071,
+    65536,
+    2,
+    1
+   ]
+  },
+  {
+   "d_exp": -13.0,
+   "truth": "converge",
+   "f64": "converge",
+   "f64_wrong": false,
+   "verdict": "cert_event",
+   "pirg_sound": true,
+   "br": [
+    131071,
+    65536,
+    2,
+    1
+   ]
+  },
+  {
+   "d_exp": -19.0,
+   "truth": "diverge",
+   "f64": "marginal",
+   "f64_wrong": true,
+   "verdict": "cert_not_event",
+   "pirg_sound": true,
+   "br": [
+    2,
+    1,
+    131073,
+    65536
+   ]
+  },
+  {
+   "d_exp": -17.0,
+   "truth": "converge",
+   "f64": "marginal",
+   "f64_wrong": true,
+   "verdict": "cert_event",
+   "pirg_sound": true,
+   "br": [
+    131071,
+    65536,
+    2,
+    1
+   ]
+  },
+  {
+   "d_exp": -16.0,
+   "truth": "diverge",
+   "f64": "marginal",
+   "f64_wrong": true,
+   "verdict": "cert_not_event",
+   "pirg_sound": true,
+   "br": [
+    2,
+    1,
+    131073,
+    65536
+   ]
+  },
+  {
+   "d_exp": -20.0,
+   "truth": "converge",
+   "f64": "marginal",
+   "f64_wrong": true,
+   "verdict": "cert_event",
+   "pirg_sound": true,
+   "br": [
+    131071,
+    65536,
+    2,
+    1
+   ]
+  },
+  {
+   "d_exp": -12.0,
+   "truth": "converge",
+   "f64": "converge",
+   "f64_wrong": false,
+   "verdict": "cert_event",
+   "pirg_sound": true,
+   "br": [
+    131071,
+    65536,
+    2,
+    1
+   ]
+  },
+  {
+   "d_exp": -16.0,
+   "truth": "diverge",
+   "f64": "marginal",
+   "f64_wrong": true,
+   "verdict": "cert_not_event",
+   "pirg_sound": true,
+   "br": [
+    2,
+    1,
+    131073,
+    65536
+   ]
+  },
+  {
+   "d_exp": -16.0,
+   "truth": "diverge",
+   "f64": "marginal",
+   "f64_wrong": true,
+   "verdict": "cert_not_event",
+   "pirg_sound": true,
+   "br": [
+    2,
+    1,
+    131073,
+    65536
+   ]
+  },
+  {
+   "d_exp": -10.0,
+   "truth": "diverge",
+   "f64": "diverge",
+   "f64_wrong": false,
+   "verdict": "cert_not_event",
+   "pirg_sound": true,
+   "br": [
+    2,
+    1,
+    131073,
+    65536
+   ]
+  },
+  {
+   "d_exp": -11.0,
+   "truth": "diverge",
+   "f64": "diverge",
+   "f64_wrong": false,
+   "verdict": "cert_not_event",
+   "pirg_sound": true,
+   "br": [
+    2,
+    1,
+    131073,
+    65536
+   ]
+  },
+  {
+   "d_exp": -18.0,
+   "truth": "diverge",
+   "f64": "marginal",
+   "f64_wrong": true,
+   "verdict": "cert_not_event",
+   "pirg_sound": true,
+   "br": [
+    2,
+    1,
+    131073,
+    65536
+   ]
+  },
+  {
+   "d_exp": -20.0,
+   "truth": "converge",
+   "f64": "marginal",
+   "f64_wrong": true,
+   "verdict": "cert_event",
+   "pirg_sound": true,
+   "br": [
+    131071,
+    65536,
+    2,
+    1
+   ]
+  },
+  {
+   "d_exp": -10.0,
+   "truth": "converge",
+   "f64": "converge",
+   "f64_wrong": false,
+   "verdict": "cert_event",
+   "pirg_sound": true,
+   "br": [
+    131071,
+    65536,
+    2,
+    1
+   ]
+  },
+  {
+   "d_exp": -21.0,
+   "truth": "converge",
+   "f64": "marginal",
+   "f64_wrong": true,
+   "verdict": "cert_event",
+   "pirg_sound": true,
+   "br": [
+    131071,
+    65536,
+    2,
+    1
+   ]
+  },
+  {
+   "d_exp": -13.0,
+   "truth": "converge",
+   "f64": "converge",
+   "f64_wrong": false,
+   "verdict": "cert_event",
+   "pirg_sound": true,
+   "br": [
+    131071,
+    65536,
+    2,
+    1
+   ]
+  },
+  {
+   "d_exp": -15.0,
+   "truth": "diverge",
+   "f64": "diverge",
+   "f64_wrong": false,
+   "verdict": "cert_not_event",
+   "pirg_sound": true,
+   "br": [
+    2,
+    1,
+    131073,
+    65536
+   ]
+  },
+  {
+   "d_exp": -12.0,
+   "truth": "converge",
+   "f64": "converge",
+   "f64_wrong": false,
+   "verdict": "cert_event",
+   "pirg_sound": true,
+   "br": [
+    131071,
+    65536,
+    2,
+    1
+   ]
+  },
+  {
+   "d_exp": -19.0,
+   "truth": "diverge",
+   "f64": "marginal",
+   "f64_wrong": true,
+   "verdict": "cert_not_event",
+   "pirg_sound": true,
+   "br": [
+    2,
+    1,
+    131073,
+    65536
+   ]
+  },
+  {
+   "d_exp": -17.0,
+   "truth": "converge",
+   "f64": "marginal",
+   "f64_wrong": true,
+   "verdict": "cert_event",
+   "pirg_sound": true,
+   "br": [
+    131071,
+    65536,
+    2,
+    1
+   ]
+  },
+  {
+   "d_exp": -11.0,
+   "truth": "diverge",
+   "f64": "diverge",
+   "f64_wrong": false,
+   "verdict": "cert_not_event",
+   "pirg_sound": true,
+   "br": [
+    2,
+    1,
+    131073,
+    65536
+   ]
+  },
+  {
+   "d_exp": -18.0,
+   "truth": "diverge",
+   "f64": "marginal",
+   "f64_wrong": true,
+   "verdict": "cert_not_event",
+   "pirg_sound": true,
+   "br": [
+    2,
+    1,
+    131073,
+    65536
+   ]
+  },
+  {
+   "d_exp": -13.0,
+   "truth": "diverge",
+   "f64": "diverge",
+   "f64_wrong": false,
+   "verdict": "cert_not_event",
+   "pirg_sound": true,
+   "br": [
+    2,
+    1,
+    131073,
+    65536
+   ]
+  },
+  {
+   "d_exp": -16.0,
+   "truth": "converge",
+   "f64": "marginal",
+   "f64_wrong": true,
+   "verdict": "cert_event",
+   "pirg_sound": true,
+   "br": [
+    131071,
+    65536,
+    2,
+    1
+   ]
+  },
+  {
+   "d_exp": -21.0,
+   "truth": "diverge",
+   "f64": "marginal",
+   "f64_wrong": true,
+   "verdict": "cert_not_event",
+   "pirg_sound": true,
+   "br": [
+    2,
+    1,
+    131073,
+    65536
+   ]
+  },
+  {
+   "d_exp": -15.0,
+   "truth": "diverge",
+   "f64": "diverge",
+   "f64_wrong": false,
+   "verdict": "cert_not_event",
+   "pirg_sound": true,
+   "br": [
+    2,
+    1,
+    131073,
+    65536
+   ]
+  },
+  {
+   "d_exp": -17.0,
+   "truth": "converge",
+   "f64": "marginal",
+   "f64_wrong": true,
+   "verdict": "cert_event",
+   "pirg_sound": true,
+   "br": [
+    131071,
+    65536,
+    2,
+    1
+   ]
+  },
+  {
+   "d_exp": -11.0,
+   "truth": "converge",
+   "f64": "converge",
+   "f64_wrong": false,
+   "verdict": "cert_event",
+   "pirg_sound": true,
+   "br": [
+    131071,
+    65536,
+    2,
+    1
+   ]
+  },
+  {
+   "d_exp": -14.0,
+   "truth": "diverge",
+   "f64": "diverge",
+   "f64_wrong": false,
+   "verdict": "cert_not_event",
+   "pirg_sound": true,
+   "br": [
+    2,
+    1,
+    131073,
+    65536
+   ]
+  },
+  {
+   "d_exp": -20.0,
+   "truth": "converge",
+   "f64": "marginal",
+   "f64_wrong": true,
+   "verdict": "cert_event",
+   "pirg_sound": true,
+   "br": [
+    131071,
+    65536,
+    2,
+    1
+   ]
+  },
+  {
+   "d_exp": -18.0,
+   "truth": "diverge",
+   "f64": "marginal",
+   "f64_wrong": true,
+   "verdict": "cert_not_event",
+   "pirg_sound": true,
+   "br": [
+    2,
+    1,
+    131073,
+    65536
+   ]
+  },
+  {
+   "d_exp": -17.0,
+   "truth": "converge",
+   "f64": "marginal",
+   "f64_wrong": true,
+   "verdict": "cert_event",
+   "pirg_sound": true,
+   "br": [
+    131071,
+    65536,
+    2,
+    1
+   ]
+  },
+  {
+   "d_exp": -17.0,
+   "truth": "diverge",
+   "f64": "marginal",
+   "f64_wrong": true,
+   "verdict": "cert_not_event",
+   "pirg_sound": true,
+   "br": [
+    2,
+    1,
+    131073,
+    65536
+   ]
+  },
+  {
+   "d_exp": -14.0,
+   "truth": "converge",
+   "f64": "converge",
+   "f64_wrong": false,
+   "verdict": "cert_event",
+   "pirg_sound": true,
+   "br": [
+    131071,
+    65536,
+    2,
+    1
+   ]
+  },
+  {
+   "d_exp": -14.0,
+   "truth": "diverge",
+   "f64": "diverge",
+   "f64_wrong": false,
+   "verdict": "cert_not_event",
+   "pirg_sound": true,
+   "br": [
+    2,
+    1,
+    131073,
+    65536
+   ]
+  },
+  {
+   "d_exp": -15.0,
+   "truth": "converge",
+   "f64": "converge",
+   "f64_wrong": false,
+   "verdict": "cert_event",
+   "pirg_sound": true,
+   "br": [
+    131071,
+    65536,
+    2,
+    1
+   ]
+  },
+  {
+   "d_exp": -14.0,
+   "truth": "diverge",
+   "f64": "diverge",
+   "f64_wrong": false,
+   "verdict": "cert_not_event",
+   "pirg_sound": true,
+   "br": [
+    2,
+    1,
+    131073,
+    65536
+   ]
+  },
+  {
+   "d_exp": -14.0,
+   "truth": "converge",
+   "f64": "converge",
+   "f64_wrong": false,
+   "verdict": "cert_event",
+   "pirg_sound": true,
+   "br": [
+    131071,
+    65536,
+    2,
+    1
+   ]
+  },
+  {
+   "d_exp": -18.0,
+   "truth": "diverge",
+   "f64": "marginal",
+   "f64_wrong": true,
+   "verdict": "cert_not_event",
+   "pirg_sound": true,
+   "br": [
+    2,
+    1,
+    131073,
+    65536
+   ]
+  },
+  {
+   "d_exp": -18.0,
+   "truth": "converge",
+   "f64": "marginal",
+   "f64_wrong": true,
+   "verdict": "cert_event",
+   "pirg_sound": true,
+   "br": [
+    131071,
+    65536,
+    2,
+    1
+   ]
+  },
+  {
+   "d_exp": -12.0,
+   "truth": "diverge",
+   "f64": "diverge",
+   "f64_wrong": false,
+   "verdict": "cert_not_event",
+   "pirg_sound": true,
+   "br": [
+    2,
+    1,
+    131073,
+    65536
+   ]
+  },
+  {
+   "d_exp": -10.0,
+   "truth": "converge",
+   "f64": "converge",
+   "f64_wrong": false,
+   "verdict": "cert_event",
+   "pirg_sound": true,
+   "br": [
+    131071,
+    65536,
+    2,
+    1
+   ]
+  },
+  {
+   "d_exp": -13.0,
+   "truth": "diverge",
+   "f64": "diverge",
+   "f64_wrong": false,
+   "verdict": "cert_not_event",
+   "pirg_sound": true,
+   "br": [
+    2,
+    1,
+    131073,
+    65536
+   ]
+  },
+  {
+   "d_exp": -16.0,
+   "truth": "converge",
+   "f64": "marginal",
+   "f64_wrong": true,
+   "verdict": "cert_event",
+   "pirg_sound": true,
+   "br": [
+    131071,
+    65536,
+    2,
+    1
+   ]
+  },
+  {
+   "d_exp": -19.0,
+   "truth": "converge",
+   "f64": "marginal",
+   "f64_wrong": true,
+   "verdict": "cert_event",
+   "pirg_sound": true,
+   "br": [
+    131071,
+    65536,
+    2,
+    1
+   ]
+  },
+  {
+   "d_exp": -13.0,
+   "truth": "diverge",
+   "f64": "diverge",
+   "f64_wrong": false,
+   "verdict": "cert_not_event",
+   "pirg_sound": true,
+   "br": [
+    2,
+    1,
+    131073,
+    65536
+   ]
+  },
+  {
+   "d_exp": -16.0,
+   "truth": "diverge",
+   "f64": "marginal",
+   "f64_wrong": true,
+   "verdict": "cert_not_event",
+   "pirg_sound": true,
+   "br": [
+    2,
+    1,
+    131073,
+    65536
+   ]
+  },
+  {
+   "d_exp": -18.0,
+   "truth": "diverge",
+   "f64": "marginal",
+   "f64_wrong": true,
+   "verdict": "cert_not_event",
+   "pirg_sound": true,
+   "br": [
+    2,
+    1,
+    131073,
+    65536
+   ]
+  },
+  {
+   "d_exp": -16.0,
+   "truth": "diverge",
+   "f64": "marginal",
+   "f64_wrong": true,
+   "verdict": "cert_not_event",
+   "pirg_sound": true,
+   "br": [
+    2,
+    1,
+    131073,
+    65536
+   ]
+  },
+  {
+   "d_exp": -20.0,
+   "truth": "converge",
+   "f64": "marginal",
+   "f64_wrong": true,
+   "verdict": "cert_event",
+   "pirg_sound": true,
+   "br": [
+    131071,
+    65536,
+    2,
+    1
+   ]
+  },
+  {
+   "d_exp": -13.0,
+   "truth": "diverge",
+   "f64": "diverge",
+   "f64_wrong": false,
+   "verdict": "cert_not_event",
+   "pirg_sound": true,
+   "br": [
+    2,
+    1,
+    131073,
+    65536
+   ]
+  },
+  {
+   "d_exp": -12.0,
+   "truth": "converge",
+   "f64": "converge",
+   "f64_wrong": false,
+   "verdict": "cert_event",
+   "pirg_sound": true,
+   "br": [
+    131071,
+    65536,
+    2,
+    1
+   ]
+  },
+  {
+   "d_exp": -13.0,
+   "truth": "converge",
+   "f64": "converge",
+   "f64_wrong": false,
+   "verdict": "cert_event",
+   "pirg_sound": true,
+   "br": [
+    131071,
+    65536,
+    2,
+    1
+   ]
+  },
+  {
+   "d_exp": -14.0,
+   "truth": "diverge",
+   "f64": "diverge",
+   "f64_wrong": false,
+   "verdict": "cert_not_event",
+   "pirg_sound": true,
+   "br": [
+    2,
+    1,
+    131073,
+    65536
+   ]
+  },
+  {
+   "d_exp": -13.0,
+   "truth": "diverge",
+   "f64": "diverge",
+   "f64_wrong": false,
+   "verdict": "cert_not_event",
+   "pirg_sound": true,
+   "br": [
+    2,
+    1,
+    131073,
+    65536
+   ]
+  },
+  {
+   "d_exp": -13.0,
+   "truth": "diverge",
+   "f64": "diverge",
+   "f64_wrong": false,
+   "verdict": "cert_not_event",
+   "pirg_sound": true,
+   "br": [
+    2,
+    1,
+    131073,
+    65536
+   ]
+  },
+  {
+   "d_exp": -21.0,
+   "truth": "diverge",
+   "f64": "marginal",
+   "f64_wrong": true,
+   "verdict": "cert_not_event",
+   "pirg_sound": true,
+   "br": [
+    2,
+    1,
+    131073,
+    65536
+   ]
+  },
+  {
+   "d_exp": -19.0,
+   "truth": "converge",
+   "f64": "marginal",
+   "f64_wrong": true,
+   "verdict": "cert_event",
+   "pirg_sound": true,
+   "br": [
+    131071,
+    65536,
+    2,
+    1
+   ]
+  },
+  {
+   "d_exp": -14.0,
+   "truth": "diverge",
+   "f64": "diverge",
+   "f64_wrong": false,
+   "verdict": "cert_not_event",
+   "pirg_sound": true,
+   "br": [
+    2,
+    1,
+    131073,
+    65536
+   ]
+  },
+  {
+   "d_exp": -16.0,
+   "truth": "diverge",
+   "f64": "marginal",
+   "f64_wrong": true,
+   "verdict": "cert_not_event",
+   "pirg_sound": true,
+   "br": [
+    2,
+    1,
+    131073,
+    65536
+   ]
+  },
+  {
+   "d_exp": -17.0,
+   "truth": "diverge",
+   "f64": "marginal",
+   "f64_wrong": true,
+   "verdict": "cert_not_event",
+   "pirg_sound": true,
+   "br": [
+    2,
+    1,
+    131073,
+    65536
+   ]
+  },
+  {
+   "d_exp": -11.0,
+   "truth": "converge",
+   "f64": "converge",
+   "f64_wrong": false,
+   "verdict": "cert_event",
+   "pirg_sound": true,
+   "br": [
+    131071,
+    65536,
+    2,
+    1
+   ]
+  },
+  {
+   "d_exp": -21.0,
+   "truth": "diverge",
+   "f64": "marginal",
+   "f64_wrong": true,
+   "verdict": "cert_not_event",
+   "pirg_sound": true,
+   "br": [
+    2,
+    1,
+    131073,
+    65536
+   ]
+  },
+  {
+   "d_exp": -10.0,
+   "truth": "converge",
+   "f64": "converge",
+   "f64_wrong": false,
+   "verdict": "cert_event",
+   "pirg_sound": true,
+   "br": [
+    131071,
+    65536,
+    2,
+    1
+   ]
+  },
+  {
+   "d_exp": -12.0,
+   "truth": "diverge",
+   "f64": "diverge",
+   "f64_wrong": false,
+   "verdict": "cert_not_event",
+   "pirg_sound": true,
+   "br": [
+    2,
+    1,
+    131073,
+    65536
+   ]
+  },
+  {
+   "d_exp": -20.0,
+   "truth": "converge",
+   "f64": "marginal",
+   "f64_wrong": true,
+   "verdict": "cert_event",
+   "pirg_sound": true,
+   "br": [
+    131071,
+    65536,
+    2,
+    1
+   ]
+  },
+  {
+   "d_exp": -21.0,
+   "truth": "diverge",
+   "f64": "marginal",
+   "f64_wrong": true,
+   "verdict": "cert_not_event",
+   "pirg_sound": true,
+   "br": [
+    2,
+    1,
+    131073,
+    65536
+   ]
+  },
+  {
+   "d_exp": -18.0,
+   "truth": "converge",
+   "f64": "marginal",
+   "f64_wrong": true,
+   "verdict": "cert_event",
+   "pirg_sound": true,
+   "br": [
+    131071,
+    65536,
+    2,
+    1
+   ]
+  }
+ ]
+}

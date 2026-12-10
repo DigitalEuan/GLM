@@ -1,0 +1,43 @@
+{
+ "model": "x<-x^2+1/4",
+ "x0": "1/5",
+ "c": "1/4",
+ "rows": [
+  {
+   "log2_budget": 8,
+   "cap_step": 7,
+   "survived_T40": false,
+   "bits_at_cap": 426
+  },
+  {
+   "log2_budget": 10,
+   "cap_step": 9,
+   "survived_T40": false,
+   "bits_at_cap": 1701
+  },
+  {
+   "log2_budget": 12,
+   "cap_step": 11,
+   "survived_T40": false,
+   "bits_at_cap": 6804
+  },
+  {
+   "log2_budget": 14,
+   "cap_step": 13,
+   "survived_T40": false,
+   "bits_at_cap": 27214
+  },
+  {
+   "log2_budget": 16,
+   "cap_step": 15,
+   "survived_T40": false,
+   "bits_at_cap": 108853
+  },
+  {
+   "log2_budget": 18,
+   "cap_step": 17,
+   "survived_T40": false,
+   "bits_at_cap": 435412
+  }
+ ]
+}

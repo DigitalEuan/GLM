@@ -1,0 +1,96 @@
+**Model sketch**  
+(Discrete, parallel, permanently dynamic process-until-read, strict exactness / no floats, four timed base movements, layered architecture, plus the new certificate loop, concrete representation, and conflict rules.)
+
+### 1. Design goals that shape every choice
+- The base remains minimal and fully operational: only the four arithmetic movements, discrete ticks, and parallelism.
+- Everything stays exact; rationals (or an equivalent float-free domain) are the only numeric values that ever exist.
+- The system is a live process; values are observations, not stored final results.
+- Higher layers may be convenient, geometric, or iterative, but must be able to obtain machine-checkable certificates from the base that their views remain faithful.
+- Parallelism is real, yet reads must be deterministic and certifiable. This forces explicit conflict rules and a representation that makes dependence and versioning visible.
+
+### 2. Representation of registers (base layer)
+A register is a first-class, versioned node in a directed acyclic graph (or a more general process graph allowing controlled cycles for iteration). Each register \(R\) contains:
+
+- **Exact payload**: a rational number represented as a reduced pair of integers \((p, q)\) with \(q > 0\), \(\gcd(|p|,q)=1\), or an equivalent exact encoding (e.g., integer linear combination of a fixed basis). No floating-point format is ever used.
+- **Version / timestamp**: a pair \((t, v)\) where \(t\) is the tick at which the current payload became valid and \(v\) is a monotonic version counter.
+- **Dependency set**: the finite set of registers (and their versions) whose values were read to produce the current payload.
+- **Pending operation queue**: a sequence of not-yet-executed or partially-executed base operations that target this register.
+- **Certificate attachments**: zero or more base-generated certificates (see §5) that justify the current payload, the reduction steps that produced it, or bounds on a live process.
+- **Process continuation** (optional): for streaming or iterative registers, a description of the next exact refinement steps that will be scheduled automatically.
+
+The collection of all registers plus the pending operations forms the live global state. Because every payload is exact and every dependence is recorded, the state is always inspectable and certifiable.
+
+### 3. Base operations, ticks, and parallelism
+The only primitive transitions are the four movements:
+
+- \(R \leftarrow R + S\) or \(R \leftarrow R - S\) (translation)
+- \(R \leftarrow R \times S\) or \(R \leftarrow R \div S\) (scaling; division by zero aborts the operation after its ticks)
+
+Each operation declaration carries an explicit positive integer tick cost (default 1).  
+
+In any discrete tick the scheduler selects a maximal set of *non-conflicting* operations and fires them simultaneously. After the tick, versions and timestamps of written registers are updated and new certificates may be attached.
+
+### 4. Conflict rules (and why they are chosen)
+Two operations conflict when their concurrent execution could make the subsequent state non-deterministic or uncertifiable. The rules are:
+
+1. **Write–write conflict**: two operations that target the same register in the same tick.  
+   Forbidden. Reason: the final payload would depend on an arbitrary serial order; certificates could not name a unique justifying sequence.
+
+2. **Read–write conflict**: an operation that writes register \(R\) and another that reads \(R\) in the same tick.  
+   Forbidden (or the read is forced to see the pre-tick version). Reason: the reader would obtain a value that is not stable for the duration of the tick, breaking the recorded dependency set and making certificates about “the value that was used” impossible to verify.
+
+3. **Independent operations**: no shared registers, or only read–read sharing.  
+   Allowed and encouraged. Reason: true parallelism with no semantic interference; the global state transition remains a pure function of the chosen set, which simplifies certificate generation.
+
+Resolution policy when a conflict is detected: the scheduler aborts the lower-priority operation (priority can be static, age-based, or explicit) and requeues it for a later tick. No silent merging or non-deterministic choice is permitted.  
+
+These rules keep every tick a deterministic, atomic, parallel step. Determinism is essential for certificates: a certificate can quote the exact set of operations that fired and the exact versions they read.
+
+### 5. Certificate loop from the eased layers
+Higher layers are not trusted by default. They therefore contain an explicit **certificate loop**:
+
+- At chosen points (after a symbolic simplification, after a block of iterative refinement, before exposing a value to a user, or on a periodic timer) a higher layer issues a *check-in* request to the base.
+- The request names one or more registers (or a subgraph) and asks for certificates of specific claims, for example:
+  - “The current payload of \(R\) is exactly the rational obtained by the recorded dependency chain.”
+  - “All operations that produced this payload respected the conflict rules and used only the four base movements.”
+  - “The live process attached to \(R\) has performed \(k\) exact refinement steps and the partial result is \(p/q\) with explicit remainder bound \(B\).”
+  - “Two registers are algebraically equal (or differ by a known exact quantity).”
+- The base answers by returning compact, machine-checkable certificates (hashes of version histories, signed reduction traces, dependency Merkle trees, or formal proof objects). Because the base state is exact and the conflict rules guarantee deterministic transitions, such certificates can be generated efficiently and verified independently.
+- If a certificate fails or cannot be produced, the higher layer must either recompute from the base or fall back to a safer, slower path. This loop keeps the eased layers honest while still allowing them to cache, rewrite, and abstract.
+
+The certificate loop is itself implemented with ordinary base operations and reads; it does not introduce new numeric primitives.
+
+### 6. Process-until-read dynamics (refined)
+- The machine never spontaneously normalises a register to a terminal value. Registers remain live processes.
+- A **read** is an explicit observation:
+  - The reader may request a certificate together with the value.
+  - The base ensures that all operations on which the chosen version depends have completed, respecting conflict rules.
+  - The returned object is always an exact rational (plus optional certificate and process metadata).
+  - The process may continue after the read; later reads can obtain later exact snapshots.
+- Background parallel work (refinement, speculative simplification, certificate pre-computation) may run continuously between reads.
+
+### 7. Higher (eased) layers
+They sit above the base and may introduce:
+
+- Caching of exact payloads and their certificates.
+- Symbolic algebraic rewriting that reduces future tick counts.
+- Parallel combinators and scheduling hints.
+- Iterative or streaming processes (series summation, Newton-style refinement, geometric iterations) that remain exact at every finite stage.
+- Geometric interpretations (registers as points or lattice vectors; operations as timed movements).
+- The certificate loop described above, used both for internal integrity and for exporting trustworthy results.
+
+Every higher-layer construct must lower to parallel timed base operations and must be prepared to justify itself by check-in certificates.
+
+### 8. Summary of the refined architecture
+- **Base**: exact rational registers with versioned payloads, dependency tracking, pending timed operations, and the ability to emit certificates. Four movements only. Discrete ticks. Parallel execution under strict conflict rules that protect determinism and certifiability.
+- **Dynamics**: permanently live process graph; observation occurs only on explicit read.
+- **Exactness**: absolute; no floats at any level.
+- **Eased layers**: convenience, geometry, iteration, caching, and a mandatory certificate loop that continually re-anchors them to the exact base.
+- **Reasons for the key mechanisms**:
+  - Versioned representation + dependency sets make every value auditable.
+  - Conflict rules guarantee that parallel ticks stay deterministic, which is a prerequisite for useful certificates.
+  - The certificate loop lets higher layers be aggressive about optimisation while remaining accountable to the exact base.
+
+The model is now a parallel, timed, exact, certifying process calculus built on the four arithmetic movements. Higher layers can be as ergonomic or geometric as desired, yet every observable result can be accompanied by a base-generated certificate that it has not drifted from exactness.
+
+Next natural refinements: concrete certificate formats, a small worked example of a parallel iterative process with check-ins and the precise scheduler algorithm.

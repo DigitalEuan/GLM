@@ -1,0 +1,4 @@
+__pycache__/
+core/packcore.so
+core/packcore.dylib
+memory/

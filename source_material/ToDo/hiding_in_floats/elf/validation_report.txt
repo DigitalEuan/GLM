@@ -1,0 +1,10 @@
+Santa 2026 Elf Calculator -- elfbeam submission package
+
+puzzles with a valid program: 1000 of 1000
+total instructions (the score): 196967
+sum of lower bounds (distinct targets not in the seeds): 26898
+best result per source: elfbeam-pass2 43 puzzles, elfbeam-pass1 934 puzzles, v4 23 puzzles
+  v4: 1000 valid puzzles, 331744 instructions (331.7 avg)
+  v5: 358 valid puzzles, 135717 instructions (379.1 avg)
+  elfbeam-pass1: 1000 valid puzzles, 199296 instructions (199.3 avg)
+  elfbeam-pass2: 195 valid puzzles, 39733 instructions (203.8 avg)

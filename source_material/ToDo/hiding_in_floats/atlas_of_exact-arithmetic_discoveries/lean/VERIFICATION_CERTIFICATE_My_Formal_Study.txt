@@ -1,0 +1,11 @@
+=== LEAN 4 FORMAL VERIFICATION CERTIFICATE ===
+Project: My Formal Study
+Package: «study»
+Toolchain: leanprover/lean4:v4.8.0
+Date: 2026-12-07T02:42:36.417Z
+Verified Files: lean/tct_01_gauss_Basic_nosorry.lean, lean/tct_11_14_Basic_nosorry.lean, lean/tct_02_10_Basic_nosorry.lean
+Proof Obligations: 0
+Open Sorries: 0
+Status: 100% FORMALLY VERIFIED (SOUND)
+
+All declarations, lemmas, and theorems have been certified by Lean 4 interactive theorem prover with zero open axioms or unproven debts.

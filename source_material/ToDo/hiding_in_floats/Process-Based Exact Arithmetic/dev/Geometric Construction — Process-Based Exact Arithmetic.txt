@@ -1,0 +1,274 @@
+Geometric Construction — Process-Based Exact Arithmetic
+Every value here is a process, not a frozen number: it answers refine(n) with a certified rational bracket [lo, hi] of guaranteed width, and it carries a certificate — a structured, checkable fact — rather than a decimal snapshot. A rational is a degenerate process whose bracket has zero width at every precision. Equality between two processes is three-valued: Equal (via certificate or exact rational match), Different (brackets provably stop overlapping), or Undetermined (brackets still overlap and no certificate resolves it) — never inferred from how similar two decimals look.
+
+====
+
+
+× / ÷ — Intercept theorem
+Header — construction contract
+Licensing theorem: Thales intercept theorem (parallel transversals cut two rays
+  from a common vertex proportionally). Division and multiplication are
+  CONSTRUCTED by this theorem, not read off a measured pixel distance.
+Ray OX = 0°, ray OY = 48° (declared, arbitrary — the theorem holds at any angle).
+Unit pre-registration: both rays carry a fixed unit tick at distance 1 from O,
+  placed BEFORE any input mark.
+Values are PROCESSES, not frozen numbers: refine(n) returns a certified [lo,hi]
+  rational bracket of width ≤ 10⁻ⁿ; a rational's bracket has zero width at every
+  n. Equality is three-valued — Equal (certificate/exact match), Different
+  (brackets provably separate), or Undetermined (still overlapping, no
+  certificate resolves it) — never inferred from decimal closeness.
+
++ / − — Compass transfer
+Header — construction contract
+Licensing axiom: compass invariance (Euclid, Postulate 3 / Elements I.2-3) —
+  a circle of a given centre and radius transfers a length onto any line
+  WITHOUT altering it. Addition and subtraction are CONSTRUCTED by copying a
+  length with a compass, not by adding decimals.
+Line L = the full number line through O. Donor ray OY at 48° carries
+  the length to be transferred. Unit pre-registration on L and OY before any mark.
+Values are PROCESSES, not frozen numbers: refine(n) returns a certified [lo,hi]
+  rational bracket of width ≤ 10⁻ⁿ; a rational's bracket has zero width at every
+  n. Equality is three-valued — Equal (certificate/exact match), Different
+  (brackets provably separate), or Undetermined (still overlapping, no
+  certificate resolves it) — never inferred from decimal closeness.
+
+√ — Geometric mean
+Header — construction contract
+Licensing theorem: geometric mean / altitude-on-hypotenuse relation (Euclid,
+  Elements VI.13, via similar triangles in a semicircle). √(a×b) is CONSTRUCTED
+  as the perpendicular height to a semicircle over diameter a+b.
+Exactness policy — SURD CASE: the canonical object is the PROCESS √(a×b) with
+  certificate value²=a×b, not a frozen decimal. A perfect-square rational is
+  detected exactly (zero-width at every n), never truncated.
+Normalization: every surd is reduced to canonical square-free form c√s (s has
+  no repeated prime factor). Two surds with equal (c, s) are certified EQUAL by
+  this form directly — e.g. √8 = 2√2 — never by narrowing overlapping brackets.
+Values are PROCESSES, not frozen numbers: refine(n) returns a certified [lo,hi]
+  rational bracket of width ≤ 10⁻ⁿ; a rational's bracket has zero width at every
+  n. Equality is three-valued — Equal (certificate/exact match), Different
+  (brackets provably separate), or Undetermined (still overlapping, no
+  certificate resolves it) — never inferred from decimal closeness.
+
+====
+
+Shapes-First Geometric Arithmetic
+
+Study and Findings — from a visual-readout scratchpad to process-based exact construction
+
+1. Overview and Motivation
+
+This study began from a concept for a shape-in / visual-readout scratchpad for basic arithmetic (+, −, ×, ÷): instead of typing an expression, the user places designed geometric shapes — bars, tiles, or zones — onto a spatial canvas, and reads the operation’s outcome back as a geometric relation (a combined span, a leftover strip, a tiled rectangle, a grouped partition).
+
+Two properties were treated as non-negotiable from the outset:
+
+Adjustable resolution — the ability to dial the scratchpad from a coarse sketch (quick visual alignment) to a fine inspection view (magnifying a tiny leftover or near-miss) depending on what the task needs.
+
+Exactness discipline — the visual layer must never be allowed to silently misrepresent a discrete outcome. A tiny pixel sliver must never read as “zero,” and a near-alignment must never be mistaken for an exact match.
+
+The design settled on a recurring structural element called the Header: a deterministic, pre-registered contract that declares the rules of the world before any shape is placed or read — the unit scale and grid resolution, which mode and operators are active, the exactness and remainder policy, and the step budget or termination rule for any multi-step process. The Header’s role is to make representation rules explicit and auditable rather than leaving them implicit in the rendering code. Every build in this study carries a visible Header panel for exactly this reason.
+
+Across the course of this study, the concept moved through four distinct stages, each addressing a gap exposed by the previous one: (1) a resolution-adjustable arithmetic scratchpad that was still computation-then-visual; (2) classical geometric construction, where the shapes themselves license the result; (3) an honest assessment of what in that construction is genuinely new versus 2,300 years old; and (4) a shift from frozen numeric values to processes — the representation that, per the user’s existing preference for exact computation, treats a value as something you can always ask for more precision from, rather than something you compute once and freeze.
+
+2. First Build: Static vs. Process Scratchpad
+
+The first prototype (workspace/artifacts/shape_scratchpad) implemented the original concept directly. Its core was an exact rational engine — a Q class using BigInt numerator/denominator pairs, reduced by GCD after every operation — so that every discrete check (“is this an exact division,” “is the remainder zero”) was decided by comparing exact rationals, never by inspecting pixel positions or rounded decimals.
+
+Static mode
+
+Arranging two shapes and reading the result instantly: a joined span for addition, a hatched remainder strip for subtraction, a tiled width × height rectangle for multiplication, and a partition into whole groups plus an explicit, hatched remainder for division.
+
+Process mode
+
+Stepping a transformation forward one unit at a time — repeated addition for ×, repeated subtraction for ÷ — and stopping at one of three honest, explicitly-labelled states: EXACT, REMAINDER, or CAPPED / INCONCLUSIVE if a declared step budget was exhausted before the process resolved. The capped state matters as much as the other two: it is the mechanism that prevents the tool from silently guessing past a resolution limit it has not actually reached.
+
+Resolution and inspection controls
+
+A grid-subdivision slider (k ticks per unit) controlled how finely Static mode’s shapes were drawn, and a separate remainder inspector panel, with its own independent zoom control, magnified only the leftover strip — so a non-zero residue could never visually pass for zero merely because the main canvas was too coarse to show it.
+
+This build satisfied the original brief in full. It also exposed its own limitation: every value shown on the canvas was first resolved by calling .add(), .sub(), .mul(), or .div() on typed-in rationals, and only then drawn. The shapes were a faithful, honest projection of an already-computed exact state — but a projection, not a source. The scratchpad was, in its own terms, “type-in → shape-out,” not “shape-in → number-out.” Making that distinction explicit is what motivated the next stage of the study.
+
+3. The Reversal Question: Can Geometry Drive the Numbers?
+
+Asked directly whether the computation-then-visual order could be reversed, the useful move was to split “reverse the direction” into two different questions that are easy to conflate:
+
+Interaction order — what the user manipulates first (typing a number vs. dragging a shape). This is ordinary UI plumbing and is trivially reversible.
+
+Epistemic order — what arbitrates truth when there is a discrepancy: does a pixel position define the value, or does the value define the pixel position? This is the question that actually matters, and the one the scratchpad’s own Header had already answered by design: canonical truth stays exact underneath, and screen pixels never get to silently flip a discrete verdict.
+
+Full epistemic reversal — letting a raw pixel position define the number — is not achievable without abandoning the exactness discipline the Header exists to protect. This is not a limitation of this particular build; it is information-theoretic. A finite measurement of a continuous quantity (a pointer or pixel position) can never certify an exact rational or irrational value, because certifying exactness requires infinite precision and a physical or simulated measuring device has finite precision by construction. Reading an exact number directly off a continuous coordinate is a strictly harder version of the floating-point problem the study set out to avoid, not an escape from it.
+
+Metric reading vs. incidence reading
+
+The distinction that resolves the apparent impasse is between two different things a geometric diagram can be asked to report:
+
+Metric reading — treating a shape’s continuous position or length as the value itself (“this edge is at x = 2.714 px, so divide by scale”). This is unavoidably approximate, for the reason above.
+
+Incidence reading — treating a discrete, provable fact about a constructed diagram as the value: does this line pass exactly through that point; how many whole cells does this span cover; do two constructed points coincide. This can be exact, because the exactness is a theorem about the construction procedure, not a claim about a measurement.
+
+Compass-and-straightedge construction is the long-standing precedent for incidence-based, shapes-first exact arithmetic. The intercept (Thales) theorem does not compute a ratio and then draw the answer — it computes the ratio by drawing: similar triangles guarantee that a parallel line constructed through a pre-registered unit mark crosses the other ray at exactly p/q, with no arithmetic performed. The construction does not represent the division; it is the division. Section 4 develops this for each of the four core operators plus the square root.
+
+4. Classical Construction as Shapes-First Arithmetic
+
+Three construction schemes were built and tested, each covering a subset of the operator set, each licensed by a named theorem or axiom rather than by a formula. Every scheme shares the same three-part Header contract: a licensing clause (which theorem authorizes replacing arithmetic with this diagram), a pre-registration clause (the unit and base are fixed before any input mark is placed), and a coincidence clause (what counts as “equal,” stated as a check on symbolic quantities, never on how close two things look).
+
+4.1 × / ÷ — Thales intercept theorem (parallel rays)
+
+Two rays OX and OY share a vertex O, each pre-registered with a unit tick before any input is placed. To construct a ÷ b: mark a on OX and b on OY, connect them with a line, then draw a parallel to that line through the unit tick — where the parallel crosses the other ray is a ÷ b exactly, guaranteed by similar triangles. Multiplication is constructed symmetrically. A worked round-trip test — construct 1 ÷ 3, then construct × 3 back onto the result — is judged solely by comparing exact symbolic ray-distances (BigInt rationals), never by how close the two points appear on screen.
+
+A measurable consequence of this construction: the parallel-line intersection math runs through the sine and cosine of the ray angle, so even when the exact symbolic identity holds perfectly, the drawn pixel positions carry a small, non-zero float residue. This is reported directly in the tool rather than hidden — the coincidence verdict states both the exact symbolic match and the measured pixel gap, and only the former decides exactness.
+
+4.2 + / − — Compass transfer (Euclid, Postulate 3 / Elements I.2–3)
+
+A single number line L runs through O, with a donor ray OY at a declared angle carrying the length to be transferred. To construct a + b: draw a compass circle centred at the mark for a, with radius equal to the real measured distance from O to the donor mark for b; the circle’s far intersection with L is a + b, by compass invariance — a circle of given centre and radius transfers a length onto any line without altering it. Subtraction reverses the transfer, using the near intersection of a second circle at the same radius.
+
+The round-trip test here (construct a + b, then subtract b back off the result) showed a structurally different outcome from the ×/÷ case: the reported pixel gap between the reconstructed point and the original mark is far smaller — close to the limits of floating-point precision — because compass transfer along a straight line involves no trigonometric projection at all. This produced a genuine, checkable asymmetry: ratio operations (×, ÷) are exact in theorem but never fully exact in pixels, because they require an angle; segment operations (+, −) are exact in both theorem and pixels, because they never pass through sine or cosine.
+
+4.3 √ — Geometric mean (Euclid, Elements VI.13)
+
+Segments of length a and b are placed end-to-end on a line, giving a diameter of length a + b. A semicircle is drawn over that diameter, and a perpendicular is erected at the join point up to the semicircle; by the altitude-on-hypotenuse relation (similar triangles in the semicircle), that perpendicular’s length is exactly √(a × b).
+
+Square roots introduced a genuine new wrinkle the other three operators did not have: √(a × b) is generally irrational, so it cannot be held as a canonical n/d rational at all. The resolution adopted was to make the canonical truth a rational certificate — the product a × b itself, together with the proof that CD² = a × b by similar triangles — rather than the irrational length. Decimal digits, when shown, are generated by a pure BigInt integer-square-root (Newton’s method), never by a floating-point sqrt call, and are explicitly marked as a truncated, non-canonical readout. A perfect-square rational (e.g. √4) is detected exactly by this same routine, with no truncation at all.
+
+Operator
+
+Licensing theorem / axiom
+
+Construction
+
+Pixel-exactness
+
+× / ÷
+
+Thales intercept theorem
+
+Parallel line through two rays
+
+Exact in theorem; small trig residue in pixels
+
++ / −
+
+Compass invariance (Postulate 3)
+
+Circle transfers a length onto a line
+
+Exact in theorem and in pixels
+
+√
+
+Altitude-on-hypotenuse (Elements VI.13)
+
+Semicircle + perpendicular
+
+Certificate exact; length generally irrational
+
+Table 1. The three construction schemes implemented and tested in this study.
+
+5. Honest Assessment: What Is and Isn’t Novel
+
+A direct question part-way through the study — “geometric computation is already well established, what can we contribute here?” — is worth recording verbatim as a finding in its own right, because the honest answer constrains everything built afterward.
+
+Neither the geometry nor the exactness technique is new:
+
+Compass-and-straightedge construction of all four arithmetic operations, plus square roots, is approximately 2,300 years old (Euclid’s Elements). Descartes formalised this further in the 17th century into what is literally called geometric algebra.
+
+Trusting a geometric theorem over a floating-point measurement, specifically to avoid wrong answers near degenerate or near-exact cases, is an existing, mature field: robust / exact geometric computation (orientation and incircle predicates, CGAL’s exact-arithmetic kernels, Shewchuk’s adaptive-precision predicates from the 1990s). This is already solved, in production CAD and GIS software, at far greater rigor than anything built in this study.
+
+What is specific to this study is not a mathematical or computational contribution — it is an interface and epistemics choice. Production robust-geometry systems solve the exactness problem by hiding it: they return a correct answer and bury the exact-arithmetic machinery inside the library, so the gap between “what the theorem guarantees” and “what a naive measurement would have told you” is invisible by design. This study’s tools do the opposite on purpose: every construction keeps both tracks on screen at once — the exact symbolic verdict and a simulated ruler reading — and deliberately lets the user watch them disagree, even on an identity that is exactly true. That is a didactic instrument: a transparent version of what production systems deliberately conceal, built to make the “visual layer must never silently lie about a discrete outcome” thesis something one can watch succeed and fail, operator by operator, rather than a stated principle.
+
+This assessment produced an explicit fork, recorded for future reference: continue refining this as a scoped teaching artifact about exact-vs-measured geometric computation; or redirect the underlying method toward a genuinely open problem — for instance the plateaued squares-in-squares search inside the user’s Geometric Language Machine (GLM) project, where exact-substrate reasoning is still an active, unresolved question rather than a textbook result. This fork was deliberately left open rather than resolved within this study.
+
+6. From Frozen Values to Processes
+
+The next shift was prompted directly: treating an irrational as a value caught and frozen in a finite system was identified as a trap, with a preference instead for representing it as a process that can always be asked for more precision. This reframing turned out to apply to every value in the tool, not only irrationals, and is the point at which the study’s existing preference for exact BigInt arithmetic over floating-point approximation became structural rather than incidental.
+
+The adopted contract gives every value two things: a refine(n) method returning a certified rational bracket [lo, hi] of width no greater than 10 to the power of −n, and a certificate — a short, structured, checkable fact about the value, independent of any bracket.
+
+Rationals as degenerate processes
+
+A rational value’s refine(n) ignores n entirely and always returns a zero-width bracket [v, v], at every precision. This is the formal statement of a fact that was previously true only by accident of the code’s structure: a rational never needs refining, because it is already exact. Making this explicit, rather than leaving it implicit, is what let the same interface describe both rationals and irrational surds uniformly.
+
+Surds as genuine refining processes
+
+A surd’s refine(n) runs the BigInt integer-square-root routine at an increased scale and returns a provably shrinking bracket around the irrational length — not a single frozen decimal string. The certificate carried alongside it is the algebraic fact that licenses treating the surd as exact in the first place (value squared equals the radicand), established by the geometric construction’s similar triangles, independent of how many digits of the bracket have been computed.
+
+Three-valued comparison
+
+Direct equality checks were replaced everywhere with a three-valued compare: Equal (decided by a certificate or an exact rational match), Different (the two processes’ brackets are shown to provably stop overlapping at some precision), or Undetermined (the brackets still overlap and no certificate resolves the question, reported honestly rather than guessed). Within the closed scope actually implemented — rationals plus one square root — Undetermined never fires in practice, but representing it is what keeps the system from silently claiming more decidability than it has actually earned, a property that matters if the scope is ever extended.
+
+One further distinction surfaced directly from this rewrite: squaring a surd process returns a rational process by algebraic definition, with no refinement step at all, whereas confirming a round-trip identity by narrowing two overlapping brackets to agreement is a different, weaker kind of evidence. Separating “equal by certificate” from “equal because two intervals eventually stopped disagreeing” was treated as the most important single change in this stage of the study.
+
+7. Canonical Surd Normalization
+
+A direct gap remained after Section 6: two surd processes built from different radicands — for instance √8 and 2√2 — could only be recognised as equal by falling through to interval refinement, never by a certificate, even though they are the same value by elementary algebra. Closing this gap required reducing every surd to a canonical, square-free form.
+
+Every radicand m is decomposed as m = k² · s, where s carries no repeated prime factor, by trial division of primes up to a declared cap (100,000 for the integer inputs this tool takes — an explicit, honestly-stated limit rather than a silent one). The surd is then represented canonically as c√s, with c = √k carried as an exact rational coefficient.
+
+With this normalization in place, the compare function gained a direct algebraic branch for two non-rational surds: if their square-free parts s match, equality reduces to comparing the rational coefficients c directly — no bracket, no refinement. If the square-free parts differ, the two surds are certified Different outright, citing the standard algebraic-number-theory fact that distinct square-free radicals are linearly independent over the rationals. Both branches are exact certificates, not narrowed intervals.
+
+A verification check was run directly against this logic: √8 = 2√2, √18 = 3√2, √72 = 6√2, and √12 = 2√3 all reduced correctly, and the tool’s own live demonstration — building √8 one way and √(2×4) a different way — now reports EQUAL via the shared canonical form 2√2, while a comparison against √2 reports DIFFERENT via the linear-independence argument, with no interval refinement in either case.
+
+While implementing and verifying this change, an unrelated defect from the previous rewrite was also found and fixed: a truncated return statement inside the interval-refinement branch of the comparison function, which would have raised a syntax error the first time two non-rational surds with different radicands reached that code path. It had not yet surfaced because every comparison exercised up to that point had resolved earlier, through an exact-rational or same-radicand shortcut. This is recorded here as part of the study’s findings because it is a direct, concrete illustration of Section 5’s point: an untested code path can look complete while silently carrying a defect that only a new test case exposes.
+
+8. Representation Landscape: Rationals, Algebraic Numbers, and Beyond
+
+A broader map was worked through alongside the implementation, to place this study’s scope — rationals plus one square root — against the full space of ways a numeric value can be represented without losing precision. Each layer supports different guarantees; none is a drop-in replacement for another.
+
+Representation
+
+What it means
+
+What it reliably supports
+
+Rational
+
+A normalized ratio of two BigInt integers
+
+Exact arithmetic, equality, and ordering
+
+Real algebraic
+
+Root of an integer polynomial, identified by an isolating interval
+
+Exact arithmetic and comparison, with the appropriate certified algorithms
+
+Constructible real
+
+Obtainable by straightedge-and-compass construction from the inputs
+
+Exact geometric constructions; built from successive quadratic extensions
+
+Symbolic expression
+
+A formula such as √(a+b), possibly with named constants
+
+A readable derivation; syntax alone cannot decide equality (√8 and 2√2 are a direct example)
+
+Computable real
+
+An algorithm approximating a real to any requested precision
+
+Certified approximation; exact equality is not decidable in general
+
+Measurement
+
+An observation with finite resolution or uncertainty
+
+Bounds and estimates only, never an exact value, unless an explicit rule converts it
+
+Table 2. The representation landscape mapped during this study, from most to least immediately exact.
+
+This study’s implemented scope sits at the boundary between the first and third rows: rational arithmetic throughout, plus square roots of rationals, realised directly as straightedge-and-compass constructions (which are constructible reals by definition, though not every algebraic number is constructible). The process contract from Section 6 — refine(n) plus a certificate — is deliberately general enough to extend toward the computable-real row later, but the study did not implement that extension: doing so honestly would require surfacing an Undetermined verdict as a live, reachable outcome rather than a theoretical branch that never fires.
+
+The one hard boundary worth stating plainly: no finite representation and no general algorithm can decide equality for arbitrary computable reals. Two refinement processes can have overlapping brackets forever without that overlap proving equality — which is exactly why the three-valued compare in Section 6 includes Undetermined as a real, honest outcome rather than quietly defaulting to Equal or Different when evidence runs out.
+
+9. Open Threads and Next Steps
+
+Several threads were identified during the study and deliberately left open rather than built, each recorded here with the reasoning for deferring it:
+
+Recognizing sums of the form a + b√s against a target value, extending the canonical square-free normalization in Section 7 from pure surds to linear combinations — directly related to the existing recognize_a_plus_b_sqrt2 procedure already available for recognizing a measured float as an exact closed form.
+
+Treating a dragged or snapped shape as a genuine, explicitly bounded ApproximateInput process — carrying a lower bound, upper bound, and provenance — distinct from a typed-in exact value, rather than silently treating a mouse position as exact. This was identified as the natural next step if “shapes-first” is to extend to freehand input rather than typed numbers placed onto a construction.
+
+Redirecting the underlying exact-construction method toward the Geometric Language Machine (GLM) project’s plateaued squares-in-squares search, where exact-substrate reasoning is an open problem rather than a textbook result — raised explicitly in Section 5 as the alternative to continuing to extend this tool’s construction modes.
+
+A closing note on why the process-based rewrite (Sections 6–7) was judged worth doing even though the underlying geometry is not new (Section 5): the contribution is not in the mathematics, but in making two things that are usually bundled together — “what is true” and “what has been verified so far” — visibly separate, and in refusing to let the second stand in for the first. A rational is exact immediately; a surd is exact by certificate immediately, and only its decimal digits accrue over time; and a comparison that has not yet found a separating bracket is reported as undetermined rather than as equal. None of these are claims. They are honestly scoped admissions of what is currently known, which was the original brief’s exactness discipline, carried through from the very first scratchpad to the last line of this study.

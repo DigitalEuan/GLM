@@ -1,0 +1,4 @@
+cbrt(2) @ t=20 : TickResult(tick=20, val=Fraction(2642245, 2097152), bound=Fraction(1, 2097152), status='CERTIFIED', refusal_reason='', lean_theorem='GLM.Boundary.bisection_width')
+pi      @ t=10 : TickResult(tick=10, val=Fraction(128420317169303537407463602023077441157779788599685107342715941276414836, 40877456541847307290845910488017348045197400700883450408458709716796875), bound=Fraction(80774021277507793112623133905816413188574297639156900004, 1384170718031137616627165734644068407517755121169046694481372833251953125), status='CERTIFIED', refusal_reason='', lean_theorem='GLM.Boundary.enclosed_series_reachable')
+Omega   @ t=20 : TickResult(tick=20, val=Fraction(2625, 4096), bound=None, status='REFUSED', refusal_reason='NO_CERTIFICATE', lean_theorem='GLM.Boundary.final_refusal_wall')
+VERIFIED True

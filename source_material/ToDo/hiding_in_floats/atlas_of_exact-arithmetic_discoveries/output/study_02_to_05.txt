@@ -1,0 +1,37 @@
+================ CASE STUDY 2: HILBERT MATRIX ================
+n= 4: f32 max_err=5.627e-05 | f64 max_err=7.345e-13 (range [1.000, 1.000])
+n= 6: f32 max_err=3.032e-01 | f64 max_err=1.039e-10 (range [1.000, 1.000])
+n= 8: f32 max_err=4.036e+00 | f64 max_err=6.989e-08 (range [1.000, 1.000])
+n=10: f32 max_err=5.879e+00 | f64 max_err=6.954e-04 (range [0.999, 1.001])
+n=12: f32 max_err=8.015e+01 | f64 max_err=1.293e-01 (range [0.871, 1.108])
+n=14: f32 max_err=7.954e+01 | f64 max_err=1.405e+01 (range [-13.046, 15.020])
+n= 4: max |H_n^-1[i,j]| = 6,480
+n= 6: max |H_n^-1[i,j]| = 4,410,000
+n=12: max |H_n^-1[i,j]| = 3,659,449,159,080,000
+
+================ CASE STUDY 3: ORIENT2D CASSINI ================
+f32 first fails at: (19, 2584, 4181, 6765, -1, 0.0)
+f64 first fails at: (40, 63245986, 102334155, 165580141, 1, 2.0)
+
+================ CASE STUDY 4: D'HONDT TIE-BREAK ================
+f32 over N=1..1000: ties=804, A_wins=107, B_wins=89, broken=196/1000 (19.6%)
+f64 over N=1..1000: ties=779, A_wins=118, B_wins=103, broken=221/1000 (22.1%)
+
+================ CASE STUDY 5: DEAD-ReLU & SOFTMAX ================
+f32 delta=-10^-6: exact=-1/1000000 (DEAD), f32=-9.835e-07 (ALIVE? False)
+f32 delta=-10^-7: exact=-1/10000000 (DEAD), f32=-5.960e-08 (ALIVE? False)
+f32 delta=-10^-8: exact=-1/100000000 (DEAD), f32=2.980e-08 (ALIVE? True)
+f32 delta=-10^-9: exact=-1/1000000000 (DEAD), f32=2.980e-08 (ALIVE? True)
+f32 delta=-10^-10: exact=-1/10000000000 (DEAD), f32=2.980e-08 (ALIVE? True)
+f64 delta=-10^-15: exact=-1/1000000000000000 (DEAD), f64=-9.992e-16 (ALIVE? False)
+f64 delta=-10^-16: exact=-1/10000000000000000 (DEAD), f64=-1.110e-16 (ALIVE? False)
+f64 delta=-10^-17: exact=-1/100000000000000000 (DEAD), f64=-5.551e-17 (ALIVE? False)
+f64 delta=-10^-18: exact=-1/1000000000000000000 (DEAD), f64=0.000e+00 (ALIVE? False)
+f32 exp(-80) = 1.8048513285848406e-35
+f32 exp(-100) = 3.783505853677006e-44
+f32 exp(-104) = 0.0
+f32 exp(-105) = 0.0
+f64 exp(-700) = 9.85967654375977e-305
+f64 exp(-740) = 4.2e-322
+f64 exp(-745) = 5e-324
+f64 exp(-746) = 0.0
