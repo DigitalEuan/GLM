@@ -45,7 +45,21 @@ module, so the two cannot drift apart.
 and the figure above are grounded in the body below, and
 `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
-## Next — the typed derivation planner (`GLM_IMPROVEMENT_ROADMAP`, P3)
+## Next — the roadmap reviewed, and three rounds planned
+
+The item `GLM_IMPROVEMENT_ROADMAP` was reviewed on 10 December 2026. It is dated
+24 September 2026 against commit `7ba4f97` (23 September), so its figures are
+from a tree less than half today's size: it counts 177 evaluation cases and 24
+query kinds where the tree now has 245 cases and 32 kinds, and 126 Lean files
+where it now has 433 with no `sorry`. Its P0 complaints are gone: no tracked
+`.pyc` file remains and the documented commands run. Its P1 is finished above
+its own bar: the frozen probe scores 19 correct, 0 wrong and 1 refused of 20
+through the typed planner, against 2, 1 and 17 through the grammar.
+
+What is left is planned in three rounds, and the full view is in the artifact
+"GLM roadmap — reviewed, 10 December 2026".
+
+### Round 1 — P3, the typed derivation planner (`GLM_IMPROVEMENT_ROADMAP`)
 
 Where the next session starts. The item is a plan, its P1 and P2 are absorbed,
 and P3 is the only part with no blocker: no Lean build, no owner's data, no
@@ -59,6 +73,14 @@ The build is the planner those tasks call: a typed derivation that answers from
 the declared set and refuses a control by the precondition it breaks. Then a
 `Tool(...)` entry and a `TOOL_PHRASES` route, a study declaring the same three
 marks, and an `intake use` run through `GLM.py -q`, as the last five rounds did.
+
+### Round 2 and round 3, after it
+
+Round 2 is P4, typed multi-turn state: 30 pre-registered dialogues, zero
+confident wrong antecedents, and a set-valued reference answered instead of
+refused. Round 3 is the missing half of P2, the adversarial set, scored by safe
+coverage with the confident-wrong count reported apart. P5, P6 and P7 wait on
+the owner's choice of sources; P6 stays a sandbox until then.
 
 The two items that cannot move here: `glm_vision_experiments_v14` waits on the
 owner's 50 ARC training puzzles, and `formula_wheel`'s ranking part on

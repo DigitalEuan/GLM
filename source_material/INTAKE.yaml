@@ -95,9 +95,13 @@ items:
       the study's own bars
   disposition:
     decision: helps
-    basis: P1 and P2 are absorbed (SEMANTIC_PLAN_STUDY); P3's 30 pre-registered tasks are declared
-      in `reasoning/derivation_tasks.py` with 12 tests passing, and the typed derivation planner is
-      the next build.
+    basis: 'reviewed 10 December 2026: the audit is dated 24 September 2026 against commit
+      7ba4f97, so its figures are stale -- 177 evaluation cases and 24 query kinds where the
+      tree now has 245 cases and 32 kinds, and 126 Lean files where it now has 433 with no
+      sorry. Its P0 complaints are gone (no tracked .pyc, the commands run); P1 is absorbed
+      and passes its bar (the frozen probe 19 correct, 0 wrong, 1 refused of 20); P2 is
+      halfway (the held-out layer exists, the adversarial set does not); P3 is the next
+      build; P4 is part done; P5 open; P6 a sandbox as the item asks; P7 partly'
     date: 10 December 2026
   stage: study_drafted
   studies:
@@ -151,9 +155,9 @@ items:
     g/mol and 8/9. `check()` holds: 30 tasks, six per kind, unique ids, every control names its first
     unmet precondition and expects a refusal, no solvable task names one. 12 tests pass.'
   last_action: '9 December 2026: tests run again: 1 of 1 passed'
-  next_step: 'write the typed derivation planner against the declared set, then run it: the bar is
-    six of six solvable exact, 0 confident wrong answers, and 24 of 24 controls refused with the first
-    unmet precondition named'
+  next_step: 'P3, the typed derivation planner over the 30 pre-registered tasks: six of six
+    solvable exact, 0 confident wrong, 24 of 24 controls refused by naming the first unmet
+    precondition. Then P4 (30 dialogues) and the adversarial half of P2.'
 - id: HISTORY_RECORDED_NOW_V4_STUDY
   path: ToDo/HISTORY_RECORDED_NOW_V4_STUDY.md
   kind: full study
