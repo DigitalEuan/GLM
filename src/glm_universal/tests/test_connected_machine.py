@@ -176,6 +176,9 @@ class TestTheToolbox(unittest.TestCase):
                                    # 10 December 2026: tool sextet, the Golay
                                    # code's sextet atlas.
                                    "sextet_atlas",
+                                   # 10 December 2026: tool compare, the order
+                                   # question answered exactly or refused.
+                                   "exact_compare",
                                    # Phase 186: tool rule30 and tool
                                    # conjecture (the Rule 30 study's
                                    # hypothesis engine) and tool derive

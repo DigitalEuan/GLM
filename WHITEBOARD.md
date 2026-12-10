@@ -6,7 +6,19 @@
 know to carry the round on?
 
 **Verdict.** The documents check is locked by the owner, so no pass of it is
-claimed here. The Golay code's sextet atlas is on the answering path as `tool
+claimed here. An order question is answered exactly as `tool compare` and holds
+all five declared marks: 4 of 4 witness pairs where a binary64 answers equal
+and the truth is not equal, 100 of 100 random rational pairs agreeing with
+Fraction, the refusal at a small budget and the decision at a larger one, the
+router and the refusal of a notation it does not read, and no float on the
+path.
+
+**Deciding figure.** 4 of 4 witnesses, 100 of 100 pairs, 1 refusal and 1
+decision, 5 of 5 marks, and 12 tests.
+
+**Recomputed by.** `glm_universal.reasoning.exact_compare.compare_report`
+
+**Verdict (the dimensions round).** The Golay code's sextet atlas is on the answering path as `tool
 sextet` and holds all six declared marks: 1,771 classes of six tetrads, the
 octad profile 15 / 384 / 360 on every class, Lemma EIO on 10,626 of 10,626,
 77 orbits of 23, 50 of 50 tetrad queries answered and 4 of 4 wrong-sized
@@ -21,6 +33,30 @@ module, so the two cannot drift apart.
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict
 and the figure above are grounded in the body below, and
 `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+## The floats round — an order question answered exactly
+
+The intake item `hiding_in_floats` names what a float hides: it answers a
+question about order, and answers it wrongly. `1/3 + 2^-60` against `1/3` is
+the smallest case. A binary64 holds both as the same value and answers
+"equal"; the truth is that the first is above the second.
+
+`tool compare <a>, <b>` now answers the question exactly. It reports the
+precision at which the two separated, both rationals and the slack as the
+certificate, and the 53-bit rounded answer beside it as the control. The
+rounding is exact rational arithmetic, so no float sits on the path.
+
+The refusal is the other half. `compare` in `exact_real` returns "undecided",
+never "equal", and this tool spends a declared budget of 96 bits looking for a
+separation. A rational within `2**-40` of pi is undecided at budget 40 and
+decided at 96; pi against pi is undecided at any budget, because no finite
+refinement separates a process from itself.
+
+The bar was declared before the run (`studies/EXACT_COMPARE_STUDY.md` §2, five
+marks) and every mark held: 4 of 4 witness pairs right with the rounded answer
+differing on each, 100 of 100 random rational pairs agreeing with Fraction,
+the refusal and the decision, the router and the refusal of a notation it does
+not read, and no float literal or `float()` call in the module. 12 tests pass.
 
 ## The dimensions round — the sextet atlas on the answering path
 

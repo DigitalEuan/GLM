@@ -35,6 +35,11 @@ llvq` takes its shells from the Golay census of `reasoning/leech_shells.py`;
 seven wiring-census declarations removed because the `study` query kind's
 import of the corpus package now reaches them by the census's rule -- see
 :data:`MEASUREMENT_ONLY`).
+Last altered 10 December 2026 (the floats round: `tool compare`, an order
+question answered exactly -- the precision it took, both rationals and the
+slack as the certificate, a refusal by name when the budget runs out first, and
+the 53-bit rounded answer beside it as the control; the command the intake item
+`hiding_in_floats`'s `glm_use` entry records).
 Last altered 10 December 2026 (the dimensions round: `tool sextet`, the Golay
 code's sextet atlas -- the census, one tetrad's class and the 77 orbits of 23,
 recomputed by `reasoning/sextet_atlas` from the code's own octads; the command
@@ -461,6 +466,48 @@ def _sextet(arg: str) -> ToolResult:
         + f"; its octad profile is {answer['profile']}.",
         {"tetrad": answer["tetrad"], "tetrads": answer["tetrads"],
          "octads": answer["octads"], "profile": answer["profile"]})
+
+
+def _compare(arg: str) -> ToolResult:
+    """An order question answered exactly, or refused by name (the floats round).
+
+    ``tool compare 1/3 + 2^-60, 1/3`` decides the order by exact rational
+    arithmetic and reports the precision at which the two separated, or
+    refuses with the budget it spent when they did not.  The rounded answer --
+    both sides to 53 bits, the precision of a binary64 -- is reported beside
+    it as the item's control, computed without a float.
+    """
+    from ..reasoning import exact_compare as ec
+    text = arg.strip()
+    if "," not in text:
+        return ToolResult(
+            False, "refused: give two written reals, as 'tool compare 1/3 + "
+            "2^-60, 1/3'; each may be a fraction, an integer, a decimal, pi, "
+            "e, phi, sqrt(...) or an arithmetic combination of those")
+    left, right = (part.strip() for part in text.split(",", 1))
+    if not left or not right:
+        return ToolResult(False, "refused: one side of the comparison is empty")
+    try:
+        answer = ec.compare_notation(left, right)
+    except ValueError as error:
+        return ToolResult(False, f"refused: {error}")
+    if answer["order"] == "undecided":
+        return ToolResult(
+            True, f"undecided at {answer['budget']} bits: {left} and {right} "
+            f"are not separated within that budget, so their order is not "
+            f"known -- {answer['reason']}. A binary64 would answer "
+            f"{answer['rounded']}.",
+            {"left": left, "right": right, "order": "undecided",
+             "budget": answer["budget"], "rounded": answer["rounded"]})
+    certificate = answer["certificate"]
+    return ToolResult(
+        True, f"{left} is {answer['order']} {right}: decided at "
+        f"{answer['decided_at']} bits, with {left} at "
+        f"{certificate['left_at']} and {right} at {certificate['right_at']}, "
+        f"a slack of {certificate['slack']}. A binary64 would answer "
+        f"{answer['rounded']}.",
+        {"left": left, "right": right, "order": answer["order"],
+         "decided_at": answer["decided_at"], "rounded": answer["rounded"]})
 
 
 def _compile(arg: str) -> ToolResult:
@@ -1943,6 +1990,13 @@ TOOLS: Tuple[Tool, ...] = (
          "under the 23-cycle", "derive", (),
          "studies/SEXTET_ATLAS_STUDY.md", _sextet,
          takes="four coordinates, 'orbits', or nothing for the census"),
+    Tool("compare", "reasoning.exact_compare", "an order question answered "
+         "exactly: which of two written reals is below the other, the precision "
+         "at which they separated with both rationals as its certificate, the "
+         "refusal when the declared budget runs out first, and the 53-bit "
+         "rounded answer beside it as the control", "derive", (),
+         "studies/EXACT_COMPARE_STUDY.md", _compare,
+         takes="two written reals, as '1/3 + 2^-60, 1/3'"),
     Tool("compile", "reasoning.physical_compiler", "the cent compiler: one "
          "relation compiled into its atomic steps, the physical implementations "
          "enumerated, the cheapest with its components and cost, the five "
@@ -2142,6 +2196,9 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
     (r"(?:what is |what's )?(?:the )?sextet (?:atlas|census)", "tool sextet"),
     (r"(?:the )?sextet orbits", "tool sextet orbits"),
     (r"(?:the )?sextet (?:of|holding|for) ([\d,\s]+)", "tool sextet {1}"),
+    (r"is (.+?) (?:below|less than|smaller than|under) (.+)",
+     "tool compare {1}, {2}"),
+    (r"compare (.+?) (?:with|and|to) (.+)", "tool compare {1}, {2}"),
     (r"compile (?:the )?(?:formula |relation )?(.+)", "tool compile {1}"),
     (r"inspect (?:the )?row (\w+) in (?:the )?(\w+) register",
      "tool inspect {1} in {2}"),

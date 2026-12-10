@@ -13,6 +13,12 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 10 December 2026 (the floats round: `hiding_in_floats` taken its
+first part -- an order question answered exactly, or refused by name, as `tool
+compare`, with its bar declared before the run and all five marks held
+(`studies/EXACT_COMPARE_STUDY.md`), and its `glm_use` recorded from `GLM.py
+-q`).*
+
 *Last altered 10 December 2026 (the dimensions round: `dimensions_aristotle`
 taken the rest of the way -- the sextet atlas moved out of its test into
 `reasoning/sextet_atlas` and promoted as `tool sextet`, with its bar declared

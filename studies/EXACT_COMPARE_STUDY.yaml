@@ -1,0 +1,94 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 10 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: 4 of 4 witnesses answered with the rounded answer differing, 100 of 100 random pairs
+  agreeing with Fraction, 1 refusal at a small budget and 1 decision at a larger one, 5 of 5 marks, and
+  12 tests.
+directives: []
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - reasoning/exact_compare.py
+  - reasoning/exact_real.py
+  - runtime/toolbox.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: EXACT_COMPARE_STUDY.md
+  test:
+  - test_exact_compare.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: EXACT_COMPARE_STUDY
+junctions: []
+last_altered: 10 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - D1
+  - D2
+  - D3
+  - D4
+  - D5
+  met:
+  - D1
+  - D2
+  - D3
+  - D4
+  - D5
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: 'The intake item `hiding_in_floats` carries seven supplied packages on what floating point hides.
+  Its written gain is "answers with a stated bound and a named refusal": an exact comparison whose certificate
+  is the precision it took, and an honest refusal where no answer is reached. Nothing of it was in the
+  package. What does it give the machine, and can the machine be asked?'
+recomputed_by: '`glm_universal.reasoning.exact_compare.compare_report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-what-was-already-taken-and-what-was-not
+  heading: 1. What was already taken, and what was not
+- anchor: 2-the-bar-declared-before-any-measurement
+  heading: 2. The bar, declared before any measurement
+- anchor: 3-what-the-machine-answers
+  heading: 3. What the machine answers
+- anchor: 4-the-measurement
+  heading: 4. The measurement
+- anchor: 5-against-the-glm
+  heading: 5. Against the GLM
+- anchor: 6-what-it-gives-the-machine
+  heading: 6. What it gives the machine
+- anchor: 7-re-running-it
+  heading: 7. Re-running it
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: Hiding in floats — an order question answered exactly, or refused by name
+verdict: 'It gives an order question answered exactly: which of two written reals is below the other,
+  the precision at which they separated with both rationals as the certificate, and a refusal by name
+  when the declared budget runs out first. That is now `tool compare`, and it holds all five declared
+  marks: four witness pairs where a binary64 answers equal and the truth is not equal, 100 random rational
+  pairs agreeing with Fraction, the refusal at a small budget and the decision at a larger one, the router
+  and the refusal of a notation it does not read, and no float on the path.'
+wobble_deps: []

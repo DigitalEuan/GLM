@@ -5073,14 +5073,13 @@ items:
       shrinks to zero (a cube root, pi), and the honest refusal where no bound exists (an uncomputable
       limit, or a budget too small for the precision asked); plus an exact decision that says inconclusive
       rather than guess, and the witnesses that show a float answering the same question wrongly.'
-    reaches: not reached yet. The natural reach is the refusal path and a bound on the answering path
-      (a tool), the witnesses as a report subject, and the decision oracle as the comparison under
-      query kinds that already ask whether one quantity is below another. Nothing of the item is in
-      the package, so today the machine reaches none of it.
-    shows: 'a study per part, with marks and an `intake use` command run through the GLM: a question
-      of the form "is 1/3 + 2^-60 below 1/3" answered "no" with its certificate where the float answer
-      says yes; and a question about an uncomputable limit refused with the item''s own reason instead
-      of a number.'
+    reaches: '`tool compare <a>, <b>` on the answering path, through `reasoning/exact_compare` over
+      the processes `reasoning/exact_real` already holds; the rounded answer is the item''s control,
+      not a result'
+    shows: '`studies/EXACT_COMPARE_STUDY` §4: all five marks held -- 4 of 4 witness pairs right with
+      the 53-bit rounded answer differing on each, 100 of 100 random rational pairs agreeing with
+      Fraction, the refusal at budget 40 and the decision at 96, the router and the refusal of a notation
+      it does not read, and no float on the path'
   disposition:
     decision: helps
     basis: Three of its parts reproduce as ledger test results (5 of 5 marks, 26 of 26 groups, 8 of
@@ -5099,6 +5098,7 @@ items:
   - item:atlas_of_exact-arithmetic_discoveries/scripts/study_06_to_10.py
   - item:atlas_of_exact-arithmetic_discoveries/scripts/study_11_to_14.py
   - item:atlas_of_exact-arithmetic_discoveries/scripts/study_controls_01_to_10.py
+  - tests/test_exact_compare.py
   test_results:
   - test: item:model_sketch/reachability_boundary.py
     result: pass
@@ -5347,6 +5347,225 @@ items:
       -> _out'
     date: 10 December 2026
     fingerprint: sha256:458cfdbcd5126603d0c9e7437fb943ff62b3a138362315588794e29e072b2dbd
+  - test: item:model_sketch/reachability_boundary.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; 28 path(s) made portable: elf/check_public.py:
+      scripts/arc -> _out, elf/check_public.py: v10/ssc10 -> _out, elf/check_public.py: v9/orbit9
+      -> _out, elf/check_public.py: v9/motifs.json -> _out/motifs.json, elf/check_public.py: upload/practice_puzzles.csv
+      -> _out/practice_puzzles.csv, elf/dump_program.py: v10/ssc10 -> _out, elf/dump_program.py: v9/motifs.json
+      -> _out/motifs.json, elf/dump_program.py: santa2026_resonant/engine_checkpoint.jsonl -> _out/engine_checkpoint.jsonl,
+      elf/dump_program.py: upload/puzzles.csv -> _out/puzzles.csv, elf/finalize_readme.py: download/santa2026_resonant
+      -> _out, elf/finalize_readme.py: v10/out_v10.jsonl -> _out/out_v10.jsonl, elf/merge_update.py:
+      scripts/arc -> _out, elf/merge_update.py: download/santa2026_resonant -> _out, elf/merge_update.py:
+      upload/puzzles.csv -> _out/puzzles.csv, elf/merge_update.py: santa2026_resonant/engine_checkpoint.jsonl
+      -> _out/engine_checkpoint.jsonl, elf/merge_update.py: v10/out_v10.jsonl -> _out/out_v10.jsonl,
+      elf/run_v10.py: scripts/arc -> _out, elf/run_v10.py: v10/ssc10 -> _out, elf/run_v10.py: v9/motifs.json
+      -> _out/motifs.json, elf/run_v10.py: upload/puzzles.csv -> _out/puzzles.csv, elf/sample_scored.py:
+      scripts/arc -> _out, elf/sample_scored.py: v10/ssc10 -> _out, elf/sample_scored.py: v9/motifs.json
+      -> _out/motifs.json, elf/sample_scored.py: santa2026_resonant/engine_checkpoint.jsonl -> _out/engine_checkpoint.jsonl,
+      elf/sample_scored.py: upload/puzzles.csv -> _out/puzzles.csv, elf/trace_puzzle.py: v10/ssc10
+      -> _out, elf/trace_puzzle.py: v9/motifs.json -> _out/motifs.json, elf/trace_puzzle.py: my-project/upload
+      -> _out'
+    date: 10 December 2026
+    fingerprint: sha256:e418e318571ccfc85ef7c284ee9ea78a9eba1a8e6ec96ea120fa4e05ee9a1611
+  - test: item:-m pirg_lattice.app_test
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion'
+    date: 10 December 2026
+    fingerprint: sha256:e418e318571ccfc85ef7c284ee9ea78a9eba1a8e6ec96ea120fa4e05ee9a1611
+  - test: item:atlas_of_exact-arithmetic_discoveries/scripts/tct_01_gauss.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; 28 path(s) made portable: elf/check_public.py:
+      scripts/arc -> _out, elf/check_public.py: v10/ssc10 -> _out, elf/check_public.py: v9/orbit9
+      -> _out, elf/check_public.py: v9/motifs.json -> _out/motifs.json, elf/check_public.py: upload/practice_puzzles.csv
+      -> _out/practice_puzzles.csv, elf/dump_program.py: v10/ssc10 -> _out, elf/dump_program.py: v9/motifs.json
+      -> _out/motifs.json, elf/dump_program.py: santa2026_resonant/engine_checkpoint.jsonl -> _out/engine_checkpoint.jsonl,
+      elf/dump_program.py: upload/puzzles.csv -> _out/puzzles.csv, elf/finalize_readme.py: download/santa2026_resonant
+      -> _out, elf/finalize_readme.py: v10/out_v10.jsonl -> _out/out_v10.jsonl, elf/merge_update.py:
+      scripts/arc -> _out, elf/merge_update.py: download/santa2026_resonant -> _out, elf/merge_update.py:
+      upload/puzzles.csv -> _out/puzzles.csv, elf/merge_update.py: santa2026_resonant/engine_checkpoint.jsonl
+      -> _out/engine_checkpoint.jsonl, elf/merge_update.py: v10/out_v10.jsonl -> _out/out_v10.jsonl,
+      elf/run_v10.py: scripts/arc -> _out, elf/run_v10.py: v10/ssc10 -> _out, elf/run_v10.py: v9/motifs.json
+      -> _out/motifs.json, elf/run_v10.py: upload/puzzles.csv -> _out/puzzles.csv, elf/sample_scored.py:
+      scripts/arc -> _out, elf/sample_scored.py: v10/ssc10 -> _out, elf/sample_scored.py: v9/motifs.json
+      -> _out/motifs.json, elf/sample_scored.py: santa2026_resonant/engine_checkpoint.jsonl -> _out/engine_checkpoint.jsonl,
+      elf/sample_scored.py: upload/puzzles.csv -> _out/puzzles.csv, elf/trace_puzzle.py: v10/ssc10
+      -> _out, elf/trace_puzzle.py: v9/motifs.json -> _out/motifs.json, elf/trace_puzzle.py: my-project/upload
+      -> _out'
+    date: 10 December 2026
+    fingerprint: sha256:e418e318571ccfc85ef7c284ee9ea78a9eba1a8e6ec96ea120fa4e05ee9a1611
+  - test: item:atlas_of_exact-arithmetic_discoveries/scripts/tct_02_to_10_col3.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; 28 path(s) made portable: elf/check_public.py:
+      scripts/arc -> _out, elf/check_public.py: v10/ssc10 -> _out, elf/check_public.py: v9/orbit9
+      -> _out, elf/check_public.py: v9/motifs.json -> _out/motifs.json, elf/check_public.py: upload/practice_puzzles.csv
+      -> _out/practice_puzzles.csv, elf/dump_program.py: v10/ssc10 -> _out, elf/dump_program.py: v9/motifs.json
+      -> _out/motifs.json, elf/dump_program.py: santa2026_resonant/engine_checkpoint.jsonl -> _out/engine_checkpoint.jsonl,
+      elf/dump_program.py: upload/puzzles.csv -> _out/puzzles.csv, elf/finalize_readme.py: download/santa2026_resonant
+      -> _out, elf/finalize_readme.py: v10/out_v10.jsonl -> _out/out_v10.jsonl, elf/merge_update.py:
+      scripts/arc -> _out, elf/merge_update.py: download/santa2026_resonant -> _out, elf/merge_update.py:
+      upload/puzzles.csv -> _out/puzzles.csv, elf/merge_update.py: santa2026_resonant/engine_checkpoint.jsonl
+      -> _out/engine_checkpoint.jsonl, elf/merge_update.py: v10/out_v10.jsonl -> _out/out_v10.jsonl,
+      elf/run_v10.py: scripts/arc -> _out, elf/run_v10.py: v10/ssc10 -> _out, elf/run_v10.py: v9/motifs.json
+      -> _out/motifs.json, elf/run_v10.py: upload/puzzles.csv -> _out/puzzles.csv, elf/sample_scored.py:
+      scripts/arc -> _out, elf/sample_scored.py: v10/ssc10 -> _out, elf/sample_scored.py: v9/motifs.json
+      -> _out/motifs.json, elf/sample_scored.py: santa2026_resonant/engine_checkpoint.jsonl -> _out/engine_checkpoint.jsonl,
+      elf/sample_scored.py: upload/puzzles.csv -> _out/puzzles.csv, elf/trace_puzzle.py: v10/ssc10
+      -> _out, elf/trace_puzzle.py: v9/motifs.json -> _out/motifs.json, elf/trace_puzzle.py: my-project/upload
+      -> _out'
+    date: 10 December 2026
+    fingerprint: sha256:e418e318571ccfc85ef7c284ee9ea78a9eba1a8e6ec96ea120fa4e05ee9a1611
+  - test: item:atlas_of_exact-arithmetic_discoveries/scripts/tct_11_to_14_col3.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; 28 path(s) made portable: elf/check_public.py:
+      scripts/arc -> _out, elf/check_public.py: v10/ssc10 -> _out, elf/check_public.py: v9/orbit9
+      -> _out, elf/check_public.py: v9/motifs.json -> _out/motifs.json, elf/check_public.py: upload/practice_puzzles.csv
+      -> _out/practice_puzzles.csv, elf/dump_program.py: v10/ssc10 -> _out, elf/dump_program.py: v9/motifs.json
+      -> _out/motifs.json, elf/dump_program.py: santa2026_resonant/engine_checkpoint.jsonl -> _out/engine_checkpoint.jsonl,
+      elf/dump_program.py: upload/puzzles.csv -> _out/puzzles.csv, elf/finalize_readme.py: download/santa2026_resonant
+      -> _out, elf/finalize_readme.py: v10/out_v10.jsonl -> _out/out_v10.jsonl, elf/merge_update.py:
+      scripts/arc -> _out, elf/merge_update.py: download/santa2026_resonant -> _out, elf/merge_update.py:
+      upload/puzzles.csv -> _out/puzzles.csv, elf/merge_update.py: santa2026_resonant/engine_checkpoint.jsonl
+      -> _out/engine_checkpoint.jsonl, elf/merge_update.py: v10/out_v10.jsonl -> _out/out_v10.jsonl,
+      elf/run_v10.py: scripts/arc -> _out, elf/run_v10.py: v10/ssc10 -> _out, elf/run_v10.py: v9/motifs.json
+      -> _out/motifs.json, elf/run_v10.py: upload/puzzles.csv -> _out/puzzles.csv, elf/sample_scored.py:
+      scripts/arc -> _out, elf/sample_scored.py: v10/ssc10 -> _out, elf/sample_scored.py: v9/motifs.json
+      -> _out/motifs.json, elf/sample_scored.py: santa2026_resonant/engine_checkpoint.jsonl -> _out/engine_checkpoint.jsonl,
+      elf/sample_scored.py: upload/puzzles.csv -> _out/puzzles.csv, elf/trace_puzzle.py: v10/ssc10
+      -> _out, elf/trace_puzzle.py: v9/motifs.json -> _out/motifs.json, elf/trace_puzzle.py: my-project/upload
+      -> _out'
+    date: 10 December 2026
+    fingerprint: sha256:e418e318571ccfc85ef7c284ee9ea78a9eba1a8e6ec96ea120fa4e05ee9a1611
+  - test: item:atlas_of_exact-arithmetic_discoveries/scripts/study_01_gauss_map.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; 28 path(s) made portable: elf/check_public.py:
+      scripts/arc -> _out, elf/check_public.py: v10/ssc10 -> _out, elf/check_public.py: v9/orbit9
+      -> _out, elf/check_public.py: v9/motifs.json -> _out/motifs.json, elf/check_public.py: upload/practice_puzzles.csv
+      -> _out/practice_puzzles.csv, elf/dump_program.py: v10/ssc10 -> _out, elf/dump_program.py: v9/motifs.json
+      -> _out/motifs.json, elf/dump_program.py: santa2026_resonant/engine_checkpoint.jsonl -> _out/engine_checkpoint.jsonl,
+      elf/dump_program.py: upload/puzzles.csv -> _out/puzzles.csv, elf/finalize_readme.py: download/santa2026_resonant
+      -> _out, elf/finalize_readme.py: v10/out_v10.jsonl -> _out/out_v10.jsonl, elf/merge_update.py:
+      scripts/arc -> _out, elf/merge_update.py: download/santa2026_resonant -> _out, elf/merge_update.py:
+      upload/puzzles.csv -> _out/puzzles.csv, elf/merge_update.py: santa2026_resonant/engine_checkpoint.jsonl
+      -> _out/engine_checkpoint.jsonl, elf/merge_update.py: v10/out_v10.jsonl -> _out/out_v10.jsonl,
+      elf/run_v10.py: scripts/arc -> _out, elf/run_v10.py: v10/ssc10 -> _out, elf/run_v10.py: v9/motifs.json
+      -> _out/motifs.json, elf/run_v10.py: upload/puzzles.csv -> _out/puzzles.csv, elf/sample_scored.py:
+      scripts/arc -> _out, elf/sample_scored.py: v10/ssc10 -> _out, elf/sample_scored.py: v9/motifs.json
+      -> _out/motifs.json, elf/sample_scored.py: santa2026_resonant/engine_checkpoint.jsonl -> _out/engine_checkpoint.jsonl,
+      elf/sample_scored.py: upload/puzzles.csv -> _out/puzzles.csv, elf/trace_puzzle.py: v10/ssc10
+      -> _out, elf/trace_puzzle.py: v9/motifs.json -> _out/motifs.json, elf/trace_puzzle.py: my-project/upload
+      -> _out'
+    date: 10 December 2026
+    fingerprint: sha256:e418e318571ccfc85ef7c284ee9ea78a9eba1a8e6ec96ea120fa4e05ee9a1611
+  - test: item:atlas_of_exact-arithmetic_discoveries/scripts/study_02_to_05.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; 28 path(s) made portable: elf/check_public.py:
+      scripts/arc -> _out, elf/check_public.py: v10/ssc10 -> _out, elf/check_public.py: v9/orbit9
+      -> _out, elf/check_public.py: v9/motifs.json -> _out/motifs.json, elf/check_public.py: upload/practice_puzzles.csv
+      -> _out/practice_puzzles.csv, elf/dump_program.py: v10/ssc10 -> _out, elf/dump_program.py: v9/motifs.json
+      -> _out/motifs.json, elf/dump_program.py: santa2026_resonant/engine_checkpoint.jsonl -> _out/engine_checkpoint.jsonl,
+      elf/dump_program.py: upload/puzzles.csv -> _out/puzzles.csv, elf/finalize_readme.py: download/santa2026_resonant
+      -> _out, elf/finalize_readme.py: v10/out_v10.jsonl -> _out/out_v10.jsonl, elf/merge_update.py:
+      scripts/arc -> _out, elf/merge_update.py: download/santa2026_resonant -> _out, elf/merge_update.py:
+      upload/puzzles.csv -> _out/puzzles.csv, elf/merge_update.py: santa2026_resonant/engine_checkpoint.jsonl
+      -> _out/engine_checkpoint.jsonl, elf/merge_update.py: v10/out_v10.jsonl -> _out/out_v10.jsonl,
+      elf/run_v10.py: scripts/arc -> _out, elf/run_v10.py: v10/ssc10 -> _out, elf/run_v10.py: v9/motifs.json
+      -> _out/motifs.json, elf/run_v10.py: upload/puzzles.csv -> _out/puzzles.csv, elf/sample_scored.py:
+      scripts/arc -> _out, elf/sample_scored.py: v10/ssc10 -> _out, elf/sample_scored.py: v9/motifs.json
+      -> _out/motifs.json, elf/sample_scored.py: santa2026_resonant/engine_checkpoint.jsonl -> _out/engine_checkpoint.jsonl,
+      elf/sample_scored.py: upload/puzzles.csv -> _out/puzzles.csv, elf/trace_puzzle.py: v10/ssc10
+      -> _out, elf/trace_puzzle.py: v9/motifs.json -> _out/motifs.json, elf/trace_puzzle.py: my-project/upload
+      -> _out'
+    date: 10 December 2026
+    fingerprint: sha256:e418e318571ccfc85ef7c284ee9ea78a9eba1a8e6ec96ea120fa4e05ee9a1611
+  - test: item:atlas_of_exact-arithmetic_discoveries/scripts/study_06_to_10.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; 28 path(s) made portable: elf/check_public.py:
+      scripts/arc -> _out, elf/check_public.py: v10/ssc10 -> _out, elf/check_public.py: v9/orbit9
+      -> _out, elf/check_public.py: v9/motifs.json -> _out/motifs.json, elf/check_public.py: upload/practice_puzzles.csv
+      -> _out/practice_puzzles.csv, elf/dump_program.py: v10/ssc10 -> _out, elf/dump_program.py: v9/motifs.json
+      -> _out/motifs.json, elf/dump_program.py: santa2026_resonant/engine_checkpoint.jsonl -> _out/engine_checkpoint.jsonl,
+      elf/dump_program.py: upload/puzzles.csv -> _out/puzzles.csv, elf/finalize_readme.py: download/santa2026_resonant
+      -> _out, elf/finalize_readme.py: v10/out_v10.jsonl -> _out/out_v10.jsonl, elf/merge_update.py:
+      scripts/arc -> _out, elf/merge_update.py: download/santa2026_resonant -> _out, elf/merge_update.py:
+      upload/puzzles.csv -> _out/puzzles.csv, elf/merge_update.py: santa2026_resonant/engine_checkpoint.jsonl
+      -> _out/engine_checkpoint.jsonl, elf/merge_update.py: v10/out_v10.jsonl -> _out/out_v10.jsonl,
+      elf/run_v10.py: scripts/arc -> _out, elf/run_v10.py: v10/ssc10 -> _out, elf/run_v10.py: v9/motifs.json
+      -> _out/motifs.json, elf/run_v10.py: upload/puzzles.csv -> _out/puzzles.csv, elf/sample_scored.py:
+      scripts/arc -> _out, elf/sample_scored.py: v10/ssc10 -> _out, elf/sample_scored.py: v9/motifs.json
+      -> _out/motifs.json, elf/sample_scored.py: santa2026_resonant/engine_checkpoint.jsonl -> _out/engine_checkpoint.jsonl,
+      elf/sample_scored.py: upload/puzzles.csv -> _out/puzzles.csv, elf/trace_puzzle.py: v10/ssc10
+      -> _out, elf/trace_puzzle.py: v9/motifs.json -> _out/motifs.json, elf/trace_puzzle.py: my-project/upload
+      -> _out'
+    date: 10 December 2026
+    fingerprint: sha256:e418e318571ccfc85ef7c284ee9ea78a9eba1a8e6ec96ea120fa4e05ee9a1611
+  - test: item:atlas_of_exact-arithmetic_discoveries/scripts/study_11_to_14.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; 28 path(s) made portable: elf/check_public.py:
+      scripts/arc -> _out, elf/check_public.py: v10/ssc10 -> _out, elf/check_public.py: v9/orbit9
+      -> _out, elf/check_public.py: v9/motifs.json -> _out/motifs.json, elf/check_public.py: upload/practice_puzzles.csv
+      -> _out/practice_puzzles.csv, elf/dump_program.py: v10/ssc10 -> _out, elf/dump_program.py: v9/motifs.json
+      -> _out/motifs.json, elf/dump_program.py: santa2026_resonant/engine_checkpoint.jsonl -> _out/engine_checkpoint.jsonl,
+      elf/dump_program.py: upload/puzzles.csv -> _out/puzzles.csv, elf/finalize_readme.py: download/santa2026_resonant
+      -> _out, elf/finalize_readme.py: v10/out_v10.jsonl -> _out/out_v10.jsonl, elf/merge_update.py:
+      scripts/arc -> _out, elf/merge_update.py: download/santa2026_resonant -> _out, elf/merge_update.py:
+      upload/puzzles.csv -> _out/puzzles.csv, elf/merge_update.py: santa2026_resonant/engine_checkpoint.jsonl
+      -> _out/engine_checkpoint.jsonl, elf/merge_update.py: v10/out_v10.jsonl -> _out/out_v10.jsonl,
+      elf/run_v10.py: scripts/arc -> _out, elf/run_v10.py: v10/ssc10 -> _out, elf/run_v10.py: v9/motifs.json
+      -> _out/motifs.json, elf/run_v10.py: upload/puzzles.csv -> _out/puzzles.csv, elf/sample_scored.py:
+      scripts/arc -> _out, elf/sample_scored.py: v10/ssc10 -> _out, elf/sample_scored.py: v9/motifs.json
+      -> _out/motifs.json, elf/sample_scored.py: santa2026_resonant/engine_checkpoint.jsonl -> _out/engine_checkpoint.jsonl,
+      elf/sample_scored.py: upload/puzzles.csv -> _out/puzzles.csv, elf/trace_puzzle.py: v10/ssc10
+      -> _out, elf/trace_puzzle.py: v9/motifs.json -> _out/motifs.json, elf/trace_puzzle.py: my-project/upload
+      -> _out'
+    date: 10 December 2026
+    fingerprint: sha256:e418e318571ccfc85ef7c284ee9ea78a9eba1a8e6ec96ea120fa4e05ee9a1611
+  - test: item:atlas_of_exact-arithmetic_discoveries/scripts/study_controls_01_to_10.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; 28 path(s) made portable: elf/check_public.py:
+      scripts/arc -> _out, elf/check_public.py: v10/ssc10 -> _out, elf/check_public.py: v9/orbit9
+      -> _out, elf/check_public.py: v9/motifs.json -> _out/motifs.json, elf/check_public.py: upload/practice_puzzles.csv
+      -> _out/practice_puzzles.csv, elf/dump_program.py: v10/ssc10 -> _out, elf/dump_program.py: v9/motifs.json
+      -> _out/motifs.json, elf/dump_program.py: santa2026_resonant/engine_checkpoint.jsonl -> _out/engine_checkpoint.jsonl,
+      elf/dump_program.py: upload/puzzles.csv -> _out/puzzles.csv, elf/finalize_readme.py: download/santa2026_resonant
+      -> _out, elf/finalize_readme.py: v10/out_v10.jsonl -> _out/out_v10.jsonl, elf/merge_update.py:
+      scripts/arc -> _out, elf/merge_update.py: download/santa2026_resonant -> _out, elf/merge_update.py:
+      upload/puzzles.csv -> _out/puzzles.csv, elf/merge_update.py: santa2026_resonant/engine_checkpoint.jsonl
+      -> _out/engine_checkpoint.jsonl, elf/merge_update.py: v10/out_v10.jsonl -> _out/out_v10.jsonl,
+      elf/run_v10.py: scripts/arc -> _out, elf/run_v10.py: v10/ssc10 -> _out, elf/run_v10.py: v9/motifs.json
+      -> _out/motifs.json, elf/run_v10.py: upload/puzzles.csv -> _out/puzzles.csv, elf/sample_scored.py:
+      scripts/arc -> _out, elf/sample_scored.py: v10/ssc10 -> _out, elf/sample_scored.py: v9/motifs.json
+      -> _out/motifs.json, elf/sample_scored.py: santa2026_resonant/engine_checkpoint.jsonl -> _out/engine_checkpoint.jsonl,
+      elf/sample_scored.py: upload/puzzles.csv -> _out/puzzles.csv, elf/trace_puzzle.py: v10/ssc10
+      -> _out, elf/trace_puzzle.py: v9/motifs.json -> _out/motifs.json, elf/trace_puzzle.py: my-project/upload
+      -> _out'
+    date: 10 December 2026
+    fingerprint: sha256:e418e318571ccfc85ef7c284ee9ea78a9eba1a8e6ec96ea120fa4e05ee9a1611
+  - test: tests/test_exact_compare.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 12 passed'
+    date: 10 December 2026
+    fingerprint: sha256:e418e318571ccfc85ef7c284ee9ea78a9eba1a8e6ec96ea120fa4e05ee9a1611
+  glm_use:
+    command: .venv/bin/python src/GLM.py -q "is 1/3 + 2^-60 below 1/3"
+    date: 10 December 2026
+    shows: 'the order question answered exactly: 1/3 + 2^-60 is above 1/3, decided at 61 bits with
+      both rationals and the slack as the certificate, where a binary64 answers equal'
+    status: pass
+    output: 'ANSWER  1/3 + 2^-60 is above 1/3: decided at 61 bits, with 1/3 + 2^-60 at 1152921504606846979/3458764513820540928
+      and 1/3 at 1/3, a slack of 1/2305843009213693952. A binary64 would answer equal. [read as `tool
+      compare 1/3 + 2^-60, 1/3`]'
+  parts:
+  - part: the order question answered exactly, or refused by name
+    status: absorbed
+    studies:
+    - EXACT_COMPARE_STUDY
+    absorbed_into:
+    - reasoning/exact_compare
+    - runtime/toolbox
+    note: 'the item''s witness pairs are the control: a binary64 answers equal where the truth is
+      not equal. The bound that shrinks to zero, the ten cross-domain witnesses and the decision lattice
+      stay open.'
   evidence:
   - 'filed 10 December 2026 (commit e93976c8, "hiding in floats add"): 331 files, supplied byte as
     supplied. Read at triage: every package names its own recompute, and the item states no single
@@ -5387,9 +5606,10 @@ items:
     line 24 `2584.0`). That split is what those scripts are for: the column-3 scripts derive the claim
     exactly, and the study scripts materialise an f32/f64 value to show it failing. The audit is aimed
     at the former, so a clean audit of the study scripts was never available.'
-  last_action: '10 December 2026: tests run again: 10 of 10 passed'
-  next_step: 'the atlas part is measured; what is left of this item''s unmeasured parts is `Process-Based
-    Exact Arithmetic` (its scripts carry their own tests) and `model_sketch`''s four `study4_*` packing
-    scripts. `elf` and `square_packing`/`sqloop` are left alone: the owner says both are active projects
-    elsewhere. The item stays at *triaged* until one part is promoted to *tested*. No file is Lean
-    verified here -- no toolchain and no build record.'
+  last_action: '10 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "is 1/3 + 2^-60 below
+    1/3" -- the order question answered exactly: 1/3 + 2^-60 is above 1/3, decided at 61 bits with
+    both rationals and the slack as the certificate, where a binary64 answers equal'
+  next_step: the bound that shrinks to zero (a cube root, pi) as its own tool; the ten cross-domain
+    witnesses as a report subject; and the decision lattice as the comparison under the query kinds
+    that already ask whether one quantity is below another. elf and the square-packing pair stay with
+    their own projects.
