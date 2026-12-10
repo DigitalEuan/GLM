@@ -35,6 +35,14 @@ llvq` takes its shells from the Golay census of `reasoning/leech_shells.py`;
 seven wiring-census declarations removed because the `study` query kind's
 import of the corpus package now reaches them by the census's rule -- see
 :data:`MEASUREMENT_ONLY`).
+Last altered 7 December 2026 (the spatial arithmetic reading: `reasoning/
+spatial_arithmetic.py` declared measurement-only, the intake item's encoding
+read exactly and no surface installed).
+Last altered 5 December 2026 (Phase 194: `tool dimension ladder`, the record
+sphere packing in each dimension 1-24 reached from the answering path -- one
+rung, the D3 bridge, or the census -- with its English routes; the tool the
+intake item `dimension_ladder` was absorbed as, and the command its `glm_use`
+entry records).
 Last altered 1 November 2026 (Phase 186: the intake items absorbed where they
 measurably help -- `tool rule30` and `tool conjecture`, the Rule 30 study's
 hypothesis engine on the answering path; `tool derive`, the formula wheels'
@@ -372,6 +380,61 @@ def _law_register(arg: str) -> ToolResult:
                       f"{r['formulas_admitted']} pass the look-elsewhere test "
                       f"({', '.join(r['admitted'])})",
                       {k: v for k, v in r.items()})
+
+
+def _dimension_ladder(arg: str) -> ToolResult:
+    """The dimension ladder (Phase 193): one rung, the D3 bridge, or the census.
+
+    Every figure is recomputed by :mod:`glm_universal.reasoning.dimension_ladder`
+    when the tool is asked, so the answer cannot drift from the module's table.
+    """
+    from ..reasoning import dimension_ladder as dl
+    report = dl.ladder_report()
+    rows = {str(r["n"]): r for r in report["rows"]}
+    text = arg.strip().lower()
+    if text in ("bridge", "the bridge", "d3", "the bridge to d3"):
+        b = report["bridge"]
+        return ToolResult(
+            True, "dimension ladder, the bridge: D3 is L x Z on the box "
+            f"{b['box']}; the (111) section is (001) with ratio "
+            f"{b['section_ratio']}, and {b['cell_accounting']} = det D3; the "
+            "densities are " + ", ".join(f"{k} {v}" for k, v in b["densities"].items())
+            + "; the bijection is counted both ways on "
+            + ", ".join(f"{k} {v} points" for k, v in b["bijection_points"].items()),
+            {"section_ratio": b["section_ratio"], "cell_accounting": b["cell_accounting"],
+             "bijection_points": dict(b["bijection_points"])})
+    n = text.replace("dimension ", "").strip()
+    if n in rows:
+        r = rows[n]
+        proved = ("packing and lattice" if r["packing_proved"] and r["lattice_proved"]
+                  else "lattice only" if r["lattice_proved"] else "nothing proved")
+        return ToolResult(
+            True, f"dimension {n}: the record is {r['name']} -- centres {r['centres']}, "
+            f"mu {r['mu']}, det {r['det']}, delta^2 {r['delta_squared']}, gain^2 "
+            f"{r['gain_squared']}, kissing {r['kissing']}; proved: {proved}. {r['note']}",
+            {"n": r["n"], "name": r["name"], "delta_squared": r["delta_squared"],
+             "gain_squared": r["gain_squared"], "kissing": r["kissing"],
+             "packing_proved": r["packing_proved"], "lattice_proved": r["lattice_proved"]})
+    if text:
+        return ToolResult(False, f"refused: no rung named {arg.strip()!r}; ask for a "
+                          "dimension 1-24, 'bridge', or nothing for the census")
+    d, g, ties = report["dimensions"], report["gains"], report["ties"]
+    return ToolResult(
+        True, f"dimension ladder: {len(report['rows'])} rungs; the packing is proved "
+        f"in dimensions {', '.join(str(x) for x in d['proved_packing'])}, the lattice in "
+        f"{', '.join(str(x) for x in d['proved_lattice'])}; {d['open_packing']} dimensions "
+        f"have the packing open and {d['open_lattice']} the lattice; the record is not "
+        f"Lambda_n in {len(d['not_the_laminated_rung'])} of them. E8, BW16 and Lambda_17 "
+        f"share delta^2 {ties['tie_8_16_17']}, the Leech is {ties['leech_over_e8']} times "
+        f"E8, and the record is not monotone: delta^2(12)/delta^2(13) = "
+        f"{ties['twelve_over_thirteen']}. gain^2 = {g['powers']['8']} / {g['powers']['16']} "
+        f"/ {g['powers']['24']} at 8 / 16 / 24, and every check "
+        + ("holds" if report["ok"] else "does NOT hold")
+        + f"; {sum(1 for p in report['perturbations'] if p['refused'])} of "
+        f"{len(report['perturbations'])} perturbation controls refused",
+        {"rungs": len(report["rows"]), "open_packing": d["open_packing"],
+         "open_lattice": d["open_lattice"], "leech_over_e8": ties["leech_over_e8"],
+         "ok": report["ok"]})
 
 
 def _ladder(arg: str) -> ToolResult:
@@ -831,6 +894,25 @@ def _best_approximation(arg: str) -> ToolResult:
 #: runtime nor named here, so a new study module cannot be left behind
 #: silently (Phase 136).
 MEASUREMENT_ONLY: Mapping[str, str] = {
+    "spatial_arithmetic": "the intake item's encoding read exactly "
+                          "(SPATIAL_ARITHMETIC_STUDY §9); it installs no "
+                          "surface, the item's offering being a linear "
+                          "bijection of the integers and a four-entry table",
+    "exact_arithmetic_study": "the §8 I3 measurement of "
+                              "EXACT_ARITHMETIC_STUDY: the nine decisions of "
+                              "its §4 answered by the exact engine, the "
+                              "binary64 control and the GLM; the surface that "
+                              "measurement fed is the `dynamics` query kind, "
+                              "so this module is reached by no query",
+    "machine_reading_frozen": "the frozen path of MACHINE_READING_STUDY §4 "
+                              "(control C1): every evaluation case, the six "
+                              "sets' question lists and the planner's report, "
+                              "recorded before the change; a baseline, not a "
+                              "surface",
+    "trajectory_licensing": "the licensing measurement of "
+                            "CONVERSATION_LICENSING_STUDY, its M1 to M5: the "
+                            "tag every step of a chain gets, read by its 20 "
+                            "tests and by the study; no query asks it",
     "affine_output": "the GLM-BAT battery of Phase 132; its rule lives in "
                      "batch_machine, reached through `tool machine`",
     "constant_bound": "the GLM-BAT battery of Phase 131; its rule lives in "
@@ -1397,6 +1479,16 @@ def _frame(arg: str) -> ToolResult:
     return ToolResult(ok, text, figures)
 
 
+def _layer(arg: str) -> ToolResult:
+    """``FAMILY [NAME=VALUE ...] ? VALUE``: where a named seed may enter, asked
+    of the frame operators of Phase 177 (7 December 2026,
+    ``reasoning/frame_layers.py``), with the control beside every answer.
+    """
+    from ..reasoning import frame_layers as fl
+    ok, text, figures = fl.layer_text(arg)
+    return ToolResult(ok, text, figures)
+
+
 def _kappa(arg: str) -> ToolResult:
     """``[VALUE in kJ/mol]``: the anchor kappa read as a unit (Phase 177,
     ``reasoning/kappa_anchor.py``).
@@ -1552,6 +1644,12 @@ TOOLS: Tuple[Tool, ...] = (
          ("RequestProject/GLM/OperationsLadder.lean",),
          "studies/OPERATIONS_LADDER_STUDY.md", _ladder,
          takes="a term, 'A and B', or nothing for the census"),
+    Tool("dimension ladder", "reasoning.dimension_ladder", "the record sphere "
+         "packing in each dimension 1-24: its centres, determinant, packing "
+         "density and gain, whether the packing and the lattice record are "
+         "proved, the ties, and the D3 bridge", "derive", (),
+         "studies/DIMENSION_LADDER_STUDY.md", _dimension_ladder,
+         takes="a dimension 1-24, 'bridge', or nothing for the census"),
     Tool("machine", "reasoning.batch_speech", "GLM-BAT, an old-style batch "
          "machine learnt as a language: a question about a program, answered "
          "from a run with a certificate, or refused by name", "derive",
@@ -1639,6 +1737,17 @@ TOOLS: Tuple[Tool, ...] = (
           "RequestProject/GLM/LorentzUnits.lean"),
          "studies/FRAME_OPERATOR_STUDY.md", _frame,
          takes="E,p -> E',p' ; ... ? E,p (or E,px,py states)"),
+    Tool("layer", "reasoning.frame_layers", "the layer theorem read over the "
+         "declared frame operators: a finite-order operator's character "
+         "value is algebraic, no rational-parameter member of the eight "
+         "families carries pi, e or phi, and phi is admitted as the trace of "
+         "the rotation of order ten, checked exactly in Z[zeta_10]; every "
+         "answer carries its control, the same operator with the constraint "
+         "removed, which attaches the value and gives no reading",
+         "derive, refusal",
+         ("RequestProject/GLM/SeedLayers.lean",),
+         "studies/PI_PHI_E_DEEPDIVE_RESULTS_STUDY.md", _layer,
+         takes="FAMILY [NAME=VALUE ...] ? VALUE (pi, e or phi)"),
     Tool("kappa", "reasoning.kappa_anchor", "the anchor kappa = 190 kJ/mol "
          "read as a unit: the chain at an anchor, the proof that "
          "dimensionless outputs are free of it, its source in the diatomic "
@@ -1721,6 +1830,10 @@ TOOLS: Tuple[Tool, ...] = (
 #: (``GLM.ConnectedMachine.route_cons_none``), and a refusal stays the
 #: refusal it was unless a tool can do better.
 TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
+    (r"(?:what is |what's )?(?:the )?record (?:sphere )?packing (?:in|of) "
+     r"(?:dimension )?(\d+)", "tool dimension ladder {1}"),
+    (r"(?:what is |what's |give me |give )?(?:the )?dimension ladder(?: in "
+     r"dimension (\d+))?", "tool dimension ladder {1}"),
     (r"(?:what is |what's |give me |give |compute )?(?:the )?first (\d+) "
      r"terms of the continued fraction (?:expansion )?of (.+)",
      "tool continued fraction {2} terms {1}"),

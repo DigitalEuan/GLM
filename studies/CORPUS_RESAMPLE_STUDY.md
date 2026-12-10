@@ -12,6 +12,11 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 9 December 2026 (the census in pieces, §8, and the development
+gate, §9: the census is taken one slice at a time from a store under
+`_derived`, and this change to the module means the measurement must be
+re-taken before the two evidence censuses).*
+
 *Last altered 31 October 2026 (repository check: 1 link repointed to where the file now lives after the October 2026 reorganisation — the package under `src/glm_universal/`; the text is unchanged; its run commands now start from the repository root (`PYTHONPATH=src`).)*
 
 ---
@@ -136,8 +141,8 @@ test pins each verdict that is an effect.
   as a goal query under the ten rankings, each kept 108 places down), the two
   families, the declared rule, the sign test, and the marks' own checks. The
   census runs on every core up to eight (`GLM_RESAMPLE_JOBS=1` makes it
-  serial; the rows come back in the declared order either way) and takes
-  about twenty minutes; the summary is stored in
+  serial; the rows come back in the declared order either way); §8 says how it
+  is taken now that the pool is larger than a session; the summary is stored in
   `reasoning/_data/corpus_resample.json` beside the digest of the measuring
   code, like the native-words cache.
 * The command `python3 -m glm_universal.tools corpus-resample` (`--write`,
@@ -395,3 +400,68 @@ and that none of the post-hoc readings is an effect.
 * **The goal half of N6** sits at 93.3 % of offsets; a resampling of a larger
   goal sample would say whether it is an effect.
 * **N2, N5 and I3** of the retrieval round are untouched.
+
+## 8. The census in pieces (altered 10 December 2026)
+
+The census is now 9,723 declarations over 420 Lean files, so it is 9,723
+declaration queries and 9,723 goal queries kept 340 places down. No command
+here can hold that open: a command stops at five minutes, and the whole
+census does not finish in one session on this workspace. The census is
+therefore taken in pieces.
+
+* **The slice size is the caller's (altered 10 December 2026).**
+  `corpus-resample --rows N` cuts the census into slices of N queries;
+  `SLICE_ROWS` (1,200) is only the default. The store records its own
+  `slice_rows`, and a later `--write` with no `--rows` finishes the census at
+  the size it was cut at; a store cut at another size is dropped, not mixed.
+  Measured on this 4-CPU workspace: 40 rows in 40 seconds, 300 rows in 230 to
+  287 seconds, and one slice of 1,200 ran past 33 minutes. The census of 9,845
+  queries over 427 files then closed in 33 slices of 300, and `--write`
+  tallied them in 14 minutes.
+* **The slice store.** Nothing is tallied until every slice is stored. A slice
+  keeps its rows in the narrow integer form and compressed, and it is written
+  to a temporary name and then renamed, so a killed run loses only the slice in
+  flight.
+* **Where it is kept.** `_derived/corpus_resample_census/` (`CACHE_ROOT`),
+  ignored by version control. The key is `CENSUS_SCHEMA`, `SLICE_ROWS`, the
+  digest of this module, the digest of the corpus, and the declared modes,
+  rankings, depth, pool and query list. A change to any of them drops the
+  store, so a slice is never read back against a corpus or a reader it was
+  not taken on.
+* **How a session takes one.** `--parts census` takes one slice and stops;
+  the next run continues from what is stored. Without `--write` it refuses
+  (exit 2), and an unknown part also exits 2 and names the parts there are.
+* **What does not change.** The rows are stored, not the tallies. The tally
+  code is the same code, so no figure can depend on where the census was cut.
+  `tests/test_corpus_resample.py` (`TestTheCensusInPieces`) keeps a
+  three-query slice and checks the stored row against the row the census
+  computes.
+* **The store goes with the measurement.** `write_measurements()` deletes the
+  store when it writes the measurement, so a store that exists always means a
+  measurement not yet taken.
+* **The order this imposes.** This work changes the module's digest, so the
+  stored measurement in `reasoning/_data/corpus_resample.json` is stale until
+  the census is finished and written. The two evidence censuses
+  ([`EVIDENCE_MODEL_STUDY.md`](EVIDENCE_MODEL_STUDY.md) and
+  [`EVIDENCE_IN_USE_STUDY.md`](EVIDENCE_IN_USE_STUDY.md)) quote that file, so
+  they come **after** this one: a census taken first would quote a file that
+  is about to change.
+
+## 9. The development gate (9 December 2026)
+
+`corpus --check` compares the documents against the derived artefacts, and
+every document read is a cost. `corpus --check --develop` is the cheap form
+for work in progress:
+
+* a **stale measurement cache** is reported with the command that re-takes it,
+  and the pass ends `deferred` with exit **3**;
+* a **stale derived artefact** means the documents cannot be rendered at all,
+  so it prints `develop mode: the documents were not compared -- nothing here
+  says they agree.  Run --refresh to compare them, and --check --all before
+  the close`, then `deferred`, and exits 3;
+* it is never recorded as a pass: the record is
+  `gt.record(bool(ok and census["holds"]), digest)`, so a pass with a stale
+  cache is not stored and the next plain `--check` does the whole pass again;
+* the release gate is untouched: `corpus --check --all` fails on a stale
+  cache as before, and a close still runs `corpus --refresh` then
+  `corpus --check`.

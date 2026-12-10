@@ -10,6 +10,14 @@
 __pycache__/
 *.pyc
 .pytest_cache/
+# Added 9 December 2026 (the source_material cleanup): macOS Finder writes a
+# .DS_Store into every folder it opens, and 62 of them had been committed inside
+# the supplied items. The files inside an item stay as supplied; the two at the
+# container level (source_material/ and source_material/ToDo/) are deleted, and
+# this keeps new ones out of the tree.
+.DS_Store
+# The workspace virtual environment (PyYAML and pytest; rebuilt, never committed)
+.venv/
 # Lean build tree
 .lake/
 # Added 22 October 2026 (Phase 179): the 135 MB counted-knowledge cache is
@@ -22,3 +30,8 @@ __pycache__/
 # tests/test_repository_hygiene.py fails if any of it is tracked again or if a
 # tracked file grows past 10 MB.
 src/glm_universal/knowledge/_knowledge_cache/
+# Added 9 December 2026: the sliced census of `corpus-resample`, about 130 MB
+# of rankings while a measurement of two hours or more is being taken. It is
+# rebuilt, never an input, and dropped as soon as the measurement is written
+# (`reasoning/corpus_resample.py`, `clear_census_store`).
+src/glm_universal/_derived/corpus_resample_census/

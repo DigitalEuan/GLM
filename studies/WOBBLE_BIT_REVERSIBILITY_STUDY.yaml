@@ -1,0 +1,102 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 10 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: 'None yet: no mark has been taken. The expectation is checked here by the round''s own
+  exact computation, not by the item''s script: over the first 10,000 steps of a 24-bit counter, positional
+  binary moves 19,995 bits, a mean of 3999/2000 = 1.9995 with a largest single step of 14 bits, and Gray
+  code moves one bit at every step — the item''s own recorded 1.9995, 14 and 1.0 exactly.'
+directives:
+- D22
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - intake/actions.py
+  - intake/compat/phase1_convergence.py
+  - intake/gates.py
+  - lean_check.py
+  - reasoning/reversible.py
+  lean:
+  - AxiomAuditAll
+  - Golay/Census
+  - Golay/Cesaro
+  - GrayJump
+  - Harmony
+  - Mantissa
+  - Reversible
+  - Rule30/Wobble
+  - Sturmian
+  - WobbleBits
+  - WobbleLandscape
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: WOBBLE_BIT_REVERSIBILITY_STUDY.md
+  test: []
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: WOBBLE_BIT_REVERSIBILITY_STUDY
+junctions: []
+last_altered: 10 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - I1
+  - I2
+  - I3
+  - I4
+  met: []
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: Does the supplied item `wobble` help the GLM as it offers, once its tests pass, its finite claims
+  are proved in Lean and its help is measured?
+recomputed_by: '`glm_universal.reasoning.reversible.transition_counts`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 0-what-this-document-is
+  heading: 0. What this document is
+- anchor: 1-what-the-item-offers-and-what-is-taken-from-it
+  heading: 1. What the item offers, and what is taken from it
+- anchor: 2-the-questions
+  heading: 2. The questions
+- anchor: 3-the-marks-declared-before-the-code
+  heading: 3. The marks, declared before the code
+- anchor: 4-controls
+  heading: 4. Controls
+- anchor: 5-lean-obligations
+  heading: 5. Lean obligations
+- anchor: 6-what-this-round-does-not-do
+  heading: 6. What this round does not do
+- anchor: 7-files
+  heading: 7. Files
+- anchor: 8-the-measurement
+  heading: 8. The measurement
+status: open
+successors: []
+superseded_by: ''
+supersedes: []
+title: wobble — bit reversibility, the one claim the tree does not carry
+verdict: 'Not yet measured: this is the pre-registration, written at intake, and no mark has been taken.
+  Its claim is the bit-reversibility half of §1 — Gray code moves exactly one bit at every step, positional
+  counting costs two bits per step, and the delta-sigma residue is bounded at every step by `q` — so the
+  round takes that half and leaves the rest (§1, §3, §5).'
+wobble_deps: []

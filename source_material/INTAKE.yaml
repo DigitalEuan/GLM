@@ -4,7 +4,11 @@
 # (a folder or a loose file directly under source_material/ToDo/ or
 # source_material/done/).  Read and written by `python3 -m glm_universal.intake`;
 # `python3 -m glm_universal.intake check` fails when this file and the folders
-# disagree, or when a record claims a stage without its evidence.
+# disagree, or when a record claims a stage without its evidence.  An item that
+# reached ToDo/ with no record here is given one at received by
+# `python3 -m glm_universal.intake adopt` (nothing is moved or copied); the
+# check's "filed but has no intake record" is fixed by that command, never by
+# writing a record here by hand.
 #
 # Stages, in order: received -> triaged -> study_drafted -> tested ->
 # lean_written -> lean_verified -> measured -> absorbed (filed in done/), or
@@ -27,6 +31,13 @@
 # state "absorbed ahead of the build", and `python3 -m glm_universal.intake
 # confirm-build <id>` replaces the field by lean_build once the build record
 # of scripts/rebuild_lean.sh verifies the item's Lean files.
+# lean_not_owed (added 5 December 2026) is {study, why, date}: an item that
+# states no finite claim to prove owns no Lean file, and the two Lean stages of
+# the ladder would otherwise be unpassable for it.  The study named must be a
+# closed one whose Lean obligations section says none is owed; the field is
+# refused where the item names Lean files.  Written by `python3 -m
+# glm_universal.intake lean-none <id> --study ... --why ...`; the two Lean
+# stages then pass as owed nothing.
 #
 # Field guide: tests are package-relative (`tests/test_x.py`, run with pytest,
 # or where it is not installed with `python3 -m
@@ -52,11 +63,21 @@
 # measured or beyond; legacy_absorption marks a record absorbed by an earlier
 # round, before acceptance decisions were recorded (done/ and absorbed only;
 # no promotion accepts it); local_only marks a file kept on the owner's
-# machine and out of version control (*.zip, *.pdf).
+#  machine and out of version control (*.zip, *.pdf).
+#
+#  9 December 2026 (the wobble round): an item studied on another machine is
+#  usually runnable here once its absolute paths are made portable.  An
+#  `item:` reference therefore resolves to the longest prefix of its words that
+#  the item holds (a script in a folder with a space can be named), and a
+#  scratch copy has every quoted absolute path in its `.py` files pointed at the
+#  copy, the run folder or a module of `intake/compat/`.  `libs` names the
+#  third-party packages a test needs (`numpy`): they are installed below
+#  /tmp/glm-intake-libs, copied into the run folder and never into the
+#  repository, so the package stays stdlib and PyYAML.
 
 schema: glm-intake-ledger/v1
 created: 31 October 2026
-last_altered: 29 November 2026
+last_altered: 10 December 2026
 items:
 - id: GLM_IMPROVEMENT_ROADMAP
   path: ToDo/GLM_IMPROVEMENT_ROADMAP.md
@@ -65,9 +86,18 @@ items:
     IR and planner; P2 held-out and adversarial evaluation; P3 typed compositional derivation; P4
     typed multi-turn state; P5 external-ground-truth validation; P6 a program-text register; P7 sparse
     chemistry completion.'
-  stage: triaged
+  stage: study_drafted
   studies:
   - SEMANTIC_PLAN_STUDY
+  - GENERALIZATION_LAYER_STUDY
+  tests:
+  - tests/test_derivation_tasks.py
+  test_results:
+  - test: tests/test_derivation_tasks.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 12 passed'
+    date: 9 December 2026
+    fingerprint: sha256:82b3903deb6e92e24fa7868b7df339e8288b12914e2d8d88b750f6ccb5759a30
   parts:
   - part: P1 typed semantic IR and planner; P2 held-out evaluation
     status: absorbed
@@ -90,18 +120,53 @@ items:
     status: open
   - part: P7 sparse chemistry completion
     status: open
-  last_action: '31 October 2026: filed in ToDo/ (moved from source_material/GLM_IMPROVEMENT_ROADMAP.md);
-    tests run in place on scratch copies; record written'
-  next_step: choose the next work package (the roadmap's order puts P3 next) and `scaffold GLM_IMPROVEMENT_ROADMAP
-    --study <ID>` for it; P1-P2 are taken.
+  evidence:
+  - 'taken 9 December 2026, the next package by the roadmap''s own order: P1 (typed semantic IR and
+    planner) and P2 (held-out evaluation) are already absorbed in SEMANTIC_PLAN_STUDY, so the first
+    open package is **P3, typed compositional derivation** -- 30 pre-registered tasks balanced among
+    solvable, underdetermined, missing-data, wrong-unit and wrong-law controls, at least 90% exact
+    on the solvable ones, 0 confident wrong answers, and a refusal that names the first unsatisfied
+    precondition on every negative control. The study `GENERALIZATION_LAYER_STUDY` is scaffolded for
+    it and stands at draft: its Tier 0, §1 and §3 marks are the next writing, and no code of the round
+    exists yet.'
+  - 'declared 9 December 2026, before any derivation code exists: `reasoning/derivation_tasks.py`
+    holds the 30 pre-registered tasks, six of each kind -- solvable (S1 to S6), underdetermined (U1
+    to U6), missing-data (M1 to M6), wrong-unit (W1 to W6), wrong-law (L1 to L6). Each task carries
+    its premises with a source label, the typed steps a plan would take, the exact expected answer
+    or the refusal, and for every control the one precondition that fails first. The six solvable
+    answers are exact rationals: 6 m/s, 8 g/cm^3, 2500 m, 1.6 m (the greatest of three heights), 18
+    g/mol and 8/9. `check()` holds: 30 tasks, six per kind, unique ids, every control names its first
+    unmet precondition and expects a refusal, no solvable task names one. 12 tests pass.'
+  last_action: '9 December 2026: tests run again: 1 of 1 passed'
+  next_step: 'write the typed derivation planner against the declared set, then run it: the bar is
+    six of six solvable exact, 0 confident wrong answers, and 24 of 24 controls refused with the first
+    unmet precondition named'
 - id: HISTORY_RECORDED_NOW_V4_STUDY
   path: ToDo/HISTORY_RECORDED_NOW_V4_STUDY.md
   kind: full study
   offers: 'History recorded in the now, v4: NowMoment wired into the live query loop ("6 of 6 resolved"),
     deep-hole superpositions resolved by 32D/48D escalation, a differential tax, a zero-storage rollback.'
-  stage: triaged
+  stage: study_drafted
   studies:
-  - NOW_RECEIPT_STUDY
+  - NOWMOMENT_V4_STUDY
+  tests:
+  - tests/test_nowmoment_ladder.py
+  test_results:
+  - test: tests/test_construction_ladder.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 9 passed'
+    date: 9 December 2026
+    fingerprint: sha256:e6b8681cfab21c3c2d961dcc5cf95e5ac58bacf1a63e57062dca1120014ffd87
+  - test: tests/test_nowmoment_ladder.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 9 passed'
+    date: 9 December 2026
+    fingerprint: sha256:74b64e5f789e8b2e05502073454af6bef2fbe3eb9a5a3694e1fe3e0c92fc0d63
+  - test: tests/test_nowmoment_ladder.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 9 passed'
+    date: 9 December 2026
+    fingerprint: sha256:3866b885d78b42130f736a211fc447f151c43471a6c129bb3fb739c317b20564
   parts:
   - part: the differential tax max(0, dTAX)
     status: closed
@@ -114,10 +179,32 @@ items:
   - part: the 32D/48D higher-lattice escalation
     status: open
     note: argued from code distance, not computed; v4 notes the 32D run did not happen
-  last_action: '31 October 2026: filed in ToDo/ (moved from source_material/HISTORY_RECORDED_NOW_V4_STUDY.md);
-    tests run in place on scratch copies; record written'
-  next_step: scaffold a study for the query-loop integration with a nonsense-string control, or for
-    the 48D tie claim measured on the carrier (see DEEP_HOLE_ESCALATION_STUDY).
+  evidence:
+  - 'audited 9 December 2026, its Phase 1 claim, from the item''s own rule and its own table: `the
+    first rung with ambiguity <= 1 resolves the query`. The item gives Z 4,096 cosets, D and A a word
+    and no number, C 0 to 1 and B 0; its six rows resolve 3 at Z, 2 at D and 1 at C. So the rule can
+    produce at most the one row at C: `the rule''s own rate` is 1/6 against the item''s 6/6. Three
+    rows resolve at a rung the item itself calls high, which no rule of this shape could have produced,
+    and two at a rung with no number to compare. `reasoning/nowmoment_ladder.py` holds the rungs,
+    the six rows verbatim and the rule; 9 tests pass, and `NOWMOMENT_V4_STUDY` carries Tier 0, §1
+    and §8 from the audit. The other three phases are left: the item supplies no code, and admits
+    its 32D escalation is incomplete and its tax monotonicity fails for decaying systems.'
+  - 'corrected 9 December 2026: the tests named here were written to `tests/test_nowmoment_ladder.py`,
+    not to `tests/test_construction_ladder.py` -- that file already existed and tests the rungs as
+    objects (`substrate/construction_ladder`, `substrate/golay_paley`), and an earlier draft of this
+    round overwrote it. The original is restored from the branch head and passes again, and this item''s
+    own test is the separate file.'
+  - 'renamed 9 December 2026, after a sweep of the working tree for names that could collide: the
+    module is now `reasoning/nowmoment_ladder.py`, because `substrate/construction_ladder.py` already
+    exists and answers a different question (the rungs as objects), with its own `tests/test_construction_ladder.py`.
+    A file that shadows another one''s name is how this round broke that test once already; the sweep
+    found no other collision among the files this round created -- every one of them is new against
+    the branch head -- and the one file that was clobbered, `tests/test_construction_ladder.py`, is
+    restored and passing (47 tests).'
+  last_action: '9 December 2026: tests run again: 1 of 1 passed'
+  next_step: the item's own query loop, or the earlier Construction Ladder study's rung code, would
+    settle whether the rungs are ordered as stated or the ambiguities are not what is stated; neither
+    was supplied. Phases 2 to 4 wait on code the item does not carry
 - id: R_Calculus
   path: done/R_Calculus
   kind: code
@@ -1107,14 +1194,17 @@ items:
     (the 22 application proposals), expansion/, CENT_FRAMEWORK.md, VALIDATION_REPORT.md, README.md,
     examples/demo_output.txt (notes and reports)) stay open: measure them or close them'
 - id: conversation_experiment
-  path: ToDo/conversation_experiment
+  path: done/conversation_experiment
   kind: code
   offers: Eight conversation and experiment scripts (v1-v8), a research document, five output transcripts,
     four generated Lean files and a small persistent store.
-  stage: study_drafted
+  stage: absorbed
   studies:
   - CONVERSATION_STUDY
   - SUPPLIED_PORTS_STUDY
+  - CONVERSATION_LICENSING_STUDY
+  tests:
+  - tests/test_trajectory_licensing.py
   test_results:
   - test: item:scripts/glm_conversation.py
     result: pass
@@ -1148,6 +1238,56 @@ items:
     result: pass
     detail: 'passed (exit 0): the script ran to completion'
     date: 31 October 2026
+  - test: tests/test_trajectory_licensing.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 20 passed'
+    date: 7 December 2026
+    fingerprint: sha256:e7adeab8ff791dc5439aff0aac03979fd0f5fadf87398e8fb44c807ddfbafc92
+  - test: tests/test_trajectory_licensing.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 20 passed'
+    date: 7 December 2026
+    fingerprint: sha256:fd36ae84cc488b69aa1eefcbff1ff3d5433031be7eb2121744f7ee9025be430a
+  - test: tests/test_trajectory_licensing.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 20 passed'
+    date: 7 December 2026
+    fingerprint: sha256:fd36ae84cc488b69aa1eefcbff1ff3d5433031be7eb2121744f7ee9025be430a
+  - test: tests/test_trajectory_licensing.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 20 passed'
+    date: 7 December 2026
+    fingerprint: sha256:fd36ae84cc488b69aa1eefcbff1ff3d5433031be7eb2121744f7ee9025be430a
+  lean_check: '7 December 2026: OK'
+  lean_build: 'undated (): lake build passed with the axiom audit; 0 named file(s) and 0 file(s) in
+    their import closure match scripts/logs/lean_build_evidence.json (log not named)'
+  lean_not_owed:
+    study: CONVERSATION_LICENSING_STUDY
+    why: 'the two open parts state no finite claim to prove: trajectory licensing and the missing-node
+      proposer are read by reasoning/trajectory_licensing.py against the register, and CONVERSATION_LICENSING_STUDY
+      §8 records that the round claims no Lean obligation and the two parts add none'
+    date: 7 December 2026
+  measured: 'CONVERSATION_LICENSING_STUDY: 4 of 7 chains demoted and 3 of 7 untouched'
+  glm_use:
+    command: PYTHONPATH=src .venv/bin/python -c "import glm_universal.reasoning.trajectory_licensing
+      as t; r = t.read_out(); print(len(r['demotions']), 'demotions,', len(r['unstated']), 'unstated,',
+      len(r['given_up']), 'answers given up,', len(r['unnamed']), 'unnamed')"
+    date: 7 December 2026
+    shows: 'the licensing read-out reaches the GLM: 5 demotions with 0 unstated, 3 answers given up
+      with 0 unnamed'
+    status: pass
+    output: 5 demotions, 0 unstated, 3 answers given up, 0 unnamed
+  acceptance:
+    study: CONVERSATION_LICENSING_STUDY
+    criterion: the licensing part is measured only when M1–M3 hold
+    result: 4 of 7 chains demoted and 3 of 7 untouched
+    marks:
+    - M1
+    - M3
+    decision: accept
+    date: 7 December 2026
+  absorbed_into:
+  - reasoning/trajectory_licensing
   parts:
   - part: four pieces taken (role binding, the conversation register, the plan store, Lean generation
       in the sandbox)
@@ -1169,15 +1309,21 @@ items:
     studies:
     - CONVERSATION_STUDY
   - part: trajectory licensing
-    status: open
-    note: measurement declared in CONVERSATION_STUDY; not taken
+    status: absorbed
+    studies:
+    - CONVERSATION_LICENSING_STUDY
+    note: absorbed 7 December 2026 — M1, M2′ and M3 hold (CONVERSATION_LICENSING_STUDY §4-§5); the
+      licensing read-out is reasoning/trajectory_licensing.py, tested by tests/test_trajectory_licensing.py
+    absorbed_into:
+    - reasoning/trajectory_licensing
   - part: missing-node proposer
-    status: open
-    note: measurement declared in CONVERSATION_STUDY; not taken
-  last_action: '31 October 2026: filed in ToDo/ (moved from source_material/conversation_experiment);
-    tests run in place on scratch copies; record written'
-  next_step: name tests for the two open parts (the measurements CONVERSATION_STUDY declares), then
-    advance to tested.
+    status: closed
+    studies:
+    - CONVERSATION_LICENSING_STUDY
+    note: 'closed 7 December 2026 — its claim does not survive either reading (CONVERSATION_LICENSING_STUDY
+      §6-§7): 0 new carriers under the supplied nearest-held rule, the 2 genuine midpoints refused
+      under the declared one'
+  last_action: '7 December 2026: advanced to absorbed'
 - id: formula_wheel
   path: ToDo/formula_wheel
   kind: code
@@ -1186,8 +1332,12 @@ items:
   stage: study_drafted
   studies:
   - ENGINEERING_LANGUAGE_STUDY
+  - FORMULA_WHEEL_RANKING_STUDY
+  - FORMULA_WHEEL_OPERATORS_STUDY
   tests:
   - item:02_glm_formula_wheel_study_v2.py
+  - tests/test_formula_wheel_ranking.py
+  - tests/test_operators.py
   test_results:
   - test: item:02_glm_formula_wheel_study_v2.py
     result: pass
@@ -1215,8 +1365,16 @@ items:
     - EngineeringWheels
   - part: the blind ranking of glm_smith_matching_candidates.csv
     status: open
+    studies:
+    - FORMULA_WHEEL_RANKING_STUDY
+    note: 'measured: the supplied table cannot carry the blind ranking (no glm_score, no held-out
+      row); open for calibrated VNA traces, a real load and held-out frequencies'
   - part: 'Priority 5: typed operators (complex power with conjugation)'
     status: open
+    studies:
+    - FORMULA_WHEEL_OPERATORS_STUDY
+    note: built and tested in engineering/operators.py (17 checks, 21 tests); not absorbed, Lean file
+      owed
   wheels:
   - name: formula wheel v2 (02_glm_formula_wheel_study_v2.py)
     file: 02_glm_formula_wheel_study_v2.py
@@ -1227,27 +1385,116 @@ items:
     - none beyond EngineeringWheels.lean for the taken cases
     lean:
     - EngineeringWheels
-  last_action: '31 October 2026: filed in ToDo/ (moved from source_material/formula_wheel); tests
-    run in place on scratch copies; record written'
-  next_step: scaffold a study for the blind ranking of the candidate table (it needs the load model
-    first); 06 and 08 need glm_smith_chart_study and glm_delta_sigma_audio_study, which were not supplied.
+  evidence:
+  - 'measured 9 December 2026, the blind-ranking part, on review cut to what the instrument settles:
+    `glm_score` is empty in all 3,370 rows, `smith_score` repeats `mean_gamma` in all 3,370, every
+    row shares its key with another (1,684 key groups), and there is no held-out row and no load,
+    band or frequency plan. So the table holds no observation outside the model that would produce
+    a score, and no Golay score is written: a comparison that cannot fail is not run. The rank instrument
+    is calibrated on the record''s own §7.4 figures and reproduces them exactly (0.3396 raw distance,
+    0.9687 Smith mean), so the negative answer is about the table, not about the instrument. 10 tests
+    pass.'
+  - 'built 9 December 2026, Priority 5, the typed operators: `engineering/operators.py` supplies conjugation,
+    the real and imaginary projections, exact magnitude and quarter-turn phase, integer and rational
+    powers, the real dot product, the Hermitian inner product, the cross product, a tensor contraction,
+    and the complex power `S = V·conj(I)`. For V = 1 and I = j the complex power gives -j and the
+    plain product +j, so the two differ in the reactive sign -- the W2 defect, where dimensions cannot
+    tell P, Q, S or conjugation apart. Where the answer is not rational the operator refuses instead
+    of returning a float: |1 + j| and sqrt(1 + j) refuse, while |3 + 4j| = 5 and sqrt(3 + 4j) = 2
+    + j are exact. 17 operator checks hold and 21 tests pass. The module is not absorbed through the
+    gates and owes its Lean file.'
+  last_action: '9 December 2026: the ranking part cut to what the instrument settles -- no score written
+    where none could fail -- and Priority 5 built and tested: typed operators whose conjugation carries
+    the reactive sign, refusing where the answer is not rational'
+  next_step: the ranking part needs calibrated VNA traces, a real load, held-out frequencies and a
+    filled `glm_score`; Priority 5 needs its Lean file and absorption through the gates
 - id: glm_vision_experiments_v14
   path: ToDo/glm_vision_experiments_v14.py
   kind: code
   offers: 'The consolidated self-inspecting agent of fourteen vision experiments: a filter, an understanding
     and a cross-domain check, applied to the GLM''s own substrate.'
   stage: triaged
+  tests:
+  - tests/test_vision_faculties.py
+  - tests/test_substrate_inspection.py
   test_results:
   - test: 'item:'
     result: fail
     detail: 'failed (exit 1): the command ended without success; the script uses `Meaning.calendar_day`,
       which the repository''s `Meaning` does not define'
     date: 31 October 2026
-  last_action: '31 October 2026: filed in ToDo/ (moved from source_material/glm_vision_experiments_v14.py);
-    tests run in place on scratch copies; record written'
-  next_step: port it to the current package API (it calls Meaning.calendar_day and modulator_target,
-    which the package no longer has), then scaffold its study; or close it if reasoning/vision_stack.py
-    already carries what it offers.
+  - test: tests/test_substrate_inspection.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 7 passed'
+    date: 9 December 2026
+    fingerprint: sha256:a930ab0315d28ce90f87b2e25b3586f042c070f2c043f1ca38c4f84a2be0653f
+  - test: tests/test_vision_faculties.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 14 passed'
+    date: 9 December 2026
+    fingerprint: sha256:52c06b9046701bd5d7cc40c7f9fe09ec7f81b3d74a78446c049ae664e1ffd2a8
+  - test: tests/test_substrate_inspection.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 7 passed'
+    date: 9 December 2026
+    fingerprint: sha256:52c06b9046701bd5d7cc40c7f9fe09ec7f81b3d74a78446c049ae664e1ffd2a8
+  - test: tests/test_vision_faculties.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 14 passed'
+    date: 9 December 2026
+    fingerprint: sha256:22359e95819ac05d9e6325517d1af8aed2d11d3578a8a7efdc2902e0f6766814
+  - test: tests/test_substrate_inspection.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 7 passed'
+    date: 9 December 2026
+    fingerprint: sha256:22359e95819ac05d9e6325517d1af8aed2d11d3578a8a7efdc2902e0f6766814
+  evidence:
+  - 'triaged again 9 December 2026, the item''s open question settled: it is NOT close-able. `reasoning/vision_stack.py`
+    is the same relay mechanism in the ARC grid register (`geometry`, `recolour`, `shape` faculties
+    over the 50 training puzzles), not the item''s self-inspection of a substrate `Meaning`, so it
+    does not carry what the item offers. The item imports current modules of this package (`semantics.meaning`,
+    `semantics.reference`, `semantics.relations`, `reasoning.exact_real`, `capabilities.harness`)
+    and calls two `Meaning` constructors the package no longer has: `sme.Meaning.calendar_day` and
+    `sme.Meaning.modulator_target`. The ones it has are `number, quantity, element, op, operation,
+    compound, formula, si7, dimension, magnitude, is_dimensionless, describe, as_dict`. So the port
+    is two constructors wide, not a rewrite.'
+  - 'ported 9 December 2026, the self-inspection half: `reasoning/substrate_inspection.py` looks at
+    four meanings of the substrate three ways -- language says what it is, mathematics says what can
+    be done with it, structure checks the codec''s own 24-coordinate carrier and, for a mask, delta-sigma
+    reachability. The two constructors the package lost are expressed over `Meaning.number` and the
+    substitution is stated in the description, not hidden. The compound form takes element *numbers*,
+    not symbols, so the item''s `("C", 6)` is given as `(6, 6)`; that is recorded because it is a
+    real difference from the item. `tests/test_substrate_inspection.py` 7 tests pass, and the report
+    runs: number 42, day 20701, mask 0x5A5A5A (weight 12, delta-sigma reachable, deviation 0), C6H12O6.'
+  - 'ported 9 December 2026, the three faculties, onto the capability harness: `reasoning/vision_faculties.py`
+    holds the filter (eight dimensions of looking: palette, size, structure, aspect, components, symmetry,
+    density, colours), the understanding (identity, a consistent recolour, and the geometric family
+    -- the dihedral group, the four gravities, scale, crop), and the cross-domain check (words for
+    every operation, and the words parse back). `capabilities/probes_vision.py` puts one probe on
+    each, and all three hold. What each gives on the quarter-turn puzzle: understand builds 13 candidates;
+    the filter keeps 12 and cuts 1 (`scale_2x`) before verification; verification leaves 2 of the
+    12 (`recolour` and `rotate_90`, the recolour fitting a 2 by 2 turn by coincidence); cross-domain
+    names all 13 operations and 13 of 13 parse back. The honest figure is the filter''s: it cuts 1
+    of 13 on a small grid, so on this puzzle the look is cheap but weak, and the study must say so.'
+  - 'two differences from the item, both recorded in the module rather than hidden: the item''s density
+    and aspect tests use floats and this port uses `Fraction` with a tolerance of `1/5` (D7); and
+    the item''s `RichFeedback` carries nine flags of which only eight are in `passes`, so the port
+    keeps the eight that decide and drops the ninth rather than let a flag that never votes look like
+    a vote.'
+  - 'stated 9 December 2026, on the owner''s instruction, what the port leaves out -- in the module''s
+    own docstring and here, so the claim matches the code: the **cost layer** (`PhysicalCostLayer`,
+    `CostVector`: Landauer''s bound per bit, a CMOS energy per operation, and counts of mul, add,
+    sub, xor, modinv, cmp) and the **conditional recolour** (a component recoloured by its size bucket,
+    1, 2-3, 4-7, 8-15, 16+). Reasons: nothing in the package reads a cost yet, so the layer would
+    add a number no result depends on, and the item''s Landauer figure sums a truncated series for
+    ln 2, which is a bound and not a value; the buckets are the item''s own cut points, not a fact
+    about the pairs, so a rule that works only at those cut points would look like understanding when
+    it is a lookup. The port keeps the plain recolour, which the pairs force. So the three faculties
+    here are the item''s three minus those two parts.'
+  last_action: '9 December 2026: tests run again: 2 of 2 passed'
+  next_step: 'the item''s own study: declare what the three faculties are measured against (the 50
+    ARC training puzzles), the pass mark and the controls, then run it -- the filter''s 1-of-13 cut
+    is the first thing to measure at scale'
 - id: glm_wheels_bundle
   path: done/glm_wheels_bundle
   kind: code
@@ -1990,18 +2237,126 @@ items:
   offers: A directive to test whether a binary memory state helps the GLM detect and exploit hidden
     state that one observation cannot reveal (after 'The extraction of work from hidden degrees of
     freedom'), explicitly not as evidence of physical friction.
-  stage: triaged
-  last_action: '31 October 2026: filed in ToDo/ (moved from source_material/hidden_memory); tests
-    run in place on scratch copies; record written'
-  next_step: 'scaffold its study: the memory-on/memory-off comparison with the controls the note asks
-    for.'
+  stage: tested
+  studies:
+  - HIDDEN_MEMORY_STUDY
+  tests:
+  - tests/test_hidden_memory.py
+  test_results:
+  - test: tests/test_hidden_memory.py
+    result: pass
+    detail: 'passed (exit 0): every collected test ran and passed (without pytest); 11 passed, 0 failed,
+      0 skipped of 11 collected'
+    date: 9 December 2026
+    fingerprint: sha256:039539af610be577bbbc7dc7eb2211ced3ba497c90ba7409d4335cfdacba67f1
+  - test: tests/test_hidden_memory.py
+    result: pass
+    detail: 'passed (exit 0): every collected test ran and passed (without pytest); 15 passed, 0 failed,
+      0 skipped of 15 collected'
+    date: 9 December 2026
+    fingerprint: sha256:17d8a9dd83d1a0c8a7ecd197714823046f6e513804ca8421c81d782815ff1d34
+  - test: tests/test_hidden_memory.py
+    result: pass
+    detail: 'passed (exit 0): every collected test ran and passed (without pytest); 17 passed, 0 failed,
+      0 skipped of 17 collected'
+    date: 9 December 2026
+    fingerprint: sha256:d136a297c269851f6cebbe565bf7ce620ba94c743be49999ab2cfaf1a0173bda
+  - test: tests/test_hidden_memory.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 17 passed'
+    date: 9 December 2026
+    fingerprint: sha256:d136a297c269851f6cebbe565bf7ce620ba94c743be49999ab2cfaf1a0173bda
+  - test: tests/test_hidden_memory.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 20 passed'
+    date: 9 December 2026
+    fingerprint: sha256:fa0e0a3afa6f412b2f666feb45ae222a4cc21a3847839dd568a484df8ee8a9c9
+  - test: tests/test_hidden_memory.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 21 passed'
+    date: 9 December 2026
+    fingerprint: sha256:21698ccdc9690ff06c11ffe481ffe11f057bf55b536544a17e0e5160a356c881
+  evidence:
+  - 'read 9 December 2026: the item is one text file, two sections and no code. Section 1 ("Hidden
+    Memory, Probing, and Operational Cost") fixes a benchmark of small exact binary environments --
+    a visible X, a hidden Y the agent never sees, an action a, `Y'' = A Y xor B X xor C a` and `X''
+    = G(X, Y, a)` -- with paired cases at the same X and different Y, a Markov control whose next
+    X depends on X and a alone, four systems (no memory, binary memory, a history buffer of the last
+    k observations and actions, and an oracle given Y), a probe test and a decision rule. Section
+    2 ("Information Machine") gives the engine table, a second simulator spec and goal-completion
+    rounds.'
+  - 'the note''s own limits, which this round keeps: it forbids reading its result as physical friction,
+    heat, work or a thermodynamic TAX without a measured hardware model, and it asks for held-out
+    transition rules rather than held-out examples, matched capacity, a declared probe budget and
+    per-environment results.'
+  - 'what the tree already holds on the subject, read first with `brief --about` and then in the package
+    itself after the owner challenged the study''s claim: the package DOES carry state across steps
+    -- `runtime/session.py` keeps `_history`, one record per query, read back by `history` and emptied
+    by `clear_history` (the note''s history buffer, over whole queries); `runtime/conversation.py`
+    keeps a question open across turns (Phase 172, the stack of Phase 173) and binds a later reply
+    to it; `reasoning/carried_fork.py` carries live candidates and a ledger across stages, with `CarriedFork.lean`''s
+    proofs; and `runtime/discourse.py` carries a one-bit `carry` from one column to the next. What
+    it does not have is the note''s own object -- a register updated from each transition and read
+    to predict the next observation -- so it answers none of the note''s four questions, but it already
+    supplies the history-buffer baseline the note asks for. The study''s first draft said no module
+    kept state; that was wrong, and its section 1 now records the correction.'
+  - 'repaired 9 December 2026, before I3: `tests/test_exactness.py` refused the tree on `substrate/ghost_census.py`
+    -- it imported `random` for the control set and `decimal` for the octad tail, both on D7''s inexact
+    list. The control''s stream is now exact 64-bit integer arithmetic (splitmix64 written out), and
+    the tail is a rigorous rational upper bound (Chernoff on the Poisson lower tail) instead of a
+    Decimal estimate; the XOR inventory declares the module and the new `reasoning/hidden_memory.py`.
+    `test_exactness.py` 27 of 27, `test_ghost_census.py` 9 of 9, `test_combiner.py` 24 of 24.'
+  - 'measured 9 December 2026, I3: four tables built from the 672 build rules and scored on the 96
+    held-out ones, 196,608 predictions, all exact fractions. Hidden family -- no memory 4319/16384
+    = 0.2636, memory (2 bits) 12905/49152 = 0.2626, history buffer (k = 3) 623/3072 = 0.2028, oracle
+    1. Markov control -- no memory 1, memory 1, history 25/32, oracle 1. Probe: chosen 30025/98304
+    = 0.3054 against random 9401/32768 = 0.2869 on one action each. So memory gains nothing (it loses
+    0.001) and H1 fails; the oracle is exact on both families and the control is exact for both table
+    systems, so a gain there would have been a false detection and there is none. The bar''s letter
+    is met -- two of three conditions and solvable -- and the study records that the letter is too
+    weak: the condition that carries the claim is the gain. The cause the study records: with held-out
+    rules a 2-bit register over the low bits of the last two observations cannot pin a 2-bit hidden
+    state whose own law changes with every rule.'
+  - 'measured 9 December 2026, the three registers declared in the module before any of them was run
+    (`REGISTERS`: 2 bits of observed low bits, 3 bits holding the last observation whole, 7 bits holding
+    the last state, action and observation). Same protocol, same 96 held-out rules, 196,608 predictions
+    each. Hidden family against no-memory 4319/16384 = 0.2636: 2 bits 12905/49152 = 0.2626 (gain -0.0010),
+    3 bits 4319/16384 = 0.2636 (gain 0.0000), 7 bits 1649/6144 = 0.2684 (gain +0.0048). The Markov
+    control is `1` for both table systems at every register, so no gain there is a false detection
+    and none occurs. On the 7-bit register the probe adds nothing (9333/32768 against 18663/65536,
+    0.2848 both) and the oracle stays at 1. So H1 is unsupported on this benchmark: the last transition,
+    kept in seven bits, buys about 29 extra correct predictions in 6144, and the 2-bit and 3-bit forms
+    buy nothing.'
+  - 'declared 9 December 2026, before the figures were re-read, on the owner''s instruction that 0.0048
+    is too small to call met: `MIN_GAIN = 1/100`, one percentage point, with its reason written beside
+    it -- one standard error of the difference between two proportions near 0.27 on 6,144 predictions
+    is about 0.006, so a gain under about 0.012 cannot be told from scatter. Under the floor the 7-bit
+    register''s gain, 235/49152 = 0.0048, does not pass, so I3 is NOT met; the 3-bit register gains
+    0 and the 2-bit register loses 0.0010.'
+  - 'measured 9 December 2026, the two ablations the study declares, on the 7-bit register and the
+    same 96 held-out rules: memory `1649/6144` = 0.2684 (+0.0048 against no-memory 0.2636); memory
+    reset after every step `11903/49152` = 0.2422 (-0.0214); history taken from a different walk of
+    the same rule `17431/98304` = 0.1773 (-0.0863). So emptying the register costs 2.1 points and
+    falsifying its history costs 8.6, both far more than the 0.48 it wins: the register is load-bearing
+    for its own table and still does not beat the plain table by a point on rules it has never seen.'
+  - 'stated 9 December 2026, on the owner''s instruction, in every place the study speaks: the Tier
+    0 verdict, the deciding figure, Q4, I3 and §8 now all say plainly that **H1 is unsupported on
+    this benchmark** -- the best register''s gain, 235/49152 = 0.0048, is under the declared floor
+    of 1/100, the three-bit register gains 0 and the two-bit register loses 0.0010, and the register
+    is load-bearing for its own table (-0.0214 when reset, -0.0863 when its history is falsified)
+    without being an advantage over the simple predictor. A test pins the gain at 235/49152 and asserts
+    it is under the floor, so a pass would have to be re-read rather than drift.'
+  last_action: '9 December 2026: tests run again: 1 of 1 passed'
+  next_step: 'I2: `RequestProject/GLM/HiddenMemory.lean` for L1 to L4, then the owner''s build. The
+    benchmark question the round leaves open is whether a longer walk or a second-order register clears
+    the floor; it is not claimed either way'
 - id: devops_ladder
   path: done/devops_ladder
   kind: concept note
   offers: 'A ten-tier DevOps ladder (DevOps-Ladder.txt): 97 operational terms, each defined as a composition
     of lower ones, from the machine substrate to culture.'
   stage: absorbed
-  studies: &id001
+  studies:
   - OPERATIONS_LADDER_STUDY
   tests:
   - tests/test_operations.py
@@ -2038,7 +2393,8 @@ items:
     absorbed_into:
     - reasoning/ops_ladder
     - reasoning/batch_machine
-  evidence: *id001
+  evidence:
+  - OPERATIONS_LADDER_STUDY
   last_action: '31 October 2026: filed in done/ (moved from source_material/devops_ladder); record
     written from the studies, gates checked'
 - id: GLM_Pipeline_Kit
@@ -2048,7 +2404,7 @@ items:
     Pless, analogy, an axiom audit), the pipeline''s scripts and data in condensed form, findings,
     a worklog and an ARC run record.'
   stage: absorbed
-  studies: &id002
+  studies:
   - PIPELINE_KIT_STUDY
   - PIPELINE_ASK_STUDY
   tests:
@@ -2113,7 +2469,9 @@ items:
   - part: the neural learners of iterations 1, 5, 6, 7 and 9
     status: closed
     note: not re-run; the kit's own audit marks them unverified (PIPELINE_KIT_STUDY)
-  evidence: *id002
+  evidence:
+  - PIPELINE_KIT_STUDY
+  - PIPELINE_ASK_STUDY
   last_action: '31 October 2026: filed in done/ (moved from source_material/GLM_Pipeline_Kit); record
     written from the studies, gates checked'
 - id: HISTORY_RECORDED_NOW_STUDY
@@ -2122,7 +2480,7 @@ items:
   offers: 'History recorded in the now (v1): the claim that a carrier''s accumulator records the history
     of the run, with supplied recoveries of past states.'
   stage: absorbed
-  studies: &id003
+  studies:
   - NOW_RECEIPT_STUDY
   tests:
   - tests/test_now_receipt.py
@@ -2159,7 +2517,8 @@ items:
   - part: the reading that the accumulator records the run
     status: closed
     note: 'refuted: the recoveries succeed as well with the state withheld (NOW_RECEIPT_STUDY)'
-  evidence: *id003
+  evidence:
+  - NOW_RECEIPT_STUDY
   last_action: '31 October 2026: filed in done/ (moved from source_material/HISTORY_RECORDED_NOW_STUDY.md);
     record written from the studies, gates checked'
 - id: HISTORY_RECORDED_NOW_V2_STUDY
@@ -2168,7 +2527,7 @@ items:
   offers: 'History recorded in the now (v2): the claim that a carrier''s accumulator records the history
     of the run, with supplied recoveries of past states.'
   stage: absorbed
-  studies: &id004
+  studies:
   - NOW_RECEIPT_STUDY
   tests:
   - tests/test_now_receipt.py
@@ -2205,7 +2564,8 @@ items:
   - part: the reading that the accumulator records the run
     status: closed
     note: 'refuted: the recoveries succeed as well with the state withheld (NOW_RECEIPT_STUDY)'
-  evidence: *id004
+  evidence:
+  - NOW_RECEIPT_STUDY
   last_action: '31 October 2026: filed in done/ (moved from source_material/HISTORY_RECORDED_NOW_V2_STUDY.md);
     record written from the studies, gates checked'
 - id: HISTORY_RECORDED_NOW_V3_STUDY
@@ -2214,7 +2574,7 @@ items:
   offers: 'History recorded in the now (v3): the claim that a carrier''s accumulator records the history
     of the run, with supplied recoveries of past states.'
   stage: absorbed
-  studies: &id005
+  studies:
   - NOW_RECEIPT_STUDY
   tests:
   - tests/test_now_receipt.py
@@ -2251,7 +2611,8 @@ items:
   - part: the reading that the accumulator records the run
     status: closed
     note: 'refuted: the recoveries succeed as well with the state withheld (NOW_RECEIPT_STUDY)'
-  evidence: *id005
+  evidence:
+  - NOW_RECEIPT_STUDY
   last_action: '31 October 2026: filed in done/ (moved from source_material/HISTORY_RECORDED_NOW_V3_STUDY.md);
     record written from the studies, gates checked'
 - id: history_recorded_now
@@ -2260,7 +2621,7 @@ items:
   offers: 'History recorded in the now (the script): the claim that a carrier''s accumulator records
     the history of the run, with supplied recoveries of past states.'
   stage: absorbed
-  studies: &id006
+  studies:
   - NOW_RECEIPT_STUDY
   tests:
   - tests/test_now_receipt.py
@@ -2297,7 +2658,8 @@ items:
   - part: the reading that the accumulator records the run
     status: closed
     note: 'refuted: the recoveries succeed as well with the state withheld (NOW_RECEIPT_STUDY)'
-  evidence: *id006
+  evidence:
+  - NOW_RECEIPT_STUDY
   last_action: '31 October 2026: filed in done/ (moved from source_material/history_recorded_now.py);
     record written from the studies, gates checked'
 - id: pcgs_glm_integration
@@ -2305,7 +2667,7 @@ items:
   kind: code
   offers: 'The PCGS landscape: candidate systems for the GLM''s substrate and how to integrate them.'
   stage: absorbed
-  studies: &id007
+  studies:
   - PCGS_STUDY
   tests:
   - tests/test_pcgs.py
@@ -2328,7 +2690,8 @@ items:
     cited in measured
   absorbed_into:
   - reasoning/pcgs
-  evidence: *id007
+  evidence:
+  - PCGS_STUDY
   last_action: '31 October 2026: filed in done/ (moved from source_material/pcgs_glm_integration.py);
     record written from the studies, gates checked'
 - id: pcgs_wider_landscape
@@ -2336,7 +2699,7 @@ items:
   kind: code
   offers: 'The PCGS landscape: candidate systems for the GLM''s substrate and how to integrate them.'
   stage: absorbed
-  studies: &id008
+  studies:
   - PCGS_STUDY
   tests:
   - tests/test_pcgs.py
@@ -2359,7 +2722,8 @@ items:
     cited in measured
   absorbed_into:
   - reasoning/pcgs
-  evidence: *id008
+  evidence:
+  - PCGS_STUDY
   last_action: '31 October 2026: filed in done/ (moved from source_material/pcgs_wider_landscape.py);
     record written from the studies, gates checked'
 - id: pcgs_wider_landscape_v4
@@ -2367,7 +2731,7 @@ items:
   kind: concept note
   offers: 'The PCGS landscape: candidate systems for the GLM''s substrate and how to integrate them.'
   stage: absorbed
-  studies: &id009
+  studies:
   - PCGS_STUDY
   tests:
   - tests/test_pcgs.py
@@ -2390,7 +2754,8 @@ items:
     cited in measured
   absorbed_into:
   - reasoning/pcgs
-  evidence: *id009
+  evidence:
+  - PCGS_STUDY
   last_action: '31 October 2026: filed in done/ (moved from source_material/pcgs_wider_landscape_v4.txt);
     record written from the studies, gates checked'
 - id: substrate_study
@@ -2399,7 +2764,7 @@ items:
   offers: 'The owner''s designed-substrate study (README and a glm_package): can a designed carrier
     beat the Golay carrier in the GLM''s regime?'
   stage: absorbed
-  studies: &id010
+  studies:
   - DESIGNED_SUBSTRATE_STUDY
   tests:
   - tests/test_designed_substrate.py
@@ -2428,7 +2793,8 @@ items:
   absorbed_into:
   - reasoning/designed_substrate
   - reasoning/carried_fork
-  evidence: *id010
+  evidence:
+  - DESIGNED_SUBSTRATE_STUDY
   last_action: '31 October 2026: filed in done/ (moved from source_material/substrate_study); record
     written from the studies, gates checked'
 - id: Golay_codes_and_Hadamard_matrices
@@ -2437,7 +2803,7 @@ items:
   offers: A note on the construction ladder from Hadamard matrices and Paley constructions to the
     Golay code, proposed as five rungs of escalation.
   stage: absorbed
-  studies: &id011
+  studies:
   - CONSTRUCTION_LADDER_STUDY
   tests:
   - tests/test_construction_ladder.py
@@ -2463,7 +2829,8 @@ items:
   absorbed_into:
   - substrate/construction_ladder
   - substrate/golay_paley
-  evidence: *id011
+  evidence:
+  - CONSTRUCTION_LADDER_STUDY
   last_action: '31 October 2026: filed in done/ (moved from source_material/Golay codes and Hadamard
     matrices.txt); record written from the studies, gates checked'
 - id: UBP_LAW_GLM_REVIEW
@@ -2471,7 +2838,7 @@ items:
   kind: full study
   offers: 'A three-round review of the UBP law register for the GLM: structural laws and numeric formulas.'
   stage: absorbed
-  studies: &id012
+  studies:
   - LAW_REGISTER_STUDY
   - LAW_TRIAGE_STUDY
   tests:
@@ -2518,7 +2885,9 @@ items:
     studies:
     - LAW_TRIAGE_STUDY
     note: two muon formulas survive the look-elsewhere test; the rest are refused by name
-  evidence: *id012
+  evidence:
+  - LAW_REGISTER_STUDY
+  - LAW_TRIAGE_STUDY
   last_action: '31 October 2026: filed in done/ (moved from source_material/UBP_LAW_GLM_REVIEW.md);
     record written from the studies, gates checked'
 - id: retained_laws_verified_65
@@ -2526,7 +2895,7 @@ items:
   kind: data
   offers: The 65 laws retained by Round 2 of the UBP law review, with their verification status.
   stage: absorbed
-  studies: &id013
+  studies:
   - LAW_ABSORPTION_STUDY
   - LAW_REGISTER_STUDY
   tests:
@@ -2551,7 +2920,9 @@ items:
     cited in measured
   absorbed_into:
   - reasoning/law_absorption
-  evidence: *id013
+  evidence:
+  - LAW_ABSORPTION_STUDY
+  - LAW_REGISTER_STUDY
   last_action: '31 October 2026: filed in done/ (moved from source_material/retained_laws_verified_65.csv);
     record written from the studies, gates checked'
 - id: Improved_Question_Set_B_Benchmark_Suite
@@ -2559,7 +2930,7 @@ items:
   kind: data
   offers: Question Set B (the improved benchmark suite)
   stage: absorbed
-  studies: &id014
+  studies:
   - QUESTION_SET_B_STUDY
   tests:
   - tests/test_question_frames.py
@@ -2587,7 +2958,8 @@ items:
   absorbed_into:
   - runtime/question_frames
   - evaluation/question_set_b_cases
-  evidence: *id014
+  evidence:
+  - QUESTION_SET_B_STUDY
   last_action: '31 October 2026: filed in done/ (moved from source_material/Improved_Question_Set_B_Benchmark_Suite.txt);
     record written from the studies, gates checked'
   note: still read in place by evaluation/question_set_b_cases.py; runtime/question_frames loads runtime/outside_frames
@@ -2597,7 +2969,7 @@ items:
   kind: data
   offers: Outside questions for Set B (candidate O1)
   stage: absorbed
-  studies: &id015
+  studies:
   - QUESTION_SET_B_STUDY
   tests:
   - tests/test_question_frames.py
@@ -2625,7 +2997,8 @@ items:
   absorbed_into:
   - runtime/question_frames
   - evaluation/question_set_b_cases
-  evidence: *id015
+  evidence:
+  - QUESTION_SET_B_STUDY
   last_action: '31 October 2026: filed in done/ (moved from source_material/Outside_Question_Set_B_candidate_O1.txt);
     record written from the studies, gates checked'
   note: still read in place by evaluation/question_set_b_cases.py; runtime/question_frames loads runtime/outside_frames
@@ -2636,7 +3009,7 @@ items:
   offers: 'Things to try for substrate-native cognition: frames the typed planner could answer from
     the substrate itself.'
   stage: absorbed
-  studies: &id016
+  studies:
   - SUBSTRATE_NATIVE_COGNITION_STUDY
   tests:
   - tests/test_substrate_cognition.py
@@ -2659,7 +3032,8 @@ items:
     cited in measured
   absorbed_into:
   - reasoning/substrate_cognition
-  evidence: *id016
+  evidence:
+  - SUBSTRATE_NATIVE_COGNITION_STUDY
   last_action: '31 October 2026: filed in done/ (moved from source_material/substrate_native_cognitive_1.txt);
     record written from the studies, gates checked'
 - id: iter10_lorentzian
@@ -2667,7 +3041,7 @@ items:
   kind: code
   offers: Lift the GLM's ambiguous 24-bit space to the Lorentzian lattice II_25,1 to resolve its ties.
   stage: absorbed
-  studies: &id017
+  studies:
   - LORENTZIAN_LIFT_STUDY
   tests:
   - tests/test_lorentzian_lift.py
@@ -2705,7 +3079,8 @@ items:
   - part: a reflection-invariant rule that breaks a tie
     status: closed
     note: 'refuted: no reflection-invariant rule can break a tie (LORENTZIAN_LIFT_STUDY)'
-  evidence: *id017
+  evidence:
+  - LORENTZIAN_LIFT_STUDY
   last_action: '31 October 2026: filed in done/ (moved from source_material/iter10_lorentzian.py);
     record written from the studies, gates checked'
 - id: DYNAMIC_CARRIER_STUDY
@@ -2714,7 +3089,7 @@ items:
   offers: 'What the GLM needs to carry infinite values: a dynamic carrier for irrational and transcendental
     values.'
   stage: absorbed
-  studies: &id018
+  studies:
   - INFINITE_VALUES_STUDY
   tests:
   - tests/test_exact_real.py
@@ -2749,7 +3124,8 @@ items:
   - reasoning/exact_real
   - reasoning/real_expr
   - reasoning/transcendental
-  evidence: *id018
+  evidence:
+  - INFINITE_VALUES_STUDY
   last_action: '31 October 2026: filed in done/ (moved from source_material/DYNAMIC_CARRIER_STUDY.md);
     record written from the studies, gates checked'
 - id: cardinal_geometry_synthesis
@@ -2757,7 +3133,7 @@ items:
   kind: concept note
   offers: 'What the GLM needs to carry infinite values: a synthesis of cardinal geometry for the carrier.'
   stage: absorbed
-  studies: &id019
+  studies:
   - INFINITE_VALUES_STUDY
   tests:
   - tests/test_exact_real.py
@@ -2792,7 +3168,8 @@ items:
   - reasoning/exact_real
   - reasoning/real_expr
   - reasoning/transcendental
-  evidence: *id019
+  evidence:
+  - INFINITE_VALUES_STUDY
   last_action: '31 October 2026: filed in done/ (moved from source_material/cardinal_geometry_synthesis.md);
     record written from the studies, gates checked'
 - id: geometric_substrate_study
@@ -2800,7 +3177,7 @@ items:
   kind: code
   offers: 'What the GLM needs to carry infinite values: a geometric substrate study script.'
   stage: absorbed
-  studies: &id020
+  studies:
   - INFINITE_VALUES_STUDY
   tests:
   - tests/test_exact_real.py
@@ -2835,7 +3212,8 @@ items:
   - reasoning/exact_real
   - reasoning/real_expr
   - reasoning/transcendental
-  evidence: *id020
+  evidence:
+  - INFINITE_VALUES_STUDY
   last_action: '31 October 2026: filed in done/ (moved from source_material/geometric_substrate_study.py);
     record written from the studies, gates checked'
 - id: glm_zero_storage_substrate_v3
@@ -2843,7 +3221,7 @@ items:
   kind: concept note
   offers: 'Zero storage: generate the substrate''s tables instead of storing them, with a Leech sieve.'
   stage: absorbed
-  studies: &id021
+  studies:
   - ZERO_STORAGE_STUDY
   - ZERO_STORAGE_V5_STUDY
   tests:
@@ -2871,7 +3249,9 @@ items:
   absorbed_into:
   - reasoning/generative
   - reasoning/deep_holes
-  evidence: *id021
+  evidence:
+  - ZERO_STORAGE_STUDY
+  - ZERO_STORAGE_V5_STUDY
   last_action: '31 October 2026: filed in done/ (moved from source_material/glm_zero_storage_substrate_v3.txt);
     record written from the studies, gates checked'
 - id: GLM_19OCT26_1
@@ -3125,22 +3505,78 @@ items:
     byte-exact round trip).  Its six study Lean files: four are already the tree''s own `GLM/IntakeChecks/`
     copies and two are new (42 declaration names); one of the new two imports `RequestProject.GLM.IntakeChecks.LechLeanGolay`,
     a misspelled module that exists nowhere, so it cannot build as supplied.  Measured by studies/scripts/lean_to_add_census.py.'
-  stage: triaged
-  last_action: '15 November 2026: advanced to triaged'
-  next_step: 'repair the `LechLeanGolay` import in `2_LEECHLEAN_STUDY/LeechLeanCodec.lean`, then decide
-    the item in two parts, because they stand or fall separately: (a) the six Lean files — place the
-    two new ones beside the four `GLM/IntakeChecks/` copies and build; (b) the Python package — a
-    study and a measurement of whether part-level addressing improves an answer, an address or a refusal
-    against a declared baseline, before anything of it enters `src/glm_universal/`.'''
+  stage: lean_written
+  studies:
+  - LEECHLEAN_STUDY
+  tests:
+  - tests/test_leech_lean.py
+  test_results:
+  - test: tests/test_leech_lean.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 8 passed'
+    date: 9 December 2026
+    fingerprint: sha256:51ee21392268506d698da0e00c69669ca2d4a23627eab16f2d39753c71ef3f47
+  - test: tests/test_leech_lean.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 8 passed'
+    date: 9 December 2026
+    fingerprint: sha256:51ee21392268506d698da0e00c69669ca2d4a23627eab16f2d39753c71ef3f47
+  - test: tests/test_leech_lean.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 8 passed'
+    date: 9 December 2026
+    fingerprint: sha256:51ee21392268506d698da0e00c69669ca2d4a23627eab16f2d39753c71ef3f47
+  lean:
+  - RequestProject.GLM.IntakeChecks.Derivability
+  - RequestProject.GLM.IntakeChecks.LeechLeanCodec
+  - RequestProject.GLM.IntakeChecks.LeechLeanGolay
+  - RequestProject.GLM.IntakeChecks.NextTerm
+  - RequestProject.GLM.IntakeChecks.RuleThirtyBits
+  - RequestProject.GLM.IntakeChecks.SporadicOrderCheck
+  lean_check: '9 December 2026: OK'
+  evidence:
+  - 'repaired 9 December 2026, the import the record named: `2_LEECHLEAN_STUDY/LeechLeanCodec.lean`
+    line 49 imported `RequestProject.GLM.IntakeChecks.LechLeanGolay`, which is not a module of this
+    development -- the file beside it is `LeechLeanGolay.lean`. Both files are now in the Lean tree
+    at `src/lean/RequestProject/GLM/IntakeChecks/`, where the item''s four other files already were,
+    and the codec imports `RequestProject.GLM.IntakeChecks.LeechLeanGolay`. `AxiomAuditAll.lean` imports
+    both, so the six files of the item are **imported and statically checked, not built**: this workspace
+    has no Lean toolchain, `lean_check` reads the tree and counts it, and the owner''s `scripts/rebuild_lean.sh`
+    is the build that would confirm them. `lean_check` reads 434 files and 9,818 declarations, OK
+    (it read 432 and 9,776 before). The supplied bytes are untouched (D22): the fix is in the tree
+    copy, and that copy says in its own header that it was altered and why (D17). The intake''s staged
+    folder is for package files only and refused a Lean path, so nothing is staged.'
+  - 'tested 9 December 2026: `tests/test_leech_lean.py` reads the six Lean files and checks what can
+    be checked without a toolchain -- the six are present, each is imported by `AxiomAuditAll.lean`,
+    every import inside them names a module that exists, the codec imports `LeechLeanGolay` and not
+    `LechLeanGolay` (the fix is pinned), the codeword literal holds 4096 distinct 24-bit words, every
+    word is zero or has at least eight ones, the code is closed under XOR with its twelve `[I12 |
+    B]` rows, and no file carries a sorry, an admit, a native_decide or an axiom outside a comment.
+    8 tests pass. This is a static check, not a build.'
+  - 'advanced to *Lean written* 9 December 2026, with `LEECHLEAN_STUDY`''s Tier 0, §1 and §3 filled
+    from the six files and the test: the round takes the Lean half only (six files, each stating its
+    claim as a theorem: derivability over Q with a separating functional, the codeword literal and
+    the Golay injectivity, next-term soundness and its split case, Rule 30 and its testBit laws, 26
+    sporadic orders with factorisations) and leaves the Python bridge (13 modules, 39,992 parts) for
+    a round that measures it -- the package''s own address layer was already measured as beaten by
+    plain text in ADDRESS_RETRIEVAL_STUDY, so a second one is measured before it is adopted. I1 is
+    met (8 tests), I2 is half met (in the tree and imported; the build record is the owner''s, and
+    nothing here is built), I3 is declared and not taken.'
+  last_action: '9 December 2026: `LEECHLEAN_STUDY` Tier 0, §1 and §3 filled from the six Lean files
+    and the test; the item advanced to *Lean written* on the static check'
+  next_step: 'owner: run `scripts/rebuild_lean.sh`; when its build record verifies the six files,
+    `confirm-build leechlean` takes it to *Lean verified*. Then, if the item is to go further, port
+    the Python bridge and take I3''s figure: byte-exact round trip over the corpus and a distinct
+    address for every part'
 - id: squares_in_squares
   path: ToDo/squares_in_squares
-  kind: working project
+  kind: code
   offers: 'The owner''s Squares in Squares project (Kaggle, n = 1..1000 unit squares into the smallest
     axis-aligned square, score = sum(L/sqrt n - 1)): a 290 MB working tree carrying the exact SAT
     verifier (packlib, W36), the pressure-settling search layer (W37, measured null on this landscape),
     the import scripts for the public catalogues, the propagation closure and a 500,500-row submission
     whose working file scores 22.218057 by its own verifier.'
-  stage: received
+  stage: triaged
   tests:
   - 'scripts/packlib.py (the item''s own self-tests: self-tests passed)'
   - 'scripts/score_submission.py (independent score of submission.csv: 22.218057, no overlap failures)'
@@ -3164,98 +3600,17 @@ items:
     exactly at 2.7071067824, the other four miss); --grow --max-n 60 (59 rows, 0 verified wins)'
   - 'scripts/group_structure.py (groups: 31 grid / 30 angle / 523 motif / 416 plateau; e is a function
     of d alone, median one-block-out difference 0.0000 over 939 pairs)'
-  last_action: '15 November 2026: cloned from github.com/DigitalEuan/squares_in_squares (commit 6d41e27,
-    "Run 38") into ToDo/ with .git excluded (262 MB of working tree, no history); its own gate runs
-    here (packlib self-tests pass), and the delivered submission.csv scores 22.218057 against the
-    documented 22.642387 of submission.run36.csv. Two import-side refinements measured null (the public
-    merge at 22.218056852 and a tighter contact clearance at 1.8e-8). Then a cent engine concept compiled
-    and run: scripts/pressure_field.py reads W6 pressure/force as the container side under pressure
-    and W5 force/energy as the penetration field that resists it, relaxing positions and angles together
-    with a jittered rejection step, every candidate gated by packlib. Controls: from a squeezed grid
-    it reaches 2.985 for n=5 (grid 3) and 4.975 for n=19 (grid 5) but stalls short of the known sides
-    (2.707, 4.886), which is the project''s own stall law; the campaign over the 25 largest-excess
-    puzzles with n <= 200 found 0 improvements over the table (score gain 0.000000), every row already
-    at the best known packing. Then the multi-motif composer: scripts/motif_mosaic.py generalises
-    the rotated-block family to ANY block angle theta with UNEQUAL staircase depths a != b plus a
-    lattice fill, and proves it dominated -- the support of a theta-rotated p-block along either diagonal
-    normal is p*max(cos t, sin t)/sqrt2, the same for both normals, so the deeper staircase pair binds
-    both contact laws and s is minimised at theta = 45 with a = b, which is Gobel exactly. Swept over
-    p <= 30, a, b <= 14 and eleven angles: 0 design survivors above the area bound, 0 verified wins,
-    score gain 0. The gain in this space is not in the block mosaic but in the band mosaic, where
-    the band angle is continuous rather than a symmetry of the block. Then the band mosaic: scripts/band_mosaic.py
-    builds a W x H band at a continuous angle phi between two pairs of corner staircases (depths a
-    and b) with a lattice fill, its side a closed form over six contact laws (both bbox faces, the
-    two staircase diagonals, the two staircase-pair collisions). Swept 38,880 (W, H, a, b) triples,
-    phi refined to 0.02 deg: the family EQUALS the current submission within 1e-6 on 19 puzzles (it
-    reproduces the frontier''s own constructions), sits above it on 547 of the 566 it covers, produced
-    6 designs below it, and every one of those failed the verifier -- 0 verified wins, score gain
-    0. Two closed-form errors on the way (a missing support equality, then missing staircase-pair
-    collisions) produced 90+ phantom wins that the packlib gate removed, which is the gate doing its
-    job. Then the contact-graph LP: scripts/contact_lp.py freezes every angle, picks each pair''s
-    best-separated SAT axis and its sign, and minimises the container side over the resulting polytope
-    (walls + one linear constraint per near pair) -- any feasible point is a valid packing by construction,
-    so the exact verifier only has to reject rounding. Over the first 400 puzzles it improved none:
-    the frontier''s rows are already tight in their own contact graphs (score gain 0.000000000). Then
-    the mineral framework the owner proposed: scripts/crystal_growth.py nucleates sites, grows them
-    to impingement (Voronoi cells clipped to the box), orients each grain to its cell''s principal
-    axis and ripens the nucleation field by random moves. It is valid by construction and lands exactly
-    on the grid side for every probe (n = 5, 7, 10, 13, 17, 20, 26, 30: L = ceil(sqrt n), 0 wins),
-    which is the framework''s own theorem-shaped limit: equal squares that fill space tile only the
-    lattice, so an impingement tessellation cannot beat the grid -- the score lives in the grain BOUNDARY,
-    where a real polycrystal puts its misfit (tilt walls, dislocations). The next engine is therefore
-    a seam placed on the impingement skeleton rather than on a fixed translation grid. Then the two
-    levers the LP failure named, both built and both measured. scripts/rotation_lp.py lets the angles
-    move too: with delta_i the rotation of square i the pair condition on axis u_i is still linear
-    to first order, because a rotation only bends the OTHER square''s support (sigma[(c_j-c_i).u_i
-    + d.v_i delta_i] - f''(Delta)(delta_j-delta_i)/2 >= 1/2 + f(Delta)/2), and the walls bend the
-    same way, so (dx, dy, delta, dL) is one LP; the exact verifier judges each step and a rejected
-    step retries at half the rotation budget. Over 250 rows it compacted NONE (0 wins): a record row
-    is rotation-tight, not just contact-tight. Contact-topology rewiring (re-specify a few near contacts
-    on another SAT axis or the opposite side, re-solve, verify) on 40 rows: 0 wins. That pair of nulls
-    turns into the useful result: scripts/recovery_probe.py asks instead whether the move set can
-    RECOVER a known optimum from a cold start. From the grid start it recovers 4/8 (n = 6, 7, 13,
-    20) and misses 4/8 (n = 5, 10, 17, 26) -- and the split is exact: it recovers precisely the puzzles
-    whose optimum IS the grid and misses every off-grid optimum. The failure is a basin, not a parameter:
-    local moves cannot cross from the lattice into a tilted family. So the missing move is discrete,
-    and crystal growth supplies it by inverting itself -- heterogeneous nucleation, a new orientation
-    nucleating inside an existing grain. scripts/grain_injection.py rotates a disc of squares rigidly
-    about a seed, repairs the overlaps geometrically (scripts/rotation_lp.separate: push each overlapping
-    pair apart along its binding axis, which the linearised LP cannot do under its per-step position
-    bounds), then lets the LP settle the two orientations against each other. On n = 5, 24 (phi, radius)
-    configurations x 5 seeds: EVERY injection ended worse than doing nothing, best 3.207107 against
-    grid 3.0 and target 2.707107 -- and the best value is exactly target + 0.5, the tilted family''s
-    shape with one square''s worth of slack left in the box. So the obstacle is now located precisely:
-    the 45-degree notch insertion, where a rotated square''s corners interlock with the corner of
-    an axis-aligned block, needs several simultaneous contacts whose feasible region is a single point,
-    and a first-order relaxation slides off it. That is a DISCRETE insertion problem (a jammed cluster
-    to place and lock), not a continuous one, and it is the next engine. Transferable reading for
-    the rest of the corpus: (1) a template family''s optimum is an LP-dual certificate -- when every
-    row is contact-tight, parametrising harder cannot help; (2) the only remaining lever is the contact/constraint
-    GRAPH or a change of level, never a finer grid of the same parameters; (3) recovery from a cold
-    start separates a weak move set from a weak budget, and must be measured before spending budget;
-    (4) every predicted gain needs an exact gate -- two closed forms in this tree once produced 275
-    phantom wins between them, the same failure mode as a search that scores its own surrogate. Then
-    the notch engine, and the owner''s grouping hypothesis tested. scripts/notch_engine.py inserts
-    one square into the arrangement and lets the repair + rotation LP settle it: --recover rebuilds
-    n = k^2+1 from the plain grid for k^2 by inserting a single 45-degree square, and it reconstructs
-    n = 5 EXACTLY (grid 3.0 -> 2.7071067824 against the known 2.7071067812, verified), which is the
-    first engine in this tree to leave the lattice basin at all; k = 3..6 still miss, because their
-    rows are ring + multi-square clusters rather than ring + one diamond. --grow builds each row from
-    the row below the same way over n <= 60: 59 rows, 0 verified wins (the frontier is already at
-    the best known value on every row). Then scripts/group_structure.py tests the owner''s reading
-    that the set comes in groups (trivial, angle, motif) and that a row''s answer is outlined by the
-    rows above it. Measured on the frontier with e(n) = L - floor(sqrt n) and d = n - k^2: the groups
-    are real (31 rows on the exact grid, 30 in the angle group d = 1, 523 motif rows, 416 still on
-    the unit plateau), and e is almost a function of d ALONE -- over 939 one-block-out pairs e(k+1,d)
-    vs e(k,d) has median difference 0.0000, mean 0.0090, max 0.2929. The excess also reuses a small
-    alphabet (e = 0.5355 in 39 rows, 0.7071 in 28, 0.6569 in 16, 0.5714 and 0.5914 in 11 each of 317
-    distinct values), so the frontier is a ladder of motifs indexed by the offset inside the block,
-    exactly as the owner described. Two script paths were also wired to the repo instead of /home/z/my-project
-    (score_submission.py, verify_current.py); the remaining historical run scripts still carry the
-    old root and are left as supplied.'
-  next_step: 'measure what can move the score: the public-packing merge and a clearance re-opening
-    were both measured null (SQUARES_IN_SQUARES_STATE in STATUS.md), so the next step is a source
-    refresh against the live public pool or a search find, not a precision change.'
+  last_action: '7 December 2026: triaged (kind corrected from ''working project'' to ''code'', which
+    is the intake''s own vocabulary for a working tree whose artefact is scripts and a score)'
+  next_step: 'the item is a working project of 290 MB, 120+ numbered study documents and its own exact
+    verifier (02-EXACT-VERIFICATION.md), whose score is the sum of L/sqrt n - 1 over n = 1..1000;
+    what it offers is measured by its own scripts, so the first step is a baseline -- run scripts/verify_current.py
+    and the exact verifier in a scratch copy and record what the tree answers now, before any claim
+    of the item is believed. Two drifts to settle first: SQUARES_IN_SQUARES_STATE is named in this
+    record''s earlier text but is not in this tree''s STATUS.md (the measurements it refers to were
+    taken in a session whose branch is not merged here), and the remaining historical run scripts
+    still point at /home/z/my-project, which is why the baseline has to come from the verifier rather
+    than from the run logs'
 - id: lean_recovery
   path: ToDo/lean_recovery
   kind: Lean
@@ -3273,14 +3628,121 @@ items:
     moved the six held dependents back, ran lean_check --write-audit (OK)'
   next_step: 'owner: run scripts/rebuild_lean.sh; when it passes, advance lean_recovery lean_verified'
 - id: dimension_ladder
-  path: ToDo/dimension_ladder
+  path: done/dimension_ladder
   kind: concept note
   offers: a map of the proved and best-known sphere packings in dimensions 1-24, with exact centre
     densities and gains over the grid, and where the laminated chain of optimal lattices breaks
-  stage: received
-  last_action: '18 November 2026: moved into ToDo/ and registered'
-  next_step: 'triage: write kind, offers (what it claims or offers) and the next step, then `advance
-    dimension_ladder triaged`'
+  stage: absorbed
+  studies:
+  - DIMENSION_LADDER_STUDY
+  tests:
+  - tests/test_dimension_ladder.py
+  - item:rungs.py --selftest
+  - item:bridge.py
+  test_results:
+  - test: tests/test_dimension_ladder.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 24 passed'
+    date: 5 December 2026
+    fingerprint: sha256:8c00da59ed9f4dda8d207ce6cfd4d9e8b9aeff07364ed6bcbded8811d5904d6a
+  - test: item:rungs.py --selftest
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion'
+    date: 5 December 2026
+    fingerprint: sha256:8c00da59ed9f4dda8d207ce6cfd4d9e8b9aeff07364ed6bcbded8811d5904d6a
+  - test: item:bridge.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion'
+    date: 5 December 2026
+    fingerprint: sha256:8c00da59ed9f4dda8d207ce6cfd4d9e8b9aeff07364ed6bcbded8811d5904d6a
+  - test: tests/test_dimension_ladder.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 24 passed'
+    date: 5 December 2026
+    fingerprint: sha256:8c00da59ed9f4dda8d207ce6cfd4d9e8b9aeff07364ed6bcbded8811d5904d6a
+  - test: item:rungs.py --selftest
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion'
+    date: 5 December 2026
+    fingerprint: sha256:8c00da59ed9f4dda8d207ce6cfd4d9e8b9aeff07364ed6bcbded8811d5904d6a
+  - test: item:bridge.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion'
+    date: 5 December 2026
+    fingerprint: sha256:8c00da59ed9f4dda8d207ce6cfd4d9e8b9aeff07364ed6bcbded8811d5904d6a
+  - test: tests/test_dimension_ladder.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 24 passed'
+    date: 5 December 2026
+    fingerprint: sha256:899f0c3da3d89415de61a16174d7743e6af68bca9f1df604e274113c92426a5d
+  - test: item:rungs.py --selftest
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion'
+    date: 5 December 2026
+    fingerprint: sha256:899f0c3da3d89415de61a16174d7743e6af68bca9f1df604e274113c92426a5d
+  - test: item:bridge.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion'
+    date: 5 December 2026
+    fingerprint: sha256:899f0c3da3d89415de61a16174d7743e6af68bca9f1df604e274113c92426a5d
+  - test: tests/test_dimension_ladder.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 24 passed'
+    date: 5 December 2026
+    fingerprint: sha256:899f0c3da3d89415de61a16174d7743e6af68bca9f1df604e274113c92426a5d
+  - test: item:rungs.py --selftest
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion'
+    date: 5 December 2026
+    fingerprint: sha256:899f0c3da3d89415de61a16174d7743e6af68bca9f1df604e274113c92426a5d
+  - test: item:bridge.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion'
+    date: 5 December 2026
+    fingerprint: sha256:899f0c3da3d89415de61a16174d7743e6af68bca9f1df604e274113c92426a5d
+  lean_check: '5 December 2026: OK'
+  lean_build: 'undated (): lake build passed with the axiom audit; 0 named file(s) and 0 file(s) in
+    their import closure match scripts/logs/lean_build_evidence.json (log not named)'
+  lean_not_owed:
+    study: DIMENSION_LADDER_STUDY
+    why: 'the supplied note states no finite claim of its own: every row is quoted from the literature
+      and every check of the study is an arithmetic identity'
+    date: 5 December 2026
+  measured: 'DIMENSION_LADDER_STUDY: 8 of 8 marks (I1 and M1–M7); `18/18` determinant identities,
+    `24/24` gain identities, `171`/`1,201`/`8,403` bijection points both ways, `(111)/(001) = 4/3`
+    with `3 · 4/3 = 4 = det D₃`, and 3 of 3 perturbation controls refused.'
+  glm_use:
+    command: .venv/bin/python src/GLM.py -q "what is the record sphere packing in dimension 8"
+    date: 5 December 2026
+    shows: the answering path answers the E8 rung from the module (delta^2 = 1/256), read as tool
+      dimension ladder 8
+    status: pass
+    output: 'ANSWER  dimension 8: the record is E8 -- centres 1, mu 2, det 1, delta^2 1/256, gain^2
+      256, kissing 240; proved: packing and lattice. Lambda_8; the Gosset polytope 4_21 is its Voronoi
+      cell [read as `tool dimension ladder 8`]'
+  acceptance:
+    study: DIMENSION_LADDER_STUDY
+    criterion: The item is accepted when all eight marks are met, each perturbation control of §4
+      is refused, and the item's own two scripts pass unchanged; nothing shorter than that is a measurement
+      of the ladder.
+    result: 8 of 8 marks (I1 and M1–M7); `18/18` determinant identities, `24/24` gain identities,
+      `171`/`1,201`/`8,403` bijection points both ways, `(111)/(001) = 4/3` with `3 · 4/3 = 4 = det
+      D₃`, and 3 of 3 perturbation controls refused.
+    marks:
+    - M1
+    - M2
+    - M3
+    - M4
+    - M5
+    - M6
+    - M7
+    decision: accept
+    date: 5 December 2026
+  absorbed_into:
+  - reasoning/dimension_ladder
+  last_action: '5 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "what is the record
+    sphere packing in dimension 8" -- the answering path answers the E8 rung from the module (delta^2
+    = 1/256), read as tool dimension ladder 8'
 - id: erdos_lefttosolve_study
   path: ToDo/erdos_lefttosolve_study
   kind: full study
@@ -3297,3 +3759,771 @@ items:
     four candidates surveyed are already solved upstream), and `scaffold erdos_lefttosolve_study`
     with the question in 05-PLAN.md: does exact-search-first reach a submitted Lean proof in fewer
     attempts than direct formalisation, with no false claims?'
+- id: catenary_hodge_package
+  path: ToDo/catenary_hodge_package
+  kind: full study
+  offers: 'a worked five-module catenary-and-Hodge package in numbered parts: 01 runs the directive''s
+    five modules (catenary critical dimension 13.0; ghost-state renormalization 262144 / 128 / 262016;
+    Z4 quaternary projection; relativistic dispersion with Push-9 alignment 4096/4096 at E = 0; the
+    Leech harmonic over the ternary Golay weight histogram) plus a 3-axis capstone; 02 is dimension
+    projection methods (hexacode [6,3,4] through the MOG to Golay [24,12,8], the weight scaling golay_wt
+    = hexa_wt x 2, the MacWilliams identity as a conservation law, and the MOG coordinate barrier);
+    hodge is TGIC_v2 discrete Hodge dynamics with the discrete Hodge conjecture. It brings 18 pytest
+    tests, Fraction-exact constants, a reproducibility manifest, and two honest FAILs (Z4 closure
+    0.4x against a >2x target; dispersion R^2 0.0001 against 0.95)'
+  stage: tested
+  studies:
+  - CATENARY_HODGE_PACKAGE_STUDY
+  tests:
+  - tests/test_catenary_hodge_item.py
+  test_results:
+  - test: item:01/tests/test_catenary_hodge.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion'
+    date: 9 December 2026
+    fingerprint: sha256:983d2cc355e1d109a9108c6ad5c78ee3e233a569f1b7489a443d095053978ada
+  - test: tests/test_catenary_hodge_item.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 2 passed'
+    date: 9 December 2026
+    fingerprint: sha256:e89e71317187048ffb6a4ff2b416c9220bc3d4a4fe8a5ab5193e4ff2a4c2e34e
+  - test: tests/test_catenary_hodge_item.py
+    result: fail
+    detail: 'failed (exit 2): the file did not import, or a test in it needs pytest (fixtures or parameters);
+      nothing was counted as passed'
+    date: 9 December 2026
+    fingerprint: sha256:28e57435bc8cf17cffe8c17ee08237432ea7f3f60bb13c6621b0fc9733c9e9e5
+  - test: tests/test_catenary_hodge_item.py
+    result: fail
+    detail: 'failed (exit 1): a test failed (pytest); 1 failed, 1 passed'
+    date: 9 December 2026
+    fingerprint: sha256:28e57435bc8cf17cffe8c17ee08237432ea7f3f60bb13c6621b0fc9733c9e9e5
+  - test: tests/test_catenary_hodge_item.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 2 passed'
+    date: 9 December 2026
+    fingerprint: sha256:28e57435bc8cf17cffe8c17ee08237432ea7f3f60bb13c6621b0fc9733c9e9e5
+  lean:
+  - GhostColumn
+  - GhostCensusCount
+  - GhostAlignment
+  - GhostDistance
+  last_action: '9 December 2026: tests run again: 1 of 1 passed'
+  next_step: 'the Lean lane decision, now open: `intake lean-defer catenary_hodge_package --decision
+    "..." --why "..."` records it while the build is outstanding, or `confirm-build` closes it; then
+    I5, the query kind the census answers; an acceptance may name only met marks'
+- id: dimensions_aristotle
+  path: ToDo/dimensions_aristotle
+  kind: full study
+  offers: 'a 350-line master record and a 55-page consolidated paper, the design track its primary
+    source: a 26/26 Golay benchmark and a 22/22 sextet-mirror benchmark that re-run byte-identically,
+    the full 2^24 census (9,523,200 uniquely decodable, 7,254,016 six-way ambiguous = 4096 x 1,771,
+    covering radius 4), the weight-4 sextet structure (each weight-4 coset holds six pairwise-disjoint
+    tetrad leaders covering all 24 coordinates), the sextet atlas (1,771 partition classes; octad
+    profiles 15 / 384 / 360; C23 acting as 77 orbits x 23), Lemma EIO (a parity along a union of tetrads
+    carries zero information), a five-system Pareto frontier in exact operation counts, a paused Cohn-Elkies
+    certified-bound frontier arbitrated by exact Sturm, and Lean restatements of the carrier facts
+    (finite checks by native_decide); and its own source audit: the flagship 60/60 certifier imports
+    numpy and samples 100k random pairs for closure, several named deliverables are missing from the
+    upload, and the void-complex census cannot be reproduced from it'
+  stage: tested
+  studies:
+  - DIMENSIONS_ARISTOTLE_STUDY
+  tests:
+  - tests/test_sextet_atlas.py
+  test_results:
+  - test: tests/test_sextet_atlas.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 14 passed'
+    date: 8 December 2026
+    fingerprint: sha256:ae496dde1d24e1d18338b21cce9d2883443faedbebb1418940f45ea89dfb3c39
+  - test: tests/test_sextet_atlas.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 14 passed'
+    date: 8 December 2026
+    fingerprint: sha256:345bc72846a353ad7fcbc7efba8ad30ff96be6231b57bad4da4d9c7b06404209
+  last_action: '8 December 2026: tests run again: 1 of 1 passed'
+  next_step: the Lean obligations L1-L5 of study section 5 written in the package idiom as finite
+    decisions over the enumerated sets, statically checked and owed to the owner's build; and mark
+    I5, the six-label budget derived from EIO and the class count rather than fed the measured 6
+- id: exact_arithmetic_study
+  path: ToDo/exact_arithmetic_study
+  kind: full study
+  offers: 'exact arithmetic as evidence rather than as more digits: division histories as geometric
+    traces, where an exact quotient exists and where a float or a rational approximation must be refused;
+    the exact stability threshold eta = 2/a, the conservation identity of the telescoping correction,
+    the replicator odds law and denominator-growth certificates, over 12 cases x 6 semantics under
+    a pre-registration, with controls, an independent JS check and a stated limit (no finite precision
+    certifies a basin decision past its horizon)'
+  stage: lean_written
+  studies:
+  - EXACT_ARITHMETIC_STUDY
+  tests:
+  - item:exact_arithmetic_study/exact_arithmetic_study.py --out results --steps 250
+  - item:exact_arithmetic_study/roundtrip_battery.py
+  test_results:
+  - test: item:exact_arithmetic_study/exact_arithmetic_study.py --out results --steps 250
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion'
+    date: 6 December 2026
+    fingerprint: sha256:10cd4edf62093bc4c64e8633400362c3a3e80bde21eb887d8792aeb055cf9f16
+  - test: item:exact_arithmetic_study/roundtrip_battery.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion'
+    date: 6 December 2026
+    fingerprint: sha256:10cd4edf62093bc4c64e8633400362c3a3e80bde21eb887d8792aeb055cf9f16
+  lean:
+  - ExactArithmetic
+  lean_check: '6 December 2026: OK'
+  glm_use:
+    command: PYTHONPATH=src .venv/bin/python -m glm_universal.reasoning.exact_arithmetic_study
+    date: 6 December 2026
+    shows: the nine decisions of the study's §4 answered through the GLM, where its §8 baseline answered
+      none
+    status: pass
+    output: 'exact: 9 of 9 certified, 0 wrong | binary64: 1 right | GLM: 9 of 9 answered'
+  last_action: '6 December 2026: GLM use pass: PYTHONPATH=src .venv/bin/python -m glm_universal.reasoning.exact_arithmetic_study
+    -- the nine decisions of the study''s §4 answered through the GLM, where its §8 baseline answered
+    none'
+  next_step: 'owner: run scripts/rebuild_lean.sh; when its build record verifies ExactArithmetic,
+    `advance exact_arithmetic_study lean_verified`, then the absorption decision. I1 and I3 are met
+    (6 December 2026) and the query kind answers the nine decisions; I2 (the build) and I4 (four pre-existing
+    failures) are not claimed'
+- id: pi_phi_e_deepdive_results
+  path: done/pi+phi_e_deepdive_results
+  kind: Lean
+  offers: 'a Lean 4 audit of the UBP constants study (pi, phi and e as geometric seeds): every numerical
+    claim restated and either proved, corrected (ten concrete errors, B1-B10) or classified unprovable,
+    with no sorry and no new axiom; docs/VERDICTS.md''s A-D ledger; scripts/ubp_unified_v5.py, which
+    recomputes every certified number in exact rational arithmetic and runs 196 checks (--audit, --evidence,
+    --test); and two sub-studies -- FirstPrinciples (what a binary distinction forces) and Projection
+    (no finite symmetry group has a transcendental invariant, so a lattice excludes pi and e).'
+  stage: absorbed
+  studies:
+  - PI_PHI_E_DEEPDIVE_RESULTS_STUDY
+  tests:
+  - item:archive/data/ubp_unified_v5.py --test
+  - tests/test_frame_layers.py
+  test_results:
+  - test: item:archive/data/ubp_unified_v5.py --test
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion'
+    date: 7 December 2026
+    fingerprint: sha256:d0866a30f371c809a2b84791b9759fcb78acd2a94551cfce968c3834caa70fea
+  - test: item:archive/data/ubp_unified_v5.py --test
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion'
+    date: 7 December 2026
+    fingerprint: sha256:14a597e9f74f471210f3a2f5d334eaa46fdf669d9891d8979faee30ddcc2dcd3
+  - test: tests/test_frame_layers.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 14 passed'
+    date: 7 December 2026
+    fingerprint: sha256:14a597e9f74f471210f3a2f5d334eaa46fdf669d9891d8979faee30ddcc2dcd3
+  - test: item:archive/data/ubp_unified_v5.py --test
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion'
+    date: 7 December 2026
+    fingerprint: sha256:746e0440ada0ab4084ca250e504bb374ed51e1a9bbc0077914a7c3ff7849d40d
+  - test: tests/test_frame_layers.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 14 passed'
+    date: 7 December 2026
+    fingerprint: sha256:746e0440ada0ab4084ca250e504bb374ed51e1a9bbc0077914a7c3ff7849d40d
+  - test: item:archive/data/ubp_unified_v5.py --test
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion'
+    date: 7 December 2026
+    fingerprint: sha256:746e0440ada0ab4084ca250e504bb374ed51e1a9bbc0077914a7c3ff7849d40d
+  - test: tests/test_frame_layers.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 14 passed'
+    date: 7 December 2026
+    fingerprint: sha256:746e0440ada0ab4084ca250e504bb374ed51e1a9bbc0077914a7c3ff7849d40d
+  - test: item:archive/data/ubp_unified_v5.py --test
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion'
+    date: 7 December 2026
+    fingerprint: sha256:746e0440ada0ab4084ca250e504bb374ed51e1a9bbc0077914a7c3ff7849d40d
+  - test: tests/test_frame_layers.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 14 passed'
+    date: 7 December 2026
+    fingerprint: sha256:746e0440ada0ab4084ca250e504bb374ed51e1a9bbc0077914a7c3ff7849d40d
+  lean_check: '7 December 2026: OK'
+  lean_build: 'undated (): lake build passed with the axiom audit; 0 named file(s) and 0 file(s) in
+    their import closure match scripts/logs/lean_build_evidence.json (log not named)'
+  lean_not_owed:
+    study: PI_PHI_E_DEEPDIVE_RESULTS_STUDY
+    why: 'the round claims no Lean obligation of its own: M3, the projection constraint, is measured
+      in the package''s exact arithmetic rather than restated in Lean, and the item''s Lean tree (UBP/,
+      Projection/, FirstPrinciples/) is the owner''s build to verify; no Lean file of this round is
+      owed'
+    date: 7 December 2026
+  measured: 'PI_PHI_E_DEEPDIVE_RESULTS_STUDY: M3 is met on these readings, over the 23 members the
+    module declares before the measurement: 8 of the 8 declared families are read, 11 of the 23 members
+    are of finite order, with orders 1, 2 and 4, none of those 11 carries a character value that is
+    not an integer, π, e and φ are each refused on all 23, and φ is admitted once, at the rotation
+    of order ten. The finite-order character values are 2, 0, 0, 2, 2, 2, −2, 0, 0, 2 and 2 — every
+    one an integer, so no finite-order member carries π or e, both irrational — and no declared member
+    carries φ either, because every one of the 23 traces is rational. φ enters one step further out:
+    in ℤ[ζ₁₀] = ℤ[x]/(x⁴ − x³ + x² − x + 1) the class of x is a primitive tenth root of unity, ζ¹⁰
+    = 1 with no smaller power (ζ⁵ = −1), and ζ + ζ⁻¹ satisfies y² − y − 1 = 0, which is φ''s own quadratic,
+    so the rotation of order ten has trace φ. That is the item''s L-9 and L-10 read in exact arithmetic
+    rather than believed.'
+  glm_use:
+    command: .venv/bin/python src/GLM.py -q "tool layer order-ten ? phi"
+    date: 7 December 2026
+    shows: phi is admitted as the character value of the order-ten rotation, and the same operator
+      without the layer constraint attaches it and gives no reading
+    status: pass
+    output: 'ANSWER  layer: φ is admitted over the rotation of order ten: ζ is a primitive tenth root
+      of unity (ζ¹⁰ = 1, no smaller power is), ζ + ζ⁻¹ satisfies y² - y - 1 = 0, and that sum is the
+      trace of the order-10 rotation; so φ is a character value of a finite-order operator (GLM.SeedLayers.phi_is_trace_of_order_ten);
+      the control -- the same operator with the layer constraint removed -- attaches φ to it '
+  acceptance:
+    study: PI_PHI_E_DEEPDIVE_RESULTS_STUDY
+    criterion: 'over the package''s declared frame operators, in integer and rational arithmetic (D7):
+      a finite-order operator''s character value is algebraic; no lattice operator has π or e as a
+      character value; φ is the character value of an order-10 rotation; a transcendental value attached
+      to a finite-order operator is refused'
+    result: 'M3 is met on these readings, over the 23 members the module declares before the measurement:
+      8 of the 8 declared families are read, 11 of the 23 members are of finite order, with orders
+      1, 2 and 4, none of those 11 carries a character value that is not an integer, π, e and φ are
+      each refused on all 23, and φ is admitted once, at the rotation of order ten. The finite-order
+      character values are 2, 0, 0, 2, 2, 2, −2, 0, 0, 2 and 2 — every one an integer, so no finite-order
+      member carries π or e, both irrational — and no declared member carries φ either, because every
+      one of the 23 traces is rational. φ enters one step further out: in ℤ[ζ₁₀] = ℤ[x]/(x⁴ − x³ +
+      x² − x + 1) the class of x is a primitive tenth root of unity, ζ¹⁰ = 1 with no smaller power
+      (ζ⁵ = −1), and ζ + ζ⁻¹ satisfies y² − y − 1 = 0, which is φ''s own quadratic, so the rotation
+      of order ten has trace φ. That is the item''s L-9 and L-10 read in exact arithmetic rather than
+      believed.'
+    marks:
+    - M2
+    - M3
+    - M4
+    decision: accept
+    date: 7 December 2026
+  absorbed_into:
+  - reasoning/frame_layers
+  last_action: '7 December 2026: advanced to absorbed'
+- id: spatial_arithmetic_study
+  path: ToDo/spatial_arithmetic_study
+  kind: full study
+  offers: 'Spatial Arithmetic: computing with 3D geometric relationships, with its ARC-AGI part and
+    paper'
+  stage: lean_written
+  studies:
+  - SPATIAL_ARITHMETIC_STUDY
+  tests:
+  - item:experiments/spatial_arithmetic_final.py
+  - tests/test_spatial_arithmetic.py
+  test_results:
+  - test: item:experiments/spatial_arithmetic_final.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion'
+    date: 7 December 2026
+    fingerprint: sha256:f4217142d8cee76aaf599e4459ca7e50329cb7ff6eeff48641c6abecadad67bf
+  - test: item:experiments/spatial_arithmetic_final.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion'
+    date: 7 December 2026
+    fingerprint: sha256:f4217142d8cee76aaf599e4459ca7e50329cb7ff6eeff48641c6abecadad67bf
+  - test: item:experiments/spatial_arithmetic_final.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion'
+    date: 7 December 2026
+    fingerprint: sha256:7fb91597c3580700269ce2f8fdf883f6e74293c27bca4d59e80dca5930d67b51
+  - test: tests/test_spatial_arithmetic.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 15 passed'
+    date: 7 December 2026
+    fingerprint: sha256:7fb91597c3580700269ce2f8fdf883f6e74293c27bca4d59e80dca5930d67b51
+  - test: item:experiments/spatial_arithmetic_final.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion'
+    date: 7 December 2026
+    fingerprint: sha256:f32b2836a41390067e98da71675454cfcb6dc5f9db60e4e45a8db6e168529d45
+  - test: tests/test_spatial_arithmetic.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 15 passed'
+    date: 7 December 2026
+    fingerprint: sha256:f32b2836a41390067e98da71675454cfcb6dc5f9db60e4e45a8db6e168529d45
+  - test: item:experiments/spatial_arithmetic_final.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion'
+    date: 7 December 2026
+    fingerprint: sha256:f32b2836a41390067e98da71675454cfcb6dc5f9db60e4e45a8db6e168529d45
+  - test: tests/test_spatial_arithmetic.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 15 passed'
+    date: 7 December 2026
+    fingerprint: sha256:f32b2836a41390067e98da71675454cfcb6dc5f9db60e4e45a8db6e168529d45
+  - test: item:experiments/spatial_arithmetic_final.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion'
+    date: 7 December 2026
+    fingerprint: sha256:b0d7d7273d260d110aa28f205944562e876bd7c43b215464306179553e5bd822
+  - test: tests/test_spatial_arithmetic.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 15 passed'
+    date: 7 December 2026
+    fingerprint: sha256:b0d7d7273d260d110aa28f205944562e876bd7c43b215464306179553e5bd822
+  lean:
+  - SpatialArithmetic
+  lean_check: '7 December 2026: OK'
+  last_action: '7 December 2026: the five failures cleared. The flat Cube layer retired -- GLM/CubeSurface.lean
+    and GLM/CubeStabiliser.lean deleted, Cube/Surface.lean and Cube/Stabiliser.lean kept as the canonical
+    pair (salvage_second.py already read them and Cube/HexTiles.lean holds the GF(4) definitions),
+    AxiomAuditAll.lean regenerated; 128 duplicate names gone, lean_check OK on 427 files and 9,696
+    declarations, address book rebuilt at 9,723 declarations over 420 files. The citation scan joins
+    string literals split across a line break (two illustrations recorded, test_session.py a fixture).
+    LEAN_ADDRESS_STUDY.md''s block re-measured at 9,723 declarations, FIGURES.md re-rendered. Gate:
+    266 passed, 2 skipped, 228 subtests over ten files. I6 read, not claimed: the declared scope is
+    green, the package is not -- 30 of 59 measurement caches are stale (runtime modules edited earlier
+    in the session; restoring the Cube files leaves the count unchanged) and corpus --check cannot
+    pass while machine_reading_frozen has no re-taking command in tools.py'
+  next_step: 'at Lean written (7 December 2026): four of the six marks met -- I1 to I4 -- with I5
+    written and statically checked and its build record owed, and I6 read on the declared scope and
+    not claimed. Before I6 can be claimed package-wide: re-take the 30 stale measurement caches (stage
+    0 of `signoff --close`, each command named by `corpus --check`; more than three minutes apiece
+    here); and settle `machine_reading_frozen`, which the cache census counts as a module with no
+    re-taking command, so `corpus --check` cannot pass. Then the owner''s build record of scripts/rebuild_lean.sh
+    (or the owner''s `intake lean-defer`) before `intake advance spatial_arithmetic_study lean_verified`,
+    then accept with the criterion and result quoted from the study and absorb: absorption installs
+    nothing, the reading being reasoning/spatial_arithmetic.py, declared measurement-only'
+- id: ubp_lang_kb_combined_v4
+  path: ToDo/ubp_lang_kb_combined_v4.json
+  kind: data
+  offers: 'A combined UBP lexicon in one eight-field table: 1,086 entries, 1,041 distinct ids (44
+    ids appear twice, with a different text and grade each), each entry a labelled lexicon string,
+    605 free tags, a 24-bit binary vector, an exact rational NRCI grade, that grade again as a six-decimal
+    float, an exact rational tax ratio and a tiling over 24 cells. 842 entries are a `[Word: X]` vocabulary
+    with a one-sentence definition (complexity, difference, alpha, acidity, ...); the other 244 are
+    operators and records. The tags are families rather than measurement labels: TOPOLOGICAL_V8 on
+    all 1,086, HARDENED and SOP_002 on 1,074, LANGUAGE on 855, I_Complexity on 626, OPERATOR on 220,
+    VOCABULARY and LINGUISTIC on 87, then the M_*/I_* and domain tags on a few dozen each. What it
+    offers the GLM is a tagged concept vocabulary over the Golay code ambient space; what it does
+    not offer is a measure -- see evidence.'
+  stage: study_drafted
+  studies:
+  - UBP_LANG_KB_STUDY
+  tests:
+  - tests/test_ubp_lexicon.py
+  test_results:
+  - test: tests/test_ubp_lexicon.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 16 passed'
+    date: 9 December 2026
+    fingerprint: sha256:8f9c967d008f1a3cc305b6f8049c82cf51ecabdcdfa0ab8fa255d57a10cab310
+  - test: tests/test_ubp_lexicon.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 18 passed'
+    date: 9 December 2026
+    fingerprint: sha256:aa953523a6e60ace50a1e36ceaca8adf7f3a8b17286f1a88a40bcc7d3539f43f
+  evidence:
+  - 'measured 7 December 2026 on the file as supplied, byte for byte (sha256:4c81f211543b2373a77480120b06e4053a6bb195360e35c8af62262712695b25,
+    11,225,901 bytes): the 1,086 24-bit vectors are all distinct, take exactly 11 Hamming weights
+    (2 at weight 2, 10 at 3, 46 at 4, 125 at 5, 224 at 6, 272 at 7, 225 at 8, 126 at 9, 46 at 10,
+    10 at 11, 1 at 12), and the 11 distinct NRCI grades are in bijection with those weights, graded
+    from 161377957372219009628353747567369487283872643561134667030252/1739549623715835784925817536409470895598457098925893118847211
+    (0.9277) at weight 2 down to 268963.../394733... (0.68138) at weight 12; so the exact grade is
+    the vector bit count read again, and the lexicon holds 11 distinguishable values, not 1,086.'
+  - 'measured the same day: `nrci_val` equals `nrci_str` rounded to six decimal places in all 1,086
+    entries (the float adds nothing the fraction does not); `tax_str` parses as a Fraction in all
+    1,086; the vectors decode against the Golay code by `reasoning.analogy.nearest_golay_codeword`
+    to 6 at distance 1, 75 at 2, 537 at 3 -- 618 inside the unique-decoding radius -- and 468 at coset
+    weight 4, the six-way tie, with none a codeword; 455 of the 842 words appear nowhere in this tree
+    vocabulary (a token scan of its documents and code, `source_material/` excluded), so the vocabulary
+    half is not already held.'
+  - 'the warnings the record keeps: the grade is one number per weight class, so it cannot separate
+    two concepts of equal vector weight; 44 ids are doubled and the two records differ in text and
+    grade, so the id is not a key; and the same family was reviewed once already (LAW_REGISTER_STUDY,
+    31 October 2026: 10 of 16 of the UBP law register exact rows structural or overclaimed), so a
+    value of this family is measured before anything of it is taken.'
+  - 'folded and measured 9 December 2026: `reasoning/ubp_lexicon.py` reads this table and the system
+    one, keeps the grade and the tax ratio as exact rationals, refuses the float copy of the grade,
+    and reports the census -- 1,838 entries, 1,792 distinct ids, 1,838 distinct addresses, 45 ids
+    appearing more than once (44 here), and one entry of the system table with an empty vector (`LAW_GRAVITY_RESONANCE_001`).
+    The two tables share no address, as the record said. `tests/test_ubp_lexicon.py` 12 tests pass,
+    and `UBP_LANG_KB_STUDY` is scaffolded with its Tier 0 and §1 written: the fold is taken, the measure
+    (grade against popcount/24, with a shuffled pairing as the null) is declared and not taken.'
+  - 'measured 9 December 2026, the study''s figure, and the answer is that the grade counts the bits.
+    The declared figure (entries whose exact grade equals popcount/24, against a shuffled pairing)
+    returned 0 against 0 and could not discriminate: every grade is a ratio of two integers of ninety
+    digits or more, so no grade is a share of 24. The study records it as a failed instrument and
+    declares a second figure, Kendall''s rank agreement between grade and popcount over 1,837 entries
+    and 1,686,366 pairs: 0 concordant, 1,417,600 discordant, 268,766 ties, tau -708800/843183 (about
+    -0.84); the control, which pairs each grade with the vector of the entry half the table away,
+    gives 817,997 concordant and tau 70124/281061 (about +0.25): weak and of the opposite sign. Not
+    one pair is concordant, and grouping by popcount, 14 of the 17 popcounts carry exactly one grade
+    (the three that carry two differ in the last digits), with the grade falling from 1.0000 at 0
+    bits to 0.5167 at 24. So the exact grade is a decreasing function of the vector''s set bits, not
+    a measure of the concept. 16 tests pass.'
+  - 'reworked 9 December 2026, on the owner''s instruction, in two ways. The control now pairs grades
+    and vectors **far apart** -- each grade against the vector of the entry half the table away --
+    because a pairing of neighbours keeps most of the relation by accident; on the folded table it
+    gives 817,997 concordant, 397,253 discordant and 471,116 ties, tau +70124/281061 (about +0.25),
+    which is weak and of the opposite sign to the real -0.84. And the pair count is now by **value**:
+    grades and popcounts take 20 and 17 distinct values, so 340 (bits, grade) cells give the same
+    counts as 1,686,366 pairs, in 0.17 s instead of 3.2 s. The real figures are unchanged (0 concordant,
+    1,417,600 discordant, 268,766 ties, tau -708800/843183), and a test now pins them, so the folded
+    table''s tau is checked on every run.'
+  last_action: '9 December 2026: tests run again: 1 of 1 passed'
+  next_step: if the vocabulary is to be used, it is used as a popcount with a sign and not as a score;
+    the open question the round leaves is whether the 1,838 tagged entries help retrieval at all,
+    which is a separate measurement and not this one
+- id: ubp_system_kb
+  path: ToDo/ubp_system_kb.json
+  kind: data
+  offers: 'A UBP system knowledge base in one eight-field table: 752 entries, 751 distinct ids (one
+    id appears twice), each entry a labelled lexicon string, a tag list, a 24-bit binary vector, an
+    exact rational NRCI grade, that grade again as a float, an exact rational tax ratio and a tiling
+    over 24 cells. The entries are families of one kind each: LAW 426, ELEM 119, MOLECULE 82, PARTICLE
+    37, MATH 28, REACTION 22, and 38 more; the 24 `_params` axes are M_* (mass, charge, space, time,
+    thermal, count), I_* (topology, symmetry, density, connectivity, dimension, complexity), A_* (energy,
+    force, velocity, flux, resonance, spin) and P_* (probability, ratio, limit, tax, coherence, phase).
+    1,235 tags appear; HARDENED and SOP_002 are on all 752 entries and TOPOLOGICAL_V8 on 750, so those
+    three separate nothing. What it offers the GLM is a second tagged vocabulary over the Golay code
+    ambient space that shares no entry with `ubp_lang_kb_combined_v4`; what it does not offer is a
+    measure of its own -- see evidence.'
+  stage: triaged
+  tests:
+  - tests/test_ubp_lexicon.py
+  test_results:
+  - test: tests/test_ubp_lexicon.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 12 passed'
+    date: 9 December 2026
+    fingerprint: sha256:b024f5c45b496c5a5fd84a3bb9d3dfe30c70089a88d9ed0a422747eaf62cbd3f
+  evidence:
+  - 'measured 9 December 2026 on the file as supplied, byte for byte (sha256:f1087c53ceb2121ddcba159d695f2071a9042ecc00578992fabeff03e1ead0ca,
+    1,706,840 bytes): the 752 24-bit vectors are 690 distinct (62 entries share a vector with another),
+    and their weights take exactly the 11 values the combined base takes -- 463 at weight 12, 162
+    at 8, 116 at 16, and 11 at weights 0, 6, 9, 11, 13, 14, 20 and 24 -- with two entries carrying
+    no vector at all.'
+  - 'measured the same day: the grade is coarse twice over -- 15 distinct `nrci_str` values and 11
+    distinct `tax_str` values over 752 entries -- and `nrci_val` equals `nrci_str` rounded to six
+    decimal places in all 752, so the float adds nothing the fraction does not. The `mog_tensor` field
+    is a 24-cell list in every entry, holding exact fractions as strings beside integers.'
+  - 'measured the same day: nothing of it is held already -- 0 of its 752 entry keys and 0 of its
+    751 ids appear in `ubp_lang_kb_combined_v4` (1,086 entries, 1,041 ids) -- so the two bases are
+    disjoint and together make 1,838 entries; the one id that appears twice is the only collision
+    inside the item.'
+  - 'the warnings the record keeps: the three tags on nearly every entry are families, not measurement
+    labels; 62 entries share a vector, so the vector is not a key; and this family was reviewed once
+    already (LAW_REGISTER_STUDY, 31 October 2026: 10 of 16 of the UBP law register exact rows structural
+    or overclaimed), while 426 of these entries are of the same LAW kind -- so a value here is measured
+    before anything of it is taken.'
+  - 'folded 9 December 2026, as its next step said: into `UBP_LANG_KB_STUDY` with `ubp_lang_kb_combined_v4`,
+    through `reasoning/ubp_lexicon.py`. Its own census confirms the record: 752 entries, 751 distinct
+    ids, and `LAW_BOND_TAXONOMY_001` is the one id that appears twice. Two things the record did not
+    say: the two tables share no address (confirmed, 0 of 1,838), and one entry here, `LAW_GRAVITY_RESONANCE_001`,
+    carries an **empty vector** where the table declares 24 bits -- the only entry in either table
+    that does. That is pinned by a test rather than smoothed over, because a grade on an entry with
+    no bits cannot be a popcount.'
+  - 'measured 9 December 2026, the same figure on the folded table: the declared equality count returned
+    0 against 0 (no grade is a share of 24), and the rank figure found the grade a strictly decreasing
+    function of the vector''s popcount -- 0 concordant pairs in 1,686,366, tau about -0.84 against
+    -0.39 on the control, 1.0000 at 0 bits to 0.5167 at 24. This table''s 752 entries are inside that
+    figure, so its grades carry no measure of their concepts either.'
+  last_action: '9 December 2026: its grades are inside the fold''s measurement, and the finding covers
+    them: the grade counts the vector''s bits'
+  next_step: the fold is done; what this item still owes is the same measure the study declares --
+    the grade against popcount/24 across both tables -- and any Lean claim on the census
+- id: v27_noisecore_7_8
+  path: done/v27_noisecore 7 8
+  kind: code
+  offers: 'A noise-core run in numbered parts: 437 files and 70 MB in seven folders (`0` to `5`, `CritPt`,
+    `ubp_primality_study`), of which 201 are Python, 148 JSON, 19 text, 18 .docx, 15 Markdown, 11
+    CSV, 9 PNG, 2 parquet and 1 gzipped archive. Its headline claim is a primality classifier in exact
+    rational arithmetic: every integer N from 2 to 100,000 is classified by whether any fraction N/k
+    reduces to an integer for k from 2 to the square root of N, with no collapse event for a prime,
+    reported as 100% accuracy with no false positive and no false negative, and read as composites
+    being the resonated exceptions rather than primes being special. Around it sit a noise-core engine
+    (`0/ubp_noisecore_v4.py`, `core.py` with GOLAY_ENGINE and LEECH_ENGINE, `ubp_tgic_engine.py`),
+    a prime filter generator, three copies of `ubp_unified_v5.py`, 148 study JSON files carrying `systemKb`/`langKb`/`studyKb`/`hashMemoryKb`,
+    two reports, a methods CSV, and 300 files in `CritPt` that are a separate seeded run. What it
+    offers the GLM is a float-free classifier and a lattice engine; what it does not offer is a capability
+    the tree lacks -- see evidence.'
+  stage: closed
+  tests:
+  - tests/test_noisecore_primality.py
+  - tests/test_noisecore_engine.py
+  closed_reason: 'Both parts measured and both fall: (a) the primality rule is trial division, exact
+    and equal to the tree''s own route on all 99,999 integers from 2 to 100,000, so a divisor is its
+    own certificate and it answers nothing the certificates cannot; (b) the noise-core engine''s five
+    shared figures -- 4,096 codewords of length 24 at weights 0, 8, 12, 16, 24, 759 octads, Leech
+    kissing number 196,560, dimension 24 -- are the tree''s five figures, with 0 disagreements. The
+    item offers no capability the tree lacks, which is the bar its own record set.'
+  evidence:
+  - src/glm_universal/reasoning/noisecore_primality.py
+  - src/glm_universal/reasoning/noisecore_engine.py
+  last_action: '9 December 2026: closed and filed in done/'
+- id: wobble
+  path: ToDo/wobble
+  kind: full study
+  offers: 'Four studies in one folder on exact integer wobble, floating-point drift and delta-sigma:
+    a bit-reversibility study (transition cliffs, Gray code against positional binary, Landauer and
+    reversible gates, bits as lattice defects), a number-theory study over 67 numbers, an exact integer
+    number-theory study and a delta-sigma note, with three scripts (`bit_reversibility_study.py`,
+    `Exact Integer Wobble/exact_integer_study.py`, `Exact Integer Wobble/mantissa.py`), seven JSON
+    result files, two figures and two HTML schematics. The claims it records: on a 24-bit counter,
+    positional binary moves 1.9995 bits per step with a maximum cliff of 14 bits, while Gray code
+    moves one; 30 primes carry wobble entropy 0.244 against 0.355 for 20 composites, and a binary
+    period of 33.6 against 10.8; twin pairs differ by 0.029 in entropy; a null-model control over
+    dyadic, prime and irrational fractions carries reflectance arrays. What it offers the GLM is a
+    measured comparison of exact-integer and floating representations with a control; what it does
+    not offer is a claim the tree does not already carry -- see evidence.'
+  stage: lean_written
+  studies:
+  - WOBBLE_BIT_REVERSIBILITY_STUDY
+  tests:
+  - item:bit_reversibility_study.py
+  - item:Exact Integer Wobble/exact_integer_study.py
+  libs:
+  - numpy==2.5.5
+  test_results:
+  - test: item:bit_reversibility_study.py
+    result: fail
+    detail: 'failed (exit 1): the command ended without success'
+    date: 9 December 2026
+    fingerprint: sha256:7e32f75499b4ea1637183289ffd11743f73ef808adff6a9ed207bc92476dfb8f
+  - test: item:Exact Integer Wobble/exact_integer_study.py
+    result: error
+    detail: 'item:Exact Integer Wobble/exact_integer_study.py: no such script in the item'
+    date: 9 December 2026
+    fingerprint: sha256:7e32f75499b4ea1637183289ffd11743f73ef808adff6a9ed207bc92476dfb8f
+  - test: item:bit_reversibility_study.py
+    result: fail
+    detail: 'failed (exit 1): the command ended without success'
+    date: 9 December 2026
+    fingerprint: sha256:7e32f75499b4ea1637183289ffd11743f73ef808adff6a9ed207bc92476dfb8f
+  - test: item:bit_reversibility_study.py
+    result: fail
+    detail: 'failed (exit 1): the command ended without success'
+    date: 9 December 2026
+    fingerprint: sha256:7e32f75499b4ea1637183289ffd11743f73ef808adff6a9ed207bc92476dfb8f
+  - test: item:bit_reversibility_study.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; 3 path(s) made portable: Exact Integer
+      Wobble/exact_integer_study.py: my-project/scripts -> _out, Exact Integer Wobble/exact_integer_study.py:
+      research/exact_wobble_results -> _out, bit_reversibility_study.py: research/bit_study_results
+      -> _out'
+    date: 9 December 2026
+    fingerprint: sha256:d4ef0f7627f2c801903489052ec6d3ae1b316e442031382ce7eb311398d43cb3
+  - test: item:bit_reversibility_study.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; 3 path(s) made portable: Exact Integer
+      Wobble/exact_integer_study.py: my-project/scripts -> _out, Exact Integer Wobble/exact_integer_study.py:
+      research/exact_wobble_results -> _out, bit_reversibility_study.py: research/bit_study_results
+      -> _out'
+    date: 9 December 2026
+    fingerprint: sha256:d4ef0f7627f2c801903489052ec6d3ae1b316e442031382ce7eb311398d43cb3
+  - test: item:Exact Integer Wobble/exact_integer_study.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; 3 path(s) made portable: Exact Integer
+      Wobble/exact_integer_study.py: my-project/scripts -> _out, Exact Integer Wobble/exact_integer_study.py:
+      research/exact_wobble_results -> _out, bit_reversibility_study.py: research/bit_study_results
+      -> _out'
+    date: 9 December 2026
+    fingerprint: sha256:d4ef0f7627f2c801903489052ec6d3ae1b316e442031382ce7eb311398d43cb3
+  - test: item:bit_reversibility_study.py
+    result: fail
+    detail: 'failed (exit 1): the command ended without success; 3 path(s) made portable: Exact Integer
+      Wobble/exact_integer_study.py: my-project/scripts -> _out, Exact Integer Wobble/exact_integer_study.py:
+      research/exact_wobble_results -> _out, bit_reversibility_study.py: research/bit_study_results
+      -> _out'
+    date: 9 December 2026
+    fingerprint: sha256:d4ef0f7627f2c801903489052ec6d3ae1b316e442031382ce7eb311398d43cb3
+  - test: item:Exact Integer Wobble/exact_integer_study.py
+    result: fail
+    detail: 'failed (exit 1): the command ended without success; 3 path(s) made portable: Exact Integer
+      Wobble/exact_integer_study.py: my-project/scripts -> _out, Exact Integer Wobble/exact_integer_study.py:
+      research/exact_wobble_results -> _out, bit_reversibility_study.py: research/bit_study_results
+      -> _out'
+    date: 9 December 2026
+    fingerprint: sha256:d4ef0f7627f2c801903489052ec6d3ae1b316e442031382ce7eb311398d43cb3
+  - test: item:bit_reversibility_study.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; 3 path(s) made portable: Exact Integer
+      Wobble/exact_integer_study.py: my-project/scripts -> _out, Exact Integer Wobble/exact_integer_study.py:
+      research/exact_wobble_results -> _out, bit_reversibility_study.py: research/bit_study_results
+      -> _out; libs in the run folder: numpy 2.5.5.dist'
+    date: 9 December 2026
+    fingerprint: sha256:d773b50061f60a4871fc54acdaa68045215c2cc58f77843177a18a4f22455028
+  - test: item:Exact Integer Wobble/exact_integer_study.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; 3 path(s) made portable: Exact Integer
+      Wobble/exact_integer_study.py: my-project/scripts -> _out, Exact Integer Wobble/exact_integer_study.py:
+      research/exact_wobble_results -> _out, bit_reversibility_study.py: research/bit_study_results
+      -> _out; libs in the run folder: numpy 2.5.5.dist'
+    date: 9 December 2026
+    fingerprint: sha256:d773b50061f60a4871fc54acdaa68045215c2cc58f77843177a18a4f22455028
+  - test: item:bit_reversibility_study.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; 3 path(s) made portable: Exact Integer
+      Wobble/exact_integer_study.py: my-project/scripts -> _out, Exact Integer Wobble/exact_integer_study.py:
+      research/exact_wobble_results -> _out, bit_reversibility_study.py: research/bit_study_results
+      -> _out; libs in the run folder: numpy 2.5.5'
+    date: 9 December 2026
+    fingerprint: sha256:076188d1214d43324f87190b7e9c2565b28509ceb31dde40b127c21e0c06b04e
+  - test: item:Exact Integer Wobble/exact_integer_study.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; 3 path(s) made portable: Exact Integer
+      Wobble/exact_integer_study.py: my-project/scripts -> _out, Exact Integer Wobble/exact_integer_study.py:
+      research/exact_wobble_results -> _out, bit_reversibility_study.py: research/bit_study_results
+      -> _out; libs in the run folder: numpy 2.5.5'
+    date: 9 December 2026
+    fingerprint: sha256:076188d1214d43324f87190b7e9c2565b28509ceb31dde40b127c21e0c06b04e
+  - test: item:bit_reversibility_study.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; 3 path(s) made portable: Exact Integer
+      Wobble/exact_integer_study.py: my-project/scripts -> _out, Exact Integer Wobble/exact_integer_study.py:
+      research/exact_wobble_results -> _out, bit_reversibility_study.py: research/bit_study_results
+      -> _out; libs in the run folder: numpy 2.5.5'
+    date: 9 December 2026
+    fingerprint: sha256:076188d1214d43324f87190b7e9c2565b28509ceb31dde40b127c21e0c06b04e
+  - test: item:Exact Integer Wobble/exact_integer_study.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; 3 path(s) made portable: Exact Integer
+      Wobble/exact_integer_study.py: my-project/scripts -> _out, Exact Integer Wobble/exact_integer_study.py:
+      research/exact_wobble_results -> _out, bit_reversibility_study.py: research/bit_study_results
+      -> _out; libs in the run folder: numpy 2.5.5'
+    date: 9 December 2026
+    fingerprint: sha256:076188d1214d43324f87190b7e9c2565b28509ceb31dde40b127c21e0c06b04e
+  - test: item:bit_reversibility_study.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; 3 path(s) made portable: Exact Integer
+      Wobble/exact_integer_study.py: my-project/scripts -> _out, Exact Integer Wobble/exact_integer_study.py:
+      research/exact_wobble_results -> _out, bit_reversibility_study.py: research/bit_study_results
+      -> _out; libs in the run folder: numpy 2.5.5'
+    date: 9 December 2026
+    fingerprint: sha256:c6ca512ac52f9de153a88f7a05d21087a055f2e085eda18f6f7462fd9be5fd61
+  - test: item:Exact Integer Wobble/exact_integer_study.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; 3 path(s) made portable: Exact Integer
+      Wobble/exact_integer_study.py: my-project/scripts -> _out, Exact Integer Wobble/exact_integer_study.py:
+      research/exact_wobble_results -> _out, bit_reversibility_study.py: research/bit_study_results
+      -> _out; libs in the run folder: numpy 2.5.5'
+    date: 9 December 2026
+    fingerprint: sha256:c6ca512ac52f9de153a88f7a05d21087a055f2e085eda18f6f7462fd9be5fd61
+  - test: item:bit_reversibility_study.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; 3 path(s) made portable: Exact Integer
+      Wobble/exact_integer_study.py: my-project/scripts -> _out, Exact Integer Wobble/exact_integer_study.py:
+      research/exact_wobble_results -> _out, bit_reversibility_study.py: research/bit_study_results
+      -> _out; libs in the run folder: numpy 2.5.5'
+    date: 9 December 2026
+    fingerprint: sha256:c6ca512ac52f9de153a88f7a05d21087a055f2e085eda18f6f7462fd9be5fd61
+  - test: item:Exact Integer Wobble/exact_integer_study.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; 3 path(s) made portable: Exact Integer
+      Wobble/exact_integer_study.py: my-project/scripts -> _out, Exact Integer Wobble/exact_integer_study.py:
+      research/exact_wobble_results -> _out, bit_reversibility_study.py: research/bit_study_results
+      -> _out; libs in the run folder: numpy 2.5.5'
+    date: 9 December 2026
+    fingerprint: sha256:c6ca512ac52f9de153a88f7a05d21087a055f2e085eda18f6f7462fd9be5fd61
+  - test: item:bit_reversibility_study.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; 3 path(s) made portable: Exact Integer
+      Wobble/exact_integer_study.py: my-project/scripts -> _out, Exact Integer Wobble/exact_integer_study.py:
+      research/exact_wobble_results -> _out, bit_reversibility_study.py: research/bit_study_results
+      -> _out; libs in the run folder: numpy 2.5.5'
+    date: 9 December 2026
+    fingerprint: sha256:b880d0f73609ad2c257353230bd32fb72afbca79c25fc14f8d991ee688e1f928
+  - test: item:Exact Integer Wobble/exact_integer_study.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; 3 path(s) made portable: Exact Integer
+      Wobble/exact_integer_study.py: my-project/scripts -> _out, Exact Integer Wobble/exact_integer_study.py:
+      research/exact_wobble_results -> _out, bit_reversibility_study.py: research/bit_study_results
+      -> _out; libs in the run folder: numpy 2.5.5'
+    date: 9 December 2026
+    fingerprint: sha256:b880d0f73609ad2c257353230bd32fb72afbca79c25fc14f8d991ee688e1f928
+  - test: item:bit_reversibility_study.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; 3 path(s) made portable: Exact Integer
+      Wobble/exact_integer_study.py: my-project/scripts -> _out, Exact Integer Wobble/exact_integer_study.py:
+      research/exact_wobble_results -> _out, bit_reversibility_study.py: research/bit_study_results
+      -> _out; libs in the run folder: numpy 2.5.5'
+    date: 9 December 2026
+    fingerprint: sha256:b3d1cc3ba28cae012b7ab2cbc56d02320586d9c50377d2b60a16281e3094c61e
+  - test: item:Exact Integer Wobble/exact_integer_study.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; 3 path(s) made portable: Exact Integer
+      Wobble/exact_integer_study.py: my-project/scripts -> _out, Exact Integer Wobble/exact_integer_study.py:
+      research/exact_wobble_results -> _out, bit_reversibility_study.py: research/bit_study_results
+      -> _out; libs in the run folder: numpy 2.5.5'
+    date: 9 December 2026
+    fingerprint: sha256:b3d1cc3ba28cae012b7ab2cbc56d02320586d9c50377d2b60a16281e3094c61e
+  - test: item:bit_reversibility_study.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; 3 path(s) made portable: Exact Integer
+      Wobble/exact_integer_study.py: my-project/scripts -> _out, Exact Integer Wobble/exact_integer_study.py:
+      research/exact_wobble_results -> _out, bit_reversibility_study.py: research/bit_study_results
+      -> _out; libs in the run folder: numpy 2.5.5'
+    date: 9 December 2026
+    fingerprint: sha256:a589e8ccb07c1a2336cc88b7c56c8a518c37b2302687e19a2edf2a021b468262
+  - test: item:Exact Integer Wobble/exact_integer_study.py
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion; 3 path(s) made portable: Exact Integer
+      Wobble/exact_integer_study.py: my-project/scripts -> _out, Exact Integer Wobble/exact_integer_study.py:
+      research/exact_wobble_results -> _out, bit_reversibility_study.py: research/bit_study_results
+      -> _out; libs in the run folder: numpy 2.5.5'
+    date: 9 December 2026
+    fingerprint: sha256:a589e8ccb07c1a2336cc88b7c56c8a518c37b2302687e19a2edf2a021b468262
+  lean:
+  - WobbleBits.lean
+  lean_check: '9 December 2026: OK'
+  evidence:
+  - 'measured 9 December 2026, first attempt: in a scratch copy outside the tree, with numpy 2.5.5
+    installed there, `bit_reversibility_study.py` imports numpy and then fails at line 23, `os.makedirs("/home/z/my-project/research/bit_study_results")`,
+    with `PermissionError: [Errno 13] Permission denied: ''/home/z''` -- a hard-coded output folder
+    of the owner''s own machine, not a claim. `Exact Integer Wobble/exact_integer_study.py` names
+    the same kind of folder, puts `/home/z/my-project/scripts` on `sys.path` and imports `phase1_convergence`,
+    which the item does not supply. Neither failure is about what the item claims.'
+  - 'measured the same day, after the intake was given the portability the owner''s direction of that
+    day asked for (`make_portable` rewrites the copy''s quoted absolute paths, `item:` references
+    resolve to the longest prefix of their words that the copy holds, `libs: [numpy]` installs numpy
+    beside the test and never in the package, and `intake/compat/phase1_convergence.py` supplies the
+    three exact generators the item names): `intake retest wobble` reports 2 of 2 passed with `PYTHONPATH=src`
+    and nothing else, and `advance wobble tested` accepted it. The item''s own bytes are unchanged.
+    The detail of each result lists the moves (`3 path(s) made portable: ... ; libs in the run folder:
+    numpy 2.5.5`).'
+  - 'what the first script prints (exit 0): Protocol I entropy 1.9994 -> 0.0000 and TAX ratio 2.00x;
+    Protocol II Toffoli 8/8, Fredkin 8/8, 100-op test PASS; Protocol III 20/20 kink rotations conserved;
+    Protocol IV 100.0% at threshold HW <= 7.'
+  - 'what the second script prints (exit 0), over 25 primes, 15 composites, 12 twin pairs and 7 constants:
+    prime wobble entropy mean 0.2796 (std 0.2563) against composite 0.4023 (std 0.1596); prime binary
+    period mean 27.25 against composite 5.75; twin pairs 0.0361 apart in entropy; constants 0.8451
+    against rationals 0.5198. The direction of its prime/composite claim (0.244 against 0.355) reappears
+    on this smaller set, with the same defect the study records: the standard deviations exceed the
+    gap. Its period column prints -2 -- the function''s own ''capped at 100,000'' return -- for sqrt(2),
+    phi, pi and e, whose denominators run to 1301 bits, so those rows'' periods are a sentinel and
+    not a measurement.'
+  - 'the claim-level reading: Protocol IV''s 100.0% is a Hamming-weight threshold and not a topological
+    one -- 50 physics carriers mean weight 3.90 against 50 chemistry carriers'' 9.88, split at `HW
+    <= 7`, while the two classes'' mean maximum Betti-0 is identical, 5.92 and 5.92, and their persistence
+    means differ by 0.17 (3.7924 against 3.6193). The persistent-homology half decides nothing at
+    that threshold.'
+  - 'the same day''s earlier reading of the supplied documents still stands: three of its four documents
+    are already reviewed in this tree (`GLM_Complete_Number_Theory_Evidence`, `GLM_STUDY_CATALOG_AUDIT`,
+    the closed `glm_unification_blueprint` item), and six `wobble` surfaces are already in the Lean
+    tree (`Rule30/Wobble.lean` and its certificate, `Rule30/WobbleNormalized.lean`, `WobbleLandscape.lean`,
+    `FitCapacity`''s `wobble`, `Sturmian`''s `wobbleEntropy`) beside `reasoning/wobble.py`, `reasoning/drift.py`
+    and `engineering/delta_sigma.py`, so what is left is the bit-reversibility half. `WOBBLE_LANDSCAPE_STUDY`
+    closed with its score below the gate fixed before the measurement, so a wobble score is not evidence
+    by itself here.'
+  - 'written 9 December 2026: `RequestProject/GLM/WobbleBits.lean`, the four claims of the study''s
+    section 5 -- `gray_step_one` and `gray_distance_one` (one bit per Gray step, at every position
+    and in the jump metric), `binary_cycle_total` and `binary_cycle_total_24` (`2^(w+1) - 1` bit flips
+    over a full w-bit cycle), `binary_cliff_inside` (no step inside the window flips more than w)
+    with `binary_cliff_end` (w + 1 on the way out), and `delta_sigma_residue` with `delta_sigma_bound`
+    (q*carry + residue = n*p and residue < q). Three cite `Reversible.lean`''s own lemmas; the cliff
+    bound and the integer residue are new. `lean_check` passes: 432 files (181 module files), 9776
+    declarations. This is the static check only -- no Lean toolchain here, so no proof is typechecked
+    and no file is Lean verified until the owner''s `scripts/rebuild_lean.sh` writes its build record.'
+  last_action: '9 December 2026: tests run again: 2 of 2 passed'
+  next_step: 'I3''s instrument `glm_universal.reasoning.bit_cost`: the mean flips per step, the largest
+    step and the Gray cost of a 24-bit ordering, against the bars the study fixed; then the owner''s
+    `scripts/rebuild_lean.sh` for I2'

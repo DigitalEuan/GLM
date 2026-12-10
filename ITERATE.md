@@ -6,17 +6,22 @@
 
 **Verdict.** Orient from four short reads, run the cheapest gate that could fail, and close the round with one incremental command: write the finding down, refresh, check, `signoff --close`.
 
-**Deciding figure.** The suite is <!--figure:test-files-->264 test files<!--/figure--> and 7 instruments, each signed against a digest of everything it depended on, so a change re-runs what it touched rather than all of it.
+**Deciding figure.** The suite is <!--figure:test-files-->287 test files<!--/figure--> and 7 instruments, each signed against a digest of everything it depended on, so a change re-runs what it touched rather than all of it.
 
 **Recomputed by.** `glm_universal.signoff.ledger.plan`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 5 December 2026 (Phase 194: §0.4 -- the Lean check deferred to the end of the line by the owner's decision, and the GLM-use record an absorption is measured by, with the stages list brought level).*
 *Last altered 31 October 2026 (repository check: commands from the repository root; §0.2 the constants single source, D21; §0.3 new material through the intake, D22; §0.4 when Lean cannot be run; hazard 9; later the same day §0.3 the Lean written / Lean verified stages and staged code, then the acceptance decision and current test results; then the provisional install by the owner's decision).*
 
 *Last altered 14 November 2026 (Phase 188: §0.5 corrected to the machine measured here — 8 vCPUs, the evaluation's own default worker count, the empty sign-off ledger and the one-off that fills it, the censuses-last reason, and the units that already fail on the inherited tree).*
 
 *Last altered 13 November 2026 (platform round: §0.5 this two-core cloud workspace — venv and pytest, the knowledge cache, `--jobs 2`, logs outside the tree; hazard 6 corrected, hazard 7 given the two-core costs).*
+
+*Last altered 4 December 2026 (the agent-development round: §0.6, the brief a
+session runs first and the work register `WORK.yaml` it reads; `AGENTS.md` is
+the long form; §0.5 the two measured costs below).*
 
 ---
 
@@ -214,7 +219,14 @@ make the GLM derive, address or refuse better, against a declared baseline? — 
 study, and an acceptance decision quoting the study's declared criterion and its met marks) and
 absorbed —
 code into the package, a wheel into `src/glm_universal/wheels/`, the one wheels folder — or
-closed with its reason. Nothing is absorbed before its Lean verification: code a round has
+closed with its reason. The Lean build is the last check, not a toll gate on the way: by the
+owner's decision of 5 December 2026 an item's named Lean files may be checked at the end of the
+line (`intake lean-defer <id> --decision ... --why ...`, recorded as `lean_deferred`), the two Lean
+stages then passing over while `intake check` reports the check as outstanding until
+`confirm-build`. An item whose work states no finite claim to prove records `lean-none` against
+its closed study instead. What an absorption is *measured* by is the machine: `intake use <id>
+--command ... --shows ...` runs the command that reaches the item through the GLM and stores its
+result, and a promotion to *absorbed* requires that record (`glm_use`). Code a round has
 ported and tested waits in the item's `staged/` folder (tested there with `staged:` tests) and
 `intake advance <id> absorbed` (or `intake absorb-staged <id>`) installs it once the build
 record allows, after running every named test again. Only the owner can decide that such code
@@ -252,6 +264,18 @@ environment for the Python package, the corpus instruments and the intake; it is
 not a Lean build machine, so §0.4 still governs Lean and `scripts/logs/` is
 where a build record from the owner's machine is read.
 
+* **The planner's pool cannot run in this workspace (4 December 2026).**
+  `corpus --refresh` and `corpus --write` died with `BrokenProcessPool: a
+  process in the process pool was terminated abruptly` at the default 8
+  workers and again at 2, on 8 GB free — the sandbox, not memory. The
+  `GLM_PLANNER_JOBS=1` setting noted below runs the same reading in this
+  process, and the planner's own test requires the same rows either way.
+  Measured: the render pass is 15–20 minutes at one process, and a `--write`
+  after a document edit pays that cost again (the planner reading is part of
+  the render), so batch the document edits before it.
+* **PyYAML is not in the system interpreter.** Without it the 208 study
+  manifests, `WORK.yaml` and the intake ledger do not load at all:
+  `study_index()` returns 0 studies and the intake refuses.
 * **The venv.** The system `python3` is read-only: `python3 -m venv ~/glm/venv
   && ~/glm/venv/bin/pip install -q pytest`, then `PATH=~/glm/venv/bin:$PATH`
   for any gate that runs pytest (hazard 6).
@@ -302,6 +326,65 @@ where a build record from the owner's machine is read.
 * **Pushing.** Work stays on the session branch and is pushed at the end of a
   session, after the gates pass (the owner's instruction of 13 November 2026).
 
+### 0.6 Working with a coding agent — the brief, and the register
+
+*Added 4 December 2026 (the agent-development round), so that the repository
+informs the session rather than the session remembering the repository.*
+
+The three faces of the work were never read together: `STATUS.md` §2 says what
+is open, in prose; `studies/*.yaml` says what each study found; the intake
+ledger says what is waiting. A session held them in its head, and that is the
+work that gets dropped. Two things now join them:
+
+* **`WORK.yaml`** (schema `glm-work/v1`) — the work register: one row per open
+  §2.1 line, with the studies that state it and what is next. It is the only
+  hand-written file in the loop, and it is covered by the YAML gate
+  (`corpus/yaml.py` registers the schema, so `corpus --check` validates it).
+* **`tools brief`** — the join. It reads `WORK.yaml`, the manifests (through
+  the same loader as the GLM's `study` query kind), §2 of `STATUS.md`, the
+  stored corpus gate record and sign-off ledger, and the intake ledger; then
+  prints what the tree holds and the one action that comes next, with the
+  commands. It takes no measurement, runs no subprocess and writes nothing,
+  so it costs a second and can be run at every step.
+
+```bash
+PYTHONPATH=src python3 -m glm_universal.tools brief            # the brief
+PYTHONPATH=src python3 -m glm_universal.tools brief --json     # for a script or an agent
+PYTHONPATH=src python3 -m glm_universal.tools brief --check    # the register gate
+```
+
+**The tree also says what it already holds.** `brief --about "the thing"` is
+the same join pointed at a subject rather than at a line: the studies whose
+titles claim it and the files each one already wrote (code, tests, Lean), the
+document sections within the address radius, the Lean declarations already
+stated -- with the file and line, read from the stored address book rather
+than by parsing the tree -- the supplied items in the intake, and the open
+register rows that cover it. Two places fire it without being asked: the
+`take` action of the brief names it as its first command, and the brief's
+`ALREADY IN PLACE` block lists, for the first rows of the register, the files
+their studies already have in the tree.
+
+*Last altered 4 December 2026, second pass: the brief said what was open but
+not what was already in place, which is the half a session works from.*
+
+**`brief` is the first command of a round, and again after every gate.** What
+it prints is recomputed each time, never remembered: the environment (does the
+interpreter have PyYAML and pytest; is Lean here), the corpus gate record, the
+sign-off ledger's unit count, the register with each row's studies and next
+step, the manifests' figures (marks met and missed, the Lean files still owed),
+the intake queue, and `NEXT ACTION`. The order it recommends is forced rather
+than chosen: nothing read from the manifests is true until PyYAML is installed,
+nothing measured is true until the corpus is current, and only then is a To-Do
+line worth taking.
+
+**The register's upkeep is the round's.** Taking a line deletes it from
+`STATUS.md` §2.1 *and* from `WORK.yaml` in the same edit; leaving a line open
+means leaving it in both. `brief --check` fails, naming the row and the item,
+when the two disagree — a To-Do list that has stopped being read and a
+register that has stopped being updated look exactly the same from outside.
+The full statement of the loop an agent runs is [`AGENTS.md`](AGENTS.md); this
+section is the part of it that lives in the operating manual.
+
 ## 1. Orient — four short reads, in this order
 
 1. [`PROJECT_DIRECTIVES.md`](PROJECT_DIRECTIVES.md) — the Positioning section
@@ -347,7 +430,7 @@ whole of the speed discipline; everything below is which gate that is.
 | **documents, unchanged** | the same command | answers from the stored verdict in about three seconds when nothing it reads has moved; `--check --all` forces the full pass | picking the round up |
 | **changed** | `python3 -m glm_universal.signoff --run-everything --jobs 8` | every test unit and instrument whose closure moved, and nothing else | after any code, data or Lean edit |
 | **close** | `python3 -m glm_universal.signoff --close --jobs 8` | the release question -- every unit and instrument signed with the exhaustive cases on -- paying only what is owed: unsigned, changed, failed, or signed fast; then `--verify-release` | once, closing the round, and again if it was interrupted |
-| **release, from scratch** | `python3 -m glm_universal.signoff --release --jobs 8` | all <!--figure:test-files-->264 test files<!--/figure--> and all 7 instruments, ledger ignored | only when the rule itself changed (`signoff/rules.py`), or on purpose; never as a routine close |
+| **release, from scratch** | `python3 -m glm_universal.signoff --release --jobs 8` | all <!--figure:test-files-->287 test files<!--/figure--> and all 7 instruments, ledger ignored | only when the rule itself changed (`signoff/rules.py`), or on purpose; never as a routine close |
 
 All three are run from `` with `PYTHONPATH=src`.
 

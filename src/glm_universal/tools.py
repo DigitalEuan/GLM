@@ -15,6 +15,12 @@ here, one module above the core, next to :mod:`glm_universal.figures`.
     PYTHONPATH=src python3 -m glm_universal.tools directives
     PYTHONPATH=src python3 -m glm_universal.tools signoff
 
+*Last altered 10 December 2026 (``corpus-resample --rows`` names how many queries one census slice holds; the store keeps the size it was started at, and a store cut at another size is dropped rather than mixed).*
+
+*Last altered 9 December 2026 (the settling round: ``corpus-resample --write --parts census`` takes one slice of the two-hour census, so it can be taken in pieces and finished in a session; the command without ``--parts`` finds the stored slices and takes the rest).*
+
+*Last altered 7 December 2026 (§5e round: a measurement takes the session it measures against from its caller, so no reasoning module names the runtime and the Lean development leaves its closure; studies/ITERATION_COST_STUDY.md §5l).*
+
 Last altered 21 October 2026 (Phase 167: ``adversarial-dialogue``; Phase 168:
 ``confidence-curve``; Phase 169: ``evidence-model``; Phase 170:
 ``context-frames``; Phase 171: ``evidence-in-use``; Phase 172:
@@ -39,6 +45,17 @@ defect, ``2`` if the arguments were not understood.
 marks of ``studies/INTAKE_CAPABILITY_STUDY.md``; ``connected-two`` says how
 many declared texts W6 exempts (the cases written for the Phase 186
 openings) and how many of them an opening reads.*
+
+*Last altered 4 December 2026 (the agent-development round): ``brief`` added
+-- the round's brief, read from ``WORK.yaml``, the study manifests, the stored
+gates and the intake ledger (:mod:`glm_universal.session`).*
+
+*Last altered 5 December 2026: ``brief --help`` states the round's order --
+render to a stable digest first, then re-take the measurements -- because every
+stored measurement is guarded by the corpus digest it read
+(:data:`glm_universal.constants.DIGEST_ORDER`); and ``dimension-ladder`` added,
+the record packings in 1 to 24 dimensions from
+:mod:`glm_universal.reasoning.dimension_ladder`.*
 """
 
 from __future__ import annotations
@@ -3727,8 +3744,9 @@ def _second_reading(args: argparse.Namespace) -> int:
 def _blockers(args: argparse.Namespace) -> int:
     """What is between this system and fuller reasoning, measured."""
     from .reasoning import blockers as blk
+    from .runtime.session import GeometricSession
     if args.write:
-        path = blk.write_measurements()
+        path = blk.write_measurements(GeometricSession())
         print(f"wrote {path}")
         print(f"digest {blk.module_digest()}")
         return 0
@@ -3777,7 +3795,8 @@ def _blockers(args: argparse.Namespace) -> int:
 def _oracle(args) -> int:
     """Blocker 1's own experiment: the probe questions, hand-translated."""
     from .reasoning import probe_oracle as po
-    report = po.oracle_report()
+    from .runtime.session import GeometricSession
+    report = po.oracle_report(GeometricSession())
     if args.json:
         print(json.dumps({"counts": report["counts"],
                           "english_correct": report["english_correct"],
@@ -3807,7 +3826,8 @@ def _oracle(args) -> int:
 def _fieldsurface(args) -> int:
     """The field surface, measured against the prediction that bought it."""
     from .reasoning import field_surface as fs
-    report = fs.surface_report()
+    from .runtime.session import GeometricSession
+    report = fs.surface_report(GeometricSession())
     census = report["census"]
     if args.json:
         print(json.dumps({"before": report["before"],
@@ -3848,7 +3868,8 @@ def _ordering(args) -> int:
     """The ordering operation: what it answers, what it refuses, what it
     closes of the probe the field surface left one question short."""
     from .reasoning import coordinate_order as cord
-    report = cord.comparison_report()
+    from .runtime.session import GeometricSession
+    report = cord.comparison_report(GeometricSession())
     if args.json:
         print(json.dumps(
             {"answered": report["answered"],
@@ -3977,7 +3998,8 @@ def _extremum(args) -> int:
     """The extremum operation: which columns it folds, which it refuses, and
     under which of its four named reasons."""
     from .reasoning import column_extremum as cx
-    report = cx.extremum_report()
+    from .runtime.session import GeometricSession
+    report = cx.extremum_report(GeometricSession())
     if args.json:
         print(json.dumps(
             {"declared": report["declared"],
@@ -4737,11 +4759,52 @@ def _native_words(args) -> int:
     return 0
 
 
+def _print_census_progress(progress) -> None:
+    """Say how much of the sliced census is stored, and the command to run."""
+    if progress["done"]:
+        print(f"census complete: {progress['taken']} of "
+              f"{progress['slices']} slices stored "
+              f"({progress['queries']} queries)")
+        print("next: PYTHONPATH=src python3 -m glm_universal.tools "
+              "corpus-resample --write")
+        return
+    print(f"census slice {progress['taken']} of {progress['slices']} "
+          f"stored ({progress['rows_taken']} of {progress['queries']} "
+          f"queries, {progress['slice_rows']} rows a slice)")
+    print("next: PYTHONPATH=src python3 -m glm_universal.tools "
+          "corpus-resample --write --parts census")
+
+
 def _corpus_resample(args) -> int:
     """The declared resampling (Phase 100): every sub-corpus that drops one
     Lean file and every stride offset, against the rule declared in
-    ``studies/CORPUS_RESAMPLE_STUDY.md`` before the module existed."""
+    ``studies/CORPUS_RESAMPLE_STUDY.md`` before the module existed.
+
+    ``--write --parts census`` takes one slice of the census and stores it; the
+    census is about two hours whole, so a session takes it in pieces and the
+    last command without ``--parts`` finds the rest already stored.  ``--rows``
+    names how many queries one slice holds, so a session that can spare ten
+    minutes asks for a slice that takes ten.
+    """
     from .reasoning import corpus_resample as crs
+    parts = tuple(p.strip() for p in (getattr(args, "parts", "") or "").split(",")
+                  if p.strip())
+    rows = getattr(args, "rows", None)
+    if rows is not None and rows <= 0:
+        print("--rows must be a positive count of queries")
+        return 2
+    if parts:
+        unknown = [p for p in parts if p != "census"]
+        if unknown:
+            print(f"unknown part(s): {', '.join(unknown)}; "
+                  f"the parts are: census")
+            return 2
+        if not args.write:
+            print("--parts is taken with --write")
+            return 2
+        progress = crs.take_census_slice(rows)
+        _print_census_progress(progress)
+        return 0
     if args.write:
         target = crs.write_measurements()
         print(f"wrote {target}")
@@ -6402,7 +6465,8 @@ def _scales(args) -> int:
     """The declared conversion table: what it relates, and what it leaves
     refused."""
     from .reasoning import scale_conversion as sc
-    report = sc.conversion_report()
+    from .runtime.session import GeometricSession
+    report = sc.conversion_report(GeometricSession())
     census = report["census"]
     if args.json:
         print(json.dumps(
@@ -7559,6 +7623,14 @@ def _parser() -> argparse.ArgumentParser:
     resample.add_argument("--write", action="store_true",
                           help="re-take the measurements and store them "
                                "beside their digest")
+    resample.add_argument("--parts", default="",
+                          help="with --write, take one piece instead of the "
+                               "whole measurement: `census` takes the next "
+                               "slice of the two-hour census (repeatable)")
+    resample.add_argument("--rows", type=int, default=None,
+                          help="with --write --parts census, how many queries "
+                               "one slice holds (default 1,200; the store "
+                               "keeps the size it was started at)")
     resample.add_argument("--live", action="store_true",
                           help="measure now instead of reading the stored "
                                "measurements")
@@ -8138,7 +8210,89 @@ def _parser() -> argparse.ArgumentParser:
     ledger.add_argument("--json", action="store_true")
     ledger.set_defaults(handler=_signoff)
 
+    ladder = sub.add_parser(
+        "dimension-ladder",
+        help="the record sphere packings in 1 to 24 dimensions, exactly")
+    ladder.add_argument("--json", action="store_true")
+    ladder.add_argument("--selftest", action="store_true",
+                        help="run every check and assert instead of printing")
+    ladder.set_defaults(handler=_dimension_ladder)
+
+    from .constants import DIGEST_ORDER
+
+    session = sub.add_parser(
+        "brief",
+        help="the round's brief: the work register, the manifests and what is next",
+        epilog=DIGEST_ORDER)
+    session.add_argument("--json", action="store_true")
+    session.add_argument("--check", action="store_true",
+                         help="fail when WORK.yaml, STATUS.md 2.1 and the "
+                              "study manifests are out of step")
+    session.add_argument("--no-intake", action="store_true",
+                         help="do not read the intake ledger")
+    session.add_argument(
+        "--about", metavar="TEXT", default=None,
+        help="what the repository already holds on a subject -- the studies "
+             "whose titles claim it and the files they wrote, the document "
+             "sections that share its words, the Lean declarations already "
+             "stated, the intake items and the register rows that cover it")
+    session.set_defaults(handler=_brief)
+
     return parser
+
+
+def _dimension_ladder(args) -> int:
+    """The record packings in 1 to 24 dimensions (5 December 2026, the intake
+    round): exact centre densities and gains over the grid, the proved sets,
+    the ties and the non-monotonicity, the A2-in-D3 bridge, and three controls
+    that each check must refuse -- read from
+    :mod:`glm_universal.reasoning.dimension_ladder`, which recomputes every
+    value it stores.
+    """
+    from .reasoning import dimension_ladder as dlm
+    report = dlm.ladder_report()
+    if args.json:
+        print(json.dumps(report, indent=2, sort_keys=True))
+        return 0 if report["ok"] else 1
+    print(dlm.describe())
+    if not report["ok"]:
+        print("SELFTEST FAILED: a perturbation was accepted")
+        return 1
+    return 0
+
+
+def _brief(args) -> int:
+    """The round's brief (4 December 2026, the agent-development round): the
+    work register ``WORK.yaml``, the study manifests, the stored gates and the
+    next action, read from the repository itself.
+
+    It takes no measurement and runs no subprocess, so it is cheap enough to
+    read at every step; ``--check`` is the one gate it carries, and it fails
+    when the register, ``STATUS.md`` §2.1 and the manifests drift apart.
+
+    ``--about TEXT`` asks the tree a second question -- what does it already
+    hold on this subject? -- and answers it from the manifests, the stored
+    Lean address book, the document address book and the register
+    (4 December 2026, second pass: the brief said what was open but not what
+    was already in place, which is the half a session works from).
+    """
+    from . import session as ss
+    data = ss.brief(intake=not args.no_intake, about=args.about)
+    if args.check:
+        if data["problems"]:
+            print("the register does not hold:")
+            for problem in data["problems"]:
+                print(f"  - {problem}")
+            return 1
+        print(f"the register holds: {len(data['work']['rows'])} rows, "
+              f"{len(data['work']['waiting'])} waiting on the owner, "
+              f"{data['studies'].get('studies', 0)} study manifests")
+        return 0
+    if args.json:
+        print(json.dumps(data, indent=2, sort_keys=True))
+        return 0
+    print(ss.render(data))
+    return 0
 
 
 def run(argv: Optional[Sequence[str]] = None) -> int:

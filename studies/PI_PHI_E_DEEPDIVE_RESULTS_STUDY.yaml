@@ -1,0 +1,106 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 7 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: '7 December 2026: the supplied `ubp_unified_v5.py` and the item''s `archive/data/ubp_unified_v5.py`
+  return one sha256, f02fccf8..., over 168,572 bytes each — the digest match is the evidence of the byte
+  identity, not a claim laid beside it — and that file answers `--test` with exit 0 as `TOTAL: 143   PASSED:
+  143   FAILED: 0`, while `--audit` and `--evidence` end at exit 2 as `unrecognized arguments`; over the
+  23 declared frame-operator members the layer check finds 11 of finite order, 0 non-integer character
+  values, 23 refusals each of π, e and φ, and 1 admission, φ at the rotation of order ten.'
+directives:
+- D7
+- D22
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - reasoning/frame_layers.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: PI_PHI_E_DEEPDIVE_RESULTS_STUDY.md
+  test:
+  - test_connected_machine.py
+  - test_frame_layers.py
+  - test_frame_operators.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: PI_PHI_E_DEEPDIVE_RESULTS_STUDY
+junctions: []
+last_altered: 7 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - M1
+  - M2
+  - M3
+  - M4
+  met:
+  - M2
+  - M3
+  - M4
+  missed:
+  - M1
+perturbations: []
+phase: 0
+predecessors: []
+question: '`pi_phi_e_deepdive_results` offers a Lean 4 audit of the UBP constants study — π, φ and e as
+  seeds — a refined self-auditing script with 196 checks, and two sub-studies. Which of its claims can
+  the GLM state and measure exactly, and does the refined audit script exist as the item describes it?'
+recomputed_by: '`glm_universal.reasoning.frame_layers.check`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 0-what-this-document-is
+  heading: 0. What this document is
+- anchor: 1-what-the-item-offers-and-what-is-taken-from-it
+  heading: 1. What the item offers, and what is taken from it
+- anchor: 2-the-questions
+  heading: 2. The questions
+- anchor: 3-the-marks-declared-before-the-code
+  heading: 3. The marks, declared before the code
+- anchor: 4-controls
+  heading: 4. Controls
+- anchor: 5-lean-obligations
+  heading: 5. Lean obligations
+- anchor: 6-what-this-round-does-not-do
+  heading: 6. What this round does not do
+- anchor: 7-files
+  heading: 7. Files
+- anchor: 8-the-baseline-taken-before-any-code-7-december-2026
+  heading: 8. The baseline, taken before any code (7 December 2026)
+- anchor: 9-the-measurement
+  heading: 9. The measurement
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: The seeds it can place, and the audit it did not supply
+verdict: 'This round reads all four marks. The projection layer theorem says no finite symmetry produces
+  a transcendental number, so the character value of a lattice symmetry is never π or e, and φ is the
+  trace of the rotation of order ten; read over the eight frame-operator families the package declares,
+  it holds on 23 members, 11 of them of finite order with orders 1, 2 and 4 and an integer character value
+  on every one, no member of the 23 has π, e or φ as its character value, while φ is admitted at the rotation
+  of order ten, for which ζ¹⁰ = 1 and the trace ζ + ζ⁻¹ satisfies y² − y − 1 = 0, both verified in ℤ[ζ₁₀].
+  The script supplied on 7 December 2026 digests to the sha256 the item''s `archive/data/ubp_unified_v5.py`
+  carries, and that digest is the evidence that the two files are one: the file reports 143 checks, 143
+  passed and 0 failed, and `--audit` and `--evidence` are unrecognized arguments. So M2, M3 and M4 are
+  met, and M1 is missed, the refined 196-check audit layer the README describes still being absent.'
+wobble_deps: []

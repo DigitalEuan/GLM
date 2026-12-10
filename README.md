@@ -14,7 +14,7 @@ https://github.com/DigitalEuan/GLM
 
 **Verdict.** This repository holds the Geometric Language Machine system and many studies that came out of developing it so far.
 
-**Deciding figure.** <!--figure:registers-->8 registers<!--/figure--> of carriers, reached through <!--figure:query-kinds-->31 query kinds<!--/figure--> one of which dispatches <!--figure:report-subjects-->67 report subjects<!--/figure-->.
+**Deciding figure.** <!--figure:registers-->8 registers<!--/figure--> of carriers, reached through <!--figure:query-kinds-->32 query kinds<!--/figure--> one of which dispatches <!--figure:report-subjects-->68 report subjects<!--/figure-->.
 
 **Recomputed by.** `glm_universal.figures.figures`
 
@@ -22,8 +22,16 @@ https://github.com/DigitalEuan/GLM
 
 ---
 
+This repository holds the Geometric Language Machine system — the code that
+runs it, the prose that describes it, and the many studies that came out of
+developing it so far.
+
 ## Where to start
 
+0. [`AGENTS.md`](AGENTS.md) — if you are a session working here, person or
+   agent: run `PYTHONPATH=src python3 -m glm_universal.tools brief` first. It
+   reads the work register (`WORK.yaml`), the study manifests and the stored
+   gates into one page and names the next action.
 1. [`ENTRY.md`](ENTRY.md) — what to read, in what order, and what may be
    skipped.
 2. [`PROJECT_DIRECTIVES.md`](PROJECT_DIRECTIVES.md) — the Positioning section
@@ -54,11 +62,11 @@ the extended binary Golay code, the Leech lattice, and exact integer and
 rational arithmetic on them — no floating point on any path that feeds a
 result. The package lives in [`src/glm_universal/`](src/glm_universal/README.md) as
 `glm_universal`, and holds <!--figure:registers-->8 registers<!--/figure-->
-of carriers reached through <!--figure:query-kinds-->31 query kinds<!--/figure-->,
-one of which dispatches <!--figure:report-subjects-->67 report subjects<!--/figure-->.
+of carriers reached through <!--figure:query-kinds-->32 query kinds<!--/figure-->,
+one of which dispatches <!--figure:report-subjects-->68 report subjects<!--/figure-->.
 The formal development is
 [`src/lean/RequestProject/GLM/`](src/lean/RequestProject/GLM/README.md),
-<!--figure:lean-files-->Lean files<!--/figure--> with no `sorry`, built
+<!--figure:lean-files-->433 Lean files<!--/figure--> with no `sorry`, built
 from the repository root with `lake build`.
 
 ```bash

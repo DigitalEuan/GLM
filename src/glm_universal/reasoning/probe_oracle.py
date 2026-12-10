@@ -60,6 +60,8 @@ Exactness
 Every quantity is an integer or a :class:`~fractions.Fraction`, and the
 decimal renderings are exact.  No float is constructed anywhere in this
 module.
+
+*Last altered 7 December 2026 (§5e round: a measurement takes the session it measures against from its caller, so no reasoning module names the runtime and the Lean development leaves its closure; studies/ITERATION_COST_STUDY.md §5l).*
 """
 
 from __future__ import annotations
@@ -377,7 +379,7 @@ def _ask(session, query: str, locus: str, expect: str) -> Dict[str, object]:
             "field": field[:200], "detail": solution.answer[:200]}
 
 
-def translate(session=None,
+def translate(session,
               translations: Optional[Sequence["Translation"]] = None
               ) -> Tuple[Dict[str, object], ...]:
     """Run every declared translation and classify every question.
@@ -392,9 +394,6 @@ def translate(session=None,
     table here rather than editing this one, so the two readings can be
     compared instead of one replacing the other.
     """
-    if session is None:
-        from ..runtime.session import GeometricSession
-        session = GeometricSession()
     questions: Dict[str, ProbeQuestion] = {q.key: q for q in PROBE}
     rows: List[Dict[str, object]] = []
     for translation in (TRANSLATIONS if translations is None
@@ -433,7 +432,7 @@ def translate(session=None,
     return tuple(rows)
 
 
-def oracle_report(session=None,
+def oracle_report(session,
                   translations: Optional[Sequence["Translation"]] = None
                   ) -> Dict[str, object]:
     """The whole experiment: the rows, the split, and what it decides.
@@ -441,13 +440,16 @@ def oracle_report(session=None,
     The English verdicts it is set against are the canonical askings of the
     probe itself, re-run here so that the two readings are taken in the same
     process and against the same registers.
+
+    ``session`` is required: this module measures, so it takes the session
+    it measures from its caller rather than building one.  Building it here
+    would put the runtime, the report families and the Lean tree in the
+    closure of every module that reaches the probe -- §5e, and
+    ``studies/ITERATION_COST_STUDY.md`` §5l.
     """
     from .blockers import run_probe
-    if session is None:
-        from ..runtime.session import GeometricSession
-        session = GeometricSession()
     rows = translate(session, translations)
-    probe = run_probe()
+    probe = run_probe(session)
     english = {str(row["key"]): str(row["canonical"]["verdict"])   # type: ignore[index]
                for row in probe["rows"]}                          # type: ignore[union-attr]
     counts = {name: sum(1 for row in rows if row["class"] == name)

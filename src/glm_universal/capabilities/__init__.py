@@ -37,11 +37,13 @@ from .harness import (AREAS, Outcome, Probe, breaks, capability_report,
                       run_all, run_probe)
 from . import probes  # noqa: F401  -- imported for its registrations
 from . import probes_language  # noqa: F401  -- likewise
+from . import probes_vision  # noqa: F401  -- the three faculties, ported 9 December 2026
 from .probes import ALL_PROBE_NAMES
 from .probes_language import LANGUAGE_PROBE_NAMES
+from .probes_vision import VISION_PROBE_NAMES
 
 __all__ = [
     "AREAS", "Outcome", "Probe", "breaks", "capability_report", "get_probe",
     "holds", "probe", "probe_names", "register", "run_all", "run_probe",
-    "ALL_PROBE_NAMES", "LANGUAGE_PROBE_NAMES",
+    "ALL_PROBE_NAMES", "LANGUAGE_PROBE_NAMES", "VISION_PROBE_NAMES",
 ]

@@ -752,6 +752,25 @@ def fallback_jobs() -> int:
     return max(1, min(8, os.cpu_count() or 1))
 
 
+def in_worker() -> bool:
+    """Is this process a pool worker, where a child pool cannot start?
+
+    *Created 10 December 2026 (the corpus sweep): the renderer renders blocks
+    in a pool, and a worker asks this question before it opens one.*
+
+    Both signs are read.  A worker of :class:`multiprocessing.pool.Pool` is
+    daemonic; a worker of :class:`concurrent.futures.ProcessPoolExecutor` is
+    not, but it always has a parent process, which the process that holds the
+    keyboard does not.  A child pool started under either one died with
+    ``BrokenProcessPool`` and took the whole corpus report with it.
+    """
+    import multiprocessing
+    if multiprocessing.current_process().daemon:
+        return True
+    parent = getattr(multiprocessing, "parent_process", None)
+    return parent() is not None if parent is not None else False
+
+
 @memo
 def fallback_rows() -> Tuple[Dict[str, object], ...]:
     """Every evaluation case, under the fallback rule.
@@ -765,12 +784,17 @@ def fallback_rows() -> Tuple[Dict[str, object], ...]:
     Computed across processes when there is more than one core
     (:func:`fallback_jobs`), and in this one otherwise.  The order of the rows
     is the declared order of the cases either way.
+
+    A process that is itself a pool worker computes its rows here: a daemonic
+    worker may not start a pool of its own, and doing so failed the whole
+    report with ``BrokenProcessPool`` when the corpus renderer, which renders
+    blocks in a pool, reached this one (10 December 2026).
     """
     from ..evaluation import cases as ev
 
     indices = range(len(ev.CASES))
     jobs = fallback_jobs()
-    if jobs <= 1:
+    if jobs <= 1 or in_worker():
         return tuple(fallback_row(index) for index in indices)
     from concurrent.futures import ProcessPoolExecutor
 

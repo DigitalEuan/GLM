@@ -28,7 +28,7 @@ a substrate-native reasoning system built on an exact substrate — the
 extended binary Golay code, the Leech lattice, and exact integer and
 rational arithmetic, with no floating point on any path that feeds a
 result. Its scale: 8 registers of carriers reached through 31 query
-kinds (one dispatches 67 report subjects); its Lean 4 development
+kinds (one dispatches 68 report subjects); its Lean 4 development
 certifies the substrate claims (the GLM's front page reports 414 Lean
 files with no `sorry`; our own upload carries the certificate for
 `layers_universal.lean` — Lean 4 v4.8.0, 100% formally verified, 0

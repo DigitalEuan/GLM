@@ -33,6 +33,8 @@ Every one of those is integer token arithmetic.  There is no scoring, no
 back-tracking and no regular expression, so the match is a function of the
 token list, and ``RequestProject/GLM/Question.lean`` proves the parts of it
 that are not a measurement.
+
+*Last altered 7 December 2026 (§5e round: a measurement takes the session it measures against from its caller, so no reasoning module names the runtime and the Lean development leaves its closure; studies/ITERATION_COST_STUDY.md §5l).*
 """
 
 from __future__ import annotations
@@ -392,7 +394,14 @@ def _measure_values() -> Tuple[Tuple[str, str], ...]:
 
 
 def _task_values() -> Tuple[str, ...]:
-    from ..runtime.session import TASKS
+    """The task names, lower-cased, read from the one definition (D21).
+
+    This used to import the tuple from ``runtime.session``, which put the
+    session -- and through its report families the Lean address book and the
+    Lean tree -- in the closure of the parser and of every module that
+    imports it (§5e; ``studies/ITERATION_COST_STUDY.md`` §5l).
+    """
+    from ..constants import TASKS
     return tuple(name.lower() for name in TASKS)
 
 

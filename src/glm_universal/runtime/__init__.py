@@ -41,21 +41,76 @@ Invariants, inherited unchanged
 Exact arithmetic (``int`` / ``fractions.Fraction``), no randomness, standard
 library only -- and the same holds for every script this package generates,
 which :func:`~.tct_engine.script_is_exact` checks by AST.
+
+*Last altered 7 December 2026 (§5e round: a measurement takes the session it measures against from its caller, so no reasoning module names the runtime and the Lean development leaves its closure; studies/ITERATION_COST_STUDY.md §5l).*
 """
 
 from __future__ import annotations
 
-from . import parser, session, tct_engine
-from .parser import (DOMAIN_PRIORITY, KINDS, VERBS, ConceptIndex, Query,
-                     QueryError, QueryKind, levenshtein, normalise,
-                     parse_query, split_analogy, split_equation, tokenise)
-from .session import (DEFAULT_SUBSPACE, DOMAINS, GeometricSession,
-                      InferenceRecord, Solution, SolverError, Step,
-                      spatial_objects)
-from .tct_engine import (BEGIN_MARKER, DEFAULT_TIMEOUT_SECONDS, END_MARKER,
-                         ScriptVerdict, TCTError, ThreeColumnTrace,
-                         build_trace, package_root, render_script,
-                         script_is_exact, trace_to_markdown, verify_trace)
+import importlib
+from typing import Any
+
+#: The three modules, in the order this package documents them.
+_SUBMODULES = ("parser", "session", "tct_engine")
+
+#: Which module each exported name is defined in.
+_EXPORTS = {
+    "parser": "parser", "session": "session", "tct_engine": "tct_engine",
+    # parser
+    "QueryError": "parser", "QueryKind": "parser", "KINDS": "parser",
+    "VERBS": "parser", "DOMAIN_PRIORITY": "parser", "Query": "parser",
+    "ConceptIndex": "parser", "normalise": "parser", "tokenise": "parser",
+    "levenshtein": "parser", "split_analogy": "parser",
+    "split_equation": "parser", "parse_query": "parser",
+    # session
+    "SolverError": "session", "DOMAINS": "session",
+    "DEFAULT_SUBSPACE": "session", "Step": "session", "Solution": "session",
+    "InferenceRecord": "session", "GeometricSession": "session",
+    "spatial_objects": "session",
+    # tct_engine
+    "TCTError": "tct_engine", "BEGIN_MARKER": "tct_engine",
+    "END_MARKER": "tct_engine", "DEFAULT_TIMEOUT_SECONDS": "tct_engine",
+    "ScriptVerdict": "tct_engine", "ThreeColumnTrace": "tct_engine",
+    "package_root": "tct_engine", "render_script": "tct_engine",
+    "script_is_exact": "tct_engine", "build_trace": "tct_engine",
+    "verify_trace": "tct_engine", "trace_to_markdown": "tct_engine",
+}
+
+
+def __getattr__(name: str) -> Any:
+    """Load the module that defines ``name``, once, when it is first used.
+
+    This package used to import ``parser``, ``session`` and ``tct_engine``
+    eagerly, which made *importing anything under it* -- even
+    :mod:`glm_universal.reasoning.lean_book`, which names no other module --
+    load the whole 4,000-line session, the eleven report families and, with
+    them, the Lean address book and the Lean tree.  The sign-off ledger
+    follows imports, so it recorded every such module as depending on all
+    429 Lean files: one Lean edit made 236 of the 272 test units stale
+    (``studies/ITERATION_COST_STUDY.md`` §5a, §5l).
+
+    The package surface is unchanged.  ``from glm_universal.runtime import
+    GeometricSession`` and ``glm_universal.runtime.session`` both still work:
+    the first runs this function, the second is the ordinary submodule import
+    that PEP 562 leaves alone.  What changes is *when* the work happens -- a
+    module that needs ``fields`` no longer pays for the session it does not
+    use, and the ledger no longer records it as depending on one.
+    """
+    if name in _SUBMODULES:
+        module = importlib.import_module(f"{__name__}.{name}")
+        globals()[name] = module
+        return module
+    submodule = _EXPORTS.get(name)
+    if submodule is None:
+        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+    module = importlib.import_module(f"{__name__}.{submodule}")
+    value = getattr(module, name)
+    globals()[name] = value
+    return value
+
+
+def __dir__() -> list:
+    return sorted(set(__all__) | set(_SUBMODULES))
 
 __all__ = [
     "parser", "session", "tct_engine",
@@ -73,26 +128,7 @@ __all__ = [
 ]
 
 
-def ask(text: str, domain: str = None, verify: bool = False):
-    """One-shot convenience: parse, solve and trace a single query.
-
-    Builds a throwaway :class:`~.session.GeometricSession`, so it pays the
-    register load every call.  For more than one query, hold a session.
-
-    Parameters
-    ----------
-    text
-        The query.
-    domain
-        Optional domain hint.
-    verify
-        Whether to run column 3 in a subprocess before returning.
-
-    Returns
-    -------
-    ThreeColumnTrace
-    """
-    sess = GeometricSession()
-    solution = sess.ask(text, domain)
-    trace = build_trace(solution)
-    return verify_trace(trace) if verify else trace
+#: ``ask`` lives in its own module and is exported lazily like the rest:
+#: it builds a session, and this package does not import one to be imported.
+_EXPORTS["ask"] = "ask"
+__all__.append("ask")

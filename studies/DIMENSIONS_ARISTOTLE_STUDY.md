@@ -1,0 +1,158 @@
+# Designed dimensions (Aristotle) — the sextet atlas and Lemma EIO, re-derived on the package's own Golay substrate
+
+## Tier 0 — the coarse read
+
+**Question.** Does the supplied item `dimensions_aristotle` help the GLM as it offers, once its tests pass, its finite claims are proved in Lean and its help is measured?
+
+**Verdict.** Measured, and the atlas holds: the package is read and its headline claims censused against the tree, four of the five already stated here, and the one claim this round pre-registers — the **atlas reading** — is re-derived on the Golay code the tree holds and reproduces every figure. 1,771 partition classes of the 24 coordinates into six tetrads; the octad profile 15 / 384 / 360 for every one of them; C23 acting as 77 orbits x 23 with no fixed class; Lemma EIO, a parity along a union of tetrads carries zero information, on all 10,626 four-subsets. The controls separate: a shuffled partition is never a class, and a parity along triads does split the six branches on all 10,626. Left open: the item's own tests, its Lean, and the help it gives.
+
+**Deciding figure.** 1,771 and 10,626 — the two numbers the atlas claim adds to figures the tree already states (1,771 weight-4 cosets, 10,626 weight-4 errors), with the octad profile 15 / 384 / 360 and 77 C23 orbits as the two the tree does not state at all.
+
+**Recomputed by.** (hand-written argument; nothing to recompute)
+
+*Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+---
+
+*Created 7 December 2026 by `python3 -m glm_universal.intake scaffold dimensions_aristotle` (directive D22). Every passage still marked as to be written is filled in, and the marks of §3 fixed, before any code of the round exists; the intake's measured gate refuses the study while any is left.*
+
+## 0. What this document is
+
+A **pre-registration** for the intake of one supplied item, and then the measurement of it. The marks of §3 were fixed at intake, before the test existed; mark I3 is now taken and met by `tests/test_sextet_atlas.py` (§8), and the rest are open. No module of the package was written for the item: the atlas is re-derived from the code the tree already holds.
+
+The item is [`source_material/ToDo/dimensions_aristotle`](../source_material/ToDo/dimensions_aristotle) (kind: full study); its record is `dimensions_aristotle` in [`source_material/INTAKE.yaml`](../source_material/INTAKE.yaml), where it stands at *tested*.
+
+*Created 7 December 2026 by `python3 -m glm_universal.intake scaffold dimensions_aristotle`; its sections filled and its marks fixed the same day, from a census of the tree's closed studies and before any code of this round. The claim it pre-registers is the sextet atlas; the reason it is that one is §1's table. Last altered 8 December 2026: I3 taken, §8 written, §3 given its result column.*
+
+## 1. What the item offers, and what is taken from it
+
+a 350-line master record and a 55-page consolidated paper, the design track its primary source: a 26/26 Golay benchmark and a 22/22 sextet-mirror benchmark that re-run byte-identically, the full 2^24 census (9,523,200 uniquely decodable, 7,254,016 six-way ambiguous = 4096 x 1,771, covering radius 4), the weight-4 sextet structure (each weight-4 coset holds six pairwise-disjoint tetrad leaders covering all 24 coordinates), the sextet atlas (1,771 partition classes; octad profiles 15 / 384 / 360; C23 acting as 77 orbits x 23), Lemma EIO (a parity along a union of tetrads carries zero information), a five-system Pareto frontier in exact operation counts, a paused Cohn-Elkies certified-bound frontier arbitrated by exact Sturm, and Lean restatements of the carrier facts (finite checks by native_decide); and its own source audit: the flagship 60/60 certifier imports numpy and samples 100k random pairs for closure, several named deliverables are missing from the upload, and the void-complex census cannot be reproduced from it
+
+**Taken by this round (one claim, the rest left).** The sextet atlas and Lemma EIO, re-derived in the package's own exact Golay substrate and not read out of the package: the 1,771 partition classes of the 24 coordinates into six tetrads, the octad profile 15 / 384 / 360, C23 acting as 77 orbits of 23, and the statement that a parity along a union of tetrads carries zero information on every one of the 10,626 four-subsets. Its own figures are taken as claims to re-derive, never as evidence: the package's audit (its own `SOURCE-MATERIAL-AUDIT.md`, quoted in §1's item record) says the flagship certifier imports numpy and samples 100k random pairs for closure, several named deliverables are missing, and the void-complex census cannot be reproduced from the upload at all.
+
+**What the tree already holds, and why that narrows the claim.** A reading of the closed studies on 7 December 2026, by `brief --about "sextet atlas Golay tetrad"` and by the figures the studies state:
+
+| the package's headline | what the tree already states | where |
+|---|---|---|
+| the tie is six, and it is a sextet | yes, stated as the study's verdict | `GEOMETRIC_AMBIGUITY_STUDY.md` §0 |
+| each weight-4 coset carries six tetrad leaders over all 24 coordinates | yes | `GEOMETRIC_AMBIGUITY_STUDY.md` §3, mark 2 |
+| 1,771 weight-4 cosets | yes, and lifted: all 1,771 to a certified A₁²⁴ deep hole | `CARRIED_FORK_STUDY.md` §0, K4a |
+| 10,626 weight-4 errors | yes, as the ambiguity and as the probe grid (680,064 reads) | `DESIGNED_SUBSTRATE_STUDY.md` S2, S7 |
+| 7,254,016 six-way ambiguous, 9,523,200 uniquely decodable | yes, as the decoder's own census = 4096 x 1,771 | `DESIGNED_SUBSTRATE_STUDY.md` S7 |
+| the atlas: 1,771 **partition classes**, octad profile 15 / 384 / 360, C23 = 77 orbits x 23, Lemma EIO on 10,626 | **no** — the coset count appears, the partition-class reading, the octad profile, the orbit count and EIO do not | — |
+
+Read word for word from those studies, the census holds the six-fold tie, the certified A₁²⁴ deep holes and the decoder's own floor at radius 4, each censused in the row that names its file.
+
+That table is itself the round's finding: the package's *decoding* results are already held (some of them proved here more strongly, the 1,771 lift certified where the package counts), and its *atlas* is what it can still give. So the study is scoped to the atlas, and the decoding figures become its **controls**: the tree's own 1,771 and 10,626 must be what the re-derived atlas indexes, or the re-derivation is wrong.
+
+**Left for another round.** The five-system Pareto frontier in exact operation counts, the paused Cohn–Elkies certified-bound frontier arbitrated by exact Sturm, the lattice studies (`lattice_studies/`, HPSKL, Leech kissing), the 55-page consolidated paper and the design-track scripts, and the port of its 13 `native_decide` Lean results. None of them is needed to read the atlas, and each is a round of its own if it is taken.
+
+## 2. The questions
+
+* **Q1.** Do the item's own tests pass where it stands? Its design track claims four benchmarks that re-run byte-identically (26/26, 22/22, 22/22, 43/43) and a census (CP-RE16) it cannot reproduce from the upload.
+* **Q2.** Are its finite and arithmetical claims proved in Lean (§5)? Its own Lean files are `Bounds`, `Golay`, `GolayOptimal` and `Mirror` in `RequestProject/GLM/`, with finite checks by `native_decide`.
+* **Q3.** Does taking it into the GLM help, on a figure measured against the GLM without it?
+* **Q4 (the atlas).** Is the 1,771-class partition reading of the 24 coordinates into six tetrads true of the Golay code the tree already holds — the count, the octad profile 15 / 384 / 360, and C23's 77 orbits of 23 — re-derived here and not read out of the package?
+* **Q5 (Lemma EIO).** Does a parity along a union of tetrads carry zero information on every one of the 10,626 four-subsets — and does that statement *predict* the six-label budget the tree measured (`GEOMETRIC_AMBIGUITY_STUDY.md`) rather than assume it?
+
+## 3. The marks, declared before the code
+
+| Mark | What is measured | Met when | Result |
+|---|---|---|---|
+| I1 | the item's named tests | every named test passes (`intake advance dimensions_aristotle tested`) | not met — the item's tests are not run here, and its own audit says the census cannot be reproduced from the upload |
+| I2 | the Lean obligations of §5 | every file is in the build, imported by `AxiomAuditAll.lean`, and the build record of `scripts/rebuild_lean.sh` (a passing `lake build`) matches it and every file it imports | not met — no Lean build in this workspace (AGENTS.md §5), and the obligations are not written yet |
+| I3 | the atlas re-derived | every one of the five atlas figures reproduced in the package's own exact substrate: **1,771** classes, the octad profile **15 / 384 / 360**, C23 acting as **77 orbits x 23**, and Lemma EIO holding on **10,626 of 10,626** four-subsets; any figure that does not reproduce is reported as not reproduced, never adjusted | met — `tests/test_sextet_atlas.py`, 14 tests, every figure reproduced (§8); C23 on the cyclic model of the same code, whose atlas census is checked equal to the tree's |
+| I5 | the atlas predicts what the tree measured | the six-label budget of `GEOMETRIC_AMBIGUITY_STUDY.md` is recovered as a corollary of EIO and the partition count, with the tree's measured 6 not fed in; bar: derived and written before the two are compared | not met — not attempted yet |
+| I6 | the help it gives | one declared query kind answers through the atlas where it does not now, on the frozen inputs of §4, with its answer certified by the atlas rather than by a count | not met — no query kind answers through the atlas |
+| I4 | no regression | the package's tests pass after absorption | not met — nothing is absorbed |
+
+## 4. Controls
+
+* **The GLM without the atlas**, on the same frozen inputs: the two questions of §2 that the atlas is supposed to answer are asked of the tree as it stands, before the module exists, and their answers stored. The atlas is taken as paying its way only where those stored answers differ.
+* **A shuffled partition.** The 24 coordinates partitioned into six tetrads at random, 1,000 draws in a scratch copy: a random partition must fail to reproduce 1,771 classes and the octad profile. If it does not, the reading is an artefact of counting, not structure.
+* **A wrong parity.** Lemma EIO's separation: a parity along a union of *triads* must fail to be information-free on the same 10,626 subsets. A statement that holds for both would separate nothing.
+* **The tree's own figures as controls, not as data.** The 1,771 cosets (`CARRIED_FORK_STUDY.md` K4a) and the 10,626 errors (`DESIGNED_SUBSTRATE_STUDY.md` S2) are the objects the atlas must index; the re-derivation never reads them off the package.
+
+## 5. Lean obligations
+
+The finite claims the atlas rests on, each a computation over a finite set that the package's idiom admits as `native_decide` or as a `decide` over an enumerated set — the same route `Golay/Census` and `Golay/Sextet` already take:
+
+* **L1.** The set of partitions of the 24 coordinates into six tetrads, modulo the equivalence the atlas declares, has **1,771** elements.
+* **L2.** The octad profile of those classes is **15 / 384 / 360** (the classification of §2 Q4, each class's contribution counted).
+* **L3.** C23 acts on the classes with **77 orbits of 23**.
+* **L4.** Lemma EIO: for every union of tetrads and every one of the **10,626** four-subsets, the parity carries zero information — the statement as a finite decision over the enumerated subsets.
+* **L5.** The six-label budget follows from L1 and L4 (with `GEOMETRIC_AMBIGUITY_STUDY.md`'s measured 6 as the comparison, not as an input).
+
+No file is written before §3's marks are fixed, and none is claimed in the build until `scripts/rebuild_lean.sh` records it (AGENTS.md §5: no item is Lean verified in this workspace).
+
+## 6. What this round does not do
+
+* The Pareto frontier and the Cohn–Elkies certified frontier (§1, left), the lattice studies, and the 55-page paper.
+* The port of the package's 13 Lean results: this round writes only the five obligations of §5, in the package's idiom, and decides afterwards whether its `native_decide` restatements are worth re-stating.
+* Any Lean build: none is run here (AGENTS.md §5). The Lean files of §5 are statically checked and owed to the owner's machine.
+* Absorbing the item: it stays at *study drafted* through this round.
+
+## 7. Files
+
+* The item, `source_material/ToDo/dimensions_aristotle`:
+  * `.DS_Store`
+  * `ARISTOTLE_SUMMARY.md`
+  * `Designed-Dimensions_consolidated/.DS_Store`
+  * `Designed-Dimensions_consolidated/CHECKSUMS.sha256`
+  * `Designed-Dimensions_consolidated/MANIFEST.txt`
+  * `Designed-Dimensions_consolidated/README.md`
+  * `Designed-Dimensions_consolidated/attack_e_certify.py`
+  * `Designed-Dimensions_consolidated/conjecture_attacks.py`
+  * `Designed-Dimensions_consolidated/fig12_certified.py`
+  * `Designed-Dimensions_consolidated/fig_map_landscape.py`
+  * `Designed-Dimensions_consolidated/golay_leech_certify.py`
+  * `Designed-Dimensions_consolidated/packing-study-src/cover.html`
+  * `Designed-Dimensions_consolidated/packing-study-src/figs/fig1_certified.png`
+  * `Designed-Dimensions_consolidated/packing-study-src/figs/fig1_forbidden_zone.png`
+  * `Designed-Dimensions_consolidated/packing-study-src/figs/fig2_magic_margin.png`
+  * `Designed-Dimensions_consolidated/packing-study-src/figs/fig2_margin_unbounded.png`
+  * `Designed-Dimensions_consolidated/packing-study-src/figs/fig3_noise_balls.png`
+  * `Designed-Dimensions_consolidated/packing-study-src/figs/fig3_shapes.png`
+  * `Designed-Dimensions_consolidated/packing-study-src/figs/fig4_ties.png`
+  * `Designed-Dimensions_consolidated/packing-study-src/figs/fig4_workflow.png`
+  * `Designed-Dimensions_consolidated/packing-study-src/figs/fig5_attacks.png`
+  * `Designed-Dimensions_consolidated/packing-study-src/figs/fig6_constants.png`
+  * `Designed-Dimensions_consolidated/packing-study-src/figs/fig7_filtration.png`
+  * `Designed-Dimensions_consolidated/packing-study-src/figs/fig_map_landscape.png`
+  * `Designed-Dimensions_consolidated/packing-study-src/main.tex`
+  * `Designed-Dimensions_consolidated/packing-study-src/refs-inline.tex`
+  * `Designed-Dimensions_consolidated/packing-study-src/refs.bib`
+  * `Designed-Dimensions_consolidated/packing-study-src/sec-front.tex`
+  * `Designed-Dimensions_consolidated/packing-study-src/sec1-question.tex`
+  * `Designed-Dimensions_consolidated/packing-study-src/sec2-magic.tex`
+  * `Designed-Dimensions_consolidated/packing-study-src/sec2-map.tex`
+  * `Designed-Dimensions_consolidated/packing-study-src/sec3-margin.tex`
+  * `Designed-Dimensions_consolidated/packing-study-src/sec4-designed.tex`
+  * `Designed-Dimensions_consolidated/packing-study-src/sec5-coexist.tex`
+  * `Designed-Dimensions_consolidated/packing-study-src/sec6-computation.tex`
+  * `Designed-Dimensions_consolidated/packing-study-src/sec7-attacks.tex`
+  * `Designed-Dimensions_consolidated/packing-study-src/sec7-conjectures.tex`
+  * `Designed-Dimensions_consolidated/packing-study-src/sec8-programme.tex`
+  * `Designed-Dimensions_consolidated/phantom-hunt/SORTIE3_REPORT.md`
+  * `Designed-Dimensions_consolidated/phantom-hunt/certs/d1_cert.json`
+  * `... and 1042 more`
+* The test that takes I3 (created 8 December 2026, 14 tests):
+  [`src/glm_universal/tests/test_sextet_atlas.py`](../src/glm_universal/tests/test_sextet_atlas.py).
+* The intake record: `source_material/INTAKE.yaml`, id `dimensions_aristotle`.
+
+## 8. The measurement
+
+Taken 8 December 2026 by `tests/test_sextet_atlas.py`, 14 tests, 6.5 s, all passing. The census of §1 is a **reading** of the tree's documents — a search of the closed studies for the package's five headline figures — and not a mark; §8 is the mark.
+
+**What the test does.** It takes the 4,096 codewords and the 759 octads the tree already holds (`substrate.mog`) and nothing else. A tetrad is a C(24,4) four-subset; each lies in exactly five octads (10,626 tetrads, five octads each, checked); the tetrad plus the five complements of those octads is its class, and the classes are discovered, not assumed.
+
+**The four figures.**
+
+* **1,771 classes**, six tetrads each, 6 x 1,771 = 10,626 — the 10,626 four-subsets factor exactly, every tetrad in one class, every class a partition of all 24 coordinates whose 15 pairwise unions are octads.
+* **The octad profile 15 / 384 / 360 for every one of the 1,771 classes**: 15 octads meeting two tetrads in four points each (the 15 pair unions), 384 meeting one tetrad in three points and five in one, 360 meeting four tetrads in two points each. No other profile occurs. The totals are 26,565 / 680,064 / 637,560 of the 759 x 1,771 = 1,344,189 (octad, class) pairs; 680,064 and 637,560 are also the tree's probe grid and its weight-8 content (`DESIGNED_SUBSTRATE_STUDY.md` S2), which is a cross-check the round did not have to construct. Each of the 759 octads is a pair union in exactly **35** classes, so 1,771 x 15 = 759 x 35.
+* **Lemma EIO on 10,626 of 10,626 four-subsets**: for each class and each of its six tetrads, every one of the 62 unions of tetrads answers the same on all six branches — always zero. It is not the self-duality of the code doing the work: the 54,901 even unions are codewords and answer zero, but the **56,672 odd unions are not codewords at all** and answer zero too, so the zero is the even-intersection obstruction the item names.
+* **C23 as 77 orbits of 23**, no fixed class. The tree's coordinate labelling is not cyclic — the item's rotation does not preserve `mog.OCTAD_MASKS`, and a 23-cycle fixing a coordinate is in M24 only if it does — so the action is exhibited on the standard cyclic model of the same code, built in the test from a degree-11 divisor of `x^23+1` (there are exactly two; the smaller is taken). That model is checked to be the same code with the same atlas: 4,096 words, weight enumerator 1, 759, 2,576, 759, 1, doubly even and self-orthogonal, 759 octads, 1,771 classes, the same profile totals, EIO on 10,626 of 10,626. On it the 23-cycle is multiplication by x, an automorphism of order 23, and the orbits of the classes are 77 of size 23. The count cannot be freed by relabelling: a permutation of order 23 has orbits of size 1 and 23 on 24 coordinates, so it cannot preserve a tetrad of four points, so no class is fixed, and 1,771 = 77 x 23.
+
+**The controls.** A **shuffled partition**: 1,000 draws from a fixed seed, each cut into six tetrads. None has all 15 pair unions octads — a sextet is exactly that — so no draw is a class and none reproduces the count; 981 draws have no octad pair union at all and 19 have one, so the (4,4) figure of 15 is out of reach rather than nearly reached. A **wrong parity**: the same six branches, queries along unions of *triads* (each tetrad with its least coordinate dropped, so the union does split tetrads). Those separate the six branches on **10,626 of 10,626**, so EIO separates the two families of query rather than holding of parities in general.
+
+**What this settles, and what it does not.** The atlas is a property of the code the tree holds, re-derived there and not read out of the package; the four figures of I3 are reproduced and no figure had to be adjusted. It does not settle the item's own tests (I1), its Lean (I2), the six-label budget derived rather than measured (I5) or any help the atlas gives an answer (I6), and it does not absorb the item: the record stands at *tested*.

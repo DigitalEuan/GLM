@@ -86,6 +86,10 @@ EXPECTED_VERDICTS = {
     "runtime_orders_two_reals": "holds",
     "runtime_answer_reruns_itself": "holds",
     "runtime_arithmetic_inside_a_describe": "holds",
+    # -- the three faculties, ported from glm_vision_experiments_v14 ------
+    "vision_filter_cuts_before_verifying": "holds",
+    "vision_understand_builds_the_rule": "holds",
+    "vision_cross_domain_names_every_operation": "holds",
 }
 
 
@@ -98,11 +102,12 @@ class TestHarness:
     def test_every_registered_probe_is_declared_here(self):
         assert set(cap.probe_names()) == set(EXPECTED_VERDICTS)
 
-    def test_the_two_probe_files_account_for_every_probe(self):
-        declared = set(cap.ALL_PROBE_NAMES) | set(cap.LANGUAGE_PROBE_NAMES)
+    def test_the_three_probe_files_account_for_every_probe(self):
+        declared = (set(cap.ALL_PROBE_NAMES) | set(cap.LANGUAGE_PROBE_NAMES)
+                    | set(cap.VISION_PROBE_NAMES))
         assert declared == set(cap.probe_names())
         assert (len(cap.ALL_PROBE_NAMES) + len(cap.LANGUAGE_PROBE_NAMES)
-                == len(cap.probe_names()))
+                + len(cap.VISION_PROBE_NAMES) == len(cap.probe_names()))
 
     def test_each_probe_declares_a_known_area_and_expectation(self):
         for name in cap.probe_names():

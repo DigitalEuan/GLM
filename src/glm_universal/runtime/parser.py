@@ -1,5 +1,12 @@
 """``glm_universal.runtime.parser`` -- deterministic semantic query parsing.
 
+*Last altered 6 December 2026 (the exact-arithmetic round: the `dynamics`
+kind -- `is the gradient descent with eta = 2.5 and a = 1 convergent?` --
+reads the domain off its opening and its parameters off the words, carries
+every number as the decimal string it was written as, and takes the question
+before the equation rule, because its `=` signs are arguments rather than a
+chained equality).*
+
 *Last altered 31 October 2026 (repository check: Phase 150's `given` replies
 are carried through with a `nearest` address request again; rule 0 and the
 four lookup kinds `tool`, `corpus`, `study` and `sequence` added, the claim
@@ -96,6 +103,10 @@ KINDS: Tuple[str, ...] = (
     # `tool` (the evaluation's kind since Phase 164), and the owner's `study`
     # and `sequence` kinds.
     "corpus", "tool", "study", "sequence",
+    # 6 December 2026 (the exact-arithmetic round): `dynamics` -- one
+    # discrete decision about one exact dynamical case, read from the words
+    # by `glm_universal.reasoning.dynamics_read`.
+    "dynamics",
     "unknown",
 )
 
@@ -229,6 +240,18 @@ VERBS: Dict[str, str] = {
     "denotes": "meaning", "denotation": "meaning", "refers to": "meaning",
     "ground": "meaning", "grounding": "meaning", "relate": "meaning",
     "same meaning": "meaning",
+    # dynamics -- one discrete decision about one exact dynamical case
+    # (6 December 2026).  The openings are the *domains* the supplied
+    # exact-arithmetic battery runs, not an imperative of this project's own:
+    # `is the gradient descent with eta = 2.5 and a = 1 convergent?` asks the
+    # question the study's §4 poses, and the words before the opening are the
+    # interrogative the question is asked with.  None of them is start-only,
+    # because the domain is a phrase inside a sentence -- `does the logistic
+    # orbit from 0.25 ...` -- rather than a directive that opens one.
+    "gradient descent": "dynamics",
+    "logistic orbit": "dynamics", "logistic map": "dynamics",
+    "diffused field": "dynamics", "telescoping diffusion": "dynamics",
+    "two-strategy replicator": "dynamics", "replicator": "dynamics",
 }
 
 #: Fixed order used to break a cross-domain name collision.  A surface form
@@ -663,7 +686,8 @@ def _verb_hits(lowered: str) -> List[Tuple[int, str, str]]:
     return hits
 
 
-def _match_verb(lowered: str) -> Optional[Tuple[str, str, bool]]:
+def _match_verb(lowered: str, skip: Tuple[str, ...] = (
+        )) -> Optional[Tuple[str, str, bool]]:
     """The governing directive keyword: ``(keyword, kind, at_start)``.
 
     A keyword at position 0 governs the query -- unless it is one of the
@@ -674,6 +698,8 @@ def _match_verb(lowered: str) -> Optional[Tuple[str, str, bool]]:
     """
     hits = [hit for hit in _verb_hits(lowered)
             if hit[1] not in START_ONLY or hit[0] == 0]
+    if skip:
+        hits = [hit for hit in hits if hit[2] not in skip]
     if not hits:
         return None
     idx, keyword, kind = hits[0]
@@ -862,6 +888,91 @@ def _resolve_operands(surfaces: Sequence[str], index: ConceptIndex,
     return tuple(resolved), settled
 
 
+#: The openings the `dynamics` kind reads, and the domain each one names.
+#: The domain is the *case's* -- the same four the supplied battery runs -- so
+#: the parser carries a name this project did not invent.
+DYNAMICS_OPENINGS: Dict[str, str] = {
+    "gradient descent": "gd",
+    "logistic orbit": "logistic", "logistic map": "logistic",
+    "diffused field": "diff", "telescoping diffusion": "diff",
+    "two-strategy replicator": "repl", "replicator": "repl",
+}
+
+#: The words a `dynamics` question decides with.  They are what tells a
+#: decision from a description of the same domain: `what is the logistic map`
+#: names the map and asks for a description, while `does the logistic orbit ...
+#: carry a non-periodicity certificate` asks the decision.  A question with an
+#: opening and none of these words is left to the rules it always had.
+DYNAMICS_DECISIONS: Tuple[str, ...] = (
+    "convergent", "divergent", "marginal", "certificate", "conserved",
+    "absorbing",
+)
+
+#: A decimal written exactly, as the battery writes its inputs.  No exponent
+#: and no fraction is admitted: a case's parameters are decimal strings in the
+#: supplied runner, and every other spelling would be a notation nothing has
+#: checked against that run.
+_DYNAMICS_NUMBER = r"[-+]?\d+(?:\.\d+)?"
+
+
+def _dynamics_number(remainder: str, *labels: str) -> str:
+    """The first number written after one of ``labels``, or the empty string.
+
+    The label is matched as a whole word and the number may be written with or
+    without an ``=``: ``eta = 2.5``, ``eta 2.5`` and ``eta is 2.5`` are the
+    same parameter, and the whole-word boundary is what keeps the article in
+    ``with a = 1`` from being read as the letter ``a`` elsewhere.
+    """
+    for label in labels:
+        hit = re.search(
+            r"(?<![a-z0-9_])" + label + r"(?![a-z0-9_])\s*(?:=|:|is)?\s*("
+            + _DYNAMICS_NUMBER + r")",
+            remainder, flags=re.IGNORECASE)
+        if hit is not None:
+            return hit.group(1)
+    return ""
+
+
+def _dynamics_options(domain: str, remainder: str) -> Dict[str, str]:
+    """The parameters a dynamics question writes, as the strings it wrote.
+
+    Nothing is converted here: the solver reads each string as a rational, so
+    the number the engine steps is the number the question gave (D7).  A
+    parameter the question omits is left out rather than defaulted, and the
+    solver refuses the question naming what it is missing.
+    """
+    out: Dict[str, str] = {}
+    if domain == "gd":
+        #  `c` is not read: the regime is decided by `1 - eta*a` alone, so a
+        #  question's `c` would change no answer and the case starts at 0.
+        for name in ("eta", "a"):
+            value = _dynamics_number(remainder, name)
+            if value:
+                out[name] = value
+    elif domain == "logistic":
+        #  `rate` is admitted beside `r` because the letter is hard to write
+        #  in a sentence -- and because a question that spells its parameters
+        #  out needs no `=` at all, which keeps it out of the equation rule's
+        #  way rather than relying on rule 2c to rescue it.
+        rate = _dynamics_number(remainder, "r", "rate")
+        start = _dynamics_number(remainder, "from", "x0")
+        if rate:
+            out["r"] = rate
+        if start:
+            out["x0"] = start
+    elif domain == "repl":
+        matrix = re.search(
+            r"\[\[\s*" + _DYNAMICS_NUMBER + r"\s*,\s*" + _DYNAMICS_NUMBER
+            + r"\s*\]\s*,\s*\[\s*" + _DYNAMICS_NUMBER + r"\s*,\s*"
+            + _DYNAMICS_NUMBER + r"\s*\]\]", remainder)
+        start = _dynamics_number(remainder, "from", "x0")
+        if matrix is not None:
+            out["matrix"] = re.sub(r"\s+", "", matrix.group(0))
+        if start:
+            out["x0"] = start
+    return out
+
+
 def parse_query(text: str, index: Optional[ConceptIndex] = None,
                 domain: Optional[str] = None) -> Query:
     """Parse one query string into a typed :class:`Query`.
@@ -934,6 +1045,34 @@ def parse_query(text: str, index: Optional[ConceptIndex] = None,
     # -- rule 2 and 4: directive keywords -----------------------------------
     verb = _match_verb(lowered)
     equals = _top_level_equals(cleaned)
+
+    if verb is not None and verb[1] == "dynamics" \
+            and not any(word in lowered for word in DYNAMICS_DECISIONS):
+        #  The opening alone does not claim the question: `what is the
+        #  logistic map` names a studied map and asks for a description, so
+        #  the dynamics opening is set aside and every other rule reads the
+        #  text as it did before the kind existed.
+        verb = _match_verb(lowered, skip=("dynamics",))
+
+    if verb is not None and verb[1] == "dynamics":
+        # -- rule 2c: a decision about an exact dynamical case (6 December
+        # 2026) ----------------------------------------------------------
+        # `is the gradient descent with eta = 2.5 and a = 1 convergent?`
+        # writes two `=` signs, and rule 3 would read them as one chained
+        # equality and refuse the question as malformed.  A dynamics opening
+        # is a *domain phrase inside a sentence*, and its `=` signs are the
+        # arguments it is asked about, so the kind takes the question before
+        # the equation rule -- the precedence a leading directive already
+        # has.
+        #
+        # The precedence is claimed only when a *decision word* is present as
+        # well, because the openings are also ordinary noun phrases of this
+        # repository: `what is the logistic map` names a studied map and asks
+        # for a description, not for a certificate, and without this guard it
+        # would be answered as a dynamics question and refused.  A question
+        # that names a domain and no decision keeps every other rule it had.
+        return _build_keyword_query(text, cleaned, lowered, verb, index,
+                                    domain, trace, rule="keyword")
 
     if verb is not None and verb[2] and verb[1] != "verify":
         # A leading directive that is not 'verify' takes precedence over an
@@ -1424,6 +1563,27 @@ def _build_keyword_query(text: str, cleaned: str, lowered: str,
         # only turns the result into a `Query`.  Nothing here knows what a
         # coordinate, a measure word or a task is.
         return _described_query(text, cleaned, kind, domain, trace, rule)
+
+    if kind == "dynamics":
+        # 'is the gradient descent with eta = 2.5 and a = 1 convergent,
+        # divergent or marginal?' -- one discrete decision about one exact
+        # dynamical case (6 December 2026).  The opening names the domain and
+        # the rest of the question gives the parameters, carried through as
+        # the decimal strings they were written as; the solver builds the case
+        # in the supplied battery's own record shape and asks the engine, so
+        # the kind computes the decision rather than looking it up
+        # (`glm_universal.reasoning.dynamics_read`).
+        dynamics_domain = DYNAMICS_OPENINGS[keyword]
+        options["domain"] = dynamics_domain
+        found = _dynamics_options(dynamics_domain, remainder)
+        options.update(found)
+        trace.append(
+            f"dynamics: the {keyword!r} opening names the "
+            f"{dynamics_domain!r} domain; parameters {found!r} carried as "
+            f"written, and a missing one is the solver's boundary")
+        return Query(raw=text, normalised=cleaned, kind="dynamics",
+                     domain=dynamics_domain, operands=(), options=options,
+                     rule=rule, trace=tuple(trace))
 
     if kind == "field":
         # 'field atomic_weight_u of carbon' -- one field of one row -- and

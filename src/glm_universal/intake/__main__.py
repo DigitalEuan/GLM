@@ -6,9 +6,17 @@
     python3 -m glm_universal.intake check
     python3 -m glm_universal.intake show cent_compiler_v12
     python3 -m glm_universal.intake register source_material/new_note.md --kind "concept note"
+    python3 -m glm_universal.intake adopt new_note --kind "concept note" --offers "an idea"
     python3 -m glm_universal.intake scaffold new_note
     python3 -m glm_universal.intake advance new_note tested
     python3 -m glm_universal.intake retest cent_compiler_v12 --stale
+    python3 -m glm_universal.intake lean-none dimension_ladder --study DIMENSION_LADDER_STUDY \
+        --why "the note states no finite claim to prove"
+    python3 -m glm_universal.intake use dimension_ladder --command \
+        "python3 -m glm_universal.tools dimension-ladder --selftest" \
+        --shows "the ladder's checks hold when the GLM runs them"
+    python3 -m glm_universal.intake lean-defer some_item --decision "Lean is the final check" \
+        --why "no toolchain in this session; the build comes before the result is trusted"
     python3 -m glm_universal.intake accept new_note --criterion "..." --result "..." --mark S1
     python3 -m glm_universal.intake provisional new_note --decision "..." --wheel W99
     python3 -m glm_universal.intake absorb-staged cent_compiler_v12
@@ -20,6 +28,18 @@
 ``check`` exits 1 when the ledger and the folders disagree or a record claims
 a stage without its evidence; ``advance``, ``provisional`` and
 ``absorb-staged`` exit 1 when the gate refuses.
+
+*Last altered 5 December 2026 (the adopt round): ``adopt [item ...]``, the
+record of an item already filed in ``ToDo/`` with none in the ledger (no file
+is moved; ``--kind`` and ``--offers`` describe one item).
+
+*Last altered 5 December 2026 (Phase 194): ``use <id> --command ... --shows ...``,
+the GLM-use record an absorption is measured by (it runs the command and keeps
+the result); ``lean-defer <id> --decision ... --why ...``, the owner's decision
+that the Lean check comes at the end of the line, so the two Lean stages no
+longer hold the item back.*
+
+*Last altered 5 December 2026 (the intake round): ``lean-none <id> --study ... --why ...``, the record of an item that owes no Lean file.*
 
 *Last altered 31 October 2026: ``absorb-staged``; it and ``advance`` run the
 named tests again where their results are not current (``--no-run`` checks
@@ -97,9 +117,45 @@ def _cmd_register(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_adopt(args: argparse.Namespace) -> int:
+    recs = actions.adopt(args.items, kind=args.kind, offers=args.offers)
+    if not recs:
+        print("no unrecorded item under ToDo/; nothing to adopt")
+        return 0
+    for rec in recs:
+        print(f"adopted {rec['id']} at {rec['path']} (stage received); next: {rec['next_step']}")
+    return 0
+
+
 def _cmd_scaffold(args: argparse.Namespace) -> int:
     md, yml = actions.scaffold(args.id, study_id=args.study)
     print(f"drafted {md}\n        {yml}")
+    return 0
+
+
+def _cmd_lean_none(args: argparse.Namespace) -> int:
+    rec = actions.lean_none(args.id, args.study, args.why)
+    entry = rec["lean_not_owed"]
+    print(f"{args.id}: owes no Lean ({entry['study']}, {entry['date']}) -- "
+          "the Lean stages pass as owed nothing")
+    return 0
+
+
+def _cmd_use(args: argparse.Namespace) -> int:
+    rec = actions.record_use(args.id, args.command, args.shows, timeout=args.timeout)
+    entry = rec["glm_use"]
+    print(f"{args.id}: GLM use {entry['status']} ({entry['date']}) -- {entry['shows']}")
+    if entry.get("output"):
+        print(f"  {entry['output']}")
+    return 0
+
+
+def _cmd_lean_defer(args: argparse.Namespace) -> int:
+    rec = actions.lean_defer(args.id, args.decision, args.why)
+    entry = rec["lean_deferred"]
+    print(f"{args.id}: Lean check deferred to the end of the line "
+          f"({entry['date']}) -- {entry['why']}")
+    print("  the two Lean stages are passed over; the intake says the check is outstanding")
     return 0
 
 
@@ -250,10 +306,47 @@ def main(argv: Optional[List[str]] = None) -> int:
     g.add_argument("--move", action="store_true", help="move even an outside item")
     p.set_defaults(fn=_cmd_register)
 
+    p = sub.add_parser("adopt", help="give records at received to items already filed in ToDo/")
+    p.add_argument("items", nargs="*",
+                   help="the filed items (default: every one the ledger does not name)")
+    p.add_argument("--kind", choices=KINDS, help="the kind of the one item named")
+    p.add_argument("--offers", help="what the one item named claims or offers")
+    p.set_defaults(fn=_cmd_adopt)
+
     p = sub.add_parser("scaffold", help="draft studies/<ID>_STUDY.md + .yaml for an item")
     p.add_argument("id")
     p.add_argument("--study", help="the study id (default <ID>_STUDY)")
     p.set_defaults(fn=_cmd_scaffold)
+
+    p = sub.add_parser(
+        "lean-none",
+        help="record that an item owes no Lean file (its study, why, date)")
+    p.add_argument("id")
+    p.add_argument("--study", required=True,
+                   help="the closed study whose Lean obligations section says none is owed")
+    p.add_argument("--why", required=True,
+                   help="why the item states no finite claim to prove")
+    p.set_defaults(fn=_cmd_lean_none)
+
+    p = sub.add_parser(
+        "use",
+        help="run the command that reaches the item through the GLM and record what it gives")
+    p.add_argument("id")
+    p.add_argument("--command", required=True,
+                   help="the command, run in the repository with src on the path")
+    p.add_argument("--shows", required=True,
+                   help="what the run was meant to show (the gain, in one line)")
+    p.add_argument("--timeout", type=int, default=600, help="seconds")
+    p.set_defaults(fn=_cmd_use)
+
+    p = sub.add_parser(
+        "lean-defer",
+        help="defer an item's Lean check to the end of the line (the owner's decision)")
+    p.add_argument("id")
+    p.add_argument("--decision", required=True,
+                   help="the decision to defer, in the owner's words")
+    p.add_argument("--why", required=True, help="why the check comes later")
+    p.set_defaults(fn=_cmd_lean_defer)
 
     p = sub.add_parser("advance", help="move an item on, after its gate passes")
     p.add_argument("id")

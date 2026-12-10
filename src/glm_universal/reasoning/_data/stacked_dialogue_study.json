@@ -39,12 +39,12 @@
  },
  "S5": {
   "read": [],
-  "tried": 4977
+  "tried": 5145
  },
  "lean": {
   "declared": 16,
   "file": "RequestProject/GLM/StackedDialogue.lean",
-  "held": true,
+  "held": false,
   "met": true,
   "sorry": 0,
   "theorems": 16
@@ -61,7 +61,7 @@
  },
  "met": 8,
  "pairs": 21,
- "source_digest": "37c68a3efb51ec60ec199da505a8ad5341472f85871e95e722cf2da8584bf0fb",
+ "source_digest": "8a4418f784a8cb6edfeb98fad8e88e3974698f5284c4d5c5715759ee02b17b28",
  "taken": 8,
  "ties": 21
 }

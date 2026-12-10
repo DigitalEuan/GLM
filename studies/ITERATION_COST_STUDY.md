@@ -6,11 +6,18 @@
 
 **Verdict.** Most of the cost was work repeated on things that had not moved, and a cache keyed on what it is derived from does not repeat it.
 
-**Deciding figure.** Rebuilding both address books from nothing decodes <!--figure:rebuild-decodes-from-nothing-->22,360<!--/figure--> vectors and against the stored books decodes <!--figure:rebuild-decodes-now-->0<!--/figure-->; the planner's report is taken once per change instead of <!--figure:planner-reports-per-check-->5<!--/figure--> times per check.
+*Altered 10 December 2026 (the blast-radius rows carry the counts measured after
+the round's own test files: 287 units, 431 Lean files).*
+
+**Deciding figure.** Rebuilding both address books from nothing decodes <!--figure:rebuild-decodes-from-nothing-->23,356<!--/figure--> vectors and against the stored books decodes <!--figure:rebuild-decodes-now-->0<!--/figure-->; the planner's report is taken once per change instead of <!--figure:planner-reports-per-check-->5<!--/figure--> times per check.
 
 **Recomputed by.** `glm_universal.corpus.cost.cost_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+*Last altered 7 December 2026 (the §5e repair: the answering path requires the session it measures against instead of building one, so `field_surface.py`, `probe_oracle.py` and `coordinate_order.py` carry 1, 1 and 12 Lean files where they carried all 429; §5a re-measured -- median 229, worst 238, 229 units taking the whole development -- and `RECORDED_MEDIAN_EXCESS` re-recorded at 101; §5l closed with the mechanism).*
+
+*Last altered 7 December 2026 (§5a table re-measured: 272 units, 424 Lean file names, a median of 236 and 236 units taking the whole development; §5l extended; `RECORDED_MEDIAN_EXCESS` re-recorded at 108).*
 
 *Last altered 1 November 2026 (Phase 186: §5a table re-measured after five test files and four Lean files were added; §5l extended). Earlier, 31 October 2026 (repository check: §5a table re-measured, again after the wheels' test files were staged and a third time after they returned with the provisional wheels, and §5l added; 10 links repointed to where the files now live after the October 2026 reorganisation — the package under `src/glm_universal/`; the text is unchanged; its run commands now start from the repository root (`PYTHONPATH=src`).)*
 
@@ -75,8 +82,8 @@ nothing.
 <!-- generated: cost-addresses -->
 | book | units | decodes from nothing | decodes now | reused |
 |---|---|---|---|---|
-| Lean declarations | 9,604 | 17,205 | 0 | 19,208 |
-| corpus sections | 2,791 | 5,155 | 0 | 5,582 |
+| Lean declarations | 9,845 | 17,850 | 0 | 19,690 |
+| corpus sections | 2,977 | 5,506 | 0 | 5,954 |
 
 Reuse is checked, not assumed: each rebuild re-decodes a sample of the answers it reused and reports any that moved (4 sampled in the declaration book, 4 in the document book, none moved).
 <!-- end generated -->
@@ -95,10 +102,12 @@ nothing and requiring the two books to be equal byte for byte.
 | reading | value |
 |---|---|
 | blocks quoting the report | 5 |
-| evaluation cases per report | 237 |
+| evaluation cases per report | 245 |
 | reports taken per check, before | 5 |
-| reports taken per check, now | 0 |
-| stored report | fresh |
+| reports taken per check, now, planner unchanged | 0 |
+| reports taken per check, now, planner changed | 1 |
+
+The store's own verdict is deliberately not quoted here: a block that quoted it would move whenever the store did, and the store moves with the documents that quote it.
 
 The store is keyed on the import closure of `glm_universal.sandbox.planner` -- the code the report is derived from, and not the documents that quote it -- so a documentation round does not re-take it and a change to the planner does.
 <!-- end generated -->
@@ -124,7 +133,7 @@ works for tables and not for a sentence, and the sentences were where the drift
 lived. The block mechanism is now available at the size of a phrase:
 
 ```markdown
-the suite is <!--figure:test-files-->264 test files<!--/figure--> today
+the suite is <!--figure:test-files-->287 test files<!--/figure--> today
 ```
 
 The markers are HTML comments, so a reader sees only the number. `--refresh`
@@ -187,18 +196,22 @@ Measured over the suite, by `glm_universal.corpus.cost.lean_blast_radius`:
 
 | | |
 |---|---|
-| test units in the suite | 260 |
-| Lean files | 418 |
-| units an edit to *any* Lean file used to make stale | 247 |
-| units one Lean file makes stale now, median | 147 |
-| units the worst single Lean file makes stale | 231 |
-| units that read the tree with a glob, so are stale whenever it moves | 147 |
+| test units in the suite | 287 |
+| Lean files | 431 |
+| units an edit to *any* Lean file used to make stale | 265 |
+| units one Lean file makes stale now, median | 232 |
+| units the worst single Lean file makes stale | 245 |
+| units that read the tree with a glob, so are stale whenever it moves | 232 |
 
 *Re-measured 31 October 2026, after the October 2026 reorganisation, again
 after the new wheels' three test files were staged in their intake items,
 and a third time after they came back with the wheels, installed
-provisionally (§5l); and on 1 November 2026, after Phase 186 added five test
-files and four Lean files (§5l, last paragraph).
+provisionally (§5l); on 1 November 2026, after Phase 186 added five test
+files and four Lean files; and on 7 December 2026, after the rounds from Phase
+187 to the spatial-arithmetic study added twelve test files and six Lean file
+names (§5l, that paragraph); and once more the same day, after the §5e repair
+that took the answering path off the runtime -- median 229, worst single file
+238, 229 units taking the whole development (§5l, closing paragraph).
 The table had last been re-measured at Phase 136 (186 units, 210 Lean
 files, median 82, glob row 82); the phase-by-phase account below runs to
 that point and is kept as the record it is.*
@@ -965,6 +978,56 @@ now 24 (147 against half of 247, 123), and `tests/test_corpus.py` records it
 (`RECORDED_MEDIAN_EXCESS = 24`). The cause is the one §5k names, and the cut
 that would retire it is unchanged.
 
+Re-measured on 7 December 2026, after the rounds from Phase 187 to the
+spatial-arithmetic study added twelve test files and six Lean file names:
+272 units, 424 Lean file names, 257 units naming any Lean file, a median of
+236, a worst single file of 243 and 236 units taking the whole development.
+The mechanism is the one §5k names, and it is now the dominant one: the
+`*.lean` walk lives in `reasoning/lean_tree.py`, the one module that keeps it
+(its header says so), which 221 of the 272 units reach, while the ledger's own
+resolution of a `*.lean` token still sits in `signoff/rules.py`, which is in
+all 272 closures. The excess over the half-line is now 108 (236 against half
+of 257, 128): the median is one short of the any-Lean-file row, because almost
+every unit that cites a Lean file now takes every one of them.
+`tests/test_corpus.py` records the excess (`RECORDED_MEDIAN_EXCESS = 108`)
+rather than hiding it, and the property the row is evidence for still holds —
+21 units name a Lean file without carrying the whole development. The cut that
+would retire the line is unchanged: serve the router's two Lean lookups from
+the stored book, and keep the ledger's tree walk out of the closures that only
+use a derived store.
+
+Later the same day the §5e repair moved the answering path off the runtime.
+The three modules the rule names -- `reasoning/field_surface.py`,
+`reasoning/probe_oracle.py` and `reasoning/coordinate_order.py` -- each carried
+all 429 Lean files, and the cause was not in them: each measures against a
+`GeometricSession`, and every measurement module built one itself
+(`if session is None: ... GeometricSession()`). A module that builds a session
+names `runtime.session`,
+which names the eleven report families, which name
+`reasoning/lean_address.py` and the corpus; so a field-surface measurement
+carried the Lean tree. The session is now required, not defaulted:
+`run_probe`, `vocabulary_experiment`, `blockers_report`, `measure`,
+`oracle_report`, `translate`, `surface_report`, `comparison_report`,
+`conversion_report` and `extremum_report` all take it, and the code that
+builds one is the caller -- `tools`, `corpus.render`,
+`reasoning/blockers_live.py` (the blockers study's live entry points, split
+out so `blockers.py` names no runtime) and the runtime's own `ask`. Two other
+imports held the runtime in the same closures and were fixed with it:
+`runtime/__init__.py` imported `parser`, `session` and `tct_engine` eagerly,
+so importing `runtime.fields` loaded the session -- it now loads them on first
+use (PEP 562), and `ask` lives in `runtime/ask.py`; and `language/build.py`
+read the task-name tuple out of `runtime.session`, which the parser reaches,
+so the tuple now has one definition in `constants.TASKS` (D21).
+
+Measured after the repair, the three modules carry 1, 1 and 12 Lean files of
+the 429. The table's median is 229 (from 236), the worst single file 238
+(from 243), and 229 units still take the whole development: the excess over
+the half-line is 101 (229 against half of 257, 128), and
+`tests/test_corpus.py` records it (`RECORDED_MEDIAN_EXCESS = 101`). What still
+takes the whole development is the ledger itself: `signoff/rules.py` resolves
+a bare `.lean` token to all of it, and the sign-off package is in every unit's
+closure. That cut is unchanged, and it is still a To-Do line.
+
 ## 6. What this does not establish
 
 It does not make anything faster that was not repetition. The measurement cache
@@ -985,5 +1048,5 @@ that pays for it, with the storage, loading, digesting and rebuilding of the
 table counted on the table's side rather than assumed away.
 
 <!-- generated: cost-tier -->
-**Rebuilding both address books from nothing decodes 22,360 vectors; rebuilding them against the stored books decodes 0.**  The planner's report, one pass over 237 evaluation cases, is quoted by 5 generated blocks and is now taken 0 times per check instead of 5.  589 figures inside sentences, across 32 documents, are emitted rather than typed.
+**Rebuilding both address books from nothing decodes 23,356 vectors; rebuilding them against the stored books decodes 0.**  The planner's report, one pass over 245 evaluation cases, is quoted by 5 generated blocks and is now taken once per change to that code rather than 5 times per check.  589 figures inside sentences, across 32 documents, are emitted rather than typed.
 <!-- end generated -->

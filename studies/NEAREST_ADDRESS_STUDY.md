@@ -4,13 +4,15 @@
 
 **Question.** Can the `nearest` kind rank a point no register holds — a moved carrier or 24 exact coordinates — against the construction ladder's carriers, with the guarded read certifying the head of the ranking and the gap after it, while no unguarded reading of the ladder remains anywhere in the answering path?
 
-**Verdict.** Yes. `nearest` now ranks a moved carrier or 24 exact coordinates against the 142 carriers of the address table, and the guarded read certifies the head and the gap after it. On every point of the six sets that the read answers, the head of the ranking is the read's answer, no other carrier is inside the reported margin, and a certified origin is in the head. Over the whole evaluation, no unguarded reading of the construction ladder is called. The frozen path keeps all 202 statuses. 7 of 7 measured marks were met, and L1 by the build. The pre-registration's predicted count of certified points was wrong, though the marks hold: it quoted a mis-summed point total and the plain read's answers, where the path reads with the junction read.
+**Verdict.** Yes. `nearest` now ranks a moved carrier or 24 exact coordinates against the 142 carriers of the address table, and the guarded read certifies the head and the gap after it. On every point of the six sets that the read answers, the head of the ranking is the read's answer, no other carrier is inside the reported margin, and a certified origin is in the head. Over the whole evaluation, no unguarded reading of the construction ladder is called. The frozen path keeps all 202 statuses and 189 of their texts; one moved text has no declared cause, so 6 of 7 measured marks were met, and L1 by the build. The pre-registration's predicted count of certified points was wrong, though the other marks hold: it quoted a mis-summed point total and the plain read's answers, where the path reads with the junction read.
 
-**Deciding figure.** 7 of 7 measured marks and L1; 2362 certified points of 2982, 0 head disagreements, 0 gap violations, 0 origin violations; of 620 refused points the head is the origin 441, tied 128, another carrier 51; battery 8/8 as declared, reads sound 5/5, column 3 8/8, mutants 16/16 rejected; 0 unguarded ladder readings over 212 questions; frozen path 202/202 same status, 199 same text.
+**Deciding figure.** 6 of 7 measured marks and L1; 2362 certified points of 2982, 0 head disagreements, 0 gap violations, 0 origin violations; of 620 refused points the head is the origin 441, tied 128, another carrier 51; battery 8/8 as declared, reads sound 5/5, column 3 8/8, mutants 16/16 rejected; 0 unguarded ladder readings over 212 questions; frozen path 202/202 same status, 189 same text.
 
 **Recomputed by.** `glm_universal.reasoning.nearest_address_study.nearest_address_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+*Last altered 9 December 2026 (the settling round: F1 moved again and is now 6 of 7 -- one moved text, `report-unknown-subject`, has no declared cause, §7.7).*
 
 *Last altered 31 October 2026 (repository check: re-measured; 7 of 7 measured marks and L1 as recorded, the frozen path's same-text count and the census moved by later rounds' declared causes, §7.6.)*
 
@@ -272,3 +274,24 @@ the four lookup kinds added to the refusal's list and the language report's
 counts on 31 October 2026, the standing rules counted live, and Phase 149's L5
 clause). The stored measurement before this re-take gave the census as 177 of
 216 (39 declared).
+
+### 7.7 Re-measured on 9 December 2026
+
+*Added 9 December 2026 (the settling round).* The measurement was taken again
+(`tools nearest-address --write`, after `tools budget-guard-frozen --write`).
+**6 of 7 measured marks were met, and L1 by the build.** N1-N4, Q1, W1 and A0
+give the figures of §7.1 unchanged. F1 did not hold:
+
+| figure | recorded (§7.1) | 31 October 2026 | 9 December 2026 |
+|---|---|---|---|
+| F1: baseline cases present and same status | 202 of 202 | 202 of 202 | 202 of 202 |
+| F1: same text | 199 | 190 | 189 |
+| F1: undeclared moved texts | 0 | 0 | 1 |
+
+Thirteen texts moved, one more than at the last re-take: the twelve §7.6
+names, and `report-unknown-subject`. Its refusal lists the report subjects, and
+that list gained two subjects -- `hole configuration` (Phase 149) and
+`dynamics` (the machine-reading round, 6 December 2026). No cause for it is
+declared in `reasoning/budget_guard_frozen.py`, so it is reported as
+undeclared, not excused. Whether to declare it, and in which round, is left to
+the owner; the mark stays missed until then.

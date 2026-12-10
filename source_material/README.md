@@ -1,6 +1,16 @@
 # source_material — the GLM's intake
 
 *Created 31 October 2026 (repository check; directive D22).*
+*Last altered 6 December 2026 (the §8 measurement): `exact_arithmetic_study`'s help is measured (`reasoning/exact_arithmetic_study.py`): on its nine decisions the exact route certifies 9 of 9 and is wrong on none, the binary64 control is right once and the GLM answers 0 of 9, so all three bars fixed in its §3 are met; only the owner's build (I2) is owed before the absorption.*
+
+*Last altered 6 December 2026 (the Lean round): `exact_arithmetic_study`'s six claims are written in `RequestProject/GLM/ExactArithmetic.lean` and pass the static check, so the record stands at *Lean written*; only the owner's build and the measurement of its help are owed.*
+
+*Last altered 6 December 2026: `exact_arithmetic_study`'s pre-registration is written in `studies/EXACT_ARITHMETIC_STUDY.md` and its two supplied scripts are named as its tests and pass, so the record stands at *tested* (see `ToDo/README.md` for the snapshot).*
+
+*Last altered 5 December 2026 (the adopt round): `adopt [<item> ...]` -- an item already filed in `ToDo/` with no record gets one at *received* from the tool, nothing moved or copied, so the record is never written into the ledger by hand; the nine Phase 194 records were re-created through it, and `exact_arithmetic_study` was triaged and its study scaffolded.*
+
+*Last altered 5 December 2026 (Phase 194): `lean-defer` -- the owner's decision that an item's named Lean files are checked at the end of the line, so the two Lean stages are passed over and the check is still reported as outstanding (`lean_deferred`); and `use` -- the GLM-use record a promotion to *absorbed* now requires: the command that reaches the item through the GLM, run by the intake and stored with its result (`glm_use`).*
+
 *Last altered 16 November 2026: `defer-lean` -- an item's written and statically checked Lean files may be carried past *Lean verified* while no toolchain is available, marked `lean_owed` until `confirm-build` records the build.*
 
 *Last altered 1 November 2026: absorption ahead of the build (`absorb-ahead`, `confirm-build`) by the owner's decision, and where things stand after three items were absorbed that way. Before that, 31 October 2026: the Lean written / Lean verified stages, the build-record gate, staged code and `absorb-staged`; the study gate's synchronised manifest, current test results (fingerprints, `retest`), the finished measurement and its acceptance decision (`accept`), the test runner where pytest is absent; the snapshot re-taken; then the provisional install by the owner's decision (`provisional`, the register of provisional wheels), and the fallback runner's setup and teardown hooks; test-result details written in the intake's own words.*
@@ -30,6 +40,18 @@ Every command below runs from the repository root with `PYTHONPATH=src`.
    PYTHONPATH=src python3 -m glm_universal.intake register source_material/<item> --kind "concept note" --offers "..."
    ```
 
+   An item already filed in `ToDo/` with no record (filed by hand, or supplied
+   before the ledger named it) is recorded the same way, by the tool and with
+   nothing moved:
+
+   ```
+   PYTHONPATH=src python3 -m glm_universal.intake adopt <item> --kind "concept note" --offers "..."
+   ```
+
+   With no item named it adopts every filed item the ledger does not name;
+   `--kind` and `--offers` describe one item. `intake check` reports a filed
+   item with no record, and this is the command that fixes it.
+
 3. Follow the item along its line with the commands below. `python3 -m
    glm_universal.intake status` shows where everything stands, and `python3 -m
    glm_universal.intake show <id>` shows one record, its gaps and what its next
@@ -39,14 +61,14 @@ Every command below runs from the repository root with `PYTHONPATH=src`.
 
 | stage | the gate (evidence that must exist) | how it is reached |
 |---|---|---|
-| received | the item is in `ToDo/` and has a record | `register <path>` |
+| received | the item is in `ToDo/` and has a record | `register <path>`, or `adopt <item>` for an item already filed in `ToDo/` (nothing moved) |
 | triaged | its kind, what it claims or offers, and a next step are written | edit the record, then `advance <id> triaged` |
 | study drafted | every named study is a usable pair: `studies/<ID>.md` with a Tier-0 block, and `studies/<ID>.yaml`, a manifest that validates against `glm-study-manifest/v1`, names the same id and states the same question, verdict and deciding figure as the `.md` | `scaffold <id>` drafts one in the house shape (Tier 0, questions, marks declared before the code, Lean obligations); after editing the `.md`, `python3 -m glm_universal.corpus.study_manifest --sync` brings the `.yaml` back in step |
 | tested | every named test exists and its last recorded result is a pass; on any promotion the pass must also have been taken against the code as it now stands (see *Current test results*) | `advance <id> tested` runs the named tests and records dated, fingerprinted results |
 | Lean written | every named Lean file is in the build tree and imported by `AxiomAuditAll.lean`, and `python3 -m glm_universal.lean_check` passes (a static check, not a build) | `advance <id> lean_written` |
 | Lean verified | the owner's build record `scripts/logs/lean_build_evidence.json` — written by `scripts/rebuild_lean.sh` only when its static check, `lake build` (with the axiom audit) and `sorry` scan all pass — has the same toolchain and Mathlib pins, its audit imported each named file, and each named file **and every file it imports** is byte for byte the file that was built | `advance <id> lean_verified` after `scripts/rebuild_lean.sh` passes; the record's date is written into the item's `lean_build` |
 | measured | the study named first in `measured` passes the study gate and is **finished** — no draft text left (`TO WRITE`, the scaffold's draft verdict or figure), a deciding figure that is a measurement, manifest status `closed` (`open` is unanswered; `negative` means close the item instead) — and the record's `acceptance` decides it against the study's own declared criterion: `criterion` and `result` each quoted from the study, `marks` naming met marks that carry the help (required when the study declares marks; a missed mark refuses), and `decision: accept` | `accept <id> --criterion "..." --result "..." --mark M1 ...` writes the acceptance (refused unless it would pass this gate), then `advance <id> measured` (the build record is read again) |
-| absorbed | no file left in `staged/` and no part left `provisional`; the modules it became exist and have tests; filed in `done/` | `advance <id> absorbed` (every named test is run again first, the build record is read again, the staged files installed, provisional parts confirmed and their register entry removed, the gate held against the installed package and the install undone if it fails) |
+| absorbed | no file left in `staged/` and no part left `provisional`; the modules it became exist, have tests, and are reached by the GLM; `glm_use` records the command that reaches them and what the run showed; filed in `done/` | `advance <id> absorbed` (every named test is run again first, the build record is read again, the staged files installed, provisional parts confirmed and their register entry removed, the gate held against the installed package and the install undone if it fails) |
 | closed | finished without absorption: a reason, and evidence that exists; filed in `done/` | `close <id> --reason "..." --evidence <STUDY or path>` |
 
 The evidence accumulates: an item at *tested* must also satisfy *triaged* and
@@ -157,6 +179,46 @@ standalone check, and files the item in `done/` when no part is left open
 The register keeps the item, now as *absorbed ahead of the build*, so every
 answer that rests on it still says that the owner's build has to confirm its
 Lean files.
+
+### Lean as the final check, and absorption measured on the machine
+
+The owner, 5 December 2026: *"Lean can be viewed as a final check (before
+real-world testing/observation) - let's not let it hold up this system and
+repository from development"*, and *"the absorb process should involve testing
+using the GLM system to see if it can be used to increase reasoning function/
+scope or general operations improvements; if the absorb is successful it should
+become an available function for the GLM and its data properly stored"*.
+
+**The check moves to the end of the line.** An item whose Lean files are
+written but not built need not wait for a toolchain:
+
+```
+PYTHONPATH=src python3 -m glm_universal.intake lean-defer <id> \
+    --decision "Lean is the final check" --why "no toolchain in this session"
+```
+
+records `lean_deferred` -- the decision, the day and why. `advance` and
+`evidence_problems` then pass the two Lean stages over (`gates.skips_lean`),
+the deferral itself is what the ledger holds, and `intake check` prints it as
+outstanding until `confirm-build <id>` records the build. An item that names
+no Lean file does not defer anything: that is `lean-none` (`lean_not_owed`),
+against its closed study.
+
+**An absorption is measured on the GLM.**
+
+```
+PYTHONPATH=src python3 -m glm_universal.intake use <id> \
+    --command '.venv/bin/python src/GLM.py -q "what is the record sphere packing in dimension 8"' \
+    --shows "the answering path answers the E8 rung as tool dimension ladder 8"
+```
+
+runs the command in the repository with `src` on the path and stores its exit
+status, its last line of output, the day and what the run was meant to show
+(`glm_use`). A run that does not pass is recorded and then refused, so the
+record says what happened either way, and a promotion to *absorbed* requires
+the entry (`gates.glm_use_problems`). A record absorbed before the gate
+existed is named by `intake check` as a note, because its absorption cannot be
+re-measured after the fact.
 
 ### When the build cannot be run for a while (`defer-lean`)
 

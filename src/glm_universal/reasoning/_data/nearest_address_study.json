@@ -36,6 +36,10 @@
     "id": "report-generated"
    },
    {
+    "cause": "undeclared",
+    "id": "report-unknown-subject"
+   },
+   {
     "cause": "Phases 147-148 and 31 October 2026: the language report counts the query kinds (25 at the baseline, 30 now) and the evaluation questions of the undescribed kinds (182 at the baseline, 207 now), which gain the new kinds and the new cases",
     "id": "report-language"
    },
@@ -58,19 +62,21 @@
   ],
   "present": 202,
   "same_status": 202,
-  "same_text": 190,
-  "undeclared": []
+  "same_text": 189,
+  "undeclared": [
+   "report-unknown-subject"
+  ]
  },
  "marks": {
   "A0": true,
-  "F1": true,
+  "F1": false,
   "N1": true,
   "N2": true,
   "N3": true,
   "Q1": true,
   "W1": true
  },
- "met": 7,
+ "met": 6,
  "questions": {
   "answered": 8,
   "as_declared": 8,
@@ -359,7 +365,7 @@
    "refused_head_tied": 128
   }
  },
- "source_digest": "94efa9337d59d2bf4fd61e1f10d11b973f3184e1333af240f888a0c49633eecd",
+ "source_digest": "ae60c288ac4f90517a00587ae2d350a511b92f7bcc3ae73355616294f64fc605",
  "taken": 7,
  "wiring": {
   "census": {
@@ -380,6 +386,7 @@
     "document_tree",
     "evidence_in_use_study",
     "evidence_model_study",
+    "exact_arithmetic_study",
     "fold_machine_study",
     "frame_operator_study",
     "frame_plane_study",
@@ -393,6 +400,7 @@
     "lorentzian_evidence_study",
     "lorentzian_lift_study",
     "lorentzian_majority_study",
+    "machine_reading_frozen",
     "nearest_address_study",
     "nearest_question_study",
     "operations",
@@ -406,14 +414,16 @@
     "quoted_measurements_study",
     "resumed_dialogue_study",
     "reversibility",
+    "spatial_arithmetic",
     "stacked_dialogue_study",
     "stray_blind",
     "ties_ladder_frozen",
     "tool_machine_study",
+    "trajectory_licensing",
     "wobble_registry"
    ],
-   "reached": 195,
-   "reasoning": 242,
+   "reached": 201,
+   "reasoning": 252,
    "stale_declarations": [],
    "undeclared": []
   },

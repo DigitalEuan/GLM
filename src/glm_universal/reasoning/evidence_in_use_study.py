@@ -1,6 +1,11 @@
 """``glm_universal.reasoning.evidence_in_use_study`` -- the marks of
 ``studies/EVIDENCE_IN_USE_STUDY.md`` (Phase 171).
 
+*Last altered 9 December 2026 (the settling round): the machine-reading
+baseline is a record of the same answers, not an input to them, and is no
+longer counted among the stores this census quotes -- counting it made a cycle
+in which neither side could be current.*
+
 *Created 20 October 2026.  Last altered 20 October 2026 (Phase 174: the
 stored measurements its answers quote are recorded, ``quoted``, and its
 digest covers them -- ``studies/QUOTED_MEASUREMENTS_STUDY.md``).*
@@ -49,6 +54,13 @@ COMPARED: Tuple[str, ...] = ("status", "surface", "kind", "answer")
 
 #: The declared bound of U6, in seconds.
 WALL_BOUND = 15 * 60
+
+#: A store that is a record of the same answers, not an input to them: the
+#: machine-reading baseline is written from those answers, is read by no
+#: answer, and excludes this file from its own digest; counting it here would
+#: close a cycle in which neither side could be current.
+_DOWNSTREAM: Tuple[Path, ...] = (
+    _HERE / "_data" / "machine_reading_baseline.json",)
 
 _SOURCES: Tuple[str, ...] = (
     "reasoning/evidence_in_use_study.py",
@@ -137,7 +149,7 @@ def compute(evaluation: Optional[Dict[str, int]] = None
     else:
         rows = [result_row(q) for q in questions]
     quoted = qm.quoted_paths({n for r in rows for n in r.pop("_quoted", ())},
-                             (DATA_PATH,))
+                             (DATA_PATH,) + _DOWNSTREAM)
     census = {r["question"]: r for r in (ems.measurements() or {})
               .get("rows", [])}
     agree, disagree = 0, []

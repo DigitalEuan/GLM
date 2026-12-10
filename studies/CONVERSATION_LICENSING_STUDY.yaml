@@ -1,0 +1,116 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 7 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: '7 December 2026: M1''s contrast, 4 of 7 chains demoted and 3 of 7 untouched over 10
+  steps — `registered` 5, `typed_relation` 1, `unlicensed` 4, `derived` 0; M2''s control, 3 of 3 chains
+  byte-identical, one licensed step withdrawn (`mixed:2`); the amendment''s re-read, 5 demotions, 0 unstated;
+  M3, 3 answers given up, 3 naming their step, 0 unnamed; M4 and M5 under the declared midpoint-exact
+  rule, 2 admitted of 4 proposals and 2 refused (3 and 2 coordinates differing); under the supplied nearest-held
+  rule, 2 proposals of 4 transitions, 2 admitted, 0 new carriers, d² 3/4 and 1/2.'
+directives:
+- D7
+- D16
+- D22
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - reasoning/trajectory_licensing.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: CONVERSATION_LICENSING_STUDY.md
+  test:
+  - test_trajectory_licensing.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: CONVERSATION_LICENSING_STUDY
+junctions: []
+last_altered: 7 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended:
+  - M2′
+  declared:
+  - M1
+  - M2
+  - M3
+  - M4
+  - M5
+  met:
+  - M1
+  - M3
+  - M4
+  - M5
+  - M2′
+  missed:
+  - M2
+perturbations: []
+phase: 0
+predecessors: []
+question: 'Two parts of the supplied conversation material were left open: trajectory licensing, which
+  claims to tag every step of a reasoning chain and demote the unlicensed ones, and a missing-node proposer,
+  which claims an unlicensed transition can be proposed as a new carrier. Run against the package as it
+  is now, does either claim survive the register''s own tests?'
+recomputed_by: '`glm_universal.reasoning.trajectory_licensing.measure`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-what-this-round-takes-and-from-where
+  heading: 1. What this round takes, and from where
+- anchor: 2-the-declaration-written-before-the-measurement-d13
+  heading: 2. The declaration (written before the measurement, D13)
+- anchor: 3-the-baseline-taken-before-any-code-7-december-2026
+  heading: 3. The baseline, taken before any code (7 December 2026)
+- anchor: 4-m1-the-declared-set-its-tags-and-its-demotions-measured-7-december-2026
+  heading: 4. M1 — the declared set, its tags and its demotions (measured 7 December 2026)
+- anchor: 5-m2-and-m3-the-control-and-the-answers-given-up-measured-7-december-2026
+  heading: 5. M2 and M3 — the control, and the answers given up (measured 7 December 2026)
+- anchor: 6-m4-and-m5-the-proposers-two-readings-measured-7-december-2026
+  heading: 6. M4 and M5 — the proposer's two readings (measured 7 December 2026)
+- anchor: 7-what-this-decides-and-what-it-does-not
+  heading: 7. What this decides, and what it does not
+- anchor: 8-limits
+  heading: 8. Limits
+- anchor: 9-re-running-it
+  heading: 9. Re-running it
+- anchor: 10-the-disposition-7-december-2026
+  heading: 10. The disposition (7 December 2026)
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: The steps it cannot licence, and the carriers it proposes
+verdict: 'M1 holds: of seven declared chains, four are demoted by the strict mode and three are left whole.
+  The demotions come from three causes the register''s own tests give — a name the register refuses (`flux`,
+  twice), a claimed relation the machine''s equation check does not admit (`energy` to `torque`), and
+  a claimed derivation no path can test — and the supplied tagger could report none of them: it asks `registered`
+  first, on a node its own resolve put there, so `unlicensed` was unreachable in its code. `derived` stays
+  declared and unassigned, 0 of 10 steps. M2 is met in part only: on all three chains it covers strict
+  and loose agree byte for byte and no unlicensed step escapes, but the clause that strict demotes exactly
+  the unlicensed steps is refuted on one step — `mixed`''s licensed step 3, withdrawn as unreachable.
+  The amendment is settled here as a new mark, M2′ — every demotion has a stated cause and no unlicensed
+  step escapes — and M2 re-read against it reads 5 demotions, 0 unstated; M2 stays missed as measured.
+  M3 holds: three answers are given up, each naming the step and its cause. M4 and M5 hold under both
+  rules, and which one the item''s claim rests on is part of the result: under the supplied proposer''s
+  own rule — the nearest held carrier to the midpoint — it proposes for 2 of the 4 declared transitions
+  and both admitted carriers are endpoints the chain already held, so it adds no new carrier, while under
+  the declared midpoint-exact rule the 2 genuine midpoints are refused. A claim that an unlicensed transition
+  can be proposed as a new carrier survives neither reading.'
+wobble_deps: []

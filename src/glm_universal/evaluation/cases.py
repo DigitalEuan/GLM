@@ -29,7 +29,10 @@ answer that contradicts the ground truth, counts as a *severe* failure -- the
 scoring in :mod:`glm_universal.evaluation.harness` is deliberately harsher on
 being confidently wrong than on declining to answer.
 
-Last altered 1 November 2026 (Phase 186: ten cases for the intake items
+Last altered 6 December 2026 (six cases for the `dynamics` kind: the two
+sides of the gradient-descent threshold, the logistic dyadic control, the
+telescoping conservation, the replicator's absorbing state and the refusal of
+a question missing its `eta`).  Before that, 1 November 2026 (Phase 186: ten cases for the intake items
 absorbed ahead of the build -- `tool rule30`, `tool conjecture`, `tool
 derive`, the sequence kind's `next` reading and the plan search behind `tool
 arc`).  Before that, 31 October 2026 (repository check: four cases for the `study` and
@@ -192,6 +195,15 @@ _CASES: Tuple[EvalCase, ...] = (
        "answer", contains=("physics",)),
     _c("describe-water", "describe", "describe water",
        "answer", contains=("water",)),
+    _c("describe-declared-set", "describe", "describe electronegativity_present",
+       "answer", contains=("set electronegativity_present",
+                           "95 of 118 rows", "H, Li, Be"),
+       note="L3 of studies/MACHINE_READING_STUDY.md §3: the planner answers "
+            "over a set's rows where it refused at L0.  The set carries its "
+            "own universe (the element register's 118 rows) and its own rule "
+            "(the rows that record electronegativity_pauling), and the members "
+            "are named rather than counted, so a member that goes missing is "
+            "a changed answer and not a smaller number."),
     _c("describe-unknown-word", "describe", "describe unobtainium",
        "refusal", classification="boundary",
        note="No such carrier exists in any register; guessing a near "
@@ -680,7 +692,12 @@ _CASES: Tuple[EvalCase, ...] = (
        # entered the parser's KINDS (the evaluation already covered both)
        # and the owner's `study` and `sequence` kinds were added, so the
        # answerable kinds are 30; claim unchanged, the same seven described.
-       "answer", contains=("7 of 30 answerable query kinds",
+       # Re-pinned 6 December 2026 (the exact-arithmetic round): the
+       # `dynamics` kind entered the parser's KINDS, so the answerable kinds
+       # are 31; claim unchanged, the same seven kinds described, and the
+       # frozen path this case sits in recorded both texts
+       # (`reasoning/machine_reading_frozen.py`).
+       "answer", contains=("7 of 31 answerable query kinds",
                            "derive, measure, task, compare by slot shape",
                            "verify, analogy, compare by infix shape",
                            "comparative by nested shape",
@@ -727,6 +744,16 @@ _CASES: Tuple[EvalCase, ...] = (
             "other reference (a certificate, by "
             "GLM.LatticeCompletion.config_answer_sound) and issues every "
             "other type outside its certified radius as an absence."),
+    _c("report-dynamics", "report", "report dynamics",
+       "answer", contains=("8 decisions re-read",
+                           "4 parameter sets it never ran",
+                           "8 distinct answers"),
+       note="The `dynamics` kind's decisions re-read: the four the supplied "
+            "exact-arithmetic battery holds and four parameter sets it never "
+            "ran.  The second half is what makes it a measurement rather than "
+            "a reading of a table -- a decision stored per case name has no "
+            "name to look up for them, and `eta = 0.25, a = 8` is marginal "
+            "where the battery's threshold case beside it is divergent."),
     _c("report-query-escalation", "report", "report query escalation",
        "answer", contains=("{CASES} evaluation cases", "no answer moves",
                            "4 of 18 declared probes"),
@@ -1636,6 +1663,47 @@ _CASES: Tuple[EvalCase, ...] = (
             "the 236 melting and boiling points are recorded as missing, "
             "and the extremum of the rows that are filled in is a wrong "
             "answer rather than a partial one."),
+
+    # ------------------------------------------------------------- dynamics
+    _c("dynamics-regime-above", "dynamics",
+       "is the gradient descent with eta = 2.5 and a = 1 convergent, "
+       "divergent or marginal?",
+       "answer", contains=("divergent",),
+       note="|1 - eta*a| = 3/2 exactly, so the multiplier grows. A case the "
+            "supplied exact-arithmetic battery does not hold: the kind is a "
+            "computation, not a table of the battery's nine answers."),
+    _c("dynamics-regime-below", "dynamics",
+       "is the gradient descent with eta = 1.5 and a = 1 convergent, "
+       "divergent or marginal?",
+       "answer", contains=("convergent",),
+       note="|1 - eta*a| = 1/2 exactly: the other side of the same threshold, "
+            "on a case the battery does not hold either."),
+    _c("dynamics-certificate-dyadic", "dynamics",
+       "does the logistic orbit from 0.25 at rate 4 carry a "
+       "non-periodicity certificate inside the denominator window?",
+       "answer", contains=("hold at 3",),
+       note="The fixed point 3/4: the denominators never grow, so there is no "
+            "certificate. This is the control the study's §4 declares: the "
+            "right answer here is the negative one."),
+    _c("dynamics-conservation", "dynamics",
+       "is the sum of the diffused field conserved exactly by the "
+       "telescoping correction?",
+       "answer", contains=("one and the same mass",),
+       note="The correction adds h[i] - h[i+1] at every step and the sum of "
+            "those terms is zero identically; the mass is summed exactly at "
+            "each step rather than assumed."),
+    _c("dynamics-absorbing", "dynamics",
+       "does the two-strategy replicator with payoff matrix [[2,1],[1,2]] "
+       "from 0.00001 have an absorbing state?",
+       "answer", contains=("both fitnesses positive",),
+       note="The odds law keeps the share inside (0, 1) while both fitnesses "
+            "are positive, and both are read exactly at every step taken."),
+    _c("dynamics-missing-parameter", "dynamics",
+       "is the gradient descent with its rate left out convergent, "
+       "divergent or marginal?",
+       "refusal", classification="boundary",
+       note="eta is missing, and an omitted parameter is refused rather than "
+            "defaulted: eta = 2 is a different case and a different answer."),
 )
 
 

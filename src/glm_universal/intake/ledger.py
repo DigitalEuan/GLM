@@ -1,6 +1,13 @@
 """``glm_universal.intake.ledger`` -- the intake ledger and the folders it describes.
 
 *Created 31 October 2026 (repository check; directive D22).*
+*Last altered 5 December 2026 (the adopt round): the header says an item
+already filed in ``ToDo/`` with no record is adopted -- a record at
+``received``, nothing moved -- by ``intake adopt``, so the ledger is never
+reconciled with the folders by hand.
+*Last altered 5 December 2026 (Phase 194): the field ``glm_use`` -- the command that reaches an absorbed item through the GLM, the day it was run and what the run showed, required of a promotion to ``absorbed``; and the field ``lean_deferred`` -- the owner's decision that an item's named Lean files are checked at the end of the line, before the result is trusted out in the world, so a toolchain the session does not have cannot stop the machine being developed.*
+*Last altered 5 December 2026 (the intake round): the field ``lean_not_owed`` -- an item that owes no Lean file at all, recorded against the closed study whose Lean obligations section says none, so the two Lean stages are not unpassable for it.*
+
 *Last altered 31 October 2026: the stage ``lean_written`` (the static check)
 split from ``lean_verified`` (a passing build record), the field
 ``lean_build``, and the part status ``staged``; the fields ``acceptance``
@@ -45,7 +52,9 @@ with its evidence (checked by :mod:`glm_universal.intake.gates`):
                    which each named Lean file and every file it imports is
                    byte for byte the current file
 ``measured``       a study records a deciding figure for the help it gives
-``absorbed``       the modules it became exist and are tested; ``done/``
+``absorbed``       the modules it became exist, are tested, are reached by
+                   the GLM, and ``glm_use`` records what the machine gained;
+                   ``done/``
 ``closed``         finished without absorption, with a reason and evidence;
                    ``done/``
 =================  ==========================================================
@@ -83,6 +92,24 @@ answer resting on its Lean says the build is owed; ``confirm-build`` replaces
 This is a flag on the record, not a different stage: the item stands at
 exactly the stage its other evidence reaches.
 
+**The GLM-use gate (5 December 2026).**  An item is absorbed for what it lets
+the machine do, so the record must say so in ``glm_use``: the command that
+reaches the item through the GLM, the day it was run, what the run showed, and
+that it ended in a pass.  ``intake use <id> --command ... --shows ...`` *runs*
+the command against the repository and records its result, so the entry is an
+outcome and not a claim.  A promotion to ``absorbed`` requires it; a record
+absorbed before the gate existed is named by ``check`` as a note, not an
+error, because its absorption cannot be re-measured after the fact.
+
+**Lean as the final check (5 December 2026).**  The Lean build is the last
+check before a result is trusted out in the world, not a toll gate on the way
+there, and a toolchain that is not in the session must not stop the machine
+being developed.  ``lean_deferred`` records the owner's decision that an
+item's named Lean files are checked at the end of the line -- the decision,
+the day and why -- and the two Lean stages are then passed over while every
+reading of the intake says the check is still outstanding.  ``lean_not_owed``
+remains the record for an item whose work states no finite claim to prove.
+
 Nothing here constructs a float or imports a digest.
 """
 from __future__ import annotations
@@ -101,7 +128,19 @@ __all__ = [
     "load", "save", "record_by_id", "item_location", "folder_items",
     "LedgerError", "UNFINISHED_PART_STATUSES", "PROVISIONAL_SCHEMA", "load_provisional",
     "save_provisional", "AHEAD_FIELD", "AHEAD_STATE", "LEAN_OWED_FIELD",
+    "GLM_USE_FIELD", "LEAN_DEFERRED_FIELD",
 ]
+
+#: The record that the absorbed work was put to the machine, not only to its
+#: tests: ``{command, date, shows, status, output}``, written by ``intake use``
+#: after it has run the command.  ``absorbed`` requires it.
+#: (Added 5 December 2026, Phase 194.)
+GLM_USE_FIELD = "glm_use"
+
+#: The owner's decision that an item's named Lean files are checked at the end
+#: of the line -- ``{decision, date, why}`` -- so the two Lean stages are passed
+#: over while the check is outstanding.  (Added 5 December 2026, Phase 194.)
+LEAN_DEFERRED_FIELD = "lean_deferred"
 
 #: The ledger's schema tag.
 SCHEMA = "glm-intake-ledger/v1"
@@ -161,12 +200,23 @@ AHEAD_STATE = "absorbed ahead of the build"
 #: still to come; ``confirm-build`` replaces it with ``lean_build``.
 LEAN_OWED_FIELD = "lean_owed"
 
+#: The record field of an item that owes no Lean file at all:
+#: ``{study, why, date}``.  A supplied note that states no finite claim to
+#: prove has nothing for the build to check, and without this the two Lean
+#: stages of the ladder could never be passed -- so the record says so
+#: explicitly, naming the closed study whose ``Lean obligations`` section says
+#: none is owed.  It is refused wherever the item names Lean files, and the
+#: Lean stages then pass as owed nothing.  (Added 5 December 2026, the intake
+#: round: the dimension-ladder note, which is pure measurement.)
+LEAN_NONE_FIELD = "lean_not_owed"
+
 #: The fields of a record, in the order they are written.
 FIELD_ORDER: Tuple[str, ...] = (
-    "id", "path", "local_only", "kind", "offers", "stage", "studies", "tests",
-    "test_results", "lean", "lean_check", "lean_build", "lean_owed", "ahead_of_build",
+    "id", "path", "local_only", "kind", "offers", "stage", "studies", "tests", "libs",
+    "test_results", "lean", "lean_check", "lean_build", "lean_owed",
+    "lean_not_owed", "lean_deferred", "ahead_of_build",
     "lean_obligations",
-    "measured",
+    "measured", "glm_use",
     "acceptance", "legacy_absorption", "absorbed_into", "installed", "parts", "wheels", "closed_reason", "evidence",
     "last_action", "next_step",
 )
@@ -289,7 +339,11 @@ _HEADER = """\
 # (a folder or a loose file directly under source_material/ToDo/ or
 # source_material/done/).  Read and written by `python3 -m glm_universal.intake`;
 # `python3 -m glm_universal.intake check` fails when this file and the folders
-# disagree, or when a record claims a stage without its evidence.
+# disagree, or when a record claims a stage without its evidence.  An item that
+# reached ToDo/ with no record here is given one at received by
+# `python3 -m glm_universal.intake adopt` (nothing is moved or copied); the
+# check's "filed but has no intake record" is fixed by that command, never by
+# writing a record here by hand.
 #
 # Stages, in order: received -> triaged -> study_drafted -> tested ->
 # lean_written -> lean_verified -> measured -> absorbed (filed in done/), or
@@ -312,6 +366,13 @@ _HEADER = """\
 # state "absorbed ahead of the build", and `python3 -m glm_universal.intake
 # confirm-build <id>` replaces the field by lean_build once the build record
 # of scripts/rebuild_lean.sh verifies the item's Lean files.
+# lean_not_owed (added 5 December 2026) is {study, why, date}: an item that
+# states no finite claim to prove owns no Lean file, and the two Lean stages of
+# the ladder would otherwise be unpassable for it.  The study named must be a
+# closed one whose Lean obligations section says none is owed; the field is
+# refused where the item names Lean files.  Written by `python3 -m
+# glm_universal.intake lean-none <id> --study ... --why ...`; the two Lean
+# stages then pass as owed nothing.
 #
 # Field guide: tests are package-relative (`tests/test_x.py`, run with pytest,
 # or where it is not installed with `python3 -m
@@ -337,7 +398,17 @@ _HEADER = """\
 # measured or beyond; legacy_absorption marks a record absorbed by an earlier
 # round, before acceptance decisions were recorded (done/ and absorbed only;
 # no promotion accepts it); local_only marks a file kept on the owner's
-# machine and out of version control (*.zip, *.pdf).
+#  machine and out of version control (*.zip, *.pdf).
+#
+#  9 December 2026 (the wobble round): an item studied on another machine is
+#  usually runnable here once its absolute paths are made portable.  An
+#  `item:` reference therefore resolves to the longest prefix of its words that
+#  the item holds (a script in a folder with a space can be named), and a
+#  scratch copy has every quoted absolute path in its `.py` files pointed at the
+#  copy, the run folder or a module of `intake/compat/`.  `libs` names the
+#  third-party packages a test needs (`numpy`): they are installed below
+#  /tmp/glm-intake-libs, copied into the run folder and never into the
+#  repository, so the package stays stdlib and PyYAML.
 """
 
 
@@ -352,10 +423,33 @@ def _ordered(rec: Mapping[str, Any]) -> Dict[str, Any]:
     return out
 
 
+def anchor_problems(text: str) -> Tuple[int, int]:
+    """How many YAML aliases and anchors a text carries, read from its events.
+
+    A YAML anchor makes two fields one object: PyYAML writes one when the same
+    list or dict sits in two places, and on the next load a write to one field
+    edits the other.  The ledger was in that state on 9 December 2026 (42
+    markers), so :func:`save` now refuses to write such a file.
+    """
+    yaml = _yaml()
+    aliases = anchors = 0
+    for event in yaml.parse(text):
+        if isinstance(event, yaml.events.AliasEvent):
+            aliases += 1
+        elif getattr(event, "anchor", None):
+            anchors += 1
+    return aliases, anchors
+
+
 def save(data: Mapping[str, Any], layout: Optional[Layout] = None,
          day: Optional[datetime.date] = None) -> Path:
     """Write the ledger (header, then the mapping with each record's fields in
-    :data:`FIELD_ORDER`), stamping ``last_altered``."""
+    :data:`FIELD_ORDER`), stamping ``last_altered``.
+
+    Refused, with nothing written, when the text would carry a YAML anchor or
+    alias: that means two fields share one object, and the next write to either
+    would silently edit the other.  Callers rebuild the shared list first.
+    """
     lay = layout or Layout.default()
     body = {
         "schema": SCHEMA,
@@ -365,6 +459,13 @@ def save(data: Mapping[str, Any], layout: Optional[Layout] = None,
     }
     text = _HEADER + "\n" + _yaml().safe_dump(
         body, sort_keys=False, allow_unicode=True, width=96, default_flow_style=False)
+    aliases, anchors = anchor_problems(text)
+    if aliases or anchors:
+        raise LedgerError(
+            f"the ledger would carry {aliases} alias(es) and {anchors} anchor(s): two fields share "
+            "one object, so a write to one would edit the other. Rebuild the shared list or dict "
+            "as a fresh object before saving (a deep copy does not break the sharing; a rebuild "
+            "does). Nothing was written.")
     lay.ledger.parent.mkdir(parents=True, exist_ok=True)
     lay.ledger.write_text(text, encoding="utf-8")
     return lay.ledger

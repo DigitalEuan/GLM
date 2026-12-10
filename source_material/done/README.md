@@ -1,7 +1,8 @@
 # source_material/done — items whose intake is finished
 
 *Created 31 October 2026 (repository check; directive D22).*
-*Last altered 1 November 2026 (Phase 186): `glm_wheels_bundle` and `Rule30_GLM_Study` filed here, absorbed ahead of the owner's build by the owner's decision; the snapshot re-taken. Before that, 31 October 2026: the snapshot re-taken (`R_Calculus` closed); the absorbed items' build record explained.*
+*Last altered 7 December 2026: `pi+phi_e_deepdive_results` filed here, absorbed into `reasoning/frame_layers` on its measured study -- M3 the exact projection check over the package's eight frame-operator families (23 members, 11 of finite order, π, e and φ refused on all 23, φ admitted at the rotation of order ten in ℤ[ζ₁₀]) and M4 the surface `tool layer`, 14 tests; M1, the item's refined 196-check audit script, was never supplied and stays missed, the absorption resting on the material the item did carry. One legacy absorbed here: `dimension_ladder` on 5 December 2026.*
+*Last altered 5 December 2026 (the intake round): `dimension_ladder` filed here, absorbed on its measured study with no Lean owed (`lean_not_owed`); the snapshot re-taken from the ledger. Before that, 1 November 2026 (Phase 186): `glm_wheels_bundle` and `Rule30_GLM_Study` filed here, absorbed ahead of the owner's build by the owner's decision; the snapshot re-taken. Before that, 31 October 2026: the snapshot re-taken (`R_Calculus` closed); the absorbed items' build record explained.*
 
 An item is filed here when its intake is finished: **absorbed** (every gate's
 evidence exists — a study, tests that pass, Lean files in the build and the
@@ -14,7 +15,11 @@ reads one (the ARC-era state, the Question Set B texts, the pipeline kit, the
 law register's sources) finds it through
 `glm_universal.constants.source_material_item`.
 
-Snapshot of 1 November 2026: 36 records, 23 absorbed and 13 closed. Two of
+Snapshot of 5 December 2026: 37 records, 24 absorbed and 13 closed.
+`dimension_ladder` was absorbed on that day with no Lean owed
+(`lean_not_owed` in its record): it states no finite claim of its own, its
+identities are checked exactly in Python, and `DIMENSION_LADDER_STUDY` records
+8 of 8 marks. Two of
 the absorbed items, `glm_wheels_bundle` and `Rule30_GLM_Study`, were
 **absorbed ahead of the build** on 1 November 2026 by the owner's decision,
 on the measurements of `INTAKE_CAPABILITY_STUDY` (and `INTEGER_WHEEL_STUDY`)
@@ -41,8 +46,9 @@ of their Lean files that no longer matches the record.
   LAW_ABSORPTION studies), the two Question Set B texts (QUESTION_SET_B_STUDY),
   `substrate_native_cognitive_1.txt` (SUBSTRATE_NATIVE_COGNITION_STUDY),
   `iter10_lorentzian.py` (LORENTZIAN_LIFT_STUDY), the three infinite-values
-  notes (INFINITE_VALUES_STUDY) and `glm_zero_storage_substrate_v3.txt`
-  (ZERO_STORAGE and ZERO_STORAGE_V5 studies).
+  notes (INFINITE_VALUES_STUDY), `glm_zero_storage_substrate_v3.txt`
+  (ZERO_STORAGE and ZERO_STORAGE_V5 studies) and `dimension_ladder`
+  (DIMENSION_LADDER_STUDY).
 * **Closed** — `R_Calculus` (continued as the hypothesis engine of
   `Rule30_GLM_Study`), `GLM_19OCT26_1.md` and `ToDo_01.txt` (plans whose every part
   was taken), the reverse-call planner pair (studied, not promoted),

@@ -15,6 +15,8 @@
 
 *Last altered 31 October 2026 (repository check: the end-to-end CLI evaluation re-taken, 227 of 227, §1 and §2; re-taken again after the sequence wheels were staged: 178 answered, 49 refused; and again after they were installed provisionally by the owner's decision: 179 answered, 48 refused).*
 
+*Last altered 6 December 2026 (the exact-arithmetic round: six `dynamics` cases added — the two sides of the gradient-descent threshold, the logistic dyadic control, the telescoping conservation, the replicator's absorbing state and a refusal of a question missing its `eta` — so the set is 245 cases, 194 expected answers and 51 expected refusals; §2's counts follow it, and the run recorded in §1 and §2 is the 1 November one it replaced).*
+
 *Last altered 1 November 2026 (Phase 186: the intake items absorbed where they measurably help — ten evaluation cases added for `tool rule30`, `tool conjecture`, `tool derive`, the sequence kind's `next` reading and the plan search behind `tool arc`; the evaluation re-taken, 237 of 237, 187 answered and 50 refused, §1 and §2; a new subsection of §2 states what the absorbed items add.)*
 
 > **Positioning.** Before starting a round, read the Positioning section of
@@ -30,7 +32,7 @@ Four instruments were used, and all four can be re-run on demand:
 ```bash
 PYTHONPATH=src python3 -m glm_universal.capabilities                    # 33 probes
 PYTHONPATH=src python3 -m glm_universal.benchmarks                      # 5 suites
-PYTHONPATH=src python3 -m glm_universal.evaluation --jobs 8             # <!--figure:evaluation-cases-->237 CLI cases<!--/figure-->
+PYTHONPATH=src python3 -m glm_universal.evaluation --jobs 8             # <!--figure:evaluation-cases-->245 CLI cases<!--/figure-->
 PYTHONPATH=src python3 -m pytest src/glm_universal/tests -q                 # the test suite
 ```
 
@@ -50,7 +52,7 @@ by hand twice: the counts are recomputed into
 | benchmark suites | solver functions against curated and exhaustive task sets | **2,389 / 2,390 tasks across 5 suites; every suite beat its declared baseline** |
 | end-to-end CLI evaluation | the CLI, driven the way a user drives it | **237 cases: 237 passed** — 187 answered correctly, 50 refused as expected, 0 unexpected refusals, **0 confidently wrong**, 0 errored (re-taken 1 Nov 2026, 242 s on six processes; every answer resting on the intake items absorbed ahead of the owner's Lean build says so) |
 | test suite | the package's own regression net | **<!--figure:suite-->(not yet measured: suite)<!--/figure-->**, zero failures |
-| Lean development | the machine-checked layer | **<!--figure:lean-files-->418 Lean files<!--/figure-->, `lake build` clean, no `sorry`** |
+| Lean development | the machine-checked layer | **<!--figure:lean-files-->433 Lean files<!--/figure-->, `lake build` clean, no `sorry`** |
 
 A break in the probe report is not a failure — it is a located boundary, and
 each one names the exact place it stops. A *confidently wrong* answer in the
@@ -62,14 +64,14 @@ honest refusal is scored `+1`. There are now none.
 ## 2. The end-to-end CLI evaluation
 
 This is the instrument that measures what a user gets. It lives in
-`glm_universal/evaluation/`. Each of its 237 cases starts `GLM.py` in a
+`glm_universal/evaluation/`. Each of its 245 cases starts `GLM.py` in a
 **fresh interpreter** — one subprocess per question, no shared session, no warm
 caches — and scores the `ANSWER` or `UNSOLVED` line the process prints. The
-question set covers **all <!--figure:query-kinds-->31 query kinds<!--/figure-->** the runtime recognises and every one of its
+question set covers **all <!--figure:query-kinds-->32 query kinds<!--/figure-->** the runtime recognises and every one of its
 report subjects; the coverage is checked against the runtime's own tables by
 a test, so a new kind or subject cannot be added without a case.
 
-50 of the 237 questions are ones the machine **should refuse**. Answering them
+51 of the 245 questions are ones the machine **should refuse**. Answering them
 confidently is scored worse than refusing them.
 
 ### Accuracy per query kind
@@ -410,14 +412,14 @@ taken since do show it, and both are failures rather than boundaries.
   remove it.
 * **The program-text classification answers wrongly rather than refusing —
   unless a second reading has to agree.** Read at one layer it answers
-  **<!--figure:opesc-program-wrong-->13<!--/figure-->** of
+  **<!--figure:opesc-program-wrong-->14<!--/figure-->** of
   **<!--figure:opesc-program-queries-->576<!--/figure-->** queries wrongly,
   which is a loss of the refusal property and is reported as a failure in
   [`studies/OPERATION_ESCALATION_STUDY.md`](studies/OPERATION_ESCALATION_STUDY.md)
   rather than as a footnote to the gains beside it. Requiring a second reading
   at another layer to agree removes all thirteen and refuses 137 queries the
   single reading answered correctly: the adopted guard answers
-  **<!--figure:secondread-program-correct-->366<!--/figure-->** with
+  **<!--figure:secondread-program-correct-->422<!--/figure-->** with
   **<!--figure:secondread-program-wrong-->0<!--/figure-->** wrong, and the trade
   is measured in
   [`studies/SECOND_READING_STUDY.md`](studies/SECOND_READING_STUDY.md) rather

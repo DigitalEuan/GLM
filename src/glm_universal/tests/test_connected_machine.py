@@ -67,7 +67,11 @@ class TestTheRouterReadsOnlyWhatItShould(unittest.TestCase):
         # intake items absorbed ahead of the build (tool rule30, tool
         # conjecture, tool derive, the sequence kind's next reading, the plan
         # search behind tool arc), each read by the planner first.
-        self.assertEqual(c["planner"], 237)
+        # 237 -> 245 (7 December 2026): eight cases have been added since
+        # Phase 186 without moving this pin; 245 is what the stored contract
+        # census reports, and the assertion above holds, so every one of them
+        # is still read by the planner first.
+        self.assertEqual(c["planner"], 245)
 
     def test_every_engineering_question_reaches_engineering(self):
         self.assertEqual(self.census["engineering"]["engineering"], 63)
@@ -156,6 +160,12 @@ class TestTheToolbox(unittest.TestCase):
                                    "kappa_anchor", "colour_induction",
                                    "lorentzian_lift", "lorentzian_evidence",
                                    "lorentzian_majority",
+                                   # 7 December 2026: tool layer, the layer
+                                   # theorem read over the frame operators;
+                                   # and tool dimension ladder, added by an
+                                   # earlier round without moving this
+                                   # literal set.
+                                   "frame_layers", "dimension_ladder",
                                    # Phase 186: tool rule30 and tool
                                    # conjecture (the Rule 30 study's
                                    # hypothesis engine) and tool derive

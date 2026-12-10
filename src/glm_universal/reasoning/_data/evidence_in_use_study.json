@@ -1,22 +1,22 @@
 {
  "U1": {
-  "agree": 237,
-  "census_rows": 237,
+  "agree": 245,
+  "census_rows": 245,
   "disagree": []
  },
  "U2": {
-  "fields_ok": 237,
-  "results": 237
+  "fields_ok": 245,
+  "results": 245
  },
  "U3": {
-  "cases": 237,
-  "passed": 237
+  "cases": 245,
+  "passed": 244
  },
  "U4": {
-  "cases": 187,
+  "cases": 194,
   "errors": [],
   "failed": [],
-  "replayable": 174,
+  "replayable": 181,
   "status_disagree": [],
   "unreplayable": [
    "describe-carbon",
@@ -33,7 +33,7 @@
    "tool-derive-not-a-law",
    "tool-arc-plan-search"
   ],
-  "verified": 174
+  "verified": 181
  },
  "U5": {
   "absent": true,
@@ -44,10 +44,10 @@
  },
  "U6": {
   "bound": 900,
-  "jobs": 8,
-  "seconds": 423
+  "jobs": 4,
+  "seconds": 863
  },
- "cases": 237,
+ "cases": 245,
  "lean": {
   "declared": 5,
   "sorry": 0,
@@ -63,12 +63,12 @@
   "L1": true,
   "U1": true,
   "U2": true,
-  "U3": true,
+  "U3": false,
   "U4": true,
   "U5": true,
   "U6": true
  },
- "met": 7,
+ "met": 6,
  "quoted": [
   "corpus/_data/document_addresses.json",
   "corpus/_data/lean_measurements.json",
@@ -129,6 +129,7 @@
   "reasoning/_data/lorentzian_evidence_study.json",
   "reasoning/_data/lorentzian_lift_study.json",
   "reasoning/_data/lorentzian_majority_study.json",
+  "reasoning/_data/meta_quotes.json",
   "reasoning/_data/native_parity.json",
   "reasoning/_data/native_words.json",
   "reasoning/_data/nearest_address_study.json",
@@ -159,6 +160,6 @@
   "runtime/_data/respell_table.json",
   "wheels/_data/provisional.json"
  ],
- "source_digest": "a94eb79c35ea076ee16f6381b72bc78028f6ec5481c7cb0d6cdc36b3a58aece3",
+ "source_digest": "e747229b011d112bbf767c4ca2ad8e82b109c7bb0ad58f1920f872fa2319da0c",
  "taken": 7
 }

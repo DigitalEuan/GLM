@@ -49,6 +49,12 @@ closed internal diagonal loops of an `N`-gon under vertex jumping is
   one.
 * `subCycle_count` — hence exactly `⌊N/2⌋ − φ(N)/2` step sizes short-circuit,
   which is the claimed law.
+
+Last altered 7 December 2026 (the final script's ratio table and its precedence:
+`ratioMultipliers`, `twoPass` and `readings_separate`, the Lean obligations of
+§5 of `studies/SPATIAL_ARITHMETIC_STUDY.md`; the clearance table of §2 is the
+earlier encoding, one step higher; the review cut the radius identity and the
+`rfl` restatement the first draft carried).
 -/
 import Mathlib
 
@@ -286,5 +292,37 @@ theorem subCycle_count (N : ℕ) (hN : 3 ≤ N) :
     simp
   have hhalf := coprime_half_count N hN
   omega
+
+/-! ## 4. The final script's ratio table, and the precedence
+
+The clearance table of §2 (`operatorCode`, 4 to 7) is the *earlier* encoding the
+two archive scripts used.  The final script the item supplies,
+`experiments/spatial_arithmetic_final.py`, reads the operation from a *distance
+ratio* instead: its `OPCODE_TABLE` maps the rounded ratio `3 → multiply`,
+`4 → add`, `5 → subtract`, `6 → divide`, so the same four operations sit one
+step lower.  The round's Python check (`studies/SPATIAL_ARITHMETIC_STUDY.md`
+§9) reads the final script's table; the statements below carry its ordering and
+its precedence claim.
+-/
+
+/-- The final script's four ratio multipliers. -/
+def ratioMultipliers : List ℤ := [3, 4, 5, 6]
+
+/-- The ratio multipliers are distinct. -/
+theorem ratioMultipliers_nodup : ratioMultipliers.Nodup := by decide
+
+/-- The ratio multipliers are strictly ordered. -/
+theorem ratioMultipliers_ordered : ratioMultipliers.Pairwise (· < ·) := by decide
+
+/-- The two-pass reading of `a + b × c`: the strong operation gathers first. -/
+def twoPass (a b c : ℚ) : ℚ := a + b * c
+
+/-- The left-to-right reading, which is the control. -/
+def leftToRight (a b c : ℚ) : ℚ := (a + b) * c
+
+/-- The readings separate: `1 + 2 × 3` is 7 under precedence and 9 left to
+right, so the precedence claim is not vacuous. -/
+theorem readings_separate : twoPass 1 2 3 = 7 ∧ leftToRight 1 2 3 = 9 := by
+  norm_num [twoPass, leftToRight]
 
 end GLM.SpatialArithmetic

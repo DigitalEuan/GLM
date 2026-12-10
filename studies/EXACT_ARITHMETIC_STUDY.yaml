@@ -1,0 +1,110 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 6 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: 'Taken 6 December 2026 against the bars §3 fixed: on the nine discrete decisions of §4
+  the exact route certifies 9 of 9 and gets none wrong, the binary64 control on the same decimal-string
+  inputs is right once (the dyadic control, decision 7), and the GLM without the item answers 0 of 9 —
+  all three bars met. The item''s 250-step battery, re-run from the supplied files, also reproduces its
+  stored `results/results_250/summary.json` case for case, 15 of 15.'
+directives:
+- D7
+- D21
+- D22
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - constants.py
+  - corpus/lean_deliveries.py
+  - lean_check.py
+  - reasoning/dynamics_read.py
+  - reasoning/exact_arithmetic.py
+  - reasoning/exact_arithmetic_study.py
+  - reasoning/meta_evidence.py
+  - runtime/parser.py
+  lean:
+  - AxiomAuditAll
+  - ExactArithmetic
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: EXACT_ARITHMETIC_STUDY.md
+  test:
+  - test_exact_arithmetic.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: EXACT_ARITHMETIC_STUDY
+junctions: []
+last_altered: 6 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - I1
+  - I2
+  - I3
+  - I4
+  met:
+  - I1
+  - I3
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: Does the supplied item `exact_arithmetic_study` help the GLM as it offers, once its tests pass,
+  its finite claims are proved in Lean and its help is measured?
+recomputed_by: '`glm_universal.reasoning.exact_arithmetic_study.report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 0-what-this-document-is
+  heading: 0. What this document is
+- anchor: 1-what-the-item-offers-and-what-is-taken-from-it
+  heading: 1. What the item offers, and what is taken from it
+- anchor: 2-the-questions
+  heading: 2. The questions
+- anchor: 3-the-marks-declared-before-the-code
+  heading: 3. The marks, declared before the code
+- anchor: 4-controls
+  heading: 4. Controls
+- anchor: 5-lean-obligations
+  heading: 5. Lean obligations
+- anchor: 6-what-this-round-does-not-do
+  heading: 6. What this round does not do
+- anchor: 7-files
+  heading: 7. Files
+- anchor: 8-the-measurement
+  heading: 8. The measurement
+- anchor: 9-the-query-kind
+  heading: 9. The query kind
+- anchor: 10-what-this-changes-downstream-and-in-what-order
+  heading: 10. What this changes downstream, and in what order
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: exact arithmetic study — intake study (draft)
+verdict: Its tests pass where it stands — the 250-step battery and the round-trip control — its pre-registration
+  is written, and the six claims of §5 are written in `RequestProject/GLM/ExactArithmetic.lean`, pass
+  the static check, and carry a package test that agrees with the exact engine on all 15 cases. The help
+  it gives is measured in §8 — the exact route certifies 9 of 9 decisions and gets none wrong, the binary64
+  control is right once — and the GLM now answers the nine through the `dynamics` query kind of §9 — announced
+  in `SYSTEM.md` and `DIGEST.md` and answered as `report dynamics`, which re-reads the four battery decisions
+  and four parameter sets the battery never ran — so I3 is met. The build that would make its Lean verified,
+  and the four pre-existing failures I4 counts, are what this study does not claim.
+wobble_deps: []

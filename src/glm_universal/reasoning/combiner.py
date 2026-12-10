@@ -397,6 +397,9 @@ XOR_SITES: Tuple[Tuple[str, Tuple[str, ...], str], ...] = (
      "study addresses combined in F2^24"),
     ("reasoning/coherence.py", ("metric",),
      "NRCI is a normalised Hamming distance"),
+    ("reasoning/hidden_memory.py", ("group-law",),
+     "the hidden and visible states combined in F2, and the benchmark's own "
+     "GF(2) rows"),
     ("reasoning/combiner.py", ("group-law", "metric"),
      "this module: the classification itself, and the fibre census"),
     ("reasoning/deep_dive.py", ("metric",),
@@ -530,6 +533,8 @@ XOR_SITES: Tuple[Tuple[str, Tuple[str, ...], str], ...] = (
      "code's own addition in the scripts they emit"),
     ("substrate/digit_stack.py", ("group-law",),
      "the digit stack adds words cube by cube"),
+    ("substrate/ghost_census.py", ("group-law",),
+     "the control's exact 64-bit stream mixes its word"),
     ("substrate/golay_decode.py", ("group-law",),
      "syndrome decoding adds the coset leader"),
     ("substrate/golay_paley.py", ("group-law",),

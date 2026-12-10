@@ -32,6 +32,11 @@ Exactness
 ---------
 Strings, ints and :class:`fractions.Fraction` only.
 
+*Last altered 9 December 2026 (the settling round): the tree causes, the
+three hole-report causes and the directives cause are read from
+``reasoning.declared_causes`` instead of typed here (D21); the strings this
+comparison reports are unchanged.*
+
 *Last altered 31 October 2026 (repository check): ``_SOURCES`` lists
 ``runtime/reports/address.py``, where the address family of solvers moved
 verbatim out of ``runtime/session.py``; F1 reads the causes of the texts
@@ -48,6 +53,7 @@ from pathlib import Path
 from typing import Dict, List, Optional, Sequence, Tuple
 
 from .. import integrity
+from . import declared_causes as dc
 from . import timed_question as tq
 
 __all__ = [
@@ -70,15 +76,9 @@ DATA_PATH: Path = _HERE / "_data" / "answering_question.json"
 
 #: Cases whose text is a figure the tree measures of itself: the Lean
 #: declaration count and what is drawn from it (the new Lean file moves it).
-TREE_CAUSES: Dict[str, str] = {
-    "report-lean": "the Lean declaration count, measured live",
-    "report-retrieval": "the address-book index over the Lean declarations",
-    "report-relay": "the stack relay's strides are drawn from the Lean "
-                    "declarations",
-    "report-anonymous": "the anonymous register's queries are the relay's "
-                        "strides",
-    "report-generated": "the overlay's stored bytes, measured live",
-}
+#: The shared causes without the pinned path's prefix, which this comparison
+#: adds itself (:mod:`glm_universal.reasoning.declared_causes`, D21).
+TREE_CAUSES: Dict[str, str] = dc.tree_causes(strip=True)
 
 #: Texts moved by rounds after this baseline was taken, each with its cause --
 #: the same causes ``budget_guard_frozen.DECLARED_CAUSES`` declares for the
@@ -98,14 +98,10 @@ LATER_CAUSES: Dict[str, str] = {
     "report-query-escalation": "Phases 147-148: the query-escalation report "
                                "counts the evaluation cases, which gain the "
                                "new ones",
-    "report-directives": "the directives register, measured live (16 standing "
-                         "rules at the baseline, 22 now)",
-    "report-hole-classifier": "Phase 149: the report keeps its round's text "
-                              "and adds the L5 clause",
-    "report-hole-ladder": "Phase 149: the report keeps its round's text and "
-                          "adds the L5 clause",
-    "report-hole-failures": "Phase 149: the report keeps its round's text and "
-                            "adds the L5 clause",
+    "report-directives": dc.SHARED["report-directives"][len(dc.TREE_PREFIX):],
+    "report-hole-classifier": dc.SHARED["report-hole-classifier"],
+    "report-hole-ladder": dc.SHARED["report-hole-ladder"],
+    "report-hole-failures": dc.SHARED["report-hole-failures"],
 }
 
 #: The junction answers of ``locate``: the round's own cause.

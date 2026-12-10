@@ -60,6 +60,8 @@ over addressed readings together with two stated refusals; it is not
 addressing, and nothing here parses English.
 
 The machine-checked half is ``RequestProject/GLM/ColumnExtremum.lean``.
+
+*Last altered 7 December 2026 (§5e round: a measurement takes the session it measures against from its caller, so no reasoning module names the runtime and the Lean development leaves its closure; studies/ITERATION_COST_STUDY.md §5l).*
 """
 
 from __future__ import annotations
@@ -463,10 +465,7 @@ def _run_declared(surface) -> Tuple[Dict[str, object], ...]:
     return tuple(rows)
 
 
-def _report(session=None) -> Dict[str, object]:
-    if session is None:
-        from ..runtime.session import GeometricSession
-        session = GeometricSession()
+def _report(session) -> Dict[str, object]:
     rows = _run_declared(session.field_surface)
     answered = tuple(row for row in rows if row["outcome"] == "answer")
     refused = tuple(row for row in rows if row["outcome"] != "answer")
@@ -502,18 +501,13 @@ def _report(session=None) -> Dict[str, object]:
     }
 
 
-def extremum_report(session=None) -> Dict[str, object]:
+def extremum_report(session) -> Dict[str, object]:
     """What the extremum operation answers and refuses.
 
-    The declared set is run against a session's own field surface, so a
-    caller that already has one passes it rather than building a second.
+    The declared set is run against a session's own field surface, so the
+    caller passes the session it measures against.  It is required: building
+    one here would name the runtime from a measurement module and put the
+    Lean tree in the closure of everything that reaches this one -- §5e, and
+    ``studies/ITERATION_COST_STUDY.md`` §5l.
     """
     return _report(session)
-
-
-if __name__ == "__main__":                      # pragma: no cover
-    report = extremum_report()
-    print(report["verdict"])
-    for row in report["rows"]:
-        print(f"  {row['key']:<16} {row['outcome']:<16} "
-              f"{'as declared' if row['as_declared'] else 'NOT AS DECLARED'}")

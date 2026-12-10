@@ -20,12 +20,12 @@
   "declared": 13,
   "file": "RequestProject/GLM/LorentzPlane.lean",
   "held": false,
-  "present": false,
+  "present": true,
   "sorry": 0,
-  "theorems": 0
+  "theorems": 13
  },
  "marks": {
-  "L": false,
+  "L": true,
   "P1": true,
   "P2": true,
   "P3": true,
@@ -34,7 +34,7 @@
   "P6": true,
   "T": true
  },
- "met": 6,
+ "met": 7,
  "outside": [
   "reflect",
   "time_reverse",
@@ -42,7 +42,7 @@
  ],
  "phase": 178,
  "queries": 30,
- "source_digest": "7a4cfd8442fc13136628cb6adadd8d3da201428a9ee28d56799de5e60d081993",
+ "source_digest": "09e541fe4f5a8614bcf7bb6a397cb8043df81e66731b2571ce1836507fcde4a0",
  "synthetic": {
   "by_demos": {
    "1": {

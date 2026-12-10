@@ -3,6 +3,10 @@ would add to the build tree, measured from the text.
 
 *Created 15 November 2026 (platform round, P4 intake; Phase 189).*
 
+*Last altered 7 December 2026 (the review: the file digest is taken from
+``integrity.file_digest``, so the census no longer opens a second `hashlib`
+entry point for itself; the digest values are unchanged, D21).*
+
 The owner's rule for `source_material/ToDo/lean_to_add` is that it is absorbed
 "only if the main Lean folder does not already hold it", and a file name cannot
 answer that: the upload of 12 November 2026 placed byte-identical files beside
@@ -39,12 +43,12 @@ from __future__ import annotations
 
 import argparse
 import collections
-import hashlib
 import json
 import sys
 from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Tuple
 
+from .. import integrity
 from ..constants import LEAN_LIBRARY, LEAN_SOURCE_DIR, REPOSITORY_ROOT, SOURCE_MATERIAL_DIR
 from ..lean_check import parse_file
 
@@ -61,7 +65,8 @@ LOCAL_ROOTS = ("RequestProject.", "FirstPrinciples.", "Projection.")
 
 
 def _sha(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    """The file's digest, taken from the one digest layer (D21), not from here."""
+    return integrity.file_digest(path)
 
 
 def _tree() -> Dict[str, object]:

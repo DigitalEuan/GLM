@@ -7,7 +7,10 @@ and the marks of ``studies/TOOL_VALUES_STUDY.md``
 *Last altered 31 October 2026 (repository check: the declared tool-value
 evaluation cases exempted from ``test_no_declared_text_is_read``).*  *Also
 1 November 2026 (Phase 186): the eight tool cases written for the new English
-openings are not tool-value cases and are held to the rule.*"""
+openings are not tool-value cases and are held to the rule.*  *Also
+5 December 2026 (Phase 194): the ladder tool's four tests -- one rung, the
+census and the bridge, a refusal, and the English route -- the route its
+``glm_use`` record names.*"""
 
 from __future__ import annotations
 
@@ -24,6 +27,47 @@ from glm_universal.runtime.session import GeometricSession
 ROOT = Path(__file__).resolve().parents[3]
 LEAN = ROOT / "src" / "lean" / tvc.LEAN_FILE
 STUDY = ROOT / "studies" / "TOOL_VALUES_STUDY.md"
+
+
+class TestTheDimensionLadderTool(unittest.TestCase):
+    """Phase 194: the absorbed ladder, reached from the answering path.
+
+    The intake item `dimension_ladder` (Phase 193) was absorbed as a tool, and
+    its `glm_use` record names this route: every figure below is recomputed by
+    ``reasoning.dimension_ladder`` when the tool is asked.
+    """
+
+    def test_one_rung_recomputes_its_row(self):
+        answer = toolbox.run_tool("tool dimension ladder 8")
+        self.assertTrue(answer.ok, answer.text)
+        self.assertIn("E8", answer.text)
+        self.assertIn("1/256", answer.text)
+        self.assertIn("packing and lattice", answer.text)
+        self.assertEqual(answer.figures["delta_squared"], "1/256")
+        self.assertEqual(answer.figures["kissing"], 240)
+        self.assertTrue(answer.figures["packing_proved"])
+
+    def test_the_census_and_the_bridge(self):
+        census = toolbox.run_tool("tool dimension ladder")
+        self.assertTrue(census.ok, census.text)
+        self.assertEqual(census.figures["rungs"], 24)
+        self.assertEqual(census.figures["open_packing"], 19)
+        self.assertEqual(census.figures["leech_over_e8"], "256")
+        self.assertTrue(census.figures["ok"])
+        bridge = toolbox.run_tool("tool dimension ladder bridge")
+        self.assertTrue(bridge.ok, bridge.text)
+        self.assertEqual(bridge.figures["section_ratio"], "4/3")
+        self.assertEqual(bridge.figures["cell_accounting"], "3 * 4/3 = 4")
+
+    def test_a_rung_that_does_not_exist_is_refused(self):
+        answer = toolbox.run_tool("tool dimension ladder 25")
+        self.assertFalse(answer.ok)
+        self.assertIn("refused", answer.text)
+
+    def test_the_english_route_reaches_it(self):
+        self.assertEqual(
+            toolbox.phrase_tool("what is the record sphere packing in dimension 8"),
+            "tool dimension ladder 8")
 
 
 class TestTheLeanFile(unittest.TestCase):

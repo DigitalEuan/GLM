@@ -66,6 +66,8 @@ Everything the earlier operations answered, they still answer the same way:
 earlier declared sets are re-run here to check it on the shipped data.
 
 The machine-checked half is ``RequestProject/GLM/ScaleConversion.lean``.
+
+*Last altered 7 December 2026 (§5e round: a measurement takes the session it measures against from its caller, so no reasoning module names the runtime and the Lean development leaves its closure; studies/ITERATION_COST_STUDY.md §5l).*
 """
 
 from __future__ import annotations
@@ -439,7 +441,7 @@ def _run_declared(surface) -> Tuple[Dict[str, object], ...]:
     return tuple(rows)
 
 
-def conversion_report(session=None) -> Dict[str, object]:
+def conversion_report(session) -> Dict[str, object]:
     """What the declared table is, what it removes, and what it leaves.
 
     Four readings: the table itself; the declared question set with the
@@ -447,10 +449,10 @@ def conversion_report(session=None) -> Dict[str, object]:
     of the surface's cross-scale pairs it reaches; and the two earlier
     declared sets re-run, which is the shipped form of
     ``GLM.ScaleConversion.orderWith_conservative``.
+
+    ``session`` is required -- this module measures, so it does not build one
+    (§5e; ``studies/ITERATION_COST_STUDY.md`` §5l).
     """
-    if session is None:
-        from ..runtime.session import GeometricSession
-        session = GeometricSession()
     from .coordinate_order import comparison_report
     from .column_extremum import extremum_report
     surface = session.field_surface

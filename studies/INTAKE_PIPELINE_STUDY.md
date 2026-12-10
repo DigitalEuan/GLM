@@ -14,7 +14,7 @@
 
 ---
 
-*Created 31 October 2026 (repository check; directive D22).  Last altered 31 October 2026: the Lean written / Lean verified split, the build-record gate, staged code, and the two wheel items held back from absorption until the owner's build; then the study gate's manifest check, fingerprinted test results, the finished-measurement and acceptance gate, `accept` and `retest`; the package's own test runner where pytest is absent, and the owner's two scripts' exit status; then the two wheel items installed provisionally by the owner's decision (§1, §2, N9 amended, §7.3); the fallback runner's teardown hooks (§7.3, N6); test-result details written in the intake's own words, never copied output (§7.3).*
+*Created 31 October 2026 (repository check; directive D22).  Last altered 5 December 2026 (Phase 194: §8 — `lean_deferred` and the `glm_use` gate, the ladder as the first item taken under both, and the nine supplied items given their records).  Before that, 31 October 2026: the Lean written / Lean verified split, the build-record gate, staged code, and the two wheel items held back from absorption until the owner's build; then the study gate's manifest check, fingerprinted test results, the finished-measurement and acceptance gate, `accept` and `retest`; the package's own test runner where pytest is absent, and the owner's two scripts' exit status; then the two wheel items installed provisionally by the owner's decision (§1, §2, N9 amended, §7.3); the fallback runner's teardown hooks (§7.3, N6); test-result details written in the intake's own words, never copied output (§7.3).*
 
 ## 0. What this document is
 
@@ -153,7 +153,9 @@ part and `ToDo/` none, and every Lean file a record cites is audited, held in
 `studies/_lean_files_needed.md`.
 
 **The command line**, `python3 -m glm_universal.intake`: `status`, `check`,
-`show <id>`, `register <path>`, `scaffold <id>` (a draft study pair in the house
+`show <id>`, `register <path>` (new material, moved into `ToDo/`), `adopt
+<item> ...` (an item already filed there with no record, nothing moved),
+`scaffold <id>` (a draft study pair in the house
 shape: Tier 0, questions, marks declared before the code, Lean obligations;
 it never overwrites), `advance <id> <stage>` (passing *tested* runs the named
 tests and records dated results, a failed run included; passing *Lean
@@ -400,3 +402,51 @@ are current until the package or the items change.
 * Studies for the four triaged items (`scaffold` drafts them).
 * `GLM-main.zip` and the supplied PDFs moved to the paths their records name, on
   the owner's machine.
+
+## 8. The owner's line of 5 December 2026: Lean at the end, absorption measured on the machine
+
+The owner said: *"Lean can be viewed as a final check (before real-world
+testing/observation) - let's not let it hold up this system and repository from
+development"*, and *"the absorb process should involve testing using the GLM
+system to see if it can be used to increase reasoning function/scope or general
+operations improvements; if the absorb is successful it should become an
+available function for the GLM and its data properly stored"*.  Two changes
+follow, both in this pipeline's own code.
+
+**`lean_deferred` — the two Lean stages passed over.**  `intake lean-defer <id>
+--decision ... --why ...` records the owner's decision that the item's named
+Lean files are checked at the end of the line: the decision, the day and why.
+`advance` and `evidence_problems` then pass *Lean written* and *Lean verified*
+over (`gates.skips_lean`), the deferral itself is what the ledger holds
+(`gates.lean_deferred_problems`), and `intake check` prints it as outstanding
+until `confirm-build <id>` records the build.  An item that names no Lean file
+does not defer anything: that is `lean-none` / `lean_not_owed`, against its
+closed study.  The earlier devices stay as they were — `absorb-ahead`,
+`lean_owed` — but none of them is now the only way past a toolchain the
+session does not have.
+
+**`glm_use` — the absorption measured on the GLM.**  `intake use <id>
+--command ... --shows ...` runs the command in the repository with `src` on the
+path and stores its exit status, its last line of output, the day and what the
+run was meant to show.  A run that does not pass is recorded and then refused,
+so the record says what happened either way, and a promotion to *absorbed*
+requires the entry (`gates.glm_use_problems`), enforced at the promotion, so a
+record absorbed before the gate existed is a note in `check` rather than an
+error it cannot answer.
+
+**The first item taken under both** is the ladder of Phase 193:
+`tool dimension ladder [n|bridge]` reaches it from the answering path, and its
+`glm_use` records `src/GLM.py -q "what is the record sphere packing in
+dimension 8"` answering *dimension 8: the record is E8 … delta^2 1/256 …
+proved: packing and lattice* as `tool dimension ladder 8`.
+
+**The backlog named.**  Nine supplied items had sat in `ToDo/` with no record
+at all, which `check` reported as nine errors and which no action could
+repair: they were given records at `received` (`catenary_hodge_package`,
+`dimensions_aristotle`, `exact_arithmetic_study`,
+`pi+phi_e_deepdive_results`, `spatial_arithmetic_study`,
+`ubp_lang_kb_combined_v4.json`, `ubp_system_kb.json`, `v27_noisecore 7 8`,
+`wobble`), with the kind and what each offers written from the material
+itself.  The ledger now stands at 59 records with 0 errors and 8 notes.
+
+*Last altered 5 December 2026 (Phase 194; §8).*

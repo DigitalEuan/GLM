@@ -50,6 +50,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 from .. import integrity
+from . import declared_causes as dc
 
 __all__ = [
     "BASELINE_PATH", "DATA_PATH", "DECLARED_CAUSES", "PREFIX_CASES",
@@ -69,17 +70,12 @@ BASELINE_LOST: str = ("baseline lost in the October 2026 reorganisation; a "
 DATA_PATH: Path = _HERE / "_data" / "ties_ladder_frozen.json"
 
 #: Why a baseline case's text may move, declared from its cause, never from
-#: its size (the causes the stored record of the last re-take carried).
+#: its size (the causes the stored record of the last re-take carried).  The
+#: tree's causes are the shared ones
+#: (:mod:`glm_universal.reasoning.declared_causes`, D21); the rounds' own stay
+#: here, and ``report-directives`` is worded for this baseline.
 DECLARED_CAUSES: Dict[str, str] = {
-    # the tree measures itself
-    "report-lean": "the tree: the Lean declaration count, measured live",
-    "report-retrieval": "the tree: the address-book index over the Lean "
-                        "declarations",
-    "report-relay": "the tree: the stack relay's strides are drawn from the "
-                    "Lean declarations",
-    "report-anonymous": "the tree: the anonymous register's queries are the "
-                        "relay's strides",
-    "report-generated": "the tree: the overlay's stored bytes, measured live",
+    **dc.tree_causes(),
     # the rounds' own
     "report-language": "Phase 150: the language report counts the evaluation "
                        "questions, which gain the round's cases",

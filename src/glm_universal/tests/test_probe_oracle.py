@@ -10,6 +10,8 @@ two facts that decide it, and a question counted `surface` really does have a
 witness that holds its fragment.
 
 Directive D7 -- no float anywhere -- is checked statically.
+
+*Last altered 7 December 2026 (§5e round: a measurement takes the session it measures against from its caller, so no reasoning module names the runtime and the Lean development leaves its closure; studies/ITERATION_COST_STUDY.md §5l).*
 """
 
 from __future__ import annotations
@@ -32,7 +34,8 @@ def _words(text: str) -> set:
 
 @pytest.fixture(scope="module")
 def report():
-    return PO.oracle_report()
+    from glm_universal.runtime.session import GeometricSession
+    return PO.oracle_report(GeometricSession())
 
 
 class TestDeclaration:

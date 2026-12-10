@@ -1,5 +1,9 @@
 """``glm_universal.runtime.tct_engine`` -- Three Column Thinking.
 
+*Last altered 6 December 2026 (the exact-arithmetic round: the `dynamics`
+template re-takes one exact decision from the question's own parameters and
+asserts the predicate the answer claims).*
+
 *Last altered 31 October 2026 (repository check: the `nearest_address`
 template re-derives Phase 150's live set and split again; the
 `report_hole_classifier`, `report_hole_ladder` and `report_hole_failures`
@@ -1436,6 +1440,52 @@ try:
     raise AssertionError("an unknown field was not refused")
 except fl.FieldError:
     pass
+'''
+
+
+def _body_dynamics(args) -> str:
+    """Re-take one exact decision from the question's own parameters.
+
+    The script rebuilds the case from the numbers the question wrote -- not
+    from the session -- steps it with the same engine under the same
+    denominator cap, and then asserts the predicate the answer claims: the
+    multiplier compared with 1, the denominator's bits rising, the mass kept,
+    or the share never leaving its open interval.  An answer that agreed with
+    itself but not with its predicate would fail here.
+    """
+    domain = str(args.get("domain", ""))
+    given = {str(k): str(v) for k, v in (args.get("given") or {}).items()}
+    return f'''# -- recompute -------------------------------------------------------------
+
+from glm_universal.reasoning import dynamics_read as dr
+from glm_universal.reasoning import exact_arithmetic as xa
+
+_GIVEN = {given!r}
+_reading = dr.read({domain!r}, **_GIVEN)
+
+observed = {{"domain": _reading["domain"], "answer": _reading["answer"]}}
+
+# The case is the question's own: the numbers were carried as decimal strings
+# and read as rationals, so no float entered the decision.
+assert _reading["domain"] == {domain!r}
+
+# The answer is the predicate, stated in the form the study's §4 states it.
+if {domain!r} == "gd":
+    _prm = xa.params(_reading["record"])
+    _multiplier = 1 - _prm["eta"] * _prm["a"]
+    assert (_reading["answer"] == "convergent") == (abs(_multiplier) < 1)
+    assert (_reading["answer"] == "divergent") == (abs(_multiplier) > 1)
+    assert (_reading["answer"] == "marginal") == (_multiplier in (1, -1))
+elif {domain!r} == "logistic":
+    _cert = xa.certificate(_reading["window"])
+    assert _cert["rising"] == _reading["answer"].startswith("yes")
+elif {domain!r} == "diff":
+    _kept, _mass = xa.conserved(_reading["window"])
+    assert _kept == _reading["answer"].startswith("yes")
+else:
+    _step = xa.absorbing(_reading["window"],
+                         xa.params(_reading["record"]))
+    assert (_step is None) == _reading["answer"].startswith("no")
 '''
 
 
@@ -3988,6 +4038,43 @@ observed = {
 '''
 
 
+def _body_describe_set(args: Mapping[str, object]) -> str:
+    """Recompute a declared set's rows from its own universe and rule."""
+    name = str(args.get("set", ""))
+    return f'''# -- recompute -------------------------------------------------------------
+
+from glm_universal.reasoning import register_files as rf
+
+rule, universe, rows = rf.SETS[{name!r}]
+members = rows()
+
+observed = {{
+    "count": str(len(members)),
+    "universe": str(len(universe())),
+    "first": ", ".join(members[:3]),
+}}
+'''
+
+
+def _body_report_dynamics(args: Mapping[str, object]) -> str:
+    """Recompute the kind's decisions, the battery's and the off-battery ones."""
+    return '''# -- recompute -------------------------------------------------------------
+
+from glm_universal.reasoning import dynamics_read as dr
+
+report = dr.report()
+
+observed = {
+    "cases": str(report["cases"]),
+    "declared": str(report["declared"]),
+    "off_battery": str(report["off_battery"]),
+    "distinct": str(report["distinct"]),
+    "answers": ",".join(str(row["answer"]).split(":")[0]
+                       for row in report["rows"]),
+}
+'''
+
+
 def _body_report_review_sweep(args: Mapping[str, object]) -> str:
     """Recompute the register of stalled results and the order it ranks in."""
     return '''# -- recompute -------------------------------------------------------------
@@ -4014,6 +4101,9 @@ for name in report["classes"]:
 #: silently generic script would verify nothing in particular.
 TEMPLATES = {
     "verify": _body_verify,
+    # 6 December 2026: one exact decision about one dynamical case, re-taken
+    # from the question's own parameters.
+    "dynamics": _body_dynamics,
     "analogy": _body_analogy,
     # v1.4.0: an analogy transported as a named relation, and the report
     # that re-solves every case through the model layer.
@@ -4140,6 +4230,8 @@ TEMPLATES = {
     "report_cumulativity": _body_report_cumulativity,
     "report_review_sweep": _body_report_review_sweep,
     "report_routes": _body_report_routes,
+    "report_dynamics": _body_report_dynamics,
+    "describe_set": _body_describe_set,
     "report_query_escalation": _body_report_query_escalation,
     "report_units": _body_report_units,
     # v1.4.0: the molecules register and the chemistry-coverage widening.

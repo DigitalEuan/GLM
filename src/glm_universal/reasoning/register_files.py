@@ -8,6 +8,17 @@ the October 2026 reorganisation; rebuilt from studies/CARRIED_READ_STUDY.md
 (§0, §1, §5, marks R1 and R2), MASTER_PLAN.md (Phase 153) and
 RequestProject/GLM/CarriedRead.lean.*
 
+*Last altered 6 December 2026 (the machine-reading round's L1:
+:func:`membership_line`, :func:`membership`, :func:`memberships` and
+:func:`membership_sets` -- one line, ``@<set>.<row>=member;``, saying which set
+a row belongs to, read out of the same file as the entries, so a register file
+that carries no membership line reads as no memberships rather than as a
+failure; then L2: :data:`SLICE` and :data:`SETS` -- the declared slice of the
+supplied radix grid, 576 cells of which 251 are exact -- with
+:func:`slice_rows`, :func:`slice_terminates`, :func:`membership_file` and
+:func:`read_membership`, which reads a whole set or refuses with one of the
+three named reasons).*
+
 Every declared **register** table of the field surface -- the ``element``
 and ``molecule`` source tables, the ITS-90 fixed points, and the carrier
 attributes of the session's default domains -- is written as
@@ -37,12 +48,19 @@ from __future__ import annotations
 import json
 import re
 from fractions import Fraction
+from math import gcd
 from pathlib import Path
-from typing import Dict, List, Mapping, Optional, Sequence, Tuple
+from typing import (Callable, Dict, FrozenSet, List, Mapping, Optional,
+                    Sequence, Tuple)
 
 __all__ = [
-    "REGISTER_KINDS", "NOT_REGISTERS", "table_path", "value_text",
-    "key_ok", "entry_line", "snapshot_element_rows", "snapshot_agreement",
+    "REGISTER_KINDS", "NOT_REGISTERS", "MEMBERSHIP_VALUE", "table_path",
+    "value_text", "key_ok", "entry_line", "membership_line", "membership",
+    "memberships", "membership_sets", "membership_file", "read_membership",
+    "SLICE", "SETS", "PRESENT_FIELD", "UNKNOWN_SET", "ROW_NOT_IN_SET",
+    "EMPTY_SET", "slice_universe", "element_universe", "element_present_rows",
+    "reduced_denominator", "base_ten_exact", "slice_cell", "slice_rows",
+    "slice_terminates", "snapshot_element_rows", "snapshot_agreement",
     "register_tables", "register_files", "table_entries",
 ]
 
@@ -96,6 +114,209 @@ def entry_line(row: str, field: str, value: object) -> Optional[str]:
     if v is None or not key_ok(str(row)) or not key_ok(str(field)):
         return None
     return f"@{row}.{field}={v};"
+
+
+# ---------------------------------------------------------------------------
+# membership -- which rows belong to a declared set (the machine-reading round)
+# ---------------------------------------------------------------------------
+
+#: The value a membership line carries.  A line says one thing only: this row
+#: belongs to this set.  It is not a field of a row and it carries no number.
+MEMBERSHIP_VALUE: str = "member"
+
+
+def membership_line(set_name: str, row: str) -> Optional[str]:
+    """``@<set>.<row>=member;`` or ``None`` when a name is not sayable.
+
+    The shape ``FOLD_MACHINE_STUDY.md`` §7.4 asks for.  It is a register line
+    in the tree's own grammar -- ``@`` a key, ``=`` a value, ``;`` the end --
+    so a set reads inside the same file an entry line does, and a reader that
+    knows entries does not mistake one for the other: a set name is not a row
+    of a register, and ``member`` is not a value any register holds.
+    """
+    if not key_ok(str(set_name)) or not key_ok(str(row)):
+        return None
+    return f"@{set_name}.{row}={MEMBERSHIP_VALUE};"
+
+
+def membership(line: str) -> Optional[Tuple[str, str]]:
+    """``(set, row)`` a membership line declares, ``None`` for any other line."""
+    text = str(line).strip()
+    if not text.startswith("@") or not text.endswith(";") or "=" not in text:
+        return None
+    head, _, value = text[1:-1].partition("=")
+    if value != MEMBERSHIP_VALUE or "." not in head:
+        return None
+    set_name, _, row = head.partition(".")
+    if not key_ok(set_name) or not key_ok(row) or "." in row:
+        return None
+    return set_name, row
+
+
+def memberships(lines: Sequence[str], set_name: str) -> Tuple[str, ...]:
+    """The rows a file declares as members of one set, in file order.
+
+    Lines of any other kind are skipped rather than refused, which is what
+    lets one membership line be read inside a register file of entry lines.
+    """
+    out: List[str] = []
+    for line in lines:
+        got = membership(line)
+        if got is not None and got[0] == set_name and got[1] not in out:
+            out.append(got[1])
+    return tuple(out)
+
+
+#: The slice of the supplied radix grid this round reads: numerators and
+#: denominators ``1..24`` of the item's ``256 x 256`` grid
+#: (``source_material/ToDo/exact_arithmetic_study/radix_grid_pure_int/``, k = 12).
+#: Declared here rather than absorbed: the item is supplied material at *Lean
+#: written* in the intake ledger, so the tree enumerates the slice by its own
+#: rule and the item stays where it is (D22), byte as supplied.
+SLICE: Tuple[int, int] = (24, 24)
+
+#: The field whose presence declares the element set below.
+PRESENT_FIELD: str = "electronegativity_pauling"
+
+
+def slice_universe() -> FrozenSet[str]:
+    """Every cell of the declared slice: the rows ``radix_exact`` may name."""
+    return frozenset(f"{n}/{d}" for n in range(1, SLICE[0] + 1)
+                     for d in range(1, SLICE[1] + 1))
+
+
+def element_universe() -> FrozenSet[str]:
+    """Every symbol of the element register: the rows a set over it may name."""
+    return frozenset(snapshot_element_rows())
+
+
+def element_present_rows() -> Tuple[str, ...]:
+    """The element rows that record :data:`PRESENT_FIELD`."""
+    rows = snapshot_element_rows()
+    return tuple(symbol for symbol, row in rows.items()
+                 if row.get(PRESENT_FIELD) is not None)
+
+
+
+
+#: The named reasons a membership reading refuses, one per case of §2.
+UNKNOWN_SET: str = "unknown-set"
+ROW_NOT_IN_SET: str = "row-not-in-set"
+EMPTY_SET: str = "empty-set"
+
+
+def reduced_denominator(n: int, d: int) -> int:
+    """``d / gcd(n, d)`` -- the denominator of ``n/d`` in lowest terms."""
+    if d <= 0:
+        raise ValueError("a denominator must be positive")
+    return int(d) // gcd(int(n), int(d))
+
+
+def base_ten_exact(n: int, d: int) -> bool:
+    """Whether ``n/d`` is written exactly in base 10: its reduced denominator
+    has no prime factor other than 2 and 5."""
+    rest = reduced_denominator(n, d)
+    while rest % 2 == 0:
+        rest //= 2
+    while rest % 5 == 0:
+        rest //= 5
+    return rest == 1
+
+
+def slice_cell(n: int, d: int) -> Optional[str]:
+    """The row name of a cell of the declared slice, ``None`` outside it."""
+    if not (1 <= int(n) <= SLICE[0]) or not (1 <= int(d) <= SLICE[1]):
+        return None
+    return f"{int(n)}/{int(d)}"
+
+
+def slice_rows(n_max: int = SLICE[0],
+               d_max: int = SLICE[1]) -> Tuple[str, ...]:
+    """The slice's exact cells, by the factor rule, in row order.
+
+    The tree's own enumeration of ``radix_exact``: nothing is read from the
+    supplied grid, and the slice is the declared one unless a caller says
+    otherwise.
+    """
+    out: List[str] = []
+    for n in range(1, n_max + 1):
+        for d in range(1, d_max + 1):
+            if base_ten_exact(n, d):
+                out.append(f"{n}/{d}")
+    return tuple(out)
+
+
+def slice_terminates(n: int, d: int, places: int = 12) -> bool:
+    """Whether long division of ``n/d`` reaches remainder 0 within ``places``
+    digits -- the second route to the same set, written as the grid writes it."""
+    r = int(n) % int(d)
+    for _ in range(places):
+        if r == 0:
+            return True
+        r = (r * 10) % int(d)
+    return r == 0
+
+
+#: The sets the machine declares: each with the rule it is read by, the
+#: universe of rows it may name, and the rows the rule finds.  A set carries
+#: its **own** universe -- validating an element set against the radix slice
+#: would refuse every member it has -- and a set is declared or it is not.
+SETS: Mapping[str, Tuple[str, Callable[[], FrozenSet[str]],
+                          Callable[[], Tuple[str, ...]]]] = {
+    "radix_exact": (
+        "the n/d of the declared slice whose reduced denominator is 2^a 5^b, "
+        "the cells base 10 resolves exactly",
+        slice_universe, slice_rows),
+    "electronegativity_present": (
+        "the rows of the element register that record " + PRESENT_FIELD,
+        element_universe, element_present_rows),
+}
+
+
+def membership_file(set_name: str, rows: Sequence[str]) -> Tuple[str, ...]:
+    """The lines declaring ``rows`` members of ``set_name``."""
+    return tuple(line for line in (membership_line(set_name, row)
+                                   for row in rows) if line)
+
+
+def read_membership(lines: Sequence[str],
+                    set_name: str) -> Dict[str, object]:
+    """Read one set's members out of a file, or refuse with a named reason.
+
+    The three refusals of ``studies/MACHINE_READING_STUDY.md`` §2, each named:
+    a set the machine does not declare (:data:`UNKNOWN_SET`), a row that is not
+    a row of that set's declared universe (:data:`ROW_NOT_IN_SET`), and a set
+    with no line at all (:data:`EMPTY_SET`).  A row of the universe that is not
+    declared a member is simply not a member -- that is an answer, not a
+    refusal.
+    """
+    if set_name not in SETS:
+        return {"set": set_name, "members": (), "refusal": UNKNOWN_SET,
+                "declared": False, "lines": 0}
+    known = SETS[set_name][1]()
+    found = memberships(lines, set_name)
+    if not found:
+        return {"set": set_name, "members": (), "refusal": EMPTY_SET,
+                "declared": True, "lines": 0}
+    outside = [row for row in found if row not in known]
+    if outside:
+        return {"set": set_name, "members": (), "refusal": ROW_NOT_IN_SET,
+                "declared": True, "lines": len(found), "outside": outside}
+    return {"set": set_name, "members": found, "refusal": None,
+            "declared": True, "lines": len(found)}
+
+
+def membership_sets(lines: Sequence[str]) -> Dict[str, Tuple[str, ...]]:
+    """Every set a file declares, each with its members in file order."""
+    out: Dict[str, List[str]] = {}
+    for line in lines:
+        got = membership(line)
+        if got is None:
+            continue
+        out.setdefault(got[0], [])
+        if got[1] not in out[got[0]]:
+            out[got[0]].append(got[1])
+    return {name: tuple(rows) for name, rows in out.items()}
 
 
 # ---------------------------------------------------------------------------

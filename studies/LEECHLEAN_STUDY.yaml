@@ -1,0 +1,94 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 10 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: 'The measurement is declared in §3 (I3) and not taken: the share of the corpus''s Lean
+  files that the item''s part lexer round-trips **byte-exact**, and whether every part gets a distinct
+  address. Until the Python half is ported, no figure exists.'
+directives:
+- D22
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - lean_check.py
+  lean:
+  - AxiomAuditAll
+  - IntakeChecks/Derivability
+  - IntakeChecks/LeechLeanCodec
+  - IntakeChecks/LeechLeanGolay
+  - IntakeChecks/NextTerm
+  - IntakeChecks/RuleThirtyBits
+  - IntakeChecks/SporadicOrderCheck
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: LEECHLEAN_STUDY.md
+  test:
+  - test_leech_lean.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: LEECHLEAN_STUDY
+junctions: []
+last_altered: 10 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - I1
+  - I2
+  - I3
+  - I4
+  met: []
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: Does the supplied item `leechlean` help the GLM as it offers, once its tests pass, its finite
+  claims are proved in Lean and its help is measured?
+recomputed_by: '`glm_universal.lean_check.check_tree`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 0-what-this-document-is
+  heading: 0. What this document is
+- anchor: 1-what-the-item-offers-and-what-is-taken-from-it
+  heading: 1. What the item offers, and what is taken from it
+- anchor: 2-the-questions
+  heading: 2. The questions
+- anchor: 3-the-marks-declared-before-the-code
+  heading: 3. The marks, declared before the code
+- anchor: 4-controls
+  heading: 4. Controls
+- anchor: 5-lean-obligations
+  heading: 5. Lean obligations
+- anchor: 6-what-this-round-does-not-do
+  heading: 6. What this round does not do
+- anchor: 7-files
+  heading: 7. Files
+- anchor: 8-the-measurement
+  heading: 8. The measurement
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: leechlean — intake study (draft)
+verdict: '**Half taken.** The Lean half is in the tree: six files, imported by `AxiomAuditAll.lean`, read
+  by `lean_check` (434 files, 9,818 declarations, OK) and read again by `tests/test_leech_lean.py` (8
+  tests) — **audited here, not built**, because this workspace has no Lean build to run. The Python half
+  is left (§1), and the measurement of the help is not taken.'
+wobble_deps: []

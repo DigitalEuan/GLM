@@ -1,0 +1,89 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 10 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: '**The count of rows in which `glm_score` is supplied — 0 of 3,370 — with the 3,370 rows
+  whose `smith_score` equals `mean_gamma` as the second read.** Both are exact counts (D7).'
+directives:
+- D7
+- D22
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - engineering/speak.py
+  - engineering/wheels.py
+  - reasoning/formula_wheel_ranking.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: FORMULA_WHEEL_RANKING_STUDY.md
+  test: []
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: FORMULA_WHEEL_RANKING_STUDY
+junctions: []
+last_altered: 10 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared: []
+  met: []
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: The item's record demands that a credible Golay–Leech contribution be shown by **blinded held-out
+  comparisons** against raw `EXT10`, conventional complex-plane, symbolic and signal-processing methods,
+  not inferred from assembling the modules. Can the one table the item supplies — `glm_smith_matching_candidates.csv`,
+  3,370 matching networks — carry that comparison at all?
+recomputed_by: '`glm_universal.reasoning.formula_wheel_ranking.measure`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 0-what-this-document-is
+  heading: 0. What this document is
+- anchor: 1-what-was-supplied-and-what-was-not
+  heading: 1. What was supplied, and what was not
+- anchor: 2-the-question-and-the-bar-declared-before-measuring
+  heading: 2. The question, and the bar, declared before measuring
+- anchor: 3-the-table-as-an-instrument
+  heading: 3. The table as an instrument
+- anchor: 4-the-rank-instrument-calibrated-on-the-records-own-figures
+  heading: 4. The rank instrument, calibrated on the record's own figures
+- anchor: 5-why-no-score-is-written
+  heading: 5. Why no score is written
+- anchor: 6-what-this-cannot-say
+  heading: 6. What this cannot say
+- anchor: 7-the-answer
+  heading: 7. The answer
+status: negative
+successors: []
+superseded_by: ''
+supersedes: []
+title: formula_wheel — can the candidate table carry the blind ranking?
+verdict: '**No.** `glm_score` is empty in all 3,370 rows, so no GLM ranking was ever supplied. `smith_score`
+  repeats `mean_gamma` in all 3,370, so the table has **one** figure of merit under two names. Every row
+  shares its key with another (1,684 groups), so a split that does not group by key puts a candidate''s
+  near-twin on both sides. There is no held-out row, no load, no band and no frequency plan, so every
+  numeric column is one Smith model applied to the same inputs. **No Golay score is written here, because
+  with no held-out column any score would be read against the model that produced its inputs: the comparison
+  could not fail, and a test that cannot fail is not run.** The rank instrument itself is sound: the two
+  routes reproduce the record''s own §7.4 figures to the last digit (0.3396 for raw distance, 0.9687 for
+  the Smith mean). 10 tests pass.'
+wobble_deps: []

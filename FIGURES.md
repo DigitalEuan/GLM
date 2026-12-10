@@ -14,7 +14,7 @@ Two rows are measured from outside the package and are marked as such: the colle
 
 ## At a glance
 
-**8 registers** holding 1143 carriers, reached through **31 query kinds** of which one dispatches **67 report subjects**; **118 elements** and **51 molecules**; **357 meanings** in the lexicon; **33 probes** of which 20 hold and 13 break; **237 cases** end to end; **264 test files**; **418 Lean files** carrying 0 sorries.
+**8 registers** holding 1143 carriers, reached through **32 query kinds** of which one dispatches **68 report subjects**; **118 elements** and **51 molecules**; **357 meanings** in the lexicon; **36 probes** of which 23 hold and 13 break; **245 cases** end to end; **287 test files**; **433 Lean files** carrying 0 sorries.
 
 ## Sentences
 
@@ -23,12 +23,12 @@ Quote these verbatim.  `tests/test_figures.py` finds every phrase of the shape i
 | name | sentence | shape | counts |
 |---|---|---|---|
 | `directives` | 22 standing rules | `\b\d+ standing rules\b` | how many rules there are |
-| `evaluation_cases` | 237 CLI cases | `\b\d+ CLI cases\b` | the evaluation set |
-| `lean_files` | 418 Lean files | `\b\d+ Lean files\b` | the Lean development |
-| `query_kinds` | 31 query kinds | `\b\d+ query kinds\b` | how many query kinds |
+| `evaluation_cases` | 245 CLI cases | `\b\d+ CLI cases\b` | the evaluation set |
+| `lean_files` | 433 Lean files | `\b\d+ Lean files\b` | the Lean development |
+| `query_kinds` | 32 query kinds | `\b\d+ query kinds\b` | how many query kinds |
 | `registers` | 8 registers | `\b\d+ registers\b` | how many registers there are |
-| `report_subjects` | 67 report subjects | `\b\d+ report subjects\b` | how many subjects |
-| `test_files` | 264 test files | `\b\d+ test files\b` | how many test files |
+| `report_subjects` | 68 report subjects | `\b\d+ report subjects\b` | how many subjects |
+| `test_files` | 287 test files | `\b\d+ test files\b` | how many test files |
 
 ## Package surface
 
@@ -37,12 +37,12 @@ Quote these verbatim.  `tests/test_figures.py` finds every phrase of the shape i
 | `version` | 1.23.0 |
 | `subpackages` | substrate, data_objects, reasoning, semantics, recipe, language, runtime, migration, benchmarks, capabilities, evaluation |
 | `subpackage_count` | 11 |
-| `modules_by_subpackage` | substrate 13, data_objects 14, reasoning 242, semantics 6, recipe 4, language 7, runtime 83, migration 3, benchmarks 2, capabilities 3, evaluation 54 |
-| `module_count` | 431 |
-| `query_kinds` | verify, analogy, describe, nearest, product, cluster, spatial, project, trilinear, coherence, report, angle, task, pi_groups, meaning, real, compare, measure, comparative, derive, field, ordering, extremum, carrier, locate, hole, corpus, tool, study, sequence, unknown |
-| `query_kind_count` | 31 |
-| `report_subjects` | relations, leech distribution, theta, subalgebra, information loss, golay decoding, superposition, leech construction, facets, monster stack, multiresolution, migration, state migration, concept store, fusion, benchmarks, semantics, infinite values, capabilities, analogies, conjugates, completion, vagueness, admission, transform decoder, deep holes, units, molecules, chemistry coverage, blueprint, reversible, mantissa, engine, noise, signature, drift, catalog, containers, companion, lattices, shells, llvq, harmony, economics, lean, directives, pipeline, escalation, measure, names, recipe, language, searchloop, retrieval, relay, anonymous, controller, generated, landscape, hole classifier, hole ladder, hole failures, hole configuration, cumulativity, query escalation, review sweep, routes |
-| `report_subject_count` | 67 |
+| `modules_by_subpackage` | substrate 14, data_objects 14, reasoning 261, semantics 6, recipe 4, language 7, runtime 84, migration 3, benchmarks 2, capabilities 4, evaluation 54 |
+| `module_count` | 453 |
+| `query_kinds` | verify, analogy, describe, nearest, product, cluster, spatial, project, trilinear, coherence, report, angle, task, pi_groups, meaning, real, compare, measure, comparative, derive, field, ordering, extremum, carrier, locate, hole, corpus, tool, study, sequence, dynamics, unknown |
+| `query_kind_count` | 32 |
+| `report_subjects` | relations, leech distribution, theta, subalgebra, information loss, golay decoding, superposition, leech construction, facets, monster stack, multiresolution, migration, state migration, concept store, fusion, benchmarks, semantics, infinite values, capabilities, analogies, conjugates, completion, vagueness, admission, transform decoder, deep holes, units, molecules, chemistry coverage, blueprint, reversible, mantissa, engine, noise, signature, drift, catalog, containers, companion, lattices, shells, llvq, harmony, economics, lean, directives, pipeline, escalation, measure, names, recipe, language, searchloop, retrieval, relay, anonymous, controller, generated, landscape, hole classifier, hole ladder, hole failures, hole configuration, cumulativity, query escalation, review sweep, routes, dynamics |
+| `report_subject_count` | 68 |
 | `domains` | physics, chemistry, molecules, mathematics, lexicon, spatial, harmonics, economics |
 | `domain_count` | 8 |
 | `tasks` | grid, physics, concepts |
@@ -132,28 +132,28 @@ Quote these verbatim.  `tests/test_figures.py` finds every phrase of the shape i
 
 | figure | value |
 |---|---|
-| `probes` | 33 |
-| `holds` | 20 |
+| `probes` | 36 |
+| `holds` | 23 |
 | `breaks` | 13 |
 | `errors` | 0 |
 | `surprises` | (none) |
 | `areas` | 9 |
-| `by_area` | algebra {'holds': 0, 'breaks': 1, 'error': 0}, carriers {'holds': 2, 'breaks': 1, 'error': 0}, dynamic carrier {'holds': 4, 'breaks': 2, 'error': 0}, layers {'holds': 1, 'breaks': 2, 'error': 0}, reals {'holds': 6, 'breaks': 4, 'error': 0}, runtime {'holds': 5, 'breaks': 0, 'error': 0}, scale {'holds': 1, 'breaks': 1, 'error': 0}, semantics {'holds': 1, 'breaks': 1, 'error': 0}, substrate {'holds': 0, 'breaks': 1, 'error': 0} |
+| `by_area` | algebra {'holds': 0, 'breaks': 1, 'error': 0}, carriers {'holds': 2, 'breaks': 1, 'error': 0}, dynamic carrier {'holds': 4, 'breaks': 2, 'error': 0}, layers {'holds': 1, 'breaks': 2, 'error': 0}, reals {'holds': 6, 'breaks': 4, 'error': 0}, runtime {'holds': 5, 'breaks': 0, 'error': 0}, scale {'holds': 1, 'breaks': 1, 'error': 0}, semantics {'holds': 1, 'breaks': 1, 'error': 0}, substrate {'holds': 3, 'breaks': 1, 'error': 0} |
 | `breaking_probes` | algebra_product_is_associative, carrier_non_dyadic_denominator, dynamic_24d_arbitrary_target, dynamic_repair_is_single_valued, layers_can_compute_addition, real_division_by_an_undecided_value, real_equality_is_decidable, real_surrogate_on_a_grid_point, real_value_as_carrier, scale_more_than_24_coordinates, semantics_open_vocabulary, substrate_repair_radius, tax_conservation_above_bits |
 
 ## End-to-end evaluation set
 
 | figure | value |
 |---|---|
-| `cases` | 237 |
-| `kinds_covered` | 31 |
-| `by_kind` | analogy 11, angle 2, carrier 9, cluster 2, coherence 2, comparative 7, compare 4, corpus 5, derive 4, describe 8, extremum 10, field 8, hole 5, locate 14, meaning 6, measure 9, nearest 14, ordering 10, pi_groups 2, product 1, project 1, real 5, report 69, sequence 4, spatial 2, study 2, task 3, tool 9, trilinear 2, unknown 1, verify 6 |
-| `expected_answers` | 187 |
-| `expected_refusals` | 50 |
-| `refusals_boundary` | 50 |
+| `cases` | 245 |
+| `kinds_covered` | 32 |
+| `by_kind` | analogy 11, angle 2, carrier 9, cluster 2, coherence 2, comparative 7, compare 4, corpus 5, derive 4, describe 9, dynamics 6, extremum 10, field 8, hole 5, locate 14, meaning 6, measure 9, nearest 14, ordering 10, pi_groups 2, product 1, project 1, real 5, report 70, sequence 4, spatial 2, study 2, task 3, tool 9, trilinear 2, unknown 1, verify 6 |
+| `expected_answers` | 194 |
+| `expected_refusals` | 51 |
+| `refusals_boundary` | 51 |
 | `refusals_gap` | 0 |
 | `gap_cases` | (none) |
-| `report_subjects_exercised` | 68 |
+| `report_subjects_exercised` | 69 |
 
 ## Benchmarks
 
@@ -171,15 +171,15 @@ Quote these verbatim.  `tests/test_figures.py` finds every phrase of the shape i
 | figure | value |
 |---|---|
 | `root` | lean |
-| `files` | 418 |
-| `lines` | 103396 |
+| `files` | 433 |
+| `lines` | 107028 |
 | `sorries` | 0 |
-| `file_names` | RequestProject/GLM/Address.lean, RequestProject/GLM/AddressRead.lean, RequestProject/GLM/Admission.lean, RequestProject/GLM/AffineOutput.lean, RequestProject/GLM/Agree.lean, RequestProject/GLM/AlignmentPoints.lean, RequestProject/GLM/Anonymous.lean, RequestProject/GLM/AnsweringQuestion.lean, RequestProject/GLM/AstIndex.lean, RequestProject/GLM/AxiomAuditAll.lean, RequestProject/GLM/AxiomGuard.lean, RequestProject/GLM/BudgetReading.lean, RequestProject/GLM/Calibration.lean, RequestProject/GLM/CarriedFork.lean, RequestProject/GLM/CarriedRead.lean, RequestProject/GLM/Cascade.lean, RequestProject/GLM/CellGuard.lean, RequestProject/GLM/CelsiusRegister.lean, RequestProject/GLM/CertifiedStreams.lean, RequestProject/GLM/CitationScope.lean, RequestProject/GLM/CognitionRoundTwo.lean, RequestProject/GLM/ColumnExtremum.lean, RequestProject/GLM/Combiner.lean, RequestProject/GLM/Comparative.lean, RequestProject/GLM/Completion.lean, RequestProject/GLM/ComposedRadicals.lean, RequestProject/GLM/Comp... |
+| `file_names` | RequestProject/GLM/Address.lean, RequestProject/GLM/AddressRead.lean, RequestProject/GLM/Admission.lean, RequestProject/GLM/AdversarialDialogue.lean, RequestProject/GLM/AffineOutput.lean, RequestProject/GLM/Agree.lean, RequestProject/GLM/AlignmentPoints.lean, RequestProject/GLM/Anonymous.lean, RequestProject/GLM/AnsweringQuestion.lean, RequestProject/GLM/AstIndex.lean, RequestProject/GLM/AxiomAuditAll.lean, RequestProject/GLM/AxiomGuard.lean, RequestProject/GLM/BudgetReading.lean, RequestProject/GLM/Calibration.lean, RequestProject/GLM/CarriedFork.lean, RequestProject/GLM/CarriedRead.lean, RequestProject/GLM/Cascade.lean, RequestProject/GLM/CellGuard.lean, RequestProject/GLM/CelsiusRegister.lean, RequestProject/GLM/CertifiedStreams.lean, RequestProject/GLM/CitationScope.lean, RequestProject/GLM/CognitionRoundTwo.lean, RequestProject/GLM/ColumnExtremum.lean, RequestProject/GLM/Combiner.lean, RequestProject/GLM/Comparative.lean, RequestProject/GLM/Completion.lean, RequestProject/GLM/C... |
 
 ## The test suite
 
 | figure | value |
 |---|---|
-| `test_files` | 264 |
-| `file_names` | test_address_read.py, test_admission.py, test_adversarial_dialogue.py, test_affine_output.py, test_agree_channel.py, test_analogy_models.py, test_anonymous.py, test_answering_question.py, test_apply_reorganisation.py, test_ast_index.py, test_axiom_guard.py, test_benchmarks.py, test_blockers.py, test_blueprint.py, test_budget_reading.py, test_capabilities.py, test_carried_fork.py, test_carried_read.py, test_carrier_read.py, test_catalog.py, test_cell_guard.py, test_celsius_register.py, test_cent_bridge.py, test_cent_router.py, test_cent_wheels.py, test_citation_scope.py, test_coherence.py, test_colour_induction.py, test_column_extremum.py, test_combiner.py, test_companion.py, test_comparative.py, test_comparison_classes.py, test_composed_radical.py, test_confidence_curve.py, test_confidence_floor.py, test_configuration_classifier.py, test_configuration_reading.py, test_conjugate.py, test_connected_machine.py, test_connected_two.py, test_constant_bound.py, test_constants.py, test_cons... |
-| `collected` | None |
+| `test_files` | 287 |
+| `file_names` | test_address_read.py, test_admission.py, test_adversarial_dialogue.py, test_affine_output.py, test_agree_channel.py, test_analogy_models.py, test_anonymous.py, test_answering_question.py, test_apply_reorganisation.py, test_ast_index.py, test_axiom_guard.py, test_benchmarks.py, test_blockers.py, test_blueprint.py, test_budget_reading.py, test_capabilities.py, test_carried_fork.py, test_carried_read.py, test_carrier_read.py, test_catalog.py, test_catenary_hodge_item.py, test_cell_guard.py, test_celsius_register.py, test_cent_bridge.py, test_cent_router.py, test_cent_union.py, test_cent_wheels.py, test_citation_scope.py, test_coherence.py, test_colour_induction.py, test_column_extremum.py, test_combiner.py, test_companion.py, test_comparative.py, test_comparison_classes.py, test_composed_radical.py, test_confidence_curve.py, test_confidence_floor.py, test_configuration_classifier.py, test_configuration_reading.py, test_conjugate.py, test_connected_machine.py, test_connected_two.py, tes... |
+| `collected` | 7017 |

@@ -43,10 +43,10 @@
    "strict+both": {
     "M1": true,
     "M2": false,
-    "M3": false,
+    "M3": true,
     "M4": false,
     "adopted": false,
-    "answers_given_up": 497,
+    "answers_given_up": 502,
     "damage": [
      "register: 541 -> 176 correct",
      "dimension: 80 -> 0 correct",
@@ -56,12 +56,12 @@
     ],
     "matched_control_wrongs_removed": 13,
     "program": {
-     "correct": 19,
+     "correct": 25,
      "queries": 576,
-     "refused": 557,
+     "refused": 551,
      "wrong": 0
     },
-    "wrongs_removed": 13
+    "wrongs_removed": 14
    },
    "strict+code": {
     "M1": true,
@@ -69,7 +69,7 @@
     "M3": true,
     "M4": false,
     "adopted": false,
-    "answers_given_up": 495,
+    "answers_given_up": 502,
     "damage": [
      "register: 541 -> 176 correct",
      "dimension: 80 -> 0 correct",
@@ -77,14 +77,14 @@
      "physics: 82 -> 0 correct",
      "harmony: 95 -> 16 correct"
     ],
-    "matched_control_wrongs_removed": 12,
+    "matched_control_wrongs_removed": 13,
     "program": {
-     "correct": 21,
+     "correct": 25,
      "queries": 576,
-     "refused": 555,
+     "refused": 551,
      "wrong": 0
     },
-    "wrongs_removed": 13
+    "wrongs_removed": 14
    },
    "strict+margin": {
     "M1": true,
@@ -92,16 +92,16 @@
     "M3": true,
     "M4": true,
     "adopted": true,
-    "answers_given_up": 150,
+    "answers_given_up": 105,
     "damage": [],
-    "matched_control_wrongs_removed": 2,
+    "matched_control_wrongs_removed": 3,
     "program": {
-     "correct": 366,
+     "correct": 422,
      "queries": 576,
-     "refused": 210,
+     "refused": 154,
      "wrong": 0
     },
-    "wrongs_removed": 13
+    "wrongs_removed": 14
    },
    "veto+both": {
     "M1": false,
@@ -109,16 +109,16 @@
     "M3": true,
     "M4": true,
     "adopted": false,
-    "answers_given_up": 17,
+    "answers_given_up": 15,
     "damage": [],
-    "matched_control_wrongs_removed": 0,
+    "matched_control_wrongs_removed": 1,
     "program": {
-     "correct": 490,
+     "correct": 505,
      "queries": 576,
-     "refused": 77,
-     "wrong": 9
+     "refused": 64,
+     "wrong": 7
     },
-    "wrongs_removed": 4
+    "wrongs_removed": 7
    },
    "veto+code": {
     "M1": false,
@@ -126,14 +126,14 @@
     "M3": false,
     "M4": true,
     "adopted": false,
-    "answers_given_up": 13,
+    "answers_given_up": 8,
     "damage": [],
-    "matched_control_wrongs_removed": 0,
+    "matched_control_wrongs_removed": 1,
     "program": {
-     "correct": 490,
+     "correct": 505,
      "queries": 576,
-     "refused": 73,
-     "wrong": 13
+     "refused": 57,
+     "wrong": 14
     },
     "wrongs_removed": 0
    },
@@ -143,16 +143,16 @@
     "M3": true,
     "M4": true,
     "adopted": false,
-    "answers_given_up": 4,
+    "answers_given_up": 7,
     "damage": [],
-    "matched_control_wrongs_removed": 0,
+    "matched_control_wrongs_removed": 1,
     "program": {
-     "correct": 503,
+     "correct": 513,
      "queries": 576,
-     "refused": 64,
-     "wrong": 9
+     "refused": 56,
+     "wrong": 7
     },
-    "wrongs_removed": 4
+    "wrongs_removed": 7
    }
   }
  },
@@ -1105,188 +1105,188 @@
   {
    "configurations": {
     "strict+both": {
-     "answers_given_up": 497,
+     "answers_given_up": 502,
      "control_matched_refusal": {
-      "correct": 19,
+      "correct": 24,
       "queries": 576,
-      "refused": 557,
-      "wrong": 0
+      "refused": 551,
+      "wrong": 1
      },
      "control_matched_wrongs_removed": 13,
      "control_reshuffled": {
-      "correct": 6,
+      "correct": 0,
       "queries": 576,
-      "refused": 570,
+      "refused": 576,
       "wrong": 0
      },
      "guard": "strict",
      "reading": "both",
      "score": {
-      "correct": 19,
+      "correct": 25,
       "queries": 576,
-      "refused": 557,
+      "refused": 551,
       "wrong": 0
      },
-     "wrongs_removed": 13
+     "wrongs_removed": 14
     },
     "strict+code": {
-     "answers_given_up": 495,
+     "answers_given_up": 502,
      "control_matched_refusal": {
-      "correct": 20,
+      "correct": 24,
       "queries": 576,
-      "refused": 555,
+      "refused": 551,
       "wrong": 1
      },
-     "control_matched_wrongs_removed": 12,
+     "control_matched_wrongs_removed": 13,
      "control_reshuffled": {
-      "correct": 10,
+      "correct": 4,
       "queries": 576,
-      "refused": 566,
+      "refused": 572,
       "wrong": 0
      },
      "guard": "strict",
      "reading": "code",
      "score": {
-      "correct": 21,
+      "correct": 25,
       "queries": 576,
-      "refused": 555,
+      "refused": 551,
       "wrong": 0
      },
-     "wrongs_removed": 13
+     "wrongs_removed": 14
     },
     "strict+margin": {
-     "answers_given_up": 150,
+     "answers_given_up": 105,
      "control_matched_refusal": {
-      "correct": 355,
+      "correct": 411,
       "queries": 576,
-      "refused": 210,
+      "refused": 154,
       "wrong": 11
      },
-     "control_matched_wrongs_removed": 2,
+     "control_matched_wrongs_removed": 3,
      "control_reshuffled": {
-      "correct": 46,
+      "correct": 47,
       "queries": 576,
       "refused": 529,
-      "wrong": 1
+      "wrong": 0
      },
      "guard": "strict",
      "reading": "margin",
      "score": {
-      "correct": 366,
+      "correct": 422,
       "queries": 576,
-      "refused": 210,
+      "refused": 154,
       "wrong": 0
      },
-     "wrongs_removed": 13
+     "wrongs_removed": 14
     },
     "veto+both": {
-     "answers_given_up": 17,
-     "control_matched_refusal": {
-      "correct": 486,
-      "queries": 576,
-      "refused": 77,
-      "wrong": 13
-     },
-     "control_matched_wrongs_removed": 0,
-     "control_reshuffled": {
-      "correct": 301,
-      "queries": 576,
-      "refused": 265,
-      "wrong": 10
-     },
-     "guard": "veto",
-     "reading": "both",
-     "score": {
-      "correct": 490,
-      "queries": 576,
-      "refused": 77,
-      "wrong": 9
-     },
-     "wrongs_removed": 4
-    },
-    "veto+code": {
-     "answers_given_up": 13,
-     "control_matched_refusal": {
-      "correct": 490,
-      "queries": 576,
-      "refused": 73,
-      "wrong": 13
-     },
-     "control_matched_wrongs_removed": 0,
-     "control_reshuffled": {
-      "correct": 493,
-      "queries": 576,
-      "refused": 70,
-      "wrong": 13
-     },
-     "guard": "veto",
-     "reading": "code",
-     "score": {
-      "correct": 490,
-      "queries": 576,
-      "refused": 73,
-      "wrong": 13
-     },
-     "wrongs_removed": 0
-    },
-    "veto+margin": {
-     "answers_given_up": 4,
+     "answers_given_up": 15,
      "control_matched_refusal": {
       "correct": 499,
       "queries": 576,
       "refused": 64,
       "wrong": 13
      },
-     "control_matched_wrongs_removed": 0,
+     "control_matched_wrongs_removed": 1,
      "control_reshuffled": {
-      "correct": 304,
+      "correct": 234,
       "queries": 576,
-      "refused": 262,
-      "wrong": 10
+      "refused": 330,
+      "wrong": 12
+     },
+     "guard": "veto",
+     "reading": "both",
+     "score": {
+      "correct": 505,
+      "queries": 576,
+      "refused": 64,
+      "wrong": 7
+     },
+     "wrongs_removed": 7
+    },
+    "veto+code": {
+     "answers_given_up": 8,
+     "control_matched_refusal": {
+      "correct": 506,
+      "queries": 576,
+      "refused": 57,
+      "wrong": 13
+     },
+     "control_matched_wrongs_removed": 1,
+     "control_reshuffled": {
+      "correct": 492,
+      "queries": 576,
+      "refused": 70,
+      "wrong": 14
+     },
+     "guard": "veto",
+     "reading": "code",
+     "score": {
+      "correct": 505,
+      "queries": 576,
+      "refused": 57,
+      "wrong": 14
+     },
+     "wrongs_removed": 0
+    },
+    "veto+margin": {
+     "answers_given_up": 7,
+     "control_matched_refusal": {
+      "correct": 507,
+      "queries": 576,
+      "refused": 56,
+      "wrong": 13
+     },
+     "control_matched_wrongs_removed": 1,
+     "control_reshuffled": {
+      "correct": 234,
+      "queries": 576,
+      "refused": 330,
+      "wrong": 12
      },
      "guard": "veto",
      "reading": "margin",
      "score": {
-      "correct": 503,
+      "correct": 513,
       "queries": 576,
-      "refused": 64,
-      "wrong": 9
+      "refused": 56,
+      "wrong": 7
      },
-     "wrongs_removed": 4
+     "wrongs_removed": 7
     }
    },
    "operation": "program",
    "queries": 576,
    "readings": {
     "code": {
-     "correct": 24,
+     "correct": 28,
      "queries": 576,
-     "refused": 536,
-     "wrong": 16
+     "refused": 540,
+     "wrong": 8
     },
     "code_reshuffled": {
-     "correct": 12,
+     "correct": 4,
      "queries": 576,
-     "refused": 552,
-     "wrong": 12
+     "refused": 548,
+     "wrong": 24
     },
     "margin": {
-     "correct": 384,
+     "correct": 450,
      "queries": 576,
-     "refused": 192,
+     "refused": 126,
      "wrong": 0
     },
     "margin_reshuffled": {
-     "correct": 50,
+     "correct": 49,
      "queries": 576,
-     "refused": 319,
-     "wrong": 207
+     "refused": 234,
+     "wrong": 293
     },
     "primary": {
-     "correct": 503,
+     "correct": 513,
      "queries": 576,
-     "refused": 60,
-     "wrong": 13
+     "refused": 49,
+     "wrong": 14
     }
    },
    "title": "program text: which file is this declaration from?"
@@ -1297,5 +1297,5 @@
   "margin",
   "both"
  ],
- "source_digest": "9963d2bff14d335f12f862eb872dba42047b991e592a403b0a4fb3b6400c4870"
+ "source_digest": "34ea87a5db1b64f102cf9bf6c3d521acf2a46d72fe7b1de8277a4a36ed4a6f8d"
 }

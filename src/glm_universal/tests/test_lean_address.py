@@ -11,10 +11,25 @@ rather than a decoration:
   from the feature map rather than from the quantiser;
 * the digest guard reports a stale address book rather than answering from it.
 
+*Last altered 7 December 2026 (the three failures cleared): the citation scan
+joins adjacent string literals before it looks for names, because Python joins
+them at compile time and a name broken across two lines is one name in the
+source; the illustrations `lean_address.py` and `session.py` name are recorded
+as such, and `test_session.py` joins the fixture list.*
+
+*Last altered 7 December 2026 (the review): the stored table's own date is
+stated as prose -- "the table dates from 4 December 2026" -- because the word
+`Created` in that sentence made the dates check read the table as this file's
+creation and convict the file of being altered before it was made.*
+
 *Last altered 31 October 2026 (repository check): the package README is read
 at ``src/glm_universal/README.md``, where the October 2026 reorganisation put
 it; a file that declares nothing must be a root or an audit file (imports,
 ``open``, ``#print axioms``, ``#guard_axioms`` only).*
+
+*Last altered 4 December 2026 (the agent-development round): the stored
+feature table is served only when its names are the tree's declarations, and
+``StaleStoredTableTest`` holds that rule.*
 
 Nothing here recomputes the whole book -- one nearest-point decode costs about
 a tenth of a second and there are hundreds of declarations.  The stored book is
@@ -558,8 +573,13 @@ class TestEveryCitedTheoremExists(unittest.TestCase):
     #: reference holds and the source parser does not.
     #: ``GLM.main`` and ``GLM.routed_result`` are functions of the command
     #: line script imported as a module, and ``GLM.py's`` is prose about it.
+    #: ``GLM.CentWheels.Supplied.W21_`` is a family of declarations that had
+    #: gone from the tree when ``lean_address`` met a book that named them, and
+    #: ``GLM.HeadSet.mono_2`` is ``session``'s example of how a name splits into
+    #: words; both are named as illustrations of what went wrong, not cited.
     IGNORED = {"GLM.py", "GLM.py's", "GLM.lean", "GLM.Sakuma.third._proof_1",
-               "GLM.main", "GLM.routed_result"}
+               "GLM.main", "GLM.routed_result",
+               "GLM.CentWheels.Supplied.W21_", "GLM.HeadSet.mono_2"}
 
     #: This file deliberately cites names that do not exist, to check that
     #: they are refused, and is therefore excluded from its own audit.
@@ -567,12 +587,32 @@ class TestEveryCitedTheoremExists(unittest.TestCase):
 
     #: Files whose ``GLM....`` names are fixtures of a toy development, not
     #: citations of this one (Phase 101's scoped-reader tests).
-    #: ``test_intake.py`` registers a toy item whose Lean is ``GLM.Demo``.
-    FIXTURES = frozenset({"test_citation_scope.py", "test_intake.py"})
+    #: ``test_intake.py`` registers a toy item whose Lean is ``GLM.Demo``, and
+    #: ``test_session.py`` hands the context reader a handful of made-up
+    #: declarations (``GLM.Lattice.leech_spanning`` and its neighbours).
+    FIXTURES = frozenset({"test_citation_scope.py", "test_intake.py",
+                          "test_session.py"})
 
     #: A Lean *module* name (``RequestProject.GLM.X``) is a file, not a
     #: declaration, so a ``GLM`` preceded by a dot is not read as a citation.
     CITATION = re.compile(r"(?<![.\w])GLM(?:\.[A-Za-z_][A-Za-z0-9_']*)+")
+
+    #: Python joins adjacent string literals at compile time, so a citation
+    #: broken across two lines to keep the width -- ``f"...lattice_"`` then
+    #: ``f"character_ne_pi..."`` -- is one name in the source and one string
+    #: after parsing.  The scan reads the text, so it joins the fragments
+    #: first: a closing quote, the line break, an optional prefix and an
+    #: opening quote become a single quote.
+    CONCATENATION = re.compile(r"(['\"])\s*\n\s*[rbfu]{0,2}(['\"])")
+
+    @classmethod
+    def cited(cls, path):
+        """Every ``GLM....`` name the source of ``path`` names."""
+        text = path.read_text(encoding="utf-8")
+        joined = cls.CONCATENATION.sub("", text)
+        while joined != text:
+            text, joined = joined, cls.CONCATENATION.sub("", joined)
+        return cls.CITATION.findall(joined)
 
     @classmethod
     def setUpClass(cls):
@@ -614,7 +654,7 @@ class TestEveryCitedTheoremExists(unittest.TestCase):
             if ("__pycache__" in str(path) or path.name == self.SELF
                     or path.name in self.FIXTURES):
                 continue
-            for cited in self.CITATION.findall(path.read_text(encoding="utf-8")):
+            for cited in self.cited(path):
                 if (cited in self.IGNORED or self.known(cited)
                         or self.recorded_absent(cited)):
                     continue
@@ -687,6 +727,40 @@ class TestDocumentsQuoteTheCurrentCorpus(unittest.TestCase):
                     any(form in text for form in forms),
                     f"{relative} does not state the current corpus size: "
                     f"expected one of the phrases {sorted(forms)!r}")
+
+
+class StaleStoredTableTest(unittest.TestCase):
+    """A stored feature table is served only when it is this tree's table.
+
+    *The table dates from 4 December 2026 (the agent-development round).*  It is
+    keyed by declaration name, so a Lean file added or removed since the book
+    was written makes it a table of another tree; serving it raised
+    ``KeyError: 'GLM.AdversarialDialogue.HeadSet'`` in ``corpus --refresh``.
+    """
+
+    def test_a_table_keyed_by_another_tree_is_not_served(self):
+        from glm_universal import derived
+        from glm_universal.reasoning import lean_book
+        original = lean_book.features
+        stale = dict(original())
+        stale["GLM.NotInThisTree.ghost"] = tuple([0] * 24)
+        if stale:
+            stale.pop(sorted(stale)[0])
+        lean_book.features = lambda: stale
+        try:
+            derived.clear_memos()
+            table = la.feature_table()
+        finally:
+            lean_book.features = original
+            derived.clear_memos()
+        names = {d.name for d in la.declarations()}
+        self.assertNotIn("GLM.NotInThisTree.ghost", table)
+        self.assertEqual(set(table), names)
+
+    def test_the_table_covers_every_declaration_the_tree_holds(self):
+        names = {d.name for d in la.declarations()}
+        self.assertTrue(set(la.feature_table()) <= names)
+        self.assertTrue(set(la.feature_table()) >= names)
 
 
 if __name__ == "__main__":  # pragma: no cover

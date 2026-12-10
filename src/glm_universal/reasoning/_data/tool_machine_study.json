@@ -175,7 +175,7 @@
  "met": 8,
  "paired": {},
  "rest_hold_again": true,
- "source_digest": "c1a08f717765a4e783eebe35a61639bce5f5097fb9616919a039d765328a80fc",
+ "source_digest": "2baa4409c3dc064d7b6d359cfd31c35e87fa5553bde29e57df217436e2cdcbce",
  "switches": "fold_machine.ON on; tool_machine.ON off and on",
  "taken": 9
 }

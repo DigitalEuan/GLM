@@ -400,6 +400,10 @@
     "id": "report-generated"
    },
    {
+    "cause": "undeclared",
+    "id": "report-unknown-subject"
+   },
+   {
     "cause": "a later round: Phases 147-148 and 31 October 2026: the language report counts the query kinds and the evaluation questions, which gain the new kinds and cases",
     "id": "report-language"
    },
@@ -434,6 +438,13 @@
    "corpus-continue",
    "corpus-define",
    "corpus-unmentioned",
+   "describe-declared-set",
+   "dynamics-absorbing",
+   "dynamics-certificate-dyadic",
+   "dynamics-conservation",
+   "dynamics-missing-parameter",
+   "dynamics-regime-above",
+   "dynamics-regime-below",
    "hole-lattice-point",
    "hole-malformed",
    "hole-octad-pair",
@@ -453,16 +464,29 @@
    "nearest-tie-no-tie",
    "nearest-tie-question",
    "nearest-tie-reply",
+   "report-dynamics",
    "sequence-fibonacci",
+   "sequence-next-catalan",
+   "sequence-next-junction",
    "sequence-unheld",
    "study-card",
    "study-unknown",
-   "tool-leech-norm-12"
+   "tool-arc-plan-search",
+   "tool-conjecture-refuted",
+   "tool-conjecture-survives",
+   "tool-derive-law",
+   "tool-derive-not-a-law",
+   "tool-leech-norm-12",
+   "tool-rule30-centre",
+   "tool-rule30-claim-open",
+   "tool-rule30-claim-refuted"
   ],
   "present": 198,
   "same_status": 198,
-  "same_text": 184,
-  "undeclared": []
+  "same_text": 183,
+  "undeclared": [
+   "report-unknown-subject"
+  ]
  },
  "q1": {
   "junctions": 104,
@@ -491,7 +515,7 @@
      "path": "/discourse/census/distinct_taken"
     },
     {
-     "after": "6114",
+     "after": "6335",
      "before": "5129",
      "path": "/discourse/census/strings"
     },
@@ -508,5 +532,5 @@
    ]
   }
  },
- "source_digest": "eb4fcf394f977ac95450786451d56e2758c2af17a2d9be7e70d4b0adaabcfbb0"
+ "source_digest": "a9199401bd5d9436d5b5e655fde6aa55ec9c23945fa5041b570d9a4941706eee"
 }

@@ -1,6 +1,11 @@
 """``glm_universal.intake.gates`` -- the evidence each intake stage needs.
 
 *Created 31 October 2026 (repository check; directive D22).*
+*Last altered 5 December 2026 (Phase 194): ``glm_use_problems`` -- a
+promotion to ``absorbed`` needs the record of a command that reaches the item
+through the GLM; ``lean_deferred_problems`` and ``skips_lean`` -- the owner's
+decision that the Lean check comes at the end of the line passes the two Lean
+stages over.
 *Last altered 31 October 2026: ``lean_written`` (static) split from
 ``lean_verified`` (the owner's build record, current for the named files and
 their imports); staged code and ``staged`` parts; the study gate needs the
@@ -21,6 +26,11 @@ evidence alone (:func:`lean_owed_problems`) -- the Lean files written, in the
 build tree and imported by the audit -- so that the stages after it are not
 blocked where no toolchain is available; :func:`check` notes every such record
 until ``confirm-build`` replaces the field with ``lean_build``.**
+*Last altered 5 December 2026 (the intake round): an item that names no Lean
+file passes the two Lean stages as owed nothing when the record carries
+``lean_not_owed`` -- the closed study the decision was taken against, the
+reason and the date (:func:`lean_none_problems`); without it the stage refuses
+as it always did and names the way out.*
 
 A stage is reached only with its evidence, and the evidence accumulates: an
 item at ``tested`` must also satisfy ``triaged`` and ``study_drafted``.  The
@@ -144,7 +154,9 @@ from typing import Any, Dict, List, Mapping, Optional, Tuple
 from .. import lean_check
 from ..integrity import file_digest, sha256_hex
 from .ledger import (
-    AHEAD_FIELD, AHEAD_STATE, KINDS, LEAN_OWED_FIELD, PART_STATUSES, STAGES,
+    AHEAD_FIELD, AHEAD_STATE, GLM_USE_FIELD, KINDS, LEAN_DEFERRED_FIELD,
+    LEAN_NONE_FIELD, LEAN_OWED_FIELD,
+    PART_STATUSES, STAGES,
     UNFINISHED_PART_STATUSES, Layout, LedgerError, as_list, folder_items, item_location,
     load_provisional, loose_items, stage_index,
 )
@@ -156,7 +168,7 @@ __all__ = [
     "staged_module_path", "study_problems", "measurement_problems", "test_fingerprint",
     "stale_results", "DRAFT_MARKERS", "LEGACY_FIELD", "is_legacy_absorption",
     "provisional_modules", "provisional_problems", "ahead_problems", "absorbed_modules",
-    "lean_owed_problems",
+    "lean_owed_problems", "glm_use_problems", "lean_deferred_problems", "skips_lean",
 ]
 
 _GLM_PREFIX = "RequestProject.GLM."
@@ -389,10 +401,19 @@ def test_path(ref: str, item: Optional[Path], layout: Layout) -> Optional[Path]:
     if ref.startswith("item:"):
         if item is None:
             return None
-        rel = ref[len("item:"):].strip().split(" ", 1)[0]
+        rel = ref[len("item:"):].strip()
         if rel in ("", "."):
             return item
         base = item if item.is_dir() else item.parent
+        #  A script's folder may hold a space (`Exact Integer Wobble/`), so the
+        #  path is the longest prefix of the words that the item holds, not the
+        #  first word (9 December 2026).
+        if (base / rel).exists():
+            return base / rel
+        words = rel.split(" ")
+        for i in range(len(words) - 1, 0, -1):
+            if (base / " ".join(words[:i])).exists():
+                return base / " ".join(words[:i])
         return base / rel
     return layout.package / ref.split(" ", 1)[0]
 
@@ -616,6 +637,94 @@ def _item_path(rec: Mapping[str, Any], layout: Layout) -> Optional[Path]:
     return item_location(path, layout) if isinstance(path, str) and path else None
 
 
+def lean_none_problems(rec: Mapping[str, Any],
+                       layout: Optional[Layout] = None) -> List[str]:
+    """Why an item that names no Lean file may not pass the Lean stages.
+
+    An item whose work states no finite claim to prove owns no Lean file, and
+the two Lean stages of the ladder would otherwise be unpassable for it: the
+record says so explicitly in ``lean_not_owed`` -- the study the decision was
+taken against, the reason and the date -- and that study must be a closed
+one.  Without the field the stage refuses as it always did, and the message
+names the way out.
+    """
+    lay = layout or Layout.default()
+    entry = rec.get(LEAN_NONE_FIELD)
+    if not isinstance(entry, Mapping):
+        return ["no Lean file named (an item that owes none records "
+                f"`{LEAN_NONE_FIELD}`: study, why, date -- `intake lean-none`)"]
+    out = [f"{LEAN_NONE_FIELD} has no {key}" for key in ("study", "why", "date")
+           if not str(entry.get(key) or "").strip()]
+    sid = _sid(str(entry.get("study") or ""))
+    if sid:
+        out += [f"{LEAN_NONE_FIELD} cites {sid}: {p}"
+                for p in study_problems(sid, lay)]
+        status = study_status(sid, lay)
+        if status != "closed":
+            out.append(f"{LEAN_NONE_FIELD} cites {sid}, whose manifest status is "
+                       f"{status!r}, not 'closed'")
+    return out
+
+
+def glm_use_problems(rec: Mapping[str, Any]) -> List[str]:
+    """Why ``rec`` may not record its absorption as a gain to the machine.
+
+    Absorption is measured on the GLM and not only on the item's tests: the
+    record's ``glm_use`` carries the command that reaches the item through the
+    GLM, the day it was run, what the run showed and that it ended in a pass.
+    ``intake use`` writes it from the run's own result, so the gate reads an
+    outcome.  (Added 5 December 2026, Phase 194.)
+    """
+    entry = rec.get(GLM_USE_FIELD)
+    if not isinstance(entry, Mapping):
+        return [f"{GLM_USE_FIELD} is not recorded (command, date, shows, status): "
+                "absorption is measured on the machine, not only on the tests -- "
+                "`intake use <id> --command ... --shows ...` runs the command that "
+                "reaches the item through the GLM"]
+    out = [f"{GLM_USE_FIELD} has no {key}"
+           for key in ("command", "date", "shows", "status")
+           if not str(entry.get(key) or "").strip()]
+    status = str(entry.get("status") or "").strip()
+    if status and status != "pass":
+        out.append(f"{GLM_USE_FIELD}: the command last ended {status}, not a pass")
+    return out
+
+
+def lean_deferred_problems(rec: Mapping[str, Any]) -> List[str]:
+    """Why ``rec``'s deferral of the Lean check is not one it may stand on.
+
+    ``lean_deferred`` is the owner's decision that an item's named Lean files
+    are checked at the end of the line (the build is the last check, before
+    the result is trusted out in the world), recorded with the decision, the
+    day and why.  An item that names no Lean file does not defer a check it
+    owes nothing of: that is ``lean_not_owed``, against a closed study.
+    """
+    entry = rec.get(LEAN_DEFERRED_FIELD)
+    if not isinstance(entry, Mapping):
+        return []
+    out = [f"{LEAN_DEFERRED_FIELD} has no {key}"
+           for key in ("decision", "date", "why")
+           if not str(entry.get(key) or "").strip()]
+    if not as_list(rec.get("lean")):
+        out.append(f"{LEAN_DEFERRED_FIELD} is for an item whose Lean files are checked "
+                   "later; this record names none (an item that owes no Lean records "
+                   f"`{LEAN_NONE_FIELD}`)")
+    return out
+
+
+def skips_lean(rec: Mapping[str, Any]) -> bool:
+    """Whether the two Lean stages are passed over for ``rec``: the owner has
+    deferred the check and the deferral itself holds."""
+    return (isinstance(rec.get(LEAN_DEFERRED_FIELD), Mapping)
+            and not lean_deferred_problems(rec))
+
+
+def study_status(sid: str, layout: Optional[Layout] = None) -> Optional[str]:
+    """The manifest status of a study, or None when it has no readable manifest."""
+    data, _why = _manifest(sid, layout or Layout.default())
+    return data.get("status") if isinstance(data, Mapping) else None
+
+
 def stage_problems(rec: Mapping[str, Any], stage: str, layout: Layout,
                    fresh: bool = False, current: bool = False) -> List[str]:
     """What is missing for ``rec`` to stand at ``stage`` itself (this stage's
@@ -633,6 +742,10 @@ def stage_problems(rec: Mapping[str, Any], stage: str, layout: Layout,
     :func:`check` warns instead."""
     out: List[str] = []
     item = _item_path(rec, layout)
+    if stage in ("lean_written", "lean_verified") and not as_list(rec.get("lean")):
+        #  An item that owes no Lean has nothing to put in the build: the
+        #  record must say so, against a closed study, or the stage refuses.
+        return lean_none_problems(rec, layout)
     if stage == "received":
         if item is None:
             out.append("no path")
@@ -708,6 +821,10 @@ def stage_problems(rec: Mapping[str, Any], stage: str, layout: Layout,
         mods = as_list(rec.get("absorbed_into"))
         if not mods:
             out.append("absorbed_into is empty")
+        if current:
+            #  A promotion is measured on the machine: the record must say
+            #  what the GLM does with the item now, from a run of its own.
+            out += glm_use_problems(rec)
         left = staged_files(rec, layout)
         if left:
             out.append(f"{len(left)} staged file(s) not installed (absorption installs "
@@ -739,11 +856,19 @@ def evidence_problems(rec: Mapping[str, Any], layout: Optional[Layout] = None,
     check)."""
     lay = layout or Layout.default()
     target = stage or rec.get("stage") or "received"
+    deferred = skips_lean(rec)
     if target == "closed":
         needed = ["received", "triaged", "closed"]
     else:
         needed = list(STAGES[: stage_index(target) + 1])
+        if deferred:
+            #  The Lean check is deferred to the end of the line: the two Lean
+            #  stages are passed over, and the deferral itself is what the
+            #  reading below has to hold.
+            needed = [s for s in needed if s not in ("lean_written", "lean_verified")]
     out: List[str] = []
+    if deferred:
+        out += [f"[{LEAN_DEFERRED_FIELD}] {p}" for p in lean_deferred_problems(rec)]
     for s in needed:
         out += [f"[{s}] {p}" for p in stage_problems(rec, s, lay, fresh=fresh, current=current)]
     return out
@@ -1030,6 +1155,17 @@ def check(data: Mapping[str, Any], layout: Optional[Layout] = None) -> Dict[str,
                               "acceptance decision anywhere else)")
             else:
                 legacy.append(rid)
+        use = rec.get(GLM_USE_FIELD)
+        if rec.get("stage") == "absorbed" and not isinstance(use, Mapping) \
+                and not str(rec.get(LEGACY_FIELD) or "").strip():
+            warnings.append(f"{rid}: absorbed before the GLM-use gate; no `{GLM_USE_FIELD}` "
+                            "recorded (run `intake use <id> --command ... --shows ...` to "
+                            "record what it gives the machine)")
+        if isinstance(rec.get(LEAN_DEFERRED_FIELD), Mapping):
+            deferred = rec[LEAN_DEFERRED_FIELD]
+            warnings.append(f"{rid}: its Lean check is deferred to the end of the line "
+                            f"({deferred.get('date', 'undated')}): "
+                            f"{deferred.get('why', '')}")
         if isinstance(rec.get(LEAN_OWED_FIELD), Mapping):
             owed = rec[LEAN_OWED_FIELD]
             warnings.append(f"{rid}: its Lean files are written and statically checked but not "

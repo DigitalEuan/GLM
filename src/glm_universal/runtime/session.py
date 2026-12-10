@@ -1,5 +1,13 @@
 """``glm_universal.runtime.session`` -- stateful interactive reasoning.
 
+*Last altered 7 December 2026 (§5e round: a measurement takes the session it measures against from its caller, so no reasoning module names the runtime and the Lean development leaves its closure; studies/ITERATION_COST_STUDY.md §5l).*
+
+*Last altered 6 December 2026 (the exact-arithmetic round: `_solve_dynamics`
+dispatches the `dynamics` kind, which answers one discrete decision about one
+exact dynamical case from the parameters the question names -- the kind that
+lets the GLM answer the nine decisions of
+`studies/EXACT_ARITHMETIC_STUDY.md` §4).*
+
 *Last altered 31 October 2026 (repository check: Phase 150's question at the
 `nearest` ties restored, the code in `runtime/nearest_question.py`; Phase
 153's field gate restored in `_solve_field`; the address family --
@@ -91,6 +99,7 @@ from fractions import Fraction
 from typing import Dict, List, Optional, Sequence, Tuple
 
 from .. import data_objects as do
+from ..constants import TASKS as _TASKS
 from ..data_objects.base import DataObject
 from ..reasoning import analogy as an
 from ..reasoning import analogy_models as am
@@ -153,10 +162,13 @@ REPORT_SUBJECTS: Tuple[str, ...] = (
     "hole ladder", "hole failures", "hole configuration", "cumulativity",
     "query escalation",
     "review sweep", "routes",
+    "dynamics",
 )
 
 #: The canonical names of the worked end-to-end tasks ``task <name>`` runs.
-TASKS: Tuple[str, ...] = ("grid", "physics", "concepts")
+#: One definition, in :data:`glm_universal.constants.TASKS` (D21); re-exported
+#: here because every caller of ``task <name>`` reads it from the session.
+TASKS: Tuple[str, ...] = _TASKS
 
 #: The registers a session can load, in a fixed order.
 DOMAINS: Tuple[str, ...] = (
@@ -669,6 +681,12 @@ class GeometricSession(SubstrateReports, LatticeGeometryReports,
             # readings are not on one scale, which is the whole reason it is
             # an operation and not a second lookup.
             "ordering": self._solve_ordering,      # uses cord.order
+            # 6 December 2026: one discrete decision about one exact
+            # dynamical case -- the kind that lets the GLM answer the nine
+            # decisions of `studies/EXACT_ARITHMETIC_STUDY.md` §4, through
+            # `reasoning/dynamics_read.py` and the exact engine it shares
+            # with the study's own measurement.
+            "dynamics": self._solve_dynamics,      # uses xa, dynamics_read
             # v1.20.0: one coordinate read off *every* row of one table --
             # the column, not the pair.  It refuses a column with a hole in
             # it and a column gathered from two scales, and reports every
@@ -1112,12 +1130,69 @@ class GeometricSession(SubstrateReports, LatticeGeometryReports,
                          "args": {"expression": result.source}},
             payload={"term_arithmetic": result.as_dict()})
 
+    def _describe_declared_set(self, query: Query) -> Optional[Solution]:
+        """A declared set, described by the rows it holds (L3 of the
+        machine-reading round).
+
+        ``describe electronegativity_present`` was refused at L0, before the
+        machine could read a set at all.  Now the set carries its own universe
+        and its own rule (``reasoning/register_files.py`` ``SETS``), and the
+        members are named rather than counted: the answer says which rows the
+        set holds and how many rows it may name, so a member that goes missing
+        is a changed answer rather than a smaller number.
+        """
+        from ..reasoning import register_files as rf
+        if not query.operands:
+            return None
+        name = str(query.operands[0]).strip()
+        if name not in rf.SETS:
+            return None
+        rule, universe, rows = rf.SETS[name]
+        # The answer is the set's **file** read back, not the rule's rows
+        # computed in place: what the planner answers over is what the machine
+        # reads, so removing a line from that file moves this answer by exactly
+        # the one member the line named (the round's M6).
+        read = rf.read_membership(rf.membership_file(name, rows()), name)
+        members = read["members"]
+        if read["refusal"] is not None:
+            raise SolverError(f"describe: the set {name} would not read: "
+                              f"{read['refusal']}")
+        shown = ", ".join(members[:12])
+        more = (f", and {len(members) - 12} more" if len(members) > 12 else "")
+        return Solution(
+            query=query, kind="describe",
+            answer=(f"set {name}: {len(members)} of {len(universe())} rows "
+                    f"-- {shown}{more}"),
+            steps=(
+                Step("the declared set",
+                     f"{name} is the set {rule}; its universe is the "
+                     f"{len(universe())} rows it may name, and it carries no "
+                     f"other",
+                     str(len(members))),
+                Step("the rows, read",
+                     "the set's rule is applied to its own universe and every "
+                     "row it finds is named, in the universe's order, so a "
+                     "member that goes missing is a changed answer",
+                     f"{len(members)} rows")),
+            expected={"count": str(len(members)),
+                      "universe": str(len(universe())),
+                      "first": ", ".join(members[:3])},
+            script_spec={"template": "describe_set", "args": {"set": name}},
+            payload={"set": name, "rows": list(members),
+                     "universe": len(universe())})
+
     def _solve_describe(self, query: Query) -> Solution:
         if not query.operands:
             raise SolverError("describe: no concept named")
         try:
             obj = self.resolve(query.operands[0], query.domain)
         except SolverError as exc:
+            # A declared set is read only where no carrier answered: a name a
+            # register already holds is described as the carrier it is, and
+            # the set branch cannot shadow it (the machine-reading round's L3).
+            declared = self._describe_declared_set(query)
+            if declared is not None:
+                return declared
             # v1.3.0: a term that names no carrier is not necessarily a term
             # the machine has nothing to say about.  Two routes are tried, in
             # this order, and both are exact:
@@ -2309,6 +2384,9 @@ class GeometricSession(SubstrateReports, LatticeGeometryReports,
         if subject in ("cumulativity", "refinement check", "layer families",
                          "refinement edges", "cumulativity rule"):
             return self._report_cumulativity(query)
+        if subject in ("dynamics", "dynamical cases", "dynamical decisions",
+                         "exact decisions", "dynamics decisions"):
+            return self._report_dynamics(query)
         if subject in ("review sweep", "review register", "re-reading",
                          "rereading", "stalled results", "sweep"):
             return self._report_review_sweep(query)
@@ -3834,6 +3912,75 @@ class GeometricSession(SubstrateReports, LatticeGeometryReports,
                      "pole": result.pole, "pole_row": result.pole_row,
                      "provenance": result.left.provenance})
 
+
+    def _solve_dynamics(self, query: Query) -> Solution:
+        """``is the gradient descent with eta = 2.5 and a = 1 convergent?``
+
+        One discrete decision about one exact dynamical case: the stability
+        regime of a gradient descent, a non-periodicity certificate for a
+        logistic orbit, the conservation of the telescoping diffusion, or an
+        absorbing state of the two-strategy replicator.
+
+        The answer is *computed*: the parameters the question names are read
+        as rationals, built into a case in the supplied battery's own record
+        shape, stepped by the exact engine under the same denominator cap the
+        battery uses, and decided by the same four predicates the study's §8
+        measurement reads.  A case the battery does not hold -- ``eta = 2.5``
+        is one -- is answered exactly as one it does, which is the difference
+        between a query kind and a table of the battery's answers.
+
+        It refuses when the question names too little.  An omitted ``eta`` is
+        not a default: the refusal names the parameter and the domain, so a
+        question that is a question is answered and half a question is not.
+        """
+        from ..reasoning import dynamics_read as dr
+        domain = str(query.options.get("domain", "")).strip()
+        given = {name: value for name, value in query.options.items()
+                 if name != "domain"}
+        try:
+            reading = dr.read(domain, **given)
+        except ValueError as error:
+            raise SolverError(f"dynamics: {error}") from None
+        answer = str(reading["answer"])
+        given_text = ", ".join(f"{name} = {value}"
+                               for name, value in sorted(given.items()))
+        window = reading.get("window") or {}
+        steps = [
+            Step("the case is the question's own, not one of the battery's",
+                 f"Every number the question wrote is read as a rational and "
+                 f"built into the record shape the supplied battery uses, so "
+                 f"a case it does not hold is still stepped the same way. "
+                 f"Nothing is rounded on this path and no float is "
+                 f"constructed.",
+                 f"domain = {reading['domain']}"
+                 + (f"; {given_text}" if given_text else "")),
+            Step("the exact engine steps it inside the declared window",
+                 f"The step is the supplied runner's own, the denominators "
+                 f"are followed step by step, and the branch ends where they "
+                 f"pass the cap rather than silently rounding.",
+                 (f"{window.get('stop')} step(s) taken, death step "
+                  f"{window.get('death_step')}" if window else
+                  "decided without an orbit: the multiplier law is closed "
+                  "form")),
+            Step("the decision, and what it rests on",
+                 str(reading["certificate"]),
+                 answer),
+        ]
+        return Solution(
+            query=query, kind="dynamics",
+            answer=answer,
+            steps=tuple(steps),
+            expected={"domain": str(reading["domain"]),
+                      "answer": answer},
+            script_spec={"template": "dynamics",
+                         "args": {"domain": str(reading["domain"]),
+                                  "given": dict(given)}},
+            payload={"domain": str(reading["domain"]),
+                     "parameters": dict(given),
+                     "certificate": str(reading["certificate"]),
+                     "window": ({"stop": window.get("stop"),
+                                 "death_step": window.get("death_step")}
+                                if window else {})})
 
     def _solve_extremum(self, query: Query) -> Solution:
         """``largest atomic_weight_u in element`` -- a column, folded or refused.

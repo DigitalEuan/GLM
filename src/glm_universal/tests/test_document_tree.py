@@ -8,6 +8,7 @@ snapshot here and must equal the stored one (mark F1).
 
 from __future__ import annotations
 
+import tempfile
 import unittest
 from fractions import Fraction
 from pathlib import Path
@@ -47,6 +48,21 @@ class TestTheSnapshot(unittest.TestCase):
 
     def test_the_stored_measurement_is_current(self):
         self.assertEqual("fresh", dtr.state()["verdict"])
+
+    def test_a_stale_book_is_refused_with_its_reason(self):
+        """A present but stale book froze a snapshot with a bare KeyError."""
+        from unittest import mock
+        from glm_universal.corpus import address as ca
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder) / "snapshot.json"
+            state = {"present": True, "fresh": False, "verdict": "stale",
+                     "live_digest": "a", "stored_digest": "b"}
+            with mock.patch.object(ca, "cache_state", return_value=state):
+                with self.assertRaises(RuntimeError) as caught:
+                    dtr.freeze(target)
+            self.assertIn("stale", str(caught.exception))
+            self.assertIn("corpus --write", str(caught.exception))
+            self.assertFalse(target.exists())
 
 
 class TestTheWords(unittest.TestCase):

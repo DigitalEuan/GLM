@@ -28,18 +28,51 @@ The method (the study's §1)
 Every count is an integer and every rate a :class:`~fractions.Fraction` (D7);
 no digest enters any ranking (D3).  The Lean half is
 ``RequestProject/GLM/CorpusResample.lean``.
+
+Taking the census in pieces
+---------------------------
+The census is nearly the whole cost: every addressed declaration asked twice,
+ten rankings kept to :func:`depth` places for each.  On the four-core host the
+whole measurement ran for about two hours, which is longer than one command may
+run, so a killed run lost every row it had computed.  Each slice of the census
+(``SLICE_ROWS`` queries, both modes) is now stored as it is taken, under
+``_derived`` -- a cache, rebuilt, never an input.  A later run reads the slices
+it finds and takes only the missing ones; the rows are the same rows in the
+same order and the tallies are the same code, so the figures do not depend on
+how the census was cut.  ``tools corpus-resample --write --parts census`` takes
+one slice; ``--write`` without ``--parts`` takes the rest and finishes.  The
+store is dropped once the measurement is written.
+
+The size of a slice is the caller's: ``--rows`` names it, and a store holds the
+size it was started at, so the command that finishes a census does not have to
+repeat it.  A slice of 1,200 queries was measured at more than half an hour on
+this workspace's four cores, so a session that wants to stop sooner asks for a
+smaller one (10 December 2026).
+
+*Last altered 10 December 2026 (the slice size is a parameter: `--rows` in the
+command, `slice_rows` in the store, a store cut at another size dropped rather
+than mixed).*
+
+*Last altered 9 December 2026 (the settling round: the census is taken in
+slices, so a two-hour measurement can be resumed and finished in a session;
+before this a killed run started again from the first query).*
+
+*Created 20 October 2026 (Phase 100).*
 """
 
 from __future__ import annotations
 
 import json
 import os
+import shutil
+import sys
+import zlib
 from array import array
 from fractions import Fraction
 from pathlib import Path
 from typing import Dict, List, Mapping, Optional, Sequence, Tuple
 
-from ..derived import memo
+from ..derived import CACHE_ROOT, memo
 from .. import integrity
 from . import lean_address as la
 from . import lean_tree  # builder: walks the development
@@ -53,6 +86,8 @@ __all__ = [
     "filter_check", "faithfulness_report", "corpus_resample_report",
     "module_digest", "corpus_digest", "measure", "write_measurements",
     "measurements", "state", "current", "DATA_PATH",
+    "CENSUS_DIR", "CENSUS_SCHEMA", "SLICE_ROWS", "census_progress",
+    "take_census_slice", "clear_census_store",
 ]
 
 STUDY = "studies/CORPUS_RESAMPLE_STUDY.md"
@@ -216,18 +251,19 @@ def _run(tasks: Sequence[Tuple[str, str, Optional[Tuple[str, ...]]]]
 
 @memo
 def census() -> Dict[str, object]:
-    """Every census query's rankings, as indices into the pool."""
+    """Every census query's rankings, as indices into the pool.
+
+    The rows are read from the slice store where it holds them and taken where
+    it does not (:func:`take_census_slice`); the answer is the one a single
+    unsliced pass gave, row for row.
+    """
     names = _names()
     index = {n: i for i, n in enumerate(names)}
     queries = tuple(n for n in names if rt.relatives(n))
-    out: Dict[str, Dict[str, Dict[str, array]]] = {}
-    for mode in MODES:
-        rows = _run([(n, mode, None) for n in queries])
-        out[mode] = {n: {s: array("H", (index[c] for c in row[s]))
-                         for s in SCHEMES}
-                     for n, row in zip(queries, rows)}
+    meta = _store(names, queries)
     return {"names": names, "index": index, "queries": queries,
-            "rankings": out, "depth": depth()}
+            "rankings": _census_rankings(names, queries, meta),
+            "depth": int(meta["top"])}
 
 
 # ===========================================================================
@@ -618,6 +654,238 @@ def corpus_resample_report() -> Dict[str, object]:
 
 
 # ===========================================================================
+#  The census, taken in pieces
+# ===========================================================================
+
+#: Where a sliced census is kept while it is being taken.  ``_derived`` is the
+#: cache directory (``derived.CACHE_ROOT``): rebuilt on demand, never an input,
+#: never dated and never tracked.
+CENSUS_DIR: Path = CACHE_ROOT / "corpus_resample_census"
+
+#: Bumped when a slice's shape changes: an older store is dropped, not read.
+CENSUS_SCHEMA = 1
+
+#: How many queries one slice holds when the caller names no size.  This was
+#: about ten minutes of the census on the four-core host the measurement was
+#: declared on; on this workspace it is nearer half an hour, so the size is a
+#: parameter and `--rows` names it (10 December 2026).
+SLICE_ROWS = 1200
+
+
+def _rows(rows: Optional[int] = None) -> int:
+    """The slice size a call asks for, refused unless it is a positive count."""
+    size = SLICE_ROWS if rows is None else int(rows)
+    if size <= 0:
+        raise ValueError("a census slice holds at least one query")
+    return size
+
+
+def _starts(count: int, rows: int = SLICE_ROWS) -> Tuple[int, ...]:
+    """The first query of every slice of a census of ``count`` queries."""
+    return tuple(range(0, count, _rows(rows)))
+
+
+def _slice_path(start: int) -> Path:
+    """The file a slice is stored in, named by its first query."""
+    return CENSUS_DIR / f"slice_{start:06d}.bin"
+
+
+def _key(names: Sequence[str], queries: Sequence[str],
+         rows: int = SLICE_ROWS) -> str:
+    """What a slice is a slice of: the measuring code, the corpus the rows are
+    ranked over (the two address books and the Lean development, as
+    :func:`corpus_digest` takes them), the pool and the census.  A change to
+    any of them drops the store rather than mixing rows taken under two trees
+    -- a statement that moves without a name moving still changes the rows.
+    The slice size is in the key too: a census cut at another size is another
+    census.
+    """
+    body = "|".join((str(CENSUS_SCHEMA), str(_rows(rows)), module_digest(),
+                     corpus_digest(), ",".join(MODES), ",".join(SCHEMES),
+                     str(depth()), str(len(names)), str(len(queries)),
+                     "\n".join(queries)))
+    return integrity.sha256_hex(body.encode("utf-8"))
+
+
+def _write_meta(meta: Mapping[str, object]) -> None:
+    CENSUS_DIR.mkdir(parents=True, exist_ok=True)
+    scratch = CENSUS_DIR / f"meta.json.{os.getpid()}.part"
+    scratch.write_text(json.dumps(meta, indent=1, sort_keys=True) + "\n",
+                       encoding="utf-8")
+    os.replace(scratch, CENSUS_DIR / "meta.json")
+
+
+def _store(names: Sequence[str], queries: Sequence[str],
+           rows: Optional[int] = None) -> Dict[str, object]:
+    """The record of the store, made empty when the census it holds moved.
+
+    ``rows`` names the slice size.  Left out, it is the size the store already
+    holds, so the command that finishes a census does not have to repeat the
+    size it was taken at; a store cut at another size is dropped, because the
+    rows would not line up.
+    """
+    meta_path = CENSUS_DIR / "meta.json"
+    stored = None
+    if meta_path.is_file():
+        try:
+            stored = json.loads(meta_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            stored = None
+    if rows is None:
+        rows = (int(stored["slice_rows"])
+                if isinstance(stored, dict) and stored.get("slice_rows")
+                else SLICE_ROWS)
+    key = _key(names, queries, rows)
+    if isinstance(stored, dict) and stored.get("key") == key:
+        return stored
+    shutil.rmtree(CENSUS_DIR, ignore_errors=True)   # taken under another tree
+    meta: Dict[str, object] = {
+        "schema": CENSUS_SCHEMA, "key": key,
+        "slice_rows": _rows(rows), "queries": len(queries),
+        "slices": len(_starts(len(queries), rows)), "top": depth(),
+    }
+    _write_meta(meta)
+    return meta
+
+
+def _slice_bytes(blocks: Mapping[str, Mapping[str, array]]) -> bytes:
+    """One slice, as a header line and the rankings compressed behind it."""
+    header = json.dumps({"schema": CENSUS_SCHEMA, "modes": list(MODES),
+                         "schemes": list(SCHEMES),
+                         "order": sys.byteorder}).encode("utf-8")
+    body = bytearray()
+    for mode in MODES:
+        for scheme in SCHEMES:
+            found = array("H", blocks[mode][scheme])
+            if sys.byteorder == "big":              # pragma: no cover - host
+                found.byteswap()
+            body += found.tobytes()
+    return header + b"\n" + zlib.compress(bytes(body), 6) + b"\n"
+
+
+def _unslice(blob: bytes) -> Dict[str, Dict[str, array]]:
+    """The rankings back out of one stored slice."""
+    head, _, packed = blob.partition(b"\n")
+    header = json.loads(head.decode("utf-8"))
+    if (header.get("schema") != CENSUS_SCHEMA
+            or tuple(header.get("modes") or ()) != MODES
+            or tuple(header.get("schemes") or ()) != SCHEMES
+            or header.get("order") != sys.byteorder):
+        raise ValueError("a census slice was taken under another shape")
+    raw = zlib.decompress(packed)
+    width = len(raw) // (len(MODES) * len(SCHEMES))
+    out: Dict[str, Dict[str, array]] = {}
+    step = 0
+    for mode in MODES:
+        out[mode] = {}
+        for scheme in SCHEMES:
+            found = array("H")
+            found.frombytes(raw[step:step + width])
+            if sys.byteorder == "big":              # pragma: no cover - host
+                found.byteswap()
+            out[mode][scheme] = found
+            step += width
+    return out
+
+
+def _take_slice(names: Sequence[str], queries: Sequence[str], start: int,
+                stop: int) -> Path:
+    """Ask the census queries of one slice and store their rankings."""
+    index = {n: i for i, n in enumerate(names)}
+    chosen = queries[start:stop]
+    blocks: Dict[str, Dict[str, array]] = {}
+    for mode in MODES:
+        rows = _run([(n, mode, None) for n in chosen])
+        blocks[mode] = {s: array("H", (index[c] for row in rows for c in row[s]))
+                        for s in SCHEMES}
+    path = _slice_path(start)
+    CENSUS_DIR.mkdir(parents=True, exist_ok=True)
+    scratch = path.with_name(f"{path.name}.{os.getpid()}.part")
+    scratch.write_bytes(_slice_bytes(blocks))
+    os.replace(scratch, path)
+    print(f"census slice at {start} of {len(queries)}: stored {path.name}",
+          flush=True)
+    return path
+
+
+def _read_slice(start: int, stop: int, top: int
+                ) -> Dict[str, Dict[str, array]]:
+    """One stored slice, checked against the width the census asks for."""
+    blocks = _unslice(_slice_path(start).read_bytes())
+    want = (stop - start) * top
+    for mode in MODES:
+        for scheme in SCHEMES:
+            if len(blocks[mode][scheme]) != want:
+                raise ValueError(f"census slice at {start} holds "
+                                 f"{len(blocks[mode][scheme])} "
+                                 f"ranked places of {want}")
+    return blocks
+
+
+def _census_rankings(names: Sequence[str], queries: Sequence[str],
+                     meta: Mapping[str, object]
+                     ) -> Dict[str, Dict[str, Dict[str, array]]]:
+    """Every query's rankings: taken where missing, read where stored."""
+    top = int(meta["top"])
+    rows = int(meta["slice_rows"])
+    out: Dict[str, Dict[str, Dict[str, array]]] = {mode: {} for mode in MODES}
+    for start in _starts(len(queries), rows):
+        stop = min(start + rows, len(queries))
+        if not _slice_path(start).is_file():
+            _take_slice(names, queries, start, stop)
+        blocks = _read_slice(start, stop, top)
+        for i, query in enumerate(queries[start:stop]):
+            for mode in MODES:
+                out[mode][query] = {s: blocks[mode][s][i * top:(i + 1) * top]
+                                    for s in SCHEMES}
+    return out
+
+
+def census_progress(rows: Optional[int] = None) -> Dict[str, object]:
+    """How much of the census the store holds, and what it is a census of."""
+    names = _names()
+    queries = tuple(n for n in names if rt.relatives(n))
+    meta = _store(names, queries, rows)
+    size = int(meta["slice_rows"])
+    starts = _starts(len(queries), size)
+    taken = [s for s in starts if _slice_path(s).is_file()]
+    return {"queries": len(queries), "depth": int(meta["top"]),
+            "slices": len(starts), "taken": len(taken),
+            "slice_rows": size,
+            "rows_taken": sum(min(size, len(queries) - s) for s in taken),
+            "done": len(taken) == len(starts)}
+
+
+def take_census_slice(rows: Optional[int] = None) -> Dict[str, object]:
+    """Take the next census slice that is not stored yet, and store it.
+
+    ``rows`` is how many queries the slice holds; left out, the size the store
+    was started at.  Returns the progress after it, with ``slice`` naming what
+    was taken (or ``None`` when the census was already complete).
+    """
+    names = _names()
+    queries = tuple(n for n in names if rt.relatives(n))
+    meta = _store(names, queries, rows)
+    size = int(meta["slice_rows"])
+    for start in _starts(len(queries), size):
+        if _slice_path(start).is_file():
+            continue
+        stop = min(start + size, len(queries))
+        path = _take_slice(names, queries, start, stop)
+        progress = census_progress(size)
+        progress["slice"] = {"start": start, "stop": stop, "path": str(path)}
+        return progress
+    progress = census_progress(size)
+    progress["slice"] = None
+    return progress
+
+
+def clear_census_store() -> None:
+    """Drop the slice store: the census is in the measurement, or abandoned."""
+    shutil.rmtree(CENSUS_DIR, ignore_errors=True)
+
+
+# ===========================================================================
 #  The cache, guarded by a digest of the measuring code
 # ===========================================================================
 
@@ -677,6 +945,9 @@ def write_measurements(path: Optional[Path] = None) -> Path:
     target.write_text(json.dumps(nw._freeze(taken), indent=1, sort_keys=True,
                                  ensure_ascii=False) + "\n", encoding="utf-8")
     _cache = None
+    #  The slices are the census, and the census is now in the measurement:
+    #  keeping them would hold a stale copy of it beside the fresh one.
+    clear_census_store()
     return target
 
 

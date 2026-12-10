@@ -4,6 +4,7 @@
 
     PYTHONPATH=src python3 -m glm_universal.corpus
     PYTHONPATH=src python3 -m glm_universal.corpus --check
+    PYTHONPATH=src python3 -m glm_universal.corpus --check --develop
     PYTHONPATH=src python3 -m glm_universal.corpus --refresh
     PYTHONPATH=src python3 -m glm_universal.corpus --write
     PYTHONPATH=src python3 -m glm_universal.corpus --remeasure
@@ -18,7 +19,14 @@ figures for the previous tree wearing the current tree's digest, and
 :class:`glm_universal.corpus.measurements.StaleAddressBook` now refuses it.
 
 Exit codes: ``0`` if what was asked for holds, ``1`` if a check found a defect
-or a generated artefact was stale, ``2`` if the arguments were not understood.
+or a generated artefact was stale, ``2`` if the arguments were not understood,
+``3`` if ``--check --develop`` could not compare the documents and named what
+it deferred (a stale derived artefact, or a stale measurement cache).
+
+*Last altered 9 December 2026 (the development gate: ``--check --develop``
+reports a stale measurement cache without failing on it, so intake and
+development work is not held by a two-hour re-take; the release gate is
+``--check --all`` and is unchanged).*
 
 *Last altered 31 October 2026 (repository check): the report prints the
 study-manifest gate.*
@@ -232,6 +240,11 @@ def main(argv: Optional[List[str]] = None) -> int:
                         help="with --check, run the whole pass even when "
                              "nothing the check reads has changed since the "
                              "last passing run")
+    parser.add_argument("--develop", action="store_true",
+                        help="with --check, report a stale measurement cache "
+                             "but do not fail on it: the development gate. "
+                             "The release gate is --check --all and fails on "
+                             "one, as before")
     parser.add_argument("--ask", metavar="QUESTION", default=None,
                         help="a certified shortlist of the sections within "
                              "the stated radius of a question")
@@ -326,14 +339,25 @@ def main(argv: Optional[List[str]] = None) -> int:
         except dv.StaleDerivation as stale:
             gt.record(False, digest)
             print(f"derived cache: {stale}")
-            print("run --refresh")
-            return 1
+            if not args.develop:
+                print("run --refresh")
+                return 1
+            #  The documents are rendered from the derived artefacts, so a
+            #  stale one means they cannot be compared at all.  Say that,
+            #  rather than say nothing and pass: a gate that reports "fine"
+            #  while checking nothing is worse than no gate.
+            print("develop mode: the documents were not compared -- nothing "
+                  "here says they agree.  Run --refresh to compare them, "
+                  "and --check --all before the close")
+            print("deferred")
+            return 3
         for path, name in inline["unknown"]:
             print(f"unknown figure: {name} in {path}")
         for path, name in inline["in_history"]:
             print(f"figure in a record of a past round: {name} in {path}")
         ok = (outcome["current"] and checks["holds"] and state["fresh"]
-              and lean["fresh"] and inline["holds"] and census["holds"])
+              and lean["fresh"] and inline["holds"]
+              and (census["holds"] or args.develop))
         #  A study's measurement cache is named here, in half a minute, rather
         #  than discovered by a failing evaluation twenty minutes into a
         #  release run.  Naming it is the whole of it: re-taking one costs
@@ -348,9 +372,19 @@ def main(argv: Optional[List[str]] = None) -> int:
             print(f"stale blocks: {path}")
         if not state["fresh"]:
             print(f"address book: {state['verdict']}")
+        if args.develop and not census["holds"]:
+            print("develop mode: a stale measurement cache is reported above "
+                  "and not failed here -- the release gate (--check --all) "
+                  "fails on one")
         if not checks["holds"]:
             _print_report()
-        gt.record(bool(ok), digest)
+        #  A development pass with a stale cache is not a pass of the gate:
+        #  recording it as one would let the next plain --check skip the whole
+        #  pass and call a tree with a stale measurement current.
+        gt.record(bool(ok and census["holds"]), digest)
+        if args.develop and not census["holds"] and ok:
+            print("deferred")
+            return 3
         print("current" if ok else "run --write")
         return 0 if ok else 1
 

@@ -14,6 +14,13 @@
   "corpus-continue",
   "corpus-define",
   "corpus-unmentioned",
+  "describe-declared-set",
+  "dynamics-absorbing",
+  "dynamics-certificate-dyadic",
+  "dynamics-conservation",
+  "dynamics-missing-parameter",
+  "dynamics-regime-above",
+  "dynamics-regime-below",
   "hole-lattice-point",
   "hole-malformed",
   "hole-octad-pair",
@@ -43,6 +50,7 @@
   "nearest-tie-no-tie",
   "nearest-tie-question",
   "nearest-tie-reply",
+  "report-dynamics",
   "report-hole-configuration",
   "sequence-fibonacci",
   "sequence-next-catalan",
@@ -1189,11 +1197,11 @@
   {
    "after_ok": true,
    "before_ok": true,
-   "cause": null,
+   "cause": "this round: the query-escalation report counts the evaluation cases, which gain the new one, and it is re-taken over them",
    "id": "report-query-escalation",
    "present": true,
    "same_status": true,
-   "same_text": true
+   "same_text": false
   },
   {
    "after_ok": true,
@@ -1664,5 +1672,5 @@
    "same_text": true
   }
  ],
- "source_digest": "c730246f175875aa1725554c976aa809f2c3032bb617ecb67745c62e2b8065ee"
+ "source_digest": "21e88ca8558a342cef6933d7b5f59cb8b12133f8c7398ca1670a1e37715d67d5"
 }

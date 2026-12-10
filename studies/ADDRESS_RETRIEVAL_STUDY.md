@@ -103,7 +103,7 @@ seeded sample — and the goal experiment uses a coarser stride, because it
 decodes a fresh Leech point per query.
 
 <!-- generated: retrieval-setup -->
-All **9,604** declarations of the Lean development are the corpus.  The declaration experiment uses **201** queries and the goal experiment **101**, each with at least one relative; the mean query has **42.2** relatives among the 9,603 other declarations.  None of the 101 goal queries reproduces its own stored feature vector (0 of 101), so a goal address is held out every time.
+All **9,845** declarations of the Lean development are the corpus.  The declaration experiment uses **201** queries and the goal experiment **101**, each with at least one relative; the mean query has **44.6** relatives among the 9,844 other declarations.  None of the 101 goal queries reproduces its own stored feature vector (0 of 101), so a goal address is held out every time.
 <!-- end generated -->
 
 **What counts as a hit.** A retrieved declaration is *relevant* when it is a
@@ -126,17 +126,17 @@ relative in the top `k`.
 <!-- generated: retrieval-declarations -->
 | scheme | hit@1 | hit@3 | hit@5 | hit@10 | precision@5 | MRR@10 |
 |---|---|---|---|---|---|---|
-| **address** — Leech address of the structural feature vector | 51 (25.4 %) | 67 (33.3 %) | 74 (36.8 %) | 85 (42.3 %) | 15.5 % | 0.302 |
-| *features* — the same vector, no lattice (ablation) | 50 (24.9 %) | 64 (31.8 %) | 74 (36.8 %) | 88 (43.8 %) | 15.9 % | 0.299 |
-| *lexical* — Leech address of the identifier-letter vector | 67 (33.3 %) | 93 (46.3 %) | 98 (48.8 %) | 114 (56.7 %) | 22.4 % | 0.404 |
-| *text* — Jaccard overlap of identifier tokens (**the strong control**) | 132 (65.7 %) | 157 (78.1 %) | **162 (80.6 %)** | 175 (87.1 %) | 52.6 % | 0.728 |
-| *name* — name-substring search | 15 (7.5 %) | 25 (12.4 %) | 35 (17.4 %) | 42 (20.9 %) | 8.1 % | 0.111 |
-| *digest* — SHA-256 address (D3 control) | 0 (0.0 %) | 3 (1.5 %) | 4 (2.0 %) | 8 (4.0 %) | 0.4 % | 0.010 |
-| *shuffled* — the feature addresses re-paired by a seeded permutation | 3 (1.5 %) | 3 (1.5 %) | 6 (3.0 %) | 12 (6.0 %) | 0.6 % | 0.022 |
-| *random* — a seeded permutation of the corpus | 1 (0.5 %) | 1 (0.5 %) | 2 (1.0 %) | 6 (3.0 %) | 0.2 % | 0.009 |
-| **chance**, in closed form | 0.4 % | 1.3 % | 2.2 % | 4.2 % | — | — |
+| **address** — Leech address of the structural feature vector | 57 (28.4 %) | 75 (37.3 %) | 81 (40.3 %) | 98 (48.8 %) | 18.4 % | 0.341 |
+| *features* — the same vector, no lattice (ablation) | 59 (29.4 %) | 73 (36.3 %) | 83 (41.3 %) | 99 (49.3 %) | 18.8 % | 0.346 |
+| *lexical* — Leech address of the identifier-letter vector | 82 (40.8 %) | 102 (50.7 %) | 113 (56.2 %) | 124 (61.7 %) | 28.1 % | 0.473 |
+| *text* — Jaccard overlap of identifier tokens (**the strong control**) | 134 (66.7 %) | 159 (79.1 %) | **168 (83.6 %)** | 176 (87.6 %) | 53.5 % | 0.742 |
+| *name* — name-substring search | 23 (11.4 %) | 27 (13.4 %) | 38 (18.9 %) | 45 (22.4 %) | 6.8 % | 0.141 |
+| *digest* — SHA-256 address (D3 control) | 1 (0.5 %) | 4 (2.0 %) | 5 (2.5 %) | 9 (4.5 %) | 0.5 % | 0.015 |
+| *shuffled* — the feature addresses re-paired by a seeded permutation | 1 (0.5 %) | 3 (1.5 %) | 6 (3.0 %) | 7 (3.5 %) | 0.7 % | 0.013 |
+| *random* — a seeded permutation of the corpus | 1 (0.5 %) | 9 (4.5 %) | 11 (5.5 %) | 14 (7.0 %) | 1.1 % | 0.023 |
+| **chance**, in closed form | 0.5 % | 1.3 % | 2.2 % | 4.3 % | — | — |
 
-201 queries of the 9,604-declaration corpus.  At k = 5 the structural address runs 17.08× closed-form chance; the text control beats the address: yes; the lattice matches the raw features: yes.
+201 queries of the 9,845-declaration corpus.  At k = 5 the structural address runs 18.22× closed-form chance; the text control beats the address: yes; the lattice matches the raw features: no.
 <!-- end generated -->
 
 Four readings, in the order of how much they matter.
@@ -190,12 +190,12 @@ this is a genuinely held-out address every time.
 <!-- generated: retrieval-goals -->
 | scheme | hit@1 | hit@3 | hit@5 | hit@10 | precision@5 |
 |---|---|---|---|---|---|
-| address | 8 (7.9 %) | 13 (12.9 %) | 15 (14.9 %) | 20 (19.8 %) | 4.6 % |
-| lexical | 19 (18.8 %) | 28 (27.7 %) | 34 (33.7 %) | 42 (41.6 %) | 11.3 % |
-| text | 68 (67.3 %) | 80 (79.2 %) | 82 (81.2 %) | 90 (89.1 %) | 51.3 % |
-| name | 9 (8.9 %) | 12 (11.9 %) | 15 (14.9 %) | 21 (20.8 %) | 6.5 % |
-| digest | 1 (1.0 %) | 1 (1.0 %) | 4 (4.0 %) | 5 (5.0 %) | 0.8 % |
-| random | 0 (0.0 %) | 0 (0.0 %) | 0 (0.0 %) | 3 (3.0 %) | 0.0 % |
+| address | 5 (5.0 %) | 6 (5.9 %) | 9 (8.9 %) | 10 (9.9 %) | 3.6 % |
+| lexical | 17 (16.8 %) | 29 (28.7 %) | 42 (41.6 %) | 50 (49.5 %) | 14.1 % |
+| text | 62 (61.4 %) | 79 (78.2 %) | 84 (83.2 %) | 87 (86.1 %) | 52.5 % |
+| name | 7 (6.9 %) | 9 (8.9 %) | 17 (16.8 %) | 21 (20.8 %) | 6.9 % |
+| digest | 0 (0.0 %) | 0 (0.0 %) | 1 (1.0 %) | 6 (5.9 %) | 0.2 % |
+| random | 0 (0.0 %) | 4 (4.0 %) | 5 (5.0 %) | 8 (7.9 %) | 1.0 % |
 
 101 goal queries, the two coordinates a goal cannot know set to zero.
 <!-- end generated -->
@@ -220,12 +220,12 @@ standard architecture, and it is worth measuring rather than assuming.
 <!-- generated: retrieval-hybrid -->
 | shortlist | fraction of corpus | hit@5 | precision@5 |
 |---|---|---|---|
-| 50 | 0.5 % | 53.2 % | 23.8 % |
-| 100 | 1.0 % | 56.7 % | 26.6 % |
-| 200 | 2.1 % | 63.7 % | 29.8 % |
-| 400 | 4.2 % | 66.7 % | 32.4 % |
-| 800 | 8.3 % | 71.6 % | 36.5 % |
-| **no shortlist** | 100 % | **80.6 %** | **52.6 %** |
+| 50 | 0.5 % | 58.2 % | 27.7 % |
+| 100 | 1.0 % | 63.7 % | 31.6 % |
+| 200 | 2.0 % | 65.2 % | 33.6 % |
+| 400 | 4.1 % | 70.6 % | 37.6 % |
+| 800 | 8.1 % | 72.6 % | 40.3 % |
+| **no shortlist** | 100 % | **83.6 %** | **53.5 %** |
 
 Any shortlist beats the text control: no.
 <!-- end generated -->
@@ -259,13 +259,13 @@ The completeness bound is the one with teeth, and it is measured:
 <!-- generated: retrieval-guarantee -->
 | what was checked | result |
 |---|---|
-| pairs checked against `sqrt(address²) ≤ 9·sqrt(features²) + 2ρ`, ρ = 4 | **489,751** |
+| pairs checked against `sqrt(address²) ≤ 9·sqrt(features²) + 2ρ`, ρ = 4 | **502,044** |
 | violations | **0** |
 | tightest observed slack | 64 (squared units) |
-| guaranteed-complete shortlist at feature radius 2 | mean **128.0** declarations = **1.3 %** of the corpus |
-| feature-close declarations it must contain | mean **23.7** |
+| guaranteed-complete shortlist at feature radius 2 | mean **224.0** declarations = **2.3 %** of the corpus |
+| feature-close declarations it must contain | mean **53.0** |
 
-Over 51 queries of the 9,604-declaration corpus.  The bound holds: yes.
+Over 51 queries of the 9,845-declaration corpus.  The bound holds: yes.
 <!-- end generated -->
 
 So the address book is an exact spatial index with a proved recall guarantee:
