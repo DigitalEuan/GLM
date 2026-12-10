@@ -13,6 +13,12 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 10 December 2026 (the roadmap round, round 3: the adversarial half
+of P2 as `tool adversarial` -- 37 declared cases, 30 refused with their witness
+named and 7 controls answered, 0 confident wrong answers, safe coverage 1/1
+(`studies/ADVERSARIAL_SET_STUDY.md`), and its `glm_use` recorded from
+`GLM.py -q`).*
+
 *Last altered 10 December 2026 (the roadmap round, P4: typed multi-turn state as
 `tool dialogue` over 30 declared dialogues -- an ask where a reference is
 ambiguous, two scales never added, and a refusal carried forward; all five

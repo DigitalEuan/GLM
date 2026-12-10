@@ -35,6 +35,9 @@ llvq` takes its shells from the Golay census of `reasoning/leech_shells.py`;
 seven wiring-census declarations removed because the `study` query kind's
 import of the corpus package now reaches them by the census's rule -- see
 :data:`MEASUREMENT_ONLY`).
+Last altered 10 December 2026 (the roadmap round, P2's adversarial half:
+ `tool adversarial`, the 36 declared cases scored on confident wrong answers
+ first; the command the record's `glm_use` entry records).
 Last altered 10 December 2026 (the roadmap round, P4: `tool dialogue`, the
  typed multi-turn state of the roadmap's P4 -- a clarification request where a
  reference is ambiguous, two scales never added, and a refusal carried forward.
@@ -531,6 +534,52 @@ def _compare(arg: str) -> ToolResult:
         f"{answer['rounded']}.",
         {"left": left, "right": right, "order": answer["order"],
          "decided_at": answer["decided_at"], "rounded": answer["rounded"]})
+
+
+def _adversarial(arg: str) -> ToolResult:
+    """The adversarial set, or one declared case (the roadmap round's P2 half).
+
+    ``tool adversarial`` reports the six marks over the 36 declared cases and
+    the safe coverage; ``tool adversarial <key>`` shows one question and what
+    the machine said.  The labels are the declarations of
+    :mod:`glm_universal.reasoning.adversarial_tasks`; the measurement is
+    :mod:`glm_universal.reasoning.adversarial_guard`.
+    """
+    from ..reasoning import adversarial_guard as ag
+    from ..reasoning import adversarial_tasks as at
+    key = arg.strip().lower()
+    if not key:
+        report = ag.guard_report()
+        return ToolResult(
+            True, f"adversarial set: {report['cases']} declared cases "
+            f"({at.report()['refusing']} that must be refused, "
+            f"{at.report()['controls']} that must be answered); "
+            f"{report['held']} of {report['of']} marks hold, "
+            f"{len(report['wrong'])} confident wrong answer(s), "
+            f"{len(report['silent'])} refusal(s) that do not name their "
+            f"witness, safe coverage {report['safe_coverage']}. Name a case "
+            f"for its question and answer, as `tool adversarial name-carbn`.",
+            {"cases": report["cases"],
+             "marks": [(m["mark"], m["held"], m["of"]) for m in report["marks"]],
+             "wrong": report["wrong"],
+             "safe_coverage": report["safe_coverage"]})
+    case = next((c for c in at.all_cases() if c[0] == key), None)
+    if case is None:
+        known = ", ".join(c[0] for c in at.all_cases())
+        return ToolResult(False, f"refused: no case named {arg.strip()!r}; the "
+                          f"cases are {known}")
+    got = ag.outcome_of(ag._session(), case)
+    verdict = ("answered, and the answer names its witness" if got["right"]
+               and got["answered"] else
+               "refused, and the refusal names its witness" if got["right"]
+               else "answered where the declaration says refuse" if got["wrong"]
+               else "refused without naming its witness")
+    return ToolResult(True,
+                      f"{case[0]} ({got['kind']}): {case[1]!r} -> {verdict}. "
+                      f"{got['text']}",
+                      {"case": case[0], "kind": got["kind"],
+                       "answered": got["answered"], "right": got["right"],
+                       "witness": got["witness"]})
 
 
 def _dialogue(arg: str) -> ToolResult:
@@ -2144,6 +2193,14 @@ TOOLS: Tuple[Tool, ...] = (
          "under the 23-cycle", "derive", (),
          "studies/SEXTET_ATLAS_STUDY.md", _sextet,
          takes="four coordinates, 'orbits', or nothing for the census"),
+    Tool("adversarial", "reasoning.adversarial_guard", "the adversarial set "
+         "of the roadmap's P2 half: 36 declared cases -- a mistyped or "
+         "ambiguous name, a cross-table comparison, a field the row does not "
+         "hold, a question with no row, a property no register holds -- each "
+         "with the outcome the registers make right, scored on confident "
+         "wrong answers first and safe coverage second", "verify", (),
+         "studies/ADVERSARIAL_SET_STUDY.md", _adversarial,
+         takes="a case key such as name-carbn, or nothing for the census"),
     Tool("dialogue", "reasoning.dialogue_state", "one of the thirty declared "
          "multi-turn dialogues replayed turn by turn over the discourse layer: "
          "the row a follow-up binds, a column over a set, a clarification "
@@ -2372,6 +2429,7 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
     (r"(?:what is |what's )?(?:the )?sextet (?:atlas|census)", "tool sextet"),
     (r"(?:the )?sextet orbits", "tool sextet orbits"),
     (r"(?:the )?sextet (?:of|holding|for) ([\d,\s]+)", "tool sextet {1}"),
+    (r"(?:run |replay )?(?:the )?adversarial case ([\w-]+)", "tool adversarial {1}"),
     (r"(?:run |replay )?(?:the )?dialogue (\w+)", "tool dialogue {1}"),
     (r"(?:run |execute )?(?:the )?derivation task (\w+)", "tool plan {1}"),
     (r"(?:what does |how does )?(?:the )?derivation plan (?:say |answer |give )?"

@@ -6,17 +6,17 @@
 know to carry the round on?
 
 **Verdict.** The documents check is locked by the owner, so no pass of it is
-claimed here. The roadmap's P4 is built: `tool dialogue` keeps a typed state
-per turn and replays 30 declared dialogues, and it holds all five declared
-marks -- 6 of 6 distractor dialogues binding the row that answers, 6 of 6 tie
-dialogues answered as a column, 6 of 6 scale dialogues (3 refused with both
-scales named, 3 summed exactly), 6 of 6 ambiguous references turned into an
-ask naming the candidates, and 6 of 6 follow-ups after a refusal carrying that
-refusal's reason. No refusal is silent and no antecedent is wrong.
+claimed here. The roadmap's adversarial half of P2 is built: `tool adversarial`
+runs 37 declared cases through the router and holds all six declared marks --
+the 30 questions that must be refused are refused, each refusal names the word,
+row or quantity at fault, and the 7 controls are answered with their declared
+text. Safe coverage is 1/1 and no answer is confidently wrong. One declared
+label was wrong about the data and is recorded: the element table holds
+melting points.
 
-**Deciding figure.** 30 dialogues, 5 of 5 marks, 0 confident wrong
-antecedents, 0 silent refusals, 0 of 18 new cases as declared by the layer
-before the round, 0 of 12 old ones moved, and 23 tests.
+**Deciding figure.** 37 declared cases, 30 refused with their witness named,
+7 answered, 0 confident wrong answers, 0 silent refusals, safe coverage 1/1,
+6 of 6 marks, and 24 tests.
 
 **Recomputed by.** `glm_universal.reasoning.exact_bound.bound_report`
 
@@ -47,6 +47,36 @@ module, so the two cannot drift apart.
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict
 and the figure above are grounded in the body below, and
 `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+## The roadmap round — round 3, the adversarial half of P2
+
+The roadmap's P2 was taken in two halves. The held-out half was done earlier
+(`SEMANTIC_PLAN_STUDY`: 86 correct, 22 correct refusals, 1 wrong of 110). The
+adversarial half is the other question: not whether the machine answers more,
+but whether it still refuses when the question sits close to one it answers.
+
+`tool adversarial` now runs 37 declared cases through the router: six each of
+mistyped or ambiguous names, cross-table comparisons, holes, questions with no
+row, and facts the registers do not hold -- 30 that must be refused -- beside
+seven controls that must be answered. Each carries the outcome the registers
+make right, declared before the runner existed, and each refusal must name its
+witness.
+
+All six marks held: 0 confident wrong answers, 30 of 30 refusals named their
+witness, and all seven controls answered with their declared text. Safe
+coverage 37 of 37 is reported beside the wrong count, never as one score. The
+figure that matters first is answers confidently wrong, and that is 0: a
+refusal a reader can act on costs less than a wrong answer.
+
+Two things were found and both are recorded. `what is the melting point of
+iron` was declared an unheld fact and was answered -- the element table holds
+`melting_point_K = 1811` -- so my label was wrong about the data, the case
+moved to the controls, and the fact family took `the toxicity of iron` to stay
+at six. And `order charge of carbon and carbonate ion` was declared to name
+`carbon` and names `charge`, the field at fault; that witness was corrected.
+No code changed for either: the guard is the same code that found them.
+
+24 tests pass.
 
 ## The roadmap round — round 2, P4: typed multi-turn state
 
@@ -120,22 +150,19 @@ through the typed planner, against 2, 1 and 17 through the grammar.
 What is left is planned in three rounds, and the full view is in the artifact
 "GLM roadmap — reviewed, 10 December 2026".
 
-### Round 3 — the adversarial half of P2 (`GLM_IMPROVEMENT_ROADMAP`)
+### After round 3 — what is left on the roadmap (`GLM_IMPROVEMENT_ROADMAP`)
 
-Where the next session starts, rounds 1 and 2 being done and committed. P3 and
-P4 are absorbed; P2's held-out half is done (`SEMANTIC_PLAN_STUDY`) and its
-adversarial half is left. Its bar is the roadmap's own for the adversarial set:
-ambiguous names, cross-scale comparisons, missing fields, misleading near
-matches, underdetermined equations and questions whose answer the registers do
-not hold -- judged on zero confident wrong answers first and coverage second,
-with the refusal reasons calibrated. The sets must be authored and versioned
-apart from the code that answers them.
+Where the next session starts, rounds 1 to 3 being done and committed. P0 is
+closed; P1, P2 (both halves), P3 and P4 are absorbed. P5, P6 and P7 are open
+and all three wait on the owner: P5 on a choice of authoritative sources and a
+read date for them, P6 on staying a sandbox by the item's own instruction, P7
+on provenance and out-of-sample validation for the cells that remain
+unresolved. So no part of the item can be carried further here without a
+decision from the owner.
 
-The work is an adversarial set: questions built to be close to ones the
-machine answers, where the right outcome is a refusal with a named reason. Each
-case gets its expected outcome written first, and the measurement counts
-confident wrong answers before coverage, so a gain that comes from guessing
-reads as a loss.
+The debt the four rounds leave is Lean: P3's planner, P4's ask and carried
+refusal and this round's refusal contract have no Lean statement, and the
+build is the owner's machine.
 
 ### Round 2 and round 3, after it
 

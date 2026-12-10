@@ -180,9 +180,11 @@ class TestTheToolbox(unittest.TestCase):
                                    # question answered exactly or refused; and
                                    # tool bound, a real to k bits with its bound;
                                    # tool plan, the typed derivation planner;
-                                   # and tool dialogue, the multi-turn state.
+                                   # tool dialogue, the multi-turn state; and
+                                   # tool adversarial, the adversarial set.
                                    "exact_compare", "exact_bound",
                                    "derivation_planner", "dialogue_state",
+                                   "adversarial_guard",
                                    # Phase 186: tool rule30 and tool
                                    # conjecture (the Rule 30 study's
                                    # hypothesis engine) and tool derive

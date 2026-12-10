@@ -89,11 +89,8 @@ items:
   glm_gain:
     gives: a typed derivation planner that answers the 30 pre-registered tasks exactly and refuses
       a control by naming the first unmet precondition
-    reaches: '`tool dialogue <id>` on the answering path, through `reasoning/dialogue_state` over
-      the 30 declared dialogues of `reasoning/dialogue_tasks`'
-    shows: '`studies/DIALOGUE_STATE_STUDY` §4: 30 dialogues, 5 of 5 marks, 0 confident wrong antecedents,
-      0 silent refusals, 0 of 18 new cases as declared by the older layer, 0 of 12 old ones moved,
-      and 23 tests'
+    reaches: '`tool adversarial` on the answering path, through `reasoning/adversarial_guard` over
+      the 37 declared cases of `reasoning/adversarial_tasks`'
   disposition:
     decision: helps
     basis: 'reviewed 10 December 2026: the audit is dated 24 September 2026 against commit 7ba4f97,
@@ -112,6 +109,7 @@ items:
   - tests/test_derivation_tasks.py
   - tests/test_derivation_planner.py
   - tests/test_dialogue_state.py
+  - tests/test_adversarial_guard.py
   test_results:
   - test: tests/test_derivation_tasks.py
     result: pass
@@ -143,13 +141,37 @@ items:
     detail: 'passed (exit 0): every collected test passed (pytest); 23 passed'
     date: 10 December 2026
     fingerprint: sha256:270f05e6bcca6bcb20dbbed5a1f24f5562b3c280913f047a8ac4c3e535d6b3ea
-  glm_use:
-    command: .venv/bin/python src/GLM.py -q "run dialogue Q1"
+  - test: tests/test_derivation_tasks.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 12 passed'
     date: 10 December 2026
-    shows: 'typed multi-turn state on the answering path: dialogue Q1 answered a comparison''s two
-      rows with an ask naming C and O, instead of one antecedent or a bare refusal'
+    fingerprint: sha256:6058356879b6dc9b0f2643620c06f1483371f850f354442b0c1d5fb0ea94766d
+  - test: tests/test_derivation_planner.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 20 passed'
+    date: 10 December 2026
+    fingerprint: sha256:6058356879b6dc9b0f2643620c06f1483371f850f354442b0c1d5fb0ea94766d
+  - test: tests/test_dialogue_state.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 23 passed'
+    date: 10 December 2026
+    fingerprint: sha256:6058356879b6dc9b0f2643620c06f1483371f850f354442b0c1d5fb0ea94766d
+  - test: tests/test_adversarial_guard.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 24 passed'
+    date: 10 December 2026
+    fingerprint: sha256:6058356879b6dc9b0f2643620c06f1483371f850f354442b0c1d5fb0ea94766d
+  glm_use:
+    command: .venv/bin/python src/GLM.py -q "run adversarial case table-weight-water"
+    date: 10 December 2026
+    shows: 'the adversarial set on the answering path: a cross-table comparison refused with the molecule
+      row and the field it lacks named, and no answer given'
     status: pass
-    output: declared ask ('C', 'O'); got ('ask', ('C', 'O')) [read as `tool dialogue Q1`]
+    output: 'ANSWER  table-weight-water (refuse): ''order atomic_weight_u of carbon and water'' ->
+      refused, and the refusal names its witness. unsolved: ordering (unreadable): the row ''water''
+      is held by molecule, carrier:lexicon, carrier:molecules and has no field ''atomic_weight_u'';
+      it answers to: arity, atom_count, charge, composition, contains, counts, distinct_elements,
+      electron_count, elements, essential_for'
   parts:
   - part: P0 reproducible release and evaluation hygiene
     status: closed
@@ -164,11 +186,17 @@ items:
     - runtime/semantic_plan
     - reasoning/typed_plans
   - part: P2 the adversarial set and the safety dashboard
-    status: open
+    status: absorbed
     studies:
     - GENERALIZATION_LAYER_STUDY
-    note: the held-out layer exists and the 245-case contract set is the regression half; the adversarial
-      set and the separate dashboard do not. Planned as round 3.
+    - SEMANTIC_PLAN_STUDY
+    - ADVERSARIAL_SET_STUDY
+    absorbed_into:
+    - reasoning/adversarial_guard
+    - reasoning/adversarial_tasks
+    note: 'both halves: the 110 held-out questions of `SEMANTIC_PLAN_STUDY`, and 37 adversarial cases
+      of `ADVERSARIAL_SET_STUDY` -- 0 confident wrong answers, safe coverage reported apart from the
+      wrong count.'
   - part: P3 typed compositional derivation (30 preregistered tasks)
     status: absorbed
     studies:
@@ -222,12 +250,11 @@ items:
     answers are exact rationals: 6 m/s, 8 g/cm^3, 2500 m, 1.6 m (the greatest of three heights), 18
     g/mol and 8/9. `check()` holds: 30 tasks, six per kind, unique ids, every control names its first
     unmet precondition and expects a refusal, no solvable task names one. 12 tests pass.'
-  last_action: '10 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "run dialogue Q1" --
-    typed multi-turn state on the answering path: dialogue Q1 answered a comparison''s two rows with
-    an ask naming C and O, instead of one antecedent or a bare refusal'
-  next_step: 'Round 3, the adversarial half of P2: an independently authored adversarial set (ambiguous
-    names, cross-scale comparisons, missing fields, near matches, underdetermined equations), zero
-    confident wrong answers first and coverage second.'
+  last_action: '10 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "run adversarial case
+    table-weight-water" -- the adversarial set on the answering path: a cross-table comparison refused
+    with the molecule row and the field it lacks named, and no answer given'
+  next_step: 'P5, P6 and P7 all wait on the owner: sources and a read date for P5, P6 stays a sandbox,
+    P7 needs provenance for the unresolved cells. The Lean owed for P3 and P4 needs the owner''s toolchain.'
 - id: HISTORY_RECORDED_NOW_V4_STUDY
   path: ToDo/HISTORY_RECORDED_NOW_V4_STUDY.md
   kind: full study

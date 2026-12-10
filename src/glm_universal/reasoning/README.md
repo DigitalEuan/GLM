@@ -7,11 +7,13 @@
 
 **Verdict.** Everything is exact `int` / `fractions.Fraction` / `F_2`; nothing here imports `random`.
 
-**Deciding figure.** <!--figure:reasoning-modules-->270<!--/figure--> modules, one frozen data file, and a runnable audit.
+**Deciding figure.** <!--figure:reasoning-modules-->272<!--/figure--> modules, one frozen data file, and a runnable audit.
 
 **Recomputed by.** `glm_universal.reasoning.reasoning_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+*Last altered 10 December 2026 (the roadmap round, P2's adversarial half): `adversarial_guard.py` and `adversarial_tasks.py` added and counted here — 37 declared cases (30 that must be refused, 7 controls), scored on confident wrong answers first and safe coverage second. The count is 272.*
 
 *Last altered 10 December 2026 (the roadmap round, P4): `dialogue_state.py` and `dialogue_tasks.py` added and counted here — 30 declared dialogues and the typed multi-turn state that asks where a reference is ambiguous, refuses two scales, and carries a refusal forward. The count is 270.*
 
@@ -129,6 +131,8 @@ Sections 1–4 below describe these in detail.
 | `containers.py` | the instrument behind the first companion study: eight constants profiled through three containers — the exact generator and the number of steps it needs to reach a stated precision (an integer comparison, no logarithm), the delta-sigma stream and its statistics, and the 24-dimensional projection tested against the convex hull of the Leech minimal vectors with a certificate on both sides rather than a sample | `report containers` |
 | `companion.py` | the two companion preprints turned into a live claim ledger, finer than `catalog.py`'s because the preprints state the projection, the indexing and the alphabet their summary omits: 49 testable claims, each recomputed and given one of the same four verdicts | `report companion` |
 | `higher_lattices.py` | the `24 -> 32 -> 48` ladder of extremal even unimodular lattices: the Barnes-Wall rung `BW_32` by Construction D over `RM(1,5) < RM(3,5)` with its 146,880 minimal vectors and three-resolution address, and the 48-dimensional ternary rung `P_48p` with its centre density `(3/2)^24`, every quantity built rather than quoted | `report lattices` |
+| `adversarial_guard.py` | the adversarial set: `tool adversarial [<key>]` runs the 37 declared cases through the router, reports 0 confident wrong answers, every refusal's witness and safe coverage apart, and answers with the case's own text | `tool adversarial` |
+| `adversarial_tasks.py` | the declared cases: six each of mistyped/ambiguous names, cross-table comparisons, holes, no-row questions and unheld facts, plus seven controls that must answer | — |
 | `dialogue_state.py` | typed multi-turn state: `tool dialogue <id>` keeps one `TurnState` per turn (intent, the rows it named, the candidates, the scale and exact value, the refusal reason) and replays one of the 30 declared dialogues — an ask naming the candidates where a reference is ambiguous, a `scale-conflict` where two turns are on different scales, an exact sum where they share one, and a refusal carried forward | `tool dialogue` |
 | `dialogue_tasks.py` | the 30 declared dialogues: six each of distractor, tie, scale, clarify and carry-forward, with the expected outcome of each last turn | — |
 | `derivation_planner.py` | the typed derivation planner: `tool plan <id>` reads one pre-registered task's premises, checks four preconditions in a declared order (the law, a hole, the unit, the unknown count), then composes the answer exactly with the steps that reached it, or refuses at the first precondition that fails and names it; nine laws, seven quantities, and no float on the path | `tool plan` |
