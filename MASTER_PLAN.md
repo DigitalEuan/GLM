@@ -245,6 +245,33 @@ reproduction of the runtime mirror, not of the proof:
 build record is here, so the study's Lean claim is neither checked nor refuted,
 and nothing in it is Lean verified.
 
+The third part: the atlas, and the verifier that cannot read it
+--------------------------------------------------------------
+
+`atlas_of_exact-arithmetic_discoveries` states ten cross-domain witnesses of
+what a float hides, each with the exact value that reveals it, and carries a
+script per group with the text each one printed. All eight scripts ran in a
+scratch copy and every one printed exactly its supplied output, line for line —
+`GAUSS_F31_F32_STEPS=30` and `GAUSS_VERIFIED=True` for the Gauss map, one
+verified line for each of the two column-3 scripts, and the five study and
+control scripts. All eight are ledger test results.
+
+Two findings came with that, and neither is repaired: the item is supplied, and
+D22 keeps it byte as supplied. First, the atlas's own verifier
+`verify_column3.py` refuses every script in its own folder. Every `.py` file
+carries a UTF-8 byte-order mark, the verifier decodes the source as plain
+`utf-8`, and `ast.parse` then raises `SyntaxError: invalid non-printable
+character U+FEFF`. Python runs those files because the interpreter skips the
+mark; the verifier does not. The repair is one word in the supplied file
+(`utf-8-sig`), and it is the owner's. Second, with the mark stripped in a
+scratch copy, the verifier reads them and splits them: the three column-3
+scripts pass its D9-style audit -- no float literal anywhere -- and return
+their `VERIFIED=True` lines, while the five study scripts each break that rule
+with one float literal or a `float()` call. That is the right split for what
+they are: the column-3 scripts derive the claim exactly, and the study scripts
+must materialise an f32/f64 value to show it failing. The audit is aimed at the
+former, so a clean audit of the latter was never available.
+
 The second part, and the test form it asked for
 -----------------------------------------------
 

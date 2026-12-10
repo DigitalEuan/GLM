@@ -7,14 +7,16 @@ know to carry the round on?
 
 **Verdict.** The documents check is locked by the owner, so no pass of it is
 claimed here: a session reading `source_material/ToDo/` does not spend the
-round on the corpus. `hiding_in_floats` arrived, is filed and triaged, and its
-first two parts reproduce and are recorded as ledger test results — **5 of 5**
-pre-registered marks of `model_sketch` and **26 of 26** groups of
-`pirg_lattice`'s application test. What comes next is the item's next part.
+round on the corpus. `hiding_in_floats` arrived, is filed and triaged, and
+three of its parts reproduce and are recorded as ledger test results — **5 of
+5** marks of `model_sketch`, **26 of 26** groups of `pirg_lattice`'s
+application test, and **8 of 8** atlas scripts, each printing its supplied
+output exactly. The atlas's own verifier refuses every script as supplied, and
+that is recorded, not repaired.
 
-**Deciding figure.** **5 of 5** marks and **26 of 26** groups, both recorded by
-`intake retest` with a fingerprint over the item, in the **331** files the owner
-supplied.
+**Deciding figure.** **5 of 5**, **26 of 26** and **8 of 8**, each recorded by
+`intake retest` with its fingerprints over the item, in the **331** files the
+owner supplied.
 
 **Recomputed by.** `glm_universal.reasoning.corpus_resample.census_progress`
 
@@ -138,6 +140,26 @@ item as it stands. The Lean it cites (`RequestProject/GLM/Boundary.lean`) is
 not in this tree, and no build record exists here, so nothing in it is Lean
 verified.
 
+**The third part: the atlas, and its verifier.** All eight of the atlas's
+scripts ran and each one's printed text equals its supplied output file line
+for line — the Gauss map's `GAUSS_F31_F32_STEPS=30` and `GAUSS_VERIFIED=True`,
+the two column-3 scripts, and the five study and control scripts. All 8 of 8
+are ledger test results. Two findings stand beside that, both recorded and
+neither repaired (the item is supplied, D22):
+
+1. The atlas's own verifier `verify_column3.py` refuses every script in its
+own folder. Every `.py` file carries a UTF-8 byte-order mark, the verifier
+reads the source as plain `utf-8`, and `ast.parse` then raises `SyntaxError:
+invalid non-printable character U+FEFF`. Python runs the files because the
+interpreter skips the mark; the verifier does not. The repair is one word in
+the supplied file (`utf-8-sig`), so it is yours to make.
+2. With the mark stripped in a scratch copy, the verifier reads them: the three
+column-3 scripts pass its own D7 audit and return `GAUSS_VERIFIED=True`,
+`CS_2_TO_10_VERIFIED=True`, `CS_11_TO_14_VERIFIED=True`; the five study
+scripts each break that rule with one float literal or a `float()` call. That
+is what those scripts are for — they materialise an f32/f64 value to show it
+failing — so the split separates the exact derivation from the float it beats.
+
 **The second part: `pirg_lattice`'s soundness test.** Its `app_test` runs as
 `python -m pirg_lattice.app_test` and cannot run as a file — its imports are
 relative, so `python app_test.py` fails with `ImportError: attempted relative
@@ -154,9 +176,9 @@ fingerprints. Resume: `intake retest hiding_in_floats`.
 
 *Last altered 10 December 2026 (the items read and the documents check locked:
 `hiding_in_floats` adopted and triaged, the owner's lock honoured by
-`corpus --lock`/`--unlock` and by `brief`, and the item's first two parts
-reproduced and recorded as ledger test results, 5 of 5 marks and 26 of 26
-groups).*
+`corpus --lock`/`--unlock` and by `brief`, and three of the item's parts
+reproduced and recorded as ledger test results -- 5 of 5 marks, 26 of 26 groups,
+8 of 8 scripts -- with the atlas verifier's byte-order-mark defect recorded).*
 
 **The census in pieces, and the development gate (9 December 2026).**
 `corpus_resample`'s census is 9,723 queries kept 340 places down, and it does
