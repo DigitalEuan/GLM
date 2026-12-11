@@ -128,6 +128,8 @@ Indexed address and relation lookup is now implemented in `scripts/tct_phase5_st
 
 Certificate-backed metric-vector retrieval is now implemented in `scripts/tct_phase5_step32_certificate_metric_retrieval.py`, with the reproducible result in `working/phase5_step32_certificate_metric_retrieval.json`. Across five images, two independent PCM16 channel streams, and 1,000 puzzle rows, all sampled RGB certificate results matched exhaustive top-256 RGB oracles with zero mismatches and all reversible mapping/replay checks passed. The audio comparison recalled 19/256 targets under RGB distance versus 95/256 under exact native absolute PCM-amplitude distance; the puzzle sample recalled 0/256 under both metrics because held-out values were absent from the midpoint training palette. These are metric-vector measurements, not evidence for a universal RGB semantic metric. Native scans are explicitly marked exact-exhaustive, and no image production default changed.
 
+The first spatial/shape analysis pilot is implemented in `scripts/tct_phase5_step33_spatial_shape_analysis.py`, with output in `working/phase5_step33_spatial_shape_analysis.json`. It attaches exact four-neighbour raster geometry to image addresses and exact predecessor/successor plus native-integer deltas to audio and puzzle addresses. All 903 deterministic indexed feature queries matched exhaustive scans, all stream boundaries were preserved, and all mappings remained reversible. This is descriptive evidence only; no shape or spatial predictive gate was opened.
+
 ## Update rule
 
 1. Add a new experiment or benchmark output under `working/`.
