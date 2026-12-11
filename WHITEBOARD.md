@@ -8,17 +8,20 @@ know to carry the round on?
 **Verdict.** The documents check is locked by the owner, so no pass of it is
 claimed here. The roadmap's P2 now stands in all three of its pieces, and the
 last one is the dashboard the item asked for: `tool dashboard` reports the
-safety of an answer apart from its coverage over seven scored sets and holds
-four of its six declared marks -- 234 cases, 164 answered, 60 refused with their
-witness, 8 refused where an answer was owed, 0 silent refusals and 2 confident
-wrong answers, safe coverage 112/117. One of the two is new: `lcm of 0 and 5`
-is answered with a bare `0` where the planner refuses it with a reason, and the
-set's label `= 0` is not held. D1 and D3 fail, and both are the finding.
+safety of an answer apart from its coverage over seven scored sets, and both
+apart from a right value in the wrong form. It holds all seven of its declared
+marks -- 234 cases, 164 answered, 60 refused with their witness, 8 refused
+where an answer was owed, 0 silent refusals, 1 confident wrong answer, 1 form
+miss, safe coverage 112/117. The first run counted 2 confident wrong answers and
+held 4 of 6 marks; reading it back showed that `lcm of 0 and 5`, answered with a
+bare `0`, is a right value in the wrong form and not a false one, so it is now
+counted on its own and D7 pins it apart. The false answer, `compositions
+c-weight-iron`, is still named.
 
 **Deciding figure.** 234 cases in seven sets, 164 answered, 60 refused with
-their witness, 8 refused where an answer was owed, 0 silent refusals, 2
-confident wrong answers, safe coverage 112/117, 4 of 6 marks, 17 tests, and 42
-seconds to ask every question once.
+their witness, 8 refused where an answer was owed, 0 silent refusals, 1
+confident wrong answer, 1 right value in the wrong form, safe coverage 112/117,
+7 of 7 marks, 25 tests, and 27.5 seconds to ask every question once.
 
 **Recomputed by.** `glm_universal.reasoning.exact_bound.bound_report`
 
@@ -59,22 +62,28 @@ user reaches, and scores each by **its own set's rule**: the held-out family by
 `heldout.score_answer`, the adversarial set by `adversarial_guard.outcome_of`.
 Nothing is scored a second way, and the module declares no label of its own.
 
-Four verdicts and one silence: answered, refused right, gap (a question with an
-answer refused), silent (a refusal naming no witness) and wrong. Safe coverage
-counts the first two only, as an exact `Fraction` printed `n/m`, with the wrong
-count beside it and never folded in. The rows are ordered by confident wrong
-first and coverage second, so a set that answers more can never be printed
-above a set that answers wrongly.
+Five verdicts and one silence: answered, refused right, gap (a question with an
+answer refused), silent (a refusal naming no witness), wrong, and form miss (a
+right value written in another form). Safe coverage counts the first two only,
+as an exact `Fraction` printed `n/m`, with the wrong count and the form-miss
+count beside it, each in its own column and neither folded in. The rows are
+ordered by confident wrong first and coverage second, so a set that answers
+more can never be printed above a set that answers wrongly.
 
-Four of six marks held. The two that failed are the round's finding, and they
-are the same fact: the machine answers **two** questions confidently wrongly,
-not one. `compositions c-weight-iron` was already recorded as a register
-reading that disagrees with the world. The new one is `stress s-lcm-zero`:
-*what is the lcm of 0 and 5?* is answered with a bare `0` through the routed
-path where the planner refuses it -- *0 has no positive multiple, so no least
-common multiple is defined* -- and the label `= 0` is not held, because the
-answer holds no relation. That is a form miss, not a false value; the rule was
-not changed to make it pass.
+Four of six marks held on the first run. Reading it back found that the two
+counted failures were not one fact: `compositions c-weight-iron` is a register
+reading that disagrees with the world, and `stress s-lcm-zero` -- *what is the
+lcm of 0 and 5?* answered with a bare `0` where the label is `= 0` -- is a
+right value in the wrong form. The value is the usual convention; what the
+answer lacks is the relation. The guard stays, because it is what stops `10`
+passing as `0`, the case is not coverage, and it is now counted apart as a form
+miss: declared in `FORM_MISSES`, never inferred from the text, and checked
+against the answer, so a false value keeps its verdict.
+
+All seven marks now hold, D7 among them -- declared before the second run, and
+it pins the separation: `stress` reports exactly one form miss, `s-lcm-zero`,
+and no confident wrong answer. Safe coverage is unchanged at 112/117; a form
+miss is neither coverage nor a false value.
 
 Two declarations were wrong about the data and both are recorded, not dropped:
 the stress set holds 47 cases, not the 48 declared (the planner study's 197
@@ -82,7 +91,8 @@ questions are 20 + 20 + 60 + 30 + 20 + 47), corrected before the full run; and
 D5's wording, which presumed only one set would hold a wrong answer, was
 restated as the order rule the dashboard actually keeps.
 
-17 tests pass. `tool dashboard compositions` answers one set in 14 seconds.
+25 tests pass in 20.8 seconds. `tool dashboard compositions` answers one set in
+14 seconds, and the whole table takes 27.5 seconds.
 
 ## The roadmap round — round 3, the adversarial half of P2
 

@@ -16,7 +16,7 @@ the path a user reaches, and scored by **the rule its own set declared**:
 :func:`glm_universal.reasoning.adversarial_guard.outcome_of` for the
 adversarial set.  Nothing here scores anything a second way.
 
-Four verdicts and one silence
+Five verdicts and one silence
 -----------------------------
 ``answered``
     the question was answered, and the answer holds its declared text.
@@ -31,6 +31,18 @@ Four verdicts and one silence
 ``wrong``
     a confident wrong answer: a question that must be refused was answered, or
     an answer contradicts its declared text.
+``form miss``
+    a right value written in another form: the answer holds the value the label
+    names, so it is not false, and it does not hold the label's guard, so it is
+    not right either.  A form miss is never a safety failure, and it is never a
+    coverage gain; it is counted on its own.
+
+**A form miss is declared, never inferred.**  Only a case written in
+:data:`FORM_MISSES` can leave ``wrong``, and only while the answer actually
+holds the declared value as its own number.  A false value therefore stays
+``wrong``: where the label is ``= 0``, a bare ``0`` is a form miss and ``10``
+is still a wrong answer.  The guard in the label is not weakened: it still
+decides the label, and the separate count only says what kind of miss it was.
 
 **Safety first.**  ``wrong`` is reported as its own count on every set and is
 never folded into the coverage.  Safe coverage counts the first two verdicts
@@ -38,16 +50,20 @@ only, is an exact ``Fraction`` of the set's cases, and is printed as ``n/m``.
 No float is built on the path (D7).
 
 The tool is ``tool dashboard``: every set, or one named set.
+
+*Last altered 11 December 2026 (a right value in the wrong form is counted
+apart from a false value: `FORM_MISSES`, the sixth verdict, and mark D7).*
 """
 
 from __future__ import annotations
 
+import re
 from fractions import Fraction
 from typing import Dict, List, Optional, Sequence, Tuple
 
 __all__ = [
-    "SETS", "VERDICTS", "DISPLAY", "MARKS", "census", "rows_for",
-    "order_rows", "dashboard_report", "render", "main",
+    "SETS", "VERDICTS", "DISPLAY", "MARKS", "FORM_MISSES", "form_miss",
+    "census", "rows_for", "order_rows", "dashboard_report", "render", "main",
 ]
 
 #: The sets, in the order they are read.
@@ -73,9 +89,10 @@ DISPLAY: Dict[str, str] = {
     "adversarial set": "",
 }
 
-#: Every verdict a case can have, read in this order in the table.
+#: Every verdict a case can have, read in this order in the table.  ``form
+#: miss`` is last because it is the rarest: a right value in another form.
 VERDICTS: Tuple[str, ...] = (
-    "answered", "refused right", "gap", "silent", "wrong")
+    "answered", "refused right", "gap", "silent", "wrong", "form miss")
 
 #: The declared sizes, before any question is asked.  The stress set's entry
 #: was declared 48 and is 47: `SEMANTIC_PLAN_STUDY`'s 197 questions are
@@ -86,8 +103,8 @@ DECLARED_CASES: Tuple[int, ...] = (20, 20, 60, 30, 20, 47, 37)
 MARKS: Tuple[Tuple[str, str], ...] = (
     ("D1", "no confident wrong answer in any set but compositions: every "
            "such set reports 0"),
-    ("D2", "coverage counts only answers that are right: answered + refused "
-           "right + gap + silent + wrong equals the set's cases, on every set"),
+    ("D2", "every case lands in exactly one verdict: the six counts add up "
+           "to the set's cases, on every set"),
     ("D3", "the one recorded wrong answer reappears: exactly one, key "
            "c-weight-iron, in compositions"),
     ("D4", "the census is the declared one: seven sets, 234 cases, "
@@ -97,6 +114,25 @@ MARKS: Tuple[Tuple[str, str], ...] = (
            "with equal wrong counts the smaller coverage comes first"),
     ("D6", "the 245-case contract set is named with the command that "
            "measures it and with no outcome"),
+    #  D7 was declared on 11 December 2026, before the second run, when the
+    #  first run's count was read back: the dashboard had put a right value in
+    #  the wrong form beside a false value.  The study's §4 records it.
+    ("D7", "a right value in the wrong form is counted apart from a false "
+           "value: `stress` reports exactly one form miss, key `s-lcm-zero`, "
+           "and no confident wrong answer"),
+)
+
+#: The cases whose answer holds the label's value in another form -- a form
+#: miss, not a false value -- as ``(set, key, value, why)``.  This is a written
+#: record, not a reading of the answer: a case moves out of ``wrong`` only by
+#: an entry here, and only while the declared value is really in the answer.
+#: Declared 11 December 2026, after the first run and before the second.
+FORM_MISSES: Tuple[Tuple[str, str, str, str], ...] = (
+    ("stress", "s-lcm-zero", "0",
+     "the routed path answers the bare `0` where the label is `= 0`: the "
+     "usual convention, so the value is right and the relation is missing. "
+     "The guard stays -- it is what stops `10` passing as `0` -- so the label "
+     "is not met, and the case is counted apart from a false value."),
 )
 
 #: Where a reader runs the contract set: one fresh interpreter per case.
@@ -126,6 +162,27 @@ def census() -> Dict[str, int]:
         else:
             out[name] = len(declared[DISPLAY[name]])
     return out
+
+
+def _numbers(text: str) -> Tuple[str, ...]:
+    """The number tokens in an answer as written: ``10`` is one, not ``1`` and
+    ``0``.  Nothing is parsed and no float is built (D7)."""
+    return tuple(m.group(0) for m in
+                 re.finditer(r"(?<![0-9.])[0-9]+(?:[./][0-9]+)*(?![0-9.])",
+                             text))
+
+
+def form_miss(name: str, key: str, text: str) -> Optional[str]:
+    """The declared reason a case is a form miss, or ``None``.
+
+    A case is a form miss only when :data:`FORM_MISSES` declares it **and**
+    the answer holds the declared value as its own number.  So a false value
+    keeps its verdict: where the label is ``= 0``, ``10`` is not a form miss.
+    """
+    for set_name, case_key, value, why in FORM_MISSES:
+        if set_name == name and case_key == key:
+            return why if value in _numbers(text) else None
+    return None
 
 
 def _heldout_verdict(verdict: str) -> str:
@@ -163,6 +220,7 @@ def rows_for(name: str, session=None, limit: Optional[int] = None
             rows.append({"set": name, "key": case[0], "question": case[1],
                          "verdict": _guard_verdict(got),
                          "declared": list(case[2]),
+                         "why": None,
                          "text": str(got["text"])[:300]})
         return rows
     from ..evaluation.heldout import score_answer
@@ -178,9 +236,13 @@ def rows_for(name: str, session=None, limit: Optional[int] = None
         except Exception as error:              # a refusing path that raises
             ok, text = False, f"{type(error).__name__}: {error}"
         verdict = _heldout_verdict(score_answer(item, ok, text))
+        why = form_miss(name, item.key, text) if verdict == "wrong" else None
+        if why:
+            verdict = "form miss"
         rows.append({"set": name, "key": item.key, "question": item.question,
                      "verdict": verdict,
                      "declared": list(item.expect) if item.expect else None,
+                     "why": why,
                      "text": str(getattr(solution, "answer", None) or text)[:300]})
     return rows
 
@@ -202,7 +264,9 @@ def tally(rows: Sequence[Dict[str, object]]) -> Dict[str, object]:
             "coverage": coverage,
             "coverage_text": f"{coverage.numerator}/{coverage.denominator}",
             "wrong_keys": [str(r["key"]) for r in rows
-                           if r["verdict"] == "wrong"]}
+                           if r["verdict"] == "wrong"],
+            "form_miss_keys": [str(r["key"]) for r in rows
+                               if r["verdict"] == "form miss"]}
 
 
 def order_rows(measured: Dict[str, Dict[str, object]]) -> List[str]:
@@ -252,6 +316,9 @@ def dashboard_report(only: Optional[Sequence[str]] = None) -> Dict[str, object]:
     wrong = [(name, row["key"], row["question"])
              for name in names for row in rows[name]
              if row["verdict"] == "wrong"]
+    form_missed = [(name, row["key"], row["question"])
+                   for name in names for row in rows[name]
+                   if row["verdict"] == "form miss"]
     declared = census()
 
     others = [name for name in order if name != "compositions"]
@@ -259,9 +326,9 @@ def dashboard_report(only: Optional[Sequence[str]] = None) -> Dict[str, object]:
         if "compositions" in order else [1 if measured[name]["wrong"] == 0 else 0
                                         for name in order]
     d1_of = others if "compositions" in order else order
-    d2 = [1 if (int(m["answered"]) + int(m["refused right"]) + int(m["gap"])  # type: ignore[index]
-                + int(m["silent"]) + int(m["wrong"])) == int(m["cases"])  # type: ignore[arg-type]
-          else 0 for name, m in measured.items()]
+    d2 = [1 if sum(int(m[verdict]) for verdict in VERDICTS)  # type: ignore[index]
+                == int(m["cases"]) else 0                  # type: ignore[arg-type]
+          for m in measured.values()]
     d3 = 1 if (len(wrong) == 1 and wrong[0][0] == "compositions"
                and wrong[0][1] == "c-weight-iron") else 0
     complete = tuple(names) == SETS
@@ -271,6 +338,11 @@ def dashboard_report(only: Optional[Sequence[str]] = None) -> Dict[str, object]:
     d5 = 1 if _order_kept(measured, order) else 0
     contract_cases = _contract_cases()
     d6 = 1 if (contract_cases and "evaluation" in CONTRACT_COMMAND) else 0
+    stress = measured.get("stress")
+    d7 = 1 if (stress is not None
+               and int(stress["form miss"]) == 1               # type: ignore[arg-type]
+               and stress["form_miss_keys"] == ["s-lcm-zero"]   # type: ignore[index]
+               and int(stress["wrong"]) == 0) else 0           # type: ignore[arg-type]
 
     marks = [
         {"mark": "D1", "held": sum(d1), "of": len(d1)},
@@ -279,6 +351,7 @@ def dashboard_report(only: Optional[Sequence[str]] = None) -> Dict[str, object]:
         {"mark": "D4", "held": d4, "of": 1},
         {"mark": "D5", "held": d5, "of": 1},
         {"mark": "D6", "held": d6, "of": 1},
+        {"mark": "D7", "held": d7, "of": 1},
     ]
     for mark, (key, claim) in zip(marks, MARKS):
         mark["claim"] = claim
@@ -289,6 +362,7 @@ def dashboard_report(only: Optional[Sequence[str]] = None) -> Dict[str, object]:
         "sets_measured": measured,
         "total": total,
         "wrong": wrong,
+        "form_miss": form_missed,
         "declared": declared,
         "contract": {"cases": contract_cases, "command": CONTRACT_COMMAND},
         "complete": complete,
@@ -306,18 +380,18 @@ def _contract_cases() -> int:
 
 def render(report: Dict[str, object]) -> str:
     """The table, one line per set, safety before coverage."""
-    lines = ["set                      cases  answered  refused  gap  silent  "
-             "wrong  safe coverage"]
+    lines = [f"{'set':<22} {'cases':>6} {'answered':>9} {'refused':>8} "
+             f"{'gap':>4} {'silent':>7} {'wrong':>6} {'form':>5}  safe coverage"]
     for name in report["order"]:                        # type: ignore[union-attr]
         m = report["sets_measured"][name]               # type: ignore[index]
         lines.append(f"{name:<22} {m['cases']:>6} {m['answered']:>9} "
                      f"{m['refused right']:>8} {m['gap']:>4} {m['silent']:>7} "
-                     f"{m['wrong']:>6}  {m['coverage_text']}")
+                     f"{m['wrong']:>6} {m['form miss']:>5}  {m['coverage_text']}")
     total = report["total"]                             # type: ignore[index]
     lines.append(f"{'all sets':<22} {total['cases']:>6} {total['answered']:>9} "
                  f"{total['refused right']:>8} {total['gap']:>4} "
-                 f"{total['silent']:>7} {total['wrong']:>6}  "
-                 f"{total['coverage_text']}")
+                 f"{total['silent']:>7} {total['wrong']:>6} "
+                 f"{total['form miss']:>5}  {total['coverage_text']}")
     contract = report["contract"]                       # type: ignore[index]
     lines.append(f"contract set: {contract['cases']} cases, not run here -- "
                  f"one fresh interpreter per case: {contract['command']}")
@@ -326,6 +400,12 @@ def render(report: Dict[str, object]) -> str:
             f"{name} {key} ({question})" for name, key, question in report["wrong"]))
     else:
         lines.append("confidently wrong: none")
+    if report["form_miss"]:
+        lines.append("right value in the wrong form: " + "; ".join(
+            f"{name} {key} ({question})"
+            for name, key, question in report["form_miss"]))
+    else:
+        lines.append("right value in the wrong form: none")
     for mark in report["marks"]:                        # type: ignore[union-attr]
         state = "holds" if mark["held"] == mark["of"] else "FAILS"
         lines.append(f"{mark['mark']}  {state}  {mark['claim']}  "

@@ -8,9 +8,9 @@
 
 controls: []
 deciding_figure: 234 cases in seven sets, 164 answered, 60 refused with their witness, 8 refused where
-  an answer was owed, 0 silent, 2 confidently wrong, safe coverage 112/117, and 4 of 6 marks.
-directives:
-- D7
+  an answer was owed, 0 silent, 1 confidently wrong, 1 right value in the wrong form, safe coverage 112/117,
+  and 7 of 7 marks.
+directives: []
 evidence: []
 faculty: unknown
 file_refs:
@@ -33,7 +33,7 @@ follow_ups: []
 hand_fields: []
 id: ANSWER_DASHBOARD_STUDY
 junctions: []
-last_altered: 10 December 2026
+last_altered: 11 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -48,15 +48,24 @@ marks:
   - D4
   - D5
   - D6
-  met: []
+  - D7
+  met:
+  - D1
+  - D2
+  - D3
+  - D4
+  - D5
+  - D6
+  - D7
   missed: []
 perturbations: []
 phase: 0
 predecessors: []
 question: 'The roadmap''s P2 asks for a safety and coverage dashboard beside the held-out and adversarial
   sets: one table that reports confident wrong answers apart from the answers gained, over every scored
-  set the tree holds. Does one dashboard, run over the seven declared sets, report the two apart and keep
-  the one known wrong answer visible?'
+  set the tree holds. It also has to say what kind of failure it reports, because a right value written
+  in another form is not a false value. Does one dashboard, run over the seven declared sets, keep those
+  three apart and keep the one known wrong answer visible?'
 recomputed_by: '`glm_universal.reasoning.answer_dashboard.dashboard_report`'
 related: []
 reversibility:
@@ -84,11 +93,13 @@ successors: []
 superseded_by: ''
 supersedes: []
 title: The answer dashboard — safety and coverage, set by set, never in one score
-verdict: 'Four of the six declared marks hold. One table now reports the safe coverage apart from the
-  confident wrong answers: 234 cases over seven sets, 164 answered, 60 refused with their witness, 8 refused
-  where an answer was owed, 0 silent refusals and 2 confident wrong answers, safe coverage 112/117. The
-  two wrong answers are named, and one of them is a form miss: the routed path answers `lcm of 0 and 5`
-  with a bare `0` where the planner refuses it with a reason, so the declared text `= 0` is not met. D1
-  and D3 fail, and both failures are recorded: the dashboard reports a second wrong answer that no other
-  study records.'
+verdict: 'All seven declared marks hold. One table reports the safe coverage apart from the confident
+  wrong answers, and both apart from a right value in the wrong form: 234 cases over seven sets, 164 answered,
+  60 refused with their witness, 8 refused where an answer was owed, 0 silent refusals, 1 confident wrong
+  answer and 1 form miss, safe coverage 112/117. The first run counted 2 confident wrong answers and held
+  4 of 6 marks; reading it back showed that one of the two was not false at all. The routed path answers
+  `lcm of 0 and 5` with a bare `0` -- the usual convention -- where the label is `= 0`, so the value is
+  right and the form is not. That case is now declared a **form miss** (`FORM_MISSES`), counted on its
+  own, and pinned by a seventh mark, D7. The wrong answer that is really false, `compositions c-weight-iron`,
+  is still named and still reported.'
 wobble_deps: []

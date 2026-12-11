@@ -13,6 +13,14 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 11 December 2026 (the roadmap round, round 4, read back: P2's
+dashboard as `tool dashboard` reports safety, coverage and a right value in the
+wrong form in three columns -- 234 cases, safe coverage 112/117 with 1
+confident wrong answer and 1 form miss counted apart, 7 of 7 marks
+(`studies/ANSWER_DASHBOARD_STUDY.md`). The first run's 4 of 6 came from counting
+`lcm of 0 and 5` answered `0` as a false value; it is a form miss, and the case
+is now declared in `FORM_MISSES`.)*
+
 *Last altered 10 December 2026 (the roadmap round, round 4: P2's dashboard as
 `tool dashboard` -- safety and coverage reported apart over seven scored sets,
 234 cases, safe coverage 112/117 with 2 confident wrong answers named apart

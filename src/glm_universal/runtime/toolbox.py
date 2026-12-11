@@ -602,6 +602,7 @@ def _dashboard(arg: str) -> ToolResult:
                           {"sets": list(report["sets"]),
                            "cases": report["total"]["cases"],
                            "wrong": len(report["wrong"]),
+                           "form_miss": len(report["form_miss"]),
                            "safe_coverage": report["total"]["coverage_text"],
                            "marks": [(m["mark"], m["held"], m["of"])
                                      for m in report["marks"]]})
@@ -616,15 +617,20 @@ def _dashboard(arg: str) -> ToolResult:
                       f"{counts['answered']} answered, "
                       f"{counts['refused right']} refused right, "
                       f"{counts['gap']} refused where an answer was owed, "
-                      f"{counts['silent']} refusal(s) that name no witness, "
-                      f"{counts['wrong']} confidently wrong; safe coverage "
-                      f"{counts['coverage_text']} = {counts['safe']} of "
-                      f"{counts['cases']}, with the wrong count kept apart."
-                      + (f" Wrong: {', '.join(counts['wrong_keys'])}."
-                         if counts["wrong_keys"] else ""),
-                      {"set": named, **{k: counts[k] for k in
-                                         ("cases", "answered", "wrong",
-                                          "coverage_text")}})
+                                                f"{counts['silent']} refusal(s) that name no witness, "
+                          f"{counts['wrong']} confidently wrong, "
+                          f"{counts['form miss']} right value(s) in the wrong "
+                          f"form; safe coverage "
+                          f"{counts['coverage_text']} = {counts['safe']} of "
+                          f"{counts['cases']}, with the wrong count kept apart."
+                          + (f" Wrong: {', '.join(counts['wrong_keys'])}."
+                             if counts["wrong_keys"] else "")
+                          + (f" Right value, wrong form: "
+                             f"{', '.join(counts['form_miss_keys'])}."
+                             if counts["form_miss_keys"] else ""),
+                          {"set": named, **{k: counts[k] for k in
+                                             ("cases", "answered", "wrong",
+                                              "form miss", "coverage_text")}})
 
 
 def _dialogue(arg: str) -> ToolResult:

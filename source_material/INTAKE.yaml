@@ -189,17 +189,38 @@ items:
     detail: 'passed (exit 0): every collected test passed (pytest); 17 passed'
     date: 11 December 2026
     fingerprint: sha256:dda82bf741eef1e9b61efb641ec615c7f911385610777554f361d44dc5d9242e
+  - test: tests/test_derivation_tasks.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 12 passed'
+    date: 11 December 2026
+    fingerprint: sha256:2fcf5e61fd97c2601f4096fb4ec0ccd8462d3adab4680b67d225e026bad483a4
+  - test: tests/test_derivation_planner.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 20 passed'
+    date: 11 December 2026
+    fingerprint: sha256:2fcf5e61fd97c2601f4096fb4ec0ccd8462d3adab4680b67d225e026bad483a4
+  - test: tests/test_dialogue_state.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 23 passed'
+    date: 11 December 2026
+    fingerprint: sha256:2fcf5e61fd97c2601f4096fb4ec0ccd8462d3adab4680b67d225e026bad483a4
+  - test: tests/test_adversarial_guard.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 24 passed'
+    date: 11 December 2026
+    fingerprint: sha256:2fcf5e61fd97c2601f4096fb4ec0ccd8462d3adab4680b67d225e026bad483a4
+  - test: tests/test_answer_dashboard.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 25 passed'
+    date: 11 December 2026
+    fingerprint: sha256:2fcf5e61fd97c2601f4096fb4ec0ccd8462d3adab4680b67d225e026bad483a4
   glm_use:
-    command: .venv/bin/python src/GLM.py -q "run adversarial case table-weight-water"
-    date: 10 December 2026
-    shows: 'the adversarial set on the answering path: a cross-table comparison refused with the molecule
-      row and the field it lacks named, and no answer given'
+    command: .venv/bin/python src/GLM.py -q "show the answer dashboard"
+    date: 11 December 2026
+    shows: 'the dashboard on the answering path: seven scored sets, 1 confident wrong answer and 1
+      right value in the wrong form each counted apart, safe coverage 112/117'
     status: pass
-    output: 'ANSWER  table-weight-water (refuse): ''order atomic_weight_u of carbon and water'' ->
-      refused, and the refusal names its witness. unsolved: ordering (unreadable): the row ''water''
-      is held by molecule, carrier:lexicon, carrier:molecules and has no field ''atomic_weight_u'';
-      it answers to: arity, atom_count, charge, composition, contains, counts, distinct_elements,
-      electron_count, elements, essential_for'
+    output: 7 of 7 marks hold [read as `tool dashboard`]
   parts:
   - part: P0 reproducible release and evaluation hygiene
     status: closed
@@ -226,8 +247,8 @@ items:
     - reasoning/answer_dashboard
     note: 'all three pieces: the 110 held-out questions of `SEMANTIC_PLAN_STUDY`, the 37 adversarial
       cases of `ADVERSARIAL_SET_STUDY` (0 confident wrong answers), and the dashboard of `ANSWER_DASHBOARD_STUDY`
-      -- 234 cases over seven sets, safe coverage 112/117 with 2 confident wrong answers named apart
-      from it.'
+      -- 234 cases over seven sets, safe coverage 112/117 with 1 confident wrong answer and 1 right
+      value in the wrong form each counted apart.'
   - part: P3 typed compositional derivation (30 preregistered tasks)
     status: absorbed
     studies:
@@ -281,7 +302,9 @@ items:
     answers are exact rationals: 6 m/s, 8 g/cm^3, 2500 m, 1.6 m (the greatest of three heights), 18
     g/mol and 8/9. `check()` holds: 30 tasks, six per kind, unique ids, every control names its first
     unmet precondition and expects a refusal, no solvable task names one. 12 tests pass.'
-  last_action: '11 December 2026: tests run again: 5 of 5 passed'
+  last_action: '11 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "show the answer dashboard"
+    -- the dashboard on the answering path: seven scored sets, 1 confident wrong answer and 1 right
+    value in the wrong form each counted apart, safe coverage 112/117'
   next_step: 'P5, P6 and P7 all wait on the owner: sources and a read date for P5, P6 stays a sandbox,
     P7 needs provenance for the unresolved cells. The Lean owed for P3, P4, the adversarial set and
     the dashboard needs the owner''s toolchain.'

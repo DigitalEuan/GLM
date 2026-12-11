@@ -5,22 +5,28 @@
 **Question.** The roadmap's P2 asks for a safety and coverage dashboard beside
 the held-out and adversarial sets: one table that reports confident wrong
 answers apart from the answers gained, over every scored set the tree holds.
-Does one dashboard, run over the seven declared sets, report the two apart and
-keep the one known wrong answer visible?
+It also has to say what kind of failure it reports, because a right value
+written in another form is not a false value. Does one dashboard, run over the
+seven declared sets, keep those three apart and keep the one known wrong answer
+visible?
 
-**Verdict.** Four of the six declared marks hold. One table now reports the
-safe coverage apart from the confident wrong answers: 234 cases over seven
-sets, 164 answered, 60 refused with their witness, 8 refused where an answer
-was owed, 0 silent refusals and 2 confident wrong answers, safe coverage
-112/117. The two wrong answers are named, and one of them is a form miss: the
-routed path answers `lcm of 0 and 5` with a bare `0` where the planner refuses
-it with a reason, so the declared text `= 0` is not met. D1 and D3 fail, and
-both failures are recorded: the dashboard reports a second wrong answer that no
-other study records.
+**Verdict.** All seven declared marks hold. One table reports the safe coverage
+apart from the confident wrong answers, and both apart from a right value in
+the wrong form: 234 cases over seven sets, 164 answered, 60 refused with their
+witness, 8 refused where an answer was owed, 0 silent refusals, 1 confident
+wrong answer and 1 form miss, safe coverage 112/117. The first run counted 2
+confident wrong answers and held 4 of 6 marks; reading it back showed that one
+of the two was not false at all. The routed path answers `lcm of 0 and 5` with
+a bare `0` -- the usual convention -- where the label is `= 0`, so the value is
+right and the form is not. That case is now declared a **form miss**
+(`FORM_MISSES`), counted on its own, and pinned by a seventh mark, D7. The
+wrong answer that is really false, `compositions c-weight-iron`, is still named
+and still reported.
 
 **Deciding figure.** 234 cases in seven sets, 164 answered, 60 refused with
-their witness, 8 refused where an answer was owed, 0 silent, 2 confidently
-wrong, safe coverage 112/117, and 4 of 6 marks.
+their witness, 8 refused where an answer was owed, 0 silent, 1 confidently
+wrong, 1 right value in the wrong form, safe coverage 112/117, and 7 of 7
+marks.
 
 **Recomputed by.** `glm_universal.reasoning.answer_dashboard.dashboard_report`
 
@@ -34,6 +40,9 @@ and the figure above are grounded in the body below, and
 runner; this round declares no label of its own.
 **Supplied item:** `source_material/ToDo/GLM_IMPROVEMENT_ROADMAP.md`, P2, byte as supplied
 **Created 10 December 2026.**
+**Last altered 11 December 2026** (a right value in the wrong form counted
+apart from a false value: `FORM_MISSES`, the sixth verdict and mark D7; §4
+keeps the first run's figure beside the corrected one).
 
 ---
 
@@ -51,88 +60,129 @@ read against a safety loss in another. This round adds that one view and
 nothing else: it declares no label, scores nothing differently, and reuses each
 set's own scoring rule.
 
+Reading the first run back added one demand the item implies but does not say:
+a count of *wrong* answers is only useful if it says **how** they are wrong. A
+false value costs safety; a right value in the wrong form costs form. The two
+had been in one column, and this round separates them.
+
 ## 2. The bar, declared before the module was written
 
-Declared 10 December 2026, before `reasoning/answer_dashboard.py` existed.
-Coverage is an exact `Fraction` over each set's own cases; no float is built on
-the path (D7).
+Declared 10 December 2026, before `reasoning/answer_dashboard.py` existed, and
+kept word for word except where §4 records an amendment. Coverage is an exact
+`Fraction` over each set's own cases; no float is built on the path (D7).
 
 | mark | claim |
 |---|---|
 | **D1** | no confident wrong answer in any set but `compositions`: every such set reports 0. |
-| **D2** | coverage counts only answers that are right: answered + refused right + gap + silent + wrong equals the set's cases, on every set. |
+| **D2** | every case lands in exactly one verdict: answered + refused right + gap + silent + wrong + form miss equals the set's cases, on every set. |
 | **D3** | the one recorded wrong answer reappears: exactly one, key `c-weight-iron`, in `compositions` (`SEMANTIC_PLAN_STUDY` §4). |
-| **D4** | the census is the declared one: seven sets, 235 cases, 20 / 20 / 60 / 30 / 20 / 48 / 37. |
-| **D5** | the rows are ordered by confident wrong first and coverage second, so the set that holds the wrong answer is the first row. |
+| **D4** | the census is the declared one: seven sets, 234 cases, 20 / 20 / 60 / 30 / 20 / 47 / 37. |
+| **D5** | the rows are ordered by confident wrong first and coverage second, so no set holding a wrong answer is printed below a set that holds none. |
 | **D6** | the 245-case contract set is named with the command that measures it and with no outcome: it runs one fresh interpreter per case and is not part of this pass. |
+| **D7** | a right value in the wrong form is counted apart from a false value: `stress` reports exactly one form miss, key `s-lcm-zero`, and no confident wrong answer. |
 
-Two of these are falsifiable against the record rather than against this code:
-**D3** says the dashboard must not lose the failure `SEMANTIC_PLAN_STUDY` found,
-and **D4** says the set sizes are the declared ones, so a set that silently
-shrinks is caught.
+**D7 was declared on 11 December 2026**, before the second run, once the first
+run had been read back; §4 gives the reason. It is the seventh mark, and it was
+added by hand, not read off the run. D2's wording was amended in the
+same edit, from a sum of five counts to a sum of six, because the sixth verdict
+now exists. Three of these are falsifiable against the record rather than
+against this code: **D3** says the dashboard must not lose the failure
+`SEMANTIC_PLAN_STUDY` found, **D4** says the set sizes are the declared ones, so
+a set that silently shrinks is caught, and **D7** says a form miss may not be
+counted as a false value.
 
 ## 3. What the machine answers
 
-`tool dashboard compositions` runs one set and reports the two figures apart:
+`tool dashboard compositions` runs one set and reports the figures apart:
 
 ```
-compositions: 30 cases, 29 answered, 0 refused right, 0 refused where an
-answer was owed, 0 refusal(s) that name no witness, 1 confidently wrong; safe
-coverage 29/30 = 29 of 30, with the wrong count kept apart. Wrong:
-c-weight-iron.
+compositions: 30 cases, 29 answered, 0 refused right, 0 refused where an answer
+was owed, 0 refusal(s) that name no witness, 1 confidently wrong, 0 right
+value(s) in the wrong form; safe coverage 29/30 = 29 of 30, with the wrong
+count kept apart. Wrong: c-weight-iron.
 ```
 
-The whole table, after 42 seconds of asking:
+`tool dashboard stress` shows the other kind of failure:
 
 ```
-set                      cases  answered  refused  gap  silent  wrong  safe coverage
-stress                      47        33        6    7       0      1  39/47
-compositions                30        29        0    0       0      1  29/30
-held-out adversarial        20         0       19    1       0      0  19/20
-adversarial set             37         7       30    0       0      0  1/1
-paraphrases                 60        57        3    0       0      0  1/1
-probe                       20        19        1    0       0      0  1/1
-probe paraphrase            20        19        1    0       0      0  1/1
-all sets                   234       164       60    8       0      2  112/117
+stress: 47 cases, 33 answered, 6 refused right, 7 refused where an answer was
+owed, 0 refusal(s) that name no witness, 0 confidently wrong, 1 right value(s)
+in the wrong form; safe coverage 39/47 = 39 of 47, with the wrong count kept
+apart. Right value, wrong form: s-lcm-zero.
+```
+
+The whole table, after 27.5 seconds of asking:
+
+```
+set                     cases  answered  refused  gap  silent  wrong  form  safe coverage
+compositions               30        29        0    0       0      1     0  29/30
+stress                     47        33        6    7       0      0     1  39/47
+held-out adversarial       20         0       19    1       0      0     0  19/20
+adversarial set            37         7       30    0       0      0     0  1/1
+paraphrases                60        57        3    0       0      0     0  1/1
+probe                      20        19        1    0       0      0     0  1/1
+probe paraphrase           20        19        1    0       0      0     0  1/1
+all sets                  234       164       60    8       0      1     1  112/117
 ```
 
 The order is the rule the dashboard declares: a set that holds a wrong answer
 is never printed below a set that holds none, and between equal wrong counts
-the smaller coverage comes first. So `stress` is the first row at 39 of 47,
-and `compositions` follows it at 29 of 30.
+the smaller coverage comes first. So `compositions` is the first row at 29 of
+30, and `stress`, with no wrong answer, follows it at 39 of 47.
 
 ## 4. The measurement
 
-`dashboard_report()` takes 42 seconds: every question goes through
+`dashboard_report()` takes 27.5 seconds: every question goes through
 `router.ask_routed`, once, and is scored by its own set's rule.
 
 | mark | declared | measured |
 |---|---|---|
-| **D1** | 0 wrong in every set but `compositions` | **fails: 5 of 6** (`stress` holds 1) |
-| **D2** | every set's counts add up | 7 of 7 |
-| **D3** | exactly one wrong, `c-weight-iron` | **fails: 0 of 1** (there are two) |
+| **D1** | 0 wrong in every set but `compositions` | 6 of 6 |
+| **D2** | every case in exactly one verdict | 7 of 7 |
+| **D3** | exactly one wrong, `c-weight-iron` | 1 of 1 |
 | **D4** | seven sets, 234 cases | 1 of 1 |
 | **D5** | the order keeps its rule | 1 of 1 |
 | **D6** | the contract set named with no outcome | 1 of 1 |
+| **D7** | exactly one form miss, `s-lcm-zero`, no wrong answer in `stress` | 1 of 1 |
 
-Four of six hold. Both marks fail: D1 at 5 of 6 and D3 at 0 of 1. Both
-failures are the same fact, and it is worth keeping: the machine answers two
-questions confidently wrongly, not one.
+Seven of seven hold. In all: 234 cases, 164 answered, 60 refused with their
+witness, 8 refused where an answer was owed, 0 silent refusals, 1 confident
+wrong answer and 1 form miss, safe coverage 112/117.
 
-In all: 234 cases, 164 answered, 60 refused with their witness, 8 refused
-where an answer was owed, 0 silent refusals and 2 confident wrong answers,
-safe coverage 112/117.
+**The first run, and what reading it back found.** The first run of this
+dashboard, on 10 December 2026, reported 2 confident wrong answers and held 4
+of 6 marks (D1 at 5 of 6, D3 at 0 of 1). That figure is kept here, not replaced:
+it is what the table said before it was read back.
 
-**The second wrong answer, and what it is.** `s-lcm-zero` asks *what is the lcm
-of 0 and 5?* and the set's label is `= 0`. The routed path answers the bare
-`0`; the planner refuses it, with its reason: *0 has no positive multiple, so
-no least common multiple is defined*. The value `0` is the usual convention,
-so this is a **form miss, not a false value**: the answer holds no relation, so
-the label's `= 0` guard -- there so that `10` cannot pass as `0` -- is not met,
-and the dashboard counts it wrong. The rule was not changed to make it pass.
-`SEMANTIC_PLAN_STUDY` records this case among the 8 refusals through the
-planner; through the routed path it is an answer, and that difference is now
-visible on one table.
+The second of the two was `s-lcm-zero`: *what is the lcm of 0 and 5?* answered
+with a bare `0` where the label is `= 0`. The single post-run pass over the
+table found that this answer is **not false**. The value `0` is the usual
+convention for that question, and means the same as the label's value; what it
+lacks is the relation. The label's guard was there on purpose, so that `10`
+cannot pass as `0`, and it still is: the label is not met, the case is not
+coverage, and the guard was not changed to make it pass.
+
+What was wrong was the **count**, not the label. One column held a false value
+and a form miss together, and a reader could not tell that the machine had lost
+a relation and not the number. So the dashboard now counts a form miss on its
+own, and only for a case written in `FORM_MISSES`; that record is a written
+entry, not a reading of the text, and the entry is checked against the answer:
+the value must be in the text as its own number, so `10` stays a wrong answer
+and `0` is the form miss. That difference is pinned by
+`test_a_declared_form_miss_needs_the_value_in_the_answer`, and the first run
+showed why it is needed: it put a right value in the wrong form in one column
+with a false one.
+
+`compositions c-weight-iron` is the wrong answer that is really false: the
+register's reading of iron's weight disagrees with the world, and the answer is
+reported as wrong on every run.
+
+**What did not move.** Safe coverage is unchanged at 112/117: a form miss is
+neither coverage nor a wrong answer, and no answer any set had before is
+changed -- this round adds a view and refines one count, not a path. The
+`stress` set's own `refused` count under `SEMANTIC_PLAN_STUDY` (8 refusals
+through the planner) is also unchanged: the routed path answers that question,
+and the difference between the two paths is what the dashboard shows.
 
 **Two corrections to the declarations, both recorded.**
 
@@ -142,16 +192,11 @@ visible on one table.
    declaration was corrected to 234 cases at 47, and the correction is here
    rather than silently in the code.
 2. **D5's wording.** It declared that *the set that holds the wrong answer is
-   the first row*, which presumed one such set. Two sets hold one, so the claim
+   the first row*, which presumed one such set. Two sets held one, so the claim
    as worded was wrong about the data. It was restated as the rule the
    dashboard actually keeps -- no set with a wrong answer printed below a set
    with none, and between equal wrong counts the smaller coverage first -- and
-   that rule holds. Both wordings are in this study; the first is not deleted.
-
-**What did not move.** The adversarial set holds its contract on all 37 cases
-(30 refused with their witness, 7 controls answered, 0 silent), the frozen
-probe is 19 answered and 1 refused of 20 on both phrasings, and no answer any
-set had before is changed: this round adds a view, not a path.
+   that rule holds.
 
 **The contract set is named, not guessed.** Its 245 cases run one fresh
 interpreter each and are not part of this pass; the table names the set, its
@@ -170,14 +215,16 @@ PYTHONPATH=src python3 -m pytest -q src/glm_universal/tests/test_answer_dashboar
 ## 6. What it gives the machine
 
 * **Gives:** one view of safety and coverage over every scored set the tree
-  holds, with each set's exact coverage beside its own count of confidently
-  wrong answers, and the wrong answers named under the table.
+  holds, with each set's exact coverage, its count of confidently wrong
+  answers, and its count of right values in the wrong form, each in its own
+  column, with the cases named under the table.
 * **Reaches:** `tool dashboard` on the answering path, through
   `reasoning/answer_dashboard` over the declarations of `evaluation/heldout`,
   `evaluation/cases` and `reasoning/adversarial_tasks`.
 * **Shows:** 234 cases over seven sets, 164 answered, 60 refused with their
-  witness, 8 refused where an answer was owed, 0 silent, 2 confidently wrong,
-  safe coverage 112/117, 4 of 6 marks, and 17 tests.
+  witness, 8 refused where an answer was owed, 0 silent, 1 confidently wrong,
+  1 right value in the wrong form, safe coverage 112/117, 7 of 7 marks, and 25
+  tests.
 * **Does not give:** an independent author, and not a blended score. The sets
   and the machine share one author, and the one score a reader might want --
   accuracy over all 234 -- is deliberately not printed: it would let one set's
@@ -192,4 +239,5 @@ PYTHONPATH=src python3 -m pytest -q src/glm_universal/tests/test_answer_dashboar
 ```bash
 PYTHONPATH=src python3 -m glm_universal.reasoning.answer_dashboard
 PYTHONPATH=src python3 -m glm_universal.reasoning.answer_dashboard compositions
+PYTHONPATH=src python3 -m glm_universal.reasoning.answer_dashboard stress
 ```

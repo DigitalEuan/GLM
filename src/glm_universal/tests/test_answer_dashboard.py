@@ -25,6 +25,11 @@ def report():
     return ad.dashboard_report(["compositions"])
 
 
+@pytest.fixture(scope="module")
+def stress():
+    return ad.dashboard_report(["stress"])
+
+
 class TestTheCensus:
     def test_the_seven_sets_and_their_declared_sizes(self):
         census = ad.census()
@@ -58,6 +63,33 @@ class TestTheVerdicts:
                                   "wrong": True}) == "wrong"
         assert ad._guard_verdict({"answered": False, "right": False,
                                   "wrong": False}) == "silent"
+
+    def test_a_form_miss_is_its_own_verdict(self):
+        assert "form miss" in ad.VERDICTS
+        assert ad.VERDICTS[-1] == "form miss"
+
+    def test_a_number_is_read_whole(self):
+        #  ``10`` is one number, not ``1`` and ``0``: the guard's point, kept.
+        assert ad._numbers("the answer is 10, not 1") == ("10", "1")
+        assert ad._numbers("0") == ("0",)
+        assert ad._numbers("2.5 or 5/2") == ("2.5", "5/2")
+
+    def test_a_declared_form_miss_needs_the_value_in_the_answer(self):
+        assert ad.form_miss("stress", "s-lcm-zero", "0")
+        assert ad.form_miss("stress", "s-lcm-zero", "10") is None
+        assert ad.form_miss("stress", "c-weight-iron", "0") is None
+        assert ad.form_miss("compositions", "s-lcm-zero", "0") is None
+
+    def test_a_form_miss_is_neither_coverage_nor_a_wrong_answer(self):
+        rows = [{"key": "a", "verdict": "answered"},
+                {"key": "b", "verdict": "form miss"},
+                {"key": "c", "verdict": "wrong"}]
+        counts = ad.tally(rows)
+        assert (counts["form miss"], counts["wrong"]) == (1, 1)
+        assert counts["safe"] == 1
+        assert counts["coverage_text"] == "1/3"
+        assert counts["wrong_keys"] == ["c"]
+        assert counts["form_miss_keys"] == ["b"]
 
     def test_coverage_counts_only_right_answers(self):
         rows = [{"key": f"k{i}", "verdict": v} for i, v in enumerate(
@@ -103,7 +135,34 @@ class TestTheOneSetRun:
     def test_every_case_is_counted_once(self, report):
         row = report["sets_measured"]["compositions"]
         assert (row["answered"] + row["refused right"] + row["gap"]
-                + row["silent"] + row["wrong"]) == row["cases"]
+                + row["silent"] + row["wrong"]
+                + row["form miss"]) == row["cases"]
+
+
+class TestTheFormMissRun:
+    """The one case that is a right value in the wrong form, on the real set."""
+
+    def test_the_stress_set_holds_one_form_miss_and_no_wrong_answer(self, stress):
+        row = stress["sets_measured"]["stress"]
+        assert (row["wrong"], row["form miss"]) == (0, 1)
+        assert row["form_miss_keys"] == ["s-lcm-zero"]
+        assert stress["wrong"] == []
+        assert [key for _, key, _ in stress["form_miss"]] == ["s-lcm-zero"]
+
+    def test_the_coverage_does_not_count_it(self, stress):
+        #  A form miss is not coverage: 33 answered + 6 refused right of 47.
+        assert stress["sets_measured"]["stress"]["coverage_text"] == "39/47"
+
+    def test_the_table_prints_the_two_apart(self, stress):
+        text = ad.render(stress)
+        assert "confidently wrong: none" in text
+        assert "right value in the wrong form: stress s-lcm-zero" in text
+        assert text.splitlines()[0].split()[-2:] == ["safe", "coverage"]
+        assert "form" in text.splitlines()[0]
+
+    def test_mark_d7_holds(self, stress):
+        marks = {m["mark"]: (m["held"], m["of"]) for m in stress["marks"]}
+        assert marks["D7"] == (1, 1)
 
 
 class TestTheTool:
@@ -112,6 +171,7 @@ class TestTheTool:
         assert got.ok
         assert "29/30" in got.text
         assert "1 confidently wrong" in got.text
+        assert "0 right value(s) in the wrong form" in got.text
         assert "c-weight-iron" in got.text
 
     def test_an_unknown_set_is_refused(self):
