@@ -1,0 +1,45 @@
+{
+  "status": "VERIFIED",
+  "rows": 1000,
+  "score": 22.205572145065386,
+  "baseline_score": 22.205663765882246,
+  "p6_score": 22.205572430785654,
+  "gain_vs_baseline": 9.162081686042711e-05,
+  "gain_vs_p6": 2.8572026877782264e-07,
+  "changed_vs_baseline": [
+    495,
+    632,
+    684,
+    854
+  ],
+  "new_vs_p6": [
+    495
+  ],
+  "certificate_rows": 35,
+  "closure_changes": 0,
+  "max_state_side_error": 3.552713678800501e-15,
+  "n692_final_side": 26.799583446309523,
+  "candidate_rows": [
+    [
+      495,
+      22.761329683668738,
+      [
+        [
+          16,
+          11,
+          7,
+          -1,
+          0.76133
+        ],
+        [
+          6,
+          10,
+          4,
+          2,
+          0.757499
+        ]
+      ]
+    ]
+  ],
+  "canonical_gadget_store_sha256": "7e6dd608a2724c29d987d45bbe1eeebf719347bc34da1c6a3ea6e2eec40de3ce"
+}

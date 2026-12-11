@@ -1,0 +1,18 @@
+{
+  "grid_rows": 445,
+  "explained_rows": 515,
+  "library_entries": 102925,
+  "rechains": 515,
+  "target_family_entries": [
+    {
+      "key": [
+        9,
+        15,
+        3,
+        0.608712578
+      ],
+      "weight": 0.18270652683934396,
+      "rows": 5
+    }
+  ]
+}

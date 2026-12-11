@@ -1,0 +1,18 @@
+{
+  "status": "PROMOTED_BRIDGE_ONLY",
+  "source_pool": "out/bridge_replay_20261211/pool.pkl",
+  "source_candidate_store": "out/bridge_replay_20261211/candidate_store.jsonl",
+  "promoted_candidate_count": 1,
+  "promoted_candidate": {
+    "w": 9,
+    "h": 18,
+    "d": 6,
+    "f": 0.7168974811842261
+  },
+  "canonical_gadgets_before_sha256": "7e6dd608a2724c29d987d45bbe1eeebf719347bc34da1c6a3ea6e2eec40de3ce",
+  "canonical_gadgets_after_sha256": "3c71d4b13f876655983539ec6a30962662eb3536475b30dab4198cece0e6d78e",
+  "canonical_pool_before_sha256": "bbfda6407420fc07c844c36d9cdbd19e3345945c9086637dd6d693af3a032c0b",
+  "canonical_pool_after_sha256": "7bc0c5ee80cdcb68e0fbb66716b0be45350c13a540fe483f2eb15ae556081639",
+  "backup_dir": "out/bridge_replay_20261211/canonical_backup_20261211T163200NZ",
+  "promotion_policy": "append single bridge candidate; replace canonical best_pool with verified bridge replay pool; do not merge P7 temporary candidates"
+}

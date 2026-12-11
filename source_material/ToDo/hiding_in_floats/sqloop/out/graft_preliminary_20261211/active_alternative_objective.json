@@ -1,0 +1,32 @@
+{
+  "objective": "f + 1000*max(f-threshold,0) + measured-topology-tiebreak",
+  "threshold_penalty": 1000.0,
+  "records": [
+    {
+      "w": 15,
+      "h": 9,
+      "d": 3,
+      "f": 0.8910621309244373,
+      "old": 0.999,
+      "canonical_family": [
+        15,
+        9,
+        3
+      ],
+      "useful_threshold": 0.606601701628003,
+      "threshold_gap": 0.28446042929643434,
+      "crosses_threshold": false,
+      "topology_features": [
+        14.891062130924437,
+        8.891056801851615,
+        3.816182122878054,
+        0.1075406329046526,
+        0.21338708248879149,
+        0.4024724262256603,
+        0.2753623188405797,
+        0.16666666666666666
+      ],
+      "objective": 285.35152051201663
+    }
+  ]
+}
