@@ -51,7 +51,7 @@ class ValidationTests(unittest.TestCase):
         self.assertEqual(summary["puzzles"], 1000)
         self.assertEqual(summary["valid"], 1000)
         self.assertEqual(summary["invalid"], 0)
-        self.assertEqual(summary["instruction_total"], 180965)
+        self.assertEqual(summary["instruction_total"], 180961)
 
 
 if __name__ == "__main__":

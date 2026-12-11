@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "experiment": "E5b",
+  "model": "x<-x^2+1/4",
+  "x0": "1/5",
+  "c": "1/4",
+  "arithmetic": "fractions.Fraction; no materialised floats",
+  "budget_definition": "abort after the first update whose numerator or denominator bit length exceeds 2^log2_budget",
+  "measurements": {
+    "cost": "numerator_bits_at_cap, denominator_bits_at_cap, max_bits_at_cap, cap_step",
+    "certification": "not measured by E5b; this experiment measures exact-state cost only"
+  },
+  "seed": 0,
+  "runner": "pirg_lattice.experiment_runner",
+  "python": "3.12.3",
+  "rows": [
+    {
+      "log2_budget": 8,
+      "cap_step": 7,
+      "numerator_bits_at_cap": 424,
+      "denominator_bits_at_cap": 426,
+      "max_bits_at_cap": 426,
+      "survived_T40": false
+    },
+    {
+      "log2_budget": 10,
+      "cap_step": 9,
+      "numerator_bits_at_cap": 1700,
+      "denominator_bits_at_cap": 1701,
+      "max_bits_at_cap": 1701,
+      "survived_T40": false
+    },
+    {
+      "log2_budget": 12,
+      "cap_step": 11,
+      "numerator_bits_at_cap": 6803,
+      "denominator_bits_at_cap": 6804,
+      "max_bits_at_cap": 6804,
+      "survived_T40": false
+    },
+    {
+      "log2_budget": 14,
+      "cap_step": 13,
+      "numerator_bits_at_cap": 27213,
+      "denominator_bits_at_cap": 27214,
+      "max_bits_at_cap": 27214,
+      "survived_T40": false
+    },
+    {
+      "log2_budget": 16,
+      "cap_step": 15,
+      "numerator_bits_at_cap": 108852,
+      "denominator_bits_at_cap": 108853,
+      "max_bits_at_cap": 108853,
+      "survived_T40": false
+    },
+    {
+      "log2_budget": 18,
+      "cap_step": 17,
+      "numerator_bits_at_cap": 435411,
+      "denominator_bits_at_cap": 435412,
+      "max_bits_at_cap": 435412,
+      "survived_T40": false
+    }
+  ]
+}

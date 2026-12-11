@@ -1,0 +1,38 @@
+{
+  "phase": "P8",
+  "seed": 20261211,
+  "pilot_seconds_per_family": 20,
+  "base": "out/p7_third_order_pilot_20261211/candidate_check",
+  "candidates": [
+    {
+      "w": 10,
+      "h": 18,
+      "d": 6,
+      "f": 0.7190687823874953,
+      "old": 0.725725122019671,
+      "useful_threshold": 0.703996472959107,
+      "threshold_gap": 0.01507230942838833,
+      "crosses_threshold": false
+    },
+    {
+      "w": 12,
+      "h": 16,
+      "d": 7,
+      "f": 0.7613287949591445,
+      "old": 0.761336040542762,
+      "useful_threshold": 0.750233308902105,
+      "threshold_gap": 0.011095486057039472,
+      "crosses_threshold": false
+    },
+    {
+      "w": 11,
+      "h": 18,
+      "d": 6,
+      "f": 0.7158328620672059,
+      "old": 0.721540003377051,
+      "useful_threshold": 0.699596285063103,
+      "threshold_gap": 0.01623657700410286,
+      "crosses_threshold": false
+    }
+  ]
+}
