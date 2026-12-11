@@ -187,6 +187,34 @@ as everything else: only the open phase is state.
 
 ---
 
+## Phase 201 — a derivation the caller declares
+
+The last round took the packing item's method; this one takes the derivation
+planner's. Its thirty tasks are its answer key, and until now they were also
+its reach: a question outside them was refused as naming no operation, and
+`studies/DERIVATION_PLANNER_STUDY.md` §6 said so as a limit. The owner asked
+for a development task, and the limit is what the planner's own method says to
+take.
+
+`tool plan declared <premises> at <question>` reads premises the caller writes
+as `name=value unit` items separated by `;`, then the question after the last
+` at `. A value is an exact rational, a decimal, `hole` or `?`; a formula or
+an element is written as itself in the unit `formula` or `element`. The task is
+built from the text alone and runs the same four checks in the same order, so
+the answer moves with the caller's numbers: S1's time changed from 25 s to 30 s
+answers 5 m/s. A text that is not a declaration never becomes a plan, so it is
+refused under a fifth precondition, `declaration`, naming what failed.
+
+Three marks were declared before the path was written, and all three hold: the
+six solvable tasks re-declared from their own premises answer with the key's
+text (6 of 6), the twenty-four controls re-declared are refused at their own
+first precondition with the witness named (24 of 24), and the perturbations
+answer the recomputed value (4 of 4) while five malformed declarations are
+refused by name (5 of 5). The key's own marks are unchanged at 3 of 3. The
+mass-fraction computation lost its second definition, so one path reaches it
+(D21), and no float was added (D7). `tests/test_derivation_planner.py` counts
+31 tests, eleven for the declared path.
+
 ## Phase 200 — the declared placement, the bracket track, and the pirg item read
 
 Three things in one round, on the owner's word of 11 December 2026.

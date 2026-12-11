@@ -4,11 +4,11 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 10 December 2026 (study_manifest --sync).
+# Last altered 11 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: 6 of 6 solvable exact, 0 wrong answers, 24 of 24 controls refused at their own first
-  precondition, 3 of 3 marks, and 20 tests.
+  precondition, 3 of 3 marks, 6 of 6 marks with the declared path, and 31 tests.
 directives:
 - D7
 - D21
@@ -31,7 +31,7 @@ follow_ups: []
 hand_fields: []
 id: DERIVATION_PLANNER_STUDY
 junctions: []
-last_altered: 10 December 2026
+last_altered: 11 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -43,10 +43,16 @@ marks:
   - K1
   - K2
   - K3
+  - K4
+  - K5
+  - K6
   met:
   - K1
   - K2
   - K3
+  - K4
+  - K5
+  - K6
   missed: []
 perturbations: []
 phase: 0
@@ -76,8 +82,10 @@ sections:
   heading: 5. Against the GLM
 - anchor: 6-what-it-gives-the-machine
   heading: 6. What it gives the machine
-- anchor: 7-re-running-it
-  heading: 7. Re-running it
+- anchor: 7-a-derivation-the-caller-declares-11-december-2026
+  heading: 7. A derivation the caller declares (11 December 2026)
+- anchor: 8-re-running-it
+  heading: 8. Re-running it
 status: closed
 successors: []
 superseded_by: ''
@@ -88,5 +96,9 @@ verdict: 'It gives answers it composes rather than looks up: a typed plan reads 
   looks at one row and reads the steps that produced it. All three declared marks held: 6 of 6 solvable
   tasks answered with the key''s own answer, 0 confident wrong answers, and 24 of 24 controls refused
   at their own first precondition with the witness the task names; the plan fails at that precondition
-  and at no other. It is `tool plan`, and every value on the path is an exact rational.'
+  and at no other. A derivation the caller declares now reaches the same planner, so an answer is composed
+  from premises the caller writes and not only from the thirty stored tasks: the six solvable tasks re-declared
+  answer with the key''s text, the twenty-four controls re-declared are refused at their own first precondition,
+  a changed premise moves the answer, and a malformed declaration is refused by name. It is `tool plan`,
+  and every value on the path is an exact rational.'
 wobble_deps: []

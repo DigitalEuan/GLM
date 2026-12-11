@@ -37,6 +37,11 @@ __all__ = [
     "PRECONDITIONS",
     "Law",
     "LAWS",
+    "DECLARED_PLAN",
+    "SYMBOL_UNITS",
+    "parse_declared",
+    "plan_declared",
+    "declared_report",
     "plan_task",
     "run_all",
     "planner_report",
@@ -45,6 +50,18 @@ __all__ = [
 
 #: The four preconditions, in the order they are checked.
 PRECONDITIONS: Tuple[str, ...] = ("law", "data", "unit", "unknowns")
+
+#: The two units whose value is written as itself rather than as a number:
+#: a compound's formula and a single element's symbol, in the key's own words.
+SYMBOL_UNITS: Tuple[str, ...] = ("formula", "element")
+
+#: The steps a declared derivation runs: the four checks in their declared
+#: order, then the value.  A declared task carries no hand-written step list,
+#: so this one is its plan (11 December 2026).
+DECLARED_PLAN: Tuple[str, ...] = (
+    "check the law", "check the data", "check the units", "check the unknowns",
+    "compute exactly",
+)
 
 #: Which precondition each control kind must fail on first.
 KIND_TO_PRECONDITION: Dict[str, str] = {
@@ -191,6 +208,77 @@ def _refusal(precondition: str, text: str, witness: str,
             "text": text}
 
 
+def parse_declared(text: str) -> Task:
+    """A task the caller declares: ``name=value unit; … at question``.
+
+    The caller gives every premise by name, with its exact value (a rational,
+    a decimal, ``hole``, or ``?``; a formula or an element written as itself
+    in the unit ``formula`` or ``element``) and its unit, then the question
+    after the last `` at ``.  The task is built with ``kind="declared"`` and the
+    declared plan of four checks; no id, no answer key, and no premise the
+    caller did not write.
+
+    Raises :class:`ValueError` naming what failed when the text is not a
+    declaration.  A failure here never becomes a plan, so it is reported under
+    the precondition ``declaration`` and not one of the four.
+    """
+    raw = text.strip()
+    if " at " not in raw:
+        raise ValueError("a declared derivation needs a question after ' at '")
+    premises_text, question = raw.rsplit(" at ", 1)
+    question = question.strip()
+    if not question:
+        raise ValueError("the question after ' at ' is empty")
+    premises: List[Tuple[str, str, str, str]] = []
+    for chunk in premises_text.split(";"):
+        item = chunk.strip()
+        if not item:
+            continue
+        if "=" not in item:
+            raise ValueError(
+                f"premise {item!r} has no '=' between its name and its value")
+        name, tail = item.split("=", 1)
+        name, tail = name.strip(), tail.strip()
+        if not name:
+            raise ValueError(f"premise {item!r} has no name")
+        parts = tail.split(None, 1)
+        if not parts:
+            raise ValueError(f"premise {name!r} has no value")
+        value = parts[0]
+        if len(parts) < 2 or not parts[1].strip():
+            raise ValueError(f"premise {name!r} has no unit")
+        unit = parts[1].strip()
+        #  A formula or an element is written as itself, in the unit the key
+        #  uses for it (``formula=H2O formula``); every other value is exact
+        #  or a hole.
+        if unit not in SYMBOL_UNITS and value not in ("hole", "?"):
+            try:
+                Fraction(value)
+            except (ValueError, ZeroDivisionError):
+                raise ValueError(
+                    f"premise {name!r} has value {value!r}, which is not a "
+                    "rational, a hole or '?'") from None
+        premises.append((name, value, unit, "declared"))
+    if not premises:
+        raise ValueError("a declared derivation needs at least one premise")
+    return Task("declared", "declared", question, tuple(premises), DECLARED_PLAN, "")
+
+
+def plan_declared(text: str) -> Dict[str, object]:
+    """Run the planner over a derivation the caller declares.
+
+    The same four preconditions, in the same order, over the caller's own
+    premises: an answer when the law applies and the premises are enough, or a
+    refusal at the first precondition that fails.  A text that is not a
+    declaration is refused under ``declaration``, naming what failed.
+    """
+    try:
+        task = parse_declared(text)
+    except ValueError as error:
+        return _refusal("declaration", f"refused: {error}", "", ())
+    return plan_task(task)
+
+
 def _formula_counts(formula: Optional[str]) -> Dict[str, int]:
     """``"H2O"`` as ``{"H": 2, "O": 1}``; ``None`` when no formula is given."""
     if not formula:
@@ -272,7 +360,7 @@ def plan_task(task: Task) -> Dict[str, object]:
 
     #  -- the plan runs ----------------------------------------------------
     try:
-        computed = _compute(asked, by_name)
+        computed = _compute(asked, by_name, task.question)
     except LawRefusal as refusal:              # a law whose divisor is 0
         return _refusal("data", f"refused: {refusal}", "a zero value", plan)
     if computed is None:                       # pragma: no cover - a law gap
@@ -366,7 +454,8 @@ def _factor_for(unit: str, by_name: Dict[str, Tuple[str, str, str, str]]) -> Opt
 
 
 def _compute(asked: str,
-             by_name: Dict[str, Tuple[str, str, str, str]]) -> Optional[Tuple[str, str]]:
+             by_name: Dict[str, Tuple[str, str, str, str]],
+             question: str = "") -> Optional[Tuple[str, str]]:
     """The answer as ``(text, value)``, computed exactly."""
     def value_of(name: str) -> Optional[Fraction]:
         return _value(by_name[name][1])
@@ -424,7 +513,7 @@ def _compute(asked: str,
         total = sum(masses[s] * counts[s] for s in counts)
         if asked == "molar mass":
             return f"{render(total)} g/mol", render(total)
-        return None                       # the fraction needs the element asked for
+        return _fraction_share(question, by_name)
     if asked == "area":
         width, height = value_of("width"), value_of("height")
         if width is None or height is None:
@@ -442,10 +531,20 @@ def _compute(asked: str,
 
 def _fraction_answer(task: Task) -> Optional[Tuple[str, str]]:
     """The mass fraction of the element the question names, computed exactly."""
-    by_name = _premises_by_name(task.premises)
+    return _fraction_share(task.question, _premises_by_name(task.premises))
+
+
+def _fraction_share(question: str,
+                    by_name: Dict[str, Tuple[str, str, str, str]]
+                    ) -> Optional[Tuple[str, str]]:
+    """The mass fraction of the element the question names, exactly.
+
+    One definition for both paths: a solvable task of the key and a
+    derivation the caller declares reach the same computation (D21).
+    """
     formula = by_name.get("formula", ("", "", "", ""))[1]
     counts = _formula_counts(formula)
-    text = task.question.lower()
+    text = question.lower()
     wanted = None
     for name, symbol in ELEMENTS.items():
         if name in text:
@@ -463,6 +562,8 @@ def _fraction_answer(task: Task) -> Optional[Tuple[str, str]]:
             return None
         masses[symbol] = got
     total = sum(masses[s] * counts[s] for s in counts)
+    if total == 0:
+        raise LawRefusal("the molar mass is zero, so no fraction is defined")
     part = masses[wanted] * counts[wanted]
     share = part / total
     return render(share), render(share)
@@ -580,6 +681,117 @@ def planner_report() -> Dict[str, object]:
         "of": len(marks),
         "rows": [(r["task"].id, r["got"]["answer"] or r["got"].get("precondition"))
                  for r in rows],
+    }
+
+
+#: Four declarations whose one changed premise must move the answer to the
+#: value that premise implies, not to the stored task's answer.
+PERTURBATIONS: Tuple[Tuple[str, str], ...] = (
+    ("distance=150 m; time=30 s at what is its speed", "5 m/s"),
+    ("mass=2400 g; volume=400 cm^3 at what is its density", "6 g/cm^3"),
+    ("length=5/2 km; factor=2000 m/km at how many metres are in 2.5 km",
+     "5000 m"),
+    ("formula=H2O formula; mass H=1 g/mol; mass O=18 g/mol at what is the "
+     "molar mass of H2O, on the declared masses", "20 g/mol"),
+)
+
+#: Five texts that are not declarations, and the word the refusal must carry.
+MALFORMED: Tuple[Tuple[str, str], ...] = (
+    ("distance=150 m; time=25 s", "question"),
+    ("distance 150 m at what is its speed", "'='"),
+    ("distance=150 at what is its speed", "unit"),
+    ("distance=fast m at what is its speed", "rational"),
+    ("=150 m at what is its speed", "name"),
+)
+
+
+def _declaration_text(task: Task) -> str:
+    """A task of the key written as the declaration that restates it."""
+    premises = "; ".join(f"{name}={value} {unit}"
+                         for name, value, unit, _source in task.premises)
+    return f"{premises} at {task.question}"
+
+
+def declared_report() -> Dict[str, object]:
+    """The marks of ``studies/DERIVATION_PLANNER_STUDY.md`` §7.
+
+    Declared before the declared path was written: K4 the six solvable tasks
+    re-declared from their own premises answer with the key's text, K5 the
+    twenty-four controls re-declared are refused at their own first
+    precondition with the witness named, and K6 the answer follows the
+    caller's premises -- four perturbations answer the recomputed value and
+    five malformed declarations are refused by name.
+    """
+    marks: List[Dict[str, object]] = []
+
+    solvable = [t for t in TASKS if t.kind == "solvable"]
+    controls = [t for t in TASKS if t.kind != "solvable"]
+
+    answered = []
+    for task in solvable:
+        got = plan_declared(_declaration_text(task))
+        answered.append({"task": task.id, "asked": _declaration_text(task),
+                         "answer": got["answer"], "expected": task.expected,
+                         "ok": bool(got["ok"]) and got["answer"] == task.expected})
+    exact = [row for row in answered if row["ok"]]
+    marks.append({
+        "mark": "K4",
+        "says": "six of six solvable tasks re-declared from their own premises "
+                "answer with the key's own text",
+        "holds": len(exact) == len(answered) == 6,
+        "exact": len(exact), "of": len(answered),
+        "wrong": [row for row in answered if not row["ok"]],
+    })
+
+    refused = []
+    for task in controls:
+        got = plan_declared(_declaration_text(task))
+        expected = KIND_TO_PRECONDITION[task.kind]
+        refused.append({"task": task.id, "kind": task.kind,
+                        "precondition": got["precondition"], "expected": expected,
+                        "witness": got["witness"],
+                        "named": _names(str(got["witness"]), task.first_unmet),
+                        "refused": not got["ok"]})
+    at_own = [row for row in refused if row["refused"]
+              and row["precondition"] == row["expected"] and row["named"]]
+    marks.append({
+        "mark": "K5",
+        "says": "twenty-four of twenty-four controls re-declared are refused at "
+                "their own first precondition, with the witness the task names",
+        "holds": len(at_own) == len(refused) == 24,
+        "held": len(at_own), "of": len(refused),
+        "misses": [row for row in refused if row not in at_own],
+    })
+
+    moved = []
+    for text, expected in PERTURBATIONS:
+        got = plan_declared(text)
+        moved.append({"asked": text, "answer": got["answer"],
+                      "expected": expected,
+                      "ok": bool(got["ok"]) and got["answer"] == expected})
+    broken = []
+    for text, word in MALFORMED:
+        got = plan_declared(text)
+        broken.append({"asked": text, "word": word,
+                       "said": got.get("text", ""),
+                       "ok": (not got["ok"]
+                              and got["precondition"] == "declaration"
+                              and word in str(got.get("text", "")))})
+    marks.append({
+        "mark": "K6",
+        "says": "the answer follows the caller's premises: four perturbations "
+                "answer the recomputed value, five malformed declarations are "
+                "refused by name",
+        "holds": (all(r["ok"] for r in moved) and all(r["ok"] for r in broken)
+                  and len(moved) == 4 and len(broken) == 5),
+        "moved": moved, "broken": broken,
+    })
+
+    return {
+        "marks": marks,
+        "holds": all(m["holds"] for m in marks),
+        "held": sum(1 for m in marks if m["holds"]),
+        "of": len(marks),
     }
 
 

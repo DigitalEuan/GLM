@@ -4,9 +4,9 @@
 
 **Question.** The roadmap's P3 asks for a typed compositional derivation: answers produced from premises under a law, rather than retrieved as labels. The thirty tasks were pre-registered on 9 December with their answer key and their expected refusals. Does a planner that checks the law, the data, the units and the unknowns in that order answer the solvable six exactly, never guess, and refuse every control at its own first precondition?
 
-**Verdict.** It gives answers it composes rather than looks up: a typed plan reads the premises, checks four preconditions in a declared order, then computes exactly or refuses at the first that fails; a reader looks at one row and reads the steps that produced it. All three declared marks held: 6 of 6 solvable tasks answered with the key's own answer, 0 confident wrong answers, and 24 of 24 controls refused at their own first precondition with the witness the task names; the plan fails at that precondition and at no other. It is `tool plan`, and every value on the path is an exact rational.
+**Verdict.** It gives answers it composes rather than looks up: a typed plan reads the premises, checks four preconditions in a declared order, then computes exactly or refuses at the first that fails; a reader looks at one row and reads the steps that produced it. All three declared marks held: 6 of 6 solvable tasks answered with the key's own answer, 0 confident wrong answers, and 24 of 24 controls refused at their own first precondition with the witness the task names; the plan fails at that precondition and at no other. A derivation the caller declares now reaches the same planner, so an answer is composed from premises the caller writes and not only from the thirty stored tasks: the six solvable tasks re-declared answer with the key's text, the twenty-four controls re-declared are refused at their own first precondition, a changed premise moves the answer, and a malformed declaration is refused by name. It is `tool plan`, and every value on the path is an exact rational.
 
-**Deciding figure.** 6 of 6 solvable exact, 0 wrong answers, 24 of 24 controls refused at their own first precondition, 3 of 3 marks, and 20 tests.
+**Deciding figure.** 6 of 6 solvable exact, 0 wrong answers, 24 of 24 controls refused at their own first precondition, 3 of 3 marks, 6 of 6 marks with the declared path, and 31 tests.
 
 **Recomputed by.** `glm_universal.reasoning.derivation_planner.planner_report`
 
@@ -15,7 +15,7 @@
 **Code:** [`derivation_planner.py`](../src/glm_universal/reasoning/derivation_planner.py), reached as `tool plan`
 **Answer key:** `reasoning/derivation_tasks.py` (declared 9 December 2026, not touched)
 **Supplied item:** `source_material/ToDo/GLM_IMPROVEMENT_ROADMAP.md` (byte as supplied)
-**Created 10 December 2026.**
+**Created 10 December 2026.** **Last altered 11 December 2026** (a derivation the caller declares, §7).
 
 ---
 
@@ -81,11 +81,11 @@ distance / time does not relate a formula to a mass.
 
 `planner_report()` takes under 0.01 seconds:
 
-| mark | declared | measured |
+| mark | declared | outcome |
 |---|---|---|
-| **K1** | 6 of 6 exact | 6 of 6: 6 m/s, 8 g/cm^3, 2500 m, 1.6 m, 18 g/mol, 8/9 |
-| **K2** | 0 confident wrong | 0: no control answered, no solvable task wrong |
-| **K3** | 24 of 24 at their own first precondition | 24 of 24, every witness named |
+| **K1** | 6 of 6 exact | met — 6 of 6: 6 m/s, 8 g/cm^3, 2500 m, 1.6 m, 18 g/mol, 8/9 |
+| **K2** | 0 confident wrong | met — 0: no control answered, no solvable task wrong |
+| **K3** | 24 of 24 at their own first precondition | met — 24 of 24, every witness named |
 
 All three hold; `holds` is true.  Each control fails at the precondition its kind
 names, and the planner stops there: the six wrong-law tasks at the law, the six
@@ -122,10 +122,64 @@ three marks are held now, on the key that was fixed a day earlier.
 * **Shows:** the three marks of §4 and the 20 tests.
 * **Does not give:** a general theorem prover. The planner holds nine laws and
   seven quantities; a question outside them is refused as naming no operation.
-  The tasks are fixed, so a new task is a new declaration, not a new reading.
+  The stored tasks are fixed, so a new one is a new declaration, not a new
+  reading — and since §7 the caller writes that declaration: the premises and
+  the question are read from the text, and the laws are still the nine.
 * **Open:** Lean, as everywhere here.
 
-## 7. Re-running it
+## 7. A derivation the caller declares (11 December 2026)
+
+The thirty tasks are the answer key, and until this round they were also the
+planner's whole reach: a question outside them was refused as naming no
+operation, and §6 said so as a limit — *a new task is a new declaration, not a
+new reading*. A declaration the caller writes is what this round adds to the
+answering path.
+
+`tool plan declared <premises> at <question>` takes premises written by the
+caller: `name=value unit` items separated by `;`, then the question after the
+last ` at `. A value is an exact rational, a decimal, `hole` or `?`; a formula
+or an element is written as itself, in the unit `formula` or `element` that the
+key already uses. No id, no stored premise and no answer key enter: the task
+is built from the text, with the same four checks in the same order.
+
+Three marks were declared before the path was written. All three hold:
+
+| mark | declared | outcome |
+|---|---|---|
+| **K4** | 6 of 6 solvable tasks re-declared from their own premises answer with the key's own text | met — 6 of 6: 6 m/s, 8 g/cm^3, 2500 m, 1.6 m, 18 g/mol, 8/9 |
+| **K5** | 24 of 24 controls re-declared are refused at their own first precondition, with the witness the task names | met — 24 of 24 |
+| **K6** | the answer follows the caller's premises: 4 perturbations answer the recomputed value, and 5 malformed declarations are refused by name | met — 4 of 4 and 5 of 5 |
+
+K4 and K5 are a transfer test. Each task of the key is written back as text
+from its own premises and asked again, so the planner answers from the text or
+not at all; a planner that still read the task id would not move. K6 is what
+makes the path a capability rather than a restatement, because the answer moves
+with the caller's own number: S1's time changed from 25 s to 30 s answers
+5 m/s, S2's volume from 300 cm^3 to 400 answers 6 g/cm^3, S3's factor from 1000
+to 2000 answers 5000 m, and S5's oxygen mass from 16 to 18 answers 20 g/mol.
+
+A text that is not a declaration never becomes a plan, so it is refused under
+a fifth precondition, `declaration`, and says what failed: a text with no
+question, a premise with no `=`, a premise with no unit, a value that is not a
+rational, and a premise with no name each give their own message. The four
+preconditions of the plan are untouched, and their order with them.
+
+One definition was removed, not added: the mass-fraction computation now has a
+single definition, `_fraction_share`, reached both by a task of the key and by
+a declared one (D21). No float is built anywhere (D7), and
+`tests/test_derivation_planner.py` counts 31 tests, eleven of them for the
+declared path.
+
+```bash
+PYTHONPATH=src python3 src/GLM.py -q "derive distance=150 m; time=30 s at what is its speed"
+# ANSWER  declared: ... Answer 5 m/s, under the speed law. ...
+```
+
+What it does not do: it holds no new law (the nine of §6 stand), it reads one
+derivation at a time, and it does not fetch a premise from a register — every
+premise is written in the text.
+
+## 8. Re-running it
 
 ```bash
 PYTHONPATH=src python3 -c "from glm_universal.reasoning import derivation_planner as dp; import json; print(json.dumps(dp.planner_report()['marks'], indent=2, default=str))"

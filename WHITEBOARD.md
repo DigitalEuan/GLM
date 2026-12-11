@@ -1,5 +1,28 @@
 # Whiteboard — the round in progress
 
+## A derivation the caller declares, declared before measuring (11 December 2026)
+
+The derivation planner's thirty tasks are its answer key, and until now they
+were also its reach: a question outside them was refused as naming no
+operation. The method is the four checks in their declared order, and a
+declaration the caller writes runs them over the caller's own premises --
+`name=value unit` items separated by `;`, then the question after the last
+` at `, reached as `tool plan declared <...>` and as `derive <premises> at
+<question>`.
+
+| mark | what it claims |
+|---|---|
+| **K4** | The six solvable tasks, re-declared from their own premises as text, answer with the key's own text. |
+| **K5** | The twenty-four controls, re-declared the same way, are refused at their own first precondition with the witness the task names. |
+| **K6** | The answer follows the caller's premises: four perturbations answer the recomputed value, and five malformed declarations are refused by name. |
+
+**Measured.** K4 holds at 6 of 6, K5 at 24 of 24, K6 at 4 of 4 perturbations
+and 5 of 5 malformed declarations; the key's own marks stay 3 of 3. One
+correction was made while measuring, and it is a correction about the data: a
+declaration may write a formula or an element as itself (the key's own units
+`formula` and `element`), so the parser reads those two units before it asks
+for a rational. The first run refused all nine declarations that carried one.
+
 ## The packing method, declared before measuring (11 December 2026)
 
 The owner said the squares item is a 2D packing system squeezed as far as it

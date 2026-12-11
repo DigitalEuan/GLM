@@ -98,6 +98,58 @@ class TestTheRendering:
         assert dp.render(Fraction(-1, 4)) == "-0.25"
 
 
+class TestTheDeclaredDerivation:
+    """The marks of ``DERIVATION_PLANNER_STUDY.md`` §8, declared before the code."""
+
+    def test_every_solvable_task_redeclared_answers_with_the_key(self):
+        for task in dt.TASKS:
+            if task.kind != "solvable":
+                continue
+            got = dp.plan_declared(dp._declaration_text(task))
+            assert got["ok"], task.id
+            assert got["answer"] == task.expected, task.id
+
+    def test_every_control_redeclared_refuses_at_its_own_precondition(self):
+        for task in dt.TASKS:
+            if task.kind == "solvable":
+                continue
+            got = dp.plan_declared(dp._declaration_text(task))
+            assert not got["ok"], task.id
+            assert got["precondition"] == dp.KIND_TO_PRECONDITION[task.kind], task.id
+            assert dp._names(str(got["witness"]), task.first_unmet), task.id
+
+    def test_the_answer_follows_the_callers_number(self):
+        #  S1's time is changed from 25 s to 30 s: the answer is 5 m/s, not 6.
+        got = dp.plan_declared("distance=150 m; time=30 s at what is its speed")
+        assert got["answer"] == "5 m/s"
+        assert got["value"] == "5"
+
+    def test_a_hole_and_an_unknown_are_written_as_themselves(self):
+        hole = dp.plan_declared("mass=2400 g; volume=hole cm^3 at what is its density")
+        assert hole["precondition"] == "data"
+        assert hole["witness"] == "volume"
+        unknown = dp.plan_declared("distance=? m; time=? s at what is its speed")
+        assert unknown["precondition"] == "unknowns"
+
+    def test_a_malformed_declaration_is_refused_by_name(self):
+        for text, word in dp.MALFORMED:
+            got = dp.plan_declared(text)
+            assert not got["ok"], text
+            assert got["precondition"] == "declaration", text
+            assert word in got["text"], text
+
+    def test_the_declared_report_holds_all_three(self):
+        report = dp.declared_report()
+        assert report["holds"], [m for m in report["marks"] if not m["holds"]]
+        assert report["held"] == 3
+        assert report["of"] == 3
+
+    def test_no_float_on_the_declared_path(self):
+        got = dp.plan_declared("distance=150 m; time=25 s at what is its speed")
+        assert isinstance(got["value"], str)
+        assert "/" not in got["value"] or got["value"].count("/") == 1
+
+
 class TestTheTool:
     def test_the_census_names_the_marks(self):
         got = run_tool("tool plan")
@@ -126,6 +178,28 @@ class TestTheTool:
         assert phrase_tool("run derivation task S1") == "tool plan S1"
         assert phrase_tool("derivation task M4") == "tool plan M4"
         assert phrase_tool("what does the derivation plan say for S4") == "tool plan S4"
+
+    def test_a_declared_derivation_answers_through_the_tool(self):
+        got = run_tool("tool plan declared distance=150 m; time=30 s at what is "
+                       "its speed")
+        assert got.ok
+        assert "5 m/s" in got.text
+        assert "speed law" in got.text
+
+    def test_a_declared_derivation_refuses_through_the_tool(self):
+        got = run_tool("tool plan declared distance=150 cm; time=25 s at what "
+                       "is its speed")
+        assert got.ok
+        assert "Refused at the unit precondition" in got.text
+
+    def test_a_text_that_is_not_a_declaration_is_refused(self):
+        got = run_tool("tool plan declared distance 150 m at what is its speed")
+        assert not got.ok
+        assert "no '='" in got.text
+
+    def test_the_sentence_route_reaches_a_declared_derivation(self):
+        assert phrase_tool("derive distance=150 m; time=25 s at what is its speed") \
+            == "tool plan declared distance=150 m; time=25 s at what is its speed"
 
 
 class TestTheMarks:

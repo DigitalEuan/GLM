@@ -1021,26 +1021,37 @@ def _dialogue(arg: str) -> ToolResult:
 
 
 def _plan(arg: str) -> ToolResult:
-    """A typed derivation plan, run over one pre-registered task (the roadmap round).
+    """A typed derivation plan, over a pre-registered task or one the caller declares.
 
     ``tool plan S1`` runs the plan of task S1 and answers with the composed
     value and the steps that reached it, or refuses at the first precondition
     that fails and names it.  ``tool plan`` gives the census of the thirty
-    tasks.  Every figure is recomputed by
+    tasks.  ``tool plan declared <premises> at <question>`` runs the same four
+    checks over premises the caller writes -- ``name=value unit`` items
+    separated by ``;`` -- so a derivation is not limited to the thirty stored
+    tasks (11 December 2026).  Every figure is recomputed by
     :mod:`glm_universal.reasoning.derivation_planner`.
     """
     from ..reasoning import derivation_planner as dp
     from ..reasoning import derivation_tasks as dt
-    text = arg.strip().upper()
+    raw = arg.strip()
+    if raw.lower().startswith("declared "):
+        return _plan_declared(raw[len("declared "):].strip())
+    text = raw.upper()
     if not text:
         report = dp.planner_report()
+        declared = dp.declared_report()
         return ToolResult(
             True, f"derivation tasks: {len(dt.TASKS)} pre-registered, {dt.PER_KIND} of "
             f"each of {len(dt.KINDS)} kinds; the planner holds "
             f"{report['held']} of {report['of']} marks -- six of six solvable tasks "
             f"exact, no confident wrong answer, and every control refused at its own "
-            f"first precondition. Name a task id for its plan, as `tool plan S1`.",
-            {"tasks": len(dt.TASKS), "marks": dict(report)})
+            f"first precondition -- and {declared['held']} of {declared['of']} with "
+            f"the declared path. Name a task id for its plan, as `tool plan S1`, or "
+            f"declare one: `tool plan declared distance=150 m; time=25 s at what is "
+            f"its speed`.",
+            {"tasks": len(dt.TASKS), "marks": dict(report),
+             "declared_marks": dict(declared)})
     task = next((t for t in dt.TASKS if t.id == text), None)
     if task is None:
         known = ", ".join(t.id for t in dt.TASKS)
@@ -1061,6 +1072,32 @@ def _plan(arg: str) -> ToolResult:
         f"{got['precondition']} precondition -- {got['text']}. The plan was "
         f"{steps}.",
         {"task": task.id, "kind": task.kind, "refused": True,
+         "precondition": got["precondition"], "witness": got["witness"]})
+
+
+def _plan_declared(body: str) -> ToolResult:
+    """One derivation the caller declares, run through the planner.
+
+    A text that is not a declaration is refused with the reason; a derivation
+    that is a plan but fails a precondition answers with the refusal and the
+    precondition that failed, as a stored task does.  No premise is invented:
+    the answer moves with the numbers the caller wrote.
+    """
+    from ..reasoning import derivation_planner as dp
+    got = dp.plan_declared(body)
+    if got["precondition"] == "declaration":
+        return ToolResult(False, str(got["text"]))
+    if got["ok"]:
+        return ToolResult(
+            True, f"declared: {body} Answer {got['answer']}, under the "
+            f"{got['law']} law. The law, the data, the units and the unknowns "
+            f"were checked in that order, then the value was computed exactly.",
+            {"declared": body, "answer": got["answer"], "law": got["law"],
+             "plan": list(dp.DECLARED_PLAN)})
+    return ToolResult(
+        True, f"declared: {body} Refused at the {got['precondition']} "
+        f"precondition -- {got['text']}.",
+        {"declared": body, "refused": True,
          "precondition": got["precondition"], "witness": got["witness"]})
 
 
@@ -2652,12 +2689,14 @@ TOOLS: Tuple[Tool, ...] = (
          "studies/DIALOGUE_STATE_STUDY.md", _dialogue,
          takes="a dialogue id such as C1, or nothing for the census"),
     Tool("plan", "reasoning.derivation_planner", "a typed derivation plan run "
-         "over one of the thirty pre-registered tasks: the answer composed from "
-         "the premises with the steps that reached it, or the refusal at the "
-         "first precondition that fails -- the law, a hole, a unit, or the "
-         "unknown count -- with that precondition named", "derive", (),
+         "over one of the thirty pre-registered tasks, or over a derivation the "
+         "caller declares: the answer composed from the premises with the steps "
+         "that reached it, or the refusal at the first precondition that fails -- "
+         "the law, a hole, a unit, or the unknown count -- with that precondition "
+         "named", "derive", (),
          "studies/DERIVATION_PLANNER_STUDY.md", _plan,
-         takes="a task id such as S1, or nothing for the census"),
+         takes="a task id such as S1, `declared <name>=<value> <unit>; ... at "
+         "<question>`, or nothing for the census"),
     Tool("bound", "reasoning.exact_bound", "a named real to k bits with the "
          "rational it sits within and that bound: the value's own process is "
          "asked for a rational within 2**-k, the bound is stated with it, the "
@@ -2985,6 +3024,7 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
     (r"is (.+=.+) derivable(?: from the (?:formula )?wheels)?", "tool derive {1}"),
     (r"(?:can|could) (.+=.+) be derived(?: from the (?:formula )?wheels)?",
      "tool derive {1}"),
+    (r"derive (?:from )?(.+=.+ at .+)", "tool plan declared {1}"),
     (r"derive (.+=.+)", "tool derive {1}"),
 )
 
