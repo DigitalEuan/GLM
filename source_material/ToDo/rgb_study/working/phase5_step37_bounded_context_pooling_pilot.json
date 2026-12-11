@@ -1,0 +1,931 @@
+{
+  "format": "C3R5-STEP37-BOUNDED-CONTEXT-POOLING-JSON",
+  "method": {
+    "real_sources_only": true,
+    "checkpoint_denominator": 8,
+    "candidate_limit": 256,
+    "strict_mode": "one predecessor table per stream",
+    "pooled_mode": "combine only within-stream prefix edges from all streams at the same checkpoint; never synthesize boundary edges",
+    "pooled_only_split": "pooled hits are labelled when evidence exists only in another stream"
+  },
+  "domains": [
+    {
+      "domain": "image_rgb",
+      "source": "/home/ubuntu/upload/search_images/OtObEIWao1i0.png",
+      "source_sha256": "9f43ff5ac27c0c4225000a00850ccd5675e61528f7bd8a2576784dc6a3d56c83",
+      "replay_hash": "a082df007f67eb885ad2eb0407e557e56c6d9889e35190400997496a04bc4d34",
+      "mapping_roundtrip": true,
+      "rolling_pooling": [
+        {
+          "checkpoint": {
+            "numerator": 1,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 2,
+            "denominator": 8
+          },
+          "streams_evaluated": 1,
+          "pooled_training_edge_types": 1255,
+          "metrics": {
+            "strict_relation_hits": {
+              "numerator": 7064,
+              "denominator": 8192
+            },
+            "pooled_relation_hits": {
+              "numerator": 7064,
+              "denominator": 8192
+            },
+            "strict_context_coverage": {
+              "numerator": 7840,
+              "denominator": 8192
+            },
+            "pooled_context_coverage": {
+              "numerator": 7840,
+              "denominator": 8192
+            },
+            "pooled_only_hits": {
+              "numerator": 0,
+              "denominator": 8192
+            },
+            "pooled_other_stream_only_hits": {
+              "numerator": 0,
+              "denominator": 8192
+            },
+            "pooled_hits_with_current_stream_evidence": {
+              "numerator": 7064,
+              "denominator": 8192
+            }
+          }
+        },
+        {
+          "checkpoint": {
+            "numerator": 2,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 3,
+            "denominator": 8
+          },
+          "streams_evaluated": 1,
+          "pooled_training_edge_types": 2154,
+          "metrics": {
+            "strict_relation_hits": {
+              "numerator": 7491,
+              "denominator": 8192
+            },
+            "pooled_relation_hits": {
+              "numerator": 7491,
+              "denominator": 8192
+            },
+            "strict_context_coverage": {
+              "numerator": 8084,
+              "denominator": 8192
+            },
+            "pooled_context_coverage": {
+              "numerator": 8084,
+              "denominator": 8192
+            },
+            "pooled_only_hits": {
+              "numerator": 0,
+              "denominator": 8192
+            },
+            "pooled_other_stream_only_hits": {
+              "numerator": 0,
+              "denominator": 8192
+            },
+            "pooled_hits_with_current_stream_evidence": {
+              "numerator": 7491,
+              "denominator": 8192
+            }
+          }
+        },
+        {
+          "checkpoint": {
+            "numerator": 3,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 4,
+            "denominator": 8
+          },
+          "streams_evaluated": 1,
+          "pooled_training_edge_types": 2788,
+          "metrics": {
+            "strict_relation_hits": {
+              "numerator": 4873,
+              "denominator": 8192
+            },
+            "pooled_relation_hits": {
+              "numerator": 4873,
+              "denominator": 8192
+            },
+            "strict_context_coverage": {
+              "numerator": 5845,
+              "denominator": 8192
+            },
+            "pooled_context_coverage": {
+              "numerator": 5845,
+              "denominator": 8192
+            },
+            "pooled_only_hits": {
+              "numerator": 0,
+              "denominator": 8192
+            },
+            "pooled_other_stream_only_hits": {
+              "numerator": 0,
+              "denominator": 8192
+            },
+            "pooled_hits_with_current_stream_evidence": {
+              "numerator": 4873,
+              "denominator": 8192
+            }
+          }
+        },
+        {
+          "checkpoint": {
+            "numerator": 4,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 5,
+            "denominator": 8
+          },
+          "streams_evaluated": 1,
+          "pooled_training_edge_types": 4061,
+          "metrics": {
+            "strict_relation_hits": {
+              "numerator": 6700,
+              "denominator": 8192
+            },
+            "pooled_relation_hits": {
+              "numerator": 6700,
+              "denominator": 8192
+            },
+            "strict_context_coverage": {
+              "numerator": 7671,
+              "denominator": 8192
+            },
+            "pooled_context_coverage": {
+              "numerator": 7671,
+              "denominator": 8192
+            },
+            "pooled_only_hits": {
+              "numerator": 0,
+              "denominator": 8192
+            },
+            "pooled_other_stream_only_hits": {
+              "numerator": 0,
+              "denominator": 8192
+            },
+            "pooled_hits_with_current_stream_evidence": {
+              "numerator": 6700,
+              "denominator": 8192
+            }
+          }
+        },
+        {
+          "checkpoint": {
+            "numerator": 5,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 6,
+            "denominator": 8
+          },
+          "streams_evaluated": 1,
+          "pooled_training_edge_types": 5259,
+          "metrics": {
+            "strict_relation_hits": {
+              "numerator": 7392,
+              "denominator": 8192
+            },
+            "pooled_relation_hits": {
+              "numerator": 7392,
+              "denominator": 8192
+            },
+            "strict_context_coverage": {
+              "numerator": 8021,
+              "denominator": 8192
+            },
+            "pooled_context_coverage": {
+              "numerator": 8021,
+              "denominator": 8192
+            },
+            "pooled_only_hits": {
+              "numerator": 0,
+              "denominator": 8192
+            },
+            "pooled_other_stream_only_hits": {
+              "numerator": 0,
+              "denominator": 8192
+            },
+            "pooled_hits_with_current_stream_evidence": {
+              "numerator": 7392,
+              "denominator": 8192
+            }
+          }
+        },
+        {
+          "checkpoint": {
+            "numerator": 6,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 7,
+            "denominator": 8
+          },
+          "streams_evaluated": 1,
+          "pooled_training_edge_types": 5970,
+          "metrics": {
+            "strict_relation_hits": {
+              "numerator": 7090,
+              "denominator": 8192
+            },
+            "pooled_relation_hits": {
+              "numerator": 7090,
+              "denominator": 8192
+            },
+            "strict_context_coverage": {
+              "numerator": 8024,
+              "denominator": 8192
+            },
+            "pooled_context_coverage": {
+              "numerator": 8024,
+              "denominator": 8192
+            },
+            "pooled_only_hits": {
+              "numerator": 0,
+              "denominator": 8192
+            },
+            "pooled_other_stream_only_hits": {
+              "numerator": 0,
+              "denominator": 8192
+            },
+            "pooled_hits_with_current_stream_evidence": {
+              "numerator": 7090,
+              "denominator": 8192
+            }
+          }
+        },
+        {
+          "checkpoint": {
+            "numerator": 7,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 8,
+            "denominator": 8
+          },
+          "streams_evaluated": 1,
+          "pooled_training_edge_types": 6985,
+          "metrics": {
+            "strict_relation_hits": {
+              "numerator": 7251,
+              "denominator": 8192
+            },
+            "pooled_relation_hits": {
+              "numerator": 7251,
+              "denominator": 8192
+            },
+            "strict_context_coverage": {
+              "numerator": 8057,
+              "denominator": 8192
+            },
+            "pooled_context_coverage": {
+              "numerator": 8057,
+              "denominator": 8192
+            },
+            "pooled_only_hits": {
+              "numerator": 0,
+              "denominator": 8192
+            },
+            "pooled_other_stream_only_hits": {
+              "numerator": 0,
+              "denominator": 8192
+            },
+            "pooled_hits_with_current_stream_evidence": {
+              "numerator": 7251,
+              "denominator": 8192
+            }
+          }
+        }
+      ]
+    },
+    {
+      "domain": "audio_pcm16",
+      "source": "/home/ubuntu/tct_color_codec/rain_london.wav",
+      "source_sha256": "21f958d0842eee1dfa938dc62758eaca3415fe3f54caa15af16288d88d26e59d",
+      "raw_pcm_sha256": "12324c54a26696ddbf93ba5629e57a020b40de04c9d8be92226cb36f491b89cd",
+      "mapping_roundtrip": true,
+      "rolling_pooling": [
+        {
+          "checkpoint": {
+            "numerator": 1,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 2,
+            "denominator": 8
+          },
+          "streams_evaluated": 2,
+          "pooled_training_edge_types": 615,
+          "metrics": {
+            "strict_relation_hits": {
+              "numerator": 11,
+              "denominator": 1024
+            },
+            "pooled_relation_hits": {
+              "numerator": 24,
+              "denominator": 1024
+            },
+            "strict_context_coverage": {
+              "numerator": 369,
+              "denominator": 1024
+            },
+            "pooled_context_coverage": {
+              "numerator": 549,
+              "denominator": 1024
+            },
+            "pooled_only_hits": {
+              "numerator": 13,
+              "denominator": 1024
+            },
+            "pooled_other_stream_only_hits": {
+              "numerator": 13,
+              "denominator": 1024
+            },
+            "pooled_hits_with_current_stream_evidence": {
+              "numerator": 11,
+              "denominator": 1024
+            }
+          }
+        },
+        {
+          "checkpoint": {
+            "numerator": 2,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 3,
+            "denominator": 8
+          },
+          "streams_evaluated": 2,
+          "pooled_training_edge_types": 1587,
+          "metrics": {
+            "strict_relation_hits": {
+              "numerator": 25,
+              "denominator": 1024
+            },
+            "pooled_relation_hits": {
+              "numerator": 53,
+              "denominator": 1024
+            },
+            "strict_context_coverage": {
+              "numerator": 683,
+              "denominator": 1024
+            },
+            "pooled_context_coverage": {
+              "numerator": 793,
+              "denominator": 1024
+            },
+            "pooled_only_hits": {
+              "numerator": 28,
+              "denominator": 1024
+            },
+            "pooled_other_stream_only_hits": {
+              "numerator": 28,
+              "denominator": 1024
+            },
+            "pooled_hits_with_current_stream_evidence": {
+              "numerator": 25,
+              "denominator": 1024
+            }
+          }
+        },
+        {
+          "checkpoint": {
+            "numerator": 3,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 4,
+            "denominator": 8
+          },
+          "streams_evaluated": 2,
+          "pooled_training_edge_types": 2578,
+          "metrics": {
+            "strict_relation_hits": {
+              "numerator": 28,
+              "denominator": 1024
+            },
+            "pooled_relation_hits": {
+              "numerator": 47,
+              "denominator": 1024
+            },
+            "strict_context_coverage": {
+              "numerator": 708,
+              "denominator": 1024
+            },
+            "pooled_context_coverage": {
+              "numerator": 748,
+              "denominator": 1024
+            },
+            "pooled_only_hits": {
+              "numerator": 19,
+              "denominator": 1024
+            },
+            "pooled_other_stream_only_hits": {
+              "numerator": 19,
+              "denominator": 1024
+            },
+            "pooled_hits_with_current_stream_evidence": {
+              "numerator": 28,
+              "denominator": 1024
+            }
+          }
+        },
+        {
+          "checkpoint": {
+            "numerator": 4,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 5,
+            "denominator": 8
+          },
+          "streams_evaluated": 2,
+          "pooled_training_edge_types": 3566,
+          "metrics": {
+            "strict_relation_hits": {
+              "numerator": 4,
+              "denominator": 1024
+            },
+            "pooled_relation_hits": {
+              "numerator": 11,
+              "denominator": 1024
+            },
+            "strict_context_coverage": {
+              "numerator": 229,
+              "denominator": 1024
+            },
+            "pooled_context_coverage": {
+              "numerator": 319,
+              "denominator": 1024
+            },
+            "pooled_only_hits": {
+              "numerator": 7,
+              "denominator": 1024
+            },
+            "pooled_other_stream_only_hits": {
+              "numerator": 7,
+              "denominator": 1024
+            },
+            "pooled_hits_with_current_stream_evidence": {
+              "numerator": 4,
+              "denominator": 1024
+            }
+          }
+        },
+        {
+          "checkpoint": {
+            "numerator": 5,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 6,
+            "denominator": 8
+          },
+          "streams_evaluated": 2,
+          "pooled_training_edge_types": 4581,
+          "metrics": {
+            "strict_relation_hits": {
+              "numerator": 0,
+              "denominator": 1024
+            },
+            "pooled_relation_hits": {
+              "numerator": 0,
+              "denominator": 1024
+            },
+            "strict_context_coverage": {
+              "numerator": 36,
+              "denominator": 1024
+            },
+            "pooled_context_coverage": {
+              "numerator": 70,
+              "denominator": 1024
+            },
+            "pooled_only_hits": {
+              "numerator": 0,
+              "denominator": 1024
+            },
+            "pooled_other_stream_only_hits": {
+              "numerator": 0,
+              "denominator": 1024
+            },
+            "pooled_hits_with_current_stream_evidence": {
+              "numerator": 0,
+              "denominator": 1024
+            }
+          }
+        },
+        {
+          "checkpoint": {
+            "numerator": 6,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 7,
+            "denominator": 8
+          },
+          "streams_evaluated": 2,
+          "pooled_training_edge_types": 5604,
+          "metrics": {
+            "strict_relation_hits": {
+              "numerator": 0,
+              "denominator": 1024
+            },
+            "pooled_relation_hits": {
+              "numerator": 2,
+              "denominator": 1024
+            },
+            "strict_context_coverage": {
+              "numerator": 110,
+              "denominator": 1024
+            },
+            "pooled_context_coverage": {
+              "numerator": 197,
+              "denominator": 1024
+            },
+            "pooled_only_hits": {
+              "numerator": 2,
+              "denominator": 1024
+            },
+            "pooled_other_stream_only_hits": {
+              "numerator": 2,
+              "denominator": 1024
+            },
+            "pooled_hits_with_current_stream_evidence": {
+              "numerator": 0,
+              "denominator": 1024
+            }
+          }
+        },
+        {
+          "checkpoint": {
+            "numerator": 7,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 8,
+            "denominator": 8
+          },
+          "streams_evaluated": 2,
+          "pooled_training_edge_types": 6627,
+          "metrics": {
+            "strict_relation_hits": {
+              "numerator": 1,
+              "denominator": 1024
+            },
+            "pooled_relation_hits": {
+              "numerator": 4,
+              "denominator": 1024
+            },
+            "strict_context_coverage": {
+              "numerator": 362,
+              "denominator": 1024
+            },
+            "pooled_context_coverage": {
+              "numerator": 535,
+              "denominator": 1024
+            },
+            "pooled_only_hits": {
+              "numerator": 3,
+              "denominator": 1024
+            },
+            "pooled_other_stream_only_hits": {
+              "numerator": 3,
+              "denominator": 1024
+            },
+            "pooled_hits_with_current_stream_evidence": {
+              "numerator": 1,
+              "denominator": 1024
+            }
+          }
+        }
+      ],
+      "source_metadata": {
+        "channels": 2,
+        "sample_rate": 44100,
+        "frames_used": 4096
+      }
+    },
+    {
+      "domain": "integer_puzzle_codebook",
+      "source": "/home/ubuntu/glm_rgb_upload/source_material/ToDo/hiding_in_floats/elf/puzzles.csv",
+      "source_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+      "mapping_roundtrip": true,
+      "rolling_pooling": [
+        {
+          "checkpoint": {
+            "numerator": 1,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 2,
+            "denominator": 8
+          },
+          "streams_evaluated": 32,
+          "pooled_training_edge_types": 72,
+          "metrics": {
+            "strict_relation_hits": {
+              "numerator": 0,
+              "denominator": 115
+            },
+            "pooled_relation_hits": {
+              "numerator": 1,
+              "denominator": 115
+            },
+            "strict_context_coverage": {
+              "numerator": 0,
+              "denominator": 115
+            },
+            "pooled_context_coverage": {
+              "numerator": 13,
+              "denominator": 115
+            },
+            "pooled_only_hits": {
+              "numerator": 1,
+              "denominator": 115
+            },
+            "pooled_other_stream_only_hits": {
+              "numerator": 1,
+              "denominator": 115
+            },
+            "pooled_hits_with_current_stream_evidence": {
+              "numerator": 0,
+              "denominator": 115
+            }
+          }
+        },
+        {
+          "checkpoint": {
+            "numerator": 2,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 3,
+            "denominator": 8
+          },
+          "streams_evaluated": 32,
+          "pooled_training_edge_types": 187,
+          "metrics": {
+            "strict_relation_hits": {
+              "numerator": 0,
+              "denominator": 116
+            },
+            "pooled_relation_hits": {
+              "numerator": 0,
+              "denominator": 116
+            },
+            "strict_context_coverage": {
+              "numerator": 0,
+              "denominator": 116
+            },
+            "pooled_context_coverage": {
+              "numerator": 3,
+              "denominator": 116
+            },
+            "pooled_only_hits": {
+              "numerator": 0,
+              "denominator": 116
+            },
+            "pooled_other_stream_only_hits": {
+              "numerator": 0,
+              "denominator": 116
+            },
+            "pooled_hits_with_current_stream_evidence": {
+              "numerator": 0,
+              "denominator": 116
+            }
+          }
+        },
+        {
+          "checkpoint": {
+            "numerator": 3,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 4,
+            "denominator": 8
+          },
+          "streams_evaluated": 32,
+          "pooled_training_edge_types": 303,
+          "metrics": {
+            "strict_relation_hits": {
+              "numerator": 0,
+              "denominator": 116
+            },
+            "pooled_relation_hits": {
+              "numerator": 0,
+              "denominator": 116
+            },
+            "strict_context_coverage": {
+              "numerator": 0,
+              "denominator": 116
+            },
+            "pooled_context_coverage": {
+              "numerator": 2,
+              "denominator": 116
+            },
+            "pooled_only_hits": {
+              "numerator": 0,
+              "denominator": 116
+            },
+            "pooled_other_stream_only_hits": {
+              "numerator": 0,
+              "denominator": 116
+            },
+            "pooled_hits_with_current_stream_evidence": {
+              "numerator": 0,
+              "denominator": 116
+            }
+          }
+        },
+        {
+          "checkpoint": {
+            "numerator": 4,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 5,
+            "denominator": 8
+          },
+          "streams_evaluated": 32,
+          "pooled_training_edge_types": 419,
+          "metrics": {
+            "strict_relation_hits": {
+              "numerator": 0,
+              "denominator": 110
+            },
+            "pooled_relation_hits": {
+              "numerator": 0,
+              "denominator": 110
+            },
+            "strict_context_coverage": {
+              "numerator": 0,
+              "denominator": 110
+            },
+            "pooled_context_coverage": {
+              "numerator": 1,
+              "denominator": 110
+            },
+            "pooled_only_hits": {
+              "numerator": 0,
+              "denominator": 110
+            },
+            "pooled_other_stream_only_hits": {
+              "numerator": 0,
+              "denominator": 110
+            },
+            "pooled_hits_with_current_stream_evidence": {
+              "numerator": 0,
+              "denominator": 110
+            }
+          }
+        },
+        {
+          "checkpoint": {
+            "numerator": 5,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 6,
+            "denominator": 8
+          },
+          "streams_evaluated": 32,
+          "pooled_training_edge_types": 529,
+          "metrics": {
+            "strict_relation_hits": {
+              "numerator": 0,
+              "denominator": 119
+            },
+            "pooled_relation_hits": {
+              "numerator": 0,
+              "denominator": 119
+            },
+            "strict_context_coverage": {
+              "numerator": 0,
+              "denominator": 119
+            },
+            "pooled_context_coverage": {
+              "numerator": 0,
+              "denominator": 119
+            },
+            "pooled_only_hits": {
+              "numerator": 0,
+              "denominator": 119
+            },
+            "pooled_other_stream_only_hits": {
+              "numerator": 0,
+              "denominator": 119
+            },
+            "pooled_hits_with_current_stream_evidence": {
+              "numerator": 0,
+              "denominator": 119
+            }
+          }
+        },
+        {
+          "checkpoint": {
+            "numerator": 6,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 7,
+            "denominator": 8
+          },
+          "streams_evaluated": 32,
+          "pooled_training_edge_types": 648,
+          "metrics": {
+            "strict_relation_hits": {
+              "numerator": 0,
+              "denominator": 112
+            },
+            "pooled_relation_hits": {
+              "numerator": 0,
+              "denominator": 112
+            },
+            "strict_context_coverage": {
+              "numerator": 0,
+              "denominator": 112
+            },
+            "pooled_context_coverage": {
+              "numerator": 0,
+              "denominator": 112
+            },
+            "pooled_only_hits": {
+              "numerator": 0,
+              "denominator": 112
+            },
+            "pooled_other_stream_only_hits": {
+              "numerator": 0,
+              "denominator": 112
+            },
+            "pooled_hits_with_current_stream_evidence": {
+              "numerator": 0,
+              "denominator": 112
+            }
+          }
+        },
+        {
+          "checkpoint": {
+            "numerator": 7,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 8,
+            "denominator": 8
+          },
+          "streams_evaluated": 32,
+          "pooled_training_edge_types": 760,
+          "metrics": {
+            "strict_relation_hits": {
+              "numerator": 0,
+              "denominator": 131
+            },
+            "pooled_relation_hits": {
+              "numerator": 0,
+              "denominator": 131
+            },
+            "strict_context_coverage": {
+              "numerator": 0,
+              "denominator": 131
+            },
+            "pooled_context_coverage": {
+              "numerator": 0,
+              "denominator": 131
+            },
+            "pooled_only_hits": {
+              "numerator": 0,
+              "denominator": 131
+            },
+            "pooled_other_stream_only_hits": {
+              "numerator": 0,
+              "denominator": 131
+            },
+            "pooled_hits_with_current_stream_evidence": {
+              "numerator": 0,
+              "denominator": 131
+            }
+          }
+        }
+      ],
+      "rows": 32,
+      "unique_exact_values": 920
+    }
+  ],
+  "all_mapping_roundtrips_pass": true,
+  "production_change": false,
+  "all_checks_pass": true
+}
