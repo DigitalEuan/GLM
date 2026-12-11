@@ -4,6 +4,8 @@ CubeCode RGB is an experimental exact working space for storing, addressing, ret
 
 The current image address-prediction system is a working function of that space. It is the first real application used to test whether the addresses and relations are useful. Image prediction is therefore a measurement and development path, not the whole purpose of the system.
 
+The longer-term function set is broader than prediction. The project will separately test exact address storage, deterministic address and relation lookup, certified proximity retrieval, spatial and shape analysis, and reversible mappings for non-image domains. Each function needs its own invariant and domain-appropriate baseline; success in image prediction does not automatically establish usefulness for storage, retrieval, or analysis.
+
 This folder records a working research system. It is not presented as a general-purpose image codec, a universal coding law, or a claim that the current policy improves compression on all images.
 
 ## What it is
@@ -37,6 +39,12 @@ Exact equality and round-trip checks are part of the experiment. A speedup is no
 4. The current image function traverses pixels causally and uses the candidate addresses to store either a bounded rank or an exact literal.
 5. The decoder reconstructs the same stream using the same causal state.
 6. The deployment entry point runs an unoptimized same-image reference pass and validates the promoted pass before writing its JSON artifact.
+
+## Functions beyond image prediction
+
+The first-class system functions are being developed as separate tracks. Exact address storage asks whether a finite sequence of packed addresses can be serialized and replayed with byte-for-byte or hash-for-hash equality. Address and relation lookup asks whether observed values, counts, predecessors, successors, positions, and causal histories can be indexed and reproduced deterministically. Proximity retrieval asks whether an indexed metric agrees with an exhaustive oracle and whether its completeness can be certified. Spatial and shape analysis measures structure without assuming that a descriptive relation is predictive. Reversible domain mappings test audio, puzzles, and other data only when the mapping and inverse are exact and the induced RGB geometry is compared with a native-domain baseline.
+
+The design and acceptance contracts for this broader function track are recorded in `working/phase5_step30_non_prediction_functions_plan.md`. No image production default is changed by that plan.
 
 ## Current default
 
@@ -113,6 +121,12 @@ The promoted function then passed a five-image real-data regression using dpisha
 | additional | 87.507 | 73.666 | 1.188× | 0 |
 
 The per-image process RSS in this regression includes the reference pass and the promoted pass in one fresh subprocess. It is therefore an upper bound for the combined process, not a clean comparison of the two variants. The full results are in `working/phase5_rgb_multi_image_regression.json`.
+
+The first non-prediction function has now been implemented independently of the image policy: exact ordered storage and replay of packed RGB addresses. Each address is stored as three big-endian bytes and reconstructed with hash equality. The five-image real regression passed all checks and is recorded in `working/phase5_step30_exact_address_storage_regression.json`; this establishes exact address storage and replay, not compression or semantic usefulness of RGB proximity.
+
+Indexed address and relation lookup is now implemented in `scripts/tct_phase5_step31_indexed_address_relation_lookup.py`. It indexes exact counts, occurrence positions, internal predecessor/successor relations, and causal site context over one or more bounded streams. The validation covers the five image streams, two channel-separated streams from real PCM16 audio, and 1,000 puzzle-row streams. All deterministic observed/absent indexed queries matched exhaustive scans, all stream boundaries were respected, and the audio and puzzle mappings round-tripped exactly. The result is `working/phase5_step31_indexed_address_relation_lookup.json`.
+
+Certificate-backed metric-vector retrieval is now implemented in `scripts/tct_phase5_step32_certificate_metric_retrieval.py`, with the reproducible result in `working/phase5_step32_certificate_metric_retrieval.json`. Across five images, two independent PCM16 channel streams, and 1,000 puzzle rows, all sampled RGB certificate results matched exhaustive top-256 RGB oracles with zero mismatches and all reversible mapping/replay checks passed. The audio comparison recalled 19/256 targets under RGB distance versus 95/256 under exact native absolute PCM-amplitude distance; the puzzle sample recalled 0/256 under both metrics because held-out values were absent from the midpoint training palette. These are metric-vector measurements, not evidence for a universal RGB semantic metric. Native scans are explicitly marked exact-exhaustive, and no image production default changed.
 
 ## Update rule
 

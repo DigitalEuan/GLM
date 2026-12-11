@@ -1,0 +1,953 @@
+{
+  "format": "C3R5-STEP32-CERTIFICATE-METRIC-RETRIEVAL-JSON",
+  "method": {
+    "real_sources_only": true,
+    "candidate_limit": 256,
+    "query_limit_per_domain": 256,
+    "rgb_certificate": "strict unvisited-bin lower bound with packed-value tie rule",
+    "native_certificate": "exact exhaustive training-palette scan for sampled queries",
+    "causal_split": "stream midpoint; no cross-stream transitions"
+  },
+  "domains": [
+    {
+      "domain": "image_rgb",
+      "source": "/home/ubuntu/upload/search_images/I9dd8sfomTrE.jpg",
+      "source_sha256": "eed71704e646db0a39bce93da85540cc8e6e381296f57b655ef1ce192ede62ef",
+      "mapping": "packed RGB is native address and native metric",
+      "sample": {
+        "width": 256,
+        "height": 170,
+        "pixel_sha256": "a05a0629bd0f40c087d9062c515422953cbd6e2e0d0a9de03ecb15e8eb406279"
+      },
+      "replay_hash": "a05a0629bd0f40c087d9062c515422953cbd6e2e0d0a9de03ecb15e8eb406279",
+      "split": {
+        "rule": "each stream split at midpoint; transitions remain internal to test suffix",
+        "train_addresses": 21131,
+        "test_transitions_available": 21759,
+        "retrieval_queries_sampled": 256
+      },
+      "metrics": {
+        "rgb_certificate": {
+          "name": "rgb_certificate",
+          "queries": 256,
+          "candidate_hits": {
+            "numerator": 17,
+            "denominator": 256
+          },
+          "candidate_recall": {
+            "numerator": 17,
+            "denominator": 256
+          },
+          "literal_or_escape": {
+            "numerator": 239,
+            "denominator": 256
+          },
+          "weighted_mean_rank": {
+            "numerator": 715,
+            "denominator": 17
+          },
+          "maximum_rank": 141,
+          "candidate_overlap_with_native": null,
+          "wall_seconds": 10.876084752992028,
+          "wall_seconds_per_query": 0.04248470606637511,
+          "certificate_states": {
+            "certified_tie_complete": 256
+          }
+        },
+        "native_domain": null,
+        "relation_train_prefix": {
+          "name": "relation_train_prefix",
+          "queries": 256,
+          "candidate_hits": {
+            "numerator": 0,
+            "denominator": 256
+          },
+          "candidate_recall": {
+            "numerator": 0,
+            "denominator": 256
+          },
+          "literal_or_escape": {
+            "numerator": 256,
+            "denominator": 256
+          },
+          "weighted_mean_rank": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "maximum_rank": null,
+          "candidate_overlap_with_native": null,
+          "wall_seconds": 0.0007829949900042266,
+          "wall_seconds_per_query": 3.05857417970401e-06,
+          "certificate_states": {
+            "exact_exhaustive": 256
+          }
+        },
+        "global_frequency_train_prefix": {
+          "name": "global_frequency_train_prefix",
+          "queries": 256,
+          "candidate_hits": {
+            "numerator": 5,
+            "denominator": 256
+          },
+          "candidate_recall": {
+            "numerator": 5,
+            "denominator": 256
+          },
+          "literal_or_escape": {
+            "numerator": 251,
+            "denominator": 256
+          },
+          "weighted_mean_rank": {
+            "numerator": 334,
+            "denominator": 5
+          },
+          "maximum_rank": 108,
+          "candidate_overlap_with_native": null,
+          "wall_seconds": 0.0010136439959751442,
+          "wall_seconds_per_query": 3.959546859277907e-06,
+          "certificate_states": {
+            "exact_exhaustive": 256
+          }
+        }
+      },
+      "exact_operation_counts": {
+        "rgb_certificate": {
+          "populated_bins_visited": 78687,
+          "gathered_values_final": 155479,
+          "distance_evaluations": 361271
+        },
+        "rgb_exhaustive_oracle_distance_evaluations": 5409536,
+        "native_exhaustive_distance_evaluations": 0,
+        "relation_candidate_membership_checks": 65536,
+        "global_candidate_membership_checks": 65536
+      },
+      "certificate_validation": {
+        "rgb_candidate_vs_exhaustive_mismatches": 0,
+        "all_rgb_candidates_match_exhaustive": true
+      },
+      "resource": {
+        "peak_rss_kib_process": 43520
+      },
+      "interpretation": {
+        "rgb_semantic_claim": "not made for non-image domains",
+        "native_metric": "not applicable because image RGB is the native metric",
+        "relation_training_is_causal": true
+      }
+    },
+    {
+      "domain": "image_rgb",
+      "source": "/home/ubuntu/upload/search_images/BV2khKv7sjjK.jpg",
+      "source_sha256": "9b59aacbde518b6068d3204f9bcabf3561941061758a4e48a8e74565f9932afd",
+      "mapping": "packed RGB is native address and native metric",
+      "sample": {
+        "width": 256,
+        "height": 128,
+        "pixel_sha256": "00052d47f01d486c06b37159e4f0b0c8696f47db12c7613b3952b442e9e47d19"
+      },
+      "replay_hash": "00052d47f01d486c06b37159e4f0b0c8696f47db12c7613b3952b442e9e47d19",
+      "split": {
+        "rule": "each stream split at midpoint; transitions remain internal to test suffix",
+        "train_addresses": 15264,
+        "test_transitions_available": 16383,
+        "retrieval_queries_sampled": 256
+      },
+      "metrics": {
+        "rgb_certificate": {
+          "name": "rgb_certificate",
+          "queries": 256,
+          "candidate_hits": {
+            "numerator": 1,
+            "denominator": 256
+          },
+          "candidate_recall": {
+            "numerator": 1,
+            "denominator": 256
+          },
+          "literal_or_escape": {
+            "numerator": 255,
+            "denominator": 256
+          },
+          "weighted_mean_rank": {
+            "numerator": 136,
+            "denominator": 1
+          },
+          "maximum_rank": 136,
+          "candidate_overlap_with_native": null,
+          "wall_seconds": 8.986331402003998,
+          "wall_seconds_per_query": 0.03510285703907812,
+          "certificate_states": {
+            "certified_tie_complete": 256
+          }
+        },
+        "native_domain": null,
+        "relation_train_prefix": {
+          "name": "relation_train_prefix",
+          "queries": 256,
+          "candidate_hits": {
+            "numerator": 0,
+            "denominator": 256
+          },
+          "candidate_recall": {
+            "numerator": 0,
+            "denominator": 256
+          },
+          "literal_or_escape": {
+            "numerator": 256,
+            "denominator": 256
+          },
+          "weighted_mean_rank": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "maximum_rank": null,
+          "candidate_overlap_with_native": null,
+          "wall_seconds": 0.0006825260061305016,
+          "wall_seconds_per_query": 2.666117211447272e-06,
+          "certificate_states": {
+            "exact_exhaustive": 256
+          }
+        },
+        "global_frequency_train_prefix": {
+          "name": "global_frequency_train_prefix",
+          "queries": 256,
+          "candidate_hits": {
+            "numerator": 0,
+            "denominator": 256
+          },
+          "candidate_recall": {
+            "numerator": 0,
+            "denominator": 256
+          },
+          "literal_or_escape": {
+            "numerator": 256,
+            "denominator": 256
+          },
+          "weighted_mean_rank": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "maximum_rank": null,
+          "candidate_overlap_with_native": null,
+          "wall_seconds": 0.0009943689947249368,
+          "wall_seconds_per_query": 3.884253885644284e-06,
+          "certificate_states": {
+            "exact_exhaustive": 256
+          }
+        }
+      },
+      "exact_operation_counts": {
+        "rgb_certificate": {
+          "populated_bins_visited": 105648,
+          "gathered_values_final": 165488,
+          "distance_evaluations": 431535
+        },
+        "rgb_exhaustive_oracle_distance_evaluations": 3907584,
+        "native_exhaustive_distance_evaluations": 0,
+        "relation_candidate_membership_checks": 65536,
+        "global_candidate_membership_checks": 65536
+      },
+      "certificate_validation": {
+        "rgb_candidate_vs_exhaustive_mismatches": 0,
+        "all_rgb_candidates_match_exhaustive": true
+      },
+      "resource": {
+        "peak_rss_kib_process": 43520
+      },
+      "interpretation": {
+        "rgb_semantic_claim": "not made for non-image domains",
+        "native_metric": "not applicable because image RGB is the native metric",
+        "relation_training_is_causal": true
+      }
+    },
+    {
+      "domain": "image_rgb",
+      "source": "/home/ubuntu/upload/search_images/dpishaB8rzyn.jpg",
+      "source_sha256": "48004c001f429083744c31a397442fc3b842e2fcbb42adb76a98783ddf657bdf",
+      "mapping": "packed RGB is native address and native metric",
+      "sample": {
+        "width": 256,
+        "height": 171,
+        "pixel_sha256": "4cb7ee2bd93fa753ad5fff088344c43ad9faa2d2257040a971e64a40ee388ad7"
+      },
+      "replay_hash": "4cb7ee2bd93fa753ad5fff088344c43ad9faa2d2257040a971e64a40ee388ad7",
+      "split": {
+        "rule": "each stream split at midpoint; transitions remain internal to test suffix",
+        "train_addresses": 20652,
+        "test_transitions_available": 21887,
+        "retrieval_queries_sampled": 256
+      },
+      "metrics": {
+        "rgb_certificate": {
+          "name": "rgb_certificate",
+          "queries": 256,
+          "candidate_hits": {
+            "numerator": 4,
+            "denominator": 256
+          },
+          "candidate_recall": {
+            "numerator": 4,
+            "denominator": 256
+          },
+          "literal_or_escape": {
+            "numerator": 252,
+            "denominator": 256
+          },
+          "weighted_mean_rank": {
+            "numerator": 322,
+            "denominator": 4
+          },
+          "maximum_rank": 134,
+          "candidate_overlap_with_native": null,
+          "wall_seconds": 12.551840498999809,
+          "wall_seconds_per_query": 0.049030626949218004,
+          "certificate_states": {
+            "certified_tie_complete": 256
+          }
+        },
+        "native_domain": null,
+        "relation_train_prefix": {
+          "name": "relation_train_prefix",
+          "queries": 256,
+          "candidate_hits": {
+            "numerator": 0,
+            "denominator": 256
+          },
+          "candidate_recall": {
+            "numerator": 0,
+            "denominator": 256
+          },
+          "literal_or_escape": {
+            "numerator": 256,
+            "denominator": 256
+          },
+          "weighted_mean_rank": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "maximum_rank": null,
+          "candidate_overlap_with_native": null,
+          "wall_seconds": 0.0006996829906711355,
+          "wall_seconds_per_query": 2.733136682309123e-06,
+          "certificate_states": {
+            "exact_exhaustive": 256
+          }
+        },
+        "global_frequency_train_prefix": {
+          "name": "global_frequency_train_prefix",
+          "queries": 256,
+          "candidate_hits": {
+            "numerator": 0,
+            "denominator": 256
+          },
+          "candidate_recall": {
+            "numerator": 0,
+            "denominator": 256
+          },
+          "literal_or_escape": {
+            "numerator": 256,
+            "denominator": 256
+          },
+          "weighted_mean_rank": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "maximum_rank": null,
+          "candidate_overlap_with_native": null,
+          "wall_seconds": 0.0009631830034777522,
+          "wall_seconds_per_query": 3.7624336073349696e-06,
+          "certificate_states": {
+            "exact_exhaustive": 256
+          }
+        }
+      },
+      "exact_operation_counts": {
+        "rgb_certificate": {
+          "populated_bins_visited": 122872,
+          "gathered_values_final": 184701,
+          "distance_evaluations": 510101
+        },
+        "rgb_exhaustive_oracle_distance_evaluations": 5286912,
+        "native_exhaustive_distance_evaluations": 0,
+        "relation_candidate_membership_checks": 65536,
+        "global_candidate_membership_checks": 65536
+      },
+      "certificate_validation": {
+        "rgb_candidate_vs_exhaustive_mismatches": 0,
+        "all_rgb_candidates_match_exhaustive": true
+      },
+      "resource": {
+        "peak_rss_kib_process": 43704
+      },
+      "interpretation": {
+        "rgb_semantic_claim": "not made for non-image domains",
+        "native_metric": "not applicable because image RGB is the native metric",
+        "relation_training_is_causal": true
+      }
+    },
+    {
+      "domain": "image_rgb",
+      "source": "/home/ubuntu/tct_color_codec/masai_mara_landscape.jpg",
+      "source_sha256": "ac3f498b860752f3922d4c784d0b5da8f1282b27cf8169a185fdc63e717b3984",
+      "mapping": "packed RGB is native address and native metric",
+      "sample": {
+        "width": 256,
+        "height": 170,
+        "pixel_sha256": "2bde9b5daa4c3e5b5da473ba9e2dd8739846cffa01a421d528187e8b6a19e62a"
+      },
+      "replay_hash": "2bde9b5daa4c3e5b5da473ba9e2dd8739846cffa01a421d528187e8b6a19e62a",
+      "split": {
+        "rule": "each stream split at midpoint; transitions remain internal to test suffix",
+        "train_addresses": 11558,
+        "test_transitions_available": 21759,
+        "retrieval_queries_sampled": 256
+      },
+      "metrics": {
+        "rgb_certificate": {
+          "name": "rgb_certificate",
+          "queries": 256,
+          "candidate_hits": {
+            "numerator": 8,
+            "denominator": 256
+          },
+          "candidate_recall": {
+            "numerator": 8,
+            "denominator": 256
+          },
+          "literal_or_escape": {
+            "numerator": 248,
+            "denominator": 256
+          },
+          "weighted_mean_rank": {
+            "numerator": 192,
+            "denominator": 8
+          },
+          "maximum_rank": 65,
+          "candidate_overlap_with_native": null,
+          "wall_seconds": 96.41563062999921,
+          "wall_seconds_per_query": 0.37662355714843443,
+          "certificate_states": {
+            "certified_tie_complete": 256
+          }
+        },
+        "native_domain": null,
+        "relation_train_prefix": {
+          "name": "relation_train_prefix",
+          "queries": 256,
+          "candidate_hits": {
+            "numerator": 0,
+            "denominator": 256
+          },
+          "candidate_recall": {
+            "numerator": 0,
+            "denominator": 256
+          },
+          "literal_or_escape": {
+            "numerator": 256,
+            "denominator": 256
+          },
+          "weighted_mean_rank": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "maximum_rank": null,
+          "candidate_overlap_with_native": null,
+          "wall_seconds": 0.0007131129968911409,
+          "wall_seconds_per_query": 2.7855976441060193e-06,
+          "certificate_states": {
+            "exact_exhaustive": 256
+          }
+        },
+        "global_frequency_train_prefix": {
+          "name": "global_frequency_train_prefix",
+          "queries": 256,
+          "candidate_hits": {
+            "numerator": 1,
+            "denominator": 256
+          },
+          "candidate_recall": {
+            "numerator": 1,
+            "denominator": 256
+          },
+          "literal_or_escape": {
+            "numerator": 255,
+            "denominator": 256
+          },
+          "weighted_mean_rank": {
+            "numerator": 19,
+            "denominator": 1
+          },
+          "maximum_rank": 19,
+          "candidate_overlap_with_native": null,
+          "wall_seconds": 0.000985999999102205,
+          "wall_seconds_per_query": 3.8515624964929884e-06,
+          "certificate_states": {
+            "exact_exhaustive": 256
+          }
+        }
+      },
+      "exact_operation_counts": {
+        "rgb_certificate": {
+          "populated_bins_visited": 97909,
+          "gathered_values_final": 510955,
+          "distance_evaluations": 2344995
+        },
+        "rgb_exhaustive_oracle_distance_evaluations": 2958848,
+        "native_exhaustive_distance_evaluations": 0,
+        "relation_candidate_membership_checks": 65536,
+        "global_candidate_membership_checks": 65536
+      },
+      "certificate_validation": {
+        "rgb_candidate_vs_exhaustive_mismatches": 0,
+        "all_rgb_candidates_match_exhaustive": true
+      },
+      "resource": {
+        "peak_rss_kib_process": 118008
+      },
+      "interpretation": {
+        "rgb_semantic_claim": "not made for non-image domains",
+        "native_metric": "not applicable because image RGB is the native metric",
+        "relation_training_is_causal": true
+      }
+    },
+    {
+      "domain": "image_rgb",
+      "source": "/home/ubuntu/upload/search_images/OtObEIWao1i0.png",
+      "source_sha256": "9f43ff5ac27c0c4225000a00850ccd5675e61528f7bd8a2576784dc6a3d56c83",
+      "mapping": "packed RGB is native address and native metric",
+      "sample": {
+        "width": 256,
+        "height": 256,
+        "pixel_sha256": "a082df007f67eb885ad2eb0407e557e56c6d9889e35190400997496a04bc4d34"
+      },
+      "replay_hash": "a082df007f67eb885ad2eb0407e557e56c6d9889e35190400997496a04bc4d34",
+      "split": {
+        "rule": "each stream split at midpoint; transitions remain internal to test suffix",
+        "train_addresses": 1344,
+        "test_transitions_available": 32767,
+        "retrieval_queries_sampled": 256
+      },
+      "metrics": {
+        "rgb_certificate": {
+          "name": "rgb_certificate",
+          "queries": 256,
+          "candidate_hits": {
+            "numerator": 229,
+            "denominator": 256
+          },
+          "candidate_recall": {
+            "numerator": 229,
+            "denominator": 256
+          },
+          "literal_or_escape": {
+            "numerator": 27,
+            "denominator": 256
+          },
+          "weighted_mean_rank": {
+            "numerator": 1646,
+            "denominator": 229
+          },
+          "maximum_rank": 190,
+          "candidate_overlap_with_native": null,
+          "wall_seconds": 38.97994492300495,
+          "wall_seconds_per_query": 0.1522654098554881,
+          "certificate_states": {
+            "certified_tie_complete": 256
+          }
+        },
+        "native_domain": null,
+        "relation_train_prefix": {
+          "name": "relation_train_prefix",
+          "queries": 256,
+          "candidate_hits": {
+            "numerator": 224,
+            "denominator": 256
+          },
+          "candidate_recall": {
+            "numerator": 224,
+            "denominator": 256
+          },
+          "literal_or_escape": {
+            "numerator": 32,
+            "denominator": 256
+          },
+          "weighted_mean_rank": {
+            "numerator": 513,
+            "denominator": 224
+          },
+          "maximum_rank": 169,
+          "candidate_overlap_with_native": null,
+          "wall_seconds": 0.015492635997361504,
+          "wall_seconds_per_query": 6.051810936469337e-05,
+          "certificate_states": {
+            "exact_exhaustive": 256
+          }
+        },
+        "global_frequency_train_prefix": {
+          "name": "global_frequency_train_prefix",
+          "queries": 256,
+          "candidate_hits": {
+            "numerator": 243,
+            "denominator": 256
+          },
+          "candidate_recall": {
+            "numerator": 243,
+            "denominator": 256
+          },
+          "literal_or_escape": {
+            "numerator": 13,
+            "denominator": 256
+          },
+          "weighted_mean_rank": {
+            "numerator": 2072,
+            "denominator": 243
+          },
+          "maximum_rank": 202,
+          "candidate_overlap_with_native": null,
+          "wall_seconds": 0.0002765950048342347,
+          "wall_seconds_per_query": 1.0804492376337294e-06,
+          "certificate_states": {
+            "exact_exhaustive": 256
+          }
+        }
+      },
+      "exact_operation_counts": {
+        "rgb_certificate": {
+          "populated_bins_visited": 36306,
+          "gathered_values_final": 93177,
+          "distance_evaluations": 1479424
+        },
+        "rgb_exhaustive_oracle_distance_evaluations": 344064,
+        "native_exhaustive_distance_evaluations": 0,
+        "relation_candidate_membership_checks": 65536,
+        "global_candidate_membership_checks": 65536
+      },
+      "certificate_validation": {
+        "rgb_candidate_vs_exhaustive_mismatches": 0,
+        "all_rgb_candidates_match_exhaustive": true
+      },
+      "resource": {
+        "peak_rss_kib_process": 118008
+      },
+      "interpretation": {
+        "rgb_semantic_claim": "not made for non-image domains",
+        "native_metric": "not applicable because image RGB is the native metric",
+        "relation_training_is_causal": true
+      }
+    },
+    {
+      "domain": "audio_pcm16",
+      "source": "/home/ubuntu/tct_color_codec/rain_london.wav",
+      "source_sha256": "21f958d0842eee1dfa938dc62758eaca3415fe3f54caa15af16288d88d26e59d",
+      "mapping": "signed PCM16 to RGB(0, high_byte, low_byte)",
+      "source_metadata": {
+        "channels": 2,
+        "sample_width_bytes": 2,
+        "sample_rate": 44100,
+        "frames_available": 1512630,
+        "frames_used": 300000
+      },
+      "raw_pcm_sha256": "fe705489b08fc735e1f8cbdc05bbc28c96a6c72e08f5165ae766bb9041c78daa",
+      "replay_hash": "5386f941796ed418b8c94e2f577e06a457eede3f92160181ec08c655ac97d855",
+      "mapping_roundtrip": true,
+      "split": {
+        "rule": "each stream split at midpoint; transitions remain internal to test suffix",
+        "train_addresses": 36203,
+        "test_transitions_available": 299998,
+        "retrieval_queries_sampled": 256
+      },
+      "metrics": {
+        "rgb_certificate": {
+          "name": "rgb_certificate",
+          "queries": 256,
+          "candidate_hits": {
+            "numerator": 19,
+            "denominator": 256
+          },
+          "candidate_recall": {
+            "numerator": 19,
+            "denominator": 256
+          },
+          "literal_or_escape": {
+            "numerator": 237,
+            "denominator": 256
+          },
+          "weighted_mean_rank": {
+            "numerator": 1138,
+            "denominator": 19
+          },
+          "maximum_rank": 207,
+          "candidate_overlap_with_native": {
+            "numerator": 4970,
+            "denominator": 256
+          },
+          "wall_seconds": 22.626496687007602,
+          "wall_seconds_per_query": 0.08838475268362345,
+          "certificate_states": {
+            "certified_tie_complete": 256
+          }
+        },
+        "native_domain": {
+          "name": "native_exact_exhaustive",
+          "queries": 256,
+          "candidate_hits": {
+            "numerator": 95,
+            "denominator": 256
+          },
+          "candidate_recall": {
+            "numerator": 95,
+            "denominator": 256
+          },
+          "literal_or_escape": {
+            "numerator": 161,
+            "denominator": 256
+          },
+          "weighted_mean_rank": {
+            "numerator": 11844,
+            "denominator": 95
+          },
+          "maximum_rank": 252,
+          "candidate_overlap_with_native": null,
+          "wall_seconds": 7.032912558002863,
+          "wall_seconds_per_query": 0.027472314679698684,
+          "certificate_states": {
+            "exact_exhaustive": 256
+          }
+        },
+        "relation_train_prefix": {
+          "name": "relation_train_prefix",
+          "queries": 256,
+          "candidate_hits": {
+            "numerator": 5,
+            "denominator": 256
+          },
+          "candidate_recall": {
+            "numerator": 5,
+            "denominator": 256
+          },
+          "literal_or_escape": {
+            "numerator": 251,
+            "denominator": 256
+          },
+          "weighted_mean_rank": {
+            "numerator": 57,
+            "denominator": 5
+          },
+          "maximum_rank": 21,
+          "candidate_overlap_with_native": null,
+          "wall_seconds": 0.002190366998547688,
+          "wall_seconds_per_query": 8.556121088076907e-06,
+          "certificate_states": {
+            "exact_exhaustive": 256
+          }
+        },
+        "global_frequency_train_prefix": {
+          "name": "global_frequency_train_prefix",
+          "queries": 256,
+          "candidate_hits": {
+            "numerator": 5,
+            "denominator": 256
+          },
+          "candidate_recall": {
+            "numerator": 5,
+            "denominator": 256
+          },
+          "literal_or_escape": {
+            "numerator": 251,
+            "denominator": 256
+          },
+          "weighted_mean_rank": {
+            "numerator": 464,
+            "denominator": 5
+          },
+          "maximum_rank": 157,
+          "candidate_overlap_with_native": null,
+          "wall_seconds": 0.0009860819991445169,
+          "wall_seconds_per_query": 3.851882809158269e-06,
+          "certificate_states": {
+            "exact_exhaustive": 256
+          }
+        }
+      },
+      "exact_operation_counts": {
+        "rgb_certificate": {
+          "populated_bins_visited": 11490,
+          "gathered_values_final": 168921,
+          "distance_evaluations": 288420
+        },
+        "rgb_exhaustive_oracle_distance_evaluations": 9267968,
+        "native_exhaustive_distance_evaluations": 9267968,
+        "relation_candidate_membership_checks": 65536,
+        "global_candidate_membership_checks": 65536
+      },
+      "certificate_validation": {
+        "rgb_candidate_vs_exhaustive_mismatches": 0,
+        "all_rgb_candidates_match_exhaustive": true
+      },
+      "resource": {
+        "peak_rss_kib_process": 163696
+      },
+      "interpretation": {
+        "rgb_semantic_claim": "not made for non-image domains",
+        "native_metric": "exact absolute integer-domain distance with deterministic value/address tie order",
+        "relation_training_is_causal": true
+      }
+    },
+    {
+      "domain": "integer_puzzle_codebook",
+      "source": "/home/ubuntu/glm_rgb_upload/source_material/ToDo/hiding_in_floats/elf/puzzles.csv",
+      "source_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+      "mapping": "sorted integer codebook ordinal as RGB address",
+      "rows": 1000,
+      "unique_exact_values": 28538,
+      "codebook_size": 28538,
+      "replay_hash": "919ee528b023311f42649cc69aaa7bdcef06e816b22c6e4c673276f7cbdff75f",
+      "mapping_roundtrip": true,
+      "proximity_interpretation": "ordinal RGB distance is not assumed semantic",
+      "split": {
+        "rule": "each stream split at midpoint; transitions remain internal to test suffix",
+        "train_addresses": 12144,
+        "test_transitions_available": 14460,
+        "retrieval_queries_sampled": 256
+      },
+      "metrics": {
+        "rgb_certificate": {
+          "name": "rgb_certificate",
+          "queries": 256,
+          "candidate_hits": {
+            "numerator": 0,
+            "denominator": 256
+          },
+          "candidate_recall": {
+            "numerator": 0,
+            "denominator": 256
+          },
+          "literal_or_escape": {
+            "numerator": 256,
+            "denominator": 256
+          },
+          "weighted_mean_rank": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "maximum_rank": null,
+          "candidate_overlap_with_native": {
+            "numerator": 7428,
+            "denominator": 256
+          },
+          "wall_seconds": 6.902607261989033,
+          "wall_seconds_per_query": 0.02696330961714466,
+          "certificate_states": {
+            "certified_tie_complete": 256
+          }
+        },
+        "native_domain": {
+          "name": "native_exact_exhaustive",
+          "queries": 256,
+          "candidate_hits": {
+            "numerator": 0,
+            "denominator": 256
+          },
+          "candidate_recall": {
+            "numerator": 0,
+            "denominator": 256
+          },
+          "literal_or_escape": {
+            "numerator": 256,
+            "denominator": 256
+          },
+          "weighted_mean_rank": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "maximum_rank": null,
+          "candidate_overlap_with_native": null,
+          "wall_seconds": 1.9723491379991174,
+          "wall_seconds_per_query": 0.007704488820309052,
+          "certificate_states": {
+            "exact_exhaustive": 256
+          }
+        },
+        "relation_train_prefix": {
+          "name": "relation_train_prefix",
+          "queries": 256,
+          "candidate_hits": {
+            "numerator": 0,
+            "denominator": 256
+          },
+          "candidate_recall": {
+            "numerator": 0,
+            "denominator": 256
+          },
+          "literal_or_escape": {
+            "numerator": 256,
+            "denominator": 256
+          },
+          "weighted_mean_rank": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "maximum_rank": null,
+          "candidate_overlap_with_native": null,
+          "wall_seconds": 0.0006389820046024397,
+          "wall_seconds_per_query": 2.49602345547828e-06,
+          "certificate_states": {
+            "exact_exhaustive": 256
+          }
+        },
+        "global_frequency_train_prefix": {
+          "name": "global_frequency_train_prefix",
+          "queries": 256,
+          "candidate_hits": {
+            "numerator": 0,
+            "denominator": 256
+          },
+          "candidate_recall": {
+            "numerator": 0,
+            "denominator": 256
+          },
+          "literal_or_escape": {
+            "numerator": 256,
+            "denominator": 256
+          },
+          "weighted_mean_rank": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "maximum_rank": null,
+          "candidate_overlap_with_native": null,
+          "wall_seconds": 0.0009292969916714355,
+          "wall_seconds_per_query": 3.630066373716545e-06,
+          "certificate_states": {
+            "exact_exhaustive": 256
+          }
+        }
+      },
+      "exact_operation_counts": {
+        "rgb_certificate": {
+          "populated_bins_visited": 17919,
+          "gathered_values_final": 114664,
+          "distance_evaluations": 241571
+        },
+        "rgb_exhaustive_oracle_distance_evaluations": 3108864,
+        "native_exhaustive_distance_evaluations": 3108864,
+        "relation_candidate_membership_checks": 65536,
+        "global_candidate_membership_checks": 65536
+      },
+      "certificate_validation": {
+        "rgb_candidate_vs_exhaustive_mismatches": 0,
+        "all_rgb_candidates_match_exhaustive": true
+      },
+      "resource": {
+        "peak_rss_kib_process": 163696
+      },
+      "interpretation": {
+        "rgb_semantic_claim": "not made for non-image domains",
+        "native_metric": "exact absolute integer-domain distance with deterministic value/address tie order",
+        "relation_training_is_causal": true
+      }
+    }
+  ],
+  "all_mapping_roundtrips_pass": true,
+  "all_rgb_certificate_oracles_pass": true,
+  "all_checks_pass": true
+}

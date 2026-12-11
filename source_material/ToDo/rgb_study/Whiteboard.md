@@ -194,6 +194,205 @@ A new default may move from `working/` to `scripts/` only when all of the follow
 7. **Open.** Which non-image data structures can be represented usefully in the same exact RGB working space? The project has not yet completed an independent non-image storage and retrieval benchmark with its own invariants.
 8. **Open.** What retrieval and analysis operations should be first-class functions independent of image prediction? The address, proximity, relation, and exact round-trip primitives exist, but a reviewed independent operation set and acceptance suite have not yet been specified.
 
+## Cross-study review: `pirg_lattice`
+
+The related `hiding_in_floats/pirg_lattice` study was run from its documented checkout. Its Python application suite passed 26/26 groups, its deterministic exactness-contract pilot passed 2,750 scheduled cases with seed `20261211`, its finite exact checks passed, and its independent JavaScript BigInt check passed. The finite checks are executable obligations for present definitions, not universal formal proofs; the study keeps the missing T2 operators and authoritative C1–C4 definitions explicitly blocked or provisional.
+
+The relationship to CubeCode RGB is strongest at the protocol layer. CubeCode's packed 24-bit colours are already exact integers, so rational values should not be inserted into the RGB inner loop. The useful transfers are certificate-or-inconclusive decisions, explicit provenance, evidence tiers, replayable results, independent verification, and honest undefined or incomplete states.
+
+The highest-value proposed next operation is an RGB retrieval certificate around the existing shell lower-bound logic. It should report `certified_complete`, `certified_tie_complete`, `exact_exhaustive`, or `inconclusive` while preserving the current candidate values, ordering, record hashes, and production default. This is a design recommendation only; no integration was promoted in this review.
+
+The full comparison is recorded in `working/pirg_lattice_cube_code_relation_review.md`. It maps the exact-rational decision oracle, radix fibre, modular reconstruction, anchors, extent counts, evidence ledger, and independent checks to CubeCode operations, including the cases where no direct transfer is justified.
+
+### 20. Implement conservative RGB retrieval certificates — completed; audit layer only
+
+The certificate API will audit the existing exact RGB-bin candidate frontier without changing candidate values, candidate ordering, record hashes, or the production variant. It will return one of four explicit states: `certified_complete` when the strict unvisited-shell lower bound is beyond the frontier cutoff; `certified_tie_complete` when the same strict bound also excludes equal-distance tie changes; `exact_exhaustive` when every populated bin has been inspected; or `inconclusive` when an equal-distance unvisited shell remains possible.
+
+Acceptance gates are:
+
+- exact candidate-list equality with `rgb_bin_candidates()` on real image queries;
+- exact squared-distance and packed-value tie ordering;
+- sound certificate state and lower-bound accounting;
+- explicit `inconclusive` output for unresolved equal-distance ties;
+- exact round-trip and record-hash equality when used as an audit layer;
+- fresh real-image reproducibility artifacts;
+- no change to the current production default unless all promotion gates pass.
+
+The implementation is `scripts/tct_phase5_rgb_retrieval_certificate.py`, with the real-data runner in `scripts/tct_phase5_rgb_retrieval_certificate_regression.py`. The regression checked every distinct packed RGB value in three resized real images at width 128: 10,491 low-colour values, 7,500 medium-colour values, and 10,735 photographic values. All 28,726 certificate queries reproduced the existing `rgb_bin_candidates()` candidate lists exactly, with zero mismatches. Every query received the strongest `certified_tie_complete` state under the strict unvisited-shell lower bound. The result is recorded in `working/phase5_rgb_retrieval_certificate_regression.json`.
+
+The certificate engine does not modify the production query function, candidate order, record hashes, relation-supported behaviour, or active cache variant. Step 19's exact deployment gate remains the record-hash and round-trip gate for the production path. Step 20 therefore adds an independently replayable retrieval-completeness audit, not a new production default.
+
+The broader Step 20 assessment is recorded in `working/phase5_step20_system_assessment.md`. The current open-question ledger is now three answered questions, three partial answers, and two open questions. The remaining uncertainty is concentrated in alternative RGB bin widths, non-image data structures, and the design of independent storage and analysis operations.
+
+Against the project definition, the system is substantially fulfilled as an exact RGB retrieval-and-analysis prototype. Exact 24-bit addressing, RGB proximity, image position, causal context, shape signatures, observed relation history, reversible rank/literal records, replay hashes, and retrieval certificates are demonstrated. General-purpose data storage semantics and non-image analysis are not yet demonstrated. This distinction is now part of the project position.
+
+Audio and other data are viable next domains, but identical numerical results are not expected. Lossless integer PCM is the cleanest audio pilot because samples are exact integers. Time, channel, frame, local history, and sample proximity can reuse the relation model. Spectral transforms require separate exact or explicitly bounded arithmetic treatment. Every new domain needs its own reversible mapping, metric, relation schema, baseline, and exact acceptance suite.
+
+Cross-domain comparison will use a metric vector rather than one score: round-trip and hash equality; candidate recall and rank; literal/escape rate; certificate soundness and inconclusive rate; metadata and storage cost; query latency; peak memory; exact-operation counts; and relation gain against an address-only ablation. The next generality phase should use real PCM audio and one real finite non-image dataset alongside the existing image set.
+
+### 21. Cross-domain generality pilot — completed as a bounded pilot; broader generality remains open
+
+The pilot will test whether CubeCode's exact address, relation, retrieval, and analysis contracts transfer beyond images. It will use real lossless integer PCM audio and one real finite non-image dataset available in the working environment. No synthetic, random, placeholder, or floating-point-derived source data will be used.
+
+The pilot sequence is:
+
+1. Inventory and hash the real sources.
+2. Freeze a reversible domain mapping, metric, relation schema, and train/test split for each domain.
+3. Implement exact address-only and address-plus-relation baselines.
+4. Validate source round-trip, address round-trip, candidate determinism, record hashes, and replay.
+5. Compare exact retrieval quality, storage metadata, latency, peak memory, and relation gain against direct domain-native baselines.
+6. Record domain-specific failures honestly. A shared RGB mapping is not accepted if its proximity metric is arbitrary or its exactness contract is incomplete.
+
+The first implementation target is a real PCM audio pilot using integer samples. Spectral transforms are excluded from the exact pilot until their arithmetic contract is separately specified. The non-image pilot will use a reversible integer/categorical mapping and will report whether RGB proximity has measurable meaning rather than assuming that code proximity is semantic.
+
+The first pilot implementation initially exposed an important cost failure: a full exact RGB-proximity scan over every audio transition is quadratic in the training palette and was stopped before producing a result. The corrected implementation retains the exact direct-scan baseline but evaluates it on a deterministic evenly spaced sample of at most 2,048 test transitions. Relation and global-frequency metrics still cover every test transition, and all metric denominators are written explicitly. This is a bounded measurement design, not a claim that the direct scan is a production retrieval algorithm.
+
+The validated artifact is `working/phase5_step21_cross_domain_pilot.json`. It uses:
+
+- real stereo PCM16 `rain_london.wav`, source SHA-256 `21f958d0842eee1dfa938dc62758eaca3415fe3f54caa15af16288d88d26e59`, 44.1 kHz, 1,512,630 available frames, and the first 300,000 frames for the pilot;
+- the exact reversible amplitude map `sample -> RGB(0, (sample+32768)>>8, (sample+32768)&255)` and its integer inverse;
+- both the explicitly labelled interleaved-channel analysis and independent left/right channel analyses;
+- the real 1,000-row `puzzles.csv`, source SHA-256 `b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428`, with a sorted exact-integer codebook packed into 24-bit ordinal RGB addresses;
+- row-local puzzle transitions, excluding artificial transitions between puzzle rows;
+- exact address round-trip, candidate determinism, relation history, RGB-proximity, and global-frequency top-256 comparisons.
+
+Independent replay validation passed JSON parsing, both source-hash checks, all audio address round-trips, both channel metric denominator checks, and all 28,538 puzzle codebook ordinal inverses. The audio pilot contained 600,000 interleaved samples and 47,149 distinct addresses. Its interleaved relation recall was 350/299,999, RGB-proximity recall was 75/2,048 sampled queries, and global-frequency top-256 recall was 3,868/299,999. The independent channel runs were stronger but still sparse: channel 0 relation recall was 844/149,999, RGB proximity was 112/2,048, and global frequency was 1,863/149,999; channel 1 relation recall was 1,022/149,999, RGB proximity was 134/2,048, and global frequency was 2,006/149,999. The interleaved result is therefore not a valid substitute for per-channel audio evidence because adjacent samples alternate channels.
+
+The puzzle pilot contained 28,538 exact values and a maximum codebook ordinal of 28,537, safely within 24-bit RGB. With row boundaries preserved, it had 14,460 valid test transitions. Relation recall was 20/14,460, RGB-proximity recall was 4/2,048 sampled queries, and global-frequency top-256 recall was 24/14,460. The ordinal mapping is reversible and numerically ordered, but semantic proximity is deliberately not claimed. These results do not establish that RGB distance is useful for puzzle meaning.
+
+Step 21 therefore validates transfer of the exact address and reversible-storage contracts to two real non-image domains, but does not validate a universal retrieval metric. Relation recall is low on the frozen held-out splits, and the exact RGB-proximity baseline is only sampled because its direct implementation is computationally quadratic. The next gate is a separate exact indexed-proximity implementation (or a documented address-only baseline) plus a per-channel audio comparison against a domain-native amplitude/time baseline. No production variant is changed.
+
+### 22. Transfer audio operating rules to puzzles and analyse puzzle structure — completed
+
+Step 22 is recorded in `working/phase5_step22_audio_puzzle_transfer.json`, with the implementation in `scripts/tct_phase5_step22_audio_puzzle_transfer.py`. It tests methodological transfer only; no audio predictor, audio parameter fit, or semantic claim about RGB distance is transferred to puzzles.
+
+Three operational lessons from the audio pilot were applied to the puzzle set:
+
+1. Treat independent streams independently. Each puzzle row is treated as its own sequence, analogous to treating stereo channels as independent streams.
+2. Preserve boundaries. Training and test transition counts exclude synthetic transitions between puzzle rows.
+3. Keep exact baseline denominators visible. The RGB and native numeric proximity comparisons use the same deterministic 2,048-query sample and report its available and tested counts.
+
+The transfer is useful. The puzzle data contains 1,000 rows, 28,538 exact values, and 29,415 within-row transitions. Of these transitions, 29,401 increase numerically, 13 decrease, and one repeats. Only four rows contain any target/start value overlap, with four overlapping values across 26,902 target items. This is a strong structural signal: the dataset is overwhelmingly an ascending target-generation process, not a generic stationary sequence. It is an observed property of this real dataset, not a universal puzzle rule.
+
+The transition graph is sparse and mostly unambiguous in the observed data: 26,570 unique predecessors occur, 26,355 have exactly one observed successor, the mean distinct-successor count is 27,993/26,570, and the maximum is 77. The low held-out relation recall therefore does not mean that all local transitions are intrinsically ambiguous; it is consistent with the causal split exposing many test predecessors or successors that are not recoverable from the short training prefixes.
+
+The exact sampled baseline comparison is informative. RGB ordinal proximity and native absolute-integer proximity each recalled 4/2,048 sampled test transitions. Native numeric proximity had a better weighted rank, 32/4 = 8, versus RGB proximity's 113/4 = 28.25. The two 256-entry candidate sets overlapped by 59,699/2,048 candidates on average, about 29.15 candidates per query, so RGB ordinal geometry is not equivalent to native integer geometry even though both mappings preserve order. On this dataset there is no evidence that RGB distance adds semantic value beyond the exact numeric baseline.
+
+The audio-to-puzzle transfer is therefore a successful transfer of data-handling discipline, not of predictive performance. The useful puzzle insight is that CubeCode makes monotonicity, row-locality, ordinal gaps, and successor ambiguity measurable with exact integer operations. The next puzzle-specific operation should model the observed monotone-generation relation directly—while retaining RGB and numeric proximity as auditable baselines—rather than trying to force the audio relation or RGB metric to become the puzzle predictor. No production change is justified.
+
+### 23. Test explicit spatial position as a retrieval relation — completed; raw modular position rejected
+
+Step 23 is recorded in `working/phase5_step23_spatial_position_pilot.json`, with implementation in `scripts/tct_phase5_step23_spatial_position_pilot.py`. It treats position as an exact integer relation: channel-local sample index for audio and row-local sequence position for puzzles. It compares global-frequency top-256, previous-value relation-only top-256, position-conditioned top-256, and relation-plus-position top-256 candidates. Position classes were fixed before execution as residues modulo 2, 4, 8, 16, 32, 64, 128, and 256. No cross-channel or cross-row transitions were introduced.
+
+The tested raw positional representation did not improve retrieval. On audio channel 0, relation-only recall was 844/149,999 and global-frequency recall was 1,863/149,999; position-only recall ranged from 1,859/149,999 at modulus 2 down to 1,464/149,999 at modulus 256; relation-plus-position ranged from 330/149,999 to 813/149,999 and never reached relation-only. On channel 1, relation-only recall was 1,022/149,999 and global-frequency recall was 2,006/149,999; position-only ranged from 1,989/149,999 to 1,604/149,999; relation-plus-position ranged from 399/149,999 to 985/149,999 and again never reached relation-only.
+
+The puzzle result was neutral rather than positive. Global-frequency recall was 24/14,460 and relation-only recall was 20/14,460. Position-only produced 23/14,460 for moduli 2, 4, 8, and 16, and 24/14,460 for moduli 32, 64, 128, and 256. Relation-plus-position remained 20/14,460 for every tested modulus; joint contexts had training coverage for only 24–27 of the 14,460 test transitions. The position field is therefore useful as retained metadata and for analysis, but the tested modular positional hash is not a useful standalone or joint predictor.
+
+The negative result is informative about representation. Position probably needs a domain-specific geometric interpretation rather than a raw periodic residue: audio may need local windows, frame/channel phase, or exact lag relations; puzzles may need target-index, row-role, monotone phase, or value-limit-relative structure. These are separate hypotheses and must be tested with exact integer contracts. Step 23 rejects promotion of raw modular position and does not reject spatial information in general. No production change is made.
+
+### 24. Test factorized colour-position-orientation-relation evidence — completed; diagnostic gain, not promoted
+
+Step 24 is recorded in `working/phase5_step24_composite_policy_pilot.json`, with implementation in `scripts/tct_phase5_step24_composite_policy_pilot.py`. It tests the user's proposed combination in the domain where the current real data exposes a clear orientation signal: the integer puzzle set. The exact fields are ordinal RGB address, row-local position modulo 32, monotone orientation, and previous-value relation. The policy is factorized rather than a single giant joint context: relation, then position-conditioned monotone successors, then native numeric successors, then RGB-constrained successors.
+
+The result answers the ratio question operationally. Equal ratios are not required. A field is useful when it improves the correct domain-specific baseline without breaking exactness, causal validity, deterministic ordering, or cost gates. On the 14,460-transition puzzle test split, global-frequency recall was 24, relation-only recall was 20, native numeric-nearest recall was 28, monotone numeric-successor recall was 27, RGB-constrained successor recall was 23, position-conditioned successor recall was 22, and the factorized union reached 25. The best result is a real absolute gain of four hits over global frequency and eight over relation-only, but the absolute recall remains low.
+
+The training orientation counts were 13,948 up, 6 down, and 1 equal, so the dominant orientation was up. The native numeric-nearest baseline beat the composite union, showing that adding fields can dilute a stronger candidate family when ownership is unconditional. Position and RGB-constrained successor candidates did not earn independent ownership in this pilot. The experiment therefore supports weighted evidence and domain-specific candidate ownership, not equal RGB/position/orientation/shape quotas.
+
+This is a diagnostic pilot only. It has exact codebook round-trip, source-hash, denominator, and replay checks, but it is not an integrated encode/decode deployment path and cannot satisfy the production promotion gate. The next improvement should use a validation-trained ownership rule that admits a secondary family only when it has measured conditional gain and enough support; otherwise the strongest native or RGB family should retain the slot. For images, shape and orientation must be tested through the same conditional-gain rule rather than appended blindly. No production change is made.
+
+### 25. Test evidence-gated shape and orientation ownership — completed; no promotion
+
+Step 25 is implemented in `scripts/tct_phase5_step25_evidence_gated_ownership.py`. The opt-in policy adds no new production behaviour: relation-supported states still delegate unchanged to Phase 4 v2. For relation-empty states, a gate is learned from the second quarter of the image's training rows and frozen before the lower-half test rows. Its key is `(RIGHT or DOWN, shape evidence level)`. A bucket needs at least 32 validation queries and shape must have strictly more validation hits than RGB[224] before shape is allowed to own the first candidate positions; otherwise RGB-first ownership remains in force. This is an empirical gate, not a claim that shape is universally predictive.
+
+The paired five-image result is `working/phase5_step25_evidence_gated_ownership_regression.json`. The images were I9dd8sfomTrE, BV2khKv7sjjK, dpisha, Masai Mara, and OtOb. All ten fresh-process runs passed exact causal round-trip, record count, and rank-frontier checks. All five evidence gates stayed closed in every direction/evidence bucket. Across every image, the evidence-gated and RGB-first record hashes, relation-record hashes, relation counts, and rank/literal metrics were exactly equal. There were zero enabled gate images and zero enabled buckets, with mean weighted-rank delta 0. The measured encode/decode wall-time difference averaged -11.32% for the gated runs, but this is not a functional gain: the gate was closed and gate-learning time was excluded from that field, so it is not a promotion basis. Mean peak-RSS delta was +96.8 KiB.
+
+The dpisha diagnostic explains the result directly. Its validation buckets had shape hits versus RGB hits of 0/195, 0/1,785, 0/5, and 0/0 for the four direction/evidence classes. The other real images also failed to establish positive conditional shape gain under the frozen rule. Shape is therefore computationally active but prediction-inactive on this regression. Orientation adds no independent ownership signal here because raster orientation is already represented by the existing `RIGHT`/`DOWN` relation path; a separate orientation feature would duplicate that field unless it encodes a different, causal orientation statistic.
+
+The result answers the equal-ratio question: colour, position, orientation, and shape do not need equal quotas or equal ratios. They need independent conditional evidence, adequate support, exact causal availability, and an acceptable cost. In this run, the correct action was to assign shape and orientation zero ownership rather than displace RGB. The experiment is not promoted, and the production pipeline and promoted record hash remain unchanged.
+
+#### To-do audit after Step 25
+
+- **Outdated:** any plan that assumes RGB, position, orientation, and shape should receive equal candidate quotas or that adding a field must improve the ratio. The policy-family plan is now evidence-gated and field-specific.
+- **Completed/answered:** whether a conservative ownership gate can preserve exactness and relation behaviour. It did: all paired hashes and metrics were equal, and all exactness checks passed.
+- **Partially answered:** whether shape can improve image prediction. The current causal shape signature/counter hierarchy did not recall held-out targets in the tested validation bands, so global shape ownership is rejected. This does not prove that all shape representations are useless.
+- **Still worth doing:** test shape generalisation rather than exact-signature lookup. Candidate experiments should pool evidence over controlled residual-cardinality, connected-component, edge-adjacency, boundary, and local-direction abstractions, with the same train/validation/test gate. The acceptance criterion is positive conditional gain over RGB on held-out validation followed by unchanged or improved five-image test metrics.
+- **Still worth doing:** investigate RGB retrieval and representation improvements before adding more predictive families. Alternative bin widths, certificate-guided query cost, and a direct decomposition of shell traversal, sorting, and cache overhead remain higher-value system work than unconditional shape or position quotas.
+- **Still open:** independent storage/analysis operations and non-image usefulness remain separate from image prediction. Step 25 provides no evidence that a zero-ownership image feature transfers to audio or integer data; each domain still needs its own exact baseline and conditional-gain measurement.
+
+### 26. Investigate RGB bin-width alternatives and query-cost decomposition — completed; width 8 is an opt-in candidate
+
+Step 26 is implemented in `scripts/tct_phase5_step26_rgb_bin_width_cost.py`. It parameterizes the exact RGB shell query over bin widths 2, 4, 8, and 16 without changing the candidate order: `(squared RGB distance, packed RGB integer)`. The audit counts populated-bin visits, gathered values, distance evaluations, sort input, lower-bound calls, certification, shell radius, and wall time. It uses real image colours only; it does not generate synthetic queries.
+
+The five-image sampled regression and full observed-palette equality results are recorded in `working/phase5_step26_rgb_bin_width_cost_regression.json`. For each image, 512 sampled queries per width matched the exhaustive nearest-256 oracle with zero mismatches. Width 4 also matched the existing `tct_phase5_rgb_bins.py` implementation with zero mismatches. A second audit compared width 4 and width 8 for every observed packed RGB source colour in all five images, not just a sample: all five had zero candidate-list mismatches.
+
+Width 8 was faster than width 4 on all five full-palette audits, with a mean wall-time reduction of 42.77%. It also won all five sampled comparisons. Width 2 was consistently much slower because its shell traversal visited more bins. Width 16 was image-class dependent: it was fastest for the low-colour OtOb PNG, but slower than width 8 on the other images. The cost decomposition explains the trade-off: width 8 visits fewer populated bins than width 4 but gathers and sorts more values; the reduction in shell traversal dominates on the tested photographic palettes. OtOb is an important exception: its width-4 query run took 76.70 seconds versus 9.39 seconds for width 8 and 3.08 seconds for width 16 in the sampled audit.
+
+The result is strong enough to make width 8 the next isolated implementation candidate, but not yet to change production. The remaining promotion gate is an integrated fresh-process width-8 encode/decode replay that checks exact candidate equality, record-hash equality, causal round-trip, relation-path equality, wall time, peak RSS, and cache telemetry against the current width-4 path. The current production width remains 4 until that integration gate is run.
+
+### 27. Test generalized causal shape abstractions — diagnostic implementation completed; no gate earned
+
+Step 27 is implemented in `scripts/tct_phase5_step27_generalized_shape_abstractions.py`. It tests three abstractions independently: residual cardinality, connected components, and edge adjacency. For each abstraction, counters are built from causal training edges at three evidence levels: abstraction plus source/context, abstraction plus source, and abstraction plus source residual class. The gate is learned only on the second quarter of the image's training rows, keyed by raster direction and abstraction value, and frozen before the lower-half test. A gate requires at least 32 validation queries and strictly more abstraction hits than the production-aligned RGB[224] fallback. Relation-supported states delegate unchanged to Phase 4 v2.
+
+The dpisha real-data result is `working/phase5_step27_dpisha_generalized_shape.json`. All residual-cardinality, connected-component, and edge-adjacency gates were false in every observed direction/value bucket. Every abstraction replay passed exact causal round-trip. Rank/literal counts remained 4,155/17,861, equal to the RGB[224] diagnostic fallback; the weighted-rank numerator was 336,351 over 4,155 rank records. No abstraction displaced RGB, so this is a diagnostic result rather than a production comparison or promotion.
+
+The learning is negative but useful. Replacing exact shape signatures with these single generalized fields did not create conditional predictive gain. The next shape experiment should therefore test controlled joint abstractions—such as `(residual cardinality, edge adjacency)`, boundary class, and local direction—with support pooling and an explicit multiple-testing guard. It should not increase quotas or append shape unconditionally. If those joint abstractions also fail, shape should remain an analysis relation rather than a prediction family for this image class.
+
+### 28. Isolated width-8 deployment replay — exact-equivalent candidate; not promoted
+
+Step 28 is implemented in `scripts/tct_phase5_step28_width8_deployment_replay.py`. It leaves the production module, default width, policy quotas, relation path, shape layer, sparse backend, shell-cache capacity, tuple representation, candidate distance, and packed-value tie order unchanged. It runs the current width-4 promoted path as a paired control and an independent width-8 shell-query adapter against the same real image and causal split.
+
+The dpisha pilot and the five-image real-data regression are recorded in `working/phase5_step28_dpisha_width8_deployment_replay.json`, `working/step28/`, and the aggregate `working/phase5_step28_width8_deployment_regression.json`. All five images passed exact round-trip, record-count, rank-frontier, fallback candidate-list digest equality, complete record-hash equality, and relation-record equality. Rank and literal counts were identical on every image. The dpisha width-8 record hash remained `1beda5fa12ed11f689eb71e1bf0dae6cc5b779c242caf6c423be857186454f04`.
+
+Width 8 reduced encode/decode wall time on four images: I9dd8sfomTrE by 51.24%, BV2 by 23.28%, dpisha by 33.50%, and OtOb by 67.34%. It was 1.73% slower on Masai Mara. The mean reduction was 34.73%, the median reduction 33.50%, and the total paired wall time fell from 281.83 s to 206.35 s. The same-process peak-RSS values are retained as conservative process upper bounds, not clean per-variant deltas; width 8's larger bin contents can increase live memory, so a separate fresh-process memory comparison remains required before any promotion.
+
+Decision: width 8 is a technically valid experimental candidate and is not promoted. The exactness gate is fully passed, but the wall-time result is workload-dependent and the current RSS comparison is not isolated per process. Production remains `variant4_bounded_shell_cache_precomputed_tuples` with width 4. The next logical action is a clean per-variant RSS replay and, if memory is acceptable, a broader image-class performance gate or a deterministic workload-aware width-selection rule.
+
+### 29. Clean per-process width-8 RSS replay — completed; no blanket promotion
+
+Step 29 will run one fresh child process for the current width-4 path and a separate fresh child process for the isolated width-8 path on each of the same five real images. Each child will emit its own wall time, `ru_maxrss`, exact record hash, fallback-candidate digest, rank/literal metrics, and RGB shell telemetry. The parent will compare only serialized summaries, preventing the peak-RSS measurement from combining two live variants in one process.
+
+The Step 28 exactness result is the functional gate for this measurement: all five paired replays already have equal candidate digests, equal record hashes, exact round-trips, and equal relation records. Step 29 therefore focused on the missing resource question—whether width 8's faster shell geometry requires an unacceptable memory increase. The clean result is `working/phase5_step29_clean_rss_regression.json`, with child summaries in `working/step29_clean_children/`.
+
+All five clean child pairs reproduced equal record hashes, equal fallback digests, and exact round-trips. Width 8 was faster on I9dd8sfomTrE by 52.06%, BV2 by 25.58%, dpisha by 31.85%, and OtOb by 68.51%; it was 2.26% slower on Masai Mara. The mean wall-time reduction was 35.15%. Clean peak RSS deltas were +13,060 KiB, −5,228 KiB, +12,304 KiB, −19,584 KiB, and −8 KiB respectively, for a mean delta of only +108.8 KiB. This does not show a systematic width-8 memory penalty, although the per-image variation is real.
+
+Decision: the earlier RSS objection is resolved—the width-8 candidate is memory-neutral on this five-image set under clean per-process measurement. A blanket production promotion is still withheld because wall time remains workload-dependent: four images improve, while Masai Mara regresses by 2.26%. The next logical experiment is a deterministic workload-aware selector or a broader class-balanced performance gate; it must first prove that selector decisions are causal, reproducible, and do not alter candidate records. Production remains width 4 until that policy-level gate passes.
+
+### 30. Establish first-class functions beyond image prediction — started; exact storage completed
+
+The project definition is broader than the current image predictor. The next function track will treat exact address storage, address and relation lookup, certified proximity retrieval, spatial and shape analysis, and reversible non-image mappings as separate system capabilities. Image prediction remains the first validated application and an important stress test, but it is not the acceptance criterion for the whole working space.
+
+Each function will have its own invariant. Storage requires exact sequence replay and metadata accounting. Lookup requires deterministic indexed-versus-exhaustive agreement, including explicit empty and boundary cases. Proximity requires an exhaustive oracle, tie-complete ordering, certificate states, and domain-native comparison when the data is not naturally RGB. Spatial and shape analysis must separate descriptive statistics from causal predictive ownership. Non-image mappings require reversible arithmetic, preserved stream boundaries, and native-domain baselines.
+
+The design and acceptance plan is `working/phase5_step30_non_prediction_functions_plan.md`. The implementation order begins with exact address storage and replay over existing real image streams, then indexed relation lookup, then certificate-backed retrieval reports, followed by the already identified real PCM audio and puzzle extensions. No production image default changes under this track.
+
+The first implementation is `scripts/tct_phase5_step30_exact_address_storage.py`. It stores each observed packed RGB address as exactly three big-endian bytes and reconstructs the ordered address stream without using prediction, relation ownership, or an RGB proximity assumption. The five-image real regression is `working/phase5_step30_exact_address_storage_regression.json`; all source-hash, 24-bit-range, payload-length, ordered replay, stream-hash, and dimension checks passed. The streams contained 43,520, 32,768, 43,776, 43,520, and 65,536 addresses respectively, with unique-address counts of 39,818, 30,923, 41,693, 28,566, and 2,102. This validates an exact storage/replay primitive, not compression or semantic proximity.
+
+### 31. Implement indexed address and relation lookup — completed across real domains
+
+Step 31 is implemented in `scripts/tct_phase5_step31_indexed_address_relation_lookup.py`. The domain-neutral index stores exact address counts, ordered occurrence positions, internal predecessor/successor relations, and causal site context. It accepts multiple streams and never creates transitions across stream boundaries.
+
+The real validation artifact is `working/phase5_step31_indexed_address_relation_lookup.json`. It covers five image raster streams, two independent channel streams from 300,000 frames of real PCM16 audio, and 1,000 independent puzzle-row streams. Each domain used 128 deterministically selected observed addresses plus a deterministic absent address for indexed-versus-exhaustive comparison. All indexed lookup results matched the exhaustive oracle, all first/last stream boundary checks passed, and all mapping round-trips passed.
+
+The audio integration is explicit: signed PCM16 samples map reversibly to `RGB(0, (sample+32768)>>8, (sample+32768)&255)`. The RGB address stores sample identity; channel identity and sample position remain separate stream coordinates. The puzzle integration uses a sorted exact-integer codebook mapped to reversible ordinal RGB addresses; row identity and sequence position remain separate, and ordinal RGB proximity is not claimed to be semantic proximity. This demonstrates that CubeCode's address/relation structures can host these domains without conflating their metadata or inventing cross-stream relations. It does not yet establish that RGB proximity improves audio or puzzle retrieval.
+
+The indexed results were: image streams of 32,768–65,536 addresses, audio of 600,000 addresses across two channels, and puzzles of 30,415 addresses across 1,000 rows. The next non-prediction step is certificate-backed metric-vector retrieval, followed by native-domain baseline comparisons and spatial/shape analysis queries. The width-selector question remains separate and unpromoted.
+
 ## Working rule
 
 The project keeps the exact address rules, relation structures, experiments, measurements, and deployment code visible together. A faster run is useful only when the validated data operation remains exact. Image round-trip is the current application gate; future storage and analysis functions need their own exact invariants.
+
+### 32. Certificate-backed metric-vector retrieval and native-domain comparison — completed; no production promotion
+
+Step 32 is implemented in `scripts/tct_phase5_step32_certificate_metric_retrieval.py`. It evaluates the same bounded retrieval contract over five real images, two independent channel streams from real PCM16 audio, and 1,000 row-local puzzle streams. Each stream is split at its midpoint; test transitions remain internal to the stream, channel, or puzzle row. A deterministic evenly spaced sample of 256 held-out transitions per domain is used for the expensive metric scans, with available and tested denominators recorded explicitly.
+
+The artifact is `working/phase5_step32_certificate_metric_retrieval.json`, SHA-256 `ae4a315b2b1b2675bf7e7e2961503a3da690dc838f830b522bc0a9afd7e10fcf`. It records source hashes, replay hashes, reversible mappings, candidate recall, weighted rank numerators and denominators, literal/escape counts, certificate states, exact operation counts, wall time, peak RSS, and the relation/global-frequency baselines. The audio mapping remains signed PCM16 to `RGB(0, high_byte, low_byte)` with exact inverse; the puzzle mapping remains a sorted exact-integer codebook ordinal with no semantic claim for ordinal RGB proximity.
+
+The RGB certificate layer returned `certified_tie_complete` for all 1,792 sampled RGB queries and matched the independent exhaustive RGB top-256 oracle with zero candidate-list mismatches. The certificate module now also reports exact populated-bin visits, gathered-value totals, and distance-evaluation counts; this telemetry does not alter candidate values, ordering, or the production image path. Native audio and puzzle proximity scans are explicitly labelled `exact_exhaustive`, not treated as RGB certificates.
+
+The audio result is informative. Across the two channels, the RGB metric recalled 19/256 sampled held-out targets, while exact native absolute PCM-amplitude distance recalled 95/256. The RGB candidate set overlapped the native candidate set by 4,970/256 candidates in aggregate, but the metrics are not equivalent: native distance is the declared domain-native criterion and has the stronger sampled target recall. The causal relation and global-frequency baselines each recalled 5/256 on this bounded sample. The mapping and channel-boundary checks passed.
+
+The puzzle result is a genuine coverage limitation rather than a certificate failure. RGB and native exact-integer retrieval both recalled 0/256 sampled targets because the held-out row-local target values were absent from the midpoint training palette; all 256 queries therefore escaped literally. The RGB and native candidate sets overlapped by 7,428/256 candidates, but this overlap does not establish semantic usefulness. The reversible 28,538-value codebook and all row boundaries passed. The next puzzle experiment must address codebook coverage or use a row-aware/monotone generation relation before interpreting proximity recall.
+
+The image sample illustrates workload dependence: OtOb recalled 229/256 with RGB certificate retrieval, while the photographic samples recalled only 1/256, 4/256, 8/256, and 17/256. These are bounded held-out retrieval measurements, not changes to the image predictor's production policy. No production default, width, quota, relation path, or deployment record is changed.
+
+Decision: Step 32 establishes a reusable certificate-backed metric-vector report and demonstrates that reversible mappings integrate cleanly with CubeCode's address and relation structures. It does not establish a universal RGB metric. For non-image domains, native-domain distance must remain visible beside RGB distance; audio currently favours the native amplitude metric on this sample, and puzzles require a coverage/structure-aware follow-up. The next logical work is spatial/shape analysis queries over the same stream/index contract and a puzzle-specific monotone/row-local retrieval baseline, not promotion of RGB proximity.
