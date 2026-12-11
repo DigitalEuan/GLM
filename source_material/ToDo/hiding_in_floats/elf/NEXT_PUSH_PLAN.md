@@ -17,6 +17,8 @@ The repository now contains the verified canonical Santa 2026 Elf Calculator sub
 
 The branch contains the repository-local validator, tests, optimizer integrations, documentation, canonical submission, and generated validation report. Phase 19 is now promoted: its bounded target-directed three-step pilot improved `scored_0844` by 1 additional instruction without changing any other row. The working tree should remain clean after each release push.
 
+This optimization study is now closed at the verified 180,961-instruction release. The remaining Phase 20 quota restoration is preserved as a reproducible future experiment, not as an unfinished canonical change. The durable findings and operating rules are summarized in `PROJECT_CLOSEOUT.md`.
+
 ## Non-negotiable optimization rule
 
 Every future experiment must start from the current canonical corpus, not from an attractive but weaker experimental submission. Candidate rows may be promoted only when all of the following hold:
@@ -117,7 +119,7 @@ The scratch certificate also needs refinement. The current `operand_conflict_reg
 
 The canonical release remains 180,961 instructions, with 1,000/1,000 exact-valid programs and no repository submission change. Phase 18 and Phase 19 remain the only promoted optimization evidence. Phase 20 demonstrated that the schema, family partition, quota mechanism, and artifact workflow can run, but it did not yet test the intended three-step mutation semantics.
 
-The immediate priority is correctness of the experimental harness. Do not expand the route vocabulary, increase enumeration caps, or infer saturation until the corrected three-step path produces independently traceable valid mutations. The six-root smoke test has now passed that gate. The bounded diversity pilot may restore its 8-per-family and 400-per-root quotas, but its output remains experimental until the full result passes the schema, exact validation, and monotone promotion checks.
+The immediate priority for any future continuation would be correctness of the experimental harness. Do not expand the route vocabulary, increase enumeration caps, or infer saturation until the corrected three-step path produces independently traceable valid mutations. The six-root smoke test passed that gate. The bounded diversity pilot was therefore authorized to restore its 8-per-family and 400-per-root quotas, but the full quota run was not started before project closeout.
 
 The detailed corrected design is recorded outside the repository at `/home/ubuntu/elf-phase20-results/PHASE20_CORRECTED_HARNESS_DESIGN.md`. Its hard invariants are: `route_len == len(ops)`, `len(intermediates) == route_len - 1`, `materialized_block_len == route_len`, `len(mutated) == len(original) + route_len - 1`, exact prefix/suffix preservation, final destination preservation, and agreement between an independent route-value oracle and the full exact validator. Harness defects must be classified separately from candidate invalidity and schedule saturation.
 
