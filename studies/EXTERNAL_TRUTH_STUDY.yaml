@@ -1,0 +1,97 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 11 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: 41 records in 3 domains, 5 of 5 marks, 31 supported, 10 source-dependent, 0 inconsistent,
+  88 register values with no record.
+directives:
+- D7
+- D22
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - reasoning/external_truth.py
+  - reasoning/intervals.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: EXTERNAL_TRUTH_STUDY.md
+  test:
+  - test_external_truth.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: EXTERNAL_TRUTH_STUDY
+junctions: []
+last_altered: 11 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - E1
+  - E2
+  - E3
+  - E4
+  - E5
+  met:
+  - E1
+  - E2
+  - E3
+  - E4
+  - E5
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: 'The roadmap''s P5 asks for validation against facts outside the package: authoritative definitions
+  and stable reference values, each record carrying a source, a retrieval date, a unit and its exactness
+  status. Does a declared ledger of 41 records compare the machine''s own values against the SI''s defining
+  constants, the standard atomic weights and four physics identities, without writing to any register?'
+recomputed_by: '`glm_universal.reasoning.external_truth.report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-what-the-item-offers-and-what-is-taken-from-it
+  heading: 1. What the item offers, and what is taken from it
+- anchor: 2-the-marks-declared-before-the-module-was-written
+  heading: 2. The marks, declared before the module was written
+- anchor: 3-the-records-and-their-sources
+  heading: 3. The records and their sources
+- anchor: 4-the-measurement
+  heading: 4. The measurement
+- anchor: 5-the-four-class-discrepancy-report
+  heading: 5. The four-class discrepancy report
+- anchor: 6-what-this-round-does-not-do
+  heading: 6. What this round does not do
+- anchor: 7-files
+  heading: 7. Files
+- anchor: 8-re-running-it
+  heading: 8. Re-running it
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: External ground truth — what the world says, beside what the machine holds
+verdict: 'The machine''s values agree with the external table where it gives a single value: all seven
+  defining constants of the SI are the brochure''s exact values, in the dimension of their units; all
+  30 standard atomic weights are classified; and the four physics identities give the SI derived unit
+  each one names. The report separates the four classes — 31 records externally supported and internally
+  consistent, 10 externally disputed or source-dependent, 0 internally inconsistent — and names 88 register
+  values with no record at all. It writes nothing: the four files it reads are byte-identical across a
+  run.'
+wobble_deps: []

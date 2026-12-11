@@ -252,3 +252,26 @@ class TestTheControlWithoutThePlanner:
         assert report["solvable_exact"] == 1
         assert report["controls_answered"] == 0
         assert report["refused"] == 28
+
+    def test_a_unit_spelled_out_is_not_the_keys_text(self):
+        #  The tight reading: "2500 m" sits inside "2500 metres" as a
+        #  substring, and inside "12500 m" as a substring, and neither is the
+        #  key's own text.
+        assert dp._shows_key("the answer is 2500 m", "2500 m")
+        assert not dp._shows_key("2.5 kilometres = 2500 metres", "2500 m")
+        assert not dp._shows_key("that is 12500 m", "2500 m")
+        assert not dp._shows_key("16 m across", "6 m")
+
+    def test_the_control_s_answer_in_words_does_not_count_as_exact(self):
+        from unittest import mock
+
+        def fake(session, text):
+            if text == "How many metres are in 2.5 km?":
+                return _FakeSolution(True, "2.5 kilometres = 2500 metres")
+            return _FakeSolution(False, "refused: names no carrier")
+
+        with mock.patch("glm_universal.runtime.router.ask_routed", fake):
+            report = dp.control_report()
+        assert report["answered_ids"] == ["S3"]
+        assert report["exact"] == 0
+        assert report["solvable_exact"] == 0

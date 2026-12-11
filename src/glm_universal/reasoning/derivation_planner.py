@@ -24,7 +24,9 @@ the arithmetic is Fraction arithmetic, and the answer is rendered by
 
 *Last altered 11 December 2026 (the reading I3's control asks for:
 :func:`control_report` asks the same thirty questions of the machine without
-this planner, through the path a user reaches).*
+this planner, through the path a user reaches; :func:`_shows_key` counts the
+key's text only as a whole word, so a unit spelled out in words no longer
+matches by accident).*
 """
 
 from __future__ import annotations
@@ -800,6 +802,28 @@ def declared_report() -> Dict[str, object]:
     }
 
 
+def _shows_key(text: str, expected: str) -> bool:
+    """Whether the key's own text appears in an answer, as a whole word.
+
+    A plain substring test is too loose: the key's ``2500 m`` sits inside
+    ``2500 metres``, so a unit written out in words would count as the key's
+    text by accident.  A match therefore needs a word edge on each side -- the
+    character before it and the character after it are not letters or digits.
+    ``12500 m`` does not count either, for the same reason.
+    """
+    if not expected:
+        return False
+    start = text.find(expected)
+    while start != -1:
+        end = start + len(expected)
+        before = text[start - 1] if start else " "
+        after = text[end] if end < len(text) else " "
+        if not before.isalnum() and not after.isalnum():
+            return True
+        start = text.find(expected, start + 1)
+    return False
+
+
 def control_report() -> Dict[str, object]:
     """I3's control: the thirty questions asked of the machine without the planner.
 
@@ -807,8 +831,8 @@ def control_report() -> Dict[str, object]:
     path a user reaches, and nothing here calls :func:`plan_task` or
     :func:`plan_declared`, so the reading is what the machine says with no
     derivation planner.  ``holds_key`` is the strict reading -- the task's
-    expected text appears in the answer -- and the reading a value given in
-    other words needs is a hand judgement, kept in
+    expected text appears in the answer as a whole word -- and the reading a
+    value given in other words needs is a hand judgement, kept in
     ``studies/GENERALIZATION_LAYER_STUDY.md`` §8 beside the quoted answers.
     """
     from ..runtime.router import ask_routed
@@ -825,7 +849,7 @@ def control_report() -> Dict[str, object]:
         rows.append({"task": task.id, "kind": task.kind,
                      "question": task.question, "answered": answered,
                      "text": text, "expected": task.expected,
-                     "holds_key": answered and task.expected in text})
+                     "holds_key": answered and _shows_key(text, task.expected)})
     answered_rows = [row for row in rows if row["answered"]]
     solvable = [row for row in rows if row["kind"] == "solvable"]
     controls = [row for row in rows if row["kind"] != "solvable"]

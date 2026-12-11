@@ -6,7 +6,7 @@
 
 **Verdict.** It gives answers it composes rather than looks up: a typed plan reads the premises, checks four preconditions in a declared order, then computes exactly or refuses at the first that fails; a reader looks at one row and reads the steps that produced it. All three declared marks held: 6 of 6 solvable tasks answered with the key's own answer, 0 confident wrong answers, and 24 of 24 controls refused at their own first precondition with the witness the task names; the plan fails at that precondition and at no other. A derivation the caller declares now reaches the same planner, so an answer is composed from premises the caller writes and not only from the thirty stored tasks: the six solvable tasks re-declared answer with the key's text, the twenty-four controls re-declared are refused at their own first precondition, a changed premise moves the answer, and a malformed declaration is refused by name. It is `tool plan`, and every value on the path is an exact rational.
 
-**Deciding figure.** 6 of 6 solvable exact, 0 wrong answers, 24 of 24 controls refused at their own first precondition, 3 of 3 marks, 6 of 6 marks with the declared path, and 32 tests.
+**Deciding figure.** 6 of 6 solvable exact, 0 wrong answers, 24 of 24 controls refused at their own first precondition, 3 of 3 marks, 6 of 6 marks with the declared path, and 34 tests.
 
 **Recomputed by.** `glm_universal.reasoning.derivation_planner.planner_report`
 
@@ -167,10 +167,11 @@ preconditions of the plan are untouched, and their order with them.
 One definition was removed, not added: the mass-fraction computation now has a
 single definition, `_fraction_share`, reached both by a task of the key and by
 a declared one (D21). No float is built anywhere (D7), and
-`tests/test_derivation_planner.py` counts 32 tests, eleven of them for the
-declared path and one for the control of
+`tests/test_derivation_planner.py` counts 34 tests, eleven of them for the
+declared path and three for the control of
 `GENERALIZATION_LAYER_STUDY.md` §8, which asks the same thirty questions of
-the machine with this planner left out.
+the machine with this planner left out and counts the key's text only as a
+whole word.
 
 ```bash
 PYTHONPATH=src python3 src/GLM.py -q "derive distance=150 m; time=30 s at what is its speed"

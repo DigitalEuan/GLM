@@ -1,5 +1,31 @@
 # Whiteboard — the round in progress
 
+## P5, the world's table beside the machine's (11 December 2026)
+
+The roadmap's next open package is P5, external-ground-truth validation. Its
+words: records with a source, a read date, a unit and an exactness status,
+compared with the machine's own values, and a discrepancy report that never
+overwrites the exact register.
+
+**Declared before the module existed** (`EXTERNAL_TRUTH_STUDY.md` §2): five
+marks over 41 records — every record complete, the seven SI defining constants
+right on value and dimension, all 30 standard atomic weights classified with an
+out-of-interval digit named, the four physics identities on their SI derived
+unit, and the report writing nothing, stated as a sha256 match.
+
+**Measured.** All five held: 41 of 41 complete, 7 of 7 constants, 30 of 30
+weights (20 supported, 10 source-dependent, 0 inconsistent), 4 of 4
+identities, 4 of 4 files unchanged. 88 register weights have no record and are
+named as the fourth class. 11 tests pass.
+
+**The control's check, tightened first.** `2500 metres` no longer counts as
+the key's `2500 m`, so the I3 control's exact count falls to 0 of 30 and the
+planner's help rises to 6 solvable tasks against 0. The planner's marks do not
+move.
+
+P6 and P7 stay open: P6 a sandbox by the item's own instruction, P7 waiting on
+provenance.
+
 ## The control the roadmap item was waiting for (11 December 2026)
 
 `GENERALIZATION_LAYER_STUDY` declared I3 against a control before any planner
@@ -12,13 +38,17 @@ count of tasks: how many of the 30 are answered, how many of the 6 solvable
 are exact, how many confident wrong answers there are, and how many of the 24
 controls are refused at their own first precondition.
 
-**Measured.** 2 of 30 answered, 28 refused. S3 exact (`2500 metres`, by the SI
-prefix definitions); S1 `6 km/h` where the key says `6 m/s` — 1 confident
-wrong answer. All 24 controls refused, none at its own first precondition:
+**Measured.** 2 of 30 answered, 28 refused, 0 exact. S3 gives the key's number
+(`2500 metres`, by the SI prefix definitions) with the unit spelled out in
+words; S1 `6 km/h` where the key says `6 m/s` — 1 confident wrong answer. All 24 controls refused, none at its own first precondition:
 the words are "names no carrier in any enabled domain" and "was not
 recognised as any of". The planner's marks are unchanged at 6 of 6, 0 wrong,
-24 of 24, so the help is 5 solvable tasks exact, 24 typed refusals and one
+24 of 24, so the help is 6 solvable tasks exact, 24 typed refusals and one
 fewer confident wrong answer. I3 is met.
+
+**The check, tightened.** The first count treated the key's text as a
+substring, and `2500 m` sits inside `2500 metres`. It now needs a word edge on
+each side, so S3 is not exact and the control's exact count is 0 of 30.
 
 **A correction about the data, recorded.** §4 of the study expected the
 control to answer none of the six solvable tasks. It answers two. The words

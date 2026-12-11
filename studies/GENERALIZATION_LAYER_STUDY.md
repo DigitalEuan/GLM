@@ -114,11 +114,11 @@ Nothing here claims the planner is correct. L1 to L3 are claims about the **decl
 * The declared task set: [`src/glm_universal/reasoning/derivation_tasks.py`](../src/glm_universal/reasoning/derivation_tasks.py) — 30 tasks, six of each kind, with their answer key and their first unmet precondition.
 * Its tests: [`src/glm_universal/tests/test_derivation_tasks.py`](../src/glm_universal/tests/test_derivation_tasks.py) — 12 tests, including that the set holds and that every numeric premise is an exact rational.
 * The planner and the control's reading: [`src/glm_universal/reasoning/derivation_planner.py`](../src/glm_universal/reasoning/derivation_planner.py) — `planner_report()` for the plan, `control_report()` for the same thirty questions asked of the machine without it.
-* Its tests: [`src/glm_universal/tests/test_derivation_planner.py`](../src/glm_universal/tests/test_derivation_planner.py) — 32 tests, one of them over the control's thirty questions.
+* Its tests: [`src/glm_universal/tests/test_derivation_planner.py`](../src/glm_universal/tests/test_derivation_planner.py) — 34 tests, three of them over the control's thirty questions and its exactness check.
 
 ## 8. The measurement
 
-*Last altered 11 December 2026 (the reading is taken: the plan and the control on the same thirty questions).*
+*Last altered 11 December 2026 (the reading is taken: the plan and the control on the same thirty questions, with the exactness check made a whole-word test).*
 
 Both readings use the same thirty frozen questions, which have not moved since
 9 December. The plan's reading is §3's figure over the key, recomputed by
@@ -131,8 +131,8 @@ The two readings, as counts of tasks:
 
 | mark | reading | outcome |
 |---|---|---|
-| I1 | the round's own tests over the declared set | met — the set's 12 tests and the planner's 32 tests pass |
-| I3 | the figure against the control | met — with the planner 6 of 6 solvable exact, 0 confident wrong answers, 24 of 24 controls refused at their own first precondition; without it 2 of 30 answered, 1 of 6 solvable exact, 1 confident wrong answer, 0 of 24 controls refused at their own first precondition |
+| I1 | the round's own tests over the declared set | met — the set's 12 tests and the planner's 34 tests pass |
+| I3 | the figure against the control | met — with the planner 6 of 6 solvable exact, 0 confident wrong answers, 24 of 24 controls refused at their own first precondition; without it 2 of 30 answered, 0 of 6 solvable exact, 1 confident wrong answer, 0 of 24 controls refused at their own first precondition |
 | I2 | the Lean obligations of §5 | not read — this workspace has no Lean toolchain, so the file and the owner's build record are the gate |
 | I4 | no regression | not read here — the round's own gates are recorded in `DERIVATION_PLANNER_STUDY.md`, and the package's whole suite is hours on this workspace |
 
@@ -145,7 +145,7 @@ The two answers it gave:
 | task | what it answered | reading |
 |---|---|---|
 | S1 | `150 / 25 = 6 km/h [exact, by the school form average-speed: distance / time]` | the value is the key's 6, the unit is not: the key says 6 m/s. A confident wrong answer |
-| S3 | `2.5 kilometres = 2500 metres -- 1 kilometre = 1000 metre (exact by the SI prefix definitions) and 1 metre = 1 metre (the SI base unit)` | exact: it holds the key's 2500 m, with the unit spelled out |
+| S3 | `2.5 kilometres = 2500 metres -- 1 kilometre = 1000 metre (exact by the SI prefix definitions) and 1 metre = 1 metre (the SI base unit)` | the value is the key's 2500 m, the text is not: the unit is spelled out in words, so the key's `2500 m` is not in the answer |
 
 The twenty-eight refusals, by their own words:
 
@@ -156,10 +156,26 @@ The twenty-eight refusals, by their own words:
 | L1, L2 | `refused: UNKNOWN_STEP: the planner does not answer ... (no frame read the question)` |
 | L3 | `unsolved: verify: unknown concept 'How'; did you mean ['ho', 'hot', 'bo', 'bw', 'co']?` |
 
-The count: 2 of 30 answered, 28 of 30 refused. Of the six solvable tasks,
-1 is exact and 1 is wrong in its unit, and 4 are refused. Of the twenty-four
-controls, all 24 are refused and none is answered, so the control gives no
-confident wrong answer on any control and no wrong answer on any control.
+The count: 2 of 30 answered, 28 of 30 refused, and 0 exact. Of the six
+solvable tasks none is exact: one is wrong in its unit (S1), one gives the
+key's number under a unit spelled out in words (S3), and four are refused. Of
+the twenty-four controls, all 24 are refused and none is answered, so the
+control gives no confident wrong answer on any control and no wrong answer on
+any control.
+
+### The exactness check, tightened
+
+The first reading counted the key's text wherever it appeared in the answer,
+and a substring test is too loose: the key's `2500 m` sits inside
+`2500 metres`, so S3 counted as exact although its unit is written in words.
+The check now needs a word edge on each side of the match
+(`derivation_planner._shows_key`), so `2500 metres` and `12500 m` both fail
+and only the key's own `2500 m` counts. Re-taken with it, the control has 0
+exact answers of 30: S3 gives the key's number and not the key's text, and S1
+gives a different unit. The planner's marks do not move, because its six
+answers are written `6 m/s`, `8 g/cm^3`, `2500 m`, `1.6 m`, `18 g/mol` and
+`8/9` and each is the key's text whole. So the help measured against the
+control is larger, not smaller: 6 solvable tasks exact against 0.
 
 What it does not give is the refusal the bar asks for. None of the 24
 controls is refused at its own first precondition: no refusal names the
@@ -175,8 +191,8 @@ confident wrong answer, and every control refused at its own first
 precondition with the witness named. Without it, the machine answers 2 of the
 thirty and refuses the rest without a reason that names a precondition.
 
-So the help is measured, and it is a count against the control: 5 more of the
-6 solvable tasks exact (6 against 1), 24 more controls refused at their own
+So the help is measured, and it is a count against the control: 6 more of the
+6 solvable tasks exact (6 against 0), 24 more controls refused at their own
 first precondition (24 against 0), and one fewer confident wrong answer (0
 against 1). S1 is the one confident wrong answer the control gives, and the
 planner does not: it answers 6 m/s.

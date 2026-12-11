@@ -8,7 +8,7 @@
 
 controls: []
 deciding_figure: 6 of 6 solvable exact, 0 wrong answers, 24 of 24 controls refused at their own first
-  precondition, 3 of 3 marks, 6 of 6 marks with the declared path, and 32 tests.
+  precondition, 3 of 3 marks, 6 of 6 marks with the declared path, and 34 tests.
 directives:
 - D7
 - D21

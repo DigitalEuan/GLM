@@ -187,6 +187,48 @@ as everything else: only the open phase is state.
 
 ---
 
+## Phase 203 — the roadmap package P5: the world's table beside the machine's
+
+The control of Phase 202 turned a loose exactness test into a whole-word one,
+so `2500 metres` no longer counted as the key's `2500 m`. Then the next open
+package of the same roadmap was taken: **P5, external-ground-truth validation**.
+P0 to P4 are absorbed, so P5 is the first the item leaves open.
+
+P5's words: records with a source, a retrieval date, a unit and an exactness
+status, compared against the machine's own values, producing a discrepancy
+report that separates four classes, and **never overwriting the exact
+register**. `reasoning.external_truth` is that layer: 41 records in three
+domains, all read from files the tree already holds.
+
+* **SI, 7 records.** The defining constants of the 2019 SI, read from the
+  BIPM's 9th edition and compared with `semantics.reference.SI_DEFINING_CONSTANTS`
+  on the exact `Fraction` and on the ten-axis dimension. 7 of 7 agree.
+* **Chemistry, 30 records.** The standard atomic weights the tree transcribes
+  in `reasoning.intervals.IUPAC_WEIGHTS`, compared with the chemistry
+  register's `atomic_weight_u`. 30 classified: 20 supported, 10 source-dependent
+  (the interval weights), 0 inconsistent. Three register digits — Li, O, Br —
+  sit just outside the interval and inside the register's own stated precision,
+  and the report says so per row rather than calling them equal.
+* **Physics, 4 records.** Four identities — speed, force, energy, pressure —
+  combined from the register's own exponent vectors and checked against the SI
+  derived unit each must give.
+* **The fourth class, named not hidden.** 88 of the register's 118 weights have
+  no record at all: internally consistent, externally unvalidated.
+
+The five marks were declared in `studies/EXTERNAL_TRUTH_STUDY.md` §2 before the
+module existed, and all five held: 41 of 41 records complete, 7 of 7 constants
+agreeing, 30 of 30 weights classified, 4 of 4 identities right, and 4 of 4
+files byte-identical across a run — the last one the item's "no silent
+overwrite", stated as a sha256 match rather than a promise. 11 tests pass; no
+mark was moved to make one hold, and no register digit was changed.
+
+What it does not do: it fetches no second copy of the chemistry table into the
+tree (the transcription was compared with the published table and the limit is
+named), it validates no fact the machine does not already hold, and it settles
+no disputed value — it names the class and stops. P6 and P7 remain open: the
+roadmap keeps P6 a sandbox by its own instruction, and P7 waits on provenance
+for the cells that remain unresolved.
+
 ## Phase 202 — the control the roadmap item was still waiting for
 
 The roadmap study `GENERALIZATION_LAYER_STUDY` declared its I3 mark against a
@@ -197,9 +239,10 @@ unmeasured. This round takes it.
 
 `reasoning.derivation_planner.control_report` asks each of the thirty through
 `runtime.router.ask_routed` — the path a user reaches — and never calls the
-planner. The reading: 2 of 30 answered, 28 refused. S3 answers exactly
-(`2500 metres`, by the SI prefix definitions) and S1 answers `6 km/h` where
-the key says `6 m/s`, so the control gives 1 confident wrong answer. S2, S4,
+planner. The reading: 2 of 30 answered, 28 refused. S3 gives the key's number
+with the unit spelled out in words (`2500 metres`) and S1 answers `6 km/h`
+where the key says `6 m/s`, so the control gives 1 confident wrong answer and
+no exact answer. S2, S4,
 S5 and S6 are refused. All 24 controls are refused, and none at its own first
 precondition: the refusals say a question "names no carrier in any enabled
 domain" or "was not recognised as any of" the query kinds, so an unmeasured
@@ -208,16 +251,22 @@ volume and a wrong law come back in the same words.
 Against that, the planner's declared marks are unchanged: 6 of 6 solvable
 exact, 0 confident wrong answers, 24 of 24 controls refused at their own first
 precondition with the witness named. The help is therefore a count against the
-control — 5 more solvable tasks exact, 24 more typed refusals, one fewer
-confident wrong answer — and I3 is met. I2 stays with the owner's Lean build
+control — 6 more solvable tasks exact, 24 more typed refusals, one fewer
+confident wrong answer — and I3 is met.
+
+The exactness check was tightened after the first reading: the key's text is
+now counted only as a whole word, so `2500 metres` no longer matches the key's
+`2500 m` and the control's exact count is 0 of 30. The planner's answers are
+written as the key writes them, so none of its marks moves. I2 stays with the owner's Lean build
 and I4 with a whole-suite run this workspace does not do.
 
 One prediction was corrected against the data and recorded: §4 of the study
 expected the control to answer none of the six solvable tasks, and it answers
 two. The words are kept as written and the correction is beside them. The
-reading is `studies/GENERALIZATION_LAYER_STUDY.md` §8, and one test in
-`tests/test_derivation_planner.py` holds the control's shape: thirty
-questions asked, and what comes back counted.
+reading is `studies/GENERALIZATION_LAYER_STUDY.md` §8, and three tests in
+`tests/test_derivation_planner.py` hold the control's shape: thirty
+questions asked, what comes back counted, and the key's text counted only as
+a whole word.
 
 ## Phase 201 — a derivation the caller declares
 
