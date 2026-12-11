@@ -1,0 +1,12 @@
+{
+  "rows": 1000,
+  "score": 22.205663765882246,
+  "certificate_rows": 34,
+  "expected_export_rows": 34,
+  "closure_changes": 0,
+  "max_state_side_error": 3.552713678800501e-15,
+  "baseline_repeat_changed_rows": 0,
+  "n692_final_side": 26.799583446309523,
+  "main_gadgets_sha256": "7e6dd608a2724c29d987d45bbe1eeebf719347bc34da1c6a3ea6e2eec40de3ce",
+  "status": "VERIFIED"
+}

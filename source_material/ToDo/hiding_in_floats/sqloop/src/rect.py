@@ -11,11 +11,12 @@ import numpy as np
 from scipy.optimize import linprog
 from scipy.sparse import coo_matrix
 
-sys.path.insert(1, os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(1, HERE)
+sys.path.insert(0, os.path.join(ROOT, "vendor", "packbody"))
 import paths
 from packbody.geometry import SQ2, corners, face_normals, inflation, near_pairs
-
-HERE = os.path.dirname(os.path.abspath(__file__))
 
 
 def normalise(z, w, h):
