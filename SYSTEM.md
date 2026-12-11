@@ -12,6 +12,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 11 December 2026 (the four register facts: four rows in `reasoning/science_facts`, read by the planner's `science-fact` frame, two of them from a register the tree already held, so 19 of the forty answer as supplied and 20 as read, 0 wrong — `studies/SCHOOL_FACTS_STUDY.md`).*
+
 *Last altered 11 December 2026 (the school forms: fourteen declared shapes read by the planner's `school` frame, so a school question of those shapes answers on the ordinary path; and `tool school` asking the owner's forty twice — 15 answered as supplied, 16 as read, 0 wrong in either pass — `studies/SCHOOL_FORTY_STUDY.md`).*
 
 *Last altered 31 October 2026 (repository check: every command run from the repository root with `PYTHONPATH=src`; 22 directives, live verdict 22 of 22; rows for the intake, the study manifests, the study index and links, the Lean static check and the two owner-run scripts; the rows re-measured on the rebuilt modules, and the absorbed wheels; later the same day the new wheels staged until the owner's Lean build, and the intake rows: Lean written / Lean verified, the build record, staged code; then the new wheels installed provisionally by the owner's decision).*
@@ -33,15 +35,25 @@ base-2 logarithm, a multiset permutation, a modulus, a circle's area and a right
 triangle's sine -- and the typed planner's `school` frame reads them, so a
 question of those shapes is answered on the ordinary path
 (`GLM.py -q "what is 25% of 160"` gives 40). `tool school` asks the owner's
-forty supplied questions twice, as supplied and as the machine reads them: 15
-answered as supplied, 16 as read, 0 confidently wrong in either pass, and the 25
-remaining refusals each with what it needs -- 7 operations, 4 register facts and
-14 walls.  Each law those forms use is declared once, in
+forty supplied questions twice, as supplied and as the machine reads them: 19
+answered as supplied, 20 as read, 0 confidently wrong in either pass, and the 21
+remaining refusals each with what it needs -- 7 operations and 14 walls.  Each law those forms use is declared once, in
 `reasoning/physics_laws`, and read from there by the typed planner too; and a
 form answers only when it consumes the whole question, so a word it does not
 read refuses the question and is named in the refusal. That record is the list [`STATUS.md`](STATUS.md) §2.1 item 12 works
 from, and [`studies/SCHOOL_FORTY_STUDY.md`](studies/SCHOOL_FORTY_STUDY.md) is its
 study.
+
+**The science facts (11 December 2026).** Four register facts the forty asked
+for stand in `reasoning/science_facts` -- water's chemical symbol, the pH of
+pure water, the SI unit of force, and the particle that sets an element's
+atomic number -- and the planner's `science-fact` frame reads them.  Two of the
+four are read from a register the tree already kept (the molecule register's
+water row and the semantic lexicon's `measured_in` relation), so the value
+exists once; the other two are supplied rows that carry the condition they hold
+at.  A subject no row holds refuses and names the subject.  The supply is the
+intake item `school_facts`, and [`studies/SCHOOL_FACTS_STUDY.md`](studies/SCHOOL_FACTS_STUDY.md)
+is its study.
 
 *Split out of [`STATUS.md`](STATUS.md) in Phase 111, so that the status
 document can be a list of what is still to do. This file holds the present

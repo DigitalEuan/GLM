@@ -26,8 +26,12 @@ class TestTheList:
 
     def test_every_case_names_a_need_from_the_declared_list(self):
         assert all(c.need in sf.NEEDS for c in sf.CASES)
+        #  The four cases that were 'one fact away' answer since 11 December
+        #  2026, so their declared need is the operation they were refused for
+        #  and no case is declared a fact away any more.
         assert [c.need for c in sf.CASES][:6] == [
-            "fact", "wall", "wall", "wall", "fact", "operation"]
+            "operation", "wall", "wall", "wall", "operation", "operation"]
+        assert "fact" not in [c.need for c in sf.CASES]
 
     def test_every_case_says_what_it_would_require(self):
         assert all(c.why.strip() for c in sf.CASES)
@@ -47,7 +51,7 @@ class TestTheList:
 
     def test_the_declared_right_keys_are_cases(self):
         keys = {c.key for c in sf.CASES}
-        assert len(sf.RIGHT_KEYS) == 15 and len(sf.RIGHT_KEYS_READ) == 16
+        assert len(sf.RIGHT_KEYS) == 19 and len(sf.RIGHT_KEYS_READ) == 20
         assert set(sf.RIGHT_KEYS) <= keys and set(sf.RIGHT_KEYS_READ) <= keys
 
     def test_the_reading_presentation_is_declared_for_every_case(self):

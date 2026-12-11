@@ -284,7 +284,7 @@ items:
     stage: ready
     studies: [SCHOOL_FORTY_STUDY]
     read: "SCHOOL_FORTY_STUDY.md §3-§4"
-    next: "Supply the four facts (water's formula, pure water's pH, the newton, the proton) and the seven operations (like terms, a derivative, an integral, a limit, a projectile's exact sine, a photon's declared rounding) in the list's own order, re-running the forty after each supply through `tool school`; the fourteen walls stay named. Fourteen forms are already read (15 answered as supplied, 16 as read, 0 wrong), each law declared once and each form answering only the whole question."
+    next: "Supply the seven operations (like terms, a derivative, an integral, a limit, a projectile's exact sine, a photon's declared rounding) in the list's own order, re-running the forty after each supply through `tool school`; the fourteen walls stay named. Fourteen forms are read, each law declared once, each form answering only the whole question, and the four facts are supplied (`studies/SCHOOL_FACTS_STUDY.md`), so 19 of the 40 answer as supplied and 20 as read with 0 wrong."
 
 waiting:
 

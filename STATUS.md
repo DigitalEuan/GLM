@@ -13,6 +13,11 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 11 December 2026 (the four register facts: supplied through
+intake as `school_facts`, two of them read from a register the tree already
+held, so 19 of the 40 answer as supplied and 20 as read, 0 wrong, and no
+refusal is a fact away; `studies/SCHOOL_FACTS_STUDY.md`).*
+
 *Last altered 11 December 2026 (the owner's remark that the school round passed
 while the GLM could not answer: the fault was the wiring and the presentation,
 not the capability. Fourteen school forms are now declared and read by the
@@ -974,16 +979,19 @@ that need deeper investigation and fixing/testing.
     they be worked through and kept. The first round answered 1 and the owner
     answered it: that is not missing capability but missing wiring. Fourteen
     school forms now stand in `reasoning/school_forms` and the planner reads
-    them,     so 15 of the 40 answer as supplied and 16 as the machine reads them,
+    them, so 19 of the 40 answer as supplied and 20 as the machine reads them,
     with 0 wrong in either pass
     ([`SCHOOL_FORTY_STUDY.md`](studies/SCHOOL_FORTY_STUDY.md) §3-§4). Two more
     faults the owner named are fixed: a speed and a force are now declared once
     in `reasoning/physics_laws` and read by both the planner and the forms, and
     a form answers only when it consumes the whole question — a word it does
-    not read refuses the question and is named in the refusal. Left: 4
-    register facts (water's formula, pure water's pH, the newton, the proton),
-    7 operations (like terms, a derivative, an integral, a limit, a projectile's
-    exact sine, a photon's declared rounding, and the quadratic's prose), and
+    not read refuses the question and is named in the refusal. The four
+    register facts (water's formula, pure water's pH, the newton, the proton)
+    are supplied through intake as `school_facts` and measured: two of them
+    were already held by the tree and are read from it
+    ([`SCHOOL_FACTS_STUDY.md`](studies/SCHOOL_FACTS_STUDY.md)). Left: 7
+    operations (like terms, a derivative, an integral, a limit, a projectile's
+    exact sine, a photon's declared rounding, and the quadratic's prose) and
     the 14 walls, which stay named.
 
 ### 2.2 Smaller follow-ups left by closed studies

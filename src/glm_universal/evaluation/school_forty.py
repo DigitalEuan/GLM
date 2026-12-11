@@ -106,26 +106,28 @@ CAUSES: Tuple[Tuple[str, str], ...] = (
 #: like ``FORM_MISSES``, it is a written record, not a reading of the run, so a
 #: case that starts answering right is a name missing here and not a pass.
 RIGHT_KEYS: Tuple[str, ...] = (
-    "school-06", "school-07", "school-08", "school-10", "school-12",
-    "school-21", "school-22", "school-23", "school-25", "school-26",
-    "school-27", "school-28", "school-35", "school-36", "school-38")
+    "school-01", "school-05", "school-06", "school-07", "school-08",
+    "school-10", "school-11", "school-12", "school-15", "school-21",
+    "school-22", "school-23", "school-25", "school-26", "school-27",
+    "school-28", "school-35", "school-36", "school-38")
 
 #: The cases the reading pass answers right, written down the same way.  It is
 #: one case longer than :data:`RIGHT_KEYS`: the quadratic's roots are read from
 #: the question once the words "the quadratic equation" are not in front of it.
 RIGHT_KEYS_READ: Tuple[str, ...] = (
-    "school-06", "school-07", "school-08", "school-10", "school-12",
-    "school-20", "school-21", "school-22", "school-23", "school-25",
-    "school-26", "school-27", "school-28", "school-35", "school-36",
-    "school-38")
+    "school-01", "school-05", "school-06", "school-07", "school-08",
+    "school-10", "school-11", "school-12", "school-15", "school-20",
+    "school-21", "school-22", "school-23", "school-25", "school-26",
+    "school-27", "school-28", "school-35", "school-36", "school-38")
 
 
 CASES: Tuple[SchoolItem, ...] = (
     # Easy -- science
     _c(1, "science", "easy", "What is the chemical symbol for water?",
-       "B) H2O", "h2o", need="fact",
-       why="`h2o` would be one entry in the molecule register, beside the "
-           "`ca_oh_2` the register already holds."),
+       "B) H2O", "h2o", need="operation",
+       why="answered: the molecule register holds water as `H2O` and the fact "
+           "sheet reads it there.  The first round's 'one fact away' was wrong "
+           "about this one -- the row was there and no frame read it."),
     _c(2, "science", "easy",
        "Which organelle is known as the powerhouse of a eukaryotic cell?",
        "C) Mitochondrion", "mitochondri", need="wall",
@@ -142,9 +144,9 @@ CASES: Tuple[SchoolItem, ...] = (
            "numbers, not of planets."),
     _c(5, "science", "easy",
        "What is the pH of pure water at 25 degrees Celsius?",
-       "C) 7", "7", need="fact",
-       why="a pH register with pure water at 7 and the scale's definition; the "
-           "tree holds no acidity at all."),
+       "C) 7", "7", need="operation",
+       why="answered: the fact sheet holds pure water's pH as 7 at 25 degrees "
+           "Celsius, supplied 11 December 2026 from this answer key."),
     # Easy -- mathematics
     _c(6, "mathematics", "easy", "Solve for x: 3x + 7 = 22",
        "B) 5", "x = 5", need="operation",
@@ -171,9 +173,9 @@ CASES: Tuple[SchoolItem, ...] = (
            "subtraction and one declared fact."),
     # Easy -- physics
     _c(11, "physics", "easy", "What is the SI unit of force?",
-       "C) Newton", "newton", need="fact",
-       why="one row joining force to the newton in the unit register the tree "
-           "already keeps for dimensions."),
+       "C) Newton", "newton", need="operation",
+       why="answered: the semantic lexicon already states force "
+           "`measured_in` newton, and the fact sheet reads that relation."),
     _c(12, "physics", "easy",
        "A car travels 120 km in 2 hours. What is its average speed?",
        "B) 60 km/h", "60", need="operation",
@@ -192,9 +194,9 @@ CASES: Tuple[SchoolItem, ...] = (
     # Medium -- science
     _c(15, "science", "medium",
        "Which subatomic particle determines the atomic number of an element?",
-       "C) Proton", "proton", need="fact",
-       why="the element register holds weights and symbols; one row saying "
-           "which particle counts would settle it."),
+       "C) Proton", "proton", need="operation",
+       why="answered: the fact sheet holds that the proton sets an element's "
+           "atomic number, supplied 11 December 2026 from this answer key."),
     _c(16, "science", "medium",
        "In human genetics, what is the genotype of an individual who is "
        "heterozygous for a trait?", "C) Aa", "heterozygous", need="wall",

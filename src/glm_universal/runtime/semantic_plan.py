@@ -996,6 +996,30 @@ def frame_school(t: str, g: Grounder) -> List[Plan]:
                  args=(form_id,) + tuple(values))]
 
 
+def frame_science_fact(t: str, g: Grounder) -> List[Plan]:
+    """A declared register fact (11 December 2026).
+
+    The four shapes of :mod:`glm_universal.reasoning.science_facts` -- a
+    substance's chemical symbol, a solution's pH, a quantity's SI unit, and
+    the particle that sets an element's atomic number.  Each shape is anchored
+    to the whole question, so a question that adds a word the shape does not
+    account for is not read here; a shape that matches a subject no row holds
+    plans a refusal that names the subject.
+    """
+    from ..reasoning import science_facts as facts
+    try:
+        got = facts.read(t)
+    except facts.FactRefusal as refusal:
+        return [Plan("science-fact", "compute", (),
+                     compute="science-fact-refusal", args=(str(refusal),))]
+    if got is None:
+        return []
+    fact_id, subject, condition = got
+    return [Plan("science-fact", "compute",
+                 (Slot("fact", fact_id, t, "fact-sheet"),),
+                 compute="science-fact", args=(fact_id, subject, condition))]
+
+
 def frame_prime(t: str, g: Grounder) -> List[Plan]:
     m = re.fullmatch(rf"(?:is|tell me whether|tell me if|check whether|"
                      rf"check if|whether)\s+(?:the number\s+)?({_NUMBER})\s+"
@@ -1600,6 +1624,7 @@ def frame_substrate(t: str, g: Grounder) -> List[Plan]:
 FRAMES: Tuple[Tuple[str, Frame], ...] = (
     ("arithmetic", frame_arithmetic),
     ("school", frame_school),
+    ("science-fact", frame_science_fact),
     ("prime", frame_prime),
     ("gcd-lcm", frame_gcd_lcm),
     ("certificate", frame_certificate),
@@ -1774,6 +1799,14 @@ def run_plan(session, plan: Plan) -> Outcome:
                                              *plan.args[1:])      # type: ignore[arg-type]
                 except sf.FormRefusal as refusal:
                     raise Refusal(str(refusal)) from None
+            elif plan.compute == "science-fact":
+                from ..reasoning import science_facts as facts
+                try:
+                    value, answer = facts.answer(*plan.args)  # type: ignore[arg-type]
+                except facts.FactRefusal as refusal:
+                    raise Refusal(str(refusal)) from None
+            elif plan.compute == "science-fact-refusal":
+                raise Refusal(str(plan.args[0]))
             elif plan.compute == "school-half":
                 form_id, left = plan.args          # type: ignore[misc]
                 raise Refusal(

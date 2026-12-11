@@ -6656,3 +6656,65 @@ items:
   next_step: supply the four facts and the twenty-one operations in the list's own order, re-running
     the forty after each supply; the fourteen walls stay named
   study: SCHOOL_FORTY_STUDY
+- id: school_facts
+  path: ToDo/school_facts.txt
+  kind: data
+  offers: 'the four register facts the owner''s forty school questions ask for: water''s chemical
+    symbol, pure water''s pH, force''s SI unit, and the particle that sets an atomic number, read
+    from the answer key of 40_questions.txt'
+  glm_gain:
+    gives: four declared register facts, each a row with its source and, where it has one, the condition
+      it holds at -- water's chemical symbol, pure water's pH, force's SI unit and the particle that
+      sets an element's atomic number -- read from the register the tree already keeps where it keeps
+      one, and supplied here where it does not
+    reaches: the answering path through the planner's `science-fact` frame, so `GLM.py -q "what is
+      the SI unit of force"` answers without a set or a tool
+    shows: four questions answered on the ordinary path, two of them from a register row the tree
+      already held, and a subject the rows do not hold refused with the subject named
+  disposition:
+    decision: helps
+    basis: 'studies/SCHOOL_FACTS_STUDY.md §8: of the forty, 19 answer as supplied and 20 as read against
+      15 and 16 before the supply, 0 wrong in either pass, and the four cases are the only ones that
+      move'
+    date: 11 December 2026
+  stage: tested
+  studies:
+  - SCHOOL_FACTS_STUDY
+  - SCHOOL_FORTY_STUDY
+  tests:
+  - tests/test_science_facts.py
+  - tests/test_school_forty.py
+  test_results:
+  - test: tests/test_science_facts.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 19 passed'
+    date: 11 December 2026
+    fingerprint: sha256:5bf312c11366462ff598d6d2ea182c3c9092e5c2fa23f322f9c2e62576d8b685
+  - test: tests/test_school_forty.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 24 passed'
+    date: 11 December 2026
+    fingerprint: sha256:5bf312c11366462ff598d6d2ea182c3c9092e5c2fa23f322f9c2e62576d8b685
+  - test: tests/test_science_facts.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 19 passed'
+    date: 11 December 2026
+    fingerprint: sha256:5bf312c11366462ff598d6d2ea182c3c9092e5c2fa23f322f9c2e62576d8b685
+  - test: tests/test_school_forty.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 24 passed'
+    date: 11 December 2026
+    fingerprint: sha256:5bf312c11366462ff598d6d2ea182c3c9092e5c2fa23f322f9c2e62576d8b685
+  glm_use:
+    command: .venv/bin/python src/GLM.py -q "what is the chemical symbol for water"
+    date: 11 December 2026
+    shows: 'water''s symbol answers on the ordinary path, read from the molecule register where the
+      tree already held it: H2O'
+    status: pass
+    output: 'ANSWER  the chemical symbol for water is H2O [declared fact: data_objects.molecules.MOLECULES
+      holds water as H2O]'
+  last_action: '11 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "what is the chemical
+    symbol for water" -- water''s symbol answers on the ordinary path, read from the molecule register
+    where the tree already held it: H2O'
+  next_step: fill in studies/SCHOOL_FACTS_STUDY.md (every TO WRITE) and fix its marks before any code;
+    then name the tests and `advance school_facts tested`

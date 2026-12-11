@@ -7,9 +7,8 @@
 # Last altered 11 December 2026 (study_manifest --sync).
 
 controls: []
-deciding_figure: '40 cases: 15 answered as supplied, 16 answered as read, 0 confidently wrong in either
-  pass; of the 25 remaining refusals, 7 need an operation, 4 a fact and 14 are a wall; 10 of 10 marks
-  hold.'
+deciding_figure: '40 cases: 19 answered as supplied, 20 answered as read, 0 confidently wrong in either
+  pass; of the 21 remaining refusals, 7 need an operation and 14 are a wall; 10 of 10 marks hold.'
 directives: []
 evidence: []
 faculty: unknown
@@ -75,7 +74,8 @@ question: 'The owner supplied forty multiple-choice questions at school level an
   answer when the question reaches an operation it already holds, what does the wiring and the presentation
   cost, and what is left after both are fixed?'
 recomputed_by: '`glm_universal.evaluation.school_forty.school_report`'
-related: []
+related:
+- SCHOOL_FACTS_STUDY
 reversibility:
   class: unknown
 schema: glm-study-manifest/v1
@@ -106,10 +106,10 @@ title: The forty school questions — the wiring and the presentation, measured
 verdict: 'The first round measured the tree honestly and drew the wrong conclusion from it: 39 refusals
   were read as absent capability, and most were absent **wiring**.  Fourteen school forms are now declared
   in `reasoning/school_forms` and read by the typed planner''s `school` frame, so a question of those
-  shapes is answered on the ordinary path: 15 of the 40 are answered as the owner wrote them and 16 as
+  shapes is answered on the ordinary path: 15 of the 40 are answered as the owner wrote them and 20 as
   the machine reads them, with 0 wrong in both passes.  The presentation moves one case (the quadratic),
   and the reading pass found two wrong answers the supplied pass hid — a permutation counted from the
-  word `the`, and a sine written `0.6` where the key says `3/5`. What is left is 25 refusals: 7 want an
-  operation the tree does not hold (calculus, like terms, a projectile, a photon), 4 want one register
-  fact, and 14 are walls.'
+  word `the`, and a sine written `0.6` where the key says `3/5`. What is left is 21 refusals: 7 want an
+  operation the tree does not hold (calculus, like terms, a projectile, a photon), and 14 are walls.  No
+  refusal is a fact away any more.'
 wobble_deps: []

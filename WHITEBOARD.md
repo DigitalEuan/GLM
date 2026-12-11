@@ -45,9 +45,18 @@ consumes the whole question, and a leftover word refuses the question and is
 named. The counts did not move: 15 answered as supplied, 16 as read, 0 wrong,
 10 of 10 marks.
 
-**Deciding figure.** 40 cases, 15 answered as supplied and 16 as read, 0 wrong
-in either pass, 7 operations and 4 facts and 14 walls left, 10 of 10 marks, 60
-tests, and 39 seconds to ask all forty twice.
+**Verdict (the four register facts).** The four facts the forty asked for are
+supplied through intake as `school_facts`, and the supply was read before it was
+written: water's formula is already the molecule register's row and force's unit
+is already the semantic lexicon's `measured_in` relation, so those two are read
+and not copied.  The other two -- pure water's pH at 25 degrees Celsius, and the
+proton as the particle that sets an atomic number -- are declared rows.  Of the
+forty, 19 answer as supplied and 20 as read, 0 wrong, and the four cases are the
+only ones that move.  The seven operations and the fourteen walls stay named.
+
+**Deciding figure.** 40 cases, 19 answered as supplied and 20 as read, 0 wrong
+in either pass, 7 operations and 14 walls left, 0 fact away, 10 of 10 marks, 79
+tests, and 23 seconds to ask all forty twice.
 
 **Recomputed by.** `glm_universal.evaluation.school_forty.school_report`
 
