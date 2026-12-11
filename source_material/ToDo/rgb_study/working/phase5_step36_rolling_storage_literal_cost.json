@@ -1,0 +1,3366 @@
+{
+  "format": "C3R5-STEP36-ROLLING-STORAGE-LITERAL-COST-JSON",
+  "method": {
+    "real_sources_only": true,
+    "checkpoint_denominator": 8,
+    "candidate_limit": 256,
+    "block_protocol": "prefix frozen before each half-open block; no within-block updates",
+    "storage_contract": {
+      "raw_address": "3 bytes per packed RGB address",
+      "candidate_hit": "1 rank byte",
+      "minimum_literal_view": "3 literal bytes on miss; escape marker excluded",
+      "explicit_token_view": "1 escape byte plus 3 literal bytes on miss",
+      "metadata_separate": true
+    },
+    "stream_boundaries": "channels, rows, and rasters never joined"
+  },
+  "domains": [
+    {
+      "domain": "image_rgb",
+      "source": "/home/ubuntu/upload/search_images/I9dd8sfomTrE.jpg",
+      "source_sha256": "eed71704e646db0a39bce93da85540cc8e6e381296f57b655ef1ce192ede62ef",
+      "replay_hash": "a05a0629bd0f40c087d9062c515422953cbd6e2e0d0a9de03ecb15e8eb406279",
+      "mapping_roundtrip": true,
+      "sample": {
+        "width": 256,
+        "height": 170
+      },
+      "stream_count": 1,
+      "total_sites": 43520,
+      "raw_exact_storage_bytes": 130560,
+      "rolling_blocks": [
+        {
+          "checkpoint": {
+            "numerator": 1,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 2,
+            "denominator": 8
+          },
+          "streams_evaluated": 1,
+          "methods": {
+            "relation": {
+              "transitions": 5440,
+              "raw_address_payload_bytes": 16320,
+              "rank_token_bytes": 0,
+              "literal_payload_bytes_minimum_view": 16320,
+              "explicit_escape_literal_bytes": 21760,
+              "encoded_payload_bytes_minimum_view": 16320,
+              "encoded_payload_bytes_explicit_token_view": 21760,
+              "minimum_view_payload_delta_vs_raw_bytes": 0,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -5440,
+              "candidate_hits": {
+                "numerator": 0,
+                "denominator": 5440
+              },
+              "literal_or_escape": {
+                "numerator": 5440,
+                "denominator": 5440
+              },
+              "weighted_rank": {
+                "numerator": 0,
+                "denominator": 0
+              }
+            },
+            "global_frequency": {
+              "transitions": 5440,
+              "raw_address_payload_bytes": 16320,
+              "rank_token_bytes": 13,
+              "literal_payload_bytes_minimum_view": 16281,
+              "explicit_escape_literal_bytes": 21708,
+              "encoded_payload_bytes_minimum_view": 16294,
+              "encoded_payload_bytes_explicit_token_view": 21721,
+              "minimum_view_payload_delta_vs_raw_bytes": 26,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -5401,
+              "candidate_hits": {
+                "numerator": 13,
+                "denominator": 5440
+              },
+              "literal_or_escape": {
+                "numerator": 5427,
+                "denominator": 5440
+              },
+              "weighted_rank": {
+                "numerator": 1226,
+                "denominator": 13
+              }
+            }
+          },
+          "metadata": {
+            "training_unique_address_count": 5378,
+            "training_predecessor_context_count": 5377,
+            "training_relation_edge_type_count": 5439,
+            "global_frequency_table_bytes": 37646,
+            "relation_table_bytes": 54390
+          }
+        },
+        {
+          "checkpoint": {
+            "numerator": 2,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 3,
+            "denominator": 8
+          },
+          "streams_evaluated": 1,
+          "methods": {
+            "relation": {
+              "transitions": 5440,
+              "raw_address_payload_bytes": 16320,
+              "rank_token_bytes": 2,
+              "literal_payload_bytes_minimum_view": 16314,
+              "explicit_escape_literal_bytes": 21752,
+              "encoded_payload_bytes_minimum_view": 16316,
+              "encoded_payload_bytes_explicit_token_view": 21754,
+              "minimum_view_payload_delta_vs_raw_bytes": 4,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -5434,
+              "candidate_hits": {
+                "numerator": 2,
+                "denominator": 5440
+              },
+              "literal_or_escape": {
+                "numerator": 5438,
+                "denominator": 5440
+              },
+              "weighted_rank": {
+                "numerator": 2,
+                "denominator": 2
+              }
+            },
+            "global_frequency": {
+              "transitions": 5440,
+              "raw_address_payload_bytes": 16320,
+              "rank_token_bytes": 33,
+              "literal_payload_bytes_minimum_view": 16221,
+              "explicit_escape_literal_bytes": 21628,
+              "encoded_payload_bytes_minimum_view": 16254,
+              "encoded_payload_bytes_explicit_token_view": 21661,
+              "minimum_view_payload_delta_vs_raw_bytes": 66,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -5341,
+              "candidate_hits": {
+                "numerator": 33,
+                "denominator": 5440
+              },
+              "literal_or_escape": {
+                "numerator": 5407,
+                "denominator": 5440
+              },
+              "weighted_rank": {
+                "numerator": 3781,
+                "denominator": 33
+              }
+            }
+          },
+          "metadata": {
+            "training_unique_address_count": 10698,
+            "training_predecessor_context_count": 10697,
+            "training_relation_edge_type_count": 10878,
+            "global_frequency_table_bytes": 74886,
+            "relation_table_bytes": 108780
+          }
+        },
+        {
+          "checkpoint": {
+            "numerator": 3,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 4,
+            "denominator": 8
+          },
+          "streams_evaluated": 1,
+          "methods": {
+            "relation": {
+              "transitions": 5440,
+              "raw_address_payload_bytes": 16320,
+              "rank_token_bytes": 0,
+              "literal_payload_bytes_minimum_view": 16320,
+              "explicit_escape_literal_bytes": 21760,
+              "encoded_payload_bytes_minimum_view": 16320,
+              "encoded_payload_bytes_explicit_token_view": 21760,
+              "minimum_view_payload_delta_vs_raw_bytes": 0,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -5440,
+              "candidate_hits": {
+                "numerator": 0,
+                "denominator": 5440
+              },
+              "literal_or_escape": {
+                "numerator": 5440,
+                "denominator": 5440
+              },
+              "weighted_rank": {
+                "numerator": 0,
+                "denominator": 0
+              }
+            },
+            "global_frequency": {
+              "transitions": 5440,
+              "raw_address_payload_bytes": 16320,
+              "rank_token_bytes": 28,
+              "literal_payload_bytes_minimum_view": 16236,
+              "explicit_escape_literal_bytes": 21648,
+              "encoded_payload_bytes_minimum_view": 16264,
+              "encoded_payload_bytes_explicit_token_view": 21676,
+              "minimum_view_payload_delta_vs_raw_bytes": 56,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -5356,
+              "candidate_hits": {
+                "numerator": 28,
+                "denominator": 5440
+              },
+              "literal_or_escape": {
+                "numerator": 5412,
+                "denominator": 5440
+              },
+              "weighted_rank": {
+                "numerator": 2010,
+                "denominator": 28
+              }
+            }
+          },
+          "metadata": {
+            "training_unique_address_count": 15964,
+            "training_predecessor_context_count": 15963,
+            "training_relation_edge_type_count": 16316,
+            "global_frequency_table_bytes": 111748,
+            "relation_table_bytes": 163160
+          }
+        },
+        {
+          "checkpoint": {
+            "numerator": 4,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 5,
+            "denominator": 8
+          },
+          "streams_evaluated": 1,
+          "methods": {
+            "relation": {
+              "transitions": 5440,
+              "raw_address_payload_bytes": 16320,
+              "rank_token_bytes": 0,
+              "literal_payload_bytes_minimum_view": 16320,
+              "explicit_escape_literal_bytes": 21760,
+              "encoded_payload_bytes_minimum_view": 16320,
+              "encoded_payload_bytes_explicit_token_view": 21760,
+              "minimum_view_payload_delta_vs_raw_bytes": 0,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -5440,
+              "candidate_hits": {
+                "numerator": 0,
+                "denominator": 5440
+              },
+              "literal_or_escape": {
+                "numerator": 5440,
+                "denominator": 5440
+              },
+              "weighted_rank": {
+                "numerator": 0,
+                "denominator": 0
+              }
+            },
+            "global_frequency": {
+              "transitions": 5440,
+              "raw_address_payload_bytes": 16320,
+              "rank_token_bytes": 45,
+              "literal_payload_bytes_minimum_view": 16185,
+              "explicit_escape_literal_bytes": 21580,
+              "encoded_payload_bytes_minimum_view": 16230,
+              "encoded_payload_bytes_explicit_token_view": 21625,
+              "minimum_view_payload_delta_vs_raw_bytes": 90,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -5305,
+              "candidate_hits": {
+                "numerator": 45,
+                "denominator": 5440
+              },
+              "literal_or_escape": {
+                "numerator": 5395,
+                "denominator": 5440
+              },
+              "weighted_rank": {
+                "numerator": 3448,
+                "denominator": 45
+              }
+            }
+          },
+          "metadata": {
+            "training_unique_address_count": 21131,
+            "training_predecessor_context_count": 21130,
+            "training_relation_edge_type_count": 21755,
+            "global_frequency_table_bytes": 147917,
+            "relation_table_bytes": 217550
+          }
+        },
+        {
+          "checkpoint": {
+            "numerator": 5,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 6,
+            "denominator": 8
+          },
+          "streams_evaluated": 1,
+          "methods": {
+            "relation": {
+              "transitions": 5440,
+              "raw_address_payload_bytes": 16320,
+              "rank_token_bytes": 0,
+              "literal_payload_bytes_minimum_view": 16320,
+              "explicit_escape_literal_bytes": 21760,
+              "encoded_payload_bytes_minimum_view": 16320,
+              "encoded_payload_bytes_explicit_token_view": 21760,
+              "minimum_view_payload_delta_vs_raw_bytes": 0,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -5440,
+              "candidate_hits": {
+                "numerator": 0,
+                "denominator": 5440
+              },
+              "literal_or_escape": {
+                "numerator": 5440,
+                "denominator": 5440
+              },
+              "weighted_rank": {
+                "numerator": 0,
+                "denominator": 0
+              }
+            },
+            "global_frequency": {
+              "transitions": 5440,
+              "raw_address_payload_bytes": 16320,
+              "rank_token_bytes": 58,
+              "literal_payload_bytes_minimum_view": 16146,
+              "explicit_escape_literal_bytes": 21528,
+              "encoded_payload_bytes_minimum_view": 16204,
+              "encoded_payload_bytes_explicit_token_view": 21586,
+              "minimum_view_payload_delta_vs_raw_bytes": 116,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -5266,
+              "candidate_hits": {
+                "numerator": 58,
+                "denominator": 5440
+              },
+              "literal_or_escape": {
+                "numerator": 5382,
+                "denominator": 5440
+              },
+              "weighted_rank": {
+                "numerator": 5871,
+                "denominator": 58
+              }
+            }
+          },
+          "metadata": {
+            "training_unique_address_count": 26279,
+            "training_predecessor_context_count": 26278,
+            "training_relation_edge_type_count": 27187,
+            "global_frequency_table_bytes": 183953,
+            "relation_table_bytes": 271870
+          }
+        },
+        {
+          "checkpoint": {
+            "numerator": 6,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 7,
+            "denominator": 8
+          },
+          "streams_evaluated": 1,
+          "methods": {
+            "relation": {
+              "transitions": 5440,
+              "raw_address_payload_bytes": 16320,
+              "rank_token_bytes": 67,
+              "literal_payload_bytes_minimum_view": 16119,
+              "explicit_escape_literal_bytes": 21492,
+              "encoded_payload_bytes_minimum_view": 16186,
+              "encoded_payload_bytes_explicit_token_view": 21559,
+              "minimum_view_payload_delta_vs_raw_bytes": 134,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -5239,
+              "candidate_hits": {
+                "numerator": 67,
+                "denominator": 5440
+              },
+              "literal_or_escape": {
+                "numerator": 5373,
+                "denominator": 5440
+              },
+              "weighted_rank": {
+                "numerator": 207,
+                "denominator": 67
+              }
+            },
+            "global_frequency": {
+              "transitions": 5440,
+              "raw_address_payload_bytes": 16320,
+              "rank_token_bytes": 232,
+              "literal_payload_bytes_minimum_view": 15624,
+              "explicit_escape_literal_bytes": 20832,
+              "encoded_payload_bytes_minimum_view": 15856,
+              "encoded_payload_bytes_explicit_token_view": 21064,
+              "minimum_view_payload_delta_vs_raw_bytes": 464,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -4744,
+              "candidate_hits": {
+                "numerator": 232,
+                "denominator": 5440
+              },
+              "literal_or_escape": {
+                "numerator": 5208,
+                "denominator": 5440
+              },
+              "weighted_rank": {
+                "numerator": 15720,
+                "denominator": 232
+              }
+            }
+          },
+          "metadata": {
+            "training_unique_address_count": 31389,
+            "training_predecessor_context_count": 31389,
+            "training_relation_edge_type_count": 32619,
+            "global_frequency_table_bytes": 219723,
+            "relation_table_bytes": 326190
+          }
+        },
+        {
+          "checkpoint": {
+            "numerator": 7,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 8,
+            "denominator": 8
+          },
+          "streams_evaluated": 1,
+          "methods": {
+            "relation": {
+              "transitions": 5440,
+              "raw_address_payload_bytes": 16320,
+              "rank_token_bytes": 526,
+              "literal_payload_bytes_minimum_view": 14742,
+              "explicit_escape_literal_bytes": 19656,
+              "encoded_payload_bytes_minimum_view": 15268,
+              "encoded_payload_bytes_explicit_token_view": 20182,
+              "minimum_view_payload_delta_vs_raw_bytes": 1052,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -3862,
+              "candidate_hits": {
+                "numerator": 526,
+                "denominator": 5440
+              },
+              "literal_or_escape": {
+                "numerator": 4914,
+                "denominator": 5440
+              },
+              "weighted_rank": {
+                "numerator": 586,
+                "denominator": 526
+              }
+            },
+            "global_frequency": {
+              "transitions": 5440,
+              "raw_address_payload_bytes": 16320,
+              "rank_token_bytes": 811,
+              "literal_payload_bytes_minimum_view": 13887,
+              "explicit_escape_literal_bytes": 18516,
+              "encoded_payload_bytes_minimum_view": 14698,
+              "encoded_payload_bytes_explicit_token_view": 19327,
+              "minimum_view_payload_delta_vs_raw_bytes": 1622,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -3007,
+              "candidate_hits": {
+                "numerator": 811,
+                "denominator": 5440
+              },
+              "literal_or_escape": {
+                "numerator": 4629,
+                "denominator": 5440
+              },
+              "weighted_rank": {
+                "numerator": 20396,
+                "denominator": 811
+              }
+            }
+          },
+          "metadata": {
+            "training_unique_address_count": 36022,
+            "training_predecessor_context_count": 36021,
+            "training_relation_edge_type_count": 37843,
+            "global_frequency_table_bytes": 252154,
+            "relation_table_bytes": 378430
+          }
+        }
+      ]
+    },
+    {
+      "domain": "image_rgb",
+      "source": "/home/ubuntu/upload/search_images/BV2khKv7sjjK.jpg",
+      "source_sha256": "9b59aacbde518b6068d3204f9bcabf3561941061758a4e48a8e74565f9932afd",
+      "replay_hash": "00052d47f01d486c06b37159e4f0b0c8696f47db12c7613b3952b442e9e47d19",
+      "mapping_roundtrip": true,
+      "sample": {
+        "width": 256,
+        "height": 128
+      },
+      "stream_count": 1,
+      "total_sites": 32768,
+      "raw_exact_storage_bytes": 98304,
+      "rolling_blocks": [
+        {
+          "checkpoint": {
+            "numerator": 1,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 2,
+            "denominator": 8
+          },
+          "streams_evaluated": 1,
+          "methods": {
+            "relation": {
+              "transitions": 4096,
+              "raw_address_payload_bytes": 12288,
+              "rank_token_bytes": 7,
+              "literal_payload_bytes_minimum_view": 12267,
+              "explicit_escape_literal_bytes": 16356,
+              "encoded_payload_bytes_minimum_view": 12274,
+              "encoded_payload_bytes_explicit_token_view": 16363,
+              "minimum_view_payload_delta_vs_raw_bytes": 14,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -4075,
+              "candidate_hits": {
+                "numerator": 7,
+                "denominator": 4096
+              },
+              "literal_or_escape": {
+                "numerator": 4089,
+                "denominator": 4096
+              },
+              "weighted_rank": {
+                "numerator": 23,
+                "denominator": 7
+              }
+            },
+            "global_frequency": {
+              "transitions": 4096,
+              "raw_address_payload_bytes": 12288,
+              "rank_token_bytes": 16,
+              "literal_payload_bytes_minimum_view": 12240,
+              "explicit_escape_literal_bytes": 16320,
+              "encoded_payload_bytes_minimum_view": 12256,
+              "encoded_payload_bytes_explicit_token_view": 16336,
+              "minimum_view_payload_delta_vs_raw_bytes": 32,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -4048,
+              "candidate_hits": {
+                "numerator": 16,
+                "denominator": 4096
+              },
+              "literal_or_escape": {
+                "numerator": 4080,
+                "denominator": 4096
+              },
+              "weighted_rank": {
+                "numerator": 956,
+                "denominator": 16
+              }
+            }
+          },
+          "metadata": {
+            "training_unique_address_count": 3503,
+            "training_predecessor_context_count": 3502,
+            "training_relation_edge_type_count": 3974,
+            "global_frequency_table_bytes": 24521,
+            "relation_table_bytes": 39740
+          }
+        },
+        {
+          "checkpoint": {
+            "numerator": 2,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 3,
+            "denominator": 8
+          },
+          "streams_evaluated": 1,
+          "methods": {
+            "relation": {
+              "transitions": 4096,
+              "raw_address_payload_bytes": 12288,
+              "rank_token_bytes": 0,
+              "literal_payload_bytes_minimum_view": 12288,
+              "explicit_escape_literal_bytes": 16384,
+              "encoded_payload_bytes_minimum_view": 12288,
+              "encoded_payload_bytes_explicit_token_view": 16384,
+              "minimum_view_payload_delta_vs_raw_bytes": 0,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -4096,
+              "candidate_hits": {
+                "numerator": 0,
+                "denominator": 4096
+              },
+              "literal_or_escape": {
+                "numerator": 4096,
+                "denominator": 4096
+              },
+              "weighted_rank": {
+                "numerator": 0,
+                "denominator": 0
+              }
+            },
+            "global_frequency": {
+              "transitions": 4096,
+              "raw_address_payload_bytes": 12288,
+              "rank_token_bytes": 1,
+              "literal_payload_bytes_minimum_view": 12285,
+              "explicit_escape_literal_bytes": 16380,
+              "encoded_payload_bytes_minimum_view": 12286,
+              "encoded_payload_bytes_explicit_token_view": 16381,
+              "minimum_view_payload_delta_vs_raw_bytes": 2,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -4093,
+              "candidate_hits": {
+                "numerator": 1,
+                "denominator": 4096
+              },
+              "literal_or_escape": {
+                "numerator": 4095,
+                "denominator": 4096
+              },
+              "weighted_rank": {
+                "numerator": 84,
+                "denominator": 1
+              }
+            }
+          },
+          "metadata": {
+            "training_unique_address_count": 7334,
+            "training_predecessor_context_count": 7333,
+            "training_relation_edge_type_count": 8049,
+            "global_frequency_table_bytes": 51338,
+            "relation_table_bytes": 80490
+          }
+        },
+        {
+          "checkpoint": {
+            "numerator": 3,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 4,
+            "denominator": 8
+          },
+          "streams_evaluated": 1,
+          "methods": {
+            "relation": {
+              "transitions": 4096,
+              "raw_address_payload_bytes": 12288,
+              "rank_token_bytes": 0,
+              "literal_payload_bytes_minimum_view": 12288,
+              "explicit_escape_literal_bytes": 16384,
+              "encoded_payload_bytes_minimum_view": 12288,
+              "encoded_payload_bytes_explicit_token_view": 16384,
+              "minimum_view_payload_delta_vs_raw_bytes": 0,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -4096,
+              "candidate_hits": {
+                "numerator": 0,
+                "denominator": 4096
+              },
+              "literal_or_escape": {
+                "numerator": 4096,
+                "denominator": 4096
+              },
+              "weighted_rank": {
+                "numerator": 0,
+                "denominator": 0
+              }
+            },
+            "global_frequency": {
+              "transitions": 4096,
+              "raw_address_payload_bytes": 12288,
+              "rank_token_bytes": 0,
+              "literal_payload_bytes_minimum_view": 12288,
+              "explicit_escape_literal_bytes": 16384,
+              "encoded_payload_bytes_minimum_view": 12288,
+              "encoded_payload_bytes_explicit_token_view": 16384,
+              "minimum_view_payload_delta_vs_raw_bytes": 0,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -4096,
+              "candidate_hits": {
+                "numerator": 0,
+                "denominator": 4096
+              },
+              "literal_or_escape": {
+                "numerator": 4096,
+                "denominator": 4096
+              },
+              "weighted_rank": {
+                "numerator": 0,
+                "denominator": 0
+              }
+            }
+          },
+          "metadata": {
+            "training_unique_address_count": 11317,
+            "training_predecessor_context_count": 11316,
+            "training_relation_edge_type_count": 12142,
+            "global_frequency_table_bytes": 79219,
+            "relation_table_bytes": 121420
+          }
+        },
+        {
+          "checkpoint": {
+            "numerator": 4,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 5,
+            "denominator": 8
+          },
+          "streams_evaluated": 1,
+          "methods": {
+            "relation": {
+              "transitions": 4096,
+              "raw_address_payload_bytes": 12288,
+              "rank_token_bytes": 1,
+              "literal_payload_bytes_minimum_view": 12285,
+              "explicit_escape_literal_bytes": 16380,
+              "encoded_payload_bytes_minimum_view": 12286,
+              "encoded_payload_bytes_explicit_token_view": 16381,
+              "minimum_view_payload_delta_vs_raw_bytes": 2,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -4093,
+              "candidate_hits": {
+                "numerator": 1,
+                "denominator": 4096
+              },
+              "literal_or_escape": {
+                "numerator": 4095,
+                "denominator": 4096
+              },
+              "weighted_rank": {
+                "numerator": 1,
+                "denominator": 1
+              }
+            },
+            "global_frequency": {
+              "transitions": 4096,
+              "raw_address_payload_bytes": 12288,
+              "rank_token_bytes": 5,
+              "literal_payload_bytes_minimum_view": 12273,
+              "explicit_escape_literal_bytes": 16364,
+              "encoded_payload_bytes_minimum_view": 12278,
+              "encoded_payload_bytes_explicit_token_view": 16369,
+              "minimum_view_payload_delta_vs_raw_bytes": 10,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -4081,
+              "candidate_hits": {
+                "numerator": 5,
+                "denominator": 4096
+              },
+              "literal_or_escape": {
+                "numerator": 4091,
+                "denominator": 4096
+              },
+              "weighted_rank": {
+                "numerator": 830,
+                "denominator": 5
+              }
+            }
+          },
+          "metadata": {
+            "training_unique_address_count": 15264,
+            "training_predecessor_context_count": 15263,
+            "training_relation_edge_type_count": 16229,
+            "global_frequency_table_bytes": 106848,
+            "relation_table_bytes": 162290
+          }
+        },
+        {
+          "checkpoint": {
+            "numerator": 5,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 6,
+            "denominator": 8
+          },
+          "streams_evaluated": 1,
+          "methods": {
+            "relation": {
+              "transitions": 4096,
+              "raw_address_payload_bytes": 12288,
+              "rank_token_bytes": 0,
+              "literal_payload_bytes_minimum_view": 12288,
+              "explicit_escape_literal_bytes": 16384,
+              "encoded_payload_bytes_minimum_view": 12288,
+              "encoded_payload_bytes_explicit_token_view": 16384,
+              "minimum_view_payload_delta_vs_raw_bytes": 0,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -4096,
+              "candidate_hits": {
+                "numerator": 0,
+                "denominator": 4096
+              },
+              "literal_or_escape": {
+                "numerator": 4096,
+                "denominator": 4096
+              },
+              "weighted_rank": {
+                "numerator": 0,
+                "denominator": 0
+              }
+            },
+            "global_frequency": {
+              "transitions": 4096,
+              "raw_address_payload_bytes": 12288,
+              "rank_token_bytes": 9,
+              "literal_payload_bytes_minimum_view": 12261,
+              "explicit_escape_literal_bytes": 16348,
+              "encoded_payload_bytes_minimum_view": 12270,
+              "encoded_payload_bytes_explicit_token_view": 16357,
+              "minimum_view_payload_delta_vs_raw_bytes": 18,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -4069,
+              "candidate_hits": {
+                "numerator": 9,
+                "denominator": 4096
+              },
+              "literal_or_escape": {
+                "numerator": 4087,
+                "denominator": 4096
+              },
+              "weighted_rank": {
+                "numerator": 1696,
+                "denominator": 9
+              }
+            }
+          },
+          "metadata": {
+            "training_unique_address_count": 19155,
+            "training_predecessor_context_count": 19154,
+            "training_relation_edge_type_count": 20319,
+            "global_frequency_table_bytes": 134085,
+            "relation_table_bytes": 203190
+          }
+        },
+        {
+          "checkpoint": {
+            "numerator": 6,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 7,
+            "denominator": 8
+          },
+          "streams_evaluated": 1,
+          "methods": {
+            "relation": {
+              "transitions": 4096,
+              "raw_address_payload_bytes": 12288,
+              "rank_token_bytes": 0,
+              "literal_payload_bytes_minimum_view": 12288,
+              "explicit_escape_literal_bytes": 16384,
+              "encoded_payload_bytes_minimum_view": 12288,
+              "encoded_payload_bytes_explicit_token_view": 16384,
+              "minimum_view_payload_delta_vs_raw_bytes": 0,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -4096,
+              "candidate_hits": {
+                "numerator": 0,
+                "denominator": 4096
+              },
+              "literal_or_escape": {
+                "numerator": 4096,
+                "denominator": 4096
+              },
+              "weighted_rank": {
+                "numerator": 0,
+                "denominator": 0
+              }
+            },
+            "global_frequency": {
+              "transitions": 4096,
+              "raw_address_payload_bytes": 12288,
+              "rank_token_bytes": 0,
+              "literal_payload_bytes_minimum_view": 12288,
+              "explicit_escape_literal_bytes": 16384,
+              "encoded_payload_bytes_minimum_view": 12288,
+              "encoded_payload_bytes_explicit_token_view": 16384,
+              "minimum_view_payload_delta_vs_raw_bytes": 0,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -4096,
+              "candidate_hits": {
+                "numerator": 0,
+                "denominator": 4096
+              },
+              "literal_or_escape": {
+                "numerator": 4096,
+                "denominator": 4096
+              },
+              "weighted_rank": {
+                "numerator": 0,
+                "denominator": 0
+              }
+            }
+          },
+          "metadata": {
+            "training_unique_address_count": 23094,
+            "training_predecessor_context_count": 23093,
+            "training_relation_edge_type_count": 24408,
+            "global_frequency_table_bytes": 161658,
+            "relation_table_bytes": 244080
+          }
+        },
+        {
+          "checkpoint": {
+            "numerator": 7,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 8,
+            "denominator": 8
+          },
+          "streams_evaluated": 1,
+          "methods": {
+            "relation": {
+              "transitions": 4096,
+              "raw_address_payload_bytes": 12288,
+              "rank_token_bytes": 0,
+              "literal_payload_bytes_minimum_view": 12288,
+              "explicit_escape_literal_bytes": 16384,
+              "encoded_payload_bytes_minimum_view": 12288,
+              "encoded_payload_bytes_explicit_token_view": 16384,
+              "minimum_view_payload_delta_vs_raw_bytes": 0,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -4096,
+              "candidate_hits": {
+                "numerator": 0,
+                "denominator": 4096
+              },
+              "literal_or_escape": {
+                "numerator": 4096,
+                "denominator": 4096
+              },
+              "weighted_rank": {
+                "numerator": 0,
+                "denominator": 0
+              }
+            },
+            "global_frequency": {
+              "transitions": 4096,
+              "raw_address_payload_bytes": 12288,
+              "rank_token_bytes": 0,
+              "literal_payload_bytes_minimum_view": 12288,
+              "explicit_escape_literal_bytes": 16384,
+              "encoded_payload_bytes_minimum_view": 12288,
+              "encoded_payload_bytes_explicit_token_view": 16384,
+              "minimum_view_payload_delta_vs_raw_bytes": 0,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -4096,
+              "candidate_hits": {
+                "numerator": 0,
+                "denominator": 4096
+              },
+              "literal_or_escape": {
+                "numerator": 4096,
+                "denominator": 4096
+              },
+              "weighted_rank": {
+                "numerator": 0,
+                "denominator": 0
+              }
+            }
+          },
+          "metadata": {
+            "training_unique_address_count": 27111,
+            "training_predecessor_context_count": 27110,
+            "training_relation_edge_type_count": 28504,
+            "global_frequency_table_bytes": 189777,
+            "relation_table_bytes": 285040
+          }
+        }
+      ]
+    },
+    {
+      "domain": "image_rgb",
+      "source": "/home/ubuntu/upload/search_images/dpishaB8rzyn.jpg",
+      "source_sha256": "48004c001f429083744c31a397442fc3b842e2fcbb42adb76a98783ddf657bdf",
+      "replay_hash": "4cb7ee2bd93fa753ad5fff088344c43ad9faa2d2257040a971e64a40ee388ad7",
+      "mapping_roundtrip": true,
+      "sample": {
+        "width": 256,
+        "height": 171
+      },
+      "stream_count": 1,
+      "total_sites": 43776,
+      "raw_exact_storage_bytes": 131328,
+      "rolling_blocks": [
+        {
+          "checkpoint": {
+            "numerator": 1,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 2,
+            "denominator": 8
+          },
+          "streams_evaluated": 1,
+          "methods": {
+            "relation": {
+              "transitions": 5472,
+              "raw_address_payload_bytes": 16416,
+              "rank_token_bytes": 18,
+              "literal_payload_bytes_minimum_view": 16362,
+              "explicit_escape_literal_bytes": 21816,
+              "encoded_payload_bytes_minimum_view": 16380,
+              "encoded_payload_bytes_explicit_token_view": 21834,
+              "minimum_view_payload_delta_vs_raw_bytes": 36,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -5418,
+              "candidate_hits": {
+                "numerator": 18,
+                "denominator": 5472
+              },
+              "literal_or_escape": {
+                "numerator": 5454,
+                "denominator": 5472
+              },
+              "weighted_rank": {
+                "numerator": 26,
+                "denominator": 18
+              }
+            },
+            "global_frequency": {
+              "transitions": 5472,
+              "raw_address_payload_bytes": 16416,
+              "rank_token_bytes": 62,
+              "literal_payload_bytes_minimum_view": 16230,
+              "explicit_escape_literal_bytes": 21640,
+              "encoded_payload_bytes_minimum_view": 16292,
+              "encoded_payload_bytes_explicit_token_view": 21702,
+              "minimum_view_payload_delta_vs_raw_bytes": 124,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -5286,
+              "candidate_hits": {
+                "numerator": 62,
+                "denominator": 5472
+              },
+              "literal_or_escape": {
+                "numerator": 5410,
+                "denominator": 5472
+              },
+              "weighted_rank": {
+                "numerator": 5641,
+                "denominator": 62
+              }
+            }
+          },
+          "metadata": {
+            "training_unique_address_count": 4814,
+            "training_predecessor_context_count": 4813,
+            "training_relation_edge_type_count": 5383,
+            "global_frequency_table_bytes": 33698,
+            "relation_table_bytes": 53830
+          }
+        },
+        {
+          "checkpoint": {
+            "numerator": 2,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 3,
+            "denominator": 8
+          },
+          "streams_evaluated": 1,
+          "methods": {
+            "relation": {
+              "transitions": 5472,
+              "raw_address_payload_bytes": 16416,
+              "rank_token_bytes": 0,
+              "literal_payload_bytes_minimum_view": 16416,
+              "explicit_escape_literal_bytes": 21888,
+              "encoded_payload_bytes_minimum_view": 16416,
+              "encoded_payload_bytes_explicit_token_view": 21888,
+              "minimum_view_payload_delta_vs_raw_bytes": 0,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -5472,
+              "candidate_hits": {
+                "numerator": 0,
+                "denominator": 5472
+              },
+              "literal_or_escape": {
+                "numerator": 5472,
+                "denominator": 5472
+              },
+              "weighted_rank": {
+                "numerator": 0,
+                "denominator": 0
+              }
+            },
+            "global_frequency": {
+              "transitions": 5472,
+              "raw_address_payload_bytes": 16416,
+              "rank_token_bytes": 5,
+              "literal_payload_bytes_minimum_view": 16401,
+              "explicit_escape_literal_bytes": 21868,
+              "encoded_payload_bytes_minimum_view": 16406,
+              "encoded_payload_bytes_explicit_token_view": 21873,
+              "minimum_view_payload_delta_vs_raw_bytes": 10,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -5457,
+              "candidate_hits": {
+                "numerator": 5,
+                "denominator": 5472
+              },
+              "literal_or_escape": {
+                "numerator": 5467,
+                "denominator": 5472
+              },
+              "weighted_rank": {
+                "numerator": 847,
+                "denominator": 5
+              }
+            }
+          },
+          "metadata": {
+            "training_unique_address_count": 10004,
+            "training_predecessor_context_count": 10004,
+            "training_relation_edge_type_count": 10825,
+            "global_frequency_table_bytes": 70028,
+            "relation_table_bytes": 108250
+          }
+        },
+        {
+          "checkpoint": {
+            "numerator": 3,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 4,
+            "denominator": 8
+          },
+          "streams_evaluated": 1,
+          "methods": {
+            "relation": {
+              "transitions": 5472,
+              "raw_address_payload_bytes": 16416,
+              "rank_token_bytes": 0,
+              "literal_payload_bytes_minimum_view": 16416,
+              "explicit_escape_literal_bytes": 21888,
+              "encoded_payload_bytes_minimum_view": 16416,
+              "encoded_payload_bytes_explicit_token_view": 21888,
+              "minimum_view_payload_delta_vs_raw_bytes": 0,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -5472,
+              "candidate_hits": {
+                "numerator": 0,
+                "denominator": 5472
+              },
+              "literal_or_escape": {
+                "numerator": 5472,
+                "denominator": 5472
+              },
+              "weighted_rank": {
+                "numerator": 0,
+                "denominator": 0
+              }
+            },
+            "global_frequency": {
+              "transitions": 5472,
+              "raw_address_payload_bytes": 16416,
+              "rank_token_bytes": 13,
+              "literal_payload_bytes_minimum_view": 16377,
+              "explicit_escape_literal_bytes": 21836,
+              "encoded_payload_bytes_minimum_view": 16390,
+              "encoded_payload_bytes_explicit_token_view": 21849,
+              "minimum_view_payload_delta_vs_raw_bytes": 26,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -5433,
+              "candidate_hits": {
+                "numerator": 13,
+                "denominator": 5472
+              },
+              "literal_or_escape": {
+                "numerator": 5459,
+                "denominator": 5472
+              },
+              "weighted_rank": {
+                "numerator": 1000,
+                "denominator": 13
+              }
+            }
+          },
+          "metadata": {
+            "training_unique_address_count": 15356,
+            "training_predecessor_context_count": 15355,
+            "training_relation_edge_type_count": 16297,
+            "global_frequency_table_bytes": 107492,
+            "relation_table_bytes": 162970
+          }
+        },
+        {
+          "checkpoint": {
+            "numerator": 4,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 5,
+            "denominator": 8
+          },
+          "streams_evaluated": 1,
+          "methods": {
+            "relation": {
+              "transitions": 5472,
+              "raw_address_payload_bytes": 16416,
+              "rank_token_bytes": 0,
+              "literal_payload_bytes_minimum_view": 16416,
+              "explicit_escape_literal_bytes": 21888,
+              "encoded_payload_bytes_minimum_view": 16416,
+              "encoded_payload_bytes_explicit_token_view": 21888,
+              "minimum_view_payload_delta_vs_raw_bytes": 0,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -5472,
+              "candidate_hits": {
+                "numerator": 0,
+                "denominator": 5472
+              },
+              "literal_or_escape": {
+                "numerator": 5472,
+                "denominator": 5472
+              },
+              "weighted_rank": {
+                "numerator": 0,
+                "denominator": 0
+              }
+            },
+            "global_frequency": {
+              "transitions": 5472,
+              "raw_address_payload_bytes": 16416,
+              "rank_token_bytes": 2,
+              "literal_payload_bytes_minimum_view": 16410,
+              "explicit_escape_literal_bytes": 21880,
+              "encoded_payload_bytes_minimum_view": 16412,
+              "encoded_payload_bytes_explicit_token_view": 21882,
+              "minimum_view_payload_delta_vs_raw_bytes": 4,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -5466,
+              "candidate_hits": {
+                "numerator": 2,
+                "denominator": 5472
+              },
+              "literal_or_escape": {
+                "numerator": 5470,
+                "denominator": 5472
+              },
+              "weighted_rank": {
+                "numerator": 197,
+                "denominator": 2
+              }
+            }
+          },
+          "metadata": {
+            "training_unique_address_count": 20652,
+            "training_predecessor_context_count": 20651,
+            "training_relation_edge_type_count": 21769,
+            "global_frequency_table_bytes": 144564,
+            "relation_table_bytes": 217690
+          }
+        },
+        {
+          "checkpoint": {
+            "numerator": 5,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 6,
+            "denominator": 8
+          },
+          "streams_evaluated": 1,
+          "methods": {
+            "relation": {
+              "transitions": 5472,
+              "raw_address_payload_bytes": 16416,
+              "rank_token_bytes": 0,
+              "literal_payload_bytes_minimum_view": 16416,
+              "explicit_escape_literal_bytes": 21888,
+              "encoded_payload_bytes_minimum_view": 16416,
+              "encoded_payload_bytes_explicit_token_view": 21888,
+              "minimum_view_payload_delta_vs_raw_bytes": 0,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -5472,
+              "candidate_hits": {
+                "numerator": 0,
+                "denominator": 5472
+              },
+              "literal_or_escape": {
+                "numerator": 5472,
+                "denominator": 5472
+              },
+              "weighted_rank": {
+                "numerator": 0,
+                "denominator": 0
+              }
+            },
+            "global_frequency": {
+              "transitions": 5472,
+              "raw_address_payload_bytes": 16416,
+              "rank_token_bytes": 3,
+              "literal_payload_bytes_minimum_view": 16407,
+              "explicit_escape_literal_bytes": 21876,
+              "encoded_payload_bytes_minimum_view": 16410,
+              "encoded_payload_bytes_explicit_token_view": 21879,
+              "minimum_view_payload_delta_vs_raw_bytes": 6,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -5463,
+              "candidate_hits": {
+                "numerator": 3,
+                "denominator": 5472
+              },
+              "literal_or_escape": {
+                "numerator": 5469,
+                "denominator": 5472
+              },
+              "weighted_rank": {
+                "numerator": 339,
+                "denominator": 3
+              }
+            }
+          },
+          "metadata": {
+            "training_unique_address_count": 26037,
+            "training_predecessor_context_count": 26036,
+            "training_relation_edge_type_count": 27241,
+            "global_frequency_table_bytes": 182259,
+            "relation_table_bytes": 272410
+          }
+        },
+        {
+          "checkpoint": {
+            "numerator": 6,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 7,
+            "denominator": 8
+          },
+          "streams_evaluated": 1,
+          "methods": {
+            "relation": {
+              "transitions": 5472,
+              "raw_address_payload_bytes": 16416,
+              "rank_token_bytes": 0,
+              "literal_payload_bytes_minimum_view": 16416,
+              "explicit_escape_literal_bytes": 21888,
+              "encoded_payload_bytes_minimum_view": 16416,
+              "encoded_payload_bytes_explicit_token_view": 21888,
+              "minimum_view_payload_delta_vs_raw_bytes": 0,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -5472,
+              "candidate_hits": {
+                "numerator": 0,
+                "denominator": 5472
+              },
+              "literal_or_escape": {
+                "numerator": 5472,
+                "denominator": 5472
+              },
+              "weighted_rank": {
+                "numerator": 0,
+                "denominator": 0
+              }
+            },
+            "global_frequency": {
+              "transitions": 5472,
+              "raw_address_payload_bytes": 16416,
+              "rank_token_bytes": 1,
+              "literal_payload_bytes_minimum_view": 16413,
+              "explicit_escape_literal_bytes": 21884,
+              "encoded_payload_bytes_minimum_view": 16414,
+              "encoded_payload_bytes_explicit_token_view": 21885,
+              "minimum_view_payload_delta_vs_raw_bytes": 2,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -5469,
+              "candidate_hits": {
+                "numerator": 1,
+                "denominator": 5472
+              },
+              "literal_or_escape": {
+                "numerator": 5471,
+                "denominator": 5472
+              },
+              "weighted_rank": {
+                "numerator": 241,
+                "denominator": 1
+              }
+            }
+          },
+          "metadata": {
+            "training_unique_address_count": 31400,
+            "training_predecessor_context_count": 31399,
+            "training_relation_edge_type_count": 32713,
+            "global_frequency_table_bytes": 219800,
+            "relation_table_bytes": 327130
+          }
+        },
+        {
+          "checkpoint": {
+            "numerator": 7,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 8,
+            "denominator": 8
+          },
+          "streams_evaluated": 1,
+          "methods": {
+            "relation": {
+              "transitions": 5472,
+              "raw_address_payload_bytes": 16416,
+              "rank_token_bytes": 0,
+              "literal_payload_bytes_minimum_view": 16416,
+              "explicit_escape_literal_bytes": 21888,
+              "encoded_payload_bytes_minimum_view": 16416,
+              "encoded_payload_bytes_explicit_token_view": 21888,
+              "minimum_view_payload_delta_vs_raw_bytes": 0,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -5472,
+              "candidate_hits": {
+                "numerator": 0,
+                "denominator": 5472
+              },
+              "literal_or_escape": {
+                "numerator": 5472,
+                "denominator": 5472
+              },
+              "weighted_rank": {
+                "numerator": 0,
+                "denominator": 0
+              }
+            },
+            "global_frequency": {
+              "transitions": 5472,
+              "raw_address_payload_bytes": 16416,
+              "rank_token_bytes": 10,
+              "literal_payload_bytes_minimum_view": 16386,
+              "explicit_escape_literal_bytes": 21848,
+              "encoded_payload_bytes_minimum_view": 16396,
+              "encoded_payload_bytes_explicit_token_view": 21858,
+              "minimum_view_payload_delta_vs_raw_bytes": 20,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -5442,
+              "candidate_hits": {
+                "numerator": 10,
+                "denominator": 5472
+              },
+              "literal_or_escape": {
+                "numerator": 5462,
+                "denominator": 5472
+              },
+              "weighted_rank": {
+                "numerator": 1041,
+                "denominator": 10
+              }
+            }
+          },
+          "metadata": {
+            "training_unique_address_count": 36636,
+            "training_predecessor_context_count": 36635,
+            "training_relation_edge_type_count": 38185,
+            "global_frequency_table_bytes": 256452,
+            "relation_table_bytes": 381850
+          }
+        }
+      ]
+    },
+    {
+      "domain": "image_rgb",
+      "source": "/home/ubuntu/tct_color_codec/masai_mara_landscape.jpg",
+      "source_sha256": "ac3f498b860752f3922d4c784d0b5da8f1282b27cf8169a185fdc63e717b3984",
+      "replay_hash": "2bde9b5daa4c3e5b5da473ba9e2dd8739846cffa01a421d528187e8b6a19e62a",
+      "mapping_roundtrip": true,
+      "sample": {
+        "width": 256,
+        "height": 170
+      },
+      "stream_count": 1,
+      "total_sites": 43520,
+      "raw_exact_storage_bytes": 130560,
+      "rolling_blocks": [
+        {
+          "checkpoint": {
+            "numerator": 1,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 2,
+            "denominator": 8
+          },
+          "streams_evaluated": 1,
+          "methods": {
+            "relation": {
+              "transitions": 5440,
+              "raw_address_payload_bytes": 16320,
+              "rank_token_bytes": 73,
+              "literal_payload_bytes_minimum_view": 16101,
+              "explicit_escape_literal_bytes": 21468,
+              "encoded_payload_bytes_minimum_view": 16174,
+              "encoded_payload_bytes_explicit_token_view": 21541,
+              "minimum_view_payload_delta_vs_raw_bytes": 146,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -5221,
+              "candidate_hits": {
+                "numerator": 73,
+                "denominator": 5440
+              },
+              "literal_or_escape": {
+                "numerator": 5367,
+                "denominator": 5440
+              },
+              "weighted_rank": {
+                "numerator": 198,
+                "denominator": 73
+              }
+            },
+            "global_frequency": {
+              "transitions": 5440,
+              "raw_address_payload_bytes": 16320,
+              "rank_token_bytes": 181,
+              "literal_payload_bytes_minimum_view": 15777,
+              "explicit_escape_literal_bytes": 21036,
+              "encoded_payload_bytes_minimum_view": 15958,
+              "encoded_payload_bytes_explicit_token_view": 21217,
+              "minimum_view_payload_delta_vs_raw_bytes": 362,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -4897,
+              "candidate_hits": {
+                "numerator": 181,
+                "denominator": 5440
+              },
+              "literal_or_escape": {
+                "numerator": 5259,
+                "denominator": 5440
+              },
+              "weighted_rank": {
+                "numerator": 14870,
+                "denominator": 181
+              }
+            }
+          },
+          "metadata": {
+            "training_unique_address_count": 3038,
+            "training_predecessor_context_count": 3038,
+            "training_relation_edge_type_count": 5064,
+            "global_frequency_table_bytes": 21266,
+            "relation_table_bytes": 50640
+          }
+        },
+        {
+          "checkpoint": {
+            "numerator": 2,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 3,
+            "denominator": 8
+          },
+          "streams_evaluated": 1,
+          "methods": {
+            "relation": {
+              "transitions": 5440,
+              "raw_address_payload_bytes": 16320,
+              "rank_token_bytes": 9,
+              "literal_payload_bytes_minimum_view": 16293,
+              "explicit_escape_literal_bytes": 21724,
+              "encoded_payload_bytes_minimum_view": 16302,
+              "encoded_payload_bytes_explicit_token_view": 21733,
+              "minimum_view_payload_delta_vs_raw_bytes": 18,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -5413,
+              "candidate_hits": {
+                "numerator": 9,
+                "denominator": 5440
+              },
+              "literal_or_escape": {
+                "numerator": 5431,
+                "denominator": 5440
+              },
+              "weighted_rank": {
+                "numerator": 13,
+                "denominator": 9
+              }
+            },
+            "global_frequency": {
+              "transitions": 5440,
+              "raw_address_payload_bytes": 16320,
+              "rank_token_bytes": 27,
+              "literal_payload_bytes_minimum_view": 16239,
+              "explicit_escape_literal_bytes": 21652,
+              "encoded_payload_bytes_minimum_view": 16266,
+              "encoded_payload_bytes_explicit_token_view": 21679,
+              "minimum_view_payload_delta_vs_raw_bytes": 54,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -5359,
+              "candidate_hits": {
+                "numerator": 27,
+                "denominator": 5440
+              },
+              "literal_or_escape": {
+                "numerator": 5413,
+                "denominator": 5440
+              },
+              "weighted_rank": {
+                "numerator": 3325,
+                "denominator": 27
+              }
+            }
+          },
+          "metadata": {
+            "training_unique_address_count": 5866,
+            "training_predecessor_context_count": 5865,
+            "training_relation_edge_type_count": 10162,
+            "global_frequency_table_bytes": 41062,
+            "relation_table_bytes": 101620
+          }
+        },
+        {
+          "checkpoint": {
+            "numerator": 3,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 4,
+            "denominator": 8
+          },
+          "streams_evaluated": 1,
+          "methods": {
+            "relation": {
+              "transitions": 5440,
+              "raw_address_payload_bytes": 16320,
+              "rank_token_bytes": 120,
+              "literal_payload_bytes_minimum_view": 15960,
+              "explicit_escape_literal_bytes": 21280,
+              "encoded_payload_bytes_minimum_view": 16080,
+              "encoded_payload_bytes_explicit_token_view": 21400,
+              "minimum_view_payload_delta_vs_raw_bytes": 240,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -5080,
+              "candidate_hits": {
+                "numerator": 120,
+                "denominator": 5440
+              },
+              "literal_or_escape": {
+                "numerator": 5320,
+                "denominator": 5440
+              },
+              "weighted_rank": {
+                "numerator": 271,
+                "denominator": 120
+              }
+            },
+            "global_frequency": {
+              "transitions": 5440,
+              "raw_address_payload_bytes": 16320,
+              "rank_token_bytes": 92,
+              "literal_payload_bytes_minimum_view": 16044,
+              "explicit_escape_literal_bytes": 21392,
+              "encoded_payload_bytes_minimum_view": 16136,
+              "encoded_payload_bytes_explicit_token_view": 21484,
+              "minimum_view_payload_delta_vs_raw_bytes": 184,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -5164,
+              "candidate_hits": {
+                "numerator": 92,
+                "denominator": 5440
+              },
+              "literal_or_escape": {
+                "numerator": 5348,
+                "denominator": 5440
+              },
+              "weighted_rank": {
+                "numerator": 4045,
+                "denominator": 92
+              }
+            }
+          },
+          "metadata": {
+            "training_unique_address_count": 9139,
+            "training_predecessor_context_count": 9139,
+            "training_relation_edge_type_count": 15117,
+            "global_frequency_table_bytes": 63973,
+            "relation_table_bytes": 151170
+          }
+        },
+        {
+          "checkpoint": {
+            "numerator": 4,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 5,
+            "denominator": 8
+          },
+          "streams_evaluated": 1,
+          "methods": {
+            "relation": {
+              "transitions": 5440,
+              "raw_address_payload_bytes": 16320,
+              "rank_token_bytes": 3,
+              "literal_payload_bytes_minimum_view": 16311,
+              "explicit_escape_literal_bytes": 21748,
+              "encoded_payload_bytes_minimum_view": 16314,
+              "encoded_payload_bytes_explicit_token_view": 21751,
+              "minimum_view_payload_delta_vs_raw_bytes": 6,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -5431,
+              "candidate_hits": {
+                "numerator": 3,
+                "denominator": 5440
+              },
+              "literal_or_escape": {
+                "numerator": 5437,
+                "denominator": 5440
+              },
+              "weighted_rank": {
+                "numerator": 4,
+                "denominator": 3
+              }
+            },
+            "global_frequency": {
+              "transitions": 5440,
+              "raw_address_payload_bytes": 16320,
+              "rank_token_bytes": 6,
+              "literal_payload_bytes_minimum_view": 16302,
+              "explicit_escape_literal_bytes": 21736,
+              "encoded_payload_bytes_minimum_view": 16308,
+              "encoded_payload_bytes_explicit_token_view": 21742,
+              "minimum_view_payload_delta_vs_raw_bytes": 12,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -5422,
+              "candidate_hits": {
+                "numerator": 6,
+                "denominator": 5440
+              },
+              "literal_or_escape": {
+                "numerator": 5434,
+                "denominator": 5440
+              },
+              "weighted_rank": {
+                "numerator": 641,
+                "denominator": 6
+              }
+            }
+          },
+          "metadata": {
+            "training_unique_address_count": 11558,
+            "training_predecessor_context_count": 11557,
+            "training_relation_edge_type_count": 19769,
+            "global_frequency_table_bytes": 80906,
+            "relation_table_bytes": 197690
+          }
+        },
+        {
+          "checkpoint": {
+            "numerator": 5,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 6,
+            "denominator": 8
+          },
+          "streams_evaluated": 1,
+          "methods": {
+            "relation": {
+              "transitions": 5440,
+              "raw_address_payload_bytes": 16320,
+              "rank_token_bytes": 44,
+              "literal_payload_bytes_minimum_view": 16188,
+              "explicit_escape_literal_bytes": 21584,
+              "encoded_payload_bytes_minimum_view": 16232,
+              "encoded_payload_bytes_explicit_token_view": 21628,
+              "minimum_view_payload_delta_vs_raw_bytes": 88,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -5308,
+              "candidate_hits": {
+                "numerator": 44,
+                "denominator": 5440
+              },
+              "literal_or_escape": {
+                "numerator": 5396,
+                "denominator": 5440
+              },
+              "weighted_rank": {
+                "numerator": 87,
+                "denominator": 44
+              }
+            },
+            "global_frequency": {
+              "transitions": 5440,
+              "raw_address_payload_bytes": 16320,
+              "rank_token_bytes": 23,
+              "literal_payload_bytes_minimum_view": 16251,
+              "explicit_escape_literal_bytes": 21668,
+              "encoded_payload_bytes_minimum_view": 16274,
+              "encoded_payload_bytes_explicit_token_view": 21691,
+              "minimum_view_payload_delta_vs_raw_bytes": 46,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -5371,
+              "candidate_hits": {
+                "numerator": 23,
+                "denominator": 5440
+              },
+              "literal_or_escape": {
+                "numerator": 5417,
+                "denominator": 5440
+              },
+              "weighted_rank": {
+                "numerator": 2866,
+                "denominator": 23
+              }
+            }
+          },
+          "metadata": {
+            "training_unique_address_count": 15166,
+            "training_predecessor_context_count": 15165,
+            "training_relation_edge_type_count": 24755,
+            "global_frequency_table_bytes": 106162,
+            "relation_table_bytes": 247550
+          }
+        },
+        {
+          "checkpoint": {
+            "numerator": 6,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 7,
+            "denominator": 8
+          },
+          "streams_evaluated": 1,
+          "methods": {
+            "relation": {
+              "transitions": 5440,
+              "raw_address_payload_bytes": 16320,
+              "rank_token_bytes": 0,
+              "literal_payload_bytes_minimum_view": 16320,
+              "explicit_escape_literal_bytes": 21760,
+              "encoded_payload_bytes_minimum_view": 16320,
+              "encoded_payload_bytes_explicit_token_view": 21760,
+              "minimum_view_payload_delta_vs_raw_bytes": 0,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -5440,
+              "candidate_hits": {
+                "numerator": 0,
+                "denominator": 5440
+              },
+              "literal_or_escape": {
+                "numerator": 5440,
+                "denominator": 5440
+              },
+              "weighted_rank": {
+                "numerator": 0,
+                "denominator": 0
+              }
+            },
+            "global_frequency": {
+              "transitions": 5440,
+              "raw_address_payload_bytes": 16320,
+              "rank_token_bytes": 1,
+              "literal_payload_bytes_minimum_view": 16317,
+              "explicit_escape_literal_bytes": 21756,
+              "encoded_payload_bytes_minimum_view": 16318,
+              "encoded_payload_bytes_explicit_token_view": 21757,
+              "minimum_view_payload_delta_vs_raw_bytes": 2,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -5437,
+              "candidate_hits": {
+                "numerator": 1,
+                "denominator": 5440
+              },
+              "literal_or_escape": {
+                "numerator": 5439,
+                "denominator": 5440
+              },
+              "weighted_rank": {
+                "numerator": 6,
+                "denominator": 1
+              }
+            }
+          },
+          "metadata": {
+            "training_unique_address_count": 19337,
+            "training_predecessor_context_count": 19336,
+            "training_relation_edge_type_count": 30063,
+            "global_frequency_table_bytes": 135359,
+            "relation_table_bytes": 300630
+          }
+        },
+        {
+          "checkpoint": {
+            "numerator": 7,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 8,
+            "denominator": 8
+          },
+          "streams_evaluated": 1,
+          "methods": {
+            "relation": {
+              "transitions": 5440,
+              "raw_address_payload_bytes": 16320,
+              "rank_token_bytes": 1,
+              "literal_payload_bytes_minimum_view": 16317,
+              "explicit_escape_literal_bytes": 21756,
+              "encoded_payload_bytes_minimum_view": 16318,
+              "encoded_payload_bytes_explicit_token_view": 21757,
+              "minimum_view_payload_delta_vs_raw_bytes": 2,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -5437,
+              "candidate_hits": {
+                "numerator": 1,
+                "denominator": 5440
+              },
+              "literal_or_escape": {
+                "numerator": 5439,
+                "denominator": 5440
+              },
+              "weighted_rank": {
+                "numerator": 1,
+                "denominator": 1
+              }
+            },
+            "global_frequency": {
+              "transitions": 5440,
+              "raw_address_payload_bytes": 16320,
+              "rank_token_bytes": 0,
+              "literal_payload_bytes_minimum_view": 16320,
+              "explicit_escape_literal_bytes": 21760,
+              "encoded_payload_bytes_minimum_view": 16320,
+              "encoded_payload_bytes_explicit_token_view": 21760,
+              "minimum_view_payload_delta_vs_raw_bytes": 0,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -5440,
+              "candidate_hits": {
+                "numerator": 0,
+                "denominator": 5440
+              },
+              "literal_or_escape": {
+                "numerator": 5440,
+                "denominator": 5440
+              },
+              "weighted_rank": {
+                "numerator": 0,
+                "denominator": 0
+              }
+            }
+          },
+          "metadata": {
+            "training_unique_address_count": 24310,
+            "training_predecessor_context_count": 24310,
+            "training_relation_edge_type_count": 35501,
+            "global_frequency_table_bytes": 170170,
+            "relation_table_bytes": 355010
+          }
+        }
+      ]
+    },
+    {
+      "domain": "image_rgb",
+      "source": "/home/ubuntu/upload/search_images/OtObEIWao1i0.png",
+      "source_sha256": "9f43ff5ac27c0c4225000a00850ccd5675e61528f7bd8a2576784dc6a3d56c83",
+      "replay_hash": "a082df007f67eb885ad2eb0407e557e56c6d9889e35190400997496a04bc4d34",
+      "mapping_roundtrip": true,
+      "sample": {
+        "width": 256,
+        "height": 256
+      },
+      "stream_count": 1,
+      "total_sites": 65536,
+      "raw_exact_storage_bytes": 196608,
+      "rolling_blocks": [
+        {
+          "checkpoint": {
+            "numerator": 1,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 2,
+            "denominator": 8
+          },
+          "streams_evaluated": 1,
+          "methods": {
+            "relation": {
+              "transitions": 8192,
+              "raw_address_payload_bytes": 24576,
+              "rank_token_bytes": 7064,
+              "literal_payload_bytes_minimum_view": 3384,
+              "explicit_escape_literal_bytes": 4512,
+              "encoded_payload_bytes_minimum_view": 10448,
+              "encoded_payload_bytes_explicit_token_view": 11576,
+              "minimum_view_payload_delta_vs_raw_bytes": 14128,
+              "explicit_token_view_payload_delta_vs_raw_bytes": 13000,
+              "candidate_hits": {
+                "numerator": 7064,
+                "denominator": 8192
+              },
+              "literal_or_escape": {
+                "numerator": 1128,
+                "denominator": 8192
+              },
+              "weighted_rank": {
+                "numerator": 10470,
+                "denominator": 7064
+              }
+            },
+            "global_frequency": {
+              "transitions": 8192,
+              "raw_address_payload_bytes": 24576,
+              "rank_token_bytes": 7587,
+              "literal_payload_bytes_minimum_view": 1815,
+              "explicit_escape_literal_bytes": 2420,
+              "encoded_payload_bytes_minimum_view": 9402,
+              "encoded_payload_bytes_explicit_token_view": 10007,
+              "minimum_view_payload_delta_vs_raw_bytes": 15174,
+              "explicit_token_view_payload_delta_vs_raw_bytes": 14569,
+              "candidate_hits": {
+                "numerator": 7587,
+                "denominator": 8192
+              },
+              "literal_or_escape": {
+                "numerator": 605,
+                "denominator": 8192
+              },
+              "weighted_rank": {
+                "numerator": 48097,
+                "denominator": 7587
+              }
+            }
+          },
+          "metadata": {
+            "training_unique_address_count": 521,
+            "training_predecessor_context_count": 521,
+            "training_relation_edge_type_count": 1255,
+            "global_frequency_table_bytes": 3647,
+            "relation_table_bytes": 12550
+          }
+        },
+        {
+          "checkpoint": {
+            "numerator": 2,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 3,
+            "denominator": 8
+          },
+          "streams_evaluated": 1,
+          "methods": {
+            "relation": {
+              "transitions": 8192,
+              "raw_address_payload_bytes": 24576,
+              "rank_token_bytes": 7491,
+              "literal_payload_bytes_minimum_view": 2103,
+              "explicit_escape_literal_bytes": 2804,
+              "encoded_payload_bytes_minimum_view": 9594,
+              "encoded_payload_bytes_explicit_token_view": 10295,
+              "minimum_view_payload_delta_vs_raw_bytes": 14982,
+              "explicit_token_view_payload_delta_vs_raw_bytes": 14281,
+              "candidate_hits": {
+                "numerator": 7491,
+                "denominator": 8192
+              },
+              "literal_or_escape": {
+                "numerator": 701,
+                "denominator": 8192
+              },
+              "weighted_rank": {
+                "numerator": 12328,
+                "denominator": 7491
+              }
+            },
+            "global_frequency": {
+              "transitions": 8192,
+              "raw_address_payload_bytes": 24576,
+              "rank_token_bytes": 7930,
+              "literal_payload_bytes_minimum_view": 786,
+              "explicit_escape_literal_bytes": 1048,
+              "encoded_payload_bytes_minimum_view": 8716,
+              "encoded_payload_bytes_explicit_token_view": 8978,
+              "minimum_view_payload_delta_vs_raw_bytes": 15860,
+              "explicit_token_view_payload_delta_vs_raw_bytes": 15598,
+              "candidate_hits": {
+                "numerator": 7930,
+                "denominator": 8192
+              },
+              "literal_or_escape": {
+                "numerator": 262,
+                "denominator": 8192
+              },
+              "weighted_rank": {
+                "numerator": 56156,
+                "denominator": 7930
+              }
+            }
+          },
+          "metadata": {
+            "training_unique_address_count": 733,
+            "training_predecessor_context_count": 733,
+            "training_relation_edge_type_count": 2154,
+            "global_frequency_table_bytes": 5131,
+            "relation_table_bytes": 21540
+          }
+        },
+        {
+          "checkpoint": {
+            "numerator": 3,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 4,
+            "denominator": 8
+          },
+          "streams_evaluated": 1,
+          "methods": {
+            "relation": {
+              "transitions": 8192,
+              "raw_address_payload_bytes": 24576,
+              "rank_token_bytes": 4873,
+              "literal_payload_bytes_minimum_view": 9957,
+              "explicit_escape_literal_bytes": 13276,
+              "encoded_payload_bytes_minimum_view": 14830,
+              "encoded_payload_bytes_explicit_token_view": 18149,
+              "minimum_view_payload_delta_vs_raw_bytes": 9746,
+              "explicit_token_view_payload_delta_vs_raw_bytes": 6427,
+              "candidate_hits": {
+                "numerator": 4873,
+                "denominator": 8192
+              },
+              "literal_or_escape": {
+                "numerator": 3319,
+                "denominator": 8192
+              },
+              "weighted_rank": {
+                "numerator": 11742,
+                "denominator": 4873
+              }
+            },
+            "global_frequency": {
+              "transitions": 8192,
+              "raw_address_payload_bytes": 24576,
+              "rank_token_bytes": 5682,
+              "literal_payload_bytes_minimum_view": 7530,
+              "explicit_escape_literal_bytes": 10040,
+              "encoded_payload_bytes_minimum_view": 13212,
+              "encoded_payload_bytes_explicit_token_view": 15722,
+              "minimum_view_payload_delta_vs_raw_bytes": 11364,
+              "explicit_token_view_payload_delta_vs_raw_bytes": 8854,
+              "candidate_hits": {
+                "numerator": 5682,
+                "denominator": 8192
+              },
+              "literal_or_escape": {
+                "numerator": 2510,
+                "denominator": 8192
+              },
+              "weighted_rank": {
+                "numerator": 79451,
+                "denominator": 5682
+              }
+            }
+          },
+          "metadata": {
+            "training_unique_address_count": 834,
+            "training_predecessor_context_count": 834,
+            "training_relation_edge_type_count": 2788,
+            "global_frequency_table_bytes": 5838,
+            "relation_table_bytes": 27880
+          }
+        },
+        {
+          "checkpoint": {
+            "numerator": 4,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 5,
+            "denominator": 8
+          },
+          "streams_evaluated": 1,
+          "methods": {
+            "relation": {
+              "transitions": 8192,
+              "raw_address_payload_bytes": 24576,
+              "rank_token_bytes": 6700,
+              "literal_payload_bytes_minimum_view": 4476,
+              "explicit_escape_literal_bytes": 5968,
+              "encoded_payload_bytes_minimum_view": 11176,
+              "encoded_payload_bytes_explicit_token_view": 12668,
+              "minimum_view_payload_delta_vs_raw_bytes": 13400,
+              "explicit_token_view_payload_delta_vs_raw_bytes": 11908,
+              "candidate_hits": {
+                "numerator": 6700,
+                "denominator": 8192
+              },
+              "literal_or_escape": {
+                "numerator": 1492,
+                "denominator": 8192
+              },
+              "weighted_rank": {
+                "numerator": 15472,
+                "denominator": 6700
+              }
+            },
+            "global_frequency": {
+              "transitions": 8192,
+              "raw_address_payload_bytes": 24576,
+              "rank_token_bytes": 7236,
+              "literal_payload_bytes_minimum_view": 2868,
+              "explicit_escape_literal_bytes": 3824,
+              "encoded_payload_bytes_minimum_view": 10104,
+              "encoded_payload_bytes_explicit_token_view": 11060,
+              "minimum_view_payload_delta_vs_raw_bytes": 14472,
+              "explicit_token_view_payload_delta_vs_raw_bytes": 13516,
+              "candidate_hits": {
+                "numerator": 7236,
+                "denominator": 8192
+              },
+              "literal_or_escape": {
+                "numerator": 956,
+                "denominator": 8192
+              },
+              "weighted_rank": {
+                "numerator": 105986,
+                "denominator": 7236
+              }
+            }
+          },
+          "metadata": {
+            "training_unique_address_count": 1344,
+            "training_predecessor_context_count": 1344,
+            "training_relation_edge_type_count": 4061,
+            "global_frequency_table_bytes": 9408,
+            "relation_table_bytes": 40610
+          }
+        },
+        {
+          "checkpoint": {
+            "numerator": 5,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 6,
+            "denominator": 8
+          },
+          "streams_evaluated": 1,
+          "methods": {
+            "relation": {
+              "transitions": 8192,
+              "raw_address_payload_bytes": 24576,
+              "rank_token_bytes": 7392,
+              "literal_payload_bytes_minimum_view": 2400,
+              "explicit_escape_literal_bytes": 3200,
+              "encoded_payload_bytes_minimum_view": 9792,
+              "encoded_payload_bytes_explicit_token_view": 10592,
+              "minimum_view_payload_delta_vs_raw_bytes": 14784,
+              "explicit_token_view_payload_delta_vs_raw_bytes": 13984,
+              "candidate_hits": {
+                "numerator": 7392,
+                "denominator": 8192
+              },
+              "literal_or_escape": {
+                "numerator": 800,
+                "denominator": 8192
+              },
+              "weighted_rank": {
+                "numerator": 16135,
+                "denominator": 7392
+              }
+            },
+            "global_frequency": {
+              "transitions": 8192,
+              "raw_address_payload_bytes": 24576,
+              "rank_token_bytes": 7643,
+              "literal_payload_bytes_minimum_view": 1647,
+              "explicit_escape_literal_bytes": 2196,
+              "encoded_payload_bytes_minimum_view": 9290,
+              "encoded_payload_bytes_explicit_token_view": 9839,
+              "minimum_view_payload_delta_vs_raw_bytes": 15286,
+              "explicit_token_view_payload_delta_vs_raw_bytes": 14737,
+              "candidate_hits": {
+                "numerator": 7643,
+                "denominator": 8192
+              },
+              "literal_or_escape": {
+                "numerator": 549,
+                "denominator": 8192
+              },
+              "weighted_rank": {
+                "numerator": 90141,
+                "denominator": 7643
+              }
+            }
+          },
+          "metadata": {
+            "training_unique_address_count": 1693,
+            "training_predecessor_context_count": 1693,
+            "training_relation_edge_type_count": 5259,
+            "global_frequency_table_bytes": 11851,
+            "relation_table_bytes": 52590
+          }
+        },
+        {
+          "checkpoint": {
+            "numerator": 6,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 7,
+            "denominator": 8
+          },
+          "streams_evaluated": 1,
+          "methods": {
+            "relation": {
+              "transitions": 8192,
+              "raw_address_payload_bytes": 24576,
+              "rank_token_bytes": 7090,
+              "literal_payload_bytes_minimum_view": 3306,
+              "explicit_escape_literal_bytes": 4408,
+              "encoded_payload_bytes_minimum_view": 10396,
+              "encoded_payload_bytes_explicit_token_view": 11498,
+              "minimum_view_payload_delta_vs_raw_bytes": 14180,
+              "explicit_token_view_payload_delta_vs_raw_bytes": 13078,
+              "candidate_hits": {
+                "numerator": 7090,
+                "denominator": 8192
+              },
+              "literal_or_escape": {
+                "numerator": 1102,
+                "denominator": 8192
+              },
+              "weighted_rank": {
+                "numerator": 16886,
+                "denominator": 7090
+              }
+            },
+            "global_frequency": {
+              "transitions": 8192,
+              "raw_address_payload_bytes": 24576,
+              "rank_token_bytes": 7513,
+              "literal_payload_bytes_minimum_view": 2037,
+              "explicit_escape_literal_bytes": 2716,
+              "encoded_payload_bytes_minimum_view": 9550,
+              "encoded_payload_bytes_explicit_token_view": 10229,
+              "minimum_view_payload_delta_vs_raw_bytes": 15026,
+              "explicit_token_view_payload_delta_vs_raw_bytes": 14347,
+              "candidate_hits": {
+                "numerator": 7513,
+                "denominator": 8192
+              },
+              "literal_or_escape": {
+                "numerator": 679,
+                "denominator": 8192
+              },
+              "weighted_rank": {
+                "numerator": 98357,
+                "denominator": 7513
+              }
+            }
+          },
+          "metadata": {
+            "training_unique_address_count": 1838,
+            "training_predecessor_context_count": 1838,
+            "training_relation_edge_type_count": 5970,
+            "global_frequency_table_bytes": 12866,
+            "relation_table_bytes": 59700
+          }
+        },
+        {
+          "checkpoint": {
+            "numerator": 7,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 8,
+            "denominator": 8
+          },
+          "streams_evaluated": 1,
+          "methods": {
+            "relation": {
+              "transitions": 8192,
+              "raw_address_payload_bytes": 24576,
+              "rank_token_bytes": 7251,
+              "literal_payload_bytes_minimum_view": 2823,
+              "explicit_escape_literal_bytes": 3764,
+              "encoded_payload_bytes_minimum_view": 10074,
+              "encoded_payload_bytes_explicit_token_view": 11015,
+              "minimum_view_payload_delta_vs_raw_bytes": 14502,
+              "explicit_token_view_payload_delta_vs_raw_bytes": 13561,
+              "candidate_hits": {
+                "numerator": 7251,
+                "denominator": 8192
+              },
+              "literal_or_escape": {
+                "numerator": 941,
+                "denominator": 8192
+              },
+              "weighted_rank": {
+                "numerator": 19653,
+                "denominator": 7251
+              }
+            },
+            "global_frequency": {
+              "transitions": 8192,
+              "raw_address_payload_bytes": 24576,
+              "rank_token_bytes": 7500,
+              "literal_payload_bytes_minimum_view": 2076,
+              "explicit_escape_literal_bytes": 2768,
+              "encoded_payload_bytes_minimum_view": 9576,
+              "encoded_payload_bytes_explicit_token_view": 10268,
+              "minimum_view_payload_delta_vs_raw_bytes": 15000,
+              "explicit_token_view_payload_delta_vs_raw_bytes": 14308,
+              "candidate_hits": {
+                "numerator": 7500,
+                "denominator": 8192
+              },
+              "literal_or_escape": {
+                "numerator": 692,
+                "denominator": 8192
+              },
+              "weighted_rank": {
+                "numerator": 70928,
+                "denominator": 7500
+              }
+            }
+          },
+          "metadata": {
+            "training_unique_address_count": 1978,
+            "training_predecessor_context_count": 1978,
+            "training_relation_edge_type_count": 6985,
+            "global_frequency_table_bytes": 13846,
+            "relation_table_bytes": 69850
+          }
+        }
+      ]
+    },
+    {
+      "domain": "audio_pcm16",
+      "source": "/home/ubuntu/tct_color_codec/rain_london.wav",
+      "source_sha256": "21f958d0842eee1dfa938dc62758eaca3415fe3f54caa15af16288d88d26e59d",
+      "raw_pcm_sha256": "fe705489b08fc735e1f8cbdc05bbc28c96a6c72e08f5165ae766bb9041c78daa",
+      "mapping_roundtrip": true,
+      "source_metadata": {
+        "channels": 2,
+        "sample_rate": 44100,
+        "frames_used": 300000
+      },
+      "stream_count": 2,
+      "total_sites": 600000,
+      "raw_exact_storage_bytes": 1800000,
+      "rolling_blocks": [
+        {
+          "checkpoint": {
+            "numerator": 1,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 2,
+            "denominator": 8
+          },
+          "streams_evaluated": 2,
+          "methods": {
+            "relation": {
+              "transitions": 75000,
+              "raw_address_payload_bytes": 225000,
+              "rank_token_bytes": 172,
+              "literal_payload_bytes_minimum_view": 224484,
+              "explicit_escape_literal_bytes": 299312,
+              "encoded_payload_bytes_minimum_view": 224656,
+              "encoded_payload_bytes_explicit_token_view": 299484,
+              "minimum_view_payload_delta_vs_raw_bytes": 344,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -74484,
+              "candidate_hits": {
+                "numerator": 172,
+                "denominator": 75000
+              },
+              "literal_or_escape": {
+                "numerator": 74828,
+                "denominator": 75000
+              },
+              "weighted_rank": {
+                "numerator": 565,
+                "denominator": 172
+              }
+            },
+            "global_frequency": {
+              "transitions": 75000,
+              "raw_address_payload_bytes": 225000,
+              "rank_token_bytes": 1096,
+              "literal_payload_bytes_minimum_view": 221712,
+              "explicit_escape_literal_bytes": 295616,
+              "encoded_payload_bytes_minimum_view": 222808,
+              "encoded_payload_bytes_explicit_token_view": 296712,
+              "minimum_view_payload_delta_vs_raw_bytes": 2192,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -71712,
+              "candidate_hits": {
+                "numerator": 1096,
+                "denominator": 75000
+              },
+              "literal_or_escape": {
+                "numerator": 73904,
+                "denominator": 75000
+              },
+              "weighted_rank": {
+                "numerator": 141318,
+                "denominator": 1096
+              }
+            }
+          },
+          "metadata": {
+            "training_unique_address_count": 20741,
+            "training_predecessor_context_count": 20739,
+            "training_relation_edge_type_count": 74165,
+            "global_frequency_table_bytes": 145187,
+            "relation_table_bytes": 741650
+          }
+        },
+        {
+          "checkpoint": {
+            "numerator": 2,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 3,
+            "denominator": 8
+          },
+          "streams_evaluated": 2,
+          "methods": {
+            "relation": {
+              "transitions": 75000,
+              "raw_address_payload_bytes": 225000,
+              "rank_token_bytes": 329,
+              "literal_payload_bytes_minimum_view": 224013,
+              "explicit_escape_literal_bytes": 298684,
+              "encoded_payload_bytes_minimum_view": 224342,
+              "encoded_payload_bytes_explicit_token_view": 299013,
+              "minimum_view_payload_delta_vs_raw_bytes": 658,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -74013,
+              "candidate_hits": {
+                "numerator": 329,
+                "denominator": 75000
+              },
+              "literal_or_escape": {
+                "numerator": 74671,
+                "denominator": 75000
+              },
+              "weighted_rank": {
+                "numerator": 1470,
+                "denominator": 329
+              }
+            },
+            "global_frequency": {
+              "transitions": 75000,
+              "raw_address_payload_bytes": 225000,
+              "rank_token_bytes": 1313,
+              "literal_payload_bytes_minimum_view": 221061,
+              "explicit_escape_literal_bytes": 294748,
+              "encoded_payload_bytes_minimum_view": 222374,
+              "encoded_payload_bytes_explicit_token_view": 296061,
+              "minimum_view_payload_delta_vs_raw_bytes": 2626,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -71061,
+              "candidate_hits": {
+                "numerator": 1313,
+                "denominator": 75000
+              },
+              "literal_or_escape": {
+                "numerator": 73687,
+                "denominator": 75000
+              },
+              "weighted_rank": {
+                "numerator": 169538,
+                "denominator": 1313
+              }
+            }
+          },
+          "metadata": {
+            "training_unique_address_count": 44523,
+            "training_predecessor_context_count": 44522,
+            "training_relation_edge_type_count": 148942,
+            "global_frequency_table_bytes": 311661,
+            "relation_table_bytes": 1489420
+          }
+        },
+        {
+          "checkpoint": {
+            "numerator": 3,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 4,
+            "denominator": 8
+          },
+          "streams_evaluated": 2,
+          "methods": {
+            "relation": {
+              "transitions": 75000,
+              "raw_address_payload_bytes": 225000,
+              "rank_token_bytes": 314,
+              "literal_payload_bytes_minimum_view": 224058,
+              "explicit_escape_literal_bytes": 298744,
+              "encoded_payload_bytes_minimum_view": 224372,
+              "encoded_payload_bytes_explicit_token_view": 299058,
+              "minimum_view_payload_delta_vs_raw_bytes": 628,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -74058,
+              "candidate_hits": {
+                "numerator": 314,
+                "denominator": 75000
+              },
+              "literal_or_escape": {
+                "numerator": 74686,
+                "denominator": 75000
+              },
+              "weighted_rank": {
+                "numerator": 1457,
+                "denominator": 314
+              }
+            },
+            "global_frequency": {
+              "transitions": 75000,
+              "raw_address_payload_bytes": 225000,
+              "rank_token_bytes": 677,
+              "literal_payload_bytes_minimum_view": 222969,
+              "explicit_escape_literal_bytes": 297292,
+              "encoded_payload_bytes_minimum_view": 223646,
+              "encoded_payload_bytes_explicit_token_view": 297969,
+              "minimum_view_payload_delta_vs_raw_bytes": 1354,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -72969,
+              "candidate_hits": {
+                "numerator": 677,
+                "denominator": 75000
+              },
+              "literal_or_escape": {
+                "numerator": 74323,
+                "denominator": 75000
+              },
+              "weighted_rank": {
+                "numerator": 85509,
+                "denominator": 677
+              }
+            }
+          },
+          "metadata": {
+            "training_unique_address_count": 51987,
+            "training_predecessor_context_count": 51987,
+            "training_relation_edge_type_count": 223543,
+            "global_frequency_table_bytes": 363909,
+            "relation_table_bytes": 2235430
+          }
+        },
+        {
+          "checkpoint": {
+            "numerator": 4,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 5,
+            "denominator": 8
+          },
+          "streams_evaluated": 2,
+          "methods": {
+            "relation": {
+              "transitions": 75000,
+              "raw_address_payload_bytes": 225000,
+              "rank_token_bytes": 492,
+              "literal_payload_bytes_minimum_view": 223524,
+              "explicit_escape_literal_bytes": 298032,
+              "encoded_payload_bytes_minimum_view": 224016,
+              "encoded_payload_bytes_explicit_token_view": 298524,
+              "minimum_view_payload_delta_vs_raw_bytes": 984,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -73524,
+              "candidate_hits": {
+                "numerator": 492,
+                "denominator": 75000
+              },
+              "literal_or_escape": {
+                "numerator": 74508,
+                "denominator": 75000
+              },
+              "weighted_rank": {
+                "numerator": 2740,
+                "denominator": 492
+              }
+            },
+            "global_frequency": {
+              "transitions": 75000,
+              "raw_address_payload_bytes": 225000,
+              "rank_token_bytes": 1303,
+              "literal_payload_bytes_minimum_view": 221091,
+              "explicit_escape_literal_bytes": 294788,
+              "encoded_payload_bytes_minimum_view": 222394,
+              "encoded_payload_bytes_explicit_token_view": 296091,
+              "minimum_view_payload_delta_vs_raw_bytes": 2606,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -71091,
+              "candidate_hits": {
+                "numerator": 1303,
+                "denominator": 75000
+              },
+              "literal_or_escape": {
+                "numerator": 73697,
+                "denominator": 75000
+              },
+              "weighted_rank": {
+                "numerator": 157846,
+                "denominator": 1303
+              }
+            }
+          },
+          "metadata": {
+            "training_unique_address_count": 61928,
+            "training_predecessor_context_count": 61928,
+            "training_relation_edge_type_count": 298175,
+            "global_frequency_table_bytes": 433496,
+            "relation_table_bytes": 2981750
+          }
+        },
+        {
+          "checkpoint": {
+            "numerator": 5,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 6,
+            "denominator": 8
+          },
+          "streams_evaluated": 2,
+          "methods": {
+            "relation": {
+              "transitions": 75000,
+              "raw_address_payload_bytes": 225000,
+              "rank_token_bytes": 562,
+              "literal_payload_bytes_minimum_view": 223314,
+              "explicit_escape_literal_bytes": 297752,
+              "encoded_payload_bytes_minimum_view": 223876,
+              "encoded_payload_bytes_explicit_token_view": 298314,
+              "minimum_view_payload_delta_vs_raw_bytes": 1124,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -73314,
+              "candidate_hits": {
+                "numerator": 562,
+                "denominator": 75000
+              },
+              "literal_or_escape": {
+                "numerator": 74438,
+                "denominator": 75000
+              },
+              "weighted_rank": {
+                "numerator": 3245,
+                "denominator": 562
+              }
+            },
+            "global_frequency": {
+              "transitions": 75000,
+              "raw_address_payload_bytes": 225000,
+              "rank_token_bytes": 797,
+              "literal_payload_bytes_minimum_view": 222609,
+              "explicit_escape_literal_bytes": 296812,
+              "encoded_payload_bytes_minimum_view": 223406,
+              "encoded_payload_bytes_explicit_token_view": 297609,
+              "minimum_view_payload_delta_vs_raw_bytes": 1594,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -72609,
+              "candidate_hits": {
+                "numerator": 797,
+                "denominator": 75000
+              },
+              "literal_or_escape": {
+                "numerator": 74203,
+                "denominator": 75000
+              },
+              "weighted_rank": {
+                "numerator": 99353,
+                "denominator": 797
+              }
+            }
+          },
+          "metadata": {
+            "training_unique_address_count": 67667,
+            "training_predecessor_context_count": 67667,
+            "training_relation_edge_type_count": 372623,
+            "global_frequency_table_bytes": 473669,
+            "relation_table_bytes": 3726230
+          }
+        },
+        {
+          "checkpoint": {
+            "numerator": 6,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 7,
+            "denominator": 8
+          },
+          "streams_evaluated": 2,
+          "methods": {
+            "relation": {
+              "transitions": 75000,
+              "raw_address_payload_bytes": 225000,
+              "rank_token_bytes": 559,
+              "literal_payload_bytes_minimum_view": 223323,
+              "explicit_escape_literal_bytes": 297764,
+              "encoded_payload_bytes_minimum_view": 223882,
+              "encoded_payload_bytes_explicit_token_view": 298323,
+              "minimum_view_payload_delta_vs_raw_bytes": 1118,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -73323,
+              "candidate_hits": {
+                "numerator": 559,
+                "denominator": 75000
+              },
+              "literal_or_escape": {
+                "numerator": 74441,
+                "denominator": 75000
+              },
+              "weighted_rank": {
+                "numerator": 3460,
+                "denominator": 559
+              }
+            },
+            "global_frequency": {
+              "transitions": 75000,
+              "raw_address_payload_bytes": 225000,
+              "rank_token_bytes": 829,
+              "literal_payload_bytes_minimum_view": 222513,
+              "explicit_escape_literal_bytes": 296684,
+              "encoded_payload_bytes_minimum_view": 223342,
+              "encoded_payload_bytes_explicit_token_view": 297513,
+              "minimum_view_payload_delta_vs_raw_bytes": 1658,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -72513,
+              "candidate_hits": {
+                "numerator": 829,
+                "denominator": 75000
+              },
+              "literal_or_escape": {
+                "numerator": 74171,
+                "denominator": 75000
+              },
+              "weighted_rank": {
+                "numerator": 106275,
+                "denominator": 829
+              }
+            }
+          },
+          "metadata": {
+            "training_unique_address_count": 72339,
+            "training_predecessor_context_count": 72339,
+            "training_relation_edge_type_count": 446937,
+            "global_frequency_table_bytes": 506373,
+            "relation_table_bytes": 4469370
+          }
+        },
+        {
+          "checkpoint": {
+            "numerator": 7,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 8,
+            "denominator": 8
+          },
+          "streams_evaluated": 2,
+          "methods": {
+            "relation": {
+              "transitions": 75000,
+              "raw_address_payload_bytes": 225000,
+              "rank_token_bytes": 826,
+              "literal_payload_bytes_minimum_view": 222522,
+              "explicit_escape_literal_bytes": 296696,
+              "encoded_payload_bytes_minimum_view": 223348,
+              "encoded_payload_bytes_explicit_token_view": 297522,
+              "minimum_view_payload_delta_vs_raw_bytes": 1652,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -72522,
+              "candidate_hits": {
+                "numerator": 826,
+                "denominator": 75000
+              },
+              "literal_or_escape": {
+                "numerator": 74174,
+                "denominator": 75000
+              },
+              "weighted_rank": {
+                "numerator": 5662,
+                "denominator": 826
+              }
+            },
+            "global_frequency": {
+              "transitions": 75000,
+              "raw_address_payload_bytes": 225000,
+              "rank_token_bytes": 911,
+              "literal_payload_bytes_minimum_view": 222267,
+              "explicit_escape_literal_bytes": 296356,
+              "encoded_payload_bytes_minimum_view": 223178,
+              "encoded_payload_bytes_explicit_token_view": 297267,
+              "minimum_view_payload_delta_vs_raw_bytes": 1822,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -72267,
+              "candidate_hits": {
+                "numerator": 911,
+                "denominator": 75000
+              },
+              "literal_or_escape": {
+                "numerator": 74089,
+                "denominator": 75000
+              },
+              "weighted_rank": {
+                "numerator": 118480,
+                "denominator": 911
+              }
+            }
+          },
+          "metadata": {
+            "training_unique_address_count": 81407,
+            "training_predecessor_context_count": 81407,
+            "training_relation_edge_type_count": 521325,
+            "global_frequency_table_bytes": 569849,
+            "relation_table_bytes": 5213250
+          }
+        }
+      ]
+    },
+    {
+      "domain": "integer_puzzle_codebook",
+      "source": "/home/ubuntu/glm_rgb_upload/source_material/ToDo/hiding_in_floats/elf/puzzles.csv",
+      "source_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+      "mapping_roundtrip": true,
+      "rows": 1000,
+      "unique_exact_values": 28538,
+      "stream_count": 1000,
+      "total_sites": 30415,
+      "raw_exact_storage_bytes": 91245,
+      "rolling_blocks": [
+        {
+          "checkpoint": {
+            "numerator": 1,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 2,
+            "denominator": 8
+          },
+          "streams_evaluated": 996,
+          "methods": {
+            "relation": {
+              "transitions": 3786,
+              "raw_address_payload_bytes": 11358,
+              "rank_token_bytes": 0,
+              "literal_payload_bytes_minimum_view": 11358,
+              "explicit_escape_literal_bytes": 15144,
+              "encoded_payload_bytes_minimum_view": 11358,
+              "encoded_payload_bytes_explicit_token_view": 15144,
+              "minimum_view_payload_delta_vs_raw_bytes": 0,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -3786,
+              "candidate_hits": {
+                "numerator": 0,
+                "denominator": 3786
+              },
+              "literal_or_escape": {
+                "numerator": 3786,
+                "denominator": 3786
+              },
+              "weighted_rank": {
+                "numerator": 0,
+                "denominator": 0
+              }
+            },
+            "global_frequency": {
+              "transitions": 3786,
+              "raw_address_payload_bytes": 11358,
+              "rank_token_bytes": 0,
+              "literal_payload_bytes_minimum_view": 11358,
+              "explicit_escape_literal_bytes": 15144,
+              "encoded_payload_bytes_minimum_view": 11358,
+              "encoded_payload_bytes_explicit_token_view": 15144,
+              "minimum_view_payload_delta_vs_raw_bytes": 0,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -3786,
+              "candidate_hits": {
+                "numerator": 0,
+                "denominator": 3786
+              },
+              "literal_or_escape": {
+                "numerator": 3786,
+                "denominator": 3786
+              },
+              "weighted_rank": {
+                "numerator": 0,
+                "denominator": 0
+              }
+            }
+          },
+          "metadata": {
+            "training_unique_address_count": 3440,
+            "training_predecessor_context_count": 2456,
+            "training_relation_edge_type_count": 2456,
+            "global_frequency_table_bytes": 24080,
+            "relation_table_bytes": 24560
+          }
+        },
+        {
+          "checkpoint": {
+            "numerator": 2,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 3,
+            "denominator": 8
+          },
+          "streams_evaluated": 990,
+          "methods": {
+            "relation": {
+              "transitions": 3769,
+              "raw_address_payload_bytes": 11307,
+              "rank_token_bytes": 0,
+              "literal_payload_bytes_minimum_view": 11307,
+              "explicit_escape_literal_bytes": 15076,
+              "encoded_payload_bytes_minimum_view": 11307,
+              "encoded_payload_bytes_explicit_token_view": 15076,
+              "minimum_view_payload_delta_vs_raw_bytes": 0,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -3769,
+              "candidate_hits": {
+                "numerator": 0,
+                "denominator": 3769
+              },
+              "literal_or_escape": {
+                "numerator": 3769,
+                "denominator": 3769
+              },
+              "weighted_rank": {
+                "numerator": 0,
+                "denominator": 0
+              }
+            },
+            "global_frequency": {
+              "transitions": 3769,
+              "raw_address_payload_bytes": 11307,
+              "rank_token_bytes": 0,
+              "literal_payload_bytes_minimum_view": 11307,
+              "explicit_escape_literal_bytes": 15076,
+              "encoded_payload_bytes_minimum_view": 11307,
+              "encoded_payload_bytes_explicit_token_view": 15076,
+              "minimum_view_payload_delta_vs_raw_bytes": 0,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -3769,
+              "candidate_hits": {
+                "numerator": 0,
+                "denominator": 3769
+              },
+              "literal_or_escape": {
+                "numerator": 3769,
+                "denominator": 3769
+              },
+              "weighted_rank": {
+                "numerator": 0,
+                "denominator": 0
+              }
+            }
+          },
+          "metadata": {
+            "training_unique_address_count": 7217,
+            "training_predecessor_context_count": 6230,
+            "training_relation_edge_type_count": 6230,
+            "global_frequency_table_bytes": 50519,
+            "relation_table_bytes": 62300
+          }
+        },
+        {
+          "checkpoint": {
+            "numerator": 3,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 4,
+            "denominator": 8
+          },
+          "streams_evaluated": 997,
+          "methods": {
+            "relation": {
+              "transitions": 3960,
+              "raw_address_payload_bytes": 11880,
+              "rank_token_bytes": 0,
+              "literal_payload_bytes_minimum_view": 11880,
+              "explicit_escape_literal_bytes": 15840,
+              "encoded_payload_bytes_minimum_view": 11880,
+              "encoded_payload_bytes_explicit_token_view": 15840,
+              "minimum_view_payload_delta_vs_raw_bytes": 0,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -3960,
+              "candidate_hits": {
+                "numerator": 0,
+                "denominator": 3960
+              },
+              "literal_or_escape": {
+                "numerator": 3960,
+                "denominator": 3960
+              },
+              "weighted_rank": {
+                "numerator": 0,
+                "denominator": 0
+              }
+            },
+            "global_frequency": {
+              "transitions": 3960,
+              "raw_address_payload_bytes": 11880,
+              "rank_token_bytes": 1,
+              "literal_payload_bytes_minimum_view": 11877,
+              "explicit_escape_literal_bytes": 15836,
+              "encoded_payload_bytes_minimum_view": 11878,
+              "encoded_payload_bytes_explicit_token_view": 15837,
+              "minimum_view_payload_delta_vs_raw_bytes": 2,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -3957,
+              "candidate_hits": {
+                "numerator": 1,
+                "denominator": 3960
+              },
+              "literal_or_escape": {
+                "numerator": 3959,
+                "denominator": 3960
+              },
+              "weighted_rank": {
+                "numerator": 1,
+                "denominator": 1
+              }
+            }
+          },
+          "metadata": {
+            "training_unique_address_count": 10992,
+            "training_predecessor_context_count": 9996,
+            "training_relation_edge_type_count": 9996,
+            "global_frequency_table_bytes": 76944,
+            "relation_table_bytes": 99960
+          }
+        },
+        {
+          "checkpoint": {
+            "numerator": 4,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 5,
+            "denominator": 8
+          },
+          "streams_evaluated": 990,
+          "methods": {
+            "relation": {
+              "transitions": 3621,
+              "raw_address_payload_bytes": 10863,
+              "rank_token_bytes": 0,
+              "literal_payload_bytes_minimum_view": 10863,
+              "explicit_escape_literal_bytes": 14484,
+              "encoded_payload_bytes_minimum_view": 10863,
+              "encoded_payload_bytes_explicit_token_view": 14484,
+              "minimum_view_payload_delta_vs_raw_bytes": 0,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -3621,
+              "candidate_hits": {
+                "numerator": 0,
+                "denominator": 3621
+              },
+              "literal_or_escape": {
+                "numerator": 3621,
+                "denominator": 3621
+              },
+              "weighted_rank": {
+                "numerator": 0,
+                "denominator": 0
+              }
+            },
+            "global_frequency": {
+              "transitions": 3621,
+              "raw_address_payload_bytes": 10863,
+              "rank_token_bytes": 0,
+              "literal_payload_bytes_minimum_view": 10863,
+              "explicit_escape_literal_bytes": 14484,
+              "encoded_payload_bytes_minimum_view": 10863,
+              "encoded_payload_bytes_explicit_token_view": 14484,
+              "minimum_view_payload_delta_vs_raw_bytes": 0,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -3621,
+              "candidate_hits": {
+                "numerator": 0,
+                "denominator": 3621
+              },
+              "literal_or_escape": {
+                "numerator": 3621,
+                "denominator": 3621
+              },
+              "weighted_rank": {
+                "numerator": 0,
+                "denominator": 0
+              }
+            }
+          },
+          "metadata": {
+            "training_unique_address_count": 14936,
+            "training_predecessor_context_count": 13946,
+            "training_relation_edge_type_count": 13946,
+            "global_frequency_table_bytes": 104552,
+            "relation_table_bytes": 139460
+          }
+        },
+        {
+          "checkpoint": {
+            "numerator": 5,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 6,
+            "denominator": 8
+          },
+          "streams_evaluated": 993,
+          "methods": {
+            "relation": {
+              "transitions": 3865,
+              "raw_address_payload_bytes": 11595,
+              "rank_token_bytes": 0,
+              "literal_payload_bytes_minimum_view": 11595,
+              "explicit_escape_literal_bytes": 15460,
+              "encoded_payload_bytes_minimum_view": 11595,
+              "encoded_payload_bytes_explicit_token_view": 15460,
+              "minimum_view_payload_delta_vs_raw_bytes": 0,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -3865,
+              "candidate_hits": {
+                "numerator": 0,
+                "denominator": 3865
+              },
+              "literal_or_escape": {
+                "numerator": 3865,
+                "denominator": 3865
+              },
+              "weighted_rank": {
+                "numerator": 0,
+                "denominator": 0
+              }
+            },
+            "global_frequency": {
+              "transitions": 3865,
+              "raw_address_payload_bytes": 11595,
+              "rank_token_bytes": 1,
+              "literal_payload_bytes_minimum_view": 11592,
+              "explicit_escape_literal_bytes": 15456,
+              "encoded_payload_bytes_minimum_view": 11593,
+              "encoded_payload_bytes_explicit_token_view": 15457,
+              "minimum_view_payload_delta_vs_raw_bytes": 2,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -3862,
+              "candidate_hits": {
+                "numerator": 1,
+                "denominator": 3865
+              },
+              "literal_or_escape": {
+                "numerator": 3864,
+                "denominator": 3865
+              },
+              "weighted_rank": {
+                "numerator": 2,
+                "denominator": 1
+              }
+            }
+          },
+          "metadata": {
+            "training_unique_address_count": 18556,
+            "training_predecessor_context_count": 17564,
+            "training_relation_edge_type_count": 17564,
+            "global_frequency_table_bytes": 129892,
+            "relation_table_bytes": 175640
+          }
+        },
+        {
+          "checkpoint": {
+            "numerator": 6,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 7,
+            "denominator": 8
+          },
+          "streams_evaluated": 993,
+          "methods": {
+            "relation": {
+              "transitions": 3690,
+              "raw_address_payload_bytes": 11070,
+              "rank_token_bytes": 0,
+              "literal_payload_bytes_minimum_view": 11070,
+              "explicit_escape_literal_bytes": 14760,
+              "encoded_payload_bytes_minimum_view": 11070,
+              "encoded_payload_bytes_explicit_token_view": 14760,
+              "minimum_view_payload_delta_vs_raw_bytes": 0,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -3690,
+              "candidate_hits": {
+                "numerator": 0,
+                "denominator": 3690
+              },
+              "literal_or_escape": {
+                "numerator": 3690,
+                "denominator": 3690
+              },
+              "weighted_rank": {
+                "numerator": 0,
+                "denominator": 0
+              }
+            },
+            "global_frequency": {
+              "transitions": 3690,
+              "raw_address_payload_bytes": 11070,
+              "rank_token_bytes": 1,
+              "literal_payload_bytes_minimum_view": 11067,
+              "explicit_escape_literal_bytes": 14756,
+              "encoded_payload_bytes_minimum_view": 11068,
+              "encoded_payload_bytes_explicit_token_view": 14757,
+              "minimum_view_payload_delta_vs_raw_bytes": 2,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -3687,
+              "candidate_hits": {
+                "numerator": 1,
+                "denominator": 3690
+              },
+              "literal_or_escape": {
+                "numerator": 3689,
+                "denominator": 3690
+              },
+              "weighted_rank": {
+                "numerator": 1,
+                "denominator": 1
+              }
+            }
+          },
+          "metadata": {
+            "training_unique_address_count": 22424,
+            "training_predecessor_context_count": 21432,
+            "training_relation_edge_type_count": 21432,
+            "global_frequency_table_bytes": 156968,
+            "relation_table_bytes": 214320
+          }
+        },
+        {
+          "checkpoint": {
+            "numerator": 7,
+            "denominator": 8
+          },
+          "next_checkpoint": {
+            "numerator": 8,
+            "denominator": 8
+          },
+          "streams_evaluated": 1000,
+          "methods": {
+            "relation": {
+              "transitions": 4284,
+              "raw_address_payload_bytes": 12852,
+              "rank_token_bytes": 0,
+              "literal_payload_bytes_minimum_view": 12852,
+              "explicit_escape_literal_bytes": 17136,
+              "encoded_payload_bytes_minimum_view": 12852,
+              "encoded_payload_bytes_explicit_token_view": 17136,
+              "minimum_view_payload_delta_vs_raw_bytes": 0,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -4284,
+              "candidate_hits": {
+                "numerator": 0,
+                "denominator": 4284
+              },
+              "literal_or_escape": {
+                "numerator": 4284,
+                "denominator": 4284
+              },
+              "weighted_rank": {
+                "numerator": 0,
+                "denominator": 0
+              }
+            },
+            "global_frequency": {
+              "transitions": 4284,
+              "raw_address_payload_bytes": 12852,
+              "rank_token_bytes": 1,
+              "literal_payload_bytes_minimum_view": 12849,
+              "explicit_escape_literal_bytes": 17132,
+              "encoded_payload_bytes_minimum_view": 12850,
+              "encoded_payload_bytes_explicit_token_view": 17133,
+              "minimum_view_payload_delta_vs_raw_bytes": 2,
+              "explicit_token_view_payload_delta_vs_raw_bytes": -4281,
+              "candidate_hits": {
+                "numerator": 1,
+                "denominator": 4284
+              },
+              "literal_or_escape": {
+                "numerator": 4283,
+                "denominator": 4284
+              },
+              "weighted_rank": {
+                "numerator": 4,
+                "denominator": 1
+              }
+            }
+          },
+          "metadata": {
+            "training_unique_address_count": 26128,
+            "training_predecessor_context_count": 25129,
+            "training_relation_edge_type_count": 25131,
+            "global_frequency_table_bytes": 182896,
+            "relation_table_bytes": 251310
+          }
+        }
+      ]
+    }
+  ],
+  "all_mapping_roundtrips_pass": true,
+  "production_change": false,
+  "all_checks_pass": true
+}

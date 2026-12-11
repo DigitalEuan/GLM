@@ -39,3 +39,11 @@ Each independent stream uses seven fixed rational checkpoints. The prefix before
 OtOb retains high rolling relation recall; audio address coverage grows from 38,263/75,000 to 74,309/75,000 while relation hits remain sparse; photographic image results are uneven and late-improving. Puzzle row-local target coverage and relation recall remain zero at every checkpoint, confirming that row-local value novelty—not merely RGB geometry—is the main limitation under this protocol. The corrected artifact passes all checks and changes no production default.
 
 Next work is exact storage/literal-cost analysis over the rolling blocks, followed by carefully justified context pooling only where it does not violate channel, row, raster, or causal boundaries.
+
+## Step 36 result: exact rolling storage and literal-cost accounting
+
+Implemented in `scripts/tct_phase5_step36_rolling_storage_literal_cost.py`; output is `working/phase5_step36_rolling_storage_literal_cost.json`.
+
+The declared byte contract is 3 bytes per raw address, 1 byte per candidate rank, and either 3 literal bytes on a minimum-payload view or 1 escape plus 3 literal bytes on an explicit-token view. Global-frequency and relation-table metadata are separate measured fields. Across rolling blocks, OtOb had enough candidate coverage for large payload savings; photographic images, audio, and puzzles did not. Explicit escape tokens made sparse cases larger than raw storage. Metadata dominates when tables are counted independently per block, so no compression promotion is justified.
+
+Acceptance status: exact integer byte arithmetic, real-source mappings, rolling stream boundaries, JSON parsing, and no-production-change checks passed. Future storage evaluation must define table reuse and persistence before total-cost comparison.
