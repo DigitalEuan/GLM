@@ -1,0 +1,96 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 10 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: 20 of 20 bound checks on five constants at four depths, a worst gap of 0.952099 of the
+  stated bound, every bound exactly `2**-k` at six depths, 3 of 3 refusals and 1 exact value with a bound
+  of 0, 5 of 5 marks, and 15 tests.
+directives:
+- D21
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - reasoning/exact_arithmetic_study.py
+  - reasoning/exact_bound.py
+  - reasoning/exact_real.py
+  - runtime/toolbox.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: EXACT_BOUND_STUDY.md
+  test:
+  - test_exact_bound.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: EXACT_BOUND_STUDY
+junctions: []
+last_altered: 10 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - B1
+  - B2
+  - B3
+  - B4
+  - B5
+  met:
+  - B1
+  - B2
+  - B3
+  - B4
+  - B5
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: 'The intake item `hiding_in_floats` offers a bound that shrinks to zero: ask a quantity to a
+  named precision and get a rational with a guarantee of how far it can be from the value, plus an honest
+  refusal where no such bound exists. The process machinery was already in the package; no question reached
+  it. What does it give the machine, and can the machine be asked?'
+recomputed_by: '`glm_universal.reasoning.exact_bound.bound_report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-what-was-already-taken-and-what-was-not
+  heading: 1. What was already taken, and what was not
+- anchor: 2-the-bar-declared-before-any-measurement
+  heading: 2. The bar, declared before any measurement
+- anchor: 3-what-the-machine-answers
+  heading: 3. What the machine answers
+- anchor: 4-the-measurement
+  heading: 4. The measurement
+- anchor: 5-against-the-glm
+  heading: 5. Against the GLM
+- anchor: 6-what-it-gives-the-machine
+  heading: 6. What it gives the machine
+- anchor: 7-re-running-it
+  heading: 7. Re-running it
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: The bound that shrinks — a named real to k bits, with the rational it sits within
+verdict: 'It gives a named real to k bits, with the rational it sits within and that bound stated as its
+  certificate: `tool bound pi to 12 bits` answers with a rational within `1/4096`, the interval it names,
+  and no float anywhere on the path. A rational the package holds exactly answers with a bound of zero,
+  and a depth past the declared cap is refused by name. All five declared marks held: 20 of 20 checks
+  of the bound against a deeper approximation, every bound exactly `2**-k`, the three refusals, the router
+  through `GLM.py -q`, and no float literal or `float()` call.'
+wobble_deps: []

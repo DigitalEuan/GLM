@@ -1,0 +1,96 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 10 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: 20 of the 20 open records carried no `glm_gain` before this round; 4 of 60 records carry
+  a `glm_use`, 6 carry an acceptance decision and 27 carry a measurement; 15 parts of 60 records are still
+  open, against 30 absorbed.
+directives: []
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - reasoning/exact_arithmetic_study.py
+  - reasoning/hidden_memory.py
+  - reasoning/intake_census.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: INTAKE_TRIAGE_STUDY.md
+  test: []
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: INTAKE_TRIAGE_STUDY
+junctions: []
+last_altered: 10 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - M1
+  - M2
+  - M3
+  - M4
+  - M5
+  - M6
+  - M7
+  met:
+  - M1
+  - M2
+  - M3
+  - M4
+  - M5
+  - M6
+  - M7
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: Of the material the owner has supplied, how much is recorded as something the GLM can do, and
+  how much is only a passing test or a study that has not been measured?
+recomputed_by: '`glm_universal.reasoning.intake_census.intake_census`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-the-question-and-where-it-came-from
+  heading: 1. The question, and where it came from
+- anchor: 2-the-population
+  heading: 2. The population
+- anchor: 3-the-gap-and-why-a-passing-test-looks-like-progress
+  heading: 3. The gap, and why a passing test looks like progress
+- anchor: 4-the-case-the-owner-named
+  heading: 4. The case the owner named
+- anchor: 5-the-instrument
+  heading: 5. The instrument
+- anchor: 6-marks
+  heading: 6. Marks
+- anchor: 7-what-this-leaves
+  heading: 7. What this leaves
+- anchor: 8-the-sweep-of-the-open-records-10-december-2026
+  heading: 8. The sweep of the open records (10 December 2026)
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: 'The intake triage: what the machine gains, and what a passing test hides'
+verdict: 'The stages have held where they ask the machine for something, and triage asks only what an
+  item is about, so 20 open records say nothing about what the item would give the GLM and 4 of 60 records
+  carry a `glm_use`. Passing tests are evidence about an item and not about the machine: the item''s script
+  gave the machine nothing it can reach. `glm_gain` asks the question at triage — the capability, where
+  it would be reached, and what would show it.'
+wobble_deps: []

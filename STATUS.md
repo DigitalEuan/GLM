@@ -13,6 +13,70 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 10 December 2026 (the roadmap round, P4: typed multi-turn state as
+`tool dialogue` over 30 declared dialogues -- an ask where a reference is
+ambiguous, two scales never added, and a refusal carried forward; all five
+marks held (`studies/DIALOGUE_STATE_STUDY.md`), and its `glm_use` recorded from
+`GLM.py -q`).*
+
+*Last altered 10 December 2026 (the roadmap round: the roadmap reviewed and its
+parts aligned, then P3 built -- the typed derivation planner as `tool plan` over
+the thirty pre-registered tasks, all three marks held
+(`studies/DERIVATION_PLANNER_STUDY.md`), and its `glm_use` recorded from
+`GLM.py -q`).*
+
+*Last altered 10 December 2026 (the floats round, second part: the bound that
+shrinks to zero given its own question as `tool bound` -- a named real to k
+bits with the rational it sits within and that bound, all five marks held
+(`studies/EXACT_BOUND_STUDY.md`), and its `glm_use` recorded from `GLM.py
+-q`).*
+
+*Last altered 10 December 2026 (the floats round: `hiding_in_floats` taken its
+first part -- an order question answered exactly, or refused by name, as `tool
+compare`, with its bar declared before the run and all five marks held
+(`studies/EXACT_COMPARE_STUDY.md`), and its `glm_use` recorded from `GLM.py
+-q`).*
+
+*Last altered 10 December 2026 (the dimensions round: `dimensions_aristotle`
+taken the rest of the way -- the sextet atlas moved out of its test into
+`reasoning/sextet_atlas` and promoted as `tool sextet`, with its bar declared
+before the run and all six marks held (`studies/SEXTET_ATLAS_STUDY.md`), and its
+`glm_use` recorded from `GLM.py -q`).*
+
+*Last altered 10 December 2026 (the cent round: `cent_compiler_v12` taken the
+rest of the way -- the compiler promoted as `tool compile` with its bar
+declared before the run and six of seven marks held
+(`studies/CENT_COMPILER_STUDY.md`; the seventh fails because the compiler's own
+certificate is partial on the square-root formula), its `glm_use` recorded from
+`GLM.py -q`, and two repairs: `.venv` skipped by the corpus walk, and
+`Wheels/CentWheels.lean` regenerated from its generator after three lines had
+drifted).*
+
+*Last altered 10 December 2026 (the vision round: `glm_vision_experiments_v14`
+taken the rest of the way -- the self-inspection half promoted as `tool inspect`
+with its bar declared before the run and all five marks held
+(`studies/VISION_INSPECTION_STUDY.md`), its `glm_use` recorded from `GLM.py -q`,
+and the grid half recorded as one that cannot be used here -- the ARC puzzles
+are not in this workspace. The round also repaired a defect it found: both new
+readers took `Fraction(int(c))` and every carrier is a rational, so the
+attention figures were re-taken (`REGISTER_MIX_STUDY.md` §6a)).*
+
+*Last altered 10 December 2026 (Phase 195, the attention round: the intake item
+`attention` taken the rest of the way -- the dial promoted out of the sandbox as
+`reasoning/register_mix` behind `tool mix`, its bar declared before the run and
+all four marks held (`studies/REGISTER_MIX_STUDY.md`), the GLM use recorded
+from `GLM.py -q`, and the record kept at `tested` because the finite claims
+still wait on a Lean toolchain. `ubp_system_kb` was left alone, as the owner
+asked).*
+
+*Last altered 10 December 2026 (Phase 196: `hiding_in_floats` filed and triaged,
+ten of its parts recorded as ledger test results (5 of 5 marks, 26 of 26 groups,
+8 of 8 atlas scripts) with a new `item:-m <module>` test form for package tests,
+the atlas verifier's byte-order-mark defect recorded, the triage's missing
+question found and fixed (`glm_gain`, `studies/INTAKE_TRIAGE_STUDY.md`), and the
+owner's lock on the documents check -- the gate is deferred now, not claimed
+current, and the note is in `AGENTS.md` §5).*
+
 *Last altered 10 December 2026 (Phase 195, the corpus sweep: the "Just closed"
 paragraph carries it, and §1's known failures are now the three census caches the
 sweep could not finish rather than the thirty it started from).*
@@ -131,7 +195,46 @@ ledger as a local-only item).
 Every part of the owner's plan of 19 October 2026 has been taken (§2.0); the
 next round starts from §2.1.
 
-**Just closed: Phase 195 — the stored measurements swept, and the census taken in
+**Just closed: Phase 196 — the items read, the documents check locked, and the
+first part reproduced** (10 December 2026; record in `MASTER_PLAN.md` "Phase
+196"; Phase 195's record is there too). `hiding_in_floats` was added by the
+owner — 331 files in seven packages on what floating point hides — and is
+filed in `INTAKE.yaml` at *triaged*, with its kind, what it offers and its next
+step. By the owner's decision the documents check is now locked: `corpus
+--lock`/`--unlock` hold and release it, `--check`, `--refresh`, `--write` and
+`--remeasure` print `locked:` and stop with exit 3, `brief` prints the lock
+instead of the gate, and nothing they print says the tree is current. The
+item's parts were measured instead, and ten of them are now ledger test
+results, not readings: `model_sketch`'s reachability boundary passes 5 of 5
+pre-registered checks and prints exactly what its supplied output holds,
+`pirg_lattice`'s application test passes 26 of 26 groups, and the atlas's eight
+scripts each print exactly their supplied output. The second needed a new test
+form — `item:-m <module>`, a module of the item's copy run from its root —
+because a package test with relative imports cannot run as a file. The atlas
+also brought a defect worth naming: its own verifier refuses every script in
+its folder, because each file carries a UTF-8 byte-order mark that the verifier
+does not skip. `elf`, `square_packing` and `sqloop` are left alone: they are
+active projects elsewhere. Nothing in the item is Lean verified: no Lean file
+of it is in this tree and no build record exists.
+
+The round then reviewed what the intake was asking. Of 60 records, 49 name a
+study, 27 carry a measurement, 6 carry an acceptance decision and only 4 carry
+a `glm_use`; the stages above triage have held, but triage asked only what an
+item is about, so all 20 open records said nothing about what it would give the
+machine. A new field `glm_gain` — *gives*, *reaches*, *shows* — is required to
+leave triage, and `intake check` names the 19 open records that still lack it.
+The count is `reasoning.intake_census.intake_census` and the finding is
+`studies/INTAKE_TRIAGE_STUDY.md`.
+
+Every one of the 20 open records was then read to a decision, recorded as its
+`disposition` with the basis it rests on: 13 helps (each now carrying
+`glm_gain`), 6 declined with the reason, 1 elsewhere (the owner's active
+project), 0 already covered. The declined names what it does not give: a claim
+its own rule cannot make, a hypothesis its own benchmark leaves unsupported, a
+vocabulary whose grade is only a popcount, a survey that names none of the
+substrate, and marks missed with tests failing.
+
+**Phase 195 — the stored measurements swept, and the census taken in
 smaller slices** (10 December 2026; record in `MASTER_PLAN.md` "Phase
 195"). `corpus --refresh` rebuilt the Lean address book (222 decoded, 19,468
 reused, no drift), the lexical and document books (2,976 units) and the Lean

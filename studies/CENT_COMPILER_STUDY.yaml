@@ -1,0 +1,95 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 10 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: 5 of 5 formulas compiled with their steps ending at the target, 5 of 5 with the cheapest
+  proposal first, 5 of 5 with a real netlist, 4 of 5 with a clean certificate, 2 refusals, and 2 unknown
+  symbols caught by the guard.
+directives: []
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - cent_bridge.py
+  - reasoning/physical_compiler.py
+  - runtime/toolbox.py
+  lean:
+  - Wheels/CentWheels
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: CENT_COMPILER_STUDY.md
+  test:
+  - test_cent_wheels.py
+  - test_physical_compiler.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: CENT_COMPILER_STUDY
+junctions: []
+last_altered: 10 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - C1
+  - C2
+  - C3
+  - C4
+  - C5
+  - C6
+  - C7
+  met: []
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: 'The intake item `cent_compiler_v12` is a cross-domain physical compiler: it decomposes a relation
+  into atomic steps, enumerates physical implementations, escalates them through five fidelity layers
+  and emits a SPICE netlist. Its fifteen formula wheels already answer through `tool derive`. What does
+  the *compiler* itself give the machine, and can it be made to give it?'
+recomputed_by: '`glm_universal.reasoning.physical_compiler.compile_report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-what-was-already-taken-and-what-was-not
+  heading: 1. What was already taken, and what was not
+- anchor: 2-the-bar-declared-before-any-measurement
+  heading: 2. The bar, declared before any measurement
+- anchor: 3-what-the-compiler-gives-in-full
+  heading: 3. What the compiler gives, in full
+- anchor: 4-the-measurement
+  heading: 4. The measurement
+- anchor: 5-against-the-glm
+  heading: 5. Against the GLM
+- anchor: 6-what-it-gives-the-machine
+  heading: 6. What it gives the machine
+- anchor: 6a-two-repairs-the-round-forced
+  heading: 6a. Two repairs the round forced
+- anchor: 7-re-running-it
+  heading: 7. Re-running it
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: The cent compiler — one relation compiled to steps, an implementation and a netlist
+verdict: 'It gives one answer the machine did not have: a relation compiled — its atomic steps in order,
+  the implementations enumerated, the cheapest with its components and cost, the five fidelity layers,
+  a SPICE netlist, and the certificate''s checks and gaps. That is now `tool compile`, and it holds six
+  of the seven declared marks. The seventh fails for a reason worth keeping: the compiler''s own certificate
+  is partial on the square-root formula, with two named gaps, and the answer carries them instead of hiding
+  them. The compiler also accepts any symbol as a quantity, so the tool adds the guard the compiler lacks.'
+wobble_deps: []

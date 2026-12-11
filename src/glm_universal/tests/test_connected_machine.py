@@ -166,6 +166,23 @@ class TestTheToolbox(unittest.TestCase):
                                    # earlier round without moving this
                                    # literal set.
                                    "frame_layers", "dimension_ladder",
+                                   # 10 December 2026: tool mix, the attention
+                                   # dial promoted out of the sandbox; and tool
+                                   # inspect, the vision item's self-inspection.
+                                   "register_mix", "substrate_inspection",
+                                   # 10 December 2026: tool compile, the cent
+                                   # compiler on the answering path.
+                                   "physical_compiler",
+                                   # 10 December 2026: tool sextet, the Golay
+                                   # code's sextet atlas.
+                                   "sextet_atlas",
+                                   # 10 December 2026: tool compare, the order
+                                   # question answered exactly or refused; and
+                                   # tool bound, a real to k bits with its bound;
+                                   # tool plan, the typed derivation planner;
+                                   # and tool dialogue, the multi-turn state.
+                                   "exact_compare", "exact_bound",
+                                   "derivation_planner", "dialogue_state",
                                    # Phase 186: tool rule30 and tool
                                    # conjecture (the Rule 30 study's
                                    # hypothesis engine) and tool derive

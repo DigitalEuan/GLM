@@ -35,6 +35,46 @@ llvq` takes its shells from the Golay census of `reasoning/leech_shells.py`;
 seven wiring-census declarations removed because the `study` query kind's
 import of the corpus package now reaches them by the census's rule -- see
 :data:`MEASUREMENT_ONLY`).
+Last altered 10 December 2026 (the roadmap round, P4: `tool dialogue`, the
+ typed multi-turn state of the roadmap's P4 -- a clarification request where a
+ reference is ambiguous, two scales never added, and a refusal carried forward.
+ The command the record's `glm_use` entry records.)
+Last altered 10 December 2026 (the roadmap round: `tool plan`, the typed
+ derivation planner of the roadmap's P3 run over the thirty pre-registered
+ derivation tasks -- the answer composed from the premises, or the refusal at
+ the first precondition that fails; the command the record's `glm_use` entry
+ records).
+Last altered 10 December 2026 (the floats round, second part: `tool bound`, a
+named real to k bits with the rational it sits within and that bound -- the
+answer the intake item's "bound that shrinks to zero" asked for, over
+`reasoning/exact_real`'s processes; the command the record's `glm_use` entry
+records).
+Last altered 10 December 2026 (the floats round: `tool compare`, an order
+question answered exactly -- the precision it took, both rationals and the
+slack as the certificate, a refusal by name when the budget runs out first, and
+the 53-bit rounded answer beside it as the control; the command the intake item
+`hiding_in_floats`'s `glm_use` entry records).
+Last altered 10 December 2026 (the dimensions round: `tool sextet`, the Golay
+code's sextet atlas -- the census, one tetrad's class and the 77 orbits of 23,
+recomputed by `reasoning/sextet_atlas` from the code's own octads; the command
+the intake item `dimensions_aristotle`'s `glm_use` entry records).
+Last altered 10 December 2026 (the cent round: `tool compile`, the cent
+compiler on the answering path -- one relation compiled into its atomic steps,
+the implementations enumerated, the cheapest with its components and cost, the
+five fidelity layers, the SPICE netlist and the certificate with its gaps, with
+the compiler's boundary carried in the answer; the command the intake item
+`cent_compiler_v12`'s `glm_use` entry records).
+Last altered 10 December 2026 (the vision round: `tool inspect`, the self-
+inspection of `glm_vision_experiments_v14` -- one register row's carrier, decode
+verdict, exact squared length, nearest three and operations, or a constructed
+`number`/`day`/`mask`/`compound` meaning, with its English routes; the command
+the intake item `glm_vision_experiments_v14`'s `glm_use` entry records).
+Last altered 10 December 2026 (Phase 195: `tool mix`, the exact dial between
+the bundle and the hard selection promoted out of the attention sandbox --
+`reasoning/register_mix.py` behind `tool mix <row> at <temperature>` and its
+English routes, printing the shipped distance selector's own answer beside the
+dial's, with the depth the exponential needed and the refusal above the budget;
+the command the intake item `attention`'s `glm_use` entry records).
 Last altered 7 December 2026 (the spatial arithmetic reading: `reasoning/
 spatial_arithmetic.py` declared measurement-only, the intake item's encoding
 read exactly and no surface installed).
@@ -380,6 +420,447 @@ def _law_register(arg: str) -> ToolResult:
                       f"{r['formulas_admitted']} pass the look-elsewhere test "
                       f"({', '.join(r['admitted'])})",
                       {k: v for k, v in r.items()})
+
+
+def _sextet(arg: str) -> ToolResult:
+    """The sextet atlas of the Golay code (the dimensions round).
+
+    ``tool sextet`` gives the census; ``tool sextet 1,2,3,4`` gives the class
+    of one tetrad -- its six tetrads, the five octads that carry it and its
+    profile; ``tool sextet orbits`` gives the 77 orbits of 23.  Every figure is
+    recomputed by :mod:`glm_universal.reasoning.sextet_atlas` from the tree's
+    own octads.
+    """
+    from ..reasoning import sextet_atlas as sa
+    text = arg.strip()
+    if not text:
+        report = sa.atlas_report()
+        figures = sa.census()
+        return ToolResult(
+            True, f"sextet atlas: {figures['octads']} octads; "
+            f"{figures['tetrads']} tetrads, each in {figures['octads_per_tetrad'][0]} "
+            f"octads; {figures['sextets']} classes of "
+            f"{figures['tetrads_per_sextet'][0]} tetrads; the octad profile "
+            f"{figures['profile'][0][0]} / {figures['profile'][0][1]} / "
+            f"{figures['profile'][0][2]} on every class, totalling "
+            + ", ".join(f"{k} {v}" for k, v in figures["profile_totals"].items())
+            + f"; every octad is a pair union in {figures['classes_per_octad'][0]} "
+            f"classes; Lemma EIO holds on {figures['eio_held']} of "
+            f"{figures['eio_total']} tetrads; and the 23-cycle acts as "
+            f"{figures['orbits']} orbits of {figures['orbit_lengths'][0]}. "
+            f"Name four coordinates for one class, or ask for the orbits.",
+            {"marks": dict(report["marks"]), "holds": report["holds"],
+             "sextets": figures["sextets"]})
+    if text.lower() in ("orbits", "the orbits", "orbit"):
+        found = sa.orbits()
+        lengths = sorted({len(o) for o in found})
+        return ToolResult(
+            True, f"sextet orbits: {len(found)} orbits of {lengths[0]} classes "
+            f"under the 23-cycle, on the cyclic model of the same code; no "
+            f"class is fixed, because a 23-cycle cannot preserve a tetrad of "
+            f"four points.",
+            {"orbits": len(found), "lengths": lengths})
+    numbers = [part for part in text.replace(",", " ").split() if part]
+    try:
+        points = [int(part) for part in numbers]
+    except ValueError:
+        return ToolResult(False, f"refused: {text!r} is not a list of "
+                          "coordinates; give four, as 1,2,3,4")
+    try:
+        answer = sa.class_of(points)
+    except sa.AtlasRefusal as refusal:
+        return ToolResult(False, f"refused: {refusal}")
+    tetrads = "; ".join("{" + ",".join(str(p) for p in t) + "}"
+                        for t in answer["tetrads"])
+    return ToolResult(
+        True, f"sextet of {{{','.join(str(p) for p in answer['tetrad'])}}}: the "
+        f"six tetrads are {tetrads}; the five octads that carry it are "
+        + "; ".join("{" + ",".join(str(p) for p in o) + "}"
+                    for o in answer["octads"])
+        + f"; its octad profile is {answer['profile']}.",
+        {"tetrad": answer["tetrad"], "tetrads": answer["tetrads"],
+         "octads": answer["octads"], "profile": answer["profile"]})
+
+
+def _compare(arg: str) -> ToolResult:
+    """An order question answered exactly, or refused by name (the floats round).
+
+    ``tool compare 1/3 + 2^-60, 1/3`` decides the order by exact rational
+    arithmetic and reports the precision at which the two separated, or
+    refuses with the budget it spent when they did not.  The rounded answer --
+    both sides to 53 bits, the precision of a binary64 -- is reported beside
+    it as the item's control, computed without a float.
+    """
+    from ..reasoning import exact_compare as ec
+    text = arg.strip()
+    if "," not in text:
+        return ToolResult(
+            False, "refused: give two written reals, as 'tool compare 1/3 + "
+            "2^-60, 1/3'; each may be a fraction, an integer, a decimal, pi, "
+            "e, phi, sqrt(...) or an arithmetic combination of those")
+    left, right = (part.strip() for part in text.split(",", 1))
+    if not left or not right:
+        return ToolResult(False, "refused: one side of the comparison is empty")
+    try:
+        answer = ec.compare_notation(left, right)
+    except ValueError as error:
+        return ToolResult(False, f"refused: {error}")
+    if answer["order"] == "undecided":
+        return ToolResult(
+            True, f"undecided at {answer['budget']} bits: {left} and {right} "
+            f"are not separated within that budget, so their order is not "
+            f"known -- {answer['reason']}. A binary64 would answer "
+            f"{answer['rounded']}.",
+            {"left": left, "right": right, "order": "undecided",
+             "budget": answer["budget"], "rounded": answer["rounded"]})
+    certificate = answer["certificate"]
+    if answer.get("exact_rationals"):
+        relation = "equal to" if answer["order"] == "equal" else answer["order"]
+        return ToolResult(
+            True, f"{left} is {relation} {right}: both sides are "
+            f"rationals known exactly ({certificate['left_at']} and "
+            f"{certificate['right_at']}), so the order needs no budget. "
+            f"A binary64 would answer {answer['rounded']}.",
+            {"left": left, "right": right, "order": answer["order"],
+             "exact_rationals": True, "rounded": answer["rounded"]})
+    return ToolResult(
+        True, f"{left} is {answer['order']} {right}: decided at "
+        f"{answer['decided_at']} bits, with {left} at "
+        f"{certificate['left_at']} and {right} at {certificate['right_at']}, "
+        f"a slack of {certificate['slack']}. A binary64 would answer "
+        f"{answer['rounded']}.",
+        {"left": left, "right": right, "order": answer["order"],
+         "decided_at": answer["decided_at"], "rounded": answer["rounded"]})
+
+
+def _dialogue(arg: str) -> ToolResult:
+    """One declared dialogue, replayed turn by turn (the roadmap round's P4).
+
+    ``tool dialogue C1`` replays dialogue C1 of the thirty declared in
+    :mod:`glm_universal.reasoning.dialogue_tasks` and prints what each turn
+    came to: the answer, a clarification request, a refusal, or a refusal
+    carried from an earlier turn.  ``tool dialogue`` gives the census.
+    """
+    from ..reasoning import dialogue_state as ds
+    from ..reasoning import dialogue_tasks as dt
+    key = arg.strip().upper()
+    if not key:
+        report = ds.dialogue_report()
+        census = dt.report()
+        return ToolResult(
+            True, f"dialogues: {census['cases']} declared, 6 each of "
+            f"{len(dt.GROUPS)} groups -- distractor, tie, scale, clarify, "
+            f"carry; the layer holds {report['held']} of {report['of']} marks, "
+            f"with {len(report['wrong'])} confident wrong antecedent(s) and no "
+            f"silent refusal. Name a dialogue for it turn by turn, as "
+            f"`tool dialogue C1`.",
+            {"dialogues": census["cases"], "groups": census["groups"],
+             "marks": [(m["mark"], m["held"], m["of"]) for m in report["marks"]]})
+    #  A short id: D, T, C, Q, R for the group and the case's place in it.
+    short = {"D": "distractor", "T": "tie", "C": "scale",
+             "Q": "clarify", "R": "carry"}
+    by_key = {c[0]: c for c in dt.all_cases()}
+    case = by_key.get(key)
+    if case is None and len(key) == 2 and key[0] in short \
+            and key[1] in "123456":
+        group = dict(dt.ALL_CASES)[short[key[0]]]
+        case = group[int(key[1]) - 1]
+        if case is not None:
+            key = case[0]
+    if case is None:
+        known = ", ".join(c[0] for c in dt.all_cases())
+        return ToolResult(False, f"refused: no dialogue named {arg.strip()!r}; "
+                          f"the thirty are {known}")
+    got = ds.outcome_of(ds.Dialogue(ds._session()), case[1])
+    text = ds.render_dialogue(key)
+    return ToolResult(True, text,
+                      {"dialogue": key, "declared": list(case[2]),
+                       "got": list(got["outcome"])})
+
+
+def _plan(arg: str) -> ToolResult:
+    """A typed derivation plan, run over one pre-registered task (the roadmap round).
+
+    ``tool plan S1`` runs the plan of task S1 and answers with the composed
+    value and the steps that reached it, or refuses at the first precondition
+    that fails and names it.  ``tool plan`` gives the census of the thirty
+    tasks.  Every figure is recomputed by
+    :mod:`glm_universal.reasoning.derivation_planner`.
+    """
+    from ..reasoning import derivation_planner as dp
+    from ..reasoning import derivation_tasks as dt
+    text = arg.strip().upper()
+    if not text:
+        report = dp.planner_report()
+        return ToolResult(
+            True, f"derivation tasks: {len(dt.TASKS)} pre-registered, {dt.PER_KIND} of "
+            f"each of {len(dt.KINDS)} kinds; the planner holds "
+            f"{report['held']} of {report['of']} marks -- six of six solvable tasks "
+            f"exact, no confident wrong answer, and every control refused at its own "
+            f"first precondition. Name a task id for its plan, as `tool plan S1`.",
+            {"tasks": len(dt.TASKS), "marks": dict(report)})
+    task = next((t for t in dt.TASKS if t.id == text), None)
+    if task is None:
+        known = ", ".join(t.id for t in dt.TASKS)
+        return ToolResult(False, f"refused: no task named {arg.strip()!r}; the "
+                          f"thirty are {known}")
+    got = dp.plan_task(task) if (task.kind != "solvable"
+                                 or dp._asked_law(task.question) != "fraction") \
+        else dp._fraction_row(task)
+    steps = " -> ".join(task.plan)
+    if got["ok"]:
+        return ToolResult(
+            True, f"{task.id} ({task.kind}): {task.question} Answer {got['answer']}, "
+            f"by {steps}. Every value is an exact rational.",
+            {"task": task.id, "kind": task.kind, "answer": got["answer"],
+             "plan": task.plan, "law": got["law"]})
+    return ToolResult(
+        True, f"{task.id} ({task.kind}): {task.question} Refused at the "
+        f"{got['precondition']} precondition -- {got['text']}. The plan was "
+        f"{steps}.",
+        {"task": task.id, "kind": task.kind, "refused": True,
+         "precondition": got["precondition"], "witness": got["witness"]})
+
+
+def _bound(arg: str) -> ToolResult:
+    """A named real to k bits, with the rational and the bound (the floats round).
+
+    ``tool bound pi to 12 bits`` answers with a rational within ``2**-12`` of
+    pi and states that bound, read from :mod:`glm_universal.reasoning.exact_bound`
+    over the processes of :mod:`glm_universal.reasoning.exact_real`.  Where the
+    module holds the value exactly, the bound is zero.
+    """
+    import re as _re
+    from ..reasoning import exact_bound as eb
+    text = arg.strip()
+    match = _re.fullmatch(r"(.+?)\s+to\s+(\d+)\s*bits?(?:,?\s*with its bound)?",
+                          text, _re.IGNORECASE)
+    if not match:
+        return ToolResult(
+            False, "refused: give a written real and a depth, as 'tool bound pi "
+            "to 12 bits'; the depth is the number of bits the bound is stated in")
+    notation, bits_text = match.group(1).strip(), match.group(2)
+    try:
+        answer = eb.bound_notation(notation, int(bits_text))
+    except ValueError as error:
+        return ToolResult(False, f"refused: {error}")
+    if answer["exact"]:
+        return ToolResult(
+            True, f"{notation} to {answer['bits']} bits: the rational "
+            f"{answer['rational']} is the value itself, so its bound is 0 -- "
+            f"nothing was approximated. A binary64 cannot hold it at all.",
+            {"notation": notation, "bits": answer["bits"],
+             "rational": answer["rational"], "bound": answer["bound"],
+             "exact": True})
+    return ToolResult(
+        True, f"{notation} to {answer['bits']} bits: the rational "
+        f"{answer['rational']} ({answer['decimal']}...) is within "
+        f"{answer['bound']} (2**-{answer['bits']}) of {notation}, so the value "
+        f"lies in [{answer['interval'][0]}, {answer['interval'][1]}]. The bound "
+        f"is the module's own contract, not a measurement: deeper bits give a "
+        f"smaller bound. A binary64 cannot answer past 53 bits of precision.",
+        {"notation": notation, "bits": answer["bits"],
+         "rational": answer["rational"], "bound": answer["bound"],
+         "exact": False})
+
+
+def _compile(arg: str) -> ToolResult:
+    """The cent compiler on the answering path (the cent round).
+
+    ``tool compile <formula>`` compiles one relation through the supplied
+    compiler: its atomic steps, the implementations enumerated, the cheapest
+    one with its components and cost, the fidelity layers, the SPICE netlist
+    and the certificate's checks and gaps.  A symbol that is not a quantity
+    the GLM knows is refused here, because the compiler would take it as one.
+    """
+    from ..reasoning import physical_compiler as pc
+    text = arg.strip()
+    if not text:
+        report = pc.compile_report()
+        return ToolResult(
+            True, f"compile: {report['compiled']} of {len(report['formulas'])} "
+            f"declared formulas compiled, the steps ending at the target on "
+            f"{report['ends_at_target']}, the top proposal cheapest on "
+            f"{report['cheapest_first']}, a real netlist on "
+            f"{report['netlist_real']}, a clean certificate on "
+            f"{report['certificate_clean']}, {report['refused']} refusals, and "
+            f"the guard refusing {report['guarded']} unknown symbols. Name a "
+            "formula to compile it.",
+            {"marks": dict(report["marks"]), "holds": report["holds"]})
+    try:
+        answer = pc.explain(text)
+    except pc.CompilerRefusal as refusal:
+        return ToolResult(False, f"refused: {refusal}")
+    top = answer["top"]
+    layers = ", ".join(f"{name} {status}" for name, status in answer["fidelity"])
+    gaps = answer["certificate"]["gaps"]
+    boundary = answer["boundary"].get("claim") or "a declared proposal"
+    return ToolResult(
+        True, f"compile {answer['relation']}: the steps are {answer['steps']} "
+        f"({answer['step_count']} of them: {answer['atomic']} atomic, "
+        f"{answer['composite']} composite); {answer['implementations']} "
+        f"implementations, {answer['delta_sigma']} delta-sigma; the cheapest is "
+        f"rank {top['rank']}, {top['domain']}/{top['carrier']}, cost {top['cost']}, "
+        f"from {', '.join(top['components'])}; fidelity {layers}; the netlist is "
+        f"{answer['netlist']['template']} ({answer['netlist']['status']}), "
+        f"{answer['netlist']['lines']} lines and {answer['netlist']['elements']} "
+        f"elements, ending .END; the certificate is "
+        f"{answer['certificate']['status']}"
+        + (f" with gaps {', '.join(gaps)}" if gaps else " with no gaps")
+        + f". {boundary}",
+        {"target": answer["target"], "steps": answer["step_count"],
+         "implementations": answer["implementations"],
+         "delta_sigma": answer["delta_sigma"], "top_cost": top["cost"],
+         "netlist_elements": answer["netlist"]["elements"],
+         "certificate": answer["certificate"]["status"],
+         "gaps": list(gaps)})
+
+
+def _inspect(arg: str) -> ToolResult:
+    """The GLM looking at its own substrate (the vision item's self-inspection).
+
+    ``tool inspect <row> [in <register>]`` inspects one row of a register:
+    the carrier's shape and kind index, whether it is a decodable meaning or a
+    plain carrier, its exact squared length, its three nearest rows and the
+    operations that reach it.  ``tool inspect number 42``, ``day 20701``,
+    ``mask 0x5A5A5A`` and ``compound 6:6,1:12,8:6`` inspect a constructed
+    meaning the three ways the item's faculties give: what it is, what can be
+    done with it, and whether its carrier is well formed.
+    """
+    from ..reasoning import substrate_inspection as si
+    text = arg.strip()
+    if not text:
+        report = si.inspection_report()
+        return ToolResult(
+            True, f"inspect: {report['rows']} rows looked at in "
+            f"{', '.join(report['domains'])} -- carrier well formed on "
+            f"{report['well_formed']} of {report['rows']}, geometry exact on "
+            f"{report['geometry_exact']}, the nearest three right on "
+            f"{report['nearest_three_exact']}, {report['refused']} refusals, "
+            f"and {report['kinds_well_formed']} of the "
+            f"{len(report['kinds'])} meaning kinds well formed. Name a row to "
+            "look at it.",
+            {"marks": dict(report["marks"]), "holds": report["holds"]})
+    parts = text.split()
+    head = parts[0].lower()
+    if head in ("number", "day", "calendar_day", "mask", "modulator_target",
+                "compound"):
+        rest = text[len(parts[0]):].strip()
+        if not rest:
+            return ToolResult(False, f"refused: `inspect {parts[0]}` needs a "
+                              "value after it")
+        try:
+            if head in ("number",):
+                item = si.inspect_meaning("number", int(rest))
+            elif head in ("day", "calendar_day"):
+                item = si.inspect_meaning("calendar_day", int(rest))
+            elif head in ("mask", "modulator_target"):
+                item = si.inspect_meaning("modulator_target", int(rest, 0))
+            else:
+                formula = tuple((int(part.split(":")[0]), int(part.split(":")[1]))
+                                for part in rest.replace(" ", "").split(","))
+                item = si.inspect_meaning("compound", formula)
+        except (ValueError, IndexError) as exc:
+            return ToolResult(False, f"refused: {rest!r} is not a value this "
+                              f"kind takes ({type(exc).__name__})")
+        if item.description.startswith("unknown kind"):
+            return ToolResult(False, f"refused: {item.description}")
+        return ToolResult(
+            True, f"inspect {item.target}: is {item.description} can "
+            f"{item.imagined} checked {item.checked}", item.as_dict())
+    domain = "lexicon"
+    name = text
+    if " in " in text.lower():
+        name, _, domain = text.rpartition(" in ")
+        domain = domain.strip().lower().replace(" register", "")
+        name = name.strip()
+    try:
+        item = si.inspect_row(domain, name)
+    except si.InspectionRefusal as refusal:
+        return ToolResult(False, f"refused: {refusal}")
+    return ToolResult(
+        True, f"inspect {item.name} in the {item.domain} register: {item.carrier}; "
+        f"{item.described}; {item.geometry}; nearest "
+        + ", ".join(f"{n} at {d}" for n, d in item.neighbourhood)
+        + f"; it can take {item.operations}.", item.as_dict())
+
+
+def _register_mix(arg: str) -> ToolResult:
+    """The exact dial between the bundle and the hard selection (Phase 195).
+
+    ``tool mix <row> [at <temperature>]``: the weights temperature puts on
+    every row of the lexicon register, the attended mixture's top row, the
+    effective support, the depth the exponential needed and the bits the
+    weights cost -- all recomputed by
+    :mod:`glm_universal.reasoning.register_mix`, and refused by name above
+    the declared depth budget.
+    """
+    from fractions import Fraction as _F
+
+    from ..reasoning import register_mix as rm
+    default = _F(1)
+    text = arg.strip()
+    temperature = default
+    if " at " in text.lower():
+        head, _, tail = text.lower().partition(" at ")
+        text, temperature_text = text[:len(head)], tail
+        temperature_text = temperature_text.replace("temperature ", "").strip()
+        try:
+            temperature = _F(temperature_text)
+        except (ValueError, ZeroDivisionError):
+            return ToolResult(False, f"refused: the temperature {tail!r} is not a "
+                              "rational number; give one, as 1/4 or 4")
+    elif len(text.split()) == 2 and "/" in text.split()[1]:
+        head, _, tail = text.partition(" ")
+        text = head
+        temperature = _F(tail)
+    if not text:
+        report = rm.mix_report()
+        return ToolResult(
+            True, f"mix: the dial over the {report['domain']} register at "
+            f"temperatures {', '.join(report['temperatures'])}; {report['queries']} "
+            f"queries asked, the cold end equals the bundle on "
+            f"{report['cold_end_equals_bundle']['equal']} of "
+            f"{report['cold_end_equals_bundle']['asked']}, the support falls on "
+            f"{report['support_falls']['rows_fell']} of {report['queries']}, and every "
+            f"turn below its depth is refused: {report['refused_below_depth']} of "
+            f"{report['depth_rises']['asked']}. Name a row to dial it.",
+            {"marks": dict(report["marks"]), "holds": report["holds"]})
+    rows = rm.register_rows(_session())
+    lookup = {name.lower(): (name, vec) for name, vec in rows}
+    if text.lower() not in lookup:
+        return ToolResult(False, f"refused: no row named {text!r} in the lexicon "
+                          "register")
+    name, query = lookup[text.lower()]
+    try:
+        answer = rm.mix(rows, query, temperature)
+    except rm.MixRefusal as refusal:
+        return ToolResult(False, f"refused: {refusal}")
+    plain = (f"; the nearest by the shipped distance is "
+             f"{_nearest_name(query, rows)}")
+    return ToolResult(
+        True, f"mix: the query {name} over {len(rows)} rows at temperature "
+        f"{temperature}: the top row is {answer['top1']} with weight "
+        f"{rm.as_decimal(answer['weights'][answer['top1']])}, the effective "
+        f"support is {rm.as_decimal(answer['participation'])} rows, the exponential "
+        f"needed depth {answer['depth']} and the weights cost {answer['bits']} "
+        f"bits{plain}. Exact everywhere but the exponential, which is bounded.",
+        {"top1": answer["top1"], "temperature": str(temperature),
+         "participation": str(answer["participation"]), "depth": answer["depth"],
+         "bits": answer["bits"], "score_range": str(answer["score_range"])})
+
+
+def _nearest_name(query, rows) -> str:
+    """The shipped metric's own answer, named beside the dial's."""
+    from ..reasoning import metric as _m
+    best = min(rows, key=lambda nv: (_m.distance2(query, nv[1]), nv[0]))
+    return best[0]
+
+
+def _session():
+    """One session per call: the tool recomputes, it does not cache."""
+    from ..runtime.session import GeometricSession
+    return GeometricSession()
 
 
 def _dimension_ladder(arg: str) -> ToolResult:
@@ -1650,6 +2131,60 @@ TOOLS: Tuple[Tool, ...] = (
          "proved, the ties, and the D3 bridge", "derive", (),
          "studies/DIMENSION_LADDER_STUDY.md", _dimension_ladder,
          takes="a dimension 1-24, 'bridge', or nothing for the census"),
+    Tool("mix", "reasoning.register_mix", "the exact dial between the bundle "
+         "and the hard selection: the weights a temperature puts on a "
+         "register's rows, the attended mixture's top row, the effective "
+         "support, the exponential's computed depth and the weights' bit "
+         "cost", "derive", (),
+         "studies/REGISTER_MIX_STUDY.md", _register_mix,
+         takes="a lexicon row, optionally 'at' a rational temperature"),
+    Tool("sextet", "reasoning.sextet_atlas", "the sextet atlas of the Golay "
+         "code: the 1,771 classes of six tetrads, the octad profile 15 / 384 / "
+         "360, Lemma EIO on 10,626 of 10,626 tetrads, and the 77 orbits of 23 "
+         "under the 23-cycle", "derive", (),
+         "studies/SEXTET_ATLAS_STUDY.md", _sextet,
+         takes="four coordinates, 'orbits', or nothing for the census"),
+    Tool("dialogue", "reasoning.dialogue_state", "one of the thirty declared "
+         "multi-turn dialogues replayed turn by turn over the discourse layer: "
+         "the row a follow-up binds, a column over a set, a clarification "
+         "request naming the rows that answer, an exact sum of two answers on "
+         "one scale, a refusal of two scales, or a refusal carried forward",
+         "talk", (),
+         "studies/DIALOGUE_STATE_STUDY.md", _dialogue,
+         takes="a dialogue id such as C1, or nothing for the census"),
+    Tool("plan", "reasoning.derivation_planner", "a typed derivation plan run "
+         "over one of the thirty pre-registered tasks: the answer composed from "
+         "the premises with the steps that reached it, or the refusal at the "
+         "first precondition that fails -- the law, a hole, a unit, or the "
+         "unknown count -- with that precondition named", "derive", (),
+         "studies/DERIVATION_PLANNER_STUDY.md", _plan,
+         takes="a task id such as S1, or nothing for the census"),
+    Tool("bound", "reasoning.exact_bound", "a named real to k bits with the "
+         "rational it sits within and that bound: the value's own process is "
+         "asked for a rational within 2**-k, the bound is stated with it, the "
+         "interval is given, an exact rational answers with a bound of zero, "
+         "and a depth past the declared cap is refused", "derive", (),
+         "studies/EXACT_BOUND_STUDY.md", _bound,
+         takes="a written real and a depth, as 'pi to 12 bits'"),
+    Tool("compare", "reasoning.exact_compare", "an order question answered "
+         "exactly: which of two written reals is below the other, the precision "
+         "at which they separated with both rationals as its certificate, the "
+         "refusal when the declared budget runs out first, and the 53-bit "
+         "rounded answer beside it as the control", "derive", (),
+         "studies/EXACT_COMPARE_STUDY.md", _compare,
+         takes="two written reals, as '1/3 + 2^-60, 1/3'"),
+    Tool("compile", "reasoning.physical_compiler", "the cent compiler: one "
+         "relation compiled into its atomic steps, the physical implementations "
+         "enumerated, the cheapest with its components and cost, the five "
+         "fidelity layers, a SPICE netlist and the certificate's checks and gaps",
+         "derive", (), "studies/CENT_COMPILER_STUDY.md", _compile,
+         takes="a relation, as 'velocity = (2 * energy / mass)^(1/2)'"),
+    Tool("inspect", "reasoning.substrate_inspection", "the GLM looking at its "
+         "own substrate: a register row's carrier, kind index, decode verdict, "
+         "exact squared length, nearest three rows and the operations that "
+         "reach it, or a constructed meaning looked at the item's three ways",
+         "derive", (), "studies/VISION_INSPECTION_STUDY.md", _inspect,
+         takes="a register row, optionally 'in <register>', or number/day/mask/compound"),
     Tool("machine", "reasoning.batch_speech", "GLM-BAT, an old-style batch "
          "machine learnt as a language: a question about a program, answered "
          "from a run with a certificate, or refused by name", "derive",
@@ -1834,6 +2369,28 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
      r"(?:dimension )?(\d+)", "tool dimension ladder {1}"),
     (r"(?:what is |what's |give me |give )?(?:the )?dimension ladder(?: in "
      r"dimension (\d+))?", "tool dimension ladder {1}"),
+    (r"(?:what is |what's )?(?:the )?sextet (?:atlas|census)", "tool sextet"),
+    (r"(?:the )?sextet orbits", "tool sextet orbits"),
+    (r"(?:the )?sextet (?:of|holding|for) ([\d,\s]+)", "tool sextet {1}"),
+    (r"(?:run |replay )?(?:the )?dialogue (\w+)", "tool dialogue {1}"),
+    (r"(?:run |execute )?(?:the )?derivation task (\w+)", "tool plan {1}"),
+    (r"(?:what does |how does )?(?:the )?derivation plan (?:say |answer |give )?"
+     r"(?:for |on |of )?(\w+)$", "tool plan {1}"),
+    (r"(?:what is |give me )?(?:the )?bound on (.+?) to (\d+) bits?"
+     r"(?:,? with its bound)?", "tool bound {1} to {2} bits"),
+    (r"(?:what is |give me )?(.+?) to (\d+) bits?(?:,? with its bound)?",
+     "tool bound {1} to {2} bits"),
+    (r"is (.+?) (?:below|less than|smaller than|under) (.+)",
+     "tool compare {1}, {2}"),
+    (r"compare (.+?) (?:with|and|to) (.+)", "tool compare {1}, {2}"),
+    (r"compile (?:the )?(?:formula |relation )?(.+)", "tool compile {1}"),
+    (r"inspect (?:the )?row (\w+) in (?:the )?(\w+) register",
+     "tool inspect {1} in {2}"),
+    (r"inspect (?:the )?row (\w+)", "tool inspect {1}"),
+    (r"inspect (number|day|mask|compound) (.+)", "tool inspect {1} {2}"),
+    (r"what is (\w+) in the (\w+) register", "tool inspect {1} in {2}"),
+    (r"mix (\w+) at (?:temperature )?(\S+)", "tool mix {1} at {2}"),
+    (r"mix (\w+)(?: at temperature)?", "tool mix {1}"),
     (r"(?:what is |what's |give me |give |compute )?(?:the )?first (\d+) "
      r"terms of the continued fraction (?:expansion )?of (.+)",
      "tool continued fraction {2} terms {1}"),

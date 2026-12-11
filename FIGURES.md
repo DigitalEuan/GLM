@@ -14,7 +14,7 @@ Two rows are measured from outside the package and are marked as such: the colle
 
 ## At a glance
 
-**8 registers** holding 1143 carriers, reached through **32 query kinds** of which one dispatches **68 report subjects**; **118 elements** and **51 molecules**; **357 meanings** in the lexicon; **36 probes** of which 23 hold and 13 break; **245 cases** end to end; **287 test files**; **433 Lean files** carrying 0 sorries.
+**8 registers** holding 1143 carriers, reached through **32 query kinds** of which one dispatches **68 report subjects**; **118 elements** and **51 molecules**; **357 meanings** in the lexicon; **36 probes** of which 23 hold and 13 break; **245 cases** end to end; **292 test files**; **433 Lean files** carrying 0 sorries.
 
 ## Sentences
 
@@ -28,7 +28,7 @@ Quote these verbatim.  `tests/test_figures.py` finds every phrase of the shape i
 | `query_kinds` | 32 query kinds | `\b\d+ query kinds\b` | how many query kinds |
 | `registers` | 8 registers | `\b\d+ registers\b` | how many registers there are |
 | `report_subjects` | 68 report subjects | `\b\d+ report subjects\b` | how many subjects |
-| `test_files` | 287 test files | `\b\d+ test files\b` | how many test files |
+| `test_files` | 292 test files | `\b\d+ test files\b` | how many test files |
 
 ## Package surface
 
@@ -37,8 +37,8 @@ Quote these verbatim.  `tests/test_figures.py` finds every phrase of the shape i
 | `version` | 1.23.0 |
 | `subpackages` | substrate, data_objects, reasoning, semantics, recipe, language, runtime, migration, benchmarks, capabilities, evaluation |
 | `subpackage_count` | 11 |
-| `modules_by_subpackage` | substrate 14, data_objects 14, reasoning 261, semantics 6, recipe 4, language 7, runtime 84, migration 3, benchmarks 2, capabilities 4, evaluation 54 |
-| `module_count` | 453 |
+| `modules_by_subpackage` | substrate 14, data_objects 14, reasoning 266, semantics 6, recipe 4, language 7, runtime 84, migration 3, benchmarks 2, capabilities 4, evaluation 54 |
+| `module_count` | 458 |
 | `query_kinds` | verify, analogy, describe, nearest, product, cluster, spatial, project, trilinear, coherence, report, angle, task, pi_groups, meaning, real, compare, measure, comparative, derive, field, ordering, extremum, carrier, locate, hole, corpus, tool, study, sequence, dynamics, unknown |
 | `query_kind_count` | 32 |
 | `report_subjects` | relations, leech distribution, theta, subalgebra, information loss, golay decoding, superposition, leech construction, facets, monster stack, multiresolution, migration, state migration, concept store, fusion, benchmarks, semantics, infinite values, capabilities, analogies, conjugates, completion, vagueness, admission, transform decoder, deep holes, units, molecules, chemistry coverage, blueprint, reversible, mantissa, engine, noise, signature, drift, catalog, containers, companion, lattices, shells, llvq, harmony, economics, lean, directives, pipeline, escalation, measure, names, recipe, language, searchloop, retrieval, relay, anonymous, controller, generated, landscape, hole classifier, hole ladder, hole failures, hole configuration, cumulativity, query escalation, review sweep, routes, dynamics |
@@ -180,6 +180,6 @@ Quote these verbatim.  `tests/test_figures.py` finds every phrase of the shape i
 
 | figure | value |
 |---|---|
-| `test_files` | 287 |
+| `test_files` | 292 |
 | `file_names` | test_address_read.py, test_admission.py, test_adversarial_dialogue.py, test_affine_output.py, test_agree_channel.py, test_analogy_models.py, test_anonymous.py, test_answering_question.py, test_apply_reorganisation.py, test_ast_index.py, test_axiom_guard.py, test_benchmarks.py, test_blockers.py, test_blueprint.py, test_budget_reading.py, test_capabilities.py, test_carried_fork.py, test_carried_read.py, test_carrier_read.py, test_catalog.py, test_catenary_hodge_item.py, test_cell_guard.py, test_celsius_register.py, test_cent_bridge.py, test_cent_router.py, test_cent_union.py, test_cent_wheels.py, test_citation_scope.py, test_coherence.py, test_colour_induction.py, test_column_extremum.py, test_combiner.py, test_companion.py, test_comparative.py, test_comparison_classes.py, test_composed_radical.py, test_confidence_curve.py, test_confidence_floor.py, test_configuration_classifier.py, test_configuration_reading.py, test_conjugate.py, test_connected_machine.py, test_connected_two.py, tes... |
-| `collected` | 7017 |
+| `collected` | 7084 |

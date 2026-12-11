@@ -74,6 +74,11 @@ reads no source still meets it.
 Exit codes: ``0`` if what was asked for holds, ``1`` if ``--check`` found the
 register, ``STATUS.md`` and the manifests out of step, ``2`` if the arguments
 were not understood.
+
+*Last altered 10 December 2026 (the owner's lock on the documents check): the
+brief prints the lock where it printed the gate, and a locked gate is no next
+action -- a session reading ``source_material/ToDo/`` does not spend the round
+on it.*
 """
 from __future__ import annotations
 
@@ -385,8 +390,15 @@ def environment_state() -> Dict[str, Any]:
 def tree_state() -> Dict[str, Any]:
     """The corpus gate record and the sign-off ledger, as they are stored."""
     stored = gt.stored()
+    held = gt.locked()
     unchanged = gt.unchanged_since_pass()
-    if unchanged is not None:
+    if held is not None:
+        #  The owner's lock (10 December 2026) outranks the record: while it is
+        #  held the check is not run, so no verdict on this tree is claimed.
+        corpus = {"state": "locked", "at": str(held.get("at") or ""),
+                  "by": str(held.get("by") or ""),
+                  "why": str(held.get("why") or "")}
+    elif unchanged is not None:
         corpus = {"state": "unchanged", "at": str(unchanged.get("at") or "")}
     elif stored:
         corpus = {"state": "moved", "at": str(stored.get("at") or "")}
@@ -886,7 +898,7 @@ def _actions(env: Mapping[str, Any], tree: Mapping[str, Any],
             "commands": commands[:6],
         })
     corpus = tree.get("corpus") or {}
-    if corpus.get("state") != "unchanged":
+    if corpus.get("state") not in ("unchanged", "locked"):
         why = ("the corpus gate has not passed on this tree"
                if corpus.get("state") == "never" else
                f"the corpus gate last passed at {corpus.get('at')}; files have "
@@ -1106,7 +1118,15 @@ def render(data: Mapping[str, Any]) -> str:
     signoff = tree.get("signoff") or {}
     out.append("")
     out.append("TREE")
-    if corpus.get("state") == "unchanged":
+    if corpus.get("state") == "locked":
+        #  The owner's lock (10 December 2026): the check is deferred, so no
+        #  verdict on this tree is claimed here.
+        out.append(f"  corpus gate   locked at {corpus.get('at')} by "
+                   f"{corpus.get('by') or 'the owner'}: "
+                   f"{_clip(corpus.get('why'), 120)}")
+        out.append("                deferred, not passed -- the tree is not "
+                   "claimed current; `corpus --unlock` releases it")
+    elif corpus.get("state") == "unchanged":
         out.append(f"  corpus gate   unchanged since {corpus.get('at')}")
     elif corpus.get("state") == "moved":
         out.append(f"  corpus gate   last passed {corpus.get('at')}, files have "

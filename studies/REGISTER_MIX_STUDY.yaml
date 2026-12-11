@@ -1,0 +1,93 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 10 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: 12 of 12 cold ends exactly the bundle at depth 0, 48 of 48 turns a distribution, 12 of
+  12 supports falling from 149 to between 43.5 and 136.6 rows at temperature 64, and 36 of 36 refusals
+  one term below the computed depth (0, 15, 19, 36 terms for `energy` at temperatures 0, 1, 4, 64).
+directives: []
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - reasoning/register_mix.py
+  - reasoning/substrate_inspection.py
+  - runtime/toolbox.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: REGISTER_MIX_STUDY.md
+  test:
+  - test_register_mix.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: REGISTER_MIX_STUDY
+junctions: []
+last_altered: ''
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - P1
+  - P2
+  - P3
+  - P4
+  - P5
+  met: []
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: 'The two sandbox studies ended with the same opening: the attention construction is an exact
+  dial whose two ends — the coordinatewise bundle and the hard selection — this substrate already ships.
+  Can that dial be promoted out of the sandbox with a bar declared before measurement, and does it give
+  the machine anything it did not have?'
+recomputed_by: '`glm_universal.reasoning.register_mix.mix_report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-what-this-study-is
+  heading: 1. What this study is
+- anchor: 2-the-bar-declared-before-any-measurement
+  heading: 2. The bar, declared before any measurement
+- anchor: 3-what-is-promoted-and-what-is-not
+  heading: 3. What is promoted, and what is not
+- anchor: 4-the-measurement
+  heading: 4. The measurement
+- anchor: 5-against-the-glm
+  heading: 5. Against the GLM
+- anchor: 6-what-it-gives-the-machine
+  heading: 6. What it gives the machine
+- anchor: 6a-one-repair-the-promotion-forced
+  heading: 6a. One repair the promotion forced
+- anchor: 7-re-running-it
+  heading: 7. Re-running it
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: The register dial — the attention simulator and the bench, promoted out of the sandbox
+verdict: 'Promoted, and not a selector: the dial is now `tool mix`, exact at every step but the exponential,
+  and it meets all four declared marks — the cold end is the coordinatewise bundle on 12 of 12 queries
+  with no exponential at all, all 48 turns are rational distributions that sum to 1, the effective support
+  falls strictly on 12 of 12, and a depth budget one term below the computed depth is refused by name
+  on 36 of 36 turns — but at the top of the dial the top row of `energy` carries weight 0.011554 over
+  an effective support of 136.6 of 149 rows, so within the depth budget the dial never leaves the bundle''s
+  own average: it answers *what the register does under a temperature*, never *which row means the query*.  The
+  shipped distance selector is still the semantic answer, and the tool prints it beside its own.'
+wobble_deps: []

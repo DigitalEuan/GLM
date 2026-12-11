@@ -187,6 +187,169 @@ as everything else: only the open phase is state.
 
 ---
 
+## Phase 196 — the items read, the documents check locked, and the first part reproduced
+
+**Phase 196** is taken: the owner added `hiding_in_floats` to
+`source_material/ToDo/`, and with it a decision that changes what a round
+gates. A session that reads an item does not finish the tree, so the full
+documents check bought nothing there and cost the round. The check is now
+held by the owner's lock, and the item's first part was measured instead.
+
+*Taken 10 December 2026.*
+
+What the item is
+----------------
+
+331 files in seven packages on what floating point hides:
+`atlas_of_exact-arithmetic_discoveries` (ten cross-domain witnesses, each with
+its float failure and its exact reveal, with Lean and outputs), `Process-Based
+Exact Arithmetic`, `elf` (a Santa 2026 elf-program solver whose own report
+reads 1,000 of 1,000 puzzles valid at 196,967 instructions), `model_sketch` (a
+reachability-boundary study with `Boundary.lean` and a recompute script),
+`pirg_lattice` (an exact-rational decision lattice with a soundness test),
+`sqloop` and `square_packing` (a square-packing improvement loop reading a
+score of 22.208484395 down to 22.206110528, and its report). It is filed in
+`INTAKE.yaml` at *triaged*, with its kind, what it offers and its next step
+written down; nothing was copied, moved or altered in `source_material/`.
+
+The lock, and why it is one
+---------------------------
+
+The owner's decision of 10 December 2026: *running massive time-consuming
+corpus checks is buying us nothing but wasted time; the corpus checks can be
+done later when the feature is enabled again.* `corpus --lock WHY` writes
+`.glm_corpus_gate_lock.json` and `corpus --unlock` removes it. While it is
+there, `--check`, `--refresh`, `--write` and `--remeasure` print `locked:`,
+say the check is *deferred, not passed*, and stop with exit 3 — the same code
+`--check --develop` uses for a deferral. A lock that cannot be read still
+holds: the safe direction is to defer. `brief` prints the lock where it printed
+the gate and no longer offers the gate as the next action, and `AGENTS.md` §5
+carries the note, so a later session reads the decision rather than
+discovering it. Nothing about the check itself was loosened: released, it runs
+as before, and `tests/test_corpus.py` holds the lock's three properties.
+
+The first part, measured
+------------------------
+
+`model_sketch/reachability_boundary.py` names its own recompute, so it went
+first. In a scratch copy of the folder, `python3 -I reachability_boundary.py`
+passes all 5 of the study's pre-registered checks — cbrt(2) enclosed at
+2^-21 with the cube check, the budget refusal `UNDECIDED_WITHIN_BUDGET`, pi
+under 10^-14 at t = 10, Omega refused `NO_CERTIFICATE` at the final wall, and
+a falsely shrunk bound rejected — and its four printed lines are identical to
+the supplied `reachability_boundary_output.txt`. It is recorded as a ledger
+test result (`item:model_sketch/reachability_boundary.py`), so the pass carries
+the item's fingerprint and is checked evidence rather than a reading. That is a
+reproduction of the runtime mirror, not of the proof:
+`RequestProject/GLM/Boundary.lean` is not in this tree and no Lean toolchain or
+build record is here, so the study's Lean claim is neither checked nor refuted,
+and nothing in it is Lean verified.
+
+The review: the triage asked the wrong question
+-----------------------------------------------
+
+The owner read the last two rounds and said what they were: items taken in
+without their contents being used, and 10 passing tests that gave the machine
+nothing. The count agrees. Of 60 records, 49 name a study, 27 carry a
+measurement, 6 carry an acceptance decision, and 4 carry a `glm_use` — a
+command that actually reached an item through the GLM. The stages above triage
+ask the machine for something — a study, dated results, a deciding figure, a
+use — and those gates have held. Triage asked only for `kind` and `offers`,
+both of which describe the item. So all 20 open records said nothing about
+what the item would give the machine, where it would be reached, or what would
+show it, and a round of test passes read as progress.
+
+The case the owner named is exactly that. `model_sketch`'s recompute ran, its
+five marks held and its printed lines matched its supplied output, and the
+record stood at *triaged* before and after: no module installed, no tool, query
+kind or report reaching it, no study, and its Lean file not in the tree. What
+the run bought is knowledge for the owner, not a capability.
+
+The fix is one field, `glm_gain`, with three parts: *gives* (the capability),
+*reaches* (where the machine would reach it: a tool, a query kind, a report, a
+check, a table, a refusal reason), and *shows* (what would demonstrate it).
+A promotion to *triaged* or beyond is refused while it is incomplete; `check`
+names, as a note and never a failure, the open records triaged before the field
+existed (19 after `hiding_in_floats` was given its own). The numbers are
+recomputed by `reasoning.intake_census.intake_census` and the finding is
+`studies/INTAKE_TRIAGE_STUDY.md`, whose five marks hold.
+
+The sweep: every open record read to a decision
+----------------------------------------------
+
+The instruction that followed the review was the rule the intake exists for:
+the items are development material, so read them, work with them, and let a
+helpful one be absorbed, while one that is already covered or not helpful is
+noted. So all 20 open records were read to a `disposition` — the decision, the
+basis it rests on and the day — and the count is `intake_census`'s own: 13
+helps, 6 declined, 1 elsewhere, 0 covered. A *helps* decision also needs
+`glm_gain`, so 13 records now say what the item would give the machine, where
+it would be reached and what would show it.
+
+The six declined carry their reason in the record rather than in a memory: a
+claim its own rule cannot make (`HISTORY_RECORDED_NOW_V4_STUDY`), a hypothesis
+its own benchmark leaves unsupported (`hidden_memory`), a vocabulary whose
+grade is a popcount and not a score (`ubp_lang_kb_combined_v4`,
+`ubp_system_kb`), a survey that names none of the substrate and is
+three-quarters solved upstream (`erdos_lefttosolve_study`), and marks missed
+with two tests failing (`catenary_hodge_package`). `squares_in_squares` is
+*elsewhere*: an active project of its own, by the owner's instruction of the
+same day. None of the 20 is closed; a negative keeps its place, and closing
+has its own reason and evidence.
+
+The 13 that help wait on four different things: the owner's Lean build
+(`lean_to_add`, `lean_recovery`, `leechlean`, `wobble`,
+`spatial_arithmetic_study`, `exact_arithmetic_study`), the owner's measured
+traces (`formula_wheel`), the promotion of a part already in the package
+(`attention`, `cent_compiler_v12`, `glm_vision_experiments_v14`,
+`dimensions_aristotle`), and the build of a declared plan
+(`GLM_IMPROVEMENT_ROADMAP`, `hiding_in_floats`).
+
+The third part: the atlas, and the verifier that cannot read it
+--------------------------------------------------------------
+
+`atlas_of_exact-arithmetic_discoveries` states ten cross-domain witnesses of
+what a float hides, each with the exact value that reveals it, and carries a
+script per group with the text each one printed. All eight scripts ran in a
+scratch copy and every one printed exactly its supplied output, line for line —
+`GAUSS_F31_F32_STEPS=30` and `GAUSS_VERIFIED=True` for the Gauss map, one
+verified line for each of the two column-3 scripts, and the five study and
+control scripts. All eight are ledger test results.
+
+Two findings came with that, and neither is repaired: the item is supplied, and
+D22 keeps it byte as supplied. First, the atlas's own verifier
+`verify_column3.py` refuses every script in its own folder. Every `.py` file
+carries a UTF-8 byte-order mark, the verifier decodes the source as plain
+`utf-8`, and `ast.parse` then raises `SyntaxError: invalid non-printable
+character U+FEFF`. Python runs those files because the interpreter skips the
+mark; the verifier does not. The repair is one word in the supplied file
+(`utf-8-sig`), and it is the owner's. Second, with the mark stripped in a
+scratch copy, the verifier reads them and splits them: the three column-3
+scripts pass its D9-style audit -- no float literal anywhere -- and return
+their `VERIFIED=True` lines, while the five study scripts each break that rule
+with one float literal or a `float()` call. That is the right split for what
+they are: the column-3 scripts derive the claim exactly, and the study scripts
+must materialise an f32/f64 value to show it failing. The audit is aimed at the
+former, so a clean audit of the latter was never available.
+
+The second part, and the test form it asked for
+-----------------------------------------------
+
+`pirg_lattice`'s application test is a package test: its docstring says
+`python -m pirg_lattice.app_test`, and run as a file it dies on its own relative
+imports (`ImportError: attempted relative import with no known parent
+package`). The intake's `item:` form runs a script, so this test could not be
+recorded at all. `item:` therefore gained one form — `item:-m <module> [args]`,
+said in the field guide at the head of `INTAKE.yaml` — which runs a module of
+the item's scratch copy with `python -m` from that copy's root. With it the
+test is recorded: **26 of 26** groups pass, from the radix split and the
+termination decisions through `orbit(1/7) = 142857`, the decision certificates
+(the straddling-polarity regression and the 2^-60 margins, below any float
+granularity), the Hensel anchors with split-prime honesty, the totient closed
+form, rational reconstruction, the E5b cap-step law replayed from the item's
+own results, and the D9 round-trip failure. Nothing in the item was changed:
+the run copies it to a scratch folder, as every `item:` test does.
+
 ## Phase 195 — the stored measurements swept, and the census taken in smaller slices
 
 **Phase 195** is taken: the corpus gate had not been current since 9 December

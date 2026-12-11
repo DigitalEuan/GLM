@@ -5,23 +5,320 @@
 **Question.** If this session stopped now, what would the next one need to
 know to carry the round on?
 
-**Verdict.** The gate is current. The address books and the Lean measurements
-are fresh, three stored measurements were re-taken (the document tree, the
-budget reading and the frozen baseline), and the census now closes: `--rows`
-lets a caller take a slice smaller than the 1,200 default, so the census was
-taken in slices of 300 rows on this 4-CPU workspace and finished. Both evidence
-censuses were re-taken against the fresh file. What comes next is a guard on
-the remaining stored measurements, not another measurement of the census.
+**Verdict.** The documents check is locked by the owner, so no pass of it is
+claimed here. The roadmap's P4 is built: `tool dialogue` keeps a typed state
+per turn and replays 30 declared dialogues, and it holds all five declared
+marks -- 6 of 6 distractor dialogues binding the row that answers, 6 of 6 tie
+dialogues answered as a column, 6 of 6 scale dialogues (3 refused with both
+scales named, 3 summed exactly), 6 of 6 ambiguous references turned into an
+ask naming the candidates, and 6 of 6 follow-ups after a refusal carrying that
+refusal's reason. No refusal is silent and no antecedent is wrong.
 
-**Deciding figure.** **9,845** queries taken in **33** slices of **300** rows —
-where one slice of 1,200 ran past 33 minutes; and **2,977** units in the live
-document address book against the **1,506** the frozen snapshot holds.
+**Deciding figure.** 30 dialogues, 5 of 5 marks, 0 confident wrong
+antecedents, 0 silent refusals, 0 of 18 new cases as declared by the layer
+before the round, 0 of 12 old ones moved, and 23 tests.
 
-**Recomputed by.** `glm_universal.reasoning.corpus_resample.census_progress`
+**Recomputed by.** `glm_universal.reasoning.exact_bound.bound_report`
+
+**Verdict (the compare round).** An order question is answered exactly as `tool compare` and holds
+all five declared marks: 4 of 4 witness pairs where a binary64 answers equal
+and the truth is not equal, 100 of 100 random rational pairs agreeing with
+Fraction, the refusal at a small budget and the decision at a larger one, the
+router and the refusal of a notation it does not read, and no float on the
+path.
+
+**Deciding figure.** 4 of 4 witnesses, 100 of 100 pairs, 1 refusal and 1
+decision, 5 of 5 marks, and 12 tests.
+
+**Recomputed by.** `glm_universal.reasoning.exact_compare.compare_report`
+
+**Verdict (the dimensions round).** The Golay code's sextet atlas is on the answering path as `tool
+sextet` and holds all six declared marks: 1,771 classes of six tetrads, the
+octad profile 15 / 384 / 360 on every class, Lemma EIO on 10,626 of 10,626,
+77 orbits of 23, 50 of 50 tetrad queries answered and 4 of 4 wrong-sized
+subsets refused, in 3.5 seconds. The derivation moved out of its test into the
+module, so the two cannot drift apart.
+
+**Deciding figure.** 1,771 classes, 10,626 tetrads, 759 octads, 77 orbits of
+23, 50 of 50 and 4 of 4, in 3.5 seconds, with 20 tests passing.
+
+**Recomputed by.** `glm_universal.reasoning.sextet_atlas.atlas_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict
 and the figure above are grounded in the body below, and
 `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+## The roadmap round — round 2, P4: typed multi-turn state
+
+The roadmap's P4 asks for typed state rather than a fourth collection of
+surface patterns.  `tool dialogue <id>` now keeps one state per turn -- the
+intent, the rows it named, the candidates a reference was weighed over, the
+scale and exact value of an answer, and the reason it was refused -- and
+replays one of 30 declared dialogues.
+
+Three things the older layer could not do, and the bar for each declared
+before the layer was written:
+
+* **An ask.**  A reference several rows answer is neither answered nor
+  refused: the machine asks which is meant and names them.  It computes
+  nothing, and the refusal contract is unchanged.
+* **Two scales are never added.**  Two answers on different scales are refused
+  `scale-conflict` with both scales named.  On one scale the sum is exact.
+* **A refusal is carried.**  The older layer walks past a refusal and binds an
+  older turn, which answers a question the user did not ask.  The refusal now
+  stands for the next follow-up, with its reason named.
+
+The 30 dialogues are six each of five kinds: distractor, tie, scale, clarify
+and carry.  All five marks held, with 0 confident wrong antecedents and 0
+silent refusals; the older layer gets 0 of the 18 new cases as declared, and
+the 12 old cases do not move.  An ambiguous reference is turned into a
+question rather than forced to one row, and the refusal's reason is named on
+the next turn.  Two defects were found in the layer while measuring
+and both were the layer's: a refusal in the middle of a dialogue stopped the
+replay, and a bound turn reported no row in its state.  No declaration was
+changed.  23 tests pass.
+
+## The roadmap round — round 1, P3: the typed derivation planner
+
+The roadmap was reviewed first, and its parts now say where they stand: P0
+closed, P1 absorbed, P2 split into its held-out half (done, `SEMANTIC_PLAN_STUDY`)
+and its adversarial half (open), P3 to P7 open with their studies named.
+
+Round 1 is P3, and it is done.  The roadmap's own words for it are kept: answers
+it composes rather than looks up.  `tool plan <id>` reads one task's premises,
+checks four preconditions in a declared order -- the law, a hole, the unit, the
+unknown count -- then composes the answer exactly, or fails at the first
+precondition that does not hold and names it. The order is part of the claim: a
+plan on the wrong law is not a plan, a hole has no unit to check, and a mixed
+column cannot be compared even when every entry is known.
+
+The bar was declared before the module was written and all three marks held:
+6 of 6 solvable tasks answered with the key's own text (6 m/s, 8 g/cm^3,
+2500 m, 1.6 m, 18 g/mol, 8/9), 0 confident wrong answers, and 24 of 24 controls
+refused at their own first precondition with the task's own witness. Two of
+the answers are nowhere in the premises: the density is divided out of 2400 g
+and 300 cm^3, and the oxygen share of water is 16 over 18, written 8/9 because
+it does not terminate.
+
+Two defects were found and fixed while measuring, and both were the planner's,
+not the key's: the fraction law checked the unit of every premise including the
+formula, and the asked quantity was read from the `using the law` tail, so L3
+answered with the law it was asked to use. 20 tests pass, one of them exactly
+that case.
+
+## Next — the roadmap reviewed, and three rounds planned
+
+The item `GLM_IMPROVEMENT_ROADMAP` was reviewed on 10 December 2026. It is dated
+24 September 2026 against commit `7ba4f97` (23 September), so its figures are
+from a tree less than half today's size: it counts 177 evaluation cases and 24
+query kinds where the tree now has 245 cases and 32 kinds, and 126 Lean files
+where it now has 433 with no `sorry`. Its P0 complaints are gone: no tracked
+`.pyc` file remains and the documented commands run. Its P1 is finished above
+its own bar: the frozen probe scores 19 correct, 0 wrong and 1 refused of 20
+through the typed planner, against 2, 1 and 17 through the grammar.
+
+What is left is planned in three rounds, and the full view is in the artifact
+"GLM roadmap — reviewed, 10 December 2026".
+
+### Round 3 — the adversarial half of P2 (`GLM_IMPROVEMENT_ROADMAP`)
+
+Where the next session starts, rounds 1 and 2 being done and committed. P3 and
+P4 are absorbed; P2's held-out half is done (`SEMANTIC_PLAN_STUDY`) and its
+adversarial half is left. Its bar is the roadmap's own for the adversarial set:
+ambiguous names, cross-scale comparisons, missing fields, misleading near
+matches, underdetermined equations and questions whose answer the registers do
+not hold -- judged on zero confident wrong answers first and coverage second,
+with the refusal reasons calibrated. The sets must be authored and versioned
+apart from the code that answers them.
+
+The work is an adversarial set: questions built to be close to ones the
+machine answers, where the right outcome is a refusal with a named reason. Each
+case gets its expected outcome written first, and the measurement counts
+confident wrong answers before coverage, so a gain that comes from guessing
+reads as a loss.
+
+### Round 2 and round 3, after it
+
+Round 2 is P4, typed multi-turn state: 30 pre-registered dialogues, zero
+confident wrong antecedents, and a set-valued reference answered instead of
+refused. Round 3 is the missing half of P2, the adversarial set, scored by safe
+coverage with the confident-wrong count reported apart. P5, P6 and P7 wait on
+the owner's choice of sources; P6 stays a sandbox until then.
+
+The two items that cannot move here: `glm_vision_experiments_v14` waits on the
+owner's 50 ARC training puzzles, and `formula_wheel`'s ranking part on
+calibrated VNA traces.
+
+## The floats round, second part — the bound given its own question
+
+The first part left one part of the item open: a bound that shrinks to zero.
+The machinery was already here -- every process in `reasoning/exact_real`
+promises `at(k)` within `2**-k` -- but no question reached it, so the promise
+was never an answer.
+
+`tool bound pi to 12 bits` now asks it. The answer is a rational, the bound
+`1/4096`, and the interval that bound names; the decimal is written by integer
+division, so no float is built anywhere. Where the package holds the value
+exactly the bound is zero, because nothing was approximated.
+
+The bar was declared before the run (`studies/EXACT_BOUND_STUDY.md` §2, five
+marks) and every mark held: 20 of 20 checks against an approximation 64 bits
+further on, with the worst gap 0.952099 of the stated bound; every bound
+exactly `2**-k` at six depths; three refusals by name and one zero bound; the
+router through `GLM.py -q`; and no float literal or `float()` call. 15 tests
+pass. The decimal in the answer is `exact_forms.decimal`, the package's one
+writer (D21), not a second copy.
+
+## The floats round — an order question answered exactly
+
+The intake item `hiding_in_floats` names what a float hides: it answers a
+question about order, and answers it wrongly. `1/3 + 2^-60` against `1/3` is
+the smallest case. A binary64 holds both as the same value and answers
+"equal"; the truth is that the first is above the second.
+
+`tool compare <a>, <b>` now answers the question exactly. It reports the
+precision at which the two separated, both rationals and the slack as the
+certificate, and the 53-bit rounded answer beside it as the control. The
+rounding is exact rational arithmetic, so no float sits on the path.
+
+The refusal is the other half. `compare` in `exact_real` returns "undecided",
+never "equal", and this tool spends a declared budget of 96 bits looking for a
+separation. A rational within `2**-40` of pi is undecided at budget 40 and
+decided at 96; pi against pi is undecided at any budget, because no finite
+refinement separates a process from itself.
+
+The bar was declared before the run (`studies/EXACT_COMPARE_STUDY.md` §2, five
+marks) and every mark held: 4 of 4 witness pairs right with the rounded answer
+differing on each, 100 of 100 random rational pairs agreeing with Fraction,
+the refusal and the decision, the router and the refusal of a notation it does
+not read, and no float literal or `float()` call in the module.
+
+The owner's question on 10 December ("are we trapped by mantissa or rounding
+artefacts?") found one artefact in the tool itself: `0.1 + 0.2` against `0.3`
+was answered "undecided at 96 bits" when both sides are the rational `3/10` and
+the order is a fact. That was the module's own boundary, not a float's. The
+repair (the study's §6a) decides two exact rationals directly, at no budget;
+the process case still spends the budget, which is right where only a
+converging process is held. 14 tests pass.
+
+## The dimensions round — the sextet atlas on the answering path
+
+The 8 December round re-derived the sextet atlas of the Golay code inside a
+test. That is a measurement, not a faculty: nothing in the package could answer
+a question about a sextet. The derivation now lives in
+`reasoning/sextet_atlas`, and `tool sextet` answers three questions: the census,
+one tetrad's class, and the 77 orbits of 23.
+
+The bar was declared before the run (`studies/SEXTET_ATLAS_STUDY.md` §2, six
+marks) and every mark held: 759 octads; 10,626 tetrads, each in exactly five
+octads; 1,771 classes of six tetrads, each a partition of the 24 coordinates;
+the octad profile 15 / 384 / 360 on every class, totalling 26,565 / 680,064 /
+637,560; Lemma EIO on 10,626 of 10,626; the 23-cycle acting as 77 orbits of 23
+with no fixed class; 50 of 50 sampled tetrad queries answered with their six
+tetrads, five octads and profile; 4 of 4 wrong-sized subsets refused; and the
+whole census in 3.5 seconds.
+
+The test now asserts against the module, so the two cannot drift apart: 20
+tests pass, the 14 from 8 December and 6 for the tool. The item's 2^24 census
+stays the study's measurement and is not a tool answer, and the Lean marks I1
+to I6 remain its debt.
+
+## The cent round — the compiler on the answering path
+
+The owner's reading was right: the item was partly taken. Fifteen formula
+wheels answer through `tool derive`, and `cent_bridge` already reached the
+compiler's `discover`, `propose` and `originate`. What was not on the answering
+path is the compiler's central act — compile a relation — and that is now
+`tool compile`.
+
+One relation, as the machine answers it: `scale`, `div`, `sqrt` as the atomic
+steps; 40 implementations, 10 of them delta-sigma; the cheapest at cost 9 from
+three components; five fidelity layers, all pass; a 20-line netlist ending
+`.END`; and the certificate `partial` with two gaps named. The compiler's own
+sentence travels with every answer: a declared proposal, not a fabricated or
+measured device.
+
+The bar was declared before the run (`studies/CENT_COMPILER_STUDY.md` §2, seven
+marks) and six held: 5 of 5 formulas compiled with their steps ending at the
+target, 5 of 5 cheapest-first, 5 of 5 with a real netlist, 5 of 5 with
+consistent counts, two identical runs, and 2 refusals. The seventh fails on
+purpose: the square-root formula's certificate is partial, so 4 of 5 are clean,
+and the answer names the gaps instead of hiding them.
+
+The compiler accepts any symbol as a quantity — measured: it compiled
+`nonsense` before the guard existed — so the tool refuses a symbol that is not
+one of the GLM's 149 quantities. That guard is the tool's, not the compiler's,
+and the study says so.
+
+**Two repairs the round forced.** `numpy` (the item's own requirement) put
+three licence files under `.venv/` into the corpus walk, so `.venv` is now a
+skipped directory; and `Wheels/CentWheels.lean` had drifted from its generator
+on three lines (`simp` where the generator emits `norm_num`), so the file was
+regenerated and its 37 tests pass — the owner's build record is what confirms
+those lines compile.
+
+## The vision round — the machine looks at its own substrate
+
+`glm_vision_experiments_v14`'s own directive was that the GLM could look at its
+substrate to consider things. That self-inspection is now `tool inspect`: one
+row of a register, read three ways. The carrier's shape and kind index; the
+codec's decode verdict and its own reason; support, peak coordinate and the
+exact squared length in the plain and the Griess form; the three nearest rows
+by the shipped metric; and the operations that reach it. A constructed meaning
+(`number`, `day`, `mask`, `compound`) is looked at the item's three ways as
+before.
+
+The bar was declared before the run (`studies/VISION_INSPECTION_STUDY.md` §2,
+five marks) and every mark held: 149 of 149 rows well formed, the geometry
+exact on 149 by a second path (`<v, v>` × 8 equals the sum of squares), the
+nearest three right on 149, 2 refusals by name, and the perturbed carrier
+moving the answer. The figure worth keeping: **0 of 149** lexicon rows are a
+decodable meaning — 135 carry kind index 0 and 14 index 1, and the codec's
+checksum refuses every one. The machine now says that with the codec's own
+reason instead of pretending the row is a word it can define.
+
+The grid half — filter, understand, cross-domain over ARC puzzles — is not
+promoted. The puzzles are not in this workspace, and the one puzzle the port
+measures shows the filter cutting 1 of 13 candidates. That is recorded in the
+intake record as why it cannot be used here, not counted as a gain. 10 tests
+pass.
+
+**One defect repaired on the way.** Both new readers took `Fraction(int(c))`
+from the carriers, and **every carrier on this substrate is a rational** — the
+lexicon rows are eighths. The truncation changed no mark, but it changed the
+attention figures (bits 915 → 1,105 at temperature 4; `energy`'s support 16 →
+23 coordinates), so `REGISTER_MIX_STUDY.md` §6a records the repair and the
+re-taken table. The readers now take `Fraction(c)`.
+
+## Phase 195 — the attention dial promoted
+
+The two attention studies ended in the sandbox with the same opening: the
+construction is an exact dial between the coordinatewise bundle and the hard
+selection, and both ends are faculties the substrate already ships. The
+promotion takes the dial and nothing else: `reasoning/register_mix.py`
+(the two-sided Cauchy-Schwarz scale, the Taylor softmax at a rational
+temperature with the depth computed from the measured range, the cost
+instruments, the refusal above 96 terms) behind `tool mix <row> at
+<temperature>`, with the sentence router and `GLM.py -q` reaching it.
+
+The bar was written before the run (`studies/REGISTER_MIX_STUDY.md` §2, four
+marks) and every mark held: the cold end is the bundle on 12 of 12 queries at
+depth 0; 48 of 48 turns are distributions of positive rationals summing to 1;
+the effective support falls on 12 of 12; and 36 of 36 turns are refused one
+term below the computed depth. Through the tool, 48 of 48 turns answered with 0
+mismatched figures.
+
+The honest negative, measured: at temperature 64 the support over the twelve
+queries never falls below 43.5 rows (149 rows for `energy` gives 136.6), and the
+dial's top row is the query's nearest neighbour on **0 of 12** queries at every
+temperature it can answer at. The exact dial cannot reach the hard end inside
+the depth budget, because the scores are bounded in `[0, 2]`. The dial meets
+every declared mark, and it is still not a selector: at the top of the dial 43
+to 149 rows are attended at once, so the shipped selector stays the semantic
+answer. The gain is an instrument — an exact, costed mixture, with the shipped
+selector's answer printed beside it — not a better selector. 13 tests pass
+(`tests/test_register_mix.py`), including the cross-check that the promoted
+softmax equals the sandbox bench's at the same depth.
 
 **The slice size, and what it cost.** `corpus-resample --parts census --rows N`
 lets a caller take one slice of N queries; the store records that N and a later
@@ -33,9 +330,10 @@ on the corpus digest, so a document that moves drops every slice it holds.
 `evidence-model` takes its measurement serially under `GLM_EVIDENCE_JOBS=1` on
 this runner; its four-worker pool dies with `BrokenProcessPool`.
 
-**What comes next.** The gate is current, so what comes next is a guard on the
-remaining stored measurements by what they quote, then the column 3 of the
-frames, reverse, Python and engineering surfaces.
+**What comes next.** The lock stays until the owner releases it, so what comes
+next is the next part of `hiding_in_floats` — `pirg_lattice`'s soundness test
+and `elf`'s 1,000-puzzle run are the next two that name their own recompute —
+and not another pass of the corpus check.
 
 The two books, for the session that comes next: the live document address book
 holds **2,977** units and the frozen document-tree snapshot holds **1,506**, so
@@ -113,6 +411,107 @@ repository keeps: the state document holds what *is*, the plan holds what
 *happened*, and this holds only what is *in flight*.
 
 ## Status
+
+**The items read, and the documents check locked (10 December 2026).** The
+owner added `hiding_in_floats` to `source_material/ToDo/` — **331** files in
+seven packages on what floating point hides — and it is filed in
+`INTAKE.yaml`, triaged (kind, offers, next step) and at *triaged* in the
+ledger. The same day the owner decided that the full documents check buys
+nothing while items are read and costs the round, so it is locked: `corpus
+--lock "why"` holds it, `corpus --unlock` releases it, and while it is held
+`--check`, `--refresh`, `--write` and `--remeasure` print `locked:` and stop
+with exit 3 — deferred, and named; nothing they print says the tree is
+current. The note is in `AGENTS.md` §5, `brief` prints the lock where it
+printed the gate, and the lock file is `.glm_corpus_gate_lock.json`.
+
+**The first part of the item, measured and recorded.** `model_sketch/reachability_boundary.py`
+names its own recompute (`python3 -I reachability_boundary.py`), so it was taken
+first: in a scratch copy it passes **5 of 5** of its pre-registered checks
+(cbrt(2) enclosed at 2^-21, the budget refusal, pi under 10^-14 at t = 10,
+Omega refused `NO_CERTIFICATE`, a mutated bound rejected) and its four printed
+lines match the supplied `reachability_boundary_output.txt` exactly. It is now
+a ledger test result, not a reading: `intake retest hiding_in_floats` runs it
+from a fresh copy of the item and records the pass with a fingerprint over the
+item as it stands. The Lean it cites (`RequestProject/GLM/Boundary.lean`) is
+not in this tree, and no build record exists here, so nothing in it is Lean
+verified.
+
+**The review: the triage asked the wrong question.** The owner's reading was
+that items were being taken in without their contents being used, and the
+count says so. The ledger holds 60 records; 49 name a study, 27 carry a
+measurement, 6 carry an acceptance decision and 4 carry a `glm_use` — a
+command that reached an item through the GLM. The stages above triage asked
+the machine for something and those gates held; triage asked only what the
+item was about. So all 20 open records carried no `glm_gain`: nothing said
+what the item would give the machine, where it would be reached or what would
+show it. A round of passing tests looked like progress and was not, and the
+`model_sketch` script the owner asked about is the case in point — it ran, its
+5 marks held, and the machine gained nothing it can reach. The fix is a record
+field of three parts (`gives`, `reaches`, `shows`), asked before an item can
+leave triage and never failed on an older record: those are named by `intake
+check`, as 19 still are. The count is `intake_census`, and the finding is
+`studies/INTAKE_TRIAGE_STUDY.md`.
+
+**The sweep: every open record read to a decision.** The owner's next
+instruction was that these items are development material: read them, work
+with them, and let a helpful one be absorbed, while one that is covered or
+not helpful is noted. So each of the 20 open records was read to a
+`disposition` — a decision, its basis and the day — and the count is
+`intake_census`'s own: **13** helps, **6** declined, **1** elsewhere, **0**
+covered. A helps decision also needs `glm_gain` written, and 13 records carry
+one now.
+
+The six declined are named with the reason in the record: a claim its own rule
+cannot make (`HISTORY_RECORDED_NOW_V4_STUDY`), a hypothesis its own benchmark
+leaves unsupported (`hidden_memory`), a vocabulary whose grade is only a
+popcount (`ubp_lang_kb_combined_v4`, `ubp_system_kb`), a survey whose material
+names none of the substrate and is three-quarters solved upstream
+(`erdos_lefttosolve_study`), and marks missed with tests failing
+(`catenary_hodge_package`). `squares_in_squares` is elsewhere by the owner's
+instruction. None is closed: a negative keeps its place where a reader can
+find it, and closing has its own reason and evidence.
+
+**The third part: the atlas, and its verifier.** All eight of the atlas's
+scripts ran and each one's printed text equals its supplied output file line
+for line — the Gauss map's `GAUSS_F31_F32_STEPS=30` and `GAUSS_VERIFIED=True`,
+the two column-3 scripts, and the five study and control scripts. All 8 of 8
+are ledger test results. Two findings stand beside that, both recorded and
+neither repaired (the item is supplied, D22):
+
+1. The atlas's own verifier `verify_column3.py` refuses every script in its
+own folder. Every `.py` file carries a UTF-8 byte-order mark, the verifier
+reads the source as plain `utf-8`, and `ast.parse` then raises `SyntaxError:
+invalid non-printable character U+FEFF`. Python runs the files because the
+interpreter skips the mark; the verifier does not. The repair is one word in
+the supplied file (`utf-8-sig`), so it is yours to make.
+2. With the mark stripped in a scratch copy, the verifier reads them: the three
+column-3 scripts pass its own D7 audit and return `GAUSS_VERIFIED=True`,
+`CS_2_TO_10_VERIFIED=True`, `CS_11_TO_14_VERIFIED=True`; the five study
+scripts each break that rule with one float literal or a `float()` call. That
+is what those scripts are for — they materialise an f32/f64 value to show it
+failing — so the split separates the exact derivation from the float it beats.
+
+**The second part: `pirg_lattice`'s soundness test.** Its `app_test` runs as
+`python -m pirg_lattice.app_test` and cannot run as a file — its imports are
+relative, so `python app_test.py` fails with `ImportError: attempted relative
+import with no known parent package`. The intake could not run such a test at
+all, so `item:` gained one form, `item:-m <module> [args]`, which runs a module
+of the item's scratch copy with `python -m` from its root. With it the test is
+recorded: **26 of 26** groups pass, covering the radix split and termination
+decisions, `orbit(1/7) = 142857`, the decision certificates (including the
+straddling-polarity regression and the 2^-60 margins, below any float), the
+Hensel anchors with split-prime honesty, the totient closed form, rational
+reconstruction, the E5b cap-step law replayed from the supplied results, and
+the D9 round-trip failure. Both results stand in `INTAKE.yaml` with their
+fingerprints. Resume: `intake retest hiding_in_floats`.
+
+*Last altered 10 December 2026 (the items read and the documents check locked:
+`hiding_in_floats` adopted and triaged, the owner's lock honoured by
+`corpus --lock`/`--unlock` and by `brief`, three of the item's parts reproduced
+and recorded as ledger test results -- 5 of 5 marks, 26 of 26 groups, 8 of 8
+scripts -- the atlas verifier's byte-order-mark defect recorded, the triage's
+missing question found and fixed (`glm_gain`), and all 20 open records read to
+a `disposition`: 13 helps, 6 declined, 1 elsewhere).*
 
 **The census in pieces, and the development gate (9 December 2026).**
 `corpus_resample`'s census is 9,723 queries kept 340 places down, and it does

@@ -42,6 +42,7 @@ from __future__ import annotations
 import datetime
 import io
 import os
+import pathlib
 import shutil
 import subprocess
 import tempfile
@@ -273,7 +274,13 @@ class TestAdopt(Scratch):
         self.assertEqual(recs[0]["kind"], "concept note")
         self.assertEqual(recs[0]["offers"], "an idea")
         self.assertEqual(self.record("note_2")["stage"], "received")
-        #  A record is not an admission: the triaged gate still has to pass.
+        #  A record is not an admission: the triaged gate still has to pass,
+        #  and since 10 December 2026 that includes what the item would give
+        #  the GLM (glm_gain: gives, reaches, shows).
+        self.assertFalse(actions.advance("note_2", "triaged", self.lay, run=False)["ok"])
+        self.edit("note_2", glm_gain={"gives": "an exact bound",
+                                       "reaches": "a tool on the answering path",
+                                       "shows": "a question it answers with a bound"})
         self.assertTrue(actions.advance("note_2", "triaged", self.lay, run=False)["ok"])
 
     def test_adopt_refuses_what_it_cannot_record(self):
@@ -322,6 +329,14 @@ class TestGates(Scratch):
         self.assertFalse(report["ok"])
         self.assertEqual(self.record("note")["stage"], "received")
         self.edit("note", kind="concept note", offers="an idea", next_step="study it")
+        #  Since 10 December 2026 triage also asks what the item gives the
+        #  machine: without it the promotion is refused and says why.
+        refused = actions.advance("note", "triaged", self.lay, run=False)
+        self.assertFalse(refused["ok"])
+        self.assertTrue(any("glm_gain" in problem for problem in refused["problems"]))
+        self.edit("note", glm_gain={"gives": "an exact bound",
+                                    "reaches": "a tool on the answering path",
+                                    "shows": "a question it answers with a bound"})
         self.assertTrue(actions.advance("note", "triaged", self.lay, run=False)["ok"])
         with self.assertRaises(LedgerError):
             actions.advance("note", "received", self.lay)
@@ -1771,6 +1786,34 @@ class TestTheRealLedger(unittest.TestCase):
             self.assertEqual(intake_main(["status"]), 0)
             self.assertEqual(intake_main(["check", "--quiet"]), 0)
         self.assertIn(f"{report['items']} items", out.getvalue())
+
+
+class TestAnItemModuleTestIsFound(unittest.TestCase):
+    """10 December 2026: ``item:-m a.b`` names the file the module runs.
+
+    The hiding-in-floats record's ``pirg_lattice`` test is a module run from the
+    item's root (``python -m pirg_lattice.app_test``); its own relative imports
+    forbid running the file by path, so the record names it by module and the
+    stage gate has to find it.
+    """
+
+    def test_the_dotted_name_is_read_as_its_file(self):
+        from glm_universal.intake import gates as g
+        with tempfile.TemporaryDirectory() as folder:
+            root = pathlib.Path(folder)
+            (root / "pkg").mkdir()
+            (root / "pkg" / "app_test.py").write_text("x = 1\n", encoding="utf-8")
+            found = g.test_path("item:-m pkg.app_test", root, None)
+            self.assertEqual(found, root / "pkg" / "app_test.py")
+            self.assertTrue(found.is_file())
+
+    def test_a_module_the_item_does_not_hold_is_not_found(self):
+        from glm_universal.intake import gates as g
+        with tempfile.TemporaryDirectory() as folder:
+            root = pathlib.Path(folder)
+            found = g.test_path("item:-m pkg.app_test", root, None)
+            self.assertIsNotNone(found)
+            self.assertFalse(found.exists())
 
 
 if __name__ == "__main__":

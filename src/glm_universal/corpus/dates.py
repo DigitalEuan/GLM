@@ -86,6 +86,10 @@ SKIP_DIRECTORIES = frozenset({
     "source_material", "_data", "_derived", "_knowledge_cache",
     ".git", ".lake", ".pytest_cache", "__pycache__",
     "node_modules", "lake-packages", ".ipynb_checkpoints", ".mypy_cache",
+    #  The virtual environment is installed, not written: a package's own
+    #  source carries dates that are not this system's stamps.  Added
+    #  10 December 2026 with the same change in `corpus.inventory`.
+    ".venv",
 })
 
 #: ``Created`` / ``Last altered`` (or the YAML keys), then separators, then a

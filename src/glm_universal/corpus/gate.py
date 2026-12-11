@@ -30,6 +30,13 @@ Three properties keep that honest.
   whole pass, which is also what the release does; the record is an
   optimisation, and nothing depends on it being there.
 
+*Last altered 10 December 2026 (the owner's lock on the documents check: when
+a session is working through ``source_material/ToDo/``, the full pass buys
+nothing and costs the round -- the tree is being read, not finished -- so the
+owner locked it, and ``--lock``/``--unlock`` hold and release it.  A locked
+check says it is deferred; it never says the tree is current.  See
+:data:`LOCK_PATH`.*)
+
 *Last altered 31 October 2026 (repository check): the command's path is taken
 from the package root, which moved to ``src/`` in the reorganisation; the
 study manifests and their schema are part of the closure.*
@@ -46,7 +53,8 @@ from .. import integrity
 from ..signoff import rules
 
 __all__ = ["GATE_PATH", "SCHEMA", "inputs_digest", "stored", "record",
-           "unchanged_since_pass", "forget"]
+           "unchanged_since_pass", "forget", "LOCK_PATH", "LOCK_SCHEMA",
+           "locked", "lock", "unlock"]
 
 #: Where the record lives: beside the sign-off ledger, in the overlay root.
 GATE_PATH = rules.PROJECT_ROOT / ".glm_corpus_gate.json"
@@ -54,6 +62,15 @@ GATE_PATH = rules.PROJECT_ROOT / ".glm_corpus_gate.json"
 #: Bumped when what the digest covers changes; an older record is ignored
 #: rather than trusted, because a digest means nothing without its rule.
 SCHEMA = 1
+
+#: Where the owner's lock on the documents check lives: the same overlay root
+#: as the record.  A lock is a decision, not a verdict -- it says the check is
+#: deferred, and nothing it prints says the tree is current.  Sec 5 of
+#: ``AGENTS.md`` carries the decision that put it there (10 December 2026).
+LOCK_PATH = rules.PROJECT_ROOT / ".glm_corpus_gate_lock.json"
+
+#: Bumped when the lock file's fields change.
+LOCK_SCHEMA = 1
 
 #: The documents check itself (fixed 31 October 2026: the package moved to
 #: ``src/glm_universal`` in the reorganisation, so it is found from the
@@ -132,3 +149,45 @@ def forget() -> None:
     """Drop the record, so the next check runs in full."""
     if GATE_PATH.exists():
         GATE_PATH.unlink()
+
+
+def locked() -> Optional[Dict[str, object]]:
+    """The owner's lock on the documents check, or ``None`` when there is none.
+
+    A lock file that cannot be read is still a lock: the safe direction is to
+    defer the check and say why, never to run the pass as if the owner had
+    said nothing.
+    """
+    if not LOCK_PATH.exists():
+        return None
+    try:
+        data = json.loads(LOCK_PATH.read_text(encoding="utf-8"))
+    except (OSError, ValueError):          # pragma: no cover - a damaged lock
+        return {"schema": None, "why": "the lock file cannot be read",
+                "by": "unknown", "at": ""}
+    if not isinstance(data, dict) or data.get("schema") != LOCK_SCHEMA:
+        return {"schema": None,
+                "why": "the lock file was written under another schema",
+                "by": "unknown", "at": ""}
+    return data
+
+
+def lock(why: str, by: str = "the owner") -> Dict[str, object]:
+    """Hold the documents check: record why, by whose decision, and when."""
+    data = {
+        "schema": LOCK_SCHEMA,
+        "why": str(why),
+        "by": str(by),
+        "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+    }
+    LOCK_PATH.write_text(json.dumps(data, indent=1, sort_keys=True) + "\n",
+                         encoding="utf-8")
+    return data
+
+
+def unlock() -> bool:
+    """Release the lock; ``True`` when there was one to release."""
+    if LOCK_PATH.exists():
+        LOCK_PATH.unlink()
+        return True
+    return False

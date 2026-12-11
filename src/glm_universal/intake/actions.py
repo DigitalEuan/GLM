@@ -1,6 +1,10 @@
 """``glm_universal.intake.actions`` -- what the intake commands do.
 
 *Created 31 October 2026 (repository check; directive D22).*
+*Last altered 10 December 2026: ``run_test`` takes ``item:-m <module> [args]``,
+a module of the item's scratch copy run with ``python3 -m`` from its root -- the
+only form in which a package test that imports relatively can run (the
+``hiding_in_floats`` round; ``pirg_lattice``'s ``app_test``).*
 *Last altered 9 December 2026 (the wobble round): ``run_test`` makes an item's
 foreign paths portable -- :func:`make_portable` points every quoted absolute
 path in a scratch copy at the copy, the run folder or a module of
@@ -915,6 +919,13 @@ def run_test(ref: str, rec: Mapping[str, Any], layout: Layout, *, timeout: int =
     pytest is not installed, with :mod:`.fallback_tests`, which never passes
     a file in which no test ran).  ``item:<script> [args]`` runs ``python3 <script> args``
     in a scratch copy of the item, from the script's own folder.
+
+    ``item:-m <module> [args]`` (added 10 December 2026) runs
+    ``python3 -m <module> args`` in that copy, from its root.  A package test
+    whose file imports relatively -- ``from .core.decide import decide`` -- has
+    no package when it is run as a file, so the module form is the only way it
+    can be run at all (``pirg_lattice``'s ``app_test`` is the case that asked
+    for it).
     ``call:<module>.<function>`` calls a study's recompute function with no
     argument in a fresh interpreter; it passes when the call returns without
     raising and no top-level value of a returned mapping is ``False`` (a
@@ -937,6 +948,9 @@ def run_test(ref: str, rec: Mapping[str, Any], layout: Layout, *, timeout: int =
         if item is None or not item.exists():
             return "error", f"{path} is not in this checkout"
         words = ref[len("item:"):].split()
+        module_run = bool(words) and words[0] == "-m"
+        if module_run:
+            words = words[1:]
         rel, args = (words[0], words[1:]) if words else ("", [])
         with tempfile.TemporaryDirectory(prefix="glm-intake-") as tmp:
             scratch = Path(tmp) / item.name
@@ -960,6 +974,18 @@ def run_test(ref: str, rec: Mapping[str, Any], layout: Layout, *, timeout: int =
                 shutil.copy2(module, out / module.name)
             moved = make_portable(root, out, keep=[layout.root]) if root.is_dir() else []
             libs = install_libs([str(x) for x in (rec.get("libs") or [])], out)
+            if module_run:
+                #  A module is a package folder with an ``__init__`` or a
+                #  module file; ``pirg_lattice.app_test`` is the second.
+                where = root / rel.replace(".", "/") if rel else None
+                found = (where is not None
+                         and (where.is_dir()
+                              or where.with_suffix(".py").is_file()))
+                if not found:
+                    return "error", (f"{ref}: the copy holds no module "
+                                     f"{rel!r} to run")
+                return run(ref, [sys.executable, "-m", rel, *args], root,
+                           _env([root, out]), timeout)
             if script is None or not script.exists():
                 #  A script whose folder holds a space (`Exact Integer Wobble/`)
                 #  cannot be named by splitting the reference on whitespace: the

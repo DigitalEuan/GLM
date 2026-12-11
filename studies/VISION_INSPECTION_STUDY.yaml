@@ -1,0 +1,87 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 10 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: 149 of 149 rows well formed, 149 of 149 with the geometry exact, 149 of 149 with the
+  nearest three right, 2 refusals by name, and 4 of the 4 meaning kinds well formed.
+directives: []
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - reasoning/substrate_inspection.py
+  - reasoning/vision_faculties.py
+  - runtime/toolbox.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: VISION_INSPECTION_STUDY.md
+  test:
+  - test_vision_inspection.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: VISION_INSPECTION_STUDY
+junctions: []
+last_altered: 10 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - P1
+  - P2
+  - P3
+  - P4
+  - P5
+  met: []
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: 'The supplied file `glm_vision_experiments_v14.py` says the GLM could use its method to look
+  at its own substrate and consider things: "like visualizing a geometry but everything means something".
+  What does that give the machine, and can it be made to do it?'
+recomputed_by: '`glm_universal.reasoning.substrate_inspection.inspection_report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-what-the-item-offers-and-what-was-already-here
+  heading: 1. What the item offers, and what was already here
+- anchor: 2-the-bar-declared-before-any-measurement
+  heading: 2. The bar, declared before any measurement
+- anchor: 3-what-the-inspection-says-in-full
+  heading: 3. What the inspection says, in full
+- anchor: 4-the-measurement
+  heading: 4. The measurement
+- anchor: 5-against-the-glm
+  heading: 5. Against the GLM
+- anchor: 6-what-it-gives-the-machine
+  heading: 6. What it gives the machine
+- anchor: 7-re-running-it
+  heading: 7. Re-running it
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: The self-inspection — the GLM looking at its own substrate, promoted
+verdict: 'It gives one answer about one row of the GLM''s own registers: what the carrier is (24 coordinates,
+  a kind index, and whether it is a decodable meaning), its exact squared length, the three nearest rows,
+  and the operations that reach it. That is now `tool inspect`, and it holds on all 149 lexicon rows.
+  The item''s other half — the filter, understand and cross-domain passes over ARC grid puzzles — is not
+  promoted: the puzzles are not in this workspace, so it stays a library with its tests and no tool, and
+  that is recorded as why it cannot be used here.'
+wobble_deps: []

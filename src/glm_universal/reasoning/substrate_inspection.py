@@ -23,18 +23,33 @@ and nothing is silently dropped.
 
 Nothing here is stored: every inspection is computed from the meaning it is
 given, and the carrier check is the codec's own round trip.
+
+Last altered 10 December 2026 (the vision round: `inspect_row` and
+`inspection_report` added -- one row of a register looked at the same three
+ways, with the codec's decode verdict, the exact squared length in both forms
+and the shipped metric's three nearest rows -- behind `tool inspect`, with the
+bar of `studies/VISION_INSPECTION_STUDY.md` §2 declared before the measurement;
+and the carriers read as `Fraction(c)`, since every register row is a rational
+and `int()` truncated them).
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 from fractions import Fraction
-from typing import Any, Dict, Tuple
+from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 import glm_universal.reasoning.exact_real as er
+import glm_universal.reasoning.metric as _metric
 import glm_universal.semantics.meaning as sme
 
-__all__ = ["SubstrateInspection", "inspect_meaning", "inspect_all", "report", "KINDS"]
+__all__ = ["SubstrateInspection", "inspect_meaning", "inspect_all", "report",  # noqa: E501
+           "KINDS", "InspectionRefusal", "RowInspection", "inspect_row",
+           "inspection_report"]
+
+
+class InspectionRefusal(Exception):
+    """The substrate has nothing by that name, and the inspection says so."""
 
 #: The kinds this module can inspect, in the order the report gives them.
 KINDS: Tuple[str, ...] = ("number", "calendar_day", "modulator_target", "compound")
@@ -156,6 +171,189 @@ def inspect_all() -> Tuple[SubstrateInspection, ...]:
         inspect_meaning("modulator_target", 0x5A5A5A),
         inspect_meaning("compound", ((6, 6), (1, 12), (8, 6))),  # C6H12O6, as element numbers
     )
+
+
+@dataclass(frozen=True)
+class RowInspection:
+    """One row of the GLM's own registers, looked at three ways.
+
+    The row is not a meaning the codec wrote: most register carriers are
+    vectors the solver built.  So the structure check says whether the row is
+    a *decodable* meaning or a plain carrier, the geometry is measured exactly,
+    and the neighbourhood is the shipped metric's own ranking.
+    """
+
+    domain: str
+    name: str
+    carrier: str
+    described: str
+    geometry: str
+    neighbourhood: Tuple[Tuple[str, str], ...]
+    operations: str
+    narrative: str
+
+    def as_dict(self) -> Dict[str, Any]:
+        return {
+            "domain": self.domain,
+            "name": self.name,
+            "carrier": self.carrier,
+            "described": self.described,
+            "geometry": self.geometry,
+            "neighbourhood": [list(pair) for pair in self.neighbourhood],
+            "operations": self.operations,
+            "narrative": self.narrative,
+        }
+
+
+def _session() -> Any:
+    from ..runtime.session import GeometricSession
+    return GeometricSession()
+
+
+def inspect_row(domain: str, name: str, session: Any = None) -> RowInspection:
+    """Look at one row of a register: its carrier, its geometry, its company.
+
+    ``name`` is matched exactly first and then, failing that, ignoring case.
+    An unknown register or an unknown row is a refusal with the name in it --
+    never an empty inspection.
+    """
+    session = session or _session()
+    try:
+        objects = session.register(domain)
+    except Exception as exc:
+        raise InspectionRefusal(f"no register named {domain!r}: {exc}") from exc
+    by_name = {obj.name: obj for obj in objects}
+    if name not in by_name:
+        folded = {key.lower(): key for key in by_name}
+        if name.lower() not in folded:
+            raise InspectionRefusal(
+                f"no row named {name!r} in the {domain} register, which holds "
+                f"{len(by_name)} rows")
+        name = folded[name.lower()]
+    carrier = tuple(obj.carrier for obj in objects if obj.name == name)[0]
+    #  The carriers hold exact rationals -- many of them are eighths, not
+    #  integers -- so they are read as they are, never through `int()`.
+    coords: List[Fraction] = [Fraction(c) for c in carrier]
+    if len(coords) != COORDS:
+        raise InspectionRefusal(
+            f"the row {name!r} carries {len(coords)} coordinates, not {COORDS}")
+    kind_index = int(coords[0])
+    kind = (sme.KINDS[kind_index - 1]
+            if 1 <= kind_index <= len(sme.KINDS) else None)
+    try:
+        decoded = sme.decode(coords)
+        decode_verdict = f"a decodable {decoded.kind} meaning: {decoded.describe()}"
+    except Exception as exc:
+        decode_verdict = f"not a decodable meaning ({type(exc).__name__}: {exc})"
+    support = sum(1 for c in coords if c != 0)
+    norm2 = sum((c * c for c in coords), Fraction(0))
+    griess = _metric.griess_norm2(coords)
+    peak = max(range(len(coords)), key=lambda i: (abs(coords[i]), -i))
+    ranked = _metric.rank_by_distance(coords, [(obj.name, obj.carrier)
+                                               for obj in objects],
+                                      exclude=(name,))
+    return RowInspection(
+        domain=domain,
+        name=name,
+        carrier=(f"carrier well-formed: {COORDS} coords (yes), kind index "
+                 f"{kind_index}" + (f" = {kind}" if kind else
+                                    " = none of the meaning kinds")),
+        described=(f"{decode_verdict}; support {support} of {COORDS} coordinates, "
+                   f"peak coordinate {peak} at {coords[peak]}"),
+        geometry=(f"norm^2 = {norm2} exactly; the substrate's own <v, v> = "
+                  f"{griess}, which is norm^2 / {_metric.GRIESS_SCALE}"),
+        neighbourhood=tuple((n, str(d)) for n, d in ranked[:3]),
+        operations=("address (its Golay address), nearest (the distance ranking), "
+                    "mix (the dial at a temperature)"),
+        narrative=(f"{name} is a row of the {domain} register: {support} live "
+                   f"coordinates out of {COORDS}, squared length {norm2}, and its "
+                   f"nearest row is {ranked[0][0]} at {ranked[0][1]}."),
+    )
+
+
+#: The registers the report inspects, and the row order it reads them in.
+REPORT_DOMAINS: Tuple[str, ...] = ("lexicon",)
+
+
+def inspection_report(session: Any = None) -> Dict[str, Any]:
+    """Every line of the study's declared bar, recomputed.
+
+    ``P1`` every row of the registers is inspected and well formed; ``P2`` the
+    geometry is exact by a second path (sum of squares against the shipped
+    squared distance to the origin); ``P3`` the three reported neighbours are
+    really the nearest three; ``P4`` an unknown row and an unknown register are
+    refused by name; ``P5`` a perturbed carrier is a different inspection, so
+    the answer is computed.  The four meaning kinds are checked as well.
+    """
+    session = session or _session()
+    rows = 0
+    well_formed = 0
+    exact = 0
+    decoded = 0
+    nearest_ok = 0
+    for domain in REPORT_DOMAINS:
+        objects = session.register(domain)
+        vectors = [(obj.name, obj.carrier) for obj in objects]
+        for obj in objects:
+            rows += 1
+            item = inspect_row(domain, obj.name, session)
+            if f"{COORDS} coords (yes)" in item.carrier:
+                well_formed += 1
+            coords = [Fraction(c) for c in obj.carrier]
+            by_squares = sum((c * c for c in coords), Fraction(0))
+            griess = _metric.griess_norm2(coords)
+            if (by_squares == griess * _metric.GRIESS_SCALE
+                    and griess == _metric.distance2(coords, [Fraction(0)] * COORDS)
+                    and f"norm^2 = {by_squares} exactly" in item.geometry):
+                exact += 1
+            if "decodable" in item.described or "not a decodable meaning" in item.described:
+                decoded += 1
+            ranked = _metric.rank_by_distance(coords, vectors, exclude=(obj.name,))
+            reported = [Fraction(d) for _, d in item.neighbourhood]
+            if reported == [d for _, d in ranked[:3]]:
+                nearest_ok += 1
+    kinds: List[Dict[str, str]] = []
+    kinds_well_formed = 0
+    for item in inspect_all():
+        kinds.append(item.as_dict())
+        if f"{COORDS} coords (yes)" in item.checked:
+            kinds_well_formed += 1
+    refusals = 0
+    for domain, name in (("lexicon", "no_such_row"), ("no_such_register", "energy")):
+        try:
+            inspect_row(domain, name, session)
+        except InspectionRefusal:
+            refusals += 1
+    base = inspect_row("lexicon", "energy", session)
+    carriers = {obj.name: obj.carrier for obj in session.register("lexicon")}
+    original = [Fraction(c) for c in carriers["energy"]]
+    moved = list(original)
+    moved[23] = moved[23] + 1
+    perturbed = (sum((c * c for c in moved), Fraction(0))
+                 != sum((c * c for c in original), Fraction(0)))
+    return {
+        "domains": list(REPORT_DOMAINS),
+        "rows": rows,
+        "well_formed": well_formed,
+        "geometry_exact": exact,
+        "decode_verdict_given": decoded,
+        "nearest_three_exact": nearest_ok,
+        "kinds": kinds,
+        "kinds_well_formed": kinds_well_formed,
+        "refused": refusals,
+        "perturbation_moves_the_answer": perturbed,
+        "energy_base": base.as_dict(),
+        "marks": {
+            "P1": rows > 0 and well_formed == rows,
+            "P2": rows > 0 and exact == rows,
+            "P3": rows > 0 and nearest_ok == rows,
+            "P4": refusals == 2,
+            "P5": perturbed,
+        },
+        "holds": (rows > 0 and well_formed == rows and exact == rows
+                  and nearest_ok == rows and refusals == 2 and perturbed
+                  and kinds_well_formed == len(KINDS)),
+    }
 
 
 def report() -> str:

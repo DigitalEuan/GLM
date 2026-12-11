@@ -154,7 +154,8 @@ from typing import Any, Dict, List, Mapping, Optional, Tuple
 from .. import lean_check
 from ..integrity import file_digest, sha256_hex
 from .ledger import (
-    AHEAD_FIELD, AHEAD_STATE, GLM_USE_FIELD, KINDS, LEAN_DEFERRED_FIELD,
+    AHEAD_FIELD, AHEAD_STATE, DISPOSITION_FIELD, DISPOSITIONS, GLM_GAIN_FIELD,
+    GLM_USE_FIELD, KINDS, LEAN_DEFERRED_FIELD,
     LEAN_NONE_FIELD, LEAN_OWED_FIELD,
     PART_STATUSES, STAGES,
     UNFINISHED_PART_STATUSES, Layout, LedgerError, as_list, folder_items, item_location,
@@ -163,6 +164,7 @@ from .ledger import (
 
 __all__ = [
     "lean_state", "test_path", "module_path", "study_exists", "stage_problems",
+    "glm_gain_problems", "GLM_GAIN_KEYS", "disposition_problems",
     "evidence_problems", "check", "deciding_figure", "latest_results",
     "build_problems", "STAGED_DIR", "staged_root", "staged_files", "staged_test_path",
     "staged_module_path", "study_problems", "measurement_problems", "test_fingerprint",
@@ -404,6 +406,16 @@ def test_path(ref: str, item: Optional[Path], layout: Layout) -> Optional[Path]:
         rel = ref[len("item:"):].strip()
         if rel in ("", "."):
             return item
+        #  10 December 2026: an item's own test may be a module run from the
+        #  item's root (`item:-m pirg_lattice.app_test`), which has no path of
+        #  its own; the dotted name is read as the file it runs.
+        if rel.startswith("-m "):
+            dotted = rel[3:].strip()
+            if dotted:
+                base0 = item if item.is_dir() else item.parent
+                candidate = base0 / (dotted.replace(".", "/") + ".py")
+                if candidate.is_file():
+                    return candidate
         base = item if item.is_dir() else item.parent
         #  A script's folder may hold a space (`Exact Integer Wobble/`), so the
         #  path is the longest prefix of the words that the item holds, not the
@@ -725,6 +737,58 @@ def study_status(sid: str, layout: Optional[Layout] = None) -> Optional[str]:
     return data.get("status") if isinstance(data, Mapping) else None
 
 
+#: The three parts of :data:`..ledger.GLM_GAIN_FIELD`, in the order they are
+#: read: the capability, where the machine reaches it, and what shows it.
+GLM_GAIN_KEYS: Tuple[str, ...] = ("gives", "reaches", "shows")
+
+
+def glm_gain_problems(rec: Mapping[str, Any]) -> List[str]:
+    """What is missing from the record's ``glm_gain`` (empty when complete).
+
+    The field says what the item would give the GLM -- *gives*, the capability;
+    *reaches*, where the machine would reach it (a tool, a query kind, a
+    report, a check, a table, a refusal reason); *shows*, the measurement or
+    marks that would demonstrate it.  A record without it describes the item,
+    and nothing about what the machine would gain.  (Added 10 December 2026,
+    the intake-triage round.)
+    """
+    gain = rec.get(GLM_GAIN_FIELD)
+    if not isinstance(gain, Mapping):
+        return [f"not written down ({', '.join(GLM_GAIN_KEYS)})"]
+    out = [f"{key} is empty" for key in GLM_GAIN_KEYS
+           if not str(gain.get(key) or "").strip()]
+    unknown = sorted(str(k) for k in gain if k not in GLM_GAIN_KEYS)
+    if unknown:
+        out.append(f"unknown key(s): {', '.join(unknown)}")
+    return out
+
+
+def disposition_problems(rec: Mapping[str, Any]) -> List[str]:
+    """What is missing from the record's ``disposition`` (empty when complete).
+
+    The owner's instruction of 10 December 2026: the material is read and
+    worked, and then it either helps -- and is absorbed -- or it is already
+    covered or not helpful, and that is noted.  A ``helps`` decision also needs
+    the gain written down (:func:`glm_gain_problems`), because the item is then
+    on its way to absorption.
+    """
+    data = rec.get(DISPOSITION_FIELD)
+    if not isinstance(data, Mapping):
+        return [f"not written down ({', '.join(DISPOSITIONS)}, with the basis)"]
+    out: List[str] = []
+    decision = str(data.get("decision") or "").strip()
+    if decision not in DISPOSITIONS:
+        out.append(f"decision {decision!r} is not one of {', '.join(DISPOSITIONS)}")
+    unknown = sorted(str(k) for k in data if k not in ("decision", "basis", "date"))
+    if unknown:
+        out.append(f"unknown key(s): {', '.join(unknown)}")
+    if not str(data.get("basis") or "").strip():
+        out.append("basis (the study, module, measurement or instruction it rests on) is empty")
+    if decision == "helps":
+        out += [f"{p} ({GLM_GAIN_FIELD})" for p in glm_gain_problems(rec)]
+    return out
+
+
 def stage_problems(rec: Mapping[str, Any], stage: str, layout: Layout,
                    fresh: bool = False, current: bool = False) -> List[str]:
     """What is missing for ``rec`` to stand at ``stage`` itself (this stage's
@@ -758,6 +822,15 @@ def stage_problems(rec: Mapping[str, Any], stage: str, layout: Layout,
             out.append("offers (what it claims or offers) is empty")
         if not str(rec.get("next_step") or "").strip() and rec.get("stage") not in ("absorbed", "closed"):
             out.append("next_step is empty")
+        if str(rec.get("stage") or "") == "received":
+            #  From 10 December 2026 an item cannot *become* triaged without
+            #  saying what it would give the machine, where it would be
+            #  reached and what would show it
+            #  (:data:`..ledger.GLM_GAIN_FIELD`).  A record already past
+            #  triage is never failed on it -- those are named by :func:`check`
+            #  as notes, so a later promotion is not blocked by a decision
+            #  taken before the field existed.
+            out += [f"{p} ({GLM_GAIN_FIELD})" for p in glm_gain_problems(rec)]
     elif stage == "study_drafted":
         studies = as_list(rec.get("studies"))
         if not studies:
@@ -1155,6 +1228,14 @@ def check(data: Mapping[str, Any], layout: Optional[Layout] = None) -> Dict[str,
                               "acceptance decision anywhere else)")
             else:
                 legacy.append(rid)
+        if rec.get("stage") not in ("absorbed", "closed") and glm_gain_problems(rec):
+            warnings.append(f"{rid}: no `{GLM_GAIN_FIELD}` -- nothing in the record says what "
+                            "the item would give the GLM, where it would be reached or what "
+                            "would show it, and no promotion is made until it does")
+        if rec.get("stage") not in ("absorbed", "closed") and disposition_problems(rec):
+            warnings.append(f"{rid}: no `{DISPOSITION_FIELD}` -- the item has not been "
+                            "read to a decision (helps, covered, declined or elsewhere); "
+                            "" + "; ".join(disposition_problems(rec)))
         use = rec.get(GLM_USE_FIELD)
         if rec.get("stage") == "absorbed" and not isinstance(use, Mapping) \
                 and not str(rec.get(LEGACY_FIELD) or "").strip():
