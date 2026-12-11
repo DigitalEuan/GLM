@@ -1020,6 +1020,44 @@ def frame_science_fact(t: str, g: Grounder) -> List[Plan]:
                  compute="science-fact", args=(fact_id, subject, condition))]
 
 
+def frame_elf(t: str, g: Grounder) -> List[Plan]:
+    """One supplied elf program, or the census of the hundred (11 December 2026).
+
+    The elf calculator supplies 1,000 puzzles and 1,000 programs; the tree's
+    own integer interpreter decides a program -- every target reached, inside
+    the value limit, every division exact.  The shape is anchored to the whole
+    question, so a sentence that only says the word `elf` is not read here.
+    """
+    m = re.fullmatch(r"(?:run|read|check|score)\s+(?:the\s+)?elf\s+"
+                     r"(?:program|puzzle)\s+(scored_\d{4})", t)
+    if m:
+        return [Plan("elf", "compute",
+                     (Slot("program", m.group(1), m.group(1), "puzzle-id"),),
+                     compute="elf", args=(m.group(1),))]
+    if re.fullmatch(r"(?:run|read|check|score)\s+(?:the\s+)?elf\s+"
+                    r"(?:programs|puzzles|census)", t):
+        return [Plan("elf", "compute", (), compute="elf", args=("",))]
+    return []
+
+
+def frame_squares(t: str, g: Grounder) -> List[Plan]:
+    """The supplied square table's score, or one row (11 December 2026).
+
+    The table is the owner's Squares in Squares project: 1,000 rows, the side a
+    39-place decimal, the score the sum of ``L/sqrt(n) - 1``.  The score is
+    asked for as a rational interval, and one row is asked for by number.
+    """
+    m = re.fullmatch(r"(?:score|read|check)\s+(?:the\s+)?square\s+table\s+"
+                     r"(?:(?:at\s+)?row\s+)?(\d{1,4})", t)
+    if m:
+        return [Plan("squares", "compute",
+                     (Slot("row", m.group(1), m.group(1), "row-number"),),
+                     compute="squares", args=(m.group(1),))]
+    if re.fullmatch(r"(?:score|read|check)\s+(?:the\s+)?square\s+table", t):
+        return [Plan("squares", "compute", (), compute="squares", args=("",))]
+    return []
+
+
 def frame_prime(t: str, g: Grounder) -> List[Plan]:
     m = re.fullmatch(rf"(?:is|tell me whether|tell me if|check whether|"
                      rf"check if|whether)\s+(?:the number\s+)?({_NUMBER})\s+"
@@ -1625,6 +1663,8 @@ FRAMES: Tuple[Tuple[str, Frame], ...] = (
     ("arithmetic", frame_arithmetic),
     ("school", frame_school),
     ("science-fact", frame_science_fact),
+    ("elf", frame_elf),
+    ("squares", frame_squares),
     ("prime", frame_prime),
     ("gcd-lcm", frame_gcd_lcm),
     ("certificate", frame_certificate),
@@ -1807,6 +1847,83 @@ def run_plan(session, plan: Plan) -> Outcome:
                     raise Refusal(str(refusal)) from None
             elif plan.compute == "science-fact-refusal":
                 raise Refusal(str(plan.args[0]))
+            elif plan.compute == "elf":
+                from ..reasoning import elf_program as ep
+                target = str(plan.args[0])
+                if target:
+                    puzzles = ep.load_puzzles()
+                    if target not in puzzles:
+                        raise Refusal(
+                            f"the elf puzzle {target!r} is not in the supplied "
+                            f"set of 1,000")
+                    verdict = ep.check_program(puzzles[target],
+                                               ep.load_programs()[target])
+                    if not verdict["ok"]:
+                        raise Refusal(
+                            f"the elf program {target} is refused, "
+                            f"{verdict['cause']}: {verdict['detail']}")
+                    value = str(verdict["instructions"])
+                    answer = ep.answer_text(target)
+                else:
+                    report = ep.elf_report()
+                    declared = report["files"][ep.DECLARED_FILE]
+                    second = report["files"][ep.SECOND_FILE]
+                    value = str(declared["total_instructions"])
+                    answer = (
+                        f"the elf calculator: {declared['valid']} of "
+                        f"{declared['rows']} programs in {ep.DECLARED_FILE} "
+                        f"reach every target, for "
+                        f"{declared['total_instructions']} instructions, which "
+                        f"is the item's own figure; {ep.SECOND_FILE} holds "
+                        f"{second['valid']} valid programs at "
+                        f"{second['total_instructions']} instructions. "
+                        f"{report['held']} of {report['of']} declared marks "
+                        f"hold.")
+            elif plan.compute == "squares":
+                from ..reasoning import square_table as st
+                from ..reasoning.exact_forms import decimal
+                target = str(plan.args[0])
+                if target:
+                    rows = st.read_table()
+                    n = int(target)
+                    if n not in rows:
+                        raise Refusal(
+                            f"the supplied square table holds no row {n}; its "
+                            f"rows run from 1 to 1000")
+                    row = rows[n]
+                    verdict = st.verify_row(n, row.side, row.squares)
+                    if verdict["refused"]:
+                        raise Refusal(
+                            f"row {n} is refused, {verdict['refused']}: a "
+                            f"stored angle is rational and its cosine is "
+                            f"transcendental, so no exact half-extent exists "
+                            f"in the item's own vocabulary")
+                    value = decimal(row.side, 12)
+                    answer = (
+                        f"row {n}: the side is {value} against a grid side "
+                        f"of {st.grid_side(n)}, so it "
+                        f"{'beats' if st.beats_grid(n, row.side) else 'does not beat'} "
+                        f"the grid; {verdict['squares']} squares decided "
+                        f"{verdict['pairs']} pairs with {verdict['overlaps']} "
+                        f"overlaps.")
+                else:
+                    report = st.square_report()
+                    by_mark = {m["mark"]: m for m in report["marks"]}
+                    s2 = by_mark["S2"]["measured"]
+                    s3 = by_mark["S3"]["measured"]
+                    s4 = by_mark["S4"]["measured"]
+                    value = s3["low"]
+                    answer = (
+                        f"the supplied square table: {report['table_rows']} "
+                        f"rows, {s2['verified']} verified exactly, "
+                        f"{s2['refused_rotated']} refused as rotated, "
+                        f"{s4['beating_grid']} beating the grid. The score at "
+                        f"{s3['depth']} bits lies in [{s3['low']}, "
+                        f"{s3['high']}]; the table's own meta records "
+                        f"{s3['score_true']} and the interval "
+                        f"{'contains it' if s3['contains'] else 'does not contain it'}. "
+                        f"{report['held']} of {report['of']} declared marks "
+                        f"hold.")
             elif plan.compute == "school-half":
                 form_id, left = plan.args          # type: ignore[misc]
                 raise Refusal(

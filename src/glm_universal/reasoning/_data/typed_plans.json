@@ -29,7 +29,7 @@
   "refused": 6,
   "unlicensed": 6
  },
- "frames": 22,
+ "frames": 24,
  "frames_used": {
   "arithmetic": 9,
   "compare": 12,
@@ -3408,7 +3408,7 @@
   "adversarial",
   "stress"
  ],
- "source_digest": "43359f34f2873ec5afe85534d62c0f3d008fb92d4a071eb80ba07621a25926b7",
+ "source_digest": "96dc18d5348d1062b73b5a6144e30ed7f6060366804edcdef325c2eaa8df3fc1",
  "stress_first_run": {
   "correct": 28,
   "correct-refusal": 6,

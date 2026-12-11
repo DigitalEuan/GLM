@@ -1,0 +1,86 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 11 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: 1,000 rows, 500,500 submission rows in 1,000 puzzles, 445 rows verified, 555 refused
+  as rotated, 0 overlaps, 65,832,167 pairs decided, 555 rows beating the grid, a score of `22.208484395432477104692...`
+  within `1.767e-37`, 4 of 5 marks, 20 tests, and 23.8 seconds for the whole report.
+directives:
+- D22
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - reasoning/square_table.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: SQUARE_TABLE_STUDY.md
+  test:
+  - test_square_table.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: SQUARE_TABLE_STUDY
+junctions: []
+last_altered: 11 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - S1
+  - S2
+  - S3
+  - S4
+  - S5
+  met: []
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: The intake item `squares_in_squares` offers 1,000 packings of `n` unit squares with a side `L`
+  each, scored as the sum of `L/sqrt(n) - 1`. Its own instruments score that sum in binary64, so the published
+  number is rounded and no row's order against the grid is a fact. What does the table give the machine
+  when it is read exactly, and can the machine be asked?
+recomputed_by: '`glm_universal.reasoning.square_table.square_report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-what-was-already-taken-and-what-was-not
+  heading: 1. What was already taken, and what was not
+- anchor: 2-the-bar-declared-before-any-measurement
+  heading: 2. The bar, declared before any measurement
+- anchor: 3-what-the-machine-answers
+  heading: 3. What the machine answers
+- anchor: 4-the-measurement
+  heading: 4. The measurement
+- anchor: 5-what-it-leaves
+  heading: 5. What it leaves
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: The square table read exactly — a score with a bound, and a record that disagrees with its table
+verdict: 'It gives an exact read and a score stated as a rational interval with its bound: 1,000 rows
+  and 500,500 squares, 445 rows verified exactly (0 overlaps, 0 outside the box, 65,832,167 pairs decided),
+  the other 555 refused by name because they carry a rotated square, 555 rows beating the grid decided
+  in integers, and the score `22.2084843954324771046923660249729295109987` within `1.767e-37`. Four of
+  the five declared marks hold. **S3 fails**, and the failure is a fact about the item: the table''s own
+  metadata records `score_true = 22.217428576459...`, which these rows do not reach — it is `0.0089441810266670`
+  above the score of the table it sits beside, and a second exact path at twice the depth agrees with
+  the interval, not with the record.'
+wobble_deps: []

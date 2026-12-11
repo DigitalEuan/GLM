@@ -11,6 +11,8 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
+*Last altered 11 December 2026 (item 13: the two supplied items the owner made ready — the elf calculator read by `tool elf`, 1,000 of 1,000 programs valid at 196,967 instructions, and the square table read exactly by `tool squares`, 4 of 5 marks with the score-interval mark failing against the table's own metadata).*
+
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
 *Last altered 11 December 2026 (the four register facts: supplied through
@@ -993,6 +995,26 @@ that need deeper investigation and fixing/testing.
     operations (like terms, a derivative, an integral, a limit, a projectile's
     exact sine, a photon's declared rounding, and the quadratic's prose) and
     the 14 walls, which stay named.
+
+13. **The two supplied items the owner made ready** (11 December 2026). The
+    owner said `squares_in_squares` and `hiding_in_floats/elf` are ready for
+    testing and use. That reverses the 10 December decision that the squares
+    project stays elsewhere, and the intake record says so. Both are tested and
+    both are on the answering path. `tool elf` runs each of the 1,000 supplied
+    programs on the tree's own integer interpreter: 1,000 of 1,000 reach every
+    target at 196,967 instructions, which is the item's own figure, and the
+    second supplied file is valid at 185,797
+    ([`ELF_PROGRAM_STUDY.md`](studies/ELF_PROGRAM_STUDY.md) §4). `tool squares`
+    reads the table exactly: 445 angle-0 rows verified in `Fraction` arithmetic
+    with 0 overlaps, 555 refused as rotated, 555 beating the grid, and the
+    score a rational interval at 128 bits
+    ([`SQUARE_TABLE_STUDY.md`](studies/SQUARE_TABLE_STUDY.md) §4). Four of the
+    five declared marks hold there and the fifth fails as a finding: the table
+    scores 22.208484395432477..., the table's own metadata records
+    22.217428576459..., and the project documents record 22.208484418. Left:
+    which of the item's three readings is its own is the owner's to settle, and
+    the remaining parts of `hiding_in_floats` (`Process-Based Exact Arithmetic`
+    and the four `study4_*` scripts) are unmeasured.
 
 ### 2.2 Smaller follow-ups left by closed studies
 

@@ -38,6 +38,12 @@ import of the corpus package now reaches them by the census's rule -- see
 Last altered 10 December 2026 (the roadmap round, P2's dashboard: `tool
  dashboard`, safety and coverage reported apart over the seven scored sets --
  the answer to the item's "a dashboard that reports the two apart").
+Last altered 11 December 2026 (the two supplied items the owner made ready:
+ `tool elf`, the elf calculator read by the tree's own integer interpreter --
+ 1,000 of 1,000 programs valid at 196,967 instructions, the item's own figure
+ -- and `tool squares`, the square table read exactly, its angle-0 rows
+ verified in Fraction arithmetic and its score a rational interval; the
+ commands the records' `glm_use` entries take).
 Last altered 11 December 2026 (the owner's forty school questions: `tool
  school`, all forty asked once through the routed path, with what each refusal
  requires -- one operation, one fact, or a wall -- so the list can be worked
@@ -669,6 +675,122 @@ def _school(arg: str) -> ToolResult:
                                "expect": list(item.expect), "why": item.why})
     return ToolResult(False, f"refused: no case named {arg.strip()!r}; the "
                       f"cases are school-01 to school-40")
+
+
+def _elf(arg: str) -> ToolResult:
+    """The supplied elf calculator, read by the tree's own interpreter.
+
+    ``tool elf`` decides all 1,000 supplied programs -- every target reached,
+    inside the value limit, with every division exact -- and prints what the
+    item's own report says beside the count.  ``tool elf scored_0001`` runs one
+    program and says what it computes, or refuses it by cause.
+    """
+    from ..reasoning import elf_program as ep
+    text = " ".join(arg.split()).strip()
+    if not text:
+        report = ep.elf_report()
+        declared = report["files"][ep.DECLARED_FILE]
+        second = report["files"][ep.SECOND_FILE]
+        message = (
+            f"the elf calculator read exactly: {declared['valid']} of "
+            f"{declared['rows']} programs in {ep.DECLARED_FILE} reach every "
+            f"target, inside the value limit and with every division exact, "
+            f"for {declared['total_instructions']} instructions. The item's "
+            f"own report gives 1,000 programs and 196,967 instructions. "
+            f"{ep.SECOND_FILE} holds a second valid set: {second['valid']} of "
+            f"{second['rows']} programs, {second['total_instructions']} "
+            f"instructions, "
+            f"{declared['total_instructions'] - second['total_instructions']} "
+            f"fewer. {report['held']} of {report['of']} declared marks hold.")
+        return ToolResult(True, message, {
+            "declared_valid": declared["valid"],
+            "declared_instructions": declared["total_instructions"],
+            "second_valid": second["valid"],
+            "second_instructions": second["total_instructions"],
+            "marks": [(m["mark"], m["holds"]) for m in report["marks"]]})
+    key = text.lower()
+    try:
+        answer = ep.answer_text(key)
+    except KeyError:
+        return ToolResult(
+            False, f"refused: no elf puzzle named {text!r}; the ids run as "
+                   f"scored_0001 to scored_1000")
+    return ToolResult(True, answer, {"puzzle": key})
+
+
+def _squares(arg: str) -> ToolResult:
+    """The supplied square table, read and scored exactly.
+
+    ``tool squares`` reads the 1,000 table rows and the 500,500-row
+    submission, verifies every all-angle-0 row in ``Fraction`` arithmetic,
+    refuses the rotated rows by name, states the score as a rational interval
+    and decides each row against the grid in integers.  ``tool squares 26``
+    reports one row.
+    """
+    from ..reasoning import square_table as st
+    text = " ".join(arg.split()).strip().lstrip("n=").strip()
+    if not text:
+        report = st.square_report()
+        by_mark = {m["mark"]: m for m in report["marks"]}
+        s2 = by_mark["S2"]["measured"]
+        s3 = by_mark["S3"]["measured"]
+        s4 = by_mark["S4"]["measured"]
+        nests = "nests inside it" if s3["deeper_nested"] else "does not nest"
+        contains = "contains it" if s3["contains"] else "does not contain it"
+        s3_word = "holds" if by_mark["S3"]["holds"] else "fails"
+        message = (
+            f"the supplied square table read exactly: {report['table_rows']} "
+            f"rows and {report['submission_rows']} submission rows; "
+            f"{s2['verified']} rows verified in Fraction arithmetic with "
+            f"{s2['overlaps']} overlaps and {s2['outside_box']} squares "
+            f"outside the box, {s2['refused_rotated']} refused as rotated, "
+            f"{s2['pairs_decided']} pairs decided. {s4['beating_grid']} rows "
+            f"beat the grid, decided in integers. At {s3['depth']} bits the "
+            f"score lies in [{s3['low']}, {s3['high']}], and a run at twice "
+            f"the depth {nests}. The table's own meta records "
+            f"{s3['score_true']} and the interval {contains}, so mark S3 "
+            f"{s3_word}. {report['held']} of {report['of']} declared marks "
+            f"hold.")
+        return ToolResult(True, message, {
+            "table_rows": report["table_rows"],
+            "submission_rows": report["submission_rows"],
+            "verified": s2["verified"], "refused_rotated": s2["refused_rotated"],
+            "beating_grid": s4["beating_grid"],
+            "score_low": s3["low"], "score_high": s3["high"],
+            "score_true": s3["score_true"],
+            "marks": [(m["mark"], m["holds"]) for m in report["marks"]]})
+    if not text.isdigit():
+        return ToolResult(
+            False, "refused: give a row number, as 'tool squares 26', or "
+                   "nothing for the census")
+    n = int(text)
+    rows = st.read_table()
+    if n not in rows:
+        return ToolResult(
+            False, f"refused: the supplied table holds no row {n}; its rows "
+                   f"run from 1 to 1000")
+    row = rows[n]
+    verdict = st.verify_row(n, row.side, row.squares)
+    from ..reasoning.exact_forms import decimal
+    side = decimal(row.side, 12)
+    if verdict["refused"]:
+        return ToolResult(
+            True, f"row {n}: refused, {verdict['refused']} -- a stored angle "
+                  f"is a rational number whose cosine is transcendental, so no "
+                  f"exact half-extent exists in the item's own vocabulary. Its "
+                  f"side is {side} against a grid side of {st.grid_side(n)}.",
+            {"row": n, "refused": verdict["refused"], "side": side})
+    return ToolResult(
+        True, f"row {n}: the side is {side} against a grid side of "
+              f"{st.grid_side(n)}, so it {'beats' if st.beats_grid(n, row.side)
+              else 'does not beat'} the grid. {verdict['squares']} squares "
+              f"decided {verdict['pairs']} pairs with {verdict['overlaps']} "
+              f"overlaps and {verdict['outside']} squares outside the box; "
+              f"the worst excess is {verdict['worst_excess']}, inside the "
+              f"item's own clearance of {st.FIT_CLEARANCE}.",
+        {"row": n, "side": side, "grid": st.grid_side(n),
+         "beats_grid": st.beats_grid(n, row.side),
+         "overlaps": verdict["overlaps"], "outside": verdict["outside"]})
 
 
 def _dialogue(arg: str) -> ToolResult:
@@ -2306,6 +2428,21 @@ TOOLS: Tuple[Tool, ...] = (
          "operation, one fact, or a wall",
          "verify", (), "studies/SCHOOL_FORTY_STUDY.md", _school,
          takes="a case key such as school-06, or nothing for the forty"),
+    Tool("elf", "reasoning.elf_program", "the supplied elf calculator read "
+         "exactly: 1,000 puzzles and 1,000 programs, each program executed by "
+         "the tree's own integer interpreter and decided -- every target "
+         "reached inside the value limit, every division exact, inside the "
+         "registers the puzzle names -- with the instruction count the item's "
+         "own report gives, and the second supplied file reported beside it",
+         "verify", (), "studies/ELF_PROGRAM_STUDY.md", _elf,
+         takes="a puzzle id such as scored_0001, or nothing for the census"),
+    Tool("squares", "reasoning.square_table", "the supplied square table "
+         "read exactly: the 1,000 rows and the 500,500-row submission, every "
+         "angle-0 row verified in Fraction arithmetic (the fit and every "
+         "pair), the rotated rows refused by name, the score as a rational "
+         "interval, and each row's order against the grid decided in "
+         "integers", "verify", (), "studies/SQUARE_TABLE_STUDY.md", _squares,
+         takes="a row number such as 26, or nothing for the census"),
     Tool("dialogue", "reasoning.dialogue_state", "one of the thirty declared "
          "multi-turn dialogues replayed turn by turn over the discourse layer: "
          "the row a follow-up binds, a column over a set, a clarification "
@@ -2544,6 +2681,13 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
      "tool school"),
     (r"(?:show |run |give me |print )?(?:the )?school forty", "tool school"),
     (r"work through the school questions", "tool school"),
+    (r"(?:show |run |check |score |read )?(?:the )?elf (?:program|puzzle) "
+     r"(scored_\d{4})", "tool elf {1}"),
+    (r"(?:show |run |check |score |read )?(?:the )?elf (?:programs|puzzles|census)",
+     "tool elf"),
+    (r"(?:score |read |check )?(?:the )?square table (?:(?:at )?row )?(\d{1,4})",
+     "tool squares {1}"),
+    (r"(?:score |read |check )?(?:the )?square table", "tool squares"),
     (r"(?:run |replay )?(?:the )?adversarial case ([\w-]+)", "tool adversarial {1}"),
     (r"(?:run |replay )?(?:the )?dialogue (\w+)", "tool dialogue {1}"),
     (r"(?:run |execute )?(?:the )?derivation task (\w+)", "tool plan {1}"),

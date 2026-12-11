@@ -187,6 +187,43 @@ as everything else: only the open phase is state.
 
 ---
 
+## Phase 197 — the two items the owner made ready: the elf calculator and the square table on the answering path
+
+The owner's word of 11 December 2026 made two supplied items ready for testing
+and use: `squares_in_squares` and `hiding_in_floats/elf`. Both were taken to
+*tested* and both put a gain on the answering path.
+
+`reasoning/elf_program.py` is the tree's own integer interpreter for the elf
+calculator. It reads the 1,000 puzzles and the programs, executes each program
+under the item's rules — every written value inside the limit, every division
+exact, inside the 48 registers, a subtraction only from a larger minuend — and
+decides it. `tool elf` states the census and `tool elf scored_0001` one program.
+All five declared marks E1–E5 hold: 1,000 of 1,000 programs valid at 196,967
+instructions, the item's own figure, with a second supplied file valid at
+185,797; the three controls refused by name; no float.
+
+`reasoning/square_table.py` reads the supplied square table exactly, keeping
+`L` a 39-place decimal and every coordinate a `Fraction`. `tool squares` states
+the census and `tool squares <n>` one row. Four of the five declared marks
+S1–S5 hold: 1,000 rows and 500,500 submission rows read and grouped into 1,000
+puzzles of `n` squares; 445 angle-0 rows verified with 0 overlaps, 65,832,167
+pairs decided, 555 rows refused as rotated with the reason the item's own
+`exact_sides.py` gives; 555 rows beating the grid, decided by `L^2` against
+`grid_side(n)^2` in integers; and the score a rational interval at 128 bits
+that nests inside its run at 256. The fifth, S3, fails and stays failing: the
+interval `[22.2084843954324771046923660249729295109090,
+22.2084843954324771046923660249729295112626]` does not contain the table's own
+`score_true` of 22.217428576459..., and the documents' 22.208484418 is
+2.2567522895e-8 above the table. Two declarations were wrong about the data and
+are corrected in the study: the grid is `grid_side(n)`, not `sqrt(n)`, and the
+fit is judged inside the item's own `1e-9` clearance.
+
+The intake record for `squares_in_squares` reads *helps* by the owner's later
+word, reversing the 10 December *elsewhere*; the thirteen reading notes the 7
+December triage had filed as tests moved to `readings`, because the ledger
+tried to run them and recorded thirteen errors. `intake use` ran both commands
+and recorded what they showed. 40 tests pass across the two new files.
+
 ## Phase 196 — the items read, the documents check locked, and the first part reproduced
 
 **Phase 196** is taken: the owner added `hiding_in_floats` to

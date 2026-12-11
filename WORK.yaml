@@ -286,6 +286,15 @@ items:
     read: "SCHOOL_FORTY_STUDY.md §3-§4"
     next: "Supply the seven operations (like terms, a derivative, an integral, a limit, a projectile's exact sine, a photon's declared rounding) in the list's own order, re-running the forty after each supply through `tool school`; the fourteen walls stay named. Fourteen forms are read, each law declared once, each form answering only the whole question, and the four facts are supplied (`studies/SCHOOL_FACTS_STUDY.md`), so 19 of the 40 answer as supplied and 20 as read with 0 wrong."
 
+  - id: supplied-items
+    marker: "13"
+    title: "The two supplied items the owner made ready"
+    section: "2.1"
+    stage: ready
+    studies: [ELF_PROGRAM_STUDY, SQUARE_TABLE_STUDY]
+    read: "ELF_PROGRAM_STUDY.md §4; SQUARE_TABLE_STUDY.md §4"
+    next: "The elf calculator is read (1,000 of 1,000 programs valid at 196,967 instructions, the item's own figure) and the square table is read exactly (445 rows verified, 555 refused as rotated, 555 beating the grid, the score a rational interval that does not contain the table's own metadata figure of 22.217428576459...). Next: measure `Process-Based Exact Arithmetic` and the four `study4_*` scripts, and ask the owner which of the square table's three readings is its own."
+
 waiting:
 
   - id: lean-build

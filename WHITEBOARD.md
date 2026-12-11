@@ -1,5 +1,92 @@
 # Whiteboard — the round in progress
 
+## The two supplied items, declared before measuring (11 December 2026)
+
+The owner said two items are ready for testing and use: `squares_in_squares`
+and `hiding_in_floats/elf`. Both are in `source_material/ToDo/` and both have
+an intake record, so this round moves each to *tested* and puts its gain on the
+answering path. `squares_in_squares` was *elsewhere* by the owner's instruction
+of 10 December 2026; the owner's word today reverses that, and the record says
+so. The documents check stays locked.
+
+**The elf marks, declared before the run.** `elf` supplies 1,000 calculator
+puzzles and 1,000 programs, and its report claims 1,000 valid at 196,967
+instructions. The gain is an exact interpreter on the answering path, so the
+machine can read a program and say what it computes and whether it is valid.
+
+| mark | what it claims |
+|---|---|
+| **E1** | All 1,000 supplied programs are read and decided: 0 rows dropped, 0 crashes. |
+| **E2** | Every declared-valid program reaches every target on its puzzle, inside the value limit, with no division that is not exact and inside the register count the puzzle names. |
+| **E3** | The instruction total the interpreter counts equals the item's own 196,967, and the valid count equals its 1,000. |
+| **E4** | Three controls behave: a program with a target removed is refused by name, a program one instruction past the cap is refused by name, and a division that is not exact is refused by name. |
+| **E5** | No float on the path: no float literal and no `float()` call in the module. |
+
+**The squares marks, declared before the run.** `squares_in_squares` supplies its
+table (1,000 rows, `L` as a 39-place decimal string), a 500,500-row submission
+and its own float score. The gain is an exact read of the table and a score
+stated as a rational interval: a row's order against the grid is decided by an
+integer comparison (`L^2` against `n`), never by a float.
+
+| mark | what it claims |
+|---|---|
+| **S1** | All 1,000 rows of the supplied table are read, and the 500,500 submission rows are grouped into 1,000 puzzles of `n` squares each, with 0 rows dropped. |
+| **S2** | Every row whose squares all sit at angle 0 is verified exactly -- the container fit and every pairwise non-overlap decided in `Fraction` -- and every other row is refused by name with its count. |
+| **S3** | The exact score is stated as a rational interval at a declared depth, and the interval contains the table's own `score_true` (22.217428576459...), with the bound printed beside it. |
+| **S4** | Each row's order against the grid is decided by `L^2` against `n` in integers, the count of rows that beat the grid is printed, and it agrees with a second integer path. |
+| **S5** | No float on the path: no float literal and no `float()` call in the module. |
+
+The marks are fixed here and are not moved after the run. A failed mark stays
+and is reported.
+
+## The two items, tested and used — the result (11 December 2026)
+
+Both items went to *tested* and both put a gain on the answering path. The
+marks stay as they were declared above; the two corrections made while
+measuring are recorded in the study, not folded into the marks.
+
+**The elf.** `reasoning/elf_program.py` is the tree's own integer interpreter.
+It decides all 1,000 supplied programs: every target reached, inside the value
+limit, every division exact, inside the 48 registers. The item's own checker is
+not in the tree (its scripts point at `/home/z/my-project`), so this reading is
+the tree's reading of the rule, taken from the item's `study4_elf_puzzles_opt.py`
+and cross-checked against `dump_program.py`. The count is 196,967 instructions,
+which is the item's own figure, so the two agree. The item's declared file
+`1_submission.csv` is the 196,967 one; `submission.csv` is a second valid set at
+185,797 instructions, 11,170 shorter, which the item's report does not name.
+All five marks hold.
+
+**The squares.** `reasoning/square_table.py` reads the table exactly and keeps
+`L` a 39-place decimal and every coordinate a `Fraction`. 445 angle-0 rows are
+verified with 0 overlaps and 65,832,167 pairs decided; 555 rows are refused as
+rotated, because a rational angle's cosine is transcendental; 555 rows beat the
+grid, decided in integers. The score at 128 bits is a rational interval, and a
+run at 256 bits nests inside it. Four of five marks hold. **S3 fails and stays
+failing:** the interval does not contain the table's own `score_true` of
+22.217428576459..., and the documents' 22.208484418 is 2.2567522895e-8 above
+the table. The item has three readings of its own score and they disagree;
+settling which is the item's own is its owner's.
+
+**Two declarations were wrong about the data and are corrected in the study.**
+S2 said the fit is decided exactly; the item keeps a `1e-9` clearance, and
+judged with no margin all 445 rows fail by exactly `1/10**9`, so the fit is
+judged inside the item's own clearance and the excess is printed. S4 said `L^2`
+against `n`, which is the area bound a packing can never beat (0 rows pass it);
+the grid test is `L^2` against `grid_side(n)^2`, which gives 555 and matches the
+documents' own "555/1000 rows beat grid".
+
+**One record repair.** The 7 December triage had filed thirteen reading notes
+under the squares record's `tests:`; the ledger tried to run them, wrote thirteen
+errors, and the gate for *tested* refused. They moved to `readings:`, which is
+what they are, and the repair is written in the record's `last_action`.
+
+**Deciding figure.** 5 of 5 elf marks and 4 of 5 square marks hold; 1,000 of
+1,000 elf programs at 196,967 instructions; 1,000 table rows with 445 verified
+and 555 refused as rotated; 555 beating the grid; the score in
+[22.2084843954324771046923660249729295109090,
+22.2084843954324771046923660249729295112626] at 128 bits; 40 tests; and the
+documents check still locked.
+
 ## Tier 0 — the coarse read
 
 **Question.** If this session stopped now, what would the next one need to

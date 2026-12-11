@@ -12,6 +12,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 11 December 2026 (the two supplied items the owner made ready: `tool elf` reading the 1,000 elf programs on the tree's own integer interpreter — 1,000 of 1,000 valid at 196,967 instructions, the item's own figure — and `tool squares` reading the square table exactly — 445 angle-0 rows verified, 555 refused as rotated, 555 beating the grid, the score a rational interval — `studies/ELF_PROGRAM_STUDY.md` and `studies/SQUARE_TABLE_STUDY.md`).*
+
 *Last altered 11 December 2026 (the four register facts: four rows in `reasoning/science_facts`, read by the planner's `science-fact` frame, two of them from a register the tree already held, so 19 of the forty answer as supplied and 20 as read, 0 wrong — `studies/SCHOOL_FACTS_STUDY.md`).*
 
 *Last altered 11 December 2026 (the school forms: fourteen declared shapes read by the planner's `school` frame, so a school question of those shapes answers on the ordinary path; and `tool school` asking the owner's forty twice — 15 answered as supplied, 16 as read, 0 wrong in either pass — `studies/SCHOOL_FORTY_STUDY.md`).*
@@ -43,6 +45,25 @@ form answers only when it consumes the whole question, so a word it does not
 read refuses the question and is named in the refusal. That record is the list [`STATUS.md`](STATUS.md) §2.1 item 12 works
 from, and [`studies/SCHOOL_FORTY_STUDY.md`](studies/SCHOOL_FORTY_STUDY.md) is its
 study.
+
+**The two supplied items the owner made ready (11 December 2026).** `tool elf`
+reads the elf calculator of `hiding_in_floats`: it runs each of the 1,000
+supplied programs on the tree's own integer interpreter and decides it — every
+target reached, inside the value limit, every division exact, inside the 48
+registers the puzzle names — and the instruction total it counts is 196,967,
+which is the item's own figure. The second supplied file is valid too, at
+185,797 instructions. `tool squares` reads the supplied square table exactly:
+the 1,000 rows and the 500,500-row submission, `L` kept as its 39-place decimal
+and never as a float; 445 angle-0 rows verified in `Fraction` arithmetic with 0
+overlaps and 65,832,167 pairs decided; 555 rows refused as rotated, because a
+rational angle's cosine is transcendental and the item's own vocabulary holds
+no exact half-extent for it; 555 rows beating the grid, decided by an integer
+comparison; and the score a rational interval at 128 bits. Four of that
+reader's five declared marks hold and the fifth fails as a finding: the table
+scores 22.208484395432477..., its own metadata records 22.217428576459..., and
+the project documents record 22.208484418. The two records are
+[`studies/ELF_PROGRAM_STUDY.md`](studies/ELF_PROGRAM_STUDY.md) and
+[`studies/SQUARE_TABLE_STUDY.md`](studies/SQUARE_TABLE_STUDY.md).
 
 **The science facts (11 December 2026).** Four register facts the forty asked
 for stand in `reasoning/science_facts` -- water's chemical symbol, the pH of
