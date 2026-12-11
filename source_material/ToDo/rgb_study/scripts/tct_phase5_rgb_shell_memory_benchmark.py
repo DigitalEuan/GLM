@@ -20,7 +20,7 @@ DEFAULT_SOURCE = Path('/home/ubuntu/upload/search_images/dpishaB8rzyn.jpg')
 CAPACITY = 32768
 
 
-def run(storage: str, source: Path, width: int, shell_budget: int, max_values: int | None) -> dict:
+def run(storage: str, source: Path, width: int, shell_budget: int, max_values: int | None, admission: str) -> dict:
     sample_width, height, raw = rgb.load_sample(source, width)
     pixels = [int.from_bytes(raw[i:i + 3], 'big') for i in range(0, len(raw), 3)]
     split_y = height // 2
@@ -29,7 +29,7 @@ def run(storage: str, source: Path, width: int, shell_budget: int, max_values: i
     index['spatial_query'] = lambda spatial_index, source_value, max_candidates, shell: sparse_adapter.query_backend(
         sparse_adapter.BASELINE_NAME, spatial_index, source_value, max_candidates, shell
     )
-    variants.prepare_index(index['base'], CAPACITY, True, storage, max_values)
+    variants.prepare_index(index['base'], CAPACITY, True, storage, max_values, admission)
     original = rgb.rgb_bin_candidates
     rgb.rgb_bin_candidates = variants.bounded_shell_tuple_candidates
     before = resource.getrusage(resource.RUSAGE_SELF)
@@ -42,7 +42,10 @@ def run(storage: str, source: Path, width: int, shell_budget: int, max_values: i
     after = resource.getrusage(resource.RUSAGE_SELF)
     record_hash = hashlib.sha256(json.dumps(records, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
     cache = index['base']['rgb_shell_cache']
-    references = sum(len(values) for values, _populated in cache.values())
+    if storage == 'bin_refs':
+        references = sum(sum(len(group) for group in values) for values, _populated in cache.values())
+    else:
+        references = sum(len(values) for values, _populated in cache.values())
     return {
         'storage': storage,
         'wall_seconds': elapsed,
@@ -56,7 +59,7 @@ def run(storage: str, source: Path, width: int, shell_budget: int, max_values: i
         'rgb_variant_stats': dict(index['base']['rgb_variant_stats']),
         'shell_cache_entries': len(cache),
         'shell_cache_value_references': references,
-        'parameters': {'source': str(source), 'width': width, 'shell_budget': shell_budget, 'capacity': CAPACITY, 'max_values': max_values},
+        'parameters': {'source': str(source), 'width': width, 'shell_budget': shell_budget, 'capacity': CAPACITY, 'max_values': max_values, 'admission': admission},
     }
 
 
@@ -65,11 +68,12 @@ def main() -> None:
     parser.add_argument('--source', type=Path, default=DEFAULT_SOURCE)
     parser.add_argument('--width', type=int, default=256)
     parser.add_argument('--shell-budget', type=int, default=2)
-    parser.add_argument('--storage', choices=('tuple', 'array_u32', 'bytes_u32'), default='tuple')
+    parser.add_argument('--storage', choices=('tuple', 'array_u32', 'bytes_u32', 'bin_refs', 'palette_indices'), default='tuple')
     parser.add_argument('--max-values', type=int)
+    parser.add_argument('--admission', choices=('first_use', 'second_use'), default='first_use')
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
-    result = run(args.storage, args.source, args.width, args.shell_budget, args.max_values)
+    result = run(args.storage, args.source, args.width, args.shell_budget, args.max_values, args.admission)
     args.output.write_text(json.dumps({'format': 'C3R5-RGB-SHELL-MEMORY-BENCHMARK-JSON', 'result': result}, indent=2) + '\n')
     print(json.dumps(result, indent=2))
     if not (result['record_hash_matches_expected'] and result['exact_roundtrip']):

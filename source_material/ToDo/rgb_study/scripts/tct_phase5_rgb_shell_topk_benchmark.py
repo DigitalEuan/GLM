@@ -106,7 +106,7 @@ def run_case(source: Path, width: int, shell_budget: int, shell_cache_capacity: 
     global CURRENT_SHELL_CACHE_CAPACITY
     CURRENT_SHELL_CACHE_CAPACITY = shell_cache_capacity
     sample_width, height, raw, pixels = load_sample(source, width)
-    runs = [run_policy(sample_width, height, pixels, shell_budget, name) for name in ('reference', variants.VARIANT_SHELL_CACHE, variants.VARIANT_BOUNDED_SHELL_CACHE, variants.VARIANT_BOUNDED_TOPK, variants.VARIANT_PRECOMPUTED_TUPLES)]
+    runs = [run_policy(sample_width, height, pixels, shell_budget, name) for name in ('reference', variants.VARIANT_SHELL_CACHE, variants.VARIANT_BOUNDED_SHELL_CACHE, variants.VARIANT_BOUNDED_TOPK, variants.VARIANT_PRECOMPUTED_TUPLES, variants.VARIANT_BOUNDED_SHELL_TUPLES)]
     reference_run = runs[0]
     comparisons = {}
     for run in runs[1:]:

@@ -18,9 +18,14 @@ RGB_QUOTA = 224
 SHAPE_QUOTA = 16
 SPATIAL_QUOTA = 16
 MAX_CANDIDATES = 256
+DEFAULT_FAMILY_ORDER = ('rgb', 'shape', 'sparse')
+DEFAULT_OWNERSHIP_RULE = 'rgb_first'
+OWNERSHIP_RULES = ('rgb_first', 'selective_sparse')
+SELECTIVE_SPARSE_MAX_RANK = 3
+SELECTIVE_SPARSE_MIN_RGB_RANK_GAP = 32
 
 
-def policy_candidates(index, source, context, direction, causal_pixels, width, height, target_x, target_y):
+def policy_candidates(index, source, context, direction, causal_pixels, width, height, target_x, target_y, family_order=DEFAULT_FAMILY_ORDER, ownership_rule=DEFAULT_OWNERSHIP_RULE):
     if unified.relation_supported(index['base'], source, context, direction):
         candidates, model = v2.candidate_list(index['base'], source, context, direction)
         return candidates, model, {'relation_supported': True, 'family_selected': {'relation': len(candidates)}}
@@ -33,9 +38,31 @@ def policy_candidates(index, source, context, direction, causal_pixels, width, h
     shape_values = sorted(shape_counter, key=lambda value: (-shape_counter[value], spatial.sparse_site_id(value), value))[:SHAPE_QUOTA]
     sparse_values, sparse_stats = index['spatial_query'](index['spatial'], source, SPATIAL_QUOTA, index['spatial_shell_budget'])
     rgb_values = rgb.rgb_bin_candidates(index['base'], source)[:RGB_QUOTA]
+    family_values = {'rgb': rgb_values, 'shape': shape_values, 'sparse': sparse_values}
+    if ownership_rule not in OWNERSHIP_RULES:
+        raise ValueError(ownership_rule)
+    if ownership_rule == 'selective_sparse':
+        shape_set = set(shape_values)
+        rgb_rank = {value: rank for rank, value in enumerate(rgb_values)}
+        promoted_sparse = [
+            value for sparse_rank, value in enumerate(sparse_values)
+            if sparse_rank <= SELECTIVE_SPARSE_MAX_RANK
+            and value not in shape_set
+            and value in rgb_rank
+            and rgb_rank[value] - sparse_rank >= SELECTIVE_SPARSE_MIN_RGB_RANK_GAP
+        ]
+        family_order_values = [
+            ('sparse', promoted_sparse),
+            ('rgb', [value for value in rgb_values if value not in promoted_sparse]),
+            ('shape', shape_values),
+            ('sparse', [value for value in sparse_values if value not in promoted_sparse]),
+        ]
+    else:
+        promoted_sparse = []
+        family_order_values = [(family, family_values[family]) for family in family_order]
     result = []
     owner = {}
-    for family, values in (('rgb', rgb_values), ('shape', shape_values), ('sparse', sparse_values)):
+    for family, values in family_order_values:
         for value in values:
             if value not in owner:
                 owner[value] = family
@@ -49,6 +76,9 @@ def policy_candidates(index, source, context, direction, causal_pixels, width, h
     diagnostics = {
         'relation_supported': False,
         'shape_signature': signature,
+        'family_order': list(family_order),
+        'ownership_rule': ownership_rule,
+        'promoted_sparse_count': len(promoted_sparse),
         'family_counts': {'rgb': len(rgb_values), 'shape': len(shape_values), 'sparse': len(sparse_values), 'merged': len(result)},
         'family_selected': dict(Counter(owner[value] for value in result)),
         'spatial_query': sparse_stats,
@@ -58,7 +88,7 @@ def policy_candidates(index, source, context, direction, causal_pixels, width, h
     return result_tuple
 
 
-def encode_decode(width, height, pixels, split_y, index):
+def encode_decode(width, height, pixels, split_y, index, family_order=DEFAULT_FAMILY_ORDER, ownership_rule=DEFAULT_OWNERSHIP_RULE):
     records = []
     usage = Counter()
     family_usage = Counter()
@@ -82,7 +112,7 @@ def encode_decode(width, height, pixels, split_y, index):
                     source = working[(y - 1) * width + x]
                     context = None
                     direction = v2.DOWN
-                candidates, model, diagnostics = policy_candidates(index, source, context, direction, working, width, height, x, y)
+                candidates, model, diagnostics = policy_candidates(index, source, context, direction, working, width, height, x, y, family_order, ownership_rule)
                 if phase == 'encode':
                     usage[model] += 1
                     if diagnostics.get('relation_supported'):

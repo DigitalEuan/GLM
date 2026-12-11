@@ -54,24 +54,50 @@ def _ensure_variant_state(index: dict[str, object]) -> None:
     stats.setdefault('shell_cache_evictions', 0)
     stats.setdefault('shell_cache_capacity', None)
     stats.setdefault('tuple_cache_entries', 0)
+    stats.setdefault('shell_value_length_histogram', {})
+    stats.setdefault('shell_cache_hit_length_histogram', {})
+    stats.setdefault('shell_cache_reuse_requests', 0)
+    stats.setdefault('shell_cache_misses', 0)
+    stats.setdefault('shell_cache_admitted', 0)
+    stats.setdefault('shell_cache_probationary', 0)
+    stats.setdefault('shell_cache_rejected_max_values', 0)
+
+
+def _payload_value_count(storage: str, shell_values: object) -> int:
+    if storage == 'bin_refs':
+        return sum(len(group) for group in shell_values)
+    if storage == 'bytes_u32':
+        return len(shell_values) // 4
+    return len(shell_values)
+
+
+def _record_length(histogram: dict[str, int], value_count: int) -> None:
+    key = str(value_count)
+    histogram[key] = histogram.get(key, 0) + 1
 
 
 def build_variant_state(
     index: dict[str, object], shell_cache_capacity: int | None = None,
     precompute_rgb_tuples: bool = False, shell_cache_storage: str = 'tuple',
-    shell_cache_max_values: int | None = None,
+    shell_cache_max_values: int | None = None, shell_cache_admission: str = 'first_use',
 ) -> dict[str, object]:
     """Attach isolated experiment caches and counters to a RGB index."""
     if shell_cache_capacity is not None and shell_cache_capacity <= 0:
         raise ValueError('shell_cache_capacity must be positive or None')
-    if shell_cache_storage not in ('tuple', 'array_u32', 'bytes_u32'):
-        raise ValueError("shell_cache_storage must be 'tuple', 'array_u32', or 'bytes_u32'")
+    if shell_cache_storage not in ('tuple', 'array_u32', 'bytes_u32', 'bin_refs', 'palette_indices'):
+        raise ValueError("shell_cache_storage must be 'tuple', 'array_u32', 'bytes_u32', 'bin_refs', or 'palette_indices'")
     if shell_cache_max_values is not None and shell_cache_max_values <= 0:
         raise ValueError('shell_cache_max_values must be positive or None')
+    if shell_cache_admission not in ('first_use', 'second_use'):
+        raise ValueError("shell_cache_admission must be 'first_use' or 'second_use'")
     index['rgb_shell_cache'] = OrderedDict()
     index['rgb_shell_cache_capacity'] = shell_cache_capacity
     index['rgb_shell_cache_storage'] = shell_cache_storage
     index['rgb_shell_cache_max_values'] = shell_cache_max_values
+    index['rgb_shell_cache_admission'] = shell_cache_admission
+    index['rgb_shell_seen_keys'] = set()
+    index['rgb_palette_values'] = tuple(index['palette'])
+    index['rgb_palette_indices'] = {value: position for position, value in enumerate(index['rgb_palette_values'])}
     index['rgb_tuple_cache'] = {
         value: reference.rgb_tuple(value) for value in index['palette']
     } if precompute_rgb_tuples else {}
@@ -90,6 +116,15 @@ def build_variant_state(
         'tuple_cache_entries': len(index['rgb_tuple_cache']),
         'shell_cache_storage': shell_cache_storage,
         'shell_cache_max_values': shell_cache_max_values,
+        'shell_cache_admission': shell_cache_admission,
+        'shell_cache_seen_keys': 0,
+        'shell_value_length_histogram': {},
+        'shell_cache_hit_length_histogram': {},
+        'shell_cache_reuse_requests': 0,
+        'shell_cache_misses': 0,
+        'shell_cache_admitted': 0,
+        'shell_cache_probationary': 0,
+        'shell_cache_rejected_max_values': 0,
     }
     return index
 
@@ -104,10 +139,17 @@ def _shell_values(index: dict[str, object], center: tuple[int, int, int], radius
     if key in cache:
         stats['shell_cache_hits'] += 1
         cache.move_to_end(key)
-        return cache[key]
+        shell_values, populated = cache[key]
+        value_count = _payload_value_count(index.get('rgb_shell_cache_storage', 'tuple'), shell_values)
+        stats['shell_cache_reuse_requests'] += 1
+        _record_length(stats['shell_value_length_histogram'], value_count)
+        _record_length(stats['shell_cache_hit_length_histogram'], value_count)
+        return shell_values, populated
 
+    stats['shell_cache_misses'] += 1
     bins = index['rgb_bins']
     values: list[int] = []
+    bin_refs: list[list[int]] = []
     populated = 0
     for bx in range(max(0, center[0] - radius), min(RGB_BIN_COUNT - 1, center[0] + radius) + 1):
         for by in range(max(0, center[1] - radius), min(RGB_BIN_COUNT - 1, center[1] + radius) + 1):
@@ -117,27 +159,48 @@ def _shell_values(index: dict[str, object], center: tuple[int, int, int], radius
                 cell_values = bins.get((bx, by, bz))
                 if cell_values:
                     populated += 1
-                    values.extend(cell_values)
+                    if index.get('rgb_shell_cache_storage', 'tuple') == 'bin_refs':
+                        bin_refs.append(cell_values)
+                    else:
+                        values.extend(cell_values)
     storage = index.get('rgb_shell_cache_storage', 'tuple')
-    if storage == 'array_u32':
+    if storage == 'bin_refs':
+        shell_values = tuple(bin_refs)
+    elif storage == 'palette_indices':
+        palette_indices = index['rgb_palette_indices']
+        shell_values = array('I', (palette_indices[value] for value in values))
+    elif storage == 'array_u32':
         shell_values = array('I', values)
     elif storage == 'bytes_u32':
         shell_values = array('I', values).tobytes()
     else:
         shell_values = tuple(values)
     result = (shell_values, populated)
+    materialized_values = sum(len(group) for group in bin_refs) if storage == 'bin_refs' else len(values)
+    _record_length(stats['shell_value_length_histogram'], materialized_values)
     capacity = index.get('rgb_shell_cache_capacity')
     max_values = index.get('rgb_shell_cache_max_values')
-    if max_values is not None and len(values) > int(max_values):
+    if max_values is not None and materialized_values > int(max_values):
+        stats['shell_cache_rejected_max_values'] += 1
         stats['shell_values_not_admitted'] = stats.get('shell_values_not_admitted', 0) + 1
-        stats['shell_values_not_admitted_total'] = stats.get('shell_values_not_admitted_total', 0) + len(values)
+        stats['shell_values_not_admitted_total'] = stats.get('shell_values_not_admitted_total', 0) + materialized_values
         return result
+    admission = index.get('rgb_shell_cache_admission', 'first_use')
+    if admission == 'second_use' and key not in index['rgb_shell_seen_keys']:
+        stats['shell_cache_probationary'] += 1
+        index['rgb_shell_seen_keys'].add(key)
+        stats['shell_cache_seen_keys'] = len(index['rgb_shell_seen_keys'])
+        return result
+    if admission == 'second_use':
+        index['rgb_shell_seen_keys'].discard(key)
+        stats['shell_cache_seen_keys'] = len(index['rgb_shell_seen_keys'])
     if capacity is not None and len(cache) >= int(capacity):
         cache.popitem(last=False)
         stats['shell_cache_evictions'] += 1
     cache[key] = result
     stats['shell_cache_entries'] = len(cache)
-    stats['shell_values_materialized'] += len(values)
+    stats['shell_values_materialized'] += materialized_values
+    stats['shell_cache_admitted'] += 1
     return result
 
 
@@ -180,7 +243,13 @@ def _query(
     for radius in range(maximum_radius + 1):
         if use_shell_cache:
             shell_values, populated = _shell_values(index, center, radius)
-            if isinstance(shell_values, bytes):
+            if index.get('rgb_shell_cache_storage') == 'bin_refs':
+                for cell_values in shell_values:
+                    gathered.update(cell_values)
+            elif index.get('rgb_shell_cache_storage') == 'palette_indices':
+                palette_values = index['rgb_palette_values']
+                gathered.update(palette_values[position] for position in shell_values)
+            elif isinstance(shell_values, bytes):
                 gathered.update(memoryview(shell_values).cast('I'))
             else:
                 gathered.update(shell_values)
@@ -249,7 +318,7 @@ def reference_candidates(index: dict[str, object], source: int) -> list[int]:
 def prepare_index(
     index: dict[str, object], shell_cache_capacity: int | None = None,
     precompute_rgb_tuples: bool = False, shell_cache_storage: str = 'tuple',
-    shell_cache_max_values: int | None = None,
+    shell_cache_max_values: int | None = None, shell_cache_admission: str = 'first_use',
 ) -> dict[str, object]:
     """Clear query and variant caches before a fresh variant run."""
     index['rgb_query_cache'] = {}
@@ -259,7 +328,7 @@ def prepare_index(
         'populated_bins_visited': 0,
         'max_shell_radius': 0,
     }
-    return build_variant_state(index, shell_cache_capacity, precompute_rgb_tuples, shell_cache_storage, shell_cache_max_values)
+    return build_variant_state(index, shell_cache_capacity, precompute_rgb_tuples, shell_cache_storage, shell_cache_max_values, shell_cache_admission)
 
 
 def variant_metadata(name: str) -> dict[str, str]:

@@ -1,0 +1,78 @@
+{
+  "format": "C3R5-ADAPTIVE-FAMILY-EXPERIMENT-JSON",
+  "result": {
+    "label": "I9dd8sfomTrE",
+    "source": "/home/ubuntu/upload/search_images/I9dd8sfomTrE.jpg",
+    "source_sha256": "eed71704e646db0a39bce93da85540cc8e6e381296f57b655ef1ce192ede62ef",
+    "order_name": "rgb_first",
+    "family_order": [
+      "rgb",
+      "shape",
+      "sparse"
+    ],
+    "ownership_rule": "rgb_first",
+    "sample": {
+      "width": 256,
+      "height": 170,
+      "pixel_sha256": "a05a0629bd0f40c087d9062c515422953cbd6e2e0d0a9de03ecb15e8eb406279"
+    },
+    "wall_seconds": 110.21450716099935,
+    "peak_rss_kib": 290352,
+    "record_sha256": "c8a2dd351557265cdeb058ce840e7bbcc1552d71feef9d5f0fd703cbe23ea66e",
+    "fallback_candidate_sha256": "fc0d81ef6dfbe42e246583311ef6a8cbb6f5b5dacbeca681ee506f03449b5b31",
+    "relation_record_sha256": "ef1095fb2477d250b27317b9db516bea0878239b777354ceb88d58eae2c8a898",
+    "relation_record_count": 9793,
+    "exact_roundtrip": true,
+    "metrics": {
+      "test_pixels": 21760,
+      "rank_records": 6886,
+      "literal_records": 14874,
+      "rank_coverage": {
+        "numerator": 3443,
+        "denominator": 10880
+      },
+      "literal_fraction": {
+        "numerator": 7437,
+        "denominator": 10880
+      },
+      "weighted_mean_rank": {
+        "numerator": 448403,
+        "denominator": 6886
+      },
+      "maximum_rank": 256,
+      "family_usage": {
+        "atlas": 207837,
+        "relation": 2507008,
+        "rgb": 2680608,
+        "shape": 175107
+      },
+      "relation_supported_states": 9793
+    },
+    "fallback_cache_entries": 11960,
+    "unique_fallback_family_inputs": {
+      "rgb": 2679040,
+      "shape": 175709,
+      "sparse": 191133
+    },
+    "unique_fallback_family_selected": {
+      "rgb": 2679040,
+      "shape": 175043,
+      "sparse": 0
+    },
+    "rgb_query_stats": {
+      "queries": 11784,
+      "certified_queries": 11784,
+      "populated_bins_visited": 4992810,
+      "max_shell_radius": 22
+    },
+    "sparse_query_stats": {
+      "queries": 11784,
+      "cache_hits": 176,
+      "populated_cells_visited": 887296,
+      "candidate_entries_seen": 5895275,
+      "bounded_queries": 11784,
+      "exhaustive_queries": 0,
+      "maximum_shell_radius": 2
+    }
+  }
+}
