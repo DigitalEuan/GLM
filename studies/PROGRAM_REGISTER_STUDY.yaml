@@ -1,0 +1,106 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 11 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: 11,683 definitions in 593 files; 30 of 30 unique names and 30 of 30 shared names answered,
+  0 wrong; 20 of 20 disagreeing entries refused; 6 of 6 marks.
+directives:
+- D7
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - reasoning/intervals.py
+  - reasoning/law_absorption.py
+  - reasoning/program_register.py
+  - runtime/__init__.py
+  - runtime/toolbox.py
+  lean:
+  - AxiomAuditAll
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: PROGRAM_REGISTER_STUDY.md
+  test:
+  - test_program_register.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: PROGRAM_REGISTER_STUDY
+junctions: []
+last_altered: 11 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - R1
+  - R2
+  - R3
+  - R4
+  - R5
+  - R6
+  met:
+  - R1
+  - R2
+  - R3
+  - R4
+  - R5
+  - R6
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: The roadmap's P6 asks for a program-text register of structured facts — module, definition name,
+  imports, signature, source span — and for lexical, structural and dependency-based addressing to be
+  measured against the current syntax-only geometry, on a held-out set, with zero confident wrong file
+  claims and a refusal when the structural and source evidence disagree. Does a register built from the
+  tree's own source locate a definition's file exactly, refine the lexical answer with the import graph,
+  and refuse when its index and the source no longer agree?
+recomputed_by: '`glm_universal.reasoning.program_register.measure`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-what-the-item-offers-and-what-is-taken-from-it
+  heading: 1. What the item offers, and what is taken from it
+- anchor: 2-the-marks-declared-before-the-module-is-written
+  heading: 2. The marks, declared before the module is written
+- anchor: 3-the-register
+  heading: 3. The register
+- anchor: 4-the-measurement
+  heading: 4. The measurement
+- anchor: 5-the-three-addressings-and-the-baseline
+  heading: 5. The three addressings, and the baseline
+- anchor: 6-what-this-round-does-not-do
+  heading: 6. What this round does not do
+- anchor: 7-asking-for-it
+  heading: 7. Asking for it
+- anchor: 8-files
+  heading: 8. Files
+- anchor: 9-re-running-it
+  heading: 9. Re-running it
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: The program-text register — where a name is written, checked against the source
+verdict: 'The register covers the tree''s own source: 11,683 definitions in 593 files, each with its module,
+  kind, signature, first docstring line, absolute imports and span, and a declared sample of 120 entries
+  re-read from its files. It answers all 30 unique-name queries with the file that writes the name, and
+  all 30 shared-name queries through the calling module''s imports, with 0 wrong answers; the whole-word
+  lexical baseline answers none of the 30 shared queries with a single file. 20 entries whose span no
+  longer matches the source are refused as disagreements rather than answered, nothing in the index is
+  a float, and the register is on the answering path as `tool source`.'
+wobble_deps: []

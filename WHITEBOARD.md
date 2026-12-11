@@ -1,5 +1,31 @@
 # Whiteboard — the round in progress
 
+## The source index: where a name is written (11 December 2026)
+
+**The package.** The roadmap's P6, the program-text register. P5 gave it a
+source to check against, so the round builds the register and measures it.
+`PROGRAM_REGISTER_STUDY` declares six marks before the code exists.
+
+**The register.** `reasoning/program_register` holds 11,683 definitions in 593
+files: module, qualified name, kind, signature, first docstring line, absolute
+imports, and the source span, with each file's digest. The file is the
+authority: the span is re-read before a claim.
+
+**The reading.** 30 of 30 unique names answered with the file that writes
+them, 30 of 30 shared names resolved through the calling module's imports, 0
+wrong; the whole-word lexical baseline answers none of the 30 shared names
+with a single file. 20 of 20 altered spans refused as disagreements. Six of
+six marks; 8 tests in `test_program_register.py`.
+
+**On the answering path.** `tool source`, with six English openings ("which
+file defines X", "where is X written"). An ambiguous name is refused by
+naming the files.
+
+**The intake.** The roadmap record moves from `study_drafted` to `tested`, and
+its P5 part is absorbed.
+
+## The census names the shortfall, and bromine is the published point (11 December 2026)
+
 ## The census names the shortfall, and bromine is the published point (11 December 2026)
 
 **The census line.** `tool world`'s one-line report now counts the weights that

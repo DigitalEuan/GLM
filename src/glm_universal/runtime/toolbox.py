@@ -48,6 +48,10 @@ Last altered 11 December 2026 (the owner's forty school questions: `tool
  school`, all forty asked once through the routed path, with what each refusal
  requires -- one operation, one fact, or a wall -- so the list can be worked
  and kept).
+Last altered 11 December 2026 (the roadmap's P6: `tool source`, the source
+ index -- the file a name is written in, resolved through a module's imports,
+ or refused when several files write the name or the register and the source
+ disagree).
 Last altered 10 December 2026 (the roadmap round, P2's adversarial half:
  `tool adversarial`, the 36 declared cases scored on confident wrong answers
  first; the command the record's `glm_use` entry records).
@@ -1890,6 +1894,42 @@ def _world(arg: str) -> ToolResult:
                        "domain": row["domain"], "status": row["status"]})
 
 
+def _source(arg: str) -> ToolResult:
+    """``tool source`` -- the roadmap's P6: where a name is written.
+
+    ``tool source`` prints the register's census; ``tool source NAME`` answers
+    the file that writes NAME, refusing an ambiguous name by naming the files
+    that write it; and ``tool source MODULE NAME`` resolves the name through
+    that module's imports.  Every claim is checked against the source: a
+    register whose span no longer matches its file is refused, not answered.
+    """
+    from ..reasoning import program_register as pr
+    text = " ".join(arg.split()).strip()
+    register = pr.index()
+    if not text:
+        figures = {"definitions": len(register["entries"]),
+                   "files": len(register["files"]),
+                   "names": len({e["name"] for e in register["entries"]})}
+        return ToolResult(True,
+                          f"source: {figures['definitions']} definitions in "
+                          f"{figures['files']} files of the package, "
+                          f"{figures['names']} names; each entry carries its "
+                          "module, signature, imports and span, and a span is "
+                          "re-read from its file before it is answered",
+                          figures)
+    parts = text.split()
+    module = None
+    name = text
+    if len(parts) == 2 and parts[0] in register["modules"]:
+        module, name = parts
+    found = pr.locate(register, name, module)
+    figures = {"name": name, "answer": found["answer"],
+               "files": found["files"], "span": found["span"]}
+    if module:
+        figures["module"] = module
+    return ToolResult(found["answer"] is not None, pr.render(found), figures)
+
+
 MEASUREMENT_ONLY: Mapping[str, str] = {
     "spatial_arithmetic": "the intake item's encoding read exactly "
                           "(SPATIAL_ARITHMETIC_STUDY §9); it installs no "
@@ -2685,6 +2725,14 @@ TOOLS: Tuple[Tool, ...] = (
          "externally unvalidated) with nothing written to any register",
          "verify", (), "studies/EXTERNAL_TRUTH_STUDY.md", _world,
          takes="a quantity, an element or `unvalidated`, or nothing for the table"),
+    Tool("source", "reasoning.program_register", "the roadmap's P6, the "
+         "source index: every definition the package's own Python writes, with "
+         "its module, signature, imports and span, and a file claim for a name "
+         "-- answered when one file writes it or when the named module imports "
+         "it, refused by naming the files when several write it, and refused "
+         "when the register and the source disagree",
+         "verify", (), "studies/PROGRAM_REGISTER_STUDY.md", _source,
+         takes="a name, or a module and a name, or nothing for the census"),
     Tool("school", "evaluation.school_forty", "the owner's forty school "
          "questions -- science, mathematics and physics, easy to hard -- asked "
          "twice through the routed path against the file's own answer key, as "
@@ -3081,6 +3129,8 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
     (r"what does the world say about (.+)", "tool world {1}"),
     (r"what does the world say", "tool world"),
     (r"is (.+) externally (?:supported|validated|consistent)", "tool world {1}"),
+    (r"where is ((?:\w+\.)*\w+) (?:written|defined|declared)", "tool source {1}"),
+    (r"which file (?:defines|holds|writes) ((?:\w+\.)*\w+)", "tool source {1}"),
 )
 
 

@@ -187,6 +187,43 @@ as everything else: only the open phase is state.
 
 ---
 
+## Phase 206 — the source index: where a name is written
+
+The roadmap's P6 asked for a program-text register and for its addressing to be
+measured against the lexical baseline. P5 gave it the source to check against.
+This round builds the register and declares its marks before measuring
+(`PROGRAM_REGISTER_STUDY`).
+
+* **`reasoning/program_register`** indexes the package's own Python: 11,683
+  definitions in 593 files, each with its module, qualified name, kind,
+  signature, first docstring line, absolute imports and span, and each file's
+  digest beside them. The file is the authority — `agree()` re-reads the span
+  before any claim.
+* **`locate` answers, refines or refuses.** One file for the name: answer it.
+  Several files and a module named: answer the file that module imports,
+  stating the evidence. Several files and no module: refuse, naming every
+  file. Register and source disagree: refuse as a disagreement.
+* **The measurement.** All 30 declared unique-name queries answer the right
+  file and all 30 shared-name queries resolve through the import graph, 0
+  wrong; the whole-word lexical baseline answers none of the 30 shared
+  queries with a single file; 20 of 20 altered spans are refused; no float in
+  the index; two builds give the same 593 digests. Six of six marks.
+* **On the answering path.** `tool source`, and six English openings ("which
+  file defines X", "where is X written"), reach it; three outcomes are pinned
+  by tests.
+
+`PROGRAM_REGISTER_STUDY` records the three addressings honestly: the lexical
+baseline answers 30 of 60, the dependency graph answers the 30 the baseline
+cannot, and the structural facts answer 0 of 60 because no query in the set
+carries a signature. The syntax-only geometry is quoted from its own study, not
+re-run: it addresses a program's structure, not the file a name is written in.
+The Lean theorem dependencies of P6's list are not in this register, and §6
+says why.
+
+The roadmap's intake record moves from `study_drafted` to `tested` with
+`tests/test_external_truth.py` named beside the earlier five tests, and its P5
+part is absorbed: the external ledger is the layer the roadmap asked for.
+
 ## Phase 205 — the census names the shortfall, and the bromine row corrected
 
 Phase 204 recorded the bromine row's wrong kind and left it. This round
