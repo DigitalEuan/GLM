@@ -19,3 +19,13 @@ Implemented in `scripts/tct_phase5_step33_spatial_shape_analysis.py`; reproducib
 This pilot is analysis-only. It builds an exact address-feature index over five real images, two independent PCM16 channel streams, and 1,000 puzzle-row streams. Image features are four-neighbour raster masks and exact squared RGB neighbour geometry. Audio and puzzle features are predecessor/successor presence and exact native-integer deltas. A deterministic 128-observed-plus-one-absent query set per domain is checked against exhaustive feature scans.
 
 All 903 indexed queries matched exhaustive results; all mapping round-trips and stream-boundary checks passed. The result establishes that spatial and local shape descriptors can share the address/relation/index contract without cross-stream transitions or floating-point arithmetic. It does not establish predictive gain. Next work is coverage/collision/conditional-distribution analysis against the Step 32 metric vector, followed by any causal predictive gate only if the descriptive evidence supports one.
+
+## Step 34 result: feature coverage and puzzle-native monotone baseline
+
+Implemented in `scripts/tct_phase5_step34_feature_coverage_monotone.py`; output is `working/phase5_step34_feature_coverage_monotone.json` with SHA-256 `715b4e98d452e57fed6808241c0f7ed95dfe1fdb1bc7c498c1e19dbe3681b80d`.
+
+The diagnostic separates causal context from full-neighbourhood shape. Across real images, independent PCM16 channels, and row-local puzzles, it reports train/test context coverage, target concentration, collision distributions, and exact integer operation counts. Full-neighbourhood shape is explicitly non-causal and descriptive only.
+
+OtOb had 218/256 sampled causal contexts covered and 203/218 exact target hits; the four photographic samples had 0/256 covered contexts. Audio had 68/256 covered contexts and 0/68 target hits. Puzzles had 0/256 covered contexts. The full row-local puzzle baseline over 15,460 transitions recalled 42 with global frequency, 31 with row-local observed successors, and 1/21 available transitions with the native monotone successor. Only 3/15,460 targets were present in the same row's training values.
+
+Acceptance status: real-source, mapping, boundary, and deterministic split requirements passed; no production change. Next work is rolling/prequential coverage analysis, not unconditional shape or monotone promotion.

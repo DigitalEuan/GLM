@@ -140,3 +140,5 @@ The first spatial/shape analysis pilot is implemented in `scripts/tct_phase5_ste
 6. Retain the reproducibility JSON in `working/`.
 
 No GitHub commit should be treated as a production promotion unless these gates and the corresponding review have passed.
+
+Step 34 measured feature coverage and collision structure while keeping causal and non-causal features separate. The structured OtOb image had 218/256 sampled causal contexts covered and 203/218 exact target hits, while the four photographic samples had no repeated sampled causal contexts. Audio had 68/256 covered contexts with no exact target hits; puzzle rows had none. A full row-local puzzle baseline recalled 42/15,460 targets by global frequency, 31/15,460 by observed row-local successors, and 1/21 available monotone-successor cases. This is diagnostic evidence about coverage, not a prediction promotion or a claim that RGB proximity is semantic.
