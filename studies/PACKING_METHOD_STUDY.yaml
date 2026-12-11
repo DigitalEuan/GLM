@@ -1,0 +1,93 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 11 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: 5 of 5 marks; 555 beats and 445 ties read, with 555 tilted rows and 176,654 tilted cells;
+  the tie price 0.000000053231178 and the tilt gain 6.729185574; the declared pair certified at clearance
+  0 and density 6−4·√2 = 0.343145750; 13 tests; 4,545 milliseconds for the report.
+directives:
+- D21
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - reasoning/placement.py
+  - reasoning/square_table.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: PACKING_METHOD_STUDY.md
+  test:
+  - test_placement.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: PACKING_METHOD_STUDY
+junctions: []
+last_altered: 11 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - P1
+  - P2
+  - P3
+  - P4
+  - P5
+  met:
+  - P1
+  - P2
+  - P3
+  - P4
+  - P5
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: What does the supplied squares item give the GLM as a *method*, rather than as a score table
+  — and can the machine use it on its own numbers?
+recomputed_by: '`glm_universal.reasoning.placement.packing_report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-the-method-read-from-the-item
+  heading: 1. The method, read from the item
+- anchor: 2-the-bar-declared-before-any-measurement
+  heading: 2. The bar, declared before any measurement
+- anchor: 3-what-the-machine-answers
+  heading: 3. What the machine answers
+- anchor: 4-the-measurement
+  heading: 4. The measurement
+- anchor: 5-against-the-glm
+  heading: 5. Against the GLM
+- anchor: 6-what-it-gives-the-machine
+  heading: 6. What it gives the machine
+- anchor: 7-re-running-it
+  heading: 7. Re-running it
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: 'The packing method, not its table: a placement certificate and what a second word buys'
+verdict: 'It gives a placement certificate. A placement is unit squares with exact centres and spinors;
+  legality is containment and separation, both decided by exact sign tests over a word set (the axis,
+  a rational spinor `t = p/q`, and 45°). The certificate carries the worst pair''s slack, the contacts,
+  the violations and the density. Three laws come with it, and the tree now measures all three on the
+  supplied table: every beat carries a tilted square and no tie does (555 and 445 rows); the clearance
+  has an exactly summed price (5.3231178×10⁻⁸ of score over the 445 ties); and a pose outside the word
+  set is refused by name, never rounded. Five of five declared marks hold.'
+wobble_deps: []

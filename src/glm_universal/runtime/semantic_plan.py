@@ -1079,6 +1079,27 @@ def frame_reach(t: str, g: Grounder) -> List[Plan]:
     return []
 
 
+def frame_place(t: str, g: Grounder) -> List[Plan]:
+    """The packing method as a certificate (11 December 2026).
+
+    The supplied squares item's method: a placement is certified by exact
+    containment and separation, with the worst pair's slack and the density.
+    The question shapes are the method's census, the declared pair and one
+    supplied row's density.
+    """
+    if re.fullmatch(r"(?:the\s+)?packing method", t):
+        return [Plan("place", "compute", (), compute="place", args=("", ""))]
+    if re.fullmatch(r"(?:place|pack)\s+(?:the\s+)?pair", t):
+        return [Plan("place", "compute", (), compute="place",
+                     args=("pair", ""))]
+    m = re.fullmatch(r"(?:packing )?density of (?:the )?row (\d{1,4})", t)
+    if m:
+        return [Plan("place", "compute",
+                     (Slot("row", m.group(1), m.group(1), "row-number"),),
+                     compute="place", args=("row", m.group(1)))]
+    return []
+
+
 def frame_prime(t: str, g: Grounder) -> List[Plan]:
     m = re.fullmatch(rf"(?:is|tell me whether|tell me if|check whether|"
                      rf"check if|whether)\s+(?:the number\s+)?({_NUMBER})\s+"
@@ -1687,6 +1708,7 @@ FRAMES: Tuple[Tuple[str, Frame], ...] = (
     ("elf", frame_elf),
     ("squares", frame_squares),
     ("reach", frame_reach),
+    ("place", frame_place),
     ("prime", frame_prime),
     ("gcd-lcm", frame_gcd_lcm),
     ("certificate", frame_certificate),
@@ -1979,6 +2001,48 @@ def run_plan(session, plan: Plan) -> Outcome:
                             f"{refusal.detail}") from None
                     value = str(priced["steps"])
                     answer = rp.answer_text(int(target), seeds)
+            elif plan.compute == "place":
+                from ..reasoning import placement as pl
+                from ..reasoning import square_table as st
+                from ..reasoning.exact_forms import decimal
+                kind, which = str(plan.args[0]), str(plan.args[1])
+                if kind == "pair":
+                    verdict = pl.demo_pair()
+                    value = pl.density_text(verdict["density"], 6)
+                    answer = (
+                        f"the declared pair: one axis square and one at 45 "
+                        f"degrees, in a box of side 1+sqrt(2). The "
+                        f"certificate: {verdict['pairs']} pair apart, "
+                        f"clearance {verdict['clearance']}, "
+                        f"{len(verdict['violations'])} violations; the "
+                        f"density is 6-4*sqrt(2) = {value}.")
+                elif kind == "row":
+                    rows = st.read_table()
+                    n = int(which)
+                    if n not in rows:
+                        raise Refusal(
+                            f"the supplied square table holds no row {n}; "
+                            f"its rows run from 1 to 1000")
+                    row = rows[n]
+                    density = decimal(Fraction(n) / (row.side * row.side), 9)
+                    value = density
+                    answer = (
+                        f"row {n}: the side is {decimal(row.side, 12)}, the "
+                        f"grid side is {st.grid_side(n)}, and {n} unit "
+                        f"squares in that box use a density of {density}.")
+                else:
+                    report = pl.packing_report()
+                    law = report["law"]
+                    value = str(law["beats"])
+                    answer = (
+                        f"the packing method: {law['beats']} of the "
+                        f"{law['rows']} supplied rows beat the grid and every "
+                        f"one carries a tilted square; the {law['ties']} that "
+                        f"tie carry none. The ties' excess over the grid is "
+                        f"{decimal(law['tie_price'][0], 15)} of score, the "
+                        f"tilts' gain is {decimal(law['tilt_gain'][0], 9)}. "
+                        f"{report['held']} of {report['of']} declared marks "
+                        f"hold.")
             elif plan.compute == "school-half":
                 form_id, left = plan.args          # type: ignore[misc]
                 raise Refusal(

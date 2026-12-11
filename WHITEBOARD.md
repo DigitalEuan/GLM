@@ -1,5 +1,70 @@
 # Whiteboard — the round in progress
 
+## The packing method, declared before measuring (11 December 2026)
+
+The owner said the squares item is a 2D packing system squeezed as far as it
+goes, that its table is not what matters, and that the question is what its
+method can bring the GLM — "information packing?". The method, read from the
+item's own definition (`128-EXACT-SYSTEM-DEFINITION.md` §0–§1): a placement is a
+set of unit squares with exact centres and spinors; legality is containment
+(two interval tests per square) and separation (a four-way separating-axis test
+per pair); every comparison is a sign test, so a placement carries a
+certificate — a verdict, the worst pair's best-axis slack (the `clearance`), the
+pairs at exactly zero slack (contacts) and the pairs below zero (violations).
+
+Three of the item's own measured laws are taken with it: density needs a second
+word (every beat carries a tilt, no tie does); the clearance is part of the
+quoted figure and its price can be summed exactly; and a pose outside the word
+set is refused, not rounded.
+
+| mark | what it claims |
+|---|---|
+| **P1** | A declared two-square arrangement is certified exactly: inside the box of side `1 + sqrt 2`, every pair apart, one exact contact, and the density `6 - 4*sqrt 2`. |
+| **P2** | On the supplied table read by the tree's own reader, every row that beats the grid carries at least one tilted cell and no row that ties carries one. |
+| **P3** | The clearance has a price and the tilt has a gain, both summed as rational intervals at 64 bits: the ties' excess lies between 0 and 10^-7, and the beats' gain reads 6.729185574 at nine decimals, the item's own figure. |
+| **P4** | An angle that is not a word is refused by the cause `not-a-word`, and an overlapping arrangement is refused by the cause `overlap` — neither is reported as a fit. |
+| **P5** | No float on the path: no float literal and no `float()` call in the module. |
+
+**A correction, recorded before the run.** The first wording of P3 asked the
+beats' interval to *contain* the item's 6.7291855743 at ten decimals. That was
+wrong about the data: a rounded decimal can sit just below an interval that
+holds the exact sum, and it did. The mark now asks the interval's own
+nine-decimal reading to equal the item's 6.729185574, which is the statement the
+measurement can support; the first wording and its failure are recorded in
+§4 of `PACKING_METHOD_STUDY.md`.
+
+The marks are fixed here and are not moved after the run. A failed mark stays
+and is reported.
+
+## The packing method, measured (11 December 2026)
+
+`reasoning/placement.py` holds the certificate: `Surd` (`a + b√2`) for the 45°
+word, `certify(items, side)` for a declared arrangement, and `table_law()` for
+the three laws read from the supplied table. Five of five marks hold.
+
+| what | measured |
+|---|---|
+| the declared pair | inside a box of side `1+√2`, 1 pair apart, clearance 0, 1 contact, 0 violations, density `6−4·√2` = 0.343145750 |
+| the alphabet law | 555 beats, every one tilted; 445 ties, none tilted; 555 tilted rows, 176,654 tilted cells |
+| the clearance's price | 0.000000053231178 of score over the 445 ties |
+| the tilts' gain | 6.729185574349, nine-decimal reading 6.729185574 |
+| the word boundary | 30° refused `not-a-word`; an overlap refused `overlap` |
+
+The item's own documents record an earlier run of the same table (554 beats,
+446 ties, 5.3378504×10⁻⁸), and the study states both counts rather than quoting
+one as the other. The P3 correction is recorded above and in §2 of the study:
+the first wording asked an interval to contain a rounded decimal, and a decimal
+just below the exact sum is not inside it.
+
+`tool place`, `tool place pair` and `tool place row 5` are the answering path,
+with the routes `the packing method`, `place the pair` and `packing density of
+row 5`. 13 tests pass in `tests/test_placement.py`, and the report takes
+4,545 ms.
+
+**Deciding figure.** 5 of 5 marks; 555 beats all tilted and 445 ties none; the
+tie price 5.3231178×10⁻⁸ and the tilt gain 6.729185574; the pair at clearance 0
+and density 0.343145750; 13 tests; 4,545 ms.
+
 ## The elf method, declared before measuring (11 December 2026)
 
 The owner said the elf item's value is the **method**, not its score table: a

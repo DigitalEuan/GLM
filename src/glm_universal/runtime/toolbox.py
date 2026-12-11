@@ -780,6 +780,89 @@ def _reach(arg: str) -> ToolResult:
                        "steps": priced["steps"], "states": priced["states"]})
 
 
+def _place(arg: str) -> ToolResult:
+    """The square-packing method as a certificate (11 December 2026).
+
+    ``tool place`` reads the three laws the method carries: every beat
+    carries a tilted square and no tie does, the clearance has an exactly
+    summed price, and the tilts have an exactly summed gain.  ``tool place
+    pair`` certifies a declared two-square arrangement in the exact word
+    arithmetic, and ``tool place row 5`` states one supplied row's density and
+    the word it is written in.
+    """
+    from fractions import Fraction
+    from ..reasoning import placement as pl
+    from ..reasoning import square_table as st
+    from ..reasoning.exact_forms import decimal
+    text = " ".join(arg.split()).strip().lower().rstrip("?.")
+    if not text or text in ("method", "the method", "census"):
+        report = pl.packing_report()
+        law = report["law"]
+        tie_low, tie_high = law["tie_price"]
+        gain_low, gain_high = law["tilt_gain"]
+        pair = report["pair"]
+        message = (
+            f"the packing method, read from the supplied table: "
+            f"{law['beats']} of the {law['rows']} rows beat the grid and every "
+            f"one carries a tilted square; the {law['ties']} that tie carry "
+            f"none, so one word sits at the grid and the second word is what "
+            f"buys the density. The ties' excess over the grid is "
+            f"{decimal(tie_low, 15)} of score, and the tilts' gain is "
+            f"{decimal(gain_low, 9)}. A declared pair certifies exactly: "
+            f"clearance {pair['clearance']}, density "
+            f"{pl.density_text(pair['density'], 6)}. {report['held']} of "
+            f"{report['of']} declared marks hold.")
+        return ToolResult(True, message, {
+            "beats": law["beats"], "ties": law["ties"],
+            "tilted_rows": law["tilted_rows"],
+            "tie_price": decimal(tie_low, 15),
+            "tilt_gain": decimal(gain_low, 9),
+            "marks": [(m["mark"], m["holds"]) for m in report["marks"]]})
+    if text in ("pair", "the pair"):
+        verdict = pl.demo_pair()
+        position = "outside" if verdict["outside"] else "inside"
+        message = (
+            f"the declared pair: one axis square and one at 45 degrees, in a "
+            f"box of side 1+sqrt(2). The certificate: {position}, "
+            f"{verdict['pairs']} pair apart, clearance {verdict['clearance']} "
+            f"({len(verdict['contacts'])} exact contact), "
+            f"{len(verdict['violations'])} violations. The density is "
+            f"6-4*sqrt(2) = {pl.density_text(verdict['density'], 6)}.")
+        return ToolResult(True, message, {
+            "ok": verdict["ok"], "clearance": str(verdict["clearance"]),
+            "contacts": len(verdict["contacts"]),
+            "density": pl.density_text(verdict["density"], 6)})
+    if text.startswith("row "):
+        try:
+            n = int(text[4:].strip())
+        except ValueError:
+            return ToolResult(False, "refused: give a row number, as "
+                                     "'tool place row 5'")
+        rows = st.read_table()
+        if n not in rows:
+            return ToolResult(
+                False, f"refused: the supplied table holds no row {n}; its "
+                       f"rows run from 1 to 1000")
+        row = rows[n]
+        density = Fraction(n) / (row.side * row.side)
+        angle = next((a for _x, _y, a in row.squares if a != 0), None)
+        word = ("a stored angle " + decimal(angle, 12) + " radians, which is "
+                "not an exact word, so the exact certificate refuses the row "
+                "with not-a-word" if angle is not None else
+                "every square at angle 0, the axis word")
+        message = (
+            f"row {n}: the side is {decimal(row.side, 12)} against a grid "
+            f"side of {st.grid_side(n)}, so it "
+            f"{'beats' if st.beats_grid(n, row.side) else 'does not beat'} "
+            f"the grid; {n} unit squares in that box use a density of "
+            f"{decimal(density, 9)}. {word}.")
+        return ToolResult(True, message, {
+            "row": n, "density": decimal(density, 9),
+            "beats": st.beats_grid(n, row.side)})
+    return ToolResult(
+        False, "refused: give 'pair', 'row <n>' or nothing for the method")
+
+
 def _squares(arg: str) -> ToolResult:
     """The supplied square table, read and scored exactly.
 
@@ -2507,6 +2590,15 @@ TOOLS: Tuple[Tool, ...] = (
          "verify", (), "studies/ELF_METHOD_STUDY.md", _reach,
          takes="a target such as 24, optionally 'from 2 3 4', or nothing "
                "for the landmarks"),
+    Tool("place", "reasoning.placement", "the square-packing method as a "
+         "certificate: a placement is unit squares with exact centres and "
+         "spinors, legality is containment and separation by exact sign "
+         "tests, and the certificate carries the worst pair's slack, the "
+         "contacts, the violations and the density; the three laws it carries "
+         "-- every beat needs a tilt, the clearance has a price, and a pose "
+         "outside the word set is refused by name -- read from the supplied "
+         "table", "verify", (), "studies/PACKING_METHOD_STUDY.md", _place,
+         takes="'pair', 'row 5', or nothing for the method"),
     Tool("squares", "reasoning.square_table", "the supplied square table "
          "read exactly: the 1,000 rows and the 500,500-row submission, every "
          "angle-0 row verified in Fraction arithmetic (the fit and every "
@@ -2761,6 +2853,10 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
     (r"(?:reach|price|cost)\s+(?:the\s+)?(?:number\s+)?(\d{1,6})",
      "tool reach {1}"),
     (r"(?:price|reach)\s+(?:the\s+)?landmarks?", "tool reach"),
+    (r"(?:show |read |run )?(?:the )?packing method", "tool place"),
+    (r"(?:place|pack) (?:the )?pair", "tool place pair"),
+    (r"(?:packing )?density of (?:the )?row (\d{1,4})",
+     "tool place row {1}"),
     (r"(?:score |read |check )?(?:the )?square table (?:(?:at )?row )?(\d{1,4})",
      "tool squares {1}"),
     (r"(?:score |read |check )?(?:the )?square table", "tool squares"),

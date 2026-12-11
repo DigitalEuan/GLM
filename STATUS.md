@@ -11,6 +11,8 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
+*Last altered 11 December 2026 (item 13: the squares item's method taken as a placement certificate — `tool place`, 5 of 5 marks, 555 beats all tilted and 445 ties none, the clearance's price 5.3231178×10⁻⁸ and the tilts' gain 6.729185574).*
+
 *Last altered 11 December 2026 (item 13: the two supplied items the owner made ready — the elf calculator read by `tool elf`, 1,000 of 1,000 programs valid at 196,967 instructions, and the square table read exactly by `tool squares`, 4 of 5 marks with the score-interval mark failing against the table's own metadata; and the elf item's method taken as a costed derivation by `tool reach`, 5 of 5 marks).*
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
@@ -1026,6 +1028,19 @@ that need deeper investigation and fixing/testing.
     `undecided_within_budget`, never a guessed length. `tool reach`, `tool
     reach 24` and `tool reach 24 from 2 3 4` are the answering path, and five of
     the five declared marks R1-R5 hold with 17 tests.
+
+    The squares item's method is taken the same way, in
+    [`PACKING_METHOD_STUDY.md`](studies/PACKING_METHOD_STUDY.md): a placement
+    certificate. A placement is unit squares with exact centres and spinors;
+    containment and separation are exact sign tests over a word set (the axis,
+    a rational spinor, 45°), and the certificate carries the worst pair's
+    slack, the contacts, the violations and the density. `tool place` states
+    the three laws the tree now measures on the supplied table: 555 rows beat
+    the grid and every one carries a tilted square, the 445 that tie carry
+    none; the ties' excess over the grid sums to 5.3231178×10⁻⁸ of score and
+    the tilts' gain to 6.729185574; and a pose outside the word set is refused
+    by name, never rounded. A declared pair certifies at clearance 0 and
+    density 6−4·√2. Five of the five declared marks P1-P5 hold with 13 tests.
 
 ### 2.2 Smaller follow-ups left by closed studies
 

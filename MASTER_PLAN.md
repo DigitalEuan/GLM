@@ -187,6 +187,40 @@ as everything else: only the open phase is state.
 
 ---
 
+## Phase 199 — the squares item's method: a placement certificate on the answering path
+
+The owner's word of 11 December 2026 was that the squares item is a 2D packing
+system squeezed as far as it goes, that its table is not what matters, and that
+the question is what its method can bring the GLM — "information packing?".
+This round takes the method.
+
+The item's own definition is small: a placement is unit squares with exact
+centres and spinors; containment is two interval tests per square and
+separation is a four-way separating-axis test per pair; a rational spinor
+`t = p/q` keeps both families rational, and 45° is the one word that leaves the
+rationals, by `√2`. `reasoning/placement.py` holds that as a certificate: a
+verdict, the worst pair's slack, the contacts, the violations and the density,
+with `Surd` (`a + b√2`) as the one new type and the tree's own `exact_real` and
+`square_table` doing the square roots and the table read.
+
+Five of five marks P1–P5 hold. A declared two-square arrangement certifies at
+clearance 0 and density `6 − 4·√2`. On the supplied table read by the tree's
+own reader, 555 rows beat the grid and every one carries a tilted square, and
+the 445 that tie carry none — one word sits at the grid and a second word buys
+the density. The ties' excess over the grid sums to 5.3231178×10⁻⁸ of score and
+the tilts' gain to 6.729185574, both as rational intervals at 64 bits. An angle
+outside the word set is refused `not-a-word` and an overlap `overlap`, never
+reported as a fit. One declaration was wrong about the data and is recorded:
+P3 first asked an interval to contain a rounded decimal, which a decimal just
+below the exact sum does not.
+
+`tool place`, `tool place pair` and `tool place row 5` are the answering path,
+with the sentence routes `the packing method`, `place the pair` and `packing
+density of row 5`; 13 tests pass in `tests/test_placement.py` and the report
+takes 4,545 ms. The item's own documents record an earlier run of the same
+table (554 beats, 446 ties, 5.3378504×10⁻⁸), and the study states both counts
+rather than quoting one as the other.
+
 ## Phase 198 — the elf item's method: a costed derivation on the answering path
 
 The owner's word of 11 December 2026 was that the elf item is a computational

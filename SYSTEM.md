@@ -12,6 +12,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 11 December 2026 (the squares item's method as a placement certificate: `tool place` certifies a declared arrangement exactly — inside or outside, apart or overlapping, the worst pair's slack, the contacts and the density — and reads the three laws the method carries: 555 beats all tilted and 445 ties none, the clearance's price 5.3231178×10⁻⁸, the tilts' gain 6.729185574, and a pose outside the word set refused by name — `studies/PACKING_METHOD_STUDY.md`).*
+
 *Last altered 11 December 2026 (the elf item's method as a costed derivation: `tool reach` writes the shortest exact program it finds from the given 1, 2, 3 to a target and states its instruction cost — 24 in 3, 240 in 4, 759 in 5, 4096 in 4 — and refuses the two landmarks past the layer cap by name, 5 of 5 marks — `studies/ELF_METHOD_STUDY.md`).*
 
 *Last altered 11 December 2026 (the two supplied items the owner made ready: `tool elf` reading the 1,000 elf programs on the tree's own integer interpreter — 1,000 of 1,000 valid at 196,967 instructions, the item's own figure — and `tool squares` reading the square table exactly — 445 angle-0 rows verified, 555 refused as rotated, 555 beating the grid, the score a rational interval — `studies/ELF_PROGRAM_STUDY.md` and `studies/SQUARE_TABLE_STUDY.md`).*
@@ -82,6 +84,27 @@ the GLM's landmark counts, `tool reach 24` one target and `tool reach 24 from
 2 3 4` one target from other given values, and the cost moves (3 against 2), so
 a price is always relative to its given;
 [`studies/ELF_METHOD_STUDY.md`](studies/ELF_METHOD_STUDY.md) is its study.
+
+**The packing method, on the answering path (11 December 2026).** The squares
+item's method is a placement certificate, and `reasoning/placement.py` holds
+it. A placement is unit squares with exact centres and spinors; containment is
+two interval tests per square and separation is a four-way separating-axis test
+per pair, so every comparison is a sign test over a word set — the axis, a
+rational spinor `t = p/q`, and 45° (the one word that leaves the rationals, by
+`√2`). The certificate carries the worst pair's slack (the clearance), the
+pairs at exactly zero slack (contacts), the pairs below zero (violations) and
+the density `n / L²`. `tool place` states the three laws the tree now measures
+on the supplied table: 555 rows beat the grid and every one carries a tilted
+square, the 445 that tie carry none; the ties' excess over the grid sums to
+5.3231178×10⁻⁸ of score and the tilts' gain to 6.729185574; and a pose outside
+the word set is refused by name, never rounded. `tool place pair` certifies a
+declared two-square arrangement at clearance 0 and density `6 − 4·√2`, and
+`tool place row 5` states one row's density and its word. The reading for the
+machine's own figures is the item's: the last digits of a quoted figure belong
+to the clearance that wrote them, and a word the machine cannot write must be
+refused rather than rounded;
+[`studies/PACKING_METHOD_STUDY.md`](studies/PACKING_METHOD_STUDY.md) is its
+study.
 
 **The science facts (11 December 2026).** Four register facts the forty asked
 for stand in `reasoning/science_facts` -- water's chemical symbol, the pH of

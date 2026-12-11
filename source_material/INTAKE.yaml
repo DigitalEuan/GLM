@@ -4166,10 +4166,12 @@ items:
   stage: tested
   studies:
   - SQUARE_TABLE_STUDY
+  - PACKING_METHOD_STUDY
   tests:
   - 'tests/test_square_table.py (20 tests: the read, the exact fit and pairwise separation, the rotated
     refusal, the beats-grid boundary, the score interval, and the five declared marks; 4 of 5 hold
     and the S3 failure is pinned, so a later change must change the measurement)'
+  - tests/test_placement.py
   test_results:
   - test: 'tests/test_square_table.py (20 tests: the read, the exact fit and pairwise separation,
       the rotated refusal, the beats-grid boundary, the score interval, and the five declared marks;
@@ -4185,27 +4187,38 @@ items:
     detail: 'passed (exit 0): every collected test passed (pytest); 20 passed'
     date: 11 December 2026
     fingerprint: sha256:f02fa1d114917ba7e234272f7a24d5a283e276b8eda621ec3d9eebf458c4c7a9
-  glm_use:
-    command: .venv/bin/python src/GLM.py -q "score the square table"
+  - test: 'tests/test_square_table.py (20 tests: the read, the exact fit and pairwise separation,
+      the rotated refusal, the beats-grid boundary, the score interval, and the five declared marks;
+      4 of 5 hold and the S3 failure is pinned, so a later change must change the measurement)'
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 20 passed'
     date: 11 December 2026
-    shows: 'the supplied square table read exactly: 1,000 rows and 500,500 submission rows, 445 angle-0
-      rows verified in Fraction arithmetic with 0 overlaps, 555 refused as rotated, 555 beating the
-      grid, and the score as a rational interval at 128 bits'
+    fingerprint: sha256:c99fca917b6fae46d68190aa3154cd7036cc40aa3c4be52b5af16c83d541ba30
+  - test: tests/test_placement.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 13 passed'
+    date: 11 December 2026
+    fingerprint: sha256:c99fca917b6fae46d68190aa3154cd7036cc40aa3c4be52b5af16c83d541ba30
+  glm_use:
+    command: .venv/bin/python src/GLM.py -q "the packing method"
+    date: 11 December 2026
+    shows: 'the item''s method on the answering path: 555 of the 1,000 supplied rows beat the grid
+      and every one carries a tilted square, the 445 that tie carry none; the ties'' excess over the
+      grid is 5.3231178e-8 of score and the tilts'' gain is 6.729185574; a declared pair certifies
+      at clearance 0 and density 6-4*sqrt(2); 5 of 5 declared marks hold. The earlier table command
+      ("score the square table") passed with 445 angle-0 rows verified and 555 refused as rotated'
     status: pass
-    output: 'ANSWER  the supplied square table: 1000 rows, 445 verified exactly, 555 refused as rotated,
-      555 beating the grid. The score at 128 bits lies in [22.2084843954324771046923660249729295109090,
-      22.2084843954324771046923660249729295112626]; the table''s own meta records 22.2174285764591441530091919773020286830606
-      and the interval does not contain it. 4 of 5 declared marks hold.'
-  last_action: '11 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "score the square table"
-    -- the supplied square table read exactly: 1,000 rows and 500,500 submission rows, 445 angle-0
-    rows verified in Fraction arithmetic with 0 overlaps, 555 refused as rotated, 555 beating the
-    grid, and the score as a rational interval at 128 bits'
+    output: 'ANSWER  the packing method: 555 of the 1000 supplied rows beat the grid and every one
+      carries a tilted square; the 445 that tie carry none. The ties'' excess over the grid is 0.000000053231178
+      of score, the tilts'' gain is 6.729185574. 5 of 5 declared marks hold.'
+  last_action: '11 December 2026: tests run again: 2 of 2 passed'
   next_step: 'the item''s own three readings of its score do not agree and the difference is named,
     not settled: the supplied table scores 22.208484395432477... exactly, table.meta.json records
     22.217428576459..., and the documents'' canonical figure is 22.208484418 (which is 2.2567522895e-8
-    above the table). Settling which reading is the item''s own is its owner''s; the 555 rotated rows
-    stay refused, because a rational angle''s cosine is transcendental and the item''s vocabulary
-    holds no exact half-extent for it'
+    above the table). Settling which reading is the item''s own is its owner''s. The method is taken
+    (`PACKING_METHOD_STUDY`, `tool place`); what is left is the bracket track -- the item''s `interval_verifier`
+    route, which would decide the 555 rotated rows the exact word set refuses -- and the 448 rows
+    whose cells are outside the item''s own word vocabulary'
   readings:
   - 'scripts/packlib.py (the item''s own self-tests: self-tests passed)'
   - 'scripts/score_submission.py (independent score of submission.csv: 22.218057, no overlap failures)'
