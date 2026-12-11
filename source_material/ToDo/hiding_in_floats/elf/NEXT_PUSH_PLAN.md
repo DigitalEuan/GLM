@@ -63,7 +63,7 @@ The next pilot should be small and diagnostic rather than a full-corpus rewrite:
 
 - inspect target cones and live-out obligations for the top three rows;
 - continue the three-step search using the explicit route-family partition below rather than only the first deterministic routes;
-- test one-hop and two-hop alternatives using only available values and legal scratch registers;
+- test bounded one-, two-, and three-hop alternatives using only available values and legal scratch registers;
 - evaluate every mutation through all supported schedules, recolouring, spill lookahead, cone cleanup, and exact validation;
 - measure scratch/lifetime blockers for the saturated `scored_0780` roots and keep separate counts for candidate scarcity, physical-register blocking, and schedule saturation;
 
@@ -74,7 +74,7 @@ The purpose is to determine whether the remaining wall is caused primarily by pr
 Every generated route must be assigned a deterministic family key with these dimensions:
 
 1. `operation_signature`: ordered operations, for example `"*->*->*"`, `"+->-->/"`, or `"/->+->*"`.
-2. `orientation_signature`: for each operation, whether the synthesized intermediate is the left or right operand, for example `"LRR"`.
+2. `orientation_signature`: `"N"` for the first producer, then `"L"` or `"R"` for each later operation according to whether the synthesized intermediate is the left or right operand, for example `"NLR"`.
 3. `source_register_pair`: the ordered pair of source registers used by the first one-step producer; use the sorted pair only as an additional canonical grouping field, not as a replacement for the ordered pair.
 4. `intermediate_magnitude_band`: `"small"` for values up to 1,000, `"medium"` for 1,001 through 10^9, and `"large"` above 10^9, always using absolute exact integer values.
 5. `intermediate_reuse_pattern`: `"fresh-fresh"`, `"fresh-existing"`, or `"existing-existing"`, describing whether each later operation consumes a newly synthesized intermediate or a value already live at the root.
@@ -102,6 +102,14 @@ python3 /home/ubuntu/elf-phase20-results/validate_phase20_schema.py \
 ```
 
 The failure certificate is incomplete if it reports only a final instruction length. It must preserve enough evidence to distinguish no generated route, no legal scratch, liveness/physical-register blocking, and a valid route that every schedule returns to the same length.
+
+### Phase 20 execution certificate — no promotion
+
+The first schema-driven Phase 20 pilot completed against the 180,961 canonical submission. It evaluated 2,400 candidates: 1,600 across four roots of `scored_0780`, 400 at `scored_0844` root 27, and 400 at `scored_0312` root 385. The generated candidate CSV remained exact-valid on 1,000/1,000 puzzles and retained the total at 180,961, so the canonical `submission.csv`, validation report, and unit-test expectation were not changed.
+
+The result JSON passed the Phase 20 schema and failure-certificate validator after correcting the validator to allow repeated source operands in a two-register source pair. The aggregate classifications were 2,384 `mutation_invalid`, 16 `schedule_saturated`, and 0 `productive`; there were no candidate-scarcity or no-dead-scratch outcomes. Every evaluated candidate showed operand/liveness conflict observations, and every candidate had a nonzero live-interval overlap observation. The 16 raw-valid routes all returned 448 instructions under all four schedules, with no strict row gain.
+
+This is a construction-wall result, not evidence that the route families are exhausted: all six root enumerations were capped/truncated, and the dominant failure occurs before schedule comparison. The next bounded follow-up is to audit one mutation-invalid route per root against the exact trace, verify intermediate-value and destination preservation, and refine the placement/lifetime model before expanding the search. Full reproducible artifacts remain outside the repository under `/home/ubuntu/elf-phase20-results/`.
 
 ## Research priorities after the first pilot
 
