@@ -166,7 +166,11 @@ The measured palette sizes were 53,584, 52,993, and 89,251 for the three classes
 
 The first interrupted width-384 attempt produced eleven diagnostic artifacts before the benchmark was corrected to include the promoted combined variant. Those artifacts are retained, but the six-case aggregate above is the valid Step 18 result.
 
-### 19. Keep promotion explicit
+### 19. Keep promotion explicit — completed; current default retained
+
+The guarded deployment gate was run against the real dpisha image and recorded in `working/phase5_step19_promotion_gate.json`. The active variant remained `variant4_bounded_shell_cache_precomputed_tuples` with RGB shell-cache capacity 32,768 and precomputed RGB tuples.
+
+The gate passed exact round-trip, same-image reference record equality, relation-path validation, rank-frontier validation, record-count validation, cache-capacity validation, and tuple-cache population validation. The resulting record hash remained `1beda5fa12ed11f689eb71e1bf0dae6cc5b779c242caf6c423be857186454f04`. No experimental Step 18 capacity rule was promoted, because the width-384 pilot found a class-dependent winner rather than a universal improvement.
 
 A new default may move from `working/` to `scripts/` only when all of the following are recorded:
 
