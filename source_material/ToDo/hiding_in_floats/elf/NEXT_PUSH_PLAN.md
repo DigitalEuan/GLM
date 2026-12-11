@@ -1,4 +1,4 @@
-# Next push plan — post-180,965 roadmap
+# Next push plan — post-180,962 roadmap
 
 _Last updated: 2026-12-11_
 
@@ -6,16 +6,16 @@ _Last updated: 2026-12-11_
 
 The repository now contains the verified canonical Santa 2026 Elf Calculator submission:
 
-- `submission.csv`: **180,965 instructions**
+- `submission.csv`: **180,962 instructions**
 - 1,000/1,000 programs valid under the exact local validator
 - Minimum row length: 2
 - Maximum row length: 448
 - Average row length: 180.965
-- Improvement from the verified historical 181,379 baseline: **414 instructions**
+- Improvement from the verified historical 181,379 baseline: **417 instructions**
 - Current pushed branch: `manus/elf-hygiene-phase4`
 - Current release commit: `38b7d2a9`
 
-The branch contains the repository-local validator, tests, optimizer integrations, documentation, canonical submission, and generated validation report. The working tree should remain clean after each release push.
+The branch contains the repository-local validator, tests, optimizer integrations, documentation, canonical submission, and generated validation report. Phase 18 is now promoted: its targeted producer-cone pilot improved `scored_0844` by 1 instruction and `scored_0312` by 2 instructions without changing any other row. The working tree should remain clean after each release push.
 
 ## Non-negotiable optimization rule
 
@@ -29,9 +29,17 @@ Every future experiment must start from the current canonical corpus, not from a
 
 This monotone per-puzzle acceptance rule is mandatory because the earlier 185,191 branch worsened 694 rows and produced a net regression despite containing several local improvements.
 
-## Next research phase: targeted producer-cone search
+## Completed Phase 18: targeted top-three producer-cone search
 
-Broad cap-32 spill harvesting is now nearly exhausted. The fresh 180,965 profile identifies the following priority rows:
+The first post-180,965 pilot tested 12 high-yield target-producing roots across `scored_0780`, `scored_0844`, and `scored_0312`, covering 227 exact two-step alternatives. It improved `scored_0844` from 436 to 435 and `scored_0312` from 425 to 423. `scored_0780` remained at 448 after 84 alternatives. The merged result changed only two rows, introduced no regressions, and reduced the corpus from 180,965 to **180,962**.
+
+The complete diagnostic artifacts remain outside the repository under `/home/ubuntu/elf-phase18-results/`, including the runnable script, full JSON trace, candidate CSV, execution log, and findings report. The repository candidate and report were regenerated from the promoted CSV, and the unit-test expected total was updated to 180,962.
+
+The Phase 18 result changes the next search priority: `scored_0780` is now a confirmed two-step saturation case, so further work there should alter the mutation vocabulary or physical lifetime/schedule conditions rather than simply enumerate more equivalent two-step routes.
+
+## Next research phase: expressive producer-cone and lifetime search
+
+Broad cap-32 spill harvesting is now nearly exhausted. The fresh 180,965 profile, followed by Phase 18 results, identifies the following priority rows:
 
 1. `scored_0780` — 448 instructions, gap 140
 2. `scored_0844` — 436 instructions, gap 133
@@ -43,15 +51,15 @@ Broad cap-32 spill harvesting is now nearly exhausted. The fresh 180,965 profile
 8. `scored_0774` — 390 instructions, gap 63
 9. `scored_0729` — 389 instructions, gap 54
 
-The first pilot should be small and diagnostic rather than a full-corpus rewrite:
+The next pilot should be small and diagnostic rather than a full-corpus rewrite:
 
 - inspect target cones and live-out obligations for the top three rows;
-- enumerate exact producer-cone alternatives around high-cost targets;
+- enumerate a more expressive producer-cone vocabulary around high-cost targets, beginning with routes longer than the currently tested two-step form;
 - test one-hop and two-hop alternatives using only available values and legal scratch registers;
 - evaluate every mutation through all supported schedules, recolouring, spill lookahead, cone cleanup, and exact validation;
-- record both successful alternatives and saturation/failure reasons.
+- record both successful alternatives and saturation/failure reasons, explicitly distinguishing candidate scarcity from physical-register blocking.
 
-The purpose is to determine whether the remaining wall is caused primarily by producer-cone shape, physical-register lifetime pressure, target ordering, or an insufficient mutation vocabulary. Do not promote a pilot merely because it improves an isolated row; merge only strict per-row wins against `submission.csv`.
+The purpose is to determine whether the remaining wall is caused primarily by producer-cone shape, physical-register lifetime pressure, target ordering, or an insufficient mutation vocabulary. Do not promote a pilot merely because it improves an isolated row; merge only strict per-row wins against the current `submission.csv` at 180,962.
 
 ## Research priorities after the first pilot
 
@@ -113,7 +121,7 @@ python3 validate_submission.py --submission /path/to/candidate.csv
 Then verify:
 
 - the candidate has 1,000 rows and 1,000 valid programs;
-- the total is lower than 180,965, or clearly document that no promotion is made;
+- the total is lower than 180,962, or clearly document that no promotion is made;
 - every changed row is strictly shorter than its canonical predecessor;
 - unchanged rows remain unchanged;
 - `validation_report.txt` is regenerated rather than hand-edited;
