@@ -261,6 +261,9 @@ class TestTheControlWithoutThePlanner:
         assert not dp._shows_key("2.5 kilometres = 2500 metres", "2500 m")
         assert not dp._shows_key("that is 12500 m", "2500 m")
         assert not dp._shows_key("16 m across", "6 m")
+        #  A decimal point or a minus continues the number: neither is the key.
+        assert not dp._shows_key("that is 2.2500 m", "2500 m")
+        assert not dp._shows_key("it moved -2500 m", "2500 m")
 
     def test_the_control_s_answer_in_words_does_not_count_as_exact(self):
         from unittest import mock

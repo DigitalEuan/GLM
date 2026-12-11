@@ -59,18 +59,26 @@ from ..integrity import file_digest
 from ..semantics import reference as _reference
 from ..semantics.meaning import dimension_string
 from . import intervals as _intervals
+from .derivation_planner import render
 from .intervals import IUPAC_WEIGHTS, Interval, standard_interval
 
 __all__ = [
     "READ_DATE", "SOURCES", "CLASSES", "SUPPORTED", "UNVALIDATED",
     "INCONSISTENT", "SOURCE_DEPENDENT", "SI_LEDGER", "PHYSICS_LEDGER",
-    "FILES_READ", "records", "report", "summary",
+    "FILES_READ", "records", "report", "summary", "about", "say",
+    "render_report", "unvalidated_text",
 ]
 
 
 #: The day every record was read.  One date, so a reader can tell the age of
 #: the whole ledger at a glance (D17).
 READ_DATE = "11 December 2026"
+
+#: The letters a question may put before the quantity it names, stripped
+#: before a lookup: "what is the atomic weight of iron" names Iron.
+_LEAD_INS: Tuple[str, ...] = ("what is the", "what's the", "what is", "the",
+                             "standard", "atomic weight of", "weight of")
+
 
 #: Where each external side comes from, in one place.
 SOURCES: Dict[str, str] = {
@@ -206,7 +214,7 @@ def _register_vectors() -> Dict[str, Tuple[Fraction, ...]]:
 def _si_records() -> List[Record]:
     rows: List[Record] = []
     for key, value, unit, dimension in SI_LEDGER:
-        held_exponents, held_value, held_note = _reference.SI_DEFINING_CONSTANTS[key]
+        held_exponents, held_value, _held_note = _reference.SI_DEFINING_CONSTANTS[key]
         held_dimension = tuple(Fraction(e) for e in held_exponents)
         agrees = held_value == value and held_dimension == dimension
         row = Record(
@@ -219,8 +227,7 @@ def _si_records() -> List[Record]:
             cls=SUPPORTED if agrees else INCONSISTENT,
             note="" if agrees else "the value or the dimension differs",
             detail={"value_agrees": held_value == value,
-                    "dimension_agrees": held_dimension == dimension,
-                    "held_note": held_note})
+                    "dimension_agrees": held_dimension == dimension})
         rows.append(row)
     return rows
 
@@ -244,7 +251,8 @@ def _chemistry_records() -> List[Record]:
                     "lies inside the uncertainty the table states")
         elif standard.overlaps(as_held):
             cls = SUPPORTED
-            note = "equal at the register's stated precision, not at the table's"
+            note = ("equal at the register's stated precision, not inside the "
+                    "table's own uncertainty")
         else:
             cls = INCONSISTENT
             note = "the register digit lies outside the standard interval"
@@ -253,7 +261,8 @@ def _chemistry_records() -> List[Record]:
             quantity=f"standard atomic weight of {symbol}", unit="u",
             status="measurement", source=SOURCES["chemistry"], read=READ_DATE,
             held_by="data_objects/_data/elements_118.json :: atomic_weight_u",
-            held=f"{value} u", external=f"[{standard.lo}, {standard.hi}] u",
+            held=f"{render(value)} u",
+            external=f"[{render(standard.lo)}, {render(standard.hi)}] u",
             cls=cls, note=note,
             detail={"register": str(value), "standard_lo": str(standard.lo),
                     "standard_hi": str(standard.hi), "kind": kind,
@@ -313,22 +322,104 @@ def report() -> Dict[str, Any]:
     held_symbols = sorted(_register_weights())
     without_record = [symbol for symbol in held_symbols if symbol not in with_record]
 
-    counts[UNVALIDATED] += len(without_record)
+    #  The classes count records.  A register value with no record is not in
+    #  one of them: it was never compared, so it is counted apart and named.
+    #  A digit equal only at the register's stated precision is in the
+    #  supported class, and named here so the count cannot hide it.
+    precision_only = [row["id"] for row in rows
+                      if row["class"] == SUPPORTED
+                      and row["note"].startswith("equal at the register's")]
     return {
         "rows": rows,
         "of": len(rows),
         "by_domain": {domain: len([r for r in rows if r["domain"] == domain])
                       for domain in ("SI", "chemistry", "physics")},
         "classes": counts,
-        "records_by_class": {cls: [r["id"] for r in rows if r["class"] == cls]
-                             for cls in CLASSES},
+        "precision_only": precision_only,
+        "unvalidated": len(without_record),
         "held_symbols": len(held_symbols),
         "unvalidated_symbols": without_record,
         "digests_before": before,
         "digests_after": after,
         "digests_match": before == after,
-        "written": False,
     }
+
+
+def _element_names() -> Dict[str, str]:
+    """``symbol -> name`` from the chemistry register, in lower case."""
+    raw = json.loads(_ELEMENTS.read_text(encoding="utf-8"))
+    return {rec["symbol"]: rec["name"].lower() for rec in raw["elements"]}
+
+
+def about(text: str) -> Dict[str, Any]:
+    """The one record a question names, or ``{}`` when it names none.
+
+    A question reaches a record by its id, by an element's symbol or name, or
+    by the quantity it names; the longest quantity that matches wins, so
+    ``speed of light`` is the constant and not the speed identity.
+    """
+    asked = " ".join(text.lower().split())
+    for lead in _LEAD_INS:
+        if asked.startswith(lead + " "):
+            asked = asked[len(lead) + 1:].strip()
+            break
+    rows = records()
+    if not asked:
+        return {}
+    for row in rows:
+        if asked == row["id"].lower():
+            return row
+    names = _element_names()
+    for row in rows:
+        if row["domain"] != "chemistry":
+            continue
+        symbol = row["id"].split(":", 1)[1]
+        if asked in (symbol.lower(), names.get(symbol, "")):
+            return row
+    best: Dict[str, Any] = {}
+    for row in rows:
+        quantity = row["quantity"].lower()
+        if asked in quantity or quantity in asked:
+            if not best or len(row["quantity"]) > len(best["quantity"]):
+                best = row
+    return best
+
+
+def say(row: Dict[str, Any]) -> str:
+    """One record, in the words a reader needs: both values, the class, the source."""
+    return (f"world: {row['quantity']} ({row['domain']}, {row['status']}, "
+            f"unit {row['unit']}) -- the machine holds {row['held']}; the world "
+            f"says {row['external']}; {row['class']}"
+            + (f", {row['note']}" if row["note"] else "")
+            + f". Source: {row['source']}"
+            + ("." if row["read"] in row["source"]
+               else f", read {row['read']}."))
+
+
+def render_report(result: Dict[str, Any]) -> str:
+    """The four classes of a whole report, in one line a reader can check."""
+    counts = result["classes"]
+    return (f"world: {result['of']} records in {len(result['by_domain'])} "
+            f"domains ({result['by_domain']['SI']} SI, "
+            f"{result['by_domain']['chemistry']} chemistry, "
+            f"{result['by_domain']['physics']} physics); "
+            f"{counts[SUPPORTED]} externally supported and internally consistent, "
+            f"{counts[SOURCE_DEPENDENT]} externally disputed or source-dependent, "
+            f"{counts[INCONSISTENT]} internally inconsistent, and "
+            f"{result['unvalidated']} of the {result['held_symbols']} register "
+            f"atomic weights with no record at all; "
+            f"{sum(1 for row in result['rows'] if row['source'] and row['read'])} "
+            f"of {result['of']} carry their source and the day it was read; "
+            f"the {len(FILES_READ)} files it reads are "
+            + ("unchanged." if result["digests_match"] else "NOT unchanged."))
+
+
+def unvalidated_text(result: Dict[str, Any]) -> str:
+    """The register values in the fourth class, named."""
+    symbols = result["unvalidated_symbols"]
+    return (f"world: {len(symbols)} of the {result['held_symbols']} register "
+            f"atomic weights have no external record, so they are internally "
+            f"consistent and externally unvalidated: {', '.join(symbols)}.")
 
 
 def _complete(row: Dict[str, Any]) -> bool:

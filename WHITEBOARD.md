@@ -1,5 +1,28 @@
 # Whiteboard — the round in progress
 
+## P5 read again, and asked for in English (11 December 2026)
+
+**The review found three things.** `report()` added the 88 unvisited register
+weights into the fourth class, so one count mixed 41 records with 88 values
+never compared — the classes now count records only, the 88 are counted apart
+and named, and two parts the report never used (`records_by_class`, a
+constant `written: false`) are cut. Seven supported weights are equal only at
+the register's own precision (Cu 63.55 against 63.546(3)) and are now named in
+`precision_only`. And the tree's bromine row is typed as an interval where
+CIAAW gives `79.904(3)`: the same digits, a different kind, so Br's
+"disputed" class is the transcription's, not the world's — recorded, not
+changed, because that table is another study's input.
+
+**The cited values hold.** All seven SI constants are the BIPM's exact values;
+all 30 chemistry rows are CIAAW's 2021 digits, checked against the publisher
+today.
+
+**It is now on the answering path.** `tool world` with six English shapes,
+kept only when the tool answers, so no refusal is replaced by another:
+`the discrepancy report`; `is iron externally supported`; `which register
+values are externally unvalidated`. 17 tests, six over this path, five marks
+unmoved.
+
 ## P5, the world's table beside the machine's (11 December 2026)
 
 The roadmap's next open package is P5, external-ground-truth validation. Its

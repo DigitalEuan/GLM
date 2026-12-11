@@ -818,7 +818,11 @@ def _shows_key(text: str, expected: str) -> bool:
         end = start + len(expected)
         before = text[start - 1] if start else " "
         after = text[end] if end < len(text) else " "
-        if not before.isalnum() and not after.isalnum():
+        #  A digit or a letter either side continues the word.  A decimal point
+        #  or a minus before it continues the number: `2.2500 m` and `-2500 m`
+        #  are not the key's `2500 m`.
+        if (not before.isalnum() and before not in ".-"
+                and not after.isalnum()):
             return True
         start = text.find(expected, start + 1)
     return False

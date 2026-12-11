@@ -187,6 +187,45 @@ as everything else: only the open phase is state.
 
 ---
 
+## Phase 204 — P5 read again, and put where a user can ask for it
+
+The new module was read with fresh eyes, and the read found three things, two
+of them fixed and one recorded:
+
+* `report()` counted the 88 register weights that no record covers **inside**
+the fourth class, so one count held 41 records and 88 values never compared.
+The classes now count records only; the 88 are counted apart and named.
+`records_by_class`, which repeated the rows, and a constant `written: false`
+field, which no run measured, were cut.
+* Seven of the 20 supported weights are equal only to the last digit the
+register keeps (Cu 63.55 against 63.546(3)). The report now names them
+(`precision_only`) instead of losing them inside a count of 20.
+* The tree's transcription of bromine in `reasoning.intervals` is typed as an
+interval [79.901, 79.907]; CIAAW's full table gives `79.904(3)`, the same
+digits as a point. So Br's *externally disputed* class is the transcription's
+and not the world's. It is recorded in the study §6 and not changed: that
+table is a declared input of another study's experiment. Every SI value is the
+BIPM's, and the other 29 chemistry rows are CIAAW's 2021 digits.
+
+The values are also rendered as the key renders them (55.84, not 1396/25), so a
+reader sees the number the source prints.
+
+**The report is on the answering path.** `tool world` is declared in the
+toolbox, with six English shapes that reach it under the rule every phrased
+tool keeps — used only after the planner refuses, and kept only if the tool
+answers. A user now asks instead of running a study command:
+
+```
+$ python3 src/GLM.py -q "the discrepancy report"
+$ python3 src/GLM.py -q "is iron externally supported"
+$ python3 src/GLM.py -q "which register values are externally unvalidated"
+```
+
+The first prints the four classes over 41 records; the second prints the
+register's 55.84 u, the table's [55.843, 55.847] u, the class and the source;
+the third names all 88 symbols. `tests/test_external_truth.py` is 17 tests, six
+of them over this path, and the five marks are unmoved.
+
 ## Phase 203 — the roadmap package P5: the world's table beside the machine's
 
 The control of Phase 202 turned a loose exactness test into a whole-word one,

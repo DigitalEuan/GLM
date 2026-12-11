@@ -15,6 +15,7 @@
 **Code:** [`external_truth.py`](../src/glm_universal/reasoning/external_truth.py)
 **Supplied item:** `source_material/ToDo/GLM_IMPROVEMENT_ROADMAP.md`, P5, byte as supplied
 **Created 11 December 2026** (the marks of §2 were written before the module named above existed).
+**Last altered 11 December 2026** (the review of §6, and the report put on the answering path as `tool world`, §8).
 
 ---
 
@@ -109,13 +110,9 @@ The chemistry register, symbol by symbol:
 digit inside the standard interval. These are **externally disputed or
 source-dependent**: the element's weight depends on the material, so there is
 no single value for the register to be equal to.
-* **3 interval rows** — Li (7 u against [6.938, 6.997]), O (15.999 against
-[15.99903, 15.99977]) and Br (79.9 against [79.901, 79.907]) — hold a digit
-just outside the interval that the register's own stated precision still
-reaches. They are supported at that precision and the note says so.
-* **17 point rows** agree with the table: 3 equal its central value exactly
-(K, Ti and V), and 14 lie inside the uncertainty it states without equalling
-the central value (He, Be, F, Ne, Na, Al, P, Ca, Cr, Fe, Co, Ni, Cu, Zn).
+* **3 interval rows** — Li (7 u against [6.938, 6.997]), O (15.999 against [15.99903, 15.99977]) and Br (79.9 against [79.901, 79.907]) — hold a digit just outside the interval that the register's own stated precision still reaches. They are supported at that precision and the note says so.
+* **17 point rows** agree with the table: 3 equal its central value exactly (K, Ti and V), ten lie inside the uncertainty it states without equalling the central value (He, Be, F, Ne, Na, P, Ca, Cr, Ni, Zn), and 4 are equal only at the register's stated precision (Al, Fe, Co and Cu).
+* **7 of the 20 supported weights rest on the register's own precision, not on the table's uncertainty.** The report names them (`report()["precision_only"]`: Li, O, Al, Fe, Co, Cu, Br) so the count of 20 cannot hide a shortfall: the register quotes fewer digits than the table does (Cu is held as 63.55 against 63.546(3)), and the two are equal only to the digit the register keeps.
 * **0 rows** hold a digit outside the standard interval, so there is nothing
 _internally inconsistent_ to report for the register.
 * **88 of the 118 register values** have no record here at all: the tree
@@ -150,28 +147,102 @@ without writing them.
 | externally supported and internally consistent | 31 | 7 SI constants, 20 standard atomic weights, 4 physics identities |
 | internally consistent but externally unvalidated | 88 | the register's element weights that no record covers |
 | internally inconsistent | 0 | none: no register digit is outside its standard interval |
-| externally disputed or source-dependent | 10 | the interval weights H, B, C, N, Mg, Si, S, Cl, Ar, Tl |
+| externally disputed or source-dependent | 10 | the interval weights H, B, C, N, Mg, Si, S, Cl, Ar, Tl — and Br, whose row the tree types as an interval where the published table gives a point, see §6 |
+
+The classes count records: no record is in the fourth class, because a register
+value with no external record was never compared. That class is counted apart
+(`unvalidated`) and every one of its symbols is named. Of the 20 supported
+weights, 7 rest on the register's stated precision and are named
+(`precision_only`), so the count cannot hide a shortfall.
 
 The classes add up: 31 + 10 records, and 88 register values that are not
 records. Nothing was overwritten to make a class empty: the module opens the
 four files for reading, and E5 hashes them before and after the run.
 
-## 6. What this round does not do
+## 6. What the review found, and what it changed
+
+The module was read again after it was written, and three changes came out of
+that read:
+
+* **The class counts were mixing records with non-records.** `report()` added
+the 88 unvisited register weights into the fourth class, so one count held 41
+records and 88 values that were never compared. The classes now count records
+only, the 88 are counted apart (`unvalidated`) and named, and
+`records_by_class` and a constant `written: False` field — a claim the report
+never measured — were cut.
+* **A digit equal only at the register's precision was inside the supported
+count with no line of its own.** Seven of the 20 supported weights (Li, O, Al,
+Fe, Co, Cu, Br) are equal only to the last digit the register keeps — Cu is
+held as 63.55 against 63.546(3). The report now names them in
+`precision_only`, and §4 says so.
+* **One row of the tree's transcription does not match the published table in
+kind.** `reasoning.intervals.IUPAC_WEIGHTS` types bromine as an interval
+[79.901, 79.907]; the full CIAAW table gives `79.904(3)` — the same digits,
+read as a point with an uncertainty. So Br's *externally disputed* class is a
+property of the transcription, not of the world. It is recorded here and not
+changed: that table is a declared input of
+`SUBSTRATE_NATIVE_COGNITION_STUDY`'s interval experiment, and a change to it
+would move that study's numbers. Whoever owns that row can make the change and
+re-take both readings.
+
+The values themselves were checked against the publishers: every SI constant
+is the BIPM's exact value, and all 30 chemistry rows are CIAAW's 2021 digits
+(the 2024 table leaves these rows as they were).
+
+## 7. What this round does not do
 
 * It does not fetch a second copy of the chemistry table into the tree. The digits stay the tree's transcription; the round compares them with the published table by eye and names the limit: the two sides were written by the same hand, so a slip would have to be seen by a reader, and the module cannot catch it.
 * It does not validate a fact the tree does not hold. A record is only made where the machine already has a value; a source value the machine does not hold would be a supply, which is a different job (D22).
 * It does not check the units of the register's other 722 quantities, nor the chemistry register's ten other columns.
 * It does not settle an externally disputed value; it names the class and stops.
 
-## 7. Files
+## 8. Asking for it
+
+The report used to be reached only by running the study's command. It is now on
+the answering path: a user asks, and `runtime.router.ask_routed` gives the
+question to `tool world` after the planner refuses it, under the rule every
+phrased tool keeps — the phrase is used only when the tool answers, so no
+answer is replaced and no refusal is replaced by another refusal.
+
+The shapes it reads, all anchored to the whole question:
+
+| a user asks | what the tool runs | what comes back |
+|---|---|---|
+| `the discrepancy report` | `tool world` | the four classes over 41 records, and the 88 unvisited weights |
+| `is iron externally supported` | `tool world iron` | the register's 55.84 u, the table's [55.843, 55.847] u, the class and the source |
+| `what does the world say about the speed of light` | `tool world the speed of light` | both 299792458 m/s, the class, BIPM's source and the read date |
+| `which register values are externally unvalidated` | `tool world unvalidated` | the 88 symbols, named |
+
+A record is found by its id, by an element's symbol or name, or by the
+quantity it names; the longest quantity that matches wins, so `speed of light`
+is the constant and not the speed identity. A question naming something the
+ledger does not hold is refused, and the tool's refusal names the thing:
+
+```
+$ PYTHONPATH=src python3 src/GLM.py -q "is iron externally supported"
+SURFACE toolbox (phrased, after the planner refused)
+ANSWER  world: standard atomic weight of Fe (chemistry, measurement, unit u) --
+        the machine holds 55.84 u; the world says [55.843, 55.847] u;
+        externally supported and internally consistent, equal at the register's
+        stated precision, not inside the table's own uncertainty. Source: CIAAW/
+        IUPAC, Standard Atomic Weights 2021 ...
+```
+
+The tool is `tool world`, declared in `runtime/toolbox.py` beside the others,
+and every figure it prints is recomputed by this module.
+
+## 9. Files
 
 * `src/glm_universal/reasoning/external_truth.py` — the ledger, the comparison, the report.
-* `src/glm_universal/tests/test_external_truth.py` — the tests of the marks.
+* `src/glm_universal/tests/test_external_truth.py` — the tests of the marks, and of the answering path.
+* `src/glm_universal/runtime/toolbox.py` — `tool world`, and the six English shapes that reach it.
 * `studies/EXTERNAL_TRUTH_STUDY.md`, `studies/EXTERNAL_TRUTH_STUDY.yaml` — this study and its manifest.
 
-## 8. Re-running it
+## 10. Re-running it
 
 ```bash
+PYTHONPATH=src python3 src/GLM.py -q "the discrepancy report"
+PYTHONPATH=src python3 src/GLM.py -q "which register values are externally unvalidated"
 PYTHONPATH=src python3 -c "from glm_universal.reasoning import external_truth as e; print(e.summary())"
 PYTHONPATH=src python3 -m glm_universal.reasoning.external_truth
 PYTHONPATH=src .venv/bin/python -m pytest src/glm_universal/tests/test_external_truth.py -q

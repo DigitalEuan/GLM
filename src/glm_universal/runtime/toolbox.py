@@ -1853,6 +1853,43 @@ def _best_approximation(arg: str) -> ToolResult:
 #: tool.  ``wiring_census`` fails a module that is neither reached from the
 #: runtime nor named here, so a new study module cannot be left behind
 #: silently (Phase 136).
+def _world(arg: str) -> ToolResult:
+    """The world's table beside the machine's (the roadmap's P5).
+
+    ``tool world`` prints the four-class discrepancy report; ``tool world
+    unvalidated`` names the register values with no external record; and
+    ``tool world <a record, an element or a quantity>`` answers one record with
+    both values, its class and its source.  Every figure is recomputed by
+    :mod:`glm_universal.reasoning.external_truth`, which writes nothing.
+    """
+    from ..reasoning import external_truth as xt
+    text = " ".join(arg.split()).strip()
+    result = xt.report()
+    if not text:
+        counts = result["classes"]
+        return ToolResult(True, xt.render_report(result),
+                          {"records": result["of"],
+                           "by_domain": result["by_domain"],
+                           "supported": counts[xt.SUPPORTED],
+                           "source_dependent": counts[xt.SOURCE_DEPENDENT],
+                           "inconsistent": counts[xt.INCONSISTENT],
+                           "unvalidated": result["unvalidated"],
+                           "files_unchanged": result["digests_match"]})
+    if text.lower() in ("unvalidated", "unvalidated values",
+                        "without a record"):
+        return ToolResult(True, xt.unvalidated_text(result),
+                          {"unvalidated": result["unvalidated"],
+                           "held": result["held_symbols"]})
+    row = xt.about(text)
+    if not row:
+        return ToolResult(False, f"refused: no external record names {text!r}; "
+                          "the report answers a record id, an element, or a "
+                          "quantity it holds, and nothing names the whole table")
+    return ToolResult(True, xt.say(row),
+                      {"id": row["id"], "class": row["class"],
+                       "domain": row["domain"], "status": row["status"]})
+
+
 MEASUREMENT_ONLY: Mapping[str, str] = {
     "spatial_arithmetic": "the intake item's encoding read exactly "
                           "(SPATIAL_ARITHMETIC_STUDY §9); it installs no "
@@ -2639,6 +2676,15 @@ TOOLS: Tuple[Tool, ...] = (
          "safe coverage and never folded into it", "verify", (),
          "studies/ANSWER_DASHBOARD_STUDY.md", _dashboard,
          takes="a set name, or nothing for every set"),
+    Tool("world", "reasoning.external_truth", "the world's table beside "
+         "the machine's -- the roadmap's external ground truth: 41 cited "
+         "records of the SI's defining constants, the standard atomic weights "
+         "and four physics identities, each compared with the value the "
+         "registers hold, and the four classes of a discrepancy report "
+         "(externally supported, source-dependent, internally inconsistent, "
+         "externally unvalidated) with nothing written to any register",
+         "verify", (), "studies/EXTERNAL_TRUTH_STUDY.md", _world,
+         takes="a quantity, an element or `unvalidated`, or nothing for the table"),
     Tool("school", "evaluation.school_forty", "the owner's forty school "
          "questions -- science, mathematics and physics, easy to hard -- asked "
          "twice through the routed path against the file's own answer key, as "
@@ -3026,6 +3072,15 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
      "tool derive {1}"),
     (r"derive (?:from )?(.+=.+ at .+)", "tool plan declared {1}"),
     (r"derive (.+=.+)", "tool derive {1}"),
+    (r"(?:which|what) (?:register )?(?:values|weights) are externally "
+     r"unvalidated", "tool world unvalidated"),
+    (r"which (?:register )?(?:values|weights) (?:have|has) no external record",
+     "tool world unvalidated"),
+    (r"(?:show |run |print |give me )?(?:the )?(?:external (?:ground )?truth|"
+     r"discrepancy) (?:report|census)", "tool world"),
+    (r"what does the world say about (.+)", "tool world {1}"),
+    (r"what does the world say", "tool world"),
+    (r"is (.+) externally (?:supported|validated|consistent)", "tool world {1}"),
 )
 
 

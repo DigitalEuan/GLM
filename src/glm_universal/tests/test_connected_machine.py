@@ -191,6 +191,13 @@ class TestTheToolbox(unittest.TestCase):
                                    # 11 December 2026: tool school, the
                                    # owner's forty school questions.
                                    "school_forty",
+                                   # 11 December 2026: tool world, the
+                                   # roadmap's external ground truth; and
+                                   # the four supplied-item tools an earlier
+                                   # round added without moving this set.
+                                   "external_truth", "elf_program",
+                                   "placement", "reach_program",
+                                   "square_table",
                                    # Phase 186: tool rule30 and tool
                                    # conjecture (the Rule 30 study's
                                    # hypothesis engine) and tool derive
