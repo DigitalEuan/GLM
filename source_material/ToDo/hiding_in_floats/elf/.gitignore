@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+
+# Local validation/optimizer outputs; promote deliberately named artifacts only.
+validation-results/
+submission_optimized.csv
+*.jsonl

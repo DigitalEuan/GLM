@@ -1,7 +1,7 @@
 """
 study4_elf_puzzles_opt.py
 Target-Aware Exact Process-DAG Optimizer & Cone Re-Synthesizer on all 1,000
-real Santa 2026 puzzles using `downloads/puzzles.csv` ground truth.
+real Santa 2026 puzzles using the repository-local puzzle CSV as ground truth.
 
 Passes:
   1. Target-Aware Backward Liveness Pruning (deletes dead scratch writes).
@@ -13,40 +13,23 @@ Passes:
 
 100% exact int arithmetic, 0 floats, 1,000/1,000 verified against puzzles.csv.
 """
+import argparse
 import csv
 import json
 import time
+from pathlib import Path
+import sys
 from typing import Dict, List, Optional, Set, Tuple
 
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT))
+from elf_validation import Puzzle, load_puzzles, load_submission, validate_program  # noqa: E402
 
-def verify_full(seeds: List[int], prog: List[List], vlim: int, targets: List[int]) -> bool:
-    reg = [0] * 48
-    for i, s in enumerate(seeds):
-        reg[i] = s
-    tset = set(targets)
-    hit = set(seeds) & tset
-    for op, s1, s2, dst in prog:
-        x, y = reg[s1], reg[s2]
-        if op == "+":
-            v = x + y
-        elif op == "-":
-            if x <= y:
-                return False
-            v = x - y
-        elif op == "*":
-            v = x * y
-        elif op == "/":
-            if y == 0 or x % y != 0:
-                return False
-            v = x // y
-        else:
-            return False
-        if not (1 <= v <= vlim):
-            return False
-        reg[dst] = v
-        if v in tset:
-            hit.add(v)
-    return hit == tset
+def verify_full(seeds: List[int], prog: List[List], vlim: int,
+                targets: List[int], registers: int = 48) -> bool:
+    """Compatibility wrapper backed by the repository-local validator."""
+    puzzle = Puzzle("optimizer-check", tuple(seeds), tuple(targets), vlim, registers)
+    return validate_program(puzzle, prog).valid
 
 
 def target_aware_prune(seeds: List[int], prog: List[List], targets: List[int]) -> List[List]:
@@ -283,33 +266,38 @@ def cone_shortcut_pass(seeds: List[int], prog: List[List], vlim: int, targets: L
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--puzzles", type=Path, default=ROOT / "puzzles.csv")
+    parser.add_argument("--submission", type=Path, default=ROOT / "submission.csv")
+    parser.add_argument("--output", type=Path, default=ROOT / "submission_optimized.csv")
+    parser.add_argument("--max-overwrites", type=int, default=8)
+    args = parser.parse_args()
     csv.field_size_limit(10_000_000)
-    puz_rows = list(csv.DictReader(open("downloads/puzzles.csv")))
-    orig_rows = {r["id"]: json.loads(r["program"]) for r in csv.DictReader(open("elf_workspace/elf/submission.csv"))}
+    puzzles = load_puzzles(args.puzzles)
+    orig_rows = load_submission(args.submission)
 
     t0 = time.perf_counter()
     tot_orig = tot_final = puz_imp = 0
     out_rows = []
-    for r in puz_rows:
-        pid = r["id"]
-        seeds = json.loads(r["starting_values"])
-        targets = json.loads(r["targets"])
-        vlim = int(r["value_limit"])
+    for pid in sorted(puzzles):
+        puzzle = puzzles[pid]
+        seeds, targets, vlim = list(puzzle.seeds), list(puzzle.targets), puzzle.value_limit
         p0 = orig_rows[pid]
         tot_orig += len(p0)
 
-        p1 = exact_spill_retarget(seeds, p0, targets, max_overwrites=8)
+        p1 = exact_spill_retarget(seeds, p0, targets, max_overwrites=args.max_overwrites)
         p2 = cone_shortcut_pass(seeds, p1, vlim, targets)
-        p3 = exact_spill_retarget(seeds, p2, targets, max_overwrites=8)
-        assert verify_full(seeds, p3, vlim, targets), f"Verification failed on {pid}"
-        tot_final += len(p3)
+        p3 = exact_spill_retarget(seeds, p2, targets, max_overwrites=args.max_overwrites)
+        validation = validate_program(puzzle, p3)
+        assert validation.valid, f"Validation failed on {pid}: {validation.error}"
+        tot_final += validation.instructions or 0
         if len(p3) < len(p0):
             puz_imp += 1
         out_rows.append({"id": pid, "program": json.dumps(p3, separators=(",", ":"))})
 
     dt = time.perf_counter() - t0
-    out_path = f"artifacts/file_generation/ttl=63d/output/submission_optimized_{tot_final}.csv"
-    with open(out_path, "w", newline="", encoding="utf-8") as f:
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    with args.output.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=["id", "program"])
         w.writeheader()
         w.writerows(out_rows)
@@ -317,5 +305,4 @@ if __name__ == "__main__":
     print(f"1,000/1,000 REAL PUZZLES VERIFIED in {dt:.2f}s!")
     print(f"Baseline submission.csv : {tot_orig:,}")
     print(f"Target-Aware Optimized  : {tot_final:,} (saved {tot_orig - tot_final:,} across {puz_imp} puzzles)")
-    print(f"Exported: {out_path}")
-
+    print(f"Exported: {args.output}")
