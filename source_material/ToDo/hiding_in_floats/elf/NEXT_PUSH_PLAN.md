@@ -50,8 +50,8 @@ The full Phase 19 script, JSON trace, candidate CSV, execution log, and findings
 Broad cap-32 spill harvesting is now nearly exhausted. The fresh 180,965 profile, followed by Phase 18 and Phase 19 results, identifies the following priority rows:
 
 1. `scored_0780` — 448 instructions, gap 140
-2. `scored_0844` — 436 instructions, gap 133
-3. `scored_0312` — 425 instructions, gap 126
+2. `scored_0844` — 434 instructions, gap 131
+3. `scored_0312` — 423 instructions, gap 124
 4. `scored_0974` — 388 instructions, gap 105
 5. `scored_0610` — 391 instructions, gap 67
 6. `scored_0258` — 390 instructions, gap 66
@@ -62,12 +62,46 @@ Broad cap-32 spill harvesting is now nearly exhausted. The fresh 180,965 profile
 The next pilot should be small and diagnostic rather than a full-corpus rewrite:
 
 - inspect target cones and live-out obligations for the top three rows;
-- continue the three-step search using diversity-aware route families rather than only the first deterministic routes;
+- continue the three-step search using the explicit route-family partition below rather than only the first deterministic routes;
 - test one-hop and two-hop alternatives using only available values and legal scratch registers;
 - evaluate every mutation through all supported schedules, recolouring, spill lookahead, cone cleanup, and exact validation;
 - measure scratch/lifetime blockers for the saturated `scored_0780` roots and keep separate counts for candidate scarcity, physical-register blocking, and schedule saturation;
 
 The purpose is to determine whether the remaining wall is caused primarily by producer-cone shape, physical-register lifetime pressure, target ordering, or an insufficient mutation vocabulary. Do not promote a pilot merely because it improves an isolated row; merge only strict per-row wins against the current `submission.csv` at 180,961.
+
+### Phase 20 route-family definition and sampling contract
+
+Every generated route must be assigned a deterministic family key with these dimensions:
+
+1. `operation_signature`: ordered operations, for example `"*->*->*"`, `"+->-->/"`, or `"/->+->*"`.
+2. `orientation_signature`: for each operation, whether the synthesized intermediate is the left or right operand, for example `"LRR"`.
+3. `source_register_pair`: the ordered pair of source registers used by the first one-step producer; use the sorted pair only as an additional canonical grouping field, not as a replacement for the ordered pair.
+4. `intermediate_magnitude_band`: `"small"` for values up to 1,000, `"medium"` for 1,001 through 10^9, and `"large"` above 10^9, always using absolute exact integer values.
+5. `intermediate_reuse_pattern`: `"fresh-fresh"`, `"fresh-existing"`, or `"existing-existing"`, describing whether each later operation consumes a newly synthesized intermediate or a value already live at the root.
+
+The pilot must enumerate all available route families before evaluation, then select a deterministic quota per family (default: at most 8 candidates per family per root, with a global cap of 400 evaluated candidates per root). Selection is by canonical route key, not discovery order. The JSON must record total family counts, evaluated family counts, quota, global cap, and whether any family was truncated.
+
+### Phase 20 scratch/lifetime failure certificate
+
+Every evaluated candidate must include the following structured fields in the Phase 20 JSON result, validated by `/home/ubuntu/elf-phase20-results/validate_phase20_schema.py` against `/home/ubuntu/elf-phase20-results/phase20_pilot_schema.json`:
+
+- `route_family`: all five family dimensions above plus a canonical `key`;
+- `scratch_analysis`: `available_dead_scratch_count`, `dead_scratch_registers`, `chosen_scratch_register`, `operand_conflict_registers`, `live_out_conflict_registers`, `live_interval_overlap_count`, `live_interval_overlap_span`, and `blocking_registers`;
+- `raw_status`: `accepted_raw`, `no_legal_scratch`, `mutation_invalid`, or `candidate_scarcity`;
+- `pipeline`: one record for each tested schedule mode with recolouring status, recoloured length, lookahead events, final length, and validity;
+- `failure_classification`: exactly one of `productive`, `candidate_scarcity`, `scratch_lifetime_blocked`, `schedule_saturated`, or `mutation_invalid`;
+- `failure_evidence`: a short machine-readable reason code and explanatory text;
+- `accepted_global`: whether the candidate strictly shortened the current canonical row.
+
+The schema validator must run before interpreting results:
+
+```bash
+python3 /home/ubuntu/elf-phase20-results/validate_phase20_schema.py \
+  --schema /home/ubuntu/elf-phase20-results/phase20_pilot_schema.json \
+  --result /home/ubuntu/elf-phase20-results/phase20_result.json
+```
+
+The failure certificate is incomplete if it reports only a final instruction length. It must preserve enough evidence to distinguish no generated route, no legal scratch, liveness/physical-register blocking, and a valid route that every schedule returns to the same length.
 
 ## Research priorities after the first pilot
 
@@ -99,6 +133,7 @@ Keep experiments outside the repository unless deliberately promoted. Current ph
 - `/home/ubuntu/elf-phase16-results/`
 - `/home/ubuntu/elf-phase18-results/`
 - `/home/ubuntu/elf-phase19-results/`
+- `/home/ubuntu/elf-phase20-results/`
 
 Each pilot should leave behind, at minimum:
 
