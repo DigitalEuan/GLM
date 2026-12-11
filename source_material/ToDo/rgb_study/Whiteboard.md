@@ -2,7 +2,9 @@
 
 ## Project position
 
-CubeCode RGB is an experimental structured address-prediction system. It studies whether exact relationships between RGB colour, causal spatial context, local shape, and sparse 3D colour-space position can produce useful candidate lists for image prediction.
+CubeCode RGB is an experimental exact working space for data storage, addressing, retrieval, and analysis. It uses a 256 × 256 × 256 RGB address space and attaches explicit relations for proximity, position, shape, context, and observed history.
+
+The image address-prediction system is the first working function built on that space. Images are the current real-data test environment because they exercise colour, position, repetition, edges, texture, and large address populations. The predictor is a measurement instrument for the working space, not the complete definition of the project.
 
 The system is being developed as an inspect-plan-build-test loop. It is not being presented as a universal image codec or a general law of coding.
 
@@ -21,6 +23,12 @@ The system is being developed as an inspect-plan-build-test loop. It is not bein
 - The repository copy passed exact round-trip and same-image relation-path validation.
 
 ## Development steps completed
+
+### 0. Redefine the project around the working space
+
+Separate the project aim from its first application. The aim is an exact RGB space that supports storage, addressing, retrieval, and analysis. Image prediction is the first validated function used to test the usefulness and cost of the space.
+
+Acceptance result: the README and this whiteboard now describe the working space as the primary object and the image system as its current application.
 
 ### 1. Establish the exact RGB oracle
 
@@ -143,7 +151,9 @@ A new default may move from `working/` to `scripts/` only when all of the follow
 4. How much of the remaining runtime is sorting, set gathering, shell traversal, tuple lookup, or policy overhead?
 5. Does a different RGB bin width improve the address structure enough to justify its query and memory cost?
 6. Can shape and sparse relations improve prediction without prematurely displacing the strongest RGB candidates?
+7. Which non-image data structures can be represented usefully in the same exact RGB working space?
+8. What retrieval and analysis operations should be first-class functions independent of image prediction?
 
 ## Working rule
 
-The project keeps the exact oracle, experiments, measurements, and deployment code visible together. A faster run is useful only when the decoded pixels and deterministic records remain the same.
+The project keeps the exact address rules, relation structures, experiments, measurements, and deployment code visible together. A faster run is useful only when the validated data operation remains exact. Image round-trip is the current application gate; future storage and analysis functions need their own exact invariants.

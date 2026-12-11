@@ -1,12 +1,16 @@
-# CubeCode RGB study
+# CubeCode RGB working space
 
-CubeCode RGB is an experimental structured address-prediction system for images. It learns deterministic relationships between observed colours, spatial context, local shape, and sparse 3D colour-space positions. For each held-out pixel, it builds an ordered candidate list. The encoder stores either a bounded rank into that list or an exact literal when the target is absent.
+CubeCode RGB is an experimental exact working space for storing, addressing, retrieving, and analysing data through a structured 24-bit RGB space. It treats colour values as exact addresses and attaches relations for proximity, position, local shape, context, and observed data history.
+
+The current image address-prediction system is a working function of that space. It is the first real application used to test whether the addresses and relations are useful. Image prediction is therefore a measurement and development path, not the whole purpose of the system.
 
 This folder records a working research system. It is not presented as a general-purpose image codec, a universal coding law, or a claim that the current policy improves compression on all images.
 
 ## What it is
 
-The system treats a packed 24-bit RGB colour as an exact address in a 256 × 256 × 256 colour space. The current fallback policy combines four sources in a fixed order:
+The core object is a 256 × 256 × 256 exact RGB working space. A packed 24-bit colour is an address in that space. The system can organise observed values into an atlas, RGB bins, Chebyshev shells, spatial cells, shape signatures, and causal relation histories.
+
+The current image function queries that space to construct an ordered candidate list. Its fallback policy combines four sources in a fixed order:
 
 ```text
 RGB proximity candidates [224]
@@ -15,20 +19,22 @@ sparse-position candidates [16]
 atlas fill to a maximum of 256 candidates
 ```
 
-RGB candidates are gathered from exact width-4 RGB bins. The promoted implementation adds an LRU cache of populated Chebyshev shells around RGB bin centres. It precomputes `(R, G, B)` tuples for the observed palette, then retains exact squared-distance ordering and packed-value tie-breaking.
+RGB candidates are gathered from exact width-4 RGB bins. The promoted implementation adds an LRU cache of populated Chebyshev shells around RGB bin centres. It precomputes `(R, G, B)` tuples for the observed palette, then retains exact squared-distance ordering and packed-value tie-breaking. These are working-space operations that the image function currently exercises.
 
 ## Why it exists
 
-The study tests whether image prediction improves when colour, position, and local structure are treated as linked exact relations rather than as an undifferentiated palette scan. The immediate engineering problem is practical: the RGB fallback was the dominant runtime bottleneck in Phase 5, so the work measures which exact caches and candidate-selection strategies reduce time without changing the encoded result.
+The aim is to build a usable RGB working space in which data can be stored and examined through exact addresses and explicit relations. The space should make it possible to ask which values are near one another, which values recur in a context, which spatial or shape relations are stable, and how much computation each relation requires.
 
-The research aim is to learn which structured relations are useful, where they fail, and what computational cost they impose. Exact equality and round-trip checks are part of the experiment. A speedup is not accepted if it changes candidate order, rank records, literals, relation-path behaviour, or decoded pixels.
+Images provide a rich real-data test because they combine colour, position, repetition, edges, texture, and large address populations. The current predictor tests whether those structures can support exact retrieval of the next observed value. Its runtime bottleneck also gives the working-space design a concrete engineering target.
+
+Exact equality and round-trip checks are part of the experiment. A speedup is not accepted if it changes candidate order, rank records, literals, relation-path behaviour, or decoded pixels.
 
 ## How it works
 
-1. A real RGB image is resized to the test width and split causally into training and held-out rows.
-2. The training half builds the palette, RGB bins, spatial index, and local-shape statistics.
-3. The held-out stream is traversed causally. Each target receives an ordered candidate list from the relation level or the RGB/shape/sparse fallback.
-4. The encoder writes a rank when the target is present and an exact packed RGB literal otherwise.
+1. Real data supplies exact packed RGB values and the observed address population.
+2. The system builds the working structures: atlas, RGB bins, shells, spatial cells, shape signatures, and causal relation histories.
+3. A query combines relevant relations into an ordered set of exact candidate addresses.
+4. The current image function traverses pixels causally and uses the candidate addresses to store either a bounded rank or an exact literal.
 5. The decoder reconstructs the same stream using the same causal state.
 6. The deployment entry point runs an unoptimized same-image reference pass and validates the promoted pass before writing its JSON artifact.
 
