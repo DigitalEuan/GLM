@@ -132,6 +132,32 @@ The runner records numerator, denominator, and maximum bit lengths separately.
 Its E5b output measures exact-state cost; certification metrics are explicitly
 marked as not measured rather than being inferred from cost.
 
+The Phase 5 demonstration runner presents concrete inputs, exact results,
+independent truth checks, and evidence:
+
+```
+PYTHONPATH=. python -m pirg_lattice.demonstration_test
+PYTHONPATH=. python -m pirg_lattice.demonstration_test \
+  --replay pirg_lattice/results/generated/phase5_demonstrations.json
+```
+
+It covers sub-float boundary decisions, an honest `inconclusive` result,
+terminating and repeating radix orbits, positive and negative reconstruction,
+defined and undefined anchors, and both E5b cost cases. Floats are used only
+in the explicitly labelled adversarial baseline.
+
+Phase 6 recovery and exact finite proof obligations are documented in
+`spec/PHASE6_FORMAL_CHECKS.md`. Run the checks from the package-parent
+directory with:
+
+```
+PYTHONPATH=. python -m formal_checks
+```
+
+This command checks only definitions present in the checkout. It does not
+claim universal formal proofs and does not recreate the missing T2 or C1–C4
+specifications.
+
 The active development plan and verification state are recorded in
 `WHITEBOARD.md`.
 

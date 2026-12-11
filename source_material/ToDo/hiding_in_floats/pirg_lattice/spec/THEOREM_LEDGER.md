@@ -22,6 +22,20 @@ Statuses follow the draft. Validated here = executable check run in this repo.
 - This pilot measures exact-state cost only. It does not measure certificate
   soundness or certification yield, and no such claim is entered in the ledger.
 
+## Phase-6 recovery and formal checks
+
+- Recovery audit: the original T2 rewrite operators, diamond generator, and
+  authoritative C1–C4 draft were not found in the project, parent-study, or
+  relevant tracked source paths. T2 therefore remains BLOCKED and C1–C4
+  remain PROVISIONAL.
+- No Lean, Coq, or Isabelle executable is installed in this environment.
+- Exact finite proof obligations for definitions that are present passed in
+  `formal_checks.py`: 4,128 reductions, 1,176 brackets, 3,528 decisions,
+  1,960 reconstructions, 4,224 fibre cases, 768 defined anchors, and 132
+  undefined split-prime anchor cases.
+- These are finite executable checks, not universal formal proofs. They do not
+  replace the missing T2 or C1–C4 definitions.
+
 ## E5 prereg summary
 0 wrong certificates vs 30 wrong f64 verdicts on the 100-case slice (f64 wrong cases are
 exactly those with delta below f64 resolution, rounded onto the threshold).

@@ -20,10 +20,10 @@ Build and validate exact-rational and integer machinery for discrete numerical d
 ## Current baseline
 
 - Python application test: **26/26 groups pass**.
-- Repository checkout: `main` at commit `22576b4`.
+- Repository checkout: `main` at commit `ff7548f` before the current Phase 5 changes.
 - Python package invocation requires the package parent directory on `PYTHONPATH`.
 - Independent JavaScript check: **passes** after replacing the broken modular inverse and truncating round-trip example.
-- The GitHub repository remains unchanged; Phase 1 edits exist only in this isolated working copy.
+- The Phase 1–4 snapshot is saved on GitHub at commit `ff7548f`; current Phase 5 edits remain in this isolated working copy until review.
 
 ## Development phases
 
@@ -86,7 +86,7 @@ Pilot acceptance criteria:
 
 ### Phase 5 — Demonstration and adversarial tests
 
-Status: **planned; next review gate**
+Status: **complete; awaiting Euan review**
 
 The next phase will turn the current invariant checks into small, readable
 tests that show the protocol operating on concrete inputs. Each case will
@@ -109,23 +109,49 @@ Planned test cases:
 
 Acceptance criteria:
 
-- [ ] Demonstration tests are deterministic and runnable with one documented command.
-- [ ] Every case displays exact input, result, and independently checked truth.
-- [ ] At least one certificate, one honest `inconclusive`, and one honest
+- [x] Demonstration tests are deterministic and runnable with one documented command.
+- [x] Every case displays exact input, result, and independently checked truth.
+- [x] At least one certificate, one honest `inconclusive`, and one honest
   undefined operation are visible in the output.
-- [ ] The tests include an adversarial float comparison without using floats
+- [x] The tests include an adversarial float comparison without using floats
   in the exact decision path.
-- [ ] Generated demonstration data remains available under `results/generated/`.
+- [x] Generated demonstration data remains available under `results/generated/`.
 
 ### Phase 6 — Missing-definition recovery and formal checks
 
-Status: **planned; blocked where source definitions are absent**
+Status: **complete; awaiting Euan review**
 
 Recover the original T2 rewrite operators and C1–C4 draft if they are
 available in the parent study or Git history. If recovered, implement the
 actual diamond regression and replace the provisional conjecture mapping with
 the original statements. If they are not recovered, keep the blockers explicit
 and add formal proofs only for the definitions that are present.
+
+Phase 6 results:
+
+- [x] Searched the isolated project, parent exact-arithmetic study, and
+  relevant tracked remote paths for the original T2 and C1–C4 definitions.
+- [x] Confirmed that the original T2 rewrite operators and diamond generator
+  remain absent.
+- [x] Confirmed that the authoritative C1–C4 draft remains absent; only the
+  provisional mapping and falsifiers are available.
+- [x] Added exact finite proof obligations for implemented definitions.
+- [x] Recorded the absence of a Lean, Coq, or Isabelle executable.
+- [x] Documented the formal-check scope and non-claims in
+  `spec/PHASE6_FORMAL_CHECKS.md`.
+
+Finite exact-check evidence:
+
+- 4,128 reductions;
+- 1,176 Farey brackets;
+- 3,528 decision cases;
+- 1,960 reconstructions;
+- 4,224 radix/orbit cases;
+- 768 defined anchors and 132 undefined split-prime anchors.
+
+These are executable finite proof obligations for present definitions. They
+are not universal formal proofs and do not replace the missing T2 or C1–C4
+specifications.
 
 ### Phase 7 — Research deliverable
 
@@ -161,6 +187,9 @@ Prepare the why/how/results paper in Overleaf-ready form, with explicit limits a
 | F14 | E5b pilot measures exact-state cost only | confirmed | output metadata marks certification measurements as not measured |
 | F15 | Existing tests verify invariants but do not yet present a compact user-facing demonstration matrix | confirmed | `app_test.py` passes 26/26 groups but mixes many cases and does not print truth/certificate evidence together |
 | F16 | The most useful next development is an adversarial demonstration phase | planned | exact-vs-float boundary, inconclusive cap, residue reconstruction, anchor honesty, and E5b cost cases |
+| F17 | Demonstration runner covers all planned Phase 5 evidence classes | confirmed | 11 deterministic cases; certificates, inconclusive, undefined anchor, float collapse, radix, reconstruction, and E5b output |
+| F18 | Original T2 and authoritative C1–C4 definitions were not recovered | confirmed blocker | bounded source audit across project, parent study, and relevant tracked remote paths |
+| F19 | Present exact-rational contracts pass finite exact proof obligations | confirmed | `formal_checks.py`; 15,916 finite observations reported in `spec/PHASE6_FORMAL_CHECKS.md` |
 
 ## Review gates
 
@@ -169,6 +198,7 @@ Prepare the why/how/results paper in Overleaf-ready form, with explicit limits a
 - **Phase 3 review:** before any large experiment battery is run.
 - **Phase 4 review:** before interpreting new numerical results.
 - **Final specification review:** re-read README, preregistration, theorem ledger, and this whiteboard before delivery.
+- **Phase 6 review:** after the recovery audit, finite exact checks, and explicit non-claims are complete.
 
 ## Change log
 
@@ -185,3 +215,5 @@ Prepare the why/how/results paper in Overleaf-ready form, with explicit limits a
 - 2026-12-11: E5b outputs regenerated after replacing ambiguous `bits_at_cap` with numerator, denominator, and maximum bit lengths; replay passed for both six-row batteries.
 - 2026-12-11: E5b cost measurements were explicitly separated from certification measurements; Phase 4 pilot acceptance criteria passed and review gate opened.
 - 2026-12-11: Euan authorised uploading the isolated snapshot; post-Phase-4 review identified a demonstration/adversarial test phase as the next development target.
+- 2026-12-11: Phase 5 demonstration runner implemented; 11 cases passed and replayed from `results/generated/phase5_demonstrations.json`.
+- 2026-12-11: Phase 6 recovery audit completed; missing T2/C1–C4 definitions were not found; exact finite proof obligations passed and formal scope was documented.
