@@ -1,0 +1,2089 @@
+{
+  "format": "C3R5-RGB-SHELL-TOPK-BENCHMARK-JSON",
+  "method": {
+    "reference": "tct_phase5_rgb_bins.rgb_bin_candidates",
+    "variant1": {
+      "variant": "variant1_shell_cache",
+      "shell_cache": "enabled, keyed by (center_bin,radius)",
+      "selection": "full sort by (squared_rgb_distance,packed_value)"
+    },
+    "variant2": {
+      "variant": "variant2_bounded_topk",
+      "shell_cache": "disabled",
+      "selection": "heapq.nsmallest(256) by (squared_rgb_distance,packed_value)"
+    },
+    "sparse_backend": "packed_rgb_baseline",
+    "full_policy_timed": true
+  },
+  "cases": [
+    {
+      "source": "/home/ubuntu/upload/search_images/OtObEIWao1i0.png",
+      "source_sha256": "9f43ff5ac27c0c4225000a00850ccd5675e61528f7bd8a2576784dc6a3d56c83",
+      "sample": {
+        "width": 256,
+        "height": 256,
+        "pixels": 65536,
+        "palette_size": 2102,
+        "test_pixels": 32768
+      },
+      "parameters": {
+        "shell_budget": 2,
+        "rgb_bin_width": 4,
+        "max_candidates": 256
+      },
+      "runs": [
+        {
+          "variant": "reference",
+          "record_sha256": "205f2eb74123c7f72f2e44544c1d3c9ad5f8667c45c02ff7fde9c14337d88e2b",
+          "metrics": {
+            "test_pixels": 32768,
+            "rank_records": 29342,
+            "literal_records": 3426,
+            "rank_coverage": {
+              "numerator": 14671,
+              "denominator": 16384
+            },
+            "literal_fraction": {
+              "numerator": 1713,
+              "denominator": 16384
+            },
+            "weighted_mean_rank": {
+              "numerator": 134945,
+              "denominator": 29342
+            },
+            "maximum_rank": 256,
+            "rank_histogram": {
+              "1": 24675,
+              "2": 1027,
+              "3": 546,
+              "4": 503,
+              "5": 386,
+              "6": 288,
+              "7": 109,
+              "8": 117,
+              "9": 91,
+              "10": 71,
+              "11": 123,
+              "12": 75,
+              "13": 52,
+              "14": 105,
+              "15": 22,
+              "16": 48,
+              "17": 56,
+              "18": 31,
+              "19": 23,
+              "20": 21,
+              "21": 53,
+              "22": 26,
+              "23": 24,
+              "24": 13,
+              "25": 8,
+              "26": 33,
+              "27": 34,
+              "28": 4,
+              "29": 16,
+              "30": 2,
+              "31": 4,
+              "32": 28,
+              "33": 16,
+              "34": 12,
+              "35": 6,
+              "36": 8,
+              "37": 14,
+              "38": 5,
+              "39": 7,
+              "40": 3,
+              "41": 6,
+              "42": 8,
+              "43": 5,
+              "44": 3,
+              "45": 5,
+              "46": 6,
+              "47": 1,
+              "48": 5,
+              "49": 3,
+              "50": 7,
+              "51": 6,
+              "52": 2,
+              "53": 6,
+              "54": 2,
+              "55": 1,
+              "56": 6,
+              "57": 5,
+              "58": 29,
+              "59": 72,
+              "61": 1,
+              "62": 4,
+              "63": 8,
+              "64": 3,
+              "65": 7,
+              "66": 4,
+              "67": 1,
+              "68": 4,
+              "69": 3,
+              "70": 4,
+              "71": 3,
+              "72": 4,
+              "73": 1,
+              "74": 2,
+              "76": 1,
+              "77": 2,
+              "78": 4,
+              "79": 3,
+              "80": 1,
+              "81": 7,
+              "82": 2,
+              "83": 4,
+              "85": 3,
+              "86": 9,
+              "87": 3,
+              "88": 2,
+              "89": 2,
+              "90": 4,
+              "91": 6,
+              "92": 5,
+              "93": 2,
+              "94": 1,
+              "95": 2,
+              "96": 3,
+              "98": 1,
+              "99": 3,
+              "100": 2,
+              "101": 4,
+              "102": 2,
+              "103": 6,
+              "104": 4,
+              "105": 2,
+              "106": 3,
+              "107": 4,
+              "108": 3,
+              "109": 1,
+              "111": 3,
+              "112": 3,
+              "113": 3,
+              "114": 6,
+              "115": 2,
+              "117": 3,
+              "118": 1,
+              "119": 3,
+              "120": 2,
+              "121": 6,
+              "122": 1,
+              "123": 3,
+              "124": 4,
+              "125": 2,
+              "126": 3,
+              "127": 1,
+              "128": 2,
+              "129": 1,
+              "130": 3,
+              "131": 3,
+              "132": 2,
+              "135": 3,
+              "136": 2,
+              "137": 2,
+              "138": 1,
+              "139": 2,
+              "141": 3,
+              "142": 8,
+              "143": 1,
+              "144": 3,
+              "145": 5,
+              "146": 3,
+              "147": 4,
+              "148": 3,
+              "149": 7,
+              "151": 4,
+              "152": 1,
+              "153": 4,
+              "154": 2,
+              "155": 1,
+              "156": 3,
+              "157": 2,
+              "158": 1,
+              "159": 2,
+              "160": 1,
+              "162": 2,
+              "163": 3,
+              "164": 4,
+              "165": 2,
+              "166": 3,
+              "167": 2,
+              "168": 2,
+              "169": 3,
+              "170": 3,
+              "171": 7,
+              "172": 2,
+              "173": 2,
+              "174": 4,
+              "175": 4,
+              "176": 1,
+              "177": 1,
+              "179": 3,
+              "180": 3,
+              "181": 2,
+              "182": 4,
+              "183": 1,
+              "184": 1,
+              "185": 1,
+              "186": 5,
+              "187": 2,
+              "188": 1,
+              "189": 2,
+              "190": 2,
+              "191": 2,
+              "192": 1,
+              "193": 3,
+              "194": 2,
+              "195": 4,
+              "196": 2,
+              "197": 2,
+              "198": 1,
+              "199": 1,
+              "200": 2,
+              "201": 1,
+              "202": 2,
+              "203": 1,
+              "204": 2,
+              "205": 2,
+              "206": 2,
+              "207": 1,
+              "208": 5,
+              "209": 4,
+              "210": 1,
+              "211": 1,
+              "212": 1,
+              "214": 1,
+              "215": 2,
+              "216": 1,
+              "217": 2,
+              "218": 1,
+              "219": 1,
+              "220": 2,
+              "221": 3,
+              "222": 6,
+              "223": 2,
+              "225": 7,
+              "226": 8,
+              "227": 7,
+              "228": 2,
+              "229": 1,
+              "230": 1,
+              "232": 3,
+              "233": 1,
+              "234": 1,
+              "235": 1,
+              "236": 2,
+              "237": 2,
+              "238": 3,
+              "239": 4,
+              "240": 1,
+              "241": 1,
+              "242": 1,
+              "243": 1,
+              "244": 1,
+              "245": 1,
+              "246": 2,
+              "247": 1,
+              "248": 3,
+              "249": 1,
+              "250": 3,
+              "251": 2,
+              "253": 2,
+              "254": 1,
+              "255": 3,
+              "256": 1
+            },
+            "backoff_level_usage": {
+              "exact_source_exact_context": 27637,
+              "exact_source_sparse_context": 487,
+              "neighbourhood_prior": 579,
+              "rgb224_shape16_sparse16_fallback": 357,
+              "sparse_source": 1199,
+              "sparse_source_residual_context": 2009,
+              "sparse_source_sparse_context": 500
+            },
+            "family_usage": {
+              "atlas": 8725,
+              "relation": 8297216,
+              "rgb": 79968,
+              "shape": 2699
+            },
+            "relation_supported_states": 32411,
+            "fallback_cache_entries": 230,
+            "rgb_query_stats": {
+              "queries": 178,
+              "certified_queries": 178,
+              "populated_bins_visited": 26983,
+              "max_shell_radius": 25
+            },
+            "sparse_query_stats": {
+              "queries": 178,
+              "cache_hits": 52,
+              "populated_cells_visited": 2635,
+              "candidate_entries_seen": 18456,
+              "bounded_queries": 178,
+              "exhaustive_queries": 0,
+              "maximum_shell_radius": 2
+            },
+            "shape_training_edges": 65152,
+            "shape_signatures": 1023,
+            "fallback_diagnostics_sample": [
+              {
+                "relation_supported": false,
+                "shape_signature": [
+                  141,
+                  8192,
+                  4,
+                  1,
+                  3,
+                  2,
+                  0,
+                  0
+                ],
+                "family_counts": {
+                  "rgb": 224,
+                  "shape": 3,
+                  "sparse": 16,
+                  "merged": 256
+                },
+                "family_selected": {
+                  "rgb": 224,
+                  "shape": 3,
+                  "atlas": 29
+                },
+                "spatial_query": {
+                  "source": 14193040,
+                  "source_site": [
+                    108,
+                    72,
+                    72
+                  ],
+                  "center_cell": [
+                    27,
+                    18,
+                    18
+                  ],
+                  "shell_radius": 2,
+                  "maximum_radius": 27,
+                  "populated_cells_visited": 12,
+                  "candidate_entries_seen": 50,
+                  "unique_candidates": 50,
+                  "returned_candidates": 16,
+                  "certified": false
+                }
+              },
+              {
+                "relation_supported": false,
+                "shape_signature": [
+                  129,
+                  8192,
+                  2,
+                  2,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "family_counts": {
+                  "rgb": 224,
+                  "shape": 16,
+                  "sparse": 16,
+                  "merged": 256
+                },
+                "family_selected": {
+                  "rgb": 224,
+                  "shape": 6,
+                  "atlas": 26
+                },
+                "spatial_query": {
+                  "source": 134156,
+                  "source_site": [
+                    1,
+                    6,
+                    6
+                  ],
+                  "center_cell": [
+                    0,
+                    1,
+                    1
+                  ],
+                  "shell_radius": 2,
+                  "maximum_radius": 31,
+                  "populated_cells_visited": 8,
+                  "candidate_entries_seen": 96,
+                  "unique_candidates": 96,
+                  "returned_candidates": 16,
+                  "certified": false
+                }
+              },
+              {
+                "relation_supported": false,
+                "shape_signature": [
+                  137,
+                  8192,
+                  3,
+                  2,
+                  1,
+                  1,
+                  0,
+                  0
+                ],
+                "family_counts": {
+                  "rgb": 224,
+                  "shape": 16,
+                  "sparse": 16,
+                  "merged": 256
+                },
+                "family_selected": {
+                  "rgb": 224,
+                  "shape": 15,
+                  "atlas": 17
+                },
+                "spatial_query": {
+                  "source": 15651024,
+                  "source_site": [
+                    119,
+                    104,
+                    104
+                  ],
+                  "center_cell": [
+                    29,
+                    26,
+                    26
+                  ],
+                  "shell_radius": 2,
+                  "maximum_radius": 29,
+                  "populated_cells_visited": 20,
+                  "candidate_entries_seen": 139,
+                  "unique_candidates": 139,
+                  "returned_candidates": 16,
+                  "certified": false
+                }
+              },
+              {
+                "relation_supported": false,
+                "shape_signature": [
+                  192,
+                  8192,
+                  2,
+                  1,
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                "family_counts": {
+                  "rgb": 224,
+                  "shape": 11,
+                  "sparse": 16,
+                  "merged": 256
+                },
+                "family_selected": {
+                  "rgb": 224,
+                  "shape": 10,
+                  "atlas": 22
+                },
+                "spatial_query": {
+                  "source": 13463406,
+                  "source_site": [
+                    102,
+                    55,
+                    55
+                  ],
+                  "center_cell": [
+                    25,
+                    13,
+                    13
+                  ],
+                  "shell_radius": 2,
+                  "maximum_radius": 25,
+                  "populated_cells_visited": 14,
+                  "candidate_entries_seen": 59,
+                  "unique_candidates": 59,
+                  "returned_candidates": 16,
+                  "certified": false
+                }
+              },
+              {
+                "relation_supported": false,
+                "shape_signature": [
+                  25,
+                  8192,
+                  3,
+                  2,
+                  1,
+                  1,
+                  0,
+                  0
+                ],
+                "family_counts": {
+                  "rgb": 224,
+                  "shape": 16,
+                  "sparse": 16,
+                  "merged": 256
+                },
+                "family_selected": {
+                  "rgb": 224,
+                  "shape": 14,
+                  "atlas": 18
+                },
+                "spatial_query": {
+                  "source": 12848397,
+                  "source_site": [
+                    98,
+                    6,
+                    6
+                  ],
+                  "center_cell": [
+                    24,
+                    1,
+                    1
+                  ],
+                  "shell_radius": 2,
+                  "maximum_radius": 30,
+                  "populated_cells_visited": 18,
+                  "candidate_entries_seen": 81,
+                  "unique_candidates": 81,
+                  "returned_candidates": 16,
+                  "certified": false
+                }
+              },
+              {
+                "relation_supported": false,
+                "shape_signature": [
+                  225,
+                  8192,
+                  4,
+                  2,
+                  2,
+                  3,
+                  0,
+                  0
+                ],
+                "family_counts": {
+                  "rgb": 224,
+                  "shape": 1,
+                  "sparse": 16,
+                  "merged": 256
+                },
+                "family_selected": {
+                  "rgb": 224,
+                  "shape": 1,
+                  "atlas": 31
+                },
+                "spatial_query": {
+                  "source": 11741480,
+                  "source_site": [
+                    89,
+                    20,
+                    20
+                  ],
+                  "center_cell": [
+                    22,
+                    5,
+                    5
+                  ],
+                  "shell_radius": 2,
+                  "maximum_radius": 26,
+                  "populated_cells_visited": 16,
+                  "candidate_entries_seen": 209,
+                  "unique_candidates": 209,
+                  "returned_candidates": 16,
+                  "certified": false
+                }
+              },
+              {
+                "relation_supported": false,
+                "shape_signature": [
+                  160,
+                  8192,
+                  2,
+                  1,
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                "family_counts": {
+                  "rgb": 224,
+                  "shape": 5,
+                  "sparse": 16,
+                  "merged": 256
+                },
+                "family_selected": {
+                  "rgb": 224,
+                  "shape": 3,
+                  "atlas": 29
+                },
+                "spatial_query": {
+                  "source": 13066335,
+                  "source_site": [
+                    99,
+                    48,
+                    47
+                  ],
+                  "center_cell": [
+                    24,
+                    12,
+                    11
+                  ],
+                  "shell_radius": 2,
+                  "maximum_radius": 24,
+                  "populated_cells_visited": 19,
+                  "candidate_entries_seen": 69,
+                  "unique_candidates": 69,
+                  "returned_candidates": 16,
+                  "certified": false
+                }
+              },
+              {
+                "relation_supported": false,
+                "shape_signature": [
+                  136,
+                  8192,
+                  2,
+                  1,
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                "family_counts": {
+                  "rgb": 224,
+                  "shape": 16,
+                  "sparse": 16,
+                  "merged": 256
+                },
+                "family_selected": {
+                  "rgb": 224,
+                  "shape": 16,
+                  "atlas": 16
+                },
+                "spatial_query": {
+                  "source": 13132127,
+                  "source_site": [
+                    100,
+                    48,
+                    47
+                  ],
+                  "center_cell": [
+                    25,
+                    12,
+                    11
+                  ],
+                  "shell_radius": 2,
+                  "maximum_radius": 25,
+                  "populated_cells_visited": 13,
+                  "candidate_entries_seen": 47,
+                  "unique_candidates": 47,
+                  "returned_candidates": 16,
+                  "certified": false
+                }
+              }
+            ],
+            "exact_roundtrip": true
+          },
+          "wall_seconds": 7.556474518998584,
+          "user_seconds": 7.553999,
+          "system_seconds": 0.0,
+          "peak_rss_kib": 88044,
+          "rgb_query_stats": {
+            "queries": 178,
+            "certified_queries": 178,
+            "populated_bins_visited": 26983,
+            "max_shell_radius": 25
+          },
+          "rgb_variant_stats": {
+            "shell_requests": 0,
+            "shell_cache_hits": 0,
+            "shell_cache_entries": 0,
+            "shell_values_materialized": 0,
+            "bounded_selection_calls": 0,
+            "bounded_selection_input_values": 0,
+            "full_sort_calls": 0,
+            "full_sort_input_values": 0,
+            "key_evaluations": 0
+          },
+          "shell_cache_entries": 0,
+          "shell_cache_value_references": 0
+        },
+        {
+          "variant": "variant1_shell_cache",
+          "record_sha256": "205f2eb74123c7f72f2e44544c1d3c9ad5f8667c45c02ff7fde9c14337d88e2b",
+          "metrics": {
+            "test_pixels": 32768,
+            "rank_records": 29342,
+            "literal_records": 3426,
+            "rank_coverage": {
+              "numerator": 14671,
+              "denominator": 16384
+            },
+            "literal_fraction": {
+              "numerator": 1713,
+              "denominator": 16384
+            },
+            "weighted_mean_rank": {
+              "numerator": 134945,
+              "denominator": 29342
+            },
+            "maximum_rank": 256,
+            "rank_histogram": {
+              "1": 24675,
+              "2": 1027,
+              "3": 546,
+              "4": 503,
+              "5": 386,
+              "6": 288,
+              "7": 109,
+              "8": 117,
+              "9": 91,
+              "10": 71,
+              "11": 123,
+              "12": 75,
+              "13": 52,
+              "14": 105,
+              "15": 22,
+              "16": 48,
+              "17": 56,
+              "18": 31,
+              "19": 23,
+              "20": 21,
+              "21": 53,
+              "22": 26,
+              "23": 24,
+              "24": 13,
+              "25": 8,
+              "26": 33,
+              "27": 34,
+              "28": 4,
+              "29": 16,
+              "30": 2,
+              "31": 4,
+              "32": 28,
+              "33": 16,
+              "34": 12,
+              "35": 6,
+              "36": 8,
+              "37": 14,
+              "38": 5,
+              "39": 7,
+              "40": 3,
+              "41": 6,
+              "42": 8,
+              "43": 5,
+              "44": 3,
+              "45": 5,
+              "46": 6,
+              "47": 1,
+              "48": 5,
+              "49": 3,
+              "50": 7,
+              "51": 6,
+              "52": 2,
+              "53": 6,
+              "54": 2,
+              "55": 1,
+              "56": 6,
+              "57": 5,
+              "58": 29,
+              "59": 72,
+              "61": 1,
+              "62": 4,
+              "63": 8,
+              "64": 3,
+              "65": 7,
+              "66": 4,
+              "67": 1,
+              "68": 4,
+              "69": 3,
+              "70": 4,
+              "71": 3,
+              "72": 4,
+              "73": 1,
+              "74": 2,
+              "76": 1,
+              "77": 2,
+              "78": 4,
+              "79": 3,
+              "80": 1,
+              "81": 7,
+              "82": 2,
+              "83": 4,
+              "85": 3,
+              "86": 9,
+              "87": 3,
+              "88": 2,
+              "89": 2,
+              "90": 4,
+              "91": 6,
+              "92": 5,
+              "93": 2,
+              "94": 1,
+              "95": 2,
+              "96": 3,
+              "98": 1,
+              "99": 3,
+              "100": 2,
+              "101": 4,
+              "102": 2,
+              "103": 6,
+              "104": 4,
+              "105": 2,
+              "106": 3,
+              "107": 4,
+              "108": 3,
+              "109": 1,
+              "111": 3,
+              "112": 3,
+              "113": 3,
+              "114": 6,
+              "115": 2,
+              "117": 3,
+              "118": 1,
+              "119": 3,
+              "120": 2,
+              "121": 6,
+              "122": 1,
+              "123": 3,
+              "124": 4,
+              "125": 2,
+              "126": 3,
+              "127": 1,
+              "128": 2,
+              "129": 1,
+              "130": 3,
+              "131": 3,
+              "132": 2,
+              "135": 3,
+              "136": 2,
+              "137": 2,
+              "138": 1,
+              "139": 2,
+              "141": 3,
+              "142": 8,
+              "143": 1,
+              "144": 3,
+              "145": 5,
+              "146": 3,
+              "147": 4,
+              "148": 3,
+              "149": 7,
+              "151": 4,
+              "152": 1,
+              "153": 4,
+              "154": 2,
+              "155": 1,
+              "156": 3,
+              "157": 2,
+              "158": 1,
+              "159": 2,
+              "160": 1,
+              "162": 2,
+              "163": 3,
+              "164": 4,
+              "165": 2,
+              "166": 3,
+              "167": 2,
+              "168": 2,
+              "169": 3,
+              "170": 3,
+              "171": 7,
+              "172": 2,
+              "173": 2,
+              "174": 4,
+              "175": 4,
+              "176": 1,
+              "177": 1,
+              "179": 3,
+              "180": 3,
+              "181": 2,
+              "182": 4,
+              "183": 1,
+              "184": 1,
+              "185": 1,
+              "186": 5,
+              "187": 2,
+              "188": 1,
+              "189": 2,
+              "190": 2,
+              "191": 2,
+              "192": 1,
+              "193": 3,
+              "194": 2,
+              "195": 4,
+              "196": 2,
+              "197": 2,
+              "198": 1,
+              "199": 1,
+              "200": 2,
+              "201": 1,
+              "202": 2,
+              "203": 1,
+              "204": 2,
+              "205": 2,
+              "206": 2,
+              "207": 1,
+              "208": 5,
+              "209": 4,
+              "210": 1,
+              "211": 1,
+              "212": 1,
+              "214": 1,
+              "215": 2,
+              "216": 1,
+              "217": 2,
+              "218": 1,
+              "219": 1,
+              "220": 2,
+              "221": 3,
+              "222": 6,
+              "223": 2,
+              "225": 7,
+              "226": 8,
+              "227": 7,
+              "228": 2,
+              "229": 1,
+              "230": 1,
+              "232": 3,
+              "233": 1,
+              "234": 1,
+              "235": 1,
+              "236": 2,
+              "237": 2,
+              "238": 3,
+              "239": 4,
+              "240": 1,
+              "241": 1,
+              "242": 1,
+              "243": 1,
+              "244": 1,
+              "245": 1,
+              "246": 2,
+              "247": 1,
+              "248": 3,
+              "249": 1,
+              "250": 3,
+              "251": 2,
+              "253": 2,
+              "254": 1,
+              "255": 3,
+              "256": 1
+            },
+            "backoff_level_usage": {
+              "exact_source_exact_context": 27637,
+              "exact_source_sparse_context": 487,
+              "neighbourhood_prior": 579,
+              "rgb224_shape16_sparse16_fallback": 357,
+              "sparse_source": 1199,
+              "sparse_source_residual_context": 2009,
+              "sparse_source_sparse_context": 500
+            },
+            "family_usage": {
+              "atlas": 8725,
+              "relation": 8297216,
+              "rgb": 79968,
+              "shape": 2699
+            },
+            "relation_supported_states": 32411,
+            "fallback_cache_entries": 230,
+            "rgb_query_stats": {
+              "queries": 178,
+              "certified_queries": 178,
+              "populated_bins_visited": 26983,
+              "max_shell_radius": 25
+            },
+            "sparse_query_stats": {
+              "queries": 178,
+              "cache_hits": 52,
+              "populated_cells_visited": 2635,
+              "candidate_entries_seen": 18456,
+              "bounded_queries": 178,
+              "exhaustive_queries": 0,
+              "maximum_shell_radius": 2
+            },
+            "shape_training_edges": 65152,
+            "shape_signatures": 1023,
+            "fallback_diagnostics_sample": [
+              {
+                "relation_supported": false,
+                "shape_signature": [
+                  141,
+                  8192,
+                  4,
+                  1,
+                  3,
+                  2,
+                  0,
+                  0
+                ],
+                "family_counts": {
+                  "rgb": 224,
+                  "shape": 3,
+                  "sparse": 16,
+                  "merged": 256
+                },
+                "family_selected": {
+                  "rgb": 224,
+                  "shape": 3,
+                  "atlas": 29
+                },
+                "spatial_query": {
+                  "source": 14193040,
+                  "source_site": [
+                    108,
+                    72,
+                    72
+                  ],
+                  "center_cell": [
+                    27,
+                    18,
+                    18
+                  ],
+                  "shell_radius": 2,
+                  "maximum_radius": 27,
+                  "populated_cells_visited": 12,
+                  "candidate_entries_seen": 50,
+                  "unique_candidates": 50,
+                  "returned_candidates": 16,
+                  "certified": false
+                }
+              },
+              {
+                "relation_supported": false,
+                "shape_signature": [
+                  129,
+                  8192,
+                  2,
+                  2,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "family_counts": {
+                  "rgb": 224,
+                  "shape": 16,
+                  "sparse": 16,
+                  "merged": 256
+                },
+                "family_selected": {
+                  "rgb": 224,
+                  "shape": 6,
+                  "atlas": 26
+                },
+                "spatial_query": {
+                  "source": 134156,
+                  "source_site": [
+                    1,
+                    6,
+                    6
+                  ],
+                  "center_cell": [
+                    0,
+                    1,
+                    1
+                  ],
+                  "shell_radius": 2,
+                  "maximum_radius": 31,
+                  "populated_cells_visited": 8,
+                  "candidate_entries_seen": 96,
+                  "unique_candidates": 96,
+                  "returned_candidates": 16,
+                  "certified": false
+                }
+              },
+              {
+                "relation_supported": false,
+                "shape_signature": [
+                  137,
+                  8192,
+                  3,
+                  2,
+                  1,
+                  1,
+                  0,
+                  0
+                ],
+                "family_counts": {
+                  "rgb": 224,
+                  "shape": 16,
+                  "sparse": 16,
+                  "merged": 256
+                },
+                "family_selected": {
+                  "rgb": 224,
+                  "shape": 15,
+                  "atlas": 17
+                },
+                "spatial_query": {
+                  "source": 15651024,
+                  "source_site": [
+                    119,
+                    104,
+                    104
+                  ],
+                  "center_cell": [
+                    29,
+                    26,
+                    26
+                  ],
+                  "shell_radius": 2,
+                  "maximum_radius": 29,
+                  "populated_cells_visited": 20,
+                  "candidate_entries_seen": 139,
+                  "unique_candidates": 139,
+                  "returned_candidates": 16,
+                  "certified": false
+                }
+              },
+              {
+                "relation_supported": false,
+                "shape_signature": [
+                  192,
+                  8192,
+                  2,
+                  1,
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                "family_counts": {
+                  "rgb": 224,
+                  "shape": 11,
+                  "sparse": 16,
+                  "merged": 256
+                },
+                "family_selected": {
+                  "rgb": 224,
+                  "shape": 10,
+                  "atlas": 22
+                },
+                "spatial_query": {
+                  "source": 13463406,
+                  "source_site": [
+                    102,
+                    55,
+                    55
+                  ],
+                  "center_cell": [
+                    25,
+                    13,
+                    13
+                  ],
+                  "shell_radius": 2,
+                  "maximum_radius": 25,
+                  "populated_cells_visited": 14,
+                  "candidate_entries_seen": 59,
+                  "unique_candidates": 59,
+                  "returned_candidates": 16,
+                  "certified": false
+                }
+              },
+              {
+                "relation_supported": false,
+                "shape_signature": [
+                  25,
+                  8192,
+                  3,
+                  2,
+                  1,
+                  1,
+                  0,
+                  0
+                ],
+                "family_counts": {
+                  "rgb": 224,
+                  "shape": 16,
+                  "sparse": 16,
+                  "merged": 256
+                },
+                "family_selected": {
+                  "rgb": 224,
+                  "shape": 14,
+                  "atlas": 18
+                },
+                "spatial_query": {
+                  "source": 12848397,
+                  "source_site": [
+                    98,
+                    6,
+                    6
+                  ],
+                  "center_cell": [
+                    24,
+                    1,
+                    1
+                  ],
+                  "shell_radius": 2,
+                  "maximum_radius": 30,
+                  "populated_cells_visited": 18,
+                  "candidate_entries_seen": 81,
+                  "unique_candidates": 81,
+                  "returned_candidates": 16,
+                  "certified": false
+                }
+              },
+              {
+                "relation_supported": false,
+                "shape_signature": [
+                  225,
+                  8192,
+                  4,
+                  2,
+                  2,
+                  3,
+                  0,
+                  0
+                ],
+                "family_counts": {
+                  "rgb": 224,
+                  "shape": 1,
+                  "sparse": 16,
+                  "merged": 256
+                },
+                "family_selected": {
+                  "rgb": 224,
+                  "shape": 1,
+                  "atlas": 31
+                },
+                "spatial_query": {
+                  "source": 11741480,
+                  "source_site": [
+                    89,
+                    20,
+                    20
+                  ],
+                  "center_cell": [
+                    22,
+                    5,
+                    5
+                  ],
+                  "shell_radius": 2,
+                  "maximum_radius": 26,
+                  "populated_cells_visited": 16,
+                  "candidate_entries_seen": 209,
+                  "unique_candidates": 209,
+                  "returned_candidates": 16,
+                  "certified": false
+                }
+              },
+              {
+                "relation_supported": false,
+                "shape_signature": [
+                  160,
+                  8192,
+                  2,
+                  1,
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                "family_counts": {
+                  "rgb": 224,
+                  "shape": 5,
+                  "sparse": 16,
+                  "merged": 256
+                },
+                "family_selected": {
+                  "rgb": 224,
+                  "shape": 3,
+                  "atlas": 29
+                },
+                "spatial_query": {
+                  "source": 13066335,
+                  "source_site": [
+                    99,
+                    48,
+                    47
+                  ],
+                  "center_cell": [
+                    24,
+                    12,
+                    11
+                  ],
+                  "shell_radius": 2,
+                  "maximum_radius": 24,
+                  "populated_cells_visited": 19,
+                  "candidate_entries_seen": 69,
+                  "unique_candidates": 69,
+                  "returned_candidates": 16,
+                  "certified": false
+                }
+              },
+              {
+                "relation_supported": false,
+                "shape_signature": [
+                  136,
+                  8192,
+                  2,
+                  1,
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                "family_counts": {
+                  "rgb": 224,
+                  "shape": 16,
+                  "sparse": 16,
+                  "merged": 256
+                },
+                "family_selected": {
+                  "rgb": 224,
+                  "shape": 16,
+                  "atlas": 16
+                },
+                "spatial_query": {
+                  "source": 13132127,
+                  "source_site": [
+                    100,
+                    48,
+                    47
+                  ],
+                  "center_cell": [
+                    25,
+                    12,
+                    11
+                  ],
+                  "shell_radius": 2,
+                  "maximum_radius": 25,
+                  "populated_cells_visited": 13,
+                  "candidate_entries_seen": 47,
+                  "unique_candidates": 47,
+                  "returned_candidates": 16,
+                  "certified": false
+                }
+              }
+            ],
+            "exact_roundtrip": true
+          },
+          "wall_seconds": 5.647960933001741,
+          "user_seconds": 5.645825000000002,
+          "system_seconds": 1.000000000001e-06,
+          "peak_rss_kib": 107124,
+          "rgb_query_stats": {
+            "queries": 178,
+            "certified_queries": 178,
+            "populated_bins_visited": 26983,
+            "max_shell_radius": 25
+          },
+          "rgb_variant_stats": {
+            "shell_requests": 2523,
+            "shell_cache_hits": 725,
+            "shell_cache_entries": 1798,
+            "shell_values_materialized": 59205,
+            "bounded_selection_calls": 0,
+            "bounded_selection_input_values": 0,
+            "full_sort_calls": 812,
+            "full_sort_input_values": 316738,
+            "key_evaluations": 316738
+          },
+          "shell_cache_entries": 1798,
+          "shell_cache_value_references": 59205
+        },
+        {
+          "variant": "variant2_bounded_topk",
+          "record_sha256": "205f2eb74123c7f72f2e44544c1d3c9ad5f8667c45c02ff7fde9c14337d88e2b",
+          "metrics": {
+            "test_pixels": 32768,
+            "rank_records": 29342,
+            "literal_records": 3426,
+            "rank_coverage": {
+              "numerator": 14671,
+              "denominator": 16384
+            },
+            "literal_fraction": {
+              "numerator": 1713,
+              "denominator": 16384
+            },
+            "weighted_mean_rank": {
+              "numerator": 134945,
+              "denominator": 29342
+            },
+            "maximum_rank": 256,
+            "rank_histogram": {
+              "1": 24675,
+              "2": 1027,
+              "3": 546,
+              "4": 503,
+              "5": 386,
+              "6": 288,
+              "7": 109,
+              "8": 117,
+              "9": 91,
+              "10": 71,
+              "11": 123,
+              "12": 75,
+              "13": 52,
+              "14": 105,
+              "15": 22,
+              "16": 48,
+              "17": 56,
+              "18": 31,
+              "19": 23,
+              "20": 21,
+              "21": 53,
+              "22": 26,
+              "23": 24,
+              "24": 13,
+              "25": 8,
+              "26": 33,
+              "27": 34,
+              "28": 4,
+              "29": 16,
+              "30": 2,
+              "31": 4,
+              "32": 28,
+              "33": 16,
+              "34": 12,
+              "35": 6,
+              "36": 8,
+              "37": 14,
+              "38": 5,
+              "39": 7,
+              "40": 3,
+              "41": 6,
+              "42": 8,
+              "43": 5,
+              "44": 3,
+              "45": 5,
+              "46": 6,
+              "47": 1,
+              "48": 5,
+              "49": 3,
+              "50": 7,
+              "51": 6,
+              "52": 2,
+              "53": 6,
+              "54": 2,
+              "55": 1,
+              "56": 6,
+              "57": 5,
+              "58": 29,
+              "59": 72,
+              "61": 1,
+              "62": 4,
+              "63": 8,
+              "64": 3,
+              "65": 7,
+              "66": 4,
+              "67": 1,
+              "68": 4,
+              "69": 3,
+              "70": 4,
+              "71": 3,
+              "72": 4,
+              "73": 1,
+              "74": 2,
+              "76": 1,
+              "77": 2,
+              "78": 4,
+              "79": 3,
+              "80": 1,
+              "81": 7,
+              "82": 2,
+              "83": 4,
+              "85": 3,
+              "86": 9,
+              "87": 3,
+              "88": 2,
+              "89": 2,
+              "90": 4,
+              "91": 6,
+              "92": 5,
+              "93": 2,
+              "94": 1,
+              "95": 2,
+              "96": 3,
+              "98": 1,
+              "99": 3,
+              "100": 2,
+              "101": 4,
+              "102": 2,
+              "103": 6,
+              "104": 4,
+              "105": 2,
+              "106": 3,
+              "107": 4,
+              "108": 3,
+              "109": 1,
+              "111": 3,
+              "112": 3,
+              "113": 3,
+              "114": 6,
+              "115": 2,
+              "117": 3,
+              "118": 1,
+              "119": 3,
+              "120": 2,
+              "121": 6,
+              "122": 1,
+              "123": 3,
+              "124": 4,
+              "125": 2,
+              "126": 3,
+              "127": 1,
+              "128": 2,
+              "129": 1,
+              "130": 3,
+              "131": 3,
+              "132": 2,
+              "135": 3,
+              "136": 2,
+              "137": 2,
+              "138": 1,
+              "139": 2,
+              "141": 3,
+              "142": 8,
+              "143": 1,
+              "144": 3,
+              "145": 5,
+              "146": 3,
+              "147": 4,
+              "148": 3,
+              "149": 7,
+              "151": 4,
+              "152": 1,
+              "153": 4,
+              "154": 2,
+              "155": 1,
+              "156": 3,
+              "157": 2,
+              "158": 1,
+              "159": 2,
+              "160": 1,
+              "162": 2,
+              "163": 3,
+              "164": 4,
+              "165": 2,
+              "166": 3,
+              "167": 2,
+              "168": 2,
+              "169": 3,
+              "170": 3,
+              "171": 7,
+              "172": 2,
+              "173": 2,
+              "174": 4,
+              "175": 4,
+              "176": 1,
+              "177": 1,
+              "179": 3,
+              "180": 3,
+              "181": 2,
+              "182": 4,
+              "183": 1,
+              "184": 1,
+              "185": 1,
+              "186": 5,
+              "187": 2,
+              "188": 1,
+              "189": 2,
+              "190": 2,
+              "191": 2,
+              "192": 1,
+              "193": 3,
+              "194": 2,
+              "195": 4,
+              "196": 2,
+              "197": 2,
+              "198": 1,
+              "199": 1,
+              "200": 2,
+              "201": 1,
+              "202": 2,
+              "203": 1,
+              "204": 2,
+              "205": 2,
+              "206": 2,
+              "207": 1,
+              "208": 5,
+              "209": 4,
+              "210": 1,
+              "211": 1,
+              "212": 1,
+              "214": 1,
+              "215": 2,
+              "216": 1,
+              "217": 2,
+              "218": 1,
+              "219": 1,
+              "220": 2,
+              "221": 3,
+              "222": 6,
+              "223": 2,
+              "225": 7,
+              "226": 8,
+              "227": 7,
+              "228": 2,
+              "229": 1,
+              "230": 1,
+              "232": 3,
+              "233": 1,
+              "234": 1,
+              "235": 1,
+              "236": 2,
+              "237": 2,
+              "238": 3,
+              "239": 4,
+              "240": 1,
+              "241": 1,
+              "242": 1,
+              "243": 1,
+              "244": 1,
+              "245": 1,
+              "246": 2,
+              "247": 1,
+              "248": 3,
+              "249": 1,
+              "250": 3,
+              "251": 2,
+              "253": 2,
+              "254": 1,
+              "255": 3,
+              "256": 1
+            },
+            "backoff_level_usage": {
+              "exact_source_exact_context": 27637,
+              "exact_source_sparse_context": 487,
+              "neighbourhood_prior": 579,
+              "rgb224_shape16_sparse16_fallback": 357,
+              "sparse_source": 1199,
+              "sparse_source_residual_context": 2009,
+              "sparse_source_sparse_context": 500
+            },
+            "family_usage": {
+              "atlas": 8725,
+              "relation": 8297216,
+              "rgb": 79968,
+              "shape": 2699
+            },
+            "relation_supported_states": 32411,
+            "fallback_cache_entries": 230,
+            "rgb_query_stats": {
+              "queries": 178,
+              "certified_queries": 178,
+              "populated_bins_visited": 26983,
+              "max_shell_radius": 25
+            },
+            "sparse_query_stats": {
+              "queries": 178,
+              "cache_hits": 52,
+              "populated_cells_visited": 2635,
+              "candidate_entries_seen": 18456,
+              "bounded_queries": 178,
+              "exhaustive_queries": 0,
+              "maximum_shell_radius": 2
+            },
+            "shape_training_edges": 65152,
+            "shape_signatures": 1023,
+            "fallback_diagnostics_sample": [
+              {
+                "relation_supported": false,
+                "shape_signature": [
+                  141,
+                  8192,
+                  4,
+                  1,
+                  3,
+                  2,
+                  0,
+                  0
+                ],
+                "family_counts": {
+                  "rgb": 224,
+                  "shape": 3,
+                  "sparse": 16,
+                  "merged": 256
+                },
+                "family_selected": {
+                  "rgb": 224,
+                  "shape": 3,
+                  "atlas": 29
+                },
+                "spatial_query": {
+                  "source": 14193040,
+                  "source_site": [
+                    108,
+                    72,
+                    72
+                  ],
+                  "center_cell": [
+                    27,
+                    18,
+                    18
+                  ],
+                  "shell_radius": 2,
+                  "maximum_radius": 27,
+                  "populated_cells_visited": 12,
+                  "candidate_entries_seen": 50,
+                  "unique_candidates": 50,
+                  "returned_candidates": 16,
+                  "certified": false
+                }
+              },
+              {
+                "relation_supported": false,
+                "shape_signature": [
+                  129,
+                  8192,
+                  2,
+                  2,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "family_counts": {
+                  "rgb": 224,
+                  "shape": 16,
+                  "sparse": 16,
+                  "merged": 256
+                },
+                "family_selected": {
+                  "rgb": 224,
+                  "shape": 6,
+                  "atlas": 26
+                },
+                "spatial_query": {
+                  "source": 134156,
+                  "source_site": [
+                    1,
+                    6,
+                    6
+                  ],
+                  "center_cell": [
+                    0,
+                    1,
+                    1
+                  ],
+                  "shell_radius": 2,
+                  "maximum_radius": 31,
+                  "populated_cells_visited": 8,
+                  "candidate_entries_seen": 96,
+                  "unique_candidates": 96,
+                  "returned_candidates": 16,
+                  "certified": false
+                }
+              },
+              {
+                "relation_supported": false,
+                "shape_signature": [
+                  137,
+                  8192,
+                  3,
+                  2,
+                  1,
+                  1,
+                  0,
+                  0
+                ],
+                "family_counts": {
+                  "rgb": 224,
+                  "shape": 16,
+                  "sparse": 16,
+                  "merged": 256
+                },
+                "family_selected": {
+                  "rgb": 224,
+                  "shape": 15,
+                  "atlas": 17
+                },
+                "spatial_query": {
+                  "source": 15651024,
+                  "source_site": [
+                    119,
+                    104,
+                    104
+                  ],
+                  "center_cell": [
+                    29,
+                    26,
+                    26
+                  ],
+                  "shell_radius": 2,
+                  "maximum_radius": 29,
+                  "populated_cells_visited": 20,
+                  "candidate_entries_seen": 139,
+                  "unique_candidates": 139,
+                  "returned_candidates": 16,
+                  "certified": false
+                }
+              },
+              {
+                "relation_supported": false,
+                "shape_signature": [
+                  192,
+                  8192,
+                  2,
+                  1,
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                "family_counts": {
+                  "rgb": 224,
+                  "shape": 11,
+                  "sparse": 16,
+                  "merged": 256
+                },
+                "family_selected": {
+                  "rgb": 224,
+                  "shape": 10,
+                  "atlas": 22
+                },
+                "spatial_query": {
+                  "source": 13463406,
+                  "source_site": [
+                    102,
+                    55,
+                    55
+                  ],
+                  "center_cell": [
+                    25,
+                    13,
+                    13
+                  ],
+                  "shell_radius": 2,
+                  "maximum_radius": 25,
+                  "populated_cells_visited": 14,
+                  "candidate_entries_seen": 59,
+                  "unique_candidates": 59,
+                  "returned_candidates": 16,
+                  "certified": false
+                }
+              },
+              {
+                "relation_supported": false,
+                "shape_signature": [
+                  25,
+                  8192,
+                  3,
+                  2,
+                  1,
+                  1,
+                  0,
+                  0
+                ],
+                "family_counts": {
+                  "rgb": 224,
+                  "shape": 16,
+                  "sparse": 16,
+                  "merged": 256
+                },
+                "family_selected": {
+                  "rgb": 224,
+                  "shape": 14,
+                  "atlas": 18
+                },
+                "spatial_query": {
+                  "source": 12848397,
+                  "source_site": [
+                    98,
+                    6,
+                    6
+                  ],
+                  "center_cell": [
+                    24,
+                    1,
+                    1
+                  ],
+                  "shell_radius": 2,
+                  "maximum_radius": 30,
+                  "populated_cells_visited": 18,
+                  "candidate_entries_seen": 81,
+                  "unique_candidates": 81,
+                  "returned_candidates": 16,
+                  "certified": false
+                }
+              },
+              {
+                "relation_supported": false,
+                "shape_signature": [
+                  225,
+                  8192,
+                  4,
+                  2,
+                  2,
+                  3,
+                  0,
+                  0
+                ],
+                "family_counts": {
+                  "rgb": 224,
+                  "shape": 1,
+                  "sparse": 16,
+                  "merged": 256
+                },
+                "family_selected": {
+                  "rgb": 224,
+                  "shape": 1,
+                  "atlas": 31
+                },
+                "spatial_query": {
+                  "source": 11741480,
+                  "source_site": [
+                    89,
+                    20,
+                    20
+                  ],
+                  "center_cell": [
+                    22,
+                    5,
+                    5
+                  ],
+                  "shell_radius": 2,
+                  "maximum_radius": 26,
+                  "populated_cells_visited": 16,
+                  "candidate_entries_seen": 209,
+                  "unique_candidates": 209,
+                  "returned_candidates": 16,
+                  "certified": false
+                }
+              },
+              {
+                "relation_supported": false,
+                "shape_signature": [
+                  160,
+                  8192,
+                  2,
+                  1,
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                "family_counts": {
+                  "rgb": 224,
+                  "shape": 5,
+                  "sparse": 16,
+                  "merged": 256
+                },
+                "family_selected": {
+                  "rgb": 224,
+                  "shape": 3,
+                  "atlas": 29
+                },
+                "spatial_query": {
+                  "source": 13066335,
+                  "source_site": [
+                    99,
+                    48,
+                    47
+                  ],
+                  "center_cell": [
+                    24,
+                    12,
+                    11
+                  ],
+                  "shell_radius": 2,
+                  "maximum_radius": 24,
+                  "populated_cells_visited": 19,
+                  "candidate_entries_seen": 69,
+                  "unique_candidates": 69,
+                  "returned_candidates": 16,
+                  "certified": false
+                }
+              },
+              {
+                "relation_supported": false,
+                "shape_signature": [
+                  136,
+                  8192,
+                  2,
+                  1,
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                "family_counts": {
+                  "rgb": 224,
+                  "shape": 16,
+                  "sparse": 16,
+                  "merged": 256
+                },
+                "family_selected": {
+                  "rgb": 224,
+                  "shape": 16,
+                  "atlas": 16
+                },
+                "spatial_query": {
+                  "source": 13132127,
+                  "source_site": [
+                    100,
+                    48,
+                    47
+                  ],
+                  "center_cell": [
+                    25,
+                    12,
+                    11
+                  ],
+                  "shell_radius": 2,
+                  "maximum_radius": 25,
+                  "populated_cells_visited": 13,
+                  "candidate_entries_seen": 47,
+                  "unique_candidates": 47,
+                  "returned_candidates": 16,
+                  "certified": false
+                }
+              }
+            ],
+            "exact_roundtrip": true
+          },
+          "wall_seconds": 7.0642579609993845,
+          "user_seconds": 7.051945999999997,
+          "system_seconds": 0.009988000000000004,
+          "peak_rss_kib": 113808,
+          "rgb_query_stats": {
+            "queries": 178,
+            "certified_queries": 178,
+            "populated_bins_visited": 26983,
+            "max_shell_radius": 25
+          },
+          "rgb_variant_stats": {
+            "shell_requests": 0,
+            "shell_cache_hits": 0,
+            "shell_cache_entries": 0,
+            "shell_values_materialized": 0,
+            "bounded_selection_calls": 812,
+            "bounded_selection_input_values": 316738,
+            "full_sort_calls": 0,
+            "full_sort_input_values": 0,
+            "key_evaluations": 316738
+          },
+          "shell_cache_entries": 0,
+          "shell_cache_value_references": 0
+        }
+      ],
+      "comparisons_to_reference": {
+        "variant1_shell_cache": {
+          "candidate_record_equal": true,
+          "record_hash_equal": true,
+          "exact_roundtrip": true,
+          "rank_records_equal": true,
+          "literal_records_equal": true,
+          "weighted_mean_rank_equal": true,
+          "maximum_rank_equal": true,
+          "rgb_query_stats_equal": true
+        },
+        "variant2_bounded_topk": {
+          "candidate_record_equal": true,
+          "record_hash_equal": true,
+          "exact_roundtrip": true,
+          "rank_records_equal": true,
+          "literal_records_equal": true,
+          "weighted_mean_rank_equal": true,
+          "maximum_rank_equal": true,
+          "rgb_query_stats_equal": true
+        }
+      },
+      "all_checks_pass": true
+    }
+  ]
+}
