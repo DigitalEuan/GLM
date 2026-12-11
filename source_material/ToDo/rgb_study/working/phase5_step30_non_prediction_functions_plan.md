@@ -29,3 +29,13 @@ The diagnostic separates causal context from full-neighbourhood shape. Across re
 OtOb had 218/256 sampled causal contexts covered and 203/218 exact target hits; the four photographic samples had 0/256 covered contexts. Audio had 68/256 covered contexts and 0/68 target hits. Puzzles had 0/256 covered contexts. The full row-local puzzle baseline over 15,460 transitions recalled 42 with global frequency, 31 with row-local observed successors, and 1/21 available transitions with the native monotone successor. Only 3/15,460 targets were present in the same row's training values.
 
 Acceptance status: real-source, mapping, boundary, and deterministic split requirements passed; no production change. Next work is rolling/prequential coverage analysis, not unconditional shape or monotone promotion.
+
+## Step 35 result: rolling and prequential coverage
+
+Implemented in `scripts/tct_phase5_step35_rolling_prequential_coverage.py`; output is `working/phase5_step35_rolling_prequential_coverage.json` with SHA-256 `fbe60561b49e5f08cd030782a3c8dfaa65716ae4559986a050b9a2ebfe794431`.
+
+Each independent stream uses seven fixed rational checkpoints. The prefix before each block is frozen training history and the following half-open block is evaluated without within-block updates. The report separates target-address coverage, predecessor coverage, relation top-256 hits, global-frequency hits, and puzzle-native monotone availability.
+
+OtOb retains high rolling relation recall; audio address coverage grows from 38,263/75,000 to 74,309/75,000 while relation hits remain sparse; photographic image results are uneven and late-improving. Puzzle row-local target coverage and relation recall remain zero at every checkpoint, confirming that row-local value novelty—not merely RGB geometry—is the main limitation under this protocol. The corrected artifact passes all checks and changes no production default.
+
+Next work is exact storage/literal-cost analysis over the rolling blocks, followed by carefully justified context pooling only where it does not violate channel, row, raster, or causal boundaries.
