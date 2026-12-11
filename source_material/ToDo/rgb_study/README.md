@@ -102,6 +102,18 @@ The 32,768-entry cache is the speed winner among tested bounded capacities. A 16
 
 Compact `array('I')` and flat-byte cache representations preserved exactness but increased peak RSS and wall time on the tested workload. Selective admission of shells with at most 256 or 512 values reduced RSS, but neither established a no-regression improvement against the selected winner. Those alternatives remain in `working/` as experiments and are not the default.
 
+The promoted function then passed a five-image real-data regression using dpisha, Masai Mara, OtOb, BV2, and an additional image. Every image passed exact round-trip, same-image relation-path equality, rank-frontier checks, and record-count checks. The promoted path was faster than the same-process reference on all five images.
+
+| Image | Reference seconds | Promoted seconds | Promoted/reference | Relation mismatches |
+|---|---:|---:|---:|---:|
+| dpisha | 79.441 | 65.933 | 1.205× | 0 |
+| Masai Mara | 94.064 | 80.698 | 1.166× | 0 |
+| OtOb | 7.644 | 5.645 | 1.354× | 0 |
+| BV2 | 62.732 | 47.923 | 1.309× | 0 |
+| additional | 87.507 | 73.666 | 1.188× | 0 |
+
+The per-image process RSS in this regression includes the reference pass and the promoted pass in one fresh subprocess. It is therefore an upper bound for the combined process, not a clean comparison of the two variants. The full results are in `working/phase5_rgb_multi_image_regression.json`.
+
 ## Update rule
 
 1. Add a new experiment or benchmark output under `working/`.

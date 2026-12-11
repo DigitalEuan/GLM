@@ -11,6 +11,8 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import resource
+import time
 from collections import Counter
 from pathlib import Path
 
@@ -47,19 +49,24 @@ def run(source: Path, output: Path, width: int = 256, shell_budget: int = DEFAUL
     reference_index = build_index(sample_width, sample_height, pixels, split_y, shell_budget)
     original_query = rgb.rgb_bin_candidates
     rgb.rgb_bin_candidates = variants.reference_candidates
+    reference_started = time.perf_counter()
     try:
         reference_records, reference_metrics = policy.encode_decode(
             sample_width, sample_height, pixels, split_y, reference_index
         )
     finally:
         rgb.rgb_bin_candidates = original_query
+    reference_wall_seconds = time.perf_counter() - reference_started
 
     index = build_index(sample_width, sample_height, pixels, split_y, shell_budget)
     rgb.rgb_bin_candidates = variants.bounded_shell_tuple_candidates
+    promoted_started = time.perf_counter()
     try:
         records, metrics = policy.encode_decode(sample_width, sample_height, pixels, split_y, index)
     finally:
         rgb.rgb_bin_candidates = original_query
+    promoted_wall_seconds = time.perf_counter() - promoted_started
+    process_peak_rss_kib = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
 
     relation_states, mismatches = policy.relation_validation(
         sample_width, sample_height, pixels, split_y, index, records, reference_records
@@ -88,6 +95,11 @@ def run(source: Path, output: Path, width: int = 256, shell_budget: int = DEFAUL
         },
         'source': str(source),
         'source_sha256': hashlib.sha256(source.read_bytes()).hexdigest(),
+        'performance': {
+            'reference_wall_seconds': reference_wall_seconds,
+            'promoted_wall_seconds': promoted_wall_seconds,
+            'process_peak_rss_kib': process_peak_rss_kib,
+        },
         'sample': {
             'width': sample_width, 'height': sample_height,
             'pixel_sha256': hashlib.sha256(raw).hexdigest(),

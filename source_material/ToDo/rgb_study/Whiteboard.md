@@ -21,6 +21,8 @@ The system is being developed as an inspect-plan-build-test loop. It is not bein
 - Candidate ordering remains exact squared RGB distance followed by packed-value tie-breaking.
 - The reference and promoted dpisha record hash is `1beda5fa12ed11f689eb71e1bf0dae6cc5b779c242caf6c423be857186454f04`.
 - The repository copy passed exact round-trip and same-image relation-path validation.
+- The promoted function passed a five-image real-data regression: dpisha, Masai Mara, OtOb, BV2, and an additional image.
+- All five images had zero relation-record mismatches and passed exact round-trip, rank-frontier, and record-count checks.
 
 ## Development steps completed
 
@@ -86,9 +88,9 @@ Finding: array and byte representations increased RSS and wall time. Admission t
 
 ## Development steps ahead
 
-### 10. Build a multi-image regression set
+### 10. Build a multi-image regression set — completed
 
-Run the promoted variant and the reference on Masai Mara, OtOb, BV2, dpisha, and at least one additional image with a different colour distribution. Record:
+Run the promoted variant and the reference on Masai Mara, OtOb, BV2, dpisha, and one additional image with a different colour distribution. Record:
 
 - source hash and resized pixel hash;
 - candidate-list equality;
@@ -100,7 +102,9 @@ Run the promoted variant and the reference on Masai Mara, OtOb, BV2, dpisha, and
 - wall time and peak RSS;
 - cache hit, eviction, entry, and value-reference counts.
 
-Do not generalise the current dpisha winner until the same policy has been measured across the regression set.
+Result: all five images passed exact round-trip, same-image relation-path equality, rank-frontier checks, and record-count checks. Relation mismatches were zero for every image. The promoted path was faster than the same-process reference on every image, with speed ratios from 1.166× to 1.354×. The output is `working/phase5_rgb_multi_image_regression.json`.
+
+The per-image RSS measurement includes both reference and promoted passes in the same fresh subprocess. It is a combined-process upper bound. It does not replace a clean per-variant RSS comparison.
 
 ### 11. Separate warm-cache and cold-cache measurements
 
