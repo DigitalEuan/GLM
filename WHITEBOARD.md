@@ -25,6 +25,28 @@ confident wrong answer, 1 right value in the wrong form, safe coverage 112/117,
 
 **Recomputed by.** `glm_universal.reasoning.exact_bound.bound_report`
 
+**Verdict (the school forty).** `tool school` asks the owner's forty school questions through the
+routed path and holds all seven declared marks: 1 answered (`3x + 7 = 22` gives
+`x = 5`), 39 refused with the cause their own text names, 0 confidently wrong,
+answers gained 1/40. Of the refusals, 21 want one declared operation, 4 want one
+register fact, and 14 are a wall. The first run held 4 of 7 marks, and the
+study's §4 keeps it. Item 12 of the status list carries the work that follows.
+
+**Deciding figure.** 40 cases, 1 answered, 39 refused, 0 wrong, answers gained
+1/40, 21 operations and 4 facts and 14 walls, 7 of 7 marks, 21 tests, and 24
+seconds to ask all forty once.
+
+**Recomputed by.** `glm_universal.evaluation.school_forty.school_report`
+
+**Two red gates that are not this round's.** `tests/test_exactness.py` and
+`test_project_directives.py`'s D7 fail on two float sites in
+`reasoning/sextet_atlas.py` (lines 355 and 363), left by the sextet round; the
+fix is two exact constructions and the inventories re-taken. And the inline
+`test files` figure says 287 in `ITERATE.md`, `DIGEST.md` and the two READMEs
+while the tree holds 298: the corpus gate that rewrites it is locked, so
+`corpus --write` on release is what moves it. `FIGURES.md` was regenerated with
+`figures --write` and now reads 298.
+
 **Verdict (the compare round).** An order question is answered exactly as `tool compare` and holds
 all five declared marks: 4 of 4 witness pairs where a binary64 answers equal
 and the truth is not equal, 100 of 100 random rational pairs agreeing with

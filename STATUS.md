@@ -13,6 +13,13 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 11 December 2026 (the owner's forty school questions: `tool school`
+asks all forty through the routed path and reports one verdict for each — 1
+answered, 39 refused with the cause their own text names, 0 confidently wrong,
+answers gained 1/40, 7 of 7 marks — with what each refusal needs declared beside
+it: 21 one operation away, 4 one fact away, 14 a wall
+(`studies/SCHOOL_FORTY_STUDY.md`); item 12 is the work that follows from it).*
+
 *Last altered 11 December 2026 (the roadmap round, round 4, read back: P2's
 dashboard as `tool dashboard` reports safety, coverage and a right value in the
 wrong form in three columns -- 234 cases, safe coverage 112/117 with 1
@@ -953,6 +960,17 @@ that need deeper investigation and fixing/testing.
     (as Phase 173 does); and the 27 decoy errors no reading-only rule can
     remove, which need a record of which message a reading is of (Phase 133's
     sender tag is the instrument of that kind).
+
+12. **The forty supplied school questions** (11 December 2026). The owner
+    supplied forty multiple-choice questions at school level and asked that
+    they be worked through and kept. `tool school` asks all forty and
+    [`SCHOOL_FORTY_STUDY.md`](studies/SCHOOL_FORTY_STUDY.md) §3 records one
+    verdict for each: 1 answered, 39 refused with the cause their own text
+    names, 0 confidently wrong, answers gained 1/40, 7 of 7 marks. Of the
+    refusals, 21 want one declared operation, 4 want one register fact and 14
+    are a wall the tree does not model. Left: supply the four facts and the
+    twenty-one operations in the list's order, re-running the forty after each
+    supply, and keep the fourteen walls named.
 
 ### 2.2 Smaller follow-ups left by closed studies
 

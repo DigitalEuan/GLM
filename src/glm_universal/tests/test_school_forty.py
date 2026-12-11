@@ -1,0 +1,128 @@
+"""The forty school questions -- the list, the verdicts and the needs, pinned.
+
+Created 11 December 2026 (the owner's forty school questions).  The questions
+are the file supplied in ``source_material/ToDo/40_questions.txt`` as it stands;
+the measurement is ``evaluation/school_forty``; the marks are those of
+``studies/SCHOOL_FORTY_STUDY.md`` §2.  Only one case is asked through the routed
+path here, so the suite does not pay for all forty.
+"""
+
+from __future__ import annotations
+
+from fractions import Fraction
+
+import pytest
+
+from glm_universal.evaluation import school_forty as sf
+from glm_universal.integrity import file_digest
+from glm_universal.runtime.toolbox import phrase_tool, run_tool
+
+
+class TestTheList:
+    def test_forty_cases_in_number_order(self):
+        assert len(sf.CASES) == 40
+        assert [c.number for c in sf.CASES] == list(range(1, 41))
+        assert len({c.key for c in sf.CASES}) == 40
+
+    def test_every_case_names_a_need_from_the_declared_list(self):
+        assert all(c.need in sf.NEEDS for c in sf.CASES)
+        assert [c.need for c in sf.CASES][:6] == [
+            "fact", "wall", "wall", "wall", "fact", "operation"]
+
+    def test_every_case_says_what_it_would_require(self):
+        assert all(c.why.strip() for c in sf.CASES)
+
+    def test_the_answer_key_is_the_file_s_own_value(self):
+        by_key = {c.key: c for c in sf.CASES}
+        assert by_key["school-01"].answer == "B) H2O"
+        assert by_key["school-06"].answer == "B) 5"
+        assert by_key["school-36"].answer == "A) 50,400"
+        assert "h2o" in by_key["school-01"].expect
+
+    def test_the_supplied_file_is_the_one_landed(self):
+        from glm_universal.constants import source_material_item
+        path = str(source_material_item("40_questions.txt"))
+        assert sf.SUPPLIED_DIGEST
+        assert file_digest(path) == sf.SUPPLIED_DIGEST
+
+    def test_the_declared_right_keys_are_cases(self):
+        keys = {c.key for c in sf.CASES}
+        assert sf.RIGHT_KEYS == ("school-06",)
+        assert set(sf.RIGHT_KEYS) <= keys
+
+
+class TestTheVerdicts:
+    def test_right_needs_the_keys_value_in_the_answer(self):
+        case = sf.CASES[0]
+        assert sf.score(case, True, "Water is H2O.") == "right"
+        assert sf.score(case, True, "Water is HO2.") == "wrong"
+
+    def test_a_refusal_is_a_refusal(self):
+        assert sf.score(sf.CASES[0], False, "unsolved: nothing held") == "refused"
+
+    def test_a_false_number_is_wrong(self):
+        percent = {c.key: c for c in sf.CASES}["school-08"]
+        assert sf.score(percent, True, "25% of 160 is 20") == "wrong"
+        assert sf.score(percent, True, "25% of 160 is 40") == "right"
+
+    def test_the_cause_is_read_from_the_refusal_s_own_words(self):
+        assert sf.cause("unsolved: resolve: 'x' names no carrier in any "
+                        "enabled domain") == "no carrier"
+        assert sf.cause("The query was not recognised as any of ['verify']") \
+            == "not a route"
+        assert sf.cause("refused: UNKNOWN_STEP: the planner does not answer") \
+            == "no frame"
+
+    def test_an_unknown_refusal_is_unnamed_and_fails_the_mark(self):
+        assert sf.cause("refused: something new") == "unnamed"
+        assert sf.cause("") == "unnamed"
+
+
+class TestTheCounts:
+    def test_counts_add_and_coverage_is_exact(self):
+        rows = [{"key": "a", "verdict": "right", "need": "operation"},
+                {"key": "b", "verdict": "refused", "need": "wall"},
+                {"key": "c", "verdict": "refused", "need": "fact"}]
+        total = sf.tally(rows)
+        assert total["cases"] == 3 and total["right"] == 1
+        assert total["refused"] == 2 and total["wrong"] == 0
+        assert total["coverage"] == Fraction(1, 3)
+        assert total["coverage_text"] == "1/3"
+        assert total["needs"] == {"operation": 1, "fact": 1, "wall": 1}
+        assert isinstance(total["coverage"], Fraction)
+
+    def test_the_unnamed_refusals_are_named(self):
+        rows = [{"key": "a", "verdict": "refused", "need": "wall",
+                 "cause": "unnamed"},
+                {"key": "b", "verdict": "refused", "need": "wall",
+                 "cause": "no frame"}]
+        assert sf.tally(rows)["unnamed_keys"] == ["a"]
+
+
+class TestTheMarks:
+    def test_seven_marks_are_declared(self):
+        assert [mark for mark, _ in sf.MARK_CLAIMS] == [
+            "S1", "S2", "S3", "S4", "S5", "S6", "S7"]
+
+    def test_no_float_is_declared_in_a_case(self):
+        for case in sf.CASES:
+            assert isinstance(case.number, int)
+            assert all(isinstance(fragment, str) for fragment in case.expect)
+
+
+class TestTheTool:
+    def test_one_case_answers_through_the_tool(self):
+        result = run_tool("tool school school-06")
+        assert result.ok
+        assert "school-06" in result.text and "Need: operation" in result.text
+
+    def test_a_case_that_does_not_exist_refuses(self):
+        result = run_tool("tool school school-99")
+        assert not result.ok and "school-01 to school-40" in result.text
+
+    @pytest.mark.parametrize("text", ["the school questions",
+                                      "show the school questions",
+                                      "school case school-06",
+                                      "work through the school questions"])
+    def test_the_english_route_reaches_the_tool(self, text):
+        assert phrase_tool(text).startswith("tool school")

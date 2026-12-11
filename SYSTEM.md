@@ -12,6 +12,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 11 December 2026 (the owner's forty school questions: `tool school` asks all forty through the routed path and reports one verdict each — 1 answered, 39 refused with the cause their own text names, 0 confidently wrong, answers gained 1/40 — with what each refusal requires declared beside it: 21 one declared operation away, 4 one register fact away, 14 a wall; `studies/SCHOOL_FORTY_STUDY.md`).*
+
 *Last altered 31 October 2026 (repository check: every command run from the repository root with `PYTHONPATH=src`; 22 directives, live verdict 22 of 22; rows for the intake, the study manifests, the study index and links, the Lean static check and the two owner-run scripts; the rows re-measured on the rebuilt modules, and the absorbed wheels; later the same day the new wheels staged until the owner's Lean build, and the intake rows: Lean written / Lean verified, the build record, staged code; then the new wheels installed provisionally by the owner's decision).*
 
 *Also 6 December 2026 (the exact-arithmetic round: the paragraph on the decision about a dynamical case — the `dynamics` query kind announced where the ordering and extremum operations are, with the four domains, the off-battery decisions and the `report dynamics` re-read; the report-subjects count follows it to 68).*
@@ -23,6 +25,15 @@
 ---
 
 This is the standing description of the system, the instrument table, and the commands that re-verify it; what is still to do is in [`STATUS.md`](STATUS.md).
+
+**The school forty (11 December 2026).** `tool school` asks the owner's forty
+supplied school questions through the routed path and prints one verdict each:
+40 cases, 1 answered (`3x + 7 = 22` gives `x = 5`), 39 refused with the cause
+their own text names, 0 confidently wrong, answers gained 1/40. Beside every
+case stands what its refusal needs: 21 are one declared operation away, 4 are
+one register fact away, and 14 are a wall the tree does not model. That record
+is the list [`STATUS.md`](STATUS.md) §2.1 item 12 works from, and
+[`studies/SCHOOL_FORTY_STUDY.md`](studies/SCHOOL_FORTY_STUDY.md) is its study.
 
 *Split out of [`STATUS.md`](STATUS.md) in Phase 111, so that the status
 document can be a list of what is still to do. This file holds the present

@@ -277,6 +277,15 @@ items:
     read: "LORENTZIAN_EVIDENCE_STUDY.md §8; LORENTZIAN_MAJORITY_STUDY.md §7"
     next: "A plurality rule for sources whose wrong examples are independent, and weights from a source's standing; the evidence space on Leech-level address ties and the other 22 deep-hole types."
 
+  - id: school-forty
+    marker: "12"
+    title: "The forty supplied school questions"
+    section: "2.1"
+    stage: ready
+    studies: [SCHOOL_FORTY_STUDY]
+    read: "SCHOOL_FORTY_STUDY.md §3"
+    next: "Supply the four facts (water's formula, pure water's pH, the newton, the proton) and the twenty-one operations in the list's own order, re-running the forty after each supply through `tool school`; the fourteen walls stay named and are not supplied."
+
 waiting:
 
   - id: lean-build

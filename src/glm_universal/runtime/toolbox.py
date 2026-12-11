@@ -38,6 +38,10 @@ import of the corpus package now reaches them by the census's rule -- see
 Last altered 10 December 2026 (the roadmap round, P2's dashboard: `tool
  dashboard`, safety and coverage reported apart over the seven scored sets --
  the answer to the item's "a dashboard that reports the two apart").
+Last altered 11 December 2026 (the owner's forty school questions: `tool
+ school`, all forty asked once through the routed path, with what each refusal
+ requires -- one operation, one fact, or a wall -- so the list can be worked
+ and kept).
 Last altered 10 December 2026 (the roadmap round, P2's adversarial half:
  `tool adversarial`, the 36 declared cases scored on confident wrong answers
  first; the command the record's `glm_use` entry records).
@@ -631,6 +635,39 @@ def _dashboard(arg: str) -> ToolResult:
                           {"set": named, **{k: counts[k] for k in
                                              ("cases", "answered", "wrong",
                                               "form miss", "coverage_text")}})
+
+
+def _school(arg: str) -> ToolResult:
+    """The forty supplied school questions, and what each refusal needs.
+
+    ``tool school`` asks all forty through the path a user reaches, prints one
+    verdict each, and says what a refusal requires: one declared operation,
+    one declared fact, or a wall the tree does not model.  ``tool school
+    school-06`` prints one case, its answer key and its need.
+    """
+    from ..evaluation import school_forty as sf
+    text = " ".join(arg.split()).strip()
+    if not text:
+        report = sf.school_report()
+        total = report["total"]
+        return ToolResult(True, sf.render(report),
+                          {"cases": total["cases"], "right": total["right"],
+                           "refused": total["refused"], "wrong": total["wrong"],
+                           "needs": total["needs"],
+                           "safe_coverage": total["coverage_text"],
+                           "marks": [(m["mark"], m["held"], m["of"])
+                                     for m in report["marks"]]})
+    key = text.lower()
+    for item in sf.CASES:
+        if item.key == key or str(item.number) == key:
+            return ToolResult(True,
+                              f"{item.key} ({item.topic}, {item.difficulty}): "
+                              f"{item.question} -- the key says {item.answer}. "
+                              f"Need: {item.need}. {item.why}",
+                              {"case": item.key, "need": item.need,
+                               "expect": list(item.expect), "why": item.why})
+    return ToolResult(False, f"refused: no case named {arg.strip()!r}; the "
+                      f"cases are school-01 to school-40")
 
 
 def _dialogue(arg: str) -> ToolResult:
@@ -2260,6 +2297,13 @@ TOOLS: Tuple[Tool, ...] = (
          "safe coverage and never folded into it", "verify", (),
          "studies/ANSWER_DASHBOARD_STUDY.md", _dashboard,
          takes="a set name, or nothing for every set"),
+    Tool("school", "evaluation.school_forty", "the owner's forty school "
+         "questions -- science, mathematics and physics, easy to hard -- asked "
+         "once each through the routed path against the file's own answer key, "
+         "with every refusal's cause read from its own words and what it "
+         "requires declared beside it: one operation, one fact, or a wall",
+         "verify", (), "studies/SCHOOL_FORTY_STUDY.md", _school,
+         takes="a case key such as school-06, or nothing for the forty"),
     Tool("dialogue", "reasoning.dialogue_state", "one of the thirty declared "
          "multi-turn dialogues replayed turn by turn over the discourse layer: "
          "the row a follow-up binds, a column over a set, a clarification "
@@ -2492,6 +2536,12 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
      r"(?:for |of )?(.+)", "tool dashboard {1}"),
     (r"(?:show |run |give me |open |print )?(?:the )?(?:answer )?dashboard",
      "tool dashboard"),
+    (r"(?:show |run |give me |print )?(?:the )?school (?:case |question )"
+     r"([\w-]+|\d+)", "tool school {1}"),
+    (r"(?:show |run |give me |print )?(?:the )?(?:forty )?school questions?",
+     "tool school"),
+    (r"(?:show |run |give me |print )?(?:the )?school forty", "tool school"),
+    (r"work through the school questions", "tool school"),
     (r"(?:run |replay )?(?:the )?adversarial case ([\w-]+)", "tool adversarial {1}"),
     (r"(?:run |replay )?(?:the )?dialogue (\w+)", "tool dialogue {1}"),
     (r"(?:run |execute )?(?:the )?derivation task (\w+)", "tool plan {1}"),

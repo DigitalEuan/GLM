@@ -6585,3 +6585,52 @@ items:
   next_step: the ten cross-domain witnesses as a report subject, and the decision lattice as the comparison
     under the query kinds that already ask whether one quantity is below another. elf and the square-packing
     pair stay with their own projects.
+- id: 40_questions
+  path: ToDo/40_questions.txt
+  kind: data
+  offers: forty multiple-choice school questions (science, mathematics, physics; easy, medium, hard)
+    with the answer key marked, supplied 11 December 2026 to be worked through and kept
+  glm_gain:
+    gives: a standing list of forty school questions, each asked once through the routed path with
+      one verdict and with what its refusal needs declared beside it -- one operation, one fact, or
+      a wall -- so the list can be worked in the order that costs least and the walls can be left
+      named
+    reaches: '`tool school` on the answering path, through `evaluation/school_forty` over the file
+      as supplied in `source_material/ToDo/40_questions.txt`'
+    shows: 1 of 40 answered, 39 refused with the cause their own text names, 0 confidently wrong,
+      21 refusals one operation away, 4 one fact away and 14 a wall (studies/SCHOOL_FORTY_STUDY.md
+      §3)
+  disposition:
+    decision: helps
+    basis: 'studies/SCHOOL_FORTY_STUDY.md §3 and §6: the forty asked once each, 1 answered, 39
+      refused with their cause, 0 wrong, and the need beside every case -- the list item 12 works from'
+    date: 11 December 2026
+  stage: tested
+  studies:
+  - SCHOOL_FORTY_STUDY
+  tests:
+  - tests/test_school_forty.py
+  test_results:
+  - test: tests/test_school_forty.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 21 passed'
+    date: 11 December 2026
+    fingerprint: sha256:36326358271456635b5a846f7f7468fbf0936e87c97ccf9c6f36cd3ecc8b517d
+  - test: tests/test_school_forty.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 21 passed'
+    date: 11 December 2026
+    fingerprint: sha256:36326358271456635b5a846f7f7468fbf0936e87c97ccf9c6f36cd3ecc8b517d
+  glm_use:
+    command: .venv/bin/python src/GLM.py -q "show the school questions"
+    date: 11 December 2026
+    shows: 'the forty school questions on the answering path: 1 answered, 39 refused with their cause,
+      0 confidently wrong, 21 one operation away, 4 one fact away, 14 a wall'
+    status: pass
+    output: 7 of 7 marks hold [read as `tool school`]
+  last_action: '11 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "show the school questions"
+    -- the forty school questions on the answering path: 1 answered, 39 refused with their cause,
+    0 confidently wrong, 21 one operation away, 4 one fact away, 14 a wall'
+  next_step: supply the four facts and the twenty-one operations in the list's own order, re-running
+    the forty after each supply; the fourteen walls stay named
+  study: SCHOOL_FORTY_STUDY

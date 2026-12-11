@@ -1,0 +1,100 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 11 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: '40 cases: 1 answered, 39 refused, 0 wrong, answers gained 1/40; the refusals need 21
+  operations, 4 facts and 14 walls, and 7 of 7 marks hold.'
+directives: []
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - corpus/checks.py
+  - evaluation/school_forty.py
+  - runtime/toolbox.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: SCHOOL_FORTY_STUDY.md
+  test:
+  - test_school_forty.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: SCHOOL_FORTY_STUDY
+junctions: []
+last_altered: 11 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - S1
+  - S2
+  - S3
+  - S4
+  - S5
+  - S6
+  - S7
+  met:
+  - S1
+  - S2
+  - S3
+  - S4
+  - S5
+  - S6
+  - S7
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: 'The owner supplied forty multiple-choice questions at school level — science, mathematics and
+  physics, easy to hard — and asked that the list be worked through and kept: where the machine refuses,
+  say what information it requires, or note the hard wall. Does the tree answer any of them, refuse the
+  rest with a named cause, answer none of them wrongly, and carry a declared need beside every case so
+  the list can be worked in later rounds?'
+recomputed_by: '`glm_universal.evaluation.school_forty.school_report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-why-this-round
+  heading: 1. Why this round
+- anchor: 2-the-bar-declared-before-the-first-run
+  heading: 2. The bar, declared before the first run
+- anchor: 3-what-the-machine-answers
+  heading: 3. What the machine answers
+- anchor: 4-the-measurement
+  heading: 4. The measurement
+- anchor: 5-against-the-glm
+  heading: 5. Against the GLM
+- anchor: 6-what-it-gives-the-machine
+  heading: 6. What it gives the machine
+- anchor: 7-re-running-it
+  heading: 7. Re-running it
+- anchor: 8-what-is-still-open
+  heading: 8. What is still open
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: The forty school questions — one answered, thirty-nine refused with their cause and what each needs
+verdict: 'One of the 40 is answered, 39 are refused, and 0 are wrong. `school-06` (`3x + 7 = 22`) is answered
+  `x = 5` by the symbolic frame. Every other case is refused, and every refusal''s cause is read from
+  its own text: 18 no carrier, 14 not a route, 5 no frame, 1 unknown concept and 1 not parsed. Of the
+  39 refusals, 21 need one declared operation, 4 need one register fact, and 14 are a wall. The confident
+  wrong count is 0, safe coverage is 1/40, and all seven declared marks hold. The first run held 4 of
+  7 marks.'
+wobble_deps: []

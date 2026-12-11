@@ -188,6 +188,9 @@ class TestTheToolbox(unittest.TestCase):
                                    # 10 December 2026: tool dashboard, the
                                    # safety-and-coverage dashboard of P2.
                                    "answer_dashboard",
+                                   # 11 December 2026: tool school, the
+                                   # owner's forty school questions.
+                                   "school_forty",
                                    # Phase 186: tool rule30 and tool
                                    # conjecture (the Rule 30 study's
                                    # hypothesis engine) and tool derive
