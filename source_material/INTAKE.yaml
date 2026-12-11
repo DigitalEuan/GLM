@@ -100,10 +100,10 @@ items:
       cases and 32 kinds, and 126 Lean files where it now has 433 with no sorry. Its P0 complaints
       are gone (no tracked .pyc, the commands run); P1 is absorbed and passes its bar (the frozen
       probe 19 correct, 0 wrong, 1 refused of 20); P2 is halfway (the held-out layer exists, the adversarial
-      set does not); P3 is the next build; P4 is part done; P5 open; P6 a sandbox as the item asks;
-      P7 partly'
+      set does not); P3 is the next build; P4 is part done; P5 is built (`EXTERNAL_TRUTH_STUDY`);
+      P6 a sandbox as the item asks; P7 partly'
     date: 10 December 2026
-  stage: study_drafted
+  stage: tested
   studies:
   - SEMANTIC_PLAN_STUDY
   - GENERALIZATION_LAYER_STUDY
@@ -113,6 +113,7 @@ items:
   - tests/test_dialogue_state.py
   - tests/test_adversarial_guard.py
   - tests/test_answer_dashboard.py
+  - tests/test_external_truth.py
   test_results:
   - test: tests/test_derivation_tasks.py
     result: pass
@@ -214,6 +215,66 @@ items:
     detail: 'passed (exit 0): every collected test passed (pytest); 25 passed'
     date: 11 December 2026
     fingerprint: sha256:2fcf5e61fd97c2601f4096fb4ec0ccd8462d3adab4680b67d225e026bad483a4
+  - test: tests/test_derivation_tasks.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 12 passed'
+    date: 11 December 2026
+    fingerprint: sha256:83149043d84261e090a03c51410fc44701e3da5f37542b813df1461710dcaadd
+  - test: tests/test_derivation_planner.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 34 passed'
+    date: 11 December 2026
+    fingerprint: sha256:83149043d84261e090a03c51410fc44701e3da5f37542b813df1461710dcaadd
+  - test: tests/test_dialogue_state.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 23 passed'
+    date: 11 December 2026
+    fingerprint: sha256:83149043d84261e090a03c51410fc44701e3da5f37542b813df1461710dcaadd
+  - test: tests/test_adversarial_guard.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 24 passed'
+    date: 11 December 2026
+    fingerprint: sha256:83149043d84261e090a03c51410fc44701e3da5f37542b813df1461710dcaadd
+  - test: tests/test_answer_dashboard.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 25 passed'
+    date: 11 December 2026
+    fingerprint: sha256:83149043d84261e090a03c51410fc44701e3da5f37542b813df1461710dcaadd
+  - test: tests/test_external_truth.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 19 passed'
+    date: 11 December 2026
+    fingerprint: sha256:83149043d84261e090a03c51410fc44701e3da5f37542b813df1461710dcaadd
+  - test: tests/test_derivation_tasks.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 12 passed'
+    date: 11 December 2026
+    fingerprint: sha256:d560738f1a5cf3e7af405a6c75ca130481769e6f5de4f27f41ab1404b08c9724
+  - test: tests/test_derivation_planner.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 34 passed'
+    date: 11 December 2026
+    fingerprint: sha256:d560738f1a5cf3e7af405a6c75ca130481769e6f5de4f27f41ab1404b08c9724
+  - test: tests/test_dialogue_state.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 23 passed'
+    date: 11 December 2026
+    fingerprint: sha256:d560738f1a5cf3e7af405a6c75ca130481769e6f5de4f27f41ab1404b08c9724
+  - test: tests/test_adversarial_guard.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 24 passed'
+    date: 11 December 2026
+    fingerprint: sha256:d560738f1a5cf3e7af405a6c75ca130481769e6f5de4f27f41ab1404b08c9724
+  - test: tests/test_answer_dashboard.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 25 passed'
+    date: 11 December 2026
+    fingerprint: sha256:d560738f1a5cf3e7af405a6c75ca130481769e6f5de4f27f41ab1404b08c9724
+  - test: tests/test_external_truth.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 19 passed'
+    date: 11 December 2026
+    fingerprint: sha256:d560738f1a5cf3e7af405a6c75ca130481769e6f5de4f27f41ab1404b08c9724
   glm_use:
     command: .venv/bin/python src/GLM.py -q "show the answer dashboard"
     date: 11 December 2026
@@ -269,16 +330,27 @@ items:
     note: 30 declared dialogues in five groups; an ask where a reference is ambiguous, two scales
       never added, and a refusal carried forward.
   - part: P5 external-ground-truth validation
-    status: open
-    note: 'no layer yet: the registers are checked against themselves. It needs the owner''s choice
-      of authoritative sources before a round can start.'
-  - part: P6 program-text register
-    status: open
+    status: absorbed
     studies:
-    - SECOND_READING_STUDY
-    - PYTHON_SPEECH_STUDY
-    note: 'a sandbox by the item''s own instruction: it stays off the answering path until P5 gives
-      it a source to be checked against.'
+    - EXTERNAL_TRUTH_STUDY
+    absorbed_into:
+    - reasoning/external_truth
+    - reasoning/intervals
+    note: 'the layer reads BIPM''s SI definitions and CIAAW''s 2021 table and writes no register:
+      41 records in three domains, 31 supported, 10 disputed, 0 inconsistent, 88 of the 118 register
+      weights with no record named, and 7 of the 20 supported weights equal only at the register''s
+      own stated precision. It is on the answering path as `tool world`.'
+  - part: P6 program-text register
+    status: absorbed
+    studies:
+    - PROGRAM_REGISTER_STUDY
+    absorbed_into:
+    - reasoning/program_register
+    - runtime/toolbox
+    note: the register reads the tree's own Python -- 11,683 definitions in 593 files with module,
+      kind, signature, imports and span; 30 of 30 unique names and 30 of 30 shared names answered,
+      0 wrong, 20 of 20 disagreeing entries refused, 6 of 6 marks, on the answering path as `tool
+      source`.
   - part: P7 sparse chemistry completion
     status: open
     studies:
@@ -302,12 +374,10 @@ items:
     answers are exact rationals: 6 m/s, 8 g/cm^3, 2500 m, 1.6 m (the greatest of three heights), 18
     g/mol and 8/9. `check()` holds: 30 tasks, six per kind, unique ids, every control names its first
     unmet precondition and expects a refusal, no solvable task names one. 12 tests pass.'
-  last_action: '11 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "show the answer dashboard"
-    -- the dashboard on the answering path: seven scored sets, 1 confident wrong answer and 1 right
-    value in the wrong form each counted apart, safe coverage 112/117'
-  next_step: 'P5, P6 and P7 all wait on the owner: sources and a read date for P5, P6 stays a sandbox,
-    P7 needs provenance for the unresolved cells. The Lean owed for P3, P4, the adversarial set and
-    the dashboard needs the owner''s toolchain.'
+  last_action: '11 December 2026: advanced to tested'
+  next_step: 'P7 is the next package: it waits on provenance for the 210 unresolved chemistry cells,
+    which is the owner''s. The Lean owed for P3, P4, P5, P6, the adversarial set and the dashboard
+    needs the owner''s toolchain.'
 - id: HISTORY_RECORDED_NOW_V4_STUDY
   path: ToDo/HISTORY_RECORDED_NOW_V4_STUDY.md
   kind: full study
