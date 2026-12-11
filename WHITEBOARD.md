@@ -1,5 +1,31 @@
 # Whiteboard — the round in progress
 
+## The control the roadmap item was waiting for (11 December 2026)
+
+`GENERALIZATION_LAYER_STUDY` declared I3 against a control before any planner
+existed: the thirty frozen questions asked of the GLM without the derivation
+planner. The reading was open, so the item's help figure was unmeasured.
+
+**Declared before the run.** The control answers each question through
+`runtime.router.ask_routed` and never calls the planner. The reading is a
+count of tasks: how many of the 30 are answered, how many of the 6 solvable
+are exact, how many confident wrong answers there are, and how many of the 24
+controls are refused at their own first precondition.
+
+**Measured.** 2 of 30 answered, 28 refused. S3 exact (`2500 metres`, by the SI
+prefix definitions); S1 `6 km/h` where the key says `6 m/s` — 1 confident
+wrong answer. All 24 controls refused, none at its own first precondition:
+the words are "names no carrier in any enabled domain" and "was not
+recognised as any of". The planner's marks are unchanged at 6 of 6, 0 wrong,
+24 of 24, so the help is 5 solvable tasks exact, 24 typed refusals and one
+fewer confident wrong answer. I3 is met.
+
+**A correction about the data, recorded.** §4 of the study expected the
+control to answer none of the six solvable tasks. It answers two. The words
+stand and the correction sits beside them.
+
+The reading, task by task, is `studies/GENERALIZATION_LAYER_STUDY.md` §8.
+
 ## A derivation the caller declares, declared before measuring (11 December 2026)
 
 The derivation planner's thirty tasks are its answer key, and until now they

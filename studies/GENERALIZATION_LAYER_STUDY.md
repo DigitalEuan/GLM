@@ -4,9 +4,9 @@
 
 **Question.** Does the roadmap's P3 — typed compositional derivation — help the GLM as the roadmap offers it, once its 30 tasks run, its finite claims are proved in Lean and its help is measured against the GLM without it?
 
-**Verdict.** Not yet measured: this is the pre-registration for **P3 only**, written before any module of the round exists. P1 (typed semantic IR and planner) and P2 (held-out evaluation) are already absorbed in `SEMANTIC_PLAN_STUDY`, so P3 is the first open package by the roadmap's own order.
+**Verdict.** Not measured in full: the help is measured against the GLM without it, on the same thirty frozen questions, and the item is not finished — I2 waits on the owner's Lean build, and I4 waits on a whole-suite run this workspace does not do. With the planner the reading is 6 of 6 solvable exact, no confident wrong answer, and every control refused at its own first precondition with the witness named. Without it the machine answers 2 of the thirty: 1 of 6 solvable exact, 1 confident wrong answer in its unit, and 0 of 24 controls refused at their own first precondition, because no refusal names the underdetermination, the hole, the unit or the law. So I3 is met, and the help is a count against the control: 5 more solvable tasks exact, 24 more controls refused at their own first precondition, and one fewer confident wrong answer.
 
-**Deciding figure.** Exact correctness on the 30 pre-registered derivation tasks: at least **90% of the solvable tasks exact** — with six solvable tasks that is **all six** — **0** confident wrong answers on any of the 30, and **all 24** controls refused with a reason that names the **first unmet precondition**. Every figure is a count of tasks, with no float on the path (D7).
+**Deciding figure.** The count against the control, on the 30 pre-registered tasks: 6 of 6 solvable exact with the planner against 1 of 6 without it, 24 of 24 controls refused at their own first precondition against 0 of 24, and 0 confident wrong answers against 1. Every figure is a count of tasks, with no float on the path (D7).
 
 **Recomputed by.** (hand-written argument; nothing to recompute)
 
@@ -14,13 +14,15 @@
 
 ---
 
+*Last altered 11 December 2026 (I3's control read: §8 now holds the two readings on the same thirty questions, the control's own answers and refusals, and §4's prediction about the control corrected against the data).*
+
 *Last altered 10 December 2026 (tier-0 repair: the "Recomputed by" cell now carries the corpus's declared `NO_FUNCTION` wording, `(hand-written argument; nothing to recompute)`; the document is an argument, and the cell says so with the one string the check reads).*
 
 *Created 9 December 2026 by `python3 -m glm_universal.intake scaffold GLM_IMPROVEMENT_ROADMAP` (directive D22). Last altered 9 December 2026: Tier 0, §1 and the I3 mark written — P3 taken, P0 and P4 to P7 left with their reasons, the figure, control and bar fixed before any code. Last altered the same day: §2, §4, §5 and §6 written, and the 30 tasks declared in `reasoning/derivation_tasks.py` with six of each kind — the set is fixed before the planner exists, and the bar is restated against six solvable tasks and 24 controls. Every passage still marked as to be written is filled in, and the marks of §3 fixed, before any code of the round exists; the intake's measured gate refuses the study while any is left.*
 
 ## 0. What this document is
 
-A **pre-registration** for the intake of one supplied item. Not yet measured: this is a draft pre-registration written at intake. No mark has been taken, and no module of the round exists.
+A **pre-registration** for the intake of one supplied item, with one part of it now measured. It was written at intake, before any module of the round existed. §8 holds the reading taken on 11 December 2026: the planner's figure and the control's, on the same thirty questions. I1 and I3 are met; I2 and I4 are not read here.
 
 The item is [`source_material/ToDo/GLM_IMPROVEMENT_ROADMAP.md`](../source_material/ToDo/GLM_IMPROVEMENT_ROADMAP.md) (kind: plan); its record is `GLM_IMPROVEMENT_ROADMAP` in [`source_material/INTAKE.yaml`](../source_material/INTAKE.yaml), where it stands at *triaged*.
 
@@ -72,7 +74,7 @@ Q1 is answered by the item's own nature: the roadmap is a plan, and it carries n
 |---|---|---|
 | I1 | the item's named tests | every named test passes (`intake advance GLM_IMPROVEMENT_ROADMAP tested`) |
 | I2 | the Lean obligations of §5 | every file is in the build, imported by `AxiomAuditAll.lean`, and the build record of `scripts/rebuild_lean.sh` (a passing `lake build`) matches it and every file it imports |
-| I3 | the help it gives | **the figure:** exact correctness on the 30 pre-registered tasks, as a count. **The control:** the same 30 tasks asked of the GLM without the derivation planner — the existing session, which must answer from a register or refuse. **The bar:** all six solvable tasks exact (90% of six is six), 0 confident wrong answers on any of the 30, and all 24 controls refused with the first unmet precondition named. A planner that answers more tasks by guessing fails I3, because a confident wrong answer is counted against it and the bar allows none |
+| I3 | the help it gives (read 11 December 2026, §8) | **the figure:** exact correctness on the 30 pre-registered tasks, as a count. **The control:** the same 30 tasks asked of the GLM without the derivation planner — the existing session, which must answer from a register or refuse. **The bar:** all six solvable tasks exact (90% of six is six), 0 confident wrong answers on any of the 30, and all 24 controls refused with the first unmet precondition named. A planner that answers more tasks by guessing fails I3, because a confident wrong answer is counted against it and the bar allows none |
 | I4 | no regression | the package's tests pass after absorption |
 
 ## 4. Controls
@@ -80,6 +82,8 @@ Q1 is answered by the item's own nature: the roadmap is a plan, and it carries n
 Three, all on the same 30 frozen tasks:
 
 1. **The GLM without the planner.** The existing session is asked each of the 30 questions. It must answer from a register or refuse; it cannot derive. This is the figure the planner is measured against, and it is expected to answer none of the six solvable tasks, because none of their answers is a named register entry.
+
+   **Corrected 11 December 2026:** that prediction was wrong about the data. The machine answers two of the six without the planner — S3 exactly, through the SI prefix definitions, and S1's number 6 by the school form for average speed, in km/h. The words are kept above as they were written before the reading; the reading is in §8, and §8 says which tasks it moves.
 2. **The four control kinds as the ablation.** The 24 negative tasks are the ablation of the planner's own checks: remove the underdetermination test and U1 to U6 become confident wrong answers; remove the hole test and M1 to M6 do; remove the unit test and W1 to W6 do; remove the law test and L1 to L6 do. So each check has six tasks that fail without it, and the round can say which check carries which refusal.
 3. **A shuffled-premise variant.** Each solvable task is asked again with one premise replaced by a premise from a different task. The planner must refuse or answer the *original* value, never a confident wrong one. This is the control against a planner that reads the question and ignores the premises.
 
@@ -100,7 +104,7 @@ Nothing here claims the planner is correct. L1 to L3 are claims about the **decl
 * **No new registers.** The round adds tasks and a planner, not data.
 * **No claim about open language.** Mapping ordinary wording to a plan is P1, already absorbed elsewhere; these questions are written in the round's own words.
 * **No cost layer.** The round does not price a derivation, so it cannot say one plan is cheaper than another.
-* **No answer before the planner exists.** The 30 tasks are declared with their key; §8 stays empty until a planner is run against them.
+* **No answer before the planner exists.** The 30 tasks were declared with their key, and §8 was left empty until a planner was run against them. It now holds the two readings.
 
 ## 7. Files
 
@@ -109,7 +113,81 @@ Nothing here claims the planner is correct. L1 to L3 are claims about the **decl
 * The intake record: `source_material/INTAKE.yaml`, id `GLM_IMPROVEMENT_ROADMAP`.
 * The declared task set: [`src/glm_universal/reasoning/derivation_tasks.py`](../src/glm_universal/reasoning/derivation_tasks.py) — 30 tasks, six of each kind, with their answer key and their first unmet precondition.
 * Its tests: [`src/glm_universal/tests/test_derivation_tasks.py`](../src/glm_universal/tests/test_derivation_tasks.py) — 12 tests, including that the set holds and that every numeric premise is an exact rational.
+* The planner and the control's reading: [`src/glm_universal/reasoning/derivation_planner.py`](../src/glm_universal/reasoning/derivation_planner.py) — `planner_report()` for the plan, `control_report()` for the same thirty questions asked of the machine without it.
+* Its tests: [`src/glm_universal/tests/test_derivation_planner.py`](../src/glm_universal/tests/test_derivation_planner.py) — 32 tests, one of them over the control's thirty questions.
 
 ## 8. The measurement
 
-Not yet taken.
+*Last altered 11 December 2026 (the reading is taken: the plan and the control on the same thirty questions).*
+
+Both readings use the same thirty frozen questions, which have not moved since
+9 December. The plan's reading is §3's figure over the key, recomputed by
+`reasoning.derivation_planner.planner_report`. The control's is recomputed by
+`reasoning.derivation_planner.control_report`, which asks each question through
+`runtime.router.ask_routed` — the path a user reaches — and never calls the
+planner, so the reading is what the machine says without it.
+
+The two readings, as counts of tasks:
+
+| mark | reading | outcome |
+|---|---|---|
+| I1 | the round's own tests over the declared set | met — the set's 12 tests and the planner's 32 tests pass |
+| I3 | the figure against the control | met — with the planner 6 of 6 solvable exact, 0 confident wrong answers, 24 of 24 controls refused at their own first precondition; without it 2 of 30 answered, 1 of 6 solvable exact, 1 confident wrong answer, 0 of 24 controls refused at their own first precondition |
+| I2 | the Lean obligations of §5 | not read — this workspace has no Lean toolchain, so the file and the owner's build record are the gate |
+| I4 | no regression | not read here — the round's own gates are recorded in `DERIVATION_PLANNER_STUDY.md`, and the package's whole suite is hours on this workspace |
+
+### The control, task by task
+
+What the machine answered or refused, with no derivation planner on the path.
+
+The two answers it gave:
+
+| task | what it answered | reading |
+|---|---|---|
+| S1 | `150 / 25 = 6 km/h [exact, by the school form average-speed: distance / time]` | the value is the key's 6, the unit is not: the key says 6 m/s. A confident wrong answer |
+| S3 | `2.5 kilometres = 2500 metres -- 1 kilometre = 1000 metre (exact by the SI prefix definitions) and 1 metre = 1 metre (the SI base unit)` | exact: it holds the key's 2500 m, with the unit spelled out |
+
+The twenty-eight refusals, by their own words:
+
+| tasks | refusal |
+|---|---|
+| S2, S5, U1, U2, U3, M1, M2, M6, W1, W2, W3 | `unsolved: resolve: ... names no carrier in any enabled domain` — 11 tasks |
+| S4, S6, U4, U5, U6, M3, M4, M5, W4, W5, W6, L4, L5, L6 | `The query was not recognised as any of ...` (it lists the query kinds) — 14 tasks |
+| L1, L2 | `refused: UNKNOWN_STEP: the planner does not answer ... (no frame read the question)` |
+| L3 | `unsolved: verify: unknown concept 'How'; did you mean ['ho', 'hot', 'bo', 'bw', 'co']?` |
+
+The count: 2 of 30 answered, 28 of 30 refused. Of the six solvable tasks,
+1 is exact and 1 is wrong in its unit, and 4 are refused. Of the twenty-four
+controls, all 24 are refused and none is answered, so the control gives no
+confident wrong answer on any control and no wrong answer on any control.
+
+What it does not give is the refusal the bar asks for. None of the 24
+controls is refused at its own first precondition: no refusal names the
+underdetermination, the hole, the unit or the law. A question about an
+unmeasured volume and a question about a wrong law come back in the same
+words, so a reader cannot tell which premise failed, and cannot tell a
+principled refusal from an unread question.
+
+### What I3 is, now that both readings are in
+
+With the planner, the item's figure holds in full: 6 of 6 solvable exact, no
+confident wrong answer, and every control refused at its own first
+precondition with the witness named. Without it, the machine answers 2 of the
+thirty and refuses the rest without a reason that names a precondition.
+
+So the help is measured, and it is a count against the control: 5 more of the
+6 solvable tasks exact (6 against 1), 24 more controls refused at their own
+first precondition (24 against 0), and one fewer confident wrong answer (0
+against 1). S1 is the one confident wrong answer the control gives, and the
+planner does not: it answers 6 m/s.
+
+The item is not finished. I2 waits on the owner's Lean build, and I4 waits on
+a whole-suite run this workspace does not do.
+
+### Re-running it
+
+```bash
+PYTHONPATH=src python3 -c "from glm_universal.reasoning import derivation_planner as dp; r = dp.control_report(); print({k: v for k, v in r.items() if k != 'rows'})"
+PYTHONPATH=src python3 -c "from glm_universal.reasoning import derivation_planner as dp; [print(row['task'], row['answered'], row['text']) for row in dp.control_report()['rows']]"
+PYTHONPATH=src python3 -c "from glm_universal.reasoning import derivation_planner as dp; print(dp.planner_report()['marks'])"
+```

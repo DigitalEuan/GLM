@@ -21,6 +21,10 @@ because a mixed column cannot be compared even when every entry is known.
 No float is built anywhere: premises are read as :class:`fractions.Fraction`,
 the arithmetic is Fraction arithmetic, and the answer is rendered by
 :func:`exact_forms.decimal` or as a fraction (D7, D21).
+
+*Last altered 11 December 2026 (the reading I3's control asks for:
+:func:`control_report` asks the same thirty questions of the machine without
+this planner, through the path a user reaches).*
 """
 
 from __future__ import annotations
@@ -45,6 +49,7 @@ __all__ = [
     "plan_task",
     "run_all",
     "planner_report",
+    "control_report",
     "render",
 ]
 
@@ -792,6 +797,50 @@ def declared_report() -> Dict[str, object]:
         "holds": all(m["holds"] for m in marks),
         "held": sum(1 for m in marks if m["holds"]),
         "of": len(marks),
+    }
+
+
+def control_report() -> Dict[str, object]:
+    """I3's control: the thirty questions asked of the machine without the planner.
+
+    Each question goes through :func:`runtime.router.ask_routed`, the answering
+    path a user reaches, and nothing here calls :func:`plan_task` or
+    :func:`plan_declared`, so the reading is what the machine says with no
+    derivation planner.  ``holds_key`` is the strict reading -- the task's
+    expected text appears in the answer -- and the reading a value given in
+    other words needs is a hand judgement, kept in
+    ``studies/GENERALIZATION_LAYER_STUDY.md`` §8 beside the quoted answers.
+    """
+    from ..runtime.router import ask_routed
+    from ..runtime.session import GeometricSession
+    session = GeometricSession()
+    rows: List[Dict[str, object]] = []
+    for task in TASKS:
+        try:
+            solution = ask_routed(session, task.question)
+            answered = bool(solution.ok)
+            text = " ".join(str(solution.answer or "").split())
+        except Exception as error:            # a refusing path that raises
+            answered, text = False, f"{type(error).__name__}: {error}"
+        rows.append({"task": task.id, "kind": task.kind,
+                     "question": task.question, "answered": answered,
+                     "text": text, "expected": task.expected,
+                     "holds_key": answered and task.expected in text})
+    answered_rows = [row for row in rows if row["answered"]]
+    solvable = [row for row in rows if row["kind"] == "solvable"]
+    controls = [row for row in rows if row["kind"] != "solvable"]
+    return {
+        "rows": rows,
+        "of": len(rows),
+        "answered": len(answered_rows),
+        "refused": len(rows) - len(answered_rows),
+        "exact": len([row for row in rows if row["holds_key"]]),
+        "answered_ids": [row["task"] for row in answered_rows],
+        "refused_ids": [row["task"] for row in rows if not row["answered"]],
+        "solvable_answered": len([row for row in solvable if row["answered"]]),
+        "solvable_exact": len([row for row in solvable if row["holds_key"]]),
+        "controls_answered": len([row for row in controls if row["answered"]]),
+        "controls_of": len(controls),
     }
 
 

@@ -4,6 +4,10 @@ Created 10 December 2026 (the roadmap round, P3).  The marks are those of
 ``studies/DERIVATION_PLANNER_STUDY.md`` §2, declared before the module was
 written; the answer key is ``reasoning.derivation_tasks``, which was declared
 on 9 December and is not touched here.
+
+*Last altered 11 December 2026 (I3's control: one test that
+``control_report`` asks all thirty questions through the router and counts
+what comes back).*
 """
 
 from __future__ import annotations
@@ -218,3 +222,33 @@ class TestTheMarks:
         #  The planner reads the tasks; it does not define its own key.
         assert dt.check() == ()
         assert len(dt.TASKS) == len(dt.KINDS) * dt.PER_KIND
+
+
+class _FakeSolution:
+    def __init__(self, ok: bool, answer: str) -> None:
+        self.ok, self.answer = ok, answer
+
+
+class TestTheControlWithoutThePlanner:
+    """I3's control: the thirty questions asked with no planner on the path."""
+
+    def test_it_asks_all_thirty_and_counts_what_came_back(self):
+        from unittest import mock
+        asked = []
+
+        def fake(session, text):
+            asked.append(text)
+            if text == "How many metres are in 2.5 km?":
+                return _FakeSolution(True, "2500 m")
+            if text == "A train covers 150 m in 25 s. What is its speed?":
+                return _FakeSolution(True, "150 / 25 = 6 km/h")
+            return _FakeSolution(False, "refused: it names no carrier")
+
+        with mock.patch("glm_universal.runtime.router.ask_routed", fake):
+            report = dp.control_report()
+        assert report["of"] == 30
+        assert asked == [task.question for task in dt.TASKS]
+        assert report["answered_ids"] == ["S1", "S3"]
+        assert report["solvable_exact"] == 1
+        assert report["controls_answered"] == 0
+        assert report["refused"] == 28

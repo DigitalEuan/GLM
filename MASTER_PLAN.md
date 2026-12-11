@@ -187,6 +187,38 @@ as everything else: only the open phase is state.
 
 ---
 
+## Phase 202 — the control the roadmap item was still waiting for
+
+The roadmap study `GENERALIZATION_LAYER_STUDY` declared its I3 mark against a
+control before any planner existed: the same thirty frozen questions asked of
+the GLM **without** the derivation planner, which "must answer from a register
+or refuse". That reading was never taken, so the item's whole help figure stood
+unmeasured. This round takes it.
+
+`reasoning.derivation_planner.control_report` asks each of the thirty through
+`runtime.router.ask_routed` — the path a user reaches — and never calls the
+planner. The reading: 2 of 30 answered, 28 refused. S3 answers exactly
+(`2500 metres`, by the SI prefix definitions) and S1 answers `6 km/h` where
+the key says `6 m/s`, so the control gives 1 confident wrong answer. S2, S4,
+S5 and S6 are refused. All 24 controls are refused, and none at its own first
+precondition: the refusals say a question "names no carrier in any enabled
+domain" or "was not recognised as any of" the query kinds, so an unmeasured
+volume and a wrong law come back in the same words.
+
+Against that, the planner's declared marks are unchanged: 6 of 6 solvable
+exact, 0 confident wrong answers, 24 of 24 controls refused at their own first
+precondition with the witness named. The help is therefore a count against the
+control — 5 more solvable tasks exact, 24 more typed refusals, one fewer
+confident wrong answer — and I3 is met. I2 stays with the owner's Lean build
+and I4 with a whole-suite run this workspace does not do.
+
+One prediction was corrected against the data and recorded: §4 of the study
+expected the control to answer none of the six solvable tasks, and it answers
+two. The words are kept as written and the correction is beside them. The
+reading is `studies/GENERALIZATION_LAYER_STUDY.md` §8, and one test in
+`tests/test_derivation_planner.py` holds the control's shape: thirty
+questions asked, and what comes back counted.
+
 ## Phase 201 — a derivation the caller declares
 
 The last round took the packing item's method; this one takes the derivation

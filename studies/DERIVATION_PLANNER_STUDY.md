@@ -6,7 +6,7 @@
 
 **Verdict.** It gives answers it composes rather than looks up: a typed plan reads the premises, checks four preconditions in a declared order, then computes exactly or refuses at the first that fails; a reader looks at one row and reads the steps that produced it. All three declared marks held: 6 of 6 solvable tasks answered with the key's own answer, 0 confident wrong answers, and 24 of 24 controls refused at their own first precondition with the witness the task names; the plan fails at that precondition and at no other. A derivation the caller declares now reaches the same planner, so an answer is composed from premises the caller writes and not only from the thirty stored tasks: the six solvable tasks re-declared answer with the key's text, the twenty-four controls re-declared are refused at their own first precondition, a changed premise moves the answer, and a malformed declaration is refused by name. It is `tool plan`, and every value on the path is an exact rational.
 
-**Deciding figure.** 6 of 6 solvable exact, 0 wrong answers, 24 of 24 controls refused at their own first precondition, 3 of 3 marks, 6 of 6 marks with the declared path, and 31 tests.
+**Deciding figure.** 6 of 6 solvable exact, 0 wrong answers, 24 of 24 controls refused at their own first precondition, 3 of 3 marks, 6 of 6 marks with the declared path, and 32 tests.
 
 **Recomputed by.** `glm_universal.reasoning.derivation_planner.planner_report`
 
@@ -15,7 +15,7 @@
 **Code:** [`derivation_planner.py`](../src/glm_universal/reasoning/derivation_planner.py), reached as `tool plan`
 **Answer key:** `reasoning/derivation_tasks.py` (declared 9 December 2026, not touched)
 **Supplied item:** `source_material/ToDo/GLM_IMPROVEMENT_ROADMAP.md` (byte as supplied)
-**Created 10 December 2026.** **Last altered 11 December 2026** (a derivation the caller declares, §7).
+**Created 10 December 2026.** **Last altered 11 December 2026** (a derivation the caller declares, §7; and the reading of `GENERALIZATION_LAYER_STUDY.md` §8's control, which asks the same thirty questions with this planner left out).
 
 ---
 
@@ -167,8 +167,10 @@ preconditions of the plan are untouched, and their order with them.
 One definition was removed, not added: the mass-fraction computation now has a
 single definition, `_fraction_share`, reached both by a task of the key and by
 a declared one (D21). No float is built anywhere (D7), and
-`tests/test_derivation_planner.py` counts 31 tests, eleven of them for the
-declared path.
+`tests/test_derivation_planner.py` counts 32 tests, eleven of them for the
+declared path and one for the control of
+`GENERALIZATION_LAYER_STUDY.md` §8, which asks the same thirty questions of
+the machine with this planner left out.
 
 ```bash
 PYTHONPATH=src python3 src/GLM.py -q "derive distance=150 m; time=30 s at what is its speed"
@@ -185,4 +187,5 @@ premise is written in the text.
 PYTHONPATH=src python3 -c "from glm_universal.reasoning import derivation_planner as dp; import json; print(json.dumps(dp.planner_report()['marks'], indent=2, default=str))"
 PYTHONPATH=src python3 -c "from glm_universal.runtime.toolbox import run_tool; print(run_tool('tool plan S1'))"
 PYTHONPATH=src python3 src/GLM.py -q "run derivation task S1"
+PYTHONPATH=src python3 -c "from glm_universal.reasoning import derivation_planner as dp; r = dp.control_report(); print({k: v for k, v in r.items() if k != 'rows'})"
 ```
