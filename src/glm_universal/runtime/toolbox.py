@@ -718,6 +718,68 @@ def _elf(arg: str) -> ToolResult:
     return ToolResult(True, answer, {"puzzle": key})
 
 
+def _reach(arg: str) -> ToolResult:
+    """The elf method as a costed derivation on the answering path.
+
+    ``tool reach`` prices the GLM's own landmark counts from the declared
+    given: the shortest exact instruction program the machine finds for each,
+    or the refusal by name where the budget or the layer cap stops it.
+    ``tool reach 24`` prices one target, and ``tool reach 24 from 2 3 4``
+    prices it from other given values, which shows the cost is relative.
+    """
+    import re as _re
+    from ..reasoning import reach_program as rp
+    text = " ".join(arg.split()).strip().lower().rstrip("?.")
+    if not text or text in ("landmarks", "the landmarks"):
+        report = rp.reach_report()
+        parts = []
+        for row in report["census"]:
+            if row["steps"] is None:
+                parts.append(f"{row['value']} refused ({row['cause']})")
+            else:
+                parts.append(f"{row['value']} in {row['steps']} "
+                             f"({row['program']})")
+        message = (
+            f"the GLM's landmark counts priced by the elf method from the "
+            f"given {', '.join(str(s) for s in rp.SEEDS)}, inside "
+            f"{rp.INSTRUCTION_BUDGET} exact instructions and a layer cap of "
+            f"{rp.LAYER_CAP} states: " + "; ".join(parts) +
+            f". {report['held']} of {report['of']} declared marks hold.")
+        return ToolResult(True, message, {
+            "priced": sum(1 for r in report["census"]
+                          if r["steps"] is not None),
+            "refused": sum(1 for r in report["census"]
+                           if r["steps"] is None),
+            "marks": [(m["mark"], m["holds"]) for m in report["marks"]]})
+    target_text, _, seed_text = text.partition(" from ")
+    target_text = target_text.replace("the number ", "").strip()
+    try:
+        target = int(target_text)
+    except ValueError:
+        return ToolResult(
+            False, "refused: give a target number, as 'tool reach 24', "
+                   "optionally 'from 2 3 4', or nothing for the landmarks")
+    seeds = rp.SEEDS
+    if seed_text.strip():
+        try:
+            seeds = tuple(int(part) for part
+                          in _re.split(r"[,\s]+", seed_text.strip()) if part)
+        except ValueError:
+            return ToolResult(
+                False, f"refused: the given values {seed_text.strip()!r} are "
+                       f"not whole numbers")
+        if not seeds:
+            return ToolResult(False, "refused: no given value was named")
+    try:
+        priced = rp.price(target, seeds)
+    except rp.ReachRefusal as refusal:
+        return ToolResult(False, f"{target} is not priced: "
+                                 f"{refusal.cause}: {refusal.detail}")
+    return ToolResult(True, rp.answer_text(target, seeds),
+                      {"target": target, "seeds": list(seeds),
+                       "steps": priced["steps"], "states": priced["states"]})
+
+
 def _squares(arg: str) -> ToolResult:
     """The supplied square table, read and scored exactly.
 
@@ -2436,6 +2498,15 @@ TOOLS: Tuple[Tool, ...] = (
          "own report gives, and the second supplied file reported beside it",
          "verify", (), "studies/ELF_PROGRAM_STUDY.md", _elf,
          takes="a puzzle id such as scored_0001, or nothing for the census"),
+    Tool("reach", "reasoning.reach_program", "the elf method as a costed "
+         "derivation: from the declared given 1, 2, 3 the machine writes the "
+         "shortest exact instruction program it can find for a target, "
+         "replays it on the elf interpreter and states its instruction cost "
+         "-- or refuses by name where the declared budget or the layer cap "
+         "stops the search; the GLM's own landmark counts are the census",
+         "verify", (), "studies/ELF_METHOD_STUDY.md", _reach,
+         takes="a target such as 24, optionally 'from 2 3 4', or nothing "
+               "for the landmarks"),
     Tool("squares", "reasoning.square_table", "the supplied square table "
          "read exactly: the 1,000 rows and the 500,500-row submission, every "
          "angle-0 row verified in Fraction arithmetic (the fit and every "
@@ -2685,6 +2756,11 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
      r"(scored_\d{4})", "tool elf {1}"),
     (r"(?:show |run |check |score |read )?(?:the )?elf (?:programs|puzzles|census)",
      "tool elf"),
+    (r"(?:reach|price|cost)\s+(?:the\s+)?(?:number\s+)?(\d{1,6})\s+from\s+"
+     r"([\d\s,]+)", "tool reach {1} from {2}"),
+    (r"(?:reach|price|cost)\s+(?:the\s+)?(?:number\s+)?(\d{1,6})",
+     "tool reach {1}"),
+    (r"(?:price|reach)\s+(?:the\s+)?landmarks?", "tool reach"),
     (r"(?:score |read |check )?(?:the )?square table (?:(?:at )?row )?(\d{1,4})",
      "tool squares {1}"),
     (r"(?:score |read |check )?(?:the )?square table", "tool squares"),

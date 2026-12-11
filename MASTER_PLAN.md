@@ -187,6 +187,39 @@ as everything else: only the open phase is state.
 
 ---
 
+## Phase 198 — the elf item's method: a costed derivation on the answering path
+
+The owner's word of 11 December 2026 was that the elf item is a computational
+instruction system squeezed as far as it goes, and that its table is not what
+matters — the method is. This round takes the method.
+
+The item's machine is small and exact: seeds as the given, four exact moves
+(`+`, `-`, `*`, and an exact `/`), a value limit, a set of targets, and a score
+that is the number of instructions. `reasoning/elf_program.py` already reads
+that rule and decides the item's 1,000 supplied programs. The missing half was
+the writer: nothing in the tree could produce a program. `reasoning/
+reach_program.py` produces one. From `SEEDS = (1, 2, 3)` it searches by
+instruction count, up to a declared budget of 6 and a cap of 40,000 states in
+one layer, and writes the shortest program it finds for a target;
+`elf_program.check_program` then replays that program on the item's own rule,
+so the certificate is the item's arithmetic and not a second one.
+
+Five of five marks R1–R5 hold. The GLM's own landmark counts are priced: 24
+(the Leech dimension) in 3 instructions, 48 (the ternary Golay length) in 3,
+240 (the E8 roots) in 4, 759 (the octads) in 5, and 4096 (the Golay words) in
+4. No shorter program writes any of them, because the search rules out every
+shorter length first. The two largest, 196560 and 196883, are refused with the
+cause `undecided_within_budget` at the layer cap rather than given a guessed
+length. And the cost is relative to the given: 24 costs 3 from `1, 2, 3` and 2
+from `2, 3, 4`.
+
+`tool reach` prices the census, `tool reach 24` one target and `tool reach 24
+from 2 3 4` one target from other values; the planner's `reach` frame and the
+sentence routes `price the landmarks` and `reach 4096` reach it, so `GLM.py -q`
+answers. 17 tests pass in `tests/test_reach_program.py`, and the report takes
+854 ms. The refusal is the honest edge: a target near 2×10^5 is not priced here,
+and the study names the wider given that would price it as open.
+
 ## Phase 197 — the two items the owner made ready: the elf calculator and the square table on the answering path
 
 The owner's word of 11 December 2026 made two supplied items ready for testing

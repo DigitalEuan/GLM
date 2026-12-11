@@ -1,5 +1,61 @@
 # Whiteboard — the round in progress
 
+## The elf method, declared before measuring (11 December 2026)
+
+The owner said the elf item's value is the **method**, not its score table: a
+computational instruction system squeezed as far as it goes. The method is a
+small exact machine -- seeds, four exact moves (sum, difference, product, exact
+quotient), a value limit, a goal and a cost in instructions -- where every step
+is either exact or refused by name, and the number of instructions is the
+price of the derivation.
+
+This round carries that method onto the GLM as a costed derivation: from a
+declared given (`SEEDS = (1, 2, 3)`) the machine writes the shortest program it
+can find for a target, replays it on the item's own interpreter, and states its
+instruction cost -- or refuses by name when the declared budget (6), the
+declared layer cap (40,000 states) or the value limit stops the search. The
+first targets are the GLM's own landmark counts, so the gain is a cost on the
+tree's own numbers rather than the item's table.
+
+| mark | what it claims |
+|---|---|
+| **R1** | Every priced landmark's written program replays under the elf rule: every value inside the limit, the target reached, inside the 48 registers. |
+| **R2** | No priced landmark has a shorter program: the same search one instruction shorter finds none, because the search rules out every shorter length first. |
+| **R3** | The two landmarks past the declared layer cap are refused with the cause `undecided_within_budget` and the cap named -- never given a guessed length. |
+| **R4** | The cost is relative to the given: 24 priced from 1, 2, 3 and from 2, 3, 4 gives two different counts, and both replay. |
+| **R5** | No float on the path: no float literal and no `float()` call in the module. |
+
+The marks are fixed here and are not moved after the run. A failed mark stays
+and is reported.
+
+## The elf method, measured (11 December 2026)
+
+`reasoning/reach_program.py` writes the derivation instead of reading it: from
+`SEEDS = (1, 2, 3)` it searches by instruction count and replays the program it
+writes on `elf_program.check_program`. Five of five marks hold.
+
+| landmark | cost | program |
+|---|---|---|
+| 24, the Leech dimension | 3 | `1+3=4; 2*3=6; 4*6=24` |
+| 48, the ternary Golay length | 3 | `1+3=4; 3*4=12; 4*12=48` |
+| 240, the E8 roots | 4 | `1+3=4; 4*4=16; 16-1=15; 15*16=240` |
+| 759, the octads | 5 | `1+3=4; 4*4=16; 16*16=256; 256-3=253; 3*253=759` |
+| 4096, the Golay words | 4 | `1+3=4; 2*4=8; 8*8=64; 64*64=4096` |
+| 196560, the Leech kissing number | refused | `undecided_within_budget` at the layer cap |
+| 196883, the Monster's degree | refused | `undecided_within_budget` at the layer cap |
+
+24 costs 3 from `1, 2, 3` and 2 from `2, 3, 4`, so the cost is relative to the
+given. `tool reach` is the census, `tool reach 24` one target, `tool reach 24
+from 2 3 4` the control, and the sentence routes `price the landmarks` and
+`reach 4096` reach the planner's `reach` frame. 17 tests pass in
+`tests/test_reach_program.py`, and the whole report takes 854 ms. The two
+refusals are the edge of the method on this machine: the layer at depth 5 grows
+past 40,000 states near 2×10^5, and the lane stops by name instead of spending
+a minute on one answer.
+
+**Deciding figure.** 5 of 5 marks; 24 in 3, 48 in 3, 240 in 4, 759 in 5 and
+4096 in 4 exact instructions; 2 refusals by name; 17 tests; 854 ms.
+
 ## The two supplied items, declared before measuring (11 December 2026)
 
 The owner said two items are ready for testing and use: `squares_in_squares`

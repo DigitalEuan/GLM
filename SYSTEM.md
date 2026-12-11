@@ -12,6 +12,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 11 December 2026 (the elf item's method as a costed derivation: `tool reach` writes the shortest exact program it finds from the given 1, 2, 3 to a target and states its instruction cost — 24 in 3, 240 in 4, 759 in 5, 4096 in 4 — and refuses the two landmarks past the layer cap by name, 5 of 5 marks — `studies/ELF_METHOD_STUDY.md`).*
+
 *Last altered 11 December 2026 (the two supplied items the owner made ready: `tool elf` reading the 1,000 elf programs on the tree's own integer interpreter — 1,000 of 1,000 valid at 196,967 instructions, the item's own figure — and `tool squares` reading the square table exactly — 445 angle-0 rows verified, 555 refused as rotated, 555 beating the grid, the score a rational interval — `studies/ELF_PROGRAM_STUDY.md` and `studies/SQUARE_TABLE_STUDY.md`).*
 
 *Last altered 11 December 2026 (the four register facts: four rows in `reasoning/science_facts`, read by the planner's `science-fact` frame, two of them from a register the tree already held, so 19 of the forty answer as supplied and 20 as read, 0 wrong — `studies/SCHOOL_FACTS_STUDY.md`).*
@@ -64,6 +66,22 @@ scores 22.208484395432477..., its own metadata records 22.217428576459..., and
 the project documents record 22.208484418. The two records are
 [`studies/ELF_PROGRAM_STUDY.md`](studies/ELF_PROGRAM_STUDY.md) and
 [`studies/SQUARE_TABLE_STUDY.md`](studies/SQUARE_TABLE_STUDY.md).
+
+**The elf method, on the answering path (11 December 2026).** The item's gain
+is its method, not its table: a small exact machine whose score is the number
+of instructions. `reasoning/reach_program.py` takes the other half of it — the
+machine **writes** the program instead of reading it. From the declared given
+`1, 2, 3` it searches by instruction count, stops at a declared budget of 6
+instructions and a cap of 40,000 states in one layer, and states the cost of a
+target: 24 in 3 (`1+3=4; 2*3=6; 4*6=24`), 48 in 3, 240 in 4, 759 in 5 and 4096
+in 4. A target the cap stops is refused with the cause
+`undecided_within_budget`; 196560 and 196883 are refused that way rather than
+given a guessed length. The program is replayed by the elf interpreter, so the
+certificate is the item's rule and not a second arithmetic. `tool reach` prices
+the GLM's landmark counts, `tool reach 24` one target and `tool reach 24 from
+2 3 4` one target from other given values, and the cost moves (3 against 2), so
+a price is always relative to its given;
+[`studies/ELF_METHOD_STUDY.md`](studies/ELF_METHOD_STUDY.md) is its study.
 
 **The science facts (11 December 2026).** Four register facts the forty asked
 for stand in `reasoning/science_facts` -- water's chemical symbol, the pH of

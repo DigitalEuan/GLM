@@ -1,0 +1,92 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 11 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: 5 of 5 marks, five landmark counts priced at 3, 3, 4, 5 and 4 instructions, 2 refused
+  by name, 17 tests, and 854 milliseconds to take the whole report.
+directives: []
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - reasoning/elf_program.py
+  - reasoning/reach_program.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: ELF_METHOD_STUDY.md
+  test:
+  - test_reach_program.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: ELF_METHOD_STUDY
+junctions: []
+last_altered: 11 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - R1
+  - R2
+  - R3
+  - R4
+  - R5
+  met:
+  - R1
+  - R2
+  - R3
+  - R4
+  - R5
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: What does the supplied elf calculator give the GLM as a *method*, rather than as a score table
+  — and can the machine use it on its own numbers?
+recomputed_by: '`glm_universal.reasoning.reach_program.reach_report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-the-method-read-from-the-item
+  heading: 1. The method, read from the item
+- anchor: 2-the-bar-declared-before-any-measurement
+  heading: 2. The bar, declared before any measurement
+- anchor: 3-what-the-machine-answers
+  heading: 3. What the machine answers
+- anchor: 4-the-measurement
+  heading: 4. The measurement
+- anchor: 5-against-the-glm
+  heading: 5. Against the GLM
+- anchor: 6-what-it-gives-the-machine
+  heading: 6. What it gives the machine
+- anchor: 7-re-running-it
+  heading: 7. Re-running it
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: 'The elf method, not its table: a costed derivation the GLM can write and price'
+verdict: 'It gives a costed derivation. From a declared set of given values, a small exact machine writes
+  the shortest instruction program it can find for a target, replays that program under the item''s own
+  rule, and states the instruction count as the cost — or refuses by name where the declared instruction
+  budget, the declared layer cap or the value limit stops the search. Five of five declared marks hold:
+  five of the GLM''s landmark counts are written in at most five exact instructions from the given `1,
+  2, 3` (24 in 3, 48 in 3, 240 in 4, 759 in 5, 4096 in 4), and the two largest (196560 and 196883) are
+  refused with the cause `undecided_within_budget` at the declared layer cap rather than given a guessed
+  length.'
+wobble_deps: []

@@ -11,7 +11,7 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
-*Last altered 11 December 2026 (item 13: the two supplied items the owner made ready — the elf calculator read by `tool elf`, 1,000 of 1,000 programs valid at 196,967 instructions, and the square table read exactly by `tool squares`, 4 of 5 marks with the score-interval mark failing against the table's own metadata).*
+*Last altered 11 December 2026 (item 13: the two supplied items the owner made ready — the elf calculator read by `tool elf`, 1,000 of 1,000 programs valid at 196,967 instructions, and the square table read exactly by `tool squares`, 4 of 5 marks with the score-interval mark failing against the table's own metadata; and the elf item's method taken as a costed derivation by `tool reach`, 5 of 5 marks).*
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
@@ -1015,6 +1015,17 @@ that need deeper investigation and fixing/testing.
     which of the item's three readings is its own is the owner's to settle, and
     the remaining parts of `hiding_in_floats` (`Process-Based Exact Arithmetic`
     and the four `study4_*` scripts) are unmeasured.
+
+    The owner then said the item's value is its method, not its score table. The
+    method is taken in [`ELF_METHOD_STUDY.md`](studies/ELF_METHOD_STUDY.md): a
+    costed derivation. From the declared given `1, 2, 3` the machine writes the
+    shortest exact instruction program it can find for a target, replays it on
+    the item's own interpreter and states the instruction count -- 24 in 3,
+    48 in 3, 240 in 4, 759 in 5 and 4096 in 4 -- and refuses the two landmarks
+    past the declared layer cap (196560 and 196883) with the cause
+    `undecided_within_budget`, never a guessed length. `tool reach`, `tool
+    reach 24` and `tool reach 24 from 2 3 4` are the answering path, and five of
+    the five declared marks R1-R5 hold with 17 tests.
 
 ### 2.2 Smaller follow-ups left by closed studies
 

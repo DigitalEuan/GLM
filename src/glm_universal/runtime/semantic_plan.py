@@ -1058,6 +1058,27 @@ def frame_squares(t: str, g: Grounder) -> List[Plan]:
     return []
 
 
+def frame_reach(t: str, g: Grounder) -> List[Plan]:
+    """A costed derivation: a target priced from the given (11 December 2026).
+
+    The elf method's other half: from the declared given the machine writes
+    the shortest exact instruction program it can find for a target and
+    states its cost, or refuses by name.  A question that names other given
+    values is read too, so the cost is shown to be relative to the given.
+    """
+    m = re.fullmatch(r"(?:reach|price|cost)\s+(?:the\s+)?(?:number\s+)?"
+                     r"(\d{1,6})(?:\s+from\s+([\d\s,]+))?", t)
+    if m:
+        seeds = (" ".join(m.group(2).replace(",", " ").split())
+                 if m.group(2) else "")
+        return [Plan("reach", "compute",
+                     (Slot("target", m.group(1), m.group(1), "number"),),
+                     compute="reach", args=(m.group(1), seeds))]
+    if re.fullmatch(r"(?:price|reach|cost)\s+(?:the\s+)?landmarks?", t):
+        return [Plan("reach", "compute", (), compute="reach", args=("", ""))]
+    return []
+
+
 def frame_prime(t: str, g: Grounder) -> List[Plan]:
     m = re.fullmatch(rf"(?:is|tell me whether|tell me if|check whether|"
                      rf"check if|whether)\s+(?:the number\s+)?({_NUMBER})\s+"
@@ -1665,6 +1686,7 @@ FRAMES: Tuple[Tuple[str, Frame], ...] = (
     ("science-fact", frame_science_fact),
     ("elf", frame_elf),
     ("squares", frame_squares),
+    ("reach", frame_reach),
     ("prime", frame_prime),
     ("gcd-lcm", frame_gcd_lcm),
     ("certificate", frame_certificate),
@@ -1924,6 +1946,39 @@ def run_plan(session, plan: Plan) -> Outcome:
                         f"{'contains it' if s3['contains'] else 'does not contain it'}. "
                         f"{report['held']} of {report['of']} declared marks "
                         f"hold.")
+            elif plan.compute == "reach":
+                from ..reasoning import reach_program as rp
+                target, given = str(plan.args[0]), str(plan.args[1])
+                if not target:
+                    report = rp.reach_report()
+                    parts = []
+                    for row in report["census"]:
+                        if row["steps"] is None:
+                            parts.append(f"{row['value']} refused "
+                                         f"({row['cause']})")
+                        else:
+                            parts.append(f"{row['value']} in {row['steps']} "
+                                         f"({row['program']})")
+                    value = str(sum(1 for r in report["census"]
+                                    if r["steps"] is not None))
+                    answer = (
+                        f"the GLM's landmark counts priced by the elf method "
+                        f"from the given "
+                        f"{', '.join(str(s) for s in rp.SEEDS)}: "
+                        + "; ".join(parts) +
+                        f". {report['held']} of {report['of']} declared "
+                        f"marks hold.")
+                else:
+                    seeds = (tuple(int(part) for part in given.split())
+                             if given else rp.SEEDS)
+                    try:
+                        priced = rp.price(int(target), seeds)
+                    except rp.ReachRefusal as refusal:
+                        raise Refusal(
+                            f"{target} is not priced: {refusal.cause}: "
+                            f"{refusal.detail}") from None
+                    value = str(priced["steps"])
+                    answer = rp.answer_text(int(target), seeds)
             elif plan.compute == "school-half":
                 form_id, left = plan.args          # type: ignore[misc]
                 raise Refusal(
