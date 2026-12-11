@@ -119,6 +119,8 @@ The canonical release remains 180,961 instructions, with 1,000/1,000 exact-valid
 
 The immediate priority is correctness of the experimental harness. Do not expand the route vocabulary, increase enumeration caps, or infer saturation until the corrected three-step path produces independently traceable valid mutations. A successful smoke test should show at least one route reaching the full three-operation insertion path and should record exact intermediate values before schedule evaluation. Only then should the bounded diversity pilot be rerun and compared against the 180,961 canonical rows.
 
+The detailed corrected design is recorded outside the repository at `/home/ubuntu/elf-phase20-results/PHASE20_CORRECTED_HARNESS_DESIGN.md`. Its hard invariants are: `route_len == len(ops)`, `len(intermediates) == route_len - 1`, `materialized_block_len == route_len`, `len(mutated) == len(original) + route_len - 1`, exact prefix/suffix preservation, final destination preservation, and agreement between an independent route-value oracle and the full exact validator. Harness defects must be classified separately from candidate invalidity and schedule saturation.
+
 ## Research priorities after the first pilot
 
 Use the pilot results to select one of these bounded follow-ups:
