@@ -37,8 +37,8 @@ Quote these verbatim.  `tests/test_figures.py` finds every phrase of the shape i
 | `version` | 1.23.0 |
 | `subpackages` | substrate, data_objects, reasoning, semantics, recipe, language, runtime, migration, benchmarks, capabilities, evaluation |
 | `subpackage_count` | 11 |
-| `modules_by_subpackage` | substrate 14, data_objects 14, reasoning 274, semantics 6, recipe 4, language 7, runtime 84, migration 3, benchmarks 2, capabilities 4, evaluation 55 |
-| `module_count` | 467 |
+| `modules_by_subpackage` | substrate 14, data_objects 14, reasoning 275, semantics 6, recipe 4, language 7, runtime 84, migration 3, benchmarks 2, capabilities 4, evaluation 55 |
+| `module_count` | 468 |
 | `query_kinds` | verify, analogy, describe, nearest, product, cluster, spatial, project, trilinear, coherence, report, angle, task, pi_groups, meaning, real, compare, measure, comparative, derive, field, ordering, extremum, carrier, locate, hole, corpus, tool, study, sequence, dynamics, unknown |
 | `query_kind_count` | 32 |
 | `report_subjects` | relations, leech distribution, theta, subalgebra, information loss, golay decoding, superposition, leech construction, facets, monster stack, multiresolution, migration, state migration, concept store, fusion, benchmarks, semantics, infinite values, capabilities, analogies, conjugates, completion, vagueness, admission, transform decoder, deep holes, units, molecules, chemistry coverage, blueprint, reversible, mantissa, engine, noise, signature, drift, catalog, containers, companion, lattices, shells, llvq, harmony, economics, lean, directives, pipeline, escalation, measure, names, recipe, language, searchloop, retrieval, relay, anonymous, controller, generated, landscape, hole classifier, hole ladder, hole failures, hole configuration, cumulativity, query escalation, review sweep, routes, dynamics |
@@ -182,4 +182,4 @@ Quote these verbatim.  `tests/test_figures.py` finds every phrase of the shape i
 |---|---|
 | `test_files` | 299 |
 | `file_names` | test_address_read.py, test_admission.py, test_adversarial_dialogue.py, test_adversarial_guard.py, test_affine_output.py, test_agree_channel.py, test_analogy_models.py, test_anonymous.py, test_answer_dashboard.py, test_answering_question.py, test_apply_reorganisation.py, test_ast_index.py, test_axiom_guard.py, test_benchmarks.py, test_blockers.py, test_blueprint.py, test_budget_reading.py, test_capabilities.py, test_carried_fork.py, test_carried_read.py, test_carrier_read.py, test_catalog.py, test_catenary_hodge_item.py, test_cell_guard.py, test_celsius_register.py, test_cent_bridge.py, test_cent_router.py, test_cent_union.py, test_cent_wheels.py, test_citation_scope.py, test_coherence.py, test_colour_induction.py, test_column_extremum.py, test_combiner.py, test_companion.py, test_comparative.py, test_comparison_classes.py, test_composed_radical.py, test_confidence_curve.py, test_confidence_floor.py, test_configuration_classifier.py, test_configuration_reading.py, test_conjugate.py, ... |
-| `collected` | 7246 |
+| `collected` | 7255 |

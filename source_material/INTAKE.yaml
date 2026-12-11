@@ -6632,16 +6632,27 @@ items:
     detail: 'passed (exit 0): every collected test passed (pytest); 27 passed'
     date: 11 December 2026
     fingerprint: sha256:35e7ec71cda1d2cc0d02d93f27bd46c92cffc0f93d3895df0b1320284cce2d6b
-  glm_use:
-    command: .venv/bin/python src/GLM.py -q "what is 25% of 160"
+  - test: tests/test_school_forty.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 24 passed'
     date: 11 December 2026
-    shows: 'a school question answered on the ordinary path by a declared form: 25% of 160 = 40, where
-      the first round refused it'
+    fingerprint: sha256:fe251f37e4d66dcd0e09ee75efabcd632bd4a2ae1c71f3d0a6d636ad01c6a9dc
+  - test: tests/test_school_forms.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 36 passed'
+    date: 11 December 2026
+    fingerprint: sha256:fe251f37e4d66dcd0e09ee75efabcd632bd4a2ae1c71f3d0a6d636ad01c6a9dc
+  glm_use:
+    command: .venv/bin/python src/GLM.py -q "what is the net force on a 5 kg object accelerating at
+      3 m/s^2"
+    date: 11 December 2026
+    shows: 'the force law declared once in physics_laws and read by the school form: 15 N, with every
+      word of the question consumed'
     status: pass
-    output: 'ANSWER  25% of 160 = 40 [exact, by the school form percent-of: n * p / 100]'
-  last_action: '11 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "what is 25% of 160"
-    -- a school question answered on the ordinary path by a declared form: 25% of 160 = 40, where
-    the first round refused it'
+    output: 'ANSWER  5 kg x 3 m/s^2 = 15 N [exact, by the school form force: mass x acceleration]'
+  last_action: '11 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "what is the net force
+    on a 5 kg object accelerating at 3 m/s^2" -- the force law declared once in physics_laws and read
+    by the school form: 15 N, with every word of the question consumed'
   next_step: supply the four facts and the twenty-one operations in the list's own order, re-running
     the forty after each supply; the fourteen walls stay named
   study: SCHOOL_FORTY_STUDY

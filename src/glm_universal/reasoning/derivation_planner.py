@@ -31,6 +31,7 @@ from typing import Dict, List, Optional, Sequence, Tuple
 
 from .derivation_tasks import KINDS, PER_KIND, TASKS, Task
 from .exact_forms import decimal
+from .physics_laws import LAWS as PHYSICS_LAWS, LawRefusal
 
 __all__ = [
     "PRECONDITIONS",
@@ -66,7 +67,10 @@ class Law:
 
 #: The laws, each named by its own equation so a refusal can quote it.
 LAWS: Dict[str, Law] = {
-    "speed": Law("speed", "speed = distance / time", ("a distance", "a time")),
+    #  The speed and force laws are declared once, in ``physics_laws``: this
+    #  planner reads them from named premises, the school forms read the same
+    #  laws from numbers in a question (11 December 2026, D21).
+    "speed": PHYSICS_LAWS["speed"],       # type: ignore[dict-item]
     "density": Law("density", "density = mass / volume", ("a mass", "a volume")),
     "conversion": Law("conversion", "a length conversion", ("a length", "a factor")),
     "maximum": Law("maximum", "a maximum over a column", ("a column",)),
@@ -74,7 +78,7 @@ LAWS: Dict[str, Law] = {
                       ("a formula", "a mass")),
     "fraction": Law("fraction", "the mass fraction law", ("a compound", "a mass")),
     "area": Law("area", "area = width x height", ("a width", "a height")),
-    "force": Law("force", "force = mass x acceleration", ("a mass", "an acceleration")),
+    "force": PHYSICS_LAWS["force"],       # type: ignore[dict-item]
     "mass conversion": Law("mass conversion", "a mass conversion", ("a mass", "a mass")),
 }
 
@@ -267,7 +271,10 @@ def plan_task(task: Task) -> Dict[str, object]:
                         f"{', '.join(unknowns)} are not known", count, plan)
 
     #  -- the plan runs ----------------------------------------------------
-    computed = _compute(asked, by_name)
+    try:
+        computed = _compute(asked, by_name)
+    except LawRefusal as refusal:              # a law whose divisor is 0
+        return _refusal("data", f"refused: {refusal}", "a zero value", plan)
     if computed is None:                       # pragma: no cover - a law gap
         return _refusal("law", "refused: no plan this planner holds reaches the "
                         "answer", LAWS[asked].says, plan)
@@ -368,7 +375,8 @@ def _compute(asked: str,
         distance, time = value_of("distance"), value_of("time")
         if distance is None or time is None:
             return None
-        return f"{render(distance / time)} m/s", render(distance / time)
+        speed = PHYSICS_LAWS["speed"].value(distance, time)
+        return f"{render(speed)} m/s", render(speed)
     if asked == "density":
         mass, volume = value_of("mass"), value_of("volume")
         if mass is None or volume is None:
@@ -427,7 +435,7 @@ def _compute(asked: str,
         mass, acceleration = value_of("mass"), value_of("acceleration")
         if mass is None or acceleration is None:
             return None
-        force = mass * acceleration
+        force = PHYSICS_LAWS["force"].value(mass, acceleration)
         return f"{render(force)} N", render(force)
     return None
 

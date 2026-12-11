@@ -42,6 +42,11 @@ written records `RIGHT_KEYS` and `RIGHT_KEYS_READ`.
 **Supplied item:** `source_material/ToDo/40_questions.txt`, digest
 `27c578c3…0e4ff`, byte as supplied
 **Created 11 December 2026.**
+**Last altered 11 December 2026** (the second review: one definition per law
+in `reasoning/physics_laws`, and a form that must consume the whole question or
+refuse — §1 records both and §4's run 6 measures them; the counts are the same
+15 and 16).
+
 **Last altered 11 December 2026** (the wiring round: the school forms, the
 `school` frame, the second presentation, and the two wrong answers the reading
 pass found; §4 keeps the first round's 1 of 40).
@@ -84,6 +89,43 @@ question written for a reader of English costs a little even when the operation
 is there — and the quadratic is the case where it costs the answer: *find the
 roots of the quadratic equation x^2 - 5x + 6 = 0* refuses, and the same
 question without the four words *the quadratic equation* is answered.
+
+### One definition per law
+
+The owner's second review found the wiring round computing a speed and a force
+twice: the form `average-speed` divided a distance by a time, the form `force`
+multiplied a mass by an acceleration, and the derivation planner did both again
+from its own copy of the two laws. Two copies of a law drift — a change to one
+leaves the other answering the old law — so both readers now take the law from
+`reasoning/physics_laws.py`, which declares each law once: its equation, the
+kinds of premise it takes, its right-hand side in words, and its exact
+computation. `derivation_planner.LAWS["speed"]` **is**
+`physics_laws.LAWS["speed"]`, by identity, and a test asserts the identity
+rather than the text. A law whose divisor is 0 refuses there, once, so neither
+reader raises a traceback for a zero time.
+
+### The whole question, or no answer
+
+A form used to answer as soon as its own words and slots were present, whatever
+else the question said. That lets a half match become a wrong answer: *what is
+25% of 160 grams* read the percent form and dropped *grams*. A form now
+declares the words it reads, and every word of the question must be read — a
+number, a declared word, the word a slot was read from, or a word that carries
+nothing (*a*, *the*, *what*, *is*, *how many*). A word left over is a **half
+match**: `read` returns nothing, `read_half` names the word, the planner
+refuses with that word in the sentence, and `tool school` counts the case in a
+half-read census — the list to develop. On the ordinary path:
+
+```
+$ GLM.py -q "what is 25% of 160 grams"
+UNSOLVED  refused: the school form percent-of reads part of this question and
+          does not read 'grams', so the question is half read and is not answered
+```
+
+Of the forty, no form half-reads a question today, so the census is empty and
+the counts stay 15 and 16. The rule is not free: every word a form may read is
+now written down in `school_forms.FORMS`, and a word missing from that list
+costs an answer rather than buying one.
 
 ## 2. The bar, declared before the first run
 
@@ -204,6 +246,18 @@ the key says `3/5`. That is the dashboard's **form miss** — a right value in
 another form — and the fix is not to weaken the key but to say both: the answer
 now reads `3/5, which is 0.6`.
 
+**Run 6, after the second review (one law, one reading).** 15 answered as
+supplied, 16 as read, 0 wrong, 10 of 10 marks, 39 seconds — the same counts as
+run 5. The tightening is real and was measured on the way: with the whole
+question rule in place and the words of the forms not yet declared, run 6 first
+refused `school-25` and `school-10` as half matches (*acting*, *other*) and the
+permutation as a half match (*can*) — three questions the forms were answering
+while dropping a word. Each of those words carries nothing the computation
+reads, so each was added to the form's or to the filler's declaration, and the
+three answer again. Two wrong answers were also fixed at the cause: a
+zero-time speed raised `ZeroDivisionError` from the planner instead of
+refusing, and it now refuses once, in `physics_laws`.
+
 **What the two passes differ in.** One case: the quadratic. Four words of
 English prose cost a whole answer, which is the owner's point about presenting
 questions and is exactly why the second column exists.
@@ -243,6 +297,8 @@ PYTHONPATH=src python3 -m pytest -q src/glm_universal/tests/test_school_forms.py
   a set or a tool.
 * **Shows:** 15 of the 40 answered as supplied and 16 as read, 0 wrong in
   either pass, and the 25 remaining refusals each with what it needs.
+* **Does not give:** a second copy of any law: a speed and a force are computed
+  in `physics_laws` once, and both readers call it.
 * **Does not give:** the calculus, the like terms, the projectile, the photon,
   the four facts or the fourteen walls. They are named, not filled.
 * **Does not give:** an independent author, and not a reading of the four

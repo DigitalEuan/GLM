@@ -100,6 +100,61 @@ class TestTheReading:
         assert got is not None and got[2] == ("25", "160")
 
 
+class TestTheWholeQuestion:
+    """A form answers only when it consumes the whole question (11 December 2026)."""
+
+    def test_a_word_the_form_does_not_read_makes_a_half_match(self):
+        #  grammes are a unit this form does not carry, so the form reads half
+        #  the question and must not answer it.
+        assert sf.read("what is 25% of 160 grams") is None
+        assert sf.read_half("what is 25% of 160 grams") == ("percent-of",
+                                                           ("grams",))
+
+    def test_a_half_match_refuses_on_the_ordinary_path_and_names_the_word(self):
+        answer = ask_routed(GeometricSession(), "what is 25% of 160 grams")
+        assert not answer.ok
+        said = f"{getattr(answer, 'error', '') or ''} {answer.answer or ''}"
+        assert "grams" in said and "half read" in said
+
+    def test_the_words_that_carry_nothing_are_consumed(self):
+        #  A question word, an article and a linking verb carry nothing the
+        #  form reads, and the same question answers with them and without.
+        assert sf.read("what is 25% of 160") is not None
+        assert sf.read("how much is 25% of 160") is not None
+
+    def test_every_form_declares_the_words_it_reads(self):
+        for form in sf.FORMS:
+            assert form.consumes, f"{form.id} declares no word it reads"
+
+    @pytest.mark.parametrize("question", [
+        "what is 25% of 160",
+        "what is the third angle of a triangle whose other angles are 45 "
+        "degrees and 65 degrees",
+        "what is the kinetic energy of a 2 kg ball moving at 4 m/s",
+    ])
+    def test_a_full_match_leaves_no_word_over(self, question):
+        got = sf.read(question)
+        assert got is not None
+        assert sf.residue(got[0], question, got[2]) == ()
+
+
+class TestTheLawsAreDeclaredOnce:
+    def test_the_speed_law_and_the_force_law_have_one_record(self):
+        from glm_universal.reasoning import derivation_planner as dp
+        from glm_universal.reasoning import physics_laws as pl
+        assert dp.LAWS["speed"] is pl.LAWS["speed"]
+        assert dp.LAWS["force"] is pl.LAWS["force"]
+        assert sf.FORMS_BY_ID["average-speed"].says == pl.LAWS["speed"].says
+        assert sf.FORMS_BY_ID["force"].says == pl.LAWS["force"].says
+
+    def test_a_law_refuses_a_zero_divisor_instead_of_raising(self):
+        from glm_universal.reasoning import physics_laws as pl
+        with pytest.raises(pl.LawRefusal):
+            pl.LAWS["speed"].value(Fraction(120), Fraction(0))
+        with pytest.raises(sf.FormRefusal):
+            sf.solve("average-speed", Fraction(120), Fraction(0))
+
+
 class TestTheWiring:
     @pytest.mark.parametrize("question,fragment", [
         ("what is 25% of 160", "40"),

@@ -36,8 +36,17 @@ supplied pass hid (a permutation counted from the word `the`; a sine written
 `0.6` where the key says `3/5`); both are fixed at the cause. Left: 4 register
 facts, 7 operations and 14 walls.
 
+**Verdict (the second review).** The owner found two more faults in the wiring
+round, and both were faults of the same kind. A speed and a force were computed
+twice — once in the school forms, once in the derivation planner — and are now
+declared once in `reasoning/physics_laws`, read by both. And a form used to
+answer with a word of the question left unread; it now answers only when it
+consumes the whole question, and a leftover word refuses the question and is
+named. The counts did not move: 15 answered as supplied, 16 as read, 0 wrong,
+10 of 10 marks.
+
 **Deciding figure.** 40 cases, 15 answered as supplied and 16 as read, 0 wrong
-in either pass, 7 operations and 4 facts and 14 walls left, 10 of 10 marks, 51
+in either pass, 7 operations and 4 facts and 14 walls left, 10 of 10 marks, 60
 tests, and 39 seconds to ask all forty twice.
 
 **Recomputed by.** `glm_universal.evaluation.school_forty.school_report`

@@ -36,7 +36,10 @@ question of those shapes is answered on the ordinary path
 forty supplied questions twice, as supplied and as the machine reads them: 15
 answered as supplied, 16 as read, 0 confidently wrong in either pass, and the 25
 remaining refusals each with what it needs -- 7 operations, 4 register facts and
-14 walls. That record is the list [`STATUS.md`](STATUS.md) §2.1 item 12 works
+14 walls.  Each law those forms use is declared once, in
+`reasoning/physics_laws`, and read from there by the typed planner too; and a
+form answers only when it consumes the whole question, so a word it does not
+read refuses the question and is named in the refusal. That record is the list [`STATUS.md`](STATUS.md) §2.1 item 12 works
 from, and [`studies/SCHOOL_FORTY_STUDY.md`](studies/SCHOOL_FORTY_STUDY.md) is its
 study.
 

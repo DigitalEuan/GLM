@@ -967,7 +967,7 @@ def frame_arithmetic(t: str, g: Grounder) -> List[Plan]:
 def frame_school(t: str, g: Grounder) -> List[Plan]:
     """A school question form (11 December 2026).
 
-    Twelve shapes the forty supplied school questions needed -- a percent of a
+    Fourteen shapes the forty supplied school questions needed -- a percent of a
     number, a third angle, a mean speed, a force, a kinetic energy, a wave's
     speed, Ohm's law, two resistors in parallel, a slope, a base-2 logarithm, a
     multiset permutation and a modulus.  The forms and their exact computations
@@ -978,7 +978,16 @@ def frame_school(t: str, g: Grounder) -> List[Plan]:
     from ..reasoning import school_forms as sf
     got = sf.read(t)
     if got is None:
-        return []
+        #  A half match: a form's own words and slots are here and other words
+        #  of the question are not read by it.  It plans a refusal that names
+        #  the words it cannot read, so a half-read question is never answered
+        #  (11 December 2026).
+        half = sf.read_half(t)
+        if half is None:
+            return []
+        form_id, left = half
+        return [Plan("school", "compute", (), compute="school-half",
+                     args=(form_id, ", ".join(left)))]
     form_id, values, words = got
     return [Plan("school", "compute",
                  tuple(Slot("number", str(value), word, f"form:{form_id}")
@@ -1765,6 +1774,12 @@ def run_plan(session, plan: Plan) -> Outcome:
                                              *plan.args[1:])      # type: ignore[arg-type]
                 except sf.FormRefusal as refusal:
                     raise Refusal(str(refusal)) from None
+            elif plan.compute == "school-half":
+                form_id, left = plan.args          # type: ignore[misc]
+                raise Refusal(
+                    f"refused: the school form {form_id} reads part of this "
+                    f"question and does not read '{left}', so the question is "
+                    f"half read and is not answered")
             elif plan.compute == "not-linear":
                 raise Refusal(f"{plan.args[0]} is not a linear equation in "
                               f"x and y, and only those are solved here")

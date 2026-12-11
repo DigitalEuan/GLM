@@ -91,6 +91,7 @@ NEEDS: Tuple[str, ...] = ("operation", "fact", "wall")
 #: phrases are the refusal's own words, so a bucket is read and not guessed; a
 #: refusal that holds none of them is ``unnamed`` and mark S3 fails on it.
 CAUSES: Tuple[Tuple[str, str], ...] = (
+    ("half read", "is half read"),
     ("no carrier", "names no carrier in any enabled domain"),
     ("no carrier", "does not parse as a chemical formula either"),
     ("not a route", "was not recognised as any of"),
@@ -416,6 +417,13 @@ def score(item: SchoolItem, ok: bool, text: str) -> str:
     return "right" if any(fragment in low for fragment in item.expect) else "wrong"
 
 
+def _school_half(text: str) -> List[str]:
+    """The words a school form would leave unread, or ``[]`` (11 December 2026)."""
+    from ..reasoning import school_forms as forms
+    got = forms.read_half(text)
+    return list(got[1]) if got is not None else []
+
+
 def run(session=None, limit: Optional[int] = None) -> List[Dict[str, object]]:
     """Every case, asked once through the path a user reaches."""
     from ..runtime.router import ask_routed
@@ -438,6 +446,11 @@ def run(session=None, limit: Optional[int] = None) -> List[Dict[str, object]]:
         except Exception as error:               # a refusing path that raises
             ok2, text2 = False, f"{type(error).__name__}: {error}"
         verdict2 = score(item, ok2, text2)
+        #  The half-read census (11 December 2026): a form may read part of a
+        #  question, and then it refuses instead of answering.  The words it
+        #  would leave are counted here, so they are the list to develop.
+        left = _school_half(item.question)
+        left2 = _school_half(presented)
         rows.append({
             "key": item.key, "number": item.number, "topic": item.topic,
             "difficulty": item.difficulty, "question": item.question,
@@ -449,6 +462,8 @@ def run(session=None, limit: Optional[int] = None) -> List[Dict[str, object]]:
             "verdict_presented": verdict2,
             "cause_presented": cause(text2) if verdict2 == "refused" else "",
             "text_presented": " ".join(str(text2).split())[:300],
+            "half": left,
+            "half_presented": left2,
         })
     return rows
 
@@ -478,6 +493,8 @@ def tally(rows: Sequence[Dict[str, object]]) -> Dict[str, object]:
             "moved_keys": [str(r["key"]) for r in rows
                            if r["verdict"]
                            != r.get("verdict_presented", r["verdict"])],
+            "half_keys": [str(r["key"]) for r in rows
+                          if r.get("half") or r.get("half_presented")],
             "coverage": coverage,
             "coverage_text": f"{counts['right']}/{cases}",
             "right_keys": [str(r.get("key", "")) for r in rows
@@ -598,6 +615,10 @@ def render(report: Dict[str, object]) -> str:
                      + ", ".join(total["read_wrong_keys"]))   # type: ignore[index]
     if total["moved_keys"]:                                   # type: ignore[index]
         lines.append("moved by the reading: " + ", ".join(total["moved_keys"]))  # type: ignore[index]
+    if total["half_keys"]:                                    # type: ignore[index]
+        lines.append("a form reads part of these and refuses them, the words "
+                     "it does not read being the list to develop: "
+                     + ", ".join(total["half_keys"]))         # type: ignore[index]
     for mark in report["marks"]:                              # type: ignore[union-attr]
         state = "holds" if mark["held"] == mark["of"] else "FAILS"
         lines.append(f"{mark['mark']}  {state}  {mark['claim']}")

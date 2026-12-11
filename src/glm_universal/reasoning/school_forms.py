@@ -25,6 +25,14 @@ The reading is exact: every number is an ``int`` or a
 :class:`~fractions.Fraction`, no float is built (D7), and a value that is not
 exact is refused rather than rounded.
 
+A form answers only when it **consumes the whole question** (added 11 December
+2026): its numbers, the words it declares reading, and the words that carry
+nothing (:data:`_FILLER`).  A question with a word left over is a *half match*:
+:func:`read` returns nothing for it and :func:`read_half` names the word, so the
+planner refuses it and says which word it could not read.  Two of the forms are
+laws the tree already states (:mod:`glm_universal.reasoning.physics_laws`), so a
+speed and a force are computed in one place and not two.
+
 *Created 11 December 2026 (the school fortnight: the forms the forty questions
 needed, so the same forty presented the way the machine reads them are
 answered).*
@@ -37,8 +45,10 @@ from dataclasses import dataclass
 from fractions import Fraction
 from typing import Callable, List, Optional, Tuple
 
-__all__ = ["Form", "FORMS", "FORMS_BY_ID", "FormRefusal", "read", "solve",
-           "form_census", "render_value"]
+from .physics_laws import LAWS as PHYSICS_LAWS, LawRefusal
+
+__all__ = ["Form", "FORMS", "FORMS_BY_ID", "FormRefusal", "read", "read_half",
+           "residue", "solve", "form_census", "render_value"]
 
 
 class FormRefusal(ValueError):
@@ -47,46 +57,132 @@ class FormRefusal(ValueError):
 
 @dataclass(frozen=True)
 class Form:
-    """One school question form: its words, its slots and its computation."""
+    """One school question form: its words, its slots and its computation.
+
+    ``consumes`` is the second half of the declaration: the words the form
+    reads besides the numbers.  A form answers only when every word of the
+    question is either read (a number, one of these words, or the word a slot
+    was read from) or one of :data:`_FILLER`'s.  A word left over refuses the
+    question rather than being ignored (11 December 2026), so a half match is
+    never an answer.
+    """
 
     id: str
     says: str
     takes: Tuple[str, ...]
     answers: str
+    consumes: Tuple[str, ...] = ()
 
 
 FORMS: Tuple[Form, ...] = (
     Form("percent-of", "a percent of a number: p percent of n", ("a rate", "a number"),
-         "n * p / 100"),
+         "n * p / 100",
+         ("percent", "per", "cent", "percentage")),
     Form("third-angle", "the third angle of a triangle from two of them",
-         ("two angles in degrees",), "180 - a - b"),
-    Form("average-speed", "an average speed from a distance and a time",
-         ("a distance", "a time"), "distance / time"),
-    Form("force", "a net force from a mass and an acceleration",
-         ("a mass", "an acceleration"), "mass x acceleration"),
+         ("two angles in degrees",), "180 - a - b",
+         ("third", "angle", "angles", "triangle", "triangles", "degrees",
+          "degree", "deg", "measure", "measures", "measuring", "measurement",
+          "sum", "interior")),
+    #  The speed law is declared once, in ``physics_laws``; this form is the
+    #  same law read from a question rather than from named premises.
+    Form("average-speed", PHYSICS_LAWS["speed"].says,
+         PHYSICS_LAWS["speed"].takes, PHYSICS_LAWS["speed"].answers,
+         ("average", "speed", "speeds", "fast", "car", "cars", "train",
+          "trains", "bus", "cyclist", "runner", "object", "travels",
+          "travel", "travelled", "traveled", "travelling", "traveling",
+          "covers", "cover", "km", "kilometre", "kilometres", "kilometer",
+          "kilometers", "m", "metre", "metres", "meter", "meters", "hour",
+          "hours", "h", "minute", "minutes", "min", "second", "seconds",
+          "s", "takes", "take", "journey")),
+    Form("force", PHYSICS_LAWS["force"].says, PHYSICS_LAWS["force"].takes,
+         PHYSICS_LAWS["force"].answers,
+         ("net", "force", "forces", "newton", "newtons", "n", "mass",
+          "masses", "kg", "kilogram", "kilograms", "object", "body",
+          "particle", "accelerates", "accelerate", "accelerating", "acting",
+          "acceleration", "m", "s")),
     Form("kinetic-energy", "a kinetic energy from a mass and a speed",
-         ("a mass", "a speed"), "mass x speed^2 / 2"),
+         ("a mass", "a speed"), "mass x speed^2 / 2",
+         ("kinetic", "energy", "joule", "joules", "j", "mass", "kg",
+          "kilogram", "kilograms", "object", "ball", "car", "body", "moving",
+          "moves", "move", "speed", "m", "s")),
     Form("wave-speed", "a wave's speed from its frequency and wavelength",
-         ("a frequency", "a wavelength"), "frequency x wavelength"),
+         ("a frequency", "a wavelength"), "frequency x wavelength",
+         ("wave", "waves", "speed", "frequency", "frequencies", "hz", "hertz",
+          "wavelength", "wavelengths", "m", "metre", "metres", "meter",
+          "meters")),
     Form("ohm-current", "a current from a voltage and a resistance",
-         ("a voltage", "a resistance"), "voltage / resistance"),
+         ("a voltage", "a resistance"), "voltage / resistance",
+         ("ohm's", "ohms", "ohm", "law", "current", "flowing", "flows", "flow",
+          "through", "resistor", "resistors", "connected", "across", "v",
+          "volt", "volts", "battery", "supply", "source", "according",
+          "ampere", "amperes")),
     Form("parallel-resistors", "two resistors in parallel",
-         ("two resistances",), "r1 x r2 / (r1 + r2)"),
+         ("two resistances",), "r1 x r2 / (r1 + r2)",
+         ("two", "three", "resistor", "resistors", "resistance", "resistances",
+          "ohm", "ohms", "connected", "parallel", "equivalent", "total")),
     Form("slope", "the slope between two points",
-         ("two abscissas", "two ordinates"), "(y2 - y1) / (x2 - x1)"),
-    Form("log2", "a base-2 logarithm", ("a number",), "the k with 2^k = n"),
+         ("two abscissas", "two ordinates"), "(y2 - y1) / (x2 - x1)",
+         ("slope", "gradient", "line", "lines", "passing", "passes",
+          "through", "point", "points", "straight")),
+    Form("log2", "a base-2 logarithm", ("a number",), "the k with 2^k = n",
+         ("log", "log2", "base", "binary", "exponent")),
     Form("permutations", "a multiset permutation count",
-         ("a word",), "n! / (each letter's count!)"),
+         ("a word",), "n! / (each letter's count!)",
+         ("permutation", "permutations", "distinct", "different", "arrangement",
+          "arrangements", "letters", "letter", "word", "words", "made", "make",
+          "using", "use", "all")),
     Form("modulus", "the modulus of a complex number a + bi",
-         ("a real part", "an imaginary part"), "the square root of a^2 + b^2"),
+         ("a real part", "an imaginary part"), "the square root of a^2 + b^2",
+         ("modulus", "absolute", "z", "i", "complex", "number", "numbers")),
     Form("circle-area", "the area of a circle from its radius",
-         ("a radius",), "pi x r^2, with pi kept exact"),
+         ("a radius",), "pi x r^2, with pi kept exact",
+         ("area", "circle", "radius", "cm", "centimetre", "centimetres",
+          "centimeter", "centimeters", "m", "metre", "metres", "meter",
+          "meters", "units", "square")),
     Form("right-triangle-sine", "the sine of an angle from the opposite and "
          "adjacent sides", ("two sides",), "opposite / the square root of "
-         "a^2 + b^2"),
+         "a^2 + b^2",
+         ("sin", "sine", "theta", "right", "angled", "angle", "triangle",
+          "opposite", "adjacent", "side", "sides", "hypotenuse")),
 )
 
 FORMS_BY_ID = {form.id: form for form in FORMS}
+
+#: The words a form may leave unread: they carry nothing its computation uses.
+#: A word not here, not in a form's own ``consumes``, not a number and not a
+#: word a slot was read from is **left over**, and a form that leaves a word
+#: over does not answer.
+_FILLER = frozenset("""
+    a an the this that these those it its their there here other
+    what which whose who how many much when where why
+    can could would should may might must will shall
+    is are was were be been being has have had do does did
+    of in on at to from by for with and or if as than then so
+    find calculate work out give tell me show compute evaluate
+    value answer result total entire
+""".split())
+
+_TOKEN = re.compile(r"[a-z][a-z'\u2019]*|\d[\d/.]*%?")
+
+
+def _tokens(text: str) -> Tuple[str, ...]:
+    """The words and numbers a question is made of, lower-cased."""
+    return tuple(_TOKEN.findall(text.lower()))
+
+
+def residue(form_id: str, text: str,
+            words: Tuple[str, ...] = ()) -> Tuple[str, ...]:
+    """The words a form would leave unread, in the order the question says them."""
+    form = FORMS_BY_ID[form_id]
+    read = set(form.consumes) | _FILLER | {"the", "a", "an"}
+    for word in words:
+        read.update(_tokens(str(word)))
+    left: List[str] = []
+    for token in _tokens(text):
+        if token in read or token[:1].isdigit():
+            continue
+        left.append(token)
+    return tuple(left)
 
 _NUM = r"(-?\d+(?:/\d+)?(?:\.\d+)?)"
 
@@ -288,20 +384,45 @@ _READERS: Tuple[Tuple[str, Callable[[str], Optional[Tuple[Tuple[Fraction, ...], 
 )
 
 
+def _match(text: str) -> Tuple[Optional[Tuple[str, Tuple[Fraction, ...], Tuple[str, ...]]],
+                              Optional[Tuple[str, Tuple[str, ...]]]]:
+    """``(the full match, the first half match)`` -- at most one of them set.
+
+    A full match consumes the whole question.  A **half match** is a form whose
+    own words and own slots are there while other words of the question are
+    not read by it (11 December 2026); it is reported, never answered, because
+    answering it would answer a question nobody asked.
+    """
+    low = " ".join((text or "").lower().split())
+    half: Optional[Tuple[str, Tuple[str, ...]]] = None
+    for form_id, reader in _READERS:
+        got = reader(low)
+        if got is None:
+            continue
+        values, words = got
+        left = residue(form_id, low, tuple(words))
+        if not left:
+            return (form_id, tuple(values), tuple(words)), None
+        if half is None:
+            half = (form_id, left)
+    return None, half
+
+
 def read(text: str) -> Optional[Tuple[str, Tuple[Fraction, ...], Tuple[str, ...]]]:
     """``(form id, values, the words each was read from)``, or ``None``.
 
-    A form is read only when its own words are present and its own slots are
-    grounded.  Nothing is guessed: a question that names a force but gives no
-    mass reads as nothing, and falls through to the rest of the planner.
+    A form is read only when its own words are present, its own slots are
+    grounded, **and every other word of the question is one it reads**.  A
+    question that names a force but gives no mass reads as nothing and falls
+    through to the rest of the planner; a question whose half is read and half
+    is not is a half match (:func:`read_half`) and is refused, not answered.
     """
-    low = " ".join((text or "").lower().split())
-    for form_id, reader in _READERS:
-        got = reader(low)
-        if got is not None:
-            values, words = got
-            return form_id, tuple(values), tuple(words)
-    return None
+    return _match(text)[0]
+
+
+def read_half(text: str) -> Optional[Tuple[str, Tuple[str, ...]]]:
+    """``(form id, the words it would leave unread)``, or ``None``."""
+    return _match(text)[1]
 
 
 # -- the computations --------------------------------------------------------
@@ -371,6 +492,14 @@ def _permutations(word: str) -> int:
     return total
 
 
+def _law_value(law_id: str, *values: Fraction) -> Fraction:
+    """One law's exact value, its refusal turned into a form refusal."""
+    try:
+        return PHYSICS_LAWS[law_id].value(*values)
+    except LawRefusal as refusal:
+        raise FormRefusal(str(refusal)) from None
+
+
 def solve(form_id: str, *values: Fraction) -> Tuple[str, str]:
     """The exact value and the answer text of one form, or :class:`FormRefusal`."""
     form = FORMS_BY_ID.get(form_id)
@@ -391,14 +520,12 @@ def solve(form_id: str, *values: Fraction) -> Tuple[str, str]:
                 f"{render_value(answer)} degrees")
     elif form_id == "average-speed":
         distance, time = values
-        if time == 0:
-            raise FormRefusal("a speed asks for a time, and the time given is 0")
-        answer = distance / time
+        answer = _law_value("speed", distance, time)
         said = (f"{render_value(distance)} / {render_value(time)} = "
                 f"{render_value(answer)} km/h")
     elif form_id == "force":
         mass, acceleration = values
-        answer = mass * acceleration
+        answer = _law_value("force", mass, acceleration)
         said = (f"{render_value(mass)} kg x {render_value(acceleration)} m/s^2 = "
                 f"{render_value(answer)} N")
     elif form_id == "kinetic-energy":

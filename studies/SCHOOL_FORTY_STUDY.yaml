@@ -17,6 +17,7 @@ file_refs:
   code:
   - corpus/checks.py
   - evaluation/school_forty.py
+  - reasoning/physics_laws.py
   - reasoning/school_forms.py
   - runtime/toolbox.py
   - tools.py
