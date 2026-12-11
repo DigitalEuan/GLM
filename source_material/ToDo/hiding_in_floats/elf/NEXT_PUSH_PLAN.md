@@ -1,4 +1,4 @@
-# Next push plan — post-180,962 roadmap
+# Next push plan — post-180,961 roadmap
 
 _Last updated: 2026-12-11_
 
@@ -6,16 +6,16 @@ _Last updated: 2026-12-11_
 
 The repository now contains the verified canonical Santa 2026 Elf Calculator submission:
 
-- `submission.csv`: **180,962 instructions**
+- `submission.csv`: **180,961 instructions**
 - 1,000/1,000 programs valid under the exact local validator
 - Minimum row length: 2
 - Maximum row length: 448
-- Average row length: 180.965
-- Improvement from the verified historical 181,379 baseline: **417 instructions**
+- Average row length: 180.961
+- Improvement from the verified historical 181,379 baseline: **418 instructions**
 - Current pushed branch: `manus/elf-hygiene-phase4`
-- Current release commit: `38b7d2a9`
+- Current release: Phase 19 promotion on `manus/elf-hygiene-phase4`
 
-The branch contains the repository-local validator, tests, optimizer integrations, documentation, canonical submission, and generated validation report. Phase 18 is now promoted: its targeted producer-cone pilot improved `scored_0844` by 1 instruction and `scored_0312` by 2 instructions without changing any other row. The working tree should remain clean after each release push.
+The branch contains the repository-local validator, tests, optimizer integrations, documentation, canonical submission, and generated validation report. Phase 19 is now promoted: its bounded target-directed three-step pilot improved `scored_0844` by 1 additional instruction without changing any other row. The working tree should remain clean after each release push.
 
 ## Non-negotiable optimization rule
 
@@ -37,9 +37,17 @@ The complete diagnostic artifacts remain outside the repository under `/home/ubu
 
 The Phase 18 result changes the next search priority: `scored_0780` is now a confirmed two-step saturation case, so further work there should alter the mutation vocabulary or physical lifetime/schedule conditions rather than simply enumerate more equivalent two-step routes.
 
-## Next research phase: expressive producer-cone and lifetime search
+## Completed Phase 19: bounded target-directed three-step search
 
-Broad cap-32 spill harvesting is now nearly exhausted. The fresh 180,965 profile, followed by Phase 18 results, identifies the following priority rows:
+The Phase 19 pilot used exact backward target derivation to construct three-step producer-cone routes from real live register values. It evaluated 1,200 deterministic routes: 800 across four roots in `scored_0780`, 200 at `scored_0844` root 27, and 200 at `scored_0312` root 385. All six root enumerations were truncated at 200 routes, so this is a productivity result rather than an exhaustive saturation proof.
+
+`scored_0780` remained at 448 after 800 evaluated routes. `scored_0312` remained at 423 after 200 routes. `scored_0844` improved from 435 to 434 through one accepted three-step route. The merged corpus changed only one row, introduced no regressions, and improved from 180,962 to **180,961**. All evaluated candidates selected the existing `pressure` schedule; no new schedule/recolouring mechanism was exposed.
+
+The full Phase 19 script, JSON trace, candidate CSV, execution log, and findings report remain outside the repository under `/home/ubuntu/elf-phase19-results/`. The canonical report and unit-test assertion were regenerated for 180,961.
+
+## Next research phase: diversity-aware route families and lifetime search
+
+Broad cap-32 spill harvesting is now nearly exhausted. The fresh 180,965 profile, followed by Phase 18 and Phase 19 results, identifies the following priority rows:
 
 1. `scored_0780` — 448 instructions, gap 140
 2. `scored_0844` — 436 instructions, gap 133
@@ -54,12 +62,12 @@ Broad cap-32 spill harvesting is now nearly exhausted. The fresh 180,965 profile
 The next pilot should be small and diagnostic rather than a full-corpus rewrite:
 
 - inspect target cones and live-out obligations for the top three rows;
-- enumerate a more expressive producer-cone vocabulary around high-cost targets, beginning with routes longer than the currently tested two-step form;
+- continue the three-step search using diversity-aware route families rather than only the first deterministic routes;
 - test one-hop and two-hop alternatives using only available values and legal scratch registers;
 - evaluate every mutation through all supported schedules, recolouring, spill lookahead, cone cleanup, and exact validation;
-- record both successful alternatives and saturation/failure reasons, explicitly distinguishing candidate scarcity from physical-register blocking.
+- measure scratch/lifetime blockers for the saturated `scored_0780` roots and keep separate counts for candidate scarcity, physical-register blocking, and schedule saturation;
 
-The purpose is to determine whether the remaining wall is caused primarily by producer-cone shape, physical-register lifetime pressure, target ordering, or an insufficient mutation vocabulary. Do not promote a pilot merely because it improves an isolated row; merge only strict per-row wins against the current `submission.csv` at 180,962.
+The purpose is to determine whether the remaining wall is caused primarily by producer-cone shape, physical-register lifetime pressure, target ordering, or an insufficient mutation vocabulary. Do not promote a pilot merely because it improves an isolated row; merge only strict per-row wins against the current `submission.csv` at 180,961.
 
 ## Research priorities after the first pilot
 
@@ -89,6 +97,8 @@ Keep experiments outside the repository unless deliberately promoted. Current ph
 - `/home/ubuntu/elf-phase12-results/`
 - `/home/ubuntu/elf-phase15-results/`
 - `/home/ubuntu/elf-phase16-results/`
+- `/home/ubuntu/elf-phase18-results/`
+- `/home/ubuntu/elf-phase19-results/`
 
 Each pilot should leave behind, at minimum:
 
@@ -121,7 +131,7 @@ python3 validate_submission.py --submission /path/to/candidate.csv
 Then verify:
 
 - the candidate has 1,000 rows and 1,000 valid programs;
-- the total is lower than 180,962, or clearly document that no promotion is made;
+- the total is lower than 180,961, or clearly document that no promotion is made;
 - every changed row is strictly shorter than its canonical predecessor;
 - unchanged rows remain unchanged;
 - `validation_report.txt` is regenerated rather than hand-edited;
