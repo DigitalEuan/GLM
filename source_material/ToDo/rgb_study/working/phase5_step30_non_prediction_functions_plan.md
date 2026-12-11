@@ -1,5 +1,53 @@
 
 
+## Step 32 result: certificate-backed metric-vector retrieval
+
+Implemented in `scripts/tct_phase5_step32_certificate_metric_retrieval.py`; reproducible output is `working/phase5_step32_certificate_metric_retrieval.json` with SHA-256 `ae4a315b2b1b2675bf7e7e2961503a3da690dc838f830b522bc0a9afd7e10fcf`.
+
+The report uses real sources only: five images, the first 300,000 frames of `rain_london.wav` as two independent PCM16 channel streams, and all 1,000 puzzle rows. Every stream is midpoint-split with row/channel boundaries preserved. Expensive proximity scans use an evenly spaced deterministic sample of 256 held-out transitions per domain; each report retains both available and tested denominators.
+
+The report now satisfies the metric-vector contract: source and replay hashes; address/mapping round-trip; RGB and native candidate recall; weighted rank; literal/escape count; certificate states; relation and global-frequency baselines; exact operation counts; wall time; and process peak RSS. The RGB certificate returned `certified_tie_complete` for all 1,792 sampled RGB queries and matched exhaustive RGB top-256 candidates with zero mismatches. Native audio/puzzle scans are explicitly `exact_exhaustive` and are not represented as RGB certificates.
+
+The native comparison is decisive about interpretation, not about universal performance. On the audio sample, RGB recalled 19/256 and native absolute PCM-amplitude distance recalled 95/256; the causal relation and global-frequency baselines each recalled 5/256. On puzzles, RGB and native integer-distance retrieval each recalled 0/256 because the held-out values were absent from the midpoint training palette; all 256 queries escaped. The puzzle ordinal mapping is reversible, but no semantic proximity claim is allowed. These results validate the report and mapping contracts, not a universal RGB retrieval metric.
+
+Acceptance status: source/replay/mapping checks passed; RGB certificate oracle checks passed; relation paths remained stream-local; exact operation identities passed; no production image code or default changed. Remaining limitation: the native scans are bounded-sample measurements because full quadratic scans over every held-out transition are not a practical production retrieval algorithm. Next work is spatial/shape analysis over the same index and a coverage-aware, row-local/monotone puzzle retrieval baseline.
+
+## Step 33 result: exact spatial and shape analysis
+
+Implemented in `scripts/tct_phase5_step33_spatial_shape_analysis.py`; reproducible output is `working/phase5_step33_spatial_shape_analysis.json` with SHA-256 `09a07ea63cb88b1b10c60f87c8a6894845427ef9b06e5b43668c4c87cbbd07bc`.
+
+This pilot is analysis-only. It builds an exact address-feature index over five real images, two independent PCM16 channel streams, and 1,000 puzzle-row streams. Image features are four-neighbour raster masks and exact squared RGB neighbour geometry. Audio and puzzle features are predecessor/successor presence and exact native-integer deltas. A deterministic 128-observed-plus-one-absent query set per domain is checked against exhaustive feature scans.
+
+All 903 indexed queries matched exhaustive results; all mapping round-trips and stream-boundary checks passed. The result establishes that spatial and local shape descriptors can share the address/relation/index contract without cross-stream transitions or floating-point arithmetic. It does not establish predictive gain. Next work is coverage/collision/conditional-distribution analysis against the Step 32 metric vector, followed by any causal predictive gate only if the descriptive evidence supports one.
+
+## Step 34 result: feature coverage and puzzle-native monotone baseline
+
+Implemented in `scripts/tct_phase5_step34_feature_coverage_monotone.py`; output is `working/phase5_step34_feature_coverage_monotone.json` with SHA-256 `715b4e98d452e57fed6808241c0f7ed95dfe1fdb1bc7c498c1e19dbe3681b80d`.
+
+The diagnostic separates causal context from full-neighbourhood shape. Across real images, independent PCM16 channels, and row-local puzzles, it reports train/test context coverage, target concentration, collision distributions, and exact integer operation counts. Full-neighbourhood shape is explicitly non-causal and descriptive only.
+
+OtOb had 218/256 sampled causal contexts covered and 203/218 exact target hits; the four photographic samples had 0/256 covered contexts. Audio had 68/256 covered contexts and 0/68 target hits. Puzzles had 0/256 covered contexts. The full row-local puzzle baseline over 15,460 transitions recalled 42 with global frequency, 31 with row-local observed successors, and 1/21 available transitions with the native monotone successor. Only 3/15,460 targets were present in the same row's training values.
+
+Acceptance status: real-source, mapping, boundary, and deterministic split requirements passed; no production change. Next work is rolling/prequential coverage analysis, not unconditional shape or monotone promotion.
+
+## Step 35 result: rolling and prequential coverage
+
+Implemented in `scripts/tct_phase5_step35_rolling_prequential_coverage.py`; output is `working/phase5_step35_rolling_prequential_coverage.json` with SHA-256 `fbe60561b49e5f08cd030782a3c8dfaa65716ae4559986a050b9a2ebfe794431`.
+
+Each independent stream uses seven fixed rational checkpoints. The prefix before each block is frozen training history and the following half-open block is evaluated without within-block updates. The report separates target-address coverage, predecessor coverage, relation top-256 hits, global-frequency hits, and puzzle-native monotone availability.
+
+OtOb retains high rolling relation recall; audio address coverage grows from 38,263/75,000 to 74,309/75,000 while relation hits remain sparse; photographic image results are uneven and late-improving. Puzzle row-local target coverage and relation recall remain zero at every checkpoint, confirming that row-local value novelty—not merely RGB geometry—is the main limitation under this protocol. The corrected artifact passes all checks and changes no production default.
+
+Next work is exact storage/literal-cost analysis over the rolling blocks, followed by carefully justified context pooling only where it does not violate channel, row, raster, or causal boundaries.
+
+## Step 36 result: exact rolling storage and literal-cost accounting
+
+Implemented in `scripts/tct_phase5_step36_rolling_storage_literal_cost.py`; output is `working/phase5_step36_rolling_storage_literal_cost.json` with SHA-256 `b9c4fafff5aa1d72f52011306b317df2cd350198f917af64e1f99e6f51cd8d55`.
+
+The declared byte contract is 3 bytes per raw address, 1 byte per candidate rank, and either 3 literal bytes on a minimum-payload view or 1 escape plus 3 literal bytes on an explicit-token view. Global-frequency and relation-table metadata are separate measured fields. Across rolling blocks, OtOb had enough candidate coverage for large payload savings; photographic images, audio, and puzzles did not. Explicit escape tokens made sparse cases larger than raw storage. Metadata dominates when tables are counted independently per block, so no compression promotion is justified.
+
+Acceptance status: exact integer byte arithmetic, real-source mappings, rolling stream boundaries, JSON parsing, and no-production-change checks passed. Future storage evaluation must define table reuse and persistence before total-cost comparison.
+
 ## Step 37 result: bounded context pooling with explicit boundary provenance
 
 Implemented in `scripts/tct_phase5_step37_bounded_context_pooling.py`. The full real-data artifact is `working/phase5_step37_bounded_context_pooling.json` with SHA-256 `64c96033b1138425fb15bc4888d9aee024581d412ee6331cb49d457fef1f377d`. A smaller real-data pilot is retained at `working/phase5_step37_bounded_context_pooling_pilot.json`.
@@ -11,3 +59,20 @@ The pilot passed compilation, JSON parsing, reversible audio and puzzle mappings
 The full run used five real images, the first 300,000 frames of real stereo PCM16 audio as two independent channel streams, and all 1,000 puzzle rows. At the final rolling block, image results were unchanged: OtOb was 7,251/8,192 under both modes; the photographic images remained at 0/4,096, 0/5,472, and 1/5,440; and the additional image remained 526/5,440. Audio increased from 826/75,000 strict relation hits to 1,617/75,000 pooled, with 791/75,000 pooled-only hits relying exclusively on the other channel. Puzzle rows increased from 0/4,284 row-local hits to 14/4,284 pooled hits, all 14 relying exclusively on another row.
 
 Conclusion: pooled context is a model-sharing option, not a causal within-stream improvement. It may be valid when cross-stream training evidence is explicitly allowed, but it must not replace strict channel-local or row-local results. No production change is justified. The next phase will measure exact model persistence and reuse costs, keeping self-contained per-block, shared reusable, and amortized metadata views separate from payload bytes.
+
+## Step 38 result: exact model persistence and reuse accounting
+
+Implemented in `scripts/tct_phase5_step38_model_persistence_reuse.py`. The pilot is `working/phase5_step38_model_persistence_reuse_pilot.json`; the full real-data artifact is `working/phase5_step38_model_persistence_reuse.json` with SHA-256 `9d015672e94424707e0a83e0ce663d733e94ee72376eca04a0689182f69e1c7d`.
+
+The byte contract is explicit and exact: packed-address payloads remain 3 bytes per raw address; a candidate hit is 1 rank byte; a miss is either 3 literal bytes or 1 escape byte plus 3 literal bytes. Frequency metadata uses 7 bytes per address-count entry and relation metadata uses 10 bytes per previous-target-count edge. Model bytes and payload bytes are never combined into a hidden ratio.
+
+For each rolling checkpoint, the report measures two views. The self-contained view charges a model trained on the prefix for the immediately following block. The frozen-reuse view charges that model once and evaluates every later block through 8/8 without updating it. It reports model bytes per evaluated transition and per declared reuse unit. Strict models remain one per stream. Pooled models are one opt-in domain model assembled only from within-stream prefix edges; they are not presented as row-local or channel-local evidence.
+
+The pilot passed compilation, JSON parsing, exact byte identities, audio and puzzle mapping round-trips, and all model/payload arithmetic checks. The full run used five real images, 300,000 frames of real stereo PCM16 audio, and all 1,000 puzzle rows. At the 1/8 frozen-reuse checkpoint using the minimum-literal view:
+
+- OtOb was the positive image reuse case: 12,550 model bytes plus 99,594 payload bytes against 172,032 raw payload bytes, a net 59,888-byte saving. Its global-frequency view charged 3,647 model bytes and 92,842 payload bytes, a net 75,543-byte saving.
+- The other four image cases remained model-cost dominated. Their strict relation deltas versus raw payload were -54,388, -39,726, -53,794, and -50,490 bytes respectively; negative means model metadata exceeded payload savings.
+- Audio strict relation charged 741,650 model bytes and 1,572,768 payload bytes against 1,575,000 raw bytes; pooled relation reduced model cost slightly to 737,350 bytes but remained metadata dominated. Pooled global frequency reduced model cost to 87,269 bytes, but remained 73,459 bytes above raw after payload accounting.
+- Puzzles were sparse under the relation method. Strict relation charged 24,560 model bytes for 80,925 raw payload bytes with no payload reduction. Pooled global frequency reduced metadata to 7,980 bytes and payload to 79,945 bytes, but still remained 7,000 bytes above raw.
+
+The structured OtOb result is the positive reuse case, but it is not universal: later checkpoints shorten the reuse horizon while model metadata grows, and even OtOb becomes metadata dominated at 7/8 for relation pooling. The result validates model-persistence accounting and identifies when reuse can matter; it does not justify a general compression claim or production change.
