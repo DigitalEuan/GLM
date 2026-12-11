@@ -7,9 +7,10 @@
 # Last altered 11 December 2026 (study_manifest --sync).
 
 controls: []
-deciding_figure: 5 of 5 marks; 555 beats and 445 ties read, with 555 tilted rows and 176,654 tilted cells;
-  the tie price 0.000000053231178 and the tilt gain 6.729185574; the declared pair certified at clearance
-  0 and density 6−4·√2 = 0.343145750; 13 tests; 4,545 milliseconds for the report.
+deciding_figure: 5 of 5 marks and 4 of 4 bracket marks; 555 beats and 445 ties read, with 555 tilted rows
+  and 176,654 tilted cells; the tie price 0.000000053231178 and the tilt gain 6.729185574; the declared
+  pair certified at clearance 0 and density 6−4·√2 = 0.343145750; 21 tests; 4,545 milliseconds for the
+  report.
 directives:
 - D21
 evidence: []
@@ -44,12 +45,11 @@ marks:
   - P3
   - P4
   - P5
-  met:
-  - P1
-  - P2
-  - P3
-  - P4
-  - P5
+  - B1
+  - B2
+  - B3
+  - B4
+  met: []
   missed: []
 perturbations: []
 phase: 0
@@ -76,8 +76,12 @@ sections:
   heading: 5. Against the GLM
 - anchor: 6-what-it-gives-the-machine
   heading: 6. What it gives the machine
-- anchor: 7-re-running-it
-  heading: 7. Re-running it
+- anchor: 7-a-placement-the-caller-declares
+  heading: 7. A placement the caller declares
+- anchor: 8-the-bracket-track-the-555-rotated-rows
+  heading: '8. The bracket track: the 555 rotated rows'
+- anchor: 9-re-running-it
+  heading: 9. Re-running it
 status: closed
 successors: []
 superseded_by: ''

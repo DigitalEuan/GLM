@@ -36,6 +36,54 @@ measurement can support; the first wording and its failure are recorded in
 The marks are fixed here and are not moved after the run. A failed mark stays
 and is reported.
 
+## The bracket track and the declared placement, declared before measuring (11 December 2026)
+
+The owner asked for two things: `tool place` must accept a placement the caller
+declares (centres, words, a side), and the item's bracket track must decide the
+555 rotated rows instead of refusing them. Four marks, fixed here.
+
+| mark | what it claims |
+|---|---|
+| **B1** | A placement the caller declares is certified from its text: `x y word` items, then `at side`, with `axis`, `45` and `t=p/q` as words. |
+| **B2** | Every rotated row is decided by the bracket at the declared depth: no row stays ambiguous. |
+| **B3** | No rotated row overlaps. |
+| **B4** | The bracket's clearance is a rational interval, and the gap between the pose and the stored side is measured. |
+
+The bracket depth is 40 bits (2^-40 ≈ 9e-13), a thousand times below the
+item's own 1e-9 hairline. A row the bracket cannot decide is counted
+`ambiguous` and reported, never guessed.
+
+### Measured (11 December 2026)
+
+| what | measured |
+|---|---|
+| B1, the declared pair | inside, 1 pair, clearance 1.3×10⁻¹¹; the overlap control refused with one violation and clearance −0.9 |
+| B2, the rotated rows | 555 of 555 `ok`, 0 `ambiguous` |
+| B3, the overlaps | 0 over 100,834,333 pairs |
+| B4, the intervals | the tightest pair gap is `[1.81×10⁻¹³, 3.36×10⁻¹²]`; the side gap runs from −0.010489 to +15.970 |
+
+All four hold. The census took 1,817 s in four parallel processes. The side gap
+is not one convention: row 5 stores the pose's own extent to 3.69×10⁻¹⁰, row
+994 stores twice the pose's extent, and rows 700, 993 and 912 store a side
+below their pose's extent (by 0.0105, 0.0046 and 0.0024). The bracket reports
+the gap; which side is a row's own is the item's question.
+
+**Deciding figure.** 555 of 555 rotated rows decided with 0 overlaps and 0
+undecided; the tightest gap `[1.81×10⁻¹³, 3.36×10⁻¹²]`; the declared pair at
+clearance 1.3×10⁻¹¹; 21 tests; 1,817 s.
+
+## The pirg_lattice item, declared before measuring (11 December 2026)
+
+The owner asked for the item to be brought in, tested, and read for what it
+gives the GLM. Four marks, fixed here.
+
+| mark | what it claims |
+|---|---|
+| **G1** | The item's own application test passes in place: 26 of 26 groups. |
+| **G2** | Its `decide` agrees with the exact comparison on a battery down to margins of 2^-60, and its witness satisfies `bc − ad = ±1`. |
+| **G3** | At a coarse cap it returns `inconclusive` where the exact comparison still decides — the one capability the tree lacks. |
+| **G4** | The Farey witness is the tree's own condition (`rational_approx.farey_certificate`), so the witness is not new; the gain is the cap and the modular reconstruction. |
+
 ## The packing method, measured (11 December 2026)
 
 `reasoning/placement.py` holds the certificate: `Surd` (`a + b√2`) for the 45°

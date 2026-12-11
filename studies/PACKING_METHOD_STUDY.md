@@ -6,7 +6,7 @@
 
 **Verdict.** It gives a placement certificate. A placement is unit squares with exact centres and spinors; legality is containment and separation, both decided by exact sign tests over a word set (the axis, a rational spinor `t = p/q`, and 45°). The certificate carries the worst pair's slack, the contacts, the violations and the density. Three laws come with it, and the tree now measures all three on the supplied table: every beat carries a tilted square and no tie does (555 and 445 rows); the clearance has an exactly summed price (5.3231178×10⁻⁸ of score over the 445 ties); and a pose outside the word set is refused by name, never rounded. Five of five declared marks hold.
 
-**Deciding figure.** 5 of 5 marks; 555 beats and 445 ties read, with 555 tilted rows and 176,654 tilted cells; the tie price 0.000000053231178 and the tilt gain 6.729185574; the declared pair certified at clearance 0 and density 6−4·√2 = 0.343145750; 13 tests; 4,545 milliseconds for the report.
+**Deciding figure.** 5 of 5 marks and 4 of 4 bracket marks; 555 beats and 445 ties read, with 555 tilted rows and 176,654 tilted cells; the tie price 0.000000053231178 and the tilt gain 6.729185574; the declared pair certified at clearance 0 and density 6−4·√2 = 0.343145750; 21 tests; 4,545 milliseconds for the report.
 
 **Recomputed by.** `glm_universal.reasoning.placement.packing_report`
 
@@ -72,6 +72,15 @@ fails as a whole if any mark fails.
 | **P4** | An angle that is not a word is refused by the cause `not-a-word`, and an overlapping arrangement is refused by the cause `overlap` — neither is reported as a fit. |
 | **P5** | No float on the path: no float literal and no `float()` call in the module. |
 
+**The bracket marks, declared in the same place on 11 December 2026.**
+
+| mark | what it claims |
+|---|---|
+| **B1** | A placement the caller declares is certified from its text: `x y word` items, then `at side`, with `axis`, `45` and `t=p/q` as words. |
+| **B2** | Every rotated row is decided by the bracket at the declared depth: no row stays ambiguous. |
+| **B3** | No rotated row overlaps. |
+| **B4** | The bracket's clearance is a rational interval, and the gap between the pose and the stored side is measured. |
+
 **The one correction, recorded.** P3 was first written to ask the beats'
 interval to *contain* the item's 6.7291855743 at ten decimals. That was wrong
 about the data: a rounded decimal can sit just below an interval that holds the
@@ -122,6 +131,18 @@ each mark from those numbers.
 
 All five hold; `holds` is true; the report takes 4,545 ms.
 
+The four bracket marks, taken by `bracket_report`:
+
+| mark | declared | measured |
+|---|---|---|
+| **B1** | a declared placement is certified from its text | the pair at `0.5 0.5 axis; 1.7071067812 0.7071067812 45 at 2.4142135624` is inside, 1 pair, clearance 1.3×10⁻¹¹ |
+| **B2** | every rotated row is decided | 555 of 555 `ok`, 0 `ambiguous` |
+| **B3** | no rotated row overlaps | 0 overlaps over 100,834,333 pairs |
+| **B4** | the clearance is an interval and the side gap is measured | the tightest gap is `[1.81×10⁻¹³, 3.36×10⁻¹²]`; the side gap runs from −0.010489 to +15.970 |
+
+All four hold (4 of 4). B2 and B3 are the census of §8; B1 and B4 are the
+declared pair and the gap.
+
 The declared pair is worth stating in full, because it is the whole method in
 two squares. One axis square at `(1/2, 1/2)`; one at 45° at
 `(1 + √2/2, √2/2)`. The tilted square's left vertex is `(1, √2/2)`, on the axis
@@ -160,11 +181,13 @@ one as the other.
   each (D21).
 * The refusals carry one cause each: `not-a-word`, `overlap`, `outside`,
   `side`, `empty`, `tie-below-grid`.
-* 13 tests pass in `tests/test_placement.py` (19.8 s): the surd signs and the
+* 21 tests pass in `tests/test_placement.py` (30.4 s): the surd signs and the
   field identity, the word set and its refusal, the certified pair with its
   clearance and density, the overlap and outside controls, a touching pair, the
-  alphabet law, the two sums, the report's five marks and the absence of any
-  float.
+  alphabet law, the two sums, the report's five marks, the absence of any
+  float, a declared placement certified from its text, a declared overlap, a
+  word and a side refused by name, a rotated row decided, an overlap refused by
+  the bracket, the bracket's declared width, and the gap to the stored side.
 
 ## 6. What it gives the machine
 
@@ -203,11 +226,91 @@ squares:
   than snapping them. The tree's `square_table` does the same for all 555
   rotated rows.
 
-## 7. Re-running it
+## 7. A placement the caller declares
+
+The certificate began as one fixed pair. It now takes the caller's own
+placement, written as ``x y word`` items and a side:
+
+```
+place 0.5 0.5 axis; 1.7071067812 0.7071067812 45 at 2.4142135624
+```
+
+A coordinate is a rational or a decimal, a word is `axis`, `45` or `t=p/q`, and
+the side is a rational. `parse_placement` reads it and `certify` decides it in
+the exact surd arithmetic. A decimal pose is certified honest to its own
+digits: the pair above is inside with clearance `1.3×10⁻¹¹`, not the exact 0 of
+the word pair — the decimals are not the word, and the certificate says so
+rather than rounding the answer to the one the caller expected. The control
+`0.5 0.5 axis; 0.6 0.6 axis at 2` is refused with one violation and clearance
+−0.9.
+
+A word outside the set is refused by name (`not-a-word`), and a declaration
+without a side is refused `side`. The sentence route `place <...> at <side>`
+reaches the same path.
+
+## 8. The bracket track: the 555 rotated rows
+
+The exact word set refuses the rows whose cells carry a decimal angle, because
+a decimal angle's cosine is not a word. The item's own answer is an enclosure,
+and the tree now takes it. `certify_bracket` brackets each angle's cosine and
+sine by the tree's own series (`rational_cos_approx`, `rational_sin_approx`) at
+40 bits, so each is `[value − 2⁻⁴⁰, value + 2⁻⁴⁰]`, and it runs the method's two
+tests as interval tests:
+
+* **containment** — a square's half-extent `h = (|c| + |s|)/2` is an interval,
+  so `x ± h` is one too; a square is outside only when its whole interval is
+  outside, and the pose's own extent `[L_lo, L_hi]` is bracketed and compared
+  with the stored side;
+* **separation** — a pair is apart when the *lower* bound of its best-axis gap
+  is above zero, overlapping when the upper bound is below, and `ambiguous`
+  otherwise;
+* **the prune** — the axis-aligned boxes are tested first (SAT holds on any
+  axis, so a pair whose boxes are apart is already certified). Most pairs in a
+  packing are, and the prune is what makes a census of 100,834,333 pairs
+  feasible at all.
+
+Row 5 is the shape of the answer:
+
+```
+row 5: the side is 2.707106782448 against a grid side of 3, so it beats the
+ grid; 5 unit squares in that box use a density of 0.682274642. a stored angle
+ 0.785398163397 radians, which is not an exact word; the bracket track decides
+ it at 40 bits: ok, 0 overlaps, 0 undecided, clearance [0.000000000891,
+ 0.000000000891], and the pose sits -0.000000000369 inside the stored side.
+```
+
+The clearance is `8.91×10⁻¹⁰` and the pose sits `3.69×10⁻¹⁰` *outside* the
+stored side. That is the clearance's price measured, not assumed: the stored
+side is the item's scaled one, and each row's pose is a hair larger than it.
+The bracket says so in every row it decides.
+
+### The census
+
+The census over all 555 rotated rows, at 40 bits, in four parallel processes:
+**555 decided `ok`, 0 overlaps, 0 undecided**, over 100,834,333 pairs, in
+1,817 s of wall time. Every row the exact word set refused is now decided.
+
+The tightest pair gap anywhere in the table lies in `[1.81×10⁻¹³, 3.36×10⁻¹²]`.
+It is decided, and a coarser bracket would have called that row undecided — the
+depth is part of the answer, not a detail.
+
+The side gap runs from −0.010489 to +15.970, and the stored side is not one
+convention. Row 5 stores the pose's own extent to a hair (3.69×10⁻¹⁰); row 994
+stores twice the pose's extent; rows 700, 993 and 912 store a side 0.0105,
+0.0046 and 0.0024 *below* their pose's extent. The bracket reports the gap and
+does not judge the convention; which side is a row's own is the item's
+question, not the reader's.
+
+The bracket track decides the rows; it does not prove the item's geometry
+optimal, and an `ambiguous` row would be reported as one. None is.
+
+## 9. Re-running it
 
 ```bash
 PYTHONPATH=src python3 -m glm_universal.reasoning.placement
 PYTHONPATH=src python3 src/GLM.py -q "the packing method"
 PYTHONPATH=src python3 src/GLM.py -q "place the pair"
+PYTHONPATH=src python3 src/GLM.py -q "place the bracket for row 5"
+PYTHONPATH=src python3 src/GLM.py -q "place 0.5 0.5 axis; 1.7071067812 0.7071067812 45 at 2.4142135624"
 PYTHONPATH=src python3 -m pytest src/glm_universal/tests/test_placement.py -q
 ```

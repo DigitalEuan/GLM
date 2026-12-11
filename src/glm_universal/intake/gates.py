@@ -413,8 +413,16 @@ def test_path(ref: str, item: Optional[Path], layout: Layout) -> Optional[Path]:
             dotted = rel[3:].strip()
             if dotted:
                 base0 = item if item.is_dir() else item.parent
-                candidate = base0 / (dotted.replace(".", "/") + ".py")
-                if candidate.is_file():
+                parts = dotted.split(".")
+                #  An item that *is* the package (`pirg_lattice/app_test.py`)
+                #  names its module with the package prefix, and the prefix is
+                #  the item's own folder, not a folder inside it (11 December
+                #  2026).
+                if item.is_dir() and parts[0] == item.name:
+                    parts = parts[1:]
+                candidate = (base0 / ("/".join(parts) + ".py")
+                             if parts else None)
+                if candidate is not None and candidate.is_file():
                     return candidate
         base = item if item.is_dir() else item.parent
         #  A script's folder may hold a space (`Exact Integer Wobble/`), so the

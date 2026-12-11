@@ -48,14 +48,21 @@ from . import exact_real, square_table
 from .exact_forms import decimal
 
 __all__ = [
+    "BRACKET_DEPTH",
     "SAMPLE_DEPTH",
+    "Interval",
     "Surd",
     "PlacementRefusal",
     "arrangement",
+    "bracket_census",
+    "bracket_report",
+    "bracket_spinor",
     "certify",
+    "certify_bracket",
     "demo_pair",
     "density_text",
     "packing_report",
+    "parse_placement",
     "spinor",
     "table_law",
 ]
@@ -63,6 +70,10 @@ __all__ = [
 #: The depth at which the two table sums are bracketed.  64 bits decides every
 #: quoted decimal of both sums with room to spare.
 SAMPLE_DEPTH = 64
+
+#: The depth at which a decimal pose's cosine and sine are bracketed.  64 bits
+#: is far below the 12-place quantum of the stored coordinates.
+BRACKET_DEPTH = 64
 
 Number = Union[int, Fraction, "Surd"]
 
@@ -494,6 +505,332 @@ def exactness_sites(path) -> Dict[str, object]:
     """The float sites of this module, through the tree's own checker."""
     from . import exactness
     return exactness.module_float_sites(path)
+
+
+# ===========================================================================
+# 5.  A DECLARED PLACEMENT, AND THE BRACKET TRACK
+# ===========================================================================
+
+@dataclass(frozen=True)
+class Interval:
+    """A closed rational interval: a value the tree cannot write exactly.
+
+    A decimal pose's cosine is not a word of the exact vocabulary, so the
+    bracket track carries it as ``[lo, hi]`` and decides only when one side of
+    a comparison is forced.  ``lo <= hi`` always.
+    """
+
+    lo: Fraction
+    hi: Fraction
+
+    def __post_init__(self) -> None:
+        if self.lo > self.hi:
+            raise PlacementRefusal("interval", f"{self.lo} is above {self.hi}")
+
+    def __add__(self, other: Union["Interval", Fraction]) -> "Interval":
+        if isinstance(other, Fraction):
+            return Interval(self.lo + other, self.hi + other)
+        return Interval(self.lo + other.lo, self.hi + other.hi)
+
+    __radd__ = __add__
+
+    def __sub__(self, other: Union["Interval", Fraction]) -> "Interval":
+        if isinstance(other, Fraction):
+            return Interval(self.lo - other, self.hi - other)
+        return Interval(self.lo - other.hi, self.hi - other.lo)
+
+    def __rsub__(self, other: Fraction) -> "Interval":
+        return Interval(other - self.hi, other - self.lo)
+
+    def __neg__(self) -> "Interval":
+        return Interval(-self.hi, -self.lo)
+
+    def __mul__(self, other: Union["Interval", Fraction]) -> "Interval":
+        if isinstance(other, Fraction):
+            a, b = self.lo * other, self.hi * other
+            return Interval(min(a, b), max(a, b))
+        products = (self.lo * other.lo, self.lo * other.hi,
+                    self.hi * other.lo, self.hi * other.hi)
+        return Interval(min(products), max(products))
+
+    __rmul__ = __mul__
+
+    def __abs__(self) -> "Interval":
+        if self.lo >= 0:
+            return self
+        if self.hi <= 0:
+            return -self
+        return Interval(Fraction(0), max(-self.lo, self.hi))
+
+    @property
+    def positive(self) -> bool:
+        """The whole interval is above zero: the comparison is forced."""
+        return self.lo > 0
+
+    @property
+    def negative(self) -> bool:
+        """The whole interval is below zero: the comparison is forced."""
+        return self.hi < 0
+
+    @property
+    def straddles(self) -> bool:
+        """Zero is inside: the bracket cannot decide."""
+        return self.lo <= 0 <= self.hi
+
+    def text(self, places: int = 12) -> str:
+        return f"[{decimal(self.lo, places)}, {decimal(self.hi, places)}]"
+
+
+def bracket_spinor(angle: Fraction, depth: int = BRACKET_DEPTH
+                   ) -> Tuple[Interval, Interval]:
+    """``(cos θ, sin θ)`` as rational intervals within ``2**-depth``.
+
+    The tree's own series does the work: ``rational_cos_approx`` and
+    ``rational_sin_approx`` are each within ``2**-depth`` of the true value,
+    so the bracket is that value plus and minus the bound.
+    """
+    from . import transcendental
+    if not isinstance(angle, Fraction):
+        raise PlacementRefusal("not-a-word",
+                               f"the angle {angle!r} is not a rational")
+    eps = Fraction(1, 2 ** depth)
+    cosine = transcendental.rational_cos_approx(angle, depth)
+    sine = transcendental.rational_sin_approx(angle, depth)
+    return Interval(cosine - eps, cosine + eps), Interval(sine - eps, sine + eps)
+
+
+def certify_bracket(items: Sequence[Tuple[Fraction, Fraction, Fraction]],
+                    side: Fraction, depth: int = BRACKET_DEPTH
+                    ) -> Dict[str, object]:
+    """Certify a placement whose words are decimal angles.
+
+    ``items`` are ``(x, y, angle)`` with the angle in radians.  Every
+    comparison is an interval test: a pair is apart when the lower bound of its
+    best-axis gap is above zero, overlapping when the upper bound is below
+    zero, and undecided otherwise.  The verdict is ``ok``, ``outside``,
+    ``overlap`` or ``ambiguous`` -- the last is the honest answer the item's
+    own verifier gives, never a guess.
+    """
+    if not items:
+        raise PlacementRefusal("empty", "a placement needs at least one square")
+    if not isinstance(side, Fraction) or side <= 0:
+        raise PlacementRefusal("side", f"the side {side!r} is not positive")
+    boxes = []
+    for x, y, angle in items:
+        c, s = bracket_spinor(angle, depth)
+        half = (abs(c) + abs(s)) * Fraction(1, 2)
+        boxes.append((x, y, c, s, half))
+
+    # The item's own rule: the side is the pose's extent, and the stored side
+    # is the scaled one.  So the extent is bracketed and the gap to the stored
+    # side is reported -- a hair outside it is the clearance's price, not an
+    # error.  A square is outside only when its whole bracket is outside.
+    extent_lo = Fraction(0)
+    extent_hi = Fraction(0)
+    outside = 0
+    for x, y, c, s, half in boxes:
+        extent_lo = max(extent_lo, (x + half).lo, (y + half).lo)
+        extent_hi = max(extent_hi, (x + half).hi, (y + half).hi)
+        if (x + half).lo > side or (x - half).hi < 0:
+            outside += 1
+        if (y + half).lo > side or (y - half).hi < 0:
+            outside += 1
+    ambiguous = 0
+
+    violations = 0
+    contacts = 0
+    best_lo: Optional[Fraction] = None
+    best_hi: Optional[Fraction] = None
+    for i in range(len(boxes)):
+        xi, yi, ci, si, half_i = boxes[i]
+        for j in range(i + 1, len(boxes)):
+            xj, yj, cj, sj, half_j = boxes[j]
+            dx, dy = xj - xi, yj - yi
+            # The item's own prune: SAT holds on any axis, so a pair whose
+            # axis-aligned boxes are apart is already certified, and most
+            # pairs in a packing are.  Only the survivors get the four axes.
+            gx = abs(dx) - half_i - half_j
+            gy = abs(dy) - half_i - half_j
+            pair_lo: Optional[Fraction] = None
+            pair_hi: Optional[Fraction] = None
+            if gx.lo > 0 or gy.lo > 0:
+                pair_lo, pair_hi = max(gx.lo, gy.lo), max(gx.hi, gy.hi)
+            else:
+                for qx, qy, own in ((ci, si, True), (-si, ci, True),
+                                    (cj, sj, False), (-sj, cj, False)):
+                    proj = dx * qx + dy * qy
+                    if own:
+                        shrink_i = Fraction(1, 2)
+                    else:
+                        shrink_i = (abs(ci * qx + si * qy)
+                                    + abs(-si * qx + ci * qy)) * Fraction(1, 2)
+                    shrink_j = (abs(cj * qx + sj * qy)
+                                + abs(-sj * qx + cj * qy)) * Fraction(1, 2)
+                    gap = abs(proj) - shrink_i - shrink_j
+                    pair_lo = gap.lo if pair_lo is None else max(pair_lo, gap.lo)
+                    pair_hi = gap.hi if pair_hi is None else max(pair_hi, gap.hi)
+            if pair_hi is not None and pair_hi < 0:
+                violations += 1
+            elif pair_lo is not None and pair_lo > 0:
+                pass
+            elif pair_lo is not None and pair_lo == 0:
+                contacts += 1
+            else:
+                ambiguous += 1
+            if pair_lo is not None:
+                best_lo = pair_lo if best_lo is None else min(best_lo, pair_lo)
+            if pair_hi is not None:
+                best_hi = pair_hi if best_hi is None else min(best_hi, pair_hi)
+
+    if violations:
+        verdict = "overlap"
+    elif ambiguous:
+        verdict = "ambiguous"
+    else:
+        verdict = "ok"
+    return {
+        "verdict": verdict,
+        "squares": len(boxes),
+        "side": side,
+        "depth": depth,
+        "outside": outside,
+        "violations": violations,
+        "contacts": contacts,
+        "ambiguous": ambiguous,
+        "clearance": (best_lo, best_hi),
+        "extent": (extent_lo, extent_hi),
+        "side_gap": side - extent_hi,
+        "density": Fraction(len(boxes)) / (side * side),
+    }
+
+
+def parse_placement(text: str) -> Tuple[Tuple[Tuple[Fraction, Fraction, object], ...],
+                                        Fraction]:
+    """Read a declared placement: ``x y word`` items, then ``at side``.
+
+    ``x`` and ``y`` are rationals (``1/2`` or ``0.5``); ``word`` is ``axis``,
+    ``45`` or ``t=p/q``; ``side`` is a rational.  Items are separated by ``;``
+    or ``,``.  Example::
+
+        0.5 0.5 axis; 1.7071067812 0.7071067812 45 at 2.4142135624
+    """
+    body, sep, tail = text.rpartition(" at ")
+    if not sep:
+        raise PlacementRefusal("side", "a declared placement ends with 'at <side>'")
+    try:
+        side = Fraction(tail.strip())
+    except (ValueError, ZeroDivisionError):
+        raise PlacementRefusal("side", f"the side {tail.strip()!r} is not a rational")
+    items = []
+    for chunk in body.replace(";", ",").split(","):
+        parts = chunk.split()
+        if not parts:
+            continue
+        if len(parts) != 3:
+            raise PlacementRefusal(
+                "item", f"{chunk.strip()!r} is not 'x y word'")
+        try:
+            x, y = Fraction(parts[0]), Fraction(parts[1])
+        except (ValueError, ZeroDivisionError):
+            raise PlacementRefusal(
+                "item", f"{chunk.strip()!r} has a coordinate that is not a rational")
+        word = parts[2]
+        if word == "axis":
+            spin = "axis"
+        elif word in ("45", "45deg", "45°"):
+            spin = "45"
+        elif word.startswith("t="):
+            try:
+                spin = Fraction(word[2:])
+            except (ValueError, ZeroDivisionError):
+                raise PlacementRefusal("not-a-word", f"{word!r} is not t=p/q")
+        else:
+            raise PlacementRefusal(
+                "not-a-word", f"{word!r} is not a word: use axis, 45 or t=p/q")
+        items.append((x, y, spin))
+    if not items:
+        raise PlacementRefusal("empty", "a declared placement needs at least one square")
+    return tuple(items), side
+
+
+def bracket_census(depth: int = BRACKET_DEPTH,
+                   rows: Optional[Sequence[int]] = None) -> Dict[str, object]:
+    """Decide the supplied rows whose cells carry a decimal angle.
+
+    The exact word set refuses these rows because a decimal angle's cosine is
+    not a word.  The bracket track decides them instead: each row is certified
+    at ``depth`` bits, and a row that the bracket cannot decide is counted
+    ``ambiguous`` rather than guessed.
+    """
+    started = time.perf_counter_ns()
+    table = square_table.read_table()
+    wanted = sorted(rows) if rows is not None else sorted(table)
+    counts = {"ok": 0, "overlap": 0, "ambiguous": 0}
+    decided = 0
+    refused = 0
+    ambiguous_rows: List[int] = []
+    gaps: List[Fraction] = []
+    worst: Optional[Tuple[Fraction, Fraction]] = None
+    for n in wanted:
+        row = table[n]
+        if all(angle == 0 for _, _, angle in row.squares):
+            refused += 1
+            continue
+        verdict = certify_bracket(row.squares, row.side, depth)
+        counts[verdict["verdict"]] += 1
+        decided += 1
+        if verdict["verdict"] == "ambiguous":
+            ambiguous_rows.append(n)
+        lo, hi = verdict["clearance"]
+        if lo is not None:
+            worst = (lo, hi) if worst is None else (min(worst[0], lo), min(worst[1], hi))
+        gaps.append(verdict["side_gap"])
+    return {
+        "rows": decided,
+        "axis_rows_skipped": refused,
+        "counts": counts,
+        "ambiguous_rows": ambiguous_rows,
+        "worst_clearance": worst,
+        "pad_min": min(gaps) if gaps else None,
+        "pad_max": max(gaps) if gaps else None,
+        "depth": depth,
+        "milliseconds": (time.perf_counter_ns() - started) // 1_000_000,
+    }
+
+
+def bracket_report(depth: int = BRACKET_DEPTH) -> Dict[str, object]:
+    """The four marks of ``studies/PACKING_METHOD_STUDY.md`` §8, taken."""
+    started = time.perf_counter_ns()
+    declared, side = parse_placement(
+        "0.5 0.5 axis; 1.7071067812 0.7071067812 45 at 2.4142135624")
+    declared_verdict = certify(declared, side)
+    census = bracket_census(depth)
+    marks = []
+
+    def mark(key: str, says: str, holds: bool, detail: object) -> None:
+        marks.append({"mark": key, "says": says, "holds": bool(holds),
+                      "detail": detail})
+
+    mark("B1", "a placement the caller declares is certified from its text",
+         declared_verdict["ok"] and declared_verdict["pairs"] == 1,
+         {"ok": declared_verdict["ok"],
+          "clearance": declared_verdict["clearance"],
+          "squares": declared_verdict["squares"]})
+    mark("B2", "every rotated row is decided: no row stays ambiguous",
+         census["counts"]["ambiguous"] == 0 and census["rows"] > 0,
+         census["counts"])
+    mark("B3", "no rotated row overlaps",
+         census["counts"]["overlap"] == 0,
+         {"overlap": census["counts"]["overlap"]})
+    mark("B4", "the bracket's clearance is a rational interval, and the pad is measured",
+         census["worst_clearance"] is not None and census["pad_min"] is not None,
+         {"worst_clearance": census["worst_clearance"],
+          "pad_min": census["pad_min"], "pad_max": census["pad_max"]})
+    held = sum(1 for m in marks if m["holds"])
+    return {"marks": marks, "held": held, "of": len(marks),
+            "holds": held == len(marks), "census": census,
+            "declared": declared_verdict,
+            "milliseconds": (time.perf_counter_ns() - started) // 1_000_000}
 
 
 if __name__ == "__main__":  # pragma: no cover

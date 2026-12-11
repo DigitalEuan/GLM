@@ -187,6 +187,40 @@ as everything else: only the open phase is state.
 
 ---
 
+## Phase 200 — the declared placement, the bracket track, and the pirg item read
+
+Three things in one round, on the owner's word of 11 December 2026.
+
+**`tool place` takes a placement the caller declares.** The text is `x y word`
+items, then `at side`; the words are `axis`, `45` and `t=p/q`, and a coordinate
+is a rational or a decimal. `parse_placement` reads it, `certify` decides it in
+the exact surd arithmetic, and the sentence route `place <...> at <side>` and
+the phrase `place the pair` reach it. A decimal pose is certified honest-to-
+its-digits: the declared pair at `1.7071067812` gives clearance 1.3×10⁻¹¹, not
+the exact 0 of the word pair, and the certificate says so.
+
+**The bracket track decides the 555 rotated rows.** `certify_bracket` brackets
+each decimal angle's cosine and sine by the tree's own series at 40 bits, then
+runs containment and a four-way separating-axis test as interval tests: a pair
+is apart when its best-axis gap's lower bound is above zero, overlapping when
+the upper bound is below, and `ambiguous` otherwise. The item's own prune comes
+first (axis-aligned boxes apart), which is what makes the census feasible. Row
+5 decides `ok` with clearance 8.91×10⁻¹⁰ and sits 3.69×10⁻¹⁰ inside its stored
+side — the clearance's price, measured. `tool place row <n>` now answers with
+the bracket instead of a refusal, and a full census of the 555 rows is the
+study's figure.
+
+**`pirg_lattice` is read and tested.** Its own application test passes 26 of 26
+groups in place, and its `decide(x, boundary, N)` oracle is sound down to
+margins of 2^-60. The reading is narrow and honest: the Farey witness is the
+tree's own condition (`rational_approx.farey_certificate`), so the gain is the
+*cap* — a decision that refuses when its declared denominator cap cannot force
+it — and modular reconstruction from a residue. Nothing is wired;
+`studies/PIRG_LATTICE_STUDY.md` states why. The intake's `item:-m` runner was
+broken for a nested package (it ran from the package folder, so the package
+could not import its own name) and is fixed, so the item's test is now recorded
+by `intake retest`.
+
 ## Phase 199 — the squares item's method: a placement certificate on the answering path
 
 The owner's word of 11 December 2026 was that the squares item is a 2D packing

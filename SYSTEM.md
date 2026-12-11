@@ -12,6 +12,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 11 December 2026 (the declared placement and the bracket track: `tool place` takes a placement the caller declares — centres, words and a side — and certifies it in the exact arithmetic; the 555 rotated rows are decided by a rational bracket of each decimal angle's cosine and sine, not refused — `tool place row <n>` answers with the bracket, its clearance interval and the gap to the stored side).*
+
 *Last altered 11 December 2026 (the squares item's method as a placement certificate: `tool place` certifies a declared arrangement exactly — inside or outside, apart or overlapping, the worst pair's slack, the contacts and the density — and reads the three laws the method carries: 555 beats all tilted and 445 ties none, the clearance's price 5.3231178×10⁻⁸, the tilts' gain 6.729185574, and a pose outside the word set refused by name — `studies/PACKING_METHOD_STUDY.md`).*
 
 *Last altered 11 December 2026 (the elf item's method as a costed derivation: `tool reach` writes the shortest exact program it finds from the given 1, 2, 3 to a target and states its instruction cost — 24 in 3, 240 in 4, 759 in 5, 4096 in 4 — and refuses the two landmarks past the layer cap by name, 5 of 5 marks — `studies/ELF_METHOD_STUDY.md`).*
@@ -105,6 +107,25 @@ to the clearance that wrote them, and a word the machine cannot write must be
 refused rather than rounded;
 [`studies/PACKING_METHOD_STUDY.md`](studies/PACKING_METHOD_STUDY.md) is its
 study.
+
+**A placement the caller declares, and the bracket track (11 December 2026).**
+`tool place` no longer certifies only one fixed pair. The caller writes
+`x y word` items and a side — for example `place 0.5 0.5 axis; 1.7071067812
+0.7071067812 45 at 2.4142135624` — and `parse_placement` reads it, with
+`axis`, `45` and `t=p/q` as the words and a rational or a decimal as a
+coordinate. `certify` decides it in the exact surd arithmetic, so a decimal
+pose is certified honest to its own digits: the declared pair at
+`1.7071067812` has clearance 1.3×10⁻¹¹, not the exact 0 of the word pair, and
+the certificate says which it is.
+
+The 555 rows whose cells carry a decimal angle are no longer refused. The
+bracket track (`certify_bracket`) brackets each angle's cosine and sine by the
+tree's own series at 40 bits, tests containment and the four separating axes
+as interval tests, and answers `ok`, `overlap` or `ambiguous` — the last only
+when no side of a comparison is forced. Row 5 decides `ok` with clearance
+8.91×10⁻¹⁰ and sits 3.69×10⁻¹⁰ inside its stored side, which is the clearance's
+price measured rather than assumed. `tool place row 5` answers with it, and
+`tool place` with no argument is still the method's census.
 
 **The science facts (11 December 2026).** Four register facts the forty asked
 for stand in `reasoning/science_facts` -- water's chemical symbol, the pH of

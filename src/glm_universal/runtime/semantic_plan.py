@@ -1097,6 +1097,10 @@ def frame_place(t: str, g: Grounder) -> List[Plan]:
         return [Plan("place", "compute",
                      (Slot("row", m.group(1), m.group(1), "row-number"),),
                      compute="place", args=("row", m.group(1)))]
+    m = re.fullmatch(r"place (.+ at .+)", t)
+    if m:
+        return [Plan("place", "compute", (), compute="place",
+                     args=("declared", m.group(1)))]
     return []
 
 
@@ -2006,7 +2010,21 @@ def run_plan(session, plan: Plan) -> Outcome:
                 from ..reasoning import square_table as st
                 from ..reasoning.exact_forms import decimal
                 kind, which = str(plan.args[0]), str(plan.args[1])
-                if kind == "pair":
+                if kind == "declared":
+                    items, side = pl.parse_placement(which)
+                    verdict = pl.certify(items, side)
+                    value = pl.density_text(verdict["density"], 9)
+                    answer = (
+                        f"the declared placement: {verdict['squares']} "
+                        f"squares in a box of side "
+                        f"{pl.density_text(pl.Surd(side), 12)}. The "
+                        f"certificate: {'inside' if verdict['ok'] else 'not certified'}, "
+                        f"{verdict['pairs']} pairs, clearance "
+                        f"{pl.density_text(verdict['clearance'], 12)}, "
+                        f"{len(verdict['contacts'])} exact contacts, "
+                        f"{len(verdict['violations'])} violations. The density "
+                        f"is {value}.")
+                elif kind == "pair":
                     verdict = pl.demo_pair()
                     value = pl.density_text(verdict["density"], 6)
                     answer = (
@@ -2030,6 +2048,16 @@ def run_plan(session, plan: Plan) -> Outcome:
                         f"row {n}: the side is {decimal(row.side, 12)}, the "
                         f"grid side is {st.grid_side(n)}, and {n} unit "
                         f"squares in that box use a density of {density}.")
+                    if any(angle != 0 for _x, _y, angle in row.squares):
+                        bracket = pl.certify_bracket(row.squares, row.side)
+                        low, high = bracket["clearance"]
+                        answer += (
+                            f" The stored angle is not a word, and the "
+                            f"bracket track decides the row: "
+                            f"{bracket['verdict']}, {bracket['violations']} "
+                            f"overlaps, {bracket['ambiguous']} undecided, "
+                            f"clearance [{decimal(low, 12)}, "
+                            f"{decimal(high, 12)}].")
                 else:
                     report = pl.packing_report()
                     law = report["law"]

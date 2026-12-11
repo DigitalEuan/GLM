@@ -17,6 +17,7 @@ import pytest
 
 from glm_universal.reasoning import exactness
 from glm_universal.reasoning import placement as pl
+from glm_universal.reasoning import square_table as st
 
 
 def test_surd_signs_are_exact():
@@ -107,3 +108,66 @@ def test_the_report_holds_every_declared_mark():
 
 def test_the_module_holds_no_float():
     assert not exactness.module_float_sites(Path(pl.__file__))
+
+
+# ---------------------------------------------------------------------------
+#  A placement the caller declares, and the bracket track (11 December 2026)
+# ---------------------------------------------------------------------------
+
+def test_a_declared_placement_is_certified_from_its_text():
+    items, side = pl.parse_placement(
+        "0.5 0.5 axis; 1.7071067812 0.7071067812 45 at 2.4142135624")
+    assert len(items) == 2 and side == Fraction("2.4142135624")
+    verdict = pl.certify(items, side)
+    assert verdict["ok"] and verdict["pairs"] == 1
+    assert verdict["clearance"].sign() > 0
+
+
+def test_a_declared_overlap_is_not_certified():
+    items, side = pl.parse_placement("0.5 0.5 axis; 0.6 0.6 axis at 2")
+    verdict = pl.certify(items, side)
+    assert not verdict["ok"] and len(verdict["violations"]) == 1
+
+
+def test_a_declared_word_outside_the_set_is_refused_by_name():
+    with pytest.raises(pl.PlacementRefusal) as caught:
+        pl.parse_placement("0.5 0.5 30 at 2")
+    assert caught.value.cause == "not-a-word"
+
+
+def test_a_declared_placement_needs_a_side():
+    with pytest.raises(pl.PlacementRefusal) as caught:
+        pl.parse_placement("0.5 0.5 axis")
+    assert caught.value.cause == "side"
+
+
+def test_the_bracket_decides_a_rotated_row():
+    row = st.read_table()[5]
+    verdict = pl.certify_bracket(row.squares, row.side)
+    assert verdict["verdict"] == "ok"
+    assert verdict["violations"] == 0 and verdict["ambiguous"] == 0
+    low, high = verdict["clearance"]
+    assert 0 < low <= high
+
+
+def test_the_bracket_refuses_an_overlap():
+    quarter = Fraction("0.785398163397")
+    items = ((Fraction(1, 2), Fraction(1, 2), quarter),
+             (Fraction(1, 2), Fraction(1, 2), quarter))
+    verdict = pl.certify_bracket(items, Fraction(2))
+    assert verdict["verdict"] == "overlap" and verdict["violations"] == 1
+
+
+def test_the_bracket_is_a_rational_interval_of_the_declared_width():
+    cosine, sine = pl.bracket_spinor(Fraction("0.785398163397"), 40)
+    assert cosine.lo <= cosine.hi and sine.lo <= sine.hi
+    assert cosine.hi - cosine.lo == Fraction(2, 2 ** 40)
+    assert cosine.lo > 0 and sine.lo > 0
+
+
+def test_the_bracket_measures_the_gap_to_the_stored_side():
+    row = st.read_table()[5]
+    verdict = pl.certify_bracket(row.squares, row.side)
+    assert verdict["extent"][0] <= verdict["extent"][1]
+    assert verdict["side_gap"] == row.side - verdict["extent"][1]
+    assert abs(verdict["side_gap"]) < Fraction(1, 10 ** 8)

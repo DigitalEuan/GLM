@@ -291,9 +291,9 @@ items:
     title: "The two supplied items the owner made ready"
     section: "2.1"
     stage: ready
-    studies: [ELF_PROGRAM_STUDY, ELF_METHOD_STUDY, SQUARE_TABLE_STUDY, PACKING_METHOD_STUDY]
-    read: "ELF_PROGRAM_STUDY.md §4; ELF_METHOD_STUDY.md §4; SQUARE_TABLE_STUDY.md §4; PACKING_METHOD_STUDY.md §4"
-    next: "The elf calculator is read (1,000 of 1,000 programs valid at 196,967 instructions, the item's own figure); its method is a costed derivation (`tool reach`, 5 of 5 marks, five landmarks priced and the two largest refused by name); and the square table is read exactly (445 rows verified, 555 refused as rotated, 555 beating the grid, the score a rational interval that does not contain the table's own metadata figure of 22.217428576459...). Next: measure `Process-Based Exact Arithmetic` and the four `study4_*` scripts, widen the given so the two refused landmarks are priced, take the bracket track for the 555 rotated rows, and ask the owner which of the square table's three readings is its own."
+    studies: [ELF_PROGRAM_STUDY, ELF_METHOD_STUDY, SQUARE_TABLE_STUDY, PACKING_METHOD_STUDY, PIRG_LATTICE_STUDY]
+    read: "ELF_PROGRAM_STUDY.md §4; ELF_METHOD_STUDY.md §4; SQUARE_TABLE_STUDY.md §4; PACKING_METHOD_STUDY.md §4; PIRG_LATTICE_STUDY.md §3"
+    next: "The elf calculator is read (1,000 of 1,000 programs valid at 196,967 instructions, the item's own figure); its method is a costed derivation (`tool reach`, 5 of 5 marks, five landmarks priced and the two largest refused by name); and the square table is read exactly (445 rows verified, 555 refused as rotated, 555 beating the grid, the score a rational interval that does not contain the table's own metadata figure of 22.217428576459...). Next: measure `Process-Based Exact Arithmetic` and the four `study4_*` scripts, widen the given so the two refused landmarks are priced, and ask the owner which of the square table's three readings is its own. The bracket track is taken; what it leaves is the 448 rows whose cells are outside the item's own word vocabulary."
 
 waiting:
 

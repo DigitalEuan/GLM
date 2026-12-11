@@ -846,10 +846,20 @@ def _place(arg: str) -> ToolResult:
         row = rows[n]
         density = Fraction(n) / (row.side * row.side)
         angle = next((a for _x, _y, a in row.squares if a != 0), None)
-        word = ("a stored angle " + decimal(angle, 12) + " radians, which is "
-                "not an exact word, so the exact certificate refuses the row "
-                "with not-a-word" if angle is not None else
-                "every square at angle 0, the axis word")
+        if angle is None:
+            word = "every square at angle 0, the axis word"
+            bracket = None
+        else:
+            bracket = pl.certify_bracket(row.squares, row.side)
+            lo, hi = bracket["clearance"]
+            word = (
+                f"a stored angle {decimal(angle, 12)} radians, which is not an "
+                f"exact word; the bracket track decides it at "
+                f"{bracket['depth']} bits: {bracket['verdict']}, "
+                f"{bracket['violations']} overlaps, {bracket['ambiguous']} "
+                f"undecided, clearance [{decimal(lo, 12)}, "
+                f"{decimal(hi, 12)}], and the pose sits "
+                f"{decimal(bracket['side_gap'], 12)} inside the stored side")
         message = (
             f"row {n}: the side is {decimal(row.side, 12)} against a grid "
             f"side of {st.grid_side(n)}, so it "
@@ -858,9 +868,36 @@ def _place(arg: str) -> ToolResult:
             f"{decimal(density, 9)}. {word}.")
         return ToolResult(True, message, {
             "row": n, "density": decimal(density, 9),
-            "beats": st.beats_grid(n, row.side)})
+            "beats": st.beats_grid(n, row.side),
+            "bracket": None if bracket is None else bracket["verdict"]})
+    if text.startswith("declared "):
+        text = arg.split("declared", 1)[1].strip()
+    if " at " in text:
+        try:
+            items, side = pl.parse_placement(text)
+            verdict = pl.certify(items, side)
+        except pl.PlacementRefusal as exc:
+            return ToolResult(False, f"refused: {exc.cause}: {exc.detail}")
+        position = "inside" if verdict["ok"] else "not certified"
+        message = (
+            f"the declared placement: {verdict['squares']} squares in a box "
+            f"of side {pl.density_text(pl.Surd(side), 12)}. The certificate: "
+            f"{position}, {verdict['pairs']} pairs, clearance "
+            f"{pl.density_text(verdict['clearance'], 12)}, "
+            f"{len(verdict['contacts'])} exact contacts, "
+            f"{len(verdict['violations'])} violations, "
+            f"{len(verdict['outside'])} squares outside. The density is "
+            f"{pl.density_text(verdict['density'], 9)}.")
+        return ToolResult(True, message, {
+            "ok": verdict["ok"], "squares": verdict["squares"],
+            "pairs": verdict["pairs"],
+            "clearance": pl.density_text(verdict["clearance"], 12),
+            "contacts": len(verdict["contacts"]),
+            "violations": len(verdict["violations"]),
+            "density": pl.density_text(verdict["density"], 9)})
     return ToolResult(
-        False, "refused: give 'pair', 'row <n>' or nothing for the method")
+        False, "refused: give 'pair', 'row <n>', a declared placement "
+               "('x y word; ... at side') or nothing for the method")
 
 
 def _squares(arg: str) -> ToolResult:
@@ -2857,6 +2894,9 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
     (r"(?:place|pack) (?:the )?pair", "tool place pair"),
     (r"(?:packing )?density of (?:the )?row (\d{1,4})",
      "tool place row {1}"),
+    (r"(?:decide|place) (?:the )?bracket (?:for |of )?row (\d{1,4})",
+     "tool place row {1}"),
+    (r"place (.+ at .+)", "tool place {1}"),
     (r"(?:score |read |check )?(?:the )?square table (?:(?:at )?row )?(\d{1,4})",
      "tool squares {1}"),
     (r"(?:score |read |check )?(?:the )?square table", "tool squares"),

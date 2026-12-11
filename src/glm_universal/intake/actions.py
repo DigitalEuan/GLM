@@ -977,15 +977,23 @@ def run_test(ref: str, rec: Mapping[str, Any], layout: Layout, *, timeout: int =
             if module_run:
                 #  A module is a package folder with an ``__init__`` or a
                 #  module file; ``pirg_lattice.app_test`` is the second.
-                where = root / rel.replace(".", "/") if rel else None
+                base = (root.parent if rel.split(".")[0] == root.name
+                        else root)
+                where = base / rel.replace(".", "/") if rel else None
                 found = (where is not None
                          and (where.is_dir()
                               or where.with_suffix(".py").is_file()))
                 if not found:
                     return "error", (f"{ref}: the copy holds no module "
                                      f"{rel!r} to run")
-                return run(ref, [sys.executable, "-m", rel, *args], root,
-                           _env([root, out]), timeout)
+                #  ``-m pirg_lattice.app_test`` needs the folder that *holds*
+                #  ``pirg_lattice`` on the path, not ``pirg_lattice`` itself
+                #  (11 December 2026: the copy ran from the package folder and
+                #  could not import its own name).
+                parent = (root.parent if rel.split(".")[0] == root.name
+                          else root)
+                return run(ref, [sys.executable, "-m", rel, *args], parent,
+                           _env([parent, out]), timeout)
             if script is None or not script.exists():
                 #  A script whose folder holds a space (`Exact Integer Wobble/`)
                 #  cannot be named by splitting the reference on whitespace: the

@@ -4199,14 +4199,29 @@ items:
     detail: 'passed (exit 0): every collected test passed (pytest); 13 passed'
     date: 11 December 2026
     fingerprint: sha256:c99fca917b6fae46d68190aa3154cd7036cc40aa3c4be52b5af16c83d541ba30
+  - test: 'tests/test_square_table.py (20 tests: the read, the exact fit and pairwise separation,
+      the rotated refusal, the beats-grid boundary, the score interval, and the five declared marks;
+      4 of 5 hold and the S3 failure is pinned, so a later change must change the measurement)'
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 20 passed'
+    date: 11 December 2026
+    fingerprint: sha256:290f46f98aca0142c0d22bb29073ebd389d2ebb0f6b78a872ef1d392d6f05aee
+  - test: tests/test_placement.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 21 passed'
+    date: 11 December 2026
+    fingerprint: sha256:290f46f98aca0142c0d22bb29073ebd389d2ebb0f6b78a872ef1d392d6f05aee
   glm_use:
     command: .venv/bin/python src/GLM.py -q "the packing method"
     date: 11 December 2026
     shows: 'the item''s method on the answering path: 555 of the 1,000 supplied rows beat the grid
       and every one carries a tilted square, the 445 that tie carry none; the ties'' excess over the
       grid is 5.3231178e-8 of score and the tilts'' gain is 6.729185574; a declared pair certifies
-      at clearance 0 and density 6-4*sqrt(2); 5 of 5 declared marks hold. The earlier table command
-      ("score the square table") passed with 445 angle-0 rows verified and 555 refused as rotated'
+      at clearance 0 and density 6-4*sqrt(2); 5 of 5 declared marks hold. Since 11 December the closure
+      is also on the path: `tool place row <n>` decides a rotated row with the bracket track (555
+      of 555 decided, 0 overlaps, 0 undecided), and `tool place` takes a placement the caller declares.
+      The earlier table command ("score the square table") passed with 445 angle-0 rows verified and
+      555 refused as rotated -- the 555 are now decided by the bracket instead'
     status: pass
     output: 'ANSWER  the packing method: 555 of the 1000 supplied rows beat the grid and every one
       carries a tilted square; the 445 that tie carry none. The ties'' excess over the grid is 0.000000053231178
@@ -4216,9 +4231,12 @@ items:
     not settled: the supplied table scores 22.208484395432477... exactly, table.meta.json records
     22.217428576459..., and the documents'' canonical figure is 22.208484418 (which is 2.2567522895e-8
     above the table). Settling which reading is the item''s own is its owner''s. The method is taken
-    (`PACKING_METHOD_STUDY`, `tool place`); what is left is the bracket track -- the item''s `interval_verifier`
-    route, which would decide the 555 rotated rows the exact word set refuses -- and the 448 rows
-    whose cells are outside the item''s own word vocabulary'
+    (`PACKING_METHOD_STUDY`, `tool place`), and the bracket track decides all 555 rotated rows at
+    40 bits: 555 `ok`, 0 overlaps, 0 undecided, over 100,834,333 pairs. Open: the stored side is not
+    one convention -- row 5 stores the pose''s own extent to 3.7e-10, row 994 stores twice the extent,
+    and rows 700, 993 and 912 store a side below their pose (by 0.0105, 0.0046, 0.0024) -- so which
+    side is a row''s own is the owner''s question; and the 448 rows whose cells are outside the item''s
+    own word vocabulary are unmeasured'
   readings:
   - 'scripts/packlib.py (the item''s own self-tests: self-tests passed)'
   - 'scripts/score_submission.py (independent score of submission.csv: 22.218057, no overlap failures)'
@@ -4242,6 +4260,62 @@ items:
     exactly at 2.7071067824, the other four miss); --grow --max-n 60 (59 rows, 0 verified wins)'
   - 'scripts/group_structure.py (groups: 31 grid / 30 angle / 523 motif / 416 plateau; e is a function
     of d alone, median one-block-out difference 0.0000 over 939 pairs)'
+- id: pirg_lattice
+  path: ToDo/hiding_in_floats/pirg_lattice
+  kind: code
+  offers: 'The exact-rational decision lattice of the hiding-in-floats study: decide(x, boundary,
+    N) returns cert_event, cert_not_event or inconclusive with a Farey bracket as its witness; a radix
+    fibre (terminates, orbit with period detection), modular rational reconstruction from one residue,
+    square Hensel anchors with split-prime honesty, and exact coprime counts checked against the totient
+    closed form; 26 application-test groups replay the soundness contracts and the saved E5b cap-step
+    law.'
+  glm_gain:
+    gives: 'a budgeted decision: a yes/no answer with a witness when the Farey bracket forces it,
+      and inconclusive when a declared denominator cap is too coarse to force it -- the shape the
+      GLM already uses for a refusal, applied to a comparison; plus exact ratio recovery from a single
+      residue mod m'
+    reaches: read in place and measured; the tree already holds the Farey witness (rational_approx.farey_certificate,
+      tool_machine) and exact comparison, so what is new is the cap and the modular reconstruction,
+      not the decision
+    shows: '`PIRG_LATTICE_STUDY.md` §3: 26 of 26 application-test groups pass in place; decide agrees
+      with the exact comparison at margins of 2^-60 and returns inconclusive at a coarse cap where
+      the exact comparison still decides; the witness satisfies bc - ad = +-1; reconstruct_mod recovers
+      1/3 from one residue mod 2^24'
+  disposition:
+    decision: helps
+    basis: 'The item''s own test passes in place (26 of 26 groups) and its oracle is sound on the
+      battery. The Farey witness is not new to the tree, and exact comparison is not new either; the
+      gain is narrow and real: a decision that refuses when its declared cap cannot force it, and
+      exact reconstruction from a residue. Nothing is wired: the study states the gain, and the tree
+      does not import the item.'
+    date: 11 December 2026
+  stage: tested
+  studies:
+  - PIRG_LATTICE_STUDY
+  tests:
+  - item:-m pirg_lattice.app_test
+  test_results:
+  - test: item:-m pirg_lattice.app_test
+    result: error
+    detail: 'item:-m pirg_lattice.app_test: the copy holds no module ''pirg_lattice.app_test'' to
+      run'
+    date: 11 December 2026
+    fingerprint: sha256:be1bc062157ebc40ce613c22e6b57a57f06732facfe14b67371d8aaa44db8554
+  - test: item:-m pirg_lattice.app_test
+    result: error
+    detail: 'item:-m pirg_lattice.app_test: the copy holds no module ''pirg_lattice.app_test'' to
+      run'
+    date: 11 December 2026
+    fingerprint: sha256:5f83f98c390e738dd27f4d46bef62497a38f1d02fde3389b8761ebb382f02b48
+  - test: item:-m pirg_lattice.app_test
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion'
+    date: 11 December 2026
+    fingerprint: sha256:33075315c6e7d0b1c0edb1bcf602f11583a31b7b16db6c478e1c6b3bde1fbb51
+  last_action: '11 December 2026: tests run again: 1 of 1 passed'
+  next_step: run `intake retest pirg_lattice` to record the test result; then decide whether the cap-aware
+    oracle is worth a lane of its own -- the tree's exact comparison already decides every case the
+    oracle decides, so a lane would carry only the refusal and the witness
 - id: lean_recovery
   path: ToDo/lean_recovery
   kind: Lean

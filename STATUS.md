@@ -11,6 +11,8 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
+*Last altered 11 December 2026 (item 13: `tool place` takes a placement the caller declares — centres, words and a side — and the 555 rotated rows are decided by a rational bracket instead of refused; `pirg_lattice` read and tested, nothing wired).*
+
 *Last altered 11 December 2026 (item 13: the squares item's method taken as a placement certificate — `tool place`, 5 of 5 marks, 555 beats all tilted and 445 ties none, the clearance's price 5.3231178×10⁻⁸ and the tilts' gain 6.729185574).*
 
 *Last altered 11 December 2026 (item 13: the two supplied items the owner made ready — the elf calculator read by `tool elf`, 1,000 of 1,000 programs valid at 196,967 instructions, and the square table read exactly by `tool squares`, 4 of 5 marks with the score-interval mark failing against the table's own metadata; and the elf item's method taken as a costed derivation by `tool reach`, 5 of 5 marks).*
@@ -1041,6 +1043,28 @@ that need deeper investigation and fixing/testing.
     the tilts' gain to 6.729185574; and a pose outside the word set is refused
     by name, never rounded. A declared pair certifies at clearance 0 and
     density 6−4·√2. Five of the five declared marks P1-P5 hold with 13 tests.
+
+    The owner then asked for two more things, and both are taken. `tool place`
+    accepts a placement the caller declares — `x y word` items, then `at side`,
+    with `axis`, `45` and `t=p/q` as the words — and certifies it in the exact
+    arithmetic, so a decimal pose is certified honest to its own digits (the
+    pair at `1.7071067812` has clearance 1.3×10⁻¹¹, not the exact 0 of the word
+    pair). And the 555 rows with a decimal angle are no longer refused: the
+    bracket track brackets each angle's cosine and sine by the tree's own
+    series at 40 bits, tests containment and the four separating axes as
+    interval tests, and answers `ok`, `overlap` or `ambiguous`. Row 5 decides
+    `ok` with clearance 8.91×10⁻¹⁰ and sits 3.69×10⁻¹⁰ inside its stored side —
+    the clearance's price, measured. `tool place row <n>` answers with it, and
+    the census decides all 555 rows: 555 `ok`, 0 overlaps, 0 undecided, over
+    100,834,333 pairs in 1,817 s.
+
+    The `pirg_lattice` item is brought in and read
+    ([`PIRG_LATTICE_STUDY.md`](studies/PIRG_LATTICE_STUDY.md)). Its own test
+    passes 26 of 26 groups in place and its `decide` oracle is sound down to
+    margins of 2^-60, but the Farey witness it issues is the tree's own
+    condition (`rational_approx.farey_certificate`), so the gain is the *cap* —
+    a decision that refuses when its declared denominator cap cannot force it —
+    and exact reconstruction from a residue. Nothing is wired.
 
 ### 2.2 Smaller follow-ups left by closed studies
 

@@ -3408,7 +3408,7 @@
   "adversarial",
   "stress"
  ],
- "source_digest": "d4ab4327a8608ebec65d4bc506103c74b4161ef35f8b14299b7100b237c44df1",
+ "source_digest": "a71b8d22f837aa25683081e9cc6b1b38fac2e2469084f39ed8a1a7bd61f3b268",
  "stress_first_run": {
   "correct": 28,
   "correct-refusal": 6,
