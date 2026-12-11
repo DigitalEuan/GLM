@@ -117,9 +117,15 @@ The scratch certificate also needs refinement. The current `operand_conflict_reg
 
 The canonical release remains 180,961 instructions, with 1,000/1,000 exact-valid programs and no repository submission change. Phase 18 and Phase 19 remain the only promoted optimization evidence. Phase 20 demonstrated that the schema, family partition, quota mechanism, and artifact workflow can run, but it did not yet test the intended three-step mutation semantics.
 
-The immediate priority is correctness of the experimental harness. Do not expand the route vocabulary, increase enumeration caps, or infer saturation until the corrected three-step path produces independently traceable valid mutations. A successful smoke test should show at least one route reaching the full three-operation insertion path and should record exact intermediate values before schedule evaluation. Only then should the bounded diversity pilot be rerun and compared against the 180,961 canonical rows.
+The immediate priority is correctness of the experimental harness. Do not expand the route vocabulary, increase enumeration caps, or infer saturation until the corrected three-step path produces independently traceable valid mutations. The six-root smoke test has now passed that gate. The bounded diversity pilot may restore its 8-per-family and 400-per-root quotas, but its output remains experimental until the full result passes the schema, exact validation, and monotone promotion checks.
 
 The detailed corrected design is recorded outside the repository at `/home/ubuntu/elf-phase20-results/PHASE20_CORRECTED_HARNESS_DESIGN.md`. Its hard invariants are: `route_len == len(ops)`, `len(intermediates) == route_len - 1`, `materialized_block_len == route_len`, `len(mutated) == len(original) + route_len - 1`, exact prefix/suffix preservation, final destination preservation, and agreement between an independent route-value oracle and the full exact validator. Harness defects must be classified separately from candidate invalidity and schedule saturation.
+
+### Six-root corrected smoke test — gate passed
+
+The isolated smoke runner tested one deterministic route at each of the six required roots. All routes had `route_len = 3`, all materialized blocks had length 3, and every raw row had the expected `+2` instruction delta before scheduling. The independent route oracle matched the declared intermediate and target values at every root. The full exact validator accepted all six mutated rows, and all 24 schedule records were valid with the required fields. The merged raw smoke CSV remained valid on 1,000/1,000 puzzles and totalled 180,967 instructions, so it was not promoted.
+
+The quota restoration sequence is now explicit: first complete the passed six-root smoke gate; next run the corrected diversity selection at no more than 8 candidates per route family and 400 candidates per root; then validate the structured result and candidate CSV independently; finally review strict per-row gains before any canonical promotion. The smoke artifacts are `/home/ubuntu/elf-phase20-results/phase20_smoke_test.py`, `phase20_smoke_result.json`, `submission_phase20_smoke_raw.csv`, and `phase20_smoke_test.log`.
 
 ## Research priorities after the first pilot
 
