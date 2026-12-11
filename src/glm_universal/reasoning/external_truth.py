@@ -329,7 +329,7 @@ def report() -> Dict[str, Any]:
     #  supported class, and named here so the count cannot hide it.
     precision_only = [row["id"] for row in rows
                       if row["class"] == SUPPORTED
-                      and row["note"].startswith("equal at the register's")]
+                      and row["detail"].get("inside") is False]
     return {
         "rows": rows,
         "of": len(rows),
@@ -398,18 +398,14 @@ def say(row: Dict[str, Any]) -> str:
 
 
 def render_report(result: Dict[str, Any]) -> str:
-    """The four classes of a whole report, in one line a reader can check.
+    """The four classes, then the weights that rest on the register's precision.
 
-    The line states the shortfall as a number: how many of the supported
-    atomic weights are equal to the table only at the precision the register
-    itself states, and which ones, so a count of 20 cannot hide them.
+    The shortfall is a number and named, so a count of 20 cannot hide it.
     """
     counts = result["classes"]
-    supported_weights = [row for row in result["rows"]
-                         if row["domain"] == "chemistry"
-                         and row["class"] == SUPPORTED]
-    precision_names = [record.split(":", 1)[1]
-                       for record in result["precision_only"]]
+    weights = [row for row in result["rows"]
+               if row["domain"] == "chemistry" and row["class"] == SUPPORTED]
+    names = [record.split(":", 1)[1] for record in result["precision_only"]]
     return (f"world: {result['of']} records in {len(result['by_domain'])} "
             f"domains ({result['by_domain']['SI']} SI, "
             f"{result['by_domain']['chemistry']} chemistry, "
@@ -419,11 +415,9 @@ def render_report(result: Dict[str, Any]) -> str:
             f"{counts[INCONSISTENT]} internally inconsistent, and "
             f"{result['unvalidated']} of the {result['held_symbols']} register "
             f"atomic weights with no record at all; "
-            f"{len(precision_names)} of the {len(supported_weights)} supported "
-            f"atomic weights are equal only at the register's own stated "
-            f"precision ({', '.join(precision_names)}); "
-            f"{sum(1 for row in result['rows'] if row['source'] and row['read'])} "
-            f"of {result['of']} carry their source and the day it was read; "
+            f"{len(names)} of the {len(weights)} supported weights are equal "
+            f"only at the register's own stated precision "
+            f"({', '.join(names)}); "
             f"the {len(FILES_READ)} files it reads are "
             + ("unchanged." if result["digests_match"] else "NOT unchanged."))
 

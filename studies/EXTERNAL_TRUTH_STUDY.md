@@ -161,8 +161,8 @@ The classes count records: no record is in the fourth class, because a register
 value with no external record was never compared. That class is counted apart
 (`unvalidated`) and every one of its symbols is named. Of the 20 supported
 weights, 7 rest on the register's stated precision and are named
-(`precision_only`), so the count cannot hide a shortfall. The census line of
-`tool world` states the same figure: 7 of the 20, with the seven named.
+(`precision_only`), and the census line of `tool world` states the same figure
+with the seven named.
 
 The classes add up: 31 + 10 records, and 88 register values that are not
 records. Nothing was overwritten to make a class empty: the module opens the
@@ -188,18 +188,13 @@ held as 63.55 against 63.546(3). The report now names them in
 kind.** `reasoning.intervals.IUPAC_WEIGHTS` typed bromine as an interval
 [79.901, 79.907]; the full CIAAW table gives `79.904(3)` — the same digits,
 read as a point with an uncertainty. So Br's class was a property of the
-transcription and not of the world. The row has since been corrected; the
-paragraph below records the change and both readings.
+transcription, not of the world. The row has since been corrected (below).
 
 The row now reads `("Br", "pm", "79.904", "0.003")` in place of
 `("Br", "interval", "79.901", "79.907")`. The interval is the same either
-way, [79.901, 79.907], so Br's class does not move: it was supported at the
-register's stated precision, and it still is. The one study that measured the
-row was re-taken: `SUBSTRATE_NATIVE_COGNITION_STUDY` §3.6 now reads 15 point
-differences rather than 14, because a point row has a central value to differ
-from; its 23 inside the standard, 7 at the register's precision and 0
-inconsistent do not move, and neither does this report's 31 supported and 10
-disputed.
+way, [79.901, 79.907], so Br's class does not move. The one study that
+measured the row was re-taken: `SUBSTRATE_NATIVE_COGNITION_STUDY` §3.6 reads
+15 point differences rather than 14, and none of its other figures move.
 
 The values themselves were checked against the publishers: every SI constant
 is the BIPM's exact value, and all 30 chemistry rows are CIAAW's 2021 digits

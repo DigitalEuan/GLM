@@ -41,7 +41,7 @@ class TestTheMarks:
         assert len(result["digests_before"]) == len(et.FILES_READ) == 4
         assert result["digests_before"] == result["digests_after"]
 
-    def test_the_census_says_how_many_rest_on_the_register_s_precision(self):
+    def test_the_census_names_the_weights_equal_only_at_stated_precision(self):
         result = et.report()
         assert result["classes"][et.SUPPORTED] == 31
         assert result["classes"][et.SOURCE_DEPENDENT] == 10
@@ -49,7 +49,7 @@ class TestTheMarks:
             "chemistry:Li", "chemistry:O", "chemistry:Al", "chemistry:Fe",
             "chemistry:Co", "chemistry:Cu", "chemistry:Br"]
         line = et.render_report(result)
-        assert ("7 of the 20 supported atomic weights are equal only at the "
+        assert ("7 of the 20 supported weights are equal only at the "
                 "register's own stated precision (Li, O, Al, Fe, Co, Cu, Br)"
                 ) in line
 

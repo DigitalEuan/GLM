@@ -193,22 +193,18 @@ Phase 204 recorded the bromine row's wrong kind and left it. This round
 corrects it, and makes the report's one-line census say what it used to leave
 to a table.
 
-* **The census states the shortfall as a number.** `render_report()` now says
-  how many of the supported atomic weights are equal to the table only at the
-  precision the register itself states, and names them: "7 of the 20 supported
-  atomic weights are equal only at the register's own stated precision (Li, O,
-  Al, Fe, Co, Cu, Br)". A count of 20 can no longer hide them, in the report
-  a user asks for or in the study.
+* **The census states the shortfall as a number.** `render_report()` says how
+  many supported weights are equal to the table only at the register's own
+  stated precision, and names them: "7 of the 20 supported weights are equal
+  only at the register's own stated precision (Li, O, Al, Fe, Co, Cu, Br)".
 * **The bromine row is the published value.** `reasoning.intervals.IUPAC_WEIGHTS`
   now reads `("Br", "pm", "79.904", "0.003")`, CIAAW's `79.904(3)`, in place
   of the interval `[79.901, 79.907]`. The interval is the same, so Br's class
   does not move: supported, at the register's stated precision.
-* **The X6 reading was re-taken.** `SUBSTRATE_NATIVE_COGNITION_STUDY` §3.6 now
+* **The X6 reading was re-taken.** `SUBSTRATE_NATIVE_COGNITION_STUDY` §3.6
   counts 15 point differences rather than 14, because a point row has a central
-  value to differ from. Its 23 inside the standard, 7 at the register's stated
-  precision, 0 inconsistent and 0 wrong orderings do not move, and its S
-  numbers (26 of 33) are untouched: that study's interval questions were not
-  reading the kind of the row, only the interval.
+  value to differ from. Its other figures do not move, and neither do the
+  planner's interval answers: they read the interval, not the kind of the row.
 
 `tests/test_external_truth.py` is 19 tests: one pins the census line, one pins
 the corrected row against the published digits. The five marks are unmoved, and

@@ -14,8 +14,8 @@ experiments module and everything it measures.  The overlap refusal is
 proved in ``RequestProject/GLM/CognitionRoundTwo.lean``
 (``closed_overlap_iff``).
 
-*Last altered 11 December 2026 (the bromine row: CIAAW's ``79.904(3)`` as a
-point with an uncertainty, the same interval the interval notation gave).*
+*Last altered 11 December 2026 (the bromine row reads CIAAW's ``79.904(3)``
+as a point; the interval is unchanged).*
 """
 
 from __future__ import annotations

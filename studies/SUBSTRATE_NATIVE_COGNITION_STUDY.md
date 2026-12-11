@@ -293,10 +293,9 @@ can already do by subtraction.
 by hand, so they are an input to be checked against the CIAAW table before
 anything else relies on them. Each register value was read at the precision
 it was quoted to. A point comparison against the standard's central value
-calls 15 register values different. The count is 15 and not 14 because the
-bromine row is now CIAAW's point `79.904(3)` rather than an interval: a point
-row has a central value to differ from, and the interval it describes is the
-same. Read as intervals, 23 register values
+calls 15 register values different, not 14: the bromine row is now CIAAW's
+point `79.904(3)`, which has a central value to differ from, and the interval
+it describes is unchanged. Read as intervals, 23 register values
 lie inside the standard interval, 7 are consistent only at the register's
 stated precision (Li, O, Al, Fe, Co, Cu, Br), and 0 are inconsistent. Iron's
 `55.84`, the planner's one "wrong" answer in Phase 58, is one of the seven:
