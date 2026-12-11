@@ -42,7 +42,7 @@ Next work is exact storage/literal-cost analysis over the rolling blocks, follow
 
 ## Step 36 result: exact rolling storage and literal-cost accounting
 
-Implemented in `scripts/tct_phase5_step36_rolling_storage_literal_cost.py`; output is `working/phase5_step36_rolling_storage_literal_cost.json`.
+Implemented in `scripts/tct_phase5_step36_rolling_storage_literal_cost.py`; output is `working/phase5_step36_rolling_storage_literal_cost.json` with SHA-256 `b9c4fafff5aa1d72f52011306b317df2cd350198f917af64e1f99e6f51cd8d55`.
 
 The declared byte contract is 3 bytes per raw address, 1 byte per candidate rank, and either 3 literal bytes on a minimum-payload view or 1 escape plus 3 literal bytes on an explicit-token view. Global-frequency and relation-table metadata are separate measured fields. Across rolling blocks, OtOb had enough candidate coverage for large payload savings; photographic images, audio, and puzzles did not. Explicit escape tokens made sparse cases larger than raw storage. Metadata dominates when tables are counted independently per block, so no compression promotion is justified.
 
