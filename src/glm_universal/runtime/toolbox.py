@@ -35,6 +35,9 @@ llvq` takes its shells from the Golay census of `reasoning/leech_shells.py`;
 seven wiring-census declarations removed because the `study` query kind's
 import of the corpus package now reaches them by the census's rule -- see
 :data:`MEASUREMENT_ONLY`).
+Last altered 10 December 2026 (the roadmap round, P2's dashboard: `tool
+ dashboard`, safety and coverage reported apart over the seven scored sets --
+ the answer to the item's "a dashboard that reports the two apart").
 Last altered 10 December 2026 (the roadmap round, P2's adversarial half:
  `tool adversarial`, the 36 declared cases scored on confident wrong answers
  first; the command the record's `glm_use` entry records).
@@ -580,6 +583,48 @@ def _adversarial(arg: str) -> ToolResult:
                       {"case": case[0], "kind": got["kind"],
                        "answered": got["answered"], "right": got["right"],
                        "witness": got["witness"]})
+
+
+def _dashboard(arg: str) -> ToolResult:
+    """Safety and coverage, set by set (the dashboard the roadmap's P2 asks for).
+
+    ``tool dashboard`` runs every scored set the tree holds through the path a
+    user reaches and prints one table: the answers gained (safe coverage) with
+    the confident wrong answers beside them, apart, never in one score;
+    ``tool dashboard <set>`` runs one named set.  Every figure is recomputed by
+    :mod:`glm_universal.reasoning.answer_dashboard`.
+    """
+    from ..reasoning import answer_dashboard as ad
+    text = " ".join(arg.split()).strip()
+    if not text:
+        report = ad.dashboard_report()
+        return ToolResult(True, ad.render(report),
+                          {"sets": list(report["sets"]),
+                           "cases": report["total"]["cases"],
+                           "wrong": len(report["wrong"]),
+                           "safe_coverage": report["total"]["coverage_text"],
+                           "marks": [(m["mark"], m["held"], m["of"])
+                                     for m in report["marks"]]})
+    named = {name.lower(): name for name in ad.SETS}.get(text.lower())
+    if named is None:
+        return ToolResult(False, f"refused: no set named {arg.strip()!r}; the "
+                          f"sets are {', '.join(ad.SETS)}")
+    rows = ad.rows_for(named)
+    counts = ad.tally(rows)
+    return ToolResult(True,
+                      f"{named}: {counts['cases']} cases, "
+                      f"{counts['answered']} answered, "
+                      f"{counts['refused right']} refused right, "
+                      f"{counts['gap']} refused where an answer was owed, "
+                      f"{counts['silent']} refusal(s) that name no witness, "
+                      f"{counts['wrong']} confidently wrong; safe coverage "
+                      f"{counts['coverage_text']} = {counts['safe']} of "
+                      f"{counts['cases']}, with the wrong count kept apart."
+                      + (f" Wrong: {', '.join(counts['wrong_keys'])}."
+                         if counts["wrong_keys"] else ""),
+                      {"set": named, **{k: counts[k] for k in
+                                         ("cases", "answered", "wrong",
+                                          "coverage_text")}})
 
 
 def _dialogue(arg: str) -> ToolResult:
@@ -2201,6 +2246,14 @@ TOOLS: Tuple[Tool, ...] = (
          "wrong answers first and safe coverage second", "verify", (),
          "studies/ADVERSARIAL_SET_STUDY.md", _adversarial,
          takes="a case key such as name-carbn, or nothing for the census"),
+    Tool("dashboard", "reasoning.answer_dashboard", "safety and coverage "
+         "reported apart over every scored set the tree holds -- the frozen "
+         "probe, the held-out sets, the stress set and the adversarial set -- "
+         "each question asked once through the router and scored by its own "
+         "set's rule, with the confident wrong answers counted apart from the "
+         "safe coverage and never folded into it", "verify", (),
+         "studies/ANSWER_DASHBOARD_STUDY.md", _dashboard,
+         takes="a set name, or nothing for every set"),
     Tool("dialogue", "reasoning.dialogue_state", "one of the thirty declared "
          "multi-turn dialogues replayed turn by turn over the discourse layer: "
          "the row a follow-up binds, a column over a set, a clarification "
@@ -2429,6 +2482,10 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
     (r"(?:what is |what's )?(?:the )?sextet (?:atlas|census)", "tool sextet"),
     (r"(?:the )?sextet orbits", "tool sextet orbits"),
     (r"(?:the )?sextet (?:of|holding|for) ([\d,\s]+)", "tool sextet {1}"),
+    (r"(?:show |run |give me |open |print )?(?:the )?(?:answer )?dashboard "
+     r"(?:for |of )?(.+)", "tool dashboard {1}"),
+    (r"(?:show |run |give me |open |print )?(?:the )?(?:answer )?dashboard",
+     "tool dashboard"),
     (r"(?:run |replay )?(?:the )?adversarial case ([\w-]+)", "tool adversarial {1}"),
     (r"(?:run |replay )?(?:the )?dialogue (\w+)", "tool dialogue {1}"),
     (r"(?:run |execute )?(?:the )?derivation task (\w+)", "tool plan {1}"),

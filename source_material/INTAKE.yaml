@@ -77,7 +77,7 @@
 
 schema: glm-intake-ledger/v1
 created: 31 October 2026
-last_altered: 10 December 2026
+last_altered: 11 December 2026
 items:
 - id: GLM_IMPROVEMENT_ROADMAP
   path: ToDo/GLM_IMPROVEMENT_ROADMAP.md
@@ -88,9 +88,11 @@ items:
     chemistry completion.'
   glm_gain:
     gives: a typed derivation planner that answers the 30 pre-registered tasks exactly and refuses
-      a control by naming the first unmet precondition
-    reaches: '`tool adversarial` on the answering path, through `reasoning/adversarial_guard` over
-      the 37 declared cases of `reasoning/adversarial_tasks`'
+      a control by naming the first unmet precondition, and a dashboard that reports an answer's safety
+      apart from its coverage over every scored set
+    reaches: '`tool adversarial` and `tool dashboard` on the answering path -- the 37 declared cases
+      of `reasoning/adversarial_tasks` through `reasoning/adversarial_guard`, and the seven scored
+      sets through `reasoning/answer_dashboard`'
   disposition:
     decision: helps
     basis: 'reviewed 10 December 2026: the audit is dated 24 September 2026 against commit 7ba4f97,
@@ -110,6 +112,7 @@ items:
   - tests/test_derivation_planner.py
   - tests/test_dialogue_state.py
   - tests/test_adversarial_guard.py
+  - tests/test_answer_dashboard.py
   test_results:
   - test: tests/test_derivation_tasks.py
     result: pass
@@ -161,6 +164,31 @@ items:
     detail: 'passed (exit 0): every collected test passed (pytest); 24 passed'
     date: 10 December 2026
     fingerprint: sha256:6058356879b6dc9b0f2643620c06f1483371f850f354442b0c1d5fb0ea94766d
+  - test: tests/test_derivation_tasks.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 12 passed'
+    date: 11 December 2026
+    fingerprint: sha256:dda82bf741eef1e9b61efb641ec615c7f911385610777554f361d44dc5d9242e
+  - test: tests/test_derivation_planner.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 20 passed'
+    date: 11 December 2026
+    fingerprint: sha256:dda82bf741eef1e9b61efb641ec615c7f911385610777554f361d44dc5d9242e
+  - test: tests/test_dialogue_state.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 23 passed'
+    date: 11 December 2026
+    fingerprint: sha256:dda82bf741eef1e9b61efb641ec615c7f911385610777554f361d44dc5d9242e
+  - test: tests/test_adversarial_guard.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 24 passed'
+    date: 11 December 2026
+    fingerprint: sha256:dda82bf741eef1e9b61efb641ec615c7f911385610777554f361d44dc5d9242e
+  - test: tests/test_answer_dashboard.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 17 passed'
+    date: 11 December 2026
+    fingerprint: sha256:dda82bf741eef1e9b61efb641ec615c7f911385610777554f361d44dc5d9242e
   glm_use:
     command: .venv/bin/python src/GLM.py -q "run adversarial case table-weight-water"
     date: 10 December 2026
@@ -191,12 +219,15 @@ items:
     - GENERALIZATION_LAYER_STUDY
     - SEMANTIC_PLAN_STUDY
     - ADVERSARIAL_SET_STUDY
+    - ANSWER_DASHBOARD_STUDY
     absorbed_into:
     - reasoning/adversarial_guard
     - reasoning/adversarial_tasks
-    note: 'both halves: the 110 held-out questions of `SEMANTIC_PLAN_STUDY`, and 37 adversarial cases
-      of `ADVERSARIAL_SET_STUDY` -- 0 confident wrong answers, safe coverage reported apart from the
-      wrong count.'
+    - reasoning/answer_dashboard
+    note: 'all three pieces: the 110 held-out questions of `SEMANTIC_PLAN_STUDY`, the 37 adversarial
+      cases of `ADVERSARIAL_SET_STUDY` (0 confident wrong answers), and the dashboard of `ANSWER_DASHBOARD_STUDY`
+      -- 234 cases over seven sets, safe coverage 112/117 with 2 confident wrong answers named apart
+      from it.'
   - part: P3 typed compositional derivation (30 preregistered tasks)
     status: absorbed
     studies:
@@ -250,11 +281,10 @@ items:
     answers are exact rationals: 6 m/s, 8 g/cm^3, 2500 m, 1.6 m (the greatest of three heights), 18
     g/mol and 8/9. `check()` holds: 30 tasks, six per kind, unique ids, every control names its first
     unmet precondition and expects a refusal, no solvable task names one. 12 tests pass.'
-  last_action: '10 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "run adversarial case
-    table-weight-water" -- the adversarial set on the answering path: a cross-table comparison refused
-    with the molecule row and the field it lacks named, and no answer given'
+  last_action: '11 December 2026: tests run again: 5 of 5 passed'
   next_step: 'P5, P6 and P7 all wait on the owner: sources and a read date for P5, P6 stays a sandbox,
-    P7 needs provenance for the unresolved cells. The Lean owed for P3 and P4 needs the owner''s toolchain.'
+    P7 needs provenance for the unresolved cells. The Lean owed for P3, P4, the adversarial set and
+    the dashboard needs the owner''s toolchain.'
 - id: HISTORY_RECORDED_NOW_V4_STUDY
   path: ToDo/HISTORY_RECORDED_NOW_V4_STUDY.md
   kind: full study

@@ -7,11 +7,13 @@
 
 **Verdict.** Everything is exact `int` / `fractions.Fraction` / `F_2`; nothing here imports `random`.
 
-**Deciding figure.** <!--figure:reasoning-modules-->272<!--/figure--> modules, one frozen data file, and a runnable audit.
+**Deciding figure.** <!--figure:reasoning-modules-->273<!--/figure--> modules, one frozen data file, and a runnable audit.
 
 **Recomputed by.** `glm_universal.reasoning.reasoning_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+*Last altered 10 December 2026 (the roadmap round, P2's dashboard): `answer_dashboard.py` added and counted here — safety and coverage reported apart over the seven scored sets, on the answering path as `tool dashboard`, with the bar of `studies/ANSWER_DASHBOARD_STUDY.md` §2 declared before its measurement. The count is 273.*
 
 *Last altered 10 December 2026 (the roadmap round, P2's adversarial half): `adversarial_guard.py` and `adversarial_tasks.py` added and counted here — 37 declared cases (30 that must be refused, 7 controls), scored on confident wrong answers first and safe coverage second. The count is 272.*
 

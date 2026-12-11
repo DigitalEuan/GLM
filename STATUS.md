@@ -13,6 +13,12 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 10 December 2026 (the roadmap round, round 4: P2's dashboard as
+`tool dashboard` -- safety and coverage reported apart over seven scored sets,
+234 cases, safe coverage 112/117 with 2 confident wrong answers named apart
+from it, 4 of 6 marks and the two failures kept (`studies/ANSWER_DASHBOARD_STUDY.md`);
+P2 now stands in all three pieces).*
+
 *Last altered 10 December 2026 (the roadmap round, round 3: the adversarial half
 of P2 as `tool adversarial` -- 37 declared cases, 30 refused with their witness
 named and 7 controls answered, 0 confident wrong answers, safe coverage 1/1

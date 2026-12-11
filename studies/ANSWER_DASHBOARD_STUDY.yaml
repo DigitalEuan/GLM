@@ -1,0 +1,94 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 11 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: 234 cases in seven sets, 164 answered, 60 refused with their witness, 8 refused where
+  an answer was owed, 0 silent, 2 confidently wrong, safe coverage 112/117, and 4 of 6 marks.
+directives:
+- D7
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - corpus/checks.py
+  - evaluation/cases.py
+  - evaluation/heldout.py
+  - reasoning/adversarial_tasks.py
+  - reasoning/answer_dashboard.py
+  - runtime/toolbox.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: ANSWER_DASHBOARD_STUDY.md
+  test:
+  - test_answer_dashboard.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: ANSWER_DASHBOARD_STUDY
+junctions: []
+last_altered: 10 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - D1
+  - D2
+  - D3
+  - D4
+  - D5
+  - D6
+  met: []
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: 'The roadmap''s P2 asks for a safety and coverage dashboard beside the held-out and adversarial
+  sets: one table that reports confident wrong answers apart from the answers gained, over every scored
+  set the tree holds. Does one dashboard, run over the seven declared sets, report the two apart and keep
+  the one known wrong answer visible?'
+recomputed_by: '`glm_universal.reasoning.answer_dashboard.dashboard_report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-why-this-round
+  heading: 1. Why this round
+- anchor: 2-the-bar-declared-before-the-module-was-written
+  heading: 2. The bar, declared before the module was written
+- anchor: 3-what-the-machine-answers
+  heading: 3. What the machine answers
+- anchor: 4-the-measurement
+  heading: 4. The measurement
+- anchor: 5-against-the-glm
+  heading: 5. Against the GLM
+- anchor: 6-what-it-gives-the-machine
+  heading: 6. What it gives the machine
+- anchor: 7-re-running-it
+  heading: 7. Re-running it
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: The answer dashboard — safety and coverage, set by set, never in one score
+verdict: 'Four of the six declared marks hold. One table now reports the safe coverage apart from the
+  confident wrong answers: 234 cases over seven sets, 164 answered, 60 refused with their witness, 8 refused
+  where an answer was owed, 0 silent refusals and 2 confident wrong answers, safe coverage 112/117. The
+  two wrong answers are named, and one of them is a form miss: the routed path answers `lcm of 0 and 5`
+  with a bare `0` where the planner refuses it with a reason, so the declared text `= 0` is not met. D1
+  and D3 fail, and both failures are recorded: the dashboard reports a second wrong answer that no other
+  study records.'
+wobble_deps: []

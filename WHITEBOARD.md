@@ -6,17 +6,19 @@
 know to carry the round on?
 
 **Verdict.** The documents check is locked by the owner, so no pass of it is
-claimed here. The roadmap's adversarial half of P2 is built: `tool adversarial`
-runs 37 declared cases through the router and holds all six declared marks --
-the 30 questions that must be refused are refused, each refusal names the word,
-row or quantity at fault, and the 7 controls are answered with their declared
-text. Safe coverage is 1/1 and no answer is confidently wrong. One declared
-label was wrong about the data and is recorded: the element table holds
-melting points.
+claimed here. The roadmap's P2 now stands in all three of its pieces, and the
+last one is the dashboard the item asked for: `tool dashboard` reports the
+safety of an answer apart from its coverage over seven scored sets and holds
+four of its six declared marks -- 234 cases, 164 answered, 60 refused with their
+witness, 8 refused where an answer was owed, 0 silent refusals and 2 confident
+wrong answers, safe coverage 112/117. One of the two is new: `lcm of 0 and 5`
+is answered with a bare `0` where the planner refuses it with a reason, and the
+set's label `= 0` is not held. D1 and D3 fail, and both are the finding.
 
-**Deciding figure.** 37 declared cases, 30 refused with their witness named,
-7 answered, 0 confident wrong answers, 0 silent refusals, safe coverage 1/1,
-6 of 6 marks, and 24 tests.
+**Deciding figure.** 234 cases in seven sets, 164 answered, 60 refused with
+their witness, 8 refused where an answer was owed, 0 silent refusals, 2
+confident wrong answers, safe coverage 112/117, 4 of 6 marks, 17 tests, and 42
+seconds to ask every question once.
 
 **Recomputed by.** `glm_universal.reasoning.exact_bound.bound_report`
 
@@ -47,6 +49,40 @@ module, so the two cannot drift apart.
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict
 and the figure above are grounded in the body below, and
 `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+## The roadmap round — round 4, P2's dashboard: safety and coverage apart
+
+The item's P2 ends with one sentence the tree had not built: *a dashboard that
+reports the two apart*. Two rounds gave it the sets; this one gives it the
+view. `tool dashboard` asks every declared question once, through the router a
+user reaches, and scores each by **its own set's rule**: the held-out family by
+`heldout.score_answer`, the adversarial set by `adversarial_guard.outcome_of`.
+Nothing is scored a second way, and the module declares no label of its own.
+
+Four verdicts and one silence: answered, refused right, gap (a question with an
+answer refused), silent (a refusal naming no witness) and wrong. Safe coverage
+counts the first two only, as an exact `Fraction` printed `n/m`, with the wrong
+count beside it and never folded in. The rows are ordered by confident wrong
+first and coverage second, so a set that answers more can never be printed
+above a set that answers wrongly.
+
+Four of six marks held. The two that failed are the round's finding, and they
+are the same fact: the machine answers **two** questions confidently wrongly,
+not one. `compositions c-weight-iron` was already recorded as a register
+reading that disagrees with the world. The new one is `stress s-lcm-zero`:
+*what is the lcm of 0 and 5?* is answered with a bare `0` through the routed
+path where the planner refuses it -- *0 has no positive multiple, so no least
+common multiple is defined* -- and the label `= 0` is not held, because the
+answer holds no relation. That is a form miss, not a false value; the rule was
+not changed to make it pass.
+
+Two declarations were wrong about the data and both are recorded, not dropped:
+the stress set holds 47 cases, not the 48 declared (the planner study's 197
+questions are 20 + 20 + 60 + 30 + 20 + 47), corrected before the full run; and
+D5's wording, which presumed only one set would hold a wrong answer, was
+restated as the order rule the dashboard actually keeps.
+
+17 tests pass. `tool dashboard compositions` answers one set in 14 seconds.
 
 ## The roadmap round — round 3, the adversarial half of P2
 
