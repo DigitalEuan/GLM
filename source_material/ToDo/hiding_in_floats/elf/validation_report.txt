@@ -3,10 +3,10 @@ Santa 2026 Elf Calculator -- canonical local validation report
 puzzles: 1000
 valid programs: 1000 of 1000
 invalid programs: 0
-total instructions: 180965
+total instructions: 180962
 minimum instructions: 2
 maximum instructions: 448
-average instructions: 180.965
+average instructions: 180.962
 sum of lower bounds (distinct targets not in seeds): 26898
 puzzles sha256: b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428
-submission sha256: 9cea5b1d1bb2c225e4e3ed76a26c98d1842cdf9626caa8000417e6cd1689d421
+submission sha256: f09079f79390dfcce865ea864f2067503aab827a73320d194bc27dc11ada06c1
