@@ -12,7 +12,7 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
-*Last altered 11 December 2026 (the owner's forty school questions: `tool school` asks all forty through the routed path and reports one verdict each — 1 answered, 39 refused with the cause their own text names, 0 confidently wrong, answers gained 1/40 — with what each refusal requires declared beside it: 21 one declared operation away, 4 one register fact away, 14 a wall; `studies/SCHOOL_FORTY_STUDY.md`).*
+*Last altered 11 December 2026 (the school forms: fourteen declared shapes read by the planner's `school` frame, so a school question of those shapes answers on the ordinary path; and `tool school` asking the owner's forty twice — 15 answered as supplied, 16 as read, 0 wrong in either pass — `studies/SCHOOL_FORTY_STUDY.md`).*
 
 *Last altered 31 October 2026 (repository check: every command run from the repository root with `PYTHONPATH=src`; 22 directives, live verdict 22 of 22; rows for the intake, the study manifests, the study index and links, the Lean static check and the two owner-run scripts; the rows re-measured on the rebuilt modules, and the absorbed wheels; later the same day the new wheels staged until the owner's Lean build, and the intake rows: Lean written / Lean verified, the build record, staged code; then the new wheels installed provisionally by the owner's decision).*
 
@@ -26,14 +26,19 @@
 
 This is the standing description of the system, the instrument table, and the commands that re-verify it; what is still to do is in [`STATUS.md`](STATUS.md).
 
-**The school forty (11 December 2026).** `tool school` asks the owner's forty
-supplied school questions through the routed path and prints one verdict each:
-40 cases, 1 answered (`3x + 7 = 22` gives `x = 5`), 39 refused with the cause
-their own text names, 0 confidently wrong, answers gained 1/40. Beside every
-case stands what its refusal needs: 21 are one declared operation away, 4 are
-one register fact away, and 14 are a wall the tree does not model. That record
-is the list [`STATUS.md`](STATUS.md) §2.1 item 12 works from, and
-[`studies/SCHOOL_FORTY_STUDY.md`](studies/SCHOOL_FORTY_STUDY.md) is its study.
+**The school forms (11 December 2026).** Fourteen school forms are declared in
+`reasoning/school_forms` -- a percent, a third angle, a mean speed, a force, a
+kinetic energy, a wave's speed, Ohm's law, two resistors in parallel, a slope, a
+base-2 logarithm, a multiset permutation, a modulus, a circle's area and a right
+triangle's sine -- and the typed planner's `school` frame reads them, so a
+question of those shapes is answered on the ordinary path
+(`GLM.py -q "what is 25% of 160"` gives 40). `tool school` asks the owner's
+forty supplied questions twice, as supplied and as the machine reads them: 15
+answered as supplied, 16 as read, 0 confidently wrong in either pass, and the 25
+remaining refusals each with what it needs -- 7 operations, 4 register facts and
+14 walls. That record is the list [`STATUS.md`](STATUS.md) §2.1 item 12 works
+from, and [`studies/SCHOOL_FORTY_STUDY.md`](studies/SCHOOL_FORTY_STUDY.md) is its
+study.
 
 *Split out of [`STATUS.md`](STATUS.md) in Phase 111, so that the status
 document can be a list of what is still to do. This file holds the present

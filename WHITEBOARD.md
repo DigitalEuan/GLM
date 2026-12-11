@@ -25,16 +25,20 @@ confident wrong answer, 1 right value in the wrong form, safe coverage 112/117,
 
 **Recomputed by.** `glm_universal.reasoning.exact_bound.bound_report`
 
-**Verdict (the school forty).** `tool school` asks the owner's forty school questions through the
-routed path and holds all seven declared marks: 1 answered (`3x + 7 = 22` gives
-`x = 5`), 39 refused with the cause their own text names, 0 confidently wrong,
-answers gained 1/40. Of the refusals, 21 want one declared operation, 4 want one
-register fact, and 14 are a wall. The first run held 4 of 7 marks, and the
-study's §4 keeps it. Item 12 of the status list carries the work that follows.
+**Verdict (the school forty, wired).** The owner read the first round back and
+was right: 39 refusals were missing *wiring*, not capability. Fourteen school
+forms now stand in `reasoning/school_forms` and the typed planner's `school`
+frame reads them, so `GLM.py -q "what is 25% of 160"` answers on the ordinary
+path. `tool school` asks all forty twice — as supplied and as the machine reads
+them — and holds 10 of 10 marks: 15 answered as supplied, 16 as read, 0
+confidently wrong in either pass. The reading pass found two wrong answers the
+supplied pass hid (a permutation counted from the word `the`; a sine written
+`0.6` where the key says `3/5`); both are fixed at the cause. Left: 4 register
+facts, 7 operations and 14 walls.
 
-**Deciding figure.** 40 cases, 1 answered, 39 refused, 0 wrong, answers gained
-1/40, 21 operations and 4 facts and 14 walls, 7 of 7 marks, 21 tests, and 24
-seconds to ask all forty once.
+**Deciding figure.** 40 cases, 15 answered as supplied and 16 as read, 0 wrong
+in either pass, 7 operations and 4 facts and 14 walls left, 10 of 10 marks, 51
+tests, and 39 seconds to ask all forty twice.
 
 **Recomputed by.** `glm_universal.evaluation.school_forty.school_report`
 

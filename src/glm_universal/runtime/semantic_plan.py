@@ -964,6 +964,29 @@ def frame_arithmetic(t: str, g: Grounder) -> List[Plan]:
                  compute="arith", args=(op, x, y))]
 
 
+def frame_school(t: str, g: Grounder) -> List[Plan]:
+    """A school question form (11 December 2026).
+
+    Twelve shapes the forty supplied school questions needed -- a percent of a
+    number, a third angle, a mean speed, a force, a kinetic energy, a wave's
+    speed, Ohm's law, two resistors in parallel, a slope, a base-2 logarithm, a
+    multiset permutation and a modulus.  The forms and their exact computations
+    are declared in :mod:`glm_universal.reasoning.school_forms`; a form reads
+    only when its own words are present and its own slots are grounded, so a
+    question that names a force but gives no mass falls through unchanged.
+    """
+    from ..reasoning import school_forms as sf
+    got = sf.read(t)
+    if got is None:
+        return []
+    form_id, values, words = got
+    return [Plan("school", "compute",
+                 tuple(Slot("number", str(value), word, f"form:{form_id}")
+                       for value, word in zip(values, words)),
+                 compute="school",
+                 args=(form_id,) + tuple(values))]
+
+
 def frame_prime(t: str, g: Grounder) -> List[Plan]:
     m = re.fullmatch(rf"(?:is|tell me whether|tell me if|check whether|"
                      rf"check if|whether)\s+(?:the number\s+)?({_NUMBER})\s+"
@@ -1567,6 +1590,7 @@ def frame_substrate(t: str, g: Grounder) -> List[Plan]:
 #: :func:`accept` is independent of it.
 FRAMES: Tuple[Tuple[str, Frame], ...] = (
     ("arithmetic", frame_arithmetic),
+    ("school", frame_school),
     ("prime", frame_prime),
     ("gcd-lcm", frame_gcd_lcm),
     ("certificate", frame_certificate),
@@ -1734,6 +1758,13 @@ def run_plan(session, plan: Plan) -> Outcome:
                     raise Refusal(str(refusal)) from None
                 laws = ", ".join(la.FACTS[str(plan.args[0])].laws)
                 answer = f"{answer} [absorbed from {laws}]"
+            elif plan.compute == "school":
+                from ..reasoning import school_forms as sf
+                try:
+                    value, answer = sf.solve(str(plan.args[0]),  # type: ignore[arg-type]
+                                             *plan.args[1:])      # type: ignore[arg-type]
+                except sf.FormRefusal as refusal:
+                    raise Refusal(str(refusal)) from None
             elif plan.compute == "not-linear":
                 raise Refusal(f"{plan.args[0]} is not a linear equation in "
                               f"x and y, and only those are solved here")

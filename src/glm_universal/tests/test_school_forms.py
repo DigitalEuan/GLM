@@ -1,0 +1,117 @@
+"""The school question forms -- every form answers, and every refusal is named.
+
+Created 11 December 2026 (the school fortnight).  The forms are declared in
+``reasoning/school_forms`` and read by the typed planner's ``school`` frame, so
+a question of one of these shapes is answered by the ordinary path
+(``GLM.py -q``), not by a set of its own.
+"""
+
+from __future__ import annotations
+
+from fractions import Fraction
+
+import pytest
+
+from glm_universal.reasoning import school_forms as sf
+from glm_universal.runtime.router import ask_routed
+from glm_universal.runtime.session import GeometricSession
+
+
+class TestTheForms:
+    def test_every_form_is_declared_once(self):
+        assert len(sf.FORMS) == len({form.id for form in sf.FORMS}) == 14
+        assert set(sf.FORMS_BY_ID) == {form.id for form in sf.FORMS}
+
+    @pytest.mark.parametrize("question,expected", [
+        ("what is 25% of 160", "40"),
+        ("what is the third angle of a triangle whose other angles are "
+         "45 degrees and 65 degrees", "70"),
+        ("what is the average speed of a car that travels 120 km in 2 hours",
+         "60"),
+        ("what is the net force on a 5 kg object accelerating at 3 m/s^2", "15"),
+        ("what is the kinetic energy of a 2 kg ball moving at 4 m/s", "16"),
+        ("what is the speed of a wave with frequency 50 Hz and wavelength 4 m",
+         "200"),
+        ("what is the current through a 10 ohm resistor across 20 V", "2"),
+        ("what is the equivalent resistance of 6 ohm and 3 ohm in parallel", "2"),
+        ("what is the slope through (2, 5) and (6, 13)", "2"),
+        ("what is log2(32)", "5"),
+        ("how many permutations of the letters of STATISTICS", "50400"),
+        ("what is the modulus of 3+4i", "5"),
+        ("what is the area of a circle with radius 4 cm", "16*pi"),
+        ("what is sin(theta) in a right triangle with opposite 3 and adjacent 4",
+         "3/5"),
+    ])
+    def test_a_form_answers_its_own_value(self, question, expected):
+        got = sf.read(question)
+        assert got is not None
+        form_id, values, _words = got
+        value, answer = sf.solve(form_id, *values)
+        assert value == expected
+        assert expected.replace("*", "") in answer.replace("*", "")
+
+    def test_a_question_with_no_form_reads_as_nothing(self):
+        assert sf.read("what is the speed of light") is None
+        assert sf.read("what is the atomic weight of carbon") is None
+        assert sf.read("") is None
+
+
+class TestTheRefusals:
+    def test_a_logarithm_that_is_not_an_exact_power_refuses(self):
+        with pytest.raises(sf.FormRefusal):
+            sf.solve("log2", Fraction(48))
+
+    def test_two_equal_abscissas_refuse_a_slope(self):
+        with pytest.raises(sf.FormRefusal):
+            sf.solve("slope", Fraction(2), Fraction(5), Fraction(2),
+                     Fraction(13))
+
+    def test_angles_that_already_exceed_180_degrees_refuse(self):
+        with pytest.raises(sf.FormRefusal):
+            sf.solve("third-angle", Fraction(100), Fraction(90))
+
+    def test_a_modulus_that_is_not_a_perfect_square_refuses(self):
+        #  1 + 1 = 2, whose square root is not rational.
+        with pytest.raises(sf.FormRefusal):
+            sf.solve("modulus", Fraction(1), Fraction(1))
+
+
+class TestTheReading:
+    def test_the_permutation_is_read_from_the_word_not_the_filler(self):
+        #  The first reader took the first `of` -- the word `the` -- and
+        #  answered 3! = 6 for the letters of STATISTICS.  A wrong answer is
+        #  worse than a refusal, so the word is named by `letters of`.
+        got = sf.read("how many distinct permutations of the letters of "
+                      "STATISTICS are there")
+        assert got is not None
+        form_id, values, _words = got
+        assert str(values[0]) == "STATISTICS"
+        assert sf.solve(form_id, *values)[0] == "50400"
+
+    def test_the_sine_is_written_as_the_fraction_the_key_gives(self):
+        got = sf.read("what is sin(theta) in a right triangle with opposite 3 "
+                      "and adjacent 4")
+        assert got is not None
+        value, answer = sf.solve(got[0], *got[1])
+        assert value == "3/5" and "0.6" in answer
+
+    def test_every_slot_says_where_it_was_read_from(self):
+        got = sf.read("what is 25% of 160")
+        assert got is not None and got[2] == ("25", "160")
+
+
+class TestTheWiring:
+    @pytest.mark.parametrize("question,fragment", [
+        ("what is 25% of 160", "40"),
+        ("what is log2(32)", "32"),
+        ("what is the modulus of 3+4i", "5"),
+    ])
+    def test_a_school_question_answers_on_the_ordinary_path(self, question,
+                                                            fragment):
+        answer = ask_routed(GeometricSession(), question)
+        assert answer.ok
+        assert fragment in (answer.answer or "")
+
+    def test_the_planner_holds_the_frame(self):
+        from glm_universal.runtime import semantic_plan as sp
+        assert "school" in [name for name, _frame in sp.FRAMES]

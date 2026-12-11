@@ -6602,14 +6602,15 @@ items:
       §3)
   disposition:
     decision: helps
-    basis: 'studies/SCHOOL_FORTY_STUDY.md §3 and §6: the forty asked once each, 1 answered, 39
-      refused with their cause, 0 wrong, and the need beside every case -- the list item 12 works from'
+    basis: 'studies/SCHOOL_FORTY_STUDY.md §3 and §6: the forty asked once each, 1 answered, 39 refused
+      with their cause, 0 wrong, and the need beside every case -- the list item 12 works from'
     date: 11 December 2026
   stage: tested
   studies:
   - SCHOOL_FORTY_STUDY
   tests:
   - tests/test_school_forty.py
+  - tests/test_school_forms.py
   test_results:
   - test: tests/test_school_forty.py
     result: pass
@@ -6621,16 +6622,26 @@ items:
     detail: 'passed (exit 0): every collected test passed (pytest); 21 passed'
     date: 11 December 2026
     fingerprint: sha256:36326358271456635b5a846f7f7468fbf0936e87c97ccf9c6f36cd3ecc8b517d
-  glm_use:
-    command: .venv/bin/python src/GLM.py -q "show the school questions"
+  - test: tests/test_school_forty.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 24 passed'
     date: 11 December 2026
-    shows: 'the forty school questions on the answering path: 1 answered, 39 refused with their cause,
-      0 confidently wrong, 21 one operation away, 4 one fact away, 14 a wall'
+    fingerprint: sha256:35e7ec71cda1d2cc0d02d93f27bd46c92cffc0f93d3895df0b1320284cce2d6b
+  - test: tests/test_school_forms.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 27 passed'
+    date: 11 December 2026
+    fingerprint: sha256:35e7ec71cda1d2cc0d02d93f27bd46c92cffc0f93d3895df0b1320284cce2d6b
+  glm_use:
+    command: .venv/bin/python src/GLM.py -q "what is 25% of 160"
+    date: 11 December 2026
+    shows: 'a school question answered on the ordinary path by a declared form: 25% of 160 = 40, where
+      the first round refused it'
     status: pass
-    output: 7 of 7 marks hold [read as `tool school`]
-  last_action: '11 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "show the school questions"
-    -- the forty school questions on the answering path: 1 answered, 39 refused with their cause,
-    0 confidently wrong, 21 one operation away, 4 one fact away, 14 a wall'
+    output: 'ANSWER  25% of 160 = 40 [exact, by the school form percent-of: n * p / 100]'
+  last_action: '11 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "what is 25% of 160"
+    -- a school question answered on the ordinary path by a declared form: 25% of 160 = 40, where
+    the first round refused it'
   next_step: supply the four facts and the twenty-one operations in the list's own order, re-running
     the forty after each supply; the fourteen walls stay named
   study: SCHOOL_FORTY_STUDY

@@ -640,9 +640,10 @@ def _dashboard(arg: str) -> ToolResult:
 def _school(arg: str) -> ToolResult:
     """The forty supplied school questions, and what each refusal needs.
 
-    ``tool school`` asks all forty through the path a user reaches, prints one
-    verdict each, and says what a refusal requires: one declared operation,
-    one declared fact, or a wall the tree does not model.  ``tool school
+    ``tool school`` asks all forty through the path a user reaches **twice** --
+    as the owner supplied them, and as the machine reads them -- prints one
+    verdict each, and says what a refusal requires: one declared operation, one
+    declared fact, or a wall the tree does not model.  ``tool school
     school-06`` prints one case, its answer key and its need.
     """
     from ..evaluation import school_forty as sf
@@ -2299,9 +2300,10 @@ TOOLS: Tuple[Tool, ...] = (
          takes="a set name, or nothing for every set"),
     Tool("school", "evaluation.school_forty", "the owner's forty school "
          "questions -- science, mathematics and physics, easy to hard -- asked "
-         "once each through the routed path against the file's own answer key, "
-         "with every refusal's cause read from its own words and what it "
-         "requires declared beside it: one operation, one fact, or a wall",
+         "twice through the routed path against the file's own answer key, as "
+         "supplied and as the machine reads them, with every refusal's cause "
+         "read from its own words and what it requires declared beside it: one "
+         "operation, one fact, or a wall",
          "verify", (), "studies/SCHOOL_FORTY_STUDY.md", _school,
          takes="a case key such as school-06, or nothing for the forty"),
     Tool("dialogue", "reasoning.dialogue_state", "one of the thirty declared "

@@ -7,8 +7,9 @@
 # Last altered 11 December 2026 (study_manifest --sync).
 
 controls: []
-deciding_figure: '40 cases: 1 answered, 39 refused, 0 wrong, answers gained 1/40; the refusals need 21
-  operations, 4 facts and 14 walls, and 7 of 7 marks hold.'
+deciding_figure: '40 cases: 15 answered as supplied, 16 answered as read, 0 confidently wrong in either
+  pass; of the 25 remaining refusals, 7 need an operation, 4 a fact and 14 are a wall; 10 of 10 marks
+  hold.'
 directives: []
 evidence: []
 faculty: unknown
@@ -16,13 +17,16 @@ file_refs:
   code:
   - corpus/checks.py
   - evaluation/school_forty.py
+  - reasoning/school_forms.py
   - runtime/toolbox.py
+  - tools.py
   lean: []
   lean_held: []
   lean_missing: []
   missing: []
   prose: SCHOOL_FORTY_STUDY.md
   test:
+  - test_school_forms.py
   - test_school_forty.py
   wheel: []
 follow_ups: []
@@ -45,6 +49,9 @@ marks:
   - S5
   - S6
   - S7
+  - S8
+  - S9
+  - S10
   met:
   - S1
   - S2
@@ -53,15 +60,19 @@ marks:
   - S5
   - S6
   - S7
+  - S8
+  - S9
+  - S10
   missed: []
 perturbations: []
 phase: 0
 predecessors: []
-question: 'The owner supplied forty multiple-choice questions at school level — science, mathematics and
-  physics, easy to hard — and asked that the list be worked through and kept: where the machine refuses,
-  say what information it requires, or note the hard wall. Does the tree answer any of them, refuse the
-  rest with a named cause, answer none of them wrongly, and carry a declared need beside every case so
-  the list can be worked in later rounds?'
+question: 'The owner supplied forty multiple-choice questions at school level and said, after the first
+  round passed its own marks: *this iteration just passed [and] shows how we aren''t wiring the GLM properly
+  — the GLM should be able to answer these questions easily.  It is also important to consider how questions
+  are presented to the GLM so we aren''t just feeding it garbage.* So: which of the forty can the machine
+  answer when the question reaches an operation it already holds, what does the wiring and the presentation
+  cost, and what is left after both are fixed?'
 recomputed_by: '`glm_universal.evaluation.school_forty.school_report`'
 related: []
 reversibility:
@@ -70,14 +81,14 @@ schema: glm-study-manifest/v1
 sections:
 - anchor: tier-0-the-coarse-read
   heading: Tier 0 — the coarse read
-- anchor: 1-why-this-round
-  heading: 1. Why this round
+- anchor: 1-why-this-round-and-what-the-first-one-got-wrong
+  heading: 1. Why this round, and what the first one got wrong
 - anchor: 2-the-bar-declared-before-the-first-run
   heading: 2. The bar, declared before the first run
 - anchor: 3-what-the-machine-answers
   heading: 3. What the machine answers
-- anchor: 4-the-measurement
-  heading: 4. The measurement
+- anchor: 4-the-measurement-and-what-each-run-found
+  heading: 4. The measurement, and what each run found
 - anchor: 5-against-the-glm
   heading: 5. Against the GLM
 - anchor: 6-what-it-gives-the-machine
@@ -90,11 +101,14 @@ status: closed
 successors: []
 superseded_by: ''
 supersedes: []
-title: The forty school questions — one answered, thirty-nine refused with their cause and what each needs
-verdict: 'One of the 40 is answered, 39 are refused, and 0 are wrong. `school-06` (`3x + 7 = 22`) is answered
-  `x = 5` by the symbolic frame. Every other case is refused, and every refusal''s cause is read from
-  its own text: 18 no carrier, 14 not a route, 5 no frame, 1 unknown concept and 1 not parsed. Of the
-  39 refusals, 21 need one declared operation, 4 need one register fact, and 14 are a wall. The confident
-  wrong count is 0, safe coverage is 1/40, and all seven declared marks hold. The first run held 4 of
-  7 marks.'
+title: The forty school questions — the wiring and the presentation, measured
+verdict: 'The first round measured the tree honestly and drew the wrong conclusion from it: 39 refusals
+  were read as absent capability, and most were absent **wiring**.  Fourteen school forms are now declared
+  in `reasoning/school_forms` and read by the typed planner''s `school` frame, so a question of those
+  shapes is answered on the ordinary path: 15 of the 40 are answered as the owner wrote them and 16 as
+  the machine reads them, with 0 wrong in both passes.  The presentation moves one case (the quadratic),
+  and the reading pass found two wrong answers the supplied pass hid — a permutation counted from the
+  word `the`, and a sine written `0.6` where the key says `3/5`. What is left is 25 refusals: 7 want an
+  operation the tree does not hold (calculus, like terms, a projectile, a photon), 4 want one register
+  fact, and 14 are walls.'
 wobble_deps: []

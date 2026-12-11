@@ -13,6 +13,14 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 11 December 2026 (the owner's remark that the school round passed
+while the GLM could not answer: the fault was the wiring and the presentation,
+not the capability. Fourteen school forms are now declared and read by the
+typed planner's `school` frame, so `GLM.py -q "what is 25% of 160"` answers;
+`tool school` asks all forty twice — as supplied and as the machine reads them
+— and reports 15 and 16 answered, 0 confidently wrong in either pass, 10 of 10
+marks (`studies/SCHOOL_FORTY_STUDY.md`); item 12 carries what is still missing).*
+
 *Last altered 11 December 2026 (the owner's forty school questions: `tool school`
 asks all forty through the routed path and reports one verdict for each — 1
 answered, 39 refused with the cause their own text names, 0 confidently wrong,
@@ -963,14 +971,16 @@ that need deeper investigation and fixing/testing.
 
 12. **The forty supplied school questions** (11 December 2026). The owner
     supplied forty multiple-choice questions at school level and asked that
-    they be worked through and kept. `tool school` asks all forty and
-    [`SCHOOL_FORTY_STUDY.md`](studies/SCHOOL_FORTY_STUDY.md) §3 records one
-    verdict for each: 1 answered, 39 refused with the cause their own text
-    names, 0 confidently wrong, answers gained 1/40, 7 of 7 marks. Of the
-    refusals, 21 want one declared operation, 4 want one register fact and 14
-    are a wall the tree does not model. Left: supply the four facts and the
-    twenty-one operations in the list's order, re-running the forty after each
-    supply, and keep the fourteen walls named.
+    they be worked through and kept. The first round answered 1 and the owner
+    answered it: that is not missing capability but missing wiring. Fourteen
+    school forms now stand in `reasoning/school_forms` and the planner reads
+    them, so 15 of the 40 answer as supplied and 16 as the machine reads them,
+    with 0 wrong in either pass
+    ([`SCHOOL_FORTY_STUDY.md`](studies/SCHOOL_FORTY_STUDY.md) §3-§4). Left: 4
+    register facts (water's formula, pure water's pH, the newton, the proton),
+    7 operations (like terms, a derivative, an integral, a limit, a projectile's
+    exact sine, a photon's declared rounding, and the quadratic's prose), and
+    the 14 walls, which stay named.
 
 ### 2.2 Smaller follow-ups left by closed studies
 

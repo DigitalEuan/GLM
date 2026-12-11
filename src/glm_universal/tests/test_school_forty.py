@@ -47,8 +47,19 @@ class TestTheList:
 
     def test_the_declared_right_keys_are_cases(self):
         keys = {c.key for c in sf.CASES}
-        assert sf.RIGHT_KEYS == ("school-06",)
-        assert set(sf.RIGHT_KEYS) <= keys
+        assert len(sf.RIGHT_KEYS) == 15 and len(sf.RIGHT_KEYS_READ) == 16
+        assert set(sf.RIGHT_KEYS) <= keys and set(sf.RIGHT_KEYS_READ) <= keys
+
+    def test_the_reading_presentation_is_declared_for_every_case(self):
+        assert len(sf.PRESENTED) == 40
+        assert [key for key, _text in sf.PRESENTED] == [c.key for c in sf.CASES]
+        assert all(text.strip() for _key, text in sf.PRESENTED)
+
+    def test_the_quadratic_is_read_once_the_prose_is_out_of_the_way(self):
+        #  `find the roots of the quadratic equation x^2 - 5x + 6 = 0` refuses;
+        #  the same question without the four words is answered.  The reading
+        #  is the one case the second pass moves.  (11 December 2026)
+        assert sf.PRESENTED_BY_KEY["school-20"] == "find the roots of x^2 - 5x + 6 = 0"
 
 
 class TestTheVerdicts:
@@ -79,6 +90,17 @@ class TestTheVerdicts:
 
 
 class TestTheCounts:
+    def test_the_two_passes_are_counted_apart(self):
+        rows = [{"key": "a", "verdict": "refused", "need": "wall",
+                 "cause": "no carrier", "verdict_presented": "right"},
+                {"key": "b", "verdict": "right", "need": "operation",
+                 "cause": "", "verdict_presented": "right"}]
+        total = sf.tally(rows)
+        assert (total["right"], total["read"]["right"]) == (1, 2)
+        assert total["read_coverage_text"] == "2/2"
+        assert total["moved_keys"] == ["a"]
+        assert total["read_wrong_keys"] == []
+
     def test_counts_add_and_coverage_is_exact(self):
         rows = [{"key": "a", "verdict": "right", "need": "operation"},
                 {"key": "b", "verdict": "refused", "need": "wall"},
@@ -100,9 +122,9 @@ class TestTheCounts:
 
 
 class TestTheMarks:
-    def test_seven_marks_are_declared(self):
+    def test_ten_marks_are_declared(self):
         assert [mark for mark, _ in sf.MARK_CLAIMS] == [
-            "S1", "S2", "S3", "S4", "S5", "S6", "S7"]
+            "S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9", "S10"]
 
     def test_no_float_is_declared_in_a_case(self):
         for case in sf.CASES:

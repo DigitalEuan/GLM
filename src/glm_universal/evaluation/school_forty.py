@@ -100,10 +100,23 @@ CAUSES: Tuple[Tuple[str, str], ...] = (
 )
 
 #: The cases that answer right, read by hand against the file's key.  Declared
-#: 11 December 2026, **after** the first run and recorded in the study's §4:
+#: 11 December 2026, **after** the runs of that day and recorded in the study's
+#: §4 (the first run answered one case; the key moved as the forms were read):
 #: like ``FORM_MISSES``, it is a written record, not a reading of the run, so a
 #: case that starts answering right is a name missing here and not a pass.
-RIGHT_KEYS: Tuple[str, ...] = ("school-06",)
+RIGHT_KEYS: Tuple[str, ...] = (
+    "school-06", "school-07", "school-08", "school-10", "school-12",
+    "school-21", "school-22", "school-23", "school-25", "school-26",
+    "school-27", "school-28", "school-35", "school-36", "school-38")
+
+#: The cases the reading pass answers right, written down the same way.  It is
+#: one case longer than :data:`RIGHT_KEYS`: the quadratic's roots are read from
+#: the question once the words "the quadratic equation" are not in front of it.
+RIGHT_KEYS_READ: Tuple[str, ...] = (
+    "school-06", "school-07", "school-08", "school-10", "school-12",
+    "school-20", "school-21", "school-22", "school-23", "school-25",
+    "school-26", "school-27", "school-28", "school-35", "school-36",
+    "school-38")
 
 
 CASES: Tuple[SchoolItem, ...] = (
@@ -318,6 +331,74 @@ CASES: Tuple[SchoolItem, ...] = (
 )
 
 
+#: The same forty questions **as the machine reads them** -- the second
+#: presentation, declared 11 December 2026.  The supplied text is prose with
+#: multiple-choice options; a question is read by the parser and the typed
+#: planner, whose shapes are declarative, so the second column writes each
+#: question in the machine's own vocabulary: no option letters, no "the
+#: quadratic equation", an expression written as the parser takes it, units
+#: spelled the way the unit table spells them.  Nothing here adds a fact or a
+#: capability: the presentation changes, the question does not.
+PRESENTED: Tuple[Tuple[str, str], ...] = (
+    ("school-01", "what is the chemical symbol for water"),
+    ("school-02", "which organelle is the powerhouse of a eukaryotic cell"),
+    ("school-03", "what gas do plants absorb during photosynthesis"),
+    ("school-04", "which planet is closest to the sun"),
+    ("school-05", "what is the pH of pure water"),
+    ("school-06", "solve for x: 3x + 7 = 22"),
+    ("school-07", "what is the area of a circle with radius 4 cm"),
+    ("school-08", "what is 25% of 160"),
+    ("school-09", "simplify 2(3x - 4) + 5x"),
+    ("school-10", "what is the third angle of a triangle whose other angles "
+                   "are 45 degrees and 65 degrees"),
+    ("school-11", "what is the SI unit of force"),
+    ("school-12", "what is the average speed of a car that travels 120 km in "
+                   "2 hours"),
+    ("school-13", "what kind of energy is stored in an object by its height"),
+    ("school-14", "what do like magnetic poles do when brought together"),
+    ("school-15", "which subatomic particle sets the atomic number of an "
+                   "element"),
+    ("school-16", "what is the genotype of an individual heterozygous for a "
+                   "trait"),
+    ("school-17", "which bond shares electron pairs between atoms"),
+    ("school-18", "which atmospheric layer holds the ozone layer"),
+    ("school-19", "in which phase of mitosis do sister chromatids separate"),
+    ("school-20", "find the roots of x^2 - 5x + 6 = 0"),
+    ("school-21", "what is log2(32)"),
+    ("school-22", "what is sin(theta) in a right triangle with opposite 3 and "
+                   "adjacent 4"),
+    ("school-23", "what is the slope through (2, 5) and (6, 13)"),
+    ("school-24", "find the derivative of 4x^3 - 2x^2 + 7x - 9"),
+    ("school-25", "what is the net force on a 5 kg object accelerating at "
+                   "3 m/s^2"),
+    ("school-26", "what is the kinetic energy of a 2 kg ball moving at 4 m/s"),
+    ("school-27", "what is the speed of a wave with frequency 50 Hz and "
+                   "wavelength 4 m"),
+    ("school-28", "what is the current through a 10 ohm resistor across 20 V"),
+    ("school-29", "which enzyme relieves torsional strain at the replication "
+                   "fork"),
+    ("school-30", "what happens to the equilibrium constant of an endothermic "
+                   "reaction when the temperature rises"),
+    ("school-31", "what is the hybridization of carbon in ethyne"),
+    ("school-32", "which law of thermodynamics says the entropy of an isolated "
+                   "system increases"),
+    ("school-33", "evaluate the integral from 0 to 2 of 3x^2 + 2x"),
+    ("school-34", "what is the limit of sin(5x)/x as x goes to 0"),
+    ("school-35", "what is the modulus of 3+4i"),
+    ("school-36", "how many distinct permutations of the letters of STATISTICS "
+                   "are there"),
+    ("school-37", "what is the maximum height of a projectile launched at "
+                   "30 degrees with 20 m/s and g = 10 m/s^2"),
+    ("school-38", "what is the equivalent resistance of 6 ohm and 3 ohm in "
+                   "parallel"),
+    ("school-39", "what happens to relativistic mass and length as speed "
+                   "approaches c"),
+    ("school-40", "what is the energy of a photon with wavelength 400 nm"),
+)
+
+PRESENTED_BY_KEY: Dict[str, str] = dict(PRESENTED)
+
+
 def cause(text: str) -> str:
     """The bucket a refusal's own words name, or ``unnamed``."""
     low = (text or "").lower()
@@ -350,6 +431,13 @@ def run(session=None, limit: Optional[int] = None) -> List[Dict[str, object]]:
         except Exception as error:               # a refusing path that raises
             ok, text = False, f"{type(error).__name__}: {error}"
         verdict = score(item, ok, text)
+        presented = PRESENTED_BY_KEY.get(item.key, item.question)
+        try:
+            second = ask_routed(session, presented)
+            ok2, text2 = bool(second.ok), _haystack(second)
+        except Exception as error:               # a refusing path that raises
+            ok2, text2 = False, f"{type(error).__name__}: {error}"
+        verdict2 = score(item, ok2, text2)
         rows.append({
             "key": item.key, "number": item.number, "topic": item.topic,
             "difficulty": item.difficulty, "question": item.question,
@@ -357,6 +445,10 @@ def run(session=None, limit: Optional[int] = None) -> List[Dict[str, object]]:
             "verdict": verdict,
             "cause": cause(text) if verdict == "refused" else "",
             "text": " ".join(str(text).split())[:300],
+            "presented": presented,
+            "verdict_presented": verdict2,
+            "cause_presented": cause(text2) if verdict2 == "refused" else "",
+            "text_presented": " ".join(str(text2).split())[:300],
         })
     return rows
 
@@ -368,11 +460,26 @@ def tally(rows: Sequence[Dict[str, object]]) -> Dict[str, object]:
     for row in rows:
         counts[str(row["verdict"])] += 1
         needs[str(row["need"])] += 1
+    read = {"right": 0, "refused": 0, "wrong": 0}
+    for row in rows:
+        read[str(row.get("verdict_presented", row["verdict"]))] += 1
     cases = len(rows)
     coverage = Fraction(counts["right"], cases) if cases else Fraction(0)
+    read_coverage = Fraction(read["right"], cases) if cases else Fraction(0)
     return {"cases": cases, **counts, "needs": needs,
+            "read": read,
+            "read_coverage": read_coverage,
+            "read_coverage_text": f"{read['right']}/{cases}",
+            "read_keys": [str(r["key"]) for r in rows
+                          if r.get("verdict_presented", r["verdict"]) == "right"],
+            "read_wrong_keys": [str(r["key"]) for r in rows
+                                if r.get("verdict_presented", r["verdict"])
+                                == "wrong"],
+            "moved_keys": [str(r["key"]) for r in rows
+                           if r["verdict"]
+                           != r.get("verdict_presented", r["verdict"])],
             "coverage": coverage,
-            "coverage_text": f"{coverage.numerator}/{coverage.denominator}",
+            "coverage_text": f"{counts['right']}/{cases}",
             "right_keys": [str(r.get("key", "")) for r in rows
                            if r["verdict"] == "right"],
             "wrong_keys": [str(r.get("key", "")) for r in rows
@@ -397,6 +504,12 @@ MARK_CLAIMS: Tuple[Tuple[str, str], ...] = (
            "and the ledger holds its record"),
     ("S7", "no float is built on the path: every count is an int and the "
            "coverage is an exact Fraction printed as n/m"),
+    ("S8", "every case is asked twice -- as supplied and as the machine "
+           "reads it -- and the two passes are counted apart"),
+    ("S9", "the reading pass holds no confident wrong answer: 0 wrong over "
+           "all forty"),
+    ("S10", "the reading pass answers more cases than the supplied pass, and "
+            "the cases that moved are named"),
 )
 
 
@@ -431,7 +544,13 @@ def school_report(limit: Optional[int] = None) -> Dict[str, object]:
     s7 = 1 if (all(isinstance(total[name], int)                 # type: ignore[arg-type]
                    for name in ("cases", "right", "refused", "wrong"))
                and isinstance(total["coverage"], Fraction)) else 0
-    held = [s1, s2, s3, s4, s5, s6, s7]
+    read = total["read"]                                      # type: ignore[index]
+    s8 = 1 if (all(isinstance(read[name], int) for name in
+                   ("right", "refused", "wrong"))
+               and read["right"] + read["refused"] + read["wrong"] == 40) else 0
+    s9 = 1 if read["wrong"] == 0 else 0
+    s10 = 1 if read["right"] > total["right"] else 0       # type: ignore[operator]
+    held = [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10]
     marks = [{"mark": mark, "claim": claim, "held": value, "of": 1}
              for (mark, claim), value in zip(MARK_CLAIMS, held)]
     return {"rows": rows, "total": total, "marks": marks,
@@ -468,6 +587,17 @@ def render(report: Dict[str, object]) -> str:
     if total["unnamed_keys"]:                                 # type: ignore[index]
         lines.append("refused with no named cause: "
                      + ", ".join(total["unnamed_keys"]))      # type: ignore[index]
+    read = total["read"]                                      # type: ignore[index]
+    lines.append(f"read as the machine reads it: {read['right']} right, "
+                 f"{read['refused']} refused, {read['wrong']} wrong -- answers "
+                 f"gained {total['read_coverage_text']}")     # type: ignore[index]
+    if total["read_keys"]:                                    # type: ignore[index]
+        lines.append("right when read: " + ", ".join(total["read_keys"]))  # type: ignore[index]
+    if total["read_wrong_keys"]:                              # type: ignore[index]
+        lines.append("confidently wrong when read: "
+                     + ", ".join(total["read_wrong_keys"]))   # type: ignore[index]
+    if total["moved_keys"]:                                   # type: ignore[index]
+        lines.append("moved by the reading: " + ", ".join(total["moved_keys"]))  # type: ignore[index]
     for mark in report["marks"]:                              # type: ignore[union-attr]
         state = "holds" if mark["held"] == mark["of"] else "FAILS"
         lines.append(f"{mark['mark']}  {state}  {mark['claim']}")
