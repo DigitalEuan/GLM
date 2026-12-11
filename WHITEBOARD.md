@@ -1,5 +1,25 @@
 # Whiteboard — the round in progress
 
+## The census names the shortfall, and bromine is the published point (11 December 2026)
+
+**The census line.** `tool world`'s one-line report now counts the weights that
+rest on the register's own precision rather than on the table's uncertainty:
+"7 of the 20 supported atomic weights are equal only at the register's own
+stated precision (Li, O, Al, Fe, Co, Cu, Br)". A test pins the line, the seven
+names and the class counts.
+
+**The bromine row.** `reasoning.intervals.IUPAC_WEIGHTS` now reads CIAAW's
+`79.904(3)` as a point with an uncertainty, not the interval `[79.901, 79.907]`
+it was typed as. The interval is the same, so nothing in the external report's
+classes moves: 31 supported, 10 disputed, 0 inconsistent, 88 register weights
+named with no record.
+
+**X6 re-taken.** `SUBSTRATE_NATIVE_COGNITION_STUDY` §3.6 reads 15 point
+differences, not 14: a point row has a central value to differ from. Its 23
+inside the standard, 7 at the register's stated precision, 0 inconsistent and
+0 wrong orderings stay as they were, and the planner's interval answers do not
+change. 19 tests in `test_external_truth.py`.
+
 ## P5 read again, and asked for in English (11 December 2026)
 
 **The review found three things.** `report()` added the 88 unvisited register

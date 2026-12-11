@@ -15,7 +15,7 @@
 **Code:** [`external_truth.py`](../src/glm_universal/reasoning/external_truth.py)
 **Supplied item:** `source_material/ToDo/GLM_IMPROVEMENT_ROADMAP.md`, P5, byte as supplied
 **Created 11 December 2026** (the marks of §2 were written before the module named above existed).
-**Last altered 11 December 2026** (the review of §6, and the report put on the answering path as `tool world`, §8).
+**Last altered 11 December 2026** (the census line names how many supported weights rest on the register's precision; the bromine row is now CIAAW's point `79.904(3)`, §6).
 
 ---
 
@@ -106,12 +106,20 @@ vector is `(-2, -1, 3, 0, 0, 0, 1, 0, 1, 0)` and both sides read it the same way
 
 The chemistry register, symbol by symbol:
 
-* **10 of the 13 interval rows** — H, B, C, N, Mg, Si, S, Cl, Ar, Tl — hold a
+* **10 of the 12 interval rows** — H, B, C, N, Mg, Si, S, Cl, Ar, Tl — hold a
 digit inside the standard interval. These are **externally disputed or
 source-dependent**: the element's weight depends on the material, so there is
 no single value for the register to be equal to.
-* **3 interval rows** — Li (7 u against [6.938, 6.997]), O (15.999 against [15.99903, 15.99977]) and Br (79.9 against [79.901, 79.907]) — hold a digit just outside the interval that the register's own stated precision still reaches. They are supported at that precision and the note says so.
-* **17 point rows** agree with the table: 3 equal its central value exactly (K, Ti and V), ten lie inside the uncertainty it states without equalling the central value (He, Be, F, Ne, Na, P, Ca, Cr, Ni, Zn), and 4 are equal only at the register's stated precision (Al, Fe, Co and Cu).
+* **2 interval rows** — Li (7 u against [6.938, 6.997]) and O (15.999 against
+[15.99903, 15.99977]) — hold a digit just outside the interval that the
+register's own stated precision still reaches. They are supported at that
+precision and the note says so.
+* **18 point rows** agree with the table: 3 equal its central value exactly
+(K, Ti and V), ten lie inside the uncertainty it states without equalling the
+central value (He, Be, F, Ne, Na, P, Ca, Cr, Ni, Zn), and 5 are equal only at
+the register's stated precision (Al, Fe, Co, Cu and Br). Br is the row that
+used to be typed as an interval; CIAAW gives the same digits as a point,
+`79.904(3)`, and the class does not move (§6).
 * **7 of the 20 supported weights rest on the register's own precision, not on the table's uncertainty.** The report names them (`report()["precision_only"]`: Li, O, Al, Fe, Co, Cu, Br) so the count of 20 cannot hide a shortfall: the register quotes fewer digits than the table does (Cu is held as 63.55 against 63.546(3)), and the two are equal only to the digit the register keeps.
 * **0 rows** hold a digit outside the standard interval, so there is nothing
 _internally inconsistent_ to report for the register.
@@ -147,13 +155,14 @@ without writing them.
 | externally supported and internally consistent | 31 | 7 SI constants, 20 standard atomic weights, 4 physics identities |
 | internally consistent but externally unvalidated | 88 | the register's element weights that no record covers |
 | internally inconsistent | 0 | none: no register digit is outside its standard interval |
-| externally disputed or source-dependent | 10 | the interval weights H, B, C, N, Mg, Si, S, Cl, Ar, Tl — and Br, whose row the tree types as an interval where the published table gives a point, see §6 |
+| externally disputed or source-dependent | 10 | the interval weights H, B, C, N, Mg, Si, S, Cl, Ar, Tl |
 
 The classes count records: no record is in the fourth class, because a register
 value with no external record was never compared. That class is counted apart
 (`unvalidated`) and every one of its symbols is named. Of the 20 supported
 weights, 7 rest on the register's stated precision and are named
-(`precision_only`), so the count cannot hide a shortfall.
+(`precision_only`), so the count cannot hide a shortfall. The census line of
+`tool world` states the same figure: 7 of the 20, with the seven named.
 
 The classes add up: 31 + 10 records, and 88 register values that are not
 records. Nothing was overwritten to make a class empty: the module opens the
@@ -175,15 +184,22 @@ count with no line of its own.** Seven of the 20 supported weights (Li, O, Al,
 Fe, Co, Cu, Br) are equal only to the last digit the register keeps — Cu is
 held as 63.55 against 63.546(3). The report now names them in
 `precision_only`, and §4 says so.
-* **One row of the tree's transcription does not match the published table in
-kind.** `reasoning.intervals.IUPAC_WEIGHTS` types bromine as an interval
+* **One row of the tree's transcription did not match the published table in
+kind.** `reasoning.intervals.IUPAC_WEIGHTS` typed bromine as an interval
 [79.901, 79.907]; the full CIAAW table gives `79.904(3)` — the same digits,
-read as a point with an uncertainty. So Br's *externally disputed* class is a
-property of the transcription, not of the world. It is recorded here and not
-changed: that table is a declared input of
-`SUBSTRATE_NATIVE_COGNITION_STUDY`'s interval experiment, and a change to it
-would move that study's numbers. Whoever owns that row can make the change and
-re-take both readings.
+read as a point with an uncertainty. So Br's class was a property of the
+transcription and not of the world. The row has since been corrected; the
+paragraph below records the change and both readings.
+
+The row now reads `("Br", "pm", "79.904", "0.003")` in place of
+`("Br", "interval", "79.901", "79.907")`. The interval is the same either
+way, [79.901, 79.907], so Br's class does not move: it was supported at the
+register's stated precision, and it still is. The one study that measured the
+row was re-taken: `SUBSTRATE_NATIVE_COGNITION_STUDY` §3.6 now reads 15 point
+differences rather than 14, because a point row has a central value to differ
+from; its 23 inside the standard, 7 at the register's precision and 0
+inconsistent do not move, and neither does this report's 31 supported and 10
+disputed.
 
 The values themselves were checked against the publishers: every SI constant
 is the BIPM's exact value, and all 30 chemistry rows are CIAAW's 2021 digits

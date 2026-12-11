@@ -12,6 +12,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 11 December 2026 (X6 re-taken after the bromine row was corrected to CIAAW's point `79.904(3)`: the point comparison reads 15, and no other figure moves).*
+
 ---
 
 ## 0. Where this comes from
@@ -291,7 +293,10 @@ can already do by subtraction.
 by hand, so they are an input to be checked against the CIAAW table before
 anything else relies on them. Each register value was read at the precision
 it was quoted to. A point comparison against the standard's central value
-calls 14 register values different. Read as intervals, 23 register values
+calls 15 register values different. The count is 15 and not 14 because the
+bromine row is now CIAAW's point `79.904(3)` rather than an interval: a point
+row has a central value to differ from, and the interval it describes is the
+same. Read as intervals, 23 register values
 lie inside the standard interval, 7 are consistent only at the register's
 stated precision (Li, O, Al, Fe, Co, Cu, Br), and 0 are inconsistent. Iron's
 `55.84`, the planner's one "wrong" answer in Phase 58, is one of the seven:

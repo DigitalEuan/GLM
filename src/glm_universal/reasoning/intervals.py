@@ -13,6 +13,9 @@ that the planner on the answering path can use it without reading the
 experiments module and everything it measures.  The overlap refusal is
 proved in ``RequestProject/GLM/CognitionRoundTwo.lean``
 (``closed_overlap_iff``).
+
+*Last altered 11 December 2026 (the bromine row: CIAAW's ``79.904(3)`` as a
+point with an uncertainty, the same interval the interval notation gave).*
 """
 
 from __future__ import annotations
@@ -121,7 +124,7 @@ IUPAC_WEIGHTS: Tuple[Tuple[str, str, str, str], ...] = (
     ("Ni", "pm", "58.6934", "0.0004"),
     ("Cu", "pm", "63.546", "0.003"),
     ("Zn", "pm", "65.38", "0.02"),
-    ("Br", "interval", "79.901", "79.907"),
+    ("Br", "pm", "79.904", "0.003"),
     ("Tl", "interval", "204.382", "204.385"),
 )
 

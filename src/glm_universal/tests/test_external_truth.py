@@ -41,6 +41,18 @@ class TestTheMarks:
         assert len(result["digests_before"]) == len(et.FILES_READ) == 4
         assert result["digests_before"] == result["digests_after"]
 
+    def test_the_census_says_how_many_rest_on_the_register_s_precision(self):
+        result = et.report()
+        assert result["classes"][et.SUPPORTED] == 31
+        assert result["classes"][et.SOURCE_DEPENDENT] == 10
+        assert result["precision_only"] == [
+            "chemistry:Li", "chemistry:O", "chemistry:Al", "chemistry:Fe",
+            "chemistry:Co", "chemistry:Cu", "chemistry:Br"]
+        line = et.render_report(result)
+        assert ("7 of the 20 supported atomic weights are equal only at the "
+                "register's own stated precision (Li, O, Al, Fe, Co, Cu, Br)"
+                ) in line
+
 
 class TestTheSiConstants:
     def test_the_seven_values_are_the_brochures(self):
@@ -56,6 +68,19 @@ class TestTheSiConstants:
 
 
 class TestTheChemistryRecords:
+    def test_bromines_row_is_the_published_point(self):
+        numbered = {row[0]: row for row in et.IUPAC_WEIGHTS}
+        assert numbered["Br"] == ("Br", "pm", "79.904", "0.003")
+        row = {r["id"]: r for r in et.report()["rows"]}["chemistry:Br"]
+        assert row["detail"]["kind"] == "pm"
+        assert (Fraction(row["detail"]["standard_lo"]),
+                Fraction(row["detail"]["standard_hi"])) == (
+                    Fraction("79.901"), Fraction("79.907"))
+        assert row["external"] == "[79.901, 79.907] u"
+        #  The same interval as the point with an uncertainty, so the class
+        #  does not move: the register's 79.9 is equal only at its precision.
+        assert row["class"] == et.SUPPORTED
+
     def test_a_digit_outside_its_interval_is_named_not_passed(self):
         real = et._register_weights()
         broken = dict(real)
