@@ -1,61 +1,135 @@
-# Next push plan
+# Next push plan — post-180,965 roadmap
 
-## Proposed branch
+_Last updated: 2026-12-11_
 
-`manus/elf-hygiene-phase4`, based on `main` at commit `e93976c` (`hiding in floats add`). All intended changes are confined to this directory:
+## Current release state
 
-`source_material/ToDo/hiding_in_floats/elf/`
+The repository now contains the verified canonical Santa 2026 Elf Calculator submission:
 
-No parent-level project files, Lean files, or unrelated studies should be included in the push.
+- `submission.csv`: **180,965 instructions**
+- 1,000/1,000 programs valid under the exact local validator
+- Minimum row length: 2
+- Maximum row length: 448
+- Average row length: 180.965
+- Improvement from the verified historical 181,379 baseline: **414 instructions**
+- Current pushed branch: `manus/elf-hygiene-phase4`
+- Current release commit: `38b7d2a9`
 
-## Proposed commit boundary
+The branch contains the repository-local validator, tests, optimizer integrations, documentation, canonical submission, and generated validation report. The working tree should remain clean after each release push.
 
-Create one reviewable commit containing:
+## Non-negotiable optimization rule
 
-1. Repository-local exact validation tooling:
-   - `elf_validation.py`
-   - `validate_submission.py`
-   - `benchmark_submissions.py`
-   - `check_public.py`
-   - `run_v10.py`
-2. Integrated optimizer:
-   - `study4_elf_puzzles_opt.py`
-3. Reproducibility and regression coverage:
-   - `test_elf_validation.py`
-   - `regenerate_validation_report.py`
-   - `VALIDATION_WORKFLOW.md`
-4. Folder documentation:
-   - `README.md`
-   - this plan
-5. Corrected generated metadata:
-   - `validation_report.txt`
+Every future experiment must start from the current canonical corpus, not from an attractive but weaker experimental submission. Candidate rows may be promoted only when all of the following hold:
 
-## Deliberately not included yet
+1. The candidate is generated from the current canonical row for that same puzzle.
+2. The candidate is strictly shorter than the current canonical row.
+3. The candidate passes exact validation independently.
+4. All non-improved rows remain byte-for-byte or semantically unchanged from the canonical corpus.
+5. The merged corpus is revalidated across all 1,000 puzzles before any promotion.
 
-`submission_optimized.csv` is not being added or promoted in this hygiene push. It is a generated 185,780-instruction candidate, while `submission.csv` remains the current canonical submission at 185,797 instructions. Promote it in a separate decision after reviewing the 15 changed puzzles and confirming the target platform’s expected submission filename/header.
+This monotone per-puzzle acceptance rule is mandatory because the earlier 185,191 branch worsened 694 rows and produced a net regression despite containing several local improvements.
 
-The historical `1_submission.csv`, `submission_ID_header.csv`, Study 3 submissions, and Study 4 spreadsheets remain untouched. They are provenance artifacts, not part of the canonical validation workflow.
+## Next research phase: targeted producer-cone search
 
-## Pre-push gates
+Broad cap-32 spill harvesting is now nearly exhausted. The fresh 180,965 profile identifies the following priority rows:
 
-From the elf directory:
+1. `scored_0780` — 448 instructions, gap 140
+2. `scored_0844` — 436 instructions, gap 133
+3. `scored_0312` — 425 instructions, gap 126
+4. `scored_0974` — 388 instructions, gap 105
+5. `scored_0610` — 391 instructions, gap 67
+6. `scored_0258` — 390 instructions, gap 66
+7. `scored_0762` — 389 instructions, gap 63
+8. `scored_0774` — 390 instructions, gap 63
+9. `scored_0729` — 389 instructions, gap 54
+
+The first pilot should be small and diagnostic rather than a full-corpus rewrite:
+
+- inspect target cones and live-out obligations for the top three rows;
+- enumerate exact producer-cone alternatives around high-cost targets;
+- test one-hop and two-hop alternatives using only available values and legal scratch registers;
+- evaluate every mutation through all supported schedules, recolouring, spill lookahead, cone cleanup, and exact validation;
+- record both successful alternatives and saturation/failure reasons.
+
+The purpose is to determine whether the remaining wall is caused primarily by producer-cone shape, physical-register lifetime pressure, target ordering, or an insufficient mutation vocabulary. Do not promote a pilot merely because it improves an isolated row; merge only strict per-row wins against `submission.csv`.
+
+## Research priorities after the first pilot
+
+Use the pilot results to select one of these bounded follow-ups:
+
+### A. Expressive producer-cone expansion
+
+If the top rows have useful values trapped behind long cones, extend the mutation vocabulary beyond the current two-step routes. Candidate forms should remain exact and small enough to audit, with explicit limits on intermediate values, source availability, and scratch-register lifetime.
+
+### B. Local target ordering and recolouring
+
+If producer alternatives exist but do not create a shorter schedule, test local topological target orderings and physical-register recolouring around the affected cone. Compare against the unchanged canonical row and retain only validated length reductions.
+
+### C. Lifetime and scratch-pressure repair
+
+If alternatives are blocked by register pressure, identify the precise live intervals preventing legal insertion. Test local dead-write removal, value-version recolouring, and short overwrite/retarget repairs. Extending lookahead alone is not the default strategy because the current profile shows that most remaining high-pressure rows have few legal cap-32 sites.
+
+### D. Hard-wall structural analysis
+
+For rows that remain unchanged after bounded producer-cone and local scheduling pilots, produce a failure certificate: tested roots, alternative counts, blocked scratch sites, schedule results, and the deepest unresolved live-out constraints. These certificates should guide the next architecture rather than trigger unbounded brute force.
+
+## Artifact and reproducibility policy
+
+Keep experiments outside the repository unless deliberately promoted. Current phase artifacts live under paths such as:
+
+- `/home/ubuntu/elf-phase17-results/`
+- `/home/ubuntu/elf-phase12-results/`
+- `/home/ubuntu/elf-phase15-results/`
+- `/home/ubuntu/elf-phase16-results/`
+
+Each pilot should leave behind, at minimum:
+
+- the runnable script;
+- a JSON result file containing parameters, per-puzzle outcomes, and totals;
+- the candidate CSV;
+- a concise findings report describing gains, failures, and validation status.
+
+Do not overwrite the canonical repository submission during exploration. Promote a candidate only after review of the per-puzzle merge and exact validation output.
+
+## Promotion gates for the next repository push
+
+Before a future push, run from this directory:
 
 ```bash
 python3 -m unittest -v test_elf_validation.py
-python3 -m compileall -q .
-python3 validate_submission.py
+python3 validate_submission.py --submission submission.csv
 python3 regenerate_validation_report.py
-python3 benchmark_submissions.py submission.csv 1_submission.csv submission_ID_header.csv
-python3 study4_elf_puzzles_opt.py --output /tmp/submission_optimized.csv
-python3 validate_submission.py --submission /tmp/submission_optimized.csv
+python3 -m compileall -q .
+git diff --check
+git status --short
+```
+
+For a candidate experiment, additionally run:
+
+```bash
+python3 validate_submission.py --submission /path/to/candidate.csv
 ```
 
 Then verify:
 
-```bash
-git diff --check
-git status --short
- git diff --name-only main...HEAD
-```
+- the candidate has 1,000 rows and 1,000 valid programs;
+- the total is lower than 180,965, or clearly document that no promotion is made;
+- every changed row is strictly shorter than its canonical predecessor;
+- unchanged rows remain unchanged;
+- `validation_report.txt` is regenerated rather than hand-edited;
+- the report’s submission SHA256 equals the actual `submission.csv` SHA256;
+- only files below `source_material/ToDo/hiding_in_floats/elf/` are staged.
 
-The final path check must show only files below `source_material/ToDo/hiding_in_floats/elf/`. Do not push until the generated report, score choice, and candidate promotion decision are explicitly reviewed.
+## Expected scope of the next push
+
+A future optimization push should normally contain only the deliberately reviewed items from one phase:
+
+- the improved `submission.csv`, if a strict monotone gain is found;
+- the regenerated `validation_report.txt`;
+- updated tests if the canonical expected total changes;
+- a focused optimizer or pilot integration only when it is reproducible and repository-local;
+- a short findings or workflow-documentation update explaining the method and result.
+
+Large exploratory JSON, intermediate candidate CSVs, spreadsheets, plots, and external phase directories should remain outside the repository unless they are explicitly needed as stable provenance artifacts.
+
+No further commit or push should be made solely because a pilot completed. The next release should follow a reviewed phase result and the promotion gates above.
