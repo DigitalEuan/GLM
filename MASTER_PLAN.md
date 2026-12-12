@@ -187,6 +187,34 @@ as everything else: only the open phase is state.
 
 ---
 
+## Phase 217 — one read perspective on the GLM's own sequence
+
+The item's step 41 claims that an invertible perspective can change a read, and
+§16 measured it winning on real audio. This round carries the same rule onto
+the machine's own sequence and measures it there, under R3 of §3, declared
+before the code. Study: [`RGB_STUDY.md`](studies/RGB_STUDY.md) §17; instrument
+`reasoning/read_perspective.py` (`tools read-perspective`).
+
+* **The sequence is the corpus's own address stream.** Every token of every
+  sentence, read as the rank of its address among the book's 9,692 points: **6,316,267 elements**,
+  with a declared null rank for a word that has no address. The two views are
+  the rank itself and `current - previous + 65,535`, the item's own shift.
+* **R3 met, all four marks.** The inverse is exact on all 6,316,267 elements of
+  both views; both split at the same seven positions and differ in 6,316,266
+  elements; every checkpoint reports hits, misses, bytes and the global
+  control, and the counts add at every one.
+* **The result is a loss, and it is recorded as one.** The absolute view recalls
+  **3,654,943 of 5,526,734** (66.1%) and costs 9,961,160 bytes against 16,580,202
+  raw; the delta view recalls **3,050,461** (55.2%) and costs 11,170,124. At the
+  last checkpoint 593,606 against 555,713 of 789,534.
+* **The cause, in one number.** The absolute view holds 9,693 distinct
+  elements; the delta view holds 19,377. The rule reads repetition, and a delta
+  between two different words scatters across as many values as the book has
+  points. The perspective that wins on audio wins there because nearby samples
+  are nearby values; word ranks in reading order are not nearby.
+
+*Last altered 12 December 2026 (Phase 217).*
+
 ## Phase 216 — one walk per reading, the word's own point, and the item's own paths on real files
 
 Phase 215 left three loose ends: the answer walked the book twice, the rule for

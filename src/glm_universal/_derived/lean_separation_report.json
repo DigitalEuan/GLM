@@ -1,5 +1,5 @@
 {
- "input_digest": "c969214b9892c7a9037640d8dfcb76cb75c4ad1861ad364647d96af2686ab3b9",
+ "input_digest": "717207de3cb815b2e7c66b9aa41ef1a26fc677a0811a787e7f08b96ac85347ba",
  "name": "lean_separation_report",
  "payload": {
   "feature": {
@@ -57,11 +57,11 @@
    "neighbours": {
     "declarations": 9845,
     "linked_chance": {
-     "__fraction__": "4633/9691418"
+     "__fraction__": "23323/48457090"
     },
-    "linked_nearest": 335,
+    "linked_nearest": 338,
     "linked_rate": {
-     "__fraction__": "67/1969"
+     "__fraction__": "338/9845"
     },
     "mean_tie_size": {
      "__fraction__": "28206/9845"
@@ -108,7 +108,7 @@
    "neighbours": {
     "declarations": 9845,
     "linked_chance": {
-     "__fraction__": "4633/9691418"
+     "__fraction__": "23323/48457090"
     },
     "linked_nearest": 5,
     "linked_rate": {
@@ -194,7 +194,7 @@
    "neighbours": {
     "declarations": 9845,
     "linked_chance": {
-     "__fraction__": "4633/9691418"
+     "__fraction__": "23323/48457090"
     },
     "linked_nearest": 1,
     "linked_rate": {

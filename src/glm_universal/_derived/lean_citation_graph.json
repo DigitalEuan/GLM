@@ -1,5 +1,5 @@
 {
- "input_digest": "c969214b9892c7a9037640d8dfcb76cb75c4ad1861ad364647d96af2686ab3b9",
+ "input_digest": "717207de3cb815b2e7c66b9aa41ef1a26fc677a0811a787e7f08b96ac85347ba",
  "name": "lean_citation_graph",
  "payload": {
   "GLM.Address.Conflates": [
@@ -8425,42 +8425,75 @@
    "GLM.Gen3.self_add"
   ],
   "GLM.GhostCensus.Ghost": [
+   "GLM.GhostCensus.NoiseZero",
    "GLM.Golay24.IsCodeword",
    "GLM.Golay24.Word"
   ],
   "GLM.GhostCensus.NoiseZero": [
+   "GLM.GhostCensus.column",
    "GLM.Golay24.Word"
   ],
   "GLM.GhostCensus._example_35": [
+   "GLM.GhostCensus.NoiseZero",
    "GLM.Golay24.Word"
   ],
   "GLM.GhostCensus._example_37": [
+   "GLM.GhostCensus.Ghost",
    "GLM.Golay24.Word"
   ],
-  "GLM.GhostCensus.alignedCodewords": [],
+  "GLM.GhostCensus.alignedCodewords": [
+   "GLM.GhostCensus.columnsEven"
+  ],
   "GLM.GhostCensus.assemble": [
+   "GLM.GhostCensus.columnPattern",
    "GLM.Golay24.Word"
   ],
-  "GLM.GhostCensus.assemble_injective": [],
-  "GLM.GhostCensus.assemble_inter": [],
-  "GLM.GhostCensus.assemble_noiseZero": [],
+  "GLM.GhostCensus.assemble_injective": [
+   "GLM.GhostCensus.assemble",
+   "GLM.GhostCensus.assemble_inter",
+   "GLM.GhostCensus.columnPattern",
+   "GLM.GhostCensus.columnPattern_inj"
+  ],
+  "GLM.GhostCensus.assemble_inter": [
+   "GLM.GhostCensus.assemble",
+   "GLM.GhostCensus.biUnion_inter_column",
+   "GLM.GhostCensus.column",
+   "GLM.GhostCensus.columnPattern",
+   "GLM.GhostCensus.columnPattern_subset"
+  ],
+  "GLM.GhostCensus.assemble_noiseZero": [
+   "GLM.GhostCensus.NoiseZero",
+   "GLM.GhostCensus.assemble",
+   "GLM.GhostCensus.assemble_inter",
+   "GLM.GhostCensus.columnPattern_parity"
+  ],
   "GLM.GhostCensus.biUnion_inter_column": [
+   "GLM.GhostCensus.column",
+   "GLM.GhostCensus.column_disjoint",
    "GLM.Golay24.Word"
   ],
   "GLM.GhostCensus.card_eq_sum_columns": [
+   "GLM.GhostCensus.column",
+   "GLM.GhostCensus.column_disjoint",
+   "GLM.GhostCensus.eq_biUnion_inter_columns",
    "GLM.Golay24.Word"
   ],
   "GLM.GhostCensus.cast_eq_zero_of_parity": [],
-  "GLM.GhostCensus.codeMasks": [],
+  "GLM.GhostCensus.codeMasks": [
+   "GLM.GhostCensus.rowMask"
+  ],
   "GLM.GhostCensus.codeMasks_are_codewords": [
+   "GLM.GhostCensus.wordOfMask",
    "GLM.Golay24.IsCodeword"
   ],
   "GLM.GhostCensus.codeMasks_nodup": [],
   "GLM.GhostCensus.codeword_even": [
+   "GLM.GhostCensus.codeword_parity",
    "GLM.Golay24.IsCodeword",
    "GLM.Golay24.Word"
   ],
   "GLM.GhostCensus.codeword_parity": [
+   "GLM.GhostCensus.sum_syn_eq",
    "GLM.Golay24.IsCodeword",
    "GLM.Golay24.Word"
   ],
@@ -8468,106 +8501,213 @@
    "GLM.Golay24.col"
   ],
   "GLM.GhostCensus.column": [
+   "GLM.GhostCensus.columnCells",
    "GLM.Golay24.Word"
   ],
   "GLM.GhostCensus.columnCells": [],
-  "GLM.GhostCensus.columnCells_inj": [],
-  "GLM.GhostCensus.columnCells_ne": [],
+  "GLM.GhostCensus.columnCells_inj": [
+   "GLM.GhostCensus.columnCells"
+  ],
+  "GLM.GhostCensus.columnCells_ne": [
+   "GLM.GhostCensus.columnCells",
+   "GLM.GhostCensus.columnOf",
+   "GLM.GhostCensus.columnOf_cell"
+  ],
   "GLM.GhostCensus.columnOf": [],
-  "GLM.GhostCensus.columnOf_cell": [],
+  "GLM.GhostCensus.columnOf_cell": [
+   "GLM.GhostCensus.columnCells",
+   "GLM.GhostCensus.columnOf"
+  ],
   "GLM.GhostCensus.columnPattern": [
+   "GLM.GhostCensus.columnCells",
+   "GLM.GhostCensus.rowSet",
    "GLM.Golay24.Word"
   ],
-  "GLM.GhostCensus.columnPattern_even": [],
-  "GLM.GhostCensus.columnPattern_inj": [],
-  "GLM.GhostCensus.columnPattern_parity": [],
-  "GLM.GhostCensus.columnPattern_sizes": [],
-  "GLM.GhostCensus.columnPattern_subset": [],
+  "GLM.GhostCensus.columnPattern_even": [
+   "GLM.GhostCensus.columnPattern",
+   "GLM.GhostCensus.columnPattern_parity"
+  ],
+  "GLM.GhostCensus.columnPattern_inj": [
+   "GLM.GhostCensus.columnPattern"
+  ],
+  "GLM.GhostCensus.columnPattern_parity": [
+   "GLM.GhostCensus.columnPattern"
+  ],
+  "GLM.GhostCensus.columnPattern_sizes": [
+   "GLM.GhostCensus.columnPattern"
+  ],
+  "GLM.GhostCensus.columnPattern_subset": [
+   "GLM.GhostCensus.column",
+   "GLM.GhostCensus.columnPattern"
+  ],
   "GLM.GhostCensus.columnPatterns": [
+   "GLM.GhostCensus.columnPattern",
    "GLM.Golay24.Word"
   ],
-  "GLM.GhostCensus.columnPatterns_card": [],
+  "GLM.GhostCensus.columnPatterns_card": [
+   "GLM.GhostCensus.columnPatterns"
+  ],
   "GLM.GhostCensus.columnWeightMask": [],
-  "GLM.GhostCensus.column_card": [],
-  "GLM.GhostCensus.column_disjoint": [],
-  "GLM.GhostCensus.columnsEven": [],
-  "GLM.GhostCensus.columns_cover": [],
+  "GLM.GhostCensus.column_card": [
+   "GLM.GhostCensus.column"
+  ],
+  "GLM.GhostCensus.column_disjoint": [
+   "GLM.GhostCensus.column",
+   "GLM.GhostCensus.columnCells_ne"
+  ],
+  "GLM.GhostCensus.columnsEven": [
+   "GLM.GhostCensus.columnWeightMask"
+  ],
+  "GLM.GhostCensus.columns_cover": [
+   "GLM.GhostCensus.column"
+  ],
   "GLM.GhostCensus.eight_to_the_six": [],
   "GLM.GhostCensus.eq_biUnion_inter_columns": [
+   "GLM.GhostCensus.column",
+   "GLM.GhostCensus.columns_cover",
    "GLM.Golay24.Word"
   ],
   "GLM.GhostCensus.evenMasks": [],
   "GLM.GhostCensus.even_sum": [],
   "GLM.GhostCensus.ghost_distance_at_least_two": [
+   "GLM.GhostCensus.Ghost",
+   "GLM.GhostCensus.ghost_distance_even",
+   "GLM.GhostCensus.ghost_distance_ne_zero",
    "GLM.Golay24.IsCodeword",
    "GLM.Golay24.Word",
    "GLM.Golay24.hdist"
   ],
   "GLM.GhostCensus.ghost_distance_even": [
+   "GLM.GhostCensus.Ghost",
+   "GLM.GhostCensus.hdist_parity",
    "GLM.Golay24.IsCodeword",
    "GLM.Golay24.Word",
    "GLM.Golay24.hdist"
   ],
   "GLM.GhostCensus.ghost_distance_ne_zero": [
+   "GLM.GhostCensus.Ghost",
    "GLM.Golay24.IsCodeword",
    "GLM.Golay24.Word",
    "GLM.Golay24.hdist",
    "GLM.Golay24.hdist_eq_zero_iff"
   ],
   "GLM.GhostCensus.ghost_distance_statement": [
+   "GLM.GhostCensus.Ghost",
+   "GLM.GhostCensus.ghost_distance_at_least_two",
+   "GLM.GhostCensus.ghost_distance_even",
+   "GLM.GhostCensus.ghost_not_codeword",
    "GLM.Golay24.IsCodeword",
    "GLM.Golay24.Word",
    "GLM.Golay24.hdist"
   ],
   "GLM.GhostCensus.ghost_not_codeword": [
+   "GLM.GhostCensus.Ghost",
    "GLM.Golay24.IsCodeword",
    "GLM.Golay24.Word"
   ],
   "GLM.GhostCensus.hdist_parity": [
+   "GLM.GhostCensus.Ghost",
+   "GLM.GhostCensus.cast_eq_zero_of_parity",
+   "GLM.GhostCensus.codeword_parity",
+   "GLM.GhostCensus.noiseZero_parity",
+   "GLM.GhostCensus.sum_syn_eq",
    "GLM.Golay24.IsCodeword",
    "GLM.Golay24.Word",
    "GLM.Golay24.hdist",
    "GLM.Golay24.syn_symmDiff"
   ],
   "GLM.GhostCensus.identityColumns": [],
-  "GLM.GhostCensus.identityColumns_ok": [],
-  "GLM.GhostCensus.identity_aligned": [],
-  "GLM.GhostCensus.identity_ghost_count": [],
+  "GLM.GhostCensus.identityColumns_ok": [
+   "GLM.GhostCensus.identityColumns"
+  ],
+  "GLM.GhostCensus.identity_aligned": [
+   "GLM.GhostCensus.alignedCodewords",
+   "GLM.GhostCensus.identityColumns"
+  ],
+  "GLM.GhostCensus.identity_ghost_count": [
+   "GLM.GhostCensus.alignedCodewords",
+   "GLM.GhostCensus.identityColumns",
+   "GLM.GhostCensus.identity_aligned"
+  ],
   "GLM.GhostCensus.image_rowsOf": [
+   "GLM.GhostCensus.column",
+   "GLM.GhostCensus.columnCells",
+   "GLM.GhostCensus.rowsOf",
    "GLM.Golay24.Word"
   ],
   "GLM.GhostCensus.maskWeight": [],
-  "GLM.GhostCensus.no_weight_four": [],
+  "GLM.GhostCensus.no_weight_four": [
+   "GLM.GhostCensus.maskWeight"
+  ],
   "GLM.GhostCensus.noiseZero_card": [
+   "GLM.GhostCensus.NoiseZero",
+   "GLM.GhostCensus.assemble",
+   "GLM.GhostCensus.assemble_injective",
+   "GLM.GhostCensus.noiseZero_iff_assembled",
    "GLM.Golay24.Word"
   ],
   "GLM.GhostCensus.noiseZero_even": [
+   "GLM.GhostCensus.NoiseZero",
+   "GLM.GhostCensus.card_eq_sum_columns",
+   "GLM.GhostCensus.even_sum",
    "GLM.Golay24.Word"
   ],
   "GLM.GhostCensus.noiseZero_iff_assembled": [
+   "GLM.GhostCensus.NoiseZero",
+   "GLM.GhostCensus.assemble",
+   "GLM.GhostCensus.assemble_noiseZero",
+   "GLM.GhostCensus.column",
+   "GLM.GhostCensus.columnPattern",
+   "GLM.GhostCensus.eq_biUnion_inter_columns",
+   "GLM.GhostCensus.pattern_complete",
    "GLM.Golay24.Word"
   ],
   "GLM.GhostCensus.noiseZero_parity": [
+   "GLM.GhostCensus.NoiseZero",
+   "GLM.GhostCensus.noiseZero_even",
    "GLM.Golay24.Word"
   ],
   "GLM.GhostCensus.pattern_complete": [
+   "GLM.GhostCensus.column",
+   "GLM.GhostCensus.columnCells",
+   "GLM.GhostCensus.columnCells_inj",
+   "GLM.GhostCensus.columnPattern",
+   "GLM.GhostCensus.image_rowsOf",
+   "GLM.GhostCensus.rowSet",
+   "GLM.GhostCensus.rowSet_complete",
+   "GLM.GhostCensus.rowsOf",
    "GLM.Golay24.Word"
   ],
   "GLM.GhostCensus.rowMask": [],
-  "GLM.GhostCensus.rowSet": [],
-  "GLM.GhostCensus.rowSet_complete": [],
+  "GLM.GhostCensus.rowSet": [
+   "GLM.GhostCensus.evenMasks"
+  ],
+  "GLM.GhostCensus.rowSet_complete": [
+   "GLM.GhostCensus.rowSet"
+  ],
   "GLM.GhostCensus.rowsOf": [
+   "GLM.GhostCensus.columnCells",
    "GLM.Golay24.Word"
   ],
   "GLM.GhostCensus.sum_syn_eq": [
+   "GLM.GhostCensus.col_sum_one",
    "GLM.Golay24.Word",
    "GLM.Golay24.col",
    "GLM.Golay24.syn"
   ],
   "GLM.GhostCensus.treeColumns": [],
-  "GLM.GhostCensus.treeColumns_ok": [],
-  "GLM.GhostCensus.tree_aligned": [],
-  "GLM.GhostCensus.tree_ghost_count": [],
+  "GLM.GhostCensus.treeColumns_ok": [
+   "GLM.GhostCensus.treeColumns"
+  ],
+  "GLM.GhostCensus.tree_aligned": [
+   "GLM.GhostCensus.alignedCodewords",
+   "GLM.GhostCensus.treeColumns"
+  ],
+  "GLM.GhostCensus.tree_ghost_count": [
+   "GLM.GhostCensus.alignedCodewords",
+   "GLM.GhostCensus.treeColumns",
+   "GLM.GhostCensus.tree_aligned"
+  ],
   "GLM.GhostCensus.wordOfMask": [
    "GLM.Golay24.Word"
   ],
@@ -16145,48 +16285,107 @@
   "GLM.LeechLeanCodec.bumpAt": [],
   "GLM.LeechLeanCodec.decode": [],
   "GLM.LeechLeanCodec.expected": [],
-  "GLM.LeechLeanCodec.flip_breaks": [],
-  "GLM.LeechLeanCodec.glue_stays": [],
+  "GLM.LeechLeanCodec.flip_breaks": [
+   "GLM.LeechLeanCodec.bumpAt",
+   "GLM.LeechLeanCodec.inLeech",
+   "GLM.LeechLeanCodec.kwTheoremAddr"
+  ],
+  "GLM.LeechLeanCodec.glue_stays": [
+   "GLM.LeechLeanCodec.addVec",
+   "GLM.LeechLeanCodec.inLeech",
+   "GLM.LeechLeanCodec.kwTheoremAddr"
+  ],
   "GLM.LeechLeanCodec.golayWords": [],
   "GLM.LeechLeanCodec.inLeech": [
-   "GLM.support"
+   "GLM.LeechLeanCodec.parityOf",
+   "GLM.LeechLeanCodec.sameParity",
+   "GLM.LeechLeanCodec.sumOf",
+   "GLM.LeechLeanCodec.support"
   ],
   "GLM.LeechLeanCodec.kwTheoremAddr": [],
-  "GLM.LeechLeanCodec.minvec_stays": [],
+  "GLM.LeechLeanCodec.minvec_stays": [
+   "GLM.LeechLeanCodec.addVec",
+   "GLM.LeechLeanCodec.inLeech",
+   "GLM.LeechLeanCodec.kwTheoremAddr"
+  ],
   "GLM.LeechLeanCodec.pairwiseDistinct": [],
   "GLM.LeechLeanCodec.parityOf": [],
-  "GLM.LeechLeanCodec.roundtrip": [],
+  "GLM.LeechLeanCodec.roundtrip": [
+   "GLM.LeechLeanCodec.decode",
+   "GLM.LeechLeanCodec.expected"
+  ],
   "GLM.LeechLeanCodec.sameParity": [],
   "GLM.LeechLeanCodec.slice": [],
-  "GLM.LeechLeanCodec.slice_in_leech": [],
-  "GLM.LeechLeanCodec.slice_injective": [],
+  "GLM.LeechLeanCodec.slice_in_leech": [
+   "GLM.LeechLeanCodec.inLeech"
+  ],
+  "GLM.LeechLeanCodec.slice_injective": [
+   "GLM.LeechLeanCodec.pairwiseDistinct"
+  ],
   "GLM.LeechLeanCodec.sumOf": [],
   "GLM.LeechLeanCodec.supAux": [],
   "GLM.LeechLeanCodec.support": [
-   "GLM.support"
+   "GLM.LeechLeanCodec.supAux"
   ],
   "GLM.LeechLeanCodec.ticks": [],
   "GLM.LeechLeanCodec.ticks_in_slice": [],
   "GLM.LeechLeanGolay.B": [],
   "GLM.LeechLeanGolay.all_ones_mem": [],
-  "GLM.LeechLeanGolay.bitMask_testBit": [],
-  "GLM.LeechLeanGolay.bitMask_testBit_all": [],
-  "GLM.LeechLeanGolay.codeword": [],
-  "GLM.LeechLeanGolay.codeword_injective": [],
-  "GLM.LeechLeanGolay.codeword_testBit": [],
-  "GLM.LeechLeanGolay.codewords": [],
-  "GLM.LeechLeanGolay.codewords_length": [],
-  "GLM.LeechLeanGolay.encBits": [],
-  "GLM.LeechLeanGolay.encBits_testBit": [],
+  "GLM.LeechLeanGolay.bitMask_testBit": [
+   "GLM.LeechLeanGolay.bitMask_testBit_all",
+   "GLM.LeechLeanGolay.rowMask"
+  ],
+  "GLM.LeechLeanGolay.bitMask_testBit_all": [
+   "GLM.LeechLeanGolay.rowMask"
+  ],
+  "GLM.LeechLeanGolay.codeword": [
+   "GLM.LeechLeanGolay.encBits"
+  ],
+  "GLM.LeechLeanGolay.codeword_injective": [
+   "GLM.LeechLeanGolay.codeword",
+   "GLM.LeechLeanGolay.codeword_testBit"
+  ],
+  "GLM.LeechLeanGolay.codeword_testBit": [
+   "GLM.LeechLeanGolay.codeword",
+   "GLM.LeechLeanGolay.encBits_testBit"
+  ],
+  "GLM.LeechLeanGolay.codewords": [
+   "GLM.LeechLeanGolay.codeword"
+  ],
+  "GLM.LeechLeanGolay.codewords_length": [
+   "GLM.LeechLeanGolay.codewords"
+  ],
+  "GLM.LeechLeanGolay.encBits": [
+   "GLM.LeechLeanGolay.rowMask"
+  ],
+  "GLM.LeechLeanGolay.encBits_testBit": [
+   "GLM.LeechLeanGolay.bitMask_testBit",
+   "GLM.LeechLeanGolay.encBits"
+  ],
   "GLM.LeechLeanGolay.octad_count": [],
   "GLM.LeechLeanGolay.popcount": [],
-  "GLM.LeechLeanGolay.rowMask": [],
-  "GLM.LeechLeanGolay.rowMask_testBit": [],
-  "GLM.LeechLeanGolay.rowMask_testBit_all": [],
-  "GLM.LeechLeanGolay.rowParity": [],
-  "GLM.LeechLeanGolay.weightHist": [],
-  "GLM.LeechLeanGolay.weight_histogram": [],
-  "GLM.LeechLeanGolay.weights_only": [],
+  "GLM.LeechLeanGolay.rowMask": [
+   "GLM.LeechLeanGolay.rowParity"
+  ],
+  "GLM.LeechLeanGolay.rowMask_testBit": [
+   "GLM.LeechLeanGolay.rowMask",
+   "GLM.LeechLeanGolay.rowMask_testBit_all"
+  ],
+  "GLM.LeechLeanGolay.rowMask_testBit_all": [
+   "GLM.LeechLeanGolay.rowMask"
+  ],
+  "GLM.LeechLeanGolay.rowParity": [
+   "GLM.LeechLeanGolay.B"
+  ],
+  "GLM.LeechLeanGolay.weightHist": [
+   "GLM.LeechLeanGolay.popcount"
+  ],
+  "GLM.LeechLeanGolay.weight_histogram": [
+   "GLM.LeechLeanGolay.weightHist"
+  ],
+  "GLM.LeechLeanGolay.weights_only": [
+   "GLM.LeechLeanGolay.popcount"
+  ],
   "GLM.LeechShellCount.GF": [],
   "GLM.LeechShellCount.Rep": [
    "GLM.LeechShellCount.GF"
@@ -40046,11 +40245,20 @@
    "GLM.Reversible.sum_flipCount"
   ],
   "GLM.WobbleBits.binary_cycle_total_24": [
-   "GLM.Reversible.flipCount"
+   "GLM.Reversible.flipCount",
+   "GLM.WobbleBits.binary_cycle_total"
   ],
   "GLM.WobbleBits.carryCount": [],
-  "GLM.WobbleBits.delta_sigma_bound": [],
-  "GLM.WobbleBits.delta_sigma_residue": [],
+  "GLM.WobbleBits.delta_sigma_bound": [
+   "GLM.WobbleBits.carryCount",
+   "GLM.WobbleBits.delta_sigma_residue",
+   "GLM.WobbleBits.residue",
+   "GLM.WobbleBits.residue_lt"
+  ],
+  "GLM.WobbleBits.delta_sigma_residue": [
+   "GLM.WobbleBits.carryCount",
+   "GLM.WobbleBits.residue"
+  ],
   "GLM.WobbleBits.gray_distance_one": [
    "GLM.GrayJump.d2",
    "GLM.GrayJump.d2_succ"
@@ -40060,7 +40268,9 @@
    "GLM.Reversible.gray_single_bit"
   ],
   "GLM.WobbleBits.residue": [],
-  "GLM.WobbleBits.residue_lt": [],
+  "GLM.WobbleBits.residue_lt": [
+   "GLM.WobbleBits.residue"
+  ],
   "GLM.Y": [],
   "GLM.Y_gt_quarter": [
    "GLM.Y",

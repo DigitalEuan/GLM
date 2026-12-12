@@ -24,6 +24,7 @@ file_refs:
   - reasoning/certificate.py
   - reasoning/lean_address.py
   - reasoning/nearest_address.py
+  - reasoning/read_perspective.py
   - reasoning/rgb_space.py
   - reasoning/spatial_read.py
   - reasoning/word_certificate_study.py
@@ -35,6 +36,7 @@ file_refs:
   prose: RGB_STUDY.md
   test:
   - test_corpus_knowledge.py
+  - test_read_perspective.py
   - test_rgb_space.py
   - test_spatial_read.py
   - test_word_address.py
@@ -65,12 +67,13 @@ marks:
   - V3
   - V4
   met:
+  - R3
   - U1
   - U2
   - U3
   missed: []
 perturbations: []
-phase: 216
+phase: 217
 predecessors: []
 question: Does the supplied item `rgb_study` — an exact 256 × 256 × 256 RGB working space with candidate-frontier
   certificates, byte accounting, a model-use gate and reversible read perspectives — offer the GLM a claim
@@ -117,6 +120,8 @@ sections:
     heading: 15. The item's own gate, on real data (12 December 2026)
   - anchor: 16-one-walk-per-reading-the-words-own-point-and-the-audio-path-on-real-data-12-december-2026
     heading: 16. One walk per reading, the word's own point, and the audio path on real data (12 December 2026)
+  - anchor: 17-one-read-perspective-on-the-glms-own-sequence-12-december-2026
+    heading: 17. One read perspective on the GLM's own sequence (12 December 2026)
 status: open
 successors: []
 superseded_by: ''

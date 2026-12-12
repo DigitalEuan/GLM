@@ -15,6 +15,8 @@ here, one module above the core, next to :mod:`glm_universal.figures`.
     PYTHONPATH=src python3 -m glm_universal.tools directives
     PYTHONPATH=src python3 -m glm_universal.tools signoff
 
+*Last altered 12 December 2026 (Phase 217: ``read-perspective`` -- one declared read perspective on the corpus's own address stream, `studies/RGB_STUDY.md` §17).*
+
 *Last altered 12 December 2026 (Phase 215: ``spatial-read`` -- a word's place, bearing and tie, and the census of the book's ties, `studies/RGB_STUDY.md` §14).*
 
 *Last altered 12 December 2026 (Phase 212: ``rgb-space`` reports a take older than the code and exits 1, beside the certificate the corpus address answer now carries).*
@@ -2292,6 +2294,31 @@ def _spatial_read(args: argparse.Namespace) -> int:
               f"stands (stored {(record.get('stored_digest') or 'none')[:12]}, "
               f"live {(record.get('live_digest') or 'none')[:12]})")
     for line in lead.report(stored):
+        print(line)
+    return 0 if record["fresh"] else 1
+
+
+def _read_perspective(args: argparse.Namespace) -> int:
+    """One declared read perspective on the corpus's own address stream
+    (Phase 217): the marks of ``studies/RGB_STUDY.md`` §17 (``--write``
+    re-takes the measurement)."""
+    from .reasoning import read_perspective as rp
+    if args.write:
+        print(f"wrote {rp.write_measurements()}")
+    record = rp.state()
+    stored = rp.measurements()
+    if stored is None:
+        print("the measurement is not stored; run `read-perspective --write`")
+        return 1
+    if args.json:
+        print(json.dumps(_plain({**stored, "record": record}), indent=1,
+                         sort_keys=True))
+        return 0 if record["fresh"] else 1
+    if not record["fresh"]:
+        print(f"stale: the stored take was not taken under the code as it now "
+              f"stands (stored {(record.get('stored_digest') or 'none')[:12]}, "
+              f"live {(record.get('live_digest') or 'none')[:12]})")
+    for line in rp.report(stored):
         print(line)
     return 0 if record["fresh"] else 1
 
@@ -7627,6 +7654,15 @@ def _parser() -> argparse.ArgumentParser:
                      help="re-take and store the census (~20 minutes)")
     srp.add_argument("--json", action="store_true")
     srp.set_defaults(handler=_spatial_read)
+
+    rpp = sub.add_parser(
+        "read-perspective",
+        help="one declared read perspective on the corpus's address stream "
+             "(Phase 217)")
+    rpp.add_argument("--write", action="store_true",
+                     help="re-take and store the measurement")
+    rpp.add_argument("--json", action="store_true")
+    rpp.set_defaults(handler=_read_perspective)
 
     nqsp = sub.add_parser(
         "nearest-question",

@@ -1,5 +1,28 @@
 # Whiteboard — the round in progress
 
+## One read perspective on the GLM's own sequence (12 December 2026)
+
+**R3 is taken and met** (studies/RGB_STUDY.md §17): the item's reversible
+perspective, on the corpus's own address stream — 6,316,267 elements, the rank
+of each word's address in reading order. Both views invert exactly, both split
+at the same seven positions, and the counts add.
+
+| view | hits of 5,526,734 | payload |
+|---|---|---|
+| `absolute_index` | 3,654,943 (66.1%) | 9,961,160 B |
+| `temporal_delta` | 3,050,461 (55.2%) | 11,170,124 B |
+
+**The delta view loses here, and that is the finding.** It holds 19,377
+distinct elements against the absolute view's 9,693: a delta between two
+different words scatters across the whole book, so the relation rule has less
+repetition to read. §16 measured the same view winning on real audio, where
+nearby samples are nearby values. A gain belongs to the representation.
+
+Stored take `reasoning/_data/read_perspective.json`; `tools read-perspective`
+prints it.
+
+*Last altered 12 December 2026 (Phase 217: R3 on the GLM's own sequence).*
+
 ## One walk per reading, the own point, and the item's paths on real files (12 December 2026)
 
 **The answer costs one walk** (studies/RGB_STUDY.md §16): `read` is given the

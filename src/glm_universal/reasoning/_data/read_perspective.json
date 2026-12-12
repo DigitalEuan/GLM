@@ -1,0 +1,328 @@
+{
+ "boundaries": {
+  "points": [
+   0,
+   789533,
+   1579066,
+   2368600,
+   3158133,
+   3947666,
+   4737200,
+   5526733,
+   6316267
+  ],
+  "same": true
+ },
+ "elements_differing": 6316266,
+ "exact_inverse": {
+  "absolute_index": true,
+  "temporal_delta": true
+ },
+ "facts": {
+  "elements": 6316267,
+  "null": 9692,
+  "points": 9692,
+  "words": 19477
+ },
+ "marks": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true
+ },
+ "rows": [
+  {
+   "bitmap_bytes": 98692,
+   "block": [
+    789533,
+    1579066
+   ],
+   "checkpoint": "1/8",
+   "contexts": 752311,
+   "counts_add": true,
+   "covers_block": true,
+   "global_hits": 415551,
+   "hits": 375656,
+   "misses": 413877,
+   "next_checkpoint": "2/8",
+   "payload_bytes": 1715979,
+   "prefix": 789533,
+   "raw_bytes": 2368599,
+   "transitions": 789533,
+   "view": "absolute_index"
+  },
+  {
+   "bitmap_bytes": 98692,
+   "block": [
+    789533,
+    1579066
+   ],
+   "checkpoint": "1/8",
+   "contexts": 776459,
+   "counts_add": true,
+   "covers_block": true,
+   "global_hits": 193960,
+   "hits": 232318,
+   "misses": 557215,
+   "next_checkpoint": "2/8",
+   "payload_bytes": 2002655,
+   "prefix": 789533,
+   "raw_bytes": 2368599,
+   "transitions": 789533,
+   "view": "temporal_delta"
+  },
+  {
+   "bitmap_bytes": 98692,
+   "block": [
+    1579066,
+    2368600
+   ],
+   "checkpoint": "2/8",
+   "contexts": 785867,
+   "counts_add": true,
+   "covers_block": true,
+   "global_hits": 467245,
+   "hits": 473937,
+   "misses": 315597,
+   "next_checkpoint": "3/8",
+   "payload_bytes": 1519420,
+   "prefix": 1579066,
+   "raw_bytes": 2368602,
+   "transitions": 789534,
+   "view": "absolute_index"
+  },
+  {
+   "bitmap_bytes": 98692,
+   "block": [
+    1579066,
+    2368600
+   ],
+   "checkpoint": "2/8",
+   "contexts": 788272,
+   "counts_add": true,
+   "covers_block": true,
+   "global_hits": 227046,
+   "hits": 351389,
+   "misses": 438145,
+   "next_checkpoint": "3/8",
+   "payload_bytes": 1764516,
+   "prefix": 1579066,
+   "raw_bytes": 2368602,
+   "transitions": 789534,
+   "view": "temporal_delta"
+  },
+  {
+   "bitmap_bytes": 98692,
+   "block": [
+    2368600,
+    3158133
+   ],
+   "checkpoint": "3/8",
+   "contexts": 779778,
+   "counts_add": true,
+   "covers_block": true,
+   "global_hits": 473458,
+   "hits": 482749,
+   "misses": 306784,
+   "next_checkpoint": "4/8",
+   "payload_bytes": 1501793,
+   "prefix": 2368600,
+   "raw_bytes": 2368599,
+   "transitions": 789533,
+   "view": "absolute_index"
+  },
+  {
+   "bitmap_bytes": 98692,
+   "block": [
+    2368600,
+    3158133
+   ],
+   "checkpoint": "3/8",
+   "contexts": 788373,
+   "counts_add": true,
+   "covers_block": true,
+   "global_hits": 227207,
+   "hits": 368506,
+   "misses": 421027,
+   "next_checkpoint": "4/8",
+   "payload_bytes": 1730279,
+   "prefix": 2368600,
+   "raw_bytes": 2368599,
+   "transitions": 789533,
+   "view": "temporal_delta"
+  },
+  {
+   "bitmap_bytes": 98692,
+   "block": [
+    3158133,
+    3947666
+   ],
+   "checkpoint": "4/8",
+   "contexts": 787685,
+   "counts_add": true,
+   "covers_block": true,
+   "global_hits": 513068,
+   "hits": 583578,
+   "misses": 205955,
+   "next_checkpoint": "5/8",
+   "payload_bytes": 1300135,
+   "prefix": 3158133,
+   "raw_bytes": 2368599,
+   "transitions": 789533,
+   "view": "absolute_index"
+  },
+  {
+   "bitmap_bytes": 98692,
+   "block": [
+    3158133,
+    3947666
+   ],
+   "checkpoint": "4/8",
+   "contexts": 789361,
+   "counts_add": true,
+   "covers_block": true,
+   "global_hits": 289858,
+   "hits": 543193,
+   "misses": 246340,
+   "next_checkpoint": "5/8",
+   "payload_bytes": 1380905,
+   "prefix": 3158133,
+   "raw_bytes": 2368599,
+   "transitions": 789533,
+   "view": "temporal_delta"
+  },
+  {
+   "bitmap_bytes": 98692,
+   "block": [
+    3947666,
+    4737200
+   ],
+   "checkpoint": "5/8",
+   "contexts": 789378,
+   "counts_add": true,
+   "covers_block": true,
+   "global_hits": 497056,
+   "hits": 555856,
+   "misses": 233678,
+   "next_checkpoint": "6/8",
+   "payload_bytes": 1355582,
+   "prefix": 3947666,
+   "raw_bytes": 2368602,
+   "transitions": 789534,
+   "view": "absolute_index"
+  },
+  {
+   "bitmap_bytes": 98692,
+   "block": [
+    3947666,
+    4737200
+   ],
+   "checkpoint": "5/8",
+   "contexts": 789484,
+   "counts_add": true,
+   "covers_block": true,
+   "global_hits": 242388,
+   "hits": 473092,
+   "misses": 316442,
+   "next_checkpoint": "6/8",
+   "payload_bytes": 1521110,
+   "prefix": 3947666,
+   "raw_bytes": 2368602,
+   "transitions": 789534,
+   "view": "temporal_delta"
+  },
+  {
+   "bitmap_bytes": 98692,
+   "block": [
+    4737200,
+    5526733
+   ],
+   "checkpoint": "6/8",
+   "contexts": 786028,
+   "counts_add": true,
+   "covers_block": true,
+   "global_hits": 549762,
+   "hits": 589561,
+   "misses": 199972,
+   "next_checkpoint": "7/8",
+   "payload_bytes": 1288169,
+   "prefix": 4737200,
+   "raw_bytes": 2368599,
+   "transitions": 789533,
+   "view": "absolute_index"
+  },
+  {
+   "bitmap_bytes": 98692,
+   "block": [
+    4737200,
+    5526733
+   ],
+   "checkpoint": "6/8",
+   "contexts": 789320,
+   "counts_add": true,
+   "covers_block": true,
+   "global_hits": 329344,
+   "hits": 526250,
+   "misses": 263283,
+   "next_checkpoint": "7/8",
+   "payload_bytes": 1414791,
+   "prefix": 4737200,
+   "raw_bytes": 2368599,
+   "transitions": 789533,
+   "view": "temporal_delta"
+  },
+  {
+   "bitmap_bytes": 98692,
+   "block": [
+    5526733,
+    6316267
+   ],
+   "checkpoint": "7/8",
+   "contexts": 789514,
+   "counts_add": true,
+   "covers_block": true,
+   "global_hits": 511351,
+   "hits": 593606,
+   "misses": 195928,
+   "next_checkpoint": "8/8",
+   "payload_bytes": 1280082,
+   "prefix": 5526733,
+   "raw_bytes": 2368602,
+   "transitions": 789534,
+   "view": "absolute_index"
+  },
+  {
+   "bitmap_bytes": 98692,
+   "block": [
+    5526733,
+    6316267
+   ],
+   "checkpoint": "7/8",
+   "contexts": 789530,
+   "counts_add": true,
+   "covers_block": true,
+   "global_hits": 258825,
+   "hits": 555713,
+   "misses": 233821,
+   "next_checkpoint": "8/8",
+   "payload_bytes": 1355868,
+   "prefix": 5526733,
+   "raw_bytes": 2368602,
+   "transitions": 789534,
+   "view": "temporal_delta"
+  }
+ ],
+ "source_digest": "6eae93f3ebb89c5945f233671a5bf9b1eb074f0b13c88185ff8c2e11c8a63236",
+ "views": {
+  "absolute_index": {
+   "difference": "[9692, 9681, 7823, 5166]",
+   "distinct": 9693,
+   "length": 6316267
+  },
+  "temporal_delta": {
+   "difference": "[9692, 65524, 63677, 62878]",
+   "distinct": 19377,
+   "length": 6316267
+  }
+ }
+}

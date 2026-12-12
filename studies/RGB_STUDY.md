@@ -496,6 +496,68 @@ transition ladder does not fit a puzzle row, not that the perspective is wrong.
 *Last altered 12 December 2026 (Phase 216: §16 -- one walk per reading, the
 own-point rule, and the audio and puzzle paths on real files).*
 
+## 17. One read perspective on the GLM's own sequence (12 December 2026)
+
+The item's step 41 makes one claim that is not about colour: a read of a
+sequence can be changed by an invertible perspective, and the changed read can
+be measured against the untransformed one. §16 ran it on real audio, where it
+won. This section carries it onto the machine's own sequence. The instrument is
+`reasoning/read_perspective.py` (`tools read-perspective`); the marks are R3 of
+§3, declared there before any of this code.
+
+**The sequence.** The corpus's words in reading order: every token of every
+sentence of every document, each read as the rank of its address among the
+book's distinct points. A word with no address reads as the declared null rank.
+So the stream is 6,316,267 elements, drawn from 19,477 words on 9,692 points,
+with a null rank of 9,692.
+
+**The two views.** `absolute_index` is the rank itself: the untransformed view
+and the control. `temporal_delta` keeps the first rank absolute and reads every
+later element as `current - previous + 65,535`, the item's own shift. Both stay
+inside the 24-bit space: the largest element is the null rank, the largest
+delta is that rank plus the shift.
+
+**R3 met, all four.**
+
+* **P1, the inverse is exact.** Both views rebuild the whole sequence, element
+  for element: 0 differences over 6,316,267 elements each.
+* **P2, the boundary is preserved.** Both views hold 6,316,267 elements and
+  split at the same seven positions. They are not the same view: 6,316,266 of
+the 6,316,267 elements differ.
+* **P3 and P4, the figure is reported for both.** Every checkpoint reports
+  hits, misses, bytes and the global-frequency control, and
+  `hits + misses = transitions` at every one.
+
+**The result is a loss, recorded as a loss.**
+
+| view | hits of 5,526,734 | share | payload | against raw |
+|---|---|---|---|---|
+| `absolute_index` | 3,654,943 | 66.1% | 9,961,160 B | 16,580,202 B |
+| `temporal_delta` | 3,050,461 | 55.2% | 11,170,124 B | 16,580,202 B |
+
+At the last checkpoint the absolute view recalls 593,606 of 789,534 and the
+delta view 555,713; the global-frequency control, which needs no relation at
+all, reaches 511,351 against 258,825.
+
+**Why it loses, in the one number that names it.** The absolute view holds
+9,693 distinct elements; the delta view holds 19,377. The relation rule reads
+repetition: the more often an element recurs, the more successors it has. A
+delta turns every repeated rank into `+65,535`, and that is a repeat too, but
+a delta between two *different* words scatters across as many values as the
+book has points, so a large share of elements is seen once and never predicted.
+The perspective that wins on audio wins there because nearby samples are
+nearby values; word ranks in reading order are not nearby, and the item's own
+caution applies: a relation gain belongs to the declared representation.
+
+**What this does not say.** It does not say a delta view is useless — §16
+measured it winning on real audio with the same rule. It does not say the
+absolute view is best: another sequence (a document's own order, a table row)
+has another answer. And it claims nothing about meaning: the figure is recall
+of the item's rule, not a semantic distance.
+
+*Last altered 12 December 2026 (Phase 217: §17 -- R3, one read perspective on
+the GLM's own sequence, taken and met, with the loss recorded).*
+
 ## 14. Where the answer stands: a spatially oriented read, and the ties measured (declared 12 December 2026)
 
 §12 and §13 put the item's completeness certificate on a word's nearest list,

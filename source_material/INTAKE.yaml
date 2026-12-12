@@ -7449,7 +7449,11 @@ items:
   stage: study_drafted
   studies:
   - RGB_STUDY
-  last_action: '12 December 2026: the item''s audio and puzzle paths ran on real files from its own scripts --
+  last_action: '12 December 2026: R3 is taken and met (RGB_STUDY §17) -- the item''s reversible read perspective
+    on the corpus''s own address stream, 6,316,267 elements: both views invert exactly, both split at the
+    same seven positions, every checkpoint''s counts add, and the delta view LOSES (3,050,461 hits of
+    5,526,734 against the absolute view''s 3,654,943; 11,170,124 bytes against 9,961,160) because a delta
+    between two different words scatters across the 9,692 points. Earlier: the item''s audio and puzzle paths ran on real files from its own scripts --
     step 42 exit 0 with 14 of 14 views exact and 14 of 14 rejections, step 41 exit 0 with both mappings
     inverting, on a real 48 kHz stereo PCM16 WAV (7,442,284 bytes); the delta view recalls more (73,725
     against 69,473 of 75,000 at checkpoint 7/8) and costs less (746,944 against 1,315,936 bytes). The
