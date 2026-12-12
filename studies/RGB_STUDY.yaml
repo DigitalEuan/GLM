@@ -12,17 +12,20 @@ deciding_figure: The bound reads 464 of 9,654 addresses to certify `address of s
   the codewords, 3,372 of 4,096 (82.3%) have every RGB-nearest neighbour at Hamming 8 against 281 of 4,096
   (6.9%) for the control, and all 16,777,216 addresses round-trip.
 directives:
+- D13
 - D21
 - D22
 evidence: []
 faculty: unknown
 file_refs:
   code:
+  - knowledge/model.py
   - knowledge/word_address.py
   - reasoning/certificate.py
   - reasoning/lean_address.py
   - reasoning/nearest_address.py
   - reasoning/rgb_space.py
+  - reasoning/word_certificate_study.py
   - tools.py
   lean: []
   lean_held: []
@@ -97,6 +100,8 @@ sections:
   heading: 11. The certificate on the answer (12 December 2026)
 - anchor: 12-every-address-reading-and-a-bound-that-cuts-12-december-2026
   heading: 12. Every address reading, and a bound that cuts (12 December 2026)
+- anchor: 13-the-whole-book-and-what-a-narrower-cell-costs-declared-12-december-2026
+  heading: 13. The whole book, and what a narrower cell costs (declared 12 December 2026)
 - anchor: 9-the-glms-use-of-the-space-declared-12-december-2026
   heading: 9. The GLM's use of the space, declared (12 December 2026)
 status: open

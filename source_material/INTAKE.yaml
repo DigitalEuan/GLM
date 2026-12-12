@@ -7460,4 +7460,7 @@ items:
     so the next use is R1 over the whole address table (97 words were sampled), then R2, a stored take''s
     byte cost -- both on tree data, no item data needed. The certificate now rides on every address
     reading (12 December 2026, RGB_STUDY §12): a bound on the eight widest coordinates measures 464 of
-    9654 addresses for `address of seven` and 5 of 142 carriers for the nearest list'
+    9654 addresses for `address of seven` and 5 of 142 carriers for the nearest list. All 19,375 words
+    are now certified against the full scan (RGB_STUDY §13): 0 disagreements at cell widths 4, 2 and 1;
+    width 1 wins 3,477 words back to tie-complete and measures 4.6% fewer addresses; next is R2, a
+    stored take''s byte cost'

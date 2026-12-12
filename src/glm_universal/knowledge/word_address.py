@@ -191,9 +191,20 @@ def nearest(word: str, addresses: Dict[str, Vector], index: Dict[Vector, List[st
     return out
 
 
+def bucketed(index: Dict[Vector, List[str]], cell: int = cert.CELL):
+    """One cell cut of the book's distinct addresses, for many words (D21).
+
+    ``(distinct, bucket)``: the addresses in a fixed order, and the cut that
+    :func:`nearest_certified` accepts so a whole book pays for the cutting
+    once.  The cut is the certificate's own; nothing is re-implemented here.
+    """
+    distinct = sorted(index)
+    return distinct, cert.Bucketed(distinct, cell=cell)
+
+
 def nearest_certified(word: str, addresses: Dict[str, Vector],
-                      index: Dict[Vector, List[str]], k: int = NEIGHBOURS
-                      ) -> Dict[str, object]:
+                      index: Dict[Vector, List[str]], k: int = NEIGHBOURS,
+                      bucket=None) -> Dict[str, object]:
     """The ``k`` nearest words, with a certificate on the list (§11, §12).
 
     The distinct addresses are ranked by :func:`reasoning.certificate.
@@ -212,14 +223,17 @@ def nearest_certified(word: str, addresses: Dict[str, Vector],
     The neighbours are the same list :func:`nearest` gives, tie for tie.
     """
     here = addresses[word]
-    distinct = sorted(index)
+    if bucket is not None:
+        cut, distinct = bucket, bucket.points
+    else:
+        distinct, cut = bucketed(index)
     if len(distinct) < 2:
         return {"neighbours": [], "state": cert.EXACT_EXHAUSTIVE, "axes": (),
                 "addresses": len(distinct), "compared": 0, "cutoff": None,
-                "bound": None}
+                "bound": None, "cells": 0}
     # One more address than words: the word itself is in the book, and it
     # must not use up one of the k places.
-    got = cert.certified_nearest(distinct, here, k + 1)
+    got = cut.nearest(here, k + 1)
     out: List[Tuple[str, int]] = []
     for _, position in got["nearest"]:
         address = distinct[position]
@@ -232,7 +246,8 @@ def nearest_certified(word: str, addresses: Dict[str, Vector],
             break
     return {"neighbours": out, "state": got["state"], "axes": got["axes"],
             "addresses": len(distinct), "compared": got["compared"],
-            "cutoff": got["cutoff"], "bound": got["bound"]}
+            "cutoff": got["cutoff"], "bound": got["bound"],
+            "cells": got["cells"]}
 
 
 def control_addresses(book: Dict[str, object]) -> Dict[str, Vector]:

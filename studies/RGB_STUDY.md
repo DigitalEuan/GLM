@@ -296,6 +296,63 @@ that none ties. The cell width of four is what leaves 56 of the 97 words in
 that weaker state; a narrower cell would trade a larger heap for more ties
 proved, and that is a measurement for the next round, not a claim here.
 
+## 13. The whole book, and what a narrower cell costs (declared 12 December 2026)
+
+§12 sampled 97 words. This round takes all of them and asks whether a narrower
+cell proves the ties. The marks are declared before the measurement (D13).
+
+* **T1** — every word of the book, at cell width 4, is given the same list
+  `nearest` gives. Pass: 0 disagreements. The control is the full scan, which
+  shares no code with the walk.
+* **T2** — every word's state is recorded at cell widths 4, 2 and 1, and the
+  report names how many `certified_complete` states each width leaves.
+  Expected, not guaranteed: a narrower cell proves more ties.
+* **T3** — the cost is stated, not guessed: addresses measured and cells
+  visited per width, as totals over the book.
+
+The instrument is `reasoning/word_certificate_study.py`, which calls the same
+`Bucketed` cut the answers call (`tools word-certificate`). The measurement
+runs in four parts over disjoint word slices and is merged before it is
+stored.
+
+**Result (12 December 2026, all 19,375 words, book of 9,658 addresses).**
+
+* **T1 met.** At width 4 every word gets the full scan's list: **0
+disagreements** over 19,375 words. The control is the scan, which shares no
+code with the walk.
+* **T2 taken, and the expected direction holds only in part.**
+
+| cell | `certified_tie_complete` | `certified_complete` | addresses measured | cells visited |
+|---|---|---|---|---|
+| 4 | 8,531 (44.0%) | 10,844 (56.0%) | 62,991,090 of 187,123,750 (33.7%) | 8,843,839 |
+| 2 | 10,494 (54.2%) | 8,881 (45.8%) | 60,950,356 (32.6%) | 9,122,199 |
+| 1 | 12,008 (62.0%) | 7,367 (38.0%) | 60,109,480 (32.1%) | 8,905,871 |
+
+  Narrowing the cell from 4 to 1 turns **3,477 words** (18% of the book)
+  from `certified_complete` into `certified_tie_complete`. It does not turn
+  them all: 7,367 words (38%) stay tie-incomplete at width 1. The reason is
+  the unit width: at width 1 a cell's bound is the exact distance to the
+  nearest *integer* point of that cell, and the k-th distance is usually
+  realised by lattice points that hold no word, so the bound lands exactly on
+  the cutoff. A finer grid cannot separate the words from the empty lattice.
+* **T3 stated, and the surprise is the cost.** A narrower cell does **not**
+  cost more here: width 1 measures 60,109,480 addresses against width 4's
+  62,991,090, **4.6% fewer**, and visits 0.7% more cells (8,905,871 against
+  8,843,839). The tighter box prunes more than the extra cells add. Wall
+  clock: four parts over disjoint slices, about 12 minutes each, in parallel;
+  one part is the whole book at one width, so a full single-process pass is
+  about 48 minutes of CPU.
+
+The stored take is `reasoning/_data/word_certificate.json`, taken under the
+source digest of `reasoning/word_certificate_study.py`, `certificate.py`,
+`word_address.py` and `model.py`; `tools word-certificate` prints it.
+
+**What this does not say.** The weaker state is not a failure of the
+certificate: it is the true statement that an unmeasured word may tie the last
+listed distance. The measurement shows that a narrower cell buys
+`certified_tie_complete` for a third of the words and costs nothing in
+addresses measured; it does not show that any width proves every tie.
+
 ## 9. The GLM's use of the space, declared (12 December 2026)
 
 The machine already holds 24-bit objects: the substrate's Golay code is 4,096

@@ -63,6 +63,17 @@ class TestCertifiedNearest(unittest.TestCase):
         self.assertEqual(got["neighbours"],
                          wa.nearest("w20", addresses, index, k=3))
 
+    def test_one_cut_serves_many_words(self):
+        # §13's sweep cuts the cells once and asks them about every word; the
+        # answer must be the answer a fresh cut gives, key for key.
+        points = {f"w{i:02d}": _at(i * 3) for i in range(30)}
+        addresses, index = _book(points)
+        _distinct, bucket = wa.bucketed(index, cell=4)
+        for word in ("w03", "w15", "w29"):
+            self.assertEqual(
+                wa.nearest_certified(word, addresses, index, 3, bucket),
+                wa.nearest_certified(word, addresses, index, 3))
+
     def test_the_states_are_the_shared_ones(self):
         self.assertEqual(wa.cert.STATES, cert.STATES)
         self.assertEqual(len(cert.STATES), 3)

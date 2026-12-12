@@ -27,11 +27,19 @@ distance found so far: nothing still outside the list can then be nearer.
 The item's fourth state, ``inconclusive``, is not here: the walk always ends by
 proving one of these three, so it could never be returned.
 
+**One bucket, many queries.**  :class:`Bucketed` cuts the cells once and holds
+them, so a book of queries does not pay for the bucketing on every word; the
+state is the same as :func:`certified_nearest` reports.
+
 Exactness: integers and :class:`fractions.Fraction` only (D7).
 
 *Created 12 December 2026 (the certificate-on-every-reading round, from
 studies/RGB_STUDY.md §12; the rule is the supplied RGB study's, the bound
 widened from one coordinate to several).*
+
+*Last altered 12 December 2026 (Phase 214: :class:`Bucketed` holds one cell cut
+for many queries, and the walk reports the cells it visited, so the cost of a
+narrower cell can be measured -- §13).*
 """
 from __future__ import annotations
 
@@ -41,7 +49,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 __all__ = [
     "STATES", "CERTIFIED_COMPLETE", "CERTIFIED_TIE_COMPLETE",
-    "EXACT_EXHAUSTIVE", "AXES", "CELL", "certified_nearest",
+    "EXACT_EXHAUSTIVE", "AXES", "CELL", "certified_nearest", "Bucketed",
 ]
 
 CERTIFIED_COMPLETE = "certified_complete"
@@ -88,6 +96,69 @@ def _box_bound(query: Sequence, axes: Sequence[int], key: Sequence[int],
     return total
 
 
+class Bucketed:
+    """One cell cut of a fixed point set, queried many times.
+
+    ``nearest`` returns the same dictionary :func:`certified_nearest` returns,
+    and adds ``cells``: how many cells the walk visited.
+    """
+
+    def __init__(self, points: Sequence[Sequence], axes: int = AXES,
+                 cell: int = CELL) -> None:
+        self.points = points
+        self.cell = cell
+        self.axes = _widest(points, min(axes, len(points[0])))
+        cells: Dict[Tuple[int, ...], List[int]] = {}
+        for index, point in enumerate(points):
+            cells.setdefault(_cell(point, self.axes, cell), []).append(index)
+        self.cells = cells
+
+    def nearest(self, query: Sequence, k: int) -> Dict[str, Any]:
+        points = self.points
+        cell = self.cell
+        if not points or k < 1:
+            return {"nearest": [], "state": EXACT_EXHAUSTIVE, "compared": 0,
+                    "cutoff": None, "bound": None, "axes": self.axes,
+                    "cells": 0}
+        heap = [(_box_bound(query, self.axes, key, cell), key)
+                for key in self.cells]
+        heapq.heapify(heap)
+        #  A max-heap of the k best, keyed by (-distance, -index): its root is
+        #  the k-th distance, so the cutoff moves in O(log k) per point and not
+        #  by sorting the whole gathered list on every cell.
+        best: List[Tuple[Any, int]] = []
+        cutoff: Optional[Any] = None
+        bound: Optional[Any] = None
+        compared = 0
+        cells = 0
+        while heap:
+            here = heap[0][0]
+            if cutoff is not None and here >= cutoff:
+                bound = here
+                state = (CERTIFIED_TIE_COMPLETE if here > cutoff
+                         else CERTIFIED_COMPLETE)
+                break
+            _, key = heapq.heappop(heap)
+            cells += 1
+            for index in self.cells[key]:
+                distance = 0
+                for coord, value in zip(query, points[index]):
+                    gap = coord - value
+                    distance += gap * gap
+                heapq.heappush(best, (-distance, -index))
+                if len(best) > k:
+                    heapq.heappop(best)
+                compared += 1
+            if len(best) >= k:
+                cutoff = -best[0][0]
+        else:
+            state = EXACT_EXHAUSTIVE
+        chosen = sorted((-neg, -index) for neg, index in best)
+        return {"nearest": chosen, "state": state,
+                "compared": compared, "cutoff": cutoff, "bound": bound,
+                "axes": self.axes, "cells": cells}
+
+
 def certified_nearest(points: Sequence[Sequence], query: Sequence,
                       k: int, axes: int = AXES, cell: int = CELL
                       ) -> Dict[str, Any]:
@@ -97,38 +168,4 @@ def certified_nearest(points: Sequence[Sequence], query: Sequence,
     index.  Every bound is a lower bound on the squared distance of its cell,
     so a state the walk reports cannot hide a nearer point.
     """
-    count = len(points)
-    if count == 0 or k < 1:
-        return {"nearest": [], "state": EXACT_EXHAUSTIVE, "compared": 0,
-                "cutoff": None, "bound": None, "axes": ()}
-    axes_chosen = _widest(points, min(axes, len(query)))
-    cells: Dict[Tuple[int, ...], List[int]] = {}
-    for index, point in enumerate(points):
-        cells.setdefault(_cell(point, axes_chosen, cell), []).append(index)
-    heap = [(_box_bound(query, axes_chosen, key, cell), key) for key in cells]
-    heapq.heapify(heap)
-    gathered: List[Tuple[Any, int]] = []
-    cutoff: Optional[Any] = None
-    bound: Optional[Any] = None
-    compared = 0
-    while heap:
-        here = heap[0][0]
-        if cutoff is not None and here >= cutoff:
-            bound = here
-            state = (CERTIFIED_TIE_COMPLETE if here > cutoff
-                     else CERTIFIED_COMPLETE)
-            break
-        _, key = heapq.heappop(heap)
-        for index in cells[key]:
-            point = points[index]
-            distance = sum((query[axis] - point[axis]) ** 2
-                           for axis in range(len(query)))
-            gathered.append((distance, index))
-            compared += 1
-        if len(gathered) >= k:
-            cutoff = sorted(distance for distance, _ in gathered)[k - 1]
-    else:
-        state = EXACT_EXHAUSTIVE
-    return {"nearest": sorted(gathered)[:k], "state": state,
-            "compared": compared, "cutoff": cutoff, "bound": bound,
-            "axes": axes_chosen}
+    return Bucketed(points, axes, cell).nearest(query, k)

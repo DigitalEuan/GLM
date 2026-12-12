@@ -187,6 +187,35 @@ as everything else: only the open phase is state.
 
 ---
 
+## Phase 214 — the whole address book, certified, and what a narrower cell costs
+
+Phase 213 sampled 97 words. This round certifies all 19,375 words of the book
+(9,658 addresses) and asks whether a narrower cell proves the ties. Study:
+[`RGB_STUDY.md`](studies/RGB_STUDY.md) §13; instrument
+`reasoning/word_certificate_study.py`, on the answering path as `tool
+word-certificate`.
+
+* **The whole book, against the full scan.** At cell width 4 every word gets
+  the scan's list: **0 disagreements over 19,375 words**. The control is the
+  scan, which shares no code with the walk.
+* **A narrower cell wins ties, but not all of them.** `certified_tie_complete`
+  goes from 8,531 words (44.0%) at width 4 to 12,008 (62.0%) at width 1; the
+  weaker `certified_complete` falls from 10,844 to 7,367. So 3,477 words (18%)
+  are won back. At width 1 a cell's bound is the exact distance to the nearest
+  integer point of the cell, and the k-th distance is usually realised by
+  lattice points that hold no word, so a finer grid cannot separate the words
+  from the empty lattice.
+* **The cost is the surprise.** Width 1 measures 60,109,480 addresses against
+  width 4's 62,991,090 -- **4.6% fewer** -- and visits 0.7% more cells. The
+  tighter box prunes more than the extra cells add. Wall clock: four parts in
+  parallel, about 12 minutes; a full single-process pass is about 48 minutes.
+* **A speed fix inside the certificate.** `Bucketed` cuts the cells once for
+  many queries, the distance loop reads `zip(query, point)` instead of indexing
+  24 coordinates, and the cutoff is a max-heap of the k best instead of a sort
+  of everything gathered: the same lists, about six times faster per word.
+
+---
+
 ## Phase 213 — the certificate on every address reading, and a bound that cuts
 
 Phase 212 put the certificate on one answer with a one-coordinate bound, which

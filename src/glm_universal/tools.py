@@ -2234,6 +2234,41 @@ def _definition_grade(args: argparse.Namespace) -> int:
     return 0 if report["met"] == report["taken"] else 1
 
 
+def _word_certificate(args: argparse.Namespace) -> int:
+    """Every word of the address book, certified (Phase 214): the marks of
+    ``studies/RGB_STUDY.md`` §13, and its stored take (``--write`` re-takes,
+    about 30 minutes; the study's part runs merge instead)."""
+    from .reasoning import word_certificate_study as wcs
+    if args.write:
+        if args.json:
+            payload = wcs.measure()
+            wcs.DATA_PATH.write_text(json.dumps(_plain(payload), indent=1,
+                                                sort_keys=True) + "\n")
+            print(f"wrote {wcs.DATA_PATH}")
+            return 0
+        return wcs.main(["--write"])
+    record = wcs.state()
+    stored = wcs.measurements()
+    if stored is None:
+        print("the measurement is not stored; run `word-certificate --write`")
+        return 1
+    if args.json:
+        print(json.dumps(_plain({**stored, "record": record}), indent=1,
+                         sort_keys=True))
+        return 0 if record["fresh"] else 1
+    if not record["fresh"]:
+        print(f"stale: the stored take was not taken under the code as it now "
+              f"stands (stored {(record.get('stored_digest') or 'none')[:12]}, "
+              f"live {(record.get('live_digest') or 'none')[:12]})")
+    lines = wcs.report(stored)
+    for line in lines:
+        print(line)
+    bad = sum(len(row["disagreements"])
+              for row in stored["widths"].values())
+    ok = record["fresh"] and bad == 0
+    return 0 if ok else 1
+
+
 def _rgb_space(args: argparse.Namespace) -> int:
     """The RGB study's space on the GLM's own 24-bit objects (Phase 211):
     the marks of ``studies/RGB_STUDY.md`` §9 (``--write`` re-takes them)."""
@@ -7549,6 +7584,14 @@ def _parser() -> argparse.ArgumentParser:
                        help="re-take and store the measurement (~40 s)")
     rgbsp.add_argument("--json", action="store_true")
     rgbsp.set_defaults(handler=_rgb_space)
+
+    wcp = sub.add_parser(
+        "word-certificate",
+        help="every word of the address book, certified (Phase 214)")
+    wcp.add_argument("--write", action="store_true",
+                     help="re-take and store the measurement (~30 minutes)")
+    wcp.add_argument("--json", action="store_true")
+    wcp.set_defaults(handler=_word_certificate)
 
     nqsp = sub.add_parser(
         "nearest-question",

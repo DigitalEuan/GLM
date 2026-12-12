@@ -1,5 +1,24 @@
 # Whiteboard — the round in progress
 
+## The whole address book, certified, and a narrower cell (12 December 2026)
+
+**All 19,375 words at cell widths 4, 2 and 1; 0 disagreements with the full
+scan at every width.** The book holds 9,658 addresses.
+
+| cell | tie-complete | complete | addresses measured | cells |
+|---|---|---|---|---|
+| 4 | 8,531 (44.0%) | 10,844 | 62,991,090 (33.7%) | 8,843,839 |
+| 2 | 10,494 (54.2%) | 8,881 | 60,950,356 (32.6%) | 9,122,199 |
+| 1 | 12,008 (62.0%) | 7,367 | 60,109,480 (32.1%) | 8,905,871 |
+
+**A narrower cell wins 3,477 words and costs nothing:** 4.6% fewer addresses
+measured, 0.7% more cells. It cannot win all: at width 1 the bound is the exact
+distance to a cell's nearest integer point, and the k-th distance is usually
+held by lattice points with no word.
+
+**Stored take:** `reasoning/_data/word_certificate.json`; `tools
+word-certificate` prints it and exits 0. Four parts, ~12 minutes in parallel.
+
 ## The certificate on every address reading, and a bound that cuts (12 December 2026)
 
 **The fix.** §11's one-coordinate bound could not pass this book's cutoff, so
