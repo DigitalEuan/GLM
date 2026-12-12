@@ -1,0 +1,1484 @@
+{
+  "format": "C3R5-STEP42-PERSISTED-AUDIO-REPLAY-JSON",
+  "method": {
+    "real_sources_only": true,
+    "model_scope": "strict_channel_local",
+    "model_serialization": "canonical JSON body with binary magic and length prefix",
+    "payload_contract": "miss bitmap, zero-based rank byte for hits, three-byte literal address for misses",
+    "position_axis": "time",
+    "orientation": "forward_time",
+    "perspective_replay": "decode addresses then apply exact inverse to PCM16",
+    "rotation_policy": "not silently applied; any future orientation/rotation must be an explicit invertible transform and part of the model/payload identity"
+  },
+  "audio": {
+    "channels": 2,
+    "sample_rate": 44100,
+    "frames_used": 4096,
+    "source_sha256": "21f958d0842eee1dfa938dc62758eaca3415fe3f54caa15af16288d88d26e59d",
+    "raw_pcm_sha256": "12324c54a26696ddbf93ba5629e57a020b40de04c9d8be92226cb36f491b89cd"
+  },
+  "views": [
+    {
+      "perspective": "absolute_pcm16",
+      "checkpoint": {
+        "numerator": 1,
+        "denominator": 8
+      },
+      "position_axis": "time",
+      "orientation": "forward_time",
+      "rows": [
+        {
+          "channel": 0,
+          "train_end": 512,
+          "test_end": 1024,
+          "model_bytes": 4616,
+          "model_sha256": "f994a07a050acb65982b3beede470b404f90796f28d4d3438ec558f4df4b62cc",
+          "payload_sha256": "90fb97c8cd523ec8837984998798d89818a874ff2cbc41f62d53ca835ef9c8c9",
+          "encoded": {
+            "transitions": 512,
+            "hits": 3,
+            "misses": 509,
+            "rank_sum": 4,
+            "raw_address_payload_bytes": 1536,
+            "bitmap_bytes": 64,
+            "token_bytes": 1530,
+            "payload_bytes": 1619,
+            "payload_savings_vs_raw_addresses": -83
+          },
+          "decoded": {
+            "transitions": 512,
+            "hits": 3,
+            "misses": 509,
+            "rank_sum": 4,
+            "bitmap_bytes": 64,
+            "token_bytes": 1530,
+            "payload_bytes": 1619
+          },
+          "rejections_pass": {
+            "tampered_model_hash": true,
+            "truncated_payload": true,
+            "wrong_perspective": true,
+            "wrong_orientation": true,
+            "wrong_position_axis": true
+          },
+          "exact_roundtrip": true,
+          "decoded_pcm_sha256": "8cf7f37d501c8c08eba56e3c217f386384c6ea87554d7db0abb71e09f9d9a62c"
+        },
+        {
+          "channel": 1,
+          "train_end": 512,
+          "test_end": 1024,
+          "model_bytes": 4520,
+          "model_sha256": "091da113ddaaaa15e9576e9d7eca56e89c05ecbc20c86e405540bfb0cef8368e",
+          "payload_sha256": "c364e98ac4bdaa38bd02a068982e76338109db14ecb7f3a21c7222c1f041c491",
+          "encoded": {
+            "transitions": 512,
+            "hits": 8,
+            "misses": 504,
+            "rank_sum": 10,
+            "raw_address_payload_bytes": 1536,
+            "bitmap_bytes": 64,
+            "token_bytes": 1520,
+            "payload_bytes": 1609,
+            "payload_savings_vs_raw_addresses": -73
+          },
+          "decoded": {
+            "transitions": 512,
+            "hits": 8,
+            "misses": 504,
+            "rank_sum": 10,
+            "bitmap_bytes": 64,
+            "token_bytes": 1520,
+            "payload_bytes": 1609
+          },
+          "rejections_pass": {
+            "tampered_model_hash": true,
+            "truncated_payload": true,
+            "wrong_perspective": true,
+            "wrong_orientation": true,
+            "wrong_position_axis": true
+          },
+          "exact_roundtrip": true,
+          "decoded_pcm_sha256": "e528e276838b389818a3a3ef60c565c241b5eb333cd0661d3fefb8829351bca4"
+        }
+      ],
+      "aggregate": {
+        "transitions": 1024,
+        "hits": 11,
+        "misses": 1013,
+        "raw_address_payload_bytes": 3072,
+        "bitmap_bytes": 128,
+        "token_bytes": 3050,
+        "payload_bytes": 3228,
+        "payload_savings_vs_raw_addresses": -156,
+        "hit_rate": {
+          "numerator": 11,
+          "denominator": 1024
+        },
+        "model_bytes": 9136,
+        "total_persisted_bytes": 12364,
+        "total_savings_vs_raw_addresses": -9292
+      },
+      "all_exact_roundtrips_pass": true,
+      "all_rejection_tests_pass": true
+    },
+    {
+      "perspective": "temporal_delta_pcm16",
+      "checkpoint": {
+        "numerator": 1,
+        "denominator": 8
+      },
+      "position_axis": "time",
+      "orientation": "forward_time",
+      "rows": [
+        {
+          "channel": 0,
+          "train_end": 512,
+          "test_end": 1024,
+          "model_bytes": 1964,
+          "model_sha256": "00724874e754ca98cc851c08e09157cb46316c735ec24520e4107ae65f2fe6c7",
+          "payload_sha256": "e478408cb035a3bf97f030bf1038b81adc131892bd58715a51cde38c06eb4cc6",
+          "encoded": {
+            "transitions": 512,
+            "hits": 45,
+            "misses": 467,
+            "rank_sum": 235,
+            "raw_address_payload_bytes": 1536,
+            "bitmap_bytes": 64,
+            "token_bytes": 1446,
+            "payload_bytes": 1535,
+            "payload_savings_vs_raw_addresses": 1
+          },
+          "decoded": {
+            "transitions": 512,
+            "hits": 45,
+            "misses": 467,
+            "rank_sum": 235,
+            "bitmap_bytes": 64,
+            "token_bytes": 1446,
+            "payload_bytes": 1535
+          },
+          "rejections_pass": {
+            "tampered_model_hash": true,
+            "truncated_payload": true,
+            "wrong_perspective": true,
+            "wrong_orientation": true,
+            "wrong_position_axis": true
+          },
+          "exact_roundtrip": true,
+          "decoded_pcm_sha256": "8cf7f37d501c8c08eba56e3c217f386384c6ea87554d7db0abb71e09f9d9a62c"
+        },
+        {
+          "channel": 1,
+          "train_end": 512,
+          "test_end": 1024,
+          "model_bytes": 1698,
+          "model_sha256": "e97b8ac6198bdd03e9301406edca008b5d6b60d9ad8caf248b09ed6e58bd7836",
+          "payload_sha256": "bee25b8d3991f4d1e98ed57b962d26b5229ef851c4f86763c8d32c7af06ed671",
+          "encoded": {
+            "transitions": 512,
+            "hits": 51,
+            "misses": 461,
+            "rank_sum": 245,
+            "raw_address_payload_bytes": 1536,
+            "bitmap_bytes": 64,
+            "token_bytes": 1434,
+            "payload_bytes": 1523,
+            "payload_savings_vs_raw_addresses": 13
+          },
+          "decoded": {
+            "transitions": 512,
+            "hits": 51,
+            "misses": 461,
+            "rank_sum": 245,
+            "bitmap_bytes": 64,
+            "token_bytes": 1434,
+            "payload_bytes": 1523
+          },
+          "rejections_pass": {
+            "tampered_model_hash": true,
+            "truncated_payload": true,
+            "wrong_perspective": true,
+            "wrong_orientation": true,
+            "wrong_position_axis": true
+          },
+          "exact_roundtrip": true,
+          "decoded_pcm_sha256": "e528e276838b389818a3a3ef60c565c241b5eb333cd0661d3fefb8829351bca4"
+        }
+      ],
+      "aggregate": {
+        "transitions": 1024,
+        "hits": 96,
+        "misses": 928,
+        "raw_address_payload_bytes": 3072,
+        "bitmap_bytes": 128,
+        "token_bytes": 2880,
+        "payload_bytes": 3058,
+        "payload_savings_vs_raw_addresses": 14,
+        "hit_rate": {
+          "numerator": 96,
+          "denominator": 1024
+        },
+        "model_bytes": 3662,
+        "total_persisted_bytes": 6720,
+        "total_savings_vs_raw_addresses": -3648
+      },
+      "all_exact_roundtrips_pass": true,
+      "all_rejection_tests_pass": true
+    },
+    {
+      "perspective": "absolute_pcm16",
+      "checkpoint": {
+        "numerator": 2,
+        "denominator": 8
+      },
+      "position_axis": "time",
+      "orientation": "forward_time",
+      "rows": [
+        {
+          "channel": 0,
+          "train_end": 1024,
+          "test_end": 1536,
+          "model_bytes": 9367,
+          "model_sha256": "849e4285504ffd7e41c52a19ec7e5814c292cb26512ca45e8809d812b75d316c",
+          "payload_sha256": "8895ed78ff5a7c527fa7d84e2e4a3abff20a238c4ff439dbe1fc854a7d7c3695",
+          "encoded": {
+            "transitions": 512,
+            "hits": 14,
+            "misses": 498,
+            "rank_sum": 40,
+            "raw_address_payload_bytes": 1536,
+            "bitmap_bytes": 64,
+            "token_bytes": 1508,
+            "payload_bytes": 1597,
+            "payload_savings_vs_raw_addresses": -61
+          },
+          "decoded": {
+            "transitions": 512,
+            "hits": 14,
+            "misses": 498,
+            "rank_sum": 40,
+            "bitmap_bytes": 64,
+            "token_bytes": 1508,
+            "payload_bytes": 1597
+          },
+          "rejections_pass": {
+            "tampered_model_hash": true,
+            "truncated_payload": true,
+            "wrong_perspective": true,
+            "wrong_orientation": true,
+            "wrong_position_axis": true
+          },
+          "exact_roundtrip": true,
+          "decoded_pcm_sha256": "8b18b3fc82c44e0dd37c9ea702162d7b0ff432cb6a56600fdff5074949b3a812"
+        },
+        {
+          "channel": 1,
+          "train_end": 1024,
+          "test_end": 1536,
+          "model_bytes": 9155,
+          "model_sha256": "67cf7dd19c36ca044e7f8e6000e5a7609efffdc736961aa33532ac3c1818e2a0",
+          "payload_sha256": "d7e16b30c2a4fcf64ac8cb74c88a08c9b2a953f2128b8d18a8373ac47da9f4f2",
+          "encoded": {
+            "transitions": 512,
+            "hits": 11,
+            "misses": 501,
+            "rank_sum": 31,
+            "raw_address_payload_bytes": 1536,
+            "bitmap_bytes": 64,
+            "token_bytes": 1514,
+            "payload_bytes": 1603,
+            "payload_savings_vs_raw_addresses": -67
+          },
+          "decoded": {
+            "transitions": 512,
+            "hits": 11,
+            "misses": 501,
+            "rank_sum": 31,
+            "bitmap_bytes": 64,
+            "token_bytes": 1514,
+            "payload_bytes": 1603
+          },
+          "rejections_pass": {
+            "tampered_model_hash": true,
+            "truncated_payload": true,
+            "wrong_perspective": true,
+            "wrong_orientation": true,
+            "wrong_position_axis": true
+          },
+          "exact_roundtrip": true,
+          "decoded_pcm_sha256": "b9545cd97b059480ef5d78ed74d5d8aac76bf10711446bc8e04c48ad4b295e6e"
+        }
+      ],
+      "aggregate": {
+        "transitions": 1024,
+        "hits": 25,
+        "misses": 999,
+        "raw_address_payload_bytes": 3072,
+        "bitmap_bytes": 128,
+        "token_bytes": 3022,
+        "payload_bytes": 3200,
+        "payload_savings_vs_raw_addresses": -128,
+        "hit_rate": {
+          "numerator": 25,
+          "denominator": 1024
+        },
+        "model_bytes": 18522,
+        "total_persisted_bytes": 21722,
+        "total_savings_vs_raw_addresses": -18650
+      },
+      "all_exact_roundtrips_pass": true,
+      "all_rejection_tests_pass": true
+    },
+    {
+      "perspective": "temporal_delta_pcm16",
+      "checkpoint": {
+        "numerator": 2,
+        "denominator": 8
+      },
+      "position_axis": "time",
+      "orientation": "forward_time",
+      "rows": [
+        {
+          "channel": 0,
+          "train_end": 1024,
+          "test_end": 1536,
+          "model_bytes": 5917,
+          "model_sha256": "fbd207b7819ec401a96368d7895526875ab089e29e924ddc2a7e4f13b4537305",
+          "payload_sha256": "5efbec195283c8f1eedf6c7e63d7d2a9230a0b4baaf41145da3dccd517d3a72d",
+          "encoded": {
+            "transitions": 512,
+            "hits": 50,
+            "misses": 462,
+            "rank_sum": 325,
+            "raw_address_payload_bytes": 1536,
+            "bitmap_bytes": 64,
+            "token_bytes": 1436,
+            "payload_bytes": 1525,
+            "payload_savings_vs_raw_addresses": 11
+          },
+          "decoded": {
+            "transitions": 512,
+            "hits": 50,
+            "misses": 462,
+            "rank_sum": 325,
+            "bitmap_bytes": 64,
+            "token_bytes": 1436,
+            "payload_bytes": 1525
+          },
+          "rejections_pass": {
+            "tampered_model_hash": true,
+            "truncated_payload": true,
+            "wrong_perspective": true,
+            "wrong_orientation": true,
+            "wrong_position_axis": true
+          },
+          "exact_roundtrip": true,
+          "decoded_pcm_sha256": "8b18b3fc82c44e0dd37c9ea702162d7b0ff432cb6a56600fdff5074949b3a812"
+        },
+        {
+          "channel": 1,
+          "train_end": 1024,
+          "test_end": 1536,
+          "model_bytes": 5517,
+          "model_sha256": "2e4d666cc878f10a30f40707dfd3372e6e87e52c90e836ad6b52260e0c53c002",
+          "payload_sha256": "9198490f5cda18aa36f8917313a763f7493a08434e6d71ace7a14af97084e5bd",
+          "encoded": {
+            "transitions": 512,
+            "hits": 77,
+            "misses": 435,
+            "rank_sum": 576,
+            "raw_address_payload_bytes": 1536,
+            "bitmap_bytes": 64,
+            "token_bytes": 1382,
+            "payload_bytes": 1471,
+            "payload_savings_vs_raw_addresses": 65
+          },
+          "decoded": {
+            "transitions": 512,
+            "hits": 77,
+            "misses": 435,
+            "rank_sum": 576,
+            "bitmap_bytes": 64,
+            "token_bytes": 1382,
+            "payload_bytes": 1471
+          },
+          "rejections_pass": {
+            "tampered_model_hash": true,
+            "truncated_payload": true,
+            "wrong_perspective": true,
+            "wrong_orientation": true,
+            "wrong_position_axis": true
+          },
+          "exact_roundtrip": true,
+          "decoded_pcm_sha256": "b9545cd97b059480ef5d78ed74d5d8aac76bf10711446bc8e04c48ad4b295e6e"
+        }
+      ],
+      "aggregate": {
+        "transitions": 1024,
+        "hits": 127,
+        "misses": 897,
+        "raw_address_payload_bytes": 3072,
+        "bitmap_bytes": 128,
+        "token_bytes": 2818,
+        "payload_bytes": 2996,
+        "payload_savings_vs_raw_addresses": 76,
+        "hit_rate": {
+          "numerator": 127,
+          "denominator": 1024
+        },
+        "model_bytes": 11434,
+        "total_persisted_bytes": 14430,
+        "total_savings_vs_raw_addresses": -11358
+      },
+      "all_exact_roundtrips_pass": true,
+      "all_rejection_tests_pass": true
+    },
+    {
+      "perspective": "absolute_pcm16",
+      "checkpoint": {
+        "numerator": 3,
+        "denominator": 8
+      },
+      "position_axis": "time",
+      "orientation": "forward_time",
+      "rows": [
+        {
+          "channel": 0,
+          "train_end": 1536,
+          "test_end": 2048,
+          "model_bytes": 13355,
+          "model_sha256": "1b3a04c8a7f0f1c66a1d483897cd9ee8c8dfcb35f298bd14aafd7299d3ca605c",
+          "payload_sha256": "331f72f1d8389ff7e3610680e826e91ea3365716899f4c8a6de223c340b69c41",
+          "encoded": {
+            "transitions": 512,
+            "hits": 9,
+            "misses": 503,
+            "rank_sum": 27,
+            "raw_address_payload_bytes": 1536,
+            "bitmap_bytes": 64,
+            "token_bytes": 1518,
+            "payload_bytes": 1607,
+            "payload_savings_vs_raw_addresses": -71
+          },
+          "decoded": {
+            "transitions": 512,
+            "hits": 9,
+            "misses": 503,
+            "rank_sum": 27,
+            "bitmap_bytes": 64,
+            "token_bytes": 1518,
+            "payload_bytes": 1607
+          },
+          "rejections_pass": {
+            "tampered_model_hash": true,
+            "truncated_payload": true,
+            "wrong_perspective": true,
+            "wrong_orientation": true,
+            "wrong_position_axis": true
+          },
+          "exact_roundtrip": true,
+          "decoded_pcm_sha256": "9251d9c5c1ae1444fd0685327d12c9a6c38619d594172dd2c85206c8b188c55d"
+        },
+        {
+          "channel": 1,
+          "train_end": 1536,
+          "test_end": 2048,
+          "model_bytes": 12993,
+          "model_sha256": "c75c4e3a60f8331cd4703d76d6c9634c1265b08ea12825e65039f0a36667f146",
+          "payload_sha256": "ae122f35a79a9be7f9e162422e6db331f44ae8d9492304e58940c65772c6e947",
+          "encoded": {
+            "transitions": 512,
+            "hits": 19,
+            "misses": 493,
+            "rank_sum": 70,
+            "raw_address_payload_bytes": 1536,
+            "bitmap_bytes": 64,
+            "token_bytes": 1498,
+            "payload_bytes": 1587,
+            "payload_savings_vs_raw_addresses": -51
+          },
+          "decoded": {
+            "transitions": 512,
+            "hits": 19,
+            "misses": 493,
+            "rank_sum": 70,
+            "bitmap_bytes": 64,
+            "token_bytes": 1498,
+            "payload_bytes": 1587
+          },
+          "rejections_pass": {
+            "tampered_model_hash": true,
+            "truncated_payload": true,
+            "wrong_perspective": true,
+            "wrong_orientation": true,
+            "wrong_position_axis": true
+          },
+          "exact_roundtrip": true,
+          "decoded_pcm_sha256": "5889135423b1c6e1b2b3a8ca71b745fdd969c6625aa7fb96fa5b1528cfa55abd"
+        }
+      ],
+      "aggregate": {
+        "transitions": 1024,
+        "hits": 28,
+        "misses": 996,
+        "raw_address_payload_bytes": 3072,
+        "bitmap_bytes": 128,
+        "token_bytes": 3016,
+        "payload_bytes": 3194,
+        "payload_savings_vs_raw_addresses": -122,
+        "hit_rate": {
+          "numerator": 28,
+          "denominator": 1024
+        },
+        "model_bytes": 26348,
+        "total_persisted_bytes": 29542,
+        "total_savings_vs_raw_addresses": -26470
+      },
+      "all_exact_roundtrips_pass": true,
+      "all_rejection_tests_pass": true
+    },
+    {
+      "perspective": "temporal_delta_pcm16",
+      "checkpoint": {
+        "numerator": 3,
+        "denominator": 8
+      },
+      "position_axis": "time",
+      "orientation": "forward_time",
+      "rows": [
+        {
+          "channel": 0,
+          "train_end": 1536,
+          "test_end": 2048,
+          "model_bytes": 8983,
+          "model_sha256": "09ae87efb33bbcf39265dc42d94ba76277df8b2821daf7ae03c8138ea67b6f99",
+          "payload_sha256": "6e55810992bb66996c1c285e58ef91f8c33ef8ee6f83bbb9659f95a8e4a565c1",
+          "encoded": {
+            "transitions": 512,
+            "hits": 74,
+            "misses": 438,
+            "rank_sum": 644,
+            "raw_address_payload_bytes": 1536,
+            "bitmap_bytes": 64,
+            "token_bytes": 1388,
+            "payload_bytes": 1477,
+            "payload_savings_vs_raw_addresses": 59
+          },
+          "decoded": {
+            "transitions": 512,
+            "hits": 74,
+            "misses": 438,
+            "rank_sum": 644,
+            "bitmap_bytes": 64,
+            "token_bytes": 1388,
+            "payload_bytes": 1477
+          },
+          "rejections_pass": {
+            "tampered_model_hash": true,
+            "truncated_payload": true,
+            "wrong_perspective": true,
+            "wrong_orientation": true,
+            "wrong_position_axis": true
+          },
+          "exact_roundtrip": true,
+          "decoded_pcm_sha256": "9251d9c5c1ae1444fd0685327d12c9a6c38619d594172dd2c85206c8b188c55d"
+        },
+        {
+          "channel": 1,
+          "train_end": 1536,
+          "test_end": 2048,
+          "model_bytes": 8189,
+          "model_sha256": "4d7eb92b83788e579ab623ec63d3ec72cbe861fe0cab68fe2eec1fad1dfd6529",
+          "payload_sha256": "7c155f117c5ad7f5491d2af6827dcf693d9f2a819af9442835f6188561b37b32",
+          "encoded": {
+            "transitions": 512,
+            "hits": 100,
+            "misses": 412,
+            "rank_sum": 851,
+            "raw_address_payload_bytes": 1536,
+            "bitmap_bytes": 64,
+            "token_bytes": 1336,
+            "payload_bytes": 1425,
+            "payload_savings_vs_raw_addresses": 111
+          },
+          "decoded": {
+            "transitions": 512,
+            "hits": 100,
+            "misses": 412,
+            "rank_sum": 851,
+            "bitmap_bytes": 64,
+            "token_bytes": 1336,
+            "payload_bytes": 1425
+          },
+          "rejections_pass": {
+            "tampered_model_hash": true,
+            "truncated_payload": true,
+            "wrong_perspective": true,
+            "wrong_orientation": true,
+            "wrong_position_axis": true
+          },
+          "exact_roundtrip": true,
+          "decoded_pcm_sha256": "5889135423b1c6e1b2b3a8ca71b745fdd969c6625aa7fb96fa5b1528cfa55abd"
+        }
+      ],
+      "aggregate": {
+        "transitions": 1024,
+        "hits": 174,
+        "misses": 850,
+        "raw_address_payload_bytes": 3072,
+        "bitmap_bytes": 128,
+        "token_bytes": 2724,
+        "payload_bytes": 2902,
+        "payload_savings_vs_raw_addresses": 170,
+        "hit_rate": {
+          "numerator": 174,
+          "denominator": 1024
+        },
+        "model_bytes": 17172,
+        "total_persisted_bytes": 20074,
+        "total_savings_vs_raw_addresses": -17002
+      },
+      "all_exact_roundtrips_pass": true,
+      "all_rejection_tests_pass": true
+    },
+    {
+      "perspective": "absolute_pcm16",
+      "checkpoint": {
+        "numerator": 4,
+        "denominator": 8
+      },
+      "position_axis": "time",
+      "orientation": "forward_time",
+      "rows": [
+        {
+          "channel": 0,
+          "train_end": 2048,
+          "test_end": 2560,
+          "model_bytes": 17383,
+          "model_sha256": "3623cba7eb5868a98b9b7f7941e010d47ccac1bdb111196c0b8975566806ef1e",
+          "payload_sha256": "719b673e189ce54ed07c21d6bd5640c9881d308cc7d76c5723881506a4688e3d",
+          "encoded": {
+            "transitions": 512,
+            "hits": 3,
+            "misses": 509,
+            "rank_sum": 9,
+            "raw_address_payload_bytes": 1536,
+            "bitmap_bytes": 64,
+            "token_bytes": 1530,
+            "payload_bytes": 1619,
+            "payload_savings_vs_raw_addresses": -83
+          },
+          "decoded": {
+            "transitions": 512,
+            "hits": 3,
+            "misses": 509,
+            "rank_sum": 9,
+            "bitmap_bytes": 64,
+            "token_bytes": 1530,
+            "payload_bytes": 1619
+          },
+          "rejections_pass": {
+            "tampered_model_hash": true,
+            "truncated_payload": true,
+            "wrong_perspective": true,
+            "wrong_orientation": true,
+            "wrong_position_axis": true
+          },
+          "exact_roundtrip": true,
+          "decoded_pcm_sha256": "0e8bdd7e9fe6b6a3fd76b71321235ffd66f06d474e4cb39e8ccf217dedc9274d"
+        },
+        {
+          "channel": 1,
+          "train_end": 2048,
+          "test_end": 2560,
+          "model_bytes": 17043,
+          "model_sha256": "b77c321cbf62a20f0b06442459104fcd8449d09805278539e55decc5b5081822",
+          "payload_sha256": "16a80351325e23d8ba967e79e9034d2af4f55de7b8676897a62d0042a18fa0c9",
+          "encoded": {
+            "transitions": 512,
+            "hits": 1,
+            "misses": 511,
+            "rank_sum": 4,
+            "raw_address_payload_bytes": 1536,
+            "bitmap_bytes": 64,
+            "token_bytes": 1534,
+            "payload_bytes": 1623,
+            "payload_savings_vs_raw_addresses": -87
+          },
+          "decoded": {
+            "transitions": 512,
+            "hits": 1,
+            "misses": 511,
+            "rank_sum": 4,
+            "bitmap_bytes": 64,
+            "token_bytes": 1534,
+            "payload_bytes": 1623
+          },
+          "rejections_pass": {
+            "tampered_model_hash": true,
+            "truncated_payload": true,
+            "wrong_perspective": true,
+            "wrong_orientation": true,
+            "wrong_position_axis": true
+          },
+          "exact_roundtrip": true,
+          "decoded_pcm_sha256": "b4f9046fe7b20f042adf913b5c40729a3fe80437607d9cb2897caab06a86e2b1"
+        }
+      ],
+      "aggregate": {
+        "transitions": 1024,
+        "hits": 4,
+        "misses": 1020,
+        "raw_address_payload_bytes": 3072,
+        "bitmap_bytes": 128,
+        "token_bytes": 3064,
+        "payload_bytes": 3242,
+        "payload_savings_vs_raw_addresses": -170,
+        "hit_rate": {
+          "numerator": 4,
+          "denominator": 1024
+        },
+        "model_bytes": 34426,
+        "total_persisted_bytes": 37668,
+        "total_savings_vs_raw_addresses": -34596
+      },
+      "all_exact_roundtrips_pass": true,
+      "all_rejection_tests_pass": true
+    },
+    {
+      "perspective": "temporal_delta_pcm16",
+      "checkpoint": {
+        "numerator": 4,
+        "denominator": 8
+      },
+      "position_axis": "time",
+      "orientation": "forward_time",
+      "rows": [
+        {
+          "channel": 0,
+          "train_end": 2048,
+          "test_end": 2560,
+          "model_bytes": 11733,
+          "model_sha256": "a21c947d8c5bfeec3de87373e70b91a5881e57d7981d2141b70d2f1d6321e73a",
+          "payload_sha256": "8c35c0d0e94c161a4cd2322b0ae5d01c7fb19d5122eb8c61dbf965d043f42fe1",
+          "encoded": {
+            "transitions": 512,
+            "hits": 63,
+            "misses": 449,
+            "rank_sum": 756,
+            "raw_address_payload_bytes": 1536,
+            "bitmap_bytes": 64,
+            "token_bytes": 1410,
+            "payload_bytes": 1499,
+            "payload_savings_vs_raw_addresses": 37
+          },
+          "decoded": {
+            "transitions": 512,
+            "hits": 63,
+            "misses": 449,
+            "rank_sum": 756,
+            "bitmap_bytes": 64,
+            "token_bytes": 1410,
+            "payload_bytes": 1499
+          },
+          "rejections_pass": {
+            "tampered_model_hash": true,
+            "truncated_payload": true,
+            "wrong_perspective": true,
+            "wrong_orientation": true,
+            "wrong_position_axis": true
+          },
+          "exact_roundtrip": true,
+          "decoded_pcm_sha256": "0e8bdd7e9fe6b6a3fd76b71321235ffd66f06d474e4cb39e8ccf217dedc9274d"
+        },
+        {
+          "channel": 1,
+          "train_end": 2048,
+          "test_end": 2560,
+          "model_bytes": 10855,
+          "model_sha256": "d2dc4b3d4b89c2bf29499d61f598704b86596fdc425029b8a553520dea275be9",
+          "payload_sha256": "e6460be678901b1be68c51756064570d0dd2bfbb1254b859929adacfdb82b8f1",
+          "encoded": {
+            "transitions": 512,
+            "hits": 79,
+            "misses": 433,
+            "rank_sum": 834,
+            "raw_address_payload_bytes": 1536,
+            "bitmap_bytes": 64,
+            "token_bytes": 1378,
+            "payload_bytes": 1467,
+            "payload_savings_vs_raw_addresses": 69
+          },
+          "decoded": {
+            "transitions": 512,
+            "hits": 79,
+            "misses": 433,
+            "rank_sum": 834,
+            "bitmap_bytes": 64,
+            "token_bytes": 1378,
+            "payload_bytes": 1467
+          },
+          "rejections_pass": {
+            "tampered_model_hash": true,
+            "truncated_payload": true,
+            "wrong_perspective": true,
+            "wrong_orientation": true,
+            "wrong_position_axis": true
+          },
+          "exact_roundtrip": true,
+          "decoded_pcm_sha256": "b4f9046fe7b20f042adf913b5c40729a3fe80437607d9cb2897caab06a86e2b1"
+        }
+      ],
+      "aggregate": {
+        "transitions": 1024,
+        "hits": 142,
+        "misses": 882,
+        "raw_address_payload_bytes": 3072,
+        "bitmap_bytes": 128,
+        "token_bytes": 2788,
+        "payload_bytes": 2966,
+        "payload_savings_vs_raw_addresses": 106,
+        "hit_rate": {
+          "numerator": 142,
+          "denominator": 1024
+        },
+        "model_bytes": 22588,
+        "total_persisted_bytes": 25554,
+        "total_savings_vs_raw_addresses": -22482
+      },
+      "all_exact_roundtrips_pass": true,
+      "all_rejection_tests_pass": true
+    },
+    {
+      "perspective": "absolute_pcm16",
+      "checkpoint": {
+        "numerator": 5,
+        "denominator": 8
+      },
+      "position_axis": "time",
+      "orientation": "forward_time",
+      "rows": [
+        {
+          "channel": 0,
+          "train_end": 2560,
+          "test_end": 3072,
+          "model_bytes": 23125,
+          "model_sha256": "503c9a305bfbe28e27cfa3c294b679394efa4e7fc7a52fd72415a48be6bd399a",
+          "payload_sha256": "d9fe88cb0583b967cf41d1e84e4078b849c99007aca17e076f4a96bbaa2b0662",
+          "encoded": {
+            "transitions": 512,
+            "hits": 0,
+            "misses": 512,
+            "rank_sum": 0,
+            "raw_address_payload_bytes": 1536,
+            "bitmap_bytes": 64,
+            "token_bytes": 1536,
+            "payload_bytes": 1625,
+            "payload_savings_vs_raw_addresses": -89
+          },
+          "decoded": {
+            "transitions": 512,
+            "hits": 0,
+            "misses": 512,
+            "rank_sum": 0,
+            "bitmap_bytes": 64,
+            "token_bytes": 1536,
+            "payload_bytes": 1625
+          },
+          "rejections_pass": {
+            "tampered_model_hash": true,
+            "truncated_payload": true,
+            "wrong_perspective": true,
+            "wrong_orientation": true,
+            "wrong_position_axis": true
+          },
+          "exact_roundtrip": true,
+          "decoded_pcm_sha256": "e1fee67c70587cb40f4876466f67f2fbfef38fae9e54825afed14721daea6d86"
+        },
+        {
+          "channel": 1,
+          "train_end": 2560,
+          "test_end": 3072,
+          "model_bytes": 22721,
+          "model_sha256": "1ffe72394999b74ef1665cc54f6320611d732c0c414f139d86a36ba4c7e4585b",
+          "payload_sha256": "42b8e2708bc37e58f133dfc7306774d0a47a37beec9ad33a81b7d267f172b4b5",
+          "encoded": {
+            "transitions": 512,
+            "hits": 0,
+            "misses": 512,
+            "rank_sum": 0,
+            "raw_address_payload_bytes": 1536,
+            "bitmap_bytes": 64,
+            "token_bytes": 1536,
+            "payload_bytes": 1625,
+            "payload_savings_vs_raw_addresses": -89
+          },
+          "decoded": {
+            "transitions": 512,
+            "hits": 0,
+            "misses": 512,
+            "rank_sum": 0,
+            "bitmap_bytes": 64,
+            "token_bytes": 1536,
+            "payload_bytes": 1625
+          },
+          "rejections_pass": {
+            "tampered_model_hash": true,
+            "truncated_payload": true,
+            "wrong_perspective": true,
+            "wrong_orientation": true,
+            "wrong_position_axis": true
+          },
+          "exact_roundtrip": true,
+          "decoded_pcm_sha256": "43d9576431232f6b75061ddbd529f0b2721d3e4bb52a1118d3669656dd594d61"
+        }
+      ],
+      "aggregate": {
+        "transitions": 1024,
+        "hits": 0,
+        "misses": 1024,
+        "raw_address_payload_bytes": 3072,
+        "bitmap_bytes": 128,
+        "token_bytes": 3072,
+        "payload_bytes": 3250,
+        "payload_savings_vs_raw_addresses": -178,
+        "hit_rate": {
+          "numerator": 0,
+          "denominator": 1024
+        },
+        "model_bytes": 45846,
+        "total_persisted_bytes": 49096,
+        "total_savings_vs_raw_addresses": -46024
+      },
+      "all_exact_roundtrips_pass": true,
+      "all_rejection_tests_pass": true
+    },
+    {
+      "perspective": "temporal_delta_pcm16",
+      "checkpoint": {
+        "numerator": 5,
+        "denominator": 8
+      },
+      "position_axis": "time",
+      "orientation": "forward_time",
+      "rows": [
+        {
+          "channel": 0,
+          "train_end": 2560,
+          "test_end": 3072,
+          "model_bytes": 14941,
+          "model_sha256": "47379d5940133867ee5f4ed8e56408d1dc66b8dd2d1af8f598631c7559df9563",
+          "payload_sha256": "c96a11e7166a0e405dcac2806a9d282f99793986c88bdb018f70b5b53175e23d",
+          "encoded": {
+            "transitions": 512,
+            "hits": 37,
+            "misses": 475,
+            "rank_sum": 440,
+            "raw_address_payload_bytes": 1536,
+            "bitmap_bytes": 64,
+            "token_bytes": 1462,
+            "payload_bytes": 1551,
+            "payload_savings_vs_raw_addresses": -15
+          },
+          "decoded": {
+            "transitions": 512,
+            "hits": 37,
+            "misses": 475,
+            "rank_sum": 440,
+            "bitmap_bytes": 64,
+            "token_bytes": 1462,
+            "payload_bytes": 1551
+          },
+          "rejections_pass": {
+            "tampered_model_hash": true,
+            "truncated_payload": true,
+            "wrong_perspective": true,
+            "wrong_orientation": true,
+            "wrong_position_axis": true
+          },
+          "exact_roundtrip": true,
+          "decoded_pcm_sha256": "e1fee67c70587cb40f4876466f67f2fbfef38fae9e54825afed14721daea6d86"
+        },
+        {
+          "channel": 1,
+          "train_end": 2560,
+          "test_end": 3072,
+          "model_bytes": 13845,
+          "model_sha256": "471f17cd8d39a96c5eba111736a24239ed9626e9f07a467eff6ffd74ceea4a0d",
+          "payload_sha256": "e499b23ecc28f424dd27e083c064c8755b77b02a1843dd983037254f7ec76d18",
+          "encoded": {
+            "transitions": 512,
+            "hits": 64,
+            "misses": 448,
+            "rank_sum": 804,
+            "raw_address_payload_bytes": 1536,
+            "bitmap_bytes": 64,
+            "token_bytes": 1408,
+            "payload_bytes": 1497,
+            "payload_savings_vs_raw_addresses": 39
+          },
+          "decoded": {
+            "transitions": 512,
+            "hits": 64,
+            "misses": 448,
+            "rank_sum": 804,
+            "bitmap_bytes": 64,
+            "token_bytes": 1408,
+            "payload_bytes": 1497
+          },
+          "rejections_pass": {
+            "tampered_model_hash": true,
+            "truncated_payload": true,
+            "wrong_perspective": true,
+            "wrong_orientation": true,
+            "wrong_position_axis": true
+          },
+          "exact_roundtrip": true,
+          "decoded_pcm_sha256": "43d9576431232f6b75061ddbd529f0b2721d3e4bb52a1118d3669656dd594d61"
+        }
+      ],
+      "aggregate": {
+        "transitions": 1024,
+        "hits": 101,
+        "misses": 923,
+        "raw_address_payload_bytes": 3072,
+        "bitmap_bytes": 128,
+        "token_bytes": 2870,
+        "payload_bytes": 3048,
+        "payload_savings_vs_raw_addresses": 24,
+        "hit_rate": {
+          "numerator": 101,
+          "denominator": 1024
+        },
+        "model_bytes": 28786,
+        "total_persisted_bytes": 31834,
+        "total_savings_vs_raw_addresses": -28762
+      },
+      "all_exact_roundtrips_pass": true,
+      "all_rejection_tests_pass": true
+    },
+    {
+      "perspective": "absolute_pcm16",
+      "checkpoint": {
+        "numerator": 6,
+        "denominator": 8
+      },
+      "position_axis": "time",
+      "orientation": "forward_time",
+      "rows": [
+        {
+          "channel": 0,
+          "train_end": 3072,
+          "test_end": 3584,
+          "model_bytes": 29791,
+          "model_sha256": "daf6b22cb1cb06b3aa2ea8a77bf37bac9699773c7aab0a49a73266b94de2f408",
+          "payload_sha256": "e5a73d97f818c49a6da0c64e799aa77c04c31c214ebe798f1b798122a0e07c60",
+          "encoded": {
+            "transitions": 512,
+            "hits": 0,
+            "misses": 512,
+            "rank_sum": 0,
+            "raw_address_payload_bytes": 1536,
+            "bitmap_bytes": 64,
+            "token_bytes": 1536,
+            "payload_bytes": 1625,
+            "payload_savings_vs_raw_addresses": -89
+          },
+          "decoded": {
+            "transitions": 512,
+            "hits": 0,
+            "misses": 512,
+            "rank_sum": 0,
+            "bitmap_bytes": 64,
+            "token_bytes": 1536,
+            "payload_bytes": 1625
+          },
+          "rejections_pass": {
+            "tampered_model_hash": true,
+            "truncated_payload": true,
+            "wrong_perspective": true,
+            "wrong_orientation": true,
+            "wrong_position_axis": true
+          },
+          "exact_roundtrip": true,
+          "decoded_pcm_sha256": "325c7ffa5d2a8ca415d093526d8c0eb1828f14389bd525cff417d12354454577"
+        },
+        {
+          "channel": 1,
+          "train_end": 3072,
+          "test_end": 3584,
+          "model_bytes": 28983,
+          "model_sha256": "ddd75e280be17c486765726f5d9f52d4741f2b797bf71514f340eda860e94079",
+          "payload_sha256": "cbad3bfb46dd6adb9aa4daeca6a6fad7dd83936482fef7b517741e9d7307b1d5",
+          "encoded": {
+            "transitions": 512,
+            "hits": 0,
+            "misses": 512,
+            "rank_sum": 0,
+            "raw_address_payload_bytes": 1536,
+            "bitmap_bytes": 64,
+            "token_bytes": 1536,
+            "payload_bytes": 1625,
+            "payload_savings_vs_raw_addresses": -89
+          },
+          "decoded": {
+            "transitions": 512,
+            "hits": 0,
+            "misses": 512,
+            "rank_sum": 0,
+            "bitmap_bytes": 64,
+            "token_bytes": 1536,
+            "payload_bytes": 1625
+          },
+          "rejections_pass": {
+            "tampered_model_hash": true,
+            "truncated_payload": true,
+            "wrong_perspective": true,
+            "wrong_orientation": true,
+            "wrong_position_axis": true
+          },
+          "exact_roundtrip": true,
+          "decoded_pcm_sha256": "4237d938e751e83959f6ab68208b8a4c68fcc90a2fe73ad95eb796205e8e7dc7"
+        }
+      ],
+      "aggregate": {
+        "transitions": 1024,
+        "hits": 0,
+        "misses": 1024,
+        "raw_address_payload_bytes": 3072,
+        "bitmap_bytes": 128,
+        "token_bytes": 3072,
+        "payload_bytes": 3250,
+        "payload_savings_vs_raw_addresses": -178,
+        "hit_rate": {
+          "numerator": 0,
+          "denominator": 1024
+        },
+        "model_bytes": 58774,
+        "total_persisted_bytes": 62024,
+        "total_savings_vs_raw_addresses": -58952
+      },
+      "all_exact_roundtrips_pass": true,
+      "all_rejection_tests_pass": true
+    },
+    {
+      "perspective": "temporal_delta_pcm16",
+      "checkpoint": {
+        "numerator": 6,
+        "denominator": 8
+      },
+      "position_axis": "time",
+      "orientation": "forward_time",
+      "rows": [
+        {
+          "channel": 0,
+          "train_end": 3072,
+          "test_end": 3584,
+          "model_bytes": 19045,
+          "model_sha256": "76cbb324fd543d4cf37eb0911d6ace7cbc5c8dd1fb63967db1b09442b8f12f1e",
+          "payload_sha256": "c5a5da0ef9f17e48332d1d40411fa3210518995e9cabbfbf58daac25bfcd5e51",
+          "encoded": {
+            "transitions": 512,
+            "hits": 37,
+            "misses": 475,
+            "rank_sum": 518,
+            "raw_address_payload_bytes": 1536,
+            "bitmap_bytes": 64,
+            "token_bytes": 1462,
+            "payload_bytes": 1551,
+            "payload_savings_vs_raw_addresses": -15
+          },
+          "decoded": {
+            "transitions": 512,
+            "hits": 37,
+            "misses": 475,
+            "rank_sum": 518,
+            "bitmap_bytes": 64,
+            "token_bytes": 1462,
+            "payload_bytes": 1551
+          },
+          "rejections_pass": {
+            "tampered_model_hash": true,
+            "truncated_payload": true,
+            "wrong_perspective": true,
+            "wrong_orientation": true,
+            "wrong_position_axis": true
+          },
+          "exact_roundtrip": true,
+          "decoded_pcm_sha256": "325c7ffa5d2a8ca415d093526d8c0eb1828f14389bd525cff417d12354454577"
+        },
+        {
+          "channel": 1,
+          "train_end": 3072,
+          "test_end": 3584,
+          "model_bytes": 17251,
+          "model_sha256": "b35a991f6e6b6561c72f721ad824fbd5648a8d1d14a00d4a5c10b79ef1d5038e",
+          "payload_sha256": "f4c8311deb16bcb79538c2797067e9f23cfb3faff606364f2ee21373aeedeff6",
+          "encoded": {
+            "transitions": 512,
+            "hits": 41,
+            "misses": 471,
+            "rank_sum": 424,
+            "raw_address_payload_bytes": 1536,
+            "bitmap_bytes": 64,
+            "token_bytes": 1454,
+            "payload_bytes": 1543,
+            "payload_savings_vs_raw_addresses": -7
+          },
+          "decoded": {
+            "transitions": 512,
+            "hits": 41,
+            "misses": 471,
+            "rank_sum": 424,
+            "bitmap_bytes": 64,
+            "token_bytes": 1454,
+            "payload_bytes": 1543
+          },
+          "rejections_pass": {
+            "tampered_model_hash": true,
+            "truncated_payload": true,
+            "wrong_perspective": true,
+            "wrong_orientation": true,
+            "wrong_position_axis": true
+          },
+          "exact_roundtrip": true,
+          "decoded_pcm_sha256": "4237d938e751e83959f6ab68208b8a4c68fcc90a2fe73ad95eb796205e8e7dc7"
+        }
+      ],
+      "aggregate": {
+        "transitions": 1024,
+        "hits": 78,
+        "misses": 946,
+        "raw_address_payload_bytes": 3072,
+        "bitmap_bytes": 128,
+        "token_bytes": 2916,
+        "payload_bytes": 3094,
+        "payload_savings_vs_raw_addresses": -22,
+        "hit_rate": {
+          "numerator": 78,
+          "denominator": 1024
+        },
+        "model_bytes": 36296,
+        "total_persisted_bytes": 39390,
+        "total_savings_vs_raw_addresses": -36318
+      },
+      "all_exact_roundtrips_pass": true,
+      "all_rejection_tests_pass": true
+    },
+    {
+      "perspective": "absolute_pcm16",
+      "checkpoint": {
+        "numerator": 7,
+        "denominator": 8
+      },
+      "position_axis": "time",
+      "orientation": "forward_time",
+      "rows": [
+        {
+          "channel": 0,
+          "train_end": 3584,
+          "test_end": 4096,
+          "model_bytes": 36323,
+          "model_sha256": "3b42d4544ca20b8ce3d871bb538d1a8333df21d115b17e1db90d5294f971598f",
+          "payload_sha256": "a8ec37ea90ae00e77892c106acb57305cf427dc3b4bd41d089d70e202fc37be4",
+          "encoded": {
+            "transitions": 512,
+            "hits": 0,
+            "misses": 512,
+            "rank_sum": 0,
+            "raw_address_payload_bytes": 1536,
+            "bitmap_bytes": 64,
+            "token_bytes": 1536,
+            "payload_bytes": 1625,
+            "payload_savings_vs_raw_addresses": -89
+          },
+          "decoded": {
+            "transitions": 512,
+            "hits": 0,
+            "misses": 512,
+            "rank_sum": 0,
+            "bitmap_bytes": 64,
+            "token_bytes": 1536,
+            "payload_bytes": 1625
+          },
+          "rejections_pass": {
+            "tampered_model_hash": true,
+            "truncated_payload": true,
+            "wrong_perspective": true,
+            "wrong_orientation": true,
+            "wrong_position_axis": true
+          },
+          "exact_roundtrip": true,
+          "decoded_pcm_sha256": "36396580848f3f0775b88bc416ad3e663342c6996f79daaf457d085d1e3f17e8"
+        },
+        {
+          "channel": 1,
+          "train_end": 3584,
+          "test_end": 4096,
+          "model_bytes": 35329,
+          "model_sha256": "d0a513ef12edf168359fdd65626ed357d14013339a2731e73e22c0c506f8ff01",
+          "payload_sha256": "3d770db5ac9ba88d567a6ac352292df401744f4fa6b887a918bf9469c2938c96",
+          "encoded": {
+            "transitions": 512,
+            "hits": 1,
+            "misses": 511,
+            "rank_sum": 1,
+            "raw_address_payload_bytes": 1536,
+            "bitmap_bytes": 64,
+            "token_bytes": 1534,
+            "payload_bytes": 1623,
+            "payload_savings_vs_raw_addresses": -87
+          },
+          "decoded": {
+            "transitions": 512,
+            "hits": 1,
+            "misses": 511,
+            "rank_sum": 1,
+            "bitmap_bytes": 64,
+            "token_bytes": 1534,
+            "payload_bytes": 1623
+          },
+          "rejections_pass": {
+            "tampered_model_hash": true,
+            "truncated_payload": true,
+            "wrong_perspective": true,
+            "wrong_orientation": true,
+            "wrong_position_axis": true
+          },
+          "exact_roundtrip": true,
+          "decoded_pcm_sha256": "78bcd05faed715f609b068b1326b52de4f3973a9f49eafe5b0a5a6765ec941a5"
+        }
+      ],
+      "aggregate": {
+        "transitions": 1024,
+        "hits": 1,
+        "misses": 1023,
+        "raw_address_payload_bytes": 3072,
+        "bitmap_bytes": 128,
+        "token_bytes": 3070,
+        "payload_bytes": 3248,
+        "payload_savings_vs_raw_addresses": -176,
+        "hit_rate": {
+          "numerator": 1,
+          "denominator": 1024
+        },
+        "model_bytes": 71652,
+        "total_persisted_bytes": 74900,
+        "total_savings_vs_raw_addresses": -71828
+      },
+      "all_exact_roundtrips_pass": true,
+      "all_rejection_tests_pass": true
+    },
+    {
+      "perspective": "temporal_delta_pcm16",
+      "checkpoint": {
+        "numerator": 7,
+        "denominator": 8
+      },
+      "position_axis": "time",
+      "orientation": "forward_time",
+      "rows": [
+        {
+          "channel": 0,
+          "train_end": 3584,
+          "test_end": 4096,
+          "model_bytes": 22309,
+          "model_sha256": "5048d5c5bd1631f077f2e3f3fcabc6b9e9eecbee01b13880e228814dae99658f",
+          "payload_sha256": "58196839f5e9deab58a6bd9eab9f25a23838d66219e6c4e45b6059f41d049ad1",
+          "encoded": {
+            "transitions": 512,
+            "hits": 26,
+            "misses": 486,
+            "rank_sum": 298,
+            "raw_address_payload_bytes": 1536,
+            "bitmap_bytes": 64,
+            "token_bytes": 1484,
+            "payload_bytes": 1573,
+            "payload_savings_vs_raw_addresses": -37
+          },
+          "decoded": {
+            "transitions": 512,
+            "hits": 26,
+            "misses": 486,
+            "rank_sum": 298,
+            "bitmap_bytes": 64,
+            "token_bytes": 1484,
+            "payload_bytes": 1573
+          },
+          "rejections_pass": {
+            "tampered_model_hash": true,
+            "truncated_payload": true,
+            "wrong_perspective": true,
+            "wrong_orientation": true,
+            "wrong_position_axis": true
+          },
+          "exact_roundtrip": true,
+          "decoded_pcm_sha256": "36396580848f3f0775b88bc416ad3e663342c6996f79daaf457d085d1e3f17e8"
+        },
+        {
+          "channel": 1,
+          "train_end": 3584,
+          "test_end": 4096,
+          "model_bytes": 20625,
+          "model_sha256": "f20b0c427aeb950e115326d84db40de51ddc0741ce82ca217df02c449b65df7e",
+          "payload_sha256": "4688b596328683c7a0ee3b24f85580d62ba169fffa2f1ebf0b4d888741a63c26",
+          "encoded": {
+            "transitions": 512,
+            "hits": 37,
+            "misses": 475,
+            "rank_sum": 459,
+            "raw_address_payload_bytes": 1536,
+            "bitmap_bytes": 64,
+            "token_bytes": 1462,
+            "payload_bytes": 1551,
+            "payload_savings_vs_raw_addresses": -15
+          },
+          "decoded": {
+            "transitions": 512,
+            "hits": 37,
+            "misses": 475,
+            "rank_sum": 459,
+            "bitmap_bytes": 64,
+            "token_bytes": 1462,
+            "payload_bytes": 1551
+          },
+          "rejections_pass": {
+            "tampered_model_hash": true,
+            "truncated_payload": true,
+            "wrong_perspective": true,
+            "wrong_orientation": true,
+            "wrong_position_axis": true
+          },
+          "exact_roundtrip": true,
+          "decoded_pcm_sha256": "78bcd05faed715f609b068b1326b52de4f3973a9f49eafe5b0a5a6765ec941a5"
+        }
+      ],
+      "aggregate": {
+        "transitions": 1024,
+        "hits": 63,
+        "misses": 961,
+        "raw_address_payload_bytes": 3072,
+        "bitmap_bytes": 128,
+        "token_bytes": 2946,
+        "payload_bytes": 3124,
+        "payload_savings_vs_raw_addresses": -52,
+        "hit_rate": {
+          "numerator": 63,
+          "denominator": 1024
+        },
+        "model_bytes": 42934,
+        "total_persisted_bytes": 46058,
+        "total_savings_vs_raw_addresses": -42986
+      },
+      "all_exact_roundtrips_pass": true,
+      "all_rejection_tests_pass": true
+    }
+  ],
+  "all_exact_roundtrips_pass": true,
+  "all_rejection_tests_pass": true,
+  "production_change": false,
+  "elapsed_seconds": 0.1969121980073396,
+  "max_rss_kib": 22280,
+  "all_checks_pass": true
+}

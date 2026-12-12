@@ -190,3 +190,15 @@ A read perspective is accepted only when it is declared, reversible, boundary-pr
 The full audio run showed a real broader path: at the final rolling block, temporal deltas improved relation hits from 826/75,000 to 23,062/75,000 and global-frequency hits from 911/75,000 to 30,105/75,000. Bitmap-framed payload deltas versus raw were +36,748 and +50,834 bytes for relation and global frequency, respectively, before model metadata. The puzzle gap perspective remained relation-zero and payload-negative. The audio result belongs to the delta representation and is not a universal RGB claim.
 
 The next phase is exact persisted-model encode/decode replay for the audio delta view, keeping absolute PCM as the ablation.
+
+## Step 42: persisted-model audio replay
+
+Step 42 is implemented in `scripts/tct_phase5_step42_persisted_audio_replay.py`. The pilot result is `working/phase5_step42_persisted_audio_replay_pilot.json`, SHA-256 `a9bbcb384bf94cc2b84e6d6119fa4d5147090ba8a94f2eab1bcb9786008766bf`. The full result is `working/phase5_step42_persisted_audio_replay.json`, SHA-256 `0489fcf3ebbd98b1701d0df56efea204fdbafa4c49f74d771f4af8b6dd8d14f6`.
+
+This is the first actual persisted wire replay for the broader audio path. The model is strict channel-local state serialized canonically, hashed, reloaded, and used by a decoder. The payload uses a complete bitmap-framed contract: one miss bit per transition, one rank byte for each hit, and one three-byte RGB address for each literal miss. The decoder validates model hash, stream boundary, channel, perspective, position, orientation, address range, rank range, and payload length.
+
+The absolute PCM16 view is the control. The temporal-delta view stores the first PCM16 sample absolutely and subsequent exact sample differences. Both views reconstructed every tested PCM16 sample exactly over real stereo audio, across seven checkpoints and both channels. Pilot and full rejection tests also passed.
+
+At the final block, temporal deltas achieved 23,062/75,000 relation hits and saved 36,698 payload bytes before model metadata. The absolute control achieved 826/75,000 hits and lost 7,774 payload bytes. Exact model metadata changed the result: temporal deltas used 2,509,930 model bytes and were 2,473,232 bytes above raw total storage; absolute addressing used 3,939,351 model bytes and was 3,947,125 bytes above raw. Thus Step 42 validates exact persisted interoperability and confirms a substantial relative improvement, but does not justify a storage promotion.
+
+Position and orientation are declared as `time` and `forward_time`. The broader perspective idea is supported, but any rotation, reversal, or other adjustment must be an explicit invertible transform included in the persisted identity rather than an implicit reinterpretation.

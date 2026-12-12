@@ -492,3 +492,15 @@ The audio delta perspective uses an absolute first PCM16 sample and exact subseq
 The puzzle gap perspective uses a sorted exact gap codebook and preserves row boundaries. It remained relation-zero and improved global hits only from 1/4,284 to 6/4,284; both original and gap payloads remained negative. This is an informative control against arbitrary perspective promotion.
 
 This is not yet a production or persisted audio codec. The result supports a representation-dependent audio path, not a universal RGB claim. The next phase is exact model/payload encode/decode replay for the successful audio delta view, with absolute PCM as the ablation.
+
+### 42. Persisted-model encoder/decoder replay for temporal-delta audio — completed; exact replay, no promotion
+
+Step 42 is implemented in `scripts/tct_phase5_step42_persisted_audio_replay.py`. The pilot artifact is `working/phase5_step42_persisted_audio_replay_pilot.json`, SHA-256 `a9bbcb384bf94cc2b84e6d6119fa4d5147090ba8a94f2eab1bcb9786008766bf`; the full artifact is `working/phase5_step42_persisted_audio_replay.json`, SHA-256 `0489fcf3ebbd98b1701d0df56efea204fdbafa4c49f74d771f4af8b6dd8d14f6`.
+
+The replay freezes a strict channel-local model, serializes it as a canonical JSON body with binary magic and length prefix, hashes and reloads it, then encodes a wire payload using the exact Step 40 bitmap contract: one miss bit per transition, one zero-based rank byte for a hit, and one three-byte literal address for a miss. The payload also carries stream position, training boundary, previous address, PCM predecessor state, channel, and perspective identity.
+
+Both absolute PCM16 addressing and temporal-delta addressing were replayed over real stereo PCM16 audio, first 4,096 frames in the pilot and first 300,000 frames in the full run, at every rolling checkpoint. Exact decoded PCM16 samples matched the source for every channel, view, and checkpoint. Rejection tests passed for tampered model hashes, truncated payloads, wrong perspective, wrong orientation, and wrong position axis. The run completed with `production_change=false` in 17.67 seconds and peak RSS 112,768 KiB.
+
+At the final 7/8 block over 75,000 transitions, absolute addressing had 826 relation hits and a payload delta of -7,774 bytes; temporal deltas had 23,062 relation hits and a payload-only delta of +36,698 bytes. However, strict persisted model metadata was 3,939,351 bytes for absolute addressing and 2,509,930 bytes for temporal deltas. Including the persisted model, total deltas were -3,947,125 and -2,473,232 bytes respectively. Therefore the temporal-delta wire replay is exact and materially better than the control, but it is not yet a storage promotion.
+
+The position/orientation observation is now explicit in the contract: this experiment uses the `time` position axis and `forward_time` orientation. A future rotation, reversal, or other perspective-to-data adjustment must be a declared invertible transform and must change the model/payload identity; it cannot be silently applied.
