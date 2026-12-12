@@ -187,6 +187,44 @@ as everything else: only the open phase is state.
 
 ---
 
+## Phase 215 — a spatially oriented read, and the ties measured
+
+§13 proved the lists complete but said nothing about where the words lie, and
+it read a tie as a weaker state of the certificate. This round makes the read
+literal and measures the ties. Study: [`RGB_STUDY.md`](studies/RGB_STUDY.md)
+§14; instrument `reasoning/spatial_read.py` (`tools spatial-read`).
+
+* **The tie set, found through the same cut.**
+  `certificate.Bucketed.at_distance` walks the cells in bound order and stops
+  past the distance, so it returns every point at exactly that distance and
+  measures nothing past it. 200 words checked against a full scan: 0
+  mismatches.
+* **Four readings of the end of a list**, declared before the measurement:
+  `no_tie`, `shared_point` (two words on one point), `shell` (every tied point
+  inside the ball) and `cross_over` (two tied points farther from each other
+  than from the word).
+* **The census.** All 19,377 words at cell width 4: `no_tie` 6,168 (31.8%),
+  `shared_point` 10,703 (55.2%), `shell` 927 (4.8%), `cross_over` 1,579
+  (8.1%). So 81% of the tied ends are one point with several names, and 63% of
+  the distance ties are crossings, not near misses. The widest cross-over pair
+  is 37,632 squared.
+* **The weaker state is mostly a safe overstatement.** 1,194 of the 10,860
+  `certified_complete` words (11.0%) hold a point at exactly their cutoff that
+  the list does not carry, and 734 of those are cross-overs. For the other 89%
+  no unmeasured point ties at all.
+* **The answer says where it stands.** The reading now names the place of the
+  word's coordinates against the middle, the bearing to the nearest word along
+  named coordinates, and the end of the list: `address of seven` reads *"...it
+  lies 373 from that middle squared, with 4 coordinates raised and 18 lowered
+  (highest 'the _' at 8...); the nearest word 'ten' lies 3408 away on the
+  lattice, reached along '_ to' +36..."*.
+* **Prepared for the next round.** The owner notes that real images and audio
+  can be fetched and that the submission CSV sits in
+  `source_material/ToDo/squares_in_squares/`, so the item's own tested stage
+  (U4) is no longer blocked by data it does not ship.
+
+---
+
 ## Phase 214 — the whole address book, certified, and what a narrower cell costs
 
 Phase 213 sampled 97 words. This round certifies all 19,375 words of the book

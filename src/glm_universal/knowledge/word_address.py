@@ -16,6 +16,10 @@ the exact lift as a :class:`~fractions.Fraction`.  A word against itself is 12.
 Nothing samples and nothing is a float; the control permutation is the
 project's deterministic null model.
 
+*Last altered 12 December 2026 (Phase 215: :func:`coordinate_names` -- the
+coordinate names are one definition, read by the spatially oriented reading of
+`studies/RGB_STUDY.md` §14 as well).*
+
 *Last altered 12 December 2026 (Phase 212: :func:`nearest_certified` -- the
 nearest list carries a completeness certificate, `studies/RGB_STUDY.md` §11).*
 """
@@ -113,6 +117,20 @@ def vector(model: mdl.Model, word: str, anchor_words: Sequence[str],
         right = tuple(_bigram_coordinate(model, word, a, word, a) for a in anchor_words)
         return left + right
     return tuple(coordinate(model, word, a) for a in anchor_words)
+
+
+def coordinate_names(anchor_words: Sequence[str], scheme: str = "window"
+                     ) -> Tuple[str, ...]:
+    """The name of each coordinate, one definition for every reader (D21).
+
+    A word in the ``window`` scheme is read against each anchor alone; in the
+    ``positional`` scheme each anchor is read twice, as the token before the
+    word (``'the _'``) and the token after it (``'_ of'``).
+    """
+    if scheme == "positional":
+        return (tuple(f"{a} _" for a in anchor_words)
+                + tuple(f"_ {a}" for a in anchor_words))
+    return tuple(anchor_words)
 
 
 # ---------------------------------------------------------------------------
@@ -274,8 +292,7 @@ def locate(word: str, knowledge: Optional[mdl.Knowledge] = None,
             f"set, so it has no coordinates")}
     index = _index(book["addresses"], knowledge.model.unigram)
     v = book["vectors"][word]
-    names = (tuple(f"{a} _" for a in book["anchors"]) + tuple(f"_ {a}" for a in book["anchors"])
-             if scheme == "positional" else book["anchors"])
+    names = coordinate_names(book["anchors"], scheme)
     certified = nearest_certified(word, book["addresses"], index)
     return {"ok": True, "word": word, "scheme": scheme, "address": book["addresses"][word],
             "coordinates": dict(zip(names, v)),

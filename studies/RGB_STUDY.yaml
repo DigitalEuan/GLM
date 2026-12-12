@@ -25,6 +25,7 @@ file_refs:
   - reasoning/lean_address.py
   - reasoning/nearest_address.py
   - reasoning/rgb_space.py
+  - reasoning/spatial_read.py
   - reasoning/word_certificate_study.py
   - tools.py
   lean: []
@@ -34,6 +35,7 @@ file_refs:
   prose: RGB_STUDY.md
   test:
   - test_rgb_space.py
+  - test_spatial_read.py
   - test_word_address.py
   wheel: []
 follow_ups: []
@@ -57,6 +59,10 @@ marks:
   - U2
   - U3
   - U4
+  - V1
+  - V2
+  - V3
+  - V4
   met:
   - U1
   - U2

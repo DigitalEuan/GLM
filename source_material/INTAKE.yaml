@@ -7454,7 +7454,12 @@ items:
     digest-equal, 64 of 64 certificates are tie-complete with 0 mismatches, and the RGB-nearest
     neighbours of 3,372 of 4,096 codewords sit at the code''s least Hamming weight of 8 against 281
     of 4,096 for a structureless control; studies/RGB_STUDY.md §8, U1-U3 met, U4 not taken'
-  next_step: 'the item''s own tests still wait on data it does not ship (Pillow, one real image, the
+  next_step: 'the spatially oriented read and the tie census are taken (12 December 2026, RGB_STUDY
+    §14): every word is read as a place, a bearing and a tie, and the ends of the lists are no_tie
+    6,168, shared_point 10,703, shell 927 and cross_over 1,579 over 19,377 words. The owner notes that
+    real images and audio can be fetched and that the submission CSV is in the tree
+    (source_material/ToDo/squares_in_squares/workspace/submission/submission.csv), so the item''s own
+    tested stage is no longer blocked by data it does not ship. Earlier: the item''s own tests still wait on data it does not ship (Pillow, one real image, the
     PCM16 excerpt, puzzles.csv); the certificate now rides on the corpus address answer (12 December
     2026, `address of seven` says all 9655 addresses were measured, the state exhaustive on this book),
     so the next use is R1 over the whole address table (97 words were sampled), then R2, a stored take''s

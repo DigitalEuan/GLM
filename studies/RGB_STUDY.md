@@ -353,6 +353,98 @@ listed distance. The measurement shows that a narrower cell buys
 `certified_tie_complete` for a third of the words and costs nothing in
 addresses measured; it does not show that any width proves every tie.
 
+## 14. Where the answer stands: a spatially oriented read, and the ties measured (declared 12 December 2026)
+
+§12 and §13 put the item's completeness certificate on a word's nearest list,
+but the reading stayed abstract: it gave distances and a state, and said
+nothing about where the words lie. The item's space is a *space*, so this
+round makes the read literal. The marks are declared before the measurement
+(D13).
+
+* **V1** — every tie set found through the cut equals the full scan's set over
+the same book, on every 97th word. Pass: 0 mismatches. The full scan shares no
+code with the cut.
+* **V2** — the geometry adds up on every word: the bearing's squared offsets
+sum to the listed distance, the nearest word is not past the cutoff, and the
+raised, lowered and level coordinates count the point's own length. Pass: 0
+failures.
+* **V3** — every word of the book is classified into the four tie types, and
+the four counts sum to the word count. Each `certified_complete` word is also
+checked for a real tie — a point at exactly the cutoff that the list does not
+hold — and the count is reported.
+* **V4** — the census is reported as counts, with no direction claimed: the
+measurement says what the end of each list is, not what it means.
+
+The instrument is `reasoning/spatial_read.py`; the tie set is
+`certificate.Bucketed.at_distance`, which walks the cells in bound order and
+stops past the distance, so it cannot miss a point at it and it does not
+measure the book to find one (`tools spatial-read`).
+
+**The four readings of the end of a list**, declared before the measurement:
+
+`no_tie`
+    nothing but the last word stands at the last distance;
+`shared_point`
+    two listed words stand on one point, so the tie is a name tie;
+`shell`
+    every point at the last distance lies inside the ball that distance draws;
+`cross_over`
+    two points at the last distance are farther from each other than from the
+    word, so the tie joins two separate neighbourhoods.
+
+**Result (12 December 2026, all 19,377 words, book of 9,657 addresses, cell
+width 4, 10 nearest).**
+
+* **V1 met.** 200 words checked against a full scan, **0 mismatches**. **V2
+met:** 0 geometry failures over 19,377 words. **V3 met:** the four types sum
+to 19,377.
+
+| tie type | words | share |
+|---|---|---|
+| `no_tie` | 6,168 | 31.8% |
+| `shared_point` | 10,703 | 55.2% |
+| `shell` | 927 | 4.8% |
+| `cross_over` | 1,579 | 8.1% |
+
+* **A tie is usually one point with several names.** 10,703 of the 13,209
+tied ends (81%) are words standing on one address, not two words racing for
+the last place. For these the certificate's weaker state was never about
+missing a word: the space itself puts several words on one point.
+* **Where the end is a distance tie, it is mostly a crossing.** 1,579 of the
+2,506 distance ties (63%) are `cross_overs`: two points at the last distance
+are farther from each other than from the word. The widest such pair over the
+book is 37,632 squared. A tie is therefore not read as an error of the bound;
+it is a place where two neighbourhoods meet.
+* **The weaker state is mostly a safe overstatement.** 1,194 of the 10,860
+`certified_complete` words (11.0%) hold a point at exactly the cutoff that the
+list does not carry, and 734 of those (61%) are cross-overs. For the other
+89% the state's warning is empty: no unmeasured point ties, the bound simply
+lands on the cutoff.
+* **The reading names the geometry, on the answer.** `address of seven` now
+says *"Where it stands: each of its 24 coordinates runs 0 to 12 around a
+middle of 6, and it lies 373 from that middle squared, with 4 coordinates
+raised and 18 lowered (highest 'the _' at 8, 'to _' at 8, '_ of' at 7); the
+nearest word 'ten' lies 3408 away on the lattice, reached along '_ to' +36,
+'_ 0' +26, '1 _' -18; the end of the list: nothing else stands at the last
+distance."*
+
+The stored take is `reasoning/_data/spatial_read.json`, taken under the digest
+of `reasoning/spatial_read.py`, `certificate.py`, `lean_address.py`,
+`word_address.py` and `model.py`; `tools spatial-read` prints it.
+
+**A defect the round found and closed.** `expected` has carried
+`certificate`, `compared` and `bound` since §12, but `_recheck_address` never
+recounted them, so `test_recheck_equals_expected` failed from that round on.
+The recount now runs the reading on a book built from the corpus as it stands,
+so a book that has moved shows in column 3, and the test passes (`5` of `5`
+address keys recounted).
+
+**What this does not say.** The census is a description, not a claim about
+meaning: it says which end each list has, and it does not say that a cross-over
+is a semantic ambiguity. It also does not say a narrower cell would move these
+counts; width 4 is the shipped cut, and the widths of §13 are a separate
+measurement.
+
 ## 9. The GLM's use of the space, declared (12 December 2026)
 
 The machine already holds 24-bit objects: the substrate's Golay code is 4,096

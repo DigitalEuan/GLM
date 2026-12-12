@@ -15,6 +15,8 @@ here, one module above the core, next to :mod:`glm_universal.figures`.
     PYTHONPATH=src python3 -m glm_universal.tools directives
     PYTHONPATH=src python3 -m glm_universal.tools signoff
 
+*Last altered 12 December 2026 (Phase 215: ``spatial-read`` -- a word's place, bearing and tie, and the census of the book's ties, `studies/RGB_STUDY.md` §14).*
+
 *Last altered 12 December 2026 (Phase 212: ``rgb-space`` reports a take older than the code and exits 1, beside the certificate the corpus address answer now carries).*
 
 *Last altered 10 December 2026 (``corpus-resample --rows`` names how many queries one census slice holds; the store keeps the size it was started at, and a store cut at another size is dropped rather than mixed).*
@@ -2267,6 +2269,31 @@ def _word_certificate(args: argparse.Namespace) -> int:
               for row in stored["widths"].values())
     ok = record["fresh"] and bad == 0
     return 0 if ok else 1
+
+
+def _spatial_read(args: argparse.Namespace) -> int:
+    """A word's place, bearing and tie, and the census of the book's ties
+    (Phase 215): the marks of ``studies/RGB_STUDY.md`` §14 (``--write``
+    re-takes the census; the study's read runs merge instead)."""
+    from .reasoning import spatial_read as lead
+    if args.write:
+        print(f"wrote {lead.write_measurements()}")
+    record = lead.state()
+    stored = lead.measurements()
+    if stored is None:
+        print("the measurement is not stored; run `spatial-read --write`")
+        return 1
+    if args.json:
+        print(json.dumps(_plain({**stored, "record": record}), indent=1,
+                         sort_keys=True))
+        return 0 if record["fresh"] else 1
+    if not record["fresh"]:
+        print(f"stale: the stored take was not taken under the code as it now "
+              f"stands (stored {(record.get('stored_digest') or 'none')[:12]}, "
+              f"live {(record.get('live_digest') or 'none')[:12]})")
+    for line in lead.report(stored):
+        print(line)
+    return 0 if record["fresh"] else 1
 
 
 def _rgb_space(args: argparse.Namespace) -> int:
@@ -7592,6 +7619,14 @@ def _parser() -> argparse.ArgumentParser:
                      help="re-take and store the measurement (~30 minutes)")
     wcp.add_argument("--json", action="store_true")
     wcp.set_defaults(handler=_word_certificate)
+
+    srp = sub.add_parser(
+        "spatial-read",
+        help="a word's place, bearing and tie on the address space (Phase 215)")
+    srp.add_argument("--write", action="store_true",
+                     help="re-take and store the census (~20 minutes)")
+    srp.add_argument("--json", action="store_true")
+    srp.set_defaults(handler=_spatial_read)
 
     nqsp = sub.add_parser(
         "nearest-question",

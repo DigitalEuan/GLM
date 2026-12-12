@@ -54,6 +54,10 @@ original answers stored in reasoning/_data/evidence_model_study.json (the
 answer shapes are theirs), the runtime's ``_solve_corpus`` and
 ``_body_corpus``, and the ``corpus-ask`` handler of tools.py.*
 
+*Last altered 12 December 2026 (Phase 215: ``address of X`` says where the answer
+stands -- the place of the point, the bearing to the nearest word and the end of
+the list -- `studies/RGB_STUDY.md` §14).*
+
 *Last altered 12 December 2026 (Phase 212: ``address of X`` states whether its
 nearest list is complete, `studies/RGB_STUDY.md` §11).*
 """
@@ -310,12 +314,22 @@ def _ask_address(reading, subject, scale, knowledge) -> Dict[str, Any]:
                               f"unmeasured one may lie at the last word's "
                               f"distance (bound {c['bound']})",
     }.get(c["state"], c["state"])
-    text = (f"{got['word']!r} sits at the Leech point {point} (read back exactly: "
-            f"{got['readback']}), from its positional company {company}. Its nearest "
-            f"words on the lattice (squared distance): {near}. The nearest list is "
-            f"{certificate}.")
     vector = tuple(got["coordinates"].values())
     book = wa.address_book(knowledge, "positional")
+    #  Phase 215: the read says where the answer stands -- the place of the
+    #  point in the space, the bearing to the nearest word, and what the end
+    #  of the list is (studies/RGB_STUDY.md §14).
+    from ..reasoning import spatial_read as lead
+    names = wa.coordinate_names(book["anchors"], "positional")
+    index = wa._index(book["addresses"], knowledge.model.unigram)
+    _distinct, bucket = wa.bucketed(index)
+    reading = lead.read(got["word"], book["addresses"], index, bucket, names,
+                        wa.CENTRE,
+                        vectors={got["word"]: tuple(got["coordinates"].values())})
+    text = (f"{got['word']!r} sits at the Leech point {point} (read back exactly: "
+            f"{got['readback']}), from its positional company {company}. Its nearest "
+            f"words on the lattice (squared distance): {near}. "
+            f"{lead.phrase(reading)}. The nearest list is {certificate}.")
     expected = {"reading": "address", "word": got["word"],
                 "anchors": _join(book["anchors"]),
                 "coordinates": _join(vector), "address": _join(point),
@@ -578,6 +592,7 @@ def _recheck_address(subject: str, knowledge: mdl.Knowledge) -> Dict[str, str]:
         unigram.update(toks)
         total += len(toks)
     anchors = sorted(unigram, key=lambda t: (-unigram[t], t))[:wa.POSITIONAL_ANCHORS]
+    book = wa.address_book(knowledge, "positional")
     before: Counter = Counter()   # anchor a directly before the word
     after: Counter = Counter()    # anchor a directly after the word
     for toks in counted:
@@ -601,9 +616,20 @@ def _recheck_address(subject: str, knowledge: mdl.Knowledge) -> Dict[str, str]:
         tuple(coord(after[a], a) for a in anchors)
     point = la.quantise(vector)
     readback = tuple(la.describe_address(point)["recovered"]) == vector
-    return {"reading": "address", "word": word, "anchors": _join(anchors),
-            "coordinates": _join(vector), "address": _join(point),
-            "readback": str(readback)}
+    out = {"reading": "address", "word": word, "anchors": _join(anchors),
+           "coordinates": _join(vector), "address": _join(point),
+           "readback": str(readback)}
+    #  Phase 215: the completeness the answer carries is recounted as well, so
+    #  column 3 sees a book that has moved.  Column 3 could not do this since
+    #  Phase 212 added the keys to ``expected``, which left that round's claim
+    #  unchecked; the recount closes it.
+    if word in book["addresses"]:
+        index = wa._index(book["addresses"], knowledge.model.unigram)
+        certified = wa.nearest_certified(word, book["addresses"], index)
+        out["certificate"] = certified["state"]
+        out["compared"] = str(certified["compared"])
+        out["bound"] = str(certified["bound"])
+    return out
 
 
 def recheck(request: str) -> Dict[str, str]:

@@ -37,6 +37,10 @@ Exactness: integers and :class:`fractions.Fraction` only (D7).
 studies/RGB_STUDY.md §12; the rule is the supplied RGB study's, the bound
 widened from one coordinate to several).*
 
+*Last altered 12 December 2026 (Phase 215: :meth:`Bucketed.at_distance` -- the
+whole tie set at one distance, found through the same cut, so a tie is measured
+instead of guessed -- §14).*
+
 *Last altered 12 December 2026 (Phase 214: :class:`Bucketed` holds one cell cut
 for many queries, and the walk reports the cells it visited, so the cost of a
 narrower cell can be measured -- §13).*
@@ -112,6 +116,31 @@ class Bucketed:
         for index, point in enumerate(points):
             cells.setdefault(_cell(point, self.axes, cell), []).append(index)
         self.cells = cells
+
+    def at_distance(self, query: Sequence, distance: Any
+                    ) -> Tuple[int, ...]:
+        """Every point at exactly ``distance`` squared, by index, sorted.
+
+        Any point at that distance lies in a cell whose box bound is at most
+        the distance, so the cells whose bound is larger are skipped and no
+        point is missed.  This is how a tie is measured: the whole set at the
+        cutoff, not the part of it the list happened to hold.
+        """
+        found: List[int] = []
+        heap = [(_box_bound(query, self.axes, key, self.cell), key)
+                for key in self.cells]
+        heapq.heapify(heap)
+        while heap and heap[0][0] <= distance:
+            _bound, key = heapq.heappop(heap)
+            for index in self.cells[key]:
+                total = 0
+                for coord, value in zip(query, self.points[index]):
+                    gap = coord - value
+                    total += gap * gap
+                if total == distance:
+                    found.append(index)
+        found.sort()
+        return tuple(found)
 
     def nearest(self, query: Sequence, k: int) -> Dict[str, Any]:
         points = self.points

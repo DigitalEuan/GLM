@@ -1,5 +1,27 @@
 # Whiteboard — the round in progress
 
+## A spatially oriented read, and the ties measured (12 December 2026)
+
+**The read now says where the answer stands** (studies/RGB_STUDY.md §14): the
+place of the word's 24 coordinates against the middle, the bearing to the
+nearest word along named coordinates, and what the end of the list is. Stored
+take `reasoning/_data/spatial_read.json`; `tools spatial-read` prints it.
+
+**The ties, all 19,377 words, cell width 4:** `no_tie` 6,168 · `shared_point`
+10,703 · `shell` 927 · `cross_over` 1,579.
+
+* 81% of the tied ends are **one point with several names**, not two words
+  racing for the last place.
+* 63% of the distance ties are **cross-overs**: two points at the last
+  distance are farther from each other than from the word. Widest pair
+  37,632 squared.
+* The weaker state is mostly a **safe overstatement**: 1,194 of 10,860
+  `certified_complete` words (11%) hide a real tie, 734 of them a cross-over;
+  for the other 89% no unmeasured point ties at all.
+
+**Checks seen:** V1 0 mismatches on 200 words by full scan; V2 0 geometry
+failures; V3 the four types sum to 19,377; 13 new tests pass.
+
 ## The whole address book, certified, and a narrower cell (12 December 2026)
 
 **All 19,375 words at cell widths 4, 2 and 1; 0 disagreements with the full

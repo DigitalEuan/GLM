@@ -1,0 +1,304 @@
+{
+ "addresses": 9657,
+ "cell": 4,
+ "cells": 3325,
+ "control": {
+  "mismatches": [],
+  "stride": 97,
+  "words": 200
+ },
+ "examples": {
+  "cross_over": [
+   {
+    "cutoff": 128,
+    "listed": 1,
+    "points": 2,
+    "state": "certified_tie_complete",
+    "widest2": 512,
+    "word": "000000002"
+   },
+   {
+    "cutoff": 4992,
+    "listed": 1,
+    "points": 2,
+    "state": "certified_tie_complete",
+    "widest2": 6784,
+    "word": "071"
+   },
+   {
+    "cutoff": 128,
+    "listed": 4,
+    "points": 5,
+    "state": "certified_tie_complete",
+    "widest2": 384,
+    "word": "09e"
+   },
+   {
+    "cutoff": 64,
+    "listed": 1,
+    "points": 2,
+    "state": "certified_tie_complete",
+    "widest2": 256,
+    "word": "10x"
+   },
+   {
+    "cutoff": 11760,
+    "listed": 1,
+    "points": 2,
+    "state": "certified_tie_complete",
+    "widest2": 18512,
+    "word": "148"
+   },
+   {
+    "cutoff": 7808,
+    "listed": 1,
+    "points": 2,
+    "state": "certified_complete",
+    "widest2": 17024,
+    "word": "165"
+   },
+   {
+    "cutoff": 6400,
+    "listed": 2,
+    "points": 2,
+    "state": "certified_complete",
+    "widest2": 12800,
+    "word": "16t"
+   },
+   {
+    "cutoff": 6464,
+    "listed": 2,
+    "points": 3,
+    "state": "certified_complete",
+    "widest2": 12928,
+    "word": "1800"
+   }
+  ],
+  "no_tie": [
+   {
+    "cutoff": 544,
+    "listed": 1,
+    "points": 1,
+    "state": "certified_tie_complete",
+    "widest2": 0,
+    "word": "000e"
+   },
+   {
+    "cutoff": 1312,
+    "listed": 1,
+    "points": 1,
+    "state": "certified_complete",
+    "widest2": 0,
+    "word": "00297"
+   },
+   {
+    "cutoff": 4768,
+    "listed": 1,
+    "points": 1,
+    "state": "certified_complete",
+    "widest2": 0,
+    "word": "013"
+   },
+   {
+    "cutoff": 5536,
+    "listed": 1,
+    "points": 1,
+    "state": "certified_complete",
+    "widest2": 0,
+    "word": "020"
+   },
+   {
+    "cutoff": 13488,
+    "listed": 1,
+    "points": 1,
+    "state": "certified_tie_complete",
+    "widest2": 0,
+    "word": "040"
+   },
+   {
+    "cutoff": 3456,
+    "listed": 1,
+    "points": 1,
+    "state": "certified_tie_complete",
+    "widest2": 0,
+    "word": "064"
+   },
+   {
+    "cutoff": 352,
+    "listed": 1,
+    "points": 1,
+    "state": "certified_tie_complete",
+    "widest2": 0,
+    "word": "068"
+   },
+   {
+    "cutoff": 9024,
+    "listed": 1,
+    "points": 1,
+    "state": "certified_complete",
+    "widest2": 0,
+    "word": "08"
+   }
+  ],
+  "shared_point": [
+   {
+    "cutoff": 0,
+    "listed": 10,
+    "points": 1,
+    "state": "certified_complete",
+    "widest2": 0,
+    "word": "0's"
+   },
+   {
+    "cutoff": 4288,
+    "listed": 4,
+    "points": 2,
+    "state": "certified_complete",
+    "widest2": 0,
+    "word": "00000"
+   },
+   {
+    "cutoff": 64,
+    "listed": 4,
+    "points": 3,
+    "state": "certified_tie_complete",
+    "widest2": 0,
+    "word": "0004"
+   },
+   {
+    "cutoff": 0,
+    "listed": 10,
+    "points": 1,
+    "state": "certified_complete",
+    "widest2": 0,
+    "word": "0011100"
+   },
+   {
+    "cutoff": 0,
+    "listed": 10,
+    "points": 1,
+    "state": "certified_tie_complete",
+    "widest2": 0,
+    "word": "0048"
+   },
+   {
+    "cutoff": 4416,
+    "listed": 2,
+    "points": 1,
+    "state": "certified_complete",
+    "widest2": 0,
+    "word": "007"
+   },
+   {
+    "cutoff": 0,
+    "listed": 10,
+    "points": 1,
+    "state": "certified_tie_complete",
+    "widest2": 0,
+    "word": "009"
+   },
+   {
+    "cutoff": 4224,
+    "listed": 2,
+    "points": 1,
+    "state": "certified_complete",
+    "widest2": 0,
+    "word": "00e"
+   }
+  ],
+  "shell": [
+   {
+    "cutoff": 4352,
+    "listed": 1,
+    "points": 2,
+    "state": "certified_tie_complete",
+    "widest2": 512,
+    "word": "000000000000"
+   },
+   {
+    "cutoff": 10528,
+    "listed": 1,
+    "points": 2,
+    "state": "certified_tie_complete",
+    "widest2": 1152,
+    "word": "0001"
+   },
+   {
+    "cutoff": 928,
+    "listed": 2,
+    "points": 2,
+    "state": "certified_complete",
+    "widest2": 576,
+    "word": "030"
+   },
+   {
+    "cutoff": 8096,
+    "listed": 1,
+    "points": 2,
+    "state": "certified_tie_complete",
+    "widest2": 256,
+    "word": "093"
+   },
+   {
+    "cutoff": 7808,
+    "listed": 2,
+    "points": 2,
+    "state": "certified_complete",
+    "widest2": 128,
+    "word": "1412"
+   },
+   {
+    "cutoff": 11424,
+    "listed": 1,
+    "points": 2,
+    "state": "certified_tie_complete",
+    "widest2": 6496,
+    "word": "156"
+   },
+   {
+    "cutoff": 12672,
+    "listed": 2,
+    "points": 2,
+    "state": "certified_tie_complete",
+    "widest2": 10992,
+    "word": "2000"
+   },
+   {
+    "cutoff": 544,
+    "listed": 1,
+    "points": 2,
+    "state": "certified_tie_complete",
+    "widest2": 320,
+    "word": "2009"
+   }
+  ]
+ },
+ "failures": [],
+ "hidden": {
+  "certified_complete": 10860,
+  "with_cross_over": 734,
+  "with_tie": 1194
+ },
+ "k": 10,
+ "marks": {
+  "V1": true,
+  "V2": true,
+  "V3": true,
+  "V4": null
+ },
+ "parts": 4,
+ "source_digest": "2f47437ebc913d108dca4fb1e3ad8c2c1f40af1c7d542ab4eab2ae43c28682a2",
+ "states": {
+  "certified_complete": 10860,
+  "certified_tie_complete": 8517,
+  "exact_exhaustive": 0
+ },
+ "tie_types": {
+  "cross_over": 1579,
+  "no_tie": 6168,
+  "shared_point": 10703,
+  "shell": 927
+ },
+ "widest_tie2": 37632,
+ "words": 19377
+}
