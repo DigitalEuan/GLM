@@ -972,11 +972,11 @@
   {
    "after_ok": true,
    "before_ok": true,
-   "cause": "undeclared",
+   "cause": null,
    "id": "report-blueprint",
    "present": true,
    "same_status": true,
-   "same_text": false
+   "same_text": true
   },
   {
    "after_ok": true,

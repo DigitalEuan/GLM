@@ -187,17 +187,18 @@ and one does not:
 * `report-capabilities` reads **36 probes** where the baseline reads 33. That
   is the three vision probes ported on 9 December 2026 (commit `936953a4`); the
   cause is now declared, and the text is unchanged otherwise.
-* `report-blueprint` reads **25 of 39** claims reproduced where the baseline
-  reads 26: one claim the package used to reproduce no longer reproduces. No
-  round has said why, so it stays **undeclared**, and **B5 is False on it
-alone**. That is a real drift of an earlier round, reported here rather than
-  papered over with a cause.
+* `report-blueprint` read **25 of 39** claims reproduced where the baseline
+  reads 26 at the time of this take. Phase 221 then found the cause: three
+  modules of the core had acquired a banned import or a float literal that the
+  ledger's first claim forbids. All three are fixed at the cause, and the case
+  reads the baseline's text again — see
+  [`GLM_UNIFICATION_BLUEPRINT_AUDIT.md`](GLM_UNIFICATION_BLUEPRINT_AUDIT.md) §1.
 
 **What this does not say.** It does not say the Lean count was checked on this
 machine: the citation names a proof the owner's build holds, and this workspace
 reads the file's theorem names statically. It does not say `report-blueprint`
-is wrong: it says one of its claims moved and no round has said why, so B5 is
-false on one case and true on the other 177.
+is wrong: at this take one of its claims had moved and no round had said why;
+Phase 221 then named the claim and fixed it.
 
 *Last altered 12 December 2026 (Phase 220: §8 -- the answer cites the proof,
 and the two undeclared drifts are named).*

@@ -21,10 +21,19 @@ is unchanged and the pinned phrases are kept.
 **The frozen path was re-taken** (178 baseline cases): 178 present, the same
 status on all, 163 the same text. 15 texts moved, **14 declared and one not**:
 `report-capabilities` reads 36 probes where the baseline reads 33 (the vision
-probes of 9 December 2026, now declared), and **`report-blueprint` reads 25 of
-39 claims where the baseline reads 26** — a claim the package used to
-reproduce no longer does, and no round has said why. **B5 is false on that one
-case**; it is named, not given a cause.
+probes of 9 December 2026, now declared), and `report-blueprint` read 25 of 39
+claims where the baseline reads 26.
+
+**The blueprint claim was then found and fixed (Phase 221).** The claim that
+moved is the ledger's first: the UBP bans floats, randomness and hashing across
+the six core sub-packages. Three modules of `reasoning/` had acquired a site it
+forbids — `exact_compare` imported `random`, `program_register` imported
+`hashlib`, `sextet_atlas` timed with `time.time()` against `10.0` — none of
+them declared. All three are fixed at the cause (the seeded exact stream, the
+one digest site, integer milliseconds), the core scans clean, the claim reads
+confirmed, and the answer text is the baseline's again. The frozen path was
+re-taken: 178 of 178 present, the same status on all, 164 the same text (163
+before), 14 moved and all 14 declared, **undeclared empty, B5 True**.
 
 *Last altered 12 December 2026 (Phases 219 and 220).*
 

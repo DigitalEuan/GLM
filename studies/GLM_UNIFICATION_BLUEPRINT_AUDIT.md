@@ -85,6 +85,16 @@ is the discipline being *enforced* rather than broken, and is not counted.
   ledger says so rather than restricting the scan until the claim comes out
   true.
 
+*Last altered 12 December 2026 (Phase 221).* The first claim above read
+**refuted** for some rounds: three modules of the core had acquired a site it
+forbids. `reasoning/exact_compare.py` imported `random` for its null model,
+`reasoning/program_register.py` imported `hashlib` for its per-file digest, and
+`reasoning/sextet_atlas.py` timed the census with `time.time()` against `10.0`.
+None was declared, so the scan was right and the claim was false. All three are
+fixed at the cause: the null model draws from `integrity.stream_words`, the
+digest is `integrity.sha256_hex`, and the census times in integer milliseconds.
+The claim reads **confirmed** again, and the tally is back to 26 / 9 / 4.
+
 ## Section 2 — the substrate core and the isometric bridge (all confirmed)
 
 | § | claim | figure |

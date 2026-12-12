@@ -20,14 +20,20 @@ The refusal is the point.  ``compare`` in :mod:`exact_real` returns ``0`` for
 always separate at some finite precision, but no precision is known in
 advance, and for one process against itself none exists.  This module spends
 a declared budget looking, and says which of the two happened.
+
+*Last altered 12 December 2026 (Phase 221: the null model drew its rationals
+from :mod:`random`, an import the UBP bans and the site that made the
+blueprint's §1 claim read false. It draws them from
+:func:`glm_universal.integrity.stream_words` now -- exact, reproducible across
+interpreters, and carrying nothing about the subject).*
 """
 
 from __future__ import annotations
 
-import random
 from fractions import Fraction
 from typing import Dict, List, Optional, Tuple
 
+from ..integrity import stream_words
 from . import exact_real as er
 
 __all__ = [
@@ -169,12 +175,18 @@ def rounded_answer(left: str, right: str) -> str:
     return {1: "above", -1: "below", 0: "equal"}[(a > b) - (a < b)]
 
 
-def _random_rationals(count: int, seed: int = 20261210) -> List[Fraction]:
-    rng = random.Random(seed)
+def _sampled_rationals(count: int,
+                       seed: str = "exact-compare-null") -> List[Fraction]:
+    """``count`` rationals from the project's exact seeded stream.
+
+    The stream is :func:`glm_universal.integrity.stream_words`: no import of
+    :mod:`random`, and the same draw on every interpreter.
+    """
+    words = stream_words(seed, 2 * count)
     out: List[Fraction] = []
     for _ in range(count):
-        numerator = rng.randint(-10**6, 10**6)
-        denominator = rng.randint(1, 10**6)
+        numerator = next(words) % 2_000_001 - 1_000_000
+        denominator = next(words) % 1_000_000 + 1
         out.append(Fraction(numerator, denominator))
     return out
 
@@ -213,7 +225,7 @@ def compare_report() -> Dict[str, object]:
     })
 
     #  D2 -- 100 random rational pairs agree with Fraction's own order.
-    pairs = _random_rationals(200)
+    pairs = _sampled_rationals(200)
     agree = 0
     worst = 0
     for i in range(0, len(pairs), 2):

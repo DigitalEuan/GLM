@@ -34,14 +34,22 @@ Exactness
 ---------
 Integers, strings and the ``ast`` module only: no float is built anywhere
 (D7), and two builds over one tree give the same digests.
+
+*Last altered 12 December 2026 (Phase 221: the per-file digest came from
+``import hashlib``, a banned import in a module of the core and one of the
+sites that made the blueprint's §1 claim read false. It is
+:func:`glm_universal.integrity.sha256_hex` now -- the same bytes give the same
+digest, and the digest is D3's integrity address rather than a second copy of
+SHA-256).*
 """
 from __future__ import annotations
 
 import ast
-import hashlib
 import re
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
+
+from ..integrity import sha256_hex
 
 __all__ = [
     "PACKAGE", "SKIP", "FIELDS", "MARKS", "SAMPLE", "UNIQUE", "SHARED", "MUTATIONS",
@@ -166,7 +174,7 @@ def scan(path: Path, root: Optional[Path] = None) -> Dict[str, Any]:
 
     walk(tree.body, "")
     return {"file": relative, "module": module, "imports": imports,
-            "digest": hashlib.sha256(text.encode("utf-8")).hexdigest(),
+            "digest": sha256_hex(text.encode("utf-8")),
             "entries": entries}
 
 

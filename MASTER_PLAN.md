@@ -187,6 +187,39 @@ as everything else: only the open phase is state.
 
 ---
 
+## Phase 221 — the claim that stopped reproducing, found and fixed
+
+`report blueprint` read 25 of 39 claims where the frozen baseline reads 26. The
+claim that moved is the first one in the ledger, §1: **the UBP bans floats,
+randomness and hashing across the system**, decided as a property of the six
+sub-packages the discipline is claimed for. Three modules of `reasoning/` had
+acquired a site the claim forbids, and none of them was declared:
+
+* `reasoning/exact_compare.py` imported `random` for its null model.
+* `reasoning/program_register.py` imported `hashlib` for its per-file digest.
+* `reasoning/sextet_atlas.py` timed the census with `time.time()` and compared
+  it against `10.0`, two float literals and a float clock.
+
+* **All three are fixed at the cause, not excused.** The null model draws from
+  `integrity.stream_words`, which is exact and reproducible on every
+  interpreter; the digest is `integrity.sha256_hex`, the same digest D3 keeps
+  in one place; the census times in integer milliseconds. The core is clean
+  again, and the claim reads **confirmed**.
+* **The answer text is byte-identical to the baseline again** -- checked by
+  running the case, then by the re-take of the frozen path: 178 of 178 present,
+  the same status on all, **164 the same text (163 before)**, 14 moved and all
+  14 declared, **undeclared empty, B5 True**.
+* **Two inventory failures went with it.** `tests/test_exactness.py` had been
+  red on the float inventory (`sextet_atlas`) and the digest inventory
+  (`program_register`); both pass now. One red remains in that file and it is
+  not this round's: the D9 xor inventory has two undeclared modules
+  (`reasoning/rgb_space.py`, `reasoning/sextet_atlas.py`), and
+  `tests/test_program_register.py::test_the_text_search_finds_the_same_files`
+  fails because no sampled unique name is written in a second file any more --
+  both fail on the commit before this one too, and both are named here as open.
+
+*Last altered 12 December 2026 (Phase 221).*
+
 ## Phase 220 — the llvq answer cites the proof of its count
 
 The first line of [`LEECH_SHELL_COUNT_STUDY.md`](studies/LEECH_SHELL_COUNT_STUDY.md)
@@ -206,7 +239,8 @@ is proved. It says so now: `LeechShellCount.lean`'s `shellArr_correct` and
   vision probes of 9 December 2026, now declared), and `report-blueprint` reads
   25 of 39 claims where the baseline reads 26 — a claim the package used to
   reproduce no longer does, and no round has said why. **B5 is false on that
-  one case and true on the other 177.** It is named, not papered over.
+  one case and true on the other 177.** It is named, not papered over, and
+  Phase 221 then found it and fixed it.
 
 *Last altered 12 December 2026 (Phase 220).*
 
