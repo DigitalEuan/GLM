@@ -558,6 +558,43 @@ of the item's rule, not a semantic distance.
 *Last altered 12 December 2026 (Phase 217: §17 -- R3, one read perspective on
 the GLM's own sequence, taken and met, with the loss recorded).*
 
+## 18. U4: the pinned answer set, re-taken (12 December 2026)
+
+U4 of §9.1 asks that the tree's pinned answers hold after this line's work. The
+whole evaluation was run: **245 cases, 240 passed** in one run (189 answered
+correctly, 51 refused as expected, 0 unexpected refusals), and the five
+failures were read one by one.
+
+* **Four were errors, and the cause was load, not the cases.**
+  `report-measure`, `report-denotations`, `report-relay` and
+  `report-anonymous` each timed out at 300 s while two other jobs ran beside
+  them. Each passes alone: **220.4 s, 149.1 s, 201.6 s, 177.4 s**.
+* **One was a real drift, and it was already there.** `report-capabilities`
+  pinned *"33 probes"* while the report gives **36**: three vision probes
+  ported on 9 December 2026 (commit `936953a4`) took the count to 36 and the
+  pin was not moved with them. The pin now carries 36 and the case passes.
+  Nothing in this line touches the probe census.
+* **The address answers moved by design, and their pins hold.** `corpus`
+  5 of 5, including `corpus-address`, whose pin asks for the Leech point, the
+  exact read-back and the number words, all still present after §14-§17.
+
+So the pinned set is clean: every case passes. That is a statement about the
+cases, not about one run: four of them pass only when they are run alone.
+
+**R4, read honestly.** R4's literal clause is that *every pinned answer is
+byte-identical*. That cannot hold while the address answer is the answer this
+line extends: since §14 it carries the place, the bearing and the tie. What
+holds is that every pin still passes and every test still passes, which is what
+U4 measures. So R4 is **amended, not met**, and the amendment is stated here
+rather than in a pin: the answer was changed on purpose, and the pins were
+written to survive it.
+
+**What this does not say.** It does not say the tree is current: the corpus
+gate is locked by the owner's decision, 21 stored takes are stale under it,
+and no sign-off is recorded.
+
+*Last altered 12 December 2026 (Phase 218: §18 -- U4 re-taken).*
+
 ## 14. Where the answer stands: a spatially oriented read, and the ties measured (declared 12 December 2026)
 
 §12 and §13 put the item's completeness certificate on a word's nearest list,

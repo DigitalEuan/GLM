@@ -1,5 +1,24 @@
 # Whiteboard — the round in progress
 
+## U4: the pinned answer set, re-taken (12 December 2026)
+
+**The whole evaluation: 245 cases, 240 passed in one run.** The five failures
+were read one by one.
+
+* Four were **timeouts under load** — `report-measure`, `report-denotations`,
+  `report-relay`, `report-anonymous` — and each passes alone: 220.4 s, 149.1 s,
+  201.6 s, 177.4 s.
+* One was a **stale pin**: `report-capabilities` asked for 33 probes, and the
+  report has given 36 since three vision probes were ported on 9 December 2026
+  (commit `936953a4`). The pin now carries 36, with the cause in its note.
+* The **address pins hold**: `corpus` 5 of 5, `corpus-address` included.
+
+Every case passes. **R4 is amended, not met**: its literal clause asks for
+byte-identical pinned answers, and the address answer is the answer this line
+extends on purpose.
+
+*Last altered 12 December 2026 (Phase 218: U4 re-taken).*
+
 ## One read perspective on the GLM's own sequence (12 December 2026)
 
 **R3 is taken and met** (studies/RGB_STUDY.md §17): the item's reversible

@@ -187,6 +187,30 @@ as everything else: only the open phase is state.
 
 ---
 
+## Phase 218 — U4: the pinned answer set, re-taken
+
+U4 of [`RGB_STUDY.md`](studies/RGB_STUDY.md) §9.1 asks that the tree's pinned
+answers hold after the RGB line's work. The whole evaluation was run.
+
+* **245 cases, 240 passed in one run.** 189 answered correctly, 51 refused as
+  expected, 0 unexpected refusals, 1 confidently wrong, 4 errored.
+* **The four errors were load, not cases.** `report-measure`,
+  `report-denotations`, `report-relay` and `report-anonymous` timed out at
+  300 s with two other jobs beside them, and each passes alone (220.4 s,
+  149.1 s, 201.6 s, 177.4 s).
+* **One real drift, already in the tree.** `report-capabilities` pinned
+  *33 probes*; the report gives **36** since three vision probes were ported on
+  9 December 2026 (commit `936953a4`). The pin now carries 36, with the cause in
+  its note, and the case passes.
+* **The address pins hold after §14-§17.** `corpus` 5 of 5, `corpus-address`
+  included: the Leech point, the exact read-back and the number words are still
+  there.
+
+Every case in the set passes. Four of them pass only when they are run alone,
+which is a fact about the machine's load, not about the answers.
+
+*Last altered 12 December 2026 (Phase 218).*
+
 ## Phase 217 — one read perspective on the GLM's own sequence
 
 The item's step 41 claims that an invertible perspective can change a read, and

@@ -7449,7 +7449,10 @@ items:
   stage: study_drafted
   studies:
   - RGB_STUDY
-  last_action: '12 December 2026: R3 is taken and met (RGB_STUDY §17) -- the item''s reversible read perspective
+  last_action: '12 December 2026: U4 is re-taken (RGB_STUDY §18) -- the whole evaluation run passed 240 of 245, the
+    four errors were timeouts under load and pass alone, one pin was stale (report-capabilities asked for 33 probes
+    where the report gives 36 since the vision probes of 9 December 2026, now 36), so every case passes and R4 is
+    amended rather than met because the address answer changed on purpose. Earlier: R3 is taken and met (RGB_STUDY §17) -- the item''s reversible read perspective
     on the corpus''s own address stream, 6,316,267 elements: both views invert exactly, both split at the
     same seven positions, every checkpoint''s counts add, and the delta view LOSES (3,050,461 hits of
     5,526,734 against the absolute view''s 3,654,943; 11,170,124 bytes against 9,961,160) because a delta

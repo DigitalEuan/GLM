@@ -52,7 +52,8 @@ layer:
   refinement_of: ''
   resolutions_tried: []
 marks:
-  amended: []
+  amended:
+  - R4
   declared:
   - R1
   - R2
@@ -67,6 +68,7 @@ marks:
   - V3
   - V4
   met:
+  - R1
   - R3
   - U1
   - U2
@@ -122,6 +124,8 @@ sections:
     heading: 16. One walk per reading, the word's own point, and the audio path on real data (12 December 2026)
   - anchor: 17-one-read-perspective-on-the-glms-own-sequence-12-december-2026
     heading: 17. One read perspective on the GLM's own sequence (12 December 2026)
+  - anchor: 18-u4-the-pinned-answer-set-re-taken-12-december-2026
+    heading: '18. U4: the pinned answer set, re-taken (12 December 2026)'
 status: open
 successors: []
 superseded_by: ''

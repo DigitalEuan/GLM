@@ -461,7 +461,12 @@ _CASES: Tuple[EvalCase, ...] = (
             "certifying the reading, with the coverage shortfall reported "
             "rather than hidden."),
     _c("report-capabilities", "report", "report capabilities",
-       "answer", contains=("33 probes",)),
+       "answer", contains=("36 probes",),
+       note="The probe census, read off the harness. The pin said 33 until "
+            "12 December 2026: the three vision probes ported 9 December 2026 "
+            "(commit 936953a4) took the count to 36 and this pin was not moved "
+            "with them, so the case failed on a true answer with a stale "
+            "figure. The pin now carries the count the report gives."),
     _c("report-molecules", "report", "report molecules",
        "answer", contains=("51 molecules", "bundle"),
        note="The multi-carrier register: the bundle is checked to be "
