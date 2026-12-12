@@ -77,7 +77,7 @@
 
 schema: glm-intake-ledger/v1
 created: 31 October 2026
-last_altered: 11 December 2026
+last_altered: 12 December 2026
 items:
 - id: GLM_IMPROVEMENT_ROADMAP
   path: ToDo/GLM_IMPROVEMENT_ROADMAP.md
@@ -275,6 +275,12 @@ items:
     detail: 'passed (exit 0): every collected test passed (pytest); 19 passed'
     date: 11 December 2026
     fingerprint: sha256:d560738f1a5cf3e7af405a6c75ca130481769e6f5de4f27f41ab1404b08c9724
+  lean_not_owed:
+    study: PROGRAM_REGISTER_STUDY
+    why: P6 states counts and refusals read from the package own Python text -- 11,683 entries, 60
+      answers, 20 refused spans -- and no proposition that holds over all cases; a Lean register would
+      need the build tree and is a different item (PROGRAM_REGISTER_STUDY section 6)
+    date: 12 December 2026
   glm_use:
     command: .venv/bin/python src/GLM.py -q "show the answer dashboard"
     date: 11 December 2026
@@ -374,10 +380,14 @@ items:
     answers are exact rationals: 6 m/s, 8 g/cm^3, 2500 m, 1.6 m (the greatest of three heights), 18
     g/mol and 8/9. `check()` holds: 30 tasks, six per kind, unique ids, every control names its first
     unmet precondition and expects a refusal, no solvable task names one. 12 tests pass.'
-  last_action: '11 December 2026: advanced to tested'
+  last_action: '12 December 2026: Lean: none owed (PROGRAM_REGISTER_STUDY) -- P6 states counts and
+    refusals read from the package own Python text -- 11,683 entries, 60 answers, 20 refused spans
+    -- and no proposition that holds over all cases; a Lean register would need the build tree and
+    is a different item (PROGRAM_REGISTER_STUDY section 6)'
   next_step: 'P7 is the next package: it waits on provenance for the 210 unresolved chemistry cells,
-    which is the owner''s. The Lean owed for P3, P4, P5, P6, the adversarial set and the dashboard
-    needs the owner''s toolchain.'
+    which is the owner''s. P6 records no Lean owed -- the Python source index states no finite claim
+    for the build to check; the Lean owed for P3, P4, P5, the adversarial set and the dashboard needs
+    the owner''s toolchain.'
 - id: HISTORY_RECORDED_NOW_V4_STUDY
   path: ToDo/HISTORY_RECORDED_NOW_V4_STUDY.md
   kind: full study

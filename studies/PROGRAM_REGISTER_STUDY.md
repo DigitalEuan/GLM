@@ -128,6 +128,7 @@ The current syntax-only geometry is not measured again here. Its own study recor
 ## 6. What this round does not do
 
 * **No Lean theorem dependencies.** The roadmap's list includes them; this register is Python. A Lean register needs the build tree and the owner's build record, and the audit's `AxiomAuditAll.lean` is the place such a claim is checked.
+* **No Lean owed, and the intake says so.** The roadmap's record carries `lean_not_owed` for P6 against this study (12 December 2026): a count and a refusal over one tree is not a proposition, so the build has no claim of P6's to check, and the record's two Lean stages pass as owed nothing. `intake lean-defer` was refused, as it must be — the record names no Lean file.
 * **No structural query set.** §5 says what it is worth and why it is not measured: 0 of 60 by construction.
 * **No syntax-only geometry on files.** §5 quotes its record rather than re-running it; a file-level reading of the geometry would be a different experiment, and the roadmap forbids the geometry from making that claim without this register.
 * **The answering path is one tool.** `tool source` and three English openings reach the register. Nothing else in the router uses it yet; the roadmap's promotion criteria do not ask for more, and the refusal contract is unchanged.

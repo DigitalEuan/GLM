@@ -15,8 +15,14 @@ and only that tool's: `which file defines Interval` now shows
 `source: refused -- 'Interval' is ambiguous: it is written in ...` with every
 file named, while a unique name in English still answers.
 
-**The tests.** `test_program_register.py` now holds 11 tests; the study's §4
+**The tests.** `test_program_register.py` now holds 12 tests; the study's §4
 records the text check and §7 the narrowed rule.
+
+**The Lean obligation.** The roadmap's record carries `lean_not_owed` for P6
+against `PROGRAM_REGISTER_STUDY` (12 December 2026): the source index states no
+finite claim for the build. `intake lean-defer` was refused — the record names
+no Lean file — so the next gate, Lean written, now reads `ready` rather than
+open. `intake check`: 63 records, 0 error(s), 30 note(s).
 
 ## The source index: where a name is written (11 December 2026)
 
