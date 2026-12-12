@@ -482,3 +482,13 @@ The one-byte rank plus one-byte escape abstraction cannot retain all 256 ranks w
 The full run accepted 11 strict bitmap-framed rows, all from OtOb. No other image, audio, or puzzle row passed. A pilot-only pooled audio positive remains diagnostic and is not eligible for the strict result. This closes the accounting contract but does not yet implement a wire serializer or decoder; no production image default changed.
 
 The next phase is an actual persisted-model encoder/decoder replay over the eligible real stream, with byte-for-byte model and payload records, bitmap framing, exact round-trip, and rejection tests for ineligible scopes.
+
+### 41. Test reversible read perspectives — completed; audio delta path validated diagnostically
+
+Step 41 is implemented in `scripts/tct_phase5_step41_reversible_read_perspectives.py`. The pilot artifact is `working/phase5_step41_reversible_read_perspectives_pilot.json`, SHA-256 `ba32df730ab7ce3c594d07717d621f5e21fe3e9fac144b057b860962740baa9e`; the full artifact is `working/phase5_step41_reversible_read_perspectives.json`, SHA-256 `c59f554a4ebf53fe2874d70132d85fa440bb9ee6279cf5bbea9c90aeca996632`.
+
+The audio delta perspective uses an absolute first PCM16 sample and exact subsequent sample differences, shifted into the 24-bit address space. At the final rolling block it improved relation hits from 826/75,000 to 23,062/75,000 and global-frequency hits from 911/75,000 to 30,105/75,000. Bitmap-framed payload savings versus raw were +36,748 bytes for relation and +50,834 bytes for global frequency before model metadata. Exact channel-local reconstruction passed.
+
+The puzzle gap perspective uses a sorted exact gap codebook and preserves row boundaries. It remained relation-zero and improved global hits only from 1/4,284 to 6/4,284; both original and gap payloads remained negative. This is an informative control against arbitrary perspective promotion.
+
+This is not yet a production or persisted audio codec. The result supports a representation-dependent audio path, not a universal RGB claim. The next phase is exact model/payload encode/decode replay for the successful audio delta view, with absolute PCM as the ablation.

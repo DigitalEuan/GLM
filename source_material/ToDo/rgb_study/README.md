@@ -180,3 +180,13 @@ Step 40 is implemented in `scripts/tct_phase5_step40_token_framing_contract.py`.
 A one-byte rank alphabet cannot also reserve a distinct escape value while retaining all 256 ranks. Step 40 closes that ambiguity with a concrete bitmap-framed accounting contract: one miss bit per transition, one rank byte per hit, and three literal bytes per miss. The bitmap is charged exactly as `ceil(transitions / 8)`.
 
 The full run accepted 11 strict frozen-reuse rows, all from the structured OtOb image. No other image, audio, or puzzle row passed. This is still accounting, not a deployed wire serializer. The next phase is exact persisted-model encode/decode replay with byte-for-byte model and payload records and exact round-trip checks.
+
+## Step 41: reversible read perspectives
+
+Step 41 is implemented in `scripts/tct_phase5_step41_reversible_read_perspectives.py`. The pilot result is `working/phase5_step41_reversible_read_perspectives_pilot.json`, SHA-256 `ba32df730ab7ce3c594d07717d621f5e21fe3e9fac144b057b860962740baa9e`. The full result is `working/phase5_step41_reversible_read_perspectives.json`, SHA-256 `c59f554a4ebf53fe2874d70132d85fa440bb9ee6279cf5bbea9c90aeca996632`.
+
+A read perspective is accepted only when it is declared, reversible, boundary-preserving, and compared with the original representation. For audio, the perspective is absolute first PCM16 sample plus exact temporal deltas. For puzzles, it is first ordinal value plus a sorted exact row-local gap codebook.
+
+The full audio run showed a real broader path: at the final rolling block, temporal deltas improved relation hits from 826/75,000 to 23,062/75,000 and global-frequency hits from 911/75,000 to 30,105/75,000. Bitmap-framed payload deltas versus raw were +36,748 and +50,834 bytes for relation and global frequency, respectively, before model metadata. The puzzle gap perspective remained relation-zero and payload-negative. The audio result belongs to the delta representation and is not a universal RGB claim.
+
+The next phase is exact persisted-model encode/decode replay for the audio delta view, keeping absolute PCM as the ablation.

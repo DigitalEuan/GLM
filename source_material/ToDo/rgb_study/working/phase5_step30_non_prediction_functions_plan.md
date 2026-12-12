@@ -96,3 +96,15 @@ Step 39 exposed a wire-format ambiguity: one byte has 256 values, so it cannot r
 The full run tested 98 strict frozen-reuse rows and accepted 11 under the bitmap-framed net-savings condition. All 11 were OtOb rows. No other image, audio, or puzzle row passed strict bitmap-framed accounting. The pilot accepted 11 strict rows; it also produced one pooled audio diagnostic, but pooled results remain outside the conservative gate.
 
 The bitmap-framed result is not a production serializer or decoder yet. It closes the byte-accounting ambiguity while preserving all 256 rank values. The legacy one-byte escape view remains an abstract comparison only and is explicitly marked not wire-complete. No production image change is justified.
+
+## Step 41 result: reversible read perspectives for broader applicability
+
+Implemented in `scripts/tct_phase5_step41_reversible_read_perspectives.py`. The pilot artifact is `working/phase5_step41_reversible_read_perspectives_pilot.json`, SHA-256 `ba32df730ab7ce3c594d07717d621f5e21fe3e9fac144b057b860962740baa9e`. The full artifact is `working/phase5_step41_reversible_read_perspectives.json`, SHA-256 `c59f554a4ebf53fe2874d70132d85fa440bb9ee6279cf5bbea9c90aeca996632`.
+
+This phase treats a read perspective as a declared reversible representation, not an unreported change to the data. Audio retains independent channel boundaries and uses an absolute first PCM16 sample followed by exact temporal deltas shifted into 24-bit addresses. Puzzles retain row boundaries and use the first exact ordinal value followed by a sorted exact gap codebook. Both inverses were checked over the real inputs.
+
+The audio result is substantial. At the final 7/8 rolling block over 75,000 transitions, the original absolute-sample view produced 826/75,000 relation hits and 911/75,000 global-frequency hits. The reversible temporal-delta view produced 23,062/75,000 relation hits and 30,105/75,000 global-frequency hits. Under bitmap-framed payload accounting, absolute relation/global deltas versus raw were -7,724/-7,554 bytes, while temporal-delta relation/global deltas were +36,748/+50,834 bytes before model metadata.
+
+The puzzle result is a useful negative control. At the final block over 4,284 transitions, ordinal-value relation recall remained 0 and global recall was 1; the gap perspective remained relation-zero and increased global recall only to 6. Both views were payload-negative after bitmap framing by 1,000 bytes for relation and by 998/988 bytes for ordinal/gap global frequency. The gap perspective therefore does not solve the row-local novelty problem.
+
+Conclusion: the RGB working space can be more broadly useful when the read perspective exposes a stationary reversible feature, such as temporal deltas. The gain belongs to the declared delta representation and cannot be claimed for absolute PCM amplitude or for RGB universally. The next phase should integrate an exact persisted-model encoder/decoder for the successful audio delta view, with the original absolute view retained as an ablation.
