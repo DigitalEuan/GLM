@@ -13,6 +13,9 @@ is re-taken and nothing is written.
 tests/test_confidence_curve.py (named by MASTER_PLAN.md Phase 168) was lost in
 the October 2026 reorganisation; rebuilt from
 studies/CONFIDENCE_CURVE_STUDY.md (§§1-4) and the reconstructed module.*
+
+*Last altered 12 December 2026 (the frozen path's baseline is out of the
+counted corpus: the skip is pinned, so the baseline cannot slip back in).*
 """
 from __future__ import annotations
 
@@ -217,6 +220,22 @@ class TestModes(unittest.TestCase):
             self.assertEqual(got["continue"][mode]["labelled"],
                              got["continue"][mode]["outcomes"])
         self.assertIn("balanced", got["table"])
+
+    def test_the_baseline_stays_out_of_the_counted_corpus(self):
+        # The recorded answers live under `_frozen/`, which the walk never
+        # enters.  If the baseline moved back into a counted folder, its own
+        # words would move the answers it compares.
+        self.assertIn("_frozen", rd.SKIP_DIRECTORIES)
+        self.assertEqual(ccv.BASELINE_PATH.parent.name, "_frozen")
+        root = Path(tempfile.mkdtemp())
+        (root / "_frozen").mkdir()
+        (root / "_frozen" / "baseline.json").write_text(
+            '{"corpus define golay code": "a record of what the corpus said"}',
+            encoding="utf-8")
+        (root / "kept.md").write_text("A sentence the corpus counts.\n",
+                                      encoding="utf-8")
+        walked = [rel for rel, _ in rd.iter_sources(root)]
+        self.assertEqual(walked, ["kept.md"])
 
     def test_the_frozen_path_says_when_it_is_absent(self):
         missing = Path(tempfile.mkdtemp()) / "nothing.json"

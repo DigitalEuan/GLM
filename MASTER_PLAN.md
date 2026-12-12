@@ -187,6 +187,38 @@ as everything else: only the open phase is state.
 
 ---
 
+## Phase 209 — the corpus cases re-read, and the skip pinned
+
+Phase 208 moved the frozen path's baseline to `_frozen/`, a directory the
+corpus walk never enters, and said the split is what keeps a record out of what
+it counts. This round reads the pinned corpus answers on the split tree, and
+pins the split itself.
+
+* **The cases.** `PYTHONPATH=src python3 -m glm_universal.evaluation --only
+  corpus --jobs 1` (the corpus cases run one at a time; 213 s): **5 of 5
+  pass** — 3 answered correctly, 2 refused as expected, 0 unexpected refusals,
+  0 confidently wrong, 0 errors. Every declared pin holds: the Golay
+  definition, the continuation `integrity never meaning`, and the two
+  boundary refusals.
+* **What moved, and why.** Against the baseline stored before the split,
+  `corpus define golay code` is byte-identical. The other four differ in their
+  figures — `define zyxwv` counts ten sentences in eight documents where the
+  baseline counted seven in six, the `address of seven` coordinates moved with
+  the positional counts, and one continuation runs a token further — and the
+  two refusals carry the reading's name in front (`corpus (define): `), which
+  is the route the evaluation prints, not the answer. The split keeps a record
+  out of the corpus; it cannot hold still a corpus the rounds keep writing to,
+  so **P2 stays missed**.
+* **The skip pinned.** `tests/test_confidence_curve.py` gains
+  `test_the_baseline_stays_out_of_the_counted_corpus`: `_frozen` is in
+  `reader.SKIP_DIRECTORIES`, the baseline path's parent folder is `_frozen`,
+  and a walk of a temporary root never yields the prose under its `_frozen/`.
+  The file's 17 tests pass.
+* **The record.** `CONFIDENCE_CURVE_STUDY` §8.3 (the re-read) and §8.4 (the
+  pin); `WORK.yaml` row 3; this phase.
+
+---
+
 ## Phase 208 — a definition grade that predicts agreement, and the frozen path repaired
 
 The first half repairs what Phase 207 left: the frozen path's baseline lived

@@ -26,7 +26,8 @@ file_refs:
   lean_missing: []
   missing: []
   prose: CONFIDENCE_CURVE_STUDY.md
-  test: []
+  test:
+  - test_confidence_curve.py
   wheel: []
 follow_ups: []
 hand_fields: []

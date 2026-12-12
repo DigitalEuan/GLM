@@ -325,6 +325,20 @@ round. **A frozen path cannot be held still across a round that writes words
 about the questions it asks**; only a stored copy of the corpus would hold it,
 and that is a heavier change than this round takes.
 
+**The corpus cases on the split tree (12 December 2026).**
+`python3 -m glm_universal.evaluation --only corpus --jobs 1` asks the five
+`corpus` cases of the end-to-end evaluation (213 s): **5 of 5 pass** — 3
+answered correctly, 2 refused as expected, none unexpectedly refused, none
+confidently wrong. Every declared pin holds. Against the baseline taken before
+the split, `corpus define golay code` is byte-identical; the other four differ
+in their figures (`define zyxwv` counts ten sentences in eight documents where
+the baseline counted seven in six, the `address of seven` coordinates moved
+with the positional counts, and one continuation runs a token further), and
+the two refusals carry the reading's name in front (`corpus (define): `),
+which is the route the evaluation prints and not the answer. The split keeps a
+record out of what the corpus counts; it cannot hold still a corpus the rounds
+keep writing to, so P2 stays missed.
+
 **The take re-reads §7's marks on this tree: 7 of 8.** The guards are the same
 two `(2, 2/3)` and `(1, 1/5)`; the held-out figures are 59.3% at 7.0% (sure)
 and 32.2% at 40.6% (balanced). **C3 is met now** — 59.3% is 3.07 times the
@@ -340,7 +354,12 @@ corpus does.
   corpus, so the questions are re-asked on the documents the baseline read
   rather than on a tree the round is writing to. The baseline is out of the
   corpus and the comparison is eleven readings on the loaded corpus, so this
-  is now cheap to take and still cannot close.
+  is now cheap to take and still cannot close. The skip itself is pinned by
+  `tests/test_confidence_curve.py`
+  (`test_the_baseline_stays_out_of_the_counted_corpus`): `_frozen` is in
+  `reader.SKIP_DIRECTORIES`, the baseline's folder is `_frozen`, and a walk of
+  a temporary root never enters it — so the baseline cannot slip back into the
+  counted corpus without a test failing.
 * The rest of §7.4, unchanged: a calibration fold whose model is trained on as
   many documents as the held-out model's, and the sure bar as an absolute
   precision (§8.2's P5 already states one, at 55%). The modes and the

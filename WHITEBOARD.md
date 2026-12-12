@@ -1,5 +1,25 @@
 # Whiteboard — the round in progress
 
+## The corpus cases re-read, and the skip pinned (12 December 2026)
+
+**The cases, on the split tree.** `evaluation --only corpus --jobs 1` ran the
+five pinned corpus answers in 213 s: **5 of 5 pass** — 3 answered correctly, 2
+refused as expected, none unexpectedly refused, none wrong. Every declared pin
+holds.
+
+**What moved.** `corpus define golay code` is byte-identical to the baseline
+taken before the split. The other four differ in their figures — `define
+zyxwv` counts ten sentences in eight documents where it counted seven in six,
+the `address of seven` coordinates moved with the positional counts, one
+continuation runs a token further — and the two refusals carry the reading's
+name in front, which is the route, not the answer. The corpus grew; the split
+pins a record, not the corpus, so **P2 stays missed**.
+
+**The skip, pinned.** `tests/test_confidence_curve.py` gains
+`test_the_baseline_stays_out_of_the_counted_corpus`: `_frozen` is in
+`reader.SKIP_DIRECTORIES`, the baseline's folder is `_frozen`, and a walk of a
+temporary root never yields prose under `_frozen/`. 17 tests in the file pass.
+
 ## The baseline moved out, the trace cut, and a grade that does not predict (12 December 2026)
 
 **The frozen path, repaired.** The baseline moved from `knowledge/_data/` to

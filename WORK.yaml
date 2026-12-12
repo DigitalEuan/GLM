@@ -160,6 +160,10 @@
 # its trace cut; and the definition grade was declared and measured at 2 of 5
 # marks, so line 3's next step is a score that can reach its top band).
 
+# Also 12 December 2026 (the re-read: the five pinned corpus cases pass 5 of 5
+# on the split tree, and `tests/test_confidence_curve.py` now pins `_frozen` as
+# a skipped folder, so the baseline cannot slip back into the counted corpus).
+
 schema: glm-work/v1
 last_altered: 12 December 2026
 
@@ -208,7 +212,7 @@ items:
     stage: ready
     studies: [CONFIDENCE_CURVE_STUDY, CORPUS_DEFINITIONS_STUDY, CORPUS_KNOWLEDGE_STUDY, DEFINITION_GRADE_STUDY]
     read: "CONFIDENCE_CURVE_STUDY.md §7.4; CORPUS_DEFINITIONS_STUDY.md §7.4; CORPUS_KNOWLEDGE_STUDY.md §7.5; DEFINITION_GRADE_STUDY.md §7"
-    next: "The modes answer on the path (12 December 2026, CONFIDENCE_CURVE_STUDY §8: 5 of 6 marks, P2 missed because the round's prose is corpus text) and the definition grade was declared and measured: DEFINITION_GRADE_STUDY reads 2 of 5 marks, because the four parts fire on 5, 5, 18 and 1 of 22 answers and never together, so the top band is empty and the order inverts. Next: a score that can reach its top band — a conjunction of strength, source and support of three — declared before it is measured, and a wider glossary, since 22 answered terms cannot settle a rate."
+    next: "The modes answer on the path (12 December 2026, CONFIDENCE_CURVE_STUDY §8: 5 of 6 marks, P2 missed because the round's prose is corpus text), the five pinned corpus cases were re-read on the split tree (5 of 5 pass, the skip now pinned by a test) and the definition grade was declared and measured: DEFINITION_GRADE_STUDY reads 2 of 5 marks, because the four parts fire on 5, 5, 18 and 1 of 22 answers and never together, so the top band is empty and the order inverts. Next: a score that can reach its top band — a conjunction of strength, source and support of three — declared before it is measured, and a wider glossary, since 22 answered terms cannot settle a rate."
 
   - id: friction-four
     marker: "4"
