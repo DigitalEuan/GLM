@@ -202,3 +202,15 @@ The absolute PCM16 view is the control. The temporal-delta view stores the first
 At the final block, temporal deltas achieved 23,062/75,000 relation hits and saved 36,698 payload bytes before model metadata. The absolute control achieved 826/75,000 hits and lost 7,774 payload bytes. Exact model metadata changed the result: temporal deltas used 2,509,930 model bytes and were 2,473,232 bytes above raw total storage; absolute addressing used 3,939,351 model bytes and was 3,947,125 bytes above raw. Thus Step 42 validates exact persisted interoperability and confirms a substantial relative improvement, but does not justify a storage promotion.
 
 Position and orientation are declared as `time` and `forward_time`. The broader perspective idea is supported, but any rotation, reversal, or other adjustment must be an explicit invertible transform included in the persisted identity rather than an implicit reinterpretation.
+
+## Step 43: explicit model reuse horizons and exact-arithmetic audit
+
+Step 43 is implemented in `scripts/tct_phase5_step43_model_reuse_horizons.py`. The pilot result is `working/phase5_step43_model_reuse_horizons_pilot.json`, SHA-256 `b0266625c733fca9d66f0d70e6d4a3e7612ec97b634e3bf987412492b08a6357`. The full result is `working/phase5_step43_model_reuse_horizons.json`, SHA-256 `0046f167d1e96ebb365d67b403ef5de6456bfab837658020347b742ae361dac6`.
+
+Step 43 freezes a strict channel-local model at a declared checkpoint and reuses it over multiple rolling blocks without model updates. Reuse horizons of 1, 2, 4, and 7 blocks were tested from 1/8 and 4/8 anchors. Every payload includes a 32-byte SHA-256 model digest, making the model binding explicit; the model itself is charged once per channel and horizon.
+
+The full experiment passed exact PCM16 decoding for both absolute and temporal-delta views over all tested channels, anchors, horizons, and blocks. The arithmetic audit found no float literals, `float()` calls, or true-division operators in Step 42 or Step 43. All data and accounting calculations are integer-only. Wall-clock time is retained solely as an observational diagnostic.
+
+The best temporal-delta case froze its model at 1/8 and reused it through 7 blocks, covering 525,000 transitions. It charged 458,870 model bytes and produced 2,035,222 total persisted bytes against 1,575,000 raw address bytes, leaving a 460,222-byte deficit. The absolute control left a 720,150-byte deficit at the same horizon. Thus reuse amortizes the temporal-delta model relative to short horizons and remains materially better than absolute PCM, but the current exact persisted representation is not yet net storage-positive.
+
+Position and orientation remain explicit as `time` and `forward_time`; reuse never silently rotates or reinterprets the stream. Any future perspective transform must remain an exact, declared, invertible part of the model and payload identity.
