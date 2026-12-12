@@ -128,3 +128,13 @@ This phase freezes a strict channel-local model at checkpoint 1/8 or 4/8 and reu
 The exact arithmetic method was explicitly audited. Step 43 and Step 42 contain no float literals, `float()` calls, or true-division operators. All experiment arithmetic uses integers and integer numerator/denominator records. Only wall-clock duration is a float observational field; it is not used by any data, payload, model, ratio, or acceptance calculation.
 
 At the strongest temporal-delta case, anchor 1/8 reused for 7 blocks over 525,000 transitions. Model bytes were 458,870; total persisted bytes were 2,035,222 versus 1,575,000 raw address bytes, leaving a -460,222-byte total delta. The absolute control left -720,150 bytes at the same horizon. The temporal-delta view is consistently better, but current model metadata and payload framing still do not achieve net storage savings. Next work should target compact persisted model representation or a longer real-data reuse horizon.
+
+## Step 44 result: compact persisted-model representation
+
+Implemented in `scripts/tct_phase5_step44_compact_persisted_model.py`. The pilot artifact is `working/phase5_step44_compact_persisted_model_pilot.json`, SHA-256 `d9428edbe03593430191ee5bedff2bbbd2313c93c74e086bb269164825bdeeb8`; the full artifact is `working/phase5_step44_compact_persisted_model.json`, SHA-256 `5aa434af10c4cfa6e8bef830a6b70422122affd4a62f961b7663eacfedc179e1`.
+
+The compact representation is deterministic binary state for the strict relation model: sorted predecessor addresses, 16-bit candidate counts, and 24-bit candidate addresses, with explicit perspective, channel, position, orientation, and training-boundary identity. It omits the unused global-frequency table. The candidate lists are compared against Step 42 before any payload is decoded.
+
+Exact candidate-list equality, exact PCM16 replay, compact model reload, and malformed-record rejection all passed for the real stereo source over the full seven-block span. The Step 44 arithmetic audit found no float literals, `float()` calls, or true-division operators in Step 44 or Step 42.
+
+Temporal-delta compact model bytes fell from 458,870 to 227,687, saving 231,183 bytes. Total persisted bytes fell from 2,035,222 to 1,804,039; the deficit versus 1,575,000 raw address bytes fell from 460,222 to 229,039. Absolute PCM improved from a 720,150-byte deficit to 390,432 bytes. Payload semantics, candidate ordering, hit counts, and exact reconstructed PCM16 data were unchanged. The compact model is therefore a validated improvement but not yet net-storage-positive.

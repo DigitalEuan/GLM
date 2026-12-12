@@ -214,3 +214,13 @@ The full experiment passed exact PCM16 decoding for both absolute and temporal-d
 The best temporal-delta case froze its model at 1/8 and reused it through 7 blocks, covering 525,000 transitions. It charged 458,870 model bytes and produced 2,035,222 total persisted bytes against 1,575,000 raw address bytes, leaving a 460,222-byte deficit. The absolute control left a 720,150-byte deficit at the same horizon. Thus reuse amortizes the temporal-delta model relative to short horizons and remains materially better than absolute PCM, but the current exact persisted representation is not yet net storage-positive.
 
 Position and orientation remain explicit as `time` and `forward_time`; reuse never silently rotates or reinterprets the stream. Any future perspective transform must remain an exact, declared, invertible part of the model and payload identity.
+
+## Step 44: compact persisted-model representation
+
+Step 44 is implemented in `scripts/tct_phase5_step44_compact_persisted_model.py`. The pilot result is `working/phase5_step44_compact_persisted_model_pilot.json`, SHA-256 `d9428edbe03593430191ee5bedff2bbbd2313c93c74e086bb269164825bdeeb8`. The full result is `working/phase5_step44_compact_persisted_model.json`, SHA-256 `5aa434af10c4cfa6e8bef830a6b70422122affd4a62f961b7663eacfedc179e1`.
+
+Step 44 reduces model overhead without changing the learned relation candidates or payload contract. The compact binary record stores sorted predecessor addresses, candidate counts, and 24-bit candidate addresses, plus explicit perspective, channel, position, orientation, and training boundary metadata. It omits only the unused global-frequency table. The compact loader is accepted only when every candidate list equals the Step 42 reference list exactly.
+
+The full seven-block replay over real stereo PCM16 passed candidate equality, exact PCM16 reconstruction, and malformed-model/payload rejection tests. Temporal-delta model bytes fell from 458,870 to 227,687, saving 231,183 bytes. Total persisted bytes fell from 2,035,222 to 1,804,039, reducing the raw-storage deficit from 460,222 to 229,039 bytes. Absolute PCM improved from a 720,150-byte deficit to 390,432 bytes. Payload bytes, hit counts, stream boundaries, position, orientation, and exact output remained unchanged.
+
+This is a real compactness improvement, not a semantic or predictive change. The seven-block temporal-delta path is still net-negative, so no production promotion is justified. The next phase should test whether compact state plus longer reuse or a further exact structural encoding can cross the storage boundary.
