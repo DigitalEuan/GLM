@@ -437,8 +437,8 @@ items:
     unmet precondition and expects a refusal, no solvable task names one. 12 tests pass.'
   last_action: '12 December 2026: advanced to measured'
   next_step: 'P7 is the next package: it waits on provenance for the 210 unresolved chemistry cells,
-    which is the owner''s, and the record stands at measured until it is taken -- absorption needs an
-    item-level absorbed_into, which is P7''s modules, so the item is not absorbed while P7 is open.
+    which is the owner''s, and the record stands at measured until it is taken -- absorption needs
+    an item-level absorbed_into, which is P7''s modules, so the item is not absorbed while P7 is open.
     P6 records no Lean owed -- the Python source index states no finite claim for the build to check;
     the Lean owed for P3, P4, P5, the adversarial set and the dashboard needs the owner''s toolchain.'
 - id: HISTORY_RECORDED_NOW_V4_STUDY
@@ -7419,3 +7419,42 @@ items:
     where the tree already held it: H2O'
   next_step: fill in studies/SCHOOL_FACTS_STUDY.md (every TO WRITE) and fix its marks before any code;
     then name the tests and `advance school_facts tested`
+- id: rgb_study
+  path: ToDo/rgb_study
+  kind: code
+  offers: 'A working exact RGB research space: a 256 x 256 x 256 address space in which a packed 24-bit
+    colour is an address, with exact proximity (Chebyshev shells over width-4 RGB bins), candidate-frontier
+    retrieval certificates (certified_complete, certified_tie_complete, exact_exhaustive, inconclusive),
+    exact storage accounting in bytes (3 per literal address, 1 per rank, model bytes charged separately),
+    a conservative model-use gate, and reversible read perspectives (audio temporal deltas) tested
+    on five real images, real stereo PCM16 audio and 1,000 real puzzle rows. 27 scripts in scripts/,
+    every result stored in working/ with its SHA-256; the README and Whiteboard.md record each step
+    and its negative controls.'
+  glm_gain:
+    gives: a completeness certificate for a bounded top-K search -- a returned list that says whether
+      it is complete, tie-complete, exhaustive or inconclusive -- and an exact byte contract that
+      charges payload and model separately, so a stored answer can say what it costs.
+    reaches: '`tool nearest-address` and the corpus address read (`corpus address of seven`), beside
+      the nearest list they already return; and the stored takes, where a byte cost line has no home
+      today.'
+    shows: on the GLM's own address tables, every returned nearest list carries a certificate state
+      that agrees with the exhaustive oracle, and an inconclusive state appears where equal-distance
+      ties can still change the list; the cost contract is shown on one stored take.
+  disposition:
+    decision: helps
+    basis: The item's own recorded results (Whiteboard.md steps 20, 39, 40, 41, 44) and the GLM's
+      exhaustive nearest oracle (`reasoning/lean_address.nearest_points_exhaustive`), which the GLM
+      has but does not report per query; the look and its marks are written in studies/RGB_STUDY.md.
+    date: 12 December 2026
+  stage: study_drafted
+  studies:
+  - RGB_STUDY
+  last_action: '12 December 2026: studies/RGB_STUDY.md written from the two documents and the 27 scripts
+    (the certificate and the byte contract taken, the RGB metric and the compression claim left), its
+    four marks R1-R4 declared; the item''s tests wait on data it does not ship'
+  next_step: 'test: the scripts need Pillow, a real image, real PCM16 audio and puzzles.csv, and the
+    item ships none of them (its image path is also an absolute path of the author''s machine), so no
+    item test can be run here; the next round either takes R1 on the GLM''s own address table -- where
+    the exhaustive oracle is already in the tree and no item data is needed -- or the owner supplies
+    one image, the PCM16 excerpt and puzzles.csv, and the named tests run before `advance rgb_study
+    tested`'

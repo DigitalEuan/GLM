@@ -1,0 +1,90 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 12 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: 'No mark is taken on the GLM yet; the draft rests on the item''s own measurements: 28,726
+  of 28,726 certificate queries reproduced the exhaustive candidate list, 10 of 98 storage rows passed
+  the conservative gate, and the declared audio delta view raised relation hits from 826 to 23,062 of
+  75,000 while its payload grew by 36,748 bytes.'
+directives:
+- D22
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - reasoning/lean_address.py
+  - reasoning/nearest_address.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: RGB_STUDY.md
+  test: []
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: RGB_STUDY
+junctions: []
+last_altered: 12 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - R1
+  - R2
+  - R3
+  - R4
+  met: []
+  missed: []
+perturbations: []
+phase: 210
+predecessors: []
+question: Does the supplied item `rgb_study` — an exact 256 × 256 × 256 RGB working space with candidate-frontier
+  certificates, byte accounting, a model-use gate and reversible read perspectives — offer the GLM a claim
+  it does not already make, and what exactly can be taken from it?
+recomputed_by: (hand-written argument; nothing to recompute)
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 0-what-this-document-is
+  heading: 0. What this document is
+- anchor: 1-what-the-item-offers-and-what-is-taken-from-it
+  heading: 1. What the item offers, and what is taken from it
+- anchor: 2-the-questions
+  heading: 2. The questions
+- anchor: 3-the-marks-declared-before-the-code
+  heading: 3. The marks, declared before the code
+- anchor: 4-controls
+  heading: 4. Controls
+- anchor: 5-lean-obligations
+  heading: 5. Lean obligations
+- anchor: 6-what-this-round-does-not-do
+  heading: 6. What this round does not do
+- anchor: 7-files
+  heading: 7. Files
+- anchor: 8-the-measurement
+  heading: 8. The measurement
+status: open
+successors: []
+superseded_by: ''
+supersedes: []
+title: The RGB study — a certified frontier and a byte contract, and what of it the GLM can take
+verdict: 'Not yet measured on the GLM, and the look is done: partly, and the part is named. The certificate
+  and the byte contract transfer: the GLM''s nearest lists are exact but do not say so per query, and
+  no stored take carries a byte cost. The item''s own numbers refuse the other two claims — it promotes
+  no compression (10 of 98 rows accepted) and shows that RGB distance is not a semantic metric on audio
+  (19 of 256 against 95 of 256 for the native distance).'
+wobble_deps: []

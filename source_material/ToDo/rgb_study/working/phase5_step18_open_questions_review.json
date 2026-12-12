@@ -1,0 +1,94 @@
+{
+  "format": "C3R5-STEP18-OPEN-QUESTION-REVIEW-JSON",
+  "step18_artifact": "working/phase5_step18_width384_class_pilot.json",
+  "step18_method": {
+    "real_image_classes": [
+      "low_colour_structured",
+      "medium_colour",
+      "photographic"
+    ],
+    "sample_width": 384,
+    "capacities": [16384, 32768],
+    "fresh_process_per_case": true,
+    "promoted_variant": "variant4_bounded_shell_cache_precomputed_tuples",
+    "all_six_cases_exact_checks_pass": true
+  },
+  "capacity_result": {
+    "low_colour_structured": {
+      "palette_size": 53584,
+      "winner_capacity": 32768,
+      "wall_seconds_16384": 70.309,
+      "wall_seconds_32768": 68.143,
+      "peak_rss_kib_16384": 587252,
+      "peak_rss_kib_32768": 592688
+    },
+    "medium_colour": {
+      "palette_size": 52993,
+      "winner_capacity": 32768,
+      "wall_seconds_16384": 108.186,
+      "wall_seconds_32768": 106.894,
+      "peak_rss_kib_16384": 610824,
+      "peak_rss_kib_32768": 615216
+    },
+    "photographic": {
+      "palette_size": 89251,
+      "winner_capacity": 16384,
+      "wall_seconds_16384": 137.924,
+      "wall_seconds_32768": 138.221,
+      "peak_rss_kib_16384": 808288,
+      "peak_rss_kib_32768": 812352
+    }
+  },
+  "open_questions": [
+    {
+      "id": 1,
+      "status": "partially_answered",
+      "answer": "No universal capacity winner was observed. 32768 won two of three width-384 classes; 16384 won the photographic case."
+    },
+    {
+      "id": 2,
+      "status": "answered_for_tested_rule",
+      "answer": "No. Second-use admission reduced mean RSS by 14258 KiB and increased mean wall time by 5.70% across five real images."
+    },
+    {
+      "id": 3,
+      "status": "answered_for_tested_representations",
+      "answer": "No. Shared-bin, palette-index, array, and byte representations reduced some memory measures but regressed wall time under the production acceptance rule."
+    },
+    {
+      "id": 4,
+      "status": "partially_answered",
+      "answer": "RGB fallback queries dominate the remaining Phase 5 runtime. A complete stable percentage split among sorting, gathering, shell traversal, tuple lookup, and policy overhead remains open."
+    },
+    {
+      "id": 5,
+      "status": "open",
+      "answer": "The active study uses RGB bin width 4. Alternative widths have not completed the full exactness and cost regression."
+    },
+    {
+      "id": 6,
+      "status": "answered_for_tested_rules",
+      "answer": "No promoted improvement. RGB-first remained best supported; unconditional sparse-first worsened weighted mean rank by 7.08 positions, and selective sparse ownership changed it by +0.0017 positions with +1.15% mean wall time."
+    },
+    {
+      "id": 7,
+      "status": "open",
+      "answer": "No independent non-image storage and retrieval benchmark with its own invariants has been completed."
+    },
+    {
+      "id": 8,
+      "status": "open",
+      "answer": "The exact address and relation primitives exist, but a reviewed first-class retrieval and analysis operation set has not been specified and validated."
+    }
+  ],
+  "evidence_files": [
+    "working/phase5_step18_width384_class_pilot.json",
+    "working/phase5_rgb_shell_capacity_sweep.json",
+    "working/phase5_rgb_shell_admission_comparison.json",
+    "working/phase5_rgb_shell_bin_refs_regression.json",
+    "working/phase5_rgb_shell_palette_indices_regression.json",
+    "working/phase5_rgb_policy_family_review.json",
+    "working/phase5_adaptive_family_comparison.json",
+    "working/phase5_selective_sparse_ownership_paired_comparison.json"
+  ]
+}

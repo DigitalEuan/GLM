@@ -1,0 +1,50 @@
+{
+  "format": "C3R5-RGB-SHELL-MEMORY-BENCHMARK-JSON",
+  "result": {
+    "storage": "bin_refs",
+    "wall_seconds": 50.486765796005784,
+    "user_seconds": 50.361841999999996,
+    "system_seconds": 0.09999,
+    "peak_rss_kib": 278904,
+    "record_sha256": "af6a67c0b21939a12840d22d362e3dcd24eebd1c5684da36439212b0c348a2a0",
+    "record_hash_matches_expected": false,
+    "exact_roundtrip": true,
+    "metrics": {
+      "rank_records": 8037,
+      "literal_records": 8347,
+      "weighted_mean_rank": {
+        "numerator": 2012,
+        "denominator": 47
+      },
+      "maximum_rank": 253
+    },
+    "rgb_variant_stats": {
+      "shell_requests": 74773,
+      "shell_cache_hits": 22402,
+      "shell_cache_entries": 32768,
+      "shell_values_materialized": 6216226,
+      "bounded_selection_calls": 0,
+      "bounded_selection_input_values": 0,
+      "full_sort_calls": 27032,
+      "full_sort_input_values": 14455704,
+      "key_evaluations": 14455704,
+      "shell_cache_evictions": 19603,
+      "shell_cache_capacity": 32768,
+      "tuple_cache_entries": 30923,
+      "shell_cache_storage": "bin_refs",
+      "shell_cache_max_values": null,
+      "shell_cache_admission": "first_use",
+      "shell_cache_seen_keys": 0
+    },
+    "shell_cache_entries": 32768,
+    "shell_cache_value_references": 3896725,
+    "parameters": {
+      "source": "/home/ubuntu/upload/search_images/BV2khKv7sjjK.jpg",
+      "width": 256,
+      "shell_budget": 2,
+      "capacity": 32768,
+      "max_values": null,
+      "admission": "first_use"
+    }
+  }
+}

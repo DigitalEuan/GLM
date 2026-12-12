@@ -1,0 +1,67 @@
+{
+  "format": "C3R5-RGB-SHELL-MEMORY-DECISION-JSON",
+  "production_default": {
+    "variant": "variant4_bounded_shell_cache_precomputed_tuples",
+    "capacity": 32768,
+    "storage": "tuple",
+    "precomputed_rgb_tuples": true
+  },
+  "reference_record_sha256": "1beda5fa12ed11f689eb71e1bf0dae6cc5b779c242caf6c423be857186454f04",
+  "production_checks": {
+    "exact_roundtrip": true,
+    "relation_record_equality": true,
+    "rank_frontier": true,
+    "record_count": true,
+    "production_variant": true,
+    "precomputed_tuple_cache": true,
+    "same_image_reference_record_count": true
+  },
+  "memory_runs": [
+    {
+      "artifact": "phase5_rgb_shell_memory_tuple.json",
+      "storage": "tuple",
+      "max_values": null,
+      "wall_seconds": 63.85548269100036,
+      "peak_rss_kib": 345088,
+      "shell_cache_hits": 19432,
+      "shell_cache_value_references": 3567288
+    },
+    {
+      "artifact": "phase5_rgb_shell_memory_array_u32.json",
+      "storage": "array_u32",
+      "max_values": null,
+      "wall_seconds": 65.01925496999684,
+      "peak_rss_kib": 453624,
+      "shell_cache_hits": 19432,
+      "shell_cache_value_references": 3567288
+    },
+    {
+      "artifact": "phase5_rgb_shell_memory_bytes_u32.json",
+      "storage": "bytes_u32",
+      "max_values": null,
+      "wall_seconds": 64.99248970199915,
+      "peak_rss_kib": 452392,
+      "shell_cache_hits": 19432,
+      "shell_cache_value_references": 14269152
+    },
+    {
+      "artifact": "phase5_rgb_shell_memory_admit256.json",
+      "storage": "tuple",
+      "max_values": 256,
+      "wall_seconds": 64.35912859499877,
+      "peak_rss_kib": 337340,
+      "shell_cache_hits": 18104,
+      "shell_cache_value_references": 2648270
+    },
+    {
+      "artifact": "phase5_rgb_shell_memory_admit512.json",
+      "storage": "tuple",
+      "max_values": 512,
+      "wall_seconds": 63.76740726299977,
+      "peak_rss_kib": 343016,
+      "shell_cache_hits": 19275,
+      "shell_cache_value_references": 3305502
+    }
+  ],
+  "decision": "retain tuple-backed 32768 cache in production; keep compact storage and admission policies opt-in experimental because no tested alternative demonstrated lower RSS without a wall-time regression against the selected winner."
+}

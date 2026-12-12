@@ -1,0 +1,45 @@
+{
+  "format": "C3R5-RGB-SHELL-MEMORY-BENCHMARK-JSON",
+  "result": {
+    "storage": "array_u32",
+    "wall_seconds": 65.01925496999684,
+    "user_seconds": 64.80299000000001,
+    "system_seconds": 0.19994299999999998,
+    "peak_rss_kib": 453624,
+    "record_sha256": "1beda5fa12ed11f689eb71e1bf0dae6cc5b779c242caf6c423be857186454f04",
+    "record_hash_matches_expected": true,
+    "exact_roundtrip": true,
+    "metrics": {
+      "rank_records": 4155,
+      "literal_records": 17861,
+      "weighted_mean_rank": {
+        "numerator": 336367,
+        "denominator": 4155
+      },
+      "maximum_rank": 249
+    },
+    "rgb_variant_stats": {
+      "shell_requests": 94504,
+      "shell_cache_hits": 19432,
+      "shell_cache_entries": 32768,
+      "shell_values_materialized": 7976181,
+      "bounded_selection_calls": 0,
+      "bounded_selection_input_values": 0,
+      "full_sort_calls": 33017,
+      "full_sort_input_values": 17113935,
+      "key_evaluations": 17113935,
+      "shell_cache_evictions": 42304,
+      "shell_cache_capacity": 32768,
+      "tuple_cache_entries": 41693,
+      "shell_cache_storage": "array_u32"
+    },
+    "shell_cache_entries": 32768,
+    "shell_cache_value_references": 3567288,
+    "parameters": {
+      "source": "/home/ubuntu/upload/search_images/dpishaB8rzyn.jpg",
+      "width": 256,
+      "shell_budget": 2,
+      "capacity": 32768
+    }
+  }
+}

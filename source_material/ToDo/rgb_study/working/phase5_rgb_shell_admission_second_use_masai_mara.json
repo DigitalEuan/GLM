@@ -1,0 +1,50 @@
+{
+  "format": "C3R5-RGB-SHELL-MEMORY-BENCHMARK-JSON",
+  "result": {
+    "storage": "tuple",
+    "wall_seconds": 82.51692288200138,
+    "user_seconds": 82.29058500000001,
+    "system_seconds": 0.20965999999999999,
+    "peak_rss_kib": 297380,
+    "record_sha256": "d69d665b2dba34629bace0124f65fde83b7f6f261da757b8f71633013efef268",
+    "record_hash_matches_expected": false,
+    "exact_roundtrip": true,
+    "metrics": {
+      "rank_records": 9046,
+      "literal_records": 12714,
+      "weighted_mean_rank": {
+        "numerator": 501799,
+        "denominator": 9046
+      },
+      "maximum_rank": 256
+    },
+    "rgb_variant_stats": {
+      "shell_requests": 62950,
+      "shell_cache_hits": 28887,
+      "shell_cache_entries": 10726,
+      "shell_values_materialized": 1959477,
+      "bounded_selection_calls": 0,
+      "bounded_selection_input_values": 0,
+      "full_sort_calls": 27039,
+      "full_sort_input_values": 16783541,
+      "key_evaluations": 16783541,
+      "shell_cache_evictions": 0,
+      "shell_cache_capacity": 32768,
+      "tuple_cache_entries": 28566,
+      "shell_cache_storage": "tuple",
+      "shell_cache_max_values": null,
+      "shell_cache_admission": "second_use",
+      "shell_cache_seen_keys": 12611
+    },
+    "shell_cache_entries": 10726,
+    "shell_cache_value_references": 1959477,
+    "parameters": {
+      "source": "/home/ubuntu/tct_color_codec/masai_mara_landscape.jpg",
+      "width": 256,
+      "shell_budget": 2,
+      "capacity": 32768,
+      "max_values": null,
+      "admission": "second_use"
+    }
+  }
+}

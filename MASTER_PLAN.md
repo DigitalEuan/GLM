@@ -187,6 +187,43 @@ as everything else: only the open phase is state.
 
 ---
 
+## Phase 210 — the RGB study brought in and read for what it gives
+
+The owner supplied a working exact RGB research space
+(`source_material/ToDo/rgb_study`: 150 files, 51 MB, 27 scripts and 121 stored
+artifacts). This round brings it in, files it under the intake, and reads it
+for what the GLM can take. Study: [`RGB_STUDY.md`](studies/RGB_STUDY.md).
+
+* **Brought in and filed.** The folder came from the repository's `main`
+  byte for byte (`git checkout FETCH_HEAD -- source_material/ToDo/rgb_study`),
+  and `intake adopt` gave it a record. The triage names it a `code` item and
+  says what it gives, where the GLM would reach it and what would show it; the
+  study is scaffolded and written, so the item stands at *study drafted* in
+  `ToDo/`. Nothing is absorbed.
+* **Two things taken.** (1) The candidate-frontier certificate: four states
+  (`certified_complete`, `certified_tie_complete`, `exact_exhaustive`,
+  `inconclusive`) on a bounded top-K search, proved on 28,726 real queries with
+  zero mismatches to an exhaustive oracle. The GLM's nearest lists are exact
+  but never say so per query, and the oracle to check them
+  (`nearest_points_exhaustive`) is already in the tree. (2) The byte contract:
+  payload, rank, bitmap and model bytes under a stated rule, so a stored take
+  can say what it costs.
+* **Two things left, on the item's own numbers.** The RGB metric is not
+  semantic: on real audio it recalled 19 of 256 targets where the native
+  amplitude distance recalled 95 of 256. And there is no compression: 10 of
+  98 strict rows passed the item's own conservative gate, all from one
+  structured image. The GLM takes the accounting rule, not the claim.
+* **What it cannot do here.** The item's scripts need Pillow, a real image,
+  real PCM16 audio and `puzzles.csv`, and it ships none of them; no item test
+  runs, so the *tested* gate waits on data only the owner holds. The four
+  marks (R1-R4) are declared in `RGB_STUDY.md` §3 before any GLM code.
+* **The cost to the corpus.** 150 files of supplied prose and JSON join the
+  counted corpus, so every stored take is stale after this round; the documents
+  check is locked, so none is re-taken, and `DIGEST.md` gains the study when it
+  is next written.
+
+---
+
 ## Phase 209 — the corpus cases re-read, and the skip pinned
 
 Phase 208 moved the frozen path's baseline to `_frozen/`, a directory the

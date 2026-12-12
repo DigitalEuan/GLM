@@ -1,0 +1,79 @@
+{
+  "format": "C3R5-ADAPTIVE-FAMILY-EXPERIMENT-JSON",
+  "result": {
+    "label": "masai_mara_landscape",
+    "source": "/home/ubuntu/tct_color_codec/masai_mara_landscape.jpg",
+    "source_sha256": "ac3f498b860752f3922d4c784d0b5da8f1282b27cf8169a185fdc63e717b3984",
+    "order_name": "rgb_first",
+    "family_order": [
+      "rgb",
+      "shape",
+      "sparse"
+    ],
+    "ownership_rule": "selective_sparse",
+    "sample": {
+      "width": 256,
+      "height": 170,
+      "pixel_sha256": "2bde9b5daa4c3e5b5da473ba9e2dd8739846cffa01a421d528187e8b6a19e62a"
+    },
+    "wall_seconds": 125.52636151800107,
+    "peak_rss_kib": 277056,
+    "record_sha256": "08ccd226c44cd30cf576a3a61846f9a9d8f88cce0d13d3e3b67fe766a684129b",
+    "fallback_candidate_sha256": "cd1873d1435de6ef726c2e2c1e68b97b02a5bc3f79e08075efb99b8078cbd485",
+    "relation_record_sha256": "5d74853fc4219ea008d5c176c428176582e45234e3cd91a5852ecf12155c4168",
+    "relation_record_count": 3886,
+    "exact_roundtrip": true,
+    "metrics": {
+      "test_pixels": 21760,
+      "rank_records": 9046,
+      "literal_records": 12714,
+      "rank_coverage": {
+        "numerator": 4523,
+        "denominator": 10880
+      },
+      "literal_fraction": {
+        "numerator": 6357,
+        "denominator": 10880
+      },
+      "weighted_mean_rank": {
+        "numerator": 250935,
+        "denominator": 4523
+      },
+      "maximum_rank": 256,
+      "family_usage": {
+        "atlas": 358967,
+        "relation": 994816,
+        "rgb": 4003396,
+        "shape": 213001,
+        "sparse": 380
+      },
+      "relation_supported_states": 3886
+    },
+    "fallback_cache_entries": 17818,
+    "unique_fallback_family_inputs": {
+      "rgb": 3991232,
+      "shape": 212679,
+      "sparse": 285084
+    },
+    "unique_fallback_family_selected": {
+      "rgb": 3990856,
+      "shape": 212542,
+      "sparse": 376
+    },
+    "rgb_query_stats": {
+      "queries": 15124,
+      "certified_queries": 15124,
+      "populated_bins_visited": 2518997,
+      "max_shell_radius": 12
+    },
+    "sparse_query_stats": {
+      "queries": 15124,
+      "cache_hits": 2694,
+      "populated_cells_visited": 1167351,
+      "candidate_entries_seen": 31387195,
+      "bounded_queries": 15124,
+      "exhaustive_queries": 0,
+      "maximum_shell_radius": 2
+    }
+  }
+}

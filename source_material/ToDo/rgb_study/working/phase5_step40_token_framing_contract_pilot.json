@@ -1,0 +1,641 @@
+{
+  "format": "C3R5-STEP40-TOKEN-FRAMING-CONTRACT-JSON",
+  "source_artifact": "/home/ubuntu/glm_rgb_upload/source_material/ToDo/rgb_study/working/phase5_step38_model_persistence_reuse_pilot.json",
+  "source_artifact_sha256": "e4622689b4ffa49bd96746bab4118a8f5c82489d7de5f60c55836a686a39fb0e",
+  "contract": {
+    "concrete_format": "one miss bitmap bit per transition, one byte for each hit rank, three literal bytes for each miss",
+    "rank_alphabet": "all 256 byte values retained",
+    "legacy_escape_view": "abstract comparison only; no distinct escape byte can coexist with all 256 rank values in one byte",
+    "model_bytes_separate": true,
+    "production_promotion": false
+  },
+  "domains": [
+    {
+      "domain": "image_rgb",
+      "source": "/home/ubuntu/upload/search_images/OtObEIWao1i0.png",
+      "strict_frozen_rows_tested": 14,
+      "strict_bitmap_eligible_rows": [
+        {
+          "checkpoint": {
+            "numerator": 1,
+            "denominator": 8
+          },
+          "reuse_end": {
+            "numerator": 8,
+            "denominator": 8
+          },
+          "scope": "strict_stream_local",
+          "method": "relation",
+          "model_bytes_charged_once": 12550,
+          "transitions": 57344,
+          "misses": 21125,
+          "rank_token_bytes": 36219,
+          "literal_bytes": 63375,
+          "bitmap_bytes": 7168,
+          "bitmap_framed_payload_bytes": 106762,
+          "bitmap_framed_total_bytes": 119312,
+          "raw_payload_bytes": 172032,
+          "bitmap_framed_saving_bytes": 52720,
+          "legacy_abstract_explicit_total_bytes": 133269,
+          "legacy_abstract_explicit_contract_is_wire_complete": false,
+          "candidate_rank_alphabet_preserved": true
+        },
+        {
+          "checkpoint": {
+            "numerator": 1,
+            "denominator": 8
+          },
+          "reuse_end": {
+            "numerator": 8,
+            "denominator": 8
+          },
+          "scope": "strict_stream_local",
+          "method": "global_frequency",
+          "model_bytes_charged_once": 3647,
+          "transitions": 57344,
+          "misses": 17749,
+          "rank_token_bytes": 39595,
+          "literal_bytes": 53247,
+          "bitmap_bytes": 7168,
+          "bitmap_framed_payload_bytes": 100010,
+          "bitmap_framed_total_bytes": 103657,
+          "raw_payload_bytes": 172032,
+          "bitmap_framed_saving_bytes": 68375,
+          "legacy_abstract_explicit_total_bytes": 114238,
+          "legacy_abstract_explicit_contract_is_wire_complete": false,
+          "candidate_rank_alphabet_preserved": true
+        },
+        {
+          "checkpoint": {
+            "numerator": 2,
+            "denominator": 8
+          },
+          "reuse_end": {
+            "numerator": 8,
+            "denominator": 8
+          },
+          "scope": "strict_stream_local",
+          "method": "relation",
+          "model_bytes_charged_once": 21540,
+          "transitions": 49152,
+          "misses": 18979,
+          "rank_token_bytes": 30173,
+          "literal_bytes": 56937,
+          "bitmap_bytes": 6144,
+          "bitmap_framed_payload_bytes": 93254,
+          "bitmap_framed_total_bytes": 114794,
+          "raw_payload_bytes": 147456,
+          "bitmap_framed_saving_bytes": 32662,
+          "legacy_abstract_explicit_total_bytes": 127629,
+          "legacy_abstract_explicit_contract_is_wire_complete": false,
+          "candidate_rank_alphabet_preserved": true
+        },
+        {
+          "checkpoint": {
+            "numerator": 2,
+            "denominator": 8
+          },
+          "reuse_end": {
+            "numerator": 8,
+            "denominator": 8
+          },
+          "scope": "strict_stream_local",
+          "method": "global_frequency",
+          "model_bytes_charged_once": 5131,
+          "transitions": 49152,
+          "misses": 15992,
+          "rank_token_bytes": 33160,
+          "literal_bytes": 47976,
+          "bitmap_bytes": 6144,
+          "bitmap_framed_payload_bytes": 87280,
+          "bitmap_framed_total_bytes": 92411,
+          "raw_payload_bytes": 147456,
+          "bitmap_framed_saving_bytes": 55045,
+          "legacy_abstract_explicit_total_bytes": 102259,
+          "legacy_abstract_explicit_contract_is_wire_complete": false,
+          "candidate_rank_alphabet_preserved": true
+        },
+        {
+          "checkpoint": {
+            "numerator": 3,
+            "denominator": 8
+          },
+          "reuse_end": {
+            "numerator": 8,
+            "denominator": 8
+          },
+          "scope": "strict_stream_local",
+          "method": "relation",
+          "model_bytes_charged_once": 27880,
+          "transitions": 40960,
+          "misses": 18080,
+          "rank_token_bytes": 22880,
+          "literal_bytes": 54240,
+          "bitmap_bytes": 5120,
+          "bitmap_framed_payload_bytes": 82240,
+          "bitmap_framed_total_bytes": 110120,
+          "raw_payload_bytes": 122880,
+          "bitmap_framed_saving_bytes": 12760,
+          "legacy_abstract_explicit_total_bytes": 123080,
+          "legacy_abstract_explicit_contract_is_wire_complete": false,
+          "candidate_rank_alphabet_preserved": true
+        },
+        {
+          "checkpoint": {
+            "numerator": 3,
+            "denominator": 8
+          },
+          "reuse_end": {
+            "numerator": 8,
+            "denominator": 8
+          },
+          "scope": "strict_stream_local",
+          "method": "global_frequency",
+          "model_bytes_charged_once": 5838,
+          "transitions": 40960,
+          "misses": 15419,
+          "rank_token_bytes": 25541,
+          "literal_bytes": 46257,
+          "bitmap_bytes": 5120,
+          "bitmap_framed_payload_bytes": 76918,
+          "bitmap_framed_total_bytes": 82756,
+          "raw_payload_bytes": 122880,
+          "bitmap_framed_saving_bytes": 40124,
+          "legacy_abstract_explicit_total_bytes": 93055,
+          "legacy_abstract_explicit_contract_is_wire_complete": false,
+          "candidate_rank_alphabet_preserved": true
+        },
+        {
+          "checkpoint": {
+            "numerator": 4,
+            "denominator": 8
+          },
+          "reuse_end": {
+            "numerator": 8,
+            "denominator": 8
+          },
+          "scope": "strict_stream_local",
+          "method": "relation",
+          "model_bytes_charged_once": 40610,
+          "transitions": 32768,
+          "misses": 5031,
+          "rank_token_bytes": 27737,
+          "literal_bytes": 15093,
+          "bitmap_bytes": 4096,
+          "bitmap_framed_payload_bytes": 46926,
+          "bitmap_framed_total_bytes": 87536,
+          "raw_payload_bytes": 98304,
+          "bitmap_framed_saving_bytes": 10768,
+          "legacy_abstract_explicit_total_bytes": 88471,
+          "legacy_abstract_explicit_contract_is_wire_complete": false,
+          "candidate_rank_alphabet_preserved": true
+        },
+        {
+          "checkpoint": {
+            "numerator": 4,
+            "denominator": 8
+          },
+          "reuse_end": {
+            "numerator": 8,
+            "denominator": 8
+          },
+          "scope": "strict_stream_local",
+          "method": "global_frequency",
+          "model_bytes_charged_once": 9408,
+          "transitions": 32768,
+          "misses": 3345,
+          "rank_token_bytes": 29423,
+          "literal_bytes": 10035,
+          "bitmap_bytes": 4096,
+          "bitmap_framed_payload_bytes": 43554,
+          "bitmap_framed_total_bytes": 52962,
+          "raw_payload_bytes": 98304,
+          "bitmap_framed_saving_bytes": 45342,
+          "legacy_abstract_explicit_total_bytes": 52211,
+          "legacy_abstract_explicit_contract_is_wire_complete": false,
+          "candidate_rank_alphabet_preserved": true
+        },
+        {
+          "checkpoint": {
+            "numerator": 5,
+            "denominator": 8
+          },
+          "reuse_end": {
+            "numerator": 8,
+            "denominator": 8
+          },
+          "scope": "strict_stream_local",
+          "method": "global_frequency",
+          "model_bytes_charged_once": 11851,
+          "transitions": 24576,
+          "misses": 2094,
+          "rank_token_bytes": 22482,
+          "literal_bytes": 6282,
+          "bitmap_bytes": 3072,
+          "bitmap_framed_payload_bytes": 31836,
+          "bitmap_framed_total_bytes": 43687,
+          "raw_payload_bytes": 73728,
+          "bitmap_framed_saving_bytes": 30041,
+          "legacy_abstract_explicit_total_bytes": 42709,
+          "legacy_abstract_explicit_contract_is_wire_complete": false,
+          "candidate_rank_alphabet_preserved": true
+        },
+        {
+          "checkpoint": {
+            "numerator": 6,
+            "denominator": 8
+          },
+          "reuse_end": {
+            "numerator": 8,
+            "denominator": 8
+          },
+          "scope": "strict_stream_local",
+          "method": "global_frequency",
+          "model_bytes_charged_once": 12866,
+          "transitions": 16384,
+          "misses": 1378,
+          "rank_token_bytes": 15006,
+          "literal_bytes": 4134,
+          "bitmap_bytes": 2048,
+          "bitmap_framed_payload_bytes": 21188,
+          "bitmap_framed_total_bytes": 34054,
+          "raw_payload_bytes": 49152,
+          "bitmap_framed_saving_bytes": 15098,
+          "legacy_abstract_explicit_total_bytes": 33384,
+          "legacy_abstract_explicit_contract_is_wire_complete": false,
+          "candidate_rank_alphabet_preserved": true
+        },
+        {
+          "checkpoint": {
+            "numerator": 7,
+            "denominator": 8
+          },
+          "reuse_end": {
+            "numerator": 8,
+            "denominator": 8
+          },
+          "scope": "strict_stream_local",
+          "method": "global_frequency",
+          "model_bytes_charged_once": 13846,
+          "transitions": 8192,
+          "misses": 692,
+          "rank_token_bytes": 7500,
+          "literal_bytes": 2076,
+          "bitmap_bytes": 1024,
+          "bitmap_framed_payload_bytes": 10600,
+          "bitmap_framed_total_bytes": 24446,
+          "raw_payload_bytes": 24576,
+          "bitmap_framed_saving_bytes": 130,
+          "legacy_abstract_explicit_total_bytes": 24114,
+          "legacy_abstract_explicit_contract_is_wire_complete": false,
+          "candidate_rank_alphabet_preserved": true
+        }
+      ],
+      "pooled_bitmap_positive_diagnostic_rows": [
+        {
+          "checkpoint": {
+            "numerator": 1,
+            "denominator": 8
+          },
+          "reuse_end": {
+            "numerator": 8,
+            "denominator": 8
+          },
+          "scope": "pooled_domain_shared",
+          "method": "relation",
+          "model_bytes_charged_once": 12550,
+          "transitions": 57344,
+          "misses": 21125,
+          "rank_token_bytes": 36219,
+          "literal_bytes": 63375,
+          "bitmap_bytes": 7168,
+          "bitmap_framed_payload_bytes": 106762,
+          "bitmap_framed_total_bytes": 119312,
+          "raw_payload_bytes": 172032,
+          "bitmap_framed_saving_bytes": 52720,
+          "legacy_abstract_explicit_total_bytes": 133269,
+          "legacy_abstract_explicit_contract_is_wire_complete": false,
+          "candidate_rank_alphabet_preserved": true
+        },
+        {
+          "checkpoint": {
+            "numerator": 1,
+            "denominator": 8
+          },
+          "reuse_end": {
+            "numerator": 8,
+            "denominator": 8
+          },
+          "scope": "pooled_domain_shared",
+          "method": "global_frequency",
+          "model_bytes_charged_once": 3647,
+          "transitions": 57344,
+          "misses": 17749,
+          "rank_token_bytes": 39595,
+          "literal_bytes": 53247,
+          "bitmap_bytes": 7168,
+          "bitmap_framed_payload_bytes": 100010,
+          "bitmap_framed_total_bytes": 103657,
+          "raw_payload_bytes": 172032,
+          "bitmap_framed_saving_bytes": 68375,
+          "legacy_abstract_explicit_total_bytes": 114238,
+          "legacy_abstract_explicit_contract_is_wire_complete": false,
+          "candidate_rank_alphabet_preserved": true
+        },
+        {
+          "checkpoint": {
+            "numerator": 2,
+            "denominator": 8
+          },
+          "reuse_end": {
+            "numerator": 8,
+            "denominator": 8
+          },
+          "scope": "pooled_domain_shared",
+          "method": "relation",
+          "model_bytes_charged_once": 21540,
+          "transitions": 49152,
+          "misses": 18979,
+          "rank_token_bytes": 30173,
+          "literal_bytes": 56937,
+          "bitmap_bytes": 6144,
+          "bitmap_framed_payload_bytes": 93254,
+          "bitmap_framed_total_bytes": 114794,
+          "raw_payload_bytes": 147456,
+          "bitmap_framed_saving_bytes": 32662,
+          "legacy_abstract_explicit_total_bytes": 127629,
+          "legacy_abstract_explicit_contract_is_wire_complete": false,
+          "candidate_rank_alphabet_preserved": true
+        },
+        {
+          "checkpoint": {
+            "numerator": 2,
+            "denominator": 8
+          },
+          "reuse_end": {
+            "numerator": 8,
+            "denominator": 8
+          },
+          "scope": "pooled_domain_shared",
+          "method": "global_frequency",
+          "model_bytes_charged_once": 5131,
+          "transitions": 49152,
+          "misses": 15992,
+          "rank_token_bytes": 33160,
+          "literal_bytes": 47976,
+          "bitmap_bytes": 6144,
+          "bitmap_framed_payload_bytes": 87280,
+          "bitmap_framed_total_bytes": 92411,
+          "raw_payload_bytes": 147456,
+          "bitmap_framed_saving_bytes": 55045,
+          "legacy_abstract_explicit_total_bytes": 102259,
+          "legacy_abstract_explicit_contract_is_wire_complete": false,
+          "candidate_rank_alphabet_preserved": true
+        },
+        {
+          "checkpoint": {
+            "numerator": 3,
+            "denominator": 8
+          },
+          "reuse_end": {
+            "numerator": 8,
+            "denominator": 8
+          },
+          "scope": "pooled_domain_shared",
+          "method": "relation",
+          "model_bytes_charged_once": 27880,
+          "transitions": 40960,
+          "misses": 18080,
+          "rank_token_bytes": 22880,
+          "literal_bytes": 54240,
+          "bitmap_bytes": 5120,
+          "bitmap_framed_payload_bytes": 82240,
+          "bitmap_framed_total_bytes": 110120,
+          "raw_payload_bytes": 122880,
+          "bitmap_framed_saving_bytes": 12760,
+          "legacy_abstract_explicit_total_bytes": 123080,
+          "legacy_abstract_explicit_contract_is_wire_complete": false,
+          "candidate_rank_alphabet_preserved": true
+        },
+        {
+          "checkpoint": {
+            "numerator": 3,
+            "denominator": 8
+          },
+          "reuse_end": {
+            "numerator": 8,
+            "denominator": 8
+          },
+          "scope": "pooled_domain_shared",
+          "method": "global_frequency",
+          "model_bytes_charged_once": 5838,
+          "transitions": 40960,
+          "misses": 15419,
+          "rank_token_bytes": 25541,
+          "literal_bytes": 46257,
+          "bitmap_bytes": 5120,
+          "bitmap_framed_payload_bytes": 76918,
+          "bitmap_framed_total_bytes": 82756,
+          "raw_payload_bytes": 122880,
+          "bitmap_framed_saving_bytes": 40124,
+          "legacy_abstract_explicit_total_bytes": 93055,
+          "legacy_abstract_explicit_contract_is_wire_complete": false,
+          "candidate_rank_alphabet_preserved": true
+        },
+        {
+          "checkpoint": {
+            "numerator": 4,
+            "denominator": 8
+          },
+          "reuse_end": {
+            "numerator": 8,
+            "denominator": 8
+          },
+          "scope": "pooled_domain_shared",
+          "method": "relation",
+          "model_bytes_charged_once": 40610,
+          "transitions": 32768,
+          "misses": 5031,
+          "rank_token_bytes": 27737,
+          "literal_bytes": 15093,
+          "bitmap_bytes": 4096,
+          "bitmap_framed_payload_bytes": 46926,
+          "bitmap_framed_total_bytes": 87536,
+          "raw_payload_bytes": 98304,
+          "bitmap_framed_saving_bytes": 10768,
+          "legacy_abstract_explicit_total_bytes": 88471,
+          "legacy_abstract_explicit_contract_is_wire_complete": false,
+          "candidate_rank_alphabet_preserved": true
+        },
+        {
+          "checkpoint": {
+            "numerator": 4,
+            "denominator": 8
+          },
+          "reuse_end": {
+            "numerator": 8,
+            "denominator": 8
+          },
+          "scope": "pooled_domain_shared",
+          "method": "global_frequency",
+          "model_bytes_charged_once": 9408,
+          "transitions": 32768,
+          "misses": 3345,
+          "rank_token_bytes": 29423,
+          "literal_bytes": 10035,
+          "bitmap_bytes": 4096,
+          "bitmap_framed_payload_bytes": 43554,
+          "bitmap_framed_total_bytes": 52962,
+          "raw_payload_bytes": 98304,
+          "bitmap_framed_saving_bytes": 45342,
+          "legacy_abstract_explicit_total_bytes": 52211,
+          "legacy_abstract_explicit_contract_is_wire_complete": false,
+          "candidate_rank_alphabet_preserved": true
+        },
+        {
+          "checkpoint": {
+            "numerator": 5,
+            "denominator": 8
+          },
+          "reuse_end": {
+            "numerator": 8,
+            "denominator": 8
+          },
+          "scope": "pooled_domain_shared",
+          "method": "global_frequency",
+          "model_bytes_charged_once": 11851,
+          "transitions": 24576,
+          "misses": 2094,
+          "rank_token_bytes": 22482,
+          "literal_bytes": 6282,
+          "bitmap_bytes": 3072,
+          "bitmap_framed_payload_bytes": 31836,
+          "bitmap_framed_total_bytes": 43687,
+          "raw_payload_bytes": 73728,
+          "bitmap_framed_saving_bytes": 30041,
+          "legacy_abstract_explicit_total_bytes": 42709,
+          "legacy_abstract_explicit_contract_is_wire_complete": false,
+          "candidate_rank_alphabet_preserved": true
+        },
+        {
+          "checkpoint": {
+            "numerator": 6,
+            "denominator": 8
+          },
+          "reuse_end": {
+            "numerator": 8,
+            "denominator": 8
+          },
+          "scope": "pooled_domain_shared",
+          "method": "global_frequency",
+          "model_bytes_charged_once": 12866,
+          "transitions": 16384,
+          "misses": 1378,
+          "rank_token_bytes": 15006,
+          "literal_bytes": 4134,
+          "bitmap_bytes": 2048,
+          "bitmap_framed_payload_bytes": 21188,
+          "bitmap_framed_total_bytes": 34054,
+          "raw_payload_bytes": 49152,
+          "bitmap_framed_saving_bytes": 15098,
+          "legacy_abstract_explicit_total_bytes": 33384,
+          "legacy_abstract_explicit_contract_is_wire_complete": false,
+          "candidate_rank_alphabet_preserved": true
+        },
+        {
+          "checkpoint": {
+            "numerator": 7,
+            "denominator": 8
+          },
+          "reuse_end": {
+            "numerator": 8,
+            "denominator": 8
+          },
+          "scope": "pooled_domain_shared",
+          "method": "global_frequency",
+          "model_bytes_charged_once": 13846,
+          "transitions": 8192,
+          "misses": 692,
+          "rank_token_bytes": 7500,
+          "literal_bytes": 2076,
+          "bitmap_bytes": 1024,
+          "bitmap_framed_payload_bytes": 10600,
+          "bitmap_framed_total_bytes": 24446,
+          "raw_payload_bytes": 24576,
+          "bitmap_framed_saving_bytes": 130,
+          "legacy_abstract_explicit_total_bytes": 24114,
+          "legacy_abstract_explicit_contract_is_wire_complete": false,
+          "candidate_rank_alphabet_preserved": true
+        }
+      ],
+      "bitmap_framing": {
+        "rank_values": 256,
+        "miss_bits_per_transition": 1,
+        "bitmap_bytes": "ceil(transitions / 8)",
+        "miss_literal_bytes": 3,
+        "pooled_results_diagnostic_only": true
+      }
+    },
+    {
+      "domain": "audio_pcm16",
+      "source": "/home/ubuntu/tct_color_codec/rain_london.wav",
+      "strict_frozen_rows_tested": 14,
+      "strict_bitmap_eligible_rows": [],
+      "pooled_bitmap_positive_diagnostic_rows": [
+        {
+          "checkpoint": {
+            "numerator": 1,
+            "denominator": 8
+          },
+          "reuse_end": {
+            "numerator": 8,
+            "denominator": 8
+          },
+          "scope": "pooled_domain_shared",
+          "method": "global_frequency",
+          "model_bytes_charged_once": 1393,
+          "transitions": 7168,
+          "misses": 5728,
+          "rank_token_bytes": 1440,
+          "literal_bytes": 17184,
+          "bitmap_bytes": 896,
+          "bitmap_framed_payload_bytes": 19520,
+          "bitmap_framed_total_bytes": 20913,
+          "raw_payload_bytes": 21504,
+          "bitmap_framed_saving_bytes": 591,
+          "legacy_abstract_explicit_total_bytes": 25745,
+          "legacy_abstract_explicit_contract_is_wire_complete": false,
+          "candidate_rank_alphabet_preserved": true
+        }
+      ],
+      "bitmap_framing": {
+        "rank_values": 256,
+        "miss_bits_per_transition": 1,
+        "bitmap_bytes": "ceil(transitions / 8)",
+        "miss_literal_bytes": 3,
+        "pooled_results_diagnostic_only": true
+      }
+    },
+    {
+      "domain": "integer_puzzle_codebook",
+      "source": "/home/ubuntu/glm_rgb_upload/source_material/ToDo/hiding_in_floats/elf/puzzles.csv",
+      "strict_frozen_rows_tested": 14,
+      "strict_bitmap_eligible_rows": [],
+      "pooled_bitmap_positive_diagnostic_rows": [],
+      "bitmap_framing": {
+        "rank_values": 256,
+        "miss_bits_per_transition": 1,
+        "bitmap_bytes": "ceil(transitions / 8)",
+        "miss_literal_bytes": 3,
+        "pooled_results_diagnostic_only": true
+      }
+    }
+  ],
+  "totals": {
+    "strict_frozen_rows_tested": 42,
+    "strict_bitmap_eligible_rows": 11,
+    "pooled_bitmap_positive_diagnostic_rows": 12
+  },
+  "all_source_checks_pass": true,
+  "production_change": false
+}

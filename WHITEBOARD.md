@@ -1,5 +1,29 @@
 # Whiteboard — the round in progress
 
+## The RGB study brought in, and what it gives (12 December 2026)
+
+**What arrived.** `source_material/ToDo/rgb_study`: an exact 256 × 256 × 256
+RGB working space — 27 scripts, 121 stored artifacts, a README and a
+whiteboard — copied from `main` byte for byte. `intake adopt` filed it, the
+triage names it a `code` item with its gain written down, and
+`studies/RGB_STUDY.md` is written: the item stands at *study drafted*.
+
+**Two things the GLM can take.** The candidate-frontier certificate — four
+states on a bounded top-K search, 28,726 queries reproduced the exhaustive
+list exactly — beside the GLM's nearest lists, which are exact but never say
+so. And the byte contract: a stored take can state its payload and model
+costs under a rule fixed before the count.
+
+**Two things it refuses, on its own numbers.** RGB distance is not a semantic
+metric (19 of 256 on audio against 95 of 256 for the native distance), and its
+storage path is not a codec (10 of 98 strict rows passed its own gate, all
+from one structured image). The rule is taken; the claims are not.
+
+**The gap.** The scripts need Pillow and data the item does not ship — a real
+image, real PCM16 audio, `puzzles.csv` — so no item test runs here. The four
+marks R1–R4 are declared in `RGB_STUDY.md` §3, and the next round can take R1
+on the GLM's own address table with no item data at all.
+
 ## The corpus cases re-read, and the skip pinned (12 December 2026)
 
 **The cases, on the split tree.** `evaluation --only corpus --jobs 1` ran the

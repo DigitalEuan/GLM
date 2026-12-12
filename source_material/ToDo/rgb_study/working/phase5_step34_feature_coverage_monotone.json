@@ -1,0 +1,607 @@
+{
+  "format": "C3R5-STEP34-FEATURE-COVERAGE-MONOTONE-JSON",
+  "method": {
+    "real_sources_only": true,
+    "split": "each stream midpoint; no cross-stream transitions",
+    "query_limit": 256,
+    "position_modulus": 32,
+    "full_shape_is_predictive": false,
+    "monotone_rule": "row-local smallest observed training value strictly greater than previous native value"
+  },
+  "domains": [
+    {
+      "domain": "image_rgb",
+      "source": "/home/ubuntu/upload/search_images/I9dd8sfomTrE.jpg",
+      "source_sha256": "eed71704e646db0a39bce93da85540cc8e6e381296f57b655ef1ce192ede62ef",
+      "replay_hash": "a05a0629bd0f40c087d9062c515422953cbd6e2e0d0a9de03ecb15e8eb406279",
+      "mapping_roundtrip": true,
+      "analysis": {
+        "streams": 1,
+        "train_sites": 21760,
+        "test_transitions_available": 21759,
+        "metric_queries_sampled": 256,
+        "training_address_coverage_of_sampled_targets": {
+          "numerator": 25,
+          "denominator": 256
+        },
+        "causal_context_diagnostic": {
+          "train_contexts": 21754,
+          "test_queries": 256,
+          "test_context_coverage": {
+            "numerator": 0,
+            "denominator": 256
+          },
+          "target_hits_when_context_seen": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "top1_training_concentration": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "contexts_by_distinct_target_count": {
+            "1": 21750,
+            "2": 3,
+            "3": 1
+          }
+        },
+        "full_shape_diagnostic_noncausal": {
+          "train_contexts": 21759,
+          "test_queries": 256,
+          "test_context_coverage": {
+            "numerator": 0,
+            "denominator": 256
+          },
+          "target_hits_when_context_seen": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "top1_training_concentration": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "contexts_by_distinct_target_count": {
+            "1": 21759
+          }
+        },
+        "interpretation": "full_shape_diagnostic_noncausal is descriptive only; causal_context_diagnostic is the only feature result eligible for later causal validation"
+      }
+    },
+    {
+      "domain": "image_rgb",
+      "source": "/home/ubuntu/upload/search_images/BV2khKv7sjjK.jpg",
+      "source_sha256": "9b59aacbde518b6068d3204f9bcabf3561941061758a4e48a8e74565f9932afd",
+      "replay_hash": "00052d47f01d486c06b37159e4f0b0c8696f47db12c7613b3952b442e9e47d19",
+      "mapping_roundtrip": true,
+      "analysis": {
+        "streams": 1,
+        "train_sites": 16384,
+        "test_transitions_available": 16383,
+        "metric_queries_sampled": 256,
+        "training_address_coverage_of_sampled_targets": {
+          "numerator": 4,
+          "denominator": 256
+        },
+        "causal_context_diagnostic": {
+          "train_contexts": 16242,
+          "test_queries": 256,
+          "test_context_coverage": {
+            "numerator": 0,
+            "denominator": 256
+          },
+          "target_hits_when_context_seen": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "top1_training_concentration": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "contexts_by_distinct_target_count": {
+            "1": 16155,
+            "2": 72,
+            "3": 14,
+            "5": 1
+          }
+        },
+        "full_shape_diagnostic_noncausal": {
+          "train_contexts": 16184,
+          "test_queries": 256,
+          "test_context_coverage": {
+            "numerator": 2,
+            "denominator": 256
+          },
+          "target_hits_when_context_seen": {
+            "numerator": 0,
+            "denominator": 2
+          },
+          "top1_training_concentration": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "contexts_by_distinct_target_count": {
+            "1": 16004,
+            "2": 167,
+            "3": 13
+          }
+        },
+        "interpretation": "full_shape_diagnostic_noncausal is descriptive only; causal_context_diagnostic is the only feature result eligible for later causal validation"
+      }
+    },
+    {
+      "domain": "image_rgb",
+      "source": "/home/ubuntu/upload/search_images/dpishaB8rzyn.jpg",
+      "source_sha256": "48004c001f429083744c31a397442fc3b842e2fcbb42adb76a98783ddf657bdf",
+      "replay_hash": "4cb7ee2bd93fa753ad5fff088344c43ad9faa2d2257040a971e64a40ee388ad7",
+      "mapping_roundtrip": true,
+      "analysis": {
+        "streams": 1,
+        "train_sites": 21888,
+        "test_transitions_available": 21887,
+        "metric_queries_sampled": 256,
+        "training_address_coverage_of_sampled_targets": {
+          "numerator": 6,
+          "denominator": 256
+        },
+        "causal_context_diagnostic": {
+          "train_contexts": 21796,
+          "test_queries": 256,
+          "test_context_coverage": {
+            "numerator": 0,
+            "denominator": 256
+          },
+          "target_hits_when_context_seen": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "top1_training_concentration": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "contexts_by_distinct_target_count": {
+            "1": 21750,
+            "2": 39,
+            "3": 4,
+            "4": 1,
+            "5": 2
+          }
+        },
+        "full_shape_diagnostic_noncausal": {
+          "train_contexts": 21843,
+          "test_queries": 256,
+          "test_context_coverage": {
+            "numerator": 0,
+            "denominator": 256
+          },
+          "target_hits_when_context_seen": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "top1_training_concentration": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "contexts_by_distinct_target_count": {
+            "1": 21820,
+            "2": 17,
+            "3": 3,
+            "4": 3
+          }
+        },
+        "interpretation": "full_shape_diagnostic_noncausal is descriptive only; causal_context_diagnostic is the only feature result eligible for later causal validation"
+      }
+    },
+    {
+      "domain": "image_rgb",
+      "source": "/home/ubuntu/tct_color_codec/masai_mara_landscape.jpg",
+      "source_sha256": "ac3f498b860752f3922d4c784d0b5da8f1282b27cf8169a185fdc63e717b3984",
+      "replay_hash": "2bde9b5daa4c3e5b5da473ba9e2dd8739846cffa01a421d528187e8b6a19e62a",
+      "mapping_roundtrip": true,
+      "analysis": {
+        "streams": 1,
+        "train_sites": 21760,
+        "test_transitions_available": 21759,
+        "metric_queries_sampled": 256,
+        "training_address_coverage_of_sampled_targets": {
+          "numerator": 11,
+          "denominator": 256
+        },
+        "causal_context_diagnostic": {
+          "train_contexts": 20161,
+          "test_queries": 256,
+          "test_context_coverage": {
+            "numerator": 0,
+            "denominator": 256
+          },
+          "target_hits_when_context_seen": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "top1_training_concentration": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "contexts_by_distinct_target_count": {
+            "1": 19336,
+            "2": 635,
+            "3": 138,
+            "4": 29,
+            "5": 16,
+            "6": 2,
+            "7": 3,
+            "8": 1,
+            "15": 1
+          }
+        },
+        "full_shape_diagnostic_noncausal": {
+          "train_contexts": 18579,
+          "test_queries": 256,
+          "test_context_coverage": {
+            "numerator": 27,
+            "denominator": 256
+          },
+          "target_hits_when_context_seen": {
+            "numerator": 0,
+            "denominator": 27
+          },
+          "top1_training_concentration": {
+            "numerator": 31,
+            "denominator": 144
+          },
+          "contexts_by_distinct_target_count": {
+            "1": 17382,
+            "2": 605,
+            "3": 243,
+            "4": 123,
+            "5": 66,
+            "6": 41,
+            "7": 29,
+            "8": 28,
+            "9": 9,
+            "10": 19,
+            "11": 10,
+            "12": 6,
+            "13": 4,
+            "14": 2,
+            "15": 3,
+            "16": 3,
+            "17": 1,
+            "19": 2,
+            "20": 1,
+            "22": 1,
+            "23": 1
+          }
+        },
+        "interpretation": "full_shape_diagnostic_noncausal is descriptive only; causal_context_diagnostic is the only feature result eligible for later causal validation"
+      }
+    },
+    {
+      "domain": "image_rgb",
+      "source": "/home/ubuntu/upload/search_images/OtObEIWao1i0.png",
+      "source_sha256": "9f43ff5ac27c0c4225000a00850ccd5675e61528f7bd8a2576784dc6a3d56c83",
+      "replay_hash": "a082df007f67eb885ad2eb0407e557e56c6d9889e35190400997496a04bc4d34",
+      "mapping_roundtrip": true,
+      "analysis": {
+        "streams": 1,
+        "train_sites": 32768,
+        "test_transitions_available": 32767,
+        "metric_queries_sampled": 256,
+        "training_address_coverage_of_sampled_targets": {
+          "numerator": 248,
+          "denominator": 256
+        },
+        "causal_context_diagnostic": {
+          "train_contexts": 4239,
+          "test_queries": 256,
+          "test_context_coverage": {
+            "numerator": 218,
+            "denominator": 256
+          },
+          "target_hits_when_context_seen": {
+            "numerator": 203,
+            "denominator": 218
+          },
+          "top1_training_concentration": {
+            "numerator": 1075106,
+            "denominator": 1129117
+          },
+          "contexts_by_distinct_target_count": {
+            "1": 3608,
+            "2": 382,
+            "3": 107,
+            "4": 37,
+            "5": 24,
+            "6": 16,
+            "7": 16,
+            "8": 10,
+            "9": 6,
+            "10": 2,
+            "11": 3,
+            "12": 3,
+            "13": 4,
+            "14": 6,
+            "15": 1,
+            "16": 1,
+            "17": 1,
+            "18": 3,
+            "20": 1,
+            "22": 1,
+            "23": 1,
+            "24": 1,
+            "31": 1,
+            "32": 1,
+            "50": 1,
+            "83": 1,
+            "109": 1
+          }
+        },
+        "full_shape_diagnostic_noncausal": {
+          "train_contexts": 7218,
+          "test_queries": 256,
+          "test_context_coverage": {
+            "numerator": 185,
+            "denominator": 256
+          },
+          "target_hits_when_context_seen": {
+            "numerator": 180,
+            "denominator": 185
+          },
+          "top1_training_concentration": {
+            "numerator": 727995,
+            "denominator": 1545420
+          },
+          "contexts_by_distinct_target_count": {
+            "1": 7050,
+            "2": 137,
+            "3": 21,
+            "4": 6,
+            "5": 3,
+            "7": 1
+          }
+        },
+        "interpretation": "full_shape_diagnostic_noncausal is descriptive only; causal_context_diagnostic is the only feature result eligible for later causal validation"
+      }
+    },
+    {
+      "domain": "audio_pcm16",
+      "source": "/home/ubuntu/tct_color_codec/rain_london.wav",
+      "source_sha256": "21f958d0842eee1dfa938dc62758eaca3415fe3f54caa15af16288d88d26e59d",
+      "raw_pcm_sha256": "fe705489b08fc735e1f8cbdc05bbc28c96a6c72e08f5165ae766bb9041c78daa",
+      "mapping_roundtrip": true,
+      "source_metadata": {
+        "channels": 2,
+        "sample_rate": 44100,
+        "frames_used": 300000
+      },
+      "analysis": {
+        "streams": 2,
+        "train_sites": 300000,
+        "test_transitions_available": 299998,
+        "metric_queries_sampled": 256,
+        "training_address_coverage_of_sampled_targets": {
+          "numerator": 235,
+          "denominator": 256
+        },
+        "causal_context_diagnostic": {
+          "train_contexts": 243619,
+          "test_queries": 256,
+          "test_context_coverage": {
+            "numerator": 68,
+            "denominator": 256
+          },
+          "target_hits_when_context_seen": {
+            "numerator": 0,
+            "denominator": 68
+          },
+          "top1_training_concentration": {
+            "numerator": 68,
+            "denominator": 83
+          },
+          "contexts_by_distinct_target_count": {
+            "1": 196992,
+            "2": 38530,
+            "3": 6789,
+            "4": 1114,
+            "5": 168,
+            "6": 25,
+            "7": 1
+          }
+        },
+        "full_shape_diagnostic_noncausal": {
+          "train_contexts": 169543,
+          "test_queries": 256,
+          "test_context_coverage": {
+            "numerator": 159,
+            "denominator": 256
+          },
+          "target_hits_when_context_seen": {
+            "numerator": 0,
+            "denominator": 159
+          },
+          "top1_training_concentration": {
+            "numerator": 159,
+            "denominator": 373
+          },
+          "contexts_by_distinct_target_count": {
+            "1": 103654,
+            "2": 34435,
+            "3": 15740,
+            "4": 7794,
+            "5": 3881,
+            "6": 1942,
+            "7": 999,
+            "8": 463,
+            "9": 269,
+            "10": 145,
+            "11": 71,
+            "12": 48,
+            "13": 38,
+            "14": 17,
+            "15": 14,
+            "16": 8,
+            "17": 6,
+            "18": 4,
+            "19": 2,
+            "20": 1,
+            "21": 3,
+            "22": 1,
+            "24": 1,
+            "25": 1,
+            "29": 1,
+            "30": 1,
+            "35": 1,
+            "40": 1,
+            "45": 2
+          }
+        },
+        "interpretation": "full_shape_diagnostic_noncausal is descriptive only; causal_context_diagnostic is the only feature result eligible for later causal validation"
+      }
+    },
+    {
+      "domain": "integer_puzzle_codebook",
+      "source": "/home/ubuntu/glm_rgb_upload/source_material/ToDo/hiding_in_floats/elf/puzzles.csv",
+      "source_sha256": "b0c70d849eca078a0e1cf9a4f7b47fd40b7435663f6f84de6725f84724500428",
+      "mapping_roundtrip": true,
+      "rows": 1000,
+      "unique_exact_values": 28538,
+      "analysis": {
+        "streams": 1000,
+        "train_sites": 14955,
+        "test_transitions_available": 14460,
+        "metric_queries_sampled": 256,
+        "training_address_coverage_of_sampled_targets": {
+          "numerator": 0,
+          "denominator": 256
+        },
+        "causal_context_diagnostic": {
+          "train_contexts": 10475,
+          "test_queries": 256,
+          "test_context_coverage": {
+            "numerator": 0,
+            "denominator": 256
+          },
+          "target_hits_when_context_seen": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "top1_training_concentration": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "contexts_by_distinct_target_count": {
+            "1": 10284,
+            "2": 58,
+            "3": 11,
+            "4": 2,
+            "5": 6,
+            "6": 3,
+            "7": 3,
+            "8": 4,
+            "9": 6,
+            "10": 2,
+            "11": 4,
+            "12": 6,
+            "13": 5,
+            "14": 7,
+            "15": 9,
+            "16": 5,
+            "17": 7,
+            "18": 4,
+            "19": 6,
+            "20": 3,
+            "21": 6,
+            "22": 7,
+            "23": 3,
+            "24": 1,
+            "25": 2,
+            "26": 3,
+            "27": 3,
+            "28": 3,
+            "29": 1,
+            "30": 2,
+            "31": 1,
+            "34": 2,
+            "35": 1,
+            "36": 1,
+            "37": 1,
+            "40": 1,
+            "47": 1,
+            "264": 1
+          }
+        },
+        "full_shape_diagnostic_noncausal": {
+          "train_contexts": 12372,
+          "test_queries": 256,
+          "test_context_coverage": {
+            "numerator": 0,
+            "denominator": 256
+          },
+          "target_hits_when_context_seen": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "top1_training_concentration": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "contexts_by_distinct_target_count": {
+            "1": 12129,
+            "2": 83,
+            "3": 44,
+            "4": 31,
+            "5": 13,
+            "6": 15,
+            "7": 7,
+            "8": 12,
+            "9": 6,
+            "10": 4,
+            "11": 3,
+            "12": 7,
+            "13": 3,
+            "14": 4,
+            "15": 2,
+            "16": 1,
+            "17": 1,
+            "18": 1,
+            "19": 1,
+            "20": 1,
+            "21": 1,
+            "22": 1,
+            "24": 1,
+            "25": 1
+          }
+        },
+        "interpretation": "full_shape_diagnostic_noncausal is descriptive only; causal_context_diagnostic is the only feature result eligible for later causal validation"
+      },
+      "native_monotone_baseline": {
+        "candidate_limit": 256,
+        "row_boundaries_preserved": true,
+        "transitions": 15460,
+        "global_frequency_hits": {
+          "numerator": 42,
+          "denominator": 15460
+        },
+        "row_local_relation_hits": {
+          "numerator": 31,
+          "denominator": 15460
+        },
+        "row_local_monotone_successor_hits": {
+          "numerator": 1,
+          "denominator": 21
+        },
+        "monotone_successor_available": {
+          "numerator": 21,
+          "denominator": 15460
+        },
+        "heldout_value_in_row_training_set": {
+          "numerator": 3,
+          "denominator": 15460
+        },
+        "interpretation": "exact native integer successor baseline; no semantic RGB claim"
+      }
+    }
+  ],
+  "all_mapping_roundtrips_pass": true,
+  "production_change": false,
+  "all_checks_pass": true
+}
