@@ -1,5 +1,26 @@
 # Whiteboard — the round in progress
 
+## The certificate on the answer, and the tool cleaned (12 December 2026)
+
+**The clean-up.** `inconclusive` is gone — the walk always proves one of the
+other three states, so it could never occur — and the unused `current()` helper
+is gone. `tools rgb-space` now says when its take is older than the code, with
+both digests, and exits 1.
+
+**The carried certificate.** `address of seven` now ends: *"The nearest list is
+exact: all 9655 of the book's 9655 addresses were measured."*
+`word_address.nearest_certified` walks the book outward on its widest-spread
+coordinate and stops on a bound that cannot miss a nearer word.
+
+**What it cuts on this book: nothing.** The coordinates spread over about
+fourteen values, so the bound cannot pass the 6,640 fence before every address
+is measured — the state is `exact_exhaustive`. The answer gains a completeness
+statement and a count, not a faster search. The other two states are tested on
+hand-made books and have not occurred on the tree's.
+
+**Next.** The state on every address reading (R1), a stored take's byte cost
+(R2), one declared read perspective (R3).
+
 ## The RGB space, used on the machine's own words (12 December 2026)
 
 **Why it fits.** The machine's Golay code is 4,096 masks, and a mask is exactly

@@ -11,11 +11,13 @@ states, and no item code:
   :func:`pack` / :func:`unpack` are one inverse pair on the whole space
   (16,777,216 values, all checked by :func:`measure`).
 * **A certified frontier** -- a bounded nearest list over stored addresses,
-  with the item's four states: ``certified_complete`` (no unvisited point is
-  strictly nearer than the cutoff), ``certified_tie_complete`` (none is nearer
-  or equal), ``exact_exhaustive`` (every populated bin was inspected) and
-  ``inconclusive``.  The bound is the nearest unvisited bin's own lower bound,
-  so a claim it makes cannot miss a nearer point.
+  with three states: ``certified_tie_complete`` (no unvisited point is nearer
+  or equal), ``certified_complete`` (none is strictly nearer, but one may lie
+  at the cutoff) and ``exact_exhaustive`` (every populated bin was inspected).
+  The bound is the nearest unvisited bin's own lower bound, so a claim it makes
+  cannot miss a nearer point.  A fourth state of the item, ``inconclusive``, is
+  not here: the walk always ends by proving one of the three, so it could
+  never occur.
 * **Two geometries read against each other** -- the space's squared RGB
   distance and the code's Hamming distance, on the same 4,096 words, with a
   4,096-mask control that has no code structure.
@@ -26,6 +28,10 @@ figure is an integer or a ``Fraction`` (D7); the stored take is written only by
 
 *Created 12 December 2026 (the RGB study's use round, from
 studies/RGB_STUDY.md §§9.1-9.2).*
+
+*Last altered 12 December 2026 (Phase 212: ``inconclusive`` dropped -- the walk
+always proves one of the other three states, so it could never occur -- and the
+unused ``current()`` dropped.*)
 """
 from __future__ import annotations
 
@@ -45,7 +51,7 @@ __all__ = [
     "hamming", "to_bytes", "from_bytes", "store", "replay", "bin_of",
     "bin_lower_bound", "frontier", "exhaustive_frontier", "neighbour_sets",
     "measure", "marks", "write_measurements", "measurements", "state",
-    "current", "module_digest", "rgb_space_report",
+    "module_digest", "rgb_space_report",
 ]
 
 _HERE = Path(__file__).resolve().parent
@@ -66,13 +72,14 @@ BIN_COUNT = (CHANNEL_MAX + 1) // BIN_WIDTH
 FRONTIER = 16
 QUERY_STRIDE = 64
 
-#: The item's four certificate states (§1.1), one definition each.
+#: The certificate states this space can reach (§1.1).  The item's fourth,
+#: ``inconclusive``, is dropped: the walk below always ends with a bound that
+#: proves one of these three, so it could never be returned.
 CERTIFIED_COMPLETE = "certified_complete"
 CERTIFIED_TIE_COMPLETE = "certified_tie_complete"
 EXACT_EXHAUSTIVE = "exact_exhaustive"
-INCONCLUSIVE = "inconclusive"
 STATES: Tuple[str, ...] = (
-    CERTIFIED_COMPLETE, CERTIFIED_TIE_COMPLETE, EXACT_EXHAUSTIVE, INCONCLUSIVE,
+    CERTIFIED_COMPLETE, CERTIFIED_TIE_COMPLETE, EXACT_EXHAUSTIVE,
 )
 
 #: The control of §9.2: 4,096 masks from a fixed integer permutation, so the
@@ -225,7 +232,7 @@ def frontier(values: Sequence[int], query: int,
     by :func:`measure`.
     """
     if not values:
-        return {"frontier": (), "state": INCONCLUSIVE, "cutoff": None,
+        return {"frontier": (), "state": EXACT_EXHAUSTIVE, "cutoff": None,
                 "bins_visited": 0, "radius": 0}
     bins: Dict[Tuple[int, int, int], List[int]] = {}
     for value in values:
@@ -439,14 +446,6 @@ def state(path: Optional[Path] = None) -> Dict[str, Any]:
     return {"present": True, "fresh": fresh,
             "verdict": "current" if fresh else "stale",
             "live_digest": live, "stored_digest": stored_digest}
-
-
-def current() -> Dict[str, Any]:
-    """The stored take, re-taken in memory when its record is stale or absent."""
-    got = state()
-    if got["fresh"]:
-        return measurements() or {}
-    return _plain(measure())
 
 
 def rgb_space_report() -> Dict[str, Any]:

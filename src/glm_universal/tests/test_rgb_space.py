@@ -77,7 +77,10 @@ class TestFrontier(unittest.TestCase):
             self.assertEqual(got["frontier"],
                              rs.exhaustive_frontier(self.VALUES, query, k=3))
             self.assertIn(got["state"], rs.STATES)
-            self.assertNotEqual(got["state"], rs.INCONCLUSIVE)
+
+    def test_the_states_are_the_three_that_can_occur(self):
+        self.assertEqual(len(rs.STATES), 3)
+        self.assertNotIn("inconclusive", rs.STATES)
 
     def test_a_tie_keeps_the_lower_address_first(self):
         points = (0x000002, 0x000001, 0x000004)

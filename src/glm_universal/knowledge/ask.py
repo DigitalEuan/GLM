@@ -53,6 +53,9 @@ evaluation cases (``corpus-define``, ``corpus-continue``,
 original answers stored in reasoning/_data/evidence_model_study.json (the
 answer shapes are theirs), the runtime's ``_solve_corpus`` and
 ``_body_corpus``, and the ``corpus-ask`` handler of tools.py.*
+
+*Last altered 12 December 2026 (Phase 212: ``address of X`` states whether its
+nearest list is complete, `studies/RGB_STUDY.md` §11).*
 """
 
 from __future__ import annotations
@@ -294,15 +297,31 @@ def _ask_address(reading, subject, scale, knowledge) -> Dict[str, Any]:
                         if value)
     near = ", ".join(f"{w} ({d})" for w, d in got["neighbours"])
     point = tuple(got["address"])
+    c = got["certificate"]
+    certificate = {
+        "exact_exhaustive": f"exact: all {c['compared']} of the book's "
+                            f"{c['addresses']} addresses were measured",
+        "certified_tie_complete": f"certified tie-complete: {c['compared']} of "
+                                  f"{c['addresses']} addresses were measured and "
+                                  f"no unmeasured one can be as near as the last "
+                                  f"word (bound {c['bound']})",
+        "certified_complete": f"complete but not tie-complete: {c['compared']} of "
+                              f"{c['addresses']} addresses were measured, and an "
+                              f"unmeasured one may lie at the last word's "
+                              f"distance (bound {c['bound']})",
+    }.get(c["state"], c["state"])
     text = (f"{got['word']!r} sits at the Leech point {point} (read back exactly: "
             f"{got['readback']}), from its positional company {company}. Its nearest "
-            f"words on the lattice (squared distance): {near}.")
+            f"words on the lattice (squared distance): {near}. The nearest list is "
+            f"{certificate}.")
     vector = tuple(got["coordinates"].values())
     book = wa.address_book(knowledge, "positional")
     expected = {"reading": "address", "word": got["word"],
                 "anchors": _join(book["anchors"]),
                 "coordinates": _join(vector), "address": _join(point),
-                "readback": str(got["readback"])}
+                "readback": str(got["readback"]),
+                "certificate": c["state"], "compared": str(c["compared"]),
+                "bound": str(c["bound"])}
     return {"ok": True, "reading": reading, "answer": text, "expected": expected,
             "witness": (f"coordinates={_join(vector)}",)}
 

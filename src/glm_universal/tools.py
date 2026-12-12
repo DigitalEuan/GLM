@@ -15,6 +15,8 @@ here, one module above the core, next to :mod:`glm_universal.figures`.
     PYTHONPATH=src python3 -m glm_universal.tools directives
     PYTHONPATH=src python3 -m glm_universal.tools signoff
 
+*Last altered 12 December 2026 (Phase 212: ``rgb-space`` reports a take older than the code and exits 1, beside the certificate the corpus address answer now carries).*
+
 *Last altered 10 December 2026 (``corpus-resample --rows`` names how many queries one census slice holds; the store keeps the size it was started at, and a store cut at another size is dropped rather than mixed).*
 
 *Last altered 9 December 2026 (the settling round: ``corpus-resample --write --parts census`` takes one slice of the two-hour census, so it can be taken in pieces and finished in a session; the command without ``--parts`` finds the stored slices and takes the rest).*
@@ -2243,9 +2245,17 @@ def _rgb_space(args: argparse.Namespace) -> int:
         print(report.get("reason", "the measurement is not available"))
         return 1
     taken = {m: v for m, v in report["marks"].items() if m != "U4"}
+    record = report.get("record") or {}
+    stale = not record.get("fresh")
     if args.json:
         print(json.dumps(_plain(report), indent=1, sort_keys=True))
-        return 0 if all(taken.values()) else 1
+        return 0 if all(taken.values()) and not stale else 1
+    if stale:
+        print(f"{record.get('verdict', 'absent')}: the stored take was not "
+              f"taken under the code as it now stands (stored "
+              f"{(record.get('stored_digest') or 'none')[:12]}, live "
+              f"{(record.get('live_digest') or 'none')[:12]}); the figures "
+              f"below are that take's -- run `rgb-space --write` to re-take")
 
     def pct(x) -> str:
         f = Fraction(x)
@@ -2265,7 +2275,7 @@ def _rgb_space(args: argparse.Namespace) -> int:
           f"({pct(control['rate'])})")
     for mark in sorted(taken):
         print(f"  {mark}: {'met' if taken[mark] else 'missed'}")
-    return 0 if all(taken.values()) else 1
+    return 0 if all(taken.values()) and not stale else 1
 
 
 def _study_ledger(args: argparse.Namespace) -> int:

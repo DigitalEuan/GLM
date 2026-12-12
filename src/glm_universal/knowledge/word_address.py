@@ -15,10 +15,15 @@ the exact lift as a :class:`~fractions.Fraction`.  A word against itself is 12.
 
 Nothing samples and nothing is a float; the control permutation is the
 project's deterministic null model.
+
+*Last altered 12 December 2026 (Phase 212: :func:`nearest_certified` -- the
+nearest list carries a completeness certificate, `studies/RGB_STUDY.md` §11).*
 """
 
 from __future__ import annotations
 
+import bisect
+import heapq
 import os
 import pickle
 from fractions import Fraction
@@ -26,6 +31,7 @@ from typing import Dict, List, Optional, Sequence, Tuple
 
 from .. import integrity
 from ..reasoning import lean_address as la
+from ..reasoning import rgb_space as cert
 from . import model as mdl
 from . import study as cks
 
@@ -187,6 +193,93 @@ def nearest(word: str, addresses: Dict[str, Vector], index: Dict[Vector, List[st
     return out
 
 
+def nearest_certified(word: str, addresses: Dict[str, Vector],
+                      index: Dict[Vector, List[str]], k: int = NEIGHBOURS
+                      ) -> Dict[str, object]:
+    """The ``k`` nearest words, with a certificate on the list (§11).
+
+    The distinct addresses are ordered by the coordinate with the widest
+    spread, and the walk moves outward from the word's own value on that
+    coordinate.  The squared difference on one coordinate is a lower bound on
+    the squared distance, so the walk can stop as soon as it is no longer
+    below the k-th word's distance: nothing unvisited can then be nearer.
+
+    The state says what the stop proved, in the three states
+    :mod:`glm_universal.reasoning.rgb_space` defines:
+
+    ``certified_tie_complete``
+        the bound exceeds the cutoff -- no unvisited word is nearer or equal;
+    ``certified_complete``
+        the bound equals the cutoff -- none is nearer, but one may tie;
+    ``exact_exhaustive``
+        every address of the book was measured.
+
+    The neighbours are the same list :func:`nearest` gives, tie for tie.
+    """
+    here = addresses[word]
+    distinct = sorted(index)
+    if len(distinct) < 2:
+        return {"neighbours": [], "state": cert.EXACT_EXHAUSTIVE, "axis": None,
+                "addresses": len(distinct), "compared": 0, "cutoff": None,
+                "bound": None}
+    spread = [max(a[i] for a in distinct) - min(a[i] for a in distinct)
+              for i in range(len(here))]
+    axis = max(range(len(here)), key=lambda i: (spread[i], -i))
+    ordered = sorted(distinct, key=lambda a: (a[axis], a))
+    values = [a[axis] for a in ordered]
+    centre = bisect.bisect_left(values, here[axis])
+    left, right = centre - 1, centre
+    gathered: List[Tuple[int, Vector]] = []
+    best: Optional[int] = None
+    heap: List[int] = []                     # a max-heap of the k smallest
+    bound: Optional[int] = None
+    state = cert.EXACT_EXHAUSTIVE
+    implemented = 0
+    while left >= 0 or right < len(ordered):
+        if left < 0:
+            delta, at = values[right] - here[axis], right
+        elif right >= len(ordered):
+            delta, at = here[axis] - values[left], left
+        elif here[axis] - values[left] <= values[right] - here[axis]:
+            delta, at = here[axis] - values[left], left
+        else:
+            delta, at = values[right] - here[axis], right
+        if best is not None and delta * delta >= best:
+            bound = delta * delta
+            state = (cert.CERTIFIED_TIE_COMPLETE if bound > best
+                     else cert.CERTIFIED_COMPLETE)
+            break
+        address = ordered[at]
+        weight = la.squared_distance(here, address)
+        gathered.append((weight, address))
+        implemented += 1
+        for other in index[address]:
+            if other == word:
+                continue
+            if len(heap) < k:
+                heapq.heappush(heap, -weight)
+            elif -heap[0] > weight:
+                heapq.heapreplace(heap, -weight)
+        if len(heap) == k:
+            best = -heap[0]
+        if at == left:
+            left -= 1
+        else:
+            right += 1
+    out: List[Tuple[str, int]] = []
+    for weight, address in sorted(gathered):
+        for other in index[address]:
+            if other != word:
+                out.append((other, weight))
+                if len(out) == k:
+                    break
+        if len(out) == k:
+            break
+    return {"neighbours": out, "state": state, "axis": axis,
+            "addresses": len(distinct), "compared": implemented,
+            "cutoff": best, "bound": bound}
+
+
 def control_addresses(book: Dict[str, object]) -> Dict[str, Vector]:
     words = book["words"]
     perm = integrity.seeded_permutation(len(words), NULL_LABEL)
@@ -213,10 +306,13 @@ def locate(word: str, knowledge: Optional[mdl.Knowledge] = None,
     v = book["vectors"][word]
     names = (tuple(f"{a} _" for a in book["anchors"]) + tuple(f"_ {a}" for a in book["anchors"])
              if scheme == "positional" else book["anchors"])
+    certified = nearest_certified(word, book["addresses"], index)
     return {"ok": True, "word": word, "scheme": scheme, "address": book["addresses"][word],
             "coordinates": dict(zip(names, v)),
             "readback": tuple(la.describe_address(book["addresses"][word])["recovered"]) == v,
-            "neighbours": nearest(word, book["addresses"], index)}
+            "neighbours": certified["neighbours"],
+            "certificate": {key: value for key, value in certified.items()
+                            if key != "neighbours"}}
 
 
 # ---------------------------------------------------------------------------

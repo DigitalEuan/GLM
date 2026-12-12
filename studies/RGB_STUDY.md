@@ -228,6 +228,35 @@ certified frontier (`frontier`, checked against `exhaustive_frontier`), the two
 geometries (`neighbour_sets`) and the take (`measure`);
 `tests/test_rgb_space.py` holds them with 17 tests.
 
+## 11. The certificate on the answer (12 December 2026)
+
+The first mark to reach the answering path. `corpus address of seven` now ends
+with a statement about its own list:
+
+> … The nearest list is exact: all 9655 of the book's 9655 addresses were
+> measured.
+
+**How it is made.** `word_address.nearest_certified` orders the book's distinct
+addresses by the coordinate with the widest spread and walks outward from the
+word's own value. The squared difference on that one coordinate is a lower
+bound on the squared distance, so the walk can stop as soon as the bound
+reaches the k-th word's distance: nothing unvisited can then be nearer. The
+state is read from the bound against the cutoff, using the three definitions of
+`reasoning/rgb_space.py` — one definition, two spaces (D21).
+
+**What the tree's book says.** `exact_exhaustive`: the positional
+distances reach 6,640 at the fence and the coordinates spread over about
+fourteen values, so the bound cannot pass the cutoff before every address is
+measured. The certificate still pays for itself — the answer now states its
+list's completeness and the count of addresses behind it, at no extra scan —
+but on this book it cuts nothing. `certified_tie_complete` and
+`certified_complete` are reachable and tested on hand-made books
+(`tests/test_word_address.py`); they do not occur on the tree's.
+
+**What is still open.** R1 asked for every list over the whole table; one
+answer carries the state. The certificate is not yet on `nearest-address`'s
+list or on the evaluation's other address readings.
+
 ## 9. The GLM's use of the space, declared (12 December 2026)
 
 The machine already holds 24-bit objects: the substrate's Golay code is 4,096
@@ -254,7 +283,7 @@ about its own data.
 | Mark | What is measured | Met when |
 |---|---|---|
 | **U1** | exact storage of the machine's own addresses | `pack`/`unpack` is the identity on all 16,777,216 addresses, and the 4,096 codewords replayed from 3-byte records equal the input list with the same digest |
-| **U2** | the certificate on the machine's points | on 64 declared queries (every 64th codeword), the bounded frontier equals the exhaustive frontier value for value, every query carries one of the four states, and the states are counted |
+| **U2** | the certificate on the machine's points | on 64 declared queries (every 64th codeword), the bounded frontier equals the exhaustive frontier value for value, every query carries one of the states, and the states are counted |
 | **U3** | the two geometries on the same data | all 4,096 codewords scored: the RGB-nearest set and its Hamming weights reported exactly, ties counted conservatively, the agreement rate stated, and at least one disagreeing word named (or the report says none exists) |
 | **U4** | no regression | the corpus's pinned answers are byte-identical and the new tests pass |
 

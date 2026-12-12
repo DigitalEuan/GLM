@@ -40,12 +40,11 @@
  },
  "queries": 64,
  "replay_holds": true,
- "source_digest": "df06430c1aca345bc10454bc6c67562a9f0e0169d6dd66c9f077a6e16bdb993c",
+ "source_digest": "b43d4f8cbec3f09e8e75faea2388ddfaf076c7944bb089e004e51f49475873ec",
  "states": {
   "certified_complete": 0,
   "certified_tie_complete": 64,
-  "exact_exhaustive": 0,
-  "inconclusive": 0
+  "exact_exhaustive": 0
  },
  "stored_bytes": 12288,
  "stored_digest": "6b5d52280338b837625772f1ae2632b9756a738ff161f066045033c4e86e2235",

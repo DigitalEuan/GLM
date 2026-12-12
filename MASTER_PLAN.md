@@ -187,6 +187,37 @@ as everything else: only the open phase is state.
 
 ---
 
+## Phase 212 — the certificate on a corpus answer, and the RGB tool cleaned
+
+Phase 211 left a tool that could not say when its take was old, and a
+certificate with a state it could never reach. This round fixes both, then
+carries the certificate onto the answering path. Study:
+[`RGB_STUDY.md`](studies/RGB_STUDY.md) §11.
+
+* **The clean-up.** `inconclusive` is dropped: the shell walk always ends by
+  proving one of the other three states, so it could never be returned. The
+  unused helper `current()` is dropped. `tools rgb-space` now reads the take's
+  record and, when it is older than the code, says so with both digests, prints
+  the old figures only under a `stale:` line, and exits 1.
+* **The carried certificate.** `word_address.nearest_certified` walks the
+  book's distinct addresses outward on the widest-spread coordinate and stops
+  when that coordinate's own squared difference reaches the k-th word's
+  distance — a lower bound, so nothing unvisited can be nearer. The state is
+  the RGB round's, read from the bound against the cutoff: one definition, two
+  spaces. `address of seven` now ends *"The nearest list is exact: all 9655 of
+  the book's 9655 addresses were measured."*
+* **What it costs on this book: nothing, and what it cuts: nothing.** The
+  positional coordinates spread over about fourteen values, so the one-axis
+  bound cannot pass the 6,640 fence before every address is measured: the tree's
+  state is `exact_exhaustive`, and the answer's new sentence is a completeness
+  statement and a count, not a shortcut. The other two states are reachable and
+  tested on hand-made books (`tests/test_word_address.py`, 7 tests).
+* **Prepared for the next round.** R1 wants the state on every address reading,
+  not one; R2 wants a stored take's byte cost; R3 wants one declared read
+  perspective. `WORK.yaml` row 3 carries the order.
+
+---
+
 ## Phase 211 — the RGB space used on the machine's own 24-bit objects
 
 The owner asked whether the supplied RGB space can be a native tool for storing

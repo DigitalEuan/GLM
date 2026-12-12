@@ -11,6 +11,7 @@ deciding_figure: 3,372 of 4,096 codewords (82.3%) have every RGB-nearest neighbo
   281 of 4,096 (6.9%) for the control; 64 of 64 certificates are tie-complete with 0 mismatches; all 16,777,216
   addresses round-trip; 4,096 words are 12,288 bytes.
 directives:
+- D21
 - D22
 evidence: []
 faculty: unknown
@@ -27,6 +28,7 @@ file_refs:
   prose: RGB_STUDY.md
   test:
   - test_rgb_space.py
+  - test_word_address.py
   wheel: []
 follow_ups: []
 hand_fields: []
@@ -88,6 +90,8 @@ sections:
   heading: 8. The measurement
 - anchor: 10-what-the-machine-can-do-with-it-now
   heading: 10. What the machine can do with it now
+- anchor: 11-the-certificate-on-the-answer-12-december-2026
+  heading: 11. The certificate on the answer (12 December 2026)
 - anchor: 9-the-glms-use-of-the-space-declared-12-december-2026
   heading: 9. The GLM's use of the space, declared (12 December 2026)
 status: open
