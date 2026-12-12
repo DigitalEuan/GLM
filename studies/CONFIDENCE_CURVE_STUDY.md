@@ -16,6 +16,8 @@
 
 *Created 20 October 2026 (pre-registered 20 October 2026: §§0–6 were committed before any figure of the calibration or held-out fold was read; measured 20 October 2026, §7).*
 
+*Last altered 12 December 2026 (§8: the modes declared on the answering path, with the frozen path's baseline taken before the measurement).*
+
 *Last altered 31 October 2026 (repository check: 1 link repointed to where the file now lives after the October 2026 reorganisation — supplied items under `source_material/done/` or `source_material/ToDo/`; the text is unchanged; its run commands now start from the repository root (`PYTHONPATH=src`).)*
 
 ## 0. What this document is
@@ -203,6 +205,67 @@ yet. **Not derivation; not addressing.**
   (`confidence_curve.quality`); `corpus --ask` does not print it yet.
 * Folds by path digest are used here only; `corpus-knowledge` and the studies
   that read the old split still deal by position (To-Do item 6).
+
+## 8. The modes on the answering path, declared (12 December 2026)
+
+§6 said this round wires nothing: the modes were reading modes of the measured
+predictor, and wiring them changes answers the evaluation pins. This section
+wires them and declares the pass marks **before** the measurement; it takes the
+first line of §7.4.
+
+### 8.1 What is wired, and how the path is read
+
+`continue_text` and `predict` (`knowledge/answer.py`) take a **mode**: `plain`
+(the reading as it was until this round), `balanced` or `sure`. The two
+declared modes apply the guards §2 chose — balanced `(1, 1/5)`, sure
+`(2, 2/3)` — and every outcome, an answer or a refusal, carries a label that
+names the mode and the guard:
+
+* `predict` answers only when the deciding context is the two-token one, its
+  winner is unique, and the guard admits it (the context seen at least `c`
+  times, the winner more than the share `s` of what followed). Otherwise it
+  refuses, and the refusal names the guard and the counts.
+* `continue_text` stops at the first step the guard refuses, with the stop
+  reason `mode` and the guard named; its answer text carries the label.
+* `plain` stays byte-identical to the reading before this round: the mode is a
+  keyword with default `plain`, and nothing is printed for it.
+
+`corpus-ask --mode {plain,balanced,sure}` reaches the modes from the command
+line. The guards are one definition, `confidence_curve.MODE_GUARDS`; the
+stored measurement of §2, when it is current, must name the same two guards.
+
+**The path reading.** The held-out fold read as §2 reads it: documents dealt
+by `sha256(path) mod 5`, the model counted on folds 0–3, the novel sentences of
+fold 4. Every 25th interior position of those sentences whose two-token
+context is two real words (no sentence boundary at either side) is handed to
+`predict`, one step per position. The stride is fixed, so the sample is
+reproducible and no figure depends on where the fold is cut. A position is
+right when the answered word is the token that follows. The reading also hands
+the first 200 such two-word prefixes to `continue_text` (five tokens at most),
+to count the labels the multi-token path prints.
+
+### 8.2 The marks
+
+| mark | met when |
+|---|---|
+| **P1** | the label: every outcome of `predict` and of `continue_text` under a declared mode — an answer or a refusal — names its mode and its guard; 100% of the outcomes of the sample |
+| **P2** | the frozen path does not move: the eleven recorded corpus questions (the pinned set of `knowledge/ask.py`'s tests and the five `corpus` evaluation cases, taken before this round into `knowledge/_data/confidence_curve_path_baseline.json`) give the same status, and the same text under `plain`, after the round as before it, except a text whose difference is traced to the corpus the answer reads |
+| **P3** | the modes order on the path: sure precision > balanced precision > plain precision, and coverage sure < balanced |
+| **P4** | balanced on the path: precision at least 30% at a coverage of at least 20% |
+| **P5** | sure on the path: precision at least 55% |
+| **P6** | the path agrees with the fold: for both modes, precision and coverage each within 5 points of the position-table reading of the same fold, taken in the same run |
+
+**Why these bars, declared now.** P4 and P5 sit about three points below the
+figures §7 recorded for the same fold (33.7% and 62.0%): the path reads a
+narrower set of positions, one in twenty-five, so a bar set at the recorded
+figure would measure the sample rather than the wiring. P6 is the wiring
+check: the same guard applied by the answering path, instead of by the
+position table, must find the same precision and coverage. P2 is the
+frozen-path comparison §6 asked for.
+
+### 8.3 What came out
+
+*(measured after this section was committed)*
 
 ## In one paragraph
 
