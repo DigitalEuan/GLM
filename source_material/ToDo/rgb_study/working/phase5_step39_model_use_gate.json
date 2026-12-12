@@ -1,0 +1,657 @@
+{
+  "format": "C3R5-STEP39-MODEL-USE-GATE-JSON",
+  "source_artifact": "/home/ubuntu/glm_rgb_upload/source_material/ToDo/rgb_study/working/phase5_step38_model_persistence_reuse.json",
+  "source_artifact_sha256": "9d015672e94424707e0a83e0ce663d733e94ee72376eca04a0689182f69e1c7d",
+  "gate": {
+    "name": "strict_frozen_reuse_net_savings",
+    "requires_view": "frozen_reuse_to_end",
+    "requires_scope": "strict_stream_local",
+    "requires_minimum_literal_total_below_raw": true,
+    "requires_explicit_token_total_below_raw": true,
+    "requires_positive_model_payload_and_reuse_denominators": true,
+    "pooled_results_are_diagnostic_only": true,
+    "production_promotion": false
+  },
+  "domains": [
+    {
+      "domain": "image_rgb",
+      "source": "/home/ubuntu/upload/search_images/I9dd8sfomTrE.jpg",
+      "strict_frozen_rows_tested": 14,
+      "strict_eligible_rows": [],
+      "pooled_frozen_rows_tested": 14,
+      "pooled_positive_diagnostic_rows": [],
+      "strict_gate_pass": false,
+      "pooled_diagnostic_only": true
+    },
+    {
+      "domain": "image_rgb",
+      "source": "/home/ubuntu/upload/search_images/BV2khKv7sjjK.jpg",
+      "strict_frozen_rows_tested": 14,
+      "strict_eligible_rows": [],
+      "pooled_frozen_rows_tested": 14,
+      "pooled_positive_diagnostic_rows": [],
+      "strict_gate_pass": false,
+      "pooled_diagnostic_only": true
+    },
+    {
+      "domain": "image_rgb",
+      "source": "/home/ubuntu/upload/search_images/dpishaB8rzyn.jpg",
+      "strict_frozen_rows_tested": 14,
+      "strict_eligible_rows": [],
+      "pooled_frozen_rows_tested": 14,
+      "pooled_positive_diagnostic_rows": [],
+      "strict_gate_pass": false,
+      "pooled_diagnostic_only": true
+    },
+    {
+      "domain": "image_rgb",
+      "source": "/home/ubuntu/tct_color_codec/masai_mara_landscape.jpg",
+      "strict_frozen_rows_tested": 14,
+      "strict_eligible_rows": [],
+      "pooled_frozen_rows_tested": 14,
+      "pooled_positive_diagnostic_rows": [],
+      "strict_gate_pass": false,
+      "pooled_diagnostic_only": true
+    },
+    {
+      "domain": "image_rgb",
+      "source": "/home/ubuntu/upload/search_images/OtObEIWao1i0.png",
+      "strict_frozen_rows_tested": 14,
+      "strict_eligible_rows": [
+        {
+          "checkpoint": {
+            "numerator": 1,
+            "denominator": 8
+          },
+          "reuse_end": {
+            "numerator": 8,
+            "denominator": 8
+          },
+          "method": "relation",
+          "model_bytes_charged_once": 12550,
+          "model_bytes_per_transition": {
+            "numerator": 12550,
+            "denominator": 57344
+          },
+          "model_bytes_per_reuse_unit": {
+            "numerator": 12550,
+            "denominator": 7
+          },
+          "payload_minimum_bytes": 99594,
+          "payload_explicit_token_bytes": 120719,
+          "raw_payload_bytes": 172032,
+          "total_minimum_bytes": 112144,
+          "total_explicit_token_bytes": 133269,
+          "minimum_saving_bytes": 59888,
+          "explicit_token_saving_bytes": 38763,
+          "reuse_units_declared": 7
+        },
+        {
+          "checkpoint": {
+            "numerator": 1,
+            "denominator": 8
+          },
+          "reuse_end": {
+            "numerator": 8,
+            "denominator": 8
+          },
+          "method": "global_frequency",
+          "model_bytes_charged_once": 3647,
+          "model_bytes_per_transition": {
+            "numerator": 3647,
+            "denominator": 57344
+          },
+          "model_bytes_per_reuse_unit": {
+            "numerator": 3647,
+            "denominator": 7
+          },
+          "payload_minimum_bytes": 92842,
+          "payload_explicit_token_bytes": 110591,
+          "raw_payload_bytes": 172032,
+          "total_minimum_bytes": 96489,
+          "total_explicit_token_bytes": 114238,
+          "minimum_saving_bytes": 75543,
+          "explicit_token_saving_bytes": 57794,
+          "reuse_units_declared": 7
+        },
+        {
+          "checkpoint": {
+            "numerator": 2,
+            "denominator": 8
+          },
+          "reuse_end": {
+            "numerator": 8,
+            "denominator": 8
+          },
+          "method": "relation",
+          "model_bytes_charged_once": 21540,
+          "model_bytes_per_transition": {
+            "numerator": 21540,
+            "denominator": 49152
+          },
+          "model_bytes_per_reuse_unit": {
+            "numerator": 21540,
+            "denominator": 6
+          },
+          "payload_minimum_bytes": 87110,
+          "payload_explicit_token_bytes": 106089,
+          "raw_payload_bytes": 147456,
+          "total_minimum_bytes": 108650,
+          "total_explicit_token_bytes": 127629,
+          "minimum_saving_bytes": 38806,
+          "explicit_token_saving_bytes": 19827,
+          "reuse_units_declared": 6
+        },
+        {
+          "checkpoint": {
+            "numerator": 2,
+            "denominator": 8
+          },
+          "reuse_end": {
+            "numerator": 8,
+            "denominator": 8
+          },
+          "method": "global_frequency",
+          "model_bytes_charged_once": 5131,
+          "model_bytes_per_transition": {
+            "numerator": 5131,
+            "denominator": 49152
+          },
+          "model_bytes_per_reuse_unit": {
+            "numerator": 5131,
+            "denominator": 6
+          },
+          "payload_minimum_bytes": 81136,
+          "payload_explicit_token_bytes": 97128,
+          "raw_payload_bytes": 147456,
+          "total_minimum_bytes": 86267,
+          "total_explicit_token_bytes": 102259,
+          "minimum_saving_bytes": 61189,
+          "explicit_token_saving_bytes": 45197,
+          "reuse_units_declared": 6
+        },
+        {
+          "checkpoint": {
+            "numerator": 3,
+            "denominator": 8
+          },
+          "reuse_end": {
+            "numerator": 8,
+            "denominator": 8
+          },
+          "method": "global_frequency",
+          "model_bytes_charged_once": 5838,
+          "model_bytes_per_transition": {
+            "numerator": 5838,
+            "denominator": 40960
+          },
+          "model_bytes_per_reuse_unit": {
+            "numerator": 5838,
+            "denominator": 5
+          },
+          "payload_minimum_bytes": 71798,
+          "payload_explicit_token_bytes": 87217,
+          "raw_payload_bytes": 122880,
+          "total_minimum_bytes": 77636,
+          "total_explicit_token_bytes": 93055,
+          "minimum_saving_bytes": 45244,
+          "explicit_token_saving_bytes": 29825,
+          "reuse_units_declared": 5
+        },
+        {
+          "checkpoint": {
+            "numerator": 4,
+            "denominator": 8
+          },
+          "reuse_end": {
+            "numerator": 8,
+            "denominator": 8
+          },
+          "method": "relation",
+          "model_bytes_charged_once": 40610,
+          "model_bytes_per_transition": {
+            "numerator": 40610,
+            "denominator": 32768
+          },
+          "model_bytes_per_reuse_unit": {
+            "numerator": 40610,
+            "denominator": 4
+          },
+          "payload_minimum_bytes": 42830,
+          "payload_explicit_token_bytes": 47861,
+          "raw_payload_bytes": 98304,
+          "total_minimum_bytes": 83440,
+          "total_explicit_token_bytes": 88471,
+          "minimum_saving_bytes": 14864,
+          "explicit_token_saving_bytes": 9833,
+          "reuse_units_declared": 4
+        },
+        {
+          "checkpoint": {
+            "numerator": 4,
+            "denominator": 8
+          },
+          "reuse_end": {
+            "numerator": 8,
+            "denominator": 8
+          },
+          "method": "global_frequency",
+          "model_bytes_charged_once": 9408,
+          "model_bytes_per_transition": {
+            "numerator": 9408,
+            "denominator": 32768
+          },
+          "model_bytes_per_reuse_unit": {
+            "numerator": 9408,
+            "denominator": 4
+          },
+          "payload_minimum_bytes": 39458,
+          "payload_explicit_token_bytes": 42803,
+          "raw_payload_bytes": 98304,
+          "total_minimum_bytes": 48866,
+          "total_explicit_token_bytes": 52211,
+          "minimum_saving_bytes": 49438,
+          "explicit_token_saving_bytes": 46093,
+          "reuse_units_declared": 4
+        },
+        {
+          "checkpoint": {
+            "numerator": 5,
+            "denominator": 8
+          },
+          "reuse_end": {
+            "numerator": 8,
+            "denominator": 8
+          },
+          "method": "global_frequency",
+          "model_bytes_charged_once": 11851,
+          "model_bytes_per_transition": {
+            "numerator": 11851,
+            "denominator": 24576
+          },
+          "model_bytes_per_reuse_unit": {
+            "numerator": 11851,
+            "denominator": 3
+          },
+          "payload_minimum_bytes": 28764,
+          "payload_explicit_token_bytes": 30858,
+          "raw_payload_bytes": 73728,
+          "total_minimum_bytes": 40615,
+          "total_explicit_token_bytes": 42709,
+          "minimum_saving_bytes": 33113,
+          "explicit_token_saving_bytes": 31019,
+          "reuse_units_declared": 3
+        },
+        {
+          "checkpoint": {
+            "numerator": 6,
+            "denominator": 8
+          },
+          "reuse_end": {
+            "numerator": 8,
+            "denominator": 8
+          },
+          "method": "global_frequency",
+          "model_bytes_charged_once": 12866,
+          "model_bytes_per_transition": {
+            "numerator": 12866,
+            "denominator": 16384
+          },
+          "model_bytes_per_reuse_unit": {
+            "numerator": 12866,
+            "denominator": 2
+          },
+          "payload_minimum_bytes": 19140,
+          "payload_explicit_token_bytes": 20518,
+          "raw_payload_bytes": 49152,
+          "total_minimum_bytes": 32006,
+          "total_explicit_token_bytes": 33384,
+          "minimum_saving_bytes": 17146,
+          "explicit_token_saving_bytes": 15768,
+          "reuse_units_declared": 2
+        },
+        {
+          "checkpoint": {
+            "numerator": 7,
+            "denominator": 8
+          },
+          "reuse_end": {
+            "numerator": 8,
+            "denominator": 8
+          },
+          "method": "global_frequency",
+          "model_bytes_charged_once": 13846,
+          "model_bytes_per_transition": {
+            "numerator": 13846,
+            "denominator": 8192
+          },
+          "model_bytes_per_reuse_unit": {
+            "numerator": 13846,
+            "denominator": 1
+          },
+          "payload_minimum_bytes": 9576,
+          "payload_explicit_token_bytes": 10268,
+          "raw_payload_bytes": 24576,
+          "total_minimum_bytes": 23422,
+          "total_explicit_token_bytes": 24114,
+          "minimum_saving_bytes": 1154,
+          "explicit_token_saving_bytes": 462,
+          "reuse_units_declared": 1
+        }
+      ],
+      "pooled_frozen_rows_tested": 14,
+      "pooled_positive_diagnostic_rows": [
+        {
+          "checkpoint": {
+            "numerator": 1,
+            "denominator": 8
+          },
+          "reuse_end": {
+            "numerator": 8,
+            "denominator": 8
+          },
+          "method": "relation",
+          "model_bytes_charged_once": 12550,
+          "model_bytes_per_transition": {
+            "numerator": 12550,
+            "denominator": 57344
+          },
+          "model_bytes_per_reuse_unit": {
+            "numerator": 12550,
+            "denominator": 7
+          },
+          "payload_minimum_bytes": 99594,
+          "payload_explicit_token_bytes": 120719,
+          "raw_payload_bytes": 172032,
+          "total_minimum_bytes": 112144,
+          "total_explicit_token_bytes": 133269,
+          "minimum_saving_bytes": 59888,
+          "explicit_token_saving_bytes": 38763,
+          "reuse_units_declared": 7
+        },
+        {
+          "checkpoint": {
+            "numerator": 1,
+            "denominator": 8
+          },
+          "reuse_end": {
+            "numerator": 8,
+            "denominator": 8
+          },
+          "method": "global_frequency",
+          "model_bytes_charged_once": 3647,
+          "model_bytes_per_transition": {
+            "numerator": 3647,
+            "denominator": 57344
+          },
+          "model_bytes_per_reuse_unit": {
+            "numerator": 3647,
+            "denominator": 7
+          },
+          "payload_minimum_bytes": 92842,
+          "payload_explicit_token_bytes": 110591,
+          "raw_payload_bytes": 172032,
+          "total_minimum_bytes": 96489,
+          "total_explicit_token_bytes": 114238,
+          "minimum_saving_bytes": 75543,
+          "explicit_token_saving_bytes": 57794,
+          "reuse_units_declared": 7
+        },
+        {
+          "checkpoint": {
+            "numerator": 2,
+            "denominator": 8
+          },
+          "reuse_end": {
+            "numerator": 8,
+            "denominator": 8
+          },
+          "method": "relation",
+          "model_bytes_charged_once": 21540,
+          "model_bytes_per_transition": {
+            "numerator": 21540,
+            "denominator": 49152
+          },
+          "model_bytes_per_reuse_unit": {
+            "numerator": 21540,
+            "denominator": 6
+          },
+          "payload_minimum_bytes": 87110,
+          "payload_explicit_token_bytes": 106089,
+          "raw_payload_bytes": 147456,
+          "total_minimum_bytes": 108650,
+          "total_explicit_token_bytes": 127629,
+          "minimum_saving_bytes": 38806,
+          "explicit_token_saving_bytes": 19827,
+          "reuse_units_declared": 6
+        },
+        {
+          "checkpoint": {
+            "numerator": 2,
+            "denominator": 8
+          },
+          "reuse_end": {
+            "numerator": 8,
+            "denominator": 8
+          },
+          "method": "global_frequency",
+          "model_bytes_charged_once": 5131,
+          "model_bytes_per_transition": {
+            "numerator": 5131,
+            "denominator": 49152
+          },
+          "model_bytes_per_reuse_unit": {
+            "numerator": 5131,
+            "denominator": 6
+          },
+          "payload_minimum_bytes": 81136,
+          "payload_explicit_token_bytes": 97128,
+          "raw_payload_bytes": 147456,
+          "total_minimum_bytes": 86267,
+          "total_explicit_token_bytes": 102259,
+          "minimum_saving_bytes": 61189,
+          "explicit_token_saving_bytes": 45197,
+          "reuse_units_declared": 6
+        },
+        {
+          "checkpoint": {
+            "numerator": 3,
+            "denominator": 8
+          },
+          "reuse_end": {
+            "numerator": 8,
+            "denominator": 8
+          },
+          "method": "global_frequency",
+          "model_bytes_charged_once": 5838,
+          "model_bytes_per_transition": {
+            "numerator": 5838,
+            "denominator": 40960
+          },
+          "model_bytes_per_reuse_unit": {
+            "numerator": 5838,
+            "denominator": 5
+          },
+          "payload_minimum_bytes": 71798,
+          "payload_explicit_token_bytes": 87217,
+          "raw_payload_bytes": 122880,
+          "total_minimum_bytes": 77636,
+          "total_explicit_token_bytes": 93055,
+          "minimum_saving_bytes": 45244,
+          "explicit_token_saving_bytes": 29825,
+          "reuse_units_declared": 5
+        },
+        {
+          "checkpoint": {
+            "numerator": 4,
+            "denominator": 8
+          },
+          "reuse_end": {
+            "numerator": 8,
+            "denominator": 8
+          },
+          "method": "relation",
+          "model_bytes_charged_once": 40610,
+          "model_bytes_per_transition": {
+            "numerator": 40610,
+            "denominator": 32768
+          },
+          "model_bytes_per_reuse_unit": {
+            "numerator": 40610,
+            "denominator": 4
+          },
+          "payload_minimum_bytes": 42830,
+          "payload_explicit_token_bytes": 47861,
+          "raw_payload_bytes": 98304,
+          "total_minimum_bytes": 83440,
+          "total_explicit_token_bytes": 88471,
+          "minimum_saving_bytes": 14864,
+          "explicit_token_saving_bytes": 9833,
+          "reuse_units_declared": 4
+        },
+        {
+          "checkpoint": {
+            "numerator": 4,
+            "denominator": 8
+          },
+          "reuse_end": {
+            "numerator": 8,
+            "denominator": 8
+          },
+          "method": "global_frequency",
+          "model_bytes_charged_once": 9408,
+          "model_bytes_per_transition": {
+            "numerator": 9408,
+            "denominator": 32768
+          },
+          "model_bytes_per_reuse_unit": {
+            "numerator": 9408,
+            "denominator": 4
+          },
+          "payload_minimum_bytes": 39458,
+          "payload_explicit_token_bytes": 42803,
+          "raw_payload_bytes": 98304,
+          "total_minimum_bytes": 48866,
+          "total_explicit_token_bytes": 52211,
+          "minimum_saving_bytes": 49438,
+          "explicit_token_saving_bytes": 46093,
+          "reuse_units_declared": 4
+        },
+        {
+          "checkpoint": {
+            "numerator": 5,
+            "denominator": 8
+          },
+          "reuse_end": {
+            "numerator": 8,
+            "denominator": 8
+          },
+          "method": "global_frequency",
+          "model_bytes_charged_once": 11851,
+          "model_bytes_per_transition": {
+            "numerator": 11851,
+            "denominator": 24576
+          },
+          "model_bytes_per_reuse_unit": {
+            "numerator": 11851,
+            "denominator": 3
+          },
+          "payload_minimum_bytes": 28764,
+          "payload_explicit_token_bytes": 30858,
+          "raw_payload_bytes": 73728,
+          "total_minimum_bytes": 40615,
+          "total_explicit_token_bytes": 42709,
+          "minimum_saving_bytes": 33113,
+          "explicit_token_saving_bytes": 31019,
+          "reuse_units_declared": 3
+        },
+        {
+          "checkpoint": {
+            "numerator": 6,
+            "denominator": 8
+          },
+          "reuse_end": {
+            "numerator": 8,
+            "denominator": 8
+          },
+          "method": "global_frequency",
+          "model_bytes_charged_once": 12866,
+          "model_bytes_per_transition": {
+            "numerator": 12866,
+            "denominator": 16384
+          },
+          "model_bytes_per_reuse_unit": {
+            "numerator": 12866,
+            "denominator": 2
+          },
+          "payload_minimum_bytes": 19140,
+          "payload_explicit_token_bytes": 20518,
+          "raw_payload_bytes": 49152,
+          "total_minimum_bytes": 32006,
+          "total_explicit_token_bytes": 33384,
+          "minimum_saving_bytes": 17146,
+          "explicit_token_saving_bytes": 15768,
+          "reuse_units_declared": 2
+        },
+        {
+          "checkpoint": {
+            "numerator": 7,
+            "denominator": 8
+          },
+          "reuse_end": {
+            "numerator": 8,
+            "denominator": 8
+          },
+          "method": "global_frequency",
+          "model_bytes_charged_once": 13846,
+          "model_bytes_per_transition": {
+            "numerator": 13846,
+            "denominator": 8192
+          },
+          "model_bytes_per_reuse_unit": {
+            "numerator": 13846,
+            "denominator": 1
+          },
+          "payload_minimum_bytes": 9576,
+          "payload_explicit_token_bytes": 10268,
+          "raw_payload_bytes": 24576,
+          "total_minimum_bytes": 23422,
+          "total_explicit_token_bytes": 24114,
+          "minimum_saving_bytes": 1154,
+          "explicit_token_saving_bytes": 462,
+          "reuse_units_declared": 1
+        }
+      ],
+      "strict_gate_pass": true,
+      "pooled_diagnostic_only": true
+    },
+    {
+      "domain": "audio_pcm16",
+      "source": "/home/ubuntu/tct_color_codec/rain_london.wav",
+      "strict_frozen_rows_tested": 14,
+      "strict_eligible_rows": [],
+      "pooled_frozen_rows_tested": 14,
+      "pooled_positive_diagnostic_rows": [],
+      "strict_gate_pass": false,
+      "pooled_diagnostic_only": true
+    },
+    {
+      "domain": "integer_puzzle_codebook",
+      "source": "/home/ubuntu/glm_rgb_upload/source_material/ToDo/hiding_in_floats/elf/puzzles.csv",
+      "strict_frozen_rows_tested": 14,
+      "strict_eligible_rows": [],
+      "pooled_frozen_rows_tested": 14,
+      "pooled_positive_diagnostic_rows": [],
+      "strict_gate_pass": false,
+      "pooled_diagnostic_only": true
+    }
+  ],
+  "totals": {
+    "strict_rows_tested": 98,
+    "strict_rows_eligible": 10,
+    "pooled_rows_tested": 98,
+    "pooled_rows_positive_for_diagnostic": 10
+  },
+  "all_source_checks_pass": true,
+  "production_change": false
+}

@@ -76,3 +76,13 @@ The pilot passed compilation, JSON parsing, exact byte identities, audio and puz
 - Puzzles were sparse under the relation method. Strict relation charged 24,560 model bytes for 80,925 raw payload bytes with no payload reduction. Pooled global frequency reduced metadata to 7,980 bytes and payload to 79,945 bytes, but still remained 7,000 bytes above raw.
 
 The structured OtOb result is the positive reuse case, but it is not universal: later checkpoints shorten the reuse horizon while model metadata grows, and even OtOb becomes metadata dominated at 7/8 for relation pooling. The result validates model-persistence accounting and identifies when reuse can matter; it does not justify a general compression claim or production change.
+
+## Step 39 result: conservative model-use gate — analysis only; no promotion
+
+Implemented in `scripts/tct_phase5_step39_model_use_gate.py`. The bounded pilot gate artifact is `working/phase5_step39_model_use_gate_pilot.json`, SHA-256 `021eafcd6abd41f168bfd8901141ce33c94323b51680471b7308437b48fbb205`. The full gate artifact is `working/phase5_step39_model_use_gate.json`, SHA-256 `29cf10c6bd00f26e4b4fb0bd15db60e0f705e70cae23f84e726f7b2ac01e8e04`.
+
+The gate is deliberately conservative. It considers only frozen-reuse rows; requires strict stream-local scope; requires total bytes including model metadata to be below raw payload in both the minimum-literal and explicit-token views; and requires positive model, payload, and reuse denominators. Pooled-domain rows are reported as diagnostics only and never enter the strict eligible result.
+
+The pilot tested 42 strict rows and accepted 10; all accepted rows came from the OtOb image. The full run tested 98 strict rows and accepted 10; again all 10 came from OtOb. No photographic image, audio stream, or puzzle-row model passed both byte views. The pooled diagnostic set also contained 10 positive rows, but those do not alter the conservative decision because pooling is a separate cross-stream model-sharing assumption.
+
+This gate is an auditable storage-use decision, not a production codec change. It establishes that model reuse may be used for a specific structured stream and declared horizon only when the full model-inclusive byte contract remains net-positive under explicit escape-token accounting. No general compression claim and no image production promotion are justified.

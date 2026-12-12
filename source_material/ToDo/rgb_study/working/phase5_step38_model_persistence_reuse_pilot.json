@@ -79,7 +79,11 @@
           "total_raw_plus_model_bytes": 37126,
           "total_minimum_delta_vs_raw_payload_only": 1578,
           "total_explicit_delta_vs_raw_payload_only": 450,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 12550,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -137,7 +141,11 @@
           "total_raw_plus_model_bytes": 28223,
           "total_minimum_delta_vs_raw_payload_only": 11527,
           "total_explicit_delta_vs_raw_payload_only": 10922,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 3647,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -195,7 +203,11 @@
           "total_raw_plus_model_bytes": 184582,
           "total_minimum_delta_vs_raw_payload_only": 59888,
           "total_explicit_delta_vs_raw_payload_only": 38763,
-          "reuse_units_declared": 7
+          "reuse_units_declared": 7,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 12550,
+            "denominator": 7
+          }
         },
         {
           "checkpoint": {
@@ -253,7 +265,11 @@
           "total_raw_plus_model_bytes": 175679,
           "total_minimum_delta_vs_raw_payload_only": 75543,
           "total_explicit_delta_vs_raw_payload_only": 57794,
-          "reuse_units_declared": 7
+          "reuse_units_declared": 7,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 3647,
+            "denominator": 7
+          }
         },
         {
           "checkpoint": {
@@ -311,7 +327,11 @@
           "total_raw_plus_model_bytes": 37126,
           "total_minimum_delta_vs_raw_payload_only": 1578,
           "total_explicit_delta_vs_raw_payload_only": 450,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 12550,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -369,7 +389,11 @@
           "total_raw_plus_model_bytes": 28223,
           "total_minimum_delta_vs_raw_payload_only": 11527,
           "total_explicit_delta_vs_raw_payload_only": 10922,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 3647,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -427,7 +451,11 @@
           "total_raw_plus_model_bytes": 184582,
           "total_minimum_delta_vs_raw_payload_only": 59888,
           "total_explicit_delta_vs_raw_payload_only": 38763,
-          "reuse_units_declared": 7
+          "reuse_units_declared": 7,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 12550,
+            "denominator": 7
+          }
         },
         {
           "checkpoint": {
@@ -485,7 +513,11 @@
           "total_raw_plus_model_bytes": 175679,
           "total_minimum_delta_vs_raw_payload_only": 75543,
           "total_explicit_delta_vs_raw_payload_only": 57794,
-          "reuse_units_declared": 7
+          "reuse_units_declared": 7,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 3647,
+            "denominator": 7
+          }
         },
         {
           "checkpoint": {
@@ -543,7 +575,11 @@
           "total_raw_plus_model_bytes": 46116,
           "total_minimum_delta_vs_raw_payload_only": -6558,
           "total_explicit_delta_vs_raw_payload_only": -7259,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 21540,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -601,7 +637,11 @@
           "total_raw_plus_model_bytes": 29707,
           "total_minimum_delta_vs_raw_payload_only": 10729,
           "total_explicit_delta_vs_raw_payload_only": 10467,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 5131,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -659,7 +699,11 @@
           "total_raw_plus_model_bytes": 168996,
           "total_minimum_delta_vs_raw_payload_only": 38806,
           "total_explicit_delta_vs_raw_payload_only": 19827,
-          "reuse_units_declared": 6
+          "reuse_units_declared": 6,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 21540,
+            "denominator": 6
+          }
         },
         {
           "checkpoint": {
@@ -717,7 +761,11 @@
           "total_raw_plus_model_bytes": 152587,
           "total_minimum_delta_vs_raw_payload_only": 61189,
           "total_explicit_delta_vs_raw_payload_only": 45197,
-          "reuse_units_declared": 6
+          "reuse_units_declared": 6,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 5131,
+            "denominator": 6
+          }
         },
         {
           "checkpoint": {
@@ -775,7 +823,11 @@
           "total_raw_plus_model_bytes": 46116,
           "total_minimum_delta_vs_raw_payload_only": -6558,
           "total_explicit_delta_vs_raw_payload_only": -7259,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 21540,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -833,7 +885,11 @@
           "total_raw_plus_model_bytes": 29707,
           "total_minimum_delta_vs_raw_payload_only": 10729,
           "total_explicit_delta_vs_raw_payload_only": 10467,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 5131,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -891,7 +947,11 @@
           "total_raw_plus_model_bytes": 168996,
           "total_minimum_delta_vs_raw_payload_only": 38806,
           "total_explicit_delta_vs_raw_payload_only": 19827,
-          "reuse_units_declared": 6
+          "reuse_units_declared": 6,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 21540,
+            "denominator": 6
+          }
         },
         {
           "checkpoint": {
@@ -949,7 +1009,11 @@
           "total_raw_plus_model_bytes": 152587,
           "total_minimum_delta_vs_raw_payload_only": 61189,
           "total_explicit_delta_vs_raw_payload_only": 45197,
-          "reuse_units_declared": 6
+          "reuse_units_declared": 6,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 5131,
+            "denominator": 6
+          }
         },
         {
           "checkpoint": {
@@ -1007,7 +1071,11 @@
           "total_raw_plus_model_bytes": 52456,
           "total_minimum_delta_vs_raw_payload_only": -18134,
           "total_explicit_delta_vs_raw_payload_only": -21453,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 27880,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -1065,7 +1133,11 @@
           "total_raw_plus_model_bytes": 30414,
           "total_minimum_delta_vs_raw_payload_only": 5526,
           "total_explicit_delta_vs_raw_payload_only": 3016,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 5838,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -1123,7 +1195,11 @@
           "total_raw_plus_model_bytes": 150760,
           "total_minimum_delta_vs_raw_payload_only": 17880,
           "total_explicit_delta_vs_raw_payload_only": -200,
-          "reuse_units_declared": 5
+          "reuse_units_declared": 5,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 27880,
+            "denominator": 5
+          }
         },
         {
           "checkpoint": {
@@ -1181,7 +1257,11 @@
           "total_raw_plus_model_bytes": 128718,
           "total_minimum_delta_vs_raw_payload_only": 45244,
           "total_explicit_delta_vs_raw_payload_only": 29825,
-          "reuse_units_declared": 5
+          "reuse_units_declared": 5,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 5838,
+            "denominator": 5
+          }
         },
         {
           "checkpoint": {
@@ -1239,7 +1319,11 @@
           "total_raw_plus_model_bytes": 52456,
           "total_minimum_delta_vs_raw_payload_only": -18134,
           "total_explicit_delta_vs_raw_payload_only": -21453,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 27880,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -1297,7 +1381,11 @@
           "total_raw_plus_model_bytes": 30414,
           "total_minimum_delta_vs_raw_payload_only": 5526,
           "total_explicit_delta_vs_raw_payload_only": 3016,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 5838,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -1355,7 +1443,11 @@
           "total_raw_plus_model_bytes": 150760,
           "total_minimum_delta_vs_raw_payload_only": 17880,
           "total_explicit_delta_vs_raw_payload_only": -200,
-          "reuse_units_declared": 5
+          "reuse_units_declared": 5,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 27880,
+            "denominator": 5
+          }
         },
         {
           "checkpoint": {
@@ -1413,7 +1505,11 @@
           "total_raw_plus_model_bytes": 128718,
           "total_minimum_delta_vs_raw_payload_only": 45244,
           "total_explicit_delta_vs_raw_payload_only": 29825,
-          "reuse_units_declared": 5
+          "reuse_units_declared": 5,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 5838,
+            "denominator": 5
+          }
         },
         {
           "checkpoint": {
@@ -1471,7 +1567,11 @@
           "total_raw_plus_model_bytes": 65186,
           "total_minimum_delta_vs_raw_payload_only": -27210,
           "total_explicit_delta_vs_raw_payload_only": -28702,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 40610,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -1529,7 +1629,11 @@
           "total_raw_plus_model_bytes": 33984,
           "total_minimum_delta_vs_raw_payload_only": 5064,
           "total_explicit_delta_vs_raw_payload_only": 4108,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 9408,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -1587,7 +1691,11 @@
           "total_raw_plus_model_bytes": 138914,
           "total_minimum_delta_vs_raw_payload_only": 14864,
           "total_explicit_delta_vs_raw_payload_only": 9833,
-          "reuse_units_declared": 4
+          "reuse_units_declared": 4,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 40610,
+            "denominator": 4
+          }
         },
         {
           "checkpoint": {
@@ -1645,7 +1753,11 @@
           "total_raw_plus_model_bytes": 107712,
           "total_minimum_delta_vs_raw_payload_only": 49438,
           "total_explicit_delta_vs_raw_payload_only": 46093,
-          "reuse_units_declared": 4
+          "reuse_units_declared": 4,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 9408,
+            "denominator": 4
+          }
         },
         {
           "checkpoint": {
@@ -1703,7 +1815,11 @@
           "total_raw_plus_model_bytes": 65186,
           "total_minimum_delta_vs_raw_payload_only": -27210,
           "total_explicit_delta_vs_raw_payload_only": -28702,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 40610,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -1761,7 +1877,11 @@
           "total_raw_plus_model_bytes": 33984,
           "total_minimum_delta_vs_raw_payload_only": 5064,
           "total_explicit_delta_vs_raw_payload_only": 4108,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 9408,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -1819,7 +1939,11 @@
           "total_raw_plus_model_bytes": 138914,
           "total_minimum_delta_vs_raw_payload_only": 14864,
           "total_explicit_delta_vs_raw_payload_only": 9833,
-          "reuse_units_declared": 4
+          "reuse_units_declared": 4,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 40610,
+            "denominator": 4
+          }
         },
         {
           "checkpoint": {
@@ -1877,7 +2001,11 @@
           "total_raw_plus_model_bytes": 107712,
           "total_minimum_delta_vs_raw_payload_only": 49438,
           "total_explicit_delta_vs_raw_payload_only": 46093,
-          "reuse_units_declared": 4
+          "reuse_units_declared": 4,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 9408,
+            "denominator": 4
+          }
         },
         {
           "checkpoint": {
@@ -1935,7 +2063,11 @@
           "total_raw_plus_model_bytes": 77166,
           "total_minimum_delta_vs_raw_payload_only": -37806,
           "total_explicit_delta_vs_raw_payload_only": -38606,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 52590,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -1993,7 +2125,11 @@
           "total_raw_plus_model_bytes": 36427,
           "total_minimum_delta_vs_raw_payload_only": 3435,
           "total_explicit_delta_vs_raw_payload_only": 2886,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 11851,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -2051,7 +2187,11 @@
           "total_raw_plus_model_bytes": 126318,
           "total_minimum_delta_vs_raw_payload_only": -9460,
           "total_explicit_delta_vs_raw_payload_only": -12471,
-          "reuse_units_declared": 3
+          "reuse_units_declared": 3,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 52590,
+            "denominator": 3
+          }
         },
         {
           "checkpoint": {
@@ -2109,7 +2249,11 @@
           "total_raw_plus_model_bytes": 85579,
           "total_minimum_delta_vs_raw_payload_only": 33113,
           "total_explicit_delta_vs_raw_payload_only": 31019,
-          "reuse_units_declared": 3
+          "reuse_units_declared": 3,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 11851,
+            "denominator": 3
+          }
         },
         {
           "checkpoint": {
@@ -2167,7 +2311,11 @@
           "total_raw_plus_model_bytes": 77166,
           "total_minimum_delta_vs_raw_payload_only": -37806,
           "total_explicit_delta_vs_raw_payload_only": -38606,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 52590,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -2225,7 +2373,11 @@
           "total_raw_plus_model_bytes": 36427,
           "total_minimum_delta_vs_raw_payload_only": 3435,
           "total_explicit_delta_vs_raw_payload_only": 2886,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 11851,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -2283,7 +2435,11 @@
           "total_raw_plus_model_bytes": 126318,
           "total_minimum_delta_vs_raw_payload_only": -9460,
           "total_explicit_delta_vs_raw_payload_only": -12471,
-          "reuse_units_declared": 3
+          "reuse_units_declared": 3,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 52590,
+            "denominator": 3
+          }
         },
         {
           "checkpoint": {
@@ -2341,7 +2497,11 @@
           "total_raw_plus_model_bytes": 85579,
           "total_minimum_delta_vs_raw_payload_only": 33113,
           "total_explicit_delta_vs_raw_payload_only": 31019,
-          "reuse_units_declared": 3
+          "reuse_units_declared": 3,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 11851,
+            "denominator": 3
+          }
         },
         {
           "checkpoint": {
@@ -2399,7 +2559,11 @@
           "total_raw_plus_model_bytes": 84276,
           "total_minimum_delta_vs_raw_payload_only": -45520,
           "total_explicit_delta_vs_raw_payload_only": -46622,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 59700,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -2457,7 +2621,11 @@
           "total_raw_plus_model_bytes": 37442,
           "total_minimum_delta_vs_raw_payload_only": 2160,
           "total_explicit_delta_vs_raw_payload_only": 1481,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 12866,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -2515,7 +2683,11 @@
           "total_raw_plus_model_bytes": 108852,
           "total_minimum_delta_vs_raw_payload_only": -31120,
           "total_explicit_delta_vs_raw_payload_only": -33214,
-          "reuse_units_declared": 2
+          "reuse_units_declared": 2,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 59700,
+            "denominator": 2
+          }
         },
         {
           "checkpoint": {
@@ -2573,7 +2745,11 @@
           "total_raw_plus_model_bytes": 62018,
           "total_minimum_delta_vs_raw_payload_only": 17146,
           "total_explicit_delta_vs_raw_payload_only": 15768,
-          "reuse_units_declared": 2
+          "reuse_units_declared": 2,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 12866,
+            "denominator": 2
+          }
         },
         {
           "checkpoint": {
@@ -2631,7 +2807,11 @@
           "total_raw_plus_model_bytes": 84276,
           "total_minimum_delta_vs_raw_payload_only": -45520,
           "total_explicit_delta_vs_raw_payload_only": -46622,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 59700,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -2689,7 +2869,11 @@
           "total_raw_plus_model_bytes": 37442,
           "total_minimum_delta_vs_raw_payload_only": 2160,
           "total_explicit_delta_vs_raw_payload_only": 1481,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 12866,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -2747,7 +2931,11 @@
           "total_raw_plus_model_bytes": 108852,
           "total_minimum_delta_vs_raw_payload_only": -31120,
           "total_explicit_delta_vs_raw_payload_only": -33214,
-          "reuse_units_declared": 2
+          "reuse_units_declared": 2,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 59700,
+            "denominator": 2
+          }
         },
         {
           "checkpoint": {
@@ -2805,7 +2993,11 @@
           "total_raw_plus_model_bytes": 62018,
           "total_minimum_delta_vs_raw_payload_only": 17146,
           "total_explicit_delta_vs_raw_payload_only": 15768,
-          "reuse_units_declared": 2
+          "reuse_units_declared": 2,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 12866,
+            "denominator": 2
+          }
         },
         {
           "checkpoint": {
@@ -2863,7 +3055,11 @@
           "total_raw_plus_model_bytes": 94426,
           "total_minimum_delta_vs_raw_payload_only": -55348,
           "total_explicit_delta_vs_raw_payload_only": -56289,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 69850,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -2921,7 +3117,11 @@
           "total_raw_plus_model_bytes": 38422,
           "total_minimum_delta_vs_raw_payload_only": 1154,
           "total_explicit_delta_vs_raw_payload_only": 462,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 13846,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -2979,7 +3179,11 @@
           "total_raw_plus_model_bytes": 94426,
           "total_minimum_delta_vs_raw_payload_only": -55348,
           "total_explicit_delta_vs_raw_payload_only": -56289,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 69850,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -3037,7 +3241,11 @@
           "total_raw_plus_model_bytes": 38422,
           "total_minimum_delta_vs_raw_payload_only": 1154,
           "total_explicit_delta_vs_raw_payload_only": 462,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 13846,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -3095,7 +3303,11 @@
           "total_raw_plus_model_bytes": 94426,
           "total_minimum_delta_vs_raw_payload_only": -55348,
           "total_explicit_delta_vs_raw_payload_only": -56289,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 69850,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -3153,7 +3365,11 @@
           "total_raw_plus_model_bytes": 38422,
           "total_minimum_delta_vs_raw_payload_only": 1154,
           "total_explicit_delta_vs_raw_payload_only": 462,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 13846,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -3211,7 +3427,11 @@
           "total_raw_plus_model_bytes": 94426,
           "total_minimum_delta_vs_raw_payload_only": -55348,
           "total_explicit_delta_vs_raw_payload_only": -56289,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 69850,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -3269,7 +3489,11 @@
           "total_raw_plus_model_bytes": 38422,
           "total_minimum_delta_vs_raw_payload_only": 1154,
           "total_explicit_delta_vs_raw_payload_only": 462,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 13846,
+            "denominator": 1
+          }
         }
       ]
     },
@@ -3341,7 +3565,11 @@
           "total_raw_plus_model_bytes": 9222,
           "total_minimum_delta_vs_raw_payload_only": -6128,
           "total_explicit_delta_vs_raw_payload_only": -7141,
-          "reuse_units_declared": 2
+          "reuse_units_declared": 2,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 6150,
+            "denominator": 2
+          }
         },
         {
           "checkpoint": {
@@ -3399,7 +3627,11 @@
           "total_raw_plus_model_bytes": 5242,
           "total_minimum_delta_vs_raw_payload_only": -1418,
           "total_explicit_delta_vs_raw_payload_only": -2066,
-          "reuse_units_declared": 2
+          "reuse_units_declared": 2,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 2170,
+            "denominator": 2
+          }
         },
         {
           "checkpoint": {
@@ -3457,7 +3689,11 @@
           "total_raw_plus_model_bytes": 27654,
           "total_minimum_delta_vs_raw_payload_only": -6100,
           "total_explicit_delta_vs_raw_payload_only": -13243,
-          "reuse_units_declared": 14
+          "reuse_units_declared": 14,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 6150,
+            "denominator": 14
+          }
         },
         {
           "checkpoint": {
@@ -3515,7 +3751,11 @@
           "total_raw_plus_model_bytes": 23674,
           "total_minimum_delta_vs_raw_payload_only": -114,
           "total_explicit_delta_vs_raw_payload_only": -6254,
-          "reuse_units_declared": 14
+          "reuse_units_declared": 14,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 2170,
+            "denominator": 14
+          }
         },
         {
           "checkpoint": {
@@ -3573,7 +3813,11 @@
           "total_raw_plus_model_bytes": 8502,
           "total_minimum_delta_vs_raw_payload_only": -5382,
           "total_explicit_delta_vs_raw_payload_only": -6382,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 5430,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -3631,7 +3875,11 @@
           "total_raw_plus_model_bytes": 4465,
           "total_minimum_delta_vs_raw_payload_only": -275,
           "total_explicit_delta_vs_raw_payload_only": -740,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 1393,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -3689,7 +3937,11 @@
           "total_raw_plus_model_bytes": 26934,
           "total_minimum_delta_vs_raw_payload_only": -5320,
           "total_explicit_delta_vs_raw_payload_only": -12433,
-          "reuse_units_declared": 7
+          "reuse_units_declared": 7,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 5430,
+            "denominator": 7
+          }
         },
         {
           "checkpoint": {
@@ -3747,7 +3999,11 @@
           "total_raw_plus_model_bytes": 22897,
           "total_minimum_delta_vs_raw_payload_only": 1487,
           "total_explicit_delta_vs_raw_payload_only": -4241,
-          "reuse_units_declared": 7
+          "reuse_units_declared": 7,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 1393,
+            "denominator": 7
+          }
         },
         {
           "checkpoint": {
@@ -3805,7 +4061,11 @@
           "total_raw_plus_model_bytes": 18942,
           "total_minimum_delta_vs_raw_payload_only": -15820,
           "total_explicit_delta_vs_raw_payload_only": -16819,
-          "reuse_units_declared": 2
+          "reuse_units_declared": 2,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 15870,
+            "denominator": 2
+          }
         },
         {
           "checkpoint": {
@@ -3863,7 +4123,11 @@
           "total_raw_plus_model_bytes": 6873,
           "total_minimum_delta_vs_raw_payload_only": -2543,
           "total_explicit_delta_vs_raw_payload_only": -2938,
-          "reuse_units_declared": 2
+          "reuse_units_declared": 2,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 3801,
+            "denominator": 2
+          }
         },
         {
           "checkpoint": {
@@ -3921,7 +4185,11 @@
           "total_raw_plus_model_bytes": 34302,
           "total_minimum_delta_vs_raw_payload_only": -15778,
           "total_explicit_delta_vs_raw_payload_only": -21876,
-          "reuse_units_declared": 12
+          "reuse_units_declared": 12,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 15870,
+            "denominator": 12
+          }
         },
         {
           "checkpoint": {
@@ -3979,7 +4247,11 @@
           "total_raw_plus_model_bytes": 22233,
           "total_minimum_delta_vs_raw_payload_only": -1229,
           "total_explicit_delta_vs_raw_payload_only": -6087,
-          "reuse_units_declared": 12
+          "reuse_units_declared": 12,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 3801,
+            "denominator": 12
+          }
         },
         {
           "checkpoint": {
@@ -4037,7 +4309,11 @@
           "total_raw_plus_model_bytes": 17922,
           "total_minimum_delta_vs_raw_payload_only": -14744,
           "total_explicit_delta_vs_raw_payload_only": -15715,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 14850,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -4095,7 +4371,11 @@
           "total_raw_plus_model_bytes": 5312,
           "total_minimum_delta_vs_raw_payload_only": -1008,
           "total_explicit_delta_vs_raw_payload_only": -1416,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 2240,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -4153,7 +4433,11 @@
           "total_raw_plus_model_bytes": 33282,
           "total_minimum_delta_vs_raw_payload_only": -14672,
           "total_explicit_delta_vs_raw_payload_only": -20727,
-          "reuse_units_declared": 6
+          "reuse_units_declared": 6,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 14850,
+            "denominator": 6
+          }
         },
         {
           "checkpoint": {
@@ -4211,7 +4495,11 @@
           "total_raw_plus_model_bytes": 20672,
           "total_minimum_delta_vs_raw_payload_only": 310,
           "total_explicit_delta_vs_raw_payload_only": -4559,
-          "reuse_units_declared": 6
+          "reuse_units_declared": 6,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 2240,
+            "denominator": 6
+          }
         },
         {
           "checkpoint": {
@@ -4269,7 +4557,11 @@
           "total_raw_plus_model_bytes": 28852,
           "total_minimum_delta_vs_raw_payload_only": -25724,
           "total_explicit_delta_vs_raw_payload_only": -26720,
-          "reuse_units_declared": 2
+          "reuse_units_declared": 2,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 25780,
+            "denominator": 2
+          }
         },
         {
           "checkpoint": {
@@ -4327,7 +4619,11 @@
           "total_raw_plus_model_bytes": 8189,
           "total_minimum_delta_vs_raw_payload_only": -3967,
           "total_explicit_delta_vs_raw_payload_only": -4416,
-          "reuse_units_declared": 2
+          "reuse_units_declared": 2,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 5117,
+            "denominator": 2
+          }
         },
         {
           "checkpoint": {
@@ -4385,7 +4681,11 @@
           "total_raw_plus_model_bytes": 41140,
           "total_minimum_delta_vs_raw_payload_only": -25718,
           "total_explicit_delta_vs_raw_payload_only": -30807,
-          "reuse_units_declared": 10
+          "reuse_units_declared": 10,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 25780,
+            "denominator": 10
+          }
         },
         {
           "checkpoint": {
@@ -4443,7 +4743,11 @@
           "total_raw_plus_model_bytes": 20477,
           "total_minimum_delta_vs_raw_payload_only": -3865,
           "total_explicit_delta_vs_raw_payload_only": -8359,
-          "reuse_units_declared": 10
+          "reuse_units_declared": 10,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 5117,
+            "denominator": 10
+          }
         },
         {
           "checkpoint": {
@@ -4501,7 +4805,11 @@
           "total_raw_plus_model_bytes": 27462,
           "total_minimum_delta_vs_raw_payload_only": -24296,
           "total_explicit_delta_vs_raw_payload_only": -25273,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 24390,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -4559,7 +4867,11 @@
           "total_raw_plus_model_bytes": 5949,
           "total_minimum_delta_vs_raw_payload_only": -1761,
           "total_explicit_delta_vs_raw_payload_only": -2227,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 2877,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -4617,7 +4929,11 @@
           "total_raw_plus_model_bytes": 39750,
           "total_minimum_delta_vs_raw_payload_only": -24288,
           "total_explicit_delta_vs_raw_payload_only": -29357,
-          "reuse_units_declared": 5
+          "reuse_units_declared": 5,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 24390,
+            "denominator": 5
+          }
         },
         {
           "checkpoint": {
@@ -4675,7 +4991,11 @@
           "total_raw_plus_model_bytes": 18237,
           "total_minimum_delta_vs_raw_payload_only": -1639,
           "total_explicit_delta_vs_raw_payload_only": -6140,
-          "reuse_units_declared": 5
+          "reuse_units_declared": 5,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 2877,
+            "denominator": 5
+          }
         },
         {
           "checkpoint": {
@@ -4733,7 +5053,11 @@
           "total_raw_plus_model_bytes": 38732,
           "total_minimum_delta_vs_raw_payload_only": -35652,
           "total_explicit_delta_vs_raw_payload_only": -36672,
-          "reuse_units_declared": 2
+          "reuse_units_declared": 2,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 35660,
+            "denominator": 2
+          }
         },
         {
           "checkpoint": {
@@ -4791,7 +5115,11 @@
           "total_raw_plus_model_bytes": 9694,
           "total_minimum_delta_vs_raw_payload_only": -6466,
           "total_explicit_delta_vs_raw_payload_only": -7412,
-          "reuse_units_declared": 2
+          "reuse_units_declared": 2,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 6622,
+            "denominator": 2
+          }
         },
         {
           "checkpoint": {
@@ -4849,7 +5177,11 @@
           "total_raw_plus_model_bytes": 47948,
           "total_minimum_delta_vs_raw_payload_only": -35652,
           "total_explicit_delta_vs_raw_payload_only": -39744,
-          "reuse_units_declared": 8
+          "reuse_units_declared": 8,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 35660,
+            "denominator": 8
+          }
         },
         {
           "checkpoint": {
@@ -4907,7 +5239,11 @@
           "total_raw_plus_model_bytes": 18910,
           "total_minimum_delta_vs_raw_payload_only": -6466,
           "total_explicit_delta_vs_raw_payload_only": -10484,
-          "reuse_units_declared": 8
+          "reuse_units_declared": 8,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 6622,
+            "denominator": 8
+          }
         },
         {
           "checkpoint": {
@@ -4965,7 +5301,11 @@
           "total_raw_plus_model_bytes": 37112,
           "total_minimum_delta_vs_raw_payload_only": -34018,
           "total_explicit_delta_vs_raw_payload_only": -35031,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 34040,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -5023,7 +5363,11 @@
           "total_raw_plus_model_bytes": 6943,
           "total_minimum_delta_vs_raw_payload_only": -3741,
           "total_explicit_delta_vs_raw_payload_only": -4700,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 3871,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -5081,7 +5425,11 @@
           "total_raw_plus_model_bytes": 46328,
           "total_minimum_delta_vs_raw_payload_only": -34018,
           "total_explicit_delta_vs_raw_payload_only": -38103,
-          "reuse_units_declared": 4
+          "reuse_units_declared": 4,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 34040,
+            "denominator": 4
+          }
         },
         {
           "checkpoint": {
@@ -5139,7 +5487,11 @@
           "total_raw_plus_model_bytes": 16159,
           "total_minimum_delta_vs_raw_payload_only": -3741,
           "total_explicit_delta_vs_raw_payload_only": -7772,
-          "reuse_units_declared": 4
+          "reuse_units_declared": 4,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 3871,
+            "denominator": 4
+          }
         },
         {
           "checkpoint": {
@@ -5197,7 +5549,11 @@
           "total_raw_plus_model_bytes": 48882,
           "total_minimum_delta_vs_raw_payload_only": -45810,
           "total_explicit_delta_vs_raw_payload_only": -46834,
-          "reuse_units_declared": 2
+          "reuse_units_declared": 2,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 45810,
+            "denominator": 2
+          }
         },
         {
           "checkpoint": {
@@ -5255,7 +5611,11 @@
           "total_raw_plus_model_bytes": 13439,
           "total_minimum_delta_vs_raw_payload_only": -10365,
           "total_explicit_delta_vs_raw_payload_only": -11388,
-          "reuse_units_declared": 2
+          "reuse_units_declared": 2,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 10367,
+            "denominator": 2
+          }
         },
         {
           "checkpoint": {
@@ -5313,7 +5673,11 @@
           "total_raw_plus_model_bytes": 55026,
           "total_minimum_delta_vs_raw_payload_only": -45810,
           "total_explicit_delta_vs_raw_payload_only": -48882,
-          "reuse_units_declared": 6
+          "reuse_units_declared": 6,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 45810,
+            "denominator": 6
+          }
         },
         {
           "checkpoint": {
@@ -5371,7 +5735,11 @@
           "total_raw_plus_model_bytes": 19583,
           "total_minimum_delta_vs_raw_payload_only": -10365,
           "total_explicit_delta_vs_raw_payload_only": -13436,
-          "reuse_units_declared": 6
+          "reuse_units_declared": 6,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 10367,
+            "denominator": 6
+          }
         },
         {
           "checkpoint": {
@@ -5429,7 +5797,11 @@
           "total_raw_plus_model_bytes": 47182,
           "total_minimum_delta_vs_raw_payload_only": -44110,
           "total_explicit_delta_vs_raw_payload_only": -45134,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 44110,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -5487,7 +5859,11 @@
           "total_raw_plus_model_bytes": 9372,
           "total_minimum_delta_vs_raw_payload_only": -6300,
           "total_explicit_delta_vs_raw_payload_only": -7324,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 6300,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -5545,7 +5921,11 @@
           "total_raw_plus_model_bytes": 53326,
           "total_minimum_delta_vs_raw_payload_only": -44110,
           "total_explicit_delta_vs_raw_payload_only": -47182,
-          "reuse_units_declared": 3
+          "reuse_units_declared": 3,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 44110,
+            "denominator": 3
+          }
         },
         {
           "checkpoint": {
@@ -5603,7 +5983,11 @@
           "total_raw_plus_model_bytes": 15516,
           "total_minimum_delta_vs_raw_payload_only": -6300,
           "total_explicit_delta_vs_raw_payload_only": -9372,
-          "reuse_units_declared": 3
+          "reuse_units_declared": 3,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 6300,
+            "denominator": 3
+          }
         },
         {
           "checkpoint": {
@@ -5661,7 +6045,11 @@
           "total_raw_plus_model_bytes": 59112,
           "total_minimum_delta_vs_raw_payload_only": -56040,
           "total_explicit_delta_vs_raw_payload_only": -57064,
-          "reuse_units_declared": 2
+          "reuse_units_declared": 2,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 56040,
+            "denominator": 2
+          }
         },
         {
           "checkpoint": {
@@ -5719,7 +6107,11 @@
           "total_raw_plus_model_bytes": 18185,
           "total_minimum_delta_vs_raw_payload_only": -15111,
           "total_explicit_delta_vs_raw_payload_only": -16134,
-          "reuse_units_declared": 2
+          "reuse_units_declared": 2,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 15113,
+            "denominator": 2
+          }
         },
         {
           "checkpoint": {
@@ -5777,7 +6169,11 @@
           "total_raw_plus_model_bytes": 62184,
           "total_minimum_delta_vs_raw_payload_only": -56040,
           "total_explicit_delta_vs_raw_payload_only": -58088,
-          "reuse_units_declared": 4
+          "reuse_units_declared": 4,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 56040,
+            "denominator": 4
+          }
         },
         {
           "checkpoint": {
@@ -5835,7 +6231,11 @@
           "total_raw_plus_model_bytes": 21257,
           "total_minimum_delta_vs_raw_payload_only": -15111,
           "total_explicit_delta_vs_raw_payload_only": -17158,
-          "reuse_units_declared": 4
+          "reuse_units_declared": 4,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 15113,
+            "denominator": 4
+          }
         },
         {
           "checkpoint": {
@@ -5893,7 +6293,11 @@
           "total_raw_plus_model_bytes": 57392,
           "total_minimum_delta_vs_raw_payload_only": -54316,
           "total_explicit_delta_vs_raw_payload_only": -55338,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 54320,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -5951,7 +6355,11 @@
           "total_raw_plus_model_bytes": 12970,
           "total_minimum_delta_vs_raw_payload_only": -9896,
           "total_explicit_delta_vs_raw_payload_only": -10919,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 9898,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -6009,7 +6417,11 @@
           "total_raw_plus_model_bytes": 60464,
           "total_minimum_delta_vs_raw_payload_only": -54316,
           "total_explicit_delta_vs_raw_payload_only": -56362,
-          "reuse_units_declared": 2
+          "reuse_units_declared": 2,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 54320,
+            "denominator": 2
+          }
         },
         {
           "checkpoint": {
@@ -6067,7 +6479,11 @@
           "total_raw_plus_model_bytes": 16042,
           "total_minimum_delta_vs_raw_payload_only": -9896,
           "total_explicit_delta_vs_raw_payload_only": -11943,
-          "reuse_units_declared": 2
+          "reuse_units_declared": 2,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 9898,
+            "denominator": 2
+          }
         },
         {
           "checkpoint": {
@@ -6125,7 +6541,11 @@
           "total_raw_plus_model_bytes": 69342,
           "total_minimum_delta_vs_raw_payload_only": -66268,
           "total_explicit_delta_vs_raw_payload_only": -67291,
-          "reuse_units_declared": 2
+          "reuse_units_declared": 2,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 66270,
+            "denominator": 2
+          }
         },
         {
           "checkpoint": {
@@ -6183,7 +6603,11 @@
           "total_raw_plus_model_bytes": 22903,
           "total_minimum_delta_vs_raw_payload_only": -19809,
           "total_explicit_delta_vs_raw_payload_only": -20822,
-          "reuse_units_declared": 2
+          "reuse_units_declared": 2,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 19831,
+            "denominator": 2
+          }
         },
         {
           "checkpoint": {
@@ -6241,7 +6665,11 @@
           "total_raw_plus_model_bytes": 69342,
           "total_minimum_delta_vs_raw_payload_only": -66268,
           "total_explicit_delta_vs_raw_payload_only": -67291,
-          "reuse_units_declared": 2
+          "reuse_units_declared": 2,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 66270,
+            "denominator": 2
+          }
         },
         {
           "checkpoint": {
@@ -6299,7 +6727,11 @@
           "total_raw_plus_model_bytes": 22903,
           "total_minimum_delta_vs_raw_payload_only": -19809,
           "total_explicit_delta_vs_raw_payload_only": -20822,
-          "reuse_units_declared": 2
+          "reuse_units_declared": 2,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 19831,
+            "denominator": 2
+          }
         },
         {
           "checkpoint": {
@@ -6357,7 +6789,11 @@
           "total_raw_plus_model_bytes": 67592,
           "total_minimum_delta_vs_raw_payload_only": -64512,
           "total_explicit_delta_vs_raw_payload_only": -65532,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 64520,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -6415,7 +6851,11 @@
           "total_raw_plus_model_bytes": 16351,
           "total_minimum_delta_vs_raw_payload_only": -13275,
           "total_explicit_delta_vs_raw_payload_only": -14297,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 13279,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -6473,7 +6913,11 @@
           "total_raw_plus_model_bytes": 67592,
           "total_minimum_delta_vs_raw_payload_only": -64512,
           "total_explicit_delta_vs_raw_payload_only": -65532,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 64520,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -6531,7 +6975,11 @@
           "total_raw_plus_model_bytes": 16351,
           "total_minimum_delta_vs_raw_payload_only": -13275,
           "total_explicit_delta_vs_raw_payload_only": -14297,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 13279,
+            "denominator": 1
+          }
         }
       ]
     },
@@ -6599,7 +7047,11 @@
           "total_raw_plus_model_bytes": 1065,
           "total_minimum_delta_vs_raw_payload_only": -720,
           "total_explicit_delta_vs_raw_payload_only": -835,
-          "reuse_units_declared": 32
+          "reuse_units_declared": 32,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 720,
+            "denominator": 32
+          }
         },
         {
           "checkpoint": {
@@ -6657,7 +7109,11 @@
           "total_raw_plus_model_bytes": 1073,
           "total_minimum_delta_vs_raw_payload_only": -728,
           "total_explicit_delta_vs_raw_payload_only": -843,
-          "reuse_units_declared": 32
+          "reuse_units_declared": 32,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 728,
+            "denominator": 32
+          }
         },
         {
           "checkpoint": {
@@ -6715,7 +7171,11 @@
           "total_raw_plus_model_bytes": 3177,
           "total_minimum_delta_vs_raw_payload_only": -720,
           "total_explicit_delta_vs_raw_payload_only": -1539,
-          "reuse_units_declared": 224
+          "reuse_units_declared": 224,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 720,
+            "denominator": 224
+          }
         },
         {
           "checkpoint": {
@@ -6773,7 +7233,11 @@
           "total_raw_plus_model_bytes": 3185,
           "total_minimum_delta_vs_raw_payload_only": -728,
           "total_explicit_delta_vs_raw_payload_only": -1547,
-          "reuse_units_declared": 224
+          "reuse_units_declared": 224,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 728,
+            "denominator": 224
+          }
         },
         {
           "checkpoint": {
@@ -6831,7 +7295,11 @@
           "total_raw_plus_model_bytes": 1055,
           "total_minimum_delta_vs_raw_payload_only": -708,
           "total_explicit_delta_vs_raw_payload_only": -822,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 710,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -6889,7 +7357,11 @@
           "total_raw_plus_model_bytes": 884,
           "total_minimum_delta_vs_raw_payload_only": -531,
           "total_explicit_delta_vs_raw_payload_only": -642,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 539,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -6947,7 +7419,11 @@
           "total_raw_plus_model_bytes": 3167,
           "total_minimum_delta_vs_raw_payload_only": -708,
           "total_explicit_delta_vs_raw_payload_only": -1526,
-          "reuse_units_declared": 7
+          "reuse_units_declared": 7,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 710,
+            "denominator": 7
+          }
         },
         {
           "checkpoint": {
@@ -7005,7 +7481,11 @@
           "total_raw_plus_model_bytes": 2996,
           "total_minimum_delta_vs_raw_payload_only": -527,
           "total_explicit_delta_vs_raw_payload_only": -1340,
-          "reuse_units_declared": 7
+          "reuse_units_declared": 7,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 539,
+            "denominator": 7
+          }
         },
         {
           "checkpoint": {
@@ -7063,7 +7543,11 @@
           "total_raw_plus_model_bytes": 2218,
           "total_minimum_delta_vs_raw_payload_only": -1870,
           "total_explicit_delta_vs_raw_payload_only": -1986,
-          "reuse_units_declared": 32
+          "reuse_units_declared": 32,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 1870,
+            "denominator": 32
+          }
         },
         {
           "checkpoint": {
@@ -7121,7 +7605,11 @@
           "total_raw_plus_model_bytes": 1881,
           "total_minimum_delta_vs_raw_payload_only": -1533,
           "total_explicit_delta_vs_raw_payload_only": -1649,
-          "reuse_units_declared": 32
+          "reuse_units_declared": 32,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 1533,
+            "denominator": 32
+          }
         },
         {
           "checkpoint": {
@@ -7179,7 +7667,11 @@
           "total_raw_plus_model_bytes": 3982,
           "total_minimum_delta_vs_raw_payload_only": -1870,
           "total_explicit_delta_vs_raw_payload_only": -2574,
-          "reuse_units_declared": 192
+          "reuse_units_declared": 192,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 1870,
+            "denominator": 192
+          }
         },
         {
           "checkpoint": {
@@ -7237,7 +7729,11 @@
           "total_raw_plus_model_bytes": 3645,
           "total_minimum_delta_vs_raw_payload_only": -1533,
           "total_explicit_delta_vs_raw_payload_only": -2237,
-          "reuse_units_declared": 192
+          "reuse_units_declared": 192,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 1533,
+            "denominator": 192
+          }
         },
         {
           "checkpoint": {
@@ -7295,7 +7791,11 @@
           "total_raw_plus_model_bytes": 2198,
           "total_minimum_delta_vs_raw_payload_only": -1850,
           "total_explicit_delta_vs_raw_payload_only": -1966,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 1850,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -7353,7 +7853,11 @@
           "total_raw_plus_model_bytes": 1657,
           "total_minimum_delta_vs_raw_payload_only": -1305,
           "total_explicit_delta_vs_raw_payload_only": -1419,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 1309,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -7411,7 +7915,11 @@
           "total_raw_plus_model_bytes": 3962,
           "total_minimum_delta_vs_raw_payload_only": -1850,
           "total_explicit_delta_vs_raw_payload_only": -2554,
-          "reuse_units_declared": 6
+          "reuse_units_declared": 6,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 1850,
+            "denominator": 6
+          }
         },
         {
           "checkpoint": {
@@ -7469,7 +7977,11 @@
           "total_raw_plus_model_bytes": 3421,
           "total_minimum_delta_vs_raw_payload_only": -1303,
           "total_explicit_delta_vs_raw_payload_only": -2004,
-          "reuse_units_declared": 6
+          "reuse_units_declared": 6,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 1309,
+            "denominator": 6
+          }
         },
         {
           "checkpoint": {
@@ -7527,7 +8039,11 @@
           "total_raw_plus_model_bytes": 3378,
           "total_minimum_delta_vs_raw_payload_only": -3030,
           "total_explicit_delta_vs_raw_payload_only": -3146,
-          "reuse_units_declared": 32
+          "reuse_units_declared": 32,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 3030,
+            "denominator": 32
+          }
         },
         {
           "checkpoint": {
@@ -7585,7 +8101,11 @@
           "total_raw_plus_model_bytes": 2693,
           "total_minimum_delta_vs_raw_payload_only": -2345,
           "total_explicit_delta_vs_raw_payload_only": -2461,
-          "reuse_units_declared": 32
+          "reuse_units_declared": 32,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 2345,
+            "denominator": 32
+          }
         },
         {
           "checkpoint": {
@@ -7643,7 +8163,11 @@
           "total_raw_plus_model_bytes": 4794,
           "total_minimum_delta_vs_raw_payload_only": -3030,
           "total_explicit_delta_vs_raw_payload_only": -3618,
-          "reuse_units_declared": 160
+          "reuse_units_declared": 160,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 3030,
+            "denominator": 160
+          }
         },
         {
           "checkpoint": {
@@ -7701,7 +8225,11 @@
           "total_raw_plus_model_bytes": 4109,
           "total_minimum_delta_vs_raw_payload_only": -2345,
           "total_explicit_delta_vs_raw_payload_only": -2933,
-          "reuse_units_declared": 160
+          "reuse_units_declared": 160,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 2345,
+            "denominator": 160
+          }
         },
         {
           "checkpoint": {
@@ -7759,7 +8287,11 @@
           "total_raw_plus_model_bytes": 3358,
           "total_minimum_delta_vs_raw_payload_only": -3010,
           "total_explicit_delta_vs_raw_payload_only": -3126,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 3010,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -7817,7 +8349,11 @@
           "total_raw_plus_model_bytes": 2455,
           "total_minimum_delta_vs_raw_payload_only": -2105,
           "total_explicit_delta_vs_raw_payload_only": -2220,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 2107,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -7875,7 +8411,11 @@
           "total_raw_plus_model_bytes": 4774,
           "total_minimum_delta_vs_raw_payload_only": -3010,
           "total_explicit_delta_vs_raw_payload_only": -3598,
-          "reuse_units_declared": 5
+          "reuse_units_declared": 5,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 3010,
+            "denominator": 5
+          }
         },
         {
           "checkpoint": {
@@ -7933,7 +8473,11 @@
           "total_raw_plus_model_bytes": 3871,
           "total_minimum_delta_vs_raw_payload_only": -2105,
           "total_explicit_delta_vs_raw_payload_only": -2692,
-          "reuse_units_declared": 5
+          "reuse_units_declared": 5,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 2107,
+            "denominator": 5
+          }
         },
         {
           "checkpoint": {
@@ -7991,7 +8535,11 @@
           "total_raw_plus_model_bytes": 4520,
           "total_minimum_delta_vs_raw_payload_only": -4190,
           "total_explicit_delta_vs_raw_payload_only": -4300,
-          "reuse_units_declared": 32
+          "reuse_units_declared": 32,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 4190,
+            "denominator": 32
+          }
         },
         {
           "checkpoint": {
@@ -8049,7 +8597,11 @@
           "total_raw_plus_model_bytes": 3487,
           "total_minimum_delta_vs_raw_payload_only": -3157,
           "total_explicit_delta_vs_raw_payload_only": -3267,
-          "reuse_units_declared": 32
+          "reuse_units_declared": 32,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 3157,
+            "denominator": 32
+          }
         },
         {
           "checkpoint": {
@@ -8107,7 +8659,11 @@
           "total_raw_plus_model_bytes": 5606,
           "total_minimum_delta_vs_raw_payload_only": -4190,
           "total_explicit_delta_vs_raw_payload_only": -4662,
-          "reuse_units_declared": 128
+          "reuse_units_declared": 128,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 4190,
+            "denominator": 128
+          }
         },
         {
           "checkpoint": {
@@ -8165,7 +8721,11 @@
           "total_raw_plus_model_bytes": 4573,
           "total_minimum_delta_vs_raw_payload_only": -3157,
           "total_explicit_delta_vs_raw_payload_only": -3629,
-          "reuse_units_declared": 128
+          "reuse_units_declared": 128,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 3157,
+            "denominator": 128
+          }
         },
         {
           "checkpoint": {
@@ -8223,7 +8783,11 @@
           "total_raw_plus_model_bytes": 4500,
           "total_minimum_delta_vs_raw_payload_only": -4170,
           "total_explicit_delta_vs_raw_payload_only": -4280,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 4170,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -8281,7 +8845,11 @@
           "total_raw_plus_model_bytes": 3242,
           "total_minimum_delta_vs_raw_payload_only": -2912,
           "total_explicit_delta_vs_raw_payload_only": -3022,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 2912,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -8339,7 +8907,11 @@
           "total_raw_plus_model_bytes": 5586,
           "total_minimum_delta_vs_raw_payload_only": -4170,
           "total_explicit_delta_vs_raw_payload_only": -4642,
-          "reuse_units_declared": 4
+          "reuse_units_declared": 4,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 4170,
+            "denominator": 4
+          }
         },
         {
           "checkpoint": {
@@ -8397,7 +8969,11 @@
           "total_raw_plus_model_bytes": 4328,
           "total_minimum_delta_vs_raw_payload_only": -2912,
           "total_explicit_delta_vs_raw_payload_only": -3384,
-          "reuse_units_declared": 4
+          "reuse_units_declared": 4,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 2912,
+            "denominator": 4
+          }
         },
         {
           "checkpoint": {
@@ -8455,7 +9031,11 @@
           "total_raw_plus_model_bytes": 5647,
           "total_minimum_delta_vs_raw_payload_only": -5290,
           "total_explicit_delta_vs_raw_payload_only": -5409,
-          "reuse_units_declared": 32
+          "reuse_units_declared": 32,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 5290,
+            "denominator": 32
+          }
         },
         {
           "checkpoint": {
@@ -8513,7 +9093,11 @@
           "total_raw_plus_model_bytes": 4284,
           "total_minimum_delta_vs_raw_payload_only": -3927,
           "total_explicit_delta_vs_raw_payload_only": -4046,
-          "reuse_units_declared": 32
+          "reuse_units_declared": 32,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 3927,
+            "denominator": 32
+          }
         },
         {
           "checkpoint": {
@@ -8571,7 +9155,11 @@
           "total_raw_plus_model_bytes": 6376,
           "total_minimum_delta_vs_raw_payload_only": -5290,
           "total_explicit_delta_vs_raw_payload_only": -5652,
-          "reuse_units_declared": 96
+          "reuse_units_declared": 96,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 5290,
+            "denominator": 96
+          }
         },
         {
           "checkpoint": {
@@ -8629,7 +9217,11 @@
           "total_raw_plus_model_bytes": 5013,
           "total_minimum_delta_vs_raw_payload_only": -3927,
           "total_explicit_delta_vs_raw_payload_only": -4289,
-          "reuse_units_declared": 96
+          "reuse_units_declared": 96,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 3927,
+            "denominator": 96
+          }
         },
         {
           "checkpoint": {
@@ -8687,7 +9279,11 @@
           "total_raw_plus_model_bytes": 5627,
           "total_minimum_delta_vs_raw_payload_only": -5270,
           "total_explicit_delta_vs_raw_payload_only": -5389,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 5270,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -8745,7 +9341,11 @@
           "total_raw_plus_model_bytes": 4039,
           "total_minimum_delta_vs_raw_payload_only": -3682,
           "total_explicit_delta_vs_raw_payload_only": -3801,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 3682,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -8803,7 +9403,11 @@
           "total_raw_plus_model_bytes": 6356,
           "total_minimum_delta_vs_raw_payload_only": -5270,
           "total_explicit_delta_vs_raw_payload_only": -5632,
-          "reuse_units_declared": 3
+          "reuse_units_declared": 3,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 5270,
+            "denominator": 3
+          }
         },
         {
           "checkpoint": {
@@ -8861,7 +9465,11 @@
           "total_raw_plus_model_bytes": 4768,
           "total_minimum_delta_vs_raw_payload_only": -3682,
           "total_explicit_delta_vs_raw_payload_only": -4044,
-          "reuse_units_declared": 3
+          "reuse_units_declared": 3,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 3682,
+            "denominator": 3
+          }
         },
         {
           "checkpoint": {
@@ -8919,7 +9527,11 @@
           "total_raw_plus_model_bytes": 6816,
           "total_minimum_delta_vs_raw_payload_only": -6480,
           "total_explicit_delta_vs_raw_payload_only": -6592,
-          "reuse_units_declared": 32
+          "reuse_units_declared": 32,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 6480,
+            "denominator": 32
+          }
         },
         {
           "checkpoint": {
@@ -8977,7 +9589,11 @@
           "total_raw_plus_model_bytes": 5096,
           "total_minimum_delta_vs_raw_payload_only": -4760,
           "total_explicit_delta_vs_raw_payload_only": -4872,
-          "reuse_units_declared": 32
+          "reuse_units_declared": 32,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 4760,
+            "denominator": 32
+          }
         },
         {
           "checkpoint": {
@@ -9035,7 +9651,11 @@
           "total_raw_plus_model_bytes": 7209,
           "total_minimum_delta_vs_raw_payload_only": -6480,
           "total_explicit_delta_vs_raw_payload_only": -6723,
-          "reuse_units_declared": 64
+          "reuse_units_declared": 64,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 6480,
+            "denominator": 64
+          }
         },
         {
           "checkpoint": {
@@ -9093,7 +9713,11 @@
           "total_raw_plus_model_bytes": 5489,
           "total_minimum_delta_vs_raw_payload_only": -4760,
           "total_explicit_delta_vs_raw_payload_only": -5003,
-          "reuse_units_declared": 64
+          "reuse_units_declared": 64,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 4760,
+            "denominator": 64
+          }
         },
         {
           "checkpoint": {
@@ -9151,7 +9775,11 @@
           "total_raw_plus_model_bytes": 6796,
           "total_minimum_delta_vs_raw_payload_only": -6460,
           "total_explicit_delta_vs_raw_payload_only": -6572,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 6460,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -9209,7 +9837,11 @@
           "total_raw_plus_model_bytes": 4851,
           "total_minimum_delta_vs_raw_payload_only": -4515,
           "total_explicit_delta_vs_raw_payload_only": -4627,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 4515,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -9267,7 +9899,11 @@
           "total_raw_plus_model_bytes": 7189,
           "total_minimum_delta_vs_raw_payload_only": -6460,
           "total_explicit_delta_vs_raw_payload_only": -6703,
-          "reuse_units_declared": 2
+          "reuse_units_declared": 2,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 6460,
+            "denominator": 2
+          }
         },
         {
           "checkpoint": {
@@ -9325,7 +9961,11 @@
           "total_raw_plus_model_bytes": 5244,
           "total_minimum_delta_vs_raw_payload_only": -4515,
           "total_explicit_delta_vs_raw_payload_only": -4758,
-          "reuse_units_declared": 2
+          "reuse_units_declared": 2,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 4515,
+            "denominator": 2
+          }
         },
         {
           "checkpoint": {
@@ -9383,7 +10023,11 @@
           "total_raw_plus_model_bytes": 7993,
           "total_minimum_delta_vs_raw_payload_only": -7600,
           "total_explicit_delta_vs_raw_payload_only": -7731,
-          "reuse_units_declared": 32
+          "reuse_units_declared": 32,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 7600,
+            "denominator": 32
+          }
         },
         {
           "checkpoint": {
@@ -9441,7 +10085,11 @@
           "total_raw_plus_model_bytes": 5937,
           "total_minimum_delta_vs_raw_payload_only": -5544,
           "total_explicit_delta_vs_raw_payload_only": -5675,
-          "reuse_units_declared": 32
+          "reuse_units_declared": 32,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 5544,
+            "denominator": 32
+          }
         },
         {
           "checkpoint": {
@@ -9499,7 +10147,11 @@
           "total_raw_plus_model_bytes": 7993,
           "total_minimum_delta_vs_raw_payload_only": -7600,
           "total_explicit_delta_vs_raw_payload_only": -7731,
-          "reuse_units_declared": 32
+          "reuse_units_declared": 32,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 7600,
+            "denominator": 32
+          }
         },
         {
           "checkpoint": {
@@ -9557,7 +10209,11 @@
           "total_raw_plus_model_bytes": 5937,
           "total_minimum_delta_vs_raw_payload_only": -5544,
           "total_explicit_delta_vs_raw_payload_only": -5675,
-          "reuse_units_declared": 32
+          "reuse_units_declared": 32,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 5544,
+            "denominator": 32
+          }
         },
         {
           "checkpoint": {
@@ -9615,7 +10271,11 @@
           "total_raw_plus_model_bytes": 7973,
           "total_minimum_delta_vs_raw_payload_only": -7580,
           "total_explicit_delta_vs_raw_payload_only": -7711,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 7580,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -9673,7 +10333,11 @@
           "total_raw_plus_model_bytes": 5692,
           "total_minimum_delta_vs_raw_payload_only": -5299,
           "total_explicit_delta_vs_raw_payload_only": -5430,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 5299,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -9731,7 +10395,11 @@
           "total_raw_plus_model_bytes": 7973,
           "total_minimum_delta_vs_raw_payload_only": -7580,
           "total_explicit_delta_vs_raw_payload_only": -7711,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 7580,
+            "denominator": 1
+          }
         },
         {
           "checkpoint": {
@@ -9789,7 +10457,11 @@
           "total_raw_plus_model_bytes": 5692,
           "total_minimum_delta_vs_raw_payload_only": -5299,
           "total_explicit_delta_vs_raw_payload_only": -5430,
-          "reuse_units_declared": 1
+          "reuse_units_declared": 1,
+          "model_bytes_per_reuse_unit": {
+            "numerator": 5299,
+            "denominator": 1
+          }
         }
       ]
     }

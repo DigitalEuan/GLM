@@ -462,3 +462,13 @@ The full run used five real images, 300,000 frames of stereo PCM16 audio, and al
 The reuse horizon matters. At later checkpoints, the suffix is shorter while the frozen model is larger; OtOb relation therefore becomes metadata dominated at 7/8. This establishes that persistence can convert payload savings into a net benefit only for sufficiently structured, repeatedly reused streams. No universal compression claim and no production image change are justified.
 
 The next phase should use these measured reuse curves to define a conservative promotion rule, if any: a model may be reused only when its declared scope, boundary assumptions, model bytes, payload bytes, and exact replay contract are all recorded. Otherwise raw storage remains the honest baseline.
+
+### 39. Apply a conservative model-use gate — completed; analysis only
+
+Step 39 is implemented in `scripts/tct_phase5_step39_model_use_gate.py`. The pilot gate artifact is `working/phase5_step39_model_use_gate_pilot.json`, SHA-256 `021eafcd6abd41f168bfd8901141ce33c94323b51680471b7308437b48fbb205`. The full artifact is `working/phase5_step39_model_use_gate.json`, SHA-256 `29cf10c6bd00f26e4b4fb0bd15db60e0f705e70cae23f84e726f7b2ac01e8e04`.
+
+The exact gate accepts only frozen-reuse rows with strict stream-local scope, positive model/payload/reuse denominators, and total model-plus-payload bytes below raw storage in both minimum-literal and explicit-token views. Pooled results remain diagnostic because they depend on an explicit cross-stream sharing assumption.
+
+The pilot tested 42 strict rows and accepted 10. The full run tested 98 strict rows and accepted 10. Every accepted row came from OtOb; audio, puzzles, and the other four images had zero strict eligible rows. No production image path or default changed.
+
+The result supports a narrowly scoped storage-use decision, not universal compression. Any future integration must carry the model scope, reuse horizon, model bytes, payload bytes, explicit-token result, and exact replay contract with the stored data.

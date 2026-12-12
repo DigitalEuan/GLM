@@ -164,3 +164,11 @@ This phase separates model metadata from payload bytes. The exact contract is 3 
 The full run used five real images, 300,000 frames of real stereo PCM16 audio, and all 1,000 puzzle rows. Structured OtOb was the positive reuse case at the 1/8 checkpoint: strict relation metadata was 12,550 bytes and the frozen payload was 99,594 bytes versus 172,032 raw payload bytes, a net 59,888-byte saving. Its global-frequency view saved 75,543 bytes. The other image cases were metadata dominated. Audio pooling slightly reduced relation metadata but remained metadata dominated. Pooled puzzle global-frequency metadata fell to 7,980 bytes and payload to 79,945 bytes versus 80,925 raw, but total cost still exceeded raw by 7,000 bytes.
 
 Persistence is therefore conditional rather than universal. Early training plus a long reuse horizon can make metadata worthwhile for a structured stream; later checkpoints, photographic data, sparse audio relation history, and puzzles do not automatically benefit. No production image default was changed.
+
+## Step 39: conservative model-use gate
+
+The analysis-only gate is implemented in `scripts/tct_phase5_step39_model_use_gate.py`. Its bounded pilot result is `working/phase5_step39_model_use_gate_pilot.json`, SHA-256 `021eafcd6abd41f168bfd8901141ce33c94323b51680471b7308437b48fbb205`. The full result is `working/phase5_step39_model_use_gate.json`, SHA-256 `29cf10c6bd00f26e4b4fb0bd15db60e0f705e70cae23f84e726f7b2ac01e8e04`.
+
+The gate accepts only frozen-reuse, strict stream-local rows whose model-inclusive total is below raw storage in both the minimum-literal and explicit-token views. It also requires positive payload, model, and reuse denominators. Pooled-domain rows are retained as diagnostics and are not eligible for the conservative result.
+
+The full artifact tested 98 strict rows and accepted 10. All accepted rows were from the structured OtOb image. No photographic image, audio stream, or puzzle row passed. This is a scoped storage-use rule, not a universal compression result, and it does not modify the production image pipeline or defaults.
