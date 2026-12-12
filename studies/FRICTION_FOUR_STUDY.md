@@ -4,15 +4,16 @@
 
 **Question.** Two things were left open by the earlier friction rounds: the self-made valley — the continuation the corpus sends the most prompts into — and a sample that does not shift with the corpus. Is the valley real when it is read as a basin over distinct prompts, and does a sample frozen by address make the reading repeat?
 
-**Verdict.** The basin is real: one first token takes between one prompt in thirteen and one in four, and the census accounts for the whole sample every time. The discount is **not a gain**: it moved a handful of the sixty-four choices and its first token was right at best three times more often than the plain reading's — and on one take one time fewer, so F3 was missed there. Whether the basin is *singular* is a margin of a few prompts, and 64 of them do not settle it.
+**Verdict.** The basin is real: one first token takes between one prompt in thirteen and one in four, and the census accounts for the whole sample every time. The discount is **not a gain**: it moved a handful of the sixty-four choices and its first token was right at best three times more often than the plain reading's — and on one take one time fewer, so F3 was missed there. Whether the basin is *singular* is a margin of a few prompts, and 64 of them do not settle it. The second reading of §9 is mixed: weighting the *contact* score by the same basin pays — it moved a few first choices, cost no answer and left the first token right at least as often — and the anchor is **not** the steadier reader on this sample, because it changed its reading more often than the fixed quarter margin.
 
-**Deciding figure.** F1, F4 and F5 held on every take; F2 alternated; F3 held on the first takes and was missed on the take of record. The take of record is pinned to the digest of the corpus it read, so its figures no longer move under the writer's hand.
+**Deciding figure.** F1, F4 and F5 held on every take; F2 alternated; F3 held on all but one take, where it was missed. The take of record is pinned to the digest of the corpus it read, so its figures no longer move under the writer's hand. On the second reading G1, G2 and G4 hold and G3 is missed; its figures live in its own take, pinned the same way.
 
-**Recomputed by.** `glm_universal.knowledge.friction_four.measure`
+**Recomputed by.** `glm_universal.knowledge.friction_four.measure` (§3-§5); `glm_universal.knowledge.contact_basin.measure` (§9)
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below.*
 
 **Created 12 December 2026** (the work register's fourth friction line; the marks of §3 were written before the module of §2 existed).
+**Last altered 12 December 2026** (Phase 225: §9 takes the reading §8 declared — the weighted contact score and the anchor's steadiness — and §6 and §7 are brought level with it).
 **Last altered 12 December 2026** (Phase 224: the take is pinned to the corpus digest, the figures of record stopped being copied into §4, and §5 names the weakness and the fix).
 
 ## 1. What the earlier rounds left open
@@ -100,6 +101,9 @@ takes between one prompt in thirteen and one in six — but *the* basin is decid
 by a handful of prompts out of 64, and the mark that asks for one is not stable
 at this sample size.
 
+The take was re-taken when §9 was filed (Phase 225) and pinned to the corpus as
+it stands; its figures are in the data file, as the rule below says.
+
 **The figures of record are not copied here.** A take of this census moves by a
 prompt or two whenever the corpus grows, and the corpus grows whenever a study
 is written — including this one. So the take of record lives in one place,
@@ -130,9 +134,9 @@ by address, which is a larger piece of work and is not claimed here.
 
 ## 6. What this round does not do
 
-* **No contact score over the basin.** The discount is applied to the patch
-  candidate's count. The contact reading of §2.4 of the first friction study is
-  not weighted by the basin; that is a different reading and it is not taken.
+* **No contact score over the basin** — in §2 to §5. The discount there is
+  applied to the patch candidate's count. The contact reading of §2.4 of the
+  first friction study is weighted by the basin in §9, and only there.
 * **No anchor steadiness trade.** THERMO_FRICTION §7.5's second part asks
   whether the anchor is the steadier reader on a sample that does not shift.
   The sample is frozen now; the trade itself is not measured this round.
@@ -148,6 +152,13 @@ by address, which is a larger piece of work and is not claimed here.
 * `src/glm_universal/tests/test_friction_four.py` — 11 tests.
 * `tools friction-four [--write] [--json]` — the reading of record on the
   command line; `--write` re-takes it.
+* `src/glm_universal/knowledge/contact_basin.py` — the contact score weighted
+  by the basin, the anchor's steadiness and the four marks of §8.
+* `src/glm_universal/knowledge/_data/contact_basin.json` — the take of record
+  of §9, with the corpus digest it was read on.
+* `src/glm_universal/tests/test_contact_basin.py` — 9 tests.
+* `tools contact-basin [--write] [--json]` — the reading of §9 on the command
+  line; `--write` re-takes it.
 
 ## 8. The next reading, declared
 
@@ -164,3 +175,50 @@ before the module that computes them exists (D13):
 The control is the same reading with the weight set to one, which is the plain
 contact reading of `FRICTION_TWO_STUDY` §7.5; it is taken on the same 64
 prompts, and a difference between the two is the weight and nothing else.
+
+## 9. The reading of §8, taken
+
+The reading was taken on 12 December 2026 (Phase 225) by `tools contact-basin`,
+on the same 64 prompts as §4 and pinned the same way as §5: the take is
+`knowledge/_data/contact_basin.json`, and it carries the digest of the corpus
+it read. The figures are in that take and are not copied here (§4's rule).
+
+| mark | says | measured | verdict |
+|---|---|---|---|
+| **G1** | the weighted contact reading answers wherever the plain one does | every prompt the plain contact reading answered, the weighted one answered too, with no new refusal among the 64 | met |
+| **G2** | the weight moves a choice and does not cost accuracy | it moved first choices, and the weighted first token was right at least as often as the plain contact reading's | met |
+| **G3** | the anchor is the steadier reader | counted over the 64 sentences that have a step, the anchor changed its reading more often than the fixed quarter margin did | missed |
+| **G4** | the reading repeats and is pinned | two builds of the sample agree, two readings agree, and the take carries the corpus digest | met |
+
+**The control is the same code with the weight at one.** `weighted_choice`
+multiplies each candidate's contact score `R·(1 + A)` by `N − basin`; with
+`weighted=False` it multiplies by nothing, and a test holds that this returns
+exactly what `friction.contact_predict` returns on all 64 prompts. So the moved
+choices are the weight's, and no other difference can be hiding in the reading.
+
+**Why G2 is a gain here and F3 was not.** The discount of §2 multiplies the
+*patch* candidate's own count, which the top of the row already decides; the
+weight here multiplies a score that also reads the prompt's contact words, so a
+token the whole sample takes first loses its place to a token the sample
+splits over. That is the shape the first friction study §2.4 predicted, and it
+is the first reading of this line in which the basin pays.
+
+**G3 is missed, and the declaration was the wrong part.** The mark asked that
+the anchor change its reading no more often than the fixed quarter margin.
+Measured on the frozen sample it changed its reading more often. That is not a
+surprise in hindsight: the anchor is not a keep-or-move reader, so it follows
+the leader at a hot step and can change at almost every informative step,
+while a margin changes only when a leader clears it by a quarter.
+`THERMO_FRICTION_STUDY` §7.2 already measured the anchor the other way round —
+it keeps the informative switches and makes no more of them than the
+frictionless reader — and steadiness in the sense of *fewer changes* is the
+margins' property, not the anchor's. So the reading is recorded as measured and
+the mark stays missed; the open question it was supposed to settle — is the
+anchor the better steadiness trade on a sample that does not shift — is not
+answered by counting changes.
+
+**What is now settled and what is not.** The basin pays when it weights the
+contact score (G1, G2, G4), so the weighted contact reading is the reading to
+carry forward; the anchor's steadiness trade is still open and needs a mark
+that asks for what the anchor actually does. One corpus was read, the reading
+is a count on it, and no Lean file is claimed.

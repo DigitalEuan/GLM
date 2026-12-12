@@ -7,9 +7,10 @@
 # Last altered 12 December 2026 (study_manifest --sync).
 
 controls: []
-deciding_figure: F1, F4 and F5 held on every take; F2 alternated; F3 held on the first takes and was missed
-  on the take of record. The take of record is pinned to the digest of the corpus it read, so its figures
-  no longer move under the writer's hand.
+deciding_figure: F1, F4 and F5 held on every take; F2 alternated; F3 held on all but one take, where it
+  was missed. The take of record is pinned to the digest of the corpus it read, so its figures no longer
+  move under the writer's hand. On the second reading G1, G2 and G4 hold and G3 is missed; its figures
+  live in its own take, pinned the same way.
 directives:
 - D7
 - D13
@@ -17,6 +18,7 @@ evidence: []
 faculty: unknown
 file_refs:
   code:
+  - knowledge/contact_basin.py
   - knowledge/friction_four.py
   lean: []
   lean_held: []
@@ -24,6 +26,7 @@ file_refs:
   missing: []
   prose: FRICTION_FOUR_STUDY.md
   test:
+  - test_contact_basin.py
   - test_friction_four.py
   wheel: []
 follow_ups: []
@@ -48,9 +51,13 @@ marks:
   - G2
   - G3
   - G4
-  met: []
+  met:
+  - G1
+  - G2
+  - G4
   missed:
   - F3
+  - G3
 perturbations: []
 phase: 0
 predecessors: []
@@ -58,7 +65,8 @@ question: 'Two things were left open by the earlier friction rounds: the self-ma
   the corpus sends the most prompts into — and a sample that does not shift with the corpus. Is the valley
   real when it is read as a basin over distinct prompts, and does a sample frozen by address make the
   reading repeat?'
-recomputed_by: '`glm_universal.knowledge.friction_four.measure`'
+recomputed_by: '`glm_universal.knowledge.friction_four.measure` (§3-§5); `glm_universal.knowledge.contact_basin.measure`
+  (§9)'
 related:
 - THERMO_FRICTION_STUDY
 reversibility:
@@ -83,6 +91,8 @@ sections:
   heading: 7. The files
 - anchor: 8-the-next-reading-declared
   heading: 8. The next reading, declared
+- anchor: 9-the-reading-of-8-taken
+  heading: 9. The reading of §8, taken
 status: closed
 successors: []
 superseded_by: ''
@@ -92,5 +102,8 @@ verdict: 'The basin is real: one first token takes between one prompt in thirtee
   the census accounts for the whole sample every time. The discount is **not a gain**: it moved a handful
   of the sixty-four choices and its first token was right at best three times more often than the plain
   reading''s — and on one take one time fewer, so F3 was missed there. Whether the basin is *singular*
-  is a margin of a few prompts, and 64 of them do not settle it.'
+  is a margin of a few prompts, and 64 of them do not settle it. The second reading of §9 is mixed: weighting
+  the *contact* score by the same basin pays — it moved a few first choices, cost no answer and left the
+  first token right at least as often — and the anchor is **not** the steadier reader on this sample,
+  because it changed its reading more often than the fixed quarter margin.'
 wobble_deps: []

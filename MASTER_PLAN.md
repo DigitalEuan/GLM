@@ -187,6 +187,43 @@ as everything else: only the open phase is state.
 
 ---
 
+## Phase 225 — the contact score weighted by the basin, and the anchor's steadiness
+
+[`FRICTION_FOUR_STUDY.md`](studies/FRICTION_FOUR_STUDY.md) §8 declared four
+marks before any module existed (D13). This phase takes that reading on the
+same 64 prompts as §4, with the plain contact reading as the control.
+
+* **The weight is the only difference.** `knowledge/contact_basin.py`'s
+`weighted_choice` multiplies each candidate's contact score `R·(1 + A)` by
+`N − basin(c)`; with `weighted=False` it multiplies by nothing, and a test holds
+that this returns exactly `friction.contact_predict`'s answer on all 64
+prompts. One code path, two readings.
+* **The basin pays here.** G1 (no new refusal), G2 (a choice moved, accuracy
+kept) and G4 (two builds agree, two readings agree, the take carries the corpus
+digest) hold. Unlike the patch discount of §2, the weight multiplies a score
+that also reads the prompt's contact words, so a token the whole sample takes
+first loses its place to a token the sample splits over.
+* **G3 is missed, and the declaration was the wrong part.** The mark asked the
+anchor to change its reading no more often than the fixed quarter margin. On
+the frozen sample it changed more often: the anchor is not a keep-or-move
+reader, so it follows the leader at a hot step and can change at almost every
+informative step, while a margin changes only when a leader clears it by a
+quarter. `THERMO_FRICTION_STUDY` §7.2 had already measured the anchor the other
+way round — it keeps the informative switches. The mark stays missed as
+measured; the steadiness trade is still open and needs a mark that asks for
+what the anchor does.
+* **Pinned the same way.** The take is `knowledge/_data/contact_basin.json`,
+carries the digest of the corpus it read, and `tools contact-basin [--write]`
+prints `current` or `stale` and exits 1 on a moved corpus. `compute()` decides
+G1 to G3; `read()` is the only place G4 is measured, because one run cannot
+compare itself with another run.
+* **Both takes were re-taken** against the corpus as it stands when this phase
+was filed, so `tools contact-basin` and `tools friction-four` both read
+`current`, and the study's §4 no longer claims the take of record as it was
+before §9.
+
+*Last altered 12 December 2026 (Phase 225).*
+
 ## Phase 224 — the reading pinned to the corpus it read
 
 Phase 223's study named a weakness of its own reading: the corpus model is the

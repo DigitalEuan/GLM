@@ -1968,6 +1968,35 @@ def _friction_four(args: argparse.Namespace) -> int:
     return 0 if report.get("holds") and condition["fresh"] else 1
 
 
+def _contact_basin(args: argparse.Namespace) -> int:
+    """Contact weighted by the basin (Phase 225): the marks G1 to G4 of
+    ``studies/FRICTION_FOUR_STUDY.md`` §8, re-read on demand."""
+    from .knowledge import contact_basin as cb
+    if args.write:
+        print(f"wrote {cb.take()}")
+    report = cb.measure()
+    if args.json:
+        print(json.dumps(_plain(report), indent=1, sort_keys=True))
+        return 0
+    condition = cb.state()
+    print(f"corpus            {condition['verdict']}")
+    print(f"reading           {report.get('source')}")
+    for mark in cb.MARKS:
+        print(f"{mark}  {'met' if report['marks'].get(mark) else 'MISSED'}")
+    print(f"prompts {report['prompts']}, weight moves {report['moved']} first "
+          f"choices, new refusals {report['new_refusals']}")
+    print(f"first token right {report['plain_right']} plain, "
+          f"{report['weighted_right']} weighted")
+    steady = report["steady"]
+    print(f"anchor changes its reading {steady['anchor']} times, the quarter "
+          f"margin {steady['quarter']}, over {steady['read']} sentences "
+          f"({steady['hot']} hot)")
+    if not condition["fresh"]:
+        print("the corpus moved since the take: `contact-basin --write` "
+              "re-takes the reading on the corpus as it stands")
+    return 0 if report.get("holds") and condition["fresh"] else 1
+
+
 def _friction_two(args: argparse.Namespace) -> int:
     """Friction, the rest (Phase 157): the marks of
     ``studies/FRICTION_TWO_STUDY.md`` -- the did-you-mean re-read, worn
@@ -7619,6 +7648,16 @@ def _parser() -> argparse.ArgumentParser:
                           "the corpus digest it read")
     f4p.add_argument("--json", action="store_true")
     f4p.set_defaults(handler=_friction_four)
+
+    cbp = sub.add_parser(
+        "contact-basin",
+        help="contact weighted by the basin: the marks G1 to G4 of "
+             "FRICTION_FOUR_STUDY §8 (Phase 225)")
+    cbp.add_argument("--write", action="store_true",
+                     help="re-take the reading and pin it to the corpus "
+                          "digest it read")
+    cbp.add_argument("--json", action="store_true")
+    cbp.set_defaults(handler=_contact_basin)
 
     stp = sub.add_parser(
         "source-tiers",

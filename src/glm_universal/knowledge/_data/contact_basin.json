@@ -1,0 +1,24 @@
+{
+ "corpus_digest": "42c75112f5ac4e813093a84a3a339a3bbb297dd9f1cc12954157479bf616aa0e",
+ "holds": false,
+ "marks": {
+  "G1": true,
+  "G2": true,
+  "G3": false,
+  "G4": true
+ },
+ "moved": 7,
+ "new_refusals": 0,
+ "plain_answered": 58,
+ "plain_right": 15,
+ "prompts": 64,
+ "sample_digest": "09edc7b8838309f41dfe594d6b18479772fdcf5d07c86992999e66496297eb7d",
+ "steady": {
+  "anchor": 50,
+  "hot": 23,
+  "quarter": 33,
+  "read": 64
+ },
+ "weighted_answered": 62,
+ "weighted_right": 17
+}
