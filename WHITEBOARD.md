@@ -1,5 +1,27 @@
 # Whiteboard — the round in progress
 
+## The certificate on every address reading, and a bound that cuts (12 December 2026)
+
+**The fix.** §11's one-coordinate bound could not pass this book's cutoff, so
+the state was always exhaustive. `reasoning/certificate.py` now bounds on the
+eight widest coordinates, in cells four wide, and walks the cells by their
+bound.
+
+**It cuts.** `address of seven`: **464 of 9654** addresses measured (4.8%),
+`certified_tie_complete`. `nearest to C moved 8 by 1/2`: **5 of 142** carriers,
+`certified_tie_complete`. On 97 sampled words the certified list equals the
+full scan's, 0 disagreements; 56 `certified_complete`, 41
+`certified_tie_complete`; **33.0%** of the book measured on average.
+
+**Every reading.** The corpus address answer, the nearest list (a new *the
+ranking is complete* step and answer clause), and the evaluation's address
+cases — `corpus-address`, `nearest-address-moved`, `-point`, `-uncertified`,
+`-junction` — pass 1 of 1.
+
+**What it does not say.** `certified_complete` proves no unmeasured address is
+nearer, not that none ties. A narrower cell would prove more ties and cost a
+larger heap.
+
 ## The certificate on the answer, and the tool cleaned (12 December 2026)
 
 **The clean-up.** `inconclusive` is gone — the walk always proves one of the

@@ -187,6 +187,39 @@ as everything else: only the open phase is state.
 
 ---
 
+## Phase 213 — the certificate on every address reading, and a bound that cuts
+
+Phase 212 put the certificate on one answer with a one-coordinate bound, which
+on this book could never pass the cutoff: the state was always exhaustive and
+the certificate cut nothing. This round widens the bound and puts it on every
+address reading. Study: [`RGB_STUDY.md`](studies/RGB_STUDY.md) §12.
+
+* **The bound, in one place.** `reasoning/certificate.py` buckets points by
+their coordinates on the eight widest dimensions in cells four wide; a cell's
+lower bound is the squared distance to its box, summed, and the walk visits
+cells in increasing bound until the least remaining one reaches the k-th
+distance found. The three states are defined there once; `rgb_space` imports
+them (D21).
+* **It cuts.** `address of seven` reads *"certified tie-complete: 464 of 9654
+  addresses were measured"* — 4.8% of the book — and the nearest list reads 5
+  of 142 carriers. On 97 sampled words the certified list equals the full
+  scan's, 0 disagreements; 56 words come out `certified_complete` and 41
+  `certified_tie_complete`; 309,096 of 936,438 addresses are measured (33.0%).
+* **Every address reading carries it.** `address of X`'s answer,
+  `nearest-address`'s ranking (a new *the ranking is complete* step and answer
+  clause), and the evaluation's address cases, all inside their declared pins:
+  `corpus-address`, `nearest-address-moved`, `-point`, `-uncertified` and
+  `-junction` pass 1 of 1.
+* **What the weaker state means.** `certified_complete` proves no unmeasured
+  address is nearer, not that none ties: the cell width leaves 56 of 97 words
+  there. A narrower cell would prove more ties at a larger heap — the next
+  measurement, not a claim.
+* **Prepared for the next round.** R1's whole table is one sample away; R2 (a
+  stored take's byte cost) and R3 (a declared read perspective) are still
+  open, and `WORK.yaml` row 3 carries the order.
+
+---
+
 ## Phase 212 — the certificate on a corpus answer, and the RGB tool cleaned
 
 Phase 211 left a tool that could not say when its take was old, and a

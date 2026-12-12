@@ -43,6 +43,8 @@ from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 
 from .. import integrity
 from ..substrate import mog
+from .certificate import (CERTIFIED_COMPLETE, CERTIFIED_TIE_COMPLETE,
+                          EXACT_EXHAUSTIVE, STATES)
 
 __all__ = [
     "DATA_PATH", "_SOURCES", "ADDRESS_BITS", "ADDRESS_BYTES", "ADDRESS_COUNT",
@@ -72,15 +74,10 @@ BIN_COUNT = (CHANNEL_MAX + 1) // BIN_WIDTH
 FRONTIER = 16
 QUERY_STRIDE = 64
 
-#: The certificate states this space can reach (§1.1).  The item's fourth,
-#: ``inconclusive``, is dropped: the walk below always ends with a bound that
+#: The certificate states this space can reach (§1.1), from one definition
+#: (:mod:`glm_universal.reasoning.certificate`).  The item's fourth,
+#: ``inconclusive``, is not there: the walk below always ends with a bound that
 #: proves one of these three, so it could never be returned.
-CERTIFIED_COMPLETE = "certified_complete"
-CERTIFIED_TIE_COMPLETE = "certified_tie_complete"
-EXACT_EXHAUSTIVE = "exact_exhaustive"
-STATES: Tuple[str, ...] = (
-    CERTIFIED_COMPLETE, CERTIFIED_TIE_COMPLETE, EXACT_EXHAUSTIVE,
-)
 
 #: The control of §9.2: 4,096 masks from a fixed integer permutation, so the
 #: set has the code's size and none of its structure.
@@ -88,6 +85,7 @@ CONTROL_MULTIPLIER = 2_654_435_761
 
 _SOURCES: Tuple[str, ...] = (
     "reasoning/rgb_space.py",
+    "reasoning/certificate.py",
     "substrate/mog.py",
     "integrity.py",
 )

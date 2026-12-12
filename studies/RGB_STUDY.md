@@ -6,7 +6,7 @@
 
 **Verdict.** Not yet finished, and the first use answers. The space stores the machine's own 4,096 24-bit objects in 12,288 bytes and replays them digest-equal; it certifies a 16-nearest list on 64 queries with no mismatch against brute force; and its distance puts the RGB-nearest neighbours of 3,372 of 4,096 codewords all at the code's own least weight of 8, against 281 of 4,096 for a structureless control of the same size. The item's own numbers still refuse the compression and semantic-distance claims.
 
-**Deciding figure.** 3,372 of 4,096 codewords (82.3%) have every RGB-nearest neighbour at Hamming 8, against 281 of 4,096 (6.9%) for the control; 64 of 64 certificates are tie-complete with 0 mismatches; all 16,777,216 addresses round-trip; 4,096 words are 12,288 bytes.
+**Deciding figure.** The bound reads 464 of 9,654 addresses to certify `address of seven`'s list and 5 of 142 carriers to certify the nearest list, with 0 disagreements to a full scan on 97 sampled words; on the codewords, 3,372 of 4,096 (82.3%) have every RGB-nearest neighbour at Hamming 8 against 281 of 4,096 (6.9%) for the control, and all 16,777,216 addresses round-trip.
 
 **Recomputed by.** `glm_universal.reasoning.rgb_space.rgb_space_report`
 
@@ -256,6 +256,45 @@ but on this book it cuts nothing. `certified_tie_complete` and
 **What is still open.** R1 asked for every list over the whole table; one
 answer carries the state. The certificate is not yet on `nearest-address`'s
 list or on the evaluation's other address readings.
+
+## 12. Every address reading, and a bound that cuts (12 December 2026)
+
+§11's one-coordinate bound could not pass the cutoff on this book, so the
+state was always `exact_exhaustive` and the certificate bought nothing. This
+round widens the bound and puts the state on every address reading.
+
+**The bound, in one place.** `reasoning/certificate.py` buckets the points by
+their coordinates on the eight widest dimensions, in cells four wide. A cell's
+lower bound is the squared distance from the query to the cell's box on those
+dimensions, summed; every point inside is at least that far. The cells are
+visited in increasing bound and the walk stops when the least remaining bound
+reaches the k-th distance found: nothing still outside can then be nearer.
+The three states are defined there once, and `rgb_space` and
+`word_address` both read them (D21).
+
+**On the book it cuts.** `address of seven` now reads *"The nearest list is
+certified tie-complete: 464 of 9654 addresses were measured and no unmeasured
+one can be as near as the last word (bound 6648)."* — 4.8% of the book. On a
+sample of 97 words (every 200th of 19,373) the certified list equals the full
+scan's on every word, 0 disagreements; 56 came out `certified_complete` (an
+unmeasured address may tie the last listed distance) and 41
+`certified_tie_complete`; 309,096 of 936,438 addresses were measured, 33.0%.
+
+**On the nearest list it cuts further.** `nearest to C moved 8 by 1/2` ranks
+142 carriers and now ends with a completeness step: 5 of 142 measured,
+`certified_tie_complete`, bound 386 259 554 901 121/1 000 000 against a cutoff
+of 364 117 217 710 452 956 041/1 000 000 000 000.
+
+**On the evaluation's address cases.** `corpus-address`,
+`nearest-address-moved`, `nearest-address-point`,
+`nearest-address-uncertified` and `nearest-address-junction` each pass 1 of 1;
+the added sentence and step are inside their declared pins.
+
+**What the states say, and what they do not.** `certified_complete` is weaker
+than `certified_tie_complete`: it proves no unmeasured address is nearer, not
+that none ties. The cell width of four is what leaves 56 of the 97 words in
+that weaker state; a narrower cell would trade a larger heap for more ties
+proved, and that is a measurement for the next round, not a claim here.
 
 ## 9. The GLM's use of the space, declared (12 December 2026)
 

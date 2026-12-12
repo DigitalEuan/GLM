@@ -7,9 +7,10 @@
 # Last altered 12 December 2026 (study_manifest --sync).
 
 controls: []
-deciding_figure: 3,372 of 4,096 codewords (82.3%) have every RGB-nearest neighbour at Hamming 8, against
-  281 of 4,096 (6.9%) for the control; 64 of 64 certificates are tie-complete with 0 mismatches; all 16,777,216
-  addresses round-trip; 4,096 words are 12,288 bytes.
+deciding_figure: The bound reads 464 of 9,654 addresses to certify `address of seven`'s list and 5 of
+  142 carriers to certify the nearest list, with 0 disagreements to a full scan on 97 sampled words; on
+  the codewords, 3,372 of 4,096 (82.3%) have every RGB-nearest neighbour at Hamming 8 against 281 of 4,096
+  (6.9%) for the control, and all 16,777,216 addresses round-trip.
 directives:
 - D21
 - D22
@@ -17,6 +18,8 @@ evidence: []
 faculty: unknown
 file_refs:
   code:
+  - knowledge/word_address.py
+  - reasoning/certificate.py
   - reasoning/lean_address.py
   - reasoning/nearest_address.py
   - reasoning/rgb_space.py
@@ -92,6 +95,8 @@ sections:
   heading: 10. What the machine can do with it now
 - anchor: 11-the-certificate-on-the-answer-12-december-2026
   heading: 11. The certificate on the answer (12 December 2026)
+- anchor: 12-every-address-reading-and-a-bound-that-cuts-12-december-2026
+  heading: 12. Every address reading, and a bound that cuts (12 December 2026)
 - anchor: 9-the-glms-use-of-the-space-declared-12-december-2026
   heading: 9. The GLM's use of the space, declared (12 December 2026)
 status: open

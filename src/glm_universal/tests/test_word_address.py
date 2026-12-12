@@ -42,26 +42,30 @@ class TestCertifiedNearest(unittest.TestCase):
             self.assertEqual(got["neighbours"], wa.nearest(word, addresses, index, k=2))
             self.assertIn(got["state"], cert.STATES)
 
-    def test_a_small_book_is_exhaustive(self):
-        addresses, index = _book({"a": _at(0), "b": _at(2), "c": _at(7)})
+    def test_a_book_in_one_cell_is_exhaustive(self):
+        addresses, index = _book({"a": _at(0), "b": _at(2), "c": _at(3)})
         got = wa.nearest_certified("a", addresses, index, k=2)
         self.assertEqual(got["state"], cert.EXACT_EXHAUSTIVE)
         self.assertEqual(got["compared"], 3)
         self.assertEqual(got["addresses"], 3)
         self.assertEqual(len(got["neighbours"]), 2)
 
-    def test_a_tie_left_out_is_not_called_tie_complete(self):
-        # b and c are both five steps away from a; d is further.  Once b is
-        # gathered the k-th distance is 25, and c's own bound is 25 too, so the
-        # walk stops with c unmeasured: complete, but not tie-complete.
-        addresses, index = _book({"a": _at(0), "b": _at(5), "c": _at(-5),
-                                  "d": _at(9)})
-        got = wa.nearest_certified("a", addresses, index, k=1)
+    def test_the_bound_can_cut_the_walk(self):
+        # Forty addresses spread along the first coordinate: the bound on the
+        # far cells is far past the cutoff, so most addresses are never
+        # measured and the list is still the one a full scan gives.
+        points = {f"w{i:02d}": _at(i * 4) for i in range(40)}
+        addresses, index = _book(points)
+        got = wa.nearest_certified("w20", addresses, index, k=3)
         self.assertEqual(got["state"], cert.CERTIFIED_COMPLETE)
-        self.assertEqual(got["cutoff"], 25)
-        self.assertEqual(got["bound"], 25)
         self.assertLess(got["compared"], got["addresses"])
-        self.assertEqual(got["neighbours"], wa.nearest("a", addresses, index, k=1))
+        self.assertEqual(got["bound"], got["cutoff"])
+        self.assertEqual(got["neighbours"],
+                         wa.nearest("w20", addresses, index, k=3))
+
+    def test_the_states_are_the_shared_ones(self):
+        self.assertEqual(wa.cert.STATES, cert.STATES)
+        self.assertEqual(len(cert.STATES), 3)
 
     def test_a_bound_beyond_the_cutoff_is_tie_complete(self):
         addresses, index = _book({"a": _at(0), "b": _at(1), "c": _at(-2),

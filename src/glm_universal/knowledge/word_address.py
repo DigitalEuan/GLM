@@ -22,16 +22,14 @@ nearest list carries a completeness certificate, `studies/RGB_STUDY.md` §11).*
 
 from __future__ import annotations
 
-import bisect
-import heapq
 import os
 import pickle
 from fractions import Fraction
 from typing import Dict, List, Optional, Sequence, Tuple
 
 from .. import integrity
+from ..reasoning import certificate as cert
 from ..reasoning import lean_address as la
-from ..reasoning import rgb_space as cert
 from . import model as mdl
 from . import study as cks
 
@@ -196,16 +194,13 @@ def nearest(word: str, addresses: Dict[str, Vector], index: Dict[Vector, List[st
 def nearest_certified(word: str, addresses: Dict[str, Vector],
                       index: Dict[Vector, List[str]], k: int = NEIGHBOURS
                       ) -> Dict[str, object]:
-    """The ``k`` nearest words, with a certificate on the list (§11).
+    """The ``k`` nearest words, with a certificate on the list (§11, §12).
 
-    The distinct addresses are ordered by the coordinate with the widest
-    spread, and the walk moves outward from the word's own value on that
-    coordinate.  The squared difference on one coordinate is a lower bound on
-    the squared distance, so the walk can stop as soon as it is no longer
-    below the k-th word's distance: nothing unvisited can then be nearer.
-
-    The state says what the stop proved, in the three states
-    :mod:`glm_universal.reasoning.rgb_space` defines:
+    The distinct addresses are ranked by :func:`reasoning.certificate.
+    certified_nearest`, whose bound reads the eight widest coordinates: every
+    cell still outside the walk is at least as far as its box says, so the
+    walk can stop as soon as that bound reaches the k-th distance found.  The
+    state says what the stop proved:
 
     ``certified_tie_complete``
         the bound exceeds the cutoff -- no unvisited word is nearer or equal;
@@ -219,65 +214,25 @@ def nearest_certified(word: str, addresses: Dict[str, Vector],
     here = addresses[word]
     distinct = sorted(index)
     if len(distinct) < 2:
-        return {"neighbours": [], "state": cert.EXACT_EXHAUSTIVE, "axis": None,
+        return {"neighbours": [], "state": cert.EXACT_EXHAUSTIVE, "axes": (),
                 "addresses": len(distinct), "compared": 0, "cutoff": None,
                 "bound": None}
-    spread = [max(a[i] for a in distinct) - min(a[i] for a in distinct)
-              for i in range(len(here))]
-    axis = max(range(len(here)), key=lambda i: (spread[i], -i))
-    ordered = sorted(distinct, key=lambda a: (a[axis], a))
-    values = [a[axis] for a in ordered]
-    centre = bisect.bisect_left(values, here[axis])
-    left, right = centre - 1, centre
-    gathered: List[Tuple[int, Vector]] = []
-    best: Optional[int] = None
-    heap: List[int] = []                     # a max-heap of the k smallest
-    bound: Optional[int] = None
-    state = cert.EXACT_EXHAUSTIVE
-    implemented = 0
-    while left >= 0 or right < len(ordered):
-        if left < 0:
-            delta, at = values[right] - here[axis], right
-        elif right >= len(ordered):
-            delta, at = here[axis] - values[left], left
-        elif here[axis] - values[left] <= values[right] - here[axis]:
-            delta, at = here[axis] - values[left], left
-        else:
-            delta, at = values[right] - here[axis], right
-        if best is not None and delta * delta >= best:
-            bound = delta * delta
-            state = (cert.CERTIFIED_TIE_COMPLETE if bound > best
-                     else cert.CERTIFIED_COMPLETE)
-            break
-        address = ordered[at]
-        weight = la.squared_distance(here, address)
-        gathered.append((weight, address))
-        implemented += 1
-        for other in index[address]:
-            if other == word:
-                continue
-            if len(heap) < k:
-                heapq.heappush(heap, -weight)
-            elif -heap[0] > weight:
-                heapq.heapreplace(heap, -weight)
-        if len(heap) == k:
-            best = -heap[0]
-        if at == left:
-            left -= 1
-        else:
-            right += 1
+    # One more address than words: the word itself is in the book, and it
+    # must not use up one of the k places.
+    got = cert.certified_nearest(distinct, here, k + 1)
     out: List[Tuple[str, int]] = []
-    for weight, address in sorted(gathered):
+    for _, position in got["nearest"]:
+        address = distinct[position]
         for other in index[address]:
             if other != word:
-                out.append((other, weight))
+                out.append((other, la.squared_distance(here, address)))
                 if len(out) == k:
                     break
         if len(out) == k:
             break
-    return {"neighbours": out, "state": state, "axis": axis,
-            "addresses": len(distinct), "compared": implemented,
-            "cutoff": best, "bound": bound}
+    return {"neighbours": out, "state": got["state"], "axes": got["axes"],
+            "addresses": len(distinct), "compared": got["compared"],
+            "cutoff": got["cutoff"], "bound": got["bound"]}
 
 
 def control_addresses(book: Dict[str, object]) -> Dict[str, Vector]:
