@@ -212,6 +212,18 @@ This round builds the register and declares its marks before measuring
   file defines X", "where is X written"), reach it; three outcomes are pinned
   by tests.
 
+* **The answers checked from outside the register.** The 60 answers are read
+  again from the file text — no `ast`, no entry, no import graph: the claimed
+  span line starts the definition 60 of 60, the calling file's import
+  statements name the answering module 30 of 30, and the file count is exact
+  for 28 of the 30 unique names, the two extra text hits being a nested
+  definition and a definition inside a string constant, which the register's
+  scope leaves out. No answer moved.
+* **The English refusal.** `router._phrased_tool` keeps a `tool source`
+  refusal, and only that tool's, so "which file defines Interval" shows the
+  refusal that names the files instead of falling back to the planner's; a
+  unique name in English still answers.
+
 `PROGRAM_REGISTER_STUDY` records the three addressings honestly: the lexical
 baseline answers 30 of 60, the dependency graph answers the 30 the baseline
 cannot, and the structural facts answer 0 of 60 because no query in the set

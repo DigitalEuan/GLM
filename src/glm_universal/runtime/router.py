@@ -1,5 +1,9 @@
 """``glm_universal.runtime.router`` -- one question path to every surface.
 
+*Last altered 12 December 2026 (a ``tool source`` question asked in English
+keeps the register's refusal, so an ambiguous name shows the files that write
+it).*
+
 *Last altered 31 October 2026 (repository check: text the lookup kinds
 ``corpus``, ``study`` and ``sequence`` claim is sent to the planner before
 the frames are consulted).*
@@ -282,7 +286,12 @@ def _phrased_tool(text: str) -> Optional[Routed]:
     """An English opening a tool answers (Phase 136): consulted only after
     the planner, the grammar and the stepwise planner refused, and kept only
     if the tool answers, so it never changes an answer and never replaces a
-    refusal with another refusal (:data:`toolbox.TOOL_PHRASES`)."""
+    refusal with another refusal (:data:`toolbox.TOOL_PHRASES`).
+
+    ``tool source`` is the one exception, and it is narrowed to that tool: a
+    question that asks which file writes a name is answered by the refusal
+    that names the files, so the refusal is kept for it and for nothing else.
+    """
     asked = tb.phrase_tool(text)
     if asked is None:
         # Phase 137: a question that is one number a tool computes ("the
@@ -298,6 +307,12 @@ def _phrased_tool(text: str) -> Optional[Routed]:
                       payload=got, faculty="derive")
     got = tb.run_tool(asked)
     if not got.ok:
+        #  12 December 2026: "which file defines Interval" is answered by the
+        #  refusal that names the files, so a source refusal is kept and every
+        #  other opening keeps the older rule.
+        if asked.startswith("tool source "):
+            return Routed("toolbox", False, f"{got.text} [read as `{asked}`]",
+                          payload=got, faculty="refusal")
         return None
     return Routed("toolbox", True, f"{got.text} [read as `{asked}`]",
                   payload=got, faculty="derive")

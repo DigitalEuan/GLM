@@ -1,5 +1,23 @@
 # Whiteboard — the round in progress
 
+## The 60 answers checked by text, and the English refusal shown (12 December 2026)
+
+**The independent check.** The register's 60 answers are read again from the
+files as words — no `ast`, no entry, no import graph. The span line holds 60 of
+60, the import a shared answer rests on is in the calling file's text 30 of 30,
+and the file count is exact for 28 of the 30 unique names; the two extra hits
+are a definition nested in a function body (`colour_induction.py`, `fit`) and a
+definition inside a string constant (`stepwise_script.py`, `top_of`), which are
+not entries of the register's scope.
+
+**The English refusal.** `router._phrased_tool` keeps a `tool source` refusal,
+and only that tool's: `which file defines Interval` now shows
+`source: refused -- 'Interval' is ambiguous: it is written in ...` with every
+file named, while a unique name in English still answers.
+
+**The tests.** `test_program_register.py` now holds 11 tests; the study's §4
+records the text check and §7 the narrowed rule.
+
 ## The source index: where a name is written (11 December 2026)
 
 **The package.** The roadmap's P6, the program-text register. P5 gave it a

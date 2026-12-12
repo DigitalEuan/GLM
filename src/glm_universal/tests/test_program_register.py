@@ -1,11 +1,19 @@
 """The program-text register: the source index, its file claims, and its marks.
 
 *Created 11 December 2026 (the roadmap's P6; ``PROGRAM_REGISTER_STUDY``).*
+*Last altered 12 December 2026 (four tests: the 60 answers read again from
+the file text, the import each shared answer rests on read as text, and the
+ambiguous name asked in English showing the refusal that names the files).*
 
 The tests read the tree's own source, so they are slower than the arithmetic
 tests: the index is built once for the module and the measurement once.
+The text search of the last three tests never calls the register: it reads
+the files as words, so an answer that the register and the file disagree on
+is found here and not by the register agreeing with itself.
 """
 from __future__ import annotations
+
+import re
 
 import pytest
 
@@ -86,3 +94,145 @@ def test_the_tool_answers_and_the_phrase_reaches_it(measured):
     assert census.ok and "definitions" in census.text
     assert not toolbox.run_tool("tool source span").ok
     assert toolbox.phrase_tool("which file defines Interval") == "tool source Interval"
+
+
+# ---------------------------------------------------------------------------
+# The independent check: the files read as text, not by the register
+# ---------------------------------------------------------------------------
+
+@pytest.fixture(scope="module")
+def texts():
+    """Every file's text, read once. No entry, import or digest is used."""
+    base = pr.PACKAGE
+    return {path.relative_to(base).as_posix(): path.read_text(encoding="utf-8")
+            for path in pr.sources(base)}
+
+
+def _named_by_a_def(text: str, name: str) -> list:
+    """The lines of ``text`` that start a def or a class with ``name``."""
+    pattern = re.compile(r"^([ \t]*)(?:async[ \t]+)?(?:def|class)[ \t]+"
+                         + re.escape(name) + r"\b", re.MULTILINE)
+    return [(number, match)
+            for number, line in enumerate(text.splitlines(), 1)
+            for match in [pattern.match(line)] if match]
+
+
+def _written_in(texts: dict, name: str) -> list:
+    """Every file whose text writes ``name`` as a def or a class."""
+    return sorted(rel for rel, text in texts.items()
+                  if _named_by_a_def(text, name))
+
+
+def _imports_in(text: str) -> list:
+    """The file's import statements, continuation lines joined by hand."""
+    out, joined, depth = [], None, 0
+    for line in text.splitlines():
+        piece = line.strip()
+        if joined is None:
+            if not (piece.startswith("from ") or piece.startswith("import ")):
+                continue
+            joined = piece
+        else:
+            joined += " " + piece
+        depth += joined.count("(") - joined.count(")")
+        if depth <= 0 and not joined.endswith("\\"):
+            out.append(joined)
+            joined, depth = None, 0
+    if joined:
+        out.append(joined)
+    return out
+
+
+def _inside_a_string(text: str, wanted: int) -> bool:
+    """Is line ``wanted`` inside a triple-quoted string? Read as text."""
+    inside = None
+    for number, line in enumerate(text.splitlines(), 1):
+        rest = line
+        while True:
+            if inside is None:
+                spots = [at for at in (rest.find('"""'), rest.find("'''"))
+                         if at >= 0]
+                if not spots:
+                    break
+                at = min(spots)
+                inside = rest[at:at + 3]
+                rest = rest[at + 3:]
+            else:
+                at = rest.find(inside)
+                if at < 0:
+                    break
+                rest = rest[at + 3:]
+                inside = None
+        if number == wanted:
+            return inside is not None
+    return False
+
+
+def test_the_answer_file_writes_the_name_at_the_claimed_line(measured, texts):
+    """60 of 60: the file the register names says so in its own text."""
+    checked = 0
+    for row in measured["queries"]:
+        assert row["answer"] is not None, row["reason"]
+        wanted = row["span"][1]
+        line = texts[row["answer"]].splitlines()[wanted - 1].strip()
+        assert re.match(r"(async\s+)?(def|class)\s+"
+                        + re.escape(row["name"]) + r"\b", line), \
+            (row["name"], row["answer"], wanted, line)
+        checked += 1
+    assert checked == pr.UNIQUE + pr.SHARED
+
+
+def test_the_text_search_finds_the_same_files(measured, texts):
+    """The 30 unique names: the text search adds no file the register missed.
+
+    Where a second file writes the name, the occurrence there is not an entry
+    of the register's scope: it is indented (a definition inside a function
+    body) or it sits inside a triple-quoted string (a synthesised script).
+    """
+    unique = [r for r in measured["queries"] if r["kind"] == "unique"]
+    assert len(unique) == pr.UNIQUE
+    nested = string = 0
+    for row in unique:
+        files = _written_in(texts, row["name"])
+        assert row["answer"] in files, row["name"]
+        for extra in [rel for rel in files if rel != row["answer"]]:
+            for number, match in _named_by_a_def(texts[extra], row["name"]):
+                if match.group(1):
+                    nested += 1
+                else:
+                    assert _inside_a_string(texts[extra], number), \
+                        (row["name"], extra, number)
+                    string += 1
+    assert nested + string > 0
+
+
+def test_the_import_a_shared_answer_rests_on_is_in_the_text(measured, texts):
+    """30 of 30: the calling module's file names the answering module."""
+    shared = [r for r in measured["queries"] if r["kind"] == "shared"]
+    assert len(shared) == pr.SHARED
+    for row in shared:
+        here = row["module"][len("glm_universal."):].replace(".", "/") + ".py"
+        parts = row["answer"][:-3].split("/")
+        named = parts[-2] if parts[-1] == "__init__" else parts[-1]
+        word = re.compile(r"\b" + re.escape(named) + r"\b")
+        assert any(word.search(statement) for statement in _imports_in(texts[here])), \
+            (row["name"], row["module"], named)
+
+
+def test_an_ambiguous_name_asked_in_english_shows_the_refusal(measured):
+    """The English opening keeps the refusal, and the refusal names the files."""
+    from glm_universal.runtime import router
+    from glm_universal.runtime.session import GeometricSession
+
+    asked = router.route(GeometricSession(), "which file defines Interval")
+    assert not asked.answered and asked.surface == "toolbox"
+    assert "reasoning/intervals.py" in asked.text
+    assert "ambiguous" in asked.text
+    reached = 0
+    session = GeometricSession()
+    for row in [r for r in measured["queries"] if r["kind"] == "unique"]:
+        got = router.route(session, f"where is {row['name']} defined")
+        if got.surface == "toolbox":
+            assert got.answered and row["answer"] in got.text, row["name"]
+            reached += 1
+    assert reached > 0

@@ -4,7 +4,7 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 11 December 2026 (study_manifest --sync).
+# Last altered 12 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: 11,683 definitions in 593 files; 30 of 30 unique names and 30 of 30 shared names answered,
@@ -15,10 +15,13 @@ evidence: []
 faculty: unknown
 file_refs:
   code:
+  - reasoning/colour_induction.py
   - reasoning/intervals.py
   - reasoning/law_absorption.py
   - reasoning/program_register.py
+  - reasoning/stepwise_script.py
   - runtime/__init__.py
+  - runtime/router.py
   - runtime/toolbox.py
   lean:
   - AxiomAuditAll
@@ -33,7 +36,7 @@ follow_ups: []
 hand_fields: []
 id: PROGRAM_REGISTER_STUDY
 junctions: []
-last_altered: 11 December 2026
+last_altered: 12 December 2026
 layer:
   non_edges: []
   primary: ''

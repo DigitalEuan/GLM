@@ -15,6 +15,7 @@
 **Code:** [`program_register.py`](../src/glm_universal/reasoning/program_register.py)
 **Supplied item:** `source_material/ToDo/GLM_IMPROVEMENT_ROADMAP.md`, P6, byte as supplied
 **Created 11 December 2026** (the marks of §2 were written before the module named above existed).
+**Last altered 12 December 2026** (the independent text check of §4; §7: an ambiguous name asked in English now shows the refusal that names the files).
 **Last altered 11 December 2026** (the measurement of §4 taken; §5 to §7 written from it).
 
 ---
@@ -89,6 +90,31 @@ Two examples, read from the same measurement:
 * **A shared name.** `__getattr__` is written in three files. Asked with the module `glm_universal.__init__`, the register answers `runtime/__init__.py` and states the evidence: "glm_universal.__init__ imports glm_universal.runtime". The lexical search returns three files and cannot choose.
 * **A unique name.** `ABSORPTION` is written once, in `reasoning/law_absorption.py`; both the register and the lexical search answer it, and the register adds the span.
 
+### 4.1 The same 60 answers, read from the file text
+
+A mark that is checked by the code that made the claim is the code agreeing
+with itself. So the 60 answers were read again by a second route that shares
+nothing with the register: no `ast`, no entry, no import graph. Three tests in
+`test_program_register.py` do it, and each reads the files as words.
+
+* **The span.** The line the register claims is read as text and must start a
+  `def` or a `class` naming the query: **60 of 60**.
+* **The dependency.** For each shared query the calling module's file is read
+  as text — its import statements, with the continuation lines joined by hand
+  — and one of them must name the module that writes the answer: **30 of 30**.
+* **The file count.** The text search for a `def` or `class` naming the name
+  finds exactly one file for **28 of the 30** unique names. For the other two it
+  finds a second file, and both are places the register's declared scope leaves
+  out: `fit` is also written inside two function bodies in
+  `reasoning/colour_induction.py` (not a module-level or class-body
+  definition), and `top_of` is also written inside a synthesised script held as
+  a string constant in `reasoning/stepwise_script.py` (not code). The text
+  search says *these words occur*; the register says *this declaration is
+  written here*, and the two extra hits are the difference.
+
+No answer moved. The check is the register's evidence confirmed from outside it,
+and the two disagreements are named rather than tuned away.
+
 ## 5. The three addressings, and the baseline
 
 The roadmap asks for lexical, structural and dependency-based addressing to be compared.
@@ -111,7 +137,22 @@ The current syntax-only geometry is not measured again here. Its own study recor
 
 `tool source` prints the census; `tool source <name>` answers the file that writes the name; `tool source <module> <name>` resolves the name through that module's imports. English openings: "where is X written", "where is X defined", "where is X declared", "which file defines X", "which file holds X", "which file writes X".
 
-An English opening is kept only when the register answers: the router's rule is that a phrase never replaces a refusal with another refusal, so an ambiguous name asked in English comes back unread, and `tool source <name>` is where the refusal naming the files is read. The three outcomes below are the tool's, and each is pinned by a test:
+An English opening the register answers is kept, as before. A `tool source`
+opening it cannot answer keeps the refusal, and this is the one place the
+router's rule is narrowed: the files that write an ambiguous name *are* the
+answer to *which file defines X*, so `which file defines Interval` returns
+`source: refused -- 'Interval' is ambiguous: it is written in ...` with every
+file named, instead of falling back to the planner's refusal. The narrowing is
+one tool deep — `asked.startswith("tool source ")` in `router._phrased_tool` —
+so every other opening keeps the older rule, and a test pins both sides: the
+refusal for the ambiguous name, and a unique name still answered in English.
+
+One limit, read on 12 December 2026: of the 30 unique names asked in English,
+4 reach the register and the other 26 are read by an earlier surface before the
+phrase is consulted — the router's order is unchanged, so the English opening
+is an extra way in, not the first one.
+
+The three outcomes below are the tool's, and each is pinned by a test:
 
 * a name written in one file: the file and the lines, with the evidence "the name is written in one file";
 * a name written in several files and a module named: the file that module imports, with the evidence;
@@ -121,7 +162,8 @@ An English opening is kept only when the register answers: the router's rule is 
 
 * `reasoning/program_register.py` — the register, the three addressings, the declared queries and the measurement.
 * `runtime/toolbox.py` — `tool source` and its English openings.
-* `tests/test_program_register.py` — 8 tests: the coverage, the fields, a unique name, a shared name, an ambiguous name, a disagreement, the six marks, and the tool.
+* `tests/test_program_register.py` — 11 tests: the coverage, the fields, a unique name, a shared name, an ambiguous name, a disagreement, the six marks, the tool; and the text check of §4.1 — the span read as text (60 of 60), the file count read as text, the import read as text (30 of 30); and the English refusal that names the files.
+* `runtime/router.py` — `_phrased_tool` keeps a `tool source` refusal (§7).
 
 ## 9. Re-running it
 
@@ -129,6 +171,10 @@ An English opening is kept only when the register answers: the router's rule is 
 PYTHONPATH=src .venv/bin/python -c "from glm_universal.reasoning import program_register as pr; print(pr.measure()['met'], pr.measure()['failed'])"
 PYTHONPATH=src .venv/bin/python -m pytest src/glm_universal/tests/test_program_register.py -q
 PYTHONPATH=src .venv/bin/python src/GLM.py -q "which file defines Interval"
+PYTHONPATH=src .venv/bin/python src/GLM.py -q "where is ABSORPTION defined"
 ```
+
+The second line shows the refusal, with every file that writes `Interval`
+named; the third shows an English opening answered.
 
 The first line prints the marks. The reading takes about a minute: 593 files are parsed, 60 queries are answered, and each claims file is read again. The counts move when the tree moves — a definition added is an entry added — and the marks are claims about the tree as it stands, not about a number frozen in this document.
