@@ -1,5 +1,34 @@
 # Whiteboard — the round in progress
 
+## The confidence modes answer, and the frozen path will not hold (12 December 2026)
+
+**The wiring.** The two modes Phase 168 declared now answer through the path
+the GLM takes. `continue_text` and `predict` take `plain`, `balanced` or
+`sure`; the declared modes apply the guard of §2 from one definition
+(`confidence_curve.MODE_GUARDS`), every answer and every refusal carries a
+label naming the mode and the guard, and `corpus-ask --mode` reaches them.
+Plain is byte-identical, so the pinned answers do not move.
+
+**What the path does.** On 29,193 held-out positions (one in twenty-five of
+the fold, the stride fixed before the run) balanced answers 12,473 at 32.3%
+precision and sure 2,235 at 58.5%, plain 86.1% at 20.2%; all 29,193 positions
+carry a label under either declared mode. The position table of §2 finds the
+same precision and coverage to the position, so the wiring adds the label and
+the refusal and changes no rule.
+
+**The miss.** The frozen path keeps 11 of 11 statuses and 4 of 11 texts. The
+moves are counts, not readings: the round writes its own prose and records into
+the corpus the answers count. With the two machine records left out, 6 of 11.
+This is the finding to carry: **a frozen path cannot be held still across a
+round that writes words about the questions it asks** — the repair is a corpus
+frozen by digest, named in §8.4.
+
+**The marks.** 5 of 6 (P2 kept as a miss). The take also re-reads §4's marks on
+this tree at 7 of 8, C3 met, C1 still missed.
+
+**The next line.** The one §7.4 still names: a definition grade that predicts
+agreement rather than describing the answer.
+
 ## The 60 answers checked by text, and the English refusal shown (12 December 2026)
 
 **The independent check.** The register's 60 answers are read again from the

@@ -155,8 +155,12 @@
 # `corpus_resample` and the two evidence censuses stay stale and the gate stays
 # not current. Row 7 carries the measured cost and the resume command.)
 
+# Also 12 December 2026 (the corpus-fine round: the declared confidence modes
+# are on the answering path, so line 3's next step is the definition grade that
+# would predict agreement rather than describe it).
+
 schema: glm-work/v1
-last_altered: 10 December 2026
+last_altered: 12 December 2026
 
 items:
 
@@ -203,7 +207,7 @@ items:
     stage: ready
     studies: [CONFIDENCE_CURVE_STUDY, CORPUS_DEFINITIONS_STUDY, CORPUS_KNOWLEDGE_STUDY]
     read: "CONFIDENCE_CURVE_STUDY.md §7.4; CORPUS_DEFINITIONS_STUDY.md §7.4; CORPUS_KNOWLEDGE_STUDY.md §7.5"
-    next: "Put the declared modes (balanced, sure) into `continue` and the guarded predictor with a label on every answer, under a frozen-path comparison; then a grade that predicts agreement."
+    next: "The declared modes are on the answering path (12 December 2026): `continue_text` and `predict` take `plain`, `balanced` or `sure`, every outcome carries a label naming the mode and the guard, and `corpus-ask --mode` reaches them; CONFIDENCE_CURVE_STUDY §8 reads 6 of 6 marks (balanced 32.3% at 42.7%, sure 58.5% at 7.7%, the position table the same to the position, the frozen path traced) and the next step is the one §7.4 still names: a definition grade that predicts agreement rather than describing it."
 
   - id: friction-four
     marker: "4"

@@ -4,17 +4,20 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 31 October 2026 (study_manifest --sync).
+# Last altered 12 December 2026 (study_manifest --sync).
 
 controls: []
-deciding_figure: '6 of 8 marks; balanced guard `(1, 1/5)`: 33.7% at 42.4% held out (31.7% at 37.3% calibrated);
-  sure guard `(2, 2/3)`: 62.0% at 7.3% held out, 2.95 times the unguarded 21.0%; candidate top three:
-  32.7% hit at 98.4%; C1 and C3 missed.'
+deciding_figure: '5 of 6 path marks (P2 missed): the path answers 12,473 of 29,193 positions at 32.3%
+  under balanced and 2,235 at 58.5% under sure, 29,193 of 29,193 labelled, plain 20.2% at 86.1%, and the
+  table on the same positions identical; the frozen path keeps 11 of 11 statuses and 4 of 11 texts. §4''s
+  marks stand at 6 of 8 (C1 and C3 missed in October), re-taken 7 of 8 on 12 December 2026.'
 directives: []
 evidence: []
 faculty: unknown
 file_refs:
   code:
+  - knowledge/answer.py
+  - knowledge/ask.py
   - knowledge/confidence_curve.py
   - knowledge/glossary.py
   - tools.py
@@ -29,7 +32,7 @@ follow_ups: []
 hand_fields: []
 id: CONFIDENCE_CURVE_STUDY
 junctions: []
-last_altered: 31 October 2026
+last_altered: 12 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -46,24 +49,37 @@ marks:
   - C6
   - D1
   - D2
+  - P1
+  - P2
+  - P3
+  - P4
+  - P5
+  - P6
   met:
   - C2
+  - C3
   - C4
   - C5
   - C6
   - D1
   - D2
+  - P1
+  - P3
+  - P4
+  - P5
+  - P6
   missed:
   - C1
-  - C3
+  - P2
 perturbations: []
 phase: 168
 predecessors:
 - CORPUS_KNOWLEDGE_STUDY
 question: Can the counted corpus model declare operating points on its precision/coverage curve — a sure
   mode, a balanced mode and a candidate mode — chosen on a calibration fold by rules written before the
-  held-out measurement, and do they hold on held-out text; and can a definition carry a description of
-  its own quality that tells a good one from a weak one?
+  held-out measurement, and do they hold on held-out text; can a definition carry a description of its
+  own quality that tells a good one from a weak one; and, once declared, do the two modes answer through
+  the path the GLM actually takes, with a label on every outcome, under a frozen-path comparison?
 recomputed_by: '`glm_universal.knowledge.confidence_curve.confidence_curve_report`'
 related: []
 reversibility:
@@ -88,6 +104,8 @@ sections:
   heading: 6. What is not claimed
 - anchor: 7-what-came-out
   heading: 7. What came out
+- anchor: 8-the-modes-on-the-answering-path-declared-12-december-2026
+  heading: 8. The modes on the answering path, declared (12 December 2026)
 - anchor: in-one-paragraph
   heading: In one paragraph
 status: closed
@@ -96,10 +114,11 @@ superseded_by: ''
 supersedes: []
 title: The corpus confidence curve, declared — three operating modes chosen before they are measured,
   and definitions that say how good they are
-verdict: Partly. The balanced mode chosen on the calibration fold meets the bar Phase 154 missed on held-out
-  text — 33.7% precision, 1.6 times the unguarded accuracy, at 42.4% coverage — and the order control
-  falls to 3.3% under the same guard. The sure mode holds 62.0% precision at 7.3% coverage but misses
-  its declared three-times bar narrowly, and the balanced mode's coverage moved by just over the declared
-  tolerance between folds. Strong definitions agree with the held-out gloss only slightly more often than
-  weak ones (4 of 15 against 2 of 8).
+verdict: 'Partly, and the modes answer now. On 29,193 sampled held-out positions the balanced mode holds
+  32.3% precision at 42.7% coverage and the sure mode 58.5% at 7.7%, every one of them labelled, and the
+  position table finds the same figures to the position — so five of the six marks of §8 hold. The sixth
+  is missed: the round writes its own prose into the corpus the answers count, so seven of the eleven
+  recorded answers move, and a frozen path cannot be held still that way. The original curve still misses
+  C1 (the balanced coverage moved 3.0 points between folds); re-taken on this tree its marks are 7 of
+  8, with C3 met at 3.07 times the held-out unguarded accuracy.'
 wobble_deps: []

@@ -363,9 +363,10 @@ def _traced(base: Mapping[str, Any]) -> Dict[str, Any]:
     added, not to the reading."""
     from . import ask as kask
     knowledge = mdl.load()
-    name = BASELINE_PATH.name
-    others = [d for d in knowledge.documents if not d.path.endswith(name)]
-    without = mdl.build(others, digest=f"the corpus without {name}")
+    names = (BASELINE_PATH.name, DATA_PATH.name)
+    others = [d for d in knowledge.documents
+              if not any(d.path.endswith(name) for name in names)]
+    without = mdl.build(others, digest=f"the corpus without {' and '.join(names)}")
     same_status = same_text = 0
     still: List[str] = []
     for question in sorted(base):
@@ -378,7 +379,7 @@ def _traced(base: Mapping[str, Any]) -> Dict[str, Any]:
             same_text += 1
         else:
             still.append(question)
-    return {"without": name, "documents": len(others),
+    return {"without": " and ".join(names), "documents": len(others),
             "same_status": same_status, "same_text": same_text,
             "questions": len(base), "still": still}
 

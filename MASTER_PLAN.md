@@ -187,6 +187,45 @@ as everything else: only the open phase is state.
 
 ---
 
+## Phase 207 — the confidence modes on the answering path
+
+Phase 168 declared three operating modes of the counted predictor and wired
+none: §6 said the wiring "would change pinned answers and needs a frozen-path
+comparison". This round takes the first line of §7.4 — the two declared modes,
+balanced and sure, put into the readings the GLM takes — with the pass marks of
+`CONFIDENCE_CURVE_STUDY` §8 declared before the measurement.
+
+* **The wiring.** `knowledge/answer.py`'s `continue_text` and `predict` take a
+  `mode`: `plain` (the reading as it was), `balanced` (guard `(1, 1/5)`) or
+  `sure` (guard `(2, 2/3)`), from one definition, `confidence_curve.MODE_GUARDS`.
+  Under a declared mode the deciding context must be the two-token one and must
+  pass the guard; every answer and every refusal carries a label naming the mode
+  and the guard, and a refusal says what the guard refused. `corpus-ask --mode`
+  reaches it from the command line. Plain is byte-identical: the mode is a
+  keyword whose default is `plain`.
+* **The path reading.** One step per 25th interior position of the held-out fold
+  whose two-token context is two real words — 29,193 positions — handed to
+  `predict`, and the first 200 of those prefixes handed to `continue_text`. The
+  same positions are read by the position table of §2, so the two routes can be
+  compared figure for figure.
+* **What came out.** **5 of 6 marks.** Balanced answers 12,473 of 29,193 at
+  32.3% precision and sure 2,235 at 58.5%; every one of the 29,193 positions is
+  labelled under either mode, and plain answers 86.1% at 20.2%. The path and the
+  table agree to the position (P6). **P2 is missed**: the frozen path keeps 11 of
+  11 statuses and 4 of 11 texts, and with the round's two machine records left
+  out still only 6 of 11 — the prose this round writes is corpus text the answers
+  count, so a frozen path cannot be held still that way. §8.4 names the repair: a
+  corpus frozen by digest rather than a tree the round is writing to.
+* **The take re-reads §4's marks on this tree at 7 of 8**, C3 met (59.3% is 3.07
+  times the unguarded 19.3%) and C1 still missed.
+* **The record.** `CONFIDENCE_CURVE_STUDY` §8 (declaration and result) and §8.4
+  (what is left); the stored take in `knowledge/_data/confidence_curve.json`
+  (digest-guarded, about eight minutes plus three for the trace); the frozen
+  path's baseline in `knowledge/_data/confidence_curve_path_baseline.json`; 8
+  new tests in `tests/test_confidence_curve.py`.
+
+---
+
 ## Phase 206 — the source index: where a name is written
 
 The roadmap's P6 asked for a program-text register and for its addressing to be

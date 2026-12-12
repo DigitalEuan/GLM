@@ -2,11 +2,11 @@
 
 ## Tier 0 — the coarse read
 
-**Question.** Can the counted corpus model declare operating points on its precision/coverage curve — a sure mode, a balanced mode and a candidate mode — chosen on a calibration fold by rules written before the held-out measurement, and do they hold on held-out text; and can a definition carry a description of its own quality that tells a good one from a weak one?
+**Question.** Can the counted corpus model declare operating points on its precision/coverage curve — a sure mode, a balanced mode and a candidate mode — chosen on a calibration fold by rules written before the held-out measurement, and do they hold on held-out text; can a definition carry a description of its own quality that tells a good one from a weak one; and, once declared, do the two modes answer through the path the GLM actually takes, with a label on every outcome, under a frozen-path comparison?
 
-**Verdict.** Partly. The balanced mode chosen on the calibration fold meets the bar Phase 154 missed on held-out text — 33.7% precision, 1.6 times the unguarded accuracy, at 42.4% coverage — and the order control falls to 3.3% under the same guard. The sure mode holds 62.0% precision at 7.3% coverage but misses its declared three-times bar narrowly, and the balanced mode's coverage moved by just over the declared tolerance between folds. Strong definitions agree with the held-out gloss only slightly more often than weak ones (4 of 15 against 2 of 8).
+**Verdict.** Partly, and the modes answer now. On 29,193 sampled held-out positions the balanced mode holds 32.3% precision at 42.7% coverage and the sure mode 58.5% at 7.7%, every one of them labelled, and the position table finds the same figures to the position — so five of the six marks of §8 hold. The sixth is missed: the round writes its own prose into the corpus the answers count, so seven of the eleven recorded answers move, and a frozen path cannot be held still that way. The original curve still misses C1 (the balanced coverage moved 3.0 points between folds); re-taken on this tree its marks are 7 of 8, with C3 met at 3.07 times the held-out unguarded accuracy.
 
-**Deciding figure.** 6 of 8 marks; balanced guard `(1, 1/5)`: 33.7% at 42.4% held out (31.7% at 37.3% calibrated); sure guard `(2, 2/3)`: 62.0% at 7.3% held out, 2.95 times the unguarded 21.0%; candidate top three: 32.7% hit at 98.4%; C1 and C3 missed.
+**Deciding figure.** 5 of 6 path marks (P2 missed): the path answers 12,473 of 29,193 positions at 32.3% under balanced and 2,235 at 58.5% under sure, 29,193 of 29,193 labelled, plain 20.2% at 86.1%, and the table on the same positions identical; the frozen path keeps 11 of 11 statuses and 4 of 11 texts. §4's marks stand at 6 of 8 (C1 and C3 missed in October), re-taken 7 of 8 on 12 December 2026.
 
 **Recomputed by.** `glm_universal.knowledge.confidence_curve.confidence_curve_report`
 
@@ -265,10 +265,90 @@ frozen-path comparison §6 asked for.
 
 ### 8.3 What came out
 
-*(measured after this section was committed)*
+`PYTHONPATH=src python3 -m glm_universal.tools confidence-curve --write`
+(stored in `knowledge/_data/confidence_curve.json`, digest-guarded; the run
+takes about eight minutes, and the frozen path's trace about three more). The
+corpus read had 6,032 documents in the five folds (1,170, 1,212, 1,221, 1,204,
+1,225); the held-out fold carries 855,937 positions and its unguarded accuracy
+is 19.3%.
+
+| mark | result | met |
+|---|---|---|
+| **P1** | 29,193 of 29,193 positions labelled under each declared mode; 200 of 200 `continue` prefixes labelled; plain labelled none | met |
+| **P2** | 11 of 11 the same status; **4 of 11 the same text**; with this round's two machine records left out, 6 of 11, and five still moved: `address of seven`, `context of gears`, `continue a digest addresses`, `predict a digest`, `spread of widget frame` | **missed** |
+| **P3** | precision sure 58.5% > balanced 32.3% > plain 20.2%; coverage 7.7% < 42.7% | met |
+| **P4** | balanced 32.3% at 42.7% | met |
+| **P5** | sure 58.5% | met |
+| **P6** | balanced 32.3% at 42.7% by the path and by the table; sure 58.5% at 7.7% by both | met |
+
+**5 of 6 marks.** P2 is kept as a miss.
+
+**The modes answer where the study said they would, and refuse where they
+said they would.** `corpus-ask --mode balanced "predict a digest"` answers
+`of`, 60 of 230, with `[mode: balanced, guard (1, 1/5), 60 of 230]`; the same
+request under `sure` refuses, naming the guard: *"mode sure: the guard
+(2, 2/3) refuses -- 'a digest' was seen 230 times and 'of' holds 60 of them,
+not more than 2/3"*. `corpus-ask --mode sure "continue a digest addresses"`
+keeps one token and stops at the second with the same reason, and its answer
+carries `[mode: sure, guard (2, 2/3), 1 step(s)]`. Plain answers as it did
+before this round.
+
+**The path and the table agree to the last figure.** On the 29,193 sampled
+positions the guard applied by `predict` finds exactly what the position table
+finds: balanced 32.3% at 42.7%, sure 58.5% at 7.7%, to the position (P6). The
+wiring adds the label and the refusal; it does not change the rule. The plain
+reading answers 86.1% of the sample at 20.2%, which is the wider and weaker
+side of the curve as §2 described it.
+
+**The labels cost little.** On the multi-token path the balanced guard answers
+62 of the 200 sampled prefixes (31%) and the sure guard 9 (4.5%), each labelled;
+the rest stop and say which guard stopped them. A label is a dict on the
+answer (`{"mode": ..., "guard": "(2, 2/3)"}`) and one clause in the text.
+
+**The frozen path moves, and the mark is missed.** Seven of the eleven texts
+differ from the baseline taken a few commits earlier, and every difference is
+the corpus's own growth rather than the reading: `spread of widget frame`
+counts eight sentences where it counted one, `define zyxwv` ten where it
+counted seven, and `address of seven` moves two coordinates because the
+positional counts the address is built from moved with them. This round writes
+its own record into the tree — the baseline, the stored take, this section —
+and the corpus counts those words. Leaving the two machine records out of the
+corpus recovers two more texts (6 of 11) but not the rest, because the prose of
+this study is corpus text too.
+
+That is a real finding, not a defect of the wiring: **a frozen path cannot be
+held still across a round that writes words about the questions it asks.**
+The status never moves (11 of 11), and the reading never moves (plain's answer
+is the same rule and the same grammar), but the figures an answer quotes are
+counts of a corpus that grew. The repair is named in §8.4 rather than claimed.
+
+**The take re-reads §7's marks on this tree: 7 of 8.** The guards are the same
+two `(2, 2/3)` and `(1, 1/5)`; the held-out figures are 59.3% at 7.0% (sure)
+and 32.2% at 40.5% (balanced). **C3 is met now** — 59.3% is 3.07 times the
+held-out unguarded 19.3%, where October measured 2.95 against 21.0%. **C1 is
+still missed**: the balanced coverage moved 3.0 points between folds on this
+corpus, and the sure precision 5.2 points. §7.1 keeps the October reading;
+this paragraph is the take of 12 December 2026, and the two differ because the
+corpus does.
+
+### 8.4 What is left
+
+* **A frozen path that can be held still** (P2): the questions re-asked on a
+  corpus frozen by digest — the counted documents stored once and read from
+  the store — rather than on a tree the same round is writing to. The
+  comparison as it stands costs three minutes and cannot close.
+* The rest of §7.4, unchanged: a calibration fold whose model is trained on as
+  many documents as the held-out model's; the sure bar as an absolute
+  precision (§8.2's P5 already states one, at 55%); and a definition grade
+  that predicts agreement. The modes are no longer on that list — they answer
+  now.
+* The quality description still is not printed by `corpus-ask`; it is computed
+  beside the answer and read by the stored take.
 
 ## In one paragraph
 
 Partly. The balanced mode chosen on the calibration fold meets the bar Phase 154 missed on held-out text — 33.7% precision, 1.6 times the unguarded accuracy, at 42.4% coverage — and the order control falls to 3.3% under the same guard. The sure mode holds 62.0% precision at 7.3% coverage but misses its declared three-times bar narrowly, and the balanced mode's coverage moved by just over the declared tolerance between folds. Strong definitions agree with the held-out gloss only slightly more often than weak ones (4 of 15 against 2 of 8).
 
 The figures: 6 of 8 marks; balanced guard `(1, 1/5)`: 33.7% at 42.4% held out (31.7% at 37.3% calibrated); sure guard `(2, 2/3)`: 62.0% at 7.3% held out, 2.95 times the unguarded 21.0%; candidate top three: 32.7% hit at 98.4%; C1 and C3 missed.
+
+§8 then put the two declared modes on the answering path (12 December 2026): `continue_text` and `predict` take `plain`, `balanced` or `sure`, every outcome carries a label naming the mode and the guard, and `corpus-ask --mode` reaches them, with plain unchanged. On 29,193 sampled held-out positions the path finds what the position table finds — balanced 32.3% at 42.7%, sure 58.5% at 7.7%, every outcome labelled — so **5 of 6** marks hold. **P2 is missed**: the frozen path keeps 11 of 11 statuses but only 4 of 11 texts, because the round's own prose is corpus text and the answers count it. The re-take of §4's marks on the same tree is 7 of 8, C3 met.
