@@ -1,5 +1,36 @@
 # Whiteboard — the round in progress
 
+## One walk per reading, the own point, and the item's paths on real files (12 December 2026)
+
+**The answer costs one walk** (studies/RGB_STUDY.md §16): `read` is given the
+walk `locate` made, and a test counts the calls (exactly one for
+`corpus address of seven`).
+
+**The word's own point is settled.** A cutoff above zero leaves it out; a cutoff
+of zero puts it in, and the word is counted on the listed side too, so both
+sides count the same words. **8,658 of 19,471 words (44.5%) have a cutoff of
+zero** — nearly half the book shares its point with at least ten other words.
+
+**The census, re-taken** (book 9,691 addresses in 3,348 cells): `no_tie` 6,225 ·
+`shared_point` 10,781 · `shell` 920 · `cross_over` 1,545; V1 0 mismatches on 204
+words, V2 0 failures, V3 the types sum to 19,471. The counts moved from §14
+because the corpus is the tree's own documents.
+
+**The item's audio and puzzle paths ran on real files.** A real 48 kHz stereo
+PCM16 WAV (7,442,284 bytes) and the elf item's `puzzles.csv` (1,000 rows):
+step 42 exit 0 with 14 of 14 exact re-plays and 14 of 14 rejections, step 41
+exit 0 with both mappings inverting. On the audio the delta view recalls more
+(73,725 against 69,473 of 75,000 at 7/8) and costs less (746,944 against
+1,315,936 bytes). On the puzzles the perspective reads nothing: a row of about
+36 values leaves about four transitions per block.
+
+**A name that is not one file.** `submission.csv` is in the squares item and in
+the elf item; the puzzle table step 41 wants is `hiding_in_floats/elf/puzzles.csv`.
+
+*Last altered 12 December 2026 (Phase 216: one walk per reading, the own-point
+rule, and the audio and puzzle paths on real files).*
+
+
 ## A spatially oriented read, and the ties measured (12 December 2026)
 
 **The read now says where the answer stands** (studies/RGB_STUDY.md §14): the

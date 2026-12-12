@@ -19,6 +19,9 @@ studies/CORPUS_KNOWLEDGE_STUDY.md §6) was lost in the October 2026
 reorganisation; rebuilt from studies/CORPUS_KNOWLEDGE_STUDY.md (§§1, 3, 3a,
 5, 7), studies/CORPUS_DEFINITIONS_STUDY.md (§§2.1, 2.3) and the
 reconstructed modules.*
+
+*Last altered 12 December 2026 (Phase 216: the address answer costs one walk,
+and the tie it names is recounted in column 3 -- `studies/RGB_STUDY.md` §16).*
 """
 from __future__ import annotations
 
@@ -455,6 +458,27 @@ class TestAsk(unittest.TestCase):
                 got = kask.ask(request)
                 self.assertTrue(got["ok"], request)
                 self.assertEqual(kask.recheck(request), got["expected"], request)
+
+    def test_the_address_answer_is_one_walk(self):
+        """Phase 216: the reading is given the walk ``locate`` made (§16)."""
+        from glm_universal.knowledge import word_address as wa
+        from glm_universal.reasoning import spatial_read as sr
+        saved = wa.nearest_certified
+        calls = []
+
+        def counted(*args, **kwargs):
+            calls.append(args[0])
+            return saved(*args, **kwargs)
+
+        wa.nearest_certified = counted
+        try:
+            with _SyntheticLoad():
+                got = kask.ask("corpus address of seven")
+        finally:
+            wa.nearest_certified = saved
+        self.assertTrue(got["ok"])
+        self.assertEqual(calls, ["seven"])
+        self.assertIn(got["expected"]["tie"], sr.TIE_TYPES)
 
     def test_recheck_refusals(self):
         with _SyntheticLoad():

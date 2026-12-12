@@ -54,6 +54,10 @@ original answers stored in reasoning/_data/evidence_model_study.json (the
 answer shapes are theirs), the runtime's ``_solve_corpus`` and
 ``_body_corpus``, and the ``corpus-ask`` handler of tools.py.*
 
+*Last altered 12 December 2026 (Phase 216: ``address of X`` costs one walk and
+names the tie, and column 3 recounts the tie by a full scan --
+`studies/RGB_STUDY.md` §16).*
+
 *Last altered 12 December 2026 (Phase 215: ``address of X`` says where the answer
 stands -- the place of the point, the bearing to the nearest word and the end of
 the list -- `studies/RGB_STUDY.md` §14).*
@@ -290,11 +294,21 @@ def _ask_predict(reading, subject, scale, knowledge,
 
 def _ask_address(reading, subject, scale, knowledge) -> Dict[str, Any]:
     from . import word_address as wa
+    from ..reasoning import spatial_read as lead
     toks = ans.tokens_of(subject)
     if len(toks) != 1:
         return _refused(reading, f"a lattice address is for one word, and "
                                  f"{subject!r} is {len(toks)} tokens")
-    got = wa.locate(toks[0], knowledge, scheme="positional")
+    #  The book is cut once and the word is walked once: the reading is handed
+    #  the walk ``locate`` already made (§16).
+    book = wa.address_book(knowledge, "positional")
+    if toks[0] not in book["addresses"]:
+        return _refused(reading, wa.locate(toks[0], knowledge,
+                                           scheme="positional")["refusal"])
+    index = wa._index(book["addresses"], knowledge.model.unigram)
+    _distinct, bucket = wa.bucketed(index)
+    got = wa.locate(toks[0], knowledge, scheme="positional", index=index,
+                    bucket=bucket)
     if not got.get("ok"):
         return _refused(reading, got["refusal"])
     company = ", ".join(f"'{name}' {value}" for name, value in got["coordinates"].items()
@@ -315,17 +329,16 @@ def _ask_address(reading, subject, scale, knowledge) -> Dict[str, Any]:
                               f"distance (bound {c['bound']})",
     }.get(c["state"], c["state"])
     vector = tuple(got["coordinates"].values())
-    book = wa.address_book(knowledge, "positional")
     #  Phase 215: the read says where the answer stands -- the place of the
     #  point in the space, the bearing to the nearest word, and what the end
-    #  of the list is (studies/RGB_STUDY.md §14).
-    from ..reasoning import spatial_read as lead
+    #  of the list is (studies/RGB_STUDY.md §14).  Phase 216 gives it the walk
+    #  ``locate`` made, so the answer costs one walk.
     names = wa.coordinate_names(book["anchors"], "positional")
-    index = wa._index(book["addresses"], knowledge.model.unigram)
-    _distinct, bucket = wa.bucketed(index)
     reading = lead.read(got["word"], book["addresses"], index, bucket, names,
                         wa.CENTRE,
-                        vectors={got["word"]: tuple(got["coordinates"].values())})
+                        vectors={got["word"]: tuple(got["coordinates"].values())},
+                        walk=dict(got["certificate"],
+                                  neighbours=got["neighbours"]))
     text = (f"{got['word']!r} sits at the Leech point {point} (read back exactly: "
             f"{got['readback']}), from its positional company {company}. Its nearest "
             f"words on the lattice (squared distance): {near}. "
@@ -335,7 +348,9 @@ def _ask_address(reading, subject, scale, knowledge) -> Dict[str, Any]:
                 "coordinates": _join(vector), "address": _join(point),
                 "readback": str(got["readback"]),
                 "certificate": c["state"], "compared": str(c["compared"]),
-                "bound": str(c["bound"])}
+                "bound": str(c["bound"]),
+                "tie": reading["tie"]["tie"],
+                "points": str(reading["tie"]["points"])}
     return {"ok": True, "reading": reading, "answer": text, "expected": expected,
             "witness": (f"coordinates={_join(vector)}",)}
 
@@ -624,11 +639,31 @@ def _recheck_address(subject: str, knowledge: mdl.Knowledge) -> Dict[str, str]:
     #  Phase 212 added the keys to ``expected``, which left that round's claim
     #  unchecked; the recount closes it.
     if word in book["addresses"]:
+        from ..reasoning import spatial_read as lead
         index = wa._index(book["addresses"], knowledge.model.unigram)
         certified = wa.nearest_certified(word, book["addresses"], index)
         out["certificate"] = certified["state"]
         out["compared"] = str(certified["compared"])
         out["bound"] = str(certified["bound"])
+        #  Phase 216: the tie the answer names is recounted as well, and its
+        #  point set comes from a full scan of the book's distinct points, not
+        #  from the cut that found it (§16).
+        here = tuple(book["addresses"][word])
+        neighbours = certified["neighbours"]
+        cutoff = neighbours[-1][1] if neighbours else None
+        tied = ()
+        listed = 0
+        if cutoff is not None:
+            tied = tuple(sorted({tuple(point)
+                                 for point in book["addresses"].values()
+                                 if la.squared_distance(here, point) == cutoff}))
+            listed = sum(1 for _w, distance in neighbours
+                         if distance == cutoff)
+            if cutoff == 0:
+                listed += 1
+        kind = lead.tie_type(tied, cutoff, listed)
+        out["tie"] = kind["tie"]
+        out["points"] = str(kind["points"])
     return out
 
 

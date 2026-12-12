@@ -16,6 +16,10 @@ the exact lift as a :class:`~fractions.Fraction`.  A word against itself is 12.
 Nothing samples and nothing is a float; the control permutation is the
 project's deterministic null model.
 
+*Last altered 12 December 2026 (Phase 216: :func:`locate` takes a cut and an
+index it is given, so one reading walks the book once -- `studies/RGB_STUDY.md`
+§16).*
+
 *Last altered 12 December 2026 (Phase 215: :func:`coordinate_names` -- the
 coordinate names are one definition, read by the spatially oriented reading of
 `studies/RGB_STUDY.md` §14 as well).*
@@ -280,7 +284,14 @@ def control_addresses(book: Dict[str, object]) -> Dict[str, Vector]:
 # ---------------------------------------------------------------------------
 
 def locate(word: str, knowledge: Optional[mdl.Knowledge] = None,
-           scheme: str = "window") -> Dict[str, object]:
+           scheme: str = "window", index=None,
+           bucket=None) -> Dict[str, object]:
+    """One word: its coordinates, its address and its certified nearest list.
+
+    ``index`` and ``bucket`` let a caller that already cut the book pass its
+    cut in, so a reading is not asked to cut the book again (D21: the cut is
+    :func:`bucketed`'s, never a second one here).
+    """
     knowledge = mdl.load() if knowledge is None else knowledge
     book = address_book(knowledge, scheme)
     word = word.strip().lower()
@@ -290,10 +301,11 @@ def locate(word: str, knowledge: Optional[mdl.Knowledge] = None,
             f"the corpus never uses {word!r}" if not seen else
             f"{word!r} occurs {seen} times, too little company for a context "
             f"set, so it has no coordinates")}
-    index = _index(book["addresses"], knowledge.model.unigram)
+    if index is None:
+        index = _index(book["addresses"], knowledge.model.unigram)
     v = book["vectors"][word]
     names = coordinate_names(book["anchors"], scheme)
-    certified = nearest_certified(word, book["addresses"], index)
+    certified = nearest_certified(word, book["addresses"], index, bucket=bucket)
     return {"ok": True, "word": word, "scheme": scheme, "address": book["addresses"][word],
             "coordinates": dict(zip(names, v)),
             "readback": tuple(la.describe_address(book["addresses"][word])["recovered"]) == v,

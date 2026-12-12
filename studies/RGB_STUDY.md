@@ -380,10 +380,121 @@ output written outside the tree.
 * **The certificate on real data.** 11,172 RGB queries, **11,172 certified**
   and 0 exhaustive, at a maximum shell radius of 13. That is the item's own
   bound doing on one image what §12-§14 do on the address book.
-* **What is still open.** The audio and puzzle paths of steps 41-42 want an
-  uncompressed PCM16 WAV and the item's `puzzles.csv` (`starting_values`,
-  `targets`). The squares submission CSV is real data in the tree, but its
-  schema is `id,n,square_id,x,y,angle`, so it is not that file.
+* **What was still open after that run.** The audio and puzzle paths of steps
+  41-42 want an uncompressed PCM16 WAV and a puzzle table with `starting_values`
+  and `targets`. §16 takes both, on real files.
+* **A name that is not one file.** The squares submission CSV is real data in
+  the tree, but its schema is `id,n,square_id,x,y,angle`, so it is not the
+  puzzle file. A file named `submission.csv` also sits in the elf item
+  (`source_material/ToDo/hiding_in_floats/elf/`), where it holds 1,000 programs
+  and its `1_submission.csv` holds the 196,967 instructions the elf study
+  counts. So the name `submission.csv` names more than one item's file, and the
+  squares one must be named by its folder. The puzzle table the item's step 41
+  reads is `hiding_in_floats/elf/puzzles.csv`, whose columns are exactly
+  `starting_values` and `targets`.
+
+*Last altered 12 December 2026 (Phase 216: §15 names the puzzle table and the
+ambiguity of the name `submission.csv`; §16 follows).*
+
+## 16. One walk per reading, the word's own point, and the audio path on real data (12 December 2026)
+
+After §14 three things were still loose: the answer walked the book twice, the
+own-point rule at a cutoff of zero was unstated, and the item's audio and puzzle
+paths had never run on real files. This round closes all three.
+
+**1. One reading, one walk.** `address of seven` cut the book, walked it inside
+`word_address.locate`, then cut and walked it again inside
+`spatial_read.read`. Now `locate` takes the index and the cell cut it is given,
+and `read` takes the walk `nearest_certified` returned (`walk=`), so the answer
+costs one cut and one walk. A test counts the calls:
+`test_the_address_answer_is_one_walk` patches `nearest_certified`, asks
+`corpus address of seven`, and sees exactly one call.
+
+**2. Does the word's own point count at distance zero?** Stated now, in one
+rule: at a cutoff above zero the word's own point stands at distance zero and
+is *not* in the tie set; at a cutoff of zero other words stand on the word's own
+point, so that point *is* in the set, and the word itself is counted on the
+listed side too. One point, every name on it, and both sides of
+`listed > points` count the same words. The rule changes no type of §14 (a
+zero cutoff already reads `shared_point`), and it is measured: **8,658 of the
+19,471 words (44.5%) have a cutoff of zero**, so nearly half the book stands on
+a point that at least ten other words stand on. The zero cutoff is not a corner
+case here; it is the common case, and it is what the name ties of §14 are.
+
+**3. The measurement, taken again (12 December 2026).** Cell width 4, 10
+nearest, book of 9,691 addresses in 3,348 cells. V1: 204 words by full scan,
+**0 mismatches**. V2: **0 geometry failures**. V3: the four types sum to 19,471.
+
+| tie type | words | share |
+|---|---|---|
+| `no_tie` | 6,225 | 32.0% |
+| `shared_point` | 10,781 | 55.4% |
+| `shell` | 920 | 4.7% |
+| `cross_over` | 1,545 | 7.9% |
+
+`certified_complete` 10,820, `certified_tie_complete` 8,651,
+`exact_exhaustive` 0; 1,189 of the 10,820 `certified_complete` words (11.0%)
+hold a real tie at their cutoff, 731 of them a cross-over. **The counts moved
+from §14** (19,377 words, 9,657 addresses) because the corpus is the documents
+of the tree: §15's prose is in the book that was measured. This section's own
+prose is not: a take is of the corpus as it stood when it was taken, and
+`tools spatial-read --write` takes it again.
+
+**4. The audio path, on a real PCM16 WAV.** The item's steps 41 and 42 read a
+real stereo 48 kHz 16-bit recording (`https://www.kozco.com/tech/LRMonoPhase4.wav`,
+7,442,284 bytes, source sha256 `d3fbaf013c2aa45e…`, first 300,000 frames used,
+raw PCM sha256 `525c0fac23cb5d70…`), with nothing written into `source_material/`.
+
+* **Step 42, the persisted replay.** Exit **0**, `all_checks_pass: true`:
+  **14 of 14 views** round-trip exactly (7 checkpoints × 2 perspectives),
+  **14 of 14** reject a tampered model hash, a truncated payload, the wrong
+  perspective, the wrong orientation and the wrong position axis. 13.2 s, peak
+  RSS 84,596 KiB.
+* **Step 41, the two read perspectives.** Exit **0**, `all_checks_pass: true`,
+  both mappings invert exactly.
+* **What the perspectives show on this recording.** The delta view recalls more
+  than the absolute view at every checkpoint, and it is smaller:
+
+  | checkpoint | absolute hits / 75,000 | delta hits / 75,000 | absolute payload | delta payload |
+  |---|---|---|---|---|
+  | 1/8 | 38,252 (51.0%) | **42,236 (56.3%)** | 157,922 B | **149,954 B** |
+  | 7/8 | 69,473 (92.6%) | **73,725 (98.3%)** | 95,480 B | **86,976 B** |
+
+  With the frozen model counted, the block at 7/8 is 1,315,936 bytes for the
+  absolute view and 746,944 for the delta view against 225,000 raw address
+  bytes. So on this recording the temporal-delta perspective does **not** lose;
+  it wins on both counts. The item's own caution still governs the reading: a
+  relation gain belongs to the declared representation, and this is one
+  recording, not a claim about audio.
+
+**5. The puzzle path, on real puzzles.** The item's puzzle table is
+`source_material/ToDo/hiding_in_floats/elf/puzzles.csv` (1,000 rows, columns
+`starting_values`, `targets`; source sha256 `b0c70d849eca…`, 27,554 distinct
+values). Both mappings invert exactly **and the perspective reads nothing**: at
+checkpoint 1/8 the ordinal view has **0** relation hits, **0** contexts and
+**0** global hits of 3,786 transitions, and the row-local gap view has **0**
+relation hits, 73 contexts and 39 global hits. A row holds 4 starting values
+and about 32 targets, so 8 checkpoints leave about 4 transitions per block: the
+ladder of the item's step 41 is built for a long stream, and a puzzle row is
+not one. That is a fact about the item's own perspective, not about the elf
+puzzles: read as a stream of rows the mapping would be measurable, and step 41
+does not read it that way.
+
+**6. A file name that names two items.** `submission.csv` sits in the squares
+item (500,500 rows of `id,n,square_id,x,y,angle`) and in the elf item (1,000
+programs; its `1_submission.csv` holds the 196,967 instructions the elf study
+counts). So a CSV called `submission.csv` may be the elf study's file, and the
+squares one must be named by its folder. Neither is the puzzle table step 41
+wants; `hiding_in_floats/elf/puzzles.csv` is.
+
+**What this does not say.** The one-walk change is a cost change; it does not
+say the reading was wrong before. The zero-cutoff rule makes the side counts
+comparable; it does not say which name on a shared point is the better answer.
+The audio figures are one recording, and the puzzle figures say the item's
+transition ladder does not fit a puzzle row, not that the perspective is wrong.
+
+*Last altered 12 December 2026 (Phase 216: §16 -- one walk per reading, the
+own-point rule, and the audio and puzzle paths on real files).*
 
 ## 14. Where the answer stands: a spatially oriented read, and the ties measured (declared 12 December 2026)
 

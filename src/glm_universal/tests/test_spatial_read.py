@@ -5,6 +5,10 @@ Fast and synthetic: the address book is hand-made, so no corpus is loaded and
 nothing is cached.
 
 *Created 12 December 2026 (the spatially oriented read round).*
+
+*Last altered 12 December 2026 (Phase 216: the word's own point at a cutoff of
+zero, and a reading that takes a given walk).*
+
 """
 from __future__ import annotations
 
@@ -72,6 +76,24 @@ class TestTheTie(unittest.TestCase):
         self.assertEqual(len(sr.TIE_TYPES), 4)
         self.assertEqual(sr.TIE_TYPES[-1], "cross_over")
 
+    def test_a_word_on_a_shared_point_counts_itself_once(self):
+        # Four words on one point, k = 2, so the cutoff is zero and the word's
+        # own point is at it.  One point, three names: the word is one of them
+        # (§16).
+        got = _read({"a": _at([0]), "b": _at([0]), "c": _at([0]),
+                     "d": _at([0]), "e": _at([50])}, "a", k=2)
+        self.assertEqual(got["cutoff"], 0)
+        self.assertEqual(got["tie"]["points"], 1)
+        self.assertEqual(got["tie"]["listed"], 3)
+        self.assertEqual(got["tie"]["tie"], "shared_point")
+
+    def test_the_word_itself_is_never_a_place_of_its_own(self):
+        # A cutoff above zero leaves the word's own point out of the set.
+        got = _read({"a": _at([0]), "b": _at([10])}, "a", k=1)
+        self.assertGreater(got["cutoff"], 0)
+        self.assertEqual(got["tie"]["points"], 1)
+        self.assertEqual(got["tie"]["listed"], 1)
+
 
 class TestThePlace(unittest.TestCase):
 
@@ -118,6 +140,30 @@ class TestTheTieSet(unittest.TestCase):
             scan = tuple(sorted(i for i, point in enumerate(bucket.points)
                                 if sr.la.squared_distance(here, point) == distance))
             self.assertEqual(found, scan)
+
+
+class TestTheWalk(unittest.TestCase):
+
+    def test_a_given_walk_is_not_taken_again(self):
+        points = {"a": _at([0]), "b": _at([10]), "c": _at([20])}
+        addresses, index = _book(points)
+        _distinct, bucket = wa.bucketed(index, cell=4)
+        walk = wa.nearest_certified("a", addresses, index, 2, bucket)
+        saved = wa.nearest_certified
+        calls = []
+
+        def counted(*args, **kwargs):
+            calls.append(args[0])
+            return saved(*args, **kwargs)
+
+        wa.nearest_certified = counted
+        try:
+            got = sr.read("a", addresses, index, bucket, NAMES, MIDDLE, 2,
+                          walk=walk)
+        finally:
+            wa.nearest_certified = saved
+        self.assertEqual(calls, [])
+        self.assertEqual(got["bearing"]["word"], "b")
 
 
 class TestTheRead(unittest.TestCase):

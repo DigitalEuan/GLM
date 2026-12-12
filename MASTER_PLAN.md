@@ -187,6 +187,46 @@ as everything else: only the open phase is state.
 
 ---
 
+## Phase 216 — one walk per reading, the word's own point, and the item's own paths on real files
+
+Phase 215 left three loose ends: the answer walked the book twice, the rule for
+the word's own point at a cutoff of zero was unstated, and the item's audio and
+puzzle paths had never run on real files. This round closes all three. Study:
+[`RGB_STUDY.md`](studies/RGB_STUDY.md) §16.
+
+* **One reading, one walk.** `word_address.locate` takes the index and the
+  cell cut it is given, and `spatial_read.read` takes the walk
+  `nearest_certified` returned, so `address of seven` cuts once and walks once.
+  `test_the_address_answer_is_one_walk` counts the calls: exactly one.
+* **The word's own point, settled.** At a cutoff above zero the word's own
+  point stands at distance zero and is not in the tie set. At a cutoff of zero
+  other words stand on the word's own point, so the point is in the set and the
+  word itself is counted on the listed side too: one point, every name on it.
+  The type of §14 does not change; the two sides of `listed > points` now count
+  the same words.
+* **The common case, measured.** **8,658 of 19,471 words (44.5%) have a cutoff
+  of zero**: nearly half the book stands on a point that at least ten other
+  words stand on. The census is re-taken (book 9,691 addresses in 3,348 cells):
+  `no_tie` 6,225 (32.0%), `shared_point` 10,781 (55.4%), `shell` 920 (4.7%),
+  `cross_over` 1,545 (7.9%); V1 0 mismatches on 204 words by full scan, V2 0
+  geometry failures, V3 the types sum to 19,471.
+* **The audio path, on a real PCM16 WAV.** Steps 41 and 42 of the item's own
+  scripts, on a real stereo 48 kHz 16-bit recording and nothing written into
+  `source_material/`: step 42 exits 0 with `all_checks_pass: true` (14 of 14
+  views exact, 14 of 14 rejections), step 41 exits 0 with both mappings
+  inverting. The temporal-delta view recalls **more** than the absolute view at
+  every checkpoint (73,725 against 69,473 of 75,000 at 7/8) and costs less
+  (746,944 against 1,315,936 bytes with the frozen model counted).
+* **A name that is not one file.** `submission.csv` is a squares file (500,500
+  rows of `id,n,square_id,x,y,angle`) and also an elf file (1,000 programs; its
+  `1_submission.csv` holds the item's 196,967 instructions). The puzzle table
+  the item's step 41 reads is `hiding_in_floats/elf/puzzles.csv`, whose columns
+  are exactly `starting_values` and `targets`; on it both mappings invert and
+  the perspective reads nothing, because a row of about 36 values leaves about
+  four transitions per checkpoint block.
+
+*Last altered 12 December 2026 (Phase 216).*
+
 ## Phase 215 — a spatially oriented read, and the ties measured
 
 §13 proved the lists complete but said nothing about where the words lie, and

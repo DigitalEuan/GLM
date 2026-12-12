@@ -38,6 +38,17 @@ visits the cells whose box bound is at most the distance, so it cannot miss a
 point at that distance, and it does not measure the whole book to find one.
 On a declared sample the set is checked against a full scan.
 
+**One reading, one walk.**  An answer that has already walked the book passes
+its walk in (``read``'s ``walk``), so the reading costs one certified walk and
+not two (§16).
+
+**Does the word's own point count?**  At a cutoff above zero the word's own
+point stands at distance zero and is not in the tie set.  At a cutoff of zero
+the word stands on a point that other words also stand on, so its own point is
+in the set, and the word itself is counted on the listed side as well: one
+point, and every name on it.  The rule keeps both sides of ``listed > points``
+counting the same words.
+
 **Marks, declared before the measurement (D13).**
 
 ``V1``
@@ -64,6 +75,10 @@ nothing is a float.
 
 *Created 12 December 2026 (the spatially oriented read round, from
 studies/RGB_STUDY.md §14).*
+
+*Last altered 12 December 2026 (Phase 216: ``read`` takes the walk it is given,
+so one reading is one walk; the word's own point counts at a cutoff of zero
+and the word counts with it -- `studies/RGB_STUDY.md` §16).*
 """
 from __future__ import annotations
 
@@ -148,7 +163,7 @@ def bearing(query: Sequence[int], point: Sequence[int],
 
 
 def tie_type(tied_points: Sequence[Sequence[int]], cutoff: Optional[int],
-             listed: int) -> Dict[str, Any]:
+             listed: int) -> Dict[str, Any]:  # noqa: D401
     """Which of the four readings the end of the list is (§14).
 
     ``tied_points`` is every point at exactly the cutoff distance,
@@ -160,6 +175,9 @@ def tie_type(tied_points: Sequence[Sequence[int]], cutoff: Optional[int],
     3. more than one point, all within the ball the cutoff draws: ``shell``;
     4. otherwise: ``cross_over``, since the widest pair is farther apart than
        the cutoff.
+
+    ``listed`` counts every word at the cutoff, the word itself included when
+    it stands on its own point at a cutoff of zero (see :func:`read`).
     """
     if cutoff is None:
         return {"tie": "no_tie", "points": 0, "listed": listed, "widest2": 0}
@@ -186,7 +204,8 @@ def tie_type(tied_points: Sequence[Sequence[int]], cutoff: Optional[int],
 def read(word: str, addresses: Dict[str, Sequence[int]],
          index: Dict[Any, List[str]], bucket, names: Sequence[str],
          middle: int, k: Optional[int] = None,
-         vectors: Optional[Dict[str, Sequence[int]]] = None
+         vectors: Optional[Dict[str, Sequence[int]]] = None,
+         walk: Optional[Dict[str, Any]] = None
          ) -> Dict[str, Any]:
     """One word read as a place, a bearing and a tie (§14).
 
@@ -196,10 +215,15 @@ def read(word: str, addresses: Dict[str, Sequence[int]],
     around ``middle``; the bearing and the tie are read on the address, the
     point the nearest list ranks.  Without ``vectors`` the place is read on
     the address as well, which is what a hand-made book can offer.
+
+    ``walk`` is :func:`word_address.nearest_certified`'s result for this word
+    (``neighbours`` and a ``state``).  A caller that has already walked the
+    book passes it in, so one reading costs one walk and not two (§16).
     """
     k = wa.NEIGHBOURS if k is None else k
     here = tuple(addresses[word])
-    got = wa.nearest_certified(word, addresses, index, k, bucket)
+    got = walk if walk is not None else wa.nearest_certified(
+        word, addresses, index, k, bucket)
     neighbours = got["neighbours"]
     #  The cutoff is the last listed distance.  The walk reports none when the
     #  book holds fewer points than it was asked for, and every point was
@@ -211,6 +235,12 @@ def read(word: str, addresses: Dict[str, Sequence[int]],
     else:
         tied = tuple(bucket.points[at] for at in bucket.at_distance(here, cutoff))
         listed = sum(1 for _w, distance in neighbours if distance == cutoff)
+        #  A cutoff of zero puts the word's own point in the tie set, because
+        #  other words stand on it too.  The word is then one of the names on
+        #  that point, so it counts on the listed side as well: one point, and
+        #  every word on it, and the two sides still count the same words.
+        if cutoff == 0:
+            listed += 1
     nearest = None
     if neighbours:
         close = tuple(addresses[neighbours[0][0]])
@@ -279,10 +309,13 @@ def compute(addresses: Dict[str, Sequence[int]], index: Dict[Any, List[str]],
     checked = 0
     examples: Dict[str, List[Dict[str, Any]]] = {kind: [] for kind in TIE_TYPES}
     widest_tie = 0
+    zero_cutoff = 0
     for position, word in enumerate(words):
         got = read(word, addresses, index, bucket, names, middle, k, vectors)
         states[got["state"]] += 1
         ties[got["tie"]["tie"]] += 1
+        if got["cutoff"] == 0:
+            zero_cutoff += 1
         if got["tie"]["widest2"] > widest_tie:
             widest_tie = got["tie"]["widest2"]
         # V2: the geometry adds up, or the read is wrong.
@@ -323,7 +356,7 @@ def compute(addresses: Dict[str, Sequence[int]], index: Dict[Any, List[str]],
         "cells": len(bucket.cells), "addresses": len(bucket.points),
         "states": {state: states.get(state, 0) for state in cert.STATES},
         "tie_types": {kind: ties.get(kind, 0) for kind in TIE_TYPES},
-        "widest_tie2": widest_tie,
+        "widest_tie2": widest_tie, "zero_cutoff": zero_cutoff,
         "hidden": hidden,
         "examples": examples,
         "failures": failures[:20],
@@ -338,7 +371,8 @@ def combine(parts: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
         "words": 0, "k": None, "cell": None,
         "states": {state: 0 for state in cert.STATES},
         "tie_types": {kind: 0 for kind in TIE_TYPES},
-        "widest_tie2": 0, "cells": 0, "addresses": 0, "parts": len(parts),
+        "widest_tie2": 0, "zero_cutoff": 0, "cells": 0, "addresses": 0,
+        "parts": len(parts),
         "hidden": {"certified_complete": 0, "with_tie": 0,
                    "with_cross_over": 0},
         "examples": {kind: [] for kind in TIE_TYPES},
@@ -356,6 +390,7 @@ def combine(parts: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
         for kind, count in part["tie_types"].items():
             out["tie_types"][kind] += count
         out["widest_tie2"] = max(out["widest_tie2"], part["widest_tie2"])
+        out["zero_cutoff"] += part.get("zero_cutoff", 0)
         for key in out["hidden"]:
             out["hidden"][key] += part["hidden"][key]
         for kind, rows in part["examples"].items():
@@ -399,6 +434,7 @@ def report(result: Dict[str, Any]) -> List[str]:
         f"control: {result['control']['words']} words by full scan, "
         f"{len(result['control']['mismatches'])} mismatches; "
         f"geometry failures {len(result['failures'])}",
+        f"own point at the cutoff: {result.get('zero_cutoff', 0)} words",
     ]
     for kind in TIE_TYPES:
         if result["examples"][kind]:

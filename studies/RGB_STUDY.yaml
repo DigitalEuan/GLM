@@ -34,6 +34,7 @@ file_refs:
   missing: []
   prose: RGB_STUDY.md
   test:
+  - test_corpus_knowledge.py
   - test_rgb_space.py
   - test_spatial_read.py
   - test_word_address.py
@@ -69,7 +70,7 @@ marks:
   - U3
   missed: []
 perturbations: []
-phase: 210
+phase: 216
 predecessors: []
 question: Does the supplied item `rgb_study` — an exact 256 × 256 × 256 RGB working space with candidate-frontier
   certificates, byte accounting, a model-use gate and reversible read perspectives — offer the GLM a claim
@@ -108,8 +109,14 @@ sections:
   heading: 12. Every address reading, and a bound that cuts (12 December 2026)
 - anchor: 13-the-whole-book-and-what-a-narrower-cell-costs-declared-12-december-2026
   heading: 13. The whole book, and what a narrower cell costs (declared 12 December 2026)
-- anchor: 9-the-glms-use-of-the-space-declared-12-december-2026
-  heading: 9. The GLM's use of the space, declared (12 December 2026)
+  - anchor: 9-the-glms-use-of-the-space-declared-12-december-2026
+    heading: 9. The GLM's use of the space, declared (12 December 2026)
+  - anchor: 14-where-the-answer-stands-a-spatially-oriented-read-and-the-ties-measured-declared-12-december-2026
+    heading: 14. Where the answer stands: a spatially oriented read, and the ties measured (declared 12 December 2026)
+  - anchor: 15-the-items-own-gate-on-real-data-12-december-2026
+    heading: 15. The item's own gate, on real data (12 December 2026)
+  - anchor: 16-one-walk-per-reading-the-words-own-point-and-the-audio-path-on-real-data-12-december-2026
+    heading: 16. One walk per reading, the word's own point, and the audio path on real data (12 December 2026)
 status: open
 successors: []
 superseded_by: ''

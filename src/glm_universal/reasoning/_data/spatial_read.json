@@ -1,11 +1,11 @@
 {
- "addresses": 9657,
+ "addresses": 9691,
  "cell": 4,
- "cells": 3325,
+ "cells": 3348,
  "control": {
   "mismatches": [],
   "stride": 97,
-  "words": 200
+  "words": 204
  },
  "examples": {
   "cross_over": [
@@ -28,26 +28,10 @@
    {
     "cutoff": 128,
     "listed": 4,
-    "points": 5,
+    "points": 4,
     "state": "certified_tie_complete",
     "widest2": 384,
     "word": "09e"
-   },
-   {
-    "cutoff": 64,
-    "listed": 1,
-    "points": 2,
-    "state": "certified_tie_complete",
-    "widest2": 256,
-    "word": "10x"
-   },
-   {
-    "cutoff": 11760,
-    "listed": 1,
-    "points": 2,
-    "state": "certified_tie_complete",
-    "widest2": 18512,
-    "word": "148"
    },
    {
     "cutoff": 7808,
@@ -66,12 +50,28 @@
     "word": "16t"
    },
    {
-    "cutoff": 6464,
-    "listed": 2,
-    "points": 3,
+    "cutoff": 18208,
+    "listed": 1,
+    "points": 2,
     "state": "certified_complete",
-    "widest2": 12928,
-    "word": "1800"
+    "widest2": 26944,
+    "word": "225"
+   },
+   {
+    "cutoff": 64,
+    "listed": 2,
+    "points": 2,
+    "state": "certified_complete",
+    "widest2": 256,
+    "word": "2433"
+   },
+   {
+    "cutoff": 64,
+    "listed": 1,
+    "points": 2,
+    "state": "certified_tie_complete",
+    "widest2": 256,
+    "word": "251"
    }
   ],
   "no_tie": [
@@ -87,7 +87,7 @@
     "cutoff": 1312,
     "listed": 1,
     "points": 1,
-    "state": "certified_complete",
+    "state": "certified_tie_complete",
     "widest2": 0,
     "word": "00297"
    },
@@ -143,7 +143,7 @@
   "shared_point": [
    {
     "cutoff": 0,
-    "listed": 10,
+    "listed": 11,
     "points": 1,
     "state": "certified_complete",
     "widest2": 0,
@@ -158,6 +158,14 @@
     "word": "00000"
    },
    {
+    "cutoff": 4224,
+    "listed": 5,
+    "points": 2,
+    "state": "certified_tie_complete",
+    "widest2": 0,
+    "word": "000000000000"
+   },
+   {
     "cutoff": 64,
     "listed": 4,
     "points": 3,
@@ -167,7 +175,7 @@
    },
    {
     "cutoff": 0,
-    "listed": 10,
+    "listed": 11,
     "points": 1,
     "state": "certified_complete",
     "widest2": 0,
@@ -175,7 +183,7 @@
    },
    {
     "cutoff": 0,
-    "listed": 10,
+    "listed": 11,
     "points": 1,
     "state": "certified_tie_complete",
     "widest2": 0,
@@ -191,30 +199,14 @@
    },
    {
     "cutoff": 0,
-    "listed": 10,
+    "listed": 11,
     "points": 1,
     "state": "certified_tie_complete",
     "widest2": 0,
     "word": "009"
-   },
-   {
-    "cutoff": 4224,
-    "listed": 2,
-    "points": 1,
-    "state": "certified_complete",
-    "widest2": 0,
-    "word": "00e"
    }
   ],
   "shell": [
-   {
-    "cutoff": 4352,
-    "listed": 1,
-    "points": 2,
-    "state": "certified_tie_complete",
-    "widest2": 512,
-    "word": "000000000000"
-   },
    {
     "cutoff": 10528,
     "listed": 1,
@@ -256,28 +248,36 @@
     "word": "156"
    },
    {
-    "cutoff": 12672,
+    "cutoff": 6464,
     "listed": 2,
     "points": 2,
-    "state": "certified_tie_complete",
-    "widest2": 10992,
-    "word": "2000"
+    "state": "certified_complete",
+    "widest2": 128,
+    "word": "1800"
    },
    {
-    "cutoff": 544,
+    "cutoff": 128,
     "listed": 1,
     "points": 2,
     "state": "certified_tie_complete",
-    "widest2": 320,
-    "word": "2009"
+    "widest2": 128,
+    "word": "20e"
+   },
+   {
+    "cutoff": 13248,
+    "listed": 1,
+    "points": 3,
+    "state": "certified_tie_complete",
+    "widest2": 9664,
+    "word": "263"
    }
   ]
  },
  "failures": [],
  "hidden": {
-  "certified_complete": 10860,
-  "with_cross_over": 734,
-  "with_tie": 1194
+  "certified_complete": 10820,
+  "with_cross_over": 731,
+  "with_tie": 1189
  },
  "k": 10,
  "marks": {
@@ -287,18 +287,19 @@
   "V4": null
  },
  "parts": 4,
- "source_digest": "2f47437ebc913d108dca4fb1e3ad8c2c1f40af1c7d542ab4eab2ae43c28682a2",
+ "source_digest": "8e6dedcb82b449abe42d88c15be44fe618bb627dd040bd1d76f56f58aa1a0f9e",
  "states": {
-  "certified_complete": 10860,
-  "certified_tie_complete": 8517,
+  "certified_complete": 10820,
+  "certified_tie_complete": 8651,
   "exact_exhaustive": 0
  },
  "tie_types": {
-  "cross_over": 1579,
-  "no_tie": 6168,
-  "shared_point": 10703,
-  "shell": 927
+  "cross_over": 1545,
+  "no_tie": 6225,
+  "shared_point": 10781,
+  "shell": 920
  },
- "widest_tie2": 37632,
- "words": 19377
+ "widest_tie2": 38368,
+ "words": 19471,
+ "zero_cutoff": 8658
 }
