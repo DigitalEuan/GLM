@@ -42,7 +42,9 @@ class TestTheViews(unittest.TestCase):
 
     def test_a_value_outside_the_space_is_refused(self):
         with self.assertRaises(ValueError):
-            rp._check_range([rp.LIMIT], "absolute_index")
+            rp._checked([rp.LIMIT], "absolute_index")
+        with self.assertRaises(ValueError):
+            rp._checked([-1], "temporal_delta")
 
 
 class TestTheFigure(unittest.TestCase):
@@ -68,29 +70,40 @@ class TestTheFigure(unittest.TestCase):
             rp.score([1, 2, 3], 0)
 
 
+def _result(sequence):
+    """A hand-made result of the shape :func:`rp.measure` returns."""
+    views = {"absolute_index": rp.absolute_view(sequence),
+             "temporal_delta": rp.delta_view(sequence)}
+    return {
+        "rows": [rp.score(views[name], checkpoint, name)
+                 for checkpoint in range(1, rp.CHECKPOINTS) for name in rp.VIEWS],
+        "exact_inverse": {name: rp.inverse(view, name) == sequence
+                          for name, view in views.items()},
+        "views": {name: {"length": len(view)}
+                  for name, view in views.items()},
+        "boundaries": {"points": rp._splits(len(sequence)), "same": True},
+        "elements_differing": 3,
+    }
+
+
 class TestTheMarks(unittest.TestCase):
 
     def test_the_four_marks_are_read_off_a_result(self):
-        sequence = [1, 2, 3, 2, 1, 2, 3] * 6
-        views = {"absolute_index": rp.absolute_view(sequence),
-                 "temporal_delta": rp.delta_view(sequence)}
-        rows = [rp.score(views[name], k, name)
-                for k in range(1, rp.CHECKPOINTS) for name in rp.VIEWS]
-        for row in rows:
-            row["counts_add"] = row["hits"] + row["misses"] == row["transitions"]
-            row["covers_block"] = (row["block"][1] - row["block"][0]
-                                   == row["transitions"])
-        result = {
-            "rows": rows,
-            "exact_inverse": {name: rp.inverse(view, name) == sequence
-                              for name, view in views.items()},
-            "boundaries": {"points": rp._splits(len(sequence)), "same": True},
-            "elements_differing": 3,
-        }
+        result = _result([1, 2, 3, 2, 1, 2, 3] * 6)
         self.assertEqual(rp.marks(result),
                          {"P1": True, "P2": True, "P3": True, "P4": True})
+
+    def test_the_same_view_twice_is_not_two_views(self):
+        result = _result([1, 2, 3, 2, 1, 2, 3] * 6)
         result["elements_differing"] = 0
         self.assertFalse(rp.marks(result)["P2"])
+
+    def test_a_missing_block_is_a_caught_gap(self):
+        result = _result([1, 2, 3, 2, 1, 2, 3] * 6)
+        result["rows"] = [row for row in result["rows"]
+                          if row["view"] != "temporal_delta"]
+        self.assertFalse(rp.marks(result)["P4"])
+        self.assertFalse(rp.marks(result)["P3"])
 
 
 if __name__ == "__main__":  # pragma: no cover

@@ -864,11 +864,11 @@
   {
    "after_ok": true,
    "before_ok": true,
-   "cause": null,
+   "cause": "9 December 2026: three vision probes were ported (commit 936953a4), so the census reads 36 probes where the baseline reads 33",
    "id": "report-capabilities",
    "present": true,
    "same_status": true,
-   "same_text": true
+   "same_text": false
   },
   {
    "after_ok": true,
@@ -972,11 +972,11 @@
   {
    "after_ok": true,
    "before_ok": true,
-   "cause": null,
+   "cause": "undeclared",
    "id": "report-blueprint",
    "present": true,
    "same_status": true,
-   "same_text": true
+   "same_text": false
   },
   {
    "after_ok": true,
@@ -1197,11 +1197,11 @@
   {
    "after_ok": true,
    "before_ok": true,
-   "cause": "this round: the query-escalation report counts the evaluation cases, which gain the new one, and it is re-taken over them",
+   "cause": null,
    "id": "report-query-escalation",
    "present": true,
    "same_status": true,
-   "same_text": false
+   "same_text": true
   },
   {
    "after_ok": true,
@@ -1672,5 +1672,5 @@
    "same_text": true
   }
  ],
- "source_digest": "21e88ca8558a342cef6933d7b5f59cb8b12133f8c7398ca1670a1e37715d67d5"
+ "source_digest": "8a35f80049478c38f65533019f6e81ceebc84c8092ac8a9062fa52acb97f3338"
 }

@@ -508,8 +508,9 @@ won. This section carries it onto the machine's own sequence. The instrument is
 **The sequence.** The corpus's words in reading order: every token of every
 sentence of every document, each read as the rank of its address among the
 book's distinct points. A word with no address reads as the declared null rank.
-So the stream is 6,316,267 elements, drawn from 19,477 words on 9,692 points,
-with a null rank of 9,692.
+So the stream is 6,318,156 elements, drawn from 19,480 words on 9,693 points,
+with a null rank of 9,693. The take was re-taken after Phase 219 simplified the
+module; the corpus moved with §18's prose, and these are the re-taken figures.
 
 **The two views.** `absolute_index` is the rank itself: the untransformed view
 and the control. `temporal_delta` keeps the first rank absolute and reads every
@@ -520,27 +521,29 @@ delta is that rank plus the shift.
 **R3 met, all four.**
 
 * **P1, the inverse is exact.** Both views rebuild the whole sequence, element
-  for element: 0 differences over 6,316,267 elements each.
-* **P2, the boundary is preserved.** Both views hold 6,316,267 elements and
-  split at the same seven positions. They are not the same view: 6,316,266 of
-the 6,316,267 elements differ.
+  for element: 0 differences over 6,318,156 elements each.
+* **P2, the boundary is preserved.** Both views hold 6,318,156 elements and
+  split at the same seven positions. They are not the same view: 6,318,155 of
+  the 6,318,156 elements differ.
 * **P3 and P4, the figure is reported for both.** Every checkpoint reports
-  hits, misses, bytes and the global-frequency control, and
-  `hits + misses = transitions` at every one.
+  hits, misses, bytes and the global-frequency control; inside every block
+  `hits + misses = transitions`, and each view's seven blocks chain from the
+  first split to the last with no gap and no overlap (Phase 219 replaced the
+  hollow per-row fields with that tiling check).
 
 **The result is a loss, recorded as a loss.**
 
-| view | hits of 5,526,734 | share | payload | against raw |
+| view | hits of 5,528,387 | share | payload | against raw |
 |---|---|---|---|---|
-| `absolute_index` | 3,654,943 | 66.1% | 9,961,160 B | 16,580,202 B |
-| `temporal_delta` | 3,050,461 | 55.2% | 11,170,124 B | 16,580,202 B |
+| `absolute_index` | 3,656,139 | 66.1% | 9,963,937 B | 16,585,161 B |
+| `temporal_delta` | 3,051,178 | 55.2% | 11,173,859 B | 16,585,161 B |
 
-At the last checkpoint the absolute view recalls 593,606 of 789,534 and the
-delta view 555,713; the global-frequency control, which needs no relation at
-all, reaches 511,351 against 258,825.
+At the last checkpoint the absolute view recalls 593,873 of 789,770 and the
+delta view 556,042; the global-frequency control, which needs no relation at
+all, reaches 511,491 against 257,185.
 
 **Why it loses, in the one number that names it.** The absolute view holds
-9,693 distinct elements; the delta view holds 19,377. The relation rule reads
+9,694 distinct elements; the delta view holds 19,380. The relation rule reads
 repetition: the more often an element recurs, the more successors it has. A
 delta turns every repeated rank into `+65,535`, and that is a repeat too, but
 a delta between two *different* words scatters across as many values as the
@@ -557,6 +560,38 @@ of the item's rule, not a semantic distance.
 
 *Last altered 12 December 2026 (Phase 217: §17 -- R3, one read perspective on
 the GLM's own sequence, taken and met, with the loss recorded).*
+
+## 19. The perspective module, reviewed and cut (12 December 2026)
+
+A review with fresh eyes found nothing wrong with the figures of §17 and five
+things wrong with the code around them.
+
+1. **A guard read the whole stream to learn two numbers.** `_check_range` walked
+every element of both views -- 12.6 million checks -- to find the smallest and
+the largest. `_checked` reads `min` and `max` now.
+2. **The two views were two hand-written dictionaries.** They are one
+`_ENCODERS` table now, which is the same thing `VIEWS` names (D21).
+3. **Two fields could not fail.** Each row carried `counts_add` and
+`covers_block`, and both were true by construction: `misses` *is*
+`transitions - hits`, and a block's size *is* its length. Mark P4 was reading
+its own construction. P4 is now a real check: the seven blocks of each view
+must chain from the first split to the last, with no gap and no overlap.
+4. **A mark searched the rows once per checkpoint.** It counts the
+`(view, checkpoint)` pairs now.
+5. **The report read "the last row" with a list comprehension.** It looks the
+row up by name now.
+
+**Not cut:** the sequence, the two views, the item's rule, the candidate limit,
+the seven checkpoints, the four marks and the public API. The module is **393
+lines against 376**: the marks check is longer because it now checks something
+that can fail. The take was re-taken after the change and all four marks hold;
+§17 carries the figures it gives.
+
+**What this does not say.** The review found no wrong figure. It found claims
+that could not fail, which is worse than a wrong figure: a check that cannot
+fail reads like a check.
+
+*Last altered 12 December 2026 (Phase 219: §19 -- the review and what it cut).*
 
 ## 18. U4: the pinned answer set, re-taken (12 December 2026)
 

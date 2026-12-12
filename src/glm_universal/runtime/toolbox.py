@@ -124,6 +124,11 @@ fragments of the later toolbox that survive in the supplied Rule 30 rounds
 Rule 30 rounds' own tools (claim, theorem, discuss, pipeline) are supplied
 material, not part of the GLM, and are not added.  Each rebuilt function says
 so in its docstring.*
+
+*Last altered 12 December 2026 (Phase 220: ``tool llvq`` cites the proof of its
+count -- ``LeechShellCount.lean``'s ``shellArr_correct`` and
+``leech_shell_sizes`` -- after the figure it already gave,
+`studies/LEECH_SHELL_COUNT_STUDY.md` §8).*
 """
 
 from __future__ import annotations
@@ -274,8 +279,15 @@ def _llvq(arg: str) -> ToolResult:
                if n in stored and stored[n] != c]
     kissing = dict(census)[2]
     shells = "; ".join(f"norm {n}: {c}" for n, c in rows)
+    #  Phase 220: the count is a theorem, and the answer says so.  The phrase
+    #  "counted from the Golay census" stays, because the pinned answers and
+    #  the frozen paths read it (studies/LEECH_SHELL_COUNT_STUDY.md §7.3).
     text = (f"llvq: {len(rows)} Leech shells counted from the Golay census "
-            f"({shells}); kissing number {kissing}")
+            f"({shells}); kissing number {kissing}; and the counting is "
+            f"proved -- RequestProject/GLM/LeechShellCount.lean's "
+            f"`shellArr_correct` says that for every t the count is the "
+            f"lattice's own, and `leech_shell_sizes` states these counts as "
+            f"theorems, so the table is not only computed")
     if refuted:
         text += ("; the stored catalogue of reasoning/llvq.py disagrees at "
                  + ", ".join(f"norm {n} ({old}, not {new})"

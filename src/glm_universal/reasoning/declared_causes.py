@@ -61,6 +61,13 @@ SHARED: Dict[str, str] = {
                           "adds the L5 clause",
     "report-hole-failures": "Phase 149: the report keeps its round's text and "
                             "adds the L5 clause",
+    "tool-leech-norm-12": "Phase 220: the llvq answer cites the proof of its "
+                          "count (LeechShellCount.lean's shellArr_correct) "
+                          "after the figure it already gave, which is "
+                          "unchanged",
+    "report-capabilities": "9 December 2026: three vision probes were ported "
+                           "(commit 936953a4), so the census reads 36 probes "
+                           "where the baseline reads 33",
 }
 
 #: The five cases whose text is a figure the tree measures of itself.

@@ -5,8 +5,7 @@ The supplied item's step 41 makes one claim that is not about colour: a read of
 a sequence can be *changed* by an invertible perspective, and the changed read
 can be measured against the untransformed one.  Its own example is audio: the
 first PCM16 sample is kept absolute and every later value is the exact sample
-delta.  The item reports a loss on its own recording.  This module carries the
-perspective onto the GLM's own sequence and measures it there.
+delta.  This module carries the perspective onto the GLM's own sequence.
 
 **The sequence.**  The corpus's words in reading order -- every token of every
 sentence of every document -- each read as the rank of its address among the
@@ -44,9 +43,9 @@ checkpoints, so the difference is the perspective and nothing else.
     hits, misses, bytes and the global-frequency control beside them; a loss is
     recorded as a loss.
 ``P4``
-    the counts add and nothing is sampled: at every checkpoint
-    ``hits + misses = transitions``, and every checkpoint covers the whole
-    stream between its two split points.
+    nothing is sampled: each view's seven blocks chain, from the first split to
+    the last, with no gap and no overlap, and inside every block the hits and
+    misses count every transition.
 
 Exactness
 ---------
@@ -54,13 +53,18 @@ Integers only (D7): no float, no rounding, no sample.  Bytes are a declared
 whole-number rule, not a measurement of an encoder.
 
 *Created 12 December 2026 (Phase 217, studies/RGB_STUDY.md §17).*
+
+*Last altered 12 December 2026 (Phase 219: reviewed and simplified -- the range
+guard reads the ends not every element, the views are one table, the hollow
+"counts add" fields are gone, and P4 is checked by the blocks tiling the
+stream).*
 """
 from __future__ import annotations
 
 import json
 from collections import Counter, defaultdict
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Sequence, Tuple
+from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 from .. import integrity
 from ..knowledge import model as mdl
@@ -69,7 +73,7 @@ from ..knowledge import word_address as wa
 __all__ = [
     "OFFSET", "LIMIT", "CANDIDATES", "CHECKPOINTS", "VIEWS", "DATA_PATH",
     "stream", "absolute_view", "delta_view", "inverse", "relation", "score",
-    "compute", "report", "marks", "measure", "write_measurements",
+    "measure", "aggregate", "report", "marks", "write_measurements",
     "measurements", "state", "module_digest",
 ]
 
@@ -83,7 +87,7 @@ LIMIT: int = 1 << 24
 CANDIDATES: int = 256
 CHECKPOINTS: int = 8
 
-#: The two declared views, one definition for every reader (D21).
+#: The two declared views: the name, and how it is written (D21).
 VIEWS: Tuple[str, ...] = ("absolute_index", "temporal_delta")
 
 DATA_PATH: Path = Path(__file__).resolve().parent / "_data" / "read_perspective.json"
@@ -110,12 +114,11 @@ def stream(knowledge: Optional[mdl.Knowledge] = None
     points = sorted({tuple(point) for point in book["addresses"].values()})
     rank = {point: index for index, point in enumerate(points)}
     null = len(points)
-    ranks: List[int] = []
-    for document in knowledge.documents:
-        for sentence in document.sentences:
-            for token in sentence.tokens:
-                point = book["addresses"].get(token)
-                ranks.append(rank[tuple(point)] if point is not None else null)
+    ranks = [rank[tuple(book["addresses"][token])]
+             if token in book["addresses"] else null
+             for document in knowledge.documents
+             for sentence in document.sentences
+             for token in sentence.tokens]
     return ranks, {"words": len(book["addresses"]), "points": len(points),
                    "null": null, "elements": len(ranks)}
 
@@ -129,10 +132,15 @@ def delta_view(sequence: Sequence[int], offset: int = OFFSET) -> List[int]:
     """The temporal-delta view: first absolute, then each exact delta shifted."""
     if not sequence:
         return []
-    out = [int(sequence[0])]
-    for previous, current in zip(sequence, sequence[1:]):
-        out.append(int(current) - int(previous) + offset)
-    return out
+    return ([int(sequence[0])]
+            + [int(current) - int(previous) + offset
+               for previous, current in zip(sequence, sequence[1:])])
+
+
+#: How each view is written (one table, D21); the inverse is :func:`inverse`.
+_ENCODERS: Dict[str, Callable[[Sequence[int]], List[int]]] = {
+    "absolute_index": absolute_view, "temporal_delta": delta_view,
+}
 
 
 def inverse(view: Sequence[int], name: str, offset: int = OFFSET) -> List[int]:
@@ -142,17 +150,22 @@ def inverse(view: Sequence[int], name: str, offset: int = OFFSET) -> List[int]:
     if not view:
         return []
     if name == "absolute_index":
-        return [int(value) for value in view]
+        return absolute_view(view)
     out = [int(view[0])]
     for value in view[1:]:
         out.append(out[-1] + int(value) - offset)
     return out
 
 
-def _check_range(view: Sequence[int], name: str) -> None:
-    for value in view:
-        if not 0 <= int(value) < LIMIT:
-            raise ValueError(f"{name}: {value} is outside the 24-bit space")
+def _checked(view: Sequence[int], name: str) -> List[int]:
+    """The view as integers, refused if an element leaves the 24-bit space."""
+    if not view:
+        return []
+    low, high = min(view), max(view)
+    if low < 0 or high >= LIMIT:
+        raise ValueError(f"{name}: {low if low < 0 else high} is outside "
+                         f"the 24-bit space")
+    return [int(value) for value in view]
 
 
 # ---------------------------------------------------------------------------
@@ -164,8 +177,7 @@ def _ordered(counts: Counter, limit: int = CANDIDATES) -> List[int]:
     return [value for value, _count in ranked[:limit]]
 
 
-def relation(view: Sequence[int], train_end: int
-             ) -> Dict[int, List[int]]:
+def relation(view: Sequence[int], train_end: int) -> Dict[int, List[int]]:
     """The at most 256 successors of each element in the prefix, by count."""
     row: Dict[int, Counter] = defaultdict(Counter)
     for previous, current in zip(view[:train_end], view[1:train_end]):
@@ -186,15 +198,15 @@ def score(view: Sequence[int], checkpoint: int,
         raise ValueError("the checkpoint has no prefix or no block")
     #  Membership is all the byte rule asks: a hit costs one rank byte whatever
     #  the rank is, so the candidate lists are read as sets here.
-    successors = relation(view, train_end)
-    hit_sets = {previous: set(cands) for previous, cands in successors.items()}
+    successors = {previous: set(cands)
+                  for previous, cands in relation(view, train_end).items()}
     frequent = set(_ordered(Counter(view[:train_end])))
     hits = contexts = global_hits = 0
     empty: set = set()
     for position in range(train_end, end):
         previous, actual = view[position - 1], view[position]
-        hits += 1 if actual in hit_sets.get(previous, empty) else 0
-        contexts += 1 if previous in hit_sets else 0
+        hits += 1 if actual in successors.get(previous, empty) else 0
+        contexts += 1 if previous in successors else 0
         global_hits += 1 if actual in frequent else 0
     transitions = end - train_end
     misses = transitions - hits
@@ -214,38 +226,61 @@ def score(view: Sequence[int], checkpoint: int,
 #  The measurement
 # ---------------------------------------------------------------------------
 
+def _tiles(result: Dict[str, Any]) -> bool:
+    """Each view's seven blocks chain from the first split to the last."""
+    points = result["boundaries"]["points"]
+    for name in VIEWS:
+        blocks = sorted(row["block"] for row in result["rows"]
+                        if row["view"] == name)
+        if len(blocks) != CHECKPOINTS - 1:
+            return False
+        if blocks[0][0] != points[1] or blocks[-1][1] != points[-1]:
+            return False
+        for block, following in zip(blocks, blocks[1:]):
+            if block[1] != following[0] or block[1] <= block[0]:
+                return False
+    return True
+
+
+def marks(result: Dict[str, Any]) -> Dict[str, Any]:
+    """The four marks of §17, each read off the measurement."""
+    rows = result["rows"]
+    seen = {(row["view"], row["checkpoint"]) for row in rows}
+    return {
+        "P1": all(result["exact_inverse"].get(name) for name in VIEWS),
+        "P2": (len({result["views"][name]["length"] for name in VIEWS}) == 1
+               and result["boundaries"]["same"]
+               and result["elements_differing"] > 0),
+        "P3": len(seen) == len(VIEWS) * (CHECKPOINTS - 1)
+              and all(row["payload_bytes"] >= row["bitmap_bytes"] >= 0
+                      for row in rows),
+        "P4": _tiles(result) and all(
+            row["hits"] + row["misses"] == row["transitions"]
+            and row["misses"] >= 0 for row in rows),
+    }
+
+
 def measure(knowledge: Optional[mdl.Knowledge] = None) -> Dict[str, Any]:
     """Both views of the corpus's own stream, scored at every checkpoint."""
     knowledge = mdl.load() if knowledge is None else knowledge
     sequence, facts = stream(knowledge)
-    views = {"absolute_index": absolute_view(sequence),
-             "temporal_delta": delta_view(sequence)}
-    for name, view in views.items():
-        _check_range(view, name)
-    rebuilt = {name: inverse(view, name) for name, view in views.items()}
-    exact = {name: rebuilt[name] == list(sequence) for name in VIEWS}
+    views = {name: _checked(_ENCODERS[name](sequence), name) for name in VIEWS}
     points = _splits(len(sequence))
-    boundaries = {name: _splits(len(view)) for name, view in views.items()}
-    differs = sum(1 for a, b in zip(views["absolute_index"],
-                                    views["temporal_delta"]) if a != b)
-    rows: List[Dict[str, Any]] = []
-    for checkpoint in range(1, CHECKPOINTS):
-        for name in VIEWS:
-            rows.append(score(views[name], checkpoint, name))
-    for row in rows:
-        row["counts_add"] = row["hits"] + row["misses"] == row["transitions"]
-        row["covers_block"] = (row["block"][1] - row["block"][0]
-                               == row["transitions"])
+    lengths = {name: len(view) for name, view in views.items()}
     payload = {
         "facts": facts,
-        "views": {name: {"length": len(view),
-                         "distinct": len(set(view)),
-                         "difference": str(view[:4])} for name, view in views.items()},
-        "exact_inverse": exact,
+        "views": {name: {"length": lengths[name],
+                         "distinct": len(set(view))}
+                  for name, view in views.items()},
+        "exact_inverse": {name: inverse(view, name) == list(sequence)
+                          for name, view in views.items()},
         "boundaries": {"points": points,
-                       "same": all(part == points for part in boundaries.values())},
-        "elements_differing": differs,
-        "rows": rows,
+                       "same": len(set(lengths.values())) == 1},
+        "elements_differing": sum(1 for a, b in
+                                  zip(views["absolute_index"],
+                                      views["temporal_delta"]) if a != b),
+        "rows": [score(views[name], checkpoint, name)
+                 for checkpoint in range(1, CHECKPOINTS) for name in VIEWS],
     }
     payload["marks"] = marks(payload)
     payload["source_digest"] = module_digest()
@@ -261,25 +296,6 @@ def aggregate(result: Dict[str, Any], name: str) -> Dict[str, Any]:
     return {"view": name, "checkpoints": len(rows), **total}
 
 
-def marks(result: Dict[str, Any]) -> Dict[str, Any]:
-    """The four marks of §17, each read off the measurement."""
-    rows = result["rows"]
-    every_checkpoint = (len(rows) == len(VIEWS) * (CHECKPOINTS - 1)
-                        and all(any(row["view"] == name
-                                    and row["checkpoint"] == f"{k}/{CHECKPOINTS}"
-                                    for row in rows)
-                                for name in VIEWS
-                                for k in range(1, CHECKPOINTS)))
-    return {
-        "P1": all(result["exact_inverse"].get(name) for name in VIEWS),
-        "P2": (result["boundaries"]["same"]
-               and result["elements_differing"] > 0),
-        "P3": every_checkpoint and all(
-            row["payload_bytes"] >= 0 and row["raw_bytes"] >= 0 for row in rows),
-        "P4": all(row["counts_add"] and row["covers_block"] for row in rows),
-    }
-
-
 def report(result: Dict[str, Any]) -> List[str]:
     """The measurement as lines, as the study quotes them."""
     facts = result["facts"]
@@ -290,24 +306,22 @@ def report(result: Dict[str, Any]) -> List[str]:
         "views: " + "; ".join(
             f"{name} {views[name]['length']} elements, "
             f"{views[name]['distinct']} distinct" for name in VIEWS),
-        f"exact inverse: " + ", ".join(
+        "exact inverse: " + ", ".join(
             f"{name} {result['exact_inverse'][name]}" for name in VIEWS)
         + f"; boundaries same {result['boundaries']['same']}; "
           f"elements differing {result['elements_differing']}",
     ]
+    last = f"{CHECKPOINTS - 1}/{CHECKPOINTS}"
     for name in VIEWS:
         got = aggregate(result, name)
         lines.append(
             f"  {name}: hits {got['hits']} of {got['transitions']}, "
             f"misses {got['misses']}, payload {got['payload_bytes']} B "
             f"against raw {got['raw_bytes']} B (model bytes not counted)")
-        last = [row for row in result["rows"]
-                if row["view"] == name and row["checkpoint"] == f"{CHECKPOINTS - 1}/{CHECKPOINTS}"]
-        if last:
-            row = last[0]
-            lines.append(f"    at {row['checkpoint']}: hits {row['hits']} of "
-                         f"{row['transitions']}, global control "
-                         f"{row['global_hits']}")
+        row = next(row for row in result["rows"]
+                   if row["view"] == name and row["checkpoint"] == last)
+        lines.append(f"    at {last}: hits {row['hits']} of "
+                     f"{row['transitions']}, global control {row['global_hits']}")
     lines.append("marks: " + ", ".join(
         f"{mark} {result['marks'][mark]}" for mark in ("P1", "P2", "P3", "P4")))
     return lines

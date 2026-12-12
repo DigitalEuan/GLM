@@ -75,7 +75,7 @@ marks:
   - U3
   missed: []
 perturbations: []
-phase: 217
+phase: 219
 predecessors: []
 question: Does the supplied item `rgb_study` — an exact 256 × 256 × 256 RGB working space with candidate-frontier
   certificates, byte accounting, a model-use gate and reversible read perspectives — offer the GLM a claim
@@ -126,6 +126,8 @@ sections:
     heading: 17. One read perspective on the GLM's own sequence (12 December 2026)
   - anchor: 18-u4-the-pinned-answer-set-re-taken-12-december-2026
     heading: '18. U4: the pinned answer set, re-taken (12 December 2026)'
+  - anchor: 19-the-perspective-module-reviewed-and-cut-12-december-2026
+    heading: 19. The perspective module, reviewed and cut (12 December 2026)
 status: open
 successors: []
 superseded_by: ''

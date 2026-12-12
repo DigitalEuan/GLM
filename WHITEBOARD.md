@@ -1,5 +1,33 @@
 # Whiteboard — the round in progress
 
+## The perspective module reviewed, and the llvq answer cites its proof (12 December 2026)
+
+**The review (Phase 219, RGB_STUDY §19).** No figure was wrong. Five things in
+the code were: a guard that walked 12.6 million elements to find two numbers; the
+two views as two hand-written dictionaries; **two row fields that were true by
+construction**, so mark P4 read its own construction; a mark that searched the
+rows once per checkpoint; and a last-row lookup by comprehension. All five are
+cut or made real. **P4 is now a tiling check**: each view's seven blocks must
+chain from the first split to the last with no gap and no overlap.
+
+The module is 393 lines against 376, because the marks check can now fail. The
+take is re-taken and all four marks hold.
+
+**The llvq answer (Phase 220).** It said *counted from the Golay census* and
+stopped there. It now also says the counting is proved:
+`LeechShellCount.lean`'s `shellArr_correct` and `leech_shell_sizes`. The figure
+is unchanged and the pinned phrases are kept.
+
+**The frozen path was re-taken** (178 baseline cases): 178 present, the same
+status on all, 163 the same text. 15 texts moved, **14 declared and one not**:
+`report-capabilities` reads 36 probes where the baseline reads 33 (the vision
+probes of 9 December 2026, now declared), and **`report-blueprint` reads 25 of
+39 claims where the baseline reads 26** — a claim the package used to
+reproduce no longer does, and no round has said why. **B5 is false on that one
+case**; it is named, not given a cause.
+
+*Last altered 12 December 2026 (Phases 219 and 220).*
+
 ## U4: the pinned answer set, re-taken (12 December 2026)
 
 **The whole evaluation: 245 cases, 240 passed in one run.** The five failures
@@ -26,19 +54,19 @@ perspective, on the corpus's own address stream — 6,316,267 elements, the rank
 of each word's address in reading order. Both views invert exactly, both split
 at the same seven positions, and the counts add.
 
-| view | hits of 5,526,734 | payload |
+| view | hits of 5,528,387 | payload |
 |---|---|---|
-| `absolute_index` | 3,654,943 (66.1%) | 9,961,160 B |
-| `temporal_delta` | 3,050,461 (55.2%) | 11,170,124 B |
+| `absolute_index` | 3,656,139 (66.1%) | 9,963,937 B |
+| `temporal_delta` | 3,051,178 (55.2%) | 11,173,859 B |
 
-**The delta view loses here, and that is the finding.** It holds 19,377
-distinct elements against the absolute view's 9,693: a delta between two
+**The delta view loses here, and that is the finding.** It holds 19,380
+distinct elements against the absolute view's 9,694: a delta between two
 different words scatters across the whole book, so the relation rule has less
 repetition to read. §16 measured the same view winning on real audio, where
 nearby samples are nearby values. A gain belongs to the representation.
 
 Stored take `reasoning/_data/read_perspective.json`; `tools read-perspective`
-prints it.
+prints it. Re-taken after Phase 219 simplified the module.
 
 *Last altered 12 December 2026 (Phase 217: R3 on the GLM's own sequence).*
 

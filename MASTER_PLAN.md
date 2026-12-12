@@ -187,6 +187,49 @@ as everything else: only the open phase is state.
 
 ---
 
+## Phase 220 — the llvq answer cites the proof of its count
+
+The first line of [`LEECH_SHELL_COUNT_STUDY.md`](studies/LEECH_SHELL_COUNT_STUDY.md)
+§7.3 said `tool llvq`'s answer names the Golay census and never says the count
+is proved. It says so now: `LeechShellCount.lean`'s `shellArr_correct` and
+`leech_shell_sizes`, after the figure, which is unchanged.
+
+* **The pin holds.** The phrases `is 34417656000` and `counted from the Golay
+  census` are kept, so `tool-leech-norm-12` passes; the figure is the same 6
+  shells, 196,560 kissing and 34,417,656,000 at norm 48.
+* **The move carries a declared cause** in `reasoning/declared_causes.py`, in
+  one place, as D21 asks.
+* **The frozen path was re-taken.** `tools frozen-path --write` asks all 178
+  baseline cases: 178 of 178 present, the same status on all 178, the same text
+  on 163. Of the 15 texts that moved, 14 carry a declared cause and one does
+  not: `report-capabilities` reads 36 probes where the baseline reads 33 (the
+  vision probes of 9 December 2026, now declared), and `report-blueprint` reads
+  25 of 39 claims where the baseline reads 26 — a claim the package used to
+  reproduce no longer does, and no round has said why. **B5 is false on that
+  one case and true on the other 177.** It is named, not papered over.
+
+*Last altered 12 December 2026 (Phase 220).*
+
+## Phase 219 — the perspective module, reviewed and cut
+
+A review of `reasoning/read_perspective.py` with fresh eyes. No figure of
+Phase 217 was wrong, and five things in the code around them were. Study:
+[`RGB_STUDY.md`](studies/RGB_STUDY.md) §19.
+
+* **A guard read 12.6 million elements to find two numbers.** `_checked` reads
+  `min` and `max` now.
+* **The views were two hand-written dictionaries**; they are one table.
+* **Two fields could not fail.** `counts_add` and `covers_block` were true by
+  construction, so mark P4 was reading its own construction. P4 is now the
+  tiling check: each view's seven blocks must chain from the first split to the
+  last, with no gap and no overlap.
+* **A mark searched the rows once per checkpoint**, and the report read its last
+  row with a list comprehension; both are direct now.
+* **The take was re-taken and all four marks hold.** The module is 393 lines
+  against 376: the marks check is longer because it can now fail.
+
+*Last altered 12 December 2026 (Phase 219).*
+
 ## Phase 218 — U4: the pinned answer set, re-taken
 
 U4 of [`RGB_STUDY.md`](studies/RGB_STUDY.md) §9.1 asks that the tree's pinned

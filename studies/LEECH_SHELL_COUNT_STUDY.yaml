@@ -32,7 +32,7 @@ follow_ups: []
 hand_fields: []
 id: LEECH_SHELL_COUNT_STUDY
 junctions: []
-last_altered: 31 October 2026
+last_altered: 12 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -87,6 +87,8 @@ sections:
   heading: 6. How it is measured
 - anchor: 7-what-came-out
   heading: 7. What came out
+- anchor: 8-the-answer-cites-the-proof-12-december-2026
+  heading: 8. The answer cites the proof (12 December 2026)
 - anchor: in-one-paragraph
   heading: In one paragraph
 status: closed
