@@ -24,6 +24,16 @@ finite claim for the build. `intake lean-defer` was refused — the record names
 no Lean file — so the next gate, Lean written, now reads `ready` rather than
 open. `intake check`: 63 records, 0 error(s), 30 note(s).
 
+**The advance.** The record moved `tested -> Lean written -> Lean verified ->
+measured` on 12 December 2026. The advance re-took its six named tests — 12, 34,
+23, 24, 25 and 19 passed — and `lean_check` passed; the stale-test note is gone.
+The acceptance quotes `PROGRAM_REGISTER_STUDY`'s own criterion and result (30 of
+30 unique, 30 of 30 shared, 0 wrong, 20 of 20 refusals, 6 of 6 marks) and its six
+marks. The record is not absorbed: absorption needs an item-level
+`absorbed_into`, which is P7's modules, and P7 waits on the owner. `intake
+check`: 63 records, 0 error(s), 27 note(s) — the stale-test note and the two
+record notes (`glm_gain`, `disposition`) are gone.
+
 ## The source index: where a name is written (11 December 2026)
 
 **The package.** The roadmap's P6, the program-text register. P5 gave it a

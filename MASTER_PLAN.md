@@ -236,6 +236,16 @@ The roadmap's intake record moves from `study_drafted` to `tested` with
 `tests/test_external_truth.py` named beside the earlier five tests, and its P5
 part is absorbed: the external ledger is the layer the roadmap asked for.
 
+* **The intake chain closed to `measured`.** P6 owes no Lean file: a count and
+  a refusal over one tree is not a proposition, so the record carries
+  `lean_not_owed` against `PROGRAM_REGISTER_STUDY` (`intake lean-defer` refuses
+  an item that names no Lean file). The record then moved `tested -> Lean
+  written -> Lean verified -> measured`: the advance re-took six test files
+  (12, 34, 23, 24, 25 and 19 passed) and `lean_check`, and the acceptance quotes
+  the study's criterion and result with its six marks. It is not absorbed --
+  absorption needs an item-level `absorbed_into`, which belongs to P7, and P7
+  waits on the owner's provenance for the 210 unresolved chemistry cells.
+
 ## Phase 205 — the census names the shortfall, and the bromine row corrected
 
 Phase 204 recorded the bromine row's wrong kind and left it. This round

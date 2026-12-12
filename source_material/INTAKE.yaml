@@ -90,9 +90,13 @@ items:
     gives: a typed derivation planner that answers the 30 pre-registered tasks exactly and refuses
       a control by naming the first unmet precondition, and a dashboard that reports an answer's safety
       apart from its coverage over every scored set
-    reaches: '`tool adversarial` and `tool dashboard` on the answering path -- the 37 declared cases
-      of `reasoning/adversarial_tasks` through `reasoning/adversarial_guard`, and the seven scored
-      sets through `reasoning/answer_dashboard`'
+    reaches: '`tool adversarial`, `tool dashboard` and `tool source` on the answering path -- the
+      37 declared cases of `reasoning/adversarial_tasks` through `reasoning/adversarial_guard`, the
+      seven scored sets through `reasoning/answer_dashboard`, and the 60 register queries through
+      `reasoning/program_register`'
+    shows: '`tool source` answers the 60 declared register queries with the file that writes each
+      name -- 30 unique and 30 shared, 0 wrong -- and a name written in several files is refused with
+      every file named: PYTHONPATH=src .venv/bin/python src/GLM.py -q "which file defines Interval"'
   disposition:
     decision: helps
     basis: 'reviewed 10 December 2026: the audit is dated 24 September 2026 against commit 7ba4f97,
@@ -103,7 +107,7 @@ items:
       set does not); P3 is the next build; P4 is part done; P5 is built (`EXTERNAL_TRUTH_STUDY`);
       P6 a sandbox as the item asks; P7 partly'
     date: 10 December 2026
-  stage: tested
+  stage: measured
   studies:
   - SEMANTIC_PLAN_STUDY
   - GENERALIZATION_LAYER_STUDY
@@ -275,12 +279,47 @@ items:
     detail: 'passed (exit 0): every collected test passed (pytest); 19 passed'
     date: 11 December 2026
     fingerprint: sha256:d560738f1a5cf3e7af405a6c75ca130481769e6f5de4f27f41ab1404b08c9724
+  - test: tests/test_derivation_tasks.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 12 passed'
+    date: 12 December 2026
+    fingerprint: sha256:6a27da29658f9d78c162d1a572f102268cc579f0d032388ae121ce2740b03887
+  - test: tests/test_derivation_planner.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 34 passed'
+    date: 12 December 2026
+    fingerprint: sha256:6a27da29658f9d78c162d1a572f102268cc579f0d032388ae121ce2740b03887
+  - test: tests/test_dialogue_state.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 23 passed'
+    date: 12 December 2026
+    fingerprint: sha256:6a27da29658f9d78c162d1a572f102268cc579f0d032388ae121ce2740b03887
+  - test: tests/test_adversarial_guard.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 24 passed'
+    date: 12 December 2026
+    fingerprint: sha256:6a27da29658f9d78c162d1a572f102268cc579f0d032388ae121ce2740b03887
+  - test: tests/test_answer_dashboard.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 25 passed'
+    date: 12 December 2026
+    fingerprint: sha256:6a27da29658f9d78c162d1a572f102268cc579f0d032388ae121ce2740b03887
+  - test: tests/test_external_truth.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 19 passed'
+    date: 12 December 2026
+    fingerprint: sha256:6a27da29658f9d78c162d1a572f102268cc579f0d032388ae121ce2740b03887
+  lean_check: '12 December 2026: OK'
+  lean_build: 'undated (): lake build passed with the axiom audit; 0 named file(s) and 0 file(s) in
+    their import closure match scripts/logs/lean_build_evidence.json (log not named)'
   lean_not_owed:
     study: PROGRAM_REGISTER_STUDY
     why: P6 states counts and refusals read from the package own Python text -- 11,683 entries, 60
       answers, 20 refused spans -- and no proposition that holds over all cases; a Lean register would
       need the build tree and is a different item (PROGRAM_REGISTER_STUDY section 6)
     date: 12 December 2026
+  measured: 'PROGRAM_REGISTER_STUDY: 30 of 30 unique names and 30 of 30 shared names answered, 0 wrong;
+    20 of 20 disagreeing entries refused; 6 of 6 marks'
   glm_use:
     command: .venv/bin/python src/GLM.py -q "show the answer dashboard"
     date: 11 December 2026
@@ -288,6 +327,22 @@ items:
       right value in the wrong form each counted apart, safe coverage 112/117'
     status: pass
     output: 7 of 7 marks hold [read as `tool dashboard`]
+  acceptance:
+    study: PROGRAM_REGISTER_STUDY
+    criterion: on a held-out set of definitions, require zero confident wrong file claims, an independently
+      measured improvement over lexical search, and a refusal when structural and source-index evidence
+      disagree
+    result: 30 of 30 unique names and 30 of 30 shared names answered, 0 wrong; 20 of 20 disagreeing
+      entries refused; 6 of 6 marks
+    marks:
+    - R1
+    - R2
+    - R3
+    - R4
+    - R5
+    - R6
+    decision: accept
+    date: 12 December 2026
   parts:
   - part: P0 reproducible release and evaluation hygiene
     status: closed
@@ -380,14 +435,12 @@ items:
     answers are exact rationals: 6 m/s, 8 g/cm^3, 2500 m, 1.6 m (the greatest of three heights), 18
     g/mol and 8/9. `check()` holds: 30 tasks, six per kind, unique ids, every control names its first
     unmet precondition and expects a refusal, no solvable task names one. 12 tests pass.'
-  last_action: '12 December 2026: Lean: none owed (PROGRAM_REGISTER_STUDY) -- P6 states counts and
-    refusals read from the package own Python text -- 11,683 entries, 60 answers, 20 refused spans
-    -- and no proposition that holds over all cases; a Lean register would need the build tree and
-    is a different item (PROGRAM_REGISTER_STUDY section 6)'
+  last_action: '12 December 2026: advanced to measured'
   next_step: 'P7 is the next package: it waits on provenance for the 210 unresolved chemistry cells,
-    which is the owner''s. P6 records no Lean owed -- the Python source index states no finite claim
-    for the build to check; the Lean owed for P3, P4, P5, the adversarial set and the dashboard needs
-    the owner''s toolchain.'
+    which is the owner''s, and the record stands at measured until it is taken -- absorption needs an
+    item-level absorbed_into, which is P7''s modules, so the item is not absorbed while P7 is open.
+    P6 records no Lean owed -- the Python source index states no finite claim for the build to check;
+    the Lean owed for P3, P4, P5, the adversarial set and the dashboard needs the owner''s toolchain.'
 - id: HISTORY_RECORDED_NOW_V4_STUDY
   path: ToDo/HISTORY_RECORDED_NOW_V4_STUDY.md
   kind: full study
