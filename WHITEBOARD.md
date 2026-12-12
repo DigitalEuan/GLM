@@ -24,6 +24,16 @@ status on all, 163 the same text. 15 texts moved, **14 declared and one not**:
 probes of 9 December 2026, now declared), and `report-blueprint` read 25 of 39
 claims where the baseline reads 26.
 
+**The three readings were re-taken (Phase 222)** after the sample and the
+timing moved: `sextet_atlas` holds all six marks in 3,399 milliseconds,
+`exact_compare` holds all five (100 of 100 sampled pairs agree, no budget), and
+`program_register` holds all six over 11,788 definitions in 599 files, 8,743
+names and 1,049 shared. The D9 xor inventory is whole, so all three inventories
+of `test_exactness` hold. `RGB_STUDY.yaml` did not parse (seven anchors
+indented under the wrong parent, one unquoted colon); it parses now, and its
+marks and test references are declared in `hand_fields` so the derivation
+keeps them.
+
 **The blueprint claim was then found and fixed (Phase 221).** The claim that
 moved is the ledger's first: the UBP bans floats, randomness and hashing across
 the six core sub-packages. Three modules of `reasoning/` had acquired a site it

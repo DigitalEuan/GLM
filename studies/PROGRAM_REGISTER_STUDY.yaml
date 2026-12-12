@@ -7,7 +7,7 @@
 # Last altered 12 December 2026 (study_manifest --sync).
 
 controls: []
-deciding_figure: 11,683 definitions in 593 files; 30 of 30 unique names and 30 of 30 shared names answered,
+deciding_figure: 11,788 definitions in 599 files; 30 of 30 unique names and 30 of 30 shared names answered,
   0 wrong; 20 of 20 disagreeing entries refused; 6 of 6 marks.
 directives:
 - D7
@@ -99,7 +99,7 @@ successors: []
 superseded_by: ''
 supersedes: []
 title: The program-text register — where a name is written, checked against the source
-verdict: 'The register covers the tree''s own source: 11,683 definitions in 593 files, each with its module,
+verdict: 'The register covers the tree''s own source: 11,788 definitions in 599 files, each with its module,
   kind, signature, first docstring line, absolute imports and span, and a declared sample of 120 entries
   re-read from its files. It answers all 30 unique-name queries with the file that writes the name, and
   all 30 shared-name queries through the calling module''s imports, with 0 wrong answers; the whole-word

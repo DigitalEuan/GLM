@@ -4,7 +4,8 @@
 
 **Question.** The intake item `dimensions_aristotle` states the sextet structure of the Golay code: 1,771 ways to split the 24 coordinates into six tetrads, the octad profile 15 / 384 / 360, a 23-cycle acting as 77 orbits of 23, and Lemma EIO. The 8 December round re-derived all of it inside a test file. What does it give the machine, and can the machine be asked?
 
-**Verdict.** It gives answers about the code's own six-way structure, computed from the code's octads and nothing else: the census (759 octads, 10,626 tetrads each in five octads, 1,771 classes of six, the profile 15 / 384 / 360 on every class, EIO on 10,626 of 10,626, 77 orbits of 23), and for any four coordinates the class they belong to — its six tetrads, the five octads that carry it, and its profile. That is now `tool sextet`, and it holds all six declared marks in 3.5 seconds. The derivation moved out of the test into `reasoning/sextet_atlas`, so the module and the test cannot drift apart.
+**Verdict.** It gives answers about the code's own six-way structure, computed from the code's octads and nothing else: the census (759 octads, 10,626 tetrads each in five octads, 1,771 classes of six, the profile 15 / 384 / 360 on every class, EIO on 10,626 of 10,626, 77 orbits of 23), and for any four coordinates the class they belong to — its six tetrads, the five octads that carry it, and its profile. That is now `tool sextet`, and it holds all six declared marks in 3,399
+milliseconds. The derivation moved out of the test into `reasoning/sextet_atlas`, so the module and the test cannot drift apart.
 
 **Deciding figure.** 1,771 classes, 10,626 tetrads, 759 octads, the profile 15 / 384 / 360 on every class, EIO on 10,626 of 10,626, 77 orbits of 23, and 50 of 50 tetrad queries answered with 4 of 4 wrong-sized subsets refused.
 
@@ -15,6 +16,8 @@
 **Code:** [`sextet_atlas.py`](../src/glm_universal/reasoning/sextet_atlas.py), reached as `tool sextet`
 **Supplied item:** `source_material/ToDo/dimensions_aristotle` (byte as supplied)
 **Created 10 December 2026.**
+**Last altered 12 December 2026** (Phase 221 changed the timing: mark S6 reads
+whole milliseconds, not seconds; Phase 222 re-took the reading in §4).
 
 ---
 
@@ -70,7 +73,8 @@ against the module's own figures.
 
 ## 4. The measurement
 
-`atlas_report()` takes 3.5 seconds:
+`atlas_report()` takes 3,399 milliseconds (3.4 seconds) on this machine, timed
+in whole milliseconds:
 
 | mark | declared | measured |
 |---|---|---|
@@ -79,7 +83,7 @@ against the module's own figures.
 | **S3** | EIO on 10,626 of 10,626 | 10,626 of 10,626 |
 | **S4** | 77 orbits of 23, none fixed | 77 orbits, every length 23 |
 | **S5** | 50 answered, 4 refused | 50 of 50 answered, 4 of 4 refused |
-| **S6** | under 10 seconds | 3.5 seconds |
+| **S6** | under 10 seconds | 3,399 milliseconds |
 
 All six hold; `holds` is true.
 

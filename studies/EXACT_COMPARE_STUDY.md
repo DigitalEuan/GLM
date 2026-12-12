@@ -15,6 +15,9 @@
 **Code:** [`exact_compare.py`](../src/glm_universal/reasoning/exact_compare.py), reached as `tool compare`
 **Supplied item:** `source_material/ToDo/hiding_in_floats` (byte as supplied)
 **Created 10 December 2026.**
+**Last altered 12 December 2026** (Phase 221 replaced the `random` null model
+with `integrity.stream_words`; Phase 222 re-took the reading in §4, which is no
+longer timed).
 
 ---
 
@@ -95,12 +98,14 @@ and any arithmetic combination of those, e.g. (1+sqrt(5))/2 or pi/4.
 
 ## 4. The measurement
 
-`compare_report()` takes 0.02 seconds:
+`compare_report()` is not timed: it recomputes five marks and reports each one,
+and no mark names a duration (a timing is a property of the machine, not of the
+comparison):
 
 | mark | declared | measured |
 |---|---|---|
 | **D1** | 4 of 4 right, rounded differing on each | 4 of 4 right, rounded "equal" on all four |
-| **D2** | 100 of 100 agreeing, inside the budget | 100 of 100 agreeing, each at no budget because both sides are exact rationals |
+| **D2** | 100 of 100 agreeing, inside the budget | 100 of 100 agreeing, each at no budget because both sides are exact rationals (the pairs are drawn from `integrity.stream_words`, not from `random`) |
 | **D3** | undecided at 40, the larger budget of 96 decides, undecided against itself | undecided / above / undecided |
 | **D4** | the router answers, the unknown notation is refused | answered; refused with the notations named |
 | **D5** | no float literal, no `float()` call | none |

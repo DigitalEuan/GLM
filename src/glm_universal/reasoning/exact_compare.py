@@ -237,7 +237,7 @@ def compare_report() -> Dict[str, object]:
         worst = max(worst, int(answer.get("decided_at", 0)))
     marks.append({
         "mark": "D2",
-        "says": "100 random rational pairs agree with Fraction's order, each "
+        "says": "100 sampled rational pairs agree with Fraction's order, each "
                 "decided inside the budget",
         "holds": agree == 100 and worst <= BUDGET,
         "agree": agree,

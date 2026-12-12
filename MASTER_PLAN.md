@@ -187,6 +187,33 @@ as everything else: only the open phase is state.
 
 ---
 
+## Phase 222 — the three readings re-taken, and their figures brought level
+
+Phase 221 changed the sample of one reading and the timing of another, so three
+readings were re-taken and every figure their studies quote was checked against
+the new take.
+
+* **`sextet_atlas`**: all six marks hold; the census takes **3,399
+  milliseconds** where the study quoted 3.5 seconds. The bar is still "under 10
+  seconds", now read in whole milliseconds.
+* **`exact_compare`**: all five marks hold, with 100 of 100 sampled pairs
+  agreeing at no budget. The pairs come from `integrity.stream_words` now, and
+  the study's "takes 0.02 seconds" is gone: no mark names a duration, and the
+  report is not timed.
+* **`program_register`**: all six marks hold over **11,788 definitions in 599
+  files, 8,743 distinct names, 1,049 of them shared** — the study read 11,683 /
+  593 / 8,692 / 1,046, and `measure()` takes about **47 seconds**, not three.
+  The text check of §4.1 now finds one file for 30 of 30 sampled unique names:
+  no sampled name is written in a second file any more, so the scope's two
+  exclusions (`fit` nested twice, `top_of` inside a script string) are checked
+  by name, and that test is green for the first time since the sample moved.
+* **The D9 xor inventory is whole.** Its two undeclared modules,
+  `reasoning/rgb_space.py` (a Hamming distance) and `reasoning/sextet_atlas.py`
+  (mask addition in F2^24), are declared with their roles, so
+  `tests/test_exactness.py` passes all three inventories.
+
+*Last altered 12 December 2026 (Phase 222).*
+
 ## Phase 221 — the claim that stopped reproducing, found and fixed
 
 `report blueprint` read 25 of 39 claims where the frozen baseline reads 26. The

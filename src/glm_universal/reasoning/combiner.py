@@ -393,6 +393,13 @@ XOR_SITES: Tuple[Tuple[str, Tuple[str, ...], str], ...] = (
     ("reasoning/second_view.py", ("group-law", "metric"),
      "an error burst added to each stored view in F2^24, and the octad "
      "gaps between declared cases"),
+    ("reasoning/sextet_atlas.py", ("group-law",),
+     "the octads and tetrads are F2^24 masks: the other five tetrads of a "
+     "class are the octads that carry one added to it, and the QR code's "
+     "division is addition in F2"),
+    ("reasoning/rgb_space.py", ("metric",),
+     "hamming(): the popcount of the difference of two 24-bit masks, which "
+     "is a distance between addresses"),
     ("reasoning/catalog.py", ("group-law",),
      "study addresses combined in F2^24"),
     ("reasoning/coherence.py", ("metric",),

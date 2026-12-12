@@ -4,7 +4,7 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 10 December 2026 (study_manifest --sync).
+# Last altered 12 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: 1,771 classes, 10,626 tetrads, 759 octads, the profile 15 / 384 / 360 on every class,
@@ -29,7 +29,7 @@ follow_ups: []
 hand_fields: []
 id: SEXTET_ATLAS_STUDY
 junctions: []
-last_altered: 10 December 2026
+last_altered: 12 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -84,6 +84,6 @@ verdict: 'It gives answers about the code''s own six-way structure, computed fro
   nothing else: the census (759 octads, 10,626 tetrads each in five octads, 1,771 classes of six, the
   profile 15 / 384 / 360 on every class, EIO on 10,626 of 10,626, 77 orbits of 23), and for any four coordinates
   the class they belong to — its six tetrads, the five octads that carry it, and its profile. That is
-  now `tool sextet`, and it holds all six declared marks in 3.5 seconds. The derivation moved out of the
-  test into `reasoning/sextet_atlas`, so the module and the test cannot drift apart.'
+  now `tool sextet`, and it holds all six declared marks in 3,399 milliseconds. The derivation moved out
+  of the test into `reasoning/sextet_atlas`, so the module and the test cannot drift apart.'
 wobble_deps: []

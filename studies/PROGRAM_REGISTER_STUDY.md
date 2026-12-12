@@ -4,9 +4,9 @@
 
 **Question.** The roadmap's P6 asks for a program-text register of structured facts — module, definition name, imports, signature, source span — and for lexical, structural and dependency-based addressing to be measured against the current syntax-only geometry, on a held-out set, with zero confident wrong file claims and a refusal when the structural and source evidence disagree. Does a register built from the tree's own source locate a definition's file exactly, refine the lexical answer with the import graph, and refuse when its index and the source no longer agree?
 
-**Verdict.** The register covers the tree's own source: 11,683 definitions in 593 files, each with its module, kind, signature, first docstring line, absolute imports and span, and a declared sample of 120 entries re-read from its files. It answers all 30 unique-name queries with the file that writes the name, and all 30 shared-name queries through the calling module's imports, with 0 wrong answers; the whole-word lexical baseline answers none of the 30 shared queries with a single file. 20 entries whose span no longer matches the source are refused as disagreements rather than answered, nothing in the index is a float, and the register is on the answering path as `tool source`.
+**Verdict.** The register covers the tree's own source: 11,788 definitions in 599 files, each with its module, kind, signature, first docstring line, absolute imports and span, and a declared sample of 120 entries re-read from its files. It answers all 30 unique-name queries with the file that writes the name, and all 30 shared-name queries through the calling module's imports, with 0 wrong answers; the whole-word lexical baseline answers none of the 30 shared queries with a single file. 20 entries whose span no longer matches the source are refused as disagreements rather than answered, nothing in the index is a float, and the register is on the answering path as `tool source`.
 
-**Deciding figure.** 11,683 definitions in 593 files; 30 of 30 unique names and 30 of 30 shared names answered, 0 wrong; 20 of 20 disagreeing entries refused; 6 of 6 marks.
+**Deciding figure.** 11,788 definitions in 599 files; 30 of 30 unique names and 30 of 30 shared names answered, 0 wrong; 20 of 20 disagreeing entries refused; 6 of 6 marks.
 
 **Recomputed by.** `glm_universal.reasoning.program_register.measure`
 
@@ -15,6 +15,7 @@
 **Code:** [`program_register.py`](../src/glm_universal/reasoning/program_register.py)
 **Supplied item:** `source_material/ToDo/GLM_IMPROVEMENT_ROADMAP.md`, P6, byte as supplied
 **Created 11 December 2026** (the marks of §2 were written before the module named above existed).
+**Last altered 12 December 2026** (Phase 222: the figures of §3, §4 and §4.1 re-taken — 11,788 definitions in 599 files, 8,743 names, 1,049 shared; the sample moved with the tree, so the text check's two exclusions are now checked by name).
 **Last altered 12 December 2026** (the independent text check of §4; §7: an ambiguous name asked in English now shows the refusal that names the files).
 **Last altered 11 December 2026** (the measurement of §4 taken; §5 to §7 written from it).
 
@@ -76,14 +77,14 @@ Beside the entries the index keeps each file's SHA-256 and each module's file an
 
 | mark | figure | met |
 |---|---|---|
-| **R1** | 11,683 entries and 11,683 definitions counted by a second traversal; 0 entries with a required field missing; 120 of 120 sampled spans re-read | met |
+| **R1** | 11,788 entries and 11,788 definitions counted by a second traversal; 0 entries with a required field missing; 120 of 120 sampled spans re-read | met |
 | **R2** | 30 of 30 unique names answered, 0 wrong, 0 refused | met |
 | **R3** | 30 of 30 shared names answered through the import graph, 0 wrong; the lexical baseline answers 0 of the 30 with a single file | met |
 | **R4** | 20 of 20 altered spans refused as disagreements, 0 answered | met |
-| **R5** | no float in the index; two builds give the same 593 digests | met |
+| **R5** | no float in the index; two builds give the same 599 digests | met |
 | **R6** | `tool source` answers, resolves and refuses: 3 of 3 | met |
 
-Six of six marks. The register holds 11,683 definitions in 593 files, 8,692 distinct names, of which 1,046 are written in more than one file. The `unique` count in the module is 30 and the `shared` count 30, as declared; no query answered a file other than the one expected.
+Six of six marks. The register holds 11,788 definitions in 599 files, 8,743 distinct names, of which 1,049 are written in more than one file. The `unique` count in the module is 30 and the `shared` count 30, as declared; no query answered a file other than the one expected.
 
 Two examples, read from the same measurement:
 
@@ -103,14 +104,16 @@ nothing with the register: no `ast`, no entry, no import graph. Three tests in
   as text — its import statements, with the continuation lines joined by hand
   — and one of them must name the module that writes the answer: **30 of 30**.
 * **The file count.** The text search for a `def` or `class` naming the name
-  finds exactly one file for **28 of the 30** unique names. For the other two it
-  finds a second file, and both are places the register's declared scope leaves
-  out: `fit` is also written inside two function bodies in
-  `reasoning/colour_induction.py` (not a module-level or class-body
-  definition), and `top_of` is also written inside a synthesised script held as
-  a string constant in `reasoning/stepwise_script.py` (not code). The text
-  search says *these words occur*; the register says *this declaration is
-  written here*, and the two extra hits are the difference.
+  finds exactly one file for **30 of the 30** unique names sampled today. The
+  places where the register's declared scope leaves a word out are still in the
+  tree, and the test checks them by name rather than by sample: `fit` is also
+  written inside two function bodies in `reasoning/colour_induction.py` (not a
+  module-level or class-body definition), and `top_of` is also written inside a
+  synthesised script held as a string constant in
+  `reasoning/stepwise_script.py` (not code). The text search says *these words
+  occur*; the register says *this declaration is written here*, and the extra
+  hits are the difference. Neither name is in the 30 of today, which is why the
+  sampled clause reads 30 of 30 and the clause is not the whole check.
 
 No answer moved. The check is the register's evidence confirmed from outside it,
 and the two disagreements are named rather than tuned away.
@@ -132,7 +135,7 @@ The current syntax-only geometry is not measured again here. Its own study recor
 * **No structural query set.** §5 says what it is worth and why it is not measured: 0 of 60 by construction.
 * **No syntax-only geometry on files.** §5 quotes its record rather than re-running it; a file-level reading of the geometry would be a different experiment, and the roadmap forbids the geometry from making that claim without this register.
 * **The answering path is one tool.** `tool source` and three English openings reach the register. Nothing else in the router uses it yet; the roadmap's promotion criteria do not ask for more, and the refusal contract is unchanged.
-* **The register is not written to disk.** It is built from the tree on each call, in about three seconds; a stored copy would be a second source of truth, and the source is what a claim is checked against.
+* **The register is not written to disk.** It is built from the tree on each call, in about 47 seconds on this machine (46,838 milliseconds measured over 599 files); a stored copy would be a second source of truth, and the source is what a claim is checked against.
 
 ## 7. Asking for it
 

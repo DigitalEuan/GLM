@@ -42,7 +42,9 @@ file_refs:
   - test_word_address.py
   wheel: []
 follow_ups: []
-hand_fields: []
+hand_fields:
+- marks
+- file_refs.test
 id: RGB_STUDY
 junctions: []
 last_altered: 12 December 2026
@@ -75,7 +77,7 @@ marks:
   - U3
   missed: []
 perturbations: []
-phase: 219
+phase: 210
 predecessors: []
 question: Does the supplied item `rgb_study` — an exact 256 × 256 × 256 RGB working space with candidate-frontier
   certificates, byte accounting, a model-use gate and reversible read perspectives — offer the GLM a claim
@@ -114,20 +116,22 @@ sections:
   heading: 12. Every address reading, and a bound that cuts (12 December 2026)
 - anchor: 13-the-whole-book-and-what-a-narrower-cell-costs-declared-12-december-2026
   heading: 13. The whole book, and what a narrower cell costs (declared 12 December 2026)
-  - anchor: 9-the-glms-use-of-the-space-declared-12-december-2026
-    heading: 9. The GLM's use of the space, declared (12 December 2026)
-  - anchor: 14-where-the-answer-stands-a-spatially-oriented-read-and-the-ties-measured-declared-12-december-2026
-    heading: 14. Where the answer stands: a spatially oriented read, and the ties measured (declared 12 December 2026)
-  - anchor: 15-the-items-own-gate-on-real-data-12-december-2026
-    heading: 15. The item's own gate, on real data (12 December 2026)
-  - anchor: 16-one-walk-per-reading-the-words-own-point-and-the-audio-path-on-real-data-12-december-2026
-    heading: 16. One walk per reading, the word's own point, and the audio path on real data (12 December 2026)
-  - anchor: 17-one-read-perspective-on-the-glms-own-sequence-12-december-2026
-    heading: 17. One read perspective on the GLM's own sequence (12 December 2026)
-  - anchor: 18-u4-the-pinned-answer-set-re-taken-12-december-2026
-    heading: '18. U4: the pinned answer set, re-taken (12 December 2026)'
-  - anchor: 19-the-perspective-module-reviewed-and-cut-12-december-2026
-    heading: 19. The perspective module, reviewed and cut (12 December 2026)
+- anchor: 15-the-items-own-gate-on-real-data-12-december-2026
+  heading: 15. The item's own gate, on real data (12 December 2026)
+- anchor: 16-one-walk-per-reading-the-words-own-point-and-the-audio-path-on-real-data-12-december-2026
+  heading: 16. One walk per reading, the word's own point, and the audio path on real data (12 December
+    2026)
+- anchor: 17-one-read-perspective-on-the-glms-own-sequence-12-december-2026
+  heading: 17. One read perspective on the GLM's own sequence (12 December 2026)
+- anchor: 19-the-perspective-module-reviewed-and-cut-12-december-2026
+  heading: 19. The perspective module, reviewed and cut (12 December 2026)
+- anchor: 18-u4-the-pinned-answer-set-re-taken-12-december-2026
+  heading: '18. U4: the pinned answer set, re-taken (12 December 2026)'
+- anchor: 14-where-the-answer-stands-a-spatially-oriented-read-and-the-ties-measured-declared-12-december-2026
+  heading: '14. Where the answer stands: a spatially oriented read, and the ties measured (declared 12
+    December 2026)'
+- anchor: 9-the-glms-use-of-the-space-declared-12-december-2026
+  heading: 9. The GLM's use of the space, declared (12 December 2026)
 status: open
 successors: []
 superseded_by: ''
