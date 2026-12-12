@@ -353,6 +353,38 @@ listed distance. The measurement shows that a narrower cell buys
 `certified_tie_complete` for a third of the words and costs nothing in
 addresses measured; it does not show that any width proves every tie.
 
+## 15. The item's own gate, on real data (12 December 2026)
+
+The intake's open item was that the item's own scripts wait on data it does not
+ship. The owner notes that real images and audio can be fetched, and that a
+submission CSV sits in
+`source_material/ToDo/squares_in_squares/workspace/submission/submission.csv`.
+So this round runs the item's promoted path from its own `scripts/`, with the
+output written outside the tree.
+
+* **Source.** A real 256 × 256 JPEG
+  (`https://picsum.photos/seed/glm/256/256.jpg`, sha256
+  `cab312de8b57b604…`), read by Pillow 13.0.0. Nothing was written into `source_material/`: `git
+  status` is clean after the run.
+* **The gate.** `scripts/tct_phase5_deployment_pipeline.py` exits **0** with
+  `all_checks_pass: true`, and every one of its seven checks is true: exact
+  round-trip, relation-record equality, rank frontier, record count, production
+  variant, precomputed tuple cache, same-image reference count. Relation record
+  mismatches: **0**.
+* **The figures.** 32,768 test pixels; 19,325 rank records (59.0%) and 13,443
+  literal records (41.0%); maximum rank 256; record sha256
+  `71755bc836a6fc9f…`, the same hash the same-image reference pass gives. The
+  reference pass took 94.8 s and the promoted pass 89.9 s (**1.05×**), at a peak
+  RSS of 435,148 KiB. The item's 1.2× on its own dpisha image does not carry to
+  this one.
+* **The certificate on real data.** 11,172 RGB queries, **11,172 certified**
+  and 0 exhaustive, at a maximum shell radius of 13. That is the item's own
+  bound doing on one image what §12-§14 do on the address book.
+* **What is still open.** The audio and puzzle paths of steps 41-42 want an
+  uncompressed PCM16 WAV and the item's `puzzles.csv` (`starting_values`,
+  `targets`). The squares submission CSV is real data in the tree, but its
+  schema is `id,n,square_id,x,y,angle`, so it is not that file.
+
 ## 14. Where the answer stands: a spatially oriented read, and the ties measured (declared 12 December 2026)
 
 §12 and §13 put the item's completeness certificate on a word's nearest list,

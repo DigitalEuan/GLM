@@ -7449,7 +7449,11 @@ items:
   stage: study_drafted
   studies:
   - RGB_STUDY
-  last_action: '12 December 2026: the first use taken on the machine''s own 4,096 codewords (`tools
+  last_action: '12 December 2026: the item''s own deployment pipeline ran on a real 256x256 JPEG from
+    its own scripts and passed all seven of its own checks (exact round-trip, relation-record equality,
+    rank frontier, record count, production variant, tuple cache, reference count; 0 mismatches; 11,172
+    of 11,172 RGB queries certified; promoted 89.9 s against reference 94.8 s, 435,148 KiB peak).
+    Earlier: the first use taken on the machine''s own 4,096 codewords (`tools
     rgb-space --write`): all 16,777,216 addresses round-trip, 4,096 words are 12,288 bytes and replay
     digest-equal, 64 of 64 certificates are tie-complete with 0 mismatches, and the RGB-nearest
     neighbours of 3,372 of 4,096 codewords sit at the code''s least Hamming weight of 8 against 281
