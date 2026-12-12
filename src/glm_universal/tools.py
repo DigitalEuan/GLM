@@ -43,7 +43,9 @@ amended mark beside its original; third pass: ``domains`` says when the
 census is not taken, and ``oscjunction --write`` stores the full measurement).
 
 Last altered 12 December 2026 (Phase 223: ``friction-four``, the attractor
-census over the sample frozen by address).
+census over the sample frozen by address.  Phase 224: ``--write`` re-takes it
+and pins it to the corpus digest, and the handler says whether the corpus still
+matches the take).
 
 Exit codes: ``0`` if what was asked for holds, ``1`` if a report found a
 defect, ``2`` if the arguments were not understood.
@@ -1944,18 +1946,26 @@ def _friction_four(args: argparse.Namespace) -> int:
     sample frozen by address -- the marks of ``studies/FRICTION_FOUR_STUDY.md``
     §3, re-read on demand."""
     from .knowledge import friction_four as f4
+    if args.write:
+        print(f"wrote {f4.take()}")
     report = f4.measure()
     if args.json:
         print(json.dumps(_plain(report), indent=1, sort_keys=True))
         return 0
+    condition = f4.state()
+    print(f"corpus            {condition['verdict']}")
+    print(f"reading           {report.get('source')}")
     for mark in f4.MARKS:
-        print(f"{mark}  {'met' if report['marks'][mark] else 'MISSED'}")
+        print(f"{mark}  {'met' if report['marks'].get(mark) else 'MISSED'}")
     print(f"prompts {report['prompts']}, basin {report['basin']} taken by "
           f"{report['basin_count']}, refused {report['refused']}")
     print(f"discount moves {report['moved']} first choices; first token right "
           f"{report['plain_right']} plain, {report['discounted_right']} "
           f"discounted")
-    return 0 if report["holds"] else 1
+    if not condition["fresh"]:
+        print("the corpus moved since the take: `friction-four --write` "
+              "re-takes the reading on the corpus as it stands")
+    return 0 if report.get("holds") and condition["fresh"] else 1
 
 
 def _friction_two(args: argparse.Namespace) -> int:
@@ -7604,6 +7614,9 @@ def _parser() -> argparse.ArgumentParser:
         "friction-four",
         help="friction, the fourth pass: the attractor census over the sample "
              "frozen by address (Phase 223)")
+    f4p.add_argument("--write", action="store_true",
+                     help="re-take the reading (~2 minutes) and pin it to "
+                          "the corpus digest it read")
     f4p.add_argument("--json", action="store_true")
     f4p.set_defaults(handler=_friction_four)
 

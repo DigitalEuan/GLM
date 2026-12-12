@@ -1,0 +1,41 @@
+{
+ "basin": "</s>",
+ "basin_count": 10,
+ "corpus_digest": "84e84b575fdc8400c6bcb3cb5b865b43133579cf52a3684af818202423c82131",
+ "counts": [
+  [
+   "</s>",
+   10
+  ],
+  [
+   "the",
+   10
+  ],
+  [
+   "1",
+   2
+  ],
+  [
+   "6",
+   2
+  ],
+  [
+   "be",
+   2
+  ]
+ ],
+ "discounted_right": 12,
+ "holds": false,
+ "marks": {
+  "F1": true,
+  "F2": false,
+  "F3": true,
+  "F4": true,
+  "F5": true
+ },
+ "moved": 8,
+ "plain_right": 12,
+ "prompts": 64,
+ "refused": 0,
+ "sample_digest": "5ffba57a65353907e2b51a20ea251956203d0c5d44f83e707c28a69f8e99c103"
+}

@@ -187,6 +187,37 @@ as everything else: only the open phase is state.
 
 ---
 
+## Phase 224 — the reading pinned to the corpus it read
+
+Phase 223's study named a weakness of its own reading: the corpus model is the
+whole corpus, the studies included, so a reading taken while a study is written
+moves under the writer's hand — and it did, three times, on prose alone.
+
+* **A take now carries the corpus digest it read** (`knowledge.digest`) beside
+the sample's own digest. `state()` compares it with the corpus as it stands and
+says `current` or `stale`; `measure()` returns the stored take while the corpus
+matches and a live reading otherwise; `tools friction-four` prints which one it
+returned and exits 1 when the corpus has moved.
+* **The figures of record live in one place** —
+`knowledge/_data/friction_four.json` — and the study no longer copies them. A
+copied figure is wrong at the next edit; the take and its digest are the
+reading.
+* **Two marks were being asserted, not measured.** `compute()` set F4 and F5
+True and only `measure()` overwrote them, so a direct `compute()` reported marks
+that nothing had measured. `compute()` now decides F1, F2 and F3 and nothing
+else; `read()` is the only place F4 and F5 are measured, by comparing two builds
+of the sample and two whole readings. A test holds that shape.
+* **The empty `report()` alias is gone.**
+* **The reading was re-taken** against the corpus as it stands and pinned to
+its digest: `corpus current`, five marks met, 12 of 64 prompts on the top
+token. 11 tests pass in `tests/test_friction_four.py`.
+* **The next reading is declared, not started.**
+[`FRICTION_FOUR_STUDY.md`](studies/FRICTION_FOUR_STUDY.md) §8 writes the four
+marks of the contact score weighted by the basin (G1 to G4) and names the
+control, so the next round measures against a bar set before its module exists.
+
+*Last altered 12 December 2026 (Phase 224).*
+
 ## Phase 223 — the valley read as a basin, and a sample frozen by address
 
 The fourth friction line, [

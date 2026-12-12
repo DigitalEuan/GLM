@@ -7,11 +7,12 @@
 # Last altered 12 December 2026 (study_manifest --sync).
 
 controls: []
-deciding_figure: 64 prompts from the address sample, the top first token taken by 5 to 11 of them, 6 to
-  13 first choices moved by the discount, and the first token never worse than the plain reading. The
-  four takes and their marks are in §4.
+deciding_figure: F1, F4 and F5 held on every take; F2 alternated; F3 held on the first takes and was missed
+  on the take of record. The take of record is pinned to the digest of the corpus it read, so its figures
+  no longer move under the writer's hand.
 directives:
 - D7
+- D13
 evidence: []
 faculty: unknown
 file_refs:
@@ -43,8 +44,13 @@ marks:
   - F3
   - F4
   - F5
+  - G1
+  - G2
+  - G3
+  - G4
   met: []
-  missed: []
+  missed:
+  - F3
 perturbations: []
 phase: 0
 predecessors: []
@@ -69,18 +75,22 @@ sections:
   heading: 3. The marks, declared before the module was written
 - anchor: 4-the-measurement
   heading: 4. The measurement
-- anchor: 5-what-this-round-does-not-do
-  heading: 5. What this round does not do
-- anchor: 6-the-files
-  heading: 6. The files
+- anchor: 5-the-corpus-the-reading-lands-on
+  heading: 5. The corpus the reading lands on
+- anchor: 6-what-this-round-does-not-do
+  heading: 6. What this round does not do
+- anchor: 7-the-files
+  heading: 7. The files
+- anchor: 8-the-next-reading-declared
+  heading: 8. The next reading, declared
 status: closed
 successors: []
 superseded_by: ''
 supersedes: []
 title: Friction, the fourth pass — the valley read as a basin
-verdict: 'The basin is real and the discount never costs accuracy: the top first token takes one prompt
-  in six to one in thirteen, the discount moves a few of the sixty-four choices, and the first token is
-  right at least as often as the plain reading every time. Whether the basin is *singular* is a margin
-  of a few prompts, and it is not settled by 64 of them — the mark that asks for it alternated across
-  four takes.'
+verdict: 'The basin is real: one first token takes between one prompt in thirteen and one in four, and
+  the census accounts for the whole sample every time. The discount is **not a gain**: it moved a handful
+  of the sixty-four choices and its first token was right at best three times more often than the plain
+  reading''s — and on one take one time fewer, so F3 was missed there. Whether the basin is *singular*
+  is a margin of a few prompts, and 64 of them do not settle it.'
 wobble_deps: []

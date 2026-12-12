@@ -24,6 +24,19 @@ status on all, 163 the same text. 15 texts moved, **14 declared and one not**:
 probes of 9 December 2026, now declared), and `report-blueprint` read 25 of 39
 claims where the baseline reads 26.
 
+**The next friction reading is declared (Phase 224).**
+`FRICTION_FOUR_STUDY.md` §8 sets four marks (G1 to G4) for the contact score
+weighted by the basin, and names the control (the same reading with the weight
+at one). Its module is not written.
+
+**The friction reading is pinned to its corpus (Phase 224).** A take now stores
+the corpus digest it read; `tools friction-four` says `current` or `stale` and
+exits 1 when the corpus moved, and the figures of record live in
+`knowledge/_data/friction_four.json` only — the study stopped copying them,
+because a copied figure is wrong at the next edit. `compute()` no longer sets
+F4 and F5 (they are measured by `read()`), and the empty `report()` alias is
+gone.
+
 **Friction, the fourth pass (Phase 223).** `knowledge/friction_four.py` keeps
 the 64 held-out sentences whose own words have the smallest digests, counts the
 distinct prompts that take each first token (the basin), and discounts a token
