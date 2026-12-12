@@ -621,27 +621,59 @@ def top_of(row: Mapping[str, int]) -> Tuple[int, Tuple[str, ...]]:
     return top, tuple(sorted(c for c, n in row.items() if n == top))
 
 
-def predict(prefix: str, knowledge: Optional[mdl.Knowledge] = None) -> Dict[str, Any]:
+def _declared_mode(mode: str):
+    """The guard of a declared mode (§8), ``None`` for ``plain``."""
+    from . import confidence_curve as ccv
+    return ccv.mode_guard(mode)
+
+
+def predict(prefix: str, knowledge: Optional[mdl.Knowledge] = None,
+            mode: str = "plain") -> Dict[str, Any]:
     """The guarded next word after ``prefix``: the unique strict maximum of the
-    deciding row, and no word at a tie."""
+    deciding row, and no word at a tie.
+
+    Under a declared mode (``balanced`` or ``sure``, §8 of
+    ``CONFIDENCE_CURVE_STUDY.md``) the guard also rules: the deciding context
+    must be the two-token one and must pass the guard, every outcome carries a
+    ``label`` naming the mode and the guard, and ``plain`` is unchanged.
+    """
     knowledge = _knowledge(knowledge)
+    guard = _declared_mode(mode)
+    from . import confidence_curve as ccv
+    label = {"mode": mode, "guard": ccv.guard_text(guard)} if guard else None
+    extra = {"label": label} if guard is not None else {}
     toks = tokens_of(prefix)
     if not toks:
         return {"ok": False, "reading": "predict", "refusal": "there is no text to go on from"}
     level, key, row = deciding_row(knowledge.model, toks)
     if not row:
-        return {"ok": False, "reading": "predict", "context": " ".join(key),
-                "refusal": f"the corpus never continues {' '.join(toks[-2:])!r}"}
+        return dict({"ok": False, "reading": "predict", "context": " ".join(key),
+                     "refusal": f"the corpus never continues {' '.join(toks[-2:])!r}"},
+                    **extra)
     top, winners = top_of(row)
     total = sum(row.values())
     if len(winners) > 1:
-        return {"ok": False, "reading": "predict", "context": " ".join(key),
-                "tie": list(winners), "count": top, "total": total,
-                "refusal": (f"a tie: {', '.join(winners)} each follow "
-                            f"{' '.join(key)!r} {top} times")}
+        return dict({"ok": False, "reading": "predict", "context": " ".join(key),
+                     "tie": list(winners), "count": top, "total": total,
+                     "refusal": (f"a tie: {', '.join(winners)} each follow "
+                                 f"{' '.join(key)!r} {top} times")},
+                    **extra)
     word = winners[0]
-    return {"ok": True, "reading": "predict", "context": " ".join(key),
-            "level": level, "word": word, "count": top, "total": total}
+    if guard is not None and (level != 2 or not ccv.guard_holds(guard, total, top)):
+        why = (f"{' '.join(key)!r} is a one-token context, and the guard "
+               f"{ccv.guard_text(guard)} reads two" if level != 2 else
+               f"{' '.join(key)!r} was seen {total} times and {word!r} holds "
+               f"{top} of them, not more than "
+               f"{guard[1].numerator}/{guard[1].denominator}")
+        return {"ok": False, "reading": "predict", "context": " ".join(key),
+                "mode": mode, "label": label, "count": top, "total": total,
+                "refusal": f"mode {mode}: the guard {ccv.guard_text(guard)} "
+                           f"refuses -- {why}"}
+    out = {"ok": True, "reading": "predict", "context": " ".join(key),
+           "level": level, "word": word, "count": top, "total": total}
+    if guard is not None:
+        out["mode"], out["label"] = mode, label
+    return out
 
 
 def trigram_witness(knowledge: mdl.Knowledge, key: Sequence[str], token: str
@@ -664,7 +696,8 @@ def trigram_witness(knowledge: mdl.Knowledge, key: Sequence[str], token: str
 
 
 def continue_text(prefix: str, knowledge: Optional[mdl.Knowledge] = None,
-                  max_tokens: int = MAX_CONTINUATION) -> Dict[str, Any]:
+                  max_tokens: int = MAX_CONTINUATION,
+                  mode: str = "plain") -> Dict[str, Any]:
     """The corpus's own most frequent continuation of ``prefix``.
 
     At each step the deciding row (:func:`deciding_row`) gives its unique
@@ -672,8 +705,15 @@ def continue_text(prefix: str, knowledge: Optional[mdl.Knowledge] = None,
     first sentence that carries it.  It stops at a tie (naming it), at the end
     of a sentence, at a context the corpus never continues, before re-entering
     a two-token state it has met, or at ``max_tokens``.
+
+    Under a declared mode (§8) it also stops at the first step the mode's guard
+    refuses, with the stop ``mode``, and every outcome carries a ``label``
+    naming the mode and the guard; ``plain`` is unchanged.
     """
     knowledge = _knowledge(knowledge)
+    guard = _declared_mode(mode)
+    from . import confidence_curve as ccv
+    label = {"mode": mode, "guard": ccv.guard_text(guard)} if guard else None
     model = knowledge.model
     toks = list(tokens_of(prefix))
     if not toks:
@@ -693,6 +733,15 @@ def continue_text(prefix: str, knowledge: Optional[mdl.Knowledge] = None,
             stop, why = "tie", (f"a tie between {', '.join(winners)} "
                                 f"({top} each after {' '.join(key)!r})")
             break
+        total = sum(row.values())
+        if guard is not None and (level != 2 or not ccv.guard_holds(guard, total, top)):
+            why = (f"{' '.join(key)!r} is a one-token context, and the guard "
+                   f"{ccv.guard_text(guard)} reads two" if level != 2 else
+                   f"{' '.join(key)!r} was seen {total} times and "
+                   f"{winners[0]!r} holds {top} of them, not more than "
+                   f"{guard[1].numerator}/{guard[1].denominator}")
+            stop, why = "mode", f"mode {mode}: the guard {ccv.guard_text(guard)} refuses -- {why}"
+            break
         token = winners[0]
         if token == mdl.EOS:
             stop, why = "end", "end of sentence"
@@ -702,21 +751,25 @@ def continue_text(prefix: str, knowledge: Optional[mdl.Knowledge] = None,
             stop, why = "cycle", f"the continuation would repeat {' '.join(state)!r}"
             break
         states.add(state)
-        steps.append({"token": token, "count": top, "total": sum(row.values()),
+        steps.append({"token": token, "count": top, "total": total,
                       "level": level, "context": " ".join(key),
                       "witness": trigram_witness(knowledge, key, token)})
         produced.append(token)
         history.append(token)
     base = {"reading": "continue", "prefix": " ".join(toks), "stop": stop,
             "stopped": why}
+    if guard is not None:
+        base["mode"], base["label"] = mode, label
     if not produced:
         return dict(base, ok=False, refusal=f"the corpus gives no continuation of "
                                             f"{' '.join(toks)!r}: {why}")
     text = " ".join(produced)
     shown = "; ".join(f"{s['token']} ({s['count']}/{s['total']}, {s['witness']})"
                       for s in steps[:5])
-    answer = (f"{' '.join(toks)} \u2026 {text} (the corpus's own most frequent "
-              f"continuation; stopped: {why}). Witnesses: {shown}")
+    tail = (f" (the corpus's own most frequent continuation; stopped: {why})"
+            + (f" [mode: {mode}, guard {ccv.guard_text(guard)}, "
+               f"{len(steps)} step(s)]" if guard is not None else "."))
+    answer = f"{' '.join(toks)} \u2026 {text}{tail} Witnesses: {shown}"
     return dict(base, ok=True, answer=answer, text=text, tokens=produced,
                 steps=steps, witness=[s["witness"] for s in steps])
 

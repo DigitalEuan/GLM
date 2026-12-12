@@ -54,14 +54,19 @@ from . import model as mdl
 from . import reader as rd
 
 __all__ = [
-    "DATA_PATH", "_SOURCES", "compute", "measure", "write_measurements",
+    "DATA_PATH", "BASELINE_PATH", "_SOURCES", "compute", "measure", "write_measurements",
     "measurements", "state", "current", "module_digest", "confidence_curve_report",
     "TOP", "COUNTS", "SHARES", "GUARDS", "fold_of", "position_table",
-    "guard_score", "choose", "quality",
+    "guard_score", "choose", "quality", "MODES", "MODE_GUARDS", "mode_guard",
+    "guard_text", "guard_holds", "path_readout", "frozen_path",
 ]
 
 _HERE = Path(__file__).resolve().parent
 DATA_PATH = _HERE / "_data" / "confidence_curve.json"
+
+#: The frozen path's baseline (§8.2, mark P2): the eleven recorded corpus
+#: questions and the answers they gave before the modes were wired.
+BASELINE_PATH = _HERE / "_data" / "confidence_curve_path_baseline.json"
 
 TOP: int = 3  # the candidate top-K
 
@@ -77,9 +82,28 @@ FOLDS = 5
 HELD_FOLD = 4
 CALIBRATION_FOLD = 3
 
+#: The modes the answering path reads (§8).  ``plain`` is the reading as it
+#: was before Phase 207; the other two apply a guard of :data:`GUARDS`.
+MODES: Tuple[str, ...] = ("plain", "balanced", "sure")
+
+#: The declared operating points (§2): the guards the two mode rules chose on
+#: the calibration fold.  One definition, read by ``answer.predict`` and
+#: ``answer.continue_text``, and checked against the stored measurement.
+MODE_GUARDS: Dict[str, Tuple[int, Fraction]] = {
+    "balanced": (1, Fraction(1, 5)),
+    "sure": (2, Fraction(2, 3)),
+}
+
+#: The path reading (§8.1): one step per 25th sampled position, and the first
+#: 200 two-word prefixes handed to ``continue_text``.
+SAMPLE_STRIDE = 25
+CONTINUE_PREFIXES = 200
+CONTINUE_TOKENS = 5
+
 _SOURCES: Tuple[str, ...] = (
     "knowledge/confidence_curve.py",
     "knowledge/answer.py",
+    "knowledge/ask.py",
     "knowledge/glossary.py",
     "knowledge/model.py",
     "knowledge/reader.py",
@@ -182,6 +206,184 @@ def choose(table: Mapping[str, Any], bar: Fraction) -> Optional[Tuple[int, Fract
 
 
 # ---------------------------------------------------------------------------
+#  The declared modes on the answering path (§8)
+# ---------------------------------------------------------------------------
+
+def mode_guard(mode: str) -> Optional[Tuple[int, Fraction]]:
+    """The guard ``mode`` applies: ``None`` for ``plain``, the declared guard
+    for a declared mode, and ``ValueError`` for a name the curve lacks."""
+    if mode == "plain":
+        return None
+    try:
+        return MODE_GUARDS[mode]
+    except KeyError:
+        raise ValueError(f"there is no mode {mode!r}; the modes are "
+                         f"{', '.join(MODES)}") from None
+
+
+def guard_text(guard: Tuple[int, Fraction]) -> str:
+    """The guard as the label prints it: ``(1, 1/5)``."""
+    c, s = guard
+    return f"({c}, {s.numerator}/{s.denominator})"
+
+
+def guard_holds(guard: Tuple[int, Fraction], total: int, top: int) -> bool:
+    """The guard of §2: the context seen at least ``c`` times, the winner
+    more than the share ``s`` of what followed it."""
+    c, s = guard
+    return total >= c and top * s.denominator > s.numerator * total
+
+
+def _light(train: Sequence[rd.Document], model: mdl.Model, sentences: Sequence
+           ) -> mdl.Knowledge:
+    """A knowledge over the training documents alone, so the path's witnesses
+    come from what the model counted.  No positional or context sets: the two
+    readings of §8.1 use the counts and the sentences only."""
+    held = tuple(sentences)
+    return mdl.Knowledge(digest="", documents=tuple(train), model=model,
+                         contexts={}, positions={}, postings=mdl._postings(held),
+                         sentences=held)
+
+
+def path_readout(model: mdl.Model, train: Sequence[rd.Document],
+                 sentences: Sequence[Tuple[str, ...]],
+                 stride: int = SAMPLE_STRIDE,
+                 prefixes: int = CONTINUE_PREFIXES) -> Dict[str, Any]:
+    """The declared modes read through the answering path (§8.1).
+
+    Every ``stride``-th interior position of ``sentences`` whose two-token
+    context is two real words is handed to ``answer.predict``, one step per
+    position, and the first ``prefixes`` of them to ``answer.continue_text``.
+    Returns per mode the outcomes, the answers, the precision and the coverage
+    of the path, and the position table of the same positions so that the two
+    routes can be compared (mark P6).
+    """
+    from . import answer as ans
+    guard_knowledge = _light(train, model, tuple(s for d in train for s in d.sentences))
+    sample: List[Tuple[str, str, str]] = []
+    table: Dict[str, Any] = {"positions": 0, "guarded": Counter()}
+    seen = 0
+    for toks in sentences:
+        padded = (mdl.BOS, mdl.BOS) + tuple(toks) + (mdl.EOS,)
+        for i in range(2, len(padded)):
+            a, b, truth = padded[i - 2], padded[i - 1], padded[i]
+            if a in (mdl.BOS, mdl.EOS) or b in (mdl.BOS, mdl.EOS) or truth == mdl.EOS:
+                continue
+            if seen % stride == 0:
+                sample.append((a, b, truth))
+                table["positions"] += 1
+                row = model.ctx2.get((a, b))
+                if row:
+                    top = max(row.values())
+                    winners = [c for c, n in row.items() if n == top]
+                    if len(winners) == 1:
+                        table["guarded"][(sum(row.values()), top,
+                                          truth == winners[0])] += 1
+            seen += 1
+
+    out: Dict[str, Any] = {"stride": stride, "positions": len(sample),
+                           "modes": {}, "continue": {}}
+    for mode in MODES:
+        answered = right = labelled = refusals = 0
+        for a, b, truth in sample:
+            got = ans.predict(f"{a} {b}", guard_knowledge, mode=mode)
+            if got.get("label"):
+                labelled += 1
+            if got.get("ok"):
+                answered += 1
+                right += got["word"] == truth
+            else:
+                refusals += 1
+        counted = {"outcomes": 0, "labelled": 0, "answered": 0}
+        for a, b in [(x, y) for x, y, _ in sample][:prefixes]:
+            got = ans.continue_text(f"{a} {b}", guard_knowledge,
+                                     max_tokens=CONTINUE_TOKENS, mode=mode)
+            counted["outcomes"] += 1
+            if got.get("label"):
+                counted["labelled"] += 1
+            if got.get("ok"):
+                counted["answered"] += 1
+        out["continue"][mode] = counted
+        out["modes"][mode] = {
+            "outcomes": len(sample), "answered": answered, "right": right,
+            "precision": _ratio(right, answered),
+            "coverage": _ratio(answered, len(sample)),
+            "refusals": refusals,
+            "labelled": labelled,
+            "labelled_of": len(sample),
+        }
+    out["table"] = {name: guard_score(table, MODE_GUARDS[name])
+                    for name in ("balanced", "sure")}
+    out["table"]["plain"] = guard_score(table, (1, Fraction(0)))
+    return out
+
+
+def frozen_path() -> Dict[str, Any]:
+    """Mark P2: the recorded corpus questions, re-asked under ``plain``, beside
+    the baseline taken before the modes were wired.
+
+    The questions are the baseline's own keys, so the frozen path is whatever
+    was recorded and not a list this module could drift from.
+    """
+    from . import ask as kask
+    if not BASELINE_PATH.exists():
+        return {"present": False, "questions": 0, "same_status": 0,
+                "same_text": 0, "moved": []}
+    try:
+        base = json.loads(BASELINE_PATH.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):  # pragma: no cover - a broken record
+        return {"present": False, "questions": 0, "same_status": 0,
+                "same_text": 0, "moved": []}
+    same_status = same_text = 0
+    moved: List[Dict[str, str]] = []
+    for question in sorted(base):
+        got = kask.ask(question)
+        status = "answer" if got.get("ok") else "refusal"
+        text = got.get("answer") or got.get("refusal") or ""
+        if status == base[question]["status"]:
+            same_status += 1
+        if text == base[question]["text"]:
+            same_text += 1
+        else:
+            moved.append({"question": question,
+                          "was": base[question]["status"], "now": status,
+                          "text_was": base[question]["text"][:160],
+                          "text_now": text[:160]})
+    out: Dict[str, Any] = {"present": True, "questions": len(base),
+                           "same_status": same_status, "same_text": same_text,
+                           "moved": moved}
+    if moved:
+        out["traced"] = _traced(base)
+    return out
+
+
+def _traced(base: Mapping[str, Any]) -> Dict[str, Any]:
+    """The moved texts re-read with this round's own record left out of the
+    corpus: a move whose text then matches is traced to the file the round
+    added, not to the reading."""
+    from . import ask as kask
+    knowledge = mdl.load()
+    name = BASELINE_PATH.name
+    others = [d for d in knowledge.documents if not d.path.endswith(name)]
+    without = mdl.build(others, digest=f"the corpus without {name}")
+    same_status = same_text = 0
+    still: List[str] = []
+    for question in sorted(base):
+        got = kask.ask(question, without)
+        status = "answer" if got.get("ok") else "refusal"
+        text = got.get("answer") or got.get("refusal") or ""
+        if status == base[question]["status"]:
+            same_status += 1
+        if text == base[question]["text"]:
+            same_text += 1
+        else:
+            still.append(question)
+    return {"without": name, "documents": len(others),
+            "same_status": same_status, "same_text": same_text,
+            "questions": len(base), "still": still}
+
+
+# ---------------------------------------------------------------------------
 #  The definitions' quality
 # ---------------------------------------------------------------------------
 
@@ -230,8 +432,13 @@ def _definitions(knowledge: mdl.Knowledge) -> Dict[str, Any]:
 #  The measurement
 # ---------------------------------------------------------------------------
 
-def compute(knowledge: Any = None) -> Dict[str, object]:
-    """Take the Phase 168 measurement from the corpus as it now is."""
+def compute(knowledge: Any = None, frozen: bool = True) -> Dict[str, object]:
+    """Take the Phase 168 measurement from the corpus as it now is.
+
+    ``frozen`` asks for the frozen-path comparison of §8.2 (mark P2) as well;
+    a synthetic corpus passes ``False``, because the comparison re-asks the
+    recorded questions of the real one.
+    """
     from . import study as cks
     knowledge = mdl.load() if knowledge is None else knowledge
     docs = sorted(knowledge.documents, key=lambda d: d.path)
@@ -271,6 +478,10 @@ def compute(knowledge: Any = None) -> Dict[str, object]:
                  "coverage": _ratio(held["candidate_covered"], held["positions"])},
     }
     definitions = _definitions(knowledge)
+    path = path_readout(held_model, held_train, held_sents)
+    trace = frozen_path() if frozen else {"present": False, "questions": 0,
+                                          "same_status": 0, "same_text": 0,
+                                          "moved": []}
     hu = held["unguarded"]
     sure, bal = modes["sure"], modes["balanced"]
     five = Fraction(5, 100)
@@ -300,7 +511,32 @@ def compute(knowledge: Any = None) -> Dict[str, object]:
               and _ratio(definitions["strong_agree"], definitions["strong"])
               > _ratio(definitions["weak_agree"], definitions["weak"]),
     }
+    bald, sured, plaind = path["modes"]["balanced"], path["modes"]["sure"], path["modes"]["plain"]
+    path_marks = {
+        "P1": (plaind["labelled"] == 0
+               and bald["labelled"] == bald["labelled_of"] > 0
+               and sured["labelled"] == sured["labelled_of"] > 0
+               and path["continue"]["balanced"]["labelled"]
+               == path["continue"]["balanced"]["outcomes"] > 0
+               and path["continue"]["sure"]["labelled"]
+               == path["continue"]["sure"]["outcomes"] > 0),
+        "P2": bool(trace["present"]) and trace["same_status"] == trace["questions"]
+              and (trace["same_text"] == trace["questions"]
+                   or (trace.get("traced") or {}).get("same_text") == trace["questions"]),
+        "P3": bald["precision"] > plaind["precision"]
+              and sured["precision"] > bald["precision"]
+              and sured["coverage"] < bald["coverage"],
+        "P4": bald["precision"] >= Fraction(3, 10) and bald["coverage"] >= Fraction(1, 5),
+        "P5": sured["precision"] >= Fraction(11, 20),
+        "P6": all(abs(path["modes"][n]["precision"] - path["table"][n]["precision"]) <= five
+                  and abs(path["modes"][n]["coverage"] - path["table"][n]["coverage"]) <= five
+                  for n in ("balanced", "sure")),
+    }
     return {
+        "path": dict(path, frozen=trace),
+        "path_marks": path_marks,
+        "path_met": sum(1 for v in path_marks.values() if v),
+        "path_taken": len(path_marks),
         "folds": {"sizes": sizes, "documents": len(docs)},
         "calibration": {"positions": cal["positions"], "unguarded": cal["unguarded"],
                         "unguarded_right": cal["unguarded_right"]},

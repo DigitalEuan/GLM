@@ -2179,10 +2179,15 @@ def _oscjunction(args: argparse.Namespace) -> int:
     return 0
 
 def _corpus_ask(args: argparse.Namespace) -> int:
-    """One corpus reading (Phase 154), outside the session."""
+    """One corpus reading (Phase 154), outside the session.
+
+    ``--mode`` puts the declared confidence-curve guard on the two predictor
+    readings (Phase 207, ``CONFIDENCE_CURVE_STUDY.md`` §8).
+    """
     from .knowledge import ask as kask
     try:
-        out = kask.answer_request(" ".join(args.request))
+        out = kask.answer_request(" ".join(args.request),
+                                  mode=getattr(args, "mode", "plain"))
     except kask.CorpusRefusal as error:
         print(f"refused: {error}")
         return 1
@@ -2869,6 +2874,32 @@ def _confidence_curve(args: argparse.Namespace) -> int:
     cd = report["candidate"]["held"]
     print(f"candidate top {ccv.TOP}: held out hit {pct(cd['hit_rate'])} at "
           f"{pct(cd['coverage'])}")
+    path = report.get("path") or {}
+    if path.get("modes"):
+        print(f"the path (1 step in {path['stride']}, {path['positions']} positions)")
+        for name in ccv.MODES:
+            m = path["modes"][name]
+            print(f"{name:9s} answered {m['answered']} of {m['outcomes']}, right "
+                  f"{m['right']}, precision {pct(m['precision'])} at "
+                  f"{pct(m['coverage'])}; the table on the same positions "
+                  f"{pct(path['table'][name]['precision'])} at "
+                  f"{pct(path['table'][name]['coverage'])}; labelled "
+                  f"{m['labelled']} of {m['labelled_of']}")
+        for name in ("balanced", "sure"):
+            c = path["continue"][name]
+            print(f"continue {name:8s} {c['answered']} answered of {c['outcomes']} "
+                  f"prefixes, labelled {c['labelled']} of {c['outcomes']}")
+        frozen = path.get("frozen") or {}
+        print(f"the frozen path: {frozen.get('same_status', 0)} of "
+              f"{frozen.get('questions', 0)} same status, "
+              f"{frozen.get('same_text', 0)} same text")
+        if frozen.get("traced"):
+            t = frozen["traced"]
+            print(f"  with {t['without']} left out: {t['same_status']} of "
+                  f"{t['questions']} same status, {t['same_text']} same text, "
+                  f"still moved {len(t['still'])}")
+        print(f"the path's marks: {report.get('path_met')} of "
+              f"{report.get('path_taken')}")
     d = report["definitions"]
     print(f"definitions: {d['described']}/{d['answered']} described; strong "
           f"{d['strong_agree']}/{d['strong']} agree, weak {d['weak_agree']}/"
@@ -7415,8 +7446,12 @@ def _parser() -> argparse.ArgumentParser:
     cap = sub.add_parser(
         "corpus-ask",
         help="one corpus reading: define, context of, like, related to, "
-             "continue, spread of (Phase 154), address of (Phase 155)")
+             "continue, spread of (Phase 154), address of (Phase 155); "
+             "--mode puts the declared guard on continue and predict (Phase 207)")
     cap.add_argument("request", nargs="+")
+    cap.add_argument("--mode", choices=( "plain", "balanced", "sure"), default="plain",
+                     help="the confidence-curve mode of continue and predict "
+                          "(default plain, the reading before Phase 207)")
     cap.set_defaults(handler=_corpus_ask)
 
     nqsp = sub.add_parser(

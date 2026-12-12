@@ -16,9 +16,11 @@ studies/CONFIDENCE_CURVE_STUDY.md (§§1-4) and the reconstructed module.*
 """
 from __future__ import annotations
 
+import tempfile
 import unittest
 from collections import Counter
 from fractions import Fraction
+from pathlib import Path
 
 from glm_universal import integrity
 from glm_universal.knowledge import answer as ans
@@ -102,7 +104,8 @@ class TestConfidenceCurve(unittest.TestCase):
         docs = tuple(_md(f"notes/{t}.md", [f"There are {n} gears in the {t} box."
                                           for n in ("one", "two", "three", "four")])
                      for t in trees)
-        got = ccv.compute(mdl.build(docs, digest="synthetic-confidence-curve-folds"))
+        got = ccv.compute(mdl.build(docs, digest="synthetic-confidence-curve-folds"),
+                          frozen=False)
         self.assertEqual(sorted(got["marks"]), ["C1", "C2", "C3", "C4", "C5", "C6", "D1", "D2"])
         self.assertEqual(sum(got["folds"]["sizes"]), len(docs))
         self.assertEqual(got["met"], sum(got["marks"].values()))
@@ -119,6 +122,112 @@ class TestConfidenceCurve(unittest.TestCase):
         else:
             self.assertIn(state["verdict"], ("absent", "stale"))
             self.assertIn("--write", report["reason"])
+
+
+def _counted(sentences) -> mdl.Knowledge:
+    """A knowledge over sentences counted in memory: no reader, no corpus."""
+    model = mdl.Model()
+    for toks in sentences:
+        model.add_sentence(tuple(toks.split()), with_window=False)
+    return mdl.Knowledge(digest="", documents=(), model=model, contexts={},
+                         positions={}, postings={}, sentences=())
+
+
+class TestModes(unittest.TestCase):
+    """§8: the declared modes on the answering path."""
+
+    def test_the_guards_are_one_definition(self):
+        self.assertEqual(ccv.MODES, ("plain", "balanced", "sure"))
+        self.assertIsNone(ccv.mode_guard("plain"))
+        self.assertEqual(ccv.mode_guard("balanced"), (1, Fraction(1, 5)))
+        self.assertEqual(ccv.mode_guard("sure"), (2, Fraction(2, 3)))
+        for guard in ccv.MODE_GUARDS.values():
+            self.assertIn(guard, ccv.GUARDS)
+        with self.assertRaises(ValueError):
+            ccv.mode_guard("candidate")
+        self.assertEqual(ccv.guard_text((2, Fraction(2, 3))), "(2, 2/3)")
+
+    def test_the_guard_rule(self):
+        self.assertTrue(ccv.guard_holds((1, Fraction(1, 5)), 5, 2))
+        self.assertFalse(ccv.guard_holds((1, Fraction(1, 5)), 5, 1))
+        self.assertFalse(ccv.guard_holds((2, Fraction(2, 3)), 5, 3))
+        self.assertTrue(ccv.guard_holds((2, Fraction(2, 3)), 3, 3))
+
+    def test_predict_carries_the_label(self):
+        knowledge = _counted(["the cage holds the box", "the cage holds the lid",
+                              "the cage holds the mat"])
+        plain = ans.predict("the cage", knowledge)
+        self.assertTrue(plain["ok"])
+        self.assertNotIn("label", plain)
+        for mode, text in (("balanced", "(1, 1/5)"), ("sure", "(2, 2/3)")):
+            got = ans.predict("the cage", knowledge, mode=mode)
+            self.assertTrue(got["ok"], mode)
+            self.assertEqual(got["label"], {"mode": mode, "guard": text})
+            self.assertEqual(got["word"], plain["word"])
+
+    def test_predict_refuses_under_the_guard_with_its_reason(self):
+        knowledge = _counted(["the cage holds the box", "the cage holds the lid",
+                              "the cage holds the mat", "the cage sits on the floor",
+                              "the cage sits by the door"])
+        got = ans.predict("the cage", knowledge, mode="sure")
+        self.assertFalse(got["ok"])
+        self.assertEqual(got["label"], {"mode": "sure", "guard": "(2, 2/3)"})
+        self.assertIn("mode sure", got["refusal"])
+        self.assertIn("(2, 2/3)", got["refusal"])
+        self.assertIn("holds 3 of them", got["refusal"])
+        self.assertTrue(ans.predict("the cage", knowledge, mode="balanced")["ok"])
+
+    def test_predict_refuses_a_one_token_context_under_a_mode(self):
+        knowledge = _counted(["the cage holds the box", "a cage holds the lid"])
+        got = ans.predict("holds", knowledge, mode="balanced")
+        self.assertFalse(got["ok"])
+        self.assertIn("one-token", got["refusal"])
+        self.assertTrue(ans.predict("holds", knowledge)["ok"])
+
+    def test_continue_carries_the_label_and_stops_at_the_guard(self):
+        knowledge = _counted(["a digest addresses the file",
+                              "a digest addresses the tree",
+                              "a digest never means the file"])
+        plain = ans.continue_text("a digest", knowledge, max_tokens=3)
+        self.assertTrue(plain["ok"])
+        self.assertNotIn("label", plain)
+        self.assertNotIn("[mode:", plain["answer"])
+        got = ans.continue_text("a digest", knowledge, max_tokens=3, mode="balanced")
+        self.assertTrue(got["ok"])
+        self.assertEqual(got["label"], {"mode": "balanced", "guard": "(1, 1/5)"})
+        self.assertIn("[mode: balanced, guard (1, 1/5)", got["answer"])
+        stopped = ans.continue_text("a digest", knowledge, max_tokens=3, mode="sure")
+        self.assertFalse(stopped["ok"])
+        self.assertEqual(stopped["stop"], "mode")
+        self.assertIn("(2, 2/3)", stopped["refusal"])
+
+    def test_the_path_labels_every_outcome(self):
+        sentences = [("the", "cage", "holds", "the", "box"),
+                     ("the", "cage", "holds", "the", "lid"),
+                     ("the", "cage", "sits", "by", "the", "door")]
+        model = mdl.Model()
+        for toks in sentences:
+            model.add_sentence(toks, with_window=False)
+        got = ccv.path_readout(model, (), sentences, stride=1, prefixes=2)
+        self.assertGreater(got["positions"], 0)
+        self.assertEqual(got["modes"]["plain"]["labelled"], 0)
+        for mode in ("balanced", "sure"):
+            m = got["modes"][mode]
+            self.assertEqual(m["labelled"], m["labelled_of"])
+            self.assertEqual(got["continue"][mode]["labelled"],
+                             got["continue"][mode]["outcomes"])
+        self.assertIn("balanced", got["table"])
+
+    def test_the_frozen_path_says_when_it_is_absent(self):
+        missing = Path(tempfile.mkdtemp()) / "nothing.json"
+        original = ccv.BASELINE_PATH
+        ccv.BASELINE_PATH = missing
+        try:
+            got = ccv.frozen_path()
+        finally:
+            ccv.BASELINE_PATH = original
+        self.assertEqual((got["present"], got["questions"], got["moved"]),
+                         (False, 0, []))
 
 
 if __name__ == "__main__":  # pragma: no cover

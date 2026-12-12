@@ -137,8 +137,15 @@ def _join(items: Sequence[Any], sep: str = ",") -> str:
     return sep.join(str(x) for x in items)
 
 
-def ask(request: str, knowledge: Optional[mdl.Knowledge] = None) -> Dict[str, Any]:
-    """Read one ``corpus`` request and answer it from the counted corpus."""
+def ask(request: str, knowledge: Optional[mdl.Knowledge] = None,
+        mode: str = "plain") -> Dict[str, Any]:
+    """Read one ``corpus`` request and answer it from the counted corpus.
+
+    ``mode`` reaches the two predictor readings only (``continue`` and
+    ``predict``): ``plain`` is the reading as it was, and ``balanced`` or
+    ``sure`` apply the declared guard of ``studies/CONFIDENCE_CURVE_STUDY.md``
+    §8, with a label naming the mode and the guard on every outcome.
+    """
     parsed = parse(request)
     if parsed is None:
         return _refused("unrecognised", f"the corpus request is not one the "
@@ -150,7 +157,10 @@ def ask(request: str, knowledge: Optional[mdl.Knowledge] = None) -> Dict[str, An
         "related": _ask_company, "continue": _ask_continue, "spread": _ask_spread,
         "predict": _ask_predict, "address": _ask_address,
     }[reading]
-    out = handler(reading, subject, scale, knowledge)
+    if reading in ("continue", "predict"):
+        out = handler(reading, subject, scale, knowledge, mode)
+    else:
+        out = handler(reading, subject, scale, knowledge)
     if out.get("ok") and not out.get("expected"):  # pragma: no cover - a contract
         raise AssertionError(f"corpus {reading}: an answer without expected figures")
     return out
@@ -216,14 +226,18 @@ def _ask_company(reading, subject, scale, knowledge) -> Dict[str, Any]:
             "witness": (f"features={got['features']}",)}
 
 
-def _ask_continue(reading, subject, scale, knowledge) -> Dict[str, Any]:
-    got = ans.continue_text(subject, knowledge)
+def _ask_continue(reading, subject, scale, knowledge,
+                  mode: str = "plain") -> Dict[str, Any]:
+    got = ans.continue_text(subject, knowledge, mode=mode)
     if not got.get("ok"):
         return _refused(reading, got["refusal"])
     expected = {"reading": "continue", "prefix": got["prefix"],
                 "continuation": got["text"], "stop": got["stop"],
                 "counts": _join(f"{s['count']}/{s['total']}" for s in got["steps"]),
                 "witnesses": _join(got["witness"], " | ")}
+    if got.get("label"):
+        expected["mode"] = got["label"]["mode"]
+        expected["guard"] = got["label"]["guard"]
     return {"ok": True, "reading": reading, "answer": got["answer"],
             "expected": expected, "witness": tuple(got["witness"])}
 
@@ -248,8 +262,9 @@ def _ask_spread(reading, subject, scale, knowledge) -> Dict[str, Any]:
             "witness": (got["witness"],)}
 
 
-def _ask_predict(reading, subject, scale, knowledge) -> Dict[str, Any]:
-    got = ans.predict(subject, knowledge)
+def _ask_predict(reading, subject, scale, knowledge,
+                 mode: str = "plain") -> Dict[str, Any]:
+    got = ans.predict(subject, knowledge, mode=mode)
     if not got.get("ok"):
         return _refused(reading, got["refusal"])
     text = (f"After {got['context']!r} the corpus's unique most frequent next "
@@ -257,6 +272,11 @@ def _ask_predict(reading, subject, scale, knowledge) -> Dict[str, Any]:
     expected = {"reading": "predict", "context": got["context"],
                 "word": got["word"], "count": str(got["count"]),
                 "total": str(got["total"])}
+    if got.get("label"):
+        text += (f" [mode: {got['label']['mode']}, guard {got['label']['guard']}, "
+                 f"{got['count']} of {got['total']}]")
+        expected["mode"] = got["label"]["mode"]
+        expected["guard"] = got["label"]["guard"]
     return {"ok": True, "reading": reading, "answer": text, "expected": expected,
             "witness": (f"context={got['context']}",)}
 
@@ -287,12 +307,12 @@ def _ask_address(reading, subject, scale, knowledge) -> Dict[str, Any]:
             "witness": (f"coordinates={_join(vector)}",)}
 
 
-def answer_request(text: str) -> Dict[str, Any]:
+def answer_request(text: str, mode: str = "plain") -> Dict[str, Any]:
     """Parse ``text`` and answer it; raises :class:`CorpusRefusal` on refusal.
 
     Returns the dict of :func:`ask` (with at least ``"answer"``).
     """
-    got = ask(text)
+    got = ask(text, mode=mode)
     if not got.get("ok"):
         raise CorpusRefusal(got.get("refusal") or "refused")
     return got
