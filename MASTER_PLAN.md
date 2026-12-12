@@ -187,6 +187,40 @@ as everything else: only the open phase is state.
 
 ---
 
+## Phase 227 — the cache census reads every package a cache lives in
+
+No register line: this is the machine's own bookkeeping, found while looking at
+what moves under a session's hand. `corpus/caches.py` is the census that names
+every stored measurement and the command that re-takes it, and it read
+`reasoning/` and `runtime/` only. The two packages added since then keep caches
+in the same shape — `module_digest` beside `current` — and were read by nothing.
+
+* **Nine caches were outside the census.** `knowledge/` holds eight
+(`confidence_curve`, `definition_grade`, `definitions_study`, `friction_study`,
+`friction_two_study`, `source_tiers`, `study`, `thermo_friction_study`) and
+`engineering/` one (`context_frames_study`). **Eight of the nine are stale**: no
+check named one, and a session reading `brief` was told about the other caches
+only.
+* **The census walks the package now.** `CACHE_DIRECTORIES` names
+`reasoning`, `runtime`, `knowledge` and `engineering`; a module in any of them
+with a digest and `current` is a row, and the re-take command is still read out
+of `tools.py`. All nine name one, so no row is unreachable.
+* **A rule, not a list.** The new test in `tests/test_corpus.py` walks
+`glm_universal/*/` and fails if a package holds a qualifying cache the census
+does not read, so a new home for a cache cannot go unread.
+* **What the census still does not read.** A take pinned by
+`knowledge/take_pin.py` (`contact_basin`, `friction_four`) reports its own
+`current`/`stale`, but reading that verdict loads the knowledge model — about
+ten seconds per take — where a census row costs a digest. It stays out, said in
+the module's docstring rather than left to be discovered.
+* **Seen.** `brief` now reads **68 caches, 30 stale** where it read 59 and 22;
+the census itself costs 4.1 s. `tests/test_corpus.py -k "Stored or cache or
+census"` passes 6 tests in 17 s. `tests/test_figures.py -k readme` fails on 22
+test files with no row in `tests/README.md` — the same failure at `f1b0e7c5`,
+which holds 292 rows for 314 files — so it is named here and not claimed.
+
+*Last altered 12 December 2026 (Phase 227).*
+
 ## Phase 226 — one pinned-take pattern, and a mark that asks for what the anchor does
 
 Two things the fourth friction line had left. [`FRICTION_FOUR_STUDY.md`](studies/FRICTION_FOUR_STUDY.md) §10 is the second.

@@ -31,6 +31,11 @@ which drifts fails a run rather than misleading a reader.
 * **Exactness.**  No float is constructed anywhere in the corpus report: every
   rate is a :class:`~fractions.Fraction` and every distance an ``int``.
 
+*Last altered 12 December 2026 (the census of measurement caches walks every
+package a cache lives in, and a new test walks the package to fail if one
+does not: ``knowledge/`` and ``engineering/`` held nine caches the census had
+never read, eight of them stale).*
+
 *Last altered 31 October 2026 (repository check): usage commands rewritten to start from the repository root (``PYTHONPATH=src``).*
 *Last altered 7 December 2026 (§5a re-measured: 272 units, 424 Lean file names, a median of 236 against an any-Lean-file row of 257, so the recorded median excess is 108; ITERATION_COST_STUDY.md §5l).*
 
@@ -713,6 +718,26 @@ class TestEveryStoredMeasurementIsAccountedFor(unittest.TestCase):
             self.assertTrue("def module_digest(" in source
                             or "def source_digest(" in source)
             self.assertIn("def current(", source)
+
+    def test_the_census_walks_every_package_a_cache_lives_in(self):
+        """A cache in a package the census does not read is named by nothing.
+
+        ``knowledge/`` held eight caches and ``engineering/`` one while the
+        census read ``reasoning/`` and ``runtime/`` only: eight of the nine
+        went stale and no check said a word about them.  This walks the
+        package itself, so a new home for a cache fails here before its
+        figures can move unread.
+        """
+        found = set(ca.cached_modules())
+        missed = []
+        for path in sorted(ca.PACKAGE_ROOT.glob("*/*.py")):
+            if path.name.startswith("_") or not ca._qualifies(path):
+                continue
+            name = (path.stem if path.parent.name == "reasoning"
+                    else f"{path.parent.name}.{path.stem}")
+            if name not in found:
+                missed.append(name)
+        self.assertEqual([], missed)
 
     def test_every_cache_names_the_command_that_re_takes_it(self):
         census = ca.cache_census()

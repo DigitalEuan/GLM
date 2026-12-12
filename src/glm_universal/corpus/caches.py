@@ -1,5 +1,5 @@
-"""``glm_universal.corpus.caches`` -- every stored measurement, and whether it
-still describes the code it was taken from.
+"""``glm_universal.corpus.caches`` -- the stored measurements, and whether
+each still describes the code it was taken from.
 
 The study modules, and one report module, keep a **measurement cache**: a JSON
 file of figures that cost minutes to take, stored beside the digest of the
@@ -23,17 +23,32 @@ that the corpus has moved since is reported as a note, never as a failure,
 because the corpus includes the documents that report the figures and gating
 on it made every round's write-up invalidate its own measurements.
 
+What is **not** in the census: a take pinned by
+:mod:`glm_universal.knowledge.take_pin` (``contact_basin``, ``friction_four``)
+keeps the digest of the corpus it read and reports ``current`` or ``stale``,
+but reading that verdict loads the knowledge model, about ten seconds per
+take, where a row here costs a digest.  It prints its own verdict when its tool
+runs and its study names it; adding it to this census would make ``brief`` pay
+the model load on every run.
+
 Both halves are **computed, not listed**:
 
-* the caches are found by reading the sources of ``glm_universal/reasoning``
-  for a module that defines both ``module_digest`` and ``current`` -- a module
-  that grows a cache is in the census the moment it does;
+* the caches are found by reading the sources of every package that holds one
+  -- ``reasoning``, ``runtime``, ``knowledge`` and ``engineering`` -- for a
+  module that defines both a digest and ``current``, so a module that grows a
+  cache is in the census the moment it does and a package that starts holding
+  caches is named by ``CACHE_DIRECTORIES``;
 * the command that re-takes each one is read out of ``glm_universal/tools.py``
   by resolving its top-level aliases and finding the sub-command whose handler
   calls ``<alias>.write_measurements()``.
 
 So a new study with a cache, or a renamed sub-command, cannot leave a stale
 figure with no way to find it.
+
+*Last altered 12 December 2026 (the census reads ``knowledge/`` and
+``engineering/`` as well: nine caches lived there, eight of them stale, and no
+check named one.  ``tests/test_corpus.py`` now walks the package and fails if a
+sub-package holds a cache ``CACHE_DIRECTORIES`` does not name).*
 
 *Last altered 7 December 2026 (a cache may name its own re-take command in a
 module constant ``RETAKE``, read by ``declared_commands``; ``machine_reading_frozen``
@@ -57,9 +72,18 @@ REASONING = PACKAGE_ROOT / "reasoning"
 
 RUNTIME = PACKAGE_ROOT / "runtime"
 
-#: Where a measurement cache may live: the study modules, then the report
-#: modules.
-CACHE_DIRECTORIES = (REASONING, RUNTIME)
+KNOWLEDGE = PACKAGE_ROOT / "knowledge"
+
+ENGINEERING = PACKAGE_ROOT / "engineering"
+
+#: Where a measurement cache may live: the study modules, the report modules,
+#: and the two newer packages that hold figures of their own.  A directory is
+#: listed here only if a module in it keeps a cache; the test in
+#: ``tests/test_corpus.py`` walks the package and fails if a sub-package holds
+#: a cache this tuple does not name, so a new home for a cache cannot leave it
+#: unread (12 December 2026: ``knowledge/`` and ``engineering/`` did, and nine
+#: stale caches were named by nothing).
+CACHE_DIRECTORIES = (REASONING, RUNTIME, KNOWLEDGE, ENGINEERING)
 
 #: The names a module may give the digest its stored figures are held to.
 DIGESTS = frozenset({"module_digest", "source_digest"})
@@ -148,18 +172,21 @@ def _aliases_in(nodes) -> Dict[str, str]:
 
     Half the handlers import their study at the top of the file and half
     inside the function, so both are read: a mapping built from only one of
-    the two silently loses four of the ten caches.
+    the two silently loses four of the ten caches.  The prefix is the same one
+    :func:`cached_modules` gives a module in that package, so a handler and a
+    census row meet on one name.
     """
+    prefixes = {"reasoning": ""}
+    for directory in CACHE_DIRECTORIES:
+        prefixes[directory.name] = ("" if directory.name == "reasoning"
+                                    else f"{directory.name}.")
     aliases: Dict[str, str] = {}
     for node in nodes:
         if not isinstance(node, ast.ImportFrom):
             continue
-        source = node.module or ""
-        if source.endswith("reasoning"):
-            prefix = ""
-        elif source.endswith("runtime"):
-            prefix = "runtime."
-        else:
+        source = (node.module or "").split(".")[-1]
+        prefix = prefixes.get(source)
+        if prefix is None:
             continue
         for alias in node.names:
             aliases[alias.asname or alias.name] = prefix + alias.name
