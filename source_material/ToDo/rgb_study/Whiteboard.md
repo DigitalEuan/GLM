@@ -472,3 +472,13 @@ The exact gate accepts only frozen-reuse rows with strict stream-local scope, po
 The pilot tested 42 strict rows and accepted 10. The full run tested 98 strict rows and accepted 10. Every accepted row came from OtOb; audio, puzzles, and the other four images had zero strict eligible rows. No production image path or default changed.
 
 The result supports a narrowly scoped storage-use decision, not universal compression. Any future integration must carry the model scope, reuse horizon, model bytes, payload bytes, explicit-token result, and exact replay contract with the stored data.
+
+### 40. Close the exact rank/escape token contract — completed; no promotion
+
+Step 40 is implemented in `scripts/tct_phase5_step40_token_framing_contract.py`. The pilot artifact is `working/phase5_step40_token_framing_contract_pilot.json`, SHA-256 `f2c4f490ea7ebfbf157d1d9f621dbf5c7584e034d55d9199303c5d5f720e7db0`; the full artifact is `working/phase5_step40_token_framing_contract.json`, SHA-256 `17d460870d72e8b4d7ccdfc9c6d3d24c59fef5f5f2a497434b45dc70c1365d65`.
+
+The one-byte rank plus one-byte escape abstraction cannot retain all 256 ranks without a collision. The concrete analysis therefore adds a miss bitmap: one bit per transition, one byte per hit rank, and three literal bytes per miss. Exact ceiling and byte-sum assertions passed.
+
+The full run accepted 11 strict bitmap-framed rows, all from OtOb. No other image, audio, or puzzle row passed. A pilot-only pooled audio positive remains diagnostic and is not eligible for the strict result. This closes the accounting contract but does not yet implement a wire serializer or decoder; no production image default changed.
+
+The next phase is an actual persisted-model encoder/decoder replay over the eligible real stream, with byte-for-byte model and payload records, bitmap framing, exact round-trip, and rejection tests for ineligible scopes.

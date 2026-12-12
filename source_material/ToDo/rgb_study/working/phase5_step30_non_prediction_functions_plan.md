@@ -86,3 +86,13 @@ The gate is deliberately conservative. It considers only frozen-reuse rows; requ
 The pilot tested 42 strict rows and accepted 10; all accepted rows came from the OtOb image. The full run tested 98 strict rows and accepted 10; again all 10 came from OtOb. No photographic image, audio stream, or puzzle-row model passed both byte views. The pooled diagnostic set also contained 10 positive rows, but those do not alter the conservative decision because pooling is a separate cross-stream model-sharing assumption.
 
 This gate is an auditable storage-use decision, not a production codec change. It establishes that model reuse may be used for a specific structured stream and declared horizon only when the full model-inclusive byte contract remains net-positive under explicit escape-token accounting. No general compression claim and no image production promotion are justified.
+
+## Step 40 result: exact bitmap-framed token contract — analysis only
+
+Implemented in `scripts/tct_phase5_step40_token_framing_contract.py`. The pilot artifact is `working/phase5_step40_token_framing_contract_pilot.json`, SHA-256 `f2c4f490ea7ebfbf157d1d9f621dbf5c7584e034d55d9199303c5d5f720e7db0`. The full artifact is `working/phase5_step40_token_framing_contract.json`, SHA-256 `17d460870d72e8b4d7ccdfc9c6d3d24c59fef5f5f2a497434b45dc70c1365d65`.
+
+Step 39 exposed a wire-format ambiguity: one byte has 256 values, so it cannot represent all 256 rank values and also reserve a distinct escape byte. Step 40 evaluates a concrete alternative that preserves the full rank alphabet: one miss bitmap bit per transition, one rank byte for each hit, and three literal bytes for each miss. Bitmap cost is exactly `ceil(transitions / 8)` bytes, with exact ceiling and byte-sum assertions.
+
+The full run tested 98 strict frozen-reuse rows and accepted 11 under the bitmap-framed net-savings condition. All 11 were OtOb rows. No other image, audio, or puzzle row passed strict bitmap-framed accounting. The pilot accepted 11 strict rows; it also produced one pooled audio diagnostic, but pooled results remain outside the conservative gate.
+
+The bitmap-framed result is not a production serializer or decoder yet. It closes the byte-accounting ambiguity while preserving all 256 rank values. The legacy one-byte escape view remains an abstract comparison only and is explicitly marked not wire-complete. No production image change is justified.

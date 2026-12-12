@@ -172,3 +172,11 @@ The analysis-only gate is implemented in `scripts/tct_phase5_step39_model_use_ga
 The gate accepts only frozen-reuse, strict stream-local rows whose model-inclusive total is below raw storage in both the minimum-literal and explicit-token views. It also requires positive payload, model, and reuse denominators. Pooled-domain rows are retained as diagnostics and are not eligible for the conservative result.
 
 The full artifact tested 98 strict rows and accepted 10. All accepted rows were from the structured OtOb image. No photographic image, audio stream, or puzzle row passed. This is a scoped storage-use rule, not a universal compression result, and it does not modify the production image pipeline or defaults.
+
+## Step 40: exact bitmap-framed token contract
+
+Step 40 is implemented in `scripts/tct_phase5_step40_token_framing_contract.py`. The pilot result is `working/phase5_step40_token_framing_contract_pilot.json`, SHA-256 `f2c4f490ea7ebfbf157d1d9f621dbf5c7584e034d55d9199303c5d5f720e7db0`. The full result is `working/phase5_step40_token_framing_contract.json`, SHA-256 `17d460870d72e8b4d7ccdfc9c6d3d24c59fef5f5f2a497434b45dc70c1365d65`.
+
+A one-byte rank alphabet cannot also reserve a distinct escape value while retaining all 256 ranks. Step 40 closes that ambiguity with a concrete bitmap-framed accounting contract: one miss bit per transition, one rank byte per hit, and three literal bytes per miss. The bitmap is charged exactly as `ceil(transitions / 8)`.
+
+The full run accepted 11 strict frozen-reuse rows, all from the structured OtOb image. No other image, audio, or puzzle row passed. This is still accounting, not a deployed wire serializer. The next phase is exact persisted-model encode/decode replay with byte-for-byte model and payload records and exact round-trip checks.
