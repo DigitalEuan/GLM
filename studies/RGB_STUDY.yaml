@@ -7,10 +7,9 @@
 # Last altered 12 December 2026 (study_manifest --sync).
 
 controls: []
-deciding_figure: 'No mark is taken on the GLM yet; the draft rests on the item''s own measurements: 28,726
-  of 28,726 certificate queries reproduced the exhaustive candidate list, 10 of 98 storage rows passed
-  the conservative gate, and the declared audio delta view raised relation hits from 826 to 23,062 of
-  75,000 while its payload grew by 36,748 bytes.'
+deciding_figure: 3,372 of 4,096 codewords (82.3%) have every RGB-nearest neighbour at Hamming 8, against
+  281 of 4,096 (6.9%) for the control; 64 of 64 certificates are tie-complete with 0 mismatches; all 16,777,216
+  addresses round-trip; 4,096 words are 12,288 bytes.
 directives:
 - D22
 evidence: []
@@ -19,12 +18,15 @@ file_refs:
   code:
   - reasoning/lean_address.py
   - reasoning/nearest_address.py
+  - reasoning/rgb_space.py
+  - tools.py
   lean: []
   lean_held: []
   lean_missing: []
   missing: []
   prose: RGB_STUDY.md
-  test: []
+  test:
+  - test_rgb_space.py
   wheel: []
 follow_ups: []
 hand_fields: []
@@ -43,7 +45,14 @@ marks:
   - R2
   - R3
   - R4
-  met: []
+  - U1
+  - U2
+  - U3
+  - U4
+  met:
+  - U1
+  - U2
+  - U3
   missed: []
 perturbations: []
 phase: 210
@@ -51,7 +60,7 @@ predecessors: []
 question: Does the supplied item `rgb_study` — an exact 256 × 256 × 256 RGB working space with candidate-frontier
   certificates, byte accounting, a model-use gate and reversible read perspectives — offer the GLM a claim
   it does not already make, and what exactly can be taken from it?
-recomputed_by: (hand-written argument; nothing to recompute)
+recomputed_by: '`glm_universal.reasoning.rgb_space.rgb_space_report`'
 related: []
 reversibility:
   class: unknown
@@ -77,14 +86,18 @@ sections:
   heading: 7. Files
 - anchor: 8-the-measurement
   heading: 8. The measurement
+- anchor: 10-what-the-machine-can-do-with-it-now
+  heading: 10. What the machine can do with it now
+- anchor: 9-the-glms-use-of-the-space-declared-12-december-2026
+  heading: 9. The GLM's use of the space, declared (12 December 2026)
 status: open
 successors: []
 superseded_by: ''
 supersedes: []
 title: The RGB study — a certified frontier and a byte contract, and what of it the GLM can take
-verdict: 'Not yet measured on the GLM, and the look is done: partly, and the part is named. The certificate
-  and the byte contract transfer: the GLM''s nearest lists are exact but do not say so per query, and
-  no stored take carries a byte cost. The item''s own numbers refuse the other two claims — it promotes
-  no compression (10 of 98 rows accepted) and shows that RGB distance is not a semantic metric on audio
-  (19 of 256 against 95 of 256 for the native distance).'
+verdict: Not yet finished, and the first use answers. The space stores the machine's own 4,096 24-bit
+  objects in 12,288 bytes and replays them digest-equal; it certifies a 16-nearest list on 64 queries
+  with no mismatch against brute force; and its distance puts the RGB-nearest neighbours of 3,372 of 4,096
+  codewords all at the code's own least weight of 8, against 281 of 4,096 for a structureless control
+  of the same size. The item's own numbers still refuse the compression and semantic-distance claims.
 wobble_deps: []

@@ -187,6 +187,41 @@ as everything else: only the open phase is state.
 
 ---
 
+## Phase 211 — the RGB space used on the machine's own 24-bit objects
+
+The owner asked whether the supplied RGB space can be a native tool for storing
+and analysing data with exact arithmetic — not whether it is faster. The
+machine's Golay code is 4,096 masks, and a mask is exactly a 24-bit address, so
+the space fits objects the machine already holds. This round writes one module
+that takes the item's three rules and runs them on those objects. Study:
+[`RGB_STUDY.md`](studies/RGB_STUDY.md) §9, declared before the code.
+
+* **What was built.** `reasoning/rgb_space.py`: an exact 3-byte store with a
+  digest (`store`, `replay`); a width-4 bin frontier that carries one of the
+  item's four certificate states (`frontier`), checked against
+  `exhaustive_frontier`; the two geometries on the same words
+  (`neighbour_sets`); and the take (`measure`). `tools rgb-space [--write]
+  [--json]` prints and stores it (`reasoning/_data/rgb_space.json`). 17 tests in
+  `tests/test_rgb_space.py`.
+* **What came out: U1, U2 and U3 met.** The identity holds on all 16,777,216
+  addresses, and the 4,096 words are 12,288 bytes that replay digest-equal
+  (U1). All 64 declared queries reproduce the exhaustive list exactly, each
+  `certified_tie_complete` (U2). And the space says something about the data:
+  on 3,372 of 4,096 codewords every RGB-nearest neighbour is at the code's own
+  least Hamming weight of 8, against 281 of 4,096 for a structureless control
+  of the same size (U3).
+* **What that means.** The space is native in the useful sense: its addresses
+  are the machine's own 24-bit objects, its storage is exact, its retrieval
+  claim is certified against brute force, and its distance carries part of the
+  code's structure without being derived from it. It is not the code's metric,
+  and the round does not say it is.
+* **What is not taken.** U4 (no regression) is not claimed: the corpus is not
+  re-asked, and 150 supplied files joined it. R1 — the certificate on the
+  corpus's own address answer — and R2, a stored take's byte cost, wait for
+  their rounds. The item's own scripts still cannot run here.
+
+---
+
 ## Phase 210 — the RGB study brought in and read for what it gives
 
 The owner supplied a working exact RGB research space

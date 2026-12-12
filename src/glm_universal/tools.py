@@ -2232,6 +2232,42 @@ def _definition_grade(args: argparse.Namespace) -> int:
     return 0 if report["met"] == report["taken"] else 1
 
 
+def _rgb_space(args: argparse.Namespace) -> int:
+    """The RGB study's space on the GLM's own 24-bit objects (Phase 211):
+    the marks of ``studies/RGB_STUDY.md`` §9 (``--write`` re-takes them)."""
+    from .reasoning import rgb_space as rgb
+    if args.write:
+        print(f"wrote {rgb.write_measurements()}")
+    report = rgb.rgb_space_report()
+    if not report.get("available"):
+        print(report.get("reason", "the measurement is not available"))
+        return 1
+    taken = {m: v for m, v in report["marks"].items() if m != "U4"}
+    if args.json:
+        print(json.dumps(_plain(report), indent=1, sort_keys=True))
+        return 0 if all(taken.values()) else 1
+
+    def pct(x) -> str:
+        f = Fraction(x)
+        tenths = (f * 1000 + Fraction(1, 2)).__floor__()
+        return f"{tenths // 10}.{tenths % 10}%"
+    print(f"addresses {report['addresses']}, identity {report['identity_holds']}, "
+          f"stored {report['values']} values in {report['stored_bytes']} bytes, "
+          f"replay {report['replay_holds']}")
+    print(f"certificates {report['queries']} queries, mismatches "
+          f"{report['frontier_mismatches']}, states {report['states']}")
+    code = report["code"]
+    control = report["control"]
+    print(f"code: RGB-nearest all at Hamming {code['least_weight']} on "
+          f"{code['agree']} of {code['values']} ({pct(code['rate'])}), ties "
+          f"{code['tied_sets']}, max {code['max_ties']}")
+    print(f"control: {control['agree']} of {control['values']} "
+          f"({pct(control['rate'])})")
+    for mark in sorted(taken):
+        print(f"  {mark}: {'met' if taken[mark] else 'missed'}")
+    return 0 if all(taken.values()) else 1
+
+
 def _study_ledger(args: argparse.Namespace) -> int:
     """The study ledger (Phase 161): every study as one machine-readable row
     (``studies/STUDY_LEDGER_STUDY.md``).  ``--json`` prints the ledger,
@@ -7495,6 +7531,14 @@ def _parser() -> argparse.ArgumentParser:
                      help="re-take and store the measurement")
     dgp.add_argument("--json", action="store_true")
     dgp.set_defaults(handler=_definition_grade)
+
+    rgbsp = sub.add_parser(
+        "rgb-space",
+        help="the RGB study's space on the GLM's 24-bit objects (Phase 211)")
+    rgbsp.add_argument("--write", action="store_true",
+                       help="re-take and store the measurement (~40 s)")
+    rgbsp.add_argument("--json", action="store_true")
+    rgbsp.set_defaults(handler=_rgb_space)
 
     nqsp = sub.add_parser(
         "nearest-question",

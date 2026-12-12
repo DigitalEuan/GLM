@@ -1,5 +1,27 @@
 # Whiteboard — the round in progress
 
+## The RGB space, used on the machine's own words (12 December 2026)
+
+**Why it fits.** The machine's Golay code is 4,096 masks, and a mask is exactly
+a 24-bit address. So the item's space can store and analyse objects the machine
+already holds, with no colour data and no item code.
+
+**What was built.** `reasoning/rgb_space.py` and `tools rgb-space`: an exact
+3-byte store with a digest, a bounded frontier with one of the item's four
+certificate states, and the two geometries read on the same words. 17 tests.
+
+**What came out.** All 16,777,216 addresses round-trip; 4,096 words are 12,288
+bytes and replay digest-equal. All 64 queries reproduce the exhaustive list
+with no mismatch, each `certified_tie_complete`. And the space tells the
+machine something: on **3,372 of 4,096 codewords** every RGB-nearest neighbour
+is at the code's least Hamming weight of 8, against **281 of 4,096** for a
+control of the same size with no code structure.
+
+**Not claimed.** The space is not the code's metric; the round says it carries
+part of the structure, not that it replaces the metric. The certificate is not
+on the answering path yet (R1), no stored take carries a byte cost (R2), and
+the corpus is not re-asked (U4 not taken).
+
 ## The RGB study brought in, and what it gives (12 December 2026)
 
 **What arrived.** `source_material/ToDo/rgb_study`: an exact 256 × 256 × 256

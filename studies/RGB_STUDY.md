@@ -4,11 +4,11 @@
 
 **Question.** Does the supplied item `rgb_study` — an exact 256 × 256 × 256 RGB working space with candidate-frontier certificates, byte accounting, a model-use gate and reversible read perspectives — offer the GLM a claim it does not already make, and what exactly can be taken from it?
 
-**Verdict.** Not yet measured on the GLM, and the look is done: partly, and the part is named. The certificate and the byte contract transfer: the GLM's nearest lists are exact but do not say so per query, and no stored take carries a byte cost. The item's own numbers refuse the other two claims — it promotes no compression (10 of 98 rows accepted) and shows that RGB distance is not a semantic metric on audio (19 of 256 against 95 of 256 for the native distance).
+**Verdict.** Not yet finished, and the first use answers. The space stores the machine's own 4,096 24-bit objects in 12,288 bytes and replays them digest-equal; it certifies a 16-nearest list on 64 queries with no mismatch against brute force; and its distance puts the RGB-nearest neighbours of 3,372 of 4,096 codewords all at the code's own least weight of 8, against 281 of 4,096 for a structureless control of the same size. The item's own numbers still refuse the compression and semantic-distance claims.
 
-**Deciding figure.** No mark is taken on the GLM yet; the draft rests on the item's own measurements: 28,726 of 28,726 certificate queries reproduced the exhaustive candidate list, 10 of 98 storage rows passed the conservative gate, and the declared audio delta view raised relation hits from 826 to 23,062 of 75,000 while its payload grew by 36,748 bytes.
+**Deciding figure.** 3,372 of 4,096 codewords (82.3%) have every RGB-nearest neighbour at Hamming 8, against 281 of 4,096 (6.9%) for the control; 64 of 64 certificates are tie-complete with 0 mismatches; all 16,777,216 addresses round-trip; 4,096 words are 12,288 bytes.
 
-**Recomputed by.** (hand-written argument; nothing to recompute)
+**Recomputed by.** `glm_universal.reasoning.rgb_space.rgb_space_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
@@ -165,10 +165,13 @@ while that question is open.
   figures of §1 are quoted from the item's stored artifacts, not re-taken here.
 * It does not prove the item's own claims. It reads them, names the two that
   transfer, and refuses the two that its own record refuses.
-* It does not write GLM code. The marks of §3 are a pre-registration for the
-  round that takes the certificate onto the answering path.
-* It does not absorb anything: the item stays in `ToDo/` until its tests run
-  and its help is measured.
+* It does not run the item's scripts, and writes no item code. The one module
+  of the use round (`reasoning/rgb_space.py`, `tools rgb-space`) was written
+  from §9, not copied from the item.
+* It does not put the certificate on the answering path: the tool answers when
+  asked, and no corpus answer carries a state yet (R1 stays open).
+* It does not absorb anything: the item stays in `ToDo/` until its own tests
+  run and its help is measured.
 
 ## 7. Files
 
@@ -185,5 +188,88 @@ while that question is open.
 
 ## 8. The measurement
 
-Not yet taken. None of R1 to R4 has been measured on the GLM; this document is
-the declaration the round that takes them will be judged against.
+The first use (§9) is taken on the machine's own 4,096 codewords.
+`python3 -m glm_universal.tools rgb-space --write` stores the take in
+`reasoning/_data/rgb_space.json`, digest-guarded; the take runs in about a
+minute.
+
+| mark | result | met |
+|---|---|---|
+| **U1** | the identity holds on all 16,777,216 addresses; 4,096 words are 12,288 bytes and replay digest-equal | met |
+| **U2** | 64 queries, every frontier equal to the exhaustive one, 0 mismatches; 64 of 64 `certified_tie_complete` | met |
+| **U3** | the code: 3,372 of 4,096 RGB-nearest sets entirely at Hamming 8 (56 tie sets, at most 2 members); the control: 281 of 4,096; a disagreement is named (word 81,158, RGB distance 258, weight 12) | met |
+| **U4** | not taken: the corpus is not re-asked this round, and 150 supplied files joined it since the pinned answers were last read | not taken |
+
+**Three of the four marks, and the fourth not taken rather than claimed.**
+
+**What the figures say.** The space's distance is not the code's metric — it is
+built from byte differences and the code from bit differences — yet on the
+machine's own words it lands on the code's least weight eight times in ten,
+against seven times in a hundred on a control of the same size with no code
+structure. So the RGB order carries part of the code's structure without being
+derived from it, and the certificate says exactly when a bounded list is the
+complete one. The storage claim is the plain one: three bytes an address, an
+exact inverse, and a digest that catches a changed blob.
+
+**What is not shown.** No corpus answer carries a certificate state (R1), no
+stored take carries its byte cost (R2), no read perspective is measured (R3),
+and the item's own scripts still do not run here. The use above is a tool the
+machine can call, not yet a change to what it answers.
+
+## 10. What the machine can do with it now
+
+```bash
+PYTHONPATH=src python3 -m glm_universal.tools rgb-space          # the take
+PYTHONPATH=src python3 -m glm_universal.tools rgb-space --json   # the record
+```
+
+`reasoning/rgb_space.py` holds the exact store (`store`, `replay`), the
+certified frontier (`frontier`, checked against `exhaustive_frontier`), the two
+geometries (`neighbour_sets`) and the take (`measure`);
+`tests/test_rgb_space.py` holds them with 17 tests.
+
+## 9. The GLM's use of the space, declared (12 December 2026)
+
+The machine already holds 24-bit objects: the substrate's Golay code is 4,096
+masks, and a mask is exactly the size of an address in the item's space
+(`substrate/mog.GOLAY_MASKS`). So the space is native to the machine in a way
+the colour metaphor is not. This round tests a use that needs no item code and
+no item data:
+
+* **Store** the machine's own 24-bit objects exactly — 3 bytes each, replayed
+  to the same list and the same digest — and prove the map is an identity on
+  the whole space.
+* **Retrieve** near neighbours of a stored address under a bounded frontier
+  that carries a completeness certificate, checked against brute force.
+* **Read** the two geometries against each other on the machine's own data:
+  the space's squared RGB distance and the code's Hamming distance. Does the
+  space's order respect the structure the machine already trusts?
+
+No speed is claimed and no comparison with a fast codec is attempted. The
+question is whether the tool is exact, native, and tells the machine something
+about its own data.
+
+### 9.1 The marks, declared before the code
+
+| Mark | What is measured | Met when |
+|---|---|---|
+| **U1** | exact storage of the machine's own addresses | `pack`/`unpack` is the identity on all 16,777,216 addresses, and the 4,096 codewords replayed from 3-byte records equal the input list with the same digest |
+| **U2** | the certificate on the machine's points | on 64 declared queries (every 64th codeword), the bounded frontier equals the exhaustive frontier value for value, every query carries one of the four states, and the states are counted |
+| **U3** | the two geometries on the same data | all 4,096 codewords scored: the RGB-nearest set and its Hamming weights reported exactly, ties counted conservatively, the agreement rate stated, and at least one disagreeing word named (or the report says none exists) |
+| **U4** | no regression | the corpus's pinned answers are byte-identical and the new tests pass |
+
+**Why these bars, declared now.** U1 is a claim about the whole space, not a
+sample: 2²⁴ values is small enough to check every one. U2 is checked against
+brute force, not against its own bound, and the certificate is worth nothing if
+it is right only on easy queries. U3 asks for a rate and a witness, not for a
+direction: either answer — the two geometries agree or they do not — is the
+finding. U4 is the tree's standing rule.
+
+### 9.2 The controls
+
+* **The exhaustive frontier** for U2: the same k nearest by full sort.
+* **The Hamming metric** for U3: the code's own distance, which the machine
+  already trusts (`GLM.Golay24`), read on the same 4,096 words.
+* **A set that is not a code** for U3: 4,096 masks from a deterministic integer
+  permutation (`(i × 2 654 435 761) mod 2²⁴`), so the agreement rate is read
+  against a control with the same size and no code structure.

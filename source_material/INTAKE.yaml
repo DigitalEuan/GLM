@@ -7449,12 +7449,11 @@ items:
   stage: study_drafted
   studies:
   - RGB_STUDY
-  last_action: '12 December 2026: studies/RGB_STUDY.md written from the two documents and the 27 scripts
-    (the certificate and the byte contract taken, the RGB metric and the compression claim left), its
-    four marks R1-R4 declared; the item''s tests wait on data it does not ship'
-  next_step: 'test: the scripts need Pillow, a real image, real PCM16 audio and puzzles.csv, and the
-    item ships none of them (its image path is also an absolute path of the author''s machine), so no
-    item test can be run here; the next round either takes R1 on the GLM''s own address table -- where
-    the exhaustive oracle is already in the tree and no item data is needed -- or the owner supplies
-    one image, the PCM16 excerpt and puzzles.csv, and the named tests run before `advance rgb_study
-    tested`'
+  last_action: '12 December 2026: the first use taken on the machine''s own 4,096 codewords (`tools
+    rgb-space --write`): all 16,777,216 addresses round-trip, 4,096 words are 12,288 bytes and replay
+    digest-equal, 64 of 64 certificates are tie-complete with 0 mismatches, and the RGB-nearest
+    neighbours of 3,372 of 4,096 codewords sit at the code''s least Hamming weight of 8 against 281
+    of 4,096 for a structureless control; studies/RGB_STUDY.md §8, U1-U3 met, U4 not taken'
+  next_step: 'the item''s own tests still wait on data it does not ship (Pillow, one real image, the
+    PCM16 excerpt, puzzles.csv); the next use is R1, the certificate carried by the corpus''s own
+    address answer, then R2, a stored take''s byte cost -- both on tree data, no item data needed'
