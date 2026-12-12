@@ -138,3 +138,13 @@ The compact representation is deterministic binary state for the strict relation
 Exact candidate-list equality, exact PCM16 replay, compact model reload, and malformed-record rejection all passed for the real stereo source over the full seven-block span. The Step 44 arithmetic audit found no float literals, `float()` calls, or true-division operators in Step 44 or Step 42.
 
 Temporal-delta compact model bytes fell from 458,870 to 227,687, saving 231,183 bytes. Total persisted bytes fell from 2,035,222 to 1,804,039; the deficit versus 1,575,000 raw address bytes fell from 460,222 to 229,039. Absolute PCM improved from a 720,150-byte deficit to 390,432 bytes. Payload semantics, candidate ordering, hit counts, and exact reconstructed PCM16 data were unchanged. The compact model is therefore a validated improvement but not yet net-storage-positive.
+
+### Step 44 schema/overhead review
+
+The reproducible inspection is `scripts/tct_phase5_step44_schema_overhead_review.py`; its full report is `working/phase5_step44_compact_schema_overhead_review.json`, SHA-256 `695d8e6c2cca44a541fc936dff05cd9677e6f1dfcc9baf85afecf2595efc4641`.
+
+The compact model is exactly `10 + 12 + 5*context_count + 3*candidate_address_count` bytes: a six-byte magic and four-byte body length, followed by one-byte perspective/channel/position/orientation fields, four-byte training boundary and context count, then 24-bit predecessor addresses, two-byte candidate counts, and 24-bit candidate addresses. The seven-block report separates model bytes from fixed payload headers, bitmap bytes, repeated model digests, rank tokens, and literal tokens.
+
+For temporal delta over both channels, the model breakdown is 20 outer-header bytes, 24 fixed-body bytes, 18,705 context-record bytes, and 208,938 candidate-address bytes. The seven-block payload breakdown is 1,509,922 token bytes, 65,632 bitmap bytes, 350 fixed payload-header bytes, and 448 model-digest bytes. The corresponding absolute control token total is 1,572,768 bytes.
+
+This review reinforces the base-primitive policy: the compact record is fully inspectable and exact. A future lazy representation may be layered over it only after equality and replay validation, never as a replacement for the primitive schema.

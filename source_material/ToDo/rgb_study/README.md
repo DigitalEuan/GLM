@@ -224,3 +224,24 @@ Step 44 reduces model overhead without changing the learned relation candidates 
 The full seven-block replay over real stereo PCM16 passed candidate equality, exact PCM16 reconstruction, and malformed-model/payload rejection tests. Temporal-delta model bytes fell from 458,870 to 227,687, saving 231,183 bytes. Total persisted bytes fell from 2,035,222 to 1,804,039, reducing the raw-storage deficit from 460,222 to 229,039 bytes. Absolute PCM improved from a 720,150-byte deficit to 390,432 bytes. Payload bytes, hit counts, stream boundaries, position, orientation, and exact output remained unchanged.
 
 This is a real compactness improvement, not a semantic or predictive change. The seven-block temporal-delta path is still net-negative, so no production promotion is justified. The next phase should test whether compact state plus longer reuse or a further exact structural encoding can cross the storage boundary.
+
+### Step 44 schema and overhead review
+
+The reproducible review is implemented in `scripts/tct_phase5_step44_schema_overhead_review.py`. Its report is `working/phase5_step44_compact_schema_overhead_review.json`, SHA-256 `695d8e6c2cca44a541fc936dff05cd9677e6f1dfcc9baf85afecf2595efc4641`.
+
+The compact model has a precise big-endian schema:
+
+```text
+model = magic[6] + body_length[4]
+      + perspective[1] + channel[1] + position[1] + orientation[1]
+      + train_end[4] + context_count[4]
+      + repeated context records
+context = predecessor_address[3] + candidate_count[2]
+        + candidate_address[3] repeated candidate_count times
+```
+
+Therefore the exact size is `10 + 12 + 5*context_count + 3*candidate_address_count` bytes. The model is a strict relation record; it does not persist unused global-frequency state.
+
+Across both channels, the temporal-delta model contains 20 outer-header bytes, 24 fixed-body bytes, 18,705 context-record bytes, and 208,938 candidate-address bytes. Across the seven blocks, temporal payloads contain 1,509,922 rank/literal token bytes, 65,632 bitmap bytes, 350 fixed payload-header bytes, and 448 repeated model-digest bytes. The total wrapped payload is 1,576,352 bytes. The absolute control has 1,572,768 token bytes and 1,639,198 total wrapped payload bytes.
+
+The block-level report confirms that the compact representation is not a hidden lazy shortcut: every primitive byte category is accounted for, candidate order is retained, and exact replay remains the acceptance criterion. A lazy layer can be added later above this base record if it preserves the same equality and round-trip contracts.

@@ -1,0 +1,1027 @@
+{
+  "format": "C3R5-STEP44-COMPACT-SCHEMA-OVERHEAD-REVIEW-JSON",
+  "source_sha256": "21f958d0842eee1dfa938dc62758eaca3415fe3f54caa15af16288d88d26e59d",
+  "raw_pcm_sha256": "fe705489b08fc735e1f8cbdc05bbc28c96a6c72e08f5165ae766bb9041c78daa",
+  "step42_script_sha256": "8e774c71e2c0dac86fde1e490bd56db8139d0890c3d9206a786d31ccbcc9f324",
+  "step44_script_sha256": "2df29a2432501f42e715e3b830edb6f3436f57a0b0a82e6f83ae9cabdd6a5d93",
+  "step44_artifact_sha256": "5aa434af10c4cfa6e8bef830a6b70422122affd4a62f961b7663eacfedc179e1",
+  "schema": {
+    "byte_order": "big-endian",
+    "outer_header": [
+      {
+        "field": "magic",
+        "bytes": 6,
+        "value_hex": "43334d343401"
+      },
+      {
+        "field": "body_length",
+        "bytes": 4,
+        "encoding": "unsigned integer"
+      }
+    ],
+    "body_fixed": [
+      {
+        "field": "perspective_code",
+        "bytes": 1
+      },
+      {
+        "field": "channel",
+        "bytes": 1
+      },
+      {
+        "field": "position_axis_code",
+        "bytes": 1,
+        "value": 0,
+        "meaning": "time"
+      },
+      {
+        "field": "orientation_code",
+        "bytes": 1,
+        "value": 0,
+        "meaning": "forward_time"
+      },
+      {
+        "field": "train_end",
+        "bytes": 4
+      },
+      {
+        "field": "context_count",
+        "bytes": 4
+      }
+    ],
+    "context_record": [
+      {
+        "field": "predecessor_address",
+        "bytes": 3
+      },
+      {
+        "field": "candidate_count",
+        "bytes": 2
+      },
+      {
+        "field": "candidate_address",
+        "bytes": 3,
+        "repeated": "candidate_count"
+      }
+    ],
+    "size_equation": "10 + 12 + 5*context_count + 3*candidate_address_count",
+    "semantic_scope": "strict relation candidate lists only; global-frequency table omitted"
+  },
+  "payload_schema": {
+    "model_digest_prefix_bytes": 32,
+    "step42_fixed_payload_header_bytes": 25,
+    "bitmap_bytes": "ceil(transitions/8)",
+    "hit_token_bytes": 1,
+    "miss_token_bytes": 3,
+    "wrapped_size_equation": "32 + 25 + ceil(transitions/8) + hits + 3*misses"
+  },
+  "models": [
+    {
+      "perspective": "absolute_pcm16",
+      "channels": [
+        {
+          "channel": 0,
+          "train_end": 37500,
+          "reference_model_bytes": 337756,
+          "compact_model_bytes": 168007,
+          "compact_model_sha256": "0588cde0b0a9270e3fa7bca94294d4e6cff2a1939fb479c419d5dc1cb6e415d3",
+          "perspective_code": 0,
+          "channel_code": 0,
+          "position_axis_code": 0,
+          "orientation_code": 0,
+          "context_count": 11316,
+          "candidate_address_count": 37135,
+          "outer_header_bytes": 10,
+          "body_fixed_bytes": 12,
+          "context_record_fixed_bytes": 56580,
+          "candidate_address_bytes": 111405,
+          "size_check": true,
+          "first_contexts": [
+            {
+              "predecessor_address": 24446,
+              "candidate_count": 1,
+              "record_bytes": 8
+            },
+            {
+              "predecessor_address": 24702,
+              "candidate_count": 1,
+              "record_bytes": 8
+            },
+            {
+              "predecessor_address": 24861,
+              "candidate_count": 1,
+              "record_bytes": 8
+            }
+          ]
+        },
+        {
+          "channel": 1,
+          "train_end": 37500,
+          "reference_model_bytes": 318196,
+          "compact_model_bytes": 158227,
+          "compact_model_sha256": "caa86496310a51e19d881a30f370e8366e62555d5aab0a6a9be8473225a7f4f2",
+          "perspective_code": 0,
+          "channel_code": 1,
+          "position_axis_code": 0,
+          "orientation_code": 0,
+          "context_count": 9423,
+          "candidate_address_count": 37030,
+          "outer_header_bytes": 10,
+          "body_fixed_bytes": 12,
+          "context_record_fixed_bytes": 47115,
+          "candidate_address_bytes": 111090,
+          "size_check": true,
+          "first_contexts": [
+            {
+              "predecessor_address": 26309,
+              "candidate_count": 1,
+              "record_bytes": 8
+            },
+            {
+              "predecessor_address": 26422,
+              "candidate_count": 1,
+              "record_bytes": 8
+            },
+            {
+              "predecessor_address": 26475,
+              "candidate_count": 1,
+              "record_bytes": 8
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "reference_model_bytes": 655952,
+        "compact_model_bytes": 326234,
+        "outer_header_bytes": 20,
+        "body_fixed_bytes": 24,
+        "context_record_fixed_bytes": 103695,
+        "candidate_address_bytes": 222495,
+        "context_count": 20739,
+        "candidate_address_count": 74165,
+        "model_bytes_saved": 329718
+      }
+    },
+    {
+      "perspective": "temporal_delta_pcm16",
+      "channels": [
+        {
+          "channel": 0,
+          "train_end": 37500,
+          "reference_model_bytes": 233618,
+          "compact_model_bytes": 115935,
+          "compact_model_sha256": "358fd25ffc0230ad30e7126ec1603d446214693c3815e30fe9a59e3443b92f26",
+          "perspective_code": 1,
+          "channel_code": 0,
+          "position_axis_code": 0,
+          "orientation_code": 0,
+          "context_count": 2029,
+          "candidate_address_count": 35256,
+          "outer_header_bytes": 10,
+          "body_fixed_bytes": 12,
+          "context_record_fixed_bytes": 10145,
+          "candidate_address_bytes": 105768,
+          "size_check": true,
+          "first_contexts": [
+            {
+              "predecessor_address": 32768,
+              "candidate_count": 1,
+              "record_bytes": 8
+            },
+            {
+              "predecessor_address": 61219,
+              "candidate_count": 1,
+              "record_bytes": 8
+            },
+            {
+              "predecessor_address": 61686,
+              "candidate_count": 1,
+              "record_bytes": 8
+            }
+          ]
+        },
+        {
+          "channel": 1,
+          "train_end": 37500,
+          "reference_model_bytes": 225252,
+          "compact_model_bytes": 111752,
+          "compact_model_sha256": "56528c59ced9ea8a5ce406ffd4c2f80dc30b813c5de6b656fbb1229260225eb9",
+          "perspective_code": 1,
+          "channel_code": 1,
+          "position_axis_code": 0,
+          "orientation_code": 0,
+          "context_count": 1712,
+          "candidate_address_count": 34390,
+          "outer_header_bytes": 10,
+          "body_fixed_bytes": 12,
+          "context_record_fixed_bytes": 8560,
+          "candidate_address_bytes": 103170,
+          "size_check": true,
+          "first_contexts": [
+            {
+              "predecessor_address": 32768,
+              "candidate_count": 1,
+              "record_bytes": 8
+            },
+            {
+              "predecessor_address": 61877,
+              "candidate_count": 1,
+              "record_bytes": 8
+            },
+            {
+              "predecessor_address": 62384,
+              "candidate_count": 1,
+              "record_bytes": 8
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "reference_model_bytes": 458870,
+        "compact_model_bytes": 227687,
+        "outer_header_bytes": 20,
+        "body_fixed_bytes": 24,
+        "context_record_fixed_bytes": 18705,
+        "candidate_address_bytes": 208938,
+        "context_count": 3741,
+        "candidate_address_count": 69646,
+        "model_bytes_saved": 231183
+      }
+    }
+  ],
+  "blocks": [
+    {
+      "perspective": "absolute_pcm16",
+      "blocks": [
+        {
+          "block": 1,
+          "start": 37500,
+          "end": 75000,
+          "channels": [
+            {
+              "channel": 0,
+              "start": 37500,
+              "end": 75000,
+              "transitions": 37500,
+              "hits": 67,
+              "misses": 37433,
+              "raw_address_bytes": 112500,
+              "payload_header_bytes": 25,
+              "bitmap_bytes": 4688,
+              "rank_token_bytes": 67,
+              "literal_token_bytes": 112299,
+              "token_bytes": 112366,
+              "model_digest_bytes": 32,
+              "wrapped_payload_bytes": 117111
+            },
+            {
+              "channel": 1,
+              "start": 37500,
+              "end": 75000,
+              "transitions": 37500,
+              "hits": 105,
+              "misses": 37395,
+              "raw_address_bytes": 112500,
+              "payload_header_bytes": 25,
+              "bitmap_bytes": 4688,
+              "rank_token_bytes": 105,
+              "literal_token_bytes": 112185,
+              "token_bytes": 112290,
+              "model_digest_bytes": 32,
+              "wrapped_payload_bytes": 117035
+            }
+          ],
+          "totals": {
+            "transitions": 75000,
+            "hits": 172,
+            "misses": 74828,
+            "raw_address_bytes": 225000,
+            "payload_header_bytes": 50,
+            "bitmap_bytes": 9376,
+            "rank_token_bytes": 172,
+            "literal_token_bytes": 224484,
+            "token_bytes": 224656,
+            "model_digest_bytes": 64,
+            "wrapped_payload_bytes": 234146
+          }
+        },
+        {
+          "block": 2,
+          "start": 75000,
+          "end": 112500,
+          "channels": [
+            {
+              "channel": 0,
+              "start": 75000,
+              "end": 112500,
+              "transitions": 37500,
+              "hits": 84,
+              "misses": 37416,
+              "raw_address_bytes": 112500,
+              "payload_header_bytes": 25,
+              "bitmap_bytes": 4688,
+              "rank_token_bytes": 84,
+              "literal_token_bytes": 112248,
+              "token_bytes": 112332,
+              "model_digest_bytes": 32,
+              "wrapped_payload_bytes": 117077
+            },
+            {
+              "channel": 1,
+              "start": 75000,
+              "end": 112500,
+              "transitions": 37500,
+              "hits": 116,
+              "misses": 37384,
+              "raw_address_bytes": 112500,
+              "payload_header_bytes": 25,
+              "bitmap_bytes": 4688,
+              "rank_token_bytes": 116,
+              "literal_token_bytes": 112152,
+              "token_bytes": 112268,
+              "model_digest_bytes": 32,
+              "wrapped_payload_bytes": 117013
+            }
+          ],
+          "totals": {
+            "transitions": 75000,
+            "hits": 200,
+            "misses": 74800,
+            "raw_address_bytes": 225000,
+            "payload_header_bytes": 50,
+            "bitmap_bytes": 9376,
+            "rank_token_bytes": 200,
+            "literal_token_bytes": 224400,
+            "token_bytes": 224600,
+            "model_digest_bytes": 64,
+            "wrapped_payload_bytes": 234090
+          }
+        },
+        {
+          "block": 3,
+          "start": 112500,
+          "end": 150000,
+          "channels": [
+            {
+              "channel": 0,
+              "start": 112500,
+              "end": 150000,
+              "transitions": 37500,
+              "hits": 34,
+              "misses": 37466,
+              "raw_address_bytes": 112500,
+              "payload_header_bytes": 25,
+              "bitmap_bytes": 4688,
+              "rank_token_bytes": 34,
+              "literal_token_bytes": 112398,
+              "token_bytes": 112432,
+              "model_digest_bytes": 32,
+              "wrapped_payload_bytes": 117177
+            },
+            {
+              "channel": 1,
+              "start": 112500,
+              "end": 150000,
+              "transitions": 37500,
+              "hits": 85,
+              "misses": 37415,
+              "raw_address_bytes": 112500,
+              "payload_header_bytes": 25,
+              "bitmap_bytes": 4688,
+              "rank_token_bytes": 85,
+              "literal_token_bytes": 112245,
+              "token_bytes": 112330,
+              "model_digest_bytes": 32,
+              "wrapped_payload_bytes": 117075
+            }
+          ],
+          "totals": {
+            "transitions": 75000,
+            "hits": 119,
+            "misses": 74881,
+            "raw_address_bytes": 225000,
+            "payload_header_bytes": 50,
+            "bitmap_bytes": 9376,
+            "rank_token_bytes": 119,
+            "literal_token_bytes": 224643,
+            "token_bytes": 224762,
+            "model_digest_bytes": 64,
+            "wrapped_payload_bytes": 234252
+          }
+        },
+        {
+          "block": 4,
+          "start": 150000,
+          "end": 187500,
+          "channels": [
+            {
+              "channel": 0,
+              "start": 150000,
+              "end": 187500,
+              "transitions": 37500,
+              "hits": 101,
+              "misses": 37399,
+              "raw_address_bytes": 112500,
+              "payload_header_bytes": 25,
+              "bitmap_bytes": 4688,
+              "rank_token_bytes": 101,
+              "literal_token_bytes": 112197,
+              "token_bytes": 112298,
+              "model_digest_bytes": 32,
+              "wrapped_payload_bytes": 117043
+            },
+            {
+              "channel": 1,
+              "start": 150000,
+              "end": 187500,
+              "transitions": 37500,
+              "hits": 74,
+              "misses": 37426,
+              "raw_address_bytes": 112500,
+              "payload_header_bytes": 25,
+              "bitmap_bytes": 4688,
+              "rank_token_bytes": 74,
+              "literal_token_bytes": 112278,
+              "token_bytes": 112352,
+              "model_digest_bytes": 32,
+              "wrapped_payload_bytes": 117097
+            }
+          ],
+          "totals": {
+            "transitions": 75000,
+            "hits": 175,
+            "misses": 74825,
+            "raw_address_bytes": 225000,
+            "payload_header_bytes": 50,
+            "bitmap_bytes": 9376,
+            "rank_token_bytes": 175,
+            "literal_token_bytes": 224475,
+            "token_bytes": 224650,
+            "model_digest_bytes": 64,
+            "wrapped_payload_bytes": 234140
+          }
+        },
+        {
+          "block": 5,
+          "start": 187500,
+          "end": 225000,
+          "channels": [
+            {
+              "channel": 0,
+              "start": 187500,
+              "end": 225000,
+              "transitions": 37500,
+              "hits": 68,
+              "misses": 37432,
+              "raw_address_bytes": 112500,
+              "payload_header_bytes": 25,
+              "bitmap_bytes": 4688,
+              "rank_token_bytes": 68,
+              "literal_token_bytes": 112296,
+              "token_bytes": 112364,
+              "model_digest_bytes": 32,
+              "wrapped_payload_bytes": 117109
+            },
+            {
+              "channel": 1,
+              "start": 187500,
+              "end": 225000,
+              "transitions": 37500,
+              "hits": 83,
+              "misses": 37417,
+              "raw_address_bytes": 112500,
+              "payload_header_bytes": 25,
+              "bitmap_bytes": 4688,
+              "rank_token_bytes": 83,
+              "literal_token_bytes": 112251,
+              "token_bytes": 112334,
+              "model_digest_bytes": 32,
+              "wrapped_payload_bytes": 117079
+            }
+          ],
+          "totals": {
+            "transitions": 75000,
+            "hits": 151,
+            "misses": 74849,
+            "raw_address_bytes": 225000,
+            "payload_header_bytes": 50,
+            "bitmap_bytes": 9376,
+            "rank_token_bytes": 151,
+            "literal_token_bytes": 224547,
+            "token_bytes": 224698,
+            "model_digest_bytes": 64,
+            "wrapped_payload_bytes": 234188
+          }
+        },
+        {
+          "block": 6,
+          "start": 225000,
+          "end": 262500,
+          "channels": [
+            {
+              "channel": 0,
+              "start": 225000,
+              "end": 262500,
+              "transitions": 37500,
+              "hits": 54,
+              "misses": 37446,
+              "raw_address_bytes": 112500,
+              "payload_header_bytes": 25,
+              "bitmap_bytes": 4688,
+              "rank_token_bytes": 54,
+              "literal_token_bytes": 112338,
+              "token_bytes": 112392,
+              "model_digest_bytes": 32,
+              "wrapped_payload_bytes": 117137
+            },
+            {
+              "channel": 1,
+              "start": 225000,
+              "end": 262500,
+              "transitions": 37500,
+              "hits": 80,
+              "misses": 37420,
+              "raw_address_bytes": 112500,
+              "payload_header_bytes": 25,
+              "bitmap_bytes": 4688,
+              "rank_token_bytes": 80,
+              "literal_token_bytes": 112260,
+              "token_bytes": 112340,
+              "model_digest_bytes": 32,
+              "wrapped_payload_bytes": 117085
+            }
+          ],
+          "totals": {
+            "transitions": 75000,
+            "hits": 134,
+            "misses": 74866,
+            "raw_address_bytes": 225000,
+            "payload_header_bytes": 50,
+            "bitmap_bytes": 9376,
+            "rank_token_bytes": 134,
+            "literal_token_bytes": 224598,
+            "token_bytes": 224732,
+            "model_digest_bytes": 64,
+            "wrapped_payload_bytes": 234222
+          }
+        },
+        {
+          "block": 7,
+          "start": 262500,
+          "end": 300000,
+          "channels": [
+            {
+              "channel": 0,
+              "start": 262500,
+              "end": 300000,
+              "transitions": 37500,
+              "hits": 73,
+              "misses": 37427,
+              "raw_address_bytes": 112500,
+              "payload_header_bytes": 25,
+              "bitmap_bytes": 4688,
+              "rank_token_bytes": 73,
+              "literal_token_bytes": 112281,
+              "token_bytes": 112354,
+              "model_digest_bytes": 32,
+              "wrapped_payload_bytes": 117099
+            },
+            {
+              "channel": 1,
+              "start": 262500,
+              "end": 300000,
+              "transitions": 37500,
+              "hits": 92,
+              "misses": 37408,
+              "raw_address_bytes": 112500,
+              "payload_header_bytes": 25,
+              "bitmap_bytes": 4688,
+              "rank_token_bytes": 92,
+              "literal_token_bytes": 112224,
+              "token_bytes": 112316,
+              "model_digest_bytes": 32,
+              "wrapped_payload_bytes": 117061
+            }
+          ],
+          "totals": {
+            "transitions": 75000,
+            "hits": 165,
+            "misses": 74835,
+            "raw_address_bytes": 225000,
+            "payload_header_bytes": 50,
+            "bitmap_bytes": 9376,
+            "rank_token_bytes": 165,
+            "literal_token_bytes": 224505,
+            "token_bytes": 224670,
+            "model_digest_bytes": 64,
+            "wrapped_payload_bytes": 234160
+          }
+        }
+      ],
+      "seven_block_totals": {
+        "transitions": 525000,
+        "hits": 1116,
+        "misses": 523884,
+        "raw_address_bytes": 1575000,
+        "payload_header_bytes": 350,
+        "bitmap_bytes": 65632,
+        "rank_token_bytes": 1116,
+        "literal_token_bytes": 1571652,
+        "token_bytes": 1572768,
+        "model_digest_bytes": 448,
+        "wrapped_payload_bytes": 1639198
+      }
+    },
+    {
+      "perspective": "temporal_delta_pcm16",
+      "blocks": [
+        {
+          "block": 1,
+          "start": 37500,
+          "end": 75000,
+          "channels": [
+            {
+              "channel": 0,
+              "start": 37500,
+              "end": 75000,
+              "transitions": 37500,
+              "hits": 1755,
+              "misses": 35745,
+              "raw_address_bytes": 112500,
+              "payload_header_bytes": 25,
+              "bitmap_bytes": 4688,
+              "rank_token_bytes": 1755,
+              "literal_token_bytes": 107235,
+              "token_bytes": 108990,
+              "model_digest_bytes": 32,
+              "wrapped_payload_bytes": 113735
+            },
+            {
+              "channel": 1,
+              "start": 37500,
+              "end": 75000,
+              "transitions": 37500,
+              "hits": 2640,
+              "misses": 34860,
+              "raw_address_bytes": 112500,
+              "payload_header_bytes": 25,
+              "bitmap_bytes": 4688,
+              "rank_token_bytes": 2640,
+              "literal_token_bytes": 104580,
+              "token_bytes": 107220,
+              "model_digest_bytes": 32,
+              "wrapped_payload_bytes": 111965
+            }
+          ],
+          "totals": {
+            "transitions": 75000,
+            "hits": 4395,
+            "misses": 70605,
+            "raw_address_bytes": 225000,
+            "payload_header_bytes": 50,
+            "bitmap_bytes": 9376,
+            "rank_token_bytes": 4395,
+            "literal_token_bytes": 211815,
+            "token_bytes": 216210,
+            "model_digest_bytes": 64,
+            "wrapped_payload_bytes": 225700
+          }
+        },
+        {
+          "block": 2,
+          "start": 75000,
+          "end": 112500,
+          "channels": [
+            {
+              "channel": 0,
+              "start": 75000,
+              "end": 112500,
+              "transitions": 37500,
+              "hits": 1836,
+              "misses": 35664,
+              "raw_address_bytes": 112500,
+              "payload_header_bytes": 25,
+              "bitmap_bytes": 4688,
+              "rank_token_bytes": 1836,
+              "literal_token_bytes": 106992,
+              "token_bytes": 108828,
+              "model_digest_bytes": 32,
+              "wrapped_payload_bytes": 113573
+            },
+            {
+              "channel": 1,
+              "start": 75000,
+              "end": 112500,
+              "transitions": 37500,
+              "hits": 2633,
+              "misses": 34867,
+              "raw_address_bytes": 112500,
+              "payload_header_bytes": 25,
+              "bitmap_bytes": 4688,
+              "rank_token_bytes": 2633,
+              "literal_token_bytes": 104601,
+              "token_bytes": 107234,
+              "model_digest_bytes": 32,
+              "wrapped_payload_bytes": 111979
+            }
+          ],
+          "totals": {
+            "transitions": 75000,
+            "hits": 4469,
+            "misses": 70531,
+            "raw_address_bytes": 225000,
+            "payload_header_bytes": 50,
+            "bitmap_bytes": 9376,
+            "rank_token_bytes": 4469,
+            "literal_token_bytes": 211593,
+            "token_bytes": 216062,
+            "model_digest_bytes": 64,
+            "wrapped_payload_bytes": 225552
+          }
+        },
+        {
+          "block": 3,
+          "start": 112500,
+          "end": 150000,
+          "channels": [
+            {
+              "channel": 0,
+              "start": 112500,
+              "end": 150000,
+              "transitions": 37500,
+              "hits": 1781,
+              "misses": 35719,
+              "raw_address_bytes": 112500,
+              "payload_header_bytes": 25,
+              "bitmap_bytes": 4688,
+              "rank_token_bytes": 1781,
+              "literal_token_bytes": 107157,
+              "token_bytes": 108938,
+              "model_digest_bytes": 32,
+              "wrapped_payload_bytes": 113683
+            },
+            {
+              "channel": 1,
+              "start": 112500,
+              "end": 150000,
+              "transitions": 37500,
+              "hits": 2566,
+              "misses": 34934,
+              "raw_address_bytes": 112500,
+              "payload_header_bytes": 25,
+              "bitmap_bytes": 4688,
+              "rank_token_bytes": 2566,
+              "literal_token_bytes": 104802,
+              "token_bytes": 107368,
+              "model_digest_bytes": 32,
+              "wrapped_payload_bytes": 112113
+            }
+          ],
+          "totals": {
+            "transitions": 75000,
+            "hits": 4347,
+            "misses": 70653,
+            "raw_address_bytes": 225000,
+            "payload_header_bytes": 50,
+            "bitmap_bytes": 9376,
+            "rank_token_bytes": 4347,
+            "literal_token_bytes": 211959,
+            "token_bytes": 216306,
+            "model_digest_bytes": 64,
+            "wrapped_payload_bytes": 225796
+          }
+        },
+        {
+          "block": 4,
+          "start": 150000,
+          "end": 187500,
+          "channels": [
+            {
+              "channel": 0,
+              "start": 150000,
+              "end": 187500,
+              "transitions": 37500,
+              "hits": 1799,
+              "misses": 35701,
+              "raw_address_bytes": 112500,
+              "payload_header_bytes": 25,
+              "bitmap_bytes": 4688,
+              "rank_token_bytes": 1799,
+              "literal_token_bytes": 107103,
+              "token_bytes": 108902,
+              "model_digest_bytes": 32,
+              "wrapped_payload_bytes": 113647
+            },
+            {
+              "channel": 1,
+              "start": 150000,
+              "end": 187500,
+              "transitions": 37500,
+              "hits": 2497,
+              "misses": 35003,
+              "raw_address_bytes": 112500,
+              "payload_header_bytes": 25,
+              "bitmap_bytes": 4688,
+              "rank_token_bytes": 2497,
+              "literal_token_bytes": 105009,
+              "token_bytes": 107506,
+              "model_digest_bytes": 32,
+              "wrapped_payload_bytes": 112251
+            }
+          ],
+          "totals": {
+            "transitions": 75000,
+            "hits": 4296,
+            "misses": 70704,
+            "raw_address_bytes": 225000,
+            "payload_header_bytes": 50,
+            "bitmap_bytes": 9376,
+            "rank_token_bytes": 4296,
+            "literal_token_bytes": 212112,
+            "token_bytes": 216408,
+            "model_digest_bytes": 64,
+            "wrapped_payload_bytes": 225898
+          }
+        },
+        {
+          "block": 5,
+          "start": 187500,
+          "end": 225000,
+          "channels": [
+            {
+              "channel": 0,
+              "start": 187500,
+              "end": 225000,
+              "transitions": 37500,
+              "hits": 2031,
+              "misses": 35469,
+              "raw_address_bytes": 112500,
+              "payload_header_bytes": 25,
+              "bitmap_bytes": 4688,
+              "rank_token_bytes": 2031,
+              "literal_token_bytes": 106407,
+              "token_bytes": 108438,
+              "model_digest_bytes": 32,
+              "wrapped_payload_bytes": 113183
+            },
+            {
+              "channel": 1,
+              "start": 187500,
+              "end": 225000,
+              "transitions": 37500,
+              "hits": 2784,
+              "misses": 34716,
+              "raw_address_bytes": 112500,
+              "payload_header_bytes": 25,
+              "bitmap_bytes": 4688,
+              "rank_token_bytes": 2784,
+              "literal_token_bytes": 104148,
+              "token_bytes": 106932,
+              "model_digest_bytes": 32,
+              "wrapped_payload_bytes": 111677
+            }
+          ],
+          "totals": {
+            "transitions": 75000,
+            "hits": 4815,
+            "misses": 70185,
+            "raw_address_bytes": 225000,
+            "payload_header_bytes": 50,
+            "bitmap_bytes": 9376,
+            "rank_token_bytes": 4815,
+            "literal_token_bytes": 210555,
+            "token_bytes": 215370,
+            "model_digest_bytes": 64,
+            "wrapped_payload_bytes": 224860
+          }
+        },
+        {
+          "block": 6,
+          "start": 225000,
+          "end": 262500,
+          "channels": [
+            {
+              "channel": 0,
+              "start": 225000,
+              "end": 262500,
+              "transitions": 37500,
+              "hits": 2114,
+              "misses": 35386,
+              "raw_address_bytes": 112500,
+              "payload_header_bytes": 25,
+              "bitmap_bytes": 4688,
+              "rank_token_bytes": 2114,
+              "literal_token_bytes": 106158,
+              "token_bytes": 108272,
+              "model_digest_bytes": 32,
+              "wrapped_payload_bytes": 113017
+            },
+            {
+              "channel": 1,
+              "start": 225000,
+              "end": 262500,
+              "transitions": 37500,
+              "hits": 3006,
+              "misses": 34494,
+              "raw_address_bytes": 112500,
+              "payload_header_bytes": 25,
+              "bitmap_bytes": 4688,
+              "rank_token_bytes": 3006,
+              "literal_token_bytes": 103482,
+              "token_bytes": 106488,
+              "model_digest_bytes": 32,
+              "wrapped_payload_bytes": 111233
+            }
+          ],
+          "totals": {
+            "transitions": 75000,
+            "hits": 5120,
+            "misses": 69880,
+            "raw_address_bytes": 225000,
+            "payload_header_bytes": 50,
+            "bitmap_bytes": 9376,
+            "rank_token_bytes": 5120,
+            "literal_token_bytes": 209640,
+            "token_bytes": 214760,
+            "model_digest_bytes": 64,
+            "wrapped_payload_bytes": 224250
+          }
+        },
+        {
+          "block": 7,
+          "start": 262500,
+          "end": 300000,
+          "channels": [
+            {
+              "channel": 0,
+              "start": 262500,
+              "end": 300000,
+              "transitions": 37500,
+              "hits": 2117,
+              "misses": 35383,
+              "raw_address_bytes": 112500,
+              "payload_header_bytes": 25,
+              "bitmap_bytes": 4688,
+              "rank_token_bytes": 2117,
+              "literal_token_bytes": 106149,
+              "token_bytes": 108266,
+              "model_digest_bytes": 32,
+              "wrapped_payload_bytes": 113011
+            },
+            {
+              "channel": 1,
+              "start": 262500,
+              "end": 300000,
+              "transitions": 37500,
+              "hits": 2980,
+              "misses": 34520,
+              "raw_address_bytes": 112500,
+              "payload_header_bytes": 25,
+              "bitmap_bytes": 4688,
+              "rank_token_bytes": 2980,
+              "literal_token_bytes": 103560,
+              "token_bytes": 106540,
+              "model_digest_bytes": 32,
+              "wrapped_payload_bytes": 111285
+            }
+          ],
+          "totals": {
+            "transitions": 75000,
+            "hits": 5097,
+            "misses": 69903,
+            "raw_address_bytes": 225000,
+            "payload_header_bytes": 50,
+            "bitmap_bytes": 9376,
+            "rank_token_bytes": 5097,
+            "literal_token_bytes": 209709,
+            "token_bytes": 214806,
+            "model_digest_bytes": 64,
+            "wrapped_payload_bytes": 224296
+          }
+        }
+      ],
+      "seven_block_totals": {
+        "transitions": 525000,
+        "hits": 32539,
+        "misses": 492461,
+        "raw_address_bytes": 1575000,
+        "payload_header_bytes": 350,
+        "bitmap_bytes": 65632,
+        "rank_token_bytes": 32539,
+        "literal_token_bytes": 1477383,
+        "token_bytes": 1509922,
+        "model_digest_bytes": 448,
+        "wrapped_payload_bytes": 1576352
+      }
+    }
+  ],
+  "checks": {
+    "artifact_all_checks_pass": true,
+    "artifact_candidate_equality_pass": true,
+    "artifact_exact_roundtrips_pass": true,
+    "artifact_rejections_pass": true,
+    "all_schema_size_checks_pass": true,
+    "all_fixed_payload_header_checks_pass": true,
+    "arithmetic_domain": "all byte/count values are exact integers; no floating-point values used"
+  }
+}

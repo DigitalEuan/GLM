@@ -528,3 +528,28 @@ The pilot and full runs passed candidate-list equality, exact PCM16 reconstructi
 Over the full 7-block span from the 1/8 anchor, temporal-delta model bytes fell from 458,870 to 227,687, saving 231,183 bytes. Total persisted bytes fell from 2,035,222 to 1,804,039, reducing the raw-storage deficit from 460,222 to 229,039 bytes. Absolute PCM model bytes fell from 655,952 to 326,234, saving 329,718 bytes; its deficit fell from 720,150 to 390,432 bytes. Payload bytes and hit counts were unchanged because candidate order and the Step 40 payload contract were unchanged.
 
 Conclusion: compact persisted state is a validated, representation-preserving improvement and removes roughly half of the temporal-delta model overhead in this run, but the current seven-block span remains net-negative. No production path changed.
+
+#### Step 44 schema and overhead review — completed
+
+The reproducible inspection is `scripts/tct_phase5_step44_schema_overhead_review.py`, with report `working/phase5_step44_compact_schema_overhead_review.json`, SHA-256 `695d8e6c2cca44a541fc936dff05cd9677e6f1dfcc9baf85afecf2595efc4641`.
+
+The exact compact-model binary schema is big-endian:
+
+```text
+outer header = magic[6] + body_length[4]
+body fixed   = perspective_code[1] + channel[1] + position_code[1]
+               + orientation_code[1] + train_end[4] + context_count[4]
+context      = predecessor_address[3] + candidate_count[2]
+               + candidate_address[3] repeated candidate_count times
+model bytes  = 10 + 12 + 5*context_count + 3*candidate_address_count
+```
+
+The position code is `0=time`; the orientation code is `0=forward_time`. Candidate addresses and predecessors are exact unsigned 24-bit RGB addresses. No floating point is used by the inspection.
+
+Across both channels at the 1/8 anchor, the absolute control has 20 outer-header bytes, 24 fixed-body bytes, 103,695 context-record bytes, and 222,495 candidate-address bytes. Temporal delta has 20 outer-header bytes, 24 fixed-body bytes, 18,705 context-record bytes, and 208,938 candidate-address bytes.
+
+Each of the seven aggregated blocks contains 225,000 raw address bytes, 50 fixed payload-header bytes, 9,376 bitmap bytes, and 64 repeated model-digest bytes. Absolute hit counts by block are `172, 200, 119, 175, 151, 134, 165`; wrapped payload sizes are `234,146, 234,090, 234,252, 234,140, 234,188, 234,222, 234,160`. Temporal-delta hit counts are `4,395, 4,469, 4,347, 4,296, 4,815, 5,120, 5,097`; wrapped payload sizes are `225,700, 225,552, 225,796, 225,898, 224,860, 224,250, 224,296`.
+
+Seven-block totals are 525,000 transitions per aggregate view. Absolute payload components are 1,572,768 token bytes plus 65,632 bitmap bytes, 350 fixed-header bytes, and 448 digest bytes, totaling 1,639,198 wrapped payload bytes. Temporal-delta components are 1,509,922 token bytes plus the same 65,632 bitmap, 350 fixed-header, and 448 digest bytes, totaling 1,576,352 wrapped payload bytes.
+
+The review confirms the compact representation is a full primitive record rather than an opaque lazy shortcut. It changes persisted representation only; candidate order, relation semantics, exact addresses, payload contract, and decoded PCM16 remain unchanged. Any future lazy layer should be added above this auditable primitive record, not substituted for it.
