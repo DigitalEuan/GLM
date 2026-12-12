@@ -35,6 +35,9 @@ silently changing the numbers in a document that quotes them.
 
 *Created 12 December 2026 (the work register's fourth friction line, marks of
 `studies/FRICTION_FOUR_STUDY.md` §3 written before this module existed).*
+*Last altered 12 December 2026 (Phase 226: the take is written and checked by
+`knowledge/take_pin.py`, the one definition of the pinned-take pattern that
+`contact_basin` uses too).*
 *Last altered 12 December 2026 (Phase 224: the take is pinned to the corpus
 digest, the F4 and F5 marks are measured by :func:`read` and no longer set in
 :func:`compute`, and the empty ``report`` alias is gone).*
@@ -42,7 +45,6 @@ digest, the F4 and F5 marks are measured by :func:`read` and no longer set in
 
 from __future__ import annotations
 
-import json
 import pathlib
 from collections import Counter
 from typing import Any, Dict, List, Optional, Sequence, Tuple
@@ -50,6 +52,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 from .. import integrity
 from . import friction as fr
 from . import model as mdl
+from . import take_pin as tp
 
 __all__ = [
     "SAMPLE", "PROMPT", "BAR_PERCENT", "MARKS", "DATA_PATH",
@@ -234,47 +237,20 @@ def corpus_digest(knowledge: Any) -> str:
 # 5.  The take of record, pinned to the corpus it was taken on
 # ---------------------------------------------------------------------------
 
-def _plain(value: Any) -> Any:
-    if isinstance(value, dict):
-        return {str(k): _plain(v) for k, v in value.items()}
-    if isinstance(value, (list, tuple)):
-        return [_plain(v) for v in value]
-    return value
-
-
 def take(path: Optional[pathlib.Path] = None) -> pathlib.Path:
     """Read the census and store it with the digest of the corpus it read."""
-    out = path if path is not None else DATA_PATH
-    out.parent.mkdir(parents=True, exist_ok=True)
-    reading = read()
-    text = json.dumps(_plain(reading), indent=1, sort_keys=True,
-                      ensure_ascii=False) + "\n"
-    out.write_text(text, encoding="utf-8")
-    return out
+    return tp.write(path if path is not None else DATA_PATH, read())
 
 
 def measurements() -> Optional[Dict[str, Any]]:
     """The stored take, or ``None`` when nothing is stored."""
-    if not DATA_PATH.exists():
-        return None
-    try:
-        return json.loads(DATA_PATH.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return None
+    return tp.stored(DATA_PATH)
 
 
 def state(knowledge: Any = None) -> Dict[str, Any]:
     """Whether the corpus still matches the corpus the take was read on."""
     knowledge = mdl.load() if knowledge is None else knowledge
-    stored = measurements()
-    live = corpus_digest(knowledge)
-    if stored is None:
-        return {"present": False, "fresh": False, "verdict": "absent",
-                "live_corpus": live, "stored_corpus": None}
-    stored_corpus = stored.get("corpus_digest")
-    return {"present": True, "fresh": stored_corpus == live,
-            "verdict": "current" if stored_corpus == live else "stale",
-            "live_corpus": live, "stored_corpus": stored_corpus}
+    return tp.state(DATA_PATH, corpus_digest(knowledge))
 
 
 def measure(knowledge: Any = None) -> Dict[str, Any]:
@@ -284,12 +260,6 @@ def measure(knowledge: Any = None) -> Dict[str, Any]:
     quotes, and the digest they were taken on -- and a live reading otherwise,
     with ``source`` and ``corpus`` saying which was returned.
     """
-    condition = state(knowledge)
-    if condition["fresh"]:
-        out = dict(measurements() or {})
-        out["source"] = "stored"
-    else:
-        out = read(knowledge)
-        out["source"] = "live"
-    out["corpus"] = condition["verdict"]
-    return out
+    knowledge = mdl.load() if knowledge is None else knowledge
+    live = corpus_digest(knowledge)
+    return tp.measure(DATA_PATH, lambda: read(knowledge), live)

@@ -1991,6 +1991,11 @@ def _contact_basin(args: argparse.Namespace) -> int:
     print(f"anchor changes its reading {steady['anchor']} times, the quarter "
           f"margin {steady['quarter']}, over {steady['read']} sentences "
           f"({steady['hot']} hot)")
+    readers = steady["readers"]
+    print(f"anchor keeps {readers['anchor']['into_truth']} of the frictionless "
+          f"reader's {readers['frictionless']['into_truth']} switches into the "
+          f"truth; final reading right {readers['anchor']['final_correct']} "
+          f"against {readers['frictionless']['final_correct']}")
     if not condition["fresh"]:
         print("the corpus moved since the take: `contact-basin --write` "
               "re-takes the reading on the corpus as it stands")

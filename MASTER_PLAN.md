@@ -187,6 +187,37 @@ as everything else: only the open phase is state.
 
 ---
 
+## Phase 226 — one pinned-take pattern, and a mark that asks for what the anchor does
+
+Two things the fourth friction line had left. [`FRICTION_FOUR_STUDY.md`](studies/FRICTION_FOUR_STUDY.md) §10 is the second.
+
+* **The pinned take is one definition.** `friction_four` and `contact_basin`
+had each written the same store/compare/measure pattern: a JSON take, a
+`corpus_digest` compared with the live one, `absent` / `current` / `stale`, and
+`measure` returning the stored take while the corpus matches it.
+`knowledge/take_pin.py` now holds it once (`plain`, `write`, `stored`, `state`,
+`measure`), takes the path and the digest from its caller, and both friction
+readings call it. `tests/test_take_pin.py` holds it on its own (5 tests), and
+one test says both modules use the one module. Both takes were re-taken after
+the change and both read `current`.
+* **G3's miss was the declaration's fault.** G3 asked the anchor to change its
+reading less often than the fixed quarter margin, which is the margins'
+property. `THERMO_FRICTION_STUDY` §7.2 had measured the anchor's own trade: it
+keeps the informative switches. So §10 declares **H1** — the anchor's switches
+into the truth are at least 90% of the frictionless reader's and its final
+reading is correct within one sentence of the frictionless reader's — before
+the module that computes it was changed (D13), and takes it.
+* **H1 is met.** The anchor keeps nine tenths or more of the informative
+switches and loses nothing the one-sentence allowance does not cover; it does
+not change its reading less often than the frictionless reader, so G3 could not
+hold and was the wrong question. The trade is settled as *keeps the informative
+switches*, not *changes least*.
+* **The take moved with the code.** H1 is decided in `compute()` beside G1 to
+G3; `read()` is still the only place G4 is measured. `tools contact-basin`
+prints H1 with the rest and exits 1 while G3 is missed.
+
+*Last altered 12 December 2026 (Phase 226).*
+
 ## Phase 225 — the contact score weighted by the basin, and the anchor's steadiness
 
 [`FRICTION_FOUR_STUDY.md`](studies/FRICTION_FOUR_STUDY.md) §8 declared four

@@ -56,18 +56,29 @@ def test_an_unweighted_score_is_the_contact_score(knowledge):
 
 
 def test_the_marks_that_must_hold_do(reading):
-    """G1 is accounting, G4 is determinism; G2 and G3 are findings."""
+    """G1 is accounting, G4 is determinism; G2, G3 and H1 are findings."""
     for mark in ("G1", "G4"):
         assert reading["marks"][mark], mark
-    assert isinstance(reading["marks"]["G2"], bool)
-    assert isinstance(reading["marks"]["G3"], bool)
+    for mark in ("G2", "G3", "H1"):
+        assert isinstance(reading["marks"][mark], bool)
 
 
-def test_one_run_decides_only_three_marks(knowledge):
+def test_one_run_decides_only_the_marks_it_can(knowledge):
     """compute() cannot compare a run with another, so it must not claim to."""
     once = cb.compute(knowledge)
-    assert set(once["marks"]) == {"G1", "G2", "G3"}
+    assert set(once["marks"]) == {"G1", "G2", "G3", "H1"}
     assert set(cb.read(knowledge)["marks"]) == set(cb.MARKS)
+
+
+def test_the_anchor_is_read_for_what_it_does(reading):
+    """H1 asks for the informative switches kept, not for fewer changes."""
+    readers = reading["steady"]["readers"]
+    assert set(readers) == {"frictionless", "stick 1/4", "anchor"}
+    for stats in readers.values():
+        assert set(stats) == {"switches", "into_truth", "final_correct"}
+        assert stats["into_truth"] <= stats["switches"]
+        assert stats["final_correct"] <= reading["steady"]["read"]
+    assert reading["steady"]["read"] == f4.SAMPLE
 
 
 def test_the_reading_is_the_same_twice(knowledge, reading):

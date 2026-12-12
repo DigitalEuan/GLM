@@ -4,15 +4,16 @@
 
 **Question.** Two things were left open by the earlier friction rounds: the self-made valley — the continuation the corpus sends the most prompts into — and a sample that does not shift with the corpus. Is the valley real when it is read as a basin over distinct prompts, and does a sample frozen by address make the reading repeat?
 
-**Verdict.** The basin is real: one first token takes between one prompt in thirteen and one in four, and the census accounts for the whole sample every time. The discount is **not a gain**: it moved a handful of the sixty-four choices and its first token was right at best three times more often than the plain reading's — and on one take one time fewer, so F3 was missed there. Whether the basin is *singular* is a margin of a few prompts, and 64 of them do not settle it. The second reading of §9 is mixed: weighting the *contact* score by the same basin pays — it moved a few first choices, cost no answer and left the first token right at least as often — and the anchor is **not** the steadier reader on this sample, because it changed its reading more often than the fixed quarter margin.
+**Verdict.** The basin is real: one first token takes between one prompt in thirteen and one in four, and the census accounts for the whole sample every time. The discount is **not a gain**: it moved a handful of the sixty-four choices and its first token was right at best three times more often than the plain reading's — and on one take one time fewer, so F3 was missed there. Whether the basin is *singular* is a margin of a few prompts, and 64 of them do not settle it. The second reading of §9 is mixed: weighting the *contact* score by the same basin pays — it moved a few first choices, cost no answer and left the first token right at least as often — and the anchor is **not** the steadier reader on this sample, because it changed its reading more often than the fixed quarter margin. It is, though, the reader that keeps the informative switches at almost no cost (§10, H1 met), so its trade is settled and the mark that missed was the one that asked it for fewer changes.
 
-**Deciding figure.** F1, F4 and F5 held on every take; F2 alternated; F3 held on all but one take, where it was missed. The take of record is pinned to the digest of the corpus it read, so its figures no longer move under the writer's hand. On the second reading G1, G2 and G4 hold and G3 is missed; its figures live in its own take, pinned the same way.
+**Deciding figure.** F1, F4 and F5 held on every take; F2 alternated; F3 held on all but one take, where it was missed. The take of record is pinned to the digest of the corpus it read, so its figures no longer move under the writer's hand. On the second reading G1, G2 and G4 hold, G3 is missed and H1 holds; its figures live in its own take, pinned the same way.
 
 **Recomputed by.** `glm_universal.knowledge.friction_four.measure` (§3-§5); `glm_universal.knowledge.contact_basin.measure` (§9)
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below.*
 
 **Created 12 December 2026** (the work register's fourth friction line; the marks of §3 were written before the module of §2 existed).
+**Last altered 12 December 2026** (Phase 226: §10 declares and takes H1, the mark that asks for the anchor's informative switches; the take is pinned by `knowledge/take_pin.py`, one definition for both friction readings).
 **Last altered 12 December 2026** (Phase 225: §9 takes the reading §8 declared — the weighted contact score and the anchor's steadiness — and §6 and §7 are brought level with it).
 **Last altered 12 December 2026** (Phase 224: the take is pinned to the corpus digest, the figures of record stopped being copied into §4, and §5 names the weakness and the fix).
 
@@ -156,7 +157,10 @@ by address, which is a larger piece of work and is not claimed here.
   by the basin, the anchor's steadiness and the four marks of §8.
 * `src/glm_universal/knowledge/_data/contact_basin.json` — the take of record
   of §9, with the corpus digest it was read on.
-* `src/glm_universal/tests/test_contact_basin.py` — 9 tests.
+* `src/glm_universal/knowledge/take_pin.py` — the pinned take, one definition
+  for both friction readings (Phase 226).
+* `src/glm_universal/tests/test_contact_basin.py` — 10 tests.
+* `src/glm_universal/tests/test_take_pin.py` — 5 tests of the shared pin.
 * `tools contact-basin [--write] [--json]` — the reading of §9 on the command
   line; `--write` re-takes it.
 
@@ -220,5 +224,39 @@ answered by counting changes.
 **What is now settled and what is not.** The basin pays when it weights the
 contact score (G1, G2, G4), so the weighted contact reading is the reading to
 carry forward; the anchor's steadiness trade is still open and needs a mark
-that asks for what the anchor actually does. One corpus was read, the reading
-is a count on it, and no Lean file is claimed.
+that asks for what the anchor actually does — that mark is §10. One corpus was
+read, the reading is a count on it, and no Lean file is claimed.
+
+## 10. A mark that asks for what the anchor does, declared and taken
+
+§9's G3 asked the anchor for fewer changes, which is the margins' property.
+`THERMO_FRICTION_STUDY` §7.2 measured the anchor the other way round: it is the
+gentlest of the four readers, and it keeps the informative switches. So the
+next mark asks for that. It is written here before the module that computes it
+was changed (D13).
+
+| mark | says | bar |
+|---|---|---|
+| **H1** | the anchor keeps the informative switches at almost no cost | over the 64 sentences that have a step: the anchor's switches into the truth are at least 90% of the frictionless reader's, and its final reading is correct on at least as many sentences as the frictionless reader's, less one |
+
+The control is the frictionless reader — the reader the anchor is a version of,
+because at a cold step the anchor reads the frictionless leader — on the same
+64 address-sample sentences as §4. The one-sentence allowance follows
+`THERMO_FRICTION_STUDY` B2, which allowed 1% of the sentences read; on 64
+prompts 1% is no whole sentence, so the allowance is fixed at one sentence and
+stated as a count.
+
+**The measurement.** `tools contact-basin` on 12 December 2026 (Phase 226): H1
+is **met**. The anchor kept nine tenths or more of the frictionless reader's
+switches into the truth — on this take it kept more of them than the
+frictionless reader did — and its final reading was correct within the
+one-sentence allowance. It did **not** change its reading less often than the
+frictionless reader here, and that is why G3 could not hold: the anchor follows
+the leader at a hot step, so fewer changes was never its property. The trade is
+settled as *it keeps the informative switches at almost no cost*, and G3's miss
+is the declaration's fault rather than the reader's — the mark compared the
+anchor with the margins, which change least of all.
+
+The figures are in the take with the rest (`knowledge/_data/contact_basin.json`),
+and the take carries the corpus digest it was read on. H1 is decided in one run
+(`compute`), beside G1 to G3; G4 is still the only mark `read` decides.

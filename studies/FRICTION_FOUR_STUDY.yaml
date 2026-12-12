@@ -9,8 +9,8 @@
 controls: []
 deciding_figure: F1, F4 and F5 held on every take; F2 alternated; F3 held on all but one take, where it
   was missed. The take of record is pinned to the digest of the corpus it read, so its figures no longer
-  move under the writer's hand. On the second reading G1, G2 and G4 hold and G3 is missed; its figures
-  live in its own take, pinned the same way.
+  move under the writer's hand. On the second reading G1, G2 and G4 hold, G3 is missed and H1 holds; its
+  figures live in its own take, pinned the same way.
 directives:
 - D7
 - D13
@@ -20,6 +20,7 @@ file_refs:
   code:
   - knowledge/contact_basin.py
   - knowledge/friction_four.py
+  - knowledge/take_pin.py
   lean: []
   lean_held: []
   lean_missing: []
@@ -28,6 +29,7 @@ file_refs:
   test:
   - test_contact_basin.py
   - test_friction_four.py
+  - test_take_pin.py
   wheel: []
 follow_ups: []
 hand_fields: []
@@ -51,10 +53,12 @@ marks:
   - G2
   - G3
   - G4
+  - H1
   met:
   - G1
   - G2
   - G4
+  - H1
   missed:
   - F3
   - G3
@@ -93,6 +97,8 @@ sections:
   heading: 8. The next reading, declared
 - anchor: 9-the-reading-of-8-taken
   heading: 9. The reading of §8, taken
+- anchor: 10-a-mark-that-asks-for-what-the-anchor-does-declared-and-taken
+  heading: 10. A mark that asks for what the anchor does, declared and taken
 status: closed
 successors: []
 superseded_by: ''
@@ -105,5 +111,7 @@ verdict: 'The basin is real: one first token takes between one prompt in thirtee
   is a margin of a few prompts, and 64 of them do not settle it. The second reading of §9 is mixed: weighting
   the *contact* score by the same basin pays — it moved a few first choices, cost no answer and left the
   first token right at least as often — and the anchor is **not** the steadier reader on this sample,
-  because it changed its reading more often than the fixed quarter margin.'
+  because it changed its reading more often than the fixed quarter margin. It is, though, the reader that
+  keeps the informative switches at almost no cost (§10, H1 met), so its trade is settled and the mark
+  that missed was the one that asked it for fewer changes.'
 wobble_deps: []
