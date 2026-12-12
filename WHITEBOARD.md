@@ -1,5 +1,33 @@
 # Whiteboard — the round in progress
 
+## The baseline moved out, the trace cut, and a grade that does not predict (12 December 2026)
+
+**The frozen path, repaired.** The baseline moved from `knowledge/_data/` to
+`_frozen/`, a directory the reader never enters, so the record no longer moves
+the answers it compares. The three-minute rebuild is cut: the comparison is
+eleven readings on the loaded corpus. The mark still misses — the study's own
+prose names the terms it asks about — and §8.3 says so.
+
+**The grade, declared first.** `DEFINITION_GRADE_STUDY` §§0–5 were committed
+before any answer was read: four parts of the answer's own description scored
+0 to 4, banded three ways, five marks. The measurement (stored,
+`knowledge/_data/definition_grade.json`) is **2 of 5**.
+
+**Why it misses.** The four parts fire on 5, 5, 18 and 1 of the 22 answered
+terms and never together, so no answer scored 3 or 4 and the top band is
+empty. The low band agrees 7 of 13 (53.8%) and the middle 4 of 9 (44.4%): the
+declared order inverts. Equal weighting mixes one strong sign with two weak
+ones.
+
+**What still separates.** The conjoined two-way grade of Phase 168, on the same
+twenty-two answers: strong 11 of 18 (61.1%), weak 0 of 4. The parts predict
+when they are conjoined, not when they are added — and the corpus-order control
+separates by 7.1 points, so it is not the order of the tree.
+
+**The next line.** A score that can reach its top band — a conjunction of
+strength, source and support of three — declared before it is measured, on a
+wider glossary; 22 answered terms cannot settle a rate.
+
 ## The confidence modes answer, and the frozen path will not hold (12 December 2026)
 
 **The wiring.** The two modes Phase 168 declared now answer through the path

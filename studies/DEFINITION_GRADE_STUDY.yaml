@@ -1,0 +1,95 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 12 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: '2 of 5 marks (G4 and G5 met): scores 0 for 2 terms, 1 for 11, 2 for 9, 3–4 for none;
+  bands low 7 of 13, middle 4 of 9, top empty; control by corpus order 50.0% against 42.9%, a gap of 7.1
+  points; the two-way grade strong 61.1% against weak 0.0%.'
+directives: []
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - knowledge/definition_grade.py
+  - tools.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: DEFINITION_GRADE_STUDY.md
+  test: []
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: DEFINITION_GRADE_STUDY
+junctions: []
+last_altered: 12 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - G1
+  - G2
+  - G3
+  - G4
+  - G5
+  met:
+  - G4
+  - G5
+  missed:
+  - G1
+  - G2
+  - G3
+perturbations: []
+phase: 0
+predecessors: []
+question: Can a definition's grade say whether the answer agrees with a gloss held out of the corpus —
+  a score built from the answer's own declared parts, whose bands are ordered by agreement on the held-out
+  glossary, better than the corpus order and stricter than the two-way grade Phase 168 measured?
+recomputed_by: '`glm_universal.knowledge.definition_grade.definition_grade_report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 0-what-this-document-is
+  heading: 0. What this document is
+- anchor: 1-the-measure
+  heading: 1. The measure
+- anchor: 2-the-score
+  heading: 2. The score
+- anchor: 3-the-marks
+  heading: 3. The marks
+- anchor: 4-what-would-count-against
+  heading: 4. What would count against
+- anchor: 5-what-is-not-claimed
+  heading: 5. What is not claimed
+- anchor: 6-what-came-out
+  heading: 6. What came out
+- anchor: 7-what-is-left
+  heading: 7. What is left
+- anchor: in-one-paragraph
+  heading: In one paragraph
+status: negative
+successors: []
+superseded_by: ''
+supersedes: []
+title: A definition's grade that predicts agreement, declared — four parts scored before any answer is
+  read, and three bands held to their order
+verdict: 'No. The four declared parts, one point each, do not predict agreement: the 3–4 band is empty
+  (no answer scored 3 or 4), the middle band agrees 4 of 9 (44.4%) and the low band 7 of 13 (53.8%), so
+  the order the study declared is inverted. The parts still describe the answers — 22 of 22 carry them
+  — and the corpus-order control separates by only 7.1 points, so the inversion is not the corpus''s order.
+  The two-way grade Phase 168 measured separates on the same terms (strong 11 of 18, weak 0 of 4).'
+wobble_deps: []

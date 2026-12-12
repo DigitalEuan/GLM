@@ -187,6 +187,43 @@ as everything else: only the open phase is state.
 
 ---
 
+## Phase 208 — a definition grade that predicts agreement, and the frozen path repaired
+
+The first half repairs what Phase 207 left: the frozen path's baseline lived
+in `knowledge/_data/`, which the corpus walk counts, so the record moved the
+answers it compared.
+
+* **The baseline out of the corpus.** It now lives in `_frozen/`, a directory
+  `reader.SKIP_DIRECTORIES` never enters: a record of what the corpus said is
+  not part of what it counts. The three-minute rebuild that re-read the
+  questions with the round's records left out is cut, so the comparison is
+  eleven readings on the corpus already loaded. The mark still misses — the
+  study's own prose names the terms it asks about, eight of the eleven texts
+  differ, 11 of 11 statuses hold — and the record says so rather than
+  claiming the repair fixed it.
+* **The grade declared.** `DEFINITION_GRADE_STUDY` §§0–5 were committed before
+  any answer of the round was read: four parts of an answer's own description
+  — `strongest` (pattern strength 0), `written` (a tier-0 or state-document
+  source), `two` (support of 2) and `half` (support of 6) — scored 0 to 4,
+  banded 0–1, 2 and 3–4, with five marks: a 25-point separation, two thirds
+  agreement in the top band, a strict order across the three bands, the score
+  carried by every answer, and a corpus-order control that must not separate.
+* **What came out: 2 of 5 marks.** The score never passed 2: the parts fire on
+  5, 5, 18 and 1 of the 22 answered terms and never together, so the top band
+  is empty (G1, G2 missed) and the order inverts — the 0–1 band agrees 7 of 13
+  (53.8%), the 2 band 4 of 9 (44.4%) (G3 missed). The parts are carried on 22 of
+  22 answers (G4) and the corpus-order control separates by 7.1 points (G5).
+  On the same terms the **conjoined** two-way grade of Phase 168 separates:
+  strong 11 of 18 (61.1%), weak 0 of 4. The parts predict when they are
+  conjoined, not when they are added.
+* **The record.** `DEFINITION_GRADE_STUDY` (§6 the result, §7 what is left);
+  `knowledge/definition_grade.py`; the stored take in
+  `knowledge/_data/definition_grade.json` (about four minutes);
+  `tools definition-grade`; `tests/test_definition_grade.py` (11 tests); and
+  `CONFIDENCE_CURVE_STUDY` §8.3/§8.4 brought level with the repair.
+
+---
+
 ## Phase 207 — the confidence modes on the answering path
 
 Phase 168 declared three operating modes of the counted predictor and wired

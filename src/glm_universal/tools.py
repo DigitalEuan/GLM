@@ -2195,6 +2195,43 @@ def _corpus_ask(args: argparse.Namespace) -> int:
     return 0
 
 
+def _definition_grade(args: argparse.Namespace) -> int:
+    """A definition's grade that predicts agreement (Phase 208): the marks of
+    ``studies/DEFINITION_GRADE_STUDY.md`` (``--write`` re-takes them)."""
+    from .knowledge import definition_grade as dg
+    if args.write:
+        print(f"wrote {dg.write_measurements()}")
+    report = dg.definition_grade_report()
+    if not report.get("available"):
+        print(report.get("reason", "the measurement is not available"))
+        return 1
+    if args.json:
+        print(json.dumps(_plain(report), indent=1, sort_keys=True))
+        return 0 if report["met"] == report["taken"] else 1
+
+    def pct(x) -> str:
+        f = Fraction(x)
+        tenths = (f * 1000 + Fraction(1, 2)).__floor__()
+        return f"{tenths // 10}.{tenths % 10}%"
+    print(f"terms {report['terms']}, answered {report['answered']}, described "
+          f"{report['described']}, refused {len(report['refused'])}")
+    for label in ("top", "middle", "low"):
+        b = report["bands"][label]
+        c = report["control"][label]
+        print(f"{label:7s} terms {b['terms']:2d}, agree {b['agree']} of "
+              f"{b['terms']}, {pct(b['rate'])}; by corpus order {c['agree']} "
+              f"of {c['terms']}, {pct(c['rate'])}")
+    two = report["two_way"]
+    print(f"the two-way grade: strong {two['strong']['agree']} of "
+          f"{two['strong']['terms']} ({pct(two['strong']['rate'])}), weak "
+          f"{two['weak']['agree']} of {two['weak']['terms']} "
+          f"({pct(two['weak']['rate'])})")
+    print(f"{report['met']} of {report['taken']} marks")
+    for mark in sorted(report["marks"]):
+        print(f"  {mark}: {'met' if report['marks'][mark] else 'missed'}")
+    return 0 if report["met"] == report["taken"] else 1
+
+
 def _study_ledger(args: argparse.Namespace) -> int:
     """The study ledger (Phase 161): every study as one machine-readable row
     (``studies/STUDY_LEDGER_STUDY.md``).  ``--json`` prints the ledger,
@@ -2893,11 +2930,8 @@ def _confidence_curve(args: argparse.Namespace) -> int:
         print(f"the frozen path: {frozen.get('same_status', 0)} of "
               f"{frozen.get('questions', 0)} same status, "
               f"{frozen.get('same_text', 0)} same text")
-        if frozen.get("traced"):
-            t = frozen["traced"]
-            print(f"  with {t['without']} left out: {t['same_status']} of "
-                  f"{t['questions']} same status, {t['same_text']} same text, "
-                  f"still moved {len(t['still'])}")
+        for row in frozen.get("moved", []):
+            print(f"  moved           {row['question']}")
         print(f"the path's marks: {report.get('path_met')} of "
               f"{report.get('path_taken')}")
     d = report["definitions"]
@@ -7453,6 +7487,14 @@ def _parser() -> argparse.ArgumentParser:
                      help="the confidence-curve mode of continue and predict "
                           "(default plain, the reading before Phase 207)")
     cap.set_defaults(handler=_corpus_ask)
+
+    dgp = sub.add_parser(
+        "definition-grade",
+        help="a definition's grade that predicts agreement (Phase 208)")
+    dgp.add_argument("--write", action="store_true",
+                     help="re-take and store the measurement")
+    dgp.add_argument("--json", action="store_true")
+    dgp.set_defaults(handler=_definition_grade)
 
     nqsp = sub.add_parser(
         "nearest-question",

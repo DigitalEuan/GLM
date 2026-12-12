@@ -1,22 +1,22 @@
 {
  "calibration": {
-  "positions": 937092,
-  "unguarded": "185041/937092",
-  "unguarded_right": 185041
+  "positions": 937456,
+  "unguarded": "185079/937456",
+  "unguarded_right": 185079
  },
  "candidate": {
   "calibration": {
-   "coverage": "35611/36042",
-   "hit_rate": "290651/925886"
+   "coverage": "115781/117182",
+   "hit_rate": "290725/926248"
   },
   "held": {
-   "coverage": "840862/855937",
-   "hit_rate": "127694/420431"
+   "coverage": "840862/855959",
+   "hit_rate": "127689/420431"
   }
  },
  "control": {
-  "positions": 855937,
-  "unguarded": "22029/855937"
+  "positions": 855959,
+  "unguarded": "22041/855959"
  },
  "definitions": {
   "answered": 22,
@@ -104,7 +104,7 @@
     "grade": "strong",
     "pattern": "copula:is",
     "strength": 2,
-    "support": 5,
+    "support": 4,
     "term": "Golay code"
    },
    {
@@ -248,9 +248,9 @@
   "weak_agree": 0
  },
  "folds": {
-  "documents": 6032,
+  "documents": 6031,
   "sizes": [
-   1170,
+   1169,
    1212,
    1221,
    1204,
@@ -258,9 +258,9 @@
   ]
  },
  "held": {
-  "positions": 855937,
-  "unguarded": "164957/855937",
-  "unguarded_right": 164957
+  "positions": 855959,
+  "unguarded": "164954/855959",
+  "unguarded_right": 164954
  },
  "marks": {
   "C1": false,
@@ -275,44 +275,44 @@
  "met": 7,
  "modes": {
   "balanced": {
-   "bar": "185041/624728",
+   "bar": "555237/1874912",
    "calibration": {
-    "answered": 351869,
-    "coverage": "351869/937092",
-    "precision": "118458/351869",
-    "right": 118458
+    "answered": 352061,
+    "coverage": "352061/937456",
+    "precision": "5151/15307",
+    "right": 118473
    },
    "chosen": true,
    "control": {
-    "answered": 164338,
-    "coverage": "164338/855937",
-    "precision": "3405/82169",
-    "right": 6810
+    "answered": 164371,
+    "coverage": "164371/855959",
+    "precision": "6816/164371",
+    "right": 6816
    },
    "guard": [
     1,
     "1/5"
    ],
    "held": {
-    "answered": 347128,
-    "coverage": "347128/855937",
-    "precision": "111857/347128",
-    "right": 111857
+    "answered": 347117,
+    "coverage": "347117/855959",
+    "precision": "111850/347117",
+    "right": 111850
    }
   },
   "sure": {
-   "bar": "185041/312364",
+   "bar": "555237/937456",
    "calibration": {
-    "answered": 59040,
-    "coverage": "4920/78091",
-    "precision": "38069/59040",
-    "right": 38069
+    "answered": 59027,
+    "coverage": "59027/937456",
+    "precision": "38039/59027",
+    "right": 38039
    },
    "chosen": true,
    "control": {
-    "answered": 32106,
-    "coverage": "32106/855937",
-    "precision": "2813/32106",
+    "answered": 32108,
+    "coverage": "32108/855959",
+    "precision": "2813/32108",
     "right": 2813
    },
    "guard": [
@@ -320,10 +320,10 @@
     "2/3"
    ],
    "held": {
-    "answered": 60191,
-    "coverage": "60191/855937",
-    "precision": "35709/60191",
-    "right": 35709
+    "answered": 60184,
+    "coverage": "60184/855959",
+    "precision": "35707/60184",
+    "right": 35707
    }
   }
  },
@@ -357,7 +357,7 @@
     {
      "now": "answer",
      "question": "corpus context of gears",
-     "text_now": "The words over-represented around 'gears' at sentence scale (20 of 382197 sentences mention it): baryons (9), 24 (8), leptons (8), 29 (7), base (7), words (7), ",
+     "text_now": "The words over-represented around 'gears' at sentence scale (18 of 382224 sentences mention it): 24 (7), baryons (7), 29 (6), base (6), leptons (5), occupy (5),",
      "text_was": "The words over-represented around 'gears' at sentence scale (13 of 382066 sentences mention it): 24 (5), 29 (4), base (4), 65 (3), baryons (3), circuits (3), co",
      "was": "answer"
     },
@@ -378,96 +378,89 @@
     {
      "now": "answer",
      "question": "corpus predict a digest",
-     "text_now": "After 'a digest' the corpus's unique most frequent next word is 'of' (60 of 239).",
+     "text_now": "After 'a digest' the corpus's unique most frequent next word is 'of' (60 of 238).",
      "text_was": "After 'a digest' the corpus's unique most frequent next word is 'of' (60 of 228).",
      "was": "answer"
     },
     {
      "now": "answer",
      "question": "corpus related to gears",
-     "text_now": "The words found with the same company as 'gears' (the squared cosine of their associated contexts, 31 features): baryons, y¹, ec, isometric, y¹², occupy, lepton",
+     "text_now": "The words found with the same company as 'gears' (the squared cosine of their associated contexts, 30 features): y¹, ec, leptons, baryons, occupy, isometric, wo",
      "text_was": "The words found with the same company as 'gears' (the squared cosine of their associated contexts, 22 features): baryons, leptons, ec, occupy, y¹, isometric, pr",
      "was": "answer"
     },
     {
      "now": "answer",
      "question": "corpus spread of widget frame",
-     "text_now": "'widget frame' stands 8 times in 8 sentences, 8 paragraphs and 4 documents, across 2 top-level folders (src, studies); by source: state document 1, docstring 1,",
+     "text_now": "'widget frame' stands 7 times in 7 sentences, 7 paragraphs and 3 documents, across 2 top-level folders (src, studies); by source: state document 2, docstring 1,",
      "text_was": "'widget frame' stands 1 times in 1 sentences, 1 paragraphs and 1 documents, across 1 top-level folders (src); by source: docstring 1. First: src/glm_universal/t",
+     "was": "answer"
+    },
+    {
+     "now": "answer",
+     "question": "corpus words like seven",
+     "text_now": "The words used like 'seven' (the squared cosine of their positional company, 206 features): ten, eight, six, five, four, nine, three, twelve, twenty, fifteen.",
+     "text_was": "The words used like 'seven' (the squared cosine of their positional company, 205 features): ten, eight, five, six, four, nine, three, twelve, twenty, fifteen.",
      "was": "answer"
     }
    ],
    "present": true,
    "questions": 11,
    "same_status": 11,
-   "same_text": 4,
-   "traced": {
-    "documents": 6030,
-    "questions": 11,
-    "same_status": 11,
-    "same_text": 6,
-    "still": [
-     "corpus address of seven",
-     "corpus context of gears",
-     "corpus continue a digest addresses",
-     "corpus predict a digest",
-     "corpus spread of widget frame"
-    ],
-    "without": "confidence_curve_path_baseline.json and confidence_curve.json"
-   }
+   "same_text": 3
   },
   "modes": {
    "balanced": {
-    "answered": 12473,
-    "coverage": "12473/29193",
+    "answered": 12553,
+    "coverage": "12553/29193",
     "labelled": 29193,
     "labelled_of": 29193,
     "outcomes": 29193,
-    "precision": "4031/12473",
-    "refusals": 16720,
-    "right": 4031
+    "precision": "4046/12553",
+    "refusals": 16640,
+    "right": 4046
    },
    "plain": {
-    "answered": 25137,
-    "coverage": "8379/9731",
+    "answered": 25218,
+    "coverage": "8406/9731",
     "labelled": 0,
     "labelled_of": 29193,
     "outcomes": 29193,
-    "precision": "5087/25137",
-    "refusals": 4056,
-    "right": 5087
+    "precision": "11/54",
+    "refusals": 3975,
+    "right": 5137
    },
    "sure": {
-    "answered": 2235,
-    "coverage": "745/9731",
+    "answered": 2200,
+    "coverage": "2200/29193",
     "labelled": 29193,
     "labelled_of": 29193,
     "outcomes": 29193,
-    "precision": "436/745",
-    "refusals": 26958,
-    "right": 1308
+    "precision": "1313/2200",
+    "refusals": 26993,
+    "right": 1313
    }
   },
   "positions": 29193,
   "stride": 25,
   "table": {
    "balanced": {
-    "answered": 12473,
-    "coverage": "12473/29193",
-    "precision": "4031/12473",
-    "right": 4031
+    "answered": 12553,
+    "coverage": "12553/29193",
+    "precision": "4046/12553",
+    "right": 4046
    },
    "plain": {
-    "answered": 19992,
-    "coverage": "6664/9731",
-    "precision": "2281/9996",
-    "right": 4562
+    "answered": 20094,
+    "coverage": "6698/9731",
+    "precision": "1533/6698",
+    "right": 4599
    },
    "sure": {
-    "answered": 2235,
-    "coverage": "745/9731",
-    "precision": "436/745",
-    "right": 1308
+    "answered": 2200,
+    "coverage": "2200/29193",
+    "precision": "1313/2200",
+    "right": 1313
    }
   }
  },
@@ -483,18 +476,18 @@
  "path_taken": 6,
  "phase154_guards": {
   "(2, 0)": {
-   "answered": 553988,
-   "coverage": "553988/855937",
-   "precision": "58887/276994",
-   "right": 117774
+   "answered": 553955,
+   "coverage": "553955/855959",
+   "precision": "23555/110791",
+   "right": 117775
   },
   "(3, 1/2)": {
-   "answered": 88182,
-   "coverage": "88182/855937",
-   "precision": "2423/4899",
-   "right": 43614
+   "answered": 88127,
+   "coverage": "6779/65843",
+   "precision": "43595/88127",
+   "right": 43595
   }
  },
- "source_digest": "68effe436a774fd442b55ccde1d94e878cf98383fc62c3279c14f38480463868",
+ "source_digest": "3ef9e404d07771b681266b8ec82fd9203bcf29bad0d6d2fbd283226afb167324",
  "taken": 8
 }

@@ -156,8 +156,9 @@
 # not current. Row 7 carries the measured cost and the resume command.)
 
 # Also 12 December 2026 (the corpus-fine round: the declared confidence modes
-# are on the answering path, so line 3's next step is the definition grade that
-# would predict agreement rather than describe it).
+# are on the answering path; the frozen path's baseline moved to `_frozen/` and
+# its trace cut; and the definition grade was declared and measured at 2 of 5
+# marks, so line 3's next step is a score that can reach its top band).
 
 schema: glm-work/v1
 last_altered: 12 December 2026
@@ -205,9 +206,9 @@ items:
     title: "The corpus, read more finely"
     section: "2.1"
     stage: ready
-    studies: [CONFIDENCE_CURVE_STUDY, CORPUS_DEFINITIONS_STUDY, CORPUS_KNOWLEDGE_STUDY]
-    read: "CONFIDENCE_CURVE_STUDY.md §7.4; CORPUS_DEFINITIONS_STUDY.md §7.4; CORPUS_KNOWLEDGE_STUDY.md §7.5"
-    next: "The declared modes are on the answering path (12 December 2026): `continue_text` and `predict` take `plain`, `balanced` or `sure`, every outcome carries a label naming the mode and the guard, and `corpus-ask --mode` reaches them; CONFIDENCE_CURVE_STUDY §8 reads 6 of 6 marks (balanced 32.3% at 42.7%, sure 58.5% at 7.7%, the position table the same to the position, the frozen path traced) and the next step is the one §7.4 still names: a definition grade that predicts agreement rather than describing it."
+    studies: [CONFIDENCE_CURVE_STUDY, CORPUS_DEFINITIONS_STUDY, CORPUS_KNOWLEDGE_STUDY, DEFINITION_GRADE_STUDY]
+    read: "CONFIDENCE_CURVE_STUDY.md §7.4; CORPUS_DEFINITIONS_STUDY.md §7.4; CORPUS_KNOWLEDGE_STUDY.md §7.5; DEFINITION_GRADE_STUDY.md §7"
+    next: "The modes answer on the path (12 December 2026, CONFIDENCE_CURVE_STUDY §8: 5 of 6 marks, P2 missed because the round's prose is corpus text) and the definition grade was declared and measured: DEFINITION_GRADE_STUDY reads 2 of 5 marks, because the four parts fire on 5, 5, 18 and 1 of 22 answers and never together, so the top band is empty and the order inverts. Next: a score that can reach its top band — a conjunction of strength, source and support of three — declared before it is measured, and a wider glossary, since 22 answered terms cannot settle a rate."
 
   - id: friction-four
     marker: "4"

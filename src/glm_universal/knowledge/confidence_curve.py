@@ -65,8 +65,11 @@ _HERE = Path(__file__).resolve().parent
 DATA_PATH = _HERE / "_data" / "confidence_curve.json"
 
 #: The frozen path's baseline (§8.2, mark P2): the eleven recorded corpus
-#: questions and the answers they gave before the modes were wired.
-BASELINE_PATH = _HERE / "_data" / "confidence_curve_path_baseline.json"
+#: questions and the answers they gave before the modes were wired.  It lives
+#: in ``_frozen/``, a directory the corpus walk never enters: a record of what
+#: the corpus said is not part of what it counts, or the baseline's own words
+#: would move the answers it compares (reader.SKIP_DIRECTORIES).
+BASELINE_PATH = rd.REPOSITORY_ROOT / "_frozen" / "confidence_curve_path_baseline.json"
 
 TOP: int = 3  # the candidate top-K
 
@@ -349,39 +352,9 @@ def frozen_path() -> Dict[str, Any]:
                           "was": base[question]["status"], "now": status,
                           "text_was": base[question]["text"][:160],
                           "text_now": text[:160]})
-    out: Dict[str, Any] = {"present": True, "questions": len(base),
-                           "same_status": same_status, "same_text": same_text,
-                           "moved": moved}
-    if moved:
-        out["traced"] = _traced(base)
-    return out
-
-
-def _traced(base: Mapping[str, Any]) -> Dict[str, Any]:
-    """The moved texts re-read with this round's own record left out of the
-    corpus: a move whose text then matches is traced to the file the round
-    added, not to the reading."""
-    from . import ask as kask
-    knowledge = mdl.load()
-    names = (BASELINE_PATH.name, DATA_PATH.name)
-    others = [d for d in knowledge.documents
-              if not any(d.path.endswith(name) for name in names)]
-    without = mdl.build(others, digest=f"the corpus without {' and '.join(names)}")
-    same_status = same_text = 0
-    still: List[str] = []
-    for question in sorted(base):
-        got = kask.ask(question, without)
-        status = "answer" if got.get("ok") else "refusal"
-        text = got.get("answer") or got.get("refusal") or ""
-        if status == base[question]["status"]:
-            same_status += 1
-        if text == base[question]["text"]:
-            same_text += 1
-        else:
-            still.append(question)
-    return {"without": " and ".join(names), "documents": len(others),
+    return {"present": True, "questions": len(base),
             "same_status": same_status, "same_text": same_text,
-            "questions": len(base), "still": still}
+            "moved": moved}
 
 
 # ---------------------------------------------------------------------------
@@ -438,7 +411,8 @@ def compute(knowledge: Any = None, frozen: bool = True) -> Dict[str, object]:
 
     ``frozen`` asks for the frozen-path comparison of §8.2 (mark P2) as well;
     a synthetic corpus passes ``False``, because the comparison re-asks the
-    recorded questions of the real one.
+    recorded questions of the real one.  The comparison is eleven readings on
+    the corpus already loaded: it rebuilds nothing.
     """
     from . import study as cks
     knowledge = mdl.load() if knowledge is None else knowledge
@@ -522,8 +496,7 @@ def compute(knowledge: Any = None, frozen: bool = True) -> Dict[str, object]:
                and path["continue"]["sure"]["labelled"]
                == path["continue"]["sure"]["outcomes"] > 0),
         "P2": bool(trace["present"]) and trace["same_status"] == trace["questions"]
-              and (trace["same_text"] == trace["questions"]
-                   or (trace.get("traced") or {}).get("same_text") == trace["questions"]),
+              and trace["same_text"] == trace["questions"],
         "P3": bald["precision"] > plaind["precision"]
               and sured["precision"] > bald["precision"]
               and sured["coverage"] < bald["coverage"],

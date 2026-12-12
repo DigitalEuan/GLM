@@ -129,6 +129,8 @@ SKIP_DIRECTORIES: FrozenSet[str] = frozenset({
     "__pycache__",
     ".pytest_cache",
     "_knowledge_cache",   # the knowledge cache itself -- regenerated on demand
+    "_frozen",            # frozen paths' baselines: a record of what the corpus
+                          # said, never part of what it counts (Phase 207)
     "node_modules",
 })
 
