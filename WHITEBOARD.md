@@ -24,6 +24,14 @@ status on all, 163 the same text. 15 texts moved, **14 declared and one not**:
 probes of 9 December 2026, now declared), and `report-blueprint` read 25 of 39
 claims where the baseline reads 26.
 
+**Friction, the fourth pass (Phase 223).** `knowledge/friction_four.py` keeps
+the 64 held-out sentences whose own words have the smallest digests, counts the
+distinct prompts that take each first token (the basin), and discounts a token
+by its basin. F1, F3, F4 and F5 held on all three takes; **F2 missed on the
+first take** (a tie at 8 and 8) and met on the next two (10 against 7, then 11).
+The study records three takes because writing it moves the corpus, and names
+that as the next thing to fix. `tools friction-four [--json]`.
+
 **The three readings were re-taken (Phase 222)** after the sample and the
 timing moved: `sextet_atlas` holds all six marks in 3,399 milliseconds,
 `exact_compare` holds all five (100 of 100 sampled pairs agree, no budget), and

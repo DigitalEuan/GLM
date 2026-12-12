@@ -1,0 +1,86 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 12 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: 64 prompts from the address sample, the top first token taken by 5 to 11 of them, 6 to
+  13 first choices moved by the discount, and the first token never worse than the plain reading. The
+  four takes and their marks are in §4.
+directives:
+- D7
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - knowledge/friction_four.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: FRICTION_FOUR_STUDY.md
+  test:
+  - test_friction_four.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: FRICTION_FOUR_STUDY
+junctions: []
+last_altered: 12 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - F1
+  - F2
+  - F3
+  - F4
+  - F5
+  met: []
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: 'Two things were left open by the earlier friction rounds: the self-made valley — the continuation
+  the corpus sends the most prompts into — and a sample that does not shift with the corpus. Is the valley
+  real when it is read as a basin over distinct prompts, and does a sample frozen by address make the
+  reading repeat?'
+recomputed_by: '`glm_universal.knowledge.friction_four.measure`'
+related:
+- THERMO_FRICTION_STUDY
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-what-the-earlier-rounds-left-open
+  heading: 1. What the earlier rounds left open
+- anchor: 2-the-two-mechanisms
+  heading: 2. The two mechanisms
+- anchor: 3-the-marks-declared-before-the-module-was-written
+  heading: 3. The marks, declared before the module was written
+- anchor: 4-the-measurement
+  heading: 4. The measurement
+- anchor: 5-what-this-round-does-not-do
+  heading: 5. What this round does not do
+- anchor: 6-the-files
+  heading: 6. The files
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: Friction, the fourth pass — the valley read as a basin
+verdict: 'The basin is real and the discount never costs accuracy: the top first token takes one prompt
+  in six to one in thirteen, the discount moves a few of the sixty-four choices, and the first token is
+  right at least as often as the plain reading every time. Whether the basin is *singular* is a margin
+  of a few prompts, and it is not settled by 64 of them — the mark that asks for it alternated across
+  four takes.'
+wobble_deps: []

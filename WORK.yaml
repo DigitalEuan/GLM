@@ -35,6 +35,10 @@
 # Last altered 7 December 2026 (the §5e repair: the three measurement modules
 # off the Lean development, §5a at 229 / 238 / 101).
 #
+# Last altered 12 December 2026 (the friction-four row: the census over the
+# sample frozen by address taken, F2 met on a margin of 3 prompts after a first
+# take that missed it; the row at ongoing).
+#
 # Last altered 7 December 2026 (the machine-reading row: M2 settled as M2′ and
 # M4 and M5 read under the supplied rule as well as the declared one).
 #
@@ -218,10 +222,10 @@ items:
     marker: "4"
     title: "Friction, the fourth pass"
     section: "2.1"
-    stage: ready
-    studies: [THERMO_FRICTION_STUDY, FRICTION_TWO_STUDY]
-    read: "THERMO_FRICTION_STUDY.md §7.5; FRICTION_TWO_STUDY.md §7.7"
-    next: "An attractor census over prompts (the self-made valley read as a basin), and a friction sample frozen by address so every friction measurement is reproducible across rounds."
+    stage: ongoing
+    studies: [THERMO_FRICTION_STUDY, FRICTION_TWO_STUDY, FRICTION_FOUR_STUDY]
+    read: "THERMO_FRICTION_STUDY.md §7.5; FRICTION_TWO_STUDY.md §7.7; FRICTION_FOUR_STUDY.md §3"
+    next: "The census over the sample frozen by address is taken (12 December 2026, Phase 223, FRICTION_FOUR_STUDY §4): `knowledge/friction_four.py` keeps the 64 held-out sentences whose own words have the smallest digests, counts the distinct prompts that take each first token, and discounts a token by its basin. F1, F3, F4 and F5 held on all three takes; F2 (one token alone at the top) missed on the first take and met on the next two by a margin of 3 and 4 prompts, so it is the mark to watch. Next on this line: the reading wants a corpus that is not being written while it is taken (the study records three takes as the prose grew), then the contact score weighted by the basin, and the anchor's steadiness trade on the frozen sample."
 
   - id: domain-wheels
     marker: "5"

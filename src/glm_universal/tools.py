@@ -42,6 +42,9 @@ subcommands ``colour-induction``, ``frame-operators``, ``frame-plane``,
 amended mark beside its original; third pass: ``domains`` says when the
 census is not taken, and ``oscjunction --write`` stores the full measurement).
 
+Last altered 12 December 2026 (Phase 223: ``friction-four``, the attractor
+census over the sample frozen by address).
+
 Exit codes: ``0`` if what was asked for holds, ``1`` if a report found a
 defect, ``2`` if the arguments were not understood.
 
@@ -1934,6 +1937,25 @@ def _friction(args: argparse.Namespace) -> int:
     print(f"marks    {report['met']} of {report['taken']}; amended "
           f"{report['amended_met']} of {report['amended_taken']}")
     return 0
+
+
+def _friction_four(args: argparse.Namespace) -> int:
+    """Friction, the fourth pass (Phase 223): the attractor census over the
+    sample frozen by address -- the marks of ``studies/FRICTION_FOUR_STUDY.md``
+    §3, re-read on demand."""
+    from .knowledge import friction_four as f4
+    report = f4.measure()
+    if args.json:
+        print(json.dumps(_plain(report), indent=1, sort_keys=True))
+        return 0
+    for mark in f4.MARKS:
+        print(f"{mark}  {'met' if report['marks'][mark] else 'MISSED'}")
+    print(f"prompts {report['prompts']}, basin {report['basin']} taken by "
+          f"{report['basin_count']}, refused {report['refused']}")
+    print(f"discount moves {report['moved']} first choices; first token right "
+          f"{report['plain_right']} plain, {report['discounted_right']} "
+          f"discounted")
+    return 0 if report["holds"] else 1
 
 
 def _friction_two(args: argparse.Namespace) -> int:
@@ -7577,6 +7599,13 @@ def _parser() -> argparse.ArgumentParser:
                           "with the one taken before the round")
     tfp.add_argument("--json", action="store_true")
     tfp.set_defaults(handler=_thermo_friction)
+
+    f4p = sub.add_parser(
+        "friction-four",
+        help="friction, the fourth pass: the attractor census over the sample "
+             "frozen by address (Phase 223)")
+    f4p.add_argument("--json", action="store_true")
+    f4p.set_defaults(handler=_friction_four)
 
     stp = sub.add_parser(
         "source-tiers",

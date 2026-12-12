@@ -187,6 +187,35 @@ as everything else: only the open phase is state.
 
 ---
 
+## Phase 223 — the valley read as a basin, and a sample frozen by address
+
+The fourth friction line, [
+`FRICTION_FOUR_STUDY.md`](studies/FRICTION_FOUR_STUDY.md), takes both things
+`THERMO_FRICTION_STUDY.md` §7.5 left open. Its five marks were written before
+`knowledge/friction_four.py` existed.
+
+* **The sample is frozen by address.** The 64 held-out sentences whose own
+  words have the smallest SHA-256 digests, so the corpus can grow elsewhere and
+  the sample does not move.
+* **The census is a basin.** Per first token, the number of distinct prompts
+  that take it. The discount scores a candidate `count · (N − basin)`: a token
+  everyone takes scores zero.
+* **Four marks held on every take, and one is a margin.** F1 (the census
+  accounts for the sample), F3 (the discount pays), F4 (two builds of the sample
+  are the same list) and F5 (the reading repeats in one run) held on all three
+  takes. **F2** — one token alone at the top with a tenth of the prompts —
+  missed on the first take (a tie at 8 and 8) and met on the next two (10 against
+  7, then 11). The basin is real; whether it is the only one is not settled at
+  64 prompts, and the study says so.
+* **The three takes are the evidence.** Writing the study moves the corpus and
+  so moves the census: 8, 10 and 13 of 64 first choices moved, and the first
+  token was right 18/19, 15/16 and 17/20 (plain / discounted). The study names
+  this as the next thing to fix — a reading wants a corpus that is not being
+  written while it is taken.
+* **On the command line as `tools friction-four`,** with `--json`.
+
+*Last altered 12 December 2026 (Phase 223).*
+
 ## Phase 222 — the three readings re-taken, and their figures brought level
 
 Phase 221 changed the sample of one reading and the timing of another, so three
