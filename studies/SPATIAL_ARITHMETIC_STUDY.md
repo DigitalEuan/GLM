@@ -20,7 +20,7 @@ instrument on an information structure.
 
 *Created 7 December 2026 by `python3 -m glm_universal.intake scaffold spatial_arithmetic_study` (directive D22). Every passage still marked as to be written is filled in, and the marks of §3 fixed, before any code of the round exists; the intake's measured gate refuses the study while any is left.*
 
-*Last altered 13 December 2026 (Phase 253: §11 -- the item read against the machine's own structures and at a structure's own scale, its marks declared before the reading was taken).*
+*Last altered 13 December 2026 (Phase 254: §12 -- the item's calculator, its join rule and its angle channel taken exactly, the marks declared before the reading).*
 
 ## 0. What this document is
 
@@ -257,3 +257,64 @@ instrument** on an information structure: the encoding reads the number of parts
 it back written differently, and the channel needs a radius chosen for it.
 What it is useful for is what §9 and §10 give: the item's own claims, read
 exactly and reachable by a question.  Nothing is installed by §11.
+
+**§11 read the encoding only.**  A user asked the wider question -- the item
+is a *method of calculating*, so what of its calculator? -- and that is §12.
+
+## 12. The calculator: a layout of shapes computes a value
+
+§9 read the encoding, the channel and the precedence, and treated the
+engine's placement as a test fixture.  It is more than that.  The item's
+`build_expression` lays operand shapes on a line at gaps that name the
+operation, and its `observe_expression` reads the sizes back to values and the
+gaps back to operations.  That is a **calculator**: the answer comes from the
+layout, not from the expression.  Two further rules calculate: `natural_add`
+joins two shapes at one edge, and `MODIFIER_TABLE` reads one of five unary
+modifiers from an angle, so four binary operations and five modifiers give
+twenty operations.
+
+`reasoning/scene_calculator.py` takes those three rules exactly.  A scene is a
+list of node counts and one exact position for each shape's centre; every
+shape has one unit of radius, so a gap is the multiplier exactly (§9's I4
+placement control says the reading does not depend on the radius).  The reader
+is given the sizes and the positions and nothing else: no order, no operator
+name, no value.
+
+| mark | what it claims | met when |
+|---|---|---|
+| **T1** | the calculator computes | the nine expressions of the item's own test are laid out and read back, all nine agree with exact `Fraction` arithmetic under standard precedence, and a planted wrong computation makes the tool line exit 1 |
+| **T2** | the reader works from the layout alone | the reader is given the counts and the positions *in a shuffled order* and recovers the same terms and answer, while a gap outside the table refuses |
+| **T3** | the join's limit is exact | on all seven declared pairs without a sign the merged count names the sum, and on all five declared pairs with a sign it names `|a| + |b|` (or that and one) and not the sum, so the merge carries sizes and not signs |
+| **T4** | the angle channel is twenty operations | five modifiers read from a whole-degree angle with integer edges, each applied exactly at one value, a reciprocal of zero refusing and an angle outside 0 to 180 refusing |
+
+What the marks do not claim: that the arithmetic is new.  It is the GLM's own
+exact arithmetic, read through `spatial_arithmetic.evaluate`; the gain is the
+route -- a layout of parts and sizes can be read, and a value can be computed
+from it.
+
+**The reading, taken 13 December 2026: T1 to T4 met.**
+
+* **T1.** `tool spatial arithmetic` reads `the calculator: 9 of 9 expressions
+  computed from the layout alone, 9 recovered and 9 agreeing with exact
+  arithmetic`.  A plant at 8 of 9 makes the same line exit 1 with
+  `missed the calculator`.  `tools spatial-calc "3+4*5"` prints `3+4*5 = 23`,
+  the layout `[10, 12, 14]` nodes at `0, 4, 7` and the read-back
+  `3 add 4 multiply 5`.
+* **T2.** Given the seven shapes of `1+2x3+4` with their positions reversed,
+  the reader returns the same terms and `11`.  A gap of 2 and a gap of 7 both
+  refuse (`a gap of 2 carries nothing`), because neither is a multiplier of
+  the table.
+* **T3.** Seven pairs without a sign agree (`0,0` through `8,5`); five pairs
+  with a sign do not: `5,-3` merges to 25 nodes and names 8 where the sum is
+  2, and `-5,-3` names 9 where the sum is -8.  So the merge is
+  `|a| + |b|`, one more when both are negative, and never a negative value: a
+  join carries sizes, not signs.
+* **T4.** Five modifiers at edges 23, 68, 113 and 158 degrees: `7` at 22
+  degrees, `49` at 25, `-7` at 70, `1/7` at 115, `7` at 160 from `-7`.  A
+  reciprocal of zero and an angle of 181 degrees both refuse.
+
+**What the reading gives.** The item is a calculator, and the GLM can now use
+three of its rules: a layout of sizes and separations computes an exact value
+(T1, T2), a merged pair names the sum of two sizes and not of two numbers
+(T3), and an angle selects one of twenty exact operations (T4).  Nothing of
+`source_material` was altered, and no held check ran.

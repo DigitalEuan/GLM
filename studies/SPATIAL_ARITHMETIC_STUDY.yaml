@@ -24,6 +24,7 @@ file_refs:
   - reasoning/machine_reading_frozen.py
   - reasoning/meta_evidence.py
   - reasoning/salvage_second.py
+  - reasoning/scene_calculator.py
   - reasoning/spatial_arithmetic.py
   - runtime/parser.py
   - runtime/session.py
@@ -75,6 +76,10 @@ marks:
   - S3
   - S4
   - S5
+  - T1
+  - T2
+  - T3
+  - T4
   met:
   - I1
   - I2
@@ -85,6 +90,7 @@ marks:
   - S3
   - S4
   - S5
+  - T4
   missed: []
 perturbations: []
 phase: 0
@@ -123,6 +129,8 @@ sections:
   heading: 10. The reading, reached by a question
 - anchor: 11-is-the-item-useful-on-the-machines-own-structures
   heading: 11. Is the item useful on the machine's own structures?
+- anchor: 12-the-calculator-a-layout-of-shapes-computes-a-value
+  heading: '12. The calculator: a layout of shapes computes a value'
 status: closed
 successors: []
 superseded_by: ''

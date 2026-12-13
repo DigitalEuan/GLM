@@ -1932,13 +1932,19 @@ PYTHONPATH=src python3 -m glm_universal.tools ubp-lexicon       # the two UBP ta
 PYTHONPATH=src python3 src/GLM.py -q "what is the nowmoment ladder"  # the same, as a question
 PYTHONPATH=src python3 src/GLM.py -q "what is the rgb space"   # the RGB space, marks first
 PYTHONPATH=src python3 -m glm_universal.tools idle              # the parts nothing runs
-PYTHONPATH=src python3 -m glm_universal.tools spatial-arithmetic  # the item's encoding, threshold and precedence, then the machine's own structures, marks first
+PYTHONPATH=src python3 -m glm_universal.tools spatial-arithmetic  # the item's encoding, threshold and precedence, the machine's own structures, and its calculator, marks first
+PYTHONPATH=src python3 -m glm_universal.tools spatial-calc "3+4*5"  # the item's calculator: the expression laid out as shapes, then read back (23)
 PYTHONPATH=src python3 src/GLM.py -q "what is the spatial arithmetic"  # the same, as a question
 ```
 
 ---
 
-*Last altered 13 December 2026 (Phase 253: the `spatial-arithmetic` line above
+*Last altered 13 December 2026 (Phase 254: the `spatial-calc` line above -- the
+item's calculator taken exactly, so an expression is laid out as shapes and
+read back from the sizes and the gaps (`3+4*5` is 23, `-5+3*-2` is -11), with
+the join rule (the merged count names `|a| + |b|` and not a signed sum) and the
+angle channel's five modifiers over four operations; SPATIAL_ARITHMETIC_STUDY
+§12).  Phase 253: the `spatial-arithmetic` line above
 now also reads the machine's own structures through the item's encoding --
 24, 4,096 and 759 parts name 10, 2,046 and -377, each naming its count again
 -- and the operator channel at a structure's own scale, where 25 of 25

@@ -172,6 +172,95 @@ def test_at_a_structures_own_scale_the_channel_reads_nothing():
     assert sc["control_reads"] == 4
 
 
+def test_the_calculator_computes_from_the_layout_alone():
+    """Phase 254, T1: the nine expressions, computed through the scene."""
+    from glm_universal.reasoning import scene_calculator as scn
+    got = scn.check()
+    assert got["expressions"] == got["computed"] == got["agree"] == 9
+    assert got["recovered"] == 9
+    for row in got["rows"]:
+        assert row["result"] == row["exact"]
+    assert scn.evaluate_terms([20, "divide", 4, "add", 3]) == 8
+    assert scn.evaluate_terms([7, "divide", 3]) == Fraction(7, 3)
+
+
+def test_the_reader_recovers_the_expression_from_positions_alone():
+    """T2: the reader is given sizes and positions, no order and no name."""
+    from glm_universal.reasoning import scene_calculator as scn
+    scene = scn.lay_out([1, "add", 2, "multiply", 3, "add", 4])
+    counts, positions = scene["counts"], scene["positions"]
+    shuffled = list(reversed(list(zip(positions, counts))))
+    got = scn.read([c for _p, c in shuffled], [p for p, _c in shuffled])
+    assert got["ok"] is True
+    assert got["terms"] == [1, "add", 2, "multiply", 3, "add", 4]
+    assert got["result"] == 11
+
+
+def test_a_gap_that_carries_nothing_refuses():
+    """T2's control: a distance outside the table is not an operation."""
+    from glm_universal.reasoning import scene_calculator as scn
+    got = scn.read([4, 6], [Fraction(0), Fraction(2)])
+    assert got["ok"] is False and "carries nothing" in got["reason"]
+    assert scn.read([4, 6], [Fraction(0), Fraction(7)])["ok"] is False
+
+
+def test_the_join_names_the_sum_only_without_a_sign():
+    """T3: the merge carries sizes; the sign is what it cannot carry."""
+    from glm_universal.reasoning import scene_calculator as scn
+    got = scn.check()
+    assert got["join_non_negative"] == 7
+    assert got["join_agrees_non_negative"] == 7
+    assert got["join_agrees"] == 7 and got["join_pairs"] == 12
+    for pair in got["joins"]:
+        if pair["both_non_negative"]:
+            assert pair["named"] == pair["sum"] == pair["a"] + pair["b"]
+        else:
+            assert pair["named"] != pair["sum"]
+            assert pair["named"] == abs(pair["a"]) + abs(pair["b"]) or \
+                pair["named"] == abs(pair["a"]) + abs(pair["b"]) + 1
+
+
+def test_the_angle_channel_gives_twenty_operations_exactly():
+    """T4: five modifiers over four operations, exact, with two refusals."""
+    from glm_universal.reasoning import scene_calculator as scn
+    got = scn.check()
+    assert got["modifiers"] == 5 and got["operations"] == 20
+    assert got["modifiers_ok"] == 5
+    assert scn.modifier_edges() == (23, 68, 113, 158)
+    assert scn.modify(7, 22)["result"] == 7
+    assert scn.modify(7, 25)["result"] == 49
+    assert scn.modify(7, 70)["result"] == -7
+    assert scn.modify(7, 115)["result"] == Fraction(1, 7)
+    assert scn.modify(-7, 160)["result"] == 7
+    assert scn.modify(0, 120)["ok"] is False
+    assert scn.modify(7, 181)["ok"] is False
+
+
+def test_an_expression_parses_and_computes():
+    """The calculator's own front door: `3+4*5` is 23 through the layout."""
+    from glm_universal.reasoning import scene_calculator as scn
+    assert scn.parse_expression("3+4*5") == [3, "add", 4, "multiply", 5]
+    assert scn.evaluate_terms(scn.parse_expression("3+4*5")) == 23
+    assert scn.evaluate_terms(scn.parse_expression("-5+3*-2")) == -11
+    assert scn.evaluate_terms(scn.parse_expression("100/10-3")) == 7
+    with pytest.raises(ValueError):
+        scn.parse_expression("3+(4*5)")
+
+
+def test_the_tool_line_moves_when_the_calculator_does_not():
+    """T1's control on the line: a planted wrong computation makes it fail."""
+    from glm_universal.reasoning import scene_calculator as scn
+    from glm_universal.runtime import toolbox as tb
+    real = scn.check
+    try:
+        scn.check = lambda: {**real(), "agree": 8}
+        got = tb.run_tool("tool spatial arithmetic")
+    finally:
+        scn.check = real
+    assert not got.ok
+    assert "missed the calculator" in got.text
+
+
 def test_the_tool_line_moves_when_a_structure_does_not_read():
     """S4's control on the line: a structure below the base makes it fail."""
     from glm_universal.runtime import toolbox as tb

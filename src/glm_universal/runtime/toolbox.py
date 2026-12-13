@@ -38,6 +38,10 @@ import of the corpus package now reaches them by the census's rule -- see
 Last altered 10 December 2026 (the roadmap round, P2's dashboard: `tool
  dashboard`, safety and coverage reported apart over the seven scored sets --
  the answer to the item's "a dashboard that reports the two apart").
+Last altered 13 December 2026 (Phase 254: `tool spatial arithmetic` also reads
+ the item's calculator -- the nine expressions computed from the layout alone,
+ the join rule and the angle channel's twenty operations (the reader is
+ `reasoning/scene_calculator.py`, and `tools spatial-calc` is its front door).
 Last altered 13 December 2026 (Phase 253: `tool spatial arithmetic` also reads
  the machine's own structures through the encoding -- 24, 4,096 and 759 parts
  name 10, 2,046 and -377, each naming its count again, so the encoding says a
@@ -2816,7 +2820,17 @@ def _spatial_arithmetic(arg: str) -> ToolResult:
     from ..reasoning import spatial_arithmetic as sa
     got = sa.check()
     bj, th, pr = got["bijection"], got["threshold"], got["precedence"]
+    from ..reasoning import scene_calculator as scn
     st, sc = got["structures"], got["scale"]
+    calc = scn.check()
+    signed = calc["join_pairs"] - calc["join_non_negative"]
+    signed_agree = calc["join_agrees"] - calc["join_agrees_non_negative"]
+    calc_ok = (calc["computed"] == calc["expressions"]
+               and calc["agree"] == calc["expressions"]
+               and calc["recovered"] == calc["expressions"]
+               and calc["join_agrees_non_negative"] == calc["join_non_negative"]
+               and calc["modifiers_ok"] == calc["modifiers"]
+               and all(not r["ok"] for r in calc["refusals"]))
     sizes = ", ".join(f"{r['count']} -> {r['value']}" for r in st["rows"])
     structures_ok = (st["read"] == st["count"]
                      and st["round_trip"] == st["count"])
@@ -2852,7 +2866,16 @@ def _spatial_arithmetic(arg: str) -> ToolResult:
             f"nothing, {sc['read_nothing']} of {sc['distances']} distances, "
             f"while a radius chosen for the multiplier reads "
             f"{sc['control_reads']} of {len(sa.OPCODES)}"
-            + ("" if scale_ok else ", missed: the scale control"))
+            + ("" if scale_ok else ", missed: the scale control")
+            + f"; the calculator: {calc['computed']} of {calc['expressions']} "
+            f"expressions computed from the layout alone, "
+            f"{calc['recovered']} recovered and {calc['agree']} agreeing "
+            f"with exact arithmetic; the join names the sum on "
+            f"{calc['join_agrees_non_negative']} of "
+            f"{calc['join_non_negative']} pairs without a sign and "
+            f"{signed_agree} of {signed} with one; the angle gives "
+            f"{calc['modifiers']} modifiers, {calc['operations']} operations"
+            + ("" if calc_ok else ", missed the calculator"))
     figures = {
         "values": bj["values"], "node span": list(bj["node_span"]),
         "injective": bj["injective"],
@@ -2867,10 +2890,15 @@ def _spatial_arithmetic(arg: str) -> ToolResult:
         "structures read": f"{st['read']}/{st['count']}",
         "structure values": {r["structure"]: r["value"] for r in st["rows"]},
         "distances read at own scale": sc["read_nothing"],
+        "expressions computed from the layout": calc["computed"],
+        "join without a sign": f"{calc['join_agrees_non_negative']}/"
+                               f"{calc['join_non_negative']}",
+        "join with a sign": f"{signed_agree}/{signed}",
+        "operations": calc["operations"],
         "marks met": f"{met}/{len(marks)} read here",
     }
-    return ToolResult(met == len(marks) and structures_ok and scale_ok,
-                      text, figures)
+    return ToolResult(met == len(marks) and structures_ok and scale_ok
+                      and calc_ok, text, figures)
 
 
 def _idle(arg: str) -> ToolResult:
@@ -3301,8 +3329,10 @@ TOOLS: Tuple[Tool, ...] = (
     Tool("spatial arithmetic", "reasoning.spatial_arithmetic", "the intake "
          "item's encoding, operator channel and precedence read exactly, "
          "marks first: 41 values, 16 interior reads, and 9 expressions in "
-         "agreement with exact arithmetic; and the machine's own structures "
-         "read through it, 3 of 3 sizes naming their count again", "derive", (),
+         "agreement with exact arithmetic; the machine's own structures read "
+         "through it, 3 of 3 sizes naming their count again; and the item's "
+         "calculator, 9 of 9 expressions computed from the layout alone",
+         "derive", (),
          "studies/SPATIAL_ARITHMETIC_STUDY.md", _spatial_arithmetic,
          takes="nothing: the item's own labels and table are the whole input"),
     Tool("rgb space", "reasoning.rgb_space", "the supplied RGB study's "

@@ -1,5 +1,38 @@
 # Whiteboard — the round in progress
 
+## No round in flight — the item is a calculator, and the GLM can use it (13 December 2026, Phase 254)
+
+**The line.** A user said the last reading was too narrow: spatial arithmetic
+is a method of *calculating*, so what of its calculator?
+
+**What was found.** The engine does calculate. `build_expression` lays operand
+shapes at gaps that name the operation, and `observe_expression` reads the
+sizes back to values and the gaps back to operations. `natural_add` joins two
+shapes at one edge. `MODIFIER_TABLE` reads five modifiers from an angle, so
+twenty operations.
+
+**Declared before the reading.** T1 the calculator computes, T2 the reader
+works from the layout alone, T3 the join's limit is exact, T4 the angle
+channel is twenty operations. All four met.
+
+**Measured.** `tools spatial-calc "3+4*5"` prints `23` from a layout of 10, 12
+and 14 nodes at 0, 4 and 7; `-5+3*-2` is `-11`. Nine of nine expressions
+computed from the layout and recovered from a shuffled order. The join names
+the sum on seven of seven pairs without a sign and on none of five with one:
+it carries `|a| + |b|`, never a sign. Five modifiers at 23, 68, 113 and 158
+degrees; a reciprocal of zero refuses. 28 tests pass in 0.63 s.
+
+**The answer.** Not the same arithmetic read twice: three rules the GLM did
+not have are now usable — a layout of sizes and separations computes an exact
+value, a merged pair names the sum of two sizes, and an angle selects one of
+twenty exact operations.
+
+**Not done.** No held check ran; no Lean build ran, so I5 is still owed.
+
+Resume with `PYTHONPATH=src .venv/bin/python -m glm_universal.tools spatial-calc "3+4*5"`.
+
+*Last altered 13 December 2026 (Phase 254).*
+
 ## No round in flight — is it useful on the machine's own structures? (13 December 2026, Phase 253)
 
 **The line.** A user asked whether spatial arithmetic is available and useful

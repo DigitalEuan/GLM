@@ -2436,6 +2436,34 @@ def _spatial_arithmetic(args: argparse.Namespace) -> int:
     return 0 if got.ok else 1
 
 
+def _spatial_calc(args: argparse.Namespace) -> int:
+    """The item's calculator (Phase 254): the expression laid out as shapes,
+    then read back from the sizes and the gaps.  No label travels to the
+    answer."""
+    from .reasoning import scene_calculator as scn
+    try:
+        terms = scn.parse_expression(args.expression)
+        scene = scn.lay_out(terms)
+    except ValueError as exc:
+        print(f"refused: {exc}")
+        return 1
+    got = scn.read(scene["counts"], scene["positions"])
+    if not got["ok"]:
+        print(f"refused: {got['reason']}")
+        return 1
+    print(f"{args.expression} = {got['result']}")
+    print(f"  the layout: {scene['counts']} nodes at "
+          f"{[str(p) for p in scene['positions']]}")
+    print(f"  read back: {' '.join(str(t) for t in got['terms'])}")
+    if args.json:
+        print(json.dumps(_plain({"terms": terms, "read": got,
+                                 "counts": scene["counts"],
+                                 "positions": [str(p) for p in
+                                               scene["positions"]]}),
+                         indent=1, sort_keys=True))
+    return 0
+
+
 def _idle(args: argparse.Namespace) -> int:
     """The parts of the machine nothing runs (Phase 250): the marks of
     ``studies/IDLE_PARTS_STUDY.md`` first, then the counts -- a package module
@@ -7970,6 +7998,13 @@ def _parser() -> argparse.ArgumentParser:
         help="the intake item's encoding, threshold and precedence (Phase 252)")
     sap.add_argument("--json", action="store_true")
     sap.set_defaults(handler=_spatial_arithmetic)
+    scl = sub.add_parser("spatial-calc",
+                         help="the item's calculator: an expression laid out "
+                              "as shapes and read back, exactly")
+    scl.add_argument("expression", help="whole numbers and + - * /")
+    scl.add_argument("--json", action="store_true",
+                     help="also print the terms, the layout and the read")
+    scl.set_defaults(handler=_spatial_calc)
 
     idp = sub.add_parser(
         "idle",
