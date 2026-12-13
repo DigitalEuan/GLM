@@ -24,6 +24,8 @@ file_refs:
   - engineering/wheels.py
   - evaluation/engineering_heldout.py
   - lean_check.py
+  - reasoning/exact_arithmetic_study.py
+  - reasoning/hidden_memory.py
   - tools.py
   lean:
   - AxiomAuditAll
@@ -62,6 +64,12 @@ marks:
   - M5
   - M6
   - M7
+  - H1
+  - H2
+  - H3
+  - H4
+  - H5
+  - H6
   met: []
   missed: []
 perturbations: []
@@ -116,6 +124,8 @@ sections:
   heading: 17. The rotational pair, taken (13 December 2026)
 - anchor: 18-the-two-owed-lean-statements-written-13-december-2026
   heading: 18. The two owed Lean statements, written (13 December 2026)
+- anchor: 19-the-next-development-task-declared-13-december-2026
+  heading: 19. The next development task, declared (13 December 2026)
 status: closed
 successors: []
 superseded_by: ''

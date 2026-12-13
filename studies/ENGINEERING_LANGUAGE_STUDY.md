@@ -745,3 +745,58 @@ carried.
 rejects would show up only in the owner's build. The statements say nothing
 about a convention — `complexPower` is the `SI*` one, and the other convention
 is its conjugate — and nothing about power at more than one frequency.
+
+## 19. The next development task, declared (13 December 2026)
+
+**The question.** Which supplied items are *tested and not in use* — absorbed,
+with tests, but reached by nothing the machine does — and which one should the
+next round put to work?
+
+**The survey.** `python3 -m glm_universal.intake check` printed 64 records, 0
+errors and 28 notes on 13 December 2026. The notes that name this condition:
+
+| item | what the check says |
+|---|---|
+| `hidden_memory` | no `glm_gain` — nothing in the record says what it would give the GLM, where it would be reached or what would show it; and 1 test result not taken against the code as it now stands |
+| `glm_wheels_bundle`, `Rule30_GLM_Study` | absorbed before the GLM-use gate; no `glm_use` recorded |
+| `catenary_hodge_package`, `erdos_lefttosolve_study`, `ubp_lang_kb_combined_v4`, `ubp_system_kb`, `HISTORY_RECORDED_NOW_V4_STUDY` | no `glm_gain` |
+| `hiding_in_floats` (14), `GLM_IMPROVEMENT_ROADMAP` (6), `cent_compiler_v12` (6), `glm_vision_experiments_v14` (3), `squares_in_squares` (2), `exact_arithmetic_study` (2), `spatial_arithmetic_study` (2), `wobble` (2), `40_questions` (2), `school_facts` (2), `leechlean`, `pirg_lattice`, `attention`, `dimensions_aristotle` | test results not taken against the code as it now stands |
+| `Rule30_GLM_Study`, `cent_compiler_v12`, `glm_wheels_bundle` | absorbed ahead of the build; the owner's `rebuild_lean.sh` must confirm their Lean files |
+
+**The line, and why this one.** `hidden_memory` is the clearest case: it has a
+module (`reasoning/hidden_memory.py`), a test file and a 9 December 2026 study,
+and nothing calls it. `grep` over `src/glm_universal` finds it outside its own
+module and test only in a date line. So it is absorbed, tested and unreachable —
+the exact condition the question asks about. The stale-test items behind it are
+recorded above as the queue, and a later round re-takes them with
+`intake retest`; this round declares only the one.
+
+**What will be built.** A `tool hidden-memory` line that prints the four
+verification figures and the three register gains, a short frame that answers
+the questions below in words, and an `intake use` record of what the tool shows.
+No new benchmark is written.
+
+**The marks, declared before any of it is measured.**
+
+| mark | what it asks | what would meet it |
+|---|---|---|
+| H1 | the item is reached | `tools hidden-memory` prints the verification figures and the register gains, and `intake show hidden_memory` records the `glm_use` |
+| H2 | the declared questions are answered | 8 questions: 6 correct, 2 correct refusals, **0 wrong** |
+| H3 | nothing else moves | the 63, the line, the lossy, AC, W5 and rotational figures unchanged; the input questions neither frame reads is answered wrongly |
+| H4 | the benchmark's verdict is not sugar-coated | the gain is printed beside its floor and marked **under** it; a frame that reports the gain as passing fails the mark |
+| H5 | declared, then run | the 8 questions committed **alone** before the frame exists |
+| H6 | exact on the path | no float; the gain printed as the exact fraction `235/49152` and not as a decimal |
+
+**Controls.** The Markov control is the first: its separating count is 0, so a
+frame that reported a separation there would be reading the hidden family
+twice. The second is a question about a longer walk: it must **refuse**, because
+no measurement is held of it, so a frame that invents an answer fails the
+control rather than the arithmetic.
+
+**What it would decide.** Whether an absorbed benchmark that nothing reaches can
+be put to use at all — and whether the machine can say what such an item gives
+it, which is what `glm_gain` asks for and what five other items above lack.
+
+**Cost.** One tool line, one small frame, one test class, one section here, one
+phase of `MASTER_PLAN.md`. No corpus check, census, pinned take or sign-off
+gate is needed, so the owner's hold is not touched.
