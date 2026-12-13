@@ -137,6 +137,9 @@ three measurement modules off the Lean development).*
 
 *Last altered 1 November 2026 (repository check: §1 records the final hand run of the whole test suite and of the other gates on the final tree, and the six tests that wait on the Lean build; the two planner fallback tests re-counted).*
 
+*Last altered 12 December 2026 (Phase 229: §2.1 item 2's census cost re-read --
+327,534 machine steps before the cheaper census, 253,816 after).*
+
 *Last altered 12 December 2026 (Phase 228: the owner's hold -- the corpus checks,
 the cache census, the pinned takes and the sign-off gates are halted until the
 owner releases them, and §2.3 carries the release as a row waiting on the
@@ -811,8 +814,10 @@ that need deeper investigation and fixing/testing.
    Phase 180 the procedure is proved correct for every shell and the first
    eight shells are theorems (`LEECH_SHELL_COUNT_STUDY.md`), though the
    `llvq` answer does not cite the proof yet (citing it moves recorded
-   answers, so the frozen paths need re-taking); a kissing-number question costs about 164,000 machine steps (the census
-   could be cached by digest); reals other than
+   answers, so the frozen paths need re-taking); a kissing-number question costs 253,816 machine steps, measured on 12 December
+   2026 (Phase 229) after the census was made cheaper; it cost 327,534 steps
+   before that phase, in both the plain and the jumped reading, so the record's
+   *about 164,000* is not reproduced by the program the tree generates; reals other than
    `π`, `e`, `√m` and tools other than the five computed stay carried. Which
    rows belong to a declared set is still the planner's (a membership file,
    `@<set>.<row>=member;`, would let the machine read it). A question read is

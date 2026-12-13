@@ -3,6 +3,11 @@ out (Phase 163).
 
 *Created 19 October 2026.* Last altered 19 October 2026 (Phase 166: ``pi`` summed by the machine; the kissing number's REM line cites ``GLM.LeechKissing``).
 
+*Last altered 12 December 2026 (Phase 229: the Golay census reads the parity
+block's weight once a row instead of once a set bit, and the dodecad counter
+nothing reads is gone; the census is unchanged and the program is cheaper --
+measured, not claimed).*
+
 Phase 160 (:mod:`glm_universal.reasoning.fold_machine`) left 44 steps of the
 stepwise planner's answered chains **carried** as data in the batch machine
 GLM-BAT: 31 tool answers (a convergent, a continued-fraction term, the nearest
@@ -503,19 +508,29 @@ def subroutines(b) -> List[str]:
     return out
 
 
+#: The parity block's weight, summed from the twelve bits once per row: one
+#: step where the incremental form took one per set bit (Phase 229).
+_PARITY_SUM: str = "SET /A YWP=" + "+".join(f"YP{j}" for j in range(12))
+
+
 def golay_census_lines() -> Tuple[str, ...]:
     """The Golay census: the machine walks the 4,096 messages in Gray-code
     order, so each codeword is the last one with one generator row added
     (``GLM.LeechMachine.gray_step``), keeps the codeword's weight as it
-    flips bits, and counts the codewords (YNALL), the octads (YN8) and the
-    dodecads (YN12).  The rows are the code's own parity block ``B``
-    (``substrate.mog.GolayCode.B``, the ``Brows`` of ``Golay/Code.lean``):
-    the code's definition, written into the program as lines that flip
-    bits, not a table of answers."""
+    flips bits, and counts the codewords (YNALL) and the octads (YN8).  The
+    rows are the code's own parity block ``B`` (``substrate.mog.GolayCode.B``,
+    the ``Brows`` of ``Golay/Code.lean``): the code's definition, written into
+    the program as lines that flip bits, not a table of answers.
+
+    The weight is read once a row has been flipped (:data:`_PARITY_SUM`, one
+    line) rather than kept as each bit goes (`YWP <- YWP + 1 - 2 * YP{j}`, one
+    line per set bit), and the dodecad counter -- which nothing reads -- is
+    gone.  Both are cost, not result: the census is unchanged, and the same
+    program is 7 lines shorter per step and measured cheaper (Phase 229)."""
     from ..substrate.mog import GolayCode
     B = GolayCode.B
-    lines: List[str] = [":GOLAY", "SET /A YN8=0", "SET /A YN12=0",
-                        "SET /A YNALL=1", "SET /A YWM=0", "SET /A YWP=0"]
+    lines: List[str] = [":GOLAY", "SET /A YN8=0", "SET /A YNALL=1",
+                        "SET /A YWM=0"]
     lines += [f"SET /A YM{r}=0" for r in range(12)]
     lines += [f"SET /A YP{j}=0" for j in range(12)]
     lines += ["SET /A YI=1", ":GOLAYLOOP",
@@ -532,11 +547,11 @@ def golay_census_lines() -> Tuple[str, ...]:
                   f"SET /A YM{r}=1-YM{r}"]
         for j in range(12):
             if B[r][j]:
-                lines += [f"SET /A YWP=YWP+1-2*YP{j}", f"SET /A YP{j}=1-YP{j}"]
+                lines.append(f"SET /A YP{j}=1-YP{j}")
+        lines.append(_PARITY_SUM)
         lines.append("GOTO GOLAYCOUNT")
     lines += [":GOLAYCOUNT", "SET /A YW=YWM+YWP",
               "IF %YW% EQU 8 SET /A YN8=YN8+1",
-              "IF %YW% EQU 12 SET /A YN12=YN12+1",
               "SET /A YNALL=YNALL+1", "SET /A YI=YI+1", "GOTO GOLAYLOOP"]
     return tuple(lines)
 

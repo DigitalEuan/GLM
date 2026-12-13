@@ -5,7 +5,7 @@
 
 **Question.** What has each phase of the wiring plan delivered, and what does the next round start from?
 
-**Verdict.** **Phase 228** is taken: the standing checks are held by the owner's decision of 12 December 2026 -- the corpus checks, the cache census, the pinned takes and the sign-off gates -- and a session asks first when it judges that one is needed; `AGENTS.md` §0 states what each cost, what a round does instead, and how a release is asked for. **Phase 194** is taken: the intake pipeline now treats Lean as the final check and measures absorption on the machine — `lean_deferred` (`intake lean-defer`) passes the two Lean stages over by the owner's decision, and a promotion to `absorbed` needs `glm_use`, a GLM command run and recorded by `intake use`; the first item taken under it is the ladder, reached from the answering path as `tool dimension ladder [n|bridge]`. Phase 193 is closed: the intake item `dimension_ladder` absorbed as a measurement — the record sphere packing in each dimension 1 to 24, its status and its gain over the grid held exactly in `reasoning/dimension_ladder.py`, 8 of 8 marks, three perturbation controls refused and the A₂-in-D₃ bridge verified both ways on an enumerated box. Phase 192 is closed: the repository made readable to a session — `WORK.yaml` (the work register, `glm-work/v1`), `tools brief` (the register, the manifests, the stored gates and the next action in one read) and [`AGENTS.md`](AGENTS.md) (the standing instruction), with `brief --check` holding 13 rows against `STATUS.md` §2.1 and 208 study manifests; it moves none of derive, address or refuse, and its record says so. Phase 191 is closed: an item's written and statically checked Lean files can be carried
+**Verdict.** **Phase 229** is taken: the kissing question's Golay census was measured at 327,534 machine steps where the record said about 164,000, and made cheaper -- 253,816 steps, the census and the kissing number unchanged. **Phase 228** is taken: the standing checks are held by the owner's decision of 12 December 2026 -- the corpus checks, the cache census, the pinned takes and the sign-off gates -- and a session asks first when it judges that one is needed; `AGENTS.md` §0 states what each cost, what a round does instead, and how a release is asked for. **Phase 194** is taken: the intake pipeline now treats Lean as the final check and measures absorption on the machine — `lean_deferred` (`intake lean-defer`) passes the two Lean stages over by the owner's decision, and a promotion to `absorbed` needs `glm_use`, a GLM command run and recorded by `intake use`; the first item taken under it is the ladder, reached from the answering path as `tool dimension ladder [n|bridge]`. Phase 193 is closed: the intake item `dimension_ladder` absorbed as a measurement — the record sphere packing in each dimension 1 to 24, its status and its gain over the grid held exactly in `reasoning/dimension_ladder.py`, 8 of 8 marks, three perturbation controls refused and the A₂-in-D₃ bridge verified both ways on an enumerated box. Phase 192 is closed: the repository made readable to a session — `WORK.yaml` (the work register, `glm-work/v1`), `tools brief` (the register, the manifests, the stored gates and the next action in one read) and [`AGENTS.md`](AGENTS.md) (the standing instruction), with `brief --check` holding 13 rows against `STATUS.md` §2.1 and 208 study manifests; it moves none of derive, address or refuse, and its record says so. Phase 191 is closed: an item's written and statically checked Lean files can be carried
 past *Lean verified* as `lean_owed`, so the stages above the build record are reachable while the build
 is still owed, and `confirm-build` records the build that ends the flag. Phase 190 is closed: three of the thirteen missing Lean files rebuilt as proposed files
 (`lean_recovery` in the intake) from the API their six held consumers call and the theorem names their
@@ -186,6 +186,38 @@ written.  A phase is a record of a round, so it is archived by the same rule
 as everything else: only the open phase is state.
 
 ---
+
+## Phase 229 — the kissing question's census, measured and made cheaper
+
+Register line 2, *the machine's reading, the rest*. Its named next step —
+re-take the frozen paths that record the llvq case — is held by the owner's
+decision of 12 December 2026, so this phase takes the part of the line that
+runs no held check: the cost the line itself states.
+
+* **The record's cost did not reproduce.** [`TOOL_MACHINE_STUDY.md`](studies/TOOL_MACHINE_STUDY.md)
+  §7.4 and `STATUS.md` §2.1 item 2 said a kissing-number question costs about
+  164,000 machine steps. The program `reasoning/tool_machine.py` generates
+  halts after **327,534** steps — in the plain reading and in the jumped one,
+  which took no jump at all (measured with `batch_machine.plain_run` and
+  `jumped_run` at a budget of one million).
+* **The census is cheaper.** Each step flipped a generator row and kept the
+  parity block's weight as each bit went (`YWP <- YWP + 1 - 2 * YP{j}`, one
+  line per set bit). It now flips the bits and reads the weight once
+  (`_PARITY_SUM`, one line), and the dodecad counter — which nothing in the
+  tree reads — is gone.
+* **Measured after.** The same question halts after **253,816** steps, with
+  the same census (1, 759, 2576, 759, 1) and the same kissing number
+  (196,560). **73,718 fewer steps, 22.5 % of the cost.**
+* **Not claimed.** The number *about 164,000* is left standing in the earlier
+  records (Phases 163, 164) and corrected where the tree states it as current.
+  `tests/test_tool_machine.py` and `tests/test_leech_kissing.py` pass: 10
+  passed, 1 skipped, so the census and the kissing number are unchanged. The
+  stored readings that record a step count are not re-taken — the owner holds
+  the re-takes — so no mark is claimed and no answer is said to be current.
+* **Faculty.** None of derive, address or refuse moved: this round cleaned up.
+  It makes a question the machine already answers cheaper to ask.
+
+*Last altered 12 December 2026 (Phase 229).*
 
 ## Phase 228 — the standing checks are held, and a session asks first
 

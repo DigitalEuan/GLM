@@ -1,5 +1,32 @@
 # Whiteboard — the round in progress
 
+## No round in flight — the kissing question's census, made cheaper (12 December 2026)
+
+**The line.** Register 2, *the machine's reading, the rest*. Its named next step
+(a frozen-path re-take) is held, so the round took the cost that line states.
+
+**What was measured.** `TOOL_MACHINE_STUDY` §7.4 and `STATUS.md` §2.1 item 2
+said a kissing-number question costs about 164,000 machine steps. The program
+the tree generates halts after **327,534**, in the plain reading and in the
+jumped one (0 jumps).
+
+**What changed.** `reasoning/tool_machine.py`'s `golay_census_lines` now reads
+the parity block's weight once a row (`_PARITY_SUM`) instead of once a set
+bit, and the dodecad counter nothing reads is gone.
+
+**What was measured after.** **253,816** steps, the same census
+(1, 759, 2576, 759, 1) and the same kissing number (196,560): 73,718 fewer
+steps. `test_tool_machine.py` and `test_leech_kissing.py` pass (10 passed, 1
+skipped).
+
+**Not done, and why.** The stored readings that record a step count are not
+re-taken: the owner holds the re-takes. The line's other parts stay open —
+GLM-BAT counts only the minimal shell, and reals other than π, e and the
+square roots stay carried. No mark is claimed.
+
+*Last altered 12 December 2026 (Phase 229).*
+
+
 ## No round in flight — the standing checks are held (12 December 2026)
 
 **The owner's decision.** The corpus checks, the cache census, the pinned takes

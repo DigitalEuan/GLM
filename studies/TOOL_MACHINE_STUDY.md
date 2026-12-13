@@ -185,10 +185,21 @@ rule this round declared and counted every shell; Phase 166
   quotes and took).
 * The Leech shells beyond the minimal one (GLM-BAT counts only the minimal
   shell).
-* The census cached by digest: a kissing-number question costs about 164,000
-  machine steps.
+* The census cached by digest: a kissing-number question costs machine steps.
+  *Re-read 12 December 2026 (Phase 229):* the program the tree generates halts
+  after **327,534** steps in both the plain and the jumped reading, so the
+  *about 164,000* this section was written with is not reproduced. The census
+  now sums the parity block's weight once a row instead of once a set bit and
+  drops the dodecad counter nothing reads (`reasoning/tool_machine.py`,
+  `_PARITY_SUM`), and the same question then costs **253,816** -- 73,718 fewer
+  steps, 22.5 % of the cost, with the census and the kissing number unchanged.
+  The stored readings that record a step count are not re-taken: the owner
+  holds the re-takes.
 * The typed planner's plans said as GLM-BAT (ordering and extremum, linear,
   Bezout, factorise, substrate facts).
+
+*Last altered 12 December 2026 (Phase 229: §7.4's census cost re-read -- 327,534
+steps before the cheaper census, 253,816 after, the census unchanged).*
 
 ### 7.5 State of the files at this reconstruction (31 October 2026)
 
