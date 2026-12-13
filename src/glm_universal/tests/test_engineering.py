@@ -6,8 +6,8 @@ from __future__ import annotations
 import unittest
 from fractions import Fraction
 
-from glm_universal.engineering import (analogy, delta_sigma, smith, speak,
-                                       study, wheels)
+from glm_universal.engineering import (analogy, delta_sigma, phasors, smith,
+                                       speak, study, wheels)
 from glm_universal.evaluation import engineering_heldout as held
 
 
@@ -197,6 +197,95 @@ class TestLosslessLineWords(unittest.TestCase):
         r = study.engineering_report()["line_language"]
         self.assertEqual(r["questions"], len(speak.LINE_QUESTIONS))
         self.assertEqual(r["wrong"], 0)
+
+
+class TestPhasors(unittest.TestCase):
+    """Exact AC power: typed operators, and a phase refused off a quarter turn.
+
+    *Last altered 13 December 2026 (Phase 237).*
+    """
+
+    def test_every_check_holds(self):
+        r = phasors.phasor_report()
+        self.assertEqual(r["failed"], [])
+        self.assertEqual(r["passed"], r["checks"])
+
+    def test_the_impedance_route_is_exact(self):
+        s = phasors.power_of_impedance(Fraction(10), smith.GaussQ.of(2, 2))
+        self.assertEqual(phasors.components(s), (25, 25))
+        self.assertEqual(phasors.apparent(s), (None, "(1250)^(1/2)"))
+
+    def test_a_quarter_turn_is_exact_and_an_eighth_is_refused(self):
+        self.assertEqual(phasors.quarter_turns_of_cycles(Fraction(1, 4)), 1)
+        with self.assertRaises(phasors.PhaseRefusal) as caught:
+            phasors.quarter_turns_of_cycles(Fraction(1, 8))
+        self.assertEqual(caught.exception.reason, "PHASE_NOT_QUARTER_TURN")
+        self.assertIn("1/2", str(caught.exception))
+
+    def test_a_float_phase_is_refused(self):
+        with self.assertRaises(phasors.PhaseRefusal) as caught:
+            phasors.quarter_turns_of_cycles(0.25)
+        self.assertEqual(caught.exception.reason, "PHASE_NOT_EXACT")
+        self.assertEqual(phasors.PHASE_REFUSALS,
+                         ("PHASE_NOT_EXACT", "PHASE_NOT_QUARTER_TURN"))
+
+    def test_the_frame_answers_active_power_from_an_impedance(self):
+        verdict, got, _ = speak.answer(
+            "what is the active power of 10 volts rms across an impedance "
+            "of 2 + 2j ohm")
+        self.assertEqual(verdict, "answered")
+        self.assertEqual(got.frame, "phasor")
+        self.assertEqual(dict(got.values)["active_power"], "25")
+
+    def test_a_capacitive_load_returns_reactive_power(self):
+        verdict, got, _ = speak.answer(
+            "what is the reactive power of 10 volts rms across an impedance "
+            "of 2 - 2j ohm")
+        self.assertEqual(verdict, "answered")
+        self.assertEqual(dict(got.values)["reactive_power"], "-25")
+
+    def test_lagging_and_leading_are_opposite(self):
+        _, lag, _ = speak.answer(
+            "what is the reactive power of 10 volts rms and 2 amps rms at a "
+            "quarter of a cycle lagging")
+        _, lead, _ = speak.answer(
+            "what is the reactive power of 10 volts rms and 2 amps rms at a "
+            "quarter of a cycle leading")
+        self.assertEqual(dict(lag.values)["reactive_power"], "20")
+        self.assertEqual(dict(lead.values)["reactive_power"], "-20")
+
+    def test_a_phase_with_no_direction_is_ambiguous(self):
+        verdict, _, reason = speak.answer(
+            "what is the active power of 10 volts rms and 2 amps rms at a "
+            "quarter of a cycle out of phase")
+        self.assertEqual(verdict, "refused")
+        self.assertIn("ambiguous", reason)
+
+    def test_the_phase_refusals_carry_their_names(self):
+        for question, name in (
+                ("what is the active power of 10 volts rms and 2 amps rms at "
+                 "an eighth of a cycle lagging", "PHASE_NOT_QUARTER_TURN"),
+                ("what is the active power of 10 volts rms and 2 amps rms at "
+                 "0.25 of a cycle lagging", "PHASE_NOT_EXACT")):
+            verdict, _, reason = speak.answer(question)
+            self.assertEqual(verdict, "refused")
+            self.assertTrue(reason.startswith(name), reason)
+
+    def test_the_declared_set_scores_with_no_wrong(self):
+        r = study.phasor_language_report()
+        self.assertEqual(r["counts"], {"correct": 10, "wrong": 0,
+                                       "refused": 0, "correct-refusal": 2})
+        self.assertEqual(r["before"], {"answered": 0, "refused": 12})
+
+    def test_nothing_else_moves(self):
+        self.assertEqual(study.interference()["read"], [])
+        self.assertEqual(study.language_report()["questions"], 63)
+        self.assertEqual(study.language_report()["total"]["wrong"], 0)
+
+    def test_the_report_carries_the_phasor_figures(self):
+        r = study.engineering_report()
+        self.assertEqual(r["phasors"]["failed"], [])
+        self.assertEqual(r["phasor_language"]["counts"]["wrong"], 0)
 
 
 class TestAnalogy(unittest.TestCase):

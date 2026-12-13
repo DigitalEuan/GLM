@@ -12,9 +12,9 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
-*Last altered 13 December 2026 (Phase 236: the lossless line has words — the
-`line` frame, its 12-question set scored 9 answered and 3 refused by name, and
-§12, the next round declared.  Phase 235: §4.1, the line and its 8 checks.)*
+*Last altered 13 December 2026 (Phase 237: §13 — the phasor round taken, 17
+checks and 10 answered questions of 12; §12 amended on the phase example;
+§9's stated limit moved.  Phase 236: the line's words, §4.1.)*
 
 ---
 
@@ -300,9 +300,11 @@ standard axioms:
   the record's blind-ranking protocol (a `glm_score` column over the 3,370
   candidate table) is the way to measure it, and it needs the load model of
   the unsupplied extensions script.
-* Monomial laws only. Sums, signs, phase, conjugation, dot and cross
-  products and tensor contraction are outside the wheels, exactly as the
-  record's Priority 5 says; `W2-03`'s *P, Q, S* ambiguity is untouched.
+* **The wheels are monomial laws only** — that limit stands. §13's `phasors`
+  module carries phase and conjugation beside them, and one sum at one
+  frequency, so `W2-03`'s *P, Q, S* is answered there and not by a wheel.
+  Sums of different quantities, dot and cross products and tensor contraction
+  are still outside both.
 * Dimensional consistency is not physical truth, and derivability is relative
   to the declared axioms: the surface refuses what the axioms do not reach.
 * The RF and delta-sigma models are idealised, as the record states of its
@@ -350,10 +352,17 @@ traces the item does not ship, so it stays blocked.
 `GaussQ` (rms magnitude convention, `e^{+j omega t}`, so `S = V I*`), the typed
 operators `conjugate`, `magnitude_squared` and `sum` at one frequency, and the
 complex power `S = P + jQ` with `P` in watt and `Q` in volt-ampere reactive. A
-`phasor` frame in `speak` reads *what is the active power of 10 V rms across 2
-oj …* and *what is the complex power of … by an eighth of a cycle out of phase*.
-The phase is read in quarter turns, because the tree holds no irrational
-angle; `smith.quarter_turns_of_wavelengths`'s rule is the pattern.
+`phasor` frame in `speak` reads *what is the active power of 10 V rms across an
+impedance of 2 + 2j ohm* and *what is the reactive power of 10 V rms and 2 A
+rms at a quarter of a cycle lagging*. The phase is read in quarter turns,
+because the tree holds no irrational angle;
+`smith.quarter_turns_of_wavelengths`'s rule is the pattern.
+
+*Amended 13 December 2026, before the frame was run.* The example declared here
+first said *by an eighth of a cycle out of phase*. That is 45 degrees -- half a
+quarter turn -- so it has no exact cosine and is the first thing the frame must
+refuse. The declared set keeps it as its first refusal (`q-ref-phase`) and asks
+the answerable questions at a quarter, a half and a whole cycle.
 
 **The marks, declared before any of it is measured.**
 
@@ -381,3 +390,61 @@ phase of `MASTER_PLAN.md`. No corpus check, census, pinned take or sign-off
 gate is needed, so the owner's hold is not touched. The Lean statements
 (`S = P + jQ`, `|S|^2 = P^2 + Q^2`) are written and checked statically; the
 build is the owner's, as §8 says.
+
+## 13. AC power, exact — the round taken (13 December 2026)
+
+**What was built.** `engineering/phasors.py`: a phasor `|X| e^(j k pi/2)` that
+is a Gaussian rational because its angle is a whole number of quarter turns;
+the typed operators `conjugate`, `magnitude_squared` and `sum_phasors` (one
+frequency); `complex_power` `S = V I*` under `e^(+j omega t)` with rms
+magnitudes; `power_of_impedance` `S = |V|^2 / Z*` as the second route; and
+`components` and `apparent` for `P`, `Q` and `|S|`. A phase that is not a whole
+quarter turn is refused `PHASE_NOT_QUARTER_TURN` with the count it would need;
+a decimal phase is refused `PHASE_NOT_EXACT` before conversion (D7). The
+`phasor` frame reads
+
+| asked | answered |
+|---|---|
+| *the active power of 10 volts rms across an impedance of 2 + 2j ohm* | `P = 25 W` |
+| *the reactive power of 10 volts rms across an impedance of 2 - 2j ohm* | `Q = -25 var` |
+| *the apparent power of 10 volts rms across an impedance of 3 + 4j ohm* | the magnitude is `20 VA` |
+| *the apparent power of 10 volts rms across an impedance of 1 + 1j ohm* | the magnitude is `(5000)^(1/2) VA` |
+| *the reactive power of 10 volts rms and 2 amps rms at a quarter of a cycle lagging* | `Q = 20 var` |
+| *the same, leading* | `Q = -20 var` |
+| *an eighth of a cycle lagging* | **refused** `PHASE_NOT_QUARTER_TURN` (half a quarter turn) |
+| *0.25 of a cycle lagging* | **refused** `PHASE_NOT_EXACT` |
+| *a quarter of a cycle out of phase* (no direction) | **refused** ambiguous: the sign of `Q` follows it |
+
+**Measured.** `phasors.phasor_report()`: **17 / 17** checks — the four quarter
+turns, the power triangle `|S|^2 = P^2 + Q^2` at each, the 3-4-5 triangle, the
+radical, both routes, the zero-phase degeneracy, the conjugate, the sum, the
+other convention, and the three refusals by name. The declared set
+(`PHASORS`, 12 questions, committed alone in `d6d56952` before the frame
+existed) scores on its first run **10 correct, 2 correct refusals, 0 wrong**,
+against **0 answered, 12 refused** for the same 12 questions on the surface
+without the frame. `tests/test_engineering.py`: **56 passed**, 12 of them new.
+
+**The marks, one by one.**
+
+| mark | verdict | what was seen |
+|---|---|---|
+| P1 exact identities | **met** | the four phases, the triangle, the radical: 17 / 17 |
+| P2 `W2-03` closed | **met** | active, reactive and apparent answered where all three refused before |
+| P3 no float | **met** | both names raised, by the module and through the words |
+| P4 nothing else moves | **met** | the frame reads 0 of 374; 63 stay 53 / 10 / 0; the line's set 9 / 3 / 0 |
+| P5 declared, then run | **met** | the set was committed alone first; this is its first run |
+| P6 zero-phase control | **met** | `P = V I` at zero phase: 10 V across 2 ohm is 50 W by both routes |
+| P7 convention | **met in part** | the convention is stated in every answer and `other_convention` is the exact conjugate; a phase with no direction refuses as ambiguous. The frame reads **no** question that names the other convention — a grammar this round did not pay for |
+
+**Not claimed.** Two frequencies never add (`sum_phasors` is one frequency);
+no harmonic, no transient, no waveform: the rms magnitudes are given, not
+derived. The impedance route is ideal lumped. The seven marks are this
+round's own declarations, written last round by the same author, so they are
+weaker evidence than the 63 §7 reports. The two Lean statements §12's cost
+line promised (`S = P + jQ`, `|S|^2 = P^2 + Q^2`) were **not written**: the
+Smith section of `EngineeringWheels.lean` is where they belong, the build is
+the owner's, and an unbuilt statement is worth less than a named gap.
+
+**Next.** The lossy line (§11), and the same typed operators over the other
+wheels — the apparent power of a mechanical drive, say — which needs a
+declared correspondence before it can be exact.

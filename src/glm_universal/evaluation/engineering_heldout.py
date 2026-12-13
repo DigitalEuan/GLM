@@ -304,8 +304,10 @@ PHASORS: Tuple[EngQuestion, ...] = (
 )
 
 #: :data:`PHASORS` on its first run, frozen here after that run -- see the
-#: study's §13 for the reading.  ``None`` until the frame is run.
-PHASORS_FIRST_RUN: Optional[Dict[str, int]] = None
+#: study's §13 for the reading.  10 answered, 2 correct refusals, 0 wrong;
+#: the same 12 on the surface without the ``phasor`` frame: 0 answered.
+PHASORS_FIRST_RUN: Dict[str, int] = {
+    "correct": 10, "wrong": 0, "refused": 0, "correct-refusal": 2}
 
 ALL_SETS: Dict[str, Tuple[EngQuestion, ...]] = {
     "wheels": WHEELS, "checks": CHECKS, "smith": SMITH, "analogy": ANALOGY,

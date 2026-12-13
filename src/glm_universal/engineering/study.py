@@ -27,9 +27,9 @@ consumer can compare evidence without re-deriving what it means.
 Everything is recomputed on each call -- about two seconds -- so there is no
 cache to go stale.  Exact and float-free.
 
-*Last altered 13 December 2026 (Phase 236): the ``line`` frame's own question
-set, :func:`glm_universal.engineering.speak.line_surface`, is carried in the
-report as ``line_language`` and given its faculty.*
+*Last altered 13 December 2026 (Phase 237: the phasor producer -- its 17
+checks, and the declared AC-power set scored against the surface without the
+frame as well as with it.*
 """
 
 from __future__ import annotations
@@ -37,19 +37,19 @@ from __future__ import annotations
 import json
 from typing import Dict, List
 
-from . import analogy, delta_sigma, smith, speak, wheels
+from . import analogy, delta_sigma, phasors, smith, speak, wheels
 from .. import integrity
 from ..evaluation import engineering_heldout as held
 
 __all__ = ["interference", "language_report", "engineering_report",
-           "evidence_envelopes",
+           "evidence_envelopes", "phasor_language_report",
            "FACULTY_OF_FRAME"]
 
 #: D15: what a right answer from each frame is worth.
 FACULTY_OF_FRAME: Dict[str, str] = {
     "derive": "derive", "wheel": "derive", "check": "derive",
-    "smith": "derive", "line": "derive", "resonance": "derive",
-    "delta-sigma": "derive",
+    "smith": "derive", "line": "derive", "phasor": "derive",
+    "resonance": "derive", "delta-sigma": "derive",
     "analogy": "derive or address (translation derives; a counterpart "
                "is read off a declared dictionary)",
 }
@@ -98,6 +98,29 @@ def language_report() -> Dict[str, object]:
             "interference": interference()}
 
 
+def phasor_language_report() -> Dict[str, object]:
+    """The declared AC-power set, asked through the surface.
+
+    ``before`` is the same 12 questions on the surface *without* the ``phasor``
+    frame -- the measure of what this round added, not a memory of it.
+    """
+    without = tuple((n, f) for n, f in speak.FRAMES if n != "phasor")
+    counts = {"correct": 0, "wrong": 0, "refused": 0, "correct-refusal": 0}
+    wrong: List[str] = []
+    before = {"answered": 0, "refused": 0}
+    for q in held.PHASORS:
+        verdict, got, reason = speak.answer(q.question)
+        ok = verdict == "answered"
+        score = held.score_engineering(q, ok, got.text if ok else reason)
+        counts[score] += 1
+        if score == "wrong":
+            wrong.append(q.key)
+        was, _, _ = speak.answer(q.question, without)
+        before["answered" if was == "answered" else "refused"] += 1
+    return {"questions": len(held.PHASORS), "counts": counts, "wrong": wrong,
+            "before": before, "first_run": held.PHASORS_FIRST_RUN}
+
+
 def engineering_report() -> Dict[str, object]:
     ds = delta_sigma.delta_sigma_report()
     sr = smith.smith_report()
@@ -116,6 +139,8 @@ def engineering_report() -> Dict[str, object]:
                             ds["second_order_peak_state"]},
         "language": language_report(),
         "line_language": speak.line_surface(),
+        "phasors": phasors.phasor_report(),
+        "phasor_language": phasor_language_report(),
     }
 
 

@@ -1,5 +1,34 @@
 # Whiteboard — the round in progress
 
+## No round in flight — AC power, exact (13 December 2026)
+
+**The line.** Review Phase 236 with fresh eyes, simplify what it does not need,
+then take the round §12 declared: typed phasor operators.
+
+**The review.** `Refusal.reason` was never read; `twelfth` and `sixteenth` read
+no question; the unit check was written three times. All three went, and the
+unit check is `_grounded_unit` now. 44 tests passed.
+
+**Declared, then run.** The 12 AC-power questions were committed alone in
+`d6d56952`, before the frame existed.
+
+**What was built.** `engineering/phasors.py` and the `phasor` frame: exact
+`S = V I*` at a phase that is a whole number of quarter turns — active power in
+watt, reactive in var, apparent in VA, exact or a closed radical. 10 V across
+2 + 2j ohm gives `25 + 25j VA`; a quarter cycle lagging gives `Q = 20 var`, and
+leading `Q = -20 var`.
+
+**Measured.** **17 / 17** checks; the declared set **10 correct, 2 correct
+refusals, 0 wrong**, against **0 answered** on the surface without the frame;
+`test_engineering.py` **56 passed**. Six of the seven marks met, P7 in part.
+
+**Not done.** No lossy line; the two Lean statements are not written. No corpus
+check, census, pinned take or sign-off gate ran: they are held.
+
+Resume from `ENGINEERING_LANGUAGE_STUDY.md` §13.
+
+*Last altered 13 December 2026 (Phase 237).*
+
 ## No round in flight — the line in words, and the next round declared (13 December 2026)
 
 **The line.** Give the lossless line words, so it can be asked and refused by

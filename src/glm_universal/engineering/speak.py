@@ -1,9 +1,12 @@
 """``glm_universal.engineering.speak`` -- asking the GLM in engineering terms.
 
-*Last altered 13 December 2026 (Phase 236): the ``line`` frame -- the lossless
-line of :mod:`glm_universal.engineering.smith` asked in words, with its two
-refusals carried by the names ``smith`` declares, and its own question set
-(:data:`LINE_QUESTIONS`) scored by :func:`line_surface`.  Earlier: 31 October
+*Last altered 13 December 2026 (Phase 237): the ``phasor`` frame -- exact AC
+power from an impedance or from a stated phase, with ``PHASE_NOT_QUARTER_TURN``
+and ``PHASE_NOT_EXACT`` carried by name, and :func:`answer` taking the frame
+tuple it reads, so a measurement can ask the surface as it was without one
+frame.  Phase 236: the ``line`` frame, its two refusals carried by the names
+``smith`` declares, and its question set (:data:`LINE_QUESTIONS`) scored by
+:func:`line_surface`.  Earlier: 31 October
 2026 (repository check) restored the ``domains`` frame as the first of the
 frames -- the frame of the domain wheels and of Phase 170's declared contexts
 (*across domains where ...*), which the engineering surface read before the
@@ -15,7 +18,7 @@ evaluation question does.*
 
 The surface
 -----------
-Ten frames read an engineering question into one of the exact operations
+Eleven frames read an engineering question into one of the exact operations
 of this package, and each either answers with the working shown or refuses
 with the reason.  A refusal a frame takes from a module's own named refusal
 (such as ``smith.LINE_REFUSALS``) carries that name first in its reason, so a
@@ -45,6 +48,11 @@ caller can count it rather than read a sentence:
                 wavelength* -- the lossless line's reference-plane rotation,
                 exact at a whole number of quarter turns and refused by name
                 (``LINE_NOT_QUARTER_TURN``, ``LINE_NOT_EXACT``) otherwise;
+``phasor``      *what is the active power of 10 volts rms across an
+                impedance of 2 + 2j ohm* -- exact complex power, `P`, `Q` and
+                `|S|`, with the phase stated in quarter turns of a cycle and
+                refused by name (``PHASE_NOT_QUARTER_TURN``,
+                ``PHASE_NOT_EXACT``) otherwise;
 ``analogy``     the counterpart of a quantity, or a whole formula translated,
                 under a *named* analogy -- unnamed and disagreeing is refused;
 ``resonance``   resonant angular frequency, quality factor and damping ratio
@@ -73,6 +81,7 @@ from typing import Dict, List, Mapping, Optional, Tuple
 
 from . import analogy as an
 from . import delta_sigma as ds
+from . import phasors as ph
 from . import smith as sm
 from . import union as un
 from . import wheels as wh
@@ -485,8 +494,13 @@ def _turns(phrase: str) -> int:
         raise Refusal(f"{exc.reason}: {exc}") from exc
 
 
+#: The one-letter unit words a question may use beside the full ones.
+_UNIT_ALIASES = {"v": "volt", "a": "amp"}
+
+
 def _grounded_unit(word: str, quantity: str) -> None:
     """Refuse ``word`` unless the register reads it as ``quantity``."""
+    word = _UNIT_ALIASES.get(word, word)
     if word not in UNIT_QUANTITY:
         raise Refusal(f"the unit {word!r} is not one the RF frame grounds")
     if not _same_dimension(UNIT_QUANTITY[word], quantity):
@@ -626,6 +640,110 @@ def line_surface() -> Dict[str, object]:
     return {"questions": len(LINE_QUESTIONS), "correct": correct,
             "refused_by_name": refused, "wrong": len(wrong),
             "wrong_questions": wrong}
+
+
+# ---------------------------------------------------------------------------
+# frame: AC power (phasors)
+# ---------------------------------------------------------------------------
+
+_PHASOR_LOAD = re.compile(
+    rf"^what is the (?P<what>active|reactive|apparent|complex) power of "
+    rf"(?P<v>{_NUM}) (?P<vunit>volts?|v) rms across an? impedance of "
+    rf"(?P<z>{_CPLX}) (?P<zunit>ohms?)$")
+
+_PHASOR_MAG = re.compile(
+    rf"^what is the (?P<what>active|reactive|apparent|complex) power of "
+    rf"(?P<v>{_NUM}) (?P<vunit>volts?|v) rms and (?P<i>{_NUM}) "
+    rf"(?P<iunit>amps?|a) rms (?P<phase>.+)$")
+
+
+def _phase_of(phrase: str) -> int:
+    """The quarter turns a phase phrase states: ``+`` lagging, ``-`` leading.
+
+    A phase with no direction is refused as ambiguous, because the sign of the
+    reactive power follows it and the surface will not choose.  A decimal is
+    refused by name before it is converted (D7), and a fraction of a cycle
+    that is not a quarter turn is refused by name by ``phasors``.
+    """
+    p = re.sub(r"\s+", " ", phrase.strip())
+    p = re.sub(r"\s+out of phase$", "", p).strip()
+    if p in ("in phase", "in step"):
+        return 0
+    direction = 0
+    if p.endswith(" lagging"):
+        direction, p = 1, p[:-len(" lagging")]
+    elif p.endswith(" leading"):
+        direction, p = -1, p[:-len(" leading")]
+    p = re.sub(r"^(?:at|by) ", "", p).strip()
+    cycles = _fraction_of(p, "cycle", "PHASE_NOT_EXACT")
+    if direction == 0:
+        raise Refusal("ambiguous: the phase has no direction -- say lagging, "
+                      "leading or in phase, because the sign of the reactive "
+                      "power follows it")
+    try:
+        return direction * ph.quarter_turns_of_cycles(cycles)
+    except ph.PhaseRefusal as exc:
+        raise Refusal(f"{exc.reason}: {exc}") from exc
+
+
+def _power_answer(what: str, s: sm.GaussQ, basis: str) -> EngAnswer:
+    """One power question answered, with every part of the triangle shown."""
+    p, q = ph.components(s)
+    _mag, shown = ph.apparent(s)
+    parts = {"complex": f"S = {s.render()} VA", "active": f"P = {p} W",
+             "reactive": f"Q = {q} var", "apparent": f"|S| = {shown} VA"}
+    others = ", ".join(v for k, v in parts.items() if k != what)
+    return EngAnswer(
+        "phasor",
+        f"{parts[what]}  ({basis}; {others}; S = V I* under e^(+j omega t), "
+        f"rms magnitudes)",
+        "derive",
+        (basis, f"S = V I* = {s.render()} VA", f"P = {p} W, Q = {q} var",
+         f"|S| = {shown} VA"),
+        {"complex_power": s.render(), "active_power": f"{p}",
+         "reactive_power": f"{q}", "apparent_power": shown})
+
+
+def frame_phasor(t: str) -> Optional[EngAnswer]:
+    """*what is the active power of 10 volts rms across an impedance of 2 + 2j
+    ohm* -- exact AC power, by an impedance or by a stated phase.
+
+    Two exact routes: ``S = |V|^2 / Z*`` from an impedance, and ``S = V I*``
+    from an rms current whose phase is a whole number of quarter turns of a
+    cycle behind or ahead of the voltage.  ``P`` is the active power in watt,
+    ``Q`` the reactive power in var, and ``|S|`` the apparent power in VA --
+    exact where it is rational and a closed radical otherwise.
+
+    *Last altered 13 December 2026 (Phase 237).*
+    """
+    m = _PHASOR_LOAD.match(t)
+    if m:
+        _grounded_unit(m.group("vunit"), "voltage")
+        _grounded_unit(m.group("zunit"), "impedance")
+        v = _frac(m.group("v"))
+        if v < 0:
+            raise Refusal("an rms magnitude is not negative")
+        z = _parse_complex(m.group("z"))
+        try:
+            s = ph.power_of_impedance(v, z)
+        except ZeroDivisionError as exc:
+            raise Refusal(f"{exc}: no power reaches a zero impedance")
+        return _power_answer(m.group("what"), s,
+                             f"V = {v} V rms across Z = {z.render()} ohm")
+    m = _PHASOR_MAG.match(t)
+    if not m:
+        return None
+    _grounded_unit(m.group("vunit"), "voltage")
+    _grounded_unit(m.group("iunit"), "current")
+    v, i = _frac(m.group("v")), _frac(m.group("i"))
+    if v < 0 or i < 0:
+        raise Refusal("an rms magnitude is not negative")
+    turns = _phase_of(m.group("phase"))
+    s = ph.complex_power(ph.phasor(v, 0), ph.phasor(i, -turns))
+    return _power_answer(
+        m.group("what"), s,
+        f"V = {v} V rms, I = {i} A rms {turns} quarter turns "
+        f"{'leading' if turns < 0 else 'lagging'} the voltage")
 
 
 # ---------------------------------------------------------------------------
@@ -860,16 +978,21 @@ FRAMES = (("domains", frame_domains),
           ("union", frame_union), ("derive", frame_derive),
           ("wheel", frame_wheel),
           ("check", frame_check), ("smith", frame_smith),
-          ("line", frame_line),
+          ("line", frame_line), ("phasor", frame_phasor),
           ("analogy", frame_analogy), ("resonance", frame_resonance),
           ("delta-sigma", frame_delta_sigma))
 
 
-def answer(text: str) -> Tuple[str, Optional[EngAnswer], str]:
+def answer(text: str, frames=None) -> Tuple[str, Optional[EngAnswer], str]:
     """``(verdict, answer, reason)``: verdict is ``answered``, ``refused``
-    (a frame read it and declined) or ``unread`` (no frame read it)."""
+    (a frame read it and declined) or ``unread`` (no frame read it).
+
+    ``frames`` defaults to :data:`FRAMES`; a caller may pass a shorter tuple,
+    which is how a measurement asks the surface as it was before one frame
+    existed.
+    """
     t = _clean(text)
-    for _, frame in FRAMES:
+    for _, frame in (FRAMES if frames is None else frames):
         try:
             got = frame(t)
         except Refusal as exc:

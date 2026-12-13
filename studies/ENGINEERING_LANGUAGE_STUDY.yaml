@@ -17,6 +17,7 @@ faculty: unknown
 file_refs:
   code:
   - engineering/delta_sigma.py
+  - engineering/phasors.py
   - engineering/smith.py
   - engineering/speak.py
   - engineering/study.py
@@ -27,8 +28,7 @@ file_refs:
   - EngineeringWheels
   lean_held: []
   lean_missing: []
-  missing:
-  - engineering/phasors.py
+  missing: []
   prose: ENGINEERING_LANGUAGE_STUDY.md
   test:
   - test_engineering.py
@@ -95,6 +95,8 @@ sections:
   heading: 11. Next
 - anchor: 12-the-next-round-declared-13-december-2026
   heading: 12. The next round, declared (13 December 2026)
+- anchor: 13-ac-power-exact-the-round-taken-13-december-2026
+  heading: 13. AC power, exact — the round taken (13 December 2026)
 status: closed
 successors: []
 superseded_by: ''

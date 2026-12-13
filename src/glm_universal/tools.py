@@ -15,6 +15,8 @@ here, one module above the core, next to :mod:`glm_universal.figures`.
     PYTHONPATH=src python3 -m glm_universal.tools directives
     PYTHONPATH=src python3 -m glm_universal.tools signoff
 
+*Last altered 13 December 2026 (Phase 237: ``engineering`` prints the phasor checks and the declared AC-power set, before the frame and after it).*
+
 *Last altered 13 December 2026 (Phase 236: ``engineering`` prints the lossless line's words -- its question set answered, refused by name, and wrong).*
 
 *Last altered 13 December 2026 (Phase 233: ``layout`` -- the repository's five faces, every top-level entry with none, and the moves the map declares, `GLM_REPOSITORY_MAP.md`).*
@@ -4351,6 +4353,10 @@ def _engineering(args) -> int:
     print(f"line in words     {line['correct']} of {line['questions']} "
           f"answered, {line['refused_by_name']} refused by name, "
           f"{line['wrong']} wrong")
+    ph, pl = report["phasors"], report["phasor_language"]
+    print(f"phasors           {ph['passed']}/{ph['checks']} checks")
+    print(f"                  AC questions {pl['counts']} of "
+          f"{pl['questions']} (before the frame: {pl['before']})")
     return 0
 
 

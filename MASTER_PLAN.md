@@ -187,6 +187,56 @@ as everything else: only the open phase is state.
 
 ---
 
+## Phase 237 — AC power, exact, and the phase refused by name
+
+**The line.** §12 of the engineering study declared the round: typed phasor
+operators, so the surface can reason with phase where the wheel refuses. The
+same round reviewed Phase 236 first.
+
+**The review.** One field, two words and one duplicated check went.
+`Refusal.reason` was never read, because the name already leads the message;
+`twelfth` and `sixteenth` read no question; and the unit check is now
+`_grounded_unit`, one message for the reference, the load, the line and the
+phasor. 44 tests passed on the simplification.
+
+**Declared, then run.** `evaluation/engineering_heldout.PHASORS` — 12 AC-power
+questions with labels from textbook AC theory — was committed **alone** in
+`d6d56952` before the frame existed, and is left out of `ALL_SETS` so the 63
+keep their pre-registration.
+
+**What was built.** `engineering/phasors.py`: a phasor whose angle is a whole
+number of quarter turns, so it is a Gaussian rational; `conjugate`,
+`magnitude_squared`, `sum_phasors` at one frequency; `complex_power`
+`S = V I*` under `e^(+j omega t)` with rms magnitudes; `power_of_impedance`
+`S = |V|^2 / Z*` as the second route; `components` and `apparent`. The `phasor`
+frame reads *what is the active power of 10 volts rms across an impedance of
+2 + 2j ohm* and *… at a quarter of a cycle lagging*. A phase off a quarter turn
+is refused `PHASE_NOT_QUARTER_TURN` with the count it would need — an eighth of
+a cycle asks for `1/2` — and a decimal phase `PHASE_NOT_EXACT` before conversion
+(D7). A phase with no lag or lead is refused as ambiguous, because the sign of
+the reactive power follows it.
+
+**Measured.** `phasors.phasor_report()`: **17 / 17** checks. The declared set on
+its first run: **10 correct, 2 correct refusals, 0 wrong**, against **0
+answered, 12 refused** for the same questions on the surface without the
+frame. The 63 stay **53 / 10 / 0**, the line's set **9 / 3 / 0**, and the frame
+reads none of the 374 questions the machine already answers.
+`tests/test_engineering.py`: **56 passed**, 12 of them new.
+
+**The seven marks.** Six met and one met in part: P7's convention is stated in
+every answer and `other_convention` is its exact conjugate, but the frame reads
+no question that names the other convention. §12's example that said *an eighth
+of a cycle* was amended before the run — an eighth is 45 degrees, which is the
+first refusal — and §9's stated limit (monomial laws only) now names the one
+thing that closed and the things that did not.
+
+**Not done.** No lossy line; the two Lean statements §12 promised are not
+written (an unbuilt statement is worth less than a named gap). No corpus check,
+census, pinned take or sign-off gate ran: they are held (§0 of `AGENTS.md`).
+
+**Recorded.** `studies/ENGINEERING_LANGUAGE_STUDY.md` §§12–13, the engineering
+row of [`SYSTEM.md`](SYSTEM.md), and [`WHITEBOARD.md`](WHITEBOARD.md).
+
 ## Phase 236 — the line asked in words, and the next round declared
 
 **The line.** Phase 235 built the rotation and left it wordless. This round
