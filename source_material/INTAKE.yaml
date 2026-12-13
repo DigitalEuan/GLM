@@ -7581,30 +7581,21 @@ items:
   stage: study_drafted
   studies:
   - RGB_STUDY
-  last_action: '12 December 2026: U4 is re-taken (RGB_STUDY §18) -- the whole evaluation run passed
-    240 of 245, the four errors were timeouts under load and pass alone, one pin was stale (report-capabilities
-    asked for 33 probes where the report gives 36 since the vision probes of 9 December 2026, now
-    36), so every case passes and R4 is amended rather than met because the address answer changed
-    on purpose. Earlier: R3 is taken and met (RGB_STUDY §17) -- the item''s reversible read perspective
-    on the corpus''s own address stream, 6,316,267 elements: both views invert exactly, both split
-    at the same seven positions, every checkpoint''s counts add, and the delta view LOSES (3,050,461
-    hits of 5,526,734 against the absolute view''s 3,654,943; 11,170,124 bytes against 9,961,160)
-    because a delta between two different words scatters across the 9,692 points. Earlier: the item''s
-    audio and puzzle paths ran on real files from its own scripts -- step 42 exit 0 with 14 of 14
-    views exact and 14 of 14 rejections, step 41 exit 0 with both mappings inverting, on a real 48
-    kHz stereo PCM16 WAV (7,442,284 bytes); the delta view recalls more (73,725 against 69,473 of
-    75,000 at checkpoint 7/8) and costs less (746,944 against 1,315,936 bytes). The puzzle table the
-    item wants is the elf item''s puzzles.csv (columns starting_values and targets), where both mappings
-    invert and the perspective reads nothing, because a row of about 36 values leaves about four transitions
-    per block. Earlier: the item''s own deployment pipeline ran on a real 256x256 JPEG from its own
-    scripts and passed all seven of its own checks (exact round-trip, relation-record equality, rank
-    frontier, record count, production variant, tuple cache, reference count; 0 mismatches; 11,172
-    of 11,172 RGB queries certified; promoted 89.9 s against reference 94.8 s, 435,148 KiB peak).
-    Earlier: the first use taken on the machine''s own 4,096 codewords (`tools rgb-space --write`):
-    all 16,777,216 addresses round-trip, 4,096 words are 12,288 bytes and replay digest-equal, 64
-    of 64 certificates are tie-complete with 0 mismatches, and the RGB-nearest neighbours of 3,372
-    of 4,096 codewords sit at the code''s least Hamming weight of 8 against 281 of 4,096 for a structureless
-    control; studies/RGB_STUDY.md §8, U1-U3 met, U4 not taken'
+  glm_use:
+    command: .venv/bin/python src/GLM.py -q "what is the rgb space"
+    date: 13 December 2026
+    shows: 'the question reaches the RGB space through the toolbox: 3/3 taken marks met (U4 not taken),
+      64 of 64 frontiers certified tie-complete, RGB-nearest at Hamming 8 on 3372 of 4096 against
+      the control 281 of 4096'
+    status: pass
+    output: 'ANSWER  rgb space: marks 3/3 taken are met, U4 not taken (the corpus is not re-asked);
+      16777216 addresses, identity True, 4096 values in 12288 bytes, replay True; 64 frontier queries,
+      0 mismatches, 64 of 64 certified tie-complete; RGB-nearest sets all at Hamming 8 on 3372 of
+      4096, the control 281 of 4096 [read as `tool rgb space`]'
+  last_action: '13 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "what is the rgb space"
+    -- the question reaches the RGB space through the toolbox: 3/3 taken marks met (U4 not taken),
+    64 of 64 frontiers certified tie-complete, RGB-nearest at Hamming 8 on 3372 of 4096 against the
+    control 281 of 4096'
   next_step: 'the item''s own tested stage (U4) is the open one: the address answer changed shape
     again (12 December 2026, RGB_STUDY §16), so the pinned answer set must be re-taken against it,
     and the owner''s note that a file named submission.csv may belong to the elf study means the squares

@@ -1,5 +1,33 @@
 # Whiteboard — the round in progress
 
+## No round in flight — an intake item run through the machine (13 December 2026, Phase 249)
+
+**The line.** `a136ce18` was pushed. Then the first open intake record with no
+`glm_use` was taken, run through the GLM and recorded, and the owner's note --
+an item must bring the machine an ability or a scope -- was made a count a test
+holds.
+
+**What was taken.** `rgb_study`. Its space on the machine's own 4,096 codewords
+is now reachable by a question: `tool rgb space`, one English opening, the
+marks before the figures.
+
+**Measured through `GLM.py`.** `what is the rgb space` answers
+`SURFACE toolbox (phrased, after the planner refused)`: 16,777,216 addresses,
+identity True, 4,096 values in 12,288 bytes; 64 frontier queries, 0 mismatches,
+64 of 64 `certified_tie_complete`; RGB-nearest at Hamming 8 on 3,372 of 4,096,
+the control 281 of 4,096; marks 3/3 taken met, U4 not taken. `intake use`
+recorded it as a pass, and the wiring census reads 229 of 288 reached, 59
+declared, nothing undeclared or stale.
+
+**The count.** `constants.INTAKE_NEVER_RUN` is 8 (from 9);
+`tests/test_intake_census.py` fails when it grows or falls without the pin, and
+`brief` prints it every round beside the intake stages. No held check ran.
+
+Resume with `GLM.py -q "what is the rgb space"`, or with the next item the
+counted backlog names (`wobble`, `leechlean`, `spatial_arithmetic_study`, ...).
+
+*Last altered 13 December 2026 (Phase 249).*
+
 ## No round in flight — W6 settled at the cause (13 December 2026, Phase 248)
 
 **The line.** `6c1b2d05` was pushed. Then W6, red before Phase 247, was settled.

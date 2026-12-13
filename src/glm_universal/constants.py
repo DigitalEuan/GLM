@@ -144,6 +144,7 @@ __all__ = [
     "SOURCE_TODO_DIR",
     "SOURCE_DONE_DIR",
     "INTAKE_LEDGER",
+    "INTAKE_NEVER_RUN",
     "WHEELS_DIR",
     "lean_file",
     "LEAN_SUFFIX",
@@ -498,6 +499,18 @@ REPOSITORY_MAP_DOCUMENT: Path = REPOSITORY_ROOT / "GLM_REPOSITORY_MAP.md"
 WORK_STAGES: Tuple[str, ...] = (
     "ready", "ongoing", "blocked-owner", "parked", "measured", "done",
 )
+
+#: How many open intake records have never been run through the GLM -- no
+#: ``glm_use`` record, so nothing says the machine was run on them.  The
+#: owner's note (10 December 2026) is that an item is taken in order to be
+#: checked and to bring the machine an ability or a scope, not to keep a
+#: list moving; this figure is the backlog of items that breaks that rule.
+#: ``tests/test_intake_census.py`` holds it: growing it fails, and so does
+#: clearing one without lowering it, so a round that runs an item records
+#: the clear in the same edit.  Eight on 13 December 2026, after
+#: ``rgb_study`` was run through the GLM (`reasoning/intake_census.py`).
+#: (Added 13 December 2026, Phase 249.)
+INTAKE_NEVER_RUN: int = 8
 
 #: The workspace virtual environment's interpreter, when one has been made.
 VENV_PYTHON: Path = REPOSITORY_ROOT / ".venv" / "bin" / "python"

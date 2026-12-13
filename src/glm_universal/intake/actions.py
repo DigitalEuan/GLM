@@ -1,6 +1,9 @@
 """``glm_universal.intake.actions`` -- what the intake commands do.
 
 *Created 31 October 2026 (repository check; directive D22).*
+*Last altered 13 December 2026 (Phase 249): `status_rows` says whether the
+machine was ever run on a record (`glm_use`), so `brief` can count the open
+items it was not run on and the pinned figure holds the count.*
 *Last altered 13 December 2026 (the `hidden_memory` round): ``record_gain`` --
 the command that writes a record's ``glm_gain`` (gives, reaches, shows), where
 until now the field was written by hand or not at all.*
@@ -210,6 +213,10 @@ def status_rows(data: Optional[Mapping[str, Any]] = None,
             "next_step": str(rec.get("next_step") or "").strip(),
             "local_only": bool(rec.get("local_only")),
             "lean_owed": bool(rec.get(LEAN_OWED_FIELD)),
+            #  13 December 2026 (Phase 249): whether the machine was ever run
+            #  on the item.  `brief` counts the ones it was not, and
+            #  `reasoning.intake_census` pins the count (D21: one reading).
+            "glm_use": bool(rec.get(GLM_USE_FIELD)),
         })
     order = {"ToDo": 0, "done": 1}
     rows.sort(key=lambda r: (order.get(r["folder"], 2), stage_index(r["stage"])

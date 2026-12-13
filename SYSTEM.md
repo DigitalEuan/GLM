@@ -1930,11 +1930,18 @@ PYTHONPATH=src python3 -m glm_universal.tools nowmoment-ladder  # the ladder's r
 PYTHONPATH=src python3 -m glm_universal.tools ghost-census      # the NOISE=0 census, marks first (6 s)
 PYTHONPATH=src python3 -m glm_universal.tools ubp-lexicon       # the two UBP tables, folded
 PYTHONPATH=src python3 src/GLM.py -q "what is the nowmoment ladder"  # the same, as a question
+PYTHONPATH=src python3 src/GLM.py -q "what is the rgb space"   # the RGB space, marks first
 ```
 
 ---
 
-*Last altered 13 December 2026 (Phase 248: the openings' paragraph above --
+*Last altered 13 December 2026 (Phase 249: the `what is the rgb space` question
+above, which reaches the supplied RGB study's space through `tool rgb space` --
+3/3 taken marks met, U4 not taken, 64 of 64 frontiers certified tie-complete;
+the census now reads 229 of 288 reasoning modules reached and 59 declared; and
+`brief` prints the intake items no `glm_use` reaches, a count pinned in
+`constants.INTAKE_NEVER_RUN` and held by `tests/test_intake_census.py`.
+Phase 248: the openings' paragraph above --
 W6 measures that no declared verdict moves when `TOOL_PHRASES` is switched off,
 0 of 461, where it used to forbid a match; `is pi below 4` is answered only
 through the `compare` opening.  Phase 247: the `-q` question above, which

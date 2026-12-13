@@ -38,6 +38,10 @@ import of the corpus package now reaches them by the census's rule -- see
 Last altered 10 December 2026 (the roadmap round, P2's dashboard: `tool
  dashboard`, safety and coverage reported apart over the seven scored sets --
  the answer to the item's "a dashboard that reports the two apart").
+Last altered 13 December 2026 (Phase 249: `tool rgb space`, the supplied RGB
+ study's space on the machine's own 4,096 codewords, marks first -- `rgb_space`
+ was measurement-only and is reached by a question now, so its declaration in
+ :data:`MEASUREMENT_ONLY` is gone).
 Last altered 13 December 2026 (the three supplied readings reached by a
 question: `tool nowmoment ladder`, `tool ghost census` and `tool ubp
 lexicon`, each with its marks declared before its figures; the two reasoning
@@ -2122,8 +2126,6 @@ MEASUREMENT_ONLY: Mapping[str, str] = {
     "read_perspective": "one declared read perspective on the corpus's "
                         "address stream (RGB_STUDY §17), run by `tools "
                         "read-perspective`",
-    "rgb_space": "the RGB space on the GLM's own 24-bit objects "
-                 "(RGB_STUDY §9), run by `tools rgb-space`",
     "word_certificate_study": "every word of the address book certified "
                               "(RGB_STUDY §13), run by `tools "
                               "word-certificate`",
@@ -2756,6 +2758,45 @@ def _ubp_lexicon(arg: str) -> ToolResult:
     return ToolResult(True, text, figures)
 
 
+def _rgb_space(arg: str) -> ToolResult:
+    """``tool rgb space`` -- the supplied RGB study's space, marks first.
+
+    The marks are the study's (``RGB_STUDY`` §9); U4 is not taken, because
+    the corpus is not re-asked, and the answer says so rather than claiming
+    it.  The take is read from its stored record
+    (``reasoning/_data/rgb_space.json``); ``tools rgb-space --write``
+    re-takes it, about a minute.  About 0.1 s.
+    """
+    from ..reasoning import rgb_space as rgb
+    report = rgb.rgb_space_report()
+    if not report.get("available"):
+        return ToolResult(False, report.get("reason",
+                                            "the take is not stored"), {})
+    marks = report["marks"]
+    taken = {m: v for m, v in marks.items() if m != "U4"}
+    met = sum(1 for value in taken.values() if value)
+    states = report["states"]
+    tie = states.get("certified_tie_complete", 0)
+    code, control = report["code"], report["control"]
+    text = (f"rgb space: marks {met}/{len(taken)} taken are met, U4 not "
+            f"taken (the corpus is not re-asked); "
+            f"{report['addresses']} addresses, identity "
+            f"{report['identity_holds']}, {report['values']} values in "
+            f"{report['stored_bytes']} bytes, replay "
+            f"{report['replay_holds']}; {report['queries']} frontier "
+            f"queries, {report['frontier_mismatches']} mismatches, {tie} of "
+            f"{report['queries']} certified tie-complete; RGB-nearest sets "
+            f"all at Hamming {code['least_weight']} on {code['agree']} of "
+            f"{code['values']}, the control {control['agree']} of "
+            f"{control['values']}")
+    figures = {key: report[key] for key in (
+        "addresses", "identity_holds", "values", "stored_bytes",
+        "replay_holds", "queries", "frontier_mismatches")}
+    figures["certified tie complete"] = tie
+    figures["marks met"] = f"{met}/{len(taken)} taken"
+    return ToolResult(True, text, figures)
+
+
 TOOLS: Tuple[Tool, ...] = (
     Tool("moonshine", "reasoning.moonshine", "graded dimensions of the "
          "moonshine module and the Leech bridge", "address",
@@ -3139,6 +3180,17 @@ TOOLS: Tuple[Tool, ...] = (
          "1,792 ids, and the grade's rank agreement against popcount",
          "address", (), "studies/UBP_LANG_KB_STUDY.md", _ubp_lexicon,
          takes="nothing: the fold is the two tables as supplied"),
+    # 13 December 2026 (Phase 249): the RGB study's space reached by a
+    # question.  Its module was measurement-only until this round -- `tools
+    # rgb-space` read it and no question did -- so the intake record for
+    # `rgb_study` could show no use; the declaration in MEASUREMENT_ONLY is
+    # gone with the reach.
+    Tool("rgb space", "reasoning.rgb_space", "the supplied RGB study's "
+         "space on the machine's own 4,096 codewords, marks first: "
+         "16,777,216 addresses, 64 certified frontiers, and the RGB order "
+         "read against the code's Hamming order", "address", (),
+         "studies/RGB_STUDY.md", _rgb_space,
+         takes="nothing: the take is on the machine's own codewords"),
 )
 
 
@@ -3295,6 +3347,8 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
      r"(?: of (?:the )?mog)?", "tool ghost census"),
     (r"(?:what is |what's |read |show |give me )?(?:the )?ubp lexicon",
      "tool ubp lexicon"),
+    (r"(?:what is |what's |read |show |give me )?(?:the )?rgb space",
+     "tool rgb space"),
 )
 
 

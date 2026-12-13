@@ -8,11 +8,15 @@ record, and that the census's counts are the ledger's own.
 
 *Created 10 December 2026 (the intake-triage round;
 ``studies/INTAKE_TRIAGE_STUDY.md``).*
+
+*Last altered 13 December 2026 (Phase 249): the never-run backlog held to its
+pinned figure, and a record that runs the GLM required to say what it gave.*
 """
 from __future__ import annotations
 
 import unittest
 
+from glm_universal import constants as C
 from glm_universal.intake import gates as ig
 from glm_universal.intake import ledger as il
 from glm_universal.reasoning import intake_census as ic
@@ -88,6 +92,48 @@ class TestTheDisposition(unittest.TestCase):
         data = ic.intake_census()
         decided = sum(data["by_disposition"].values())
         self.assertEqual(data["open"], decided + len(data["no_disposition"]))
+
+
+class TestTheNeverRunBacklog(unittest.TestCase):
+    """An intake item is taken for what it gives the machine.
+
+    The owner's note (10 December 2026): an item must be checked and must
+    bring an increase in the machine's ability or scope.  A task taken only
+    to move the list is the churn the note refuses.  The open records that no
+    ``glm_use`` reaches are counted here, and the count is pinned, so it can
+    fall as rounds run items -- and cannot grow, or fall without the pin
+    falling with it.
+    """
+
+    def test_the_count_is_the_pinned_figure(self):
+        data = ic.intake_census()
+        self.assertEqual(C.INTAKE_NEVER_RUN, len(data["never_run"]),
+                         f"the never-run backlog is "
+                         f"{len(data['never_run'])}: never "
+                         f"{data['never_run']}; lower "
+                         f"constants.INTAKE_NEVER_RUN when a round clears "
+                         f"one, or record the run that cleared it")
+
+    def test_a_record_that_runs_the_glm_also_says_what_it_gave(self):
+        #  The use is the point: a record with a `glm_use` and no `glm_gain`
+        #  would say the machine was run on the item and never say what came
+        #  of it.
+        #  The open records are the ones a round can still take; a finished
+        #  record in `done/` is out of the loop, and `intake check` names any
+        #  field it owes.
+        for rec in il.load(il.Layout.default()).get("items") or []:
+            if rec.get("glm_use") and str(rec.get("stage")) not in il.TERMINAL:
+                self.assertEqual([], ig.glm_gain_problems(rec),
+                                 f"{rec.get('id')}: "
+                                 f"{ig.glm_gain_problems(rec)}")
+
+    def test_the_backlog_is_named_once_and_is_not_the_triage_gap(self):
+        data = ic.intake_census()
+        self.assertEqual(sorted(set(data["never_run"])), data["never_run"])
+        for name in data["never_run"]:
+            self.assertNotIn(name, data["no_gain"],
+                             "an item that names no gain is the triage gap, "
+                             "not the never-run backlog")
 
 
 class TestTheCensus(unittest.TestCase):

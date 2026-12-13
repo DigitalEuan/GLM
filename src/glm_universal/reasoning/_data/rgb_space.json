@@ -40,7 +40,7 @@
  },
  "queries": 64,
  "replay_holds": true,
- "source_digest": "ef96c16fad79f585285ed65fcbf555bc9e14cdd8bff3ca524fb3319d509e885e",
+ "source_digest": "92059747259e857fc83fddccd538792d0875d9a292385c1b22d70dd68c324bdd",
  "states": {
   "certified_complete": 0,
   "certified_tie_complete": 64,

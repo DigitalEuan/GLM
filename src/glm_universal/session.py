@@ -450,6 +450,12 @@ def intake_state() -> Dict[str, Any]:
         "available": True,
         "items": len(rows),
         "stages": stages,
+        #  13 December 2026 (Phase 249): the open items no `glm_use` reaches.
+        #  The count is pinned by `constants.INTAKE_NEVER_RUN`; `brief`
+        #  prints it each round so an item taken for the list rather than for
+        #  the machine is read where the next step is read.
+        "never_run": [row["id"] for row in todo
+                      if not row.get("glm_use")],
         "todo": [
             {"id": row["id"], "stage": row["stage"],
              "next": row.get("next_step") or "",
@@ -1247,6 +1253,11 @@ def render(data: Mapping[str, Any]) -> str:
         stages = ", ".join(f"{k} {v}" for k, v in sorted(intake["stages"].items()))
         out.append(f"THE INTAKE  source_material/INTAKE.yaml  "
                    f"{len(intake['todo'])} in ToDo: {stages or 'none'}")
+        never = intake.get("never_run") or []
+        out.append(f"  never run through the GLM  {len(never)} "
+                   f"(pinned {C.INTAKE_NEVER_RUN}; an item is taken "
+                   "for what the machine gains)"
+                   + (f": {', '.join(never)} " if never else ""))
         for row in intake["todo"][: _SHOWN]:
             out.append(f"  - {row['id']} [{row['stage']}] "
                        f"{_clip(row['next'], 110)}")

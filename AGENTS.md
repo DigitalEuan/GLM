@@ -106,6 +106,15 @@ held. Run it when you edit `WORK.yaml` or `STATUS.md` §2.
    unless there is a reason; the reason goes in the record. An item that moves
    nothing on the list is hard to judge against the target (D15). For an
    intake item, `intake status` says which stage is next.
+   **An intake item is taken for what it gives the machine** (the owner's
+   note, 10 December 2026): the point is to develop the GLM, not to churn
+   through the list. So the round runs the item through the machine
+   (`intake use`, which records the command and what it showed), or it
+   declines the item and names why. The open records that no `glm_use`
+   reaches are counted, and the count is pinned in
+   `constants.INTAKE_NEVER_RUN`: `tests/test_intake_census.py` fails when it
+   grows, and fails when it falls without the pin falling too. `brief`
+   prints it every round.
 3. **Declare before measuring.** The ladder, the controls, the pass mark and
    the perturbation are written down before the measurement (D13).
 4. **Work in one batch, then check the change.** Make every edit the step
@@ -222,6 +231,9 @@ PYTHONPATH=src python3 -m glm_universal.corpus --ask "what bears on the Leech la
 PYTHONPATH=src python3 -m glm_universal.tools --help
 ```
 
-*Last altered 12 December 2026 (§0 new: the owner's hold on the standing
-checks, the cost of each, what a round does instead, and how to ask for a
-release; §1 and §2 no longer run a gate; §5 points at the hold).*
+*Last altered 13 December 2026 (§2 step 2: an intake item is taken for what it
+gives the machine -- the run is recorded or the item is declined, and the open
+records never run are a pinned count a test holds.  §0, 12 December 2026: the
+owner's hold on the standing checks, the cost of each, what a round does
+instead, and how to ask for a release; §1 and §2 no longer run a gate; §5
+points at the hold).*

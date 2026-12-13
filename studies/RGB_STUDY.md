@@ -765,5 +765,44 @@ finding. U4 is the tree's standing rule.
 * **The Hamming metric** for U3: the code's own distance, which the machine
   already trusts (`GLM.Golay24`), read on the same 4,096 words.
 * **A set that is not a code** for U3: 4,096 masks from a deterministic integer
-  permutation (`(i × 2 654 435 761) mod 2²⁴`), so the agreement rate is read
+  permutation (`(i × 2 654 435 761) mod 2²⁴`), so the agreement rate is read
   against a control with the same size and no code structure.
+
+## 19. The space reached by a question (13 December 2026)
+
+The item's record was taken in order to be checked, and nothing said the machine
+had ever been run on it: no `glm_use`, and `rgb_space` was declared
+measurement-only in the wiring census, because `tools rgb-space` read it and no
+question did. This round gives it one road from a question.
+
+**What was built.** `tool rgb space` in the runtime's toolbox, one English
+opening (`what is the rgb space`), and the answer assembled from the module's
+own report (§9): the marks first, then the addresses, the bytes, the frontiers
+and the two geometries. No figure is quoted; each is recomputed when asked.
+
+**The answer, seen.** `GLM.py -q "what is the rgb space"` prints
+`SURFACE toolbox (phrased, after the planner refused)` and
+
+> rgb space: marks 3/3 taken are met, U4 not taken (the corpus is not
+> re-asked); 16777216 addresses, identity True, 4096 values in 12288 bytes,
+> replay True; 64 frontier queries, 0 mismatches, 64 of 64 certified
+> tie-complete; RGB-nearest sets all at Hamming 8 on 3372 of 4096, the control
+> 281 of 4096
+
+**The take was re-taken first.** The stored one had been taken under other
+code (stored `ef96c16fad79`, live `92059747259e`), so
+`tools rgb-space --write` ran (about a minute) and the figures above are the
+live take's. U4 stays not taken: the corpus is not re-asked, and this round
+says so rather than claiming the mark.
+
+**The census.** `rgb_space` is no longer declared measurement-only; the census
+reads 229 of 288 reasoning modules reached and 59 declared, with `undeclared`
+and `stale_declarations` empty.
+
+**What it does not say.** The certificate is still not on the corpus's own
+address answer for this space (R1 stays as §11 left it), and no byte cost is
+carried by a stored take (R2). What changed is only the road: a question now
+reaches the space.
+
+*Last altered 13 December 2026 (Phase 249: §19 -- the space reached by a
+question, and the take re-taken).*
