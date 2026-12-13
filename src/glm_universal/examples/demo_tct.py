@@ -6,6 +6,7 @@ Three Column Thinking: Language / Math / Script for each query.
 Run:
     PYTHONPATH=src python3 src/glm_universal/examples/demo_tct.py
 
+*Last altered 13 December 2026 (Phase 250: the element data path is the package's own, so the last demo no longer fails from the repository root).*
 *Last altered 31 October 2026 (repository check): usage commands rewritten to start from the repository root (``PYTHONPATH=src``).*
 """
 
@@ -247,10 +248,12 @@ def demo_dimension_projection():
 def demo_cross_domain():
     """What element is nearest to the word 'mass'?"""
     from glm_universal.data_objects import elements as DE
-    # Build scaled element carriers
+    # Build scaled element carriers.  The path is the package's own, so the
+    # demo runs from any working directory (13 December 2026, Phase 250: it
+    # was a relative path and failed from the repository root).
     import json
-    from pathlib import Path
-    DATA = Path('glm_universal/data_objects/_data/elements_118.json')
+    from glm_universal.constants import PACKAGE_ROOT
+    DATA = PACKAGE_ROOT / 'data_objects' / '_data' / 'elements_118.json'
     with open(DATA) as f:
         elems = json.load(f)['elements']
 

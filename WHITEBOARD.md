@@ -1,5 +1,30 @@
 # Whiteboard — the round in progress
 
+## No round in flight — the pointless things, listed (13 December 2026, Phase 250)
+
+**The line.** The owner asked for the pointless things to be found, listed, and
+each given a point or moved aside with a note.
+
+**The rule.** Pointless is measured, not argued: nothing in the tree names it --
+no import, no test, no question.
+
+**Found and given a point.** `examples/demo_tct.py` (named by nothing, and its
+seventh demo no longer ran from the repository root), `examples/semantic_replacement.py`
+(named by nothing), and `tool salvage second`, `tool deep dive` and
+`tool rgb space` (only reachable by a name a person already knew). A test now
+runs each one. `intake/compat/phase1_convergence.py` is exempt with its reason:
+the intake loads it by name.
+
+**The check.** `tools idle` and `tests/test_idle_parts.py`;
+`constants.IDLE_PARTS` pins the count at 0, so a new part with no reader fails
+the test. Measured: 611 modules, 7 examples, 55 tools, 5 idle before and 0
+after, 35 tools reached by a question. A planted-defect control shows the census
+can still find one. No held check ran.
+
+Resume with `PYTHONPATH=src .venv/bin/python -m glm_universal.tools idle`.
+
+*Last altered 13 December 2026 (Phase 250).*
+
 ## No round in flight — an intake item run through the machine (13 December 2026, Phase 249)
 
 **The line.** `a136ce18` was pushed. Then the first open intake record with no

@@ -2797,6 +2797,31 @@ def _rgb_space(arg: str) -> ToolResult:
     return ToolResult(True, text, figures)
 
 
+def _idle(arg: str) -> ToolResult:
+    """``tool idle`` -- the parts of the machine nothing runs, marks first.
+
+    The rule is the module's (``reasoning/idle_parts.py``): a package module
+    no other file names, or a tool no test names and no English opening
+    reaches.  The owner asked for the list on 13 December 2026, and the count
+    is pinned at zero so the list cannot fill again.  About 1 s.
+    """
+    from ..reasoning import idle_parts as ip
+    data = ip.report()
+    counts = ip.marks_report(data)
+    missed = (f", missed {', '.join(counts['missed'])}" if counts["missed"]
+              else "")
+    text = (f"idle: marks {counts['met']}/{len(counts['marks'])} met{missed}; "
+            f"{data['modules']} package modules ({data['examples']} examples) "
+            f"and {data['tools']} tools, {data['phrased']} tools reached by a "
+            f"question; nothing runs {data['idle_count']} of them"
+            + (f": {', '.join(data['idle'])}" if data["idle"] else "")
+            + f"; the count is pinned at {data['pinned']}")
+    figures = {key: data[key] for key in (
+        "modules", "examples", "tools", "phrased", "idle_count", "pinned")}
+    figures["marks met"] = f"{counts['met']}/{len(counts['marks'])}"
+    return ToolResult(True, text, figures)
+
+
 TOOLS: Tuple[Tool, ...] = (
     Tool("moonshine", "reasoning.moonshine", "graded dimensions of the "
          "moonshine module and the Leech bridge", "address",
@@ -3185,6 +3210,14 @@ TOOLS: Tuple[Tool, ...] = (
     # rgb-space` read it and no question did -- so the intake record for
     # `rgb_study` could show no use; the declaration in MEASUREMENT_ONLY is
     # gone with the reach.
+    # 13 December 2026 (Phase 250): the idle-parts census, reached by a tool
+    # line.  It is the machine's own answer to the owner's question -- which
+    # parts nothing runs -- and the pinned figure makes a new one fail a test.
+    Tool("idle", "reasoning.idle_parts", "the parts of the machine nothing "
+         "runs, marks first: a package module no other file names, or a tool "
+         "no test names and no question reaches", "address", (),
+         "studies/IDLE_PARTS_STUDY.md", _idle,
+         takes="nothing: the census reads the tree's own text"),
     Tool("rgb space", "reasoning.rgb_space", "the supplied RGB study's "
          "space on the machine's own 4,096 codewords, marks first: "
          "16,777,216 addresses, 64 certified frontiers, and the RGB order "

@@ -1,0 +1,85 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 13 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: 611 package modules, 7 examples and 55 tools read; 5 idle parts before the round, 0 after;
+  35 of the 55 tools reached by a question.
+directives:
+- D13
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - examples/demo_tct.py
+  - examples/semantic_replacement.py
+  - intake/compat/phase1_convergence.py
+  - reasoning/idle_parts.py
+  - tools.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: IDLE_PARTS_STUDY.md
+  test:
+  - test_idle_parts.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: IDLE_PARTS_STUDY
+junctions: []
+last_altered: 13 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - I1
+  - I2
+  - I3
+  met:
+  - I1
+  - I2
+  - I3
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: Which parts of the machine does nothing run — no import, no test, no question — and for each
+  one, is there a point to it, or does it move aside?
+recomputed_by: '`glm_universal.reasoning.idle_parts.report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-the-rule
+  heading: 1. The rule
+- anchor: 2-the-list
+  heading: 2. The list
+- anchor: 3-the-marks
+  heading: 3. The marks
+- anchor: 4-the-control
+  heading: 4. The control
+- anchor: 5-what-it-does-not-cover
+  heading: 5. What it does not cover
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: 'The idle parts: what nothing runs, and the point each one got'
+verdict: 'The tree was tighter than it looked and five things were idle. Two examples were named by nothing,
+  and one of them no longer ran: its last demo read the element data by a relative path and failed from
+  the repository root. Three tools answered only to a person who already knew their names. Each part now
+  has a point that a test holds, and the count of idle parts is pinned at zero, so a new one fails the
+  test instead of joining a list nobody reads.'
+wobble_deps: []

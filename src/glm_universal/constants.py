@@ -145,6 +145,7 @@ __all__ = [
     "SOURCE_DONE_DIR",
     "INTAKE_LEDGER",
     "INTAKE_NEVER_RUN",
+    "IDLE_PARTS",
     "WHEELS_DIR",
     "lean_file",
     "LEAN_SUFFIX",
@@ -511,6 +512,16 @@ WORK_STAGES: Tuple[str, ...] = (
 #: ``rgb_study`` was run through the GLM (`reasoning/intake_census.py`).
 #: (Added 13 December 2026, Phase 249.)
 INTAKE_NEVER_RUN: int = 8
+
+#: How many parts of the machine nothing runs -- a package module no other
+#: file names, or a tool no test names and no English opening reaches
+#: (``reasoning/idle_parts.py``).  The owner's question of 13 December 2026:
+#: list the pointless things, give each a point or move it aside, and keep the
+#: list from filling again.  ``tests/test_idle_parts.py`` fails when the count
+#: is not this figure, so a new part with no reader is a failing test.
+#: Zero on 13 December 2026, after the three parts the census found were given
+#: a point (Phase 250).
+IDLE_PARTS: int = 0
 
 #: The workspace virtual environment's interpreter, when one has been made.
 VENV_PYTHON: Path = REPOSITORY_ROOT / ".venv" / "bin" / "python"

@@ -15,7 +15,9 @@ here, one module above the core, next to :mod:`glm_universal.figures`.
     PYTHONPATH=src python3 -m glm_universal.tools directives
     PYTHONPATH=src python3 -m glm_universal.tools signoff
 
-*Last altered 13 December 2026 (Phase 246: three lines that no tool read now read their module -- ``nowmoment-ladder``, ``ghost-census`` and ``ubp-lexicon`` -- each printing its marks before its figures.  Phase 243: ``hidden-memory`` prints the benchmark's verification, the frame's checks and the eight declared questions -- the line the intake record's `glm_use` names.  Phase 242: ``engineering`` prints the rotational pair.)*
+*Last altered 13 December 2026 (Phase 250: `tools idle`, the parts of the
+machine nothing runs, its marks first -- the census of
+`reasoning/idle_parts.py`, whose count is pinned at zero.  Phase 246: three lines that no tool read now read their module -- ``nowmoment-ladder``, ``ghost-census`` and ``ubp-lexicon`` -- each printing its marks before its figures.  Phase 243: ``hidden-memory`` prints the benchmark's verification, the frame's checks and the eight declared questions -- the line the intake record's `glm_use` names.  Phase 242: ``engineering`` prints the rotational pair.)*
 
 *Last altered 13 December 2026 (Phase 239: ``engineering`` prints the four statements that carry the typed operators to wheel W5, and the mechanical set).*
 
@@ -2419,6 +2421,29 @@ def _read_perspective(args: argparse.Namespace) -> int:
     for line in rp.report(stored):
         print(line)
     return 0 if record["fresh"] else 1
+
+
+def _idle(args: argparse.Namespace) -> int:
+    """The parts of the machine nothing runs (Phase 250): the marks of
+    ``studies/IDLE_PARTS_STUDY.md`` first, then the counts -- a package module
+    no other file names, or a tool no test names and no question reaches."""
+    from .reasoning import idle_parts as ip
+    data = ip.report()
+    counts = ip.marks_report(data)
+    missed = (f", missed {', '.join(counts['missed'])}" if counts["missed"]
+              else "")
+    print(f"marks {counts['met']}/{len(counts['marks'])} met{missed}")
+    print(f"modules {data['modules']} ({data['examples']} examples), "
+          f"tools {data['tools']}, {data['phrased']} reached by a question")
+    if data["idle"]:
+        print(f"nothing runs {data['idle_count']}: {', '.join(data['idle'])}")
+    else:
+        print("nothing runs none: every package module is named by another "
+              "file, and every tool by a test or a question")
+    print(f"the count is pinned at {data['pinned']}")
+    if args.json:
+        print(json.dumps(_plain(data), indent=1, sort_keys=True))
+    return 0 if data["holds"] and not data["idle"] else 1
 
 
 def _rgb_space(args: argparse.Namespace) -> int:
@@ -7926,6 +7951,12 @@ def _parser() -> argparse.ArgumentParser:
                      help="re-take and store the measurement")
     dgp.add_argument("--json", action="store_true")
     dgp.set_defaults(handler=_definition_grade)
+
+    idp = sub.add_parser(
+        "idle",
+        help="the parts of the machine nothing runs (Phase 250)")
+    idp.add_argument("--json", action="store_true")
+    idp.set_defaults(handler=_idle)
 
     rgbsp = sub.add_parser(
         "rgb-space",

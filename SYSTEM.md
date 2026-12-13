@@ -1931,11 +1931,16 @@ PYTHONPATH=src python3 -m glm_universal.tools ghost-census      # the NOISE=0 ce
 PYTHONPATH=src python3 -m glm_universal.tools ubp-lexicon       # the two UBP tables, folded
 PYTHONPATH=src python3 src/GLM.py -q "what is the nowmoment ladder"  # the same, as a question
 PYTHONPATH=src python3 src/GLM.py -q "what is the rgb space"   # the RGB space, marks first
+PYTHONPATH=src python3 -m glm_universal.tools idle              # the parts nothing runs
 ```
 
 ---
 
-*Last altered 13 December 2026 (Phase 249: the `what is the rgb space` question
+*Last altered 13 December 2026 (Phase 250: the `tools idle` line above -- the
+parts of the machine nothing runs, measured as *nothing in the tree names it*
+(611 package modules, 7 examples, 55 tools; 5 idle before the round, 0 after),
+with the count pinned at 0 in `constants.IDLE_PARTS` and held by
+`tests/test_idle_parts.py`.  Phase 249: the `what is the rgb space` question
 above, which reaches the supplied RGB study's space through `tool rgb space` --
 3/3 taken marks met, U4 not taken, 64 of 64 frontiers certified tie-complete;
 the census now reads 229 of 288 reasoning modules reached and 59 declared; and
