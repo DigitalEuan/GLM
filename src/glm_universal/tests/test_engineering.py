@@ -75,6 +75,68 @@ class TestSmith(unittest.TestCase):
         self.assertLessEqual(m["worst_gamma2"], m["bypass_gamma2"])
 
 
+class TestLosslessLine(unittest.TestCase):
+    """The reference-plane rotation: exact at a quarter turn, refused elsewhere.
+
+    *Last altered 13 December 2026 (Phase 235: the lossless line).*
+    """
+
+    def test_eight_named_checks_hold(self):
+        checks = smith.line_checks()
+        self.assertEqual(len(checks), 8)
+        self.assertEqual([n for n, ok in checks if not ok], [])
+
+    def test_the_report_carries_the_line_checks(self):
+        line = smith.smith_report()["line"]
+        self.assertEqual(line["checks"], 8)
+        self.assertEqual(line["passed"], 8)
+        self.assertEqual(line["failed"], [])
+
+    def test_a_quarter_wavelength_inverts_the_load(self):
+        z = smith.GaussQ.of(Fraction(2), Fraction(-3))
+        self.assertEqual(smith.rotated_load(z, 2), z.inv())
+        self.assertEqual(smith.quarter_turns_of_wavelengths(Fraction(1, 4)), 2)
+
+    def test_a_half_wavelength_repeats_the_load(self):
+        z = smith.GaussQ.of(Fraction(1, 2), Fraction(1, 2))
+        self.assertEqual(smith.rotated_load(z, 4), z)
+        self.assertEqual(smith.quarter_turns_of_wavelengths(Fraction(1, 2)), 4)
+
+    def test_the_rotation_keeps_the_reflected_power(self):
+        g = smith.gamma_of(smith.GaussQ.of(Fraction(2), Fraction(-3)))
+        for k in range(4):
+            self.assertEqual(smith.line_rotation(g, k).norm2(), g.norm2())
+
+    def test_any_integer_turns_are_read_modulo_four(self):
+        g = smith.gamma_of(smith.GaussQ.of(Fraction(2), Fraction(-3)))
+        self.assertEqual(smith.line_rotation(g, 5), smith.line_rotation(g, 1))
+        self.assertEqual(smith.line_rotation(g, -1), smith.line_rotation(g, 3))
+
+    def test_a_length_that_is_not_a_quarter_turn_is_refused_by_name(self):
+        with self.assertRaises(smith.LineRefusal) as caught:
+            smith.quarter_turns_of_wavelengths(Fraction(1, 3))
+        self.assertEqual(caught.exception.reason, "LINE_NOT_QUARTER_TURN")
+        self.assertIn("8/3", str(caught.exception))
+
+    def test_part_of_a_quarter_turn_is_refused_by_name(self):
+        g = smith.gamma_of(smith.GaussQ.of(Fraction(2), Fraction(-3)))
+        with self.assertRaises(smith.LineRefusal) as caught:
+            smith.line_rotation(g, Fraction(1, 2))
+        self.assertEqual(caught.exception.reason, "LINE_NOT_QUARTER_TURN")
+
+    def test_a_float_length_is_refused_before_it_is_converted(self):
+        with self.assertRaises(smith.LineRefusal) as caught:
+            smith.quarter_turns_of_wavelengths(0.125)
+        self.assertEqual(caught.exception.reason, "LINE_NOT_EXACT")
+        with self.assertRaises(smith.LineRefusal) as again:
+            smith.line_rotation(smith.GaussQ.of(0), 0.25)
+        self.assertEqual(again.exception.reason, "LINE_NOT_EXACT")
+
+    def test_the_two_refusal_names_are_the_declared_ones(self):
+        self.assertEqual(smith.LINE_REFUSALS,
+                         ("LINE_NOT_EXACT", "LINE_NOT_QUARTER_TURN"))
+
+
 class TestAnalogy(unittest.TestCase):
 
     def test_force_voltage_preserves_every_law(self):

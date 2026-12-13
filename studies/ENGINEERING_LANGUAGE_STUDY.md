@@ -12,6 +12,10 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 13 December 2026 (Phase 235: §4 gains the lossless line — the
+reference-plane rotation the supplied record lists as an RF extension and the
+tree did not have — its two named refusals, and its 8 checks).*
+
 ---
 
 ## 1. What this round took, and from where
@@ -121,6 +125,32 @@ grid per component kind, 1601 candidates with the bypass) selects series L
 42365/290173; the ±5 % corners give 4788226353409/29569026353409. These are
 ideal lumped components on a synthetic load, exactly as the record's own
 limits say of its float version.
+
+### 4.1 A lossless line, and its two refusals (13 December 2026)
+
+The record's RF extension list has a *reference-plane rotation*: a lossless
+line of electrical length turns the reflection coefficient by
+`Gamma -> Gamma * exp(-2 j beta l)`. The tree did not have it. It has it now,
+and it is exact only where the arithmetic can state the angle.
+
+| what was asked | what the machine does |
+|---|---|
+| one eighth of a wavelength | one quarter turn: `Gamma` is multiplied by `-j` |
+| one quarter of a wavelength | two quarter turns: the load is inverted, `z -> 1/z` |
+| one half or one whole wavelength | four or eight quarter turns: the load repeats |
+| a length that is not a whole number of quarter turns | **refused**, `LINE_NOT_QUARTER_TURN`, and the refusal carries the exact count it would need (one third of a wavelength is `8/3` turns) |
+| a float-like length (`0.125`) | **refused**, `LINE_NOT_EXACT`, before any conversion (D7) |
+
+One wavelength is eight quarter turns. The two names are declared once in
+`smith.LINE_REFUSALS`, so a refusal is data and can be counted.
+`smith.line_checks()` holds **8 of 8**: the eighth, quarter, half and whole
+wavelengths; the one-quarter-turn product; four turns as the identity; the
+reflected power kept at every turn; and a matched load matched at every turn.
+`smith_report()` carries the result as its `line` figure, and 10 tests in
+`tests/test_engineering.py` hold the same ground, the refusals included.
+
+The line adds no question to the engineering surface yet: `speak` has no
+frame for it, so it is a capability of the module, not of the answer path.
 
 ## 5. Electro-mechanical analogies
 
@@ -276,3 +306,7 @@ at both layers, and the rules that license the answers are proved.
   would let W2 separate *P*, *Q* and *S* instead of refusing.
 * The blind ranking of the record's candidate table, once the load model is
   supplied.
+* The lossless line's own surface: a frame in `speak` that reads *rotate this
+  reflection coefficient by an eighth of a wavelength*, so the module's 8
+  checks can be asked as questions. The module and its refusals are in
+  (§4.1); the words are not.

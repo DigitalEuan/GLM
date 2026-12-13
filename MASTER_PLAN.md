@@ -187,6 +187,41 @@ as everything else: only the open phase is state.
 
 ---
 
+## Phase 235 — the lossless line on the Smith chart, exact at a quarter turn
+
+**The line.** Phase 234's reading of the untested intake items found one
+capability the tree lacked and the machine could state exactly: the
+reference-plane rotation, a lossless line of electrical length turning the
+reflection coefficient by `Gamma -> Gamma * exp(-2 j beta l)`. The
+`formula_wheel` item lists it as an RF extension; `engineering/smith.py` had
+no code for it.
+
+**What was built.** `line_rotation` multiplies by `(-j)**k` for a whole
+number of quarter turns; `rotated_load` maps the rotation back to an
+impedance; `quarter_turns_of_wavelengths` converts a length in wavelengths,
+where one wavelength is eight quarter turns. A line of one eighth of a
+wavelength rotates by one quarter turn; a quarter-wavelength line inverts the
+load; a half-wavelength line repeats it. `LineRefusal` carries one of two
+declared reasons — `LINE_NOT_EXACT` for a float-like length, refused before
+conversion (D7), and `LINE_NOT_QUARTER_TURN` for any angle that is not a
+whole number of quarter turns, where the message names the exact count it
+would need: one third of a wavelength asks for `8/3` turns.
+
+**Measured.** `smith.line_checks()`: **8 / 8** — the four lengths, the
+one-quarter-turn product, four turns as the identity, the reflected power kept
+at every turn, and a matched load matched at every turn. The result is carried
+in `smith_report()` as its `line` figure, so the surface's own report states
+it. `tests/test_engineering.py`: **35 passed**, 10 of them new, including both
+refusal names and the float guard.
+
+**Not done.** The line has no words: `speak` has no frame for it, so the
+engineering question surface is unchanged at 63 questions, 53 correct, 10
+correct refusals, 0 wrong. No corpus check, census, pinned take or sign-off
+gate ran (held, §0 of `AGENTS.md`).
+
+**Recorded.** `studies/ENGINEERING_LANGUAGE_STUDY.md` §4.1, and the engineering
+row of [`SYSTEM.md`](SYSTEM.md).
+
 ## Phase 234 — the MOG-cube language layer, read and tested where the machine refuses
 
 **The line.** Not a §2.1 line: an intake item that is taken and not tested.

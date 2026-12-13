@@ -1,5 +1,26 @@
 # Whiteboard — the round in progress
 
+## No round in flight — the lossless line on the Smith chart (13 December 2026)
+
+**The line.** Build the reference-plane rotation that the `formula_wheel`
+item lists as an RF extension and the tree did not have: exact at a quarter
+turn, refused elsewhere with a named reason.
+
+**What was built.** `engineering/smith.py` gains `line_rotation`,
+`rotated_load` and `quarter_turns_of_wavelengths`, plus `LineRefusal` with two
+declared reasons (`LINE_NOT_EXACT`, `LINE_NOT_QUARTER_TURN`). One wavelength
+is eight quarter turns; a quarter-wavelength line inverts the load, a
+half-wavelength line repeats it, and one third of a wavelength is refused
+with the count it would need (`8/3`).
+
+**Measured.** `smith.line_checks()` **8 / 8**, carried in `smith_report()` as
+its `line` figure; `tests/test_engineering.py` 35 passed (10 of them new).
+The line is a capability of the module: `speak` has no frame for it yet.
+
+**Recorded.** `ENGINEERING_LANGUAGE_STUDY.md` §4.1.
+
+*Last altered 13 December 2026 (Phase 235).*
+
 ## No round in flight — the MOG-cube language layer, read and tested (13 December 2026)
 
 **The line.** One intake item that is taken and not tested, read deeply:

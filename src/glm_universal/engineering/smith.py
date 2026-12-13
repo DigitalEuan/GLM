@@ -27,6 +27,20 @@ checks of :func:`smith_checks` are the executable side of those statements
 plus the exact circle geometry, and they reproduce the 16/16 of the session
 record's ``glm_smith_chart_study.py`` protocol from its description.
 
+A lossless line
+---------------
+:func:`line_rotation` is the reference-plane rotation: a lossless line of
+electrical length turns the reflection coefficient by
+``Gamma -> Gamma * exp(-2 j beta l)``.  The tree holds no irrational angle, so
+the rotation is stated in **quarter turns of the reflection coefficient**, and
+it is exact only when that count is a whole number: `1` multiplies by `-j`,
+`2` by `-1`, `4` by `1`.  A line of one wavelength turns it by eight quarter
+turns, so :func:`quarter_turns_of_wavelengths` converts a length in
+wavelengths and **refuses** any length that is not a whole number of quarter
+turns, naming the exact count it would need.  A float-like length is refused
+before it is converted (D7).  The refusal's ``reason`` is the machine's word
+for it, so refusals can be counted.
+
 Matching
 --------
 :func:`l_network_search` is the exact counterpart of the record's RF
@@ -35,6 +49,12 @@ component grid, scored by the worst ``|Gamma|^2`` across a band of rational
 angular frequencies, with a bypass candidate so a poor grid can never force a
 network worse than none, and ``+/-5 %`` component corners.  Angular frequency
 is declared directly in rad/s, so no ``2*pi`` ever enters the arithmetic.
+
+*Created 9 December 2026 (the formula-wheel round, the Smith chart).*
+
+*Last altered 13 December 2026 (Phase 235: the lossless line — the
+reference-plane rotation, exact at a whole number of quarter turns and refused
+with a named reason otherwise).*
 """
 
 from __future__ import annotations
@@ -48,6 +68,8 @@ __all__ = [
     "GaussQ", "gamma_of", "z_of", "normalise", "vswr", "reflected_power",
     "is_passive", "resistance_circle", "reactance_circle", "smith_checks",
     "SeriesRLC", "l_network_search", "smith_report", "rational_sqrt",
+    "LineRefusal", "QUARTER_TURNS_PER_WAVELENGTH", "quarter_turns_of_wavelengths",
+    "line_rotation", "rotated_load", "line_checks",
 ]
 
 
@@ -216,6 +238,132 @@ def smith_checks() -> List[Tuple[str, bool]]:
 
 
 # ---------------------------------------------------------------------------
+# A lossless line: the reference-plane rotation, exact at a quarter turn
+# ---------------------------------------------------------------------------
+
+#: The quarter turns a line of one wavelength adds to the reflection
+#: coefficient's phase: ``2 * beta * l = 2 * (2 pi / lambda) * lambda = 4 pi``,
+#: which is four whole turns, or eight quarter turns.
+QUARTER_TURNS_PER_WAVELENGTH = 8
+
+#: The rotation one quarter turn applies, ``exp(-j pi/2) = -j``.
+_QUARTER_TURN = GaussQ(Fraction(0), Fraction(-1))
+
+#: ``(-j)^k`` for the four residues, so no repeated multiplication is needed.
+_ROTATIONS: Tuple[GaussQ, ...] = (
+    GaussQ(Fraction(1), Fraction(0)),
+    GaussQ(Fraction(0), Fraction(-1)),
+    GaussQ(Fraction(-1), Fraction(0)),
+    GaussQ(Fraction(0), Fraction(1)),
+)
+
+
+class LineRefusal(ValueError):
+    """A line rotation the exact arithmetic cannot state, with its reason named.
+
+    ``reason`` is one of :data:`LINE_REFUSALS`; a refusal is data here, so a
+    caller can count it rather than read a sentence.
+    """
+
+    def __init__(self, reason: str, message: str) -> None:
+        super().__init__(message)
+        self.reason = reason
+
+
+#: The named reasons a line rotation refuses.  Two, and neither is a guess.
+LINE_REFUSALS: Tuple[str, ...] = (
+    "LINE_NOT_EXACT",          # a float-like length: not a number the tree holds
+    "LINE_NOT_QUARTER_TURN",   # the angle is not a whole number of quarter turns
+)
+
+
+def _exact(value) -> Fraction:
+    """The value as a ``Fraction``, refusing a float-like input (D7)."""
+    if isinstance(value, bool) or isinstance(value, float):
+        raise LineRefusal("LINE_NOT_EXACT",
+                         f"{value!r} is not an exact number; give a Fraction "
+                         "or an integer")
+    try:
+        return Fraction(value)
+    except (TypeError, ValueError) as exc:
+        raise LineRefusal("LINE_NOT_EXACT",
+                         f"{value!r} is not an exact number ({exc})") from exc
+
+
+def quarter_turns_of_wavelengths(wavelengths) -> int:
+    """The quarter turns a line of ``wavelengths`` adds, or a refusal.
+
+    One wavelength is eight quarter turns.  ``1/8`` is one, ``1/4`` is two,
+    ``1/2`` is four.  A length whose count is not whole has no exact rotation
+    here, and the refusal carries the exact count it would need, so the asker
+    knows what to change.
+    """
+    length = _exact(wavelengths)
+    turns = length * QUARTER_TURNS_PER_WAVELENGTH
+    if turns.denominator != 1:
+        raise LineRefusal(
+            "LINE_NOT_QUARTER_TURN",
+            f"a line of {length} wavelengths turns the reflection coefficient "
+            f"by {turns} quarter turns, and only a whole number of quarter "
+            f"turns is exact here: use a multiple of 1/{QUARTER_TURNS_PER_WAVELENGTH} "
+            "of a wavelength")
+    return turns.numerator
+
+
+def line_rotation(gamma: GaussQ, quarter_turns) -> GaussQ:
+    """``Gamma`` at the input of a lossless line, ``gamma * (-j)**turns``.
+
+    ``turns`` counts quarter turns of the reflection coefficient: 1 gives
+    ``-j * Gamma``, 2 gives ``-Gamma``, 4 returns ``Gamma``.  Any integer is
+    accepted and read modulo four; a fraction of a quarter turn refuses with
+    ``LINE_NOT_QUARTER_TURN``.
+    """
+    turns = _exact(quarter_turns)
+    if turns.denominator != 1:
+        raise LineRefusal(
+            "LINE_NOT_QUARTER_TURN",
+            f"{turns} quarter turns is not a whole number, and no exact "
+            "rotation is stated for part of a quarter turn")
+    return gamma * _ROTATIONS[turns.numerator % 4]
+
+
+def rotated_load(z: GaussQ, quarter_turns) -> GaussQ:
+    """The normalized impedance a lossless line of ``quarter_turns`` presents.
+
+    ``Gamma`` is rotated and mapped back: a quarter-wavelength line (two
+    quarter turns) inverts the load, and a half-wavelength line (four) repeats
+    it.
+    """
+    return z_of(line_rotation(gamma_of(z), quarter_turns))
+
+
+def line_checks() -> List[Tuple[str, bool]]:
+    """The line rotation held to its definitions, refusals included."""
+    z = GaussQ.of(2, -3)
+    g = gamma_of(z)
+    checks: List[Tuple[str, bool]] = [
+        ("one eighth of a wavelength is one quarter turn",
+         quarter_turns_of_wavelengths(Fraction(1, 8)) == 1),
+        ("a quarter-wavelength line inverts the load",
+         rotated_load(z, quarter_turns_of_wavelengths(Fraction(1, 4))) == z.inv()),
+        ("a half-wavelength line repeats the load",
+         rotated_load(z, quarter_turns_of_wavelengths(Fraction(1, 2))) == z),
+        ("a whole wavelength repeats the load",
+         rotated_load(z, quarter_turns_of_wavelengths(Fraction(1))) == z),
+        ("one quarter turn multiplies Gamma by -j",
+         line_rotation(g, 1) == g * _QUARTER_TURN),
+        ("four quarter turns are the identity",
+         line_rotation(g, 4) == g),
+        ("the rotation keeps the reflected power",
+         all(line_rotation(g, k).norm2() == g.norm2() for k in range(4))),
+        ("a matched load stays matched at every turn",
+         all(line_rotation(GaussQ.of(0), k) == GaussQ.of(0)
+             for k in range(4))),
+    ]
+    return checks
+
+
+# ---------------------------------------------------------------------------
 # Matching: an exact L-section over a rational band
 # ---------------------------------------------------------------------------
 
@@ -306,6 +454,10 @@ def smith_report() -> Dict[str, object]:
     match = l_network_search(load, band, Fraction(50), {
         "L": [g * Fraction(1, 10 ** 9) for g in grid],
         "C": [g * Fraction(1, 10 ** 12) for g in grid]})
+    line = line_checks()
     return {"checks": len(checks), "passed": sum(ok for _, ok in checks),
             "failed": [name for name, ok in checks if not ok],
+            "line": {"checks": len(line),
+                     "passed": sum(ok for _, ok in line),
+                     "failed": [name for name, ok in line if not ok]},
             "match": match}
