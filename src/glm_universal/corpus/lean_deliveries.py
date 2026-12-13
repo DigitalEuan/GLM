@@ -7,6 +7,11 @@ would add to the build tree, measured from the text.
 ``integrity.file_digest``, so the census no longer opens a second `hashlib`
 entry point for itself; the digest values are unchanged, D21).*
 
+*Last altered 13 December 2026 (:func:`mog_cube_report`: the `mog_cube_1`
+development read against the copy filed under the absorbed `pi+phi_e` item and
+against the tree's own names -- 26 of its 43 files are byte-identical to that
+copy, and 21 of its 22 language files have no file of that name in the build).*
+
 The owner's rule for `source_material/ToDo/lean_to_add` is that it is absorbed
 "only if the main Lean folder does not already hold it", and a file name cannot
 answer that: the upload of 12 November 2026 placed byte-identical files beside
@@ -52,7 +57,9 @@ from .. import integrity
 from ..constants import LEAN_LIBRARY, LEAN_SOURCE_DIR, REPOSITORY_ROOT, SOURCE_MATERIAL_DIR
 from ..lean_check import parse_file
 
-__all__ = ["ITEMS", "census_report", "format_report", "main"]
+__all__ = ["ITEMS", "census_report", "format_report", "main",
+           "ARCHIVE_ITEM", "LANGUAGE_FILES", "LANGUAGE_TOOL",
+           "mog_cube_report", "format_mog_cube"]
 
 #: The intake items this census was written for.  It works for any folder in
 #: `source_material/ToDo/`, and names these two because they are the pair the
@@ -190,6 +197,107 @@ def census_report(items: Iterable[str] = ITEMS) -> Dict[str, object]:
     return report
 
 
+#: The absorbed item whose archive holds an earlier or later copy of the same
+#: MOG-cube development.  It owes no Lean file in the build, so neither copy is
+#: held there; the pair matters because a port must take one of the two.
+ARCHIVE_ITEM = "pi+phi_e_deepdive_results"
+
+#: The item's own name for the development, and its Lean root inside the item.
+LANGUAGE_TOOL = "lean_to_add/mog_cube_1"
+
+#: The language layer, file by file, in the order the item's README lists it.
+LANGUAGE_FILES: Tuple[str, ...] = (
+    "Semantics.lean", "Chat.lean", "Discourse.lean", "WideDiscourse.lean",
+    "Dialogue.lean", "Conversation.lean", "Paragraph.lean", "Zipf.lean",
+    "WideWorld.lean", "Abstract.lean", "WideChat.lean", "WideZipf.lean",
+    "Quantified.lean", "Causation.lean", "Narrative.lean", "PlanCost.lean",
+    "ReachPlan.lean", "Learning.lean", "Relative.lean", "Scaling.lean",
+    "Continuous.lean", "Capstone.lean",
+)
+
+
+def _archive_lean() -> Dict[str, Path]:
+    """Every `.lean` file filed under the absorbed item, by basename."""
+    base = SOURCE_MATERIAL_DIR / "done" / ARCHIVE_ITEM / "archive" / "data"
+    if not base.is_dir():
+        return {}
+    return {p.name: p for p in sorted(base.rglob("*.lean"))}
+
+
+def mog_cube_report() -> Dict[str, object]:
+    """The `mog_cube_1` development: what the tree holds, what a second copy
+    under an absorbed item holds, and which language files have no home.
+
+    Three counts and two lists, all by name and digest, no Lean toolchain:
+
+    * **identity against the filed copy** -- how many of the item's files are
+      byte-identical to a file already filed under the absorbed item, and how
+      many share a name with different content (the pairs a port must diff);
+    * **the tree's own names** -- how many of the delivery's files sit in the
+      build already, by digest and by name;
+    * **the language layer** -- which of :data:`LANGUAGE_FILES` has a file of
+      that name in the build tree at all.
+    """
+    root = SOURCE_MATERIAL_DIR / "ToDo" / LANGUAGE_TOOL / "RequestProject"
+    tree_root = LEAN_SOURCE_DIR / LEAN_LIBRARY
+    tree_names = {p.name for p in tree_root.rglob("*.lean")}
+    tree_hashes = {_sha(p) for p in tree_root.rglob("*.lean")}
+    archive = _archive_lean()
+    item_files = sorted(root.rglob("*.lean")) if root.is_dir() else []
+    identical_archive: List[str] = []
+    differ_archive: List[str] = []
+    identical_tree: List[str] = []
+    named_tree: List[str] = []
+    for path in item_files:
+        digest = _sha(path)
+        other = archive.get(path.name)
+        if other is not None:
+            if _sha(other) == digest:
+                identical_archive.append(path.name)
+            else:
+                differ_archive.append(path.name)
+        if digest in tree_hashes:
+            identical_tree.append(path.name)
+        if path.name in tree_names:
+            named_tree.append(path.name)
+    present = [n for n in LANGUAGE_FILES if n in tree_names]
+    return {
+        "item_files": len(item_files),
+        "archive_files": len(archive),
+        "identical_to_archive": len(identical_archive),
+        "same_name_different": len(differ_archive),
+        "identical_to_tree": len(identical_tree),
+        "same_name_as_tree": len(named_tree),
+        "archive_identical_names": sorted(identical_archive),
+        "archive_differ_names": sorted(differ_archive),
+        "tree_identical_names": sorted(identical_tree),
+        "tree_named_names": sorted(named_tree),
+        "language_files": len(LANGUAGE_FILES),
+        "language_present": sorted(present),
+        "language_absent": [n for n in LANGUAGE_FILES if n not in present],
+    }
+
+
+def format_mog_cube(report: Dict[str, object]) -> str:
+    """The `mog_cube_1` reading as the study quotes it."""
+    out: List[str] = []
+    out.append(f"mog_cube_1: {report['item_files']} Lean files; the copy filed "
+               f"under {ARCHIVE_ITEM} holds {report['archive_files']}")
+    out.append(f"  byte-identical to that copy: {report['identical_to_archive']} "
+               f"of {report['item_files']}")
+    out.append(f"  same name, different content: {report['same_name_different']} "
+               f"({', '.join(report['archive_differ_names'])})")
+    out.append(f"  byte-identical to the build tree: {report['identical_to_tree']} "
+               f"({', '.join(report['tree_identical_names'])})")
+    out.append(f"  a name the build tree also has: {report['same_name_as_tree']} "
+               f"({', '.join(report['tree_named_names'])})")
+    out.append(f"  language layer: {len(report['language_present'])} of "
+               f"{report['language_files']} have a file in the build "
+               f"({', '.join(report['language_present']) or 'none'}); "
+               f"absent: {len(report['language_absent'])}")
+    return "\n".join(out)
+
+
 def format_report(report: Dict[str, object]) -> str:
     """The census as the study quotes it."""
     out: List[str] = []
@@ -240,7 +348,14 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--json", action="store_true", help="machine-readable")
     parser.add_argument("--items", nargs="*", default=list(ITEMS),
                         help="intake items under source_material/ToDo/ to census")
+    parser.add_argument("--mog-cube", action="store_true",
+                        help="the mog_cube_1 reading: its language layer, and "
+                             "the copy filed under the absorbed item")
     args = parser.parse_args(argv)
+    if args.mog_cube:
+        print(json.dumps(mog_cube_report(), indent=1) if args.json
+              else format_mog_cube(mog_cube_report()))
+        return 0
     report = census_report(args.items)
     if args.json:
         print(json.dumps(report, indent=1))

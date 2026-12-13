@@ -1,0 +1,110 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 13 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: '**26 of the item''s 43 `mog_cube_1` files are byte-identical to a copy already filed
+  under an absorbed item; 0 of its 22 language files is in the build tree by content.** Exact file counts
+  and digests.'
+directives:
+- D13
+- D22
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - corpus/lean_deliveries.py
+  - engineering/operators.py
+  - engineering/wheels.py
+  - reasoning/colour_induction.py
+  - reasoning/frame_operators.py
+  - runtime/typed_operators.py
+  lean:
+  - Conversation
+  - Cube/HexTiles
+  - Cube/Stabiliser
+  - Cube/Surface
+  - Cube/Tax
+  - Cube/Three
+  - Golay/Abstract
+  - PlanStore
+  - PlannerLoop
+  - SemanticPlan
+  - Semantics/Grounding
+  - Semantics/Meaning
+  - Shortcut/Shortcut
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: MOG_CUBE_LANGUAGE_STUDY.md
+  test: []
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: MOG_CUBE_LANGUAGE_STUDY
+junctions: []
+last_altered: 13 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared: []
+  met: []
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: 'The intake item `lean_to_add` is taken and not tested: it offers five Lean developments, and
+  its largest (`mog_cube_1`, 43 files) is a small language machine — a 512-world semantics, measured sentences,
+  a dialogue, plans and narration, a learner that fits its law table from twelve worlds. Does any part
+  of it help the GLM in a functional way *now*, on this workspace, where the owner''s build and the standing
+  checks are held?'
+recomputed_by: '`glm_universal.corpus.lean_deliveries.mog_cube_report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 0-what-this-document-is
+  heading: 0. What this document is
+- anchor: 1-what-the-item-holds
+  heading: 1. What the item holds
+- anchor: 2-what-the-tree-already-holds
+  heading: 2. What the tree already holds
+- anchor: 3-a-copy-is-already-filed
+  heading: 3. A copy is already filed
+- anchor: 4-the-one-method-that-could-transfer-tested
+  heading: 4. The one method that could transfer, tested
+- anchor: 5-what-this-means
+  heading: 5. What this means
+- anchor: 6-what-a-port-would-take
+  heading: 6. What a port would take
+- anchor: 7-files-and-commands
+  heading: 7. Files and commands
+- anchor: 8-what-this-round-did-not-do
+  heading: 8. What this round did not do
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: The MOG-cube language layer — what `lean_to_add` holds, what the tree holds, and whether its one
+  method reaches a refusal the GLM makes
+verdict: '**Not now, and the reason is measurable.** The delivery''s language layer has no home in the
+  build (0 of its 22 language files is in the tree by content, and 20 have no file of that name at all),
+  and a copy of the same development is already filed under the absorbed item `pi+phi_e_deepdive_results`
+  — 26 of the 43 files byte-identical, 6 under the same name with different content — so a port must take
+  one copy, not two. Its one transferable *method*, the teaching set that chooses which observation to
+  ask for, changes nothing at the two places the GLM asks for one more observation: every one of the 917
+  refusals on the frame battery is settled by a single ask under both the shipped rule and the item''s
+  rule, and 51 of the 53 stored ARC test inputs refuse with **no** surviving hypothesis, so there is no
+  version space to choose in.'
+wobble_deps: []

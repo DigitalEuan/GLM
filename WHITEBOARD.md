@@ -1,5 +1,29 @@
 # Whiteboard — the round in progress
 
+## No round in flight — the MOG-cube language layer, read and tested (13 December 2026)
+
+**The line.** One intake item that is taken and not tested, read deeply:
+`lean_to_add`, and inside it `mog_cube_1` (43 Lean files). The question was
+whether any of it helps the GLM in a functional way now.
+
+**Measured.** 0 of its 22 language files is in the build by content, 20 have
+no file of that name at all, and 26 of its 43 files are byte-identical to a
+copy already filed under the absorbed item `pi+phi_e_deepdive_results` (6
+differ under the same name). Its one transferable method, the teaching set,
+changes nothing where the machine asks for one more observation: 917 of 917
+frame refusals settle in one ask under both rules, and 51 of the 53 stored ARC
+test inputs refuse with **no** surviving hypothesis, so there is no version
+space to choose in.
+
+**Verdict.** No functional gain from this item now. Its worth is Lean-checked
+scope, and the port waits on the owner's build. Nothing of it was copied in.
+
+**Recorded.** `studies/MOG_CUBE_LANGUAGE_STUDY.md`, its manifest, and
+`studies/scripts/mog_cube_transfer_probe.py`; `corpus.lean_deliveries
+.mog_cube_report` recomputes the file counts.
+
+*Last altered 13 December 2026 (Phase 234).*
+
 ## No round in flight — the repository reorganised to the directive (13 December 2026)
 
 **The line.** The owner's revaluation. State the directive clearly, and stop

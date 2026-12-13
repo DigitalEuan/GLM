@@ -187,6 +187,62 @@ as everything else: only the open phase is state.
 
 ---
 
+## Phase 234 — the MOG-cube language layer, read and tested where the machine refuses
+
+**The line.** Not a §2.1 line: an intake item that is taken and not tested.
+The owner asked for one of them, read deeply, against one question — can it
+help the GLM in a functional way? The item chosen is `lean_to_add`, at
+*triaged*, and the part read is `mog_cube_1`, the largest of its five Lean
+developments.
+
+**What the item holds.** A small language machine in Lean: a measured word
+carrying its physical dimension on the 24 cells of a cube surface and
+composing by integer addition, not by XOR (the parity cube accepts 1,758
+sentences where 356 are true; the integer cube accepts the 356 and no more);
+sentences, connectives and a dialogue over 512 worlds; priced plans that reach
+all 512; quantifiers and relative clauses; and a learner that fits the law
+table from a corpus of worlds, with a twelve-world teaching set and a proved
+lower bound of four.
+
+**What the tree holds of it.** 0 of its 22 language files is in the build by
+content; 20 have no file of that name at all; 2 share a name with a tree file
+(`Abstract`, `Conversation`) and are not that file. It is a second copy of a
+delivery already filed: **26 of its 43 files are byte-identical** to the copy
+under the absorbed item `pi+phi_e_deepdive_results`, 6 share a name with
+different content (`ClauseStore`, `IntegerCube`, `Main`, `MeasuredWords`,
+`Package`, `SentenceCode`), and 1 (`Main.lean`) is byte-identical to the
+tree's own. So a port must take one copy, and read the six pairs first.
+
+**What was tested.** The item's one transferable method is its teaching set:
+when hypotheses still fit, ask for the observation that kills the most of
+them. The GLM asks for one more observation in two places, and both were
+measured.
+
+* **The frame battery.** 1,620 in-vocabulary queries, 917 refused by the
+  shipped gate. Under the shipped rule (first separating input) every one is
+  settled by **one** ask: 917 asks, 917 answered, 917 right, 0 wrong. Under
+  the item's rule (the input leaving the fewest families fitting) the same:
+  917 asks, 917 right, 0 wrong. Choosing the better example buys nothing.
+* **The stored ARC tasks.** 50 tasks, 53 test inputs: **51 refuse with no
+  hypothesis fitting at all** (0 survivors), 2 are answered, and none refuses
+  as ambiguous or untested. The item's method needs two survivors to choose
+  between; here the version space is empty, so a teaching example cannot help.
+
+**Verdict.** The item cannot help the machine in a functional way now. Its
+worth is Lean-checked scope — a language whose words carry exact dimensions
+and whose plans are provably cheapest — and that can enter only through a
+re-rooting port whose one failing check is `lake build`, which this workspace
+does not have. The item stays at *triaged*; nothing of it was copied in (D22).
+
+**Recorded.** `studies/MOG_CUBE_LANGUAGE_STUDY.md` (a reading, not a test: no
+marks are declared and none is claimed), its manifest, and
+`studies/scripts/mog_cube_transfer_probe.py` for the two transfer figures.
+`glm_universal.corpus.lean_deliveries.mog_cube_report` recomputes the file
+counts, and `tests/test_lean_deliveries.py` holds its contract.
+
+**Not run.** The corpus checks, the census, the pinned takes and the sign-off
+gates are held by the owner (§0 of `AGENTS.md`); no Lean was built.
+
 ## Phase 233 — the repository reorganised to the directive
 
 **The owner's revaluation (13 December 2026).** The directive is now stated at
