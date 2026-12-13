@@ -503,19 +503,28 @@ def _loss_clause(t: str) -> Tuple[str, Fraction]:
     return t[:m.start()].strip(), _fraction_of(phrase, "wave", "LINE_NOT_EXACT")
 
 
-def _loss_note(lost: Fraction) -> str:
-    """What the loss does, in words; only called once the loss is in range."""
-    if lost == 0:
+def _line_result(gamma: sm.GaussQ, turns: int, lost: Fraction
+                 ) -> Tuple[sm.GaussQ, Fraction]:
+    """The rotated ``Gamma`` and the factor it keeps, with the refusal named."""
+    try:
+        return sm.lossy_line(gamma, turns, lost), sm.line_loss_factor(lost)
+    except sm.LineRefusal as exc:
+        raise Refusal(f"{exc.reason}: {exc}") from exc
+
+
+def _loss_note(factor: Fraction) -> str:
+    """What the loss does, in words; a factor of one is a lossless line."""
+    if factor == 1:
         return "lossless, so |Gamma| keeps its magnitude"
-    return (f"a loss of {lost} of the reflected wave, so |Gamma| is scaled by "
-            f"{Fraction(1) - lost}")
+    return (f"a loss of {1 - factor} of the reflected wave, so |Gamma| is "
+            f"scaled by {factor}")
 
 
-def _line_step(turns: int, lost: Fraction) -> str:
-    """The rotation as one written step, with the loss only when there is one."""
-    if lost == 0:
+def _line_step(turns: int, factor: Fraction) -> str:
+    """The rotation as one written step, with the factor only when it is not 1."""
+    if factor == 1:
         return f"Gamma -> Gamma * (-j)^{turns}"
-    return f"Gamma -> Gamma * (-j)^{turns} * {Fraction(1) - lost}"
+    return f"Gamma -> Gamma * (-j)^{turns} * {factor}"
 
 
 def _turns(phrase: str) -> int:
@@ -586,10 +595,7 @@ def frame_line(t: str) -> Optional[EngAnswer]:
             raise Refusal(f"{exc}: the load {load.render()} ohm on {z0} ohm "
                           f"has no finite reflection coefficient")
         turns = _turns(m.group("by"))
-        try:
-            g2 = sm.lossy_line(g, turns, lost)
-        except sm.LineRefusal as exc:
-            raise Refusal(f"{exc.reason}: {exc}") from exc
+        g2, factor = _line_result(g, turns, lost)
         try:
             z2 = sm.z_of(g2)
         except ZeroDivisionError as exc:
@@ -600,36 +606,33 @@ def frame_line(t: str) -> Optional[EngAnswer]:
             "line",
             f"Z = {big.render()} ohm, z = {z2.render()}, Gamma = "
             f"{g2.render()}  (a line of {m.group('by')} turns the load by "
-            f"{turns} quarter turns, {_loss_note(lost)}; |Gamma|^2 = "
+            f"{turns} quarter turns, {_loss_note(factor)}; |Gamma|^2 = "
             f"{g2.norm2()})",
             "derive",
             (f"z = Z/Z0 = {z.render()}",
              f"Gamma = (z - 1)/(z + 1) = {g.render()}",
-             f"{_line_step(turns, lost)} = {g2.render()}",
+             f"{_line_step(turns, factor)} = {g2.render()}",
              f"z = (1 + Gamma)/(1 - Gamma) = {z2.render()}"),
             {"impedance": big.render(), "z": z2.render(),
              "gamma": g2.render(), "quarter_turns": str(turns),
-             "loss_factor": str(Fraction(1) - lost),
+             "loss_factor": str(factor),
              "reflected_power": str(g2.norm2())})
     m = _LINE_GAMMA.match(t)
     if not m:
         return None
     gamma = _parse_complex(m.group(1))
     turns = _turns(m.group("by"))
-    try:
-        g2 = sm.lossy_line(gamma, turns, lost)
-    except sm.LineRefusal as exc:
-        raise Refusal(f"{exc.reason}: {exc}") from exc
+    g2, factor = _line_result(gamma, turns, lost)
     return EngAnswer(
         "line",
         f"Gamma = {g2.render()}  (a line of {m.group('by')} turns it by "
-        f"{turns} quarter turns, {_loss_note(lost)}; |Gamma|^2 = "
+        f"{turns} quarter turns, {_loss_note(factor)}; |Gamma|^2 = "
         f"{g2.norm2()})",
         "derive",
         (f"Gamma = {gamma.render()}",
-         f"{_line_step(turns, lost)} = {g2.render()}"),
+         f"{_line_step(turns, factor)} = {g2.render()}"),
         {"gamma": g2.render(), "quarter_turns": str(turns),
-         "loss_factor": str(Fraction(1) - lost),
+         "loss_factor": str(factor),
          "reflected_power": str(g2.norm2())})
 
 
