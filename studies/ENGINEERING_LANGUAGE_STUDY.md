@@ -12,9 +12,9 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
-*Last altered 13 December 2026 (Phase 235: §4 gains the lossless line — the
-reference-plane rotation the supplied record lists as an RF extension and the
-tree did not have — its two named refusals, and its 8 checks).*
+*Last altered 13 December 2026 (Phase 236: the lossless line has words — the
+`line` frame, its 12-question set scored 9 answered and 3 refused by name, and
+§12, the next round declared.  Phase 235: §4.1, the line and its 8 checks.)*
 
 ---
 
@@ -149,8 +149,27 @@ reflected power kept at every turn; and a matched load matched at every turn.
 `smith_report()` carries the result as its `line` figure, and 10 tests in
 `tests/test_engineering.py` hold the same ground, the refusals included.
 
-The line adds no question to the engineering surface yet: `speak` has no
-frame for it, so it is a capability of the module, not of the answer path.
+**The line has words (Phase 236).** `speak` gains the `line` frame, so the
+module's capability is also a capability of the answer path:
+
+| what is asked | what the machine does |
+|---|---|
+| *rotate reflection coefficient 1/3 by an eighth of a wavelength* | answered: `Gamma = -1/3j`, one quarter turn, `|Gamma|^2 = 1/9` kept |
+| *rotate the load 2 - 3j ohm by a quarter of a wavelength on a 50 ohm line* | answered: `Z = 5000/13 + 7500/13j`, the load inverted and mapped back |
+| *how many quarter turns are in a quarter of a wavelength* | answered: 2 |
+| *rotate reflection coefficient 1/3 by one third of a wavelength* | **refused**, `LINE_NOT_QUARTER_TURN`, and the text names `8/3` |
+| *rotate reflection coefficient 1/3 by 0.125 of a wavelength* | **refused**, `LINE_NOT_EXACT`, before any conversion (D7) |
+
+A refusal now carries its declared name first in its reason, so a caller can
+count it. `speak.LINE_QUESTIONS` is the frame's 12-question set, and
+`speak.line_surface()` scores it: **9** answered with the exact figure the
+line checks state, **3** refused by the name `smith` declares, **0** wrong.
+`tools engineering` prints the figure, `engineering_report()` carries it as
+`line_language`, and eight tests hold the words, both names and the set. It is
+a coverage set, not a held-out one: it was written with the frame. The 63
+preregistered questions are untouched and still score 53 correct, 10 correct
+refusals, 0 wrong; the frame reads none of the 374 questions the machine
+already answers.
 
 ## 5. Electro-mechanical analogies
 
@@ -306,7 +325,59 @@ at both layers, and the rules that license the answers are proved.
   would let W2 separate *P*, *Q* and *S* instead of refusing.
 * The blind ranking of the record's candidate table, once the load model is
   supplied.
-* The lossless line's own surface: a frame in `speak` that reads *rotate this
-  reflection coefficient by an eighth of a wavelength*, so the module's 8
-  checks can be asked as questions. The module and its refusals are in
-  (§4.1); the words are not.
+* The lossless line's own surface is **taken** (Phase 236, §4.1): the `line`
+  frame answers 9 of its 12 questions and refuses 3 by name. What the line
+  still cannot do is a lossy line: attenuation is a real factor on `Gamma`,
+  and the tree has no place for it yet.
+* The next round is declared in §12: typed phasor operators, so the surface
+  can reason with phase instead of refusing it.
+
+## 12. The next round, declared (13 December 2026)
+
+**The question.** §9 states this study's largest limit: the wheels read
+monomial laws only, so *sums, signs, phase, conjugation* are outside them, and
+`W2-03` — active, reactive and apparent power — is untouched. The record's
+Priority 5 asks for the same thing. Can the GLM reason with **phase**, exactly,
+and separate `P`, `Q` and `S` where the wheel now refuses?
+
+**Why this and not another intake item.** It is the one gap the tree can close
+with arithmetic it already holds: a phase that is a whole number of quarter
+turns is exact in the same way the lossless line is, and `smith.GaussQ` is
+already the algebra. The alternative — the record's blind ranking — needs VNA
+traces the item does not ship, so it stays blocked.
+
+**What will be built.** `engineering/phasors.py`: an exact phasor over
+`GaussQ` (rms magnitude convention, `e^{+j omega t}`, so `S = V I*`), the typed
+operators `conjugate`, `magnitude_squared` and `sum` at one frequency, and the
+complex power `S = P + jQ` with `P` in watt and `Q` in volt-ampere reactive. A
+`phasor` frame in `speak` reads *what is the active power of 10 V rms across 2
+oj …* and *what is the complex power of … by an eighth of a cycle out of phase*.
+The phase is read in quarter turns, because the tree holds no irrational
+angle; `smith.quarter_turns_of_wavelengths`'s rule is the pattern.
+
+**The marks, declared before any of it is measured.**
+
+| mark | what it asks | what would meet it |
+|---|---|---|
+| P1 | the typed identities are exact | `S = P + jQ`, `P = |V||I| cos phi`, `Q = |V||I| sin phi`, `|S|^2 = P^2 + Q^2` on **5** declared cases at phase 0, one, two and three quarter turns |
+| P2 | the wheel's refusal is closed | `W2-03`'s three questions (active, reactive, apparent) answered where the surface now refuses all three |
+| P3 | still no float | a phase that is not a whole quarter turn refused `PHASE_NOT_QUARTER_TURN`; a decimal magnitude refused `PHASE_NOT_EXACT` |
+| P4 | nothing else moves | the frame reads **0** of the 374 questions the machine already answers; the 63 score 53 / 10 / 0 and the line's set 9 / 3 / 0, unchanged |
+| P5 | declared, then run | 12 AC questions with labels written from textbook AC theory, committed **alone** before the frame is run against them |
+| P6 | the degeneracy control | with the phase set to zero the frame reproduces the wheel's own `power = voltage * current`; any other value fails the mark |
+| P7 | the convention is not smuggled | the sign convention is declared (rms, `e^{+j omega t}`); a question that names the other convention is answered under the named one, and an unnamed disagreement is refused as ambiguous |
+
+**Controls.** P6 is the degeneracy control: a capability that changes a
+resistive answer has broken the wheel, not extended it. P7 is the convention
+control: `S = V I*` and `S = V* I` swap the sign of `Q`, so a frame that does
+not notice the convention is relabelling, not reasoning.
+
+**What it would decide.** Whether the machine can answer an AC power question
+exactly — the record's Priority 5 and this study's stated limit — or whether
+phase stays outside it. Either answer is a result and goes in §5 here.
+
+**Cost.** One module, one frame, one test file, one section of this study, one
+phase of `MASTER_PLAN.md`. No corpus check, census, pinned take or sign-off
+gate is needed, so the owner's hold is not touched. The Lean statements
+(`S = P + jQ`, `|S|^2 = P^2 + Q^2`) are written and checked statically; the
+build is the owner's, as §8 says.

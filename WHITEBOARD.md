@@ -1,5 +1,33 @@
 # Whiteboard — the round in progress
 
+## No round in flight — the line in words, and the next round declared (13 December 2026)
+
+**The line.** Give the lossless line words, so it can be asked and refused by
+name, then declare the round that adds the capability the study names as its
+biggest limit.
+
+**What was built.** `smith.LINE_REFUSALS` is in `smith.__all__`. `speak` gains
+the `line` frame: *rotate reflection coefficient 1/3 by an eighth of a
+wavelength* is answered (`Gamma = -1/3j`, one quarter turn), *rotate the load
+2 - 3j ohm by a quarter of a wavelength on a 50 ohm line* is answered
+(`Z = 5000/13 + 7500/13j`), and a length that is not a quarter turn is refused
+`LINE_NOT_QUARTER_TURN` with the count it would need, a decimal length
+`LINE_NOT_EXACT` before conversion. A refusal now names itself first.
+
+**Measured.** 12 questions: **9 answered, 3 refused by name, 0 wrong**
+(`speak.line_surface()`, printed by `tools engineering`). The 63 preregistered
+questions are unchanged at 53 / 10 / 0, and the frame reads none of the 374
+questions the machine already answers.
+
+**Declared next.** `ENGINEERING_LANGUAGE_STUDY.md` §12: typed phasor
+operators — exact `S = P + jQ` at a phase stated in quarter turns — with seven
+marks and two controls fixed before measuring. Resume from that section.
+
+**Not done.** No lossy line. No corpus check, census, pinned take or sign-off
+gate ran: they are held.
+
+*Last altered 13 December 2026 (Phase 236).*
+
 ## No round in flight — the lossless line on the Smith chart (13 December 2026)
 
 **The line.** Build the reference-plane rotation that the `formula_wheel`

@@ -187,6 +187,46 @@ as everything else: only the open phase is state.
 
 ---
 
+## Phase 236 — the line asked in words, and the next round declared
+
+**The line.** Phase 235 built the rotation and left it wordless. This round
+gave it words, made the names part of the modules' surfaces, and declared what
+comes next.
+
+**What was built.** `smith.LINE_REFUSALS` is declared in `smith.__all__`, so a
+refusal's name is part of the module's surface and not only of its code.
+`speak` gains the `line` frame — the tenth — which reads *rotate this
+reflection coefficient by an eighth of a wavelength* and *rotate the load
+2 - 3j ohm by a quarter of a wavelength on a 50 ohm line*, in fractions, in
+integers or in words (`an eighth`, `a quarter`, `a half`), and refuses a
+length that is not a whole number of quarter turns with
+`LINE_NOT_QUARTER_TURN` naming the count it would need (`8/3`), and a decimal
+length with `LINE_NOT_EXACT` before any conversion (D7). A refusal now carries
+its declared name first in its reason and in `Refusal.reason`, so refusals can
+be counted rather than read.
+
+**Measured.** `speak.LINE_QUESTIONS`, 12 questions: **9 answered** with the
+exact figure `smith.line_checks()` states, **3 refused by name**, **0 wrong**;
+`speak.line_surface()` scores it, `engineering_report()` carries it as
+`line_language`, and `tools engineering` prints it. `test_engineering.py`: **44
+passed**, 9 of them new. The 63 preregistered questions are untouched (53
+correct, 10 correct refusals, 0 wrong) and the frame reads none of the 374
+questions the machine already answers.
+
+**Declared.** [`ENGINEERING_LANGUAGE_STUDY.md`](studies/ENGINEERING_LANGUAGE_STUDY.md) §12: the next round is typed
+phasor operators — exact complex power, `S = P + jQ` at a phase stated in
+quarter turns — with seven marks and two controls (the zero-phase degeneracy
+control and the convention control) fixed before any of it is measured. That
+closes the study's own largest stated limit (monomial laws only) and the
+record's Priority 5.
+
+**Not done.** A lossy line: attenuation is a real factor on `Gamma` and has no
+place in the tree yet. No corpus check, census, pinned take or sign-off gate
+ran (held, §0 of `AGENTS.md`).
+
+**Recorded.** `studies/ENGINEERING_LANGUAGE_STUDY.md` §4.1 and §12, the
+engineering row of [`SYSTEM.md`](SYSTEM.md), and [`WHITEBOARD.md`](WHITEBOARD.md).
+
 ## Phase 235 — the lossless line on the Smith chart, exact at a quarter turn
 
 **The line.** Phase 234's reading of the untested intake items found one

@@ -39,7 +39,10 @@ turns, so :func:`quarter_turns_of_wavelengths` converts a length in
 wavelengths and **refuses** any length that is not a whole number of quarter
 turns, naming the exact count it would need.  A float-like length is refused
 before it is converted (D7).  The refusal's ``reason`` is the machine's word
-for it, so refusals can be counted.
+for it, so refusals can be counted.  The words for the line are the ``line``
+frame of :mod:`glm_universal.engineering.speak`: *rotate this reflection
+coefficient by an eighth of a wavelength* is answered, and a length that is
+not a quarter turn is refused there by the same name (:data:`LINE_REFUSALS`).
 
 Matching
 --------
@@ -52,9 +55,9 @@ is declared directly in rad/s, so no ``2*pi`` ever enters the arithmetic.
 
 *Created 9 December 2026 (the formula-wheel round, the Smith chart).*
 
-*Last altered 13 December 2026 (Phase 235: the lossless line — the
-reference-plane rotation, exact at a whole number of quarter turns and refused
-with a named reason otherwise).*
+*Last altered 13 December 2026 (Phase 236: :data:`LINE_REFUSALS` declared in
+``__all__``, so a refusal's name is part of the module's surface; the line's
+words are in ``speak``'s ``line`` frame.  Phase 235 built the line.)*
 """
 
 from __future__ import annotations
@@ -68,8 +71,9 @@ __all__ = [
     "GaussQ", "gamma_of", "z_of", "normalise", "vswr", "reflected_power",
     "is_passive", "resistance_circle", "reactance_circle", "smith_checks",
     "SeriesRLC", "l_network_search", "smith_report", "rational_sqrt",
-    "LineRefusal", "QUARTER_TURNS_PER_WAVELENGTH", "quarter_turns_of_wavelengths",
-    "line_rotation", "rotated_load", "line_checks",
+    "LineRefusal", "LINE_REFUSALS", "QUARTER_TURNS_PER_WAVELENGTH",
+    "quarter_turns_of_wavelengths", "line_rotation", "rotated_load",
+    "line_checks",
 ]
 
 

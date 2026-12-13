@@ -15,6 +15,8 @@ here, one module above the core, next to :mod:`glm_universal.figures`.
     PYTHONPATH=src python3 -m glm_universal.tools directives
     PYTHONPATH=src python3 -m glm_universal.tools signoff
 
+*Last altered 13 December 2026 (Phase 236: ``engineering`` prints the lossless line's words -- its question set answered, refused by name, and wrong).*
+
 *Last altered 13 December 2026 (Phase 233: ``layout`` -- the repository's five faces, every top-level entry with none, and the moves the map declares, `GLM_REPOSITORY_MAP.md`).*
 
 *Last altered 12 December 2026 (Phase 217: ``read-perspective`` -- one declared read perspective on the corpus's own address stream, `studies/RGB_STUDY.md` §17).*
@@ -4345,6 +4347,10 @@ def _engineering(args) -> int:
           f"(baseline {lang['baseline']})")
     print(f"                  stress now {lang['stress_now']['counts']}, "
           f"first run {lang['stress_first_run']}")
+    line = report["line_language"]
+    print(f"line in words     {line['correct']} of {line['questions']} "
+          f"answered, {line['refused_by_name']} refused by name, "
+          f"{line['wrong']} wrong")
     return 0
 
 

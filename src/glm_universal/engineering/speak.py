@@ -1,19 +1,25 @@
 """``glm_universal.engineering.speak`` -- asking the GLM in engineering terms.
 
-*Last altered 31 October 2026 (repository check): the ``domains`` frame
-restored as the first of the frames -- the frame of the domain wheels and of
-Phase 170's declared contexts (*across domains where ...*), which the
-engineering surface read before the reorganisation (``runtime/toolbox.py``
-still describes "the ten engineering frames"; the code is
+*Last altered 13 December 2026 (Phase 236): the ``line`` frame -- the lossless
+line of :mod:`glm_universal.engineering.smith` asked in words, with its two
+refusals carried by the names ``smith`` declares, and its own question set
+(:data:`LINE_QUESTIONS`) scored by :func:`line_surface`.  Earlier: 31 October
+2026 (repository check) restored the ``domains`` frame as the first of the
+frames -- the frame of the domain wheels and of Phase 170's declared contexts
+(*across domains where ...*), which the engineering surface read before the
+reorganisation (``runtime/toolbox.py`` still describes "the ten engineering
+frames"; the code is
 :func:`glm_universal.engineering.domains.frame_domains`).  It reads only a
 question that ends *across domains* or *across domains where ...*, which no
 evaluation question does.*
 
 The surface
 -----------
-Nine frames read an engineering question into one of the exact operations
+Ten frames read an engineering question into one of the exact operations
 of this package, and each either answers with the working shown or refuses
-with the reason:
+with the reason.  A refusal a frame takes from a module's own named refusal
+(such as ``smith.LINE_REFUSALS``) carries that name first in its reason, so a
+caller can count it rather than read a sentence:
 
 ``domains``     *derive density from mass and volume across domains* -- the
                 solve over the domain wheels, crossing only declared
@@ -35,6 +41,10 @@ with the reason:
 ``smith``       reflection coefficient, VSWR, reflected power, normalised
                 impedance, the inverse map and passivity, after the load and
                 the reference are checked to share a dimension;
+``line``        *rotate this reflection coefficient by an eighth of a
+                wavelength* -- the lossless line's reference-plane rotation,
+                exact at a whole number of quarter turns and refused by name
+                (``LINE_NOT_QUARTER_TURN``, ``LINE_NOT_EXACT``) otherwise;
 ``analogy``     the counterpart of a quantity, or a whole formula translated,
                 under a *named* analogy -- unnamed and disagreeing is refused;
 ``resonance``   resonant angular frequency, quality factor and damping ratio
@@ -68,11 +78,21 @@ from . import union as un
 from . import wheels as wh
 
 __all__ = ["EngAnswer", "Refusal", "FRAMES", "answer", "ask_engineering",
-           "UNIT_QUANTITY"]
+           "UNIT_QUANTITY", "LENGTH_WORDS", "LINE_QUESTIONS", "line_surface"]
 
 
 class Refusal(ValueError):
-    """A frame read the question and declines to answer it, with a reason."""
+    """A frame read the question and declines to answer it, with a reason.
+
+    ``reason`` is the declared name of the refusal when the frame carries one
+    from the module it read (``smith.LINE_REFUSALS``); a plain refusal leaves
+    it empty.  The name is also the first word of the message, so the text of
+    a refusal says which one it is.
+    """
+
+    def __init__(self, message: str, reason: str = "") -> None:
+        super().__init__(message)
+        self.reason = reason
 
 
 @dataclass(frozen=True)
@@ -418,6 +438,213 @@ def frame_smith(t: str) -> Optional[EngAnswer]:
 
 
 # ---------------------------------------------------------------------------
+# frame: the lossless line
+# ---------------------------------------------------------------------------
+
+#: The length words the line reads, as exact fractions of a wavelength.
+LENGTH_WORDS: Mapping[str, Fraction] = {
+    "eighth": Fraction(1, 8), "sixteenth": Fraction(1, 16),
+    "twelfth": Fraction(1, 12), "sixth": Fraction(1, 6),
+    "quarter": Fraction(1, 4), "third": Fraction(1, 3),
+    "half": Fraction(1, 2), "whole": Fraction(1), "wavelength": Fraction(1),
+}
+
+_LENGTH_WORD = re.compile(
+    r"^(?:(?:an?|one|the)\s+)?"
+    r"(?P<word>eighth|sixteenth|twelfth|sixth|quarter|third|half|whole|"
+    r"wavelength)(?:\s+(?:of\s+a\s+|a\s+)?wavelengths?)?$")
+
+_LINE_GAMMA = re.compile(
+    rf"^rotate (?:the )?(?:reflection coefficient|gamma) {_CPLX} "
+    rf"by (?P<by>.+)$")
+
+_LINE_LOAD = re.compile(
+    rf"^rotate (?:the )?load {_CPLX} (?P<unit>\w+) by (?P<by>.+?) "
+    rf"on an? (?P<z0>{_NUM}) (?P<z0unit>\w+) (?:line|reference|system)$")
+
+_LINE_TURNS = re.compile(
+    r"^how many quarter turns (?:are|is) (?:in|there in) (?P<by>.+)$")
+
+
+def _wavelengths(text: str) -> Fraction:
+    """A length in wavelengths, exact, or a refusal that says what to write.
+
+    The words carry a fraction (``1/8``), an integer, or one of
+    :data:`LENGTH_WORDS`.  A decimal is refused by name before it is
+    converted: a float-like length is not a length this tree states (D7).
+    """
+    piece = re.sub(r"\s+", " ", text.strip())
+    if re.search(r"\d\.\d", piece):
+        raise Refusal(
+            f"LINE_NOT_EXACT: {piece!r} is a decimal length, and the line "
+            f"reads exact lengths only -- write 1/8, or an eighth",
+            "LINE_NOT_EXACT")
+    m = _LENGTH_WORD.match(piece)
+    if m:
+        return LENGTH_WORDS[m.group("word")]
+    plain = re.sub(r"\s+(?:of\s+a\s+|a\s+)?wavelengths?$", "",
+                   piece).strip()
+    m = re.fullmatch(r"(\d+)/(\d+)", plain)
+    if m and int(m.group(2)) != 0:
+        return Fraction(int(m.group(1)), int(m.group(2)))
+    if re.fullmatch(r"\d+", plain):
+        return Fraction(int(plain))
+    raise Refusal(f"cannot read {piece!r} as a length in wavelengths; give a "
+                  f"fraction such as 1/8, or a name such as an eighth")
+
+
+def _turns(phrase: str) -> int:
+    """The quarter turns a length adds, with ``smith``'s name on a refusal."""
+    try:
+        return sm.quarter_turns_of_wavelengths(_wavelengths(phrase))
+    except sm.LineRefusal as exc:
+        raise Refusal(f"{exc.reason}: {exc}", exc.reason) from exc
+
+
+def _check_impedance_unit(word: str) -> None:
+    """Refuse ``word`` unless it is a unit the register reads as impedance."""
+    if word not in UNIT_QUANTITY:
+        raise Refusal(f"the unit {word!r} is not one the RF frame grounds")
+    if not _same_dimension(UNIT_QUANTITY[word], "impedance"):
+        raise Refusal(f"a {word} measures {UNIT_QUANTITY[word]}, not "
+                      f"impedance: Z and Z0 must share a dimension before "
+                      f"z = Z/Z0 means anything")
+
+
+def frame_line(t: str) -> Optional[EngAnswer]:
+    """*rotate this reflection coefficient by an eighth of a wavelength*.
+
+    The lossless line of :func:`smith.line_rotation`, in words.  A length is
+    read as a fraction of a wavelength (``1/8``, ``an eighth``, ``a quarter``)
+    and converted to quarter turns -- one wavelength is eight.  A length that
+    is not a whole number of quarter turns is refused with
+    ``LINE_NOT_QUARTER_TURN``, and the refusal names the exact count it would
+    need; a decimal is refused with ``LINE_NOT_EXACT`` before conversion.
+
+    *Last altered 13 December 2026 (Phase 236).*
+    """
+    m = _LINE_TURNS.match(t)
+    if m:
+        turns = _turns(m.group("by"))
+        return EngAnswer(
+            "line", f"{turns} quarter turns  (one wavelength is "
+                    f"{sm.QUARTER_TURNS_PER_WAVELENGTH} quarter turns)",
+            "derive", (f"{m.group('by')} x "
+                       f"{sm.QUARTER_TURNS_PER_WAVELENGTH} = {turns}",),
+            {"quarter_turns": str(turns)})
+    m = _LINE_LOAD.match(t)
+    if m:
+        _check_impedance_unit(m.group("unit"))
+        _check_impedance_unit(m.group("z0unit"))
+        load = _parse_complex(m.group(1))
+        z0 = _frac(m.group("z0"))
+        if z0 <= 0:
+            raise Refusal("the reference impedance must be positive; a zero "
+                          "or negative Z0 normalises nothing")
+        z = sm.normalise(load, z0)
+        try:
+            g = sm.gamma_of(z)
+        except ZeroDivisionError as exc:
+            raise Refusal(f"{exc}: the load {load.render()} ohm on {z0} ohm "
+                          f"has no finite reflection coefficient")
+        turns = _turns(m.group("by"))
+        g2 = sm.line_rotation(g, turns)
+        try:
+            z2 = sm.z_of(g2)
+        except ZeroDivisionError as exc:
+            raise Refusal(f"{exc}: the line puts the load on the open "
+                          f"circuit, which has no finite impedance")
+        big = sm.GaussQ(z2.re * z0, z2.im * z0)
+        return EngAnswer(
+            "line",
+            f"Z = {big.render()} ohm, z = {z2.render()}, Gamma = "
+            f"{g2.render()}  (a line of {m.group('by')} turns the load by "
+            f"{turns} quarter turns; |Gamma|^2 = {g2.norm2()} at both "
+            f"planes)",
+            "derive",
+            (f"z = Z/Z0 = {z.render()}",
+             f"Gamma = (z - 1)/(z + 1) = {g.render()}",
+             f"Gamma -> Gamma * (-j)^{turns} = {g2.render()}",
+             f"z = (1 + Gamma)/(1 - Gamma) = {z2.render()}"),
+            {"impedance": big.render(), "z": z2.render(),
+             "gamma": g2.render(), "quarter_turns": str(turns),
+             "reflected_power": str(g2.norm2())})
+    m = _LINE_GAMMA.match(t)
+    if not m:
+        return None
+    gamma = _parse_complex(m.group(1))
+    turns = _turns(m.group("by"))
+    g2 = sm.line_rotation(gamma, turns)
+    return EngAnswer(
+        "line",
+        f"Gamma = {g2.render()}  (a line of {m.group('by')} turns it by "
+        f"{turns} quarter turns; |Gamma|^2 = {g2.norm2()}, kept)",
+        "derive",
+        (f"Gamma = {gamma.render()}",
+         f"Gamma -> Gamma * (-j)^{turns} = {g2.render()}"),
+        {"gamma": g2.render(), "quarter_turns": str(turns),
+         "reflected_power": str(g2.norm2())})
+
+
+#: The line's questions and the values a right answer carries.  Written with the
+#: frame, so this is a coverage set, not a held-out one: each expected figure is
+#: the one ``smith.line_checks()`` states from the definitions.  A question whose
+#: third field names a refusal must be refused by *that* name.
+LINE_QUESTIONS: Tuple[Tuple[str, Mapping[str, str], str], ...] = (
+    ("rotate reflection coefficient 1/3 by an eighth of a wavelength",
+     {"gamma": "-1/3j", "quarter_turns": "1", "reflected_power": "1/9"},
+     ""),
+    ("rotate reflection coefficient 1/3 by 1/8 of a wavelength",
+     {"gamma": "-1/3j", "quarter_turns": "1"}, ""),
+    ("rotate reflection coefficient 1/3 by a quarter of a wavelength",
+     {"gamma": "-1/3", "quarter_turns": "2"}, ""),
+    ("rotate reflection coefficient 1/3 by a half of a wavelength",
+     {"gamma": "1/3", "quarter_turns": "4"}, ""),
+    ("rotate gamma 2/5 - 1/2j by an eighth of a wavelength",
+     {"gamma": "-1/2 - 2/5j", "reflected_power": "41/100"}, ""),
+    ("rotate gamma 2/5 - 1/2j by a half of a wavelength",
+     {"gamma": "2/5 - 1/2j", "reflected_power": "41/100"}, ""),
+    ("rotate the load 2 - 3j ohm by a quarter of a wavelength on a 50 ohm "
+     "line",
+     {"z": "100/13 + 150/13j", "impedance": "5000/13 + 7500/13j",
+      "quarter_turns": "2"}, ""),
+    ("rotate the load 2 - 3j ohm by a half of a wavelength on a 50 ohm line",
+     {"z": "1/25 - 3/50j", "impedance": "2 - 3j", "quarter_turns": "4"},
+     ""),
+    ("how many quarter turns are in a quarter of a wavelength",
+     {"quarter_turns": "2"}, ""),
+    ("rotate reflection coefficient 1/3 by one third of a wavelength",
+     {}, "LINE_NOT_QUARTER_TURN"),
+    ("rotate reflection coefficient 1/3 by a sixth of a wavelength",
+     {}, "LINE_NOT_QUARTER_TURN"),
+    ("rotate reflection coefficient 1/3 by 0.125 of a wavelength",
+     {}, "LINE_NOT_EXACT"),
+)
+
+
+def line_surface() -> Dict[str, object]:
+    """The line asked in words: what it answers, what it refuses, and by name."""
+    correct = refused = 0
+    wrong: List[str] = []
+    for question, expected, refusal in LINE_QUESTIONS:
+        verdict, got, reason = answer(question)
+        if refusal:
+            ok = verdict == "refused" and reason.startswith(refusal)
+            if ok:
+                refused += 1
+        else:
+            ok = verdict == "answered" and all(
+                got.values.get(k) == v for k, v in expected.items())
+            if ok:
+                correct += 1
+        if not ok:
+            wrong.append(question)
+    return {"questions": len(LINE_QUESTIONS), "correct": correct,
+            "refused_by_name": refused, "wrong": len(wrong),
+            "wrong_questions": wrong}
+
+
+# ---------------------------------------------------------------------------
 # frame: analogy
 # ---------------------------------------------------------------------------
 
@@ -649,6 +876,7 @@ FRAMES = (("domains", frame_domains),
           ("union", frame_union), ("derive", frame_derive),
           ("wheel", frame_wheel),
           ("check", frame_check), ("smith", frame_smith),
+          ("line", frame_line),
           ("analogy", frame_analogy), ("resonance", frame_resonance),
           ("delta-sigma", frame_delta_sigma))
 

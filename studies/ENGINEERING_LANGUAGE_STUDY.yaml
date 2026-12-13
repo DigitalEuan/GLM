@@ -27,7 +27,8 @@ file_refs:
   - EngineeringWheels
   lean_held: []
   lean_missing: []
-  missing: []
+  missing:
+  - engineering/phasors.py
   prose: ENGINEERING_LANGUAGE_STUDY.md
   test:
   - test_engineering.py
@@ -44,7 +45,14 @@ layer:
   resolutions_tried: []
 marks:
   amended: []
-  declared: []
+  declared:
+  - P1
+  - P2
+  - P3
+  - P4
+  - P5
+  - P6
+  - P7
   met: []
   missed: []
 perturbations: []
@@ -85,6 +93,8 @@ sections:
   heading: 10. Verdict
 - anchor: 11-next
   heading: 11. Next
+- anchor: 12-the-next-round-declared-13-december-2026
+  heading: 12. The next round, declared (13 December 2026)
 status: closed
 successors: []
 superseded_by: ''

@@ -136,6 +136,68 @@ class TestLosslessLine(unittest.TestCase):
         self.assertEqual(smith.LINE_REFUSALS,
                          ("LINE_NOT_EXACT", "LINE_NOT_QUARTER_TURN"))
 
+    def test_the_refusal_names_are_in_the_module_surface(self):
+        self.assertIn("LINE_REFUSALS", smith.__all__)
+
+
+class TestLosslessLineWords(unittest.TestCase):
+    """The line asked in words, and refused by the names ``smith`` declares.
+
+    *Last altered 13 December 2026 (Phase 236).*
+    """
+
+    def test_the_surface_has_a_line_frame(self):
+        self.assertIn("line", [name for name, _ in speak.FRAMES])
+
+    def test_an_eighth_of_a_wavelength_multiplies_gamma_by_minus_j(self):
+        verdict, got, _ = speak.answer(
+            "rotate reflection coefficient 1/3 by an eighth of a wavelength")
+        self.assertEqual(verdict, "answered")
+        self.assertEqual(got.frame, "line")
+        self.assertEqual(dict(got.values)["gamma"], "-1/3j")
+        self.assertEqual(dict(got.values)["quarter_turns"], "1")
+        self.assertEqual(dict(got.values)["reflected_power"], "1/9")
+
+    def test_a_quarter_wavelength_inverts_the_load_in_words(self):
+        verdict, got, _ = speak.answer(
+            "rotate the load 2 - 3j ohm by a quarter of a wavelength on a "
+            "50 ohm line")
+        self.assertEqual(verdict, "answered")
+        self.assertEqual(dict(got.values)["impedance"],
+                         "5000/13 + 7500/13j")
+
+    def test_a_length_that_is_not_a_quarter_turn_is_refused_by_name(self):
+        verdict, _, reason = speak.answer(
+            "rotate reflection coefficient 1/3 by one third of a wavelength")
+        self.assertEqual(verdict, "refused")
+        self.assertTrue(reason.startswith("LINE_NOT_QUARTER_TURN"))
+        self.assertIn("8/3", reason)
+
+    def test_a_decimal_length_is_refused_by_name(self):
+        verdict, _, reason = speak.answer(
+            "rotate reflection coefficient 1/3 by 0.125 of a wavelength")
+        self.assertEqual(verdict, "refused")
+        self.assertTrue(reason.startswith("LINE_NOT_EXACT"))
+
+    def test_every_expected_refusal_name_is_declared(self):
+        for _, _, refusal in speak.LINE_QUESTIONS:
+            if refusal:
+                self.assertIn(refusal, smith.LINE_REFUSALS)
+
+    def test_the_line_scores_its_own_questions(self):
+        r = speak.line_surface()
+        self.assertEqual(r["wrong_questions"], [])
+        self.assertEqual(r["wrong"], 0)
+        self.assertEqual(r["correct"], 9)
+        self.assertEqual(r["refused_by_name"], 3)
+        self.assertEqual(r["correct"] + r["refused_by_name"],
+                         r["questions"])
+
+    def test_the_report_carries_the_line_language(self):
+        r = study.engineering_report()["line_language"]
+        self.assertEqual(r["questions"], len(speak.LINE_QUESTIONS))
+        self.assertEqual(r["wrong"], 0)
+
 
 class TestAnalogy(unittest.TestCase):
 

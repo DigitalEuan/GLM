@@ -26,6 +26,10 @@ consumer can compare evidence without re-deriving what it means.
 
 Everything is recomputed on each call -- about two seconds -- so there is no
 cache to go stale.  Exact and float-free.
+
+*Last altered 13 December 2026 (Phase 236): the ``line`` frame's own question
+set, :func:`glm_universal.engineering.speak.line_surface`, is carried in the
+report as ``line_language`` and given its faculty.*
 """
 
 from __future__ import annotations
@@ -44,7 +48,8 @@ __all__ = ["interference", "language_report", "engineering_report",
 #: D15: what a right answer from each frame is worth.
 FACULTY_OF_FRAME: Dict[str, str] = {
     "derive": "derive", "wheel": "derive", "check": "derive",
-    "smith": "derive", "resonance": "derive", "delta-sigma": "derive",
+    "smith": "derive", "line": "derive", "resonance": "derive",
+    "delta-sigma": "derive",
     "analogy": "derive or address (translation derives; a counterpart "
                "is read off a declared dictionary)",
 }
@@ -110,6 +115,7 @@ def engineering_report() -> Dict[str, object]:
                         "second_order_peak_state":
                             ds["second_order_peak_state"]},
         "language": language_report(),
+        "line_language": speak.line_surface(),
     }
 
 
