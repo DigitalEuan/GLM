@@ -67,6 +67,11 @@ marks of ``studies/INTAKE_CAPABILITY_STUDY.md``; ``connected-two`` says how
 many declared texts W6 exempts (the cases written for the Phase 186
 openings) and how many of them an opening reads.*
 
+*Last altered 13 December 2026 (Phase 248: ``connected-two`` prints W6 as the
+number of declared texts whose verdict moves when the English openings are
+switched off, and how many of them match an opening -- the mark now measures
+the router's law instead of forbidding a match).*
+
 *Last altered 4 December 2026 (the agent-development round): ``brief`` added
 -- the round's brief, read from ``WORK.yaml``, the study manifests, the stored
 gates and the intake ledger (:mod:`glm_universal.session`).*
@@ -931,10 +936,12 @@ def _connected_two(args: argparse.Namespace) -> int:
     for r in m["W5"]["rows"]:
         print(f"W5 rational       {r['text']}: {r['emitted']} term(s) "
               f"emitted, sound {r['sound']}, complete {r['complete']}")
-    print(f"W6 interference   {m['W6']['matched']} of "
-          f"{m['W6']['declared_texts']} declared texts match an opening "
-          f"(the {m['W6'].get('exempt', 0)} cases written for the Phase 186 "
-          f"openings exempt, {m['W6'].get('exempt', 0) - m['W6'].get('exempt_unread', 0)} "
+    print(f"W6 interference   {len(m['W6']['moved'])} of "
+          f"{m['W6']['declared_texts']} declared texts change verdict with "
+          f"the openings switched off ({m['W6']['matched']} match an "
+          f"opening; the {m['W6'].get('exempt', 0)} cases written for the "
+          f"Phase 186 openings exempt, "
+          f"{m['W6'].get('exempt', 0) - m['W6'].get('exempt_unread', 0)} "
           "of them read by one)")
     print(f"W7 phrased        {m['W7']['as_declared']} of "
           f"{m['W7']['questions']} as declared ({m['W7']['answered']} "

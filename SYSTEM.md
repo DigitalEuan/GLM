@@ -1139,7 +1139,12 @@ triaged laws. The two stream rules are proved
 `gosper_emit_sound`). Eleven declared English openings
 (`toolbox.TOOL_PHRASES`, e.g. "what is the continued fraction of X") reach a
 tool only after the planner, the grammar and the stepwise planner have all
-refused, and only if the tool answers. `toolbox.wiring_census` takes the
+refused, and only if the tool answers. An opening may match text an earlier
+surface answers -- `is pi less than 355/113` matches the `compare` opening, and
+the `compare` kind answers it first -- so what W6 forbids, and
+`tests/test_connected_two.py` measures, is that no declared question's verdict
+moves when `TOOL_PHRASES` is switched off: 0 of 461 on 13 December 2026, with 3
+matching an opening. `toolbox.wiring_census` takes the
 import closure of the answering path from source; every reasoning module
 outside it is declared in `toolbox.MEASUREMENT_ONLY` with its reason, and
 `tests/test_connected_two.py` fails on one that is neither. Recomputed by
@@ -1929,7 +1934,10 @@ PYTHONPATH=src python3 src/GLM.py -q "what is the nowmoment ladder"  # the same,
 
 ---
 
-*Last altered 13 December 2026 (Phase 247: the `-q` question above, which
+*Last altered 13 December 2026 (Phase 248: the openings' paragraph above --
+W6 measures that no declared verdict moves when `TOOL_PHRASES` is switched off,
+0 of 461, where it used to forbid a match; `is pi below 4` is answered only
+through the `compare` opening.  Phase 247: the `-q` question above, which
 reaches the ladder through the toolbox — the router's third road to a module,
 after the tool line and the query kind; the census it also moves reads 228 of
 288 reasoning modules reached, 60 declared.  Phase 246: three commands above — `nowmoment-ladder`,

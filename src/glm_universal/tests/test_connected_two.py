@@ -4,9 +4,11 @@ after a refusal, the wiring census, and the marks of
 ``studies/CONNECTED_MACHINE_TWO_STUDY.md``
 (:mod:`glm_universal.evaluation.connected_two_cases`).
 
-*Last altered 1 November 2026 (Phase 186): the eight evaluation cases written
-for the new English openings are exempted from
-``test_no_declared_text_matches_an_opening``, and must match one.*"""
+*Last altered 13 December 2026 (Phase 248): W6 is measured as the router's own
+law -- no opening moves a declared verdict -- instead of a ban on matching an
+opening, which the `tool compare` opening cannot keep: it is the only road for
+`is pi below 4` and it also matches `is pi less than 355/113`, which the
+`compare` kind answers before any opening is consulted.* """
 
 from __future__ import annotations
 
@@ -120,20 +122,39 @@ class TestTheOpenings(unittest.TestCase):
     """W6 and W7: the openings change no declared verdict, and read the
     declared English."""
 
-    def test_no_declared_text_matches_an_opening(self):
-        # The evaluation cases written at Phase 186 for the new openings are
-        # read by an opening on purpose (c2.PHASE186_OPENING_CASES), and are
-        # exempt; no other declared text may be.
+    @staticmethod
+    def _routed(text, session, openings):
+        saved = toolbox.TOOL_PHRASES
+        toolbox.TOOL_PHRASES = saved if openings else ()
+        try:
+            return router.route(session, text)
+        finally:
+            toolbox.TOOL_PHRASES = saved
+
+    def test_no_opening_moves_a_declared_verdict(self):
+        # W6, Phase 248: the openings are consulted only after every surface
+        # refused, so a declared text an opening matches is a fault only when
+        # the verdict moves.  The `tool compare` opening reads `is pi below 4`
+        # and matches `is pi less than 355/113` too, which the `compare` kind
+        # answers first: the match is counted, the move is what fails.  The
+        # evaluation cases written at Phase 186 for the newer openings are read
+        # by an opening on purpose, and must still be.
         from glm_universal.evaluation.cases import CASES
+        from glm_universal.runtime.session import GeometricSession
         exempt = {c.question for c in CASES
                   if c.id in c2.PHASE186_OPENING_CASES}
         self.assertEqual(len(exempt), len(c2.PHASE186_OPENING_CASES))
-        sets = router._declared_sets()
-        for texts in sets.values():
+        session = GeometricSession()
+        for texts in router._declared_sets().values():
             for text in texts:
-                if text in exempt:
+                if text in exempt or toolbox.phrase_tool(text) is None:
                     continue
-                self.assertIsNone(toolbox.phrase_tool(text), text)
+                with self.subTest(question=text):
+                    on = self._routed(text, session, True)
+                    off = self._routed(text, session, False)
+                    self.assertEqual((on.answered, on.surface),
+                                     (off.answered, off.surface),
+                                     "an opening moved this verdict")
         for text in exempt:
             self.assertIsNotNone(toolbox.phrase_tool(text), text)
 

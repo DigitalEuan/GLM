@@ -18,6 +18,12 @@ toolbox.wiring_census`).  This module holds what that is measured against:
 
 Exact throughout: integers and ``Fraction``.
 
+*Last altered 13 December 2026 (Phase 248): W6 is measured as the router's
+law -- each declared text an opening matches is routed with the openings on and
+with them off, and the verdict must not move -- so the `tool compare` opening
+may match `is pi less than 355/113`, which the `compare` kind answers first,
+while it stays the only road for `is pi below 4`.*
+
 *Last altered 1 November 2026 (Phase 186): W6 exempts the eight evaluation
 cases written to put the new openings of ``tool rule30``, ``tool
 conjecture``, ``tool derive`` and ``tool arc`` to the command line
@@ -191,6 +197,23 @@ def _gate_bfs(source: int, target: int, depth: int) -> int:
     return seen.get(target, -1)
 
 
+def _routed_with(text: str, session, openings: bool):
+    """One question routed with the English openings on, or switched off.
+
+    The control of W6 (Phase 248).  ``toolbox.TOOL_PHRASES`` is the single
+    definition of the openings, so switching it off is the whole of the
+    control; it is restored on leaving, whatever happens inside.
+    """
+    from ..runtime import router
+    from ..runtime import toolbox as tb
+    saved = tb.TOOL_PHRASES
+    tb.TOOL_PHRASES = saved if openings else ()
+    try:
+        return router.route(session, text)
+    finally:
+        tb.TOOL_PHRASES = saved
+
+
 def measure() -> Dict[str, object]:
     """The marks W1-W8 of ``studies/CONNECTED_MACHINE_TWO_STUDY.md`` §4."""
     from ..reasoning import exact_real as xr
@@ -256,23 +279,39 @@ def measure() -> Dict[str, object]:
                    "met": all(r["sound"] and not r["complete"]
                               for r in rrows)}
 
-    # W6 -- non-interference (Phase 186: the cases written for the new
-    # openings are exempt, and must be read by one)
+    # W6 -- non-interference (Phase 248: the mark is the router's law, not a
+    # ban on matching.  The openings are consulted only after the planner, the
+    # grammar and the stepwise planner have refused, so a declared text an
+    # opening matches is only a fault when the verdict *moves*: the `tool
+    # compare` opening is the only road for `is pi below 4`, and it also
+    # matches `is pi less than 355/113`, which the `compare` kind answers
+    # first.  Each declared text an opening matches is routed with the
+    # openings switched off, and must give the same verdict from the same
+    # surface.  Phase 186's eight cases are exempt and must be read by one.)
     from .cases import CASES
     exempt = {c.question for c in CASES if c.id in PHASE186_OPENING_CASES}
     sets = router._declared_sets()
     texts = [t for v in sets.values() for t in v] + \
         [t for t, _ in cc.ROUTED_MIXED]
-    matched = [t for t in texts
-               if t not in exempt and tb.phrase_tool(t) is not None]
+    session = GeometricSession()
+    matched = []
+    moved = []
+    for t in texts:
+        if t in exempt or tb.phrase_tool(t) is None:
+            continue
+        matched.append(t)
+        on = _routed_with(t, session, openings=True)
+        off = _routed_with(t, session, openings=False)
+        if (on.answered, on.surface) != (off.answered, off.surface):
+            moved.append(t)
     unread = [t for t in exempt if tb.phrase_tool(t) is None]
     marks["W6"] = {"declared_texts": len(texts), "matched": len(matched),
+                   "matched_texts": matched, "moved": moved,
                    "exempt": len(exempt), "exempt_unread": len(unread),
-                   "met": not matched and not unread
+                   "met": not moved and not unread
                    and len(exempt) == len(PHASE186_OPENING_CASES)}
 
     # W7 -- the phrased battery, through the router
-    session = GeometricSession()
     prows = []
     for question, expect in PHRASED:
         r = router.route(session, question)

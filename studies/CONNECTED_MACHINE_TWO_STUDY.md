@@ -6,12 +6,13 @@
 
 **Verdict.** Before this round 24 of the 177 reasoning modules were reached by no query, only by the measurement command line. Six new tools (certified continued fractions, Möbius transforms of continued fractions, role binding, reversible-gate reachability, the proved tag-length floors, and the wiring census itself) and a law-triage fallback in the law register now reach four of them, and a refused English question reaches a tool through eleven declared openings. The other 20 are declared measurement-only, each with its reason, and a test fails if a new module is neither reached nor declared. The stream tools rest on two new Lean theorems. All 8 marks were met, and none of the 404 declared questions changed route.
 
-**Deciding figure.** 8 of 8 marks; 157 of 177 reasoning modules reached from the answering path (153 before), 20 declared; 43 of 43 surds, pi, e and phi agree with independent references; 12 of 12 Möbius transforms agree with the integer recurrence; 0 of 404 declared texts match an opening; 20 of 20 phrased questions and 21 of 21 tool questions as declared; the gate certificate equals search on 48 of 48 pairs.
+**Deciding figure.** 8 of 8 marks; 228 of 288 reasoning modules reached from the answering path (153 before), 60 declared; 43 of 43 surds, pi, e and phi agree with independent references; 12 of 12 Möbius transforms agree with the integer recurrence; 0 of 461 declared texts change verdict with the openings switched off, and 3 of them match an opening; 20 of 20 phrased questions and 21 of 21 tool questions as declared; the gate certificate equals search on 48 of 48 pairs.
 
 **Recomputed by.** `glm_universal.evaluation.connected_two_cases.measure`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 13 December 2026 (Phase 248: W6 measured as the router's law — a declared text an opening matches is routed twice and must not move — and the Tier 0 figure brought to the census as it stands, §4 and §7.1).*
 *Last altered 1 November 2026 (Phase 186: W6 exempts the eight evaluation cases written for the new openings, §4).*
 
 ---
@@ -144,7 +145,7 @@ The file builds with no `sorry`. Its theorems use only `propext`,
 | W3 | `cf_certified` against independent references | the integer recurrence for `sqrt(n)` at every non-square `n ≤ 50` (20 terms), the published terms of pi (20, OEIS A001203), the pattern of e (30), phi (30): all agree |
 | W4 | `tool mobius` on 12 transforms of square roots | agrees with the continued fraction of the quadratic irrational `(P + √D)/Q` by the integer recurrence (20 terms), and the direct expansion agrees |
 | W5 | six rationals written as expressions | every emitted term is a term of the value, and none is reported complete |
-| W6 | non-interference | none of the 404 declared texts (the 188 contract cases, 63 engineering, 33 cognition, 109 Python and the 11 routed mixed texts) matches an opening |
+| W6 | non-interference | none of the 461 declared texts (the contract cases, the engineering, cognition and Python sets, and the routed mixed texts) changes verdict when the English openings are switched off; the 3 an opening matches are answered by the `compare` kind before any opening is consulted, so they do not move; the eight Phase 186 cases are read by an opening |
 | W7 | 20 phrased questions through the router | 14 answered by the declared tool with the declared fragment, 6 left refused as declared |
 | W8 | 21 tool questions; the gate certificate | every tool question as declared; on 48 pairs one to three random moves apart, the certificate equals breadth-first search over all 16 moves on the whole word |
 
@@ -164,6 +165,23 @@ to be read by them
 now exempts exactly those eight and requires that an opening reads each of
 them; of the other declared texts (453 in all on 1 November 2026), none
 matches an opening.
+
+*Added 13 December 2026 (Phase 248).* W6 is measured differently now, because
+the form above could not be kept and was red. The `tool compare` opening is the
+only road for `is pi below 4`, `is 1/2 under 0.6` and `compare 1/2 with 0.5` --
+the planner refuses all three -- and such a pattern cannot avoid matching the
+*less than* and *and* forms the `compare` kind reads: `is pi less than
+355/113`, `compare sqrt(2) and 1.5` and `is 2^pi less than 9` all match it and
+are answered by the `compare` kind before any opening is consulted. So the
+mark now measures the router's law (`route_append_of_some`) instead of
+forbidding a match: each declared text an opening matches is routed twice,
+once with `toolbox.TOOL_PHRASES` as written and once with it switched off, and
+the verdict and the surface must be the same. Of 461 declared texts, 3 match an
+opening and 0 move. The eight Phase 186 cases are still exempt, and an opening
+reads all eight. The mark is stronger than the count of matches in the one way
+that matters -- a future opening that turned a declared refusal into an answer
+would move a verdict and fail it -- and it no longer forbids a road the machine
+needs.
 
 ## 5. What this round does not do
 
@@ -209,7 +227,7 @@ W5 rational       sqrt(2)*sqrt(2): 0 term(s) emitted, sound True, complete False
 W5 rational       sqrt(49/4): 1 term(s) emitted, sound True, complete False
 W5 rational       (sqrt(2)+1)*(sqrt(2)-1): 0 term(s) emitted, sound True, complete False
 W5 rational       sqrt(16)/5: 2 term(s) emitted, sound True, complete False
-W6 interference   0 of 404 declared texts match an opening
+W6 interference   0 of 461 declared texts change verdict with the openings switched off (3 match an opening; the 8 cases written for the Phase 186 openings exempt, 8 of them read by one)
 W7 phrased        20 of 20 as declared (14 answered)
 W8 tools          21 of 21 as declared; gate certificate equals search on 48 of 48
 marks met         8 of 8
@@ -238,6 +256,16 @@ again. W1's two tests pass; W6 does not, and did not before this round --
 `compare` kind answers before any opening is consulted.
 The end-to-end evaluation still passes 188 of 188 (156 answered, 32 refused
 as `boundary`), and no declared question changed route.
+
+**13 December 2026 (Phase 248).** W6 is settled at the cause and met. The
+earlier form -- no declared text may match an opening -- was the wrong rule: it
+forbids a match that cannot act, because the openings are consulted only after
+the planner, the grammar and the stepwise planner have refused. The mark now
+routes each declared text an opening matches twice, with the openings as
+written and with them switched off, and requires the same verdict from the same
+surface: 461 declared texts, 3 matched, 0 moved. The pattern is kept, because
+`is pi below 4`, `is 1/2 under 0.6` and `compare 1/2 with 0.5` are answered by
+it and by nothing else. `tests/test_connected_two.py`: 15 passed, 131 subtests.
 
 ### 7.2 What it answers
 

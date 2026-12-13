@@ -1,6 +1,35 @@
 # Whiteboard — the round in progress
 
-## No round in flight — three readings answer a question (13 December 2026)
+## No round in flight — W6 settled at the cause (13 December 2026, Phase 248)
+
+**The line.** `6c1b2d05` was pushed. Then W6, red before Phase 247, was settled.
+
+**Which rule was wrong.** Not the opening. It is the only road for `is pi below
+4`, `is 1/2 under 0.6` and `compare 1/2 with 0.5`, and it cannot avoid matching
+`is pi less than 355/113`, which the `compare` kind answers first. The mark was
+wrong: it forbade a match that cannot act, because an opening is consulted only
+after the planner, the grammar and the stepwise planner have refused.
+
+**Measured.** Each declared text an opening matches is routed twice, with
+`TOOL_PHRASES` on and off, and must give the same verdict from the same surface:
+461 declared texts, 3 matched, 0 moved. The eight Phase 186 cases are still
+exempt and still read by one. `tests/test_connected_two.py`: 15 passed, 131
+subtests.
+
+**The lexicon, in answer to the question.** It was not shoved through. Its
+record says what was checked -- 1,838 entries folded, 45 repeated ids kept with
+their rows, the one empty vector pinned, 0 concordant pairs of 1,686,366, the
+grade a popcount in reverse -- and what was not: no outside source for a single
+value, Lean owed, no held check run. Its disposition is `declined`.
+
+**Not done.** No held check ran.
+
+Resume with `GLM.py -q "is pi below 4"`, or with the next intake item from
+`intake status`.
+
+*Last altered 13 December 2026 (Phase 248).*
+
+## No round in flight — three readings answer a question (13 December 2026, Phase 247)
 
 **The line.** `dc59d70d` was pushed. Then the three modules of Phase 246 were
 made reachable by a question, not only by a tool line: each is a tool of the
