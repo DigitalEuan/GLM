@@ -15,7 +15,7 @@ here, one module above the core, next to :mod:`glm_universal.figures`.
     PYTHONPATH=src python3 -m glm_universal.tools directives
     PYTHONPATH=src python3 -m glm_universal.tools signoff
 
-*Last altered 13 December 2026 (Phase 243: ``hidden-memory`` prints the benchmark's verification, the frame's checks and the eight declared questions -- the line the intake record's `glm_use` names.  Phase 242: ``engineering`` prints the rotational pair.)*
+*Last altered 13 December 2026 (Phase 246: three lines that no tool read now read their module -- ``nowmoment-ladder``, ``ghost-census`` and ``ubp-lexicon`` -- each printing its marks before its figures.  Phase 243: ``hidden-memory`` prints the benchmark's verification, the frame's checks and the eight declared questions -- the line the intake record's `glm_use` names.  Phase 242: ``engineering`` prints the rotational pair.)*
 
 *Last altered 13 December 2026 (Phase 239: ``engineering`` prints the four statements that carry the typed operators to wheel W5, and the mechanical set).*
 
@@ -4416,6 +4416,119 @@ def _hidden_memory(args) -> int:
 
 
 # ---------------------------------------------------------------------------
+#  the ladder's rule
+# ---------------------------------------------------------------------------
+
+def _nowmoment_ladder(args) -> int:
+    """The supplied ladder's rule read against its own table.
+
+    The marks are printed before the figures, so no figure is read before the
+    mark that decides it (D13).  The whole line costs about 0.2 s.  Two marks
+    miss: the item's rows are resolved at a rung that carries no number, and
+    its rate of 6 of 6 is not the rule's 1 of 6.
+    """
+    from .reasoning import nowmoment_ladder as ladder
+    got = ladder.marks()
+    counts = ladder.marks_report()
+    if args.json:
+        print(json.dumps({"marks": counts,
+                          "detail": {name: {"statement": statement, "held": held}
+                                     for name, statement, held in got},
+                          "figures": ladder.audit()}, indent=1, sort_keys=True))
+        return 0
+    print("the marks, declared before the figures")
+    for name, statement, held in got:
+        print(f"  {name}  {'met' if held else 'MISSED':<7} {statement}")
+    print()
+    print(ladder.report())
+    print(f"  marks met            {counts['met']}/{counts['marks']}, "
+          f"missed: {', '.join(counts['missed'])}")
+    return 0
+
+
+# ---------------------------------------------------------------------------
+#  the ghost census
+# ---------------------------------------------------------------------------
+
+def _ghost_census(args) -> int:
+    """The NOISE=0 census on the MOG, with its marks printed first.
+
+    The census costs about 6 s: it counts all 262,144 NOISE=0 vectors twice, one
+    labelling each.  The marks are the study's (``CATENARY_HODGE_PACKAGE_STUDY``
+    §3 and §9), read live; I3b and I4b miss, and the census's figures say why.
+    """
+    from .substrate import ghost_census as ghost
+    state = ghost.report()
+    got = ghost.marks(state)
+    counts = ghost.marks_report(state)
+    if args.json:
+        print(json.dumps({"marks": counts,
+                          "detail": {name: {"statement": statement, "held": held}
+                                     for name, statement, held in got},
+                          "i3": state["i3"], "i4": state["i4"],
+                          "tree": state["tree"], "identity": state["identity"]},
+                         indent=1, sort_keys=True, default=str))
+        return 0
+    print("the marks, declared before the census")
+    for name, statement, held in got:
+        print(f"  {name:4}  {'met' if held else 'MISSED':<7} {statement}")
+    print()
+    print("the census")
+    tree, identity = state["tree"], state["identity"]
+    print(f"  NOISE=0 vectors       {tree['noise_zero']} (8^6 = {tree['eight_to_the_sixth']})")
+    print(f"  tree MOG alignment    {tree['codewords']} codewords, {tree['ghosts']} ghosts")
+    print(f"  identity labelling    {identity['codewords']} codewords, {identity['ghosts']} ghosts")
+    print(f"  most any frame aligns {state['i3']['most_possible']}")
+    control = tree["random_control"]
+    octads = tree["octads"]
+    print(f"  ghost mean distance   {tree['ghost_distance']['mean']} "
+          f"(random control {control['mean']})")
+    print(f"  octad occupancy       chi2 {octads['chi2']} on {octads['dof']} dof, "
+          f"p upper bound {octads['p_upper']}, uniform at 1 pc: "
+          f"{not octads['non_uniform_at_1pc']}")
+    print(f"  marks met            {counts['met']}/{counts['marks']}, "
+          f"missed: {', '.join(counts['missed'])}")
+    return 0
+
+
+# ---------------------------------------------------------------------------
+#  the UBP lexicon
+# ---------------------------------------------------------------------------
+
+def _ubp_lexicon(args) -> int:
+    """The two UBP knowledge bases folded as one exact table, marks first.
+
+    The fold reads 1,838 entries in about 0.2 s.  U3 misses: the study's first
+    figure, the count of entries whose grade is a share of 24, returns 0 against
+    0 and so tells nothing; the rank agreement replaces it and U4 holds.
+    """
+    from .reasoning import ubp_lexicon as ubp
+    table = ubp.fold()
+    got = ubp.marks(table)
+    counts = ubp.marks_report(table)
+    if args.json:
+        print(json.dumps({"marks": counts,
+                          "detail": {name: {"statement": statement, "held": held}
+                                     for name, statement, held in got},
+                          "census": ubp.census(table), "figure": ubp.measure(table),
+                          "rank": ubp.rank_agreement(table)},
+                         indent=1, sort_keys=True, default=str))
+        return 0
+    print("the marks, declared before the table")
+    for name, statement, held in got:
+        print(f"  {name:4}  {'met' if held else 'MISSED':<7} {statement}")
+    print()
+    print(ubp.report(table))
+    rank = ubp.rank_agreement(table)
+    print("the rank agreement")
+    print(f"  tau                   {rank['tau']} on {rank['pairs']} pairs")
+    print(f"  far-apart control     {rank['far-apart tau']}")
+    print(f"  marks met            {counts['met']}/{counts['marks']}, "
+          f"missed: {', '.join(counts['missed'])}")
+    return 0
+
+
+# ---------------------------------------------------------------------------
 #  cognition
 # ---------------------------------------------------------------------------
 
@@ -7983,6 +8096,27 @@ def _parser() -> argparse.ArgumentParser:
                              "50 s)")
     memory.add_argument("--json", action="store_true")
     memory.set_defaults(handler=_hidden_memory)
+
+    ladder_line = sub.add_parser(
+        "nowmoment-ladder",
+        help="the supplied ladder's rule against its own table: five rungs, six "
+             "rows, and the rate the rule gives")
+    ladder_line.add_argument("--json", action="store_true")
+    ladder_line.set_defaults(handler=_nowmoment_ladder)
+
+    ghost_line = sub.add_parser(
+        "ghost-census",
+        help="the NOISE=0 census on the MOG: 8^6 vectors, the codewords inside "
+             "them, the ghosts, and the octads (about 6 s)")
+    ghost_line.add_argument("--json", action="store_true")
+    ghost_line.set_defaults(handler=_ghost_census)
+
+    lexicon_line = sub.add_parser(
+        "ubp-lexicon",
+        help="the two UBP knowledge bases folded as one exact table: the census, "
+             "the grade and the rank agreement")
+    lexicon_line.add_argument("--json", action="store_true")
+    lexicon_line.set_defaults(handler=_ubp_lexicon)
 
     speech = sub.add_parser(
         "python-speech",

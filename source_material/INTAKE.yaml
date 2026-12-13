@@ -453,11 +453,10 @@ items:
     gives: 'the item''s own rule audited against its own table: the five rungs with the ambiguity
       it gives each, its six rows verbatim, and the rule applied as written, so its claim of 6 of
       6 resolves is read as 1 of 6'
-    reaches: 'nothing yet: reasoning/nowmoment_ladder.py holds the ladder, the rows and the rule,
-      and its nine tests are the only path that reads it; no tool line and no query kind names it'
-    shows: 'nowmoment_ladder.audit: the rule''s own rate is 1 of 6 against the item''s 6 of 6, because
-      three rows resolve at the 4,096-coset rung the item calls high; tests/test_nowmoment_ladder.py
-      9 passed'
+    reaches: tool nowmoment-ladder prints the rungs, the rows and the rule, and declares its five
+      marks before the figures; reasoning/nowmoment_ladder.py behind it
+    shows: 'nowmoment_ladder.audit: the rule own rate is 1 of 6 against the item 6 of 6; tool nowmoment-ladder
+      prints 3/5 marks met and misses N3 and N4'
   disposition:
     decision: declined
     basis: Its own rule yields 1 of 6 where the item claims 6 of 6 (audited 9 December 2026, `NOWMOMENT_V4_STUDY`);
@@ -485,6 +484,13 @@ items:
     detail: 'passed (exit 0): every collected test passed (pytest); 9 passed'
     date: 9 December 2026
     fingerprint: sha256:3866b885d78b42130f736a211fc447f151c43471a6c129bb3fb739c317b20564
+  glm_use:
+    command: python3 -m glm_universal.tools nowmoment-ladder
+    date: 13 December 2026
+    shows: the rule's five rungs and the item's six rows, read at the exit status of a tool line that
+      declares its marks first
+    status: pass
+    output: 'marks met            3/5, missed: N3, N4'
   parts:
   - part: the differential tax max(0, dTAX)
     status: closed
@@ -521,9 +527,9 @@ items:
     restored and passing (47 tests).'
   last_action: '13 December 2026: GLM gain: the item''s own rule audited against its own table: the
     five rungs with the ambiguity it gives each, its six rows verbatim, and the rule applied as written,
-    so its claim of 6 of 6 resolves is read as 1 of 6 -- reached by nothing yet: reasoning/nowmoment_ladder.py
-    holds the ladder, the rows and the rule, and its nine tests are the only path that reads it; no
-    tool line and no query kind names it'
+    so its claim of 6 of 6 resolves is read as 1 of 6 -- reached by tool nowmoment-ladder prints the
+    rungs, the rows and the rule, and declares its five marks before the figures; reasoning/nowmoment_ladder.py
+    behind it'
   next_step: the item's own query loop, or the earlier Construction Ladder study's rung code, would
     settle whether the rungs are ordered as stated or the ambiguities are not what is stated; neither
     was supplied. Phases 2 to 4 wait on code the item does not carry
@@ -2990,6 +2996,11 @@ items:
     detail: 'passed (exit 0): every collected test passed (pytest); 26 passed'
     date: 13 December 2026
     fingerprint: sha256:fa19fe367509a30619f0e9f71d3105b140345cc76e855f1ecbeb8da1e9641303
+  - test: tests/test_hidden_memory.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 26 passed'
+    date: 13 December 2026
+    fingerprint: sha256:50db1d0efde590421a2709c462bf07fc54bc02e7615fe533a38aaf5676b4b179
   glm_use:
     command: python3 -m glm_universal.tools hidden-memory
     date: 13 December 2026
@@ -4689,11 +4700,12 @@ items:
     gives: 'the ghost-state census read on the tree''s own MOG alignment: 262,144 = 8^6 NOISE=0 vectors,
       of which 2,048 are codewords and 260,096 ghosts -- the most any frame of six 4-bit columns can
       align -- with the ghosts'' octad occupancy uniform'
-    reaches: substrate/ghost_census.py holds the census and its nine tests; no tool line and no query
-      kind reads it yet
-    shows: 'the census''s own figure: 2,048 codewords where the package expects 4,096, so 260,096
-      ghosts, and chi-squared about 535.6 on 758 degrees of freedom refuses the bound-state reading;
-      I1 and I3a met, I3 and I4 missed'
+    reaches: 'tool ghost-census prints the study four marks before the census and reads it: substrate/ghost_census.py
+      behind the line, 262,144 / 2,048 / 260,096 on the tree alignment and 128 / 262,016 on the identity
+      labelling'
+    shows: 'the census figure: 2,048 codewords where the package expects 4,096, so 260,096 ghosts,
+      and chi-squared about 535.6 on 758 degrees of freedom refuses the bound-state reading; tool
+      ghost-census prints 2/4 marks met, I3b and I4b missed'
   disposition:
     decision: declined
     basis: Its study misses I3, I4 and I3b and 2 of its 5 named tests fail; nothing of it is in the
@@ -4736,11 +4748,18 @@ items:
   - GhostCensusCount
   - GhostAlignment
   - GhostDistance
+  glm_use:
+    command: python3 -m glm_universal.tools ghost-census
+    date: 13 December 2026
+    shows: the NOISE=0 census read by a tool line that prints the study's four marks before the figures
+    status: pass
+    output: 'marks met            2/4, missed: I3b, I4b'
   last_action: '13 December 2026: GLM gain: the ghost-state census read on the tree''s own MOG alignment:
     262,144 = 8^6 NOISE=0 vectors, of which 2,048 are codewords and 260,096 ghosts -- the most any
     frame of six 4-bit columns can align -- with the ghosts'' octad occupancy uniform -- reached by
-    substrate/ghost_census.py holds the census and its nine tests; no tool line and no query kind
-    reads it yet'
+    tool ghost-census prints the study four marks before the census and reads it: substrate/ghost_census.py
+    behind the line, 262,144 / 2,048 / 260,096 on the tree alignment and 128 / 262,016 on the identity
+    labelling'
   next_step: 'the Lean lane decision, now open: `intake lean-defer catenary_hodge_package --decision
     "..." --why "..."` records it while the build is outstanding, or `confirm-build` closes it; then
     I5, the query kind the census answers; an acceptance may name only met marks'
@@ -5106,13 +5125,13 @@ items:
     not offer is a measure -- see evidence.'
   glm_gain:
     gives: 'the two lexicon tables folded as one exact table: 1,838 entries, 1,792 distinct ids, 1,838
-      distinct addresses, 45 ids repeated and kept with their rows, and one entry''s empty vector
-      pinned rather than smoothed over'
-    reaches: reasoning/ubp_lexicon.py reads the table, keeps the grade and the tax ratio as exact
-      rationals and reports the census; no tool line and no query kind names it
-    shows: 'the census (1,838 / 1,792 / 45) and the measure''s answer: the grade is a strictly decreasing
-      function of the vector''s popcount, 0 concordant pairs of 1,686,366, so the table gives a popcount
-      with a sign and not a measure; tests/test_ubp_lexicon.py 12 passed'
+      distinct addresses, 45 ids repeated and kept with their rows, and one entry empty vector pinned
+      rather than smoothed over'
+    reaches: tool ubp-lexicon folds the two tables and prints its four marks before the census; reasoning/ubp_lexicon.py
+      reads the table and keeps the grade and the tax ratio as exact rationals
+    shows: 'the census 1,838 / 1,792 / 45 and the measure answer: the grade is a strictly decreasing
+      function of the popcount, 0 concordant pairs of 1,686,366; tool ubp-lexicon prints 3/4 marks
+      met and misses U3'
   disposition:
     decision: declined
     basis: Its own study measures the grade as a rank of the vector's popcount rather than as a score,
@@ -5135,6 +5154,13 @@ items:
     detail: 'passed (exit 0): every collected test passed (pytest); 18 passed'
     date: 9 December 2026
     fingerprint: sha256:aa953523a6e60ace50a1e36ceaca8adf7f3a8b17286f1a88a40bcc7d3539f43f
+  glm_use:
+    command: python3 -m glm_universal.tools ubp-lexicon
+    date: 13 December 2026
+    shows: the two tables folded as one exact table, read by a tool line that prints its four marks
+      before the census
+    status: pass
+    output: 'marks met            3/4, missed: U3'
   evidence:
   - 'measured 7 December 2026 on the file as supplied, byte for byte (sha256:4c81f211543b2373a77480120b06e4053a6bb195360e35c8af62262712695b25,
     11,225,901 bytes): the 1,086 24-bit vectors are all distinct, take exactly 11 Hamming weights
@@ -5185,9 +5211,9 @@ items:
     table''s tau is checked on every run.'
   last_action: '13 December 2026: GLM gain: the two lexicon tables folded as one exact table: 1,838
     entries, 1,792 distinct ids, 1,838 distinct addresses, 45 ids repeated and kept with their rows,
-    and one entry''s empty vector pinned rather than smoothed over -- reached by reasoning/ubp_lexicon.py
-    reads the table, keeps the grade and the tax ratio as exact rationals and reports the census;
-    no tool line and no query kind names it'
+    and one entry empty vector pinned rather than smoothed over -- reached by tool ubp-lexicon folds
+    the two tables and prints its four marks before the census; reasoning/ubp_lexicon.py reads the
+    table and keeps the grade and the tax ratio as exact rationals'
   next_step: if the vocabulary is to be used, it is used as a popcount with a sign and not as a score;
     the open question the round leaves is whether the 1,838 tagged entries help retrieval at all,
     which is a separate measurement and not this one
@@ -5206,12 +5232,12 @@ items:
     ambient space that shares no entry with `ubp_lang_kb_combined_v4`; what it does not offer is a
     measure of its own -- see evidence.'
   glm_gain:
-    gives: 'a second tagged vocabulary over the Golay code''s ambient space, disjoint from the combined
+    gives: 'a second tagged vocabulary over the Golay code ambient space, disjoint from the combined
       table: 752 entries, 751 distinct ids and 690 distinct vectors taking exactly 11 weight values'
-    reaches: reasoning/ubp_lexicon.py reads it beside the combined table as one folded census; no
-      tool line and no query kind names it
-    shows: 'its own census: 0 of its 752 entry keys and 0 of its 751 ids appear in the combined table,
-      and on the fold no grade is a share of 24 while the grade falls strictly with the popcount'
+    reaches: tool ubp-lexicon reads this table beside the combined one as one folded census, with
+      the four marks printed before it
+    shows: the folded census of 1,838 entries and the rank agreement tau -708800/843183 against 70124/281061
+      on the far-apart control; tool ubp-lexicon prints 3/4 marks met and misses U3
   disposition:
     decision: declined
     basis: The fold into `ubp_lang_kb_combined_v4` is done, and the same measure was taken on the
@@ -5227,6 +5253,13 @@ items:
     detail: 'passed (exit 0): every collected test passed (pytest); 12 passed'
     date: 9 December 2026
     fingerprint: sha256:b024f5c45b496c5a5fd84a3bb9d3dfe30c70089a88d9ed0a422747eaf62cbd3f
+  glm_use:
+    command: python3 -m glm_universal.tools ubp-lexicon
+    date: 13 December 2026
+    shows: this table read beside the combined one in the folded census, through the same declared
+      marks
+    status: pass
+    output: 'marks met            3/4, missed: U3'
   evidence:
   - 'measured 9 December 2026 on the file as supplied, byte for byte (sha256:f1087c53ceb2121ddcba159d695f2071a9042ecc00578992fabeff03e1ead0ca,
     1,706,840 bytes): the 752 24-bit vectors are 690 distinct (62 entries share a vector with another),
@@ -5258,10 +5291,10 @@ items:
     function of the vector''s popcount -- 0 concordant pairs in 1,686,366, tau about -0.84 against
     -0.39 on the control, 1.0000 at 0 bits to 0.5167 at 24. This table''s 752 entries are inside that
     figure, so its grades carry no measure of their concepts either.'
-  last_action: '13 December 2026: GLM gain: a second tagged vocabulary over the Golay code''s ambient
+  last_action: '13 December 2026: GLM gain: a second tagged vocabulary over the Golay code ambient
     space, disjoint from the combined table: 752 entries, 751 distinct ids and 690 distinct vectors
-    taking exactly 11 weight values -- reached by reasoning/ubp_lexicon.py reads it beside the combined
-    table as one folded census; no tool line and no query kind names it'
+    taking exactly 11 weight values -- reached by tool ubp-lexicon reads this table beside the combined
+    one as one folded census, with the four marks printed before it'
   next_step: the fold is done; what this item still owes is the same measure the study declares --
     the grade against popcount/24 across both tables -- and any Lean claim on the census
 - id: v27_noisecore_7_8

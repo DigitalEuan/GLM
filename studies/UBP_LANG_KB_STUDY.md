@@ -110,3 +110,30 @@ Grouping by popcount: 17 distinct popcounts, 14 carry exactly one grade, and the
 **The grade does not measure the concept: it counts the vector's set bits, in reverse.** An entry with no set bits grades 1.0; a full one grades 0.52. A quantity that one integer reproduces is not a measure of meaning — it is that integer in another dress. Any later use of the grade must be as a popcount with a sign, and not as a score.
 
 **What this does not say.** The vocabulary itself may still be useful — 1,838 tagged entries over the Golay ambient space — and nothing here tests that. What is settled is the grade alone.
+
+## 9. The line that reaches it (13 December 2026)
+
+**Question.** The fold was measured and nothing reached it: no tool line and no
+query kind named `reasoning/ubp_lexicon.py`.
+
+**What was added.** `tool ubp-lexicon`. It prints four marks, declared in the
+module before it reads the table (D13), then the census, the study's figure and
+the rank agreement, then `marks met N/M`.
+
+| mark | the statement | the reading |
+|---|---|---|
+| U1 | the two tables fold to 1,838 entries at 1,838 distinct addresses, nothing merged | met |
+| U2 | every grade is an exact rational in [0, 1], and the float copy is not read | met: 1,837 grades, `nrci_val` absent from `Entry` |
+| U3 | the declared equality count tells the tables apart from the shuffled count | **missed**: 0 against 0, as §8 says |
+| U4 | the grade falls as the popcount rises, and by more than the far-apart control | met: tau −708800/843183 against +70124/281061 |
+
+**Measured.** `tool ubp-lexicon`: **3 of 4 marks met**, U3 missed, in 0.2 s.
+`intake use ubp_lang_kb_combined_v4` and `intake use ubp_system_kb` ran the same
+line and recorded a pass for both records, and each `reaches` now names it.
+
+**What it gives the machine.** The two tables as one exact table the GLM can
+count, with the study's own figure read live beside its control, so a later use
+of the vocabulary sees the grade for the popcount it is.
+
+*Last altered 13 December 2026 (Phase 246: §9, the tool line and its four
+marks).*

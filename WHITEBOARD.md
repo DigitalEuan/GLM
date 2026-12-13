@@ -1,5 +1,28 @@
 # Whiteboard — the round in progress
 
+## No round in flight — three modules reached by a tool line (13 December 2026)
+
+**The line.** The commit `dc59d70d` was pushed. Then the three modules that no
+tool line read -- `nowmoment_ladder`, `ghost_census` and `ubp_lexicon` -- got one
+line each: `tool nowmoment-ladder`, `tool ghost-census`, `tool ubp-lexicon`.
+
+**Declared before measuring.** Each module carries its `MARKS` and reads them
+live, so the line prints the marks first and the figures after (D13).
+
+**Measured.** 3/5 marks on the ladder's rule (N3, N4 missed), 2/4 on the census
+(I3b, I4b missed), 3/4 on the lexicon (U3 missed). `intake use` recorded a
+**pass** for `HISTORY_RECORDED_NOW_V4_STUDY`, `catenary_hodge_package`,
+`ubp_lang_kb_combined_v4` and `ubp_system_kb`; `intake gain` was written again
+for each so `reaches` names the line. 21 notes of 64 records, 0 errors.
+
+**Not done.** No query kind names the three modules, and no held check ran: the
+corpus check, the cache census, the pinned takes and the sign-off gates are the
+owner's.
+
+Resume with `tools nowmoment-ladder`, `tools ghost-census` or `tools ubp-lexicon`.
+
+*Last altered 13 December 2026 (Phase 246).*
+
 ## No round in flight — the gain written for the five records (13 December 2026)
 
 **The line.** The two commits were pushed, then the `glm_gain` field was written

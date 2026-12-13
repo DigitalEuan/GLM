@@ -37,8 +37,11 @@ same count on the identity labelling, and a deterministic random vector set
 with the ghosts' own weight profile.
 
 No float touches a figure that is reported: the mean distances are
-:class:`~fractions.Fraction`, the chi-square is exact, and its p-value is a
-:class:`~decimal.Decimal` of 60 digits.
+:class:`~fractions.Fraction` and the chi-square is exact.
+
+*Last altered 13 December 2026 (Phase 246): the marks, declared before the
+census is read and printed by `tool ghost-census` -- the line that reaches the
+module.*
 """
 from __future__ import annotations
 
@@ -53,6 +56,7 @@ __all__ = [
     "TREE", "IDENTITY", "DIMENSION", "NOISE_ZERO", "CODEWORDS", "OCTADS",
     "noise_zero_masks", "column_patterns", "column_parity_census", "census",
     "report", "chi_square_p_value", "MAX_ALIGNED_CODEWORDS",
+    "MARKS", "marks", "marks_report",
 ]
 
 N = 24
@@ -355,6 +359,46 @@ def report() -> Dict[str, object]:
                    bool(tree["random_control"]["distance_lower_than_random"]),
                    "octads_non_uniform_at_1pc":
                    bool(tree["octads"]["non_uniform_at_1pc"])}}
+
+
+# ---------------------------------------------------------------------------
+# the marks
+# ---------------------------------------------------------------------------
+
+#: The marks this line declares before it reads the census (D13).  Three are the
+#: study's (``CATENARY_HODGE_PACKAGE_STUDY`` §3 and §9), split where the study
+#: split them: a missed mark is the result, not a fault of the line.
+MARKS: Tuple[Tuple[str, str], ...] = (
+    ("I3a", "the NOISE=0 set holds 262,144 = 8^6 vectors under both labellings"),
+    ("I3b", "4,096 of those vectors are codewords, so 258,048 are ghosts"),
+    ("I4a", "the ghosts' mean distance to the code is lower than the random control's"),
+    ("I4b", "the ghosts' octad occupancy is not uniform at the 1 % level"),
+)
+
+
+def marks(state: Optional[Dict[str, object]] = None) -> Tuple[Tuple[str, str, bool], ...]:
+    """``(name, the declared statement, held)`` for each mark, read on a census."""
+    read: Dict[str, object] = state if state is not None else report()
+    tree = read["tree"]
+    identity = read["identity"]
+    octads = tree.get("octads") or {}
+    held = {
+        "I3a": (bool(tree["count_is_eight_to_the_sixth"])
+                and int(tree["noise_zero"]) == NOISE_ZERO
+                and int(identity["noise_zero"]) == NOISE_ZERO),
+        "I3b": (int(tree["codewords"]) == CODEWORDS
+                and int(tree["ghosts"]) == NOISE_ZERO - CODEWORDS),
+        "I4a": bool(tree["random_control"]["distance_lower_than_random"]),
+        "I4b": bool(octads.get("non_uniform_at_1pc")),
+    }
+    return tuple((name, statement, held[name]) for name, statement in MARKS)
+
+
+def marks_report(state: Optional[Dict[str, object]] = None) -> Dict[str, object]:
+    """The marks, counted: how many hold, and which ones miss."""
+    got = marks(state)
+    return {"marks": len(got), "met": sum(1 for _, _, ok in got if ok),
+            "missed": [name for name, _, ok in got if not ok]}
 
 
 if __name__ == "__main__":

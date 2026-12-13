@@ -12,6 +12,7 @@ deciding_figure: Of 63 preregistered questions the surface answers 53 correctly 
   the first run scored 27 correct, 10 correct refusals and 1 scored wrong on its first run.
 directives:
 - D7
+- D13
 - D21
 evidence: []
 faculty: unknown
@@ -29,6 +30,9 @@ file_refs:
   - reasoning/exact_arithmetic_study.py
   - reasoning/hidden_memory.py
   - reasoning/hidden_memory_words.py
+  - reasoning/nowmoment_ladder.py
+  - reasoning/ubp_lexicon.py
+  - substrate/ghost_census.py
   - tools.py
   lean:
   - AxiomAuditAll
@@ -134,6 +138,8 @@ sections:
   heading: 20. The hidden-memory benchmark in use, taken (13 December 2026)
 - anchor: 21-the-gain-written-and-the-frame-read-again-13-december-2026
   heading: 21. The gain written, and the frame read again (13 December 2026)
+- anchor: 22-three-modules-reached-marks-first-13-december-2026
+  heading: 22. Three modules reached, marks first (13 December 2026)
 status: closed
 successors: []
 superseded_by: ''

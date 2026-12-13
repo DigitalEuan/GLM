@@ -921,3 +921,40 @@ where it held 9.
 of Phases 236 to 243 were not edited and were not re-run this round, so their
 figures are the ones each recorded. The corpus check, the cache census, the
 pinned takes and the sign-off gates did not run: the owner holds them.
+
+## 22. Three modules reached, marks first (13 December 2026)
+
+**Question.** §19 surveyed the supplied items that are tested and not in use,
+and Phase 245 wrote five `glm_gain` fields. Three of those records said, in the
+field's own words, that no tool line read their module. Can the machine reach
+them without a new measurement — and can a line say what it found before it
+reads a figure?
+
+**What was added.** Three tool lines, one per module, each printing its marks
+before its figures (D13):
+
+| line | module | the item | cost | marks met |
+|---|---|---|---:|---|
+| `tool nowmoment-ladder` | `reasoning/nowmoment_ladder` | `HISTORY_RECORDED_NOW_V4_STUDY` | 0.2 s | **3/5** (N3, N4 missed) |
+| `tool ghost-census` | `substrate/ghost_census` | `catenary_hodge_package` | 6 s | **2/4** (I3b, I4b missed) |
+| `tool ubp-lexicon` | `reasoning/ubp_lexicon` | `ubp_lang_kb_combined_v4`, `ubp_system_kb` | 0.2 s | **3/4** (U3 missed) |
+
+**The marks are written once.** Each module holds `MARKS` (the statement, as the
+study states it), `marks()` (the statement read live, so a figure can move
+without the text moving) and `marks_report()` (how many hold, and the names that
+miss). The line prints them in that order and adds nothing of its own, which is
+what D21 asks and what makes the missed marks the finding rather than a fault.
+
+**Measured.** The three lines ran here, and `intake use` recorded a **pass** for
+all four items; each record's `reaches` was written again to name its line
+instead of *nothing yet*. `intake check`: 64 records, 0 errors, 21 notes. The
+tests of the three files: 13, 21 and 12 passed.
+
+**What it does not claim.** No query kind reads the three modules: a question
+put to `GLM.py` does not route to them, so the reach is a line an operator or a
+session runs, not yet an answering path. No held check ran.
+
+*Last altered 13 December 2026 (Phase 246: §22 — the three lines, the marks
+each prints first, and the run recorded in the intake).*
+
+*Last altered 13 December 2026 (Phase 245: the field §19 named is written for the five records that lacked it, from each item's own study, and the intake stands at 0 errors and 21 notes (`INTAKE_CAPABILITY_STUDY.md` §8).  Phase 244: §21 — the `intake gain` command writes a record's `glm_gain`; hidden_memory's field is written and the check's note is gone; and the frame of §20 was read again and lost an unread key, two unneeded phrasings, a sentence and four tests.  Phase 243: §19 declared the next development task and §20 took it — the hidden-memory benchmark in use, 8 checks of the frame and 6 of the 8 declared questions answered with 2 refused by name.  Phase 240: §16 declared and §17 taken — the

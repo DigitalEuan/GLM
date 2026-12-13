@@ -20,6 +20,8 @@ carries the grade a second time as a float; that copy is **not read**, because a
 float is not a value this package reasons with.
 
 *Created 9 December 2026.*
+*Last altered 13 December 2026 (Phase 246): the marks, declared before the table
+is read and printed by `tool ubp-lexicon` -- the line that reaches the module.*
 """
 
 from __future__ import annotations
@@ -29,12 +31,13 @@ from dataclasses import dataclass
 from fractions import Fraction
 from functools import lru_cache
 from pathlib import Path
-from typing import Dict, Tuple
+from typing import Dict, Optional, Tuple
 
 from glm_universal import constants as C
 
 __all__ = ["Entry", "Table", "FIELDS", "load", "fold", "census", "check", "measure",
-           "rank_agreement", "report", "SYSTEM", "COMBINED"]
+           "rank_agreement", "report", "SYSTEM", "COMBINED", "DECLARED_FOLD",
+           "MARKS", "marks", "marks_report"]
 
 #: The eight fields the tables declare, in their own order.
 FIELDS: Tuple[str, ...] = ("ubp_id", "lexicon", "tags", "vector", "nrci_str",
@@ -285,3 +288,44 @@ def report(table: Table) -> str:
     for key, value in measure(table).items():
         lines.append(f"  {key:32} {value}")
     return "\n".join(lines)
+
+
+#: The count the study declares for the fold (``UBP_LANG_KB_STUDY`` §8): 1,086
+#: entries in the combined table and 752 in the system table, none merged.
+DECLARED_FOLD = 1086 + 752
+
+#: The marks this line declares before it reads the table (D13).  Three are the
+#: study's (§3); U2 is the package's own rule for the grade, and U3 is the figure
+#: the study replaced when the first one could not discriminate.
+MARKS: Tuple[Tuple[str, str], ...] = (
+    ("U1", "the two tables fold to 1,838 entries at 1,838 distinct addresses, nothing merged"),
+    ("U2", "every grade is an exact rational in [0, 1], and the float copy is not read"),
+    ("U3", "the declared equality count tells the tables apart from the shuffled count"),
+    ("U4", "the grade falls as the popcount rises, and by more than the far-apart control"),
+)
+
+
+def marks(table: Optional[Table] = None) -> Tuple[Tuple[str, str, bool], ...]:
+    """``(name, the declared statement, held)`` for each mark, read on the fold."""
+    folded = table if table is not None else fold()
+    counts = census(folded)
+    figures = measure(folded)
+    ranks = rank_agreement(folded)
+    rows = [entry for entry in folded.entries if len(entry.vector) == 24]
+    held = {
+        "U1": (int(counts["entries"]) == DECLARED_FOLD
+                and int(counts["distinct addresses"]) == DECLARED_FOLD),
+        "U2": (all(Fraction(0) <= entry.grade <= Fraction(1) for entry in rows)
+                and "nrci_val" not in Entry.__dataclass_fields__),
+        "U3": (int(figures["grade equals popcount/24"])
+                > int(figures["the same count, shuffled"])),
+        "U4": Fraction(ranks["tau"]) < Fraction(ranks["far-apart tau"]),
+    }
+    return tuple((name, statement, held[name]) for name, statement in MARKS)
+
+
+def marks_report(table: Optional[Table] = None) -> Dict[str, object]:
+    """The marks, counted: how many hold, and which ones miss."""
+    got = marks(table)
+    return {"marks": len(got), "met": sum(1 for _, _, ok in got if ok),
+            "missed": [name for name, _, ok in got if not ok]}

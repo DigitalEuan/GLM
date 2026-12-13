@@ -1921,10 +1921,15 @@ PYTHONPATH=src python3 -m glm_universal.tools pipeline      # the wiring stages
 PYTHONPATH=src python3 -m glm_universal.tools directives    # the standing rules
 PYTHONPATH=src python3 -m glm_universal.tools signoff       # the ledger summary
 PYTHONPATH=src python3 -m glm_universal.tools layout        # the tree's five faces
+PYTHONPATH=src python3 -m glm_universal.tools nowmoment-ladder  # the ladder's rule, marks first
+PYTHONPATH=src python3 -m glm_universal.tools ghost-census      # the NOISE=0 census, marks first (6 s)
+PYTHONPATH=src python3 -m glm_universal.tools ubp-lexicon       # the two UBP tables, folded
 ```
 
 ---
 
-*Last altered 13 December 2026 (Phase 233: the `layout` row of the instrument
-table and the command above — the five faces, every top-level entry placed,
-and the two moves the map declares, 0 of 2 landed).*
+*Last altered 13 December 2026 (Phase 246: three commands above — `nowmoment-ladder`,
+`ghost-census` and `ubp-lexicon`, the lines that reach the modules their intake
+records said nothing read; each prints its marks before its figures.  Phase 233:
+the `layout` row of the instrument table and the command above — the five faces,
+every top-level entry placed, and the two moves the map declares, 0 of 2 landed).*

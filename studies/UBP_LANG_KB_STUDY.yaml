@@ -4,7 +4,7 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 10 December 2026 (study_manifest --sync).
+# Last altered 13 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: '**The count of entries whose exact grade equals `popcount / 24`**, against the same
@@ -13,6 +13,7 @@ deciding_figure: '**The count of entries whose exact grade equals `popcount / 24
   says something the bits do not. No float is needed for either count (D7). Not taken.'
 directives:
 - D7
+- D13
 - D22
 evidence: []
 faculty: unknown
@@ -31,7 +32,7 @@ follow_ups: []
 hand_fields: []
 id: UBP_LANG_KB_STUDY
 junctions: []
-last_altered: 10 December 2026
+last_altered: 13 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -44,9 +45,17 @@ marks:
   - I2
   - I3
   - I4
+  - U1
+  - U2
+  - U3
+  - U4
   met:
   - I3
-  missed: []
+  - U1
+  - U2
+  - U4
+  missed:
+  - U3
 perturbations: []
 phase: 0
 predecessors: []
@@ -79,6 +88,8 @@ sections:
   heading: 7. Files
 - anchor: 8-the-measurement
   heading: 8. The measurement
+- anchor: 9-the-line-that-reaches-it-13-december-2026
+  heading: 9. The line that reaches it (13 December 2026)
 status: closed
 successors: []
 superseded_by: ''

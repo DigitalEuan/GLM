@@ -275,6 +275,35 @@ it. I2 stays owing until the Lean files of §5 are written.
 *Left: the build of the four §5 Lean files, which is the owner's, and I5, the
 help the census gives a query kind.*
 
+## 10. The line that reaches it (13 December 2026)
+
+**Question.** §9 read the census and nothing reached it: no tool line and no
+query kind named `substrate/ghost_census.py`.
+
+**What was added.** `tool ghost-census`, about 6 s. It prints four marks,
+declared in the module before the census is read (D13), then the counts under
+both labellings, the distance against its control and the octad occupancy, then
+`marks met N/M`.
+
+| mark | the statement | the reading |
+|---|---|---|
+| I3a | the NOISE=0 set holds 262,144 = 8^6 vectors under both labellings | met: 262,144 twice, equal to 8^6 |
+| I3b | 4,096 of those vectors are codewords, so 258,048 are ghosts | **missed**: 2,048 and 260,096 |
+| I4a | the ghosts' mean distance is lower than the random control's | met: 436/127 against 484837/130048 |
+| I4b | the ghosts' octad occupancy is not uniform at the 1 % level | **missed**: chi2 365690880/682687 on 758 dof, bound 1, uniform |
+
+**Measured.** `tool ghost-census`: **2 of 4 marks met**, I3b and I4b missed --
+the same two the study missed on 9 December 2026, read live rather than quoted.
+`intake use catenary_hodge_package` ran the line and recorded a pass; the
+record's `reaches` now names it.
+
+**What it gives the machine.** The census as an answer, with its refusals: a
+question about NOISE=0 gets 8^6, the 2,048 codewords under the tree's frame, and
+the uniform octads that refuse the bound-state reading.
+
+*Last altered 13 December 2026 (Phase 246: §10, the tool line and its four
+marks).*
+
 *Last altered 9 December 2026 (the census's marks recorded in §9 — I1 and I3a
 met, I3, I3b and I4 missed — after the census read 262,144 / 2,048 / 260,096
 and the octads uniform; then §5's four Lean files written and named in §5 and

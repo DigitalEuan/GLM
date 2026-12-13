@@ -329,3 +329,15 @@ than leaving it empty.
 **Not claimed.** No module was wired and no measurement was re-taken this round.
 The corpus check, the cache census, the pinned takes and the sign-off gates did
 not run: the owner holds them.
+
+**Phase 246: the three that were held are now reached.** Each of the three
+modules named above has one tool line -- `tool nowmoment-ladder`,
+`tool ghost-census`, `tool ubp-lexicon` -- and each line prints its marks before
+its figures. `intake use` ran each line and recorded a **pass** for the four
+items, and their `glm_gain` was written again so `reaches` names the line. The
+figures: **3/5** marks on the ladder's rule, **2/4** on the census, **3/4** on
+the lexicon, and the missed marks are the studies' own findings read live. The
+check still stands at 64 records, 0 errors and 21 notes.
+
+*Last altered 13 December 2026 (Phase 246: the three held modules are reached
+by a tool line each).*

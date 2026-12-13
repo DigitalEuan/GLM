@@ -59,5 +59,29 @@ class TheItemTableTest(unittest.TestCase):
         self.assertIn("1/6", text)
 
 
+class TheMarksTest(unittest.TestCase):
+    """The five marks `tool nowmoment-ladder` prints before its figures."""
+
+    def test_five_marks_are_declared(self) -> None:
+        self.assertEqual([name for name, _ in ladder.MARKS], ["N1", "N2", "N3", "N4", "N5"])
+        self.assertEqual(len(ladder.marks()), 5)
+
+    def test_every_mark_carries_its_declared_statement(self) -> None:
+        declared = dict(ladder.MARKS)
+        for name, statement, held in ladder.marks():
+            self.assertEqual(statement, declared[name])
+            self.assertIsInstance(held, bool)
+
+    def test_the_three_mechanical_marks_hold(self) -> None:
+        got = dict((name, held) for name, _, held in ladder.marks())
+        self.assertTrue(got["N1"])
+        self.assertTrue(got["N2"])
+        self.assertTrue(got["N5"])
+
+    def test_the_two_marks_the_item_fails_are_the_finding(self) -> None:
+        self.assertEqual(ladder.marks_report()["missed"], ["N3", "N4"])
+        self.assertEqual(int(ladder.marks_report()["met"]), 3)
+
+
 if __name__ == "__main__":
     unittest.main()
