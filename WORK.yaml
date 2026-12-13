@@ -35,6 +35,10 @@
 # Last altered 7 December 2026 (the §5e repair: the three measurement modules
 # off the Lean development, §5a at 229 / 238 / 101).
 #
+# Last altered 12 December 2026 (the owner's hold: the standing checks are
+# halted until the owner releases them, and `release-checks` is the §2.3 row a
+# session finds them under; `brief`'s next action is the hold).
+#
 # Last altered 12 December 2026 (the friction-four row: the pinned take given
 # one definition in knowledge/take_pin.py, and H1 -- the anchor's informative
 # switches -- declared and taken as FRICTION_FOUR_STUDY §10, met).
@@ -318,6 +322,13 @@ items:
     next: "The elf calculator is read (1,000 of 1,000 programs valid at 196,967 instructions, the item's own figure); its method is a costed derivation (`tool reach`, 5 of 5 marks, five landmarks priced and the two largest refused by name); and the square table is read exactly (445 rows verified, 555 refused as rotated, 555 beating the grid, the score a rational interval that does not contain the table's own metadata figure of 22.217428576459...). Next: measure `Process-Based Exact Arithmetic` and the four `study4_*` scripts, widen the given so the two refused landmarks are priced, and ask the owner which of the square table's three readings is its own. The bracket track is taken; what it leaves is the 448 rows whose cells are outside the item's own word vocabulary."
 
 waiting:
+
+  - id: release-checks
+    title: "Release the standing checks when you want them run again"
+    section: "2.3"
+    way: owner
+    studies: []
+    next: "The corpus checks, the cache census, the pinned takes and the sign-off gates are halted (12 December 2026); a session asks before it runs one, and `corpus --unlock` releases them in one command."
 
   - id: lean-build
     title: "Run scripts/rebuild_lean.sh and scripts/check_repository.sh on a machine with Lean and pytest, and send back scripts/logs/"

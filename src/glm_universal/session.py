@@ -2,6 +2,11 @@
 
 *Created 4 December 2026 (the agent-development round).*
 
+*Last altered 12 December 2026 (the owner's hold on the standing checks: while
+it is held the brief's next action is the hold itself, no gate command is
+printed with a line to take, and a stale measurement is reported as held rather
+than owed).*
+
 *Last altered 4 December 2026 (the same day, second pass: :func:`shelf`,
 :func:`lean_matches`, :func:`context` and :func:`render_context`, because the
 brief told a session what was open but not what the tree already held on it;
@@ -884,10 +889,25 @@ def _actions(env: Mapping[str, Any], tree: Mapping[str, Any],
                 "python3 -m venv .venv && .venv/bin/pip install -q pyyaml pytest",
             ],
         })
+    #  The owner's hold (12 December 2026): while the standing checks are
+    #  halted, no gate and no re-take is the round's next action.  The hold is
+    #  the action, printed before anything else, so a session meets it before
+    #  it meets a command it must not run.
+    corpus = tree.get("corpus") or {}
+    held = corpus.get("state") == "locked"
+    if held:
+        actions.append({
+            "kind": "held",
+            "why": "the owner holds every standing check: corpus --check, "
+                   "--refresh, --write and --remeasure, the cache census, the "
+                   "pinned takes and the sign-off gate are halted until the "
+                   "owner releases them in words. Ask before running one.",
+            "commands": [],
+        })
     #  A stale stored measurement is the reason the gate is not current, and a
     #  refresh does not re-take one: the cache names its own command, so that
     #  is the first action, ahead of the gate that reads it.
-    if caches:
+    if caches and not held:
         commands = [command for command in (_command_in(line) for line in caches)
                     if command]
         actions.append({
@@ -897,7 +917,6 @@ def _actions(env: Mapping[str, Any], tree: Mapping[str, Any],
                    f"current; each line below names its own re-take",
             "commands": commands[:6],
         })
-    corpus = tree.get("corpus") or {}
     if corpus.get("state") not in ("unchanged", "locked"):
         why = ("the corpus gate has not passed on this tree"
                if corpus.get("state") == "never" else
@@ -922,11 +941,12 @@ def _actions(env: Mapping[str, Any], tree: Mapping[str, Any],
                 f'{run} -m glm_universal.tools brief --about "{row["title"]}"')
             commands.append(
                 f'{run} -m glm_universal.corpus.navigate "{row["title"]}"')
-        commands.extend([
-            f"{run} -m glm_universal.tools brief --check",
-            f"{run} -m glm_universal.corpus --check",
-            f"{run} -m glm_universal.signoff --verify",
-        ])
+        if not held:
+            commands.extend([
+                f"{run} -m glm_universal.tools brief --check",
+                f"{run} -m glm_universal.corpus --check",
+                f"{run} -m glm_universal.signoff --verify",
+            ])
         actions.append({
             "kind": "take",
             "why": f"the first ready line of the work register "
@@ -1119,13 +1139,15 @@ def render(data: Mapping[str, Any]) -> str:
     out.append("")
     out.append("TREE")
     if corpus.get("state") == "locked":
-        #  The owner's lock (10 December 2026): the check is deferred, so no
+        #  The owner's hold (12 December 2026, widened from the documents
+        #  check of 10 December 2026): every standing check is deferred, so no
         #  verdict on this tree is claimed here.
-        out.append(f"  corpus gate   locked at {corpus.get('at')} by "
+        out.append(f"  corpus gate   held at {corpus.get('at')} by "
                    f"{corpus.get('by') or 'the owner'}: "
                    f"{_clip(corpus.get('why'), 120)}")
         out.append("                deferred, not passed -- the tree is not "
-                   "claimed current; `corpus --unlock` releases it")
+                   "claimed current; the standing checks are halted and "
+                   "`corpus --unlock` releases them")
     elif corpus.get("state") == "unchanged":
         out.append(f"  corpus gate   unchanged since {corpus.get('at')}")
     elif corpus.get("state") == "moved":
@@ -1140,9 +1162,14 @@ def render(data: Mapping[str, Any]) -> str:
                              for k, v in sorted(signoff.get("statuses", {}).items()))
         caches = data.get("caches") or []
         if caches:
-            out.append(f"  measurements  {len(caches)} stored measurement(s) "
-                       f"stale: the corpus gate is not current until each is "
-                       f"re-taken (NEXT ACTION names them)")
+            if corpus.get("state") == "locked":
+                out.append(f"  measurements  {len(caches)} stored measurement(s) "
+                           f"stale; the re-take is held with the rest -- ask "
+                           f"the owner before taking one")
+            else:
+                out.append(f"  measurements  {len(caches)} stored measurement(s) "
+                           f"stale: the corpus gate is not current until each "
+                           f"is re-taken (NEXT ACTION names them)")
         out.append(f"  sign-off      {signoff.get('units', 0)} units recorded"
                    f" ({statuses or 'none'}); last signed "
                    f"{signoff.get('last_signed') or 'never'}")
@@ -1252,8 +1279,8 @@ def render(data: Mapping[str, Any]) -> str:
             out.append(f"  ... and {len(data['problems']) - _SHOWN} more")
     out.append("")
     out.append("RULES  AGENTS.md is the standing instruction; ITERATE.md §0.6 is "
-               "the loop; D13 declares before measuring, D16 gates the cheapest "
-               "thing that could fail.")
+               "the loop; D13 declares before measuring. The standing checks "
+               "are held (AGENTS.md §0) -- ask the owner before running one.")
     return "\n".join(out)
 
 

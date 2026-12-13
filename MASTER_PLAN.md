@@ -5,7 +5,7 @@
 
 **Question.** What has each phase of the wiring plan delivered, and what does the next round start from?
 
-**Verdict.** **Phase 194** is taken: the intake pipeline now treats Lean as the final check and measures absorption on the machine — `lean_deferred` (`intake lean-defer`) passes the two Lean stages over by the owner's decision, and a promotion to `absorbed` needs `glm_use`, a GLM command run and recorded by `intake use`; the first item taken under it is the ladder, reached from the answering path as `tool dimension ladder [n|bridge]`. Phase 193 is closed: the intake item `dimension_ladder` absorbed as a measurement — the record sphere packing in each dimension 1 to 24, its status and its gain over the grid held exactly in `reasoning/dimension_ladder.py`, 8 of 8 marks, three perturbation controls refused and the A₂-in-D₃ bridge verified both ways on an enumerated box. Phase 192 is closed: the repository made readable to a session — `WORK.yaml` (the work register, `glm-work/v1`), `tools brief` (the register, the manifests, the stored gates and the next action in one read) and [`AGENTS.md`](AGENTS.md) (the standing instruction), with `brief --check` holding 13 rows against `STATUS.md` §2.1 and 208 study manifests; it moves none of derive, address or refuse, and its record says so. Phase 191 is closed: an item's written and statically checked Lean files can be carried
+**Verdict.** **Phase 228** is taken: the standing checks are held by the owner's decision of 12 December 2026 -- the corpus checks, the cache census, the pinned takes and the sign-off gates -- and a session asks first when it judges that one is needed; `AGENTS.md` §0 states what each cost, what a round does instead, and how a release is asked for. **Phase 194** is taken: the intake pipeline now treats Lean as the final check and measures absorption on the machine — `lean_deferred` (`intake lean-defer`) passes the two Lean stages over by the owner's decision, and a promotion to `absorbed` needs `glm_use`, a GLM command run and recorded by `intake use`; the first item taken under it is the ladder, reached from the answering path as `tool dimension ladder [n|bridge]`. Phase 193 is closed: the intake item `dimension_ladder` absorbed as a measurement — the record sphere packing in each dimension 1 to 24, its status and its gain over the grid held exactly in `reasoning/dimension_ladder.py`, 8 of 8 marks, three perturbation controls refused and the A₂-in-D₃ bridge verified both ways on an enumerated box. Phase 192 is closed: the repository made readable to a session — `WORK.yaml` (the work register, `glm-work/v1`), `tools brief` (the register, the manifests, the stored gates and the next action in one read) and [`AGENTS.md`](AGENTS.md) (the standing instruction), with `brief --check` holding 13 rows against `STATUS.md` §2.1 and 208 study manifests; it moves none of derive, address or refuse, and its record says so. Phase 191 is closed: an item's written and statically checked Lean files can be carried
 past *Lean verified* as `lean_owed`, so the stages above the build record are reachable while the build
 is still owed, and `confirm-build` records the build that ends the flag. Phase 190 is closed: three of the thirteen missing Lean files rebuilt as proposed files
 (`lean_recovery` in the intake) from the API their six held consumers call and the theorem names their
@@ -186,6 +186,45 @@ written.  A phase is a record of a round, so it is archived by the same rule
 as everything else: only the open phase is state.
 
 ---
+
+## Phase 228 — the standing checks are held, and a session asks first
+
+No register line: this is the working instructions, fixed at the owner's
+direction of 12 December 2026.
+
+* **The owner's decision.** The corpus checks, the cache census, the pinned
+takes and the sign-off gates cost every round and did not help the work. They
+blocked intakes and development tasks and brought nothing the round used. So
+they are halted until the owner releases them, and a session that judges one
+needed asks first.
+* **One hold replaces the documents lock.** The lock of 10 December 2026 held
+`corpus --check`, `--refresh`, `--write` and `--remeasure`. `corpus/gate.py`
+now names every held check (`HELD`) and one function stops a held command
+(`refuse`): it prints `held:`, says *deferred, not passed*, and returns 3. The
+sign-off gate asks the same question before it runs a unit; `--plan`, `--why`,
+`--verify`, `--impact` and `--closure` only read, so they still answer.
+* **The brief says the hold instead of a gate.** While the hold stands, `brief`'s
+NEXT ACTION is the hold, the stale-measurement line says the re-take is held,
+and a line taken from the register is printed without the gate commands. A
+session no longer meets a command it must not run.
+* **The instructions are the fix.** `AGENTS.md` §0 is new: what each held check
+did, what it cost here, what a round does instead, and how to ask for a release
+in one message with the command, the reason, the cost and what the answer would
+decide. `ITERATE.md` §0.7 states the same for the operating manual, and its
+pick-up, gate table, close and pick-up check no longer run one. D16 and the
+round's steps in [`PROJECT_DIRECTIVES.md`](PROJECT_DIRECTIVES.md) carry it too.
+* **What still runs**, because it costs seconds and says whether a change
+works: `brief`, `brief --check`, `tools dates`, `lean_check`, and the test file
+the round touched.
+* **Seen.** `signoff --close` prints `held: …` and ends `deferred`, exit 3;
+`tests/test_corpus.py -k "OwnersLock"` passes 4 tests in 0.3 s, including the
+new one that the sign-off gate asks the hold before it runs a unit; and
+`tests/test_session.py -k "hold or first_ready or moved_corpus"` passes 4 tests
+in 11 s, including the held tree whose next action is the hold. `corpus --check`
+and `corpus --refresh` were not run: the hold is on them, and the documents they
+would compare were edited in this phase.
+
+*Last altered 12 December 2026 (Phase 228).*
 
 ## Phase 227 — the cache census reads every package a cache lives in
 

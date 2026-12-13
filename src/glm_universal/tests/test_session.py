@@ -2,6 +2,9 @@
 
 *Created 4 December 2026 (the agent-development round).*
 
+*Last altered 12 December 2026 (the owner's hold: a held tree makes the hold the
+brief's next action, and no gate command is printed with a line to take).*
+
 Every test injects what it reads: a small ``STATUS.md``, a small register and a
 small set of manifests.  No test depends on the real To-Do list, the real
 register or the corpus growing or shrinking, except the last, which asks the
@@ -220,6 +223,21 @@ class NextActionTest(unittest.TestCase):
         self.assertEqual(actions[0]["kind"], "gate")
         self.assertIn("--refresh", actions[0]["commands"][0])
         self.assertEqual(actions[1]["kind"], "take")
+
+    def test_a_held_tree_makes_the_hold_the_next_action(self):
+        tree = {"corpus": {"state": "locked", "at": "2026-12-12T00:00:00Z",
+                           "by": "the owner",
+                           "why": "the standing checks cost the round"},
+                "signoff": {}}
+        actions = ss._actions(ENV, tree, [_row("alpha", "Alpha line")], [],
+                              {}, caches=["stale: `x --write`"])
+        self.assertEqual(actions[0]["kind"], "held")
+        self.assertIn("ask before running one",
+                      actions[0]["why"].lower())
+        self.assertNotIn("gate", [a["kind"] for a in actions])
+        self.assertNotIn("caches", [a["kind"] for a in actions])
+        take = [a for a in actions if a["kind"] == "take"][0]
+        self.assertNotIn("--check", " ".join(take["commands"]))
 
     def test_the_first_ready_row_is_taken(self):
         rows = [_row("alpha", "Alpha line"),

@@ -137,6 +137,11 @@ three measurement modules off the Lean development).*
 
 *Last altered 1 November 2026 (repository check: §1 records the final hand run of the whole test suite and of the other gates on the final tree, and the six tests that wait on the Lean build; the two planner fallback tests re-counted).*
 
+*Last altered 12 December 2026 (Phase 228: the owner's hold -- the corpus checks,
+the cache census, the pinned takes and the sign-off gates are halted until the
+owner releases them, and §2.3 carries the release as a row waiting on the
+owner).*
+
 *Last altered 1 November 2026 (Phase 186: the intake items absorbed ahead of the owner's Lean build by the owner's decision -- "Just closed", §2.1 item 0's remainder and §2.3's `confirm-build` steps).*
 
 *Last altered 15 November 2026 (Phase 189: the two received Lean deliveries censused and triaged — six of 87 files
@@ -1353,6 +1358,12 @@ round from §2.1 or taken as a short round of its own.
 
 ### 2.3 Waiting on the owner
 
+* **Release the standing checks (12 December 2026):** the corpus checks, the
+  cache census, the pinned takes and the sign-off gates are halted by the
+  owner's decision, because they cost the round and did not help the work. A
+  session asks before it runs one. `corpus --unlock` releases them, and
+  [`AGENTS.md`](AGENTS.md) §0 says what each cost and what a round does
+  instead.
 * **From the repository check (31 October 2026):**
   * run `scripts/rebuild_lean.sh` and `scripts/check_repository.sh` on a
     machine with Lean (elan) and pytest, and send back the two logs in

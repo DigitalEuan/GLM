@@ -4,13 +4,18 @@
 
 **Question.** How does a session pick this repository up, make a change that holds, and close the round without re-running everything?
 
-**Verdict.** Orient from four short reads, run the cheapest gate that could fail, and close the round with one incremental command: write the finding down, refresh, check, `signoff --close`.
+**Verdict.** Orient from four short reads, do the line's work, check the file you touched, and close the round by writing the finding down and committing. The standing checks are held, so the round runs none of them.
 
 **Deciding figure.** The suite is <!--figure:test-files-->287 test files<!--/figure--> and 7 instruments, each signed against a digest of everything it depended on, so a change re-runs what it touched rather than all of it.
 
 **Recomputed by.** `glm_universal.signoff.ledger.plan`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+*Last altered 12 December 2026 (§0.7, the owner's hold on the standing checks: the
+pick-up, the gate table, the close and the pick-up check no longer run one, and
+a held command says `held:` and ends `deferred`; AGENTS.md §0 is the short
+form).*
 
 *Last altered 5 December 2026 (Phase 194: §0.4 -- the Lean check deferred to the end of the line by the owner's decision, and the GLM-use record an absorption is measured by, with the stages list brought level).*
 *Last altered 31 October 2026 (repository check: commands from the repository root; §0.2 the constants single source, D21; §0.3 new material through the intake, D22; §0.4 when Lean cannot be run; hazard 9; later the same day §0.3 the Lean written / Lean verified stages and staged code, then the acceptance decision and current test results; then the provisional install by the owner's decision).*
@@ -33,11 +38,12 @@ could have skipped, or writes a finding nowhere and loses it.
 
 ## 0. The five-minute pick-up
 
-**Before running anything, read §0.1, *Run-order hazards*.** Nine short
+**Before running anything, read §0.1, *Run-order hazards*.** Ten short
 rules — the first two are *don't edit documents while `corpus --refresh` is
 running* and *after editing `evaluation/cases.py`, re-take `queryesc`,
 `budget-guard-frozen` and `ties-ladder-frozen` first, then the rest, then
-refresh the corpus last*.
+refresh the corpus last*. Hazards 1–5, 8 and 9 govern a released check; while
+the hold of §0.7 stands, no round reaches them.
 
 **First, read [`WHITEBOARD.md`](WHITEBOARD.md).** It is the round in progress
 written down as it happens: what the last session finished, what it had
@@ -57,28 +63,14 @@ line instead of failing every unit.
 Then run this and follow what it says.
 
 ```bash
-PYTHONPATH=src python3 -m glm_universal.corpus --check     # is the tree as the last round left it?  ~3 s if nothing moved
-PYTHONPATH=src python3 -m glm_universal.signoff --verify    # which units and instruments are still signed
-PYTHONPATH=src python3 -m glm_universal.signoff --why       # if anything is stale: which kind of file moved
+PYTHONPATH=src python3 -m glm_universal.tools brief          # what is open, and the next action
 ```
 
-* **Both clean** — the last round closed. Read `STATUS.md` §2 (the To-Do
-  list), take a line, and work.
-* **`--check` names a stale derivation** — run the command it names (normally
-  `corpus --refresh`), then re-check.
-* **`--verify` reports unsigned units** — the last round did not close. Fix
-  that first: `signoff --run-everything --jobs 8`, and record it. An unclosed
-  round is the one thing that makes the next three rounds slower.
-* **`--verify-release` reports `partial` units, or a close ran out of
-  time** — run `signoff --close --jobs 8` again. It runs only the units the
-  release question still calls stale, because every signature is written as
-  it is earned, not at the end, and it ends with `--verify-release`, which
-  decides the round.
-
-Before a wide edit, price it: `signoff --impact ../PROJECT_DIRECTIVES.md`
-names the units that edit would make stale and what they last cost. After the
-edit, run the cheapest gate that could fail (§2). To close, §4 — write the
-finding down, then refresh, check, close, commit.
+**The standing checks are held (§0.7).** The pick-up used to run
+`corpus --check` and `signoff --verify` here. It does not run them now: the
+owner halted them on 12 December 2026, and both say `held:` and stop with
+exit 3. Read the brief, take the line it names, and work. If `signoff --plan`
+or `--impact` answers, they only read, so use them when you want a price.
 
 **Using the system itself**, rather than maintaining it:
 
@@ -175,6 +167,41 @@ learned by losing time or work to it; keep the list, and add to it.*
    (`lean_address.separation_report`), and `report retrieval` about a
    minute and a half; later readings in the same process are memoised. After
    a new Lean file, rebuild the book with `corpus --refresh` before either.
+
+### 0.7 The standing checks are held
+
+*Added 12 December 2026, at the owner's direction: every check that measures
+the whole tree is halted until the owner releases it, and a session asks
+before it runs one.*
+
+**The owner's words.** The corpus checks, the census, the pins and the gates
+cost the round and did not help the work. They blocked intakes and
+development tasks, and the owner saw no gain from them. So they stopped: all
+of them, until the owner releases them.
+
+| what is held | what it costs here | what it said on 12 December 2026 |
+|---|---|---|
+| `corpus --check` | ~3 s unchanged, ~2 min moved | did not run (held since 10 December 2026) |
+| `corpus --refresh` | 15–20 min at one process | did not run |
+| the cache census | 4.1 s | 68 caches, 30 stale |
+| the pinned takes | ~10 s each | two takes, both pinned to the corpus digest |
+| `signoff --close` / `--release` | 67 min for the whole suite | did not run |
+
+The hold is one file and one switch: `corpus --lock WHY` writes
+`.glm_corpus_gate_lock.json`, `corpus --unlock` removes it, and
+`glm_universal/corpus/gate.py` holds both. A held command prints `held:`, says
+it is *deferred, not passed*, and returns **3**. The sign-off commands that run
+a unit ask the same question; `--plan`, `--why`, `--verify`, `--impact` and
+`--closure` only read, so they answer.
+
+**A round that needs a held check asks the owner first.** One message: the
+command, the reason, the last measured cost, and what the answer would decide.
+The owner's words release it; `corpus --unlock`, run once, and the checks run
+in the order §4.2 gives. `corpus --lock WHY` puts the hold back.
+
+What still runs, because it costs seconds and it is how a change is known to
+work: `brief`, `brief --check`, `tools dates`, `lean_check`, and the test file
+the round touched.
 
 ### 0.2 Constants, shared paths and pinned values — one place only
 
@@ -419,7 +446,12 @@ mapped part into a declared mechanism with a control and a mark before
 anything is measured. Phase 158 used it for the oscillator junction (the
 reference circle; [`studies/OSCILLATOR_JUNCTION_STUDY.md`](studies/OSCILLATOR_JUNCTION_STUDY.md)).
 
-## 2. Work — the three gates
+## 2. Work — the gates, and which are held
+
+**While the owner's hold stands (§0.7), none of the gates below runs.** Work
+the line, run the test file you touched, and ask the owner before you run a
+gate. The table is kept for the day the hold is released, and it is what a
+request to the owner quotes.
 
 Run the **cheapest gate that could fail on what you just did**. That is the
 whole of the speed discipline; everything below is which gate that is.
@@ -563,6 +595,8 @@ exists.
 
 ## 4. Close the round — the exact checklist
 
+**While the hold stands, the close is §4.1 and the commit. §4.2 does not run.**
+
 A round is not finished when the code works. It is finished when someone who
 was not here can find out what happened and check it, and the tree is signed.
 The close below is the shortest sequence that gets there in one pass; every
@@ -596,6 +630,12 @@ number. Anything inside a `<!-- figures:history -->` region is a record: plain
 numbers, no figure markers (`corpus --check` fails a figure in a record).
 
 ### 4.2 Run it — three commands, once
+
+**Held (12 December 2026).** These three commands do not run while the hold
+stands; `corpus --refresh`, `corpus --check` and `signoff --close` print
+`held:` and stop with exit 3. The close is the commit, and the round record
+says the checks are deferred by the owner's decision. The block below is what
+runs after the owner releases them.
 
 ```bash
 python3 -m pip install pytest                                 # once per session, if missing
@@ -657,11 +697,13 @@ into about sixty closures by name (§5i of the iteration-cost study).
 
 ### 4.4 The pick-up that proves the last close
 
-The next session's first two commands are the check on this one:
-`corpus --check` should answer from its stored verdict in seconds, and
-`signoff --verify` should report every test file and instrument signed. If
-either does not, the close was not finished, and finishing it is the first
-step of the new round (§0).
+While the hold stands, the pick-up makes no claim that the last close held:
+the checks that would decide it are held, and `brief` prints the hold in the
+place it used to print the gate. The next session reads the brief, reads the
+last round's record and `WHITEBOARD.md`, and takes the line it names. When the
+owner releases the checks, the pick-up is what it was: `corpus --check`
+answers from its stored verdict in seconds, and `signoff --verify` reports
+every test file and instrument signed.
 
 ## 5. The standing target
 

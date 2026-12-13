@@ -1,5 +1,40 @@
 # Whiteboard — the round in progress
 
+## No round in flight — the standing checks are held (12 December 2026)
+
+**The owner's decision.** The corpus checks, the cache census, the pinned takes
+and the sign-off gates cost every round and did not help the work. They blocked
+intakes and development tasks. They are halted until the owner releases them.
+A session that judges one needed asks first, in one message: the command, the
+reason, the last measured cost, and what the answer would decide.
+
+**How the hold works.** `corpus --lock WHY` writes `.glm_corpus_gate_lock.json`
+and `corpus --unlock` removes it; `glm_universal/corpus/gate.py` names the held
+checks (`HELD`) and stops one (`refuse`) with `held:` and exit 3. The sign-off
+gate asks the same question before it runs a unit. `brief` prints the hold as
+its next action, and a stale measurement is reported as held, not owed.
+
+**Where it is written.** [`AGENTS.md`](AGENTS.md) §0 (the short form and the
+costs), [`ITERATE.md`](ITERATE.md) §0.7 (the operating manual),
+[`PROJECT_DIRECTIVES.md`](PROJECT_DIRECTIVES.md) D16 and the round's steps,
+`STATUS.md` §2.3, `WORK.yaml` row `release-checks`, and
+[`MASTER_PLAN.md`](MASTER_PLAN.md) Phase 228.
+
+**What was seen.** `signoff --close` → `held: …`, `deferred`, exit 3.
+`tests/test_corpus.py -k "OwnersLock"` → 4 passed. `tests/test_session.py -k
+"hold or first_ready or moved_corpus"` → 4 passed. `corpus --check` and
+`corpus --refresh` were not run: they are held, and the documents they compare
+were edited in this round.
+
+**Still open, and not run.** 30 stored measurements are stale against the
+tree; the documents check has not compared the tree since 10 December 2026.
+Both are named, neither is claimed current. They wait for the owner's release.
+Resume: `PYTHONPATH=src .venv/bin/python -m glm_universal.corpus --unlock`,
+then `corpus --refresh`, then `corpus --check`, in that order.
+
+*Last altered 12 December 2026 (Phase 228: the hold on the standing checks).*
+
+
 ## The perspective module reviewed, and the llvq answer cites its proof (12 December 2026)
 
 **The review (Phase 219, RGB_STUDY §19).** No figure was wrong. Five things in

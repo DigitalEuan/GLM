@@ -23,6 +23,10 @@ or a generated artefact was stale, ``2`` if the arguments were not understood,
 ``3`` if ``--check --develop`` could not compare the documents and named what
 it deferred (a stale derived artefact, or a stale measurement cache).
 
+*Last altered 12 December 2026 (the hold widened: ``--lock WHY`` now holds
+every standing check, and the sign-off gate asks the same question before it
+runs a unit; a held command says ``held:`` and ends ``deferred``).*
+
 *Last altered 10 December 2026 (the owner's lock on the documents check:
 ``--lock WHY`` holds the check and ``--unlock`` releases it; while it is held,
 ``--check``, ``--refresh``, ``--write`` and ``--remeasure`` say the check is
@@ -258,17 +262,18 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--json", action="store_true",
                         help="emit JSON instead of text")
     parser.add_argument("--lock", metavar="WHY", default=None,
-                        help="hold the documents check: record why and do not "
-                             "run it until --unlock (the owner's decision)")
+                        help="hold every standing check: record why and do not "
+                             "run one until --unlock (the owner's decision)")
     parser.add_argument("--unlock", action="store_true",
-                        help="release the owner's lock on the documents check")
+                        help="release the owner's hold on the standing checks")
     args = parser.parse_args(argv)
 
     if args.lock is not None:
         data = gt.lock(args.lock)
-        print(f"locked: {data['why']}")
-        print("  the documents check, --refresh, --write and --remeasure are "
-              "held until --unlock")
+        print(f"held: {data['why']}")
+        print("  the standing checks are held until --unlock: the documents "
+              "check, --refresh, --write, --remeasure, the cache census, the "
+              "pinned takes and the sign-off gate")
         return 0
 
     if args.unlock:
@@ -296,21 +301,16 @@ def main(argv: Optional[List[str]] = None) -> int:
             print(f"  {item.name}  (overlap {item.overlap})")
         return 0
 
-    #  The owner's lock: while it is held the full pass is deferred, because a
-    #  session reading ``source_material/ToDo/`` is not finishing the tree.
-    #  Exit 3 is the tree's word for "deferred, and named" -- the same code
-    #  ``--check --develop`` returns -- and the printed lines never say the
+    #  The owner's hold (12 December 2026, widened from the documents check of
+    #  10 December 2026): while it is held nothing here runs, because a held
+    #  check costs the round and decides nothing about the work.  Exit 3 is the
+    #  tree's word for "deferred, and named" -- and no printed line says the
     #  tree is current.
-    held = gt.locked()
-    if held is not None and not (args.ask is not None or args.json):
-        print(f"locked: {held.get('why')}")
-        print(f"  held by {held.get('by')} at {held.get('at')}; the documents "
-              f"check is deferred, not passed -- nothing here says the tree "
-              f"is current")
-        print("  run --unlock to take the check again, or --lock WHY to "
-              "change the reason")
-        print("deferred")
-        return 3
+    if args.ask is None and not args.json:
+        deferred = gt.refuse("the documents check, --refresh, --write and "
+                             "--remeasure")
+        if deferred is not None:
+            return deferred
 
     if args.refresh:
         return _refresh(reuse=not args.full)

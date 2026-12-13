@@ -1,5 +1,10 @@
 """Command line for the sign-off ledger.
 
+*Last altered 12 December 2026 (the owner's hold: every command that runs a
+unit asks :func:`glm_universal.corpus.gate.refuse` first, so a held gate says
+``held:`` and ends ``deferred`` instead of measuring; ``--plan``, ``--why``,
+``--verify`` and ``--impact`` read only and still answer).*
+
 *Last altered 20 October 2026 (Phase 174: stage 0 of the close re-takes the
 answer censuses last, ``CENSUS_LAST``).*
 
@@ -533,6 +538,15 @@ def _pytest_missing() -> bool:
 
 
 def main(argv: Sequence[str]) -> int:
+    #  The owner's hold (12 December 2026): a gate that runs a unit, an
+    #  instrument or a re-take is deferred while it is held, and says so.  The
+    #  reading commands (--plan, --why, --verify, --impact, --closure) answer.
+    from ..corpus import gate
+    if any(a in argv for a in _RUNS + ("--run-checks", "--run-checks-all",
+                                       "--only-stale")):
+        deferred = gate.refuse("the sign-off gate")
+        if deferred is not None:
+            return deferred
     if any(a in argv for a in _RUNS) and _pytest_missing():
         print("pytest is not installed in this environment, and every test "
               "file runs under it.  Install it first:\n"

@@ -178,26 +178,32 @@ it; nothing below replaces reading that once.
 1. **Orient.** This section and the target above; [`STATUS.md`](STATUS.md) §1
    for where the work stands and §2 for the To-Do list, sharpest first;
    [`DIGEST.md`](DIGEST.md) to find the two or three studies that bear on the
-   one you take. Confirm the tree is where the last round left it with
-   `corpus --check` and `signoff --verify`.
+   one you take. `tools brief` reads all of it in one command. The standing
+   checks are held (the owner's decision, 12 December 2026), so the tree is
+   not confirmed with `corpus --check` and `signoff --verify`; `brief` prints
+   the hold where it used to print the gate.
 2. **Take a To-Do line from `STATUS.md` §2, or say in the record why not.** A round aimed
    at nothing on that list is a round that will be hard to judge against the
    target.
 3. **Declare before you measure.** The ladder, the controls, the pass mark and
    the perturbation are written down *before* the measurement, not after
    (D13). A result that was not declared in advance is evidence, not a finding.
-4. **Work against the cheapest gate that could fail** (D16), and make the edits
-   in one batch before running it rather than gate-checking between them.
+4. **Check the change, not the tree** (D16). Make the edits in one batch,
+   then run the test file you touched. While the hold stands no gate runs;
+   a round that needs one asks the owner first (AGENTS.md §0).
 5. **Record it where it belongs** (D1, D15): the finding and its controls in a
    `studies/*_STUDY.md`; what the system *is* now in [`SYSTEM.md`](SYSTEM.md);
    what is open in the To-Do list of [`STATUS.md`](STATUS.md); the round itself as a phase in
    [`MASTER_PLAN.md`](MASTER_PLAN.md); anything proved rather than measured in
    `src/lean/RequestProject/GLM/`, the one copy of the Lean
    development. Name which faculty moved, or that none did.
-6. **Close** with `corpus --refresh`, then `corpus --check`, then
-   `signoff --close`, in that order, and commit. `--close` asks the release
-   question but pays only for what moved; a from-scratch `--release` is for
-   a change to the sign-off rule itself.
+6. **Close** by dating every file the round created or altered (D17) and
+   committing. While the hold stands the close runs no `corpus --refresh`, no
+   `corpus --check` and no `signoff --close`: they print `held:` and stop, the
+   round record names them as deferred, and the tree is not claimed current.
+   When the owner releases them, the close is the three commands in that
+   order; `--close` asks the release question but pays only for what moved,
+   and a from-scratch `--release` is for a change to the sign-off rule itself.
 
 **What a round is judged on**, again, because it is the only thing that
 matters: did the system *derive*, *address* or *refuse* better than it did?
@@ -470,6 +476,15 @@ run after code or Lean, and `signoff --close` once, at the close of the round
 Never re-run a unit whose closure has not moved, and never skip one whose
 closure has.
 
+**Held since 12 December 2026, by the owner's decision.** The three gates cost
+the round and did not move the work, so they are halted: `corpus --check`,
+`--refresh`, `--write`, `--remeasure`, the cache census, the pinned takes and
+the sign-off commands that run a unit all print `held:` and stop with exit 3
+until `corpus --unlock` is run on the owner's words. A round checks the file it
+touched and asks before it runs a gate ([`AGENTS.md`](AGENTS.md) §0,
+[`ITERATE.md`](ITERATE.md) §0.7). The rule above is what the gates are for, and
+it returns with them.
+
 **Checked by** `glm_universal.signoff`, `glm_universal.corpus.cost`, `ITERATE.md`. The argument this rule was written with —
 what it cost to learn, and the examples current at the time — is `D16`
 in [`archive/PROJECT_DIRECTIVES_RATIONALE_ARCHIVE.md`](archive/PROJECT_DIRECTIVES_RATIONALE_ARCHIVE.md).
@@ -632,6 +647,9 @@ disagree, a stage is claimed without its evidence, a staged file would
 overwrite a different file in the package, or the provisional register and
 the ledger disagree (a provisional part in `done/`, a register entry with no
 provisional part, a provisional module missing from the package).
+
+*Last altered 12 December 2026 (the owner's hold: D16 and the round's steps 1,
+4 and 6 say the standing checks are halted until the owner releases them).*
 
 *Last altered 31 October 2026: Lean written / Lean verified split, the build
 record gate, staged code; the synchronised manifest, current test results and
