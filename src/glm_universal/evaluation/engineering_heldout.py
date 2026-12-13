@@ -41,7 +41,7 @@ answer), ``address`` (the answer is recovered by structure from a stored key
 that is not the query) or ``table`` -- so that a round cannot relabel its
 gains after the fact.
 
-**Three later declared sets, kept apart.** :data:`STRESS` was written after the
+**Four later declared sets, kept apart.** :data:`STRESS` was written after the
 surface's first run and committed before it was run against it.  :data:`PHASORS`
 (13 December 2026) was written and committed alone before the phasor frame
 existed, and :data:`LOSSY_LINE` the same way before the line could read a loss;
@@ -50,10 +50,9 @@ their figure.
 
 Exact and float-free: the module holds strings only.
 
-*Last altered 13 December 2026 (Phase 238: :data:`LOSSY_LINE`, the lossy
-line's 10 questions, written and committed alone before the line could read a
-loss; :data:`LOSSY_BEFORE` freezes what the surface answered before.  Phase
-237: :data:`PHASORS`, written the same way).*
+*Last altered 13 December 2026 (Phase 239: :data:`CROSS_WHEEL`, the typed
+operators on wheel W5's `(force, velocity)` pair, written and committed alone
+before the frame read a mechanical pair.  Phase 238: :data:`LOSSY_LINE`.)*
 """
 
 from __future__ import annotations
@@ -66,6 +65,7 @@ __all__ = [
     "TRICKS", "PARAPHRASES", "STRESS", "STRESS_FIRST_RUN",
     "PHASORS", "PHASORS_FIRST_RUN",
     "LOSSY_LINE", "LOSSY_FIRST_RUN", "LOSSY_BEFORE",
+    "CROSS_WHEEL", "CROSS_WHEEL_FIRST_RUN",
     "BASELINE_FIRST_RUN", "ALL_SETS", "score_engineering",
 ]
 
@@ -368,6 +368,53 @@ LOSSY_FIRST_RUN: Dict[str, int] = {
 #: be read (commit ``c1e57264``), measured once and frozen: one answered (the
 #: lossless control), six refused, three unread.
 LOSSY_BEFORE: Dict[str, int] = {"answered": 1, "refused": 6, "unread": 3}
+
+#: The typed phasor operators on the mechanical pair `(force, velocity)` of
+#: wheel W5, written and committed alone on 13 December 2026, before the frame
+#: read a mechanical pair.  Every label is the textbook figure for a force and a
+#: velocity at a stated phase: `S = F v*`, `P = F v cos phi`, `Q = F v sin phi`.
+#: 7 answerable, 3 whose right outcome is a refusal.
+CROSS_WHEEL: Tuple[EngQuestion, ...] = (
+    _q("m-p-in", "what is the active power of a 10 newton force and a 2 "
+                 "metre per second velocity in phase", "p = 20",
+       note="in step: P = 10 x 2 = 20 W, the W5 law"),
+    _q("m-q-lag", "what is the reactive power of a 10 newton force and a 2 "
+                  "metre per second velocity at a quarter of a cycle "
+                  "lagging", "quadrature part = 20",
+       note="a quarter cycle is 90 degrees: the quadrature part is 20 W and "
+            "the active part is 0"),
+    _q("m-q-lead", "what is the reactive power of a 10 newton force and a 2 "
+                   "metre per second velocity at a quarter of a cycle "
+                   "leading", "quadrature part = -20"),
+    _q("m-p-half", "what is the active power of a 10 newton force and a 2 "
+                   "metre per second velocity at a half of a cycle lagging",
+       "p = -20", note="antiphase: the drive gives power back"),
+    _q("m-s-quarter", "what is the complex power of a 10 newton force and a "
+                       "2 metre per second velocity at a quarter of a cycle "
+                       "lagging", "s = 20j"),
+    _q("m-app-quarter", "what is the apparent power of a 10 newton force and "
+                         "a 2 metre per second velocity at a quarter of a "
+                         "cycle lagging", "magnitude = 20"),
+    _q("m-p-34", "what is the active power of a 3 newton force and a 4 "
+                 "metre per second velocity in phase", "p = 12",
+       note="12 W, and no quadrature part"),
+    _refuse("m-ref-eighth", "what is the active power of a 10 newton force "
+                             "and a 2 metre per second velocity at an eighth "
+                             "of a cycle lagging",
+            "45 degrees has no exact cosine, so the phase refuses"),
+    _refuse("m-ref-decimal", "what is the active power of a 10 newton force "
+                              "and a 2 metre per second velocity at 0.25 of "
+                              "a cycle lagging",
+            "a decimal phase is refused before it is converted (D7)"),
+    _refuse("m-ref-ambiguous", "what is the active power of a 10 newton "
+                                "force and a 2 metre per second velocity a "
+                                "quarter of a cycle out of phase",
+            "no lag or lead given, and the sign of the quadrature part "
+            "follows it"),
+)
+
+#: :data:`CROSS_WHEEL` on its first run, frozen here after that run.
+CROSS_WHEEL_FIRST_RUN: Optional[Dict[str, int]] = None
 
 ALL_SETS: Dict[str, Tuple[EngQuestion, ...]] = {
     "wheels": WHEELS, "checks": CHECKS, "smith": SMITH, "analogy": ANALOGY,

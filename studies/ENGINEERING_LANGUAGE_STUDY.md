@@ -12,9 +12,9 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
-*Last altered 13 December 2026 (Phase 238: §4.2 — the lossy line, 10 checks
-and a declared set of 10 with 7 answered; :data:`LINE_REFUSALS` gains its third
-name.  Phase 237: §13, the phasor round.)*
+*Last altered 13 December 2026 (Phase 239: §14 declared — the typed phasor
+operators taken across the mechanical wheel W5, seven marks fixed before
+measuring.  Phase 238: §4.2, the lossy line.)*
 
 ---
 
@@ -487,3 +487,45 @@ the owner's, and an unbuilt statement is worth less than a named gap.
 **Next.** The same typed operators over the other wheels — the apparent power
 of a mechanical drive, say — which needs a declared correspondence before it
 can be exact; and the two Lean statements §12 promised, which are still owed.
+
+## 14. The same operators across another wheel, declared (13 December 2026)
+
+**The question.** §13's operators were written for the electrical pair
+`(voltage, current)`. Are they *domain-free* — do they answer for the
+mechanical pair `(force, velocity)` of wheel **W5**, whose own axiom is
+`power = force * velocity` — exactly, and do the wheel and the force-voltage
+analogy agree with them? Or were they only ever electrical?
+
+**What will be built.** No new algebra. `phasors.cross_wheel_checks()` holds
+the four statements that license the pair, and the `phasor` frame gains one
+arm that reads *what is the active power of a 10 newton force and a 2 metre per
+second velocity at a quarter of a cycle lagging*. The quadrature component is
+worded in watt and **not** named in volt-ampere reactive: mechanics has no such
+quantity, and the analogy is a correspondence of laws, not a renaming of units.
+
+**The marks, declared before any of it is measured.**
+
+| mark | what it asks | what would meet it |
+|---|---|---|
+| M1 | the operators are domain-free | the same `complex_power`, `components` and `apparent` answer the force/velocity pair, and 4 cross-wheel checks hold |
+| M2 | the wheel agrees at zero phase | a 10 N force and a 2 m/s velocity in step give 20 W, and W5 derives `power = force * velocity` from its own axioms |
+| M3 | the analogy carries the pair | force maps to voltage and velocity to current under force-voltage, and `power = force * velocity` translates to `power = voltage * current` |
+| M4 | the refusals are domain-free | an eighth of a cycle refuses `PHASE_NOT_QUARTER_TURN`, a decimal `PHASE_NOT_EXACT`, and a phase with no direction refuses as ambiguous |
+| M5 | nothing else moves | the 63 stay 53 / 10 / 0, the line 9 / 3 / 0, the lossy set 7 / 3 / 0, the AC set 10 / 2 / 0; the frame reads 0 of the 374 |
+| M6 | declared, then run | 10 mechanical questions committed **alone** before the frame reads a mechanical pair, then scored on their first run |
+| M7 | exactness holds | no float; every component a `Fraction`; a quadrature part of zero printed as `0` and not as a rounded decimal |
+
+**Controls.** M2 is the degeneracy control: at zero phase the typed operator
+must give the wheel's own answer, and a wheel that did not derive its power law
+would fail the mark, not the operator. The second control is the analogy: the
+scrambled dictionary (mass and damping images exchanged) must **not** carry the
+pair, so a frame that answered identically under both dictionaries would be
+relabelling rather than mapping.
+
+**What it would decide.** Whether the typed operators extend to a second wheel
+at all — and with them, whether the surface can price a mechanical drive the
+way it prices a circuit.
+
+**Cost.** One check list and one arm of an existing frame, one test class, one
+section here, one phase of `MASTER_PLAN.md`. No corpus check, census, pinned
+take or sign-off gate is needed, so the owner's hold is not touched.
