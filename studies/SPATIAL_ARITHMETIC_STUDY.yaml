@@ -20,6 +20,7 @@ file_refs:
   code:
   - corpus/lean_deliveries.py
   - lean_check.py
+  - reasoning/lattice_shortcut.py
   - reasoning/lean_address.py
   - reasoning/machine_reading_frozen.py
   - reasoning/meta_evidence.py
@@ -31,6 +32,7 @@ file_refs:
   - runtime/session.py
   - runtime/tct_engine.py
   - runtime/toolbox.py
+  - substrate/mog.py
   - tools.py
   lean:
   - AxiomAuditAll
@@ -38,6 +40,8 @@ file_refs:
   - Cube/Stabiliser
   - Cube/Surface
   - SeedLayers
+  - Shortcut/Decoder
+  - Shortcut/Shortcut
   - SpatialArithmetic
   lean_held: []
   lean_missing: []
@@ -86,6 +90,10 @@ marks:
   - U2
   - U3
   - U4
+  - V1
+  - V2
+  - V3
+  - V4
   met:
   - I1
   - I2
@@ -104,6 +112,10 @@ marks:
   - U2
   - U3
   - U4
+  - V1
+  - V2
+  - V3
+  - V4
   missed: []
 perturbations: []
 phase: 0
@@ -148,6 +160,8 @@ sections:
   heading: 13. The folders, one at a time
 - anchor: 14-the-second-system-the-sub-cycles-of-an-n-gon
   heading: '14. The second system: the sub-cycles of an N-gon'
+- anchor: 15-aristotle-the-leech-lattice-shortcut
+  heading: '15. `aristotle/`: the Leech-lattice shortcut'
 status: closed
 successors: []
 superseded_by: ''

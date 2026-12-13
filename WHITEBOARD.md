@@ -1,5 +1,37 @@
 # Whiteboard — the round in progress
 
+## No round in flight — aristotle taken, and its tie rule found (13 December 2026, Phase 256)
+
+**The line.** Take `aristotle/` properly, one folder as D23 says, and check the
+manifest and the census first.
+
+**Checked first.** The manifest reads declared I1–I6, S1–S5, T1–T4, U1–U4 and
+met I1–I4, S1–S5, T1–T4, U1–U4, over 16 sections. The census found one gap:
+`totient_cycles` undeclared. It is declared now with its command, beside
+`lattice_shortcut`, so `undeclared` is empty again.
+
+**The folder.** Seven submissions, one programme; `07_leech_lattice/` is the
+last and most developed: an integer map, a complete Golay snap, an O(1) metric,
+nine Lean files. Its own self-test passes 20 of 20 here in 0.26 s, including
+43.4 % of legacy-snap states left off the code.
+
+**Declared before the reading.** V1 the guarantees hold on the machine's code,
+V2 the item's aggregates reproduce, V3 the O(1) formula is the direct distance,
+V4 the tie is a choice and its size is measured. All four met.
+
+**Measured.** 400 integers: every snaped state a codeword within four bits,
+steps quantised by 4 with norm `4 d^2`. 10,000 integers: 526 states, 2,517
+collisions (25.17 %), 7,482 octads (74.83 %) — its figures exactly. 1,600
+pairs for the O(1) formula. The two tie rules differ on 136 of 400 words; the
+rule its document names gives 525 states, so its published figures are the
+code's rule's; and the machine refuses 178 ties rather than choosing.
+
+**Not done.** No held check ran; no Lean build ran, so I5 is still owed.
+
+Resume with `PYTHONPATH=src .venv/bin/python -m glm_universal.tools lattice-shortcut`.
+
+*Last altered 13 December 2026 (Phase 256).*
+
 ## No round in flight — the item read folder by folder, and a second system taken (13 December 2026, Phase 255)
 
 **The line.** A user said the earlier rounds were a top-level look, and that

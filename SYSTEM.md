@@ -1935,12 +1935,18 @@ PYTHONPATH=src python3 -m glm_universal.tools idle              # the parts noth
 PYTHONPATH=src python3 -m glm_universal.tools spatial-arithmetic  # the item's encoding, threshold and precedence, the machine's own structures, and its calculator, marks first
 PYTHONPATH=src python3 -m glm_universal.tools spatial-calc "3+4*5"  # the item's calculator: the expression laid out as shapes, then read back (23)
 PYTHONPATH=src python3 -m glm_universal.tools totient  # the item's sub-cycles of an N-gon, marks first (9 s: the walk is the check)
+PYTHONPATH=src python3 -m glm_universal.tools lattice-shortcut  # the item's Leech metric on the machine's Golay code, marks first
 PYTHONPATH=src python3 src/GLM.py -q "what is the spatial arithmetic"  # the same, as a question
 ```
 
 ---
 
-*Last altered 13 December 2026 (Phase 255: the `totient` line above and the
+*Last altered 13 December 2026 (Phase 256: the `lattice-shortcut` line above --
+the most developed system of the item's `aristotle/` folder taken on the
+machine's own Golay code: the integer map, the complete snap, the O(1) metric
+and the two tie rules, with its 526 states and 25.17 % collisions reproduced
+and the machine's refusal of a weight-4 tie kept; §15).  Phase 255: the
+`totient` line above and the
 folder register -- an item is read folder by folder (D23), `ARC_AGI/` moved out
 of `spatial_arithmetic_study` by the owner's instruction, and the item's second
 system taken exactly: the closed form for the sub-cycles of an N-gon, the

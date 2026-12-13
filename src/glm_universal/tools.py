@@ -2489,6 +2489,35 @@ def _totient(args: argparse.Namespace) -> int:
     return 0 if got["met"] == len(got["marks"]) else 1
 
 
+def _lattice_shortcut(args: argparse.Namespace) -> int:
+    """The item's Leech-lattice shortcut (Phase 256): the integer map, the
+    complete snap on the machine's own code, the O(1) metric and the two tie
+    rules, marks first."""
+    from .reasoning import lattice_shortcut as ls
+    got = ls.check()
+    missed = [name for name, ok in got["marks"].items() if not ok]
+    window = got["window"]
+    print(f"lattice shortcut: marks {got['met']}/4 read here met"
+          + (f", missed {', '.join(missed)}" if missed else "")
+          + f"; on {got['sample']} integers every snapped state is a codeword "
+            f"{got['all_codewords']}, within four bits "
+            f"{got['within_covering_radius']}, the steps quantised by 4 "
+            f"{got['quantised']} with norm 4 d^2 {got['norms']}; the item's "
+            f"ten thousand integers give {window['collisions']} collisions "
+            f"({window['collision_rate_pct']}%) and {window['octads']} octads "
+            f"({window['octad_rate_pct']}%), {got['distinct_states']} distinct "
+            f"states, its own figures; the O(1) formula holds on "
+            f"{got['pairs']} pairs {got['shortcut']}; and the two tie rules "
+            f"differ on {got['tie_rules_differ']} of {got['sample']} words, "
+            f"the smallest-mask rule naming "
+            f"{got['distinct_states_smallest_mask']} states where the item's "
+            f"names {got['distinct_states']}, and the machine's decoder "
+            f"refusing {got['ties']} ties")
+    if args.json:
+        print(json.dumps(_plain(got), indent=1, sort_keys=True))
+    return 0 if got["met"] == len(got["marks"]) else 1
+
+
 def _idle(args: argparse.Namespace) -> int:
     """The parts of the machine nothing runs (Phase 250): the marks of
     ``studies/IDLE_PARTS_STUDY.md`` first, then the counts -- a package module
@@ -8036,6 +8065,12 @@ def _parser() -> argparse.ArgumentParser:
     tot.add_argument("--json", action="store_true",
                      help="also print every figure")
     tot.set_defaults(handler=_totient)
+    lat = sub.add_parser("lattice-shortcut",
+                         help="the item's Leech-lattice metric on the machine's "
+                              "own Golay code, marks first")
+    lat.add_argument("--json", action="store_true",
+                     help="also print every figure")
+    lat.set_defaults(handler=_lattice_shortcut)
 
     idp = sub.add_parser(
         "idle",

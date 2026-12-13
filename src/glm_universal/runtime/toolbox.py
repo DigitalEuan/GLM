@@ -2132,9 +2132,16 @@ MEASUREMENT_ONLY: Mapping[str, str] = {
                         "the tree's own, read by its own test",
     "noisecore_primality": "the supplied primality rule measured against "
                            "the tree's own, read by its own test",
-    "read_perspective": "one declared read perspective on the corpus's "
-                        "address stream (RGB_STUDY §17), run by `tools "
-                        "read-perspective`",
+        "read_perspective": "one declared read perspective on the corpus's "
+                         "address stream (RGB_STUDY §17), run by `tools "
+                         "read-perspective`",
+    # 13 December 2026 (Phase 255-256): the two systems of the supplied item
+    # that are read by their own command line and their own test.
+    "totient_cycles": "the item's sub-cycle theorem and census, run by "
+                      "`tools totient`; no question asks it",
+    "lattice_shortcut": "the item's Leech-lattice metric read on the "
+                        "machine's own Golay code, run by `tools "
+                        "lattice-shortcut`; no question asks it",
     "word_certificate_study": "every word of the address book certified "
                               "(RGB_STUDY §13), run by `tools "
                               "word-certificate`",

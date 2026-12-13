@@ -20,7 +20,7 @@ instrument on an information structure.
 
 *Created 7 December 2026 by `python3 -m glm_universal.intake scaffold spatial_arithmetic_study` (directive D22). Every passage still marked as to be written is filled in, and the marks of §3 fixed, before any code of the round exists; the intake's measured gate refuses the study while any is left.*
 
-*Last altered 13 December 2026 (Phase 255: §13 -- every folder of the item named with its verdict, and `ARC_AGI/` moved out by the owner's instruction; §14 -- the totient kinetics taken exactly).*
+*Last altered 13 December 2026 (Phase 256: §15 -- `aristotle/` taken by its most developed system, the Leech-lattice shortcut, read on the machine's own Golay code).*
 
 ## 0. What this document is
 
@@ -333,7 +333,7 @@ register the rule now asks for (D23), with one row per folder and its verdict.
 
 | folder | what it holds | verdict |
 |---|---|---|
-| `aristotle/` | 140 files, 2.7 MB: seven numbered submissions (`01` to `06`, `07_leech_lattice`), 39 Python files including `ubp_unified_v5.py`, `tgic_v3.py`, `ldp_codec.py` and `dimension_mapping.py`, 18 Lean files under `RequestProject/`, and the `Main.lean` of five of the submissions | **not taken yet** -- the largest folder, and the engine the encoding came from.  The next folder to read: the most developed system in it is `05/` (eight Python engines and a Lean submission) and `07_leech_lattice/` (five Lean files on the Leech lattice).  Its Lean cannot be built here, so its reading is static. |
+| `aristotle/` | 140 files, 2.7 MB: seven numbered submissions (`01` to `06`, `07_leech_lattice`), 39 Python files including `ubp_unified_v5.py`, `tgic_v3.py`, `ldp_codec.py` and `dimension_mapping.py`, 18 Lean files under `RequestProject/`, and the `Main.lean` of five of the submissions | **taken in §15** -- the most developed system is `07_leech_lattice/` (nine Lean files, a self-contained engine, an audit and three documents); `01` to `06` are the same four engines with a Lean submission at each step, read as versions of that programme |
 | `experiments/` | 14 scripts: the final engine `spatial_arithmetic_final.py`, four earlier versions `v2` to `v4`, the EML ALU, and seven probes (`exp1` to `exp10b`) | **taken in §9 and §12** -- the final engine is the calculator; the four versions are read as versions of the same code and the probes as probes, not as claims |
 | `spatial_totient_kinetics/` | 3 files: the engine, its document and one law JSON | **taken in §14** -- the closed form for the sub-cycles of an N-gon and the defect equation, with the item's own 124,251-case census reproduced |
 | `study_notes/` | 11 text files: the author's notes, plans, the visual draft and the topological draft | **no code** -- read for the claims §1 names (the dihedral channel and fractional binding), and those are taken in §12 |
@@ -400,3 +400,65 @@ four marks and the census; it costs about 9 s, because the jump-walk is the
 check and the check is not the shortcut.  Nothing is installed ahead of the
 intake's gates: the module is a reading, like §9's, and its use is declared
 here rather than promoted.
+
+## 15. `aristotle/`: the Leech-lattice shortcut
+
+`aristotle/` holds seven numbered submissions, `01` to `06` and
+`07_leech_lattice`: 140 files, 39 Python engines, 22 result files and 18 Lean
+files under `RequestProject/`, with a `Main.lean` in five of the submissions.
+The submissions repeat one set of engines (`ubp_unified_v5.py`, `tgic_v3.py`,
+`ldp_codec.py`, `dimension_mapping.py`) with a Lean submission beside them, so
+they are steps of one programme; `07_leech_lattice/` is the last and the most
+developed, and it is what this section takes.
+
+It is a **metric** shortcut, not an arithmetic one, and it says so: an integer
+goes to three Gray-coded bytes in a 24-bit word, the word snaps to the nearest
+Golay codeword (covering radius 4, one table lookup), the step `2(c2 - c1)` is
+an exact Leech-lattice vector of norm `4 d^2`, and the distance before snapping
+is `popcount(gray(a XOR b))` -- three instructions, whatever the gap between
+the integers.  Nine Lean files carry its guarantees, `Decoder.lean` and
+`Shortcut.lean` among them.
+
+**Run here.** `python3 lattice_shortcut.py --selftest`: 20 checks, all pass, in
+0.26 s.  One of them is a finding about the engine the submission came from:
+the legacy snap leaves 43.4 % of states uncorrected, so those states were never
+on the code.
+
+`reasoning/lattice_shortcut.py` takes the integer map, the snap on the
+machine's own Golay code (`substrate/mog.py`; no second code, D21), the O(1)
+metric and the lattice class of a step.  `tools lattice-shortcut` prints the
+marks and the figures in 0.6 s.
+
+| mark | what it claims | met when |
+|---|---|---|
+| **V1** | the item's guarantees hold on the machine's code | on 400 integers every snapped state is a codeword, within four bits of its word, every step's `d^2` is one of 0, 8, 12, 16 and 24, and its norm is `4 d^2` |
+| **V2** | the item's aggregates are reproduced | 10,000 consecutive integers from 1,000,000 give its own figures: 526 distinct states, 2,517 collisions (25.17 %) and 7,482 octads (74.83 %) over 9,999 steps |
+| **V3** | the O(1) formula is the direct distance | `popcount(gray(a XOR b))` equals the Hamming distance of the two encodings on 1,600 pairs |
+| **V4** | the tie is a choice, and its size is measured | the item's rule and the rule its document names are different rules; the reading counts the words they differ on, the states each names, and the ties the machine's decoder refuses |
+
+**The reading, taken 13 December 2026: V1, V2, V3 and V4 met.**
+
+* **V1.** 400 integers, all four conditions hold.  The machine's decoder is
+  already complete, so the item's fix (a full 4,096-syndrome leader table) is
+  what the machine already does; its legacy-snap finding does not apply here.
+* **V2.** Exactly its figures: 526 states, 25.17 % collisions, 74.83 % octads,
+  every step quantised by 4.
+* **V3.** 1,600 pairs, no disagreement.
+* **V4.** The two rules differ on 136 of the 400 words, and the rule the
+  document names gives 525 distinct states against the item's 526 -- so the
+  published 526 / 25.17 % / 74.83 % belong to the rule the *code* uses.  The
+  machine's decoder refuses the tie: 178 of the 400 words have six equally near
+  codewords, and it returns `ambiguous` rather than choosing.
+
+**The finding.** The item's document says its snap breaks a weight-4 tie by
+"minimum weight, then smallest coordinate mask".  Its code does not: it keeps
+the first error pattern found in *combination* order, and the two rules name
+different codewords on a third of the sampled words.  The reading keeps both,
+and keeps the machine's refusal beside them, so the choice is visible where it
+is made.
+
+**What the reading gives the GLM.** The integer map and the 24-dimensional
+metric of an integer pair, measured on the machine's own code, with the
+machine's refusal of a tie kept.  It is not an arithmetic shortcut: it does not
+factor, test primality or skip to a target.  The item's Lean files are read
+statically only -- Lean is not installed here.
