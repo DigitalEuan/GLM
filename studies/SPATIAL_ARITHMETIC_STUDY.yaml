@@ -90,6 +90,9 @@ marks:
   - S3
   - S4
   - S5
+  - T1
+  - T2
+  - T3
   - T4
   missed: []
 perturbations: []

@@ -292,7 +292,7 @@ exact arithmetic, read through `spatial_arithmetic.evaluate`; the gain is the
 route -- a layout of parts and sizes can be read, and a value can be computed
 from it.
 
-**The reading, taken 13 December 2026: T1 to T4 met.**
+**The reading, taken 13 December 2026: T1, T2, T3 and T4 met.**
 
 * **T1.** `tool spatial arithmetic` reads `the calculator: 9 of 9 expressions
   computed from the layout alone, 9 recovered and 9 agreeing with exact
