@@ -4,6 +4,10 @@
 of formula wheels (:mod:`glm_universal.engineering.union`), held to the marks
 ``studies/CONNECTED_MACHINE_STUDY.md`` declared before any of them existed.
 
+*Last altered 13 December 2026 (Phase 252): the tool module set gains
+``spatial_arithmetic``, the supplied item's encoding, threshold and precedence
+read exactly.*
+
 *Last altered 31 October 2026 (repository check): the tool module set brought
 up to Phases 175-184 as MASTER_PLAN.md records it (``pipeline_kit``,
 ``frame_operators``, ``kappa_anchor``, ``colour_induction``,
@@ -215,7 +219,15 @@ class TestTheToolbox(unittest.TestCase):
                                    "ubp_lexicon",
                                    # 13 December 2026: tool source, whose
                                    # module the set had not named.
-                                   "program_register"})
+                                   "program_register",
+                                   # 13 December 2026: Phases 249 and 250 added
+                                   # tool rgb space and tool idle without
+                                   # moving this set, so it read red until
+                                   # Phase 252; and Phase 252 adds tool
+                                   # spatial arithmetic, the supplied item's
+                                   # encoding, threshold and precedence.
+                                   "rgb_space", "idle_parts",
+                                   "spatial_arithmetic"})
 
     def test_every_tool_names_a_lean_file_and_a_study_that_exist(self):
         # 31 October 2026: a file lost in the October 2026 reorganisation

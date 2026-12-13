@@ -5,6 +5,9 @@ supplied item exactly: the encoding is a bijection on a declared range (I2),
 the operator channel carries one integer read at a threshold (I3), and the
 expressions agree with exact arithmetic under standard precedence while the
 left-to-right control separates three of them (I4).  Created 7 December 2026.
+
+*Last altered 13 December 2026 (Phase 252: the tool line that answers a
+question, and the control that plants a wrong reading so the line can fail).*
 """
 
 from fractions import Fraction
@@ -110,3 +113,28 @@ def test_the_check_reports_every_figure_once():
 def test_a_divide_by_zero_is_an_error_not_a_float():
     with pytest.raises(ZeroDivisionError):
         sa.evaluate((1, 0), ("divide",))
+
+
+def test_a_question_reaches_the_tool():
+    """Phase 252: the item's three claims answer a question, marks first."""
+    from glm_universal.runtime import toolbox as tb
+    assert tb.phrase_tool("what is the spatial arithmetic") == \
+        "tool spatial arithmetic"
+    got = tb.run_tool("tool spatial arithmetic")
+    assert got.ok, got.text
+    assert got.text.startswith("spatial arithmetic: marks 3/3 read here met")
+    assert "9 of 9 expressions agree" in got.text
+
+
+def test_the_tool_line_moves_when_a_mark_does():
+    """A tool line that cannot fail is no check: plant a wrong reading."""
+    from glm_universal.runtime import toolbox as tb
+    real = sa.check
+    try:
+        sa.check = lambda: {**real(), "precedence": {**real()["precedence"],
+                                                     "agree_with_item": 8}}
+        got = tb.run_tool("tool spatial arithmetic")
+    finally:
+        sa.check = real
+    assert not got.ok
+    assert "missed I4" in got.text

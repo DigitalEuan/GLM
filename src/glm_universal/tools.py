@@ -15,6 +15,7 @@ here, one module above the core, next to :mod:`glm_universal.figures`.
     PYTHONPATH=src python3 -m glm_universal.tools directives
     PYTHONPATH=src python3 -m glm_universal.tools signoff
 
+*Last altered 13 December 2026 (Phase 252: `spatial-arithmetic`, the intake item's encoding, threshold and precedence read exactly, the marks of SPATIAL_ARITHMETIC_STUDY §3 (I2, I3, I4) first).*
 *Last altered 13 December 2026 (Phase 250: `tools idle`, the parts of the
 machine nothing runs, its marks first -- the census of
 `reasoning/idle_parts.py`, whose count is pinned at zero.  Phase 246: three lines that no tool read now read their module -- ``nowmoment-ladder``, ``ghost-census`` and ``ubp-lexicon`` -- each printing its marks before its figures.  Phase 243: ``hidden-memory`` prints the benchmark's verification, the frame's checks and the eight declared questions -- the line the intake record's `glm_use` names.  Phase 242: ``engineering`` prints the rotational pair.)*
@@ -2421,6 +2422,18 @@ def _read_perspective(args: argparse.Namespace) -> int:
     for line in rp.report(stored):
         print(line)
     return 0 if record["fresh"] else 1
+
+
+def _spatial_arithmetic(args: argparse.Namespace) -> int:
+    """The intake item's three claims read exactly (Phase 252): the marks of
+    ``studies/SPATIAL_ARITHMETIC_STUDY.md`` §3 -- I2, I3 and I4 -- first, then
+    the figures the item's own table and labels give."""
+    from .runtime import toolbox as tb
+    got = tb.run_tool("tool spatial arithmetic")
+    print(got.text)
+    if args.json and got.figures:
+        print(json.dumps(_plain(got.figures), indent=1, sort_keys=True))
+    return 0 if got.ok else 1
 
 
 def _idle(args: argparse.Namespace) -> int:
@@ -7951,6 +7964,12 @@ def _parser() -> argparse.ArgumentParser:
                      help="re-take and store the measurement")
     dgp.add_argument("--json", action="store_true")
     dgp.set_defaults(handler=_definition_grade)
+
+    sap = sub.add_parser(
+        "spatial-arithmetic",
+        help="the intake item's encoding, threshold and precedence (Phase 252)")
+    sap.add_argument("--json", action="store_true")
+    sap.set_defaults(handler=_spatial_arithmetic)
 
     idp = sub.add_parser(
         "idle",

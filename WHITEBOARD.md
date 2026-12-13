@@ -1,5 +1,41 @@
 # Whiteboard — the round in progress
 
+## No round in flight — the next development task, and the check it is not idle (13 December 2026, Phase 252)
+
+**The line.** Take the first open intake record that no `glm_use` reached, and
+check that what it builds is used and not idle.
+
+**What was taken.** `spatial_arithmetic_study`: the item's encoding, operator
+channel and precedence were read exactly on 7 December 2026, and no question
+could reach them. `tool spatial arithmetic` answers one now, with the marks
+first (I2, I3, I4 read here; I1, I5 and I6 are the intake's own).
+
+**Declared before the reading.** S1 the tool line can fail, S2 a question
+reaches it, S3 the part is not idle. All three met.
+
+**Measured.** `tools spatial-arithmetic`: `marks 3/3 read here met`, 41 values
+of the encoding injective with a left inverse, 16 interior reads unchanged,
+9 of 9 expressions agreeing with exact arithmetic and 3 separated from the
+left-to-right control, 4 of 4 placement controls. A planted wrong reading
+(I4 at 8 of 9) makes the line exit 1 and name I4. `GLM.py -q "what is the
+spatial arithmetic"` answers `SURFACE toolbox (phrased, after the planner
+refused)` in 9.3 s. `test_connected_two` passes whole (15 tests, 129
+subtests). `tools idle`: 56 tools, 36 reached, nothing idle. Wiring census:
+231 of 289 reached, 58 declared, nothing undeclared or stale.
+
+**The count.** `intake use` recorded a pass; `constants.INTAKE_NEVER_RUN` is 7
+(from 8). No held check ran.
+
+**Also repaired.** `test_connected_machine`'s pinned tool-module set was red
+before the round: Phases 249 and 250 added `tool rgb space` and `tool idle`
+without naming their modules there. All three are named now (30 passed,
+1 skipped, 117 subtests).
+
+Resume with `GLM.py -q "what is the spatial arithmetic"`, or with the next
+item the counted backlog names.
+
+*Last altered 13 December 2026 (Phase 252).*
+
 ## No round in flight — the idle rule reads uses (13 December 2026, Phase 251)
 
 **The line.** Make the naming rule read real uses rather than a mention in a

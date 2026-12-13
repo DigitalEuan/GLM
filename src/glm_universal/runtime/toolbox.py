@@ -38,6 +38,10 @@ import of the corpus package now reaches them by the census's rule -- see
 Last altered 10 December 2026 (the roadmap round, P2's dashboard: `tool
  dashboard`, safety and coverage reported apart over the seven scored sets --
  the answer to the item's "a dashboard that reports the two apart").
+Last altered 13 December 2026 (Phase 252: `tool spatial arithmetic`, the
+ intake item's encoding, threshold and precedence read exactly, marks first
+ -- `spatial_arithmetic` was measurement-only and is reached by a question
+ now, so its declaration in :data:`MEASUREMENT_ONLY` is gone).
 Last altered 13 December 2026 (Phase 249: `tool rgb space`, the supplied RGB
  study's space on the machine's own 4,096 codewords, marks first -- `rgb_space`
  was measurement-only and is reached by a question now, so its declaration in
@@ -1952,10 +1956,6 @@ def _source(arg: str) -> ToolResult:
 
 
 MEASUREMENT_ONLY: Mapping[str, str] = {
-    "spatial_arithmetic": "the intake item's encoding read exactly "
-                          "(SPATIAL_ARITHMETIC_STUDY §9); it installs no "
-                          "surface, the item's offering being a linear "
-                          "bijection of the integers and a four-entry table",
     "exact_arithmetic_study": "the §8 I3 measurement of "
                               "EXACT_ARITHMETIC_STUDY: the nine decisions of "
                               "its §4 answered by the exact engine, the "
@@ -2797,6 +2797,56 @@ def _rgb_space(arg: str) -> ToolResult:
     return ToolResult(True, text, figures)
 
 
+def _spatial_arithmetic(arg: str) -> ToolResult:
+    """``tool spatial arithmetic`` -- the intake item's three claims read
+    exactly, marks first (D13).  Phase 252.
+
+    The module reads the item's I2 (the encoding is a bijection), I3 (the
+    operator channel is one integer, read at a threshold) and I4 (precedence
+    is the table's, not the arrangement's).  I1, I5 and I6 are the intake's
+    own checks -- the item's script, its Lean obligations and the regression
+    gate -- and this line does not read them.  About 10 ms.
+    """
+    from ..reasoning import spatial_arithmetic as sa
+    got = sa.check()
+    bj, th, pr = got["bijection"], got["threshold"], got["precedence"]
+    marks = {
+        "I2": bool(bj["injective"] and bj["left_inverse"]),
+        "I3": bool(th["interior_equal"]) and th["interior_reads"] == 16,
+        "I4": pr["agree_with_item"] == pr["expressions"],
+    }
+    met = sum(1 for ok in marks.values() if ok)
+    missed = [name for name, ok in marks.items() if not ok]
+    text = (f"spatial arithmetic: marks {met}/{len(marks)} read here met"
+            + (f", missed {', '.join(missed)}" if missed else "")
+            + "; I1, I5 and I6 are the intake item's own. "
+            f"{bj['values']} values of the encoding, node counts "
+            f"{bj['node_span'][0]} to {bj['node_span'][1]}, injective "
+            f"{bj['injective']}, left inverse {bj['left_inverse']}; "
+            f"{th['interior_reads']} interior reads unchanged, the ties to "
+            f"the even neighbour; {pr['agree_with_item']} of "
+            f"{pr['expressions']} expressions agree with exact arithmetic "
+            f"under standard precedence, {pr['separated_count']} separated "
+            f"from the left-to-right reading, "
+            f"{got['placement_agrees']} of {got['placement_controls']} "
+            f"placement controls agree; the table is {got['table_keys']} "
+            f"and distinct {got['table_distinct']}")
+    figures = {
+        "values": bj["values"], "node span": list(bj["node_span"]),
+        "injective": bj["injective"],
+        "left inverse": bj["left_inverse"],
+        "interior reads": th["interior_reads"],
+        "expressions": pr["expressions"],
+        "agree with exact arithmetic": pr["agree_with_item"],
+        "separated from left to right": pr["separated_count"],
+        "placement controls agree":
+            f"{got['placement_agrees']}/{got['placement_controls']}",
+        "table": list(got["table_keys"]),
+        "marks met": f"{met}/{len(marks)} read here",
+    }
+    return ToolResult(met == len(marks), text, figures)
+
+
 def _idle(arg: str) -> ToolResult:
     """``tool idle`` -- the parts of the machine nothing runs, marks first.
 
@@ -3218,6 +3268,16 @@ TOOLS: Tuple[Tool, ...] = (
          "no test names and no question reaches", "address", (),
          "studies/IDLE_PARTS_STUDY.md", _idle,
          takes="nothing: the census reads the tree's own text"),
+    # 13 December 2026 (Phase 252): the intake item `spatial_arithmetic_study`
+    # had a measured module and no road from a question to it.  The module was
+    # declared measurement-only; the declaration is gone with the reach, so
+    # the item's encoding, threshold and precedence answer a question now.
+    Tool("spatial arithmetic", "reasoning.spatial_arithmetic", "the intake "
+         "item's encoding, operator channel and precedence read exactly, "
+         "marks first: 41 values, 16 interior reads, and 9 expressions in "
+         "agreement with exact arithmetic", "derive", (),
+         "studies/SPATIAL_ARITHMETIC_STUDY.md", _spatial_arithmetic,
+         takes="nothing: the item's own labels and table are the whole input"),
     Tool("rgb space", "reasoning.rgb_space", "the supplied RGB study's "
          "space on the machine's own 4,096 codewords, marks first: "
          "16,777,216 addresses, 64 certified frontiers, and the RGB order "
@@ -3382,6 +3442,11 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
      "tool ubp lexicon"),
     (r"(?:what is |what's |read |show |give me )?(?:the )?rgb space",
      "tool rgb space"),
+    # 13 December 2026 (Phase 252): the spatial arithmetic item's three claims
+    # asked in English.  The pattern names the item, so no declared question of
+    # another surface matches it.
+    (r"(?:what is |what's |read |show |give me )?(?:the )?spatial "
+     r"arithmetic", "tool spatial arithmetic"),
 )
 
 

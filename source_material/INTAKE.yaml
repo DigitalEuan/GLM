@@ -5094,17 +5094,26 @@ items:
   lean:
   - SpatialArithmetic
   lean_check: '7 December 2026: OK'
-  last_action: '7 December 2026: the five failures cleared. The flat Cube layer retired -- GLM/CubeSurface.lean
-    and GLM/CubeStabiliser.lean deleted, Cube/Surface.lean and Cube/Stabiliser.lean kept as the canonical
-    pair (salvage_second.py already read them and Cube/HexTiles.lean holds the GF(4) definitions),
-    AxiomAuditAll.lean regenerated; 128 duplicate names gone, lean_check OK on 427 files and 9,696
-    declarations, address book rebuilt at 9,723 declarations over 420 files. The citation scan joins
-    string literals split across a line break (two illustrations recorded, test_session.py a fixture).
-    LEAN_ADDRESS_STUDY.md''s block re-measured at 9,723 declarations, FIGURES.md re-rendered. Gate:
-    266 passed, 2 skipped, 228 subtests over ten files. I6 read, not claimed: the declared scope is
-    green, the package is not -- 30 of 59 measurement caches are stale (runtime modules edited earlier
-    in the session; restoring the Cube files leaves the count unchanged) and corpus --check cannot
-    pass while machine_reading_frozen has no re-taking command in tools.py'
+  glm_use:
+    command: PYTHONPATH=src python3 src/GLM.py -q "what is the spatial arithmetic"
+    date: 13 December 2026
+    shows: SURFACE toolbox (phrased, after the planner refused); the item's three claims read exactly
+      -- 41 values of the encoding injective with a left inverse, 16 interior reads unchanged with
+      the ties to the even neighbour, 9 of 9 expressions agreeing with exact arithmetic under standard
+      precedence and 3 separated from the left-to-right reading, 4 of 4 placement controls agreeing;
+      marks I2, I3 and I4 met
+    status: pass
+    output: 'ANSWER  spatial arithmetic: marks 3/3 read here met; I1, I5 and I6 are the intake item''s
+      own. 41 values of the encoding, node counts 4 to 45, injective True, left inverse True; 16 interior
+      reads unchanged, the ties to the even neighbour; 9 of 9 expressions agree with exact arithmetic
+      under standard precedence, 3 separated from the left-to-right reading, 4 of 4 placement controls
+      agree; the table i'
+  last_action: '13 December 2026: GLM use pass: PYTHONPATH=src python3 src/GLM.py -q "what is the
+    spatial arithmetic" -- SURFACE toolbox (phrased, after the planner refused); the item''s three
+    claims read exactly -- 41 values of the encoding injective with a left inverse, 16 interior reads
+    unchanged with the ties to the even neighbour, 9 of 9 expressions agreeing with exact arithmetic
+    under standard precedence and 3 separated from the left-to-right reading, 4 of 4 placement controls
+    agreeing; marks I2, I3 and I4 met'
   next_step: 'at Lean written (7 December 2026): four of the six marks met -- I1 to I4 -- with I5
     written and statically checked and its build record owed, and I6 read on the declared scope and
     not claimed. Before I6 can be claimed package-wide: re-take the 30 stale measurement caches (stage

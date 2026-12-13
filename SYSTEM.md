@@ -1932,11 +1932,18 @@ PYTHONPATH=src python3 -m glm_universal.tools ubp-lexicon       # the two UBP ta
 PYTHONPATH=src python3 src/GLM.py -q "what is the nowmoment ladder"  # the same, as a question
 PYTHONPATH=src python3 src/GLM.py -q "what is the rgb space"   # the RGB space, marks first
 PYTHONPATH=src python3 -m glm_universal.tools idle              # the parts nothing runs
+PYTHONPATH=src python3 -m glm_universal.tools spatial-arithmetic  # the item's encoding, threshold and precedence, marks first
+PYTHONPATH=src python3 src/GLM.py -q "what is the spatial arithmetic"  # the same, as a question
 ```
 
 ---
 
-*Last altered 13 December 2026 (Phase 251: the `tools idle` line above reads a
+*Last altered 13 December 2026 (Phase 252: the `spatial-arithmetic` and `what
+is the spatial arithmetic` lines above -- the first open intake record no
+`glm_use` reached now answers a question, its three marks first, and its
+`MEASUREMENT_ONLY` declaration is gone with the reach (the wiring census reads
+231 of 289 reached and 58 declared).  Phase 251: the `tools idle` line above
+reads a
 use from the syntax tree, not from the words of a file -- an import, an
 identifier, an attribute or a name handed to `importlib.import_module`, so a
 comment, a docstring or a message is not a reader; the tighter rule found five

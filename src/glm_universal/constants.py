@@ -508,10 +508,11 @@ WORK_STAGES: Tuple[str, ...] = (
 #: list moving; this figure is the backlog of items that breaks that rule.
 #: ``tests/test_intake_census.py`` holds it: growing it fails, and so does
 #: clearing one without lowering it, so a round that runs an item records
-#: the clear in the same edit.  Eight on 13 December 2026, after
-#: ``rgb_study`` was run through the GLM (`reasoning/intake_census.py`).
-#: (Added 13 December 2026, Phase 249.)
-INTAKE_NEVER_RUN: int = 8
+#: the clear in the same edit.  Seven on 13 December 2026, after
+#: ``spatial_arithmetic_study`` was run through the GLM (`tool spatial
+#: arithmetic`), where `rgb_study` had made it eight (`reasoning/intake_census.py`).
+#: (Added 13 December 2026, Phase 249; lowered by Phase 252.)
+INTAKE_NEVER_RUN: int = 7
 
 #: How many parts of the machine nothing runs -- a package module no other
 #: file names, or a tool no test names and no English opening reaches

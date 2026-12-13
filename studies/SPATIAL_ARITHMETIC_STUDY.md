@@ -4,7 +4,7 @@
 
 **Question.** Does the supplied item `spatial_arithmetic_study` help the GLM as it offers, once its tests pass, its finite claims are proved in Lean and its help is measured?
 
-**Verdict.** measured: six marks are read in §9 — I1 to I4 met, I5 written and statically checked with its build record owed, I6 read on the declared scope and not claimed — the review cut two of §4's declarations, the flat copy of the Cube surface layer is retired so that every Lean name has one definition, and the help is zero.
+**Verdict.** measured: six marks are read in §9 — I1 to I4 met, I5 written and statically checked with its build record owed, I6 read on the declared scope and not claimed — the review cut two of §4's declarations, the flat copy of the Cube surface layer is retired so that every Lean name has one definition, and the help is zero. Phase 252 gives it one road: the item's three claims answer a question (`tool spatial arithmetic`, §10).
 
 **Deciding figure.** 41 of 41 round trips, 16 of 16 interior reads, and 9 of 9 expressions agreeing while the left-to-right control separates 3.
 
@@ -15,6 +15,8 @@
 ---
 
 *Created 7 December 2026 by `python3 -m glm_universal.intake scaffold spatial_arithmetic_study` (directive D22). Every passage still marked as to be written is filled in, and the marks of §3 fixed, before any code of the round exists; the intake's measured gate refuses the study while any is left.*
+
+*Last altered 13 December 2026 (Phase 252: §10 -- the reading reached by a question, its marks declared before the reading was taken).*
 
 ## 0. What this document is
 
@@ -166,3 +168,43 @@ One finding belongs to the record rather than to a mark. The file's §2 formalis
 What then kept the mark open was a different five, in `tests/test_lean_address.py` — a file the declared scope never covered, red for pre-existing reasons of its own. Three followed from the Lean tree holding two copies of one layer: `RequestProject/GLM/Cube/Surface.lean` and `RequestProject/GLM/CubeSurface.lean` both sat in `AxiomAuditAll.lean` and declared 80 of the same names, and `Cube/Stabiliser.lean` and `CubeStabiliser.lean` 48 more, so `test_no_duplicate_names`, `test_names_are_fully_qualified_and_unique` and `test_the_shuffle_is_a_permutation_of_the_feature_addresses` failed on them — 128 names declared twice, 9,873 declarations for 9,745 of them. The pair retired is the flat one, and which copy is canonical was already recorded rather than decided here: `salvage_second.py` reads `Cube/Surface.lean` and `Cube/Stabiliser.lean`, `ENTRY.md` calls that pair the re-verified and extended form the restoring round left, and `Cube/HexTiles.lean` already carries every `GF(4)` definition the flat surface declared for itself, so the 22 names it did not repeat were not lost with it. `lean_check --write-audit` regenerated `AxiomAuditAll.lean`'s import list without the two modules and reports OK on 427 files and 9,696 declarations, with no duplicate-declaration warning; the address book rebuilt at **9,723 declarations over 420 files**, and every name is now declared once. The fourth was the citation scanner: Python joins adjacent string literals at compile time, so a name broken across two lines to keep the width is one name in the source, and the scan now joins the fragments before it looks for names — it had read `GLM.SeedLayers.lattice_` as a whole citation because `character_ne_pi` sat on the next line. Two of the names it reported are illustrations rather than citations — `lean_address.py` names a family that had gone from the tree, and `session.py` gives one example of how a name splits into words — and both are now recorded as illustrations; `test_session.py` joins the fixture list, because the declarations it hands the context reader are made up. The fifth was this study's neighbour: `corpus --remeasure` wrote fresh measurements of the 9,723 declarations and `corpus --write` regenerated `LEAN_ADDRESS_STUDY.md`'s block, which now states **9,723 declarations checked**, with `FIGURES.md` re-rendered at 426 files and 105,288 lines. Re-run, the gate reads **266 passed, 2 skipped, 0 failed, 228 subtests** across the ten files, `tests/test_lean_address.py` alone reading 71 passed and 23 subtests, and `figures --check` matches a fresh computation. That is the gate green on what §3 declares, and the package-wide sentence the mark asks for is still not true — for a reason this round did not make and cannot repair in its own time. Thirty of the tree's fifty-nine measurement caches are stale: their digests moved when `runtime/parser.py`, `runtime/session.py`, `runtime/tct_engine.py` and `runtime/toolbox.py` were edited earlier in this session, and restoring the two retired Cube files leaves the count at thirty unchanged, which is how the retirement is cleared of being the cause. A stale cache fails the test that asserts it — `tests/test_query_escalation.py` passes seventeen cases and then errors on `the measurement cache is absent or stale; re-take it with … tools queryesc --write` — and re-taking a single cache here takes more than three minutes, so the close's stage 0 is hours of work and is named as owed rather than run. `corpus --check` is red for a second and separate reason that no re-take clears: `machine_reading_frozen` is a cached module with no re-taking command in `tools.py`, and the census counts a cache without a command as a failure by construction, so that gate cannot pass in this tree at all. Both are written into the ledger's next step; neither is a failure of the item's arithmetic, and neither is hidden.
 
 The help half of I6 is stated, and the help is zero. No surface is installed, and what the round contributes is the finding: the item's four claims are an encoding and a lookup the package already carries in exact arithmetic. §6 said before the reading that this could be the honest outcome, so it is recorded as one.
+
+## 10. The reading, reached by a question
+
+§9 left the item's reading with no road from a question to it. Phase 252 adds
+one, and declares what it must show **before** the reading below was taken:
+
+| mark | what it claims | met when |
+|---|---|---|
+| **S1** | the tool line reads the item's three claims and can fail | `tool spatial arithmetic` prints the three marks before the figures and exits 0 at 3 of 3, and a planted wrong reading (I4's agreement at 8 of 9) makes the same line exit 1 and name I4 |
+| **S2** | a question reaches it | one declared English opening maps to the tool, `GLM.py -q "what is the spatial arithmetic"` answers from the toolbox surface, and no declared question of another surface moves its verdict with the openings on and off (`test_connected_two`'s W6) |
+| **S3** | the part is not idle, by the census's own rule | `tools idle` reports no idle part, and the wiring census reaches the module with nothing undeclared or stale |
+
+What the marks deliberately do not claim: no query kind is added (the toolbox
+is the repository's own road to a module, CONNECTED_MACHINE_STUDY C4), and
+**I5 stays owed** — the Lean obligations are written and statically checked and
+no build record exists, so this study is not Lean verified by this round.
+
+**The reading, taken 13 December 2026: S1, S2 and S3 met.**
+
+* **S1.** `python3 -m glm_universal.tools spatial-arithmetic` prints
+  `spatial arithmetic: marks 3/3 read here met` before any figure and exits 0.
+  With I4's agreement planted at 8 of 9 the same line reads
+  `marks 2/3 read here met, missed I4` and exits 1;
+  `test_the_tool_line_moves_when_a_mark_does` plants exactly that, so the line
+  is a check and not a print.
+* **S2.** `phrase_tool("what is the spatial arithmetic")` returns
+  `tool spatial arithmetic`, and `GLM.py -q "what is the spatial arithmetic"`
+  answers `SURFACE toolbox (phrased, after the planner refused)` with the
+  item's own figures, 9.3 s end to end. `test_connected_two` passes whole —
+  15 tests, 129 subtests — so no declared question of another surface moves
+  its verdict with the openings on and off (W6).
+* **S3.** `tools idle` reads 56 tools, 36 reached by a question, and nothing
+  idle; the wiring census reads **231 of 289** reasoning modules reached and
+  58 declared, with `undeclared` and `stale_declarations` empty.
+
+The help is no longer zero: one road runs from a question to the item's own
+reading. The item's record carries the run — `intake use` recorded a pass on
+13 December 2026 — and the intake's never-run backlog falls from 8 to 7
+(`constants.INTAKE_NEVER_RUN`). Nothing else moved: no query kind was added,
+no Lean build ran, and I5 is still owed to the owner's machine.
