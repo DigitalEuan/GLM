@@ -47,10 +47,19 @@ def test_the_quadratic_form_composes_the_way_the_tree_says():
     assert got["quadratic"] == 576 and got["quadratic_misses"] == 0
 
 
-def test_the_item_corpus_is_named_and_not_run():
-    """The limit: the note's 80,361 moves and 63,257 words are not reproduced."""
+def test_the_item_corpus_figures_are_the_ones_reproduced_in_phase_260():
+    """The four figures, and the artifact that stays unread.
+
+    Phase 260 reproduced 80,361 moves and 63,257 class words from the study's
+    own library on this basis; the item's *exported* corpus (a 19.9 MB derived
+    artifact) is in neither repository, so ``corpus_run`` stays false.
+    """
     got = lc.check()
-    assert got["item_moves"] == 80_361 and got["item_classes"] == 63_257
+    assert got["item_moves"] == 80_361 == lc.ITEM_MOVES
+    assert got["item_classes"] == 63_257 == lc.ITEM_CLASSES
+    assert got["item_rank"] == 24 == lc.ITEM_RANK
+    assert got["item_zero_class"] == 1 == lc.ITEM_ZERO_CLASS
+    assert lc.ITEM_EDGES == 80_375 and lc.ITEM_ZERO_OCCURRENCES == 15
     assert got["corpus_run"] is False
     assert lc.word_count() == 1 << 24 == leech2.N_CLASSES
 

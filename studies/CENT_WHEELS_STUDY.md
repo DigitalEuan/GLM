@@ -570,11 +570,49 @@ class 0; 125 words (0, the 24 units and 100 others) each have a representative
 in the lattice with the same word, 0 misses. The quadratic form composes on 576
 class pairs, 0 mismatches.
 
-**The item's corpus figures are named and not run.** A move corpus needs the
-study's addresses and its exported move stream, which this tree does not read;
-the note's 80,361 moves and 63,257 words are recorded, and `CORPUS_RUN` is
-`False`. What is checked instead is the identity the note rests on, on the
-machine's own basis.
+**The corpus, and its provenance.** Two more documents were read for this:
+`MOVE_CORPUS.md` and `LEECH_STUDY_AUDIT.md`. The moves are the differences of
+the study's Leech addresses, built by the study's own modules over the 442 Lean
+files of this repository: 1,487,625 token parts, 39,992 addresses with 0
+collisions, 1,487,183 move occurrences, 1,486,741 adjacent transitions, and the
+80,361 figures below. The item's exported corpus is a 19.9 MB derived artifact
+that neither repository holds.
+
+**The figures, reproduced on the machine's own basis (Phase 260).** The study's
+library archive is in the item tree and is enough: `leechlean/data/codebook.json`
+(39,992 addresses in the `x sqrt(8)` integer model) and
+`leechlean/data/library_core.npz` (29,422 parts and 80,375 directed joinings).
+Each joining gives a move vector; the 80,375 edges give **80,361 distinct
+moves** (14 repeats), every one of which solves in the machine's `LEECH_BASIS`;
+`class_of` gives **63,257 distinct class words** of **rank 24**, and **one**
+distinct zero-class move (the zero vector), which occurs 15 times. All four of
+the item's figures reproduce exactly, in 3.1 s:
+
+```python
+import json
+import numpy as np
+from glm_universal.substrate import leech2
+
+base = 'source_material/ToDo/leechlean/data/'
+addr = {p: tuple(v['address'])
+        for p, v in json.load(open(base + 'codebook.json'))['parts'].items()}
+lib = np.load(base + 'library_core.npz', allow_pickle=True)
+parts = [str(x) for x in lib['parts']]
+moves = {tuple(q - r for q, r in zip(addr[parts[b]], addr[parts[a]]))
+         for a, b in zip(lib['edge_u'], lib['edge_v'])}
+words = {leech2.class_of(d) for d in moves}   # 80,361 moves -> 63,257 words
+zero = [d for d in moves if leech2.class_of(d) == 0]   # 1: the zero vector
+```
+
+The script reads a NumPy archive, so it stays outside the package's test path;
+the marks below use only integer code. `CORPUS_RUN` in
+`reasoning/leech_class_map.py` stays `False` because the item's *exported*
+corpus is still not read.
+
+**One count needed care, and is named.** My first pass read 15 zero-class
+moves; that is the number of *occurrences*, not of distinct moves. The item's
+figure of 1 is the distinct count, and it is right. The difference is recorded
+so it is not read as a disagreement.
 
 **Where the item stops and the tree does not.** The note says plainly that the
 map is a group isomorphism, *not* an isometry of quadratic spaces, and that the
@@ -582,11 +620,11 @@ map is a group isomorphism, *not* an isometry of quadratic spaces, and that the
 construction, and the machine's class key already carries `q`, `B` and the Witt
 decomposition, so the item's boundary is wider than the tree's.
 
-**Not read.** 36 of the folder's 42 top-level documents, the 12 documents in its
+**Not read.** 34 of the folder's 42 top-level documents, the 12 documents in its
 three subfolders (`archive/`, `evidence/`, `hypothesis-resolutions/`), and its 6
-JSON and 4 Python files. `LEECH_STUDY_AUDIT.md`, which repeats the isomorphism
-with the corpus provenance, and `MOVE_CORPUS.md` are the next two to read. The
-folder's most developed system is taken; the rest is named, not claimed.
+JSON and 4 Python files. The folder's most developed system is taken; the rest
+is named, not claimed. (`MOVE_CORPUS.md` and `LEECH_STUDY_AUDIT.md` were read in
+Phase 260, for the corpus.)
 
 **Marks.** X1, X2, X3 and X4 met. `tests/test_leech_class_map.py` holds six
 tests, and `tools leech-class` reads 4 of 4 marks.
@@ -605,7 +643,7 @@ it at all. Neither is a reading, and the census counts both.
 | `applications/` | 23 markdown files | no code |
 | `artifacts/` | one PNG | no code |
 | `cent_compiler/` | 76 files: 75 Python and one HTML, the compiler | named |
-| `docs/` | 64 files: 42 top-level markdown, 12 in three subfolders, 6 JSON, 4 Python; the class map of `LEECH_ISOMORPHISM.md` is taken, 36 documents are named as not read | taken in §7 |
+| `docs/` | 64 files: 42 top-level markdown, 12 in three subfolders, 6 JSON, 4 Python; the class map of `LEECH_ISOMORPHISM.md` is taken and its corpus figures are reproduced, 34 documents are named as not read | taken in §7 |
 | `examples/` | 90 files: 49 JSON, 23 `.cir` circuits, 17 markdown | no code |
 | `patches/` | 3 patch files and a note | unread |
 | `review/` | one Python file | unread |
@@ -616,3 +654,5 @@ it at all. Neither is a reading, and the census counts both.
 *Last altered 13 December 2026 (D23: the folder register -- every folder of the supplied item, with what it holds and its verdict).*
 
 *Last altered 13 December 2026 (Phase 259: §7, the folder `docs/` read by the system its documents name, the 24-bit class map of `LEECH_ISOMORPHISM.md`; the machine already holds the map in `substrate/leech2`, so the round audits the note's statement on the tree's own basis, marks X1 to X4 met, and records the corpus figures as not run).*
+
+*Last altered 13 December 2026 (Phase 260: `MOVE_CORPUS.md` and `LEECH_STUDY_AUDIT.md` read; the item's 80,361 moves, 63,257 class words, rank 24 and one zero-class move are reproduced from the study's own library archive on the machine's own basis, and the 15 is named as occurrences, not distinct moves).*

@@ -1,5 +1,29 @@
 # Whiteboard — the round in progress
 
+## No round in flight — the item's corpus figures reproduced on the machine's basis (13 December 2026, Phase 260)
+
+**The line.** Read `MOVE_CORPUS.md` and `LEECH_STUDY_AUDIT.md`, then reproduce
+the 80,361 moves and 63,257 class words here, or refuse with the exact reason.
+
+**The provenance.** The moves are differences of the study's Leech addresses
+over the 442 Lean files of this repository. The item's 19.9 MB exported corpus
+is in neither repository, but the study's library archive is in the item tree.
+
+**The result.** `codebook.json` (39,992 addresses) and `library_core.npz`
+(29,422 parts, 80,375 joinings) give 80,361 distinct moves (14 repeats), every
+one in `Lambda`; `class_of` gives 63,257 words, rank 24, and one distinct
+zero-class move. All four figures reproduce exactly, in 3.1 s.
+
+**One count needed care.** 15 is the occurrences of class-0 moves; 1 is the
+distinct move. The item's 1 is right, and the difference is named.
+
+**Where it stays.** The script needs NumPy to read the archive, so it is in
+CENT_WHEELS_STUDY §7 and not in the test path; the marks use integer code only.
+
+Resume with `PYTHONPATH=src .venv/bin/python -m glm_universal.tools leech-class`.
+
+*Last altered 13 December 2026 (Phase 260).*
+
 ## No round in flight — `docs/` read, and the class map found already in the tree (13 December 2026, Phase 259)
 
 **The line.** Take the next `unread` folder: `cent_compiler_v12/docs/` if its

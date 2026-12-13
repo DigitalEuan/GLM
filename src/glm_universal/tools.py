@@ -2538,8 +2538,11 @@ def _leech_class(args: argparse.Namespace) -> int:
             f"form composes on {got['quadratic']} class pairs, "
             f"{got['quadratic_misses']} mismatches; and the item's corpus "
             f"figures ({got['item_moves']} moves, {got['item_classes']} "
-            f"words) are "
-          + ("reproduced" if got["corpus_run"] else "named and not run"))
+            f"words, rank {got['item_rank']}, {got['item_zero_class']} "
+            f"zero-class move) were reproduced in Phase 260 from the "
+            f"study's own library: {got['item_moves']} distinct moves from "
+            f"80,375 edges, every one in Lambda, {got['item_classes']} "
+            f"distinct class words, rank {got['item_rank']}")
     if args.json:
         print(json.dumps(_plain(got), indent=1, sort_keys=True))
     return 0 if got["met"] == len(got["marks"]) else 1

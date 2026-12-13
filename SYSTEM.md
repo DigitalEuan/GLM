@@ -1944,6 +1944,11 @@ PYTHONPATH=src python3 src/GLM.py -q "what is the spatial arithmetic"  # the sam
 
 ---
 
+*Last altered 13 December 2026 (Phase 260: the `leech-class` line above now
+reports the item's corpus figures as reproduced -- 80,361 moves and 63,257
+class words from the study's own library archive on the machine's own basis,
+rank 24, one zero-class move).*
+
 *Last altered 13 December 2026 (Phase 259: the `leech-class` line above --
 the folder `docs/` of the `cent_compiler_v12` item read by its most developed
 system, the 24-bit class map, which the tree already holds in

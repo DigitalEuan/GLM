@@ -19,9 +19,18 @@ The item's boundary is where it stops: its note says the map is a group
 isomorphism and *not* an isometry of quadratic spaces, and that the ``q``-form
 is not transplanted.  The machine's map does carry ``q``, and X4 measures it.
 
-What this module does **not** claim: the item's corpus figures.  A move corpus
-needs the study's addresses and the exported move stream, which this tree does
-not read here, so ``CORPUS_RUN`` is ``False`` and the tool says so.
+**The item's corpus figures were reproduced in Phase 260**, on the machine's
+own basis, from the study's own library data: ``leechlean/data/codebook.json``
+(the 39,992 addresses in the ``x sqrt(8)`` integer model) and
+``leechlean/data/library_core.npz`` (29,422 parts, 80,375 directed joinings).
+The 80,375 edges give 80,361 distinct move vectors (14 repeated), every one in
+``Lambda``; the machine's ``class_of`` gives 63,257 distinct class words of
+rank 24, and exactly one distinct zero-class move, the zero vector, which
+occurs 15 times.  The item's four figures are 80,361, 63,257, 24 and 1.  The
+reproduction is recorded in ``studies/CENT_WHEELS_STUDY.md`` §7 with the exact
+script; it reads a NumPy archive, so it is not part of this package's test
+path, and ``CORPUS_RUN`` stays ``False`` for the *item's own exported corpus*,
+which is a 19.9 MB derived artifact that neither repository holds.
 
 Created 13 December 2026 (Phase 259, D23: the folder `docs/` of
 `cent_compiler_v12` read by the system its documents name).
@@ -43,9 +52,15 @@ ITEM_MOVES = 80_361
 ITEM_CLASSES = 63_257
 ITEM_RANK = 24
 
-#: Whether the item's corpus audit ran in this round.  It did not: see the
-#: module docstring.
+#: Whether the item's *exported* corpus (the 19.9 MB derived artifact) is read
+#: here.  It is not: only the study's own library archive is, in Phase 260.
 CORPUS_RUN = False
+
+#: The item's zero-class count: one distinct move (the zero vector), which
+#: occurs 15 times among the 80,375 edges.
+ITEM_ZERO_CLASS = 1
+ITEM_ZERO_OCCURRENCES = 15
+ITEM_EDGES = 80_375
 
 
 def class_bits(x) -> int:
@@ -169,5 +184,6 @@ def check() -> Dict[str, object]:
         "item_moves": ITEM_MOVES,
         "item_classes": ITEM_CLASSES,
         "item_rank": ITEM_RANK,
+        "item_zero_class": ITEM_ZERO_CLASS,
         "corpus_run": CORPUS_RUN,
     }
