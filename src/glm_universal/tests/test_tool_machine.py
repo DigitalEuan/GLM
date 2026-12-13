@@ -20,6 +20,9 @@ These tests pin:
 * the **switch off** carries the tool step;
 * the **stored measurement** (the original module's record).
 
+*Last altered 13 December 2026 (Phase 231: the golden ratio enclosed by the
+machine, and the questions about it worked out rather than carried).*
+
 *Last altered 13 December 2026 (Phase 230: the second Leech shell counted by
 the machine, its rule read back at every weight, and the plan that admits it).*
 
@@ -183,6 +186,37 @@ def test_the_machine_takes_the_second_shell_in_a_plan():
     lie = pl.lie_chain(chain, 1, Fraction(16773119))
     d = pl.check_chain(lie, say=False, read=True, files=_FILES)
     assert not d["admitted"]
+
+
+def test_the_golden_ratio_enclosed_by_the_machine():
+    """Phase 231: phi, from its definition (1+sqrt(5))/2, by a checked integer
+    root of five. Every term the machine certifies is 1, as phi's are, and a
+    moved root stops the run."""
+    rec = ("tool", "tool continued fraction golden ratio terms 6", "index",
+           "terms", "5")
+    chain = tms.held_out_chain("term 6 of the golden ratio", rec, Fraction(1))
+    with tms.switches(True):
+        c = pl.check_chain(chain, say=False, read=True, files=_FILES)
+    assert c["carried"] == [] and c["computed"] == [1] and c["admitted"]
+    with tms.switches(True, root=tms._moved_root):
+        d = pl.check_chain(chain, say=False, read=True, files=_FILES)
+    assert d["exit"] == 2 and not d["admitted"]
+
+
+def test_a_golden_ratio_question_is_worked_out_not_carried():
+    """The questions the planner answers about the golden ratio: every planned
+    step computed, none carried, and the value does not move."""
+    from glm_universal.runtime import stepwise as sw
+    from glm_universal.runtime.session import GeometricSession
+    cases = (("the first convergent of the golden ratio whose denominator is "
+              "above 1000", Fraction(2584, 1597)),
+             ("the second convergent of the golden ratio plus 1",
+              Fraction(3)))
+    for q, want in cases:
+        a = sw.answer(GeometricSession(), q)
+        assert a.answered and a.value == str(want), q
+        c = pl.check_chain(a.chain, say=False, read=True)
+        assert c["carried"] == [] and c["admitted"], q
 
 
 def test_the_switch_off_carries_the_tool_step():

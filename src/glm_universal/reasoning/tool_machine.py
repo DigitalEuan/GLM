@@ -3,6 +3,10 @@ out (Phase 163).
 
 *Created 19 October 2026.* Last altered 19 October 2026 (Phase 166: ``pi`` summed by the machine; the kissing number's REM line cites ``GLM.LeechKissing``).
 
+*Last altered 13 December 2026 (Phase 231: the machine encloses the golden
+ratio -- ``phi``, ``φ``, ``golden ratio`` -- from ``(1+sqrt(5))/2`` by the
+checked integer root of five, so a chain about it is computed and not carried).*
+
 *Last altered 13 December 2026 (Phase 230: the machine counts the second Leech
 shell too -- ``entry shell_counts 24`` -- from the same census, by a rule
 worked out from the lattice's definition and read back at every weight the
@@ -36,7 +40,9 @@ that what the GLM answers is what its own machine computed
   ``T <- k T + 1`` (``eT_div``), and widens it by the proved error bound
   (``e_enclosure``).  ``sqrt(m)``: the program offers the integer square root
   of ``m M^2`` as a witness and the machine checks it by squaring
-  (``sqrt_enclosure``); a wrong witness stops the run.  ``pi``: since
+    (``sqrt_enclosure``); a wrong witness stops the run. ``phi``: since Phase
+  231 the machine encloses the golden ratio from ``(1+sqrt(5))/2``, the root
+  of five checked the same way (`phi` = `golden ratio`). ``pi``: since
   Phase 166 the machine sums it too (``studies/PI_MACHINE_STUDY.md``):
   Machin's formula ``pi = 16 arctan(1/5) - 4 arctan(1/239)``
   (``GLM.PiMachine.machin``), each arctangent by Horner's rule on its series
@@ -78,8 +84,8 @@ that what the GLM answers is what its own machine computed
   the last true.
 
 What stays carried: a tool or real this module does not compute (any real
-other than ``pi``, ``e`` and ``sqrt(m)``, any other tool), and a step whose
-inputs the machine does not hold.
+other than ``pi``, ``e``, ``phi`` and ``sqrt(m)``, any other tool), and a step
+whose inputs the machine does not hold.
 
 Exactness
 ---------
@@ -223,13 +229,16 @@ def parse_word(text: str) -> Optional[int]:
 
 
 def enclosure_kind(expr: str) -> Optional[Tuple[str, int]]:
-    """``("pi", 0)``, ``("e", 0)`` or ``("sqrt", m)`` for a real this module
-    encloses, else ``None`` (a rational, a perfect square, anything else)."""
+    """``("pi", 0)``, ``("e", 0)``, ``("phi", 0)`` or ``("sqrt", m)`` for a
+    real this module encloses, else ``None`` (a rational, a perfect square,
+    anything else)."""
     x = expr.strip().lower().replace(" ", "")
     if x in ("pi", "π"):
         return "pi", 0
     if x == "e":
         return "e", 0
+    if x in ("phi", "φ", "goldenratio"):
+        return "phi", 0
     m = re.match(r"^(?:sqrt\((\d+)\)|sqrt(\d+))$", x)
     if m:
         n = int(m.group(1) or m.group(2))
@@ -291,6 +300,21 @@ def _enclose(b, expr: str, k: int) -> None:
                 f"SET /A XUA={PI_HIGH[0]}", f"SET /A XUB={PI_HIGH[1]}"]
             return
         b.lines += pi_lines(k)
+        return
+    if kind == "phi":
+        M = SQRT_SCALE
+        a = _root(5 * M * M)
+        b.lines += [
+            "REM phi = (1+sqrt(5))/2: the offered root of five is checked by "
+            "squaring (GLM.ToolMachine.sqrt_enclosure), then the enclosure "
+            "is (M+a)/(2M) below and (M+a+1)/(2M) above",
+            f"SET /A XW={a}", f"SET /A XC={5 * M * M}",
+            "SET /A XQ=XW*XW",
+            "IF %XQ% GTR %XC% EXIT /B 2",
+            "SET /A XQ=(XW+1)*(XW+1)",
+            "IF %XQ% LEQ %XC% EXIT /B 2",
+            f"SET /A XLA={M}+XW", f"SET /A XLB={2 * M}",
+            f"SET /A XUA={M}+XW+1", f"SET /A XUB={2 * M}"]
         return
     if kind == "e":
         n = E_TERMS

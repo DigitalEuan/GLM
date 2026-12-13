@@ -1,5 +1,39 @@
 # Whiteboard — the round in progress
 
+## No round in flight — the golden ratio, and the two-walk count set right (13 December 2026)
+
+**The line.** Register 2, *the machine's reading, the rest*. Its named next step
+is held, so the round finished Phase 230's cost record and took another open
+part: reals other than π, `e` and the square roots stayed carried.
+
+**Why 262,010 against 131,038.** The census is a subroutine. A program that
+ends with its definition appended falls into `:GOLAY` after its last statement
+and walks the 4,096 codewords twice; the plan returns, so it walks once. One
+walk is **131,009** steps (second shell) and **126,911** (kissing number); two
+walks are 262,010 and 253,816. The second shell's 4,098 is the dodecad line's
+4,096 plus its two checks. The program as Phases 163–228 built it costs
+**163,770** in one walk, so the record's *about 164,000* never stopped
+reproducing: the two records counted different numbers of walks.
+
+**What changed.** `reasoning/tool_machine.py` encloses `phi`, `φ` and
+`golden ratio` from `(1+sqrt(5))/2`, the integer root of five checked by
+squaring, width `5·10^-31`.
+
+**Measured.** The 36-step golden-ratio question: **0 carried steps where it had
+18**, 36 computed, 6,615 steps, value 2584/1597 unchanged. The ``+ 1`` question:
+2 computed, 187 steps, value 3. A moved root stops the run at exit 2.
+`test_tool_machine.py`: 11 passed, 1 skipped (the Lean file's test skips while
+the file is missing).
+
+**Not done, and why.** The halving has no theorem of its own; reals other than
+π, `e`, φ and `√m` stay carried; the shells beyond the second stay with the
+tool; the stored readings that record a step count are not re-taken, because
+the owner holds them. Two tests of `test_carried_read.py` read `stale` where
+they expect `current`; they fail on clean archives of Phases 228 and 229 too,
+so they are older than this round.
+
+*Last altered 13 December 2026 (Phase 231).*
+
 ## No round in flight — GLM-BAT counts the second Leech shell (13 December 2026)
 
 **The line.** Register 2, *the machine's reading, the rest*. Its named next step
@@ -20,7 +54,8 @@ back at all five weights.
 **Measured.** The program halts after **262,010** steps with `16773120/1`
 (plain and jumped); the kissing number's cost is still **253,816**; a one-step
 plan admits the claim at **131,038** steps, and a claim one below is refused.
-`test_tool_machine.py`: 11 passed, 1 skipped.
+`test_tool_machine.py`: 10 passed, 1 skipped (the Lean file's test skips while
+the file is missing).
 
 **Not done, and why.** The Lean proof of the rule is not written; the shells
 beyond the second stay with the tool. The stored readings that record a step

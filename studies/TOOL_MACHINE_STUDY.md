@@ -254,25 +254,85 @@ written before the machine's program was run.
 
 | mark | what it asks | pass mark | read |
 |---|---|---|---|
-| **T1** | the machine reaches the second shell from the census alone | halts, exit 0, output `16773120/1` | met: **262,010** steps, plain and jumped |
+| **T1** | the machine reaches the second shell from the census alone | halts, exit 0, output `16773120/1` | met: **131,009** steps in one walk (262,010 with the definition appended, two walks; see the cost below) |
 | **T2** | the census it walks is the code's | 4,096 codewords, 759 octads, 2,576 dodecads, checked in the program | met: exit 0, no check fired |
 | **T3** | the rule is the definition's count at every weight, parity by parity | 5 of 5 for each parity | met |
 | **T4** | the rule is complete and sums to the shell | 5 weights = the census; total = `shell_count(3)` = 16,773,120 | met |
 | **T5** | a plan reaches it within the stage budget | halts and admits, at most 200,000 steps | met: **131,038** steps |
 | **C1** | a claim one below is refused (control) | not admitted | met |
 
-**The cost.** The second shell costs **262,010** steps in the program and the
-kissing number **253,816**: 8,194 more, which is the dodecad counter's 4,096
-steps plus the three checks and the formula line. The weight-12 counter is
-written only into a program that reads it, so the kissing number's cost is
-unchanged. In a plan the run halts after 131,038 steps and admits the claim.
+**The cost, and why two numbers are quoted.** A run costs one walk of the
+census or two, and which one is the *program's* shape, not the machine's work.
+The census is a subroutine: `CALL :GOLAY` walks the 4,096 codewords and
+`EXIT /B 0` returns. A program that ends with the definition appended walks
+the code a second time, because after its last statement execution falls into
+`:GOLAY`. Measured on 13 December 2026:
+
+| program | walks | steps | output |
+|---|---|---|---|
+| the second shell, `EXIT /B 0` before the census | 1 | **131,009** | `16773120/1` |
+| the second shell, the definition appended | 2 | **262,010** | `16773120/1` |
+| the kissing number, `EXIT /B 0` before the census | 1 | **126,911** | `196560/1` |
+| the kissing number, the definition appended | 2 | **253,816** | `196560/1` |
+
+So one walk of the second shell costs **4,098** more than one walk of the
+kissing number: 4,096 for the line that counts the dodecads (one per codeword)
+and 2 for the two checks the second shell's line reads, which run once, not
+once a walk. The weight-12 counter is written only into a program that reads
+it, so the kissing number's cost does not move.
+
+The one-step plan costs **131,038**: the plan writes the step's own lines and
+returns, so its census is walked once, and the 29 steps above the 131,009 are
+the plan's own (the pair copy and the verdict).
+
+**The two earlier records counted different numbers of walks.** The program as
+Phases 163 to 228 built it halts after **327,534** steps with the definition
+appended and after **163,770** with `EXIT /B 0` before it. So the record's
+*about 164,000* is that program's **one-walk** cost, and Phase 229's 327,534
+and 253,816 are **two-walk** costs. The cost never grew; the two measurements
+counted different things. Phase 229's saving is the same either way: 163,770 →
+126,911 is 36,859 fewer per walk, 22.5 %. `STATUS.md` §2.1 item 2 and
+`WORK.yaml` now say so, and the Phase 229 and 230 blocks of `MASTER_PLAN.md`
+carry the correction.
 
 **Not claimed.** The rule is worked out and checked here; it is not proved in
 Lean, and no Lean file is written for it. The shells beyond the second are
 still counted by the tool and not by the machine. The stored readings that
 record a step count are not re-taken: the owner holds the re-takes.
 
-*Last altered 13 December 2026 (Phase 230).*
+*Last altered 13 December 2026 (Phase 231: §7.4.2 new -- the golden ratio
+enclosed by the machine, and the questions about it worked out; §7.4.1's cost
+corrected to one walk and the two-walk confusion of the earlier records
+resolved).*
+
+### 7.4.2 The golden ratio, enclosed by the machine (Phase 231)
+
+**What changed.** `reasoning/tool_machine.py` enclosed π, `e` and `sqrt(m)`,
+and every other real sent the step back to the planner as carried. The golden
+ratio is now enclosed too: `phi`, `φ` and `golden ratio` all read, and the
+machine works it out from its definition `(1+sqrt(5))/2` — the integer root of
+five checked by squaring, as for any square root, then the enclosure
+`(M + a)/(2M)` below and `(M + a + 1)/(2M)` above, of width `1/(2M)` or
+`5·10^-31`, narrower than the square root's `10^-30`.
+
+**The marks, written before the run that reads them.** The change was first
+tried on the two questions below; the marks were then written and re-read on a
+fresh run.
+
+| mark | what it asks | pass mark | read |
+|---|---|---|---|
+| **P1** | the machine certifies the golden ratio's terms | phi's first six terms, each 1 | met: one step, **250** steps, exit 0 |
+| **P2** | the enclosure is a check, not a stored constant | a moved root stops the run | met: exit 2, not admitted |
+| **P3** | no step of a golden-ratio question is carried | 0 carried on both questions | met: 36 of 36 computed (was 18 carried) at **6,615** steps; 2 of 2 on the ``+ 1`` question at **187** steps |
+| **P4** | no answer moves | 2584/1597 and 3, as before the change | met |
+| **P5** | the names read | phi, φ and golden ratio | met |
+
+**Not claimed.** The halving `(1+sqrt(5))/2` has no theorem of its own;
+`GLM.ToolMachine.sqrt_enclosure` covers the root check only. Real numbers
+other than π, `e`, φ and `sqrt(m)` stay carried, and the shells beyond the
+second stay with the tool.
+
+*Last altered 13 December 2026 (Phase 231).*
 
 ### 7.5 State of the files at this reconstruction (31 October 2026)
 

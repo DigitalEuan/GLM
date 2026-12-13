@@ -810,19 +810,23 @@ that need deeper investigation and fixing/testing.
    the Leech shapes are proved and every shell is counted from the Golay
    census (`LEECH_SHELLS_STUDY.md`). Since Phase 230 GLM-BAT counts the second
    shell too: `entry shell_counts 24` → 16,773,120, by a rule worked out from
-   the definition and read back at every weight the code has, at 262,010
-   machine steps in the program and 131,038 in a plan (measured 13 December
+   the definition and read back at every weight the code has, at 131,009
+   machine steps in one walk of the census and 131,038 in a plan (measured 13 December
    2026; `TOOL_MACHINE_STUDY.md` §7.4.1). The shells beyond the second are
    still counted by the tool and not by the machine. Since Phase 165 the minimal shell is proved
    both ways and its 196,560 is a theorem (`LEECH_KISSING_STUDY.md`); since
    Phase 180 the procedure is proved correct for every shell and the first
    eight shells are theorems (`LEECH_SHELL_COUNT_STUDY.md`), though the
    `llvq` answer does not cite the proof yet (citing it moves recorded
-   answers, so the frozen paths need re-taking); a kissing-number question costs 253,816 machine steps, measured on 12 December
-   2026 (Phase 229) after the census was made cheaper; it cost 327,534 steps
-   before that phase, in both the plain and the jumped reading, so the record's
-   *about 164,000* is not reproduced by the program the tree generates; reals other than
-   `π`, `e`, `√m` and tools other than the five computed stay carried. Which
+   answers, so the frozen paths need re-taking); a kissing-number question costs 126,911 machine steps in one walk of the
+   census, or 253,816 when the census definition is appended to the program and
+   the run falls into it (measured 12 and 13 December 2026, Phases 229 and 231);
+   Phase 229 made the census cheaper, 163,770 → 126,911 per walk, 22.5 %, and
+   the record's *about 164,000* is the older program's one-walk cost, not a
+   figure that stopped reproducing. Since Phase 231 the golden ratio is
+   enclosed too, so the 36-step question about it has 0 carried steps where it
+   had 18 (`TOOL_MACHINE_STUDY.md` §7.4.2); reals other than `π`, `e`, `φ`,
+   `√m` and tools other than the five computed stay carried. Which
    rows belong to a declared set is still the planner's (a membership file,
    `@<set>.<row>=member;`, would let the machine read it). A question read is
    membership, not position. The number-word junctions (`NUMBER_JUNCTIONS`)

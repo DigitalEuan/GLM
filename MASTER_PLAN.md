@@ -5,7 +5,7 @@
 
 **Question.** What has each phase of the wiring plan delivered, and what does the next round start from?
 
-**Verdict.** **Phase 230** is taken: GLM-BAT counts a Leech shell beyond the minimal one -- the second shell, 16,773,120 vectors of norm 24, worked out from the Golay code's own generator rows by a rule derived from the lattice's definition and read back at every weight the code has, at 262,010 machine steps in the program and 131,038 in a plan. **Phase 229** is taken: the kissing question's Golay census was measured at 327,534 machine steps where the record said about 164,000, and made cheaper -- 253,816 steps, the census and the kissing number unchanged. **Phase 228** is taken: the standing checks are held by the owner's decision of 12 December 2026 -- the corpus checks, the cache census, the pinned takes and the sign-off gates -- and a session asks first when it judges that one is needed; `AGENTS.md` §0 states what each cost, what a round does instead, and how a release is asked for. **Phase 194** is taken: the intake pipeline now treats Lean as the final check and measures absorption on the machine — `lean_deferred` (`intake lean-defer`) passes the two Lean stages over by the owner's decision, and a promotion to `absorbed` needs `glm_use`, a GLM command run and recorded by `intake use`; the first item taken under it is the ladder, reached from the answering path as `tool dimension ladder [n|bridge]`. Phase 193 is closed: the intake item `dimension_ladder` absorbed as a measurement — the record sphere packing in each dimension 1 to 24, its status and its gain over the grid held exactly in `reasoning/dimension_ladder.py`, 8 of 8 marks, three perturbation controls refused and the A₂-in-D₃ bridge verified both ways on an enumerated box. Phase 192 is closed: the repository made readable to a session — `WORK.yaml` (the work register, `glm-work/v1`), `tools brief` (the register, the manifests, the stored gates and the next action in one read) and [`AGENTS.md`](AGENTS.md) (the standing instruction), with `brief --check` holding 13 rows against `STATUS.md` §2.1 and 208 study manifests; it moves none of derive, address or refuse, and its record says so. Phase 191 is closed: an item's written and statically checked Lean files can be carried
+**Verdict.** **Phase 231** is taken: the golden ratio is enclosed by GLM-BAT from `(1+sqrt(5))/2` by the checked integer root of five, so the 36-step question about it has 0 carried steps where it had 18 and no answer moves; and the two-walk count behind Phases 229 and 230 is set right -- one walk of the census costs 131,009 steps for the second Leech shell and 126,911 for the kissing number, so the record's *about 164,000* is a one-walk figure and the cost never grew. **Phase 230** is taken: GLM-BAT counts a Leech shell beyond the minimal one -- the second shell, 16,773,120 vectors of norm 24, worked out from the Golay code's own generator rows by a rule derived from the lattice's definition and read back at every weight the code has, at 262,010 machine steps in the program and 131,038 in a plan. **Phase 229** is taken: the kissing question's Golay census was measured at 327,534 machine steps where the record said about 164,000, and made cheaper -- 253,816 steps, the census and the kissing number unchanged. **Phase 228** is taken: the standing checks are held by the owner's decision of 12 December 2026 -- the corpus checks, the cache census, the pinned takes and the sign-off gates -- and a session asks first when it judges that one is needed; `AGENTS.md` §0 states what each cost, what a round does instead, and how a release is asked for. **Phase 194** is taken: the intake pipeline now treats Lean as the final check and measures absorption on the machine — `lean_deferred` (`intake lean-defer`) passes the two Lean stages over by the owner's decision, and a promotion to `absorbed` needs `glm_use`, a GLM command run and recorded by `intake use`; the first item taken under it is the ladder, reached from the answering path as `tool dimension ladder [n|bridge]`. Phase 193 is closed: the intake item `dimension_ladder` absorbed as a measurement — the record sphere packing in each dimension 1 to 24, its status and its gain over the grid held exactly in `reasoning/dimension_ladder.py`, 8 of 8 marks, three perturbation controls refused and the A₂-in-D₃ bridge verified both ways on an enumerated box. Phase 192 is closed: the repository made readable to a session — `WORK.yaml` (the work register, `glm-work/v1`), `tools brief` (the register, the manifests, the stored gates and the next action in one read) and [`AGENTS.md`](AGENTS.md) (the standing instruction), with `brief --check` holding 13 rows against `STATUS.md` §2.1 and 208 study manifests; it moves none of derive, address or refuse, and its record says so. Phase 191 is closed: an item's written and statically checked Lean files can be carried
 past *Lean verified* as `lean_owed`, so the stages above the build record are reachable while the build
 is still owed, and `confirm-build` records the build that ends the flag. Phase 190 is closed: three of the thirteen missing Lean files rebuilt as proposed files
 (`lean_recovery` in the intake) from the API their six held consumers call and the theorem names their
@@ -187,6 +187,47 @@ as everything else: only the open phase is state.
 
 ---
 
+## Phase 231 — the golden ratio, and the two-walk count set right
+
+Register line 2, *the machine's reading, the rest*. Its named next step is held,
+so this round took another open part of the line — *reals other than π, e and
+the square roots stay carried* — and finished Phase 230's cost record.
+
+* **The cost explained.** Phase 230 reported 262,010 steps for the second
+  shell and 131,038 in a plan, and the round could not say why. The census is
+  a subroutine; a program that ends with its definition appended falls into
+  `:GOLAY` after its last statement and walks the 4,096 codewords twice. One
+  walk costs **131,009** (second shell) and **126,911** (kissing number); two
+  walks cost 262,010 and 253,816. So the second shell costs 4,098 more than the
+  kissing number — 4,096 for the dodecad line, 2 for its two checks — and the
+  plan's 131,038 is one walk plus 29 of the plan's own lines.
+* **The earlier records counted two walks where they said one.** The program as
+  Phases 163–228 built it costs **163,770** in one walk and 327,534 in two. So
+  the record's *about 164,000* is a one-walk figure and Phase 229's 327,534 and
+  253,816 are two-walk figures: the cost never grew, and Phase 229's saving is
+  the same per walk (163,770 → 126,911, 22.5 %). `STATUS.md` §2.1 item 2,
+  `WORK.yaml` and `TOOL_MACHINE_STUDY.md` §7.4.1 say so; the Phase 229 and 230
+  blocks below carry the note.
+* **The golden ratio is enclosed by the machine.** `reasoning/tool_machine.py`
+  now works out `phi`, `φ` and `golden ratio` from `(1+sqrt(5))/2`, the integer
+  root of five checked by squaring, at width `5·10^-31`. The 36-step question
+  about it has **0 carried steps where it had 18**, at 6,615 steps, and the
+  value does not move (2584/1597); the ``+ 1`` question likewise (187 steps,
+  the value 3). A moved root stops the run at exit 2. Marks P1–P5 declared and
+  met (`TOOL_MACHINE_STUDY.md` §7.4.2); the halving has no theorem of its own.
+* **Faculty.** The machine now works out the golden ratio and one more shell.
+  No answer moved; the stored readings that record a step count are not
+  re-taken, because the owner holds them.
+* **Two reds, not this round's.** `tests/test_carried_read.py`'s
+  `test_a_store_rewrite_makes_the_record_stale` and
+  `test_the_stored_measurement_and_its_marks` read `stale` where they expect
+  `current`. Run on clean archives of `ed92ad19` (Phase 228) and `0c173b0f`
+  (Phase 229), both fail there too, so the round did not cause them; the stores
+  they read were taken before those phases, and the re-take that would clear
+  them is a stored measurement the owner holds.
+
+*Last altered 13 December 2026 (Phase 231).*
+
 ## Phase 230 — GLM-BAT counts the second Leech shell
 
 Register line 2, *the machine's reading, the rest*. Its named next step — the
@@ -206,7 +247,10 @@ with the census walked by the machine.
   written; the study says so.
 * **Measured.** The program halts after **262,010** steps with `16773120/1`,
   plain and jumped; the kissing number's is 253,816 and is unchanged (the
-  weight-12 counter is written only into a program that reads it). In a
+  weight-12 counter is written only into a program that reads it). *(Re-read
+  13 December 2026, Phase 231: both figures are the census walked twice,
+  because the definition is appended to the program and the run falls into it;
+  one walk is 131,009 and 126,911.)* In a
   one-step plan the run halts after **131,038** steps and admits the claim;
   a claim one below is refused. Marks T1–T5 and C1, declared before the run,
   all met ([`TOOL_MACHINE_STUDY.md`](studies/TOOL_MACHINE_STUDY.md) §7.4.1).
@@ -236,7 +280,11 @@ runs no held check: the cost the line itself states.
   tree reads — is gone.
 * **Measured after.** The same question halts after **253,816** steps, with
   the same census (1, 759, 2576, 759, 1) and the same kissing number
-  (196,560). **73,718 fewer steps, 22.5 % of the cost.**
+  (196,560). **73,718 fewer steps, 22.5 % of the cost.** *(Re-read 13 December
+  2026, Phase 231: both figures are two walks of the census -- the program has
+  its definition appended and falls into it. One walk is 163,770 before the
+  cheaper census and 126,911 after, so the saving and its percentage stand and
+  the record's* about 164,000 *is that one-walk cost.)*
 * **Not claimed.** The number *about 164,000* is left standing in the earlier
   records (Phases 163, 164) and corrected where the tree states it as current.
   `tests/test_tool_machine.py` and `tests/test_leech_kissing.py` pass: 10
