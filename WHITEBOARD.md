@@ -1,5 +1,26 @@
 # Whiteboard — the round in progress
 
+## No round in flight — the owed Lean statements, and the next task declared (13 December 2026)
+
+**The line.** Write the two complex-power statements §12 promised, check them
+statically, and record that no build runs here. Then prepare the next
+development task: the ToDo items that are tested but not in use.
+
+**What was written.** `EngineeringWheels.lean` §3: `complexPower V I = V * star
+I`, `complex_power_eq_components` (`S = P + jQ`) and `complex_power_triangle`
+(`|S|^2 = P^2 + Q^2`), over `ℂ` with no quarter-turn restriction.
+
+**Checked statically.** `lean_check`: 434 files, 9,821 declarations, errors
+`[]`, warnings `[]`, **OK**. **No build ran**: Lean is not installed here, so
+nothing is Lean verified by this round.
+
+**Declared next.** The hidden-memory benchmark is tested and not in use;
+study §19 declares the development task that puts it to work, alone.
+
+Resume from `ENGINEERING_LANGUAGE_STUDY.md` §18, then §19.
+
+*Last altered 13 December 2026 (Phase 241).*
+
 ## No round in flight — the rotational pair (13 December 2026)
 
 **The line.** Take wheel W4's `(torque, angular_velocity)` pair through the same

@@ -23,8 +23,10 @@ file_refs:
   - engineering/study.py
   - engineering/wheels.py
   - evaluation/engineering_heldout.py
+  - lean_check.py
   - tools.py
   lean:
+  - AxiomAuditAll
   - EngineeringWheels
   lean_held: []
   lean_missing: []
@@ -112,6 +114,8 @@ sections:
   heading: 16. The rotational pair, declared (13 December 2026)
 - anchor: 17-the-rotational-pair-taken-13-december-2026
   heading: 17. The rotational pair, taken (13 December 2026)
+- anchor: 18-the-two-owed-lean-statements-written-13-december-2026
+  heading: 18. The two owed Lean statements, written (13 December 2026)
 status: closed
 successors: []
 superseded_by: ''

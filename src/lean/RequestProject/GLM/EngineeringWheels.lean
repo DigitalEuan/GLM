@@ -27,6 +27,13 @@ span of the axioms' vectors.
 * `smith_passive` — a passive load (`0 ≤ Re z`) has `‖Γ‖ ≤ 1`, and
   `smith_lossless_iff` — with equality exactly on the imaginary axis.
 
+**Complex power** (`phasors.py`), over `ℂ`.
+* `complex_power_eq_components` — `S = P + jQ`: the complex power is its
+  active part plus `j` times its reactive part.
+* `complex_power_triangle` — `|S|² = P² + Q²`: the apparent power squared is
+  the sum of the squares of the active and reactive parts, so no figure of
+  the triangle is independent of the other two.
+
 **Delta-sigma** (`delta_sigma.py`), for the first-order loop of
 `DeltaSigma.lean`.
 * `ds_bits_periodic_iff` — the bitstream of `t ∈ [0,1)` has period `P` if and
@@ -35,6 +42,12 @@ span of the axioms' vectors.
   exactly the multiples of `q`: the least period is `q`.
 * `ds_irrational_aperiodic` — and for irrational `t` no positive `P` is a
   period: the bitstream is never periodic.
+
+*Last altered 13 December 2026 (the two complex-power statements the
+engineering study's §12 promised: `S = P + jQ` and `|S|² = P² + Q²`.  Checked
+statically by `glm_universal.lean_check`; **not built** here — Lean is not
+installed in this workspace and `scripts/rebuild_lean.sh` is the owner's, so no
+item is Lean verified by that file.)*
 -/
 import RequestProject.GLM.Sturmian
 
@@ -140,7 +153,34 @@ theorem smith_lossless_iff {z : ℂ} (hz : 0 ≤ z.re) :
   simp
   constructor <;> intro H <;> nlinarith
 
-/-! ## 3. Delta-sigma periodicity -/
+/-! ## 3. Complex power: `S = P + jQ` and the power triangle
+
+The two statements the engineering study's §12 promised and §13 recorded as
+still owed.  `phasors.py` states the same in exact arithmetic over the
+Gaussian rationals; these are the statements over `ℂ`, with no quarter-turn
+restriction, because the identity holds at every phase.  They are **checked
+statically only**: this file is not built in the workspace, and
+`scripts/rebuild_lean.sh` on the owner's machine is the build. -/
+
+/-- The complex power `S = V I*` under `e^(+j ω t)`, rms magnitudes. -/
+noncomputable def complexPower (V I : ℂ) : ℂ := V * star I
+
+/-- **`S = P + jQ`.**  With `P = Re S` the active power and `Q = Im S` the
+reactive power, the complex power is `P + j Q`. -/
+theorem complex_power_eq_components (V I : ℂ) :
+    complexPower V I
+      = ((complexPower V I).re : ℂ) + ((complexPower V I).im : ℂ) * Complex.I :=
+  (Complex.re_add_im _).symm
+
+/-- **`|S|² = P² + Q²`, the power triangle.** -/
+theorem complex_power_triangle (V I : ℂ) :
+    ‖complexPower V I‖ ^ 2
+      = (complexPower V I).re ^ 2 + (complexPower V I).im ^ 2 := by
+  rw [Complex.sq_norm, Complex.normSq_apply]
+  push_cast
+  ring
+
+/-! ## 4. Delta-sigma periodicity -/
 
 /-- **The periods of the bitstream.**  For `t ∈ [0, 1)`, `P` is a period of the
 first-order bitstream exactly when `P·t` is an integer. -/

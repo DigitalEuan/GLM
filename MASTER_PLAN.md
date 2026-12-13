@@ -187,6 +187,33 @@ as everything else: only the open phase is state.
 
 ---
 
+## Phase 241 — the two owed Lean statements, and the next task declared
+
+**The line.** §12 promised `S = P + jQ` and `|S|^2 = P^2 + Q^2`; §13 and §17
+recorded them as still owed. This round writes them.
+
+**What was written.** `src/lean/RequestProject/GLM/EngineeringWheels.lean` §3:
+`complexPower V I = V * star I`, then `complex_power_eq_components
+(S = P + jQ)` from `Complex.re_add_im` and `complex_power_triangle
+(|S|^2 = P^2 + Q^2)` from `Complex.sq_norm` and `Complex.normSq_apply`. They
+are over `ℂ`, so no quarter-turn restriction is needed; the exact quarter-turn
+form is `phasors.components` and `phasors.apparent`.
+
+**Checked statically.** `python3 -m glm_universal.lean_check`: 434 files, 181
+`module` files, **9,821 declarations**, errors `[]`, warnings `[]`, held `[]`,
+**OK**. `--write-audit` reordered two unrelated import lines and was reverted.
+
+**No build ran here.** Lean is not installed in this workspace, so nothing is
+Lean verified by this round; the build is the owner's.
+
+**Declared next.** `studies/HIDDEN_MEMORY_STUDY.md`'s item is tested and not in
+use — nothing outside its own test reaches it and no `glm_use` is recorded.
+The next development task puts it to work through the machine: its candidates,
+marks and questions are declared next, in a commit of their own, before any of
+it is built.
+
+---
+
 ## Phase 240 — the rotational pair of wheel W4
 
 **The line.** §15 closed with the rotational pair named and not read: *the

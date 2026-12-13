@@ -710,3 +710,38 @@ the seven marks are this round's own, so they weigh less than the 63 of §7.
 **Next.** The Lean statements §12 promised; or another wheel whose power law is
 its own — W6's *power = pressure * volume flow rate* would need a hydraulic
 source before the pair can be read.
+
+## 18. The two owed Lean statements, written (13 December 2026)
+
+**What was owed.** §12 promised two statements and §13 recorded them as not
+written: `S = P + jQ` and `|S|^2 = P^2 + Q^2`. They are now written in
+`src/lean/RequestProject/GLM/EngineeringWheels.lean` §3, over `ℂ`:
+
+| declaration | what it says |
+|---|---|
+| `complexPower V I` | `S = V I*` — the complex power under `e^(+j omega t)`, rms magnitudes |
+| `complex_power_eq_components` | `S = P + jQ`, with `P = Re S` and `Q = Im S`, from `Complex.re_add_im` |
+| `complex_power_triangle` | `|S|^2 = P^2 + Q^2`, from `Complex.sq_norm` and `Complex.normSq_apply` |
+
+No quarter-turn restriction is needed over `ℂ`: the identity holds at every
+phase, and the exact quarter-turn form is what `phasors.components` and
+`phasors.apparent` compute. The definitions are new; the proofs are three lines
+and use only Mathlib lemmas the Smith section already uses.
+
+**Checked statically.** `python3 -m glm_universal.lean_check`: 434 files, 181
+`module` files, **9,821 declarations** (three more than before), errors `[]`,
+warnings `[]`, held `[]`, **OK**. That check reads the imports, the declaration
+names and `sorry`; it does not elaborate a proof.
+
+**No build ran.** Lean is not installed in this workspace. `lake build` and
+`scripts/rebuild_lean.sh` are the owner's, so **this round Lean-verifies
+nothing**: the two statements are written and statically checked, and the build
+is the last check and not a gate this round can pass. `AxiomAuditAll.lean` was
+left as it stood: the file was already imported, and a `--write-audit` run
+reordered two unrelated import lines, so that change was reverted rather than
+carried.
+
+**Not claimed.** Static check is not a proof: a tactic the tree's Lean version
+rejects would show up only in the owner's build. The statements say nothing
+about a convention — `complexPower` is the `SI*` one, and the other convention
+is its conjugate — and nothing about power at more than one frequency.
