@@ -15,6 +15,8 @@ here, one module above the core, next to :mod:`glm_universal.figures`.
     PYTHONPATH=src python3 -m glm_universal.tools directives
     PYTHONPATH=src python3 -m glm_universal.tools signoff
 
+*Last altered 13 December 2026 (Phase 243: ``hidden-memory`` prints the benchmark's verification, the frame's checks and the eight declared questions -- the line the intake record's `glm_use` names.  Phase 242: ``engineering`` prints the rotational pair.)*
+
 *Last altered 13 December 2026 (Phase 239: ``engineering`` prints the four statements that carry the typed operators to wheel W5, and the mechanical set).*
 
 *Last altered 13 December 2026 (Phase 237: ``engineering`` prints the phasor checks and the declared AC-power set, before the frame and after it).*
@@ -4374,6 +4376,46 @@ def _engineering(args) -> int:
 
 
 # ---------------------------------------------------------------------------
+#  hidden memory
+# ---------------------------------------------------------------------------
+
+def _hidden_memory(args) -> int:
+    """The hidden-memory benchmark, and what the frame gives the GLM.
+
+    The verification costs a quarter of a second; the measurement and its two
+    ablations cost about 50 s, so ``--verify-only`` skips them and the declared
+    set is scored in either case.  This is the line the intake record's
+    ``glm_use`` names.
+    """
+    from .reasoning import hidden_memory as hm
+    from .reasoning import hidden_memory_words as words
+    checks = words.checks_report()
+    surface = words.surface()
+    register = str(words.RECORDED["register"])
+    payload = {"verification": hm.verification(), "checks": checks,
+               "declared": surface}
+    if not args.verify_only:
+        payload["register"] = register
+        payload["measurement"] = hm.measurement(register)
+        payload["controls"] = hm.controls(register)
+    if args.json:
+        print(json.dumps(payload, indent=1, sort_keys=True, default=str))
+        return 0
+    print(hm.report())
+    print(f"  frame checks         {checks['passed']}/{checks['checks']}")
+    c = surface["counts"]
+    print(f"  declared questions   {c['correct']} correct, "
+          f"{c['correct-refusal']} correct refusals, {c['wrong']} wrong "
+          f"of {surface['questions']}")
+    if not args.verify_only:
+        print()
+        print(hm.measurement_report(register))
+        print()
+        print(hm.controls_report(register))
+    return 0
+
+
+# ---------------------------------------------------------------------------
 #  cognition
 # ---------------------------------------------------------------------------
 
@@ -7931,6 +7973,16 @@ def _parser() -> argparse.ArgumentParser:
              "engineering questions")
     engineering.add_argument("--json", action="store_true")
     engineering.set_defaults(handler=_engineering)
+
+    memory = sub.add_parser(
+        "hidden-memory",
+        help="the hidden-memory benchmark: its verification, the questions the "
+             "frame answers, and the measurement")
+    memory.add_argument("--verify-only", action="store_true",
+                        help="skip the measurement and its ablations (about "
+                             "50 s)")
+    memory.add_argument("--json", action="store_true")
+    memory.set_defaults(handler=_hidden_memory)
 
     speech = sub.add_parser(
         "python-speech",

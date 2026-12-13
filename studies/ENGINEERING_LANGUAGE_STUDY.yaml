@@ -26,6 +26,7 @@ file_refs:
   - lean_check.py
   - reasoning/exact_arithmetic_study.py
   - reasoning/hidden_memory.py
+  - reasoning/hidden_memory_words.py
   - tools.py
   lean:
   - AxiomAuditAll
@@ -36,6 +37,7 @@ file_refs:
   prose: ENGINEERING_LANGUAGE_STUDY.md
   test:
   - test_engineering.py
+  - test_hidden_memory.py
   wheel: []
 follow_ups: []
 hand_fields: []
@@ -126,6 +128,8 @@ sections:
   heading: 18. The two owed Lean statements, written (13 December 2026)
 - anchor: 19-the-next-development-task-declared-13-december-2026
   heading: 19. The next development task, declared (13 December 2026)
+- anchor: 20-the-hidden-memory-benchmark-in-use-taken-13-december-2026
+  heading: 20. The hidden-memory benchmark in use, taken (13 December 2026)
 status: closed
 successors: []
 superseded_by: ''

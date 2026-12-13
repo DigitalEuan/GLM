@@ -77,7 +77,7 @@
 
 schema: glm-intake-ledger/v1
 created: 31 October 2026
-last_altered: 12 December 2026
+last_altered: 13 December 2026
 items:
 - id: GLM_IMPROVEMENT_ROADMAP
   path: ToDo/GLM_IMPROVEMENT_ROADMAP.md
@@ -2952,6 +2952,19 @@ items:
     detail: 'passed (exit 0): every collected test passed (pytest); 21 passed'
     date: 9 December 2026
     fingerprint: sha256:21698ccdc9690ff06c11ffe481ffe11f057bf55b536544a17e0e5160a356c881
+  - test: tests/test_hidden_memory.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 31 passed'
+    date: 13 December 2026
+    fingerprint: sha256:3845beaa837870b386e7d74deaf6f312d4c0dd62480f00cc18d8bb4f29c7435e
+  glm_use:
+    command: python3 -m glm_universal.tools hidden-memory
+    date: 13 December 2026
+    shows: the benchmark verified on 768 rules (12,288 separating cases, the Markov control 0, the
+      oracle exact), 8/8 frame checks, 6 of the 8 declared questions answered with 2 refused by name
+      and 0 wrong, and the 7-bit register's gain 235/49152 marked under the floor 1/100
+    status: pass
+    output: history shuffled     17431/98304   (gain -8483/98304)
   evidence:
   - 'read 9 December 2026: the item is one text file, two sections and no code. Section 1 ("Hidden
     Memory, Probing, and Operational Cost") fixes a benchmark of small exact binary environments --
@@ -3022,7 +3035,7 @@ items:
     is load-bearing for its own table (-0.0214 when reset, -0.0863 when its history is falsified)
     without being an advantage over the simple predictor. A test pins the gain at 235/49152 and asserts
     it is under the floor, so a pass would have to be re-read rather than drift.'
-  last_action: '9 December 2026: tests run again: 1 of 1 passed'
+  last_action: '13 December 2026: tests run again: 1 of 1 passed'
   next_step: 'I2: `RequestProject/GLM/HiddenMemory.lean` for L1 to L4, then the owner''s build. The
     benchmark question the round leaves open is whether a longer walk or a second-order register clears
     the floor; it is not claimed either way'
@@ -7449,44 +7462,46 @@ items:
   stage: study_drafted
   studies:
   - RGB_STUDY
-  last_action: '12 December 2026: U4 is re-taken (RGB_STUDY §18) -- the whole evaluation run passed 240 of 245, the
-    four errors were timeouts under load and pass alone, one pin was stale (report-capabilities asked for 33 probes
-    where the report gives 36 since the vision probes of 9 December 2026, now 36), so every case passes and R4 is
-    amended rather than met because the address answer changed on purpose. Earlier: R3 is taken and met (RGB_STUDY §17) -- the item''s reversible read perspective
-    on the corpus''s own address stream, 6,316,267 elements: both views invert exactly, both split at the
-    same seven positions, every checkpoint''s counts add, and the delta view LOSES (3,050,461 hits of
-    5,526,734 against the absolute view''s 3,654,943; 11,170,124 bytes against 9,961,160) because a delta
-    between two different words scatters across the 9,692 points. Earlier: the item''s audio and puzzle paths ran on real files from its own scripts --
-    step 42 exit 0 with 14 of 14 views exact and 14 of 14 rejections, step 41 exit 0 with both mappings
-    inverting, on a real 48 kHz stereo PCM16 WAV (7,442,284 bytes); the delta view recalls more (73,725
-    against 69,473 of 75,000 at checkpoint 7/8) and costs less (746,944 against 1,315,936 bytes). The
-    puzzle table the item wants is the elf item''s puzzles.csv (columns starting_values and targets),
-    where both mappings invert and the perspective reads nothing, because a row of about 36 values
-    leaves about four transitions per block. Earlier: the item''s own deployment pipeline ran on a real 256x256 JPEG from
-    its own scripts and passed all seven of its own checks (exact round-trip, relation-record equality,
-    rank frontier, record count, production variant, tuple cache, reference count; 0 mismatches; 11,172
+  last_action: '12 December 2026: U4 is re-taken (RGB_STUDY §18) -- the whole evaluation run passed
+    240 of 245, the four errors were timeouts under load and pass alone, one pin was stale (report-capabilities
+    asked for 33 probes where the report gives 36 since the vision probes of 9 December 2026, now
+    36), so every case passes and R4 is amended rather than met because the address answer changed
+    on purpose. Earlier: R3 is taken and met (RGB_STUDY §17) -- the item''s reversible read perspective
+    on the corpus''s own address stream, 6,316,267 elements: both views invert exactly, both split
+    at the same seven positions, every checkpoint''s counts add, and the delta view LOSES (3,050,461
+    hits of 5,526,734 against the absolute view''s 3,654,943; 11,170,124 bytes against 9,961,160)
+    because a delta between two different words scatters across the 9,692 points. Earlier: the item''s
+    audio and puzzle paths ran on real files from its own scripts -- step 42 exit 0 with 14 of 14
+    views exact and 14 of 14 rejections, step 41 exit 0 with both mappings inverting, on a real 48
+    kHz stereo PCM16 WAV (7,442,284 bytes); the delta view recalls more (73,725 against 69,473 of
+    75,000 at checkpoint 7/8) and costs less (746,944 against 1,315,936 bytes). The puzzle table the
+    item wants is the elf item''s puzzles.csv (columns starting_values and targets), where both mappings
+    invert and the perspective reads nothing, because a row of about 36 values leaves about four transitions
+    per block. Earlier: the item''s own deployment pipeline ran on a real 256x256 JPEG from its own
+    scripts and passed all seven of its own checks (exact round-trip, relation-record equality, rank
+    frontier, record count, production variant, tuple cache, reference count; 0 mismatches; 11,172
     of 11,172 RGB queries certified; promoted 89.9 s against reference 94.8 s, 435,148 KiB peak).
-    Earlier: the first use taken on the machine''s own 4,096 codewords (`tools
-    rgb-space --write`): all 16,777,216 addresses round-trip, 4,096 words are 12,288 bytes and replay
-    digest-equal, 64 of 64 certificates are tie-complete with 0 mismatches, and the RGB-nearest
-    neighbours of 3,372 of 4,096 codewords sit at the code''s least Hamming weight of 8 against 281
-    of 4,096 for a structureless control; studies/RGB_STUDY.md §8, U1-U3 met, U4 not taken'
-  next_step: 'the item''s own tested stage (U4) is the open one: the address answer changed shape again
-    (12 December 2026, RGB_STUDY §16), so the pinned answer set must be re-taken against it, and the
-    owner''s note that a file named submission.csv may belong to the elf study means the squares CSV
-    must be named by its folder (source_material/ToDo/squares_in_squares/workspace/submission/submission.csv).
+    Earlier: the first use taken on the machine''s own 4,096 codewords (`tools rgb-space --write`):
+    all 16,777,216 addresses round-trip, 4,096 words are 12,288 bytes and replay digest-equal, 64
+    of 64 certificates are tie-complete with 0 mismatches, and the RGB-nearest neighbours of 3,372
+    of 4,096 codewords sit at the code''s least Hamming weight of 8 against 281 of 4,096 for a structureless
+    control; studies/RGB_STUDY.md §8, U1-U3 met, U4 not taken'
+  next_step: 'the item''s own tested stage (U4) is the open one: the address answer changed shape
+    again (12 December 2026, RGB_STUDY §16), so the pinned answer set must be re-taken against it,
+    and the owner''s note that a file named submission.csv may belong to the elf study means the squares
+    CSV must be named by its folder (source_material/ToDo/squares_in_squares/workspace/submission/submission.csv).
     Earlier: the spatially oriented read and the tie census are taken (12 December 2026, RGB_STUDY
     §14): every word is read as a place, a bearing and a tie, and the ends of the lists are no_tie
-    6,168, shared_point 10,703, shell 927 and cross_over 1,579 over 19,377 words. The owner notes that
-    real images and audio can be fetched and that the submission CSV is in the tree
-    (source_material/ToDo/squares_in_squares/workspace/submission/submission.csv), so the item''s own
-    tested stage is no longer blocked by data it does not ship. Earlier: the item''s own tests still wait on data it does not ship (Pillow, one real image, the
-    PCM16 excerpt, puzzles.csv); the certificate now rides on the corpus address answer (12 December
-    2026, `address of seven` says all 9655 addresses were measured, the state exhaustive on this book),
-    so the next use is R1 over the whole address table (97 words were sampled), then R2, a stored take''s
-    byte cost -- both on tree data, no item data needed. The certificate now rides on every address
-    reading (12 December 2026, RGB_STUDY §12): a bound on the eight widest coordinates measures 464 of
-    9654 addresses for `address of seven` and 5 of 142 carriers for the nearest list. All 19,375 words
-    are now certified against the full scan (RGB_STUDY §13): 0 disagreements at cell widths 4, 2 and 1;
-    width 1 wins 3,477 words back to tie-complete and measures 4.6% fewer addresses; next is R2, a
-    stored take''s byte cost'
+    6,168, shared_point 10,703, shell 927 and cross_over 1,579 over 19,377 words. The owner notes
+    that real images and audio can be fetched and that the submission CSV is in the tree (source_material/ToDo/squares_in_squares/workspace/submission/submission.csv),
+    so the item''s own tested stage is no longer blocked by data it does not ship. Earlier: the item''s
+    own tests still wait on data it does not ship (Pillow, one real image, the PCM16 excerpt, puzzles.csv);
+    the certificate now rides on the corpus address answer (12 December 2026, `address of seven` says
+    all 9655 addresses were measured, the state exhaustive on this book), so the next use is R1 over
+    the whole address table (97 words were sampled), then R2, a stored take''s byte cost -- both on
+    tree data, no item data needed. The certificate now rides on every address reading (12 December
+    2026, RGB_STUDY §12): a bound on the eight widest coordinates measures 464 of 9654 addresses for
+    `address of seven` and 5 of 142 carriers for the nearest list. All 19,375 words are now certified
+    against the full scan (RGB_STUDY §13): 0 disagreements at cell widths 4, 2 and 1; width 1 wins
+    3,477 words back to tie-complete and measures 4.6% fewer addresses; next is R2, a stored take''s
+    byte cost'

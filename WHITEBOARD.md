@@ -1,5 +1,31 @@
 # Whiteboard — the round in progress
 
+## No round in flight — the hidden-memory benchmark in use (13 December 2026)
+
+**The line.** Build the round §19 declared: give the hidden-memory benchmark a
+tool line and a frame for its eight declared questions, score them, and record
+what the item gives the GLM.
+
+**What was built.** `reasoning/hidden_memory_words.py` — eight phrasings, six
+answers from `verification()` and `MIN_GAIN`, the recorded gain `235/49152`
+compared live with the floor `1/100`, and two refusals by name — and
+`tools hidden-memory`, which prints the verification, the frame's checks, the
+declared set and the measurement with its ablations.
+
+**Measured.** Checks **8/8**; declared set **6 correct, 2 correct refusals, 0
+wrong**; `tests/test_hidden_memory.py` **31 passed** (10 new); `intake retest`
+recorded the re-run and `intake use` the `glm_use`. Engineering figures
+unchanged: 63 at 53 / 10 / 0, line 9 / 3 / 0, rotational 7 / 3 / 0.
+
+**Not done.** `glm_gain` is still unwritten: the field is in
+`source_material/INTAKE.yaml`, which a session does not edit, and no command
+writes it. No corpus check, census, pinned take or sign-off gate ran: they are
+held.
+
+Resume from `HIDDEN_MEMORY_STUDY.md`, or `ENGINEERING_LANGUAGE_STUDY.md` §20.
+
+*Last altered 13 December 2026 (Phase 243).*
+
 ## No round in flight — the owed Lean statements, and the next task declared (13 December 2026)
 
 **The line.** Write the two complex-power statements §12 promised, check them

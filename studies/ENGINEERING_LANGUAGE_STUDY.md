@@ -12,7 +12,7 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
-*Last altered 13 December 2026 (Phase 240: §16 declared and §17 taken — the
+*Last altered 13 December 2026 (Phase 243: §19 declared the next development task and §20 took it — the hidden-memory benchmark in use, 8 checks of the frame and 6 of the 8 declared questions answered with 2 refused by name.  Phase 240: §16 declared and §17 taken — the
 typed phasor operators across wheel W4's rotational pair, 4 statements and 7 of
 10 declared questions answered, all seven marks met, and §15's *not read* line
 closed.  Phase 239: §14 and §15, wheel W5.)*
@@ -800,3 +800,78 @@ it, which is what `glm_gain` asks for and what five other items above lack.
 **Cost.** One tool line, one small frame, one test class, one section here, one
 phase of `MASTER_PLAN.md`. No corpus check, census, pinned take or sign-off
 gate is needed, so the owner's hold is not touched.
+
+## 20. The hidden-memory benchmark in use, taken (13 December 2026)
+
+**What was built.** `reasoning/hidden_memory_words.py` is the frame. It reads
+the eight questions §19 declared and answers them from
+`hidden_memory.verification()` — a quarter of a second — and from the module's
+constant `MIN_GAIN`; one answer reads a **recorded** figure, the seven-bit
+register's gain `235/49152`, with its date and the command that takes it, and
+the frame compares that gain with the floor live. `tools hidden-memory` prints
+the verification, the frame's checks and the declared set, and unless
+`--verify-only` is given it re-takes the measurement of the triple register
+and its two ablations (about 50 s).
+
+| asked | answered |
+|---|---|
+| *how many rules does the benchmark enumerate* | `768`, from 3 x 8 x 8 x 4, counted and not sampled |
+| *does the hidden family separate two configurations with the same visible state* | yes: `12288` cases, with the first witness |
+| *does the markov control separate them* | no: `0` cases |
+| *is the task solvable at all* | yes: the oracle is exact, `6144/6144` and `16/16` |
+| *the smallest gain the study will call real* | `1/100`, declared 9 December 2026 with its reason |
+| *did the seven-bit register clear the floor* | no: `235/49152` is **under** `1/100` |
+| *what will the benchmark show on a longer walk* | **refused** `HIDDEN_MEMORY_NOT_MEASURED` |
+| *which hidden state does the machine have after ten steps* | **refused** `HIDDEN_STATE_NOT_VISIBLE` |
+
+**Measured.** The frame's own checks: **8 / 8**. The declared set: **6 correct,
+2 correct refusals, 0 wrong**. The tool line, run in full:
+
+```
+  rules                768
+  hidden separating    12288 cases (X equal, Y different, futures different)
+  Markov separating    0 cases (must be 0)
+  oracle exact         hidden True (6144/6144), Markov True (16/16)
+  frame checks         8/8
+  declared questions   6 correct, 2 correct refusals, 0 wrong of 8
+  gain                 235/49152  (floor 1/100, not met)
+  memory reset         11903/49152  (gain -527/24576)
+  history shuffled     17431/98304  (gain -8483/98304)
+```
+
+`tests/test_hidden_memory.py`: **31 passed**, 10 of them new. `intake retest
+--stale` re-ran the item's test against the code as it now stands and recorded
+it. `intake use` recorded the line, so the item now has a `glm_use` with its
+date and what the run showed.
+
+**The marks, one by one.**
+
+| mark | verdict | what was seen |
+|---|---|---|
+| H1 the item is reached | **met** | `tools hidden-memory` printed the verification, the checks and the set; `intake show hidden_memory` holds the `glm_use` of 13 December 2026 |
+| H2 the declared questions | **met** | 6 correct, 2 correct refusals, 0 wrong |
+| H3 nothing else moves | **met** | the 63 stay 53 / 10 / 0, the line 9 / 3 / 0, the lossy 7 / 3 / 0, AC 10 / 2 / 0, W5 7 / 3 / 0, rotational 7 / 3 / 0; `test_engineering.py` 87 passed |
+| H4 the verdict is not sugar-coated | **met** | the tool prints `235/49152 (floor 1/100, not met)` and the frame says *under the floor*; the comparison is made live against `MIN_GAIN` |
+| H5 declared, then run | **met** | the questions and marks were committed alone in `3cd82667`; this is the first build against them |
+| H6 exact on the path | **met** | the recorded gain is a `Fraction` and prints as `235/49152`; every value the frame returns is a string |
+
+**The controls.** The Markov control's zero came out as declared: `0` cases, and
+the frame says so. The longer-walk question refused by name rather than
+guessing, which is what §16's second control protects: a frame must not invent
+a measurement it does not hold.
+
+**One gap, named.** `intake check` still prints `hidden_memory: no glm_gain`.
+The field wants three parts — *gives*, *reaches*, *shows* — and it lives in
+`source_material/INTAKE.yaml`, which a session does not edit, and no command
+writes it. The gain is written here and in the `glm_use` record instead: it
+gives the machine a benchmark it can report on and a frame that reads it;
+the machine reaches it through `tools hidden-memory`; and what shows it is
+8 / 8 checks, 6 / 2 / 0 on the declared set, and the 27th of the intake notes
+gone. A later round may add a command that writes the field.
+
+**Not claimed.** The frame reads eight phrasings and no more; a question outside
+them is `unread` and is left to the machine's other paths. The benchmark itself
+is unchanged: no longer walk, no second-order register, and the study's own
+reading stands — the register is load-bearing for its table and under the floor
+on rules it has never seen. The Lean file `HiddenMemory.lean` is still owed, and
+the owner's build is the gate for it.

@@ -187,6 +187,33 @@ as everything else: only the open phase is state.
 
 ---
 
+## Phase 243 — the hidden-memory benchmark in use
+
+**The line.** §19 declared it and `3cd82667` committed the eight questions
+alone: the item is absorbed and tested, and nothing reached it.
+
+**What was built.** `reasoning/hidden_memory_words.py`, the frame: eight
+phrasings, six answers from `hidden_memory.verification()` and `MIN_GAIN`, one
+recorded figure (the seven-bit gain `235/49152`) compared live with the floor,
+and two refusals by name. `tools hidden-memory` prints the verification, the
+frame's checks, the declared set, and the measurement of the triple register
+with its two ablations unless `--verify-only` is given.
+
+**Measured.** The frame's checks **8 / 8**; the declared set **6 correct, 2
+correct refusals, 0 wrong**; the tool's full run prints `235/49152` beside the
+floor `1/100` as **not met**, and the ablations `-527/24576` and
+`-8483/98304`. `tests/test_hidden_memory.py` **31 passed** (10 new); `intake
+retest --stale` re-ran and recorded them; `intake use` recorded the line and its
+date. All six marks met; the engineering figures unchanged (63 at 53 / 10 / 0).
+
+**Not claimed.** The `glm_gain` field is still unwritten — it lives in
+`source_material/INTAKE.yaml`, which a session does not edit, and no command
+writes it; the gain is recorded in the study and the `glm_use` instead. The
+benchmark is unchanged, and `HiddenMemory.lean` is still owed to the owner's
+build.
+
+---
+
 ## Phase 241 — the two owed Lean statements, and the next task declared
 
 **The line.** §12 promised `S = P + jQ` and `|S|^2 = P^2 + Q^2`; §13 and §17

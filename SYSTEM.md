@@ -12,6 +12,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 13 December 2026 (Phase 243: the hidden-memory benchmark in use — `tools hidden-memory` prints its verification and gains, a frame answers 8 declared questions (6 correct, 2 refused by name, 0 wrong) and the item records its `glm_use`).*
+
 *Last altered 13 December 2026 (Phase 241: the two Lean statements the engineering study owed — `S = P + jQ` and `|S|^2 = P^2 + Q^2` in `EngineeringWheels.lean`, checked statically and **not built** here, and the next development task declared).*
 
 *Last altered 13 December 2026 (Phase 240: the typed phasor operators across wheel W4's rotational pair — 4 statements, and 7 of 10 rotational questions answered with 3 refused by name).*
