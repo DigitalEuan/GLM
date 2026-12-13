@@ -132,9 +132,10 @@ class TestLosslessLine(unittest.TestCase):
             smith.line_rotation(smith.GaussQ.of(0), 0.25)
         self.assertEqual(again.exception.reason, "LINE_NOT_EXACT")
 
-    def test_the_two_refusal_names_are_the_declared_ones(self):
+    def test_the_three_refusal_names_are_the_declared_ones(self):
         self.assertEqual(smith.LINE_REFUSALS,
-                         ("LINE_NOT_EXACT", "LINE_NOT_QUARTER_TURN"))
+                         ("LINE_NOT_EXACT", "LINE_NOT_QUARTER_TURN",
+                          "LINE_LOSS_NOT_IN_RANGE"))
 
     def test_the_refusal_names_are_in_the_module_surface(self):
         self.assertIn("LINE_REFUSALS", smith.__all__)
@@ -197,6 +198,86 @@ class TestLosslessLineWords(unittest.TestCase):
         r = study.engineering_report()["line_language"]
         self.assertEqual(r["questions"], len(speak.LINE_QUESTIONS))
         self.assertEqual(r["wrong"], 0)
+
+
+class TestLossyLine(unittest.TestCase):
+    """The line with a loss: the rotation first, then the factor it keeps.
+
+    *Last altered 13 December 2026 (Phase 238).*
+    """
+
+    def test_ten_checks_hold(self):
+        checks = smith.lossy_checks()
+        self.assertEqual(len(checks), 10)
+        self.assertEqual([n for n, ok in checks if not ok], [])
+
+    def test_the_report_carries_the_lossy_checks(self):
+        lossy = smith.smith_report()["line"]["lossy"]
+        self.assertEqual(lossy["checks"], 10)
+        self.assertEqual(lossy["failed"], [])
+
+    def test_a_loss_of_one_quarter_leaves_three_quarters(self):
+        self.assertEqual(smith.line_loss_factor(Fraction(1, 4)),
+                         Fraction(3, 4))
+        self.assertEqual(smith.line_loss_factor(0), 1)
+
+    def test_a_loss_that_leaves_a_factor_out_of_range_is_refused_by_name(self):
+        for lost in (Fraction(3, 2), Fraction(-1, 2)):
+            with self.assertRaises(smith.LineRefusal) as caught:
+                smith.line_loss_factor(lost)
+            self.assertEqual(caught.exception.reason,
+                             "LINE_LOSS_NOT_IN_RANGE")
+
+    def test_a_float_loss_is_refused_by_name(self):
+        with self.assertRaises(smith.LineRefusal) as caught:
+            smith.line_loss_factor(0.25)
+        self.assertEqual(caught.exception.reason, "LINE_NOT_EXACT")
+
+    def test_a_half_wavelength_with_a_loss_repeats_the_phase_only(self):
+        z = smith.GaussQ.of(2)
+        self.assertEqual(smith.lossy_load(z, 4, Fraction(1, 4)),
+                         smith.GaussQ.of(Fraction(5, 3)))
+
+    def test_the_words_read_a_loss(self):
+        verdict, got, _ = speak.answer(
+            "rotate reflection coefficient 1/3 by a half of a wavelength "
+            "with a loss of 1/4")
+        self.assertEqual(verdict, "answered")
+        self.assertEqual(dict(got.values)["gamma"], "1/4")
+        self.assertEqual(dict(got.values)["loss_factor"], "3/4")
+
+    def test_a_loss_of_the_whole_wave_presents_a_match(self):
+        verdict, got, _ = speak.answer(
+            "rotate the load 2 ohm by a half of a wavelength on a 50 ohm "
+            "line with a loss of 1")
+        self.assertEqual(verdict, "answered")
+        self.assertEqual(dict(got.values)["z"], "1")
+        self.assertEqual(dict(got.values)["impedance"], "50")
+
+    def test_the_loss_refusals_carry_their_names(self):
+        for question, name in (
+                ("rotate reflection coefficient 1/3 by a half of a wavelength "
+                 "with a loss of 3/2", "LINE_LOSS_NOT_IN_RANGE"),
+                ("rotate reflection coefficient 1/3 by a half of a wavelength "
+                 "with a loss of 0.25", "LINE_NOT_EXACT"),
+                ("rotate reflection coefficient 1/3 by one third of a "
+                 "wavelength with a loss of 1/4", "LINE_NOT_QUARTER_TURN")):
+            verdict, _, reason = speak.answer(question)
+            self.assertEqual(verdict, "refused")
+            self.assertTrue(reason.startswith(name), reason)
+
+    def test_the_declared_set_scores_with_no_wrong(self):
+        r = study.lossy_language_report()
+        self.assertEqual(r["counts"], {"correct": 7, "wrong": 0,
+                                       "refused": 0, "correct-refusal": 3})
+        self.assertEqual(r["before"], {"answered": 1, "refused": 6,
+                                       "unread": 3})
+
+    def test_the_lossless_questions_still_score(self):
+        surface = speak.line_surface()
+        self.assertEqual(surface["wrong"], 0)
+        self.assertEqual(surface["correct"], 9)
+        self.assertEqual(study.interference()["read"], [])
 
 
 class TestPhasors(unittest.TestCase):

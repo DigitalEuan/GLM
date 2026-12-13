@@ -44,6 +44,13 @@ frame of :mod:`glm_universal.engineering.speak`: *rotate this reflection
 coefficient by an eighth of a wavelength* is answered, and a length that is
 not a quarter turn is refused there by the same name (:data:`LINE_REFUSALS`).
 
+A lossy line adds attenuation, and attenuation is a real factor on the
+reflection coefficient: ``Gamma -> Gamma * (-j)**k * f``.  The factor ``f`` is
+taken as the exact part the line *keeps* -- one minus the part it loses -- so
+a loss of ``1/4`` leaves ``3/4``.  A factor outside ``[0, 1]`` is not a passive
+line and is refused by name, because a loss above one would say the line gives
+back more than it receives.
+
 Matching
 --------
 :func:`l_network_search` is the exact counterpart of the record's RF
@@ -55,9 +62,10 @@ is declared directly in rad/s, so no ``2*pi`` ever enters the arithmetic.
 
 *Created 9 December 2026 (the formula-wheel round, the Smith chart).*
 
-*Last altered 13 December 2026 (Phase 236: :data:`LINE_REFUSALS` declared in
-``__all__``, so a refusal's name is part of the module's surface; the line's
-words are in ``speak``'s ``line`` frame.  Phase 235 built the line.)*
+*Last altered 13 December 2026 (Phase 238: the lossy line -- the rotation and
+a real loss factor, exact, with ``LINE_LOSS_NOT_IN_RANGE`` as its third named
+refusal, and 10 checks of its own.  Phase 236 put :data:`LINE_REFUSALS` in
+``__all__``; Phase 235 built the line.)*
 """
 
 from __future__ import annotations
@@ -73,7 +81,8 @@ __all__ = [
     "SeriesRLC", "l_network_search", "smith_report", "rational_sqrt",
     "LineRefusal", "LINE_REFUSALS", "QUARTER_TURNS_PER_WAVELENGTH",
     "quarter_turns_of_wavelengths", "line_rotation", "rotated_load",
-    "line_checks",
+    "line_checks", "line_loss_factor", "lossy_line", "lossy_load",
+    "lossy_checks",
 ]
 
 
@@ -274,10 +283,11 @@ class LineRefusal(ValueError):
         self.reason = reason
 
 
-#: The named reasons a line rotation refuses.  Two, and neither is a guess.
+#: The named reasons a line refuses.  Three, and none is a guess.
 LINE_REFUSALS: Tuple[str, ...] = (
-    "LINE_NOT_EXACT",          # a float-like length: not a number the tree holds
+    "LINE_NOT_EXACT",          # a float-like figure: not a number the tree holds
     "LINE_NOT_QUARTER_TURN",   # the angle is not a whole number of quarter turns
+    "LINE_LOSS_NOT_IN_RANGE",  # the loss leaves a factor outside [0, 1]
 )
 
 
@@ -365,6 +375,76 @@ def line_checks() -> List[Tuple[str, bool]]:
              for k in range(4))),
     ]
     return checks
+
+
+def line_loss_factor(lost) -> Fraction:
+    """The factor ``|Gamma|`` keeps on a line that loses ``lost`` of it.
+
+    ``lost`` is the exact part of the reflected wave the line absorbs, so a
+    loss of ``1/4`` leaves ``3/4``.  A loss of 1 leaves nothing, which is a
+    matched input; anything else leaves a factor outside ``[0, 1]`` and is
+    refused by name before a single multiplication is made.
+    """
+    part = _exact(lost)
+    factor = Fraction(1) - part
+    if factor < 0 or factor > 1:
+        raise LineRefusal(
+            "LINE_LOSS_NOT_IN_RANGE",
+            f"a loss of {part} of the reflected wave leaves a factor of "
+            f"{factor}, and a passive line keeps between 0 and 1: a loss of "
+            f"1/4 keeps 3/4, a loss of 1 keeps nothing, and a line that gives "
+            f"more back than it receives is not stated here")
+    return factor
+
+
+def lossy_line(gamma: GaussQ, quarter_turns, lost=Fraction(0)) -> GaussQ:
+    """``Gamma`` at the input of a lossy line: the rotation, then the loss."""
+    return line_rotation(gamma, quarter_turns) * GaussQ(line_loss_factor(lost))
+
+
+def lossy_load(z: GaussQ, quarter_turns, lost=Fraction(0)) -> GaussQ:
+    """The normalized impedance a lossy line of ``quarter_turns`` presents."""
+    return z_of(lossy_line(gamma_of(z), quarter_turns, lost))
+
+
+def lossy_checks() -> List[Tuple[str, bool]]:
+    """The lossy line held to its definitions, its three refusals included."""
+    z = GaussQ.of(2)
+    g = gamma_of(z)
+    quarter_lost = Fraction(1, 4)
+    out: List[Tuple[str, bool]] = [
+        ("a loss of 0 is the lossless line",
+         lossy_line(g, 2, 0) == line_rotation(g, 2)),
+        ("a loss of 1 leaves no reflection at all",
+         lossy_line(g, 0, 1) == GaussQ.of(0)),
+        ("the loss scales |Gamma|^2 by the square of its factor",
+         lossy_line(g, 1, quarter_lost).norm2()
+         == Fraction(9, 16) * g.norm2()),
+        ("a half-wavelength lossy line repeats the phase and shrinks",
+         lossy_load(z, 4, quarter_lost) == GaussQ.of(Fraction(5, 3))),
+        ("a quarter-wavelength lossy line inverts and shrinks",
+         lossy_load(z, 2, Fraction(1, 2)) == GaussQ.of(Fraction(5, 7))),
+        ("the loss moves Gamma toward the centre",
+         lossy_line(g, 1, 0).norm2() > lossy_line(g, 1, quarter_lost).norm2()
+         > lossy_line(g, 1, Fraction(1, 2)).norm2() > 0),
+        ("a matched load stays matched at any loss",
+         all(lossy_line(GaussQ.of(0), k, quarter_lost) == GaussQ.of(0)
+             for k in range(4))),
+    ]
+    for name, lost, want in (
+            ("a loss that leaves a factor above 1 is refused",
+             Fraction(-1, 2), "LINE_LOSS_NOT_IN_RANGE"),
+            ("a loss above the whole wave is refused",
+             Fraction(3, 2), "LINE_LOSS_NOT_IN_RANGE"),
+            ("a float loss is refused before it is converted",
+             0.25, "LINE_NOT_EXACT")):
+        try:
+            lossy_line(g, 0, lost)
+        except LineRefusal as exc:
+            out.append((name, exc.reason == want))
+        else:
+            out.append((name, False))
+    return out
 
 
 # ---------------------------------------------------------------------------
@@ -459,9 +539,13 @@ def smith_report() -> Dict[str, object]:
         "L": [g * Fraction(1, 10 ** 9) for g in grid],
         "C": [g * Fraction(1, 10 ** 12) for g in grid]})
     line = line_checks()
+    lossy = lossy_checks()
     return {"checks": len(checks), "passed": sum(ok for _, ok in checks),
             "failed": [name for name, ok in checks if not ok],
             "line": {"checks": len(line),
                      "passed": sum(ok for _, ok in line),
-                     "failed": [name for name, ok in line if not ok]},
+                     "failed": [name for name, ok in line if not ok],
+                     "lossy": {"checks": len(lossy),
+                               "passed": sum(ok for _, ok in lossy),
+                               "failed": [n for n, ok in lossy if not ok]}},
             "match": match}

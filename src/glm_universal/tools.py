@@ -4353,6 +4353,11 @@ def _engineering(args) -> int:
     print(f"line in words     {line['correct']} of {line['questions']} "
           f"answered, {line['refused_by_name']} refused by name, "
           f"{line['wrong']} wrong")
+    lossy = s["line"]["lossy"]
+    ll = report["lossy_language"]
+    print(f"lossy line        {lossy['passed']}/{lossy['checks']} checks; "
+          f"declared set {ll['counts']} of {ll['questions']} "
+          f"(before: {ll['before']})")
     ph, pl = report["phasors"], report["phasor_language"]
     print(f"phasors           {ph['passed']}/{ph['checks']} checks")
     print(f"                  AC questions {pl['counts']} of "

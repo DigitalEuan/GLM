@@ -359,8 +359,10 @@ LOSSY_LINE: Tuple[EngQuestion, ...] = (
             "quarter turns"),
 )
 
-#: :data:`LOSSY_LINE` on its first run, frozen here after that run.
-LOSSY_FIRST_RUN: Optional[Dict[str, int]] = None
+#: :data:`LOSSY_LINE` on its first run, frozen here after that run: 7
+#: answered, 3 correct refusals, 0 wrong.
+LOSSY_FIRST_RUN: Dict[str, int] = {
+    "correct": 7, "wrong": 0, "refused": 0, "correct-refusal": 3}
 
 #: The same 10 questions on the surface as it stood **before** the loss could
 #: be read (commit ``c1e57264``), measured once and frozen: one answered (the

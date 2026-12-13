@@ -27,9 +27,9 @@ consumer can compare evidence without re-deriving what it means.
 Everything is recomputed on each call -- about two seconds -- so there is no
 cache to go stale.  Exact and float-free.
 
-*Last altered 13 December 2026 (Phase 237: the phasor producer -- its 17
-checks, and the declared AC-power set scored against the surface without the
-frame as well as with it. The review reuses ``_tally`` for that count.)*
+*Last altered 13 December 2026 (Phase 238: the declared lossy-line set scored
+the same way as the AC set, with its before-figure frozen.  Phase 237: the
+phasor producer and its AC set.)*
 """
 
 from __future__ import annotations
@@ -43,7 +43,7 @@ from ..evaluation import engineering_heldout as held
 
 __all__ = ["interference", "language_report", "engineering_report",
            "evidence_envelopes", "phasor_language_report",
-           "FACULTY_OF_FRAME"]
+           "lossy_language_report", "FACULTY_OF_FRAME"]
 
 #: D15: what a right answer from each frame is worth.
 FACULTY_OF_FRAME: Dict[str, str] = {
@@ -115,6 +115,19 @@ def phasor_language_report() -> Dict[str, object]:
             "first_run": held.PHASORS_FIRST_RUN}
 
 
+def lossy_language_report() -> Dict[str, object]:
+    """The declared lossy-line set, asked through the surface.
+
+    ``before`` is frozen in :data:`held.LOSSY_BEFORE`: the same questions were
+    measured on the surface as it stood before a loss could be read, and that
+    figure is a record of one run, not something this call can recompute.
+    """
+    tally = _tally(held.LOSSY_LINE)
+    return {"questions": len(held.LOSSY_LINE), "counts": tally["counts"],
+            "wrong": tally["wrong"], "before": dict(held.LOSSY_BEFORE),
+            "first_run": held.LOSSY_FIRST_RUN}
+
+
 def engineering_report() -> Dict[str, object]:
     ds = delta_sigma.delta_sigma_report()
     sr = smith.smith_report()
@@ -123,6 +136,7 @@ def engineering_report() -> Dict[str, object]:
         "wheels": wheels.wheels_report(),
         "smith": {"checks": sr["checks"], "passed": sr["passed"],
                   "failed": sr["failed"],
+                  "line": sr["line"],
                   "match": {k: str(v) for k, v in match.items()}},
         "analogy": analogy.analogy_report(),
         "delta_sigma": {"passed": ds["passed"],
@@ -135,6 +149,7 @@ def engineering_report() -> Dict[str, object]:
         "line_language": speak.line_surface(),
         "phasors": phasors.phasor_report(),
         "phasor_language": phasor_language_report(),
+        "lossy_language": lossy_language_report(),
     }
 
 

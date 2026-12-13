@@ -12,9 +12,9 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
-*Last altered 13 December 2026 (Phase 237: §13 — the phasor round taken, 17
-checks and 10 answered questions of 12; §12 amended on the phase example;
-§9's stated limit moved.  Phase 236: the line's words, §4.1.)*
+*Last altered 13 December 2026 (Phase 238: §4.2 — the lossy line, 10 checks
+and a declared set of 10 with 7 answered; :data:`LINE_REFUSALS` gains its third
+name.  Phase 237: §13, the phasor round.)*
 
 ---
 
@@ -170,6 +170,44 @@ a coverage set, not a held-out one: it was written with the frame. The 63
 preregistered questions are untouched and still score 53 correct, 10 correct
 refusals, 0 wrong; the frame reads none of the 374 questions the machine
 already answers.
+
+### 4.2 A lossy line (13 December 2026)
+
+A lossy line adds attenuation, and attenuation is a **real factor** on the
+reflection coefficient: `Gamma -> Gamma * (-j)^k * f`. The factor `f` is the
+part of `|Gamma|` the line *keeps* -- one minus the part it loses -- and it is
+taken as an exact fraction, so a loss of `1/4` leaves `3/4`.
+
+| asked | answered |
+|---|---|
+| *rotate reflection coefficient 1/3 by a half of a wavelength with a loss of 1/4* | `Gamma = 1/4` (the phase repeats, the magnitude shrinks) |
+| *… by a quarter of a wavelength with a loss of 1/4* | `Gamma = -1/4` (inverted and shrunk) |
+| *rotate the load 2 ohm by a half of a wavelength on a 50 ohm line with a loss of 1/4* | `z = 2/11`, `Z = 100/11 ohm` (from `z = 1/25`, `Gamma = -12/13`, `-9/13`) |
+| *… with a loss of 1* | `z = 1`, `Z = 50 ohm`: no reflection left, so the input looks like the reference |
+| *… with a loss of 3/2* | **refused**, `LINE_LOSS_NOT_IN_RANGE`: a factor of `-1/2` is not a passive line |
+| *… with a loss of 0.25* | **refused**, `LINE_NOT_EXACT`, before conversion (D7) |
+| *… by one third of a wavelength with a loss of 1/4* | **refused** first as `LINE_NOT_QUARTER_TURN`: the length is checked before the loss |
+
+`LINE_REFUSALS` now holds **three** names, and the third is this one.
+`smith.lossy_checks()` holds **10 of 10**: the lossless case at zero, the
+matched input at a loss of one, the square scaling of `|Gamma|^2`, the half-
+and quarter-wavelength values (`5/3` and `5/7` for `z = 2`), the move toward
+the centre, the matched load at every turn, and the three refusals by name.
+`smith_report()['line']['lossy']` carries the figure and `tools engineering`
+prints it.
+
+**The declared set.** `LOSSY_LINE`, 10 questions, committed alone in `5fd1d9da`
+before the words could read a loss: **7 answered, 3 correct refusals, 0
+wrong**. Before the clause existed, measured once and frozen in `LOSSY_BEFORE`,
+the same ten gave **1 answered, 6 refused, 3 unread** -- and the one that
+answered is the lossless control, which this round left where it was.
+`tests/test_engineering.py`: **67 passed**, 11 of them new.
+
+**Not claimed.** The loss is *given* as a fraction of the reflected wave; it is
+not derived from an attenuation `alpha` and a length, because `e^(-2 alpha l)`
+is not rational in general and the tree states no irrational exponent. A loss
+stated in nepers is therefore not read. The line stays ideal in every other
+way: one mode, no dispersion, no frequency dependence.
 
 ## 5. Electro-mechanical analogies
 
@@ -327,10 +365,11 @@ at both layers, and the rules that license the answers are proved.
   would let W2 separate *P*, *Q* and *S* instead of refusing.
 * The blind ranking of the record's candidate table, once the load model is
   supplied.
-* The lossless line's own surface is **taken** (Phase 236, §4.1): the `line`
-  frame answers 9 of its 12 questions and refuses 3 by name. What the line
-  still cannot do is a lossy line: attenuation is a real factor on `Gamma`,
-  and the tree has no place for it yet.
+* The line's own surface is **taken**: the `line` frame answers 9 of its 12
+  questions and refuses 3 by name (§4.1, Phase 236), and the lossy line is
+  taken too (§4.2, Phase 238) -- 10 checks, and 7 of 10 declared questions
+  answered with 3 correct refusals. What it still cannot do is state an
+  attenuation in nepers, because no irrational exponent is held here.
 * The next round is declared in §12: typed phasor operators, so the surface
   can reason with phase instead of refusing it.
 
@@ -445,6 +484,6 @@ line promised (`S = P + jQ`, `|S|^2 = P^2 + Q^2`) were **not written**: the
 Smith section of `EngineeringWheels.lean` is where they belong, the build is
 the owner's, and an unbuilt statement is worth less than a named gap.
 
-**Next.** The lossy line (§11), and the same typed operators over the other
-wheels — the apparent power of a mechanical drive, say — which needs a
-declared correspondence before it can be exact.
+**Next.** The same typed operators over the other wheels — the apparent power
+of a mechanical drive, say — which needs a declared correspondence before it
+can be exact; and the two Lean statements §12 promised, which are still owed.

@@ -187,6 +187,48 @@ as everything else: only the open phase is state.
 
 ---
 
+## Phase 238 — the lossy line, and the loss refused off [0, 1]
+
+**The line.** §11 of the engineering study named this as open: attenuation is
+a real factor on the reflection coefficient, and the tree had no place for it.
+The round reviewed the phasor round first.
+
+**The review.** `phasor_report` carried a power-triangle string and an
+impedance-route string that nothing read; the AC tally wrote `_tally`'s loop a
+second time; `_phase_of` accepted "in step", which no question says. All three
+went, and 56 tests passed on the simplification.
+
+**Declared, then run.** `evaluation/engineering_heldout.LOSSY_LINE` — 10
+questions with labels from transmission-line theory — was committed **alone**
+in `5fd1d9da`, and `LOSSY_BEFORE` froze what the surface answered first: **1
+answered, 6 refused, 3 unread**. The one that answered is the lossless control.
+
+**What was built.** `smith.lossy_line` applies the rotation and then the real
+factor the line keeps: `Gamma -> Gamma * (-j)^k * f`, where `f` is one minus
+the part lost, so a loss of `1/4` leaves `3/4`. `line_loss_factor` refuses a
+factor outside `[0, 1]` by name, `LINE_LOSS_NOT_IN_RANGE` — the third name in
+`LINE_REFUSALS`. The `line` frame reads *with a loss of <part> of the reflected
+wave*, splitting the clause before the length is read, so a bad length is
+still refused first. A loss of 1 leaves no reflection and the input looks like
+the reference: 2 ohm a half wavelength out on a 50 ohm line becomes 50 ohm.
+
+**Measured.** `smith.lossy_checks()`: **10 / 10** — the lossless case at zero,
+the match at a loss of one, the square scaling of `|Gamma|^2`, the half- and
+quarter-wavelength values (`5/3` and `5/7` for `z = 2`), the move toward the
+centre, the matched load at every turn, and three refusals by name. The
+declared set on its first run: **7 correct, 3 correct refusals, 0 wrong**. The
+lossless 12 stay **9 / 3 / 0**, the 63 stay **53 / 10 / 0**, and the frame
+reads none of the 374 questions the machine already answers.
+`tests/test_engineering.py`: **67 passed**, 11 of them new.
+
+**Not done.** No attenuation in nepers: `e^(-2 alpha l)` is not rational in
+general, and the tree holds no irrational exponent, so the loss is stated as a
+fraction of the reflected wave. No corpus check, census, pinned take or
+sign-off gate ran: they are held (§0 of `AGENTS.md`).
+
+**Recorded.** `studies/ENGINEERING_LANGUAGE_STUDY.md` §4.2, §11 and §13, the
+engineering row of [`SYSTEM.md`](SYSTEM.md), and [`WHITEBOARD.md`](WHITEBOARD.md).
+
 ## Phase 237 — AC power, exact, and the phase refused by name
 
 **The line.** §12 of the engineering study declared the round: typed phasor

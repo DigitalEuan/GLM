@@ -1,5 +1,35 @@
 # Whiteboard — the round in progress
 
+## No round in flight — the lossy line (13 December 2026)
+
+**The line.** Review the phasor round with fresh eyes, simplify what it does
+not need, then take the lossy line §11 names as open.
+
+**The review.** `phasor_report` carried two figures nothing read, the AC tally
+rewrote `_tally`'s loop, and `_phase_of` accepted "in step". All three went;
+56 tests passed.
+
+**Declared, then run.** The 10 lossy-line questions were committed alone in
+`5fd1d9da`; `LOSSY_BEFORE` froze the surface first (1 answered, 6 refused, 3
+unread — the one answered is the lossless control).
+
+**What was built.** `Gamma -> Gamma * (-j)^k * f`: a real factor after the
+rotation, taken as the part the line keeps, so a loss of `1/4` leaves `3/4`.
+A factor outside `[0, 1]` is refused `LINE_LOSS_NOT_IN_RANGE`, the third name
+in `LINE_REFUSALS`. 2 ohm a half wavelength out on a 50 ohm line is `2/11`
+with a loss of `1/4`, and exactly `1` -- 50 ohm -- with a loss of 1.
+
+**Measured.** `lossy_checks()` **10 / 10**; the declared set **7 correct, 3
+correct refusals, 0 wrong**; the lossless 12 still **9 / 3 / 0**; the 63 still
+**53 / 10 / 0**; `test_engineering.py` **67 passed**.
+
+**Not done.** No attenuation in nepers (no irrational exponent is held). No
+corpus check, census, pinned take or sign-off gate ran: they are held.
+
+Resume from `ENGINEERING_LANGUAGE_STUDY.md` §4.2.
+
+*Last altered 13 December 2026 (Phase 238).*
+
 ## No round in flight — AC power, exact (13 December 2026)
 
 **The line.** Review Phase 236 with fresh eyes, simplify what it does not need,

@@ -485,6 +485,39 @@ def _fraction_of(text: str, noun: str, not_exact: str) -> Fraction:
                   f"fraction such as 1/8, or a name such as an eighth")
 
 
+_LOSS_CLAUSE = re.compile(r" with a loss of (?P<lost>.+)$")
+
+
+def _loss_clause(t: str) -> Tuple[str, Fraction]:
+    """Split a trailing loss clause off; ``(the rest of the question, lost)``.
+
+    The clause is *with a loss of <part> [of the reflected wave]*, where the
+    part is the exact fraction the line takes out of ``|Gamma|``.  The range
+    is checked by :func:`smith.line_loss_factor`, which names its refusal.
+    """
+    m = _LOSS_CLAUSE.search(t)
+    if not m:
+        return t, Fraction(0)
+    phrase = re.sub(r"\s+of the (?:reflected wave|reflection coefficient)$", "",
+                    m.group("lost"))
+    return t[:m.start()].strip(), _fraction_of(phrase, "wave", "LINE_NOT_EXACT")
+
+
+def _loss_note(lost: Fraction) -> str:
+    """What the loss does, in words; only called once the loss is in range."""
+    if lost == 0:
+        return "lossless, so |Gamma| keeps its magnitude"
+    return (f"a loss of {lost} of the reflected wave, so |Gamma| is scaled by "
+            f"{Fraction(1) - lost}")
+
+
+def _line_step(turns: int, lost: Fraction) -> str:
+    """The rotation as one written step, with the loss only when there is one."""
+    if lost == 0:
+        return f"Gamma -> Gamma * (-j)^{turns}"
+    return f"Gamma -> Gamma * (-j)^{turns} * {Fraction(1) - lost}"
+
+
 def _turns(phrase: str) -> int:
     """The quarter turns a length adds, with ``smith``'s name on a refusal."""
     try:
@@ -512,15 +545,22 @@ def _grounded_unit(word: str, quantity: str) -> None:
 def frame_line(t: str) -> Optional[EngAnswer]:
     """*rotate this reflection coefficient by an eighth of a wavelength*.
 
-    The lossless line of :func:`smith.line_rotation`, in words.  A length is
-    read as a fraction of a wavelength (``1/8``, ``an eighth``, ``a quarter``)
-    and converted to quarter turns -- one wavelength is eight.  A length that
-    is not a whole number of quarter turns is refused with
-    ``LINE_NOT_QUARTER_TURN``, and the refusal names the exact count it would
-    need; a decimal is refused with ``LINE_NOT_EXACT`` before conversion.
+    The line of :func:`smith.line_rotation`, in words.  A length is read as a
+    fraction of a wavelength (``1/8``, ``an eighth``, ``a quarter``) and
+    converted to quarter turns -- one wavelength is eight.  A trailing *with a
+    loss of <part> of the reflected wave* makes the line lossy: the rotation
+    is followed by the real factor the line keeps, so *a loss of 1/4* leaves
+    3/4 of ``|Gamma|``.
 
-    *Last altered 13 December 2026 (Phase 236).*
+    Three refusals, by name: ``LINE_NOT_QUARTER_TURN`` for a length that is not
+    a whole number of quarter turns (the text names the count it would need),
+    ``LINE_NOT_EXACT`` for a decimal figure before any conversion, and
+    ``LINE_LOSS_NOT_IN_RANGE`` for a loss that leaves a factor outside
+    ``[0, 1]``.
+
+    *Last altered 13 December 2026 (Phase 238: the loss).*
     """
+    t, lost = _loss_clause(t)
     m = _LINE_TURNS.match(t)
     if m:
         turns = _turns(m.group("by"))
@@ -546,7 +586,10 @@ def frame_line(t: str) -> Optional[EngAnswer]:
             raise Refusal(f"{exc}: the load {load.render()} ohm on {z0} ohm "
                           f"has no finite reflection coefficient")
         turns = _turns(m.group("by"))
-        g2 = sm.line_rotation(g, turns)
+        try:
+            g2 = sm.lossy_line(g, turns, lost)
+        except sm.LineRefusal as exc:
+            raise Refusal(f"{exc.reason}: {exc}") from exc
         try:
             z2 = sm.z_of(g2)
         except ZeroDivisionError as exc:
@@ -557,30 +600,36 @@ def frame_line(t: str) -> Optional[EngAnswer]:
             "line",
             f"Z = {big.render()} ohm, z = {z2.render()}, Gamma = "
             f"{g2.render()}  (a line of {m.group('by')} turns the load by "
-            f"{turns} quarter turns; |Gamma|^2 = {g2.norm2()} at both "
-            f"planes)",
+            f"{turns} quarter turns, {_loss_note(lost)}; |Gamma|^2 = "
+            f"{g2.norm2()})",
             "derive",
             (f"z = Z/Z0 = {z.render()}",
              f"Gamma = (z - 1)/(z + 1) = {g.render()}",
-             f"Gamma -> Gamma * (-j)^{turns} = {g2.render()}",
+             f"{_line_step(turns, lost)} = {g2.render()}",
              f"z = (1 + Gamma)/(1 - Gamma) = {z2.render()}"),
             {"impedance": big.render(), "z": z2.render(),
              "gamma": g2.render(), "quarter_turns": str(turns),
+             "loss_factor": str(Fraction(1) - lost),
              "reflected_power": str(g2.norm2())})
     m = _LINE_GAMMA.match(t)
     if not m:
         return None
     gamma = _parse_complex(m.group(1))
     turns = _turns(m.group("by"))
-    g2 = sm.line_rotation(gamma, turns)
+    try:
+        g2 = sm.lossy_line(gamma, turns, lost)
+    except sm.LineRefusal as exc:
+        raise Refusal(f"{exc.reason}: {exc}") from exc
     return EngAnswer(
         "line",
         f"Gamma = {g2.render()}  (a line of {m.group('by')} turns it by "
-        f"{turns} quarter turns; |Gamma|^2 = {g2.norm2()}, kept)",
+        f"{turns} quarter turns, {_loss_note(lost)}; |Gamma|^2 = "
+        f"{g2.norm2()})",
         "derive",
         (f"Gamma = {gamma.render()}",
-         f"Gamma -> Gamma * (-j)^{turns} = {g2.render()}"),
+         f"{_line_step(turns, lost)} = {g2.render()}"),
         {"gamma": g2.render(), "quarter_turns": str(turns),
+         "loss_factor": str(Fraction(1) - lost),
          "reflected_power": str(g2.norm2())})
 
 
