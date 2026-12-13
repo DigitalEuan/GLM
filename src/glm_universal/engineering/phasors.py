@@ -53,6 +53,7 @@ __all__ = [
     "quarter_turns_of_cycles", "phasor", "conjugate", "magnitude_squared",
     "sum_phasors", "complex_power", "components", "apparent",
     "power_of_impedance", "other_convention", "checks", "phasor_report",
+    "cross_wheel_checks", "cross_wheel_report",
 ]
 
 #: The quarter turns one whole cycle of phase holds.
@@ -244,6 +245,45 @@ def _refusals_hold() -> List[Tuple[str, bool]]:
         else:
             out.append((name, False))
     return out
+
+
+def cross_wheel_checks() -> List[Tuple[str, bool]]:
+    """The same operators taken across wheel W5's ``(force, velocity)`` pair.
+
+    The operators are not new: the pair is the electrical one under the
+    force-voltage dictionary, so what licenses it is the *wheel* that states
+    ``power = force * velocity`` and the *dictionary* that carries that law to
+    ``power = voltage * current``.  The last check is the control: the other
+    dictionary puts force elsewhere, so the pair belongs to the named analogy.
+    """
+    from . import analogy, wheels
+    force_voltage = analogy.FORCE_VOLTAGE
+    return [
+        ("W5 derives power = force * velocity from its own axioms",
+         wheels.is_derivable("power = force * velocity",
+                             wheels.wheel_named("W5").axioms)),
+        ("force-voltage maps force to voltage and velocity to current",
+         analogy.counterpart("force", force_voltage, "to_electrical")
+         == "voltage"
+         and analogy.counterpart("velocity", force_voltage, "to_electrical")
+         == "current"),
+        ("force-voltage translates the power law exactly",
+         analogy.translate_equation("power = force * velocity",
+                                    force_voltage, "to_electrical")
+         == "power = voltage * current"),
+        ("the other dictionary puts the pair elsewhere, so the pair is the "
+         "named one",
+         analogy.counterpart("force", analogy.FORCE_CURRENT, "to_electrical")
+         == "current"),
+    ]
+
+
+def cross_wheel_report() -> Dict[str, object]:
+    """The four statements that carry the operators to another wheel."""
+    checks = cross_wheel_checks()
+    return {"checks": len(checks),
+            "passed": sum(1 for _, ok in checks if ok),
+            "failed": [name for name, ok in checks if not ok]}
 
 
 def phasor_report() -> Dict[str, object]:

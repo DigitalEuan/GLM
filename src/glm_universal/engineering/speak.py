@@ -52,7 +52,8 @@ caller can count it rather than read a sentence:
                 impedance of 2 + 2j ohm* -- exact complex power, `P`, `Q` and
                 `|S|`, with the phase stated in quarter turns of a cycle and
                 refused by name (``PHASE_NOT_QUARTER_TURN``,
-                ``PHASE_NOT_EXACT``) otherwise;
+                ``PHASE_NOT_EXACT``) otherwise; the same operators answer for
+                wheel W5's *10 newton force and 2 metre per second velocity*;
 ``analogy``     the counterpart of a quantity, or a whole formula translated,
                 under a *named* analogy -- unnamed and disagreeing is refused;
 ``resonance``   resonant angular frequency, quality factor and damping ratio
@@ -512,6 +513,11 @@ def _line_result(gamma: sm.GaussQ, turns: int, lost: Fraction
         raise Refusal(f"{exc.reason}: {exc}") from exc
 
 
+def _turns_phrase(turns: int) -> str:
+    """``1 quarter turn`` or ``2 quarter turns``: the count with its noun."""
+    return f"{turns} quarter turn{'s' if turns != 1 else ''}"
+
+
 def _loss_note(factor: Fraction) -> str:
     """What the loss does, in words; a factor of one is a lossless line."""
     if factor == 1:
@@ -574,7 +580,7 @@ def frame_line(t: str) -> Optional[EngAnswer]:
     if m:
         turns = _turns(m.group("by"))
         return EngAnswer(
-            "line", f"{turns} quarter turns  (one wavelength is "
+            "line", f"{_turns_phrase(turns)}  (one wavelength is "
                     f"{sm.QUARTER_TURNS_PER_WAVELENGTH} quarter turns)",
             "derive", (f"{m.group('by')} x "
                        f"{sm.QUARTER_TURNS_PER_WAVELENGTH} = {turns}",),
@@ -606,7 +612,7 @@ def frame_line(t: str) -> Optional[EngAnswer]:
             "line",
             f"Z = {big.render()} ohm, z = {z2.render()}, Gamma = "
             f"{g2.render()}  (a line of {m.group('by')} turns the load by "
-            f"{turns} quarter turns, {_loss_note(factor)}; |Gamma|^2 = "
+            f"{_turns_phrase(turns)}, {_loss_note(factor)}; |Gamma|^2 = "
             f"{g2.norm2()})",
             "derive",
             (f"z = Z/Z0 = {z.render()}",
@@ -626,7 +632,7 @@ def frame_line(t: str) -> Optional[EngAnswer]:
     return EngAnswer(
         "line",
         f"Gamma = {g2.render()}  (a line of {m.group('by')} turns it by "
-        f"{turns} quarter turns, {_loss_note(factor)}; |Gamma|^2 = "
+        f"{_turns_phrase(turns)}, {_loss_note(factor)}; |Gamma|^2 = "
         f"{g2.norm2()})",
         "derive",
         (f"Gamma = {gamma.render()}",
@@ -708,6 +714,11 @@ _PHASOR_MAG = re.compile(
     rf"(?P<v>{_NUM}) (?P<vunit>volts?|v) rms and (?P<i>{_NUM}) "
     rf"(?P<iunit>amps?|a) rms (?P<phase>.+)$")
 
+_PHASOR_MECH = re.compile(
+    rf"^what is the (?P<what>active|reactive|apparent|complex) power of "
+    rf"a (?P<f>{_NUM}) newton force and a (?P<v>{_NUM}) "
+    rf"(?:metres? per second|m/s) velocity (?P<phase>.+)$")
+
 
 def _phase_of(phrase: str) -> int:
     """The quarter turns a phase phrase states: ``+`` lagging, ``-`` leading.
@@ -756,6 +767,31 @@ def _power_answer(what: str, s: sm.GaussQ, basis: str) -> EngAnswer:
          "reactive_power": f"{q}", "apparent_power": shown})
 
 
+def _mech_answer(what: str, s: sm.GaussQ, basis: str) -> EngAnswer:
+    """A mechanical pair's power, in the words mechanics has for it.
+
+    The components are the electrical ones -- the operators are the same -- but
+    the quadrature part is named in watt and not in volt-ampere reactive,
+    because mechanics holds no such quantity; the analogy is a correspondence
+    of laws, not a renaming of units.
+    """
+    p, q = ph.components(s)
+    _mag, shown = ph.apparent(s)
+    parts = {"complex": f"S = {s.render()} W", "active": f"P = {p} W",
+             "reactive": f"the quadrature part = {q} W",
+             "apparent": f"the magnitude = {shown} W"}
+    others = ", ".join(v for k, v in parts.items() if k != what)
+    return EngAnswer(
+        "phasor",
+        f"{parts[what]}  ({basis}; {others}; the same operators as the "
+        f"electrical pair, under the force-voltage analogy)",
+        "derive",
+        (basis, f"S = F v* = {s.render()} W",
+         f"P = {p} W, quadrature = {q} W", f"|S| = {shown} W"),
+        {"complex_power": s.render(), "active_power": f"{p}",
+         "reactive_power": f"{q}", "apparent_power": shown})
+
+
 def frame_phasor(t: str) -> Optional[EngAnswer]:
     """*what is the active power of 10 volts rms across an impedance of 2 + 2j
     ohm* -- exact AC power, by an impedance or by a stated phase.
@@ -766,7 +802,12 @@ def frame_phasor(t: str) -> Optional[EngAnswer]:
     ``Q`` the reactive power in var, and ``|S|`` the apparent power in VA --
     exact where it is rational and a closed radical otherwise.
 
-    *Last altered 13 December 2026 (Phase 237).*
+    The same operators answer for wheel W5's mechanical pair: *a 10 newton
+    force and a 2 metre per second velocity* at the same phase gives the same
+    components, worded in watt, because the force-voltage analogy carries one
+    pair to the other.
+
+    *Last altered 13 December 2026 (Phase 239: the mechanical pair.)*
     """
     m = _PHASOR_LOAD.match(t)
     if m:
@@ -782,6 +823,17 @@ def frame_phasor(t: str) -> Optional[EngAnswer]:
             raise Refusal(f"{exc}: no power reaches a zero impedance")
         return _power_answer(m.group("what"), s,
                              f"V = {v} V rms across Z = {z.render()} ohm")
+    m = _PHASOR_MECH.match(t)
+    if m:
+        force, velocity = _frac(m.group("f")), _frac(m.group("v"))
+        if force < 0 or velocity < 0:
+            raise Refusal("a magnitude is not negative")
+        turns = _phase_of(m.group("phase"))
+        s = ph.complex_power(ph.phasor(force, 0), ph.phasor(velocity, -turns))
+        return _mech_answer(
+            m.group("what"), s,
+            f"F = {force} N, v = {velocity} m/s, {_turns_phrase(turns)} "
+            f"{'leading' if turns < 0 else 'lagging'}")
     m = _PHASOR_MAG.match(t)
     if not m:
         return None
@@ -794,7 +846,7 @@ def frame_phasor(t: str) -> Optional[EngAnswer]:
     s = ph.complex_power(ph.phasor(v, 0), ph.phasor(i, -turns))
     return _power_answer(
         m.group("what"), s,
-        f"V = {v} V rms, I = {i} A rms {turns} quarter turns "
+        f"V = {v} V rms, I = {i} A rms {_turns_phrase(turns)} "
         f"{'leading' if turns < 0 else 'lagging'} the voltage")
 
 

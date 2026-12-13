@@ -53,6 +53,13 @@ marks:
   - P5
   - P6
   - P7
+  - M1
+  - M2
+  - M3
+  - M4
+  - M5
+  - M6
+  - M7
   met: []
   missed: []
 perturbations: []
@@ -97,6 +104,10 @@ sections:
   heading: 12. The next round, declared (13 December 2026)
 - anchor: 13-ac-power-exact-the-round-taken-13-december-2026
   heading: 13. AC power, exact — the round taken (13 December 2026)
+- anchor: 14-the-same-operators-across-another-wheel-declared-13-december-2026
+  heading: 14. The same operators across another wheel, declared (13 December 2026)
+- anchor: 15-the-typed-operators-across-w5-taken-13-december-2026
+  heading: 15. The typed operators across W5, taken (13 December 2026)
 status: closed
 successors: []
 superseded_by: ''

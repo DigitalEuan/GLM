@@ -1,5 +1,36 @@
 # Whiteboard — the round in progress
 
+## No round in flight — the typed operators across another wheel (13 December 2026)
+
+**The line.** Review the lossy line with fresh eyes, simplify what it does not
+need, then take the open part §11 names: the same typed phasor operators
+across another wheel, with the marks declared before measuring.
+
+**The review.** The kept factor was worked out in three places and both frame
+arms carried the same four-line try; `_line_result` now returns the rotated
+`Gamma` and the factor together. 67 tests passed.
+
+**Declared, then run.** §14 fixed seven marks and two controls; the 10
+mechanical questions were committed alone in `81f5ac40`.
+
+**What was built.** No new algebra. Four statements carry wheel W5's
+`(force, velocity)` pair — the wheel derives its law, the force-voltage
+dictionary maps force to voltage and velocity to current, translates the law
+exactly, and the force-current dictionary would put the pair elsewhere. One
+arm of the `phasor` frame answers *active power of a 10 newton force and a 2
+metre per second velocity at a quarter of a cycle lagging*.
+
+**Measured.** **4 / 4** statements; the declared set **7 correct, 3 correct
+refusals, 0 wrong**; all seven marks met; the 63, the line, the lossy set and
+the AC set unchanged; `test_engineering.py` **75 passed**.
+
+**Not done.** The rotational pair of W4 has no words yet. No corpus check,
+census, pinned take or sign-off gate ran: they are held.
+
+Resume from `ENGINEERING_LANGUAGE_STUDY.md` §15.
+
+*Last altered 13 December 2026 (Phase 239).*
+
 ## No round in flight — the lossy line (13 December 2026)
 
 **The line.** Review the phasor round with fresh eyes, simplify what it does

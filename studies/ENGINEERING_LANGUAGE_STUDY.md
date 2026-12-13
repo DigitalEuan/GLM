@@ -12,9 +12,9 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
-*Last altered 13 December 2026 (Phase 239: §14 declared — the typed phasor
-operators taken across the mechanical wheel W5, seven marks fixed before
-measuring.  Phase 238: §4.2, the lossy line.)*
+*Last altered 13 December 2026 (Phase 239: §14 declared and §15 taken — the
+typed phasor operators across the mechanical wheel W5, 4 statements and 7 of 10
+declared questions answered, all seven marks met.  Phase 238: §4.2.)*
 
 ---
 
@@ -370,8 +370,10 @@ at both layers, and the rules that license the answers are proved.
   taken too (§4.2, Phase 238) -- 10 checks, and 7 of 10 declared questions
   answered with 3 correct refusals. What it still cannot do is state an
   attenuation in nepers, because no irrational exponent is held here.
-* The next round is declared in §12: typed phasor operators, so the surface
-  can reason with phase instead of refusing it.
+* The typed phasor operators are taken (§13), and across wheel W5 too (§15):
+  the same functions answer for `(force, velocity)`, and 4 statements plus 10
+declared questions show it. The rotational pair of W4 is the next obvious one.
+* The two Lean statements §12 promised are still owed.
 
 ## 12. The next round, declared (13 December 2026)
 
@@ -529,3 +531,58 @@ way it prices a circuit.
 **Cost.** One check list and one arm of an existing frame, one test class, one
 section here, one phase of `MASTER_PLAN.md`. No corpus check, census, pinned
 take or sign-off gate is needed, so the owner's hold is not touched.
+
+## 15. The typed operators across W5, taken (13 December 2026)
+
+**What was built.** No new algebra at all. `phasors.cross_wheel_checks()` holds
+the four statements that license the pair — the wheel states the law, the
+dictionary carries it, and the other dictionary would put the pair elsewhere —
+and the `phasor` frame gained one arm that reads *what is the active power of a
+10 newton force and a 2 metre per second velocity at a quarter of a cycle
+lagging*. The quadrature part is worded in watt and is not named in
+volt-ampere reactive.
+
+| asked | answered |
+|---|---|
+| *10 N and 2 m/s in phase* | `P = 20 W` |
+| *… at a quarter of a cycle lagging* | `the quadrature part = 20 W`, `P = 0 W` |
+| *… at a quarter of a cycle leading* | `the quadrature part = -20 W` |
+| *… at a half of a cycle lagging* | `P = -20 W`: the drive gives power back |
+| *the complex power of 10 N and 2 m/s a quarter of a cycle lagging* | `S = 20j W` |
+| *3 N and 4 m/s in phase* | `P = 12 W` |
+| *… at an eighth of a cycle lagging* | **refused** `PHASE_NOT_QUARTER_TURN` |
+| *… at 0.25 of a cycle lagging* | **refused** `PHASE_NOT_EXACT` |
+| *… a quarter of a cycle out of phase* | **refused** ambiguous: the sign of the quadrature part follows the direction |
+
+**Measured.** `phasors.cross_wheel_report()`: **4 / 4** statements. The
+declared set (`CROSS_WHEEL`, 10 questions, committed alone in `81f5ac40` before
+the frame read a mechanical pair) scores on its first run **7 correct, 3
+correct refusals, 0 wrong**. `tests/test_engineering.py`: **75 passed**, 8 of
+them new. Nothing else moved: the 63 stay 53 / 10 / 0, the line 9 / 3 / 0, the
+lossy set 7 / 3 / 0, the AC set 10 / 2 / 0, and the frame reads none of the 374
+questions the machine already answers.
+
+**The marks, one by one.**
+
+| mark | verdict | what was seen |
+|---|---|---|
+| M1 domain-free operators | **met** | the same `complex_power`, `components` and `apparent`; 4 / 4 statements |
+| M2 the wheel agrees at zero phase | **met** | 10 N and 2 m/s in step give `P = 20 W` with no quadrature part; W5 derives its law |
+| M3 the analogy carries the pair | **met** | force ↦ voltage, velocity ↦ current; the law translates to `power = voltage * current` |
+| M4 domain-free refusals | **met** | both names, and the ambiguous phase, on the mechanical pair |
+| M5 nothing else moves | **met** | 63, line, lossy and AC figures unchanged; 0 of 374 read |
+| M6 declared, then run | **met** | `81f5ac40` is the declaration; this is the first run |
+| M7 exactness holds | **met** | every component a `Fraction`; a zero quadrature part prints `0` |
+
+**The controls.** The zero-phase control came out as the wheel's own law, which
+is what M2 asked: the operator adds the phase, not the power. The second
+control holds too — the force-current dictionary sends force to current, so the
+pair is the *named* analogy's and not a property of the names.
+
+**Not claimed.** The mechanical quadrature part is a **correspondence**, not a
+named physical quantity: the tree does not say that a drive stores something
+called reactive power. The rotational pair `(torque, angular_velocity)` of W4
+obeys the same arithmetic and is **not** read: the frame has no words for it
+yet. The units are words only — newton, metre per second, watt — and no
+dimension algebra is run across the pair. And the seven marks are this round's
+own, so they weigh less than the 63 of §7.

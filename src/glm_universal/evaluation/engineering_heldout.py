@@ -413,8 +413,10 @@ CROSS_WHEEL: Tuple[EngQuestion, ...] = (
             "follows it"),
 )
 
-#: :data:`CROSS_WHEEL` on its first run, frozen here after that run.
-CROSS_WHEEL_FIRST_RUN: Optional[Dict[str, int]] = None
+#: :data:`CROSS_WHEEL` on its first run, frozen here after that run: 7
+#: answered, 3 correct refusals, 0 wrong.
+CROSS_WHEEL_FIRST_RUN: Dict[str, int] = {
+    "correct": 7, "wrong": 0, "refused": 0, "correct-refusal": 3}
 
 ALL_SETS: Dict[str, Tuple[EngQuestion, ...]] = {
     "wheels": WHEELS, "checks": CHECKS, "smith": SMITH, "analogy": ANALOGY,

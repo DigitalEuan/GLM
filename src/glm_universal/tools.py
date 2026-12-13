@@ -15,6 +15,8 @@ here, one module above the core, next to :mod:`glm_universal.figures`.
     PYTHONPATH=src python3 -m glm_universal.tools directives
     PYTHONPATH=src python3 -m glm_universal.tools signoff
 
+*Last altered 13 December 2026 (Phase 239: ``engineering`` prints the four statements that carry the typed operators to wheel W5, and the mechanical set).*
+
 *Last altered 13 December 2026 (Phase 237: ``engineering`` prints the phasor checks and the declared AC-power set, before the frame and after it).*
 
 *Last altered 13 December 2026 (Phase 236: ``engineering`` prints the lossless line's words -- its question set answered, refused by name, and wrong).*
@@ -4362,6 +4364,9 @@ def _engineering(args) -> int:
     print(f"phasors           {ph['passed']}/{ph['checks']} checks")
     print(f"                  AC questions {pl['counts']} of "
           f"{pl['questions']} (before the frame: {pl['before']})")
+    cw, cl = report["cross_wheel"], report["cross_wheel_language"]
+    print(f"cross wheel       {cw['passed']}/{cw['checks']} statements; "
+          f"mechanical set {cl['counts']} of {cl['questions']}")
     return 0
 
 

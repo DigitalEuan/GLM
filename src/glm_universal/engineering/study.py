@@ -27,9 +27,9 @@ consumer can compare evidence without re-deriving what it means.
 Everything is recomputed on each call -- about two seconds -- so there is no
 cache to go stale.  Exact and float-free.
 
-*Last altered 13 December 2026 (Phase 238: the declared lossy-line set scored
-the same way as the AC set, with its before-figure frozen.  Phase 237: the
-phasor producer and its AC set.)*
+*Last altered 13 December 2026 (Phase 239: the cross-wheel producer -- the four
+statements that carry the typed operators to wheel W5 -- and the declared
+mechanical set scored through the same frame.  Phase 238: the lossy line.)*
 """
 
 from __future__ import annotations
@@ -43,7 +43,8 @@ from ..evaluation import engineering_heldout as held
 
 __all__ = ["interference", "language_report", "engineering_report",
            "evidence_envelopes", "phasor_language_report",
-           "lossy_language_report", "FACULTY_OF_FRAME"]
+           "lossy_language_report", "cross_wheel_language_report",
+           "FACULTY_OF_FRAME"]
 
 #: D15: what a right answer from each frame is worth.
 FACULTY_OF_FRAME: Dict[str, str] = {
@@ -115,6 +116,14 @@ def phasor_language_report() -> Dict[str, object]:
             "first_run": held.PHASORS_FIRST_RUN}
 
 
+def cross_wheel_language_report() -> Dict[str, object]:
+    """The declared mechanical set, asked through the same ``phasor`` frame."""
+    tally = _tally(held.CROSS_WHEEL)
+    return {"questions": len(held.CROSS_WHEEL), "counts": tally["counts"],
+            "wrong": tally["wrong"],
+            "first_run": held.CROSS_WHEEL_FIRST_RUN}
+
+
 def lossy_language_report() -> Dict[str, object]:
     """The declared lossy-line set, asked through the surface.
 
@@ -150,6 +159,8 @@ def engineering_report() -> Dict[str, object]:
         "phasors": phasors.phasor_report(),
         "phasor_language": phasor_language_report(),
         "lossy_language": lossy_language_report(),
+        "cross_wheel": phasors.cross_wheel_report(),
+        "cross_wheel_language": cross_wheel_language_report(),
     }
 
 

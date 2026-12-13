@@ -369,6 +369,71 @@ class TestPhasors(unittest.TestCase):
         self.assertEqual(r["phasor_language"]["counts"]["wrong"], 0)
 
 
+class TestCrossWheel(unittest.TestCase):
+    """The same typed operators on wheel W5's (force, velocity) pair.
+
+    *Last altered 13 December 2026 (Phase 239).*
+    """
+
+    def test_four_statements_carry_the_pair(self):
+        r = phasors.cross_wheel_report()
+        self.assertEqual(r["checks"], 4)
+        self.assertEqual(r["failed"], [])
+
+    def test_the_wheel_derives_its_own_power_law(self):
+        self.assertTrue(wheels.is_derivable(
+            "power = force * velocity", wheels.wheel_named("W5").axioms))
+
+    def test_in_phase_is_the_wheels_own_answer(self):
+        verdict, got, _ = speak.answer(
+            "what is the active power of a 10 newton force and a 2 metre per "
+            "second velocity in phase")
+        self.assertEqual(verdict, "answered")
+        self.assertEqual(dict(got.values)["active_power"], "20")
+        self.assertEqual(dict(got.values)["reactive_power"], "0")
+
+    def test_a_quarter_cycle_is_all_quadrature(self):
+        verdict, got, _ = speak.answer(
+            "what is the reactive power of a 10 newton force and a 2 metre "
+            "per second velocity at a quarter of a cycle lagging")
+        self.assertEqual(verdict, "answered")
+        self.assertEqual(dict(got.values)["reactive_power"], "20")
+        self.assertEqual(dict(got.values)["active_power"], "0")
+
+    def test_the_phase_refusals_are_domain_free(self):
+        for question, name in (
+                ("what is the active power of a 10 newton force and a 2 metre "
+                 "per second velocity at an eighth of a cycle lagging",
+                 "PHASE_NOT_QUARTER_TURN"),
+                ("what is the active power of a 10 newton force and a 2 metre "
+                 "per second velocity at 0.25 of a cycle lagging",
+                 "PHASE_NOT_EXACT")):
+            verdict, _, reason = speak.answer(question)
+            self.assertEqual(verdict, "refused")
+            self.assertTrue(reason.startswith(name), reason)
+
+    def test_a_phase_with_no_direction_is_ambiguous(self):
+        verdict, _, reason = speak.answer(
+            "what is the active power of a 10 newton force and a 2 metre per "
+            "second velocity a quarter of a cycle out of phase")
+        self.assertEqual(verdict, "refused")
+        self.assertIn("ambiguous", reason)
+
+    def test_the_declared_set_scores_with_no_wrong(self):
+        r = study.cross_wheel_language_report()
+        self.assertEqual(r["counts"], {"correct": 7, "wrong": 0,
+                                       "refused": 0, "correct-refusal": 3})
+        self.assertEqual(r["wrong"], [])
+
+    def test_nothing_else_moves(self):
+        self.assertEqual(study.interference()["read"], [])
+        rep = study.engineering_report()
+        self.assertEqual(rep["language"]["total"]["wrong"], 0)
+        self.assertEqual(rep["line_language"]["wrong"], 0)
+        self.assertEqual(rep["lossy_language"]["counts"]["wrong"], 0)
+        self.assertEqual(rep["phasor_language"]["counts"]["wrong"], 0)
+
+
 class TestAnalogy(unittest.TestCase):
 
     def test_force_voltage_preserves_every_law(self):

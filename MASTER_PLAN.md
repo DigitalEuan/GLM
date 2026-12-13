@@ -187,6 +187,48 @@ as everything else: only the open phase is state.
 
 ---
 
+## Phase 239 — the typed operators across another wheel
+
+**The line.** §11 named the next open part: the same typed phasor operators
+across another wheel, with its marks declared before measuring. The round
+reviewed the lossy line first.
+
+**The review.** The factor `1 - lost` was worked out in three places — the
+note, the written step and the values — and both frame arms carried the same
+four-line try. `_line_result` now returns the rotated `Gamma` and the factor
+together, and both words take the factor. 67 tests passed on the simplification.
+
+**Declared, then run.** §14 fixed **seven marks and two controls** before
+anything was measured, and `evaluation/engineering_heldout.CROSS_WHEEL` — 10
+mechanical questions — was committed **alone** in `81f5ac40`.
+
+**What was built.** No new algebra. `phasors.cross_wheel_checks()` holds the
+four statements that carry the pair: wheel W5 derives `power = force *
+velocity` from its own axioms; the force-voltage dictionary sends force to
+voltage and velocity to current; it translates the power law exactly; and the
+force-current dictionary sends force to current, so the pair belongs to the
+named analogy and not to the names. One arm of the `phasor` frame reads
+*what is the active power of a 10 newton force and a 2 metre per second
+velocity at a quarter of a cycle lagging*, and words the quadrature part in
+watt — mechanics holds no volt-ampere reactive.
+
+**Measured.** **4 / 4** statements. The declared set on its first run: **7
+correct, 3 correct refusals, 0 wrong**. All seven marks met: in step, 10 N and
+2 m/s give `P = 20 W` with no quadrature part, which is the wheel's own law;
+a quarter cycle later the quadrature part is `20 W` and the active part `0`; a
+half cycle gives `P = -20 W`. The refusals are the same three names. Nothing
+else moved: the 63 stay 53 / 10 / 0, the line 9 / 3 / 0, the lossy set 7 / 3 /
+0, the AC set 10 / 2 / 0. `tests/test_engineering.py`: **75 passed**, 8 new.
+
+**Not done.** The rotational pair `(torque, angular_velocity)` of W4 obeys the
+same arithmetic and has no words yet; the mechanical quadrature part is a
+correspondence and not a named physical quantity, and the study says so. No
+corpus check, census, pinned take or sign-off gate ran: they are held (§0 of
+`AGENTS.md`).
+
+**Recorded.** `studies/ENGINEERING_LANGUAGE_STUDY.md` §§14–15, the engineering
+row of [`SYSTEM.md`](SYSTEM.md), and [`WHITEBOARD.md`](WHITEBOARD.md).
+
 ## Phase 238 — the lossy line, and the loss refused off [0, 1]
 
 **The line.** §11 of the engineering study named this as open: attenuation is
