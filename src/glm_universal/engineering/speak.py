@@ -78,21 +78,17 @@ from . import union as un
 from . import wheels as wh
 
 __all__ = ["EngAnswer", "Refusal", "FRAMES", "answer", "ask_engineering",
-           "UNIT_QUANTITY", "LENGTH_WORDS", "LINE_QUESTIONS", "line_surface"]
+           "UNIT_QUANTITY", "FRACTION_WORDS", "LINE_QUESTIONS",
+           "line_surface"]
 
 
 class Refusal(ValueError):
     """A frame read the question and declines to answer it, with a reason.
 
-    ``reason`` is the declared name of the refusal when the frame carries one
-    from the module it read (``smith.LINE_REFUSALS``); a plain refusal leaves
-    it empty.  The name is also the first word of the message, so the text of
-    a refusal says which one it is.
+    A refusal taken from a module's own named refusals (``smith.LINE_REFUSALS``)
+    puts that name first in the message, so the text says which one it is and a
+    caller can count it without a second field.
     """
-
-    def __init__(self, message: str, reason: str = "") -> None:
-        super().__init__(message)
-        self.reason = reason
 
 
 @dataclass(frozen=True)
@@ -342,14 +338,7 @@ def _reference(t: str) -> Optional[Fraction]:
                   rf"system)", t)
     if not m:
         return None
-    unit = m.group(2)
-    if unit not in UNIT_QUANTITY:
-        raise Refusal(f"the reference unit {unit!r} is not one the RF frame "
-                      f"grounds")
-    if not _same_dimension(UNIT_QUANTITY[unit], "impedance"):
-        raise Refusal(f"a {unit} reference measures {UNIT_QUANTITY[unit]}, "
-                      f"not impedance: Z and Z0 must share a dimension before "
-                      f"z = Z/Z0 means anything")
+    _grounded_unit(m.group(2), "impedance")
     z0 = _frac(m.group(1))
     if z0 <= 0:
         raise Refusal("the reference impedance must be positive; a zero or "
@@ -363,13 +352,7 @@ def _load(t: str) -> Optional[sm.GaussQ]:
     m = re.search(rf"{_CPLX} (\w+) load", t)
     if not m:
         return None
-    unit = m.group(2)
-    if unit not in UNIT_QUANTITY:
-        raise Refusal(f"the load unit {unit!r} is not one the RF frame "
-                      f"grounds")
-    if not _same_dimension(UNIT_QUANTITY[unit], "impedance"):
-        raise Refusal(f"a {unit} load measures {UNIT_QUANTITY[unit]}, not "
-                      f"impedance")
+    _grounded_unit(m.group(2), "impedance")
     return _parse_complex(m.group(1))
 
 
@@ -441,18 +424,19 @@ def frame_smith(t: str) -> Optional[EngAnswer]:
 # frame: the lossless line
 # ---------------------------------------------------------------------------
 
-#: The length words the line reads, as exact fractions of a wavelength.
-LENGTH_WORDS: Mapping[str, Fraction] = {
-    "eighth": Fraction(1, 8), "sixteenth": Fraction(1, 16),
-    "twelfth": Fraction(1, 12), "sixth": Fraction(1, 6),
+#: The fraction words a length or a phase may be written in -- one table, so
+#: the wavelength and the cycle read the same vocabulary.
+FRACTION_WORDS: Mapping[str, Fraction] = {
+    "eighth": Fraction(1, 8), "sixth": Fraction(1, 6),
     "quarter": Fraction(1, 4), "third": Fraction(1, 3),
-    "half": Fraction(1, 2), "whole": Fraction(1), "wavelength": Fraction(1),
+    "half": Fraction(1, 2), "whole": Fraction(1),
+    "wavelength": Fraction(1), "cycle": Fraction(1),
 }
 
-_LENGTH_WORD = re.compile(
+_FRACTION_WORD = re.compile(
     r"^(?:(?:an?|one|the)\s+)?"
-    r"(?P<word>eighth|sixteenth|twelfth|sixth|quarter|third|half|whole|"
-    r"wavelength)(?:\s+(?:of\s+a\s+|a\s+)?wavelengths?)?$")
+    r"(?P<word>eighth|sixth|quarter|third|half|whole|wavelength|cycle)"
+    r"(?:\s+(?:of\s+a\s+|a\s+)?(?:wavelengths?|cycles?))?$")
 
 _LINE_GAMMA = re.compile(
     rf"^rotate (?:the )?(?:reflection coefficient|gamma) {_CPLX} "
@@ -466,49 +450,49 @@ _LINE_TURNS = re.compile(
     r"^how many quarter turns (?:are|is) (?:in|there in) (?P<by>.+)$")
 
 
-def _wavelengths(text: str) -> Fraction:
-    """A length in wavelengths, exact, or a refusal that says what to write.
+def _fraction_of(text: str, noun: str, not_exact: str) -> Fraction:
+    """An exact fraction of ``noun`` (a wavelength, a cycle), or a refusal.
 
     The words carry a fraction (``1/8``), an integer, or one of
-    :data:`LENGTH_WORDS`.  A decimal is refused by name before it is
-    converted: a float-like length is not a length this tree states (D7).
+    :data:`FRACTION_WORDS`.  A decimal is refused as ``not_exact`` before it is
+    converted: a float-like figure is not one this tree states (D7).
     """
     piece = re.sub(r"\s+", " ", text.strip())
     if re.search(r"\d\.\d", piece):
         raise Refusal(
-            f"LINE_NOT_EXACT: {piece!r} is a decimal length, and the line "
-            f"reads exact lengths only -- write 1/8, or an eighth",
-            "LINE_NOT_EXACT")
-    m = _LENGTH_WORD.match(piece)
+            f"{not_exact}: {piece!r} is a decimal, and the surface reads "
+            f"exact values only -- write 1/8, or an eighth")
+    m = _FRACTION_WORD.match(piece)
     if m:
-        return LENGTH_WORDS[m.group("word")]
-    plain = re.sub(r"\s+(?:of\s+a\s+|a\s+)?wavelengths?$", "",
+        return FRACTION_WORDS[m.group("word")]
+    plain = re.sub(rf"\s+(?:of\s+a\s+|a\s+)?(?:{noun}s?)$", "",
                    piece).strip()
     m = re.fullmatch(r"(\d+)/(\d+)", plain)
     if m and int(m.group(2)) != 0:
         return Fraction(int(m.group(1)), int(m.group(2)))
     if re.fullmatch(r"\d+", plain):
         return Fraction(int(plain))
-    raise Refusal(f"cannot read {piece!r} as a length in wavelengths; give a "
+    raise Refusal(f"cannot read {piece!r} as a fraction of a {noun}; give a "
                   f"fraction such as 1/8, or a name such as an eighth")
 
 
 def _turns(phrase: str) -> int:
     """The quarter turns a length adds, with ``smith``'s name on a refusal."""
     try:
-        return sm.quarter_turns_of_wavelengths(_wavelengths(phrase))
+        return sm.quarter_turns_of_wavelengths(
+            _fraction_of(phrase, "wavelength", "LINE_NOT_EXACT"))
     except sm.LineRefusal as exc:
-        raise Refusal(f"{exc.reason}: {exc}", exc.reason) from exc
+        raise Refusal(f"{exc.reason}: {exc}") from exc
 
 
-def _check_impedance_unit(word: str) -> None:
-    """Refuse ``word`` unless it is a unit the register reads as impedance."""
+def _grounded_unit(word: str, quantity: str) -> None:
+    """Refuse ``word`` unless the register reads it as ``quantity``."""
     if word not in UNIT_QUANTITY:
         raise Refusal(f"the unit {word!r} is not one the RF frame grounds")
-    if not _same_dimension(UNIT_QUANTITY[word], "impedance"):
+    if not _same_dimension(UNIT_QUANTITY[word], quantity):
         raise Refusal(f"a {word} measures {UNIT_QUANTITY[word]}, not "
-                      f"impedance: Z and Z0 must share a dimension before "
-                      f"z = Z/Z0 means anything")
+                      f"{quantity}: the two must share a dimension before "
+                      f"they can be put together")
 
 
 def frame_line(t: str) -> Optional[EngAnswer]:
@@ -534,8 +518,8 @@ def frame_line(t: str) -> Optional[EngAnswer]:
             {"quarter_turns": str(turns)})
     m = _LINE_LOAD.match(t)
     if m:
-        _check_impedance_unit(m.group("unit"))
-        _check_impedance_unit(m.group("z0unit"))
+        _grounded_unit(m.group("unit"), "impedance")
+        _grounded_unit(m.group("z0unit"), "impedance")
         load = _parse_complex(m.group(1))
         z0 = _frac(m.group("z0"))
         if z0 <= 0:
