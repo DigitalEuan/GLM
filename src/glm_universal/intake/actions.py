@@ -1,6 +1,9 @@
 """``glm_universal.intake.actions`` -- what the intake commands do.
 
 *Created 31 October 2026 (repository check; directive D22).*
+*Last altered 13 December 2026 (the `hidden_memory` round): ``record_gain`` --
+the command that writes a record's ``glm_gain`` (gives, reaches, shows), where
+until now the field was written by hand or not at all.*
 *Last altered 10 December 2026: ``run_test`` takes ``item:-m <module> [args]``,
 a module of the item's scratch copy run with ``python3 -m`` from its root -- the
 only form in which a package test that imports relatively can run (the
@@ -138,7 +141,8 @@ from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 from .. import constants as C
 from . import gates
 from .ledger import (
-    AHEAD_FIELD, AHEAD_STATE, GLM_USE_FIELD, KINDS, LEAN_DEFERRED_FIELD, LEAN_OWED_FIELD,
+    AHEAD_FIELD, AHEAD_STATE, GLM_GAIN_FIELD, GLM_USE_FIELD, KINDS, LEAN_DEFERRED_FIELD,
+    LEAN_OWED_FIELD,
     STAGE_NAMES, STAGES, TERMINAL, Layout,
     LedgerError, as_list, folder_items, item_location, load, load_provisional, loose_items,
     record_by_id, save, save_provisional, stage_index, stage_key, today,
@@ -150,7 +154,7 @@ __all__ = [
     "accept", "close",
     "run_test", "run_lean_check", "next_gate", "staged_overlay", "install_staged",
     "absorb_staged", "provisional", "absorb_ahead", "confirm_build", "defer_lean",
-    "record_use", "lean_defer",
+    "record_use", "record_gain", "lean_defer",
 ]
 
 #: A test runner: ``(ref, command, cwd, env, timeout) -> (result, detail)``
@@ -1812,6 +1816,39 @@ def record_use(item_id: str, command: str, shows: str,
     save(data, lay, day)
     if status != "pass":
         raise LedgerError(f"the GLM-use command ended {status}: {str(detail)[:200]}")
+    return rec
+
+
+def record_gain(item_id: str, gives: str, reaches: str, shows: str,
+                layout: Optional[Layout] = None, *,
+                day: Optional[datetime.date] = None) -> Dict[str, Any]:
+    """Write what the item would give the GLM, in its three parts.
+
+    *gives* is the capability, *reaches* is where the machine reaches it (a
+    tool, a query kind, a report, a check, a table, a refusal reason) and
+    *shows* is the measurement or mark that demonstrates it.  The field was
+    added on 10 December 2026 and written only by hand until now; this is the
+    command that writes it, so `intake check` stops noting a record that has
+    one.  All three parts are required -- a record missing one says the same
+    as a record with none -- and a closed item takes no gain.
+    (Added 13 December 2026, the `hidden_memory` round.)
+    """
+    lay = layout or Layout.default()
+    data = load(lay)
+    rec = record_by_id(data, item_id)
+    if rec.get("stage") == "closed":
+        raise LedgerError(f"{item_id} is closed; there is no gain to write")
+    parts = {"gives": str(gives or "").strip(),
+             "reaches": str(reaches or "").strip(),
+             "shows": str(shows or "").strip()}
+    missing = [key for key, value in parts.items() if not value]
+    if missing:
+        raise LedgerError(f"{GLM_GAIN_FIELD} has three parts and each one is "
+                          f"written (gives, reaches, shows); missing: "
+                          + ", ".join(missing))
+    rec[GLM_GAIN_FIELD] = parts
+    _stamp(rec, f"GLM gain: {parts['gives']} -- reached by {parts['reaches']}", day)
+    save(data, lay, day)
     return rec
 
 

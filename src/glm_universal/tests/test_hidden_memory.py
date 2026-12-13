@@ -179,7 +179,9 @@ class TheBenchmarkInWords(unittest.TestCase):
     """The frame of `hidden_memory_words`, and the eight declared questions.
 
     *Last altered 13 December 2026 (the round declared in
-    `ENGINEERING_LANGUAGE_STUDY.md` §19).*
+    `ENGINEERING_LANGUAGE_STUDY.md` §19; four tests dropped on review -- the
+    rule count, the Markov control, the two refusals and the frame's float
+    walk each restated a frame check or the declared set, which fail first).*
     """
 
     def test_the_frame_checks_hold(self) -> None:
@@ -194,19 +196,6 @@ class TheBenchmarkInWords(unittest.TestCase):
                                        "refused": 0, "correct-refusal": 2})
         self.assertEqual(r["wrong"], [])
 
-    def test_the_rule_count_is_the_whole_family(self) -> None:
-        verdict, got, _ = words.answer(
-            "how many rules does the hidden memory benchmark enumerate")
-        self.assertEqual(verdict, "answered")
-        self.assertIn("768", got.text)
-        self.assertEqual(dict(got.values)["rules"], "768")
-
-    def test_the_control_separates_nothing(self) -> None:
-        verdict, got, _ = words.answer(
-            "does the markov control separate them")
-        self.assertEqual(verdict, "answered")
-        self.assertEqual(dict(got.values)["markov_separating"], "0")
-
     def test_the_gain_is_under_the_floor_and_said_to_be(self) -> None:
         verdict, got, _ = words.answer(
             "did the seven-bit register clear the floor")
@@ -215,27 +204,9 @@ class TheBenchmarkInWords(unittest.TestCase):
         self.assertIn("under the floor 1/100", got.text)
         self.assertNotIn("met", got.text)
 
-    def test_a_longer_walk_refuses_by_name(self) -> None:
-        verdict, _, reason = words.answer(
-            "what will the hidden memory benchmark show on a longer walk")
-        self.assertEqual(verdict, "refused")
-        self.assertTrue(reason.startswith("HIDDEN_MEMORY_NOT_MEASURED"), reason)
-
-    def test_the_hidden_state_refuses_by_name(self) -> None:
-        verdict, _, reason = words.answer(
-            "which hidden state does the machine have after ten steps")
-        self.assertEqual(verdict, "refused")
-        self.assertTrue(reason.startswith("HIDDEN_STATE_NOT_VISIBLE"), reason)
-
     def test_a_question_outside_the_benchmark_is_unread(self) -> None:
         self.assertEqual(words.answer("what is the capital of France")[0],
                          "unread")
-
-    def test_no_float_is_built_on_the_path(self) -> None:
-        self.assertIsInstance(words.RECORDED["gain"], Fraction)
-        for q in words.answer(
-                "did the seven-bit register clear the floor")[1].values.items():
-            self.assertIsInstance(q[1], str)
 
     def test_the_tool_line_prints_the_figures(self) -> None:
         class Args:

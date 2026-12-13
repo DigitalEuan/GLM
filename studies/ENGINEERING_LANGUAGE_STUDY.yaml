@@ -12,6 +12,7 @@ deciding_figure: Of 63 preregistered questions the surface answers 53 correctly 
   the first run scored 27 correct, 10 correct refusals and 1 scored wrong on its first run.
 directives:
 - D7
+- D21
 evidence: []
 faculty: unknown
 file_refs:
@@ -23,6 +24,7 @@ file_refs:
   - engineering/study.py
   - engineering/wheels.py
   - evaluation/engineering_heldout.py
+  - intake/actions.py
   - lean_check.py
   - reasoning/exact_arithmetic_study.py
   - reasoning/hidden_memory.py
@@ -130,6 +132,8 @@ sections:
   heading: 19. The next development task, declared (13 December 2026)
 - anchor: 20-the-hidden-memory-benchmark-in-use-taken-13-december-2026
   heading: 20. The hidden-memory benchmark in use, taken (13 December 2026)
+- anchor: 21-the-gain-written-and-the-frame-read-again-13-december-2026
+  heading: 21. The gain written, and the frame read again (13 December 2026)
 status: closed
 successors: []
 superseded_by: ''

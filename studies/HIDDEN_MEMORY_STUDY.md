@@ -14,7 +14,7 @@
 
 ---
 
-*Last altered 13 December 2026 (§9: the benchmark in use — the frame, the tool line, the eight declared questions scored 6 / 2 / 0, and the `glm_gain` gap named).*
+*Last altered 13 December 2026 (§9: the benchmark in use — the frame, the tool line, the eight declared questions scored 6 / 2 / 0 — and the `glm_gain` written by `intake gain`, so the check's note is gone; the frame read again and trimmed).*
 
 *Last altered 10 December 2026 (tier-0 repair at the corpus check's own rule: the verdict now uses the words the body uses — "the four systems of the comparison", "the bar the answer is held to", "the 3-bit register", "the 2-bit register" — and the "Recomputed by" cell names `hidden_memory.report`, which now exists, with no prose around it).*
 
@@ -190,7 +190,22 @@ line. What the item gives the GLM: a benchmark the machine can report on, a
 frame that reads it, and a figure it did not have — the register's gain beside
 its floor, said to be **under** it.
 
-**Still open.** `glm_gain` is not written: the field lives in
-`source_material/INTAKE.yaml`, which a session does not edit, and no command
-writes it, so the note stands while the gain is recorded here and in the
-`glm_use`. I2's Lean file is still owed, and the owner's build is its gate.
+**The gain is written.** `intake gain hidden_memory --gives ... --reaches ...
+--shows ...` (added 13 December 2026) writes the field in its three parts, so
+`intake check` no longer notes it missing. The record says what the item gives
+the machine: the benchmark's own figures in words — the rule count, the family
+that separates and the control that does not, solvability, and the gain beside
+its floor; the machine reaches it through `tools hidden-memory` and the frame's
+eight declared questions; and what shows it is 8 / 8 checks and the set at
+6 correct, 2 correct refusals, 0 wrong.
+
+**Read again, and trimmed.** The frame lost the alternate spelling *seven bit*
+and the phrase *hidden family* (no declared question writes either), an unread
+`command` key in its recorded figure, a sentence of the Markov answer and of
+the floor's working that carried no figure, a set-membership test that the
+module's own test holds, and four tests that each restated a frame check or the
+declared set. The two refusal names are now built from `REFUSALS`, so each name
+is written once. `tests/test_hidden_memory.py` went from 31 to **26 passed** and
+the re-run is recorded against the code as it now stands.
+
+**Still open.** I2's Lean file is owed, and the owner's build is its gate.

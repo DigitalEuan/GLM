@@ -12,6 +12,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 13 December 2026 (Phase 244: the intake writes `glm_gain` — `intake gain <id> --gives ... --reaches ... --shows ...`, so `hidden_memory`'s field is written and the check's note is gone (26 notes of 64 records); the hidden-memory frame lost an unread key, two unneeded phrasings, a sentence and four tests, its checks still 8 and its set still 6 / 2 / 0).*
+
 *Last altered 13 December 2026 (Phase 243: the hidden-memory benchmark in use — `tools hidden-memory` prints its verification and gains, a frame answers 8 declared questions (6 correct, 2 refused by name, 0 wrong) and the item records its `glm_use`).*
 
 *Last altered 13 December 2026 (Phase 241: the two Lean statements the engineering study owed — `S = P + jQ` and `|S|^2 = P^2 + Q^2` in `EngineeringWheels.lean`, checked statically and **not built** here, and the next development task declared).*

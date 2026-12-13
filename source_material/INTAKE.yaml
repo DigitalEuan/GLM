@@ -24,6 +24,9 @@
 # in src/glm_universal/wheels/_data/provisional.json; answers resting on it say
 # so; absorption on a verifying build record makes it absorbed and removes the
 # register entry).  staged, provisional and open parts keep an item in ToDo/.
+# glm_gain (added 13 December 2026) is {gives, reaches, shows} -- the
+# capability, where the machine reaches it and what shows it -- written by
+# `python3 -m glm_universal.intake gain <id> --gives ... --reaches ... --shows ...`;
 # ahead_of_build (added 1 November 2026) marks an item absorbed ahead of the
 # build by the owner's decision, on its measurements and a standalone Lean
 # check -- {decision, date, standalone (the Lean files checked on their own),
@@ -2907,6 +2910,13 @@ items:
   offers: A directive to test whether a binary memory state helps the GLM detect and exploit hidden
     state that one observation cannot reveal (after 'The extraction of work from hidden degrees of
     freedom'), explicitly not as evidence of physical friction.
+  glm_gain:
+    gives: 'the benchmark''s own figures in words: how many rules it has, which family separates and
+      which control does not, whether it is solvable, and its gain against the declared floor'
+    reaches: tools hidden-memory, and the frame's eight declared questions (6 answered, 2 refused
+      by name)
+    shows: the frame's 8 checks pass, and the declared set scores 6 correct, 2 correct refusals, 0
+      wrong; the seven-bit gain 235/49152 is under the floor 1/100
   disposition:
     decision: declined
     basis: Its own study reports H1 unsupported on the benchmark -- the best register's gain stays
@@ -2957,6 +2967,16 @@ items:
     detail: 'passed (exit 0): every collected test passed (pytest); 31 passed'
     date: 13 December 2026
     fingerprint: sha256:3845beaa837870b386e7d74deaf6f312d4c0dd62480f00cc18d8bb4f29c7435e
+  - test: tests/test_hidden_memory.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 26 passed'
+    date: 13 December 2026
+    fingerprint: sha256:83493d9e5e8593364fed1a3dd9ea3dbbd4f11c912e981da4ced2ded192602186
+  - test: tests/test_hidden_memory.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 26 passed'
+    date: 13 December 2026
+    fingerprint: sha256:fa19fe367509a30619f0e9f71d3105b140345cc76e855f1ecbeb8da1e9641303
   glm_use:
     command: python3 -m glm_universal.tools hidden-memory
     date: 13 December 2026

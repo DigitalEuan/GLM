@@ -1,30 +1,33 @@
 # Whiteboard — the round in progress
 
-## No round in flight — the hidden-memory benchmark in use (13 December 2026)
+## No round in flight — the gain written, and the frame read again (13 December 2026)
 
-**The line.** Build the round §19 declared: give the hidden-memory benchmark a
-tool line and a frame for its eight declared questions, score them, and record
-what the item gives the GLM.
+**The line.** Add the command that writes a record's `glm_gain`, use it for
+`hidden_memory`, record what the round shows, and read the Phase 243 frame again
+for what it does not need.
 
-**What was built.** `reasoning/hidden_memory_words.py` — eight phrasings, six
-answers from `verification()` and `MIN_GAIN`, the recorded gain `235/49152`
-compared live with the floor `1/100`, and two refusals by name — and
-`tools hidden-memory`, which prints the verification, the frame's checks, the
-declared set and the measurement with its ablations.
+**What was built.** `intake gain <id> --gives ... --reaches ... --shows ...`
+(`intake/actions.py`, `record_gain`): three parts, each required, a closed item
+refused, `last_action` stamped.
 
-**Measured.** Checks **8/8**; declared set **6 correct, 2 correct refusals, 0
-wrong**; `tests/test_hidden_memory.py` **31 passed** (10 new); `intake retest`
-recorded the re-run and `intake use` the `glm_use`. Engineering figures
-unchanged: 63 at 53 / 10 / 0, line 9 / 3 / 0, rotational 7 / 3 / 0.
+**Measured.** `intake check`: 64 records, 0 errors, **26 notes** where the round
+opened at 27, and no `glm_gain` note for `hidden_memory`; `intake retest
+hidden_memory --stale` re-ran its test against the code as it now stands,
+**26 passed**; `tools hidden-memory --verify-only` prints 8/8 checks and the set
+at 6 correct, 2 correct refusals, 0 wrong; `pytest` on `test_hidden_memory.py`
+and `test_intake.py` **122 passed**.
 
-**Not done.** `glm_gain` is still unwritten: the field is in
-`source_material/INTAKE.yaml`, which a session does not edit, and no command
-writes it. No corpus check, census, pinned take or sign-off gate ran: they are
-held.
+**Taken out on review.** The alternate spelling *seven bit*, the phrase *hidden
+family*, `RECORDED["command"]`, a sentence of the Markov answer and a line of
+the floor's working, the set-membership part of the first check, and four tests
+that restated a check or the set.
 
-Resume from `HIDDEN_MEMORY_STUDY.md`, or `ENGINEERING_LANGUAGE_STUDY.md` §20.
+**Not done.** The engineering surface was not re-run, and no corpus check,
+census, pinned take or sign-off gate ran: they are held.
 
-*Last altered 13 December 2026 (Phase 243).*
+Resume from `ENGINEERING_LANGUAGE_STUDY.md` §21.
+
+*Last altered 13 December 2026 (Phase 244).*
 
 ## No round in flight — the owed Lean statements, and the next task declared (13 December 2026)
 

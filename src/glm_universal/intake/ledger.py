@@ -5,6 +5,7 @@
 already filed in ``ToDo/`` with no record is adopted -- a record at
 ``received``, nothing moved -- by ``intake adopt``, so the ledger is never
 reconciled with the folders by hand.
+*Last altered 13 December 2026 (the `hidden_memory` round): the field guide says how ``glm_gain`` is written -- ``intake gain <id> --gives ... --reaches ... --shows ...``.*
 *Last altered 5 December 2026 (Phase 194): the field ``glm_use`` -- the command that reaches an absorbed item through the GLM, the day it was run and what the run showed, required of a promotion to ``absorbed``; and the field ``lean_deferred`` -- the owner's decision that an item's named Lean files are checked at the end of the line, before the result is trusted out in the world, so a toolchain the session does not have cannot stop the machine being developed.*
 *Last altered 5 December 2026 (the intake round): the field ``lean_not_owed`` -- an item that owes no Lean file at all, recorded against the closed study whose Lean obligations section says none, so the two Lean stages are not unpassable for it.*
 
@@ -389,6 +390,9 @@ _HEADER = """\
 # in src/glm_universal/wheels/_data/provisional.json; answers resting on it say
 # so; absorption on a verifying build record makes it absorbed and removes the
 # register entry).  staged, provisional and open parts keep an item in ToDo/.
+# glm_gain (added 13 December 2026) is {gives, reaches, shows} -- the
+# capability, where the machine reaches it and what shows it -- written by
+# `python3 -m glm_universal.intake gain <id> --gives ... --reaches ... --shows ...`;
 # ahead_of_build (added 1 November 2026) marks an item absorbed ahead of the
 # build by the owner's decision, on its measurements and a standalone Lean
 # check -- {decision, date, standalone (the Lean files checked on their own),

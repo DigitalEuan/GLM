@@ -34,6 +34,13 @@ figure the tree does not hold is not stated here.
 
 *Created 13 December 2026 (the development task declared in
 ``studies/ENGINEERING_LANGUAGE_STUDY.md`` §19; marks H1, H2 and H4).*
+*Last altered 13 December 2026 (the review of the same day): the alternate
+spelling *seven bit* and the phrase *hidden family* are gone, because no
+declared question writes them; the two refusal names are built from
+:data:`REFUSALS` (one definition, D21) where the literals were written twice;
+the Markov answer and the floor's working lose a sentence that carried no
+figure; ``RECORDED`` loses the unread ``command`` key; and the rule check no
+longer re-tests set membership, which the module's own test holds.*
 """
 
 from __future__ import annotations
@@ -79,7 +86,6 @@ RECORDED: Dict[str, object] = {
     "memory_bits": 7,
     "gain": Fraction(235, 49152),
     "measured": "measurement('triple'), 9 December 2026",
-    "command": "python3 -m glm_universal.tools hidden-memory --measure",
 }
 
 
@@ -127,8 +133,7 @@ def _markov(v: Mapping[str, object]) -> Answer:
     """*does the Markov control separate them* -- it must not."""
     cases = v["markov_separating"]
     return Answer("hidden-memory",
-                  f"the Markov control separates nothing: {cases} cases, and a "
-                  f"separation there would be a false detection",
+                  f"the Markov control separates nothing: {cases} cases",
                   "derive",
                   ("the control advances X by the action alone",
                    f"markov_separating = {cases} (must be 0)"),
@@ -158,8 +163,7 @@ def _floor() -> Answer:
                   f"the difference is about 0.006 on 6,144 predictions, so a "
                   f"gain under about 0.012 cannot be told from scatter",
                   "derive",
-                  ("MIN_GAIN = 1/100, declared before the figures were re-read",
-                   "a gain under the floor is not a gain this study calls real"),
+                  ("MIN_GAIN = 1/100, declared before the figures were re-read",),
                   {"min_gain": f"{hm.MIN_GAIN}"})
 
 
@@ -181,14 +185,14 @@ def _seven() -> Answer:
 
 def _refuse_walk() -> Answer:
     raise Refusal(
-        "HIDDEN_MEMORY_NOT_MEASURED: no measurement of a longer walk is held "
+        f"{REFUSALS[0]}: no measurement of a longer walk is held "
         "-- the study of 9 December 2026 leaves that question open, and this "
         "frame states no figure the tree does not hold")
 
 
 def _refuse_state() -> Answer:
     raise Refusal(
-        "HIDDEN_STATE_NOT_VISIBLE: the agent sees X and never Y, so no hidden "
+        f"{REFUSALS[1]}: the agent sees X and never Y, so no hidden "
         "state is there to be read -- the benchmark's question is whether Y "
         "can be inferred, not what it is")
 
@@ -197,14 +201,14 @@ def _read(t: str) -> Optional[Answer]:
     """The answer to one cleaned question, or ``None`` for an unread one.
 
     The order matters: *seven-bit* and *smallest gain* both mention the floor,
-    so each comes before it, and *longer walk* comes before the family, which
-    its phrasing would otherwise match.  The verification is taken once, and
-    only after a phrasing has matched, so its 0.25 s is paid by the questions
-    that need it and by no others.
+    so each comes before it, and the two refusals come before *markov*,
+    *solvable* and *separate*, which their phrasings would otherwise match.
+    The verification is taken once, and only after a phrasing has matched, so
+    its 0.25 s is paid by the questions that need it and by no others.
     """
     if "how many rules" in t:
         return _rules()
-    if "seven-bit" in t or "seven bit" in t:
+    if "seven-bit" in t:
         return _seven()
     if "smallest gain" in t:
         return _floor()
@@ -216,7 +220,7 @@ def _read(t: str) -> Optional[Answer]:
         return _markov(hm.verification())
     if "solvable" in t:
         return _solvable(hm.verification())
-    if "separate" in t or "hidden family" in t:
+    if "separate" in t:
         return _family(hm.verification())
     return None
 
@@ -269,9 +273,8 @@ def checks() -> List[Tuple[str, bool]]:
     v = hm.verification()
     product = 3 * (1 << hm.VISIBLE_BITS) ** 2 * hm.HIDDEN
     out: List[Tuple[str, bool]] = [
-        ("the family is every rule: 3 x 8 x 8 x 4 = 768, with none repeated",
-         len(hm.rules()) == product == 768
-         and len(set(hm.rules())) == len(hm.rules())),
+        ("the family is every rule: 3 x 8 x 8 x 4 = 768",
+         len(hm.rules()) == product == 768),
         ("the hidden family separates one visible state into two futures",
          v["hidden_separating"] > 0),
         ("the Markov control separates none", v["markov_separating"] == 0),

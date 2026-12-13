@@ -150,6 +150,15 @@ def _cmd_use(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_gain(args: argparse.Namespace) -> int:
+    rec = actions.record_gain(args.id, args.gives, args.reaches, args.shows)
+    entry = rec["glm_gain"]
+    print(f"{args.id}: glm_gain written -- gives: {entry['gives']}")
+    print(f"  reaches: {entry['reaches']}")
+    print(f"  shows:   {entry['shows']}")
+    return 0
+
+
 def _cmd_lean_defer(args: argparse.Namespace) -> int:
     rec = actions.lean_defer(args.id, args.decision, args.why)
     entry = rec["lean_deferred"]
@@ -338,6 +347,18 @@ def main(argv: Optional[List[str]] = None) -> int:
                    help="what the run was meant to show (the gain, in one line)")
     p.add_argument("--timeout", type=int, default=600, help="seconds")
     p.set_defaults(fn=_cmd_use)
+
+    p = sub.add_parser(
+        "gain",
+        help="write what the item would give the GLM (gives, reaches, shows)")
+    p.add_argument("id")
+    p.add_argument("--gives", required=True, help="the capability")
+    p.add_argument("--reaches", required=True,
+                   help="where the machine reaches it (a tool, a query kind, a report, a "
+                        "check, a table, a refusal reason)")
+    p.add_argument("--shows", required=True,
+                   help="the measurement or the marks that would show it")
+    p.set_defaults(fn=_cmd_gain)
 
     p = sub.add_parser(
         "lean-defer",

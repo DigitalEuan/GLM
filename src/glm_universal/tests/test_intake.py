@@ -1,6 +1,9 @@
 """The intake pipeline (directive D22), pinned.
 
 *Created 31 October 2026 (repository check; directive D22).*
+*Last altered 13 December 2026 (the `hidden_memory` round): ``gain` -- the
+command that writes a record's ``glm_gain`` in its three parts, refused where
+one is empty, and the check's ``glm_gain`` note gone once it is written.*
 *Last altered 5 December 2026 (the adopt round): ``adopt`` -- a record at
 ``received`` for an item already filed in ``ToDo/``, written by the tool and
 moving nothing, refused for an item already recorded, an item filed in
@@ -457,6 +460,26 @@ class TestGates(Scratch):
         self.assertEqual(rec["glm_use"]["status"], "pass")
         self.assertEqual(rec["glm_use"]["shows"], "the machine reaches it")
         self.assertEqual(rec["glm_use"]["output"], "usage: tools")
+
+    def test_the_gain_is_written_in_three_parts_and_the_check_note_goes(self):
+        self.new_item()
+        with self.assertRaises(LedgerError):          # two parts are not the gain
+            actions.record_gain("note", "a capability", "a tool line", "", self.lay)
+        self.assertNotIn("glm_gain", self.record("note"))
+        rec = actions.record_gain(
+            "note", "the benchmark's figures in words", "tools demo",
+            "the declared set: 6 answered and 2 refused", self.lay)
+        self.assertEqual(rec["glm_gain"], {
+            "gives": "the benchmark's figures in words",
+            "reaches": "tools demo",
+            "shows": "the declared set: 6 answered and 2 refused"})
+        self.assertEqual(gates.glm_gain_problems(self.record("note")), [])
+        self.assertIn("GLM gain", self.record("note")["last_action"])
+        notes = gates.check(ledger.load(self.lay), self.lay)["warnings"]
+        self.assertFalse([n for n in notes if "note: no `glm_gain`" in n], notes)
+        self.edit("note", stage="closed")
+        with self.assertRaises(LedgerError):          # a closed item takes no gain
+            actions.record_gain("note", "a", "b", "c", self.lay)
 
     def test_the_lean_check_can_be_deferred_to_the_end_of_the_line(self):
         self.new_item()

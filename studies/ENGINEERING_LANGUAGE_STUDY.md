@@ -12,7 +12,7 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
-*Last altered 13 December 2026 (Phase 243: §19 declared the next development task and §20 took it — the hidden-memory benchmark in use, 8 checks of the frame and 6 of the 8 declared questions answered with 2 refused by name.  Phase 240: §16 declared and §17 taken — the
+*Last altered 13 December 2026 (Phase 244: §21 — the `intake gain` command writes a record's `glm_gain`; hidden_memory's field is written and the check's note is gone; and the frame of §20 was read again and lost an unread key, two unneeded phrasings, a sentence and four tests.  Phase 243: §19 declared the next development task and §20 took it — the hidden-memory benchmark in use, 8 checks of the frame and 6 of the 8 declared questions answered with 2 refused by name.  Phase 240: §16 declared and §17 taken — the
 typed phasor operators across wheel W4's rotational pair, 4 statements and 7 of
 10 declared questions answered, all seven marks met, and §15's *not read* line
 closed.  Phase 239: §14 and §15, wheel W5.)*
@@ -867,7 +867,8 @@ writes it. The gain is written here and in the `glm_use` record instead: it
 gives the machine a benchmark it can report on and a frame that reads it;
 the machine reaches it through `tools hidden-memory`; and what shows it is
 8 / 8 checks, 6 / 2 / 0 on the declared set, and the 27th of the intake notes
-gone. A later round may add a command that writes the field.
+gone. A later round may add a command that writes the field. **§21 adds it and
+closes the gap.**
 
 **Not claimed.** The frame reads eight phrasings and no more; a question outside
 them is `unread` and is left to the machine's other paths. The benchmark itself
@@ -875,3 +876,48 @@ is unchanged: no longer walk, no second-order register, and the study's own
 reading stands — the register is load-bearing for its table and under the floor
 on rules it has never seen. The Lean file `HiddenMemory.lean` is still owed, and
 the owner's build is the gate for it.
+
+## 21. The gain written, and the frame read again (13 December 2026)
+
+**Question.** Can a command write a record's `glm_gain`, so that the check stops
+noting it missing — and does the frame §20 built carry anything it does not
+need?
+
+**What was added.** `intake gain <id> --gives ... --reaches ... --shows ...`
+(`intake/actions.py`, :func:`record_gain`). It writes the field's three parts,
+refuses when any one of them is empty, refuses a closed item, and stamps the
+record's `last_action`. Until now the field — added on 10 December 2026 — was
+written by hand or not at all, and no command wrote it.
+
+**What the round now shows.**
+
+| seen | figure |
+|---|---|
+| the field written | `intake gain hidden_memory ...` wrote its three parts; `intake check` no longer prints `hidden_memory: no glm_gain` |
+| the tests current again | `intake retest hidden_memory --stale` re-ran the item's test against the code as it now stands: **26 passed**, recorded |
+| the intake's notes | **26** notes of 64 records, 0 errors, where the round opened at 27 |
+| the tool line | `tools hidden-memory --verify-only` prints the verification, **8/8** frame checks and the set at **6 correct, 2 correct refusals, 0 wrong** |
+
+**What the review took out.**
+
+| taken out | why |
+|---|---|
+| the alternate spelling *seven bit* | no declared question writes it |
+| the phrase *hidden family* in the family branch | the one question that asks it says *separate* |
+| `RECORDED["command"]` | nothing read it |
+| a sentence of the Markov answer, a line of the floor's working | neither carried a figure |
+| the set-membership part of the frame's first check | the module's own test holds it |
+| four tests of `TheBenchmarkInWords` | the rule count, the Markov control, the two refusals and the frame's float walk each restated a frame check or the declared set, which fail first |
+
+The frame's checks stay at **8**: each one holds a figure that an answer prints,
+and the two refusals are part of that count. The test class holds **5** tests
+where it held 9.
+
+**One definition per name (D21).** The two refusal reasons are now built from
+:data:`REFUSALS`, so `HIDDEN_MEMORY_NOT_MEASURED` and
+`HIDDEN_STATE_NOT_VISIBLE` are each written once instead of twice.
+
+**Not claimed.** Nothing in the engineering surface moved: the frames and sets
+of Phases 236 to 243 were not edited and were not re-run this round, so their
+figures are the ones each recorded. The corpus check, the cache census, the
+pinned takes and the sign-off gates did not run: the owner holds them.
