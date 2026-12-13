@@ -1,33 +1,26 @@
 # Whiteboard — the round in progress
 
-## No round in flight — the gain written, and the frame read again (13 December 2026)
+## No round in flight — the gain written for the five records (13 December 2026)
 
-**The line.** Add the command that writes a record's `glm_gain`, use it for
-`hidden_memory`, record what the round shows, and read the Phase 243 frame again
-for what it does not need.
+**The line.** The two commits were pushed, then the `glm_gain` field was written
+for every record that still lacked it, each part taken from the item's own
+study.
 
-**What was built.** `intake gain <id> --gives ... --reaches ... --shows ...`
-(`intake/actions.py`, `record_gain`): three parts, each required, a closed item
-refused, `last_action` stamped.
+**What was written.** Five fields — `HISTORY_RECORDED_NOW_V4_STUDY`,
+`erdos_lefttosolve_study`, `catenary_hodge_package`, `ubp_lang_kb_combined_v4`,
+`ubp_system_kb` — by `intake gain <id> --gives ... --reaches ... --shows ...`.
 
-**Measured.** `intake check`: 64 records, 0 errors, **26 notes** where the round
-opened at 27, and no `glm_gain` note for `hidden_memory`; `intake retest
-hidden_memory --stale` re-ran its test against the code as it now stands,
-**26 passed**; `tools hidden-memory --verify-only` prints 8/8 checks and the set
-at 6 correct, 2 correct refusals, 0 wrong; `pytest` on `test_hidden_memory.py`
-and `test_intake.py` **122 passed**.
+**Measured.** `intake check`: **64 records, 0 errors, 21 notes** where the round
+opened at 26, and no record of any stage carries the `glm_gain` note. All five
+items are declined, so the field says what was found, not what the machine uses.
 
-**Taken out on review.** The alternate spelling *seven bit*, the phrase *hidden
-family*, `RECORDED["command"]`, a sentence of the Markov answer and a line of
-the floor's working, the set-membership part of the first check, and four tests
-that restated a check or the set.
+**Not done.** No module was wired and no measurement re-taken; three of the five
+left a module and its tests that no tool line reads, and the records say so. No
+corpus check, census, pinned take or sign-off gate ran: they are held.
 
-**Not done.** The engineering surface was not re-run, and no corpus check,
-census, pinned take or sign-off gate ran: they are held.
+Resume from `INTAKE_CAPABILITY_STUDY.md` §8.
 
-Resume from `ENGINEERING_LANGUAGE_STUDY.md` §21.
-
-*Last altered 13 December 2026 (Phase 244).*
+*Last altered 13 December 2026 (Phase 245).*
 
 ## No round in flight — the owed Lean statements, and the next task declared (13 December 2026)
 

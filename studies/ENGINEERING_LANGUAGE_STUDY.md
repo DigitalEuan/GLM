@@ -12,7 +12,7 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
-*Last altered 13 December 2026 (Phase 244: §21 — the `intake gain` command writes a record's `glm_gain`; hidden_memory's field is written and the check's note is gone; and the frame of §20 was read again and lost an unread key, two unneeded phrasings, a sentence and four tests.  Phase 243: §19 declared the next development task and §20 took it — the hidden-memory benchmark in use, 8 checks of the frame and 6 of the 8 declared questions answered with 2 refused by name.  Phase 240: §16 declared and §17 taken — the
+*Last altered 13 December 2026 (Phase 245: the field §19 named is written for the five records that lacked it, from each item's own study, and the intake stands at 0 errors and 21 notes (`INTAKE_CAPABILITY_STUDY.md` §8).  Phase 244: §21 — the `intake gain` command writes a record's `glm_gain`; hidden_memory's field is written and the check's note is gone; and the frame of §20 was read again and lost an unread key, two unneeded phrasings, a sentence and four tests.  Phase 243: §19 declared the next development task and §20 took it — the hidden-memory benchmark in use, 8 checks of the frame and 6 of the 8 declared questions answered with 2 refused by name.  Phase 240: §16 declared and §17 taken — the
 typed phasor operators across wheel W4's rotational pair, 4 statements and 7 of
 10 declared questions answered, all seven marks met, and §15's *not read* line
 closed.  Phase 239: §14 and §15, wheel W5.)*
@@ -759,7 +759,7 @@ errors and 28 notes on 13 December 2026. The notes that name this condition:
 |---|---|
 | `hidden_memory` | no `glm_gain` — nothing in the record says what it would give the GLM, where it would be reached or what would show it; and 1 test result not taken against the code as it now stands |
 | `glm_wheels_bundle`, `Rule30_GLM_Study` | absorbed before the GLM-use gate; no `glm_use` recorded |
-| `catenary_hodge_package`, `erdos_lefttosolve_study`, `ubp_lang_kb_combined_v4`, `ubp_system_kb`, `HISTORY_RECORDED_NOW_V4_STUDY` | no `glm_gain` |
+| `catenary_hodge_package`, `erdos_lefttosolve_study`, `ubp_lang_kb_combined_v4`, `ubp_system_kb`, `HISTORY_RECORDED_NOW_V4_STUDY` | no `glm_gain` — **written 13 December 2026** from each item's own study, `INTAKE_CAPABILITY_STUDY.md` §8 |
 | `hiding_in_floats` (14), `GLM_IMPROVEMENT_ROADMAP` (6), `cent_compiler_v12` (6), `glm_vision_experiments_v14` (3), `squares_in_squares` (2), `exact_arithmetic_study` (2), `spatial_arithmetic_study` (2), `wobble` (2), `40_questions` (2), `school_facts` (2), `leechlean`, `pirg_lattice`, `attention`, `dimensions_aristotle` | test results not taken against the code as it now stands |
 | `Rule30_GLM_Study`, `cent_compiler_v12`, `glm_wheels_bundle` | absorbed ahead of the build; the owner's `rebuild_lean.sh` must confirm their Lean files |
 
