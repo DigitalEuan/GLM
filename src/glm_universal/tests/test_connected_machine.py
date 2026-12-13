@@ -18,7 +18,12 @@ kinds were added the same day.*
 *Last altered 1 November 2026 (Phase 186): the tool module set gains
 ``hypothesis_tools`` and ``derive_query``; the contract count re-pinned at the
 237 cases of the evaluation (ten cases of the intake items absorbed ahead of
-the build).*"""
+the build).*
+
+*Last altered 13 December 2026: the tool module set gains ``nowmoment_ladder``,
+``ghost_census`` and ``ubp_lexicon``, and* ``TestTheThreeSuppliedReadings``
+*holds the round's claim -- each is answered through the toolbox, has one
+English opening, and is reached by the router.*"""
 
 from __future__ import annotations
 
@@ -202,7 +207,15 @@ class TestTheToolbox(unittest.TestCase):
                                    # conjecture (the Rule 30 study's
                                    # hypothesis engine) and tool derive
                                    # (the formula wheels' derivability).
-                                   "hypothesis_tools", "derive_query"})
+                                   "hypothesis_tools", "derive_query",
+                                   # 13 December 2026: the three supplied
+                                   # readings -- the ladder, the census and
+                                   # the lexicon.
+                                   "nowmoment_ladder", "ghost_census",
+                                   "ubp_lexicon",
+                                   # 13 December 2026: tool source, whose
+                                   # module the set had not named.
+                                   "program_register"})
 
     def test_every_tool_names_a_lean_file_and_a_study_that_exist(self):
         # 31 October 2026: a file lost in the October 2026 reorganisation
@@ -349,3 +362,45 @@ class TestTheSpecification(unittest.TestCase):
 
     def test_the_study_exists(self):
         self.assertTrue(STUDY.exists())
+
+
+class TestTheThreeSuppliedReadings(unittest.TestCase):
+    """13 December 2026: the ladder, the census and the lexicon are reached
+    by a question -- `tool <name>`, and one English opening each -- and each
+    answer states its marks before its figures."""
+
+    TOOLS = ("nowmoment ladder", "ghost census", "ubp lexicon")
+
+    def test_each_answers_through_the_toolbox(self):
+        for name in self.TOOLS:
+            with self.subTest(tool=name):
+                got = toolbox.run_tool("tool " + name)
+                self.assertTrue(got.ok, got.text)
+                self.assertIn("marks", got.text)
+                self.assertIn("met", got.text)
+
+    def test_each_has_one_english_opening(self):
+        for name, question in (
+                ("nowmoment ladder", "what is the nowmoment ladder"),
+                ("ghost census", "what is the ghost census of the MOG"),
+                ("ubp lexicon", "read the ubp lexicon")):
+            with self.subTest(tool=name):
+                self.assertEqual(toolbox.phrase_tool(question),
+                                 "tool " + name)
+
+    def test_the_router_answers_a_natural_question(self):
+        # The claim of the round: a question typed at GLM.py reaches the
+        # module, not only the maintenance line that runs it.
+        from glm_universal.runtime.session import GeometricSession
+        got = router.route(GeometricSession(), "what is the nowmoment ladder")
+        self.assertEqual(got.surface, "toolbox")
+        self.assertTrue(got.answered, got.text)
+        self.assertIn("nowmoment ladder", got.text)
+
+    def test_the_two_reasoning_modules_are_reached(self):
+        # `ghost_census` is a substrate module, which the census does not
+        # count; the other two are reasoning modules and were undeclared.
+        c = toolbox.wiring_census()
+        for name in ("nowmoment_ladder", "ubp_lexicon"):
+            with self.subTest(module=name):
+                self.assertNotIn(name, c["undeclared"])

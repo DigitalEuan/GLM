@@ -1,6 +1,36 @@
 # Whiteboard — the round in progress
 
-## No round in flight — three modules reached by a tool line (13 December 2026)
+## No round in flight — three readings answer a question (13 December 2026)
+
+**The line.** `dc59d70d` was pushed. Then the three modules of Phase 246 were
+made reachable by a question, not only by a tool line: each is a tool of the
+runtime's toolbox, with one English opening.
+
+**Measured through `GLM.py`.** `what is the nowmoment ladder` (9.9 s),
+`read the ubp lexicon` (1.5 s) and `what is the ghost census of the MOG`
+(17.5 s) each answer `SURFACE toolbox (phrased, after the planner refused)` and
+print the module's marks first: 3/5, 3/4, 2/4.
+
+**Also this round.** The wiring census is clean: 228 of 288 reasoning modules
+reached, 60 declared, `undeclared` and `stale_declarations` empty — the two
+modules of Phase 246 are reached and nine that were undeclared now name the
+command or test that runs them. `test_connected_machine` passes whole (30
+passed, 1 skipped). No held check ran.
+
+**Counted for later.** 64 intake records, 18 with a `glm_use`, 46 never run
+through the GLM, 40 naming no reach. That is the queue.
+
+**One red, older than this round.** `test_connected_two`'s W6 forbids any
+declared text to match an opening, and `is pi less than 355/113` matches
+`tool compare`; the `compare` kind answers it, so nothing is wrong in the
+router, but the static rule fails until one side is settled.
+
+Resume with `GLM.py -q "what is the ghost census of the MOG"`, or with the
+intake item's stage from `intake status`.
+
+*Last altered 13 December 2026 (Phase 247).*
+
+## No round in flight — three modules reached by a tool line (13 December 2026, Phase 246)
 
 **The line.** The commit `dc59d70d` was pushed. Then the three modules that no
 tool line read -- `nowmoment_ladder`, `ghost_census` and `ubp_lexicon` -- got one

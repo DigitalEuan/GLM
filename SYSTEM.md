@@ -1924,11 +1924,15 @@ PYTHONPATH=src python3 -m glm_universal.tools layout        # the tree's five fa
 PYTHONPATH=src python3 -m glm_universal.tools nowmoment-ladder  # the ladder's rule, marks first
 PYTHONPATH=src python3 -m glm_universal.tools ghost-census      # the NOISE=0 census, marks first (6 s)
 PYTHONPATH=src python3 -m glm_universal.tools ubp-lexicon       # the two UBP tables, folded
+PYTHONPATH=src python3 src/GLM.py -q "what is the nowmoment ladder"  # the same, as a question
 ```
 
 ---
 
-*Last altered 13 December 2026 (Phase 246: three commands above — `nowmoment-ladder`,
+*Last altered 13 December 2026 (Phase 247: the `-q` question above, which
+reaches the ladder through the toolbox — the router's third road to a module,
+after the tool line and the query kind; the census it also moves reads 228 of
+288 reasoning modules reached, 60 declared.  Phase 246: three commands above — `nowmoment-ladder`,
 `ghost-census` and `ubp-lexicon`, the lines that reach the modules their intake
 records said nothing read; each prints its marks before its figures.  Phase 233:
 the `layout` row of the instrument table and the command above — the five faces,

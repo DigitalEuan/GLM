@@ -38,6 +38,11 @@ import of the corpus package now reaches them by the census's rule -- see
 Last altered 10 December 2026 (the roadmap round, P2's dashboard: `tool
  dashboard`, safety and coverage reported apart over the seven scored sets --
  the answer to the item's "a dashboard that reports the two apart").
+Last altered 13 December 2026 (the three supplied readings reached by a
+question: `tool nowmoment ladder`, `tool ghost census` and `tool ubp
+lexicon`, each with its marks declared before its figures; the two reasoning
+modules among them were undeclared in the wiring census and are now reached
+through this module's import graph).
 Last altered 11 December 2026 (the two supplied items the owner made ready:
  `tool elf`, the elf calculator read by the tree's own integer interpreter --
  1,000 of 1,000 programs valid at 196,967 instructions, the item's own figure
@@ -2095,6 +2100,33 @@ MEASUREMENT_ONLY: Mapping[str, str] = {
     "document_tree": "the retrieval line, parked at the owner's direction "
                      "(Phase 106)",
     "corpus_resample": "the declared resampling of two corpus measurements",
+    # 13 December 2026: the nine modules the census found undeclared when the
+    # three supplied readings were made reachable.  Each is a supplied
+    # item's measurement, run by one line of the maintenance surface
+    # (`tools ...`) or by its own test file alone; no question asks it, and
+    # a declaration is what the census's own claim needs.
+    "formula_wheel_ranking": "the candidate table's blind ranking, measured "
+                             "by its own test; `tools` has no line for it "
+                             "and the ranking is not a surface",
+    "hidden_memory": "the supplied hidden-memory note's benchmark, run by "
+                     "`tools hidden-memory`; it measures a note, and no "
+                     "question asks it",
+    "hidden_memory_words": "the same benchmark said in words, printed by "
+                           "`tools hidden-memory` beside it",
+    "intake_census": "what the intake ledger holds, measured; its own test "
+                     "reads it and `tools` has no line for it yet",
+    "noisecore_engine": "the supplied noise-core engine digested against "
+                        "the tree's own, read by its own test",
+    "noisecore_primality": "the supplied primality rule measured against "
+                           "the tree's own, read by its own test",
+    "read_perspective": "one declared read perspective on the corpus's "
+                        "address stream (RGB_STUDY §17), run by `tools "
+                        "read-perspective`",
+    "rgb_space": "the RGB space on the GLM's own 24-bit objects "
+                 "(RGB_STUDY §9), run by `tools rgb-space`",
+    "word_certificate_study": "every word of the address book certified "
+                              "(RGB_STUDY §13), run by `tools "
+                              "word-certificate`",
     # 31 October 2026 (repository check): seven declarations removed --
     # native_parity ("the measuring half of `tool native parity`, whose
     # operation lives in native_ledger"), native_words ("the measuring half
@@ -2637,6 +2669,93 @@ def _wiring(arg: str) -> ToolResult:
                       dict(c))
 
 
+# ---------------------------------------------------------------------------
+#  THE THREE SUPPLIED READINGS
+# ---------------------------------------------------------------------------
+
+def _nowmoment_ladder(arg: str) -> ToolResult:
+    """``tool nowmoment ladder`` -- the supplied ladder's rule, marks first.
+
+    The marks are the module's own (``reasoning/nowmoment_ladder.py``) and are
+    reported before its figures, so no figure is read before the mark that
+    decides it (D13).  N3 and N4 miss, and the answer says so: a missed mark
+    is the finding.  About 0.2 s.
+    """
+    from ..reasoning import nowmoment_ladder as ladder
+    counts = ladder.marks_report()
+    rows = ladder.audit()
+    item = rows["the item's rate"]
+    rule = rows["the rule's own rate"]
+    text = (f"nowmoment ladder: the supplied table's {rows['queries']} "
+            f"queries resolve {item} under the item's reading and {rule} "
+            f"under the rule; {rows['consistent with the rule']} consistent, "
+            f"{rows['impossible under the rule']} impossible and "
+            f"{rows['unquantified rung']} at a rung that carries no number; "
+            f"marks {counts['met']}/{counts['marks']} met, missed "
+            f"{', '.join(counts['missed'])}")
+    figures = dict(rows)
+    figures["marks met"] = f"{counts['met']}/{counts['marks']}"
+    return ToolResult(True, text, figures)
+
+
+def _ghost_census(arg: str) -> ToolResult:
+    """``tool ghost census`` -- the NOISE=0 census on the MOG, marks first.
+
+    The marks are the study's (``CATENARY_HODGE_PACKAGE_STUDY`` §3 and §9),
+    read live, and I3b and I4b miss.  The census counts all 262,144 NOISE=0
+    vectors twice, one labelling each, so the answer costs about 6 s; the
+    cost is the count, not a lookup.
+    """
+    from ..substrate import ghost_census as ghost
+    state = ghost.report()
+    counts = ghost.marks_report(state)
+    tree, identity = state["tree"], state["identity"]
+    control = tree["random_control"]
+    text = (f"ghost census: {tree['noise_zero']} NOISE=0 vectors "
+            f"(8^6 = {tree['eight_to_the_sixth']}); the tree MOG aligns "
+            f"{tree['codewords']} codewords and leaves {tree['ghosts']} "
+            f"ghosts, the identity labelling {identity['codewords']} and "
+            f"{identity['ghosts']}; most any frame aligns "
+            f"{state['i3']['most_possible']}; the ghost mean distance is "
+            f"{tree['ghost_distance']['mean']} against the random "
+            f"control's {control['mean']}; marks {counts['met']}/"
+            f"{counts['marks']} met, missed {', '.join(counts['missed'])}")
+    figures = dict(tree)
+    figures["identity codewords"] = identity["codewords"]
+    figures["identity ghosts"] = identity["ghosts"]
+    figures["marks met"] = f"{counts['met']}/{counts['marks']}"
+    return ToolResult(True, text, figures)
+
+
+def _ubp_lexicon(arg: str) -> ToolResult:
+    """``tool ubp lexicon`` -- the two UBP tables folded as one, marks first.
+
+    The marks are the study's (``UBP_LANG_KB_STUDY``) and U3 misses: the
+    study's first figure, the count of entries whose grade is a share of 24,
+    returns 0 against the shuffled 0 and so tells nothing, so the rank
+    agreement replaces it and U4 holds.  About 0.2 s.
+    """
+    from ..reasoning import ubp_lexicon as ubp
+    table = ubp.fold()
+    census = ubp.census(table)
+    rank = ubp.rank_agreement(table)
+    counts = ubp.marks_report(table)
+    text = (f"ubp lexicon: the two supplied tables fold to {census['entries']} "
+            f"entries at {census['distinct addresses']} distinct addresses "
+            f"({census['distinct ids']} ids, "
+            f"{census['ids appearing more than once']} repeated), "
+            f"{census['entries without a 24-bit vector']} without a 24-bit "
+            f"vector ({census['those entries']}); the grade's rank agreement "
+            f"with popcount is tau = {rank['tau']} on {rank['pairs']} pairs; "
+            f"marks {counts['met']}/{counts['marks']} met, missed "
+            f"{', '.join(counts['missed'])}")
+    figures = dict(census)
+    figures["tau"] = rank["tau"]
+    figures["pairs"] = rank["pairs"]
+    figures["marks met"] = f"{counts['met']}/{counts['marks']}"
+    return ToolResult(True, text, figures)
+
+
 TOOLS: Tuple[Tool, ...] = (
     Tool("moonshine", "reasoning.moonshine", "graded dimensions of the "
          "moonshine module and the Leech bridge", "address",
@@ -2996,6 +3115,30 @@ TOOLS: Tuple[Tool, ...] = (
          ("RequestProject/GLM/ConnectedMachine.lean",),
          "studies/CONNECTED_MACHINE_TWO_STUDY.md", _wiring,
          takes="a module name, or nothing for the census"),
+    # 13 December 2026: the three supplied readings reached by a question --
+    # the ladder, the census and the lexicon.  Each answer prints the
+    # module's own marks before its figures (D13), so a missed mark is read
+    # as the finding it is.  No Lean file is claimed for the ladder or the
+    # lexicon: neither has one, and a wrong citation is worse than none.
+    Tool("nowmoment ladder", "reasoning.nowmoment_ladder", "the supplied "
+         "V4 ladder's rule read against its own table, marks first: six "
+         "queries, 6/6 under the item's reading against 1/6 under the rule",
+         "address", (), "studies/NOWMOMENT_V4_STUDY.md", _nowmoment_ladder,
+         takes="nothing: the table is the item's own"),
+    Tool("ghost census", "substrate.ghost_census", "the NOISE=0 census on "
+         "the MOG, marks first: 262,144 vectors labelled twice, the tree "
+         "alignment and the identity labelling", "address",
+         ("RequestProject/GLM/GhostCensusCount.lean",
+          "RequestProject/GLM/GhostAlignment.lean",
+          "RequestProject/GLM/GhostColumn.lean",
+          "RequestProject/GLM/GhostDistance.lean"),
+         "studies/CATENARY_HODGE_PACKAGE_STUDY.md", _ghost_census,
+         takes="nothing: the census is over all 8^6 vectors"),
+    Tool("ubp lexicon", "reasoning.ubp_lexicon", "the two UBP knowledge "
+         "bases folded as one exact table, marks first: 1,838 entries, "
+         "1,792 ids, and the grade's rank agreement against popcount",
+         "address", (), "studies/UBP_LANG_KB_STUDY.md", _ubp_lexicon,
+         takes="nothing: the fold is the two tables as supplied"),
 )
 
 
@@ -3143,6 +3286,15 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
     (r"is (.+) externally (?:supported|validated|consistent)", "tool world {1}"),
     (r"where is ((?:\w+\.)*\w+) (?:written|defined|declared)", "tool source {1}"),
     (r"which file (?:defines|holds|writes) ((?:\w+\.)*\w+)", "tool source {1}"),
+    # 13 December 2026: the three supplied readings, asked in English.  Each
+    # pattern names the supplied item, so no declared question of another
+    # surface matches one.
+    (r"(?:what is |what's |read |show |give me )?(?:the )?nowmoment ladder",
+     "tool nowmoment ladder"),
+    (r"(?:what is |what's |read |show |give me )?(?:the )?ghost census"
+     r"(?: of (?:the )?mog)?", "tool ghost census"),
+    (r"(?:what is |what's |read |show |give me )?(?:the )?ubp lexicon",
+     "tool ubp lexicon"),
 )
 
 

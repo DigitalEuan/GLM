@@ -135,5 +135,20 @@ line and recorded a pass for both records, and each `reaches` now names it.
 count, with the study's own figure read live beside its control, so a later use
 of the vocabulary sees the grade for the popcount it is.
 
-*Last altered 13 December 2026 (Phase 246: §9, the tool line and its four
-marks).*
+### The question that reaches it (13 December 2026, Phase 247)
+
+**The line.** The fold is now a tool of the runtime's toolbox, so a question
+about it is routed to the module:
+
+```bash
+python3 src/GLM.py -q "read the ubp lexicon"
+```
+
+**Measured.** The command printed `SURFACE toolbox (phrased, after the planner
+refused)` and the module's own answer -- 1,838 entries, 1,792 ids, tau
+-708800/843183, marks 3/4 with U3 named -- in 1.5 s end to end.
+`tool ubp lexicon` answers the same text directly. The opening is consulted
+only after every other surface has refused, so no answer moved.
+
+*Last altered 13 December 2026 (Phase 247: the question that reaches it; marks
+unchanged at 3/4).*

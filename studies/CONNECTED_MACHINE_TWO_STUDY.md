@@ -222,6 +222,20 @@ All 8 marks were met. Four of the 24 unreached modules (`substrate_cognition`,
 the stream, binding, gate, tag-length and wiring tools and the law register,
 so 157 of 177 reasoning modules are reached from the answering path, up from
 153. The other 20 are declared, each with its reason.
+
+**13 December 2026 (Phase 247).** Those figures were stale by this round, and
+the census was red: the answering path reached 226 of 288 reasoning modules and
+11 were undeclared, two of them (`nowmoment_ladder`, `ubp_lexicon`) left by
+Phase 246. Registering the three supplied readings as tools reaches those two,
+and the other nine are declared, each with the command or the test file that
+runs it -- `tools hidden-memory`, `tools rgb-space`, `tools word-certificate`,
+`tools read-perspective`, and four measured by their own tests
+(`formula_wheel_ranking`, `intake_census`, `noisecore_engine`,
+`noisecore_primality`). The census now reads 228 of 288 reached, 60 declared,
+`undeclared` and `stale_declarations` both empty, and `tool wiring` answers
+again. W1's two tests pass; W6 does not, and did not before this round --
+`is pi less than 355/113` matches the `tool compare` opening, which the
+`compare` kind answers before any opening is consulted.
 The end-to-end evaluation still passes 188 of 188 (156 answered, 32 refused
 as `boundary`), and no declared question changed route.
 

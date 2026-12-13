@@ -130,5 +130,23 @@ an answer the GLM can print: a question about the ladder's rate gets 1 of 6 and
 the three rows that refuse it. It does not give the rungs themselves, which are
 the earlier Construction Ladder study's.
 
-*Last altered 13 December 2026 (Phase 246: §9, the tool line and its five
-marks).*
+### The question that reaches it (13 December 2026, Phase 247)
+
+**The line.** A tool line is not a question. The ladder is now a tool of the
+runtime's toolbox, so the router can read a question about it:
+
+```bash
+python3 src/GLM.py -q "what is the nowmoment ladder"
+```
+
+**Measured.** The command printed `SURFACE toolbox (phrased, after the planner
+refused)` and the module's own answer, 3/5 marks with N3 and N4 named, in 9.9 s
+end to end. `tool nowmoment ladder` answers the same text directly. The opening
+is consulted only after the planner, the grammar and the stepwise planner have
+refused, so no answer the machine gave before is changed
+(`GLM.ConnectedMachine.route_cons_none`). No query kind was added: a kind needs
+a contract case with its ground truth, and this reading is the item's table,
+not a reading of the concept graph.
+
+*Last altered 13 December 2026 (Phase 247: the question that reaches it; marks
+unchanged at 3/5).*

@@ -5,7 +5,7 @@
 
 **Question.** What has each phase of the wiring plan delivered, and what does the next round start from?
 
-**Verdict.** **Phase 246** is taken: the three modules whose records said no tool line read them now have one each -- `tool nowmoment-ladder`, `tool ghost-census` and `tool ubp-lexicon` -- and each prints its marks before its figures (D13), so `intake use` recorded a passing run for the four items (`HISTORY_RECORDED_NOW_V4_STUDY`, `catenary_hodge_package`, `ubp_lang_kb_combined_v4`, `ubp_system_kb`) and each record's `reaches` now names the line; the marks that miss are the findings: 3/5 on the ladder's rule, 2/4 on the census, 3/4 on the lexicon, and `intake check` stands at 64 records, 0 errors and 21 notes. **Phase 245** is taken: the `glm_gain` field is written for the five records that still lacked it, each from its own study, so `intake check` stands at 64 records, 0 errors and 21 notes (from 26) and no record of any stage carries the note; three of the five left a module and its tests in the package that no tool line reads, and the records now say so. **Phase 244** is taken: `intake gain <id> --gives ... --reaches ... --shows ...` writes a record's `glm_gain`, so `hidden_memory`'s field is written and the check's note is gone (64 records, 0 errors, 26 notes where the round opened at 27); the frame of Phase 243 was read again and lost an unread key, two phrasings no declared question writes, a sentence that carried no figure and four tests that restated its own checks, its checks still 8 and its set still 6 / 2 / 0. **Phase 233** is taken: the repository is reorganised to the directive — the directive stated in three parts (capability and scope; exact or declared and flagged; the tree as five faces), the map made a rule (`glm_universal/layout.py`, `tools layout`, every top-level entry placed, 0 of 2 moves landed), and the two moves that take `MASTER_PLAN.md` and `WHITEBOARD.md` into `archive/` waiting on the owner's release of `corpus --write`; no answer moved. **Phase 232** is taken: the review of Phase 231 — one site checks a root, an enclosure is written once per program (the 36-step golden-ratio question asks it once, at 6,432 steps where it was 6,615) and a program asking two Leech shells walks the Golay code once (131,071 steps), with no answer moved. **Phase 231** is taken: the golden ratio is enclosed by GLM-BAT from `(1+sqrt(5))/2` by the checked integer root of five, so the 36-step question about it has 0 carried steps where it had 18 and no answer moves; and the two-walk count behind Phases 229 and 230 is set right -- one walk of the census costs 131,009 steps for the second Leech shell and 126,911 for the kissing number, so the record's *about 164,000* is a one-walk figure and the cost never grew. **Phase 230** is taken: GLM-BAT counts a Leech shell beyond the minimal one -- the second shell, 16,773,120 vectors of norm 24, worked out from the Golay code's own generator rows by a rule derived from the lattice's definition and read back at every weight the code has, at 262,010 machine steps in the program and 131,038 in a plan. **Phase 229** is taken: the kissing question's Golay census was measured at 327,534 machine steps where the record said about 164,000, and made cheaper -- 253,816 steps, the census and the kissing number unchanged. **Phase 228** is taken: the standing checks are held by the owner's decision of 12 December 2026 -- the corpus checks, the cache census, the pinned takes and the sign-off gates -- and a session asks first when it judges that one is needed; `AGENTS.md` §0 states what each cost, what a round does instead, and how a release is asked for. **Phase 194** is taken: the intake pipeline now treats Lean as the final check and measures absorption on the machine — `lean_deferred` (`intake lean-defer`) passes the two Lean stages over by the owner's decision, and a promotion to `absorbed` needs `glm_use`, a GLM command run and recorded by `intake use`; the first item taken under it is the ladder, reached from the answering path as `tool dimension ladder [n|bridge]`. Phase 193 is closed: the intake item `dimension_ladder` absorbed as a measurement — the record sphere packing in each dimension 1 to 24, its status and its gain over the grid held exactly in `reasoning/dimension_ladder.py`, 8 of 8 marks, three perturbation controls refused and the A₂-in-D₃ bridge verified both ways on an enumerated box. Phase 192 is closed: the repository made readable to a session — `WORK.yaml` (the work register, `glm-work/v1`), `tools brief` (the register, the manifests, the stored gates and the next action in one read) and [`AGENTS.md`](AGENTS.md) (the standing instruction), with `brief --check` holding 13 rows against `STATUS.md` §2.1 and 208 study manifests; it moves none of derive, address or refuse, and its record says so. Phase 191 is closed: an item's written and statically checked Lean files can be carried
+**Verdict.** **Phase 247** is taken: the three readings Phase 246 made reachable by a tool line are now reachable by a question -- each is a tool of the runtime's toolbox, so `GLM.py -q "what is the nowmoment ladder"` prints `SURFACE toolbox (phrased, after the planner refused)` and the module's own answer (the same for the census and the lexicon, 1.5 s, 9.9 s and 17.5 s end to end); no query kind was added, because the evaluation requires a ground-truth case for every kind and the toolbox is the repository's own road to a module (CONNECTED_MACHINE_STUDY C4). The wiring census is clean for the first time since the three were written: 228 of 288 reasoning modules reached, 60 declared, `undeclared` and `stale_declarations` both empty, after the two reasoning modules the round reaches and nine older ones declared each with the command or test that runs it; and the intake's backlog is counted for the next rounds -- 64 records, 18 with a `glm_use`, 46 that have never been run through the GLM, 40 that name no reach. **Phase 246** is taken: the three modules whose records said no tool line read them now have one each -- `tool nowmoment-ladder`, `tool ghost-census` and `tool ubp-lexicon` -- and each prints its marks before its figures (D13), so `intake use` recorded a passing run for the four items (`HISTORY_RECORDED_NOW_V4_STUDY`, `catenary_hodge_package`, `ubp_lang_kb_combined_v4`, `ubp_system_kb`) and each record's `reaches` now names the line; the marks that miss are the findings: 3/5 on the ladder's rule, 2/4 on the census, 3/4 on the lexicon, and `intake check` stands at 64 records, 0 errors and 21 notes. **Phase 245** is taken: the `glm_gain` field is written for the five records that still lacked it, each from its own study, so `intake check` stands at 64 records, 0 errors and 21 notes (from 26) and no record of any stage carries the note; three of the five left a module and its tests in the package that no tool line reads, and the records now say so. **Phase 244** is taken: `intake gain <id> --gives ... --reaches ... --shows ...` writes a record's `glm_gain`, so `hidden_memory`'s field is written and the check's note is gone (64 records, 0 errors, 26 notes where the round opened at 27); the frame of Phase 243 was read again and lost an unread key, two phrasings no declared question writes, a sentence that carried no figure and four tests that restated its own checks, its checks still 8 and its set still 6 / 2 / 0. **Phase 233** is taken: the repository is reorganised to the directive — the directive stated in three parts (capability and scope; exact or declared and flagged; the tree as five faces), the map made a rule (`glm_universal/layout.py`, `tools layout`, every top-level entry placed, 0 of 2 moves landed), and the two moves that take `MASTER_PLAN.md` and `WHITEBOARD.md` into `archive/` waiting on the owner's release of `corpus --write`; no answer moved. **Phase 232** is taken: the review of Phase 231 — one site checks a root, an enclosure is written once per program (the 36-step golden-ratio question asks it once, at 6,432 steps where it was 6,615) and a program asking two Leech shells walks the Golay code once (131,071 steps), with no answer moved. **Phase 231** is taken: the golden ratio is enclosed by GLM-BAT from `(1+sqrt(5))/2` by the checked integer root of five, so the 36-step question about it has 0 carried steps where it had 18 and no answer moves; and the two-walk count behind Phases 229 and 230 is set right -- one walk of the census costs 131,009 steps for the second Leech shell and 126,911 for the kissing number, so the record's *about 164,000* is a one-walk figure and the cost never grew. **Phase 230** is taken: GLM-BAT counts a Leech shell beyond the minimal one -- the second shell, 16,773,120 vectors of norm 24, worked out from the Golay code's own generator rows by a rule derived from the lattice's definition and read back at every weight the code has, at 262,010 machine steps in the program and 131,038 in a plan. **Phase 229** is taken: the kissing question's Golay census was measured at 327,534 machine steps where the record said about 164,000, and made cheaper -- 253,816 steps, the census and the kissing number unchanged. **Phase 228** is taken: the standing checks are held by the owner's decision of 12 December 2026 -- the corpus checks, the cache census, the pinned takes and the sign-off gates -- and a session asks first when it judges that one is needed; `AGENTS.md` §0 states what each cost, what a round does instead, and how a release is asked for. **Phase 194** is taken: the intake pipeline now treats Lean as the final check and measures absorption on the machine — `lean_deferred` (`intake lean-defer`) passes the two Lean stages over by the owner's decision, and a promotion to `absorbed` needs `glm_use`, a GLM command run and recorded by `intake use`; the first item taken under it is the ladder, reached from the answering path as `tool dimension ladder [n|bridge]`. Phase 193 is closed: the intake item `dimension_ladder` absorbed as a measurement — the record sphere packing in each dimension 1 to 24, its status and its gain over the grid held exactly in `reasoning/dimension_ladder.py`, 8 of 8 marks, three perturbation controls refused and the A₂-in-D₃ bridge verified both ways on an enumerated box. Phase 192 is closed: the repository made readable to a session — `WORK.yaml` (the work register, `glm-work/v1`), `tools brief` (the register, the manifests, the stored gates and the next action in one read) and [`AGENTS.md`](AGENTS.md) (the standing instruction), with `brief --check` holding 13 rows against `STATUS.md` §2.1 and 208 study manifests; it moves none of derive, address or refuse, and its record says so. Phase 191 is closed: an item's written and statically checked Lean files can be carried
 past *Lean verified* as `lean_owed`, so the stages above the build record are reachable while the build
 is still owed, and `confirm-build` records the build that ends the flag. Phase 190 is closed: three of the thirteen missing Lean files rebuilt as proposed files
 (`lean_recovery` in the intake) from the API their six held consumers call and the theorem names their
@@ -184,6 +184,77 @@ The detail of each — what was built, where it lives and what recomputes it —
 is in [`archive/MASTER_PLAN_ARCHIVE.md`](archive/MASTER_PLAN_ARCHIVE.md), kept as it was
 written.  A phase is a record of a round, so it is archived by the same rule
 as everything else: only the open phase is state.
+
+---
+
+## Phase 247 — the three readings answer a question
+
+**The line.** Phase 246 gave the ladder, the census and the lexicon one tool
+line each and recorded the finding: no query kind reads them, so a question
+typed at `GLM.py` never reached them. This round makes each a tool of the
+runtime's toolbox, which is the surface the router consults, and gives each one
+English opening, so a question reaches the module without a tool call.
+
+**The road taken, and the two not taken.** Three roads existed. A **tool of the
+toolbox** is read by the router through `tool <name>`, and through an English
+opening after every other surface has refused (Phase 136). A **lookup kind** of
+the parser claims a narrow text form (`corpus`, `tool`, `study`, `sequence`). A
+**new query kind** adds a solver, a trace template and a declared question with
+its ground truth. The first road was taken: the other two add parser surfaces,
+and `tests/test_evaluation.py` requires a contract case with a ground truth for
+every kind in `KINDS`, so three kinds would have meant three undeclared
+questions answered before they were measured. The toolbox road changes no
+answer: an opening is consulted only after the planner, the grammar and the
+stepwise planner have refused, and its verdict is kept only if the tool answers
+(`GLM.ConnectedMachine.route_cons_none`).
+
+**Measured, through `GLM.py` as a user asks it.**
+
+```bash
+python3 src/GLM.py -q "what is the nowmoment ladder"     #  9.9 s
+python3 src/GLM.py -q "read the ubp lexicon"              #  1.5 s
+python3 src/GLM.py -q "what is the ghost census of the MOG"  # 17.5 s
+```
+
+Each printed `SURFACE toolbox (phrased, after the planner refused)`, then the
+module's own answer, with the marks before the figures: the ladder 3/5 (N3, N4
+missed), the lexicon 3/4 (U3 missed), the census 2/4 (I3b, I4b missed). The
+census costs about 6 s of that 17.5 s: it counts all 262,144 NOISE=0 vectors
+twice. `tool nowmoment ladder`, `tool ghost census` and `tool ubp lexicon` also
+answer directly, and the catalogue lists them.
+
+**The wiring census, fixed at the root.** The census's own claim is that every
+reasoning module is reached from the answering path or declared with a reason,
+and it was false before this round: 226 of 288 reached, 11 undeclared, among
+them `nowmoment_ladder` and `ubp_lexicon` from Phase 246. Registering the three
+reaches the two reasoning modules, and the other nine are now declared, each
+with the command or the test file that runs it (`tools hidden-memory`,
+`tools rgb-space`, `tools word-certificate`, `tools read-perspective`, and four
+measured by their own tests). The census reads 228 of 288 reached, 60 declared,
+`undeclared` and `stale_declarations` empty, and `tool wiring` answers again.
+
+**The intake.** `intake use` ran each of the three questions and recorded a
+**pass** for the four items (`HISTORY_RECORDED_NOW_V4_STUDY`,
+`ubp_lang_kb_combined_v4`, `ubp_system_kb`, `catenary_hodge_package`), so each
+record's `glm_use` now names a question rather than a line only. `intake check`:
+64 records, 0 errors, 21 notes -- the one note this round added was
+`hidden_memory` stale (the toolbox is in its fingerprint), cleared by
+`intake retest hidden_memory --stale` (26 passed).
+
+**The backlog, counted.** 64 intake records: 18 carry a `glm_use` (the item was
+run through the GLM and the run recorded), 46 have never been run, and 40 name
+no reach. Those 46 are the work the next rounds take, and the list is the
+ledger's own -- `intake status` names the stage each one waits at.
+
+**What did not run.** No held check: the corpus check, the cache census, the
+pinned takes and the sign-off gates are the owner's (12 December 2026). The
+tests run are the ones the change touches: `test_connected_machine` (30 passed,
+1 skipped, 114 subtests), `test_nowmoment_ladder` (13), `test_ghost_census`
+(12), `test_ubp_lexicon` (21). One test in `test_connected_two` is red and was
+red before this round: W6 forbids any declared text to match an opening, and
+`is pi less than 355/113` matches the `tool compare` opening -- the `compare`
+kind answers that question, so the opening is never consulted, but the static
+rule and the router's law disagree and only the router's law was measured here.
 
 ---
 

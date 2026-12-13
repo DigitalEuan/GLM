@@ -301,8 +301,24 @@ record's `reaches` now names it.
 question about NOISE=0 gets 8^6, the 2,048 codewords under the tree's frame, and
 the uniform octads that refuse the bound-state reading.
 
-*Last altered 13 December 2026 (Phase 246: §10, the tool line and its four
-marks).*
+### The question that reaches it (13 December 2026, Phase 247)
+
+**The line.** The census is now a tool of the runtime's toolbox, so a question
+about it is routed to the module:
+
+```bash
+python3 src/GLM.py -q "what is the ghost census of the MOG"
+```
+
+**Measured.** The command printed `SURFACE toolbox (phrased, after the planner
+refused)` and the module's own answer -- 262,144 NOISE=0 vectors, 2,048
+codewords under the tree's frame, ghost mean distance 436/127 against the
+control's 484837/130048, marks 2/4 with I3b and I4b named -- in 17.5 s end to
+end, about 6 s of it the count. `tool ghost census` answers the same text
+directly. The opening is consulted only after every other surface refused.
+
+*Last altered 13 December 2026 (Phase 247: the question that reaches it; marks
+unchanged at 2/4).*
 
 *Last altered 9 December 2026 (the census's marks recorded in §9 — I1 and I3a
 met, I3, I3b and I4 missed — after the census read 262,144 / 2,048 / 260,096

@@ -4,7 +4,7 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 1 November 2026 (study_manifest --sync).
+# Last altered 13 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: 8 of 8 marks; 157 of 177 reasoning modules reached from the answering path (153 before),
@@ -26,13 +26,18 @@ file_refs:
   - reasoning/corpus_resample.py
   - reasoning/counter_lasso.py
   - reasoning/document_tree.py
+  - reasoning/formula_wheel_ranking.py
   - reasoning/inert_counter.py
+  - reasoning/intake_census.py
   - reasoning/law_triage.py
   - reasoning/native_parity.py
   - reasoning/native_words.py
+  - reasoning/noisecore_engine.py
+  - reasoning/noisecore_primality.py
   - reasoning/norm256_hex.py
   - reasoning/now_float_control.py
   - reasoning/now_receipt.py
+  - reasoning/nowmoment_ladder.py
   - reasoning/operation_escalation.py
   - reasoning/placement_guard.py
   - reasoning/probe_budget.py
@@ -42,6 +47,7 @@ file_refs:
   - reasoning/stray_blind.py
   - reasoning/substrate_cognition.py
   - reasoning/typed_plans.py
+  - reasoning/ubp_lexicon.py
   - runtime/router.py
   - runtime/toolbox.py
   - tools.py

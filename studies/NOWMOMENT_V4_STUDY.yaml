@@ -21,6 +21,7 @@ file_refs:
   - substrate/construction_ladder.py
   lean:
   - AxiomAuditAll
+  - ConnectedMachine
   lean_held: []
   lean_missing: []
   missing: []
