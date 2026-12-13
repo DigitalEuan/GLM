@@ -1936,7 +1936,13 @@ PYTHONPATH=src python3 -m glm_universal.tools idle              # the parts noth
 
 ---
 
-*Last altered 13 December 2026 (Phase 250: the `tools idle` line above -- the
+*Last altered 13 December 2026 (Phase 251: the `tools idle` line above reads a
+use from the syntax tree, not from the words of a file -- an import, an
+identifier, an attribute or a name handed to `importlib.import_module`, so a
+comment, a docstring or a message is not a reader; the tighter rule found five
+modules and each has a reader in `tests/test_idle_parts.py`, so the count stays
+pinned at 0 and the census costs about 2 s.  Phase 250: the `tools idle` line
+above -- the
 parts of the machine nothing runs, measured as *nothing in the tree names it*
 (611 package modules, 7 examples, 55 tools; 5 idle before the round, 0 after),
 with the count pinned at 0 in `constants.IDLE_PARTS` and held by

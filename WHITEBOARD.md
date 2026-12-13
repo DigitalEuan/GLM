@@ -1,5 +1,32 @@
 # Whiteboard — the round in progress
 
+## No round in flight — the idle rule reads uses (13 December 2026, Phase 251)
+
+**The line.** Make the naming rule read real uses rather than a mention in a
+comment, cut the 58-second demo test, and take the next development task.
+
+**What changed.** The census read the words of a file in Phase 250, so a
+comment or a docstring counted as a reader. It now sieves with the words, reads
+the import lines without a syntax tree, and parses only a file that could name
+the stem: an import, an identifier, an attribute or a name handed to
+`importlib.import_module` is a use. 44 files are parsed and the census costs
+about 2 s.
+
+**Found and given a point.** Five modules had only a mention: the three
+examples `encoding_poc`, `integrated_nrci`, `scaled_carriers`, the intake's
+`fallback_tests` runner, and the sandbox's `attention_simulator`. Each has a
+reader in `tests/test_idle_parts.py` that runs it and reads a figure, so the
+pinned count stays 0.
+
+**The demo test.** 58 s for seven demos, because two walk the lattice.
+`demo_tct.DEMOS` names each demo and `main(only)` runs the ones a caller names,
+so the test runs `cross domain` — the one whose data path was wrong — and
+checks the list still holds all seven. The file: 15 s.
+
+Resume with `PYTHONPATH=src .venv/bin/python -m glm_universal.tools idle`.
+
+*Last altered 13 December 2026 (Phase 251).*
+
 ## No round in flight — the pointless things, listed (13 December 2026, Phase 250)
 
 **The line.** The owner asked for the pointless things to be found, listed, and

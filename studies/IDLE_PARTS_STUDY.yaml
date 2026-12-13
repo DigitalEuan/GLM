@@ -7,8 +7,8 @@
 # Last altered 13 December 2026 (study_manifest --sync).
 
 controls: []
-deciding_figure: 611 package modules, 7 examples and 55 tools read; 5 idle parts before the round, 0 after;
-  35 of the 55 tools reached by a question.
+deciding_figure: 611 package modules, 7 examples and 55 tools read; 35 of the 55 tools reached by a question;
+  5 idle parts under the syntax-tree rule, 0 after; the census costs about 2 s and the test file 15 s.
 directives:
 - D13
 evidence: []
@@ -16,17 +16,21 @@ faculty: unknown
 file_refs:
   code:
   - examples/demo_tct.py
+  - examples/encoding_poc.py
+  - examples/integrated_nrci.py
+  - examples/scaled_carriers.py
   - examples/semantic_replacement.py
   - intake/compat/phase1_convergence.py
+  - intake/fallback_tests.py
   - reasoning/idle_parts.py
+  - sandbox/attention_simulator.py
   - tools.py
   lean: []
   lean_held: []
   lean_missing: []
   missing: []
   prose: IDLE_PARTS_STUDY.md
-  test:
-  - test_idle_parts.py
+  test: []
   wheel: []
 follow_ups: []
 hand_fields: []
@@ -52,7 +56,7 @@ marks:
 perturbations: []
 phase: 0
 predecessors: []
-question: Which parts of the machine does nothing run — no import, no test, no question — and for each
+question: Which parts of the machine does nothing use — no import, no call, no question — and for each
   one, is there a point to it, or does it move aside?
 recomputed_by: '`glm_universal.reasoning.idle_parts.report`'
 related: []
@@ -64,12 +68,12 @@ sections:
   heading: Tier 0 — the coarse read
 - anchor: 1-the-rule
   heading: 1. The rule
-- anchor: 2-the-list
-  heading: 2. The list
+- anchor: 2-the-list-and-the-point-each-one-has
+  heading: 2. The list, and the point each one has
 - anchor: 3-the-marks
   heading: 3. The marks
-- anchor: 4-the-control
-  heading: 4. The control
+- anchor: 4-the-controls
+  heading: 4. The controls
 - anchor: 5-what-it-does-not-cover
   heading: 5. What it does not cover
 status: closed
@@ -77,9 +81,8 @@ successors: []
 superseded_by: ''
 supersedes: []
 title: 'The idle parts: what nothing runs, and the point each one got'
-verdict: 'The tree was tighter than it looked and five things were idle. Two examples were named by nothing,
-  and one of them no longer ran: its last demo read the element data by a relative path and failed from
-  the repository root. Three tools answered only to a person who already knew their names. Each part now
-  has a point that a test holds, and the count of idle parts is pinned at zero, so a new one fails the
-  test instead of joining a list nobody reads.'
+verdict: 'The tighter rule found five parts the loose one had called used: a comment or a docstring had
+  counted as a use. Three examples, the intake''s fallback test runner and the sandbox''s attention simulator
+  are named nowhere else in the tree. Each has a reader now, and the count of idle parts is pinned at
+  zero, so a new one fails a test instead of joining a list nobody reads.'
 wobble_deps: []
