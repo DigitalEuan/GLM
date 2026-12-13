@@ -326,3 +326,20 @@ and the octads uniform; then §5's four Lean files written and named in §5 and
 §8, the static check green, the build still the owner's; then the four files
 rewritten to rest on evaluation rather than on named lemmas, and §5's "What
 each file rests on" recording which proofs the build still has to confirm).*
+
+## The folders, one at a time
+
+
+The register D23 asks for: one row per folder of the supplied item,
+what it holds, and its verdict. `named` means the study names the
+folder and does not read it; `unread` means the study does not name
+it at all. Neither is a reading, and the census counts both.
+
+
+| folder | what it holds | verdict |
+|---|---|---|
+| `01/` | 39 files: 21 Python, 7 JSON, 6 PNG | named |
+| `02/` | 11 files: 4 Python, 3 markdown, 3 JSON | named |
+| `hodge/` | 95 files: 31 Python, 20 JSON, 19 markdown | named |
+
+*Last altered 13 December 2026 (D23: the folder register -- every folder of the supplied item, with what it holds and its verdict).*

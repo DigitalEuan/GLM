@@ -806,3 +806,19 @@ reaches the space.
 
 *Last altered 13 December 2026 (Phase 249: §19 -- the space reached by a
 question, and the take re-taken).*
+
+## The folders, one at a time
+
+
+The register D23 asks for: one row per folder of the supplied item,
+what it holds, and its verdict. `named` means the study names the
+folder and does not read it; `unread` means the study does not name
+it at all. Neither is a reading, and the census counts both.
+
+
+| folder | what it holds | verdict |
+|---|---|---|
+| `scripts/` | 32 Python scripts | named |
+| `working/` | 116 files: 112 JSON, 2 Python, 2 markdown | named |
+
+*Last altered 13 December 2026 (D23: the folder register -- every folder of the supplied item, with what it holds and its verdict).*

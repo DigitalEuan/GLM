@@ -106,6 +106,8 @@ sections:
   heading: 9. The census, read (I3, I4)
 - anchor: 10-the-line-that-reaches-it-13-december-2026
   heading: 10. The line that reaches it (13 December 2026)
+- anchor: the-folders-one-at-a-time
+  heading: The folders, one at a time
 status: closed
 successors: []
 superseded_by: ''

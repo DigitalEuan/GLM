@@ -131,3 +131,18 @@ The claim-level reading stands from the first attempt: **Protocol IV's 100% is a
 **I2, written 9 December 2026 — the proof is owed.** `RequestProject/GLM/WobbleBits.lean` states the four claims of §5 and is imported by `AxiomAuditAll.lean`. `lean_check` passes: 432 files (181 `module` files), 9776 declarations, no `sorry`, no `axiom`, no import cycle, every import resolving and every file named by the audit. Three claims cite the tree's existing lemmas (`gray_single_bit`, `sum_flipCount`, `flipCount_allones`); the cliff bound inside the window and the integer residue are new, and the second rests only on `Nat.div_add_mod` and `Nat.mod_lt`. **This is a static check, not a build**: no Lean toolchain exists on this machine, so no proof here is typechecked, and the mark stays open until `scripts/rebuild_lean.sh` runs on the owner's machine and writes the build record.
 
 What this leaves: the item's Protocol I figures are confirmed by the round's own exact computation (§4) and by its own run, and its two scripts now run where they stand. The next mark is I3's instrument; then the build for I2.
+
+## The folders, one at a time
+
+
+The register D23 asks for: one row per folder of the supplied item,
+what it holds, and its verdict. `named` means the study names the
+folder and does not read it; `unread` means the study does not name
+it at all. Neither is a reading, and the census counts both.
+
+
+| folder | what it holds | verdict |
+|---|---|---|
+| `Exact Integer Wobble/` | 14 files: 7 JSON, 2 Python, 2 markdown, 2 PNG | named |
+
+*Last altered 13 December 2026 (D23: the folder register -- every folder of the supplied item, with what it holds and its verdict).*

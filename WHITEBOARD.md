@@ -1,5 +1,34 @@
 # Whiteboard — the round in progress
 
+## No round in flight — the recent items registered per folder (13 December 2026, Phase 257)
+
+**The line.** Give every item taken since 10 December a register per folder,
+before touching its claims.
+
+**The rule as a number.** `reasoning/item_depth.py` reads every intake record
+that has folders, finds its study, and parses the register table in the section
+*The folders, one at a time*. `tools item-depth` prints the count. A folder with
+no row fails it, and so does an item at `measured` or later with an `unread`
+folder. Before that stage an `unread` folder is allowed and counted.
+
+**Registers written.** Ten studies: CENT_WHEELS, LEECHLEAN, SQUARE_TABLE,
+PIRG_LATTICE, CATENARY_HODGE_PACKAGE, DIMENSIONS_ARISTOTLE, EXACT_ARITHMETIC,
+WOBBLE_BIT_REVERSIBILITY, EXACT_COMPARE and RGB. Each row says what the folder
+holds -- file count and kinds -- and its verdict.
+
+**Measured.** 10 items taken since 10 December 2026 hold 46 folders: 4 taken,
+17 named and not read, 14 unread, 9 with no code, 0 with no row. In all, 22
+items hold folders. The census names the gaps it cannot register: 3 items with
+folders have no study (ARC_AGI, erdos_lefttosolve_study, lean_to_add), and 9
+older items at `measured`, `absorbed` or `closed` have no register.
+
+**Not done.** No held check ran. The 14 `unread` folders are the next work; the
+most developed system in each is taken in the next rounds.
+
+Resume with `PYTHONPATH=src .venv/bin/python -m glm_universal.tools item-depth`.
+
+*Last altered 13 December 2026 (Phase 257).*
+
 ## No round in flight — aristotle taken, and its tie rule found (13 December 2026, Phase 256)
 
 **The line.** Take `aristotle/` properly, one folder as D23 says, and check the

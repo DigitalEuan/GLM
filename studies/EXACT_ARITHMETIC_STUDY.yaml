@@ -4,7 +4,7 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 6 December 2026 (study_manifest --sync).
+# Last altered 13 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: 'Taken 6 December 2026 against the bars §3 fixed: on the nine discrete decisions of §4
@@ -42,7 +42,7 @@ follow_ups: []
 hand_fields: []
 id: EXACT_ARITHMETIC_STUDY
 junctions: []
-last_altered: 6 December 2026
+last_altered: 13 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -94,6 +94,8 @@ sections:
   heading: 9. The query kind
 - anchor: 10-what-this-changes-downstream-and-in-what-order
   heading: 10. What this changes downstream, and in what order
+- anchor: the-folders-one-at-a-time
+  heading: The folders, one at a time
 status: closed
 successors: []
 superseded_by: ''

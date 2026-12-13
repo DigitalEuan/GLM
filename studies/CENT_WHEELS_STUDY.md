@@ -533,3 +533,27 @@ functional.
 * The Lean build of `Wheels/CentWheels.lean` is confirmed only by the owner's
   rebuild log (`scripts/rebuild_lean.sh`); until it is, the 24 wheels are
   installed provisionally and say so (§8.2).
+
+## The folders, one at a time
+
+
+The register D23 asks for: one row per folder of the supplied item,
+what it holds, and its verdict. `named` means the study names the
+folder and does not read it; `unread` means the study does not name
+it at all. Neither is a reading, and the census counts both.
+
+
+| folder | what it holds | verdict |
+|---|---|---|
+| `applications/` | 23 markdown files | no code |
+| `artifacts/` | one PNG | no code |
+| `cent_compiler/` | 76 files: 75 Python and one HTML, the compiler | named |
+| `docs/` | 64 files: 54 markdown, 6 JSON, 4 Python | unread |
+| `examples/` | 90 files: 49 JSON, 23 `.cir` circuits, 17 markdown | no code |
+| `patches/` | 3 patch files and a note | unread |
+| `review/` | one Python file | unread |
+| `tests/` | 35 files: 34 Python | named |
+| `tools/` | one Python file | unread |
+| `wheels/` | 41 JSON wheel tables, the fifteen cent wheels | taken |
+
+*Last altered 13 December 2026 (D23: the folder register -- every folder of the supplied item, with what it holds and its verdict).*

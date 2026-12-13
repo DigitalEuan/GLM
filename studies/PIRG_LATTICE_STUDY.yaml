@@ -4,7 +4,7 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 11 December 2026 (study_manifest --sync).
+# Last altered 13 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: 26 of 26 groups; five battery cases; margins of 2^-60 decided; cap 3 returns `inconclusive`
@@ -30,7 +30,7 @@ follow_ups: []
 hand_fields: []
 id: PIRG_LATTICE_STUDY
 junctions: []
-last_altered: 11 December 2026
+last_altered: 13 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -67,6 +67,8 @@ sections:
   heading: 4. What it gives the machine
 - anchor: 5-re-running-it
   heading: 5. Re-running it
+- anchor: the-folders-one-at-a-time
+  heading: The folders, one at a time
 status: closed
 successors: []
 superseded_by: ''

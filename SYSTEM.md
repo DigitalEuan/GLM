@@ -1936,10 +1936,15 @@ PYTHONPATH=src python3 -m glm_universal.tools spatial-arithmetic  # the item's e
 PYTHONPATH=src python3 -m glm_universal.tools spatial-calc "3+4*5"  # the item's calculator: the expression laid out as shapes, then read back (23)
 PYTHONPATH=src python3 -m glm_universal.tools totient  # the item's sub-cycles of an N-gon, marks first (9 s: the walk is the check)
 PYTHONPATH=src python3 -m glm_universal.tools lattice-shortcut  # the item's Leech metric on the machine's Golay code, marks first
+PYTHONPATH=src python3 -m glm_universal.tools item-depth  # D23's census: every folder of every item taken since 10 December 2026, its verdict, and the unread count
 PYTHONPATH=src python3 src/GLM.py -q "what is the spatial arithmetic"  # the same, as a question
 ```
 
 ---
+
+*Last altered 13 December 2026 (Phase 257: the `item-depth` line above --
+D23's census read for every intake item with folders: the study's register
+parsed per folder, the verdict counted, and the gate held at `measured`).*
 
 *Last altered 13 December 2026 (Phase 256: the `lattice-shortcut` line above --
 the most developed system of the item's `aristotle/` folder taken on the

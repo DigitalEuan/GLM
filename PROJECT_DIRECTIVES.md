@@ -720,11 +720,16 @@ with a 124,251-case census, found in its fourth (§14). Both sat in folders an
 earlier round had named and passed over. Each missed folder costs a later
 round, and the later round pays for the first one's shortcut.
 
-**How it is held.** The item's study carries a register: one row per folder,
-what it holds, and its verdict -- `taken`, `taken in §N`, `not taken yet`,
-`no code`, or `moved out` with where it went. `tests/test_item_depth.py` reads
-the folder list from the disk and fails when the study does not name a folder,
-or when a name the item no longer holds does not say that it moved.
+**How it is held.** The item's study carries a register, in a section headed
+*The folders, one at a time*: one row per folder, what it holds, and its
+verdict -- `taken`, `named` (the study mentions it and does not read it),
+`unread` (the study does not mention it), `no code` (documents, data, figures),
+`not taken yet`, or `moved out` with where it went. `tests/test_item_depth.py`
+and `tools item-depth` read the folder list from the disk for every item with
+folders, and fail when a folder has no row, when a name the item no longer
+holds does not say that it moved, or when an item at `measured` or later
+carries an `unread` folder. Before that stage an `unread` folder is allowed and
+counted, so the open work is a number and not a feeling.
 
 **What a verdict must carry.** `not taken yet` names the round that will take
 it and what the folder holds; `no code` names what was read instead; `moved

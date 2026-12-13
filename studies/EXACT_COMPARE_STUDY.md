@@ -171,3 +171,24 @@ PYTHONPATH=src python3 -c "from glm_universal.reasoning import exact_compare as 
 PYTHONPATH=src python3 -c "from glm_universal.runtime.toolbox import run_tool; print(run_tool('tool compare 1/3 + 2^-60, 1/3'))"
 PYTHONPATH=src python3 src/GLM.py -q "is 1/3 + 2^-60 below 1/3"
 ```
+
+## The folders, one at a time
+
+
+The register D23 asks for: one row per folder of the supplied item,
+what it holds, and its verdict. `named` means the study names the
+folder and does not read it; `unread` means the study does not name
+it at all. Neither is a reading, and the census counts both.
+
+
+| folder | what it holds | verdict |
+|---|---|---|
+| `Process-Based Exact Arithmetic/` | 15 files: 7 Python, 4 Lean | named |
+| `atlas_of_exact-arithmetic_discoveries/` | 27 files: 11 text, 9 Python, 6 Lean | unread |
+| `elf/` | 137 files: 74 Word, 35 Python, 17 spreadsheets, 8 CSV | named |
+| `model_sketch/` | 10 files: 5 Python, 3 text, one Lean, one markdown | named |
+| `pirg_lattice/` | 19 files: 11 Python, 4 JSON | named |
+| `sqloop/` | 117 files: 64 JSON, 36 Python, 5 C++ | named |
+| `square_packing/` | 4 files: 2 markdown, one Word, one HTML | no code |
+
+*Last altered 13 December 2026 (D23: the folder register -- every folder of the supplied item, with what it holds and its verdict).*

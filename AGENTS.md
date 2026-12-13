@@ -118,9 +118,11 @@ held. Run it when you edit `WORK.yaml` or `STATUS.md` §2.
    **An item is read folder by folder** (D23, 13 December 2026). A round names
    the most developed system in one folder of the item, runs it here, and makes
    it work with the GLM or sets it aside with evidence. The item's study
-   carries a register: one row per folder, what it holds, and its verdict. A
-   top-level look is not a reading. `tests/test_item_depth.py` fails when a
-   folder is not named.
+   carries a register: one row per folder, what it holds, and its verdict (`taken`,
+   `named`, `unread`, `no code`, `not taken yet`, `moved out`). A top-level look is
+   not a reading. `tools item-depth` and `tests/test_item_depth.py` read the folder
+   list from the disk for every item taken since 10 December 2026, and fail when a
+   folder has no row, or when an item at `measured` or later leaves one `unread`.
 3. **Declare before measuring.** The ladder, the controls, the pass mark and
    the perturbation are written down before the measurement (D13).
 4. **Work in one batch, then check the change.** Make every edit the step

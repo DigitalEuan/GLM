@@ -114,3 +114,21 @@ its budget, and a refusal is a result. It does not add a fourth lane.
 cd source_material/ToDo/hiding_in_floats
 python3 -m pirg_lattice.app_test
 ```
+
+## The folders, one at a time
+
+
+The register D23 asks for: one row per folder of the supplied item,
+what it holds, and its verdict. `named` means the study names the
+folder and does not read it; `unread` means the study does not name
+it at all. Neither is a reading, and the census counts both.
+
+
+| folder | what it holds | verdict |
+|---|---|---|
+| `core/` | 4 Python files | named |
+| `expand/` | 4 Python files | unread |
+| `results/` | 4 JSON result files | no code |
+| `spec/` | 2 markdown specifications | no code |
+
+*Last altered 13 December 2026 (D23: the folder register -- every folder of the supplied item, with what it holds and its verdict).*

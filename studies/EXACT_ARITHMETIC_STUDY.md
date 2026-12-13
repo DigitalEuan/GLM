@@ -263,3 +263,22 @@ battery's four decisions and four parameter sets it never ran and gets eight
 distinct answers. The count of report subjects moved 67 → 68 with it.
 
 *Last altered 6 December 2026 (§10: what the kind and the engine change in earlier studies, later studies and the GLM's own operation, and in what order).*
+
+## The folders, one at a time
+
+
+The register D23 asks for: one row per folder of the supplied item,
+what it holds, and its verdict. `named` means the study names the
+folder and does not read it; `unread` means the study does not name
+it at all. Neither is a reading, and the census counts both.
+
+
+| folder | what it holds | verdict |
+|---|---|---|
+| `Division histories as geometric traces/` | one HTML document | no code |
+| `aep/` | 3 files: 2 text and one without a suffix | no code |
+| `architectural_mathematical_findings/` | 3 files: 2 text and one without a suffix | no code |
+| `exact_arithmetic_study/` | 117 files: 61 CSV, 20 JSON, 9 Python, 9 text | named |
+| `radix_grid_pure_int/` | 13 files: 4 PNG, 2 Python, 2 text, one HTML | named |
+
+*Last altered 13 December 2026 (D23: the folder register -- every folder of the supplied item, with what it holds and its verdict).*

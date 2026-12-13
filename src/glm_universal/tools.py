@@ -2518,6 +2518,36 @@ def _lattice_shortcut(args: argparse.Namespace) -> int:
     return 0 if got["met"] == len(got["marks"]) else 1
 
 
+def _item_depth(args: argparse.Namespace) -> int:
+    """D23's census (Phase 257): every folder of every item with folders, and
+    the verdict its study records.  A finished item may not carry an `unread`
+    folder; an item before that stage may, and the count is the open work."""
+    from .reasoning import item_depth as d
+    data = d.report()
+    marks = d.marks_report(data)
+    missed = f", missed {', '.join(marks['missed'])}" if marks["missed"] else ""
+    print(f"item depth: marks {marks['met']}/3 read here met{missed}")
+    print(f"{data['recent_with_folders']} items taken since 10 December 2026 "
+          f"hold folders: {data['taken']} taken, {data['named_not_read']} named "
+          f"and not read, {data['unread']} unread, {data['no_code']} with no "
+          f"code, {data['no_row']} with no row")
+    print(f"{data['with_folders']} items with folders in all; older items with "
+          f"no register: {len(data['old_without_register'])}")
+    if data["no_study"]:
+        print(f"no study, so no register: {', '.join(data['no_study'])}")
+    if data["gate_failures"]:
+        print(f"finished with an unread folder: "
+              f"{', '.join(data['gate_failures'])}")
+    for item in data["items"]:
+        if item["unread"] or item["missing"]:
+            open_ = " ".join(item["unread"] + [f"{f} (no row)"
+                                                for f in item["missing"]])
+            print(f"  {item['id']} [{item['stage']}]: {open_}")
+    if args.json:
+        print(json.dumps(_plain(data), indent=1, sort_keys=True))
+    return 0 if marks["met"] == len(marks["marks"]) else 1
+
+
 def _idle(args: argparse.Namespace) -> int:
     """The parts of the machine nothing runs (Phase 250): the marks of
     ``studies/IDLE_PARTS_STUDY.md`` first, then the counts -- a package module
@@ -8071,6 +8101,12 @@ def _parser() -> argparse.ArgumentParser:
     lat.add_argument("--json", action="store_true",
                      help="also print every figure")
     lat.set_defaults(handler=_lattice_shortcut)
+    idep = sub.add_parser("item-depth",
+                          help="D23: every folder of every item with folders, "
+                               "and the verdict on it")
+    idep.add_argument("--json", action="store_true",
+                      help="also print every row")
+    idep.set_defaults(handler=_item_depth)
 
     idp = sub.add_parser(
         "idle",

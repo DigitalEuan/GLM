@@ -157,3 +157,21 @@ a later version of the same table. **The item is supplied and is not edited
   questions reach the machine through `tool squares`, and the sentence routes
   "score the square table" and "score the square table 26" reach the planner's
   `squares` frame.
+
+## The folders, one at a time
+
+
+The register D23 asks for: one row per folder of the supplied item,
+what it holds, and its verdict. `named` means the study names the
+folder and does not read it; `unread` means the study does not name
+it at all. Neither is a reading, and the census counts both.
+
+
+| folder | what it holds | verdict |
+|---|---|---|
+| `json/` | 23 JSON result files | no code |
+| `notes/` | 17 markdown notes | no code |
+| `scripts/` | 287 files: 282 Python, 3 JavaScript, one JSON and one shell | named |
+| `workspace/` | 880 files: 358 JSON, 243 SVG, 131 Python, 47 markdown | unread |
+
+*Last altered 13 December 2026 (D23: the folder register -- every folder of the supplied item, with what it holds and its verdict).*
