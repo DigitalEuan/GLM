@@ -1,5 +1,36 @@
 # Whiteboard — the round in progress
 
+## No round in flight — is it useful on the machine's own structures? (13 December 2026, Phase 253)
+
+**The line.** A user asked whether spatial arithmetic is available and useful
+for investigating information structures, and to look deeper.
+
+**Available.** Yes: `tools spatial-arithmetic`, one English opening, and the
+same answer from `GLM.py -q "what is the spatial arithmetic"` in 8.6 s.
+
+**Declared before the reading.** S4 the encoding reads a structure's size and
+nothing else, S5 the channel reads nothing at a structure's own scale. Both
+met.
+
+**Measured.** The machine's own counts (`substrate.mog`): 24 coordinates name
+10, 4,096 codewords name 2,046, 759 octads name −377, and each value
+re-encodes to its count. At the extent 24, every one of 25 distances reads
+nothing; the radius `d/m` reads all four multipliers. Plants: a wrong I4 makes
+the line exit 1 naming I4, and a structure below the base makes it exit 1 with
+`fell out of the image`. 21 tests pass in 0.56 s.
+
+**The answer.** Available, and not useful as an instrument on a structure: the
+encoding is a bijection, so it reads the number of parts in another form, and
+the channel needs a radius chosen to make the ratio 3 to 6. What it is useful
+for is what §9–§10 give: the item's claims, checked exactly and reachable by a
+question.
+
+**Not done.** No held check ran; no Lean build ran, so I5 is still owed.
+
+Resume with `PYTHONPATH=src .venv/bin/python -m glm_universal.tools spatial-arithmetic`.
+
+*Last altered 13 December 2026 (Phase 253).*
+
 ## No round in flight — the next development task, and the check it is not idle (13 December 2026, Phase 252)
 
 **The line.** Take the first open intake record that no `glm_use` reached, and

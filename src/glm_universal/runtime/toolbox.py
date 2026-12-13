@@ -38,6 +38,11 @@ import of the corpus package now reaches them by the census's rule -- see
 Last altered 10 December 2026 (the roadmap round, P2's dashboard: `tool
  dashboard`, safety and coverage reported apart over the seven scored sets --
  the answer to the item's "a dashboard that reports the two apart").
+Last altered 13 December 2026 (Phase 253: `tool spatial arithmetic` also reads
+ the machine's own structures through the encoding -- 24, 4,096 and 759 parts
+ name 10, 2,046 and -377, each naming its count again, so the encoding says a
+ structure's size and nothing else -- and the channel at a structure's own
+ scale, where 25 of 25 distances read nothing).
 Last altered 13 December 2026 (Phase 252: `tool spatial arithmetic`, the
  intake item's encoding, threshold and precedence read exactly, marks first
  -- `spatial_arithmetic` was measurement-only and is reached by a question
@@ -2799,7 +2804,8 @@ def _rgb_space(arg: str) -> ToolResult:
 
 def _spatial_arithmetic(arg: str) -> ToolResult:
     """``tool spatial arithmetic`` -- the intake item's three claims read
-    exactly, marks first (D13).  Phase 252.
+    exactly, marks first (D13).  Phase 252; Phase 253 adds the machine's own
+    structures and the channel at a structure's own scale.
 
     The module reads the item's I2 (the encoding is a bijection), I3 (the
     operator channel is one integer, read at a threshold) and I4 (precedence
@@ -2810,6 +2816,12 @@ def _spatial_arithmetic(arg: str) -> ToolResult:
     from ..reasoning import spatial_arithmetic as sa
     got = sa.check()
     bj, th, pr = got["bijection"], got["threshold"], got["precedence"]
+    st, sc = got["structures"], got["scale"]
+    sizes = ", ".join(f"{r['count']} -> {r['value']}" for r in st["rows"])
+    structures_ok = (st["read"] == st["count"]
+                     and st["round_trip"] == st["count"])
+    scale_ok = (sc["read_nothing"] == sc["distances"]
+                and sc["control_reads"] == len(sa.OPCODES))
     marks = {
         "I2": bool(bj["injective"] and bj["left_inverse"]),
         "I3": bool(th["interior_equal"]) and th["interior_reads"] == 16,
@@ -2830,7 +2842,17 @@ def _spatial_arithmetic(arg: str) -> ToolResult:
             f"from the left-to-right reading, "
             f"{got['placement_agrees']} of {got['placement_controls']} "
             f"placement controls agree; the table is {got['table_keys']} "
-            f"and distinct {got['table_distinct']}")
+            f"and distinct {got['table_distinct']}"
+            f"; on the machine's own structures {st['read']} of "
+            f"{st['count']} sizes read, {sizes}, each naming its count again "
+            f"{st['round_trip']} of {st['count']}"
+            + ("" if structures_ok else ", missed: a structure fell out of "
+               "the image")
+            + f"; at a structure's own scale {sc['extent']} the channel reads "
+            f"nothing, {sc['read_nothing']} of {sc['distances']} distances, "
+            f"while a radius chosen for the multiplier reads "
+            f"{sc['control_reads']} of {len(sa.OPCODES)}"
+            + ("" if scale_ok else ", missed: the scale control"))
     figures = {
         "values": bj["values"], "node span": list(bj["node_span"]),
         "injective": bj["injective"],
@@ -2842,9 +2864,13 @@ def _spatial_arithmetic(arg: str) -> ToolResult:
         "placement controls agree":
             f"{got['placement_agrees']}/{got['placement_controls']}",
         "table": list(got["table_keys"]),
+        "structures read": f"{st['read']}/{st['count']}",
+        "structure values": {r["structure"]: r["value"] for r in st["rows"]},
+        "distances read at own scale": sc["read_nothing"],
         "marks met": f"{met}/{len(marks)} read here",
     }
-    return ToolResult(met == len(marks), text, figures)
+    return ToolResult(met == len(marks) and structures_ok and scale_ok,
+                      text, figures)
 
 
 def _idle(arg: str) -> ToolResult:
@@ -3275,7 +3301,8 @@ TOOLS: Tuple[Tool, ...] = (
     Tool("spatial arithmetic", "reasoning.spatial_arithmetic", "the intake "
          "item's encoding, operator channel and precedence read exactly, "
          "marks first: 41 values, 16 interior reads, and 9 expressions in "
-         "agreement with exact arithmetic", "derive", (),
+         "agreement with exact arithmetic; and the machine's own structures "
+         "read through it, 3 of 3 sizes naming their count again", "derive", (),
          "studies/SPATIAL_ARITHMETIC_STUDY.md", _spatial_arithmetic,
          takes="nothing: the item's own labels and table are the whole input"),
     Tool("rgb space", "reasoning.rgb_space", "the supplied RGB study's "

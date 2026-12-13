@@ -1932,13 +1932,19 @@ PYTHONPATH=src python3 -m glm_universal.tools ubp-lexicon       # the two UBP ta
 PYTHONPATH=src python3 src/GLM.py -q "what is the nowmoment ladder"  # the same, as a question
 PYTHONPATH=src python3 src/GLM.py -q "what is the rgb space"   # the RGB space, marks first
 PYTHONPATH=src python3 -m glm_universal.tools idle              # the parts nothing runs
-PYTHONPATH=src python3 -m glm_universal.tools spatial-arithmetic  # the item's encoding, threshold and precedence, marks first
+PYTHONPATH=src python3 -m glm_universal.tools spatial-arithmetic  # the item's encoding, threshold and precedence, then the machine's own structures, marks first
 PYTHONPATH=src python3 src/GLM.py -q "what is the spatial arithmetic"  # the same, as a question
 ```
 
 ---
 
-*Last altered 13 December 2026 (Phase 252: the `spatial-arithmetic` and `what
+*Last altered 13 December 2026 (Phase 253: the `spatial-arithmetic` line above
+now also reads the machine's own structures through the item's encoding --
+24, 4,096 and 759 parts name 10, 2,046 and -377, each naming its count again
+-- and the operator channel at a structure's own scale, where 25 of 25
+distances read nothing; so the item is available and is not an instrument on an
+information structure (SPATIAL_ARITHMETIC_STUDY §11).  Phase 252: the
+`spatial-arithmetic` and `what
 is the spatial arithmetic` lines above -- the first open intake record no
 `glm_use` reached now answers a question, its three marks first, and its
 `MEASUREMENT_ONLY` declaration is gone with the reach (the wiring census reads

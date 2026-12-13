@@ -4,9 +4,13 @@
 
 **Question.** Does the supplied item `spatial_arithmetic_study` help the GLM as it offers, once its tests pass, its finite claims are proved in Lean and its help is measured?
 
-**Verdict.** measured: six marks are read in §9 — I1 to I4 met, I5 written and statically checked with its build record owed, I6 read on the declared scope and not claimed — the review cut two of §4's declarations, the flat copy of the Cube surface layer is retired so that every Lean name has one definition, and the help is zero. Phase 252 gives it one road: the item's three claims answer a question (`tool spatial arithmetic`, §10).
+**Verdict.** measured: six marks are read in §9 — I1 to I4 met, I5 written and statically checked with its build record owed, I6 read on the declared scope and not claimed — the review cut two of §4's declarations, the flat copy of the Cube surface layer is retired so that every Lean name has one definition, and the help is zero. Phase 252 gives it one road: the item's three claims answer a question (`tool spatial
+arithmetic`, §10). Phase 253 reads it on the machine's own structures (§11): the
+encoding names a structure's size and nothing else, and at a structure's own
+scale the channel reads nothing, so the item is available and is not an
+instrument on an information structure.
 
-**Deciding figure.** 41 of 41 round trips, 16 of 16 interior reads, and 9 of 9 expressions agreeing while the left-to-right control separates 3.
+**Deciding figure.** 41 of 41 round trips, 16 of 16 interior reads, and 9 of 9 expressions agreeing while the left-to-right control separates 3; and on the machine's own structures 3 of 3 sizes read with each value naming its count again, while 25 of 25 distances at a structure's own extent read nothing.
 
 **Recomputed by.** (hand-written argument; nothing to recompute)
 
@@ -16,7 +20,7 @@
 
 *Created 7 December 2026 by `python3 -m glm_universal.intake scaffold spatial_arithmetic_study` (directive D22). Every passage still marked as to be written is filled in, and the marks of §3 fixed, before any code of the round exists; the intake's measured gate refuses the study while any is left.*
 
-*Last altered 13 December 2026 (Phase 252: §10 -- the reading reached by a question, its marks declared before the reading was taken).*
+*Last altered 13 December 2026 (Phase 253: §11 -- the item read against the machine's own structures and at a structure's own scale, its marks declared before the reading was taken).*
 
 ## 0. What this document is
 
@@ -208,3 +212,48 @@ reading. The item's record carries the run — `intake use` recorded a pass on
 13 December 2026 — and the intake's never-run backlog falls from 8 to 7
 (`constants.INTAKE_NEVER_RUN`). Nothing else moved: no query kind was added,
 no Lean build ran, and I5 is still owed to the owner's machine.
+
+## 11. Is the item useful on the machine's own structures?
+
+§9 left the item as an encoding and a lookup, and §10 gave it a question.  A
+user asked what §9 does not answer: can the machine use this while it
+investigates an information structure?  Two marks are declared here, before the
+reading.  Both are read through `tool spatial arithmetic`, and the counts are
+the machine's own (`substrate.mog`), not a table typed here (D21).
+
+| mark | what it claims | met when |
+|---|---|---|
+| **S4** | the encoding reads a structure's size and nothing else | each of the machine's structures decodes, its value re-encodes to the same count and its magnitude is `(count - 4) // 2`, while a structure of fewer than four parts falls out of the image; the tool line exits 1 when one does |
+| **S5** | the channel reads nothing at a structure's own scale | with the radius the structure's whole extent (24 parts), every distance 0 to 24 reads nothing (25 of 25), while the radius that makes the ratio `m` reads all four multipliers |
+
+What the marks do not claim: that the item is useful.  S4 can be met by a
+reading that says the item is **not** useful, and that reading would go in the
+record.  Nothing is installed by §11: the module stays a measurement, and the
+tool line gains the two clauses and their control.
+
+**The reading, taken 13 December 2026: S4 and S5 met.**
+
+* **S4.** The machine's three structures read: the carrier's 24 coordinates
+  name 10, the code's 4,096 codewords name 2,046, and its 759 octads name
+  −377. Each value re-encodes to its own count (`nodes(10) = 24`,
+  `nodes(2046) = 4096`, `nodes(-377) = 759`), its magnitude is
+  `(count - 4) // 2` and its sign comes from the count's parity. So the
+  reading is the count in another form: the encoding says how many parts a
+  structure has, and nothing else about it. A structure of three parts falls
+  out of the image — the item's guard returns 0, which is not a reading of
+  that structure — and the tool line exits 1 with `fell out of the image`
+  when a fourth, planted structure is below the base
+  (`test_the_tool_line_moves_when_a_structure_does_not_read`).
+* **S5.** With the radius the structure's whole extent (24 parts), the ratio of
+  a distance to the extent is at most `1`, so all 25 distances from 0 to 24
+  read nothing: `2.5` is the table's lowest boundary. The control puts the
+  radius at `d / m` and reads all four multipliers, 4 of 4. The channel is not
+  scale-free: it carries one integer when a caller picks the radius that makes
+  the ratio 3 to 6, and carries nothing at a structure's own scale.
+
+**The answer to the question that was asked.** The item is **available** — a
+tool line, a CLI and a question (§10) — and it is **not useful as an
+instrument** on an information structure: the encoding reads the number of parts and gives
+it back written differently, and the channel needs a radius chosen for it.
+What it is useful for is what §9 and §10 give: the item's own claims, read
+exactly and reachable by a question.  Nothing is installed by §11.

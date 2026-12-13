@@ -8,7 +8,8 @@
 
 controls: []
 deciding_figure: 41 of 41 round trips, 16 of 16 interior reads, and 9 of 9 expressions agreeing while
-  the left-to-right control separates 3.
+  the left-to-right control separates 3; and on the machine's own structures 3 of 3 sizes read with each
+  value naming its count again, while 25 of 25 distances at a structure's own extent read nothing.
 directives:
 - D7
 - D21
@@ -72,6 +73,8 @@ marks:
   - S1
   - S2
   - S3
+  - S4
+  - S5
   met:
   - I1
   - I2
@@ -80,6 +83,8 @@ marks:
   - S1
   - S2
   - S3
+  - S4
+  - S5
   missed: []
 perturbations: []
 phase: 0
@@ -116,6 +121,8 @@ sections:
   heading: 9. The readings
 - anchor: 10-the-reading-reached-by-a-question
   heading: 10. The reading, reached by a question
+- anchor: 11-is-the-item-useful-on-the-machines-own-structures
+  heading: 11. Is the item useful on the machine's own structures?
 status: closed
 successors: []
 superseded_by: ''
@@ -125,5 +132,7 @@ verdict: 'measured: six marks are read in §9 — I1 to I4 met, I5 written and s
   build record owed, I6 read on the declared scope and not claimed — the review cut two of §4''s declarations,
   the flat copy of the Cube surface layer is retired so that every Lean name has one definition, and the
   help is zero. Phase 252 gives it one road: the item''s three claims answer a question (`tool spatial
-  arithmetic`, §10).'
+  arithmetic`, §10). Phase 253 reads it on the machine''s own structures (§11): the encoding names a structure''s
+  size and nothing else, and at a structure''s own scale the channel reads nothing, so the item is available
+  and is not an instrument on an information structure.'
 wobble_deps: []

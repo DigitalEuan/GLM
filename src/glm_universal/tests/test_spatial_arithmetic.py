@@ -6,8 +6,9 @@ the operator channel carries one integer read at a threshold (I3), and the
 expressions agree with exact arithmetic under standard precedence while the
 left-to-right control separates three of them (I4).  Created 7 December 2026.
 
-*Last altered 13 December 2026 (Phase 252: the tool line that answers a
-question, and the control that plants a wrong reading so the line can fail).*
+*Last altered 13 December 2026 (Phase 253: the machine's own structures read
+through the encoding, the channel at a structure's own scale, and the control
+that makes the tool line fail when a structure falls out of the image).*
 """
 
 from fractions import Fraction
@@ -138,3 +139,56 @@ def test_the_tool_line_moves_when_a_mark_does():
         sa.check = real
     assert not got.ok
     assert "missed I4" in got.text
+
+
+def test_the_machines_structures_read_their_size_only():
+    """Phase 253: the counts are the machine's own, and each names its count."""
+    st = sa.structures()
+    assert [r["structure"] for r in st["rows"]] == [
+        "the carrier's coordinates", "the Golay code's codewords",
+        "the Golay code's octads"]
+    assert [r["count"] for r in st["rows"]] == [24, 4096, 759]
+    assert [r["value"] for r in st["rows"]] == [10, 2046, -377]
+    assert st["read"] == st["round_trip"] == st["count"] == 3
+
+
+def test_the_value_is_the_count_in_another_form():
+    """S4's control: magnitude and sign are the count's own, nothing else."""
+    for row in sa.structures()["rows"]:
+        assert sa.nodes(row["value"]) == row["count"]
+        assert abs(row["value"]) == row["magnitude"]
+        assert row["sign_from_parity"] is True
+    below = sa.structures()["below_base"]
+    assert below == {"count": 3, "in_image": False, "guard": 0}
+
+
+def test_at_a_structures_own_scale_the_channel_reads_nothing():
+    """S5: a ratio to the whole extent cannot reach the table."""
+    sc = sa.channel_at_scale()
+    assert sc["extent"] == 24
+    assert sc["distances"] == 25 and sc["read_nothing"] == 25
+    assert sc["highest_ratio"] == "1"
+    assert sc["control"] == {"3": 3, "4": 4, "5": 5, "6": 6}
+    assert sc["control_reads"] == 4
+
+
+def test_the_tool_line_moves_when_a_structure_does_not_read():
+    """S4's control on the line: a structure below the base makes it fail."""
+    from glm_universal.runtime import toolbox as tb
+    real = sa.check
+    try:
+        def planted():
+            got = real()
+            rows = got["structures"]["rows"] + [{
+                "structure": "a structure of three parts", "count": 3,
+                "in_image": False, "value": None, "round_trip": False,
+                "magnitude": 0, "sign_from_parity": False}]
+            return {**got, "structures": {**got["structures"], "rows": rows,
+                                          "count": 4, "read": 3,
+                                          "round_trip": 3}}
+        sa.check = planted
+        got = tb.run_tool("tool spatial arithmetic")
+    finally:
+        sa.check = real
+    assert not got.ok
+    assert "fell out of the image" in got.text
