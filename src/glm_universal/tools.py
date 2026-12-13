@@ -2518,6 +2518,31 @@ def _lattice_shortcut(args: argparse.Namespace) -> int:
     return 0 if got["met"] == len(got["marks"]) else 1
 
 
+def _design_front(args: argparse.Namespace) -> int:
+    """The item's design solver core (Phase 261): the exact Pareto front, the
+    lowest-cost choice and the gap when nothing passes, read again from the
+    item's own declared cost and error tables."""
+    from .reasoning import design_front as df
+    got = df.check()
+    missed = [name for name, ok in got["marks"].items() if not ok]
+    print(f"design front: marks {got['met']}/5 read here met"
+          + (f", missed {', '.join(missed)}" if missed else "")
+          + f"; the engine is {got['modules']} modules and {got['lines']} "
+            f"lines, and its own test is 60 of 60 in place; the log-domain "
+            f"space selects {got['log_default']['selected']} of "
+            f"{len(got['log_default']['front'])} candidates, its range request "
+            f"selects {got['log_range']['selected']} after refusing "
+            f"{got['log_range']['rejected'][0][0]}; the carry route selects "
+            f"{got['carry_default']['selected']} at 1/100 and "
+            f"{got['carry_tight']['selected']} at 1/500 after refusing "
+            f"{len(got['carry_tight']['rejected'])}; and a cost ceiling that "
+            f"nothing meets is a {got['feedback']['status']} with "
+            f"{len(got['feedback']['rejected'])} reasons and no weakened answer")
+    if args.json:
+        print(json.dumps(_plain(got), indent=1, sort_keys=True))
+    return 0 if got["met"] == len(got["marks"]) else 1
+
+
 def _leech_class(args: argparse.Namespace) -> int:
     """The item's 24-bit class map (Phase 259): a lattice point's coordinates
     in the machine's own basis, mod 2, composed by XOR -- the map the item's
@@ -8187,6 +8212,12 @@ def _parser() -> argparse.ArgumentParser:
     lch.add_argument("--json", action="store_true",
                      help="also print the marks and figures as JSON")
     lch.set_defaults(handler=_leech_class)
+    dfr = sub.add_parser("design-front",
+                         help="the item's design solver: the exact Pareto front, "
+                              "the lowest-cost choice, and the gap")
+    dfr.add_argument("--json", action="store_true",
+                     help="also print the marks and figures as JSON")
+    dfr.set_defaults(handler=_design_front)
     idep = sub.add_parser("item-depth",
                           help="D23: every folder of every item with folders, "
                                "and the verdict on it")

@@ -629,6 +629,64 @@ Phase 260, for the corpus.)
 **Marks.** X1, X2, X3 and X4 met. `tests/test_leech_class_map.py` holds six
 tests, and `tools leech-class` reads 4 of 4 marks.
 
+## 8. The folder `cent_compiler/`: the engine, and the design solver's core taken
+
+**Declared before the run (D13), 13 December 2026.**
+
+| mark | what it claims |
+|---|---|
+| **Y1** | The log-domain space's default reading is the cheapest of four non-dominated candidates. |
+| **Y2** | Its range request refuses the 8-bit enclosure at 1/2 and selects the 20-bit one. |
+| **Y3** | The carry route selects one grade at 1/100 and a tighter grade at 1/500, with the two coarser ones refused. |
+| **Y4** | A cost ceiling that nothing meets is a gap with every reason visible and no weakened target. |
+| **Y5** | The front drops a dominated candidate and keeps a cheap coarse trade-off. |
+
+**The engine, measured.** `cent_compiler/` holds 75 Python modules and 47,658
+lines, with 27 test files beside them. The largest modules are `assembly.py`
+(2,718), `discovery.py` (2,448), `dynamics.py` (2,198), `design.py` (1,953),
+`machine.py` (1,890) and `axiom_graph.py` (1,744). The package's own
+`requirements.txt` asks for NumPy only for the legacy delta-sigma simulator; the
+transfer and exact-core paths are standard library. `tests/test_design.py` is
+**60 of 60 in place** here.
+
+**The system taken: `design.py`'s decision core.** `cent solve` searches a small
+declared space, evaluates each point through an exact device binding, ranks the
+survivors on an exact Pareto front over `(cost, max_relative_error)`, selects the
+lowest-cost member, and refuses with a gap when nothing passes. That decision
+core is what the GLM gains: a finite declared space, exact rational constraints,
+a front, a choice rule and a named refusal. `reasoning/design_front.py` takes it
+with the item's own declared cost and error tables, captured from its JSON runs,
+and computes the front and the choice again.
+
+**Measured.** The log-domain space: four candidates, all non-dominated, and the
+cheapest is selected (`precision-8`). Its range request `1/2:1` refuses
+`precision-8` on enclosure width and selects `precision-20`. The carry route at
+1/100 selects `offset-1/200`; at 1/500 it refuses the two coarser grades and
+selects `offset-1/1000`. A cost ceiling of 1 on the feedback route leaves no
+passing design: the status is `gap`, every candidate carries its reason, and no
+target is weakened. The control shows the front is a front: a dominated
+candidate is dropped, and a cheap coarse option survives a dearer fine one.
+
+**A documentation drift, found.** `docs/DESIGN_SOLVER.md`'s representative output
+prints `precision-8 max_error=0.0082220858` for the default run; the code prints
+`0.0081720858` at the default input and `0.0082220858` at the range start 1/2.
+The document quotes the range run's number under the default heading.
+
+**Not taken, and why -- the future work.**
+
+| layer | size | why it waits |
+|---|---|---|
+| the three device bindings (`device.py`) | 1,421 lines, 73 material contracts | Each is a physical law with its own error budget (comparator offset, log-domain enclosure, finite-gain bias). Without them a port can only replay recorded errors, which is what §8 does. |
+| `assembly.py` and `typed_graph.py` | 2,718 lines | The largest layer and the closest to the GLM's own structures: a route as a typed graph of primitive nodes with contract ports. It is the best next round. |
+| `axiom_graph.py` and `discovery.py` | 4,192 lines | Derivation over the 39 wheels with junction merging and substitution search. The tree holds 15 cent wheels, so the wheel set must be taken first. |
+| `machine.py` | 1,890 lines | The four-stage machine template and the delta-sigma engine; needs NumPy for the executable branch. |
+| `dynamics.py` | 2,198 lines | Sampled-data and nonlinear transients with certified bounds; numerical work, not a reasoning layer. |
+| `physical.py` and `fabrication.py` | 1,354 lines | Reference netlist, DRC, thermal and parasitic checks: a geometry layer the machine has no use for yet. |
+| `webui.py` and `ui.py` | 2,115 lines | The browser and CLI front ends; not needed. |
+
+**Marks.** Y1, Y2, Y3, Y4 and Y5 met. `tests/test_design_front.py` holds seven
+tests, and `tools design-front` reads 5 of 5 marks.
+
 ## The folders, one at a time
 
 
@@ -642,7 +700,7 @@ it at all. Neither is a reading, and the census counts both.
 |---|---|---|
 | `applications/` | 23 markdown files | no code |
 | `artifacts/` | one PNG | no code |
-| `cent_compiler/` | 76 files: 75 Python and one HTML, the compiler | named |
+| `cent_compiler/` | 76 files: 75 Python (47,658 lines) and one HTML, the compiler; the design solver's exact core is taken, the other layers are named in §8 as future work | taken in §8 |
 | `docs/` | 64 files: 42 top-level markdown, 12 in three subfolders, 6 JSON, 4 Python; the class map of `LEECH_ISOMORPHISM.md` is taken and its corpus figures are reproduced, 34 documents are named as not read | taken in §7 |
 | `examples/` | 90 files: 49 JSON, 23 `.cir` circuits, 17 markdown | no code |
 | `patches/` | 3 patch files and a note | unread |
@@ -654,5 +712,7 @@ it at all. Neither is a reading, and the census counts both.
 *Last altered 13 December 2026 (D23: the folder register -- every folder of the supplied item, with what it holds and its verdict).*
 
 *Last altered 13 December 2026 (Phase 259: §7, the folder `docs/` read by the system its documents name, the 24-bit class map of `LEECH_ISOMORPHISM.md`; the machine already holds the map in `substrate/leech2`, so the round audits the note's statement on the tree's own basis, marks X1 to X4 met, and records the corpus figures as not run).*
+
+*Last altered 13 December 2026 (Phase 261: §8, the folder `cent_compiler/` surveyed -- 75 modules and 47,658 lines, its design test 60 of 60 in place -- and the design solver's exact decision core taken as marks Y1 to Y5, with the device bindings, assembly, axiom graph, machines, dynamics and physical layers named as future work).*
 
 *Last altered 13 December 2026 (Phase 260: `MOVE_CORPUS.md` and `LEECH_STUDY_AUDIT.md` read; the item's 80,361 moves, 63,257 class words, rank 24 and one zero-class move are reproduced from the study's own library archive on the machine's own basis, and the 15 is named as occurrences, not distinct moves).*

@@ -1939,10 +1939,17 @@ PYTHONPATH=src python3 -m glm_universal.tools lattice-shortcut  # the item's Lee
 PYTHONPATH=src python3 -m glm_universal.tools item-depth  # D23's census: every folder of every item taken since 10 December 2026, its verdict, and the unread count
 PYTHONPATH=src python3 -m glm_universal.tools residue-anchor  # the item's Hensel square anchors: 1/3 at 97, 9409, 88529281, 7837433594376961, marks first
 PYTHONPATH=src python3 -m glm_universal.tools leech-class  # the item's 24-bit class map on the machine's own basis, composed by XOR, marks first
+PYTHONPATH=src python3 -m glm_universal.tools design-front  # the item's design solver: the exact Pareto front, the lowest-cost choice, and the gap
 PYTHONPATH=src python3 src/GLM.py -q "what is the spatial arithmetic"  # the same, as a question
 ```
 
 ---
+
+*Last altered 13 December 2026 (Phase 261: the `design-front` line above --
+the `cent_compiler/` folder surveyed (75 modules, 47,658 lines, its design test
+60 of 60 in place) and the design solver's exact decision core taken, marks Y1
+to Y5 met, with the device bindings and the assembly, axiom-graph, machine,
+dynamics and physical layers named as future work).*
 
 *Last altered 13 December 2026 (Phase 260: the `leech-class` line above now
 reports the item's corpus figures as reproduced -- 80,361 moves and 63,257

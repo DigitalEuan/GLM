@@ -1,5 +1,35 @@
 # Whiteboard — the round in progress
 
+## No round in flight — the engine surveyed, its design solver taken (13 December 2026, Phase 261)
+
+**The line.** Look at the compiler engine itself, find the most developed
+version, and make that available if it works.
+
+**The engine.** 75 modules, 47,658 lines, 27 test files. Largest: `assembly.py`
+2,718, `discovery.py` 2,448, `dynamics.py` 2,198, `design.py` 1,953,
+`machine.py` 1,890, `axiom_graph.py` 1,744. NumPy is needed only by the legacy
+delta-sigma simulator. `tests/test_design.py` is 60 of 60 in place.
+
+**Taken: the design solver's core.** A finite declared space, exact rational
+constraints, the exact Pareto front over cost and error, the lowest-cost choice,
+and a named gap. Declared first: Y1-Y5, all met. Log-domain default takes
+`precision-8` of four; range takes `precision-20`; carry takes `offset-1/200`,
+then `offset-1/1000` at 1/500; a cost ceiling nothing meets is a gap.
+
+**A drift found.** `DESIGN_SOLVER.md` prints 0.0082220858 under the default
+heading; the code prints 0.0081720858 there, and 0.0082220858 at the range start.
+
+**Future work.** The device bindings (1,421 lines), `assembly.py` (2,718, the
+best next round), the axiom graph (4,192, needs the 39 wheels), machines (1,890,
+NumPy), dynamics (2,198), physical and fabrication (1,354).
+
+**Also fixed.** The `leech-class` test now recomputes the item's figures from
+the study's archive instead of comparing the module to itself.
+
+Resume with `PYTHONPATH=src .venv/bin/python -m glm_universal.tools design-front`.
+
+*Last altered 13 December 2026 (Phase 261).*
+
 ## No round in flight — the item's corpus figures reproduced on the machine's basis (13 December 2026, Phase 260)
 
 **The line.** Read `MOVE_CORPUS.md` and `LEECH_STUDY_AUDIT.md`, then reproduce

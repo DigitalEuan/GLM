@@ -21,6 +21,7 @@ file_refs:
   - engineering/domains.py
   - engineering/wheels.py
   - lean_check.py
+  - reasoning/design_front.py
   - reasoning/leech_class_map.py
   - substrate/leech2.py
   - wheels/__init__.py
@@ -35,10 +36,12 @@ file_refs:
   - Wheels/CentWheels
   lean_held: []
   lean_missing: []
-  missing: []
+  missing:
+  - tests/test_design.py
   prose: CENT_WHEELS_STUDY.md
   test:
   - test_cent_wheels.py
+  - test_design_front.py
   - test_leech_class_map.py
   wheel: []
 follow_ups: []
@@ -75,6 +78,11 @@ marks:
   - X2
   - X3
   - X4
+  - Y1
+  - Y2
+  - Y3
+  - Y4
+  - Y5
   met:
   - I1
   - D1
@@ -94,6 +102,11 @@ marks:
   - X2
   - X3
   - X4
+  - Y1
+  - Y2
+  - Y3
+  - Y4
+  - Y5
   missed:
   - E2
 perturbations: []
@@ -131,6 +144,8 @@ sections:
   heading: 8. The measurement
 - anchor: 7-the-folder-docs-its-system-the-24-bit-class-map
   heading: '7. The folder `docs/`, its system: the 24-bit class map'
+- anchor: 8-the-folder-centcompiler-the-engine-and-the-design-solvers-core-taken
+  heading: '8. The folder `cent_compiler/`: the engine, and the design solver''s core taken'
 - anchor: the-folders-one-at-a-time
   heading: The folders, one at a time
 status: closed

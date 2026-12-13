@@ -8,10 +8,17 @@ note says it does not transplant.  Created 13 December 2026 (Phase 259).
 """
 
 import argparse
+from pathlib import Path
+
+import pytest
 
 from glm_universal.reasoning import leech_class_map as lc
 from glm_universal.substrate import leech2
 from glm_universal import tools
+
+LIBRARY = Path("source_material/ToDo/leechlean/data")
+CODEBOOK = LIBRARY / "codebook.json"
+ARCHIVE = LIBRARY / "library_core.npz"
 
 
 def test_the_basis_rows_are_the_24_unit_words():
@@ -47,19 +54,39 @@ def test_the_quadratic_form_composes_the_way_the_tree_says():
     assert got["quadratic"] == 576 and got["quadratic_misses"] == 0
 
 
-def test_the_item_corpus_figures_are_the_ones_reproduced_in_phase_260():
-    """The four figures, and the artifact that stays unread.
+def test_the_item_corpus_figures_reproduce_from_the_studys_library():
+    """The four figures, computed again here from the study's own archive.
 
-    Phase 260 reproduced 80,361 moves and 63,257 class words from the study's
-    own library on this basis; the item's *exported* corpus (a 19.9 MB derived
-    artifact) is in neither repository, so ``corpus_run`` stays false.
+    This is the test the earlier round lacked: it does not compare the module's
+    recorded numbers with themselves.  If NumPy is absent the test skips with
+    the reason; when it runs, a single wrong count fails it.
     """
+    got = lc.audit_library(str(CODEBOOK), str(ARCHIVE))
+    if not got["available"]:
+        pytest.skip(str(got["reason"]))
+    assert got["edges"] == 80_375
+    assert got["moves"] == 80_361
+    assert got["class_words"] == 63_257
+    assert got["rank"] == 24
+    assert got["zero_class"] == 1
+    assert got["matches"] is True
+
+
+def test_an_absent_library_is_a_named_refusal_not_a_guess():
+    """A missing archive returns the reason, never a figure."""
+    got = lc.audit_library("/no/such/codebook.json", "/no/such/library.npz")
+    assert got["available"] is False
+    assert "library" in got["reason"]
+
+
+def test_the_recorded_figures_and_the_exported_corpus_flag():
+    """The constants the study §7 quotes, and the artifact that stays unread."""
     got = lc.check()
-    assert got["item_moves"] == 80_361 == lc.ITEM_MOVES
-    assert got["item_classes"] == 63_257 == lc.ITEM_CLASSES
-    assert got["item_rank"] == 24 == lc.ITEM_RANK
-    assert got["item_zero_class"] == 1 == lc.ITEM_ZERO_CLASS
-    assert lc.ITEM_EDGES == 80_375 and lc.ITEM_ZERO_OCCURRENCES == 15
+    assert got["item_moves"] == lc.ITEM_MOVES == 80_361
+    assert got["item_classes"] == lc.ITEM_CLASSES == 63_257
+    assert got["item_rank"] == lc.ITEM_RANK == 24
+    assert got["item_zero_class"] == lc.ITEM_ZERO_CLASS == 1
+    assert lc.ITEM_ZERO_OCCURRENCES == 15
     assert got["corpus_run"] is False
     assert lc.word_count() == 1 << 24 == leech2.N_CLASSES
 
