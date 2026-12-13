@@ -42,6 +42,7 @@ file_refs:
   test:
   - test_cent_wheels.py
   - test_design_front.py
+  - test_device_budget.py
   - test_exact_interval.py
   - test_leech_class_map.py
   wheel: []
@@ -88,6 +89,10 @@ marks:
   - Z2
   - Z3
   - Z4
+  - AA1
+  - AA2
+  - AA3
+  - AA4
   met:
   - I1
   - D1
@@ -116,6 +121,10 @@ marks:
   - Z2
   - Z3
   - Z4
+  - AA1
+  - AA2
+  - AA3
+  - AA4
   missed:
   - E2
 perturbations: []
@@ -157,6 +166,8 @@ sections:
   heading: '8. The folder `cent_compiler/`: the engine, and the design solver''s core taken'
 - anchor: 9-the-exact-core-under-the-solver-certified-rational-enclosures
   heading: '9. The exact core under the solver: certified rational enclosures'
+- anchor: 10-the-first-device-binding-the-log-domain-error-budget-computed-here
+  heading: '10. The first device binding: the log-domain error budget, computed here'
 - anchor: the-folders-one-at-a-time
   heading: The folders, one at a time
 status: closed

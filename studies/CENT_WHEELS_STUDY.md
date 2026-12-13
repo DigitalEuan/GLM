@@ -729,6 +729,46 @@ sums of declared tolerances plus two terms built from `log_q` and `exp_q`
 solver of §8 can compute its errors instead of replaying them. That is the next
 round's object, with `assembly.py` after it.
 
+## 10. The first device binding: the log-domain error budget, computed here
+
+**Declared before the run (D13), 13 December 2026.**
+
+| mark | what it claims |
+|---|---|
+| **AA1** | The eight-term budget reproduces the item's own printed totals on all eight cases, to the ten places it prints. |
+| **AA2** | A wider budget narrows the error, and halving the input moves the total by exactly `1/20000`. |
+| **AA3** | The total is the exact sum of eight named, positive, declared terms. |
+| **AA4** | The design solver of §8 runs on computed errors: 1/100 selects a grade and 1/500 refuses every grade with its reason. |
+
+**What it is.** `bind_log_domain_sqrt` binds the normalized route to a declared
+reference design -- `V_in -> R_in -> logging junction -> 1/2 divider -> antilog
+junction -> R_out -> V_out` -- checks the device laws, and reports a
+conservative worst-case budget of eight terms: the input and output resistor
+tolerances, the reference voltage, the junction saturation mismatch, the
+gain/temperature/ideality mismatch (an upper bound `exp(delta ln(I_ref/I_s)) - 1`),
+the log-stage input offset referred to the input current, the output offset, and
+the route enclosure tolerance.
+
+**Measured.** With the item's declared reference design (1000 ohm input,
+`I_s = 1 nA`, `T = 300 K`, route tolerance `1/10000`), the budget computed on
+this tree's enclosures (§9) gives `0.0081720858` at 8 bits and `0.0081498410` at
+20 on the full input, and `0.0082220858` and `0.0081998410` at half input. All
+eight totals equal the item's own printed figures to the ten places it prints.
+Halving the input adds exactly `1/20000`, the log-stage offset term. The thermal
+voltage at 300 K is `0.025852 V`, exact from the SI constants. On these computed
+errors the solver of §8 selects `precision-8` at 1/100, and at 1/500 it refuses
+all four grades with their totals -- the ceiling is not weakened.
+
+**What is not taken, and what is next.** The route simulation and the eight
+device-law checks stand on `assembly.py`, the delta-sigma and feedback bindings
+are the other two of the three, and the 73 material contracts are the library
+they draw on. `assembly.py` with `typed_graph.py` (2,718 lines) is the next
+round, as §8 named: it is the largest layer and the closest to the GLM's own
+structures.
+
+**Marks.** AA1, AA2, AA3 and AA4 met. `tests/test_device_budget.py` holds six
+tests, and `tools device-budget` reads 4 of 4 marks.
+
 ## The folders, one at a time
 
 
@@ -742,7 +782,7 @@ it at all. Neither is a reading, and the census counts both.
 |---|---|---|
 | `applications/` | 23 markdown files | no code |
 | `artifacts/` | one PNG | no code |
-| `cent_compiler/` | 76 files: 75 Python (47,658 lines) and one HTML, the compiler; the design solver's exact core and the certified-rational-enclosure core under it are taken (§8, §9), the other layers are named as future work | taken in §8 and §9 |
+| `cent_compiler/` | 76 files: 75 Python (47,658 lines) and one HTML, the compiler; the design solver's core, the certified enclosure core under it and the log-domain device budget are taken (§8, §9, §10), the other layers are named as future work | taken in §8, §9 and §10 |
 | `docs/` | 64 files: 42 top-level markdown, 12 in three subfolders, 6 JSON, 4 Python; the class map of `LEECH_ISOMORPHISM.md` is taken and its corpus figures are reproduced, 34 documents are named as not read | taken in §7 |
 | `examples/` | 90 files: 49 JSON, 23 `.cir` circuits, 17 markdown | no code |
 | `patches/` | 3 patch files and a note | unread |
@@ -754,6 +794,8 @@ it at all. Neither is a reading, and the census counts both.
 *Last altered 13 December 2026 (D23: the folder register -- every folder of the supplied item, with what it holds and its verdict).*
 
 *Last altered 13 December 2026 (Phase 259: §7, the folder `docs/` read by the system its documents name, the 24-bit class map of `LEECH_ISOMORPHISM.md`; the machine already holds the map in `substrate/leech2`, so the round audits the note's statement on the tree's own basis, marks X1 to X4 met, and records the corpus figures as not run).*
+
+*Last altered 13 December 2026 (Phase 263: §10, the first device binding taken -- `bind_log_domain_sqrt`'s eight-term error budget computed on the enclosures and reproducing the item's eight printed totals, marks AA1 to AA4 met, with `assembly.py` named next).*
 
 *Last altered 13 December 2026 (Phase 262: §9, the exact core under the design solver taken -- `interval.py`'s certified rational enclosures for sqrt, exp, log and pi, marks Z1 to Z4 met, with the three device bindings named as the next round on a proved base).*
 

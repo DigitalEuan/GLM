@@ -1941,10 +1941,16 @@ PYTHONPATH=src python3 -m glm_universal.tools residue-anchor  # the item's Hense
 PYTHONPATH=src python3 -m glm_universal.tools leech-class  # the item's 24-bit class map on the machine's own basis, composed by XOR, marks first
 PYTHONPATH=src python3 -m glm_universal.tools design-front  # the item's design solver: the exact Pareto front, the lowest-cost choice, and the gap
 PYTHONPATH=src python3 -m glm_universal.tools exact-interval  # the item's certified rational enclosures: sqrt by squaring, exp and log by series, pi by Machin
+PYTHONPATH=src python3 -m glm_universal.tools device-budget  # the item's log-domain device binding: its eight error terms, computed on the enclosures
 PYTHONPATH=src python3 src/GLM.py -q "what is the spatial arithmetic"  # the same, as a question
 ```
 
 ---
+
+*Last altered 13 December 2026 (Phase 263: the `device-budget` line above --
+the first device binding taken, its eight-term log-domain budget computed on
+the enclosures and reproducing the item's eight printed totals, marks AA1 to
+AA4 met, with `assembly.py` named next).*
 
 *Last altered 13 December 2026 (Phase 262: the `exact-interval` line above --
 the exact core under the design solver taken: certified rational enclosures for

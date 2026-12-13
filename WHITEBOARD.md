@@ -1,5 +1,31 @@
 # Whiteboard — the round in progress
 
+## No round in flight — the first device binding taken (13 December 2026, Phase 263)
+
+**The line.** The list's first item: the three device bindings, so the design
+solver computes its errors instead of replaying them.
+
+**Taken: the log-domain binding's budget.** Eight declared terms, computed on
+the enclosures of §9: resistor and reference tolerances, junction saturation
+mismatch, the gain/temperature/ideality mismatch, the log-stage offset referred
+to the input, the output offset, and the route tolerance.
+
+**Declared first.** AA1 eight totals reproduce, AA2 the budget narrows and the
+input offset is exact, AA3 eight named terms sum to the total, AA4 the solver
+runs on computed errors. All four met.
+
+**Measured.** `0.0081720858` at 8 bits and `0.0081498410` at 20 on the full
+input, `0.0082220858` and `0.0081998410` at half; halving the input adds exactly
+`1/20000`. At 1/100 the solver takes `precision-8`; at 1/500 it refuses all four.
+
+**Next.** `assembly.py` with `typed_graph.py` (2,718 lines), the largest layer
+and the closest to the GLM's own structures. Then the other two bindings and the
+73 material contracts they draw on.
+
+Resume with `PYTHONPATH=src .venv/bin/python -m glm_universal.tools device-budget`.
+
+*Last altered 13 December 2026 (Phase 263).*
+
 ## No round in flight — the exact core under the solver taken (13 December 2026, Phase 262)
 
 **The line.** Continue the engine where §8 stopped: the ground the design

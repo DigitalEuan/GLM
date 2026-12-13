@@ -2518,6 +2518,28 @@ def _lattice_shortcut(args: argparse.Namespace) -> int:
     return 0 if got["met"] == len(got["marks"]) else 1
 
 
+def _device_budget(args: argparse.Namespace) -> int:
+    """The item's first device binding (Phase 263): the log-domain route's
+    eight-term error budget, computed on the machine's enclosures and checked
+    against the item's own printed totals."""
+    from .reasoning import device_budget as db
+    got = db.check()
+    missed = [name for name, ok in got["marks"].items() if not ok]
+    print(f"device budget: marks {got['met']}/4 read here met"
+          + (f", missed {', '.join(missed)}" if missed else "")
+          + f"; the log-domain budget has 8 declared terms and reproduces "
+            f"the item's own ten-place totals on 8 cases -- "
+            f"{got['totals_default'][0]} at 8 bits and "
+            f"{got['totals_default'][1]} at 20 on the full input; halving "
+            f"the input adds exactly {got['offset']}; the thermal voltage at "
+            f"300 K is {float(got['thermal_voltage']):.9f} V; and the design "
+            f"solver on these computed errors selects {got['pick']} at 1/100 "
+            f"and returns a {got['tight']} at 1/500")
+    if args.json:
+        print(json.dumps(_plain(got), indent=1, sort_keys=True))
+    return 0 if got["met"] == len(got["marks"]) else 1
+
+
 def _exact_interval(args: argparse.Namespace) -> int:
     """The item's certified rational enclosures (Phase 262): sqrt by squaring,
     exp and log by their series with proved remainders, and pi by Machin's
@@ -8245,6 +8267,12 @@ def _parser() -> argparse.ArgumentParser:
     eiv.add_argument("--json", action="store_true",
                      help="also print the marks and figures as JSON")
     eiv.set_defaults(handler=_exact_interval)
+    dvu = sub.add_parser("device-budget",
+                         help="the item's log-domain device binding: its eight "
+                              "error terms, computed on the enclosures")
+    dvu.add_argument("--json", action="store_true",
+                     help="also print the marks and figures as JSON")
+    dvu.set_defaults(handler=_device_budget)
     idep = sub.add_parser("item-depth",
                           help="D23: every folder of every item with folders, "
                                "and the verdict on it")
