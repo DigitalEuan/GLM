@@ -210,6 +210,7 @@ if this file and the module disagree.
 | D19 | Reversibility is declared: every operation is tagged bijective/has_inverse/forward_only/declared_lossy, and inverses ship with their operations. | `glm_universal.reasoning.reversibility`, `tests/test_directives_new.py` |
 | D20 | Generate-don't-store: a stored file may be read at runtime only if a regenerator for it is registered, and the regenerator's output matches the stored digest. | `glm_universal.reasoning.generate_not_store`, `tests/test_directives_new.py` |
 | D21 | Every fundamental constant, shared path and pinned value is defined once, in `glm_universal.constants`, and imported from there. | `glm_universal.constants`, `tests/test_constants.py` |
+| D23 | An item is read folder by folder: a round names the most developed system in one folder, runs it here, and makes it work with the GLM or sets it aside with evidence; the item's study carries a register of every folder and its verdict. | `tests/test_item_depth.py` |
 | D22 | New material enters through `source_material/ToDo/` and is absorbed only through the intake gates: a study pair in step, tests passing against the current code, Lean written, Lean verified by the owner's passing build record (the named files and everything they import), a measured gain accepted against the study's declared criterion; code waits in the item's `staged/` until then, or, by the owner's decision, is installed marked provisional; the item is filed in `source_material/done/`. | `glm_universal.intake`, `tests/test_intake.py`, `source_material/README.md` |
 
 ---
@@ -703,5 +704,38 @@ sites, and the repository as five faces; *The target* extended with scope).*
 *Last altered 31 October 2026: Lean written / Lean verified split, the build
 record gate, staged code; the synchronised manifest, current test results and
 the acceptance decision; the provisional install by the owner's decision.*
+
+## D23 — An item is read to its depth, not at its top level
+
+**The rule.** A supplied item is read folder by folder, one folder at a time.
+For each folder the round names what it holds, takes the most developed system
+in it, runs that system here, and then either makes it work with the GLM or
+sets it aside with the evidence that says why. A folder is never dismissed
+from its name, its README, or its top-level files.
+
+**Why the rule exists.** Two rounds read the top-level files of
+`spatial_arithmetic_study` and called the item measured. The unit held a
+working calculator, found in its third round (§12), and a closed-form theorem
+with a 124,251-case census, found in its fourth (§14). Both sat in folders an
+earlier round had named and passed over. Each missed folder costs a later
+round, and the later round pays for the first one's shortcut.
+
+**How it is held.** The item's study carries a register: one row per folder,
+what it holds, and its verdict -- `taken`, `taken in §N`, `not taken yet`,
+`no code`, or `moved out` with where it went. `tests/test_item_depth.py` reads
+the folder list from the disk and fails when the study does not name a folder,
+or when a name the item no longer holds does not say that it moved.
+
+**What a verdict must carry.** `not taken yet` names the round that will take
+it and what the folder holds; `no code` names what was read instead; `moved
+out` names the owner's instruction and the new path. "Out of scope" alone is
+not a verdict.
+
+**Checked by** `tests/test_item_depth.py` and
+`studies/SPATIAL_ARITHMETIC_STUDY.md` §13. The owner's instruction, 13
+December 2026: an item is investigated properly, not looked at and pushed to
+one side.
+
+*Last altered 13 December 2026 (D23: an item is read folder by folder).*
 
 ---

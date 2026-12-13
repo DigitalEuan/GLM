@@ -7624,3 +7624,20 @@ items:
     against the full scan (RGB_STUDY §13): 0 disagreements at cell widths 4, 2 and 1; width 1 wins
     3,477 words back to tie-complete and measures 4.6% fewer addresses; next is R2, a stored take''s
     byte cost'
+- id: ARC_AGI
+  path: ToDo/ARC_AGI
+  kind: code
+  offers: 'the ARC-AGI programme of the spatial arithmetic study: 361 files of MOG encodings, tables
+    and benchmark data, moved out of spatial_arithmetic_study by the owner''s instruction on 13 December
+    2026 because it is a separate programme'
+  glm_gain:
+    gives: 'an ARC-AGI programme of its own, split out of spatial_arithmetic_study: 224 files of MOG
+      encodings, tables and benchmark data'
+    reaches: 'nothing yet: not read through the GLM, and no study of its own'
+    shows: not measured; the owner moved it out on 13 December 2026 because it is a separate programme
+  stage: received
+  last_action: '13 December 2026: GLM gain: an ARC-AGI programme of its own, split out of spatial_arithmetic_study:
+    224 files of MOG encodings, tables and benchmark data -- reached by nothing yet: not read through
+    the GLM, and no study of its own'
+  next_step: 'triage: write kind, offers (what it claims or offers) and the next step, then `advance
+    ARC_AGI triaged`'

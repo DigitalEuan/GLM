@@ -1,5 +1,40 @@
 # Whiteboard — the round in progress
 
+## No round in flight — the item read folder by folder, and a second system taken (13 December 2026, Phase 255)
+
+**The line.** A user said the earlier rounds were a top-level look, and that
+`ARC_AGI` does not belong inside `spatial_arithmetic_study`. Both are now
+settled, and the rule is written so it stops.
+
+**The move.** `git mv source_material/ToDo/spatial_arithmetic_study/ARC_AGI
+source_material/ToDo/ARC_AGI`: 224 files, 11 MB, byte as supplied, only the
+path changed. Logged in the study §7 and §13, and in this round's record.
+
+**The rule.** D23: an item is read folder by folder. One row per folder in the
+study's register, with what it holds and its verdict. `tests/test_item_depth.py`
+reads the folder list from the disk and fails when a folder has no row, or when
+a name the item no longer holds does not say it moved.
+
+**Declared before the reading.** U1 the closed form equals the jump-walk, U2 the
+totient is read twice, U3 the defect equation equals the direct defect, U4 the
+census is the item's. All four met.
+
+**Measured.** 997 polygons with 0 mismatches; 997 totients against a sieve with
+0 mismatches; 1,711 pairs with 0 mismatches; the item's census reproduced to the
+unit — 66,649 exothermic, 55,054 endothermic, 2,548 iso-resonant over 124,251
+pairs. `tools totient` prints the four marks and the census in 8.9 s.
+
+**Still open in the item.** `aristotle/` (140 files, the engine the encoding
+came from) is the next folder, named as such in §13. `study_notes/` is read for
+claims only. Nothing else of the item is unread.
+
+**Not done.** No held check ran; no Lean build ran, so I5 is still owed.
+
+Resume with `PYTHONPATH=src .venv/bin/python -m glm_universal.tools totient`, or
+with `aristotle/` from §13.
+
+*Last altered 13 December 2026 (Phase 255).*
+
 ## No round in flight — the item is a calculator, and the GLM can use it (13 December 2026, Phase 254)
 
 **The line.** A user said the last reading was too narrow: spatial arithmetic

@@ -2464,6 +2464,31 @@ def _spatial_calc(args: argparse.Namespace) -> int:
     return 0
 
 
+def _totient(args: argparse.Namespace) -> int:
+    """The item's totient kinetics (Phase 255): the sub-cycles of a regular
+    N-gon by the jump-walk and by the item's closed form, the defect equation
+    and the item's own reaction census."""
+    from .reasoning import totient_cycles as tc
+    got = tc.check()
+    missed = [name for name, ok in got["marks"].items() if not ok]
+    census = got["census"]
+    print(f"totient cycles: marks {got['met']}/4 read here met"
+          + (f", missed {', '.join(missed)}" if missed else "")
+          + f"; the closed form C(N) = floor(N/2) - phi(N)/2 equals the "
+            f"jump-walk on {got['identity_values']} polygons, "
+            f"{got['identity_misses']} mismatches; the totient is read twice, "
+            f"{got['totient_misses']} mismatches; the defect equation equals "
+            f"the three counts on {got['defect_pairs']} pairs, "
+            f"{got['defect_misses']} mismatches; the census of "
+            f"{census['pairs']} reactions gives {census['exothermic']} "
+            f"exothermic, {census['endothermic']} endothermic and "
+            f"{census['iso']} iso-resonant, the item's own "
+            f"{got['item_census']}")
+    if args.json:
+        print(json.dumps(_plain(got), indent=1, sort_keys=True))
+    return 0 if got["met"] == len(got["marks"]) else 1
+
+
 def _idle(args: argparse.Namespace) -> int:
     """The parts of the machine nothing runs (Phase 250): the marks of
     ``studies/IDLE_PARTS_STUDY.md`` first, then the counts -- a package module
@@ -8005,6 +8030,12 @@ def _parser() -> argparse.ArgumentParser:
     scl.add_argument("--json", action="store_true",
                      help="also print the terms, the layout and the read")
     scl.set_defaults(handler=_spatial_calc)
+    tot = sub.add_parser("totient",
+                         help="the item's totient kinetics: the sub-cycles of "
+                              "an N-gon, marks first")
+    tot.add_argument("--json", action="store_true",
+                     help="also print every figure")
+    tot.set_defaults(handler=_totient)
 
     idp = sub.add_parser(
         "idle",

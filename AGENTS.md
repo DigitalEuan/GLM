@@ -115,6 +115,12 @@ held. Run it when you edit `WORK.yaml` or `STATUS.md` §2.
    `constants.INTAKE_NEVER_RUN`: `tests/test_intake_census.py` fails when it
    grows, and fails when it falls without the pin falling too. `brief`
    prints it every round.
+   **An item is read folder by folder** (D23, 13 December 2026). A round names
+   the most developed system in one folder of the item, runs it here, and makes
+   it work with the GLM or sets it aside with evidence. The item's study
+   carries a register: one row per folder, what it holds, and its verdict. A
+   top-level look is not a reading. `tests/test_item_depth.py` fails when a
+   folder is not named.
 3. **Declare before measuring.** The ladder, the controls, the pass mark and
    the perturbation are written down before the measurement (D13).
 4. **Work in one batch, then check the change.** Make every edit the step

@@ -20,7 +20,7 @@ instrument on an information structure.
 
 *Created 7 December 2026 by `python3 -m glm_universal.intake scaffold spatial_arithmetic_study` (directive D22). Every passage still marked as to be written is filled in, and the marks of §3 fixed, before any code of the round exists; the intake's measured gate refuses the study while any is left.*
 
-*Last altered 13 December 2026 (Phase 254: §12 -- the item's calculator, its join rule and its angle channel taken exactly, the marks declared before the reading).*
+*Last altered 13 December 2026 (Phase 255: §13 -- every folder of the item named with its verdict, and `ARC_AGI/` moved out by the owner's instruction; §14 -- the totient kinetics taken exactly).*
 
 ## 0. What this document is
 
@@ -90,6 +90,13 @@ It also does not assume the item pays its way. The four claims taken are an enco
 
 * The item, `source_material/ToDo/spatial_arithmetic_study`:
   * `.DS_Store`
+
+**Moved on 13 December 2026.** The ARC-AGI programme was moved out of the item
+to `source_material/ToDo/ARC_AGI` by the owner's instruction: it is a separate
+programme and not part of this unit.  Its files are byte as supplied; only the
+path changed (§13).  The entries below beginning `ARC_AGI/` are now under that
+folder.
+
   * `ARC_AGI/.DS_Store`
   * `ARC_AGI/04/.DS_Store`
   * `ARC_AGI/04/20.08.26bak_README.md`
@@ -316,5 +323,80 @@ from it.
 **What the reading gives.** The item is a calculator, and the GLM can now use
 three of its rules: a layout of sizes and separations computes an exact value
 (T1, T2), a merged pair names the sum of two sizes and not of two numbers
-(T3), and an angle selects one of twenty exact operations (T4).  Nothing of
-`source_material` was altered, and no held check ran.
+(T3), and an angle selects one of twenty exact operations (T4).  Nothing of `source_material` was edited, and no held check ran.
+
+## 13. The folders, one at a time
+
+A user read the earlier rounds as a top-level look, and was right: §9 and §12
+read the engine and passed over four folders by name.  This section is the
+register the rule now asks for (D23), with one row per folder and its verdict.
+
+| folder | what it holds | verdict |
+|---|---|---|
+| `aristotle/` | 140 files, 2.7 MB: seven numbered submissions (`01` to `06`, `07_leech_lattice`), 39 Python files including `ubp_unified_v5.py`, `tgic_v3.py`, `ldp_codec.py` and `dimension_mapping.py`, 18 Lean files under `RequestProject/`, and the `Main.lean` of five of the submissions | **not taken yet** -- the largest folder, and the engine the encoding came from.  The next folder to read: the most developed system in it is `05/` (eight Python engines and a Lean submission) and `07_leech_lattice/` (five Lean files on the Leech lattice).  Its Lean cannot be built here, so its reading is static. |
+| `experiments/` | 14 scripts: the final engine `spatial_arithmetic_final.py`, four earlier versions `v2` to `v4`, the EML ALU, and seven probes (`exp1` to `exp10b`) | **taken in §9 and §12** -- the final engine is the calculator; the four versions are read as versions of the same code and the probes as probes, not as claims |
+| `spatial_totient_kinetics/` | 3 files: the engine, its document and one law JSON | **taken in §14** -- the closed form for the sub-cycles of an N-gon and the defect equation, with the item's own 124,251-case census reproduced |
+| `study_notes/` | 11 text files: the author's notes, plans, the visual draft and the topological draft | **no code** -- read for the claims §1 names (the dihedral channel and fractional binding), and those are taken in §12 |
+| `ARC_AGI/` | 224 files, 11 MB: the ARC-AGI programme, its encodings, tables and benchmarks | **moved out** -- to `source_material/ToDo/ARC_AGI` on 13 December 2026 by the owner's instruction (it is a separate programme), with `git mv` so the files stay byte as supplied |
+
+**The move, recorded.** `git mv source_material/ToDo/spatial_arithmetic_study/ARC_AGI
+source_material/ToDo/ARC_AGI`; no file's bytes changed.  The intake record keeps
+its own path `ToDo/spatial_arithmetic_study`, which the move does not touch, and
+its item tests name `experiments/`, which stays.  The moved folder is a top-level
+item now, and the intake ledger holds no record of it, so `intake adopt ARC_AGI
+--kind code` gave it one at *received* with what it offers and why it moved;
+`intake check` reads 65 records and 0 errors.  That record has never been run
+through the GLM, so the never-run backlog rises by one and
+`constants.INTAKE_NEVER_RUN` is 8, recorded rather than left to drift.  `tests/test_item_depth.py`
+reads the folder list from the disk, so a folder that appears without a row, or
+an `ARC_AGI/` row that stopped saying it moved, fails the test.
+
+Nothing of the item was edited by the move, and no held check ran.
+
+## 14. The second system: the sub-cycles of an N-gon
+
+`spatial_totient_kinetics/` holds a system of its own, and it is the most
+developed thing in the item after the engine: a theorem, a closed form and a
+census.  An observer at vertex 0 of a regular N-gon who jumps `k` vertices
+visits `N / gcd(N, k)` vertices, so a jump closes a proper sub-polygon exactly
+when `gcd(N, k) > 1`; counting those jumps over `k = 2 .. N//2` is the
+**definition** of the sub-cycle count.  The item's theorem is the closed form
+`C(N) = floor(N/2) - phi(N)/2`, and its defect equation is the change in that
+count when polygons A and B are joined:
+`C(A+B) - C(A) - C(B) = [A and B both odd] + (phi(A) + phi(B) - phi(A+B)) / 2`.
+
+`reasoning/totient_cycles.py` takes the two definitions, the closed form and
+the defect equation, in integers only.  The item's radius and its "geometric
+tension" are floats and are **not** ported: no reading below needs them, and
+D7 allows no float on a path that feeds a figure.
+
+| mark | what it claims | met when |
+|---|---|---|
+| **U1** | the closed form equals the definition | every polygon from 3 to 999 edges, the jump-walk and `floor(N/2) - phi(N)/2` agree on all 997 |
+| **U2** | the totient is read twice | the product formula and a sieve agree on all 997 values from 3 to 999 |
+| **U3** | the defect equation equals the direct defect | every unordered pair from 3 to 60 (1,711 pairs) agrees with `C(A+B) - C(A) - C(B)` |
+| **U4** | the census is the item's | 124,251 reactions over unordered pairs 3 to 500 give the item's own counts: 66,649 exothermic, 55,054 endothermic and 2,548 iso-resonant |
+
+**The reading, taken 13 December 2026: U1, U2, U3 and U4 met.**
+
+* **U1.** 997 polygons, 0 mismatches.  A handful a person can draw: a square
+  has 1 sub-cycle (the two long diagonals of a 4-gon), a pentagon 0, a
+  nine-gon 1 and a twelve-gon 4.
+* **U2.** 997 values, 0 mismatches, so the closed form rests on one totient and
+  the totient is right on this window.
+* **U3.** 1,711 pairs, 0 mismatches.  The equation is not assumed: every pair
+  is read both ways.
+* **U4.** The census is exact and it is the item's: 66,649 + 55,054 + 2,548 =
+  124,251 pairs, the three counts the item's document states to the unit.
+* **The refusals.** A polygon of two edges has no reading (0 by both rules,
+  because `phi(1)` and `phi(2)` are odd and the closed form needs an even
+  totient); a totient of zero refuses with `n >= 1`.
+
+**What the reading gives the GLM.** Two exact functions the machine did not
+have: the totient of an integer, and the number of internal loops of a ring of
+`n` parts -- a property read from the part count alone, which is what an
+information structure with a cyclic part gives you.  `tools totient` prints the
+four marks and the census; it costs about 9 s, because the jump-walk is the
+check and the check is not the shortcut.  Nothing is installed ahead of the
+intake's gates: the module is a reading, like §9's, and its use is declared
+here rather than promoted.

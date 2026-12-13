@@ -26,6 +26,7 @@ file_refs:
   - reasoning/salvage_second.py
   - reasoning/scene_calculator.py
   - reasoning/spatial_arithmetic.py
+  - reasoning/totient_cycles.py
   - runtime/parser.py
   - runtime/session.py
   - runtime/tct_engine.py
@@ -46,6 +47,7 @@ file_refs:
   - test_axiom_guard.py
   - test_dates.py
   - test_exactness.py
+  - test_item_depth.py
   - test_lean_address.py
   - test_lean_deliveries.py
   - test_query_escalation.py
@@ -80,6 +82,10 @@ marks:
   - T2
   - T3
   - T4
+  - U1
+  - U2
+  - U3
+  - U4
   met:
   - I1
   - I2
@@ -94,6 +100,10 @@ marks:
   - T2
   - T3
   - T4
+  - U1
+  - U2
+  - U3
+  - U4
   missed: []
 perturbations: []
 phase: 0
@@ -134,6 +144,10 @@ sections:
   heading: 11. Is the item useful on the machine's own structures?
 - anchor: 12-the-calculator-a-layout-of-shapes-computes-a-value
   heading: '12. The calculator: a layout of shapes computes a value'
+- anchor: 13-the-folders-one-at-a-time
+  heading: 13. The folders, one at a time
+- anchor: 14-the-second-system-the-sub-cycles-of-an-n-gon
+  heading: '14. The second system: the sub-cycles of an N-gon'
 status: closed
 successors: []
 superseded_by: ''
