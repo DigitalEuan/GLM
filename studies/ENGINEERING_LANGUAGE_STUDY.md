@@ -586,3 +586,58 @@ obeys the same arithmetic and is **not** read: the frame has no words for it
 yet. The units are words only — newton, metre per second, watt — and no
 dimension algebra is run across the pair. And the seven marks are this round's
 own, so they weigh less than the 63 of §7.
+
+## 16. The rotational pair, declared (13 December 2026)
+
+**The question.** §15 carried the typed operators to W5's `(force, velocity)`
+pair and found them domain-free there. Wheel **W4** states
+`power = torque * angular_velocity` as one of its own axioms. Do the same
+operators answer for the rotational pair, exactly, and does the *wheel's law*
+license it? Or is a dictionary needed every time?
+
+**What will be built.** No new algebra. `phasors.rotating_checks()` will hold
+the four statements that license the pair, and the `phasor` frame's mechanical
+arm gains the words *a 10 newton metre torque and a 2 radian per second angular
+velocity at a quarter of a cycle lagging*. Two things differ from §15, and they
+are declared here rather than found afterwards:
+
+* the licence is the **wheel's own law**. The force-voltage dictionary has no
+torque and no angular velocity — its table names force, velocity, mass,
+damping, spring constant and the two energies — so no dictionary carries this
+pair. What carries it is W4's axiom `power = torque * angular velocity`, read
+by :func:`wheels.is_derivable`, and the other product of the same two names,
+`moment_of_inertia * angular_velocity`, is angular momentum and is not power.
+* the dimension settles the word. Torque is `L^2 M T^-2 A^-1` and angular
+velocity `T^-1 A` at EXT10; the plane-angle exponents `-1` and `+1` cancel and
+the product is `L^2 M T^-3`, the dimension of power. So the answer is in watt,
+and the quadrature part is named in watt too: rotational mechanics holds no
+volt-ampere reactive either.
+
+**The marks, declared before any of it is measured.**
+
+| mark | what it asks | what would meet it |
+|---|---|---|
+| M1 | the operators are domain-free on a third wheel | the same `complex_power`, `components` and `apparent` answer the torque/angular-velocity pair, and 4 rotational checks hold |
+| M2 | the wheel agrees at zero phase | a 10 N m torque and a 2 rad/s angular velocity in step give 20 W with no quadrature part, and W4 derives `power = torque * angular_velocity` from its own axioms |
+| M3 | the dimension licenses the watt | torque x angular velocity is power at EXT10, the plane angle cancels, and the wrong product is not power |
+| M4 | the refusals are domain-free | an eighth of a cycle refuses `PHASE_NOT_QUARTER_TURN`, a decimal `PHASE_NOT_EXACT`, and a phase with no direction refuses as ambiguous |
+| M5 | nothing else moves | the 63 stay 53 / 10 / 0, the line 9 / 3 / 0, the lossy set 7 / 3 / 0, the AC set 10 / 2 / 0, the W5 set 7 / 3 / 0; the frame reads 0 of the 374 |
+| M6 | declared, then run | 10 rotational questions committed **alone** before the frame reads a torque, then scored on their first run |
+| M7 | exactness holds | no float; every component a `Fraction`; a quadrature part of zero printed as `0` and not as a rounded decimal |
+
+**Controls.** M2 is the degeneracy control: at zero phase the typed operator
+must give the wheel's own answer. The second control is the **mixed pair**: a
+question that puts a force with an angular velocity, or a torque with a metre
+per second, must refuse, so a frame that read any two magnitudes as one pair
+would fail the control and not the arithmetic. The declared set carries a third
+check of its own: a whole cycle lagging is four quarter turns and must give the
+same power as in phase.
+
+**What it would decide.** Whether the operators reach a third wheel, and
+whether a wheel's own law is enough licence where no dictionary reaches — the
+same question §14 asked of the dictionary, asked of the wheel.
+
+**Cost.** One check list, one branch of an existing arm of one frame, one test
+class, one section here, one phase of `MASTER_PLAN.md`. No corpus check,
+census, pinned take or sign-off gate is needed, so the owner's hold is not
+touched.

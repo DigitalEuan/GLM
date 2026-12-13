@@ -41,18 +41,19 @@ answer), ``address`` (the answer is recovered by structure from a stored key
 that is not the query) or ``table`` -- so that a round cannot relabel its
 gains after the fact.
 
-**Four later declared sets, kept apart.** :data:`STRESS` was written after the
+**Five later declared sets, kept apart.** :data:`STRESS` was written after the
 surface's first run and committed before it was run against it.  :data:`PHASORS`
 (13 December 2026) was written and committed alone before the phasor frame
-existed, and :data:`LOSSY_LINE` the same way before the line could read a loss;
-both are left out of :data:`ALL_SETS` so the 63 keep their pre-registration and
-their figure.
+existed, :data:`LOSSY_LINE` the same way before the line could read a loss, and
+:data:`CROSS_WHEEL` and :data:`ROTATIONAL` the same way before the frame read a
+mechanical or a rotational pair; all of them are left out of :data:`ALL_SETS`
+so the 63 keep their pre-registration and their figure.
 
 Exact and float-free: the module holds strings only.
 
-*Last altered 13 December 2026 (Phase 239: :data:`CROSS_WHEEL`, the typed
-operators on wheel W5's `(force, velocity)` pair, written and committed alone
-before the frame read a mechanical pair.  Phase 238: :data:`LOSSY_LINE`.)*
+*Last altered 13 December 2026 (:data:`ROTATIONAL`, the typed operators on
+wheel W4's `(torque, angular_velocity)` pair, written and committed alone before
+the frame read a torque.  Phase 239: :data:`CROSS_WHEEL`.)*
 """
 
 from __future__ import annotations
@@ -65,7 +66,7 @@ __all__ = [
     "TRICKS", "PARAPHRASES", "STRESS", "STRESS_FIRST_RUN",
     "PHASORS", "PHASORS_FIRST_RUN",
     "LOSSY_LINE", "LOSSY_FIRST_RUN", "LOSSY_BEFORE",
-    "CROSS_WHEEL", "CROSS_WHEEL_FIRST_RUN",
+    "CROSS_WHEEL", "CROSS_WHEEL_FIRST_RUN", "ROTATIONAL",
     "BASELINE_FIRST_RUN", "ALL_SETS", "score_engineering",
 ]
 
@@ -417,6 +418,55 @@ CROSS_WHEEL: Tuple[EngQuestion, ...] = (
 #: answered, 3 correct refusals, 0 wrong.
 CROSS_WHEEL_FIRST_RUN: Dict[str, int] = {
     "correct": 7, "wrong": 0, "refused": 0, "correct-refusal": 3}
+
+#: The typed phasor operators on the rotational pair `(torque,
+#: angular_velocity)` of wheel W4, written and committed alone on 13 December
+#: 2026, before the frame read a torque.  Every label is the textbook figure for
+#: a torque and an angular velocity at a stated phase: `S = T omega*`,
+#: `P = T omega cos phi`, `Q = T omega sin phi`.  A whole cycle is four quarter
+#: turns, so it must give the power of zero phase.  7 answerable, 3 whose right
+#: outcome is a refusal.
+ROTATIONAL: Tuple[EngQuestion, ...] = (
+    _q("r-p-in", "what is the active power of a 10 newton metre torque and a "
+                 "2 radian per second angular velocity in phase", "p = 20",
+       note="in step: P = 10 x 2 = 20 W, the W4 law"),
+    _q("r-q-lag", "what is the reactive power of a 10 newton metre torque "
+                  "and a 2 radian per second angular velocity at a quarter "
+                  "of a cycle lagging", "quadrature part = 20",
+       note="90 degrees: the quadrature part is 20 W and the active part 0"),
+    _q("r-q-lead", "what is the reactive power of a 10 newton metre torque "
+                   "and a 2 radian per second angular velocity at a quarter "
+                   "of a cycle leading", "quadrature part = -20"),
+    _q("r-p-half", "what is the active power of a 10 newton metre torque and "
+                   "a 2 radian per second angular velocity at a half of a "
+                   "cycle lagging", "p = -20",
+       note="antiphase: the drive gives power back"),
+    _q("r-s-quarter", "what is the complex power of a 10 newton metre torque "
+                       "and a 2 radian per second angular velocity at a "
+                       "quarter of a cycle lagging", "s = 20j"),
+    _q("r-app-quarter", "what is the apparent power of a 10 newton metre "
+                         "torque and a 2 radian per second angular velocity "
+                         "at a quarter of a cycle lagging", "magnitude = 20"),
+    _q("r-p-whole", "what is the active power of a 4 newton metre torque and "
+                     "a 5 radian per second angular velocity at a whole "
+                     "cycle lagging", "p = 20",
+       note="a whole cycle is four quarter turns, so the power returns to "
+            "4 x 5 = 20 W"),
+    _refuse("r-ref-eighth", "what is the active power of a 10 newton metre "
+                             "torque and a 2 radian per second angular "
+                             "velocity at an eighth of a cycle lagging",
+            "45 degrees has no exact cosine, so the phase refuses"),
+    _refuse("r-ref-decimal", "what is the active power of a 10 newton metre "
+                              "torque and a 2 radian per second angular "
+                              "velocity at 0.25 of a cycle lagging",
+            "a decimal phase is refused before it is converted (D7)"),
+    _refuse("r-ref-ambiguous", "what is the active power of a 10 newton "
+                                "metre torque and a 2 radian per second "
+                                "angular velocity a quarter of a cycle out "
+                                "of phase",
+            "no lag or lead given, and the sign of the quadrature part "
+            "follows it"),
+)
 
 ALL_SETS: Dict[str, Tuple[EngQuestion, ...]] = {
     "wheels": WHEELS, "checks": CHECKS, "smith": SMITH, "analogy": ANALOGY,
