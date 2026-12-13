@@ -1,30 +1,32 @@
 # Whiteboard — the round in progress
 
-## No round in flight — the kissing question's census, made cheaper (12 December 2026)
+## No round in flight — GLM-BAT counts the second Leech shell (13 December 2026)
 
 **The line.** Register 2, *the machine's reading, the rest*. Its named next step
-(a frozen-path re-take) is held, so the round took the cost that line states.
+(a frozen-path re-take) is held, so the round took the open part the line names
+next: GLM-BAT counted only the minimal shell.
 
-**What was measured.** `TOOL_MACHINE_STUDY` §7.4 and `STATUS.md` §2.1 item 2
-said a kissing-number question costs about 164,000 machine steps. The program
-the tree generates halts after **327,534**, in the plain reading and in the
-jumped one (0 jumps).
+**The rule, from the definition.** An odd-parity vector of the second shell is
+three ±3 or one ±5, which is `C(24,3) + 24 = 2048` per codeword; an even-parity
+one is 4096 per octad, 2048 per dodecad and 0 at the code's other three
+weights. The shell is `4096·A8 + 2048·A12 + 2048·A24`, the census walked by the
+machine.
 
-**What changed.** `reasoning/tool_machine.py`'s `golay_census_lines` now reads
-the parity block's weight once a row (`_PARITY_SUM`) instead of once a set
-bit, and the dodecad counter nothing reads is gone.
+**What changed.** `reasoning/tool_machine.py` takes `entry shell_counts 24`
+and writes that line; `golay_census_lines(twelve=True)` adds the dodecad
+counter only for a program that reads it. Three tests added; the rule is read
+back at all five weights.
 
-**What was measured after.** **253,816** steps, the same census
-(1, 759, 2576, 759, 1) and the same kissing number (196,560): 73,718 fewer
-steps. `test_tool_machine.py` and `test_leech_kissing.py` pass (10 passed, 1
-skipped).
+**Measured.** The program halts after **262,010** steps with `16773120/1`
+(plain and jumped); the kissing number's cost is still **253,816**; a one-step
+plan admits the claim at **131,038** steps, and a claim one below is refused.
+`test_tool_machine.py`: 11 passed, 1 skipped.
 
-**Not done, and why.** The stored readings that record a step count are not
-re-taken: the owner holds the re-takes. The line's other parts stay open —
-GLM-BAT counts only the minimal shell, and reals other than π, e and the
-square roots stay carried. No mark is claimed.
+**Not done, and why.** The Lean proof of the rule is not written; the shells
+beyond the second stay with the tool. The stored readings that record a step
+count are not re-taken: the owner holds the re-takes.
 
-*Last altered 12 December 2026 (Phase 229).*
+*Last altered 13 December 2026 (Phase 230).*
 
 
 ## No round in flight — the standing checks are held (12 December 2026)

@@ -808,8 +808,12 @@ that need deeper investigation and fixing/testing.
    since Phase 166 π is summed by the machine like `e`
    (`PI_MACHINE_STUDY.md`). Since Phase 164
    the Leech shapes are proved and every shell is counted from the Golay
-   census (`LEECH_SHELLS_STUDY.md`), but only by the tool: GLM-BAT still
-   counts only the minimal shell. Since Phase 165 the minimal shell is proved
+   census (`LEECH_SHELLS_STUDY.md`). Since Phase 230 GLM-BAT counts the second
+   shell too: `entry shell_counts 24` → 16,773,120, by a rule worked out from
+   the definition and read back at every weight the code has, at 262,010
+   machine steps in the program and 131,038 in a plan (measured 13 December
+   2026; `TOOL_MACHINE_STUDY.md` §7.4.1). The shells beyond the second are
+   still counted by the tool and not by the machine. Since Phase 165 the minimal shell is proved
    both ways and its 196,560 is a theorem (`LEECH_KISSING_STUDY.md`); since
    Phase 180 the procedure is proved correct for every shell and the first
    eight shells are theorems (`LEECH_SHELL_COUNT_STUDY.md`), though the

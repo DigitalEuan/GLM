@@ -5,7 +5,7 @@
 
 **Question.** What has each phase of the wiring plan delivered, and what does the next round start from?
 
-**Verdict.** **Phase 229** is taken: the kissing question's Golay census was measured at 327,534 machine steps where the record said about 164,000, and made cheaper -- 253,816 steps, the census and the kissing number unchanged. **Phase 228** is taken: the standing checks are held by the owner's decision of 12 December 2026 -- the corpus checks, the cache census, the pinned takes and the sign-off gates -- and a session asks first when it judges that one is needed; `AGENTS.md` §0 states what each cost, what a round does instead, and how a release is asked for. **Phase 194** is taken: the intake pipeline now treats Lean as the final check and measures absorption on the machine — `lean_deferred` (`intake lean-defer`) passes the two Lean stages over by the owner's decision, and a promotion to `absorbed` needs `glm_use`, a GLM command run and recorded by `intake use`; the first item taken under it is the ladder, reached from the answering path as `tool dimension ladder [n|bridge]`. Phase 193 is closed: the intake item `dimension_ladder` absorbed as a measurement — the record sphere packing in each dimension 1 to 24, its status and its gain over the grid held exactly in `reasoning/dimension_ladder.py`, 8 of 8 marks, three perturbation controls refused and the A₂-in-D₃ bridge verified both ways on an enumerated box. Phase 192 is closed: the repository made readable to a session — `WORK.yaml` (the work register, `glm-work/v1`), `tools brief` (the register, the manifests, the stored gates and the next action in one read) and [`AGENTS.md`](AGENTS.md) (the standing instruction), with `brief --check` holding 13 rows against `STATUS.md` §2.1 and 208 study manifests; it moves none of derive, address or refuse, and its record says so. Phase 191 is closed: an item's written and statically checked Lean files can be carried
+**Verdict.** **Phase 230** is taken: GLM-BAT counts a Leech shell beyond the minimal one -- the second shell, 16,773,120 vectors of norm 24, worked out from the Golay code's own generator rows by a rule derived from the lattice's definition and read back at every weight the code has, at 262,010 machine steps in the program and 131,038 in a plan. **Phase 229** is taken: the kissing question's Golay census was measured at 327,534 machine steps where the record said about 164,000, and made cheaper -- 253,816 steps, the census and the kissing number unchanged. **Phase 228** is taken: the standing checks are held by the owner's decision of 12 December 2026 -- the corpus checks, the cache census, the pinned takes and the sign-off gates -- and a session asks first when it judges that one is needed; `AGENTS.md` §0 states what each cost, what a round does instead, and how a release is asked for. **Phase 194** is taken: the intake pipeline now treats Lean as the final check and measures absorption on the machine — `lean_deferred` (`intake lean-defer`) passes the two Lean stages over by the owner's decision, and a promotion to `absorbed` needs `glm_use`, a GLM command run and recorded by `intake use`; the first item taken under it is the ladder, reached from the answering path as `tool dimension ladder [n|bridge]`. Phase 193 is closed: the intake item `dimension_ladder` absorbed as a measurement — the record sphere packing in each dimension 1 to 24, its status and its gain over the grid held exactly in `reasoning/dimension_ladder.py`, 8 of 8 marks, three perturbation controls refused and the A₂-in-D₃ bridge verified both ways on an enumerated box. Phase 192 is closed: the repository made readable to a session — `WORK.yaml` (the work register, `glm-work/v1`), `tools brief` (the register, the manifests, the stored gates and the next action in one read) and [`AGENTS.md`](AGENTS.md) (the standing instruction), with `brief --check` holding 13 rows against `STATUS.md` §2.1 and 208 study manifests; it moves none of derive, address or refuse, and its record says so. Phase 191 is closed: an item's written and statically checked Lean files can be carried
 past *Lean verified* as `lean_owed`, so the stages above the build record are reachable while the build
 is still owed, and `confirm-build` records the build that ends the flag. Phase 190 is closed: three of the thirteen missing Lean files rebuilt as proposed files
 (`lean_recovery` in the intake) from the API their six held consumers call and the theorem names their
@@ -186,6 +186,35 @@ written.  A phase is a record of a round, so it is archived by the same rule
 as everything else: only the open phase is state.
 
 ---
+
+## Phase 230 — GLM-BAT counts the second Leech shell
+
+Register line 2, *the machine's reading, the rest*. Its named next step — the
+frozen-path re-take — is held by the owner's decision, so this phase takes the
+open part the line names next: *GLM-BAT counts only the minimal shell*.
+
+* **The rule comes from the definition.** The lattice's second shell (the
+tool's norm 24, 16,773,120 vectors) splits by parity, and the count per
+codeword is short arithmetic: an odd-parity vector has always three ±3 or one
+±5, which gives `C(24,3) + 24 = 2048` on every codeword (Vandermonde); an
+even-parity one is 4096 on an octad and 2048 on a dodecad and 0 at every
+other weight the code has. So the shell is `4096·A8 + 2048·A12 + 2048·A24`,
+with the census walked by the machine.
+* **It is checked, not looked up.** The rule is the definition's count at each
+  of the five weights the code has (parity by parity, 5 of 5), and those five
+  are the whole census, so the check is complete. The Lean proof is not
+  written; the study says so.
+* **Measured.** The program halts after **262,010** steps with `16773120/1`,
+  plain and jumped; the kissing number's is 253,816 and is unchanged (the
+  weight-12 counter is written only into a program that reads it). In a
+  one-step plan the run halts after **131,038** steps and admits the claim;
+  a claim one below is refused. Marks T1–T5 and C1, declared before the run,
+  all met ([`TOOL_MACHINE_STUDY.md`](studies/TOOL_MACHINE_STUDY.md) §7.4.1).
+* **Faculty.** The machine now works out a second shell it used to carry. No
+  answer moves: the tool's own shells are unchanged, and the stored readings
+  that record a step count are not re-taken, because the owner holds them.
+
+*Last altered 13 December 2026 (Phase 230).*
 
 ## Phase 229 — the kissing question's census, measured and made cheaper
 

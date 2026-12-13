@@ -183,8 +183,8 @@ rule this round declared and counted every shell; Phase 166
 * *`π`'s enclosure is a declared constant (Mathlib's proved bounds), where a
   series the machine sums would make it computed like `e`* (the line Phase 166
   quotes and took).
-* The Leech shells beyond the minimal one (GLM-BAT counts only the minimal
-  shell).
+* The Leech shells beyond the second one (GLM-BAT counts the minimal shell
+  and, since Phase 230, the second: §7.4.1).
 * The census cached by digest: a kissing-number question costs machine steps.
   *Re-read 12 December 2026 (Phase 229):* the program the tree generates halts
   after **327,534** steps in both the plain and the jumped reading, so the
@@ -198,8 +198,81 @@ rule this round declared and counted every shell; Phase 166
 * The typed planner's plans said as GLM-BAT (ordering and extremum, linear,
   Bezout, factorise, substrate facts).
 
+*Last altered 13 December 2026 (Phase 230: §7.4.1 new -- GLM-BAT counts the
+second Leech shell, 16,773,120 from the same census, by a rule worked out from
+the definition; 262,010 steps in the program, 131,038 in a plan).*
+
 *Last altered 12 December 2026 (Phase 229: §7.4's census cost re-read -- 327,534
 steps before the cheaper census, 253,816 after, the census unchanged).*
+
+### 7.4.1 The second shell, counted by the machine (Phase 230)
+
+**What is counted now.** `tool llvq` catalogues six shells, from the origin to
+the 34,417,656,000 vectors of norm 48, and `reasoning/leech_shells.py` counts
+every one from the Golay code's weight census. GLM-BAT counted the minimal
+shell only (`entry shell_counts 16` → 196,560). It counts the second shell
+too: `entry shell_counts 24` → **16,773,120**, worked out from the code's own
+generator rows, and in a plan that step is computed, not carried.
+
+**The rule, worked out from the definition.** The definition (Conway's
+construction from the code, coordinates scaled by √8) splits the lattice's
+vectors by parity, and the vector's residue pattern on the codeword decides
+the count. For the second shell the sum of squares is 48, and the arithmetic
+is short:
+
+* *Odd parity* — every coordinate is odd, so each is at least 1 in absolute
+  value; the excess is 8 for ±3 and 24 for ±5, and the total excess is 24. So
+  either three coordinates are ±3 or one is ±5.
+  * Three ±3: −3 sits on the codeword and +3 off it, so `a` on-codeword and
+    `3 − a` off-codeword coordinates give `C(w,a)·C(24 − w, 3 − a)` patterns,
+    all at the class 4 mod 8 the definition asks for; summed over `a` this is
+    `C(24,3) = 2024` (Vandermonde), for every weight `w`.
+  * One ±5: `w` positions on the codeword take +5 and `24 − w` off it take
+    −5, both at the class the definition asks for, so `24` patterns.
+  * The odd part is `2024 + 24 = 2048` on **every** codeword.
+* *Even parity* — a codeword coordinate is ≡ 2 mod 4 and non-zero, an
+  off-codeword one is 0 or ±4. So `w = 16` and `w = 24` are too long
+  (16·4 > 48); `w = 0` has only three ±4, sum 12 ≡ 4 mod 8 where 0 is asked
+  for, so 0; and `w = 8` is eight ±2 (32) with one ±4 (16), where the class
+  asks for an odd number of +2 — `2^7` of the `2^8` sign patterns, times the
+  16 off positions and their two signs, `128·32 = 4096`; `w = 12` is twelve ±2
+  and nothing else, where the class asks for an even number of +2, so
+  `2^11 = 2048`.
+* The second shell is therefore
+  `4096·759 + 2048·2576 + 2048·4096 = 3,108,864 + 5,275,648 + 8,388,608 = 16,773,120`
+  — 4096 per octad, 2048 per dodecad, 2048 per codeword.
+
+The rule is not read from a table: it is the definition's count at each of the
+five weights the code has, and those five are the whole census, so the check
+over them is a complete check (`tests/test_tool_machine.py`). `GLM-BAT` writes
+it as one line, `4096*YN8 + 2048*YN12 + 2048*YNALL`, and checks the three
+counters the line reads.
+
+**The marks, declared before the run** (D13). The per-weight counts were read
+first, as exploration; the rule was then worked out and the marks below
+written before the machine's program was run.
+
+| mark | what it asks | pass mark | read |
+|---|---|---|---|
+| **T1** | the machine reaches the second shell from the census alone | halts, exit 0, output `16773120/1` | met: **262,010** steps, plain and jumped |
+| **T2** | the census it walks is the code's | 4,096 codewords, 759 octads, 2,576 dodecads, checked in the program | met: exit 0, no check fired |
+| **T3** | the rule is the definition's count at every weight, parity by parity | 5 of 5 for each parity | met |
+| **T4** | the rule is complete and sums to the shell | 5 weights = the census; total = `shell_count(3)` = 16,773,120 | met |
+| **T5** | a plan reaches it within the stage budget | halts and admits, at most 200,000 steps | met: **131,038** steps |
+| **C1** | a claim one below is refused (control) | not admitted | met |
+
+**The cost.** The second shell costs **262,010** steps in the program and the
+kissing number **253,816**: 8,194 more, which is the dodecad counter's 4,096
+steps plus the three checks and the formula line. The weight-12 counter is
+written only into a program that reads it, so the kissing number's cost is
+unchanged. In a plan the run halts after 131,038 steps and admits the claim.
+
+**Not claimed.** The rule is worked out and checked here; it is not proved in
+Lean, and no Lean file is written for it. The shells beyond the second are
+still counted by the tool and not by the machine. The stored readings that
+record a step count are not re-taken: the owner holds the re-takes.
+
+*Last altered 13 December 2026 (Phase 230).*
 
 ### 7.5 State of the files at this reconstruction (31 October 2026)
 
