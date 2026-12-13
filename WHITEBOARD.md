@@ -14,8 +14,11 @@ I`, `complex_power_eq_components` (`S = P + jQ`) and `complex_power_triangle`
 `[]`, warnings `[]`, **OK**. **No build ran**: Lean is not installed here, so
 nothing is Lean verified by this round.
 
-**Declared next.** The hidden-memory benchmark is tested and not in use;
-study §19 declares the development task that puts it to work, alone.
+**Declared, not built.** The intake check names the items that are absorbed and
+reached by nothing; `hidden_memory` is the clearest. §19 fixes **six marks and
+two controls**, and `evaluation/hidden_memory_heldout.py` — 8 questions, 6
+answerable and 2 refusals — is committed **alone** in `3cd82667`. Nothing of it
+is built yet.
 
 Resume from `ENGINEERING_LANGUAGE_STUDY.md` §18, then §19.
 
