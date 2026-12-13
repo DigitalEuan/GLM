@@ -164,6 +164,7 @@ runs locally, and their logs in `scripts/logs/` are read by the next round.
 | Lean development | `lake build` (repository root) | <!--figure:lean-files-->433 Lean files<!--/figure-->, **0 `sorry`** |
 | figures | `python3 -m glm_universal.figures --write` | regenerates `FIGURES.md`; every documented count |
 | corpus | `python3 -m glm_universal.corpus --check` | the tier contract, the archive partition, the coverage claim of `ENTRY.md`, every generated block and every derived cache — **current**, no drift |
+| layout | `python3 -m glm_universal.tools layout` | the five faces of the tree, every top-level entry placed in one, and the two moves the map declares — **0 of 2 landed**: they wait on the held `corpus --write` that re-addresses the documents |
 | construction ladder | `python3 -m glm_universal.tools ladder` | **462 / 568** queries named correctly with **0** wrong on the eleven-rung ladder, against **327** for the note's five rungs and **283** for the best single rung |
 | norm-family ladder | `python3 -m glm_universal.tools normladder` | the repaired **<!--figure:normesc-rungs-->10<!--/figure-->**-rung norm ladder names **<!--figure:normesc-correct-->467<!--/figure-->** of **<!--figure:normesc-queries-->568<!--/figure-->** correctly with **<!--figure:normesc-wrong-->0<!--/figure-->** wrong; the full **<!--figure:normesc-family-rungs-->12<!--/figure-->**-rung family it repairs answers **<!--figure:normesc-family-wrong-->1<!--/figure-->** wrongly and is **not safe** |
 | escalated operations | `python3 -m glm_universal.tools operations` | **<!--figure:opesc-count-->7<!--/figure-->** operations other than retrieval measured against substrate-removed controls; every one gains, and **one of them — program text — answers <!--figure:opesc-program-wrong-->14<!--/figure--> queries wrongly and is reported unsafe** |
@@ -1901,6 +1902,11 @@ PYTHONPATH=src python3 src/GLM.py -q "report escalation" --verify-tct
 PYTHONPATH=src python3 -m glm_universal.tools pipeline      # the wiring stages
 PYTHONPATH=src python3 -m glm_universal.tools directives    # the standing rules
 PYTHONPATH=src python3 -m glm_universal.tools signoff       # the ledger summary
+PYTHONPATH=src python3 -m glm_universal.tools layout        # the tree's five faces
 ```
 
 ---
+
+*Last altered 13 December 2026 (Phase 233: the `layout` row of the instrument
+table and the command above — the five faces, every top-level entry placed,
+and the two moves the map declares, 0 of 2 landed).*

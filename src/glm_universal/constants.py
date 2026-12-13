@@ -42,6 +42,8 @@ change any value.  The consolidation is the structural face of D6
 data") extended to constants: nothing fundamental is typed in two
 places.*
 
+*Last altered 13 December 2026 (Phase 233: :data:`REPOSITORY_MAP_DOCUMENT`, the path of the layout the directive asks for, read by ``glm_universal.layout``).*
+
 *Last altered 7 December 2026 (§5e round: a measurement takes the session it measures against from its caller, so no reasoning module names the runtime and the Lean development leaves its closure; studies/ITERATION_COST_STUDY.md §5l).*
 
 *Last altered 6 December 2026 (the exact-arithmetic round): the supplied
@@ -137,6 +139,7 @@ __all__ = [
     "STUDIES_DIR",
     "STUDY_SCHEMA_FILE",
     "LEAN_FILES_NEEDED",
+    "REPOSITORY_MAP_DOCUMENT",
     "SOURCE_MATERIAL_DIR",
     "SOURCE_TODO_DIR",
     "SOURCE_DONE_DIR",
@@ -480,6 +483,11 @@ WORK_REGISTER: Path = REPOSITORY_ROOT / "WORK.yaml"
 
 #: The To-Do list the work register is checked against.
 STATUS_DOCUMENT: Path = REPOSITORY_ROOT / "STATUS.md"
+
+#: The repository map: the layout the directive asks for, checked by
+#: ``glm_universal.layout`` against the tree.  (Added 13 December 2026,
+#: Phase 233: the repository, reorganised to the directive.)
+REPOSITORY_MAP_DOCUMENT: Path = REPOSITORY_ROOT / "GLM_REPOSITORY_MAP.md"
 
 #: What a work-register row may say about the work: a round can take it
 #: (``ready``), it is a standing programme (``ongoing``), it needs the owner's

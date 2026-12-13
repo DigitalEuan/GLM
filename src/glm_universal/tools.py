@@ -15,6 +15,8 @@ here, one module above the core, next to :mod:`glm_universal.figures`.
     PYTHONPATH=src python3 -m glm_universal.tools directives
     PYTHONPATH=src python3 -m glm_universal.tools signoff
 
+*Last altered 13 December 2026 (Phase 233: ``layout`` -- the repository's five faces, every top-level entry with none, and the moves the map declares, `GLM_REPOSITORY_MAP.md`).*
+
 *Last altered 12 December 2026 (Phase 217: ``read-perspective`` -- one declared read perspective on the corpus's own address stream, `studies/RGB_STUDY.md` §17).*
 
 *Last altered 12 December 2026 (Phase 215: ``spatial-read`` -- a word's place, bearing and tie, and the census of the book's ties, `studies/RGB_STUDY.md` §14).*
@@ -2063,6 +2065,21 @@ def _dates(args: argparse.Namespace) -> int:
         print(json.dumps(_plain(report), indent=1, sort_keys=True))
         return 0 if report["sound"] else 1
     return dts._main()
+
+
+def _layout(args: argparse.Namespace) -> int:
+    """The repository's faces (Phase 233, 13 December 2026): which face each
+    top-level entry belongs to, every entry with none, and the moves the map
+    declares with whether each has landed.  The tree's organisation as a
+    measurement rather than a paragraph, under the directive's third part
+    (``PROJECT_DIRECTIVES.md``, *The directive*)."""
+    from . import layout as lay
+    data = lay.report()
+    if args.json:
+        print(json.dumps(_plain(data), indent=1, sort_keys=True))
+        return 0 if data["ok"] else 1
+    print(lay.render(data))
+    return 0 if data["ok"] else 1
 
 
 def _source_tiers(args: argparse.Namespace) -> int:
@@ -7678,6 +7695,12 @@ def _parser() -> argparse.ArgumentParser:
         help="the date stamps the repository's files carry (directive D17)")
     dtp.add_argument("--json", action="store_true")
     dtp.set_defaults(handler=_dates)
+
+    layp = sub.add_parser(
+        "layout",
+        help="the repository's faces, and the moves still to land (Phase 233)")
+    layp.add_argument("--json", action="store_true")
+    layp.set_defaults(handler=_layout)
 
     dmp = sub.add_parser(
         "domains",

@@ -13,6 +13,44 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+## The directive — read this before starting a round
+
+**Build the geometric language machine, and measure it by what it can do.**
+The work is the machine: what it can do, and how much material it can do it
+on. Two questions, in this order:
+
+1. **Capability.** Does the machine now *derive*, *address* or *refuse*
+   something it could not before (D15,
+   [`CAPABILITY_ASSESSMENT.md`](CAPABILITY_ASSESSMENT.md))? The three are
+   defined in *The target* below, and a round assigns each result to one.
+2. **Scope.** Does it reach material it did not reach before — another kind
+   of question, text, number, program or layer — while it still holds what it
+   held? A gain that costs an old answer is not a gain, and a gain that holds
+   only on the material already read is not scope.
+
+A round that moves neither cleans up, and its record says so in those words.
+
+**Exact, or declared and flagged.** Every path that feeds a result is exact:
+integers, `Fraction`, `F_2` arithmetic, and the certified rational enclosures
+of the real numbers (D7, D18). No float-like operation runs on such a path:
+no `float`, no `decimal`, no real-valued `math` call, no rounded logarithm,
+and no tolerance standing in for an equality. Where a study cannot be run
+without one, three things happen and all three are required: the site is
+declared in the D9 inventory; the experiment runs anyway (D11); and the flag
+travels with the result — the answer says which step used the operation, and
+what that step would have cost without it. *Safe* has one meaning here: the
+flagged site changes no result the machine reports, and a test beside it says
+so. *Safe* never means that it usually agrees.
+
+**The repository is the machine's structure.** This tree is not a diary of
+how the machine was built. It is the machine (`src/`), the knowledge it holds
+(`studies/`), what came in through the intake (`source_material/`), the record
+of what is closed (`archive/`) and the documents that describe the machine now
+(the root) — five faces, one place each
+([`GLM_REPOSITORY_MAP.md`](GLM_REPOSITORY_MAP.md)). A new file has a face
+before it has a name, and `python3 -m glm_universal.tools layout` names any
+top-level entry that has none.
+
 ## Positioning — read this before starting a round
 
 *This is the only place the positioning is stated. Every other document points
@@ -82,10 +120,11 @@ measurement rather than an excuse:
 
 ## The target — what a round is for
 
-The standing target is **reasoning improvement**, and it is deliberately
-narrow: a round moves the target when it makes the system *derive*, *address*
-or *refuse* better than it did, measured under a perturbation declared before
-the measurement.
+The standing target has two halves, and *The directive* above names them: the
+machine's **capability** — does it make the system *derive*, *address* or
+*refuse* better than it did? — and its **scope** — does it do that on more
+material? Both are measured under a perturbation declared before the
+measurement.
 
 * **Derive** — produce an answer no register holds. This is the scarce one.
 * **Address** — recover an answer from the geometry when the query is not the
@@ -93,6 +132,11 @@ the measurement.
   reasoning without the qualifier would be overclaiming.
 * **Refuse** — withhold an answer that would have been wrong, at a counted
   cost in answers given up.
+* **Scope** — reach material the machine did not reach: a new kind of
+  question, input, unit, program or layer, with every old answer held. Scope
+  multiplies the three rather than joining them: the same answer over more
+  material is worth more, and an answer lost while the material grew is a
+  cost the round reports. D15 still assigns each result to one of the three.
 
 [`studies/BLOCKERS_STUDY.md`](studies/BLOCKERS_STUDY.md) §1 separates the three
 mechanically — table lookup, geometric addressing, derivation — and assigns
@@ -206,7 +250,8 @@ it; nothing below replaces reading that once.
    and a from-scratch `--release` is for a change to the sign-off rule itself.
 
 **What a round is judged on**, again, because it is the only thing that
-matters: did the system *derive*, *address* or *refuse* better than it did?
+matters: did the system *derive*, *address* or *refuse* better than it did,
+on the material it held or on more?
 Everything else — a faster gate, a tidier document, a cache that stops going
 stale — is maintenance, and maintenance is worth doing precisely because it
 buys the time the next round spends on the target. It is never reported as
@@ -647,6 +692,10 @@ disagree, a stage is claimed without its evidence, a staged file would
 overwrite a different file in the package, or the provisional register and
 the ledger disagree (a provisional part in `done/`, a register entry with no
 provisional part, a provisional module missing from the package).
+
+*Last altered 13 December 2026 (Phase 233: *The directive* stated above
+Positioning — capability and scope, exact arithmetic with declared and flagged
+sites, and the repository as five faces; *The target* extended with scope).*
 
 *Last altered 12 December 2026 (the owner's hold: D16 and the round's steps 1,
 4 and 6 say the standing checks are halted until the owner releases them).*

@@ -5,7 +5,7 @@
 
 **Question.** What has each phase of the wiring plan delivered, and what does the next round start from?
 
-**Verdict.** **Phase 232** is taken: the review of Phase 231 — one site checks a root, an enclosure is written once per program (the 36-step golden-ratio question asks it once, at 6,432 steps where it was 6,615) and a program asking two Leech shells walks the Golay code once (131,071 steps), with no answer moved. **Phase 231** is taken: the golden ratio is enclosed by GLM-BAT from `(1+sqrt(5))/2` by the checked integer root of five, so the 36-step question about it has 0 carried steps where it had 18 and no answer moves; and the two-walk count behind Phases 229 and 230 is set right -- one walk of the census costs 131,009 steps for the second Leech shell and 126,911 for the kissing number, so the record's *about 164,000* is a one-walk figure and the cost never grew. **Phase 230** is taken: GLM-BAT counts a Leech shell beyond the minimal one -- the second shell, 16,773,120 vectors of norm 24, worked out from the Golay code's own generator rows by a rule derived from the lattice's definition and read back at every weight the code has, at 262,010 machine steps in the program and 131,038 in a plan. **Phase 229** is taken: the kissing question's Golay census was measured at 327,534 machine steps where the record said about 164,000, and made cheaper -- 253,816 steps, the census and the kissing number unchanged. **Phase 228** is taken: the standing checks are held by the owner's decision of 12 December 2026 -- the corpus checks, the cache census, the pinned takes and the sign-off gates -- and a session asks first when it judges that one is needed; `AGENTS.md` §0 states what each cost, what a round does instead, and how a release is asked for. **Phase 194** is taken: the intake pipeline now treats Lean as the final check and measures absorption on the machine — `lean_deferred` (`intake lean-defer`) passes the two Lean stages over by the owner's decision, and a promotion to `absorbed` needs `glm_use`, a GLM command run and recorded by `intake use`; the first item taken under it is the ladder, reached from the answering path as `tool dimension ladder [n|bridge]`. Phase 193 is closed: the intake item `dimension_ladder` absorbed as a measurement — the record sphere packing in each dimension 1 to 24, its status and its gain over the grid held exactly in `reasoning/dimension_ladder.py`, 8 of 8 marks, three perturbation controls refused and the A₂-in-D₃ bridge verified both ways on an enumerated box. Phase 192 is closed: the repository made readable to a session — `WORK.yaml` (the work register, `glm-work/v1`), `tools brief` (the register, the manifests, the stored gates and the next action in one read) and [`AGENTS.md`](AGENTS.md) (the standing instruction), with `brief --check` holding 13 rows against `STATUS.md` §2.1 and 208 study manifests; it moves none of derive, address or refuse, and its record says so. Phase 191 is closed: an item's written and statically checked Lean files can be carried
+**Verdict.** **Phase 233** is taken: the repository is reorganised to the directive — the directive stated in three parts (capability and scope; exact or declared and flagged; the tree as five faces), the map made a rule (`glm_universal/layout.py`, `tools layout`, every top-level entry placed, 0 of 2 moves landed), and the two moves that take `MASTER_PLAN.md` and `WHITEBOARD.md` into `archive/` waiting on the owner's release of `corpus --write`; no answer moved. **Phase 232** is taken: the review of Phase 231 — one site checks a root, an enclosure is written once per program (the 36-step golden-ratio question asks it once, at 6,432 steps where it was 6,615) and a program asking two Leech shells walks the Golay code once (131,071 steps), with no answer moved. **Phase 231** is taken: the golden ratio is enclosed by GLM-BAT from `(1+sqrt(5))/2` by the checked integer root of five, so the 36-step question about it has 0 carried steps where it had 18 and no answer moves; and the two-walk count behind Phases 229 and 230 is set right -- one walk of the census costs 131,009 steps for the second Leech shell and 126,911 for the kissing number, so the record's *about 164,000* is a one-walk figure and the cost never grew. **Phase 230** is taken: GLM-BAT counts a Leech shell beyond the minimal one -- the second shell, 16,773,120 vectors of norm 24, worked out from the Golay code's own generator rows by a rule derived from the lattice's definition and read back at every weight the code has, at 262,010 machine steps in the program and 131,038 in a plan. **Phase 229** is taken: the kissing question's Golay census was measured at 327,534 machine steps where the record said about 164,000, and made cheaper -- 253,816 steps, the census and the kissing number unchanged. **Phase 228** is taken: the standing checks are held by the owner's decision of 12 December 2026 -- the corpus checks, the cache census, the pinned takes and the sign-off gates -- and a session asks first when it judges that one is needed; `AGENTS.md` §0 states what each cost, what a round does instead, and how a release is asked for. **Phase 194** is taken: the intake pipeline now treats Lean as the final check and measures absorption on the machine — `lean_deferred` (`intake lean-defer`) passes the two Lean stages over by the owner's decision, and a promotion to `absorbed` needs `glm_use`, a GLM command run and recorded by `intake use`; the first item taken under it is the ladder, reached from the answering path as `tool dimension ladder [n|bridge]`. Phase 193 is closed: the intake item `dimension_ladder` absorbed as a measurement — the record sphere packing in each dimension 1 to 24, its status and its gain over the grid held exactly in `reasoning/dimension_ladder.py`, 8 of 8 marks, three perturbation controls refused and the A₂-in-D₃ bridge verified both ways on an enumerated box. Phase 192 is closed: the repository made readable to a session — `WORK.yaml` (the work register, `glm-work/v1`), `tools brief` (the register, the manifests, the stored gates and the next action in one read) and [`AGENTS.md`](AGENTS.md) (the standing instruction), with `brief --check` holding 13 rows against `STATUS.md` §2.1 and 208 study manifests; it moves none of derive, address or refuse, and its record says so. Phase 191 is closed: an item's written and statically checked Lean files can be carried
 past *Lean verified* as `lean_owed`, so the stages above the build record are reachable while the build
 is still owed, and `confirm-build` records the build that ends the flag. Phase 190 is closed: three of the thirteen missing Lean files rebuilt as proposed files
 (`lean_recovery` in the intake) from the API their six held consumers call and the theorem names their
@@ -186,6 +186,53 @@ written.  A phase is a record of a round, so it is archived by the same rule
 as everything else: only the open phase is state.
 
 ---
+
+## Phase 233 — the repository reorganised to the directive
+
+**The owner's revaluation (13 December 2026).** The directive is now stated at
+the head of [`PROJECT_DIRECTIVES.md`](PROJECT_DIRECTIVES.md), in three parts.
+**Capability and scope**: the work is what the machine can do, and how much
+material it can do it on; scope multiplies derive, address and refuse rather
+than joining them.
+**Exact, or declared and flagged**: every path that feeds a result is exact,
+and a float-like site is declared in the D9 inventory, runs anyway (D11) and
+carries its flag with the result, where *safe* means a test shows the site
+changes no reported result. **The repository is the machine's structure**:
+five faces — `machine`, `knowledge`, `supply`, `record`, `state` — one place
+each.
+
+**What the round built.** The map stopped being a paragraph and became a rule.
+`glm_universal/layout.py` holds the five faces, the path rule
+(`DECLARED`, `face_of`) and the moves the map declares (`PLANNED_MOVES`);
+`python3 -m glm_universal.tools layout` prints it, and `tests/test_layout.py`
+holds ten lines against the tree. The map itself
+([`GLM_REPOSITORY_MAP.md`](GLM_REPOSITORY_MAP.md)) is rewritten to match: the
+faces, the reading order of the package's sub-packages, the record rule, the
+state documents, and where a new file goes.
+
+**Measured.** `tools layout`: **7,726** files in a declared face — machine
+1,608, knowledge 503, supply 5,588, record 9, state 18 — **every top-level
+entry placed** (the rule found one misfit on its first run, `_frozen/`, the
+frozen baselines, and the map now names it a record), and **0 of 2** declared
+moves landed. `test_layout.py`: 10 passed. `tools dates`: 1,725 stamps, sound.
+`brief --check`: 16 rows, 5 waiting on the owner, 247 study manifests, holds.
+`figures --write` showed `FIGURES.md` had gone stale by several rounds (304 →
+315 test files, 473 → 480 modules); the generated file is current now, and the
+two documents that quote the old sentence are left to the corpus gate, which
+is held.
+
+**What it did not do.** The two moves — `MASTER_PLAN.md` and `WHITEBOARD.md`
+under `archive/` — wait on `corpus --write`, which re-takes the document
+address book a move invalidates, and on `corpus --check` after it. Both are
+held by the owner, and the round asks for that release rather than moving
+blind. No answer moved; **this round cleaned up**, and under D15 it names that
+rather than claiming derivation, addressing or refusal. Two reds of
+`test_figures.py` and two of `test_constants.py` stand on the tree, and they
+stand on the commit before this one too (20 failures at HEAD, 16 here, the
+same four groups): the stale "287 test files" sentence in `glm_universal/README.md`
+and `tests/README.md`, and three modules that build a shared path by hand.
+
+*Last altered 13 December 2026 (Phase 233).*
 
 ## Phase 232 — the review of Phase 231, and what it simplified
 

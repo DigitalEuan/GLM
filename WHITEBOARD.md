@@ -1,5 +1,32 @@
 # Whiteboard — the round in progress
 
+## No round in flight — the repository reorganised to the directive (13 December 2026)
+
+**The line.** The owner's revaluation. State the directive clearly, and stop
+this tree reading as a development log.
+
+**The directive.** [`PROJECT_DIRECTIVES.md`](PROJECT_DIRECTIVES.md) opens with
+it now: capability and scope; exact on every path, or a declared and flagged
+site whose flag travels with the result; the repository as the machine's
+structure, in five faces.
+
+**What was built.** `glm_universal/layout.py` — the five faces, the path rule
+and the declared moves — with `tools layout` and 10 tests. The map
+([`GLM_REPOSITORY_MAP.md`](GLM_REPOSITORY_MAP.md)) rewritten to match.
+
+**Measured.** 7,726 files in a declared face (machine 1,608, knowledge 503,
+supply 5,588, record 9, state 18); every top-level entry placed, after the
+rule caught `_frozen/` on its first run; 0 of 2 moves landed; `tools dates`
+sound at 1,725 stamps; `brief --check` holds at 16 rows and 247 manifests.
+
+**Not done, and why.** The two moves into `archive/` need `corpus --write` to
+re-address the documents and `corpus --check` after it; both are held, so the
+round asks for the release instead of moving blind. Four reds (two in
+`test_figures.py`, two in `test_constants.py`) are older than this round: they
+fail on the commit before it too.
+
+*Last altered 13 December 2026 (Phase 233).*
+
 ## No round in flight — the review of Phase 231 (13 December 2026)
 
 **What was reviewed.** Phase 231's golden-ratio branch carried its own copy of

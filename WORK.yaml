@@ -35,6 +35,10 @@
 # Last altered 7 December 2026 (the §5e repair: the three measurement modules
 # off the Lean development, §5a at 229 / 238 / 101).
 #
+# Last altered 13 December 2026 (Phase 233, the owner's revaluation: the row
+# `organisation`, marker 14 -- the repository reorganised to the directive, at
+# blocked-owner on the held `corpus --write` that re-addresses the two moves).
+#
 # Last altered 12 December 2026 (the owner's hold: the standing checks are
 # halted until the owner releases them, and `release-checks` is the §2.3 row a
 # session finds them under; `brief`'s next action is the hold).
@@ -323,6 +327,15 @@ items:
     studies: [ELF_PROGRAM_STUDY, ELF_METHOD_STUDY, SQUARE_TABLE_STUDY, PACKING_METHOD_STUDY, PIRG_LATTICE_STUDY]
     read: "ELF_PROGRAM_STUDY.md §4; ELF_METHOD_STUDY.md §4; SQUARE_TABLE_STUDY.md §4; PACKING_METHOD_STUDY.md §4; PIRG_LATTICE_STUDY.md §3"
     next: "The elf calculator is read (1,000 of 1,000 programs valid at 196,967 instructions, the item's own figure); its method is a costed derivation (`tool reach`, 5 of 5 marks, five landmarks priced and the two largest refused by name); and the square table is read exactly (445 rows verified, 555 refused as rotated, 555 beating the grid, the score a rational interval that does not contain the table's own metadata figure of 22.217428576459...). Next: measure `Process-Based Exact Arithmetic` and the four `study4_*` scripts, widen the given so the two refused landmarks are priced, and ask the owner which of the square table's three readings is its own. The bracket track is taken; what it leaves is the 448 rows whose cells are outside the item's own word vocabulary."
+
+  - id: organisation
+    marker: "14"
+    title: "The repository, reorganised to the directive"
+    section: "2.1"
+    stage: blocked-owner
+    studies: [CORPUS_ADDRESS_STUDY, ITERATION_COST_STUDY]
+    read: "GLM_REPOSITORY_MAP.md"
+    next: "The map is a rule and the rule reports (13 December 2026, Phase 233): five faces, one path rule in `glm_universal/layout.py`, every top-level entry placed, and `tools layout` naming any entry with no face; the directive is stated at the head of PROJECT_DIRECTIVES.md -- capability and scope, exact or declared and flagged, the repository as the machine's structure. Next: the two moves the map declares -- MASTER_PLAN.md and WHITEBOARD.md into archive/ -- need the document address book re-taken by `corpus --write`, which the owner holds, and `corpus --check` after it to confirm every link and tier-0 block; ask the owner for that release before moving them. After the moves: the package's 24 sub-packages have a reading order stated in the map and no test that enforces it, and studies/ is one flat folder of about 250 studies whose paths are their addresses."
 
 waiting:
 

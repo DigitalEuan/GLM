@@ -11,6 +11,10 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
+*Last altered 13 December 2026 (item 14, new: the repository reorganised to
+the directive — the directive stated, the map a rule, `tools layout`; the two
+moves wait on the held `corpus --write`).*
+
 *Last altered 11 December 2026 (item 13: `tool place` takes a placement the caller declares — centres, words and a side — and the 555 rotated rows are decided by a rational bracket instead of refused; `pirg_lattice` read and tested, nothing wired).*
 
 *Last altered 11 December 2026 (item 13: the squares item's method taken as a placement certificate — `tool place`, 5 of 5 marks, 555 beats all tilted and 445 ties none, the clearance's price 5.3231178×10⁻⁸ and the tilts' gain 6.729185574).*
@@ -1086,6 +1090,32 @@ that need deeper investigation and fixing/testing.
     condition (`rational_approx.farey_certificate`), so the gain is the *cap* —
     a decision that refuses when its declared denominator cap cannot force it —
     and exact reconstruction from a residue. Nothing is wired.
+
+14. **The repository, reorganised to the directive** (the owner's revaluation,
+    13 December 2026). The directive is stated at the head of
+    [`PROJECT_DIRECTIVES.md`](PROJECT_DIRECTIVES.md): a geometric language
+    machine, measured by **capability** (derive, address or refuse better) and
+    by **scope** (the same on more material), exact on every path that feeds a
+    result, with any float-like site declared and flagged. The map is now a
+    rule rather than a paragraph ([`GLM_REPOSITORY_MAP.md`](GLM_REPOSITORY_MAP.md),
+    `glm_universal/layout.py`, `python3 -m glm_universal.tools layout`): five
+    faces — `machine`, `knowledge`, `supply`, `record`, `state` — one path
+    rule, and every top-level entry placed.
+
+    What is owed: the two root documents that are records of rounds rather
+    than state — `MASTER_PLAN.md` (232 phase records) and `WHITEBOARD.md` (the
+    round in flight) — move under `archive/`, which is the directory the
+    corpus's own rule calls a record. The move needs the document address book
+    re-taken by `corpus --write`, and that command is held (12 December 2026,
+    `AGENTS.md` §0); the same release covers `corpus --check`, which is what
+    would confirm every relative link and every tier-0 block in the rewritten
+    map. Nothing is claimed current until it runs.
+
+    A review that goes with the release: the package has 24 sibling
+    sub-packages whose reading order the map states but no test enforces, and
+    `studies/` is one flat folder of about 250 studies. Both are named in
+    `GLM_REPOSITORY_MAP.md` and neither is moved: a study's path is its
+    address, so grouping them is a decision with a re-take behind it.
 
 ### 2.2 Smaller follow-ups left by closed studies
 
