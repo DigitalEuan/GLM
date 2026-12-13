@@ -1940,10 +1940,16 @@ PYTHONPATH=src python3 -m glm_universal.tools item-depth  # D23's census: every 
 PYTHONPATH=src python3 -m glm_universal.tools residue-anchor  # the item's Hensel square anchors: 1/3 at 97, 9409, 88529281, 7837433594376961, marks first
 PYTHONPATH=src python3 -m glm_universal.tools leech-class  # the item's 24-bit class map on the machine's own basis, composed by XOR, marks first
 PYTHONPATH=src python3 -m glm_universal.tools design-front  # the item's design solver: the exact Pareto front, the lowest-cost choice, and the gap
+PYTHONPATH=src python3 -m glm_universal.tools exact-interval  # the item's certified rational enclosures: sqrt by squaring, exp and log by series, pi by Machin
 PYTHONPATH=src python3 src/GLM.py -q "what is the spatial arithmetic"  # the same, as a question
 ```
 
 ---
+
+*Last altered 13 December 2026 (Phase 262: the `exact-interval` line above --
+the exact core under the design solver taken: certified rational enclosures for
+sqrt, exp, log and pi, marks Z1 to Z4 met, with the three device bindings named
+as the next round on a proved base).*
 
 *Last altered 13 December 2026 (Phase 261: the `design-front` line above --
 the `cent_compiler/` folder surveyed (75 modules, 47,658 lines, its design test

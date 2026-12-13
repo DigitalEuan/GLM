@@ -687,6 +687,48 @@ The document quotes the range run's number under the default heading.
 **Marks.** Y1, Y2, Y3, Y4 and Y5 met. `tests/test_design_front.py` holds seven
 tests, and `tools design-front` reads 5 of 5 marks.
 
+## 9. The exact core under the solver: certified rational enclosures
+
+**Declared before the run (D13), 13 December 2026.**
+
+| mark | what it claims |
+|---|---|
+| **Z1** | `sqrt` is certified by squaring: `lo^2 <= x <= hi^2` on every box, and a rational root is a point. |
+| **Z2** | `exp` and `log` are inverses on the enclosures, by monotonicity. |
+| **Z3** | `pi` lies inside the classical rational bounds `333/106 < pi < 355/113`. |
+| **Z4** | A wider budget narrows the box, and 64 bits reaches `2^-60`. |
+
+**What it is.** Under the design solver of §8, and under the log-domain route's
+eight error terms, stands `interval.py` (480 lines): exact rational arithmetic
+cannot write `sqrt 2`, `e` or `log 2`, so the item returns a closed rational
+interval and proves the enclosure by construction -- a scaled integer square
+root for `sqrt`, a Taylor series with the Lagrange remainder for `exp`, the
+atanh series with a positive tail bound for `log`, and Machin's formula with the
+Leibniz bound for `pi`. A step budget refuses rather than return an unproved
+box. That refusal is the discipline: an enclosure that was not proved is not an
+enclosure.
+
+**Measured.** 15 sqrt boxes (5 rationals at 8, 32 and 64 bits), 0 misses, and
+`sqrt 4`, `sqrt(9/4)` and `sqrt 0` exact points. Ten inverse pairs between
+`exp` and `log`, 0 misses, with `exp(0)` and `log(1)` exact points. `pi` at 64
+bits sits strictly inside `333/106` and `355/113`, and its width falls from
+`1.01e-06` at 16 bits to `3.14e-21` at 64. The `sqrt 2` box narrows at each of
+8, 16, 32 and 64 bits and ends below `2^-60`.
+
+**One adaptation, named.** The item's `Q` and `CentError` are this tree's
+`Fraction` and a local `IntervalError`; the algorithms are the item's, unchanged,
+including the outward decimal rounding that keeps long transients affordable.
+
+**Marks.** Z1, Z2, Z3 and Z4 met. `tests/test_exact_interval.py` holds seven
+tests, and `tools exact-interval` reads 4 of 4 marks.
+
+**Future work it makes possible.** The three device bindings (`device.py`,
+1,421 lines) can now be taken on a proved base: their eight error terms are
+sums of declared tolerances plus two terms built from `log_q` and `exp_q`
+(`mismatch = exp(delta * ln(I_ref/I_s)) - 1` and the enclosure tolerance), so the
+solver of §8 can compute its errors instead of replaying them. That is the next
+round's object, with `assembly.py` after it.
+
 ## The folders, one at a time
 
 
@@ -700,7 +742,7 @@ it at all. Neither is a reading, and the census counts both.
 |---|---|---|
 | `applications/` | 23 markdown files | no code |
 | `artifacts/` | one PNG | no code |
-| `cent_compiler/` | 76 files: 75 Python (47,658 lines) and one HTML, the compiler; the design solver's exact core is taken, the other layers are named in §8 as future work | taken in §8 |
+| `cent_compiler/` | 76 files: 75 Python (47,658 lines) and one HTML, the compiler; the design solver's exact core and the certified-rational-enclosure core under it are taken (§8, §9), the other layers are named as future work | taken in §8 and §9 |
 | `docs/` | 64 files: 42 top-level markdown, 12 in three subfolders, 6 JSON, 4 Python; the class map of `LEECH_ISOMORPHISM.md` is taken and its corpus figures are reproduced, 34 documents are named as not read | taken in §7 |
 | `examples/` | 90 files: 49 JSON, 23 `.cir` circuits, 17 markdown | no code |
 | `patches/` | 3 patch files and a note | unread |
@@ -712,6 +754,8 @@ it at all. Neither is a reading, and the census counts both.
 *Last altered 13 December 2026 (D23: the folder register -- every folder of the supplied item, with what it holds and its verdict).*
 
 *Last altered 13 December 2026 (Phase 259: §7, the folder `docs/` read by the system its documents name, the 24-bit class map of `LEECH_ISOMORPHISM.md`; the machine already holds the map in `substrate/leech2`, so the round audits the note's statement on the tree's own basis, marks X1 to X4 met, and records the corpus figures as not run).*
+
+*Last altered 13 December 2026 (Phase 262: §9, the exact core under the design solver taken -- `interval.py`'s certified rational enclosures for sqrt, exp, log and pi, marks Z1 to Z4 met, with the three device bindings named as the next round on a proved base).*
 
 *Last altered 13 December 2026 (Phase 261: §8, the folder `cent_compiler/` surveyed -- 75 modules and 47,658 lines, its design test 60 of 60 in place -- and the design solver's exact decision core taken as marks Y1 to Y5, with the device bindings, assembly, axiom graph, machines, dynamics and physical layers named as future work).*
 

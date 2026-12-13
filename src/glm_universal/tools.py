@@ -2518,6 +2518,27 @@ def _lattice_shortcut(args: argparse.Namespace) -> int:
     return 0 if got["met"] == len(got["marks"]) else 1
 
 
+def _exact_interval(args: argparse.Namespace) -> int:
+    """The item's certified rational enclosures (Phase 262): sqrt by squaring,
+    exp and log by their series with proved remainders, and pi by Machin's
+    formula -- each a closed rational interval, no float anywhere."""
+    from .reasoning import exact_interval as ei
+    got = ei.check()
+    missed = [name for name, ok in got["marks"].items() if not ok]
+    print(f"exact interval: marks {got['met']}/4 read here met"
+          + (f", missed {', '.join(missed)}" if missed else "")
+          + f"; sqrt is certified by squaring on {got['squared']} boxes, "
+            f"{got['square_misses']} misses, and a rational root is a point; "
+            f"exp and log are inverses on {got['inverses']} arguments, "
+            f"{got['inverse_misses']} misses; pi at {got['pi_bits']} bits is "
+            f"inside 333/106 and 355/113, and its width falls from "
+            f"{float(got['pi_widths'][0]):.2e} at 16 bits to "
+            f"{float(got['pi_widths'][-1]):.2e} at 64")
+    if args.json:
+        print(json.dumps(_plain(got), indent=1, sort_keys=True))
+    return 0 if got["met"] == len(got["marks"]) else 1
+
+
 def _design_front(args: argparse.Namespace) -> int:
     """The item's design solver core (Phase 261): the exact Pareto front, the
     lowest-cost choice and the gap when nothing passes, read again from the
@@ -8218,6 +8239,12 @@ def _parser() -> argparse.ArgumentParser:
     dfr.add_argument("--json", action="store_true",
                      help="also print the marks and figures as JSON")
     dfr.set_defaults(handler=_design_front)
+    eiv = sub.add_parser("exact-interval",
+                         help="the item's certified rational enclosures: sqrt, "
+                              "exp, log and pi, each proved by construction")
+    eiv.add_argument("--json", action="store_true",
+                     help="also print the marks and figures as JSON")
+    eiv.set_defaults(handler=_exact_interval)
     idep = sub.add_parser("item-depth",
                           help="D23: every folder of every item with folders, "
                                "and the verdict on it")

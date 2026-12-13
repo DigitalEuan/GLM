@@ -1,5 +1,29 @@
 # Whiteboard — the round in progress
 
+## No round in flight — the exact core under the solver taken (13 December 2026, Phase 262)
+
+**The line.** Continue the engine where §8 stopped: the ground the design
+solver's numbers stand on.
+
+**What it is.** `interval.py` (480 lines): closed rational intervals for
+`sqrt`, `exp`, `log` and `pi`, each proved by construction, with a step budget
+that refuses rather than return an unproved box.
+
+**Declared first.** Z1 sqrt certified by squaring, Z2 exp and log inverse, Z3 pi
+inside `333/106` and `355/113`, Z4 a wider budget narrows the box. All four met.
+
+**Measured.** 15 sqrt boxes, 0 misses, 3 exact roots as points; 10 inverse
+pairs, 0 misses; pi width `1.01e-06` at 16 bits to `3.14e-21` at 64; the sqrt 2
+box narrows at each step and ends below `2^-60`.
+
+**Next.** The three device bindings (1,421 lines) on this proved base: eight
+error terms, two built from `log_q` and `exp_q`, so the solver computes its
+errors instead of replaying them. `assembly.py` after that.
+
+Resume with `PYTHONPATH=src .venv/bin/python -m glm_universal.tools exact-interval`.
+
+*Last altered 13 December 2026 (Phase 262).*
+
 ## No round in flight — the engine surveyed, its design solver taken (13 December 2026, Phase 261)
 
 **The line.** Look at the compiler engine itself, find the most developed

@@ -42,6 +42,7 @@ file_refs:
   test:
   - test_cent_wheels.py
   - test_design_front.py
+  - test_exact_interval.py
   - test_leech_class_map.py
   wheel: []
 follow_ups: []
@@ -83,6 +84,10 @@ marks:
   - Y3
   - Y4
   - Y5
+  - Z1
+  - Z2
+  - Z3
+  - Z4
   met:
   - I1
   - D1
@@ -107,6 +112,10 @@ marks:
   - Y3
   - Y4
   - Y5
+  - Z1
+  - Z2
+  - Z3
+  - Z4
   missed:
   - E2
 perturbations: []
@@ -146,6 +155,8 @@ sections:
   heading: '7. The folder `docs/`, its system: the 24-bit class map'
 - anchor: 8-the-folder-centcompiler-the-engine-and-the-design-solvers-core-taken
   heading: '8. The folder `cent_compiler/`: the engine, and the design solver''s core taken'
+- anchor: 9-the-exact-core-under-the-solver-certified-rational-enclosures
+  heading: '9. The exact core under the solver: certified rational enclosures'
 - anchor: the-folders-one-at-a-time
   heading: The folders, one at a time
 status: closed
