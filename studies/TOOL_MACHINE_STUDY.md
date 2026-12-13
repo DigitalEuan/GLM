@@ -321,9 +321,9 @@ fresh run.
 
 | mark | what it asks | pass mark | read |
 |---|---|---|---|
-| **P1** | the machine certifies the golden ratio's terms | phi's first six terms, each 1 | met: one step, **250** steps, exit 0 |
+| **P1** | the machine certifies the golden ratio's terms | phi's first six terms, each 1 | met: one step, **250** steps, exit 0 (**254** after the review, §7.4.3) |
 | **P2** | the enclosure is a check, not a stored constant | a moved root stops the run | met: exit 2, not admitted |
-| **P3** | no step of a golden-ratio question is carried | 0 carried on both questions | met: 36 of 36 computed (was 18 carried) at **6,615** steps; 2 of 2 on the ``+ 1`` question at **187** steps |
+| **P3** | no step of a golden-ratio question is carried | 0 carried on both questions | met: 36 of 36 computed (was 18 carried) at **6,615** steps; 2 of 2 on the ``+ 1`` question at **187** steps (**6,432** and **191** after the review, §7.4.3) |
 | **P4** | no answer moves | 2584/1597 and 3, as before the change | met |
 | **P5** | the names read | phi, φ and golden ratio | met |
 
@@ -332,7 +332,48 @@ fresh run.
 other than π, `e`, φ and `sqrt(m)` stay carried, and the shells beyond the
 second stay with the tool.
 
-*Last altered 13 December 2026 (Phase 231).*
+*Last altered 13 December 2026 (Phase 232).*
+
+### 7.4.3 The review of Phase 231, and what it simplified (Phase 232)
+
+**Three things were checked with fresh eyes, and two of them changed.**
+
+* *One site checks a root.* Phase 231's golden-ratio branch wrote its own copy
+  of the square-root witness check: the same seven lines, with `5 * M * M`
+  where the square root has `m * M * M`. That copy is gone. `_sqrt_lines` is
+  now the one place the machine checks a root, and the golden ratio calls it
+  and halves the enclosure.
+* *An enclosure is written once per program.* Every step used to write the
+  enclosure again, so the 36-step golden-ratio question checked the root of
+  five 18 times. `_enclose` records what a program has enclosed and a later
+  step about the same real reads the four variables: nothing between two steps
+  writes them.
+* *Two shells walk the code once.* The same held for the census: a program
+  asking two shells called `:GOLAY` twice. The first shell now calls it and a
+  later one reads the counters (`_census_line`).
+
+The third name, `φ`, was kept beside `phi` and `golden ratio`, as `π` sits
+beside `pi`; nothing else was added.
+
+**Marks, read after the change** (the change was made first, as a review, and
+the marks were then read on it):
+
+| mark | what it asks | read |
+|---|---|---|
+| **V1** | one site checks a root | met: `_sqrt_lines`, called by both branches |
+| **V2** | an enclosure is written once per program | met: the 36-step question costs **6,432** steps, not 6,615 |
+| **V3** | two shells in one program walk the code once | met: **131,071** steps, both steps computed, admitted within the 200,000-step budget (two walks would not fit) |
+| **V4** | no answer moves | met: 2584/1597, 3 and 103993/33102, as before |
+| **V5** | a moved root still stops the run | met: exit 2, not admitted |
+| **V6** | a one-shell plan costs what it cost | met: 126,940 (norm 16) and 131,038 (norm 24), unchanged |
+
+**What it cost.** The ``+ 1`` question went from 187 to **191** steps: the
+halving is four lines of its own, where Phase 231 folded two of them into the
+root's lines. The trade is four steps on a program that encloses the golden
+ratio once against 183 on the 18-step question, and seven lines of duplicated
+witness check removed from the module.
+
+*Last altered 13 December 2026 (Phase 232).*
 
 ### 7.5 State of the files at this reconstruction (31 October 2026)
 

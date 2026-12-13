@@ -1,5 +1,29 @@
 # Whiteboard — the round in progress
 
+## No round in flight — the review of Phase 231 (13 December 2026)
+
+**What was reviewed.** Phase 231's golden-ratio branch carried its own copy of
+the square-root witness check, every step wrote its enclosure again, and a
+program asking two Leech shells walked the code twice.
+
+**What changed.** `_sqrt_lines` is the one place a root is checked and both
+branches call it; `_enclose` writes each real's enclosure once per program;
+`_census_line` calls `:GOLAY` for the first shell a program asks and reads the
+counters for the next.
+
+**Measured.** The 36-step golden-ratio question: **6,432** steps (6,615
+before), 0 carried, value 2584/1597 unchanged. Two shells in one program:
+**131,071** steps, both computed, inside the 200,000-step budget; a one-shell
+plan still 126,940 and 131,038. The ``+ 1`` question costs 4 steps more
+(187 → 191): the halving is now four lines of its own. A moved root still
+stops the run at exit 2. `test_tool_machine.py`: 12 passed, 1 skipped.
+
+**Not done, and why.** No answer moved; no Lean theorem for the halving; the
+two red tests of `test_carried_read.py` are older than this round and their
+re-take is held.
+
+*Last altered 13 December 2026 (Phase 232).*
+
 ## No round in flight — the golden ratio, and the two-walk count set right (13 December 2026)
 
 **The line.** Register 2, *the machine's reading, the rest*. Its named next step

@@ -825,7 +825,10 @@ that need deeper investigation and fixing/testing.
    the record's *about 164,000* is the older program's one-walk cost, not a
    figure that stopped reproducing. Since Phase 231 the golden ratio is
    enclosed too, so the 36-step question about it has 0 carried steps where it
-   had 18 (`TOOL_MACHINE_STUDY.md` §7.4.2); reals other than `π`, `e`, `φ`,
+   had 18 (`TOOL_MACHINE_STUDY.md` §7.4.2); the Phase 232 review then made an
+   enclosure cost one write per program, so that question halts at 6,432
+   steps, and a program asking two Leech shells walks the code once (131,071
+   steps, §7.4.3); reals other than `π`, `e`, `φ`,
    `√m` and tools other than the five computed stay carried. Which
    rows belong to a declared set is still the planner's (a membership file,
    `@<set>.<row>=member;`, would let the machine read it). A question read is

@@ -20,6 +20,9 @@ These tests pin:
 * the **switch off** carries the tool step;
 * the **stored measurement** (the original module's record).
 
+*Last altered 13 December 2026 (Phase 232: the review -- an enclosure written
+once per program, two shells walked once, and one site that checks a root).*
+
 *Last altered 13 December 2026 (Phase 231: the golden ratio enclosed by the
 machine, and the questions about it worked out rather than carried).*
 
@@ -186,6 +189,25 @@ def test_the_machine_takes_the_second_shell_in_a_plan():
     lie = pl.lie_chain(chain, 1, Fraction(16773119))
     d = pl.check_chain(lie, say=False, read=True, files=_FILES)
     assert not d["admitted"]
+
+
+def test_two_shells_are_one_walk_of_the_census():
+    """A program that asks two Leech shells walks the 4,096 codewords once, so
+    its run fits the stage budget that two walks would not (Phase 232)."""
+    from glm_universal.reasoning.stepwise_script import Chain, Step
+    steps = (
+        Step(1, "planned", (), Fraction(196560), "the kissing number",
+             {"computation": "tool llvq", "question": "q",
+              "recompute": ["tool", "tool llvq", "entry", "shell_counts",
+                             "16"]}),
+        Step(2, "planned", (), Fraction(16773120), "the second shell",
+             {"computation": "tool llvq", "question": "q",
+              "recompute": ["tool", "tool llvq", "entry", "shell_counts",
+                             "24"]}))
+    c = pl.check_chain(Chain("the two shells", steps, "held-out"), say=False,
+                       read=True, files=_FILES)
+    assert c["computed"] == [1, 2] and c["admitted"]
+    assert c["machine_steps"] < pl.BUDGET
 
 
 def test_the_golden_ratio_enclosed_by_the_machine():
