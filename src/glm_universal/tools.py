@@ -2518,6 +2518,33 @@ def _lattice_shortcut(args: argparse.Namespace) -> int:
     return 0 if got["met"] == len(got["marks"]) else 1
 
 
+def _leech_class(args: argparse.Namespace) -> int:
+    """The item's 24-bit class map (Phase 259): a lattice point's coordinates
+    in the machine's own basis, mod 2, composed by XOR -- the map the item's
+    note reports on this repository, audited on the tree's own definition."""
+    from .reasoning import leech_class_map as lc
+    got = lc.check()
+    missed = [name for name, ok in got["marks"].items() if not ok]
+    print(f"leech class map: marks {got['met']}/4 read here met"
+          + (f", missed {', '.join(missed)}" if missed else "")
+          + f"; the 24 basis rows give the 24 unit words, rank "
+            f"{got['rank']}; phi(x+y) = phi(x) XOR phi(y) on "
+            f"{got['composed']} pairs with {got['composition_misses']} "
+            f"mismatches, and phi is unchanged by a shift of 2 Lambda on "
+            f"{got['shifted']} pairs, {got['shift_misses']} mismatches; "
+            f"{got['doubles_zero']} doubled basis rows have class 0 and "
+            f"{got['represented']} words each have a representative, "
+            f"{got['representative_misses']} misses; the tree's quadratic "
+            f"form composes on {got['quadratic']} class pairs, "
+            f"{got['quadratic_misses']} mismatches; and the item's corpus "
+            f"figures ({got['item_moves']} moves, {got['item_classes']} "
+            f"words) are "
+          + ("reproduced" if got["corpus_run"] else "named and not run"))
+    if args.json:
+        print(json.dumps(_plain(got), indent=1, sort_keys=True))
+    return 0 if got["met"] == len(got["marks"]) else 1
+
+
 def _residue_anchor(args: argparse.Namespace) -> int:
     """The item's Hensel square anchors (Phase 258): one rational carried into
     a modulus, the modulus squared level by level, and the corrected rule for
@@ -8151,6 +8178,12 @@ def _parser() -> argparse.ArgumentParser:
     rah.add_argument("--json", action="store_true",
                      help="also print the marks and figures as JSON")
     rah.set_defaults(handler=_residue_anchor)
+    lch = sub.add_parser("leech-class",
+                         help="the item's 24-bit class map on the machine's own "
+                              "Leech basis: coordinates mod 2, composed by XOR")
+    lch.add_argument("--json", action="store_true",
+                     help="also print the marks and figures as JSON")
+    lch.set_defaults(handler=_leech_class)
     idep = sub.add_parser("item-depth",
                           help="D23: every folder of every item with folders, "
                                "and the verdict on it")

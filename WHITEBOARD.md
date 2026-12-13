@@ -1,5 +1,34 @@
 # Whiteboard — the round in progress
 
+## No round in flight — `docs/` read, and the class map found already in the tree (13 December 2026, Phase 259)
+
+**The line.** Take the next `unread` folder: `cent_compiler_v12/docs/` if its
+documents name a system.
+
+**They do.** `LEECH_ISOMORPHISM.md` states `phi: Lambda/2Lambda -> F_2^24`: a
+lattice vector's coordinates in a row-HNF basis, reduced mod 2, composed by
+XOR, with figures taken from this repository.
+
+**The finding.** `substrate/leech2.py` already holds the map (`class_of`,
+`representative`, `N_CLASSES = 2^24`) and the F2 quadratic form, its polar form
+and the Witt decomposition. No second definition (D21); the round is the audit.
+
+**Declared first.** X1 the basis rows are the unit words and rank 24, X2 XOR
+composition and invariance under `2 Lambda`, X3 the kernel is exactly
+`2 Lambda`, X4 the tree's quadratic form composes on the keys. All four met.
+
+**Measured.** 576 composition pairs, 0 mismatches; 576 shift pairs, 0; 24
+doubled rows at class 0; 125 words represented in the lattice, 0 misses; 576
+quadratic pairs, 0 mismatches.
+
+**Not run.** The item's corpus figures (80,361 moves, 63,257 words): no move
+corpus reader here. Named, not claimed. 36 top-level documents and three
+subfolders are named as not read.
+
+Resume with `PYTHONPATH=src .venv/bin/python -m glm_universal.tools leech-class`.
+
+*Last altered 13 December 2026 (Phase 259).*
+
 ## No round in flight — `expand/` taken, and its anchor's rule corrected (13 December 2026, Phase 258)
 
 **The line.** Take one `unread` folder properly, starting with

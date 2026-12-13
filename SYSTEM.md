@@ -1938,10 +1938,17 @@ PYTHONPATH=src python3 -m glm_universal.tools totient  # the item's sub-cycles o
 PYTHONPATH=src python3 -m glm_universal.tools lattice-shortcut  # the item's Leech metric on the machine's Golay code, marks first
 PYTHONPATH=src python3 -m glm_universal.tools item-depth  # D23's census: every folder of every item taken since 10 December 2026, its verdict, and the unread count
 PYTHONPATH=src python3 -m glm_universal.tools residue-anchor  # the item's Hensel square anchors: 1/3 at 97, 9409, 88529281, 7837433594376961, marks first
+PYTHONPATH=src python3 -m glm_universal.tools leech-class  # the item's 24-bit class map on the machine's own basis, composed by XOR, marks first
 PYTHONPATH=src python3 src/GLM.py -q "what is the spatial arithmetic"  # the same, as a question
 ```
 
 ---
+
+*Last altered 13 December 2026 (Phase 259: the `leech-class` line above --
+the folder `docs/` of the `cent_compiler_v12` item read by its most developed
+system, the 24-bit class map, which the tree already holds in
+`substrate/leech2`; the audit is the round, marks X1 to X4 met, and the item's
+corpus figures are named and not run).*
 
 *Last altered 13 December 2026 (Phase 258: the `residue-anchor` line above --
 the folder `expand/` of the `pirg_lattice` item taken by its most developed

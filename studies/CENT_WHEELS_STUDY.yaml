@@ -11,6 +11,8 @@ deciding_figure: '63 of 64 laws licensed and 0 of 51 not-a-laws licensed with th
   least 56, at most 0), against 1 of 64 laws with the fifteen wheels alone (bar: at most 4); 33 of 33
   supplied negative controls refused; 5 supplied axioms failing at SI7, 0 absorbed.'
 directives:
+- D13
+- D21
 - D22
 evidence: []
 faculty: unknown
@@ -19,6 +21,8 @@ file_refs:
   - engineering/domains.py
   - engineering/wheels.py
   - lean_check.py
+  - reasoning/leech_class_map.py
+  - substrate/leech2.py
   - wheels/__init__.py
   - wheels/cent_wheels.py
   - wheels/cent_wheels_study.py
@@ -35,6 +39,7 @@ file_refs:
   prose: CENT_WHEELS_STUDY.md
   test:
   - test_cent_wheels.py
+  - test_leech_class_map.py
   wheel: []
 follow_ups: []
 hand_fields: []
@@ -66,6 +71,10 @@ marks:
   - M3
   - M4
   - I4
+  - X1
+  - X2
+  - X3
+  - X4
   met:
   - I1
   - D1
@@ -81,6 +90,10 @@ marks:
   - M2
   - M3
   - I4
+  - X1
+  - X2
+  - X3
+  - X4
   missed:
   - E2
 perturbations: []
@@ -116,6 +129,8 @@ sections:
   heading: 7. Files
 - anchor: 8-the-measurement
   heading: 8. The measurement
+- anchor: 7-the-folder-docs-its-system-the-24-bit-class-map
+  heading: '7. The folder `docs/`, its system: the 24-bit class map'
 - anchor: the-folders-one-at-a-time
   heading: The folders, one at a time
 status: closed

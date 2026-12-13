@@ -534,6 +534,63 @@ functional.
   rebuild log (`scripts/rebuild_lean.sh`); until it is, the 24 wheels are
   installed provisionally and say so (§8.2).
 
+## 7. The folder `docs/`, its system: the 24-bit class map
+
+**Declared before the run (D13), 13 December 2026**, in
+`reasoning/leech_class_map.py` and `tests/test_leech_class_map.py`, and then
+measured by `tools leech-class`:
+
+| mark | what it claims |
+|---|---|
+| **X1** | The 24 basis rows give the 24 unit words, so the map has rank 24. |
+| **X2** | `phi(x+y) = phi(x) XOR phi(y)`, and `phi` is unchanged by a shift of `2 Lambda`. |
+| **X3** | The kernel is exactly `2 Lambda`: `2x` has class 0, and every word has a representative in the lattice. |
+| **X4** | The tree's quadratic form composes on the class keys: `q(a XOR b) = q(a) + q(b) + B(a, b)`. |
+
+**The system the documents name.** `LEECH_ISOMORPHISM.md` states
+`phi: Lambda/2Lambda -> F_2^24`: a lattice vector's coordinates in a row-HNF
+basis, reduced mod 2, composed by XOR. Its own figures come from this
+repository: 80,361 moves decoded from the 442-file Lean corpus, 63,257 distinct
+class words, F2 rank 24. Its proposed API is `class_bits` and
+`class_convolution_bits(a, b) = a ^ b`.
+
+**The finding: the machine already holds the map, and more.**
+`substrate/leech2.py` defines `class_of` (the coordinates in its own
+`LEECH_BASIS`, reduced mod 2), `representative`, `N_CLASSES = 1 << 24`, the F2
+quadratic form `q_form`, its polar form `b_form` and the Witt decomposition of
+the space. So nothing is defined a second time (D21):
+`reasoning/leech_class_map.py` delegates every function to `leech2`, and the
+round's work is the audit that ties the note's statement to the tree's own
+definition.
+
+**Measured.** The 24 basis rows give the 24 unit words and rank 24. Composition
+holds on 576 pairs of basis rows with 0 mismatches, and a shift by `2 Lambda`
+leaves the word unchanged on 576 pairs, 0 mismatches. The 24 doubled rows have
+class 0; 125 words (0, the 24 units and 100 others) each have a representative
+in the lattice with the same word, 0 misses. The quadratic form composes on 576
+class pairs, 0 mismatches.
+
+**The item's corpus figures are named and not run.** A move corpus needs the
+study's addresses and its exported move stream, which this tree does not read;
+the note's 80,361 moves and 63,257 words are recorded, and `CORPUS_RUN` is
+`False`. What is checked instead is the identity the note rests on, on the
+machine's own basis.
+
+**Where the item stops and the tree does not.** The note says plainly that the
+map is a group isomorphism, *not* an isometry of quadratic spaces, and that the
+`q`-form is not transplanted. The caution is right about the note's own
+construction, and the machine's class key already carries `q`, `B` and the Witt
+decomposition, so the item's boundary is wider than the tree's.
+
+**Not read.** 36 of the folder's 42 top-level documents, the 12 documents in its
+three subfolders (`archive/`, `evidence/`, `hypothesis-resolutions/`), and its 6
+JSON and 4 Python files. `LEECH_STUDY_AUDIT.md`, which repeats the isomorphism
+with the corpus provenance, and `MOVE_CORPUS.md` are the next two to read. The
+folder's most developed system is taken; the rest is named, not claimed.
+
+**Marks.** X1, X2, X3 and X4 met. `tests/test_leech_class_map.py` holds six
+tests, and `tools leech-class` reads 4 of 4 marks.
+
 ## The folders, one at a time
 
 
@@ -548,7 +605,7 @@ it at all. Neither is a reading, and the census counts both.
 | `applications/` | 23 markdown files | no code |
 | `artifacts/` | one PNG | no code |
 | `cent_compiler/` | 76 files: 75 Python and one HTML, the compiler | named |
-| `docs/` | 64 files: 54 markdown, 6 JSON, 4 Python | unread |
+| `docs/` | 64 files: 42 top-level markdown, 12 in three subfolders, 6 JSON, 4 Python; the class map of `LEECH_ISOMORPHISM.md` is taken, 36 documents are named as not read | taken in §7 |
 | `examples/` | 90 files: 49 JSON, 23 `.cir` circuits, 17 markdown | no code |
 | `patches/` | 3 patch files and a note | unread |
 | `review/` | one Python file | unread |
@@ -557,3 +614,5 @@ it at all. Neither is a reading, and the census counts both.
 | `wheels/` | 41 JSON wheel tables, the fifteen cent wheels | taken |
 
 *Last altered 13 December 2026 (D23: the folder register -- every folder of the supplied item, with what it holds and its verdict).*
+
+*Last altered 13 December 2026 (Phase 259: §7, the folder `docs/` read by the system its documents name, the 24-bit class map of `LEECH_ISOMORPHISM.md`; the machine already holds the map in `substrate/leech2`, so the round audits the note's statement on the tree's own basis, marks X1 to X4 met, and records the corpus figures as not run).*
