@@ -41,7 +41,16 @@ answer), ``address`` (the answer is recovered by structure from a stored key
 that is not the query) or ``table`` -- so that a round cannot relabel its
 gains after the fact.
 
+**Two later declared sets, kept apart.** :data:`STRESS` was written after the
+surface's first run and committed before it was run against it.  :data:`PHASORS`
+(13 December 2026) was written and committed alone before the phasor frame
+existed; it is left out of :data:`ALL_SETS` so the 63 keep their
+pre-registration and their figure.
+
 Exact and float-free: the module holds strings only.
+
+*Last altered 13 December 2026 (Phase 237: :data:`PHASORS`, the AC-power set,
+written and committed alone before the phasor frame existed).*
 """
 
 from __future__ import annotations
@@ -52,6 +61,7 @@ from typing import Dict, Optional, Tuple
 __all__ = [
     "EngQuestion", "WHEELS", "CHECKS", "SMITH", "ANALOGY", "DELTA_SIGMA",
     "TRICKS", "PARAPHRASES", "STRESS", "STRESS_FIRST_RUN",
+    "PHASORS", "PHASORS_FIRST_RUN",
     "BASELINE_FIRST_RUN", "ALL_SETS", "score_engineering",
 ]
 
@@ -245,6 +255,57 @@ PARAPHRASES: Tuple[EngQuestion, ...] = (
     _q("p-ds", "bitstream of a first-order delta-sigma modulator for 1/3, "
                "6 steps", "001001"),
 )
+
+#: AC power, written and committed alone on 13 December 2026, before the
+#: phasor frame existed.  Every label is the textbook figure for an rms
+#: voltage and an impedance, or for an rms voltage and current at a stated
+#: phase: ``S = V I*``, ``P = V I cos phi``, ``Q = V I sin phi``, ``|S|^2 =
+#: P^2 + Q^2``.  The declarations of the study's §12 asked for 12 questions;
+#: there are 12 -- 10 answerable, 2 whose right outcome is a refusal.
+PHASORS: Tuple[EngQuestion, ...] = (
+    _q("q-p-real", "what is the active power of 10 volts rms across an "
+                   "impedance of 2 ohm", "p = 50",
+       note="2 ohm: I = 5 A, so P = 10 x 5 = 50 W and Q = 0"),
+    _q("q-p-rl", "what is the active power of 10 volts rms across an "
+                 "impedance of 2 + 2j ohm", "p = 25",
+       note="|Z|^2 = 8: P = 100 x 2 / 8 = 25 W"),
+    _q("q-q-rl", "what is the reactive power of 10 volts rms across an "
+                 "impedance of 2 + 2j ohm", "q = 25",
+       note="Q = 100 x 2 / 8 = 25 var, positive for an inductive load"),
+    _q("q-s-rl", "what is the complex power of 10 volts rms across an "
+                 "impedance of 2 + 2j ohm", "s = 25 + 25j",
+       note="S = |V|^2 / Z* = 100 / (2 - 2j)"),
+    _q("q-q-c", "what is the reactive power of 10 volts rms across an "
+                "impedance of 2 - 2j ohm", "q = -25",
+       note="a capacitive load returns reactive power: Q = -25 var"),
+    _q("q-app", "what is the apparent power of 10 volts rms across an "
+                "impedance of 3 + 4j ohm", "|s| = 20",
+       note="S = 12 + 16j, so |S| = 20 VA"),
+    _q("q-app-rad", "what is the apparent power of 10 volts rms across an "
+                    "impedance of 1 + 1j ohm", "(5000)^(1/2)",
+       note="S = 50 + 50j, so |S| = sqrt(5000) VA, not a rational"),
+    _q("q-q-lag", "what is the reactive power of 10 volts rms and 2 amps "
+                  "rms at a quarter of a cycle lagging", "q = 20",
+       note="phi = 90 degrees: Q = 10 x 2 x sin 90 = 20 var"),
+    _q("q-q-lead", "what is the reactive power of 10 volts rms and 2 amps "
+                   "rms at a quarter of a cycle leading", "q = -20",
+       note="leading by 90 degrees gives Q = -20 var"),
+    _q("q-p-in", "what is the active power of 10 volts rms and 2 amps rms "
+                 "in phase", "p = 20",
+       note="phi = 0: P = 20 W, the wheel's power = voltage * current"),
+    _refuse("q-ref-phase", "what is the active power of 10 volts rms and 2 "
+                           "amps rms at an eighth of a cycle lagging",
+            "an eighth of a cycle is 45 degrees: no exact cos or sin, so the "
+            "phase refuses rather than rounding"),
+    _refuse("q-ref-decimal", "what is the active power of 10 volts rms and "
+                             "2 amps rms at 0.25 of a cycle lagging",
+            "a decimal phase is refused before it is converted (D7), even "
+            "though 0.25 is 1/4: the surface reads exact figures only"),
+)
+
+#: :data:`PHASORS` on its first run, frozen here after that run -- see the
+#: study's §13 for the reading.  ``None`` until the frame is run.
+PHASORS_FIRST_RUN: Optional[Dict[str, int]] = None
 
 ALL_SETS: Dict[str, Tuple[EngQuestion, ...]] = {
     "wheels": WHEELS, "checks": CHECKS, "smith": SMITH, "analogy": ANALOGY,
