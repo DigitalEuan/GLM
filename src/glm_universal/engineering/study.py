@@ -44,6 +44,7 @@ from ..evaluation import engineering_heldout as held
 __all__ = ["interference", "language_report", "engineering_report",
            "evidence_envelopes", "phasor_language_report",
            "lossy_language_report", "cross_wheel_language_report",
+           "rotating_language_report",
            "FACULTY_OF_FRAME"]
 
 #: D15: what a right answer from each frame is worth.
@@ -124,6 +125,14 @@ def cross_wheel_language_report() -> Dict[str, object]:
             "first_run": held.CROSS_WHEEL_FIRST_RUN}
 
 
+def rotating_language_report() -> Dict[str, object]:
+    """The declared rotational set, asked through the same ``phasor`` frame."""
+    tally = _tally(held.ROTATIONAL)
+    return {"questions": len(held.ROTATIONAL), "counts": tally["counts"],
+            "wrong": tally["wrong"],
+            "first_run": held.ROTATIONAL_FIRST_RUN}
+
+
 def lossy_language_report() -> Dict[str, object]:
     """The declared lossy-line set, asked through the surface.
 
@@ -161,6 +170,8 @@ def engineering_report() -> Dict[str, object]:
         "lossy_language": lossy_language_report(),
         "cross_wheel": phasors.cross_wheel_report(),
         "cross_wheel_language": cross_wheel_language_report(),
+        "rotating": phasors.rotating_report(),
+        "rotating_language": rotating_language_report(),
     }
 
 

@@ -716,8 +716,30 @@ _PHASOR_MAG = re.compile(
 
 _PHASOR_MECH = re.compile(
     rf"^what is the (?P<what>active|reactive|apparent|complex) power of "
-    rf"a (?P<f>{_NUM}) newton force and a (?P<v>{_NUM}) "
-    rf"(?:metres? per second|m/s) velocity (?P<phase>.+)$")
+    rf"a (?P<a>{_NUM}) (?P<aunit>newton|newton metres?) "
+    rf"(?P<anoun>force|torque) and a (?P<b>{_NUM}) "
+    rf"(?P<bunit>metres? per second|m/s|radians? per second|rad/s) "
+    rf"(?P<bnoun>velocity|angular velocity) (?P<phase>.+)$")
+
+#: The two mechanical pairs the arm reads, with the product it writes and the
+#: licence the answer names.  W5's pair is carried by the force-voltage
+#: dictionary; W4's by the wheel's own law, because no dictionary names a
+#: torque.
+_MECH_PAIRS: Mapping[Tuple[str, str], Tuple[str, str]] = {
+    ("force", "velocity"):
+        ("S = F v*", "under the force-voltage analogy"),
+    ("torque", "angular velocity"):
+        ("S = T omega*", "and W4 states power = torque * angular_velocity"),
+}
+
+
+def _pair_is_whole(pair: Tuple[str, str], aunit: str, bunit: str) -> bool:
+    """Whether the unit words and the nouns name one of the declared pairs."""
+    if pair == ("force", "velocity"):
+        return aunit == "newton" and (bunit == "m/s"
+                                      or bunit.startswith("metre"))
+    return (aunit.startswith("newton metre")
+            and (bunit == "rad/s" or bunit.startswith("radian")))
 
 
 def _phase_of(phrase: str) -> int:
@@ -767,13 +789,15 @@ def _power_answer(what: str, s: sm.GaussQ, basis: str) -> EngAnswer:
          "reactive_power": f"{q}", "apparent_power": shown})
 
 
-def _mech_answer(what: str, s: sm.GaussQ, basis: str) -> EngAnswer:
+def _mech_answer(what: str, s: sm.GaussQ, basis: str, law: str,
+                 licence: str) -> EngAnswer:
     """A mechanical pair's power, in the words mechanics has for it.
 
     The components are the electrical ones -- the operators are the same -- but
     the quadrature part is named in watt and not in volt-ampere reactive,
-    because mechanics holds no such quantity; the analogy is a correspondence
-    of laws, not a renaming of units.
+    because mechanics holds no such quantity: a correspondence of laws is not a
+    renaming of units.  ``law`` is the written product (``F v*`` or
+    ``T omega*``) and ``licence`` says what carries the pair.
     """
     p, q = ph.components(s)
     _mag, shown = ph.apparent(s)
@@ -784,9 +808,9 @@ def _mech_answer(what: str, s: sm.GaussQ, basis: str) -> EngAnswer:
     return EngAnswer(
         "phasor",
         f"{parts[what]}  ({basis}; {others}; the same operators as the "
-        f"electrical pair, under the force-voltage analogy)",
+        f"electrical pair, {licence})",
         "derive",
-        (basis, f"S = F v* = {s.render()} W",
+        (basis, f"{law} = {s.render()} W",
          f"P = {p} W, quadrature = {q} W", f"|S| = {shown} W"),
         {"complex_power": s.render(), "active_power": f"{p}",
          "reactive_power": f"{q}", "apparent_power": shown})
@@ -802,12 +826,14 @@ def frame_phasor(t: str) -> Optional[EngAnswer]:
     ``Q`` the reactive power in var, and ``|S|`` the apparent power in VA --
     exact where it is rational and a closed radical otherwise.
 
-    The same operators answer for wheel W5's mechanical pair: *a 10 newton
-    force and a 2 metre per second velocity* at the same phase gives the same
-    components, worded in watt, because the force-voltage analogy carries one
-    pair to the other.
+    Two mechanical pairs answer to the same operators: wheel W5's *a 10 newton
+    force and a 2 metre per second velocity*, carried by the force-voltage
+    analogy, and wheel W4's *a 10 newton metre torque and a 2 radian per second
+    angular velocity*, carried by W4's own law.  Both are worded in watt.  A
+    mixed pair -- a force with an angular velocity, a torque with a metre per
+    second -- is refused.
 
-    *Last altered 13 December 2026 (Phase 239: the mechanical pair.)*
+    *Last altered 13 December 2026 (Phase 240: the rotational pair.)*
     """
     m = _PHASOR_LOAD.match(t)
     if m:
@@ -825,15 +851,27 @@ def frame_phasor(t: str) -> Optional[EngAnswer]:
                              f"V = {v} V rms across Z = {z.render()} ohm")
     m = _PHASOR_MECH.match(t)
     if m:
-        force, velocity = _frac(m.group("f")), _frac(m.group("v"))
-        if force < 0 or velocity < 0:
+        pair = (m.group("anoun"), m.group("bnoun"))
+        if (pair not in _MECH_PAIRS
+                or not _pair_is_whole(pair, m.group("aunit"),
+                                      m.group("bunit"))):
+            raise Refusal(
+                f"the pair is not one the surface reads: {pair[0]} with "
+                f"{pair[1]} -- a force goes with a metre per second "
+                f"velocity, and a torque with a radian per second angular "
+                f"velocity")
+        a, b = _frac(m.group("a")), _frac(m.group("b"))
+        if a < 0 or b < 0:
             raise Refusal("a magnitude is not negative")
         turns = _phase_of(m.group("phase"))
-        s = ph.complex_power(ph.phasor(force, 0), ph.phasor(velocity, -turns))
+        s = ph.complex_power(ph.phasor(a, 0), ph.phasor(b, -turns))
+        law, licence = _MECH_PAIRS[pair]
+        source = (f"F = {a} N, v = {b} m/s" if pair[0] == "force"
+                  else f"T = {a} N m, omega = {b} rad/s")
         return _mech_answer(
             m.group("what"), s,
-            f"F = {force} N, v = {velocity} m/s, {_turns_phrase(turns)} "
-            f"{'leading' if turns < 0 else 'lagging'}")
+            f"{source}, {_turns_phrase(abs(turns))} "
+            f"{'leading' if turns < 0 else 'lagging'}", law, licence)
     m = _PHASOR_MAG.match(t)
     if not m:
         return None
@@ -846,7 +884,7 @@ def frame_phasor(t: str) -> Optional[EngAnswer]:
     s = ph.complex_power(ph.phasor(v, 0), ph.phasor(i, -turns))
     return _power_answer(
         m.group("what"), s,
-        f"V = {v} V rms, I = {i} A rms {_turns_phrase(turns)} "
+        f"V = {v} V rms, I = {i} A rms {_turns_phrase(abs(turns))} "
         f"{'leading' if turns < 0 else 'lagging'} the voltage")
 
 

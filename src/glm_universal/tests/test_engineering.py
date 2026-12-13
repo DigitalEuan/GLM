@@ -434,6 +434,108 @@ class TestCrossWheel(unittest.TestCase):
         self.assertEqual(rep["phasor_language"]["counts"]["wrong"], 0)
 
 
+class TestRotational(unittest.TestCase):
+    """The same typed operators on wheel W4's (torque, angular_velocity) pair.
+
+    *Last altered 13 December 2026 (Phase 240).*
+    """
+
+    def test_four_statements_carry_the_pair(self):
+        r = phasors.rotating_report()
+        self.assertEqual(r["checks"], 4)
+        self.assertEqual(r["failed"], [])
+
+    def test_the_wheel_derives_its_own_law(self):
+        self.assertTrue(wheels.is_derivable(
+            "power = torque * angular_velocity", wheels.wheel_named("W4").axioms))
+
+    def test_the_plane_angle_cancels(self):
+        torque = wheels.dimension("torque", "ext10")
+        spin = wheels.dimension("angular_velocity", "ext10")
+        self.assertNotEqual(torque, wheels.dimension("power", "ext10"))
+        self.assertEqual(tuple(a + b for a, b in zip(torque, spin)),
+                         wheels.dimension("power", "ext10"))
+        self.assertTrue(wheels.consistency(
+            "power = torque * angular_velocity", "ext10")["consistent"])
+
+    def test_the_other_product_is_not_power(self):
+        momentum = tuple(a + b for a, b in zip(
+            wheels.dimension("moment_of_inertia", "ext10"),
+            wheels.dimension("angular_velocity", "ext10")))
+        self.assertEqual(momentum, wheels.dimension("angular_momentum", "ext10"))
+        self.assertNotEqual(momentum, wheels.dimension("power", "ext10"))
+
+    def test_in_phase_is_the_wheels_own_product(self):
+        verdict, got, _ = speak.answer(
+            "what is the active power of a 10 newton metre torque and a 2 "
+            "radian per second angular velocity in phase")
+        self.assertEqual(verdict, "answered")
+        self.assertEqual(dict(got.values)["active_power"], "20")
+        self.assertEqual(dict(got.values)["reactive_power"], "0")
+
+    def test_a_quarter_cycle_is_all_quadrature(self):
+        verdict, got, _ = speak.answer(
+            "what is the reactive power of a 10 newton metre torque and a 2 "
+            "radian per second angular velocity at a quarter of a cycle "
+            "lagging")
+        self.assertEqual(verdict, "answered")
+        self.assertEqual(dict(got.values)["reactive_power"], "20")
+        self.assertEqual(dict(got.values)["active_power"], "0")
+
+    def test_a_whole_cycle_returns_the_power(self):
+        verdict, got, _ = speak.answer(
+            "what is the active power of a 4 newton metre torque and a 5 "
+            "radian per second angular velocity at a whole cycle lagging")
+        self.assertEqual(verdict, "answered")
+        self.assertEqual(dict(got.values)["active_power"], "20")
+
+    def test_the_phase_refusals_are_domain_free(self):
+        for question, name in (
+                ("what is the active power of a 10 newton metre torque and a "
+                 "2 radian per second angular velocity at an eighth of a "
+                 "cycle lagging", "PHASE_NOT_QUARTER_TURN"),
+                ("what is the active power of a 10 newton metre torque and a "
+                 "2 radian per second angular velocity at 0.25 of a cycle "
+                 "lagging", "PHASE_NOT_EXACT")):
+            verdict, _, reason = speak.answer(question)
+            self.assertEqual(verdict, "refused")
+            self.assertTrue(reason.startswith(name), reason)
+
+    def test_a_phase_with_no_direction_is_ambiguous(self):
+        verdict, _, reason = speak.answer(
+            "what is the active power of a 10 newton metre torque and a 2 "
+            "radian per second angular velocity a quarter of a cycle out of "
+            "phase")
+        self.assertEqual(verdict, "refused")
+        self.assertIn("ambiguous", reason)
+
+    def test_a_mixed_pair_is_refused(self):
+        for question in (
+                "what is the active power of a 10 newton force and a 2 "
+                "radian per second angular velocity in phase",
+                "what is the active power of a 10 newton metre torque and a 2 "
+                "metre per second velocity in phase"):
+            verdict, _, reason = speak.answer(question)
+            self.assertEqual(verdict, "refused")
+            self.assertIn("not one the surface reads", reason)
+
+    def test_the_declared_set_scores_with_no_wrong(self):
+        r = study.rotating_language_report()
+        self.assertEqual(r["counts"], {"correct": 7, "wrong": 0,
+                                       "refused": 0, "correct-refusal": 3})
+        self.assertEqual(r["wrong"], [])
+        self.assertEqual(r["first_run"], held.ROTATIONAL_FIRST_RUN)
+
+    def test_nothing_else_moves(self):
+        self.assertEqual(study.interference()["read"], [])
+        rep = study.engineering_report()
+        self.assertEqual(rep["language"]["total"]["wrong"], 0)
+        self.assertEqual(rep["line_language"]["wrong"], 0)
+        self.assertEqual(rep["lossy_language"]["counts"]["wrong"], 0)
+        self.assertEqual(rep["phasor_language"]["counts"]["wrong"], 0)
+        self.assertEqual(rep["cross_wheel_language"]["counts"]["wrong"], 0)
+
+
 class TestAnalogy(unittest.TestCase):
 
     def test_force_voltage_preserves_every_law(self):

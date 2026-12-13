@@ -187,6 +187,45 @@ as everything else: only the open phase is state.
 
 ---
 
+## Phase 240 — the rotational pair of wheel W4
+
+**The line.** §15 closed with the rotational pair named and not read: *the
+frame has no words for it yet*. This round takes it, with the marks declared
+before measuring, as §14 was for W5.
+
+**Declared, then run.** §16 fixed **seven marks and two controls** before
+anything was measured, and `evaluation/engineering_heldout.ROTATIONAL` — 10
+questions on torque and angular velocity — was committed **alone** in
+`d27e57c3`.
+
+**What was built.** No new algebra. `phasors.rotating_checks()` holds the four
+statements that carry the pair: W4 derives `power = torque * angular_velocity`
+from its own axioms; torque alone is not power and the product is, the plane
+angle cancelling; the wheel's other product of the same two names is angular
+momentum, which is not power; and at zero phase the operator gives the wheel's
+own product. The licence differs from W5's on purpose: the force-voltage
+dictionary names no torque, so the wheel's law is what carries it. The
+`phasor` frame's mechanical arm now reads both pairs through one answer, takes
+the written product (`S = F v*` or `S = T omega*`), and refuses a pair whose
+nouns and unit words disagree.
+
+**Measured.** **4 / 4** statements. The declared set on its first run: **7
+correct, 3 correct refusals, 0 wrong**. All seven marks met: in step, 10 N m
+and 2 rad/s give `P = 20 W`; a quarter cycle later the quadrature part is `20
+W`; a half cycle gives `P = -20 W`; a whole cycle returns `P = 20 W`. The
+refusals are the same three names, and both mixed pairs are refused before any
+arithmetic. Nothing else moved: 63 at 53 / 10 / 0, the line 9 / 3 / 0, the
+lossy set 7 / 3 / 0, the AC set 10 / 2 / 0, the W5 set 7 / 3 / 0,
+`tests/test_engineering.py` **87 passed**.
+
+**Not claimed.** The analogy does not carry this pair (it names no torque); the
+wheel does. The quadrature part of a drive is a correspondence, not a named
+physical quantity. The two Lean statements §12 promised are still owed. The
+seven marks are the round's own. No corpus check, census, pinned take or
+sign-off gate ran: the owner holds them.
+
+---
+
 ## Phase 239 — the typed operators across another wheel
 
 **The line.** §11 named the next open part: the same typed phasor operators

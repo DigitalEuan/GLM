@@ -37,8 +37,10 @@ converted (D7).  One eighth of a cycle is 45 degrees and is the first refusal:
 *Created 13 December 2026 (Phase 237: typed phasor operators, exact AC power,
 the next round declared in ``studies/ENGINEERING_LANGUAGE_STUDY.md`` §12).*
 
-*Last altered 13 December 2026 (the review: the report drops two figures that
-nothing read and keeps the two counts the surface prints).*
+*Last altered 13 December 2026 (Phase 240: :func:`rotating_checks`, the same
+operators on wheel W4's ``(torque, angular_velocity)`` pair, licensed by the
+wheel's own law and the cancelling plane angle, with no dictionary reaching
+it.  Phase 239: the same pair on wheel W5.)*
 """
 
 from __future__ import annotations
@@ -54,6 +56,7 @@ __all__ = [
     "sum_phasors", "complex_power", "components", "apparent",
     "power_of_impedance", "other_convention", "checks", "phasor_report",
     "cross_wheel_checks", "cross_wheel_report",
+    "rotating_checks", "rotating_report",
 ]
 
 #: The quarter turns one whole cycle of phase holds.
@@ -281,6 +284,57 @@ def cross_wheel_checks() -> List[Tuple[str, bool]]:
 def cross_wheel_report() -> Dict[str, object]:
     """The four statements that carry the operators to another wheel."""
     checks = cross_wheel_checks()
+    return {"checks": len(checks),
+            "passed": sum(1 for _, ok in checks if ok),
+            "failed": [name for name, ok in checks if not ok]}
+
+
+def rotating_checks() -> List[Tuple[str, bool]]:
+    """The same operators taken across wheel W4's ``(torque, angular_velocity)``
+    pair.
+
+    No dictionary reaches this pair: the force-voltage table names force,
+    velocity, mass, damping, spring constant and the two energies, and never a
+    torque.  So what licenses the pair is the *wheel* -- W4 states
+    ``power = torque * angular_velocity`` as its own axiom -- and the
+    *dimension*: torque is ``L^2 M T^-2 A^-1`` and angular velocity ``T^-1 A``,
+    so the plane-angle exponents cancel and the product is ``L^2 M T^-3``, the
+    dimension of power.  The two controls are the other product of the same
+    two names (angular momentum, which is not power) and the pair at zero
+    phase, where the operator must give the wheel's own product.
+    """
+    from . import wheels
+    w4 = wheels.wheel_named("W4").axioms
+    ext = "ext10"
+    torque, spin = wheels.dimension("torque", ext), wheels.dimension(
+        "angular_velocity", ext)
+    power = wheels.dimension("power", ext)
+    spin_moment = wheels.dimension("moment_of_inertia", ext)
+    law = wheels.consistency("power = torque * angular_velocity", ext)
+    zero = complex_power(phasor(Fraction(10), 0), phasor(Fraction(2), 0))
+    return [
+        ("W4 derives power = torque * angular_velocity from its own axioms",
+         wheels.is_derivable("power = torque * angular_velocity", w4)),
+        ("torque is not power and torque times angular velocity is: the "
+         "plane angle cancels",
+         torque != power and spin is not None and spin_moment is not None
+         and law is not None and law["consistent"]
+         and tuple(a + b for a, b in zip(torque, spin)) == power),
+        ("the wheel's other product of the same two names is not power",
+         tuple(a + b for a, b in zip(spin_moment, spin))
+         == wheels.dimension("angular_momentum", ext)
+         and wheels.dimension("angular_momentum", ext) != power
+         and not wheels.is_derivable(
+             "torque = moment_of_inertia * angular_velocity", w4)),
+        ("at zero phase the operator is the wheel's own product, 10 x 2 = "
+         "20 W", components(zero) == (20, 0)
+         and zero == GaussQ.of(20)),
+    ]
+
+
+def rotating_report() -> Dict[str, object]:
+    """The four statements that carry the operators to wheel W4's pair."""
+    checks = rotating_checks()
     return {"checks": len(checks),
             "passed": sum(1 for _, ok in checks if ok),
             "failed": [name for name, ok in checks if not ok]}

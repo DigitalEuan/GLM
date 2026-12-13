@@ -67,6 +67,7 @@ __all__ = [
     "PHASORS", "PHASORS_FIRST_RUN",
     "LOSSY_LINE", "LOSSY_FIRST_RUN", "LOSSY_BEFORE",
     "CROSS_WHEEL", "CROSS_WHEEL_FIRST_RUN", "ROTATIONAL",
+    "ROTATIONAL_FIRST_RUN",
     "BASELINE_FIRST_RUN", "ALL_SETS", "score_engineering",
 ]
 
@@ -467,6 +468,11 @@ ROTATIONAL: Tuple[EngQuestion, ...] = (
             "no lag or lead given, and the sign of the quadrature part "
             "follows it"),
 )
+
+#: :data:`ROTATIONAL` on its first run, frozen here after that run: 7
+#: answered, 3 correct refusals, 0 wrong.
+ROTATIONAL_FIRST_RUN: Dict[str, int] = {
+    "correct": 7, "wrong": 0, "refused": 0, "correct-refusal": 3}
 
 ALL_SETS: Dict[str, Tuple[EngQuestion, ...]] = {
     "wheels": WHEELS, "checks": CHECKS, "smith": SMITH, "analogy": ANALOGY,

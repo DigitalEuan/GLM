@@ -12,9 +12,10 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
-*Last altered 13 December 2026 (Phase 239: §14 declared and §15 taken — the
-typed phasor operators across the mechanical wheel W5, 4 statements and 7 of 10
-declared questions answered, all seven marks met.  Phase 238: §4.2.)*
+*Last altered 13 December 2026 (Phase 240: §16 declared and §17 taken — the
+typed phasor operators across wheel W4's rotational pair, 4 statements and 7 of
+10 declared questions answered, all seven marks met, and §15's *not read* line
+closed.  Phase 239: §14 and §15, wheel W5.)*
 
 ---
 
@@ -641,3 +642,71 @@ same question §14 asked of the dictionary, asked of the wheel.
 class, one section here, one phase of `MASTER_PLAN.md`. No corpus check,
 census, pinned take or sign-off gate is needed, so the owner's hold is not
 touched.
+
+## 17. The rotational pair, taken (13 December 2026)
+
+**What was built.** No new algebra. `phasors.rotating_checks()` holds the four
+statements that license the pair, and the `phasor` frame's mechanical arm now
+reads both mechanical pairs — W5's `(force, velocity)` and W4's `(torque,
+angular velocity)` — through one `_mech_answer`, which takes the written product
+(`S = F v*` or `S = T omega*`) and the licence it names. A pair whose nouns and
+unit words disagree is refused before any arithmetic, so *a force and a radian
+per second angular velocity* is not read as one pair.
+
+| asked | answered |
+|---|---|
+| *10 N m and 2 rad/s in phase* | `P = 20 W` |
+| *… at a quarter of a cycle lagging* | `the quadrature part = 20 W`, `P = 0 W` |
+| *… at a quarter of a cycle leading* | `the quadrature part = -20 W` |
+| *… at a half of a cycle lagging* | `P = -20 W` |
+| *the complex power at a quarter of a cycle lagging* | `S = 20j W` |
+| *the apparent power at a quarter of a cycle lagging* | `the magnitude = 20 W` |
+| *4 N m and 5 rad/s at a whole cycle lagging* | `P = 20 W`: four quarter turns return the phase |
+| *… at an eighth of a cycle lagging* | **refused** `PHASE_NOT_QUARTER_TURN` |
+| *… at 0.25 of a cycle lagging* | **refused** `PHASE_NOT_EXACT` |
+| *… a quarter of a cycle out of phase* | **refused** ambiguous: the sign of the quadrature part follows the direction |
+
+**Measured.** `phasors.rotating_report()`: **4 / 4** statements — W4 derives
+`power = torque * angular_velocity` from its own axioms; torque alone is not
+power and the product is, because the plane angle cancels; the other product of
+the same two names, `moment_of_inertia * angular_velocity`, is angular momentum
+and W4's `torque = moment_of_inertia * angular_velocity` does not follow; and at
+zero phase the operator gives `10 x 2 = 20 W`. The declared set (`ROTATIONAL`,
+10 questions, committed alone in `d27e57c3` before the frame read a torque)
+scores on its first run **7 correct, 3 correct refusals, 0 wrong**.
+`tests/test_engineering.py`: **87 passed**, 12 of them new. Nothing else moved:
+the 63 stay 53 / 10 / 0, the line 9 / 3 / 0, the lossy set 7 / 3 / 0, the AC
+set 10 / 2 / 0, the W5 set 7 / 3 / 0, and the frame reads none of the 374
+questions the machine already answers.
+
+**The marks, one by one.**
+
+| mark | verdict | what was seen |
+|---|---|---|
+| M1 domain-free on a third wheel | **met** | the same `complex_power`, `components`, `apparent`; 4 / 4 statements |
+| M2 the wheel agrees at zero phase | **met** | 10 N m and 2 rad/s in step give `P = 20 W`; W4 derives its law |
+| M3 the dimension licenses the watt | **met** | torque is not power, torque x angular velocity is at EXT10, and the plane angle cancels |
+| M4 domain-free refusals | **met** | both names and the ambiguous phase on the rotational pair |
+| M5 nothing else moves | **met** | 63, line, lossy, AC and W5 figures unchanged; 0 of 374 read |
+| M6 declared, then run | **met** | `d27e57c3` is the declaration; this is the first run |
+| M7 exactness holds | **met** | every component a `Fraction`; a zero quadrature part prints `0` |
+
+**The controls.** The zero-phase control came out as the wheel's own product, so
+the operator adds the phase and not the power. The mixed-pair control refuses
+both ways it can be mixed, which is what §16 asked: a frame that read any two
+magnitudes as a pair would answer there. The declared set carries the wrap at
+four quarter turns: a whole cycle lagging gives the power of zero phase.
+
+**Not claimed.** The licence here is not a dictionary — the force-voltage table
+names no torque — so the round does not say the analogy carries the rotational
+pair; it says the wheel does. The quadrature part of a drive is a
+**correspondence**, not a named physical quantity. The units are words (newton
+metre, radian per second, watt) with one dimension check behind them, not a
+dimension algebra over the pair. §15 recorded that the rotational pair was
+*not read*: that is now closed, and §15 is left as it was written. The Lean
+statements §12 promised (`S = P + jQ`, `|S|^2 = P^2 + Q^2`) are still owed. And
+the seven marks are this round's own, so they weigh less than the 63 of §7.
+
+**Next.** The Lean statements §12 promised; or another wheel whose power law is
+its own — W6's *power = pressure * volume flow rate* would need a hydraulic
+source before the pair can be read.

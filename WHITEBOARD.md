@@ -1,5 +1,31 @@
 # Whiteboard — the round in progress
 
+## No round in flight — the rotational pair (13 December 2026)
+
+**The line.** Take wheel W4's `(torque, angular_velocity)` pair through the same
+typed phasor operators, with its marks declared before measuring, as §14 did for
+W5.
+
+**Declared, then run.** §16 fixed seven marks and two controls; the 10
+rotational questions were committed alone in `d27e57c3`.
+
+**What was built.** No new algebra. Four statements carry the pair, and the
+licence is not a dictionary: force-voltage names no torque, so W4's own axiom
+`power = torque * angular_velocity` carries it, with the plane angle cancelling
+in the dimension. The `phasor` frame's mechanical arm now reads both pairs
+through one answer and refuses a mixed pair.
+
+**Measured.** **4 / 4** statements; the declared set **7 correct, 3 correct
+refusals, 0 wrong**; all seven marks met; the 63, the line, the lossy set, the
+AC set and the W5 set unchanged; `test_engineering.py` **87 passed**.
+
+**Not done.** The two Lean statements §12 promised are still owed. No corpus
+check, census, pinned take or sign-off gate ran: they are held.
+
+Resume from `ENGINEERING_LANGUAGE_STUDY.md` §17.
+
+*Last altered 13 December 2026 (Phase 240).*
+
 ## No round in flight — the typed operators across another wheel (13 December 2026)
 
 **The line.** Review the lossy line with fresh eyes, simplify what it does not

@@ -4367,6 +4367,9 @@ def _engineering(args) -> int:
     cw, cl = report["cross_wheel"], report["cross_wheel_language"]
     print(f"cross wheel       {cw['passed']}/{cw['checks']} statements; "
           f"mechanical set {cl['counts']} of {cl['questions']}")
+    rt, rl = report["rotating"], report["rotating_language"]
+    print(f"rotational pair   {rt['passed']}/{rt['checks']} statements; "
+          f"rotational set {rl['counts']} of {rl['questions']}")
     return 0
 
 
