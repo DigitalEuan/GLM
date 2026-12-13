@@ -36,6 +36,9 @@ converted (D7).  One eighth of a cycle is 45 degrees and is the first refusal:
 
 *Created 13 December 2026 (Phase 237: typed phasor operators, exact AC power,
 the next round declared in ``studies/ENGINEERING_LANGUAGE_STUDY.md`` §12).*
+
+*Last altered 13 December 2026 (the review: the report drops two figures that
+nothing read and keeps the two counts the surface prints).*
 """
 
 from __future__ import annotations
@@ -248,8 +251,4 @@ def phasor_report() -> Dict[str, object]:
     all_checks = checks() + _refusals_hold()
     return {"checks": len(all_checks),
             "passed": sum(1 for _, ok in all_checks if ok),
-            "failed": [name for name, ok in all_checks if not ok],
-            "power_triangle": str(complex_power(phasor(Fraction(10), 0),
-                                                phasor(Fraction(2), -1))),
-            "impedance_route": str(power_of_impedance(Fraction(10),
-                                                      GaussQ.of(2, 2)))}
+            "failed": [name for name, ok in all_checks if not ok]}

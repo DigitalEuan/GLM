@@ -667,7 +667,7 @@ def _phase_of(phrase: str) -> int:
     """
     p = re.sub(r"\s+", " ", phrase.strip())
     p = re.sub(r"\s+out of phase$", "", p).strip()
-    if p in ("in phase", "in step"):
+    if p == "in phase":
         return 0
     direction = 0
     if p.endswith(" lagging"):

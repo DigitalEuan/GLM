@@ -29,7 +29,7 @@ cache to go stale.  Exact and float-free.
 
 *Last altered 13 December 2026 (Phase 237: the phasor producer -- its 17
 checks, and the declared AC-power set scored against the surface without the
-frame as well as with it.*
+frame as well as with it. The review reuses ``_tally`` for that count.)*
 """
 
 from __future__ import annotations
@@ -105,20 +105,14 @@ def phasor_language_report() -> Dict[str, object]:
     frame -- the measure of what this round added, not a memory of it.
     """
     without = tuple((n, f) for n, f in speak.FRAMES if n != "phasor")
-    counts = {"correct": 0, "wrong": 0, "refused": 0, "correct-refusal": 0}
-    wrong: List[str] = []
+    tally = _tally(held.PHASORS)
     before = {"answered": 0, "refused": 0}
     for q in held.PHASORS:
-        verdict, got, reason = speak.answer(q.question)
-        ok = verdict == "answered"
-        score = held.score_engineering(q, ok, got.text if ok else reason)
-        counts[score] += 1
-        if score == "wrong":
-            wrong.append(q.key)
         was, _, _ = speak.answer(q.question, without)
         before["answered" if was == "answered" else "refused"] += 1
-    return {"questions": len(held.PHASORS), "counts": counts, "wrong": wrong,
-            "before": before, "first_run": held.PHASORS_FIRST_RUN}
+    return {"questions": len(held.PHASORS), "counts": tally["counts"],
+            "wrong": tally["wrong"], "before": before,
+            "first_run": held.PHASORS_FIRST_RUN}
 
 
 def engineering_report() -> Dict[str, object]:
