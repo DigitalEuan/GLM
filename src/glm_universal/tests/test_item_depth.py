@@ -68,6 +68,18 @@ def test_every_recent_item_with_papers_has_a_register_or_a_named_gap():
         assert item["register"] > 0, f"{item['id']} has folders and no register"
 
 
+def test_the_four_counts_of_a_missing_row_add_up_to_the_folders_on_disk():
+    """A headline and its list cannot disagree: the four kinds partition the
+    folders that have no row, and the total equals what is on the disk."""
+    data = item_depth.report()
+    total = (data["no_row"] + data["unregistered_folders"]
+             + data["old_no_row"] + data["old_unregistered"])
+    on_disk = sum(len(i["missing"]) for i in data["items"])
+    assert total == on_disk
+    assert data["no_row"] == sum(len(i["missing"]) for i in data["recent"]
+                                 if i["study"] is not None)
+
+
 def test_the_census_scopes_the_rule_to_the_owners_cutoff():
     """The rule holds for items taken since 10 December, and counts the older ones."""
     data = item_depth.report()

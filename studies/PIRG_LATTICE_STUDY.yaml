@@ -10,13 +10,15 @@ controls: []
 deciding_figure: 26 of 26 groups; five battery cases; margins of 2^-60 decided; cap 3 returns `inconclusive`
   where the exact comparison still decides; the witness determinant is 1; `reconstruct_mod` recovers 1/3
   from one residue mod 2^24.
-directives: []
+directives:
+- D13
 evidence: []
 faculty: unknown
 file_refs:
   code:
   - reasoning/exact_compare.py
   - reasoning/rational_approx.py
+  - reasoning/residue_anchor.py
   - reasoning/tool_machine.py
   lean:
   - NearestFraction
@@ -24,7 +26,8 @@ file_refs:
   lean_missing: []
   missing: []
   prose: PIRG_LATTICE_STUDY.md
-  test: []
+  test:
+  - test_residue_anchor.py
   wheel: []
 follow_ups: []
 hand_fields: []
@@ -43,7 +46,15 @@ marks:
   - G2
   - G3
   - G4
-  met: []
+  - W1
+  - W2
+  - W3
+  - W4
+  met:
+  - W1
+  - W2
+  - W3
+  - W4
   missed: []
 perturbations: []
 phase: 0
@@ -67,6 +78,8 @@ sections:
   heading: 4. What it gives the machine
 - anchor: 5-re-running-it
   heading: 5. Re-running it
+- anchor: 6-the-folder-expand-taken-the-hensel-square-anchors
+  heading: '6. The folder `expand/`, taken: the Hensel square anchors'
 - anchor: the-folders-one-at-a-time
   heading: The folders, one at a time
 status: closed

@@ -1,5 +1,36 @@
 # Whiteboard — the round in progress
 
+## No round in flight — `expand/` taken, and its anchor's rule corrected (13 December 2026, Phase 258)
+
+**The line.** Take one `unread` folder properly, starting with
+`pirg_lattice/expand/`, and move its verdict.
+
+**The folder.** Three files, and `anchor.py` is the developed one: a rational
+into a modulus, `m -> m^2` level by level, a residue kept at each level, and an
+audit of any claimed residue. `depth.py`'s one helper has no caller;
+`extent.py`'s `dilate` returns its input.
+
+**Declared first.** W1 the ladder runs, W2 a split modulus is refused with no
+false residue, W3 the audit refuses a wrong residue, W4 the level certified is
+the last that works. All four met.
+
+**Measured.** 97 -> 9,409 -> 88,529,281 -> 7,837,433,594,376,961 in three
+lifts, residues 65, 6,273, 59,019,521, 5,224,955,729,584,641, each congruent to
+1/3. Over moduli 2..60: 39 defined, 20 refused, exactly when 3 does not divide
+invertibly. Audit: 4 true accepted, 4 wrong refused.
+
+**The defect.** The item's `certified_upto` returns the first level that
+fails, not the last that works: `x = 1/3` at `m0 = 6` reads "certified up to
+6" when nothing is certified. The corrected rule is taken.
+
+**Also fixed.** `tools item-depth` prints the scoped count and the all-record
+count apart, and a test holds that its four kinds of a missing row add up to
+the folders on disk.
+
+Resume with `PYTHONPATH=src .venv/bin/python -m glm_universal.tools residue-anchor`.
+
+*Last altered 13 December 2026 (Phase 258).*
+
 ## No round in flight — the recent items registered per folder (13 December 2026, Phase 257)
 
 **The line.** Give every item taken since 10 December a register per folder,

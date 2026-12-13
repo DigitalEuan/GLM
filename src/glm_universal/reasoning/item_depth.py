@@ -49,6 +49,10 @@ GATE_STAGES: Tuple[str, ...] = ("measured", "absorbed", "closed", "done")
 #: The register's heading, as every study now writes it.
 HEADING = "The folders, one at a time"
 
+#: Names on disk that are not folders of the item: they are made by running
+#: the item's code here, and a register cannot name what was not supplied.
+NOT_FOLDERS = ("__pycache__", ".git")
+
 
 def verdict_of(cell: str) -> Optional[str]:
     """The verdict a last cell carries, or ``None`` when it carries none.
@@ -123,7 +127,8 @@ def records() -> List[Dict[str, object]]:
     out: List[Dict[str, object]] = []
     for record in data["items"]:
         base = SOURCE_MATERIAL_DIR / str(record.get("path", ""))
-        folders = sorted(p.name for p in base.iterdir() if p.is_dir()) \
+        folders = sorted(p.name for p in base.iterdir()
+                         if p.is_dir() and p.name not in NOT_FOLDERS) \
             if base.is_dir() else []
         ids = record.get("studies") or []
         study = STUDIES_DIR / (str(ids[0]) + ".md") if ids else None
@@ -173,11 +178,15 @@ def report() -> Dict[str, object]:
     """Every item with folders, and the totals the census is read for."""
     items = [item_report(r) for r in records() if r["folders"]]
     recent = [i for i in items if i["in_scope"]]
+    old = [i for i in items if not i["in_scope"]]
     return {
         "items": items,
         "recent": recent,
+        "old": old,
         "with_folders": len(items),
         "recent_with_folders": len(recent),
+        "recent_folders": sum(int(i["folders"]) for i in recent),
+        "old_items": len(old),
         "old_without_register": sorted(
             i["id"] for i in items
             if not i["in_scope"] and (i["missing"] or i["study"] is None)),
@@ -190,17 +199,32 @@ def report() -> Dict[str, object]:
                       if i["study"] is not None),
         "unregistered_folders": sum(len(i["missing"]) for i in recent
                                      if i["study"] is None),
+        #: Both scopes, plainly: a row count and the part of it that no study
+        #: could ever hold.  The scoped line and the scoped list come from the
+        #: same records, so a headline cannot sit above a list that contradicts
+        #: it.
+        "old_no_row": sum(len(i["missing"]) for i in old
+                          if i["study"] is not None),
+        "old_unregistered": sum(len(i["missing"]) for i in old
+                                if i["study"] is None),
         "taken": sum(len(i["taken"]) for i in recent),  # type: ignore[arg-type]
         "no_code": sum(len(i["no_code"]) for i in recent),  # type: ignore[arg-type]
         "no_study": sorted(i["id"] for i in recent if i["study"] is None),
         "gate_failures": sorted(i["id"] for i in recent if not i["holds"]),
     }
 
+def _total_no_row(data: Dict[str, object]) -> int:
+    """Every folder on disk with no row, counted once, in the four kinds."""
+    return (int(data["no_row"]) + int(data["unregistered_folders"])
+            + int(data["old_no_row"]) + int(data["old_unregistered"]))
+
 
 def marks_report(data: Dict[str, object]) -> Dict[str, object]:
     """The two marks and the control, read from the census."""
     marks = {
-        "I1": int(data["no_row"]) == 0,
+        "I1": int(data["no_row"]) == 0
+              and _total_no_row(data) == sum(len(i["missing"])  # type: ignore[arg-type]
+                                             for i in data["items"]),  # type: ignore[union-attr]
         "I2": not data["gate_failures"],
         "I3": verdict_of("taken in §15") == "taken"
               and verdict_of("nothing said") is None,

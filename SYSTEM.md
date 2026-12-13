@@ -1937,10 +1937,16 @@ PYTHONPATH=src python3 -m glm_universal.tools spatial-calc "3+4*5"  # the item's
 PYTHONPATH=src python3 -m glm_universal.tools totient  # the item's sub-cycles of an N-gon, marks first (9 s: the walk is the check)
 PYTHONPATH=src python3 -m glm_universal.tools lattice-shortcut  # the item's Leech metric on the machine's Golay code, marks first
 PYTHONPATH=src python3 -m glm_universal.tools item-depth  # D23's census: every folder of every item taken since 10 December 2026, its verdict, and the unread count
+PYTHONPATH=src python3 -m glm_universal.tools residue-anchor  # the item's Hensel square anchors: 1/3 at 97, 9409, 88529281, 7837433594376961, marks first
 PYTHONPATH=src python3 src/GLM.py -q "what is the spatial arithmetic"  # the same, as a question
 ```
 
 ---
+
+*Last altered 13 December 2026 (Phase 258: the `residue-anchor` line above --
+the folder `expand/` of the `pirg_lattice` item taken by its most developed
+system: `anchor.py`'s Hensel square anchors, four marks met, and the item's
+`certified_upto` measured against the corrected rule).*
 
 *Last altered 13 December 2026 (Phase 257: the `item-depth` line above --
 D23's census read for every intake item with folders: the study's register

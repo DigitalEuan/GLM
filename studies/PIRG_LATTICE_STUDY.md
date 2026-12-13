@@ -115,6 +115,68 @@ cd source_material/ToDo/hiding_in_floats
 python3 -m pirg_lattice.app_test
 ```
 
+## 6. The folder `expand/`, taken: the Hensel square anchors
+
+**Declared before the reading (D13), 13 December 2026.**
+
+| mark | what it claims |
+|---|---|
+| **W1** | The item's own ladder runs here: `1/3` at 97, three squarings, every residue congruent to the value. |
+| **W2** | A split modulus returns `None` and never a false residue; over 59 moduli the residue exists for 39 and is refused for 20, exactly when the denominator is not invertible. |
+| **W3** | The audit accepts the true residue at every level and refuses a wrong one. |
+| **W4** | The level that is certified is the last one that works; the item's own rule names the first that fails. |
+
+**The system.** `expand/anchor.py` is the most developed thing in the folder.
+It takes an exact rational into a modulus (`embed`), squares the modulus level
+by level (`m -> m^2`), keeps the residue at each level, and audits a claimed
+residue against the value. Its own reason is the package's D9 point turned
+around: *precision is a budget, modulus is a certificate*. A split modulus
+returns `None` -- not defined there, never a false residue -- and that refusal
+is the discipline, not a gap.
+
+**Measured here, in the item's own code.**
+
+| level | modulus | residue of `1/3` |
+|---|---|---|
+| 0 | 97 | 65 |
+| 1 | 9,409 | 6,273 |
+| 2 | 88,529,281 | 59,019,521 |
+| 3 | 7,837,433,594,376,961 | 5,224,955,729,584,641 |
+
+Three lifts reach `97^8`, the item's own figure in `spec/THEOREM_LEDGER.md`
+("97 -> 9409 -> 88,529,281 -> 7.84e15 certifies in 3 lifts"). Every residue
+satisfies `m | (n - xhat d)`. Over the 59 moduli from 2 to 60 the residue exists
+for 39 and is refused for 20, and the refused set is exactly the moduli that
+share a factor with the denominator 3. The audit accepts the true residue at
+all four levels and refuses a residue one away at all four.
+
+**The defect.** The item's `Anchor.certified_upto` returns
+`self.levels[self.hats.index(None)]`: the first level that **fails**, not the
+last one that works. With `x = 1/3` and `m0 = 6` it reports "certified up to
+6" when nothing is certified. `reasoning/residue_anchor.py` takes the corrected
+rule (the last level whose residue exists, `None` when none does) and measures
+the difference as W4. The error can only appear at the first rung, because a
+modulus coprime to the denominator squares to another coprime modulus, so a
+ladder that works once works all the way up.
+
+**Not ported, and why.** `depth.py` holds one helper, `step_digit`, that steps
+the radix fibre by one digit; the package never calls it, and its docstring
+hands the exact-remainder identity to a caller that does not exist. `extent.py`
+holds `visible_points` and its closed form `2 sum phi(d) - 1` (named in §1 and
+tested by the item's group 5) and a `dilate` that returns its input unchanged;
+a dilation that does nothing is not taken. Neither is a reading this round.
+
+**Marks.** W1, W2, W3 and W4 met. `reasoning/residue_anchor.py` is the reader;
+`tools residue-anchor` is its front door; `tests/test_residue_anchor.py` holds
+six tests, and the tool reads 4 of 4 marks.
+
+**What it gives the machine.** A certificate that a rational holds at a
+modulus far above anything written out, from one small residue and a squaring
+ladder -- and an honest `None` where the modulus splits. It joins the Farey
+bracket of §3 as a second witness kind: the bracket bounds the value between
+two rationals, the anchor pins it in a residue class. The audit is the part the
+tree can use on any claimed residue it is given.
+
 ## The folders, one at a time
 
 
@@ -127,8 +189,10 @@ it at all. Neither is a reading, and the census counts both.
 | folder | what it holds | verdict |
 |---|---|---|
 | `core/` | 4 Python files | named |
-| `expand/` | 4 Python files | unread |
+| `expand/` | 4 Python files: `anchor.py` (the Hensel anchors), `depth.py` (one helper with no caller), `extent.py` (the coprime count and a `dilate` that returns its input) | taken in §6 |
 | `results/` | 4 JSON result files | no code |
 | `spec/` | 2 markdown specifications | no code |
 
 *Last altered 13 December 2026 (D23: the folder register -- every folder of the supplied item, with what it holds and its verdict).*
+
+*Last altered 13 December 2026 (Phase 258: §6, the folder `expand/` taken by its most developed system, `anchor.py`'s Hensel square anchors, marks W1 to W4 declared before the reading and met; the item's `certified_upto` names the first failing level and the corrected rule is taken).*

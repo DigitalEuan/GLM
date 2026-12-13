@@ -2518,6 +2518,29 @@ def _lattice_shortcut(args: argparse.Namespace) -> int:
     return 0 if got["met"] == len(got["marks"]) else 1
 
 
+def _residue_anchor(args: argparse.Namespace) -> int:
+    """The item's Hensel square anchors (Phase 258): one rational carried into
+    a modulus, the modulus squared level by level, and the corrected rule for
+    the level that works -- the item's own rule names the one that fails."""
+    from .reasoning import residue_anchor as ra
+    got = ra.check()
+    missed = [name for name, ok in got["marks"].items() if not ok]
+    print(f"residue anchor: marks {got['met']}/4 read here met"
+          + (f", missed {', '.join(missed)}" if missed else "")
+          + f"; the ladder {got['ladder'][0]} -> {got['ladder'][1]} -> "
+            f"{got['ladder'][2]} -> {got['ladder'][3]} carries 1/3 in "
+            f"{len(got['ladder']) - 1} lifts, every residue congruent; over "
+            f"{got['sweep']} moduli the residue exists for {got['defined']} "
+            f"and is refused for {got['undefined']}, exactly when the "
+            f"denominator is not invertible, with no false residue; the audit "
+            f"accepts {got['true_audits']} true residues and refuses "
+            f"{len(got['hats'])} wrong ones; and the level that works is "
+            f"{got['corrected']} where the item's own rule says {got['item']}")
+    if args.json:
+        print(json.dumps(_plain(got), indent=1, sort_keys=True))
+    return 0 if got["met"] == len(got["marks"]) else 1
+
+
 def _item_depth(args: argparse.Namespace) -> int:
     """D23's census (Phase 257): every folder of every item with folders, and
     the verdict its study records.  A finished item may not carry an `unread`
@@ -2527,22 +2550,43 @@ def _item_depth(args: argparse.Namespace) -> int:
     marks = d.marks_report(data)
     missed = f", missed {', '.join(marks['missed'])}" if marks["missed"] else ""
     print(f"item depth: marks {marks['met']}/3 read here met{missed}")
-    print(f"{data['recent_with_folders']} items taken since 10 December 2026 "
-          f"hold folders: {data['taken']} taken, {data['named_not_read']} named "
-          f"and not read, {data['unread']} unread, {data['no_code']} with no "
-          f"code, {data['no_row']} with no row")
-    print(f"{data['with_folders']} items with folders in all; older items with "
-          f"no register: {len(data['old_without_register'])}")
-    if data["no_study"]:
-        print(f"no study, so no register: {', '.join(data['no_study'])}")
+    print("scope: items taken on or after 10 December 2026 (the owner's cut-off)")
+    print(f"  {data['recent_with_folders']} items hold {data['recent_folders']} "
+          f"folders: {data['taken']} taken, {data['named_not_read']} named and "
+          f"not read, {data['unread']} unread, {data['no_code']} with no code")
+    print(f"  rows missing in the items that have a study: {data['no_row']}")
+    if data["unregistered_folders"]:
+        where = [f"{i['id']}/{f}" for i in data["recent"] if i["study"] is None
+                 for f in i["missing"]]
+        print(f"  {data['unregistered_folders']} folders are in items with no "
+              f"study, so no study can hold their row: {', '.join(where)}")
+    all_no_row = (data["no_row"] + data["unregistered_folders"]
+                  + data["old_no_row"] + data["old_unregistered"])
+    print(f"all records: {data['with_folders']} items hold {data['folders']} "
+          f"folders; {all_no_row} of them are not in a register:")
+    print(f"  {data['no_row']} in the recent items' studies, "
+          f"{data['unregistered_folders']} in recent items with no study, "
+          f"{data['old_no_row']} in older items' studies, "
+          f"{data['old_unregistered']} in older items with no study")
     if data["gate_failures"]:
         print(f"finished with an unread folder: "
               f"{', '.join(data['gate_failures'])}")
-    for item in data["items"]:
-        if item["unread"] or item["missing"]:
+    for item in data["recent"]:
+        if item["study"] is None:
+            names = ", ".join(row["folder"] for row in item["rows"])
+            print(f"  {item['id']} [{item['stage']}]: no study; folders "
+                  f"{names or 'none'}")
+        elif item["unread"] or item["missing"]:
             open_ = " ".join(item["unread"] + [f"{f} (no row)"
                                                 for f in item["missing"]])
             print(f"  {item['id']} [{item['stage']}]: {open_}")
+    if args.all:
+        print("older items, below the cut-off:")
+        for item in data["old"]:
+            if item["unread"] or item["missing"]:
+                open_ = " ".join(item["unread"] + [f"{f} (no row)"
+                                                    for f in item["missing"]])
+                print(f"  {item['id']} [{item['stage']}]: {open_}")
     if args.json:
         print(json.dumps(_plain(data), indent=1, sort_keys=True))
     return 0 if marks["met"] == len(marks["marks"]) else 1
@@ -8101,11 +8145,19 @@ def _parser() -> argparse.ArgumentParser:
     lat.add_argument("--json", action="store_true",
                      help="also print every figure")
     lat.set_defaults(handler=_lattice_shortcut)
+    rah = sub.add_parser("residue-anchor",
+                         help="the item's Hensel square anchors: a rational at "
+                              "m, m^2, m^4, and the level that works")
+    rah.add_argument("--json", action="store_true",
+                     help="also print the marks and figures as JSON")
+    rah.set_defaults(handler=_residue_anchor)
     idep = sub.add_parser("item-depth",
                           help="D23: every folder of every item with folders, "
                                "and the verdict on it")
     idep.add_argument("--json", action="store_true",
                       help="also print every row")
+    idep.add_argument("--all", action="store_true",
+                      help="also list the older items, below the cut-off")
     idep.set_defaults(handler=_item_depth)
 
     idp = sub.add_parser(
