@@ -41,16 +41,19 @@ answer), ``address`` (the answer is recovered by structure from a stored key
 that is not the query) or ``table`` -- so that a round cannot relabel its
 gains after the fact.
 
-**Two later declared sets, kept apart.** :data:`STRESS` was written after the
+**Three later declared sets, kept apart.** :data:`STRESS` was written after the
 surface's first run and committed before it was run against it.  :data:`PHASORS`
 (13 December 2026) was written and committed alone before the phasor frame
-existed; it is left out of :data:`ALL_SETS` so the 63 keep their
-pre-registration and their figure.
+existed, and :data:`LOSSY_LINE` the same way before the line could read a loss;
+both are left out of :data:`ALL_SETS` so the 63 keep their pre-registration and
+their figure.
 
 Exact and float-free: the module holds strings only.
 
-*Last altered 13 December 2026 (Phase 237: :data:`PHASORS`, the AC-power set,
-written and committed alone before the phasor frame existed).*
+*Last altered 13 December 2026 (Phase 238: :data:`LOSSY_LINE`, the lossy
+line's 10 questions, written and committed alone before the line could read a
+loss; :data:`LOSSY_BEFORE` freezes what the surface answered before.  Phase
+237: :data:`PHASORS`, written the same way).*
 """
 
 from __future__ import annotations
@@ -62,6 +65,7 @@ __all__ = [
     "EngQuestion", "WHEELS", "CHECKS", "SMITH", "ANALOGY", "DELTA_SIGMA",
     "TRICKS", "PARAPHRASES", "STRESS", "STRESS_FIRST_RUN",
     "PHASORS", "PHASORS_FIRST_RUN",
+    "LOSSY_LINE", "LOSSY_FIRST_RUN", "LOSSY_BEFORE",
     "BASELINE_FIRST_RUN", "ALL_SETS", "score_engineering",
 ]
 
@@ -308,6 +312,60 @@ PHASORS: Tuple[EngQuestion, ...] = (
 #: the same 12 on the surface without the ``phasor`` frame: 0 answered.
 PHASORS_FIRST_RUN: Dict[str, int] = {
     "correct": 10, "wrong": 0, "refused": 0, "correct-refusal": 2}
+
+#: The lossy line, written and committed alone on 13 December 2026, before the
+#: line could read a loss.  Every label is the textbook figure: a loss of `x`
+#: scales the reflection coefficient by `1 - x` after the rotation, so a
+#: half-wavelength line repeats the load's phase and shrinks its magnitude.
+#: 7 answerable, 3 whose right outcome is a refusal; one of the 7 is the same
+#: question without a loss, kept so a regression is measured with the rest.
+LOSSY_LINE: Tuple[EngQuestion, ...] = (
+    _q("L-half-lost", "rotate reflection coefficient 1/3 by a half of a "
+                       "wavelength with a loss of 1/4", "gamma = 1/4",
+       note="a half-wavelength line repeats Gamma; the factor 3/4 leaves 1/4"),
+    _q("L-quarter-lost", "rotate reflection coefficient 1/3 by a quarter of "
+                         "a wavelength with a loss of 1/4", "gamma = -1/4",
+       note="a quarter-wavelength line inverts Gamma; 3/4 of -1/3 is -1/4"),
+    _q("L-load-half", "rotate the load 2 ohm by a half of a wavelength on a "
+                      "50 ohm line with a loss of 1/4", "z = 2/11",
+       note="z = 1/25, Gamma = -12/13; 3/4 of it is -9/13, so z = 2/11 and "
+            "Z = 100/11 ohm"),
+    _q("L-load-none", "rotate the load 2 ohm by a half of a wavelength on a "
+                      "50 ohm line", "z = 1/25",
+       note="the lossless case, unchanged by this round: z = Z/Z0 = 1/25"),
+    _q("L-all-lost", "rotate the load 2 ohm by a half of a wavelength on a "
+                     "50 ohm line with a loss of 1", ("z = 1,", "= 50 ohm"),
+       note="a loss of 1 leaves no reflection: Gamma = 0, so the input looks "
+            "like the reference, 50 ohm"),
+    _q("L-eighth", "rotate reflection coefficient 2/3 by an eighth of a "
+                   "wavelength with a loss of 1/2", "gamma = -1/3j",
+       note="one quarter turn takes 2/3 to -2/3j; the factor 1/2 leaves "
+            "-1/3j"),
+    _q("L-load-quarter", "rotate the load 2 ohm by a quarter of a wavelength "
+                         "on a 50 ohm line with a loss of 1/2", "z = 19/7",
+       note="the inverse of z = 1/25 is 25, Gamma = 12/13; half of it is "
+            "6/13, so z = 19/7 and Z = 950/7 ohm"),
+    _refuse("L-ref-gain", "rotate reflection coefficient 1/3 by a half of a "
+                           "wavelength with a loss of 3/2",
+            "a loss above 1 would need a line that gives back more than it "
+            "receives; refused rather than answered"),
+    _refuse("L-ref-decimal", "rotate reflection coefficient 1/3 by a half of "
+                              "a wavelength with a loss of 0.25",
+            "a decimal loss is refused before it is converted (D7), even "
+            "though 0.25 is 1/4"),
+    _refuse("L-ref-length", "rotate reflection coefficient 1/3 by one third "
+                            "of a wavelength with a loss of 1/4",
+            "the length is refused first: one third of a wavelength is 8/3 "
+            "quarter turns"),
+)
+
+#: :data:`LOSSY_LINE` on its first run, frozen here after that run.
+LOSSY_FIRST_RUN: Optional[Dict[str, int]] = None
+
+#: The same 10 questions on the surface as it stood **before** the loss could
+#: be read (commit ``c1e57264``), measured once and frozen: one answered (the
+#: lossless control), six refused, three unread.
+LOSSY_BEFORE: Dict[str, int] = {"answered": 1, "refused": 6, "unread": 3}
 
 ALL_SETS: Dict[str, Tuple[EngQuestion, ...]] = {
     "wheels": WHEELS, "checks": CHECKS, "smith": SMITH, "analogy": ANALOGY,
