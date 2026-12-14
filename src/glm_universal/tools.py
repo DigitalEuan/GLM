@@ -2563,16 +2563,19 @@ def _exact_interval(args: argparse.Namespace) -> int:
 
 def _design_front(args: argparse.Namespace) -> int:
     """The item's design solver core (Phase 261): the exact Pareto front, the
-    lowest-cost choice and the gap when nothing passes, read again from the
-    item's own declared cost and error tables."""
+    lowest-cost choice and the gap when nothing passes, read again; the
+    log-domain errors are computed on the machine's enclosures (Phase 264)."""
     from .reasoning import design_front as df
     got = df.check()
     missed = [name for name, ok in got["marks"].items() if not ok]
-    print(f"design front: marks {got['met']}/5 read here met"
+    print(f"design front: marks {got['met']}/{len(got['marks'])} read here met"
           + (f", missed {', '.join(missed)}" if missed else "")
           + f"; the engine is {got['modules']} modules and {got['lines']} "
             f"lines, and its own test is 60 of 60 in place; the log-domain "
-            f"space selects {got['log_default']['selected']} of "
+            f"errors are computed here on the device budget "
+            f"({', '.join(got['log_default_errors'])}), and they equal the "
+            f"item's printed ten-place table; the space selects "
+            f"{got['log_default']['selected']} of "
             f"{len(got['log_default']['front'])} candidates, its range request "
             f"selects {got['log_range']['selected']} after refusing "
             f"{got['log_range']['rejected'][0][0]}; the carry route selects "

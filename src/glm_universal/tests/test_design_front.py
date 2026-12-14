@@ -15,6 +15,25 @@ from glm_universal.reasoning import design_front as df
 from glm_universal import tools
 
 
+def test_the_log_domain_errors_are_computed_and_the_item_table_is_a_check():
+    """Y6: the four errors come from the device budget and match the item's print."""
+    got = df.check()
+    assert got["marks"]["Y6"] is True
+    space = df.log_domain_space(Fraction(1))
+    assert [c.name for c in space] == ["precision-8", "precision-20",
+                                       "precision-32", "precision-64"]
+    assert [c.cost for c in space] == [Fraction(1), Fraction(2),
+                                       Fraction(3), Fraction(4)]
+    assert got["log_default_errors"][0] == "0.0081720858"
+    moved = Fraction(817208581348629439032416100769,
+                     100000000000000000000000000000000) + Fraction(1, 10 ** 10)
+    assert not df.table_agrees((("precision-8", 1, moved, ""),), space)
+    assert df.table_agrees((("precision-8", 1, moved - Fraction(1, 10 ** 10), ""),),
+                           space)
+    narrow = df.log_domain_space(Fraction(1, 2), gaps={"precision-8": "no"})
+    assert [c.gap for c in narrow] == ["no", "", "", ""]
+
+
 def test_the_log_domain_default_takes_the_cheapest_of_four():
     """Y1: four non-dominated candidates, precision-8 selected."""
     got = df.check()

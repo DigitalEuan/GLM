@@ -8,26 +8,26 @@ survivors on a Pareto front over ``cost`` and ``max_relative_error``, selects th
 lowest-cost member, and returns a verification plan.  Its own test is 60 of 60
 in place, standard library only.
 
-This module takes the **decision core** and nothing physical: the costs, the
-errors and the refusals are the item's own declared readings, recorded here as
-exact rationals from its JSON output, and the front and the choice are computed
-again.  It does not take the device bindings (comparator offset, log-domain
-enclosure, feedback bias), so it cannot invent a candidate; a candidate the
-item's binding refused is carried with ``gap`` and its reason.
-
-The rule is the item's own, stated in ``docs/DESIGN_SOLVER.md``: hard
-constraints first (accuracy, cost ceiling), then the exact Pareto front over
-``(cost, max_relative_error)``, then the lowest cost in the front, then the
-lowest error, then the option name.  No weighted scalar score is used, and a
-design with no passing candidate is a ``gap`` that keeps every candidate and
-every reason visible -- never a weakened target.
+This module takes the **decision core** and nothing physical: the front, the
+choice and the refusals are the item's rule, and the errors of the log-domain
+space are **computed here** on the machine's certified enclosures
+(:func:`reasoning.device_budget.log_domain_total`), not replayed from the item's
+JSON.  The item's printed table is kept only as a check that the computation
+lands on its ten-place figures, so the table is not a second source.  The carry
+and feedback spaces keep the item's declared readings, because their device
+bindings are not ported yet; a candidate the item's binding refused is carried
+with ``gap`` and its reason.
 
 Created 13 December 2026 (Phase 261, D23: the folder `cent_compiler/` read).
+Last altered 13 December 2026 (Phase 264: the log-domain space now takes its
+errors from the computed device budget, and the item's table is a check).
 """
 
 from dataclasses import dataclass
 from fractions import Fraction
 from typing import Dict, List, Optional, Sequence, Tuple
+
+from .device_budget import decimal as _decimal
 
 __all__ = ["Candidate", "front", "select", "check", "ITEM_LINES", "ITEM_MODULES"]
 
@@ -133,10 +133,49 @@ def _candidates(table: Sequence[Tuple[str, int, Fraction, str]]) -> List[Candida
             for name, cost, error, gap in table]
 
 
+#: The log-domain space: four grades, the item's costs, errors computed here.
+LOG_GRADES: Tuple[Tuple[int, int], ...] = ((1, 8), (2, 20), (3, 32), (4, 64))
+
+
+def log_domain_space(x: Fraction, *,
+                     gaps: Optional[Dict[str, str]] = None) -> List[Candidate]:
+    """The four log-domain grades with their errors computed from the budget.
+
+    ``gaps`` carries the refusals the item's route check makes (an enclosure
+    width that fails at a given input); the budget itself never refuses, so a
+    refusal must be declared, not discovered here.
+    """
+    from .device_budget import log_domain_total
+    gaps = gaps or {}
+    out: List[Candidate] = []
+    for cost, precision in LOG_GRADES:
+        name = f"precision-{precision}"
+        out.append(Candidate(name, Fraction(cost),
+                             log_domain_total(x, precision),
+                             gaps.get(name, "")))
+    return out
+
+
+def table_agrees(table: Sequence[Tuple[str, int, Fraction, str]],
+                 candidates: Sequence[Candidate], places: int = 10) -> bool:
+    """True when the item's printed errors equal the computed ones at ``places``.
+
+    The item prints a truncated ten-place decimal; the check compares the same
+    truncation of each computed error, so the two cannot drift apart unnoticed.
+    """
+    from .device_budget import decimal
+    got = {c.name: decimal(c.error, places) for c in candidates}
+    return all(got.get(name) == decimal(error, places)
+               for name, _, error, _ in table)
+
+
 def check() -> Dict[str, object]:
     """The five readings the item's solver reports, computed again."""
-    log_default = select(_candidates(_LOG_DEFAULT), accuracy=Fraction(1, 100))
-    log_range = select(_candidates(_LOG_RANGE), accuracy=Fraction(1, 100))
+    log_default_space = log_domain_space(Fraction(1))
+    log_range_space = log_domain_space(Fraction(1, 2),
+                                       gaps={"precision-8": "enclosure width fails at 1/2"})
+    log_default = select(log_default_space, accuracy=Fraction(1, 100))
+    log_range = select(log_range_space, accuracy=Fraction(1, 100))
     carry_default = select(_candidates(_CARRY_DEFAULT), accuracy=Fraction(1, 100))
     carry_tight = select(_candidates(_CARRY_TIGHT), accuracy=Fraction(1, 500))
     feedback = select(_candidates(_FEEDBACK), accuracy=Fraction(1, 100),
@@ -171,6 +210,8 @@ def check() -> Dict[str, object]:
         "Y5": [c.name for c in front(control)] == ["best"]
               and [c.name for c in front(trade_off)] == ["cheap-coarse", "dear-fine"]
               and select(trade_off)["selected"] == "cheap-coarse",
+        "Y6": table_agrees(_LOG_DEFAULT, log_default_space)
+              and table_agrees(_LOG_RANGE, log_range_space),
     }
     return {
         "marks": marks,
@@ -182,4 +223,5 @@ def check() -> Dict[str, object]:
         "feedback": feedback,
         "modules": ITEM_MODULES,
         "lines": ITEM_LINES,
+        "log_default_errors": [_decimal(c.error) for c in log_default_space],
     }

@@ -769,6 +769,14 @@ structures.
 **Marks.** AA1, AA2, AA3 and AA4 met. `tests/test_device_budget.py` holds six
 tests, and `tools device-budget` reads 4 of 4 marks.
 
+**Wired (Phase 264).** The design solver's log-domain space no longer replays
+the item's errors: `design_front.log_domain_space` builds the four grades from
+`device_budget.log_domain_total`, so one definition serves both modules. The
+item's printed table stays, as a **check** that the computed errors match it to
+ten places (`design_front.table_agrees`), which is mark Y6. A refused grade is
+declared by the caller, because the budget itself never refuses. The spaces whose
+bindings are not ported (carry, feedback) keep the item's readings and say so.
+
 ## The folders, one at a time
 
 
