@@ -1949,10 +1949,13 @@ PYTHONPATH=src python3 -m glm_universal.tools machine-compose  # the item's mach
 PYTHONPATH=src python3 -m glm_universal.tools machine-dynamic  # the item's time domain: the exact clocked loop or the square-root enclosure's grade walk
 PYTHONPATH=src python3 -m glm_universal.tools physical-plan  # the item's reference netlist and stage floorplan: exact part values, a SPICE-shaped deck
 PYTHONPATH=src python3 -m glm_universal.tools fabrication-plan  # the item's declared millimetre geometry: land patterns, stackup, router, parasitics, thermal, DRC
+PYTHONPATH=src python3 -m glm_universal.tools dynamic-plan  # the item's continuous device models: adaptive backward-Euler runs and the Lipschitz certificates
 PYTHONPATH=src python3 src/GLM.py -q "what is the spatial arithmetic"  # the same, as a question
 ```
 
 ---
+
+*Last altered 14 December 2026 (Phase 269: the `dynamic-plan` line above -- the item's `device.py` dynamic bindings with `dynamics.py`, run on certified enclosures, marks DY1 to DY6 of §15 met, with the certified global error envelope recorded as a gap).*
 
 *Last altered 14 December 2026 (Phase 268: the `physical-plan` and
 `fabrication-plan` lines above -- the item's `physical.py` with `fabrication.py`

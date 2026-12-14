@@ -1,5 +1,35 @@
 # Whiteboard — the round in progress
 
+## No round in flight — the continuous device models run (14 December 2026, Phase 269)
+
+**The line.** Item six of the engine list: `device.py`'s dynamic bindings with
+`dynamics.py`, so the log-domain and feedback routes have a real run.
+
+**The marks.** DY1 to DY6, written in §15 before the code and all six met.
+
+**What runs.** `reasoning/dynamic_plan.py` holds one declared row per route. The
+log route integrates a two-node diode/load flow with a grid bisection each step;
+the feedback route solves its backward-Euler quadratic in closed form. Both use
+the item's step-doubling controller with its own budget and its own constants.
+At 16 samples the log route takes 246 accepted and 10 rejected steps to a
+relative error `0.000011`; the feedback route 232 and 7 to `0.000007`. Each is
+nondecreasing, inside its supply, and inside a certified state box.
+
+**The certificates.** The row-sum Lipschitz bound is `3872042814.63` for the log
+route and `1.2e20` for the feedback loop, whose derivative is certified negative
+on 512 rational cells. A planted `1/1000` V box fails the bounded-state
+certificate by name, a planted error law raises the declared floor error, and a
+planted negative input refuses on the discriminant.
+
+**The finding.** The certified local term is a second-derivative bound over the
+whole state box, so the global envelope is `1.09e9` V for the log route and
+`4.7e19` V for the feedback route, against a target of `1/1000` V. Both global
+error rows are `gap`. A useful bound needs a local box per step; this round says
+so instead of widening the claim.
+
+**Next.** The item's `assembly.py` routes not yet taken, or the per-step box that
+would make the envelope useful.
+
 ## No round in flight — the reference netlist and the declared geometry taken (14 December 2026, Phase 268)
 
 **The line.** Item five of the engine list: `physical.py` with `fabrication.py`,

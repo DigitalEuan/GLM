@@ -23,8 +23,12 @@ file_refs:
   - lean_check.py
   - reasoning/design_front.py
   - reasoning/device_budget.py
+  - reasoning/lean_address.py
+  - reasoning/lean_tree.py
   - reasoning/leech_class_map.py
   - reasoning/machine_composition.py
+  - reasoning/square_table.py
+  - runtime/toolbox.py
   - substrate/leech2.py
   - tools.py
   - wheels/__init__.py
@@ -49,8 +53,10 @@ file_refs:
   - test_axiom_graph.py
   - test_blueprint.py
   - test_cent_wheels.py
+  - test_constants.py
   - test_design_front.py
   - test_device_budget.py
+  - test_dynamic_plan.py
   - test_engineering.py
   - test_exact_interval.py
   - test_exactness.py
@@ -131,6 +137,12 @@ marks:
   - PC3
   - PC4
   - PC5
+  - DY1
+  - DY2
+  - DY3
+  - DY4
+  - DY5
+  - DY6
   met:
   - I1
   - D1
@@ -178,6 +190,12 @@ marks:
   - PC3
   - PC4
   - PC5
+  - DY1
+  - DY2
+  - DY3
+  - DY4
+  - DY5
+  - DY6
   missed:
   - E2
 perturbations: []
@@ -229,6 +247,8 @@ sections:
   heading: '13. `machine.py` with `dynamics.py`: the machine template and its time domain'
 - anchor: 14-physicalpy-with-fabricationpy-the-reference-netlist-and-the-declared-geometry
   heading: '14. `physical.py` with `fabrication.py`: the reference netlist and the declared geometry'
+- anchor: 15-devicepys-dynamic-bindings-with-dynamicspy-the-continuous-models-run
+  heading: '15. `device.py`''s dynamic bindings with `dynamics.py`: the continuous models run'
 - anchor: the-folders-one-at-a-time
   heading: The folders, one at a time
 status: closed

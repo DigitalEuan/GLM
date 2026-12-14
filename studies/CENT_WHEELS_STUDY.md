@@ -1106,6 +1106,97 @@ that module no longer builds a path. `tests/test_exactness.py`,
 `test_leech_class_map.py`, `test_constants.py` and `test_engineering.py` all pass
 after the repair.
 
+## 15. `device.py`'s dynamic bindings with `dynamics.py`: the continuous models run
+
+**Declared before the take, 14 December 2026 (D13).** The survey came first: the
+`device.py` bindings were read for the declared *time* quantities -- the log
+domain's `C_j`, `C_out`, `R_out`, `G`, `V_T` and its two poles, the feedback
+loop's `A`, `k`, `tau_cl`, `R_out`, `C_out` and supply -- and `dynamics.py` (2,198
+lines) for the models built on them. The marks below were written before any
+code was written and measured.
+
+| mark | what it claims |
+|---|---|
+| **DY1** | The binding is data, not a second source: each route's row holds the item's own declared numbers, every other quantity is derived from that row (`V_T` from `device_budget`, `I_in`, both poles, the output target), a symbol the row does not carry is refused by name, and a route with no declared dynamic row is refused by name rather than given an invented transient. |
+| **DY2** | The adaptive controller is a real controller: every accepted trial's normalized step-doubling error is at most 1, the accepted and rejected counts, the step range and the local defect sum are reported, and a planted error law that never comes inside the budget raises the declared budget error at the step floor instead of an accepted step, so the check can fail. |
+| **DY3** | The log-domain model runs: the two-node diode/load backward-Euler transient settles to a relative error at most `1/100`, the output is nondecreasing, the peak stays inside the declared supply, and every state is a certified enclosure; a planted box that is too small fails the bounded-state certificate by name. |
+| **DY4** | The feedback model runs and its step is exact: the slope-normalized quadratic loop settles inside `1/100`, is nondecreasing and inside the supply, and every closed-form backward-Euler root's interval brackets the sign change of its own quadratic, so the root it returns is the physical one; a negative discriminant is refused by name. |
+| **DY5** | The Lipschitz bound is computed, not asserted: the log route's row-sum bound is the maximum of the log-node and output-node derivatives over the certified box, the log-to-output coupling and the output decay are both positive, the feedback route's scalar derivative is certified negative on every one of 512 rational subintervals, and the Gronwall exponent `L*T` is reported; withholding the certified local term with a wide box returns a gap naming the declared envelope limit. |
+| **DY6** | The claim is bounded: each route's status is `partial` or `gap`, never `pass`, the global error is called certified only where the item certifies it (local truncation plus triangular contraction, or negative scalar derivative), the conditional path reports `certified: false`, and the gaps name the absent measured device, the unvalidated buffer pole and the absent formal global ODE bound. |
+
+**Taken.** From `device.py`: the two bindings' declared dynamic quantities and
+derived poles. From `dynamics.py`: `_adaptive_integrate` with its step-doubling
+budget and declared constants, the grid bisection of the log-node equation, the
+closed-form quadratic backward-Euler step, the two forward-invariant state
+boxes, the bounded-state certificates, `_log_lipschitz`, `_log_cross_lipschitz`,
+`_feedback_lipschitz` with its exact subdivision, the two stability
+certificates, the second-derivative truncation bounds and the global error
+envelope with its certified and conditional paths.
+
+**Named, not taken, with the reason.**
+
+| the item holds | why this tree does not take it |
+|---|---|
+| `design.solve_route` and the option ranking behind `analyze_design` | This tree selects its route and precision through `design_front` and `machine_composition`; a second selection would be a second source (D21). The runs read the binding rows directly. |
+| the delta-sigma clocked model and its `_unsupported_dynamic` fallbacks | The sampled loop's time domain is already §13's, one definition (D21); the fallback text is replaced by this layer's own refusal of a route with no declared dynamic row. |
+| the item's `device.py` device-law checks and its two other bindings' static budgets | §14 names them: this tree holds one binding's budget (§10). The dynamic layer uses the declared quantities, not the checks. |
+| measured devices, SPICE validation, buffer pole, bias-network bandwidth, saturation recovery, noise, drift and a formal global ODE bound | None is in this tree, and none is claimed: each is a named gap of the run. |
+
+**Measured, 14 December 2026.** All six marks are met. §13 named these
+continuous models as open work waiting on `device.py`'s bindings; this section
+closes that note.
+
+*DY1.* Both rows carry the item's own numbers: `V_T` is
+`device_budget.thermal_voltage(300)`, `I_in` is `1/1000` A, the log row's
+`tau_out` is `1/100000` s and the feedback row's is `1/10^8` s. `C_load` is
+refused as `the dynamic model needs the declared quantity 'C_load'`, and
+`sqrt-quadratic` is refused as `no declared dynamic row ... No transient is
+invented for a route without one`.
+
+*DY2.* At 16 samples the log route takes 246 accepted and 10 rejected steps
+over `1.1854402834e-11` to `7.457406790310325e-6` s, with the largest accepted
+normalized error inside its budget; the feedback route takes 232 and 7 over
+`3.2711968e-14` to `7.5e-8` s. A planted error law that always returns `2`
+falls to the declared floor and raises `the adaptive step fell below the
+declared floor; the local budget cannot be met`.
+
+*DY3.* The log route settles: final relative error `0.000011`, `V_out`
+`0.999988331999500` V against its own target, the output nondecreasing at the
+declared step and the peak inside the `2` V supply. The bounded-state
+certificate passes on the computed box `V_log` in `[0, 0.357184427993776786]` V
+and `V_out` in `[0, 1.000500125021717454]` V, and a planted box of `1/1000` V
+returns `gap` with `box not certified` and the boundary signs it saw.
+
+*DY4.* The feedback route settles: final relative error `0.000007`, `V_out`
+`1.414202989525500` V, nondecreasing and inside its `5` V supply, with its box
+`[0, 1.414213567331]` V certified. Every closed-form root brackets the sign
+change of its own quadratic at both endpoints, and a planted negative input
+refuses with `the backward-Euler discriminant is not positive`.
+
+*DY5.* The log row-sum bound is `3872042814.628577607700240673`, its
+log-to-output coupling `1935053.638571273906021982` and its output decay
+`100000`; the feedback loop's bound is `120000057129475608058.54...`, and its
+derivative is certified negative on all 512 rational cells. Withholding the
+certified local term and widening the box to 1 V gives a Gronwall exponent
+`29238003932111470.98`, past the declared limit of `50`, so the envelope is
+`None` and the gap names the limit.
+
+*DY6.* Both runs are `partial`, never `pass`. The two certified forms report
+`certified: true` and the fallback `certified: false`. **The global error row is
+a finding, not a pass:** the certified local term is a second-derivative bound
+taken over the whole state box, so the reported envelope is `56270575.3` V of
+state bound and `1088893937.6` V of output bound for the log route, and
+`47205251416262763698.7` V for the feedback route. Each exceeds the declared
+target of `1/1000` V by many orders, so both rows are `gap`, and the gaps name
+the absent measured device, the absent buffer pole and the absent formal global
+ODE bound. A tighter bound needs a local box per step, not a wider one.
+
+**Marks.** DY1, DY2, DY3, DY4, DY5 and DY6 met.
+`tests/test_dynamic_plan.py` holds 5 tests, `tools dynamic-plan` reads 6 of 6
+marks, and `runtime/toolbox.py` does not reach the layer. No held check ran: the
+corpus checks, the cache census, the pinned takes and the sign-off gates are the
+owner's.
+
 ## The folders, one at a time
 
 
@@ -1119,7 +1210,7 @@ it at all. Neither is a reading, and the census counts both.
 |---|---|---|
 | `applications/` | 23 markdown files | no code |
 | `artifacts/` | one PNG | no code |
-| `cent_compiler/` | 76 files: 75 Python (47,658 lines) and one HTML, the compiler; the design solver's core, the certified enclosure core, the log-domain device budget, the route layer with its typed graphs, the axiom graph with the discovery front end, the machine template with its time domain, and the reference netlist with the declared fabrication geometry are taken (§8 to §14), the other layers are named as future work | taken in §8, §9, §10, §11, §12, §13 and §14 |
+| `cent_compiler/` | 76 files: 75 Python (47,658 lines) and one HTML, the compiler; the design solver's core, the certified enclosure core, the log-domain device budget, the route layer with its typed graphs, the axiom graph with the discovery front end, the machine template with its time domain, the reference netlist with the declared fabrication geometry, and the continuous device models with their adaptive integration and Lipschitz certificates are taken (§8 to §15), the other layers are named as future work | taken in §8, §9, §10, §11, §12, §13, §14 and §15 |
 | `docs/` | 64 files: 42 top-level markdown, 12 in three subfolders, 6 JSON, 4 Python; the class map of `LEECH_ISOMORPHISM.md` is taken and its corpus figures are reproduced, 34 documents are named as not read | taken in §7 |
 | `examples/` | 90 files: 49 JSON, 23 `.cir` circuits, 17 markdown | no code |
 | `patches/` | 3 patch files and a note | unread |
@@ -1131,6 +1222,8 @@ it at all. Neither is a reading, and the census counts both.
 *Last altered 13 December 2026 (D23: the folder register -- every folder of the supplied item, with what it holds and its verdict).*
 
 *Last altered 13 December 2026 (Phase 259: §7, the folder `docs/` read by the system its documents name, the 24-bit class map of `LEECH_ISOMORPHISM.md`; the machine already holds the map in `substrate/leech2`, so the round audits the note's statement on the tree's own basis, marks X1 to X4 met, and records the corpus figures as not run).*
+
+*Last altered 14 December 2026 (Phase 269: §15, `device.py`'s dynamic bindings with `dynamics.py` taken -- the two declared rows, the step-doubling controller, the grid bisection of the log-node equation, the closed-form quadratic backward-Euler step, the two forward-invariant boxes, the row-sum Lipschitz bounds with their exact subdivision, the stability certificates and the global error envelope with its certified and conditional paths, marks DY1 to DY6 declared before the take and met, with the item's route solver and its sampled loop named; the finding is that the certified local term over the whole state box gives envelopes of `10^9` V and `10^19` V, so both global error rows are gaps and are recorded as such).*
 
 *Last altered 14 December 2026 (Phase 268: §14, `physical.py` with `fabrication.py` taken -- the reference netlist with its exact part values and decimal deck, the stage floorplan, and the declared millimetre geometry with its stackup, fixed escape/bus router, lumped parasitics, single-node junction temperature and independent design-rule check, marks PC1 to PC5 declared before the take and met, with the item's design solver, device-law checks, vendor footprints and optimiser named; the load-boundary correction is recorded in §13 as mark FL1, so a fluid load reads as `fluidics` and never as `mechanical`; and the D7/D9 float and XOR inventories were repaired to pass again).*
 

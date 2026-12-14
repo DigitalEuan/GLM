@@ -2720,6 +2720,38 @@ def _physical_plan(args: argparse.Namespace) -> int:
     return 0
 
 
+def _dynamic_plan(args: argparse.Namespace) -> int:
+    """The item's continuous device models (Phase 269): the two declared rows,
+    adaptive backward-Euler integration and the Lipschitz certificates."""
+    from fractions import Fraction
+    from .reasoning import dynamic_plan as dp
+    if args.check:
+        got = dp.check()
+        missed = [name for name, ok in got["marks"].items() if not ok]
+        print(f"dynamic plan: marks {got['met']}/{len(got['marks'])} read here "
+              f"met" + (f", missed {', '.join(missed)}" if missed else "")
+              + f"; the log route takes {got['log']['steps'][0]} accepted / "
+                f"{got['log']['steps'][1]} rejected step(s) to a relative "
+                f"error {got['log']['final_relative_error']}, and the feedback "
+                f"route {got['feedback']['steps'][0]} / "
+                f"{got['feedback']['steps'][1]} to "
+                f"{got['feedback']['final_relative_error']}; the log row-sum "
+                f"Lipschitz bound is {got['lipschitz']['log_row_sum']} and the "
+                f"certified global envelope is a "
+                f"{got['log']['global_error_status']}")
+        if args.json:
+            print(json.dumps(_plain(got), indent=1, sort_keys=True))
+        return 0 if got["met"] == len(got["marks"]) else 1
+    run = dp.run_dynamic(
+        args.route,
+        input_value=None if args.input is None else Fraction(args.input),
+        samples=args.samples)
+    print(run.render_text())
+    if args.json:
+        print(json.dumps(_plain(run.as_dict()), indent=1, sort_keys=True))
+    return 0 if run.status == "partial" else 1
+
+
 def _fabrication_plan(args: argparse.Namespace) -> int:
     """The item's declared geometry (Phase 268): land patterns, stackup, the
     escape/bus router, lumped parasitics, thermal rows and an independent DRC."""
@@ -8576,6 +8608,22 @@ def _parser() -> argparse.ArgumentParser:
     fabp.add_argument("--json", action="store_true",
                       help="also print the geometry as JSON")
     fabp.set_defaults(handler=_fabrication_plan)
+    dynp = sub.add_parser("dynamic-plan",
+                          help="the item's continuous device models: adaptive "
+                               "backward-Euler runs and the Lipschitz "
+                               "certificates")
+    dynp.add_argument("--route", default="sqrt-log",
+                      choices=("sqrt-log", "sqrt-feedback"),
+                      help="which declared dynamic row to run")
+    dynp.add_argument("--input", default=None,
+                      help="the declared input value (default: the row's own)")
+    dynp.add_argument("--samples", type=int, default=16,
+                      help="sampled steps over the declared horizon")
+    dynp.add_argument("--check", action="store_true",
+                      help="measure marks DY1 to DY6 of §15")
+    dynp.add_argument("--json", action="store_true",
+                      help="also print the run as JSON")
+    dynp.set_defaults(handler=_dynamic_plan)
     axg = sub.add_parser("axiom-graph",
                          help="the item's flattened axiom graph: typed nodes, "
                               "exact exponents, declared joins and refusals")
