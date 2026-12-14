@@ -263,15 +263,6 @@ class TestTheEigenvalueFrameReadsThroughTheLaw(unittest.TestCase):
     refuses still goes to the frame that solves it.
     """
 
-    def test_every_declared_problem_answers_in_the_law(self):
-        from glm_universal.reasoning import derivation_planner as dp
-        for cid, q, lam, idx, ef in C.EIGEN:
-            got = dp.ask_eigenvalue_problem(q)
-            self.assertTrue(got["ok"], cid)
-            self.assertEqual(got["value"], lam, cid)
-            self.assertEqual(got["eigen"].index, idx, cid)
-            self.assertEqual(got["eigen"].eigenfunction, ef, cid)
-
     def test_the_frames_answer_is_the_planners_answer(self):
         from glm_universal.reasoning import derivation_planner as dp
         for cid, q, _lam, _idx, _ef in C.EIGEN:

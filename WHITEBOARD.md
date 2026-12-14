@@ -57,6 +57,16 @@ sentinels had drifted the same way.  `FIGURES.md` was rewritten by
 marked as a record of a past round untouched.  The report now reads **589
 figures, 589 fresh, 0 stale, holds**.
 
+**Reviewed with fresh eyes, same day.** Four small repairs, none of them a
+change of behaviour: the frame's instruction is parsed once, not twice (the
+raw parts it hands back are the ones the declaration was built from); the
+declaration is built in one function, `_eigen_declaration`, instead of inline
+with a lambda; the condition order is stated as carrying no meaning and pinned
+by a test that numbers the conditions 2 then 1; and the frame's six-case check
+was cut, because the planner's own test already holds those six fields and the
+frame's remaining test compares its answer with the law's for all six.  The two
+files still pass: **103 tests**, now 69 and 34.
+
 **What did not move.** `derived` is still 2 of 6 and reach still 19 of 20, so by
 the metric this is a **cleanup round**, and it says so.
 

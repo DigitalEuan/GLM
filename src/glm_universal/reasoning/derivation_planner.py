@@ -1081,7 +1081,10 @@ def _eigenvalue_problem(by_name: Dict[str, Tuple[str, str, str, str]],
     and reads the spectrum off the zeros of the determinant, so the typed
     planner and the frame of ``runtime/derivation_two_frames`` solve one
     problem from one definition (D21).  The conditions are read in the order
-    they are declared, which is the frame's own order.
+    they are declared, which is the frame's own order.  That order carries no
+    meaning: the program groups the conditions by end point and compares the
+    two periods, so a declaration that numbers them 2 then 1 answers the same,
+    and a test holds that.
 
     The program's own refusal is the law's: one condition is
     ``UNDERDETERMINED``, a condition mixing ``y`` and ``y'`` at one end is
@@ -1123,27 +1126,38 @@ def _eigen_parts(text: str) -> Optional[List[str]]:
     return parts or None
 
 
+def _eigen_declaration(parts: Sequence[str]) -> str:
+    """The declaration of an equation and its conditions, from the frame's parts.
+
+    *y(x): d2(y)/dx2 + lambda*y = 0; y(0) = 0* becomes ``equation=d2(y)/dx2+
+    lambda*y=0 equation; condition 1=y(0)=0 condition at what are the
+    eigenvalues and eigenfunctions?``.  The whitespace is removed because the
+    program removes it itself, so the declared value and the frame's text are
+    one equation (D21).
+    """
+    def squash(part: str) -> str:
+        return "".join(part.split())
+
+    premises = [f"equation={squash(parts[0])} equation"]
+    premises += [f"condition {axis}={squash(part)} condition"
+                 for axis, part in enumerate(parts[1:], start=1)]
+    return "; ".join(premises) + \
+        " at what are the eigenvalues and eigenfunctions?"
+
+
 def eigen_task(text: str) -> Optional[Task]:
     """The frame's eigenvalue instruction read as this planner's task.
 
     *solve eigenvalue problem for y(x): d2(y)/dx2 + lambda*y = 0; y(0) = 0;
     y(L) = 0* becomes ``equation=d2(y)/dx2+lambda*y=0 equation; condition 1=y(0)=0
     condition; condition 2=y(L)=0 condition at what are the eigenvalues and
-    eigenfunctions?``.  The whitespace is removed because the program removes it
-    itself, so the declared value and the frame's text are the same equation.
+    eigenfunctions?``.
 
     Raises :class:`ValueError` when a condition cannot be declared, so the
     caller shows one refusal and parses nothing again.
     """
     parts = _eigen_parts(text)
-    if parts is None:
-        return None
-    squash = lambda part: "".join(part.split())
-    premises = [f"equation={squash(parts[0])} equation"]
-    premises += [f"condition {axis}={squash(part)} condition"
-                 for axis, part in enumerate(parts[1:], start=1)]
-    return parse_declared("; ".join(premises) +
-                          " at what are the eigenvalues and eigenfunctions?")
+    return None if parts is None else parse_declared(_eigen_declaration(parts))
 
 
 def ask_eigenvalue_problem(text: str) -> Optional[Dict[str, object]]:
@@ -1163,14 +1177,15 @@ def ask_eigenvalue_problem(text: str) -> Optional[Dict[str, object]]:
     caller that must rebuild the column-3 script and its column 1 parses
     nothing itself.
     """
+    parts = _eigen_parts(text)
+    if parts is None:
+        return None
     try:
-        task = eigen_task(text)
+        task = parse_declared(_eigen_declaration(parts))
     except ValueError as error:
         return _refusal("declaration", f"refused: {error}", "", DECLARED_PLAN)
-    if task is None:
-        return None
     got = dict(plan_task(task))
-    got["parts"] = _eigen_parts(text)
+    got["parts"] = parts
     return got
 
 

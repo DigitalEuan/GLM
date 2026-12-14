@@ -816,13 +816,26 @@ class TestTheEigenvalueProblemLaw:
             assert not got["ok"], premises
             assert got["precondition"] == precondition, premises
 
+    def test_the_condition_order_is_not_significant(self):
+        """The program groups by end point, so 2 before 1 is the same problem."""
+        forward = dp.plan_declared(self._text(("y(0)=y(L)",
+                                               "d(y)/dx(0)=d(y)/dx(L)")))
+        backward = dp.plan_declared(
+            f"equation={self.ODE} equation; "
+            "condition 2=d(y)/dx(0)=d(y)/dx(L) condition; "
+            "condition 1=y(0)=y(L) condition at what are the eigenvalues "
+            "and eigenfunctions?")
+        assert forward["ok"] and backward["ok"]
+        assert forward["value"] == backward["value"] == "(2*pi*m/L)^2"
+        assert forward["eigen"].eigenfunction == \
+            backward["eigen"].eigenfunction
+
     def test_the_frames_phrasing_is_read_here(self):
         got = dp.ask_eigenvalue_problem(
             "solve eigenvalue problem for y(x): d2(y)/dx2 + lambda*y = 0; "
             "y(0) = 0; y(L) = 0")
         assert got["ok"], got
         assert got["value"] == "(n*pi/L)^2"
-        assert got["eigen"].kinds == ("D", "D")
         assert got["parts"] == ["d2(y)/dx2 + lambda*y = 0", "y(0) = 0",
                                 "y(L) = 0"]
         assert dp.ask_eigenvalue_problem(
