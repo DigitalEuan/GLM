@@ -1,10 +1,13 @@
 # The `glm_patch` folder — a review before adoption
 
-*Created 14 December 2026. Last altered 14 December 2026: step 1 of §5 is
-placed -- directive D24, the three aim documents at the repository root, the
-instrument at `reasoning/derive_dashboard.py` with an exact share, and
-`tests/test_derive_dashboard.py`. Repairs 1 to 5 of §3 are made. It moves
-neither `derive` nor `reach`, so the round is recorded as a **cleanup round**.*
+*Created 14 December 2026. Last altered 14 December 2026: step 2 of §5 is
+placed as well -- `reasoning/derive_tasks.py` puts the planner's thirty tasks
+under the rule of step 2, one record apiece, and the count is 6 of 30 as
+values and 24 of 24 refusals held, none refused. Step 1 is placed too:
+directive D24, the three aim documents at the repository root, the instrument
+at `reasoning/derive_dashboard.py` with an exact share, and
+`tests/test_derive_dashboard.py`. Repairs 1 to 5 of §3 are made. Neither round
+moves `derive` or `reach`, so both are recorded as **cleanup rounds**.*
 
 A review of
 [`source_material/ToDo/glm_patch`](../source_material/ToDo/glm_patch), brought
@@ -124,8 +127,10 @@ If the owner agrees, the order I would take:
    row with a real instrument, add `tests/test_derive_dashboard.py`, stamp the
    documents. Gate: `tools directives` reads 24 of 24, the dashboard prints, the
    test holds the figures.
-2. **The ledger rule, then the front door.** (Step 1 is done; steps 2 and 3
-   are open.) Write the counting rule first — a
+2. **The ledger rule, then the front door.** (Step 1 is done. Step 2 is
+   placed: `reasoning/derive_rule.py`, then `reasoning/derive_tasks.py` for the
+   planner's thirty tasks. Step 3, the front door, is open.) Write the counting
+   rule first — a
    `derive` is a result a fresh interpreter re-derives, and nothing else — and
    only then fold the facade's results into the ledger. Gate: `confident-wrong`
    0, and each counted `derive` carries its re-derivation.

@@ -211,7 +211,7 @@ if this file and the module disagree.
 | D20 | Generate-don't-store: a stored file may be read at runtime only if a regenerator for it is registered, and the regenerator's output matches the stored digest. | `glm_universal.reasoning.generate_not_store`, `tests/test_directives_new.py` |
 | D21 | Every fundamental constant, shared path and pinned value is defined once, in `glm_universal.constants`, and imported from there. | `glm_universal.constants`, `tests/test_constants.py` |
 | D23 | An item is read folder by folder: a round names the most developed system in one folder, runs it here, and makes it work with the GLM or sets it aside with evidence; the item's study carries a register of every folder and its verdict. | `tests/test_item_depth.py` |
-| D24 | Build toward the derive faculty: one stated aim scores every round by whether it moved derivation, reach, or neither, and says so. | `glm_universal.reasoning.derive_dashboard`, `glm_universal.reasoning.derive_rule`, `tests/test_derive_dashboard.py`, `tests/test_derive_rule.py`, `studies/GLM_PATCH_REVIEW.md` |
+| D24 | Build toward the derive faculty: one stated aim scores every round by whether it moved derivation, reach, or neither, and says so. | `glm_universal.reasoning.derive_dashboard`, `glm_universal.reasoning.derive_rule`, `glm_universal.reasoning.derive_tasks`, `tests/test_derive_dashboard.py`, `tests/test_derive_rule.py`, `tests/test_derive_tasks.py`, `studies/GLM_PATCH_REVIEW.md` |
 | D22 | New material enters through `source_material/ToDo/` and is absorbed only through the intake gates: a study pair in step, tests passing against the current code, Lean written, Lean verified by the owner's passing build record (the named files and everything they import), a measured gain accepted against the study's declared criterion; code waits in the item's `staged/` until then, or, by the owner's decision, is installed marked provisional; the item is filed in `source_material/done/`. | `glm_universal.intake`, `tests/test_intake.py`, `source_material/README.md` |
 
 ---
@@ -785,6 +785,20 @@ fresh interpreter re-derives a result and every claim matches, as
 "engine present" would make two numbers agree by construction and stop the
 ledger measuring anything.
 
+**The planner's thirty tasks are held the same way.**
+:mod:`glm_universal.reasoning.derive_tasks` makes one record for each of the
+thirty tasks `reasoning.derivation_tasks` declared on 9 December 2026, so the
+planner's own marks are not the check on the planner. A solvable task claims a
+value -- the planner's own answer, and the record refuses to build when that is
+not the task's answer key -- and a fresh interpreter re-derives it from the
+task's premises. A control claims a refusal: that one named precondition fails
+first. The rule gives three verdicts -- ``derived`` counts, ``held`` is a
+refusal the rule could check, ``refused`` is a record it would not accept --
+and only the first enters the ledger. The count on 14 December 2026 was six of
+thirty as values and twenty-four of twenty-four refusals held, no record
+refused; `tests/test_derive_tasks.py` holds it, and the dashboard prints it
+beside the census.
+
 **Why the rule exists.** The tree holds 251 studies and 23 earlier directives,
 and before this one no single sentence said what a round is for. Work could tidy
 up without moving the one faculty that matters, and no instrument said whether it
@@ -794,6 +808,9 @@ had. The aim is one sentence, and this directive is the loop that serves it.
 figures -- the three ledger classes, the exact share, the five census engines,
 the probe read the way `blockers` counts it, and the report's own text. A figure
 that moves is a change in the machine, so the test names each one.
+
+*Last altered 14 December 2026 (D24: the planner's thirty tasks are held by the
+same rule, one record apiece, and only a re-derived value counts).*
 
 *Last altered 14 December 2026 (D24: one aim, one instrument, and a round scored
 by what it moved; placed from `source_material/ToDo/glm_patch` by the review in

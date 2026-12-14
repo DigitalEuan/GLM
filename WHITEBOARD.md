@@ -1,5 +1,38 @@
 # Whiteboard — the round in progress
 
+## No round in flight — the planner's thirty tasks under the derive rule (14 December 2026, Phase 272) — **a cleanup round**
+
+**The line.** The next move from Phase 271: before the planner's 6 of 6 can
+enter the ledger, each of its 30 tasks needs a record that a fresh interpreter
+re-derives.
+
+**What landed.** `reasoning/derive_tasks.py` makes one record per task. A
+solvable task claims a value -- the planner's own answer, and the record
+refuses to build when that is not the task's answer key -- and a fresh
+interpreter re-derives it from the task's premises with `Fraction` arithmetic.
+A control claims a refusal: that one named precondition fails first, and a
+fresh interpreter re-derives which one from the same premises. `derive_rule`
+now holds refusal claims too, and `tally()` counts the three verdicts:
+`derived`, `held`, `refused`.
+
+**The figures.** 6 of 30 re-derived as values, 24 of 24 refusals held, 0
+refused. The dashboard prints the line beside its census, and `tools brief`
+prints it under AIM.
+
+**It can fail.** A changed premise on S1 is refused with both values named (5
+and 6); a control that names another precondition is refused; a hole filled in
+gives a value, so the refusal record is refused. Seven tests in
+`tests/test_derive_tasks.py` hold this, and the four files touched pass: 49
+passed.
+
+**Does it move the aim?** No. The ledger's `derived` stays 2. The six answers
+were the planner's and the tree already held them; what moved is that
+something other than the planner now checks them. This round is a **cleanup
+round**, and this is the record saying so. No held check ran.
+
+**Next.** Step 3 of the review: the `derive` front door, with the facade's
+results folded into the ledger only after this rule passes them.
+
 ## No round in flight — the derive rule, and the aim in the brief (14 December 2026, Phase 271)
 
 **The line.** Step 2 of `studies/GLM_PATCH_REVIEW.md`: a derive counts only

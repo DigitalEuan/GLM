@@ -15,6 +15,10 @@ here, one module above the core, next to :mod:`glm_universal.figures`.
     PYTHONPATH=src python3 -m glm_universal.tools directives
     PYTHONPATH=src python3 -m glm_universal.tools signoff
 
+*Last altered 14 December 2026 (Phase 272: ``brief`` prints the planner's
+thirty tasks under the derive rule -- 6 of 30 re-derived as values, 24
+refusals held, 0 refused).*
+
 *Last altered 14 December 2026 (Phase 268: `physical-plan` and
 `fabrication-plan` -- the item's reference netlist, floorplan and declared
 millimetre geometry; and the three `float(...)` displays below are now the
@@ -9580,7 +9584,7 @@ def _aim_state() -> dict:
 
 
 def _aim_text(aim: dict) -> str:
-    """The aim's figures as four lines under the brief."""
+    """The aim's figures as five lines under the brief."""
     if aim.get("error"):
         return (f"\nAIM (D24)\n  the instrument could not be read: "
                 f"{aim['error']}")
@@ -9590,6 +9594,14 @@ def _aim_text(aim: dict) -> str:
     planner = census.get("derivation_planner (tool derivation)", "")
     reach = aim.get("probe") or {}
     rule = aim["rule"]
+    tasks = aim.get("tasks") or {}
+    tasks_line = ("  tasks         the rule could not run: "
+                  f"{tasks['error']}"
+                  if tasks.get("error") else
+                  f"  tasks         {tasks.get('derived')} of "
+                  f"{tasks.get('of')} re-derived as values; "
+                  f"{tasks.get('held')} refusals held; "
+                  f"{tasks.get('refused')} refused")
     lines = ["", "AIM (D24)  grow derive, widen reach, never confident-wrong",
              f"  ledger        table {ledger['table']}, addressed "
              f"{ledger['addressed']}, DERIVED {ledger['derived']}; share "
@@ -9601,7 +9613,8 @@ def _aim_text(aim: dict) -> str:
              f"{reach.get('wrong')} wrong / {reach.get('refused')} refused of "
              f"20; {reach.get('paraphrase_same')} kept the verdict",
              f"  re-derived    {rule['derived']} of {rule['of']} by a fresh "
-             f"interpreter -- the only class that counts"]
+             f"interpreter -- the only class that counts",
+             tasks_line]
     return "\n".join(lines)
 
 

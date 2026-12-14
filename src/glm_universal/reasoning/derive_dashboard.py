@@ -25,6 +25,11 @@ this path.
 What it is not: not a measure of whether the aim is reached, and not a way to
 raise the ledger.  A ``derive`` counts when a fresh interpreter re-derives it
 (`AIM.md`, guardrail 3), never because a census names an engine.
+
+*Last altered 14 December 2026 (Phase 272: the planner's thirty tasks are
+re-derived one record apiece by `reasoning.derive_tasks`, and the count is
+printed beside the census -- six as values, the twenty-four controls held as
+refusals).*
 """
 
 from __future__ import annotations
@@ -39,8 +44,8 @@ from .blockers import DATA_PATH, faculty_ledger
 from .exact_forms import decimal
 
 __all__ = [
-    "TARGETS", "declare_ledger", "share", "census", "probe", "figures",
-    "report", "main",
+    "TARGETS", "declare_ledger", "share", "census", "probe", "task_figure",
+    "figures", "report", "main",
 ]
 
 #: The aim's gates, as `AIM.md` states them.  They are targets, not figures.
@@ -140,6 +145,19 @@ def probe() -> Optional[Dict[str, object]]:
             "derived_count_cached": figures.get("faculty.derived_count")}
 
 
+def task_figure() -> Dict[str, object]:
+    """The planner's thirty tasks, each re-derived by a fresh interpreter.
+
+    A failure is reported with its class, never hidden and never counted: a
+    task left unchecked is not a task that passed.
+    """
+    try:
+        from . import derive_tasks
+        return dict(derive_tasks.tally())
+    except Exception as exc:  # pragma: no cover - a broken rule is named
+        return {"error": f"{exc.__class__.__name__}: {exc}"}
+
+
 def figures() -> Dict[str, object]:
     """Every figure the report prints, as exact values and exact strings."""
     from . import derive_rule
@@ -153,6 +171,9 @@ def figures() -> Dict[str, object]:
         #  The only count that may enter the ledger: results a fresh
         #  interpreter re-derives (directive D24's rule).
         "rule": derive_rule.count(),
+        #  The planner's own thirty tasks under the same rule: six values,
+        #  twenty-four refusals held, none refused.
+        "tasks": task_figure(),
         "targets": dict(TARGETS),
     }
 
@@ -202,6 +223,15 @@ def report(do_eval: bool = False, do_deep: bool = False) -> str:
     out.append(_line("re-derived by a fresh interpreter",
                      f"{rule['derived']} of {rule['of']}",
                      "the only class that may enter the ledger"))
+    tasks = got["tasks"]
+    if tasks.get("error"):
+        out.append(_line("planner tasks re-derived",
+                         f"could not run: {tasks['error']}"))
+    else:
+        out.append(_line("planner tasks re-derived",
+                         f"{tasks['derived']} of {tasks['of']} as values; "
+                         f"{tasks['held']} refusals held; "
+                         f"{tasks['refused']} refused"))
 
     if do_deep:
         out.extend(("", "   --deep: the canonical chain, run from the command line",

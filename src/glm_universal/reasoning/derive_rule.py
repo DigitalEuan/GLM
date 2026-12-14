@@ -2,7 +2,11 @@
 `derive`: a fresh interpreter re-derives it, and every claim matches.
 
 *Created 14 December 2026 (Phase 271, step 2 of `studies/GLM_PATCH_REVIEW.md`,
-directive D24).*
+directive D24). Last altered 14 December 2026 (Phase 272: a record may also
+claim a **refusal** -- that one precondition fails first, and no value is
+available; :func:`tally` counts the three verdicts, and
+:mod:`reasoning.derive_tasks` puts the planner's own thirty tasks under the
+rule).*
 
 What it is
 ----------
@@ -18,6 +22,13 @@ as ``derived`` only when the re-derivation matches to the last digit.  A
 record whose re-derivation differs, whose script fails, or that carries no
 script at all is ``refused``, with the reason named.  :func:`count` returns the
 two numbers, derived and total, and nothing else is counted.
+
+A record with no value may claim a **refusal** instead: that a named
+precondition fails first, so the premises give no value.  Its script prints
+``{"value": null, "precondition": "<name>"}``, and the record is ``held`` only
+when the fresh interpreter names the same precondition.  A held refusal is not
+a ``derive`` and never enters the ledger; it is counted so a round can say how
+many of its controls the rule could check.
 
 What it is not
 --------------
@@ -64,15 +75,21 @@ class Derivation:
 
     id: str
     claim: str
-    value: Fraction
+    value: Optional[Fraction]
     premises: Mapping[str, str]
     produced_by: str
     rederive: str = ""
+    #: The precondition a refusal claim names; empty for a value claim.
+    refuses: str = ""
 
     def __post_init__(self) -> None:
         if not self.id:
             raise RuleError("a derivation needs an id")
-        if not isinstance(self.value, Fraction):
+        if self.refuses:
+            if self.value is not None:
+                raise RuleError(f"derivation {self.id!r} claims a refusal and a "
+                                f"value, and it can claim only one")
+        elif not isinstance(self.value, Fraction):
             raise RuleError(f"derivation {self.id!r}: the value must be an "
                             f"exact Fraction, not {self.value!r}")
         if not self.produced_by:
@@ -85,9 +102,11 @@ class Result:
 
     id: str
     status: str
-    value: Fraction
+    value: Optional[Fraction]
     rederived: Optional[Fraction]
     detail: str
+    #: The precondition a held refusal named; empty for a value claim.
+    precondition: str = ""
 
     @property
     def counts(self) -> bool:
@@ -95,11 +114,14 @@ class Result:
 
     def as_dict(self) -> Dict[str, Any]:
         return {"id": self.id, "status": self.status,
-                "value": f"{self.value.numerator}/{self.value.denominator}",
-                "value_text": decimal(self.value, 15),
+                "value": (None if self.value is None else
+                          f"{self.value.numerator}/{self.value.denominator}"),
+                "value_text": (None if self.value is None else
+                               decimal(self.value, 15)),
                 "rederived": (None if self.rederived is None else
                               f"{self.rederived.numerator}/"
                               f"{self.rederived.denominator}"),
+                "precondition": self.precondition,
                 "counts": self.counts, "detail": self.detail}
 
 
@@ -117,6 +139,17 @@ def _script(body: str) -> str:
     return (_PREAMBLE + body + "\n"
             + "print(json.dumps({'value': f'{value.numerator}/"
               "{value.denominator}'}))\n")
+
+
+def _refusal_script(body: str) -> str:
+    """A refusal script: the preamble, the body, and the precondition printed.
+
+    The body sets ``precondition``; the script prints no value at all, so a
+    refusal record cannot pass for a value record by accident.
+    """
+    return (_PREAMBLE + body + "\n"
+            + "print(json.dumps({'value': None, "
+              "'precondition': precondition}))\n")
 
 
 #: The declared derivations.  Each value is one this tree already produced, and
@@ -165,11 +198,11 @@ DECLARED: Tuple[Derivation, ...] = (
 
 
 def verify(row: Derivation) -> Result:
-    """Run one re-derivation in a fresh interpreter and compare the values."""
+    """Run one re-derivation in a fresh interpreter and compare the claim."""
     if not row.rederive.strip():
         return Result(row.id, "refused", row.value, None,
                       "no re-derivation script: a value with no independent "
-                      "re-derivation is not a derive")
+                      "re-derivation is not a derive", row.refuses)
     with tempfile.TemporaryDirectory() as workdir:
         try:
             done = subprocess.run(
@@ -180,13 +213,34 @@ def verify(row: Derivation) -> Result:
         except (OSError, subprocess.TimeoutExpired) as exc:
             return Result(row.id, "refused", row.value, None,
                           f"the fresh interpreter did not finish: "
-                          f"{exc.__class__.__name__}")
+                          f"{exc.__class__.__name__}", row.refuses)
     if done.returncode != 0:
         first = (done.stderr.strip().splitlines() or ["no message"])[-1]
         return Result(row.id, "refused", row.value, None,
-                      f"the re-derivation failed: {first}")
+                      f"the re-derivation failed: {first}", row.refuses)
     try:
-        rederived = Fraction(json.loads(done.stdout)["value"])
+        payload = json.loads(done.stdout)
+    except json.JSONDecodeError as exc:
+        return Result(row.id, "refused", row.value, None,
+                      f"the re-derivation printed no exact value: "
+                      f"{exc.__class__.__name__}", row.refuses)
+    if row.refuses:
+        if not isinstance(payload, dict) or payload.get("value") is not None:
+            return Result(row.id, "refused", None, None,
+                          "the re-derivation claimed a value, and the record "
+                          "claims a refusal", row.refuses)
+        said = str(payload.get("precondition") or "")
+        if said != row.refuses:
+            return Result(row.id, "refused", None, None,
+                          f"the re-derivation names {said or 'no precondition'} "
+                          f"first, and the record names {row.refuses}",
+                          row.refuses)
+        return Result(row.id, "held", None, None,
+                      f"a fresh interpreter re-derived the refusal: the "
+                      f"{row.refuses} precondition fails first, from the "
+                      f"declared premises alone", row.refuses)
+    try:
+        rederived = Fraction(payload["value"])
     except (ValueError, KeyError, TypeError, ZeroDivisionError) as exc:
         return Result(row.id, "refused", row.value, None,
                       f"the re-derivation printed no exact value: "
@@ -207,11 +261,24 @@ def ledger(rows: Optional[Sequence[Derivation]] = None) -> Tuple[Result, ...]:
     return tuple(verify(row) for row in (DECLARED if rows is None else rows))
 
 
+def tally(rows: Optional[Sequence[Derivation]] = None) -> Dict[str, int]:
+    """The three verdicts, and how many records were declared.
+
+    ``derived`` is the only count that may enter the ledger.  ``held`` is a
+    refusal the rule could check, and ``refused`` is a record the rule would
+    not accept; both are reported, and neither is added to ``derived``.
+    """
+    checked = ledger(rows)
+    return {"derived": sum(1 for item in checked if item.status == "derived"),
+            "held": sum(1 for item in checked if item.status == "held"),
+            "refused": sum(1 for item in checked if item.status == "refused"),
+            "of": len(checked)}
+
+
 def count(rows: Optional[Sequence[Derivation]] = None) -> Dict[str, int]:
     """How many results are re-derived, and how many were declared."""
-    checked = ledger(rows)
-    return {"derived": sum(1 for item in checked if item.counts),
-            "of": len(checked)}
+    got = tally(rows)
+    return {"derived": got["derived"], "of": got["of"]}
 
 
 def report(rows: Optional[Sequence[Derivation]] = None) -> str:

@@ -2,6 +2,9 @@
 
 *Created 14 December 2026 (Phase 270, directive D24).*
 
+*Last altered 14 December 2026 (Phase 272: the planner's thirty tasks are
+counted under the same rule).*
+
 The figures below are this tree's figures on the day the instrument was placed.
 A change in any of them is a change in the machine, so the test names each one
 rather than comparing a printed block.
@@ -65,6 +68,7 @@ def test_the_report_prints_the_figures_and_writes_nothing():
     assert "2/6 (33.33%)" in text
     assert "DERIVED (works it out)" in text
     assert "3 of 3" in text
+    assert "6 of 30 as values; 24 refusals held; 0 refused" in text
     assert "3. Language reach" in text
     assert "probe correct" in text and "2 / 20" in text
     assert "cleanup round" in text
@@ -76,3 +80,5 @@ def test_the_json_form_is_the_same_figures():
     assert got["share"]["percent"] == "33.33"
     assert got["targets"]["confident_wrong"] == "0, always"
     assert got["rule"] == {"derived": 3, "of": 3}
+    assert got["tasks"] == {"derived": 6, "held": 24, "refused": 0,
+                           "of": 30}
