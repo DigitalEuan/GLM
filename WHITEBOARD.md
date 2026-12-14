@@ -1,6 +1,70 @@
 # Whiteboard — the round in progress
 
-## No round in flight — the transmission frame reads through the law too (14 December 2026, Phase 283) — **a cleanup round by the metric**
+## No round in flight — the FFT frame reads through the law too (14 December 2026, Phase 284) — **a cleanup round by the metric**
+
+**The line.** Move `BUILD_ORDER.md` #4's next `runtime/derivation_*` operation
+-- the two radix-2 FFTs -- into the typed planner through the same one-reader
+pattern as the code, entropy, eigenvalue and transmission operations, and
+declare its benchmark before measuring it.
+
+**One reader.** `derive decimation-in-frequency fft for N = 8` (and the
+`-time` form) is now the planner's **fft** law. `reasoning.derivation_planner
+.ask_fft` writes the words as a declaration (`size=8 -; direction=dif
+direction`) and runs `plan_task`; `reasoning.fft_derivation.derive_fft` builds
+the stages, the butterflies with their twiddle exponents and the order the
+transform leaves its slots in, so the frame and the declared path derive one
+transform by one definition (D21).  The frame (`fft_reading`) parses nothing: it
+prints the law's answer and rebuilds its column-3 script from the record that
+comes back.
+
+| declared question | answer |
+|---|---|
+| N = 8, decimation in frequency | X[2r] = sum (x[n] + x[n + N/2])*W_{N/2}^(r*n); X[2r+1] = …; 3 stages of 4 butterflies (12 in all); 5 multiplications by a twiddle other than W^0; inputs natural, outputs bit-reversed [0, 4, 2, 6, 1, 5, 3, 7] |
+| N = 8, decimation in time | X[k] = G[k] + W_N^k*H[k], X[k + N/2] = G[k] - W_N^k*H[k]; 3 stages of 4 butterflies (12 in all); inputs bit-reversed [0, 4, 2, 6, 1, 5, 3, 7], outputs natural |
+| N = 16, decimation in frequency | 4 stages of 8 butterflies (32 in all); 17 multiplications by a twiddle other than W^0 |
+| N = 2, decimation in frequency | 1 stage of 1 butterfly (1 in all); 0 multiplications by a twiddle other than W^0 |
+| N = 6 | refused `NOT_POWER_OF_TWO`: the radix-2 split needs N/2 at every stage |
+| direction `dft` | refused: a direction is dif or dit |
+
+The first four are the program's own declared cases; the last two are refusals,
+the first the program's and the second the law's own.
+
+**The gate, written before the law was measured** (D13),
+`tests/test_derivation_planner.py::TestTheFFTLaw` and
+`tests/test_derivation_two.py::TestTheFFTFrameReadsThroughTheLaw`: the program's
+own four transforms give its own stages, butterflies, twiddle count and orders
+through the law -- **4 of 4, 0 wrong**; its own `NOT_POWER_OF_TWO` refusal is
+the law's; four controls are refused at their own precondition (no size at the
+law, a hole at the data, a size in metres at the unit, an unknown size at the
+unknowns); the frame's answer is exactly the law's; and a patched `ask_fft` is
+what answers, which shows the frame has no reader of its own.  Seen: **121
+passed** in the two files, `other_marks` **13 of 13** unchanged.
+
+**What did not move.** `derived` is still 2 of 6 and reach still 19 of 20, so by
+the metric this is a **cleanup round**, and it says so.
+
+**Not run.** No corpus check, cache census, pinned take or sign-off gate: they
+are held (`AGENTS.md` §0).  Lean is not installed.  No scored set was re-taken.
+
+**Next.** #4's last operation is the rate posterior; after that the
+layer-escalation instrument and the Lean-backed certificates.  The two ledger
+figures do not move by adding laws -- see the note below.
+
+**How the two aim figures move.** `derived` is the class of the six measured
+results in `blockers.faculty_ledger` -- 1 table, 3 addressed, 2 derived -- and
+a law of the planner is not one of them, so this round cannot move it.  It
+moves by a **new measured result that no register holds and a fresh interpreter
+re-derives** (`derive_rule.verify`), or by a result whose re-measurement shows it
+is now computed rather than read.  Reach is 19 of 20 with one refusal
+(`why is the sky blue?`), which the probe's own reading calls a lost point and
+not a failure of the refusal contract, so 19/20 is the ceiling for that declared
+set: it widens by adding questions the machine answers now, not by softening the
+mark.  Twelve of the nineteen answers are recall and seven are derived, which is
+the honest split to quote.
+
+---
+
+## Stood — the transmission frame reads through the law too (14 December 2026, Phase 283) — **a cleanup round by the metric**
 
 **The line.** Move `BUILD_ORDER.md` #4's next `runtime/derivation_*` operation
 -- the transmission coefficient -- into the typed planner through the same

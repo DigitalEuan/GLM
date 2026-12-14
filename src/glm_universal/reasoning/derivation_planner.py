@@ -22,6 +22,12 @@ No float is built anywhere: premises are read as :class:`fractions.Fraction`,
 the arithmetic is Fraction arithmetic, and the answer is rendered by
 :func:`exact_forms.decimal` or as a fraction (D7, D21).
 
+*Last altered 14 December 2026 (Phase 284, `BUILD_ORDER.md` #4: the
+``derive decimation-in-frequency fft for N = ...`` program of
+``runtime/derivation_two_frames`` is a law here too -- :func:`ask_fft` reads the
+frame's own phrasing and runs :func:`plan_task`, so the frame keeps no reader of
+its own).*
+
 *Last altered 14 December 2026 (Phase 283, `BUILD_ORDER.md` #4: the
 ``derive transmission coefficient for V(x) = ...`` program of
 ``runtime/derivation_two_frames`` is a law here too --
@@ -90,6 +96,7 @@ from fractions import Fraction
 from typing import Dict, List, Optional, Sequence, Tuple
 
 from . import maxent as ME
+from . import fft_derivation as FD
 from . import spectral as SP
 from .coding_theory import (CodingError, canonical_prefix_code, decide_words,
                             kraft_sum, parse_code)
@@ -122,6 +129,10 @@ __all__ = [
     "TRANSMISSION_ASK",
     "transmission_task",
     "ask_transmission",
+    "FFT_DIF_ASK",
+    "FFT_DIT_ASK",
+    "fft_task",
+    "ask_fft",
     "declared_report",
     "plan_task",
     "run_all",
@@ -140,7 +151,7 @@ PRECONDITIONS: Tuple[str, ...] = ("law", "data", "unit", "unknowns")
 #: whose values are symbols (``mu``, ``sigma^2``) and intervals, not numbers.
 SYMBOL_UNITS: Tuple[str, ...] = ("formula", "element", "codeword", "support",
                                  "constraint", "equation", "condition",
-                                 "potential", "relation")
+                                 "potential", "relation", "direction")
 
 #: The steps a declared derivation runs: the four checks in their declared
 #: order, then the value.  A declared task carries no hand-written step list,
@@ -230,6 +241,14 @@ LAWS: Dict[str, Law] = {
         "T = the transmitted flux over the incident flux from the matching "
         "conditions at x = 0, and R + T = 1",
         ("a potential", "an energy relation")),
+    #  A sixth program moved into the graph (Phase 284): the radix-2 FFT, whose
+    #  law is the split of the sum into even and odd halves, applied log2(N)
+    #  times.
+    "fft": Law(
+        "fft",
+        "the radix-2 split writes the transform as log2(N) stages of N/2 "
+        "butterflies, each one a twiddle multiply",
+        ("a size", "a direction")),
 }
 
 #: The element names the fraction law knows, as symbols.
@@ -303,6 +322,8 @@ def _asked_law(question: str) -> Optional[str]:
         return "eigenvalue problem"
     if "transmission coefficient" in text:
         return "transmission"
+    if "fft" in text:
+        return "fft"
     if "prefix code" in text:
         return "prefix code"
     if "molar mass" in text:
@@ -638,6 +659,9 @@ def plan_task(task: Task) -> Dict[str, object]:
     if asked == "transmission" and "potential" not in by_name:
         return _refusal("law", f"refused: {law.says} needs a potential, and "
                         "none is declared", "no potential", plan)
+    if asked == "fft" and "size" not in by_name:
+        return _refusal("law", f"refused: {law.says} needs a size, and none "
+                        "is declared", "no size", plan)
 
     #  -- 2. the data ------------------------------------------------------
     for name, value, unit, _source in premises:
@@ -674,6 +698,8 @@ def plan_task(task: Task) -> Dict[str, object]:
         return _eigenvalue_problem(by_name, plan)
     if asked == "transmission":
         return _transmission(by_name, plan)
+    if asked == "fft":
+        return _fft(by_name, plan)
     try:
         computed = _compute(asked, by_name, task.question)
     except LawRefusal as refusal:              # a law whose divisor is 0
@@ -785,6 +811,16 @@ def _unit_check(asked: str,
             if unit not in ("constraint", "?"):
                 return unit, (f"a constraint is written in the unit constraint, "
                               f"and {unit} is not one")
+    if asked == "fft":
+        if "size" in by_name and unit_of("size") not in ("-", "?"):
+            return unit_of("size"), (
+                f"a size is a count in no unit, and {unit_of('size')} is not "
+                "a count")
+        if "direction" in by_name and unit_of("direction") not in \
+                ("direction", "?"):
+            return unit_of("direction"), (
+                f"a direction is written in the unit direction, and "
+                f"{unit_of('direction')} is not one")
     if asked == "transmission":
         if "potential" in by_name and unit_of("potential") not in \
                 ("potential", "?"):
@@ -1343,6 +1379,121 @@ def ask_transmission(text: str) -> Optional[Dict[str, object]]:
         return None
     try:
         task = parse_declared(_transmission_declaration(parts))
+    except ValueError as error:
+        return _refusal("declaration", f"refused: {error}", "", DECLARED_PLAN)
+    return dict(plan_task(task))
+
+
+def _fft(by_name: Dict[str, Tuple[str, str, str, str]],
+         plan: Sequence[str]) -> Dict[str, object]:
+    """The radix-2 transform, by the program's own law.
+
+    :func:`reasoning.fft_derivation.derive_fft` builds the stages, the
+    butterflies with their twiddle exponents and the order the transform leaves
+    its slots in, so the typed planner and the frame of
+    ``runtime/derivation_two_frames`` derive one transform from one definition
+    (D21).  The direction defaults to ``dif`` when none is declared.
+
+    The program's own refusal is the law's: a size that is not a power of two
+    is ``NOT_POWER_OF_TWO``, and a direction that is neither ``dif`` nor ``dit``
+    is refused here, in the law's own words.  The program's record comes back on
+    ``"fft"``, so a caller that must rebuild the column-3 script parses nothing
+    itself.
+    """
+    size = _value(by_name["size"][1])
+    if size is None or size.denominator != 1:
+        return _refusal("law", "refused: a size is a whole number, and "
+                        f"{by_name['size'][1]} is not one", "not a whole "
+                        "number", plan)
+    kind = by_name["direction"][1].lower() if "direction" in by_name else "dif"
+    if kind not in ("dif", "dit"):
+        return _refusal("law", f"refused: a direction is dif or dit, and "
+                        f"{kind} is not one", kind, plan)
+    try:
+        f = FD.derive_fft(int(size), kind)
+    except FD.FFTError as refusal:
+        return _refusal("law", f"refused: {refusal.why}", refusal.code, plan)
+    if kind == "dif":
+        split = f"{FD.SPLIT_EVEN}; {FD.SPLIT_ODD}"
+        butterfly = "butterfly (a, b) -> (a + b, (a - b)*W_N^e)"
+        order = ("inputs in natural order, outputs in bit-reversed order "
+                 f"{f.output_order}")
+    else:
+        split = FD.DIT_SPLIT
+        butterfly = "butterfly (a, b) -> (a + W_N^e*b, a - W_N^e*b)"
+        order = (f"inputs in bit-reversed order {f.input_order}, outputs in "
+                 "natural order")
+    stages = "stage" if f.stages == 1 else "stages"
+    halves = "butterfly" if f.n // 2 == 1 else "butterflies"
+    only = "multiplication" if f.nontrivial_twiddles == 1 else "multiplications"
+    text = (f"{split}. {f.stages} {stages} of {f.n // 2} {halves} "
+            f"({len(f.butterflies)} in all), {butterfly}; "
+            f"{f.nontrivial_twiddles} {only} by a twiddle other than "
+            f"W^0; {order}")
+    answer = _answer(text, f"{f.stages} {stages}, {len(f.butterflies)} "
+                           f"{'butterfly' if len(f.butterflies) == 1 else 'butterflies'}",
+                     plan, "fft")
+    answer["fft"] = f
+    return answer
+
+
+#: The instructions the frame of ``runtime/derivation_two_frames`` reads, kept
+#: here beside the law they reach so the words cannot drift apart.
+FFT_DIF_ASK = "derive decimation-in-frequency fft for "
+FFT_DIT_ASK = "derive decimation-in-time fft for "
+
+
+def _fft_parts(text: str) -> Optional[Tuple[int, str]]:
+    """``(size, direction)`` from the frame's FFT instruction."""
+    low = text.lower()
+    for ask, kind in ((FFT_DIF_ASK, "dif"), (FFT_DIT_ASK, "dit")):
+        start = low.find(ask)
+        if start < 0:
+            continue
+        match = re.fullmatch(r"N\s*=\s*(\d+)\s*",
+                             text[start + len(ask):].strip())
+        return (int(match.group(1)), kind) if match else None
+    return None
+
+
+def fft_task(text: str) -> Optional[Task]:
+    """The frame's FFT instruction read as this planner's task.
+
+    *derive decimation-in-frequency fft for N = 8* becomes
+    ``size=8 -; direction=dif direction at what is the fft?``.
+
+    Raises :class:`ValueError` when a value cannot be declared, so the caller
+    shows one refusal and parses nothing again.
+    """
+    parts = _fft_parts(text)
+    return None if parts is None else parse_declared(_fft_declaration(parts))
+
+
+def _fft_declaration(parts: Tuple[int, str]) -> str:
+    """The declaration of a size and a direction, from the frame's parts."""
+    size, kind = parts
+    return (f"size={size} -; direction={kind} direction at what is the fft?")
+
+
+def ask_fft(text: str) -> Optional[Dict[str, object]]:
+    """The frame's FFT instruction, answered by this planner's law.
+
+    One reader and one refusal model for both the frame of
+    ``runtime/derivation_two_frames`` and the declared path: the size and the
+    direction are written as a declaration and run through :func:`plan_task`,
+    so a hole, a size in metres, an unknown size and a missing size are refused
+    at their own precondition, and the program's ``NOT_POWER_OF_TWO`` refusal is
+    the law's.
+
+    ``None`` when the text is not this instruction.  The program's record
+    (:class:`reasoning.fft_derivation.FFT`) comes back on ``"fft"``, so a caller
+    that must rebuild the column-3 script parses nothing itself.
+    """
+    parts = _fft_parts(text)
+    if parts is None:
+        return None
+    try:
+        task = parse_declared(_fft_declaration(parts))
     except ValueError as error:
         return _refusal("declaration", f"refused: {error}", "", DECLARED_PLAN)
     return dict(plan_task(task))

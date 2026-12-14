@@ -927,6 +927,84 @@ class TestTheTransmissionLaw:
         assert dp.ask_transmission("derive transmission coefficient for") is None
 
 
+class TestTheFFTLaw:
+    """`BUILD_ORDER.md` #4, Phase 284: the FFT program's law.
+
+    The gate, declared before it was measured (D13): the program's own four
+    declared transforms answer through :func:`derivation_planner.plan_declared`
+    with its own stages, butterflies, twiddle count and orders (4 of 4, 0
+    wrong); its own refusal is the law's, in its own words; four controls are
+    refused at their own precondition; and the frame's phrasing reaches the
+    same law.
+    """
+
+    #: ``(size, direction, stages, butterflies, twiddles, output order,
+    #: input order)`` from the program's own declared cases.
+    DERIVATIONS = (
+        (8, "dif", 3, 12, 5, [0, 4, 2, 6, 1, 5, 3, 7], None),
+        (8, "dit", 3, 12, 5, None, [0, 4, 2, 6, 1, 5, 3, 7]),
+        (16, "dif", 4, 32, 17,
+         [0, 8, 4, 12, 2, 10, 6, 14, 1, 9, 5, 13, 3, 11, 7, 15], None),
+        (2, "dif", 1, 1, 0, [0, 1], None),
+    )
+
+    def _text(self, size, kind):
+        return (f"size={size} -; direction={kind} direction at what is the "
+                "fft?")
+
+    def test_the_programs_transforms_answer_through_the_law(self):
+        for size, kind, stages, flies, twiddles, out_order, in_order in \
+                self.DERIVATIONS:
+            got = dp.plan_declared(self._text(size, kind))
+            assert got["ok"], got
+            assert got["law"] == "fft"
+            assert got["plan"] == list(dp.DECLARED_PLAN)
+            f = got["fft"]
+            assert (f.stages, len(f.butterflies), f.nontrivial_twiddles) == \
+                (stages, flies, twiddles), (size, kind)
+            assert f.output_order == (out_order or list(range(size)))
+            assert f.input_order == (in_order or list(range(size)))
+
+    def test_the_two_directions_are_written_differently(self):
+        dif = dp.plan_declared(self._text(4, "dif"))["answer"]
+        dit = dp.plan_declared(self._text(4, "dit"))["answer"]
+        assert "outputs in bit-reversed order" in dif
+        assert "inputs in bit-reversed order" in dit
+        assert "W_N^e)" in dif and "a + W_N^e*b" in dit
+
+    def test_the_programs_refusal_is_the_laws(self):
+        got = dp.plan_declared(self._text(6, "dif"))
+        assert not got["ok"]
+        assert got["precondition"] == "law"
+        assert got["witness"] == "NOT_POWER_OF_TWO"
+
+    def test_a_direction_that_is_neither_is_the_laws_refusal(self):
+        got = dp.plan_declared(self._text(8, "dft"))
+        assert not got["ok"]
+        assert got["precondition"] == "law"
+        assert "dif or dit" in got["text"]
+
+    def test_the_four_preconditions_are_checked_in_order(self):
+        question = " at what is the fft?"
+        cases = (
+            ("direction=dif direction", "law"),          # no size
+            ("size=hole -", "data"),
+            ("size=8 m", "unit"),
+            ("size=? -", "unknowns"),
+        )
+        for premises, precondition in cases:
+            got = dp.plan_declared(premises + question)
+            assert not got["ok"], premises
+            assert got["precondition"] == precondition, premises
+
+    def test_the_frames_phrasing_is_read_here(self):
+        got = dp.ask_fft("derive decimation-in-frequency fft for N = 8")
+        assert got["ok"], got
+        assert got["fft"].stages == 3
+        assert got["value"] == "3 stages, 12 butterflies"
+        assert dp.ask_fft("derive decimation-in-frequency fft for N =") is None
+
+
 class TestTheMarks:
     def test_the_report_holds_all_three(self):
         report = dp.planner_report()

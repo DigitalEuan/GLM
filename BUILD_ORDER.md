@@ -7,7 +7,10 @@ Items are ordered by **leverage on the aim**, not by size: a cheap derivation th
 existing facts outranks a large new register. Companion to directive D24.*
 
 **Created 14 December 2026. Last altered 14 December 2026** (item #4 is taken
-six steps today: the `derive transmission coefficient for ...` program of
+seven steps today: the two `decimation-in-... fft` programs of
+`runtime/derivation_two_frames` are laws of the typed planner too, and the frame
+reads its own phrasing through the law -- one reader, one refusal model.
+Before that: the `derive transmission coefficient for ...` program of
 `runtime/derivation_two_frames` is a law of the typed planner too, and the frame
 reads its own phrasing through it -- one reader, one refusal model.  Before
 that: the `solve eigenvalue problem for ...` program of
@@ -237,7 +240,29 @@ derives. Extend the exact-arithmetic `dynamics` cases into reusable templates.
 **Gate.** Each new derivation class passes its own pre-registered benchmark (≥90% exact,
 0 confident-wrong); each Lean-backed derive builds clean, 0 `sorry`.
 
-**Where it stands (14 December 2026, Phase 283).** The transmission program is
+**Where it stands (14 December 2026, Phase 284).** Both FFT programs are in the
+graph, and the frame reads through them.  `derive decimation-in-frequency fft
+for N = ...` and its `-time` form -- the seventh and eighth instructions of
+`runtime/derivation_two_frames` -- are now the typed planner's **fft** law: the
+size and the direction are declared (`size=8 -; direction=dif direction`), and
+`reasoning.fft_derivation.derive_fft` builds the stages, the butterflies with
+their twiddle exponents and the order the transform leaves its slots in.  The
+frame (`fft_reading`) parses nothing: it calls `ask_fft`, prints the law's
+answer and rebuilds its column-3 script from the record the law returns.  The
+program's `NOT_POWER_OF_TWO` refusal is the law's, a direction that is neither
+`dif` nor `dit` is refused in the law's own words, and a hole, a size in metres,
+an unknown size and a missing size are refused at their own precondition.  Its
+benchmark was declared in `tests/test_derivation_planner.py` and
+`tests/test_derivation_two.py` before it was measured (D13): **the program's own
+four declared transforms give its own stages, butterflies, twiddle count and
+orders through the law -- 4 of 4 and 0 wrong; its own refusal is the law's;
+four controls are refused at their own precondition; and the frame's answer is
+exactly the law's.**  `other_marks` holds at **13 of 13**.  `derived` is still
+2 of 6 and reach still 19 of 20, so by the metric this is a **cleanup round**,
+and it says so: a law of the planner is not a ledger result, so no move here can
+raise the share -- that needs a new measured result the rule re-derives.
+
+**Where it stood (14 December 2026, Phase 283).** The transmission program is
 in the graph, and the frame reads through it.  `derive transmission coefficient
 for V(x) = ...[, E > V0]` -- the sixth instruction of
 `runtime/derivation_two_frames` -- is now the typed planner's **transmission**

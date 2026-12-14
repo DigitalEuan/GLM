@@ -357,6 +357,52 @@ class TestTheTransmissionFrameReadsThroughTheLaw(unittest.TestCase):
         self.assertIn("say whether E > V0 or E < V0", rd.value)
 
 
+class TestTheFFTFrameReadsThroughTheLaw(unittest.TestCase):
+    """`BUILD_ORDER.md` #4, Phase 284: one reader for the FFT frame.
+
+    Declared before the frame was rewired: every declared transform of the
+    program reads through the typed planner's law with the program's own
+    stages, butterflies, twiddles and orders -- 4 of 4, 0 wrong; the frame's
+    answer is exactly the law's; a patched planner reader is what answers, which
+    shows the frame has no reader of its own; and the program's
+    `NOT_POWER_OF_TWO` refusal stays the frame's.
+    """
+
+    def test_the_frames_answer_is_the_planners_answer(self):
+        from glm_universal.reasoning import derivation_planner as dp
+        for cid, q, stages, flies, twiddles, _out, _in in C.FFT:
+            got = dp.ask_fft(q)
+            self.assertTrue(got["ok"], cid)
+            self.assertEqual(got["fft"].stages, stages, cid)
+            self.assertEqual(len(got["fft"].butterflies), flies, cid)
+            self.assertEqual(got["fft"].nontrivial_twiddles, twiddles, cid)
+            rd = DF.read_operation(q)
+            self.assertTrue(rd.answered, cid)
+            self.assertEqual(rd.value, got["answer"], cid)
+
+    def test_the_frame_has_no_reader_of_its_own(self):
+        from unittest import mock
+        from glm_universal.reasoning import derivation_planner as dp
+        from glm_universal.reasoning import fft_derivation as FD
+        record = FD.derive_fft(8, "dif")
+
+        def fake(text):
+            return {"ok": True, "answer": "3 stages, patched", "value": "0",
+                    "plan": [], "law": "fft", "precondition": None,
+                    "witness": "", "fft": record}
+
+        with mock.patch.object(dp, "ask_fft", fake):
+            rd = DF.read_operation(C.FFT[0][1])
+        self.assertTrue(rd.answered)
+        self.assertEqual(rd.value, "3 stages, patched")
+
+    def test_the_programs_refusal_is_the_frames(self):
+        rd = DF.read_operation("derive decimation-in-frequency fft for N = 6")
+        self.assertFalse(rd.answered)
+        self.assertEqual(rd.code, "NOT_POWER_OF_TWO")
+        self.assertIn("not a power of two", rd.value)
+
+
 class TestReadings(unittest.TestCase):
 
     def test_scripts_verify_and_mutants_fail(self):

@@ -29,8 +29,10 @@ column-3 script (:mod:`glm_universal.runtime.derivation_two_scripts`):
   :func:`glm_universal.reasoning.derivation_planner.ask_transmission` -- the
   typed planner's transmission law -- with :mod:`glm_universal.reasoning
   .spectral` computing it (Phase 283);
-* ``derive decimation-in-frequency fft for N = ...`` (or ``-time``) --
-  :mod:`glm_universal.reasoning.fft_derivation`.
+* ``derive decimation-in-frequency fft for N = ...`` (or ``-time``), which
+  reads through :func:`glm_universal.reasoning.derivation_planner.ask_fft` --
+  the typed planner's FFT law -- and
+  :mod:`glm_universal.reasoning.fft_derivation`, which derives it (Phase 284).
 
 And eleven **outside frames** for the class-P questions of the outside set
 that Phase 106 left: each recognises the situation, writes the problem in
@@ -45,6 +47,11 @@ counting bound; the propositional core, proved by the G4ip prover of Phase
 Where a question also asks for an account (*explain the physical
 significance*), the computed part is answered and the rest is named as the
 refusal ``EXPLANATION`` inside the reading.
+
+*Last altered 14 December 2026 (Phase 284: the two `decimation-in-... fft`
+  operations read their phrasing through `reasoning.derivation_planner
+  .ask_fft`, so the frame parses nothing itself and its refusals are the typed
+  planner's).*
 
 *Last altered 14 December 2026 (Phase 283: the `derive transmission
   coefficient ...` operation reads its phrasing through
@@ -423,7 +430,7 @@ _SAMPLE_PARAMS = ({"mu": Fraction(3, 2), "var": Fraction(4)},
 #: as their own.  Any other witness is a declaration failure, so it is shown as
 #: ``UNREADABLE`` rather than passed through (Phases 281 and 282).
 _PROGRAM_CODES = ("UNREADABLE", "UNBOUNDED", "TRANSCENDENTAL", "UNSUPPORTED",
-                  "INCONSISTENT", "UNDERDETERMINED")
+                  "INCONSISTENT", "UNDERDETERMINED", "NOT_POWER_OF_TWO")
 
 
 def maxent_reading(text: str, frame: str = "maximum_entropy",
@@ -619,15 +626,28 @@ def scattering_reading(text: str, frame: str = "transmission",
 
 def fft_reading(text: str, kind: str, frame: str = "fft_derivation",
                 col1: str = "") -> Reading:
-    backing = "reasoning.fft_derivation"
-    m = re.match(r"N\s*=\s*(\d+)\s*$", text.strip())
-    if not m:
+    """The frame's phrasing, read and refused by the planner's own law.
+
+    *derive decimation-in-frequency fft for N = 8* is written as a declaration
+    and handed to :func:`reasoning.derivation_planner.ask_fft` (Phase 284), so
+    the frame keeps no reader of its own: one reader, one law and one refusal
+    model serve the frame and the typed graph.  The frame keeps what is its
+    own, the stage-by-stage column 2 and the column-3 script that rebuilds the
+    butterflies and rejects a mutated one.
+    """
+    from ..reasoning.derivation_planner import (FFT_DIF_ASK, FFT_DIT_ASK,
+                                                ask_fft)
+    backing = "reasoning.derivation_planner.ask_fft"
+    got = ask_fft((FFT_DIF_ASK if kind == "dif" else FFT_DIT_ASK) + text)
+    if got is None:
         return _refusal(frame, "UNREADABLE", "write N = 8", col1 or text,
                         backing=backing)
-    try:
-        f = FD.derive_fft(int(m.group(1)), kind)
-    except FD.FFTError as e:
-        return _refusal(frame, e.code, e.why, col1 or text, backing=backing)
+    if not got["ok"]:
+        why = str(got["text"]).removeprefix("refused: ")
+        witness = str(got["witness"])
+        code = witness if witness in _PROGRAM_CODES else "UNREADABLE"
+        return _refusal(frame, code, why, col1 or text, backing=backing)
+    f = got["fft"]
     col1 = col1 or f"the radix-2 decimation-in-{'frequency' if kind == 'dif' else 'time'} FFT for N = {f.n}"
     flies = [(b.stage, b.top, b.bottom, b.twiddle) for b in f.butterflies]
     if MUTATE[0] and flies:
@@ -635,19 +655,7 @@ def fft_reading(text: str, kind: str, frame: str = "fft_derivation",
         flies[-1] = (s, a, b, e + 1)
     script = DS.fft_script(f.n, kind, flies, f.input_order, f.output_order,
                            f.stages, sum(1 for x in flies if x[3] % f.n))
-    if kind == "dif":
-        split = f"{FD.SPLIT_EVEN}; {FD.SPLIT_ODD}"
-        bfly = "butterfly (a, b) -> (a + b, (a - b)*W_N^e)"
-        order = f"inputs in natural order, outputs in bit-reversed order " \
-                f"{f.output_order}"
-    else:
-        split = FD.DIT_SPLIT
-        bfly = "butterfly (a, b) -> (a + W_N^e*b, a - W_N^e*b)"
-        order = f"inputs in bit-reversed order {f.input_order}, outputs in " \
-                f"natural order"
-    value = (f"{split}. {f.stages} stages of {f.n // 2} butterflies "
-             f"({len(f.butterflies)} in all), {bfly}; {f.nontrivial_twiddles} "
-             f"multiplications by a twiddle other than W^0; {order}")
+    value = str(got["answer"])
     col2 = "; ".join(f.stage_lines())
     return Reading(frame, True, value, col1, col2, script, backing=backing)
 
