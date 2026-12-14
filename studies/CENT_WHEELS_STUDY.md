@@ -896,10 +896,12 @@ than inventing a join. The worked reading `W1.power` gives `L^2 M T^-3`, the
 axiom `power = voltage * current` with exponent 1, and the identity class
 `W1.power, W15.power, W26.luminosity, W41.heat_rate`.
 
-*AC5.* A square root gets its exact core `sqrt_q`, a route row that passes the
-topology audit, a material row that is a gap and a fabrication row that is a
-gap. Note the limit: the square-root route's *run* is held by `tools
-route-assembly` (mark AB5) and is not re-run here. Carrying an irrational gets
+*AC5.* A square root gets its exact core `sqrt_q`, a route row that passes its
+own run, a material row that is a gap and a fabrication row that is a gap. The
+route row is a real run: `route_assembly.run_enclosure_route` advances the route
+on exact rationals at input 2 and judges its envelope against an independently
+computed `sqrt_q` bracket, so the row reports the enclosure's width and the
+bracket instead of a topology audit. Carrying an irrational gets
 the one-bit loop, run here: input 5/8, mean 7/16, error `-3/16` inside its
 tolerance of one quantum. `make me a sandwich` gives no candidate and one named
 gap; `pack the parts into a container` is recognised and refused by name, with
@@ -910,6 +912,80 @@ tests, `tests/test_method_discovery.py` holds 6, `tools axiom-graph` reads 4 of
 4 marks and `tools discover-method --check` reads 1 of 1. No held check ran:
 the corpus checks, the cache census, the pinned takes and the sign-off gates
 are the owner's.
+
+## 13. `machine.py` with `dynamics.py`: the machine template and its time domain
+
+**Declared before the take, 14 December 2026 (D13).** The survey came first:
+the two modules were read for what they hold -- `machine.py` (1,890 lines)
+wraps an exact route in a whole-machine template, composes the surrounding
+stages, names which of them actually run and keeps the rest as declared gaps;
+`dynamics.py` (2,198) adds the time domain, running the loop as a sampled-data
+model and certifying the log-domain route's transient on exact intervals -- and
+the marks below were written before any code was written and measured.
+
+| mark | what it claims |
+|---|---|
+| **MB1** | The machine template is declared, not executed: every required role of a route machine is present once, exactly the route's own roles are executed, the rest are declared with a named gap, and a planted role that is dropped is named as missing rather than counted. |
+| **MB2** | The core grade is chosen by the tree's own numbers: the smallest precision whose square-root enclosure meets a declared tolerance is selected, and a tolerance that no grade meets is refused with a gap instead of a weakened answer. |
+| **MB3** | The loop's time domain is exact: every trace point is a rational, the peak integrator respects the bound the step law gives it, the mean stays inside one quantum, and a tighter integrator limit is a failed run that reports the peak which broke it. |
+| **MB4** | The square-root route's transient is certified rather than plotted: at each precision the box contains the root by squaring, the boxes nest as precision rises, the width falls, and a corrupted endpoint is refused. |
+| **MB5** | The two layers do not make a second source: the machine's core numbers equal the route's own run at the same input, and the dynamic model's metrics equal that same run's numbers. |
+
+**Taken.** From `machine.py`: the required-role list of a route machine with
+its load boundary, the stage record with its executed/declared status, the
+coverage count and the named gaps, and the core-part selection by declared
+preference down to a refusal. From `dynamics.py`: the check record with its
+exact value, the trace point, the result with its metrics, checks and gaps, the
+sampled-data loop model, and the certificate-by-squaring idea for the enclosure
+route.
+
+**Named, not taken, with the reason.**
+
+| the item holds | why this tree does not take it |
+|---|---|
+| `transfer_engine.transfer_payload`, the ranking of transfer candidates, `mechanisms.MECHANISM_BY_ID`, `select_core_part` over reviewed transfer candidates | The transfer engine and the mechanism library are not in this tree, so no selection may rest on them. The selection carried here is decided by the tree's own enclosure widths. |
+| `DeltaSigmaEngine` with its RC/clock continuous model, `_delta_sigma_dynamic` | The tree's route layer already runs the loop exactly on rationals (`run_route`), and a second loop model would be a second source for one answer (D21). The sampled-data model here is that one run, read in the time domain. |
+| `_adaptive_integrate`, `_bisect_increasing`, `_log_dynamic`, `_feedback_dynamic`, the Lipschitz and stability certificates, `_global_error_envelope` | They integrate the item's device-law ODEs, which need `device.py`'s full bindings; this tree holds one binding (`device_budget`, Phase 263) and no ported log-domain ODE. Named as the next take on the continuous side. |
+| `spice_emitter.generate_spice_netlist`, `output_certificate.attach_certificate`, the load transducers, `write_machine` | No fabrication or netlist layer is here; `write_machine` writes artifacts this tree does not keep. |
+| `sqrt-feedback`, `sum-kcl`, `sum-fluid`, `sum-opamp` route machines | Those routes are among the sixteen of `assembly.py` not taken in §11, so their machines cannot be built here. |
+
+**Measured, 14 December 2026.** All five marks are met.
+
+*MB1.* A route machine carries 9 roles. Exactly 2 are executed (`route
+primitive`, `route output`), 7 are declared, none is missing, and 3 gaps are
+named. The load domain moves only the last two roles: `analog` and `electrical`
+give the reconstruction filter and the power buffer, `mechanical` and `fluid`
+give the load transducer and the load actuator. A dropped `master clock` is
+named missing and the coverage is not complete; a duplicated `source` is counted
+as a duplicate and the coverage is not complete.
+
+*MB2.* The widths are the exact boxes, not an estimate: `1/256` at 8 bits,
+falling to `1/2^64` at 64. A tolerance of `1/10` selects precision-8; `1/10^7`
+selects precision-32; `1/10^40` is refused with its reason, and the machine
+reports `precision None` and `ok False` rather than a weakened answer. One
+honest note on the arithmetic: at a tolerance of `1/1000` the square-root
+machine selects **16**, not 8, because the `sqrt_q` box at 8 bits is `1/256`,
+wider than the tolerance.
+
+*MB3.* The loop at input 5/8 over 16 ticks gives mean `7/16`, error `-3/16` and
+peak `5/4`, every state a rational, and every level 0 or 1. The peak respects
+the bound the step law gives it (at most one quantum per tick). At input 3/4
+with a limit of `1/4` the peak is `3/2` and the checks `declared limit` and
+`tracking envelope` fail; the gap names the peak that broke the limit.
+
+*MB4.* The square-root transient walks the 5 declared grades. Every box satisfies
+`lo^2 <= x <= hi^2` (5 of 5), the widths fall from `1/256` to `1/2^64`, the last
+is inside the declared tolerance, and a point at a box's midpoint is refused by
+the same squaring test -- so the test can fail.
+
+*MB5.* The machine and the time domain read one run: the machine's core values
+are `7/16`, `5/4` and `-3/16`, the same strings as the model's numbers, and the
+square-root machine's chosen precision and width equal the route's own run at
+that precision. No second source is made.
+
+**Marks.** MB1, MB2, MB3, MB4 and MB5 met. `tests/test_machine_composition.py`
+holds 3 tests, `tests/test_machine_dynamics.py` holds 4, `tools machine-compose`
+reads 2 of 2 marks and `tools machine-dynamic` reads 3 of 3. No held check ran.
 
 ## The folders, one at a time
 
@@ -924,7 +1000,7 @@ it at all. Neither is a reading, and the census counts both.
 |---|---|---|
 | `applications/` | 23 markdown files | no code |
 | `artifacts/` | one PNG | no code |
-| `cent_compiler/` | 76 files: 75 Python (47,658 lines) and one HTML, the compiler; the design solver's core, the certified enclosure core, the log-domain device budget, the route layer with its typed graphs and the axiom graph with the discovery front end are taken (§8 to §12), the other layers are named as future work | taken in §8, §9, §10, §11 and §12 |
+| `cent_compiler/` | 76 files: 75 Python (47,658 lines) and one HTML, the compiler; the design solver's core, the certified enclosure core, the log-domain device budget, the route layer with its typed graphs, the axiom graph with the discovery front end, and the machine template with its time domain are taken (§8 to §13), the other layers are named as future work | taken in §8, §9, §10, §11, §12 and §13 |
 | `docs/` | 64 files: 42 top-level markdown, 12 in three subfolders, 6 JSON, 4 Python; the class map of `LEECH_ISOMORPHISM.md` is taken and its corpus figures are reproduced, 34 documents are named as not read | taken in §7 |
 | `examples/` | 90 files: 49 JSON, 23 `.cir` circuits, 17 markdown | no code |
 | `patches/` | 3 patch files and a note | unread |
@@ -936,6 +1012,8 @@ it at all. Neither is a reading, and the census counts both.
 *Last altered 13 December 2026 (D23: the folder register -- every folder of the supplied item, with what it holds and its verdict).*
 
 *Last altered 13 December 2026 (Phase 259: §7, the folder `docs/` read by the system its documents name, the 24-bit class map of `LEECH_ISOMORPHISM.md`; the machine already holds the map in `substrate/leech2`, so the round audits the note's statement on the tree's own basis, marks X1 to X4 met, and records the corpus figures as not run).*
+
+*Last altered 14 December 2026 (Phase 267: §13, `machine.py` with `dynamics.py` taken -- the whole-machine template with its nine roles and named gaps, the core grade chosen by the tree's own enclosure widths, the exact clocked loop and the certified square-root transient, marks MB1 to MB5 declared before the take and met, with the transfer engine, the continuous device-law models and the netlist emitter named; and §12's square-root route row is now a real run through `run_enclosure_route`, so the note on the AB5 hand-off is gone).*
 
 *Last altered 14 December 2026 (Phase 266: §12, `axiom_graph.py` with `discovery.py` taken -- the flattened typed graph over the tree's thirty-nine declared wheels and the discovery front end, marks AC1 to AC5 declared before the take and met, with the item's derivation, grounding, substrate, packing and transfer layers named and the tree's 15-wheel note corrected to 39).*
 

@@ -2617,6 +2617,75 @@ def _discover_method(args: argparse.Namespace) -> int:
     return 0 if payload["matched"] else 1
 
 
+def _machine_compose(args: argparse.Namespace) -> int:
+    """The item's machine template (Phase 267): a whole machine around one
+    exact route, the roles that ran and the roles that stay declared."""
+    from fractions import Fraction
+    from .reasoning import machine_composition as mc
+    if args.check:
+        got = mc.check()
+        missed = [name for name, ok in got["marks"].items() if not ok]
+        print(f"machine composition: marks {got['met']}/2 read here met"
+              + (f", missed {', '.join(missed)}" if missed else "")
+              + f"; a route machine carries {got['analog']['roles']} roles, "
+                f"{got['analog']['executed']} executed and "
+                f"{got['analog']['declared']} declared, with "
+                f"{got['analog']['gaps']} named gaps; the load domain changes "
+                f"the last two roles; a dropped role is named "
+                f"({', '.join(got['planted']['missing']) or 'none'}) and a "
+                f"duplicate counts "
+                f"({', '.join(got['planted']['duplicates']) or 'none'}); and "
+                f"the core grade is chosen by the tree's own widths: "
+                f"{got['selection']['loose']} at 1/10, "
+                f"{got['selection']['roots']} at 1/10^7, and 1/10^40 refused "
+                f"{got['selection']['strict_refused']}")
+        if args.json:
+            print(json.dumps(_plain(got), indent=1, sort_keys=True))
+        return 0 if got["met"] == len(got["marks"]) else 1
+    payload = mc.build_route_machine(
+        args.route, load_domain=args.load_domain,
+        tolerance=Fraction(args.tolerance))
+    print(mc.render_text(payload))
+    if args.json:
+        print(json.dumps(_plain(payload), indent=1, sort_keys=True))
+    return 0 if payload["ok"] else 1
+
+
+def _machine_dynamic(args: argparse.Namespace) -> int:
+    """The item's time domain (Phase 267): the loop run clock by clock, or the
+    square-root enclosure walked through its declared grades."""
+    from fractions import Fraction
+    from .reasoning import machine_dynamics as md
+    if args.check:
+        got = md.check()
+        missed = [name for name, ok in got["marks"].items() if not ok]
+        print(f"machine dynamics: marks {got['met']}/3 read here met"
+              + (f", missed {', '.join(missed)}" if missed else "")
+              + f"; the loop's trace is exact ({got['loop']['ticks']} ticks, "
+                f"mean {got['loop']['mean']}, error {got['loop']['error']}, "
+                f"peak {got['loop']['peak']}); a limit of 1/4 fails with peak "
+                f"{got['bounded']['peak']} under "
+                f"{', '.join(got['bounded']['failed_checks'])}; the square-root "
+                f"enclosure is certified by squaring at "
+                f"{len(got['sqrt']['widths'])} grades, its last width "
+                f"{got['sqrt']['final_width']}; and the machine and this model "
+                f"read one run "
+                f"{got['same_run']['machine_matches_model']}")
+        if args.json:
+            print(json.dumps(_plain(got), indent=1, sort_keys=True))
+        return 0 if got["met"] == len(got["marks"]) else 1
+    if args.route == "loop":
+        result = md.simulate_loop(Fraction(args.input), args.samples,
+                                  integrator_limit=Fraction(args.limit))
+    else:
+        result = md.simulate_sqrt(Fraction(args.input),
+                                  Fraction(args.tolerance))
+    print(md.render_text(result.as_dict()))
+    if args.json:
+        print(json.dumps(_plain(result.as_dict()), indent=1, sort_keys=True))
+    return 0 if result.status == "pass" else 1
+
+
 def _device_budget(args: argparse.Namespace) -> int:
     """The item's first device binding (Phase 263): the log-domain route's
     eight-term error budget, computed on the machine's enclosures and checked
@@ -8381,6 +8450,37 @@ def _parser() -> argparse.ArgumentParser:
     rau.add_argument("--json", action="store_true",
                      help="also print the marks and figures as JSON")
     rau.set_defaults(handler=_route_assembly)
+    mcp = sub.add_parser("machine-compose",
+                         help="the item's machine template: a whole machine "
+                              "around one exact route, roles executed or named")
+    mcp.add_argument("--route", default="delta-sigma",
+                     choices=("delta-sigma", "sqrt-log"),
+                     help="which route the machine wraps")
+    mcp.add_argument("--load-domain", default="analog",
+                     help="the declared load boundary: analog, electrical, "
+                          "mechanical or fluid")
+    mcp.add_argument("--tolerance", default="1/1000",
+                     help="the tolerance the core grade must meet")
+    mcp.add_argument("--check", action="store_true",
+                     help="measure marks MB1 and MB2 of §13")
+    mcp.add_argument("--json", action="store_true",
+                     help="also print the machine as JSON")
+    mcp.set_defaults(handler=_machine_compose)
+    mdy = sub.add_parser("machine-dynamic",
+                         help="the item's time domain: the exact clocked loop "
+                              "or the square-root enclosure's grade walk")
+    mdy.add_argument("--route", default="loop", choices=("loop", "sqrt"),
+                     help="which route's time domain to read")
+    mdy.add_argument("--input", default="5/8", help="the input value")
+    mdy.add_argument("--samples", type=int, default=16, help="clock ticks")
+    mdy.add_argument("--limit", default="8", help="the integrator limit")
+    mdy.add_argument("--tolerance", default="1/1000",
+                     help="the enclosure tolerance")
+    mdy.add_argument("--check", action="store_true",
+                     help="measure marks MB3 to MB5 of §13")
+    mdy.add_argument("--json", action="store_true",
+                     help="also print the dynamic result as JSON")
+    mdy.set_defaults(handler=_machine_dynamic)
     axg = sub.add_parser("axiom-graph",
                          help="the item's flattened axiom graph: typed nodes, "
                               "exact exponents, declared joins and refusals")

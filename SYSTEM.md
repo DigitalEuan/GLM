@@ -1945,10 +1945,18 @@ PYTHONPATH=src python3 -m glm_universal.tools device-budget  # the item's log-do
 PYTHONPATH=src python3 -m glm_universal.tools route-assembly  # the item's exact route layer: the delta-sigma loop, a six-defect audit, the typed graph
 PYTHONPATH=src python3 -m glm_universal.tools axiom-graph  # the item's flattened axiom graph: 39 wheels, 94 axioms, exact exponents, refused joins named
 PYTHONPATH=src python3 -m glm_universal.tools discover-method "compute a square root"  # the item's discovery front end: candidates from this tree's own inventory, gaps named
+PYTHONPATH=src python3 -m glm_universal.tools machine-compose  # the item's machine template: a whole machine around one exact route, roles executed or named
+PYTHONPATH=src python3 -m glm_universal.tools machine-dynamic  # the item's time domain: the exact clocked loop or the square-root enclosure's grade walk
 PYTHONPATH=src python3 src/GLM.py -q "what is the spatial arithmetic"  # the same, as a question
 ```
 
 ---
+
+*Last altered 14 December 2026 (Phase 267: the `machine-compose` and
+`machine-dynamic` lines above -- the item's `machine.py` with `dynamics.py`
+taken: the whole-machine template with nine roles and named gaps, the core grade
+chosen by the tree's own enclosure widths, the exact clocked loop and the
+square-root transient certified by squaring, marks MB1 to MB5 met).*
 
 *Last altered 14 December 2026 (Phase 266: the `axiom-graph` and
 `discover-method` lines above -- the item's `axiom_graph.py` with `discovery.py`

@@ -47,8 +47,8 @@ from ..wheels.cent_wheels import CENT_WHEELS
 from .exact_interval import exp_q, log_q, sqrt_q
 from .route_assembly import (
     CONTRACTS,
-    audit,
     delta_sigma_route,
+    run_enclosure_route,
     run_route,
     sqrt_route,
 )
@@ -341,12 +341,12 @@ def _route_rows(op: str) -> List[Dict[str, str]]:
     rows: List[Dict[str, str]] = []
     if op == "sqrt":
         route = sqrt_route()
-        verdict = audit(route)
+        run = run_enclosure_route(route, Fraction(2))
         rows.append(_row(
-            "route", "pass" if verdict["status"] == "pass" else "gap",
-            f"{route.name}: topology {verdict['status']}; its run against "
-            "sqrt_q is held by tools route-assembly (mark AB5) and is not "
-            "re-run here"))
+            "route", "pass" if run["passed"] else "gap",
+            f"{route.name}: input 2, enclosure width {run['width']}, meets "
+            f"the sqrt_q bracket {run['overlap']}, tolerance "
+            f"{route.parameters['tolerance']}"))
     if op in {"delta_sigma_modulator", "translinear"}:
         route = delta_sigma_route()
         run = run_route(route, Fraction(5, 8), 16)
@@ -543,6 +543,7 @@ def check() -> Dict[str, Any]:
         "AC5": (root["matched"] and sqrt is not None
                 and bool(root_core) and root_core[0]["status"] == "pass"
                 and bool(root_route) and root_route[0]["status"] == "pass"
+                and "meets the sqrt_q bracket True" in root_route[0]["detail"]
                 and bool(root_material) and root_material[0]["status"] == "gap"
                 and carry["matched"] and loop is not None and bool(loop_route)
                 and loop_route[0]["status"] == "pass"

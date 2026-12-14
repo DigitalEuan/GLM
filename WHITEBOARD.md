@@ -1,5 +1,33 @@
 # Whiteboard — the round in progress
 
+## No round in flight — the machine template and its time domain taken (14 December 2026, Phase 267)
+
+**The line.** Item four of the engine list: `machine.py` with `dynamics.py`, and
+the square-root route row made a real run first.
+
+**First.** `route_assembly.run_enclosure_route` runs the square-root route at
+one input; the discovery route row reads it, so AC5 matches the mark as declared
+and §12's AB5 note is gone.
+
+**Declared first (§13).** MB1 nine roles, only the route's executed; MB2 the core
+grade chosen by the tree's own widths; MB3 the exact clocked loop; MB4 the
+enclosure certified by squaring; MB5 no second source. All five met.
+
+**Measured.** Two of nine roles executed, seven declared, 3 gaps. `1/10`
+selects precision-8, `1/10^7` selects 32, `1/10^40` refused. The loop at 5/8
+over 16 ticks: mean 7/16, error -3/16, peak 5/4; at limit 1/4 it fails at peak
+3/2. The enclosure's 5 boxes are proved by squaring, widths 1/256 to 1/2^64.
+
+**Honest note.** The item's continuous log-domain and feedback models are not
+taken: they need `device.py`'s full bindings, and this tree holds one. The
+transient here is the enclosure's grade walk.
+
+**Next.** `physical.py` with `fabrication.py` (1,354 lines).
+
+Resume with `PYTHONPATH=src .venv/bin/python -m glm_universal.tools machine-dynamic --check`.
+
+*Last altered 14 December 2026 (Phase 267).*
+
 ## No round in flight — the axiom graph and the front end taken (14 December 2026, Phase 266)
 
 **The line.** Item three of the engine list: `axiom_graph.py` with

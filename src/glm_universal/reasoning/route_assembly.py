@@ -30,8 +30,9 @@ from .exact_interval import Interval, exp_q, log_q, sqrt_q
 
 __all__ = [
     "Q", "RouteError", "Port", "Contract", "CONTRACTS", "GLUE_OPS",
-    "Component", "Instruction", "Route", "Run", "delta_sigma_route",
-    "sqrt_route", "run_route", "audit", "typed_graph", "check",
+    "Component", "Instruction", "Route", "Run",     "delta_sigma_route",
+    "sqrt_route", "run_route", "run_enclosure_route", "audit", "typed_graph",
+    "check",
 ]
 
 Q = Fraction
@@ -742,15 +743,26 @@ def check() -> Dict[str, Any]:
     }
 
 
-def _root_run(route: Route) -> Dict[str, Any]:
-    """Evaluate the square-root route once against an independent bracket."""
+def run_enclosure_route(route: Route, x: Any = Fraction(2)) -> Dict[str, Any]:
+    """Run one stateless enclosure route at one input and judge its bracket.
+
+    The run is real, not a topology audit: the route is advanced once on exact
+    rationals, and its envelope must meet an independently computed ``sqrt_q``
+    bracket and stay inside the route's declared tolerance.
+    """
     from .exact_interval import sqrt_q
-    x = Fraction(2)
-    _trace, env = _advance(route, x, 1)
+
+    value = _as_q(x, "x")
+    _trace, env = _advance(route, value, 1)
     root = env["root"]
-    checker = sqrt_q(x, route.parameters["precision"])
+    checker = sqrt_q(value, route.parameters["precision"])
     lo, hi = max(root.lo, checker.lo), min(root.hi, checker.hi)
     overlap = lo <= hi
-    return {"root": root, "checker": checker, "width": root.width,
-            "overlap": overlap,
+    return {"input": value, "root": root, "checker": checker,
+            "width": root.width, "overlap": overlap,
             "passed": overlap and root.width <= route.parameters["tolerance"]}
+
+
+def _root_run(route: Route) -> Dict[str, Any]:
+    """Evaluate the square-root route once against an independent bracket."""
+    return run_enclosure_route(route, Fraction(2))
