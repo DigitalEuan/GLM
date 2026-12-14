@@ -25,9 +25,11 @@ file_refs:
   - reasoning/leech_class_map.py
   - substrate/leech2.py
   - wheels/__init__.py
+  - wheels/axiom_graph.py
   - wheels/cent_wheels.py
   - wheels/cent_wheels_study.py
   - wheels/lean_cent_data.py
+  - wheels/quantity_graph.py
   - wheels/w11.py
   - wheels/w15.py
   lean:
@@ -38,20 +40,23 @@ file_refs:
   lean_missing: []
   missing:
   - tests/test_design.py
+  - wheels/domain.py
   prose: CENT_WHEELS_STUDY.md
   test:
+  - test_axiom_graph.py
   - test_cent_wheels.py
   - test_design_front.py
   - test_device_budget.py
   - test_exact_interval.py
   - test_leech_class_map.py
+  - test_method_discovery.py
   - test_route_assembly.py
   wheel: []
 follow_ups: []
 hand_fields: []
 id: CENT_WHEELS_STUDY
 junctions: []
-last_altered: 13 December 2026
+last_altered: 14 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -99,6 +104,11 @@ marks:
   - AB3
   - AB4
   - AB5
+  - AC1
+  - AC2
+  - AC3
+  - AC4
+  - AC5
   met:
   - I1
   - D1
@@ -136,6 +146,11 @@ marks:
   - AB3
   - AB4
   - AB5
+  - AC1
+  - AC2
+  - AC3
+  - AC4
+  - AC5
   missed:
   - E2
 perturbations: []
@@ -181,6 +196,8 @@ sections:
   heading: '10. The first device binding: the log-domain error budget, computed here'
 - anchor: 11-assemblypy-with-typedgraphpy-the-exact-route-layer
   heading: '11. `assembly.py` with `typed_graph.py`: the exact route layer'
+- anchor: 12-axiomgraphpy-with-discoverypy-the-flattened-wheel-graph-and-the-front-end
+  heading: '12. `axiom_graph.py` with `discovery.py`: the flattened wheel graph and the front end'
 - anchor: the-folders-one-at-a-time
   heading: The folders, one at a time
 status: closed

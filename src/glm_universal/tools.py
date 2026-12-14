@@ -2547,6 +2547,76 @@ def _route_assembly(args: argparse.Namespace) -> int:
     return 0 if got["met"] == len(got["marks"]) else 1
 
 
+def _axiom_graph(args: argparse.Namespace) -> int:
+    """The item's flattened axiom graph (Phase 266): every declared wheel axiom
+    as a typed node with its exact exponents, the declared joins, and a gap row
+    for every declaration the tree refuses."""
+    from .wheels import axiom_graph as ag
+    if args.quantity:
+        record = ag.quantity_record(args.quantity)
+        print(f"{record['label']}: {record['dimension_text']}  "
+              f"identity {', '.join(record['identity'])}")
+        for item in record["mentions"]:
+            print(f"  {item['axiom']}  {item['equation']}  "
+                  f"exponent {item['exponent']}")
+        for item in record["non_identities"]:
+            print(f"  not identical: {item}")
+        if args.json:
+            print(json.dumps(_plain(record), indent=1, sort_keys=True))
+        return 0
+    got = ag.check()
+    missed = [name for name, ok in got["marks"].items() if not ok]
+    counts = got["counts"]
+    print(f"axiom graph: marks {got['met']}/4 read here met"
+          + (f", missed {', '.join(missed)}" if missed else "")
+          + f"; {counts['wheels']} wheels, {counts['axioms']} axioms, "
+            f"{counts['quantities']} wheel-local quantities and "
+            f"{counts['dimensions']} dimension nodes, with "
+            f"{counts['mentions']} exact mentions the equations give back; "
+            f"{counts['junction_edges']} of {counts['junction_declared']} "
+            f"declared junctions become edges and "
+            f"{counts['junction_refused']} are refused by name; "
+            f"{counts['non_identity_edges']} of "
+            f"{counts['non_identity_declared']} declared barriers hold; "
+            f"{counts['shared_names']} shared names stay wheel-local; "
+            f"status {ag.build()['status']} with "
+            f"{len(ag.build()['gaps'])} named gaps")
+    if args.json:
+        print(json.dumps(_plain(got), indent=1, sort_keys=True))
+    return 0 if got["met"] == len(got["marks"]) else 1
+
+
+def _discover_method(args: argparse.Namespace) -> int:
+    """The item's discovery front end (Phase 266): a problem statement read as
+    goals, then candidates from this tree's declared inventory only, with
+    coverage and evidence kept apart."""
+    from .reasoning import method_discovery as md
+    if args.check:
+        got = md.check()
+        missed = [name for name, ok in got["marks"].items() if not ok]
+        print(f"method discovery: marks {got['met']}/1 read here met"
+              + (f", missed {', '.join(missed)}" if missed else "")
+              + f"; a square root gives "
+                f"{', '.join(got['root']['candidates']) or 'no candidate'} "
+                f"with its exact core and a route that passes its own run, "
+                f"and a material row that is a gap; carrying an irrational "
+                f"gives {', '.join(got['carry']['candidates']) or 'none'} "
+                f"with its run verdict; an unrecognised goal gives "
+                f"{got['unknown']['methods']} candidates and "
+                f"{len(got['unknown']['gaps'])} named gap; packing is "
+                f"refused by name with {len(got['packing']['gaps'])} gap; "
+                f"every candidate carries a fabrication gap "
+                f"{got['fabrication_gap_everywhere']}")
+        if args.json:
+            print(json.dumps(_plain(got), indent=1, sort_keys=True))
+        return 0 if got["met"] == len(got["marks"]) else 1
+    payload = md.discover(args.text, domain=args.domain, limit=args.limit)
+    print(md.render_text(payload))
+    if args.json:
+        print(json.dumps(_plain(payload), indent=1, sort_keys=True))
+    return 0 if payload["matched"] else 1
+
+
 def _device_budget(args: argparse.Namespace) -> int:
     """The item's first device binding (Phase 263): the log-domain route's
     eight-term error budget, computed on the machine's enclosures and checked
@@ -8311,6 +8381,27 @@ def _parser() -> argparse.ArgumentParser:
     rau.add_argument("--json", action="store_true",
                      help="also print the marks and figures as JSON")
     rau.set_defaults(handler=_route_assembly)
+    axg = sub.add_parser("axiom-graph",
+                         help="the item's flattened axiom graph: typed nodes, "
+                              "exact exponents, declared joins and refusals")
+    axg.add_argument("--quantity",
+                     help="read one quantity (W1.power) instead of the graph")
+    axg.add_argument("--json", action="store_true",
+                     help="also print the marks and figures as JSON")
+    axg.set_defaults(handler=_axiom_graph)
+    dsc = sub.add_parser("discover-method",
+                         help="the item's discovery front end: a problem, then "
+                              "candidates from this tree's own inventory")
+    dsc.add_argument("text", nargs="?", default="",
+                     help="the problem statement (omit it with --check)")
+    dsc.add_argument("--domain", help="the domain the problem names")
+    dsc.add_argument("--limit", type=int, default=20,
+                     help="how many candidates to return (default 20)")
+    dsc.add_argument("--check", action="store_true",
+                     help="measure mark AC5 of §12 instead of a problem")
+    dsc.add_argument("--json", action="store_true",
+                     help="also print the reading as JSON")
+    dsc.set_defaults(handler=_discover_method)
     idep = sub.add_parser("item-depth",
                           help="D23: every folder of every item with folders, "
                                "and the verdict on it")

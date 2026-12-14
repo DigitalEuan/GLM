@@ -830,6 +830,87 @@ the independent `sqrt_q` bracket; at 8 bits it is `8.34e-05` wide and fails a
 **Marks.** AB1, AB2, AB3, AB4 and AB5 met. `tests/test_route_assembly.py` holds
 eight tests, and `tools route-assembly` reads 5 of 5 marks.
 
+## 12. `axiom_graph.py` with `discovery.py`: the flattened wheel graph and the front end
+
+**Declared before the take, 14 December 2026 (D13).** The survey came first:
+the two modules were read for what they hold -- `axiom_graph.py` (1,744 lines)
+flattens the declared wheel axioms into one typed graph; `discovery.py` (2,448)
+turns a problem statement into ranked candidate methods over declared sources --
+and the marks below were written before any code was written and measured.
+
+The tree holds the wheels the item's graph is a projection of: the fifteen
+registry wheels (`W1`-`W15`, Python literals in `engineering/wheels.py` and
+`wheels/domain.py`) and the twenty-four absorbed cent wheels (`W16`-`W42`, in
+`wheels/cent_wheels.py`), thirty-nine together. It also already holds the item's
+declared junction table and its identity classes (`wheels/quantity_graph.py`,
+Phase 262) and its one dimension table per wheel. So the graph is carried, and
+so is the front end of the discovery layer.
+
+| mark | what it claims |
+|---|---|
+| **AC1** | The graph is a projection and invents nothing: one wheel node per declared wheel and one axiom node per declared axiom, and every `mentions` edge carries the exact exponent the equation gives -- recomputed from the equation text, on every edge -- while a corrupted exponent is refused. |
+| **AC2** | Identity stays wheel-local and only declared: a shared quantity name in two wheels is two nodes; every junction edge joins two quantities the tree holds and which no declared non-identity blocks; and a refused declaration (an unknown endpoint, or a pair whose SI7 dimensions differ) appears as a named gap and adds no edge. |
+| **AC3** | Dimensions are typed: every quantity with a declared SI vector has one `typed_as` edge to an exact exponent-vector node, equal vectors share one node, and a quantity without a vector is a named gap with no edge. |
+| **AC4** | The graph answers a question and does not become a second source: a per-quantity query returns the wheel, the dimension text, the axioms that mention it with their exponents, and its identity class; and that class equals the tree's existing `quantity_graph.classes` for every quantity. |
+| **AC5** | Discovery is a front end over this tree's inventory only: a recognised problem yields candidates with separate coverage and evidence rows, a route row that passes its own run, and a material row that is a gap; an unrecognised problem yields no candidate and one named gap; and an operation this tree does not carry is refused by name, not faked. |
+
+**Taken.** From `axiom_graph.py`: the four node kinds, the five edge kinds,
+the gap rows, the render, and the per-quantity reading.
+
+**Named, not taken, with the reason.**
+
+| the item holds | why this tree does not take it |
+|---|---|
+| `derive_from` (direct enumeration and bounded backward substitution over the graph), `_solve_linear`, `_identity_classes` | This tree already derives across wheels from the same declared junction table -- `engineering.domains.derive_domains` and `engineering.union.derive_across`. A second span solver would give one answer two sources (D21). The graph here reads the existing classes; it does not replace them. |
+| `ground_primitive` and `RELATION_QUERIES` (the `sqrt`/`mult` shape queries) | They ground a primitive in an axiom's shape over the item's own `wheels/*.json`; the tree's wheel data is a Python literal set, and the spoke regression they feed is a pinned take the owner holds. No line of this tree needs the shape query yet. |
+| `discovery.py`'s substrate library, pattern matcher, concepts, envelope, packing, transfer engine, Spice emitter, wheel mapping and operation matrix | None of those modules is in this tree, so no candidate here may rest on them. The front end is carried; the evidence sources behind it are not, and each candidate says so. |
+| the item's `evaluator.HANDLERS` exactness check, `isomorphism_gate.DECLARED_ANALOGIES`, `packing`, `bounding_box` | Absent here; a problem that needs one is refused by name (AC5). |
+
+**Measured, 14 December 2026.** All five marks are met, on the tree's own
+thirty-nine declared wheels.
+
+*AC1.* The graph holds 39 wheel nodes -- one for each declared wheel, the
+fifteen registry wheels and the twenty-four cent wheels -- with 94 axiom nodes
+and 297 `mentions` edges. Every one of the 297 exponents was recomputed from its
+own equation text and matched, with 0 mismatches, and a planted exponent is
+refused.
+
+*AC2.* 37 shared names stay two or more wheel-local nodes. Of the 59 declared
+junctions, 50 become edges; 11 are refused and named: 7 name a quantity the
+tree does not hold (`W1.charge`, `W32.viscosity`, `W4.energy`, the two `W35`
+endpoints, ...) and 4 fail the dimension test (`W1.voltage` against
+`W20.stress`, `W12.area` against `W34.pipe_radius`, and two `W36`
+`pair_penetration` pairs). 14 of the 15 declared non-identities hold as
+barriers; the fifteenth, `W37.relaxation_time` against `W4`, names a quantity
+the tree does not hold and is named as guarding nothing.
+
+*AC3.* 240 of the 241 quantities are typed to 66 dimension nodes, one per exact
+eight-axis vector. The one without a vector is `W42`'s
+`sign_of(applied_load - critical_load)`, an opaque sign factor the wheel's table
+does not hold; it is a named gap with no edge, not a guess.
+
+*AC4.* For every quantity the reading equals `quantity_graph.classes`. 13
+quantities live in a wheel's table but not in the tree's identity table (only
+that wheel names them), so they read as singletons; the graph says so rather
+than inventing a join. The worked reading `W1.power` gives `L^2 M T^-3`, the
+axiom `power = voltage * current` with exponent 1, and the identity class
+`W1.power, W15.power, W26.luminosity, W41.heat_rate`.
+
+*AC5.* A square root gets its exact core `sqrt_q`, a route row that passes the
+topology audit, a material row that is a gap and a fabrication row that is a
+gap. Note the limit: the square-root route's *run* is held by `tools
+route-assembly` (mark AB5) and is not re-run here. Carrying an irrational gets
+the one-bit loop, run here: input 5/8, mean 7/16, error `-3/16` inside its
+tolerance of one quantum. `make me a sandwich` gives no candidate and one named
+gap; `pack the parts into a container` is recognised and refused by name, with
+one gap and no candidate.
+
+**Marks.** AC1, AC2, AC3, AC4 and AC5 met. `tests/test_axiom_graph.py` holds 5
+tests, `tests/test_method_discovery.py` holds 6, `tools axiom-graph` reads 4 of
+4 marks and `tools discover-method --check` reads 1 of 1. No held check ran:
+the corpus checks, the cache census, the pinned takes and the sign-off gates
+are the owner's.
+
 ## The folders, one at a time
 
 
@@ -843,7 +924,7 @@ it at all. Neither is a reading, and the census counts both.
 |---|---|---|
 | `applications/` | 23 markdown files | no code |
 | `artifacts/` | one PNG | no code |
-| `cent_compiler/` | 76 files: 75 Python (47,658 lines) and one HTML, the compiler; the design solver's core, the certified enclosure core, the log-domain device budget and the route layer with its typed graphs are taken (§8 to §11), the other layers are named as future work | taken in §8, §9, §10 and §11 |
+| `cent_compiler/` | 76 files: 75 Python (47,658 lines) and one HTML, the compiler; the design solver's core, the certified enclosure core, the log-domain device budget, the route layer with its typed graphs and the axiom graph with the discovery front end are taken (§8 to §12), the other layers are named as future work | taken in §8, §9, §10, §11 and §12 |
 | `docs/` | 64 files: 42 top-level markdown, 12 in three subfolders, 6 JSON, 4 Python; the class map of `LEECH_ISOMORPHISM.md` is taken and its corpus figures are reproduced, 34 documents are named as not read | taken in §7 |
 | `examples/` | 90 files: 49 JSON, 23 `.cir` circuits, 17 markdown | no code |
 | `patches/` | 3 patch files and a note | unread |
@@ -855,6 +936,8 @@ it at all. Neither is a reading, and the census counts both.
 *Last altered 13 December 2026 (D23: the folder register -- every folder of the supplied item, with what it holds and its verdict).*
 
 *Last altered 13 December 2026 (Phase 259: §7, the folder `docs/` read by the system its documents name, the 24-bit class map of `LEECH_ISOMORPHISM.md`; the machine already holds the map in `substrate/leech2`, so the round audits the note's statement on the tree's own basis, marks X1 to X4 met, and records the corpus figures as not run).*
+
+*Last altered 14 December 2026 (Phase 266: §12, `axiom_graph.py` with `discovery.py` taken -- the flattened typed graph over the tree's thirty-nine declared wheels and the discovery front end, marks AC1 to AC5 declared before the take and met, with the item's derivation, grounding, substrate, packing and transfer layers named and the tree's 15-wheel note corrected to 39).*
 
 *Last altered 13 December 2026 (Phase 265: §11, `assembly.py` with `typed_graph.py` taken -- the exact delta-sigma loop, a six-defect topology audit and the typed graph, marks AB1 to AB5 declared before the take and met, with the item's sixteen other routes named).*
 

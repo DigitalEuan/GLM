@@ -1,5 +1,32 @@
 # Whiteboard — the round in progress
 
+## No round in flight — the axiom graph and the front end taken (14 December 2026, Phase 266)
+
+**The line.** Item three of the engine list: `axiom_graph.py` with
+`discovery.py`, marks declared before the reading.
+
+**Declared first (§12).** AC1 a projection that invents nothing; AC2 identity
+stays wheel-local and only declared; AC3 dimensions typed, missing ones named;
+AC4 the reading agrees with the tree's own classes; AC5 discovery is a front end
+over this tree's inventory only. All five met.
+
+**Measured.** 39 wheels, 94 axioms, 241 wheel-local quantities, 66 dimension
+nodes, 297 mentions recomputed from their equations with 0 mismatches. 50 of 59
+declared junctions become edges; 11 refused by name (7 unknown endpoint, 4
+dimension gap). 240 of 241 quantities typed. A square root gets `sqrt_q` and a
+route that passes its audit; packing is refused by name.
+
+**Honest note.** The square-root route's *run* is held by `tools route-assembly`
+(AB5) and is not re-run here. The item's `derive_from` is not taken: this tree
+already derives across wheels, and a second solver would be a second source.
+
+**Next.** `machine.py` (1,890 lines, NumPy) with `dynamics.py` and `physical.py`
+with `fabrication.py`.
+
+Resume with `PYTHONPATH=src .venv/bin/python -m glm_universal.tools axiom-graph`.
+
+*Last altered 14 December 2026 (Phase 266).*
+
 ## No round in flight — the route layer taken (13 December 2026, Phase 265)
 
 **The line.** Item two of the engine list: `assembly.py` with `typed_graph.py`,

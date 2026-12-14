@@ -1943,10 +1943,18 @@ PYTHONPATH=src python3 -m glm_universal.tools design-front  # the item's design 
 PYTHONPATH=src python3 -m glm_universal.tools exact-interval  # the item's certified rational enclosures: sqrt by squaring, exp and log by series, pi by Machin
 PYTHONPATH=src python3 -m glm_universal.tools device-budget  # the item's log-domain device binding: its eight error terms, computed on the enclosures
 PYTHONPATH=src python3 -m glm_universal.tools route-assembly  # the item's exact route layer: the delta-sigma loop, a six-defect audit, the typed graph
+PYTHONPATH=src python3 -m glm_universal.tools axiom-graph  # the item's flattened axiom graph: 39 wheels, 94 axioms, exact exponents, refused joins named
+PYTHONPATH=src python3 -m glm_universal.tools discover-method "compute a square root"  # the item's discovery front end: candidates from this tree's own inventory, gaps named
 PYTHONPATH=src python3 src/GLM.py -q "what is the spatial arithmetic"  # the same, as a question
 ```
 
 ---
+
+*Last altered 14 December 2026 (Phase 266: the `axiom-graph` and
+`discover-method` lines above -- the item's `axiom_graph.py` with `discovery.py`
+taken: every declared wheel axiom as a typed node with its exact exponent, the
+declared joins with their refusals named, and a problem read into candidates
+from this tree's inventory only, marks AC1 to AC5 met).*
 
 *Last altered 13 December 2026 (Phase 265: the `route-assembly` line above --
 the item's `assembly.py` with `typed_graph.py` taken: the exact delta-sigma
