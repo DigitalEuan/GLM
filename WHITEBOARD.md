@@ -37,11 +37,11 @@ rational, so the reading is not a two-dimensional special case.
 **The gate, written before the reading was measured** (D13), in
 `tests/test_derivation_planner.py::TestTheOrdinaryQuestion`: at least 4 of the 5
 questions exact through `ask_routed`, 0 answered wrongly, the answer carrying
-the planner's surface and the derive faculty, four texts of another shape not
+the planner's surface and the derive faculty, three texts of another shape not
 read, and a plain distance not turned into a squared one.  Seen: **5 of 5
-exact, 0 wrong, 4 of 4 not read, the control not answered 25**.  The four texts
-not read are a plain distance, two points of two lengths, three points, and a
-bracket with no exact coordinate.
+exact, 0 wrong, 3 of 3 not read, the control not answered 25**.  A fourth text
+-- two points of different lengths -- is read and refused by the law, which
+names the dimension.
 
 **What it does not move.** The ledger's `derived` count is still 2 of 6, and
 reach is still 19 of 20 on the question path.  The reading is checked against

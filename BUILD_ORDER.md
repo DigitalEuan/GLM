@@ -238,8 +238,9 @@ the planner, the grammar, the stepwise planner and the phrased tools refused,
 and keeps it only if the law answers, so no answer a surface gave moves.  Its
 gate was declared in `tests/test_derivation_planner.py` before the reading was
 measured: **4 of 5 questions exact through `ask_routed` (all 5 answer), 0 wrong,
-4 texts of another shape not read, and a plain distance not turned into a
-squared one** -- the fifth question (`square of the distance`) answers 9 too.
+3 texts of another shape not read, two points of different lengths refused by
+the law, and a plain distance not turned into a squared one** -- the fifth
+question (`square of the distance`) answers 9 too.
 The ledger's `derived` count does not rise (still 2 of 6) and reach does not
 move (19 of 20 on the question path).
 

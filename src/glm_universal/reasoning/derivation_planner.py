@@ -318,29 +318,27 @@ def parse_declared(text: str) -> Task:
 
 
 #: The words an ordinary question uses to ask for the law's quantity.
-GEOMETRY_ASKS: Tuple[str, ...] = ("squared distance", "distance squared",
-                                 "square of the distance")
+_GEOMETRY_ASKS: Tuple[str, ...] = ("squared distance", "square of the distance")
+
+
+def _bracketed_point(body: str) -> List[Fraction]:
+    """A bracketed group as exact coordinates; empty when it is not one."""
+    try:
+        return [Fraction(token) for token in body.replace(",", " ").split()]
+    except (ValueError, ZeroDivisionError):
+        return []
 
 
 def _bracketed_points(text: str) -> List[List[Fraction]]:
     """Every bracketed group of exact coordinates in ``text``, in order.
 
     A group is read only when each entry in it is an exact rational, so a
-    bracketed remark such as ``(in metres)`` is not a point.  A decimal is
-    read as the rational it names (``0.5`` as ``1/2``), never as a float.
+    bracketed remark such as ``(in metres)`` is not a point.  A decimal is read
+    as the rational it names (``0.5`` as ``1/2``), never as a float.
     """
-    points: List[List[Fraction]] = []
-    for body in re.findall(r"\(([^()]*)\)", text):
-        point: List[Fraction] = []
-        for token in body.replace(",", " ").split():
-            try:
-                point.append(Fraction(token))
-            except (ValueError, ZeroDivisionError):
-                point = []
-                break
-        if point:
-            points.append(point)
-    return points
+    return [point for point in map(_bracketed_point,
+                                   re.findall(r"\(([^()]*)\)", text))
+            if point]
 
 
 def ask_geometry(question: str) -> Optional[Dict[str, object]]:
@@ -350,18 +348,19 @@ def ask_geometry(question: str) -> Optional[Dict[str, object]]:
     exact coordinates: *what is the squared distance from (0, 3) to (4, 0)?*.
     The premises are written from the text and handed to :func:`plan_declared`,
     so the reading shares the law, the four preconditions in their order and
-    the refusal model of the declared path (D21).
+    the refusal model of the declared path (D21).  Two points of different
+    lengths are refused by the law, which names the dimension.
 
     ``None`` when the question is not of this shape -- it names no squared
-    distance, or it does not carry exactly two bracketed points of one length.
-    The caller then keeps the refusal it already had, so this reading never
-    replaces one refusal with another.
+    distance, or it does not carry exactly two bracketed points.  The caller
+    then keeps the refusal it already had, so this reading never replaces one
+    refusal with another.
     """
     text = question.lower()
-    if not any(ask in text for ask in GEOMETRY_ASKS):
+    if not any(ask in text for ask in _GEOMETRY_ASKS):
         return None
     points = _bracketed_points(question)
-    if len(points) != 2 or len(points[0]) != len(points[1]) or not points[0]:
+    if len(points) != 2:
         return None
     premises = "; ".join(f"coordinate {letter}{axis}={value} -"
                          for letter, point in zip("ab", points)

@@ -7,8 +7,9 @@ on 9 December and is not touched here.
 
 *Last altered 14 December 2026 (Phase 277, `BUILD_ORDER.md` #4: the geometry
 law reached from an ordinary question through the router -- five questions
-answer their exact squared distance, and four texts the reading must not take
-are named, with the gate written down before the reading was measured).*
+answer their exact squared distance, three texts the reading must not take are
+named, and two points of different lengths are refused by the law, with the gate
+written down before the reading was measured).*
 
 *Last altered 14 December 2026 (Phase 276, `BUILD_ORDER.md` #4: ten
 declared squared-distance derivations and five controls, with the gate
@@ -186,7 +187,7 @@ class TestTheOrdinaryQuestion:
 
     Declared before the reading was written: at least 4 of these 5 questions
     answer their exact squared distance through `ask_routed`, the answer is the
-    law's and no lookup's, 0 is answered wrongly, and the four texts the
+    law's and no lookup's, 0 is answered wrongly, and the three texts the
     reading must not take keep the refusal they had.
     """
 
@@ -203,8 +204,6 @@ class TestTheOrdinaryQuestion:
     #: Texts the reading must not take, and why.
     NOT_TAKEN = (
         ("what is the distance from (0, 3) to (4, 0)?", "not squared"),
-        ("what is the squared distance from (0, 3) to (4, 0, 0)?",
-         "points of two lengths"),
         ("what is the squared distance from (0, 3) to (4, 0) to (1, 1)?",
          "three points"),
         ("what is the squared distance from (near) to (far)?",
@@ -240,6 +239,13 @@ class TestTheOrdinaryQuestion:
     def test_a_text_of_another_shape_is_not_read(self):
         for question, why in self.NOT_TAKEN:
             assert dp.ask_geometry(question) is None, why
+
+    def test_two_points_of_different_lengths_are_refused_by_the_law(self):
+        got = dp.ask_geometry("what is the squared distance from (0, 3) to "
+                              "(4, 0, 0)?")
+        assert not got["ok"]
+        assert got["precondition"] == "law"
+        assert "same coordinates" in got["text"]
 
     def test_a_question_the_reading_does_not_take_answers_25_for_nothing(self):
         #  The control: a plain distance is not turned into a squared one.

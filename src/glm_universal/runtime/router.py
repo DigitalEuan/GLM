@@ -309,10 +309,9 @@ def _geometry(text: str) -> Optional[Routed]:
     """
     from ..reasoning.derivation_planner import ask_geometry
     got = ask_geometry(text)
-    if got is None or not got.get("ok"):
+    if got is None or not got["ok"]:
         return None
-    return Routed("planner", True, str(got["answer"]), payload=got,
-                  faculty="derive")
+    return Routed("planner", True, str(got["answer"]), faculty="derive")
 
 
 def _phrased_tool(text: str) -> Optional[Routed]:
