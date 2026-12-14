@@ -5,6 +5,12 @@ Created 10 December 2026 (the roadmap round, P3).  The marks are those of
 written; the answer key is ``reasoning.derivation_tasks``, which was declared
 on 9 December and is not touched here.
 
+*Last altered 14 December 2026 (Phase 282, `BUILD_ORDER.md` #4: the eigenvalue
+program of `runtime/derivation_two_frames` is a law of the planner -- six
+declared problems exact through it, its own four refusals, four controls at
+their own precondition, and the frame's phrase read by
+`ask_eigenvalue_problem`).*
+
 *Last altered 14 December 2026 (Phase 281, `BUILD_ORDER.md` #4: the
 maximum-entropy program of `runtime/derivation_two_frames` is a law of the
 planner -- four declared problems exact through it, its own four refusals, four
@@ -716,6 +722,111 @@ class TestTheMaximumEntropyLaw:
             {"mean": "mu", "variance": "sigma^2"}
         with pytest.raises(ME.MaxEntError):
             ME.parse_constraints("mean")
+
+
+class TestTheEigenvalueProblemLaw:
+    """`BUILD_ORDER.md` #4, Phase 282: the eigenvalue program's law.
+
+    The gate, declared before it was measured (D13): the program's own six
+    declared problems answer through :func:`derivation_planner.plan_declared`
+    with its own eigenvalue, index range and eigenfunction (6 of 6, 0 wrong);
+    its own four refusals are the law's, in its own words; four controls are
+    refused at their own precondition; and the frame's phrasing reaches the
+    same law with the same answer.
+    """
+
+    ODE = "d2(y)/dx2+lambda*y=0"
+
+    #: ``(conditions, eigenvalue, index range, eigenfunction)`` from the
+    #: program's own declared cases (:data:`evaluation.derivation_two_cases`).
+    DERIVATIONS = (
+        (("y(0)=0", "y(L)=0"), "(n*pi/L)^2", "n = 1, 2, 3, ...",
+         "sqrt(2/L)*sin(n*pi*x/L)"),
+        (("d(y)/dx(0)=0", "d(y)/dx(L)=0"), "(n*pi/L)^2",
+         "n = 0, 1, 2, ...",
+         "1/sqrt(L) for n = 0; sqrt(2/L)*cos(n*pi*x/L)"),
+        (("y(0)=0", "d(y)/dx(L)=0"), "((2*n - 1)*pi/(2*L))^2",
+         "n = 1, 2, 3, ...", "sqrt(2/L)*sin((2*n - 1)*pi*x/(2*L))"),
+        (("d(y)/dx(0)=0", "y(L)=0"), "((2*n - 1)*pi/(2*L))^2",
+         "n = 1, 2, 3, ...", "sqrt(2/L)*cos((2*n - 1)*pi*x/(2*L))"),
+        (("y(0)=y(2*pi)", "d(y)/dx(0)=d(y)/dx(2*pi)"), "m^2",
+         "m = 0, +-1, +-2, ...", "exp(i*m*x)/sqrt(2*pi)"),
+        (("y(0)=y(L)", "d(y)/dx(0)=d(y)/dx(L)"), "(2*pi*m/L)^2",
+         "m = 0, +-1, +-2, ...", "exp(2*pi*i*m*x/L)/sqrt(L)"),
+    )
+
+    def _text(self, conditions):
+        premises = [f"equation={self.ODE} equation"]
+        premises += [f"condition {axis}={condition} condition"
+                     for axis, condition in enumerate(conditions, start=1)]
+        return "; ".join(premises) + \
+            " at what are the eigenvalues and eigenfunctions?"
+
+    def test_the_programs_problems_answer_through_the_law(self):
+        for conditions, lam, index, function in self.DERIVATIONS:
+            got = dp.plan_declared(self._text(conditions))
+            assert got["ok"], got
+            assert got["law"] == "eigenvalue problem"
+            assert got["plan"] == list(dp.DECLARED_PLAN)
+            assert got["value"] == lam, conditions
+            assert got["eigen"].index == index, conditions
+            assert got["eigen"].eigenfunction == function, conditions
+
+    def test_the_value_is_the_programs_own_text(self):
+        got = dp.plan_declared(self._text(("y(0)=0", "y(L)=0")))
+        assert got["answer"] == ("lambda_n = (n*pi/L)^2, n = 1, 2, 3, ...; "
+                                 "y = sqrt(2/L)*sin(n*pi*x/L)")
+
+    def test_the_programs_refusals_are_the_laws(self):
+        cases = (
+            #  A second-order problem with one condition.
+            (f"equation={self.ODE} equation; condition 1=y(0)=0 condition",
+             "UNDERDETERMINED"),
+            #  A condition mixing y and y' at one end: no closed form.
+            (f"equation={self.ODE} equation; condition 1=y(0)+d(y)/dx(0)=0 "
+             "condition; condition 2=y(L)=0 condition", "TRANSCENDENTAL"),
+            #  A coefficient that varies with x.
+            ("equation=d2(y)/dx2+lambda*y*x=0 equation; "
+             "condition 1=y(0)=0 condition; "
+             "condition 2=y(L)=0 condition", "UNSUPPORTED"),
+            #  More than two conditions.
+            (f"equation={self.ODE} equation; condition 1=y(0)=0 condition; "
+             "condition 2=y(L)=0 condition; "
+             "condition 3=d(y)/dx(0)=0 condition", "UNREADABLE"),
+        )
+        for premises, code in cases:
+            got = dp.plan_declared(
+                premises + " at what are the eigenvalues and eigenfunctions?")
+            assert not got["ok"], premises
+            assert got["precondition"] == "law", premises
+            assert got["witness"] == code, premises
+
+    def test_the_four_preconditions_are_checked_in_order(self):
+        question = " at what are the eigenvalues and eigenfunctions?"
+        cases = (
+            ("condition 1=y(0)=0 condition", "law"),        # no equation
+            (f"equation={self.ODE} equation; "
+             "condition 1=hole condition", "data"),
+            ("equation=2 m; condition 1=y(0)=0 condition", "unit"),
+            (f"equation={self.ODE} equation; "
+             "condition 2=? condition", "unknowns"),
+        )
+        for premises, precondition in cases:
+            got = dp.plan_declared(premises + question)
+            assert not got["ok"], premises
+            assert got["precondition"] == precondition, premises
+
+    def test_the_frames_phrasing_is_read_here(self):
+        got = dp.ask_eigenvalue_problem(
+            "solve eigenvalue problem for y(x): d2(y)/dx2 + lambda*y = 0; "
+            "y(0) = 0; y(L) = 0")
+        assert got["ok"], got
+        assert got["value"] == "(n*pi/L)^2"
+        assert got["eigen"].kinds == ("D", "D")
+        assert got["parts"] == ["d2(y)/dx2 + lambda*y = 0", "y(0) = 0",
+                                "y(L) = 0"]
+        assert dp.ask_eigenvalue_problem(
+            "solve eigenvalue problem for y(x) d2(y)/dx2") is None
 
 
 class TestTheMarks:

@@ -21,9 +21,12 @@ column-3 script (:mod:`glm_universal.runtime.derivation_two_scripts`):
   :func:`glm_universal.reasoning.derivation_planner.ask_maximum_entropy` --
   the typed planner's maximum-entropy law -- and
   :mod:`glm_universal.reasoning.maxent`, which computes it (Phase 281);
-* ``solve eigenvalue problem for Y(X): d2(Y)/dX2 + lambda*Y = 0; BC; BC``
-  and ``derive transmission coefficient for V(x) = ...[, E > V0]`` --
-  :mod:`glm_universal.reasoning.spectral`;
+* ``solve eigenvalue problem for Y(X): d2(Y)/dX2 + lambda*Y = 0; BC; BC``,
+  which reads through
+  :func:`glm_universal.reasoning.derivation_planner.ask_eigenvalue_problem`
+  -- the typed planner's eigenvalue law -- and ``derive transmission
+  coefficient for V(x) = ...[, E > V0]`` --
+  :mod:`glm_universal.reasoning.spectral` (Phase 282);
 * ``derive decimation-in-frequency fft for N = ...`` (or ``-time``) --
   :mod:`glm_universal.reasoning.fft_derivation`.
 
@@ -40,6 +43,11 @@ counting bound; the propositional core, proved by the G4ip prover of Phase
 Where a question also asks for an account (*explain the physical
 significance*), the computed part is answered and the rest is named as the
 refusal ``EXPLANATION`` inside the reading.
+
+*Last altered 14 December 2026 (Phase 282: the `solve eigenvalue problem`
+  operation reads its phrasing through
+  `reasoning.derivation_planner.ask_eigenvalue_problem`, so the frame parses
+  nothing itself and its refusals are the typed planner's).*
 
 *Last altered 14 December 2026 (Phase 281: the `derive maximum entropy
   density on ...` operation reads its phrasing through
@@ -404,11 +412,11 @@ _SAMPLE_PARAMS = ({"mu": Fraction(3, 2), "var": Fraction(4)},
                   {"mu": Fraction(0), "var": Fraction(1, 9)})
 
 
-#: The codes the maximum-entropy program refuses with, which the frame shows
-#: as its own.  Any other witness is a declaration failure, so it is shown as
-#: ``UNREADABLE`` rather than passed through (Phase 281).
-_MAXENT_CODES = ("UNREADABLE", "UNBOUNDED", "TRANSCENDENTAL", "UNSUPPORTED",
-                 "INCONSISTENT")
+#: The codes the programs behind the frames refuse with, which the frames show
+#: as their own.  Any other witness is a declaration failure, so it is shown as
+#: ``UNREADABLE`` rather than passed through (Phases 281 and 282).
+_PROGRAM_CODES = ("UNREADABLE", "UNBOUNDED", "TRANSCENDENTAL", "UNSUPPORTED",
+                  "INCONSISTENT", "UNDERDETERMINED")
 
 
 def maxent_reading(text: str, frame: str = "maximum_entropy",
@@ -431,7 +439,7 @@ def maxent_reading(text: str, frame: str = "maximum_entropy",
                         col1 or text, backing=backing)
     if not got["ok"]:
         why = str(got["text"]).removeprefix("refused: ")
-        code = str(got["witness"]) if got["witness"] in _MAXENT_CODES else \
+        code = str(got["witness"]) if got["witness"] in _PROGRAM_CODES else \
             "UNREADABLE"
         return _refusal(frame, code, why, col1 or text, backing=backing)
     r = got["record"]
@@ -495,23 +503,36 @@ def _py_sub(text: str, *pairs: str) -> str:
 
 def eigen_reading(text: str, frame: str = "eigenvalue_problem",
                   col1: str = "", source: str = "") -> Reading:
-    backing = "reasoning.spectral.eigenvalue_problem"
-    head, _, body = text.partition(":")
-    parts = [p.strip() for p in body.split(";") if p.strip()]
-    if not parts:
+    """The frame's phrasing, read and refused by the planner's own law.
+
+    *solve eigenvalue problem for y(x): d2(y)/dx2 + lambda*y = 0; y(0) = 0;
+    y(L) = 0* is written as a declaration and handed to
+    :func:`reasoning.derivation_planner.ask_eigenvalue_problem` (Phase 282), so
+    the frame keeps no reader of its own: one reader, one law and one refusal
+    model serve the frame and the typed graph.  The frame keeps what is its
+    own, its column 1 and the column-3 script that rebuilds the spectrum and
+    rejects a mutated eigenvalue; and a Robin end the law refuses
+    ``TRANSCENDENTAL`` still goes to the frame that solves it (Phase 118).
+    """
+    from ..reasoning.derivation_planner import ask_eigenvalue_problem
+    backing = "reasoning.derivation_planner.ask_eigenvalue_problem"
+    got = ask_eigenvalue_problem(EIGEN + text)
+    if got is None:
         return _refusal(frame, "UNREADABLE", "no equation", col1 or text,
                         backing=backing)
-    try:
-        e = SP.eigenvalue_problem(parts[0], parts[1:])
-    except SP.SpectralError as err:
-        if err.code == "TRANSCENDENTAL":       # Phase 118, a Robin end
-            rob = D3.robin_reading(parts, frame, col1 or text, MUTATE[0])
-            if rob is not None:
-                return rob
-        return _refusal(frame, err.code, err.why, col1 or text,
-                        backing=backing)
+    parts = got["parts"]
     col1 = col1 or f"the eigenvalues and normalised eigenfunctions of " \
                    f"{parts[0]} with {'; '.join(parts[1:])}"
+    if not got["ok"]:
+        why = str(got["text"]).removeprefix("refused: ")
+        witness = str(got["witness"])
+        if witness == "TRANSCENDENTAL":       # Phase 118, a Robin end
+            rob = D3.robin_reading(parts, frame, col1, MUTATE[0])
+            if rob is not None:
+                return rob
+        code = witness if witness in _PROGRAM_CODES else "UNREADABLE"
+        return _refusal(frame, code, why, col1, backing=backing)
+    e = got["eigen"]
     lam = e.eigenvalue
     if MUTATE[0]:
         lam = f"2*({lam})"
@@ -525,8 +546,7 @@ def eigen_reading(text: str, frame: str = "eigenvalue_problem",
     length = e.length.replace(" ", "")
     script = DS.eigen_script(e.kinds, lam, length, fn, amp, idx,
                              e.zero_eigen, e.freq)
-    value = (f"lambda_{'m' if e.kinds == ('P', 'P') else 'n'} = "
-             f"{e.eigenvalue}, {e.index}; {e.y} = {e.eigenfunction}")
+    value = str(got["answer"])
     col2 = (f"{e.negative}. {e.zero_text}. lambda = k^2 > 0: "
             f"{e.y} = A*cos(k*{e.x}) + B*sin(k*{e.x}); {e.characteristic}. "
             f"Normalised by {e.normalisation}")

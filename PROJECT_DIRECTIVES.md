@@ -178,7 +178,7 @@ it. It is on the close checklist of [`ITERATE.md`](ITERATE.md) §4.1.
 
 **Standing rules for anyone — person or machine — working on this repository.**
 
-These are not style preferences. There are <!--figure:directive-count-->22<!--/figure-->
+These are not style preferences. There are <!--figure:directive-count-->24<!--/figure-->
 of them, and each one exists because ignoring it has cost
 this project time or fidelity; each one names the **instrument** that
 enforces it, so that a directive can be checked rather than remembered.

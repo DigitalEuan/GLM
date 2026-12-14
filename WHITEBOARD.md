@@ -1,6 +1,74 @@
 # Whiteboard — the round in progress
 
-## No round in flight — the entropy frame reads through the law too (14 December 2026, Phase 281) — **a cleanup round by the metric**
+## No round in flight — the eigenvalue frame reads through the law too (14 December 2026, Phase 282) — **a cleanup round by the metric**
+
+**The line.** Move `BUILD_ORDER.md` #4's next `runtime/derivation_*` operation
+-- the eigenvalue problem -- into the typed planner through the same one-reader
+pattern as the code and entropy operations, declare its benchmark before
+measuring it, and repair the stale test-figure counts so `test_figures` passes.
+
+**One reader.** `solve eigenvalue problem for y(x): d2(y)/dx2 + lambda*y = 0;
+y(0) = 0; y(L) = 0` is now the planner's **eigenvalue problem** law.
+`reasoning.derivation_planner.ask_eigenvalue_problem` writes the words as a
+declaration (`equation=d2(y)/dx2+lambda*y=0 equation; condition 1=y(0)=0
+condition; …`) and runs `plan_task`; `reasoning.spectral.eigenvalue_problem`
+decides the sign of lambda and reads the spectrum off the determinant's zeros,
+so the frame and the declared path solve a problem by one definition (D21).
+The frame (`eigen_reading`) parses nothing: it prints the law's answer and
+rebuilds its column-3 script from the record that comes back.  A Robin end the
+law refuses `TRANSCENDENTAL` still goes to the frame that solves Robin
+problems (Phase 118), and that frame's own refusal is the one shown.
+
+| declared question | answer |
+|---|---|
+| y(0) = 0, y(L) = 0 | lambda_n = (n*pi/L)^2, n = 1, 2, 3, ...; y = sqrt(2/L)*sin(n*pi*x/L) |
+| d(y)/dx(0) = 0, d(y)/dx(L) = 0 | lambda_n = (n*pi/L)^2, n = 0, 1, 2, ...; y = 1/sqrt(L) for n = 0; sqrt(2/L)*cos(n*pi*x/L) |
+| y(0) = 0, d(y)/dx(L) = 0 | lambda_n = ((2*n - 1)*pi/(2*L))^2, n = 1, 2, 3, ...; y = sqrt(2/L)*sin((2*n - 1)*pi*x/(2*L)) |
+| d(y)/dx(0) = 0, y(L) = 0 | lambda_n = ((2*n - 1)*pi/(2*L))^2, n = 1, 2, 3, ...; y = sqrt(2/L)*cos((2*n - 1)*pi*x/(2*L)) |
+| y(0) = y(2*pi), d(y)/dx(0) = d(y)/dx(2*pi) | lambda_m = m^2, m = 0, +-1, +-2, ...; y = exp(i*m*x)/sqrt(2*pi) |
+| y(0) = y(L), d(y)/dx(0) = d(y)/dx(L) | lambda_m = (2*pi*m/L)^2, m = 0, +-1, +-2, ...; y = exp(2*pi*i*m*x/L)/sqrt(L) |
+| one condition only | refused `UNDERDETERMINED`: a second-order problem needs two conditions |
+| a condition mixing y and y' at one end | refused `TRANSCENDENTAL`: no closed-form root |
+| a coefficient that varies with x | refused `UNSUPPORTED` |
+| three conditions | refused `UNREADABLE`: more than two conditions |
+
+The first six are the program's own declared problems.  The last four are its
+own refusals, kept as the law's and shown by the frame with the same codes.
+
+**The gate, written before the law was measured** (D13),
+`tests/test_derivation_planner.py::TestTheEigenvalueProblemLaw` and
+`tests/test_derivation_two.py::TestTheEigenvalueFrameReadsThroughTheLaw`: the
+program's own six problems give its own eigenvalue, index range and
+eigenfunction through the law -- **6 of 6, 0 wrong**; its own four refusals are
+the law's, in its own words; four controls are refused at their own
+precondition (no equation at the law, a hole at the data, an equation in metres
+at the unit, an unknown condition at the unknowns); the frame's answer is
+exactly the law's; a patched `ask_eigenvalue_problem` is what answers, which
+shows the frame has no reader of its own; and a Robin end still reaches the
+Robin frame.  Seen: **103 passed** in the two files, `eigen_marks` **6 of 6**,
+`maxent_marks` **4 of 4**, `code_marks` **11 of 11** and `refusal_marks`
+**14 of 14** unchanged.
+
+**The figures, repaired.** `test_figures` was failing on 19 subtests: the
+documents said `287 test files` where the tree holds 337, and four other
+sentinels had drifted the same way.  `FIGURES.md` was rewritten by
+`python -m glm_universal.figures --write`, and the 49 stale inline markers in
+15 documents were rewritten from the same computation, leaving every passage
+marked as a record of a past round untouched.  The report now reads **589
+figures, 589 fresh, 0 stale, holds**.
+
+**What did not move.** `derived` is still 2 of 6 and reach still 19 of 20, so by
+the metric this is a **cleanup round**, and it says so.
+
+**Not run.** No corpus check, cache census, pinned take or sign-off gate: they
+are held (`AGENTS.md` §0).  Lean is not installed.  No scored set was re-taken.
+
+**Next.** #4's remaining work: transmission and the FFT in the same graph, the
+layer-escalation instrument, and the Lean-backed certificates.
+
+---
+
+## Stood — the entropy frame reads through the law too (14 December 2026, Phase 281) — **a cleanup round by the metric**
 
 **The line.** Move `BUILD_ORDER.md` #4's next `runtime/derivation_*` operation
 -- the maximum-entropy program -- into the typed planner through the same

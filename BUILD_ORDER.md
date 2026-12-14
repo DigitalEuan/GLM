@@ -7,7 +7,10 @@ Items are ordered by **leverage on the aim**, not by size: a cheap derivation th
 existing facts outranks a large new register. Companion to directive D24.*
 
 **Created 14 December 2026. Last altered 14 December 2026** (item #4 is taken
-four steps today: the `derive maximum entropy density on ...` program of
+five steps today: the `solve eigenvalue problem for ...` program of
+`runtime/derivation_two_frames` is a law of the typed planner too, and the frame
+reads its own phrasing through it -- one reader, one refusal model.  Before
+that: the `derive maximum entropy density on ...` program of
 `runtime/derivation_two_frames` is a law of the typed planner too, and the frame
 reads its own phrasing through it -- one reader, one refusal model.  Before
 that, the `decide unique decodability` program was moved the same way.  Before
@@ -231,7 +234,36 @@ derives. Extend the exact-arithmetic `dynamics` cases into reusable templates.
 **Gate.** Each new derivation class passes its own pre-registered benchmark (≥90% exact,
 0 confident-wrong); each Lean-backed derive builds clean, 0 `sorry`.
 
-**Where it stands (14 December 2026, Phase 281).** The entropy program is in
+**Where it stands (14 December 2026, Phase 282).** The eigenvalue program is in
+the graph, and the frame reads through it.  `solve eigenvalue problem for
+Y(X): d2(Y)/dX2 + lambda*Y = 0; BC; BC` -- the fifth instruction of
+`runtime/derivation_two_frames` -- is now the typed planner's **eigenvalue
+problem** law: the equation and each condition are declared
+(`equation=d2(y)/dx2+lambda*y=0 equation; condition 1=y(0)=0 condition; ...`),
+and `reasoning.spectral.eigenvalue_problem` settles the sign of lambda by the
+determinant and reads the spectrum off its zeros.  The frame (`eigen_reading`)
+parses nothing: it calls `ask_eigenvalue_problem`, prints the law's answer and
+rebuilds its column-3 script from the record the law returns; a Robin end the
+law refuses `TRANSCENDENTAL` still reaches the frame that solves it.  The
+program's own refusals are the law's -- one condition is `UNDERDETERMINED`, a
+condition mixing `y` and `y'` is `TRANSCENDENTAL`, a varying coefficient is
+`UNSUPPORTED`, three conditions is `UNREADABLE` -- and a hole, a wrong unit, an
+unknown condition and a missing equation are refused at their own precondition.
+Its benchmark was declared in `tests/test_derivation_planner.py` and
+`tests/test_derivation_two.py` before it was measured (D13): **the program's own
+six declared problems give its own eigenvalue, index range and eigenfunction
+through the law -- 6 of 6 and 0 wrong; its own four refusals are the law's, in
+its own words; four controls are refused at their own precondition; and the
+frame's answer is exactly the law's.**  `eigen_marks` holds at **6 of 6**.
+`derived` is still 2 of 6 and reach still 19 of 20, so by the metric this is a
+**cleanup round**, and it says so.
+
+The same round repairs the stale test-figure counts: `FIGURES.md` is rewritten
+by `python -m glm_universal.figures --write`, and the 49 stale inline markers in
+15 documents are rewritten from the same computation, so `test_figures` reads
+**589 figures, 589 fresh, 0 stale** and holds.
+
+**Where it stood (14 December 2026, Phase 281).** The entropy program is in
 the graph, and the frame reads through it.  `derive maximum entropy density on
 SUPPORT [with CONSTRAINTS]` -- the fourth instruction of
 `runtime/derivation_two_frames` -- is now the typed planner's **maximum entropy**

@@ -1584,8 +1584,8 @@ so a confident wrong answer is worse than a refusal). Write-up:
 [`CAPABILITY_ASSESSMENT.md`](CAPABILITY_ASSESSMENT.md).
 
 **The Lean development, addressed.** `reasoning/lean_address.py` gives each of
-the <!--figure:lean-declarations-->9,845<!--/figure--> declarations a deterministic Leech address computed from 24 structural
-counts of its statement. Read back exactly <!--figure:lean-declarations-->9,845<!--/figure-->/<!--figure:lean-declarations-->9,845<!--/figure--> with 0 coordinate errors;
+the <!--figure:lean-declarations-->9,848<!--/figure--> declarations a deterministic Leech address computed from 24 structural
+counts of its statement. Read back exactly <!--figure:lean-declarations-->9,848<!--/figure-->/<!--figure:lean-declarations-->9,848<!--/figure--> with 0 coordinate errors;
 3989 distinct addresses, and the quantiser adds no conflation of its own;
 nearest-by-address shares a file 817 times against 35 for a SHA-256 control and
 29 for a seeded reshuffle, with chance at ≈ 0.80 %. `report lean`.
@@ -1599,7 +1599,7 @@ where the structural address holds 258 → 182. Write-up:
 [`ANONYMOUS_REGISTER_STUDY.md`](studies/ANONYMOUS_REGISTER_STUDY.md).
 
 **The standing rules, as instruments.**
-[`PROJECT_DIRECTIVES.md`](PROJECT_DIRECTIVES.md) states <!--figure:directives-->22 standing rules<!--/figure--> and
+[`PROJECT_DIRECTIVES.md`](PROJECT_DIRECTIVES.md) states <!--figure:directives-->24 standing rules<!--/figure--> and
 names the instrument for each. `reasoning/directives.py` parses that file and
 gives each instrument a live verdict (`report directives`) — **22 of 22** with
 every named instrument present (D17 date stamps, D18 wobble, D19 reversibility,
@@ -1630,8 +1630,8 @@ twenty questions rather than three samples. `tools oracle`. Write-up:
 **The field surface, and what it was worth.** `runtime/fields.py` answers one
 named field of one named row — `field atomic_weight_u of carbon` — over
 <!--figure:fieldsurface-tables-->14<!--/figure--> declared tables holding
-<!--figure:fieldsurface-rows-->21,067<!--/figure--> rows and
-<!--figure:fieldsurface-pairs-->119,980<!--/figure--> addressable `(row,
+<!--figure:fieldsurface-rows-->21,976<!--/figure--> rows and
+<!--figure:fieldsurface-pairs-->125,434<!--/figure--> addressable `(row,
 field)` pairs: the element and molecule source rows, one table per register's
 carrier attributes, the Lean address book, the package's own top-level
 definitions, and a registry of declared zero-argument functions whose returned
@@ -1746,7 +1746,7 @@ refused, which is what *declared* costs. `tools scales`. Write-up:
 
 **Typed question plans.** `runtime/semantic_plan.py` is the bridge from an
 English question to the operations the session already has:
-**<!--figure:plans-frames-->20<!--/figure-->** frames, each of which reads one
+**<!--figure:plans-frames-->26<!--/figure-->** frames, each of which reads one
 shape of question into a plan whose slots are grounded against the field
 surface and the row's own fields, run, and accepted only when every licensed
 plan agrees; with none licensed the answer is the grammar's own. Two frames
@@ -1848,7 +1848,7 @@ units reach `PROJECT_DIRECTIVES.md` (120 before Phase 78; see
 [`studies/ITERATION_COST_STUDY.md`](studies/ITERATION_COST_STUDY.md) §5g).
 
 The seven instruments in the ledger beside the
-<!--figure:test-files-->287 test files<!--/figure--> are `lean-build`,
+<!--figure:test-files-->337 test files<!--/figure--> are `lean-build`,
 `lean-sorry-free`, `capabilities`, `benchmarks`, `evaluation`, `replay` and
 `figures`. `replay` (Phase 174) is the evaluation's replay gate of Phase 171,
 column 3 run for every case expected answered, so the close runs it when what

@@ -22,6 +22,12 @@ No float is built anywhere: premises are read as :class:`fractions.Fraction`,
 the arithmetic is Fraction arithmetic, and the answer is rendered by
 :func:`exact_forms.decimal` or as a fraction (D7, D21).
 
+*Last altered 14 December 2026 (Phase 282, `BUILD_ORDER.md` #4: the
+``solve eigenvalue problem for Y(X): ...`` program of
+``runtime/derivation_two_frames`` is a law here too --
+:func:`ask_eigenvalue_problem` reads the frame's own phrasing and runs
+:func:`plan_task`, so the frame keeps no reader of its own).*
+
 *Last altered 14 December 2026 (Phase 281, `BUILD_ORDER.md` #4: the
 ``derive maximum entropy density on SUPPORT [with CONSTRAINTS]`` program of
 ``runtime/derivation_two_frames`` is a law here too --
@@ -78,6 +84,7 @@ from fractions import Fraction
 from typing import Dict, List, Optional, Sequence, Tuple
 
 from . import maxent as ME
+from . import spectral as SP
 from .coding_theory import (CodingError, canonical_prefix_code, decide_words,
                             kraft_sum, parse_code)
 from .derivation_tasks import KINDS, PER_KIND, TASKS, Task
@@ -103,6 +110,9 @@ __all__ = [
     "MAXENT_ASK",
     "maxent_task",
     "ask_maximum_entropy",
+    "EIGEN_ASK",
+    "eigen_task",
+    "ask_eigenvalue_problem",
     "declared_report",
     "plan_task",
     "run_all",
@@ -120,7 +130,7 @@ PRECONDITIONS: Tuple[str, ...] = ("law", "data", "unit", "unknowns")
 #: the support and the constraint of a maximum-entropy problem (Phase 281),
 #: whose values are symbols (``mu``, ``sigma^2``) and intervals, not numbers.
 SYMBOL_UNITS: Tuple[str, ...] = ("formula", "element", "codeword", "support",
-                                 "constraint")
+                                 "constraint", "equation", "condition")
 
 #: The steps a declared derivation runs: the four checks in their declared
 #: order, then the value.  A declared task carries no hand-written step list,
@@ -193,6 +203,15 @@ LAWS: Dict[str, Law] = {
         "the density of greatest differential entropy is f* = exp(l0 + sum "
         "l_i T_i), and h(f*) = -l0 - sum l_i c_i",
         ("a support", "a constraint")),
+    #  A fourth program moved into the graph (Phase 282): the eigenvalue
+    #  problem of `runtime/derivation_two_frames`, whose law is that the sign
+    #  of lambda is settled by the determinant and that the zeros of its
+    #  characteristic function are the spectrum.
+    "eigenvalue problem": Law(
+        "eigenvalue problem",
+        "y'' + lambda*y = 0 with two end conditions has lambda = k^2, and the "
+        "zeros of the determinant are the spectrum",
+        ("an equation", "a condition")),
 }
 
 #: The element names the fraction law knows, as symbols.
@@ -262,6 +281,8 @@ def _asked_law(question: str) -> Optional[str]:
     #  it is the law that computes it (Phase 281).
     if "maximum entropy" in text:
         return "maximum entropy"
+    if "eigenvalue" in text:
+        return "eigenvalue problem"
     if "prefix code" in text:
         return "prefix code"
     if "molar mass" in text:
@@ -591,6 +612,9 @@ def plan_task(task: Task) -> Dict[str, object]:
     if asked == "maximum entropy" and "support" not in by_name:
         return _refusal("law", f"refused: {law.says} needs a support, and none "
                         "is declared", "no support", plan)
+    if asked == "eigenvalue problem" and "equation" not in by_name:
+        return _refusal("law", f"refused: {law.says} needs an equation, and "
+                        "none is declared", "no equation", plan)
 
     #  -- 2. the data ------------------------------------------------------
     for name, value, unit, _source in premises:
@@ -623,6 +647,8 @@ def plan_task(task: Task) -> Dict[str, object]:
         return _unique_decodability(by_name, plan)
     if asked == "maximum entropy":
         return _maximum_entropy(by_name, plan)
+    if asked == "eigenvalue problem":
+        return _eigenvalue_problem(by_name, plan)
     try:
         computed = _compute(asked, by_name, task.question)
     except LawRefusal as refusal:              # a law whose divisor is 0
@@ -733,6 +759,17 @@ def _unit_check(asked: str,
                 continue
             if unit not in ("constraint", "?"):
                 return unit, (f"a constraint is written in the unit constraint, "
+                              f"and {unit} is not one")
+    if asked == "eigenvalue problem":
+        if "equation" in by_name and unit_of("equation") not in ("equation", "?"):
+            return unit_of("equation"), (
+                f"an equation is written in the unit equation, and "
+                f"{unit_of('equation')} is not one")
+        for name, _value, unit, _source in premises:
+            if name == "equation":
+                continue
+            if unit != "condition":
+                return unit, (f"a condition is written in the unit condition, "
                               f"and {unit} is not one")
     return None
 
@@ -1034,6 +1071,107 @@ def ask_maximum_entropy(text: str) -> Optional[Dict[str, object]]:
     if task is None:
         return None
     return dict(plan_task(task))
+
+
+def _eigenvalue_problem(by_name: Dict[str, Tuple[str, str, str, str]],
+                        plan: Sequence[str]) -> Dict[str, object]:
+    """The spectrum and eigenfunctions, by the program's own law.
+
+    :func:`reasoning.spectral.eigenvalue_problem` decides the sign of lambda
+    and reads the spectrum off the zeros of the determinant, so the typed
+    planner and the frame of ``runtime/derivation_two_frames`` solve one
+    problem from one definition (D21).  The conditions are read in the order
+    they are declared, which is the frame's own order.
+
+    The program's own refusal is the law's: one condition is
+    ``UNDERDETERMINED``, a condition mixing ``y`` and ``y'`` at one end is
+    ``TRANSCENDENTAL``, a coefficient that varies with x is ``UNSUPPORTED``,
+    and more than two conditions is ``UNREADABLE``.  The program's record comes
+    back on ``"eigen"``, so a caller that must rebuild the column-3 script
+    parses nothing itself.
+    """
+    equation = by_name["equation"][1]
+    conditions = [value for name, value, _unit, _source in by_name.values()
+                  if name != "equation"]
+    try:
+        eigen = SP.eigenvalue_problem(equation, conditions)
+    except SP.SpectralError as refusal:
+        return _refusal("law", f"refused: {refusal.why}", refusal.code, plan)
+    text = (f"lambda_{'m' if eigen.kinds == ('P', 'P') else 'n'} = "
+            f"{eigen.eigenvalue}, {eigen.index}; {eigen.y} = "
+            f"{eigen.eigenfunction}")
+    answer = _answer(text, eigen.eigenvalue, plan, "eigenvalue problem")
+    answer["eigen"] = eigen
+    return answer
+
+
+#: The instruction the frame of ``runtime/derivation_two_frames`` reads, kept
+#: here beside the law it reaches so the two words cannot drift apart.
+EIGEN_ASK = "solve eigenvalue problem for "
+
+
+def _eigen_parts(text: str) -> Optional[List[str]]:
+    """The equation and the conditions of the frame's eigenvalue instruction."""
+    low = text.lower()
+    start = low.find(EIGEN_ASK)
+    if start < 0:
+        return None
+    _head, sep, body = text[start + len(EIGEN_ASK):].partition(":")
+    if not sep:
+        return None
+    parts = [part.strip() for part in body.split(";") if part.strip()]
+    return parts or None
+
+
+def eigen_task(text: str) -> Optional[Task]:
+    """The frame's eigenvalue instruction read as this planner's task.
+
+    *solve eigenvalue problem for y(x): d2(y)/dx2 + lambda*y = 0; y(0) = 0;
+    y(L) = 0* becomes ``equation=d2(y)/dx2+lambda*y=0 equation; condition 1=y(0)=0
+    condition; condition 2=y(L)=0 condition at what are the eigenvalues and
+    eigenfunctions?``.  The whitespace is removed because the program removes it
+    itself, so the declared value and the frame's text are the same equation.
+
+    Raises :class:`ValueError` when a condition cannot be declared, so the
+    caller shows one refusal and parses nothing again.
+    """
+    parts = _eigen_parts(text)
+    if parts is None:
+        return None
+    squash = lambda part: "".join(part.split())
+    premises = [f"equation={squash(parts[0])} equation"]
+    premises += [f"condition {axis}={squash(part)} condition"
+                 for axis, part in enumerate(parts[1:], start=1)]
+    return parse_declared("; ".join(premises) +
+                          " at what are the eigenvalues and eigenfunctions?")
+
+
+def ask_eigenvalue_problem(text: str) -> Optional[Dict[str, object]]:
+    """The frame's eigenvalue instruction, answered by this planner's law.
+
+    One reader and one refusal model for both the frame of
+    ``runtime/derivation_two_frames`` and the declared path: the equation and
+    the conditions are written as a declaration and run through
+    :func:`plan_task`, so a hole, a wrong unit, an unknown condition and a
+    missing equation are refused at their own precondition, and the program's
+    ``UNDERDETERMINED``, ``TRANSCENDENTAL`` and ``UNSUPPORTED`` refusals are the
+    law's.
+
+    ``None`` when the text is not this instruction.  The program's record
+    (:class:`reasoning.spectral.Eigen`) comes back on ``"eigen"``, and the
+    equation and conditions as the caller wrote them on ``"parts"``, so a
+    caller that must rebuild the column-3 script and its column 1 parses
+    nothing itself.
+    """
+    try:
+        task = eigen_task(text)
+    except ValueError as error:
+        return _refusal("declaration", f"refused: {error}", "", DECLARED_PLAN)
+    if task is None:
+        return None
+    got = dict(plan_task(task))
+    got["parts"] = _eigen_parts(text)
+    return got
 
 
 def _factor_for(unit: str, by_name: Dict[str, Tuple[str, str, str, str]]) -> Optional[Fraction]:

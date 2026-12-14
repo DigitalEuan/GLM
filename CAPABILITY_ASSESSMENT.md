@@ -7,7 +7,7 @@
 
 **Verdict.** This document does not describe the machine. It reports what happened when the machine was run.
 
-**Deciding figure.** 33 probes: 20 hold, 13 break, 0 errored, 0 surprises.
+**Deciding figure.** 36 probes: 23 hold, 13 break, 0 errored, 0 surprises.
 
 **Recomputed by.** `glm_universal.capabilities.harness.capability_report`
 
@@ -30,7 +30,7 @@ machine was run.
 Four instruments were used, and all four can be re-run on demand:
 
 ```bash
-PYTHONPATH=src python3 -m glm_universal.capabilities                    # 33 probes
+PYTHONPATH=src python3 -m glm_universal.capabilities                    # 36 probes
 PYTHONPATH=src python3 -m glm_universal.benchmarks                      # 5 suites
 PYTHONPATH=src python3 -m glm_universal.evaluation --jobs 8             # <!--figure:evaluation-cases-->245 CLI cases<!--/figure-->
 PYTHONPATH=src python3 -m pytest src/glm_universal/tests -q                 # the test suite
@@ -48,7 +48,7 @@ by hand twice: the counts are recomputed into
 
 | instrument | what it measures | result |
 |---|---|---|
-| capability probes | where the library stops, asked as user questions | **33 probes: 20 hold, 13 break, 0 errored, 0 surprises** |
+| capability probes | where the library stops, asked as user questions | **36 probes: 23 hold, 13 break, 0 errored, 0 surprises** |
 | benchmark suites | solver functions against curated and exhaustive task sets | **2,389 / 2,390 tasks across 5 suites; every suite beat its declared baseline** |
 | end-to-end CLI evaluation | the CLI, driven the way a user drives it | **237 cases: 237 passed** — 187 answered correctly, 50 refused as expected, 0 unexpected refusals, **0 confidently wrong**, 0 errored (re-taken 1 Nov 2026, 242 s on six processes; every answer resting on the intake items absorbed ahead of the owner's Lean build says so) |
 | test suite | the package's own regression net | **<!--figure:suite-->(not yet measured: suite)<!--/figure-->**, zero failures |
@@ -219,7 +219,7 @@ in turn unless the formula parses and every coordinate is derived.
 
 ## 3. The capability probes
 
-`python3 -m glm_universal.capabilities` — **33 probes, 20 hold, 13 break, 0
+`python3 -m glm_universal.capabilities` — **36 probes, 23 hold, 13 break, 0
 errored, 0 surprises.** A "surprise" is a probe whose recorded expectation
 disagrees with what the code did; zero of them means the recorded map of the
 boundary is accurate.

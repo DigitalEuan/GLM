@@ -400,7 +400,7 @@ earlier; each is recorded in `MASTER_PLAN.md`.
 | test suite | `PYTHONPATH=src python3 -m pytest src/glm_universal/tests -q` | **<!--figure:suite-->(not yet measured: suite)<!--/figure-->**, and the corpus gate's known failures: the thirty stale measurement caches, `machine_reading_frozen` (counted by the cache census with no re-taking command in `tools.py`), and the `cost-planner` block that cannot settle (7 December 2026) |
 | end-to-end CLI evaluation | `PYTHONPATH=src python3 -m glm_universal.evaluation --jobs 8` | **<!--figure:evaluation-case-count-->245<!--/figure-->** cases — 0 confidently wrong, every refusal a `boundary` |
 | benchmark suites | `PYTHONPATH=src python3 -m glm_universal.benchmarks` | **2,389 / 2,390** across 5 suites |
-| capability probes | `PYTHONPATH=src python3 -m glm_universal.capabilities` | 33 probes — 20 hold, 13 break, 0 surprises |
+| capability probes | `PYTHONPATH=src python3 -m glm_universal.capabilities` | 36 probes — 23 hold, 13 break, 0 surprises |
 | Lean development | `scripts/rebuild_lean.sh` (`lake build` from the repository root) | <!--figure:lean-files-->433 Lean files<!--/figure-->, **0 `sorry`** |
 | corpus | `PYTHONPATH=src python3 -m glm_universal.corpus --check` | the tier contract, the coverage claim of `ENTRY.md`, every generated block and every derived cache |
 
@@ -408,8 +408,8 @@ The package holds **<!--figure:registers-->8 registers<!--/figure-->** beside a 
 **<!--figure:query-kinds-->32 query kinds<!--/figure-->** one of which
 dispatches **<!--figure:report-subjects-->68 report subjects<!--/figure-->**, and 3 tasks. The Lean development is
 addressed declaration by declaration: `reasoning/lean_address.py` gives each of
-the <!--figure:lean-declarations-->9,845<!--/figure--> declarations a deterministic Leech address computed from 24 structural
-counts of its statement. Read back exactly <!--figure:lean-declarations-->9,845<!--/figure-->/<!--figure:lean-declarations-->9,845<!--/figure--> with 0 coordinate errors
+the <!--figure:lean-declarations-->9,848<!--/figure--> declarations a deterministic Leech address computed from 24 structural
+counts of its statement. Read back exactly <!--figure:lean-declarations-->9,848<!--/figure-->/<!--figure:lean-declarations-->9,848<!--/figure--> with 0 coordinate errors
 (`report lean`). The other forty-odd instruments, each with its command and its
 current figure, are the table in [`SYSTEM.md`](SYSTEM.md) §1.
 
@@ -466,7 +466,7 @@ to end and repaired. What that left:
   set has <!--figure:evaluation-case-count-->245<!--/figure--> cases. The
   manifests are synchronised with their studies, every relative link in the
   written documents resolves, the Lean address book holds
-  <!--figure:lean-declarations-->9,845<!--/figure--> declarations, and building
+  <!--figure:lean-declarations-->9,848<!--/figure--> declarations, and building
   a session no longer imports the walk of the whole Lean development (the
   sign-off ledger's closure test).
 * **The intake.** `source_material/ToDo/` (not yet taken through) and
@@ -515,7 +515,7 @@ to end and repaired. What that left:
   `src/glm_universal/tests/README.md`, with no row marked lost; with the
   provisional wheels' three test files and the migration script's test, the suite had
   255 files at the repository check, and Phase 186 added five:
-  <!--figure:test-files-->287 test files<!--/figure-->.
+  <!--figure:test-files-->337 test files<!--/figure-->.
 * **The owner-run checks.** `scripts/rebuild_lean.sh` (the Lean build and
   axiom audit) and `scripts/check_repository.sh` (tests under pytest,
   evaluation, corpus check, Lean tree check), each writing its log to

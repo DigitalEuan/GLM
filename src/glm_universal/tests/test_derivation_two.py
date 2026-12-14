@@ -251,6 +251,72 @@ class TestTheMaximumEntropyFrameReadsThroughTheLaw(unittest.TestCase):
         self.assertEqual(rd.code, "UNREADABLE")
 
 
+class TestTheEigenvalueFrameReadsThroughTheLaw(unittest.TestCase):
+    """`BUILD_ORDER.md` #4, Phase 282: one reader for the eigenvalue frame.
+
+    Declared before the frame was rewired: every declared problem of the
+    program reads through the typed planner's law with the program's own
+    eigenvalue, index range and eigenfunction -- 6 of 6, 0 wrong; the frame's
+    answer is exactly the law's; a patched planner reader is what answers,
+    which shows the frame has no reader of its own; the program's
+    `UNDERDETERMINED` refusal stays the frame's; and a Robin end the law
+    refuses still goes to the frame that solves it.
+    """
+
+    def test_every_declared_problem_answers_in_the_law(self):
+        from glm_universal.reasoning import derivation_planner as dp
+        for cid, q, lam, idx, ef in C.EIGEN:
+            got = dp.ask_eigenvalue_problem(q)
+            self.assertTrue(got["ok"], cid)
+            self.assertEqual(got["value"], lam, cid)
+            self.assertEqual(got["eigen"].index, idx, cid)
+            self.assertEqual(got["eigen"].eigenfunction, ef, cid)
+
+    def test_the_frames_answer_is_the_planners_answer(self):
+        from glm_universal.reasoning import derivation_planner as dp
+        for cid, q, _lam, _idx, _ef in C.EIGEN:
+            rd = DF.read_operation(q)
+            self.assertTrue(rd.answered, cid)
+            self.assertEqual(rd.value, dp.ask_eigenvalue_problem(q)["answer"],
+                             cid)
+
+    def test_the_frame_has_no_reader_of_its_own(self):
+        from unittest import mock
+        from glm_universal.reasoning import derivation_planner as dp
+        from glm_universal.reasoning import spectral as SP
+        eigen = SP.eigenvalue_problem("d2(y)/dx2 + lambda*y = 0",
+                                      ["y(0) = 0", "y(L) = 0"])
+
+        def fake(text):
+            return {"ok": True, "answer": "lambda_n = patched", "value": "0",
+                    "plan": [], "law": "eigenvalue problem",
+                    "precondition": None, "witness": "", "eigen": eigen,
+                    "parts": ["d2(y)/dx2 + lambda*y = 0", "y(0) = 0",
+                              "y(L) = 0"]}
+
+        with mock.patch.object(dp, "ask_eigenvalue_problem", fake):
+            rd = DF.read_operation(C.EIGEN[0][1])
+        self.assertTrue(rd.answered)
+        self.assertEqual(rd.value, "lambda_n = patched")
+
+    def test_the_programs_underdetermined_refusal_is_the_frames(self):
+        rd = DF.read_operation("solve eigenvalue problem for y(x): "
+                               "d2(y)/dx2 + lambda*y = 0")
+        self.assertFalse(rd.answered)
+        self.assertEqual(rd.code, "UNDERDETERMINED")
+
+    def test_a_robin_end_still_goes_to_the_robin_frame(self):
+        #  The law refuses a Robin end TRANSCENDENTAL; the frame that solves
+        #  Robin problems then reads it, and its own refusal is the one shown.
+        rd = DF.read_operation("solve eigenvalue problem for y(x): "
+                               "d2(y)/dx2 + lambda*y = 0; "
+                               "y(0) + d(y)/dx(0) = 0; "
+                               "y(L) + d(y)/dx(L) = 0")
+        self.assertFalse(rd.answered)
+        self.assertEqual(rd.code, "UNSUPPORTED")
+        self.assertIn("Robin conditions", rd.value)
+
+
 class TestReadings(unittest.TestCase):
 
     def test_scripts_verify_and_mutants_fail(self):

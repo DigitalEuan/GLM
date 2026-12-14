@@ -6,7 +6,7 @@
 
 **Verdict.** Orient from four short reads, do the line's work, check the file you touched, and close the round by writing the finding down and committing. The standing checks are held, so the round runs none of them.
 
-**Deciding figure.** The suite is <!--figure:test-files-->287 test files<!--/figure--> and 7 instruments, each signed against a digest of everything it depended on, so a change re-runs what it touched rather than all of it.
+**Deciding figure.** The suite is <!--figure:test-files-->337 test files<!--/figure--> and 7 instruments, each signed against a digest of everything it depended on, so a change re-runs what it touched rather than all of it.
 
 **Recomputed by.** `glm_universal.signoff.ledger.plan`
 
@@ -416,7 +416,7 @@ section is the part of it that lives in the operating manual.
 
 1. [`PROJECT_DIRECTIVES.md`](PROJECT_DIRECTIVES.md) — the Positioning section
    (what is claimed and what is not), the standing target, and the
-   <!--figure:directives-->22 standing rules<!--/figure-->. Everything else assumes these have been read.
+   <!--figure:directives-->24 standing rules<!--/figure-->. Everything else assumes these have been read.
 2. [`STATUS.md`](STATUS.md) §1 — where the work stands in one screen (the
    full instrument table is [`SYSTEM.md`](SYSTEM.md) §1).
 3. [`STATUS.md`](STATUS.md) §2, the To-Do list — §2.1 is the next round,
@@ -462,7 +462,7 @@ whole of the speed discipline; everything below is which gate that is.
 | **documents, unchanged** | the same command | answers from the stored verdict in about three seconds when nothing it reads has moved; `--check --all` forces the full pass | picking the round up |
 | **changed** | `python3 -m glm_universal.signoff --run-everything --jobs 8` | every test unit and instrument whose closure moved, and nothing else | after any code, data or Lean edit |
 | **close** | `python3 -m glm_universal.signoff --close --jobs 8` | the release question -- every unit and instrument signed with the exhaustive cases on -- paying only what is owed: unsigned, changed, failed, or signed fast; then `--verify-release` | once, closing the round, and again if it was interrupted |
-| **release, from scratch** | `python3 -m glm_universal.signoff --release --jobs 8` | all <!--figure:test-files-->287 test files<!--/figure--> and all 7 instruments, ledger ignored | only when the rule itself changed (`signoff/rules.py`), or on purpose; never as a routine close |
+| **release, from scratch** | `python3 -m glm_universal.signoff --release --jobs 8` | all <!--figure:test-files-->337 test files<!--/figure--> and all 7 instruments, ledger ignored | only when the rule itself changed (`signoff/rules.py`), or on purpose; never as a routine close |
 
 All three are run from `` with `PYTHONPATH=src`.
 
