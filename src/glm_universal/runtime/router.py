@@ -298,20 +298,28 @@ def handed_surface(text: str, surface: str) -> str:
 def _geometry(text: str) -> Optional[Routed]:
     """An ordinary question about a squared distance, answered by the law
     (Phase 277): consulted only after the planner, the grammar, the stepwise
-    planner and the phrased tools refused, and kept only if the law answers,
-    so it never changes an answer a surface gave and never replaces one
-    refusal with another (the same rule as :func:`_phrased_tool`).
+    planner and the phrased tools refused, so it never changes an answer a
+    surface gave.
 
     The reading is the typed planner's: the premises are written from the
     two bracketed points, and the declared law checks the dimension, the
     data, the units and the unknowns in their declared order before it
     computes (:func:`glm_universal.reasoning.derivation_planner.ask_geometry`).
+
+    **The one exception to the no-second-refusal rule, declared (Phase 278).**
+    When the reading takes the text and the law refuses it -- two points of
+    different lengths, say -- the law's refusal is the verdict, because it
+    names the fault (*the squared distance needs the same coordinates for each
+    of two points*), where the planner's *names no carrier* hides it.  A text
+    the reading does not take keeps the refusal it already had.
     """
     from ..reasoning.derivation_planner import ask_geometry
     got = ask_geometry(text)
-    if got is None or not got["ok"]:
+    if got is None:
         return None
-    return Routed("planner", True, str(got["answer"]), faculty="derive")
+    if got["ok"]:
+        return Routed("planner", True, str(got["answer"]), faculty="derive")
+    return Routed("planner", False, str(got["text"]), faculty="refusal")
 
 
 def _phrased_tool(text: str) -> Optional[Routed]:

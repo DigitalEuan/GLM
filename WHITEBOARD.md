@@ -1,5 +1,65 @@
 # Whiteboard — the round in progress
 
+## No round in flight — a named refusal, and one runtime program in the graph (14 December 2026, Phase 278) — **a cleanup round by the metric**
+
+**The line.** Three asks: let the geometry law's refusal through the router,
+hold it with a test, then take `BUILD_ORDER.md` #4's next step and move one
+`runtime/derivation_*` program into the typed graph.
+
+**The named refusal.** `router._geometry` kept only an answer, so a question
+with two points of different lengths ended as *names no carrier in any enabled
+domain*, which hides the fault.  It now returns the law's refusal for a text the
+reading takes, and keeps the older refusal for a text it does not.  This is one
+declared exception to the rule that a late surface never replaces a refusal
+(the other is `tool source`), and the docstring says so.
+
+| question | verdict |
+|---|---|
+| what is the squared distance from (0, 3) to (4, 0, 0)? | refused: the squared distance needs the same coordinates for each of two points |
+| what is the distance from (0, 3) to (4, 0)? | names no carrier (unchanged) |
+| What is the squared distance from (0, 3) to (4, 0)? | 25 (unchanged) |
+
+**The program moved in.** The prefix-code program of
+`runtime/derivation_two_frames` is now a law of `reasoning.derivation_planner`.
+Premises of the form `length 1=1 -; length 2=2 -; …; alphabet=2 -` give the
+canonical prefix code and its Kraft sum.  The computation is the program's own
+-- `coding_theory.canonical_prefix_code` and `coding_theory.kraft_sum` -- so the
+frame and the graph share one definition (D21), and the program's
+`KRAFT_VIOLATED` refusal is the law's refusal.
+
+| declared question | answer |
+|---|---|
+| lengths 1, 2, 3, 3 over 2 | prefix code 0, 10, 110, 111 (Kraft sum 1 <= 1) |
+| lengths 2, 2, 2 over 2 | prefix code 00, 01, 10 (Kraft sum 0.75 <= 1) |
+| lengths 1, 1, 2, 2 over 3 | prefix code 0, 1, 20, 21 (Kraft sum 8/9 <= 1) |
+| lengths 1, 1, 2 over 2 | refused: the Kraft sum is 5/4 > 1 … (law) |
+
+The planner writes 3/4 as `0.75`, as it does for every law; the frame prints
+`3/4`.  Both are exact and the value behind them is one `Fraction`.
+
+**The gate, written before the law was measured** (D13),
+`tests/test_derivation_planner.py::TestThePrefixCodeLaw`: the program's own
+three constructions answer exactly, its own `KRAFT_VIOLATED` case is refused by
+the law, six controls are refused at their own precondition (a hole at the data,
+a length in metres at the unit, a `?` at the unknowns, a missing alphabet and a
+missing length at the law, a length of 3/2 at the law), and the code the planner
+builds is the program's function's.  Seen: **3 of 3 exact, 1 of 1 refused by the
+law, 6 of 6 controls at their own precondition, and the code matches**.
+
+**What it does not move.** `derived` is still 2 of 6 and reach still 19 of 20:
+the prefix code is reached from a declared task, and no question of the scored
+sets asks it.  By the metric this round is a **cleanup round**, and it says so.
+
+**Not run.** No corpus check, cache census, pinned take or sign-off gate: they
+are held (`AGENTS.md` §0).  Lean is not installed.  No scored set was re-taken.
+Tests seen: `test_derivation_planner.py` = 48 passed; `test_derivation_two.py`
+and `test_derivation.py` = 33 passed; `tools dates` sound.
+
+**Next.** #4's remaining work: move the rest of `runtime/derivation_*` into the
+same graph, the layer-escalation instrument, and the Lean-backed certificates.
+
+---
+
 ## No round in flight — the geometry law from an ordinary question (14 December 2026, Phase 277) — **a cleanup round by the metric**
 
 **The line.** Two asks: unpin the stored report's day in the test, so the next

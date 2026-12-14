@@ -5,6 +5,12 @@ Created 10 December 2026 (the roadmap round, P3).  The marks are those of
 written; the answer key is ``reasoning.derivation_tasks``, which was declared
 on 9 December and is not touched here.
 
+*Last altered 14 December 2026 (Phase 278, `BUILD_ORDER.md` #4: the router keeps
+the law's own refusal for a text the geometry reading takes, so two points of
+different lengths are told their dimension is wrong; and the prefix-code
+program of `runtime/derivation_two_frames` is a law of this planner, with its
+three constructions, its `KRAFT_VIOLATED` case and five controls).*
+
 *Last altered 14 December 2026 (Phase 277, `BUILD_ORDER.md` #4: the geometry
 law reached from an ordinary question through the router -- five questions
 answer their exact squared distance, three texts the reading must not take are
@@ -251,6 +257,99 @@ class TestTheOrdinaryQuestion:
         #  The control: a plain distance is not turned into a squared one.
         got = self._ask(self.NOT_TAKEN[0][0])
         assert not (got.ok and (got.answer or "").strip() == "25")
+
+    def test_the_laws_own_refusal_is_the_verdict_for_two_lengths(self):
+        """`BUILD_ORDER.md` #4, Phase 278: the dimension fault is named.
+
+        The router keeps the law's refusal for a text the reading takes, so the
+        answer says what is wrong instead of *names no carrier*.
+        """
+        got = self._ask("what is the squared distance from (0, 3) to "
+                        "(4, 0, 0)?")
+        assert not got.ok
+        assert got.payload["surface"] == "planner"
+        assert got.payload["faculty"] == "refusal"
+        assert "same coordinates" in got.answer
+
+    def test_a_text_the_reading_does_not_take_keeps_its_own_refusal(self):
+        got = self._ask(self.NOT_TAKEN[0][0])
+        assert not got.ok
+        assert "same coordinates" not in got.answer
+
+
+class TestThePrefixCodeLaw:
+    """`BUILD_ORDER.md` #4's third step: a `runtime/derivation_*` program in
+    the typed graph.
+
+    The prefix-code program of `runtime/derivation_two_frames` is one law --
+    Kraft's -- read from declared lengths and an alphabet size, under the same
+    four preconditions in the same order as every other law of this planner.
+    Declared before the law was measured: the program's own three constructions
+    answer exactly, its own `KRAFT_VIOLATED` case is refused by the law, five
+    controls are refused at their own precondition, and the code the planner
+    builds is the program's own, not a copy.
+    """
+
+    DERIVATIONS = (
+        ("length 1=1 -; length 2=2 -; length 3=3 -; length 4=3 -; "
+         "alphabet=2 - at what is the prefix code for these lengths?",
+         "prefix code 0, 10, 110, 111 (Kraft sum 1 <= 1)", "1"),
+        #  The planner writes a rate the shortest exact way, as it does for
+        #  every law: 3/4 is 0.75 here, where the frame prints the ratio.
+        ("length 1=2 -; length 2=2 -; length 3=2 -; alphabet=2 - at what is "
+         "the prefix code for these lengths?",
+         "prefix code 00, 01, 10 (Kraft sum 0.75 <= 1)", "0.75"),
+        ("length 1=1 -; length 2=1 -; length 3=2 -; length 4=2 -; "
+         "alphabet=3 - at what is the prefix code for these lengths?",
+         "prefix code 0, 1, 20, 21 (Kraft sum 8/9 <= 1)", "8/9"),
+    )
+
+    CONTROLS = (
+        ("length 1=1 -; length 2=hole -; alphabet=2 - at what is the "
+         "prefix code for these lengths?", "data", "length 2"),
+        ("length 1=1 m; length 2=2 -; alphabet=2 - at what is the prefix "
+         "code for these lengths?", "unit", "not a count"),
+        ("length 1=? -; length 2=2 -; alphabet=2 - at what is the prefix "
+         "code for these lengths?", "unknowns", "unknown"),
+        ("length 1=1 -; length 2=2 - at what is the prefix code for these "
+         "lengths?", "law", "alphabet"),
+        ("length 1=3/2 -; length 2=2 -; alphabet=2 - at what is the prefix "
+         "code for these lengths?", "law", "whole numbers"),
+        ("alphabet=2 - at what is the prefix code for these lengths?",
+         "law", "code length"),
+    )
+
+    def test_the_programs_three_constructions_answer(self):
+        for text, answer, value in self.DERIVATIONS:
+            got = dp.plan_declared(text)
+            assert got["ok"], text
+            assert got["answer"] == answer, text
+            assert got["value"] == value, text
+            assert got["law"] == "prefix code", text
+            assert got["plan"] == list(dp.DECLARED_PLAN), text
+
+    def test_the_programs_kraft_refusal_is_the_laws(self):
+        got = dp.plan_declared("length 1=1 -; length 2=1 -; length 3=2 -; "
+                               "alphabet=2 - at what is the prefix code for "
+                               "these lengths?")
+        assert not got["ok"]
+        assert got["precondition"] == "law"
+        assert "Kraft sum is 5/4 > 1" in got["text"]
+
+    def test_every_control_is_refused_at_its_own_precondition(self):
+        for text, precondition, word in self.CONTROLS:
+            got = dp.plan_declared(text)
+            assert not got["ok"], text
+            assert got["precondition"] == precondition, text
+            assert word in got["text"], text
+
+    def test_the_code_is_the_programs_own(self):
+        """One definition: the planner builds the code the frame builds."""
+        from glm_universal.reasoning import coding_theory as ct
+        code = ct.canonical_prefix_code([1, 1, 2, 2], 3)
+        got = dp.plan_declared(self.DERIVATIONS[2][0])
+        assert got["answer"].startswith("prefix code " + ", ".join(code))
+        assert dp.render(ct.kraft_sum([1, 1, 2, 2], 3)) == got["value"]
 
 
 class TestTheRendering:

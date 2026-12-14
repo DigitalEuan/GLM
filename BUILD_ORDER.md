@@ -227,7 +227,24 @@ derives. Extend the exact-arithmetic `dynamics` cases into reusable templates.
 **Gate.** Each new derivation class passes its own pre-registered benchmark (≥90% exact,
 0 confident-wrong); each Lean-backed derive builds clean, 0 `sorry`.
 
-**Where it stands (14 December 2026, Phase 277).** The first class is in, and it
+**Where it stands (14 December 2026, Phase 278).** One program of
+`runtime/derivation_*` is in the typed graph.  The **prefix-code** program of
+`runtime/derivation_two_frames` is now a law of `reasoning.derivation_planner`:
+`length 1=1 -; …; alphabet=2 -` premises give the canonical prefix code and its
+Kraft sum, computed by the program's own `coding_theory.canonical_prefix_code`
+and `kraft_sum`, so the frame and the graph share one definition (D21), and the
+program's `KRAFT_VIOLATED` refusal is kept as the law's.  The four preconditions
+are the planner's own, in the same order: a missing length or alphabet and a
+length that is not a whole number are the law's, a hole the data's, a unit other
+than a count the unit's, a `?` the unknowns'.  Its gate was declared in
+`tests/test_derivation_planner.py` before it was measured: **the program's own
+three constructions exact, its `KRAFT_VIOLATED` case refused by the law, six
+controls refused at their own precondition, and the code built by the program's
+function**.  Also this round: the router keeps the geometry law's own refusal
+for a text the reading takes, so two points of different lengths are told their
+dimension is wrong instead of *names no carrier*.
+
+**Where it stood (14 December 2026, Phase 277).** The first class is in, and it
 is reachable from an ordinary question.  `reasoning.derivation_planner.ask_geometry`
 reads a question that names a squared distance and brackets two points of exact
 coordinates -- *what is the squared distance from (0, 3) to (4, 0)?* -- writes

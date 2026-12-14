@@ -22,6 +22,12 @@ No float is built anywhere: premises are read as :class:`fractions.Fraction`,
 the arithmetic is Fraction arithmetic, and the answer is rendered by
 :func:`exact_forms.decimal` or as a fraction (D7, D21).
 
+*Last altered 14 December 2026 (Phase 278, `BUILD_ORDER.md` #4: a program of
+``runtime/derivation_two_frames`` moved into the graph -- the canonical prefix
+code of a list of lengths, under Kraft's law, computed by the program's own
+`coding_theory` functions, with the program's ``KRAFT_VIOLATED`` refusal kept
+as a refusal of the law).*
+
 *Last altered 14 December 2026 (Phase 277, `BUILD_ORDER.md` #4: the geometry
 law is reachable from an ordinary question -- two bracketed lists of exact
 coordinates and the words *squared distance* -- through :func:`ask_geometry`,
@@ -50,6 +56,7 @@ from dataclasses import dataclass
 from fractions import Fraction
 from typing import Dict, List, Optional, Sequence, Tuple
 
+from .coding_theory import CodingError, canonical_prefix_code, kraft_sum
 from .derivation_tasks import KINDS, PER_KIND, TASKS, Task
 from .exact_forms import decimal
 from .physics_laws import LAWS as PHYSICS_LAWS, LawRefusal
@@ -126,6 +133,13 @@ LAWS: Dict[str, Law] = {
         "squared distance",
         "squared distance = sum of squared coordinate differences",
         ("a coordinate", "a coordinate")),
+    #  A program moved into the graph (Phase 278, `BUILD_ORDER.md` #4): the
+    #  prefix code of `runtime/derivation_two_frames` keeps its own law and
+    #  its own refusal, and gains this planner's four preconditions.
+    "prefix code": Law(
+        "prefix code",
+        "Kraft sum = sum of d^-length over the code, and it is at most 1",
+        ("a code length", "an alphabet size")),
 }
 
 #: The element names the fraction law knows, as symbols.
@@ -173,6 +187,8 @@ def _asked_law(question: str) -> Optional[str]:
         text = text.split("using the law", 1)[0]
     if "squared distance" in text:
         return "squared distance"
+    if "prefix code" in text:
+        return "prefix code"
     if "molar mass" in text:
         return "molar mass"
     if "fraction of the mass" in text:
@@ -321,6 +337,26 @@ def parse_declared(text: str) -> Task:
 _GEOMETRY_ASKS: Tuple[str, ...] = ("squared distance", "square of the distance")
 
 
+def _code_lengths(by_name: Dict[str, Tuple[str, str, str, str]]
+                  ) -> Tuple[List[Tuple[int, str, str]], Optional[Fraction]]:
+    """The declared code lengths in axis order, and the alphabet size.
+
+    A length is named ``length 1``, ``length 2`` and so on: the number names
+    its place in the code, so the lengths are read in that order and never in
+    the order the caller happened to write them.
+    """
+    lengths: List[Tuple[int, str, str]] = []
+    for name, (_copy, value, unit, _source) in by_name.items():
+        if not name.startswith("length "):
+            continue
+        label = name[len("length "):]
+        if label.isdigit():
+            lengths.append((int(label), value, unit))
+    alphabet = by_name.get("alphabet")
+    return (sorted(lengths),
+            None if alphabet is None else _value(alphabet[1]))
+
+
 def _bracketed_point(body: str) -> List[Fraction]:
     """A bracketed group as exact coordinates; empty when it is not one."""
     try:
@@ -444,6 +480,14 @@ def plan_task(task: Task) -> Dict[str, object]:
             return _refusal(
                 "law", "refused: the squared distance needs the same "
                 "coordinates for each of two points", law.says, plan)
+    if asked == "prefix code":
+        lengths, alphabet = _code_lengths(by_name)
+        if not lengths:
+            return _refusal("law", f"refused: {law.says} needs at least one "
+                            "code length, and none is declared", law.says, plan)
+        if alphabet is None:
+            return _refusal("law", f"refused: {law.says} needs an alphabet "
+                            "size, and none is declared", law.says, plan)
 
     #  -- 2. the data ------------------------------------------------------
     for name, value, unit, _source in premises:
@@ -470,6 +514,8 @@ def plan_task(task: Task) -> Dict[str, object]:
                         f"{', '.join(unknowns)} are not known", count, plan)
 
     #  -- the plan runs ----------------------------------------------------
+    if asked == "prefix code":
+        return _prefix_code(by_name, plan)
     try:
         computed = _compute(asked, by_name, task.question)
     except LawRefusal as refusal:              # a law whose divisor is 0
@@ -555,7 +601,45 @@ def _unit_check(asked: str,
         if len(units) > 1:
             return units[0], ("the coordinates mix " + ", ".join(units) +
                               ", and no conversion is licensed")
+    if asked == "prefix code":
+        lengths, _alphabet = _code_lengths(by_name)
+        for _axis, _value, unit in lengths + [(-1, "", unit_of("alphabet"))]:
+            if unit not in ("-", "?"):
+                return unit, (f"a code length and an alphabet size are counts "
+                              f"in no unit, and {unit} is not a count")
     return None
+
+
+def _prefix_code(by_name: Dict[str, Tuple[str, str, str, str]],
+                 plan: Sequence[str]) -> Dict[str, object]:
+    """The canonical prefix code and its Kraft sum, by the program's own laws.
+
+    :func:`reasoning.coding_theory.canonical_prefix_code` builds the code and
+    :func:`~reasoning.coding_theory.kraft_sum` is the law it is built under, so
+    the typed planner and the frame of
+    ``runtime/derivation_two_frames`` compute the same thing from one
+    definition (D21).  A length or an alphabet size that is not a whole number
+    is refused here; the program's own ``KRAFT_VIOLATED`` refusal is kept as
+    the law's, because a set of lengths that breaks Kraft breaks the law.
+    """
+    lengths, alphabet = _code_lengths(by_name)
+    values = [_value(value) for _axis, value, _unit in lengths]
+    if any(v is None or v.denominator != 1 for v in values) \
+            or alphabet is None or alphabet.denominator != 1:
+        return _refusal("law", "refused: a code length and an alphabet size "
+                        "are whole numbers", "not a whole number", plan)
+    if alphabet < 2:
+        return _refusal("law", "refused: an alphabet has at least two symbols, "
+                        f"and {alphabet} is declared", "one symbol", plan)
+    counts = [int(v) for v in values if v is not None]
+    base = int(alphabet)
+    try:
+        code = canonical_prefix_code(counts, base)
+    except CodingError as refusal:
+        return _refusal("law", f"refused: {refusal.why}", refusal.code, plan)
+    kraft = kraft_sum(counts, base)
+    return _answer(f"prefix code {', '.join(code)} (Kraft sum "
+                   f"{render(kraft)} <= 1)", render(kraft), plan, "prefix code")
 
 
 def _factor_for(unit: str, by_name: Dict[str, Tuple[str, str, str, str]]) -> Optional[Fraction]:
