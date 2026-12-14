@@ -211,6 +211,7 @@ if this file and the module disagree.
 | D20 | Generate-don't-store: a stored file may be read at runtime only if a regenerator for it is registered, and the regenerator's output matches the stored digest. | `glm_universal.reasoning.generate_not_store`, `tests/test_directives_new.py` |
 | D21 | Every fundamental constant, shared path and pinned value is defined once, in `glm_universal.constants`, and imported from there. | `glm_universal.constants`, `tests/test_constants.py` |
 | D23 | An item is read folder by folder: a round names the most developed system in one folder, runs it here, and makes it work with the GLM or sets it aside with evidence; the item's study carries a register of every folder and its verdict. | `tests/test_item_depth.py` |
+| D24 | Build toward the derive faculty: one stated aim scores every round by whether it moved derivation, reach, or neither, and says so. | `glm_universal.reasoning.derive_dashboard`, `tests/test_derive_dashboard.py`, `studies/GLM_PATCH_REVIEW.md` |
 | D22 | New material enters through `source_material/ToDo/` and is absorbed only through the intake gates: a study pair in step, tests passing against the current code, Lean written, Lean verified by the owner's passing build record (the named files and everything they import), a measured gain accepted against the study's declared criterion; code waits in the item's `staged/` until then, or, by the owner's decision, is installed marked provisional; the item is filed in `source_material/done/`. | `glm_universal.intake`, `tests/test_intake.py`, `source_material/README.md` |
 
 ---
@@ -742,5 +743,54 @@ December 2026: an item is investigated properly, not looked at and pushed to
 one side.
 
 *Last altered 13 December 2026 (D23: an item is read folder by folder).*
+
+## D24 — Build toward the derive faculty
+
+**The rule.** Every round is directed by one aim: grow `derive`, widen `reach`,
+never `confident-wrong`. The aim, its two headline metrics, its guardrails and
+its definition of done are stated once, in [`AIM.md`](AIM.md). The instrument
+that prints where the machine stands is
+`PYTHONPATH=src python3 -m glm_universal.reasoning.derive_dashboard`. A round
+reads the aim before it starts and the instrument before it closes.
+
+1. **Score the round by what it moved.** Assign every measured result to
+   `derive`, `addressed` or `table` by its mechanism -- the ledger of
+   :mod:`glm_universal.reasoning.blockers` -- and record whether the round moved
+   the derived count, the language reach, or neither. A round that moves
+   neither is a **cleanup round**, and says so in those words.
+2. **Order work by leverage.** A cheap derivation that composes facts the tree
+   already holds outranks a large new register. The route is
+   [`BUILD_ORDER.md`](BUILD_ORDER.md), read by leverage and not by size.
+3. **Widen reach without untyped guesses.** Coverage counts only where the
+   answer rests on a typed plan the solver licenses. A parser that answers more
+   by guessing is a regression, not an improvement.
+4. **Keep the guardrails.** `confident-wrong` stays at zero; exactness holds
+   (D7); constants live in `constants.py` (D21); new material enters through the
+   intake (D22).
+5. **Make it visible.** The round's record carries the instrument's figures.
+
+**A derive is counted by its check, not by a census.** The instrument prints the
+round ledger beside a census of the derivation engines the tree already holds,
+because that census is larger than the count. The two numbers are printed side
+by side and are never subtracted one from the other: the count rises only when a
+fresh interpreter re-derives a result and every claim matches, as
+[`AIM.md`](AIM.md) guardrail 3 states. Making the ledger equal a census of
+"engine present" would make two numbers agree by construction and stop the
+ledger measuring anything.
+
+**Why the rule exists.** The tree holds 251 studies and 23 earlier directives,
+and before this one no single sentence said what a round is for. Work could tidy
+up without moving the one faculty that matters, and no instrument said whether it
+had. The aim is one sentence, and this directive is the loop that serves it.
+
+**How it is held.** `tests/test_derive_dashboard.py` holds the instrument's
+figures -- the three ledger classes, the exact share, the five census engines,
+the probe read the way `blockers` counts it, and the report's own text. A figure
+that moves is a change in the machine, so the test names each one.
+
+*Last altered 14 December 2026 (D24: one aim, one instrument, and a round scored
+by what it moved; placed from `source_material/ToDo/glm_patch` by the review in
+`studies/GLM_PATCH_REVIEW.md`, which also corrects the patch's directive number,
+its float and its paraphrase sentence).*
 
 ---

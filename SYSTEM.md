@@ -1950,10 +1950,13 @@ PYTHONPATH=src python3 -m glm_universal.tools machine-dynamic  # the item's time
 PYTHONPATH=src python3 -m glm_universal.tools physical-plan  # the item's reference netlist and stage floorplan: exact part values, a SPICE-shaped deck
 PYTHONPATH=src python3 -m glm_universal.tools fabrication-plan  # the item's declared millimetre geometry: land patterns, stackup, router, parasitics, thermal, DRC
 PYTHONPATH=src python3 -m glm_universal.tools dynamic-plan  # the item's continuous device models: adaptive backward-Euler runs and the Lipschitz certificates
+PYTHONPATH=src python3 -m glm_universal.reasoning.derive_dashboard  # the aim's instrument: the round ledger, the live derivation census and the language probe
 PYTHONPATH=src python3 src/GLM.py -q "what is the spatial arithmetic"  # the same, as a question
 ```
 
 ---
+
+*Last altered 14 December 2026 (Phase 270: the `derive_dashboard` line above -- the aim's instrument, directive D24, a cleanup round that moves neither derive nor reach).*
 
 *Last altered 14 December 2026 (Phase 269: the `dynamic-plan` line above -- the item's `device.py` dynamic bindings with `dynamics.py`, run on certified enclosures, marks DY1 to DY6 of §15 met, with the certified global error envelope recorded as a gap).*
 

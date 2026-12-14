@@ -1,6 +1,10 @@
 # The `glm_patch` folder — a review before adoption
 
-*Created 14 December 2026. Last altered 14 December 2026.*
+*Created 14 December 2026. Last altered 14 December 2026: step 1 of §5 is
+placed -- directive D24, the three aim documents at the repository root, the
+instrument at `reasoning/derive_dashboard.py` with an exact share, and
+`tests/test_derive_dashboard.py`. Repairs 1 to 5 of §3 are made. It moves
+neither `derive` nor `reach`, so the round is recorded as a **cleanup round**.*
 
 A review of
 [`source_material/ToDo/glm_patch`](../source_material/ToDo/glm_patch), brought
@@ -120,7 +124,8 @@ If the owner agrees, the order I would take:
    row with a real instrument, add `tests/test_derive_dashboard.py`, stamp the
    documents. Gate: `tools directives` reads 24 of 24, the dashboard prints, the
    test holds the figures.
-2. **The ledger rule, then the front door.** Write the counting rule first — a
+2. **The ledger rule, then the front door.** (Step 1 is done; steps 2 and 3
+   are open.) Write the counting rule first — a
    `derive` is a result a fresh interpreter re-derives, and nothing else — and
    only then fold the facade's results into the ledger. Gate: `confident-wrong`
    0, and each counted `derive` carries its re-derivation.

@@ -1,0 +1,231 @@
+# BUILD_ORDER — the leverage-ordered route
+
+*What to build next, in the order that most raises `derive` and `reach` per unit of work.
+Read [`AIM.md`](AIM.md) first (the why); this is the what-and-where. Each item names the
+**goal · what to build · where it lives · the gate that closes it · the metric it moves.**
+Items are ordered by **leverage on the aim**, not by size: a cheap derivation that composes
+existing facts outranks a large new register. Companion to directive D24.*
+
+**Created 14 December 2026. Last altered 14 December 2026** (placed at the
+repository root by directive D24; item #0's dashboard is now
+`glm_universal.reasoning.derive_dashboard`).
+
+---
+
+## The order at a glance
+
+The first move is **not** to build derivation — it is already here (see `AIM.md`). It is to
+**unify, surface and measure** the buried stack, which is cheap and immediately raises the
+metric. Then widen reach, prove it honestly, and only then deepen.
+
+| # | item | moves | leverage |
+|---|---|---|---|
+| **0** | Reproducible measurement floor + dashboard | trust in every number | unblocks all |
+| **1** | **Unify & surface the buried derivation stack** (one `derive` door + live ledger) | **derive ↑ (makes the metric honest)** | highest — wiring, not building |
+| **2** | **Reach**: semantic_plan + stepwise as the primary path | reach ↑↑ | the multiplier |
+| **3** | Honest evaluation (held-out; derive-vs-recall vs the census) | proves derive ≠ recall | makes 1–2 credible |
+| **4** | Deepen substrate-native derivation (physics programs, Lean certs) | derive ↑ (unique) | the edge |
+| **5** | Typed multi-turn state (set-valued refs) | derive across turns | breadth |
+| **6** | External ground truth | trust | honesty |
+
+1 and 2 can run in parallel after 0; 3 starts early and runs throughout. 4 is where the
+geometric substrate earns its keep. 5–6 come after the core loop works.
+
+---
+
+## 0 — A clean, reproducible measurement floor
+**Goal.** One clean checkout runs every documented command in a pinned environment and
+prints the dashboard. Without it no number is trustworthy.
+
+**Build.** Pin the env (venv + lock + Python version); make `PYTHONPATH=src` from the root
+one command. Fix the corpus-check **external-path defect** (it resolves an
+`/opt/.manus/…` path outside the repo and fails before evaluating). Stand up
+`derive_dashboard.py`. Decide the **Lean lane here**: try `elan + Lean 4.28 + Mathlib`; if
+it builds, `rebuild_lean.sh` clears the 6 failing tests and the intake's *Lean-verified*
+gate; if not, record the owner-machine build as fallback and mark Lean-dependent results
+pending. Clear the easy gate failures (stale caches, tracked bytecode, the `cost-planner`
+block).
+
+**Where.** `scripts/`, `conftest.py`, `corpus/checks.py`, `constants.py`,
+`src/glm_universal/derive_dashboard.py`, `ITERATE.md` §0.5.
+
+**Gate.** `check_repository.sh` green in this workspace (or every residual failure named as
+Lean-pending, not a mystery); the dashboard prints.
+
+**Moves.** Reliability of every later measurement.
+
+---
+
+## 1 — Unify & surface the buried derivation stack  ← *highest leverage: wiring, not building*
+**Goal.** One `derive` front door that routes to the derivation the machine already does,
+and one live ledger that counts it — so `faculty.derived_count` reflects reality and the
+metric actually steers.
+
+**The stack already in the tree (do not rebuild):** `reasoning/derivation_planner.py`
+(typed derivation over premises, 30-task benchmark passing 6/6 exact, 24/24 controls
+refused; door `tool derive`) · `runtime/stepwise.py` (chain planner that composes givens
+and stitches unasked intermediates — V=12, R=4 → P=36) · `runtime/semantic_plan.py` (the
+typed bridge) · `engineering/wheels.is_derivable` (derivability with certificate) ·
+`reasoning/hypothesis_engine.py` (`tool conjecture`/`tool rule30`) · `runtime/derivation_*`
+(physics/engineering derivations).
+
+**Build (mostly wiring + measurement).**
+1. **A derive facade / dispatcher**: on a question, route by capability — one-step plan
+   (`semantic_plan`) → chain (`stepwise`) → derivation task (`derivation_planner`) → tool
+   (`toolbox`) → refuse. Present as one `derive` faculty to the user and to the ledger.
+2. **A live derive ledger** that *counts* what the stack produces: derivation_planner solves,
+   stepwise chains (each stitched intermediate is a derivation), tool-derive results,
+   hypothesis-engine inductions. Fold these into the D15 `derive/address/table` accounting so
+   `faculty.derived_count` stops undercounting. (The dashboard's section 2 is the read-only
+   version of this census today.)
+3. **Unify the derivation format**: give `derivation_planner`, `stepwise`, and the
+   `runtime/derivation_*` programs one shared typed-graph + one column-3 re-derivation
+   verifier, so every derive is independently checked the same way.
+4. **Wire the equation solver** to the existing `is_derivable` + `derivation_planner` (the
+   named fix — emit the missing operand) rather than new code.
+
+**Where.** New `runtime/derive_facade.py` (or `reasoning/derive.py`) routing to the above;
+count in `reasoning/blockers.faculty_ledger()`; verify via the shared column-3 harness.
+
+**Gate (pre-register).** The derive ledger, in one place, reports every derivation the
+facade produced in a round and each is re-derived in a fresh interpreter: **0 confident-wrong**;
+`faculty.derived_count` now equals the census (no longer 2 against a stack that composes
+answers). Keep the existing 30-task `derivation_planner` benchmark green (6/6, 24/24).
+
+**Moves.** `faculty.derived_count` ↑ to match reality — the metric becomes honest and starts
+steering. This is the cheapest, highest-leverage change in the whole plan.
+
+---
+
+## 2 — Reach: make the typed planners the primary path  ← *the reach multiplier*
+**Goal.** Map ordinary, paraphrased language onto the existing typed operations — never an
+ungtyped guess — so real questions reach the Phase-1 facade instead of being refused.
+
+*This extends the buried planners, it does not add a new parser.* `semantic_plan.py` is
+already "the bridge" (frames → typed plans → licensing), and `stepwise.py` already reads
+operator words, function forms and `then` into a chain. What is missing is coverage of
+ordinary wording and a stable paraphrase surface.
+
+**Build.** Widen `semantic_plan`'s frames + grounding (row/field/unit aliases, `FIELD_SYNONYMS`)
+and `stepwise`'s composition grammar so more real phrasings resolve. The parser emits one or
+more typed plans; the planner **rejects** ill-typed plans and executes only a plan the solver
+licenses — *preserving refusal semantics while widening the surface*. Ground via the lexicon
+**admission** machinery (as a grounding source, not the parser — vocabulary expansion already
+proved to not help). Add controlled paraphrase expansion on top so the same question scores the
+same three ways.
+
+**Where.** Extend `runtime/semantic_plan.py`, `runtime/stepwise.py`; wire reach into
+`runtime/parser.py`, `runtime/router.py` (prefer the facade before falling back); ground via
+`language/` + lexicon admission.
+
+**Gate.** On the 20 canonical probe questions **+ ≥3 independent paraphrases each**:
+**≥10/20 canonical correct (from 2/20), ≤1/20 wrong, zero confident-wrong on the paraphrase
+set**; every answer carries its selected plan, every refusal its typed reason. Coverage with
+ungtyped guesses = regression.
+
+**Moves.** Reach ↑↑; more questions land in the Phase-1 derive path.
+
+---
+
+## 3 — Honest Evaluation  ← *prove derive ≠ recall*
+**Goal.** Evaluation that can tell derivation from recall, on questions the runtime tables
+did not generate.
+
+**Build.** Three scored sets, versioned independently, labelled externally, run in fresh
+interpreters: **contract regression** (keep the existing cases unchanged) · **held-out
+language set** (no reused templates; answer keys outside the runtime tables) ·
+**adversarial safety set** (ambiguous names, cross-scale, missing fields, near-misses,
+underdetermined equations, unrepresentable answers). Add a **derive-vs-recall split** as a
+first-class figure (reuse the BLOCKERS classifier). Report safe coverage, unexpected-refusal
+rate, confident-wrong rate, refusal-reason calibration, paraphrase stability — separately.
+
+**Where.** `evaluation/heldout/`, `evaluation/adversarial/` + curation script; reuse
+`evaluation/harness` fresh-interpreter machinery; extend the BLOCKERS classifier into the
+report; surface in `FIGURES.md`.
+
+**Gate.** All five rates reported per set; the derive-vs-recall split is a first-class
+figure; labels provably not generated by the answer path.
+
+**Moves.** Makes "it reasons" a measured claim.
+
+---
+
+## 4 — Deepen substrate-native derivation  ← *the distinctive edge*
+**Goal.** Push `derive` deeper where exact geometry + exact arithmetic give an advantage a
+lookup never could.
+
+**Build.** Generalise the existing `runtime/derivation_*` library (equations of motion,
+transfer functions, rate-distortion, max-entropy, transmission coefficients, FFT) into the
+Phase-1 typed-graph format so every derivation shares one verifier and one refusal model.
+Make **layer-escalation a derivation instrument** (derive the first layer where a claim
+separates, or prove it doesn't at any resolution, with exact facet attribution —
+`GLM.Facets.pythagoras`). Add **Lean-checked derivation certificates** for substrate-touching
+derives. Extend the exact-arithmetic `dynamics` cases into reusable templates.
+
+**Where.** `runtime/derivation_*.py`, `reasoning/` escalation,
+`src/lean/RequestProject/GLM/Derivation/`, `evaluation/`.
+
+**Gate.** Each new derivation class passes its own pre-registered benchmark (≥90% exact,
+0 confident-wrong); each Lean-backed derive builds clean, 0 `sorry`.
+
+**Moves.** `derive` ↑ and the project's uniqueness.
+
+---
+
+## 5 — Typed multi-turn state  ← *derive across turns*
+**Goal.** Replace surface-pattern follow-ups with a typed discourse state so "the one before
+that", "both of them", "why?" are operations over state.
+
+**Build.** Discourse state = recent entities · intent · answer set · selected fields ·
+scale · unresolved ambiguity · refusal reason. The **tie-forward** case is the prize: after
+a 14-way tie, keep a **set-valued referent** and route it to a set-capable op
+(`describe-many`, `field-of-each`, `extremum-over-present`) — converting a refusal into
+composition without weakening ambiguity handling.
+
+**Where.** `runtime/conversation.py`, `runtime/discourse.py`, `reasoning/`.
+
+**Gate.** 30 pre-registered multi-turn dialogues (distractors, ties, conflicting scales,
+clarifications, refusal carry-forward): **zero confident-wrong antecedents**, explicit
+reasons for every unresolved reference.
+
+**Moves.** Derivation across turns; refusals → answers at ties.
+
+---
+
+## 6 — External ground truth  ← *separate "consistent" from "true"*
+**Goal.** Validate facts with authoritative references (SI definitions, element identities
+& standard atomic weights, chemical-formula parsing, key physics identities) — without ever
+overwriting the exact register.
+
+**Build.** Each record carries source, retrieval date, unit, uncertainty/exactness, and
+definition/measurement/derived. Produce a **discrepancy report** that classifies claims:
+internally-consistent-only / externally-supported / internally-inconsistent / source-disputed.
+Advisory only — never in the answer path.
+
+**Where.** `knowledge/external_truth/` + a report subject.
+
+**Gate.** Discrepancy report exists for the target domains; no silent overwrites; the
+classify-a-claim report is queryable.
+
+**Moves.** Trust; makes "accuracy" meaningful.
+
+---
+
+## Later / parked (do not start until the above lands)
+- **Program-text register** (roadmap P6): real structural facts before any file-level
+  claim; the syntax-count geometry stays one faculty in an ensemble, never sole authority.
+- **Sparse chemistry completion** (P7): only with provenance + out-of-sample validation.
+
+---
+
+## How to work the order (the D24 loop)
+
+```
+read AIM.md  →  run derive_dashboard  →  take the highest-leverage open item
+   →  build under a declared perturbation  →  measure derive/reach/confident-wrong
+   →  assign each result derive|address|table  →  record, and update BUILD_ORDER
+```
+
+A round that moves neither `derive` nor `reach` is a **cleanup round** and says so. Keep
+every negative result. Price an instrument before building it. This loop, run here, is what
+"direct building more efficiently" means in practice.

@@ -1,0 +1,163 @@
+# The aim, stated precisely
+
+*This is the one document to read when asking "what are we building, and how do we know
+it is working?" Every other document points here rather than repeating it, so there is one
+sentence to change if the aim ever changes. Companion to the D24 directive and
+`BUILD_ORDER.md`.*
+
+**Created 14 December 2026. Last altered 14 December 2026** (placed at the
+repository root by directive D24; the paraphrase sentence is corrected to the
+way `reasoning.blockers` counts the figure, and the command that prints it is
+`python3 -m glm_universal.reasoning.derive_dashboard`).
+
+---
+
+## The aim in one sentence
+
+> Build a machine that **derives** answers no register holds — that works things out from
+> premises — reached by ordinary language, each answer independently re-derived, and which
+> **refuses rather than guesses** when a derivation is not licensed.
+
+Or, in the three words that decide every round: **grow `derive`, widen `reach`, never
+`confident-wrong`.**
+
+---
+
+## Why this and not something else
+
+The substrate is not the bottleneck. The GLM is already an exact deductive machine over
+structured knowledge — Golay, Leech, integer/`Fraction`, no floats — with a refusal
+contract and a machine-checked Lean layer.
+
+### The derivation faculty is largely already here — it is buried, not missing
+
+A deeper dig changes the framing decisively. The machine already *derives*; what it lacks
+is a unified front door, a fair count, and reach. The tree holds a working derivation
+stack:
+
+* **`reasoning/derivation_planner.py`** — a typed derivation over premises (four ordered
+  preconditions: law → data → unit → unknowns; exact `Fraction`; refuses at the first
+  failing precondition and names it). Its own 30-task benchmark **passes**: 6/6 solvable
+  answered exactly, 0 confident-wrong, 24/24 controls refused at their first precondition.
+  Front door: `tool derive`.
+* **`runtime/stepwise.py`** — a chain-executing typed planner. `given voltage = 12 and
+  resistance = 4, what is the power?` → **36**, by composing the givens through a
+  formula-wheel axiom and *stitching in* an unasked intermediate (current = 3). That is
+  derivation, not recall. Front door: the router's fallback.
+* **`runtime/semantic_plan.py`** — the typed *bridge* from ordinary wording to operations
+  (the reach multiplier).
+* **`engineering/wheels.is_derivable`** — derivability as span membership with a certificate.
+* **`reasoning/hypothesis_engine.py`** (`tool conjecture`, `tool rule30`) — induce a rule
+  from examples.
+* **`runtime/derivation_*`** — real physics/engineering derivations (equations of motion,
+  transfer functions, rate-distortion, max-entropy, transmission, FFT).
+
+Yet the round ledger reports **`faculty.derived_count = 2`** — because these faculties are
+fragmented, sit behind fallbacks and the `tool` query kind, and are simply not counted as
+`derive`. The number understates the machine.
+
+### So the work is unify · surface · measure — then deepen
+
+The scarce thing is not derivation *capability* but derivation **coherence**: one `derive`
+front door that routes to all of it, one live ledger that counts it honestly, and reach so
+ordinary questions arrive. Everything below moves exactly those, without ever paying for
+them with a wrong answer.
+
+---
+
+## The three faculties, and the one we are buying
+
+Every measured result belongs to exactly one class, by its **mechanism**, not its headline
+(this is the D15 ledger; `reasoning.blockers.faculty_ledger()` computes it):
+
+| class | what it means | is it "working it out"? |
+|---|---|---|
+| `table` | the register holds the answer; it is looked up | no — recall |
+| `addressed` | the query is not the stored key, but geometry recovers a label the register *still holds* | no — recall with extra steps |
+| `derived` | **no register holds the answer**; the system composes it from premises | **yes — this is the target** |
+
+**`derive` is the only class that counts toward the aim.** A round that moves only `table`
+or `addressed` is a coverage round, not a reasoning round, and its record says so.
+
+---
+
+## The two headline metrics
+
+Print both with one command — the derive dashboard:
+
+```
+PYTHONPATH=src python3 -m glm_universal.derive_dashboard        # fast
+PYTHONPATH=src python3 -m glm_universal.derive_dashboard --eval # + safe coverage
+```
+
+### 1. `faculty.derived_count` — the north star (read against the live census)
+The number of measured results classed `derived` in the round ledger. **It must trend up,
+round over round — rising to match the derivation the live stack already does.** It is the
+class that means "works things out rather than recalls." The dashboard prints it beside the
+**live derivation census** (section 2) so the gap is visible: the ledger counts 2 while the
+stack already composes answers. Closing that gap *is* the measurement work of the aim. The
+dashboard also prints the derive share (`derived / (table + addressed + derived)`).
+
+### 2. Reach — ordinary language that reaches those operations
+From the language probe (20 canonical questions, plus paraphrases):
+
+* **canonical correct ≥ 10 / 20** (currently 2 / 20),
+* **wrong ≤ 1 / 20** (currently 1 / 20),
+* **paraphrase stability** — the same question asked three ways scores the same
+  (`probe.stable` counts the questions whose paraphrase **kept** the canonical
+  verdict: 17 of 20 kept it on 14 December 2026, so 3 moved. The target is that
+  all 20 keep it. Read the figure the right way round: a larger `probe.stable`
+  is better.)
+
+### Guard metric (never a target to optimise, only to hold)
+* **`confident-wrong = 0`, always.** A confident wrong answer is scored `−1` where an
+  honest refusal is `+1`. It is the one number that must never rise.
+
+**Safe coverage** (reported, not optimised):
+`safe coverage = correct / (correct + expected_refusals + confident_wrong)`.
+Never collapse correctness and coverage into one number — a machine that answers twice as
+much by guessing is worse, not better.
+
+---
+
+## The guardrails (non-negotiable)
+
+1. **Never trade the refusal contract for coverage.** Refuse, and name the missing
+   precondition, rather than answer wrongly. (D: refusal contract.)
+2. **Stay exact.** No floats on any result path (D7). Constants only in
+   `glm_universal/constants.py` (D21). New material only through the intake (D22).
+3. **Every `derive` carries its re-derivation.** If it cannot be independently re-derived
+   in a fresh interpreter and compared claim-by-claim, it is not a `derive` — it is a
+   `table`/`address` and is recorded as such.
+
+---
+
+## The definition of done
+
+The aim is reached when, end to end:
+
+1. a user asks, **in ordinary words**, a question whose **answer is not in any register**;
+2. a typed planner builds a **derivation graph** (retrieved premises → converted premises →
+   computed intermediates → final claims);
+3. the engine **composes** them exactly (integer/`Fraction`) into a new answer;
+4. a **fresh interpreter independently re-derives** it and every claim matches;
+5. when the derivation is underdetermined or rests on a hole, it **refuses and names the
+   first unsatisfied precondition** — never guesses.
+
+`BUILD_ORDER.md` is the route; this section is the destination.
+
+---
+
+## How a round is judged (the D24 rule)
+
+A round is scored by what it moved:
+
+* **derive up?** (`faculty.derived_count` higher, under a perturbation declared before the
+  measurement) — the prize.
+* **reach up?** (probe correct up / wrong not up / paraphrase stability up) — the multiplier.
+* **confident-wrong still 0?** — the promise.
+
+A round that moves none of the three is a **cleanup round**, and its record says so in
+those words (this is D15's rule, sharpened to the aim). A negative result — a derivation
+that does not compose, a paraphrase that breaks, a control that fails — is kept, not
+discarded: it is the cheapest thing this project produces and the most easily lost.

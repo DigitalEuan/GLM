@@ -1,5 +1,30 @@
 # Whiteboard — the round in progress
 
+## No round in flight — the aim's instrument placed (14 December 2026, Phase 270) — **a cleanup round**
+
+**The line.** Step 1 of `studies/GLM_PATCH_REVIEW.md`: place the dashboard in the
+package with an exact share, add directive D24 with a real instrument, and hold
+its figures with a test.
+
+**What landed.** `reasoning/derive_dashboard.py` reads the round ledger and the
+derivation census and prints both; its share is a `Fraction` written by
+`exact_forms.decimal` (`2/6 (33.33%)`), so no float is on the path. `AIM.md`,
+`BUILD_ORDER.md` and `CAPABILITY_MAP.md` are at the repository root with their
+stamps, and the paraphrase sentence now reads the figure the way
+`blockers` counts it: 17 of 20 kept their verdict, so 3 moved. D24 carries a
+table row, a section and three resolving instruments.
+
+**The figures held.** table 1, addressed 3, derived 2; the planner at 6 of 6
+exact and 24 of 24 controls refused; the five census engines present; the probe
+at 2 correct, 1 wrong, 17 refused.
+
+**It moves neither `derive` nor `reach`.** By D24's own rule this is a **cleanup
+round**, and this is the record saying so. Nothing here raises the derived
+count; it makes the count visible and checks it.
+
+**Next.** D24 step 2: write the counting rule — a `derive` is a result a fresh
+interpreter re-derives — and only then fold the facade's results into the ledger.
+
 ## No round in flight — the continuous device models run (14 December 2026, Phase 269)
 
 **The line.** Item six of the engine list: `device.py`'s dynamic bindings with
