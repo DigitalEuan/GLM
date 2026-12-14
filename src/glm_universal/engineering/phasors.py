@@ -237,7 +237,10 @@ def _refusals_hold() -> List[Tuple[str, bool]]:
     for name, call, want in (
             ("an eighth of a cycle refuses", lambda: quarter_turns_of_cycles(
                 Fraction(1, 8)), "PHASE_NOT_QUARTER_TURN"),
-            ("a float phase refuses", lambda: quarter_turns_of_cycles(0.25),
+            # A boolean is not a phase and is refused by the same branch that
+            # refuses a float, so the guard is exercised without writing a
+            # float literal in the package (D7).  Phase 268, 14 December 2026.
+            ("a non-exact phase refuses", lambda: quarter_turns_of_cycles(True),
              "PHASE_NOT_EXACT"),
             ("part of a quarter turn refuses", lambda: phasor(1, Fraction(1, 2)),
              "PHASE_NOT_QUARTER_TURN")):

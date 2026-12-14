@@ -952,12 +952,36 @@ route.
 **Measured, 14 December 2026.** All five marks are met.
 
 *MB1.* A route machine carries 9 roles. Exactly 2 are executed (`route
-primitive`, `route output`), 7 are declared, none is missing, and 3 gaps are
-named. The load domain moves only the last two roles: `analog` and `electrical`
-give the reconstruction filter and the power buffer, `mechanical` and `fluid`
-give the load transducer and the load actuator. A dropped `master clock` is
-named missing and the coverage is not complete; a duplicated `source` is counted
-as a duplicate and the coverage is not complete.
+primitive`, `route output`), 7 are declared, none is missing, and 4 gaps are
+named. The load domain moves only the last two roles, and each domain keeps its
+own name: `analog` and `electrical` give the reconstruction filter and the power
+buffer, `mechanical` gives the load transducer and the mechanical load actuator,
+`fluidics` gives the load transducer and the fluidics load actuator. A dropped
+`master clock` is named missing and the coverage is not complete; a duplicated
+`source` is counted as a duplicate and the coverage is not complete.
+
+**Corrected, 14 December 2026 (mark FL1, declared before the fix).** The first
+port of this template read `fluid` and `fluidics` as `mechanical`: a two-branch
+alias, so a fluid load reported itself as a mechanical one and the payload never
+carried the name the caller asked for. That was a quiet reading of one domain as
+another, and the item does not do it -- its own `machine.py` keeps each domain's
+name, its `LOAD_ANALOGY_NAMES` row and its two declared transducers.
+
+The repair is data, not another branch. `LOAD_DOMAINS` is one row per domain --
+the electrical row, the mechanical row, the fluidics row and the audio row --
+with the last two roles and the item's declared transducer analogies; the names a
+caller may use are a second table, `LOAD_ALIASES`, kept whole from the item plus
+this tree's earlier `analog`. A domain that has no row is refused by name, with
+the known names in the message. So a new domain is one data row, and no caller's
+name is silently answered as another domain.
+
+*FL1.* `fluid` reads as `fluidics`, with `load_requested` `fluid`, the two roles
+`load transducer` and `fluidics load / actuator`, and the item's two fluid
+transducers (`Electro-Hydrodynamic (Piezoresistive & Peristaltic Pump)` and
+`Paynter effort-flow (impedance convention)`); the fluid roles differ from the
+mechanical roles; `pneumatic` is refused with its own name in the message. The
+mark is measured in `tools machine-compose --check` beside MB1 and MB2 (3 of 3
+met) and held by `tests/test_machine_composition.py`.
 
 *MB2.* The widths are the exact boxes, not an estimate: `1/256` at 8 bits,
 falling to `1/2^64` at 64. A tolerance of `1/10` selects precision-8; `1/10^7`
@@ -983,9 +1007,104 @@ are `7/16`, `5/4` and `-3/16`, the same strings as the model's numbers, and the
 square-root machine's chosen precision and width equal the route's own run at
 that precision. No second source is made.
 
-**Marks.** MB1, MB2, MB3, MB4 and MB5 met. `tests/test_machine_composition.py`
-holds 3 tests, `tests/test_machine_dynamics.py` holds 4, `tools machine-compose`
-reads 2 of 2 marks and `tools machine-dynamic` reads 3 of 3. No held check ran.
+**Marks.** MB1, MB2, MB3, MB4, MB5 and FL1 met. `tests/test_machine_composition.py`
+holds 4 tests, `tests/test_machine_dynamics.py` holds 4, `tools machine-compose`
+reads 3 of 3 marks and `tools machine-dynamic` reads 3 of 3. No held check ran.
+
+## 14. `physical.py` with `fabrication.py`: the reference netlist and the declared geometry
+
+**Declared before the take, 14 December 2026 (D13).** The survey came first: the
+two modules were read for what they hold -- `physical.py` (699 lines) maps a
+selected design's exact values onto a declared reference topology, emits a
+SPICE-shaped deck and lays the route's stages out on a declared grid;
+`fabrication.py` (1,354) derives declared millimetre geometry from that plan: a
+generic land pattern per part, a four-layer stackup, one fixed escape/bus
+router, lumped first-order parasitics, a single-node junction temperature and an
+independent design-rule check over all of it -- and the marks below were written
+before any code was written and measured.
+
+| mark | what it claims |
+|---|---|
+| **PC1** | The netlist is a projection and invents nothing: every part is a declared row of the design point, has a declared kind and its own node count, and sits on a declared stage; a planted part with no stage role is named, an undeclared kind and an undeclared route are refused by name, and every stage block carries its parts. |
+| **PC2** | The deck is a rendering, not a second source: every numeric field is the exact part value written as a decimal by the tree's own writer, re-reads within one last place of the exact rational, and carries no exponent or slash; a value that is not an exact rational never reaches a deck, and an ideal behavioral block is emitted as its declared expression. |
+| **PC3** | The run's numbers reach the parts and no geometry is claimed: the loop's peak integrator maps to `V_int_peak` inside the declared limit, the log-domain root's own enclosure squares back over its input, and the fabrication row is a gap naming that no footprint, stackup, copper, parasitic or thermal row is in this payload. |
+| **PC4** | One routed net per multi-pin net, and no copper invented: every non-ground net with two or more pads is routed, a single-pin net is a declared control label named in `unrouted_nets`, and dropping one net's copper fails the routability rule, so the check can fail. |
+| **PC5** | The design-rule check is independent and can fail: clearance, width, edge, annular ring, courtyard, thermal keep-out, junction temperature and stackup are compared with exact values against declared rules; a planted clearance and a planted hot ambient each fail with the pair named; the lumped parasitics are the declared formulas computed exactly; and a ruleset that contradicts itself is refused. |
+
+**Taken.** From `physical.py`: the declared design point of each route, the
+part-and-net records, the SPICE line per part kind, the stage floorplan with its
+links, the check rows and the named gaps. From `fabrication.py`: the declared
+rules, the generic land patterns, the four-layer stackup, the fixed escape/bus
+router, the lumped parasitics, the single-node thermal row, the design-rule
+check and the two statuses `drc-pass` and `drc-gap`.
+
+**Named, not taken, with the reason.**
+
+| the item holds | why this tree does not take it |
+|---|---|
+| `design.solve_route` and the ranking of declared designs | This tree already selects a route and a precision through `design_front` and `machine_composition`; a second selection over the item's own spaces would be a second source for one answer (D21). The netlist reads the route this tree holds and its declared design point. |
+| `device.py`'s eight device-law checks, the other two bindings and the continuous models | The tree holds one binding (`device_budget`, §10) and no ported device-law ODE; the design-point numbers are carried as a declared row, and the equations are named as the continuous take that is still open. |
+| vendor footprints, a placement or routing optimiser, a field solve, impedance control, panelisation, yield, EMC, DFM and any manufactured board | None of these is in this tree, and none is claimed: each is a named gap, and the layer's status is `drc-pass` or `drc-gap`, never "fabricated". |
+| `write_machine`, `output_certificate.attach_certificate`, the Spice emitter's own netlist and the load transducers | They write artifacts this tree does not keep, or rest on the transfer engine and `device.py` bindings named above. |
+
+**Measured, 14 December 2026.** All five marks are met.
+
+*PC1.* The loop's plan holds 10 parts (`VIN`, `RIN`, `CINT`, `EINT`, `VTH`,
+`VOFF`, `BQ`, `VREF`, `RFB`, `BFB`) over 9 nets, with 4 stage blocks and 2
+stage links; the log-domain root's plan holds 6 parts over 5 nets. A planted
+part of role `nowhere` is named `parts with no stage role: ['nowhere']`; an
+undeclared kind `inductor` and the route `sqrt-feedback` are refused with their
+own names.
+
+*PC2.* Twelve part values render, each re-reading within `1/10^15` of its exact
+rational, with no exponent and no slash: `100000` becomes
+`100000.000000000000000`, `1/10^9` becomes `0.000000001000000`, and the ideal
+blocks keep their declared expressions (`IF(V(int)>=V(thr)+V(off),1,0)`). Both
+decks end in `.END`.
+
+*PC3.* At input `1/2` the loop's peak integrator is `1`, so `V_int_peak` is `1` V
+inside the declared limit of `8` V; the root's enclosure at input `2` squares
+back over its input; and the fabrication row is a `gap` naming that the geometry
+is not in this payload.
+
+*PC4.* Both boards pass routability: 4 multi-pin nets in the loop and 3 in the
+root, with the single-pin control labels `level`, `off`, `ref` and `thr` (loop)
+and `half` (root) named as unrouted. Dropping the `fb` net's copper turns the
+rule to `gap`.
+
+*PC5.* The loop's board is `567/20` by `231/5` mm (`28.35` x `46.2`) with 10
+footprints, 14 traces and 28 vias; the root's is `133/4` by `244/5` mm with 6
+footprints, 10 traces and 20 vias. All ten rules pass on both boards. A planted
+clearance of 100 mm fails `Copper clearance`; a planted ambient of 398 K fails
+`Junction temperature`; a trace width below the declared minimum is refused.
+The `fb` net's 22.9 mm routes to `R = 687/15625000` ohm exactly as
+`rho * L / (w * t)`, and every via's annular ring is exactly `3/20` mm.
+
+**Marks.** PC1, PC2, PC3, PC4 and PC5 met. `tests/test_physical_plan.py` holds 4
+tests, `tests/test_fabrication_plan.py` holds 3, `tools physical-plan` reads 3 of
+3 marks and `tools fabrication-plan` reads 2 of 2. No held check ran: the corpus
+checks, the cache census, the pinned takes and the sign-off gates are the
+owner's.
+
+**The exact-arithmetic gate, repaired.** Running the D7/D9 suite found float
+sites and two XOR sites the tree had acquired without a declaration. The round
+repaired each at its cause rather than declaring it: `tools.py`'s three
+`float(...)` displays now use the tree's own decimal writer; the Leech shortcut's
+two percentages are exact two-place rationals (`2517/100` and `7483/100`); the
+class map's NumPy read of the item's `.npz` archive is gone, so the four figures
+stay recorded constants and the missing read is a named gap; and the phasor and
+line guards are now exercised by a boolean -- refused by the same branch that
+refuses a float -- so the package writes no float literal outside the two
+declared sites. The shortcut and the class map are declared in the XOR inventory
+with their roles. The D21 constants gate was repaired the same way: three
+modules still built a shared path by hand (`reasoning/lean_tree.py`,
+`reasoning/square_table.py`, `runtime/toolbox.py`), each now reads
+`constants.LEAN_GLM_DIR`, `constants.SOURCE_TODO_DIR` or `constants.LEAN_ROOT`,
+and the stale `reasoning/lean_address.py` entry is off the legacy list because
+that module no longer builds a path. `tests/test_exactness.py`,
+`test_blueprint.py`, `test_project_directives.py`, `test_lattice_shortcut.py`,
+`test_leech_class_map.py`, `test_constants.py` and `test_engineering.py` all pass
+after the repair.
 
 ## The folders, one at a time
 
@@ -1000,7 +1119,7 @@ it at all. Neither is a reading, and the census counts both.
 |---|---|---|
 | `applications/` | 23 markdown files | no code |
 | `artifacts/` | one PNG | no code |
-| `cent_compiler/` | 76 files: 75 Python (47,658 lines) and one HTML, the compiler; the design solver's core, the certified enclosure core, the log-domain device budget, the route layer with its typed graphs, the axiom graph with the discovery front end, and the machine template with its time domain are taken (§8 to §13), the other layers are named as future work | taken in §8, §9, §10, §11, §12 and §13 |
+| `cent_compiler/` | 76 files: 75 Python (47,658 lines) and one HTML, the compiler; the design solver's core, the certified enclosure core, the log-domain device budget, the route layer with its typed graphs, the axiom graph with the discovery front end, the machine template with its time domain, and the reference netlist with the declared fabrication geometry are taken (§8 to §14), the other layers are named as future work | taken in §8, §9, §10, §11, §12, §13 and §14 |
 | `docs/` | 64 files: 42 top-level markdown, 12 in three subfolders, 6 JSON, 4 Python; the class map of `LEECH_ISOMORPHISM.md` is taken and its corpus figures are reproduced, 34 documents are named as not read | taken in §7 |
 | `examples/` | 90 files: 49 JSON, 23 `.cir` circuits, 17 markdown | no code |
 | `patches/` | 3 patch files and a note | unread |
@@ -1012,6 +1131,8 @@ it at all. Neither is a reading, and the census counts both.
 *Last altered 13 December 2026 (D23: the folder register -- every folder of the supplied item, with what it holds and its verdict).*
 
 *Last altered 13 December 2026 (Phase 259: §7, the folder `docs/` read by the system its documents name, the 24-bit class map of `LEECH_ISOMORPHISM.md`; the machine already holds the map in `substrate/leech2`, so the round audits the note's statement on the tree's own basis, marks X1 to X4 met, and records the corpus figures as not run).*
+
+*Last altered 14 December 2026 (Phase 268: §14, `physical.py` with `fabrication.py` taken -- the reference netlist with its exact part values and decimal deck, the stage floorplan, and the declared millimetre geometry with its stackup, fixed escape/bus router, lumped parasitics, single-node junction temperature and independent design-rule check, marks PC1 to PC5 declared before the take and met, with the item's design solver, device-law checks, vendor footprints and optimiser named; the load-boundary correction is recorded in §13 as mark FL1, so a fluid load reads as `fluidics` and never as `mechanical`; and the D7/D9 float and XOR inventories were repaired to pass again).*
 
 *Last altered 14 December 2026 (Phase 267: §13, `machine.py` with `dynamics.py` taken -- the whole-machine template with its nine roles and named gaps, the core grade chosen by the tree's own enclosure widths, the exact clocked loop and the certified square-root transient, marks MB1 to MB5 declared before the take and met, with the transfer engine, the continuous device-law models and the netlist emitter named; and §12's square-root route row is now a real run through `run_enclosure_route`, so the note on the AB5 hand-off is gone).*
 

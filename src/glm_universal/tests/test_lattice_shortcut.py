@@ -7,6 +7,8 @@ item's own aggregates and the two tie rules.  Created 13 December 2026
 (Phase 256).
 """
 
+from fractions import Fraction
+
 from glm_universal.reasoning import lattice_shortcut as ls
 from glm_universal.substrate.golay_decode import decode_complete
 
@@ -40,13 +42,15 @@ def test_every_snapped_state_is_a_codeword_within_four_bits():
         assert int(snapped["weight"]) <= 4
 
 
-def test_the_items_aggregates_are_reproduced_exactly():
+def test_the_items_aggregates_are_reproduced_exactly():  # noqa: D103
     """V2: 526 states, 25.17 % collisions, 74.83 % octads on 10,000 integers."""
     got = ls.check()
     window = got["window"]
     assert got["distinct_states"] == 526
-    assert window["collisions"] == 2517 and window["collision_rate_pct"] == 25.17
-    assert window["octads"] == 7482 and window["octad_rate_pct"] == 74.83
+    assert window["collisions"] == 2517
+    assert window["collision_rate_pct"] == Fraction(2517, 100)
+    assert window["octads"] == 7482
+    assert window["octad_rate_pct"] == Fraction(7483, 100)
     assert window["all_quantised_by_4"] is True
 
 

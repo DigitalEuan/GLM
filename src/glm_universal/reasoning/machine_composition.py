@@ -4,6 +4,12 @@ exact route, and which of its stages actually run.
 *Created 14 December 2026 (Phase 267, D23: `machine.py` read; marks MB1 to MB5
 declared in §13 of `studies/CENT_WHEELS_STUDY.md` before the take).*
 
+*Last altered 14 December 2026 (Phase 268: the load boundary is data.  The
+two-branch alias that answered `fluid` as `mechanical` is replaced by
+:data:`LOAD_DOMAINS`, one row per declared domain with its own last two roles
+and the item's declared transducers, and :data:`LOAD_ALIASES`, the names a
+caller may use; mark FL1, declared before the fix, is met).*
+
 What it is
 ----------
 A **machine** is a declared tree of stages around one exact route.  This module
@@ -37,8 +43,9 @@ from .exact_interval import sqrt_q
 from .route_assembly import delta_sigma_route, run_enclosure_route, run_route, sqrt_route
 
 __all__ = [
-    "SCHEMA", "GRADES", "ROUTE_KINDS", "Stage", "required_roles", "select_grade",
-    "coverage", "build_route_machine", "render_text", "check",
+    "SCHEMA", "GRADES", "ROUTE_KINDS", "LOAD_DOMAINS", "LOAD_ALIASES", "Stage",
+    "required_roles", "load_boundary", "select_grade", "coverage",
+    "build_route_machine", "render_text", "check",
 ]
 
 SCHEMA = "glm-machine/1"
@@ -49,17 +56,50 @@ GRADES: Tuple[int, ...] = (8, 16, 32, 48, 64)
 #: The two routes whose machines this tree can build (§11).
 ROUTE_KINDS: Tuple[str, ...] = ("delta-sigma", "sqrt-log")
 
-#: The load boundary: which last two roles a machine carries.
-_LOAD_ROLES: Dict[str, Tuple[Tuple[str, str], ...]] = {
-    "electrical": (("reconstruction filter", "analog-filter"),
-                   ("power buffer", "output-buffer")),
-    "mechanical": (("load transducer", "load-transducer"),
-                   ("load / actuator", "output-buffer")),
+#: The declared load boundary, one row per domain this tree can name.  The row
+#: is **data**, not a branch: a domain that is not here is refused by name, and
+#: each row carries the last two roles the machine adds and the item's declared
+#: transducer analogies for that domain.  So a fluid load reads as a fluid load
+#: and never as a mechanical one.
+LOAD_DOMAINS: Dict[str, Dict[str, Any]] = {
+    "electrical": {
+        "roles": (("reconstruction filter", "analog-filter"),
+                  ("power buffer", "output-buffer")),
+        "transducers": (),
+    },
+    "mechanical": {
+        "roles": (("load transducer", "load-transducer"),
+                  ("mechanical load / actuator", "output-buffer")),
+        "transducers": ("Electromechanical (Piezoelectric & Lorentz Force)",
+                        "Rotational-linear (textbook)"),
+    },
+    "fluidics": {
+        "roles": (("load transducer", "load-transducer"),
+                  ("fluidics load / actuator", "output-buffer")),
+        "transducers": ("Electro-Hydrodynamic (Piezoresistive & Peristaltic Pump)",
+                        "Paynter effort-flow (impedance convention)"),
+    },
+    "audio": {
+        "roles": (("load transducer", "load-transducer"),
+                  ("audio load / actuator", "output-buffer")),
+        "transducers": (),
+    },
 }
 
-_LOAD_ALIASES = {"analog": "electrical", "electrical": "electrical",
-                 "mechanical": "mechanical", "fluid": "mechanical",
-                 "fluidics": "mechanical"}
+#: The names a caller may use, and the declared domain each one names.  The
+#: item's own alias set, kept whole (its `DOMAIN_ALIASES` and
+#: `LOAD_DOMAIN_ALIASES`), plus this tree's earlier `analog` name.
+LOAD_ALIASES: Dict[str, str] = {
+    "analog": "electrical",
+    "electrical": "electrical",
+    "electronic": "electrical",
+    "electronics": "electrical",
+    "mechanical": "mechanical",
+    "fluid": "fluidics",
+    "fluidic": "fluidics",
+    "fluidics": "fluidics",
+    "audio": "audio",
+}
 
 #: The roles every route machine carries, route roles in the middle.
 _BASE_ROLES: Tuple[Tuple[str, str], ...] = (
@@ -103,14 +143,29 @@ def _plain(value: Any) -> Any:
     return value
 
 
-def required_roles(load_domain: str = "analog") -> Tuple[Tuple[str, str], ...]:
-    """The roles a route machine must carry, in the item's own order."""
-    load = _LOAD_ALIASES.get(str(load_domain or "").strip().lower())
-    if load is None:
+def load_boundary(load_domain: str = "analog") -> Dict[str, Any]:
+    """The declared boundary row for one load name: its domain, roles, transducers."""
+    requested = str(load_domain or "").strip().lower()
+    domain = LOAD_ALIASES.get(requested)
+    if domain is None:
         raise ValueError(
             f"unknown load domain {load_domain!r}; known: "
-            + ", ".join(sorted(_LOAD_ALIASES)))
-    return _BASE_ROLES + _LOAD_ROLES[load]
+            + ", ".join(sorted(LOAD_ALIASES)))
+    row = LOAD_DOMAINS[domain]
+    return {
+        "requested": requested,
+        "domain": domain,
+        "roles": tuple(row["roles"]),
+        "transducers": tuple(row["transducers"]),
+        "status": "declared-gap",
+        "claim": f"the {domain} load boundary is declared with its roles and "
+                 f"its transducer analogies; no load is measured or simulated",
+    }
+
+
+def required_roles(load_domain: str = "analog") -> Tuple[Tuple[str, str], ...]:
+    """The roles a route machine must carry, in the item's own order."""
+    return _BASE_ROLES + tuple(load_boundary(load_domain)["roles"])
 
 
 def select_grade(tolerance: Any = Fraction(1, 1000),
@@ -223,6 +278,7 @@ def build_route_machine(
                             f"tolerance: width {run['width']} at precision-"
                             f"{precision}")
 
+    boundary = load_boundary(load_domain)
     stages: List[Stage] = []
     for role, kind in required_roles(load_domain):
         if role in _EXECUTED and core is not None:
@@ -243,6 +299,9 @@ def build_route_machine(
     gaps.extend([
         "every stage outside the route is declared, not simulated: source, "
         "filters, reference scaling, clock, supply and the load boundary",
+        f"the {boundary['domain']} load boundary carries "
+        f"{len(boundary['transducers'])} declared transducer analogue(s) and "
+        f"no measured load",
         "no load is measured and no measured device is claimed",
         "no fabrication netlist is emitted: this tree holds no fabrication "
         "layer",
@@ -252,7 +311,10 @@ def build_route_machine(
         "schema": SCHEMA,
         "id": f"machine:{route_id}",
         "route": route_id,
-        "load_domain": _LOAD_ALIASES[str(load_domain).strip().lower()],
+        "load_requested": boundary["requested"],
+        "load_domain": boundary["domain"],
+        "load_boundary": {key: value for key, value in boundary.items()
+                          if key != "roles"},
         "status": "executable-route-core" if ok else "partial",
         "precision": precision,
         "selection": selection,
@@ -269,8 +331,9 @@ def build_route_machine(
                         else "the route did not run or did not pass")},
             {"name": "declared load boundary",
              "status": "pass",
-             "detail": f"load domain {_LOAD_ALIASES[str(load_domain).strip().lower()]} "
-                       "is declared; no load is measured"},
+             "detail": f"load domain {boundary['domain']} is declared with its "
+                       f"{len(boundary['transducers'])} transducer analogue(s); "
+                       f"no load is measured"},
         ],
         "gaps": list(dict.fromkeys(gaps)),
         "claim": ("a declared machine template around one executed exact route; "
@@ -306,9 +369,11 @@ def render_text(payload: Mapping[str, Any]) -> str:
 # ---------------------------------------------------------------------------
 
 def check() -> Dict[str, Any]:
-    """The two marks of §13 that this layer carries, measured."""
+    """The marks of §13 that this layer carries, measured."""
     analog = build_route_machine("delta-sigma")
     mechanical = build_route_machine("delta-sigma", load_domain="mechanical")
+    fluid = build_route_machine("delta-sigma", load_domain="fluid")
+    fluidics = build_route_machine("delta-sigma", load_domain="fluidics")
     roots = build_route_machine("sqrt-log", tolerance=Fraction(1, 10 ** 7))
     tight = build_route_machine("sqrt-log", tolerance=Fraction(1, 10 ** 40))
     loose = select_grade(Fraction(1, 10))
@@ -322,6 +387,12 @@ def check() -> Dict[str, Any]:
     duplicated = coverage(
         [Stage(role, kind, "declared") for role, kind in required_roles("analog")]
         + [Stage("source", "source", "declared")], required_roles("analog"))
+
+    strict_unknown = None
+    try:
+        required_roles("pneumatic")
+    except ValueError as exc:
+        strict_unknown = str(exc)
 
     executions = [stage for stage in analog["stages"]
                   if stage["status"] == "executed"]
@@ -347,6 +418,21 @@ def check() -> Dict[str, Any]:
                 and roots["ok"] is True
                 and tight["ok"] is False and tight["precision"] is None
                 and any("no declared grade" in gap for gap in tight["gaps"])),
+        # FL1: corrected 14 December 2026.  The load domain was a two-branch
+        # alias that read `fluid` as `mechanical`; now the row is data and each
+        # domain keeps its own name, roles and declared transducers.
+        "FL1": (fluid["load_domain"] == "fluidics"
+                and fluid["load_requested"] == "fluid"
+                and fluid["load_boundary"]["transducers"]
+                == tuple(LOAD_DOMAINS["fluidics"]["transducers"])
+                and fluid["coverage"]["required_roles"][-2:]
+                == ["load transducer", "fluidics load / actuator"]
+                and fluid["coverage"]["required_roles"][-2:]
+                != mechanical["coverage"]["required_roles"][-2:]
+                and fluidics["load_domain"] == "fluidics"
+                and mechanical["load_domain"] == "mechanical"
+                and strict_unknown is not None
+                and "pneumatic" in strict_unknown),
     }
     return {
         "marks": marks,
@@ -357,6 +443,7 @@ def check() -> Dict[str, Any]:
                    "executed_roles": analog["coverage"]["executed_roles"],
                    "gaps": len(analog["gaps"])},
         "mechanical_roles": mechanical["coverage"]["required_roles"],
+        "fluid_roles": fluid["coverage"]["required_roles"],
         "selection": {"loose": loose["selected"], "strict_refused":
                       strict["refused"], "roots": roots["precision"],
                       "tight_precision": tight["precision"]},

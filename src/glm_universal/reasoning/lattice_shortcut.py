@@ -32,6 +32,7 @@ Created 13 December 2026 (Phase 256).
 """
 
 import itertools
+from fractions import Fraction
 from typing import Dict, List, Optional, Sequence, Tuple
 
 from ..substrate.golay_decode import COVERING_RADIUS, coset_leaders, decode_complete
@@ -150,6 +151,16 @@ def walk(ints: Sequence[int]) -> List[Dict[str, object]]:
     return [step(ints[i], ints[i + 1]) for i in range(len(ints) - 1)]
 
 
+#  Last altered 14 December 2026 (Phase 268): the two rates below are exact
+#  two-place rationals, so the module writes no float (D7).
+
+
+def _percent(part: int, whole: int) -> Fraction:
+    """A rate in percent, rounded to two places by integer arithmetic (D7)."""
+    scaled = 100 * part * 100
+    return Fraction((2 * scaled + whole) // (2 * whole), 100)
+
+
 def summary(steps: Sequence[Dict[str, object]]) -> Dict[str, object]:
     """The item's own aggregate figures, computed on the machine."""
     n = len(steps) or 1
@@ -160,9 +171,9 @@ def summary(steps: Sequence[Dict[str, object]]) -> Dict[str, object]:
         "steps": len(steps),
         "histogram": dict(sorted(hist.items())),
         "collisions": hist.get(0, 0),
-        "collision_rate_pct": round(100.0 * hist.get(0, 0) / n, 2),
+        "collision_rate_pct": _percent(hist.get(0, 0), n),
         "octads": hist.get(8, 0),
-        "octad_rate_pct": round(100.0 * hist.get(8, 0) / n, 2),
+        "octad_rate_pct": _percent(hist.get(8, 0), n),
         "all_quantised_by_4": all(int(s["d2"]) % 4 == 0 for s in steps),
     }
 
@@ -196,8 +207,9 @@ def check() -> Dict[str, object]:
     refused = sum(1 for s in snapped if s["tie"])
     marks = {
         "V1": bool(all_codewords and within and quantised and norms),
-        "V2": (len(states) == 526 and got["collision_rate_pct"] == 25.17
-               and got["octad_rate_pct"] == 74.83),
+        "V2": (len(states) == 526
+               and got["collision_rate_pct"] == Fraction(2517, 100)
+               and got["octad_rate_pct"] == Fraction(7483, 100)),
         "V3": bool(shortcut),
         "V4": bool(differ > 0 and refused > 0 and len(mask_states) != len(states)),
     }
@@ -217,6 +229,6 @@ def check() -> Dict[str, object]:
         "ties": refused,
         "tie_rules_differ": differ,
         "item_figures": {"distinct_states": 526,
-                         "collision_rate_pct": 25.17,
-                         "octad_rate_pct": 74.83},
+                         "collision_rate_pct": "2517/100",
+                         "octad_rate_pct": "7483/100"},
     }

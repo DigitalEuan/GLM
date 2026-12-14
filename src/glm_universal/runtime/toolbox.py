@@ -3589,8 +3589,10 @@ def run_tool(text: str) -> ToolResult:
             result = tool.run(rest[len(tool.name):].strip())
             # Explicit source label: lean when any of the tool's Lean files is
             # present on disk, python otherwise.  Never blocks the answer.
-            from pathlib import Path
-            _lean_dir = Path(__file__).resolve().parents[2] / "lean"
+            #  The Lean root comes from constants (D21), not a hand-built path.
+            #  Last altered 14 December 2026 (Phase 268).
+            from .. import constants as _C
+            _lean_dir = _C.LEAN_ROOT
             lean_present = any((_lean_dir / p).exists() for p in tool.lean)
             _source = "lean" if (tool.lean and lean_present) else "python"
             _figures = dict(result.figures)

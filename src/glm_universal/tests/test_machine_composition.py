@@ -29,7 +29,7 @@ def test_a_route_machine_declares_every_role_and_executes_only_its_own():
     mechanical = mc.build_route_machine("delta-sigma", load_domain="mechanical")
     assert mechanical["coverage"]["required_roles"] != cover["required_roles"]
     assert mechanical["coverage"]["required_roles"][-2:] == [
-        "load transducer", "load / actuator"]
+        "load transducer", "mechanical load / actuator"]
     # A dropped role is named missing, not counted.
     dropped = [mc.Stage(role, kind, "declared")
                for role, kind in mc.required_roles("analog")
@@ -44,6 +44,36 @@ def test_a_route_machine_declares_every_role_and_executes_only_its_own():
     assert duplicated["duplicate_roles"] == ["source"]
     assert duplicated["complete"] is False
     assert mc.check()["marks"]["MB1"] is True
+
+
+def test_a_fluid_load_is_not_read_as_mechanical():
+    """FL1: the load domain is data; fluid keeps its name, roles and transducers."""
+    fluid = mc.build_route_machine("delta-sigma", load_domain="fluid")
+    mechanical = mc.build_route_machine("delta-sigma", load_domain="mechanical")
+    assert fluid["load_requested"] == "fluid"
+    assert fluid["load_domain"] == "fluidics"
+    assert fluid["coverage"]["required_roles"][-2:] == [
+        "load transducer", "fluidics load / actuator"]
+    assert (fluid["coverage"]["required_roles"]
+            != mechanical["coverage"]["required_roles"])
+    assert fluid["load_boundary"]["transducers"] == (
+        "Electro-Hydrodynamic (Piezoresistive & Peristaltic Pump)",
+        "Paynter effort-flow (impedance convention)")
+    assert mechanical["load_domain"] == "mechanical"
+    assert any("fluidics load boundary" in gap for gap in fluid["gaps"])
+    # Every declared domain is a row; an undeclared one is refused by name.
+    assert set(mc.LOAD_DOMAINS) == {"electrical", "mechanical", "fluidics",
+                                    "audio"}
+    for alias, domain in mc.LOAD_ALIASES.items():
+        assert mc.load_boundary(alias)["domain"] == domain
+    try:
+        mc.required_roles("pneumatic")
+    except ValueError as exc:
+        assert "pneumatic" in str(exc) and "fluidics" in str(exc)
+    else:  # pragma: no cover - the refusal is the point
+        raise AssertionError("an undeclared load domain was accepted")
+    assert mc.check()["marks"]["FL1"] is True
+    assert mc.check()["met"] == 3
 
 
 def test_the_core_grade_is_chosen_by_the_trees_own_widths():

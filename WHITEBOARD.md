@@ -1,5 +1,44 @@
 # Whiteboard — the round in progress
 
+## No round in flight — the reference netlist and the declared geometry taken (14 December 2026, Phase 268)
+
+**The line.** Item five of the engine list: `physical.py` with `fabrication.py`,
+after the fluid load domain was repaired.
+
+**First, the repair.** A fluid load read as mechanical, because a two-branch
+alias answered `fluid` as `mechanical`. `LOAD_DOMAINS` is now one data row per
+domain with its own last two roles and the item's declared transducers, and
+`LOAD_ALIASES` is the names a caller may use. Mark FL1 met: `fluid` reads as
+`fluidics` with `fluidics load / actuator`, and `pneumatic` is refused by name.
+
+**Declared first (§14).** PC1 the parts are the declared rows and a planted one
+is named; PC2 the deck is a rendering of exact values; PC3 the run reaches the
+parts and no geometry is claimed; PC4 one routed net per multi-pin net; PC5 the
+rules are independent and can fail. All five met.
+
+**Measured.** Loop: 10 parts, 9 nets, 4 stage blocks; board `28.35 x 46.2` mm,
+10 footprints, 14 traces, 28 vias, unrouted `level off ref thr`. Root: 6 parts,
+5 nets; board `33.25 x 48.8` mm, 6 footprints, 10 traces, 20 vias, unrouted
+`half`. Ten rules pass on both; a planted 100 mm clearance and a 398 K ambient
+each fail by name.
+
+**Honest note.** No simulator validated a deck and no board was made. The
+item's `design.solve_route`, its device-law checks and continuous models, vendor
+footprints, a router optimiser and a field solve are named as not taken.
+
+**Also repaired.** The D7/D9 suite found float sites and two undeclared XOR
+sites; each was repaired at its cause (tools displays, the shortcut's
+percentages, the class map's NumPy read) or declared with its role, and the six
+affected test files pass.
+
+**Next.** The item's continuous dynamics (`_log_dynamic`, `_feedback_dynamic`,
+adaptive integration, Lipschitz certificates), which wait on porting more
+`device.py` bindings.
+
+Resume with `PYTHONPATH=src .venv/bin/python -m glm_universal.tools fabrication-plan --check`.
+
+*Last altered 14 December 2026 (Phase 268).*
+
 ## No round in flight — the machine template and its time domain taken (14 December 2026, Phase 267)
 
 **The line.** Item four of the engine list: `machine.py` with `dynamics.py`, and

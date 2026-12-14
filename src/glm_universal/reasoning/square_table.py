@@ -49,9 +49,12 @@ __all__ = [
 ]
 
 #: The supplied item, byte as supplied (:data:`~glm_universal.reasoning` never
-#: writes to it).  One definition of each path (D21).
-_ROOT = pathlib.Path(__file__).resolve().parents[3]
-ITEM = _ROOT / "source_material" / "ToDo" / "squares_in_squares"
+#: writes to it).  One definition of each path (D21): the folder comes from
+#: :data:`glm_universal.constants.SOURCE_TODO_DIR`, not a hand-built path.
+#: Last altered 14 December 2026 (Phase 268).
+from .. import constants as C
+
+ITEM = C.SOURCE_TODO_DIR / "squares_in_squares"
 TABLE_PATH = ITEM / "workspace" / "submission" / "table.json"
 SUBMISSION_PATH = ITEM / "workspace" / "submission" / "submission.csv"
 META_PATH = ITEM / "workspace" / "submission" / "table.meta.json"

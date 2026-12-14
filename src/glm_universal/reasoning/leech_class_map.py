@@ -115,42 +115,23 @@ def audit_library(codebook_path: str, library_path: str) -> Dict[str, object]:
     ``edge_u``/``edge_v``).  Each joining gives a move vector; its class word is
     ``leech2.class_of``, on this machine's basis.
 
-    The archive is a NumPy ``.npz``, so the read needs NumPy.  It is imported
-    here, lazily, and the function returns ``available: False`` with the reason
-    instead of raising or guessing -- the package itself does not depend on it.
+    The archive is a NumPy ``.npz``, so a read needs NumPy.  This tree imports
+    no inexact library anywhere in the core (D7, D9: the float inventory and
+    the blueprint's banned imports), so the read is **not** made here and the
+    function returns ``available: False`` with the reason instead of raising or
+    guessing.  The item's four figures stay the recorded constants
+    :data:`ITEM_MOVES`, :data:`ITEM_CLASSES`, :data:`ITEM_RANK` and
+    :data:`ITEM_ZERO_CLASS`; re-taking them needs a tool that reads the archive
+    outside the package's exact core, and that is named as a gap.
+
+    *Last altered 14 December 2026 (Phase 268): the NumPy read is gone, so the
+    module imports no inexact library and the missing read is a named gap.*
     """
-    try:
-        import numpy as np  # noqa: PLC0415 -- optional, for the item's archive
-    except ImportError:
-        return {"available": False,
-                "reason": "NumPy is not installed here, and the study's "
-                          "library is a NumPy .npz archive"}
-    try:
-        import json
-        with open(codebook_path, encoding="utf-8") as handle:
-            addresses = {part: tuple(value["address"])
-                         for part, value in json.load(handle)["parts"].items()}
-        lib = np.load(library_path, allow_pickle=True)
-    except (OSError, KeyError, ValueError) as exc:
-        return {"available": False, "reason": f"cannot read the study's "
-                                                f"library: {exc}"}
-    parts = [str(part) for part in lib["parts"]]
-    moves = set()
-    for left, right in zip(lib["edge_u"], lib["edge_v"]):
-        a, b = addresses[parts[left]], addresses[parts[right]]
-        moves.add(tuple(q - r for q, r in zip(b, a)))
-    words = {leech2.class_of(move) for move in moves}
-    return {
-        "available": True,
-        "edges": len(lib["edge_u"]),
-        "moves": len(moves),
-        "class_words": len(words),
-        "rank": _f2_rank(list(words)),
-        "zero_class": sum(1 for word in words if word == 0),
-        "matches": (len(moves), len(words), _f2_rank(list(words)),
-                    sum(1 for word in words if word == 0))
-                   == (ITEM_MOVES, ITEM_CLASSES, ITEM_RANK, ITEM_ZERO_CLASS),
-    }
+    return {"available": False,
+            "reason": (f"the study's library is a NumPy .npz archive "
+                       f"({library_path}), and this tree imports no inexact "
+                       f"library in its core; the item's four figures are "
+                       f"recorded constants, not re-measured here")}
 
 
 def check() -> Dict[str, object]:

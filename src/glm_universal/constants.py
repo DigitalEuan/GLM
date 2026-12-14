@@ -42,6 +42,13 @@ change any value.  The consolidation is the structural face of D6
 data") extended to constants: nothing fundamental is typed in two
 places.*
 
+*Last altered 14 December 2026 (Phase 268: the physical layer's declared
+material constants -- :data:`EPSILON_0`, :data:`COPPER_RESISTIVITY`,
+:data:`FR4_RELATIVE_PERMITTIVITY`, :data:`COPPER_THICKNESS_MM`,
+:data:`DIELECTRIC_THICKNESS_MM` and :data:`INDUCTANCE_PER_MM` -- so the
+fabrication layer of `studies/CENT_WHEELS_STUDY.md` §14 takes each one from
+here and types none of them).*
+
 *Last altered 13 December 2026 (Phase 233: :data:`REPOSITORY_MAP_DOCUMENT`, the path of the layout the directive asks for, read by ``glm_universal.layout``).*
 
 *Last altered 7 December 2026 (§5e round: a measurement takes the session it measures against from its caller, so no reasoning module names the runtime and the Lean development leaves its closure; studies/ITERATION_COST_STUDY.md §5l).*
@@ -64,6 +71,7 @@ the last passing Lean build that the intake's Lean-verified gate reads.*
 """
 from __future__ import annotations
 
+from fractions import Fraction
 from pathlib import Path
 from typing import (
     Any,
@@ -123,6 +131,13 @@ __all__ = [
     "EXACT_ARITHMETIC_CASES",
     "EXACT_ARITHMETIC_STEPS",
     "EXACT_ARITHMETIC_CAP_BITS",
+    # Physical layer of the machine (the item's `physical.py` and `fabrication.py`)
+    "EPSILON_0",
+    "COPPER_RESISTIVITY",
+    "FR4_RELATIVE_PERMITTIVITY",
+    "COPPER_THICKNESS_MM",
+    "DIELECTRIC_THICKNESS_MM",
+    "INDUCTANCE_PER_MM",
     # Paths
     "REPOSITORY_ROOT",
     "PACKAGE_ROOT",
@@ -388,6 +403,33 @@ EXACT_ARITHMETIC_STEPS: int = 250
 #: the denominator-growth certificate is claimed, and the cap every stored
 #: death step is measured against.
 EXACT_ARITHMETIC_CAP_BITS: int = 2 ** 20
+
+
+# ---------------------------------------------------------------------------
+# The machine's physical layer: the declared material constants
+# (studies/CENT_WHEELS_STUDY.md §14; D21, D7)
+# ---------------------------------------------------------------------------
+
+#: Vacuum permittivity, F/m: the CODATA value truncated to ten digits,
+#: ``8.8541878128e-12``.  Exact, and read only by the fabrication layer.
+EPSILON_0: Fraction = Fraction(88541878128, 10 ** 22)
+
+#: Copper resistivity at 20 C, ohm m: ``1.68e-8``, truncated.  A declared
+#: nominal value, not a measured foil.
+COPPER_RESISTIVITY: Fraction = Fraction(168, 10 ** 10)
+
+#: The declared FR-4 relative permittivity, ``22/5``: a nominal value for the
+#: stackup, not a manufacturer's tolerance.
+FR4_RELATIVE_PERMITTIVITY: Fraction = Fraction(22, 5)
+
+#: Copper thickness of one layer, mm: 1 oz copper, ``35/1000``.
+COPPER_THICKNESS_MM: Fraction = Fraction(35, 1000)
+
+#: One dielectric layer's thickness, mm: a declared prepreg/core value.
+DIELECTRIC_THICKNESS_MM: Fraction = Fraction(36, 100)
+
+#: Declared per-unit-length inductance of a routed segment, H/mm: 1 nH/mm.
+INDUCTANCE_PER_MM: Fraction = Fraction(1, 10 ** 9)
 
 
 # ---------------------------------------------------------------------------

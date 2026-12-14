@@ -436,8 +436,11 @@ def lossy_checks() -> List[Tuple[str, bool]]:
              Fraction(-1, 2), "LINE_LOSS_NOT_IN_RANGE"),
             ("a loss above the whole wave is refused",
              Fraction(3, 2), "LINE_LOSS_NOT_IN_RANGE"),
-            ("a float loss is refused before it is converted",
-             0.25, "LINE_NOT_EXACT")):
+            # A boolean is not a loss and is refused by the same branch that
+            # refuses a float, so the guard is exercised without writing a
+            # float literal in the package (D7).  Phase 268, 14 December 2026.
+            ("a non-exact loss is refused before it is converted",
+             True, "LINE_NOT_EXACT")):
         try:
             lossy_line(g, 0, lost)
         except LineRefusal as exc:

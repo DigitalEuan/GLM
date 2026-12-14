@@ -15,6 +15,11 @@ here, one module above the core, next to :mod:`glm_universal.figures`.
     PYTHONPATH=src python3 -m glm_universal.tools directives
     PYTHONPATH=src python3 -m glm_universal.tools signoff
 
+*Last altered 14 December 2026 (Phase 268: `physical-plan` and
+`fabrication-plan` -- the item's reference netlist, floorplan and declared
+millimetre geometry; and the three `float(...)` displays below are now the
+tree's own decimal writer, so this file writes no float (D7)).*
+
 *Last altered 13 December 2026 (Phase 252: `spatial-arithmetic`, the intake item's encoding, threshold and precedence read exactly, the marks of SPATIAL_ARITHMETIC_STUDY §3 (I2, I3, I4) first).*
 *Last altered 13 December 2026 (Phase 250: `tools idle`, the parts of the
 machine nothing runs, its marks first -- the census of
@@ -2494,6 +2499,7 @@ def _lattice_shortcut(args: argparse.Namespace) -> int:
     complete snap on the machine's own code, the O(1) metric and the two tie
     rules, marks first."""
     from .reasoning import lattice_shortcut as ls
+    from .reasoning.exact_forms import decimal as text
     got = ls.check()
     missed = [name for name, ok in got["marks"].items() if not ok]
     window = got["window"]
@@ -2504,8 +2510,9 @@ def _lattice_shortcut(args: argparse.Namespace) -> int:
             f"{got['within_covering_radius']}, the steps quantised by 4 "
             f"{got['quantised']} with norm 4 d^2 {got['norms']}; the item's "
             f"ten thousand integers give {window['collisions']} collisions "
-            f"({window['collision_rate_pct']}%) and {window['octads']} octads "
-            f"({window['octad_rate_pct']}%), {got['distinct_states']} distinct "
+            f"({text(window['collision_rate_pct'], 2)}%) and "
+            f"{window['octads']} octads "
+            f"({text(window['octad_rate_pct'], 2)}%), {got['distinct_states']} distinct "
             f"states, its own figures; the O(1) formula holds on "
             f"{got['pairs']} pairs {got['shortcut']}; and the two tie rules "
             f"differ on {got['tie_rules_differ']} of {got['sample']} words, "
@@ -2625,7 +2632,8 @@ def _machine_compose(args: argparse.Namespace) -> int:
     if args.check:
         got = mc.check()
         missed = [name for name, ok in got["marks"].items() if not ok]
-        print(f"machine composition: marks {got['met']}/2 read here met"
+        print(f"machine composition: marks {got['met']}/{len(got['marks'])} "
+              f"read here met"
               + (f", missed {', '.join(missed)}" if missed else "")
               + f"; a route machine carries {got['analog']['roles']} roles, "
                 f"{got['analog']['executed']} executed and "
@@ -2686,11 +2694,67 @@ def _machine_dynamic(args: argparse.Namespace) -> int:
     return 0 if result.status == "pass" else 1
 
 
+def _physical_plan(args: argparse.Namespace) -> int:
+    """The item's reference netlist and floorplan (Phase 268): exact part
+    values, a SPICE-shaped deck and stages on a declared grid."""
+    from fractions import Fraction
+    from .reasoning import physical_plan as pp
+    if args.check:
+        got = pp.check()
+        missed = [name for name, ok in got["marks"].items() if not ok]
+        print(f"physical plan: marks {got['met']}/{len(got['marks'])} read here "
+              f"met" + (f", missed {', '.join(missed)}" if missed else "")
+              + f"; the loop emits {got['loop']['parts']} parts over "
+                f"{got['loop']['nets']} nets with V_int_peak "
+                f"{got['loop']['V_int_peak']} V, and the log-domain root emits "
+                f"{got['roots']['parts']} parts with its root in "
+                f"[{got['roots']['root'][0]}, {got['roots']['root'][1]}]")
+        if args.json:
+            print(json.dumps(_plain(got), indent=1, sort_keys=True))
+        return 0 if got["met"] == len(got["marks"]) else 1
+    plan = pp.build_physical(args.route, input_value=Fraction(args.input),
+                             samples=args.samples, precision=args.precision)
+    print(plan.render_text())
+    if args.json:
+        print(json.dumps(_plain(plan.as_dict()), indent=1, sort_keys=True))
+    return 0
+
+
+def _fabrication_plan(args: argparse.Namespace) -> int:
+    """The item's declared geometry (Phase 268): land patterns, stackup, the
+    escape/bus router, lumped parasitics, thermal rows and an independent DRC."""
+    from fractions import Fraction
+    from .reasoning import fabrication_plan as fp
+    from .reasoning import physical_plan as pp
+    if args.check:
+        got = fp.check()
+        missed = [name for name, ok in got["marks"].items() if not ok]
+        print(f"fabrication plan: marks {got['met']}/{len(got['marks'])} read "
+              f"here met" + (f", missed {', '.join(missed)}" if missed else "")
+              + f"; the loop's board is {got['loop']['board'][0]} x "
+                f"{got['loop']['board'][1]} mm with {got['loop']['footprints']} "
+                f"footprints, {got['loop']['traces']} traces and "
+                f"{got['loop']['vias']} vias, unrouted "
+                f"{', '.join(got['loop']['unrouted']) or 'none'}; a planted "
+                f"clearance fails {got['planted']['tight_clearance']} and a "
+                f"hot ambient fails {got['planted']['hot_ambient']}")
+        if args.json:
+            print(json.dumps(_plain(got), indent=1, sort_keys=True))
+        return 0 if got["met"] == len(got["marks"]) else 1
+    plan = pp.build_physical(args.route, input_value=Fraction(args.input))
+    board = fp.build_fabrication(plan)
+    print(board.render_text())
+    if args.json:
+        print(json.dumps(_plain(board.as_dict()), indent=1, sort_keys=True))
+    return 0 if board.passed else 1
+
+
 def _device_budget(args: argparse.Namespace) -> int:
     """The item's first device binding (Phase 263): the log-domain route's
     eight-term error budget, computed on the machine's enclosures and checked
     against the item's own printed totals."""
     from .reasoning import device_budget as db
+    from .reasoning.exact_forms import decimal as text
     got = db.check()
     missed = [name for name, ok in got["marks"].items() if not ok]
     print(f"device budget: marks {got['met']}/4 read here met"
@@ -2700,7 +2764,7 @@ def _device_budget(args: argparse.Namespace) -> int:
             f"{got['totals_default'][0]} at 8 bits and "
             f"{got['totals_default'][1]} at 20 on the full input; halving "
             f"the input adds exactly {got['offset']}; the thermal voltage at "
-            f"300 K is {float(got['thermal_voltage']):.9f} V; and the design "
+            f"300 K is {text(got['thermal_voltage'], 12)} V; and the design "
             f"solver on these computed errors selects {got['pick']} at 1/100 "
             f"and returns a {got['tight']} at 1/500")
     if args.json:
@@ -2713,6 +2777,7 @@ def _exact_interval(args: argparse.Namespace) -> int:
     exp and log by their series with proved remainders, and pi by Machin's
     formula -- each a closed rational interval, no float anywhere."""
     from .reasoning import exact_interval as ei
+    from .reasoning.exact_forms import decimal as text
     got = ei.check()
     missed = [name for name, ok in got["marks"].items() if not ok]
     print(f"exact interval: marks {got['met']}/4 read here met"
@@ -2722,8 +2787,8 @@ def _exact_interval(args: argparse.Namespace) -> int:
             f"exp and log are inverses on {got['inverses']} arguments, "
             f"{got['inverse_misses']} misses; pi at {got['pi_bits']} bits is "
             f"inside 333/106 and 355/113, and its width falls from "
-            f"{float(got['pi_widths'][0]):.2e} at 16 bits to "
-            f"{float(got['pi_widths'][-1]):.2e} at 64")
+            f"{text(got['pi_widths'][0], 24)} at 16 bits to "
+            f"{text(got['pi_widths'][-1], 24)} at 64")
     if args.json:
         print(json.dumps(_plain(got), indent=1, sort_keys=True))
     return 0 if got["met"] == len(got["marks"]) else 1
@@ -8458,11 +8523,11 @@ def _parser() -> argparse.ArgumentParser:
                      help="which route the machine wraps")
     mcp.add_argument("--load-domain", default="analog",
                      help="the declared load boundary: analog, electrical, "
-                          "mechanical or fluid")
+                          "mechanical, fluidics or audio")
     mcp.add_argument("--tolerance", default="1/1000",
                      help="the tolerance the core grade must meet")
     mcp.add_argument("--check", action="store_true",
-                     help="measure marks MB1 and MB2 of §13")
+                     help="measure marks MB1, MB2 and FL1 of §13")
     mcp.add_argument("--json", action="store_true",
                      help="also print the machine as JSON")
     mcp.set_defaults(handler=_machine_compose)
@@ -8481,6 +8546,36 @@ def _parser() -> argparse.ArgumentParser:
     mdy.add_argument("--json", action="store_true",
                      help="also print the dynamic result as JSON")
     mdy.set_defaults(handler=_machine_dynamic)
+    ppl = sub.add_parser("physical-plan",
+                         help="the item's reference netlist and floorplan: "
+                              "exact part values, a SPICE-shaped deck and "
+                              "stages on a declared grid")
+    ppl.add_argument("--route", default="delta-sigma",
+                     choices=("delta-sigma", "sqrt-log"),
+                     help="which route to emit a reference topology for")
+    ppl.add_argument("--input", default="1/2", help="the declared input value")
+    ppl.add_argument("--samples", type=int, default=16, help="clock ticks")
+    ppl.add_argument("--precision", type=int, default=16,
+                     help="the enclosure precision of the log-domain route")
+    ppl.add_argument("--check", action="store_true",
+                     help="measure marks PC1 to PC3 of §14")
+    ppl.add_argument("--json", action="store_true",
+                     help="also print the plan as JSON")
+    ppl.set_defaults(handler=_physical_plan)
+    fabp = sub.add_parser("fabrication-plan",
+                          help="the item's declared mm geometry: land patterns, "
+                               "stackup, escape/bus router, parasitics, "
+                               "thermal rows and a design-rule check")
+    fabp.add_argument("--route", default="delta-sigma",
+                      choices=("delta-sigma", "sqrt-log"),
+                      help="which route's geometry to derive")
+    fabp.add_argument("--input", default="1/2",
+                      help="the declared input value")
+    fabp.add_argument("--check", action="store_true",
+                      help="measure marks PC4 and PC5 of §14")
+    fabp.add_argument("--json", action="store_true",
+                      help="also print the geometry as JSON")
+    fabp.set_defaults(handler=_fabrication_plan)
     axg = sub.add_parser("axiom-graph",
                          help="the item's flattened axiom graph: typed nodes, "
                               "exact exponents, declared joins and refusals")

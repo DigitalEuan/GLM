@@ -1947,10 +1947,20 @@ PYTHONPATH=src python3 -m glm_universal.tools axiom-graph  # the item's flattene
 PYTHONPATH=src python3 -m glm_universal.tools discover-method "compute a square root"  # the item's discovery front end: candidates from this tree's own inventory, gaps named
 PYTHONPATH=src python3 -m glm_universal.tools machine-compose  # the item's machine template: a whole machine around one exact route, roles executed or named
 PYTHONPATH=src python3 -m glm_universal.tools machine-dynamic  # the item's time domain: the exact clocked loop or the square-root enclosure's grade walk
+PYTHONPATH=src python3 -m glm_universal.tools physical-plan  # the item's reference netlist and stage floorplan: exact part values, a SPICE-shaped deck
+PYTHONPATH=src python3 -m glm_universal.tools fabrication-plan  # the item's declared millimetre geometry: land patterns, stackup, router, parasitics, thermal, DRC
 PYTHONPATH=src python3 src/GLM.py -q "what is the spatial arithmetic"  # the same, as a question
 ```
 
 ---
+
+*Last altered 14 December 2026 (Phase 268: the `physical-plan` and
+`fabrication-plan` lines above -- the item's `physical.py` with `fabrication.py`
+taken: the reference netlist with its exact part values and decimal deck, the
+stage floorplan, and the declared millimetre geometry with its stackup, router,
+parasitics, junction temperature and independent design-rule check, marks PC1 to
+PC5 met; and the load domain is data, so a fluid load reads as `fluidics` and
+never as `mechanical`).*
 
 *Last altered 14 December 2026 (Phase 267: the `machine-compose` and
 `machine-dynamic` lines above -- the item's `machine.py` with `dynamics.py`

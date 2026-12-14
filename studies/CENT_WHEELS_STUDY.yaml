@@ -24,7 +24,9 @@ file_refs:
   - reasoning/design_front.py
   - reasoning/device_budget.py
   - reasoning/leech_class_map.py
+  - reasoning/machine_composition.py
   - substrate/leech2.py
+  - tools.py
   - wheels/__init__.py
   - wheels/axiom_graph.py
   - wheels/cent_wheels.py
@@ -45,14 +47,21 @@ file_refs:
   prose: CENT_WHEELS_STUDY.md
   test:
   - test_axiom_graph.py
+  - test_blueprint.py
   - test_cent_wheels.py
   - test_design_front.py
   - test_device_budget.py
+  - test_engineering.py
   - test_exact_interval.py
+  - test_exactness.py
+  - test_fabrication_plan.py
+  - test_lattice_shortcut.py
   - test_leech_class_map.py
   - test_machine_composition.py
   - test_machine_dynamics.py
   - test_method_discovery.py
+  - test_physical_plan.py
+  - test_project_directives.py
   - test_route_assembly.py
   wheel: []
 follow_ups: []
@@ -117,6 +126,11 @@ marks:
   - MB3
   - MB4
   - MB5
+  - PC1
+  - PC2
+  - PC3
+  - PC4
+  - PC5
   met:
   - I1
   - D1
@@ -159,11 +173,11 @@ marks:
   - AC3
   - AC4
   - AC5
-  - MB1
-  - MB2
-  - MB3
-  - MB4
-  - MB5
+  - PC1
+  - PC2
+  - PC3
+  - PC4
+  - PC5
   missed:
   - E2
 perturbations: []
@@ -213,6 +227,8 @@ sections:
   heading: '12. `axiom_graph.py` with `discovery.py`: the flattened wheel graph and the front end'
 - anchor: 13-machinepy-with-dynamicspy-the-machine-template-and-its-time-domain
   heading: '13. `machine.py` with `dynamics.py`: the machine template and its time domain'
+- anchor: 14-physicalpy-with-fabricationpy-the-reference-netlist-and-the-declared-geometry
+  heading: '14. `physical.py` with `fabrication.py`: the reference netlist and the declared geometry'
 - anchor: the-folders-one-at-a-time
   heading: The folders, one at a time
 status: closed
