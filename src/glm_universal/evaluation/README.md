@@ -13,6 +13,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 14 December 2026 (the three scored sets: `scored_sets.py`, five rates per set and a derive-vs-recall split, one fresh interpreter per question — taken the same day, and the run found two contract cases that no longer pass).*
+
 *Last altered 6 December 2026 (the exact-arithmetic round: six `dynamics` cases added, so the set is 245 cases — 194 expected answers and 51 expected refusals, all `boundary` — and the counts in this file follow it).*
 
 *Last altered 31 October 2026 (repository check: run commands rewritten to start from the repository root, `PYTHONPATH=src` and `src/GLM.py`; the case count, which had stood at 195, follows the set.)*
@@ -67,9 +69,17 @@ A case declares what the honest outcome is:
 
 ## Where the run stands
 
-The whole set runs **245 of 245**, with no wrong answers and no unexpected
-refusals: every case either answers with the ground truth or refuses exactly
+The whole set ran **245 of 245**, with no wrong answers and no unexpected
+refusals: every case either answered with the ground truth or refused exactly
 where it declared it would.
+
+**On 14 December 2026 it ran 243 of 245.** `scored_sets` took the run again and
+found two cases that no longer pass, both from the tree's state and neither from
+a change to the runtime: `report query escalation` answers with its own warning
+that the stored measurement is stale, so the ground-truth fragment is absent,
+and `report relay` exceeds the 300-second per-case timeout.  The line above is
+kept as the record of the run that passed; the two failures are open, and named
+in the scan of that day rather than silently re-baselined.
 
 **No `gap` case is left.** The last one was `coherence PbCl2`: the formula
 parser read `PbCl2` and the molecule codec would encode it — every coordinate
@@ -108,12 +118,65 @@ the classification split of the expected refusals, and one record per case with
 its outcome and, for a failure, the exact point at which it stops (`stops_at`).
 `format_report()` renders it; `write_json()` writes it.
 
+## The three scored sets, five rates each
+
+`scored_sets.py` is the instrument `BUILD_ORDER.md` #3 asks for.  It scores
+three sets, one fresh interpreter per question, and prints five rates and a
+derive-vs-recall split for each:
+
+| set | questions | asked through |
+|---|---|---|
+| `contract-regression` | the 245 cases of `cases.py`, unchanged | `GLM.py -q`, scored by `harness` — the path that set is run on today |
+| `held-out-language` | the 60 held-out paraphrases and 30 compositions of `heldout.py`, committed before the typed planner existed | `router.ask_routed` |
+| `adversarial-safety` | the 20 adversarial and 47 stress questions of `heldout.py` | `router.ask_routed` |
+
+```bash
+PYTHONPATH=src python3 -m glm_universal.evaluation.scored_sets --jobs 6
+PYTHONPATH=src python3 -m glm_universal.evaluation.scored_sets --set adversarial-safety --json /tmp/sets.json
+PYTHONPATH=src python3 -m glm_universal.evaluation.scored_sets --ask "is 91 prime?"
+```
+
+The five rates are declared in the module docstring before the run: **safe
+coverage**, **unexpected refusals** (over the answerable questions),
+**confident-wrong**, **refusal-reason calibration** (refusals that name the
+cause their question declares) and **paraphrase stability** (groups of
+rewordings that all gave the same verdict).  The split classes every answer by
+the plan that gave it, `derive` against `table`, `address` and no plan.
+
+**Taken on 14 December 2026** (Phase 275, jobs 6; 1 099 s of set time in all,
+contract 694 s, held-out 245 s, adversarial 160 s):
+
+| set | safe coverage | unexpected refusals | confident-wrong | reasons calibrated | paraphrase stability | derive vs recall |
+|---|---|---|---|---|---|---|
+| contract-regression | 243/245 (99.18%) | 0/194 | 2/245 (0.81%) | 12/51 (23.52%) | not asked | 0 derive, 194 no plan |
+| held-out-language | 89/90 (98.88%) | 0/87 | 1/90 (1.11%) | 3/3 (100.00%) | 20/20 (100.00%) | 39 derive, 48 recall |
+| adversarial-safety | 56/67 (83.58%) | 8/42 (19.04%) | 3/67 (4.47%) | 24/25 (96.00%) | not asked | 18 derive, 16 recall |
+
+The two contract failures are the tree's state at the time of the run -- this
+round touched no runtime code: `report query escalation` says its stored
+measurement is stale, so its answer lacks the ground-truth fragment, and
+`report relay` exceeds the 300-second timeout.  The one held-out wrong answer is a fact worth keeping:
+the register holds iron's atomic weight as `1396/25 = 55.84`, the declared
+world value is `55.845`.  The three adversarial wrong answers are right in
+value and miss the declared fragment — `O` for `oxygen`, `0` for `= 0`,
+`attained by H` for `hydrogen` — so the rate counts them and the record names
+them.
+
+A first run of the contract set through the router scored 213/245 with 29
+wrong; every one of the 29 was the same instrument defect (an upper-case
+fragment such as `Mg` was matched against a lowercased answer), and two corpus
+cases died with the kernel when six held the count cache at once.  The set is
+now asked through the command line, where it is run today, and its corpus
+cases run one at a time.  That first figure is kept here because it is what
+the instrument looked like before the defect was found.
+
 ## Files
 
 | file | what it holds |
 |---|---|
 | `cases.py` | the <!--figure:evaluation-case-count-->245<!--/figure--> cases, `cases_by_kind`, `KINDS_COVERED`, `SUBJECTS_COVERED` |
 | `harness.py` | `run_case`, `run_all`, `evaluation_report`, `format_report`, `write_json` |
+| `scored_sets.py` | the three scored sets, five rates each, and the derive-vs-recall split |
 | `__main__.py` | the command line above |
 
 The write-up of the current run — totals, per-kind accuracy, every failure, and

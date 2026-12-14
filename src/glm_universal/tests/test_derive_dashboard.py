@@ -2,6 +2,11 @@
 
 *Created 14 December 2026 (Phase 270, directive D24).*
 
+*Last altered 14 December 2026 (Phase 275: the live question-path reading is
+taken once for the whole file and passed to every test that prints it, so the
+file pays for one router run; ``--json`` prints the same two reach figures, and
+its test reads them from the same run).*
+
 *Last altered 14 December 2026 (Phase 274: the probe on the question path --
 the router -- meets the aim's reach gate, and the report prints it beside the
 grammar's figure).*
@@ -15,10 +20,24 @@ rather than comparing a printed block.
 """
 
 import io
+import json
 from contextlib import redirect_stdout
 from fractions import Fraction
 
+import pytest
+
 from glm_universal.reasoning import derive_dashboard as dash
+
+
+@pytest.fixture(scope="module")
+def reach():
+    """The question path, taken once for the whole file.
+
+    Every test that needs it shares this reading, so the twenty questions go
+    through the router once instead of once per test.  Nothing about the
+    reading changes: it is the same live call the command makes.
+    """
+    return dash.reach_on_the_question_path()
 
 
 def test_the_round_ledger_is_the_tree_s_ledger():
@@ -64,7 +83,7 @@ def test_the_probe_is_read_the_right_way_round():
     assert 20 - reach["paraphrase_same"] == 3
 
 
-def test_the_probe_on_the_question_path_meets_the_reach_gate():
+def test_the_probe_on_the_question_path_meets_the_reach_gate(reach):
     """A user's question takes the router, not the grammar alone.
 
     On 14 December 2026 the grammar alone scored 2 correct, 1 wrong and 17
@@ -73,7 +92,7 @@ def test_the_probe_on_the_question_path_meets_the_reach_gate():
     keep the verdict on all 20.  The aim's gate is >= 10 correct, <= 1 wrong
     and every paraphrase stable, so it holds on this path.
     """
-    got = dash.reach_on_the_question_path()
+    got = reach
     assert got["questions"] == 20
     assert got["canonical"] == {"correct": 19, "wrong": 0, "refused": 1}
     assert got["paraphrased"] == {"correct": 19, "wrong": 0, "refused": 1}
@@ -84,7 +103,7 @@ def test_the_probe_on_the_question_path_meets_the_reach_gate():
     assert got["canonical"]["wrong"] <= PASS_MARK["wrong_at_most"]
 
 
-def test_the_question_path_says_whose_reading_each_verdict_is():
+def test_the_question_path_says_whose_reading_each_verdict_is(reach):
     """``planner`` is the typed planner, the grammar and stepwise at once.
 
     Every probe question is read by that one surface, so its name alone would
@@ -92,7 +111,7 @@ def test_the_question_path_says_whose_reading_each_verdict_is():
     planner answers 19 and the grammar gives the one refusal -- the sky
     question nothing holds, whose right outcome is a refusal.
     """
-    got = dash.reach_on_the_question_path()
+    got = reach
     assert got["by_surface"]["canonical"] == {
         "planner": {"correct": 19, "wrong": 0, "refused": 1}}
     assert got["by_reader"]["canonical"] == {
@@ -126,10 +145,10 @@ def test_the_question_path_says_whose_reading_each_verdict_is():
     assert answers["chem-weight"]["canonical"]["faculty"] == "table"
 
 
-def test_the_report_prints_the_figures_and_writes_nothing():
+def test_the_report_prints_the_figures_and_writes_nothing(reach):
     buffer = io.StringIO()
     with redirect_stdout(buffer):
-        assert dash.main([]) == 0
+        assert dash.main([], reach=reach) == 0
     text = buffer.getvalue()
     assert "2/6 (33.33%)" in text
     assert "DERIVED (works it out)" in text
@@ -160,3 +179,29 @@ def test_the_json_form_is_the_same_figures():
     assert got["rule"] == {"derived": 3, "of": 3}
     assert got["tasks"] == {"derived": 6, "held": 24, "refused": 0,
                            "of": 30}
+
+
+def test_the_json_form_carries_both_reach_figures(reach):
+    """``--json`` prints the reach the report prints, not a figure beside it.
+
+    The grammar-alone figures come from the cached blockers run; the question
+    path is the reading the tests share.  Both are the same numbers the text
+    report shows, so a script and a reader never disagree.
+    """
+    buffer = io.StringIO()
+    with redirect_stdout(buffer):
+        assert dash.main(["--json"], reach=reach) == 0
+    got = json.loads(buffer.getvalue())
+    assert got["reach"]["grammar_alone"]["correct"] == 2
+    assert got["reach"]["grammar_alone"]["refused"] == 17
+    path = got["reach"]["question_path"]
+    assert path["canonical"] == {"correct": 19, "wrong": 0, "refused": 1}
+    assert path["stable"] == 20
+    assert path["by_reader"]["canonical"] == {
+        "grammar": {"correct": 0, "wrong": 0, "refused": 1},
+        "typed planner": {"correct": 19, "wrong": 0, "refused": 0}}
+    assert path["by_faculty"]["canonical"] == {"derive": 7, "table": 12}
+    assert got["reach"]["targets"]["language_probe_wrong"] == "<= 1 / 20"
+    #  The figures the other tests pin are untouched by the new form.
+    assert got["ledger"] == {"table": 1, "addressed": 3, "derived": 2}
+    assert got["share"]["fraction"] == "2/6"

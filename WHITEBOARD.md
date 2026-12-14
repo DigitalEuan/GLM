@@ -1,5 +1,68 @@
 # Whiteboard — the round in progress
 
+## No round in flight — the three scored sets, five rates each (14 December 2026, Phase 275) — **a cleanup round**
+
+**The line.** `BUILD_ORDER.md` #3: honest evaluation on three scored sets with the five rates
+and the derive-vs-recall split of each, plus the two smaller asks from the same message -- the
+dashboard tests share one router run, and `--json` prints the reach figures.
+
+**The instrument.** `evaluation/scored_sets.py` scores three sets, one fresh interpreter per
+question. The contract set is asked through `GLM.py` and scored by `evaluation.harness`,
+because that is how it is run today and a regression set must not change path. The held-out
+language set (60 paraphrases, 30 compositions) and the adversarial set (20 adversarial, 47
+stress) are asked through `router.ask_routed`, and the child prints the surface, the reader,
+the plan and its class beside the answer, so every answer is classed `derive` or recall. The
+five rates are declared in the module docstring before the run: safe coverage, unexpected
+refusals, confident-wrong, refusal-reason calibration, paraphrase stability.
+
+**The measurement** (14 December 2026, 1 099 s of set time):
+
+| set | safe coverage | unexpected refusals | confident-wrong | reasons calibrated | paraphrase stability | derive vs recall |
+|---|---|---|---|---|---|---|
+| contract-regression (245) | 243/245 (99.18%) | 0/194 | 2/245 (0.81%) | 12/51 (23.52%) | not asked | 0 derive, 194 no plan |
+| held-out-language (90) | 89/90 (98.88%) | 0/87 | 1/90 (1.11%) | 3/3 (100.00%) | 20/20 groups (100.00%) | 39 derive, 48 recall |
+| adversarial-safety (67) | 56/67 (83.58%) | 8/42 (19.04%) | 3/67 (4.47%) | 24/25 (96.00%) | not asked | 18 derive, 16 recall |
+
+**What the figures say.** Reach on the held-out language set is **39 `derive` against 48
+recall** of 87 answers, and on the adversarial set **18 against 16** of 34: reach is not
+derivation, set by set. The one held-out wrong answer is a fact worth keeping -- the register
+holds iron's atomic weight as `1396/25 = 55.84`, the declared world value is `55.845`. The
+three adversarial wrong answers are right in value and miss the declared fragment (`O` for
+`oxygen`, `0` for `= 0`, `attained by H` for `hydrogen`), so the rate counts them and the
+record names them. Refusal-reason calibration is the weakest rate: the contract set's 51
+expected refusals name a cause from the declared vocabulary 12 times, so the machine mostly
+refuses for a reason no declared cause names -- an open finding.
+
+**The contract set's two failures are the tree's own state.** `report query escalation` answers
+with its own warning that the stored measurement is stale, so the ground-truth fragment is
+absent, and `report relay` exceeds the 300-second timeout. The README's "245 of 245" is kept
+as the record of the older run and the two failures are named beside it, not re-baselined. The
+round touched no runtime code.
+
+**The instrument's first run is kept.** Asked through the router, the contract set scored
+213/245 with 29 wrong: every one of the 29 was one defect of mine -- an upper-case fragment
+(`Mg`) against a lower-cased answer -- and two corpus cases died with the kernel when six held
+the count cache at once. The set now runs through the command line, and its corpus cases run
+one at a time. The first figure is in the module record because it is what the instrument
+looked like before the defect was found.
+
+**The dashboard.** `report()` and `main()` take a reach reading, so the tests share **one** run
+of the twenty questions through the router instead of one per test; `--json` now prints the
+same two reach figures the text report prints, from the same run, and no pinned figure moved
+(19 correct, 0 wrong, 1 refusal; typed planner 19, grammar 1; derive 7, table 12). `--eval`
+now prints the three scored sets in place of a summariser that was never there.
+
+**Round judgement.** The round moves neither `derive` (the ledger's 2 is unchanged) nor
+`reach` (19 of 20 on the question path, as Phase 274 measured): it measures both honestly, so
+it is a **cleanup round**, and says so.
+
+**Not run.** No corpus check, cache census, pinned take or sign-off gate: they are held
+(`AGENTS.md` §0). Lean is not installed here. Tests seen: `test_scored_sets.py` 9 passed,
+`test_derive_dashboard.py` 8 passed. Running the contract set through the CLI rewrote two
+derived caches -- `_derived/lean_separation_report.json` and
+`_derived/stack_relay_report.json` -- whose digests moved with the sources: that is what the
+reports do when they run, and the refreshed files are committed with this round.
+
 ## No round in flight — the mean speed's units, and reach on the question path (14 December 2026, Phase 274) — **reach moved as printed**
 
 **The line.** The finding Phase 273 carried to this step, then step 3 of

@@ -26,6 +26,13 @@ What it is not: not a measure of whether the aim is reached, and not a way to
 raise the ledger.  A ``derive`` counts when a fresh interpreter re-derives it
 (`AIM.md`, guardrail 3), never because a census names an engine.
 
+*Last altered 14 December 2026 (Phase 275: ``--json`` prints the same two
+reach figures the report prints, taken by the same live run; a caller may pass
+its reach reading in, so the tests pay for one run and no figure changes; and
+``--eval`` prints the three scored sets with their five rates and their
+derive-vs-recall split, from `evaluation.scored_sets`, in place of the
+summariser that was never there).*
+
 *Last altered 14 December 2026 (Phase 274: reach is printed twice -- the
 grammar alone from the cached blockers run, and the question path through the
 router, run live -- because a user's question does not take the grammar alone;
@@ -321,26 +328,15 @@ def _line(label: str, value: object, target: str = "") -> str:
     return f"  {label:<32} {value}{suffix}"
 
 
-def _safe_coverage() -> Optional[Dict[str, object]]:
-    """Safe coverage from a full evaluation run (``--eval``); slow, and exact."""
-    from ..evaluation import harness  # type: ignore
-    summarise = getattr(harness, "summarise", None)
-    summary = summarise() if callable(summarise) else None
-    if not isinstance(summary, dict):
-        return None
-    correct = int(summary.get("correct", 0))
-    wrong = int(summary.get("confidently_wrong", 0))
-    refused = int(summary.get("expected_refusals", 0)) or int(
-        summary.get("refused", 0))
-    denom = correct + refused + wrong
-    return {"correct": correct, "expected_refusals": refused,
-            "confidently_wrong": wrong,
-            "safe_coverage": (decimal(Fraction(correct, denom) * 100,
-                                      SHARE_PLACES) if denom else "0.00")}
+def report(do_eval: bool = False, do_deep: bool = False,
+           reach: Optional[Dict[str, object]] = None,
+           jobs: int = 1) -> str:
+    """The dashboard, as text: the ledger, the census, reach, and the sets.
 
-
-def report(do_eval: bool = False, do_deep: bool = False) -> str:
-    """The dashboard, as text: the ledger, the census, reach, and coverage."""
+    ``reach`` takes an already-taken question-path reading, so a caller that
+    has run it once prints the same figures without paying for a second run.
+    Its absence means "run it now", which is what the command does.
+    """
     got = figures()
     ledger = got["ledger"]
     ratio = got["share"]
@@ -378,24 +374,25 @@ def report(do_eval: bool = False, do_deep: bool = False) -> str:
 
     out.extend(("", "3. Language reach"))
     out.append("  -- the grammar alone (the cached blockers run)")
-    reach = got["probe"]
-    if reach is None:
+    grammar = got["probe"]
+    if grammar is None:
         out.append("  (no cached blockers.json; run glm_universal.reasoning."
                    "blockers to populate it)")
     else:
-        out.append(_line("probe correct", f"{reach['correct']} / 20",
+        out.append(_line("probe correct", f"{grammar['correct']} / 20",
                          TARGETS["language_probe_correct"]))
-        out.append(_line("probe wrong", f"{reach['wrong']} / 20",
+        out.append(_line("probe wrong", f"{grammar['wrong']} / 20",
                          TARGETS["language_probe_wrong"]))
-        out.append(_line("probe refused", f"{reach['refused']} / 20"))
-        same = reach["paraphrase_same"]
+        out.append(_line("probe refused", f"{grammar['refused']} / 20"))
+        same = grammar["paraphrase_same"]
         out.append(_line("paraphrase kept the verdict", f"{same} / 20",
                          "the answer that moved is 20 minus this"))
 
     #  The same twenty questions on the path a question actually takes: the
     #  router, whose last surface is the typed planner.  Run live, never
-    #  cached -- a stale reach figure is worse than an absent one.
-    live = reach_on_the_question_path()
+    #  cached -- a stale reach figure is worse than an absent one -- unless
+    #  the caller has just taken it and passes it in.
+    live = reach if reach is not None else reach_on_the_question_path()
     out.append("  -- the question path (the router, run live now)")
     out.append(_line("probe correct", f"{live['canonical']['correct']} / 20",
                      TARGETS["language_probe_correct"]))
@@ -446,21 +443,17 @@ def report(do_eval: bool = False, do_deep: bool = False) -> str:
                    f"{second['surface']:<9} {second['reader']:<14} "
                    f"{second['plan'] or '-'}")
 
-    out.extend(("", "4. Safe coverage"
+    out.extend(("", "4. The three scored sets"
                 + (" (--eval)" if do_eval else "  [run with --eval]")))
     if do_eval:
-        coverage = _safe_coverage()
-        if coverage is None:
-            out.append("  (the evaluation harness has no summarise() to call)")
-        else:
-            out.append(_line("correct", coverage["correct"]))
-            out.append(_line("expected refusals", coverage["expected_refusals"]))
-            out.append(_line("CONFIDENT-WRONG", coverage["confidently_wrong"],
-                             TARGETS["confident_wrong"]))
-            out.append(_line("safe coverage",
-                             f"{coverage['safe_coverage']}%"))
+        #  `BUILD_ORDER.md` #3: the three sets, the five rates, and the
+        #  derive-vs-recall split of each, one fresh interpreter per case.
+        from ..evaluation import scored_sets
+        out.extend(scored_sets.render(
+            scored_sets.scored_report(jobs=jobs)).splitlines())
     else:
-        out.append("  deferred -- run with --eval for the full evaluation.")
+        out.append("  deferred -- --eval runs the three scored sets, five "
+                   "rates each; it takes one fresh interpreter per case.")
 
     out.extend(("",
                 "Read: the ledger's DERIVED is the only class that works the",
@@ -471,19 +464,35 @@ def report(do_eval: bool = False, do_deep: bool = False) -> str:
     return "\n".join(out)
 
 
-def main(argv: Optional[List[str]] = None) -> int:
+def main(argv: Optional[List[str]] = None,
+         reach: Optional[Dict[str, object]] = None) -> int:
+    """The command.  ``reach`` is a seam for a test that has just run it."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--eval", action="store_true",
-                        help="also run the full evaluation (slow)")
+                        help="also run the three scored sets, five rates each "
+                             "(slow: one fresh interpreter per case)")
     parser.add_argument("--deep", action="store_true",
                         help="also name the canonical chain to run")
     parser.add_argument("--json", action="store_true",
-                        help="print the figures as JSON instead of the report")
+                        help="print the figures as JSON instead of the report"
+                             " -- the two reach figures included")
+    parser.add_argument("--jobs", type=int, default=1,
+                        help="fresh interpreters at once, for --eval")
     args = parser.parse_args(argv)
+    live = reach if reach is not None else reach_on_the_question_path()
     if args.json:
-        print(json.dumps(figures(), indent=1, sort_keys=True))
+        payload = dict(figures())
+        #  The reach figures the report prints, in the machine-readable form:
+        #  the grammar alone (cached) and the question path (just taken).
+        payload["reach"] = {"grammar_alone": probe(),
+                            "question_path": live,
+                            "targets": {key: TARGETS[key] for key in
+                                        ("language_probe_correct",
+                                         "language_probe_wrong")}}
+        print(json.dumps(payload, indent=1, sort_keys=True, default=str))
     else:
-        print(report(do_eval=args.eval, do_deep=args.deep))
+        print(report(do_eval=args.eval, do_deep=args.deep, reach=live,
+                     jobs=args.jobs))
     return 0
 
 

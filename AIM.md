@@ -5,10 +5,12 @@ it is working?" Every other document points here rather than repeating it, so th
 sentence to change if the aim ever changes. Companion to the D24 directive and
 `BUILD_ORDER.md`.*
 
-**Created 14 December 2026. Last altered 14 December 2026** (reach is stated as
-two figures, the grammar's and the question path's, because the 2 / 20 the aim
-quoted was the grammar alone, and the question path names the reader and the
-plan behind each verdict; phase 274).
+**Created 14 December 2026. Last altered 14 December 2026** (the three scored
+sets and their five rates are stated, with the derive-vs-recall split of each;
+phase 275.  Before that, same day: reach is stated as two figures, the grammar's
+and the question path's, because the 2 / 20 the aim quoted was the grammar
+alone, and the question path names the reader and the plan behind each verdict;
+phase 274).
 
 **Created 14 December 2026. Last altered 14 December 2026** (placed at the
 repository root by directive D24; the paraphrase sentence is corrected to the
@@ -126,8 +128,28 @@ question nothing holds. So 19 of 20 is the typed planner's own, and 19 of 20
 answers carry the plan that gave them. **What the plans class themselves** is
 printed with it, because reach is not derivation: of the 19 answers, 7 are
 `derive` (a compare, arithmetic, prime, gcd, verify, a conversion, a molar mass)
-and 12 are `table` (a field or a description the register holds). The split is
-the first figure `BUILD_ORDER.md` #3 asks for; the rest of #3 is open.
+and 12 are `table` (a field or a description the register holds).
+
+The rest of `BUILD_ORDER.md` #3 is now placed and taken (Phase 275):
+`evaluation.scored_sets` scores **three sets**, one fresh interpreter per
+question, and prints **five rates** and a derive-vs-recall split for each --
+safe coverage, unexpected refusals, confident-wrong, refusal-reason
+calibration and paraphrase stability. Taken on 14 December 2026:
+
+| set | questions | safe coverage | unexpected refusals | confident-wrong | reasons calibrated | paraphrase stability | derive vs recall |
+|---|---|---|---|---|---|---|---|
+| contract-regression | 245 | 243 / 245 (99.18%) | 0 / 194 | 2 / 245 (0.81%) | 12 / 51 (23.52%) | not asked (no groups) | 0 derive, 194 no plan |
+| held-out-language | 90 | 89 / 90 (98.88%) | 0 / 87 | 1 / 90 (1.11%) | 3 / 3 (100.00%) | 20 / 20 groups (100.00%) | 39 derive, 48 recall |
+| adversarial-safety | 67 | 56 / 67 (83.58%) | 8 / 42 (19.04%) | 3 / 67 (4.47%) | 24 / 25 (96.00%) | not asked (no groups) | 18 derive, 16 recall |
+
+The one held-out wrong answer is a fact: the register holds iron's atomic
+weight as `1396/25 = 55.84` and the declared world value is `55.845`.  The
+three adversarial wrong answers are right in value and miss the declared
+fragment (`O` for `oxygen`, `0` for `= 0`, `attained by H` for `hydrogen`), so
+the rate counts them and the record says which they are.  The contract set is
+asked through the command line, as it is run today, and its two failures are
+the tree's own state: a report the machine itself calls stale, and a report
+that exceeds the 300-second timeout.
 
 The gate is read on the **question path**, because that is the path a question
 takes, and it holds:
