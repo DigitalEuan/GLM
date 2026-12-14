@@ -1,5 +1,11 @@
 """``glm_universal.runtime.router`` -- one question path to every surface.
 
+*Last altered 14 December 2026 (Phase 277, `BUILD_ORDER.md` #4: a question that
+names a squared distance and brackets two points is answered by the typed
+planner's geometry law -- *what is the squared distance from (0, 3) to (4, 0)*
+-- consulted after the planner, the grammar, the stepwise planner and the
+phrased tools refused, and kept only if the law answers).*
+
 *Last altered 12 December 2026 (a ``tool source`` question asked in English
 keeps the register's refusal, so an ambiguous name shows the files that write
 it).*
@@ -58,7 +64,11 @@ The readers
                  (:mod:`glm_universal.runtime.stepwise`) reads the text as a
                  chain of planner steps -- composition, goals over the
                  formula wheels, narratives -- and its verdict stands; it is
-                 never consulted on text the planner answered.
+                 never consulted on text the planner answered.  A question
+                 that names a squared distance and brackets two points of
+                 exact coordinates is handed to :func:`reasoning.
+                 derivation_planner.ask_geometry`, whose law answers it
+                 exactly (:func:`_geometry`).
 
 Exact, deterministic, float-free; no surface is given text another surface
 read.
@@ -237,6 +247,9 @@ def route(session, text: str) -> Routed:
         phrased = _phrased_tool(text)
         if phrased is not None:
             return phrased
+        geometry = _geometry(text)
+        if geometry is not None:
+            return geometry
         proposed = _cent_methods(text)
         if proposed is not None:
             return proposed
@@ -280,6 +293,26 @@ def handed_surface(text: str, surface: str) -> str:
         return surface
     return "frames" if _handover(text, "reverse refused") is not None \
         else surface
+
+
+def _geometry(text: str) -> Optional[Routed]:
+    """An ordinary question about a squared distance, answered by the law
+    (Phase 277): consulted only after the planner, the grammar, the stepwise
+    planner and the phrased tools refused, and kept only if the law answers,
+    so it never changes an answer a surface gave and never replaces one
+    refusal with another (the same rule as :func:`_phrased_tool`).
+
+    The reading is the typed planner's: the premises are written from the
+    two bracketed points, and the declared law checks the dimension, the
+    data, the units and the unknowns in their declared order before it
+    computes (:func:`glm_universal.reasoning.derivation_planner.ask_geometry`).
+    """
+    from ..reasoning.derivation_planner import ask_geometry
+    got = ask_geometry(text)
+    if got is None or not got.get("ok"):
+        return None
+    return Routed("planner", True, str(got["answer"]), payload=got,
+                  faculty="derive")
 
 
 def _phrased_tool(text: str) -> Optional[Routed]:

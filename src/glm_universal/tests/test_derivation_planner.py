@@ -5,6 +5,11 @@ Created 10 December 2026 (the roadmap round, P3).  The marks are those of
 written; the answer key is ``reasoning.derivation_tasks``, which was declared
 on 9 December and is not touched here.
 
+*Last altered 14 December 2026 (Phase 277, `BUILD_ORDER.md` #4: the geometry
+law reached from an ordinary question through the router -- five questions
+answer their exact squared distance, and four texts the reading must not take
+are named, with the gate written down before the reading was measured).*
+
 *Last altered 14 December 2026 (Phase 276, `BUILD_ORDER.md` #4: ten
 declared squared-distance derivations and five controls, with the gate
 written down before the law was measured).*
@@ -174,6 +179,72 @@ class TestTheGeometryLaw:
         assert got["law"] == "squared distance"
         assert got["value"] == "25"
         assert got["plan"] == list(dp.DECLARED_PLAN)
+
+
+class TestTheOrdinaryQuestion:
+    """`BUILD_ORDER.md` #4's second step: the law from an ordinary question.
+
+    Declared before the reading was written: at least 4 of these 5 questions
+    answer their exact squared distance through `ask_routed`, the answer is the
+    law's and no lookup's, 0 is answered wrongly, and the four texts the
+    reading must not take keep the refusal they had.
+    """
+
+    QUESTIONS = (
+        ("What is the squared distance from (0, 3) to (4, 0)?", "25"),
+        ("what is the squared distance between (1/2, 0) and (0, 0)?", "0.25"),
+        ("What is the square of the distance from (1, 2, 2) to (0, 0, 0)?",
+         "9"),
+        ("what is the squared distance from (7, -2) to (7, -2)?", "0"),
+        ("What is the squared distance from (0, 0, 0, 1) to (1, 0, 0, 0)?",
+         "2"),
+    )
+
+    #: Texts the reading must not take, and why.
+    NOT_TAKEN = (
+        ("what is the distance from (0, 3) to (4, 0)?", "not squared"),
+        ("what is the squared distance from (0, 3) to (4, 0, 0)?",
+         "points of two lengths"),
+        ("what is the squared distance from (0, 3) to (4, 0) to (1, 1)?",
+         "three points"),
+        ("what is the squared distance from (near) to (far)?",
+         "no exact coordinate"),
+    )
+
+    @staticmethod
+    def _ask(text):
+        from glm_universal.runtime.router import ask_routed
+        from glm_universal.runtime.session import GeometricSession
+        return ask_routed(GeometricSession(), text)
+
+    def test_five_ordinary_questions_answer_their_exact_distance(self):
+        exact = wrong = 0
+        for question, answer in self.QUESTIONS:
+            got = self._ask(question)
+            if not got.ok:
+                continue
+            said = (got.answer or "").strip()
+            if said == answer:
+                exact += 1
+            else:
+                wrong += 1
+        assert exact >= 4
+        assert wrong == 0
+
+    def test_the_answer_is_the_laws_and_not_a_lookup(self):
+        got = self._ask(self.QUESTIONS[0][0])
+        assert got.ok
+        assert got.payload["surface"] == "planner"
+        assert got.payload["faculty"] == "derive"
+
+    def test_a_text_of_another_shape_is_not_read(self):
+        for question, why in self.NOT_TAKEN:
+            assert dp.ask_geometry(question) is None, why
+
+    def test_a_question_the_reading_does_not_take_answers_25_for_nothing(self):
+        #  The control: a plain distance is not turned into a squared one.
+        got = self._ask(self.NOT_TAKEN[0][0])
+        assert not (got.ok and (got.answer or "").strip() == "25")
 
 
 class TestTheRendering:

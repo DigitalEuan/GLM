@@ -227,7 +227,23 @@ derives. Extend the exact-arithmetic `dynamics` cases into reusable templates.
 **Gate.** Each new derivation class passes its own pre-registered benchmark (≥90% exact,
 0 confident-wrong); each Lean-backed derive builds clean, 0 `sorry`.
 
-**Where it stands (14 December 2026, Phase 276).** The first class is in.
+**Where it stands (14 December 2026, Phase 277).** The first class is in, and it
+is reachable from an ordinary question.  `reasoning.derivation_planner.ask_geometry`
+reads a question that names a squared distance and brackets two points of exact
+coordinates -- *what is the squared distance from (0, 3) to (4, 0)?* -- writes
+the `coordinate a1=...` premises from the text and hands them to the same
+declared law, so the ordinary and the declared form share one law, one set of
+four preconditions and one refusal model.  The router consults the reading after
+the planner, the grammar, the stepwise planner and the phrased tools refused,
+and keeps it only if the law answers, so no answer a surface gave moves.  Its
+gate was declared in `tests/test_derivation_planner.py` before the reading was
+measured: **4 of 5 questions exact through `ask_routed` (all 5 answer), 0 wrong,
+4 texts of another shape not read, and a plain distance not turned into a
+squared one** -- the fifth question (`square of the distance`) answers 9 too.
+The ledger's `derived` count does not rise (still 2 of 6) and reach does not
+move (19 of 20 on the question path).
+
+**Where it stood (14 December 2026, Phase 276).** The first class is in.
 `reasoning/derivation_planner` holds a **geometry law**: the exact squared distance
 between two rational points in any number of dimensions, read from premises of the
 form `coordinate a1=0 m; …` through the declared form (`tool plan`,

@@ -2,9 +2,12 @@
 
 *Created 14 December 2026 (Phase 275, `BUILD_ORDER.md` #3).
 
+*Last altered 14 December 2026 (Phase 277: the committed report's day is checked
+as a day, not as one date, so the next `--store` run does not fail this file).*
+
 *Last altered 14 December 2026 (Phase 276: the calibration tally counts rows by
 position, a report is stored and read back, and the committed report is the one
-the dashboard reads today).**
+the dashboard reads).*
 
 The live figures are taken by the command, not here: a test that ran 401 fresh
 interpreters would cost more than the work it guards.  What is pinned is the
@@ -182,10 +185,18 @@ def test_a_report_is_stored_and_read_back(tmp_path):
 
 
 def test_the_committed_report_is_the_one_the_dashboard_reads():
-    """The stored report is in the tree, taken today, with all three sets."""
+    """The stored report is in the tree, with a day, and all three sets.
+
+    The day is checked as a shape and an order, never as one date: a later
+    `--store` run writes a new day, and a test pinned to one day would fail the
+    run it exists to guard.
+    """
     got = sets.load()
     assert got is not None
-    assert got["taken"] == "2026-12-14"
+    taken = date.fromisoformat(got["taken"])
+    assert taken.isoformat() == got["taken"]
+    assert taken <= date.today()
+    assert got["fresh"] is False
     assert set(got["sets"]) == set(sets.SET_ORDER)
 
 

@@ -22,6 +22,12 @@ No float is built anywhere: premises are read as :class:`fractions.Fraction`,
 the arithmetic is Fraction arithmetic, and the answer is rendered by
 :func:`exact_forms.decimal` or as a fraction (D7, D21).
 
+*Last altered 14 December 2026 (Phase 277, `BUILD_ORDER.md` #4: the geometry
+law is reachable from an ordinary question -- two bracketed lists of exact
+coordinates and the words *squared distance* -- through :func:`ask_geometry`,
+which builds the premises and hands them to :func:`plan_declared`, so one law
+serves the declared and the ordinary form).*
+
 *Last altered 14 December 2026 (Phase 276, `BUILD_ORDER.md` #4: a geometry
 law -- the squared distance between two rational points, in any number of
 dimensions -- under the same four preconditions in the same order, so a
@@ -39,6 +45,7 @@ matches by accident).*
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from fractions import Fraction
 from typing import Dict, List, Optional, Sequence, Tuple
@@ -55,6 +62,7 @@ __all__ = [
     "SYMBOL_UNITS",
     "parse_declared",
     "plan_declared",
+    "ask_geometry",
     "declared_report",
     "plan_task",
     "run_all",
@@ -307,6 +315,59 @@ def parse_declared(text: str) -> Task:
     if not premises:
         raise ValueError("a declared derivation needs at least one premise")
     return Task("declared", "declared", question, tuple(premises), DECLARED_PLAN, "")
+
+
+#: The words an ordinary question uses to ask for the law's quantity.
+GEOMETRY_ASKS: Tuple[str, ...] = ("squared distance", "distance squared",
+                                 "square of the distance")
+
+
+def _bracketed_points(text: str) -> List[List[Fraction]]:
+    """Every bracketed group of exact coordinates in ``text``, in order.
+
+    A group is read only when each entry in it is an exact rational, so a
+    bracketed remark such as ``(in metres)`` is not a point.  A decimal is
+    read as the rational it names (``0.5`` as ``1/2``), never as a float.
+    """
+    points: List[List[Fraction]] = []
+    for body in re.findall(r"\(([^()]*)\)", text):
+        point: List[Fraction] = []
+        for token in body.replace(",", " ").split():
+            try:
+                point.append(Fraction(token))
+            except (ValueError, ZeroDivisionError):
+                point = []
+                break
+        if point:
+            points.append(point)
+    return points
+
+
+def ask_geometry(question: str) -> Optional[Dict[str, object]]:
+    """An ordinary question about a squared distance, answered exactly.
+
+    The question names the quantity and gives each point as a bracketed list of
+    exact coordinates: *what is the squared distance from (0, 3) to (4, 0)?*.
+    The premises are written from the text and handed to :func:`plan_declared`,
+    so the reading shares the law, the four preconditions in their order and
+    the refusal model of the declared path (D21).
+
+    ``None`` when the question is not of this shape -- it names no squared
+    distance, or it does not carry exactly two bracketed points of one length.
+    The caller then keeps the refusal it already had, so this reading never
+    replaces one refusal with another.
+    """
+    text = question.lower()
+    if not any(ask in text for ask in GEOMETRY_ASKS):
+        return None
+    points = _bracketed_points(question)
+    if len(points) != 2 or len(points[0]) != len(points[1]) or not points[0]:
+        return None
+    premises = "; ".join(f"coordinate {letter}{axis}={value} -"
+                         for letter, point in zip("ab", points)
+                         for axis, value in enumerate(point, start=1))
+    return plan_declared(f"{premises} at what is the squared distance "
+                         "from a to b")
 
 
 def plan_declared(text: str) -> Dict[str, object]:

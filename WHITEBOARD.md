@@ -1,5 +1,67 @@
 # Whiteboard — the round in progress
 
+## No round in flight — the geometry law from an ordinary question (14 December 2026, Phase 277) — **a cleanup round by the metric**
+
+**The line.** Two asks: unpin the stored report's day in the test, so the next
+`--store` run does not fail it; then make the squared-distance law reachable
+from an ordinary question through the router.
+
+**The unpinned day.** `test_the_committed_report_is_the_one_the_dashboard_reads`
+compared the stored report's day with `2026-12-14`.  A `--store` run writes a new
+day, so the test would fail the very run it guards.  It now reads the day as a
+day: it parses as an ISO date, it is not later than today, the saved copy is
+marked as a report, and the three sets are the stored ones.  `test_scored_sets.py`
+= 12 passed.
+
+**The law from an ordinary question.** `reasoning.derivation_planner.ask_geometry`
+reads a question that names a squared distance and brackets two points of exact
+coordinates.  It writes the `coordinate a1=...` premises from that text and
+hands them to `plan_declared`, so the ordinary and the declared form share one
+law, one set of four preconditions in their declared order, and one refusal
+model (D21).  The router consults the reading after the planner, the grammar,
+the stepwise planner and the phrased tools refused, and keeps it only if the law
+answers (`router._geometry`), so no answer a surface gave moves and no refusal
+is replaced by another refusal.
+
+| question | answer |
+|---|---|
+| What is the squared distance from (0, 3) to (4, 0)? | 25 |
+| what is the squared distance between (1/2, 0) and (0, 0)? | 0.25 |
+| What is the square of the distance from (1, 2, 2) to (0, 0, 0)? | 9 |
+| what is the squared distance from (7, -2) to (7, -2)? | 0 |
+| What is the squared distance from (0, 0, 0, 1) to (1, 0, 0, 0)? | 2 |
+
+The last row is four dimensions, and `0.25` is a half written as an exact
+rational, so the reading is not a two-dimensional special case.
+
+**The gate, written before the reading was measured** (D13), in
+`tests/test_derivation_planner.py::TestTheOrdinaryQuestion`: at least 4 of the 5
+questions exact through `ask_routed`, 0 answered wrongly, the answer carrying
+the planner's surface and the derive faculty, four texts of another shape not
+read, and a plain distance not turned into a squared one.  Seen: **5 of 5
+exact, 0 wrong, 4 of 4 not read, the control not answered 25**.  The four texts
+not read are a plain distance, two points of two lengths, three points, and a
+bracket with no exact coordinate.
+
+**What it does not move.** The ledger's `derived` count is still 2 of 6, and
+reach is still 19 of 20 on the question path.  The reading is checked against
+every declared question the scored sets ask: of the 245 contract, 90 held-out,
+67 adversarial and 30 derivation questions -- **432 texts** -- the geometry law
+reads **none**, so no scored figure can move and no scored set was re-taken.  So by the metric this is a **cleanup round**, and it says so.  What it
+adds is a derivation class a user can now reach in words, not only from a
+declaration.
+
+**Not run.** No corpus check, cache census, pinned take or sign-off gate: they
+are held (`AGENTS.md` §0).  Lean is not installed here.  No scored set was
+re-taken.  Tests seen: `test_derivation_planner.py`, `test_scored_sets.py`,
+`test_derive_dashboard.py` = **65 passed**.
+
+**Next.** #4's remaining work: move a `runtime/derivation_*` program into the
+same typed graph and verifier, the layer-escalation instrument, and the
+Lean-backed certificates.
+
+---
+
 ## No round in flight — the stored report, the calibration tally, and a geometry law (14 December 2026, Phase 276) — **a cleanup round by the metric**
 
 **The line.** Three asks in one round: `--eval` reads a stored report instead of
