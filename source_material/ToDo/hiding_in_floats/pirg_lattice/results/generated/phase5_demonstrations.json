@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "experiment": "Phase5-demonstrations",
+  "arithmetic": "exact paths use fractions.Fraction and integers",
+  "float_scope": "float is used only for the explicitly labelled adversarial baseline",
+  "case_count": 11,
+  "cases": [
+    {
+      "id": "decision-near-boundary-above",
+      "kind": "decision",
+      "exact_input": {
+        "x": "1/3",
+        "boundary": "1152921504606846979/3458764513820540928",
+        "cap": 1073741824,
+        "event": "x < boundary"
+      },
+      "result": "cert_event",
+      "truth": "cert_event",
+      "evidence": "[0/1, 1/3]",
+      "expected": "cert_event",
+      "float_baseline": {
+        "x_equals_boundary_after_float": true,
+        "float_verdict": "not_event",
+        "exact_values_differ": true
+      }
+    },
+    {
+      "id": "decision-near-boundary-below",
+      "kind": "decision",
+      "exact_input": {
+        "x": "1/3",
+        "boundary": "1152921504606846973/3458764513820540928",
+        "cap": 1073741824,
+        "event": "x < boundary"
+      },
+      "result": "cert_not_event",
+      "truth": "cert_not_event",
+      "evidence": "[0/1, 1/3]",
+      "expected": "cert_not_event",
+      "float_baseline": {
+        "x_equals_boundary_after_float": true,
+        "float_verdict": "not_event",
+        "exact_values_differ": true
+      }
+    },
+    {
+      "id": "decision-coarse-cap-inconclusive",
+      "kind": "decision",
+      "exact_input": {
+        "x": "9/20",
+        "boundary": "2/5",
+        "cap": 3,
+        "event": "x < boundary"
+      },
+      "result": "inconclusive",
+      "truth": "cert_not_event",
+      "evidence": "[1/3, 1/2]",
+      "expected": "inconclusive"
+    },
+    {
+      "id": "radix-terminating-1-over-8",
+      "kind": "radix",
+      "exact_input": {
+        "numerator": 1,
+        "denominator": 8,
+        "base": 10
+      },
+      "result": true,
+      "truth": true,
+      "evidence": {
+        "residues": [
+          1,
+          2,
+          4,
+          0
+        ],
+        "digits": [
+          1,
+          2,
+          5,
+          0
+        ],
+        "mu": 3,
+        "lambda": 1
+      }
+    },
+    {
+      "id": "radix-repeating-1-over-7",
+      "kind": "radix",
+      "exact_input": {
+        "numerator": 1,
+        "denominator": 7,
+        "base": 10
+      },
+      "result": false,
+      "truth": false,
+      "evidence": {
+        "residues": [
+          1,
+          3,
+          2,
+          6,
+          4,
+          5
+        ],
+        "digits": [
+          1,
+          4,
+          2,
+          8,
+          5,
+          7
+        ],
+        "mu": 0,
+        "lambda": 6
+      }
+    },
+    {
+      "id": "reconstruction-positive-39-over-29",
+      "kind": "reconstruction",
+      "exact_input": {
+        "source_ratio": "39/29",
+        "modulus": 10009,
+        "height_bound": 40,
+        "residue": 4143
+      },
+      "result": "39/29",
+      "truth": "39/29",
+      "evidence": "recovered ratio re-embeds to the supplied residue"
+    },
+    {
+      "id": "reconstruction-negative-39-over-29",
+      "kind": "reconstruction",
+      "exact_input": {
+        "source_ratio": "-39/29",
+        "modulus": 10009,
+        "height_bound": 40,
+        "residue": 5866
+      },
+      "result": "-39/29",
+      "truth": "-39/29",
+      "evidence": "recovered ratio re-embeds to the supplied residue"
+    },
+    {
+      "id": "anchor-defined-1-over-5-mod-3",
+      "kind": "anchor",
+      "exact_input": {
+        "x": "1/5",
+        "initial_modulus": 3
+      },
+      "result": {
+        "levels": [
+          3,
+          9
+        ],
+        "residues": [
+          2,
+          2
+        ]
+      },
+      "truth": "defined at every tested level",
+      "evidence": "all residue audits pass"
+    },
+    {
+      "id": "anchor-undefined-split-prime-1-over-3-mod-3",
+      "kind": "anchor",
+      "exact_input": {
+        "x": "1/3",
+        "initial_modulus": 3
+      },
+      "result": {
+        "levels": [
+          3,
+          9
+        ],
+        "residues": [
+          null,
+          null
+        ]
+      },
+      "truth": "undefined because denominator is not invertible",
+      "evidence": "None is returned honestly at both levels"
+    },
+    {
+      "id": "e5b-c1-4",
+      "kind": "exact-cost",
+      "exact_input": {
+        "model": "x<-x^2+1/4",
+        "x0": "1/5",
+        "c": "1/4"
+      },
+      "result": {
+        "rows": 6,
+        "first_row": {
+          "log2_budget": 8,
+          "cap_step": 7,
+          "numerator_bits_at_cap": 424,
+          "denominator_bits_at_cap": 426,
+          "max_bits_at_cap": 426,
+          "survived_T40": false
+        },
+        "last_row": {
+          "log2_budget": 18,
+          "cap_step": 17,
+          "numerator_bits_at_cap": 435411,
+          "denominator_bits_at_cap": 435412,
+          "max_bits_at_cap": 435412,
+          "survived_T40": false
+        }
+      },
+      "truth": "replay cap-step law passes",
+      "evidence": {
+        "cost": "numerator_bits_at_cap, denominator_bits_at_cap, max_bits_at_cap, cap_step",
+        "certification": "not measured by E5b; this experiment measures exact-state cost only"
+      }
+    },
+    {
+      "id": "e5b-a1-10",
+      "kind": "exact-cost",
+      "exact_input": {
+        "model": "x<-x^2+1/10",
+        "x0": "1/5",
+        "c": "1/10"
+      },
+      "result": {
+        "rows": 6,
+        "first_row": {
+          "log2_budget": 8,
+          "cap_step": 7,
+          "numerator_bits_at_cap": 359,
+          "denominator_bits_at_cap": 362,
+          "max_bits_at_cap": 362,
+          "certified_window": 6
+        },
+        "last_row": {
+          "log2_budget": 18,
+          "cap_step": 17,
+          "numerator_bits_at_cap": 369873,
+          "denominator_bits_at_cap": 369876,
+          "max_bits_at_cap": 369876,
+          "certified_window": 16
+        }
+      },
+      "truth": "replay cap-step law passes",
+      "evidence": {
+        "cost": "numerator_bits_at_cap, denominator_bits_at_cap, max_bits_at_cap, cap_step",
+        "certification": "not measured by E5b; this experiment measures exact-state cost only"
+      }
+    }
+  ]
+}

@@ -56,7 +56,6 @@ def reconstruct_mod(xhat, m, hb):
     if 1 <= d0 <= hb and g1 <= hb and gcd(g1, d0)==1 and g1 == (xhat % m)*d0 % m:
         return (g1, d0)
     d0 = (m - x1) % m
-    if 1 <= d0 <= hb and g1 <= hb and gcd(g1, d0)==1 and g1 == (xhat % m)*d0 % m:
+    if 1 <= d0 <= hb and g1 <= hb and gcd(g1, d0)==1 and (-g1) % m == (xhat % m)*d0 % m:
         return (-g1, d0)
     return None
-

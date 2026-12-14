@@ -43,21 +43,35 @@ struct Lib {
   std::vector<std::vector<Entry>> cell;
   Lib() : cell((MW + 1) * (MW + 1) * (MD + 1)) {}
   static int key(int w, int h, int d) { return (w * (MW + 1) + h) * (MD + 1) + d; }
+  static bool canonical(const Entry& a, const Entry& b) {
+    if (a.donor != b.donor) return a.donor < b.donor;
+    if (a.sym != b.sym) return a.sym < b.sym;
+    if (a.ox != b.ox) return a.ox < b.ox;
+    return a.oy < b.oy;
+  }
+  static bool same_value(const Entry& a, const Entry& b) {
+    return std::fabs(a.f - b.f) <= 1e-12 &&
+           std::fabs(a.brc - b.brc) <= 1e-12 &&
+           std::fabs(a.tlc - b.tlc) <= 1e-12;
+  }
   void offer(int w, int h, int d, const Entry& e) {
     auto& v = cell[key(w, h, d)];
-    for (const Entry& o : v)
-      if (o.f <= e.f + 1e-12 && o.brc >= e.brc - 1e-12 && o.tlc >= e.tlc - 1e-12) return;
+    for (const Entry& o : v) {
+      if (o.f <= e.f + 1e-12 && o.brc >= e.brc - 1e-12 && o.tlc >= e.tlc - 1e-12 &&
+          (!same_value(o, e) || !canonical(e, o))) return;
+    }
     size_t k = 0;
     for (size_t i = 0; i < v.size(); ++i)
       if (!(e.f <= v[i].f + 1e-12 && e.brc >= v[i].brc - 1e-12 && e.tlc >= v[i].tlc - 1e-12)) v[k++] = v[i];
     v.resize(k);
-    if (v.size() >= 8) {        // keep the list short: drop the largest f
-      size_t worst = 0;
-      for (size_t i = 1; i < v.size(); ++i) if (v[i].f > v[worst].f) worst = i;
-      if (v[worst].f <= e.f) return;
-      v.erase(v.begin() + worst);
-    }
     v.push_back(e);
+    std::sort(v.begin(), v.end(), [](const Entry& a, const Entry& b) {
+      if (a.f != b.f) return a.f < b.f;
+      if (a.brc != b.brc) return a.brc > b.brc;
+      if (a.tlc != b.tlc) return a.tlc > b.tlc;
+      return canonical(a, b);
+    });
+    if (v.size() > 8) v.resize(8);  // deterministic bounded Pareto list
   }
 };
 
@@ -235,7 +249,9 @@ int main(int argc, char** argv) {
     if (a.h != b.h) return a.h < b.h;
     if (a.d != b.d) return a.d < b.d;
     if (a.e.donor != b.e.donor) return a.e.donor < b.e.donor;
-    return a.e.sym < b.e.sym;
+    if (a.e.sym != b.e.sym) return a.e.sym < b.e.sym;
+    if (a.e.ox != b.e.ox) return a.e.ox < b.e.ox;
+    return a.e.oy < b.e.oy;
   });
   for (const Flat& g : flat) if (fvals.empty() || g.e.f > fvals.back() + 1e-12) fvals.push_back(g.e.f);
   std::fprintf(stderr, "%d donors, %zu gadget entries, %zu distinct bloats\n", count, flat.size(), fvals.size());

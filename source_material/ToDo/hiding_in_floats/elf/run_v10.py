@@ -7,7 +7,6 @@ usage: python3 run_v10.py --out OUT.jsonl [--workers 2]
                           [--extra "--motifs /path/motifs.json"]
 """
 import argparse
-import csv
 import json
 import os
 import queue
@@ -16,21 +15,17 @@ import sys
 import threading
 import time
 
-sys.path.insert(0, "/home/z/my-project/scripts/arc")
-from validate_submission import validate_program  # noqa: E402
+ROOT = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, ROOT)
+from elf_validation import load_puzzles as load_local_puzzles, validate_program  # noqa: E402
 
-BIN = "/home/z/my-project/scripts/arc/v10/ssc10"
-MOTIFS = "/home/z/my-project/scripts/arc/v9/motifs.json"
+BIN = os.environ.get("ELF_SOLVER", os.path.join(ROOT, "bin", "ssc10"))
+MOTIFS = os.environ.get("ELF_MOTIFS", os.path.join(ROOT, "motifs.json"))
 
 
 def load_puzzles(path):
-    with open(path, newline="") as f:
-        rows = list(csv.DictReader(f))
-    out = {}
-    for r in rows:
-        out[r["id"]] = (json.loads(r["starting_values"]), json.loads(r["targets"]),
-                        int(r["value_limit"]), int(r.get("registers", 48)), r)
-    return out
+    return {pid: (p.seeds, p.targets, p.value_limit, p.registers, p)
+            for pid, p in load_local_puzzles(path).items()}
 
 
 def to_line(pid, seeds, targets, limit):
@@ -40,10 +35,12 @@ def to_line(pid, seeds, targets, limit):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--puzzles", default="/home/z/my-project/upload/puzzles.csv")
+    ap.add_argument("--puzzles", default=os.path.join(ROOT, "puzzles.csv"))
+    ap.add_argument("--binary", default=BIN)
+    ap.add_argument("--motifs", default=MOTIFS)
     ap.add_argument("--out", required=True)
     ap.add_argument("--workers", type=int, default=2)
-    ap.add_argument("--extra", default=f"--motifs {MOTIFS}")
+    ap.add_argument("--extra", default="")
     ap.add_argument("--skip-done", action="store_true",
                     help="skip ids already present in --out (resume an interrupted benchmark)")
     a = ap.parse_args()
@@ -59,6 +56,10 @@ def main():
         ids = [i for i in ids if i not in done]
         print(f"resuming: {len(ids)} puzzles left", flush=True)
     args = a.extra.split()
+    if "--motifs" not in args:
+        args = ["--motifs", a.motifs] + args
+    else:
+        args[args.index("--motifs") + 1] = a.motifs
     q = queue.Queue()
     for i in ids:
         q.put(i)
@@ -69,7 +70,7 @@ def main():
     stats = {"n": 0, "tot": 0, "invalid": 0, "waves": 0, "pruned": 0, "h": 0, "d": 0, "v": 0, "rail": 0}
 
     def run_worker():
-        proc = subprocess.Popen([BIN] + args, stdin=subprocess.PIPE,
+        proc = subprocess.Popen([a.binary] + args, stdin=subprocess.PIPE,
                                 stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
                                 text=True, bufsize=1)
         while True:
@@ -89,7 +90,8 @@ def main():
                 return
             res = json.loads(ans)
             prog = res.get("program") or []
-            n, err = validate_program(seeds, prog, limit, targets, regs)
+            validation = validate_program(row, prog)
+            n, err = validation.instructions, validation.error
             rec = {
                 "id": pid, "n_targets": len(targets),
                 "instructions": n if n is not None else 10 ** 9,

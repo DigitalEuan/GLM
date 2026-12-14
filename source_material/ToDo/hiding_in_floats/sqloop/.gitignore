@@ -1,0 +1,31 @@
+# Generated search state and transient exports
+/data/births.json
+/data/tried_keys.json
+/export/
+/export_*/
+
+# Build products
+/src/*.bin
+/src/*.so
+/src/*.dylib
+
+# Raw experiment output is retained selectively below.
+/out/*
+!/out/bridge_realization_20261211/
+!/out/bridge_realization_20261211/**
+!/out/bridge_replay_20261211/
+!/out/bridge_replay_20261211/**
+!/out/bridge_replay_20261211.zip
+!/out/bridge_replay_20261211.zip.sha256
+!/out/graft_preliminary_20261211/
+!/out/graft_preliminary_20261211/**
+!/out/p7_third_order_pilot_20261211/
+!/out/p7_third_order_pilot_20261211/**
+!/out/p8_fourth_order_pilot_20261211/
+!/out/p8_fourth_order_pilot_20261211/**
+!/out/p9_active_family_retake_20261211/
+!/out/p9_active_family_retake_20261211/**
+
+# Local caches
+__pycache__/
+*.pyc

@@ -5,6 +5,7 @@
 Every accepted packing has an exact Fraction certificate (packbody.certify).
 """
 import argparse
+import hashlib
 import json
 import math
 import os
@@ -19,6 +20,7 @@ from multiprocessing import Pool
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(ROOT, "vendor", "packbody"))
 import paths
 
 import numpy as np
@@ -79,6 +81,12 @@ def write_donors(path, donors):
             fh.write(np.ascontiguousarray(a, dtype=np.float64).tobytes())
 
 
+def donor_key(a):
+    """Stable identity for a donor state used in chain-enumerator ordering."""
+    q = np.ascontiguousarray(a, dtype=np.float64)
+    return (len(q), hashlib.sha256(q.tobytes()).hexdigest())
+
+
 def build(job):
     rec, parts = job
     try:
@@ -90,6 +98,15 @@ def build(job):
         return rec["n"], e, None
     except Exception as err:                                     # noqa: BLE001
         return rec["n"], None, "%s: %s" % (type(err).__name__, str(err)[:200])
+
+
+def proposal_key(item):
+    """Stable ordering for exact-built proposals competing for one row."""
+    n, e, err = item
+    if err or e is None:
+        return (n, 1, float("inf"), (), "")
+    chain = tuple(tuple(g) for g in e.get("chain", ()))
+    return (n, 0, e["side"], chain, e.get("src", ""))
 
 
 def main():
@@ -148,6 +165,11 @@ def main():
         public += found.values()
         log("%s: %d packings read, %d rows imported (gain %.6f), %d not better once made exact"
             % (os.path.basename(path), len(found), took, gain, refused))
+    # The C++ enumerator assigns donor IDs from this sequence. Keep the
+    # non-pool donors in a canonical order so equal choices do not depend on
+    # input-file order or multiprocessing completion order.
+    public = sorted(public, key=donor_key)
+    older = sorted(older, key=donor_key)
     base = score(pool)
     log("start score %.9f" % base)
     c = closure(pool, log)
@@ -169,14 +191,24 @@ def main():
         recs = [json.loads(l) for l in open(os.path.join(out, "chains_%02d.jsonl" % rnd))]
         before = score(pool)
         jobs = [(r, {g["donor"]: donors[g["donor"]] for g in r["chain"]}) for r in recs]
-        direct, bad = 0, []
+        results = []
         with Pool(os.cpu_count()) as mp:
-            for n, e, err in mp.imap_unordered(build, jobs, chunksize=2):
-                if err:
-                    bad.append((n, err))
-                elif e["side"] < pool[n]["side"] - MIN_GAIN:
-                    pool[n] = e
-                    direct += 1
+            results = list(mp.imap_unordered(build, jobs, chunksize=2))
+
+        # Workers finish in nondeterministic order.  Resolve all exact-built
+        # proposals by row before mutating the pool, so same-row competition
+        # cannot depend on process scheduling.
+        results.sort(key=proposal_key)
+        bad = [(n, err) for n, e, err in results if err]
+        selected = {}
+        for n, e, err in results:
+            if err or e is None or e["side"] >= pool[n]["side"] - MIN_GAIN:
+                continue
+            selected.setdefault(n, e)
+        direct = 0
+        for n in sorted(selected):
+            pool[n] = selected[n]
+            direct += 1
         c = closure(pool, log)
         now = score(pool)
         history.append(now)

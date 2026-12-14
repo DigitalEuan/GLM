@@ -1,0 +1,17 @@
+{
+  "status": "VERIFIED",
+  "rows": 1000,
+  "score": 22.20511073830447,
+  "p7_score": 22.205572145065386,
+  "gain_vs_p7": 0.00046140676091610544,
+  "changed_vs_p7": [
+    796,
+    854,
+    913
+  ],
+  "certificate_rows": 37,
+  "closure_changes": 0,
+  "max_state_side_error": 3.552713678800501e-15,
+  "n692_final_side": 26.799583446309523,
+  "canonical_gadget_store_sha256": "7e6dd608a2724c29d987d45bbe1eeebf719347bc34da1c6a3ea6e2eec40de3ce"
+}

@@ -1,0 +1,27 @@
+{
+  "seed": 20261211,
+  "pilot_seconds_per_family": 20,
+  "base": "out/p6_broader_pilot_20261211/candidate_check",
+  "candidates": [
+    {
+      "w": 11,
+      "h": 16,
+      "d": 7,
+      "f": 0.7613296836665633,
+      "old": 0.761336040542762,
+      "useful_threshold": 0.761336020543362,
+      "threshold_gap": -6.3368767987403984e-06,
+      "crosses_threshold": true
+    },
+    {
+      "w": 9,
+      "h": 20,
+      "d": 7,
+      "f": 0.7406112980311548,
+      "old": 0.742788171484015,
+      "useful_threshold": 0.733979850362102,
+      "threshold_gap": 0.00663144766905277,
+      "crosses_threshold": false
+    }
+  ]
+}

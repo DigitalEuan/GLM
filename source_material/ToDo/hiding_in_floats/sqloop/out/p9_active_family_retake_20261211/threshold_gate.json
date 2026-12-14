@@ -1,0 +1,16 @@
+{
+  "phase": "P9",
+  "base": "out/p9_active_family_retake_20261211/candidate_check",
+  "candidates": [
+    {
+      "w": 15,
+      "h": 9,
+      "d": 3,
+      "f": 0.8910621309244373,
+      "old": 0.999,
+      "useful_threshold": 0.606601701628003,
+      "threshold_gap": 0.28446042929643434,
+      "crosses_threshold": false
+    }
+  ]
+}

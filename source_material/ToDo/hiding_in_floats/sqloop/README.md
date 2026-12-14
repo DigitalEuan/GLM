@@ -8,6 +8,8 @@ Score = sum over n = 1..1000 of (L(n) / sqrt(n) - 1).  Lower is better.
 | with the 32 rows in `results/` | **22.206110528** |
 | with only the 24 rows that need no ledger change | 22.206876532 |
 
+The final study record is in [`FINAL_STUDY.md`](FINAL_STUDY.md). The living development plan and whiteboard are in [`DEVELOPMENT_PLAN.md`](DEVELOPMENT_PLAN.md) and [`WHITEBOARD.md`](WHITEBOARD.md). The promoted canonical score is `22.20511073830447` with 37 exact certificates; lower is better. The earlier frozen baseline was `22.205663765882246` with 34 exact certificates.
+
 ## Needs
 
 Python 3.10+, `numpy`, `scipy`, and a C++17 compiler.  (`matplotlib` only for `draw.py`.)
@@ -19,12 +21,15 @@ Tell the scripts where your repository is:
 
 They only read from it.  Everything is written inside this folder.
 
-## 1. Reproduce the result (about 20 seconds on 2 cores)
+## 1. Reproduce the promoted canonical state
 
-    python3 -I src/loop.py --name check --gadgets data/gadgets.jsonl
-    python3 -I src/export.py out/check/pool.pkl --to export
+    python3 -I src/verify_gadgets.py data/gadgets.jsonl
+    python3 -I src/loop.py --rounds 12 --name canonical_regression \
+        --extra data/best_pool.pkl --gadgets data/gadgets.jsonl
+    python3 -I src/export.py out/canonical_regression/pool.pkl \
+        --to out/canonical_regression/export
 
-Expected last lines: `score 22.208484395 -> 22.206110528`, 32 rows verified exactly.
+Expected results: 90 validated gadgets, zero improved targets, score `22.20511073830447`, zero closure changes, and 37 exact certificates. The complete bridge evidence is in [`out/bridge_replay_20261211.zip`](out/bridge_replay_20261211.zip).
 
 ## 2. Put the rows into your repository
 

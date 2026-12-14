@@ -1,0 +1,13 @@
+{
+  "status": "PROMOTION_VERIFIED",
+  "canonical_pool_equals_regression": true,
+  "score": 22.20511073830447,
+  "rows": 1000,
+  "certificate_rows": 37,
+  "closure_changes": 0,
+  "max_state_side_error": 3.552713678800501e-15,
+  "canonical_gadget_count": 90,
+  "canonical_pool_sha256": "7bc0c5ee80cdcb68e0fbb66716b0be45350c13a540fe483f2eb15ae556081639",
+  "canonical_gadget_sha256": "3c71d4b13f876655983539ec6a30962662eb3536475b30dab4198cece0e6d78e",
+  "changed_by_canonical_regression": []
+}

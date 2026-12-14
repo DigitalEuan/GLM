@@ -1,0 +1,46 @@
+Bridge replay files created
+- REPORT.md
+- FILE_MANIFEST.txt
+- candidate_store.jsonl
+- library_summary.json
+- row_analysis.json
+- verification.json
+- verify_bridge.py
+- replay.log
+- export.log
+- manifest.sha256
+- candidate_check/library.txt
+- candidate_check/need.txt
+- candidate_check/rechains.jsonl
+- candidate_check/targets.txt
+- candidate_check/targets_re.txt
+- pool.pkl
+- donors.bin
+- targets.txt
+- chains_01.jsonl
+- chains_02.jsonl
+- export/summary.csv
+- export/certificates/n*.json for 37 verified certificate rows
+
+Modified living documentation:
+- WHITEBOARD.md
+- DEVELOPMENT_PLAN.md
+
+Canonical pool and canonical gadget store were not modified. No Git commit or push was made.
+
+Canonical promotion artifacts
+- promote_bridge_only.py
+- promotion_manifest.json
+- promotion_pool_summary.json
+- promotion_gadget_verify.log
+- promotion_verification.json
+- promotion_manifest.sha256
+- canonical_regression.log
+- canonical_export.log
+- canonical_export/certificates/n*.json for 37 rows
+- canonical_backup_20261211T163200NZ/gadgets.jsonl.before
+- canonical_backup_20261211T163200NZ/best_pool.pkl.before
+
+Canonical files changed by authorized bridge-only promotion
+- data/gadgets.jsonl: one appended bridge record
+- data/best_pool.pkl: replaced by verified bridge replay pool

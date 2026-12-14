@@ -1,0 +1,32 @@
+{
+  "donors": null,
+  "library_entries": 103091,
+  "rechains": 514,
+  "grid_rows": 445,
+  "explained_rows": 514,
+  "target_entries": [
+    {
+      "key": [
+        9,
+        18,
+        6,
+        0.716897481
+      ],
+      "weight": 0.06853922986649155,
+      "rows": 2
+    },
+    {
+      "key": [
+        11,
+        19,
+        7,
+        0.721540003
+      ],
+      "weight": 0.06624492630247517,
+      "rows": 2
+    }
+  ],
+  "bridge_candidate_f": 0.7168974811842261,
+  "bridge_threshold": 0.725725102020769,
+  "bridge_gap": -0.008827620836542871
+}

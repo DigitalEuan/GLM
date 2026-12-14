@@ -66,7 +66,8 @@ ECW (Hamming-weight) statistics.
   `x <- x^2 + c`. Number-of-bits doubles *every* step(orbit height β²ᵗ).
   The **cap-aware law**: `cap_step ≈ log2(budget) − 1`, verified exactly
   (log2_budget 8→cap_step 7, 10→9, 12→11, 14→13, 16→15, 18→17) in both
-  `E5b_quad_a1-10` and `E5b_quad_c1-4`, with `bits_at_cap` recorded per row.
+  `E5b_quad_a1-10` and `E5b_quad_c1-4`, with numerator, denominator, and
+  maximum bit lengths recorded per row.
   This is the D7 cost dichotomy in action: quadratic denominators →
   doubly-exponential growth [widely known]. Mandated abort is the measurement.
 - **E5 (`E5_gd_threshold.json`)** — gradient-descent horizontal-fraction
@@ -83,11 +84,82 @@ labelled conjecture).
 
 ### `app_test.py` — the application test (this revision; reran 26/26 green)
 
-Run:
+From the directory containing the `pirg_lattice/` package, run:
 
 ```
-python -m pirg_lattice.app_test
+cd source_material/ToDo/hiding_in_floats
+PYTHONPATH=. python -m pirg_lattice.app_test
 ```
+
+The independent BigInt check can be run from the same directory:
+
+```
+node pirg_lattice/independent_check.js
+```
+
+The deterministic exactness-contract pilot can also be run from that
+directory:
+
+```
+PYTHONPATH=. python -m pirg_lattice.contract_test
+```
+
+The pilot uses a fixed seed and checks reduced-pair, bracket, certificate,
+bounded-reconstruction, radix, and orbit invariants. Bounded rational
+reconstruction requires a modulus large enough for the selected height bound.
+
+The Phase 3 ledger proxy and anchor audit are run from the same directory with:
+
+```
+PYTHONPATH=. python -m phase3_regression
+```
+
+The T2 check is a documented height-refinement proxy, not the missing original
+tri-graded diamond implementation. The T3 check audits modular anchors, not
+the full rational-similarity theorem. Their hypotheses, blockers, and the P7
+and C1–C4 falsification plans are recorded in `spec/PHASE3_LEDGER_PLAN.md`.
+
+The Phase 4 E5b runner writes new outputs under `results/generated/`:
+
+```
+PYTHONPATH=. python -m pirg_lattice.experiment_runner \
+  --experiment e5b --case all --output pirg_lattice/results/generated
+PYTHONPATH=. python -m pirg_lattice.experiment_runner \
+  --experiment e5b --replay pirg_lattice/results/generated
+```
+
+The runner records numerator, denominator, and maximum bit lengths separately.
+Its E5b output measures exact-state cost; certification metrics are explicitly
+marked as not measured rather than being inferred from cost.
+
+The Phase 5 demonstration runner presents concrete inputs, exact results,
+independent truth checks, and evidence:
+
+```
+PYTHONPATH=. python -m pirg_lattice.demonstration_test
+PYTHONPATH=. python -m pirg_lattice.demonstration_test \
+  --replay pirg_lattice/results/generated/phase5_demonstrations.json
+```
+
+It covers sub-float boundary decisions, an honest `inconclusive` result,
+terminating and repeating radix orbits, positive and negative reconstruction,
+defined and undefined anchors, and both E5b cost cases. Floats are used only
+in the explicitly labelled adversarial baseline.
+
+Phase 6 recovery and exact finite proof obligations are documented in
+`spec/PHASE6_FORMAL_CHECKS.md`. Run the checks from the package-parent
+directory with:
+
+```
+PYTHONPATH=. python -m formal_checks
+```
+
+This command checks only definitions present in the checkout. It does not
+claim universal formal proofs and does not recreate the missing T2 or C1–C4
+specifications.
+
+The active development plan and verification state are recorded in
+`WHITEBOARD.md`.
 
 covers (1) radix split + termination decisions (pure integer),
 (2) cycle structure of orbit(1/7) = 142857 with scanned (mu, lam) +
@@ -233,8 +305,9 @@ incompleteness, never a plausible filler. The canonical case: a Hensel
 anchor embedding requires the denominator to be invertible mod `m`; a split
 prime modulus returns `None` — recorded as "not defined here", not as a
 residue that happens to look right. Likewise the E5b runs record
-`bits_at_cap` at the mandated abort: the measurement of the quadratic-map
-cost dichotomy *is* the abort, honestly reported, not hidden.
+the explicit numerator and denominator bit lengths at the mandated abort: the
+measurement of the quadratic-map cost dichotomy *is* the abort, honestly
+reported, not hidden.
 
 ### Rule 4 — Every claim carries its evidence tier
 
