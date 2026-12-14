@@ -380,6 +380,115 @@ class TestThePrefixCodeLaw:
         assert dp.render(ct.kraft_sum([1, 1, 2, 2], 3)) == got["value"]
 
 
+class TestTheUniqueDecodabilityLaw:
+    """`BUILD_ORDER.md` #4's fourth step: the code program's other half.
+
+    The `decide unique decodability` program of `runtime/derivation_two_frames`
+    is one law here -- Sardinas-Patterson for the verdict and Kraft's sum for
+    the bound -- read from declared codewords, under the same four
+    preconditions in the same order as every other law of this planner.
+
+    Declared before the law was measured (D13): the program's own declared
+    cases answer with its own verdict -- unique or not, prefix-free or not, the
+    Kraft sum -- with 0 wrong; a code that is not uniquely decodable is an
+    answer that names the string with two parsings; six controls are refused at
+    their own precondition; and the verdict is the program's own function, not a
+    copy.  The law answers a code of eight of the program's cases, held
+    beside them in `tests/test_derivation_two.py`.
+    """
+
+    DERIVATIONS = (
+        ("word 1=0 codeword; word 2=10 codeword; word 3=110 codeword; "
+         "word 4=111 codeword at is this code uniquely decodable?",
+         "uniquely decodable (a prefix code); Kraft sum over 2 symbols = 1 "
+         "<= 1; a prefix code with the same lengths: 0, 10, 110, 111", "1"),
+        #  The planner writes a rate the shortest exact way, as it does for
+        #  every law: 7/8 is 0.875 here, where the program prints the ratio.
+        ("word 1=0 codeword; word 2=01 codeword; word 3=011 codeword at is "
+         "this code uniquely decodable?",
+         "uniquely decodable (uniquely decodable but not prefix-free); Kraft "
+         "sum over 2 symbols = 0.875 <= 1; a prefix code with the same "
+         "lengths: 0, 10, 110", "0.875"),
+        ("word 1=0 codeword; word 2=1 codeword; word 3=20 codeword; "
+         "word 4=21 codeword; word 5=22 codeword; alphabet=3 - at is this "
+         "code uniquely decodable?",
+         "uniquely decodable (a prefix code); Kraft sum over 3 symbols = 1 "
+         "<= 1; a prefix code with the same lengths: 0, 1, 20, 21, 22", "1"),
+    )
+
+    CONTROLS = (
+        ("word 1=0 codeword; word 2=hole codeword at is this code uniquely "
+         "decodable?", "data", "word 2"),
+        ("word 1=0 m; word 2=10 codeword at is this code uniquely "
+         "decodable?", "unit", "not one"),
+        ("word 1=? codeword; word 2=10 codeword at is this code uniquely "
+         "decodable?", "unknowns", "unknown"),
+        ("alphabet=2 - at is this code uniquely decodable?", "law",
+         "at least one codeword"),
+        ("word 1=0 codeword; word 2=10 codeword; alphabet=1 - at is this "
+         "code uniquely decodable?", "law", "1 declared"),
+        ("word 1=0 codeword; word 2=10 codeword; alphabet=5/2 - at is this "
+         "code uniquely decodable?", "law", "whole number"),
+    )
+
+    def test_the_programs_codes_answer_in_the_law(self):
+        for text, answer, value in self.DERIVATIONS:
+            got = dp.plan_declared(text)
+            assert got["ok"], text
+            assert got["answer"] == answer, text
+            assert got["value"] == value, text
+            assert got["law"] == "unique decodability", text
+            assert got["plan"] == list(dp.DECLARED_PLAN), text
+
+    def test_a_code_that_is_not_unique_is_an_answer_with_its_witness(self):
+        got = dp.plan_declared("word 1=0 codeword; word 2=01 codeword; "
+                               "word 3=10 codeword at is this code uniquely "
+                               "decodable?")
+        assert got["ok"]
+        assert got["answer"].startswith("not uniquely decodable: 010 = 01.0 = ")
+
+    def test_the_kraft_bound_is_named_when_it_is_broken(self):
+        got = dp.plan_declared("word 1=00 codeword; word 2=01 codeword; "
+                               "word 3=10 codeword; word 4=11 codeword; "
+                               "word 5=0 codeword at is this code uniquely "
+                               "decodable?")
+        assert got["ok"]
+        assert "Kraft sum 1.5 > 1" in got["answer"]
+
+    def test_every_control_is_refused_at_its_own_precondition(self):
+        for text, precondition, word in self.CONTROLS:
+            got = dp.plan_declared(text)
+            assert not got["ok"], text
+            assert got["precondition"] == precondition, text
+            assert word in got["text"], text
+
+    def test_the_frames_phrasing_is_read_here(self):
+        """Phase 280: the frame's instruction is this planner's reader.
+
+        `decide unique decodability: 0, 10, 110, 111` gives the answer the
+        declared form gives, and comes back with the program's verdict, so a
+        column-3 script is rebuilt from the law and not parsed again.
+        """
+        got = dp.ask_unique_decodability("decide unique decodability: "
+                                        "0, 10, 110, 111")
+        assert got["ok"] and got["answer"] == self.DERIVATIONS[0][1]
+        verdict = got["verdict"]
+        assert verdict.unique and verdict.prefix_free and verdict.d == 2
+        assert dp.render(verdict.kraft) == "1"
+        assert dp.ask_unique_decodability("what is the weather in "
+                                          "Lisbon") is None
+
+    def test_the_verdict_is_the_programs_own(self):
+        """One definition: the planner decides a code the program decides."""
+        from glm_universal.reasoning import coding_theory as ct
+        words = ["0", "01", "011"]
+        own = ct.decide_words(words)
+        got = dp.ask_unique_decodability("decide unique decodability: " +
+                                         ", ".join(words))
+        assert got["verdict"] == own
+        assert got["verdict"].kraft == ct.kraft_sum([len(w) for w in words], 2)
+
+
 class TestTheRendering:
     def test_an_integer(self):
         assert dp.render(Fraction(6)) == "6"

@@ -41,6 +41,10 @@ machine's declared grid (:data:`glm_universal.reasoning.rate_posterior.GRID`)
 the exact grid posterior and whether it peaks at the guard point.
 
 Integers and ``Fraction`` only (D7); entropies are written as symbols.
+
+*Last altered 14 December 2026 (Phase 280, ``BUILD_ORDER.md`` #4): the verdict
+of a code is one definition, :func:`decide_words`, which :func:`decide_code`
+and the typed planner's ``unique decodability`` law both call).*
 """
 
 from __future__ import annotations
@@ -54,7 +58,8 @@ from typing import Dict, List, Optional, Sequence, Tuple
 
 __all__ = ["CodingError", "parse_code", "sardinas_patterson",
            "ambiguous_string", "kraft_sum", "canonical_prefix_code",
-           "is_prefix_free", "parsings", "CodeVerdict", "decide_code",
+           "is_prefix_free", "parsings", "CodeVerdict", "decide_words",
+           "decide_code",
            "RateDistortion", "hamming_rate_distortion", "binary_entropy_text",
            "Posterior", "rate_posterior"]
 
@@ -230,8 +235,18 @@ class CodeVerdict:
     prefix_code: Optional[List[str]]
 
 
-def decide_code(text: str) -> CodeVerdict:
-    words, declared = parse_code(text)
+def decide_words(words: Sequence[str],
+                 declared: Optional[int] = None) -> CodeVerdict:
+    """The verdict for a code given its codewords, read by the same laws.
+
+    One definition for both readers: :func:`decide_code` parses a line of text
+    and calls this, and the typed planner's ``unique decodability`` law reads
+    its declared codewords and calls it too, so the frame
+    (``runtime/derivation_two_frames``) and the declared path decide a code the
+    same way (D21).  ``declared`` is the alphabet size the caller gives, or
+    ``None`` to take the size the words use.
+    """
+    words = list(words)
     d = alphabet_size(words, declared)
     ud, layers = sardinas_patterson(words)
     amb = None if ud else ambiguous_string(words)
@@ -239,6 +254,11 @@ def decide_code(text: str) -> CodeVerdict:
     pc = canonical_prefix_code([len(w) for w in words], d) if ud else None
     return CodeVerdict(words, d, ud, is_prefix_free(words), kraft, layers,
                        amb, pc)
+
+
+def decide_code(text: str) -> CodeVerdict:
+    words, declared = parse_code(text)
+    return decide_words(words, declared)
 
 
 # ===========================================================================

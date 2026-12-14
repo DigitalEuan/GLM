@@ -6,14 +6,16 @@ column-3 script (:mod:`glm_universal.runtime.derivation_two_scripts`):
 
 * ``prove information inequality: GIVENS |- CLAIM`` --
   :mod:`glm_universal.reasoning.info_inequality`;
-* ``decide unique decodability: W1, W2, ...``, ``derive rate distortion
+* ``decide unique decodability: W1, W2, ...``, which reads through
+  :func:`glm_universal.reasoning.derivation_planner.ask_unique_decodability` --
+  the typed planner's unique-decodability law -- and ``derive rate distortion
   function for SOURCE source with hamming distortion`` and ``derive rate
   posterior for k = K errors in n = N bits [on the machine's grid]`` --
   :mod:`glm_universal.reasoning.coding_theory`; and ``construct prefix code
   with lengths L1, L2, ... [over D symbols]``, which reads through
   :func:`glm_universal.reasoning.derivation_planner.ask_prefix_code` -- the
   typed planner's prefix-code law -- so the frame and the declared path share
-  one reader and one refusal model (Phase 279);
+  one reader and one refusal model (Phases 279 and 280);
 * ``derive maximum entropy density on SUPPORT [with CONSTRAINTS]`` --
   :mod:`glm_universal.reasoning.maxent`;
 * ``solve eigenvalue problem for Y(X): d2(Y)/dX2 + lambda*Y = 0; BC; BC``
@@ -35,6 +37,11 @@ counting bound; the propositional core, proved by the G4ip prover of Phase
 Where a question also asks for an account (*explain the physical
 significance*), the computed part is answered and the rest is named as the
 refusal ``EXPLANATION`` inside the reading.
+
+*Last altered 14 December 2026 (Phase 280: the `decide unique decodability`
+operation reads its phrasing through
+`reasoning.derivation_planner.ask_unique_decodability`, so the frame parses
+nothing itself and its refusals are the typed planner's).*
 
 *Last altered 14 December 2026 (Phase 279: the prefix-code operation reads its
 phrasing through `reasoning.derivation_planner.ask_prefix_code`, so the frame
@@ -192,35 +199,42 @@ def inequality_reading(text: str, frame: str = "information_inequality",
 
 def code_reading(text: str, frame: str = "unique_decodability",
                  col1: str = "") -> Reading:
-    backing = "reasoning.coding_theory (Sardinas-Patterson, Kraft)"
-    try:
-        v = CT.decide_code(text)
-    except CT.CodingError as e:
-        return _refusal(frame, e.code, e.why, col1 or text, backing=backing)
-    col1 = col1 or f"is the code {{{', '.join(v.words)}}} uniquely decodable?"
+    """The frame's phrasing, read and refused by the planner's own law.
+
+    *decide unique decodability: 0, 10, 110, 111 [over 3 symbols]* is written as
+    a declaration and handed to :func:`reasoning.derivation_planner.
+    ask_unique_decodability` (Phase 280), so the frame keeps no reader of its
+    own: one reader, one law and one refusal model serve the frame and the typed
+    graph.  The frame keeps what is its own, its column 1 and the column-3
+    script that rebuilds the verdict and rejects a mutated Kraft sum.
+    """
+    from ..reasoning.derivation_planner import ask_unique_decodability
+    backing = "reasoning.derivation_planner.ask_unique_decodability"
+    got = ask_unique_decodability(UD + text)
+    if got is None:
+        return _refusal(frame, "UNREADABLE", "write W1, W2, ...",
+                        col1 or text, backing=backing)
+    v = got.get("verdict")
+    col1 = col1 or (f"is the code {{{', '.join(v.words)}}} uniquely "
+                    "decodable?" if v is not None else text)
+    if not got["ok"]:
+        why = str(got["text"]).removeprefix("refused: ")
+        code = str(got["witness"]) if got["witness"] in ("UNREADABLE",) else \
+            "UNREADABLE"
+        return _refusal(frame, code, why, col1, backing=backing)
     kraft = v.kraft + (Fraction(1, 64) if MUTATE[0] else 0)
     script = DS.code_script(v.words, v.d, v.unique, v.prefix_free, kraft,
                             v.ambiguous, v.prefix_code)
     layers = "; ".join(f"S{i + 1} = {{{', '.join(L)}}}"
                        for i, L in enumerate(v.layers))
     if not v.unique:
-        s, p1, p2 = v.ambiguous
         return Reading(
-            frame, False,
-            f"not uniquely decodable: {s} = {'.'.join(p1)} = "
-            f"{'.'.join(p2)}; Kraft sum {v.kraft}" +
-            (" > 1, as McMillan's theorem requires of any code that is not"
-             if v.kraft > 1 else ""),
+            frame, False, str(got["answer"]),
             col1, f"Sardinas-Patterson dangling suffixes: {layers or 'none'}"
                   f"; a codeword dangles", script, code="NOT_UD",
             backing=backing)
-    kind = "a prefix code" if v.prefix_free else \
-        "uniquely decodable but not prefix-free"
     return Reading(
-        frame, True,
-        f"uniquely decodable ({kind}); Kraft sum over {v.d} symbols = "
-        f"{v.kraft} <= 1; a prefix code with the same lengths: "
-        f"{', '.join(v.prefix_code)}",
+        frame, True, str(got["answer"]),
         col1, f"Sardinas-Patterson dangling suffixes: {layers or 'none'}; no "
               f"codeword dangles. The prefix code is the canonical one "
               f"(Kraft's construction)", script, backing=backing)

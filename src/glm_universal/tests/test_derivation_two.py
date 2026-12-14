@@ -133,6 +133,67 @@ class TestOperations(unittest.TestCase):
         self.assertEqual(f.output_order, [0, 4, 2, 6, 1, 5, 3, 7])
 
 
+class TestTheUniqueFrameReadsThroughTheLaw(unittest.TestCase):
+    """`BUILD_ORDER.md` #4, Phase 280: one reader for the code frame.
+
+    Declared before the frame was rewired: every declared code of the program
+    reads through the typed planner's law with the program's own verdict -- 8
+    of 8, 0 wrong; the frame's phrasing gives exactly the law's answer; a
+    patched planner reader is what answers, which shows the frame has no reader
+    of its own; the refused `NOT_UD` code stays; and an alphabet smaller than
+    the words use is refused by the law.
+    """
+
+    def test_every_declared_code_of_the_program_answers_in_the_law(self):
+        from glm_universal.reasoning import derivation_planner as dp
+        for cid, q, ud, pf, kraft, amb in C.CODES:
+            got = dp.ask_unique_decodability(q)
+            self.assertTrue(got["ok"], cid)
+            v = got["verdict"]
+            self.assertEqual((v.unique, v.prefix_free, v.kraft),
+                             (ud, pf, Fraction(kraft)), cid)
+            self.assertEqual(amb is None, v.ambiguous is None, cid)
+            if amb is not None:
+                self.assertEqual(v.ambiguous[0], amb, cid)
+
+    def test_the_frames_phrasing_is_the_planners_answer(self):
+        from glm_universal.reasoning import derivation_planner as dp
+        question = C.CODES[0][1]
+        rd = DF.read_operation(question)
+        got = dp.ask_unique_decodability(question)
+        self.assertTrue(rd.answered)
+        self.assertEqual(rd.value, got["answer"])
+        self.assertTrue(rd.value.startswith("uniquely decodable (a prefix "
+                                            "code)"))
+
+    def test_the_frame_has_no_reader_of_its_own(self):
+        from unittest import mock
+        from glm_universal.reasoning import derivation_planner as dp
+
+        def fake(text):
+            return {"ok": True, "answer": "uniquely decodable (patched)",
+                    "value": "1", "plan": [], "law": "unique decodability",
+                    "precondition": None, "witness": "",
+                    "verdict": CT.decide_words(["0"])}
+
+        with mock.patch.object(dp, "ask_unique_decodability", fake):
+            rd = DF.read_operation("decide unique decodability: 0")
+        self.assertTrue(rd.answered)
+        self.assertEqual(rd.value, "uniquely decodable (patched)")
+
+    def test_the_not_ud_refusal_keeps_the_frames_declared_code(self):
+        rd = DF.read_operation("decide unique decodability: 0, 01, 10")
+        self.assertFalse(rd.answered)
+        self.assertEqual(rd.code, "NOT_UD")
+        self.assertIn("010", rd.value)
+
+    def test_an_alphabet_smaller_than_the_words_use_is_the_laws_refusal(self):
+        rd = DF.read_operation("decide unique decodability: 0, 10 over 1 "
+                               "symbols")
+        self.assertFalse(rd.answered)
+        self.assertIn("1 declared", rd.value)
+
+
 class TestReadings(unittest.TestCase):
 
     def test_scripts_verify_and_mutants_fail(self):

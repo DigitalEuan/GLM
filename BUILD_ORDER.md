@@ -7,7 +7,10 @@ Items are ordered by **leverage on the aim**, not by size: a cheap derivation th
 existing facts outranks a large new register. Companion to directive D24.*
 
 **Created 14 December 2026. Last altered 14 December 2026** (item #4 is taken
-one step: the typed planner holds a geometry law -- the exact squared distance
+three steps today: the `decide unique decodability` program of
+`runtime/derivation_two_frames` is now a law of the typed planner, and the frame
+reads its own phrasing through it -- one reader, one refusal model.  Before
+that: the typed planner holds a geometry law -- the exact squared distance
 between two rational points in any number of dimensions -- with its benchmark
 declared before it was measured, and the dashboard's `--eval` reads a stored
 report instead of launching 402 fresh interpreters; Phase 276.  Before that,
@@ -227,7 +230,29 @@ derives. Extend the exact-arithmetic `dynamics` cases into reusable templates.
 **Gate.** Each new derivation class passes its own pre-registered benchmark (≥90% exact,
 0 confident-wrong); each Lean-backed derive builds clean, 0 `sorry`.
 
-**Where it stands (14 December 2026, Phase 279).** The frame and the graph now
+**Where it stands (14 December 2026, Phase 280).** The other half of the code
+program is in the graph, and the frame reads through it.  `decide unique
+decodability: 0, 10, 110, 111 [over 3 symbols]` -- the second instruction of
+`runtime/derivation_two_frames` -- is now the typed planner's **unique
+decodability** law: the codewords are declared (`word 1=0 codeword; …`), and
+`reasoning.coding_theory.decide_words` decides them by Sardinas-Patterson and
+bounds them by Kraft's sum.  `decide_code` calls the same function, so the frame
+and the declared path decide a code by one definition (D21), and the frame
+(`code_reading`) now parses nothing: it calls `ask_unique_decodability`, prints
+the law's answer, and rebuilds its column-3 script from the verdict the law
+returns.  A code that is not uniquely decodable is an answer that names the
+string with two parsings, not a refusal, and the frame's `NOT_UD` code is kept.
+Its benchmark was declared in `tests/derivation_two` and
+`tests/test_derivation_planner.py` before it was measured (D13): **the program's
+own eight declared codes give its own verdict through the law -- unique or not,
+prefix-free or not, the Kraft sum, the ambiguous string -- 8 of 8 and 0 wrong;
+six controls are refused at their own precondition; and the verdict equals the
+program's `decide_words`.**  Seen: `code_marks` **11 of 11** and `refusal_marks`
+**14 of 14** still hold, and 81 tests pass in the two derivation files.
+`derived` is still 2 of 6 and reach still 19 of 20, so by the metric this is a
+**cleanup round**, and it says so.
+
+**Where it stood (14 December 2026, Phase 279).** The frame and the graph now
 share one reader.  The prefix-code operation of `runtime/derivation_two_frames`
 reads its own phrasing -- `construct prefix code with lengths 1, 2, 3, 3 [over 3
 symbols]` -- through `reasoning.derivation_planner.ask_prefix_code`: the

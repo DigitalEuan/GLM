@@ -22,6 +22,11 @@ No float is built anywhere: premises are read as :class:`fractions.Fraction`,
 the arithmetic is Fraction arithmetic, and the answer is rendered by
 :func:`exact_forms.decimal` or as a fraction (D7, D21).
 
+*Last altered 14 December 2026 (Phase 280, `BUILD_ORDER.md` #4: the
+``decide unique decodability`` program of ``runtime/derivation_two_frames`` is a
+law here too -- :func:`ask_unique_decodability` reads the frame's own phrasing
+and runs :func:`plan_task`, so the frame keeps no reader of its own).*
+
 *Last altered 14 December 2026 (Phase 279, `BUILD_ORDER.md` #4: the frame of
 ``runtime/derivation_two_frames`` now reads its own phrasing through
 :func:`ask_prefix_code`, so the frame and the declared path share one reader and
@@ -61,7 +66,8 @@ from dataclasses import dataclass
 from fractions import Fraction
 from typing import Dict, List, Optional, Sequence, Tuple
 
-from .coding_theory import CodingError, canonical_prefix_code, kraft_sum
+from .coding_theory import (CodingError, canonical_prefix_code, decide_words,
+                            kraft_sum, parse_code)
 from .derivation_tasks import KINDS, PER_KIND, TASKS, Task
 from .exact_forms import decimal
 from .physics_laws import LAWS as PHYSICS_LAWS, LawRefusal
@@ -78,6 +84,9 @@ __all__ = [
     "PREFIX_CODE_ASK",
     "prefix_code_task",
     "ask_prefix_code",
+    "UD_ASK",
+    "ud_task",
+    "ask_unique_decodability",
     "declared_report",
     "plan_task",
     "run_all",
@@ -89,9 +98,10 @@ __all__ = [
 #: The four preconditions, in the order they are checked.
 PRECONDITIONS: Tuple[str, ...] = ("law", "data", "unit", "unknowns")
 
-#: The two units whose value is written as itself rather than as a number:
-#: a compound's formula and a single element's symbol, in the key's own words.
-SYMBOL_UNITS: Tuple[str, ...] = ("formula", "element")
+#: The units whose value is written as itself rather than as a number: a
+#: compound's formula and a single element's symbol, in the key's own words, and
+#: a codeword of a code (14 December 2026, the ``unique decodability`` law).
+SYMBOL_UNITS: Tuple[str, ...] = ("formula", "element", "codeword")
 
 #: The steps a declared derivation runs: the four checks in their declared
 #: order, then the value.  A declared task carries no hand-written step list,
@@ -148,6 +158,14 @@ LAWS: Dict[str, Law] = {
         "prefix code",
         "Kraft sum = sum of d^-length over the code, and it is at most 1",
         ("a code length", "an alphabet size")),
+    #  The other half of the same program (Phase 280): unique decodability,
+    #  decided by Sardinas-Patterson and bound by McMillan, read here from the
+    #  codewords themselves.
+    "unique decodability": Law(
+        "unique decodability",
+        "a code is uniquely decodable when no codeword is ever a dangling "
+        "suffix, and then its Kraft sum is at most 1",
+        ("a codeword", "an alphabet size")),
 }
 
 #: The element names the fraction law knows, as symbols.
@@ -195,6 +213,8 @@ def _asked_law(question: str) -> Optional[str]:
         text = text.split("using the law", 1)[0]
     if "squared distance" in text:
         return "squared distance"
+    if "uniquely decodable" in text:
+        return "unique decodability"
     if "prefix code" in text:
         return "prefix code"
     if "molar mass" in text:
@@ -365,6 +385,26 @@ def _code_lengths(by_name: Dict[str, Tuple[str, str, str, str]]
             None if alphabet is None else _value(alphabet[1]))
 
 
+def _code_words(by_name: Dict[str, Tuple[str, str, str, str]]
+                ) -> Tuple[List[Tuple[int, str, str]], Optional[str]]:
+    """The declared codewords in order, and the declared alphabet size.
+
+    A word is named ``word 1``, ``word 2`` and so on: the number names its
+    place in the code, so the words are read in that order and never in the
+    order the caller happened to write them.  The alphabet size is optional;
+    when it is absent the law takes the size the words use.
+    """
+    words: List[Tuple[int, str, str]] = []
+    for name, (_copy, value, unit, _source) in by_name.items():
+        if not name.startswith("word "):
+            continue
+        label = name[len("word "):]
+        if label.isdigit():
+            words.append((int(label), value, unit))
+    alphabet = by_name.get("alphabet")
+    return sorted(words), None if alphabet is None else alphabet[1]
+
+
 def _bracketed_point(body: str) -> List[Fraction]:
     """A bracketed group as exact coordinates; empty when it is not one."""
     try:
@@ -496,6 +536,11 @@ def plan_task(task: Task) -> Dict[str, object]:
         if alphabet is None:
             return _refusal("law", f"refused: {law.says} needs an alphabet "
                             "size, and none is declared", law.says, plan)
+    if asked == "unique decodability":
+        words, _alphabet = _code_words(by_name)
+        if not words:
+            return _refusal("law", f"refused: {law.says} needs at least one "
+                            "codeword, and none is declared", law.says, plan)
 
     #  -- 2. the data ------------------------------------------------------
     for name, value, unit, _source in premises:
@@ -524,6 +569,8 @@ def plan_task(task: Task) -> Dict[str, object]:
     #  -- the plan runs ----------------------------------------------------
     if asked == "prefix code":
         return _prefix_code(by_name, plan)
+    if asked == "unique decodability":
+        return _unique_decodability(by_name, plan)
     try:
         computed = _compute(asked, by_name, task.question)
     except LawRefusal as refusal:              # a law whose divisor is 0
@@ -615,6 +662,15 @@ def _unit_check(asked: str,
             if unit not in ("-", "?"):
                 return unit, (f"a code length and an alphabet size are counts "
                               f"in no unit, and {unit} is not a count")
+    if asked == "unique decodability":
+        words, _alphabet = _code_words(by_name)
+        units = [unit for _axis, _value, unit in words]
+        if "alphabet" in by_name:
+            units.append(unit_of("alphabet"))
+        for unit in units:
+            if unit not in ("codeword", "-", "?"):
+                return unit, (f"a codeword is written as itself, in the unit "
+                              f"codeword, and {unit} is not one")
     return None
 
 
@@ -650,9 +706,55 @@ def _prefix_code(by_name: Dict[str, Tuple[str, str, str, str]],
                    f"{render(kraft)} <= 1)", render(kraft), plan, "prefix code")
 
 
+def _unique_decodability(by_name: Dict[str, Tuple[str, str, str, str]],
+                        plan: Sequence[str]) -> Dict[str, object]:
+    """Whether the code is uniquely decodable, and its Kraft sum, by the program.
+
+    :func:`reasoning.coding_theory.decide_words` decides the code -- the same
+    function :func:`~reasoning.coding_theory.decide_code` calls -- so the typed
+    planner and the frame of ``runtime/derivation_two_frames`` decide a code by
+    one definition (D21).  A code that is not uniquely decodable is an answer,
+    not a refusal: the law says so and names the string with two parsings, as
+    the frame does.  An alphabet smaller than the symbols the words use is
+    refused at the law, in the program's own words.
+    """
+    words, alphabet = _code_words(by_name)
+    values = [value for _axis, value, _unit in words]
+    declared: Optional[int] = None
+    if alphabet is not None:
+        got = _value(alphabet)
+        if got is None or got.denominator != 1:
+            return _refusal("law", "refused: an alphabet size is a whole "
+                            "number", "not a whole number", plan)
+        declared = int(got)
+    try:
+        verdict = decide_words(values, declared)
+    except CodingError as refusal:
+        return _refusal("law", f"refused: {refusal.why}", refusal.code, plan)
+    kraft = verdict.kraft
+    if not verdict.unique:
+        s, first, second = verdict.ambiguous            # type: ignore[misc]
+        return _answer(
+            f"not uniquely decodable: {s} = {'.'.join(first)} = "
+            f"{'.'.join(second)}; Kraft sum {render(kraft)}" +
+            (" > 1, as McMillan's theorem requires of any code that is not"
+             if kraft > 1 else ""),
+            render(kraft), plan, "unique decodability")
+    kind = "a prefix code" if verdict.prefix_free else \
+        "uniquely decodable but not prefix-free"
+    return _answer(
+        f"uniquely decodable ({kind}); Kraft sum over {verdict.d} symbols = "
+        f"{render(kraft)} <= 1; a prefix code with the same lengths: "
+        f"{', '.join(verdict.prefix_code or [])}",
+        render(kraft), plan, "unique decodability")
+
+
 #: The instruction the frame of ``runtime/derivation_two_frames`` reads, kept
 #: here beside the law it reaches so the two words cannot drift apart.
 PREFIX_CODE_ASK = "construct prefix code with lengths "
+
+#: The frame's code instruction, kept beside the law it reaches, as above.
+UD_ASK = "decide unique decodability:"
 
 
 def prefix_code_task(text: str) -> Optional[Task]:
@@ -712,6 +814,65 @@ def ask_prefix_code(text: str) -> Optional[Dict[str, object]]:
             and alphabet is not None and alphabet.denominator == 1:
         got["lengths"] = [int(v) for v in values if v is not None]
         got["alphabet"] = int(alphabet)
+    return got
+
+
+def ud_task(text: str) -> Optional[Task]:
+    """The frame's code instruction read as this planner's task, or ``None``.
+
+    *decide unique decodability: 0, 10, 110, 111 [over 3 symbols]* becomes
+    ``word 1=0 codeword; ...; alphabet=2 - at is this code uniquely decodable?``.
+    The words and the optional alphabet size are read by the program's own
+    :func:`reasoning.coding_theory.parse_code`, so the frame's reader and the
+    declared path agree on what a code is (D21).
+
+    Raises :class:`CodingError` when the program's reader refuses the words, and
+    :class:`ValueError` when a word cannot be declared, so the caller shows one
+    refusal and parses nothing again.
+    """
+    low = text.lower()
+    start = low.find(UD_ASK)
+    if start < 0:
+        return None
+    words, declared = parse_code(text[start + len(UD_ASK):])
+    premises = "; ".join(f"word {axis}={word} codeword"
+                         for axis, word in enumerate(words, start=1))
+    if declared is not None:
+        premises += f"; alphabet={declared} -"
+    return parse_declared(f"{premises} at is this code uniquely decodable?")
+
+
+def ask_unique_decodability(text: str) -> Optional[Dict[str, object]]:
+    """The frame's code instruction, decided by this planner's law.
+
+    One reader and one refusal model for both the frame of
+    ``runtime/derivation_two_frames`` and the declared path: the words are
+    written as a declaration and run through :func:`plan_task`, so a codeword
+    whose unit is not the unit ``codeword``, a hole, an unknown and an alphabet
+    smaller than the words use are all refused at their own precondition.
+
+    ``None`` when the text is not this instruction.  The program's verdict
+    (:class:`reasoning.coding_theory.CodeVerdict`) comes back on ``"verdict"``,
+    so a caller that must rebuild the column-3 script parses nothing itself.
+    """
+    try:
+        task = ud_task(text)
+    except CodingError as refusal:
+        return _refusal("law", f"refused: {refusal.why}", refusal.code,
+                        DECLARED_PLAN)
+    except ValueError as error:
+        return _refusal("declaration", f"refused: {error}", "", DECLARED_PLAN)
+    if task is None:
+        return None
+    got = dict(plan_task(task))
+    if got["ok"]:
+        words, alphabet = _code_words(_premises_by_name(task.premises))
+        values = [value for _axis, value, _unit in words]
+        declared = None
+        if alphabet is not None:
+            raw = _value(alphabet)
+            declared = None if raw is None or raw.denominator != 1 else int(raw)
+        got["verdict"] = decide_words(values, declared)
     return got
 
 

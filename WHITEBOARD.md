@@ -1,5 +1,57 @@
 # Whiteboard — the round in progress
 
+## No round in flight — the code frame reads through the law too (14 December 2026, Phase 280) — **a cleanup round by the metric**
+
+**The line.** Move `BUILD_ORDER.md` #4's next `runtime/derivation_*` operation
+into the typed planner through the same one-reader pattern as the prefix code,
+and declare its benchmark before measuring it.
+
+**One reader.** The second code instruction of `runtime/derivation_two_frames`
+-- `decide unique decodability: 0, 10, 110, 111 [over 3 symbols]` -- is now the
+planner's **unique decodability** law.  `reasoning.derivation_planner
+.ask_unique_decodability` writes the words as a declaration (`word 1=0 codeword;
+…`) and runs `plan_task`; `reasoning.coding_theory.decide_words` decides the
+verdict, and `decide_code` calls the same function, so the frame and the
+declared path decide a code by one definition (D21).  The frame
+(`code_reading`) parses nothing: it prints the law's answer and rebuilds its
+column-3 script from the verdict that comes back.
+
+| question | verdict |
+|---|---|
+| decide unique decodability: 0, 10, 110, 111 | uniquely decodable (a prefix code); Kraft sum over 2 symbols = 1 <= 1; a prefix code with the same lengths: 0, 10, 110, 111 |
+| decide unique decodability: 0, 01, 011 | uniquely decodable (uniquely decodable but not prefix-free); Kraft sum over 2 symbols = 0.875 <= 1; a prefix code with the same lengths: 0, 10, 110 |
+| decide unique decodability: 0, 01, 10 | refused `NOT_UD`: not uniquely decodable: 010 = 01.0 = 0.10; Kraft sum 1 |
+| decide unique decodability: 0, 10 over 1 symbols | refused: 2 symbols used, 1 declared |
+
+A code that is not uniquely decodable is an answer, not a refusal: the law says
+so and names the string with two parsings, as the frame did.  The last row is
+new behaviour: an alphabet smaller than the words use is refused by the law, in
+the program's own words.
+
+**The gate, written before the law was measured** (D13),
+`tests/test_derivation_two.py::TestTheUniqueFrameReadsThroughTheLaw` and
+`tests/test_derivation_planner.py::TestTheUniqueDecodabilityLaw`: the program's
+own eight declared codes give its own verdict through the law -- unique or not,
+prefix-free or not, the Kraft sum, the ambiguous string -- **8 of 8, 0 wrong**;
+six controls are refused at their own precondition; the verdict equals the
+program's `decide_words`; the frame's phrasing gives exactly the law's answer; a
+patched `ask_unique_decodability` is what answers, which shows the frame has no
+reader of its own; and the declared `NOT_UD` code stays.  Seen: **81 passed** in
+the two files.  `code_marks` **11 of 11**, `refusal_marks` **14 of 14**.
+
+**What did not move.** `derived` is still 2 of 6 and reach still 19 of 20, so by
+the metric this is a **cleanup round**, and it says so.
+
+**Not run.** No corpus check, cache census, pinned take or sign-off gate: they
+are held (`AGENTS.md` §0).  Lean is not installed.  No scored set was re-taken.
+`tools dates` is sound (1 985 stamps in 960 of 2 049 files).
+
+**Next.** #4's remaining work: the rest of `runtime/derivation_*` in the same
+graph (max-entropy, the FFT, the eigenvalue problem), the layer-escalation
+instrument, and the Lean-backed certificates.
+
+---
+
 ## No round in flight — one reader for the prefix code (14 December 2026, Phase 279) — **a cleanup round by the metric**
 
 **The line.** The prefix-code program is a law of the typed planner, but the
