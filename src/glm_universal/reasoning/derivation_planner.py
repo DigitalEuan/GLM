@@ -25,7 +25,10 @@ the arithmetic is Fraction arithmetic, and the answer is rendered by
 *Last altered 14 December 2026 (Phase 280, `BUILD_ORDER.md` #4: the
 ``decide unique decodability`` program of ``runtime/derivation_two_frames`` is a
 law here too -- :func:`ask_unique_decodability` reads the frame's own phrasing
-and runs :func:`plan_task`, so the frame keeps no reader of its own).*
+and runs :func:`plan_task`, so the frame keeps no reader of its own.  The two
+coding laws write the Kraft sum by :func:`ratio`, the exact ratio ``7/8`` the
+program and its study compare with 1, so no code answer is written as a
+decimal).*
 
 *Last altered 14 December 2026 (Phase 279, `BUILD_ORDER.md` #4: the frame of
 ``runtime/derivation_two_frames`` now reads its own phrasing through
@@ -78,6 +81,7 @@ __all__ = [
     "LAWS",
     "DECLARED_PLAN",
     "SYMBOL_UNITS",
+    "ratio",
     "parse_declared",
     "plan_declared",
     "ask_geometry",
@@ -198,6 +202,22 @@ def render(value: Fraction) -> str:
         if "." in text:
             text = text.rstrip("0").rstrip(".")
         return text
+    return f"{value.numerator}/{value.denominator}"
+
+
+def ratio(value: Fraction) -> str:
+    """A rational as the exact ratio the coding programs write: ``7/8``.
+
+    The Kraft sum is a sum of powers of ``1/d`` and every reader of it -- the
+    program ``reasoning.coding_theory``, its study and ``code_marks`` -- compares
+    it with 1 as a ratio, so the two coding laws write it this way rather than as
+    the shortest decimal :func:`render` gives (14 December 2026: a correction of
+    Phases 278 and 280, which printed ``3/4`` as ``0.75``).  The value behind the
+    text is one :class:`~fractions.Fraction`, and nothing here builds a float
+    (D7).
+    """
+    if value.denominator == 1:
+        return str(value.numerator)
     return f"{value.numerator}/{value.denominator}"
 
 
@@ -703,7 +723,7 @@ def _prefix_code(by_name: Dict[str, Tuple[str, str, str, str]],
         return _refusal("law", f"refused: {refusal.why}", refusal.code, plan)
     kraft = kraft_sum(counts, base)
     return _answer(f"prefix code {', '.join(code)} (Kraft sum "
-                   f"{render(kraft)} <= 1)", render(kraft), plan, "prefix code")
+                   f"{ratio(kraft)} <= 1)", ratio(kraft), plan, "prefix code")
 
 
 def _unique_decodability(by_name: Dict[str, Tuple[str, str, str, str]],
@@ -736,17 +756,17 @@ def _unique_decodability(by_name: Dict[str, Tuple[str, str, str, str]],
         s, first, second = verdict.ambiguous            # type: ignore[misc]
         return _answer(
             f"not uniquely decodable: {s} = {'.'.join(first)} = "
-            f"{'.'.join(second)}; Kraft sum {render(kraft)}" +
+            f"{'.'.join(second)}; Kraft sum {ratio(kraft)}" +
             (" > 1, as McMillan's theorem requires of any code that is not"
              if kraft > 1 else ""),
-            render(kraft), plan, "unique decodability")
+            ratio(kraft), plan, "unique decodability")
     kind = "a prefix code" if verdict.prefix_free else \
         "uniquely decodable but not prefix-free"
     return _answer(
         f"uniquely decodable ({kind}); Kraft sum over {verdict.d} symbols = "
-        f"{render(kraft)} <= 1; a prefix code with the same lengths: "
+        f"{ratio(kraft)} <= 1; a prefix code with the same lengths: "
         f"{', '.join(verdict.prefix_code or [])}",
-        render(kraft), plan, "unique decodability")
+        ratio(kraft), plan, "unique decodability")
 
 
 #: The instruction the frame of ``runtime/derivation_two_frames`` reads, kept

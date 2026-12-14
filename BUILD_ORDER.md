@@ -242,6 +242,11 @@ and the declared path decide a code by one definition (D21), and the frame
 the law's answer, and rebuilds its column-3 script from the verdict the law
 returns.  A code that is not uniquely decodable is an answer that names the
 string with two parsings, not a refusal, and the frame's `NOT_UD` code is kept.
+The Kraft sum of both coding laws is written as the exact ratio the program and
+its study compare with 1 -- `7/8`, `3/4`, `3/2` -- by `derivation_planner.ratio`.
+An earlier version of the two rounds printed it with the planner's shortest
+decimal (`0.875`, `0.75`); that was exact (no float is built, D7) but it was a
+drift from the program's own form, so it is corrected here.
 Its benchmark was declared in `tests/derivation_two` and
 `tests/test_derivation_planner.py` before it was measured (D13): **the program's
 own eight declared codes give its own verdict through the law -- unique or not,

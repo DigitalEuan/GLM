@@ -299,11 +299,11 @@ class TestThePrefixCodeLaw:
         ("length 1=1 -; length 2=2 -; length 3=3 -; length 4=3 -; "
          "alphabet=2 - at what is the prefix code for these lengths?",
          "prefix code 0, 10, 110, 111 (Kraft sum 1 <= 1)", "1"),
-        #  The planner writes a rate the shortest exact way, as it does for
-        #  every law: 3/4 is 0.75 here, where the frame prints the ratio.
+        #  The Kraft sum is written as the exact ratio the program and its
+        #  study compare with 1, never as a decimal.
         ("length 1=2 -; length 2=2 -; length 3=2 -; alphabet=2 - at what is "
          "the prefix code for these lengths?",
-         "prefix code 00, 01, 10 (Kraft sum 0.75 <= 1)", "0.75"),
+         "prefix code 00, 01, 10 (Kraft sum 3/4 <= 1)", "3/4"),
         ("length 1=1 -; length 2=1 -; length 3=2 -; length 4=2 -; "
          "alphabet=3 - at what is the prefix code for these lengths?",
          "prefix code 0, 1, 20, 21 (Kraft sum 8/9 <= 1)", "8/9"),
@@ -402,13 +402,12 @@ class TestTheUniqueDecodabilityLaw:
          "word 4=111 codeword at is this code uniquely decodable?",
          "uniquely decodable (a prefix code); Kraft sum over 2 symbols = 1 "
          "<= 1; a prefix code with the same lengths: 0, 10, 110, 111", "1"),
-        #  The planner writes a rate the shortest exact way, as it does for
-        #  every law: 7/8 is 0.875 here, where the program prints the ratio.
+        #  The Kraft sum is written as the exact ratio: 7/8, never 0.875.
         ("word 1=0 codeword; word 2=01 codeword; word 3=011 codeword at is "
          "this code uniquely decodable?",
          "uniquely decodable (uniquely decodable but not prefix-free); Kraft "
-         "sum over 2 symbols = 0.875 <= 1; a prefix code with the same "
-         "lengths: 0, 10, 110", "0.875"),
+         "sum over 2 symbols = 7/8 <= 1; a prefix code with the same "
+         "lengths: 0, 10, 110", "7/8"),
         ("word 1=0 codeword; word 2=1 codeword; word 3=20 codeword; "
          "word 4=21 codeword; word 5=22 codeword; alphabet=3 - at is this "
          "code uniquely decodable?",
@@ -453,7 +452,7 @@ class TestTheUniqueDecodabilityLaw:
                                "word 5=0 codeword at is this code uniquely "
                                "decodable?")
         assert got["ok"]
-        assert "Kraft sum 1.5 > 1" in got["answer"]
+        assert "Kraft sum 3/2 > 1" in got["answer"]
 
     def test_every_control_is_refused_at_its_own_precondition(self):
         for text, precondition, word in self.CONTROLS:
@@ -477,6 +476,17 @@ class TestTheUniqueDecodabilityLaw:
         assert dp.render(verdict.kraft) == "1"
         assert dp.ask_unique_decodability("what is the weather in "
                                           "Lisbon") is None
+
+    def test_the_kraft_sum_is_written_as_a_ratio(self):
+        """D7 keeps the value exact; the text is the ratio the program uses."""
+        got = dp.plan_declared("word 1=0 codeword; word 2=01 codeword; "
+                               "word 3=011 codeword at is this code uniquely "
+                               "decodable?")
+        assert got["value"] == "7/8"
+        assert "Kraft sum over 2 symbols = 7/8 <= 1" in got["answer"]
+        assert dp.ratio(Fraction(7, 8)) == "7/8"
+        assert dp.ratio(Fraction(4)) == "4"
+        assert dp.ratio(Fraction(3, 2)) == "3/2"
 
     def test_the_verdict_is_the_programs_own(self):
         """One definition: the planner decides a code the program decides."""

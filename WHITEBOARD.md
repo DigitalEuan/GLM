@@ -19,7 +19,7 @@ column-3 script from the verdict that comes back.
 | question | verdict |
 |---|---|
 | decide unique decodability: 0, 10, 110, 111 | uniquely decodable (a prefix code); Kraft sum over 2 symbols = 1 <= 1; a prefix code with the same lengths: 0, 10, 110, 111 |
-| decide unique decodability: 0, 01, 011 | uniquely decodable (uniquely decodable but not prefix-free); Kraft sum over 2 symbols = 0.875 <= 1; a prefix code with the same lengths: 0, 10, 110 |
+| decide unique decodability: 0, 01, 011 | uniquely decodable (uniquely decodable but not prefix-free); Kraft sum over 2 symbols = 7/8 <= 1; a prefix code with the same lengths: 0, 10, 110 |
 | decide unique decodability: 0, 01, 10 | refused `NOT_UD`: not uniquely decodable: 010 = 01.0 = 0.10; Kraft sum 1 |
 | decide unique decodability: 0, 10 over 1 symbols | refused: 2 symbols used, 1 declared |
 
@@ -27,6 +27,14 @@ A code that is not uniquely decodable is an answer, not a refusal: the law says
 so and names the string with two parsings, as the frame did.  The last row is
 new behaviour: an alphabet smaller than the words use is refused by the law, in
 the program's own words.
+
+**A correction, same day.** The first version of this round printed the Kraft
+sum with the planner's shortest decimal (`0.875`, as Phase 278 printed `0.75` for
+the prefix code).  The check: D7 bans a float, not a decimal written from an
+exact rational, so nothing was inexact -- but the program, its study and
+`code_marks` compare the Kraft sum with 1 as a ratio, and the frame's own
+answers had said `7/8` and `3/2`.  Both coding laws now write it by
+`derivation_planner.ratio`, the exact ratio, so no code answer is a decimal.
 
 **The gate, written before the law was measured** (D13),
 `tests/test_derivation_two.py::TestTheUniqueFrameReadsThroughTheLaw` and
@@ -132,12 +140,13 @@ frame and the graph share one definition (D21), and the program's
 | declared question | answer |
 |---|---|
 | lengths 1, 2, 3, 3 over 2 | prefix code 0, 10, 110, 111 (Kraft sum 1 <= 1) |
-| lengths 2, 2, 2 over 2 | prefix code 00, 01, 10 (Kraft sum 0.75 <= 1) |
+| lengths 2, 2, 2 over 2 | prefix code 00, 01, 10 (Kraft sum 3/4 <= 1) |
 | lengths 1, 1, 2, 2 over 3 | prefix code 0, 1, 20, 21 (Kraft sum 8/9 <= 1) |
 | lengths 1, 1, 2 over 2 | refused: the Kraft sum is 5/4 > 1 … (law) |
 
-The planner writes 3/4 as `0.75`, as it does for every law; the frame prints
-`3/4`.  Both are exact and the value behind them is one `Fraction`.
+*Corrected 14 December 2026 (Phase 280): the planner writes the Kraft sum as
+the exact ratio `3/4`, as the frame and the program do, not as `0.75`.  The
+value behind the text is one `Fraction` either way. *
 
 **The gate, written before the law was measured** (D13),
 `tests/test_derivation_planner.py::TestThePrefixCodeLaw`: the program's own
