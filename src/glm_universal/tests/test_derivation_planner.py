@@ -5,6 +5,10 @@ Created 10 December 2026 (the roadmap round, P3).  The marks are those of
 written; the answer key is ``reasoning.derivation_tasks``, which was declared
 on 9 December and is not touched here.
 
+*Last altered 14 December 2026 (Phase 276, `BUILD_ORDER.md` #4: ten
+declared squared-distance derivations and five controls, with the gate
+written down before the law was measured).*
+
 *Last altered 11 December 2026 (I3's control: one test that
 ``control_report`` asks all thirty questions through the router and counts
 what comes back).*
@@ -85,6 +89,91 @@ class TestTheRefusals:
         got = _run("L6")
         assert got["precondition"] == "law"
         assert got["witness"] == "the mass fraction law"
+
+
+class TestTheGeometryLaw:
+    """`BUILD_ORDER.md` #4's first derivation class, declared before the code.
+
+    A squared distance is not a row in any column: the exact substrate
+    composes it from any number of rational coordinates.  The gate is at
+    least 9 of these 10 derivations exact, 0 confident-wrong, and every
+    control refused at its own precondition.
+    """
+
+    DERIVATIONS = (
+        ("coordinate a1=0 m; coordinate a2=3 m; coordinate b1=4 m; "
+         "coordinate b2=0 m at what is the squared distance from a to b?",
+         "25 m^2"),
+        ("coordinate a1=5 m; coordinate b1=2 m at what is the squared "
+         "distance from a to b?", "9 m^2"),
+        ("coordinate a1=1 m; coordinate a2=2 m; coordinate a3=2 m; "
+         "coordinate b1=0 m; coordinate b2=0 m; coordinate b3=0 m at what "
+         "is the squared distance from a to b?", "9 m^2"),
+        ("coordinate a1=0 m; coordinate a2=0 m; coordinate b1=1/2 m; "
+         "coordinate b2=0 m at what is the squared distance from a to b?",
+         "0.25 m^2"),
+        ("coordinate a1=1 m; coordinate a2=0 m; coordinate a3=0 m; "
+         "coordinate a4=1 m; coordinate b1=0 m; coordinate b2=0 m; "
+         "coordinate b3=0 m; coordinate b4=0 m at what is the squared "
+         "distance from a to b?", "2 m^2"),
+        ("coordinate a1=1 m; coordinate a2=1 m; coordinate a3=1 m; "
+         "coordinate a4=1 m; coordinate a5=1 m; coordinate b1=0 m; "
+         "coordinate b2=0 m; coordinate b3=0 m; coordinate b4=0 m; "
+         "coordinate b5=0 m at what is the squared distance from a to b?",
+         "5 m^2"),
+        ("coordinate a1=7 m; coordinate a2=-2 m; coordinate b1=7 m; "
+         "coordinate b2=-2 m at what is the squared distance from a to b?",
+         "0 m^2"),
+        ("coordinate a1=1/3 m; coordinate a2=0 m; coordinate b1=0 m; "
+         "coordinate b2=0 m at what is the squared distance from a to b?",
+         "1/9 m^2"),
+        ("coordinate a1=1 -; coordinate a2=2 -; coordinate b1=4 -; "
+         "coordinate b2=6 - at what is the squared distance from a to b?",
+         "25"),
+        ("coordinate a1=1000 m; coordinate a2=2000 m; coordinate b1=0 m; "
+         "coordinate b2=0 m at what is the squared distance from a to b?",
+         "5000000 m^2"),
+    )
+
+    CONTROLS = (
+        ("coordinate a1=0 m; coordinate a2=hole m; coordinate b1=4 m; "
+         "coordinate b2=0 m at what is the squared distance from a to b?",
+         "data"),
+        ("coordinate a1=0 m; coordinate a2=3 m; coordinate b1=400 cm; "
+         "coordinate b2=0 m at what is the squared distance from a to b?",
+         "unit"),
+        ("coordinate a1=? m; coordinate a2=3 m; coordinate b1=4 m; "
+         "coordinate b2=0 m at what is the squared distance from a to b?",
+         "unknowns"),
+        ("coordinate a1=0 m; coordinate a2=3 m; coordinate b1=4 m at what "
+         "is the squared distance from a to b?", "law"),
+        ("coordinate a1=0 m; coordinate a2=3 m; coordinate b1=4 m; "
+         "coordinate b2=0 m at what is the squared distance from a to b "
+         "using the law speed = distance / time?", "law"),
+    )
+
+    def test_ten_declarations_are_exact_and_none_is_wrong(self):
+        exact = wrong = 0
+        for text, answer in self.DERIVATIONS:
+            got = dp.plan_declared(text)
+            if got["ok"] and got["answer"] == answer:
+                exact += 1
+            elif got["ok"]:
+                wrong += 1
+        assert exact == 10
+        assert wrong == 0
+
+    def test_every_control_is_refused_at_its_own_precondition(self):
+        for text, precondition in self.CONTROLS:
+            got = dp.plan_declared(text)
+            assert not got["ok"], text
+            assert got["precondition"] == precondition, text
+
+    def test_the_answer_carries_the_law_and_the_declared_plan(self):
+        got = dp.plan_declared(self.DERIVATIONS[0][0])
+        assert got["law"] == "squared distance"
+        assert got["value"] == "25"
+        assert got["plan"] == list(dp.DECLARED_PLAN)
 
 
 class TestTheRendering:

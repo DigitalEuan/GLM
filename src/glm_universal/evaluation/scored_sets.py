@@ -83,6 +83,12 @@ it recalled one, and ``no plan`` when the grammar, a frame or a tool answered
 without a typed plan.  Recall is the last three added together.  Reach alone
 is never read as derivation: the split is printed for every set.
 
+*Last altered 14 December 2026 (Phase 276: a report can be stored where
+``derive_dashboard --eval`` reads it, so a dashboard read launches no fresh
+interpreter; the refused-reason tally counts rows by position, never by
+comparing one row's value with another's; and every report says the day it
+was taken).*
+
 *Last altered 14 December 2026 (the contract set's fragments are lowercased,
 because the harness matches them case-insensitively and an upper-case
 fragment scored a right answer wrong; and a corpus case runs alone, because
@@ -101,7 +107,9 @@ import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
+from datetime import date
 from fractions import Fraction
+from pathlib import Path
 from typing import Dict, List, Mapping, Optional, Sequence, Tuple
 
 from ..reasoning.exact_forms import decimal
@@ -111,7 +119,8 @@ from .heldout import score_answer
 __all__ = [
     "CONTRACT", "HELD_OUT", "ADVERSARIAL", "SET_ORDER", "SHARE_PLACES",
     "CAUSE_WORDS", "EXPECTED_CAUSE", "ScoredItem", "set_items", "score",
-    "ask_once", "run_set", "scored_report", "render", "main",
+    "ask_once", "run_set", "scored_report", "render", "stored_path", "save",
+    "load", "main",
 ]
 
 #: The three sets, in the order a report reads them.
@@ -438,14 +447,20 @@ def _tally(name: str, rows: Sequence[Mapping[str, object]]) -> Dict[str, object]
                 for v in ("correct", "wrong", "refused", "correct-refusal")}
     total = len(rows)
     answerable = sum(1 for r in rows if r["expect"] is not None)
-    refusals = [r for r in rows if r["verdict"] == "correct-refusal"]
-
-    nominal = [r for r in refusals if r["cause"]]
-    calibrated = [r for r in nominal
-                  if any(word in str(r["text"]).lower()
-                         for word in CAUSE_WORDS.get(str(r["cause"]), ()))]
-    named = [r for r in refusals
-             if any(word in str(r["text"]).lower() for word in _ANY_CAUSE)]
+    #  Counted by position, never by comparing one row's value with another's:
+    #  two rows can hold the same text, and a value comparison would let one
+    #  stand for the other.
+    refusals = [i for i, r in enumerate(rows)
+                if r["verdict"] == "correct-refusal"]
+    nominal = [i for i in refusals if rows[i]["cause"]]
+    calibrated = [i for i in nominal
+                  if any(word in str(rows[i]["text"]).lower()
+                         for word in CAUSE_WORDS.get(
+                             str(rows[i]["cause"]), ()))]
+    named = [i for i in refusals
+             if any(word in str(rows[i]["text"]).lower()
+                    for word in _ANY_CAUSE)]
+    kept = set(calibrated)
 
     groups: Dict[str, List[str]] = {}
     for row in rows:
@@ -484,12 +499,49 @@ def _tally(name: str, rows: Sequence[Mapping[str, object]]) -> Dict[str, object]
                        for r in rows
                        if r["verdict"] in ("wrong", "refused")
                        or r["error"]],
-        "uncalibrated": [{"key": r["key"], "cause": r["cause"],
-                          "text": r["text"]} for r in nominal
-                         if r not in calibrated],
+        "uncalibrated": [{"key": rows[i]["key"], "cause": rows[i]["cause"],
+                          "text": rows[i]["text"]} for i in nominal
+                         if i not in kept],
         "surfaces": {s: sum(1 for r in rows if r["surface"] == s)
                      for s in sorted({str(r["surface"]) for r in rows})},
     }
+
+
+def stored_path() -> Path:
+    """Where the report `--eval` reads is stored, declared once (D21)."""
+    from ..constants import SCORED_SETS_REPORT
+    return SCORED_SETS_REPORT
+
+
+def save(got: Mapping[str, object], path: Optional[Path] = None) -> Path:
+    """Write a taken report where the dashboard's `--eval` reads it.
+
+    The stored copy is marked as a report, not a fresh run, so a later read
+    says it is reading the stored report and never claims to have taken it.
+    """
+    target = Path(path) if path is not None else stored_path()
+    target.parent.mkdir(parents=True, exist_ok=True)
+    record = dict(got)
+    record["fresh"] = False
+    target.write_text(json.dumps(record, indent=1, sort_keys=True) + "\n",
+                      encoding="utf-8")
+    return target
+
+
+def load(path: Optional[Path] = None) -> Optional[Dict[str, object]]:
+    """Read the stored report; ``None`` when there is none to read.
+
+    A missing file and a file that is not a report both answer ``None``, so
+    the caller says what to do instead of showing a traceback.
+    """
+    target = Path(path) if path is not None else stored_path()
+    try:
+        got = json.loads(target.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+    if not isinstance(got, dict) or not isinstance(got.get("sets"), dict):
+        return None
+    return got
 
 
 def scored_report(names: Sequence[str] = SET_ORDER, jobs: int = 1,
@@ -499,10 +551,12 @@ def scored_report(names: Sequence[str] = SET_ORDER, jobs: int = 1,
     """The three sets, five rates each, and the split of every set.
 
     ``runs`` takes an already-run set by name, so the arithmetic can be
-    checked without paying for the fresh interpreters.
+    checked without paying for the fresh interpreters.  Every report carries
+    the day it was taken (D17).
     """
     out: Dict[str, object] = {"sets": {}, "fresh": runs is None,
-                              "jobs": jobs}
+                              "jobs": jobs,
+                              "taken": date.today().isoformat()}
     for name in names:
         got = (runs or {}).get(name)
         if got is None:
@@ -516,8 +570,11 @@ def scored_report(names: Sequence[str] = SET_ORDER, jobs: int = 1,
 
 def render(got: Mapping[str, object]) -> str:
     """The scored sets as a page of text: the five rates, then the split."""
-    lines: List[str] = ["the three scored sets, five rates each "
-                        "(every case in a fresh interpreter)"]
+    taken = str(got.get("taken") or "")
+    how = ("taken now" if got.get("fresh") else "read from the stored report")
+    lines: List[str] = ["the three scored sets, five rates each"]
+    lines.append(f"{how}{', ' + taken if taken else ''} -- every case ran "
+                 "in a fresh interpreter")
     for name in SET_ORDER:
         block = got["sets"].get(name)                # type: ignore[union-attr]
         if block is None:
@@ -580,6 +637,9 @@ def main(argv: Optional[List[str]] = None) -> int:
                         help="per-case timeout in seconds")
     parser.add_argument("--json", metavar="PATH", default=None,
                         help="write the whole report as JSON to PATH")
+    parser.add_argument("--store", action="store_true",
+                        help="write the report where `derive_dashboard --eval` "
+                             "reads it")
     args = parser.parse_args(argv)
     if args.ask is not None:
         print(json.dumps(_ask_payload(args.ask), sort_keys=True))
@@ -588,9 +648,9 @@ def main(argv: Optional[List[str]] = None) -> int:
                         timeout=args.timeout)
     print(render(got))
     if args.json:
-        from pathlib import Path
-        Path(args.json).write_text(json.dumps(got, indent=1, sort_keys=True)
-                                   + "\n", encoding="utf-8")
+        print(f"\nwritten: {save(got, Path(args.json))}")
+    if args.store:
+        print(f"\nstored: {save(got)}")
     return 0
 
 

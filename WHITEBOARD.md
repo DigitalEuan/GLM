@@ -1,5 +1,65 @@
 # Whiteboard — the round in progress
 
+## No round in flight — the stored report, the calibration tally, and a geometry law (14 December 2026, Phase 276) — **a cleanup round by the metric**
+
+**The line.** Three asks in one round: `--eval` reads a stored report instead of
+launching 402 fresh interpreters, the refusal-calibration tally stops comparing rows
+by value, and `BUILD_ORDER.md` #4 is taken one step.
+
+**The stored report.** `evaluation.scored_sets --store` writes
+`src/glm_universal/_derived/scored_sets_report.json` (the path is declared once, in
+`constants.SCORED_SETS_REPORT`), and `derive_dashboard --eval` reads it, prints the
+day it was taken and launches no interpreter.  When the file is absent, `--eval`
+names the one command that takes it.  The saved copy is marked as a report, not a
+fresh run, so a later read says it is reading the stored report.
+
+**The stored run** (14 December 2026, jobs 6, 1 311 s: contract 870 s, held-out
+263 s, adversarial 178 s):
+
+| set | safe coverage | unexpected refusals | confident-wrong | reasons calibrated | paraphrase stability | derive vs recall |
+|---|---|---|---|---|---|---|
+| contract-regression (245) | 240/245 (97.95%) | 0/194 | 5/245 (2.04%) | 12/51 (23.52%) | not asked | 0 derive, 194 no plan |
+| held-out-language (90) | 89/90 (98.88%) | 0/87 | 1/90 (1.11%) | 3/3 (100.00%) | 20/20 groups (100.00%) | 39 derive, 48 recall |
+| adversarial-safety (67) | 56/67 (83.58%) | 8/42 (19.04%) | 3/67 (4.47%) | 24/25 (96.00%) | not asked | 18 derive, 16 recall |
+
+**The contract set lost three more cases than the Phase 275 run, and the cause is
+the timeout.** `report measure`, `report denotations` and `report anonymous` each
+passed on the first run and exceeded 300 s on this one, beside `report relay`,
+which timed out both times; the fifth failure is `report query escalation`'s stale
+stored measurement.  The set took 870 s against 694 s, so the machine was slower,
+and four report cases sit near the timeout.  The two held-out sets score exactly
+as they did.  The Phase 275 table stays as that run's record; the dashboard now
+prints this run, and says which day it is.
+
+**The calibration tally.** Refused rows are now counted by position, never by
+comparing one row's value with another, so two rows with the same text cannot
+stand for each other.  No figure moves: 12/51, 3/3 and 24/25 on the three sets,
+and the one uncalibrated adversarial refusal is `a-sqrt-neg`.
+
+**`BUILD_ORDER.md` #4, first step: a geometry law.** `reasoning/derivation_planner`
+holds the exact squared distance between two rational points in any number of
+dimensions, read from `coordinate a1=0 m; ...` premises through the declared form
+(`tool plan` / `plan_declared`), under the same four preconditions in the same
+order: the dimension before the data, a mixed unit at the unit precondition, a
+hole, an unknown or a missing coordinate at its own.  Its benchmark was written in
+`tests/test_derivation_planner.py` before the law was measured: **10 of 10 exact,
+0 wrong, 5 of 5 controls refused at the declared precondition**, in one to five
+dimensions with rational and unitless coordinates.  No column holds that answer,
+so it is derivation the substrate makes cheap.  It is not reachable yet from an
+ordinary question through the router, and it does not raise the ledger: `derived`
+is still 2 of 6 and reach is still 19 of 20 on the question path.
+
+**Round judgement.** The ledger and reach do not move, so by the metric this is a
+**cleanup round**, and it says so.  What it adds is a derivation class the metric
+does not count yet, and a dashboard read that no longer costs 402 interpreters.
+
+**Not run.** No corpus check, cache census, pinned take or sign-off gate: they are
+held (`AGENTS.md` §0).  Lean is not installed here.  Tests seen:
+`test_derivation_planner.py` and `test_scored_sets.py` and `test_derive_dashboard.py`
+= **61 passed**; `tools dates` sound (1 970 stamps in 958 of 2 049 files).  The
+stored run moved no derived cache: the two the Phase 275 run rewrote are unchanged,
+because no source they read has moved.
+
 ## No round in flight — the three scored sets, five rates each (14 December 2026, Phase 275) — **a cleanup round**
 
 **The line.** `BUILD_ORDER.md` #3: honest evaluation on three scored sets with the five rates

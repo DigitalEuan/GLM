@@ -22,6 +22,14 @@ No float is built anywhere: premises are read as :class:`fractions.Fraction`,
 the arithmetic is Fraction arithmetic, and the answer is rendered by
 :func:`exact_forms.decimal` or as a fraction (D7, D21).
 
+*Last altered 14 December 2026 (Phase 276, `BUILD_ORDER.md` #4: a geometry
+law -- the squared distance between two rational points, in any number of
+dimensions -- under the same four preconditions in the same order, so a
+derivation the substrate makes cheap shares the planner's one verifier and
+one refusal model.  The law is checked for dimension before the data, a
+mixed unit is refused at the unit precondition, and a hole, an unknown or a
+missing coordinate is refused at its own precondition).*
+
 *Last altered 11 December 2026 (the reading I3's control asks for:
 :func:`control_report` asks the same thirty questions of the machine without
 this planner, through the path a user reaches; :func:`_shows_key` counts the
@@ -104,6 +112,12 @@ LAWS: Dict[str, Law] = {
     "area": Law("area", "area = width x height", ("a width", "a height")),
     "force": PHYSICS_LAWS["force"],       # type: ignore[dict-item]
     "mass conversion": Law("mass conversion", "a mass conversion", ("a mass", "a mass")),
+    #  The substrate's own law (Phase 276): no column holds the answer, and
+    #  any number of rational coordinates composes it.
+    "squared distance": Law(
+        "squared distance",
+        "squared distance = sum of squared coordinate differences",
+        ("a coordinate", "a coordinate")),
 }
 
 #: The element names the fraction law knows, as symbols.
@@ -149,6 +163,8 @@ def _asked_law(question: str) -> Optional[str]:
     text = question.lower()
     if "using the law" in text:
         text = text.split("using the law", 1)[0]
+    if "squared distance" in text:
+        return "squared distance"
     if "molar mass" in text:
         return "molar mass"
     if "fraction of the mass" in text:
@@ -191,6 +207,28 @@ def _named_law(question: str) -> Optional[str]:
 
 def _premises_by_name(premises: Sequence[Tuple[str, str, str, str]]) -> Dict[str, Tuple[str, str, str, str]]:
     return {name: (name, value, unit, source) for name, value, unit, source in premises}
+
+
+def _points(by_name: Dict[str, Tuple[str, str, str, str]]
+            ) -> Tuple[Dict[int, Tuple[str, str]], Dict[int, Tuple[str, str]]]:
+    """The two points a squared-distance plan reads.
+
+    A coordinate premise is named ``coordinate a1``, ``coordinate b2`` and so
+    on: the letter names the point, the number names the axis.  The value and
+    the unit are returned; the caller checks that both points carry the same
+    axes.
+    """
+    first: Dict[int, Tuple[str, str]] = {}
+    second: Dict[int, Tuple[str, str]] = {}
+    for name, (_copy, value, unit, _source) in by_name.items():
+        if not name.startswith("coordinate "):
+            continue
+        label = name[len("coordinate "):]
+        if len(label) < 2 or label[0] not in "ab" or not label[1:].isdigit():
+            continue
+        axis = int(label[1:])
+        (first if label[0] == "a" else second)[axis] = (value, unit)
+    return first, second
 
 
 def _value(text: str) -> Optional[Fraction]:
@@ -340,6 +378,12 @@ def plan_task(task: Task) -> Dict[str, object]:
         if "element" in by_name:
             return _refusal("law", f"refused: {law.says} needs a compound, and "
                             "this is one element", law.says, plan)
+    if asked == "squared distance":
+        first, second = _points(by_name)
+        if not first or sorted(first) != sorted(second):
+            return _refusal(
+                "law", "refused: the squared distance needs the same "
+                "coordinates for each of two points", law.says, plan)
 
     #  -- 2. the data ------------------------------------------------------
     for name, value, unit, _source in premises:
@@ -444,6 +488,13 @@ def _unit_check(asked: str,
             if unit not in ("g/mol", "?"):
                 return unit, (f"the masses are in {unit} where g/mol is required, "
                               "and no conversion is licensed")
+    if asked == "squared distance":
+        first, second = _points(by_name)
+        units = sorted({unit for point in (first, second)
+                        for _value, unit in point.values() if unit != "?"})
+        if len(units) > 1:
+            return units[0], ("the coordinates mix " + ", ".join(units) +
+                              ", and no conversion is licensed")
     return None
 
 
@@ -484,6 +535,19 @@ def _compute(asked: str,
             return None
         metres = length * factor
         return f"{render(metres)} m", render(metres)
+    if asked == "squared distance":
+        first, second = _points(by_name)
+        total = Fraction(0)
+        unit = ""
+        for axis in sorted(first):
+            a_value, unit = first[axis]
+            b_value = second[axis][0]
+            a, b = _value(a_value), _value(b_value)
+            if a is None or b is None:
+                return None
+            total += (a - b) ** 2
+        suffix = f" {unit}^2" if unit and unit != "-" else ""
+        return f"{render(total)}{suffix}", render(total)
     if asked == "maximum":
         heights = []
         for name, value, unit, _source in by_name.values():

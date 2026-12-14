@@ -26,6 +26,10 @@ What it is not: not a measure of whether the aim is reached, and not a way to
 raise the ledger.  A ``derive`` counts when a fresh interpreter re-derives it
 (`AIM.md`, guardrail 3), never because a census names an engine.
 
+*Last altered 14 December 2026 (Phase 276: ``--eval`` reads the stored report
+of the three scored sets and launches no fresh interpreter; when the file is
+absent it names the one command that takes it).*
+
 *Last altered 14 December 2026 (Phase 275: ``--json`` prints the same two
 reach figures the report prints, taken by the same live run; a caller may pass
 its reach reading in, so the tests pay for one run and no figure changes; and
@@ -53,7 +57,7 @@ import argparse
 import json
 from collections import Counter
 from fractions import Fraction
-from typing import Dict, List, Optional
+from typing import Dict, List, Mapping, Optional
 
 from .blockers import DATA_PATH, faculty_ledger
 from .exact_forms import decimal
@@ -330,12 +334,18 @@ def _line(label: str, value: object, target: str = "") -> str:
 
 def report(do_eval: bool = False, do_deep: bool = False,
            reach: Optional[Dict[str, object]] = None,
-           jobs: int = 1) -> str:
+           jobs: int = 1,
+           scored: Optional[Mapping[str, object]] = None) -> str:
     """The dashboard, as text: the ledger, the census, reach, and the sets.
 
     ``reach`` takes an already-taken question-path reading, so a caller that
     has run it once prints the same figures without paying for a second run.
     Its absence means "run it now", which is what the command does.
+
+    ``scored`` takes an already-loaded report of the three scored sets.  Its
+    absence means "read the stored report", which launches no fresh
+    interpreter: a dashboard read must cost seconds, not the forty minutes a
+    fresh run of 402 cases costs.
     """
     got = figures()
     ledger = got["ledger"]
@@ -444,16 +454,27 @@ def report(do_eval: bool = False, do_deep: bool = False,
                    f"{second['plan'] or '-'}")
 
     out.extend(("", "4. The three scored sets"
-                + (" (--eval)" if do_eval else "  [run with --eval]")))
+                + (" (--eval, the stored report)" if do_eval
+                   else "  [read with --eval]")))
     if do_eval:
         #  `BUILD_ORDER.md` #3: the three sets, the five rates, and the
-        #  derive-vs-recall split of each, one fresh interpreter per case.
+        #  derive-vs-recall split of each.  The reading is stored, so this
+        #  prints it and launches no fresh interpreter; a stale figure says
+        #  the day it was taken, and the command that retakes it is named.
         from ..evaluation import scored_sets
-        out.extend(scored_sets.render(
-            scored_sets.scored_report(jobs=jobs)).splitlines())
+        got = scored_sets.load() if scored is None else scored
+        if got is None:
+            out.append(
+                f"  no stored report at {scored_sets.stored_path()}")
+            out.append("  take one with: PYTHONPATH=src python -m "
+                       "glm_universal.evaluation.scored_sets --store")
+        else:
+            out.extend(scored_sets.render(got).splitlines())
     else:
-        out.append("  deferred -- --eval runs the three scored sets, five "
-                   "rates each; it takes one fresh interpreter per case.")
+        out.append("  deferred -- --eval reads the stored report of the "
+                   "three scored sets: five rates each, and the "
+                   "derive-vs-recall split.  Take it with "
+                   "`evaluation.scored_sets --store`.")
 
     out.extend(("",
                 "Read: the ledger's DERIVED is the only class that works the",
@@ -465,12 +486,13 @@ def report(do_eval: bool = False, do_deep: bool = False,
 
 
 def main(argv: Optional[List[str]] = None,
-         reach: Optional[Dict[str, object]] = None) -> int:
-    """The command.  ``reach`` is a seam for a test that has just run it."""
+         reach: Optional[Dict[str, object]] = None,
+         scored: Optional[Mapping[str, object]] = None) -> int:
+    """The command.  ``reach`` and ``scored`` are seams for a test."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--eval", action="store_true",
-                        help="also run the three scored sets, five rates each "
-                             "(slow: one fresh interpreter per case)")
+                        help="read the stored report of the three scored sets "
+                             "(five rates each; no fresh interpreter)")
     parser.add_argument("--deep", action="store_true",
                         help="also name the canonical chain to run")
     parser.add_argument("--json", action="store_true",
@@ -492,7 +514,7 @@ def main(argv: Optional[List[str]] = None,
         print(json.dumps(payload, indent=1, sort_keys=True, default=str))
     else:
         print(report(do_eval=args.eval, do_deep=args.deep, reach=live,
-                     jobs=args.jobs))
+                     jobs=args.jobs, scored=scored))
     return 0
 
 

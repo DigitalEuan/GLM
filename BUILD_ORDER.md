@@ -6,11 +6,15 @@ Read [`AIM.md`](AIM.md) first (the why); this is the what-and-where. Each item n
 Items are ordered by **leverage on the aim**, not by size: a cheap derivation that composes
 existing facts outranks a large new register. Companion to directive D24.*
 
-**Created 14 December 2026. Last altered 14 December 2026** (item #3 is taken:
-the three scored sets are scored, five rates each, with the derive-vs-recall
-split of each; Phase 275.  Before that, same day: item #2's gate is measured and
-holds on the question path, where the reader and the plan behind each verdict
-are named; Phase 274).
+**Created 14 December 2026. Last altered 14 December 2026** (item #4 is taken
+one step: the typed planner holds a geometry law -- the exact squared distance
+between two rational points in any number of dimensions -- with its benchmark
+declared before it was measured, and the dashboard's `--eval` reads a stored
+report instead of launching 402 fresh interpreters; Phase 276.  Before that,
+same day: item #3's three scored sets are scored, five rates each, with the
+derive-vs-recall split of each; Phase 275.  Before that: item #2's gate is
+measured and holds on the question path, where the reader and the plan behind
+each verdict are named; Phase 274).
 
 **Created 14 December 2026. Last altered 14 December 2026** (placed at the
 repository root by directive D24; item #0's dashboard is now
@@ -222,6 +226,30 @@ derives. Extend the exact-arithmetic `dynamics` cases into reusable templates.
 
 **Gate.** Each new derivation class passes its own pre-registered benchmark (≥90% exact,
 0 confident-wrong); each Lean-backed derive builds clean, 0 `sorry`.
+
+**Where it stands (14 December 2026, Phase 276).** The first class is in.
+`reasoning/derivation_planner` holds a **geometry law**: the exact squared distance
+between two rational points in any number of dimensions, read from premises of the
+form `coordinate a1=0 m; …` through the declared form (`tool plan`,
+`plan_declared`), under the same four preconditions in the same order as the
+other laws -- the dimension before the data, a mixed unit at the unit
+precondition, a hole, an unknown or a missing coordinate at its own.  Its
+benchmark was declared in `tests/test_derivation_planner.py` before the law was
+measured: **10 of 10 exact, 0 wrong, 5 of 5 controls refused at the declared
+precondition**.  No column holds that answer, so it is derivation the substrate
+makes cheap; it does not raise the ledger (still 2 of 6) or reach (19 of 20 on the
+question path), and the round's record says so in those words.  Still open: the
+`runtime/derivation_*` programs moved into this one typed graph and verifier, the
+layer-escalation instrument, and the Lean-backed certificates.
+
+The dashboard's `--eval` now reads a stored report of the three scored sets
+(`evaluation.scored_sets --store`), so a dashboard read takes seconds, not 402
+fresh interpreters.  The stored run (1 311 s) scores the two held-out sets
+exactly as Phase 275 did (89/90 and 56/67) and the contract set at 240/245,
+not 243/245: four of its report cases -- `report measure`, `report denotations`,
+`report relay` and `report anonymous` -- exceeded the 300-second timeout on a
+slower machine, and `report query escalation` still reports a stale stored
+measurement.  Both runs are kept, each with its day.
 
 **Moves.** `derive` ↑ and the project's uniqueness.
 

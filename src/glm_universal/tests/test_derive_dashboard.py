@@ -2,6 +2,10 @@
 
 *Created 14 December 2026 (Phase 270, directive D24).*
 
+*Last altered 14 December 2026 (Phase 276: ``--eval`` reads a stored report
+of the three scored sets and launches no interpreter; a missing report names
+the one command that takes it).*
+
 *Last altered 14 December 2026 (Phase 275: the live question-path reading is
 taken once for the whole file and passed to every test that prints it, so the
 file pays for one router run; ``--json`` prints the same two reach figures, and
@@ -205,3 +209,50 @@ def test_the_json_form_carries_both_reach_figures(reach):
     #  The figures the other tests pin are untouched by the new form.
     assert got["ledger"] == {"table": 1, "addressed": 3, "derived": 2}
     assert got["share"]["fraction"] == "2/6"
+
+
+def _one_set_report():
+    """A small stored report, so no test pays for fresh interpreters."""
+    from glm_universal.evaluation import scored_sets
+    rows = [{"key": "a", "group": "g1", "cause": "", "question": "q",
+             "note": "", "expect": ["4"], "verdict": "correct",
+             "class": "derive", "surface": "planner",
+             "reader": "typed planner", "plan": "arithmetic", "text": "= 4",
+             "error": ""}]
+    return scored_sets.scored_report(names=(scored_sets.HELD_OUT,), runs={
+        scored_sets.HELD_OUT: {"rows": rows, "seconds": 0}})
+
+
+def test_the_eval_form_reads_a_stored_report(reach):
+    """``--eval`` renders the stored reading; it does not launch a run."""
+    text = dash.report(do_eval=True, reach=reach, scored=_one_set_report())
+    assert "4. The three scored sets (--eval, the stored report)" in text
+    assert "held-out-language -- 1 questions" in text
+    assert "read from the stored report" in text
+    assert "derive vs recall" in text
+    assert "1 answers: derive 1, table 0, address 0, no plan 0" in text
+
+
+def test_the_eval_form_names_the_command_that_takes_a_report(
+        reach, tmp_path, monkeypatch):
+    """A missing report is named, with the one command that takes it."""
+    from glm_universal.evaluation import scored_sets
+    monkeypatch.setattr(scored_sets, "stored_path",
+                        lambda: tmp_path / "absent.json")
+    text = dash.report(do_eval=True, reach=reach)
+    assert "no stored report at" in text
+    assert "glm_universal.evaluation.scored_sets --store" in text
+    assert "held-out-language --" not in text
+
+
+def test_the_committed_report_renders_beside_the_reach_figures(reach):
+    """The file in the tree is what ``--eval`` prints, set by set."""
+    buffer = io.StringIO()
+    with redirect_stdout(buffer):
+        assert dash.main(["--eval"], reach=reach) == 0
+    text = buffer.getvalue()
+    assert "4. The three scored sets (--eval, the stored report)" in text
+    for name in ("contract-regression", "held-out-language",
+                 "adversarial-safety"):
+        assert name in text
+    assert "derive vs recall" in text

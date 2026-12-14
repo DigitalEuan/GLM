@@ -42,6 +42,11 @@ change any value.  The consolidation is the structural face of D6
 data") extended to constants: nothing fundamental is typed in two
 places.*
 
+*Last altered 14 December 2026 (Phase 276: :data:`SCORED_SETS_REPORT`, the
+stored report of the three scored sets -- written by
+`evaluation.scored_sets --store` and read by `derive_dashboard --eval`, so a
+dashboard read launches no fresh interpreter).*
+
 *Last altered 14 December 2026 (Phase 268: the physical layer's declared
 material constants -- :data:`EPSILON_0`, :data:`COPPER_RESISTIVITY`,
 :data:`FR4_RELATIVE_PERMITTIVITY`, :data:`COPPER_THICKNESS_MM`,
@@ -518,6 +523,12 @@ INTAKE_LEDGER: Path = SOURCE_MATERIAL_DIR / "INTAKE.yaml"
 #: (Added 9 December 2026, the formula-wheel round.)
 FORMULA_WHEEL_CANDIDATES: Path = (
     SOURCE_TODO_DIR / "formula_wheel" / "glm_smith_matching_candidates.csv")
+
+#: The stored report of the three scored sets (`BUILD_ORDER.md` #3, Phase 276):
+#: written by `evaluation.scored_sets --store`, read by
+#: `reasoning.derive_dashboard --eval`.  A dashboard read of it launches no
+#: fresh interpreter.
+SCORED_SETS_REPORT: Path = PACKAGE_ROOT / "_derived" / "scored_sets_report.json"
 
 #: The work register: the open work of ``STATUS.md`` §2.1, machine-readable.
 #: It is the join between the To-Do list and the study manifests, and

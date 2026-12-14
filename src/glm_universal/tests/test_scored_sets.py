@@ -1,6 +1,10 @@
 """Tests for ``evaluation.scored_sets`` -- the three sets and their five rates.
 
-*Created 14 December 2026 (Phase 275, `BUILD_ORDER.md` #3).*
+*Created 14 December 2026 (Phase 275, `BUILD_ORDER.md` #3).
+
+*Last altered 14 December 2026 (Phase 276: the calibration tally counts rows by
+position, a report is stored and read back, and the committed report is the one
+the dashboard reads today).**
 
 The live figures are taken by the command, not here: a test that ran 401 fresh
 interpreters would cost more than the work it guards.  What is pinned is the
@@ -8,6 +12,9 @@ part a figure depends on -- the sets are the committed ones, the causes are
 declared, the scoring rule is the declared one, and the arithmetic of a rate
 and of the split is exact.
 """
+
+import json
+from datetime import date
 
 from glm_universal.evaluation import scored_sets as sets
 
@@ -129,6 +136,57 @@ def test_the_five_rates_and_the_split_are_exact():
                                                     "of": 3}
     assert got["split"] == {"answers": 2, "derive": 1, "table": 1,
                             "address": 0, "no plan": 0, "recall": 1}
+
+
+def test_the_calibration_tally_counts_rows_by_position():
+    """Two refusals with the same text are two rows, never one.
+
+    The same refusal text names a wrong-domain cause; the first question
+    declares that cause and the second declares another, so the tally is 1 of
+    2 and the uncalibrated row is named.  A tally that compared rows by value
+    could let one row stand for another.
+    """
+    def row(key: str, cause: str) -> dict:
+        return {"key": key, "group": "", "cause": cause, "question": "q",
+                "note": "", "expect": None, "verdict": "correct-refusal",
+                "class": "", "surface": "planner", "reader": "grammar",
+                "plan": "", "text": "refused: not an integer", "error": ""}
+
+    rows = [row("a", "wrong-domain"), row("b", "no-register")]
+    got = sets._tally(sets.ADVERSARIAL, rows)
+    assert got["rates"]["refusal-reason-calibration"] == {
+        "fraction": "1/2", "percent": "50.00", "of": 2}
+    assert got["refusals_named_any_cause"]["fraction"] == "2/2"
+    assert [r["key"] for r in got["uncalibrated"]] == ["b"]
+
+
+def test_a_report_is_stored_and_read_back(tmp_path):
+    """`--store` and `--eval` share one file; a missing or broken one is none."""
+    rows = [{"key": "a", "group": "", "cause": "", "question": "q",
+             "note": "", "expect": ["4"], "verdict": "correct",
+             "class": "derive", "surface": "planner",
+             "reader": "typed planner", "plan": "arithmetic", "text": "= 4",
+             "error": ""}]
+    got = sets.scored_report(names=(sets.HELD_OUT,), runs={
+        sets.HELD_OUT: {"rows": rows, "seconds": 0}})
+    assert got["taken"] == date.today().isoformat()
+    target = sets.save(got, tmp_path / "report.json")
+    assert sets.load(target) == json.loads(target.read_text())
+    assert sets.load(tmp_path / "absent.json") is None
+    (tmp_path / "broken.json").write_text("{not json", encoding="utf-8")
+    assert sets.load(tmp_path / "broken.json") is None
+    assert sets.stored_path().name == "scored_sets_report.json"
+    text = sets.render(got)
+    assert "read from the stored report," in text
+    assert date.today().isoformat() in text
+
+
+def test_the_committed_report_is_the_one_the_dashboard_reads():
+    """The stored report is in the tree, taken today, with all three sets."""
+    got = sets.load()
+    assert got is not None
+    assert got["taken"] == "2026-12-14"
+    assert set(got["sets"]) == set(sets.SET_ORDER)
 
 
 def test_a_set_with_no_answerable_question_divides_by_nobody():

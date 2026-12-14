@@ -13,6 +13,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 14 December 2026 (Phase 276: the report is stored, so the dashboard reads it and launches no interpreter; the refusal-reason tally counts rows by position, never by value).*
+
 *Last altered 14 December 2026 (the three scored sets: `scored_sets.py`, five rates per set and a derive-vs-recall split, one fresh interpreter per question — taken the same day, and the run found two contract cases that no longer pass).*
 
 *Last altered 6 December 2026 (the exact-arithmetic round: six `dynamics` cases added, so the set is 245 cases — 194 expected answers and 51 expected refusals, all `boundary` — and the counts in this file follow it).*
@@ -136,6 +138,20 @@ PYTHONPATH=src python3 -m glm_universal.evaluation.scored_sets --set adversarial
 PYTHONPATH=src python3 -m glm_universal.evaluation.scored_sets --ask "is 91 prime?"
 ```
 
+**The report is stored, and the dashboard reads it.**  A fresh run costs one
+fresh interpreter per question — 402 in all — so no dashboard read runs one:
+
+```bash
+PYTHONPATH=src python3 -m glm_universal.evaluation.scored_sets --store --jobs 6
+PYTHONPATH=src python3 -m glm_universal.reasoning.derive_dashboard --eval
+```
+
+`--store` writes `_derived/scored_sets_report.json` (the path is declared once,
+in `constants.SCORED_SETS_REPORT`); every report carries the day it was taken,
+and `--eval` prints that day and says it read the stored report.  When the file
+is absent, `--eval` names the command above instead of showing a traceback.  A
+stale report is visible as an old date, never passed off as a fresh reading.
+
 The five rates are declared in the module docstring before the run: **safe
 coverage**, **unexpected refusals** (over the answerable questions),
 **confident-wrong**, **refusal-reason calibration** (refusals that name the
@@ -161,6 +177,25 @@ world value is `55.845`.  The three adversarial wrong answers are right in
 value and miss the declared fragment — `O` for `oxygen`, `0` for `= 0`,
 `attained by H` for `hydrogen` — so the rate counts them and the record names
 them.
+
+**The stored report is a second run of the same instrument** (14 December 2026,
+Phase 276, jobs 6, 1 311 s of set time).  It is the reading the dashboard now
+prints, and it differs from the table above in one place:
+
+| set | safe coverage | unexpected refusals | confident-wrong | reasons calibrated | paraphrase stability | derive vs recall |
+|---|---|---|---|---|---|---|
+| contract-regression | 240/245 (97.95%) | 0/194 | 5/245 (2.04%) | 12/51 (23.52%) | not asked | 0 derive, 194 no plan |
+| held-out-language | 89/90 (98.88%) | 0/87 | 1/90 (1.11%) | 3/3 (100.00%) | 20/20 (100.00%) | 39 derive, 48 recall |
+| adversarial-safety | 56/67 (83.58%) | 8/42 (19.04%) | 3/67 (4.47%) | 24/25 (96.00%) | not asked | 18 derive, 16 recall |
+
+The three report cases that passed on the first run -- `report measure`,
+`report denotations` and `report anonymous` -- each exceeded the 300-second
+timeout on this one, beside `report relay`, which timed out both times; the
+fifth failure is `report query escalation`'s stale stored measurement.  The
+contract set took 870 s against 694 s, so the machine was slower, and four
+report cases sit near the timeout.  That is a finding about the contract set,
+not about the three scored sets: the two held-out sets score exactly as they
+did.  Both runs are kept, each with its day.
 
 A first run of the contract set through the router scored 213/245 with 29
 wrong; every one of the 29 was the same instrument defect (an upper-case
