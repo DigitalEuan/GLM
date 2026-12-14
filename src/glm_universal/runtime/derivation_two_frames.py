@@ -24,9 +24,11 @@ column-3 script (:mod:`glm_universal.runtime.derivation_two_scripts`):
 * ``solve eigenvalue problem for Y(X): d2(Y)/dX2 + lambda*Y = 0; BC; BC``,
   which reads through
   :func:`glm_universal.reasoning.derivation_planner.ask_eigenvalue_problem`
-  -- the typed planner's eigenvalue law -- and ``derive transmission
-  coefficient for V(x) = ...[, E > V0]`` --
-  :mod:`glm_universal.reasoning.spectral` (Phase 282);
+  -- the typed planner's eigenvalue law (Phase 282); and ``derive transmission
+  coefficient for V(x) = ...[, E > V0]``, which reads through
+  :func:`glm_universal.reasoning.derivation_planner.ask_transmission` -- the
+  typed planner's transmission law -- with :mod:`glm_universal.reasoning
+  .spectral` computing it (Phase 283);
 * ``derive decimation-in-frequency fft for N = ...`` (or ``-time``) --
   :mod:`glm_universal.reasoning.fft_derivation`.
 
@@ -43,6 +45,11 @@ counting bound; the propositional core, proved by the G4ip prover of Phase
 Where a question also asks for an account (*explain the physical
 significance*), the computed part is answered and the rest is named as the
 refusal ``EXPLANATION`` inside the reading.
+
+*Last altered 14 December 2026 (Phase 283: the `derive transmission
+  coefficient ...` operation reads its phrasing through
+  `reasoning.derivation_planner.ask_transmission`, so the frame parses nothing
+  itself and its refusals are the typed planner's).*
 
 *Last altered 14 December 2026 (Phase 282: the `solve eigenvalue problem`
   operation reads its phrasing through
@@ -555,15 +562,28 @@ def eigen_reading(text: str, frame: str = "eigenvalue_problem",
 
 def scattering_reading(text: str, frame: str = "transmission",
                        col1: str = "") -> Reading:
-    backing = "reasoning.spectral.transmission"
-    m = re.match(r"V\(x\)\s*=\s*([^,]*)(?:,\s*(.*))?$", text.strip())
-    if not m:
+    """The frame's phrasing, read and refused by the planner's own law.
+
+    *derive transmission coefficient for V(x) = V0*step(x), E > V0* is written
+    as a declaration and handed to
+    :func:`reasoning.derivation_planner.ask_transmission` (Phase 283), so the
+    frame keeps no reader of its own: one reader, one law and one refusal model
+    serve the frame and the typed graph.  The frame keeps what is its own, its
+    column 2 and the column-3 script that rebuilds the coefficient and rejects
+    a mutated one.
+    """
+    from ..reasoning.derivation_planner import ask_transmission
+    backing = "reasoning.derivation_planner.ask_transmission"
+    got = ask_transmission(SCATTER + text)
+    if got is None:
         return _refusal(frame, "UNREADABLE", "write V(x) = ...", col1 or text,
                         backing=backing)
-    try:
-        sc = SP.transmission(m.group(1), m.group(2))
-    except SP.SpectralError as e:
-        return _refusal(frame, e.code, e.why, col1 or text, backing=backing)
+    if not got["ok"]:
+        why = str(got["text"]).removeprefix("refused: ")
+        witness = str(got["witness"])
+        code = witness if witness in _PROGRAM_CODES else "UNREADABLE"
+        return _refusal(frame, code, why, col1 or text, backing=backing)
+    sc = got["scattering"]
     col1 = col1 or f"the transmission coefficient of V(x) = {sc.potential}"
     kind = ("below" if sc.below else
             "step+delta" if sc.has_step and sc.has_delta else
@@ -575,26 +595,7 @@ def scattering_reading(text: str, frame: str = "transmission",
     claim_py = claim + (" + 1" if MUTATE[0] else "")
     energy_py = energy.replace(sc.strength.lstrip("-"), "a") if energy else None
     script = DS.scattering_script(kind, claim_py, energy_py)
-    defs = []
-    if sc.has_step:
-        defs.append("k1 = sqrt(2*m*E)/hbar")
-        defs.append("kappa = sqrt(2*m*(V0 - E))/hbar" if sc.below
-                    else "k2 = sqrt(2*m*(E - V0))/hbar")
-    else:
-        defs.append("k = sqrt(2*m*E)/hbar")
-    if sc.has_delta:
-        defs.append(f"g = 2*m*{sc.strength.lstrip('-')}/hbar^2" if not
-                    sc.strength.startswith("-") else
-                    f"g = -2*m*{sc.strength.lstrip('-')}/hbar^2")
-    if sc.below:
-        value = ("T = 0: below the step the transmitted wave decays as "
-                 "exp(-kappa*x) and carries no current; |r|^2 = 1, total "
-                 "reflection")
-    elif energy:
-        value = f"T = {energy} (= {sc.T_text}), R = 1 - T"
-    else:
-        value = f"T = {sc.T_text}, R = 1 - T"
-    value += " (" + ", ".join(defs) + ")"
+    value = str(got["answer"])
     if sc.has_step:
         waves = ("psi = exp(i*k1*x) + r*exp(-i*k1*x) for x < 0, " +
                  ("t*exp(-kappa*x)" if sc.below else "t*exp(i*k2*x)") +

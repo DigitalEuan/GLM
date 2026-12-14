@@ -842,6 +842,91 @@ class TestTheEigenvalueProblemLaw:
             "solve eigenvalue problem for y(x) d2(y)/dx2") is None
 
 
+class TestTheTransmissionLaw:
+    """`BUILD_ORDER.md` #4, Phase 283: the transmission program's law.
+
+    The gate, declared before it was measured (D13): the program's own five
+    declared potentials answer through :func:`derivation_planner.plan_declared`
+    with its own coefficient (5 of 5, 0 wrong); its own four refusals are the
+    law's, in its own words; four controls are refused at their own
+    precondition; and the frame's phrasing reaches the same law.
+    """
+
+    #: ``(potential, relation, coefficient, below)`` from the program's own
+    #: declared cases (:data:`evaluation.derivation_two_cases`).
+    DERIVATIONS = (
+        ("alpha*delta(x)", None, "1/(1 + m*alpha^2/(2*hbar^2*E))", False),
+        ("-beta*delta(x)", None, "1/(1 + m*beta^2/(2*hbar^2*E))", False),
+        ("V0*step(x)", "E>V0", "4*k1*k2/(k1 + k2)^2", False),
+        ("V0*step(x)", "E<V0", "0", True),
+        ("V0*step(x)+alpha*delta(x)", "E>V0",
+         "4*k1*k2/((k1 + k2)^2 + (2*m*alpha/hbar^2)^2)", False),
+    )
+
+    def _text(self, potential, relation):
+        premises = [f"potential={potential} potential"]
+        if relation is not None:
+            premises.append(f"relation={relation} relation")
+        return "; ".join(premises) + \
+            " at what is the transmission coefficient?"
+
+    def test_the_programs_potentials_answer_through_the_law(self):
+        for potential, relation, coefficient, below in self.DERIVATIONS:
+            got = dp.plan_declared(self._text(potential, relation))
+            assert got["ok"], got
+            assert got["law"] == "transmission"
+            assert got["plan"] == list(dp.DECLARED_PLAN)
+            assert got["value"] == coefficient, potential
+            assert got["scattering"].below is below, potential
+            assert "R = 1 - T" in got["answer"] or below, potential
+
+    def test_the_gibbs_style_definition_is_stated(self):
+        got = dp.plan_declared(self._text("alpha*delta(x)", None))
+        assert "T = 1/(1 + m*alpha^2/(2*hbar^2*E))" in got["answer"]
+        assert "g = 2*m*alpha/hbar^2" in got["answer"]
+        assert "k = sqrt(2*m*E)/hbar" in got["answer"]
+
+    def test_the_programs_refusals_are_the_laws(self):
+        cases = (
+            #  Two deltas at the one point.
+            ("potential=alpha*delta(x)+beta*delta(x) potential", "UNSUPPORTED"),
+            #  A step with its energy side unsaid.
+            ("potential=V0*step(x) potential", "UNREADABLE"),
+            #  A potential at another point.
+            ("potential=alpha*delta(x-1) potential", "UNSUPPORTED"),
+            #  A term that is neither a delta nor a step.
+            ("potential=3 potential", "UNREADABLE"),
+        )
+        for premises, code in cases:
+            got = dp.plan_declared(
+                premises + " at what is the transmission coefficient?")
+            assert not got["ok"], premises
+            assert got["precondition"] == "law", premises
+            assert got["witness"] == code, premises
+
+    def test_the_four_preconditions_are_checked_in_order(self):
+        question = " at what is the transmission coefficient?"
+        cases = (
+            ("relation=E>V0 relation", "law"),           # no potential
+            ("potential=hole potential", "data"),
+            ("potential=2 m", "unit"),
+            ("potential=alpha*delta(x) potential; relation=? relation",
+             "unknowns"),
+        )
+        for premises, precondition in cases:
+            got = dp.plan_declared(premises + question)
+            assert not got["ok"], premises
+            assert got["precondition"] == precondition, premises
+
+    def test_the_frames_phrasing_is_read_here(self):
+        got = dp.ask_transmission(
+            "derive transmission coefficient for V(x) = V0*step(x), E > V0")
+        assert got["ok"], got
+        assert got["value"] == "4*k1*k2/(k1 + k2)^2"
+        assert got["scattering"].has_step and not got["scattering"].has_delta
+        assert dp.ask_transmission("derive transmission coefficient for") is None
+
+
 class TestTheMarks:
     def test_the_report_holds_all_three(self):
         report = dp.planner_report()

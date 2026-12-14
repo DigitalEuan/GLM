@@ -308,6 +308,55 @@ class TestTheEigenvalueFrameReadsThroughTheLaw(unittest.TestCase):
         self.assertIn("Robin conditions", rd.value)
 
 
+class TestTheTransmissionFrameReadsThroughTheLaw(unittest.TestCase):
+    """`BUILD_ORDER.md` #4, Phase 283: one reader for the transmission frame.
+
+    Declared before the frame was rewired: every declared potential of the
+    program reads through the typed planner's law with the program's own
+    coefficient -- 5 of 5, 0 wrong; the frame's answer is exactly the law's; a
+    patched planner reader is what answers, which shows the frame has no reader
+    of its own; and the program's `UNREADABLE` refusal stays the frame's.
+    """
+
+    def test_the_frames_answer_is_the_planners_answer(self):
+        from glm_universal.reasoning import derivation_planner as dp
+        for cid, q, coefficient in C.SCATTERING:
+            got = dp.ask_transmission(q)
+            self.assertTrue(got["ok"], cid)
+            self.assertEqual(got["value"], coefficient, cid)
+            rd = DF.read_operation(q)
+            self.assertTrue(rd.answered, cid)
+            self.assertEqual(rd.value, got["answer"], cid)
+
+    def test_the_frame_has_no_reader_of_its_own(self):
+        from unittest import mock
+        from glm_universal.reasoning import derivation_planner as dp
+        from glm_universal.reasoning import spectral as SP
+        record = SP.transmission("alpha*delta(x)")
+
+        def fake(text):
+            return {"ok": True, "answer": "T = patched", "value": "0",
+                    "plan": [], "law": "transmission", "precondition": None,
+                    "witness": "", "scattering": record}
+
+        with mock.patch.object(dp, "ask_transmission", fake):
+            rd = DF.read_operation(C.SCATTERING[0][1])
+        self.assertTrue(rd.answered)
+        self.assertEqual(rd.value, "T = patched")
+
+    def test_the_programs_refusal_is_the_frames(self):
+        rd = DF.read_operation("derive transmission coefficient for V(x) = 3")
+        self.assertFalse(rd.answered)
+        self.assertEqual(rd.code, "UNREADABLE")
+        self.assertIn("cannot read the term", rd.value)
+
+    def test_a_step_with_its_energy_side_unsaid_is_the_laws_refusal(self):
+        rd = DF.read_operation(
+            "derive transmission coefficient for V(x) = V0*step(x)")
+        self.assertFalse(rd.answered)
+        self.assertIn("say whether E > V0 or E < V0", rd.value)
+
+
 class TestReadings(unittest.TestCase):
 
     def test_scripts_verify_and_mutants_fail(self):

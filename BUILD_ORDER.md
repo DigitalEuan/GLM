@@ -7,7 +7,10 @@ Items are ordered by **leverage on the aim**, not by size: a cheap derivation th
 existing facts outranks a large new register. Companion to directive D24.*
 
 **Created 14 December 2026. Last altered 14 December 2026** (item #4 is taken
-five steps today: the `solve eigenvalue problem for ...` program of
+six steps today: the `derive transmission coefficient for ...` program of
+`runtime/derivation_two_frames` is a law of the typed planner too, and the frame
+reads its own phrasing through it -- one reader, one refusal model.  Before
+that: the `solve eigenvalue problem for ...` program of
 `runtime/derivation_two_frames` is a law of the typed planner too, and the frame
 reads its own phrasing through it -- one reader, one refusal model.  Before
 that: the `derive maximum entropy density on ...` program of
@@ -234,7 +237,30 @@ derives. Extend the exact-arithmetic `dynamics` cases into reusable templates.
 **Gate.** Each new derivation class passes its own pre-registered benchmark (≥90% exact,
 0 confident-wrong); each Lean-backed derive builds clean, 0 `sorry`.
 
-**Where it stands (14 December 2026, Phase 282).** The eigenvalue program is in
+**Where it stands (14 December 2026, Phase 283).** The transmission program is
+in the graph, and the frame reads through it.  `derive transmission coefficient
+for V(x) = ...[, E > V0]` -- the sixth instruction of
+`runtime/derivation_two_frames` -- is now the typed planner's **transmission**
+law: the potential and its optional energy relation are declared
+(`potential=V0*step(x) potential; relation=E>V0 relation`), and
+`reasoning.spectral.transmission` solves the matching conditions at `x = 0` by
+Cramer's rule and checks `R + T = 1`.  The frame (`scattering_reading`) parses
+nothing: it calls `ask_transmission`, prints the law's answer and rebuilds its
+column-3 script from the record the law returns.  The program's own refusals are
+the law's -- two deltas, a potential at another point or a second step is
+`UNSUPPORTED`, a term that is not a delta or a step is `UNREADABLE`, and so is a
+step whose energy side is not said -- and a hole, a wrong unit, an unknown
+relation and a missing potential are refused at their own precondition.  Its
+benchmark was declared in `tests/test_derivation_planner.py` and
+`tests/test_derivation_two.py` before it was measured (D13): **the program's own
+five declared potentials give its own coefficient through the law -- 5 of 5 and
+0 wrong; its own four refusals are the law's, in its own words; four controls
+are refused at their own precondition; and the frame's answer is exactly the
+law's.**  `other_marks` holds at **13 of 13**.  `derived` is still 2 of 6 and
+reach still 19 of 20, so by the metric this is a **cleanup round**, and it says
+so.
+
+**Where it stood (14 December 2026, Phase 282).** The eigenvalue program is in
 the graph, and the frame reads through it.  `solve eigenvalue problem for
 Y(X): d2(Y)/dX2 + lambda*Y = 0; BC; BC` -- the fifth instruction of
 `runtime/derivation_two_frames` -- is now the typed planner's **eigenvalue

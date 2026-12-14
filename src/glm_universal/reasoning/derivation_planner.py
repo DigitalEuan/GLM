@@ -22,6 +22,12 @@ No float is built anywhere: premises are read as :class:`fractions.Fraction`,
 the arithmetic is Fraction arithmetic, and the answer is rendered by
 :func:`exact_forms.decimal` or as a fraction (D7, D21).
 
+*Last altered 14 December 2026 (Phase 283, `BUILD_ORDER.md` #4: the
+``derive transmission coefficient for V(x) = ...`` program of
+``runtime/derivation_two_frames`` is a law here too --
+:func:`ask_transmission` reads the frame's own phrasing and runs
+:func:`plan_task`, so the frame keeps no reader of its own).*
+
 *Last altered 14 December 2026 (Phase 282, `BUILD_ORDER.md` #4: the
 ``solve eigenvalue problem for Y(X): ...`` program of
 ``runtime/derivation_two_frames`` is a law here too --
@@ -113,6 +119,9 @@ __all__ = [
     "EIGEN_ASK",
     "eigen_task",
     "ask_eigenvalue_problem",
+    "TRANSMISSION_ASK",
+    "transmission_task",
+    "ask_transmission",
     "declared_report",
     "plan_task",
     "run_all",
@@ -130,7 +139,8 @@ PRECONDITIONS: Tuple[str, ...] = ("law", "data", "unit", "unknowns")
 #: the support and the constraint of a maximum-entropy problem (Phase 281),
 #: whose values are symbols (``mu``, ``sigma^2``) and intervals, not numbers.
 SYMBOL_UNITS: Tuple[str, ...] = ("formula", "element", "codeword", "support",
-                                 "constraint", "equation", "condition")
+                                 "constraint", "equation", "condition",
+                                 "potential", "relation")
 
 #: The steps a declared derivation runs: the four checks in their declared
 #: order, then the value.  A declared task carries no hand-written step list,
@@ -212,6 +222,14 @@ LAWS: Dict[str, Law] = {
         "y'' + lambda*y = 0 with two end conditions has lambda = k^2, and the "
         "zeros of the determinant are the spectrum",
         ("an equation", "a condition")),
+    #  A fifth program moved into the graph (Phase 283): the transmission
+    #  coefficient of a potential at one point, whose law is the matching of
+    #  psi and psi' at that point and R + T = 1.
+    "transmission": Law(
+        "transmission",
+        "T = the transmitted flux over the incident flux from the matching "
+        "conditions at x = 0, and R + T = 1",
+        ("a potential", "an energy relation")),
 }
 
 #: The element names the fraction law knows, as symbols.
@@ -283,6 +301,8 @@ def _asked_law(question: str) -> Optional[str]:
         return "maximum entropy"
     if "eigenvalue" in text:
         return "eigenvalue problem"
+    if "transmission coefficient" in text:
+        return "transmission"
     if "prefix code" in text:
         return "prefix code"
     if "molar mass" in text:
@@ -615,6 +635,9 @@ def plan_task(task: Task) -> Dict[str, object]:
     if asked == "eigenvalue problem" and "equation" not in by_name:
         return _refusal("law", f"refused: {law.says} needs an equation, and "
                         "none is declared", "no equation", plan)
+    if asked == "transmission" and "potential" not in by_name:
+        return _refusal("law", f"refused: {law.says} needs a potential, and "
+                        "none is declared", "no potential", plan)
 
     #  -- 2. the data ------------------------------------------------------
     for name, value, unit, _source in premises:
@@ -649,6 +672,8 @@ def plan_task(task: Task) -> Dict[str, object]:
         return _maximum_entropy(by_name, plan)
     if asked == "eigenvalue problem":
         return _eigenvalue_problem(by_name, plan)
+    if asked == "transmission":
+        return _transmission(by_name, plan)
     try:
         computed = _compute(asked, by_name, task.question)
     except LawRefusal as refusal:              # a law whose divisor is 0
@@ -760,6 +785,17 @@ def _unit_check(asked: str,
             if unit not in ("constraint", "?"):
                 return unit, (f"a constraint is written in the unit constraint, "
                               f"and {unit} is not one")
+    if asked == "transmission":
+        if "potential" in by_name and unit_of("potential") not in \
+                ("potential", "?"):
+            return unit_of("potential"), (
+                f"a potential is written in the unit potential, and "
+                f"{unit_of('potential')} is not one")
+        if "relation" in by_name:
+            unit = unit_of("relation")
+            if unit not in ("relation", "?"):
+                return unit, (f"an energy relation is written in the unit "
+                              f"relation, and {unit} is not one")
     if asked == "eigenvalue problem":
         if "equation" in by_name and unit_of("equation") not in ("equation", "?"):
             return unit_of("equation"), (
@@ -1187,6 +1223,129 @@ def ask_eigenvalue_problem(text: str) -> Optional[Dict[str, object]]:
     got = dict(plan_task(task))
     got["parts"] = parts
     return got
+
+
+def _transmission(by_name: Dict[str, Tuple[str, str, str, str]],
+                  plan: Sequence[str]) -> Dict[str, object]:
+    """The transmission coefficient, by the program's own law.
+
+    :func:`reasoning.spectral.transmission` solves the matching conditions at
+    ``x = 0`` by Cramer's rule and checks ``R + T = 1``, so the typed planner
+    and the frame of ``runtime/derivation_two_frames`` compute one coefficient
+    from one definition (D21).  The energy relation is optional, because a
+    delta or no step needs none; a step without it is the program's refusal.
+
+    The program's own refusal is the law's: a potential at another point, two
+    deltas or a second step is ``UNSUPPORTED``, a term that is not a delta or
+    a step is ``UNREADABLE``, and so is a step whose energy side is not said.
+    The program's record comes back on ``"scattering"``, so a caller that must
+    rebuild the column-3 script parses nothing itself.
+    """
+    relation = by_name["relation"][1] if "relation" in by_name else None
+    try:
+        scattering = SP.transmission(by_name["potential"][1], relation)
+    except SP.SpectralError as refusal:
+        return _refusal("law", f"refused: {refusal.why}", refusal.code, plan)
+    defs = []
+    if scattering.has_step:
+        defs.append("k1 = sqrt(2*m*E)/hbar")
+        defs.append("kappa = sqrt(2*m*(V0 - E))/hbar" if scattering.below
+                    else "k2 = sqrt(2*m*(E - V0))/hbar")
+    else:
+        defs.append("k = sqrt(2*m*E)/hbar")
+    if scattering.has_delta:
+        strength = scattering.strength
+        defs.append(f"g = {'-' if strength.startswith('-') else ''}"
+                    f"2*m*{strength.lstrip('-')}/hbar^2")
+    if scattering.below:
+        text = ("T = 0: below the step the transmitted wave decays as "
+                "exp(-kappa*x) and carries no current; |r|^2 = 1, total "
+                "reflection")
+    elif scattering.T_energy is not None:
+        text = (f"T = {scattering.T_energy} (= {scattering.T_text}), "
+                "R = 1 - T")
+    else:
+        text = f"T = {scattering.T_text}, R = 1 - T"
+    text += " (" + ", ".join(defs) + ")"
+    answer = _answer(text, scattering.T_energy or scattering.T_text, plan,
+                     "transmission")
+    answer["scattering"] = scattering
+    return answer
+
+
+#: The instruction the frame of ``runtime/derivation_two_frames`` reads, kept
+#: here beside the law it reaches so the two words cannot drift apart.
+TRANSMISSION_ASK = "derive transmission coefficient for "
+
+
+def _transmission_parts(text: str) -> Optional[Tuple[str, Optional[str]]]:
+    """``(potential, relation)`` from the frame's transmission instruction."""
+    low = text.lower()
+    start = low.find(TRANSMISSION_ASK)
+    if start < 0:
+        return None
+    match = re.match(r"V\(x\)\s*=\s*([^,]*)(?:,\s*(.*))?$",
+                     text[start + len(TRANSMISSION_ASK):].strip())
+    if not match:
+        return None
+    potential = "".join(match.group(1).split())
+    relation = "".join((match.group(2) or "").split()) or None
+    if not potential:
+        return None
+    return potential, relation
+
+
+def transmission_task(text: str) -> Optional[Task]:
+    """The frame's transmission instruction read as this planner's task.
+
+    *derive transmission coefficient for V(x) = V0*step(x), E > V0* becomes
+    ``potential=V0*step(x) potential; relation=E>V0 relation at what is the
+    transmission coefficient?``.
+
+    Raises :class:`ValueError` when a value cannot be declared, so the caller
+    shows one refusal and parses nothing again.
+    """
+    parts = _transmission_parts(text)
+    return None if parts is None else parse_declared(
+        _transmission_declaration(parts))
+
+
+def _transmission_declaration(parts: Tuple[str, Optional[str]]) -> str:
+    """The declaration of a potential and its energy relation, from the parts.
+
+    The whitespace is removed because the program removes it itself, so the
+    declared value and the frame's text are one potential (D21).
+    """
+    potential, relation = parts
+    premises = [f"potential={potential} potential"]
+    if relation is not None:
+        premises.append(f"relation={relation} relation")
+    return "; ".join(premises) + \
+        " at what is the transmission coefficient?"
+
+
+def ask_transmission(text: str) -> Optional[Dict[str, object]]:
+    """The frame's transmission instruction, answered by this planner's law.
+
+    One reader and one refusal model for both the frame of
+    ``runtime/derivation_two_frames`` and the declared path: the potential and
+    its energy relation are written as a declaration and run through
+    :func:`plan_task`, so a hole, a wrong unit, an unknown relation and a
+    missing potential are refused at their own precondition, and the program's
+    ``UNSUPPORTED`` and ``UNREADABLE`` refusals are the law's.
+
+    ``None`` when the text is not this instruction.  The program's record
+    (:class:`reasoning.spectral.Scattering`) comes back on ``"scattering"``,
+    so a caller that must rebuild the column-3 script parses nothing itself.
+    """
+    parts = _transmission_parts(text)
+    if parts is None:
+        return None
+    try:
+        task = parse_declared(_transmission_declaration(parts))
+    except ValueError as error:
+        return _refusal("declaration", f"refused: {error}", "", DECLARED_PLAN)
+    return dict(plan_task(task))
 
 
 def _factor_for(unit: str, by_name: Dict[str, Tuple[str, str, str, str]]) -> Optional[Fraction]:

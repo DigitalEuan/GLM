@@ -1,6 +1,63 @@
 # Whiteboard — the round in progress
 
-## No round in flight — the eigenvalue frame reads through the law too (14 December 2026, Phase 282) — **a cleanup round by the metric**
+## No round in flight — the transmission frame reads through the law too (14 December 2026, Phase 283) — **a cleanup round by the metric**
+
+**The line.** Move `BUILD_ORDER.md` #4's next `runtime/derivation_*` operation
+-- the transmission coefficient -- into the typed planner through the same
+one-reader pattern as the code, entropy and eigenvalue operations, and declare
+its benchmark before measuring it.
+
+**One reader.** `derive transmission coefficient for V(x) = V0*step(x), E > V0`
+is now the planner's **transmission** law.
+`reasoning.derivation_planner.ask_transmission` writes the words as a
+declaration (`potential=V0*step(x) potential; relation=E>V0 relation`) and runs
+`plan_task`; `reasoning.spectral.transmission` solves the matching conditions
+at `x = 0` by Cramer's rule and checks `R + T = 1`, so the frame and the
+declared path compute one coefficient by one definition (D21).  The frame
+(`scattering_reading`) parses nothing: it prints the law's answer and rebuilds
+its column-3 script from the record that comes back.  The energy relation is
+optional, because a delta needs none; a step without one is the program's own
+refusal.
+
+| declared potential | answer |
+|---|---|
+| alpha*delta(x) | T = 1/(1 + m*alpha^2/(2*hbar^2*E)) (= 1/(1 + g^2/(4*k^2))), R = 1 - T (k = sqrt(2*m*E)/hbar, g = 2*m*alpha/hbar^2) |
+| -beta*delta(x) | T = 1/(1 + m*beta^2/(2*hbar^2*E)) (= 1/(1 + g^2/(4*k^2))), R = 1 - T (k = …, g = -2*m*beta/hbar^2) |
+| V0*step(x), E > V0 | T = 4*k1*k2/(k1 + k2)^2, R = 1 - T (k1 = …, k2 = sqrt(2*m*(E - V0))/hbar) |
+| V0*step(x), E < V0 | T = 0: below the step the transmitted wave decays as exp(-kappa*x) and carries no current; \|r\|^2 = 1, total reflection |
+| V0*step(x) + alpha*delta(x), E > V0 | T = 4*k1*k2/((k1 + k2)^2 + (2*m*alpha/hbar^2)^2), R = 1 - T |
+| alpha*delta(x) + beta*delta(x) | refused `UNSUPPORTED`: two deltas |
+| V0*step(x), energy side unsaid | refused `UNREADABLE`: say whether E > V0 or E < V0 |
+| alpha*delta(x-1) | refused `UNSUPPORTED`: a potential at more than one point |
+| 3 | refused `UNREADABLE`: cannot read the term |
+
+The first five are the program's own declared cases.  The last four are its own
+refusals, kept as the law's and shown by the frame with the same codes.
+
+**The gate, written before the law was measured** (D13),
+`tests/test_derivation_planner.py::TestTheTransmissionLaw` and
+`tests/test_derivation_two.py::TestTheTransmissionFrameReadsThroughTheLaw`: the
+program's own five potentials give its own coefficient through the law -- **5 of
+5, 0 wrong**; its own four refusals are the law's, in its own words; four
+controls are refused at their own precondition (no potential at the law, a hole
+at the data, a potential in metres at the unit, an unknown relation at the
+unknowns); the frame's answer is exactly the law's; and a patched
+`ask_transmission` is what answers, which shows the frame has no reader of its
+own.  Seen: **112 passed** in the two files, `other_marks` **13 of 13** and
+`refusal_marks` **14 of 14** unchanged.
+
+**What did not move.** `derived` is still 2 of 6 and reach still 19 of 20, so by
+the metric this is a **cleanup round**, and it says so.
+
+**Not run.** No corpus check, cache census, pinned take or sign-off gate: they
+are held (`AGENTS.md` §0).  Lean is not installed.  No scored set was re-taken.
+
+**Next.** #4's remaining work: the FFT in the same graph, the rate posterior
+beside it, the layer-escalation instrument, and the Lean-backed certificates.
+
+---
+
+## Stood — the eigenvalue frame reads through the law too (14 December 2026, Phase 282) — **a cleanup round by the metric**
 
 **The line.** Move `BUILD_ORDER.md` #4's next `runtime/derivation_*` operation
 -- the eigenvalue problem -- into the typed planner through the same one-reader
