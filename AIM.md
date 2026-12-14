@@ -123,7 +123,11 @@ answers 19 and its plan's frame is named for each (field 6, describe 2, and one
 each of arithmetic, compare, convert, count, dimension, gcd-lcm, meaning, prime,
 relation, returns, verify); the **grammar** gives the one refusal, which is the
 question nothing holds. So 19 of 20 is the typed planner's own, and 19 of 20
-answers carry the plan that gave them.
+answers carry the plan that gave them. **What the plans class themselves** is
+printed with it, because reach is not derivation: of the 19 answers, 7 are
+`derive` (a compare, arithmetic, prime, gcd, verify, a conversion, a molar mass)
+and 12 are `table` (a field or a description the register holds). The split is
+the first figure `BUILD_ORDER.md` #3 asks for; the rest of #3 is open.
 
 The gate is read on the **question path**, because that is the path a question
 takes, and it holds:

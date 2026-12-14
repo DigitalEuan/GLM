@@ -29,8 +29,10 @@ raise the ledger.  A ``derive`` counts when a fresh interpreter re-derives it
 *Last altered 14 December 2026 (Phase 274: reach is printed twice -- the
 grammar alone from the cached blockers run, and the question path through the
 router, run live -- because a user's question does not take the grammar alone;
-and the question path names the reader that gave each verdict, because the
-router's last surface is the typed planner, the grammar and stepwise together).*
+and the question path names the reader and the plan that gave each verdict,
+because the router's last surface is the typed planner, the grammar and stepwise
+together; and the plan's own class is counted, so the reach figure is split into
+the answers looked up and the answers worked out).*
 
 *Last altered 14 December 2026 (Phase 272: the planner's thirty tasks are
 re-derived one record apiece by `reasoning.derive_tasks`, and the count is
@@ -169,22 +171,34 @@ def reader_of(solution: object) -> str:
     return "grammar"
 
 
-def plan_of(solution: object) -> str:
-    """The frame of the plan that answered, or ``""`` when none did.
+def chosen_plan(solution: object) -> Dict[str, str]:
+    """The plan that answered, as its frame and its faculty, or ``{}``.
 
-    The gate of `BUILD_ORDER.md` #2 asks that every answer carry its selected
-    plan.  The typed planner puts the chosen plan in the solution's payload, and
-    its frame is the smallest true name of it.
+    The typed planner puts the chosen plan in the solution's payload.  Its frame
+    is the smallest true name of the plan, and its faculty says whether the
+    answer was looked up (``table``) or worked out (``derive``) -- the split
+    `BUILD_ORDER.md` #3 asks for as a first-class figure.
     """
     payload = getattr(solution, "payload", None)
     if not isinstance(payload, dict):
-        return ""
+        return {}
     plan = payload.get("plan")
     if isinstance(plan, tuple) and plan and isinstance(plan[0], dict):
         plan = plan[0]
-    if isinstance(plan, dict):
-        return str(plan.get("frame") or "")
-    return ""
+    if not isinstance(plan, dict):
+        return {}
+    return {"frame": str(plan.get("frame") or ""),
+            "faculty": str(plan.get("faculty") or "")}
+
+
+def plan_of(solution: object) -> str:
+    """The frame of the plan that answered, or ``""`` when none did."""
+    return chosen_plan(solution).get("frame", "")
+
+
+def faculty_of(solution: object) -> str:
+    """``table`` or ``derive``, as the answering plan classes itself."""
+    return chosen_plan(solution).get("faculty", "")
 
 
 def reach_on_the_question_path(session=None) -> Dict[str, object]:
@@ -223,7 +237,8 @@ def reach_on_the_question_path(session=None) -> Dict[str, object]:
             solution = ask_routed(self.inner, text)
             seen[text] = {"surface": surface_of(text),
                           "reader": reader_of(solution),
-                          "plan": plan_of(solution)}
+                          "plan": plan_of(solution),
+                          "faculty": faculty_of(solution)}
             return solution
 
     inner = GeometricSession() if session is None else session
@@ -235,6 +250,7 @@ def reach_on_the_question_path(session=None) -> Dict[str, object]:
     by_surface = {"canonical": {}, "paraphrased": {}}
     by_reader = {"canonical": {}, "paraphrased": {}}
     by_frame = {"canonical": {}, "paraphrased": {}}
+    by_faculty = {"canonical": {}, "paraphrased": {}}
     for row in report["rows"]:
         found: Dict[str, Dict[str, str]] = {}
         for which, text in (("canonical", "question"),
@@ -246,6 +262,9 @@ def reach_on_the_question_path(session=None) -> Dict[str, object]:
             if got["plan"]:
                 frames = by_frame[which]                    # type: ignore[index]
                 frames[got["plan"]] = frames.get(got["plan"], 0) + 1
+            if got["faculty"]:
+                classes = by_faculty[which]                 # type: ignore[index]
+                classes[got["faculty"]] = classes.get(got["faculty"], 0) + 1
             verdict = str(row[which]["verdict"])     # type: ignore[index]
             for counts, name in ((by_surface, got["surface"]),
                                  (by_reader, got["reader"])):
@@ -257,6 +276,7 @@ def reach_on_the_question_path(session=None) -> Dict[str, object]:
     report["by_surface"] = by_surface
     report["by_reader"] = by_reader
     report["by_frame"] = by_frame
+    report["by_faculty"] = by_faculty
     report["plans_named"] = {
         which: sum(1 for found in answers.values() if found[which]["plan"])
         for which in ("canonical", "paraphrased")}
@@ -409,6 +429,14 @@ def report(do_eval: bool = False, do_deep: bool = False) -> str:
                      f"{live['plans_named']['canonical']} of 20 canonical, "
                      f"{live['plans_named']['paraphrased']} of 20 "
                      f"paraphrased"))
+    for which in ("canonical", "paraphrased"):
+        classes = live["by_faculty"][which]
+        said = "; ".join(f"{name} {count}"
+                         for name, count in sorted(classes.items()))
+        unplanned = 20 - sum(classes.values())
+        out.append(_line(f"derive or recall ({which})",
+                         f"{said}; {unplanned} with no plan",
+                         "recall is not a derive (AIM.md)"))
     out.append("  the surface, the reader and the plan that gave each verdict, "
                "canonical | paraphrased:")
     for key, found in live["answers"].items():

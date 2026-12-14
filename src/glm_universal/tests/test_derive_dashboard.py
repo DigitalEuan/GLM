@@ -102,9 +102,11 @@ def test_the_question_path_says_whose_reading_each_verdict_is():
     answers = got["answers"]
     assert len(answers) == 20
     assert answers["math-prime"]["canonical"] == {
-        "surface": "planner", "reader": "typed planner", "plan": "prime"}
+        "surface": "planner", "reader": "typed planner", "plan": "prime",
+        "faculty": "derive"}
     assert answers["nl-unknown"]["canonical"] == {
-        "surface": "planner", "reader": "grammar", "plan": ""}
+        "surface": "planner", "reader": "grammar", "plan": "",
+        "faculty": ""}
     assert answers["nl-unknown"]["paraphrased"]["reader"] == "grammar"
 
     #  The gate's other half: an answer carries the plan that gave it, and a
@@ -115,6 +117,13 @@ def test_the_question_path_says_whose_reading_each_verdict_is():
         "describe": 2, "dimension": 1, "field": 6, "gcd-lcm": 1,
         "meaning": 1, "prime": 1, "relation": 1, "returns": 1,
         "verify": 1}
+
+    #  The split `BUILD_ORDER.md` #3 asks for as a first-class figure: of the
+    #  19 answers, 7 are the plan's own `derive` and 12 are recalled.
+    assert got["by_faculty"]["canonical"] == {"derive": 7, "table": 12}
+    assert got["by_faculty"]["paraphrased"] == {"derive": 7, "table": 12}
+    assert answers["math-prime"]["canonical"]["faculty"] == "derive"
+    assert answers["chem-weight"]["canonical"]["faculty"] == "table"
 
 
 def test_the_report_prints_the_figures_and_writes_nothing():
@@ -138,6 +147,8 @@ def test_the_report_prints_the_figures_and_writes_nothing():
     assert "answers carrying a plan" in text
     assert "19 of 20 canonical, 19 of 20 paraphrased" in text
     assert "the plan that answered (canonical)" in text
+    assert "derive or recall (canonical)" in text
+    assert "derive 7; table 12; 1 with no plan" in text
     assert "cleanup round" in text
 
 

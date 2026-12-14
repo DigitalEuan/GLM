@@ -42,6 +42,13 @@ compare, convert, count, dimension, gcd-lcm, meaning, prime, relation, returns,
 verify -- and the refusal carries none, because no plan answered it. The gate's
 last demand therefore holds: 19 of 19 answers carry their selected plan.
 
+**Reach is not derivation.** The report also counts the class each plan gives
+itself, and it is the first figure of `BUILD_ORDER.md` #3: of the 19 answers
+**7 are `derive`** (compare, arithmetic, prime, gcd, verify, convert, molar mass)
+and **12 are `table`** (a field or a description the register holds). So 19 of 20
+on the question path is 7 worked out and 12 looked up, and the dashboard prints
+both numbers beside the reach line.
+
 **Does it move the aim?** The reach figure moves: 2 correct and 17 of 20 stable
 as printed, against 19 correct and 20 of 20 on the path a question takes. It
 moves **as a figure**, not as a capability -- the router already reached these
