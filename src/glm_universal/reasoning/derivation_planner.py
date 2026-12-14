@@ -22,6 +22,11 @@ No float is built anywhere: premises are read as :class:`fractions.Fraction`,
 the arithmetic is Fraction arithmetic, and the answer is rendered by
 :func:`exact_forms.decimal` or as a fraction (D7, D21).
 
+*Last altered 14 December 2026 (Phase 279, `BUILD_ORDER.md` #4: the frame of
+``runtime/derivation_two_frames`` now reads its own phrasing through
+:func:`ask_prefix_code`, so the frame and the declared path share one reader and
+one refusal model).*
+
 *Last altered 14 December 2026 (Phase 278, `BUILD_ORDER.md` #4: a program of
 ``runtime/derivation_two_frames`` moved into the graph -- the canonical prefix
 code of a list of lengths, under Kraft's law, computed by the program's own
@@ -70,6 +75,9 @@ __all__ = [
     "parse_declared",
     "plan_declared",
     "ask_geometry",
+    "PREFIX_CODE_ASK",
+    "prefix_code_task",
+    "ask_prefix_code",
     "declared_report",
     "plan_task",
     "run_all",
@@ -640,6 +648,71 @@ def _prefix_code(by_name: Dict[str, Tuple[str, str, str, str]],
     kraft = kraft_sum(counts, base)
     return _answer(f"prefix code {', '.join(code)} (Kraft sum "
                    f"{render(kraft)} <= 1)", render(kraft), plan, "prefix code")
+
+
+#: The instruction the frame of ``runtime/derivation_two_frames`` reads, kept
+#: here beside the law it reaches so the two words cannot drift apart.
+PREFIX_CODE_ASK = "construct prefix code with lengths "
+
+
+def prefix_code_task(text: str) -> Optional[Task]:
+    """The frame's instruction read as this planner's task, or ``None``.
+
+    *construct prefix code with lengths 1, 2, 3, 3 over 3 symbols* becomes
+    ``length 1=1 -; …; alphabet=3 - at what is the prefix code for these
+    lengths?``.  ``over D symbols`` is optional, and 2 when it is absent.
+
+    Raises :class:`ValueError` when a length is not a value the declaration
+    takes, so the caller shows one refusal and parses nothing again.
+    """
+    low = text.lower()
+    start = low.find(PREFIX_CODE_ASK)
+    if start < 0:
+        return None
+    body = text[start + len(PREFIX_CODE_ASK):].strip()
+    alphabet = 2
+    match = re.search(r"\s+over\s+(\d+)\s+symbols?\s*$", body, re.IGNORECASE)
+    if match:
+        alphabet = int(match.group(1))
+        body = body[:match.start()].strip()
+    if not body:
+        return None
+    premises = "; ".join(f"length {axis}={value} -"
+                         for axis, value in
+                         enumerate((token.strip() for token in body.split(",")),
+                                   start=1))
+    return parse_declared(f"{premises}; alphabet={alphabet} - at what is the "
+                          "prefix code for these lengths?")
+
+
+def ask_prefix_code(text: str) -> Optional[Dict[str, object]]:
+    """The frame's instruction, answered by this planner's prefix-code law.
+
+    One reader and one refusal model for both the frame of
+    ``runtime/derivation_two_frames`` and the declared path: the question is
+    written as a declaration and run through :func:`plan_task`, so a length
+    that is not a whole number is refused by the law the frame and the graph
+    both use, and the program's ``KRAFT_VIOLATED`` refusal is the law's.
+
+    ``None`` when the text names no lengths.  The whole lengths and the
+    alphabet size come back beside the plan's own record, on ``"lengths"`` and
+    ``"alphabet"``, so a caller that must rebuild the code for a column-3
+    script parses nothing itself.
+    """
+    try:
+        task = prefix_code_task(text)
+    except ValueError as error:
+        return _refusal("declaration", f"refused: {error}", "", DECLARED_PLAN)
+    if task is None:
+        return None
+    got = dict(plan_task(task))
+    lengths, alphabet = _code_lengths(_premises_by_name(task.premises))
+    values = [_value(value) for _axis, value, _unit in lengths]
+    if values and all(v is not None and v.denominator == 1 for v in values) \
+            and alphabet is not None and alphabet.denominator == 1:
+        got["lengths"] = [int(v) for v in values if v is not None]
+        got["alphabet"] = int(alphabet)
+    return got
 
 
 def _factor_for(unit: str, by_name: Dict[str, Tuple[str, str, str, str]]) -> Optional[Fraction]:

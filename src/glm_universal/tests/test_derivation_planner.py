@@ -5,6 +5,11 @@ Created 10 December 2026 (the roadmap round, P3).  The marks are those of
 written; the answer key is ``reasoning.derivation_tasks``, which was declared
 on 9 December and is not touched here.
 
+*Last altered 14 December 2026 (Phase 279, `BUILD_ORDER.md` #4: the frame's own
+phrasing, `construct prefix code with lengths 1, 2, 3, 3`, is read by
+`ask_prefix_code` and answered by the same law, so the frame and the declared
+path share one reader and one refusal model).*
+
 *Last altered 14 December 2026 (Phase 278, `BUILD_ORDER.md` #4: the router keeps
 the law's own refusal for a text the geometry reading takes, so two points of
 different lengths are told their dimension is wrong; and the prefix-code
@@ -342,6 +347,29 @@ class TestThePrefixCodeLaw:
             assert not got["ok"], text
             assert got["precondition"] == precondition, text
             assert word in got["text"], text
+
+    def test_the_frames_phrasing_is_read_here(self):
+        """Phase 279: the frame's instruction is this planner's reader.
+
+        `construct prefix code with lengths 1, 2, 3, 3 [over 3 symbols]` gives
+        the same answer the declared form gives, and comes back with the whole
+        lengths and the alphabet size a column-3 script needs.
+        """
+        got = dp.ask_prefix_code("construct prefix code with lengths "
+                                 "1, 2, 3, 3")
+        assert got["ok"] and got["answer"] == self.DERIVATIONS[0][1]
+        assert got["lengths"] == [1, 2, 3, 3] and got["alphabet"] == 2
+        base3 = dp.ask_prefix_code("construct prefix code with lengths "
+                                   "1, 1, 2, 2 over 3 symbols")
+        assert base3["ok"] and base3["answer"] == self.DERIVATIONS[2][1]
+        assert base3["alphabet"] == 3
+        assert dp.ask_prefix_code("what is the weather in Lisbon") is None
+
+    def test_the_frames_kraft_refusal_is_the_laws_and_carries_the_counts(self):
+        got = dp.ask_prefix_code("construct prefix code with lengths 1, 1, 2")
+        assert not got["ok"] and got["precondition"] == "law"
+        assert got["witness"] == "KRAFT_VIOLATED"
+        assert got["lengths"] == [1, 1, 2] and got["alphabet"] == 2
 
     def test_the_code_is_the_programs_own(self):
         """One definition: the planner builds the code the frame builds."""

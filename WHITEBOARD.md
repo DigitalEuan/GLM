@@ -1,5 +1,55 @@
 # Whiteboard — the round in progress
 
+## No round in flight — one reader for the prefix code (14 December 2026, Phase 279) — **a cleanup round by the metric**
+
+**The line.** The prefix-code program is a law of the typed planner, but the
+frame still read `construct prefix code with lengths 1, 2, 3, 3` with its own
+parser.  Make the frame's phrasing reach the same law, so there is one reader
+and one refusal model, and hold it with a test.
+
+**One reader.** `reasoning.derivation_planner.ask_prefix_code` reads the frame's
+instruction: `construct prefix code with lengths 1, 2, 3, 3 [over 3 symbols]`
+becomes a declaration and runs the planner's prefix-code law.  The frame
+(`runtime/derivation_two_frames.prefix_reading`) calls it and keeps only what is
+its own -- the column-1 reading and the column-3 script that rebuilds the code
+and rejects a mutated one.  The whole lengths and the alphabet size come back
+with the plan's record, so the frame parses nothing again for its script.
+
+| question | verdict |
+|---|---|
+| construct prefix code with lengths 1, 2, 3, 3 | prefix code 0, 10, 110, 111 (Kraft sum 1 <= 1) |
+| construct prefix code with lengths 1, 1, 2, 2 over 3 symbols | prefix code 0, 1, 20, 21 (Kraft sum 8/9 <= 1) |
+| construct prefix code with lengths 1, 1, 2 | refused `KRAFT_VIOLATED`: the Kraft sum is 5/4 > 1 … |
+| construct prefix code with lengths 3/2, 2 | refused: a code length and an alphabet size are whole numbers |
+
+The last row is new behaviour: a length that is not a whole number is now
+refused by the law, in the law's words, not by a second reader.
+
+**One refusal model.** The Kraft refusal is the planner's law refusal, carried
+with the witness `KRAFT_VIOLATED`, so the frame keeps its declared code.
+
+**The gate, written before the frame was rewired** (D13),
+`tests/test_derivation_two.py::TestThePrefixFrameReadsThroughTheLaw`: the frame's
+phrasing gives exactly the planner's answer; a patched `ask_prefix_code` is what
+answers, which shows the frame has no reader of its own; the declared
+`KRAFT_VIOLATED` code stays; a length of 3/2 is refused by the law.  Seen: **4 of
+4**.  Two more tests in `tests/test_derivation_planner.py` read the frame's
+phrasing in the planner and check the Kraft refusal carries the lengths.
+
+**What did not move.** The frame's declared cases still hold: `code_marks`
+**11 of 11**, `refusal_marks` **14 of 14**.  `derived` is still 2 of 6 and reach
+still 19 of 20, so by the metric this is a **cleanup round**, and it says so.
+
+**Not run.** No corpus check, cache census, pinned take or sign-off gate: they
+are held (`AGENTS.md` §0).  Lean is not installed.  No scored set was re-taken.
+Tests seen: `test_derivation_planner.py` and `test_derivation_two.py` =
+**70 passed**; `tools dates` sound.
+
+**Next.** #4's remaining work: move the rest of `runtime/derivation_*` into the
+same graph, the layer-escalation instrument, and the Lean-backed certificates.
+
+---
+
 ## No round in flight — a named refusal, and one runtime program in the graph (14 December 2026, Phase 278) — **a cleanup round by the metric**
 
 **The line.** Three asks: let the geometry law's refusal through the router,

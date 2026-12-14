@@ -227,7 +227,23 @@ derives. Extend the exact-arithmetic `dynamics` cases into reusable templates.
 **Gate.** Each new derivation class passes its own pre-registered benchmark (≥90% exact,
 0 confident-wrong); each Lean-backed derive builds clean, 0 `sorry`.
 
-**Where it stands (14 December 2026, Phase 278).** One program of
+**Where it stands (14 December 2026, Phase 279).** The frame and the graph now
+share one reader.  The prefix-code operation of `runtime/derivation_two_frames`
+reads its own phrasing -- `construct prefix code with lengths 1, 2, 3, 3 [over 3
+symbols]` -- through `reasoning.derivation_planner.ask_prefix_code`: the
+instruction is written as a declaration and run through the planner's
+prefix-code law, so the frame keeps no parser of its own and a length that is
+not a whole number is refused by the law's own words.  The frame keeps what is
+its own: its column 1 and the column-3 script that rebuilds the code and rejects
+a mutated one.  Its declared cases still hold -- `code_marks` 11 of 11,
+`refusal_marks` 14 of 14 -- and the Kraft refusal keeps the frame's
+`KRAFT_VIOLATED` code.  Held by four tests in
+`tests/test_derivation_two.py::TestThePrefixFrameReadsThroughTheLaw` (the frame's
+answer equal to the law's, a patched reader proving the frame has none of its
+own, the declared Kraft code, and the law's refusal for a length of 3/2) and two
+more in `tests/test_derivation_planner.py`.
+
+**Where it stood (14 December 2026, Phase 278).** One program of
 `runtime/derivation_*` is in the typed graph.  The **prefix-code** program of
 `runtime/derivation_two_frames` is now a law of `reasoning.derivation_planner`:
 `length 1=1 -; …; alphabet=2 -` premises give the canonical prefix code and its

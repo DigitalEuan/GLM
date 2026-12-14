@@ -70,6 +70,52 @@ class TestCodes(unittest.TestCase):
         self.assertEqual(out["construction_failures"], 0)
 
 
+class TestThePrefixFrameReadsThroughTheLaw(unittest.TestCase):
+    """`BUILD_ORDER.md` #4, Phase 279: one reader and one refusal model.
+
+    Declared before the frame was rewired: the frame's phrasing gives exactly
+    the answer the planner's law gives, the frame parses nothing itself (a
+    patched planner reader is what answers), its declared `KRAFT_VIOLATED`
+    code stays, and a length that is not a whole number is refused by the
+    planner's law rather than by a second reader.
+    """
+
+    def test_the_frames_phrasing_is_the_planners_answer(self):
+        from glm_universal.reasoning import derivation_planner as dp
+        question = C.PREFIX_CONSTRUCTIONS[0][1]
+        rd = DF.read_operation(question)
+        got = dp.ask_prefix_code(question)
+        self.assertTrue(rd.answered)
+        self.assertEqual(rd.value, got["answer"])
+        self.assertTrue(rd.value.startswith("prefix code 0, 10, 110, 111 "))
+
+    def test_the_frame_has_no_reader_of_its_own(self):
+        from unittest import mock
+        from glm_universal.reasoning import derivation_planner as dp
+
+        def fake(text):
+            return {"ok": True, "answer": "prefix code X (Kraft sum 1 <= 1)",
+                    "value": "1", "plan": [], "law": "prefix code",
+                    "precondition": None, "witness": "", "lengths": [1],
+                    "alphabet": 2}
+
+        with mock.patch.object(dp, "ask_prefix_code", fake):
+            rd = DF.read_operation("construct prefix code with lengths 1")
+        self.assertTrue(rd.answered)
+        self.assertEqual(rd.value, "prefix code X (Kraft sum 1 <= 1)")
+
+    def test_the_kraft_refusal_keeps_the_frames_declared_code(self):
+        rd = DF.read_operation("construct prefix code with lengths 1, 1, 2")
+        self.assertFalse(rd.answered)
+        self.assertEqual(rd.code, "KRAFT_VIOLATED")
+        self.assertIn("5/4", rd.value)
+
+    def test_a_length_that_is_not_whole_is_the_planners_refusal(self):
+        rd = DF.read_operation("construct prefix code with lengths 3/2, 2")
+        self.assertFalse(rd.answered)
+        self.assertIn("whole numbers", rd.value)
+
+
 class TestOperations(unittest.TestCase):
 
     def test_declared_maxent_eigen_and_the_rest(self):

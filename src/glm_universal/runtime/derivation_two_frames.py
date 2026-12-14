@@ -6,11 +6,14 @@ column-3 script (:mod:`glm_universal.runtime.derivation_two_scripts`):
 
 * ``prove information inequality: GIVENS |- CLAIM`` --
   :mod:`glm_universal.reasoning.info_inequality`;
-* ``decide unique decodability: W1, W2, ...`` and ``construct prefix code
-  with lengths L1, L2, ... [over D symbols]``, ``derive rate distortion
+* ``decide unique decodability: W1, W2, ...``, ``derive rate distortion
   function for SOURCE source with hamming distortion`` and ``derive rate
   posterior for k = K errors in n = N bits [on the machine's grid]`` --
-  :mod:`glm_universal.reasoning.coding_theory`;
+  :mod:`glm_universal.reasoning.coding_theory`; and ``construct prefix code
+  with lengths L1, L2, ... [over D symbols]``, which reads through
+  :func:`glm_universal.reasoning.derivation_planner.ask_prefix_code` -- the
+  typed planner's prefix-code law -- so the frame and the declared path share
+  one reader and one refusal model (Phase 279);
 * ``derive maximum entropy density on SUPPORT [with CONSTRAINTS]`` --
   :mod:`glm_universal.reasoning.maxent`;
 * ``solve eigenvalue problem for Y(X): d2(Y)/dX2 + lambda*Y = 0; BC; BC``
@@ -32,6 +35,10 @@ counting bound; the propositional core, proved by the G4ip prover of Phase
 Where a question also asks for an account (*explain the physical
 significance*), the computed part is answered and the rest is named as the
 refusal ``EXPLANATION`` inside the reading.
+
+*Last altered 14 December 2026 (Phase 279: the prefix-code operation reads its
+phrasing through `reasoning.derivation_planner.ask_prefix_code`, so the frame
+parses nothing itself and its refusals are the typed planner's).*
 """
 
 from __future__ import annotations
@@ -221,28 +228,34 @@ def code_reading(text: str, frame: str = "unique_decodability",
 
 def prefix_reading(text: str, frame: str = "prefix_code",
                    col1: str = "") -> Reading:
-    backing = "reasoning.coding_theory.canonical_prefix_code"
-    m = re.search(r"\bover\s+(\d+)\s+symbols?\s*$", text)
-    d = int(m.group(1)) if m else 2
-    body = text[:m.start()] if m else text
-    try:
-        lengths = [int(x) for x in body.split(",")]
-    except ValueError:
+    """The frame's phrasing, read and refused by the planner's own law.
+
+    *construct prefix code with lengths 1, 2, 3, 3 [over 3 symbols]* is written
+    as a declaration and handed to :func:`reasoning.derivation_planner.
+    ask_prefix_code` (Phase 279), so the frame keeps no reader of its own: one
+    reader, one law and one refusal model serve the frame and the typed graph.
+    The frame keeps what is its own, its column 1 and the column-3 script that
+    rebuilds the code and rejects a mutated one.
+    """
+    from ..reasoning.derivation_planner import ask_prefix_code
+    backing = "reasoning.derivation_planner.ask_prefix_code"
+    got = ask_prefix_code(PREFIX + text)
+    col1 = col1 or f"a prefix code with lengths {text}"
+    if got is None:
         return _refusal(frame, "UNREADABLE", "write lengths L1, L2, ...",
-                        col1 or text, backing=backing)
-    col1 = col1 or f"a prefix code over {d} symbols with lengths {lengths}"
-    try:
-        code = CT.canonical_prefix_code(lengths, d)
-    except CT.CodingError as e:
-        return _refusal(frame, e.code, e.why, col1,
-                        DS.kraft_refusal_script(lengths, d)
-                        if e.code == "KRAFT_VIOLATED" else None, backing)
-    shown = list(code)
+                        col1, backing=backing)
+    if not got["ok"]:
+        why = str(got["text"]).removeprefix("refused: ")
+        if got["witness"] == "KRAFT_VIOLATED":
+            return _refusal(frame, "KRAFT_VIOLATED", why, col1,
+                            DS.kraft_refusal_script(got["lengths"],
+                                                    got["alphabet"]), backing)
+        return _refusal(frame, "UNREADABLE", why, col1, backing=backing)
+    lengths, d = got["lengths"], got["alphabet"]
+    shown = list(CT.canonical_prefix_code(lengths, d))
     if MUTATE[0]:
         shown[-1] = shown[0]
-    k = CT.kraft_sum(lengths, d)
-    return Reading(frame, True, f"prefix code {', '.join(code)} (Kraft sum "
-                                f"{k} <= 1)", col1,
+    return Reading(frame, True, str(got["answer"]), col1,
                    "canonical construction: lengths in increasing order, each "
                    "codeword the previous one plus 1, shifted to its length",
                    DS.prefix_script(lengths, d, shown), backing=backing)
