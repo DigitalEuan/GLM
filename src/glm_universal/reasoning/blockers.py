@@ -44,13 +44,17 @@ assigns every measured result to exactly one of:
     but the answer is still something the register holds.
 ``derived``
     the system computes the answer itself, by exact arithmetic over values it
-    recovered.  Equation checking is the only operation here that reaches this
-    class, and it reaches it for one kind of claim.
+    recovered.  Two results reach this class by measurement (equation checking,
+    and the norm family's containment order), and five reach it by the rule of
+    :mod:`reasoning.derive_rule`: a registered record whose value a fresh
+    interpreter works out again from the declared premises alone.
 
 Exactness
 ---------
 Counts are integers and rates are :class:`~fractions.Fraction`.  No float is
 constructed anywhere in this module.
+
+*Last altered 14 December 2026 (Phase 285: the ledger carries five results more, one per law the typed planner gained this day, each added only after `reasoning.derive_rule.verify` re-derived its value in a fresh interpreter).*
 
 *Last altered 7 December 2026 (§5e round: a measurement takes the session it measures against from its caller, so no reasoning module names the runtime and the Lean development leaves its closure; studies/ITERATION_COST_STUDY.md §5l).*
 """
@@ -651,6 +655,40 @@ def faculty_ledger() -> Tuple[Dict[str, object], ...]:
          "why": ("every containment is composed from a handful of relative "
                  "rules and then checked on generated points; none is stored"),
          "measured_in": "glm_universal.substrate.norm_family"},
+        #  The five laws of the typed planner, each added here only after the
+        #  rule re-derived its value in a fresh interpreter (Phase 285).
+        {"result": "the periodic eigenvalue at m = 3 (lambda = 9)",
+         "class": "derived",
+         "why": ("the periodic law gives lambda = m^2, and a fresh interpreter "
+                 "re-derives 9 from the declared m and turn count alone "
+                 "(record ring-eigenvalue-m3)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        {"result": "the step-with-delta transmission at k1 = 1, k2 = 2, "
+                   "g = 2 (8/13)",
+         "class": "derived",
+         "why": ("the matching-conditions law gives "
+                 "T = 4*k1*k2/((k1 + k2)^2 + g^2), and a fresh interpreter "
+                 "re-derives 8/13 from the declared numbers alone (record "
+                 "step-delta-transmission-8-13)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        {"result": "the radix-2 butterfly count of size 8 (12)",
+         "class": "derived",
+         "why": ("the program reports 12 butterflies, and a fresh interpreter "
+                 "re-derives (N/2)*log2(N) = 12 from N alone (record "
+                 "fft-8-butterflies)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        {"result": "the uniform maximum-entropy density on [1, 5] (1/4)",
+         "class": "derived",
+         "why": ("the law's density field is 1/(b - a), and a fresh "
+                 "interpreter re-derives 1/4 from the declared ends alone "
+                 "(record uniform-density-1-5)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        {"result": "the Kraft sum of the code 0, 01, 011 (7/8)",
+         "class": "derived",
+         "why": ("the decider reads 7/8 as an exact Fraction, and a fresh "
+                 "interpreter re-derives it from the declared words and "
+                 "alphabet size alone (record ud-kraft-0-01-011)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
     )
 
 

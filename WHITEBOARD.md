@@ -1,6 +1,54 @@
 # Whiteboard — the round in progress
 
-## No round in flight — the FFT frame reads through the law too (14 December 2026, Phase 284) — **a cleanup round by the metric**
+## No round in flight — the ledger's derived share rises to 7 of 11 (14 December 2026, Phase 285)
+
+**The line.** Act on the answer given at the end of Phase 284: write a
+registered derivation for each law the planner gained this day, each with a
+re-derivation script, and add it to the ledger's measured results **only where
+`derive_rule.verify` passes**.
+
+**Five records, five scripts.** `reasoning.derive_rule.DECLARED` gains one
+record per law. Each value is worked out again in a fresh interpreter (`python
+-I`, premises as JSON on stdin, `Fraction` only, no import of this package):
+
+| record | value | the law's own output, at the declared premises |
+|---|---|---|
+| `ring-eigenvalue-m3` | 9 | the periodic law answers `m^2`; at m = 3 on one turn, k = m and lambda = 9 |
+| `step-delta-transmission-8-13` | 8/13 | the law answers `4*k1*k2/((k1 + k2)^2 + (2*m*alpha/hbar^2)^2)`; at k1 = 1, k2 = 2, g = 2 it is 8/13 |
+| `fft-8-butterflies` | 12 | the law answers `3 stages, 12 butterflies`; the script re-derives (N/2)*log2(N) = 12 from N = 8 |
+| `uniform-density-1-5` | 1/4 | the law's density field is `1/(b - a)`; on [1, 5] it is 1/4 (the entropy, ln(b - a), is not rational) |
+| `ud-kraft-0-01-011` | 7/8 | the decider reads the Kraft sum 7/8; the script sums 2^-len over the three words |
+
+**Which numbers are the tree's own.** Two values are numbers the programs
+report directly: the butterfly count and the Kraft sum. Three are the law's own
+formula at declared numbers, worked out by the script — the same shape as the
+older `stepwise-power-36` record. Each claim says which it is, and each
+`produced_by` names the planner question that produced the formula.
+
+**Seen.** `derive_rule.report()` reads **8 of 8 re-derived in a fresh
+interpreter**: the three older records and the five new ones. The rule's own
+four checks hold (`R1` is now every declared record, whatever the count is, not
+a typed three). A new test calls each law and holds the record to the law's
+own answer: `m^2`, `4*k1*k2/((k1 + k2)^2…`, `12 butterflies`, `f*(x) = 1/(b - a)`,
+`7/8`. The ledger now reads **table 1, addressed 3, derived 7**, so the share is
+**7/11 = 63.63%** (it was 2/6 = 33.33%). `test_derive_rule.py` and
+`test_derive_dashboard.py`: **21 passed** (9 and 12 collected).
+
+**What did not move.** Reach is still 19 of 20 with 0 wrong, and its one miss is
+the declared refusal. `not confident-wrong` holds at 0. So this round moves
+`derived` and not reach, and by the metric it is **not** a cleanup round.
+
+**What this does not claim.** The ledger is a declared census, and these five
+rows are added by the owner's instruction of this round, each behind a passing
+`verify`; a result counts only because a fresh interpreter re-derived it. No
+scored set was re-taken, no held check ran, and Lean is not installed.
+
+**Next.** Reach widens by adding questions the machine answers now — the six new
+laws are exactly such questions — and #4's last operation is the rate posterior.
+
+---
+
+## Stood — the FFT frame reads through the law too (14 December 2026, Phase 284) — **a cleanup round by the metric**
 
 **The line.** Move `BUILD_ORDER.md` #4's next `runtime/derivation_*` operation
 -- the two radix-2 FFTs -- into the typed planner through the same one-reader
@@ -40,8 +88,10 @@ unknowns); the frame's answer is exactly the law's; and a patched `ask_fft` is
 what answers, which shows the frame has no reader of its own.  Seen: **121
 passed** in the two files, `other_marks` **13 of 13** unchanged.
 
-**What did not move.** `derived` is still 2 of 6 and reach still 19 of 20, so by
-the metric this is a **cleanup round**, and it says so.
+**What did not move then.** `derived` was still 2 of 6 and reach still 19 of 20,
+so by the metric this was a **cleanup round**, and it said so.  Phase 285 then
+wrote the five records this section asks for, and the ledger reads 1 / 3 / 7 of
+11.
 
 **Not run.** No corpus check, cache census, pinned take or sign-off gate: they
 are held (`AGENTS.md` §0).  Lean is not installed.  No scored set was re-taken.
@@ -50,8 +100,8 @@ are held (`AGENTS.md` §0).  Lean is not installed.  No scored set was re-taken.
 layer-escalation instrument and the Lean-backed certificates.  The two ledger
 figures do not move by adding laws -- see the note below.
 
-**How the two aim figures move.** `derived` is the class of the six measured
-results in `blockers.faculty_ledger` -- 1 table, 3 addressed, 2 derived -- and
+**How the two aim figures move.** `derived` is the class of the measured
+results in `blockers.faculty_ledger` -- 1 table, 3 addressed, 7 derived of 11 -- and
 a law of the planner is not one of them, so this round cannot move it.  It
 moves by a **new measured result that no register holds and a fresh interpreter
 re-derives** (`derive_rule.verify`), or by a result whose re-measurement shows it

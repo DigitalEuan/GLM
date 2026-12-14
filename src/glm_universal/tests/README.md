@@ -13,6 +13,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 14 December 2026 (Phase 285): the row for `test_derive_rule.py` counts 9 tests -- five records more in `reasoning.derive_rule.DECLARED`, one per law the typed planner gained this day, each value re-derived in a fresh interpreter, each added to the ledger only where `verify` returned `derived`, and a test holding every record to its law's own answer; the ledger's derived share reads 7 of 11.*
+
 *Last altered 14 December 2026 (Phase 284, `BUILD_ORDER.md` #4): the row for `test_derivation_planner.py` counts 80 tests and the row for `test_derivation_two.py` counts 41 -- the two `decimation-in-... fft` programs of `runtime/derivation_two_frames` are the planner's FFT law (`size=... -; direction=... direction` premises answered by `fft_derivation.derive_fft`), the program's own four transforms give its own stages, butterflies, twiddle count and orders through it, its own refusal is the law's, four controls are refused at their own precondition, and the frame's own phrasing is read by `ask_fft`, so the frame parses nothing itself.*
 
 *Last altered 14 December 2026 (Phase 283, `BUILD_ORDER.md` #4): the row for `test_derivation_planner.py` counts 74 tests and the row for `test_derivation_two.py` counts 38 -- the `derive transmission coefficient for ...` program of `runtime/derivation_two_frames` is the planner's transmission law (`potential=... potential; relation=... relation` premises answered by `spectral.transmission`), the program's own five potentials give its own coefficient through it, its own four refusals are the law's, four controls are refused at their own precondition, and the frame's own phrase is read by `ask_transmission`, so the frame parses nothing itself.*
@@ -401,7 +403,7 @@ if this README drifts from them.
 | `test_derivation_tasks.py` | 12 | Tests for the 30 pre-registered derivation tasks (roadmap P3) | — |
 | `test_derive_dashboard.py` | 12 | Tests for `reasoning.derive_dashboard` -- the aim's instrument | — |
 | `test_derive_facade.py` | 11 | Tests for `reasoning.derive_facade` -- one derive door, folded through the | — |
-| `test_derive_rule.py` | 8 | Tests for `reasoning.derive_rule` -- a derive counts only when a fresh | — |
+| `test_derive_rule.py` | 9 | Tests for `reasoning.derive_rule` -- a derive counts only when a fresh | — |
 | `test_derive_tasks.py` | 8 | Tests for `reasoning.derive_tasks` -- the planner's thirty tasks under the | — |
 | `test_formula_wheel_ranking.py` | 10 | Tests for the formula-wheel instrument check and the rank instrument | — |
 | `test_friction_four.py` | 11 | The fourth friction line: the address sample and the attractor census | — |

@@ -6,8 +6,10 @@ Read [`AIM.md`](AIM.md) first (the why); this is the what-and-where. Each item n
 Items are ordered by **leverage on the aim**, not by size: a cheap derivation that composes
 existing facts outranks a large new register. Companion to directive D24.*
 
-**Created 14 December 2026. Last altered 14 December 2026** (item #4 is taken
-seven steps today: the two `decimation-in-... fft` programs of
+**Created 14 December 2026. Last altered 14 December 2026** (the five laws of
+item #4 taken today now each carry a registered derivation, and the ledger's
+derived share reads 7 of 11 where it read 2 of 6.  Before that, item #4 is taken
+seven steps: the two `decimation-in-... fft` programs of
 `runtime/derivation_two_frames` are laws of the typed planner too, and the frame
 reads its own phrasing through the law -- one reader, one refusal model.
 Before that: the `derive transmission coefficient for ...` program of
@@ -240,7 +242,22 @@ derives. Extend the exact-arithmetic `dynamics` cases into reusable templates.
 **Gate.** Each new derivation class passes its own pre-registered benchmark (≥90% exact,
 0 confident-wrong); each Lean-backed derive builds clean, 0 `sorry`.
 
-**Where it stands (14 December 2026, Phase 284).** Both FFT programs are in the
+**Where it stands (14 December 2026, Phase 285).** The ledger's derived share
+rises, and it rises one record at a time.  Each of the five laws this day added
+to the typed planner carries a registered derivation in
+`reasoning.derive_rule.DECLARED`: `ring-eigenvalue-m3` (9), `step-delta-
+transmission-8-13` (8/13), `fft-8-butterflies` (12), `uniform-density-1-5`
+(1/4) and `ud-kraft-0-01-011` (7/8).  Every value is worked out again in a fresh
+interpreter from its declared premises alone, and a record enters the ledger
+only where `derive_rule.verify` returns `derived`; all five do.  The rule reads
+**8 of 8**, its own four checks hold, and a test holds each record to its law's
+own answer.  The ledger therefore reads **table 1, addressed 3, derived 7**, a
+share of **7/11 = 63.63%** where it read 2/6 = 33.33%.  Two of the five values
+are numbers the programs report directly, three are the laws' formulas at
+declared numbers; each claim says which.  Reach does not move: still 19 of 20,
+0 wrong, its one miss the declared refusal.
+
+**Where it stood (14 December 2026, Phase 284).** Both FFT programs are in the
 graph, and the frame reads through them.  `derive decimation-in-frequency fft
 for N = ...` and its `-time` form -- the seventh and eighth instructions of
 `runtime/derivation_two_frames` -- are now the typed planner's **fft** law: the
@@ -281,7 +298,7 @@ benchmark was declared in `tests/test_derivation_planner.py` and
 five declared potentials give its own coefficient through the law -- 5 of 5 and
 0 wrong; its own four refusals are the law's, in its own words; four controls
 are refused at their own precondition; and the frame's answer is exactly the
-law's.**  `other_marks` holds at **13 of 13**.  `derived` is still 2 of 6 and
+law's.**  `other_marks` held at **13 of 13**.  `derived` was then still 2 of 6 and
 reach still 19 of 20, so by the metric this is a **cleanup round**, and it says
 so.
 

@@ -11,16 +11,18 @@ import pytest
 from glm_universal.reasoning import derive_rule as rule
 
 
-def test_the_three_declared_derivations_are_re_derived():
+def test_the_declared_derivations_are_re_derived():
     """Each value is checked in its own interpreter, from premises alone."""
     checked = rule.ledger()
     assert [item.id for item in checked] == [
-        "stepwise-power-36", "thermal-voltage-300", "fb-trace-resistance"]
+        "stepwise-power-36", "thermal-voltage-300", "fb-trace-resistance",
+        "ring-eigenvalue-m3", "step-delta-transmission-8-13",
+        "fft-8-butterflies", "uniform-density-1-5", "ud-kraft-0-01-011"]
     for item in checked:
         assert item.status == "derived", item.detail
         assert item.rederived == item.value
         assert item.counts
-    assert rule.count() == {"derived": 3, "of": 3}
+    assert rule.count() == {"derived": 8, "of": 8}
 
 
 def test_the_values_are_the_tree_s_own():
@@ -33,6 +35,46 @@ def test_the_values_are_the_tree_s_own():
         budget.BOLTZMANN * Fraction(300) / budget.ELEMENTARY_CHARGE)
     assert values["thermal-voltage-300"] > 0
     assert values["fb-trace-resistance"] == Fraction(687, 15_625_000)
+    assert values["ring-eigenvalue-m3"] == 9
+    assert values["step-delta-transmission-8-13"] == Fraction(8, 13)
+    assert values["fft-8-butterflies"] == 12
+    assert values["uniform-density-1-5"] == Fraction(1, 4)
+    assert values["ud-kraft-0-01-011"] == Fraction(7, 8)
+
+
+def test_each_new_record_is_its_law_s_own_output():
+    """The five Phase-285 records name laws the typed planner answers."""
+    from glm_universal.reasoning import derivation_planner as planner
+
+    values = {item.id: item.value for item in rule.ledger()}
+
+    eigen = planner.ask_eigenvalue_problem(
+        "solve eigenvalue problem for y(x): d2(y)/dx2 + lambda*y = 0; "
+        "y(0) = y(2*pi); d(y)/dx(0) = d(y)/dx(2*pi)")
+    assert eigen["value"] == "m^2"
+    assert values["ring-eigenvalue-m3"] == Fraction(3) ** 2
+
+    step = planner.ask_transmission(
+        "derive transmission coefficient for V(x) = V0*step(x) + "
+        "alpha*delta(x), E > V0")
+    assert step["value"].startswith("4*k1*k2/((k1 + k2)^2")
+    k1, k2, g = Fraction(1), Fraction(2), Fraction(2)
+    assert values["step-delta-transmission-8-13"] == (
+        4 * k1 * k2 / ((k1 + k2) ** 2 + g ** 2))
+
+    fft = planner.ask_fft("derive decimation-in-frequency fft for N = 8")
+    assert "12 butterflies" in fft["value"]
+    assert values["fft-8-butterflies"] == 12
+
+    maxent = planner.ask_maximum_entropy(
+        "derive maximum entropy density on [a, b]")
+    assert "f*(x) = 1/(b - a)" in maxent["answer"]
+    assert values["uniform-density-1-5"] == Fraction(1, 5 - 1)
+
+    code = planner.ask_unique_decodability(
+        "decide unique decodability: 0, 01, 011")
+    assert code["value"] == "7/8"
+    assert values["ud-kraft-0-01-011"] == Fraction(7, 8)
 
 
 def test_a_claim_one_away_from_its_proof_is_refused():
@@ -77,14 +119,14 @@ def test_the_record_refuses_a_float_value_and_an_unnamed_source():
 
 def test_the_report_names_every_record_and_its_verdict():
     text = rule.report()
-    assert text.startswith("DERIVE RULE (D24)  3 of 3")
+    assert text.startswith("DERIVE RULE (D24)  8 of 8")
     for row in rule.DECLARED:
         assert row.id in text
-    assert text.count("[derived]") == 3
+    assert text.count("[derived]") == 8
 
 
 def test_the_rule_s_own_checks_all_hold():
     got = rule.check()
     assert got["met"] == len(got["marks"]) == 4
     assert all(got["marks"].values())
-    assert got["count"] == {"derived": 3, "of": 3}
+    assert got["count"] == {"derived": 8, "of": 8}

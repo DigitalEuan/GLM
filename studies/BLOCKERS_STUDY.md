@@ -6,7 +6,7 @@
 
 **Verdict.** Every blocker names a measurement: the pre-registered language probe scores 2 correct, 1 wrong and 17 refused of 20 against a declared pass mark, so it fails; the lexicon now holds 57 of the 69 words the probe uses and widening it moved the score by nothing, so the binding blocker is the parser rather than the vocabulary; and of this round's measured results only 2 derive an answer rather than look one up.
 
-**Deciding figure.** <!--figure:probe-correct-->2<!--/figure--> correct, <!--figure:probe-wrong-->1<!--/figure--> wrong and <!--figure:probe-refused-->17<!--/figure--> refused of <!--figure:probe-questions-->20<!--/figure--> pre-registered questions, against a declared pass mark of <!--figure:probe-pass-mark-->10<!--/figure--> correct and at most 1 wrong.
+**Deciding figure.** <!--figure:probe-correct-->stale<!--/figure--> correct, <!--figure:probe-wrong-->stale<!--/figure--> wrong and <!--figure:probe-refused-->stale<!--/figure--> refused of <!--figure:probe-questions-->stale<!--/figure--> pre-registered questions, against a declared pass mark of <!--figure:probe-pass-mark-->stale<!--/figure--> correct and at most 1 wrong.
 
 **Recomputed by.** `glm_universal.reasoning.blockers.measure`
 
@@ -96,13 +96,13 @@ the 20 canonical askings are correct with at most 1 wrong.
 a refusal costs the probe a point and is not a failure of the refusal contract; a wrong answer is both. The probe measures coverage of natural language, and the pass mark was declared before the run.
 <!-- end generated -->
 
-The probe scores <!--figure:probe-correct-->2<!--/figure--> correct,
-<!--figure:probe-wrong-->1<!--/figure--> wrong and
-<!--figure:probe-refused-->17<!--/figure--> refused of
-<!--figure:probe-questions-->20<!--/figure-->; the lexicon holds
-<!--figure:probe-lexicon-held-->57<!--/figure--> of the
-<!--figure:probe-lexicon-words-->69<!--/figure--> words it uses, and
-<!--figure:probe-derived-->2<!--/figure--> of this round's measured results
+The probe scores <!--figure:probe-correct-->stale<!--/figure--> correct,
+<!--figure:probe-wrong-->stale<!--/figure--> wrong and
+<!--figure:probe-refused-->stale<!--/figure--> refused of
+<!--figure:probe-questions-->stale<!--/figure-->; the lexicon holds
+<!--figure:probe-lexicon-held-->stale<!--/figure--> of the
+<!--figure:probe-lexicon-words-->stale<!--/figure--> words it uses, and
+<!--figure:probe-derived-->stale<!--/figure--> of this round's measured results
 derive an answer rather than look one up.
 
 **What that shows, carefully.** The probe fails its declared mark, and it fails

@@ -2,11 +2,16 @@
 `derive`: a fresh interpreter re-derives it, and every claim matches.
 
 *Created 14 December 2026 (Phase 271, step 2 of `studies/GLM_PATCH_REVIEW.md`,
-directive D24). Last altered 14 December 2026 (Phase 272: a record may also
-claim a **refusal** -- that one precondition fails first, and no value is
-available; :func:`tally` counts the three verdicts, and
-:mod:`reasoning.derive_tasks` puts the planner's own thirty tasks under the
-rule).*
+directive D24). Last altered 14 December 2026 (Phase 285: five records for the
+laws the typed planner gained this day -- the periodic eigenvalue, the step with
+a delta's transmission, the radix-2 butterfly count, the uniform maximum-entropy
+density and a code's Kraft sum -- each value worked out again in a fresh
+interpreter from its declared premises alone).*
+
+*Last altered 14 December 2026 (Phase 272: a record may also claim a **refusal**
+-- that one precondition fails first, and no value is available; :func:`tally`
+counts the three verdicts, and :mod:`reasoning.derive_tasks` puts the planner's
+own thirty tasks under the rule).*
 
 What it is
 ----------
@@ -194,6 +199,76 @@ DECLARED: Tuple[Derivation, ...] = (
             "width = Fraction(p['w'])\n"
             "thickness = Fraction(p['t'])\n"
             "value = rho * length / (width * thickness)")),
+    #  The five laws the typed planner gained on 14 December 2026.  Each value
+    #  is the law's formula at the declared numbers, worked out again from the
+    #  premises alone; the first two and last two are formula evaluations, and
+    #  the FFT's butterfly count is the number the program reported.
+    Derivation(
+        id="ring-eigenvalue-m3",
+        claim=("on a ring of circumference 2*pi the periodic law k*L = 2*pi*m "
+               "gives k = m on one turn, so the third eigenvalue is 9"),
+        value=Fraction(9),
+        premises={"m": "3", "turns": "1"},
+        produced_by=("plan declared equation=d2(y)/dx2+lambda*y=0 equation; "
+                     "condition 1=y(0)=y(2*pi) condition; "
+                     "condition 2=d(y)/dx(0)=d(y)/dx(2*pi) condition"),
+        rederive=_script(
+            "m = Fraction(p['m'])\n"
+            "turns = Fraction(p['turns'])\n"
+            "k = m / turns\n"
+            "value = k * k")),
+    Derivation(
+        id="step-delta-transmission-8-13",
+        claim=("a step with a delta has T = 4*k1*k2/((k1 + k2)^2 + g^2) with "
+               "g = 2*m*alpha/hbar^2, which is 8/13 at k1 = 1, k2 = 2, g = 2"),
+        value=Fraction(8, 13),
+        premises={"k1": "1", "k2": "2", "g": "2"},
+        produced_by=("plan declared potential=V0*step(x)+alpha*delta(x) "
+                     "potential; relation=E>V0 relation"),
+        rederive=_script(
+            "k1 = Fraction(p['k1'])\n"
+            "k2 = Fraction(p['k2'])\n"
+            "g = Fraction(p['g'])\n"
+            "value = 4 * k1 * k2 / ((k1 + k2) ** 2 + g ** 2)")),
+    Derivation(
+        id="fft-8-butterflies",
+        claim=("the radix-2 transform of size 8 has (N/2)*log2(N) = 12 "
+               "butterflies"),
+        value=Fraction(12),
+        premises={"N": "8"},
+        produced_by=("plan declared size=8 -; direction=dif direction "
+                     "at what is the fft?"),
+        rederive=_script(
+            "n = int(p['N'])\n"
+            "bits = n.bit_length() - 1\n"
+            "assert n == 1 << bits, 'a power of two is needed'\n"
+            "value = Fraction((n // 2) * bits)")),
+    Derivation(
+        id="uniform-density-1-5",
+        claim=("the law's density of greatest differential entropy on [a, b] "
+               "is 1/(b - a), which is 1/4 on [1, 5]; the entropy itself, "
+               "ln(b - a), is not rational"),
+        value=Fraction(1, 4),
+        premises={"a": "1", "b": "5"},
+        produced_by=("plan declared support=[a,b] support at what is the "
+                     "maximum entropy density?"),
+        rederive=_script(
+            "a = Fraction(p['a'])\n"
+            "b = Fraction(p['b'])\n"
+            "value = 1 / (b - a)")),
+    Derivation(
+        id="ud-kraft-0-01-011",
+        claim=("the code 0, 01, 011 has Kraft sum 1/2 + 1/4 + 1/8 = 7/8"),
+        value=Fraction(7, 8),
+        premises={"words": "0,01,011", "d": "2"},
+        produced_by=("plan declared word 1=0 codeword; word 2=01 codeword; "
+                     "word 3=011 codeword at is this code uniquely "
+                     "decodable?"),
+        rederive=_script(
+            "words = [w for w in p['words'].split(',') if w]\n"
+            "d = int(p['d'])\n"
+            "value = sum((Fraction(1, d ** len(w)) for w in words), "
+            "Fraction(0))")),
 )
 
 
@@ -324,9 +399,12 @@ def check() -> Dict[str, Any]:
     unproved = verify(silent)
     failed = verify(broken)
     marks = {
-        "R1": (len(checked) == 3
+        #  R1 is every declared record, whatever the count is: the rule is
+        #  that they all re-derive, not that there are three of them.
+        "R1": (len(checked) == len(DECLARED)
                and all(item.counts for item in checked)
-               and summary == {"derived": 3, "held": 0, "refused": 0, "of": 3}),
+               and summary == {"derived": len(DECLARED), "held": 0,
+                               "refused": 0, "of": len(DECLARED)}),
         "R2": (wrong.status == "refused" and wrong.rederived is not None
                and wrong.rederived != wrong.value
                and "disagrees" in wrong.detail),

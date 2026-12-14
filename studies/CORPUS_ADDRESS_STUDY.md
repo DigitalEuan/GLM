@@ -88,7 +88,7 @@ In one sentence, and generated rather than typed: the corpus is
 <!--figure:corpus-documents-->307<!--/figure--> written documents —
 <!--figure:corpus-state-documents-->302<!--/figure--> of current state and
 <!--figure:corpus-archive-documents-->5<!--/figure--> of archive — carrying
-<!--figure:corpus-sections-->3,435<!--/figure--> addressable sections. All
+<!--figure:corpus-sections-->3,436<!--/figure--> addressable sections. All
 four are counted over what was *written*: a generated document is an output of
 the corpus rather than a part of it, which is the same rule the digest keeps,
 and it is why the three documents this machine emits are outside every count
