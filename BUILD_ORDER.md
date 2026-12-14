@@ -7,7 +7,8 @@ Items are ordered by **leverage on the aim**, not by size: a cheap derivation th
 existing facts outranks a large new register. Companion to directive D24.*
 
 **Created 14 December 2026. Last altered 14 December 2026** (item #2's gate is
-measured and holds on the question path; Phase 274).
+measured and holds on the question path, where the reader and the plan behind
+each verdict are named; Phase 274).
 
 **Created 14 December 2026. Last altered 14 December 2026** (placed at the
 repository root by directive D24; item #0's dashboard is now
@@ -132,8 +133,14 @@ score **19 correct, 0 wrong and 1 refusal** (the sky question nothing holds), an
 paraphrases keep the verdict; the 60 held-out paraphrases score 57 correct and 3 correct
 refusals with 0 wrong. The gate above holds on that path. The grammar alone, which is what
 the cached `blockers` figure counts, still scores 2 correct, 1 wrong and 17 refused, and
-keeps the verdict on 17 of 20. `derive_dashboard` prints both paths, labelled. An answer's
-`kind` names the plan that spoke (`compute:prime`), and a refusal names its typed reason.
+keeps the verdict on 17 of 20. `derive_dashboard` prints both paths, labelled, and prints
+whose reading each verdict is: every probe question goes to that one surface, `planner`,
+which is the typed planner, the grammar and stepwise at once. Inside it the **typed planner**
+answers 19 -- and every one of the 19 carries its plan's frame (field 6, describe 2, and one
+each of arithmetic, compare, convert, count, dimension, gcd-lcm, meaning, prime, relation,
+returns, verify) -- while the **grammar** gives the one refusal, the sky question nothing
+holds. So the last demand of the gate holds too: 19 of 19 answers carry their selected plan,
+and the refusal names its reason.
 
 **Moves.** Reach ↑↑; more questions land in the Phase-1 derive path.
 

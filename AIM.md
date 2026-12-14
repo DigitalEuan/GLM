@@ -7,7 +7,8 @@ sentence to change if the aim ever changes. Companion to the D24 directive and
 
 **Created 14 December 2026. Last altered 14 December 2026** (reach is stated as
 two figures, the grammar's and the question path's, because the 2 / 20 the aim
-quoted was the grammar alone; phase 274).
+quoted was the grammar alone, and the question path names the reader and the
+plan behind each verdict; phase 274).
 
 **Created 14 December 2026. Last altered 14 December 2026** (placed at the
 repository root by directive D24; the paraphrase sentence is corrected to the
@@ -115,8 +116,17 @@ machine a user speaks to:
 
 Both were taken on 14 December 2026, and `derive_dashboard.report()` prints
 them side by side with the path named; the second is run live and cached
-nowhere. The gate is read on the **question path**, because that is the path a
-question takes, and it holds:
+nowhere. **Whose reading the 19 are** is printed with it: every probe question
+is read by the router's last surface, `planner`, and that surface is the typed
+planner, the grammar and stepwise at once. Inside it the **typed planner**
+answers 19 and its plan's frame is named for each (field 6, describe 2, and one
+each of arithmetic, compare, convert, count, dimension, gcd-lcm, meaning, prime,
+relation, returns, verify); the **grammar** gives the one refusal, which is the
+question nothing holds. So 19 of 20 is the typed planner's own, and 19 of 20
+answers carry the plan that gave them.
+
+The gate is read on the **question path**, because that is the path a question
+takes, and it holds:
 
 * **canonical correct ≥ 10 / 20** — 19 / 20,
 * **wrong ≤ 1 / 20** — 0 / 20,

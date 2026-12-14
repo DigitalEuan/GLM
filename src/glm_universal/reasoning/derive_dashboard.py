@@ -28,7 +28,9 @@ raise the ledger.  A ``derive`` counts when a fresh interpreter re-derives it
 
 *Last altered 14 December 2026 (Phase 274: reach is printed twice -- the
 grammar alone from the cached blockers run, and the question path through the
-router, run live -- because a user's question does not take the grammar alone).*
+router, run live -- because a user's question does not take the grammar alone;
+and the question path names the reader that gave each verdict, because the
+router's last surface is the typed planner, the grammar and stepwise together).*
 
 *Last altered 14 December 2026 (Phase 272: the planner's thirty tasks are
 re-derived one record apiece by `reasoning.derive_tasks`, and the count is
@@ -149,6 +151,42 @@ def probe() -> Optional[Dict[str, object]]:
             "derived_count_cached": figures.get("faculty.derived_count")}
 
 
+def reader_of(solution: object) -> str:
+    """The reader inside the router's surface that gave this verdict.
+
+    The surface's name is not enough.  The router's last surface, ``planner``,
+    is the typed planner, then the grammar, then -- on a refusal -- stepwise,
+    so a figure quoted for ``planner`` is not the typed planner's own.  A plan
+    in the solution's payload is the typed planner's reading, a chain is
+    stepwise's, and anything else is the grammar.
+    """
+    payload = getattr(solution, "payload", None)
+    if isinstance(payload, dict):
+        if payload.get("plan") is not None:
+            return "typed planner"
+        if payload.get("chain") is not None:
+            return "stepwise"
+    return "grammar"
+
+
+def plan_of(solution: object) -> str:
+    """The frame of the plan that answered, or ``""`` when none did.
+
+    The gate of `BUILD_ORDER.md` #2 asks that every answer carry its selected
+    plan.  The typed planner puts the chosen plan in the solution's payload, and
+    its frame is the smallest true name of it.
+    """
+    payload = getattr(solution, "payload", None)
+    if not isinstance(payload, dict):
+        return ""
+    plan = payload.get("plan")
+    if isinstance(plan, tuple) and plan and isinstance(plan[0], dict):
+        plan = plan[0]
+    if isinstance(plan, dict):
+        return str(plan.get("frame") or "")
+    return ""
+
+
 def reach_on_the_question_path(session=None) -> Dict[str, object]:
     """The probe again, through the router: the path a question takes.
 
@@ -165,20 +203,64 @@ def reach_on_the_question_path(session=None) -> Dict[str, object]:
     which ``tools brief`` prints, so its cost is paid only here.
     """
     from ..runtime.router import ask_routed
+    from ..runtime.router import reader_of as surface_of
     from ..runtime.session import GeometricSession
     from .blockers import run_probe
 
+    seen: Dict[str, Dict[str, str]] = {}
+
     class _Routed:
-        """The router behind the one method ``run_probe`` asks of a session."""
+        """The router behind the one method ``run_probe`` asks of a session.
+
+        It also writes down, for every text it is asked, the surface that read
+        it and the reader inside that surface that gave the verdict.
+        """
 
         def __init__(self, inner) -> None:
             self.inner = inner
 
         def ask(self, text: str):
-            return ask_routed(self.inner, text)
+            solution = ask_routed(self.inner, text)
+            seen[text] = {"surface": surface_of(text),
+                          "reader": reader_of(solution),
+                          "plan": plan_of(solution)}
+            return solution
 
     inner = GeometricSession() if session is None else session
-    return dict(run_probe(_Routed(inner)))
+    report = dict(run_probe(_Routed(inner)))
+
+    #  Per question, and counted per surface and per reader, so a figure for
+    #  the question path can be read as whose reading it was.
+    answers: Dict[str, Dict[str, Dict[str, str]]] = {}
+    by_surface = {"canonical": {}, "paraphrased": {}}
+    by_reader = {"canonical": {}, "paraphrased": {}}
+    by_frame = {"canonical": {}, "paraphrased": {}}
+    for row in report["rows"]:
+        found: Dict[str, Dict[str, str]] = {}
+        for which, text in (("canonical", "question"),
+                            ("paraphrased", "paraphrase")):
+            got = dict(seen.get(str(row[text]),
+                                {"surface": "none", "reader": "none",
+                                 "plan": ""}))
+            found[which] = got
+            if got["plan"]:
+                frames = by_frame[which]                    # type: ignore[index]
+                frames[got["plan"]] = frames.get(got["plan"], 0) + 1
+            verdict = str(row[which]["verdict"])     # type: ignore[index]
+            for counts, name in ((by_surface, got["surface"]),
+                                 (by_reader, got["reader"])):
+                bucket = counts[which].setdefault(              # type: ignore[index]
+                    name, {"correct": 0, "wrong": 0, "refused": 0})
+                bucket[verdict] = bucket.get(verdict, 0) + 1
+        answers[str(row["key"])] = found
+    report["answers"] = answers
+    report["by_surface"] = by_surface
+    report["by_reader"] = by_reader
+    report["by_frame"] = by_frame
+    report["plans_named"] = {
+        which: sum(1 for found in answers.values() if found[which]["plan"])
+        for which in ("canonical", "paraphrased")}
+    return report
 
 
 def task_figure() -> Dict[str, object]:
@@ -306,6 +388,35 @@ def report(do_eval: bool = False, do_deep: bool = False) -> str:
                      f"{live['paraphrased']['refused']} refused"))
     out.append(_line("paraphrase kept the verdict", f"{live['stable']} / 20",
                      "all twenty is the target"))
+
+    #  Whose reading each figure is.  The router's last surface is the typed
+    #  planner, the grammar and stepwise together, so the surface's name alone
+    #  would let 19 / 20 be read as the typed planner's own.
+    for which in ("canonical", "paraphrased"):
+        said = "; ".join(
+            f"{name} {b['correct']} correct, {b['wrong']} wrong, "
+            f"{b['refused']} refused"
+            for name, b in sorted(live["by_reader"][which].items()))
+        out.append(_line(f"by reader ({which})", said))
+    said = "; ".join(
+        f"{name} {sum(b.values())} of 20"
+        for name, b in sorted(live["by_surface"]["canonical"].items()))
+    out.append(_line("by surface (canonical)", said))
+    said = "; ".join(f"{name} {count}" for name, count
+                     in sorted(live["by_frame"]["canonical"].items()))
+    out.append(_line("the plan that answered (canonical)", said))
+    out.append(_line("answers carrying a plan",
+                     f"{live['plans_named']['canonical']} of 20 canonical, "
+                     f"{live['plans_named']['paraphrased']} of 20 "
+                     f"paraphrased"))
+    out.append("  the surface, the reader and the plan that gave each verdict, "
+               "canonical | paraphrased:")
+    for key, found in live["answers"].items():
+        first, second = found["canonical"], found["paraphrased"]
+        out.append(f"    {key:<16} {first['surface']:<9} "
+                   f"{first['reader']:<14} {first['plan'] or '-':<8} | "
+                   f"{second['surface']:<9} {second['reader']:<14} "
+                   f"{second['plan'] or '-'}")
 
     out.extend(("", "4. Safe coverage"
                 + (" (--eval)" if do_eval else "  [run with --eval]")))

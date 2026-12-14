@@ -84,6 +84,39 @@ def test_the_probe_on_the_question_path_meets_the_reach_gate():
     assert got["canonical"]["wrong"] <= PASS_MARK["wrong_at_most"]
 
 
+def test_the_question_path_says_whose_reading_each_verdict_is():
+    """``planner`` is the typed planner, the grammar and stepwise at once.
+
+    Every probe question is read by that one surface, so its name alone would
+    let 19 of 20 be read as the typed planner's own.  Inside it, the typed
+    planner answers 19 and the grammar gives the one refusal -- the sky
+    question nothing holds, whose right outcome is a refusal.
+    """
+    got = dash.reach_on_the_question_path()
+    assert got["by_surface"]["canonical"] == {
+        "planner": {"correct": 19, "wrong": 0, "refused": 1}}
+    assert got["by_reader"]["canonical"] == {
+        "grammar": {"correct": 0, "wrong": 0, "refused": 1},
+        "typed planner": {"correct": 19, "wrong": 0, "refused": 0}}
+    assert got["by_reader"]["paraphrased"] == got["by_reader"]["canonical"]
+    answers = got["answers"]
+    assert len(answers) == 20
+    assert answers["math-prime"]["canonical"] == {
+        "surface": "planner", "reader": "typed planner", "plan": "prime"}
+    assert answers["nl-unknown"]["canonical"] == {
+        "surface": "planner", "reader": "grammar", "plan": ""}
+    assert answers["nl-unknown"]["paraphrased"]["reader"] == "grammar"
+
+    #  The gate's other half: an answer carries the plan that gave it, and a
+    #  refusal carries none, because no plan answered.
+    assert got["plans_named"] == {"canonical": 19, "paraphrased": 19}
+    assert got["by_frame"]["canonical"] == {
+        "arithmetic": 1, "compare": 1, "convert": 1, "count": 1,
+        "describe": 2, "dimension": 1, "field": 6, "gcd-lcm": 1,
+        "meaning": 1, "prime": 1, "relation": 1, "returns": 1,
+        "verify": 1}
+
+
 def test_the_report_prints_the_figures_and_writes_nothing():
     buffer = io.StringIO()
     with redirect_stdout(buffer):
@@ -97,6 +130,14 @@ def test_the_report_prints_the_figures_and_writes_nothing():
     assert "the grammar alone" in text and "the question path" in text
     assert "probe correct" in text and "2 / 20" in text
     assert "19 / 20" in text and "20 / 20" in text
+    assert "by reader (canonical)" in text
+    assert "typed planner 19 correct, 0 wrong, 0 refused" in text
+    assert "grammar 0 correct, 0 wrong, 1 refused" in text
+    assert "by surface (canonical)" in text and "planner 20 of 20" in text
+    assert "the surface, the reader and the plan that gave each verdict" in text
+    assert "answers carrying a plan" in text
+    assert "19 of 20 canonical, 19 of 20 paraphrased" in text
+    assert "the plan that answered (canonical)" in text
     assert "cleanup round" in text
 
 

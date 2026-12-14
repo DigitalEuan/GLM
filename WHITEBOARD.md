@@ -29,6 +29,19 @@ itself so the two figures share one rule. `report()` prints both paths, labelled
 `the grammar alone` and `the question path`, and `tests/test_derive_dashboard.py`
 pins the routed figures against the declared pass mark.
 
+**Whose reading it is.** The router's last surface is named `planner`, and it is
+the typed planner, the grammar and stepwise at once, so that name alone would
+let 19 of 20 be read as the typed planner's own. The report now names the
+reader and the plan behind every verdict, per question and counted: every probe
+question goes to `planner`; inside it the **typed planner** answers 19 and the
+**grammar** gives the one refusal (the sky question nothing holds, whose right
+outcome is a refusal). So the typed planner's own figure is 19 correct, 0 wrong,
+0 refused, and the grammar's is 0, 0, 1. Each of the 19 answers carries the frame
+of the plan that gave it -- field 6, describe 2, and one each of arithmetic,
+compare, convert, count, dimension, gcd-lcm, meaning, prime, relation, returns,
+verify -- and the refusal carries none, because no plan answered it. The gate's
+last demand therefore holds: 19 of 19 answers carry their selected plan.
+
 **Does it move the aim?** The reach figure moves: 2 correct and 17 of 20 stable
 as printed, against 19 correct and 20 of 20 on the path a question takes. It
 moves **as a figure**, not as a capability -- the router already reached these
@@ -41,15 +54,17 @@ answered wrongly, fails the test. The mean-speed test pins both units, and a
 question with no unit word still answers without one.
 
 **Checks.** The five files -- `test_school_forms`, `test_derive_dashboard`,
-`test_semantic_plan`, `test_derive_facade`, `test_derive_tasks` -- pass together:
-**97 passed, 17 subtests**, in 48 s; `test_school_forms` alone is 39 of them.
-The typed-plans cache was re-taken with
+`test_semantic_plan`, `test_derive_facade`, `test_derive_tasks` -- pass;
+together they are **98 passed and 17 subtests** in 61 s. `test_derive_dashboard`
+is 8 tests, and its per-question table is pinned figure by figure. The
+typed-plans cache was re-taken with
 `tools plans --write` because `semantic_plan` moved, and only its digest
 changed. No held check ran.
 
-**Next.** Step 4 of the review's §5, if the owner agrees: the deep items of
-`BUILD_ORDER.md` #4, or the gate's last demand -- every routed answer naming its
-plan, not only its `kind`.
+**Next.** `BUILD_ORDER.md` #3, honest evaluation: the derive-vs-recall split as
+a first-class figure, and the three scored sets with their five rates reported
+separately. Item #2's gate now holds in full -- correct, wrong, paraphrase
+stability, and every answer carrying its plan.
 
 ## No round in flight — the derive front door, folded through the rule (14 December 2026, Phase 273) — **a cleanup round**
 
