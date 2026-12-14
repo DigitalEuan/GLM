@@ -22,6 +22,14 @@ No float is built anywhere: premises are read as :class:`fractions.Fraction`,
 the arithmetic is Fraction arithmetic, and the answer is rendered by
 :func:`exact_forms.decimal` or as a fraction (D7, D21).
 
+*Last altered 14 December 2026 (Phase 281, `BUILD_ORDER.md` #4: the
+``derive maximum entropy density on SUPPORT [with CONSTRAINTS]`` program of
+``runtime/derivation_two_frames`` is a law here too --
+:func:`ask_maximum_entropy` reads the frame's own phrasing and runs
+:func:`plan_task`, and a constraint is read by
+:func:`reasoning.maxent.parse_constraints`, so the frame keeps no reader of its
+own).*
+
 *Last altered 14 December 2026 (Phase 280, `BUILD_ORDER.md` #4: the
 ``decide unique decodability`` program of ``runtime/derivation_two_frames`` is a
 law here too -- :func:`ask_unique_decodability` reads the frame's own phrasing
@@ -69,6 +77,7 @@ from dataclasses import dataclass
 from fractions import Fraction
 from typing import Dict, List, Optional, Sequence, Tuple
 
+from . import maxent as ME
 from .coding_theory import (CodingError, canonical_prefix_code, decide_words,
                             kraft_sum, parse_code)
 from .derivation_tasks import KINDS, PER_KIND, TASKS, Task
@@ -91,6 +100,9 @@ __all__ = [
     "UD_ASK",
     "ud_task",
     "ask_unique_decodability",
+    "MAXENT_ASK",
+    "maxent_task",
+    "ask_maximum_entropy",
     "declared_report",
     "plan_task",
     "run_all",
@@ -103,9 +115,12 @@ __all__ = [
 PRECONDITIONS: Tuple[str, ...] = ("law", "data", "unit", "unknowns")
 
 #: The units whose value is written as itself rather than as a number: a
-#: compound's formula and a single element's symbol, in the key's own words, and
-#: a codeword of a code (14 December 2026, the ``unique decodability`` law).
-SYMBOL_UNITS: Tuple[str, ...] = ("formula", "element", "codeword")
+#: compound's formula and a single element's symbol, in the key's own words, a
+#: codeword of a code (14 December 2026, the ``unique decodability`` law), and
+#: the support and the constraint of a maximum-entropy problem (Phase 281),
+#: whose values are symbols (``mu``, ``sigma^2``) and intervals, not numbers.
+SYMBOL_UNITS: Tuple[str, ...] = ("formula", "element", "codeword", "support",
+                                 "constraint")
 
 #: The steps a declared derivation runs: the four checks in their declared
 #: order, then the value.  A declared task carries no hand-written step list,
@@ -170,6 +185,14 @@ LAWS: Dict[str, Law] = {
         "a code is uniquely decodable when no codeword is ever a dangling "
         "suffix, and then its Kraft sum is at most 1",
         ("a codeword", "an alphabet size")),
+    #  A third program moved into the graph (Phase 281): the maximum-entropy
+    #  density of `runtime/derivation_two_frames`, whose one law is Gibbs'
+    #  inequality -- h(f) = h(f*) - D(f || f*) <= h(f*).
+    "maximum entropy": Law(
+        "maximum entropy",
+        "the density of greatest differential entropy is f* = exp(l0 + sum "
+        "l_i T_i), and h(f*) = -l0 - sum l_i c_i",
+        ("a support", "a constraint")),
 }
 
 #: The element names the fraction law knows, as symbols.
@@ -235,6 +258,10 @@ def _asked_law(question: str) -> Optional[str]:
         return "squared distance"
     if "uniquely decodable" in text:
         return "unique decodability"
+    #  Before ``density``: the maximum-entropy question names a density too, and
+    #  it is the law that computes it (Phase 281).
+    if "maximum entropy" in text:
+        return "maximum entropy"
     if "prefix code" in text:
         return "prefix code"
     if "molar mass" in text:
@@ -561,6 +588,9 @@ def plan_task(task: Task) -> Dict[str, object]:
         if not words:
             return _refusal("law", f"refused: {law.says} needs at least one "
                             "codeword, and none is declared", law.says, plan)
+    if asked == "maximum entropy" and "support" not in by_name:
+        return _refusal("law", f"refused: {law.says} needs a support, and none "
+                        "is declared", "no support", plan)
 
     #  -- 2. the data ------------------------------------------------------
     for name, value, unit, _source in premises:
@@ -591,6 +621,8 @@ def plan_task(task: Task) -> Dict[str, object]:
         return _prefix_code(by_name, plan)
     if asked == "unique decodability":
         return _unique_decodability(by_name, plan)
+    if asked == "maximum entropy":
+        return _maximum_entropy(by_name, plan)
     try:
         computed = _compute(asked, by_name, task.question)
     except LawRefusal as refusal:              # a law whose divisor is 0
@@ -691,6 +723,17 @@ def _unit_check(asked: str,
             if unit not in ("codeword", "-", "?"):
                 return unit, (f"a codeword is written as itself, in the unit "
                               f"codeword, and {unit} is not one")
+    if asked == "maximum entropy":
+        if "support" in by_name and unit_of("support") not in ("support", "?"):
+            return unit_of("support"), (
+                f"a support is written in the unit support, and "
+                f"{unit_of('support')} is not one")
+        for name, _value, unit, _source in premises:
+            if name == "support":
+                continue
+            if unit not in ("constraint", "?"):
+                return unit, (f"a constraint is written in the unit constraint, "
+                              f"and {unit} is not one")
     return None
 
 
@@ -894,6 +937,103 @@ def ask_unique_decodability(text: str) -> Optional[Dict[str, object]]:
             declared = None if raw is None or raw.denominator != 1 else int(raw)
         got["verdict"] = decide_words(values, declared)
     return got
+
+
+def _maximum_entropy(by_name: Dict[str, Tuple[str, str, str, str]],
+                     plan: Sequence[str]) -> Dict[str, object]:
+    """The density of greatest differential entropy, by the program's own law.
+
+    :func:`reasoning.maxent.maximum_entropy` solves the multipliers and reads
+    off the entropy, and :func:`~reasoning.maxent.parse_constraints` reads the
+    constraint text, so the typed planner and the frame of
+    ``runtime/derivation_two_frames`` compute one thing from one definition
+    (D21).  The program's own refusal is the law's: a mean alone on the real
+    line has no maximum (``UNBOUNDED``), a mean on a bounded interval has no
+    closed-form multiplier (``TRANSCENDENTAL``), and a second moment on the
+    half line needs ``erf`` (``UNSUPPORTED``).
+
+    The program's record comes back on ``"record"``, so a caller that must
+    rebuild the column-3 script parses nothing itself.
+    """
+    constraints = " and ".join(
+        f"{name} {value}" for name, value, _unit, _source in by_name.values()
+        if name != "support")
+    try:
+        record = ME.maximum_entropy(by_name["support"][1], constraints)
+    except ME.MaxEntError as refusal:
+        return _refusal("law", f"refused: {refusal.why}", refusal.code, plan)
+    text = (f"f*(x) = {record.density}: h = {record.entropy} nats "
+            f"(= {record.entropy_bits} bits), and every density on "
+            f"{record.support}" +
+            (" with the same constraints" if record.constraints else "") +
+            " has h(f) = h(f*) - D(f || f*) <= h(f*), with equality only for "
+            "f = f*")
+    answer = _answer(text, record.entropy, plan, "maximum entropy")
+    answer["record"] = record
+    return answer
+
+
+#: The instruction the frame of ``runtime/derivation_two_frames`` reads, kept
+#: here beside the law it reaches so the two words cannot drift apart.
+MAXENT_ASK = "derive maximum entropy density on "
+
+
+def maxent_task(text: str) -> Optional[Task]:
+    """The frame's maximum-entropy instruction read as this planner's task.
+
+    *derive maximum entropy density on (-inf, inf) with mean mu and variance
+    sigma^2* becomes ``support=(-inf,inf) support; mean=mu constraint;
+    variance=sigma^2 constraint at what is the maximum entropy density?``.  The
+    constraints are read by the program's own
+    :func:`reasoning.maxent.parse_constraints`, so the frame's reader and the
+    declared path agree on what a problem is (D21).
+
+    Raises :class:`reasoning.maxent.MaxEntError` when the program refuses the
+    constraints, and :class:`ValueError` when the text cannot be declared, so
+    the caller shows one refusal and parses nothing again.
+    """
+    low = text.lower()
+    start = low.find(MAXENT_ASK)
+    if start < 0:
+        return None
+    body = text[start + len(MAXENT_ASK):].strip()
+    match = re.match(r"(\(.*?\)|\[.*?\]|\[.*?\))\s*(?:with\s+(.*))?$", body)
+    if not match:
+        return None
+    support = "".join(match.group(1).split())
+    constraints = ME.parse_constraints(match.group(2) or "")
+    premises = [f"support={support} support"]
+    premises += [f"{name}={value} constraint"
+                 for name, value in constraints.items()]
+    return parse_declared("; ".join(premises) +
+                          " at what is the maximum entropy density?")
+
+
+def ask_maximum_entropy(text: str) -> Optional[Dict[str, object]]:
+    """The frame's maximum-entropy instruction, answered by this planner's law.
+
+    One reader and one refusal model for both the frame of
+    ``runtime/derivation_two_frames`` and the declared path: the question is
+    written as a declaration and run through :func:`plan_task`, so a hole in
+    the support, a support or a constraint in a unit the law does not take, an
+    unknown constraint and a missing support are refused at their own
+    precondition, and the program's ``UNBOUNDED``, ``TRANSCENDENTAL`` and
+    ``UNSUPPORTED`` refusals are the law's.
+
+    ``None`` when the text is not this instruction.  The program's record
+    (:class:`reasoning.maxent.MaxEnt`) comes back on ``"record"`` when the law
+    answers, so a caller that must rebuild the column-3 script parses nothing.
+    """
+    try:
+        task = maxent_task(text)
+    except ME.MaxEntError as refusal:
+        return _refusal("law", f"refused: {refusal.why}", refusal.code,
+                        DECLARED_PLAN)
+    except ValueError as error:
+        return _refusal("declaration", f"refused: {error}", "", DECLARED_PLAN)
+    if task is None:
+        return None
+    return dict(plan_task(task))
 
 
 def _factor_for(unit: str, by_name: Dict[str, Tuple[str, str, str, str]]) -> Optional[Fraction]:

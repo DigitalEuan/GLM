@@ -1,6 +1,67 @@
 # Whiteboard — the round in progress
 
-## No round in flight — the code frame reads through the law too (14 December 2026, Phase 280) — **a cleanup round by the metric**
+## No round in flight — the entropy frame reads through the law too (14 December 2026, Phase 281) — **a cleanup round by the metric**
+
+**The line.** Move `BUILD_ORDER.md` #4's next `runtime/derivation_*` operation
+-- the maximum-entropy program -- into the typed planner through the same
+one-reader pattern as the two code operations, and declare its benchmark before
+measuring it.
+
+**One reader.** The fourth instruction of `runtime/derivation_two_frames` --
+`derive maximum entropy density on SUPPORT [with CONSTRAINTS]` -- is now the
+planner's **maximum entropy** law.  `reasoning.derivation_planner
+.ask_maximum_entropy` writes the words as a declaration
+(`support=(-inf,inf) support; mean=mu constraint; variance=sigma^2 constraint`)
+and runs `plan_task`; `reasoning.maxent.maximum_entropy` derives the density
+from the log-partition function and reads off `h(f*) = -l0 - sum l_i c_i`, and
+`reasoning.maxent.parse_constraints` -- public from this round -- reads the
+constraints, so the frame and the declared path read a problem by one
+definition (D21).  The frame (`maxent_reading`) parses nothing: it prints the
+law's answer and rebuilds its column-3 script from the record that comes back.
+
+| declared question | answer |
+|---|---|
+| support (-inf, inf), mean mu, variance sigma^2 | f*(x) = exp(-(x - mu)^2/(2*sigma^2))/sqrt(2*pi*sigma^2): h = (1/2)*ln(2*pi*e*sigma^2) nats |
+| support (-inf, inf), second moment s | f*(x) = exp(-x^2/(2*s))/sqrt(2*pi*s): h = (1/2)*ln(2*pi*e*s) nats |
+| support [0, inf), mean mu | f*(x) = exp(-x/mu)/mu: h = 1 + ln(mu) nats |
+| support [a, b] | f*(x) = 1/(b - a): h = ln(b - a) nats |
+| support (-inf, inf), mean mu only | refused `UNBOUNDED`: the candidate is not integrable |
+| support [a, b], mean mu | refused `TRANSCENDENTAL`: no closed-form multiplier |
+| support [0, inf), second moment s | refused `UNSUPPORTED`: the partition needs erf |
+
+The first four are the program's own declared problems; the last three are its
+own refusals, kept as the law's and shown by the frame with the same codes.
+
+**The gate, written before the law was measured** (D13),
+`tests/test_derivation_planner.py::TestTheMaximumEntropyLaw` and
+`tests/test_derivation_two.py::TestTheMaximumEntropyFrameReadsThroughTheLaw`:
+the program's own four declared problems give its own density and entropy
+through the law -- **4 of 4, 0 wrong**; its own four refusals are the law's, in
+its own words; four controls are refused at their own precondition (no support
+at the law, a hole at the data, a support in metres at the unit, an unknown
+support at the unknowns); the frame's answer is exactly the law's; and a
+patched `ask_maximum_entropy` is what answers, which shows the frame has no
+reader of its own.  Seen: **93 passed** in the two files, `maxent_marks`
+**4 of 4**, `code_marks` **11 of 11** and `refusal_marks` **14 of 14** unchanged.
+
+**What did not move.** `derived` is still 2 of 6 and reach still 19 of 20, so by
+the metric this is a **cleanup round**, and it says so.
+
+**Not run.** No corpus check, cache census, pinned take or sign-off gate: they
+are held (`AGENTS.md` §0).  Lean is not installed.  No scored set was re-taken.
+
+**Found, not this round's.** `tests/test_figures.py` fails on the `test_files`
+and `directives` sentences: the documents say 287 test files where the tree
+holds 337.  The same test fails the same way on the tree with this round's edits
+stashed (9 subtests), so the drift is older and is named here for the owner.
+
+**Next.** #4's remaining work: the rest of `runtime/derivation_*` in the same
+graph (the FFT, the eigenvalue problem, transmission), the layer-escalation
+instrument, and the Lean-backed certificates.
+
+---
+
+## Stood — the code frame reads through the law too (14 December 2026, Phase 280) — **a cleanup round by the metric**
 
 **The line.** Move `BUILD_ORDER.md` #4's next `runtime/derivation_*` operation
 into the typed planner through the same one-reader pattern as the prefix code,

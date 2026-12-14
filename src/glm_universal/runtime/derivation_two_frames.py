@@ -16,8 +16,11 @@ column-3 script (:mod:`glm_universal.runtime.derivation_two_scripts`):
   :func:`glm_universal.reasoning.derivation_planner.ask_prefix_code` -- the
   typed planner's prefix-code law -- so the frame and the declared path share
   one reader and one refusal model (Phases 279 and 280);
-* ``derive maximum entropy density on SUPPORT [with CONSTRAINTS]`` --
-  :mod:`glm_universal.reasoning.maxent`;
+* ``derive maximum entropy density on SUPPORT [with CONSTRAINTS]``, which
+  reads through
+  :func:`glm_universal.reasoning.derivation_planner.ask_maximum_entropy` --
+  the typed planner's maximum-entropy law -- and
+  :mod:`glm_universal.reasoning.maxent`, which computes it (Phase 281);
 * ``solve eigenvalue problem for Y(X): d2(Y)/dX2 + lambda*Y = 0; BC; BC``
   and ``derive transmission coefficient for V(x) = ...[, E > V0]`` --
   :mod:`glm_universal.reasoning.spectral`;
@@ -38,6 +41,11 @@ Where a question also asks for an account (*explain the physical
 significance*), the computed part is answered and the rest is named as the
 refusal ``EXPLANATION`` inside the reading.
 
+*Last altered 14 December 2026 (Phase 281: the `derive maximum entropy
+  density on ...` operation reads its phrasing through
+  `reasoning.derivation_planner.ask_maximum_entropy`, so the frame parses
+  nothing itself and its refusals are the typed planner's).*
+
 *Last altered 14 December 2026 (Phase 280: the `decide unique decodability`
 operation reads its phrasing through
 `reasoning.derivation_planner.ask_unique_decodability`, so the frame parses
@@ -57,7 +65,6 @@ from typing import Dict, List, Optional, Sequence, Tuple
 from ..reasoning import coding_theory as CT
 from ..reasoning import fft_derivation as FD
 from ..reasoning import info_inequality as II
-from ..reasoning import maxent as ME
 from ..reasoning import spectral as SP
 from ..reasoning import symbolic as S
 from . import derivation_three_frames as D3
@@ -397,20 +404,41 @@ _SAMPLE_PARAMS = ({"mu": Fraction(3, 2), "var": Fraction(4)},
                   {"mu": Fraction(0), "var": Fraction(1, 9)})
 
 
+#: The codes the maximum-entropy program refuses with, which the frame shows
+#: as its own.  Any other witness is a declaration failure, so it is shown as
+#: ``UNREADABLE`` rather than passed through (Phase 281).
+_MAXENT_CODES = ("UNREADABLE", "UNBOUNDED", "TRANSCENDENTAL", "UNSUPPORTED",
+                 "INCONSISTENT")
+
+
 def maxent_reading(text: str, frame: str = "maximum_entropy",
                    col1: str = "") -> Reading:
-    backing = "reasoning.maxent (log-partition function)"
-    m = re.match(r"(\(.*?\)|\[.*?\]|\[.*?\))\s*(?:with\s+(.*))?$", text.strip())
-    if not m:
+    """The frame's phrasing, read and refused by the planner's own law.
+
+    *derive maximum entropy density on SUPPORT [with CONSTRAINTS]* is written as
+    a declaration and handed to
+    :func:`reasoning.derivation_planner.ask_maximum_entropy` (Phase 281), so the
+    frame keeps no reader of its own: one reader, one law and one refusal model
+    serve the frame and the typed graph.  The frame keeps what is its own, its
+    column 1 and the column-3 script that samples the density and rejects a
+    mutated entropy.
+    """
+    from ..reasoning.derivation_planner import ask_maximum_entropy
+    backing = "reasoning.derivation_planner.ask_maximum_entropy"
+    got = ask_maximum_entropy(MAXENT + text)
+    if got is None:
         return _refusal(frame, "UNREADABLE", "write SUPPORT [with ...]",
                         col1 or text, backing=backing)
-    try:
-        r = ME.maximum_entropy(m.group(1), m.group(2) or "")
-    except ME.MaxEntError as e:
-        return _refusal(frame, e.code, e.why, col1 or text, backing=backing)
+    if not got["ok"]:
+        why = str(got["text"]).removeprefix("refused: ")
+        code = str(got["witness"]) if got["witness"] in _MAXENT_CODES else \
+            "UNREADABLE"
+        return _refusal(frame, code, why, col1 or text, backing=backing)
+    r = got["record"]
     col1 = col1 or f"the density of greatest differential entropy on " \
-                   f"{r.support}" + (f" with {m.group(2)}" if m.group(2)
-                                    else "")
+                   f"{r.support}" + (" with " + " and ".join(
+                       f"{k} {v}" for k, v in r.constraints.items())
+                       if r.constraints else "")
     hr = {"gaussian": Fraction(1, 2), "exponential": Fraction(1),
           "uniform": Fraction(0)}[r.family]
     if MUTATE[0]:
@@ -430,12 +458,7 @@ def maxent_reading(text: str, frame: str = "maximum_entropy",
         samples = [{"width": sp["var"]} for sp in _SAMPLE_PARAMS]
         mult = {}
     script = DS.maxent_script(r.family, samples, mult, hr)
-    value = (f"f*(x) = {r.density}: h = {r.entropy} nats "
-             f"(= {r.entropy_bits} bits), and every density on "
-             f"{r.support}" + (f" with the same constraints" if r.constraints
-                               else "") +
-             f" has h(f) = h(f*) - D(f || f*) <= h(f*), with equality only "
-             f"for f = f*")
+    value = str(got["answer"])
     col2 = (f"candidate f* = exp(l0 + sum l_i T_i); {r.partition}; " +
             "; ".join(r.moments) + ("; " if r.moments else "") +
             "multipliers " + ", ".join(f"{k} = {v}" for k, v in

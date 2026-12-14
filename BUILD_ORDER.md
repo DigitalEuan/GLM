@@ -7,9 +7,10 @@ Items are ordered by **leverage on the aim**, not by size: a cheap derivation th
 existing facts outranks a large new register. Companion to directive D24.*
 
 **Created 14 December 2026. Last altered 14 December 2026** (item #4 is taken
-three steps today: the `decide unique decodability` program of
-`runtime/derivation_two_frames` is now a law of the typed planner, and the frame
+four steps today: the `derive maximum entropy density on ...` program of
+`runtime/derivation_two_frames` is a law of the typed planner too, and the frame
 reads its own phrasing through it -- one reader, one refusal model.  Before
+that, the `decide unique decodability` program was moved the same way.  Before
 that: the typed planner holds a geometry law -- the exact squared distance
 between two rational points in any number of dimensions -- with its benchmark
 declared before it was measured, and the dashboard's `--eval` reads a stored
@@ -230,7 +231,31 @@ derives. Extend the exact-arithmetic `dynamics` cases into reusable templates.
 **Gate.** Each new derivation class passes its own pre-registered benchmark (≥90% exact,
 0 confident-wrong); each Lean-backed derive builds clean, 0 `sorry`.
 
-**Where it stands (14 December 2026, Phase 280).** The other half of the code
+**Where it stands (14 December 2026, Phase 281).** The entropy program is in
+the graph, and the frame reads through it.  `derive maximum entropy density on
+SUPPORT [with CONSTRAINTS]` -- the fourth instruction of
+`runtime/derivation_two_frames` -- is now the typed planner's **maximum entropy**
+law: the support and each constraint are declared (`support=(-inf,inf) support;
+mean=mu constraint; variance=sigma^2 constraint`), and
+`reasoning.maxent.maximum_entropy` derives the density from the log-partition
+function and reads off `h(f*) = -l0 - sum l_i c_i`.  `reasoning.maxent
+.parse_constraints` is public now, so the frame's reader and the planner's read
+a constraint by one definition (D21), and the frame (`maxent_reading`) parses
+nothing: it calls `ask_maximum_entropy`, prints the law's answer and rebuilds
+its column-3 script from the record the law returns.  The program's own
+refusals are the law's -- a mean alone on the real line is `UNBOUNDED`, a mean
+on a bounded interval is `TRANSCENDENTAL`, a second moment on the half line is
+`UNSUPPORTED` -- and a hole, a wrong unit, an unknown constraint and a missing
+support are refused at their own precondition.  Its benchmark was declared in
+`tests/test_derivation_planner.py` and `tests/test_derivation_two.py` before it
+was measured (D13): **the program's own four declared problems give its own
+density and entropy through the law -- 4 of 4 and 0 wrong; its own four
+refusals are the law's, in its own words; four controls are refused at their own
+precondition; and the frame's answer is exactly the law's.**  `derived` is still
+2 of 6 and reach still 19 of 20, so by the metric this is a **cleanup round**,
+and it says so.
+
+**Where it stood (14 December 2026, Phase 280).** The other half of the code
 program is in the graph, and the frame reads through it.  `decide unique
 decodability: 0, 10, 110, 111 [over 3 symbols]` -- the second instruction of
 `runtime/derivation_two_frames` -- is now the typed planner's **unique

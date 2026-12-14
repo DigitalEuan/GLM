@@ -194,6 +194,63 @@ class TestTheUniqueFrameReadsThroughTheLaw(unittest.TestCase):
         self.assertIn("1 declared", rd.value)
 
 
+class TestTheMaximumEntropyFrameReadsThroughTheLaw(unittest.TestCase):
+    """`BUILD_ORDER.md` #4, Phase 281: one reader for the entropy frame.
+
+    Declared before the frame was rewired: every declared problem of the
+    program reads through the typed planner's law with the program's own
+    density and entropy -- 4 of 4, 0 wrong; the frame's answer is exactly the
+    law's; a patched planner reader is what answers, which shows the frame has
+    no reader of its own; and the program's `UNBOUNDED` refusal stays the
+    frame's.
+    """
+
+    def test_every_declared_problem_answers_in_the_law(self):
+        from glm_universal.reasoning import derivation_planner as dp
+        for cid, q, density, entropy in C.MAXENT:
+            got = dp.ask_maximum_entropy(q)
+            self.assertTrue(got["ok"], cid)
+            self.assertIn(f"f*(x) = {density}", got["answer"], cid)
+            self.assertIn(f"h = {entropy} nats", got["answer"], cid)
+
+    def test_the_frames_answer_is_the_planners_answer(self):
+        from glm_universal.reasoning import derivation_planner as dp
+        for cid, q, _density, _entropy in C.MAXENT:
+            rd = DF.read_operation(q)
+            self.assertTrue(rd.answered, cid)
+            self.assertEqual(rd.value, dp.ask_maximum_entropy(q)["answer"], cid)
+
+    def test_the_frame_has_no_reader_of_its_own(self):
+        from unittest import mock
+        from glm_universal.reasoning import derivation_planner as dp
+
+        from glm_universal.reasoning import maxent as ME
+        record = ME.maximum_entropy("(-inf,inf)", "mean mu and variance sigma^2")
+
+        def fake(text):
+            return {"ok": True, "answer": "f*(x) = patched", "value": "0",
+                    "plan": [], "law": "maximum entropy", "precondition": None,
+                    "witness": "", "record": record}
+
+        with mock.patch.object(dp, "ask_maximum_entropy", fake):
+            rd = DF.read_operation(C.MAXENT[0][1])
+        self.assertTrue(rd.answered)
+        self.assertEqual(rd.value, "f*(x) = patched")
+
+    def test_the_programs_refusal_is_the_frames(self):
+        rd = DF.read_operation("derive maximum entropy density on "
+                               "(-inf, inf) with mean mu")
+        self.assertFalse(rd.answered)
+        self.assertEqual(rd.code, "UNBOUNDED")
+        self.assertIn("not integrable", rd.value)
+
+    def test_a_declaration_failure_is_unreadable(self):
+        rd = DF.read_operation("derive maximum entropy density on [a, b] "
+                               "with mean")
+        self.assertFalse(rd.answered)
+        self.assertEqual(rd.code, "UNREADABLE")
+
+
 class TestReadings(unittest.TestCase):
 
     def test_scripts_verify_and_mutants_fail(self):

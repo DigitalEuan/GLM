@@ -5,6 +5,12 @@ Created 10 December 2026 (the roadmap round, P3).  The marks are those of
 written; the answer key is ``reasoning.derivation_tasks``, which was declared
 on 9 December and is not touched here.
 
+*Last altered 14 December 2026 (Phase 281, `BUILD_ORDER.md` #4: the
+maximum-entropy program of `runtime/derivation_two_frames` is a law of the
+planner -- four declared problems exact through it, its own four refusals, four
+controls at their own precondition, and the frame's phrase read by
+`ask_maximum_entropy`).*
+
 *Last altered 14 December 2026 (Phase 279, `BUILD_ORDER.md` #4: the frame's own
 phrasing, `construct prefix code with lengths 1, 2, 3, 3`, is read by
 `ask_prefix_code` and answered by the same law, so the frame and the declared
@@ -616,6 +622,100 @@ class TestTheTool:
     def test_the_sentence_route_reaches_a_declared_derivation(self):
         assert phrase_tool("derive distance=150 m; time=25 s at what is its speed") \
             == "tool plan declared distance=150 m; time=25 s at what is its speed"
+
+
+class TestTheMaximumEntropyLaw:
+    """`BUILD_ORDER.md` #4, Phase 281: the maximum-entropy program's law.
+
+    The gate, declared before it was measured (D13): the program's own four
+    declared problems answer through :func:`derivation_planner.plan_declared`
+    with the density and entropy the study declares (4 of 4); its own three
+    refusals are the law's, in the program's own words; four controls are
+    refused at their own precondition; and the frame's phrasing reaches the
+    same law with the same answer.
+    """
+
+    DERIVATIONS = (
+        ("support=(-inf,inf) support; mean=mu constraint; variance=sigma^2 "
+         "constraint at what is the maximum entropy density?",
+         "exp(-(x - mu)^2/(2*sigma^2))/sqrt(2*pi*sigma^2)",
+         "(1/2)*ln(2*pi*e*sigma^2)"),
+        ("support=(-inf,inf) support; second moment=s constraint at what is "
+         "the maximum entropy density?",
+         "exp(-x^2/(2*s))/sqrt(2*pi*s)", "(1/2)*ln(2*pi*e*s)"),
+        ("support=[0,inf) support; mean=mu constraint at what is the maximum "
+         "entropy density?", "exp(-x/mu)/mu", "1 + ln(mu)"),
+        ("support=[a,b] support at what is the maximum entropy density?",
+         "1/(b - a)", "ln(b - a)"),
+    )
+
+    def test_the_programs_problems_answer_through_the_law(self):
+        for text, density, entropy in self.DERIVATIONS:
+            got = dp.plan_declared(text)
+            assert got["ok"], got
+            assert got["law"] == "maximum entropy"
+            assert got["precondition"] is None
+            assert got["plan"] == list(dp.DECLARED_PLAN)
+            assert f"f*(x) = {density}" in got["answer"]
+            assert f"h = {entropy} nats" in got["answer"]
+            assert got["value"] == entropy
+
+    def test_the_gibbs_bound_is_stated(self):
+        got = dp.plan_declared(self.DERIVATIONS[0][0])
+        assert "h(f) = h(f*) - D(f || f*) <= h(f*)" in got["answer"]
+        assert "with equality only for f = f*" in got["answer"]
+
+    def test_the_programs_refusals_are_the_laws(self):
+        cases = (
+            #  A mean alone on the real line: no integrable candidate.
+            ("support=(-inf,inf) support; mean=mu constraint", "UNBOUNDED"),
+            #  A mean on a bounded interval: no closed-form multiplier.
+            ("support=[a,b] support; mean=mu constraint", "TRANSCENDENTAL"),
+            #  A second moment on the half line: the partition needs erf.
+            ("support=[0,inf) support; second moment=s constraint",
+             "UNSUPPORTED"),
+            #  A constraint the program's reader does not know.
+            ("support=(-inf,inf) support; width=2 constraint", "UNREADABLE"),
+        )
+        for premises, code in cases:
+            got = dp.plan_declared(premises + " at what is the maximum entropy "
+                                   "density?")
+            assert not got["ok"], premises
+            assert got["precondition"] == "law", premises
+            assert got["witness"] == code, premises
+
+    def test_the_four_preconditions_are_checked_in_order(self):
+        cases = (
+            ("mass=2 g", "law"),                 # no support at all
+            ("support=hole support", "data"),
+            #  A support written as a length: `(-inf, inf) m` cannot even be
+            #  declared, since a value in a unit that is no symbol unit must be
+            #  a rational, so the unit control is a number with a unit.
+            ("support=2 m", "unit"),
+            ("support=? support", "unknowns"),
+        )
+        for premises, precondition in cases:
+            got = dp.plan_declared(premises + " at what is the maximum entropy "
+                                   "density?")
+            assert not got["ok"], premises
+            assert got["precondition"] == precondition, premises
+
+    def test_the_frames_phrasing_is_read_here(self):
+        got = dp.ask_maximum_entropy(
+            "derive maximum entropy density on [0, inf) with mean mu")
+        assert got["ok"], got
+        assert got["value"] == "1 + ln(mu)"
+        assert got["record"].family == "exponential"
+        assert got["record"].constraints == {"mean": "mu"}
+        assert dp.ask_maximum_entropy(
+            "derive maximum entropy density on") is None
+
+    def test_a_constraint_is_read_by_the_program(self):
+        from glm_universal.reasoning import maxent as ME
+        assert ME.parse_constraints("mean mu and variance sigma^2") == \
+            {"mean": "mu", "variance": "sigma^2"}
+        with pytest.raises(ME.MaxEntError):
+            ME.parse_constraints("mean")
 
 
 class TestTheMarks:
