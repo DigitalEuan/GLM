@@ -2,6 +2,10 @@
 
 *Created 14 December 2026 (Phase 270, directive D24).*
 
+*Last altered 14 December 2026 (Phase 274: the probe on the question path --
+the router -- meets the aim's reach gate, and the report prints it beside the
+grammar's figure).*
+
 *Last altered 14 December 2026 (Phase 272: the planner's thirty tasks are
 counted under the same rule).*
 
@@ -60,6 +64,26 @@ def test_the_probe_is_read_the_right_way_round():
     assert 20 - reach["paraphrase_same"] == 3
 
 
+def test_the_probe_on_the_question_path_meets_the_reach_gate():
+    """A user's question takes the router, not the grammar alone.
+
+    On 14 December 2026 the grammar alone scored 2 correct, 1 wrong and 17
+    refused, and kept the verdict on 17 of the 20 paraphrases; the same twenty
+    questions through the router score 19 correct, 0 wrong and 1 refusal, and
+    keep the verdict on all 20.  The aim's gate is >= 10 correct, <= 1 wrong
+    and every paraphrase stable, so it holds on this path.
+    """
+    got = dash.reach_on_the_question_path()
+    assert got["questions"] == 20
+    assert got["canonical"] == {"correct": 19, "wrong": 0, "refused": 1}
+    assert got["paraphrased"] == {"correct": 19, "wrong": 0, "refused": 1}
+    assert got["stable"] == 20
+    assert got["passed"] is True
+    from glm_universal.reasoning.blockers import PASS_MARK
+    assert got["canonical"]["correct"] >= PASS_MARK["correct_at_least"]
+    assert got["canonical"]["wrong"] <= PASS_MARK["wrong_at_most"]
+
+
 def test_the_report_prints_the_figures_and_writes_nothing():
     buffer = io.StringIO()
     with redirect_stdout(buffer):
@@ -70,7 +94,9 @@ def test_the_report_prints_the_figures_and_writes_nothing():
     assert "3 of 3" in text
     assert "6 of 30 as values; 24 refusals held; 0 refused" in text
     assert "3. Language reach" in text
+    assert "the grammar alone" in text and "the question path" in text
     assert "probe correct" in text and "2 / 20" in text
+    assert "19 / 20" in text and "20 / 20" in text
     assert "cleanup round" in text
 
 

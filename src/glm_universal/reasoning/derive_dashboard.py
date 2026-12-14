@@ -26,6 +26,10 @@ What it is not: not a measure of whether the aim is reached, and not a way to
 raise the ledger.  A ``derive`` counts when a fresh interpreter re-derives it
 (`AIM.md`, guardrail 3), never because a census names an engine.
 
+*Last altered 14 December 2026 (Phase 274: reach is printed twice -- the
+grammar alone from the cached blockers run, and the question path through the
+router, run live -- because a user's question does not take the grammar alone).*
+
 *Last altered 14 December 2026 (Phase 272: the planner's thirty tasks are
 re-derived one record apiece by `reasoning.derive_tasks`, and the count is
 printed beside the census -- six as values, the twenty-four controls held as
@@ -45,7 +49,7 @@ from .exact_forms import decimal
 
 __all__ = [
     "TARGETS", "declare_ledger", "share", "census", "probe", "task_figure",
-    "figures", "report", "main",
+    "reach_on_the_question_path", "figures", "report", "main",
 ]
 
 #: The aim's gates, as `AIM.md` states them.  They are targets, not figures.
@@ -145,6 +149,38 @@ def probe() -> Optional[Dict[str, object]]:
             "derived_count_cached": figures.get("faculty.derived_count")}
 
 
+def reach_on_the_question_path(session=None) -> Dict[str, object]:
+    """The probe again, through the router: the path a question takes.
+
+    :func:`reasoning.blockers.run_probe` asks ``GeometricSession.ask``, which
+    is the grammar alone, so its 2 correct of 20 is the grammar's figure.  A
+    user's question is read by :func:`glm_universal.runtime.router.ask_routed`,
+    whose surfaces end with the typed planner.  This runs the same twenty
+    questions and their paraphrases through that path and scores them with the
+    same declared rule (:func:`reasoning.blockers.run_probe` itself -- one
+    definition), so the two figures can be read side by side.
+
+    It is run live and cached nowhere: it is the aim's reach line, and a stale
+    reach figure is worse than an absent one.  It is not in :func:`figures`,
+    which ``tools brief`` prints, so its cost is paid only here.
+    """
+    from ..runtime.router import ask_routed
+    from ..runtime.session import GeometricSession
+    from .blockers import run_probe
+
+    class _Routed:
+        """The router behind the one method ``run_probe`` asks of a session."""
+
+        def __init__(self, inner) -> None:
+            self.inner = inner
+
+        def ask(self, text: str):
+            return ask_routed(self.inner, text)
+
+    inner = GeometricSession() if session is None else session
+    return dict(run_probe(_Routed(inner)))
+
+
 def task_figure() -> Dict[str, object]:
     """The planner's thirty tasks, each re-derived by a fresh interpreter.
 
@@ -238,7 +274,8 @@ def report(do_eval: bool = False, do_deep: bool = False) -> str:
                     "     GLM.py -q \"given voltage = 12 and resistance = 4, "
                     "what is the power?\""))
 
-    out.extend(("", "3. Language reach (the cached blockers run)"))
+    out.extend(("", "3. Language reach"))
+    out.append("  -- the grammar alone (the cached blockers run)")
     reach = got["probe"]
     if reach is None:
         out.append("  (no cached blockers.json; run glm_universal.reasoning."
@@ -252,6 +289,23 @@ def report(do_eval: bool = False, do_deep: bool = False) -> str:
         same = reach["paraphrase_same"]
         out.append(_line("paraphrase kept the verdict", f"{same} / 20",
                          "the answer that moved is 20 minus this"))
+
+    #  The same twenty questions on the path a question actually takes: the
+    #  router, whose last surface is the typed planner.  Run live, never
+    #  cached -- a stale reach figure is worse than an absent one.
+    live = reach_on_the_question_path()
+    out.append("  -- the question path (the router, run live now)")
+    out.append(_line("probe correct", f"{live['canonical']['correct']} / 20",
+                     TARGETS["language_probe_correct"]))
+    out.append(_line("probe wrong", f"{live['canonical']['wrong']} / 20",
+                     TARGETS["language_probe_wrong"]))
+    out.append(_line("probe refused", f"{live['canonical']['refused']} / 20"))
+    out.append(_line("the same, paraphrased",
+                     f"{live['paraphrased']['correct']} correct, "
+                     f"{live['paraphrased']['wrong']} wrong, "
+                     f"{live['paraphrased']['refused']} refused"))
+    out.append(_line("paraphrase kept the verdict", f"{live['stable']} / 20",
+                     "all twenty is the target"))
 
     out.extend(("", "4. Safe coverage"
                 + (" (--eval)" if do_eval else "  [run with --eval]")))

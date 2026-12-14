@@ -36,6 +36,9 @@ speed and a force are computed in one place and not two.
 *Created 11 December 2026 (the school fortnight: the forms the forty questions
 needed, so the same forty presented the way the machine reads them are
 answered).*
+
+*Last altered 14 December 2026 (a mean speed says the units it was read in:
+``150 m in 25 s`` is ``6 m/s``, where the form used to print ``6 km/h``).*
 """
 
 from __future__ import annotations
@@ -216,6 +219,36 @@ def _number(text: str) -> Fraction:
         raise FormRefusal(f"{text!r} is not a number this reading takes") from None
 
 
+def _unit_symbol(word: str) -> Optional[str]:
+    """The symbol of the unit a slot word carries, or ``None``.
+
+    The units are the declared exact table of
+    :data:`glm_universal.runtime.semantic_plan.UNITS` -- one definition per
+    unit (D21) -- and the symbol is that unit's first alias.
+    """
+    from ..runtime.semantic_plan import unit_named
+    for token in reversed(_tokens(str(word))):
+        unit = unit_named(token)
+        if unit is not None:
+            return unit.aliases[0] if unit.aliases else unit.name
+    return None
+
+
+def _rate_unit(words: Tuple[str, ...]) -> str:
+    """A mean speed's unit from the two slots it was read from, or ``""``.
+
+    ``("150 m", "25 s")`` gives ``"m/s"``.  A slot with no unit word read
+    gives no unit word back, so the answer never states a unit the question
+    did not give.
+    """
+    if len(words) < 2:
+        return ""
+    distance, time = _unit_symbol(words[0]), _unit_symbol(words[1])
+    if distance is None or time is None:
+        return ""
+    return f"{distance}/{time}"
+
+
 # -- the readers -------------------------------------------------------------
 # Each returns ``(args, words)`` or ``None``.  ``words`` is the text each slot
 # was read from, kept so an answer can say where its numbers came from.
@@ -246,7 +279,10 @@ def _read_average_speed(t: str):
     if not m:
         return None
     distance, time = _number(m.group(1)), _number(m.group(3))
-    return ((distance, time), (m.group(1), m.group(3)))
+    #  Each slot keeps the unit word it was read with, so the answer says the
+    #  units the question gave and never a unit of its own choosing.
+    return ((distance, time),
+            (f"{m.group(1)} {m.group(2)}", f"{m.group(3)} {m.group(4)}"))
 
 
 def _read_force(t: str):
@@ -500,8 +536,14 @@ def _law_value(law_id: str, *values: Fraction) -> Fraction:
         raise FormRefusal(str(refusal)) from None
 
 
-def solve(form_id: str, *values: Fraction) -> Tuple[str, str]:
-    """The exact value and the answer text of one form, or :class:`FormRefusal`."""
+def solve(form_id: str, *values: Fraction,
+          words: Tuple[str, ...] = ()) -> Tuple[str, str]:
+    """The exact value and the answer text of one form, or :class:`FormRefusal`.
+
+    ``words`` are the words each slot was read from, when the caller has them;
+    a form whose answer carries a unit (a mean speed) takes the unit from
+    there instead of stating one of its own.
+    """
     form = FORMS_BY_ID.get(form_id)
     if form is None:                                   # pragma: no cover
         raise FormRefusal(f"no school form named {form_id!r}")
@@ -521,8 +563,9 @@ def solve(form_id: str, *values: Fraction) -> Tuple[str, str]:
     elif form_id == "average-speed":
         distance, time = values
         answer = _law_value("speed", distance, time)
+        unit = _rate_unit(words)
         said = (f"{render_value(distance)} / {render_value(time)} = "
-                f"{render_value(answer)} km/h")
+                f"{render_value(answer)}" + (f" {unit}" if unit else ""))
     elif form_id == "force":
         mass, acceleration = values
         answer = _law_value("force", mass, acceleration)

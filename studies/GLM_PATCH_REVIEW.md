@@ -151,7 +151,19 @@ If the owner agrees, the order I would take:
    one: the `semantic_plan` route says `6 km/h` for the 150 m in 25 s question,
    where the task's key says `6 m/s`, so the number agrees and the unit word
    does not.
-3. **Reach.** Then `BUILD_ORDER` #2, on the 20-question probe with paraphrases.
+3. **Reach.** Taken on 14 December 2026 (Phase 274), on `BUILD_ORDER` #2's own
+   terms. The gate holds on the **question path**: the twenty probe questions
+   through `runtime.router.ask_routed` -- whose last surface is the typed
+   planner -- score **19 correct, 0 wrong and 1 refusal** (the sky question
+   nothing holds), and **all 20** paraphrases keep the verdict; the 60 held-out
+   paraphrases score 57 correct and 3 correct refusals with 0 wrong. The figures
+   the dashboard quoted -- 2 correct, 1 wrong, 17 refused, 17 of 20 stable -- are
+   the **grammar alone** (`GeometricSession.ask`), and the report now prints both
+   paths with the path named, the second run live. The unit finding of step 3 is
+   fixed: a mean speed says the units it was read in, so `150 m in 25 s` answers
+   `6 m/s`. Reach moved as a printed figure, not as a capability: the router
+   already reached these answers and the instrument was quoting the grammar.
 
 A round that does step 1 moves neither `derive` nor `reach`. By the patch's own
-rule, it is a **cleanup round**, and would say so.
+rule, it is a **cleanup round**, and would say so. Steps 2 and 3 are taken; step
+3 moves reach **as printed**, and its record says so in those words.

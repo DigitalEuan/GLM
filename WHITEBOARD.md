@@ -1,5 +1,56 @@
 # Whiteboard — the round in progress
 
+## No round in flight — the mean speed's units, and reach on the question path (14 December 2026, Phase 274) — **reach moved as printed**
+
+**The line.** The finding Phase 273 carried to this step, then step 3 of
+`studies/GLM_PATCH_REVIEW.md`: reach on the 20-question probe with paraphrases
+(`BUILD_ORDER.md` #2).
+
+**The unit fix.** A mean speed says the units it was read in. `a car travels
+150 m in 25 s, what is its average speed` answers `150 / 25 = 6 m/s`, where it
+said `6 km/h`; `120 km in 2 hours` still answers `60 km/h`. The reader keeps the
+unit word each slot was read from, and `school_forms._rate_unit` turns the pair
+into a unit through the declared unit table (one definition, D21). A question
+with no unit word states no unit rather than a guessed one. Three tests in
+`test_school_forms.py` hold it.
+
+**The measurement.** The probe was asked on three paths. The grammar alone
+(`GeometricSession.ask`, what the cached `blockers` figure counts) scores 2
+correct, 1 wrong and 17 refused of 20, and keeps the verdict on 17 of 20
+paraphrases. The question path (`runtime.router.ask_routed`, whose last surface
+is the typed planner) scores **19 correct, 0 wrong and 1 refusal** -- the sky
+question nothing holds -- and keeps the verdict on **all 20**; the same
+paraphrased, 19 correct, 0 wrong, 1 refusal. The 60 held-out paraphrases score
+57 correct and 3 correct refusals with 0 wrong.
+
+**The instrument.** `derive_dashboard.reach_on_the_question_path` runs the probe
+through the router, live and cached nowhere, scoring with `blockers.run_probe`
+itself so the two figures share one rule. `report()` prints both paths, labelled
+`the grammar alone` and `the question path`, and `tests/test_derive_dashboard.py`
+pins the routed figures against the declared pass mark.
+
+**Does it move the aim?** The reach figure moves: 2 correct and 17 of 20 stable
+as printed, against 19 correct and 20 of 20 on the path a question takes. It
+moves **as a figure**, not as a capability -- the router already reached these
+answers, and the aim was quoting the grammar. That caveat is in the record, in
+`AIM.md` and in `BUILD_ORDER.md` #2. The ledger's `derived` stays 2.
+
+**It can fail.** The dashboard test pins 19 correct, 0 wrong, 1 refusal and 20
+of 20 stable on the question path, so a question that starts being refused, or
+answered wrongly, fails the test. The mean-speed test pins both units, and a
+question with no unit word still answers without one.
+
+**Checks.** The five files -- `test_school_forms`, `test_derive_dashboard`,
+`test_semantic_plan`, `test_derive_facade`, `test_derive_tasks` -- pass together:
+**97 passed, 17 subtests**, in 48 s; `test_school_forms` alone is 39 of them.
+The typed-plans cache was re-taken with
+`tools plans --write` because `semantic_plan` moved, and only its digest
+changed. No held check ran.
+
+**Next.** Step 4 of the review's §5, if the owner agrees: the deep items of
+`BUILD_ORDER.md` #4, or the gate's last demand -- every routed answer naming its
+plan, not only its `kind`.
+
 ## No round in flight — the derive front door, folded through the rule (14 December 2026, Phase 273) — **a cleanup round**
 
 **The line.** Step 3 of `studies/GLM_PATCH_REVIEW.md`: one `derive` front door,

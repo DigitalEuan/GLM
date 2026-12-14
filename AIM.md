@@ -5,6 +5,10 @@ it is working?" Every other document points here rather than repeating it, so th
 sentence to change if the aim ever changes. Companion to the D24 directive and
 `BUILD_ORDER.md`.*
 
+**Created 14 December 2026. Last altered 14 December 2026** (reach is stated as
+two figures, the grammar's and the question path's, because the 2 / 20 the aim
+quoted was the grammar alone; phase 274).
+
 **Created 14 December 2026. Last altered 14 December 2026** (placed at the
 repository root by directive D24; the paraphrase sentence is corrected to the
 way `reasoning.blockers` counts the figure, and the command that prints it is
@@ -100,15 +104,30 @@ stack already composes answers. Closing that gap *is* the measurement work of th
 dashboard also prints the derive share (`derived / (table + addressed + derived)`).
 
 ### 2. Reach — ordinary language that reaches those operations
-From the language probe (20 canonical questions, plus paraphrases):
+From the language probe (20 canonical questions, plus paraphrases). The figure
+is **two figures**, because a question can be put to the grammar alone or to the
+machine a user speaks to:
 
-* **canonical correct ≥ 10 / 20** (currently 2 / 20),
-* **wrong ≤ 1 / 20** (currently 1 / 20),
+| path | correct | wrong | refused | paraphrase kept the verdict |
+|---|---|---|---|---|
+| the grammar alone (`GeometricSession.ask`; the cached `blockers` run) | 2 / 20 | 1 / 20 | 17 / 20 | 17 / 20 |
+| the question path (`runtime.router.ask_routed`; its last surface is the typed planner) | 19 / 20 | 0 / 20 | 1 / 20 | 20 / 20 |
+
+Both were taken on 14 December 2026, and `derive_dashboard.report()` prints
+them side by side with the path named; the second is run live and cached
+nowhere. The gate is read on the **question path**, because that is the path a
+question takes, and it holds:
+
+* **canonical correct ≥ 10 / 20** — 19 / 20,
+* **wrong ≤ 1 / 20** — 0 / 20,
 * **paraphrase stability** — the same question asked three ways scores the same
   (`probe.stable` counts the questions whose paraphrase **kept** the canonical
-  verdict: 17 of 20 kept it on 14 December 2026, so 3 moved. The target is that
-  all 20 keep it. Read the figure the right way round: a larger `probe.stable`
-  is better.)
+  verdict: 20 of 20 keep it. Read the figure the right way round: a larger
+  `probe.stable` is better).
+
+The grammar's 2 / 20 is kept beside it and is not deleted: it is the surface the
+router is measured against, and the 17 of 20 it keeps is the figure the aim
+quoted before the question path was measured.
 
 ### Guard metric (never a target to optimise, only to hold)
 * **`confident-wrong = 0`, always.** A confident wrong answer is scored `−1` where an

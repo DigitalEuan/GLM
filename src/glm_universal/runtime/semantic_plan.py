@@ -1,5 +1,9 @@
 """``glm_universal.runtime.semantic_plan`` -- typed question plans.
 
+*Last altered 14 December 2026 (a school form is handed the words its slots
+were read from, so a mean speed says ``6 m/s`` for ``150 m in 25 s`` and not
+the fixed ``6 km/h``).*
+
 *Last altered 31 October 2026 (repository check: the typed planner's
 machine gate of Phase 153 restored in :func:`ask_planned`
 (:mod:`glm_universal.reasoning.typed_ladder`); it was lost in the October
@@ -1883,8 +1887,9 @@ def run_plan(session, plan: Plan) -> Outcome:
             elif plan.compute == "school":
                 from ..reasoning import school_forms as sf
                 try:
-                    value, answer = sf.solve(str(plan.args[0]),  # type: ignore[arg-type]
-                                             *plan.args[1:])      # type: ignore[arg-type]
+                    value, answer = sf.solve(          # type: ignore[arg-type]
+                        str(plan.args[0]), *plan.args[1:],  # type: ignore[arg-type]
+                        words=tuple(s.words for s in plan.slots))
                 except sf.FormRefusal as refusal:
                     raise Refusal(str(refusal)) from None
             elif plan.compute == "science-fact":

@@ -822,6 +822,18 @@ figures -- the three ledger classes, the exact share, the five census engines,
 the probe read the way `blockers` counts it, and the report's own text. A figure
 that moves is a change in the machine, so the test names each one.
 
+**Reach is read on the question path.** The probe's cached figure is the
+grammar's alone (`GeometricSession.ask`): 2 correct, 1 wrong, 17 refused, and 17
+of 20 paraphrases keeping the verdict. The same twenty questions through the
+router (`runtime.router.ask_routed`, whose last surface is the typed planner)
+score 19 correct, 0 wrong and 1 refusal, and keep the verdict on all 20, taken
+live by `derive_dashboard.reach_on_the_question_path` and printed beside the
+grammar's figure with the path named (14 December 2026). The gate is read on the
+question path; the grammar's figure stays in the record beside it.
+
+*Last altered 14 December 2026 (D24: reach is printed twice, because the figure
+the aim quoted was the grammar's, not the path a question takes).*
+
 *Last altered 14 December 2026 (D24: the derive front door is placed, and the
 facade's status is the rule's own verdict -- a conflict or an unfolded answer is
 never a derive).*

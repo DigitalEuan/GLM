@@ -15,6 +15,10 @@ here, one module above the core, next to :mod:`glm_universal.figures`.
     PYTHONPATH=src python3 -m glm_universal.tools directives
     PYTHONPATH=src python3 -m glm_universal.tools signoff
 
+*Last altered 14 December 2026 (Phase 274: ``brief``'s AIM block names the
+reach figure as the grammar's, because the question path's figure is the
+dashboard's live run and ``brief`` stays cheap).*
+
 *Last altered 14 December 2026 (Phase 272: ``brief`` prints the planner's
 thirty tasks under the derive rule -- 6 of 30 re-derived as values, 24
 refusals held, 0 refused -- from one checked run, so the rule is not paid for
@@ -9609,9 +9613,10 @@ def _aim_text(aim: dict) -> str:
              f"  census        {len(census)} engine(s) present" + (
                  "" if not planner else "; planner 6/6 exact, 24/24 refused"
                  if "6/6" in planner else ""),
-             f"  reach         probe {reach.get('correct')} correct / "
-             f"{reach.get('wrong')} wrong / {reach.get('refused')} refused of "
-             f"20; {reach.get('paraphrase_same')} kept the verdict",
+             f"  reach         grammar alone: {reach.get('correct')} correct "
+             f"/ {reach.get('wrong')} wrong / {reach.get('refused')} refused "
+             f"of 20, {reach.get('paraphrase_same')} kept the verdict; the "
+             f"question path is in derive_dashboard",
              f"  re-derived    {rule['derived']} of {rule['of']} by a fresh "
              f"interpreter -- the only class that counts",
              tasks_line]

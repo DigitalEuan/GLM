@@ -6,6 +6,9 @@ Read [`AIM.md`](AIM.md) first (the why); this is the what-and-where. Each item n
 Items are ordered by **leverage on the aim**, not by size: a cheap derivation that composes
 existing facts outranks a large new register. Companion to directive D24.*
 
+**Created 14 December 2026. Last altered 14 December 2026** (item #2's gate is
+measured and holds on the question path; Phase 274).
+
 **Created 14 December 2026. Last altered 14 December 2026** (placed at the
 repository root by directive D24; item #0's dashboard is now
 `glm_universal.reasoning.derive_dashboard`).
@@ -122,6 +125,15 @@ same three ways.
 **≥10/20 canonical correct (from 2/20), ≤1/20 wrong, zero confident-wrong on the paraphrase
 set**; every answer carries its selected plan, every refusal its typed reason. Coverage with
 ungtyped guesses = regression.
+
+**Where the gate stands (14 December 2026, Phase 274).** On the **question path** —
+`runtime.router.ask_routed`, whose last surface is the typed planner — the twenty questions
+score **19 correct, 0 wrong and 1 refusal** (the sky question nothing holds), and **all 20**
+paraphrases keep the verdict; the 60 held-out paraphrases score 57 correct and 3 correct
+refusals with 0 wrong. The gate above holds on that path. The grammar alone, which is what
+the cached `blockers` figure counts, still scores 2 correct, 1 wrong and 17 refused, and
+keeps the verdict on 17 of 20. `derive_dashboard` prints both paths, labelled. An answer's
+`kind` names the plan that spoke (`compute:prime`), and a refusal names its typed reason.
 
 **Moves.** Reach ↑↑; more questions land in the Phase-1 derive path.
 

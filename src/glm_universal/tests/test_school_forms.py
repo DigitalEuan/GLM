@@ -88,6 +88,28 @@ class TestTheReading:
         assert str(values[0]) == "STATISTICS"
         assert sf.solve(form_id, *values)[0] == "50400"
 
+    def test_a_mean_speed_says_the_units_it_was_read_in(self):
+        #  `150 m in 25 s` is 6 m/s.  The form printed a fixed `km/h`, so the
+          #  number was right and the unit word was wrong (14 December 2026).
+        got = sf.read("a car travels 150 m in 25 s, what is its average speed")
+        assert got is not None
+        form_id, values, words = got
+        assert words == ("150 m", "25 s")
+        value, answer = sf.solve(form_id, *values, words=words)
+        assert value == "6"
+        assert "6 m/s" in answer and "km/h" not in answer
+
+    def test_a_mean_speed_in_hours_is_said_in_km_h(self):
+        got = sf.read("what is the average speed of a car that travels 120 km "
+                      "in 2 hours")
+        assert got is not None
+        value, answer = sf.solve(got[0], *got[1], words=got[2])
+        assert value == "60" and "60 km/h" in answer
+
+    def test_a_mean_speed_with_no_unit_word_states_no_unit(self):
+        value, answer = sf.solve("average-speed", Fraction(150), Fraction(25))
+        assert value == "6" and "m/s" not in answer and "km/h" not in answer
+
     def test_the_sine_is_written_as_the_fraction_the_key_gives(self):
         got = sf.read("what is sin(theta) in a right triangle with opposite 3 "
                       "and adjacent 4")
