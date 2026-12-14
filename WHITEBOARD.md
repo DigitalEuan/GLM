@@ -1,5 +1,31 @@
 # Whiteboard — the round in progress
 
+## No round in flight — the route layer taken (13 December 2026, Phase 265)
+
+**The line.** Item two of the engine list: `assembly.py` with `typed_graph.py`,
+marks declared before the reading.
+
+**Declared first (§11).** AB1 the loop tracks and can fail; AB2 six defect
+classes named; AB3 one lowering per node and one feedback edge; AB4 three
+physical ingredients against three glue ops; AB5 the audit and graph carry a
+second, stateless route. All five met.
+
+**Measured.** The one-bit loop tracks 0, 1/2, 3/4 and 1 with errors 0, -1/16,
+-9/64, -3/8; a limit of 1/4 fails with peak 3/2. The graph: 6 nodes, 12 edges,
+1 feedback edge, loop `stateful`. The square-root route: 3 component nodes, loop
+`none`, width 8.57e-23 at 64 bits against `sqrt_q`, and it fails at 8 bits.
+
+**Honest note.** Two of the six audit checks -- one producer per wire, and every
+output produced -- stand in for the item's `program.analyse`, which is not
+ported. The study says so.
+
+**Next.** Item three: `axiom_graph.py` with `discovery.py` (4,192 lines, 39
+wheels, the tree holds 15).
+
+Resume with `PYTHONPATH=src .venv/bin/python -m glm_universal.tools route-assembly`.
+
+*Last altered 13 December 2026 (Phase 265).*
+
 ## No round in flight — the first device binding taken (13 December 2026, Phase 263)
 
 **The line.** The list's first item: the three device bindings, so the design

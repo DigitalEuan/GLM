@@ -2518,6 +2518,35 @@ def _lattice_shortcut(args: argparse.Namespace) -> int:
     return 0 if got["met"] == len(got["marks"]) else 1
 
 
+def _route_assembly(args: argparse.Namespace) -> int:
+    """The item's assembly layer (Phase 265): typed component contracts, an
+    exact route run on rationals, a topology audit and a typed graph."""
+    from .reasoning import route_assembly as ra
+    got = ra.check()
+    missed = [name for name, ok in got["marks"].items() if not ok]
+    tracked = ", ".join(f"{x}:{error}" for x, _mean, error, _peak, _ok
+                        in got["tracked"])
+    print(f"route assembly: marks {got['met']}/{len(got['marks'])} read here met"
+          + (f", missed {', '.join(missed)}" if missed else "")
+          + f"; the delta-sigma loop tracks its input inside one quantum on 4 "
+            f"inputs (input:error {tracked}), and a limit of 1/4 reports "
+            f"range_ok {got['tight'][0]} with peak "
+            f"{got['tight'][1]}; the audit names 6 planted defect classes and "
+            f"passes both declared routes; the graph has "
+            f"{got['loop']['nodes']} nodes ({got['loop']['component_nodes']} "
+            f"component, {got['loop']['glue_nodes']} glue), "
+            f"{got['loop']['edges']} edges and "
+            f"{got['loop']['feedback_edges']} feedback edge, so the loop is "
+            f"{got['loop']['loop']}; the square-root route has "
+            f"{got['root']['nodes']} component nodes, loop "
+            f"{got['root']['loop']}, and its enclosure passes against sqrt_q; "
+            f"the 1-bit route at 5/8 gives "
+            f"{''.join(str(b) for b in got['bitstream'])}")
+    if args.json:
+        print(json.dumps(_plain(got), indent=1, sort_keys=True))
+    return 0 if got["met"] == len(got["marks"]) else 1
+
+
 def _device_budget(args: argparse.Namespace) -> int:
     """The item's first device binding (Phase 263): the log-domain route's
     eight-term error budget, computed on the machine's enclosures and checked
@@ -8276,6 +8305,12 @@ def _parser() -> argparse.ArgumentParser:
     dvu.add_argument("--json", action="store_true",
                      help="also print the marks and figures as JSON")
     dvu.set_defaults(handler=_device_budget)
+    rau = sub.add_parser("route-assembly",
+                         help="the item's route layer: exact loop, topology "
+                              "audit, typed graph")
+    rau.add_argument("--json", action="store_true",
+                     help="also print the marks and figures as JSON")
+    rau.set_defaults(handler=_route_assembly)
     idep = sub.add_parser("item-depth",
                           help="D23: every folder of every item with folders, "
                                "and the verdict on it")

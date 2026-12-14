@@ -777,6 +777,59 @@ ten places (`design_front.table_agrees`), which is mark Y6. A refused grade is
 declared by the caller, because the budget itself never refuses. The spaces whose
 bindings are not ported (carry, feedback) keep the item's readings and say so.
 
+## 11. `assembly.py` with `typed_graph.py`: the exact route layer
+
+**Declared before the take, 13 December 2026 (D13).** The one item of the list
+is the assembly layer: `assembly.py` (2,718 lines) with `typed_graph.py` (633).
+It builds a checked exact route from declared component contracts -- a small
+program of typed instructions -- runs it on exact rationals, audits its
+topology, and lowers it to a typed graph with one node per instruction.
+
+| mark | what it claims |
+|---|---|
+| **AB1** | The item's first route, the first-order delta-sigma loop, tracks its input within one quantum over a declared set of inputs and stays inside its declared integrator limit; and the same route with a limit it exceeds reports a failed run, not a pass. |
+| **AB2** | The topology audit names its defect classes: a duplicate role, an arity that does not match the contract, an undeclared parameter, a wire nothing produces, an output nothing produces and a wire with two producers are each caught with their own name; the item's two declared routes audit clean. |
+| **AB3** | The typed graph lowers every node to a declared component or to exact-core glue, with none left over; every node input has one edge; and the graph is `stateful` exactly when a feedback edge exists. |
+| **AB4** | The item's division of labour holds: the delta-sigma route's physical ingredients are exactly `accum`, `quantize` and `delay`, and `neg`, `sum` and `sat` are exact-core glue with no material claim. |
+| **AB5** | The audit and the graph are general, not tuned to one route: the log-domain square-root route, a stateless three-node route, passes the same audit, has no feedback edge, and its enclosure meets an independent `sqrt_q` bracket. |
+
+**What is not taken.** The sixteen other routes of `assembly.py` (the log-domain
+arithmetic family, the KCL and op-amp summing junctions, the fluid junctions and
+the finite-gain feedback root), the device mapping to volts and amps, and the
+fabrication netlist. None of them is claimed here.
+
+**Measured, 13 December 2026.** All five marks are met.
+
+*AB1.* The one-bit loop tracks four inputs inside one quantum: errors `0`,
+`-1/16`, `-9/64` and `-3/8` at 0, 1/2, 3/4 and 1, with every peak inside the
+declared limit of 8. The same loop with a limit of `1/4` at input `3/4` reaches a
+peak of `3/2` and reports `range_ok` false, so the run can fail.
+
+*AB2.* Six planted defects are each caught under their own name: a duplicate
+role, an arity that misses its contract, an undeclared parameter, a wire nothing
+produces, a route output nothing produces, and a wire with two producers. The
+item's two declared routes audit clean. One honest note: the item's audit covers
+roles, arity, parameters and wire coverage, and its single-assignment rule sits
+inside `program.analyse`, which is not ported. The last two checks stand here in
+that place, and they are this tree's, not the item's.
+
+*AB3.* The loop lowers to 6 nodes -- 3 component and 3 glue -- with 12 edges,
+7 of them between nodes and 5 to the route outputs, and exactly one feedback
+edge, so the graph's loop is `stateful`. The square-root route lowers to 3
+component nodes, 6 edges and no feedback edge.
+
+*AB4.* The loop's physical ingredients are `accum`, `quantize` and `delay`, one
+instance each; `neg`, `sum` and `sat` carry the exact-core lowering with no
+material. Every contract states its law, material, failure modes and source.
+
+*AB5.* The same audit and graph code carries the stateless square-root route.
+Its enclosure at 64 bits is `1.4142135623730951` wide by `8.57e-23` and meets
+the independent `sqrt_q` bracket; at 8 bits it is `8.34e-05` wide and fails a
+`1e-12` tolerance, so the route reports a failure rather than a pass.
+
+**Marks.** AB1, AB2, AB3, AB4 and AB5 met. `tests/test_route_assembly.py` holds
+eight tests, and `tools route-assembly` reads 5 of 5 marks.
+
 ## The folders, one at a time
 
 
@@ -790,7 +843,7 @@ it at all. Neither is a reading, and the census counts both.
 |---|---|---|
 | `applications/` | 23 markdown files | no code |
 | `artifacts/` | one PNG | no code |
-| `cent_compiler/` | 76 files: 75 Python (47,658 lines) and one HTML, the compiler; the design solver's core, the certified enclosure core under it and the log-domain device budget are taken (§8, §9, §10), the other layers are named as future work | taken in §8, §9 and §10 |
+| `cent_compiler/` | 76 files: 75 Python (47,658 lines) and one HTML, the compiler; the design solver's core, the certified enclosure core, the log-domain device budget and the route layer with its typed graphs are taken (§8 to §11), the other layers are named as future work | taken in §8, §9, §10 and §11 |
 | `docs/` | 64 files: 42 top-level markdown, 12 in three subfolders, 6 JSON, 4 Python; the class map of `LEECH_ISOMORPHISM.md` is taken and its corpus figures are reproduced, 34 documents are named as not read | taken in §7 |
 | `examples/` | 90 files: 49 JSON, 23 `.cir` circuits, 17 markdown | no code |
 | `patches/` | 3 patch files and a note | unread |
@@ -802,6 +855,8 @@ it at all. Neither is a reading, and the census counts both.
 *Last altered 13 December 2026 (D23: the folder register -- every folder of the supplied item, with what it holds and its verdict).*
 
 *Last altered 13 December 2026 (Phase 259: §7, the folder `docs/` read by the system its documents name, the 24-bit class map of `LEECH_ISOMORPHISM.md`; the machine already holds the map in `substrate/leech2`, so the round audits the note's statement on the tree's own basis, marks X1 to X4 met, and records the corpus figures as not run).*
+
+*Last altered 13 December 2026 (Phase 265: §11, `assembly.py` with `typed_graph.py` taken -- the exact delta-sigma loop, a six-defect topology audit and the typed graph, marks AB1 to AB5 declared before the take and met, with the item's sixteen other routes named).*
 
 *Last altered 13 December 2026 (Phase 263: §10, the first device binding taken -- `bind_log_domain_sqrt`'s eight-term error budget computed on the enclosures and reproducing the item's eight printed totals, marks AA1 to AA4 met, with `assembly.py` named next).*
 

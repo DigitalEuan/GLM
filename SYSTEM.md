@@ -1942,10 +1942,15 @@ PYTHONPATH=src python3 -m glm_universal.tools leech-class  # the item's 24-bit c
 PYTHONPATH=src python3 -m glm_universal.tools design-front  # the item's design solver: the exact Pareto front, the lowest-cost choice, and the gap
 PYTHONPATH=src python3 -m glm_universal.tools exact-interval  # the item's certified rational enclosures: sqrt by squaring, exp and log by series, pi by Machin
 PYTHONPATH=src python3 -m glm_universal.tools device-budget  # the item's log-domain device binding: its eight error terms, computed on the enclosures
+PYTHONPATH=src python3 -m glm_universal.tools route-assembly  # the item's exact route layer: the delta-sigma loop, a six-defect audit, the typed graph
 PYTHONPATH=src python3 src/GLM.py -q "what is the spatial arithmetic"  # the same, as a question
 ```
 
 ---
+
+*Last altered 13 December 2026 (Phase 265: the `route-assembly` line above --
+the item's `assembly.py` with `typed_graph.py` taken: the exact delta-sigma
+loop, a six-defect topology audit, and the typed graph, marks AB1 to AB5 met).*
 
 *Last altered 13 December 2026 (Phase 263: the `device-budget` line above --
 the first device binding taken, its eight-term log-domain budget computed on

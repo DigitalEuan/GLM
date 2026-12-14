@@ -4,7 +4,7 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 13 December 2026 (study_manifest --sync).
+# Last altered 14 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: '63 of 64 laws licensed and 0 of 51 not-a-laws licensed with the cent wheels (bars: at
@@ -45,6 +45,7 @@ file_refs:
   - test_device_budget.py
   - test_exact_interval.py
   - test_leech_class_map.py
+  - test_route_assembly.py
   wheel: []
 follow_ups: []
 hand_fields: []
@@ -93,6 +94,11 @@ marks:
   - AA2
   - AA3
   - AA4
+  - AB1
+  - AB2
+  - AB3
+  - AB4
+  - AB5
   met:
   - I1
   - D1
@@ -125,6 +131,11 @@ marks:
   - AA2
   - AA3
   - AA4
+  - AB1
+  - AB2
+  - AB3
+  - AB4
+  - AB5
   missed:
   - E2
 perturbations: []
@@ -168,6 +179,8 @@ sections:
   heading: '9. The exact core under the solver: certified rational enclosures'
 - anchor: 10-the-first-device-binding-the-log-domain-error-budget-computed-here
   heading: '10. The first device binding: the log-domain error budget, computed here'
+- anchor: 11-assemblypy-with-typedgraphpy-the-exact-route-layer
+  heading: '11. `assembly.py` with `typed_graph.py`: the exact route layer'
 - anchor: the-folders-one-at-a-time
   heading: The folders, one at a time
 status: closed
