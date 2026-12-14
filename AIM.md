@@ -39,7 +39,8 @@ stack:
   preconditions: law → data → unit → unknowns; exact `Fraction`; refuses at the first
   failing precondition and names it). Its own 30-task benchmark **passes**: 6/6 solvable
   answered exactly, 0 confident-wrong, 24/24 controls refused at their first precondition.
-  Front door: `tool derive`.
+  Front door: `tools derivation` (its benchmark door). `tool derive` is the
+  formula-wheel query, not this planner.
 * **`runtime/stepwise.py`** — a chain-executing typed planner. `given voltage = 12 and
   resistance = 4, what is the power?` → **36**, by composing the givens through a
   formula-wheel axiom and *stitching in* an unasked intermediate (current = 3). That is

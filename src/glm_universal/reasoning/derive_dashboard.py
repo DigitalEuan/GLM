@@ -142,12 +142,17 @@ def probe() -> Optional[Dict[str, object]]:
 
 def figures() -> Dict[str, object]:
     """Every figure the report prints, as exact values and exact strings."""
+    from . import derive_rule
+
     ledger = declare_ledger()
     return {
         "ledger": ledger,
         "share": share(ledger),
         "census": census(),
         "probe": probe(),
+        #  The only count that may enter the ledger: results a fresh
+        #  interpreter re-derives (directive D24's rule).
+        "rule": derive_rule.count(),
         "targets": dict(TARGETS),
     }
 
@@ -193,6 +198,10 @@ def report(do_eval: bool = False, do_deep: bool = False) -> str:
     out.extend(("", "2. The live derivation census -- what the ledger omits"))
     for name, state in got["census"].items():
         out.append(_line(name, state))
+    rule = got["rule"]
+    out.append(_line("re-derived by a fresh interpreter",
+                     f"{rule['derived']} of {rule['of']}",
+                     "the only class that may enter the ledger"))
 
     if do_deep:
         out.extend(("", "   --deep: the canonical chain, run from the command line",

@@ -211,7 +211,7 @@ if this file and the module disagree.
 | D20 | Generate-don't-store: a stored file may be read at runtime only if a regenerator for it is registered, and the regenerator's output matches the stored digest. | `glm_universal.reasoning.generate_not_store`, `tests/test_directives_new.py` |
 | D21 | Every fundamental constant, shared path and pinned value is defined once, in `glm_universal.constants`, and imported from there. | `glm_universal.constants`, `tests/test_constants.py` |
 | D23 | An item is read folder by folder: a round names the most developed system in one folder, runs it here, and makes it work with the GLM or sets it aside with evidence; the item's study carries a register of every folder and its verdict. | `tests/test_item_depth.py` |
-| D24 | Build toward the derive faculty: one stated aim scores every round by whether it moved derivation, reach, or neither, and says so. | `glm_universal.reasoning.derive_dashboard`, `tests/test_derive_dashboard.py`, `studies/GLM_PATCH_REVIEW.md` |
+| D24 | Build toward the derive faculty: one stated aim scores every round by whether it moved derivation, reach, or neither, and says so. | `glm_universal.reasoning.derive_dashboard`, `glm_universal.reasoning.derive_rule`, `tests/test_derive_dashboard.py`, `tests/test_derive_rule.py`, `studies/GLM_PATCH_REVIEW.md` |
 | D22 | New material enters through `source_material/ToDo/` and is absorbed only through the intake gates: a study pair in step, tests passing against the current code, Lean written, Lean verified by the owner's passing build record (the named files and everything they import), a measured gain accepted against the study's declared criterion; code waits in the item's `staged/` until then, or, by the owner's decision, is installed marked provisional; the item is filed in `source_material/done/`. | `glm_universal.intake`, `tests/test_intake.py`, `source_material/README.md` |
 
 ---
@@ -769,7 +769,14 @@ reads the aim before it starts and the instrument before it closes.
    intake (D22).
 5. **Make it visible.** The round's record carries the instrument's figures.
 
-**A derive is counted by its check, not by a census.** The instrument prints the
+**A derive is counted by its check, not by a census.** The rule is implemented,
+not stated: :mod:`glm_universal.reasoning.derive_rule` holds each record with its
+claim, its exact value, what produced it and a short re-derivation script, and
+that script runs in a **fresh interpreter**, in a temporary directory, with no
+``PYTHONPATH`` and so no import of this package. A record counts as ``derived``
+only when the re-derivation matches to the last digit. A record that disagrees,
+whose script fails, or that carries no script is ``refused``, with the reason
+named. `tools brief` prints that count on every run. The instrument prints the
 round ledger beside a census of the derivation engines the tree already holds,
 because that census is larger than the count. The two numbers are printed side
 by side and are never subtracted one from the other: the count rises only when a

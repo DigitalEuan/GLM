@@ -17,16 +17,17 @@ repository root by directive D24; the dashboard it points at is
 
 | capability | file | what it actually does | status | how it's reached today |
 |---|---|---|---|---|
-| **Typed derivation planner** | `reasoning/derivation_planner.py` (585 ln) | Reads premises, checks 4 ordered preconditions (law → data → unit → unknowns), computes the answer exactly (`Fraction`), or refuses at the first failing precondition and names it | **[verified]** 30-task benchmark passes: **6/6 solvable exact, 0 confident-wrong, 24/24 controls refused at their first precondition** | `tools derivation` (its benchmark door); `tool derive` is the wheel query, not this planner |
+| **Typed derivation planner** | `reasoning/derivation_planner.py` (882 ln) | Reads premises, checks 4 ordered preconditions (law → data → unit → unknowns), computes the answer exactly (`Fraction`), or refuses at the first failing precondition and names it | **[verified]** 30-task benchmark passes: **6/6 solvable exact, 0 confident-wrong, 24/24 controls refused at their first precondition** | `tools derivation` (its benchmark door); `tool derive` is the wheel query, not this planner |
 | **Stepwise chain planner** | `runtime/stepwise.py` (3041 ln) + `stepwise_two/three/four/five.py` | Executes a *chain* of typed steps; searches backwards from a target through the formula wheels' axioms; **stitches in unasked intermediates**; narratives (`find A, then B` with deferral/retry); follow-ups (`then…`, `why?`); each step has 3 columns + a fresh-interpreter re-check | **[verified]** `V=12, R=4 → P=36` by stitching current=3 — composition, not lookup | router **fallback** only (consulted when the main planner refuses) |
-| **One-step typed planner / bridge** | `runtime/semantic_plan.py` (1947 ln) | Turns a question into typed **plans** (frames → typed slots → grounding → licensing); a plan is licensed only if it solves; two disagreeing plans → refuse as ambiguous | present **[verified import]**; the reach bridge | `GeometricSession.ask` / planner |
+| **One-step typed planner / bridge** | `runtime/semantic_plan.py` (2,290 ln) | Turns a question into typed **plans** (frames → typed slots → grounding → licensing); a plan is licensed only if it solves; two disagreeing plans → refuse as ambiguous | present **[verified import]**; the reach bridge | `GeometricSession.ask` / planner |
 | **Formula-wheel derivability** | `engineering/wheels.py` (`is_derivable`, `_solve`) | Is a target in the **span** of a set of axioms — derivability with a certificate (distinct from mere dimensional consistency); solves linear systems over `Fraction` | **[verified]** `is_derivable` callable | `tool derive … in W16`, engineering queries |
 | **Hypothesis engine** | `reasoning/hypothesis_engine.py` + `hypothesis_tools.py` (Rule 30 v18) | Induces a rule / conjecture from examples; the Rule 30 study's engine taken into the package | present **[verified import]** | `tool conjecture`, `tool rule30` |
 | **Equation checking (solve target)** | `reasoning/operation_escalation.py` | Verifies `dim(a) = dim(b)+dim(c)` over recovered exponent vectors — the named "extend to *solve*, emit the third vector" fix | present; the cheap `derive` extension | verify queries |
 
 ## The physics / engineering derivation programs
 
-`runtime/derivation_frames.py` + `derivation_two/three/four_*.py` — genuine derivations,
+`runtime/derivation_frames.py`, `derivation_report.py`, `derivation_scripts.py` and
+`derivation_three_*`, `derivation_four_*` — genuine derivations,
 each with a column-3 re-derivation script (studies `DERIVATION_STUDY`, `DERIVATION_TWO`,
 `_THREE`, `_FOUR`):
 

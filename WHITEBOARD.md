@@ -1,5 +1,41 @@
 # Whiteboard — the round in progress
 
+## No round in flight — the derive rule, and the aim in the brief (14 December 2026, Phase 271)
+
+**The line.** Step 2 of `studies/GLM_PATCH_REVIEW.md`: a derive counts only
+when a fresh interpreter re-derives it; and the aim's figures now print inside
+`tools brief`.
+
+**The rule.** `reasoning/derive_rule.py` holds three declared derivations:
+the stepwise power `36` W, the thermal voltage at 300 K, and the `fb` trace's
+`687/15625000` ohm. Each carries its claim, its exact value, the command that
+produced it, and a short script that works the value out again from declared
+premises in plain Python. The script runs in a **fresh interpreter**, in a
+temporary directory, with no `PYTHONPATH`, so it cannot import this package or
+see the answer. A record counts as `derived` only when the two values match to
+the last digit. A planted claim one away from its proof is refused with both
+values named; a record with no script is refused; a broken script is refused
+with the interpreter's own words. Marks R1 to R4 are met, and the count is
+**3 of 3**.
+
+**The aim in the brief.** `tools brief` prints four lines after its report: the
+ledger and its exact share, the census, the reach probe, and the re-derived
+count. The figures come from the same `figures()` call the dashboard uses, so
+there is one source.
+
+**The claims.** `studies/AIM_CLAIMS_REVIEW.md` reads each claim in the three new
+root documents against the tree: 22 verified, 7 corrected, 9 unchecked. The
+corrections are line counts, the planner's door, a file list, and a corpus
+defect that is not in this tree.
+
+**Does it move the aim?** No. The count it adds is 3 of 3, all of them results
+the tree already held; no new derivation exists, so this round is a **cleanup
+round** too, and says so.
+
+**Next.** Use the rule on the planner's own 30 tasks — one record per task, each
+re-derived in a fresh interpreter — before claiming that the planner's 6 of 6
+can enter the ledger.
+
 ## No round in flight — the aim's instrument placed (14 December 2026, Phase 270) — **a cleanup round**
 
 **The line.** Step 1 of `studies/GLM_PATCH_REVIEW.md`: place the dashboard in the

@@ -63,7 +63,7 @@ metric actually steers.
 
 **The stack already in the tree (do not rebuild):** `reasoning/derivation_planner.py`
 (typed derivation over premises, 30-task benchmark passing 6/6 exact, 24/24 controls
-refused; door `tool derive`) · `runtime/stepwise.py` (chain planner that composes givens
+refused; door `tools derivation`) · `runtime/stepwise.py` (chain planner that composes givens
 and stitches unasked intermediates — V=12, R=4 → P=36) · `runtime/semantic_plan.py` (the
 typed bridge) · `engineering/wheels.is_derivable` (derivability with certificate) ·
 `reasoning/hypothesis_engine.py` (`tool conjecture`/`tool rule30`) · `runtime/derivation_*`

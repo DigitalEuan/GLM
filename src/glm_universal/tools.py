@@ -9566,6 +9566,45 @@ def _dimension_ladder(args) -> int:
     return 0
 
 
+def _aim_state() -> dict:
+    """The aim's figures for the brief: the ledger, the census, the probe and
+    the re-derived count (directive D24).  Read-only."""
+    try:
+        from .reasoning import derive_dashboard as dd
+        from .reasoning import derive_rule as dr
+        got = dd.figures()
+        got["rule"] = dr.count()
+        return got
+    except Exception as exc:  # pragma: no cover - a broken instrument is named
+        return {"error": f"{exc.__class__.__name__}: {exc}"}
+
+
+def _aim_text(aim: dict) -> str:
+    """The aim's figures as four lines under the brief."""
+    if aim.get("error"):
+        return (f"\nAIM (D24)\n  the instrument could not be read: "
+                f"{aim['error']}")
+    ledger = aim["ledger"]
+    ratio = aim["share"]
+    census = aim["census"]
+    planner = census.get("derivation_planner (tool derivation)", "")
+    reach = aim.get("probe") or {}
+    rule = aim["rule"]
+    lines = ["", "AIM (D24)  grow derive, widen reach, never confident-wrong",
+             f"  ledger        table {ledger['table']}, addressed "
+             f"{ledger['addressed']}, DERIVED {ledger['derived']}; share "
+             f"{ratio['fraction']} ({ratio['percent']}%)",
+             f"  census        {len(census)} engine(s) present" + (
+                 "" if not planner else "; planner 6/6 exact, 24/24 refused"
+                 if "6/6" in planner else ""),
+             f"  reach         probe {reach.get('correct')} correct / "
+             f"{reach.get('wrong')} wrong / {reach.get('refused')} refused of "
+             f"20; {reach.get('paraphrase_same')} kept the verdict",
+             f"  re-derived    {rule['derived']} of {rule['of']} by a fresh "
+             f"interpreter -- the only class that counts"]
+    return "\n".join(lines)
+
+
 def _brief(args) -> int:
     """The round's brief (4 December 2026, the agent-development round): the
     work register ``WORK.yaml``, the study manifests, the stored gates and the
@@ -9583,6 +9622,10 @@ def _brief(args) -> int:
     """
     from . import session as ss
     data = ss.brief(intake=not args.no_intake, about=args.about)
+    #  The aim's figures (directive D24), so a session sees where the machine
+    #  stands on it without a second command.  Read-only; a failure is named,
+    #  never hidden, and it never stops the brief.
+    data["aim"] = _aim_state()
     if args.check:
         if data["problems"]:
             print("the register does not hold:")
@@ -9597,6 +9640,7 @@ def _brief(args) -> int:
         print(json.dumps(data, indent=2, sort_keys=True))
         return 0
     print(ss.render(data))
+    print(_aim_text(data["aim"]))
     return 0
 
 
