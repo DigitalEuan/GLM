@@ -2,7 +2,9 @@
 under the derive rule, one record apiece.
 
 *Created 14 December 2026 (Phase 272, step 2 of `studies/GLM_PATCH_REVIEW.md`,
-directive D24).*
+directive D24). Last altered 14 December 2026 (one checked run serves the
+report, the tally, `main` and the dashboard: thirty fresh interpreters are paid
+once per process).*
 
 What this does
 --------------
@@ -46,7 +48,7 @@ from . import derive_rule as rule
 from .derivation_planner import KIND_TO_PRECONDITION
 from .derivation_tasks import TASKS
 
-__all__ = ["records", "ledger", "tally", "report", "main"]
+__all__ = ["records", "checked", "ledger", "tally", "report", "main"]
 
 #: The helper every re-derivation script starts with: a premise as ``"150 m"``
 #: reads its exact number.
@@ -268,24 +270,38 @@ def records() -> Tuple[rule.Derivation, ...]:
     return _CACHE
 
 
+#: The checked run: thirty fresh interpreters cost about four seconds, so one
+#: run serves every reader -- the report, the tally, the dashboard and the
+#: brief.  The records are immutable, so a second run would only repeat work.
+_CHECKED: Optional[Tuple[rule.Result, ...]] = None
+
+
+def checked() -> Tuple[rule.Result, ...]:
+    """Every task record, checked once by a fresh interpreter apiece."""
+    global _CHECKED
+    if _CHECKED is None:
+        _CHECKED = rule.ledger(records())
+    return _CHECKED
+
+
 def ledger() -> Tuple[rule.Result, ...]:
-    """Every task record, checked by a fresh interpreter apiece."""
-    return rule.ledger(records())
+    """The checked run, for a caller that reads the rows (``checked`` does)."""
+    return checked()
 
 
 def tally() -> Dict[str, int]:
-    """The three verdicts over the thirty tasks."""
-    return rule.tally(records())
+    """The three verdicts over the thirty tasks, from the one checked run."""
+    return rule.summarise(checked())
 
 
 def report() -> str:
     """The task ledger as text: one line per task, then the count."""
-    checked = ledger()
-    got = tally()
+    rows = checked()
+    got = rule.summarise(rows)
     out = [f"DERIVE TASKS (D24)  {got['derived']} of {got['of']} re-derived as "
            f"values; {got['held']} of {got['of'] - got['derived']} refusals "
            f"held; {got['refused']} refused"]
-    for item in checked:
+    for item in rows:
         out.append(f"  [{item.status:<7}] {item.id}: {item.detail}")
     return "\n".join(out)
 

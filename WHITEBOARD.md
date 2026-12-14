@@ -19,6 +19,10 @@ now holds refusal claims too, and `tally()` counts the three verdicts:
 refused. The dashboard prints the line beside its census, and `tools brief`
 prints it under AIM.
 
+**One run.** The thirty fresh interpreters are paid once per process: `report`,
+`tally`, `main` and the dashboard share one checked run. Measured with the
+interpreter call counted: `report` + `tally` + `main` run 30, not 90.
+
 **It can fail.** A changed premise on S1 is refused with both values named (5
 and 6); a control that names another precondition is refused; a hole filled in
 gives a value, so the refusal record is refused. Seven tests in

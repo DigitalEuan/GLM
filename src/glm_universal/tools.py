@@ -17,7 +17,8 @@ here, one module above the core, next to :mod:`glm_universal.figures`.
 
 *Last altered 14 December 2026 (Phase 272: ``brief`` prints the planner's
 thirty tasks under the derive rule -- 6 of 30 re-derived as values, 24
-refusals held, 0 refused).*
+refusals held, 0 refused -- from one checked run, so the rule is not paid for
+twice in one command).*
 
 *Last altered 14 December 2026 (Phase 268: `physical-plan` and
 `fabrication-plan` -- the item's reference netlist, floorplan and declared
@@ -9575,10 +9576,9 @@ def _aim_state() -> dict:
     the re-derived count (directive D24).  Read-only."""
     try:
         from .reasoning import derive_dashboard as dd
-        from .reasoning import derive_rule as dr
-        got = dd.figures()
-        got["rule"] = dr.count()
-        return got
+        #  ``figures()`` already carries ``rule``, and the thirty-task run is
+        #  checked once per process, so nothing is run twice here.
+        return dd.figures()
     except Exception as exc:  # pragma: no cover - a broken instrument is named
         return {"error": f"{exc.__class__.__name__}: {exc}"}
 

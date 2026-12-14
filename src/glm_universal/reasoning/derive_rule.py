@@ -58,7 +58,7 @@ from .exact_forms import decimal
 
 __all__ = [
     "DECLARED", "Derivation", "Result", "RuleError", "verify", "ledger",
-    "count", "report", "check",
+    "summarise", "tally", "count", "report", "check",
 ]
 
 #: The seconds a re-derivation may take before it is refused as too slow.
@@ -261,6 +261,18 @@ def ledger(rows: Optional[Sequence[Derivation]] = None) -> Tuple[Result, ...]:
     return tuple(verify(row) for row in (DECLARED if rows is None else rows))
 
 
+def summarise(checked: Sequence[Result]) -> Dict[str, int]:
+    """The three verdicts, counted from records already checked.
+
+    This takes the checked results themselves, so a caller that has run the
+    rule once does not run it again to count it.
+    """
+    return {"derived": sum(1 for item in checked if item.status == "derived"),
+            "held": sum(1 for item in checked if item.status == "held"),
+            "refused": sum(1 for item in checked if item.status == "refused"),
+            "of": len(checked)}
+
+
 def tally(rows: Optional[Sequence[Derivation]] = None) -> Dict[str, int]:
     """The three verdicts, and how many records were declared.
 
@@ -268,11 +280,7 @@ def tally(rows: Optional[Sequence[Derivation]] = None) -> Dict[str, int]:
     refusal the rule could check, and ``refused`` is a record the rule would
     not accept; both are reported, and neither is added to ``derived``.
     """
-    checked = ledger(rows)
-    return {"derived": sum(1 for item in checked if item.status == "derived"),
-            "held": sum(1 for item in checked if item.status == "held"),
-            "refused": sum(1 for item in checked if item.status == "refused"),
-            "of": len(checked)}
+    return summarise(ledger(rows))
 
 
 def count(rows: Optional[Sequence[Derivation]] = None) -> Dict[str, int]:
@@ -284,7 +292,7 @@ def count(rows: Optional[Sequence[Derivation]] = None) -> Dict[str, int]:
 def report(rows: Optional[Sequence[Derivation]] = None) -> str:
     """The ledger as text, one line per result."""
     checked = ledger(rows)
-    got = count(rows)
+    got = summarise(checked)
     out: List[str] = [f"DERIVE RULE (D24)  {got['derived']} of {got['of']} "
                       f"re-derived in a fresh interpreter"]
     for item in checked:
@@ -299,6 +307,7 @@ def report(rows: Optional[Sequence[Derivation]] = None) -> str:
 def check() -> Dict[str, Any]:
     """Four checks of the rule, with two planted failures."""
     checked = ledger()
+    summary = summarise(checked)
     tampered = Derivation(
         id="planted-wrong-value", claim="a claim one away from its own proof",
         value=DECLARED[0].value + 1, premises=DECLARED[0].premises,
@@ -317,7 +326,7 @@ def check() -> Dict[str, Any]:
     marks = {
         "R1": (len(checked) == 3
                and all(item.counts for item in checked)
-               and count() == {"derived": 3, "of": 3}),
+               and summary == {"derived": 3, "held": 0, "refused": 0, "of": 3}),
         "R2": (wrong.status == "refused" and wrong.rederived is not None
                and wrong.rederived != wrong.value
                and "disagrees" in wrong.detail),
@@ -329,7 +338,7 @@ def check() -> Dict[str, Any]:
     return {
         "marks": marks,
         "met": sum(1 for ok in marks.values() if ok),
-        "count": count(),
+        "count": {"derived": summary["derived"], "of": summary["of"]},
         "rows": [item.as_dict() for item in checked],
         "planted": {"wrong": wrong.as_dict(), "no_script": unproved.as_dict(),
                     "broken": failed.as_dict()},
