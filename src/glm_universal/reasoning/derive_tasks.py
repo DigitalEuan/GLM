@@ -2,9 +2,9 @@
 under the derive rule, one record apiece.
 
 *Created 14 December 2026 (Phase 272, step 2 of `studies/GLM_PATCH_REVIEW.md`,
-directive D24). Last altered 14 December 2026 (one checked run serves the
-report, the tally, `main` and the dashboard: thirty fresh interpreters are paid
-once per process).*
+directive D24). Last altered 14 December 2026 (Phase 273: one checked run serves
+the report, the tally, `main`, the dashboard and the facade, and three templates
+build the refusal scripts that repeat).*
 
 What this does
 --------------
@@ -48,7 +48,7 @@ from . import derive_rule as rule
 from .derivation_planner import KIND_TO_PRECONDITION
 from .derivation_tasks import TASKS
 
-__all__ = ["records", "checked", "ledger", "tally", "report", "main"]
+__all__ = ["records", "checked", "tally", "report", "main"]
 
 #: The helper every re-derivation script starts with: a premise as ``"150 m"``
 #: reads its exact number.
@@ -134,24 +134,40 @@ _HOLE = ("holes = sorted(k for k, v in p.items() if v.split()[0] == 'hole')\n"
          "    raise SystemExit('no premise is a hole')\n"
          "precondition = 'data'\n")
 
+
+def _unknowns(*keys: str) -> str:
+    """A control whose premises are unknown: no key may hold a value."""
+    check = " or ".join(f"p[{k!r}].split()[0] != '?'" for k in keys)
+    return (f"if {check}:\n"
+            "    raise SystemExit('the premises are not two unknowns')\n"
+            "precondition = 'unknowns'\n")
+
+
+def _units(keys: Tuple[str, ...], unit: str, message: str) -> str:
+    """A unit control: every named premise is outside the law's unit."""
+    return (f"for key in {list(keys)!r}:\n"
+            f"    if p[key].split()[1] != {unit!r}:\n"
+            f"        raise SystemExit({message!r})\n"
+            "precondition = 'unit'\n")
+
+
+def _law(law: str, takes: Tuple[str, ...], message: str) -> str:
+    """A law control: the declared law, and none of the quantities it takes."""
+    return (f"if p['law'] != {law!r}:\n"
+            "    raise SystemExit('the declared law is not the one checked here')\n"
+            f"if {set(takes)!r} & set(p['given'].split(',')):\n"
+            f"    raise SystemExit({message!r})\n"
+            "precondition = 'law'\n")
+
 #: The twenty-four refusal re-derivations, one per control task.  Each names
 #: the fact that makes its precondition fail, and fails loudly when the fact
 #: has moved.
 _REFUSALS: Dict[str, str] = {
     # -- underdetermined: more unknowns than equations ----------------------
-    "U1": ("if p['distance'].split()[0] != '?' or p['time'].split()[0] != '?':\n"
-           "    raise SystemExit('the premises are not two unknowns')\n"
-           "precondition = 'unknowns'\n"),
-    "U2": ("if p['mass_x'].split()[0] != '?' or p['mass_y'].split()[0] != '?':\n"
-           "    raise SystemExit('the premises are not two unknowns')\n"
-           "precondition = 'unknowns'\n"),
-    "U3": ("if p['width'].split()[0] != '?' or p['height'].split()[0] != '?':\n"
-           "    raise SystemExit('the premises are not two unknowns')\n"
-           "precondition = 'unknowns'\n"),
-    "U4": ("if (p['mass'].split()[0] != '?'\n"
-           "        or p['acceleration'].split()[0] != '?'):\n"
-           "    raise SystemExit('the premises are not two unknowns')\n"
-           "precondition = 'unknowns'\n"),
+    "U1": _unknowns("distance", "time"),
+    "U2": _unknowns("mass_x", "mass_y"),
+    "U3": _unknowns("width", "height"),
+    "U4": _unknowns("mass", "acceleration"),
     "U5": ("if p['factor'].split()[0] != '?' or p['length'].split()[1] != '?':\n"
            "    raise SystemExit('the factor or the unit is known')\n"
            "precondition = 'unknowns'\n"),
@@ -171,10 +187,7 @@ _REFUSALS: Dict[str, str] = {
     "W2": ("if p['mass'].split()[1] != 'kg' or p['volume'].split()[1] != 'cm^3':\n"
            "    raise SystemExit('a premise is in the law unit')\n"
            "precondition = 'unit'\n"),
-    "W3": ("for key in ('mass_h', 'mass_o'):\n"
-           "    if p[key].split()[1] != 'kg/mol':\n"
-           "        raise SystemExit('a mass is not in kg/mol')\n"
-           "precondition = 'unit'\n"),
+    "W3": _units(("mass_h", "mass_o"), "kg/mol", "a mass is not in kg/mol"),
     "W4": ("units = {p['height_a'].split()[1], p['height_b'].split()[1],\n"
            "         p['height_c'].split()[1]}\n"
            "if units != {'m', 'cm', 'mm'}:\n"
@@ -185,37 +198,21 @@ _REFUSALS: Dict[str, str] = {
     "W5": ("if p['factor'].split()[1] != 'cm/km':\n"
            "    raise SystemExit('the licensed factor gives m, not cm')\n"
            "precondition = 'unit'\n"),
-    "W6": ("for key in ('mass_h', 'mass_o'):\n"
-           "    if p[key].split()[1] != 'mol':\n"
-           "        raise SystemExit('a mass is not in mol')\n"
-           "precondition = 'unit'\n"),
+    "W6": _units(("mass_h", "mass_o"), "mol", "a mass is not in mol"),
 
     # -- wrong-law: the law does not relate these quantities ----------------
-    "L1": ("if p['law'] != 'speed = distance / time':\n"
-           "    raise SystemExit('the declared law is not the one checked here')\n"
-           "if {'distance', 'time'} & set(p['given'].split(',')):\n"
-           "    raise SystemExit('the law takes a quantity that is on the table')\n"
-           "precondition = 'law'\n"),
-    "L2": ("if p['law'] != 'density = mass / volume':\n"
-           "    raise SystemExit('the declared law is not the one checked here')\n"
-           "if {'mass', 'volume'} & set(p['given'].split(',')):\n"
-           "    raise SystemExit('the law takes a quantity that is on the table')\n"
-           "precondition = 'law'\n"),
-    "L3": ("if p['law'] != 'molar mass = sum of element masses':\n"
-           "    raise SystemExit('the declared law is not the one checked here')\n"
-           "if {'formula', 'mass'} & set(p['given'].split(',')):\n"
-           "    raise SystemExit('the law takes a quantity that is on the table')\n"
-           "precondition = 'law'\n"),
+    "L1": _law("speed = distance / time", ("distance", "time"),
+               "the law takes a quantity that is on the table"),
+    "L2": _law("density = mass / volume", ("mass", "volume"),
+               "the law takes a quantity that is on the table"),
+    "L3": _law("molar mass = sum of element masses", ("formula", "mass"),
+               "the law takes a quantity that is on the table"),
     "L4": ("if p['law'] != 'a maximum over a column':\n"
            "    raise SystemExit('the declared law is not the one checked here')\n"
            "if len(p['given'].split(',')) > 1:\n"
            "    raise SystemExit('the column holds more than one entry')\n"
            "precondition = 'law'\n"),
-    "L5": ("if p['law'] != 'a mass conversion':\n"
-           "    raise SystemExit('the declared law is not the one checked here')\n"
-           "if {'mass'} & set(p['given'].split(',')):\n"
-           "    raise SystemExit('a mass is on the table')\n"
-           "precondition = 'law'\n"),
+    "L5": _law("a mass conversion", ("mass",), "a mass is on the table"),
     "L6": ("if p['law'] != 'the compound mass fraction':\n"
            "    raise SystemExit('the declared law is not the one checked here')\n"
            "if 'compound' in p['given'].split(','):\n"
@@ -282,11 +279,6 @@ def checked() -> Tuple[rule.Result, ...]:
     if _CHECKED is None:
         _CHECKED = rule.ledger(records())
     return _CHECKED
-
-
-def ledger() -> Tuple[rule.Result, ...]:
-    """The checked run, for a caller that reads the rows (``checked`` does)."""
-    return checked()
 
 
 def tally() -> Dict[str, int]:

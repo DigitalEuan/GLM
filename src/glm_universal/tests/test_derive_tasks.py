@@ -19,7 +19,7 @@ def test_there_is_one_record_for_each_of_the_thirty_tasks():
 
 
 def test_the_six_solvable_tasks_are_re_derived_as_values():
-    checked = {item.id: item for item in tasks.ledger()}
+    checked = {item.id: item for item in tasks.checked()}
     keys = {"task-S1": Fraction(6), "task-S2": Fraction(8),
             "task-S3": Fraction(2500), "task-S4": Fraction(8, 5),
             "task-S5": Fraction(18), "task-S6": Fraction(8, 9)}
@@ -34,7 +34,7 @@ def test_the_six_solvable_tasks_are_re_derived_as_values():
 def test_the_twenty_four_controls_are_held_as_refusals():
     from glm_universal.reasoning.derivation_planner import KIND_TO_PRECONDITION
 
-    checked = {item.id: item for item in tasks.ledger()}
+    checked = {item.id: item for item in tasks.checked()}
     for task in TASKS:
         if task.kind == "solvable":
             continue

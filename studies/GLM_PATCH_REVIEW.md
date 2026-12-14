@@ -1,6 +1,10 @@
 # The `glm_patch` folder — a review before adoption
 
-*Created 14 December 2026. Last altered 14 December 2026: step 2 of §5 is
+*Created 14 December 2026. Last altered 14 December 2026: step 3 of §5 is
+placed -- `reasoning/derive_facade.py` is the one `derive` front door, and a
+result enters the ledger only after `reasoning.derive_rule` passes it: 30
+questions, 6 values, 24 refusals held, 0 refused, 0 conflict, 0 unfolded, with
+S1 answered by `semantic_plan` and four by `derivation_planner`. Step 2 of §5 is
 placed as well -- `reasoning/derive_tasks.py` puts the planner's thirty tasks
 under the rule of step 2, one record apiece, and the count is 6 of 30 as
 values and 24 of 24 refusals held, none refused. Step 1 is placed too:
@@ -129,11 +133,24 @@ If the owner agrees, the order I would take:
    test holds the figures.
 2. **The ledger rule, then the front door.** (Step 1 is done. Step 2 is
    placed: `reasoning/derive_rule.py`, then `reasoning/derive_tasks.py` for the
-   planner's thirty tasks. Step 3, the front door, is open.) Write the counting
-   rule first — a
+   planner's thirty tasks. Step 3, the front door, is placed too:
+   `reasoning/derive_facade.py`.) Write the counting rule first — a
    `derive` is a result a fresh interpreter re-derives, and nothing else — and
    only then fold the facade's results into the ledger. Gate: `confident-wrong`
    0, and each counted `derive` carries its re-derivation.
+
+   The door puts one question to four routes in `BUILD_ORDER` #1's order --
+   `semantic_plan`, `stepwise`, `derivation_planner`, `toolbox` -- and names the
+   route that spoke; a question no route reads is refused with every route's
+   reason. The fold adds no count of its own: the facade's status is the rule's
+   verdict, one derivation appears once, and two cases are stricter than the
+   rule -- a route value that disagrees with the re-derivation is a `conflict`,
+   and an answer with no declared record is `unfolded`; neither is a derive.
+   Over the thirty questions: 6 values, 24 refusals held, 0 refused, 0 conflict,
+   0 unfolded, in 12 s. One finding belongs to the reach step and not to this
+   one: the `semantic_plan` route says `6 km/h` for the 150 m in 25 s question,
+   where the task's key says `6 m/s`, so the number agrees and the unit word
+   does not.
 3. **Reach.** Then `BUILD_ORDER` #2, on the 20-question probe with paraphrases.
 
 A round that does step 1 moves neither `derive` nor `reach`. By the patch's own

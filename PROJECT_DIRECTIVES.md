@@ -211,7 +211,7 @@ if this file and the module disagree.
 | D20 | Generate-don't-store: a stored file may be read at runtime only if a regenerator for it is registered, and the regenerator's output matches the stored digest. | `glm_universal.reasoning.generate_not_store`, `tests/test_directives_new.py` |
 | D21 | Every fundamental constant, shared path and pinned value is defined once, in `glm_universal.constants`, and imported from there. | `glm_universal.constants`, `tests/test_constants.py` |
 | D23 | An item is read folder by folder: a round names the most developed system in one folder, runs it here, and makes it work with the GLM or sets it aside with evidence; the item's study carries a register of every folder and its verdict. | `tests/test_item_depth.py` |
-| D24 | Build toward the derive faculty: one stated aim scores every round by whether it moved derivation, reach, or neither, and says so. | `glm_universal.reasoning.derive_dashboard`, `glm_universal.reasoning.derive_rule`, `glm_universal.reasoning.derive_tasks`, `tests/test_derive_dashboard.py`, `tests/test_derive_rule.py`, `tests/test_derive_tasks.py`, `studies/GLM_PATCH_REVIEW.md` |
+| D24 | Build toward the derive faculty: one stated aim scores every round by whether it moved derivation, reach, or neither, and says so. | `glm_universal.reasoning.derive_dashboard`, `glm_universal.reasoning.derive_rule`, `glm_universal.reasoning.derive_tasks`, `glm_universal.reasoning.derive_facade`, `tests/test_derive_dashboard.py`, `tests/test_derive_rule.py`, `tests/test_derive_tasks.py`, `tests/test_derive_facade.py`, `studies/GLM_PATCH_REVIEW.md` |
 | D22 | New material enters through `source_material/ToDo/` and is absorbed only through the intake gates: a study pair in step, tests passing against the current code, Lean written, Lean verified by the owner's passing build record (the named files and everything they import), a measured gain accepted against the study's declared criterion; code waits in the item's `staged/` until then, or, by the owner's decision, is installed marked provisional; the item is filed in `source_material/done/`. | `glm_universal.intake`, `tests/test_intake.py`, `source_material/README.md` |
 
 ---
@@ -799,6 +799,19 @@ thirty as values and twenty-four of twenty-four refusals held, no record
 refused; `tests/test_derive_tasks.py` holds it, and the dashboard prints it
 beside the census.
 
+**One front door, and one count.** :mod:`glm_universal.reasoning.derive_facade`
+puts one question to four routes in the order `BUILD_ORDER.md` #1 names --
+`semantic_plan`, `stepwise`, `derivation_planner`, `toolbox` -- and names the
+route that answered. The facade counts nothing of its own: each question is
+paired with the record `derive_tasks` holds for it and checked by the rule, so
+its status **is** the rule's verdict, and one derivation appears once (D21).
+Two cases are stricter than the rule, never looser: a route that answers a
+different exact value than the re-derivation is a **conflict** and is never a
+derive, and an answer with no declared record is **unfolded** and is never a
+derive. The count on 14 December 2026 was six values, twenty-four refusals
+held, no record refused, no conflict and no unfolded answer over the thirty
+questions; `tests/test_derive_facade.py` holds it.
+
 **Why the rule exists.** The tree holds 251 studies and 23 earlier directives,
 and before this one no single sentence said what a round is for. Work could tidy
 up without moving the one faculty that matters, and no instrument said whether it
@@ -808,6 +821,10 @@ had. The aim is one sentence, and this directive is the loop that serves it.
 figures -- the three ledger classes, the exact share, the five census engines,
 the probe read the way `blockers` counts it, and the report's own text. A figure
 that moves is a change in the machine, so the test names each one.
+
+*Last altered 14 December 2026 (D24: the derive front door is placed, and the
+facade's status is the rule's own verdict -- a conflict or an unfolded answer is
+never a derive).*
 
 *Last altered 14 December 2026 (D24: the planner's thirty tasks are held by the
 same rule, one record apiece, and only a re-derived value counts).*

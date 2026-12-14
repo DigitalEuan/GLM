@@ -1,6 +1,55 @@
 # Whiteboard — the round in progress
 
+## No round in flight — the derive front door, folded through the rule (14 December 2026, Phase 273) — **a cleanup round**
+
+**The line.** Step 3 of `studies/GLM_PATCH_REVIEW.md`: one `derive` front door,
+and the facade's results in the ledger only after `reasoning.derive_rule`
+passes them.
+
+**What landed.** `reasoning/derive_facade.py` asks one question of four routes
+in the order `BUILD_ORDER.md` #1 names: `semantic_plan`, `stepwise`,
+`derivation_planner`, `toolbox`. The first route that answers stops the walk and
+is named. When none answers, the facade refuses and the refusal names every
+route's reason; a route that raises is named with its class and the walk goes
+on.
+
+**The fold.** The facade counts nothing of its own. Each question is paired with
+the record `derive_tasks` holds for it and checked by the rule, so its status is
+the rule's: `derived`, `held`, `refused`. Two cases are stricter than the rule: a
+route that answers a different exact value than the re-derivation is a
+`conflict` and is never a derive, and an answer with no declared record is
+`unfolded` and is never a derive. One derivation appears once (D21).
+
+**The figures.** 30 questions: 6 values, 24 refusals held, 0 refused, 0
+conflict, 0 unfolded. Routes: `semantic_plan` 2, `derivation_planner` 4, no
+route 24. `python -m glm_universal.reasoning.derive_facade` prints it in 12 s;
+`tests/test_derive_facade.py` holds eleven tests, and the four derive files pass
+(33 passed).
+
+**It can fail.** A route value one away from its re-derivation is a conflict; a
+route that raises is named and the walk goes on; a question no route reads is
+refused with four reasons.
+
+**Simplified.** `derive_tasks.py` keeps one name for the checked run
+(`checked()`; the `ledger()` alias is gone), and three templates (`_unknowns`,
+`_units`, `_law`) build the refusal scripts that repeat, so only the scripts
+whose facts differ stay hand-written.
+
+**A finding for the reach step.** The `semantic_plan` route says `6 km/h` for
+the 150 m in 25 s question, where the task's key says `6 m/s`. The number agrees
+and the unit word does not. The fold compares the number only, so this is a
+reach finding about unit labels, not a derivation finding.
+
+**Does it move the aim?** No. The ledger's `derived` stays 2: the six values
+were the planner's and were already checked in Phase 272. What moved is that a
+question has one door and the count has one source. This round is a **cleanup
+round**, and this is the record saying so. No held check ran.
+
+**Next.** Item 3 of the review's §5: reach, on the 20-question probe with
+paraphrases (`BUILD_ORDER.md` #2).
+
 ## No round in flight — the planner's thirty tasks under the derive rule (14 December 2026, Phase 272) — **a cleanup round**
+
 
 **The line.** The next move from Phase 271: before the planner's 6 of 6 can
 enter the ledger, each of its 30 tasks needs a record that a fresh interpreter
