@@ -1,5 +1,45 @@
 # Whiteboard — the round in progress
 
+## No round in flight — the reach probe widens to 27 questions (15 December 2026, Phase 290)
+
+**The line.** Widen the reach probe with the rate-posterior question and its
+declared paraphrase, declare the pass mark for 27 before running it, and
+measure both the grammar-alone and question paths.
+
+**Declared before the run.** `reasoning.blockers.PROBE` gains one question in
+the domain `derivation laws` for the rate-posterior law: canonical `derive
+rate posterior for k = 3 errors in n = 20 bits`, declared paraphrase `derive
+rate posterior for k = 3 errors in n = 20 bits on the machine's grid`, both
+expecting `Beta(k + 1, n - k + 1)`. The pass mark is declared again before the
+widened run: **at least 14 of 27 canonical askings correct** (at least half
+the declared set) with **at most 1 wrong**.
+
+**Seen.** The cached grammar-alone run reads **2 correct, 1 wrong and 24
+refused of 27** (`passed = False`; paraphrase stability 24 of 27; both new
+askings refused). The question path, live through the router, reads **26
+correct, 0 wrong and 1 refused of 27**, all 27 paraphrases keep the verdict,
+and the declared mark `passed = True`. The new question is correct in both
+phrasings, read by the `frames` surface through the rate-posterior law. By
+reader: typed planner 19 correct, frames 7 correct, grammar 1 refusal. By
+surface: planner 20 of 27, frames 7 of 27. The 19 planned answers are still 7
+`derive` and 12 `table`; the seven frame answers carry no typed plan.
+
+**What else moved.** `tools blockers --write` stored the widened grammar-alone
+run (blockers.json retaken); `test_blockers.py`, `test_derive_dashboard.py`
+and the documents follow the probe size and the declared pass mark. `FIGURES.md`
+and stale inline markers are refreshed; `tools dates` reads sound. No held check
+ran; generated document blocks were not refreshed because `corpus --refresh` is
+held.
+
+**What did not move.** `derived` stays **8 of 12 (66.66%)**, and no new
+answering faculty was added; reach is measured on the wider declared probe.
+
+**Next.** Follow the ordered tasks in `BUILD_ORDER.md` §"Next development
+tasks, in order": take the open `wobble` and `rgb_study` items; `ubp_system_kb`
+is left out for the time being.
+
+---
+
 ## No round in flight — rate distortion reads through one law (15 December 2026, Phase 289)
 
 **The line.** Continue `BUILD_ORDER.md` #4 with rate distortion, through the

@@ -11,6 +11,10 @@ The probe's *outcome* is read from the cache rather than asserted: a probe
 whose result was pinned in a test would no longer be a measurement.
 
 Directive D7 -- no float anywhere -- is checked statically.
+
+*Last altered 15 December 2026 (Phase 290: the probe is twenty-seven questions
+-- one more law question, the rate-posterior law -- and the pass mark is 14 of
+27 with at most 1 wrong).*
 """
 
 from __future__ import annotations
@@ -35,9 +39,9 @@ def stored():
 
 class TestPreRegistration:
 
-    def test_twenty_six_questions_over_the_domains(self):
-        """The original twenty, then one question for each of six laws."""
-        assert len(BL.PROBE) == 26
+    def test_twenty_seven_questions_over_the_domains(self):
+        """The original twenty, then one question for each of seven laws."""
+        assert len(BL.PROBE) == 27
         original = BL.PROBE[:20]
         domains = {question.domain for question in original}
         assert domains == {"natural language", "mathematics", "physics",
@@ -45,10 +49,10 @@ class TestPreRegistration:
         for domain in domains:
             assert sum(1 for q in original if q.domain == domain) == 4
         laws = BL.PROBE[20:]
-        assert [q.domain for q in laws] == ["derivation laws"] * 6
+        assert [q.domain for q in laws] == ["derivation laws"] * 7
         assert {q.key for q in laws} == {
             "law-prefix", "law-ud", "law-maxent", "law-eigen",
-            "law-transmission", "law-fft"}
+            "law-transmission", "law-fft", "law-posterior"}
 
     def test_every_question_has_a_paraphrase_and_an_expectation(self):
         for question in BL.PROBE:
@@ -58,7 +62,7 @@ class TestPreRegistration:
 
     def test_the_pass_mark_is_declared(self):
         assert BL.PASS_MARK["of"] == len(BL.PROBE)
-        assert BL.PASS_MARK["correct_at_least"] == 13
+        assert BL.PASS_MARK["correct_at_least"] == 14
         assert BL.PASS_MARK["wrong_at_most"] == 1
 
     def test_the_keys_are_unique(self):

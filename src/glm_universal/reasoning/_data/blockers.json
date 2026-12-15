@@ -47,13 +47,13 @@
  "figures": {
   "escalation.refused": 101,
   "faculty.derived_count": 8,
-  "lexicon.coverage": "59/88",
-  "lexicon.coverage_with_forms": "71/88",
-  "lexicon.out_of_lexicon": 29,
+  "lexicon.coverage": "59/94",
+  "lexicon.coverage_with_forms": "71/94",
+  "lexicon.out_of_lexicon": 35,
   "probe.canonical.correct": 2,
-  "probe.canonical.refused": 23,
+  "probe.canonical.refused": 24,
   "probe.canonical.wrong": 1,
-  "probe.stable": 23,
+  "probe.stable": 24,
   "probe.unrecognised": 14,
   "python.chance": "95/1434",
   "python.digest_control": 11,
@@ -137,12 +137,12 @@
   }
  ],
  "lexicon": {
-  "content_words": 88,
+  "content_words": 94,
   "coverage": {
-   "__fraction__": "59/88"
+   "__fraction__": "59/94"
   },
   "coverage_with_forms": {
-   "__fraction__": "71/88"
+   "__fraction__": "71/94"
   },
   "declared_forms": 93,
   "held": [
@@ -210,6 +210,7 @@
   "in_lexicon_with_forms": 71,
   "lexicon_size": 149,
   "missing": [
+   "bits",
    "c",
    "code",
    "coefficient",
@@ -222,15 +223,20 @@
    "dimensions",
    "e",
    "eigenvalue",
+   "errors",
    "feet",
    "fft",
+   "grid",
+   "k",
    "lengths",
    "makes",
    "maximum",
    "metres",
    "n",
+   "posterior",
    "prefix",
    "problem",
+   "rate",
    "returns",
    "rungs",
    "solve",
@@ -241,6 +247,7 @@
    "written"
   ],
   "missing_after_forms": [
+   "bits",
    "code",
    "coefficient",
    "construct",
@@ -248,12 +255,17 @@
    "derive",
    "e",
    "eigenvalue",
+   "errors",
    "fft",
+   "grid",
+   "k",
    "lengths",
    "maximum",
    "n",
+   "posterior",
    "prefix",
    "problem",
+   "rate",
    "solve",
    "symbols",
    "transmission",
@@ -273,8 +285,8 @@
    "times",
    "written"
   ],
-  "out_of_lexicon": 29,
-  "out_of_lexicon_with_forms": 17
+  "out_of_lexicon": 35,
+  "out_of_lexicon_with_forms": 23
  },
  "probe": {
   "by_domain": {
@@ -285,7 +297,7 @@
    },
    "derivation laws": {
     "correct": 0,
-    "refused": 6,
+    "refused": 7,
     "wrong": 0
    },
    "mathematics": {
@@ -311,21 +323,21 @@
   },
   "canonical": {
    "correct": 2,
-   "refused": 23,
+   "refused": 24,
    "wrong": 1
   },
   "paraphrased": {
    "correct": 2,
-   "refused": 24,
+   "refused": 25,
    "wrong": 0
   },
   "pass_mark": {
-   "correct_at_least": 13,
-   "of": 26,
+   "correct_at_least": 14,
+   "of": 27,
    "wrong_at_most": 1
   },
   "passed": false,
-  "questions": 26,
+  "questions": 27,
   "reading": "a refusal costs the probe a point and is not a failure of the refusal contract; a wrong answer is both. The probe measures coverage of natural language, and the pass mark was declared before the run.",
   "rows": [
    {
@@ -821,9 +833,28 @@
     "question": "derive decimation-in-frequency fft for N = 8",
     "stable": true,
     "why": "the FFT law at N = 8 in each direction; both carry 3 stages of 4 butterflies"
+   },
+   {
+    "canonical": {
+     "detail": "derive: \"recipe: no description of a domain called 'n = 20 bits'\"",
+     "kind": "derive",
+     "verdict": "refused"
+    },
+    "domain": "derivation laws",
+    "expect": "Beta(k + 1, n - k + 1)",
+    "key": "law-posterior",
+    "paraphrase": "derive rate posterior for k = 3 errors in n = 20 bits on the machine's grid",
+    "paraphrased": {
+     "detail": "derive: 'recipe: no description of a domain called \"n = 20 bits on the machine\\'s grid\"'",
+     "kind": "derive",
+     "verdict": "refused"
+    },
+    "question": "derive rate posterior for k = 3 errors in n = 20 bits",
+    "stable": true,
+    "why": "the rate-posterior law at 3 flips in 20 bits, without and with the machine's grid; both give the Beta normalising constant"
    }
   ],
-  "stable": 23
+  "stable": 24
  },
  "python": {
   "beats_chance": true,
@@ -870,7 +901,7 @@
   "reading": "the vector holds syntax counts only -- no name, no module, no path -- so a rate above chance is the geometry carrying something about the code",
   "usable": true
  },
- "source_digest": "a1d596388d449c4706fa84cb5dcd6d4a7e4f2b0c2d5fb65e024cdf63c26287f9",
+ "source_digest": "1323621de398c9ae70540c5c856c04eeadeb22c47757f190285dbbd8e4daed40",
  "unrecognised": 14,
  "vocabulary": {
   "baseline": {
@@ -883,10 +914,10 @@
   },
   "carried_out": true,
   "coverage_after": {
-   "__fraction__": "59/88"
+   "__fraction__": "59/94"
   },
   "coverage_after_with_forms": {
-   "__fraction__": "71/88"
+   "__fraction__": "71/94"
   },
   "coverage_before": {
    "__fraction__": "10/69"
@@ -896,7 +927,7 @@
   "reading": "coverage must rise by at least half of the words that were missing for the experiment to have been carried out at all; if it does and the canonical score moves by at most one asking, the vocabulary is not the binding constraint and blocker `parse` is",
   "score_after": {
    "correct": 2,
-   "refused": 23,
+   "refused": 24,
    "wrong": 1
   },
   "score_before": {

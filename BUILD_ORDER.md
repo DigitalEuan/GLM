@@ -6,9 +6,14 @@ Read [`AIM.md`](AIM.md) first (the why); this is the what-and-where. Each item n
 Items are ordered by **leverage on the aim**, not by size: a cheap derivation that composes
 existing facts outranks a large new register. Companion to directive D24.*
 
-**Created 14 December 2026. Last altered 15 December 2026** (item #4 gains the
-rate-distortion law: the `derive rate distortion function for SOURCE source
-with hamming distortion` program of `runtime/derivation_two_frames` reads
+**Created 14 December 2026. Last altered 15 December 2026** (item #2's reach
+probe is widened from twenty-six questions to twenty-seven with the
+rate-posterior question and its declared paraphrase -- the same question on the
+machine's grid -- and the pass mark is declared before the widened run at 14
+of 27 with at most 1 wrong; the question path reads 26 of 27 with 0 wrong and
+all 27 paraphrases kept, and the grammar alone reads 2 of 27 with 24 kept.
+Before that, item #4 gained the rate-distortion law: the `derive rate distortion
+function for SOURCE source with hamming distortion` program of `runtime/derivation_two_frames` reads
 through `reasoning.derivation_planner.ask_rate_distortion` -- one reader, one
 refusal model -- with its benchmark declared before measurement; the gap keeps
 Phase 118's whole-range reading and a matrix distortion passes to Phase 119.
@@ -260,7 +265,26 @@ derives. Extend the exact-arithmetic `dynamics` cases into reusable templates.
 **Gate.** Each new derivation class passes its own pre-registered benchmark (≥90% exact,
 0 confident-wrong); each Lean-backed derive builds clean, 0 `sorry`.
 
-**Where it stands (15 December 2026, Phase 289).** The rate-distortion program
+**Where it stands (15 December 2026, Phase 290).** The reach probe widens
+from twenty-six questions to twenty-seven: the domain `derivation laws` gains
+the rate-posterior law's question, `derive rate posterior for k = 3 errors in
+n = 20 bits`, and its declared paraphrase adds `on the machine's grid`; both
+expect the Beta normalising constant `Beta(k + 1, n - k + 1)`.  The pass mark is
+declared before the widened probe is run: at least **14 of 27** canonical
+askings correct (at least half the set) with at most **1** wrong.  The cached
+grammar-alone run reads **2 correct, 1 wrong and 24 refused of 27** (paraphrase
+stability 24 of 27); the question path, live through the router, reads **26
+correct, 0 wrong and 1 refused of 27**, with all 27 paraphrases keeping the
+verdict and the declared mark passing.  The new question is read by the
+`frames` surface through the rate-posterior law, so by reader: typed planner
+19, frames 7, grammar 1 refusal; by surface: planner 20 of 27, frames 7 of 27;
+the 19 planned answers are still 7 `derive` and 12 `table`, and the seven frame
+answers carry no plan.  `derived` is unchanged at 8 of 12 (66.66%), while reach
+is measured on the wider declared probe.  `FIGURES.md` and stale inline markers
+are refreshed; `tools dates` reads sound.  No held check ran; generated
+document blocks were not refreshed because `corpus --refresh` is held.
+
+**Where it stood (15 December 2026, Phase 289).** The rate-distortion program
 `derive rate distortion function for SOURCE source with hamming distortion` is
 a law of the typed planner: `reasoning.derivation_planner` answers
 `source=... source; distortion=... distortion at what is the rate distortion
@@ -624,7 +648,12 @@ classify-a-claim report is queryable.
 3. **Widen the reach probe with the rate-posterior question.** Add the
    rate-posterior canonical question and its declared paraphrase to the probe,
    declare the pass mark for 27 before running it, and measure both the
-   grammar-alone and question paths.
+   grammar-alone and question paths. **Done, Phase 290:** the probe is 27
+   questions; the pass mark was declared before the run at 14 of 27 with at
+   most 1 wrong; the grammar alone reads 2 correct, 1 wrong and 24 refused of 27
+   (24 kept), and the question path reads 26 correct, 0 wrong and 1 refused of
+   27 with all 27 kept; the new question is answered by the frames surface
+   through the rate-posterior law.
 4. **Take the open `wobble` and `rgb_study` items.**
 5. **Clear the intake errors:** `ToDo/glm_patch` has no intake record; the
    `GLM_IMPROVEMENT_ROADMAP` manifest's `deciding_figure` disagrees with

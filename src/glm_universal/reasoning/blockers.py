@@ -13,10 +13,11 @@ it** and **the smallest experiment that would remove it**.
 
 The pre-registered probe
 ------------------------
-:data:`PROBE` is twenty-six natural-language questions, declared here *with
+:data:`PROBE` is twenty-seven natural-language questions, declared here *with
 their scoring rule and their pass mark before they were run*: the original
-twenty, four from each of five domains, and six more -- one for each law the
-typed planner gained on 14 December 2026 -- in the domain `derivation laws`:
+twenty, four from each of five domains, and seven more -- six for the laws the
+typed planner gained on 14 December 2026 and one for the rate-posterior law it
+gained on 15 December 2026 -- in the domain `derivation laws`:
 
 * each question is asked of :class:`glm_universal.runtime.session.GeometricSession`
   in its canonical phrasing and again in a declared paraphrase;
@@ -24,8 +25,9 @@ typed planner gained on 14 December 2026 -- in the domain `derivation laws`:
   appears in the answer or in the solution's ``expected`` mapping; **wrong**
   when it answers and the fragment does not; **refused** when it does not
   answer;
-* :data:`PASS_MARK` is the mark declared before the run: at least 13 of the 26
-  canonical askings correct (half the declared set), with at most 1 wrong.
+* :data:`PASS_MARK` is the mark declared before the run: at least 14 of the 27
+  canonical askings correct (at least half the declared set), with at most 1
+  wrong.
 
 The probe is a *coverage* measurement, not a safety one: a refusal costs the
 probe a point but is not a failure of the refusal contract, and the report
@@ -54,6 +56,8 @@ Exactness
 ---------
 Counts are integers and rates are :class:`~fractions.Fraction`.  No float is
 constructed anywhere in this module.
+
+*Last altered 15 December 2026 (Phase 290: the probe gains the rate-posterior question and its declared paraphrase -- the same question on the machine's grid -- and the pass mark is declared again before the widened probe is run: at least 14 of the 27 correct with at most 1 wrong).*
 
 *Last altered 15 December 2026 (Phase 288: the ledger gains the rate posterior's normalising constant after 3 flips in 20 bits, 23940, added only after `reasoning.derive_rule.verify` re-derived it in a fresh interpreter; the probe and its pass mark are unchanged).*
 
@@ -100,16 +104,17 @@ class ProbeQuestion:
     why: str
 
 
-#: The twenty-six questions.  The first twenty were declared before the first
+#: The twenty-seven questions.  The first twenty were declared before the first
 #: run: four from each of the five domains the round names -- natural language,
 #: mathematics, physics, chemistry and program text.  The six after them were
 #: declared before the widened probe was run (Phase 286): one for each law the
-#: typed planner gained on 14 December 2026.  For those six the declared
-#: paraphrase is a second question of the same law, because the law's reader
-#: takes its own instruction form and no second surface of those words exists
-#: yet.  The ``expect`` string is what a correct answer has to contain; it is a
-#: fragment, not a whole answer, so a right answer phrased differently still
-#: scores.
+#: typed planner gained on 14 December 2026.  The last was declared before the
+#: widened probe was run (Phase 290): the rate-posterior law the typed planner
+#: gained on 15 December 2026.  For those seven the declared paraphrase is a
+#: second question of the same law, because the law's reader takes its own
+#: instruction form and no second surface of those words exists yet.  The
+#: ``expect`` string is what a correct answer has to contain; it is a fragment,
+#: not a whole answer, so a right answer phrased differently still scores.
 PROBE: Tuple[ProbeQuestion, ...] = (
     # ── natural language ────────────────────────────────────────────────
     ProbeQuestion("nl-meaning", "natural language",
@@ -263,12 +268,21 @@ PROBE: Tuple[ProbeQuestion, ...] = (
                   "3 stages of 4 butterflies",
                   "the FFT law at N = 8 in each direction; both carry 3 stages "
                   "of 4 butterflies"),
+    ProbeQuestion("law-posterior", "derivation laws",
+                  "derive rate posterior for k = 3 errors in n = 20 bits",
+                  "derive rate posterior for k = 3 errors in n = 20 bits "
+                  "on the machine's grid",
+                  "Beta(k + 1, n - k + 1)",
+                  "the rate-posterior law at 3 flips in 20 bits, without and "
+                  "with the machine's grid; both give the Beta normalising "
+                  "constant"),
 )
 
-#: The pass mark, declared before the widened probe was run (Phase 286).  It
-#: is half the declared set, and the same safety bar of at most one wrong.
+#: The pass mark, declared before the widened probe was run (Phase 290).  It
+#: is at least half the declared set, and the same safety bar of at most one
+#: wrong.
 PASS_MARK: Dict[str, int] = {
-    "correct_at_least": 13,
+    "correct_at_least": 14,
     "wrong_at_most": 1,
     "of": len(PROBE),
 }
