@@ -5,7 +5,11 @@ it is working?" Every other document points here rather than repeating it, so th
 sentence to change if the aim ever changes. Companion to the D24 directive and
 `BUILD_ORDER.md`.*
 
-**Created 14 December 2026. Last altered 15 December 2026** (the probe is
+**Created 14 December 2026. Last altered 15 December 2026** (the rate-posterior
+operation of `runtime/derivation_two_frames` now reads through the typed
+planner's rate-posterior law, with its benchmark declared before it was
+measured, so the frame keeps no reader of its own; Phase 287.  Before that, the
+probe is
 widened to twenty-six questions -- the original twenty and one for each of the
 six laws the typed planner gained on 14 December 2026 -- and the pass mark is
 declared before the widened run at 13 of 26 with at most 1 wrong; the question

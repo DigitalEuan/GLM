@@ -9,13 +9,15 @@ column-3 script (:mod:`glm_universal.runtime.derivation_two_scripts`):
 * ``decide unique decodability: W1, W2, ...``, which reads through
   :func:`glm_universal.reasoning.derivation_planner.ask_unique_decodability` --
   the typed planner's unique-decodability law -- and ``derive rate distortion
-  function for SOURCE source with hamming distortion`` and ``derive rate
-  posterior for k = K errors in n = N bits [on the machine's grid]`` --
-  :mod:`glm_universal.reasoning.coding_theory`; and ``construct prefix code
-  with lengths L1, L2, ... [over D symbols]``, which reads through
+  function for SOURCE source with hamming distortion`` --
+  :mod:`glm_universal.reasoning.coding_theory`; ``derive rate posterior for
+  k = K errors in n = N bits [on the machine's grid]``, which reads through
+  :func:`glm_universal.reasoning.derivation_planner.ask_rate_posterior` --
+  the typed planner's rate-posterior law (Phase 287) -- and ``construct prefix
+  code with lengths L1, L2, ... [over D symbols]``, which reads through
   :func:`glm_universal.reasoning.derivation_planner.ask_prefix_code` -- the
   typed planner's prefix-code law -- so the frame and the declared path share
-  one reader and one refusal model (Phases 279 and 280);
+  one reader and one refusal model (Phases 279, 280 and 287);
 * ``derive maximum entropy density on SUPPORT [with CONSTRAINTS]``, which
   reads through
   :func:`glm_universal.reasoning.derivation_planner.ask_maximum_entropy` --
@@ -47,6 +49,12 @@ counting bound; the propositional core, proved by the G4ip prover of Phase
 Where a question also asks for an account (*explain the physical
 significance*), the computed part is answered and the rest is named as the
 refusal ``EXPLANATION`` inside the reading.
+
+*Last altered 15 December 2026 (Phase 287: the `derive rate posterior for
+  k = K errors in n = N bits [on the machine's grid]` operation reads its
+  phrasing through `reasoning.derivation_planner.ask_rate_posterior`, so the
+  frame parses nothing itself; its column-3 script is still rebuilt from the
+  returned `posterior` record).*
 
 *Last altered 14 December 2026 (Phase 284: the two `decimation-in-... fft`
   operations read their phrasing through `reasoning.derivation_planner
@@ -369,21 +377,29 @@ def rd_reading(text: str, frame: str = "rate_distortion",
 
 def posterior_reading(text: str, frame: str = "rate_posterior_derivation",
                       col1: str = "") -> Reading:
-    backing = "reasoning.coding_theory.rate_posterior"
-    t = text.strip()
-    on_grid = "grid" in t
-    m = re.search(r"k\s*=\s*(\d+)\s+errors?\s+in\s+n\s*=\s*(\d+)\s+bits", t)
-    if m:
-        k, n = int(m.group(1)), int(m.group(2))
-    elif re.search(r"\bk\s+errors?\s+in\s+n\s+bits", t):
-        k = n = None
-    else:
+    """The frame's phrasing, read and refused by the planner's own law.
+
+    *derive rate posterior for k = K errors in n = N bits [on the machine's
+    grid]* is written as a declaration and handed to
+    :func:`reasoning.derivation_planner.ask_rate_posterior` (Phase 287), so the
+    frame keeps no reader of its own: one reader, one law and one refusal model
+    serve the frame and the typed graph.  The frame keeps what is its own, its
+    column-3 script, rebuilt from the program's record on ``"posterior"`` and
+    nothing parsed again; a mutant alters the claimed constants.
+    """
+    from ..reasoning import derivation_planner as DP
+    backing = "reasoning.derivation_planner.ask_rate_posterior"
+    got = DP.ask_rate_posterior(DP.POSTERIOR_ASK + text)
+    if got is None:
         return _refusal(frame, "UNREADABLE", "write k = K errors in n = N bits",
-                        col1 or t, backing=backing)
-    try:
-        post = CT.rate_posterior(k, n, on_grid)
-    except CT.CodingError as e:
-        return _refusal(frame, e.code, e.why, col1 or t, backing=backing)
+                        col1 or text.strip(), backing=backing)
+    if not got["ok"]:
+        why = str(got["text"]).removeprefix("refused: ")
+        witness = str(got["witness"])
+        code = witness if witness in _PROGRAM_CODES else "UNREADABLE"
+        return _refusal(frame, code, why, col1 or text.strip(), backing=backing)
+    post = got["posterior"]
+    k, n = post.k, post.n
     col1 = col1 or ("the posterior of the bit-flip rate p after " +
                     (f"{k} flips in {n} bits" if k is not None
                      else "k flips in n bits"))
@@ -394,27 +410,10 @@ def posterior_reading(text: str, frame: str = "rate_posterior_derivation",
         cases = [(a, b, c + 1) for a, b, c in cases]
     grid = [g for g, _ in post.grid] if post.grid else None
     script = DS.posterior_script(cases, grid, post.peak, post.guard)
-    value = (f"posterior density f(p | k, n) = {post.density} on [0, 1] "
-             f"(uniform prior: Beta(k + 1, n - k + 1)); mode {post.mode}; "
-             f"increasing on [0, {post.mode}] and decreasing after")
-    if k is None:
-        value = (f"posterior density f(p | k, n) = (n + 1)!/(k!*(n - k)!)*"
-                 f"p^k*(1 - p)^(n - k) on [0, 1] (uniform prior: "
-                 f"Beta(k + 1, n - k + 1)); mode k/n; d/dp ln f = k/p - "
-                 f"(n - k)/(1 - p) > 0 for p < k/n, so f increases on "
-                 f"[0, k/n] and decreases after")
-    if post.grid:
-        from ..reasoning.exact_forms import decimal
-        gp = ", ".join(f"{g}: {decimal(x, 4)}" for g, x in post.grid)
-        value += (f". On the machine's grid (uniform prior): {gp}; the peak "
-                  f"is {post.peak}")
-        if post.peak == post.guard:
-            value += (f", the guard rate -- the reading the machine refuses "
-                      f"RATE_GRID_EXCEEDED, since the rate may lie above "
-                      f"every rate it hunted floors at")
     col2 = ("Bayes with a uniform prior: f(p) proportional to p^k (1-p)^(n-k); "
             "the normalising integral is the Beta function k!(n-k)!/(n+1)!")
-    return Reading(frame, True, value, col1, col2, script, backing=backing)
+    return Reading(frame, True, str(got["answer"]), col1, col2, script,
+                   backing=backing)
 
 
 # ===========================================================================

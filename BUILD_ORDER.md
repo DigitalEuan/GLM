@@ -6,7 +6,11 @@ Read [`AIM.md`](AIM.md) first (the why); this is the what-and-where. Each item n
 Items are ordered by **leverage on the aim**, not by size: a cheap derivation that composes
 existing facts outranks a large new register. Companion to directive D24.*
 
-**Created 14 December 2026. Last altered 15 December 2026** (item #2's reach
+**Created 14 December 2026. Last altered 15 December 2026** (item #4's last
+operation, the rate posterior of `runtime/derivation_two_frames`, is now a law of
+the typed planner and the frame reads its phrasing through
+`ask_rate_posterior` -- one reader, one refusal model -- with its benchmark
+declared before it was measured.  Before that, item #2's reach
 probe is widened from twenty to twenty-six questions, one for each law item #4
 gained on 14 December 2026, and the pass mark is declared before the widened
 run at 13 of 26 with at most 1 wrong; the question path reads 25 of 26, 0
@@ -246,7 +250,36 @@ derives. Extend the exact-arithmetic `dynamics` cases into reusable templates.
 **Gate.** Each new derivation class passes its own pre-registered benchmark (≥90% exact,
 0 confident-wrong); each Lean-backed derive builds clean, 0 `sorry`.
 
-**Where it stands (15 December 2026, Phase 286).** The reach probe is widened
+**Where it stands (15 December 2026, Phase 287).** The rate posterior is in the
+graph, and the frame reads through it.  `derive rate posterior for k = K errors
+in n = N bits [on the machine's grid]` is now the typed planner's **rate
+posterior** law: k and n are declared as counts (`k=3 errors; n=20 bits`, or
+`k=k errors; n=n bits` for the general Beta(k + 1, n - k + 1) density), with an
+optional `grid=1 -` flag, and `reasoning.coding_theory.rate_posterior` computes
+the normalising constant, the mode, the monotonicity and, on the machine's
+`GRID`, the exact grid posterior, its peak and the guard flag.  The frame
+(`posterior_reading`) parses nothing: it calls `ask_rate_posterior`, prints the
+law's answer and rebuilds its column-3 script from the program's `Posterior`
+record the law returns.  The program's `INCONSISTENT` refusal is the law's; a
+count that is not whole or its own symbol and a grid flag other than 1 or 0 are
+refused in the law's words; a missing k or n, a hole, a wrong unit and an
+unknown count are refused at their own precondition.  `SYMBOL_UNITS` gains
+`errors` and `bits`.  Its benchmark was declared in
+`tests/test_derivation_planner.py` and `tests/test_derivation_two.py` before it
+was measured (D13): **the program's own four declared posteriors give its own
+normalising constant or formula, mode, grid peak and guard flag through the law
+-- 4 of 4 and 0 wrong; its own refusal is the law's, in its own words; four
+controls are refused at their own precondition; the frame's answer is exactly
+the law's and its script verifies with its mutant rejected.**  `other_marks`
+(Q6) holds at **13 of 13**; the two test files read **130 passed** (86 and 44
+collected).  `derived` is unchanged at 7 of 11 and reach at 25 of 26 on the
+question path, so by the metric this is a **cleanup round**, and it says so: a
+law of the planner is not a ledger result.  `FIGURES.md` and the 7 stale inline
+markers in 4 documents are refreshed; `tools dates` reads sound.  No held check
+ran; generated document blocks were not refreshed because `corpus --refresh` is
+held.
+
+**Where it stood (15 December 2026, Phase 286).** The reach probe is widened
 from twenty questions to twenty-six: the original twenty, four from each of
 five domains, and six more in the domain `derivation laws`, one for each law
 the typed planner gained on 14 December 2026. Each new question names the

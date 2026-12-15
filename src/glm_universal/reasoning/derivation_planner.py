@@ -22,6 +22,14 @@ No float is built anywhere: premises are read as :class:`fractions.Fraction`,
 the arithmetic is Fraction arithmetic, and the answer is rendered by
 :func:`exact_forms.decimal` or as a fraction (D7, D21).
 
+*Last altered 15 December 2026 (Phase 287, `BUILD_ORDER.md` #4: the ``derive
+rate posterior for k = K errors in n = N bits [on the machine's grid]`` program
+of ``runtime/derivation_two_frames`` is a law here too -- :func:`ask_rate_posterior`
+reads the frame's own phrasing and runs :func:`plan_task`, and
+:func:`_rate_posterior` reads the program's own
+:func:`reasoning.coding_theory.rate_posterior`, so the frame keeps no reader of
+its own).*
+
 *Last altered 14 December 2026 (Phase 284, `BUILD_ORDER.md` #4: the
 ``derive decimation-in-frequency fft for N = ...`` program of
 ``runtime/derivation_two_frames`` is a law here too -- :func:`ask_fft` reads the
@@ -99,7 +107,7 @@ from . import maxent as ME
 from . import fft_derivation as FD
 from . import spectral as SP
 from .coding_theory import (CodingError, canonical_prefix_code, decide_words,
-                            kraft_sum, parse_code)
+                            kraft_sum, parse_code, rate_posterior)
 from .derivation_tasks import KINDS, PER_KIND, TASKS, Task
 from .exact_forms import decimal
 from .physics_laws import LAWS as PHYSICS_LAWS, LawRefusal
@@ -133,6 +141,9 @@ __all__ = [
     "FFT_DIT_ASK",
     "fft_task",
     "ask_fft",
+    "POSTERIOR_ASK",
+    "rate_posterior_task",
+    "ask_rate_posterior",
     "declared_report",
     "plan_task",
     "run_all",
@@ -148,10 +159,13 @@ PRECONDITIONS: Tuple[str, ...] = ("law", "data", "unit", "unknowns")
 #: compound's formula and a single element's symbol, in the key's own words, a
 #: codeword of a code (14 December 2026, the ``unique decodability`` law), and
 #: the support and the constraint of a maximum-entropy problem (Phase 281),
-#: whose values are symbols (``mu``, ``sigma^2``) and intervals, not numbers.
+#: whose values are symbols (``mu``, ``sigma^2``) and intervals, not numbers,
+#: and the counts of the rate-posterior law (Phase 287), whose values are the
+#: symbols ``k`` and ``n`` for the general Beta(k + 1, n - k + 1) density.
 SYMBOL_UNITS: Tuple[str, ...] = ("formula", "element", "codeword", "support",
                                  "constraint", "equation", "condition",
-                                 "potential", "relation", "direction")
+                                 "potential", "relation", "direction",
+                                 "errors", "bits")
 
 #: The steps a declared derivation runs: the four checks in their declared
 #: order, then the value.  A declared task carries no hand-written step list,
@@ -249,6 +263,15 @@ LAWS: Dict[str, Law] = {
         "the radix-2 split writes the transform as log2(N) stages of N/2 "
         "butterflies, each one a twiddle multiply",
         ("a size", "a direction")),
+    #  A seventh program moved into the graph (Phase 287): the posterior of a
+    #  bit-flip rate under a uniform prior, whose law is that the likelihood
+    #  p^k (1 - p)^(n - k) normalises to Beta(k + 1, n - k + 1).
+    "rate posterior": Law(
+        "rate posterior",
+        "the posterior of the rate after k flips in n bits is "
+        "Beta(k + 1, n - k + 1), with density "
+        "(n + 1)!/(k!*(n - k)!)*p^k*(1 - p)^(n - k)",
+        ("a count of flips", "a count of bits")),
 }
 
 #: The element names the fraction law knows, as symbols.
@@ -314,6 +337,8 @@ def _asked_law(question: str) -> Optional[str]:
         return "squared distance"
     if "uniquely decodable" in text:
         return "unique decodability"
+    if "rate posterior" in text:
+        return "rate posterior"
     #  Before ``density``: the maximum-entropy question names a density too, and
     #  it is the law that computes it (Phase 281).
     if "maximum entropy" in text:
@@ -662,6 +687,11 @@ def plan_task(task: Task) -> Dict[str, object]:
     if asked == "fft" and "size" not in by_name:
         return _refusal("law", f"refused: {law.says} needs a size, and none "
                         "is declared", "no size", plan)
+    if asked == "rate posterior":
+        for name in ("k", "n"):
+            if name not in by_name:
+                return _refusal("law", f"refused: {law.says} needs {name}, and "
+                                "none is declared", f"no {name}", plan)
 
     #  -- 2. the data ------------------------------------------------------
     for name, value, unit, _source in premises:
@@ -700,6 +730,8 @@ def plan_task(task: Task) -> Dict[str, object]:
         return _transmission(by_name, plan)
     if asked == "fft":
         return _fft(by_name, plan)
+    if asked == "rate posterior":
+        return _rate_posterior(by_name, plan)
     try:
         computed = _compute(asked, by_name, task.question)
     except LawRefusal as refusal:              # a law whose divisor is 0
@@ -821,6 +853,16 @@ def _unit_check(asked: str,
             return unit_of("direction"), (
                 f"a direction is written in the unit direction, and "
                 f"{unit_of('direction')} is not one")
+    if asked == "rate posterior":
+        for name, wanted in (("k", "errors"), ("n", "bits")):
+            if name in by_name and unit_of(name) not in (wanted, "?"):
+                return unit_of(name), (
+                    f"{name} is a count in {wanted}, and {unit_of(name)} is "
+                    "not")
+        if "grid" in by_name and unit_of("grid") not in ("-", "?"):
+            return unit_of("grid"), (
+                f"the grid flag is in no unit, and {unit_of('grid')} is not "
+                "one")
     if asked == "transmission":
         if "potential" in by_name and unit_of("potential") not in \
                 ("potential", "?"):
@@ -1496,6 +1538,132 @@ def ask_fft(text: str) -> Optional[Dict[str, object]]:
         task = parse_declared(_fft_declaration(parts))
     except ValueError as error:
         return _refusal("declaration", f"refused: {error}", "", DECLARED_PLAN)
+    return dict(plan_task(task))
+
+
+def _rate_posterior(by_name: Dict[str, Tuple[str, str, str, str]],
+                    plan: Sequence[str]) -> Dict[str, object]:
+    """The Beta posterior of a bit-flip rate, by the program's own law.
+
+    :func:`reasoning.coding_theory.rate_posterior` computes the normalising
+    constant, the mode and the monotonicity, and on the machine's declared grid
+    (:data:`reasoning.rate_posterior.GRID`) the exact grid posterior and
+    whether its peak is the guard point, so the typed planner and the frame of
+    ``runtime/derivation_two_frames`` read one posterior from one definition
+    (D21).  The declared k and n are counts: whole numbers, or the symbols
+    ``k`` and ``n`` for the general Beta(k + 1, n - k + 1) density.  The grid
+    flag is optional: ``grid=1`` on, absent or ``grid=0`` off.
+
+    The program's own refusal is the law's: ``INCONSISTENT`` when more flips
+    are observed than there are bits, or when n is not positive.  The
+    program's record comes back on ``"posterior"``, so a caller that must
+    rebuild the column-3 script parses nothing itself.  The value is the
+    normalising constant (the program's ``constant``), exact.
+    """
+    raw_k, raw_n = by_name["k"][1], by_name["n"][1]
+    k_val, n_val = _value(raw_k), _value(raw_n)
+    if k_val is None or n_val is None:
+        if raw_k != "k" or raw_n != "n":
+            return _refusal("law", "refused: k and n are whole numbers or the "
+                            "two symbols k and n", "not a count", plan)
+        k = n = None
+    else:
+        if k_val.denominator != 1 or n_val.denominator != 1:
+            return _refusal("law", "refused: k and n are whole numbers of "
+                            "flips and bits", "not a whole number", plan)
+        k, n = int(k_val), int(n_val)
+    on_grid = False
+    if "grid" in by_name:
+        flag = _value(by_name["grid"][1])
+        if flag is None or flag.denominator != 1 or int(flag) not in (0, 1):
+            return _refusal("law", "refused: the grid flag is 1 or 0",
+                            "not a flag", plan)
+        on_grid = int(flag) == 1
+    try:
+        post = rate_posterior(k, n, on_grid)
+    except CodingError as refusal:
+        return _refusal("law", f"refused: {refusal.why}", refusal.code, plan)
+    if k is None:
+        text = ("posterior density f(p | k, n) = (n + 1)!/(k!*(n - k)!)*"
+                "p^k*(1 - p)^(n - k) on [0, 1] (uniform prior: "
+                "Beta(k + 1, n - k + 1)); mode k/n; d/dp ln f = k/p - "
+                "(n - k)/(1 - p) > 0 for p < k/n, so f increases on "
+                "[0, k/n] and decreases after")
+    else:
+        text = (f"posterior density f(p | k, n) = {post.density} on [0, 1] "
+                f"(uniform prior: Beta(k + 1, n - k + 1)); mode {post.mode}; "
+                f"increasing on [0, {post.mode}] and decreasing after")
+    if post.grid:
+        gp = ", ".join(f"{g}: {decimal(x, 4)}" for g, x in post.grid)
+        text += (f". On the machine's grid (uniform prior): {gp}; the peak "
+                 f"is {post.peak}")
+        if post.peak == post.guard:
+            text += (", the guard rate -- the reading the machine refuses "
+                     "RATE_GRID_EXCEEDED, since the rate may lie above "
+                     "every rate it hunted floors at")
+    answer = _answer(text, post.constant, plan, "rate posterior")
+    answer["posterior"] = post
+    return answer
+
+
+#: The instruction the frame of ``runtime/derivation_two_frames`` reads, kept
+#: here beside the law they reach so the words cannot drift apart.
+POSTERIOR_ASK = "derive rate posterior for "
+
+
+def rate_posterior_task(text: str) -> Optional[Task]:
+    """The frame's rate-posterior instruction read as this planner's task.
+
+    *derive rate posterior for k = 3 errors in n = 20 bits on the machine's
+    grid* becomes ``k=3 errors; n=20 bits; grid=1 - at what is the rate
+    posterior?``; *derive rate posterior for k errors in n bits* becomes
+    ``k=k errors; n=n bits at what is the rate posterior?``.
+
+    ``None`` when the text is not this instruction; raises :class:`ValueError`
+    when the body is neither form, so the caller shows one refusal and parses
+    nothing again.
+    """
+    low = text.lower()
+    start = low.find(POSTERIOR_ASK)
+    if start < 0:
+        return None
+    body = text[start + len(POSTERIOR_ASK):].strip()
+    on_grid = "grid" in body.lower()
+    match = re.search(r"k\s*=\s*(\d+)\s+errors?\s+in\s+n\s*=\s*(\d+)\s+bits",
+                      body, re.IGNORECASE)
+    if match:
+        premises = [f"k={int(match.group(1))} errors",
+                    f"n={int(match.group(2))} bits"]
+    elif re.search(r"\bk\s+errors?\s+in\s+n\s+bits\b", body, re.IGNORECASE):
+        premises = ["k=k errors", "n=n bits"]
+    else:
+        raise ValueError("write k = K errors in n = N bits")
+    if on_grid:
+        premises.append("grid=1 -")
+    return parse_declared("; ".join(premises) +
+                          " at what is the rate posterior?")
+
+
+def ask_rate_posterior(text: str) -> Optional[Dict[str, object]]:
+    """The frame's rate-posterior instruction, answered by this planner's law.
+
+    One reader and one refusal model for both the frame of
+    ``runtime/derivation_two_frames`` and the declared path: k and n, and the
+    optional grid flag, are written as a declaration and run through
+    :func:`plan_task`, so a hole, a count in the wrong unit, an unknown count
+    and a missing k or n are refused at their own precondition, and the
+    program's ``INCONSISTENT`` refusal is the law's.
+
+    ``None`` when the text is not this instruction.  The program's record
+    (:class:`reasoning.coding_theory.Posterior`) comes back on ``"posterior"``,
+    so a caller that must rebuild the column-3 script parses nothing itself.
+    """
+    try:
+        task = rate_posterior_task(text)
+    except ValueError as error:
+        return _refusal("declaration", f"refused: {error}", "", DECLARED_PLAN)
+    if task is None:
+        return None
     return dict(plan_task(task))
 
 

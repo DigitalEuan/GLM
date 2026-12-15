@@ -5,6 +5,12 @@ Created 10 December 2026 (the roadmap round, P3).  The marks are those of
 written; the answer key is ``reasoning.derivation_tasks``, which was declared
 on 9 December and is not touched here.
 
+*Last altered 15 December 2026 (Phase 287, `BUILD_ORDER.md` #4: the
+rate-posterior program of `runtime/derivation_two_frames` is a law of the
+planner -- four declared posteriors exact through it, its own `INCONSISTENT`
+refusal, four controls at their own precondition, and the frame's phrase read
+by `ask_rate_posterior`).*
+
 *Last altered 14 December 2026 (Phase 282, `BUILD_ORDER.md` #4: the eigenvalue
 program of `runtime/derivation_two_frames` is a law of the planner -- six
 declared problems exact through it, its own four refusals, four controls at
@@ -1003,6 +1009,105 @@ class TestTheFFTLaw:
         assert got["fft"].stages == 3
         assert got["value"] == "3 stages, 12 butterflies"
         assert dp.ask_fft("derive decimation-in-frequency fft for N =") is None
+
+
+class TestTheRatePosteriorLaw:
+    """`BUILD_ORDER.md` #4, Phase 287: the rate-posterior program's law.
+
+    The gate, declared before it was measured (D13): the program's own four
+    declared posteriors answer through :func:`derivation_planner.plan_declared`
+    with its own normalising constant or formula, mode, grid peak and guard
+    flag (4 of 4, 0 wrong); its own refusal is the law's, in its own words;
+    four controls are refused at their own precondition; and the frame's
+    phrasing reaches the same law.
+    """
+
+    #: ``(k, n, constant, mode, peak, guard)`` from the program's own declared
+    #: cases; ``None`` k and n is the general Beta(k + 1, n - k + 1) density.
+    DERIVATIONS = (
+        (None, None, "(n + 1)!/(k!*(n - k)!)", "k/n", None, False),
+        (3, 20, "23940", "3/20", "1/5", True),
+        (1, 100, "10100", "1/100", "1/100", False),
+        (0, 10, "11", "0", "1/1000", False),
+    )
+
+    @staticmethod
+    def _text(k, n, grid=False):
+        if k is None:
+            premises = ["k=k errors", "n=n bits"]
+        else:
+            premises = [f"k={k} errors", f"n={n} bits"]
+        if grid:
+            premises.append("grid=1 -")
+        return "; ".join(premises) + " at what is the rate posterior?"
+
+    def test_the_programs_posteriors_answer_through_the_law(self):
+        for k, n, const, mode, peak, guard in self.DERIVATIONS:
+            got = dp.plan_declared(self._text(k, n, grid=peak is not None))
+            assert got["ok"], got
+            assert got["law"] == "rate posterior"
+            assert got["plan"] == list(dp.DECLARED_PLAN)
+            assert got["value"] == const
+            post = got["posterior"]
+            assert (post.constant, post.mode) == (const, mode)
+            if k is None:
+                assert post.k is None and post.n is None and post.grid is None
+            else:
+                assert (post.k, post.n, str(post.peak)) == (k, n, peak)
+                assert (post.peak == post.guard) == guard
+            if peak is not None:
+                assert "On the machine's grid" in got["answer"]
+
+    def test_the_programs_refusal_is_the_laws(self):
+        got = dp.plan_declared(self._text(5, 3))
+        assert not got["ok"]
+        assert got["precondition"] == "law"
+        assert got["witness"] == "INCONSISTENT"
+        assert "5 flips cannot be observed in 3 bits" in got["text"]
+
+    def test_a_count_that_is_not_whole_or_its_symbol_is_the_laws_refusal(self):
+        got = dp.plan_declared(
+            "k=3/2 errors; n=4 bits at what is the rate posterior?")
+        assert not got["ok"] and got["precondition"] == "law"
+        got = dp.plan_declared(
+            "k=3 errors; n=x bits at what is the rate posterior?")
+        assert not got["ok"] and got["precondition"] == "law"
+
+    def test_the_grid_flag_is_a_flag(self):
+        got = dp.plan_declared(
+            "k=3 errors; n=20 bits; grid=2 - at what is the rate posterior?")
+        assert not got["ok"] and got["precondition"] == "law"
+        assert "grid flag is 1 or 0" in got["text"]
+
+    def test_the_four_preconditions_are_checked_in_order(self):
+        question = " at what is the rate posterior?"
+        cases = (
+            ("n=20 bits", "law"),                    # no k
+            ("k=3 errors; n=hole bits", "data"),
+            ("k=3 errors; n=20 metres", "unit"),
+            ("k=? errors; n=20 bits", "unknowns"),
+        )
+        for premises, precondition in cases:
+            got = dp.plan_declared(premises + question)
+            assert not got["ok"], premises
+            assert got["precondition"] == precondition, premises
+
+    def test_the_frames_phrasing_is_read_here(self):
+        got = dp.ask_rate_posterior(
+            "derive rate posterior for k = 3 errors in n = 20 bits "
+            "on the machine's grid")
+        assert got["ok"], got
+        assert got["value"] == "23940"
+        assert str(got["posterior"].peak) == "1/5"
+        assert got["posterior"].peak == got["posterior"].guard
+        symbolic = dp.ask_rate_posterior(
+            "derive rate posterior for k errors in n bits")
+        assert symbolic["ok"], symbolic
+        assert symbolic["value"] == "(n + 1)!/(k!*(n - k)!)"
+        malformed = dp.ask_rate_posterior("derive rate posterior for k = 3")
+        assert malformed is not None and not malformed["ok"]
+        assert malformed["precondition"] == "declaration"
+        assert dp.ask_rate_posterior("what is the rate of a bit?") is None
 
 
 class TestTheMarks:

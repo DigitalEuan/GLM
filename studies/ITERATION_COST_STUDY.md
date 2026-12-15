@@ -9,7 +9,7 @@
 *Altered 10 December 2026 (the blast-radius rows carry the counts measured after
 the round's own test files: 287 units, 431 Lean files).*
 
-**Deciding figure.** Rebuilding both address books from nothing decodes <!--figure:rebuild-decodes-from-nothing-->24,270<!--/figure--> vectors and against the stored books decodes <!--figure:rebuild-decodes-now-->2,934<!--/figure-->; the planner's report is taken once per change instead of <!--figure:planner-reports-per-check-->5<!--/figure--> times per check.
+**Deciding figure.** Rebuilding both address books from nothing decodes <!--figure:rebuild-decodes-from-nothing-->24,270<!--/figure--> vectors and against the stored books decodes <!--figure:rebuild-decodes-now-->2,927<!--/figure-->; the planner's report is taken once per change instead of <!--figure:planner-reports-per-check-->5<!--/figure--> times per check.
 
 **Recomputed by.** `glm_universal.corpus.cost.cost_report`
 

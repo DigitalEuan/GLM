@@ -1,6 +1,57 @@
 # Whiteboard — the round in progress
 
-## No round in flight — the reach probe widens to 26 questions (15 December 2026, Phase 286)
+## No round in flight — the rate posterior reads through one law (15 December 2026, Phase 287)
+
+**The line.** Continue `BUILD_ORDER.md` #4 with the rate posterior, through the
+same one-reader pattern as the other laws, with its benchmark declared before
+measuring.
+
+**What was built.** `derive rate posterior for k = K errors in n = N bits [on
+the machine's grid]` -- the instruction of `runtime/derivation_two_frames`
+that still parsed its own text -- is now the typed planner's **rate posterior**
+law. The declaration is `k=3 errors; n=20 bits [; grid=1 -] at what is the rate
+posterior?`; the symbolic form declares `k=k errors; n=n bits`. The law
+(`_rate_posterior`) reads the program's own
+`reasoning.coding_theory.rate_posterior`, so the normalising constant, the
+mode, the monotonicity and, on the machine's grid, the exact grid posterior,
+peak and guard flag come from one definition (D21). The program's
+`INCONSISTENT` refusal is the law's; a count that is not a whole number or its
+own symbol and a grid flag other than 1 or 0 are refused in the law's words; a
+missing k or n, a hole, a wrong unit and an unknown count are refused at their
+own precondition. `ask_rate_posterior` reads the frame's phrasing and returns
+the program's `Posterior` record on `"posterior"`. `posterior_reading` parses
+nothing: it prints the law's answer, rebuilds its column-3 script from that
+record, and mutates the claimed constants as before. `SYMBOL_UNITS` gains
+`errors` and `bits`.
+
+**Declared before measuring (D13).** In `tests/test_derivation_planner.py`: the
+program's own four declared posteriors answer through `plan_declared` with its
+own normalising constant or formula, mode, grid peak and guard flag (4 of 4, 0
+wrong); its own refusal is the law's, in its own words; four controls are
+refused at their own precondition; and the frame's phrasing reaches the same
+law. In `tests/test_derivation_two.py`: every declared posterior reads through
+the law with the program's own constant or formula, mode, peak and guard flag,
+the frame's answer is exactly the law's, its script verifies and a mutated
+claim is rejected, a patched planner reader answers, and the program's
+`INCONSISTENT` refusal stays the frame's.
+
+**Seen.** `test_derivation_planner.py` and `test_derivation_two.py`: **130
+passed** (86 and 44 collected, 6 and 3 new). All four `POSTERIOR` cases answer
+both ways with 0 wrong; the frame's answer equals the law's for each;
+`other_marks` (Q6) holds **13 of 13** with the gate run. `derived` and reach do
+not move (7 of 11 derived; reach probe 25 of 26 on the question path), so by
+the metric this is a **cleanup round**. `FIGURES.md` is rewritten
+(`collected` 7866) and the 7 stale inline markers in 4 documents are
+refreshed, so `test_figures` holds. `tools dates` reads sound (2014 stamps,
+today 15 December 2026). No held check ran; generated document blocks were
+not refreshed because `corpus --refresh` is held.
+
+**Next.** The rate posterior was named the next step after Phase 286; the
+ledger's derived share still waits on measured results the rule re-derives.
+
+---
+
+## Stood — the reach probe widens to 26 questions (15 December 2026, Phase 286)
 
 **The line.** Widen the reach probe: add questions the six new laws of the typed
 planner answer to the declared set, declare the pass mark before running the

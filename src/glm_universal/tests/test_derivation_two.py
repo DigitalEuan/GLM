@@ -403,6 +403,60 @@ class TestTheFFTFrameReadsThroughTheLaw(unittest.TestCase):
         self.assertIn("not a power of two", rd.value)
 
 
+class TestTheRatePosteriorFrameReadsThroughTheLaw(unittest.TestCase):
+    """`BUILD_ORDER.md` #4, Phase 287: one reader for the rate-posterior frame.
+
+    Declared before the frame was rewired: every declared posterior of the
+    program reads through the typed planner's law with the program's own
+    normalising constant or formula, mode, grid peak and guard flag -- 4 of 4,
+    0 wrong; the frame's answer is exactly the law's, its script verifies and
+    its mutant is rejected; a patched planner reader is what answers, which
+    shows the frame has no reader of its own; and the program's `INCONSISTENT`
+    refusal stays the frame's.
+    """
+
+    def test_the_frames_answer_is_the_planners_answer(self):
+        from glm_universal.reasoning import derivation_planner as dp
+        for cid, q, const, mode, peak, guard in C.POSTERIOR:
+            got = dp.ask_rate_posterior(q)
+            self.assertTrue(got["ok"], cid)
+            post = got["posterior"]
+            self.assertEqual(post.constant, const, cid)
+            self.assertEqual(post.mode, mode, cid)
+            if peak is not None:
+                self.assertEqual(str(post.peak), peak, cid)
+                self.assertEqual(post.peak == post.guard, guard, cid)
+            rd = DF.read_operation(q)
+            self.assertTrue(rd.answered, cid)
+            self.assertEqual(rd.value, got["answer"], cid)
+            self.assertTrue(qf.run_gate(rd.script, 20)[0], cid)
+            mut = DF.mutated_operation(q)
+            self.assertFalse(qf.run_gate(mut.script, 20)[0], cid)
+
+    def test_the_frame_has_no_reader_of_its_own(self):
+        from unittest import mock
+        from glm_universal.reasoning import derivation_planner as dp
+        record = CT.rate_posterior(3, 20, True)
+
+        def fake(text):
+            return {"ok": True, "answer": "posterior density patched",
+                    "value": "0", "plan": [], "law": "rate posterior",
+                    "precondition": None, "witness": "",
+                    "posterior": record}
+
+        with mock.patch.object(dp, "ask_rate_posterior", fake):
+            rd = DF.read_operation(C.POSTERIOR[1][1])
+        self.assertTrue(rd.answered)
+        self.assertEqual(rd.value, "posterior density patched")
+
+    def test_the_programs_refusal_is_the_frames(self):
+        rd = DF.read_operation("derive rate posterior for k = 5 errors in "
+                               "n = 3 bits")
+        self.assertFalse(rd.answered)
+        self.assertEqual(rd.code, "INCONSISTENT")
+        self.assertIn("cannot be observed", rd.value)
+
+
 class TestReadings(unittest.TestCase):
 
     def test_scripts_verify_and_mutants_fail(self):
