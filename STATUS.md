@@ -17,6 +17,8 @@
 
 *Last altered 15 December 2026 (Phase 300: `BUILD_ORDER.md` item 5's tie-forward case is declared in `TIE_FORWARD_STUDY.md` §2 before the layer and carried in `reasoning/tie_forward_tasks.py`, `reasoning/tie_forward.py` and `tool tie-forward`. `Dialogue` now routes a set-valued referent after a tie to `describe-many`, `field-of-each` and `extremum-over-present`: all 24 declared dialogues in four groups of six hold, with 4 of 4 group marks, 0 confident wrong, 0 silent, and 0 of 18 new cases as declared with set operations off while the old 30 keep 5 of 5 marks; `test_tie_forward.py` reads 27 tests. The fresh review normalized the phrasing regexes, made the control count the old 30 cases, and added tests for `no-antecedent`, `mixed-scale`, `not-ordered` and a carried new refusal. No held check ran and no Lean verification is claimed).*
 
+*Last altered 15 December 2026 (Phase 301: the three open dialogue lines of §2.1 item 8 are taken in `DIALOGUE_REST_STUDY.md` §2 before code: the open-question window boundary and capture cost are verified on three declared `locate` ties over gaps 0..8 (the length 5 remains the declared requirement, equal to `OPEN_TIE_WINDOW`; 0 of 60 controls captured), an older open question can be named by order (`the first question`, `the older question`, `the newest question`) or topic (`the unit question`, `the question about unit`), and a true reply that is no option refuses `outside-head` with witness carriers outside the head and leaves the question, head and turn count unchanged on `Conversation` and `Discourse`/`--converse`. All 8 marks are met on the first take; the fresh review fixed `Discourse` evidence dispatch and refusal recording and gave witnesses their own field; `test_dialogue_rest.py` covers 14 tests, and no held check ran and no Lean verification is claimed).*
+
 *Last altered 15 December 2026 (Phase 298: the widened reach search and the exact surd equality are reviewed and committed; the review found and fixed two false refusals in the wide search -- a state that holds only `1` writes `2` in its first step, and `5/5 = 1` is one exact step -- and the surd parser now binds a power tighter than a leading minus, with `test_reach_program.py` at 22 tests and `test_exact_surd.py` at 13; the four `study4_*` packing scripts of `hiding_in_floats` are measured in `EXACT_COMPARE_STUDY.md` §8, where the exact simplex and the patch chain work and the relaxer and the homotopy do not reach their claims).*
 
 *Last altered 15 December 2026 (Phase 297: the elf reach search widens to a goal-directed search, pricing 196560 in 6 steps and 196883 in 8 (7 of 7 landmarks, R1-R8 hold, `test_reach_program.py` 20 tests); the supplied `Process-Based Exact Arithmetic` folder is measured in `EXACT_COMPARE_STUDY.md` §8 and its canonical multi-radical equality is carried as `reasoning/exact_surd.py` (`test_exact_surd.py` 11 tests); follow-up 2 finished the seven open school operation cases with 25 answered as supplied, 26 as read, 0 wrong, 12 of 12 marks).*
@@ -529,7 +531,7 @@ to end and repaired. What that left:
   `src/glm_universal/tests/README.md`, with no row marked lost; with the
   provisional wheels' three test files and the migration script's test, the suite had
   255 files at the repository check, and Phase 186 added five:
-  <!--figure:test-files-->344 test files<!--/figure-->.
+  <!--figure:test-files-->345 test files<!--/figure-->.
 * **The owner-run checks.** `scripts/rebuild_lean.sh` (the Lean build and
   axiom audit) and `scripts/check_repository.sh` (tests under pytest,
   evaluation, corpus check, Lean tree check), each writing its log to
@@ -947,16 +949,28 @@ that need deeper investigation and fixing/testing.
    [`EVIDENCE_IN_USE_STUDY.md`](studies/EVIDENCE_IN_USE_STUDY.md) §7.5,
    [`EVIDENCE_MODEL_STUDY.md`](studies/EVIDENCE_MODEL_STUDY.md) §7.5.
 
-8. **Dialogue, the rest** (left by Phases 167, 172 and 173). Since Phase 173
-   several questions stay open at once, a reply is read against the newest it
-   fits or the turn it names, and a question closes after five unrelated turns
-   (`STACKED_DIALOGUE_STUDY.md`). The window is a declared constant, not a
-   measured length; a reply that fits several open questions goes to the
-   newest by rule, and only a turn number can point at an older one (no
-   *the first question*, no topic). A word echo (`yes`, then `yes`) is still
-   read as a confirmation, inside the proved limit. A true reply that is no
-   option (the carrier meant outside the head) is refused `not-an-option`
-   without saying it is evidence the carrier is not in the head.
+8. **Dialogue, the rest** (left by Phases 167, 172, 173 and 301). Since
+   Phase 301 the open-question window boundary and capture cost are verified
+   on three declared `locate` ties over gaps 0..8: with the declared required
+   length 5, replies at gaps 0..5 are read and gaps 6..8 are expired; the
+   least candidate meeting the requirement is 5, equal to `OPEN_TIE_WINDOW`,
+   with 0 of 60 controls captured. The length 5 is still the declared
+   requirement of Phase 173, not learned from human dialogues. An older
+   open question can be named by order (`the first question`, `the second
+   question`, `the older question`, `the newest question`, `the last
+   question`) or by topic (`the unit question`, `the question about unit`,
+   `the acoustic absorption question`), beside the unchanged `turn N` form;
+   ambiguous topics refuse `ambiguous-antecedent` and unmatched names refuse
+   `no-antecedent`. A true reply that is no option of the open question now
+   refuses `outside-head` with witness carriers outside the head, says it is
+   evidence the carrier meant lies outside the head when true, and leaves the
+   question, head and turn count unchanged on `Conversation` and
+   `Discourse`/`--converse`. A word echo (`yes`, then `yes`) is still read as
+   a confirmation, inside the proved limit. The window boundary is verified
+   on the declared ties, not a corpus of human dialogues; the next useful
+   step is wider, measured natural-language composition with a clear refusal
+   when it cannot derive an answer.
+   [`DIALOGUE_REST_STUDY.md`](studies/DIALOGUE_REST_STUDY.md) §7,
    [`STACKED_DIALOGUE_STUDY.md`](studies/STACKED_DIALOGUE_STUDY.md) §7.3,
    [`RESUMED_DIALOGUE_STUDY.md`](studies/RESUMED_DIALOGUE_STUDY.md) §7.4,
    [`ADVERSARIAL_DIALOGUE_STUDY.md`](studies/ADVERSARIAL_DIALOGUE_STUDY.md) §7.4.

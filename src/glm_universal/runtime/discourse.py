@@ -46,6 +46,11 @@ change one.  *why?* re-reads the record and computes nothing.  Nothing here
 parses English beyond the declared phrasings.
 
 The machine-checked half is ``RequestProject/GLM/DiscourseState.lean``.
+
+*Last altered 15 December 2026 (Phase 301: an ``outside-head`` evidence
+refusal is checked before a whole-query ask and leaves the conversation
+unchanged, as on :class:`Conversation`; declared in
+``DIALOGUE_REST_STUDY.md`` §2).*
 """
 
 from __future__ import annotations
@@ -55,7 +60,8 @@ from dataclasses import dataclass
 from typing import Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
 from .conversation import (Binding, Conversation, FollowUpError, Mention,
-                           PRONOUNS, REFUSAL_REASONS as _BASE_REASONS,
+                           OUTSIDE_REASON, PRONOUNS,
+                           REFUSAL_REASONS as _BASE_REASONS,
                            SHAPES as _BASE_SHAPES, Turn)
 
 __all__ = [
@@ -160,9 +166,17 @@ class Discourse(Conversation):
             return False
 
     def ask(self, text: str):
-        """Answer one turn.  A refusal is recorded as a turn and re-raised."""
+        """Answer one turn.  A refusal is recorded as a turn and re-raised.
+
+        An outside-head evidence refusal is the one exception: it leaves the
+        conversation unchanged, as it does on :class:`Conversation`, so the
+        open question is not aged by the refused reply (Phase 301).
+        """
         shape = self.shape_of(text)
         if shape is None:
+            error = self._outside_error(text)
+            if error is not None:
+                raise error
             solution = self._ask_one(text)
             self._record(text, text, solution, None)
             return solution
@@ -184,7 +198,8 @@ class Discourse(Conversation):
                 return solution
             binding = self.resolve(text)
         except FollowUpError as error:
-            self._record_refusal(text, error)
+            if error.reason != OUTSIDE_REASON:
+                self._record_refusal(text, error)
             raise
         if isinstance(binding, ColumnBinding):
             solution = self._column(text, binding)

@@ -1,0 +1,701 @@
+{
+ "E1": {
+  "asked": 4,
+  "passed": 4,
+  "rows": [
+   {
+    "id": "E1",
+    "kind": "outside",
+    "message": "'Pa' is no option of the open question of turn 0 (What is its unit?): no member of its head gives that answer. If the reply is true, the carrier meant is not in the head, so this is evidence it lies outside the head. Carriers outside the head that answer it: physics:blood_pressure, physics:bulk_modulus, physics:dynamic_pressure, physics:elastic_modulus, physics:fatigue_limit, physics:fracture_stress, ... (24 in all). The question stays open; no member is chosen.",
+    "ok": true,
+    "reason": "outside-head",
+    "text": "Pa",
+    "witnesses": [
+     "physics:blood_pressure",
+     "physics:bulk_modulus",
+     "physics:dynamic_pressure",
+     "physics:elastic_modulus",
+     "physics:fatigue_limit",
+     "physics:fracture_stress",
+     "physics:fugacity",
+     "physics:hardness",
+     "physics:magnetic_pressure",
+     "physics:osmotic_pressure",
+     "physics:partial_pressure",
+     "physics:pressure",
+     "physics:radiation_pressure",
+     "physics:saturation_vapor_pressure",
+     "physics:shear_modulus",
+     "physics:shear_stress",
+     "physics:sound_pressure",
+     "physics:stress",
+     "physics:stress_energy_tensor",
+     "physics:vapour_pressure",
+     "physics:wall_shear_stress",
+     "physics:wind_stress",
+     "physics:yield_stress",
+     "physics:youngs_modulus"
+    ]
+   },
+   {
+    "id": "E2",
+    "kind": "outside",
+    "message": "'m/s' is no option of the open question of turn 0 (What is its unit?): no member of its head gives that answer. If the reply is true, the carrier meant is not in the head, so this is evidence it lies outside the head. Carriers outside the head that answer it: physics:alfven_speed, physics:corrosion_rate, physics:darcy_flux, physics:erosion_rate, physics:escape_velocity, physics:four_velocity, ... (24 in all). The question stays open; no member is chosen.",
+    "ok": true,
+    "reason": "outside-head",
+    "text": "m/s",
+    "witnesses": [
+     "physics:alfven_speed",
+     "physics:corrosion_rate",
+     "physics:darcy_flux",
+     "physics:erosion_rate",
+     "physics:escape_velocity",
+     "physics:four_velocity",
+     "physics:friction_velocity",
+     "physics:group_velocity",
+     "physics:hydraulic_conductivity",
+     "physics:ion_sound_speed",
+     "physics:mass_transfer_coefficient",
+     "physics:nerve_conduction_speed",
+     "physics:particle_velocity",
+     "physics:phase_velocity",
+     "physics:precipitation_rate",
+     "physics:s_wave_velocity",
+     "physics:seepage_velocity",
+     "physics:seismic_velocity",
+     "physics:sound_speed",
+     "physics:speed",
+     "physics:speed_of_light",
+     "physics:velocity",
+     "physics:volumetric_flux",
+     "physics:wind_speed"
+    ]
+   },
+   {
+    "id": "E3",
+    "kind": "outside",
+    "message": "'Pa' is no option of the open question of turn 0 (What is its unit?): no member of its head gives that answer. If the reply is true, the carrier meant is not in the head, so this is evidence it lies outside the head. Carriers outside the head that answer it: physics:blood_pressure, physics:bulk_modulus, physics:dynamic_pressure, physics:elastic_modulus, physics:fatigue_limit, physics:fracture_stress, ... (24 in all). The question stays open; no member is chosen.",
+    "ok": true,
+    "reason": "outside-head",
+    "text": "the unit question: Pa",
+    "witnesses": [
+     "physics:blood_pressure",
+     "physics:bulk_modulus",
+     "physics:dynamic_pressure",
+     "physics:elastic_modulus",
+     "physics:fatigue_limit",
+     "physics:fracture_stress",
+     "physics:fugacity",
+     "physics:hardness",
+     "physics:magnetic_pressure",
+     "physics:osmotic_pressure",
+     "physics:partial_pressure",
+     "physics:pressure",
+     "physics:radiation_pressure",
+     "physics:saturation_vapor_pressure",
+     "physics:shear_modulus",
+     "physics:shear_stress",
+     "physics:sound_pressure",
+     "physics:stress",
+     "physics:stress_energy_tensor",
+     "physics:vapour_pressure",
+     "physics:wall_shear_stress",
+     "physics:wind_stress",
+     "physics:yield_stress",
+     "physics:youngs_modulus"
+    ]
+   },
+   {
+    "id": "E4",
+    "kind": "outside",
+    "message": "'Pa' is no option of the open question of turn 1 (What is its unit?): no member of its head gives that answer. If the reply is true, the carrier meant is not in the head, so this is evidence it lies outside the head. Carriers outside the head that answer it: physics:blood_pressure, physics:bulk_modulus, physics:dynamic_pressure, physics:elastic_modulus, physics:fatigue_limit, physics:fracture_stress, ... (24 in all). The question stays open; no member is chosen.",
+    "ok": true,
+    "reason": "outside-head",
+    "text": "Pa",
+    "witnesses": [
+     "physics:blood_pressure",
+     "physics:bulk_modulus",
+     "physics:dynamic_pressure",
+     "physics:elastic_modulus",
+     "physics:fatigue_limit",
+     "physics:fracture_stress",
+     "physics:fugacity",
+     "physics:hardness",
+     "physics:magnetic_pressure",
+     "physics:osmotic_pressure",
+     "physics:partial_pressure",
+     "physics:pressure",
+     "physics:radiation_pressure",
+     "physics:saturation_vapor_pressure",
+     "physics:shear_modulus",
+     "physics:shear_stress",
+     "physics:sound_pressure",
+     "physics:stress",
+     "physics:stress_energy_tensor",
+     "physics:vapour_pressure",
+     "physics:wall_shear_stress",
+     "physics:wind_stress",
+     "physics:yield_stress",
+     "physics:youngs_modulus"
+    ]
+   }
+  ]
+ },
+ "E2": {
+  "asked": 5,
+  "none": [
+   {
+    "evidence": null,
+    "id": "E7",
+    "kind": "none",
+    "ok": true,
+    "shape": null,
+    "text": "yes or no"
+   },
+   {
+    "evidence": null,
+    "id": "E8",
+    "kind": "none",
+    "ok": true,
+    "shape": null,
+    "text": "maybe"
+   },
+   {
+    "evidence": null,
+    "id": "E9",
+    "kind": "none",
+    "ok": true,
+    "shape": null,
+    "text": "field atomic_weight_u of carbon"
+   }
+  ],
+  "passed": 5,
+  "reply": [
+   {
+    "id": "E5",
+    "kind": "reply",
+    "ok": true,
+    "text": "dB",
+    "token": "dB",
+    "turn": 0
+   },
+   {
+    "id": "E6",
+    "kind": "reply",
+    "ok": true,
+    "text": "1",
+    "token": "1",
+    "turn": 0
+   }
+  ]
+ },
+ "E3": {
+  "asked": 7,
+  "checks": {
+   "control_reply": true,
+   "evidence": true,
+   "named_first": true,
+   "named_topic": true,
+   "only_newest": true,
+   "outside_plain": true,
+   "turn_number": true
+  },
+  "passed": 7
+ },
+ "N1": {
+  "asked": 12,
+  "passed": 12,
+  "rows": [
+   {
+    "id": "N1",
+    "ok": true,
+    "rewritten": "locate physics:albedo given word:absorbed is no",
+    "text": "the first question: no",
+    "token": "no",
+    "turn": 0
+   },
+   {
+    "id": "N2",
+    "ok": true,
+    "rewritten": "locate physics:albedo given word:absorbed is no",
+    "text": "the first question: no",
+    "token": "no",
+    "turn": 0
+   },
+   {
+    "id": "N3",
+    "ok": true,
+    "rewritten": "locate physics:acoustic_absorption given attr:unit is dB",
+    "text": "the second question: dB",
+    "token": "dB",
+    "turn": 1
+   },
+   {
+    "id": "N4",
+    "ok": true,
+    "rewritten": "locate physics:albedo given word:absorbed is no",
+    "text": "the older question: no",
+    "token": "no",
+    "turn": 0
+   },
+   {
+    "id": "N5",
+    "ok": true,
+    "rewritten": "locate physics:acoustic_absorption given attr:unit is dB",
+    "text": "the newest question: dB",
+    "token": "dB",
+    "turn": 1
+   },
+   {
+    "id": "N6",
+    "ok": true,
+    "rewritten": "locate physics:acoustic_absorption given attr:unit is dB",
+    "text": "the last question: dB",
+    "token": "dB",
+    "turn": 1
+   },
+   {
+    "id": "N7",
+    "ok": true,
+    "rewritten": "locate physics:albedo given word:absorbed is no",
+    "text": "the absorbed question: no",
+    "token": "no",
+    "turn": 0
+   },
+   {
+    "id": "N8",
+    "ok": true,
+    "rewritten": "locate physics:acoustic_absorption given attr:unit is dB",
+    "text": "the unit question: dB",
+    "token": "dB",
+    "turn": 1
+   },
+   {
+    "id": "N9",
+    "ok": true,
+    "rewritten": "locate physics:acoustic_absorption given attr:unit is dB",
+    "text": "the acoustic absorption question: dB",
+    "token": "dB",
+    "turn": 1
+   },
+   {
+    "id": "N10",
+    "ok": true,
+    "rewritten": "locate physics:acoustic_absorption given attr:unit is dB",
+    "text": "the question about unit: dB",
+    "token": "dB",
+    "turn": 0
+   },
+   {
+    "id": "N11",
+    "ok": true,
+    "rewritten": "locate physics:albedo given word:absorbed is no",
+    "text": "turn 0: no",
+    "token": "no",
+    "turn": 0
+   },
+   {
+    "id": "N12",
+    "ok": true,
+    "rewritten": "locate physics:albedo given word:absorbed is no",
+    "text": "the newest question: no",
+    "token": "no",
+    "turn": 2
+   }
+  ]
+ },
+ "N2": {
+  "asked": 3,
+  "passed": 3,
+  "rows": [
+   {
+    "expected": "ambiguous-antecedent",
+    "id": "R1",
+    "message": "'the absorbed question: no': the topic 'absorbed' matches 2 open questions (turns 0, 2); the conversation does not say which is meant",
+    "ok": true,
+    "reason": "ambiguous-antecedent",
+    "text": "the absorbed question: no"
+   },
+   {
+    "expected": "no-antecedent",
+    "id": "R2",
+    "message": "'the pressure question: no': no open question matches the topic 'pressure'",
+    "ok": true,
+    "reason": "no-antecedent",
+    "text": "the pressure question: no"
+   },
+   {
+    "expected": "no-antecedent",
+    "id": "R3",
+    "message": "'the third question: no': no open question is named 'third'; there are 2 open",
+    "ok": true,
+    "reason": "no-antecedent",
+    "text": "the third question: no"
+   }
+  ],
+  "turn5_not_reply": true,
+  "turn_control": true
+ },
+ "P": {
+  "outside_live": 0,
+  "runs": 213,
+  "values_outside": 0
+ },
+ "W1": {
+  "past": 9,
+  "past_unread": 9,
+  "required": 18,
+  "required_read": 18,
+  "runs": [
+   {
+    "bound": 0,
+    "expired": [],
+    "gap": 0,
+    "id": "D1",
+    "opened": true,
+    "outside": 0,
+    "read": true,
+    "window": 5
+   },
+   {
+    "bound": 0,
+    "expired": [],
+    "gap": 1,
+    "id": "D1",
+    "opened": true,
+    "outside": 0,
+    "read": true,
+    "window": 5
+   },
+   {
+    "bound": 0,
+    "expired": [],
+    "gap": 2,
+    "id": "D1",
+    "opened": true,
+    "outside": 0,
+    "read": true,
+    "window": 5
+   },
+   {
+    "bound": 0,
+    "expired": [],
+    "gap": 3,
+    "id": "D1",
+    "opened": true,
+    "outside": 0,
+    "read": true,
+    "window": 5
+   },
+   {
+    "bound": 0,
+    "expired": [],
+    "gap": 4,
+    "id": "D1",
+    "opened": true,
+    "outside": 0,
+    "read": true,
+    "window": 5
+   },
+   {
+    "bound": 0,
+    "expired": [],
+    "gap": 5,
+    "id": "D1",
+    "opened": true,
+    "outside": 0,
+    "read": true,
+    "window": 5
+   },
+   {
+    "bound": null,
+    "expired": [
+     0
+    ],
+    "gap": 6,
+    "id": "D1",
+    "opened": true,
+    "outside": 0,
+    "read": false,
+    "window": 5
+   },
+   {
+    "bound": null,
+    "expired": [
+     0
+    ],
+    "gap": 7,
+    "id": "D1",
+    "opened": true,
+    "outside": 0,
+    "read": false,
+    "window": 5
+   },
+   {
+    "bound": null,
+    "expired": [
+     0
+    ],
+    "gap": 8,
+    "id": "D1",
+    "opened": true,
+    "outside": 0,
+    "read": false,
+    "window": 5
+   },
+   {
+    "bound": 0,
+    "expired": [],
+    "gap": 0,
+    "id": "D2",
+    "opened": true,
+    "outside": 0,
+    "read": true,
+    "window": 5
+   },
+   {
+    "bound": 0,
+    "expired": [],
+    "gap": 1,
+    "id": "D2",
+    "opened": true,
+    "outside": 0,
+    "read": true,
+    "window": 5
+   },
+   {
+    "bound": 0,
+    "expired": [],
+    "gap": 2,
+    "id": "D2",
+    "opened": true,
+    "outside": 0,
+    "read": true,
+    "window": 5
+   },
+   {
+    "bound": 0,
+    "expired": [],
+    "gap": 3,
+    "id": "D2",
+    "opened": true,
+    "outside": 0,
+    "read": true,
+    "window": 5
+   },
+   {
+    "bound": 0,
+    "expired": [],
+    "gap": 4,
+    "id": "D2",
+    "opened": true,
+    "outside": 0,
+    "read": true,
+    "window": 5
+   },
+   {
+    "bound": 0,
+    "expired": [],
+    "gap": 5,
+    "id": "D2",
+    "opened": true,
+    "outside": 0,
+    "read": true,
+    "window": 5
+   },
+   {
+    "bound": null,
+    "expired": [
+     0
+    ],
+    "gap": 6,
+    "id": "D2",
+    "opened": true,
+    "outside": 0,
+    "read": false,
+    "window": 5
+   },
+   {
+    "bound": null,
+    "expired": [
+     0
+    ],
+    "gap": 7,
+    "id": "D2",
+    "opened": true,
+    "outside": 0,
+    "read": false,
+    "window": 5
+   },
+   {
+    "bound": null,
+    "expired": [
+     0
+    ],
+    "gap": 8,
+    "id": "D2",
+    "opened": true,
+    "outside": 0,
+    "read": false,
+    "window": 5
+   },
+   {
+    "bound": 0,
+    "expired": [],
+    "gap": 0,
+    "id": "D3",
+    "opened": true,
+    "outside": 0,
+    "read": true,
+    "window": 5
+   },
+   {
+    "bound": 0,
+    "expired": [],
+    "gap": 1,
+    "id": "D3",
+    "opened": true,
+    "outside": 0,
+    "read": true,
+    "window": 5
+   },
+   {
+    "bound": 0,
+    "expired": [],
+    "gap": 2,
+    "id": "D3",
+    "opened": true,
+    "outside": 0,
+    "read": true,
+    "window": 5
+   },
+   {
+    "bound": 0,
+    "expired": [],
+    "gap": 3,
+    "id": "D3",
+    "opened": true,
+    "outside": 0,
+    "read": true,
+    "window": 5
+   },
+   {
+    "bound": 0,
+    "expired": [],
+    "gap": 4,
+    "id": "D3",
+    "opened": true,
+    "outside": 0,
+    "read": true,
+    "window": 5
+   },
+   {
+    "bound": 0,
+    "expired": [],
+    "gap": 5,
+    "id": "D3",
+    "opened": true,
+    "outside": 0,
+    "read": true,
+    "window": 5
+   },
+   {
+    "bound": null,
+    "expired": [
+     0
+    ],
+    "gap": 6,
+    "id": "D3",
+    "opened": true,
+    "outside": 0,
+    "read": false,
+    "window": 5
+   },
+   {
+    "bound": null,
+    "expired": [
+     0
+    ],
+    "gap": 7,
+    "id": "D3",
+    "opened": true,
+    "outside": 0,
+    "read": false,
+    "window": 5
+   },
+   {
+    "bound": null,
+    "expired": [
+     0
+    ],
+    "gap": 8,
+    "id": "D3",
+    "opened": true,
+    "outside": 0,
+    "read": false,
+    "window": 5
+   }
+  ]
+ },
+ "W2": {
+  "by_window": {
+   "0": {
+    "asked": 18,
+    "read": 3
+   },
+   "1": {
+    "asked": 18,
+    "read": 6
+   },
+   "2": {
+    "asked": 18,
+    "read": 9
+   },
+   "3": {
+    "asked": 18,
+    "read": 12
+   },
+   "4": {
+    "asked": 18,
+    "read": 15
+   },
+   "5": {
+    "asked": 18,
+    "read": 18
+   },
+   "6": {
+    "asked": 18,
+    "read": 18
+   },
+   "7": {
+    "asked": 18,
+    "read": 18
+   },
+   "8": {
+    "asked": 18,
+    "read": 18
+   }
+  },
+  "controls_captured": [],
+  "controls_checked": 60,
+  "declared": 5,
+  "least": 5
+ },
+ "declared": 8,
+ "gaps": 9,
+ "marks": {
+  "E1": true,
+  "E2": true,
+  "E3": true,
+  "N1": true,
+  "N2": true,
+  "P": true,
+  "W1": true,
+  "W2": true
+ },
+ "met": 8,
+ "source_digest": "19752e933388aab127695eda1503844d7203f009e32d184f7fccef3bd1a88378",
+ "taken": 8,
+ "ties": 3,
+ "window": 5
+}

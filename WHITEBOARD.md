@@ -1,5 +1,58 @@
 # Whiteboard — the round in progress
 
+## No round in flight — dialogue rest: measured window, named open questions, outside-head evidence (15 December 2026, Phase 301)
+
+**The line.** Take `WORK.yaml` row `dialogue-rest` (`STATUS.md` §2.1 item 8):
+measure the open-question window, let an older open question be named beyond
+its turn number, and read a true reply that is no option as evidence. Declare
+the dialogues and marks before code.
+
+**Declared before code.** `studies/DIALOGUE_REST_STUDY.md` §2 and
+`reasoning/dialogue_rest_tasks.py` were written first: three `locate` ties
+over gaps 0..8 for the window, named order and topic dialogues, outside-head
+reply dialogues, and eight marks W1, W2, N1, N2, E1, E2, E3, P.
+
+**What was built.** `runtime/conversation.py` accepts named open questions
+beside `turn N`: `the first question`, `the second question`, `the older
+question`, `the newest question`, `the last question`, and topics through
+`the <topic> question` or `the question about <topic>`, with
+`ambiguous-antecedent` and `no-antecedent` refusals. `timed_question` carries
+`bare_reply` and `outside_witness`; a token that is no option of the open
+question but answers it for a carrier outside the head refuses
+`outside-head`, names the witness carriers, and leaves the question, head and
+turn count unchanged. `reasoning/dialogue_rest.py` measures the marks and
+stores the current measurement.
+
+**Seen.** `dialogue_rest_report()` reads 8 of 8 marks on the first take:
+18 of 18 required replies at gaps 0..5 read and bound to turn 0, 9 of 9 at
+gaps 6..8 unread and expired; least candidate window meeting the declared
+required length is 5, equal to `OPEN_TIE_WINDOW`, 0 of 60 controls captured;
+12 of 12 named dialogues bound, 3 of 3 named refusals by their reason, 4 of 4
+outside-head replies refused with witnesses outside the head, 5 of 5
+option/control readings held, 7 of 7 stack-off controls held; 0 members
+outside the head live or selected over all measured groups.
+`test_dialogue_rest.py` reads 14 tests, all passing.
+
+**Reviewed with fresh eyes.** The window claim now says the boundary and cost
+are verified while the length 5 remains the declared requirement. `Discourse`
+(the `--converse` surface) now checks outside-head evidence before a
+whole-query ask and records no turn for `outside-head`, so plain `Pa` is
+refused and repeated evidence replies do not age an open question.
+`FollowUpError` carries witnesses in their own field, P is counted over window,
+named-question and evidence groups, and tests cover the older-question plain
+reply, `the third question`, `to the ...` forms, `Discourse` and `--converse`.
+
+**Not run.** No held check ran: no `corpus --check`, `--refresh`, `--write` or
+`--remeasure`, no cache census, no pinned take, no sign-off gate. Lean is not
+installed here, so no Lean verification is claimed.
+
+**Next.** The next task is wider, measured natural-language composition with a
+clear refusal when it cannot derive an answer, including harvesting
+deterministic definitions already in this repository. `ubp_system_kb` stays
+left out.
+
+*Last altered 15 December 2026 (Phase 301).*
+
 ## No round in flight — tie-forward composition: describe-many, field-of-each and extremum-over-present (15 December 2026, Phase 300)
 
 **The line.** Start `BUILD_ORDER.md` item 5: tie-forward composition. Declare

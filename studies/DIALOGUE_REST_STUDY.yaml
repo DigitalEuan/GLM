@@ -1,0 +1,118 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 15 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: 8 of 8 marks on the first take; 18 of 18 truthful replies at gaps 0..5 read and bound
+  to turn 0 and 9 of 9 at gaps 6..8 unread and expired; the least candidate window over 0..8 meeting the
+  declared required length is 5 with 0 of 60 controls captured; 12 of 12 named dialogues bound as declared,
+  3 of 3 named refusals by their declared reason, 4 of 4 outside-head replies refused with witnesses outside
+  the head, 5 of 5 option and control readings unchanged, 7 of 7 stack-off controls held; 0 members live
+  or selected outside the head over all measured groups.
+directives: []
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - reasoning/dialogue_rest.py
+  - reasoning/dialogue_rest_tasks.py
+  - reasoning/timed_question.py
+  - runtime/conversation.py
+  lean:
+  - NearestQuestion
+  - ResumedDialogue
+  - StackedDialogue
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: DIALOGUE_REST_STUDY.md
+  test:
+  - test_dialogue_rest.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: DIALOGUE_REST_STUDY
+junctions: []
+last_altered: 15 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - W1
+  - W2
+  - N1
+  - N2
+  - E1
+  - E2
+  - E3
+  - P
+  met:
+  - W1
+  - W2
+  - N1
+  - N2
+  - E1
+  - E2
+  - E3
+  - P
+  missed: []
+perturbations: []
+phase: 301
+predecessors:
+- STACKED_DIALOGUE_STUDY
+question: Can the conversation measure when an open question's window closes, let a person name an older
+  open question by order or topic without a turn number, and read a true reply that is no option of its
+  question as evidence that the carrier meant lies outside the head, without moving a head member or taking
+  a whole query for a reply?
+recomputed_by: '`glm_universal.reasoning.dialogue_rest.dialogue_rest_report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 0-what-this-document-is
+  heading: 0. What this document is
+- anchor: 1-what-is-proved
+  heading: 1. What is proved
+- anchor: 2-the-mechanism-declared-before-code
+  heading: 2. The mechanism (declared before code)
+- anchor: 3-what-is-measured
+  heading: 3. What is measured
+- anchor: 4-faculties
+  heading: 4. Faculties
+- anchor: 5-the-marks
+  heading: 5. The marks
+- anchor: 6-what-is-not-claimed
+  heading: 6. What is not claimed
+- anchor: 7-what-came-out
+  heading: 7. What came out
+- anchor: in-one-paragraph
+  heading: In one paragraph
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: Dialogue, the rest — the window boundary, named open questions, and a reply outside the head
+verdict: 'Yes for the boundary, names and evidence. The window boundary is measured on the declared schedule:
+  with the required length 5, replies at gaps 0..5 are read and gaps 6..8 are expired; the least candidate
+  window meeting the declared requirement is 5, equal to `OPEN_TIE_WINDOW`, and 0 of 60 control texts
+  is taken for a reply or evidence. The length 5 remains the declared requirement from Phase 173, not
+  learned from human dialogues. An older open question can be named by order (`the first question`, `the
+  second question`, `the older question`, `the newest question`, `the last question`) or by topic (`the
+  unit question`, `the question about unit`, `the acoustic absorption question`), and ambiguous or unmatched
+  names refuse by name without binding a wrong turn. A true reply that is no option of the open question
+  refuses `outside-head`, names witness carriers outside the head, states that if the reply is true the
+  carrier meant lies outside the head, and leaves the question, head and turn count unchanged on both
+  `Conversation` and `Discourse` (the `--converse` surface). The Phase 172 reading is kept with `OPEN_TIE_STACK`
+  off, and no member outside a head is ever live or selected.'
+wobble_deps: []
