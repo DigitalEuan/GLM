@@ -6,7 +6,14 @@ Read [`AIM.md`](AIM.md) first (the why); this is the what-and-where. Each item n
 Items are ordered by **leverage on the aim**, not by size: a cheap derivation that composes
 existing facts outranks a large new register. Companion to directive D24.*
 
-**Created 14 December 2026. Last altered 15 December 2026** (Phase 294:
+**Created 14 December 2026. Last altered 15 December 2026** (Phase 295: two
+already-measured results of item #4 -- the dynamics template's
+gradient-descent multiplier at eta = 2/5 and a = 3 (-1/5) and the
+layer-escalation instrument's squared Griess distance of energy from torque
+(3/8) -- now carry registered derivations in `reasoning.derive_rule.DECLARED`,
+with fresh-interpreter scripts and tests, and ledger rows added only after
+`verify` returned `derived`; the rule reads 11 of 11 and the ledger reads 10 of
+14 derived (71.42%). Before that, Phase 294:
 item #4 gains its last two build steps -- Lean-checked derivation
 certificates in `src/lean/RequestProject/GLM/Derivation/` for the squared
 distance law and the layer-escalation instrument (2 files, 10 theorems,
@@ -297,6 +304,22 @@ derives. Extend the exact-arithmetic `dynamics` cases into reusable templates.
 
 **Gate.** Each new derivation class passes its own pre-registered benchmark (≥90% exact,
 0 confident-wrong); each Lean-backed derive builds clean, 0 `sorry`.
+
+**Where it stands (15 December 2026, Phase 295).** Two already-measured
+results now carry registered derivations in `reasoning.derive_rule.DECLARED`,
+each with a fresh-interpreter script and a test: `gd-multiplier-2-5-3`, the
+gradient-descent template's multiplier `1 - eta*a = -1/5` at eta = 2/5 and
+a = 3 (so its declared case `gd-convergent` is convergent), and
+`layer-energy-torque-3-8`, the squared Griess distance of energy from torque,
+`(1 + 1 + 1)/8 = 3/8`, which the layer-escalation instrument separates first
+at the substrate layer with dimension, tensor_rank and nominal_kind carrying
+the difference.  `derive_rule.verify` returned `derived` for both before
+either entered `blockers.faculty_ledger`; the rule reads **11 of 11** and the
+ledger reads **table 1, addressed 3, derived 10**, a share of
+**10/14 = 71.42%** (it was 8/12 = 66.66%).  Reach is unchanged on the declared
+27-question probe, so the round moves `derive` and is not a cleanup round.
+No held check ran; generated document blocks were not refreshed because
+`corpus --refresh` is held.
 
 **Where it stands (15 December 2026, Phase 294).** The last two build steps are
 taken. The **Lean-checked derivation certificates** for substrate-touching
@@ -811,6 +834,13 @@ classify-a-claim report is queryable.
    audited (10 theorems, static check OK; owner build deferred), and
    `reasoning/dynamics_templates` declares five templates with the query kind
    reading through them (10 of 10 declared cases exact, 0 wrong, bar 9).
+8. **Register two derivations for already-measured results.** Start follow-up
+   1: add fresh-interpreter records for a dynamics template result and a
+   layer-escalation result to `derive_rule.DECLARED`, with tests, and add
+   ledger rows only where `verify` returns `derived`. **Done, Phase 295:**
+   `gd-multiplier-2-5-3` re-derives -1/5 and `layer-energy-torque-3-8`
+   re-derives 3/8; the rule reads 11 of 11 and the ledger reads 10 of 14
+   derived (71.42%).
 
 **Left out for the time being:** `ubp_system_kb` is not a task in this list
 until the owner says so.

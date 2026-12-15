@@ -13,6 +13,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 15 December 2026 (Phase 295): the row for `test_derive_rule.py` counts 12 tests -- two records for already-measured results, the dynamics template's gradient-descent multiplier (`gd-multiplier-2-5-3`) and the layer-escalation instrument's squared distance for energy against torque (`layer-energy-torque-3-8`), each re-derived in a fresh interpreter and added to the ledger only after `derive_rule.verify` returns `derived`, so the rule reads 11 of 11 and the ledger reads 10 of 14 derived (71.42%).*
+
 *Last altered 15 December 2026 (Phase 294, `BUILD_ORDER.md` #4): the rows for `test_derivation_certificates.py` (9 tests) and `test_dynamics_templates.py` (13 tests) are added -- the Lean derivation certificates register and the reusable exact dynamics templates, with both benchmarks declared before measuring and the Lean build named as owner-deferred.*
 
 *Last altered 15 December 2026 (Phase 293, `BUILD_ORDER.md` #4): the rows for `test_derivation_planner.py` and `test_derivation_two.py` count 95 and 51 tests (from 91 and 47) and a new row for `test_layer_escalation.py` counts 13 -- the `prove information inequality` program of `runtime/derivation_two_frames` is the planner's information-inequality law (all 16 declared inequalities exact, 0 wrong; its `UNREADABLE` and `TOO_MANY_VARIABLES` refusals; four controls at their own precondition; the frame reads through `ask_information_inequality` with the beyond-Shannon and five-variable fallbacks kept), and `reasoning/layer_escalation` is the layer-escalation instrument (`tool layer escalation`, 10 declared cases, 0 wrong, bar 9, exact facet attribution by `GLM.Facets.pythagoras`).*
@@ -417,7 +419,7 @@ if this README drifts from them.
 | `test_derivation_tasks.py` | 12 | Tests for the 30 pre-registered derivation tasks (roadmap P3) | — |
 | `test_derive_dashboard.py` | 12 | Tests for `reasoning.derive_dashboard` -- the aim's instrument | — |
 | `test_derive_facade.py` | 11 | Tests for `reasoning.derive_facade` -- one derive door, folded through the | — |
-| `test_derive_rule.py` | 10 | Tests for `reasoning.derive_rule` -- a derive counts only when a fresh | — |
+| `test_derive_rule.py` | 12 | Tests for `reasoning.derive_rule` -- a derive counts only when a fresh | — |
 | `test_derive_tasks.py` | 8 | Tests for `reasoning.derive_tasks` -- the planner's thirty tasks under the | — |
 | `test_formula_wheel_ranking.py` | 10 | Tests for the formula-wheel instrument check and the rank instrument | — |
 | `test_friction_four.py` | 11 | The fourth friction line: the address sample and the attractor census | — |

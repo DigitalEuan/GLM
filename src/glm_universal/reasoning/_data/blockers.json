@@ -46,7 +46,7 @@
  "claim": "what is demonstrated here is coverage and mechanism, not reasoning: the probe measures how much open natural language the system takes at all, the ledger says which of table lookup, geometric addressing and derivation each measured result actually is, and the blockers name what stands between the two.",
  "figures": {
   "escalation.refused": 101,
-  "faculty.derived_count": 8,
+  "faculty.derived_count": 10,
   "lexicon.coverage": "59/94",
   "lexicon.coverage_with_forms": "71/94",
   "lexicon.out_of_lexicon": 35,
@@ -134,6 +134,18 @@
    "measured_in": "glm_universal.reasoning.derive_rule",
    "result": "the rate posterior's normalising constant after 3 flips in 20 bits (23940)",
    "why": "the Beta(k + 1, n - k + 1) law gives (n + 1)!/(k!*(n - k)!), and a fresh interpreter re-derives 23940 from the declared counts alone (record rate-posterior-3-20)"
+  },
+  {
+   "class": "derived",
+   "measured_in": "glm_universal.reasoning.derive_rule",
+   "result": "the gradient-descent multiplier at eta = 2/5 and a = 3 (-1/5)",
+   "why": "the template's multiplier law gives 1 - eta*a, and a fresh interpreter re-derives -1/5 and |−1/5| < 1 from the declared eta and a alone (record gd-multiplier-2-5-3)"
+  },
+  {
+   "class": "derived",
+   "measured_in": "glm_universal.reasoning.derive_rule",
+   "result": "the squared Griess distance of energy from torque (3/8)",
+   "why": "the layer-escalation instrument reports 3/8 with the substrate layer first and dimension, tensor_rank and nominal_kind carrying the difference; a fresh interpreter re-derives (1 + 1 + 1)/8 = 3/8 from the declared coordinate differences and scale alone (record layer-energy-torque-3-8)"
   }
  ],
  "lexicon": {
@@ -901,7 +913,7 @@
   "reading": "the vector holds syntax counts only -- no name, no module, no path -- so a rate above chance is the geometry carrying something about the code",
   "usable": true
  },
- "source_digest": "1323621de398c9ae70540c5c856c04eeadeb22c47757f190285dbbd8e4daed40",
+ "source_digest": "88e2f4b11eccfd9660a2e2e68f7ae45d925e296b4ecc0e10a6a3b26993ae1906",
  "unrecognised": 14,
  "vocabulary": {
   "baseline": {

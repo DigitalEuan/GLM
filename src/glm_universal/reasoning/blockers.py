@@ -48,7 +48,7 @@ assigns every measured result to exactly one of:
 ``derived``
     the system computes the answer itself, by exact arithmetic over values it
     recovered.  Two results reach this class by measurement (equation checking,
-    and the norm family's containment order), and five reach it by the rule of
+    and the norm family's containment order), and eight reach it by the rule of
     :mod:`reasoning.derive_rule`: a registered record whose value a fresh
     interpreter works out again from the declared premises alone.
 
@@ -56,6 +56,8 @@ Exactness
 ---------
 Counts are integers and rates are :class:`~fractions.Fraction`.  No float is
 constructed anywhere in this module.
+
+*Last altered 15 December 2026 (Phase 295: the ledger gains two results -- the dynamics template's gradient-descent multiplier at eta = 2/5 and a = 3 (-1/5) and the layer-escalation instrument's squared Griess distance of energy from torque (3/8) -- each added only after `reasoning.derive_rule.verify` re-derived it in a fresh interpreter; the probe and its pass mark are unchanged).*
 
 *Last altered 15 December 2026 (Phase 290: the probe gains the rate-posterior question and its declared paraphrase -- the same question on the machine's grid -- and the pass mark is declared again before the widened probe is run: at least 14 of the 27 correct with at most 1 wrong).*
 
@@ -765,6 +767,25 @@ def faculty_ledger() -> Tuple[Dict[str, object], ...]:
                  "(n + 1)!/(k!*(n - k)!), and a fresh interpreter re-derives "
                  "23940 from the declared counts alone (record "
                  "rate-posterior-3-20)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        #  Two already-measured results of the 15 December 2026 build, each
+        #  added here only after the rule re-derived its value in a fresh
+        #  interpreter (Phase 295).
+        {"result": "the gradient-descent multiplier at eta = 2/5 and a = 3 "
+                   "(-1/5)",
+         "class": "derived",
+         "why": ("the template's multiplier law gives 1 - eta*a, and a fresh "
+                 "interpreter re-derives -1/5 and |−1/5| < 1 from the "
+                 "declared eta and a alone (record gd-multiplier-2-5-3)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        {"result": "the squared Griess distance of energy from torque (3/8)",
+         "class": "derived",
+         "why": ("the layer-escalation instrument reports 3/8 with the "
+                 "substrate layer first and dimension, tensor_rank and "
+                 "nominal_kind carrying the difference; a fresh interpreter "
+                 "re-derives (1 + 1 + 1)/8 = 3/8 from the declared coordinate "
+                 "differences and scale alone (record "
+                 "layer-energy-torque-3-8)"),
          "measured_in": "glm_universal.reasoning.derive_rule"},
     )
 

@@ -1,6 +1,51 @@
 # Whiteboard — the round in progress
 
-## No round in flight — Lean derivation certificates and reusable exact dynamics templates (15 December 2026, Phase 294) — **a cleanup round**
+## No round in flight — two derivations for already-measured results (15 December 2026, Phase 295) — **moves `derive`**
+
+**The line.** Start follow-up 1: register a dynamics template result and a
+layer-escalation result in `derive_rule.DECLARED` with fresh-interpreter
+scripts and tests, and add ledger rows only where `verify` returns `derived`.
+
+**What was built.** `reasoning.derive_rule.DECLARED` gains
+`gd-multiplier-2-5-3` -- the gradient-descent template's multiplier
+`1 - eta*a = -1/5` at eta = 2/5 and a = 3, whose absolute value is less than 1,
+so its declared case `gd-convergent` is convergent -- and
+`layer-energy-torque-3-8` -- the squared Griess distance of energy from torque,
+`(1 + 1 + 1)/8 = 3/8`, which the layer-escalation instrument separates first
+at the substrate layer with dimension, tensor_rank and nominal_kind carrying
+the difference.  Each script uses only `Fraction` and the declared premises.
+`tests/test_derive_rule.py` holds each record to its source: the dynamics
+template's own reading and the layer-escalation instrument's own separation.
+
+**Added only after `verify` passed.** `derive_rule` ran first and reported
+`[derived] gd-multiplier-2-5-3` (-1/5) and `[derived] layer-energy-torque-3-8`
+(3/8); only then did `blockers.faculty_ledger` gain its two rows.
+`derive_rule.report()` now reads **11 of 11 re-derived in a fresh interpreter**,
+and the ledger reads **table 1, addressed 3, derived 10**, a share of
+**10/14 = 71.42%** (it was 8/12 = 66.66%).
+
+**Seen.** `pytest` on `test_derive_rule.py`, `test_derive_dashboard.py` and
+`test_blockers.py`: **38 passed** in 15.50 s (12, 12 and 14 tests).
+`tools blockers --write` stored the new count in
+`reasoning/_data/blockers.json`; `tools brief --check` passes (16 rows,
+5 waiting on the owner, 249 study manifests); `tools dates` reads sound;
+`test_figures.py` reads 28 passed, 2 skipped, 2803 subtests passed, and
+`FIGURES.md` is refreshed (collected 7932).  Reach is unchanged at 26 of 27 on
+the declared question-path probe, so `derive` rose and this is **not** a cleanup
+round.  No held check ran: `corpus --check/--refresh/--write/--remeasure`, the
+cache census, the pinned takes (`tools friction-four`, `tools contact-basin`)
+and the sign-off gates were not run; generated document blocks were not
+refreshed because `corpus --refresh` is held.
+
+**Next.** Continue with follow-up 1 only if more already-measured results are
+worth registering; otherwise take follow-up 2 (the seven open school cases
+through the `school` frame, with a declared benchmark and probe questions).
+`ubp_system_kb` stays left out until the owner says so; the Lean build waits
+on the owner's `scripts/rebuild_lean.sh`.
+
+---
+
+## Stood — Lean derivation certificates and reusable exact dynamics templates (15 December 2026, Phase 294) — **a cleanup round**
 
 **The line.** Finish `BUILD_ORDER.md` #4's last two build steps: Lean-checked
 derivation certificates for the substrate-touching derives, and reusable exact

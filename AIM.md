@@ -5,7 +5,14 @@ it is working?" Every other document points here rather than repeating it, so th
 sentence to change if the aim ever changes. Companion to the D24 directive and
 `BUILD_ORDER.md`.*
 
-**Created 14 December 2026. Last altered 15 December 2026** (the reach probe
+**Created 14 December 2026. Last altered 15 December 2026** (Phase 295: two
+already-measured results carry a registered derivation in
+`reasoning.derive_rule.DECLARED` -- the dynamics template's gradient-descent
+multiplier at eta = 2/5 and a = 3, -1/5, and the layer-escalation instrument's
+squared Griess distance of energy from torque, 3/8 -- and each entered the
+round ledger only after `derive_rule.verify` returned `derived`; the rule reads
+11 of 11 and the ledger reads 10 of 14 derived, 71.42%, with reach unchanged
+at 26 of 27. Before that, the reach probe
 widens from twenty-six questions to twenty-seven with the rate-posterior
 question and its declared paraphrase -- the same question on the machine's
 grid -- and the pass mark is declared before the widened run at 14 of 27 with

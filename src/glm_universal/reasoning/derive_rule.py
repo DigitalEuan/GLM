@@ -2,7 +2,13 @@
 `derive`: a fresh interpreter re-derives it, and every claim matches.
 
 *Created 14 December 2026 (Phase 271, step 2 of `studies/GLM_PATCH_REVIEW.md`,
-directive D24). Last altered 15 December 2026 (Phase 288: a record for the rate
+directive D24). Last altered 15 December 2026 (Phase 295: two records for
+already-measured results of the dynamics templates and the layer-escalation
+instrument -- the gradient-descent multiplier at eta = 2/5 and a = 3, -1/5,
+and the squared Griess distance of energy from torque, 3/8, each worked out
+again in a fresh interpreter from its declared premises alone).*
+
+*Last altered 15 December 2026 (Phase 288: a record for the rate
 posterior law the typed planner gained on 15 December 2026 -- its normalising
 constant after 3 flips in 20 bits, 23940, worked out again in a fresh
 interpreter from the declared k and n alone).*
@@ -292,6 +298,39 @@ DECLARED: Tuple[Derivation, ...] = (
             "n = int(p['n'])\n"
             "value = Fraction(factorial(n + 1), "
             "factorial(k) * factorial(n - k))")),
+    #  Two already-measured results of the 15 December 2026 build now carry
+    #  registered derivations (Phase 295, BUILD_ORDER.md #4): a dynamics
+    #  template's multiplier and the layer-escalation instrument's squared
+    #  distance for energy against torque.  Each value is worked out again in
+    #  a fresh interpreter from the declared premises alone.
+    Derivation(
+        id="gd-multiplier-2-5-3",
+        claim=("the gradient-descent template at eta = 2/5 and a = 3 has "
+               "multiplier 1 - eta*a = -1/5, whose absolute value is less "
+               "than 1, so its declared case gd-convergent is convergent"),
+        value=Fraction(-1, 5),
+        premises={"eta": "2/5", "a": "3"},
+        produced_by=('GLM.py -q "is the gradient descent with eta = 0.4 and '
+                     'a = 3 convergent, divergent or marginal?"'),
+        rederive=_script(
+            "eta = Fraction(p['eta'])\n"
+            "a = Fraction(p['a'])\n"
+            "multiplier = 1 - eta * a\n"
+            "assert abs(multiplier) < 1, 'the verdict is not convergent'\n"
+            "value = multiplier")),
+    Derivation(
+        id="layer-energy-torque-3-8",
+        claim=("energy and torque differ in three coordinates by 1, -1 and "
+               "-1, so their squared Griess distance is (1 + 1 + 1)/8 = 3/8 "
+               "and the layer-escalation instrument separates them first at "
+               "the substrate layer"),
+        value=Fraction(3, 8),
+        premises={"diffs": "1,-1,-1", "scale": "8"},
+        produced_by="tool layer escalation energy torque",
+        rederive=_script(
+            "diffs = [Fraction(x) for x in p['diffs'].split(',')]\n"
+            "scale = Fraction(p['scale'])\n"
+            "value = sum(x * x for x in diffs) / scale")),
 )
 
 

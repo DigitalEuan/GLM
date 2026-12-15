@@ -3,6 +3,12 @@ interpreter re-derives it.
 
 *Created 14 December 2026 (Phase 271, directive D24, step 2 of the review).*
 
+*Last altered 15 December 2026 (Phase 295: two records for already-measured
+results -- the dynamics template's gradient-descent multiplier
+(`gd-multiplier-2-5-3`) and the layer-escalation instrument's distance for
+energy against torque (`layer-energy-torque-3-8`) -- each held to its source
+by a test).*
+
 *Last altered 15 December 2026 (Phase 288: the rate posterior law carries a
 record, `rate-posterior-3-20`, and a test holds it to the law's own normalising
 constant).*
@@ -22,12 +28,13 @@ def test_the_declared_derivations_are_re_derived():
         "stepwise-power-36", "thermal-voltage-300", "fb-trace-resistance",
         "ring-eigenvalue-m3", "step-delta-transmission-8-13",
         "fft-8-butterflies", "uniform-density-1-5", "ud-kraft-0-01-011",
-        "rate-posterior-3-20"]
+        "rate-posterior-3-20", "gd-multiplier-2-5-3",
+        "layer-energy-torque-3-8"]
     for item in checked:
         assert item.status == "derived", item.detail
         assert item.rederived == item.value
         assert item.counts
-    assert rule.count() == {"derived": 9, "of": 9}
+    assert rule.count() == {"derived": 11, "of": 11}
 
 
 def test_the_values_are_the_tree_s_own():
@@ -46,6 +53,8 @@ def test_the_values_are_the_tree_s_own():
     assert values["uniform-density-1-5"] == Fraction(1, 4)
     assert values["ud-kraft-0-01-011"] == Fraction(7, 8)
     assert values["rate-posterior-3-20"] == 23940
+    assert values["gd-multiplier-2-5-3"] == Fraction(-1, 5)
+    assert values["layer-energy-torque-3-8"] == Fraction(3, 8)
 
 
 def test_each_new_record_is_its_law_s_own_output():
@@ -98,6 +107,35 @@ def test_the_rate_posterior_record_is_its_law_s_own_output():
         got["posterior"].constant_value)
 
 
+def test_the_dynamics_template_record_is_the_template_s_own_output():
+    """The Phase-295 record is the gradient-descent template's own multiplier."""
+    from glm_universal.reasoning import dynamics_templates as templates
+
+    values = {item.id: item.value for item in rule.ledger()}
+    reading = templates.template("gd").decide(eta="0.4", a="3")
+    assert reading["answer"] == "convergent"
+    eta, a = Fraction("0.4"), Fraction(3)
+    assert values["gd-multiplier-2-5-3"] == 1 - eta * a
+    assert abs(values["gd-multiplier-2-5-3"]) < 1
+
+
+def test_the_layer_separation_record_is_the_instrument_s_own_output():
+    """The Phase-295 record is the instrument's whole squared distance."""
+    from glm_universal.reasoning import layer_escalation as layer
+
+    values = {item.id: item.value for item in rule.ledger()}
+    energy = layer._carrier_for("energy")
+    torque = layer._carrier_for("torque")
+    got = layer.separation(energy, torque)
+    assert got["whole"] == values["layer-energy-torque-3-8"]
+    assert got["whole"] == Fraction(3, 8)
+    assert got["first_layer"] == "substrate"
+    assert tuple(got["carrying"]) == ("dimension", "tensor_rank",
+                                      "nominal_kind")
+    diffs = [str(a - b) for a, b in zip(energy, torque) if a != b]
+    assert diffs == ["1", "-1", "-1"]
+
+
 def test_a_claim_one_away_from_its_proof_is_refused():
     """The rule can fail: the re-derivation disagrees, and both are named."""
     tampered = rule.Derivation(
@@ -140,14 +178,14 @@ def test_the_record_refuses_a_float_value_and_an_unnamed_source():
 
 def test_the_report_names_every_record_and_its_verdict():
     text = rule.report()
-    assert text.startswith("DERIVE RULE (D24)  9 of 9")
+    assert text.startswith("DERIVE RULE (D24)  11 of 11")
     for row in rule.DECLARED:
         assert row.id in text
-    assert text.count("[derived]") == 9
+    assert text.count("[derived]") == 11
 
 
 def test_the_rule_s_own_checks_all_hold():
     got = rule.check()
     assert got["met"] == len(got["marks"]) == 4
     assert all(got["marks"].values())
-    assert got["count"] == {"derived": 9, "of": 9}
+    assert got["count"] == {"derived": 11, "of": 11}
