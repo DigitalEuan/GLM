@@ -94,5 +94,25 @@ class GhostCensusTest(unittest.TestCase):
                          sum(out["tree"]["octads"]["hits"]))
 
 
+class TheMarksTest(unittest.TestCase):
+    """The four marks `tool ghost-census` prints before its figures."""
+
+    def test_the_two_halves_the_study_meets_hold_and_the_two_it_misses_do_not(self) -> None:
+        got = {name: held for name, _statement, held in G.marks()}
+        self.assertEqual(got, {"I3a": True, "I3b": False, "I4a": True, "I4b": False})
+        self.assertEqual(G.marks_report()["missed"], ["I3b", "I4b"])
+
+    def test_every_mark_carries_its_declared_statement(self) -> None:
+        declared = dict(G.MARKS)
+        self.assertEqual(set(declared), {"I3a", "I3b", "I4a", "I4b"})
+        for name, statement, held in G.marks():
+            self.assertEqual(statement, declared[name])
+            self.assertIsInstance(held, bool)
+
+    def test_the_marks_read_a_census_the_caller_already_took(self) -> None:
+        state = G.report()
+        self.assertEqual(G.marks(state), G.marks(state))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -36,6 +36,11 @@ from them:
 Every multiplier is a rational function of the constraint values, solved
 with :mod:`glm_universal.reasoning.symbolic`; the logarithmic part of ``l0``
 is carried as a symbol ``ln(...)``.  Integers and ``Fraction`` only (D7).
+
+*Altered 14 December 2026 (Phase 281): :func:`parse_constraints` is public, so
+the typed planner ``reasoning.derivation_planner`` reads a constraint by this
+module's own reader and the frame and the planner cannot disagree about what
+one is (D21).*
 """
 
 from __future__ import annotations
@@ -46,7 +51,7 @@ from typing import Dict, List, Optional, Tuple
 
 from . import symbolic as S
 
-__all__ = ["MaxEntError", "MaxEnt", "maximum_entropy"]
+__all__ = ["MaxEntError", "MaxEnt", "maximum_entropy", "parse_constraints"]
 
 
 class MaxEntError(Exception):
@@ -84,7 +89,14 @@ def _support(text: str) -> str:
     raise MaxEntError("UNREADABLE", f"cannot read the support {text!r}")
 
 
-def _constraints(text: str) -> Dict[str, str]:
+def parse_constraints(text: str) -> Dict[str, str]:
+    """The constraints of ``mean MU and variance V``, in the order written.
+
+    Each part is ``mean``, ``variance`` or ``second moment`` followed by its
+    exact value, written as itself (``mu``, ``sigma^2``, ``s``).  A part this
+    reader cannot read is refused ``UNREADABLE``, in its own words, so the
+    planner and :func:`maximum_entropy` refuse it the same way (D21).
+    """
     out: Dict[str, str] = {}
     t = text.strip()
     if not t:
@@ -99,7 +111,7 @@ def _constraints(text: str) -> Dict[str, str]:
 
 def maximum_entropy(support_text: str, constraint_text: str = "") -> MaxEnt:
     sup = _support(support_text)
-    cons = _constraints(constraint_text)
+    cons = parse_constraints(constraint_text)
     if sup == "R":
         return _real_line(cons, support_text)
     if sup == "R+":

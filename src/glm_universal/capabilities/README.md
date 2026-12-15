@@ -7,7 +7,7 @@
 
 **Verdict.** A located boundary is a work item and a passing test is not.
 
-**Deciding figure.** 33 probes, each phrased as a question a user would ask.
+**Deciding figure.** 36 probes, each phrased as a question a user would ask.
 
 **Recomputed by.** `glm_universal.capabilities.harness.capability_report`
 
@@ -18,7 +18,7 @@
 **Parent:** [`../README.md`](../README.md) · **Repository root:**
 [`../../README.md`](../../../README.md)
 
-**Status: implemented (v1.2.0), current.** Four modules, **33 probes**, no
+**Status: implemented (v1.2.0), current.** Four modules, **36 probes**, no
 data file, no third-party dependency, and nothing here is float or random.
 
 ## Why this is not the test suite
@@ -61,7 +61,7 @@ fell over so that its evidence cannot be trusted. A probe that breaks exits
 | module | what it is |
 | --- | --- |
 | `harness.py` | `Outcome`, `Probe`, the `@probe` decorator and registry, `run_probe`, `run_all`, `capability_report`, and the nine `AREAS` a probe may declare |
-| `probes.py` | the 22 numeric and structural probes: reals, the dynamic carrier, the substrate, carriers, layers, the algebra |
+| `probes.py` | the 25 numeric and structural probes: reals, the dynamic carrier, the substrate, carriers, layers, the algebra |
 | `probes_language.py` | the 11 probes that go through the value grammar, the semantics layer and the query runtime |
 | `__main__.py` | `python3 -m glm_universal.capabilities`, with `--area` and `--probe` |
 
@@ -89,7 +89,7 @@ Nothing here scores anything. There is no pass rate.
 
 ## The current reading
 
-**33 probes: 20 hold, 13 break, 0 errored, 0 surprises.** The counts are
+**36 probes: 23 hold, 13 break, 0 errored, 0 surprises.** The counts are
 recomputed under *Capability probes* in
 [`../../FIGURES.md`](../../../FIGURES.md).
 

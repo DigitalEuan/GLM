@@ -103,3 +103,50 @@ Taken 9 December 2026, from the item's own table and its own rule — no code of
 **What would resolve it**: the earlier Construction Ladder study's rung code, or a run of the item's own query loop. Neither was supplied.
 
 **The undone part of the audit**: no Lean claim is made, because the claim being audited is a contradiction between two tables in a supplied document, and a Lean file would only restate the count this module already computes.
+
+## 9. The line that reaches it (13 December 2026)
+
+**Question.** §8 read the ladder, and nothing reached it: no tool line and no
+query kind named `reasoning/nowmoment_ladder.py`.
+
+**What was added.** `tool nowmoment-ladder`. It prints five marks, declared in
+the module before it reads anything (D13), then the rule and the table, then
+`marks met N/M` and the names that missed. The marks are:
+
+| mark | the statement | the reading |
+|---|---|---|
+| N1 | the item evaluates every query at five rungs, Z, D, A, C and B | met: `RUNGS` is the five, in the item's order |
+| N2 | the first rung whose ambiguity is at most 1 resolves the query | met: the rule returns C where C is 1, and nothing where no rung is at most 1 |
+| N3 | every row the item resolves carries a number at its rung | **missed**: 2 rows resolve at D, which the item gives as "medium" |
+| N4 | the rule reproduces the item's own rate of 6 of 6 | **missed**: it reproduces 1 of 6 |
+| N5 | the rule's own rate is 1 of 6, as §8 recorded | met |
+
+**Measured.** `tool nowmoment-ladder`: **3 of 5 marks met**, N3 and N4 missed,
+in 0.2 s. `intake use HISTORY_RECORDED_NOW_V4_STUDY` ran the line and recorded
+a pass; the record's `reaches` now names it instead of *nothing yet*.
+
+**What it gives the machine.** The item's own rule, applied to its own table, as
+an answer the GLM can print: a question about the ladder's rate gets 1 of 6 and
+the three rows that refuse it. It does not give the rungs themselves, which are
+the earlier Construction Ladder study's.
+
+### The question that reaches it (13 December 2026, Phase 247)
+
+**The line.** A tool line is not a question. The ladder is now a tool of the
+runtime's toolbox, so the router can read a question about it:
+
+```bash
+python3 src/GLM.py -q "what is the nowmoment ladder"
+```
+
+**Measured.** The command printed `SURFACE toolbox (phrased, after the planner
+refused)` and the module's own answer, 3/5 marks with N3 and N4 named, in 9.9 s
+end to end. `tool nowmoment ladder` answers the same text directly. The opening
+is consulted only after the planner, the grammar and the stepwise planner have
+refused, so no answer the machine gave before is changed
+(`GLM.ConnectedMachine.route_cons_none`). No query kind was added: a kind needs
+a contract case with its ground truth, and this reading is the item's table,
+not a reading of the concept graph.
+
+*Last altered 13 December 2026 (Phase 247: the question that reaches it; marks
+unchanged at 3/5).*

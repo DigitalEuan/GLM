@@ -7,11 +7,13 @@
 
 **Verdict.** This document does not describe the machine. It reports what happened when the machine was run.
 
-**Deciding figure.** 33 probes: 20 hold, 13 break, 0 errored, 0 surprises.
+**Deciding figure.** 36 probes: 23 hold, 13 break, 0 errored, 0 surprises.
 
 **Recomputed by.** `glm_universal.capabilities.harness.capability_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+*Last altered 15 December 2026 (Phase 296: the probe markers follow the widened 34-question probe, 2 correct, 1 wrong and 31 refused against a pass mark of 17).*
 
 *Last altered 31 October 2026 (repository check: the end-to-end CLI evaluation re-taken, 227 of 227, §1 and §2; re-taken again after the sequence wheels were staged: 178 answered, 49 refused; and again after they were installed provisionally by the owner's decision: 179 answered, 48 refused).*
 
@@ -30,7 +32,7 @@ machine was run.
 Four instruments were used, and all four can be re-run on demand:
 
 ```bash
-PYTHONPATH=src python3 -m glm_universal.capabilities                    # 33 probes
+PYTHONPATH=src python3 -m glm_universal.capabilities                    # 36 probes
 PYTHONPATH=src python3 -m glm_universal.benchmarks                      # 5 suites
 PYTHONPATH=src python3 -m glm_universal.evaluation --jobs 8             # <!--figure:evaluation-cases-->245 CLI cases<!--/figure-->
 PYTHONPATH=src python3 -m pytest src/glm_universal/tests -q                 # the test suite
@@ -48,11 +50,11 @@ by hand twice: the counts are recomputed into
 
 | instrument | what it measures | result |
 |---|---|---|
-| capability probes | where the library stops, asked as user questions | **33 probes: 20 hold, 13 break, 0 errored, 0 surprises** |
+| capability probes | where the library stops, asked as user questions | **36 probes: 23 hold, 13 break, 0 errored, 0 surprises** |
 | benchmark suites | solver functions against curated and exhaustive task sets | **2,389 / 2,390 tasks across 5 suites; every suite beat its declared baseline** |
 | end-to-end CLI evaluation | the CLI, driven the way a user drives it | **237 cases: 237 passed** — 187 answered correctly, 50 refused as expected, 0 unexpected refusals, **0 confidently wrong**, 0 errored (re-taken 1 Nov 2026, 242 s on six processes; every answer resting on the intake items absorbed ahead of the owner's Lean build says so) |
 | test suite | the package's own regression net | **<!--figure:suite-->(not yet measured: suite)<!--/figure-->**, zero failures |
-| Lean development | the machine-checked layer | **<!--figure:lean-files-->433 Lean files<!--/figure-->, `lake build` clean, no `sorry`** |
+| Lean development | the machine-checked layer | **<!--figure:lean-files-->435 Lean files<!--/figure-->, `lake build` clean, no `sorry`** |
 
 A break in the probe report is not a failure — it is a located boundary, and
 each one names the exact place it stops. A *confidently wrong* answer in the
@@ -219,7 +221,7 @@ in turn unless the formula parses and every coordinate is derived.
 
 ## 3. The capability probes
 
-`python3 -m glm_universal.capabilities` — **33 probes, 20 hold, 13 break, 0
+`python3 -m glm_universal.capabilities` — **36 probes, 23 hold, 13 break, 0
 errored, 0 surprises.** A "surprise" is a probe whose recorded expectation
 disagrees with what the code did; zero of them means the recorded map of the
 boundary is accurate.
@@ -398,13 +400,13 @@ cannot show what happens to a question phrased outside them. Two measurements
 taken since do show it, and both are failures rather than boundaries.
 
 * **The pre-registered natural-language probe fails its own declared mark.**
-  **<!--figure:probe-questions-->20<!--/figure-->** questions over natural
-  language, mathematics, physics, chemistry and program text, with the scoring
-  and a pass mark of **<!--figure:probe-pass-mark-->10<!--/figure-->** correct
-  declared before the run: the result is
-  **<!--figure:probe-correct-->2<!--/figure-->** correct,
+  **<!--figure:probe-questions-->34<!--/figure-->** questions over natural
+  language, mathematics, physics, chemistry, program text, derivation laws and
+  school operations, with the scoring and a pass mark of
+  **<!--figure:probe-pass-mark-->17<!--/figure-->** correct declared before the
+  run: the result is **<!--figure:probe-correct-->2<!--/figure-->** correct,
   **<!--figure:probe-wrong-->1<!--/figure-->** wrong and
-  **<!--figure:probe-refused-->17<!--/figure-->** refused. The refusals are
+  **<!--figure:probe-refused-->31<!--/figure-->** refused. The refusals are
   honest — the system declines rather than inventing — but the faculty being
   measured is not there.
   [`studies/BLOCKERS_STUDY.md`](studies/BLOCKERS_STUDY.md) names each blocker,

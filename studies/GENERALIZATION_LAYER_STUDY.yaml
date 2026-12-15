@@ -4,13 +4,13 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 10 December 2026 (study_manifest --sync).
+# Last altered 11 December 2026 (study_manifest --sync).
 
 controls: []
-deciding_figure: 'Exact correctness on the 30 pre-registered derivation tasks: at least **90% of the solvable
-  tasks exact** — with six solvable tasks that is **all six** — **0** confident wrong answers on any of
-  the 30, and **all 24** controls refused with a reason that names the **first unmet precondition**. Every
-  figure is a count of tasks, with no float on the path (D7).'
+deciding_figure: 'The count against the control, on the 30 pre-registered tasks: 6 of 6 solvable exact
+  with the planner against 1 of 6 without it, 24 of 24 controls refused at their own first precondition
+  against 0 of 24, and 0 confident wrong answers against 1. Every figure is a count of tasks, with no
+  float on the path (D7).'
 directives:
 - D7
 - D22
@@ -18,6 +18,7 @@ evidence: []
 faculty: unknown
 file_refs:
   code:
+  - reasoning/derivation_planner.py
   - reasoning/derivation_tasks.py
   - reasoning/typed_plans.py
   - runtime/semantic_plan.py
@@ -28,13 +29,14 @@ file_refs:
   missing: []
   prose: GENERALIZATION_LAYER_STUDY.md
   test:
+  - test_derivation_planner.py
   - test_derivation_tasks.py
   wheel: []
 follow_ups: []
 hand_fields: []
 id: GENERALIZATION_LAYER_STUDY
 junctions: []
-last_altered: 10 December 2026
+last_altered: 11 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -49,6 +51,7 @@ marks:
   - I4
   met:
   - I1
+  - I3
   missed: []
 perturbations: []
 phase: 0
@@ -87,7 +90,13 @@ successors: []
 superseded_by: ''
 supersedes: []
 title: GLM IMPROVEMENT ROADMAP — intake study (draft)
-verdict: 'Not yet measured: this is the pre-registration for **P3 only**, written before any module of
-  the round exists. P1 (typed semantic IR and planner) and P2 (held-out evaluation) are already absorbed
-  in `SEMANTIC_PLAN_STUDY`, so P3 is the first open package by the roadmap''s own order.'
+verdict: 'Not measured in full: the help is measured against the GLM without it, on the same thirty frozen
+  questions, and the item is not finished — I2 waits on the owner''s Lean build, and I4 waits on a whole-suite
+  run this workspace does not do. With the planner the reading is 6 of 6 solvable exact, no confident
+  wrong answer, and every control refused at its own first precondition with the witness named. Without
+  it the machine answers 2 of the thirty: 1 of 6 solvable exact, 1 confident wrong answer in its unit,
+  and 0 of 24 controls refused at their own first precondition, because no refusal names the underdetermination,
+  the hole, the unit or the law. So I3 is met, and the help is a count against the control: 5 more solvable
+  tasks exact, 24 more controls refused at their own first precondition, and one fewer confident wrong
+  answer.'
 wobble_deps: []

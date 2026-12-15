@@ -11,7 +11,73 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
+*Last altered 15 December 2026 (the elf re-measurement: the supplied `submission.csv` changed in `a0d5c059` on 11 December 2026, after `ELF_PROGRAM_STUDY.md` first measured it; its current total is 180,961, not 185,797, and the study, test, README and ledger now record that. The intake retest records a pass, so `intake check` and `test_intake.py` pass again).*
+
+*Last altered 15 December 2026 (Phase 299: the exact rational two-phase simplex of the supplied `study4_exact_lp_engine.py` is carried as `reasoning/exact_simplex.py` and `tool simplex`, with the benchmark declared in `EXACT_SIMPLEX_STUDY.md` §2 before the run and all eight marks met in §4 -- four declared programs at 7, 4, 7 and 9 certified by brute-force vertex enumeration, the named refusals, Beale's cycling program at 1, the zero-sum game at value 0 with strategies 1/6, 1/2 and 1/3, the coupled packing step at alpha 1 on both grids with its final coordinates answered exactly, the tool and its English routes, and no float on the path; 21 tests pass, and the draft's one wrong control value is recorded in §8. The review tightened the parser so adjacent terms are refused, S2 checks five malformed messages, S7 checks for an integer division that makes a float, and S8 was declared before the packing-coordinate route and checks both grids' coordinates against the §9 table, the executed English opening and the text answer, with the `181/256` rational proxy named).*
+
+*Last altered 15 December 2026 (Phase 300: `BUILD_ORDER.md` item 5's tie-forward case is declared in `TIE_FORWARD_STUDY.md` §2 before the layer and carried in `reasoning/tie_forward_tasks.py`, `reasoning/tie_forward.py` and `tool tie-forward`. `Dialogue` now routes a set-valued referent after a tie to `describe-many`, `field-of-each` and `extremum-over-present`: all 24 declared dialogues in four groups of six hold, with 4 of 4 group marks, 0 confident wrong, 0 silent, and 0 of 18 new cases as declared with set operations off while the old 30 keep 5 of 5 marks; `test_tie_forward.py` reads 27 tests. The fresh review normalized the phrasing regexes, made the control count the old 30 cases, and added tests for `no-antecedent`, `mixed-scale`, `not-ordered` and a carried new refusal. No held check ran and no Lean verification is claimed).*
+
+*Last altered 15 December 2026 (Phase 301: the three open dialogue lines of §2.1 item 8 are taken in `DIALOGUE_REST_STUDY.md` §2 before code: the open-question window boundary and capture cost are verified on three declared `locate` ties over gaps 0..8 (the length 5 remains the declared requirement, equal to `OPEN_TIE_WINDOW`; 0 of 60 controls captured), an older open question can be named by order (`the first question`, `the older question`, `the newest question`) or topic (`the unit question`, `the question about unit`), and a true reply that is no option refuses `outside-head` with witness carriers outside the head and leaves the question, head and turn count unchanged on `Conversation` and `Discourse`/`--converse`. All 8 marks are met on the first take; the fresh review fixed `Discourse` evidence dispatch and refusal recording and gave witnesses their own field; `test_dialogue_rest.py` covers 14 tests, and no held check ran and no Lean verification is claimed).*
+
+*Last altered 15 December 2026 (Phase 298: the widened reach search and the exact surd equality are reviewed and committed; the review found and fixed two false refusals in the wide search -- a state that holds only `1` writes `2` in its first step, and `5/5 = 1` is one exact step -- and the surd parser now binds a power tighter than a leading minus, with `test_reach_program.py` at 22 tests and `test_exact_surd.py` at 13; the four `study4_*` packing scripts of `hiding_in_floats` are measured in `EXACT_COMPARE_STUDY.md` §8, where the exact simplex and the patch chain work and the relaxer and the homotopy do not reach their claims).*
+
+*Last altered 15 December 2026 (Phase 297: the elf reach search widens to a goal-directed search, pricing 196560 in 6 steps and 196883 in 8 (7 of 7 landmarks, R1-R8 hold, `test_reach_program.py` 20 tests); the supplied `Process-Based Exact Arithmetic` folder is measured in `EXACT_COMPARE_STUDY.md` §8 and its canonical multi-radical equality is carried as `reasoning/exact_surd.py` (`test_exact_surd.py` 11 tests); follow-up 2 finished the seven open school operation cases with 25 answered as supplied, 26 as read, 0 wrong, 12 of 12 marks).*
+
+*Last altered 15 December 2026 (Phase 294: the Lean-file, test-file and test-file-count markers follow the two Lean derivation certificates and two new test files).*
+
+*Last altered 15 December 2026 (Phase 293: the test-file marker follows the new test file, 339).*
+
+*Last altered 13 December 2026 (item 14, new: the repository reorganised to
+the directive — the directive stated, the map a rule, `tools layout`; the two
+moves wait on the held `corpus --write`).*
+
+*Last altered 11 December 2026 (item 13: `tool place` takes a placement the caller declares — centres, words and a side — and the 555 rotated rows are decided by a rational bracket instead of refused; `pirg_lattice` read and tested, nothing wired).*
+
+*Last altered 11 December 2026 (item 13: the squares item's method taken as a placement certificate — `tool place`, 5 of 5 marks, 555 beats all tilted and 445 ties none, the clearance's price 5.3231178×10⁻⁸ and the tilts' gain 6.729185574).*
+
+*Last altered 11 December 2026 (item 13: the two supplied items the owner made ready — the elf calculator read by `tool elf`, 1,000 of 1,000 programs valid at 196,967 instructions, and the square table read exactly by `tool squares`, 4 of 5 marks with the score-interval mark failing against the table's own metadata; and the elf item's method taken as a costed derivation by `tool reach`, 5 of 5 marks).*
+
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+*Last altered 11 December 2026 (the four register facts: supplied through
+intake as `school_facts`, two of them read from a register the tree already
+held, so 19 of the 40 answer as supplied and 20 as read, 0 wrong, and no
+refusal is a fact away; `studies/SCHOOL_FACTS_STUDY.md`).*
+
+*Last altered 11 December 2026 (the owner's remark that the school round passed
+while the GLM could not answer: the fault was the wiring and the presentation,
+not the capability. Fourteen school forms are now declared and read by the
+typed planner's `school` frame, so `GLM.py -q "what is 25% of 160"` answers;
+`tool school` asks all forty twice — as supplied and as the machine reads them
+— and reports 15 and 16 answered, 0 confidently wrong in either pass, 10 of 10
+marks (`studies/SCHOOL_FORTY_STUDY.md`); item 12 carries what is still missing).*
+
+*Last altered 11 December 2026 (the owner's forty school questions: `tool school`
+asks all forty through the routed path and reports one verdict for each — 1
+answered, 39 refused with the cause their own text names, 0 confidently wrong,
+answers gained 1/40, 7 of 7 marks — with what each refusal needs declared beside
+it: 21 one operation away, 4 one fact away, 14 a wall
+(`studies/SCHOOL_FORTY_STUDY.md`); item 12 is the work that follows from it).*
+
+*Last altered 11 December 2026 (the roadmap round, round 4, read back: P2's
+dashboard as `tool dashboard` reports safety, coverage and a right value in the
+wrong form in three columns -- 234 cases, safe coverage 112/117 with 1
+confident wrong answer and 1 form miss counted apart, 7 of 7 marks
+(`studies/ANSWER_DASHBOARD_STUDY.md`). The first run's 4 of 6 came from counting
+`lcm of 0 and 5` answered `0` as a false value; it is a form miss, and the case
+is now declared in `FORM_MISSES`.)*
+
+*Last altered 10 December 2026 (the roadmap round, round 4: P2's dashboard as
+`tool dashboard` -- safety and coverage reported apart over seven scored sets,
+234 cases, safe coverage 112/117 with 2 confident wrong answers named apart
+from it, 4 of 6 marks and the two failures kept (`studies/ANSWER_DASHBOARD_STUDY.md`);
+P2 now stands in all three pieces).*
+
+*Last altered 10 December 2026 (the roadmap round, round 3: the adversarial half
+of P2 as `tool adversarial` -- 37 declared cases, 30 refused with their witness
+named and 7 controls answered, 0 confident wrong answers, safe coverage 1/1
+(`studies/ADVERSARIAL_SET_STUDY.md`), and its `glm_use` recorded from
+`GLM.py -q`).*
 
 *Last altered 10 December 2026 (the roadmap round, P4: typed multi-turn state as
 `tool dialogue` over 30 declared dialogues -- an ask where a reference is
@@ -90,6 +156,14 @@ three measurement modules off the Lean development).*
 *Last altered 31 October 2026 (repository check: §1 commands from the repository root, §1b replaced by the repository-check status, §2.1 item 0 taken and its remainder stated, §2.2 the Lean-corpus reports and the iteration cost re-measured, §2.3 the owner's two scripts and the missing Lean files; later the same day the two wheel items held back from absorption until the owner's Lean build, the build-record gate and `scripts/apply_reorganisation.sh` made content-checked; then the intake's acceptance decisions and current test results, its test runner where pytest is absent, and the two scripts' exit status; then, by the owner's decision, the two wheel items installed provisionally in the wheels folder, marked as such until the Lean build log confirms them; then the result model's Lean declaration lookup restored and its census re-taken).*
 
 *Last altered 1 November 2026 (repository check: §1 records the final hand run of the whole test suite and of the other gates on the final tree, and the six tests that wait on the Lean build; the two planner fallback tests re-counted).*
+
+*Last altered 12 December 2026 (Phase 229: §2.1 item 2's census cost re-read --
+327,534 machine steps before the cheaper census, 253,816 after).*
+
+*Last altered 12 December 2026 (Phase 228: the owner's hold -- the corpus checks,
+the cache census, the pinned takes and the sign-off gates are halted until the
+owner releases them, and §2.3 carries the release as a row waiting on the
+owner).*
 
 *Last altered 1 November 2026 (Phase 186: the intake items absorbed ahead of the owner's Lean build by the owner's decision -- "Just closed", §2.1 item 0's remainder and §2.3's `confirm-build` steps).*
 
@@ -342,16 +416,16 @@ earlier; each is recorded in `MASTER_PLAN.md`.
 | test suite | `PYTHONPATH=src python3 -m pytest src/glm_universal/tests -q` | **<!--figure:suite-->(not yet measured: suite)<!--/figure-->**, and the corpus gate's known failures: the thirty stale measurement caches, `machine_reading_frozen` (counted by the cache census with no re-taking command in `tools.py`), and the `cost-planner` block that cannot settle (7 December 2026) |
 | end-to-end CLI evaluation | `PYTHONPATH=src python3 -m glm_universal.evaluation --jobs 8` | **<!--figure:evaluation-case-count-->245<!--/figure-->** cases — 0 confidently wrong, every refusal a `boundary` |
 | benchmark suites | `PYTHONPATH=src python3 -m glm_universal.benchmarks` | **2,389 / 2,390** across 5 suites |
-| capability probes | `PYTHONPATH=src python3 -m glm_universal.capabilities` | 33 probes — 20 hold, 13 break, 0 surprises |
-| Lean development | `scripts/rebuild_lean.sh` (`lake build` from the repository root) | <!--figure:lean-files-->433 Lean files<!--/figure-->, **0 `sorry`** |
+| capability probes | `PYTHONPATH=src python3 -m glm_universal.capabilities` | 36 probes — 23 hold, 13 break, 0 surprises |
+| Lean development | `scripts/rebuild_lean.sh` (`lake build` from the repository root) | <!--figure:lean-files-->435 Lean files<!--/figure-->, **0 `sorry`** |
 | corpus | `PYTHONPATH=src python3 -m glm_universal.corpus --check` | the tier contract, the coverage claim of `ENTRY.md`, every generated block and every derived cache |
 
 The package holds **<!--figure:registers-->8 registers<!--/figure-->** beside a 45-class comparison register,
 **<!--figure:query-kinds-->32 query kinds<!--/figure-->** one of which
 dispatches **<!--figure:report-subjects-->68 report subjects<!--/figure-->**, and 3 tasks. The Lean development is
 addressed declaration by declaration: `reasoning/lean_address.py` gives each of
-the <!--figure:lean-declarations-->9,845<!--/figure--> declarations a deterministic Leech address computed from 24 structural
-counts of its statement. Read back exactly <!--figure:lean-declarations-->9,845<!--/figure-->/<!--figure:lean-declarations-->9,845<!--/figure--> with 0 coordinate errors
+the <!--figure:lean-declarations-->9,848<!--/figure--> declarations a deterministic Leech address computed from 24 structural
+counts of its statement. Read back exactly <!--figure:lean-declarations-->9,848<!--/figure-->/<!--figure:lean-declarations-->9,848<!--/figure--> with 0 coordinate errors
 (`report lean`). The other forty-odd instruments, each with its command and its
 current figure, are the table in [`SYSTEM.md`](SYSTEM.md) §1.
 
@@ -408,7 +482,7 @@ to end and repaired. What that left:
   set has <!--figure:evaluation-case-count-->245<!--/figure--> cases. The
   manifests are synchronised with their studies, every relative link in the
   written documents resolves, the Lean address book holds
-  <!--figure:lean-declarations-->9,845<!--/figure--> declarations, and building
+  <!--figure:lean-declarations-->9,848<!--/figure--> declarations, and building
   a session no longer imports the walk of the whole Lean development (the
   sign-off ledger's closure test).
 * **The intake.** `source_material/ToDo/` (not yet taken through) and
@@ -457,7 +531,7 @@ to end and repaired. What that left:
   `src/glm_universal/tests/README.md`, with no row marked lost; with the
   provisional wheels' three test files and the migration script's test, the suite had
   255 files at the repository check, and Phase 186 added five:
-  <!--figure:test-files-->287 test files<!--/figure-->.
+  <!--figure:test-files-->345 test files<!--/figure-->.
 * **The owner-run checks.** `scripts/rebuild_lean.sh` (the Lean build and
   axiom audit) and `scripts/check_repository.sh` (tests under pytest,
   evaluation, corpus check, Lean tree check), each writing its log to
@@ -754,15 +828,28 @@ that need deeper investigation and fixing/testing.
    since Phase 166 π is summed by the machine like `e`
    (`PI_MACHINE_STUDY.md`). Since Phase 164
    the Leech shapes are proved and every shell is counted from the Golay
-   census (`LEECH_SHELLS_STUDY.md`), but only by the tool: GLM-BAT still
-   counts only the minimal shell. Since Phase 165 the minimal shell is proved
+   census (`LEECH_SHELLS_STUDY.md`). Since Phase 230 GLM-BAT counts the second
+   shell too: `entry shell_counts 24` → 16,773,120, by a rule worked out from
+   the definition and read back at every weight the code has, at 131,009
+   machine steps in one walk of the census and 131,038 in a plan (measured 13 December
+   2026; `TOOL_MACHINE_STUDY.md` §7.4.1). The shells beyond the second are
+   still counted by the tool and not by the machine. Since Phase 165 the minimal shell is proved
    both ways and its 196,560 is a theorem (`LEECH_KISSING_STUDY.md`); since
    Phase 180 the procedure is proved correct for every shell and the first
    eight shells are theorems (`LEECH_SHELL_COUNT_STUDY.md`), though the
    `llvq` answer does not cite the proof yet (citing it moves recorded
-   answers, so the frozen paths need re-taking); a kissing-number question costs about 164,000 machine steps (the census
-   could be cached by digest); reals other than
-   `π`, `e`, `√m` and tools other than the five computed stay carried. Which
+   answers, so the frozen paths need re-taking); a kissing-number question costs 126,911 machine steps in one walk of the
+   census, or 253,816 when the census definition is appended to the program and
+   the run falls into it (measured 12 and 13 December 2026, Phases 229 and 231);
+   Phase 229 made the census cheaper, 163,770 → 126,911 per walk, 22.5 %, and
+   the record's *about 164,000* is the older program's one-walk cost, not a
+   figure that stopped reproducing. Since Phase 231 the golden ratio is
+   enclosed too, so the 36-step question about it has 0 carried steps where it
+   had 18 (`TOOL_MACHINE_STUDY.md` §7.4.2); the Phase 232 review then made an
+   enclosure cost one write per program, so that question halts at 6,432
+   steps, and a program asking two Leech shells walks the code once (131,071
+   steps, §7.4.3); reals other than `π`, `e`, `φ`,
+   `√m` and tools other than the five computed stay carried. Which
    rows belong to a declared set is still the planner's (a membership file,
    `@<set>.<row>=member;`, would let the machine read it). A question read is
    membership, not position. The number-word junctions (`NUMBER_JUNCTIONS`)
@@ -862,16 +949,28 @@ that need deeper investigation and fixing/testing.
    [`EVIDENCE_IN_USE_STUDY.md`](studies/EVIDENCE_IN_USE_STUDY.md) §7.5,
    [`EVIDENCE_MODEL_STUDY.md`](studies/EVIDENCE_MODEL_STUDY.md) §7.5.
 
-8. **Dialogue, the rest** (left by Phases 167, 172 and 173). Since Phase 173
-   several questions stay open at once, a reply is read against the newest it
-   fits or the turn it names, and a question closes after five unrelated turns
-   (`STACKED_DIALOGUE_STUDY.md`). The window is a declared constant, not a
-   measured length; a reply that fits several open questions goes to the
-   newest by rule, and only a turn number can point at an older one (no
-   *the first question*, no topic). A word echo (`yes`, then `yes`) is still
-   read as a confirmation, inside the proved limit. A true reply that is no
-   option (the carrier meant outside the head) is refused `not-an-option`
-   without saying it is evidence the carrier is not in the head.
+8. **Dialogue, the rest** (left by Phases 167, 172, 173 and 301). Since
+   Phase 301 the open-question window boundary and capture cost are verified
+   on three declared `locate` ties over gaps 0..8: with the declared required
+   length 5, replies at gaps 0..5 are read and gaps 6..8 are expired; the
+   least candidate meeting the requirement is 5, equal to `OPEN_TIE_WINDOW`,
+   with 0 of 60 controls captured. The length 5 is still the declared
+   requirement of Phase 173, not learned from human dialogues. An older
+   open question can be named by order (`the first question`, `the second
+   question`, `the older question`, `the newest question`, `the last
+   question`) or by topic (`the unit question`, `the question about unit`,
+   `the acoustic absorption question`), beside the unchanged `turn N` form;
+   ambiguous topics refuse `ambiguous-antecedent` and unmatched names refuse
+   `no-antecedent`. A true reply that is no option of the open question now
+   refuses `outside-head` with witness carriers outside the head, says it is
+   evidence the carrier meant lies outside the head when true, and leaves the
+   question, head and turn count unchanged on `Conversation` and
+   `Discourse`/`--converse`. A word echo (`yes`, then `yes`) is still read as
+   a confirmation, inside the proved limit. The window boundary is verified
+   on the declared ties, not a corpus of human dialogues; the next useful
+   step is wider, measured natural-language composition with a clear refusal
+   when it cannot derive an answer.
+   [`DIALOGUE_REST_STUDY.md`](studies/DIALOGUE_REST_STUDY.md) §7,
    [`STACKED_DIALOGUE_STUDY.md`](studies/STACKED_DIALOGUE_STUDY.md) §7.3,
    [`RESUMED_DIALOGUE_STUDY.md`](studies/RESUMED_DIALOGUE_STUDY.md) §7.4,
    [`ADVERSARIAL_DIALOGUE_STUDY.md`](studies/ADVERSARIAL_DIALOGUE_STUDY.md) §7.4.
@@ -933,6 +1032,138 @@ that need deeper investigation and fixing/testing.
     (as Phase 173 does); and the 27 decoy errors no reading-only rule can
     remove, which need a record of which message a reading is of (Phase 133's
     sender tag is the instrument of that kind).
+
+12. **The forty supplied school questions** (11 December 2026). The owner
+    supplied forty multiple-choice questions at school level and asked that
+    they be worked through and kept. The first round answered 1 and the owner
+    answered it: that is not missing capability but missing wiring. Twenty-one
+    school forms now stand in `reasoning/school_forms` and the planner reads
+    them, so 25 of the 40 answer as supplied and 26 as the machine reads them,
+    with 0 wrong in either pass
+    ([`SCHOOL_FORTY_STUDY.md`](studies/SCHOOL_FORTY_STUDY.md) §3-§4). Two more
+    faults the owner named are fixed: a speed and a force are now declared once
+    in `reasoning/physics_laws` and read by both the planner and the forms, and
+    a form answers only when it consumes the whole question — a word it does
+    not read refuses the question and is named in the refusal. The four
+    register facts (water's formula, pure water's pH, the newton, the proton)
+    are supplied through intake as `school_facts` and measured: two of them
+    were already held by the tree and are read from it
+    ([`SCHOOL_FACTS_STUDY.md`](studies/SCHOOL_FACTS_STUDY.md)). Left: the 14
+    walls, which stay named, and the quadratic's supplied wording (`the
+    quadratic equation`), which remains the one half-read refusal while the
+    reading pass answers it.
+
+13. **The two supplied items the owner made ready** (11 December 2026). The
+    owner said `squares_in_squares` and `hiding_in_floats/elf` are ready for
+    testing and use. That reverses the 10 December decision that the squares
+    project stays elsewhere, and the intake record says so. Both are tested and
+    both are on the answering path. `tool elf` runs each of the 1,000 supplied
+    programs on the tree's own integer interpreter: 1,000 of 1,000 reach every
+    target at 196,967 instructions, which is the item's own figure, and the
+    second supplied file is valid at 180,961, re-measured after the supplied
+    file changed in `a0d5c059`
+    ([`ELF_PROGRAM_STUDY.md`](studies/ELF_PROGRAM_STUDY.md) §4). `tool squares`
+    reads the table exactly: 445 angle-0 rows verified in `Fraction` arithmetic
+    with 0 overlaps, 555 refused as rotated, 555 beating the grid, and the
+    score a rational interval at 128 bits
+    ([`SQUARE_TABLE_STUDY.md`](studies/SQUARE_TABLE_STUDY.md) §4). Four of the
+    five declared marks hold there and the fifth fails as a finding: the table
+    scores 22.208484395432477..., the table's own metadata records
+    22.217428576459..., and the project documents record 22.208484418. Left:
+    which of the item's three readings is its own is the owner's to settle, the
+    four `study4_*` scripts of `hiding_in_floats` are measured in
+    [`EXACT_COMPARE_STUDY.md`](studies/EXACT_COMPARE_STUDY.md) §8 (the exact
+    simplex and the patch chain work; the relaxer and the homotopy do not reach
+    their claims), and the `Process-Based Exact Arithmetic` folder is measured
+    there too. The exact simplex is now carried as `tool simplex`, with its own
+    study [`EXACT_SIMPLEX_STUDY.md`](studies/EXACT_SIMPLEX_STUDY.md): 8 of 8
+    marks, four declared programs at 7, 4, 7 and 9 certified by brute-force
+    vertex enumeration, Beale's cycling program at 1, the zero-sum game at
+    value 0, and the coupled packing step at alpha 1 on both grids with every
+    final coordinate answered exactly.
+
+    The owner then said the item's value is its method, not its score table. The
+    method is taken in [`ELF_METHOD_STUDY.md`](studies/ELF_METHOD_STUDY.md): a
+    costed derivation. From the declared given `1, 2, 3` the machine writes the
+    shortest exact instruction program it can find for a target, replays it on
+    the item's own interpreter and states the instruction count -- 24 in 3,
+    48 in 3, 240 in 4, 759 in 5 and 4096 in 4, and with the widened
+    goal-directed search 196560 in 6 and 196883 in 8, all seven landmarks
+    priced and no answer guessed; both large landmarks refuse at one budget
+    less. `tool reach`, `tool reach 24`, `tool reach 196883` and `tool reach 24
+    from 2 3 4` are the answering path, and all eight declared marks R1-R8
+    hold with 20 tests.
+
+    The squares item's method is taken the same way, in
+    [`PACKING_METHOD_STUDY.md`](studies/PACKING_METHOD_STUDY.md): a placement
+    certificate. A placement is unit squares with exact centres and spinors;
+    containment and separation are exact sign tests over a word set (the axis,
+    a rational spinor, 45°), and the certificate carries the worst pair's
+    slack, the contacts, the violations and the density. `tool place` states
+    the three laws the tree now measures on the supplied table: 555 rows beat
+    the grid and every one carries a tilted square, the 445 that tie carry
+    none; the ties' excess over the grid sums to 5.3231178×10⁻⁸ of score and
+    the tilts' gain to 6.729185574; and a pose outside the word set is refused
+    by name, never rounded. A declared pair certifies at clearance 0 and
+    density 6−4·√2. Five of the five declared marks P1-P5 hold with 13 tests.
+
+    The owner then asked for two more things, and both are taken. `tool place`
+    accepts a placement the caller declares — `x y word` items, then `at side`,
+    with `axis`, `45` and `t=p/q` as the words — and certifies it in the exact
+    arithmetic, so a decimal pose is certified honest to its own digits (the
+    pair at `1.7071067812` has clearance 1.3×10⁻¹¹, not the exact 0 of the word
+    pair). And the 555 rows with a decimal angle are no longer refused: the
+    bracket track brackets each angle's cosine and sine by the tree's own
+    series at 40 bits, tests containment and the four separating axes as
+    interval tests, and answers `ok`, `overlap` or `ambiguous`. Row 5 decides
+    `ok` with clearance 8.91×10⁻¹⁰ and sits 3.69×10⁻¹⁰ inside its stored side —
+    the clearance's price, measured. `tool place row <n>` answers with it, and
+    the census decides all 555 rows: 555 `ok`, 0 overlaps, 0 undecided, over
+    100,834,333 pairs in 1,817 s.
+
+    The `pirg_lattice` item is brought in and read
+    ([`PIRG_LATTICE_STUDY.md`](studies/PIRG_LATTICE_STUDY.md)). Its own test
+    passes 26 of 26 groups in place and its `decide` oracle is sound down to
+    margins of 2^-60, but the Farey witness it issues is the tree's own
+    condition (`rational_approx.farey_certificate`), so the gain is the *cap* —
+    a decision that refuses when its declared denominator cap cannot force it —
+    and exact reconstruction from a residue. Nothing is wired.
+
+    The `Process-Based Exact Arithmetic` folder is measured in
+    [`EXACT_COMPARE_STUDY.md`](studies/EXACT_COMPARE_STUDY.md) §8: its three
+    phase suites print their verification lines, its epistemic bench prints six
+    comparisons (five exact equal, one undetermined), and its canonical
+    multi-radical equality is carried as `reasoning/exact_surd.py` so `tool
+    compare` answers `sqrt(8)*sqrt(8)` equal to `8` at 0 bits while `pi`
+    against itself and non-denestable nested roots stay undecided. All five
+    section checks hold there; its LLL decimal recognizer and approximate-input
+    floor are the declared follow-up.
+
+14. **The repository, reorganised to the directive** (the owner's revaluation,
+    13 December 2026). The directive is stated at the head of
+    [`PROJECT_DIRECTIVES.md`](PROJECT_DIRECTIVES.md): a geometric language
+    machine, measured by **capability** (derive, address or refuse better) and
+    by **scope** (the same on more material), exact on every path that feeds a
+    result, with any float-like site declared and flagged. The map is now a
+    rule rather than a paragraph ([`GLM_REPOSITORY_MAP.md`](GLM_REPOSITORY_MAP.md),
+    `glm_universal/layout.py`, `python3 -m glm_universal.tools layout`): five
+    faces — `machine`, `knowledge`, `supply`, `record`, `state` — one path
+    rule, and every top-level entry placed.
+
+    What is owed: the two root documents that are records of rounds rather
+    than state — `MASTER_PLAN.md` (232 phase records) and `WHITEBOARD.md` (the
+    round in flight) — move under `archive/`, which is the directory the
+    corpus's own rule calls a record. The move needs the document address book
+    re-taken by `corpus --write`, and that command is held (12 December 2026,
+    `AGENTS.md` §0); the same release covers `corpus --check`, which is what
+    would confirm every relative link and every tier-0 block in the rewritten
+    map. Nothing is claimed current until it runs.
+
+    A review that goes with the release: the package has 24 sibling
+    sub-packages whose reading order the map states but no test enforces, and
+    `studies/` is one flat folder of about 250 studies. Both are named in
+    `GLM_REPOSITORY_MAP.md` and neither is moved: a study's path is its
+    address, so grouping them is a decision with a re-take behind it.
 
 ### 2.2 Smaller follow-ups left by closed studies
 
@@ -1221,6 +1452,12 @@ round from §2.1 or taken as a short round of its own.
 
 ### 2.3 Waiting on the owner
 
+* **Release the standing checks (12 December 2026):** the corpus checks, the
+  cache census, the pinned takes and the sign-off gates are halted by the
+  owner's decision, because they cost the round and did not help the work. A
+  session asks before it runs one. `corpus --unlock` releases them, and
+  [`AGENTS.md`](AGENTS.md) §0 says what each cost and what a round does
+  instead.
 * **From the repository check (31 October 2026):**
   * run `scripts/rebuild_lean.sh` and `scripts/check_repository.sh` on a
     machine with Lean (elan) and pytest, and send back the two logs in

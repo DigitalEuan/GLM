@@ -12,6 +12,42 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 15 December 2026 (Phase 296: the seven open school operation cases answer through the school frame, 21 forms in all; `tool school` reads 25 answered as supplied and 26 as read, 0 wrong, 12 of 12 marks, leaving the 14 walls; the probe widens to 34 questions and the cached grammar figure reads 2 correct, 1 wrong and 31 refused, with the question path at 33 correct, 0 wrong and 1 refusal).*
+
+*Last altered 15 December 2026 (Phase 294: the Lean-file, test-file and test-file-count markers follow the two Lean derivation certificates and two new test files).*
+
+*Last altered 15 December 2026 (Phase 293: the test-file marker follows the new test file, 339).*
+
+*Last altered 13 December 2026 (Phase 245: the intake's `glm_gain` field is written for the five records that lacked it, each from its own study, so the check stands at 64 records, 0 errors and 21 notes and no record carries the note).*
+
+*Last altered 13 December 2026 (Phase 244: the intake writes `glm_gain` — `intake gain <id> --gives ... --reaches ... --shows ...`, so `hidden_memory`'s field is written and the check's note is gone (26 notes of 64 records); the hidden-memory frame lost an unread key, two unneeded phrasings, a sentence and four tests, its checks still 8 and its set still 6 / 2 / 0).*
+
+*Last altered 13 December 2026 (Phase 243: the hidden-memory benchmark in use — `tools hidden-memory` prints its verification and gains, a frame answers 8 declared questions (6 correct, 2 refused by name, 0 wrong) and the item records its `glm_use`).*
+
+*Last altered 13 December 2026 (Phase 241: the two Lean statements the engineering study owed — `S = P + jQ` and `|S|^2 = P^2 + Q^2` in `EngineeringWheels.lean`, checked statically and **not built** here, and the next development task declared).*
+
+*Last altered 13 December 2026 (Phase 240: the typed phasor operators across wheel W4's rotational pair — 4 statements, and 7 of 10 rotational questions answered with 3 refused by name).*
+
+*Last altered 13 December 2026 (Phase 239: the typed phasor operators across wheel W5 — 4 statements, and 7 of 10 mechanical questions answered with 3 refused by name).*
+
+*Last altered 13 December 2026 (Phase 238: the lossy line — a real loss factor after the rotation, 10 checks, and 7 of 10 declared questions answered with 3 refused by name).*
+
+*Last altered 13 December 2026 (Phase 237: exact AC power — the `phasor` frame, 17 checks, and 10 of 12 declared questions answered with 2 refused by name).*
+
+*Last altered 13 December 2026 (Phase 236: the lossless line has words — the `line` frame of the engineering surface, 9 of 12 questions answered and 3 refused by name).*
+
+*Last altered 11 December 2026 (the declared placement and the bracket track: `tool place` takes a placement the caller declares — centres, words and a side — and certifies it in the exact arithmetic; the 555 rotated rows are decided by a rational bracket of each decimal angle's cosine and sine, not refused — `tool place row <n>` answers with the bracket, its clearance interval and the gap to the stored side).*
+
+*Last altered 11 December 2026 (the squares item's method as a placement certificate: `tool place` certifies a declared arrangement exactly — inside or outside, apart or overlapping, the worst pair's slack, the contacts and the density — and reads the three laws the method carries: 555 beats all tilted and 445 ties none, the clearance's price 5.3231178×10⁻⁸, the tilts' gain 6.729185574, and a pose outside the word set refused by name — `studies/PACKING_METHOD_STUDY.md`).*
+
+*Last altered 11 December 2026 (the elf item's method as a costed derivation: `tool reach` writes the shortest exact program it finds from the given 1, 2, 3 to a target and states its instruction cost — 24 in 3, 240 in 4, 759 in 5, 4096 in 4 — and refuses the two landmarks past the layer cap by name, 5 of 5 marks — `studies/ELF_METHOD_STUDY.md`).*
+
+*Last altered 11 December 2026 (the two supplied items the owner made ready: `tool elf` reading the 1,000 elf programs on the tree's own integer interpreter — 1,000 of 1,000 valid at 196,967 instructions, the item's own figure — and `tool squares` reading the square table exactly — 445 angle-0 rows verified, 555 refused as rotated, 555 beating the grid, the score a rational interval — `studies/ELF_PROGRAM_STUDY.md` and `studies/SQUARE_TABLE_STUDY.md`).*
+
+*Last altered 11 December 2026 (the four register facts: four rows in `reasoning/science_facts`, read by the planner's `science-fact` frame, two of them from a register the tree already held, so 19 of the forty answer as supplied and 20 as read, 0 wrong — `studies/SCHOOL_FACTS_STUDY.md`).*
+
+*Last altered 11 December 2026 (the school forms: fourteen declared shapes read by the planner's `school` frame, so a school question of those shapes answers on the ordinary path; and `tool school` asking the owner's forty twice — 15 answered as supplied, 16 as read, 0 wrong in either pass — `studies/SCHOOL_FORTY_STUDY.md`).*
+
 *Last altered 31 October 2026 (repository check: every command run from the repository root with `PYTHONPATH=src`; 22 directives, live verdict 22 of 22; rows for the intake, the study manifests, the study index and links, the Lean static check and the two owner-run scripts; the rows re-measured on the rebuilt modules, and the absorbed wheels; later the same day the new wheels staged until the owner's Lean build, and the intake rows: Lean written / Lean verified, the build record, staged code; then the new wheels installed provisionally by the owner's decision).*
 
 *Also 6 December 2026 (the exact-arithmetic round: the paragraph on the decision about a dynamical case — the `dynamics` query kind announced where the ordering and extremum operations are, with the four domains, the off-battery decisions and the `report dynamics` re-read; the report-subjects count follows it to 68).*
@@ -23,6 +59,113 @@
 ---
 
 This is the standing description of the system, the instrument table, and the commands that re-verify it; what is still to do is in [`STATUS.md`](STATUS.md).
+
+**The school forms (11 December 2026; 21 forms since 15 December 2026).**
+Twenty-one school forms are declared in
+`reasoning/school_forms` -- a percent, a third angle, a mean speed, a force, a
+kinetic energy, a wave's speed, Ohm's law, two resistors in parallel, a slope, a
+base-2 logarithm, a multiset permutation, a modulus, a circle's area, a right
+triangle's sine, collected like terms, rational quadratic roots, a derivative,
+a definite integral, a sine limit, a projectile's exact height and a photon's
+rounded energy -- and the typed planner's `school` frame reads them, so a
+question of those shapes is answered on the ordinary path
+(`GLM.py -q "what is 25% of 160"` gives 40). `tool school` asks the owner's
+forty supplied questions twice, as supplied and as the machine reads them: 25
+answered as supplied, 26 as read, 0 confidently wrong in either pass, and the
+14 remaining reading refusals are walls; the supplied pass additionally refuses
+`school-20`'s wording (`the quadratic equation`) as a half match.  Each law those forms use is declared once, in
+`reasoning/physics_laws`, and read from there by the typed planner too; and a
+form answers only when it consumes the whole question, so a word it does not
+read refuses the question and is named in the refusal. That record is the list [`STATUS.md`](STATUS.md) §2.1 item 12 works
+from, and [`studies/SCHOOL_FORTY_STUDY.md`](studies/SCHOOL_FORTY_STUDY.md) is its
+study.
+
+**The two supplied items the owner made ready (11 December 2026).** `tool elf`
+reads the elf calculator of `hiding_in_floats`: it runs each of the 1,000
+supplied programs on the tree's own integer interpreter and decides it — every
+target reached, inside the value limit, every division exact, inside the 48
+registers the puzzle names — and the instruction total it counts is 196,967,
+which is the item's own figure. The second supplied file is valid too, at
+180,961 instructions, re-measured after the supplied file changed in
+`a0d5c059`. `tool squares` reads the supplied square table exactly:
+the 1,000 rows and the 500,500-row submission, `L` kept as its 39-place decimal
+and never as a float; 445 angle-0 rows verified in `Fraction` arithmetic with 0
+overlaps and 65,832,167 pairs decided; 555 rows refused as rotated, because a
+rational angle's cosine is transcendental and the item's own vocabulary holds
+no exact half-extent for it; 555 rows beating the grid, decided by an integer
+comparison; and the score a rational interval at 128 bits. Four of that
+reader's five declared marks hold and the fifth fails as a finding: the table
+scores 22.208484395432477..., its own metadata records 22.217428576459..., and
+the project documents record 22.208484418. The two records are
+[`studies/ELF_PROGRAM_STUDY.md`](studies/ELF_PROGRAM_STUDY.md) and
+[`studies/SQUARE_TABLE_STUDY.md`](studies/SQUARE_TABLE_STUDY.md).
+
+**The elf method, on the answering path (11 December 2026).** The item's gain
+is its method, not its table: a small exact machine whose score is the number
+of instructions. `reasoning/reach_program.py` takes the other half of it — the
+machine **writes** the program instead of reading it. From the declared given
+`1, 2, 3` it searches by instruction count, stops at a declared budget of 6
+instructions and a cap of 40,000 states in one layer, and states the cost of a
+target: 24 in 3 (`1+3=4; 2*3=6; 4*6=24`), 48 in 3, 240 in 4, 759 in 5 and 4096
+in 4. A target the cap stops is refused with the cause
+`undecided_within_budget`; 196560 and 196883 are refused that way rather than
+given a guessed length. The program is replayed by the elf interpreter, so the
+certificate is the item's rule and not a second arithmetic. `tool reach` prices
+the GLM's landmark counts, `tool reach 24` one target and `tool reach 24 from
+2 3 4` one target from other given values, and the cost moves (3 against 2), so
+a price is always relative to its given;
+[`studies/ELF_METHOD_STUDY.md`](studies/ELF_METHOD_STUDY.md) is its study.
+
+**The packing method, on the answering path (11 December 2026).** The squares
+item's method is a placement certificate, and `reasoning/placement.py` holds
+it. A placement is unit squares with exact centres and spinors; containment is
+two interval tests per square and separation is a four-way separating-axis test
+per pair, so every comparison is a sign test over a word set — the axis, a
+rational spinor `t = p/q`, and 45° (the one word that leaves the rationals, by
+`√2`). The certificate carries the worst pair's slack (the clearance), the
+pairs at exactly zero slack (contacts), the pairs below zero (violations) and
+the density `n / L²`. `tool place` states the three laws the tree now measures
+on the supplied table: 555 rows beat the grid and every one carries a tilted
+square, the 445 that tie carry none; the ties' excess over the grid sums to
+5.3231178×10⁻⁸ of score and the tilts' gain to 6.729185574; and a pose outside
+the word set is refused by name, never rounded. `tool place pair` certifies a
+declared two-square arrangement at clearance 0 and density `6 − 4·√2`, and
+`tool place row 5` states one row's density and its word. The reading for the
+machine's own figures is the item's: the last digits of a quoted figure belong
+to the clearance that wrote them, and a word the machine cannot write must be
+refused rather than rounded;
+[`studies/PACKING_METHOD_STUDY.md`](studies/PACKING_METHOD_STUDY.md) is its
+study.
+
+**A placement the caller declares, and the bracket track (11 December 2026).**
+`tool place` no longer certifies only one fixed pair. The caller writes
+`x y word` items and a side — for example `place 0.5 0.5 axis; 1.7071067812
+0.7071067812 45 at 2.4142135624` — and `parse_placement` reads it, with
+`axis`, `45` and `t=p/q` as the words and a rational or a decimal as a
+coordinate. `certify` decides it in the exact surd arithmetic, so a decimal
+pose is certified honest to its own digits: the declared pair at
+`1.7071067812` has clearance 1.3×10⁻¹¹, not the exact 0 of the word pair, and
+the certificate says which it is.
+
+The 555 rows whose cells carry a decimal angle are no longer refused. The
+bracket track (`certify_bracket`) brackets each angle's cosine and sine by the
+tree's own series at 40 bits, tests containment and the four separating axes
+as interval tests, and answers `ok`, `overlap` or `ambiguous` — the last only
+when no side of a comparison is forced. Row 5 decides `ok` with clearance
+8.91×10⁻¹⁰ and sits 3.69×10⁻¹⁰ inside its stored side, which is the clearance's
+price measured rather than assumed. `tool place row 5` answers with it, and
+`tool place` with no argument is still the method's census.
+
+**The science facts (11 December 2026).** Four register facts the forty asked
+for stand in `reasoning/science_facts` -- water's chemical symbol, the pH of
+pure water, the SI unit of force, and the particle that sets an element's
+atomic number -- and the planner's `science-fact` frame reads them.  Two of the
+four are read from a register the tree already kept (the molecule register's
+water row and the semantic lexicon's `measured_in` relation), so the value
+exists once; the other two are supplied rows that carry the condition they hold
+at.  A subject no row holds refuses and names the subject.  The supply is the
+intake item `school_facts`, and [`studies/SCHOOL_FACTS_STUDY.md`](studies/SCHOOL_FACTS_STUDY.md)
+is its study.
 
 *Split out of [`STATUS.md`](STATUS.md) in Phase 111, so that the status
 document can be a list of what is still to do. This file holds the present
@@ -47,16 +190,17 @@ runs locally, and their logs in `scripts/logs/` are read by the next round.
 | end-to-end CLI evaluation | `python3 -m glm_universal.evaluation --jobs 8` | **<!--figure:evaluation-case-count-->245<!--/figure--> / <!--figure:evaluation-case-count-->245<!--/figure-->** — 149 answered, 28 refused as expected (all `boundary`, no `gap`), 0 unexpected refusals, 0 confidently wrong, 0 errored |
 | benchmark suites | `python3 -m glm_universal.benchmarks` | **2,389 / 2,390** across 5 suites, every suite above its baseline |
 | capability probes | `python3 -m glm_universal.capabilities` | 33 probes — 20 hold, 13 break, 0 errored, 0 surprises |
-| Lean development | `lake build` (repository root) | <!--figure:lean-files-->433 Lean files<!--/figure-->, **0 `sorry`** |
+| Lean development | `lake build` (repository root) | <!--figure:lean-files-->435 Lean files<!--/figure-->, **0 `sorry`** |
 | figures | `python3 -m glm_universal.figures --write` | regenerates `FIGURES.md`; every documented count |
 | corpus | `python3 -m glm_universal.corpus --check` | the tier contract, the archive partition, the coverage claim of `ENTRY.md`, every generated block and every derived cache — **current**, no drift |
+| layout | `python3 -m glm_universal.tools layout` | the five faces of the tree, every top-level entry placed in one, and the two moves the map declares — **0 of 2 landed**: they wait on the held `corpus --write` that re-addresses the documents |
 | construction ladder | `python3 -m glm_universal.tools ladder` | **462 / 568** queries named correctly with **0** wrong on the eleven-rung ladder, against **327** for the note's five rungs and **283** for the best single rung |
 | norm-family ladder | `python3 -m glm_universal.tools normladder` | the repaired **<!--figure:normesc-rungs-->10<!--/figure-->**-rung norm ladder names **<!--figure:normesc-correct-->467<!--/figure-->** of **<!--figure:normesc-queries-->568<!--/figure-->** correctly with **<!--figure:normesc-wrong-->0<!--/figure-->** wrong; the full **<!--figure:normesc-family-rungs-->12<!--/figure-->**-rung family it repairs answers **<!--figure:normesc-family-wrong-->1<!--/figure-->** wrongly and is **not safe** |
 | escalated operations | `python3 -m glm_universal.tools operations` | **<!--figure:opesc-count-->7<!--/figure-->** operations other than retrieval measured against substrate-removed controls; every one gains, and **one of them — program text — answers <!--figure:opesc-program-wrong-->14<!--/figure--> queries wrongly and is reported unsafe** |
 | second reading | `python3 -m glm_universal.tools second-reading` | **<!--figure:secondread-adopted-->1<!--/figure-->** of **<!--figure:secondread-configurations-->6<!--/figure-->** declared guard configurations is adopted — `<!--figure:secondread-shipped-->strict+margin<!--/figure-->` takes the program-text operation to **<!--figure:secondread-program-correct-->422<!--/figure-->** correct and **<!--figure:secondread-program-wrong-->0<!--/figure-->** wrong, giving up **<!--figure:secondread-given-up-->105<!--/figure-->** answers where matched refusal removes **<!--figure:secondread-matched-removes-->3<!--/figure-->** of the thirteen |
 | field surface | `python3 -m glm_universal.tools fieldsurface` | the surface answers **<!--figure:fieldsurface-moved-->9<!--/figure-->** of the **<!--figure:fieldsurface-held-->10<!--/figure-->** questions the oracle found held and unreachable — exactly the **<!--figure:fieldsurface-predicted-->9<!--/figure-->** declared reachable before the run — taking the probe from **<!--figure:fieldsurface-parsed-before-->6<!--/figure-->** parsed to **<!--figure:fieldsurface-parsed-after-->15<!--/figure-->**; it is `table`, not reasoning |
 | ordering operation | `python3 -m glm_universal.tools ordering` | the operation answers **<!--figure:ordering-answered-->4<!--/figure-->** of the **<!--figure:ordering-declared-count-->7<!--/figure-->** comparisons declared before the run and refuses **<!--figure:ordering-refused-->3<!--/figure-->** under **<!--figure:ordering-reasons-->3<!--/figure-->** named reasons — **<!--figure:ordering-as-declared-->7<!--/figure-->** of **<!--figure:ordering-declared-count-->7<!--/figure-->** as declared — and closes the last held-and-unreachable probe question, taking it to **<!--figure:ordering-parsed-after-->16<!--/figure-->** parsed |
-| typed planner | `python3 -m glm_universal.tools plans` | the frozen probe through the planner scores **<!--figure:plans-probe-correct-->19<!--/figure-->** correct, **<!--figure:plans-probe-wrong-->0<!--/figure-->** wrong, **<!--figure:plans-probe-refused-->1<!--/figure-->** refused; **<!--figure:plans-held-correct-->86<!--/figure-->** correct and **<!--figure:plans-held-correct-refusal-->22<!--/figure-->** correct refusals of **<!--figure:plans-held-total-->110<!--/figure-->** held-out questions with **<!--figure:plans-held-wrong-->1<!--/figure-->** wrong; the hostile stress set **<!--figure:plans-stress-wrong-->0<!--/figure-->** wrong |
+| typed planner | `python3 -m glm_universal.tools plans` | the frozen probe through the planner scores **<!--figure:plans-probe-correct-->26<!--/figure-->** correct, **<!--figure:plans-probe-wrong-->0<!--/figure-->** wrong, **<!--figure:plans-probe-refused-->8<!--/figure-->** refused; **<!--figure:plans-held-correct-->86<!--/figure-->** correct and **<!--figure:plans-held-correct-refusal-->22<!--/figure-->** correct refusals of **<!--figure:plans-held-total-->110<!--/figure-->** held-out questions with **<!--figure:plans-held-wrong-->1<!--/figure-->** wrong; the hostile stress set **<!--figure:plans-stress-wrong-->0<!--/figure-->** wrong |
 | extremum operation | `python3 -m glm_universal.tools extremum` | the operation folds **<!--figure:extremum-answered-->4<!--/figure-->** of the **<!--figure:extremum-declared-count-->8<!--/figure-->** columns declared before the run and refuses **<!--figure:extremum-refused-->4<!--/figure-->** under all **<!--figure:extremum-reasons-->4<!--/figure-->** of its named reasons — **<!--figure:extremum-as-declared-->8<!--/figure-->** of **<!--figure:extremum-declared-count-->8<!--/figure-->** as declared — and reports **<!--figure:extremum-ties-->1<!--/figure-->** tie as a tie rather than resolving it |
 | scale conversions | `python3 -m glm_universal.tools scales` | the declared table of **<!--figure:scales-rows-->10<!--/figure-->** scales over **<!--figure:scales-quantities-->4<!--/figure-->** quantities answers **<!--figure:scales-answered-->7<!--/figure-->** of the **<!--figure:scales-declared-->12<!--/figure-->** questions declared before the run and refuses **<!--figure:scales-refused-->5<!--/figure-->** — **<!--figure:scales-as-declared-->12<!--/figure-->** of **<!--figure:scales-declared-->12<!--/figure-->** as declared — and relates **<!--figure:scales-bridged-->8<!--/figure-->** of the **<!--figure:scales-pairs-->7,875<!--/figure-->** pairs of the **<!--figure:scales-numeric-->126<!--/figure-->** numeric scales, leaving every other pair refused |
 | corpus resample | `python3 -m glm_universal.tools corpus-resample` | every sub-corpus that drops one Lean file (**171**) and every stride offset (**22** and **45**), read off one census of **4,572** declaration and **4,572** goal queries under ten rankings: **1** effect among **18** reading-and-set pairs (`native2` ≥ `features` on the declarations, **99.4 %** / **95.5 %**); W2, W4, W6, N1, N2 and the three post-hoc readings draws; the control `native2` = `features2` holds in **88.3 %** / **77.3 %**; **6 / 7** marks met; the citation index reads one-letter bound variables as citations (**3,231** of **15,012** edges) |
@@ -119,7 +263,7 @@ runs locally, and their logs in `scripts/logs/` are read by the next round.
 | discourse state | `python3 -m glm_universal.tools discourse-state` | a tie carried as a column, the fourth shape and follow-ups on every surface: **7 / 7** column, **16 / 16** fourth-shape and **6 / 6** surface cases as declared, **0** wrong; Phase 55's layer gives 0 of the 20 new-behaviour cases as declared, the session alone 0 of the 5 surface answers; **15 / 15** of Phase 55's follow-ups hold but the 1 declared move; **32 / 32** column cells equal the answer asked alone; no answer to any of 3056 earlier strings changes; 8 of 8 marks met |
 | role--filler binding | `python3 -m glm_universal.tools binding` | a typed relation written as one 24-bit word gives the filler's reading back with no side condition; naming the filler recovers **<!--figure:binding-recovered-->6<!--/figure-->** of the **<!--figure:binding-declared-count-->12<!--/figure-->** bindings declared before the run and refuses **<!--figure:binding-refused-->6<!--/figure-->** — **<!--figure:binding-as-declared-->12<!--/figure-->** of **<!--figure:binding-declared-count-->12<!--/figure-->** as declared — because only **<!--figure:binding-nameable-->424<!--/figure-->** of the **<!--figure:binding-carriers-->1,143<!--/figure-->** carriers read uniquely, the worst fibre holding **<!--figure:binding-largest-fibre-->136<!--/figure-->** |
 | plan store | `python3 -m glm_universal.runtime.plan_store` | a resolved follow-up kept against a digest of the whole conversation replays **<!--figure:planstore-replayed-->15<!--/figure-->** of **<!--figure:planstore-declared-count-->15<!--/figure-->** unchanged, refusals included (**<!--figure:planstore-refusals-replayed-->7<!--/figure-->** of **<!--figure:planstore-refusals-->7<!--/figure-->**), taking the licensing trials from **<!--figure:planstore-trials-first-->27<!--/figure-->** to **<!--figure:planstore-trials-replayed-->0<!--/figure-->**; keyed by the follow-up text alone it answers **<!--figure:planstore-coarse-wrong-->8<!--/figure-->** of the fifteen with another conversation's antecedent |
-| engineering surface | `python3 -m glm_universal.tools engineering` | on **63** engineering questions committed before the code: **53** correct, **10** correct refusals, **0** wrong (both existing paths: 0 correct, 53 refused); formula wheels **41 / 41** at SI7 and EXT10; Smith chart **16 / 16**; force-voltage analogy **9 / 9** laws each way; delta-sigma **6 / 6** |
+| engineering surface | `python3 -m glm_universal.tools engineering` | on **63** engineering questions committed before the code: **53** correct, **10** correct refusals, **0** wrong (both existing paths: 0 correct, 53 refused); formula wheels **41 / 41** at SI7 and EXT10; Smith chart **16 / 16** and its lossless line **8 / 8** (exact at a whole number of quarter turns, refused by name otherwise), asked in words on **12** questions — **9** answered and **3** refused by name, **0** wrong; the lossy line **10 / 10** with its loss refused `LINE_LOSS_NOT_IN_RANGE` off `[0, 1]`, on **10** declared questions — **7** answered, **3** refused by name, **0** wrong; the typed operators **4 / 4** statements across wheel W5, on **10** mechanical questions — **7** answered, **3** refused by name, **0** wrong; and the same operators **4 / 4** statements across wheel W4's rotational pair, on **10** rotational questions — **7** answered, **3** refused by name, **0** wrong (a mixed pair is refused before any arithmetic); exact AC power **17 / 17** checks, and **12** declared questions **10** answered and **2** refused by name, **0** wrong, against **0** answered on the surface without the frame; force-voltage analogy **9 / 9** laws each way; delta-sigma **6 / 6** |
 | carried fork | `python3 -m glm_universal.tools carried-fork` | the six deep-hole candidates carried until a later decision: **0 wrong** from every certified stage; 592,268 of 658,812 declared-case reads answered (the 90 % mark missed at 32 cases), 4,224 / 4,224 second readings, 3,840 / 3,840 unsure-set reads; 1,771 / 1,771 ties lift to a certified A₁²⁴ Leech deep hole; the soft estimate right on 512 / 768 (mark missed) |
 | designed substrate | `python3 -m glm_universal.tools designed-substrate` | the owner's substrate study brought in: two new certified fork stages — the seven-bit **sender tag** resolves **680,064 / 680,064** tied reads, 0 wrong (the hard word alone resolves 0), and the **soft certificate** resolves **768 / 768** reads of the gentle ensemble, 0 wrong, and refuses all 768 of K4b; the eight declared alternative codes each miscorrect 2,695–4,480 four-flip corruptions silently, the GLM's code 0; 7 of 8 marks ([`DESIGNED_SUBSTRATE_STUDY.md`](studies/DESIGNED_SUBSTRATE_STUDY.md)) |
 | protected tag | `python3 -m glm_universal.tools protected-tag` | the `carrier` query kind and a sender tag with a code of its own: the fifteen-bit tag at radius 2 and the eleven-bit tag at radius 1 resolve **680,064 / 680,064** tied reads with up to their radius of flipped tag bits, 0 wrong (the seven-bit tag with one flip: 28,096 wrong); on 523,204 reads with five to seven flips the decoder alone answers 409,860 wrongly and a tag none; 6 of 7 marks ([`PROTECTED_TAG_STUDY.md`](studies/PROTECTED_TAG_STUDY.md)) |
@@ -146,7 +290,7 @@ runs locally, and their logs in `scripts/logs/` are read by the next round.
 | measurands | `python3 -m glm_universal.tools measurands` | kinds of quantity, temperature levels and differences, the SI's defining constants: **10 / 10** kind, **15 / 15** temperature and **6 / 6** constant cases as declared, **0** wrong; the dimension-only control answers all **5** kind mismatches; **5 / 5** amended earlier verdicts; rounds one to four held; **17 / 17** chain scripts `VERIFIED`, every mutation rejected; 7 of 7 marks met |
 | integer decision | `python3 -m glm_universal.tools integer-decision` | the Omega test behind `INTEGER_UNDECIDED`: **22 / 22** declared questions as declared, **0** wrong (round three refused all 22); the declared battery **600 / 600** in agreement with enumeration, **0** undecided (round three **31**); **22 / 22** scripts `VERIFIED True`, **22 / 22** mutated Omega trees rejected; round three's corpus unchanged; 6 of 6 marks met |
 | confidence floor | `python3 -m glm_universal.tools confidence-floor` | a declared grid of **7** thresholds hunted at **5** rates over an exact channel census: the working threshold **9999/10000** up to 1/50, **999/1000** at 1/20, **none** at 1/10 (there the graded answer, not a refusal); the promise `P(wrong \| answered) ≤ 1 − t` kept in **210 / 210** cells, and in **210 / 210** with the rate overdeclared (**30** broken underdeclared); **15 / 16** runtime programs as declared, one declaration wrong; **6 / 7** marks |
-| blockers probe | `python3 -m glm_universal.tools blockers` | the pre-registered language probe scores **<!--figure:probe-correct-->2<!--/figure-->** correct, **<!--figure:probe-wrong-->1<!--/figure-->** wrong, **<!--figure:probe-refused-->17<!--/figure-->** refused of **<!--figure:probe-questions-->20<!--/figure-->** — **below the declared pass mark of <!--figure:probe-pass-mark-->10<!--/figure-->**, a declared failure |
+| blockers probe | `python3 -m glm_universal.tools blockers` | the pre-registered language probe scores **<!--figure:probe-correct-->2<!--/figure-->** correct, **<!--figure:probe-wrong-->1<!--/figure-->** wrong, **<!--figure:probe-refused-->31<!--/figure-->** refused of **<!--figure:probe-questions-->34<!--/figure-->** — **below the declared pass mark of <!--figure:probe-pass-mark-->17<!--/figure-->**, a declared failure |
 | pipeline kit (rule induction) | `python3 -m glm_universal.tools pipeline-kit` | the owner's pipeline kit in the GLM: its bridge **0** failures in **2,000** words on `leech2`; `tool induce` over **15** families and **2,250** queries: **2,121** right, **0** wrong, **129** refused, against **12** and **19** wrong for the eager controls; `flood_fill` and `bfs_shortest` **0 → 49 / 50** each; 12 of 12 marks ([`PIPELINE_KIT_STUDY.md`](studies/PIPELINE_KIT_STUDY.md)) |
 | colour induction | `python3 -m glm_universal.tools colour-induction` | `tool induce` on colour grids and objects, and `tool arc` on the 50 stored ARC tasks: **683** right, **0** wrong, **397** refused of **1,080** in-vocabulary queries; ARC **2** of **50** right, **0** wrong; 8 of 12 marks ([`COLOUR_INDUCTION_STUDY.md`](studies/COLOUR_INDUCTION_STUDY.md)) |
 | frame plane | `python3 -m glm_universal.tools frame-plane` | `tool frame` in 1+2 dimensions: **536** right, **0** wrong of **1,080** inside its families, **0** wrong of **360** outside; Thomas–Wigner **60 / 60** with the exact Wigner rotation; 8 of 8 marks ([`COLOUR_INDUCTION_STUDY.md`](studies/COLOUR_INDUCTION_STUDY.md)) |
@@ -301,30 +445,30 @@ of the thirteen. What the guards promise rather than score is proved in
 [`SECOND_READING_STUDY.md`](studies/SECOND_READING_STUDY.md).
 
 **What blocks fuller reasoning, measured rather than asserted.** The
-pre-registered language probe — **<!--figure:probe-questions-->20<!--/figure-->**
-questions, pass mark **<!--figure:probe-pass-mark-->10<!--/figure-->** — scores
+pre-registered language probe — **<!--figure:probe-questions-->34<!--/figure-->**
+questions, pass mark **<!--figure:probe-pass-mark-->17<!--/figure-->** — scores
 **<!--figure:probe-correct-->2<!--/figure-->** correct,
 **<!--figure:probe-wrong-->1<!--/figure-->** wrong,
-**<!--figure:probe-refused-->17<!--/figure-->** refused: a declared failure,
+**<!--figure:probe-refused-->31<!--/figure-->** refused: a declared failure,
 kept as one. Widening the lexicon to
-**<!--figure:probe-lexicon-held-->57<!--/figure-->** of the probe's
-**<!--figure:probe-lexicon-words-->69<!--/figure-->** content words moved the
+**<!--figure:probe-lexicon-held-->62<!--/figure-->** of the probe's
+**<!--figure:probe-lexicon-words-->127<!--/figure-->** content words moved the
 score by nothing, so the binding blocker is the absence of a parser from open
-language to a query kind, and only
-**<!--figure:probe-derived-->2<!--/figure-->** measured results are derivation
-rather than lookup or addressing. Write-up:
+language to a query kind, and the question path reads 33 correct, 0 wrong and 1
+refusal of 34 with all 34 paraphrases kept (the typed planner answers 26 and the
+frames 7). Write-up:
 [`BLOCKERS_STUDY.md`](studies/BLOCKERS_STUDY.md).
 
 **One question path, and the tools on it.** `runtime/router.py` gives a text
 to the first surface of `runtime/toolbox.py`'s catalogue that reads it — the
 toolbox (`tools`, `tool <name>`), reverse Three Column Thinking (a text that
 starts with one of its operation prefixes), the Python dialect (a program whose loaded
-names are all bound), the engineering surface (its eight frames), then the
+names are all bound), the engineering surface (its eleven frames), then the
 typed planner — and `GLM.py --ask` prints the surface beside the answer. The
 eight tools are the modules the wiring audit found unreached (`moonshine`,
 `llvq`, `pcgs`, `salvage`, `salvage second`, `deep dive`, and `tie break` and
 `stability` for one named Lean declaration). `-q` still reads through the
-planner and the grammar. The engineering surface's eighth frame derives
+planner and the grammar. The engineering surface's `union` frame derives
 *across wheels* over the union of the ten wheels, with a shared name one
 variable only where a declared junction identifies it
 (`engineering/union.py`). Recomputed by `tools connected`; proved in
@@ -1006,7 +1150,12 @@ triaged laws. The two stream rules are proved
 `gosper_emit_sound`). Eleven declared English openings
 (`toolbox.TOOL_PHRASES`, e.g. "what is the continued fraction of X") reach a
 tool only after the planner, the grammar and the stepwise planner have all
-refused, and only if the tool answers. `toolbox.wiring_census` takes the
+refused, and only if the tool answers. An opening may match text an earlier
+surface answers -- `is pi less than 355/113` matches the `compare` opening, and
+the `compare` kind answers it first -- so what W6 forbids, and
+`tests/test_connected_two.py` measures, is that no declared question's verdict
+moves when `TOOL_PHRASES` is switched off: 0 of 461 on 13 December 2026, with 3
+matching an opening. `toolbox.wiring_census` takes the
 import closure of the answering path from source; every reasoning module
 outside it is declared in `toolbox.MEASUREMENT_ONLY` with its reason, and
 `tests/test_connected_two.py` fails on one that is neither. Recomputed by
@@ -1446,8 +1595,8 @@ so a confident wrong answer is worse than a refusal). Write-up:
 [`CAPABILITY_ASSESSMENT.md`](CAPABILITY_ASSESSMENT.md).
 
 **The Lean development, addressed.** `reasoning/lean_address.py` gives each of
-the <!--figure:lean-declarations-->9,845<!--/figure--> declarations a deterministic Leech address computed from 24 structural
-counts of its statement. Read back exactly <!--figure:lean-declarations-->9,845<!--/figure-->/<!--figure:lean-declarations-->9,845<!--/figure--> with 0 coordinate errors;
+the <!--figure:lean-declarations-->9,848<!--/figure--> declarations a deterministic Leech address computed from 24 structural
+counts of its statement. Read back exactly <!--figure:lean-declarations-->9,848<!--/figure-->/<!--figure:lean-declarations-->9,848<!--/figure--> with 0 coordinate errors;
 3989 distinct addresses, and the quantiser adds no conflation of its own;
 nearest-by-address shares a file 817 times against 35 for a SHA-256 control and
 29 for a seeded reshuffle, with chance at ≈ 0.80 %. `report lean`.
@@ -1461,7 +1610,7 @@ where the structural address holds 258 → 182. Write-up:
 [`ANONYMOUS_REGISTER_STUDY.md`](studies/ANONYMOUS_REGISTER_STUDY.md).
 
 **The standing rules, as instruments.**
-[`PROJECT_DIRECTIVES.md`](PROJECT_DIRECTIVES.md) states <!--figure:directives-->22 standing rules<!--/figure--> and
+[`PROJECT_DIRECTIVES.md`](PROJECT_DIRECTIVES.md) states <!--figure:directives-->24 standing rules<!--/figure--> and
 names the instrument for each. `reasoning/directives.py` parses that file and
 gives each instrument a live verdict (`report directives`) — **22 of 22** with
 every named instrument present (D17 date stamps, D18 wobble, D19 reversibility,
@@ -1492,8 +1641,8 @@ twenty questions rather than three samples. `tools oracle`. Write-up:
 **The field surface, and what it was worth.** `runtime/fields.py` answers one
 named field of one named row — `field atomic_weight_u of carbon` — over
 <!--figure:fieldsurface-tables-->14<!--/figure--> declared tables holding
-<!--figure:fieldsurface-rows-->21,067<!--/figure--> rows and
-<!--figure:fieldsurface-pairs-->119,980<!--/figure--> addressable `(row,
+<!--figure:fieldsurface-rows-->21,996<!--/figure--> rows and
+<!--figure:fieldsurface-pairs-->125,554<!--/figure--> addressable `(row,
 field)` pairs: the element and molecule source rows, one table per register's
 carrier attributes, the Lean address book, the package's own top-level
 definitions, and a registry of declared zero-argument functions whose returned
@@ -1608,7 +1757,7 @@ refused, which is what *declared* costs. `tools scales`. Write-up:
 
 **Typed question plans.** `runtime/semantic_plan.py` is the bridge from an
 English question to the operations the session already has:
-**<!--figure:plans-frames-->20<!--/figure-->** frames, each of which reads one
+**<!--figure:plans-frames-->26<!--/figure-->** frames, each of which reads one
 shape of question into a plan whose slots are grounded against the field
 surface and the row's own fields, run, and accepted only when every licensed
 plan agrees; with none licensed the answer is the grammar's own. Two frames
@@ -1710,7 +1859,7 @@ units reach `PROJECT_DIRECTIVES.md` (120 before Phase 78; see
 [`studies/ITERATION_COST_STUDY.md`](studies/ITERATION_COST_STUDY.md) §5g).
 
 The seven instruments in the ledger beside the
-<!--figure:test-files-->287 test files<!--/figure--> are `lean-build`,
+<!--figure:test-files-->343 test files<!--/figure--> are `lean-build`,
 `lean-sorry-free`, `capabilities`, `benchmarks`, `evaluation`, `replay` and
 `figures`. `replay` (Phase 174) is the evaluation's replay gate of Phase 171,
 column 3 run for every case expected answered, so the close runs it when what
@@ -1787,6 +1936,151 @@ PYTHONPATH=src python3 src/GLM.py -q "report escalation" --verify-tct
 PYTHONPATH=src python3 -m glm_universal.tools pipeline      # the wiring stages
 PYTHONPATH=src python3 -m glm_universal.tools directives    # the standing rules
 PYTHONPATH=src python3 -m glm_universal.tools signoff       # the ledger summary
+PYTHONPATH=src python3 -m glm_universal.tools layout        # the tree's five faces
+PYTHONPATH=src python3 -m glm_universal.tools nowmoment-ladder  # the ladder's rule, marks first
+PYTHONPATH=src python3 -m glm_universal.tools ghost-census      # the NOISE=0 census, marks first (6 s)
+PYTHONPATH=src python3 -m glm_universal.tools ubp-lexicon       # the two UBP tables, folded
+PYTHONPATH=src python3 src/GLM.py -q "what is the nowmoment ladder"  # the same, as a question
+PYTHONPATH=src python3 src/GLM.py -q "what is the rgb space"   # the RGB space, marks first
+PYTHONPATH=src python3 -m glm_universal.tools idle              # the parts nothing runs
+PYTHONPATH=src python3 -m glm_universal.tools spatial-arithmetic  # the item's encoding, threshold and precedence, the machine's own structures, and its calculator, marks first
+PYTHONPATH=src python3 -m glm_universal.tools spatial-calc "3+4*5"  # the item's calculator: the expression laid out as shapes, then read back (23)
+PYTHONPATH=src python3 -m glm_universal.tools totient  # the item's sub-cycles of an N-gon, marks first (9 s: the walk is the check)
+PYTHONPATH=src python3 -m glm_universal.tools lattice-shortcut  # the item's Leech metric on the machine's Golay code, marks first
+PYTHONPATH=src python3 -m glm_universal.tools item-depth  # D23's census: every folder of every item taken since 10 December 2026, its verdict, and the unread count
+PYTHONPATH=src python3 -m glm_universal.tools residue-anchor  # the item's Hensel square anchors: 1/3 at 97, 9409, 88529281, 7837433594376961, marks first
+PYTHONPATH=src python3 -m glm_universal.tools leech-class  # the item's 24-bit class map on the machine's own basis, composed by XOR, marks first
+PYTHONPATH=src python3 -m glm_universal.tools design-front  # the item's design solver: the exact Pareto front, the lowest-cost choice, and the gap
+PYTHONPATH=src python3 -m glm_universal.tools exact-interval  # the item's certified rational enclosures: sqrt by squaring, exp and log by series, pi by Machin
+PYTHONPATH=src python3 -m glm_universal.tools device-budget  # the item's log-domain device binding: its eight error terms, computed on the enclosures
+PYTHONPATH=src python3 -m glm_universal.tools route-assembly  # the item's exact route layer: the delta-sigma loop, a six-defect audit, the typed graph
+PYTHONPATH=src python3 -m glm_universal.tools axiom-graph  # the item's flattened axiom graph: 39 wheels, 94 axioms, exact exponents, refused joins named
+PYTHONPATH=src python3 -m glm_universal.tools discover-method "compute a square root"  # the item's discovery front end: candidates from this tree's own inventory, gaps named
+PYTHONPATH=src python3 -m glm_universal.tools machine-compose  # the item's machine template: a whole machine around one exact route, roles executed or named
+PYTHONPATH=src python3 -m glm_universal.tools machine-dynamic  # the item's time domain: the exact clocked loop or the square-root enclosure's grade walk
+PYTHONPATH=src python3 -m glm_universal.tools physical-plan  # the item's reference netlist and stage floorplan: exact part values, a SPICE-shaped deck
+PYTHONPATH=src python3 -m glm_universal.tools fabrication-plan  # the item's declared millimetre geometry: land patterns, stackup, router, parasitics, thermal, DRC
+PYTHONPATH=src python3 -m glm_universal.tools dynamic-plan  # the item's continuous device models: adaptive backward-Euler runs and the Lipschitz certificates
+PYTHONPATH=src python3 -m glm_universal.reasoning.derive_dashboard  # the aim's instrument: the round ledger, the live derivation census and the language probe
+PYTHONPATH=src python3 src/GLM.py -q "what is the spatial arithmetic"  # the same, as a question
 ```
 
 ---
+
+*Last altered 14 December 2026 (Phase 270: the `derive_dashboard` line above -- the aim's instrument, directive D24, a cleanup round that moves neither derive nor reach).*
+
+*Last altered 14 December 2026 (Phase 269: the `dynamic-plan` line above -- the item's `device.py` dynamic bindings with `dynamics.py`, run on certified enclosures, marks DY1 to DY6 of §15 met, with the certified global error envelope recorded as a gap).*
+
+*Last altered 14 December 2026 (Phase 268: the `physical-plan` and
+`fabrication-plan` lines above -- the item's `physical.py` with `fabrication.py`
+taken: the reference netlist with its exact part values and decimal deck, the
+stage floorplan, and the declared millimetre geometry with its stackup, router,
+parasitics, junction temperature and independent design-rule check, marks PC1 to
+PC5 met; and the load domain is data, so a fluid load reads as `fluidics` and
+never as `mechanical`).*
+
+*Last altered 14 December 2026 (Phase 267: the `machine-compose` and
+`machine-dynamic` lines above -- the item's `machine.py` with `dynamics.py`
+taken: the whole-machine template with nine roles and named gaps, the core grade
+chosen by the tree's own enclosure widths, the exact clocked loop and the
+square-root transient certified by squaring, marks MB1 to MB5 met).*
+
+*Last altered 14 December 2026 (Phase 266: the `axiom-graph` and
+`discover-method` lines above -- the item's `axiom_graph.py` with `discovery.py`
+taken: every declared wheel axiom as a typed node with its exact exponent, the
+declared joins with their refusals named, and a problem read into candidates
+from this tree's inventory only, marks AC1 to AC5 met).*
+
+*Last altered 13 December 2026 (Phase 265: the `route-assembly` line above --
+the item's `assembly.py` with `typed_graph.py` taken: the exact delta-sigma
+loop, a six-defect topology audit, and the typed graph, marks AB1 to AB5 met).*
+
+*Last altered 13 December 2026 (Phase 263: the `device-budget` line above --
+the first device binding taken, its eight-term log-domain budget computed on
+the enclosures and reproducing the item's eight printed totals, marks AA1 to
+AA4 met, with `assembly.py` named next).*
+
+*Last altered 13 December 2026 (Phase 262: the `exact-interval` line above --
+the exact core under the design solver taken: certified rational enclosures for
+sqrt, exp, log and pi, marks Z1 to Z4 met, with the three device bindings named
+as the next round on a proved base).*
+
+*Last altered 13 December 2026 (Phase 261: the `design-front` line above --
+the `cent_compiler/` folder surveyed (75 modules, 47,658 lines, its design test
+60 of 60 in place) and the design solver's exact decision core taken, marks Y1
+to Y5 met, with the device bindings and the assembly, axiom-graph, machine,
+dynamics and physical layers named as future work).*
+
+*Last altered 13 December 2026 (Phase 260: the `leech-class` line above now
+reports the item's corpus figures as reproduced -- 80,361 moves and 63,257
+class words from the study's own library archive on the machine's own basis,
+rank 24, one zero-class move).*
+
+*Last altered 13 December 2026 (Phase 259: the `leech-class` line above --
+the folder `docs/` of the `cent_compiler_v12` item read by its most developed
+system, the 24-bit class map, which the tree already holds in
+`substrate/leech2`; the audit is the round, marks X1 to X4 met, and the item's
+corpus figures are named and not run).*
+
+*Last altered 13 December 2026 (Phase 258: the `residue-anchor` line above --
+the folder `expand/` of the `pirg_lattice` item taken by its most developed
+system: `anchor.py`'s Hensel square anchors, four marks met, and the item's
+`certified_upto` measured against the corrected rule).*
+
+*Last altered 13 December 2026 (Phase 257: the `item-depth` line above --
+D23's census read for every intake item with folders: the study's register
+parsed per folder, the verdict counted, and the gate held at `measured`).*
+
+*Last altered 13 December 2026 (Phase 256: the `lattice-shortcut` line above --
+the most developed system of the item's `aristotle/` folder taken on the
+machine's own Golay code: the integer map, the complete snap, the O(1) metric
+and the two tie rules, with its 526 states and 25.17 % collisions reproduced
+and the machine's refusal of a weight-4 tie kept; §15).  Phase 255: the
+`totient` line above and the
+folder register -- an item is read folder by folder (D23), `ARC_AGI/` moved out
+of `spatial_arithmetic_study` by the owner's instruction, and the item's second
+system taken exactly: the closed form for the sub-cycles of an N-gon, the
+defect equation and its 124,251-case census; §13 and §14).
+Phase 254: the `spatial-calc` line above -- the
+item's calculator taken exactly, so an expression is laid out as shapes and
+read back from the sizes and the gaps (`3+4*5` is 23, `-5+3*-2` is -11), with
+the join rule (the merged count names `|a| + |b|` and not a signed sum) and the
+angle channel's five modifiers over four operations; SPATIAL_ARITHMETIC_STUDY
+§12).  Phase 253: the `spatial-arithmetic` line above
+now also reads the machine's own structures through the item's encoding --
+24, 4,096 and 759 parts name 10, 2,046 and -377, each naming its count again
+-- and the operator channel at a structure's own scale, where 25 of 25
+distances read nothing; so the item is available and is not an instrument on an
+information structure (SPATIAL_ARITHMETIC_STUDY §11).  Phase 252: the
+`spatial-arithmetic` and `what
+is the spatial arithmetic` lines above -- the first open intake record no
+`glm_use` reached now answers a question, its three marks first, and its
+`MEASUREMENT_ONLY` declaration is gone with the reach (the wiring census reads
+231 of 289 reached and 58 declared).  Phase 251: the `tools idle` line above
+reads a
+use from the syntax tree, not from the words of a file -- an import, an
+identifier, an attribute or a name handed to `importlib.import_module`, so a
+comment, a docstring or a message is not a reader; the tighter rule found five
+modules and each has a reader in `tests/test_idle_parts.py`, so the count stays
+pinned at 0 and the census costs about 2 s.  Phase 250: the `tools idle` line
+above -- the
+parts of the machine nothing runs, measured as *nothing in the tree names it*
+(611 package modules, 7 examples, 55 tools; 5 idle before the round, 0 after),
+with the count pinned at 0 in `constants.IDLE_PARTS` and held by
+`tests/test_idle_parts.py`.  Phase 249: the `what is the rgb space` question
+above, which reaches the supplied RGB study's space through `tool rgb space` --
+3/3 taken marks met, U4 not taken, 64 of 64 frontiers certified tie-complete;
+the census now reads 229 of 288 reasoning modules reached and 59 declared; and
+`brief` prints the intake items no `glm_use` reaches, a count pinned in
+`constants.INTAKE_NEVER_RUN` and held by `tests/test_intake_census.py`.
+Phase 248: the openings' paragraph above --
+W6 measures that no declared verdict moves when `TOOL_PHRASES` is switched off,
+0 of 461, where it used to forbid a match; `is pi below 4` is answered only
+through the `compare` opening.  Phase 247: the `-q` question above, which
+reaches the ladder through the toolbox — the router's third road to a module,
+after the tool line and the query kind; the census it also moves reads 228 of
+288 reasoning modules reached, 60 declared.  Phase 246: three commands above — `nowmoment-ladder`,
+`ghost-census` and `ubp-lexicon`, the lines that reach the modules their intake
+records said nothing read; each prints its marks before its figures.  Phase 233:
+the `layout` row of the instrument table and the command above — the five faces,
+every top-level entry placed, and the two moves the map declares, 0 of 2 landed).*

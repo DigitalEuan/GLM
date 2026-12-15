@@ -6,18 +6,36 @@ column-3 script (:mod:`glm_universal.runtime.derivation_two_scripts`):
 
 * ``prove information inequality: GIVENS |- CLAIM`` --
   :mod:`glm_universal.reasoning.info_inequality`;
-* ``decide unique decodability: W1, W2, ...`` and ``construct prefix code
-  with lengths L1, L2, ... [over D symbols]``, ``derive rate distortion
-  function for SOURCE source with hamming distortion`` and ``derive rate
-  posterior for k = K errors in n = N bits [on the machine's grid]`` --
-  :mod:`glm_universal.reasoning.coding_theory`;
-* ``derive maximum entropy density on SUPPORT [with CONSTRAINTS]`` --
-  :mod:`glm_universal.reasoning.maxent`;
-* ``solve eigenvalue problem for Y(X): d2(Y)/dX2 + lambda*Y = 0; BC; BC``
-  and ``derive transmission coefficient for V(x) = ...[, E > V0]`` --
-  :mod:`glm_universal.reasoning.spectral`;
-* ``derive decimation-in-frequency fft for N = ...`` (or ``-time``) --
-  :mod:`glm_universal.reasoning.fft_derivation`.
+* ``decide unique decodability: W1, W2, ...``, which reads through
+  :func:`glm_universal.reasoning.derivation_planner.ask_unique_decodability` --
+  the typed planner's unique-decodability law -- and ``derive rate distortion
+  function for SOURCE source with hamming distortion``, which reads through
+  :func:`glm_universal.reasoning.derivation_planner.ask_rate_distortion` --
+  the typed planner's rate-distortion law (Phase 289); ``derive rate posterior
+  for k = K errors in n = N bits [on the machine's grid]``, which reads through
+  :func:`glm_universal.reasoning.derivation_planner.ask_rate_posterior` --
+  the typed planner's rate-posterior law (Phase 287) -- and ``construct prefix
+  code with lengths L1, L2, ... [over D symbols]``, which reads through
+  :func:`glm_universal.reasoning.derivation_planner.ask_prefix_code` -- the
+  typed planner's prefix-code law -- so the frame and the declared path share
+  one reader and one refusal model (Phases 279, 280, 287 and 289);
+* ``derive maximum entropy density on SUPPORT [with CONSTRAINTS]``, which
+  reads through
+  :func:`glm_universal.reasoning.derivation_planner.ask_maximum_entropy` --
+  the typed planner's maximum-entropy law -- and
+  :mod:`glm_universal.reasoning.maxent`, which computes it (Phase 281);
+* ``solve eigenvalue problem for Y(X): d2(Y)/dX2 + lambda*Y = 0; BC; BC``,
+  which reads through
+  :func:`glm_universal.reasoning.derivation_planner.ask_eigenvalue_problem`
+  -- the typed planner's eigenvalue law (Phase 282); and ``derive transmission
+  coefficient for V(x) = ...[, E > V0]``, which reads through
+  :func:`glm_universal.reasoning.derivation_planner.ask_transmission` -- the
+  typed planner's transmission law -- with :mod:`glm_universal.reasoning
+  .spectral` computing it (Phase 283);
+* ``derive decimation-in-frequency fft for N = ...`` (or ``-time``), which
+  reads through :func:`glm_universal.reasoning.derivation_planner.ask_fft` --
+  the typed planner's FFT law -- and
+  :mod:`glm_universal.reasoning.fft_derivation`, which derives it (Phase 284).
 
 And eleven **outside frames** for the class-P questions of the outside set
 that Phase 106 left: each recognises the situation, writes the problem in
@@ -32,6 +50,54 @@ counting bound; the propositional core, proved by the G4ip prover of Phase
 Where a question also asks for an account (*explain the physical
 significance*), the computed part is answered and the rest is named as the
 refusal ``EXPLANATION`` inside the reading.
+
+*Last altered 15 December 2026 (Phase 293: the `prove information inequality`
+  operation reads its phrasing through
+  `reasoning.derivation_planner.ask_information_inequality`, so the frame
+  parses nothing itself; its column-3 script is rebuilt from the returned
+  `problem`, `verdict` and `claimed` records, with the Phase 118 beyond-Shannon
+  and Phase 119 five-variable fallbacks kept).*
+
+*Last altered 15 December 2026 (Phase 289: the `derive rate distortion
+  function for ...` operation reads its phrasing through
+  `reasoning.derivation_planner.ask_rate_distortion`, so the frame parses
+  nothing itself; its column-3 script is still rebuilt from the returned `rd`
+  record, with the D3 gap and D4 matrix fallbacks kept).*
+
+*Last altered 15 December 2026 (Phase 287: the `derive rate posterior for
+  k = K errors in n = N bits [on the machine's grid]` operation reads its
+  phrasing through `reasoning.derivation_planner.ask_rate_posterior`, so the
+  frame parses nothing itself; its column-3 script is still rebuilt from the
+  returned `posterior` record).*
+
+*Last altered 14 December 2026 (Phase 284: the two `decimation-in-... fft`
+  operations read their phrasing through `reasoning.derivation_planner
+  .ask_fft`, so the frame parses nothing itself and its refusals are the typed
+  planner's).*
+
+*Last altered 14 December 2026 (Phase 283: the `derive transmission
+  coefficient ...` operation reads its phrasing through
+  `reasoning.derivation_planner.ask_transmission`, so the frame parses nothing
+  itself and its refusals are the typed planner's).*
+
+*Last altered 14 December 2026 (Phase 282: the `solve eigenvalue problem`
+  operation reads its phrasing through
+  `reasoning.derivation_planner.ask_eigenvalue_problem`, so the frame parses
+  nothing itself and its refusals are the typed planner's).*
+
+*Last altered 14 December 2026 (Phase 281: the `derive maximum entropy
+  density on ...` operation reads its phrasing through
+  `reasoning.derivation_planner.ask_maximum_entropy`, so the frame parses
+  nothing itself and its refusals are the typed planner's).*
+
+*Last altered 14 December 2026 (Phase 280: the `decide unique decodability`
+operation reads its phrasing through
+`reasoning.derivation_planner.ask_unique_decodability`, so the frame parses
+nothing itself and its refusals are the typed planner's).*
+
+*Last altered 14 December 2026 (Phase 279: the prefix-code operation reads its
+phrasing through `reasoning.derivation_planner.ask_prefix_code`, so the frame
+parses nothing itself and its refusals are the typed planner's).*
 """
 
 from __future__ import annotations
@@ -42,8 +108,6 @@ from typing import Dict, List, Optional, Sequence, Tuple
 
 from ..reasoning import coding_theory as CT
 from ..reasoning import fft_derivation as FD
-from ..reasoning import info_inequality as II
-from ..reasoning import maxent as ME
 from ..reasoning import spectral as SP
 from ..reasoning import symbolic as S
 from . import derivation_three_frames as D3
@@ -88,16 +152,36 @@ def _refusal(frame: str, code: str, why: str, col1: str,
 
 def inequality_reading(text: str, frame: str = "information_inequality",
                        col1: str = "") -> Reading:
-    backing = "reasoning.info_inequality (exact simplex, GF(2) distributions)"
-    try:
-        pr = II.parse_problem(text)
-    except II.InequalityError as e:
-        if e.code == "TOO_MANY_VARIABLES":     # Phase 119, five variables
+    """The frame's phrasing, read and refused by the planner's own law.
+
+    *prove information inequality: GIVENS |- CLAIM* is written as a declaration
+    and handed to :func:`reasoning.derivation_planner.ask_information_inequality`
+    (Phase 293), so the frame keeps no reader of its own: one reader, one law
+    and one refusal model serve the frame and the typed graph.  The frame keeps
+    what is its own -- its column 1, its column-3 script rebuilt from the
+    returned problem, verdict and claimed records, and the Phase 118
+    beyond-Shannon and Phase 119 five-variable fallbacks for ``NOT_SHANNON``.
+    """
+    from ..reasoning.derivation_planner import ask_information_inequality
+    backing = ("reasoning.derivation_planner.ask_information_inequality "
+               "(exact simplex, GF(2) distributions)")
+    got = ask_information_inequality(INEQ + " " + text)
+    if got is None:
+        return _refusal(frame, "UNREADABLE", "write GIVENS |- CLAIM",
+                        col1 or text, backing=backing)
+    if not got["ok"]:
+        code = str(got.get("witness") or "UNREADABLE")
+        why = str(got.get("text") or "")
+        if why.startswith("refused: "):
+            why = why[len("refused: "):]
+        if code == "TOO_MANY_VARIABLES":       # Phase 119, five variables
             five = D4.five_reading(text, frame, col1 or text, MUTATE[0])
             if five is not None:
                 return five
-        return _refusal(frame, e.code, e.why, col1 or text, backing=backing)
-    v = II.decide(pr)
+        return _refusal(frame, code, why or "the law refused the claim",
+                        col1 or text, backing=backing)
+    pr = got["problem"]
+    v = got["verdict"]
     col1 = col1 or (f"does {pr.claim_text} follow from "
                     f"{', '.join(pr.given_texts) or 'the Shannon inequalities'}"
                     f" alone?")
@@ -111,47 +195,26 @@ def inequality_reading(text: str, frame: str = "information_inequality",
         script = DS.inequality_script(pr.names, pr.given_texts, claim,
                                       "proved", v.certificates,
                                       label="INEQUALITY")
-        eq_terms = sorted({II.elemental_text(e, pr.names)
-                           for lam, _ in v.certificates for e, _ in lam})
-        equality = ("; equality holds exactly when " +
-                    " = ".join(eq_terms) + " = 0" if eq_terms and pr.op != "="
-                    else "")
-        given_note = (" ([...] marks a given, equal to 0)"
-                      if pr.givens else "")
-        return Reading(
-            frame, True,
-            f"{pr.claim_text} holds" +
-            (f" given {', '.join(pr.given_texts)}" if pr.givens else "") +
-            ": " + "; ".join(lines) + given_note + ", and every term on the "
-            "right is an elemental Shannon inequality (>= 0)" + equality,
-            col1,
-            "Shannon-type certificate found by exact linear programming over "
-            "the elemental inequalities of " + ", ".join(pr.names) + ": " +
-            "; ".join(lines), script, backing=backing)
+        col2 = ("Shannon-type certificate found by exact linear programming "
+                "over the elemental inequalities of " + ", ".join(pr.names) +
+                ": " + "; ".join(lines))
+        return Reading(frame, True, str(got["answer"]), col1, col2, script,
+                       backing=backing)
     if v.kind == "NOT_VALID":
-        bits, forms = v.distribution
-        h = v.entropies
-        claimed = II._value(pr.claims[v.violated], h)
+        claimed = got["claimed"]
         if MUTATE[0]:
             claimed += 1
         script = DS.inequality_script(pr.names, pr.given_texts,
                                       pr.claim_text, "NOT_VALID", [],
                                       v.distribution, v.violated, claimed,
                                       label="COUNTEREXAMPLE")
+        h = v.entropies
         hs = ", ".join(f"H({','.join(sorted(s, key=pr.names.index))}) = "
                        f"{h[s]}" for s in sorted(h, key=lambda s: (len(s),
                        [pr.names.index(x) for x in s])))
-        dist = II.show_linear(forms, pr.names, bits)
-        comp = (" For three variables and givens of this kind the search "
-                "is complete, so no proof exists." if v.complete else "")
-        return Reading(
-            frame, False,
-            f"{pr.claim_text} does not follow" +
-            (f" from {', '.join(pr.given_texts)}" if pr.givens else "") +
-            f": with {dist} every given holds and the claim fails by "
-            f"{-II._value(pr.claims[v.violated], h)} bit(s){comp}",
-            col1, f"entropies in bits: {hs}", script, code="NOT_VALID",
-            backing=backing)
+        return Reading(frame, False, str(got["answer"]), col1,
+                       f"entropies in bits: {hs}", script, code="NOT_VALID",
+                       backing=backing)
     beyond = D3.beyond_reading(pr, v, frame, col1, MUTATE[0])
     if beyond is not None:                     # Phase 118, past the cone
         return beyond
@@ -159,22 +222,14 @@ def inequality_reading(text: str, frame: str = "information_inequality",
     if chain is not None:                      # Phase 119, chained copies
         return chain
     pm = v.polymatroid
-    claimed = II._value(pr.claims[v.violated], pm)
+    claimed = got["claimed"]
     if MUTATE[0]:
         claimed += 1
     script = DS.inequality_script(pr.names, pr.given_texts, pr.claim_text,
                                   "NOT_SHANNON", [], None, v.violated,
                                   claimed, pm)
-    pms = ", ".join(f"h({''.join(sorted(s, key=pr.names.index))}) = {c}"
-                    for s, c in sorted(pm.items(), key=lambda t: (
-                        len(t[0]), [pr.names.index(x) for x in t[0]])))
     return Reading(
-        frame, False,
-        f"{pr.claim_text} is undecided here: it has no Shannon-type proof "
-        f"(the polymatroid {pms} meets every elemental inequality and "
-        f"violates it) and no distribution of linear functions of fair bits "
-        f"violates it; a non-Shannon inequality or a non-linear distribution "
-        f"would be needed to decide it" + D3.undecided_note(pr),
+        frame, False, str(got["answer"]) + D3.undecided_note(pr),
         col1, "exact linear programming: infeasible; Farkas witness given",
         script, code="NOT_SHANNON", backing=backing)
 
@@ -185,35 +240,42 @@ def inequality_reading(text: str, frame: str = "information_inequality",
 
 def code_reading(text: str, frame: str = "unique_decodability",
                  col1: str = "") -> Reading:
-    backing = "reasoning.coding_theory (Sardinas-Patterson, Kraft)"
-    try:
-        v = CT.decide_code(text)
-    except CT.CodingError as e:
-        return _refusal(frame, e.code, e.why, col1 or text, backing=backing)
-    col1 = col1 or f"is the code {{{', '.join(v.words)}}} uniquely decodable?"
+    """The frame's phrasing, read and refused by the planner's own law.
+
+    *decide unique decodability: 0, 10, 110, 111 [over 3 symbols]* is written as
+    a declaration and handed to :func:`reasoning.derivation_planner.
+    ask_unique_decodability` (Phase 280), so the frame keeps no reader of its
+    own: one reader, one law and one refusal model serve the frame and the typed
+    graph.  The frame keeps what is its own, its column 1 and the column-3
+    script that rebuilds the verdict and rejects a mutated Kraft sum.
+    """
+    from ..reasoning.derivation_planner import ask_unique_decodability
+    backing = "reasoning.derivation_planner.ask_unique_decodability"
+    got = ask_unique_decodability(UD + text)
+    if got is None:
+        return _refusal(frame, "UNREADABLE", "write W1, W2, ...",
+                        col1 or text, backing=backing)
+    v = got.get("verdict")
+    col1 = col1 or (f"is the code {{{', '.join(v.words)}}} uniquely "
+                    "decodable?" if v is not None else text)
+    if not got["ok"]:
+        why = str(got["text"]).removeprefix("refused: ")
+        code = str(got["witness"]) if got["witness"] in ("UNREADABLE",) else \
+            "UNREADABLE"
+        return _refusal(frame, code, why, col1, backing=backing)
     kraft = v.kraft + (Fraction(1, 64) if MUTATE[0] else 0)
     script = DS.code_script(v.words, v.d, v.unique, v.prefix_free, kraft,
                             v.ambiguous, v.prefix_code)
     layers = "; ".join(f"S{i + 1} = {{{', '.join(L)}}}"
                        for i, L in enumerate(v.layers))
     if not v.unique:
-        s, p1, p2 = v.ambiguous
         return Reading(
-            frame, False,
-            f"not uniquely decodable: {s} = {'.'.join(p1)} = "
-            f"{'.'.join(p2)}; Kraft sum {v.kraft}" +
-            (" > 1, as McMillan's theorem requires of any code that is not"
-             if v.kraft > 1 else ""),
+            frame, False, str(got["answer"]),
             col1, f"Sardinas-Patterson dangling suffixes: {layers or 'none'}"
                   f"; a codeword dangles", script, code="NOT_UD",
             backing=backing)
-    kind = "a prefix code" if v.prefix_free else \
-        "uniquely decodable but not prefix-free"
     return Reading(
-        frame, True,
-        f"uniquely decodable ({kind}); Kraft sum over {v.d} symbols = "
-        f"{v.kraft} <= 1; a prefix code with the same lengths: "
-        f"{', '.join(v.prefix_code)}",
+        frame, True, str(got["answer"]),
         col1, f"Sardinas-Patterson dangling suffixes: {layers or 'none'}; no "
               f"codeword dangles. The prefix code is the canonical one "
               f"(Kraft's construction)", script, backing=backing)
@@ -221,28 +283,34 @@ def code_reading(text: str, frame: str = "unique_decodability",
 
 def prefix_reading(text: str, frame: str = "prefix_code",
                    col1: str = "") -> Reading:
-    backing = "reasoning.coding_theory.canonical_prefix_code"
-    m = re.search(r"\bover\s+(\d+)\s+symbols?\s*$", text)
-    d = int(m.group(1)) if m else 2
-    body = text[:m.start()] if m else text
-    try:
-        lengths = [int(x) for x in body.split(",")]
-    except ValueError:
+    """The frame's phrasing, read and refused by the planner's own law.
+
+    *construct prefix code with lengths 1, 2, 3, 3 [over 3 symbols]* is written
+    as a declaration and handed to :func:`reasoning.derivation_planner.
+    ask_prefix_code` (Phase 279), so the frame keeps no reader of its own: one
+    reader, one law and one refusal model serve the frame and the typed graph.
+    The frame keeps what is its own, its column 1 and the column-3 script that
+    rebuilds the code and rejects a mutated one.
+    """
+    from ..reasoning.derivation_planner import ask_prefix_code
+    backing = "reasoning.derivation_planner.ask_prefix_code"
+    got = ask_prefix_code(PREFIX + text)
+    col1 = col1 or f"a prefix code with lengths {text}"
+    if got is None:
         return _refusal(frame, "UNREADABLE", "write lengths L1, L2, ...",
-                        col1 or text, backing=backing)
-    col1 = col1 or f"a prefix code over {d} symbols with lengths {lengths}"
-    try:
-        code = CT.canonical_prefix_code(lengths, d)
-    except CT.CodingError as e:
-        return _refusal(frame, e.code, e.why, col1,
-                        DS.kraft_refusal_script(lengths, d)
-                        if e.code == "KRAFT_VIOLATED" else None, backing)
-    shown = list(code)
+                        col1, backing=backing)
+    if not got["ok"]:
+        why = str(got["text"]).removeprefix("refused: ")
+        if got["witness"] == "KRAFT_VIOLATED":
+            return _refusal(frame, "KRAFT_VIOLATED", why, col1,
+                            DS.kraft_refusal_script(got["lengths"],
+                                                    got["alphabet"]), backing)
+        return _refusal(frame, "UNREADABLE", why, col1, backing=backing)
+    lengths, d = got["lengths"], got["alphabet"]
+    shown = list(CT.canonical_prefix_code(lengths, d))
     if MUTATE[0]:
         shown[-1] = shown[0]
-    k = CT.kraft_sum(lengths, d)
-    return Reading(frame, True, f"prefix code {', '.join(code)} (Kraft sum "
-                                f"{k} <= 1)", col1,
+    return Reading(frame, True, str(got["answer"]), col1,
                    "canonical construction: lengths in increasing order, each "
                    "codeword the previous one plus 1, shifted to its length",
                    DS.prefix_script(lengths, d, shown), backing=backing)
@@ -258,24 +326,39 @@ _LETTER_SAMPLES = (Fraction(1, 3), Fraction(2, 5), Fraction(1, 4),
 
 def rd_reading(text: str, frame: str = "rate_distortion",
                col1: str = "") -> Reading:
-    backing = "reasoning.coding_theory.hamming_rate_distortion"
-    m = re.match(r"(.*?)\s+source\s+with\s+(.*?)(?:\s+distortion)?\s*$",
-                 text.strip())
-    if not m:
+    """The frame's phrasing, read and refused by the planner's own law.
+
+    *derive rate distortion function for SOURCE source with hamming distortion*
+    is written as a declaration and handed to
+    :func:`reasoning.derivation_planner.ask_rate_distortion` (Phase 289), so
+    the frame keeps no reader of its own: one reader, one law and one refusal
+    model serve the frame and the typed graph.  The frame keeps what is its
+    own: its column-3 script, rebuilt from the program's record on ``"rd"``
+    and nothing parsed again; Phase 118's whole-range reading on the gap; and
+    Phase 119's matrix-distortion reading on ``UNSUPPORTED``.
+    """
+    from ..reasoning import derivation_planner as DP
+    backing = "reasoning.derivation_planner.ask_rate_distortion"
+    got = DP.ask_rate_distortion(DP.RATE_DISTORTION_ASK + text)
+    if got is None:
         return _refusal(frame, "UNREADABLE", "write SOURCE source with "
                         "hamming distortion", col1 or text, backing=backing)
-    try:
-        r = CT.hamming_rate_distortion(m.group(1), m.group(2))
-    except CT.CodingError as e:
-        if e.code == "UNSUPPORTED":            # Phase 119, any distortion
+    if not got["ok"]:
+        witness = str(got["witness"])
+        why = str(got["text"])
+        if why.startswith("refused: "):
+            why = why[len("refused: "):]
+        if witness == "UNSUPPORTED":            # Phase 119, any distortion
             general = D4.rd_reading(text, frame, col1, MUTATE[0])
             if general is not None:
                 return general
-        return _refusal(frame, e.code, e.why, col1 or text, backing=backing)
+        code = witness if witness in _PROGRAM_CODES else "UNREADABLE"
+        return _refusal(frame, code, why, col1 or text, backing=backing)
+    r = got["rd"]
     col1 = col1 or f"R(D) for a {r.source_text} source under Hamming " \
                    f"distortion"
     if r.gap:                                  # Phase 118, past the bound
-        full = D3.rd_full_reading(m.group(1), frame, col1, MUTATE[0])
+        full = D3.rd_full_reading(r.source_text, frame, col1, MUTATE[0])
         if full is not None:
             return full
     if r.letter is not None:
@@ -284,21 +367,7 @@ def rd_reading(text: str, frame: str = "rate_distortion",
         samples = [(r.probs, r.tight_end_value, r.zero_from_value)]
     script = DS.rd_script(r.m, r.probs, samples, Fraction(1),
                           None, None, r.gap, mutate=MUTATE[0])
-    if r.letter is not None:
-        p = r.letter
-        value = (f"R(D) = H({p}) - H(D) for 0 <= D <= {p}; R(D) = 0 for "
-                 f"D >= {p} (taking {p} <= 1/2; H is the binary entropy in "
-                 f"bits)")
-    else:
-        value = f"R(D) = {r.function} for 0 <= D <= {r.tight_end}"
-        if r.gap:
-            value += (f"; R(D) = 0 for D >= {r.zero_from}; between "
-                      f"{r.tight_end} and {r.zero_from} refused NOT_TIGHT "
-                      f"(the Shannon lower bound is not met there, so it is "
-                      f"not printed as the function)")
-        else:
-            value += f"; R(D) = 0 for D >= {r.zero_from}"
-        value += " (bits)"
+    value = str(got["answer"])
     pen = {2: "", 3: " - D"}.get(r.m, f" - D*log2({r.m - 1})")
     col2 = (f"lower bound: I(X;Xh) = H(X) - H(X|Xh) >= H(X) - H(X - Xh) >= "
             f"H(X) - H(D){pen} (conditioning reduces entropy; an error "
@@ -313,21 +382,29 @@ def rd_reading(text: str, frame: str = "rate_distortion",
 
 def posterior_reading(text: str, frame: str = "rate_posterior_derivation",
                       col1: str = "") -> Reading:
-    backing = "reasoning.coding_theory.rate_posterior"
-    t = text.strip()
-    on_grid = "grid" in t
-    m = re.search(r"k\s*=\s*(\d+)\s+errors?\s+in\s+n\s*=\s*(\d+)\s+bits", t)
-    if m:
-        k, n = int(m.group(1)), int(m.group(2))
-    elif re.search(r"\bk\s+errors?\s+in\s+n\s+bits", t):
-        k = n = None
-    else:
+    """The frame's phrasing, read and refused by the planner's own law.
+
+    *derive rate posterior for k = K errors in n = N bits [on the machine's
+    grid]* is written as a declaration and handed to
+    :func:`reasoning.derivation_planner.ask_rate_posterior` (Phase 287), so the
+    frame keeps no reader of its own: one reader, one law and one refusal model
+    serve the frame and the typed graph.  The frame keeps what is its own, its
+    column-3 script, rebuilt from the program's record on ``"posterior"`` and
+    nothing parsed again; a mutant alters the claimed constants.
+    """
+    from ..reasoning import derivation_planner as DP
+    backing = "reasoning.derivation_planner.ask_rate_posterior"
+    got = DP.ask_rate_posterior(DP.POSTERIOR_ASK + text)
+    if got is None:
         return _refusal(frame, "UNREADABLE", "write k = K errors in n = N bits",
-                        col1 or t, backing=backing)
-    try:
-        post = CT.rate_posterior(k, n, on_grid)
-    except CT.CodingError as e:
-        return _refusal(frame, e.code, e.why, col1 or t, backing=backing)
+                        col1 or text.strip(), backing=backing)
+    if not got["ok"]:
+        why = str(got["text"]).removeprefix("refused: ")
+        witness = str(got["witness"])
+        code = witness if witness in _PROGRAM_CODES else "UNREADABLE"
+        return _refusal(frame, code, why, col1 or text.strip(), backing=backing)
+    post = got["posterior"]
+    k, n = post.k, post.n
     col1 = col1 or ("the posterior of the bit-flip rate p after " +
                     (f"{k} flips in {n} bits" if k is not None
                      else "k flips in n bits"))
@@ -338,27 +415,10 @@ def posterior_reading(text: str, frame: str = "rate_posterior_derivation",
         cases = [(a, b, c + 1) for a, b, c in cases]
     grid = [g for g, _ in post.grid] if post.grid else None
     script = DS.posterior_script(cases, grid, post.peak, post.guard)
-    value = (f"posterior density f(p | k, n) = {post.density} on [0, 1] "
-             f"(uniform prior: Beta(k + 1, n - k + 1)); mode {post.mode}; "
-             f"increasing on [0, {post.mode}] and decreasing after")
-    if k is None:
-        value = (f"posterior density f(p | k, n) = (n + 1)!/(k!*(n - k)!)*"
-                 f"p^k*(1 - p)^(n - k) on [0, 1] (uniform prior: "
-                 f"Beta(k + 1, n - k + 1)); mode k/n; d/dp ln f = k/p - "
-                 f"(n - k)/(1 - p) > 0 for p < k/n, so f increases on "
-                 f"[0, k/n] and decreases after")
-    if post.grid:
-        from ..reasoning.exact_forms import decimal
-        gp = ", ".join(f"{g}: {decimal(x, 4)}" for g, x in post.grid)
-        value += (f". On the machine's grid (uniform prior): {gp}; the peak "
-                  f"is {post.peak}")
-        if post.peak == post.guard:
-            value += (f", the guard rate -- the reading the machine refuses "
-                      f"RATE_GRID_EXCEEDED, since the rate may lie above "
-                      f"every rate it hunted floors at")
     col2 = ("Bayes with a uniform prior: f(p) proportional to p^k (1-p)^(n-k); "
             "the normalising integral is the Beta function k!(n-k)!/(n+1)!")
-    return Reading(frame, True, value, col1, col2, script, backing=backing)
+    return Reading(frame, True, str(got["answer"]), col1, col2, script,
+                   backing=backing)
 
 
 # ===========================================================================
@@ -370,20 +430,41 @@ _SAMPLE_PARAMS = ({"mu": Fraction(3, 2), "var": Fraction(4)},
                   {"mu": Fraction(0), "var": Fraction(1, 9)})
 
 
+#: The codes the programs behind the frames refuse with, which the frames show
+#: as their own.  Any other witness is a declaration failure, so it is shown as
+#: ``UNREADABLE`` rather than passed through (Phases 281 and 282).
+_PROGRAM_CODES = ("UNREADABLE", "UNBOUNDED", "TRANSCENDENTAL", "UNSUPPORTED",
+                  "INCONSISTENT", "UNDERDETERMINED", "NOT_POWER_OF_TWO")
+
+
 def maxent_reading(text: str, frame: str = "maximum_entropy",
                    col1: str = "") -> Reading:
-    backing = "reasoning.maxent (log-partition function)"
-    m = re.match(r"(\(.*?\)|\[.*?\]|\[.*?\))\s*(?:with\s+(.*))?$", text.strip())
-    if not m:
+    """The frame's phrasing, read and refused by the planner's own law.
+
+    *derive maximum entropy density on SUPPORT [with CONSTRAINTS]* is written as
+    a declaration and handed to
+    :func:`reasoning.derivation_planner.ask_maximum_entropy` (Phase 281), so the
+    frame keeps no reader of its own: one reader, one law and one refusal model
+    serve the frame and the typed graph.  The frame keeps what is its own, its
+    column 1 and the column-3 script that samples the density and rejects a
+    mutated entropy.
+    """
+    from ..reasoning.derivation_planner import ask_maximum_entropy
+    backing = "reasoning.derivation_planner.ask_maximum_entropy"
+    got = ask_maximum_entropy(MAXENT + text)
+    if got is None:
         return _refusal(frame, "UNREADABLE", "write SUPPORT [with ...]",
                         col1 or text, backing=backing)
-    try:
-        r = ME.maximum_entropy(m.group(1), m.group(2) or "")
-    except ME.MaxEntError as e:
-        return _refusal(frame, e.code, e.why, col1 or text, backing=backing)
+    if not got["ok"]:
+        why = str(got["text"]).removeprefix("refused: ")
+        code = str(got["witness"]) if got["witness"] in _PROGRAM_CODES else \
+            "UNREADABLE"
+        return _refusal(frame, code, why, col1 or text, backing=backing)
+    r = got["record"]
     col1 = col1 or f"the density of greatest differential entropy on " \
-                   f"{r.support}" + (f" with {m.group(2)}" if m.group(2)
-                                    else "")
+                   f"{r.support}" + (" with " + " and ".join(
+                       f"{k} {v}" for k, v in r.constraints.items())
+                       if r.constraints else "")
     hr = {"gaussian": Fraction(1, 2), "exponential": Fraction(1),
           "uniform": Fraction(0)}[r.family]
     if MUTATE[0]:
@@ -403,12 +484,7 @@ def maxent_reading(text: str, frame: str = "maximum_entropy",
         samples = [{"width": sp["var"]} for sp in _SAMPLE_PARAMS]
         mult = {}
     script = DS.maxent_script(r.family, samples, mult, hr)
-    value = (f"f*(x) = {r.density}: h = {r.entropy} nats "
-             f"(= {r.entropy_bits} bits), and every density on "
-             f"{r.support}" + (f" with the same constraints" if r.constraints
-                               else "") +
-             f" has h(f) = h(f*) - D(f || f*) <= h(f*), with equality only "
-             f"for f = f*")
+    value = str(got["answer"])
     col2 = (f"candidate f* = exp(l0 + sum l_i T_i); {r.partition}; " +
             "; ".join(r.moments) + ("; " if r.moments else "") +
             "multipliers " + ", ".join(f"{k} = {v}" for k, v in
@@ -445,23 +521,36 @@ def _py_sub(text: str, *pairs: str) -> str:
 
 def eigen_reading(text: str, frame: str = "eigenvalue_problem",
                   col1: str = "", source: str = "") -> Reading:
-    backing = "reasoning.spectral.eigenvalue_problem"
-    head, _, body = text.partition(":")
-    parts = [p.strip() for p in body.split(";") if p.strip()]
-    if not parts:
+    """The frame's phrasing, read and refused by the planner's own law.
+
+    *solve eigenvalue problem for y(x): d2(y)/dx2 + lambda*y = 0; y(0) = 0;
+    y(L) = 0* is written as a declaration and handed to
+    :func:`reasoning.derivation_planner.ask_eigenvalue_problem` (Phase 282), so
+    the frame keeps no reader of its own: one reader, one law and one refusal
+    model serve the frame and the typed graph.  The frame keeps what is its
+    own, its column 1 and the column-3 script that rebuilds the spectrum and
+    rejects a mutated eigenvalue; and a Robin end the law refuses
+    ``TRANSCENDENTAL`` still goes to the frame that solves it (Phase 118).
+    """
+    from ..reasoning.derivation_planner import ask_eigenvalue_problem
+    backing = "reasoning.derivation_planner.ask_eigenvalue_problem"
+    got = ask_eigenvalue_problem(EIGEN + text)
+    if got is None:
         return _refusal(frame, "UNREADABLE", "no equation", col1 or text,
                         backing=backing)
-    try:
-        e = SP.eigenvalue_problem(parts[0], parts[1:])
-    except SP.SpectralError as err:
-        if err.code == "TRANSCENDENTAL":       # Phase 118, a Robin end
-            rob = D3.robin_reading(parts, frame, col1 or text, MUTATE[0])
-            if rob is not None:
-                return rob
-        return _refusal(frame, err.code, err.why, col1 or text,
-                        backing=backing)
+    parts = got["parts"]
     col1 = col1 or f"the eigenvalues and normalised eigenfunctions of " \
                    f"{parts[0]} with {'; '.join(parts[1:])}"
+    if not got["ok"]:
+        why = str(got["text"]).removeprefix("refused: ")
+        witness = str(got["witness"])
+        if witness == "TRANSCENDENTAL":       # Phase 118, a Robin end
+            rob = D3.robin_reading(parts, frame, col1, MUTATE[0])
+            if rob is not None:
+                return rob
+        code = witness if witness in _PROGRAM_CODES else "UNREADABLE"
+        return _refusal(frame, code, why, col1, backing=backing)
+    e = got["eigen"]
     lam = e.eigenvalue
     if MUTATE[0]:
         lam = f"2*({lam})"
@@ -475,8 +564,7 @@ def eigen_reading(text: str, frame: str = "eigenvalue_problem",
     length = e.length.replace(" ", "")
     script = DS.eigen_script(e.kinds, lam, length, fn, amp, idx,
                              e.zero_eigen, e.freq)
-    value = (f"lambda_{'m' if e.kinds == ('P', 'P') else 'n'} = "
-             f"{e.eigenvalue}, {e.index}; {e.y} = {e.eigenfunction}")
+    value = str(got["answer"])
     col2 = (f"{e.negative}. {e.zero_text}. lambda = k^2 > 0: "
             f"{e.y} = A*cos(k*{e.x}) + B*sin(k*{e.x}); {e.characteristic}. "
             f"Normalised by {e.normalisation}")
@@ -485,15 +573,28 @@ def eigen_reading(text: str, frame: str = "eigenvalue_problem",
 
 def scattering_reading(text: str, frame: str = "transmission",
                        col1: str = "") -> Reading:
-    backing = "reasoning.spectral.transmission"
-    m = re.match(r"V\(x\)\s*=\s*([^,]*)(?:,\s*(.*))?$", text.strip())
-    if not m:
+    """The frame's phrasing, read and refused by the planner's own law.
+
+    *derive transmission coefficient for V(x) = V0*step(x), E > V0* is written
+    as a declaration and handed to
+    :func:`reasoning.derivation_planner.ask_transmission` (Phase 283), so the
+    frame keeps no reader of its own: one reader, one law and one refusal model
+    serve the frame and the typed graph.  The frame keeps what is its own, its
+    column 2 and the column-3 script that rebuilds the coefficient and rejects
+    a mutated one.
+    """
+    from ..reasoning.derivation_planner import ask_transmission
+    backing = "reasoning.derivation_planner.ask_transmission"
+    got = ask_transmission(SCATTER + text)
+    if got is None:
         return _refusal(frame, "UNREADABLE", "write V(x) = ...", col1 or text,
                         backing=backing)
-    try:
-        sc = SP.transmission(m.group(1), m.group(2))
-    except SP.SpectralError as e:
-        return _refusal(frame, e.code, e.why, col1 or text, backing=backing)
+    if not got["ok"]:
+        why = str(got["text"]).removeprefix("refused: ")
+        witness = str(got["witness"])
+        code = witness if witness in _PROGRAM_CODES else "UNREADABLE"
+        return _refusal(frame, code, why, col1 or text, backing=backing)
+    sc = got["scattering"]
     col1 = col1 or f"the transmission coefficient of V(x) = {sc.potential}"
     kind = ("below" if sc.below else
             "step+delta" if sc.has_step and sc.has_delta else
@@ -505,26 +606,7 @@ def scattering_reading(text: str, frame: str = "transmission",
     claim_py = claim + (" + 1" if MUTATE[0] else "")
     energy_py = energy.replace(sc.strength.lstrip("-"), "a") if energy else None
     script = DS.scattering_script(kind, claim_py, energy_py)
-    defs = []
-    if sc.has_step:
-        defs.append("k1 = sqrt(2*m*E)/hbar")
-        defs.append("kappa = sqrt(2*m*(V0 - E))/hbar" if sc.below
-                    else "k2 = sqrt(2*m*(E - V0))/hbar")
-    else:
-        defs.append("k = sqrt(2*m*E)/hbar")
-    if sc.has_delta:
-        defs.append(f"g = 2*m*{sc.strength.lstrip('-')}/hbar^2" if not
-                    sc.strength.startswith("-") else
-                    f"g = -2*m*{sc.strength.lstrip('-')}/hbar^2")
-    if sc.below:
-        value = ("T = 0: below the step the transmitted wave decays as "
-                 "exp(-kappa*x) and carries no current; |r|^2 = 1, total "
-                 "reflection")
-    elif energy:
-        value = f"T = {energy} (= {sc.T_text}), R = 1 - T"
-    else:
-        value = f"T = {sc.T_text}, R = 1 - T"
-    value += " (" + ", ".join(defs) + ")"
+    value = str(got["answer"])
     if sc.has_step:
         waves = ("psi = exp(i*k1*x) + r*exp(-i*k1*x) for x < 0, " +
                  ("t*exp(-kappa*x)" if sc.below else "t*exp(i*k2*x)") +
@@ -548,15 +630,28 @@ def scattering_reading(text: str, frame: str = "transmission",
 
 def fft_reading(text: str, kind: str, frame: str = "fft_derivation",
                 col1: str = "") -> Reading:
-    backing = "reasoning.fft_derivation"
-    m = re.match(r"N\s*=\s*(\d+)\s*$", text.strip())
-    if not m:
+    """The frame's phrasing, read and refused by the planner's own law.
+
+    *derive decimation-in-frequency fft for N = 8* is written as a declaration
+    and handed to :func:`reasoning.derivation_planner.ask_fft` (Phase 284), so
+    the frame keeps no reader of its own: one reader, one law and one refusal
+    model serve the frame and the typed graph.  The frame keeps what is its
+    own, the stage-by-stage column 2 and the column-3 script that rebuilds the
+    butterflies and rejects a mutated one.
+    """
+    from ..reasoning.derivation_planner import (FFT_DIF_ASK, FFT_DIT_ASK,
+                                                ask_fft)
+    backing = "reasoning.derivation_planner.ask_fft"
+    got = ask_fft((FFT_DIF_ASK if kind == "dif" else FFT_DIT_ASK) + text)
+    if got is None:
         return _refusal(frame, "UNREADABLE", "write N = 8", col1 or text,
                         backing=backing)
-    try:
-        f = FD.derive_fft(int(m.group(1)), kind)
-    except FD.FFTError as e:
-        return _refusal(frame, e.code, e.why, col1 or text, backing=backing)
+    if not got["ok"]:
+        why = str(got["text"]).removeprefix("refused: ")
+        witness = str(got["witness"])
+        code = witness if witness in _PROGRAM_CODES else "UNREADABLE"
+        return _refusal(frame, code, why, col1 or text, backing=backing)
+    f = got["fft"]
     col1 = col1 or f"the radix-2 decimation-in-{'frequency' if kind == 'dif' else 'time'} FFT for N = {f.n}"
     flies = [(b.stage, b.top, b.bottom, b.twiddle) for b in f.butterflies]
     if MUTATE[0] and flies:
@@ -564,19 +659,7 @@ def fft_reading(text: str, kind: str, frame: str = "fft_derivation",
         flies[-1] = (s, a, b, e + 1)
     script = DS.fft_script(f.n, kind, flies, f.input_order, f.output_order,
                            f.stages, sum(1 for x in flies if x[3] % f.n))
-    if kind == "dif":
-        split = f"{FD.SPLIT_EVEN}; {FD.SPLIT_ODD}"
-        bfly = "butterfly (a, b) -> (a + b, (a - b)*W_N^e)"
-        order = f"inputs in natural order, outputs in bit-reversed order " \
-                f"{f.output_order}"
-    else:
-        split = FD.DIT_SPLIT
-        bfly = "butterfly (a, b) -> (a + W_N^e*b, a - W_N^e*b)"
-        order = f"inputs in bit-reversed order {f.input_order}, outputs in " \
-                f"natural order"
-    value = (f"{split}. {f.stages} stages of {f.n // 2} butterflies "
-             f"({len(f.butterflies)} in all), {bfly}; {f.nontrivial_twiddles} "
-             f"multiplications by a twiddle other than W^0; {order}")
+    value = str(got["answer"])
     col2 = "; ".join(f.stage_lines())
     return Reading(frame, True, value, col1, col2, script, backing=backing)
 

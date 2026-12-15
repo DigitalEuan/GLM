@@ -1,0 +1,105 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 11 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: 234 cases in seven sets, 164 answered, 60 refused with their witness, 8 refused where
+  an answer was owed, 0 silent, 1 confidently wrong, 1 right value in the wrong form, safe coverage 112/117,
+  and 7 of 7 marks.
+directives: []
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - corpus/checks.py
+  - evaluation/cases.py
+  - evaluation/heldout.py
+  - reasoning/adversarial_tasks.py
+  - reasoning/answer_dashboard.py
+  - runtime/toolbox.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: ANSWER_DASHBOARD_STUDY.md
+  test:
+  - test_answer_dashboard.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: ANSWER_DASHBOARD_STUDY
+junctions: []
+last_altered: 11 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - D1
+  - D2
+  - D3
+  - D4
+  - D5
+  - D6
+  - D7
+  met:
+  - D1
+  - D2
+  - D3
+  - D4
+  - D5
+  - D6
+  - D7
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: 'The roadmap''s P2 asks for a safety and coverage dashboard beside the held-out and adversarial
+  sets: one table that reports confident wrong answers apart from the answers gained, over every scored
+  set the tree holds. It also has to say what kind of failure it reports, because a right value written
+  in another form is not a false value. Does one dashboard, run over the seven declared sets, keep those
+  three apart and keep the one known wrong answer visible?'
+recomputed_by: '`glm_universal.reasoning.answer_dashboard.dashboard_report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-why-this-round
+  heading: 1. Why this round
+- anchor: 2-the-bar-declared-before-the-module-was-written
+  heading: 2. The bar, declared before the module was written
+- anchor: 3-what-the-machine-answers
+  heading: 3. What the machine answers
+- anchor: 4-the-measurement
+  heading: 4. The measurement
+- anchor: 5-against-the-glm
+  heading: 5. Against the GLM
+- anchor: 6-what-it-gives-the-machine
+  heading: 6. What it gives the machine
+- anchor: 7-re-running-it
+  heading: 7. Re-running it
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: The answer dashboard — safety and coverage, set by set, never in one score
+verdict: 'All seven declared marks hold. One table reports the safe coverage apart from the confident
+  wrong answers, and both apart from a right value in the wrong form: 234 cases over seven sets, 164 answered,
+  60 refused with their witness, 8 refused where an answer was owed, 0 silent refusals, 1 confident wrong
+  answer and 1 form miss, safe coverage 112/117. The first run counted 2 confident wrong answers and held
+  4 of 6 marks; reading it back showed that one of the two was not false at all. The routed path answers
+  `lcm of 0 and 5` with a bare `0` -- the usual convention -- where the label is `= 0`, so the value is
+  right and the form is not. That case is now declared a **form miss** (`FORM_MISSES`), counted on its
+  own, and pinned by a seventh mark, D7. The wrong answer that is really false, `compositions c-weight-iron`,
+  is still named and still reported.'
+wobble_deps: []

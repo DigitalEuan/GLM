@@ -10,6 +10,11 @@ import count cannot resolve more imports than it counted, and that taking the
 census writes nothing.
 
 The study is `studies/LEAN_DELIVERIES_CENSUS_STUDY.md`.
+
+*Last altered 13 December 2026 (the `mog_cube_1` reading, Phase 234: the
+contract of :func:`lean_deliveries.mog_cube_report`, which compares one
+development against the copy filed under an absorbed item and against the
+tree's language files; the study is `studies/MOG_CUBE_LANGUAGE_STUDY.md`).*
 """
 from __future__ import annotations
 
@@ -19,6 +24,52 @@ from glm_universal.constants import SOURCE_MATERIAL_DIR
 from glm_universal.corpus import lean_deliveries as ld
 
 VERDICTS = {"identical", "name", "new"}
+
+
+class TestTheMogCubeReading:
+    """The same contract for one development: every file classified, the
+    language layer counted whole, and nothing written."""
+
+    def test_every_item_file_is_classified_against_the_filed_copy(self):
+        report = ld.mog_cube_report()
+        assert report["item_files"] > 0, "the item's Lean root was not found"
+        counted = (report["identical_to_archive"] + report["same_name_different"]
+                   + len(set(report["tree_named_names"])))
+        assert counted <= report["item_files"] + report["archive_files"]
+        assert (len(report["archive_identical_names"])
+                == report["identical_to_archive"])
+        assert (len(report["archive_differ_names"])
+                == report["same_name_different"])
+        assert (len(report["tree_identical_names"])
+                == report["identical_to_tree"])
+
+    def test_the_language_layer_is_counted_whole(self):
+        report = ld.mog_cube_report()
+        present, absent = report["language_present"], report["language_absent"]
+        assert sorted(set(present) | set(absent)) == sorted(ld.LANGUAGE_FILES)
+        assert not set(present) & set(absent)
+        assert report["language_files"] == len(ld.LANGUAGE_FILES)
+
+    def test_the_language_files_are_the_items_own_names(self):
+        for name in ld.LANGUAGE_FILES:
+            assert name.endswith(".lean"), name
+        assert "Learning.lean" in ld.LANGUAGE_FILES
+        assert "Capstone.lean" in ld.LANGUAGE_FILES
+
+    def test_the_reading_writes_nothing(self):
+        before = sorted(p.name for p in SOURCE_MATERIAL_DIR.rglob("*") if p.is_file())
+        first = ld.mog_cube_report()
+        second = ld.mog_cube_report()
+        after = sorted(p.name for p in SOURCE_MATERIAL_DIR.rglob("*") if p.is_file())
+        assert before == after
+        assert first == second
+
+    def test_format_mog_cube_quotes_the_counts(self):
+        report = ld.mog_cube_report()
+        text = ld.format_mog_cube(report)
+        assert f"mog_cube_1: {report['item_files']} Lean files" in text
+        assert "byte-identical to that copy:" in text
+        assert "language layer:" in text
 
 
 class TestTheCensus:

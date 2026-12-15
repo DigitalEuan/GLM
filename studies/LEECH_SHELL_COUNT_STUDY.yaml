@@ -4,7 +4,7 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 4 December 2026 (study_manifest --sync).
+# Last altered 12 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: 6 of 6 marks; `shellArr_correct` for every `t`, 0 `sorry`; the first eight shells proved
@@ -15,6 +15,7 @@ evidence: []
 faculty: unknown
 file_refs:
   code:
+  - reasoning/declared_causes.py
   - reasoning/leech_shells.py
   lean:
   - AxiomAuditAll
@@ -32,7 +33,7 @@ follow_ups: []
 hand_fields: []
 id: LEECH_SHELL_COUNT_STUDY
 junctions: []
-last_altered: 31 October 2026
+last_altered: 12 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -64,7 +65,8 @@ question: Can the GLM prove, from Conway's definition of the Leech lattice, that
   counting procedure gives the number of lattice vectors on every shell — the step Phases 164 and 165
   left argued for every shell but the minimal one?
 recomputed_by: '`glm_universal.reasoning.leech_shells.proved_shells_check`'
-related: []
+related:
+- GLM_UNIFICATION_BLUEPRINT_AUDIT
 reversibility:
   class: unknown
 schema: glm-study-manifest/v1
@@ -87,6 +89,8 @@ sections:
   heading: 6. How it is measured
 - anchor: 7-what-came-out
   heading: 7. What came out
+- anchor: 8-the-answer-cites-the-proof-12-december-2026
+  heading: 8. The answer cites the proof (12 December 2026)
 - anchor: in-one-paragraph
   heading: In one paragraph
 status: closed

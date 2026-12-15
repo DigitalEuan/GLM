@@ -4,37 +4,52 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 31 October 2026 (study_manifest --sync).
+# Last altered 13 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: Of 63 preregistered questions the surface answers 53 correctly and refuses 10 correctly
   with 0 wrong, against 0 correct and 53 refused through both existing paths; the stress set written after
   the first run scored 27 correct, 10 correct refusals and 1 scored wrong on its first run.
-directives: []
+directives:
+- D7
+- D13
+- D21
 evidence: []
 faculty: unknown
 file_refs:
   code:
   - engineering/delta_sigma.py
+  - engineering/phasors.py
   - engineering/smith.py
   - engineering/speak.py
   - engineering/study.py
   - engineering/wheels.py
   - evaluation/engineering_heldout.py
+  - intake/actions.py
+  - lean_check.py
+  - reasoning/exact_arithmetic_study.py
+  - reasoning/hidden_memory.py
+  - reasoning/hidden_memory_words.py
+  - reasoning/nowmoment_ladder.py
+  - reasoning/ubp_lexicon.py
+  - substrate/ghost_census.py
   - tools.py
   lean:
+  - AxiomAuditAll
   - EngineeringWheels
   lean_held: []
   lean_missing: []
   missing: []
   prose: ENGINEERING_LANGUAGE_STUDY.md
-  test: []
+  test:
+  - test_engineering.py
+  - test_hidden_memory.py
   wheel: []
 follow_ups: []
 hand_fields: []
 id: ENGINEERING_LANGUAGE_STUDY
 junctions: []
-last_altered: ''
+last_altered: 13 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -42,7 +57,27 @@ layer:
   resolutions_tried: []
 marks:
   amended: []
-  declared: []
+  declared:
+  - P1
+  - P2
+  - P3
+  - P4
+  - P5
+  - P6
+  - P7
+  - M1
+  - M2
+  - M3
+  - M4
+  - M5
+  - M6
+  - M7
+  - H1
+  - H2
+  - H3
+  - H4
+  - H5
+  - H6
   met: []
   missed: []
 perturbations: []
@@ -83,6 +118,28 @@ sections:
   heading: 10. Verdict
 - anchor: 11-next
   heading: 11. Next
+- anchor: 12-the-next-round-declared-13-december-2026
+  heading: 12. The next round, declared (13 December 2026)
+- anchor: 13-ac-power-exact-the-round-taken-13-december-2026
+  heading: 13. AC power, exact — the round taken (13 December 2026)
+- anchor: 14-the-same-operators-across-another-wheel-declared-13-december-2026
+  heading: 14. The same operators across another wheel, declared (13 December 2026)
+- anchor: 15-the-typed-operators-across-w5-taken-13-december-2026
+  heading: 15. The typed operators across W5, taken (13 December 2026)
+- anchor: 16-the-rotational-pair-declared-13-december-2026
+  heading: 16. The rotational pair, declared (13 December 2026)
+- anchor: 17-the-rotational-pair-taken-13-december-2026
+  heading: 17. The rotational pair, taken (13 December 2026)
+- anchor: 18-the-two-owed-lean-statements-written-13-december-2026
+  heading: 18. The two owed Lean statements, written (13 December 2026)
+- anchor: 19-the-next-development-task-declared-13-december-2026
+  heading: 19. The next development task, declared (13 December 2026)
+- anchor: 20-the-hidden-memory-benchmark-in-use-taken-13-december-2026
+  heading: 20. The hidden-memory benchmark in use, taken (13 December 2026)
+- anchor: 21-the-gain-written-and-the-frame-read-again-13-december-2026
+  heading: 21. The gain written, and the frame read again (13 December 2026)
+- anchor: 22-three-modules-reached-marks-first-13-december-2026
+  heading: 22. Three modules reached, marks first (13 December 2026)
 status: closed
 successors: []
 superseded_by: ''

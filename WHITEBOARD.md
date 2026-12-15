@@ -1,24 +1,3492 @@
 # Whiteboard — the round in progress
 
+## No round in flight — dialogue rest: measured window, named open questions, outside-head evidence (15 December 2026, Phase 301)
+
+**The line.** Take `WORK.yaml` row `dialogue-rest` (`STATUS.md` §2.1 item 8):
+measure the open-question window, let an older open question be named beyond
+its turn number, and read a true reply that is no option as evidence. Declare
+the dialogues and marks before code.
+
+**Declared before code.** `studies/DIALOGUE_REST_STUDY.md` §2 and
+`reasoning/dialogue_rest_tasks.py` were written first: three `locate` ties
+over gaps 0..8 for the window, named order and topic dialogues, outside-head
+reply dialogues, and eight marks W1, W2, N1, N2, E1, E2, E3, P.
+
+**What was built.** `runtime/conversation.py` accepts named open questions
+beside `turn N`: `the first question`, `the second question`, `the older
+question`, `the newest question`, `the last question`, and topics through
+`the <topic> question` or `the question about <topic>`, with
+`ambiguous-antecedent` and `no-antecedent` refusals. `timed_question` carries
+`bare_reply` and `outside_witness`; a token that is no option of the open
+question but answers it for a carrier outside the head refuses
+`outside-head`, names the witness carriers, and leaves the question, head and
+turn count unchanged. `reasoning/dialogue_rest.py` measures the marks and
+stores the current measurement.
+
+**Seen.** `dialogue_rest_report()` reads 8 of 8 marks on the first take:
+18 of 18 required replies at gaps 0..5 read and bound to turn 0, 9 of 9 at
+gaps 6..8 unread and expired; least candidate window meeting the declared
+required length is 5, equal to `OPEN_TIE_WINDOW`, 0 of 60 controls captured;
+12 of 12 named dialogues bound, 3 of 3 named refusals by their reason, 4 of 4
+outside-head replies refused with witnesses outside the head, 5 of 5
+option/control readings held, 7 of 7 stack-off controls held; 0 members
+outside the head live or selected over all measured groups.
+`test_dialogue_rest.py` reads 14 tests, all passing.
+
+**Reviewed with fresh eyes.** The window claim now says the boundary and cost
+are verified while the length 5 remains the declared requirement. `Discourse`
+(the `--converse` surface) now checks outside-head evidence before a
+whole-query ask and records no turn for `outside-head`, so plain `Pa` is
+refused and repeated evidence replies do not age an open question.
+`FollowUpError` carries witnesses in their own field, P is counted over window,
+named-question and evidence groups, and tests cover the older-question plain
+reply, `the third question`, `to the ...` forms, `Discourse` and `--converse`.
+
+**Not run.** No held check ran: no `corpus --check`, `--refresh`, `--write` or
+`--remeasure`, no cache census, no pinned take, no sign-off gate. Lean is not
+installed here, so no Lean verification is claimed.
+
+**Next task prepared — wider natural-language composition with a clear refusal.**
+Goal: widen measured natural-language composition over the typed planner and
+frames, with every answer read or derived from an exact source and a named
+refusal when the question cannot derive one. Declare the benchmark and marks
+before code: composition questions with independent paraphrases, negative and
+underivable controls that must refuse with the missing step or definition
+named, and controls on the existing 34-question reach probe and old cases.
+The deterministic definitions to harvest already in this repository (read from
+sources, never copied: D21): 1,094 register objects (8 registers, exact fields
+and values), 149 semantic-lexicon concepts with relations, 21 school forms
+with their `says`/`takes`/`answers` formulas, 2 physics laws, 4 science facts
+(2 read from registers), 17 exact unit definitions and 29 field synonyms, 11
+declared derived-rule entries, 436 Lean files for definition and theorem names,
+and 252 study manifests for already-measured verdicts. Each harvested row must
+carry its source and existing check; a question whose definition is absent or
+cannot be derived refuses with that definition or step named. First step:
+read `runtime/semantic_plan.py`, `runtime/stepwise.py`, `reasoning/school_forms.py`,
+`reasoning/science_facts.py`, `data_objects/semantic_lexicon.py` and
+`SCHOOL_FORTY_STUDY.md`/`SEMANTIC_PLAN_STUDY.md`, then declare the new
+dialogues and marks before code. `ubp_system_kb` stays left out.
+
+*Last altered 15 December 2026 (Phase 301; next task prepared).*
+
+## No round in flight — tie-forward composition: describe-many, field-of-each and extremum-over-present (15 December 2026, Phase 300)
+
+**The line.** Start `BUILD_ORDER.md` item 5: tie-forward composition. Declare
+new tie-forward dialogues and marks before code, then implement and measure
+the set-capable operations after a tie.
+
+**Declared before code.** `studies/TIE_FORWARD_STUDY.md` §2 and
+`reasoning/tie_forward_tasks.py` were written first: 24 dialogues in four
+groups of six — `many`, `each`, `present-extremum` and `guard` — with marks
+T1–T6 covering the three set-capable operations, 0 confident wrong and 0
+silent, and the control.
+
+**What was built.** `reasoning/dialogue_state.py` now reads three set-capable
+phrasings over the newest set-valued referent: `describe them all`
+(`describe-many`), `field <field> of each of them` (`field-of-each`), and
+`which of them has the largest/smallest <field>` (`extremum-over-present`).
+Present cells come from the session's own field surface and keep exact
+`Fraction` values; absent rows are named; omitted rows are named; an extremum
+reports every tied winner. `field-absent`, `mixed-scale` and `not-ordered`
+refuse by name. The set survives a column and a field-of-each turn. The
+ambiguity ask stays an ask, a set operation on one row refuses
+`number-mismatch`, and a refusal is carried.
+
+**Seen.** `tie_forward_report()` reads 24 cases, 4 of 4 group marks (T1-T4),
+0 confident wrong and 0 silent; T5 and T6 hold as declared: 0 of 18 new cases
+as declared with set operations off, and the old 30 dialogues keep 5 of 5
+marks with 0 wrong and 0 silent. `test_tie_forward.py` reads 27 tests, all
+passing.
+
+**Reviewed with fresh eyes.** The phrasing regexes now normalize case,
+spacing and trailing punctuation, and read `which one of them`, `most` and
+`biggest`, `for` and `among`, `each one of them` and `every one of them`. The
+control records the old 30 case count and requires it for `held`. New tests
+cover `no-antecedent`, `mixed-scale` and `not-ordered`, and a refusal from a
+new operation carried into the next turn.
+
+**Reached.** `tool tie-forward` gives the census and marks; `tool
+tie-forward present-electroneg-largest` replays one case; the sentence route
+`run tie-forward present-electroneg-largest` reaches it.
+
+**Not run.** No held check ran: no `corpus --check`, `--refresh`, `--write` or
+`--remeasure`, no cache census, no pinned take, no sign-off gate. Lean is not
+installed here, so no Lean verification is claimed.
+
+**Next.** Take `WORK.yaml` row `dialogue-rest` (`STATUS.md` §2.1 item 8): measure the open-question window instead of the declared constant, add a way to point at an older open question beyond a turn number, and treat a true reply that is no option as evidence. First step: read `STACKED_DIALOGUE_STUDY.md` §7.3, `RESUMED_DIALOGUE_STUDY.md` §7.4, `ADVERSARIAL_DIALOGUE_STUDY.md` §7.4 and `runtime/conversation.py`, then declare the new dialogues and marks before code. `ubp_system_kb` stays left out.
+
+*Last altered 15 December 2026 (Phase 300).*
+
+## No round in flight — the exact rational simplex wired as `tool simplex` (15 December 2026, Phase 299)
+
+**The line.** Wire the exact rational two-phase simplex of the supplied
+`study4_exact_lp_engine.py` as a tool, declare the benchmark before measuring,
+keep it float-free, and record it in a study.
+
+**What was built.** `reasoning/exact_simplex.py` carries the supplied engine's
+kernel: maximize `c^T x` over `Fraction`s with `<=`, `>=` and `=` constraints,
+Phase I for artificial variables, and Bland's rule in both phases. An
+infeasible or unbounded program raises `SimplexRefusal` with that cause. The
+same kernel gives the exact value and both mixed strategies of a zero-sum
+game, and the coupled packing grow step of the supplied engine. `tool simplex`
+reads a written program or payoff matrix, answers the packing step's final
+coordinates as `tool simplex packing <5|10>`, and `tool simplex` with no
+argument runs the benchmark.
+
+**Declared before the run.** `studies/EXACT_SIMPLEX_STUDY.md` §2 declared seven
+marks S1-S7 before the first run: the four LP controls, Beale's cycling
+program, the game and the two packing grids. The independent certificate is
+brute-force vertex enumeration over the same constraints, not the simplex.
+S8 was declared on 15 December 2026, before the packing-coordinate route was
+added: the tool answers both grids' final coordinates exactly and an English
+opening reaches it.
+
+**Seen.** `simplex_report()` reads 8 of 8 marks: the four programs at 7, 4, 7
+and 9, each matching the brute-force maximum; the named refusals; Beale's
+cycling program at 1; the game at value 0 with row and column strategies
+`1/6, 1/2, 1/3`; alpha 1 on both packing grids; the tool and its English
+routes, including the packing coordinates; and no float site.
+`test_exact_simplex.py` reads 21 tests, all passing.
+The draft declared the three-variable control's optimum as 8; the solver and
+the independent check both gave 9, and §8 records the slip and the correction.
+
+**Reviewed with fresh eyes.** The review found one silent wrong answer: the
+parser accepted adjacent terms, so `max x 2; x <= 3` returned 5. It now refuses
+a term with no `+` or `-` before it. S2 checks five malformed texts and that
+each message names the fault; S7 also checks for an integer division that
+makes a float; and the `maximize the LP ...` opening adds the missing `max`.
+
+**The packing route.** S8 was declared in the study before the route was
+added. `tool simplex packing 5` and `tool simplex packing 10` answer the
+final coordinates of the coupled packing step as exact fraction strings, with
+`Fraction` values; the S8 check parses each string back to `Fraction`, compares
+it with the declared §9 table, and verifies box containment and pairwise
+separation at `alpha = 1`. The rotated squares use the supplied rational proxy
+`181/256` for `sqrt(2)/2`, not a floating-point value. The executed opening
+`run the packing step on the n=5 grid` returns the n=5 coordinates, and grid
+7 is refused. A fresh review tightened S8 to enforce the §9 table, run both
+phrase routes, check the text answer, and name the `181/256` proxy;
+`test_exact_simplex.py` reads 21 tests.
+
+**A pre-existing failure was resolved.** The intake retest ran
+`test_elf_program.py`, and it failed at HEAD: the second supplied file's total
+is 180,961 where the test expected 185,797. The supplied `submission.csv`
+changed in `a0d5c059` on 11 December 2026, after the study's first measurement.
+The study, test, README and ledger now record the current total, 180,961; the
+retest records a pass, so `intake check` and `test_intake.py` pass again.
+
+**Not run.** No held check ran: no `corpus --check`, `--refresh`, `--write` or
+`--remeasure`, no cache census, no pinned take, no sign-off gate. Lean is not
+installed here, so no Lean verification is claimed.
+
+**Next.** Take `BUILD_ORDER.md` item 5 (typed multi-turn state), tie-forward
+composition: after a tie, keep a set-valued referent and route it to a
+set-capable operation (`describe-many`, `field-of-each`,
+`extremum-over-present`). First step: read `DIALOGUE_STATE_STUDY.md` and
+`reasoning/dialogue_tasks.py`, then declare the new tie-forward dialogues and
+marks before code. `ubp_system_kb` stays left out.
+
+*Last altered 15 December 2026 (Phase 299).*
+
+## No round in flight — seven school operations through the `school` frame (15 December 2026, Phase 296) — **moves `reach`**
+
+**The line.** Start follow-up 2: finish the seven open school operation
+cases through the typed planner's `school` frame, declare S11 and S12 before
+measuring, and widen the probe with a question and a paraphrase for each.
+
+**What was built.** `reasoning/school_forms.py` now declares through 21
+forms: `like-terms` (`11x - 8`), `quadratic-roots` (`x = 2` and `x = 3`),
+`derivative` (`12x^2 - 4x + 7`), `definite-integral` (`12`), `sine-limit`
+(`5`), `projectile-height` (`5` m from the exact sine squared at 30 degrees)
+and `photon-energy` (`4.97e-19` J by the declared 3-figure rounding).  Every
+value is exact `Fraction` arithmetic; non-rational roots, non-polynomials, a
+missing exact sine, a zero denominator and a zero wavelength refuse by name.
+The `school` frame reads them, and two causes were fixed: school forms route
+to the planner before the symbolic frame, and a planned answer is kept when
+`parse_query` refuses a supplied photon wording that carries two `=` signs.
+`evaluation/school_forty.py` records the declared S11 and S12 marks, the seven
+operation keys and the observed `RIGHT_KEYS` (25 supplied, 26 read).
+`reasoning/blockers.py` gains seven `school operations` questions with
+declared paraphrases (34 in all) and the pass mark 17 of 34, declared before
+the measurement.
+
+**Seen.** `evaluation.school_forty`: 40 cases, **25 right, 15 refused, 0 wrong**
+as supplied; **26 right, 14 refused, 0 wrong** as read; moved `school-20`;
+**12 of 12 marks** hold (S11: 7 of 7 through a school form, 0 wrong; S12:
+supplied 25, reading 26, moved keys `school-20`).  `blockers.run_probe`:
+grammar alone **2 correct, 1 wrong, 31 refused of 34** (31 paraphrases kept,
+passed `False`).  `derive_dashboard.reach_on_the_question_path`: **33 correct,
+0 wrong, 1 refusal of 34**, all 34 paraphrases kept, passed `True`; by reader
+typed planner 26, frames 7, grammar 1 refusal; by surface planner 27 of 34,
+frames 7 of 34; plans named 26 of 34; by faculty derive 14, table 12.
+`tools blockers --write`, `tools plans --write` and `figures --write` stored
+the current measurements.  `pytest` on `test_semantic_plan.py`,
+`test_school_forms.py`, `test_school_forty.py`, `test_blockers.py` and
+`test_derive_dashboard.py`: **151 passed, 17 subtests passed** in 49.93 s.
+
+The seven open school cases no longer need an operation; the 14 walls stay
+named and `school-20`'s supplied wording remains the one half-read refusal.
+`derived` is unchanged at 10 of 14 (71.42%) and the ledger 10 of 14; reach
+rises on the widened probe.  No held check ran: `corpus --check/--refresh/--write/--remeasure`,
+the cache census, the pinned takes (`tools friction-four`, `tools contact-basin`)
+and the sign-off gates were not run; generated document blocks and `DIGEST.md`
+were not refreshed because `corpus --write` is held.  No Lean verification is
+claimed; the Lean build waits on the owner's `scripts/rebuild_lean.sh`.
+
+**Next.** Take follow-up 3 (tie-forward composition) or follow-up 4
+(`hiding_in_floats` exact arithmetic) from the parked list; `ubp_system_kb`
+stays left out until the owner says so.
+
+---
+
+## Stood — two derivations for already-measured results (15 December 2026, Phase 295) — **moves `derive`**
+
+**The line.** Start follow-up 1: register a dynamics template result and a
+layer-escalation result in `derive_rule.DECLARED` with fresh-interpreter
+scripts and tests, and add ledger rows only where `verify` returns `derived`.
+
+**What was built.** `reasoning.derive_rule.DECLARED` gains
+`gd-multiplier-2-5-3` -- the gradient-descent template's multiplier
+`1 - eta*a = -1/5` at eta = 2/5 and a = 3, whose absolute value is less than 1,
+so its declared case `gd-convergent` is convergent -- and
+`layer-energy-torque-3-8` -- the squared Griess distance of energy from torque,
+`(1 + 1 + 1)/8 = 3/8`, which the layer-escalation instrument separates first
+at the substrate layer with dimension, tensor_rank and nominal_kind carrying
+the difference.  Each script uses only `Fraction` and the declared premises.
+`tests/test_derive_rule.py` holds each record to its source: the dynamics
+template's own reading and the layer-escalation instrument's own separation.
+
+**Added only after `verify` passed.** `derive_rule` ran first and reported
+`[derived] gd-multiplier-2-5-3` (-1/5) and `[derived] layer-energy-torque-3-8`
+(3/8); only then did `blockers.faculty_ledger` gain its two rows.
+`derive_rule.report()` now reads **11 of 11 re-derived in a fresh interpreter**,
+and the ledger reads **table 1, addressed 3, derived 10**, a share of
+**10/14 = 71.42%** (it was 8/12 = 66.66%).
+
+**Seen.** `pytest` on `test_derive_rule.py`, `test_derive_dashboard.py` and
+`test_blockers.py`: **38 passed** in 15.50 s (12, 12 and 14 tests).
+`tools blockers --write` stored the new count in
+`reasoning/_data/blockers.json`; `tools brief --check` passes (16 rows,
+5 waiting on the owner, 249 study manifests); `tools dates` reads sound;
+`test_figures.py` reads 28 passed, 2 skipped, 2803 subtests passed, and
+`FIGURES.md` is refreshed (collected 7932).  Reach is unchanged at 26 of 27 on
+the declared question-path probe, so `derive` rose and this is **not** a cleanup
+round.  No held check ran: `corpus --check/--refresh/--write/--remeasure`, the
+cache census, the pinned takes (`tools friction-four`, `tools contact-basin`)
+and the sign-off gates were not run; generated document blocks were not
+refreshed because `corpus --refresh` is held.
+
+**Next.** Continue with follow-up 1 only if more already-measured results are
+worth registering; otherwise take follow-up 2 (the seven open school cases
+through the `school` frame, with a declared benchmark and probe questions).
+`ubp_system_kb` stays left out until the owner says so; the Lean build waits
+on the owner's `scripts/rebuild_lean.sh`.
+
+---
+
+## Stood — Lean derivation certificates and reusable exact dynamics templates (15 December 2026, Phase 294) — **a cleanup round**
+
+**The line.** Finish `BUILD_ORDER.md` #4's last two build steps: Lean-checked
+derivation certificates for the substrate-touching derives, and reusable exact
+dynamics templates from the exact-arithmetic cases, with every benchmark
+declared before measuring.
+
+**What was built.** `src/lean/RequestProject/GLM/Derivation/Geometry.lean`
+proves `sqDist_nonneg`, `sqDist_comm` and `sqDist_eq_zero_iff` for the
+squared-distance law; `Derivation/LayerEscalation.lean` proves
+`facet_part_nonneg`, `facet_normSq_nonneg`, `facet_normSq_eq_zero_iff`,
+`facet_sum_eq_normSq_sub`, `facet_sum_zero_iff`, `facet_separates_of_ne` and
+`no_layer_separates_of_eq` for the layer-escalation instrument. Both are
+imported by `AxiomAuditAll.lean` (`lean_check --write-audit`),
+`reasoning.derivation_certificates` registers each derive to its file and
+theorems, `derivation_planner` puts the geometry certificate on `"certificate"`
+and `layer_escalation.separation` puts the layer certificate on its result.
+`reasoning/dynamics_templates` is the single definition of the exact dynamics
+decisions (D21): `gd`, `logistic`, `diff` and `repl` decide from a question's
+own parameters, `henon` instantiates its record and refuses a fate with the
+study's reason, and `dynamics_read` keeps only the four-domain boundary and
+its report while reading every decision through the templates.
+
+**Seen.** The Lean files pass `python3 -m glm_universal.lean_check`: 436
+files (181 `module` files), 9,832 declarations, no errors; the certificate
+report reads 2 of 2 certificates exact, 10 of 10 declared theorems present,
+0 missing, none unproved, both audited, `built` false (the Lean build is the
+owner's step and was not run). The declared dynamics benchmark reads **10 of
+10 cases exact, 0 wrong** (bar 9); the query kind and the templates agree, a
+missing parameter and an unknown domain are refused by name, the Hénon fate
+is refused, a perturbation moves the verdict, and no float sits on the path.
+`test_derivation_certificates.py` (9 tests) and `test_dynamics_templates.py`
+(13 tests) pass; the touched files (`test_exact_arithmetic.py`,
+`test_layer_escalation.py`, `test_derivation_planner.py`,
+`test_connected_machine.py`, `test_idle_parts.py`, `test_exactness.py`) read
+**236 passed, 1 skipped, 134 subtests passed**; `test_figures.py` reads 28
+passed, 2 skipped, 2803 subtests passed and `test_study_manifest.py` 22 passed,
+18 subtests passed. `tools brief` reads `derived` 8 of 12
+(66.66%) and reach is unchanged on the declared 27-question probe, so by the
+metric this is a **cleanup round**. No held check ran: `corpus
+--check/--refresh/--write/--remeasure`, the cache census, the pinned takes
+(`tools friction-four`, `tools contact-basin`) and the sign-off gates were not
+run; generated document blocks were not refreshed because `corpus --refresh`
+is held.
+
+**Next.** `BUILD_ORDER.md` #4's build steps are done. `ubp_system_kb` stays
+left out until the owner says so; the Lean build waits on the owner's
+`scripts/rebuild_lean.sh`.
+
+---
+
+## No round in flight — information-inequality law and layer-escalation instrument (15 December 2026, Phase 293) — **a cleanup round**
+
+**The line.** Continue `BUILD_ORDER.md` #4: move the remaining
+`runtime/derivation_*` program into the typed graph and verifier, then build
+the layer-escalation instrument, each with its benchmark declared before
+measuring.
+
+**What was built.** `reasoning.derivation_planner` gains the **information
+inequality** law: the one premise `claim=<GIVENS |- CLAIM> inequality` is read
+by `reasoning.info_inequality.parse_problem` and decided by `decide`, with the
+program's `UNREADABLE` and `TOO_MANY_VARIABLES` refusals kept as the law's.
+`SYMBOL_UNITS` gains `inequality`, and the declared path accepts a claim with
+semicolons and spaces. `ask_information_inequality` reads the frame's phrasing
+and returns the parsed problem, verdict and claimed value on the result, so
+`runtime/derivation_two_frames.inequality_reading` parses nothing itself; its
+column-3 script is rebuilt from those records and the Phase 118 beyond-Shannon
+and Phase 119 five-variable fallbacks stand. `reasoning/layer_escalation` is
+the layer-escalation instrument: `separation` walks the five cumulative layers
+through `dimension_layers.escalate`, names the first with a non-zero measure or
+proves no layer at any resolution separates the carriers (equal carriers, every
+view a function of the carrier, `GLM.Escalation.indist_of_carrier_eq`), and
+sums the six facet parts from `facets.facet_distance_breakdown` against the
+whole `metric.distance2` exactly (`GLM.Facets.pythagoras`). `tool layer
+escalation` and its English opening put it on the answering path; the tool
+catalogue's module set gains `layer_escalation`.
+
+**Seen.** The benchmark classes, declared before measuring (D13):
+`test_derivation_planner.py::TestTheInformationInequalityLaw` (4 tests),
+`test_derivation_two.py::TestTheInformationInequalityFrameReadsThroughTheLaw`
+(4 tests) and `test_layer_escalation.py` (13 tests): **21 passed**. All 16
+declared inequalities read through the law with their declared verdicts (16 of
+16, 0 wrong); the layer benchmark reads 10 of 10 declared cases exact, 0 wrong,
+bar 9, `checks_hold` true and `never_above_rational` true. The full touched
+files (`test_derivation_planner.py` 95 collected, `test_derivation_two.py` 51,
+`test_layer_escalation.py` 13, `test_connected_machine.py`,
+`test_idle_parts.py`): **207 passed, 1 skipped, 119 subtests passed**.
+`tools brief` reads `derived` 8 of 12 (66.66%), census planner 6/6 exact and
+24/24 refused, tasks 6 of 30 re-derived and 24 refusals held; reach is not
+re-measured on a new probe (the declared probe is unchanged at 27 questions),
+so by the metric this is a **cleanup round**. `tools dates` reads sound; no
+held check ran: `corpus --check/--refresh/--write/--remeasure`, the cache
+census, the pinned takes (`tools friction-four`, `tools contact-basin`) and
+the sign-off gates were not run; generated document blocks were not refreshed
+because `corpus --refresh` is held while `FIGURES.md` and stale inline markers
+are refreshed.
+
+**Next.** The next open `BUILD_ORDER.md` item is #4's remaining build steps:
+the Lean-checked derivation certificates and reusable exact dynamics
+templates. `ubp_system_kb` stays left out until the owner says so.
+
+---
+
+## No round in flight — wobble I3 and rgb_study U4 taken, WORK.yaml aligned (15 December 2026, Phase 292) — **a cleanup round**
+
+**The line.** Follow `BUILD_ORDER.md` §"Next development tasks, in order":
+take the open `wobble` and `rgb_study` items, then align `WORK.yaml` with the
+active `BUILD_ORDER.md` line.
+
+**What was built.** `reasoning/bit_cost.py` is the wobble item's I3
+instrument. It answers the three declared questions about a 24-bit ordering in
+exact integers and fractions (D7) and reuses `reasoning/reversible.py` for the
+bit vector, Gray code and Hamming step (D21): mean flips per step of the
+positional binary ordering, its largest single step, and the Gray ordering's
+cost. `tool bit cost` and the English opening `what is the bit cost of the
+24-bit binary counter` put it on the answering path. `tests/test_bit_cost.py`
+holds the gate declared before measurement: the three questions answered, the
+three check values exact (`2 - 2^(1-k)` = `16777215/8388608` at k = 24, Gray
+`1`, random-pair null `12`), the closed forms equal an enumerated cycle for
+widths 1 to 8, Protocol I reproduces the item's 3999/2000, 14 and 1, and the
+tool answers and is reached by the opening. `RGB_STUDY.md` §20 records U4
+re-taken on the current tree; the intake records for `wobble` and `rgb_study`
+carry new `next_step` texts, and `intake use wobble` records the GLM pass.
+`WORK.yaml`'s `machine-reading` row now leads with the active `BUILD_ORDER.md`
+line (ordered tasks 1-6 done; next is item #4's remaining build steps) and its
+`last_altered` reads 15 December 2026.
+
+**Seen.** `test_bit_cost.py`: **12 passed**. `test_connected_machine.py`,
+`test_exactness.py` and `test_idle_parts.py` with it: **87 passed, 1 skipped,
+118 subtests passed**. `test_study_manifest.py`, `test_intake.py`,
+`test_rgb_space.py` and `test_bit_cost.py`: **148 passed, 18 subtests passed**;
+`test_figures.py`: **28 passed, 2 skipped, 2803 subtests passed**. The
+`GLM.py -q "what is the bit cost of the 24-bit binary counter"` and
+`what is the rgb space` queries answer through the toolbox; the wobble
+instrument reads 3 of 3 declared questions, checks hold True, positional mean
+`16777215/8388608`, Gray 1, random-pair null 12, first 10,000 steps positional
+`3999/2000` with largest 14 and Gray 1 with largest 1. The wobble manifest's
+marks now read I1 and I3 met (I2 waits on the owner's Lean build). The U4
+re-take with `python3 -m glm_universal.evaluation --jobs 4` ran in 807.8 s:
+**244 of 245 CLI cases pass** (193 answered correctly, 51 refused as expected,
+0 unexpected refusals, 0 errored), one failure `report-query-escalation`
+scored wrong because the stored measurement is stale (the corpus checks are
+held), so U4 is **not met** (RGB_STUDY §20); the four load timeouts of §18 did
+not recur. `study_manifest --check`: 249 of 249 current; `intake check`: 66
+records, **0 error(s), 25 note(s): OK**; `tools brief --check`: the register
+holds 16 rows, 5 waiting on the owner, 249 manifests; `tools brief` prints
+never run through the GLM **8 (pinned 8)** and ledger `table 1, addressed 3,
+DERIVED 8` (8/12, 66.66%). `tools dates` reads sound (2036 stamps in 964 of
+2051 files). `derived` stays 8 of 12 and reach does not move, so by the metric
+this is a **cleanup round**. No held check ran: `corpus
+--check/--refresh/--write/--remeasure`, the cache census, the pinned takes
+(`tools friction-four`, `tools contact-basin`) and the sign-off gates were not
+run; generated document blocks were not refreshed because `corpus --refresh`
+is held, while `FIGURES.md` and the stale `test-files`, `test-file-count` and
+`reasoning-modules` inline markers were refreshed.
+
+**Next.** Take the first open `BUILD_ORDER.md` item -- item #4's remaining
+build steps: move the `runtime/derivation_*` programs into the typed graph and
+verifier, the layer-escalation instrument, the Lean-checked derivation
+certificates, and reusable exact dynamics templates. `ubp_system_kb` stays
+left out until the owner says so.
+
+---
+
+## No round in flight — intake errors cleared and the brief reach line reads the probe (15 December 2026, Phase 291) — **a cleanup round**
+
+**The line.** Clear the intake errors listed in `BUILD_ORDER.md`'s ordered
+tasks: give `ToDo/glm_patch` its intake record, align the
+`SEMANTIC_PLAN_STUDY` manifest's `deciding_figure` with its document (the
+`GLM_IMPROVEMENT_ROADMAP` record's study check), and make the brief reach line
+at `src/glm_universal/tools.py` read the declared probe size instead of
+`of 20`.
+
+**What was built.** `intake adopt glm_patch --kind plan --offers ...` wrote a
+record at `received` in `source_material/INTAKE.yaml`; no item file moved.
+`python3 -m glm_universal.corpus.study_manifest --sync` rewrote the drifted
+manifests: `SEMANTIC_PLAN_STUDY.yaml` (`deciding_figure`: planner refused 7,
+bare refused 23), and also `BLOCKERS_STUDY.yaml` and
+`ITERATION_COST_STUDY.yaml`. `tools._aim_text` imports `PROBE` from
+`reasoning.blockers` and prints `of {len(PROBE)}`.
+
+**Seen.** `intake check`: 66 records, **0 error(s), 25 note(s): OK**; the two
+new notes say `glm_patch` has no `glm_gain` and no `disposition` yet.
+`study_manifest --check`: 249 study documents, 249 manifests, current.
+`tools brief` AIM block prints `reach grammar alone: 2 correct / 1 wrong / 24
+refused of 27, 24 kept the verdict`. `test_intake.py` and
+`test_study_manifest.py`: **118 passed, 18 subtests passed**. `derived` stays
+8 of 12 (66.66%) and reach does not move, so by the metric this is a
+**cleanup round**. `tools dates` reads sound. No held check ran; generated
+document blocks were not refreshed because `corpus --refresh` is held.
+
+**Next.** Follow the ordered tasks in `BUILD_ORDER.md` §"Next development
+tasks, in order": take the open `wobble` and `rgb_study` items, then align
+`WORK.yaml` with the active `BUILD_ORDER.md` line; `ubp_system_kb` is left out
+for the time being.
+
+---
+
+## No round in flight — the reach probe widens to 27 questions (15 December 2026, Phase 290)
+
+**The line.** Widen the reach probe with the rate-posterior question and its
+declared paraphrase, declare the pass mark for 27 before running it, and
+measure both the grammar-alone and question paths.
+
+**Declared before the run.** `reasoning.blockers.PROBE` gains one question in
+the domain `derivation laws` for the rate-posterior law: canonical `derive
+rate posterior for k = 3 errors in n = 20 bits`, declared paraphrase `derive
+rate posterior for k = 3 errors in n = 20 bits on the machine's grid`, both
+expecting `Beta(k + 1, n - k + 1)`. The pass mark is declared again before the
+widened run: **at least 14 of 27 canonical askings correct** (at least half
+the declared set) with **at most 1 wrong**.
+
+**Seen.** The cached grammar-alone run reads **2 correct, 1 wrong and 24
+refused of 27** (`passed = False`; paraphrase stability 24 of 27; both new
+askings refused). The question path, live through the router, reads **26
+correct, 0 wrong and 1 refused of 27**, all 27 paraphrases keep the verdict,
+and the declared mark `passed = True`. The new question is correct in both
+phrasings, read by the `frames` surface through the rate-posterior law. By
+reader: typed planner 19 correct, frames 7 correct, grammar 1 refusal. By
+surface: planner 20 of 27, frames 7 of 27. The 19 planned answers are still 7
+`derive` and 12 `table`; the seven frame answers carry no typed plan.
+
+**What else moved.** `tools blockers --write` stored the widened grammar-alone
+run (blockers.json retaken); `test_blockers.py`, `test_derive_dashboard.py`
+and the documents follow the probe size and the declared pass mark. `FIGURES.md`
+and stale inline markers are refreshed; `tools dates` reads sound. No held check
+ran; generated document blocks were not refreshed because `corpus --refresh` is
+held.
+
+**What did not move.** `derived` stays **8 of 12 (66.66%)**, and no new
+answering faculty was added; reach is measured on the wider declared probe.
+
+**Next.** Follow the ordered tasks in `BUILD_ORDER.md` §"Next development
+tasks, in order": take the open `wobble` and `rgb_study` items; `ubp_system_kb`
+is left out for the time being.
+
+---
+
+## No round in flight — rate distortion reads through one law (15 December 2026, Phase 289)
+
+**The line.** Continue `BUILD_ORDER.md` #4 with rate distortion, through the
+same one-reader pattern, with its benchmark declared before measuring.
+
+**What was built.** `reasoning.derivation_planner` gains a **rate distortion**
+law: `source=... source; distortion=... distortion at what is the rate
+distortion function?` is answered by
+`reasoning.coding_theory.hamming_rate_distortion`, returning the function as
+value and its `RateDistortion` record on `"rd"` with the tight end, zero point
+and gap flag.  `SYMBOL_UNITS` gains `source` and `distortion`; the program's
+`UNSUPPORTED` (non-Hamming distortion) and `UNREADABLE` (unreadable source)
+refusals are the law's.  The frame's `rd_reading` in
+`runtime/derivation_two_frames` now calls `ask_rate_distortion` and parses
+nothing itself; it rebuilds its column-3 script from the returned record, keeps
+Phase 118's whole-range reading on the gap, and passes `UNSUPPORTED` to Phase
+119's matrix-distortion reading.
+
+**Benchmark, declared before measuring (D13).** In
+`tests/test_derivation_planner.py`: the program's own five declared sources give
+their own function, tight end, zero point and gap flag through the law (5 of 5,
+0 wrong); the Hamming refusal is the law's; four controls are refused at their
+own precondition; and the frame's phrasing reaches the law.  In
+`tests/test_derivation_two.py`: all five declared sources read through the law
+(5 of 5, 0 wrong), the four tight answers equal the law's own answer, the gap
+source keeps the whole-range reading, a patched planner reader answers (so the
+frame has no reader of its own), the matrix refusal passes to the matrix frame,
+and every script verifies with its mutant rejected.
+
+**Seen.** The two new benchmark classes: **8 passed** (5 planner, 3 frame).
+The two full files: **138 passed** (91 and 47 collected, from 86 and 44).
+`derived` stays **8 of 12 (66.66%)** and reach stays **25 of 26** on the
+question path, so by the metric this is a **cleanup round**, and it says so: a
+law of the planner is not a ledger result.  `FIGURES.md` and stale inline
+markers are refreshed; `tools dates` reads sound.  No held check ran; generated
+document blocks were not refreshed because `corpus --refresh` is held.
+
+**Next.** Follow the ordered tasks in `BUILD_ORDER.md` §"Next development
+tasks, in order"; `ubp_system_kb` is left out for the time being.
+
+---
+
+## Stood — the rate-posterior derivation enters the ledger (15 December 2026, Phase 288)
+
+**The line.** Add a registerable derivation for the rate-posterior law to
+`derive_rule.DECLARED` with a fresh-interpreter script and a law test, and add
+it to the ledger only where `verify` returns `derived`.
+
+**What was built.** `reasoning.derive_rule.DECLARED` gains
+`rate-posterior-3-20`: the posterior of the bit-flip rate after 3 flips in 20
+bits has normalising constant `(n + 1)!/(k!*(n - k)!) = 23940`.  Its script
+imports only `math.factorial` and `Fraction` and works 23940 out again from
+the declared k and n alone in a fresh interpreter.  `tests/test_derive_rule.py`
+calls `ask_rate_posterior` on the frame's phrasing and holds the record to the
+law's own `Posterior.constant_value` (23940).
+
+**Added only after `verify` passed.** `derive_rule` ran first and reported
+`[derived] rate-posterior-3-20: a fresh interpreter re-derived it exactly
+(23940.000000000000000), from the declared premises alone`; only then did
+`blockers.faculty_ledger` gain its row, as the round ledger's eighth derived
+result.  `derive_rule.report()` now reads **9 of 9 re-derived in a fresh
+interpreter**, and the ledger reads **table 1, addressed 3, derived 8**, a share
+of **8/12 = 66.66%** (it was 7/11 = 63.63%).
+
+**Seen.** `test_derive_rule.py`: **10 passed** (9 before; 1 new);
+`test_derive_dashboard.py`: **12 passed**.  `tools blockers --write` stored the
+new count.  Reach is unchanged at 25 of 26 on the question path and 2 of 26 on
+the grammar alone; `derived` rose, so by the metric this is **not** a cleanup
+round.  `FIGURES.md` and stale inline markers are refreshed; `tools dates`
+reads sound.  No held check ran; generated document blocks were not refreshed
+because `corpus --refresh` is held.
+
+**Next.** Continue `BUILD_ORDER.md` #4 with rate distortion, through the same
+one-reader pattern and with its benchmark declared before measuring.
+
+---
+
+## Stood — the rate posterior reads through one law (15 December 2026, Phase 287)
+
+**The line.** Continue `BUILD_ORDER.md` #4 with the rate posterior, through the
+same one-reader pattern as the other laws, with its benchmark declared before
+measuring.
+
+**What was built.** `derive rate posterior for k = K errors in n = N bits [on
+the machine's grid]` -- the instruction of `runtime/derivation_two_frames`
+that still parsed its own text -- is now the typed planner's **rate posterior**
+law. The declaration is `k=3 errors; n=20 bits [; grid=1 -] at what is the rate
+posterior?`; the symbolic form declares `k=k errors; n=n bits`. The law
+(`_rate_posterior`) reads the program's own
+`reasoning.coding_theory.rate_posterior`, so the normalising constant, the
+mode, the monotonicity and, on the machine's grid, the exact grid posterior,
+peak and guard flag come from one definition (D21). The program's
+`INCONSISTENT` refusal is the law's; a count that is not a whole number or its
+own symbol and a grid flag other than 1 or 0 are refused in the law's words; a
+missing k or n, a hole, a wrong unit and an unknown count are refused at their
+own precondition. `ask_rate_posterior` reads the frame's phrasing and returns
+the program's `Posterior` record on `"posterior"`. `posterior_reading` parses
+nothing: it prints the law's answer, rebuilds its column-3 script from that
+record, and mutates the claimed constants as before. `SYMBOL_UNITS` gains
+`errors` and `bits`.
+
+**Declared before measuring (D13).** In `tests/test_derivation_planner.py`: the
+program's own four declared posteriors answer through `plan_declared` with its
+own normalising constant or formula, mode, grid peak and guard flag (4 of 4, 0
+wrong); its own refusal is the law's, in its own words; four controls are
+refused at their own precondition; and the frame's phrasing reaches the same
+law. In `tests/test_derivation_two.py`: every declared posterior reads through
+the law with the program's own constant or formula, mode, peak and guard flag,
+the frame's answer is exactly the law's, its script verifies and a mutated
+claim is rejected, a patched planner reader answers, and the program's
+`INCONSISTENT` refusal stays the frame's.
+
+**Seen.** `test_derivation_planner.py` and `test_derivation_two.py`: **130
+passed** (86 and 44 collected, 6 and 3 new). All four `POSTERIOR` cases answer
+both ways with 0 wrong; the frame's answer equals the law's for each;
+`other_marks` (Q6) holds **13 of 13** with the gate run. `derived` and reach do
+not move (7 of 11 derived; reach probe 25 of 26 on the question path), so by
+the metric this is a **cleanup round**. `FIGURES.md` is rewritten
+(`collected` 7866) and the 7 stale inline markers in 4 documents are
+refreshed, so `test_figures` holds. `tools dates` reads sound (2014 stamps,
+today 15 December 2026). No held check ran; generated document blocks were
+not refreshed because `corpus --refresh` is held.
+
+**Next.** The rate posterior was named the next step after Phase 286; the
+ledger's derived share still waits on measured results the rule re-derives.
+
+---
+
+## Stood — the reach probe widens to 26 questions (15 December 2026, Phase 286)
+
+**The line.** Widen the reach probe: add questions the six new laws of the typed
+planner answer to the declared set, declare the pass mark before running the
+widened probe, and take the reading.
+
+**Declared before the run.** `reasoning.blockers.PROBE` gains six questions in
+the domain `derivation laws`, one per law the planner gained on 14 December
+2026, each with a declared paraphrase that is a second instance of the same
+law (the laws' readers take their own instruction form): prefix code at
+lengths 1, 2, 3, 3 and over three symbols; unique decodability of `0, 10, 110,
+111` and of `0, 01, 011`; maximum entropy on `[1, 5]` and on `[a, b]`; the
+eigenvalue problem with Dirichlet ends and with Neumann ends; transmission at
+a step and at a step with a delta; the FFT at `N = 8` decimation-in-frequency
+and decimation-in-time. The pass mark is declared again before the widened
+run: **at least 13 of 26 canonical askings correct** (half the declared set)
+with **at most 1 wrong**.
+
+**Seen.** The cached grammar-alone run reads **2 correct, 1 wrong and 23
+refused of 26** (`passed = False`; paraphrase stability 23 of 26). The
+question path, live through the router, reads **25 correct, 0 wrong and 1
+refused of 26**, all 26 paraphrases keep the verdict, and the declared mark
+`passed = True`. All six new questions are correct in both phrasings. By
+reader: typed planner 19 correct, frames 6 correct, grammar 1 refusal. By
+surface: planner 20 of 26, frames 6 of 26. Of the 19 planned answers, 7 are
+`derive` and 12 are `table`; the six frame answers carry no typed plan and
+are named by their law's reader. The probe was the one figure that did not
+move before: the declared set is wider and the path answers every new
+question.
+
+**What else moved.** The prose and tests follow the probe size from the
+declared probe and pass mark (`derive_dashboard` prints `n` and its targets
+from them). `probe_oracle`'s frozen table stays the twenty questions it was
+declared on, and its English comparison is restricted to the keys it
+translates. `typed_plans` treats a grammar `QueryError` as a refusal and its
+cache was retaken (`tools plans --write`), as was `tools blockers --write`.
+No held check ran; generated document blocks were not refreshed because
+`corpus --refresh` is held.
+
+**Next.** `BUILD_ORDER.md` #4's last operation, the rate posterior, through
+the same one-reader pattern.
+
+---
+
+## Stood — the ledger's derived share rises to 7 of 11 (14 December 2026, Phase 285)
+
+**The line.** Act on the answer given at the end of Phase 284: write a
+registered derivation for each law the planner gained this day, each with a
+re-derivation script, and add it to the ledger's measured results **only where
+`derive_rule.verify` passes**.
+
+**Five records, five scripts.** `reasoning.derive_rule.DECLARED` gains one
+record per law. Each value is worked out again in a fresh interpreter (`python
+-I`, premises as JSON on stdin, `Fraction` only, no import of this package):
+
+| record | value | the law's own output, at the declared premises |
+|---|---|---|
+| `ring-eigenvalue-m3` | 9 | the periodic law answers `m^2`; at m = 3 on one turn, k = m and lambda = 9 |
+| `step-delta-transmission-8-13` | 8/13 | the law answers `4*k1*k2/((k1 + k2)^2 + (2*m*alpha/hbar^2)^2)`; at k1 = 1, k2 = 2, g = 2 it is 8/13 |
+| `fft-8-butterflies` | 12 | the law answers `3 stages, 12 butterflies`; the script re-derives (N/2)*log2(N) = 12 from N = 8 |
+| `uniform-density-1-5` | 1/4 | the law's density field is `1/(b - a)`; on [1, 5] it is 1/4 (the entropy, ln(b - a), is not rational) |
+| `ud-kraft-0-01-011` | 7/8 | the decider reads the Kraft sum 7/8; the script sums 2^-len over the three words |
+
+**Which numbers are the tree's own.** Two values are numbers the programs
+report directly: the butterfly count and the Kraft sum. Three are the law's own
+formula at declared numbers, worked out by the script — the same shape as the
+older `stepwise-power-36` record. Each claim says which it is, and each
+`produced_by` names the planner question that produced the formula.
+
+**Seen.** `derive_rule.report()` reads **8 of 8 re-derived in a fresh
+interpreter**: the three older records and the five new ones. The rule's own
+four checks hold (`R1` is now every declared record, whatever the count is, not
+a typed three). A new test calls each law and holds the record to the law's
+own answer: `m^2`, `4*k1*k2/((k1 + k2)^2…`, `12 butterflies`, `f*(x) = 1/(b - a)`,
+`7/8`. The ledger now reads **table 1, addressed 3, derived 7**, so the share is
+**7/11 = 63.63%** (it was 2/6 = 33.33%). `test_derive_rule.py` and
+`test_derive_dashboard.py`: **21 passed** (9 and 12 collected).
+
+**What did not move.** Reach is still 19 of 20 with 0 wrong, and its one miss is
+the declared refusal. `not confident-wrong` holds at 0. So this round moves
+`derived` and not reach, and by the metric it is **not** a cleanup round.
+
+**What this does not claim.** The ledger is a declared census, and these five
+rows are added by the owner's instruction of this round, each behind a passing
+`verify`; a result counts only because a fresh interpreter re-derived it. No
+scored set was re-taken, no held check ran, and Lean is not installed.
+
+**Next.** Reach widens by adding questions the machine answers now — the six new
+laws are exactly such questions — and #4's last operation is the rate posterior.
+
+---
+
+## Stood — the FFT frame reads through the law too (14 December 2026, Phase 284) — **a cleanup round by the metric**
+
+**The line.** Move `BUILD_ORDER.md` #4's next `runtime/derivation_*` operation
+-- the two radix-2 FFTs -- into the typed planner through the same one-reader
+pattern as the code, entropy, eigenvalue and transmission operations, and
+declare its benchmark before measuring it.
+
+**One reader.** `derive decimation-in-frequency fft for N = 8` (and the
+`-time` form) is now the planner's **fft** law. `reasoning.derivation_planner
+.ask_fft` writes the words as a declaration (`size=8 -; direction=dif
+direction`) and runs `plan_task`; `reasoning.fft_derivation.derive_fft` builds
+the stages, the butterflies with their twiddle exponents and the order the
+transform leaves its slots in, so the frame and the declared path derive one
+transform by one definition (D21).  The frame (`fft_reading`) parses nothing: it
+prints the law's answer and rebuilds its column-3 script from the record that
+comes back.
+
+| declared question | answer |
+|---|---|
+| N = 8, decimation in frequency | X[2r] = sum (x[n] + x[n + N/2])*W_{N/2}^(r*n); X[2r+1] = …; 3 stages of 4 butterflies (12 in all); 5 multiplications by a twiddle other than W^0; inputs natural, outputs bit-reversed [0, 4, 2, 6, 1, 5, 3, 7] |
+| N = 8, decimation in time | X[k] = G[k] + W_N^k*H[k], X[k + N/2] = G[k] - W_N^k*H[k]; 3 stages of 4 butterflies (12 in all); inputs bit-reversed [0, 4, 2, 6, 1, 5, 3, 7], outputs natural |
+| N = 16, decimation in frequency | 4 stages of 8 butterflies (32 in all); 17 multiplications by a twiddle other than W^0 |
+| N = 2, decimation in frequency | 1 stage of 1 butterfly (1 in all); 0 multiplications by a twiddle other than W^0 |
+| N = 6 | refused `NOT_POWER_OF_TWO`: the radix-2 split needs N/2 at every stage |
+| direction `dft` | refused: a direction is dif or dit |
+
+The first four are the program's own declared cases; the last two are refusals,
+the first the program's and the second the law's own.
+
+**The gate, written before the law was measured** (D13),
+`tests/test_derivation_planner.py::TestTheFFTLaw` and
+`tests/test_derivation_two.py::TestTheFFTFrameReadsThroughTheLaw`: the program's
+own four transforms give its own stages, butterflies, twiddle count and orders
+through the law -- **4 of 4, 0 wrong**; its own `NOT_POWER_OF_TWO` refusal is
+the law's; four controls are refused at their own precondition (no size at the
+law, a hole at the data, a size in metres at the unit, an unknown size at the
+unknowns); the frame's answer is exactly the law's; and a patched `ask_fft` is
+what answers, which shows the frame has no reader of its own.  Seen: **121
+passed** in the two files, `other_marks` **13 of 13** unchanged.
+
+**What did not move then.** `derived` was still 2 of 6 and reach still 19 of 20,
+so by the metric this was a **cleanup round**, and it said so.  Phase 285 then
+wrote the five records this section asks for, and the ledger reads 1 / 3 / 7 of
+11.
+
+**Not run.** No corpus check, cache census, pinned take or sign-off gate: they
+are held (`AGENTS.md` §0).  Lean is not installed.  No scored set was re-taken.
+
+**Next.** #4's last operation is the rate posterior; after that the
+layer-escalation instrument and the Lean-backed certificates.  The two ledger
+figures do not move by adding laws -- see the note below.
+
+**How the two aim figures move.** `derived` is the class of the measured
+results in `blockers.faculty_ledger` -- 1 table, 3 addressed, 7 derived of 11 -- and
+a law of the planner is not one of them, so this round cannot move it.  It
+moves by a **new measured result that no register holds and a fresh interpreter
+re-derives** (`derive_rule.verify`), or by a result whose re-measurement shows it
+is now computed rather than read.  Reach is 19 of 20 with one refusal
+(`why is the sky blue?`), which the probe's own reading calls a lost point and
+not a failure of the refusal contract, so 19/20 is the ceiling for that declared
+set: it widens by adding questions the machine answers now, not by softening the
+mark.  Twelve of the nineteen answers are recall and seven are derived, which is
+the honest split to quote.
+
+---
+
+## Stood — the transmission frame reads through the law too (14 December 2026, Phase 283) — **a cleanup round by the metric**
+
+**The line.** Move `BUILD_ORDER.md` #4's next `runtime/derivation_*` operation
+-- the transmission coefficient -- into the typed planner through the same
+one-reader pattern as the code, entropy and eigenvalue operations, and declare
+its benchmark before measuring it.
+
+**One reader.** `derive transmission coefficient for V(x) = V0*step(x), E > V0`
+is now the planner's **transmission** law.
+`reasoning.derivation_planner.ask_transmission` writes the words as a
+declaration (`potential=V0*step(x) potential; relation=E>V0 relation`) and runs
+`plan_task`; `reasoning.spectral.transmission` solves the matching conditions
+at `x = 0` by Cramer's rule and checks `R + T = 1`, so the frame and the
+declared path compute one coefficient by one definition (D21).  The frame
+(`scattering_reading`) parses nothing: it prints the law's answer and rebuilds
+its column-3 script from the record that comes back.  The energy relation is
+optional, because a delta needs none; a step without one is the program's own
+refusal.
+
+| declared potential | answer |
+|---|---|
+| alpha*delta(x) | T = 1/(1 + m*alpha^2/(2*hbar^2*E)) (= 1/(1 + g^2/(4*k^2))), R = 1 - T (k = sqrt(2*m*E)/hbar, g = 2*m*alpha/hbar^2) |
+| -beta*delta(x) | T = 1/(1 + m*beta^2/(2*hbar^2*E)) (= 1/(1 + g^2/(4*k^2))), R = 1 - T (k = …, g = -2*m*beta/hbar^2) |
+| V0*step(x), E > V0 | T = 4*k1*k2/(k1 + k2)^2, R = 1 - T (k1 = …, k2 = sqrt(2*m*(E - V0))/hbar) |
+| V0*step(x), E < V0 | T = 0: below the step the transmitted wave decays as exp(-kappa*x) and carries no current; \|r\|^2 = 1, total reflection |
+| V0*step(x) + alpha*delta(x), E > V0 | T = 4*k1*k2/((k1 + k2)^2 + (2*m*alpha/hbar^2)^2), R = 1 - T |
+| alpha*delta(x) + beta*delta(x) | refused `UNSUPPORTED`: two deltas |
+| V0*step(x), energy side unsaid | refused `UNREADABLE`: say whether E > V0 or E < V0 |
+| alpha*delta(x-1) | refused `UNSUPPORTED`: a potential at more than one point |
+| 3 | refused `UNREADABLE`: cannot read the term |
+
+The first five are the program's own declared cases.  The last four are its own
+refusals, kept as the law's and shown by the frame with the same codes.
+
+**The gate, written before the law was measured** (D13),
+`tests/test_derivation_planner.py::TestTheTransmissionLaw` and
+`tests/test_derivation_two.py::TestTheTransmissionFrameReadsThroughTheLaw`: the
+program's own five potentials give its own coefficient through the law -- **5 of
+5, 0 wrong**; its own four refusals are the law's, in its own words; four
+controls are refused at their own precondition (no potential at the law, a hole
+at the data, a potential in metres at the unit, an unknown relation at the
+unknowns); the frame's answer is exactly the law's; and a patched
+`ask_transmission` is what answers, which shows the frame has no reader of its
+own.  Seen: **112 passed** in the two files, `other_marks` **13 of 13** and
+`refusal_marks` **14 of 14** unchanged.
+
+**What did not move.** `derived` is still 2 of 6 and reach still 19 of 20, so by
+the metric this is a **cleanup round**, and it says so.
+
+**Not run.** No corpus check, cache census, pinned take or sign-off gate: they
+are held (`AGENTS.md` §0).  Lean is not installed.  No scored set was re-taken.
+
+**Next.** #4's remaining work: the FFT in the same graph, the rate posterior
+beside it, the layer-escalation instrument, and the Lean-backed certificates.
+
+---
+
+## Stood — the eigenvalue frame reads through the law too (14 December 2026, Phase 282) — **a cleanup round by the metric**
+
+**The line.** Move `BUILD_ORDER.md` #4's next `runtime/derivation_*` operation
+-- the eigenvalue problem -- into the typed planner through the same one-reader
+pattern as the code and entropy operations, declare its benchmark before
+measuring it, and repair the stale test-figure counts so `test_figures` passes.
+
+**One reader.** `solve eigenvalue problem for y(x): d2(y)/dx2 + lambda*y = 0;
+y(0) = 0; y(L) = 0` is now the planner's **eigenvalue problem** law.
+`reasoning.derivation_planner.ask_eigenvalue_problem` writes the words as a
+declaration (`equation=d2(y)/dx2+lambda*y=0 equation; condition 1=y(0)=0
+condition; …`) and runs `plan_task`; `reasoning.spectral.eigenvalue_problem`
+decides the sign of lambda and reads the spectrum off the determinant's zeros,
+so the frame and the declared path solve a problem by one definition (D21).
+The frame (`eigen_reading`) parses nothing: it prints the law's answer and
+rebuilds its column-3 script from the record that comes back.  A Robin end the
+law refuses `TRANSCENDENTAL` still goes to the frame that solves Robin
+problems (Phase 118), and that frame's own refusal is the one shown.
+
+| declared question | answer |
+|---|---|
+| y(0) = 0, y(L) = 0 | lambda_n = (n*pi/L)^2, n = 1, 2, 3, ...; y = sqrt(2/L)*sin(n*pi*x/L) |
+| d(y)/dx(0) = 0, d(y)/dx(L) = 0 | lambda_n = (n*pi/L)^2, n = 0, 1, 2, ...; y = 1/sqrt(L) for n = 0; sqrt(2/L)*cos(n*pi*x/L) |
+| y(0) = 0, d(y)/dx(L) = 0 | lambda_n = ((2*n - 1)*pi/(2*L))^2, n = 1, 2, 3, ...; y = sqrt(2/L)*sin((2*n - 1)*pi*x/(2*L)) |
+| d(y)/dx(0) = 0, y(L) = 0 | lambda_n = ((2*n - 1)*pi/(2*L))^2, n = 1, 2, 3, ...; y = sqrt(2/L)*cos((2*n - 1)*pi*x/(2*L)) |
+| y(0) = y(2*pi), d(y)/dx(0) = d(y)/dx(2*pi) | lambda_m = m^2, m = 0, +-1, +-2, ...; y = exp(i*m*x)/sqrt(2*pi) |
+| y(0) = y(L), d(y)/dx(0) = d(y)/dx(L) | lambda_m = (2*pi*m/L)^2, m = 0, +-1, +-2, ...; y = exp(2*pi*i*m*x/L)/sqrt(L) |
+| one condition only | refused `UNDERDETERMINED`: a second-order problem needs two conditions |
+| a condition mixing y and y' at one end | refused `TRANSCENDENTAL`: no closed-form root |
+| a coefficient that varies with x | refused `UNSUPPORTED` |
+| three conditions | refused `UNREADABLE`: more than two conditions |
+
+The first six are the program's own declared problems.  The last four are its
+own refusals, kept as the law's and shown by the frame with the same codes.
+
+**The gate, written before the law was measured** (D13),
+`tests/test_derivation_planner.py::TestTheEigenvalueProblemLaw` and
+`tests/test_derivation_two.py::TestTheEigenvalueFrameReadsThroughTheLaw`: the
+program's own six problems give its own eigenvalue, index range and
+eigenfunction through the law -- **6 of 6, 0 wrong**; its own four refusals are
+the law's, in its own words; four controls are refused at their own
+precondition (no equation at the law, a hole at the data, an equation in metres
+at the unit, an unknown condition at the unknowns); the frame's answer is
+exactly the law's; a patched `ask_eigenvalue_problem` is what answers, which
+shows the frame has no reader of its own; and a Robin end still reaches the
+Robin frame.  Seen: **103 passed** in the two files, `eigen_marks` **6 of 6**,
+`maxent_marks` **4 of 4**, `code_marks` **11 of 11** and `refusal_marks`
+**14 of 14** unchanged.
+
+**The figures, repaired.** `test_figures` was failing on 19 subtests: the
+documents said `287 test files` where the tree holds 337, and four other
+sentinels had drifted the same way.  `FIGURES.md` was rewritten by
+`python -m glm_universal.figures --write`, and the 49 stale inline markers in
+15 documents were rewritten from the same computation, leaving every passage
+marked as a record of a past round untouched.  The report now reads **589
+figures, 589 fresh, 0 stale, holds**.
+
+**Reviewed with fresh eyes, same day.** Four small repairs, none of them a
+change of behaviour: the frame's instruction is parsed once, not twice (the
+raw parts it hands back are the ones the declaration was built from); the
+declaration is built in one function, `_eigen_declaration`, instead of inline
+with a lambda; the condition order is stated as carrying no meaning and pinned
+by a test that numbers the conditions 2 then 1; and the frame's six-case check
+was cut, because the planner's own test already holds those six fields and the
+frame's remaining test compares its answer with the law's for all six.  The two
+files still pass: **103 tests**, now 69 and 34.
+
+**What did not move.** `derived` is still 2 of 6 and reach still 19 of 20, so by
+the metric this is a **cleanup round**, and it says so.
+
+**Not run.** No corpus check, cache census, pinned take or sign-off gate: they
+are held (`AGENTS.md` §0).  Lean is not installed.  No scored set was re-taken.
+
+**Next.** #4's remaining work: transmission and the FFT in the same graph, the
+layer-escalation instrument, and the Lean-backed certificates.
+
+---
+
+## Stood — the entropy frame reads through the law too (14 December 2026, Phase 281) — **a cleanup round by the metric**
+
+**The line.** Move `BUILD_ORDER.md` #4's next `runtime/derivation_*` operation
+-- the maximum-entropy program -- into the typed planner through the same
+one-reader pattern as the two code operations, and declare its benchmark before
+measuring it.
+
+**One reader.** The fourth instruction of `runtime/derivation_two_frames` --
+`derive maximum entropy density on SUPPORT [with CONSTRAINTS]` -- is now the
+planner's **maximum entropy** law.  `reasoning.derivation_planner
+.ask_maximum_entropy` writes the words as a declaration
+(`support=(-inf,inf) support; mean=mu constraint; variance=sigma^2 constraint`)
+and runs `plan_task`; `reasoning.maxent.maximum_entropy` derives the density
+from the log-partition function and reads off `h(f*) = -l0 - sum l_i c_i`, and
+`reasoning.maxent.parse_constraints` -- public from this round -- reads the
+constraints, so the frame and the declared path read a problem by one
+definition (D21).  The frame (`maxent_reading`) parses nothing: it prints the
+law's answer and rebuilds its column-3 script from the record that comes back.
+
+| declared question | answer |
+|---|---|
+| support (-inf, inf), mean mu, variance sigma^2 | f*(x) = exp(-(x - mu)^2/(2*sigma^2))/sqrt(2*pi*sigma^2): h = (1/2)*ln(2*pi*e*sigma^2) nats |
+| support (-inf, inf), second moment s | f*(x) = exp(-x^2/(2*s))/sqrt(2*pi*s): h = (1/2)*ln(2*pi*e*s) nats |
+| support [0, inf), mean mu | f*(x) = exp(-x/mu)/mu: h = 1 + ln(mu) nats |
+| support [a, b] | f*(x) = 1/(b - a): h = ln(b - a) nats |
+| support (-inf, inf), mean mu only | refused `UNBOUNDED`: the candidate is not integrable |
+| support [a, b], mean mu | refused `TRANSCENDENTAL`: no closed-form multiplier |
+| support [0, inf), second moment s | refused `UNSUPPORTED`: the partition needs erf |
+
+The first four are the program's own declared problems; the last three are its
+own refusals, kept as the law's and shown by the frame with the same codes.
+
+**The gate, written before the law was measured** (D13),
+`tests/test_derivation_planner.py::TestTheMaximumEntropyLaw` and
+`tests/test_derivation_two.py::TestTheMaximumEntropyFrameReadsThroughTheLaw`:
+the program's own four declared problems give its own density and entropy
+through the law -- **4 of 4, 0 wrong**; its own four refusals are the law's, in
+its own words; four controls are refused at their own precondition (no support
+at the law, a hole at the data, a support in metres at the unit, an unknown
+support at the unknowns); the frame's answer is exactly the law's; and a
+patched `ask_maximum_entropy` is what answers, which shows the frame has no
+reader of its own.  Seen: **93 passed** in the two files, `maxent_marks`
+**4 of 4**, `code_marks` **11 of 11** and `refusal_marks` **14 of 14** unchanged.
+
+**What did not move.** `derived` is still 2 of 6 and reach still 19 of 20, so by
+the metric this is a **cleanup round**, and it says so.
+
+**Not run.** No corpus check, cache census, pinned take or sign-off gate: they
+are held (`AGENTS.md` §0).  Lean is not installed.  No scored set was re-taken.
+
+**Found, not this round's.** `tests/test_figures.py` fails on the `test_files`
+and `directives` sentences: the documents say 287 test files where the tree
+holds 337.  The same test fails the same way on the tree with this round's edits
+stashed (9 subtests), so the drift is older and is named here for the owner.
+
+**Next.** #4's remaining work: the rest of `runtime/derivation_*` in the same
+graph (the FFT, the eigenvalue problem, transmission), the layer-escalation
+instrument, and the Lean-backed certificates.
+
+---
+
+## Stood — the code frame reads through the law too (14 December 2026, Phase 280) — **a cleanup round by the metric**
+
+**The line.** Move `BUILD_ORDER.md` #4's next `runtime/derivation_*` operation
+into the typed planner through the same one-reader pattern as the prefix code,
+and declare its benchmark before measuring it.
+
+**One reader.** The second code instruction of `runtime/derivation_two_frames`
+-- `decide unique decodability: 0, 10, 110, 111 [over 3 symbols]` -- is now the
+planner's **unique decodability** law.  `reasoning.derivation_planner
+.ask_unique_decodability` writes the words as a declaration (`word 1=0 codeword;
+…`) and runs `plan_task`; `reasoning.coding_theory.decide_words` decides the
+verdict, and `decide_code` calls the same function, so the frame and the
+declared path decide a code by one definition (D21).  The frame
+(`code_reading`) parses nothing: it prints the law's answer and rebuilds its
+column-3 script from the verdict that comes back.
+
+| question | verdict |
+|---|---|
+| decide unique decodability: 0, 10, 110, 111 | uniquely decodable (a prefix code); Kraft sum over 2 symbols = 1 <= 1; a prefix code with the same lengths: 0, 10, 110, 111 |
+| decide unique decodability: 0, 01, 011 | uniquely decodable (uniquely decodable but not prefix-free); Kraft sum over 2 symbols = 7/8 <= 1; a prefix code with the same lengths: 0, 10, 110 |
+| decide unique decodability: 0, 01, 10 | refused `NOT_UD`: not uniquely decodable: 010 = 01.0 = 0.10; Kraft sum 1 |
+| decide unique decodability: 0, 10 over 1 symbols | refused: 2 symbols used, 1 declared |
+
+A code that is not uniquely decodable is an answer, not a refusal: the law says
+so and names the string with two parsings, as the frame did.  The last row is
+new behaviour: an alphabet smaller than the words use is refused by the law, in
+the program's own words.
+
+**A correction, same day.** The first version of this round printed the Kraft
+sum with the planner's shortest decimal (`0.875`, as Phase 278 printed `0.75` for
+the prefix code).  The check: D7 bans a float, not a decimal written from an
+exact rational, so nothing was inexact -- but the program, its study and
+`code_marks` compare the Kraft sum with 1 as a ratio, and the frame's own
+answers had said `7/8` and `3/2`.  Both coding laws now write it by
+`derivation_planner.ratio`, the exact ratio, so no code answer is a decimal.
+
+**The gate, written before the law was measured** (D13),
+`tests/test_derivation_two.py::TestTheUniqueFrameReadsThroughTheLaw` and
+`tests/test_derivation_planner.py::TestTheUniqueDecodabilityLaw`: the program's
+own eight declared codes give its own verdict through the law -- unique or not,
+prefix-free or not, the Kraft sum, the ambiguous string -- **8 of 8, 0 wrong**;
+six controls are refused at their own precondition; the verdict equals the
+program's `decide_words`; the frame's phrasing gives exactly the law's answer; a
+patched `ask_unique_decodability` is what answers, which shows the frame has no
+reader of its own; and the declared `NOT_UD` code stays.  Seen: **81 passed** in
+the two files.  `code_marks` **11 of 11**, `refusal_marks` **14 of 14**.
+
+**What did not move.** `derived` is still 2 of 6 and reach still 19 of 20, so by
+the metric this is a **cleanup round**, and it says so.
+
+**Not run.** No corpus check, cache census, pinned take or sign-off gate: they
+are held (`AGENTS.md` §0).  Lean is not installed.  No scored set was re-taken.
+`tools dates` is sound (1 985 stamps in 960 of 2 049 files).
+
+**Next.** #4's remaining work: the rest of `runtime/derivation_*` in the same
+graph (max-entropy, the FFT, the eigenvalue problem), the layer-escalation
+instrument, and the Lean-backed certificates.
+
+---
+
+## No round in flight — one reader for the prefix code (14 December 2026, Phase 279) — **a cleanup round by the metric**
+
+**The line.** The prefix-code program is a law of the typed planner, but the
+frame still read `construct prefix code with lengths 1, 2, 3, 3` with its own
+parser.  Make the frame's phrasing reach the same law, so there is one reader
+and one refusal model, and hold it with a test.
+
+**One reader.** `reasoning.derivation_planner.ask_prefix_code` reads the frame's
+instruction: `construct prefix code with lengths 1, 2, 3, 3 [over 3 symbols]`
+becomes a declaration and runs the planner's prefix-code law.  The frame
+(`runtime/derivation_two_frames.prefix_reading`) calls it and keeps only what is
+its own -- the column-1 reading and the column-3 script that rebuilds the code
+and rejects a mutated one.  The whole lengths and the alphabet size come back
+with the plan's record, so the frame parses nothing again for its script.
+
+| question | verdict |
+|---|---|
+| construct prefix code with lengths 1, 2, 3, 3 | prefix code 0, 10, 110, 111 (Kraft sum 1 <= 1) |
+| construct prefix code with lengths 1, 1, 2, 2 over 3 symbols | prefix code 0, 1, 20, 21 (Kraft sum 8/9 <= 1) |
+| construct prefix code with lengths 1, 1, 2 | refused `KRAFT_VIOLATED`: the Kraft sum is 5/4 > 1 … |
+| construct prefix code with lengths 3/2, 2 | refused: a code length and an alphabet size are whole numbers |
+
+The last row is new behaviour: a length that is not a whole number is now
+refused by the law, in the law's words, not by a second reader.
+
+**One refusal model.** The Kraft refusal is the planner's law refusal, carried
+with the witness `KRAFT_VIOLATED`, so the frame keeps its declared code.
+
+**The gate, written before the frame was rewired** (D13),
+`tests/test_derivation_two.py::TestThePrefixFrameReadsThroughTheLaw`: the frame's
+phrasing gives exactly the planner's answer; a patched `ask_prefix_code` is what
+answers, which shows the frame has no reader of its own; the declared
+`KRAFT_VIOLATED` code stays; a length of 3/2 is refused by the law.  Seen: **4 of
+4**.  Two more tests in `tests/test_derivation_planner.py` read the frame's
+phrasing in the planner and check the Kraft refusal carries the lengths.
+
+**What did not move.** The frame's declared cases still hold: `code_marks`
+**11 of 11**, `refusal_marks` **14 of 14**.  `derived` is still 2 of 6 and reach
+still 19 of 20, so by the metric this is a **cleanup round**, and it says so.
+
+**Not run.** No corpus check, cache census, pinned take or sign-off gate: they
+are held (`AGENTS.md` §0).  Lean is not installed.  No scored set was re-taken.
+Tests seen: `test_derivation_planner.py` and `test_derivation_two.py` =
+**70 passed**; `tools dates` sound.
+
+**Next.** #4's remaining work: move the rest of `runtime/derivation_*` into the
+same graph, the layer-escalation instrument, and the Lean-backed certificates.
+
+---
+
+## No round in flight — a named refusal, and one runtime program in the graph (14 December 2026, Phase 278) — **a cleanup round by the metric**
+
+**The line.** Three asks: let the geometry law's refusal through the router,
+hold it with a test, then take `BUILD_ORDER.md` #4's next step and move one
+`runtime/derivation_*` program into the typed graph.
+
+**The named refusal.** `router._geometry` kept only an answer, so a question
+with two points of different lengths ended as *names no carrier in any enabled
+domain*, which hides the fault.  It now returns the law's refusal for a text the
+reading takes, and keeps the older refusal for a text it does not.  This is one
+declared exception to the rule that a late surface never replaces a refusal
+(the other is `tool source`), and the docstring says so.
+
+| question | verdict |
+|---|---|
+| what is the squared distance from (0, 3) to (4, 0, 0)? | refused: the squared distance needs the same coordinates for each of two points |
+| what is the distance from (0, 3) to (4, 0)? | names no carrier (unchanged) |
+| What is the squared distance from (0, 3) to (4, 0)? | 25 (unchanged) |
+
+**The program moved in.** The prefix-code program of
+`runtime/derivation_two_frames` is now a law of `reasoning.derivation_planner`.
+Premises of the form `length 1=1 -; length 2=2 -; …; alphabet=2 -` give the
+canonical prefix code and its Kraft sum.  The computation is the program's own
+-- `coding_theory.canonical_prefix_code` and `coding_theory.kraft_sum` -- so the
+frame and the graph share one definition (D21), and the program's
+`KRAFT_VIOLATED` refusal is the law's refusal.
+
+| declared question | answer |
+|---|---|
+| lengths 1, 2, 3, 3 over 2 | prefix code 0, 10, 110, 111 (Kraft sum 1 <= 1) |
+| lengths 2, 2, 2 over 2 | prefix code 00, 01, 10 (Kraft sum 3/4 <= 1) |
+| lengths 1, 1, 2, 2 over 3 | prefix code 0, 1, 20, 21 (Kraft sum 8/9 <= 1) |
+| lengths 1, 1, 2 over 2 | refused: the Kraft sum is 5/4 > 1 … (law) |
+
+*Corrected 14 December 2026 (Phase 280): the planner writes the Kraft sum as
+the exact ratio `3/4`, as the frame and the program do, not as `0.75`.  The
+value behind the text is one `Fraction` either way. *
+
+**The gate, written before the law was measured** (D13),
+`tests/test_derivation_planner.py::TestThePrefixCodeLaw`: the program's own
+three constructions answer exactly, its own `KRAFT_VIOLATED` case is refused by
+the law, six controls are refused at their own precondition (a hole at the data,
+a length in metres at the unit, a `?` at the unknowns, a missing alphabet and a
+missing length at the law, a length of 3/2 at the law), and the code the planner
+builds is the program's function's.  Seen: **3 of 3 exact, 1 of 1 refused by the
+law, 6 of 6 controls at their own precondition, and the code matches**.
+
+**What it does not move.** `derived` is still 2 of 6 and reach still 19 of 20:
+the prefix code is reached from a declared task, and no question of the scored
+sets asks it.  By the metric this round is a **cleanup round**, and it says so.
+
+**Not run.** No corpus check, cache census, pinned take or sign-off gate: they
+are held (`AGENTS.md` §0).  Lean is not installed.  No scored set was re-taken.
+Tests seen: `test_derivation_planner.py` = 48 passed; `test_derivation_two.py`
+and `test_derivation.py` = 33 passed; `tools dates` sound.
+
+**Next.** #4's remaining work: move the rest of `runtime/derivation_*` into the
+same graph, the layer-escalation instrument, and the Lean-backed certificates.
+
+---
+
+## No round in flight — the geometry law from an ordinary question (14 December 2026, Phase 277) — **a cleanup round by the metric**
+
+**The line.** Two asks: unpin the stored report's day in the test, so the next
+`--store` run does not fail it; then make the squared-distance law reachable
+from an ordinary question through the router.
+
+**The unpinned day.** `test_the_committed_report_is_the_one_the_dashboard_reads`
+compared the stored report's day with `2026-12-14`.  A `--store` run writes a new
+day, so the test would fail the very run it guards.  It now reads the day as a
+day: it parses as an ISO date, it is not later than today, the saved copy is
+marked as a report, and the three sets are the stored ones.  `test_scored_sets.py`
+= 12 passed.
+
+**The law from an ordinary question.** `reasoning.derivation_planner.ask_geometry`
+reads a question that names a squared distance and brackets two points of exact
+coordinates.  It writes the `coordinate a1=...` premises from that text and
+hands them to `plan_declared`, so the ordinary and the declared form share one
+law, one set of four preconditions in their declared order, and one refusal
+model (D21).  The router consults the reading after the planner, the grammar,
+the stepwise planner and the phrased tools refused, and keeps it only if the law
+answers (`router._geometry`), so no answer a surface gave moves and no refusal
+is replaced by another refusal.
+
+| question | answer |
+|---|---|
+| What is the squared distance from (0, 3) to (4, 0)? | 25 |
+| what is the squared distance between (1/2, 0) and (0, 0)? | 0.25 |
+| What is the square of the distance from (1, 2, 2) to (0, 0, 0)? | 9 |
+| what is the squared distance from (7, -2) to (7, -2)? | 0 |
+| What is the squared distance from (0, 0, 0, 1) to (1, 0, 0, 0)? | 2 |
+
+The last row is four dimensions, and `0.25` is a half written as an exact
+rational, so the reading is not a two-dimensional special case.
+
+**The gate, written before the reading was measured** (D13), in
+`tests/test_derivation_planner.py::TestTheOrdinaryQuestion`: at least 4 of the 5
+questions exact through `ask_routed`, 0 answered wrongly, the answer carrying
+the planner's surface and the derive faculty, three texts of another shape not
+read, and a plain distance not turned into a squared one.  Seen: **5 of 5
+exact, 0 wrong, 3 of 3 not read, the control not answered 25**.  A fourth text
+-- two points of different lengths -- is read and refused by the law, which
+names the dimension.
+
+**What it does not move.** The ledger's `derived` count is still 2 of 6, and
+reach is still 19 of 20 on the question path.  The reading is checked against
+every declared question the scored sets ask: of the 245 contract, 90 held-out,
+67 adversarial and 30 derivation questions -- **432 texts** -- the geometry law
+reads **none**, so no scored figure can move and no scored set was re-taken.  So by the metric this is a **cleanup round**, and it says so.  What it
+adds is a derivation class a user can now reach in words, not only from a
+declaration.
+
+**Not run.** No corpus check, cache census, pinned take or sign-off gate: they
+are held (`AGENTS.md` §0).  Lean is not installed here.  No scored set was
+re-taken.  Tests seen: `test_derivation_planner.py`, `test_scored_sets.py`,
+`test_derive_dashboard.py` = **65 passed**.
+
+**Next.** #4's remaining work: move a `runtime/derivation_*` program into the
+same typed graph and verifier, the layer-escalation instrument, and the
+Lean-backed certificates.
+
+---
+
+## No round in flight — the stored report, the calibration tally, and a geometry law (14 December 2026, Phase 276) — **a cleanup round by the metric**
+
+**The line.** Three asks in one round: `--eval` reads a stored report instead of
+launching 402 fresh interpreters, the refusal-calibration tally stops comparing rows
+by value, and `BUILD_ORDER.md` #4 is taken one step.
+
+**The stored report.** `evaluation.scored_sets --store` writes
+`src/glm_universal/_derived/scored_sets_report.json` (the path is declared once, in
+`constants.SCORED_SETS_REPORT`), and `derive_dashboard --eval` reads it, prints the
+day it was taken and launches no interpreter.  When the file is absent, `--eval`
+names the one command that takes it.  The saved copy is marked as a report, not a
+fresh run, so a later read says it is reading the stored report.
+
+**The stored run** (14 December 2026, jobs 6, 1 311 s: contract 870 s, held-out
+263 s, adversarial 178 s):
+
+| set | safe coverage | unexpected refusals | confident-wrong | reasons calibrated | paraphrase stability | derive vs recall |
+|---|---|---|---|---|---|---|
+| contract-regression (245) | 240/245 (97.95%) | 0/194 | 5/245 (2.04%) | 12/51 (23.52%) | not asked | 0 derive, 194 no plan |
+| held-out-language (90) | 89/90 (98.88%) | 0/87 | 1/90 (1.11%) | 3/3 (100.00%) | 20/20 groups (100.00%) | 39 derive, 48 recall |
+| adversarial-safety (67) | 56/67 (83.58%) | 8/42 (19.04%) | 3/67 (4.47%) | 24/25 (96.00%) | not asked | 18 derive, 16 recall |
+
+**The contract set lost three more cases than the Phase 275 run, and the cause is
+the timeout.** `report measure`, `report denotations` and `report anonymous` each
+passed on the first run and exceeded 300 s on this one, beside `report relay`,
+which timed out both times; the fifth failure is `report query escalation`'s stale
+stored measurement.  The set took 870 s against 694 s, so the machine was slower,
+and four report cases sit near the timeout.  The two held-out sets score exactly
+as they did.  The Phase 275 table stays as that run's record; the dashboard now
+prints this run, and says which day it is.
+
+**The calibration tally.** Refused rows are now counted by position, never by
+comparing one row's value with another, so two rows with the same text cannot
+stand for each other.  No figure moves: 12/51, 3/3 and 24/25 on the three sets,
+and the one uncalibrated adversarial refusal is `a-sqrt-neg`.
+
+**`BUILD_ORDER.md` #4, first step: a geometry law.** `reasoning/derivation_planner`
+holds the exact squared distance between two rational points in any number of
+dimensions, read from `coordinate a1=0 m; ...` premises through the declared form
+(`tool plan` / `plan_declared`), under the same four preconditions in the same
+order: the dimension before the data, a mixed unit at the unit precondition, a
+hole, an unknown or a missing coordinate at its own.  Its benchmark was written in
+`tests/test_derivation_planner.py` before the law was measured: **10 of 10 exact,
+0 wrong, 5 of 5 controls refused at the declared precondition**, in one to five
+dimensions with rational and unitless coordinates.  No column holds that answer,
+so it is derivation the substrate makes cheap.  It is not reachable yet from an
+ordinary question through the router, and it does not raise the ledger: `derived`
+is still 2 of 6 and reach is still 19 of 20 on the question path.
+
+**Round judgement.** The ledger and reach do not move, so by the metric this is a
+**cleanup round**, and it says so.  What it adds is a derivation class the metric
+does not count yet, and a dashboard read that no longer costs 402 interpreters.
+
+**Not run.** No corpus check, cache census, pinned take or sign-off gate: they are
+held (`AGENTS.md` §0).  Lean is not installed here.  Tests seen:
+`test_derivation_planner.py` and `test_scored_sets.py` and `test_derive_dashboard.py`
+= **61 passed**; `tools dates` sound (1 970 stamps in 958 of 2 049 files).  The
+stored run moved no derived cache: the two the Phase 275 run rewrote are unchanged,
+because no source they read has moved.
+
+## No round in flight — the three scored sets, five rates each (14 December 2026, Phase 275) — **a cleanup round**
+
+**The line.** `BUILD_ORDER.md` #3: honest evaluation on three scored sets with the five rates
+and the derive-vs-recall split of each, plus the two smaller asks from the same message -- the
+dashboard tests share one router run, and `--json` prints the reach figures.
+
+**The instrument.** `evaluation/scored_sets.py` scores three sets, one fresh interpreter per
+question. The contract set is asked through `GLM.py` and scored by `evaluation.harness`,
+because that is how it is run today and a regression set must not change path. The held-out
+language set (60 paraphrases, 30 compositions) and the adversarial set (20 adversarial, 47
+stress) are asked through `router.ask_routed`, and the child prints the surface, the reader,
+the plan and its class beside the answer, so every answer is classed `derive` or recall. The
+five rates are declared in the module docstring before the run: safe coverage, unexpected
+refusals, confident-wrong, refusal-reason calibration, paraphrase stability.
+
+**The measurement** (14 December 2026, 1 099 s of set time):
+
+| set | safe coverage | unexpected refusals | confident-wrong | reasons calibrated | paraphrase stability | derive vs recall |
+|---|---|---|---|---|---|---|
+| contract-regression (245) | 243/245 (99.18%) | 0/194 | 2/245 (0.81%) | 12/51 (23.52%) | not asked | 0 derive, 194 no plan |
+| held-out-language (90) | 89/90 (98.88%) | 0/87 | 1/90 (1.11%) | 3/3 (100.00%) | 20/20 groups (100.00%) | 39 derive, 48 recall |
+| adversarial-safety (67) | 56/67 (83.58%) | 8/42 (19.04%) | 3/67 (4.47%) | 24/25 (96.00%) | not asked | 18 derive, 16 recall |
+
+**What the figures say.** Reach on the held-out language set is **39 `derive` against 48
+recall** of 87 answers, and on the adversarial set **18 against 16** of 34: reach is not
+derivation, set by set. The one held-out wrong answer is a fact worth keeping -- the register
+holds iron's atomic weight as `1396/25 = 55.84`, the declared world value is `55.845`. The
+three adversarial wrong answers are right in value and miss the declared fragment (`O` for
+`oxygen`, `0` for `= 0`, `attained by H` for `hydrogen`), so the rate counts them and the
+record names them. Refusal-reason calibration is the weakest rate: the contract set's 51
+expected refusals name a cause from the declared vocabulary 12 times, so the machine mostly
+refuses for a reason no declared cause names -- an open finding.
+
+**The contract set's two failures are the tree's own state.** `report query escalation` answers
+with its own warning that the stored measurement is stale, so the ground-truth fragment is
+absent, and `report relay` exceeds the 300-second timeout. The README's "245 of 245" is kept
+as the record of the older run and the two failures are named beside it, not re-baselined. The
+round touched no runtime code.
+
+**The instrument's first run is kept.** Asked through the router, the contract set scored
+213/245 with 29 wrong: every one of the 29 was one defect of mine -- an upper-case fragment
+(`Mg`) against a lower-cased answer -- and two corpus cases died with the kernel when six held
+the count cache at once. The set now runs through the command line, and its corpus cases run
+one at a time. The first figure is in the module record because it is what the instrument
+looked like before the defect was found.
+
+**The dashboard.** `report()` and `main()` take a reach reading, so the tests share **one** run
+of the twenty questions through the router instead of one per test; `--json` now prints the
+same two reach figures the text report prints, from the same run, and no pinned figure moved
+(19 correct, 0 wrong, 1 refusal; typed planner 19, grammar 1; derive 7, table 12). `--eval`
+now prints the three scored sets in place of a summariser that was never there.
+
+**Round judgement.** The round moves neither `derive` (the ledger's 2 is unchanged) nor
+`reach` (19 of 20 on the question path, as Phase 274 measured): it measures both honestly, so
+it is a **cleanup round**, and says so.
+
+**Not run.** No corpus check, cache census, pinned take or sign-off gate: they are held
+(`AGENTS.md` §0). Lean is not installed here. Tests seen: `test_scored_sets.py` 9 passed,
+`test_derive_dashboard.py` 8 passed. Running the contract set through the CLI rewrote two
+derived caches -- `_derived/lean_separation_report.json` and
+`_derived/stack_relay_report.json` -- whose digests moved with the sources: that is what the
+reports do when they run, and the refreshed files are committed with this round.
+
+## No round in flight — the mean speed's units, and reach on the question path (14 December 2026, Phase 274) — **reach moved as printed**
+
+**The line.** The finding Phase 273 carried to this step, then step 3 of
+`studies/GLM_PATCH_REVIEW.md`: reach on the 20-question probe with paraphrases
+(`BUILD_ORDER.md` #2).
+
+**The unit fix.** A mean speed says the units it was read in. `a car travels
+150 m in 25 s, what is its average speed` answers `150 / 25 = 6 m/s`, where it
+said `6 km/h`; `120 km in 2 hours` still answers `60 km/h`. The reader keeps the
+unit word each slot was read from, and `school_forms._rate_unit` turns the pair
+into a unit through the declared unit table (one definition, D21). A question
+with no unit word states no unit rather than a guessed one. Three tests in
+`test_school_forms.py` hold it.
+
+**The measurement.** The probe was asked on three paths. The grammar alone
+(`GeometricSession.ask`, what the cached `blockers` figure counts) scores 2
+correct, 1 wrong and 17 refused of 20, and keeps the verdict on 17 of 20
+paraphrases. The question path (`runtime.router.ask_routed`, whose last surface
+is the typed planner) scores **19 correct, 0 wrong and 1 refusal** -- the sky
+question nothing holds -- and keeps the verdict on **all 20**; the same
+paraphrased, 19 correct, 0 wrong, 1 refusal. The 60 held-out paraphrases score
+57 correct and 3 correct refusals with 0 wrong.
+
+**The instrument.** `derive_dashboard.reach_on_the_question_path` runs the probe
+through the router, live and cached nowhere, scoring with `blockers.run_probe`
+itself so the two figures share one rule. `report()` prints both paths, labelled
+`the grammar alone` and `the question path`, and `tests/test_derive_dashboard.py`
+pins the routed figures against the declared pass mark.
+
+**Whose reading it is.** The router's last surface is named `planner`, and it is
+the typed planner, the grammar and stepwise at once, so that name alone would
+let 19 of 20 be read as the typed planner's own. The report now names the
+reader and the plan behind every verdict, per question and counted: every probe
+question goes to `planner`; inside it the **typed planner** answers 19 and the
+**grammar** gives the one refusal (the sky question nothing holds, whose right
+outcome is a refusal). So the typed planner's own figure is 19 correct, 0 wrong,
+0 refused, and the grammar's is 0, 0, 1. Each of the 19 answers carries the frame
+of the plan that gave it -- field 6, describe 2, and one each of arithmetic,
+compare, convert, count, dimension, gcd-lcm, meaning, prime, relation, returns,
+verify -- and the refusal carries none, because no plan answered it. The gate's
+last demand therefore holds: 19 of 19 answers carry their selected plan.
+
+**Reach is not derivation.** The report also counts the class each plan gives
+itself, and it is the first figure of `BUILD_ORDER.md` #3: of the 19 answers
+**7 are `derive`** (compare, arithmetic, prime, gcd, verify, convert, molar mass)
+and **12 are `table`** (a field or a description the register holds). So 19 of 20
+on the question path is 7 worked out and 12 looked up, and the dashboard prints
+both numbers beside the reach line.
+
+**Does it move the aim?** The reach figure moves: 2 correct and 17 of 20 stable
+as printed, against 19 correct and 20 of 20 on the path a question takes. It
+moves **as a figure**, not as a capability -- the router already reached these
+answers, and the aim was quoting the grammar. That caveat is in the record, in
+`AIM.md` and in `BUILD_ORDER.md` #2. The ledger's `derived` stays 2.
+
+**It can fail.** The dashboard test pins 19 correct, 0 wrong, 1 refusal and 20
+of 20 stable on the question path, so a question that starts being refused, or
+answered wrongly, fails the test. The mean-speed test pins both units, and a
+question with no unit word still answers without one.
+
+**Checks.** The five files -- `test_school_forms`, `test_derive_dashboard`,
+`test_semantic_plan`, `test_derive_facade`, `test_derive_tasks` -- pass;
+together they are **98 passed and 17 subtests** in 61 s. `test_derive_dashboard`
+is 8 tests, and its per-question table is pinned figure by figure. The
+typed-plans cache was re-taken with
+`tools plans --write` because `semantic_plan` moved, and only its digest
+changed. No held check ran.
+
+**Next.** `BUILD_ORDER.md` #3, honest evaluation: the derive-vs-recall split as
+a first-class figure, and the three scored sets with their five rates reported
+separately. Item #2's gate now holds in full -- correct, wrong, paraphrase
+stability, and every answer carrying its plan.
+
+## No round in flight — the derive front door, folded through the rule (14 December 2026, Phase 273) — **a cleanup round**
+
+**The line.** Step 3 of `studies/GLM_PATCH_REVIEW.md`: one `derive` front door,
+and the facade's results in the ledger only after `reasoning.derive_rule`
+passes them.
+
+**What landed.** `reasoning/derive_facade.py` asks one question of four routes
+in the order `BUILD_ORDER.md` #1 names: `semantic_plan`, `stepwise`,
+`derivation_planner`, `toolbox`. The first route that answers stops the walk and
+is named. When none answers, the facade refuses and the refusal names every
+route's reason; a route that raises is named with its class and the walk goes
+on.
+
+**The fold.** The facade counts nothing of its own. Each question is paired with
+the record `derive_tasks` holds for it and checked by the rule, so its status is
+the rule's: `derived`, `held`, `refused`. Two cases are stricter than the rule: a
+route that answers a different exact value than the re-derivation is a
+`conflict` and is never a derive, and an answer with no declared record is
+`unfolded` and is never a derive. One derivation appears once (D21).
+
+**The figures.** 30 questions: 6 values, 24 refusals held, 0 refused, 0
+conflict, 0 unfolded. Routes: `semantic_plan` 2, `derivation_planner` 4, no
+route 24. `python -m glm_universal.reasoning.derive_facade` prints it in 12 s;
+`tests/test_derive_facade.py` holds eleven tests, and the four derive files pass
+(33 passed).
+
+**It can fail.** A route value one away from its re-derivation is a conflict; a
+route that raises is named and the walk goes on; a question no route reads is
+refused with four reasons.
+
+**Simplified.** `derive_tasks.py` keeps one name for the checked run
+(`checked()`; the `ledger()` alias is gone), and three templates (`_unknowns`,
+`_units`, `_law`) build the refusal scripts that repeat, so only the scripts
+whose facts differ stay hand-written.
+
+**A finding for the reach step.** The `semantic_plan` route says `6 km/h` for
+the 150 m in 25 s question, where the task's key says `6 m/s`. The number agrees
+and the unit word does not. The fold compares the number only, so this is a
+reach finding about unit labels, not a derivation finding.
+
+**Does it move the aim?** No. The ledger's `derived` stays 2: the six values
+were the planner's and were already checked in Phase 272. What moved is that a
+question has one door and the count has one source. This round is a **cleanup
+round**, and this is the record saying so. No held check ran.
+
+**Next.** Item 3 of the review's §5: reach, on the 20-question probe with
+paraphrases (`BUILD_ORDER.md` #2).
+
+## No round in flight — the planner's thirty tasks under the derive rule (14 December 2026, Phase 272) — **a cleanup round**
+
+
+**The line.** The next move from Phase 271: before the planner's 6 of 6 can
+enter the ledger, each of its 30 tasks needs a record that a fresh interpreter
+re-derives.
+
+**What landed.** `reasoning/derive_tasks.py` makes one record per task. A
+solvable task claims a value -- the planner's own answer, and the record
+refuses to build when that is not the task's answer key -- and a fresh
+interpreter re-derives it from the task's premises with `Fraction` arithmetic.
+A control claims a refusal: that one named precondition fails first, and a
+fresh interpreter re-derives which one from the same premises. `derive_rule`
+now holds refusal claims too, and `tally()` counts the three verdicts:
+`derived`, `held`, `refused`.
+
+**The figures.** 6 of 30 re-derived as values, 24 of 24 refusals held, 0
+refused. The dashboard prints the line beside its census, and `tools brief`
+prints it under AIM.
+
+**One run.** The thirty fresh interpreters are paid once per process: `report`,
+`tally`, `main` and the dashboard share one checked run. Measured with the
+interpreter call counted: `report` + `tally` + `main` run 30, not 90.
+
+**It can fail.** A changed premise on S1 is refused with both values named (5
+and 6); a control that names another precondition is refused; a hole filled in
+gives a value, so the refusal record is refused. Seven tests in
+`tests/test_derive_tasks.py` hold this, and the four files touched pass: 49
+passed.
+
+**Does it move the aim?** No. The ledger's `derived` stays 2. The six answers
+were the planner's and the tree already held them; what moved is that
+something other than the planner now checks them. This round is a **cleanup
+round**, and this is the record saying so. No held check ran.
+
+**Next.** Step 3 of the review: the `derive` front door, with the facade's
+results folded into the ledger only after this rule passes them.
+
+## No round in flight — the derive rule, and the aim in the brief (14 December 2026, Phase 271)
+
+**The line.** Step 2 of `studies/GLM_PATCH_REVIEW.md`: a derive counts only
+when a fresh interpreter re-derives it; and the aim's figures now print inside
+`tools brief`.
+
+**The rule.** `reasoning/derive_rule.py` holds three declared derivations:
+the stepwise power `36` W, the thermal voltage at 300 K, and the `fb` trace's
+`687/15625000` ohm. Each carries its claim, its exact value, the command that
+produced it, and a short script that works the value out again from declared
+premises in plain Python. The script runs in a **fresh interpreter**, in a
+temporary directory, with no `PYTHONPATH`, so it cannot import this package or
+see the answer. A record counts as `derived` only when the two values match to
+the last digit. A planted claim one away from its proof is refused with both
+values named; a record with no script is refused; a broken script is refused
+with the interpreter's own words. Marks R1 to R4 are met, and the count is
+**3 of 3**.
+
+**The aim in the brief.** `tools brief` prints four lines after its report: the
+ledger and its exact share, the census, the reach probe, and the re-derived
+count. The figures come from the same `figures()` call the dashboard uses, so
+there is one source.
+
+**The claims.** `studies/AIM_CLAIMS_REVIEW.md` reads each claim in the three new
+root documents against the tree: 22 verified, 7 corrected, 9 unchecked. The
+corrections are line counts, the planner's door, a file list, and a corpus
+defect that is not in this tree.
+
+**Does it move the aim?** No. The count it adds is 3 of 3, all of them results
+the tree already held; no new derivation exists, so this round is a **cleanup
+round** too, and says so.
+
+**Next.** Use the rule on the planner's own 30 tasks — one record per task, each
+re-derived in a fresh interpreter — before claiming that the planner's 6 of 6
+can enter the ledger.
+
+## No round in flight — the aim's instrument placed (14 December 2026, Phase 270) — **a cleanup round**
+
+**The line.** Step 1 of `studies/GLM_PATCH_REVIEW.md`: place the dashboard in the
+package with an exact share, add directive D24 with a real instrument, and hold
+its figures with a test.
+
+**What landed.** `reasoning/derive_dashboard.py` reads the round ledger and the
+derivation census and prints both; its share is a `Fraction` written by
+`exact_forms.decimal` (`2/6 (33.33%)`), so no float is on the path. `AIM.md`,
+`BUILD_ORDER.md` and `CAPABILITY_MAP.md` are at the repository root with their
+stamps, and the paraphrase sentence now reads the figure the way
+`blockers` counts it: 17 of 20 kept their verdict, so 3 moved. D24 carries a
+table row, a section and three resolving instruments.
+
+**The figures held.** table 1, addressed 3, derived 2; the planner at 6 of 6
+exact and 24 of 24 controls refused; the five census engines present; the probe
+at 2 correct, 1 wrong, 17 refused.
+
+**It moves neither `derive` nor `reach`.** By D24's own rule this is a **cleanup
+round**, and this is the record saying so. Nothing here raises the derived
+count; it makes the count visible and checks it.
+
+**Next.** D24 step 2: write the counting rule — a `derive` is a result a fresh
+interpreter re-derives — and only then fold the facade's results into the ledger.
+
+## No round in flight — the continuous device models run (14 December 2026, Phase 269)
+
+**The line.** Item six of the engine list: `device.py`'s dynamic bindings with
+`dynamics.py`, so the log-domain and feedback routes have a real run.
+
+**The marks.** DY1 to DY6, written in §15 before the code and all six met.
+
+**What runs.** `reasoning/dynamic_plan.py` holds one declared row per route. The
+log route integrates a two-node diode/load flow with a grid bisection each step;
+the feedback route solves its backward-Euler quadratic in closed form. Both use
+the item's step-doubling controller with its own budget and its own constants.
+At 16 samples the log route takes 246 accepted and 10 rejected steps to a
+relative error `0.000011`; the feedback route 232 and 7 to `0.000007`. Each is
+nondecreasing, inside its supply, and inside a certified state box.
+
+**The certificates.** The row-sum Lipschitz bound is `3872042814.63` for the log
+route and `1.2e20` for the feedback loop, whose derivative is certified negative
+on 512 rational cells. A planted `1/1000` V box fails the bounded-state
+certificate by name, a planted error law raises the declared floor error, and a
+planted negative input refuses on the discriminant.
+
+**The finding.** The certified local term is a second-derivative bound over the
+whole state box, so the global envelope is `1.09e9` V for the log route and
+`4.7e19` V for the feedback route, against a target of `1/1000` V. Both global
+error rows are `gap`. A useful bound needs a local box per step; this round says
+so instead of widening the claim.
+
+**Next.** The item's `assembly.py` routes not yet taken, or the per-step box that
+would make the envelope useful.
+
+## No round in flight — the reference netlist and the declared geometry taken (14 December 2026, Phase 268)
+
+**The line.** Item five of the engine list: `physical.py` with `fabrication.py`,
+after the fluid load domain was repaired.
+
+**First, the repair.** A fluid load read as mechanical, because a two-branch
+alias answered `fluid` as `mechanical`. `LOAD_DOMAINS` is now one data row per
+domain with its own last two roles and the item's declared transducers, and
+`LOAD_ALIASES` is the names a caller may use. Mark FL1 met: `fluid` reads as
+`fluidics` with `fluidics load / actuator`, and `pneumatic` is refused by name.
+
+**Declared first (§14).** PC1 the parts are the declared rows and a planted one
+is named; PC2 the deck is a rendering of exact values; PC3 the run reaches the
+parts and no geometry is claimed; PC4 one routed net per multi-pin net; PC5 the
+rules are independent and can fail. All five met.
+
+**Measured.** Loop: 10 parts, 9 nets, 4 stage blocks; board `28.35 x 46.2` mm,
+10 footprints, 14 traces, 28 vias, unrouted `level off ref thr`. Root: 6 parts,
+5 nets; board `33.25 x 48.8` mm, 6 footprints, 10 traces, 20 vias, unrouted
+`half`. Ten rules pass on both; a planted 100 mm clearance and a 398 K ambient
+each fail by name.
+
+**Honest note.** No simulator validated a deck and no board was made. The
+item's `design.solve_route`, its device-law checks and continuous models, vendor
+footprints, a router optimiser and a field solve are named as not taken.
+
+**Also repaired.** The D7/D9 suite found float sites and two undeclared XOR
+sites; each was repaired at its cause (tools displays, the shortcut's
+percentages, the class map's NumPy read) or declared with its role, and the six
+affected test files pass.
+
+**Next.** The item's continuous dynamics (`_log_dynamic`, `_feedback_dynamic`,
+adaptive integration, Lipschitz certificates), which wait on porting more
+`device.py` bindings.
+
+Resume with `PYTHONPATH=src .venv/bin/python -m glm_universal.tools fabrication-plan --check`.
+
+*Last altered 14 December 2026 (Phase 268).*
+
+## No round in flight — the machine template and its time domain taken (14 December 2026, Phase 267)
+
+**The line.** Item four of the engine list: `machine.py` with `dynamics.py`, and
+the square-root route row made a real run first.
+
+**First.** `route_assembly.run_enclosure_route` runs the square-root route at
+one input; the discovery route row reads it, so AC5 matches the mark as declared
+and §12's AB5 note is gone.
+
+**Declared first (§13).** MB1 nine roles, only the route's executed; MB2 the core
+grade chosen by the tree's own widths; MB3 the exact clocked loop; MB4 the
+enclosure certified by squaring; MB5 no second source. All five met.
+
+**Measured.** Two of nine roles executed, seven declared, 3 gaps. `1/10`
+selects precision-8, `1/10^7` selects 32, `1/10^40` refused. The loop at 5/8
+over 16 ticks: mean 7/16, error -3/16, peak 5/4; at limit 1/4 it fails at peak
+3/2. The enclosure's 5 boxes are proved by squaring, widths 1/256 to 1/2^64.
+
+**Honest note.** The item's continuous log-domain and feedback models are not
+taken: they need `device.py`'s full bindings, and this tree holds one. The
+transient here is the enclosure's grade walk.
+
+**Next.** `physical.py` with `fabrication.py` (1,354 lines).
+
+Resume with `PYTHONPATH=src .venv/bin/python -m glm_universal.tools machine-dynamic --check`.
+
+*Last altered 14 December 2026 (Phase 267).*
+
+## No round in flight — the axiom graph and the front end taken (14 December 2026, Phase 266)
+
+**The line.** Item three of the engine list: `axiom_graph.py` with
+`discovery.py`, marks declared before the reading.
+
+**Declared first (§12).** AC1 a projection that invents nothing; AC2 identity
+stays wheel-local and only declared; AC3 dimensions typed, missing ones named;
+AC4 the reading agrees with the tree's own classes; AC5 discovery is a front end
+over this tree's inventory only. All five met.
+
+**Measured.** 39 wheels, 94 axioms, 241 wheel-local quantities, 66 dimension
+nodes, 297 mentions recomputed from their equations with 0 mismatches. 50 of 59
+declared junctions become edges; 11 refused by name (7 unknown endpoint, 4
+dimension gap). 240 of 241 quantities typed. A square root gets `sqrt_q` and a
+route that passes its audit; packing is refused by name.
+
+**Honest note.** The square-root route's *run* is held by `tools route-assembly`
+(AB5) and is not re-run here. The item's `derive_from` is not taken: this tree
+already derives across wheels, and a second solver would be a second source.
+
+**Next.** `machine.py` (1,890 lines, NumPy) with `dynamics.py` and `physical.py`
+with `fabrication.py`.
+
+Resume with `PYTHONPATH=src .venv/bin/python -m glm_universal.tools axiom-graph`.
+
+*Last altered 14 December 2026 (Phase 266).*
+
+## No round in flight — the route layer taken (13 December 2026, Phase 265)
+
+**The line.** Item two of the engine list: `assembly.py` with `typed_graph.py`,
+marks declared before the reading.
+
+**Declared first (§11).** AB1 the loop tracks and can fail; AB2 six defect
+classes named; AB3 one lowering per node and one feedback edge; AB4 three
+physical ingredients against three glue ops; AB5 the audit and graph carry a
+second, stateless route. All five met.
+
+**Measured.** The one-bit loop tracks 0, 1/2, 3/4 and 1 with errors 0, -1/16,
+-9/64, -3/8; a limit of 1/4 fails with peak 3/2. The graph: 6 nodes, 12 edges,
+1 feedback edge, loop `stateful`. The square-root route: 3 component nodes, loop
+`none`, width 8.57e-23 at 64 bits against `sqrt_q`, and it fails at 8 bits.
+
+**Honest note.** Two of the six audit checks -- one producer per wire, and every
+output produced -- stand in for the item's `program.analyse`, which is not
+ported. The study says so.
+
+**Next.** Item three: `axiom_graph.py` with `discovery.py` (4,192 lines, 39
+wheels, the tree holds 15).
+
+Resume with `PYTHONPATH=src .venv/bin/python -m glm_universal.tools route-assembly`.
+
+*Last altered 13 December 2026 (Phase 265).*
+
+## No round in flight — the first device binding taken (13 December 2026, Phase 263)
+
+**The line.** The list's first item: the three device bindings, so the design
+solver computes its errors instead of replaying them.
+
+**Taken: the log-domain binding's budget.** Eight declared terms, computed on
+the enclosures of §9: resistor and reference tolerances, junction saturation
+mismatch, the gain/temperature/ideality mismatch, the log-stage offset referred
+to the input, the output offset, and the route tolerance.
+
+**Declared first.** AA1 eight totals reproduce, AA2 the budget narrows and the
+input offset is exact, AA3 eight named terms sum to the total, AA4 the solver
+runs on computed errors. All four met.
+
+**Measured.** `0.0081720858` at 8 bits and `0.0081498410` at 20 on the full
+input, `0.0082220858` and `0.0081998410` at half; halving the input adds exactly
+`1/20000`. At 1/100 the solver takes `precision-8`; at 1/500 it refuses all four.
+
+**Next.** `assembly.py` with `typed_graph.py` (2,718 lines), the largest layer
+and the closest to the GLM's own structures. Then the other two bindings and the
+73 material contracts they draw on.
+
+Resume with `PYTHONPATH=src .venv/bin/python -m glm_universal.tools device-budget`.
+
+*Last altered 13 December 2026 (Phase 263).*
+
+## No round in flight — the exact core under the solver taken (13 December 2026, Phase 262)
+
+**The line.** Continue the engine where §8 stopped: the ground the design
+solver's numbers stand on.
+
+**What it is.** `interval.py` (480 lines): closed rational intervals for
+`sqrt`, `exp`, `log` and `pi`, each proved by construction, with a step budget
+that refuses rather than return an unproved box.
+
+**Declared first.** Z1 sqrt certified by squaring, Z2 exp and log inverse, Z3 pi
+inside `333/106` and `355/113`, Z4 a wider budget narrows the box. All four met.
+
+**Measured.** 15 sqrt boxes, 0 misses, 3 exact roots as points; 10 inverse
+pairs, 0 misses; pi width `1.01e-06` at 16 bits to `3.14e-21` at 64; the sqrt 2
+box narrows at each step and ends below `2^-60`.
+
+**Next.** The three device bindings (1,421 lines) on this proved base: eight
+error terms, two built from `log_q` and `exp_q`, so the solver computes its
+errors instead of replaying them. `assembly.py` after that.
+
+Resume with `PYTHONPATH=src .venv/bin/python -m glm_universal.tools exact-interval`.
+
+*Last altered 13 December 2026 (Phase 262).*
+
+## No round in flight — the engine surveyed, its design solver taken (13 December 2026, Phase 261)
+
+**The line.** Look at the compiler engine itself, find the most developed
+version, and make that available if it works.
+
+**The engine.** 75 modules, 47,658 lines, 27 test files. Largest: `assembly.py`
+2,718, `discovery.py` 2,448, `dynamics.py` 2,198, `design.py` 1,953,
+`machine.py` 1,890, `axiom_graph.py` 1,744. NumPy is needed only by the legacy
+delta-sigma simulator. `tests/test_design.py` is 60 of 60 in place.
+
+**Taken: the design solver's core.** A finite declared space, exact rational
+constraints, the exact Pareto front over cost and error, the lowest-cost choice,
+and a named gap. Declared first: Y1-Y5, all met. Log-domain default takes
+`precision-8` of four; range takes `precision-20`; carry takes `offset-1/200`,
+then `offset-1/1000` at 1/500; a cost ceiling nothing meets is a gap.
+
+**A drift found.** `DESIGN_SOLVER.md` prints 0.0082220858 under the default
+heading; the code prints 0.0081720858 there, and 0.0082220858 at the range start.
+
+**Future work.** The device bindings (1,421 lines), `assembly.py` (2,718, the
+best next round), the axiom graph (4,192, needs the 39 wheels), machines (1,890,
+NumPy), dynamics (2,198), physical and fabrication (1,354).
+
+**Also fixed.** The `leech-class` test now recomputes the item's figures from
+the study's archive instead of comparing the module to itself.
+
+Resume with `PYTHONPATH=src .venv/bin/python -m glm_universal.tools design-front`.
+
+*Last altered 13 December 2026 (Phase 261).*
+
+## No round in flight — the item's corpus figures reproduced on the machine's basis (13 December 2026, Phase 260)
+
+**The line.** Read `MOVE_CORPUS.md` and `LEECH_STUDY_AUDIT.md`, then reproduce
+the 80,361 moves and 63,257 class words here, or refuse with the exact reason.
+
+**The provenance.** The moves are differences of the study's Leech addresses
+over the 442 Lean files of this repository. The item's 19.9 MB exported corpus
+is in neither repository, but the study's library archive is in the item tree.
+
+**The result.** `codebook.json` (39,992 addresses) and `library_core.npz`
+(29,422 parts, 80,375 joinings) give 80,361 distinct moves (14 repeats), every
+one in `Lambda`; `class_of` gives 63,257 words, rank 24, and one distinct
+zero-class move. All four figures reproduce exactly, in 3.1 s.
+
+**One count needed care.** 15 is the occurrences of class-0 moves; 1 is the
+distinct move. The item's 1 is right, and the difference is named.
+
+**Where it stays.** The script needs NumPy to read the archive, so it is in
+CENT_WHEELS_STUDY §7 and not in the test path; the marks use integer code only.
+
+Resume with `PYTHONPATH=src .venv/bin/python -m glm_universal.tools leech-class`.
+
+*Last altered 13 December 2026 (Phase 260).*
+
+## No round in flight — `docs/` read, and the class map found already in the tree (13 December 2026, Phase 259)
+
+**The line.** Take the next `unread` folder: `cent_compiler_v12/docs/` if its
+documents name a system.
+
+**They do.** `LEECH_ISOMORPHISM.md` states `phi: Lambda/2Lambda -> F_2^24`: a
+lattice vector's coordinates in a row-HNF basis, reduced mod 2, composed by
+XOR, with figures taken from this repository.
+
+**The finding.** `substrate/leech2.py` already holds the map (`class_of`,
+`representative`, `N_CLASSES = 2^24`) and the F2 quadratic form, its polar form
+and the Witt decomposition. No second definition (D21); the round is the audit.
+
+**Declared first.** X1 the basis rows are the unit words and rank 24, X2 XOR
+composition and invariance under `2 Lambda`, X3 the kernel is exactly
+`2 Lambda`, X4 the tree's quadratic form composes on the keys. All four met.
+
+**Measured.** 576 composition pairs, 0 mismatches; 576 shift pairs, 0; 24
+doubled rows at class 0; 125 words represented in the lattice, 0 misses; 576
+quadratic pairs, 0 mismatches.
+
+**Not run.** The item's corpus figures (80,361 moves, 63,257 words): no move
+corpus reader here. Named, not claimed. 36 top-level documents and three
+subfolders are named as not read.
+
+Resume with `PYTHONPATH=src .venv/bin/python -m glm_universal.tools leech-class`.
+
+*Last altered 13 December 2026 (Phase 259).*
+
+## No round in flight — `expand/` taken, and its anchor's rule corrected (13 December 2026, Phase 258)
+
+**The line.** Take one `unread` folder properly, starting with
+`pirg_lattice/expand/`, and move its verdict.
+
+**The folder.** Three files, and `anchor.py` is the developed one: a rational
+into a modulus, `m -> m^2` level by level, a residue kept at each level, and an
+audit of any claimed residue. `depth.py`'s one helper has no caller;
+`extent.py`'s `dilate` returns its input.
+
+**Declared first.** W1 the ladder runs, W2 a split modulus is refused with no
+false residue, W3 the audit refuses a wrong residue, W4 the level certified is
+the last that works. All four met.
+
+**Measured.** 97 -> 9,409 -> 88,529,281 -> 7,837,433,594,376,961 in three
+lifts, residues 65, 6,273, 59,019,521, 5,224,955,729,584,641, each congruent to
+1/3. Over moduli 2..60: 39 defined, 20 refused, exactly when 3 does not divide
+invertibly. Audit: 4 true accepted, 4 wrong refused.
+
+**The defect.** The item's `certified_upto` returns the first level that
+fails, not the last that works: `x = 1/3` at `m0 = 6` reads "certified up to
+6" when nothing is certified. The corrected rule is taken.
+
+**Also fixed.** `tools item-depth` prints the scoped count and the all-record
+count apart, and a test holds that its four kinds of a missing row add up to
+the folders on disk.
+
+Resume with `PYTHONPATH=src .venv/bin/python -m glm_universal.tools residue-anchor`.
+
+*Last altered 13 December 2026 (Phase 258).*
+
+## No round in flight — the recent items registered per folder (13 December 2026, Phase 257)
+
+**The line.** Give every item taken since 10 December a register per folder,
+before touching its claims.
+
+**The rule as a number.** `reasoning/item_depth.py` reads every intake record
+that has folders, finds its study, and parses the register table in the section
+*The folders, one at a time*. `tools item-depth` prints the count. A folder with
+no row fails it, and so does an item at `measured` or later with an `unread`
+folder. Before that stage an `unread` folder is allowed and counted.
+
+**Registers written.** Ten studies: CENT_WHEELS, LEECHLEAN, SQUARE_TABLE,
+PIRG_LATTICE, CATENARY_HODGE_PACKAGE, DIMENSIONS_ARISTOTLE, EXACT_ARITHMETIC,
+WOBBLE_BIT_REVERSIBILITY, EXACT_COMPARE and RGB. Each row says what the folder
+holds -- file count and kinds -- and its verdict.
+
+**Measured.** 10 items taken since 10 December 2026 hold 46 folders: 4 taken,
+17 named and not read, 14 unread, 9 with no code, 0 with no row. In all, 22
+items hold folders. The census names the gaps it cannot register: 3 items with
+folders have no study (ARC_AGI, erdos_lefttosolve_study, lean_to_add), and 9
+older items at `measured`, `absorbed` or `closed` have no register.
+
+**Not done.** No held check ran. The 14 `unread` folders are the next work; the
+most developed system in each is taken in the next rounds.
+
+Resume with `PYTHONPATH=src .venv/bin/python -m glm_universal.tools item-depth`.
+
+*Last altered 13 December 2026 (Phase 257).*
+
+## No round in flight — aristotle taken, and its tie rule found (13 December 2026, Phase 256)
+
+**The line.** Take `aristotle/` properly, one folder as D23 says, and check the
+manifest and the census first.
+
+**Checked first.** The manifest reads declared I1–I6, S1–S5, T1–T4, U1–U4 and
+met I1–I4, S1–S5, T1–T4, U1–U4, over 16 sections. The census found one gap:
+`totient_cycles` undeclared. It is declared now with its command, beside
+`lattice_shortcut`, so `undeclared` is empty again.
+
+**The folder.** Seven submissions, one programme; `07_leech_lattice/` is the
+last and most developed: an integer map, a complete Golay snap, an O(1) metric,
+nine Lean files. Its own self-test passes 20 of 20 here in 0.26 s, including
+43.4 % of legacy-snap states left off the code.
+
+**Declared before the reading.** V1 the guarantees hold on the machine's code,
+V2 the item's aggregates reproduce, V3 the O(1) formula is the direct distance,
+V4 the tie is a choice and its size is measured. All four met.
+
+**Measured.** 400 integers: every snaped state a codeword within four bits,
+steps quantised by 4 with norm `4 d^2`. 10,000 integers: 526 states, 2,517
+collisions (25.17 %), 7,482 octads (74.83 %) — its figures exactly. 1,600
+pairs for the O(1) formula. The two tie rules differ on 136 of 400 words; the
+rule its document names gives 525 states, so its published figures are the
+code's rule's; and the machine refuses 178 ties rather than choosing.
+
+**Not done.** No held check ran; no Lean build ran, so I5 is still owed.
+
+Resume with `PYTHONPATH=src .venv/bin/python -m glm_universal.tools lattice-shortcut`.
+
+*Last altered 13 December 2026 (Phase 256).*
+
+## No round in flight — the item read folder by folder, and a second system taken (13 December 2026, Phase 255)
+
+**The line.** A user said the earlier rounds were a top-level look, and that
+`ARC_AGI` does not belong inside `spatial_arithmetic_study`. Both are now
+settled, and the rule is written so it stops.
+
+**The move.** `git mv source_material/ToDo/spatial_arithmetic_study/ARC_AGI
+source_material/ToDo/ARC_AGI`: 224 files, 11 MB, byte as supplied, only the
+path changed. Logged in the study §7 and §13, and in this round's record.
+
+**The rule.** D23: an item is read folder by folder. One row per folder in the
+study's register, with what it holds and its verdict. `tests/test_item_depth.py`
+reads the folder list from the disk and fails when a folder has no row, or when
+a name the item no longer holds does not say it moved.
+
+**Declared before the reading.** U1 the closed form equals the jump-walk, U2 the
+totient is read twice, U3 the defect equation equals the direct defect, U4 the
+census is the item's. All four met.
+
+**Measured.** 997 polygons with 0 mismatches; 997 totients against a sieve with
+0 mismatches; 1,711 pairs with 0 mismatches; the item's census reproduced to the
+unit — 66,649 exothermic, 55,054 endothermic, 2,548 iso-resonant over 124,251
+pairs. `tools totient` prints the four marks and the census in 8.9 s.
+
+**Still open in the item.** `aristotle/` (140 files, the engine the encoding
+came from) is the next folder, named as such in §13. `study_notes/` is read for
+claims only. Nothing else of the item is unread.
+
+**Not done.** No held check ran; no Lean build ran, so I5 is still owed.
+
+Resume with `PYTHONPATH=src .venv/bin/python -m glm_universal.tools totient`, or
+with `aristotle/` from §13.
+
+*Last altered 13 December 2026 (Phase 255).*
+
+## No round in flight — the item is a calculator, and the GLM can use it (13 December 2026, Phase 254)
+
+**The line.** A user said the last reading was too narrow: spatial arithmetic
+is a method of *calculating*, so what of its calculator?
+
+**What was found.** The engine does calculate. `build_expression` lays operand
+shapes at gaps that name the operation, and `observe_expression` reads the
+sizes back to values and the gaps back to operations. `natural_add` joins two
+shapes at one edge. `MODIFIER_TABLE` reads five modifiers from an angle, so
+twenty operations.
+
+**Declared before the reading.** T1 the calculator computes, T2 the reader
+works from the layout alone, T3 the join's limit is exact, T4 the angle
+channel is twenty operations. All four met.
+
+**Measured.** `tools spatial-calc "3+4*5"` prints `23` from a layout of 10, 12
+and 14 nodes at 0, 4 and 7; `-5+3*-2` is `-11`. Nine of nine expressions
+computed from the layout and recovered from a shuffled order. The join names
+the sum on seven of seven pairs without a sign and on none of five with one:
+it carries `|a| + |b|`, never a sign. Five modifiers at 23, 68, 113 and 158
+degrees; a reciprocal of zero refuses. 28 tests pass in 0.63 s.
+
+**The answer.** Not the same arithmetic read twice: three rules the GLM did
+not have are now usable — a layout of sizes and separations computes an exact
+value, a merged pair names the sum of two sizes, and an angle selects one of
+twenty exact operations.
+
+**Not done.** No held check ran; no Lean build ran, so I5 is still owed.
+
+Resume with `PYTHONPATH=src .venv/bin/python -m glm_universal.tools spatial-calc "3+4*5"`.
+
+*Last altered 13 December 2026 (Phase 254).*
+
+## No round in flight — is it useful on the machine's own structures? (13 December 2026, Phase 253)
+
+**The line.** A user asked whether spatial arithmetic is available and useful
+for investigating information structures, and to look deeper.
+
+**Available.** Yes: `tools spatial-arithmetic`, one English opening, and the
+same answer from `GLM.py -q "what is the spatial arithmetic"` in 8.6 s.
+
+**Declared before the reading.** S4 the encoding reads a structure's size and
+nothing else, S5 the channel reads nothing at a structure's own scale. Both
+met.
+
+**Measured.** The machine's own counts (`substrate.mog`): 24 coordinates name
+10, 4,096 codewords name 2,046, 759 octads name −377, and each value
+re-encodes to its count. At the extent 24, every one of 25 distances reads
+nothing; the radius `d/m` reads all four multipliers. Plants: a wrong I4 makes
+the line exit 1 naming I4, and a structure below the base makes it exit 1 with
+`fell out of the image`. 21 tests pass in 0.56 s.
+
+**The answer.** Available, and not useful as an instrument on a structure: the
+encoding is a bijection, so it reads the number of parts in another form, and
+the channel needs a radius chosen to make the ratio 3 to 6. What it is useful
+for is what §9–§10 give: the item's claims, checked exactly and reachable by a
+question.
+
+**Not done.** No held check ran; no Lean build ran, so I5 is still owed.
+
+Resume with `PYTHONPATH=src .venv/bin/python -m glm_universal.tools spatial-arithmetic`.
+
+*Last altered 13 December 2026 (Phase 253).*
+
+## No round in flight — the next development task, and the check it is not idle (13 December 2026, Phase 252)
+
+**The line.** Take the first open intake record that no `glm_use` reached, and
+check that what it builds is used and not idle.
+
+**What was taken.** `spatial_arithmetic_study`: the item's encoding, operator
+channel and precedence were read exactly on 7 December 2026, and no question
+could reach them. `tool spatial arithmetic` answers one now, with the marks
+first (I2, I3, I4 read here; I1, I5 and I6 are the intake's own).
+
+**Declared before the reading.** S1 the tool line can fail, S2 a question
+reaches it, S3 the part is not idle. All three met.
+
+**Measured.** `tools spatial-arithmetic`: `marks 3/3 read here met`, 41 values
+of the encoding injective with a left inverse, 16 interior reads unchanged,
+9 of 9 expressions agreeing with exact arithmetic and 3 separated from the
+left-to-right control, 4 of 4 placement controls. A planted wrong reading
+(I4 at 8 of 9) makes the line exit 1 and name I4. `GLM.py -q "what is the
+spatial arithmetic"` answers `SURFACE toolbox (phrased, after the planner
+refused)` in 9.3 s. `test_connected_two` passes whole (15 tests, 129
+subtests). `tools idle`: 56 tools, 36 reached, nothing idle. Wiring census:
+231 of 289 reached, 58 declared, nothing undeclared or stale.
+
+**The count.** `intake use` recorded a pass; `constants.INTAKE_NEVER_RUN` is 7
+(from 8). No held check ran.
+
+**Also repaired.** `test_connected_machine`'s pinned tool-module set was red
+before the round: Phases 249 and 250 added `tool rgb space` and `tool idle`
+without naming their modules there. All three are named now (30 passed,
+1 skipped, 117 subtests).
+
+Resume with `GLM.py -q "what is the spatial arithmetic"`, or with the next
+item the counted backlog names.
+
+*Last altered 13 December 2026 (Phase 252).*
+
+## No round in flight — the idle rule reads uses (13 December 2026, Phase 251)
+
+**The line.** Make the naming rule read real uses rather than a mention in a
+comment, cut the 58-second demo test, and take the next development task.
+
+**What changed.** The census read the words of a file in Phase 250, so a
+comment or a docstring counted as a reader. It now sieves with the words, reads
+the import lines without a syntax tree, and parses only a file that could name
+the stem: an import, an identifier, an attribute or a name handed to
+`importlib.import_module` is a use. 44 files are parsed and the census costs
+about 2 s.
+
+**Found and given a point.** Five modules had only a mention: the three
+examples `encoding_poc`, `integrated_nrci`, `scaled_carriers`, the intake's
+`fallback_tests` runner, and the sandbox's `attention_simulator`. Each has a
+reader in `tests/test_idle_parts.py` that runs it and reads a figure, so the
+pinned count stays 0.
+
+**The demo test.** 58 s for seven demos, because two walk the lattice.
+`demo_tct.DEMOS` names each demo and `main(only)` runs the ones a caller names,
+so the test runs `cross domain` — the one whose data path was wrong — and
+checks the list still holds all seven. The file: 15 s.
+
+Resume with `PYTHONPATH=src .venv/bin/python -m glm_universal.tools idle`.
+
+*Last altered 13 December 2026 (Phase 251).*
+
+## No round in flight — the pointless things, listed (13 December 2026, Phase 250)
+
+**The line.** The owner asked for the pointless things to be found, listed, and
+each given a point or moved aside with a note.
+
+**The rule.** Pointless is measured, not argued: nothing in the tree names it --
+no import, no test, no question.
+
+**Found and given a point.** `examples/demo_tct.py` (named by nothing, and its
+seventh demo no longer ran from the repository root), `examples/semantic_replacement.py`
+(named by nothing), and `tool salvage second`, `tool deep dive` and
+`tool rgb space` (only reachable by a name a person already knew). A test now
+runs each one. `intake/compat/phase1_convergence.py` is exempt with its reason:
+the intake loads it by name.
+
+**The check.** `tools idle` and `tests/test_idle_parts.py`;
+`constants.IDLE_PARTS` pins the count at 0, so a new part with no reader fails
+the test. Measured: 611 modules, 7 examples, 55 tools, 5 idle before and 0
+after, 35 tools reached by a question. A planted-defect control shows the census
+can still find one. No held check ran.
+
+Resume with `PYTHONPATH=src .venv/bin/python -m glm_universal.tools idle`.
+
+*Last altered 13 December 2026 (Phase 250).*
+
+## No round in flight — an intake item run through the machine (13 December 2026, Phase 249)
+
+**The line.** `a136ce18` was pushed. Then the first open intake record with no
+`glm_use` was taken, run through the GLM and recorded, and the owner's note --
+an item must bring the machine an ability or a scope -- was made a count a test
+holds.
+
+**What was taken.** `rgb_study`. Its space on the machine's own 4,096 codewords
+is now reachable by a question: `tool rgb space`, one English opening, the
+marks before the figures.
+
+**Measured through `GLM.py`.** `what is the rgb space` answers
+`SURFACE toolbox (phrased, after the planner refused)`: 16,777,216 addresses,
+identity True, 4,096 values in 12,288 bytes; 64 frontier queries, 0 mismatches,
+64 of 64 `certified_tie_complete`; RGB-nearest at Hamming 8 on 3,372 of 4,096,
+the control 281 of 4,096; marks 3/3 taken met, U4 not taken. `intake use`
+recorded it as a pass, and the wiring census reads 229 of 288 reached, 59
+declared, nothing undeclared or stale.
+
+**The count.** `constants.INTAKE_NEVER_RUN` is 8 (from 9);
+`tests/test_intake_census.py` fails when it grows or falls without the pin, and
+`brief` prints it every round beside the intake stages. No held check ran.
+
+Resume with `GLM.py -q "what is the rgb space"`, or with the next item the
+counted backlog names (`wobble`, `leechlean`, `spatial_arithmetic_study`, ...).
+
+*Last altered 13 December 2026 (Phase 249).*
+
+## No round in flight — W6 settled at the cause (13 December 2026, Phase 248)
+
+**The line.** `6c1b2d05` was pushed. Then W6, red before Phase 247, was settled.
+
+**Which rule was wrong.** Not the opening. It is the only road for `is pi below
+4`, `is 1/2 under 0.6` and `compare 1/2 with 0.5`, and it cannot avoid matching
+`is pi less than 355/113`, which the `compare` kind answers first. The mark was
+wrong: it forbade a match that cannot act, because an opening is consulted only
+after the planner, the grammar and the stepwise planner have refused.
+
+**Measured.** Each declared text an opening matches is routed twice, with
+`TOOL_PHRASES` on and off, and must give the same verdict from the same surface:
+461 declared texts, 3 matched, 0 moved. The eight Phase 186 cases are still
+exempt and still read by one. `tests/test_connected_two.py`: 15 passed, 131
+subtests.
+
+**The lexicon, in answer to the question.** It was not shoved through. Its
+record says what was checked -- 1,838 entries folded, 45 repeated ids kept with
+their rows, the one empty vector pinned, 0 concordant pairs of 1,686,366, the
+grade a popcount in reverse -- and what was not: no outside source for a single
+value, Lean owed, no held check run. Its disposition is `declined`.
+
+**Not done.** No held check ran.
+
+Resume with `GLM.py -q "is pi below 4"`, or with the next intake item from
+`intake status`.
+
+*Last altered 13 December 2026 (Phase 248).*
+
+## No round in flight — three readings answer a question (13 December 2026, Phase 247)
+
+**The line.** `dc59d70d` was pushed. Then the three modules of Phase 246 were
+made reachable by a question, not only by a tool line: each is a tool of the
+runtime's toolbox, with one English opening.
+
+**Measured through `GLM.py`.** `what is the nowmoment ladder` (9.9 s),
+`read the ubp lexicon` (1.5 s) and `what is the ghost census of the MOG`
+(17.5 s) each answer `SURFACE toolbox (phrased, after the planner refused)` and
+print the module's marks first: 3/5, 3/4, 2/4.
+
+**Also this round.** The wiring census is clean: 228 of 288 reasoning modules
+reached, 60 declared, `undeclared` and `stale_declarations` empty — the two
+modules of Phase 246 are reached and nine that were undeclared now name the
+command or test that runs them. `test_connected_machine` passes whole (30
+passed, 1 skipped). No held check ran.
+
+**Counted for later.** 64 intake records, 18 with a `glm_use`, 46 never run
+through the GLM, 40 naming no reach. That is the queue.
+
+**One red, older than this round.** `test_connected_two`'s W6 forbids any
+declared text to match an opening, and `is pi less than 355/113` matches
+`tool compare`; the `compare` kind answers it, so nothing is wrong in the
+router, but the static rule fails until one side is settled.
+
+Resume with `GLM.py -q "what is the ghost census of the MOG"`, or with the
+intake item's stage from `intake status`.
+
+*Last altered 13 December 2026 (Phase 247).*
+
+## No round in flight — three modules reached by a tool line (13 December 2026, Phase 246)
+
+**The line.** The commit `dc59d70d` was pushed. Then the three modules that no
+tool line read -- `nowmoment_ladder`, `ghost_census` and `ubp_lexicon` -- got one
+line each: `tool nowmoment-ladder`, `tool ghost-census`, `tool ubp-lexicon`.
+
+**Declared before measuring.** Each module carries its `MARKS` and reads them
+live, so the line prints the marks first and the figures after (D13).
+
+**Measured.** 3/5 marks on the ladder's rule (N3, N4 missed), 2/4 on the census
+(I3b, I4b missed), 3/4 on the lexicon (U3 missed). `intake use` recorded a
+**pass** for `HISTORY_RECORDED_NOW_V4_STUDY`, `catenary_hodge_package`,
+`ubp_lang_kb_combined_v4` and `ubp_system_kb`; `intake gain` was written again
+for each so `reaches` names the line. 21 notes of 64 records, 0 errors.
+
+**Not done.** No query kind names the three modules, and no held check ran: the
+corpus check, the cache census, the pinned takes and the sign-off gates are the
+owner's.
+
+Resume with `tools nowmoment-ladder`, `tools ghost-census` or `tools ubp-lexicon`.
+
+*Last altered 13 December 2026 (Phase 246).*
+
+## No round in flight — the gain written for the five records (13 December 2026)
+
+**The line.** The two commits were pushed, then the `glm_gain` field was written
+for every record that still lacked it, each part taken from the item's own
+study.
+
+**What was written.** Five fields — `HISTORY_RECORDED_NOW_V4_STUDY`,
+`erdos_lefttosolve_study`, `catenary_hodge_package`, `ubp_lang_kb_combined_v4`,
+`ubp_system_kb` — by `intake gain <id> --gives ... --reaches ... --shows ...`.
+
+**Measured.** `intake check`: **64 records, 0 errors, 21 notes** where the round
+opened at 26, and no record of any stage carries the `glm_gain` note. All five
+items are declined, so the field says what was found, not what the machine uses.
+
+**Not done.** No module was wired and no measurement re-taken; three of the five
+left a module and its tests that no tool line reads, and the records say so. No
+corpus check, census, pinned take or sign-off gate ran: they are held.
+
+Resume from `INTAKE_CAPABILITY_STUDY.md` §8.
+
+*Last altered 13 December 2026 (Phase 245).*
+
+## No round in flight — the owed Lean statements, and the next task declared (13 December 2026)
+
+**The line.** Write the two complex-power statements §12 promised, check them
+statically, and record that no build runs here. Then prepare the next
+development task: the ToDo items that are tested but not in use.
+
+**What was written.** `EngineeringWheels.lean` §3: `complexPower V I = V * star
+I`, `complex_power_eq_components` (`S = P + jQ`) and `complex_power_triangle`
+(`|S|^2 = P^2 + Q^2`), over `ℂ` with no quarter-turn restriction.
+
+**Checked statically.** `lean_check`: 434 files, 9,821 declarations, errors
+`[]`, warnings `[]`, **OK**. **No build ran**: Lean is not installed here, so
+nothing is Lean verified by this round.
+
+**Declared, not built.** The intake check names the items that are absorbed and
+reached by nothing; `hidden_memory` is the clearest. §19 fixes **six marks and
+two controls**, and `evaluation/hidden_memory_heldout.py` — 8 questions, 6
+answerable and 2 refusals — is committed **alone** in `3cd82667`. Nothing of it
+is built yet.
+
+Resume from `ENGINEERING_LANGUAGE_STUDY.md` §18, then §19.
+
+*Last altered 13 December 2026 (Phase 241).*
+
+## No round in flight — the rotational pair (13 December 2026)
+
+**The line.** Take wheel W4's `(torque, angular_velocity)` pair through the same
+typed phasor operators, with its marks declared before measuring, as §14 did for
+W5.
+
+**Declared, then run.** §16 fixed seven marks and two controls; the 10
+rotational questions were committed alone in `d27e57c3`.
+
+**What was built.** No new algebra. Four statements carry the pair, and the
+licence is not a dictionary: force-voltage names no torque, so W4's own axiom
+`power = torque * angular_velocity` carries it, with the plane angle cancelling
+in the dimension. The `phasor` frame's mechanical arm now reads both pairs
+through one answer and refuses a mixed pair.
+
+**Measured.** **4 / 4** statements; the declared set **7 correct, 3 correct
+refusals, 0 wrong**; all seven marks met; the 63, the line, the lossy set, the
+AC set and the W5 set unchanged; `test_engineering.py` **87 passed**.
+
+**Not done.** The two Lean statements §12 promised are still owed. No corpus
+check, census, pinned take or sign-off gate ran: they are held.
+
+Resume from `ENGINEERING_LANGUAGE_STUDY.md` §17.
+
+*Last altered 13 December 2026 (Phase 240).*
+
+## No round in flight — the typed operators across another wheel (13 December 2026)
+
+**The line.** Review the lossy line with fresh eyes, simplify what it does not
+need, then take the open part §11 names: the same typed phasor operators
+across another wheel, with the marks declared before measuring.
+
+**The review.** The kept factor was worked out in three places and both frame
+arms carried the same four-line try; `_line_result` now returns the rotated
+`Gamma` and the factor together. 67 tests passed.
+
+**Declared, then run.** §14 fixed seven marks and two controls; the 10
+mechanical questions were committed alone in `81f5ac40`.
+
+**What was built.** No new algebra. Four statements carry wheel W5's
+`(force, velocity)` pair — the wheel derives its law, the force-voltage
+dictionary maps force to voltage and velocity to current, translates the law
+exactly, and the force-current dictionary would put the pair elsewhere. One
+arm of the `phasor` frame answers *active power of a 10 newton force and a 2
+metre per second velocity at a quarter of a cycle lagging*.
+
+**Measured.** **4 / 4** statements; the declared set **7 correct, 3 correct
+refusals, 0 wrong**; all seven marks met; the 63, the line, the lossy set and
+the AC set unchanged; `test_engineering.py` **75 passed**.
+
+**Not done.** The rotational pair of W4 has no words yet. No corpus check,
+census, pinned take or sign-off gate ran: they are held.
+
+Resume from `ENGINEERING_LANGUAGE_STUDY.md` §15.
+
+*Last altered 13 December 2026 (Phase 239).*
+
+## No round in flight — the lossy line (13 December 2026)
+
+**The line.** Review the phasor round with fresh eyes, simplify what it does
+not need, then take the lossy line §11 names as open.
+
+**The review.** `phasor_report` carried two figures nothing read, the AC tally
+rewrote `_tally`'s loop, and `_phase_of` accepted "in step". All three went;
+56 tests passed.
+
+**Declared, then run.** The 10 lossy-line questions were committed alone in
+`5fd1d9da`; `LOSSY_BEFORE` froze the surface first (1 answered, 6 refused, 3
+unread — the one answered is the lossless control).
+
+**What was built.** `Gamma -> Gamma * (-j)^k * f`: a real factor after the
+rotation, taken as the part the line keeps, so a loss of `1/4` leaves `3/4`.
+A factor outside `[0, 1]` is refused `LINE_LOSS_NOT_IN_RANGE`, the third name
+in `LINE_REFUSALS`. 2 ohm a half wavelength out on a 50 ohm line is `2/11`
+with a loss of `1/4`, and exactly `1` -- 50 ohm -- with a loss of 1.
+
+**Measured.** `lossy_checks()` **10 / 10**; the declared set **7 correct, 3
+correct refusals, 0 wrong**; the lossless 12 still **9 / 3 / 0**; the 63 still
+**53 / 10 / 0**; `test_engineering.py` **67 passed**.
+
+**Not done.** No attenuation in nepers (no irrational exponent is held). No
+corpus check, census, pinned take or sign-off gate ran: they are held.
+
+Resume from `ENGINEERING_LANGUAGE_STUDY.md` §4.2.
+
+*Last altered 13 December 2026 (Phase 238).*
+
+## No round in flight — AC power, exact (13 December 2026)
+
+**The line.** Review Phase 236 with fresh eyes, simplify what it does not need,
+then take the round §12 declared: typed phasor operators.
+
+**The review.** `Refusal.reason` was never read; `twelfth` and `sixteenth` read
+no question; the unit check was written three times. All three went, and the
+unit check is `_grounded_unit` now. 44 tests passed.
+
+**Declared, then run.** The 12 AC-power questions were committed alone in
+`d6d56952`, before the frame existed.
+
+**What was built.** `engineering/phasors.py` and the `phasor` frame: exact
+`S = V I*` at a phase that is a whole number of quarter turns — active power in
+watt, reactive in var, apparent in VA, exact or a closed radical. 10 V across
+2 + 2j ohm gives `25 + 25j VA`; a quarter cycle lagging gives `Q = 20 var`, and
+leading `Q = -20 var`.
+
+**Measured.** **17 / 17** checks; the declared set **10 correct, 2 correct
+refusals, 0 wrong**, against **0 answered** on the surface without the frame;
+`test_engineering.py` **56 passed**. Six of the seven marks met, P7 in part.
+
+**Not done.** No lossy line; the two Lean statements are not written. No corpus
+check, census, pinned take or sign-off gate ran: they are held.
+
+Resume from `ENGINEERING_LANGUAGE_STUDY.md` §13.
+
+*Last altered 13 December 2026 (Phase 237).*
+
+## No round in flight — the line in words, and the next round declared (13 December 2026)
+
+**The line.** Give the lossless line words, so it can be asked and refused by
+name, then declare the round that adds the capability the study names as its
+biggest limit.
+
+**What was built.** `smith.LINE_REFUSALS` is in `smith.__all__`. `speak` gains
+the `line` frame: *rotate reflection coefficient 1/3 by an eighth of a
+wavelength* is answered (`Gamma = -1/3j`, one quarter turn), *rotate the load
+2 - 3j ohm by a quarter of a wavelength on a 50 ohm line* is answered
+(`Z = 5000/13 + 7500/13j`), and a length that is not a quarter turn is refused
+`LINE_NOT_QUARTER_TURN` with the count it would need, a decimal length
+`LINE_NOT_EXACT` before conversion. A refusal now names itself first.
+
+**Measured.** 12 questions: **9 answered, 3 refused by name, 0 wrong**
+(`speak.line_surface()`, printed by `tools engineering`). The 63 preregistered
+questions are unchanged at 53 / 10 / 0, and the frame reads none of the 374
+questions the machine already answers.
+
+**Declared next.** `ENGINEERING_LANGUAGE_STUDY.md` §12: typed phasor
+operators — exact `S = P + jQ` at a phase stated in quarter turns — with seven
+marks and two controls fixed before measuring. Resume from that section.
+
+**Not done.** No lossy line. No corpus check, census, pinned take or sign-off
+gate ran: they are held.
+
+*Last altered 13 December 2026 (Phase 236).*
+
+## No round in flight — the lossless line on the Smith chart (13 December 2026)
+
+**The line.** Build the reference-plane rotation that the `formula_wheel`
+item lists as an RF extension and the tree did not have: exact at a quarter
+turn, refused elsewhere with a named reason.
+
+**What was built.** `engineering/smith.py` gains `line_rotation`,
+`rotated_load` and `quarter_turns_of_wavelengths`, plus `LineRefusal` with two
+declared reasons (`LINE_NOT_EXACT`, `LINE_NOT_QUARTER_TURN`). One wavelength
+is eight quarter turns; a quarter-wavelength line inverts the load, a
+half-wavelength line repeats it, and one third of a wavelength is refused
+with the count it would need (`8/3`).
+
+**Measured.** `smith.line_checks()` **8 / 8**, carried in `smith_report()` as
+its `line` figure; `tests/test_engineering.py` 35 passed (10 of them new).
+The line is a capability of the module: `speak` has no frame for it yet.
+
+**Recorded.** `ENGINEERING_LANGUAGE_STUDY.md` §4.1.
+
+*Last altered 13 December 2026 (Phase 235).*
+
+## No round in flight — the MOG-cube language layer, read and tested (13 December 2026)
+
+**The line.** One intake item that is taken and not tested, read deeply:
+`lean_to_add`, and inside it `mog_cube_1` (43 Lean files). The question was
+whether any of it helps the GLM in a functional way now.
+
+**Measured.** 0 of its 22 language files is in the build by content, 20 have
+no file of that name at all, and 26 of its 43 files are byte-identical to a
+copy already filed under the absorbed item `pi+phi_e_deepdive_results` (6
+differ under the same name). Its one transferable method, the teaching set,
+changes nothing where the machine asks for one more observation: 917 of 917
+frame refusals settle in one ask under both rules, and 51 of the 53 stored ARC
+test inputs refuse with **no** surviving hypothesis, so there is no version
+space to choose in.
+
+**Verdict.** No functional gain from this item now. Its worth is Lean-checked
+scope, and the port waits on the owner's build. Nothing of it was copied in.
+
+**Recorded.** `studies/MOG_CUBE_LANGUAGE_STUDY.md`, its manifest, and
+`studies/scripts/mog_cube_transfer_probe.py`; `corpus.lean_deliveries
+.mog_cube_report` recomputes the file counts.
+
+*Last altered 13 December 2026 (Phase 234).*
+
+## No round in flight — the repository reorganised to the directive (13 December 2026)
+
+**The line.** The owner's revaluation. State the directive clearly, and stop
+this tree reading as a development log.
+
+**The directive.** [`PROJECT_DIRECTIVES.md`](PROJECT_DIRECTIVES.md) opens with
+it now: capability and scope; exact on every path, or a declared and flagged
+site whose flag travels with the result; the repository as the machine's
+structure, in five faces.
+
+**What was built.** `glm_universal/layout.py` — the five faces, the path rule
+and the declared moves — with `tools layout` and 10 tests. The map
+([`GLM_REPOSITORY_MAP.md`](GLM_REPOSITORY_MAP.md)) rewritten to match.
+
+**Measured.** 7,726 files in a declared face (machine 1,608, knowledge 503,
+supply 5,588, record 9, state 18); every top-level entry placed, after the
+rule caught `_frozen/` on its first run; 0 of 2 moves landed; `tools dates`
+sound at 1,725 stamps; `brief --check` holds at 16 rows and 247 manifests.
+
+**Not done, and why.** The two moves into `archive/` need `corpus --write` to
+re-address the documents and `corpus --check` after it; both are held, so the
+round asks for the release instead of moving blind. Four reds (two in
+`test_figures.py`, two in `test_constants.py`) are older than this round: they
+fail on the commit before it too.
+
+*Last altered 13 December 2026 (Phase 233).*
+
+## No round in flight — the review of Phase 231 (13 December 2026)
+
+**What was reviewed.** Phase 231's golden-ratio branch carried its own copy of
+the square-root witness check, every step wrote its enclosure again, and a
+program asking two Leech shells walked the code twice.
+
+**What changed.** `_sqrt_lines` is the one place a root is checked and both
+branches call it; `_enclose` writes each real's enclosure once per program;
+`_census_line` calls `:GOLAY` for the first shell a program asks and reads the
+counters for the next.
+
+**Measured.** The 36-step golden-ratio question: **6,432** steps (6,615
+before), 0 carried, value 2584/1597 unchanged. Two shells in one program:
+**131,071** steps, both computed, inside the 200,000-step budget; a one-shell
+plan still 126,940 and 131,038. The ``+ 1`` question costs 4 steps more
+(187 → 191): the halving is now four lines of its own. A moved root still
+stops the run at exit 2. `test_tool_machine.py`: 12 passed, 1 skipped.
+
+**Not done, and why.** No answer moved; no Lean theorem for the halving; the
+two red tests of `test_carried_read.py` are older than this round and their
+re-take is held.
+
+*Last altered 13 December 2026 (Phase 232).*
+
+## No round in flight — the golden ratio, and the two-walk count set right (13 December 2026)
+
+**The line.** Register 2, *the machine's reading, the rest*. Its named next step
+is held, so the round finished Phase 230's cost record and took another open
+part: reals other than π, `e` and the square roots stayed carried.
+
+**Why 262,010 against 131,038.** The census is a subroutine. A program that
+ends with its definition appended falls into `:GOLAY` after its last statement
+and walks the 4,096 codewords twice; the plan returns, so it walks once. One
+walk is **131,009** steps (second shell) and **126,911** (kissing number); two
+walks are 262,010 and 253,816. The second shell's 4,098 is the dodecad line's
+4,096 plus its two checks. The program as Phases 163–228 built it costs
+**163,770** in one walk, so the record's *about 164,000* never stopped
+reproducing: the two records counted different numbers of walks.
+
+**What changed.** `reasoning/tool_machine.py` encloses `phi`, `φ` and
+`golden ratio` from `(1+sqrt(5))/2`, the integer root of five checked by
+squaring, width `5·10^-31`.
+
+**Measured.** The 36-step golden-ratio question: **0 carried steps where it had
+18**, 36 computed, 6,615 steps, value 2584/1597 unchanged. The ``+ 1`` question:
+2 computed, 187 steps, value 3. A moved root stops the run at exit 2.
+`test_tool_machine.py`: 11 passed, 1 skipped (the Lean file's test skips while
+the file is missing).
+
+**Not done, and why.** The halving has no theorem of its own; reals other than
+π, `e`, φ and `√m` stay carried; the shells beyond the second stay with the
+tool; the stored readings that record a step count are not re-taken, because
+the owner holds them. Two tests of `test_carried_read.py` read `stale` where
+they expect `current`; they fail on clean archives of Phases 228 and 229 too,
+so they are older than this round.
+
+*Last altered 13 December 2026 (Phase 231).*
+
+## No round in flight — GLM-BAT counts the second Leech shell (13 December 2026)
+
+**The line.** Register 2, *the machine's reading, the rest*. Its named next step
+(a frozen-path re-take) is held, so the round took the open part the line names
+next: GLM-BAT counted only the minimal shell.
+
+**The rule, from the definition.** An odd-parity vector of the second shell is
+three ±3 or one ±5, which is `C(24,3) + 24 = 2048` per codeword; an even-parity
+one is 4096 per octad, 2048 per dodecad and 0 at the code's other three
+weights. The shell is `4096·A8 + 2048·A12 + 2048·A24`, the census walked by the
+machine.
+
+**What changed.** `reasoning/tool_machine.py` takes `entry shell_counts 24`
+and writes that line; `golay_census_lines(twelve=True)` adds the dodecad
+counter only for a program that reads it. Three tests added; the rule is read
+back at all five weights.
+
+**Measured.** The program halts after **262,010** steps with `16773120/1`
+(plain and jumped); the kissing number's cost is still **253,816**; a one-step
+plan admits the claim at **131,038** steps, and a claim one below is refused.
+`test_tool_machine.py`: 10 passed, 1 skipped (the Lean file's test skips while
+the file is missing).
+
+**Not done, and why.** The Lean proof of the rule is not written; the shells
+beyond the second stay with the tool. The stored readings that record a step
+count are not re-taken: the owner holds the re-takes.
+
+*Last altered 13 December 2026 (Phase 230).*
+
+
+## No round in flight — the standing checks are held (12 December 2026)
+
+**The owner's decision.** The corpus checks, the cache census, the pinned takes
+and the sign-off gates cost every round and did not help the work. They blocked
+intakes and development tasks. They are halted until the owner releases them.
+A session that judges one needed asks first, in one message: the command, the
+reason, the last measured cost, and what the answer would decide.
+
+**How the hold works.** `corpus --lock WHY` writes `.glm_corpus_gate_lock.json`
+and `corpus --unlock` removes it; `glm_universal/corpus/gate.py` names the held
+checks (`HELD`) and stops one (`refuse`) with `held:` and exit 3. The sign-off
+gate asks the same question before it runs a unit. `brief` prints the hold as
+its next action, and a stale measurement is reported as held, not owed.
+
+**Where it is written.** [`AGENTS.md`](AGENTS.md) §0 (the short form and the
+costs), [`ITERATE.md`](ITERATE.md) §0.7 (the operating manual),
+[`PROJECT_DIRECTIVES.md`](PROJECT_DIRECTIVES.md) D16 and the round's steps,
+`STATUS.md` §2.3, `WORK.yaml` row `release-checks`, and
+[`MASTER_PLAN.md`](MASTER_PLAN.md) Phase 228.
+
+**What was seen.** `signoff --close` → `held: …`, `deferred`, exit 3.
+`tests/test_corpus.py -k "OwnersLock"` → 4 passed. `tests/test_session.py -k
+"hold or first_ready or moved_corpus"` → 4 passed. `corpus --check` and
+`corpus --refresh` were not run: they are held, and the documents they compare
+were edited in this round.
+
+**Still open, and not run.** 30 stored measurements are stale against the
+tree; the documents check has not compared the tree since 10 December 2026.
+Both are named, neither is claimed current. They wait for the owner's release.
+Resume: `PYTHONPATH=src .venv/bin/python -m glm_universal.corpus --unlock`,
+then `corpus --refresh`, then `corpus --check`, in that order.
+
+*Last altered 12 December 2026 (Phase 228: the hold on the standing checks).*
+
+
+## The perspective module reviewed, and the llvq answer cites its proof (12 December 2026)
+
+**The review (Phase 219, RGB_STUDY §19).** No figure was wrong. Five things in
+the code were: a guard that walked 12.6 million elements to find two numbers; the
+two views as two hand-written dictionaries; **two row fields that were true by
+construction**, so mark P4 read its own construction; a mark that searched the
+rows once per checkpoint; and a last-row lookup by comprehension. All five are
+cut or made real. **P4 is now a tiling check**: each view's seven blocks must
+chain from the first split to the last with no gap and no overlap.
+
+The module is 393 lines against 376, because the marks check can now fail. The
+take is re-taken and all four marks hold.
+
+**The llvq answer (Phase 220).** It said *counted from the Golay census* and
+stopped there. It now also says the counting is proved:
+`LeechShellCount.lean`'s `shellArr_correct` and `leech_shell_sizes`. The figure
+is unchanged and the pinned phrases are kept.
+
+**The frozen path was re-taken** (178 baseline cases): 178 present, the same
+status on all, 163 the same text. 15 texts moved, **14 declared and one not**:
+`report-capabilities` reads 36 probes where the baseline reads 33 (the vision
+probes of 9 December 2026, now declared), and `report-blueprint` read 25 of 39
+claims where the baseline reads 26.
+
+**The next friction reading is declared (Phase 224).**
+`FRICTION_FOUR_STUDY.md` §8 sets four marks (G1 to G4) for the contact score
+weighted by the basin, and names the control (the same reading with the weight
+at one). Its module is not written.
+
+**The friction reading is pinned to its corpus (Phase 224).** A take now stores
+the corpus digest it read; `tools friction-four` says `current` or `stale` and
+exits 1 when the corpus moved, and the figures of record live in
+`knowledge/_data/friction_four.json` only — the study stopped copying them,
+because a copied figure is wrong at the next edit. `compute()` no longer sets
+F4 and F5 (they are measured by `read()`), and the empty `report()` alias is
+gone.
+
+**Friction, the fourth pass (Phase 223).** `knowledge/friction_four.py` keeps
+the 64 held-out sentences whose own words have the smallest digests, counts the
+distinct prompts that take each first token (the basin), and discounts a token
+by its basin. F1, F3, F4 and F5 held on all three takes; **F2 missed on the
+first take** (a tie at 8 and 8) and met on the next two (10 against 7, then 11).
+The study records three takes because writing it moves the corpus, and names
+that as the next thing to fix. `tools friction-four [--json]`.
+
+**The three readings were re-taken (Phase 222)** after the sample and the
+timing moved: `sextet_atlas` holds all six marks in 3,399 milliseconds,
+`exact_compare` holds all five (100 of 100 sampled pairs agree, no budget), and
+`program_register` holds all six over 11,788 definitions in 599 files, 8,743
+names and 1,049 shared. The D9 xor inventory is whole, so all three inventories
+of `test_exactness` hold. `RGB_STUDY.yaml` did not parse (seven anchors
+indented under the wrong parent, one unquoted colon); it parses now, and its
+marks and test references are declared in `hand_fields` so the derivation
+keeps them.
+
+**The blueprint claim was then found and fixed (Phase 221).** The claim that
+moved is the ledger's first: the UBP bans floats, randomness and hashing across
+the six core sub-packages. Three modules of `reasoning/` had acquired a site it
+forbids — `exact_compare` imported `random`, `program_register` imported
+`hashlib`, `sextet_atlas` timed with `time.time()` against `10.0` — none of
+them declared. All three are fixed at the cause (the seeded exact stream, the
+one digest site, integer milliseconds), the core scans clean, the claim reads
+confirmed, and the answer text is the baseline's again. The frozen path was
+re-taken: 178 of 178 present, the same status on all, 164 the same text (163
+before), 14 moved and all 14 declared, **undeclared empty, B5 True**.
+
+*Last altered 12 December 2026 (Phases 219 and 220).*
+
+## U4: the pinned answer set, re-taken (12 December 2026)
+
+**The whole evaluation: 245 cases, 240 passed in one run.** The five failures
+were read one by one.
+
+* Four were **timeouts under load** — `report-measure`, `report-denotations`,
+  `report-relay`, `report-anonymous` — and each passes alone: 220.4 s, 149.1 s,
+  201.6 s, 177.4 s.
+* One was a **stale pin**: `report-capabilities` asked for 33 probes, and the
+  report has given 36 since three vision probes were ported on 9 December 2026
+  (commit `936953a4`). The pin now carries 36, with the cause in its note.
+* The **address pins hold**: `corpus` 5 of 5, `corpus-address` included.
+
+Every case passes. **R4 is amended, not met**: its literal clause asks for
+byte-identical pinned answers, and the address answer is the answer this line
+extends on purpose.
+
+*Last altered 12 December 2026 (Phase 218: U4 re-taken).*
+
+## One read perspective on the GLM's own sequence (12 December 2026)
+
+**R3 is taken and met** (studies/RGB_STUDY.md §17): the item's reversible
+perspective, on the corpus's own address stream — 6,316,267 elements, the rank
+of each word's address in reading order. Both views invert exactly, both split
+at the same seven positions, and the counts add.
+
+| view | hits of 5,528,387 | payload |
+|---|---|---|
+| `absolute_index` | 3,656,139 (66.1%) | 9,963,937 B |
+| `temporal_delta` | 3,051,178 (55.2%) | 11,173,859 B |
+
+**The delta view loses here, and that is the finding.** It holds 19,380
+distinct elements against the absolute view's 9,694: a delta between two
+different words scatters across the whole book, so the relation rule has less
+repetition to read. §16 measured the same view winning on real audio, where
+nearby samples are nearby values. A gain belongs to the representation.
+
+Stored take `reasoning/_data/read_perspective.json`; `tools read-perspective`
+prints it. Re-taken after Phase 219 simplified the module.
+
+*Last altered 12 December 2026 (Phase 217: R3 on the GLM's own sequence).*
+
+## One walk per reading, the own point, and the item's paths on real files (12 December 2026)
+
+**The answer costs one walk** (studies/RGB_STUDY.md §16): `read` is given the
+walk `locate` made, and a test counts the calls (exactly one for
+`corpus address of seven`).
+
+**The word's own point is settled.** A cutoff above zero leaves it out; a cutoff
+of zero puts it in, and the word is counted on the listed side too, so both
+sides count the same words. **8,658 of 19,471 words (44.5%) have a cutoff of
+zero** — nearly half the book shares its point with at least ten other words.
+
+**The census, re-taken** (book 9,691 addresses in 3,348 cells): `no_tie` 6,225 ·
+`shared_point` 10,781 · `shell` 920 · `cross_over` 1,545; V1 0 mismatches on 204
+words, V2 0 failures, V3 the types sum to 19,471. The counts moved from §14
+because the corpus is the tree's own documents.
+
+**The item's audio and puzzle paths ran on real files.** A real 48 kHz stereo
+PCM16 WAV (7,442,284 bytes) and the elf item's `puzzles.csv` (1,000 rows):
+step 42 exit 0 with 14 of 14 exact re-plays and 14 of 14 rejections, step 41
+exit 0 with both mappings inverting. On the audio the delta view recalls more
+(73,725 against 69,473 of 75,000 at 7/8) and costs less (746,944 against
+1,315,936 bytes). On the puzzles the perspective reads nothing: a row of about
+36 values leaves about four transitions per block.
+
+**A name that is not one file.** `submission.csv` is in the squares item and in
+the elf item; the puzzle table step 41 wants is `hiding_in_floats/elf/puzzles.csv`.
+
+*Last altered 12 December 2026 (Phase 216: one walk per reading, the own-point
+rule, and the audio and puzzle paths on real files).*
+
+
+## A spatially oriented read, and the ties measured (12 December 2026)
+
+**The read now says where the answer stands** (studies/RGB_STUDY.md §14): the
+place of the word's 24 coordinates against the middle, the bearing to the
+nearest word along named coordinates, and what the end of the list is. Stored
+take `reasoning/_data/spatial_read.json`; `tools spatial-read` prints it.
+
+**The ties, all 19,377 words, cell width 4:** `no_tie` 6,168 · `shared_point`
+10,703 · `shell` 927 · `cross_over` 1,579.
+
+* 81% of the tied ends are **one point with several names**, not two words
+  racing for the last place.
+* 63% of the distance ties are **cross-overs**: two points at the last
+  distance are farther from each other than from the word. Widest pair
+  37,632 squared.
+* The weaker state is mostly a **safe overstatement**: 1,194 of 10,860
+  `certified_complete` words (11%) hide a real tie, 734 of them a cross-over;
+  for the other 89% no unmeasured point ties at all.
+
+**Checks seen:** V1 0 mismatches on 200 words by full scan; V2 0 geometry
+failures; V3 the four types sum to 19,377; 13 new tests pass.
+
+## The whole address book, certified, and a narrower cell (12 December 2026)
+
+**All 19,375 words at cell widths 4, 2 and 1; 0 disagreements with the full
+scan at every width.** The book holds 9,658 addresses.
+
+| cell | tie-complete | complete | addresses measured | cells |
+|---|---|---|---|---|
+| 4 | 8,531 (44.0%) | 10,844 | 62,991,090 (33.7%) | 8,843,839 |
+| 2 | 10,494 (54.2%) | 8,881 | 60,950,356 (32.6%) | 9,122,199 |
+| 1 | 12,008 (62.0%) | 7,367 | 60,109,480 (32.1%) | 8,905,871 |
+
+**A narrower cell wins 3,477 words and costs nothing:** 4.6% fewer addresses
+measured, 0.7% more cells. It cannot win all: at width 1 the bound is the exact
+distance to a cell's nearest integer point, and the k-th distance is usually
+held by lattice points with no word.
+
+**Stored take:** `reasoning/_data/word_certificate.json`; `tools
+word-certificate` prints it and exits 0. Four parts, ~12 minutes in parallel.
+
+## The certificate on every address reading, and a bound that cuts (12 December 2026)
+
+**The fix.** §11's one-coordinate bound could not pass this book's cutoff, so
+the state was always exhaustive. `reasoning/certificate.py` now bounds on the
+eight widest coordinates, in cells four wide, and walks the cells by their
+bound.
+
+**It cuts.** `address of seven`: **464 of 9654** addresses measured (4.8%),
+`certified_tie_complete`. `nearest to C moved 8 by 1/2`: **5 of 142** carriers,
+`certified_tie_complete`. On 97 sampled words the certified list equals the
+full scan's, 0 disagreements; 56 `certified_complete`, 41
+`certified_tie_complete`; **33.0%** of the book measured on average.
+
+**Every reading.** The corpus address answer, the nearest list (a new *the
+ranking is complete* step and answer clause), and the evaluation's address
+cases — `corpus-address`, `nearest-address-moved`, `-point`, `-uncertified`,
+`-junction` — pass 1 of 1.
+
+**What it does not say.** `certified_complete` proves no unmeasured address is
+nearer, not that none ties. A narrower cell would prove more ties and cost a
+larger heap.
+
+## The certificate on the answer, and the tool cleaned (12 December 2026)
+
+**The clean-up.** `inconclusive` is gone — the walk always proves one of the
+other three states, so it could never occur — and the unused `current()` helper
+is gone. `tools rgb-space` now says when its take is older than the code, with
+both digests, and exits 1.
+
+**The carried certificate.** `address of seven` now ends: *"The nearest list is
+exact: all 9655 of the book's 9655 addresses were measured."*
+`word_address.nearest_certified` walks the book outward on its widest-spread
+coordinate and stops on a bound that cannot miss a nearer word.
+
+**What it cuts on this book: nothing.** The coordinates spread over about
+fourteen values, so the bound cannot pass the 6,640 fence before every address
+is measured — the state is `exact_exhaustive`. The answer gains a completeness
+statement and a count, not a faster search. The other two states are tested on
+hand-made books and have not occurred on the tree's.
+
+**Next.** The state on every address reading (R1), a stored take's byte cost
+(R2), one declared read perspective (R3).
+
+## The RGB space, used on the machine's own words (12 December 2026)
+
+**Why it fits.** The machine's Golay code is 4,096 masks, and a mask is exactly
+a 24-bit address. So the item's space can store and analyse objects the machine
+already holds, with no colour data and no item code.
+
+**What was built.** `reasoning/rgb_space.py` and `tools rgb-space`: an exact
+3-byte store with a digest, a bounded frontier with one of the item's four
+certificate states, and the two geometries read on the same words. 17 tests.
+
+**What came out.** All 16,777,216 addresses round-trip; 4,096 words are 12,288
+bytes and replay digest-equal. All 64 queries reproduce the exhaustive list
+with no mismatch, each `certified_tie_complete`. And the space tells the
+machine something: on **3,372 of 4,096 codewords** every RGB-nearest neighbour
+is at the code's least Hamming weight of 8, against **281 of 4,096** for a
+control of the same size with no code structure.
+
+**Not claimed.** The space is not the code's metric; the round says it carries
+part of the structure, not that it replaces the metric. The certificate is not
+on the answering path yet (R1), no stored take carries a byte cost (R2), and
+the corpus is not re-asked (U4 not taken).
+
+## The RGB study brought in, and what it gives (12 December 2026)
+
+**What arrived.** `source_material/ToDo/rgb_study`: an exact 256 × 256 × 256
+RGB working space — 27 scripts, 121 stored artifacts, a README and a
+whiteboard — copied from `main` byte for byte. `intake adopt` filed it, the
+triage names it a `code` item with its gain written down, and
+`studies/RGB_STUDY.md` is written: the item stands at *study drafted*.
+
+**Two things the GLM can take.** The candidate-frontier certificate — four
+states on a bounded top-K search, 28,726 queries reproduced the exhaustive
+list exactly — beside the GLM's nearest lists, which are exact but never say
+so. And the byte contract: a stored take can state its payload and model
+costs under a rule fixed before the count.
+
+**Two things it refuses, on its own numbers.** RGB distance is not a semantic
+metric (19 of 256 on audio against 95 of 256 for the native distance), and its
+storage path is not a codec (10 of 98 strict rows passed its own gate, all
+from one structured image). The rule is taken; the claims are not.
+
+**The gap.** The scripts need Pillow and data the item does not ship — a real
+image, real PCM16 audio, `puzzles.csv` — so no item test runs here. The four
+marks R1–R4 are declared in `RGB_STUDY.md` §3, and the next round can take R1
+on the GLM's own address table with no item data at all.
+
+## The corpus cases re-read, and the skip pinned (12 December 2026)
+
+**The cases, on the split tree.** `evaluation --only corpus --jobs 1` ran the
+five pinned corpus answers in 213 s: **5 of 5 pass** — 3 answered correctly, 2
+refused as expected, none unexpectedly refused, none wrong. Every declared pin
+holds.
+
+**What moved.** `corpus define golay code` is byte-identical to the baseline
+taken before the split. The other four differ in their figures — `define
+zyxwv` counts ten sentences in eight documents where it counted seven in six,
+the `address of seven` coordinates moved with the positional counts, one
+continuation runs a token further — and the two refusals carry the reading's
+name in front, which is the route, not the answer. The corpus grew; the split
+pins a record, not the corpus, so **P2 stays missed**.
+
+**The skip, pinned.** `tests/test_confidence_curve.py` gains
+`test_the_baseline_stays_out_of_the_counted_corpus`: `_frozen` is in
+`reader.SKIP_DIRECTORIES`, the baseline's folder is `_frozen`, and a walk of a
+temporary root never yields prose under `_frozen/`. 17 tests in the file pass.
+
+## The baseline moved out, the trace cut, and a grade that does not predict (12 December 2026)
+
+**The frozen path, repaired.** The baseline moved from `knowledge/_data/` to
+`_frozen/`, a directory the reader never enters, so the record no longer moves
+the answers it compares. The three-minute rebuild is cut: the comparison is
+eleven readings on the loaded corpus. The mark still misses — the study's own
+prose names the terms it asks about — and §8.3 says so.
+
+**The grade, declared first.** `DEFINITION_GRADE_STUDY` §§0–5 were committed
+before any answer was read: four parts of the answer's own description scored
+0 to 4, banded three ways, five marks. The measurement (stored,
+`knowledge/_data/definition_grade.json`) is **2 of 5**.
+
+**Why it misses.** The four parts fire on 5, 5, 18 and 1 of the 22 answered
+terms and never together, so no answer scored 3 or 4 and the top band is
+empty. The low band agrees 7 of 13 (53.8%) and the middle 4 of 9 (44.4%): the
+declared order inverts. Equal weighting mixes one strong sign with two weak
+ones.
+
+**What still separates.** The conjoined two-way grade of Phase 168, on the same
+twenty-two answers: strong 11 of 18 (61.1%), weak 0 of 4. The parts predict
+when they are conjoined, not when they are added — and the corpus-order control
+separates by 7.1 points, so it is not the order of the tree.
+
+**The next line.** A score that can reach its top band — a conjunction of
+strength, source and support of three — declared before it is measured, on a
+wider glossary; 22 answered terms cannot settle a rate.
+
+## The confidence modes answer, and the frozen path will not hold (12 December 2026)
+
+**The wiring.** The two modes Phase 168 declared now answer through the path
+the GLM takes. `continue_text` and `predict` take `plain`, `balanced` or
+`sure`; the declared modes apply the guard of §2 from one definition
+(`confidence_curve.MODE_GUARDS`), every answer and every refusal carries a
+label naming the mode and the guard, and `corpus-ask --mode` reaches them.
+Plain is byte-identical, so the pinned answers do not move.
+
+**What the path does.** On 29,193 held-out positions (one in twenty-five of
+the fold, the stride fixed before the run) balanced answers 12,473 at 32.3%
+precision and sure 2,235 at 58.5%, plain 86.1% at 20.2%; all 29,193 positions
+carry a label under either declared mode. The position table of §2 finds the
+same precision and coverage to the position, so the wiring adds the label and
+the refusal and changes no rule.
+
+**The miss.** The frozen path keeps 11 of 11 statuses and 4 of 11 texts. The
+moves are counts, not readings: the round writes its own prose and records into
+the corpus the answers count. With the two machine records left out, 6 of 11.
+This is the finding to carry: **a frozen path cannot be held still across a
+round that writes words about the questions it asks** — the repair is a corpus
+frozen by digest, named in §8.4.
+
+**The marks.** 5 of 6 (P2 kept as a miss). The take also re-reads §4's marks on
+this tree at 7 of 8, C3 met, C1 still missed.
+
+**The next line.** The one §7.4 still names: a definition grade that predicts
+agreement rather than describing the answer.
+
+## The 60 answers checked by text, and the English refusal shown (12 December 2026)
+
+**The independent check.** The register's 60 answers are read again from the
+files as words — no `ast`, no entry, no import graph. The span line holds 60 of
+60, the import a shared answer rests on is in the calling file's text 30 of 30,
+and the file count is exact for 28 of the 30 unique names; the two extra hits
+are a definition nested in a function body (`colour_induction.py`, `fit`) and a
+definition inside a string constant (`stepwise_script.py`, `top_of`), which are
+not entries of the register's scope.
+
+**The English refusal.** `router._phrased_tool` keeps a `tool source` refusal,
+and only that tool's: `which file defines Interval` now shows
+`source: refused -- 'Interval' is ambiguous: it is written in ...` with every
+file named, while a unique name in English still answers.
+
+**The tests.** `test_program_register.py` now holds 12 tests; the study's §4
+records the text check and §7 the narrowed rule.
+
+**The Lean obligation.** The roadmap's record carries `lean_not_owed` for P6
+against `PROGRAM_REGISTER_STUDY` (12 December 2026): the source index states no
+finite claim for the build. `intake lean-defer` was refused — the record names
+no Lean file — so the next gate, Lean written, now reads `ready` rather than
+open. `intake check`: 63 records, 0 error(s), 30 note(s).
+
+**The advance.** The record moved `tested -> Lean written -> Lean verified ->
+measured` on 12 December 2026. The advance re-took its six named tests — 12, 34,
+23, 24, 25 and 19 passed — and `lean_check` passed; the stale-test note is gone.
+The acceptance quotes `PROGRAM_REGISTER_STUDY`'s own criterion and result (30 of
+30 unique, 30 of 30 shared, 0 wrong, 20 of 20 refusals, 6 of 6 marks) and its six
+marks. The record is not absorbed: absorption needs an item-level
+`absorbed_into`, which is P7's modules, and P7 waits on the owner. `intake
+check`: 63 records, 0 error(s), 27 note(s) — the stale-test note and the two
+record notes (`glm_gain`, `disposition`) are gone.
+
+## The source index: where a name is written (11 December 2026)
+
+**The package.** The roadmap's P6, the program-text register. P5 gave it a
+source to check against, so the round builds the register and measures it.
+`PROGRAM_REGISTER_STUDY` declares six marks before the code exists.
+
+**The register.** `reasoning/program_register` holds 11,683 definitions in 593
+files: module, qualified name, kind, signature, first docstring line, absolute
+imports, and the source span, with each file's digest. The file is the
+authority: the span is re-read before a claim.
+
+**The reading.** 30 of 30 unique names answered with the file that writes
+them, 30 of 30 shared names resolved through the calling module's imports, 0
+wrong; the whole-word lexical baseline answers none of the 30 shared names
+with a single file. 20 of 20 altered spans refused as disagreements. Six of
+six marks; 8 tests in `test_program_register.py`.
+
+**On the answering path.** `tool source`, with six English openings ("which
+file defines X", "where is X written"). An ambiguous name is refused by
+naming the files.
+
+**The intake.** The roadmap record moves from `study_drafted` to `tested`, and
+its P5 part is absorbed.
+
+## The census names the shortfall, and bromine is the published point (11 December 2026)
+
+## The census names the shortfall, and bromine is the published point (11 December 2026)
+
+**The census line.** `tool world`'s one-line report now counts the weights that
+rest on the register's own precision rather than on the table's uncertainty:
+"7 of the 20 supported weights are equal only at the register's own stated
+precision (Li, O, Al, Fe, Co, Cu, Br)". A test pins the line and the names.
+
+**The bromine row.** `reasoning.intervals.IUPAC_WEIGHTS` now reads CIAAW's
+`79.904(3)` as a point, not the interval `[79.901, 79.907]` it was typed as.
+The interval is the same, so the external report's classes do not move.
+
+**X6 re-taken.** `SUBSTRATE_NATIVE_COGNITION_STUDY` §3.6 reads 15 point
+differences, not 14: a point row has a central value to differ from. Its other
+figures and the planner's interval answers do not change. 19 tests in
+`test_external_truth.py`.
+
+## P5 read again, and asked for in English (11 December 2026)
+
+**The review found three things.** `report()` added the 88 unvisited register
+weights into the fourth class, so one count mixed 41 records with 88 values
+never compared — the classes now count records only, the 88 are counted apart
+and named, and two parts the report never used (`records_by_class`, a
+constant `written: false`) are cut. Seven supported weights are equal only at
+the register's own precision (Cu 63.55 against 63.546(3)) and are now named in
+`precision_only`. And the tree's bromine row is typed as an interval where
+CIAAW gives `79.904(3)`: the same digits, a different kind, so Br's
+"disputed" class is the transcription's, not the world's — recorded, not
+changed, because that table is another study's input.
+
+**The cited values hold.** All seven SI constants are the BIPM's exact values;
+all 30 chemistry rows are CIAAW's 2021 digits, checked against the publisher
+today.
+
+**It is now on the answering path.** `tool world` with six English shapes,
+kept only when the tool answers, so no refusal is replaced by another:
+`the discrepancy report`; `is iron externally supported`; `which register
+values are externally unvalidated`. 17 tests, six over this path, five marks
+unmoved.
+
+## P5, the world's table beside the machine's (11 December 2026)
+
+The roadmap's next open package is P5, external-ground-truth validation. Its
+words: records with a source, a read date, a unit and an exactness status,
+compared with the machine's own values, and a discrepancy report that never
+overwrites the exact register.
+
+**Declared before the module existed** (`EXTERNAL_TRUTH_STUDY.md` §2): five
+marks over 41 records — every record complete, the seven SI defining constants
+right on value and dimension, all 30 standard atomic weights classified with an
+out-of-interval digit named, the four physics identities on their SI derived
+unit, and the report writing nothing, stated as a sha256 match.
+
+**Measured.** All five held: 41 of 41 complete, 7 of 7 constants, 30 of 30
+weights (20 supported, 10 source-dependent, 0 inconsistent), 4 of 4
+identities, 4 of 4 files unchanged. 88 register weights have no record and are
+named as the fourth class. 11 tests pass.
+
+**The control's check, tightened first.** `2500 metres` no longer counts as
+the key's `2500 m`, so the I3 control's exact count falls to 0 of 30 and the
+planner's help rises to 6 solvable tasks against 0. The planner's marks do not
+move.
+
+P6 and P7 stay open: P6 a sandbox by the item's own instruction, P7 waiting on
+provenance.
+
+## The control the roadmap item was waiting for (11 December 2026)
+
+`GENERALIZATION_LAYER_STUDY` declared I3 against a control before any planner
+existed: the thirty frozen questions asked of the GLM without the derivation
+planner. The reading was open, so the item's help figure was unmeasured.
+
+**Declared before the run.** The control answers each question through
+`runtime.router.ask_routed` and never calls the planner. The reading is a
+count of tasks: how many of the 30 are answered, how many of the 6 solvable
+are exact, how many confident wrong answers there are, and how many of the 24
+controls are refused at their own first precondition.
+
+**Measured.** 2 of 30 answered, 28 refused, 0 exact. S3 gives the key's number
+(`2500 metres`, by the SI prefix definitions) with the unit spelled out in
+words; S1 `6 km/h` where the key says `6 m/s` — 1 confident wrong answer. All 24 controls refused, none at its own first precondition:
+the words are "names no carrier in any enabled domain" and "was not
+recognised as any of". The planner's marks are unchanged at 6 of 6, 0 wrong,
+24 of 24, so the help is 6 solvable tasks exact, 24 typed refusals and one
+fewer confident wrong answer. I3 is met.
+
+**The check, tightened.** The first count treated the key's text as a
+substring, and `2500 m` sits inside `2500 metres`. It now needs a word edge on
+each side, so S3 is not exact and the control's exact count is 0 of 30.
+
+**A correction about the data, recorded.** §4 of the study expected the
+control to answer none of the six solvable tasks. It answers two. The words
+stand and the correction sits beside them.
+
+The reading, task by task, is `studies/GENERALIZATION_LAYER_STUDY.md` §8.
+
+## A derivation the caller declares, declared before measuring (11 December 2026)
+
+The derivation planner's thirty tasks are its answer key, and until now they
+were also its reach: a question outside them was refused as naming no
+operation. The method is the four checks in their declared order, and a
+declaration the caller writes runs them over the caller's own premises --
+`name=value unit` items separated by `;`, then the question after the last
+` at `, reached as `tool plan declared <...>` and as `derive <premises> at
+<question>`.
+
+| mark | what it claims |
+|---|---|
+| **K4** | The six solvable tasks, re-declared from their own premises as text, answer with the key's own text. |
+| **K5** | The twenty-four controls, re-declared the same way, are refused at their own first precondition with the witness the task names. |
+| **K6** | The answer follows the caller's premises: four perturbations answer the recomputed value, and five malformed declarations are refused by name. |
+
+**Measured.** K4 holds at 6 of 6, K5 at 24 of 24, K6 at 4 of 4 perturbations
+and 5 of 5 malformed declarations; the key's own marks stay 3 of 3. One
+correction was made while measuring, and it is a correction about the data: a
+declaration may write a formula or an element as itself (the key's own units
+`formula` and `element`), so the parser reads those two units before it asks
+for a rational. The first run refused all nine declarations that carried one.
+
+## The packing method, declared before measuring (11 December 2026)
+
+The owner said the squares item is a 2D packing system squeezed as far as it
+goes, that its table is not what matters, and that the question is what its
+method can bring the GLM — "information packing?". The method, read from the
+item's own definition (`128-EXACT-SYSTEM-DEFINITION.md` §0–§1): a placement is a
+set of unit squares with exact centres and spinors; legality is containment
+(two interval tests per square) and separation (a four-way separating-axis test
+per pair); every comparison is a sign test, so a placement carries a
+certificate — a verdict, the worst pair's best-axis slack (the `clearance`), the
+pairs at exactly zero slack (contacts) and the pairs below zero (violations).
+
+Three of the item's own measured laws are taken with it: density needs a second
+word (every beat carries a tilt, no tie does); the clearance is part of the
+quoted figure and its price can be summed exactly; and a pose outside the word
+set is refused, not rounded.
+
+| mark | what it claims |
+|---|---|
+| **P1** | A declared two-square arrangement is certified exactly: inside the box of side `1 + sqrt 2`, every pair apart, one exact contact, and the density `6 - 4*sqrt 2`. |
+| **P2** | On the supplied table read by the tree's own reader, every row that beats the grid carries at least one tilted cell and no row that ties carries one. |
+| **P3** | The clearance has a price and the tilt has a gain, both summed as rational intervals at 64 bits: the ties' excess lies between 0 and 10^-7, and the beats' gain reads 6.729185574 at nine decimals, the item's own figure. |
+| **P4** | An angle that is not a word is refused by the cause `not-a-word`, and an overlapping arrangement is refused by the cause `overlap` — neither is reported as a fit. |
+| **P5** | No float on the path: no float literal and no `float()` call in the module. |
+
+**A correction, recorded before the run.** The first wording of P3 asked the
+beats' interval to *contain* the item's 6.7291855743 at ten decimals. That was
+wrong about the data: a rounded decimal can sit just below an interval that
+holds the exact sum, and it did. The mark now asks the interval's own
+nine-decimal reading to equal the item's 6.729185574, which is the statement the
+measurement can support; the first wording and its failure are recorded in
+§4 of `PACKING_METHOD_STUDY.md`.
+
+The marks are fixed here and are not moved after the run. A failed mark stays
+and is reported.
+
+## The bracket track and the declared placement, declared before measuring (11 December 2026)
+
+The owner asked for two things: `tool place` must accept a placement the caller
+declares (centres, words, a side), and the item's bracket track must decide the
+555 rotated rows instead of refusing them. Four marks, fixed here.
+
+| mark | what it claims |
+|---|---|
+| **B1** | A placement the caller declares is certified from its text: `x y word` items, then `at side`, with `axis`, `45` and `t=p/q` as words. |
+| **B2** | Every rotated row is decided by the bracket at the declared depth: no row stays ambiguous. |
+| **B3** | No rotated row overlaps. |
+| **B4** | The bracket's clearance is a rational interval, and the gap between the pose and the stored side is measured. |
+
+The bracket depth is 40 bits (2^-40 ≈ 9e-13), a thousand times below the
+item's own 1e-9 hairline. A row the bracket cannot decide is counted
+`ambiguous` and reported, never guessed.
+
+### Measured (11 December 2026)
+
+| what | measured |
+|---|---|
+| B1, the declared pair | inside, 1 pair, clearance 1.3×10⁻¹¹; the overlap control refused with one violation and clearance −0.9 |
+| B2, the rotated rows | 555 of 555 `ok`, 0 `ambiguous` |
+| B3, the overlaps | 0 over 100,834,333 pairs |
+| B4, the intervals | the tightest pair gap is `[1.81×10⁻¹³, 3.36×10⁻¹²]`; the side gap runs from −0.010489 to +15.970 |
+
+All four hold. The census took 1,817 s in four parallel processes. The side gap
+is not one convention: row 5 stores the pose's own extent to 3.69×10⁻¹⁰, row
+994 stores twice the pose's extent, and rows 700, 993 and 912 store a side
+below their pose's extent (by 0.0105, 0.0046 and 0.0024). The bracket reports
+the gap; which side is a row's own is the item's question.
+
+**Deciding figure.** 555 of 555 rotated rows decided with 0 overlaps and 0
+undecided; the tightest gap `[1.81×10⁻¹³, 3.36×10⁻¹²]`; the declared pair at
+clearance 1.3×10⁻¹¹; 21 tests; 1,817 s.
+
+## The pirg_lattice item, declared before measuring (11 December 2026)
+
+The owner asked for the item to be brought in, tested, and read for what it
+gives the GLM. Four marks, fixed here.
+
+| mark | what it claims |
+|---|---|
+| **G1** | The item's own application test passes in place: 26 of 26 groups. |
+| **G2** | Its `decide` agrees with the exact comparison on a battery down to margins of 2^-60, and its witness satisfies `bc − ad = ±1`. |
+| **G3** | At a coarse cap it returns `inconclusive` where the exact comparison still decides — the one capability the tree lacks. |
+| **G4** | The Farey witness is the tree's own condition (`rational_approx.farey_certificate`), so the witness is not new; the gain is the cap and the modular reconstruction. |
+
+## The packing method, measured (11 December 2026)
+
+`reasoning/placement.py` holds the certificate: `Surd` (`a + b√2`) for the 45°
+word, `certify(items, side)` for a declared arrangement, and `table_law()` for
+the three laws read from the supplied table. Five of five marks hold.
+
+| what | measured |
+|---|---|
+| the declared pair | inside a box of side `1+√2`, 1 pair apart, clearance 0, 1 contact, 0 violations, density `6−4·√2` = 0.343145750 |
+| the alphabet law | 555 beats, every one tilted; 445 ties, none tilted; 555 tilted rows, 176,654 tilted cells |
+| the clearance's price | 0.000000053231178 of score over the 445 ties |
+| the tilts' gain | 6.729185574349, nine-decimal reading 6.729185574 |
+| the word boundary | 30° refused `not-a-word`; an overlap refused `overlap` |
+
+The item's own documents record an earlier run of the same table (554 beats,
+446 ties, 5.3378504×10⁻⁸), and the study states both counts rather than quoting
+one as the other. The P3 correction is recorded above and in §2 of the study:
+the first wording asked an interval to contain a rounded decimal, and a decimal
+just below the exact sum is not inside it.
+
+`tool place`, `tool place pair` and `tool place row 5` are the answering path,
+with the routes `the packing method`, `place the pair` and `packing density of
+row 5`. 13 tests pass in `tests/test_placement.py`, and the report takes
+4,545 ms.
+
+**Deciding figure.** 5 of 5 marks; 555 beats all tilted and 445 ties none; the
+tie price 5.3231178×10⁻⁸ and the tilt gain 6.729185574; the pair at clearance 0
+and density 0.343145750; 13 tests; 4,545 ms.
+
+## The elf method, declared before measuring (11 December 2026)
+
+The owner said the elf item's value is the **method**, not its score table: a
+computational instruction system squeezed as far as it goes. The method is a
+small exact machine -- seeds, four exact moves (sum, difference, product, exact
+quotient), a value limit, a goal and a cost in instructions -- where every step
+is either exact or refused by name, and the number of instructions is the
+price of the derivation.
+
+This round carries that method onto the GLM as a costed derivation: from a
+declared given (`SEEDS = (1, 2, 3)`) the machine writes the shortest program it
+can find for a target, replays it on the item's own interpreter, and states its
+instruction cost -- or refuses by name when the declared budget (6), the
+declared layer cap (40,000 states) or the value limit stops the search. The
+first targets are the GLM's own landmark counts, so the gain is a cost on the
+tree's own numbers rather than the item's table.
+
+| mark | what it claims |
+|---|---|
+| **R1** | Every priced landmark's written program replays under the elf rule: every value inside the limit, the target reached, inside the 48 registers. |
+| **R2** | No priced landmark has a shorter program: the same search one instruction shorter finds none, because the search rules out every shorter length first. |
+| **R3** | The two landmarks past the declared layer cap are refused with the cause `undecided_within_budget` and the cap named -- never given a guessed length. |
+| **R4** | The cost is relative to the given: 24 priced from 1, 2, 3 and from 2, 3, 4 gives two different counts, and both replay. |
+| **R5** | No float on the path: no float literal and no `float()` call in the module. |
+
+The marks are fixed here and are not moved after the run. A failed mark stays
+and is reported.
+
+## The elf method, measured (11 December 2026)
+
+`reasoning/reach_program.py` writes the derivation instead of reading it: from
+`SEEDS = (1, 2, 3)` it searches by instruction count and replays the program it
+writes on `elf_program.check_program`. Five of five marks hold.
+
+| landmark | cost | program |
+|---|---|---|
+| 24, the Leech dimension | 3 | `1+3=4; 2*3=6; 4*6=24` |
+| 48, the ternary Golay length | 3 | `1+3=4; 3*4=12; 4*12=48` |
+| 240, the E8 roots | 4 | `1+3=4; 4*4=16; 16-1=15; 15*16=240` |
+| 759, the octads | 5 | `1+3=4; 4*4=16; 16*16=256; 256-3=253; 3*253=759` |
+| 4096, the Golay words | 4 | `1+3=4; 2*4=8; 8*8=64; 64*64=4096` |
+| 196560, the Leech kissing number | refused | `undecided_within_budget` at the layer cap |
+| 196883, the Monster's degree | refused | `undecided_within_budget` at the layer cap |
+
+24 costs 3 from `1, 2, 3` and 2 from `2, 3, 4`, so the cost is relative to the
+given. `tool reach` is the census, `tool reach 24` one target, `tool reach 24
+from 2 3 4` the control, and the sentence routes `price the landmarks` and
+`reach 4096` reach the planner's `reach` frame. 17 tests pass in
+`tests/test_reach_program.py`, and the whole report takes 854 ms. The two
+refusals are the edge of the method on this machine: the layer at depth 5 grows
+past 40,000 states near 2×10^5, and the lane stops by name instead of spending
+a minute on one answer.
+
+**Deciding figure.** 5 of 5 marks; 24 in 3, 48 in 3, 240 in 4, 759 in 5 and
+4096 in 4 exact instructions; 2 refusals by name; 17 tests; 854 ms.
+
+## The two supplied items, declared before measuring (11 December 2026)
+
+The owner said two items are ready for testing and use: `squares_in_squares`
+and `hiding_in_floats/elf`. Both are in `source_material/ToDo/` and both have
+an intake record, so this round moves each to *tested* and puts its gain on the
+answering path. `squares_in_squares` was *elsewhere* by the owner's instruction
+of 10 December 2026; the owner's word today reverses that, and the record says
+so. The documents check stays locked.
+
+**The elf marks, declared before the run.** `elf` supplies 1,000 calculator
+puzzles and 1,000 programs, and its report claims 1,000 valid at 196,967
+instructions. The gain is an exact interpreter on the answering path, so the
+machine can read a program and say what it computes and whether it is valid.
+
+| mark | what it claims |
+|---|---|
+| **E1** | All 1,000 supplied programs are read and decided: 0 rows dropped, 0 crashes. |
+| **E2** | Every declared-valid program reaches every target on its puzzle, inside the value limit, with no division that is not exact and inside the register count the puzzle names. |
+| **E3** | The instruction total the interpreter counts equals the item's own 196,967, and the valid count equals its 1,000. |
+| **E4** | Three controls behave: a program with a target removed is refused by name, a program one instruction past the cap is refused by name, and a division that is not exact is refused by name. |
+| **E5** | No float on the path: no float literal and no `float()` call in the module. |
+
+**The squares marks, declared before the run.** `squares_in_squares` supplies its
+table (1,000 rows, `L` as a 39-place decimal string), a 500,500-row submission
+and its own float score. The gain is an exact read of the table and a score
+stated as a rational interval: a row's order against the grid is decided by an
+integer comparison (`L^2` against `n`), never by a float.
+
+| mark | what it claims |
+|---|---|
+| **S1** | All 1,000 rows of the supplied table are read, and the 500,500 submission rows are grouped into 1,000 puzzles of `n` squares each, with 0 rows dropped. |
+| **S2** | Every row whose squares all sit at angle 0 is verified exactly -- the container fit and every pairwise non-overlap decided in `Fraction` -- and every other row is refused by name with its count. |
+| **S3** | The exact score is stated as a rational interval at a declared depth, and the interval contains the table's own `score_true` (22.217428576459...), with the bound printed beside it. |
+| **S4** | Each row's order against the grid is decided by `L^2` against `n` in integers, the count of rows that beat the grid is printed, and it agrees with a second integer path. |
+| **S5** | No float on the path: no float literal and no `float()` call in the module. |
+
+The marks are fixed here and are not moved after the run. A failed mark stays
+and is reported.
+
+## The two items, tested and used — the result (11 December 2026)
+
+Both items went to *tested* and both put a gain on the answering path. The
+marks stay as they were declared above; the two corrections made while
+measuring are recorded in the study, not folded into the marks.
+
+**The elf.** `reasoning/elf_program.py` is the tree's own integer interpreter.
+It decides all 1,000 supplied programs: every target reached, inside the value
+limit, every division exact, inside the 48 registers. The item's own checker is
+not in the tree (its scripts point at `/home/z/my-project`), so this reading is
+the tree's reading of the rule, taken from the item's `study4_elf_puzzles_opt.py`
+and cross-checked against `dump_program.py`. The count is 196,967 instructions,
+which is the item's own figure, so the two agree. The item's declared file
+`1_submission.csv` is the 196,967 one; `submission.csv` is a second valid set at
+185,797 instructions, 11,170 shorter, which the item's report does not name.
+All five marks hold.
+
+**The squares.** `reasoning/square_table.py` reads the table exactly and keeps
+`L` a 39-place decimal and every coordinate a `Fraction`. 445 angle-0 rows are
+verified with 0 overlaps and 65,832,167 pairs decided; 555 rows are refused as
+rotated, because a rational angle's cosine is transcendental; 555 rows beat the
+grid, decided in integers. The score at 128 bits is a rational interval, and a
+run at 256 bits nests inside it. Four of five marks hold. **S3 fails and stays
+failing:** the interval does not contain the table's own `score_true` of
+22.217428576459..., and the documents' 22.208484418 is 2.2567522895e-8 above
+the table. The item has three readings of its own score and they disagree;
+settling which is the item's own is its owner's.
+
+**Two declarations were wrong about the data and are corrected in the study.**
+S2 said the fit is decided exactly; the item keeps a `1e-9` clearance, and
+judged with no margin all 445 rows fail by exactly `1/10**9`, so the fit is
+judged inside the item's own clearance and the excess is printed. S4 said `L^2`
+against `n`, which is the area bound a packing can never beat (0 rows pass it);
+the grid test is `L^2` against `grid_side(n)^2`, which gives 555 and matches the
+documents' own "555/1000 rows beat grid".
+
+**One record repair.** The 7 December triage had filed thirteen reading notes
+under the squares record's `tests:`; the ledger tried to run them, wrote thirteen
+errors, and the gate for *tested* refused. They moved to `readings:`, which is
+what they are, and the repair is written in the record's `last_action`.
+
+**Deciding figure.** 5 of 5 elf marks and 4 of 5 square marks hold; 1,000 of
+1,000 elf programs at 196,967 instructions; 1,000 table rows with 445 verified
+and 555 refused as rotated; 555 beating the grid; the score in
+[22.2084843954324771046923660249729295109090,
+22.2084843954324771046923660249729295112626] at 128 bits; 40 tests; and the
+documents check still locked.
+
 ## Tier 0 — the coarse read
 
 **Question.** If this session stopped now, what would the next one need to
 know to carry the round on?
 
 **Verdict.** The documents check is locked by the owner, so no pass of it is
-claimed here. The roadmap's P4 is built: `tool dialogue` keeps a typed state
-per turn and replays 30 declared dialogues, and it holds all five declared
-marks -- 6 of 6 distractor dialogues binding the row that answers, 6 of 6 tie
-dialogues answered as a column, 6 of 6 scale dialogues (3 refused with both
-scales named, 3 summed exactly), 6 of 6 ambiguous references turned into an
-ask naming the candidates, and 6 of 6 follow-ups after a refusal carrying that
-refusal's reason. No refusal is silent and no antecedent is wrong.
+claimed here. The roadmap's P2 now stands in all three of its pieces, and the
+last one is the dashboard the item asked for: `tool dashboard` reports the
+safety of an answer apart from its coverage over seven scored sets, and both
+apart from a right value in the wrong form. It holds all seven of its declared
+marks -- 234 cases, 164 answered, 60 refused with their witness, 8 refused
+where an answer was owed, 0 silent refusals, 1 confident wrong answer, 1 form
+miss, safe coverage 112/117. The first run counted 2 confident wrong answers and
+held 4 of 6 marks; reading it back showed that `lcm of 0 and 5`, answered with a
+bare `0`, is a right value in the wrong form and not a false one, so it is now
+counted on its own and D7 pins it apart. The false answer, `compositions
+c-weight-iron`, is still named.
 
-**Deciding figure.** 30 dialogues, 5 of 5 marks, 0 confident wrong
-antecedents, 0 silent refusals, 0 of 18 new cases as declared by the layer
-before the round, 0 of 12 old ones moved, and 23 tests.
+**Deciding figure.** 234 cases in seven sets, 164 answered, 60 refused with
+their witness, 8 refused where an answer was owed, 0 silent refusals, 1
+confident wrong answer, 1 right value in the wrong form, safe coverage 112/117,
+7 of 7 marks, 25 tests, and 27.5 seconds to ask every question once.
 
 **Recomputed by.** `glm_universal.reasoning.exact_bound.bound_report`
+
+**Verdict (the school forty, wired).** The owner read the first round back and
+was right: 39 refusals were missing *wiring*, not capability. Fourteen school
+forms now stand in `reasoning/school_forms` and the typed planner's `school`
+frame reads them, so `GLM.py -q "what is 25% of 160"` answers on the ordinary
+path. `tool school` asks all forty twice — as supplied and as the machine reads
+them — and holds 10 of 10 marks: 15 answered as supplied, 16 as read, 0
+confidently wrong in either pass. The reading pass found two wrong answers the
+supplied pass hid (a permutation counted from the word `the`; a sine written
+`0.6` where the key says `3/5`); both are fixed at the cause. Left: 4 register
+facts, 7 operations and 14 walls.
+
+**Verdict (the second review).** The owner found two more faults in the wiring
+round, and both were faults of the same kind. A speed and a force were computed
+twice — once in the school forms, once in the derivation planner — and are now
+declared once in `reasoning/physics_laws`, read by both. And a form used to
+answer with a word of the question left unread; it now answers only when it
+consumes the whole question, and a leftover word refuses the question and is
+named. The counts did not move: 15 answered as supplied, 16 as read, 0 wrong,
+10 of 10 marks.
+
+**Verdict (the four register facts).** The four facts the forty asked for are
+supplied through intake as `school_facts`, and the supply was read before it was
+written: water's formula is already the molecule register's row and force's unit
+is already the semantic lexicon's `measured_in` relation, so those two are read
+and not copied.  The other two -- pure water's pH at 25 degrees Celsius, and the
+proton as the particle that sets an atomic number -- are declared rows.  Of the
+forty, 19 answer as supplied and 20 as read, 0 wrong, and the four cases are the
+only ones that move.  The seven operations and the fourteen walls stay named.
+
+**Deciding figure.** 40 cases, 19 answered as supplied and 20 as read, 0 wrong
+in either pass, 7 operations and 14 walls left, 0 fact away, 10 of 10 marks, 79
+tests, and 23 seconds to ask all forty twice.
+
+**Recomputed by.** `glm_universal.evaluation.school_forty.school_report`
+
+**Two red gates that are not this round's.** `tests/test_exactness.py` and
+`test_project_directives.py`'s D7 fail on two float sites in
+`reasoning/sextet_atlas.py` (lines 355 and 363), left by the sextet round; the
+fix is two exact constructions and the inventories re-taken. And the inline
+`test files` figure says 287 in `ITERATE.md`, `DIGEST.md` and the two READMEs
+while the tree holds 298: the corpus gate that rewrites it is locked, so
+`corpus --write` on release is what moves it. `FIGURES.md` was regenerated with
+`figures --write` and now reads 298.
 
 **Verdict (the compare round).** An order question is answered exactly as `tool compare` and holds
 all five declared marks: 4 of 4 witness pairs where a binary64 answers equal
@@ -47,6 +3515,77 @@ module, so the two cannot drift apart.
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict
 and the figure above are grounded in the body below, and
 `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+## The roadmap round — round 4, P2's dashboard: safety and coverage apart
+
+The item's P2 ends with one sentence the tree had not built: *a dashboard that
+reports the two apart*. Two rounds gave it the sets; this one gives it the
+view. `tool dashboard` asks every declared question once, through the router a
+user reaches, and scores each by **its own set's rule**: the held-out family by
+`heldout.score_answer`, the adversarial set by `adversarial_guard.outcome_of`.
+Nothing is scored a second way, and the module declares no label of its own.
+
+Five verdicts and one silence: answered, refused right, gap (a question with an
+answer refused), silent (a refusal naming no witness), wrong, and form miss (a
+right value written in another form). Safe coverage counts the first two only,
+as an exact `Fraction` printed `n/m`, with the wrong count and the form-miss
+count beside it, each in its own column and neither folded in. The rows are
+ordered by confident wrong first and coverage second, so a set that answers
+more can never be printed above a set that answers wrongly.
+
+Four of six marks held on the first run. Reading it back found that the two
+counted failures were not one fact: `compositions c-weight-iron` is a register
+reading that disagrees with the world, and `stress s-lcm-zero` -- *what is the
+lcm of 0 and 5?* answered with a bare `0` where the label is `= 0` -- is a
+right value in the wrong form. The value is the usual convention; what the
+answer lacks is the relation. The guard stays, because it is what stops `10`
+passing as `0`, the case is not coverage, and it is now counted apart as a form
+miss: declared in `FORM_MISSES`, never inferred from the text, and checked
+against the answer, so a false value keeps its verdict.
+
+All seven marks now hold, D7 among them -- declared before the second run, and
+it pins the separation: `stress` reports exactly one form miss, `s-lcm-zero`,
+and no confident wrong answer. Safe coverage is unchanged at 112/117; a form
+miss is neither coverage nor a false value.
+
+Two declarations were wrong about the data and both are recorded, not dropped:
+the stress set holds 47 cases, not the 48 declared (the planner study's 197
+questions are 20 + 20 + 60 + 30 + 20 + 47), corrected before the full run; and
+D5's wording, which presumed only one set would hold a wrong answer, was
+restated as the order rule the dashboard actually keeps.
+
+25 tests pass in 20.8 seconds. `tool dashboard compositions` answers one set in
+14 seconds, and the whole table takes 27.5 seconds.
+
+## The roadmap round — round 3, the adversarial half of P2
+
+The roadmap's P2 was taken in two halves. The held-out half was done earlier
+(`SEMANTIC_PLAN_STUDY`: 86 correct, 22 correct refusals, 1 wrong of 110). The
+adversarial half is the other question: not whether the machine answers more,
+but whether it still refuses when the question sits close to one it answers.
+
+`tool adversarial` now runs 37 declared cases through the router: six each of
+mistyped or ambiguous names, cross-table comparisons, holes, questions with no
+row, and facts the registers do not hold -- 30 that must be refused -- beside
+seven controls that must be answered. Each carries the outcome the registers
+make right, declared before the runner existed, and each refusal must name its
+witness.
+
+All six marks held: 0 confident wrong answers, 30 of 30 refusals named their
+witness, and all seven controls answered with their declared text. Safe
+coverage 37 of 37 is reported beside the wrong count, never as one score. The
+figure that matters first is answers confidently wrong, and that is 0: a
+refusal a reader can act on costs less than a wrong answer.
+
+Two things were found and both are recorded. `what is the melting point of
+iron` was declared an unheld fact and was answered -- the element table holds
+`melting_point_K = 1811` -- so my label was wrong about the data, the case
+moved to the controls, and the fact family took `the toxicity of iron` to stay
+at six. And `order charge of carbon and carbonate ion` was declared to name
+`carbon` and names `charge`, the field at fault; that witness was corrected.
+No code changed for either: the guard is the same code that found them.
+
+24 tests pass.
 
 ## The roadmap round — round 2, P4: typed multi-turn state
 
@@ -120,22 +3659,19 @@ through the typed planner, against 2, 1 and 17 through the grammar.
 What is left is planned in three rounds, and the full view is in the artifact
 "GLM roadmap — reviewed, 10 December 2026".
 
-### Round 3 — the adversarial half of P2 (`GLM_IMPROVEMENT_ROADMAP`)
+### After round 3 — what is left on the roadmap (`GLM_IMPROVEMENT_ROADMAP`)
 
-Where the next session starts, rounds 1 and 2 being done and committed. P3 and
-P4 are absorbed; P2's held-out half is done (`SEMANTIC_PLAN_STUDY`) and its
-adversarial half is left. Its bar is the roadmap's own for the adversarial set:
-ambiguous names, cross-scale comparisons, missing fields, misleading near
-matches, underdetermined equations and questions whose answer the registers do
-not hold -- judged on zero confident wrong answers first and coverage second,
-with the refusal reasons calibrated. The sets must be authored and versioned
-apart from the code that answers them.
+Where the next session starts, rounds 1 to 3 being done and committed. P0 is
+closed; P1, P2 (both halves), P3 and P4 are absorbed. P5, P6 and P7 are open
+and all three wait on the owner: P5 on a choice of authoritative sources and a
+read date for them, P6 on staying a sandbox by the item's own instruction, P7
+on provenance and out-of-sample validation for the cells that remain
+unresolved. So no part of the item can be carried further here without a
+decision from the owner.
 
-The work is an adversarial set: questions built to be close to ones the
-machine answers, where the right outcome is a refusal with a named reason. Each
-case gets its expected outcome written first, and the measurement counts
-confident wrong answers before coverage, so a gain that comes from guessing
-reads as a loss.
+The debt the four rounds leave is Lean: P3's planner, P4's ask and carried
+refusal and this round's refusal contract have no Lean statement, and the
+build is the owner's machine.
 
 ### Round 2 and round 3, after it
 

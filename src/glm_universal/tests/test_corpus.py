@@ -3,6 +3,9 @@
 What is pinned here is the *contract the prose is under*, so that a document
 which drifts fails a run rather than misleading a reader.
 
+*Last altered 12 December 2026 (the owner's hold: the corpus commands say
+``held:`` and the sign-off gate asks the same hold before it runs a unit).*
+
 * **The tier contract.**  Every current-state document carries a tier-0 block;
   every tier-0 verdict is quoted from, or says nothing beyond, the body below
   it; every number a deciding figure quotes appears in that body; and every
@@ -30,6 +33,11 @@ which drifts fails a run rather than misleading a reader.
 
 * **Exactness.**  No float is constructed anywhere in the corpus report: every
   rate is a :class:`~fractions.Fraction` and every distance an ``int``.
+
+*Last altered 12 December 2026 (the census of measurement caches walks every
+package a cache lives in, and a new test walks the package to fail if one
+does not: ``knowledge/`` and ``engineering/`` held nine caches the census had
+never read, eight of them stale).*
 
 *Last altered 31 October 2026 (repository check): usage commands rewritten to start from the repository root (``PYTHONPATH=src``).*
 *Last altered 7 December 2026 (§5a re-measured: 272 units, 424 Lean file names, a median of 236 against an any-Lean-file row of 257, so the recorded median excess is 108; ITERATION_COST_STUDY.md §5l).*
@@ -622,13 +630,15 @@ class TestTheDocumentsGateRecord(unittest.TestCase):
 
 
 class TestTheOwnersLockOnTheDocumentsCheck(unittest.TestCase):
-    """The owner's lock holds the pass and never stands in for a verdict.
+    """The owner's hold holds the standing checks, and never stands in for a verdict.
 
     A session working through ``source_material/ToDo/`` is not finishing the
-    tree, so the owner locked the documents check (10 December 2026): the
-    commands say ``locked`` and stop.  What is pinned here is that a lock is
-    honoured, that a damaged or foreign lock still holds (the safe
-    direction), and that a locked check never prints ``current``.
+    tree, so the owner held the documents check (10 December 2026) and then
+    every standing check with it (12 December 2026): the corpus commands and
+    the sign-off gate say ``held`` and stop.  What is pinned here is that a
+    hold is honoured, that a damaged or foreign hold still holds (the safe
+    direction), that the sign-off gate asks the same question, and that a held
+    check never prints ``current``.
     """
 
     def test_a_lock_holds_until_it_is_released(self):
@@ -679,10 +689,33 @@ class TestTheOwnersLockOnTheDocumentsCheck(unittest.TestCase):
                 lines = [line.strip() for line in text.splitlines()
                          if line.strip()]
                 self.assertEqual(3, code)
-                self.assertIn("locked:", text)
+                self.assertIn("held:", text)
                 self.assertEqual("deferred", lines[-1])
                 #  No line of the output is the word the pass prints.
                 self.assertNotIn("current", lines)
+            finally:
+                gt.LOCK_PATH = original
+
+    def test_the_signoff_gate_asks_the_hold_before_it_runs_a_unit(self):
+        from unittest import mock
+        from glm_universal.signoff import __main__ as sm
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "lock.json"
+            original = gt.LOCK_PATH
+            gt.LOCK_PATH = path
+            try:
+                gt.lock("every standing check is halted")
+                out = io.StringIO()
+                with mock.patch.object(sm, "_close",
+                                       side_effect=AssertionError("ran")):
+                    with contextlib.redirect_stdout(out):
+                        code = sm.main(["--close"])
+                text = out.getvalue()
+                self.assertEqual(3, code)
+                self.assertIn("held:", text)
+                self.assertEqual("deferred", text.split()[-1])
+                self.assertNotIn("current", [line.strip() for line
+                                             in text.splitlines()])
             finally:
                 gt.LOCK_PATH = original
 
@@ -713,6 +746,26 @@ class TestEveryStoredMeasurementIsAccountedFor(unittest.TestCase):
             self.assertTrue("def module_digest(" in source
                             or "def source_digest(" in source)
             self.assertIn("def current(", source)
+
+    def test_the_census_walks_every_package_a_cache_lives_in(self):
+        """A cache in a package the census does not read is named by nothing.
+
+        ``knowledge/`` held eight caches and ``engineering/`` one while the
+        census read ``reasoning/`` and ``runtime/`` only: eight of the nine
+        went stale and no check said a word about them.  This walks the
+        package itself, so a new home for a cache fails here before its
+        figures can move unread.
+        """
+        found = set(ca.cached_modules())
+        missed = []
+        for path in sorted(ca.PACKAGE_ROOT.glob("*/*.py")):
+            if path.name.startswith("_") or not ca._qualifies(path):
+                continue
+            name = (path.stem if path.parent.name == "reasoning"
+                    else f"{path.parent.name}.{path.stem}")
+            if name not in found:
+                missed.append(name)
+        self.assertEqual([], missed)
 
     def test_every_cache_names_the_command_that_re_takes_it(self):
         census = ca.cache_census()

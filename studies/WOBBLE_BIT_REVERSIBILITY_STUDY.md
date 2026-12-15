@@ -4,17 +4,17 @@
 
 **Question.** Does the supplied item `wobble` help the GLM as it offers, once its tests pass, its finite claims are proved in Lean and its help is measured?
 
-**Verdict.** Not yet measured: this is the pre-registration, written at intake, and no mark has been taken. Its claim is the bit-reversibility half of §1 — Gray code moves exactly one bit at every step, positional counting costs two bits per step, and the delta-sigma residue is bounded at every step by `q` — so the round takes that half and leaves the rest (§1, §3, §5).
+**Verdict.** Part measured: the item's own tests pass (I1, 9 December 2026) and the bit-cost instrument answers every declared question (I3, 15 December 2026); the Lean claims are written and statically checked, but the build record is owed (I2), so the item is not verified or absorbed. Its claim is the bit-reversibility half of §1 — Gray code moves exactly one bit at every step, positional counting costs two bits per step, and the delta-sigma residue is bounded at every step by `q` — so the round takes that half and leaves the rest (§1, §3, §5).
 
-**Deciding figure.** None yet: no mark has been taken. The expectation is checked here by the round's own exact computation, not by the item's script: over the first 10,000 steps of a 24-bit counter, positional binary moves 19,995 bits, a mean of 3999/2000 = 1.9995 with a largest single step of 14 bits, and Gray code moves one bit at every step — the item's own recorded 1.9995, 14 and 1.0 exactly.
+**Deciding figure.** The bit-cost instrument answers 3 of 3 declared questions exactly and holds its three checks: the positional mean over `2^k` steps is `2 - 2^(1-k)` (`16777215/8388608` at k = 24), the Gray ordering is `1` flip per step, and the random-pair null is `12` on 24-bit words; over the first 10,000 steps of a 24-bit counter positional binary moves 19,995 bits, a mean of 3999/2000 with a largest single step of 14 bits, and Gray code moves one bit at every step — the item's own recorded 1.9995, 14 and 1.0 exactly.
 
-**Recomputed by.** `glm_universal.reasoning.reversible.transition_counts`
+**Recomputed by.** `glm_universal.reasoning.bit_cost.bit_cost_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
 ---
 
-*Created 9 December 2026 by `python3 -m glm_universal.intake scaffold wobble --study WOBBLE_BIT_REVERSIBILITY_STUDY` (directive D22). Last altered 10 December 2026: the Tier 0 verdict restated in the body's own words (the claim, not the surfaces it sits beside), the deciding figure's `3999/2000` stated in §4, and the Recomputed-by cell pointed at `reversible.transition_counts`, which recomputes the step costs; the module the cell named (`bit_cost`) still does not exist. Last altered 9 December 2026: §§1–6 written before any module of the round exists — what is taken and what is left, the questions, the marks with I3's figure, control and bar fixed, the controls and the Lean obligations — while the item's supplied files were read and its Protocol I figures were recomputed exactly. Then §8: I1 taken in a scratch copy with `numpy` installed there, the first script stopped by a hard-coded `/home/z` output folder and the second by a module the item never supplies, neither on a claim. Last altered the same day, on the owner's direction ("you will just need to be intelligent about discovering the file tree supplied and editing files paths so tests can actually run"): §2 Q1, §3 I1, §6 and §8 rewritten for the intake's new portability — both named tests pass, and `wobble` advanced *study drafted → tested*. Last altered the same day: §5 and §7 rewritten for `RequestProject/GLM/WobbleBits.lean`, which states L1 to L4 against `Reversible.lean`'s own lemmas and passes the static check; the build is still the owner's.*
+*Created 9 December 2026 by `python3 -m glm_universal.intake scaffold wobble --study WOBBLE_BIT_REVERSIBILITY_STUDY` (directive D22). Last altered 15 December 2026 (Phase 292: §9 -- I3 taken, `reasoning/bit_cost` and `tool bit cost`, the three declared questions and the three check values; Tier 0 brought level). Last altered 10 December 2026: the Tier 0 verdict restated in the body's own words (the claim, not the surfaces it sits beside), the deciding figure's `3999/2000` stated in §4, and the Recomputed-by cell pointed at `reversible.transition_counts`, which recomputes the step costs; the module the cell named (`bit_cost`) still does not exist. Last altered 9 December 2026: §§1–6 written before any module of the round exists — what is taken and what is left, the questions, the marks with I3's figure, control and bar fixed, the controls and the Lean obligations — while the item's supplied files were read and its Protocol I figures were recomputed exactly. Then §8: I1 taken in a scratch copy with `numpy` installed there, the first script stopped by a hard-coded `/home/z` output folder and the second by a module the item never supplies, neither on a claim. Last altered the same day, on the owner's direction ("you will just need to be intelligent about discovering the file tree supplied and editing files paths so tests can actually run"): §2 Q1, §3 I1, §6 and §8 rewritten for the intake's new portability — both named tests pass, and `wobble` advanced *study drafted → tested*. Last altered the same day: §5 and §7 rewritten for `RequestProject/GLM/WobbleBits.lean`, which states L1 to L4 against `Reversible.lean`'s own lemmas and passes the static check; the build is still the owner's.*
 
 ## 0. What this document is
 
@@ -56,6 +56,8 @@ Four studies in one folder on exact integer wobble, floating-point drift and del
 | I2 | the Lean obligations of §5 | every file is in the build, imported by `AxiomAuditAll.lean`, and the build record of `scripts/rebuild_lean.sh` (a passing `lake build`) matches it and every file it imports. **Written and statically checked, 9 December 2026** — `WobbleBits.lean` states L1 to L4, the audit imports it, and `lean_check` reports OK (432 files, 9776 declarations) — **not yet met**: no build record exists, so no file is Lean verified |
 | I3 | the help it gives | the instrument answers three declared questions about an ordering of 24-bit addresses — mean flips per step, the largest single step, and the cost under the Gray ordering — with exact integers; bar: at least 2 of the 3 answered where the GLM without it answers 0; and the three check values hold exactly (positional mean over `2^k` steps `2 − 2^(1−k)`, Gray `1`, the random-pair null `12` on 24-bit words) |
 | I4 | no regression | `test_exactness`, `test_reasoning`, `test_intake`, `test_study_manifest` and `test_study_links` pass as before the round, and the round's own test file passes with them |
+
+I1 is met (9 December 2026) and I3 is met (15 December 2026); I2 is written and statically checked, and I4 is the regression gate.
 
 ## 4. Controls
 
@@ -131,3 +133,59 @@ The claim-level reading stands from the first attempt: **Protocol IV's 100% is a
 **I2, written 9 December 2026 — the proof is owed.** `RequestProject/GLM/WobbleBits.lean` states the four claims of §5 and is imported by `AxiomAuditAll.lean`. `lean_check` passes: 432 files (181 `module` files), 9776 declarations, no `sorry`, no `axiom`, no import cycle, every import resolving and every file named by the audit. Three claims cite the tree's existing lemmas (`gray_single_bit`, `sum_flipCount`, `flipCount_allones`); the cliff bound inside the window and the integer residue are new, and the second rests only on `Nat.div_add_mod` and `Nat.mod_lt`. **This is a static check, not a build**: no Lean toolchain exists on this machine, so no proof here is typechecked, and the mark stays open until `scripts/rebuild_lean.sh` runs on the owner's machine and writes the build record.
 
 What this leaves: the item's Protocol I figures are confirmed by the round's own exact computation (§4) and by its own run, and its two scripts now run where they stand. The next mark is I3's instrument; then the build for I2.
+
+## 9. I3: the bit-cost instrument (15 December 2026)
+
+**What was built.** `reasoning/bit_cost.py` is the instrument I3 named. It
+answers the three declared questions about an ordering of 24-bit addresses in
+exact integers and fractions (D7): the mean flips per step of the positional
+binary ordering, the largest single step of that ordering, and the cost of
+the Gray ordering. `reasoning/reversible.py` supplies the bit vector, the
+Gray code and the Hamming step, so the instrument and the rest of the tree
+read a 24-bit address by one definition (D21). `tool bit cost` puts the
+instrument on the answering path, with the English opening `what is the bit
+cost of the 24-bit binary counter`.
+
+**The three check values, seen.** `checks_hold` enumerates both cycles for
+every width up to eight and compares them with the closed forms, then a
+24-bit report reads:
+
+| check | value |
+|---|---|
+| positional mean over `2^k` steps | `2 - 2^(1-k)` = `16777215/8388608` at k = 24 |
+| Gray ordering | `1` flip per step (largest step 1) |
+| random-pair null on 24-bit words | `12` |
+
+The three declared questions are all answered (3 of 3; the bar is 2 of 3,
+where the GLM without the instrument answers 0). The item's Protocol I is
+recomputed exactly: over the first 10,000 steps of the 24-bit counter the
+positional mean is `3999/2000` with largest step `14`, and the Gray ordering
+is `1` with largest step `1` — the item's own 1.9995, 14 and 1.0.
+
+**The gate, written before the instrument was measured** (D13),
+`tests/test_bit_cost.py`: the three declared questions answered with the
+three check values exact; the closed forms equal an enumerated cycle for
+widths 1 to 8; the random-pair null equals an enumeration at width 4;
+Protocol I equals the item's own figures; an ordering is measured exactly;
+`tool bit cost` answers the report and the English opening reaches it.
+Seen: **12 passed**. `tool bit cost` answers through `GLM.py -q "what is the
+bit cost of the 24-bit binary counter"` and `intake use wobble` records that
+run. I2 (the Lean build) is still the owner's step.
+
+**What this does not say.** The number-theory claims stay left open in §1.
+No Lean build ran, so no file is Lean verified and the item is not absorbed.
+
+## The folders, one at a time
+
+
+The register D23 asks for: one row per folder of the supplied item,
+what it holds, and its verdict. `named` means the study names the
+folder and does not read it; `unread` means the study does not name
+it at all. Neither is a reading, and the census counts both.
+
+
+| folder | what it holds | verdict |
+|---|---|---|
+| `Exact Integer Wobble/` | 14 files: 7 JSON, 2 Python, 2 markdown, 2 PNG | named |
+
+*Last altered 15 December 2026 (Phase 292: §9 -- I3 taken, `reasoning/bit_cost` and `tool bit cost`; D23 folder register of 13 December 2026 kept).*

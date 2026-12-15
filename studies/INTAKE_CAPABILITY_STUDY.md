@@ -14,6 +14,8 @@
 
 ---
 
+*Last altered 13 December 2026 (§8: the `glm_gain` field written for the five records that lacked it, each from its own study, so no record of any stage carries the note).*
+
 *Created 1 November 2026 (Phase 186, directive D22). The marks of §3 were written on 1 November 2026 after the tools of §1 were built and spot-checked on some of these questions, and before the study module's first run; §5 is what came out, and §5.1 records the three corrections made after the first run (none changed a mark).*
 
 **Faculty (D15).** Derive: the GLM now answers Rule 30 claims, conjectures about every `n`, formula-law questions and next-term questions with the reason for each answer (a ring of the engine's wheel, a counterexample, an explicit rational combination of a wheel's axioms, the one stored sequence that runs past the terms), and refuses where those reasons do not exist.
@@ -290,3 +292,52 @@ register's note saying so.
 Tests: `tests/test_intake_capability_study.py`,
 `tests/test_hypothesis_engine.py`, `tests/test_hypothesis_tools.py`,
 `tests/test_derive_query.py`, `tests/test_sequence_next.py`.
+
+## 8. The gain written for every open record (13 December 2026)
+
+**Question.** Does every record now say what its item would give the GLM, where
+the machine reaches it and what shows it?
+
+**The command.** Phase 244 added `intake gain <id> --gives ... --reaches ...
+--shows ...` (`ENGINEERING_LANGUAGE_STUDY.md` §21). The field has three parts
+and each one is required, so a record missing one is refused.
+
+**The five records it wrote.** Every field below is taken from its own item's
+study — the intake study where the tree has one, the item's own survey where it
+has not. No figure here is new.
+
+| record | gives | reaches | shows |
+|---|---|---|---|
+| `HISTORY_RECORDED_NOW_V4_STUDY` | its rule audited against its own table: the five rungs with the ambiguity it gives each, its six rows verbatim, and the rule applied as written | nothing yet: `reasoning/nowmoment_ladder.py` and its nine tests are the only path; no tool line and no query kind names it | `nowmoment_ladder.audit`: 1 of 6 rows, against the item's 6 of 6 |
+| `erdos_lefttosolve_study` | the catalogue as counted (2,068 items; 837 open, 1,187 known, 44 warm-up), four candidates with their exact Lean targets, and the finding that no Erdos statement on the desk involves the Golay code or the Leech lattice | nothing: no module reads the desk's catalogue and the item supplies no code | its own fit analysis: no statement names the substrate's vocabulary, and three of four candidates are solved upstream |
+| `catenary_hodge_package` | the ghost-state census on the tree's own MOG alignment: 262,144 NOISE=0 vectors, of which 2,048 are codewords and 260,096 ghosts | `substrate/ghost_census.py` and its nine tests; no tool line and no query kind reads it yet | 2,048 codewords where the package expects 4,096; χ² ≈ 535.6 on 758 degrees of freedom refuses the bound-state reading |
+| `ubp_lang_kb_combined_v4` | the two tables folded as one exact table: 1,838 entries, 1,792 distinct ids, 45 ids repeated and kept with their rows | `reasoning/ubp_lexicon.py` reports the census; no tool line and no query kind names it | the grade is a strictly decreasing function of the popcount, 0 concordant pairs of 1,686,366 — a popcount with a sign, not a measure |
+| `ubp_system_kb` | a second tagged vocabulary over the Golay code's ambient space, disjoint from the combined table: 752 entries, 690 distinct vectors | `reasoning/ubp_lexicon.py` reads it beside the combined table | 0 of its 752 keys and 0 of its 751 ids appear in the combined table |
+
+**Measured.** `intake check`: **64 records, 0 errors, 21 notes**, where the round
+opened at 26, and no record of any stage carries the `glm_gain` note. All five
+items are *declined*, so the field records what was found and what the machine
+would gain, not a claim that the machine uses it.
+
+**What the five records say together.** Three of the five left a module and its
+tests in the package — `nowmoment_ladder`, `ghost_census`, `ubp_lexicon` — and
+no tool line or query kind reads any of the three; one left nothing in the
+package; and one is a survey of another desk. The gain is therefore *held* and
+not yet *reached*, and the records now say so in the field's own words rather
+than leaving it empty.
+
+**Not claimed.** No module was wired and no measurement was re-taken this round.
+The corpus check, the cache census, the pinned takes and the sign-off gates did
+not run: the owner holds them.
+
+**Phase 246: the three that were held are now reached.** Each of the three
+modules named above has one tool line -- `tool nowmoment-ladder`,
+`tool ghost-census`, `tool ubp-lexicon` -- and each line prints its marks before
+its figures. `intake use` ran each line and recorded a **pass** for the four
+items, and their `glm_gain` was written again so `reaches` names the line. The
+figures: **3/5** marks on the ladder's rule, **2/4** on the census, **3/4** on
+the lexicon, and the missed marks are the studies' own findings read live. The
+check still stands at 64 records, 0 errors and 21 notes.
+
+*Last altered 13 December 2026 (Phase 246: the three held modules are reached
+by a tool line each).*

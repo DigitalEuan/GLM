@@ -4,7 +4,7 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 10 December 2026 (study_manifest --sync).
+# Last altered 13 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: 262,144 = 8⁶ — the size of the NOISE=0 set, which follows from every MOG column taking
@@ -12,6 +12,7 @@ deciding_figure: 262,144 = 8⁶ — the size of the NOISE=0 set, which follows f
   128 and 262,016 on the item's identity labelling; the package's full-alignment expectation of 4,096
   / 258,048 cannot be reached by any frame of six 4-bit columns (§9).
 directives:
+- D13
 - D15
 - D22
 evidence: []
@@ -41,7 +42,7 @@ follow_ups: []
 hand_fields: []
 id: CATENARY_HODGE_PACKAGE_STUDY
 junctions: []
-last_altered: 10 December 2026
+last_altered: 13 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -58,13 +59,17 @@ marks:
   - I6
   - I3a
   - I3b
+  - I4a
+  - I4b
   met:
   - I1
   - I3a
+  - I4a
   missed:
   - I3
   - I4
   - I3b
+  - I4b
 perturbations: []
 phase: 0
 predecessors: []
@@ -99,6 +104,10 @@ sections:
   heading: 8. The measurement
 - anchor: 9-the-census-read-i3-i4
   heading: 9. The census, read (I3, I4)
+- anchor: 10-the-line-that-reaches-it-13-december-2026
+  heading: 10. The line that reaches it (13 December 2026)
+- anchor: the-folders-one-at-a-time
+  heading: The folders, one at a time
 status: closed
 successors: []
 superseded_by: ''

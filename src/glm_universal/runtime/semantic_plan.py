@@ -1,5 +1,14 @@
 """``glm_universal.runtime.semantic_plan`` -- typed question plans.
 
+*Last altered 15 December 2026 (the seven new school forms are read by the
+same frame, and a grammar parse failure no longer blocks a plan the typed
+planner has already answered -- the photon question writes two ``=`` signs in
+its prose).*
+
+*Last altered 14 December 2026 (a school form is handed the words its slots
+were read from, so a mean speed says ``6 m/s`` for ``150 m in 25 s`` and not
+the fixed ``6 km/h``).*
+
 *Last altered 31 October 2026 (repository check: the typed planner's
 machine gate of Phase 153 restored in :func:`ask_planned`
 (:mod:`glm_universal.reasoning.typed_ladder`); it was lost in the October
@@ -67,7 +76,7 @@ from typing import (Callable, Dict, List, Mapping, Optional, Sequence, Tuple)
 
 from ..reasoning import certificates as _cert
 from .fields import FieldError, exact_decimal
-from .parser import normalise, parse_query
+from .parser import Query, QueryError, normalise, parse_query
 from .solution import Solution, Step
 
 __all__ = [
@@ -964,6 +973,149 @@ def frame_arithmetic(t: str, g: Grounder) -> List[Plan]:
                  compute="arith", args=(op, x, y))]
 
 
+def frame_school(t: str, g: Grounder) -> List[Plan]:
+    """A school question form (11 December 2026; seven more 15 December 2026).
+
+    Twenty-one shapes the forty supplied school questions needed -- a percent
+    of a number, a third angle, a mean speed, a force, a kinetic energy, a
+    wave's speed, Ohm's law, two resistors in parallel, a slope, a base-2
+    logarithm, a multiset permutation, a modulus, a circle's area, a right
+    triangle's sine, and the seven operations (like terms, quadratic roots, a
+    derivative, a definite integral, a sine limit, a projectile's height and a
+    photon's energy).  The forms and their exact computations are declared in
+    :mod:`glm_universal.reasoning.school_forms`; a form reads only when its own
+    words are present and its own slots are grounded, so a question that names
+    a force but gives no mass falls through unchanged.
+    """
+    from ..reasoning import school_forms as sf
+    got = sf.read(t)
+    if got is None:
+        #  A half match: a form's own words and slots are here and other words
+        #  of the question are not read by it.  It plans a refusal that names
+        #  the words it cannot read, so a half-read question is never answered
+        #  (11 December 2026).
+        half = sf.read_half(t)
+        if half is None:
+            return []
+        form_id, left = half
+        return [Plan("school", "compute", (), compute="school-half",
+                     args=(form_id, ", ".join(left)))]
+    form_id, values, words = got
+    return [Plan("school", "compute",
+                 tuple(Slot("number", str(value), word, f"form:{form_id}")
+                       for value, word in zip(values, words)),
+                 compute="school",
+                 args=(form_id,) + tuple(values))]
+
+
+def frame_science_fact(t: str, g: Grounder) -> List[Plan]:
+    """A declared register fact (11 December 2026).
+
+    The four shapes of :mod:`glm_universal.reasoning.science_facts` -- a
+    substance's chemical symbol, a solution's pH, a quantity's SI unit, and
+    the particle that sets an element's atomic number.  Each shape is anchored
+    to the whole question, so a question that adds a word the shape does not
+    account for is not read here; a shape that matches a subject no row holds
+    plans a refusal that names the subject.
+    """
+    from ..reasoning import science_facts as facts
+    try:
+        got = facts.read(t)
+    except facts.FactRefusal as refusal:
+        return [Plan("science-fact", "compute", (),
+                     compute="science-fact-refusal", args=(str(refusal),))]
+    if got is None:
+        return []
+    fact_id, subject, condition = got
+    return [Plan("science-fact", "compute",
+                 (Slot("fact", fact_id, t, "fact-sheet"),),
+                 compute="science-fact", args=(fact_id, subject, condition))]
+
+
+def frame_elf(t: str, g: Grounder) -> List[Plan]:
+    """One supplied elf program, or the census of the hundred (11 December 2026).
+
+    The elf calculator supplies 1,000 puzzles and 1,000 programs; the tree's
+    own integer interpreter decides a program -- every target reached, inside
+    the value limit, every division exact.  The shape is anchored to the whole
+    question, so a sentence that only says the word `elf` is not read here.
+    """
+    m = re.fullmatch(r"(?:run|read|check|score)\s+(?:the\s+)?elf\s+"
+                     r"(?:program|puzzle)\s+(scored_\d{4})", t)
+    if m:
+        return [Plan("elf", "compute",
+                     (Slot("program", m.group(1), m.group(1), "puzzle-id"),),
+                     compute="elf", args=(m.group(1),))]
+    if re.fullmatch(r"(?:run|read|check|score)\s+(?:the\s+)?elf\s+"
+                    r"(?:programs|puzzles|census)", t):
+        return [Plan("elf", "compute", (), compute="elf", args=("",))]
+    return []
+
+
+def frame_squares(t: str, g: Grounder) -> List[Plan]:
+    """The supplied square table's score, or one row (11 December 2026).
+
+    The table is the owner's Squares in Squares project: 1,000 rows, the side a
+    39-place decimal, the score the sum of ``L/sqrt(n) - 1``.  The score is
+    asked for as a rational interval, and one row is asked for by number.
+    """
+    m = re.fullmatch(r"(?:score|read|check)\s+(?:the\s+)?square\s+table\s+"
+                     r"(?:(?:at\s+)?row\s+)?(\d{1,4})", t)
+    if m:
+        return [Plan("squares", "compute",
+                     (Slot("row", m.group(1), m.group(1), "row-number"),),
+                     compute="squares", args=(m.group(1),))]
+    if re.fullmatch(r"(?:score|read|check)\s+(?:the\s+)?square\s+table", t):
+        return [Plan("squares", "compute", (), compute="squares", args=("",))]
+    return []
+
+
+def frame_reach(t: str, g: Grounder) -> List[Plan]:
+    """A costed derivation: a target priced from the given (11 December 2026).
+
+    The elf method's other half: from the declared given the machine writes
+    the shortest exact instruction program it can find for a target and
+    states its cost, or refuses by name.  A question that names other given
+    values is read too, so the cost is shown to be relative to the given.
+    """
+    m = re.fullmatch(r"(?:reach|price|cost)\s+(?:the\s+)?(?:number\s+)?"
+                     r"(\d{1,6})(?:\s+from\s+([\d\s,]+))?", t)
+    if m:
+        seeds = (" ".join(m.group(2).replace(",", " ").split())
+                 if m.group(2) else "")
+        return [Plan("reach", "compute",
+                     (Slot("target", m.group(1), m.group(1), "number"),),
+                     compute="reach", args=(m.group(1), seeds))]
+    if re.fullmatch(r"(?:price|reach|cost)\s+(?:the\s+)?landmarks?", t):
+        return [Plan("reach", "compute", (), compute="reach", args=("", ""))]
+    return []
+
+
+def frame_place(t: str, g: Grounder) -> List[Plan]:
+    """The packing method as a certificate (11 December 2026).
+
+    The supplied squares item's method: a placement is certified by exact
+    containment and separation, with the worst pair's slack and the density.
+    The question shapes are the method's census, the declared pair and one
+    supplied row's density.
+    """
+    if re.fullmatch(r"(?:the\s+)?packing method", t):
+        return [Plan("place", "compute", (), compute="place", args=("", ""))]
+    if re.fullmatch(r"(?:place|pack)\s+(?:the\s+)?pair", t):
+        return [Plan("place", "compute", (), compute="place",
+                     args=("pair", ""))]
+    m = re.fullmatch(r"(?:packing )?density of (?:the )?row (\d{1,4})", t)
+    if m:
+        return [Plan("place", "compute",
+                     (Slot("row", m.group(1), m.group(1), "row-number"),),
+                     compute="place", args=("row", m.group(1)))]
+    m = re.fullmatch(r"place (.+ at .+)", t)
+    if m:
+        return [Plan("place", "compute", (), compute="place",
+                     args=("declared", m.group(1)))]
+    return []
+
+
 def frame_prime(t: str, g: Grounder) -> List[Plan]:
     m = re.fullmatch(rf"(?:is|tell me whether|tell me if|check whether|"
                      rf"check if|whether)\s+(?:the number\s+)?({_NUMBER})\s+"
@@ -1567,6 +1719,12 @@ def frame_substrate(t: str, g: Grounder) -> List[Plan]:
 #: :func:`accept` is independent of it.
 FRAMES: Tuple[Tuple[str, Frame], ...] = (
     ("arithmetic", frame_arithmetic),
+    ("school", frame_school),
+    ("science-fact", frame_science_fact),
+    ("elf", frame_elf),
+    ("squares", frame_squares),
+    ("reach", frame_reach),
+    ("place", frame_place),
     ("prime", frame_prime),
     ("gcd-lcm", frame_gcd_lcm),
     ("certificate", frame_certificate),
@@ -1734,6 +1892,204 @@ def run_plan(session, plan: Plan) -> Outcome:
                     raise Refusal(str(refusal)) from None
                 laws = ", ".join(la.FACTS[str(plan.args[0])].laws)
                 answer = f"{answer} [absorbed from {laws}]"
+            elif plan.compute == "school":
+                from ..reasoning import school_forms as sf
+                try:
+                    value, answer = sf.solve(          # type: ignore[arg-type]
+                        str(plan.args[0]), *plan.args[1:],  # type: ignore[arg-type]
+                        words=tuple(s.words for s in plan.slots))
+                except sf.FormRefusal as refusal:
+                    raise Refusal(str(refusal)) from None
+            elif plan.compute == "science-fact":
+                from ..reasoning import science_facts as facts
+                try:
+                    value, answer = facts.answer(*plan.args)  # type: ignore[arg-type]
+                except facts.FactRefusal as refusal:
+                    raise Refusal(str(refusal)) from None
+            elif plan.compute == "science-fact-refusal":
+                raise Refusal(str(plan.args[0]))
+            elif plan.compute == "elf":
+                from ..reasoning import elf_program as ep
+                target = str(plan.args[0])
+                if target:
+                    puzzles = ep.load_puzzles()
+                    if target not in puzzles:
+                        raise Refusal(
+                            f"the elf puzzle {target!r} is not in the supplied "
+                            f"set of 1,000")
+                    verdict = ep.check_program(puzzles[target],
+                                               ep.load_programs()[target])
+                    if not verdict["ok"]:
+                        raise Refusal(
+                            f"the elf program {target} is refused, "
+                            f"{verdict['cause']}: {verdict['detail']}")
+                    value = str(verdict["instructions"])
+                    answer = ep.answer_text(target)
+                else:
+                    report = ep.elf_report()
+                    declared = report["files"][ep.DECLARED_FILE]
+                    second = report["files"][ep.SECOND_FILE]
+                    value = str(declared["total_instructions"])
+                    answer = (
+                        f"the elf calculator: {declared['valid']} of "
+                        f"{declared['rows']} programs in {ep.DECLARED_FILE} "
+                        f"reach every target, for "
+                        f"{declared['total_instructions']} instructions, which "
+                        f"is the item's own figure; {ep.SECOND_FILE} holds "
+                        f"{second['valid']} valid programs at "
+                        f"{second['total_instructions']} instructions. "
+                        f"{report['held']} of {report['of']} declared marks "
+                        f"hold.")
+            elif plan.compute == "squares":
+                from ..reasoning import square_table as st
+                from ..reasoning.exact_forms import decimal
+                target = str(plan.args[0])
+                if target:
+                    rows = st.read_table()
+                    n = int(target)
+                    if n not in rows:
+                        raise Refusal(
+                            f"the supplied square table holds no row {n}; its "
+                            f"rows run from 1 to 1000")
+                    row = rows[n]
+                    verdict = st.verify_row(n, row.side, row.squares)
+                    if verdict["refused"]:
+                        raise Refusal(
+                            f"row {n} is refused, {verdict['refused']}: a "
+                            f"stored angle is rational and its cosine is "
+                            f"transcendental, so no exact half-extent exists "
+                            f"in the item's own vocabulary")
+                    value = decimal(row.side, 12)
+                    answer = (
+                        f"row {n}: the side is {value} against a grid side "
+                        f"of {st.grid_side(n)}, so it "
+                        f"{'beats' if st.beats_grid(n, row.side) else 'does not beat'} "
+                        f"the grid; {verdict['squares']} squares decided "
+                        f"{verdict['pairs']} pairs with {verdict['overlaps']} "
+                        f"overlaps.")
+                else:
+                    report = st.square_report()
+                    by_mark = {m["mark"]: m for m in report["marks"]}
+                    s2 = by_mark["S2"]["measured"]
+                    s3 = by_mark["S3"]["measured"]
+                    s4 = by_mark["S4"]["measured"]
+                    value = s3["low"]
+                    answer = (
+                        f"the supplied square table: {report['table_rows']} "
+                        f"rows, {s2['verified']} verified exactly, "
+                        f"{s2['refused_rotated']} refused as rotated, "
+                        f"{s4['beating_grid']} beating the grid. The score at "
+                        f"{s3['depth']} bits lies in [{s3['low']}, "
+                        f"{s3['high']}]; the table's own meta records "
+                        f"{s3['score_true']} and the interval "
+                        f"{'contains it' if s3['contains'] else 'does not contain it'}. "
+                        f"{report['held']} of {report['of']} declared marks "
+                        f"hold.")
+            elif plan.compute == "reach":
+                from ..reasoning import reach_program as rp
+                target, given = str(plan.args[0]), str(plan.args[1])
+                if not target:
+                    report = rp.wide_reach_report()
+                    parts = []
+                    for row in report["census"]:
+                        if row["steps"] is None:
+                            parts.append(f"{row['value']} refused "
+                                         f"({row['cause']})")
+                        else:
+                            parts.append(f"{row['value']} in {row['steps']} "
+                                         f"({row['program']})")
+                    value = str(sum(1 for r in report["census"]
+                                    if r["steps"] is not None))
+                    answer = (
+                        f"the GLM's landmark counts priced by the elf method "
+                        f"from the given "
+                        f"{', '.join(str(s) for s in rp.SEEDS)}: "
+                        + "; ".join(parts) +
+                        f". {report['held']} of {report['of']} declared "
+                        f"marks hold.")
+                else:
+                    seeds = (tuple(int(part) for part in given.split())
+                             if given else rp.SEEDS)
+                    try:
+                        priced = rp.wide_price(int(target), seeds)
+                    except rp.ReachRefusal as refusal:
+                        raise Refusal(
+                            f"{target} is not priced: {refusal.cause}: "
+                            f"{refusal.detail}") from None
+                    value = str(priced["steps"])
+                    answer = rp.wide_answer_text(int(target), seeds)
+            elif plan.compute == "place":
+                from ..reasoning import placement as pl
+                from ..reasoning import square_table as st
+                from ..reasoning.exact_forms import decimal
+                kind, which = str(plan.args[0]), str(plan.args[1])
+                if kind == "declared":
+                    items, side = pl.parse_placement(which)
+                    verdict = pl.certify(items, side)
+                    value = pl.density_text(verdict["density"], 9)
+                    answer = (
+                        f"the declared placement: {verdict['squares']} "
+                        f"squares in a box of side "
+                        f"{pl.density_text(pl.Surd(side), 12)}. The "
+                        f"certificate: {'inside' if verdict['ok'] else 'not certified'}, "
+                        f"{verdict['pairs']} pairs, clearance "
+                        f"{pl.density_text(verdict['clearance'], 12)}, "
+                        f"{len(verdict['contacts'])} exact contacts, "
+                        f"{len(verdict['violations'])} violations. The density "
+                        f"is {value}.")
+                elif kind == "pair":
+                    verdict = pl.demo_pair()
+                    value = pl.density_text(verdict["density"], 6)
+                    answer = (
+                        f"the declared pair: one axis square and one at 45 "
+                        f"degrees, in a box of side 1+sqrt(2). The "
+                        f"certificate: {verdict['pairs']} pair apart, "
+                        f"clearance {verdict['clearance']}, "
+                        f"{len(verdict['violations'])} violations; the "
+                        f"density is 6-4*sqrt(2) = {value}.")
+                elif kind == "row":
+                    rows = st.read_table()
+                    n = int(which)
+                    if n not in rows:
+                        raise Refusal(
+                            f"the supplied square table holds no row {n}; "
+                            f"its rows run from 1 to 1000")
+                    row = rows[n]
+                    density = decimal(Fraction(n) / (row.side * row.side), 9)
+                    value = density
+                    answer = (
+                        f"row {n}: the side is {decimal(row.side, 12)}, the "
+                        f"grid side is {st.grid_side(n)}, and {n} unit "
+                        f"squares in that box use a density of {density}.")
+                    if any(angle != 0 for _x, _y, angle in row.squares):
+                        bracket = pl.certify_bracket(row.squares, row.side)
+                        low, high = bracket["clearance"]
+                        answer += (
+                            f" The stored angle is not a word, and the "
+                            f"bracket track decides the row: "
+                            f"{bracket['verdict']}, {bracket['violations']} "
+                            f"overlaps, {bracket['ambiguous']} undecided, "
+                            f"clearance [{decimal(low, 12)}, "
+                            f"{decimal(high, 12)}].")
+                else:
+                    report = pl.packing_report()
+                    law = report["law"]
+                    value = str(law["beats"])
+                    answer = (
+                        f"the packing method: {law['beats']} of the "
+                        f"{law['rows']} supplied rows beat the grid and every "
+                        f"one carries a tilted square; the {law['ties']} that "
+                        f"tie carry none. The ties' excess over the grid is "
+                        f"{decimal(law['tie_price'][0], 15)} of score, the "
+                        f"tilts' gain is {decimal(law['tilt_gain'][0], 9)}. "
+                        f"{report['held']} of {report['of']} declared marks "
+                        f"hold.")
+            elif plan.compute == "school-half":
+                form_id, left = plan.args          # type: ignore[misc]
+                raise Refusal(
+                    f"refused: the school form {form_id} reads part of this "
+                    f"question and does not read '{left}', so the question is "
+                    f"half read and is not answered")
             elif plan.compute == "not-linear":
                 raise Refusal(f"{plan.args[0]} is not a linear equation in "
                               f"x and y, and only those are solved here")
@@ -1879,7 +2235,19 @@ def ask_planned(session, text: str) -> Solution:
     """
     planned = plan_question(session, text)
     trace = _trace(planned)
-    query = parse_query(text, session.index)
+    try:
+        query = parse_query(text, session.index)
+    except QueryError:
+        if planned.verdict != "answered" or planned.chosen is None:
+            raise
+        #  A plan that answered is its own reading of the question; a prose
+        #  ``=`` the grammar sees as a chained equality does not hide it.
+        query = Query(raw=text, normalised=normalise(text) or text.strip(),
+                      kind="plan", domain=None,
+                      operands=(planned.chosen.value,),
+                      rule="typed_planner",
+                      trace=("the typed planner answered this question; "
+                             "the grammar did not parse it",))
     if planned.verdict == "answered" and planned.chosen is not None:
         o = planned.chosen
         steps = (

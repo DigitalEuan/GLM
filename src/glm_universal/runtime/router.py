@@ -1,5 +1,19 @@
 """``glm_universal.runtime.router`` -- one question path to every surface.
 
+*Last altered 15 December 2026 (a question a school form reads, or half reads,
+goes to the typed planner before the symbolic frames, so quadratic roots use
+the `school` frame instead of the symbolic surface).*
+
+*Last altered 14 December 2026 (Phase 277, `BUILD_ORDER.md` #4: a question that
+names a squared distance and brackets two points is answered by the typed
+planner's geometry law -- *what is the squared distance from (0, 3) to (4, 0)*
+-- consulted after the planner, the grammar, the stepwise planner and the
+phrased tools refused, and kept only if the law answers).*
+
+*Last altered 12 December 2026 (a ``tool source`` question asked in English
+keeps the register's refusal, so an ambiguous name shows the files that write
+it).*
+
 *Last altered 31 October 2026 (repository check: text the lookup kinds
 ``corpus``, ``study`` and ``sequence`` claim is sent to the planner before
 the frames are consulted).*
@@ -54,7 +68,11 @@ The readers
                  (:mod:`glm_universal.runtime.stepwise`) reads the text as a
                  chain of planner steps -- composition, goals over the
                  formula wheels, narratives -- and its verdict stands; it is
-                 never consulted on text the planner answered.
+                 never consulted on text the planner answered.  A question
+                 that names a squared distance and brackets two points of
+                 exact coordinates is handed to :func:`reasoning.
+                 derivation_planner.ask_geometry`, whose law answers it
+                 exactly (:func:`_geometry`).
 
 Exact, deterministic, float-free; no surface is given text another surface
 read.
@@ -153,6 +171,11 @@ def reader_of(text: str) -> str:
     from .lookup_kinds import claimed_kind
     if claimed_kind(text) in ("corpus", "study", "sequence"):
         return "planner"
+    #  A school form (or a half-read one) belongs to the typed planner's
+    #  `school` frame, before a symbolic frame can claim the same wording.
+    from ..reasoning import school_forms as sf
+    if sf.read(text) is not None or sf.read_half(text) is not None:
+        return "planner"
     if FRAMES:
         from .planner_bridge import frame_of
         if frame_of(text) is not None:
@@ -233,6 +256,9 @@ def route(session, text: str) -> Routed:
         phrased = _phrased_tool(text)
         if phrased is not None:
             return phrased
+        geometry = _geometry(text)
+        if geometry is not None:
+            return geometry
         proposed = _cent_methods(text)
         if proposed is not None:
             return proposed
@@ -278,11 +304,43 @@ def handed_surface(text: str, surface: str) -> str:
         else surface
 
 
+def _geometry(text: str) -> Optional[Routed]:
+    """An ordinary question about a squared distance, answered by the law
+    (Phase 277): consulted only after the planner, the grammar, the stepwise
+    planner and the phrased tools refused, so it never changes an answer a
+    surface gave.
+
+    The reading is the typed planner's: the premises are written from the
+    two bracketed points, and the declared law checks the dimension, the
+    data, the units and the unknowns in their declared order before it
+    computes (:func:`glm_universal.reasoning.derivation_planner.ask_geometry`).
+
+    **The one exception to the no-second-refusal rule, declared (Phase 278).**
+    When the reading takes the text and the law refuses it -- two points of
+    different lengths, say -- the law's refusal is the verdict, because it
+    names the fault (*the squared distance needs the same coordinates for each
+    of two points*), where the planner's *names no carrier* hides it.  A text
+    the reading does not take keeps the refusal it already had.
+    """
+    from ..reasoning.derivation_planner import ask_geometry
+    got = ask_geometry(text)
+    if got is None:
+        return None
+    if got["ok"]:
+        return Routed("planner", True, str(got["answer"]), faculty="derive")
+    return Routed("planner", False, str(got["text"]), faculty="refusal")
+
+
 def _phrased_tool(text: str) -> Optional[Routed]:
     """An English opening a tool answers (Phase 136): consulted only after
     the planner, the grammar and the stepwise planner refused, and kept only
     if the tool answers, so it never changes an answer and never replaces a
-    refusal with another refusal (:data:`toolbox.TOOL_PHRASES`)."""
+    refusal with another refusal (:data:`toolbox.TOOL_PHRASES`).
+
+    ``tool source`` is the one exception, and it is narrowed to that tool: a
+    question that asks which file writes a name is answered by the refusal
+    that names the files, so the refusal is kept for it and for nothing else.
+    """
     asked = tb.phrase_tool(text)
     if asked is None:
         # Phase 137: a question that is one number a tool computes ("the
@@ -298,6 +356,12 @@ def _phrased_tool(text: str) -> Optional[Routed]:
                       payload=got, faculty="derive")
     got = tb.run_tool(asked)
     if not got.ok:
+        #  12 December 2026: "which file defines Interval" is answered by the
+        #  refusal that names the files, so a source refusal is kept and every
+        #  other opening keeps the older rule.
+        if asked.startswith("tool source "):
+            return Routed("toolbox", False, f"{got.text} [read as `{asked}`]",
+                          payload=got, faculty="refusal")
         return None
     return Routed("toolbox", True, f"{got.text} [read as `{asked}`]",
                   payload=got, faculty="derive")

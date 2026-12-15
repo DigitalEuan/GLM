@@ -21,6 +21,25 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 15 December 2026 (Phase 299: `tool simplex`, the exact rational
+ two-phase simplex with Bland's rule, from the supplied
+ `study4_exact_lp_engine.py`; it answers a written linear program, a zero-sum
+ game and the coupled packing step's final coordinates exactly, or refuses by
+ name, and its benchmark is `studies/EXACT_SIMPLEX_STUDY.md`).
+Last altered 15 December 2026 (Phase 297: `tool reach` and the planner's
+ reach frame use the widened goal-directed search (R6-R8, seven of seven
+ landmarks priced), and `tool compare` reports an exact surd equality's
+ canonical forms from `exact_compare`'s new exact-surds branch).
+Last altered 15 December 2026 (Phase 293: `tool layer escalation`, the first
+ layer where a claim separates two carriers or the proof that none does at any
+ resolution, with the six facet parts checked to sum to the whole squared
+ distance, and its English opening; and the information-inequality frame
+ reads through the typed planner's law).
+Last altered 15 December 2026 (Phase 292: `tool bit cost`, the wobble study's
+ I3 instrument -- three declared questions about a 24-bit ordering, with the
+ three check values read exactly; and `tool rgb space` no longer says U4 is
+ untaken: the round's gate re-took it in RGB_STUDY §20, 244 of 245 cases pass,
+ one stopped by the held corpus measurement).
 Last altered 20 October 2026 (Phase 167: `adversarial_dialogue_study` declared in the wiring census; Phase 169: `evidence_model_study`; Phase 170: the engineering surface's ten frames; Phase 171: `evidence_in_use_study`; Phase 172: `resumed_dialogue_study`; Phase 173: `stacked_dialogue_study`; Phase 174: `quoted_measurements_study`). Last altered 21 October 2026 (Phase 175: `tool induce`, the owner's pipeline kit as a reachable tool; `pipeline_kit_study` declared in the wiring census).
 Last altered 31 October 2026 (repository check: the `tool` wiring of Phases
 176-184 restored -- `tool frame`, `tool kappa`, `tool lorentz`, `tool
@@ -35,6 +54,48 @@ llvq` takes its shells from the Golay census of `reasoning/leech_shells.py`;
 seven wiring-census declarations removed because the `study` query kind's
 import of the corpus package now reaches them by the census's rule -- see
 :data:`MEASUREMENT_ONLY`).
+Last altered 10 December 2026 (the roadmap round, P2's dashboard: `tool
+ dashboard`, safety and coverage reported apart over the seven scored sets --
+ the answer to the item's "a dashboard that reports the two apart").
+Last altered 13 December 2026 (Phase 254: `tool spatial arithmetic` also reads
+ the item's calculator -- the nine expressions computed from the layout alone,
+ the join rule and the angle channel's twenty operations (the reader is
+ `reasoning/scene_calculator.py`, and `tools spatial-calc` is its front door).
+Last altered 13 December 2026 (Phase 253: `tool spatial arithmetic` also reads
+ the machine's own structures through the encoding -- 24, 4,096 and 759 parts
+ name 10, 2,046 and -377, each naming its count again, so the encoding says a
+ structure's size and nothing else -- and the channel at a structure's own
+ scale, where 25 of 25 distances read nothing).
+Last altered 13 December 2026 (Phase 252: `tool spatial arithmetic`, the
+ intake item's encoding, threshold and precedence read exactly, marks first
+ -- `spatial_arithmetic` was measurement-only and is reached by a question
+ now, so its declaration in :data:`MEASUREMENT_ONLY` is gone).
+Last altered 13 December 2026 (Phase 249: `tool rgb space`, the supplied RGB
+ study's space on the machine's own 4,096 codewords, marks first -- `rgb_space`
+ was measurement-only and is reached by a question now, so its declaration in
+ :data:`MEASUREMENT_ONLY` is gone).
+Last altered 13 December 2026 (the three supplied readings reached by a
+question: `tool nowmoment ladder`, `tool ghost census` and `tool ubp
+lexicon`, each with its marks declared before its figures; the two reasoning
+modules among them were undeclared in the wiring census and are now reached
+through this module's import graph).
+Last altered 11 December 2026 (the two supplied items the owner made ready:
+ `tool elf`, the elf calculator read by the tree's own integer interpreter --
+ 1,000 of 1,000 programs valid at 196,967 instructions, the item's own figure
+ -- and `tool squares`, the square table read exactly, its angle-0 rows
+ verified in Fraction arithmetic and its score a rational interval; the
+ commands the records' `glm_use` entries take).
+Last altered 11 December 2026 (the owner's forty school questions: `tool
+ school`, all forty asked once through the routed path, with what each refusal
+ requires -- one operation, one fact, or a wall -- so the list can be worked
+ and kept).
+Last altered 11 December 2026 (the roadmap's P6: `tool source`, the source
+ index -- the file a name is written in, resolved through a module's imports,
+ or refused when several files write the name or the register and the source
+ disagree).
+Last altered 10 December 2026 (the roadmap round, P2's adversarial half:
+ `tool adversarial`, the 36 declared cases scored on confident wrong answers
+ first; the command the record's `glm_use` entry records).
 Last altered 10 December 2026 (the roadmap round, P4: `tool dialogue`, the
  typed multi-turn state of the roadmap's P4 -- a clarification request where a
  reference is ambiguous, two scales never added, and a refusal carried forward.
@@ -104,6 +165,11 @@ fragments of the later toolbox that survive in the supplied Rule 30 rounds
 Rule 30 rounds' own tools (claim, theorem, discuss, pipeline) are supplied
 material, not part of the GLM, and are not added.  Each rebuilt function says
 so in its docstring.*
+
+*Last altered 12 December 2026 (Phase 220: ``tool llvq`` cites the proof of its
+count -- ``LeechShellCount.lean``'s ``shellArr_correct`` and
+``leech_shell_sizes`` -- after the figure it already gave,
+`studies/LEECH_SHELL_COUNT_STUDY.md` §8).*
 """
 
 from __future__ import annotations
@@ -254,8 +320,15 @@ def _llvq(arg: str) -> ToolResult:
                if n in stored and stored[n] != c]
     kissing = dict(census)[2]
     shells = "; ".join(f"norm {n}: {c}" for n, c in rows)
+    #  Phase 220: the count is a theorem, and the answer says so.  The phrase
+    #  "counted from the Golay census" stays, because the pinned answers and
+    #  the frozen paths read it (studies/LEECH_SHELL_COUNT_STUDY.md §7.3).
     text = (f"llvq: {len(rows)} Leech shells counted from the Golay census "
-            f"({shells}); kissing number {kissing}")
+            f"({shells}); kissing number {kissing}; and the counting is "
+            f"proved -- RequestProject/GLM/LeechShellCount.lean's "
+            f"`shellArr_correct` says that for every t the count is the "
+            f"lattice's own, and `leech_shell_sizes` states these counts as "
+            f"theorems, so the table is not only computed")
     if refuted:
         text += ("; the stored catalogue of reasoning/llvq.py disagrees at "
                  + ", ".join(f"norm {n} ({old}, not {new})"
@@ -523,6 +596,14 @@ def _compare(arg: str) -> ToolResult:
             f"A binary64 would answer {answer['rounded']}.",
             {"left": left, "right": right, "order": answer["order"],
              "exact_rationals": True, "rounded": answer["rounded"]})
+    if answer.get("exact_surds"):
+        return ToolResult(
+            True, f"{left} is equal to {right}: both sides have the same "
+            f"canonical surd form ({certificate['left_form']} and "
+            f"{certificate['right_form']}), so equality needs no budget. "
+            f"A binary64 would answer {answer['rounded']}.",
+            {"left": left, "right": right, "order": answer["order"],
+             "exact_surds": True, "rounded": answer["rounded"]})
     return ToolResult(
         True, f"{left} is {answer['order']} {right}: decided at "
         f"{answer['decided_at']} bits, with {left} at "
@@ -531,6 +612,545 @@ def _compare(arg: str) -> ToolResult:
         f"{answer['rounded']}.",
         {"left": left, "right": right, "order": answer["order"],
          "decided_at": answer["decided_at"], "rounded": answer["rounded"]})
+
+
+def _packing_squares(row) -> str:
+    """The exact coordinate list of one packing control, as text."""
+    return "; ".join(
+        f"square {i + 1}: ({', '.join(str(v) for v in c)})"
+        for i, c in enumerate(row["coords"]))
+
+
+def _packing_figures(row) -> dict:
+    """The exact coordinate figures of one packing control."""
+    return {"grid": row["name"], "alpha": str(row["alpha"]),
+            "steps": row["steps"],
+            "coords": [[str(v) for v in c] for c in row["coords"]]}
+
+
+def _simplex(arg: str) -> ToolResult:
+    """An exact rational linear program, zero-sum game or packing step, or a refusal.
+
+    ``tool simplex max <objective>; <constraints>`` maximizes the written
+    objective over non-negative variables in exact ``Fraction`` arithmetic;
+    ``tool simplex game <rows>`` returns the exact value and both optimal
+    mixed strategies of a zero-sum game; ``tool simplex packing <5|10>``
+    returns the coupled packing step's final coordinates.  With no argument it
+    runs the eight declared marks of ``studies/EXACT_SIMPLEX_STUDY.md`` §2.
+    """
+    from ..reasoning import exact_simplex as xs
+    text = arg.strip()
+    if not text:
+        report = xs.simplex_report()
+        marks = "; ".join(
+            f"{m['mark']} {'holds' if m['holds'] else 'FAILS'}"
+            for m in report["marks"])
+        return ToolResult(
+            bool(report["holds"]),
+            f"exact simplex: {report['held']} of {report['of']} marks hold "
+            f"({marks}); Beale's cycling program stops at "
+            f"{report['beale']}; the zero-sum game has value "
+            f"{report['game']['value']} with row strategy "
+            f"({', '.join(report['game']['row'])}) and column strategy "
+            f"({', '.join(report['game']['column'])}); the coupled packing "
+            f"step reaches alpha {report['packing']['n=5']} and "
+            f"{report['packing']['n=10']} on the n=5 and n=10 grids, and "
+            f"`tool simplex packing 5` or `tool simplex packing 10` answers "
+            f"every final coordinate exactly.",
+            {"held": report["held"], "of": report["of"],
+             "marks": [(m["mark"], m["holds"]) for m in report["marks"]]})
+    if text.lower().startswith("packing"):
+        rest = text[7:].strip()
+        if not rest:
+            rows = xs.packing_controls()
+            parts = []
+            for row in rows:
+                parts.append(
+                    f"{row['name']} reaches alpha {row['alpha']} in "
+                    f"{row['steps']} step(s): {_packing_squares(row)}")
+            return ToolResult(
+                True,
+                "simplex packing: " + " | ".join(parts)
+                + "; the rotated squares use the supplied rational proxy "
+                + "181/256 for sqrt(2)/2; every value is exact (Fractions).",
+                {"grids": [_packing_figures(row) for row in rows]})
+        try:
+            row = xs.packing_grid(rest)
+        except ValueError as error:
+            return ToolResult(False, f"refused: {error}")
+        step_word = "step" if row["steps"] == 1 else "steps"
+        return ToolResult(
+            True,
+            f"simplex packing: the coupled packing step on the {row['name']} "
+            f"grid reaches alpha {row['alpha']} in {row['steps']} "
+            f"{step_word}; the {len(row['coords'])} squares are "
+            f"(x, y, cos, sin): {_packing_squares(row)}; the rotated squares "
+            f"use the supplied rational proxy 181/256 for sqrt(2)/2; every "
+            f"value is exact (Fractions).",
+            _packing_figures(row))
+    if text.lower().startswith("game"):
+        rest = text[4:].strip()
+        if not rest:
+            return ToolResult(
+                False, "refused: give a payoff matrix as rows separated by ';' "
+                "and entries by ',', as 'tool simplex game 0,-2,3; 2,0,-1; "
+                "-3,1,0'")
+        try:
+            answer = xs.solve_zero_sum_game(xs.parse_payoff(rest))
+        except ValueError as error:
+            return ToolResult(False, f"refused: {error}")
+        return ToolResult(
+            True,
+            f"simplex game: the value of the zero-sum game is "
+            f"{answer['value']}; the row player's optimal strategy is "
+            f"({', '.join(str(p) for p in answer['row'])}) and the column "
+            f"player's is ({', '.join(str(p) for p in answer['column'])}); "
+            f"every value is exact (Fractions).",
+            {"value": str(answer["value"]),
+             "row": [str(p) for p in answer["row"]],
+             "column": [str(p) for p in answer["column"]]})
+    try:
+        program, solution = xs.solve_linear_program(text)
+    except ValueError as error:
+        return ToolResult(False, f"refused: {error}")
+    names = program["variables"]
+    point = ", ".join(f"{name}={value}"
+                      for name, value in zip(names, solution.point))
+    return ToolResult(
+        True,
+        f"simplex: the maximum of the written objective is {solution.value}, "
+        f"at {point}; every value is exact (Fractions), and every variable "
+        f"is non-negative.",
+        {"value": str(solution.value),
+         "point": {name: str(value)
+                   for name, value in zip(names, solution.point)}})
+
+
+def _adversarial(arg: str) -> ToolResult:
+    """The adversarial set, or one declared case (the roadmap round's P2 half).
+
+    ``tool adversarial`` reports the six marks over the 36 declared cases and
+    the safe coverage; ``tool adversarial <key>`` shows one question and what
+    the machine said.  The labels are the declarations of
+    :mod:`glm_universal.reasoning.adversarial_tasks`; the measurement is
+    :mod:`glm_universal.reasoning.adversarial_guard`.
+    """
+    from ..reasoning import adversarial_guard as ag
+    from ..reasoning import adversarial_tasks as at
+    key = arg.strip().lower()
+    if not key:
+        report = ag.guard_report()
+        return ToolResult(
+            True, f"adversarial set: {report['cases']} declared cases "
+            f"({at.report()['refusing']} that must be refused, "
+            f"{at.report()['controls']} that must be answered); "
+            f"{report['held']} of {report['of']} marks hold, "
+            f"{len(report['wrong'])} confident wrong answer(s), "
+            f"{len(report['silent'])} refusal(s) that do not name their "
+            f"witness, safe coverage {report['safe_coverage']}. Name a case "
+            f"for its question and answer, as `tool adversarial name-carbn`.",
+            {"cases": report["cases"],
+             "marks": [(m["mark"], m["held"], m["of"]) for m in report["marks"]],
+             "wrong": report["wrong"],
+             "safe_coverage": report["safe_coverage"]})
+    case = next((c for c in at.all_cases() if c[0] == key), None)
+    if case is None:
+        known = ", ".join(c[0] for c in at.all_cases())
+        return ToolResult(False, f"refused: no case named {arg.strip()!r}; the "
+                          f"cases are {known}")
+    got = ag.outcome_of(ag._session(), case)
+    verdict = ("answered, and the answer names its witness" if got["right"]
+               and got["answered"] else
+               "refused, and the refusal names its witness" if got["right"]
+               else "answered where the declaration says refuse" if got["wrong"]
+               else "refused without naming its witness")
+    return ToolResult(True,
+                      f"{case[0]} ({got['kind']}): {case[1]!r} -> {verdict}. "
+                      f"{got['text']}",
+                      {"case": case[0], "kind": got["kind"],
+                       "answered": got["answered"], "right": got["right"],
+                       "witness": got["witness"]})
+
+
+def _dashboard(arg: str) -> ToolResult:
+    """Safety and coverage, set by set (the dashboard the roadmap's P2 asks for).
+
+    ``tool dashboard`` runs every scored set the tree holds through the path a
+    user reaches and prints one table: the answers gained (safe coverage) with
+    the confident wrong answers beside them, apart, never in one score;
+    ``tool dashboard <set>`` runs one named set.  Every figure is recomputed by
+    :mod:`glm_universal.reasoning.answer_dashboard`.
+    """
+    from ..reasoning import answer_dashboard as ad
+    text = " ".join(arg.split()).strip()
+    if not text:
+        report = ad.dashboard_report()
+        return ToolResult(True, ad.render(report),
+                          {"sets": list(report["sets"]),
+                           "cases": report["total"]["cases"],
+                           "wrong": len(report["wrong"]),
+                           "form_miss": len(report["form_miss"]),
+                           "safe_coverage": report["total"]["coverage_text"],
+                           "marks": [(m["mark"], m["held"], m["of"])
+                                     for m in report["marks"]]})
+    named = {name.lower(): name for name in ad.SETS}.get(text.lower())
+    if named is None:
+        return ToolResult(False, f"refused: no set named {arg.strip()!r}; the "
+                          f"sets are {', '.join(ad.SETS)}")
+    rows = ad.rows_for(named)
+    counts = ad.tally(rows)
+    return ToolResult(True,
+                      f"{named}: {counts['cases']} cases, "
+                      f"{counts['answered']} answered, "
+                      f"{counts['refused right']} refused right, "
+                      f"{counts['gap']} refused where an answer was owed, "
+                                                f"{counts['silent']} refusal(s) that name no witness, "
+                          f"{counts['wrong']} confidently wrong, "
+                          f"{counts['form miss']} right value(s) in the wrong "
+                          f"form; safe coverage "
+                          f"{counts['coverage_text']} = {counts['safe']} of "
+                          f"{counts['cases']}, with the wrong count kept apart."
+                          + (f" Wrong: {', '.join(counts['wrong_keys'])}."
+                             if counts["wrong_keys"] else "")
+                          + (f" Right value, wrong form: "
+                             f"{', '.join(counts['form_miss_keys'])}."
+                             if counts["form_miss_keys"] else ""),
+                          {"set": named, **{k: counts[k] for k in
+                                             ("cases", "answered", "wrong",
+                                              "form miss", "coverage_text")}})
+
+
+def _school(arg: str) -> ToolResult:
+    """The forty supplied school questions, and what each refusal needs.
+
+    ``tool school`` asks all forty through the path a user reaches **twice** --
+    as the owner supplied them, and as the machine reads them -- prints one
+    verdict each, and says what a refusal requires: one declared operation, one
+    declared fact, or a wall the tree does not model.  ``tool school
+    school-06`` prints one case, its answer key and its need.
+    """
+    from ..evaluation import school_forty as sf
+    text = " ".join(arg.split()).strip()
+    if not text:
+        report = sf.school_report()
+        total = report["total"]
+        return ToolResult(True, sf.render(report),
+                          {"cases": total["cases"], "right": total["right"],
+                           "refused": total["refused"], "wrong": total["wrong"],
+                           "needs": total["needs"],
+                           "safe_coverage": total["coverage_text"],
+                           "marks": [(m["mark"], m["held"], m["of"])
+                                     for m in report["marks"]]})
+    key = text.lower()
+    for item in sf.CASES:
+        if item.key == key or str(item.number) == key:
+            return ToolResult(True,
+                              f"{item.key} ({item.topic}, {item.difficulty}): "
+                              f"{item.question} -- the key says {item.answer}. "
+                              f"Need: {item.need}. {item.why}",
+                              {"case": item.key, "need": item.need,
+                               "expect": list(item.expect), "why": item.why})
+    return ToolResult(False, f"refused: no case named {arg.strip()!r}; the "
+                      f"cases are school-01 to school-40")
+
+
+def _elf(arg: str) -> ToolResult:
+    """The supplied elf calculator, read by the tree's own interpreter.
+
+    ``tool elf`` decides all 1,000 supplied programs -- every target reached,
+    inside the value limit, with every division exact -- and prints what the
+    item's own report says beside the count.  ``tool elf scored_0001`` runs one
+    program and says what it computes, or refuses it by cause.
+    """
+    from ..reasoning import elf_program as ep
+    text = " ".join(arg.split()).strip()
+    if not text:
+        report = ep.elf_report()
+        declared = report["files"][ep.DECLARED_FILE]
+        second = report["files"][ep.SECOND_FILE]
+        message = (
+            f"the elf calculator read exactly: {declared['valid']} of "
+            f"{declared['rows']} programs in {ep.DECLARED_FILE} reach every "
+            f"target, inside the value limit and with every division exact, "
+            f"for {declared['total_instructions']} instructions. The item's "
+            f"own report gives 1,000 programs and 196,967 instructions. "
+            f"{ep.SECOND_FILE} holds a second valid set: {second['valid']} of "
+            f"{second['rows']} programs, {second['total_instructions']} "
+            f"instructions, "
+            f"{declared['total_instructions'] - second['total_instructions']} "
+            f"fewer. {report['held']} of {report['of']} declared marks hold.")
+        return ToolResult(True, message, {
+            "declared_valid": declared["valid"],
+            "declared_instructions": declared["total_instructions"],
+            "second_valid": second["valid"],
+            "second_instructions": second["total_instructions"],
+            "marks": [(m["mark"], m["holds"]) for m in report["marks"]]})
+    key = text.lower()
+    try:
+        answer = ep.answer_text(key)
+    except KeyError:
+        return ToolResult(
+            False, f"refused: no elf puzzle named {text!r}; the ids run as "
+                   f"scored_0001 to scored_1000")
+    return ToolResult(True, answer, {"puzzle": key})
+
+
+def _reach(arg: str) -> ToolResult:
+    """The elf method as a costed derivation on the answering path.
+
+    ``tool reach`` prices the GLM's own landmark counts from the declared
+    given: the shortest exact instruction program the machine finds for each,
+    or the refusal by name where the budget or the layer cap stops it.
+    ``tool reach 24`` prices one target, and ``tool reach 24 from 2 3 4``
+    prices it from other given values, which shows the cost is relative.
+    """
+    import re as _re
+    from ..reasoning import reach_program as rp
+    text = " ".join(arg.split()).strip().lower().rstrip("?.")
+    if not text or text in ("landmarks", "the landmarks"):
+        report = rp.wide_reach_report()
+        parts = []
+        for row in report["census"]:
+            if row["steps"] is None:
+                parts.append(f"{row['value']} refused ({row['cause']})")
+            else:
+                parts.append(f"{row['value']} in {row['steps']} "
+                             f"({row['program']})")
+        message = (
+            f"the GLM's landmark counts priced by the elf method from the "
+            f"given {', '.join(str(s) for s in rp.SEEDS)}, inside "
+            f"{rp.WIDE_INSTRUCTION_BUDGET} exact instructions by the wider "
+            f"goal-directed search where the layer cap of "
+            f"{rp.LAYER_CAP} states stops the layer search: " + "; ".join(parts) +
+            f". {report['held']} of {report['of']} declared marks hold.")
+        return ToolResult(True, message, {
+            "priced": sum(1 for r in report["census"]
+                          if r["steps"] is not None),
+            "refused": sum(1 for r in report["census"]
+                           if r["steps"] is None),
+            "marks": [(m["mark"], m["holds"]) for m in report["marks"]]})
+    target_text, _, seed_text = text.partition(" from ")
+    target_text = target_text.replace("the number ", "").strip()
+    try:
+        target = int(target_text)
+    except ValueError:
+        return ToolResult(
+            False, "refused: give a target number, as 'tool reach 24', "
+                   "optionally 'from 2 3 4', or nothing for the landmarks")
+    seeds = rp.SEEDS
+    if seed_text.strip():
+        try:
+            seeds = tuple(int(part) for part
+                          in _re.split(r"[,\s]+", seed_text.strip()) if part)
+        except ValueError:
+            return ToolResult(
+                False, f"refused: the given values {seed_text.strip()!r} are "
+                       f"not whole numbers")
+        if not seeds:
+            return ToolResult(False, "refused: no given value was named")
+    try:
+        priced = rp.wide_price(target, seeds)
+    except rp.ReachRefusal as refusal:
+        return ToolResult(False, f"{target} is not priced: "
+                                 f"{refusal.cause}: {refusal.detail}")
+    return ToolResult(True, rp.wide_answer_text(target, seeds),
+                      {"target": target, "seeds": list(seeds),
+                       "steps": priced["steps"], "states": priced["states"]})
+
+
+def _place(arg: str) -> ToolResult:
+    """The square-packing method as a certificate (11 December 2026).
+
+    ``tool place`` reads the three laws the method carries: every beat
+    carries a tilted square and no tie does, the clearance has an exactly
+    summed price, and the tilts have an exactly summed gain.  ``tool place
+    pair`` certifies a declared two-square arrangement in the exact word
+    arithmetic, and ``tool place row 5`` states one supplied row's density and
+    the word it is written in.
+    """
+    from fractions import Fraction
+    from ..reasoning import placement as pl
+    from ..reasoning import square_table as st
+    from ..reasoning.exact_forms import decimal
+    text = " ".join(arg.split()).strip().lower().rstrip("?.")
+    if not text or text in ("method", "the method", "census"):
+        report = pl.packing_report()
+        law = report["law"]
+        tie_low, tie_high = law["tie_price"]
+        gain_low, gain_high = law["tilt_gain"]
+        pair = report["pair"]
+        message = (
+            f"the packing method, read from the supplied table: "
+            f"{law['beats']} of the {law['rows']} rows beat the grid and every "
+            f"one carries a tilted square; the {law['ties']} that tie carry "
+            f"none, so one word sits at the grid and the second word is what "
+            f"buys the density. The ties' excess over the grid is "
+            f"{decimal(tie_low, 15)} of score, and the tilts' gain is "
+            f"{decimal(gain_low, 9)}. A declared pair certifies exactly: "
+            f"clearance {pair['clearance']}, density "
+            f"{pl.density_text(pair['density'], 6)}. {report['held']} of "
+            f"{report['of']} declared marks hold.")
+        return ToolResult(True, message, {
+            "beats": law["beats"], "ties": law["ties"],
+            "tilted_rows": law["tilted_rows"],
+            "tie_price": decimal(tie_low, 15),
+            "tilt_gain": decimal(gain_low, 9),
+            "marks": [(m["mark"], m["holds"]) for m in report["marks"]]})
+    if text in ("pair", "the pair"):
+        verdict = pl.demo_pair()
+        position = "outside" if verdict["outside"] else "inside"
+        message = (
+            f"the declared pair: one axis square and one at 45 degrees, in a "
+            f"box of side 1+sqrt(2). The certificate: {position}, "
+            f"{verdict['pairs']} pair apart, clearance {verdict['clearance']} "
+            f"({len(verdict['contacts'])} exact contact), "
+            f"{len(verdict['violations'])} violations. The density is "
+            f"6-4*sqrt(2) = {pl.density_text(verdict['density'], 6)}.")
+        return ToolResult(True, message, {
+            "ok": verdict["ok"], "clearance": str(verdict["clearance"]),
+            "contacts": len(verdict["contacts"]),
+            "density": pl.density_text(verdict["density"], 6)})
+    if text.startswith("row "):
+        try:
+            n = int(text[4:].strip())
+        except ValueError:
+            return ToolResult(False, "refused: give a row number, as "
+                                     "'tool place row 5'")
+        rows = st.read_table()
+        if n not in rows:
+            return ToolResult(
+                False, f"refused: the supplied table holds no row {n}; its "
+                       f"rows run from 1 to 1000")
+        row = rows[n]
+        density = Fraction(n) / (row.side * row.side)
+        angle = next((a for _x, _y, a in row.squares if a != 0), None)
+        if angle is None:
+            word = "every square at angle 0, the axis word"
+            bracket = None
+        else:
+            bracket = pl.certify_bracket(row.squares, row.side)
+            lo, hi = bracket["clearance"]
+            word = (
+                f"a stored angle {decimal(angle, 12)} radians, which is not an "
+                f"exact word; the bracket track decides it at "
+                f"{bracket['depth']} bits: {bracket['verdict']}, "
+                f"{bracket['violations']} overlaps, {bracket['ambiguous']} "
+                f"undecided, clearance [{decimal(lo, 12)}, "
+                f"{decimal(hi, 12)}], and the pose sits "
+                f"{decimal(bracket['side_gap'], 12)} inside the stored side")
+        message = (
+            f"row {n}: the side is {decimal(row.side, 12)} against a grid "
+            f"side of {st.grid_side(n)}, so it "
+            f"{'beats' if st.beats_grid(n, row.side) else 'does not beat'} "
+            f"the grid; {n} unit squares in that box use a density of "
+            f"{decimal(density, 9)}. {word}.")
+        return ToolResult(True, message, {
+            "row": n, "density": decimal(density, 9),
+            "beats": st.beats_grid(n, row.side),
+            "bracket": None if bracket is None else bracket["verdict"]})
+    if text.startswith("declared "):
+        text = arg.split("declared", 1)[1].strip()
+    if " at " in text:
+        try:
+            items, side = pl.parse_placement(text)
+            verdict = pl.certify(items, side)
+        except pl.PlacementRefusal as exc:
+            return ToolResult(False, f"refused: {exc.cause}: {exc.detail}")
+        position = "inside" if verdict["ok"] else "not certified"
+        message = (
+            f"the declared placement: {verdict['squares']} squares in a box "
+            f"of side {pl.density_text(pl.Surd(side), 12)}. The certificate: "
+            f"{position}, {verdict['pairs']} pairs, clearance "
+            f"{pl.density_text(verdict['clearance'], 12)}, "
+            f"{len(verdict['contacts'])} exact contacts, "
+            f"{len(verdict['violations'])} violations, "
+            f"{len(verdict['outside'])} squares outside. The density is "
+            f"{pl.density_text(verdict['density'], 9)}.")
+        return ToolResult(True, message, {
+            "ok": verdict["ok"], "squares": verdict["squares"],
+            "pairs": verdict["pairs"],
+            "clearance": pl.density_text(verdict["clearance"], 12),
+            "contacts": len(verdict["contacts"]),
+            "violations": len(verdict["violations"]),
+            "density": pl.density_text(verdict["density"], 9)})
+    return ToolResult(
+        False, "refused: give 'pair', 'row <n>', a declared placement "
+               "('x y word; ... at side') or nothing for the method")
+
+
+def _squares(arg: str) -> ToolResult:
+    """The supplied square table, read and scored exactly.
+
+    ``tool squares`` reads the 1,000 table rows and the 500,500-row
+    submission, verifies every all-angle-0 row in ``Fraction`` arithmetic,
+    refuses the rotated rows by name, states the score as a rational interval
+    and decides each row against the grid in integers.  ``tool squares 26``
+    reports one row.
+    """
+    from ..reasoning import square_table as st
+    text = " ".join(arg.split()).strip().lstrip("n=").strip()
+    if not text:
+        report = st.square_report()
+        by_mark = {m["mark"]: m for m in report["marks"]}
+        s2 = by_mark["S2"]["measured"]
+        s3 = by_mark["S3"]["measured"]
+        s4 = by_mark["S4"]["measured"]
+        nests = "nests inside it" if s3["deeper_nested"] else "does not nest"
+        contains = "contains it" if s3["contains"] else "does not contain it"
+        s3_word = "holds" if by_mark["S3"]["holds"] else "fails"
+        message = (
+            f"the supplied square table read exactly: {report['table_rows']} "
+            f"rows and {report['submission_rows']} submission rows; "
+            f"{s2['verified']} rows verified in Fraction arithmetic with "
+            f"{s2['overlaps']} overlaps and {s2['outside_box']} squares "
+            f"outside the box, {s2['refused_rotated']} refused as rotated, "
+            f"{s2['pairs_decided']} pairs decided. {s4['beating_grid']} rows "
+            f"beat the grid, decided in integers. At {s3['depth']} bits the "
+            f"score lies in [{s3['low']}, {s3['high']}], and a run at twice "
+            f"the depth {nests}. The table's own meta records "
+            f"{s3['score_true']} and the interval {contains}, so mark S3 "
+            f"{s3_word}. {report['held']} of {report['of']} declared marks "
+            f"hold.")
+        return ToolResult(True, message, {
+            "table_rows": report["table_rows"],
+            "submission_rows": report["submission_rows"],
+            "verified": s2["verified"], "refused_rotated": s2["refused_rotated"],
+            "beating_grid": s4["beating_grid"],
+            "score_low": s3["low"], "score_high": s3["high"],
+            "score_true": s3["score_true"],
+            "marks": [(m["mark"], m["holds"]) for m in report["marks"]]})
+    if not text.isdigit():
+        return ToolResult(
+            False, "refused: give a row number, as 'tool squares 26', or "
+                   "nothing for the census")
+    n = int(text)
+    rows = st.read_table()
+    if n not in rows:
+        return ToolResult(
+            False, f"refused: the supplied table holds no row {n}; its rows "
+                   f"run from 1 to 1000")
+    row = rows[n]
+    verdict = st.verify_row(n, row.side, row.squares)
+    from ..reasoning.exact_forms import decimal
+    side = decimal(row.side, 12)
+    if verdict["refused"]:
+        return ToolResult(
+            True, f"row {n}: refused, {verdict['refused']} -- a stored angle "
+                  f"is a rational number whose cosine is transcendental, so no "
+                  f"exact half-extent exists in the item's own vocabulary. Its "
+                  f"side is {side} against a grid side of {st.grid_side(n)}.",
+            {"row": n, "refused": verdict["refused"], "side": side})
+    return ToolResult(
+        True, f"row {n}: the side is {side} against a grid side of "
+              f"{st.grid_side(n)}, so it {'beats' if st.beats_grid(n, row.side)
+              else 'does not beat'} the grid. {verdict['squares']} squares "
+              f"decided {verdict['pairs']} pairs with {verdict['overlaps']} "
+              f"overlaps and {verdict['outside']} squares outside the box; "
+              f"the worst excess is {verdict['worst_excess']}, inside the "
+              f"item's own clearance of {st.FIT_CLEARANCE}.",
+        {"row": n, "side": side, "grid": st.grid_side(n),
+         "beats_grid": st.beats_grid(n, row.side),
+         "overlaps": verdict["overlaps"], "outside": verdict["outside"]})
 
 
 def _dialogue(arg: str) -> ToolResult:
@@ -578,27 +1198,82 @@ def _dialogue(arg: str) -> ToolResult:
                        "got": list(got["outcome"])})
 
 
+def _tie_forward(arg: str) -> ToolResult:
+    """The tie-forward dialogues of BUILD_ORDER.md item 5, replayed or counted.
+
+    ``tool tie-forward present-electroneg-largest`` replays one of the 24
+    declared dialogues -- set-capable description, field-of-each, extremum
+    over the present rows, and the ambiguity guards.  ``tool tie-forward``
+    gives the census and the marks.
+    """
+    from ..reasoning import tie_forward as tf
+    from ..reasoning import tie_forward_tasks as tt
+    raw = arg.strip()
+    if not raw:
+        report = tf.tie_forward_report()
+        census = tt.report()
+        control = report["control"]
+        return ToolResult(
+            True, f"tie-forward: {census['cases']} declared, 6 each of "
+            f"{len(tt.GROUPS)} groups -- many, each, present-extremum, guard; "
+            f"the layer holds {report['held']} of {report['of']} marks, "
+            f"{len(report['wrong'])} confident wrong and {len(report['silent'])} "
+            f"silent; control: {control['new_as_declared']} of "
+            f"{control['new_cases']} new cases as declared with set operations "
+            f"off, old marks {control['old_marks']} of {control['old_of']}. "
+            f"Name a case for it turn by turn, as `tool tie-forward "
+            f"many-fourteen`.",
+            {"dialogues": census["cases"], "groups": census["groups"],
+             "marks": [(m["mark"], m["held"], m["of"])
+                       for m in report["marks"]],
+             "control": control})
+    wanted = raw.lower()
+    by_key = {c[0].lower(): c for c in tt.all_cases()}
+    case = by_key.get(wanted)
+    if case is None:
+        known = ", ".join(c[0] for c in tt.all_cases())
+        return ToolResult(False, f"refused: no tie-forward dialogue named "
+                          f"{raw!r}; the twenty-four are {known}")
+    key = case[0]
+    got = tf.outcome_of(tf.DS.Dialogue(tf._session()), case[1])
+    text = tf.render_tie_forward(key)
+    return ToolResult(True, text,
+                      {"dialogue": key, "declared": list(case[2]),
+                       "got": list(got["outcome"])})
+
+
 def _plan(arg: str) -> ToolResult:
-    """A typed derivation plan, run over one pre-registered task (the roadmap round).
+    """A typed derivation plan, over a pre-registered task or one the caller declares.
 
     ``tool plan S1`` runs the plan of task S1 and answers with the composed
     value and the steps that reached it, or refuses at the first precondition
     that fails and names it.  ``tool plan`` gives the census of the thirty
-    tasks.  Every figure is recomputed by
+    tasks.  ``tool plan declared <premises> at <question>`` runs the same four
+    checks over premises the caller writes -- ``name=value unit`` items
+    separated by ``;`` -- so a derivation is not limited to the thirty stored
+    tasks (11 December 2026).  Every figure is recomputed by
     :mod:`glm_universal.reasoning.derivation_planner`.
     """
     from ..reasoning import derivation_planner as dp
     from ..reasoning import derivation_tasks as dt
-    text = arg.strip().upper()
+    raw = arg.strip()
+    if raw.lower().startswith("declared "):
+        return _plan_declared(raw[len("declared "):].strip())
+    text = raw.upper()
     if not text:
         report = dp.planner_report()
+        declared = dp.declared_report()
         return ToolResult(
             True, f"derivation tasks: {len(dt.TASKS)} pre-registered, {dt.PER_KIND} of "
             f"each of {len(dt.KINDS)} kinds; the planner holds "
             f"{report['held']} of {report['of']} marks -- six of six solvable tasks "
             f"exact, no confident wrong answer, and every control refused at its own "
-            f"first precondition. Name a task id for its plan, as `tool plan S1`.",
-            {"tasks": len(dt.TASKS), "marks": dict(report)})
+            f"first precondition -- and {declared['held']} of {declared['of']} with "
+            f"the declared path. Name a task id for its plan, as `tool plan S1`, or "
+            f"declare one: `tool plan declared distance=150 m; time=25 s at what is "
+            f"its speed`.",
+            {"tasks": len(dt.TASKS), "marks": dict(report),
+             "declared_marks": dict(declared)})
     task = next((t for t in dt.TASKS if t.id == text), None)
     if task is None:
         known = ", ".join(t.id for t in dt.TASKS)
@@ -619,6 +1294,32 @@ def _plan(arg: str) -> ToolResult:
         f"{got['precondition']} precondition -- {got['text']}. The plan was "
         f"{steps}.",
         {"task": task.id, "kind": task.kind, "refused": True,
+         "precondition": got["precondition"], "witness": got["witness"]})
+
+
+def _plan_declared(body: str) -> ToolResult:
+    """One derivation the caller declares, run through the planner.
+
+    A text that is not a declaration is refused with the reason; a derivation
+    that is a plan but fails a precondition answers with the refusal and the
+    precondition that failed, as a stored task does.  No premise is invented:
+    the answer moves with the numbers the caller wrote.
+    """
+    from ..reasoning import derivation_planner as dp
+    got = dp.plan_declared(body)
+    if got["precondition"] == "declaration":
+        return ToolResult(False, str(got["text"]))
+    if got["ok"]:
+        return ToolResult(
+            True, f"declared: {body} Answer {got['answer']}, under the "
+            f"{got['law']} law. The law, the data, the units and the unknowns "
+            f"were checked in that order, then the value was computed exactly.",
+            {"declared": body, "answer": got["answer"], "law": got["law"],
+             "plan": list(dp.DECLARED_PLAN)})
+    return ToolResult(
+        True, f"declared: {body} Refused at the {got['precondition']} "
+        f"precondition -- {got['text']}.",
+        {"declared": body, "refused": True,
          "precondition": got["precondition"], "witness": got["witness"]})
 
 
@@ -1374,11 +2075,80 @@ def _best_approximation(arg: str) -> ToolResult:
 #: tool.  ``wiring_census`` fails a module that is neither reached from the
 #: runtime nor named here, so a new study module cannot be left behind
 #: silently (Phase 136).
+def _world(arg: str) -> ToolResult:
+    """The world's table beside the machine's (the roadmap's P5).
+
+    ``tool world`` prints the four-class discrepancy report; ``tool world
+    unvalidated`` names the register values with no external record; and
+    ``tool world <a record, an element or a quantity>`` answers one record with
+    both values, its class and its source.  Every figure is recomputed by
+    :mod:`glm_universal.reasoning.external_truth`, which writes nothing.
+    """
+    from ..reasoning import external_truth as xt
+    text = " ".join(arg.split()).strip()
+    result = xt.report()
+    if not text:
+        counts = result["classes"]
+        return ToolResult(True, xt.render_report(result),
+                          {"records": result["of"],
+                           "by_domain": result["by_domain"],
+                           "supported": counts[xt.SUPPORTED],
+                           "source_dependent": counts[xt.SOURCE_DEPENDENT],
+                           "inconsistent": counts[xt.INCONSISTENT],
+                           "unvalidated": result["unvalidated"],
+                           "files_unchanged": result["digests_match"]})
+    if text.lower() in ("unvalidated", "unvalidated values",
+                        "without a record"):
+        return ToolResult(True, xt.unvalidated_text(result),
+                          {"unvalidated": result["unvalidated"],
+                           "held": result["held_symbols"]})
+    row = xt.about(text)
+    if not row:
+        return ToolResult(False, f"refused: no external record names {text!r}; "
+                          "the report answers a record id, an element, or a "
+                          "quantity it holds, and nothing names the whole table")
+    return ToolResult(True, xt.say(row),
+                      {"id": row["id"], "class": row["class"],
+                       "domain": row["domain"], "status": row["status"]})
+
+
+def _source(arg: str) -> ToolResult:
+    """``tool source`` -- the roadmap's P6: where a name is written.
+
+    ``tool source`` prints the register's census; ``tool source NAME`` answers
+    the file that writes NAME, refusing an ambiguous name by naming the files
+    that write it; and ``tool source MODULE NAME`` resolves the name through
+    that module's imports.  Every claim is checked against the source: a
+    register whose span no longer matches its file is refused, not answered.
+    """
+    from ..reasoning import program_register as pr
+    text = " ".join(arg.split()).strip()
+    register = pr.index()
+    if not text:
+        figures = {"definitions": len(register["entries"]),
+                   "files": len(register["files"]),
+                   "names": len({e["name"] for e in register["entries"]})}
+        return ToolResult(True,
+                          f"source: {figures['definitions']} definitions in "
+                          f"{figures['files']} files of the package, "
+                          f"{figures['names']} names; each entry carries its "
+                          "module, signature, imports and span, and a span is "
+                          "re-read from its file before it is answered",
+                          figures)
+    parts = text.split()
+    module = None
+    name = text
+    if len(parts) == 2 and parts[0] in register["modules"]:
+        module, name = parts
+    found = pr.locate(register, name, module)
+    figures = {"name": name, "answer": found["answer"],
+               "files": found["files"], "span": found["span"]}
+    if module:
+        figures["module"] = module
+    return ToolResult(found["answer"] is not None, pr.render(found), figures)
+
+
 MEASUREMENT_ONLY: Mapping[str, str] = {
-    "spatial_arithmetic": "the intake item's encoding read exactly "
-                          "(SPATIAL_ARITHMETIC_STUDY §9); it installs no "
-                          "surface, the item's offering being a linear "
-                          "bijection of the integers and a four-entry table",
     "exact_arithmetic_study": "the §8 I3 measurement of "
                               "EXACT_ARITHMETIC_STUDY: the nine decisions of "
                               "its §4 answered by the exact engine, the "
@@ -1527,6 +2297,38 @@ MEASUREMENT_ONLY: Mapping[str, str] = {
     "document_tree": "the retrieval line, parked at the owner's direction "
                      "(Phase 106)",
     "corpus_resample": "the declared resampling of two corpus measurements",
+    # 13 December 2026: the nine modules the census found undeclared when the
+    # three supplied readings were made reachable.  Each is a supplied
+    # item's measurement, run by one line of the maintenance surface
+    # (`tools ...`) or by its own test file alone; no question asks it, and
+    # a declaration is what the census's own claim needs.
+    "formula_wheel_ranking": "the candidate table's blind ranking, measured "
+                             "by its own test; `tools` has no line for it "
+                             "and the ranking is not a surface",
+    "hidden_memory": "the supplied hidden-memory note's benchmark, run by "
+                     "`tools hidden-memory`; it measures a note, and no "
+                     "question asks it",
+    "hidden_memory_words": "the same benchmark said in words, printed by "
+                           "`tools hidden-memory` beside it",
+    "intake_census": "what the intake ledger holds, measured; its own test "
+                     "reads it and `tools` has no line for it yet",
+    "noisecore_engine": "the supplied noise-core engine digested against "
+                        "the tree's own, read by its own test",
+    "noisecore_primality": "the supplied primality rule measured against "
+                           "the tree's own, read by its own test",
+        "read_perspective": "one declared read perspective on the corpus's "
+                         "address stream (RGB_STUDY §17), run by `tools "
+                         "read-perspective`",
+    # 13 December 2026 (Phase 255-256): the two systems of the supplied item
+    # that are read by their own command line and their own test.
+    "totient_cycles": "the item's sub-cycle theorem and census, run by "
+                      "`tools totient`; no question asks it",
+    "lattice_shortcut": "the item's Leech-lattice metric read on the "
+                        "machine's own Golay code, run by `tools "
+                        "lattice-shortcut`; no question asks it",
+    "word_certificate_study": "every word of the address book certified "
+                              "(RGB_STUDY §13), run by `tools "
+                              "word-certificate`",
     # 31 October 2026 (repository check): seven declarations removed --
     # native_parity ("the measuring half of `tool native parity`, whose
     # operation lives in native_ledger"), native_words ("the measuring half
@@ -2069,6 +2871,305 @@ def _wiring(arg: str) -> ToolResult:
                       dict(c))
 
 
+# ---------------------------------------------------------------------------
+#  THE THREE SUPPLIED READINGS
+# ---------------------------------------------------------------------------
+
+def _nowmoment_ladder(arg: str) -> ToolResult:
+    """``tool nowmoment ladder`` -- the supplied ladder's rule, marks first.
+
+    The marks are the module's own (``reasoning/nowmoment_ladder.py``) and are
+    reported before its figures, so no figure is read before the mark that
+    decides it (D13).  N3 and N4 miss, and the answer says so: a missed mark
+    is the finding.  About 0.2 s.
+    """
+    from ..reasoning import nowmoment_ladder as ladder
+    counts = ladder.marks_report()
+    rows = ladder.audit()
+    item = rows["the item's rate"]
+    rule = rows["the rule's own rate"]
+    text = (f"nowmoment ladder: the supplied table's {rows['queries']} "
+            f"queries resolve {item} under the item's reading and {rule} "
+            f"under the rule; {rows['consistent with the rule']} consistent, "
+            f"{rows['impossible under the rule']} impossible and "
+            f"{rows['unquantified rung']} at a rung that carries no number; "
+            f"marks {counts['met']}/{counts['marks']} met, missed "
+            f"{', '.join(counts['missed'])}")
+    figures = dict(rows)
+    figures["marks met"] = f"{counts['met']}/{counts['marks']}"
+    return ToolResult(True, text, figures)
+
+
+def _ghost_census(arg: str) -> ToolResult:
+    """``tool ghost census`` -- the NOISE=0 census on the MOG, marks first.
+
+    The marks are the study's (``CATENARY_HODGE_PACKAGE_STUDY`` §3 and §9),
+    read live, and I3b and I4b miss.  The census counts all 262,144 NOISE=0
+    vectors twice, one labelling each, so the answer costs about 6 s; the
+    cost is the count, not a lookup.
+    """
+    from ..substrate import ghost_census as ghost
+    state = ghost.report()
+    counts = ghost.marks_report(state)
+    tree, identity = state["tree"], state["identity"]
+    control = tree["random_control"]
+    text = (f"ghost census: {tree['noise_zero']} NOISE=0 vectors "
+            f"(8^6 = {tree['eight_to_the_sixth']}); the tree MOG aligns "
+            f"{tree['codewords']} codewords and leaves {tree['ghosts']} "
+            f"ghosts, the identity labelling {identity['codewords']} and "
+            f"{identity['ghosts']}; most any frame aligns "
+            f"{state['i3']['most_possible']}; the ghost mean distance is "
+            f"{tree['ghost_distance']['mean']} against the random "
+            f"control's {control['mean']}; marks {counts['met']}/"
+            f"{counts['marks']} met, missed {', '.join(counts['missed'])}")
+    figures = dict(tree)
+    figures["identity codewords"] = identity["codewords"]
+    figures["identity ghosts"] = identity["ghosts"]
+    figures["marks met"] = f"{counts['met']}/{counts['marks']}"
+    return ToolResult(True, text, figures)
+
+
+def _ubp_lexicon(arg: str) -> ToolResult:
+    """``tool ubp lexicon`` -- the two UBP tables folded as one, marks first.
+
+    The marks are the study's (``UBP_LANG_KB_STUDY``) and U3 misses: the
+    study's first figure, the count of entries whose grade is a share of 24,
+    returns 0 against the shuffled 0 and so tells nothing, so the rank
+    agreement replaces it and U4 holds.  About 0.2 s.
+    """
+    from ..reasoning import ubp_lexicon as ubp
+    table = ubp.fold()
+    census = ubp.census(table)
+    rank = ubp.rank_agreement(table)
+    counts = ubp.marks_report(table)
+    text = (f"ubp lexicon: the two supplied tables fold to {census['entries']} "
+            f"entries at {census['distinct addresses']} distinct addresses "
+            f"({census['distinct ids']} ids, "
+            f"{census['ids appearing more than once']} repeated), "
+            f"{census['entries without a 24-bit vector']} without a 24-bit "
+            f"vector ({census['those entries']}); the grade's rank agreement "
+            f"with popcount is tau = {rank['tau']} on {rank['pairs']} pairs; "
+            f"marks {counts['met']}/{counts['marks']} met, missed "
+            f"{', '.join(counts['missed'])}")
+    figures = dict(census)
+    figures["tau"] = rank["tau"]
+    figures["pairs"] = rank["pairs"]
+    figures["marks met"] = f"{counts['met']}/{counts['marks']}"
+    return ToolResult(True, text, figures)
+
+
+def _rgb_space(arg: str) -> ToolResult:
+    """``tool rgb space`` -- the supplied RGB study's space, marks first.
+
+    The marks are the study's (``RGB_STUDY`` §9); U4 is read by the round's
+    evaluation gate, not by this measurement (``RGB_STUDY`` §20: 244 of 245
+    cases pass, one stopped by the held corpus measurement).  The take is
+    read from its stored record
+    (``reasoning/_data/rgb_space.json``); ``tools rgb-space --write``
+    re-takes it, about a minute.  About 0.1 s.
+    """
+    from ..reasoning import rgb_space as rgb
+    report = rgb.rgb_space_report()
+    if not report.get("available"):
+        return ToolResult(False, report.get("reason",
+                                            "the take is not stored"), {})
+    marks = report["marks"]
+    taken = {m: v for m, v in marks.items() if m != "U4"}
+    met = sum(1 for value in taken.values() if value)
+    states = report["states"]
+    tie = states.get("certified_tie_complete", 0)
+    code, control = report["code"], report["control"]
+    text = (f"rgb space: marks {met}/{len(taken)} taken are met, U4 read by "
+            f"the evaluation gate, not by this measurement (RGB_STUDY §20); "
+            f"{report['addresses']} addresses, identity "
+            f"{report['identity_holds']}, {report['values']} values in "
+            f"{report['stored_bytes']} bytes, replay "
+            f"{report['replay_holds']}; {report['queries']} frontier "
+            f"queries, {report['frontier_mismatches']} mismatches, {tie} of "
+            f"{report['queries']} certified tie-complete; RGB-nearest sets "
+            f"all at Hamming {code['least_weight']} on {code['agree']} of "
+            f"{code['values']}, the control {control['agree']} of "
+            f"{control['values']}")
+    figures = {key: report[key] for key in (
+        "addresses", "identity_holds", "values", "stored_bytes",
+        "replay_holds", "queries", "frontier_mismatches")}
+    figures["certified tie complete"] = tie
+    figures["marks met"] = f"{met}/{len(taken)} taken"
+    return ToolResult(True, text, figures)
+
+
+def _bit_cost(arg: str) -> ToolResult:
+    """``tool bit cost`` -- the wobble study's I3 instrument.
+
+    The three declared questions about an ordering of 24-bit addresses -- mean
+    flips per step, the largest single step, and the Gray ordering's cost --
+    and the three check values of ``WOBBLE_BIT_REVERSIBILITY_STUDY`` §3: the
+    positional mean over ``2**k`` steps is ``2 - 2**(1-k)``, Gray is ``1``, and
+    the random-pair null on 24-bit words is ``12``.  About 20 ms.
+    """
+    from ..reasoning import bit_cost as bc
+    report = bc.bit_cost_report()
+    checks = report["checks"]
+    proto = report["protocol_one"]
+    largest = report["questions"][1]["answer"]
+    text = (f"bit cost: {report['answered']} of {report['asked']} declared "
+            f"questions answered (bar {report['bar']}; without the "
+            f"instrument {report['without']} are); {report['width']}-bit "
+            f"positional mean {checks['positional_mean']} flips per step = "
+            f"{checks['positional_mean_formula']}, largest step {largest} "
+            f"inside the cycle ({int(largest) + 1} on leaving the window); "
+            f"Gray ordering {checks['gray']} flip per step (largest "
+            f"{bc.gray_largest()}); random-pair null "
+            f"{checks['random_pair_null']}; checks hold "
+            f"{report['checks_hold']}; first 10,000 steps: positional "
+            f"{proto['binary_mean']} with largest {proto['binary_largest']}, "
+            f"Gray {proto['gray_mean']} with largest {proto['gray_largest']}")
+    figures = {
+        "width": report["width"],
+        "answered": report["answered"],
+        "bar": report["bar"],
+        "bar_met": report["bar_met"],
+        "positional_mean": checks["positional_mean"],
+        "gray": checks["gray"],
+        "random_pair_null": checks["random_pair_null"],
+        "checks_hold": report["checks_hold"],
+    }
+    return ToolResult(True, text, figures)
+
+
+def _layer_escalation(arg: str) -> ToolResult:
+    """``tool layer escalation A B`` -- the layer-escalation instrument.
+
+    Walks the five cumulative layers for two carriers and names the first
+    layer whose measure is non-zero, or proves that no layer at any
+    resolution separates them; the six facet parts are checked to sum to the
+    whole squared Griess distance (Phase 293, ``BUILD_ORDER.md`` #4).
+    """
+    from ..reasoning import layer_escalation as le
+    ok, text, figures = le.layer_text(arg)
+    return ToolResult(ok, text, figures)
+
+
+def _spatial_arithmetic(arg: str) -> ToolResult:
+    """``tool spatial arithmetic`` -- the intake item's three claims read
+    exactly, marks first (D13).  Phase 252; Phase 253 adds the machine's own
+    structures and the channel at a structure's own scale.
+
+    The module reads the item's I2 (the encoding is a bijection), I3 (the
+    operator channel is one integer, read at a threshold) and I4 (precedence
+    is the table's, not the arrangement's).  I1, I5 and I6 are the intake's
+    own checks -- the item's script, its Lean obligations and the regression
+    gate -- and this line does not read them.  About 10 ms.
+    """
+    from ..reasoning import spatial_arithmetic as sa
+    got = sa.check()
+    bj, th, pr = got["bijection"], got["threshold"], got["precedence"]
+    from ..reasoning import scene_calculator as scn
+    st, sc = got["structures"], got["scale"]
+    calc = scn.check()
+    signed = calc["join_pairs"] - calc["join_non_negative"]
+    signed_agree = calc["join_agrees"] - calc["join_agrees_non_negative"]
+    calc_ok = (calc["computed"] == calc["expressions"]
+               and calc["agree"] == calc["expressions"]
+               and calc["recovered"] == calc["expressions"]
+               and calc["join_agrees_non_negative"] == calc["join_non_negative"]
+               and calc["modifiers_ok"] == calc["modifiers"]
+               and all(not r["ok"] for r in calc["refusals"]))
+    sizes = ", ".join(f"{r['count']} -> {r['value']}" for r in st["rows"])
+    structures_ok = (st["read"] == st["count"]
+                     and st["round_trip"] == st["count"])
+    scale_ok = (sc["read_nothing"] == sc["distances"]
+                and sc["control_reads"] == len(sa.OPCODES))
+    marks = {
+        "I2": bool(bj["injective"] and bj["left_inverse"]),
+        "I3": bool(th["interior_equal"]) and th["interior_reads"] == 16,
+        "I4": pr["agree_with_item"] == pr["expressions"],
+    }
+    met = sum(1 for ok in marks.values() if ok)
+    missed = [name for name, ok in marks.items() if not ok]
+    text = (f"spatial arithmetic: marks {met}/{len(marks)} read here met"
+            + (f", missed {', '.join(missed)}" if missed else "")
+            + "; I1, I5 and I6 are the intake item's own. "
+            f"{bj['values']} values of the encoding, node counts "
+            f"{bj['node_span'][0]} to {bj['node_span'][1]}, injective "
+            f"{bj['injective']}, left inverse {bj['left_inverse']}; "
+            f"{th['interior_reads']} interior reads unchanged, the ties to "
+            f"the even neighbour; {pr['agree_with_item']} of "
+            f"{pr['expressions']} expressions agree with exact arithmetic "
+            f"under standard precedence, {pr['separated_count']} separated "
+            f"from the left-to-right reading, "
+            f"{got['placement_agrees']} of {got['placement_controls']} "
+            f"placement controls agree; the table is {got['table_keys']} "
+            f"and distinct {got['table_distinct']}"
+            f"; on the machine's own structures {st['read']} of "
+            f"{st['count']} sizes read, {sizes}, each naming its count again "
+            f"{st['round_trip']} of {st['count']}"
+            + ("" if structures_ok else ", missed: a structure fell out of "
+               "the image")
+            + f"; at a structure's own scale {sc['extent']} the channel reads "
+            f"nothing, {sc['read_nothing']} of {sc['distances']} distances, "
+            f"while a radius chosen for the multiplier reads "
+            f"{sc['control_reads']} of {len(sa.OPCODES)}"
+            + ("" if scale_ok else ", missed: the scale control")
+            + f"; the calculator: {calc['computed']} of {calc['expressions']} "
+            f"expressions computed from the layout alone, "
+            f"{calc['recovered']} recovered and {calc['agree']} agreeing "
+            f"with exact arithmetic; the join names the sum on "
+            f"{calc['join_agrees_non_negative']} of "
+            f"{calc['join_non_negative']} pairs without a sign and "
+            f"{signed_agree} of {signed} with one; the angle gives "
+            f"{calc['modifiers']} modifiers, {calc['operations']} operations"
+            + ("" if calc_ok else ", missed the calculator"))
+    figures = {
+        "values": bj["values"], "node span": list(bj["node_span"]),
+        "injective": bj["injective"],
+        "left inverse": bj["left_inverse"],
+        "interior reads": th["interior_reads"],
+        "expressions": pr["expressions"],
+        "agree with exact arithmetic": pr["agree_with_item"],
+        "separated from left to right": pr["separated_count"],
+        "placement controls agree":
+            f"{got['placement_agrees']}/{got['placement_controls']}",
+        "table": list(got["table_keys"]),
+        "structures read": f"{st['read']}/{st['count']}",
+        "structure values": {r["structure"]: r["value"] for r in st["rows"]},
+        "distances read at own scale": sc["read_nothing"],
+        "expressions computed from the layout": calc["computed"],
+        "join without a sign": f"{calc['join_agrees_non_negative']}/"
+                               f"{calc['join_non_negative']}",
+        "join with a sign": f"{signed_agree}/{signed}",
+        "operations": calc["operations"],
+        "marks met": f"{met}/{len(marks)} read here",
+    }
+    return ToolResult(met == len(marks) and structures_ok and scale_ok
+                      and calc_ok, text, figures)
+
+
+def _idle(arg: str) -> ToolResult:
+    """``tool idle`` -- the parts of the machine nothing runs, marks first.
+
+    The rule is the module's (``reasoning/idle_parts.py``): a package module
+    no other file names, or a tool no test names and no English opening
+    reaches.  The owner asked for the list on 13 December 2026, and the count
+    is pinned at zero so the list cannot fill again.  About 1 s.
+    """
+    from ..reasoning import idle_parts as ip
+    data = ip.report()
+    counts = ip.marks_report(data)
+    missed = (f", missed {', '.join(counts['missed'])}" if counts["missed"]
+              else "")
+    text = (f"idle: marks {counts['met']}/{len(counts['marks'])} met{missed}; "
+            f"{data['modules']} package modules ({data['examples']} examples) "
+            f"and {data['tools']} tools, {data['phrased']} tools reached by a "
+            f"question; nothing runs {data['idle_count']} of them"
+            + (f": {', '.join(data['idle'])}" if data["idle"] else "")
+            + f"; the count is pinned at {data['pinned']}")
+    figures = {key: data[key] for key in (
+        "modules", "examples", "tools", "phrased", "idle_count", "pinned")}
+    figures["marks met"] = f"{counts['met']}/{len(counts['marks'])}"
+    return ToolResult(True, text, figures)
+
+
 TOOLS: Tuple[Tool, ...] = (
     Tool("moonshine", "reasoning.moonshine", "graded dimensions of the "
          "moonshine module and the Leech bridge", "address",
@@ -2144,6 +3245,80 @@ TOOLS: Tuple[Tool, ...] = (
          "under the 23-cycle", "derive", (),
          "studies/SEXTET_ATLAS_STUDY.md", _sextet,
          takes="four coordinates, 'orbits', or nothing for the census"),
+    Tool("adversarial", "reasoning.adversarial_guard", "the adversarial set "
+         "of the roadmap's P2 half: 36 declared cases -- a mistyped or "
+         "ambiguous name, a cross-table comparison, a field the row does not "
+         "hold, a question with no row, a property no register holds -- each "
+         "with the outcome the registers make right, scored on confident "
+         "wrong answers first and safe coverage second", "verify", (),
+         "studies/ADVERSARIAL_SET_STUDY.md", _adversarial,
+         takes="a case key such as name-carbn, or nothing for the census"),
+    Tool("dashboard", "reasoning.answer_dashboard", "safety and coverage "
+         "reported apart over every scored set the tree holds -- the frozen "
+         "probe, the held-out sets, the stress set and the adversarial set -- "
+         "each question asked once through the router and scored by its own "
+         "set's rule, with the confident wrong answers counted apart from the "
+         "safe coverage and never folded into it", "verify", (),
+         "studies/ANSWER_DASHBOARD_STUDY.md", _dashboard,
+         takes="a set name, or nothing for every set"),
+    Tool("world", "reasoning.external_truth", "the world's table beside "
+         "the machine's -- the roadmap's external ground truth: 41 cited "
+         "records of the SI's defining constants, the standard atomic weights "
+         "and four physics identities, each compared with the value the "
+         "registers hold, and the four classes of a discrepancy report "
+         "(externally supported, source-dependent, internally inconsistent, "
+         "externally unvalidated) with nothing written to any register",
+         "verify", (), "studies/EXTERNAL_TRUTH_STUDY.md", _world,
+         takes="a quantity, an element or `unvalidated`, or nothing for the table"),
+    Tool("source", "reasoning.program_register", "the roadmap's P6, the "
+         "source index: every definition the package's own Python writes, with "
+         "its module, signature, imports and span, and a file claim for a name "
+         "-- answered when one file writes it or when the named module imports "
+         "it, refused by naming the files when several write it, and refused "
+         "when the register and the source disagree",
+         "verify", (), "studies/PROGRAM_REGISTER_STUDY.md", _source,
+         takes="a name, or a module and a name, or nothing for the census"),
+    Tool("school", "evaluation.school_forty", "the owner's forty school "
+         "questions -- science, mathematics and physics, easy to hard -- asked "
+         "twice through the routed path against the file's own answer key, as "
+         "supplied and as the machine reads them, with every refusal's cause "
+         "read from its own words and what it requires declared beside it: one "
+         "operation, one fact, or a wall",
+         "verify", (), "studies/SCHOOL_FORTY_STUDY.md", _school,
+         takes="a case key such as school-06, or nothing for the forty"),
+    Tool("elf", "reasoning.elf_program", "the supplied elf calculator read "
+         "exactly: 1,000 puzzles and 1,000 programs, each program executed by "
+         "the tree's own integer interpreter and decided -- every target "
+         "reached inside the value limit, every division exact, inside the "
+         "registers the puzzle names -- with the instruction count the item's "
+         "own report gives, and the second supplied file reported beside it",
+         "verify", (), "studies/ELF_PROGRAM_STUDY.md", _elf,
+         takes="a puzzle id such as scored_0001, or nothing for the census"),
+    Tool("reach", "reasoning.reach_program", "the elf method as a costed "
+         "derivation: from the declared given 1, 2, 3 the machine writes the "
+         "shortest exact instruction program it can find for a target, "
+         "replays it on the elf interpreter and states its instruction cost "
+         "-- by layer search, or by the wider goal-directed search where the "
+         "layer cap stops; the GLM's seven landmark counts are the census",
+         "verify", (), "studies/ELF_METHOD_STUDY.md", _reach,
+         takes="a target such as 24, optionally 'from 2 3 4', or nothing "
+               "for the landmarks"),
+    Tool("place", "reasoning.placement", "the square-packing method as a "
+         "certificate: a placement is unit squares with exact centres and "
+         "spinors, legality is containment and separation by exact sign "
+         "tests, and the certificate carries the worst pair's slack, the "
+         "contacts, the violations and the density; the three laws it carries "
+         "-- every beat needs a tilt, the clearance has a price, and a pose "
+         "outside the word set is refused by name -- read from the supplied "
+         "table", "verify", (), "studies/PACKING_METHOD_STUDY.md", _place,
+         takes="'pair', 'row 5', or nothing for the method"),
+    Tool("squares", "reasoning.square_table", "the supplied square table "
+         "read exactly: the 1,000 rows and the 500,500-row submission, every "
+         "angle-0 row verified in Fraction arithmetic (the fit and every "
+         "pair), the rotated rows refused by name, the score as a rational "
+         "interval, and each row's order against the grid decided in "
+         "integers", "verify", (), "studies/SQUARE_TABLE_STUDY.md", _squares,
+         takes="a row number such as 26, or nothing for the census"),
     Tool("dialogue", "reasoning.dialogue_state", "one of the thirty declared "
          "multi-turn dialogues replayed turn by turn over the discourse layer: "
          "the row a follow-up binds, a column over a set, a clarification "
@@ -2152,13 +3327,23 @@ TOOLS: Tuple[Tool, ...] = (
          "talk", (),
          "studies/DIALOGUE_STATE_STUDY.md", _dialogue,
          takes="a dialogue id such as C1, or nothing for the census"),
+    Tool("tie-forward", "reasoning.tie_forward", "the 24 declared tie-forward "
+         "dialogues of BUILD_ORDER.md item 5: a set-valued referent after a "
+         "tie routed to describe-many, field-of-each or extremum-over-present, "
+         "with present values exact, omitted rows named, and the ambiguity ask "
+         "and carried refusal unchanged", "talk", (),
+         "studies/TIE_FORWARD_STUDY.md", _tie_forward,
+         takes="a case id such as present-electroneg-largest, or nothing for "
+         "the census"),
     Tool("plan", "reasoning.derivation_planner", "a typed derivation plan run "
-         "over one of the thirty pre-registered tasks: the answer composed from "
-         "the premises with the steps that reached it, or the refusal at the "
-         "first precondition that fails -- the law, a hole, a unit, or the "
-         "unknown count -- with that precondition named", "derive", (),
+         "over one of the thirty pre-registered tasks, or over a derivation the "
+         "caller declares: the answer composed from the premises with the steps "
+         "that reached it, or the refusal at the first precondition that fails -- "
+         "the law, a hole, a unit, or the unknown count -- with that precondition "
+         "named", "derive", (),
          "studies/DERIVATION_PLANNER_STUDY.md", _plan,
-         takes="a task id such as S1, or nothing for the census"),
+         takes="a task id such as S1, `declared <name>=<value> <unit>; ... at "
+         "<question>`, or nothing for the census"),
     Tool("bound", "reasoning.exact_bound", "a named real to k bits with the "
          "rational it sits within and that bound: the value's own process is "
          "asked for a rational within 2**-k, the bound is stated with it, the "
@@ -2173,6 +3358,16 @@ TOOLS: Tuple[Tool, ...] = (
          "rounded answer beside it as the control", "derive", (),
          "studies/EXACT_COMPARE_STUDY.md", _compare,
          takes="two written reals, as '1/3 + 2^-60, 1/3'"),
+    Tool("simplex", "reasoning.exact_simplex", "an exact rational linear "
+         "program, zero-sum game or coupled packing step: maximize a written "
+         "linear objective over non-negative variables in Fraction arithmetic, "
+         "with Phase I and Bland's rule, and return the optimum or a named "
+         "refusal; read a payoff matrix and give the exact value and both "
+         "optimal mixed strategies; or answer the packing step's final "
+         "coordinates exactly", "derive", (),
+         "studies/EXACT_SIMPLEX_STUDY.md", _simplex,
+         takes="`max <objective>; <constraints>`, `game <payoff rows>` or "
+               "`packing <5|10>`, or nothing for the declared benchmark"),
     Tool("compile", "reasoning.physical_compiler", "the cent compiler: one "
          "relation compiled into its atomic steps, the physical implementations "
          "enumerated, the cheapest with its components and cost, the five "
@@ -2352,6 +3547,82 @@ TOOLS: Tuple[Tool, ...] = (
          ("RequestProject/GLM/ConnectedMachine.lean",),
          "studies/CONNECTED_MACHINE_TWO_STUDY.md", _wiring,
          takes="a module name, or nothing for the census"),
+    # 13 December 2026: the three supplied readings reached by a question --
+    # the ladder, the census and the lexicon.  Each answer prints the
+    # module's own marks before its figures (D13), so a missed mark is read
+    # as the finding it is.  No Lean file is claimed for the ladder or the
+    # lexicon: neither has one, and a wrong citation is worse than none.
+    Tool("nowmoment ladder", "reasoning.nowmoment_ladder", "the supplied "
+         "V4 ladder's rule read against its own table, marks first: six "
+         "queries, 6/6 under the item's reading against 1/6 under the rule",
+         "address", (), "studies/NOWMOMENT_V4_STUDY.md", _nowmoment_ladder,
+         takes="nothing: the table is the item's own"),
+    Tool("ghost census", "substrate.ghost_census", "the NOISE=0 census on "
+         "the MOG, marks first: 262,144 vectors labelled twice, the tree "
+         "alignment and the identity labelling", "address",
+         ("RequestProject/GLM/GhostCensusCount.lean",
+          "RequestProject/GLM/GhostAlignment.lean",
+          "RequestProject/GLM/GhostColumn.lean",
+          "RequestProject/GLM/GhostDistance.lean"),
+         "studies/CATENARY_HODGE_PACKAGE_STUDY.md", _ghost_census,
+         takes="nothing: the census is over all 8^6 vectors"),
+    Tool("ubp lexicon", "reasoning.ubp_lexicon", "the two UBP knowledge "
+         "bases folded as one exact table, marks first: 1,838 entries, "
+         "1,792 ids, and the grade's rank agreement against popcount",
+         "address", (), "studies/UBP_LANG_KB_STUDY.md", _ubp_lexicon,
+         takes="nothing: the fold is the two tables as supplied"),
+    # 13 December 2026 (Phase 249): the RGB study's space reached by a
+    # question.  Its module was measurement-only until this round -- `tools
+    # rgb-space` read it and no question did -- so the intake record for
+    # `rgb_study` could show no use; the declaration in MEASUREMENT_ONLY is
+    # gone with the reach.
+    # 13 December 2026 (Phase 250): the idle-parts census, reached by a tool
+    # line.  It is the machine's own answer to the owner's question -- which
+    # parts nothing runs -- and the pinned figure makes a new one fail a test.
+    Tool("idle", "reasoning.idle_parts", "the parts of the machine nothing "
+         "runs, marks first: a package module no other file names, or a tool "
+         "no test names and no question reaches", "address", (),
+         "studies/IDLE_PARTS_STUDY.md", _idle,
+         takes="nothing: the census reads the tree's own text"),
+    # 13 December 2026 (Phase 252): the intake item `spatial_arithmetic_study`
+    # had a measured module and no road from a question to it.  The module was
+    # declared measurement-only; the declaration is gone with the reach, so
+    # the item's encoding, threshold and precedence answer a question now.
+    Tool("spatial arithmetic", "reasoning.spatial_arithmetic", "the intake "
+         "item's encoding, operator channel and precedence read exactly, "
+         "marks first: 41 values, 16 interior reads, and 9 expressions in "
+         "agreement with exact arithmetic; the machine's own structures read "
+         "through it, 3 of 3 sizes naming their count again; and the item's "
+         "calculator, 9 of 9 expressions computed from the layout alone",
+         "derive", (),
+         "studies/SPATIAL_ARITHMETIC_STUDY.md", _spatial_arithmetic,
+         takes="nothing: the item's own labels and table are the whole input"),
+    Tool("rgb space", "reasoning.rgb_space", "the supplied RGB study's "
+         "space on the machine's own 4,096 codewords, marks first: "
+         "16,777,216 addresses, 64 certified frontiers, and the RGB order "
+         "read against the code's Hamming order", "address", (),
+         "studies/RGB_STUDY.md", _rgb_space,
+         takes="nothing: the take is on the machine's own codewords"),
+    # 15 December 2026 (Phase 293): `tool layer escalation`, the first layer
+    # where a claim separates, or the proof that none does, with exact facet
+    # attribution (`GLM.Facets.pythagoras`).
+    Tool("layer escalation", "reasoning.layer_escalation", "the first layer "
+         "where a claim separates two carriers, or the proof that no layer "
+         "does at any resolution, with the exact facet breakdown that sums "
+         "to the whole squared distance", "derive",
+         ("RequestProject/GLM/Facets.lean", "RequestProject/GLM/Layers.lean",
+          "RequestProject/GLM/Escalation.lean"),
+         "studies/ESCALATION_STUDY.md", _layer_escalation,
+         takes="two carriers: physics names or bracketed exact coordinates"),
+    # 15 December 2026 (Phase 292): `tool bit cost`, the wobble study's I3
+    # instrument -- three declared questions about a 24-bit ordering, with the
+    # three check values read exactly.
+    Tool("bit cost", "reasoning.bit_cost", "the wobble study's bit-cost "
+         "instrument: mean flips per step, the largest single step and the "
+         "Gray ordering's cost on 24-bit addresses, with the three check "
+         "values read exactly", "derive", (),
+         "studies/WOBBLE_BIT_REVERSIBILITY_STUDY.md", _bit_cost,
+         takes="nothing: the ordering is the declared counter or Gray code"),
 )
 
 
@@ -2372,7 +3643,41 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
     (r"(?:what is |what's )?(?:the )?sextet (?:atlas|census)", "tool sextet"),
     (r"(?:the )?sextet orbits", "tool sextet orbits"),
     (r"(?:the )?sextet (?:of|holding|for) ([\d,\s]+)", "tool sextet {1}"),
+    (r"(?:show |run |give me |open |print )?(?:the )?(?:answer )?dashboard "
+     r"(?:for |of )?(.+)", "tool dashboard {1}"),
+    (r"(?:show |run |give me |open |print )?(?:the )?(?:answer )?dashboard",
+     "tool dashboard"),
+    (r"(?:show |run |give me |print )?(?:the )?school (?:case |question )"
+     r"([\w-]+|\d+)", "tool school {1}"),
+    (r"(?:show |run |give me |print )?(?:the )?(?:forty )?school questions?",
+     "tool school"),
+    (r"(?:show |run |give me |print )?(?:the )?school forty", "tool school"),
+    (r"work through the school questions", "tool school"),
+    (r"(?:show |run |check |score |read )?(?:the )?elf (?:program|puzzle) "
+     r"(scored_\d{4})", "tool elf {1}"),
+    (r"(?:show |run |check |score |read )?(?:the )?elf (?:programs|puzzles|census)",
+     "tool elf"),
+    (r"(?:reach|price|cost)\s+(?:the\s+)?(?:number\s+)?(\d{1,6})\s+from\s+"
+     r"([\d\s,]+)", "tool reach {1} from {2}"),
+    (r"(?:reach|price|cost)\s+(?:the\s+)?(?:number\s+)?(\d{1,6})",
+     "tool reach {1}"),
+    (r"(?:price|reach)\s+(?:the\s+)?landmarks?", "tool reach"),
+    (r"(?:show |read |run )?(?:the )?packing method", "tool place"),
+    (r"(?:place|pack) (?:the )?pair", "tool place pair"),
+    (r"(?:packing )?density of (?:the )?row (\d{1,4})",
+     "tool place row {1}"),
+    (r"(?:decide|place) (?:the )?bracket (?:for |of )?row (\d{1,4})",
+     "tool place row {1}"),
+    (r"place (.+ at .+)", "tool place {1}"),
+    (r"(?:score |read |check )?(?:the )?square table (?:(?:at )?row )?(\d{1,4})",
+     "tool squares {1}"),
+    (r"(?:score |read |check )?(?:the )?square table", "tool squares"),
+    (r"(?:run |replay )?(?:the )?adversarial case ([\w-]+)", "tool adversarial {1}"),
     (r"(?:run |replay )?(?:the )?dialogue (\w+)", "tool dialogue {1}"),
+    (r"(?:run |replay )?(?:the )?tie[- ]forward (?:dialogue )?([\w-]+)",
+     "tool tie-forward {1}"),
+    (r"(?:run |replay )?(?:the )?tie[- ]forward(?: census)?",
+     "tool tie-forward"),
     (r"(?:run |execute )?(?:the )?derivation task (\w+)", "tool plan {1}"),
     (r"(?:what does |how does )?(?:the )?derivation plan (?:say |answer |give )?"
      r"(?:for |on |of )?(\w+)$", "tool plan {1}"),
@@ -2383,6 +3688,18 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
     (r"is (.+?) (?:below|less than|smaller than|under) (.+)",
      "tool compare {1}, {2}"),
     (r"compare (.+?) (?:with|and|to) (.+)", "tool compare {1}, {2}"),
+    # 15 December 2026 (Phase 299): the exact rational two-phase simplex.
+    (r"(?:maximize|maximise|max) (?:the )?(?:linear program(?:me)?|lp) "
+     r"max (.+)", "tool simplex max {1}"),
+    (r"(?:maximize|maximise|max) (?:the )?(?:linear program(?:me)?|lp) "
+     r"(.+)", "tool simplex max {1}"),
+    (r"(?:solve|read) (?:the )?(?:linear program(?:me)?|lp) "
+     r"(.+)", "tool simplex {1}"),
+    (r"(?:solve|read) (?:the )?zero[- ]sum game (.+)",
+     "tool simplex game {1}"),
+    (r"(?:run|solve|give|show) (?:the )?(?:coupled )?packing step "
+     r"(?:for |on )?(?:the )?(?:n\s*=?\s*)?(\d+)(?: grid)?",
+     "tool simplex packing {1}"),
     (r"compile (?:the )?(?:formula |relation )?(.+)", "tool compile {1}"),
     (r"inspect (?:the )?row (\w+) in (?:the )?(\w+) register",
      "tool inspect {1} in {2}"),
@@ -2456,7 +3773,42 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
     (r"is (.+=.+) derivable(?: from the (?:formula )?wheels)?", "tool derive {1}"),
     (r"(?:can|could) (.+=.+) be derived(?: from the (?:formula )?wheels)?",
      "tool derive {1}"),
+    (r"derive (?:from )?(.+=.+ at .+)", "tool plan declared {1}"),
     (r"derive (.+=.+)", "tool derive {1}"),
+    (r"(?:which|what) (?:register )?(?:values|weights) are externally "
+     r"unvalidated", "tool world unvalidated"),
+    (r"which (?:register )?(?:values|weights) (?:have|has) no external record",
+     "tool world unvalidated"),
+    (r"(?:show |run |print |give me )?(?:the )?(?:external (?:ground )?truth|"
+     r"discrepancy) (?:report|census)", "tool world"),
+    (r"what does the world say about (.+)", "tool world {1}"),
+    (r"what does the world say", "tool world"),
+    (r"is (.+) externally (?:supported|validated|consistent)", "tool world {1}"),
+    (r"where is ((?:\w+\.)*\w+) (?:written|defined|declared)", "tool source {1}"),
+    (r"which file (?:defines|holds|writes) ((?:\w+\.)*\w+)", "tool source {1}"),
+    # 13 December 2026: the three supplied readings, asked in English.  Each
+    # pattern names the supplied item, so no declared question of another
+    # surface matches one.
+    (r"(?:what is |what's |read |show |give me )?(?:the )?nowmoment ladder",
+     "tool nowmoment ladder"),
+    (r"(?:what is |what's |read |show |give me )?(?:the )?ghost census"
+     r"(?: of (?:the )?mog)?", "tool ghost census"),
+    (r"(?:what is |what's |read |show |give me )?(?:the )?ubp lexicon",
+     "tool ubp lexicon"),
+    (r"(?:what is |what's |read |show |give me )?(?:the )?rgb space",
+     "tool rgb space"),
+    # 15 December 2026 (Phase 293): the layer-escalation instrument.
+    (r"(?:which|what) layer separates (\S+) from (\S+)",
+     "tool layer escalation {1} {2}"),
+    # 15 December 2026 (Phase 292): the wobble study's bit-cost instrument.
+    (r"(?:what is |what's |read |show |give me )?(?:the )?bit cost"
+     r"(?: of (?:a |the )?(?:24-bit )?(?:positional |binary |gray )?"
+     r"(?:counter|ordering|order))?", "tool bit cost"),
+    # 13 December 2026 (Phase 252): the spatial arithmetic item's three claims
+    # asked in English.  The pattern names the item, so no declared question of
+    # another surface matches it.
+    (r"(?:what is |what's |read |show |give me )?(?:the )?spatial "
+     r"arithmetic", "tool spatial arithmetic"),
 )
 
 
@@ -2535,8 +3887,10 @@ def run_tool(text: str) -> ToolResult:
             result = tool.run(rest[len(tool.name):].strip())
             # Explicit source label: lean when any of the tool's Lean files is
             # present on disk, python otherwise.  Never blocks the answer.
-            from pathlib import Path
-            _lean_dir = Path(__file__).resolve().parents[2] / "lean"
+            #  The Lean root comes from constants (D21), not a hand-built path.
+            #  Last altered 14 December 2026 (Phase 268).
+            from .. import constants as _C
+            _lean_dir = _C.LEAN_ROOT
             lean_present = any((_lean_dir / p).exists() for p in tool.lean)
             _source = "lean" if (tool.lean and lean_present) else "python"
             _figures = dict(result.figures)

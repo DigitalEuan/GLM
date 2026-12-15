@@ -46,18 +46,18 @@
  "claim": "what is demonstrated here is coverage and mechanism, not reasoning: the probe measures how much open natural language the system takes at all, the ledger says which of table lookup, geometric addressing and derivation each measured result actually is, and the blockers name what stands between the two.",
  "figures": {
   "escalation.refused": 101,
-  "faculty.derived_count": 2,
-  "lexicon.coverage": "19/23",
-  "lexicon.coverage_with_forms": "1",
-  "lexicon.out_of_lexicon": 12,
+  "faculty.derived_count": 10,
+  "lexicon.coverage": "62/127",
+  "lexicon.coverage_with_forms": "74/127",
+  "lexicon.out_of_lexicon": 65,
   "probe.canonical.correct": 2,
-  "probe.canonical.refused": 17,
+  "probe.canonical.refused": 31,
   "probe.canonical.wrong": 1,
-  "probe.stable": 17,
-  "probe.unrecognised": 11,
-  "python.chance": "1093/14340",
-  "python.digest_control": 13,
-  "python.nearest_shares_module": 65,
+  "probe.stable": 31,
+  "probe.unrecognised": 17,
+  "python.chance": "95/1434",
+  "python.digest_control": 11,
+  "python.nearest_shares_module": 59,
   "vocabulary.prediction_held": true,
   "vocabulary.score_moved_by": 0,
   "vocabulary.words_added": 54
@@ -98,15 +98,63 @@
    "measured_in": "glm_universal.substrate.norm_family",
    "result": "the containment order of the norm family",
    "why": "every containment is composed from a handful of relative rules and then checked on generated points; none is stored"
+  },
+  {
+   "class": "derived",
+   "measured_in": "glm_universal.reasoning.derive_rule",
+   "result": "the periodic eigenvalue at m = 3 (lambda = 9)",
+   "why": "the periodic law gives lambda = m^2, and a fresh interpreter re-derives 9 from the declared m and turn count alone (record ring-eigenvalue-m3)"
+  },
+  {
+   "class": "derived",
+   "measured_in": "glm_universal.reasoning.derive_rule",
+   "result": "the step-with-delta transmission at k1 = 1, k2 = 2, g = 2 (8/13)",
+   "why": "the matching-conditions law gives T = 4*k1*k2/((k1 + k2)^2 + g^2), and a fresh interpreter re-derives 8/13 from the declared numbers alone (record step-delta-transmission-8-13)"
+  },
+  {
+   "class": "derived",
+   "measured_in": "glm_universal.reasoning.derive_rule",
+   "result": "the radix-2 butterfly count of size 8 (12)",
+   "why": "the program reports 12 butterflies, and a fresh interpreter re-derives (N/2)*log2(N) = 12 from N alone (record fft-8-butterflies)"
+  },
+  {
+   "class": "derived",
+   "measured_in": "glm_universal.reasoning.derive_rule",
+   "result": "the uniform maximum-entropy density on [1, 5] (1/4)",
+   "why": "the law's density field is 1/(b - a), and a fresh interpreter re-derives 1/4 from the declared ends alone (record uniform-density-1-5)"
+  },
+  {
+   "class": "derived",
+   "measured_in": "glm_universal.reasoning.derive_rule",
+   "result": "the Kraft sum of the code 0, 01, 011 (7/8)",
+   "why": "the decider reads 7/8 as an exact Fraction, and a fresh interpreter re-derives it from the declared words and alphabet size alone (record ud-kraft-0-01-011)"
+  },
+  {
+   "class": "derived",
+   "measured_in": "glm_universal.reasoning.derive_rule",
+   "result": "the rate posterior's normalising constant after 3 flips in 20 bits (23940)",
+   "why": "the Beta(k + 1, n - k + 1) law gives (n + 1)!/(k!*(n - k)!), and a fresh interpreter re-derives 23940 from the declared counts alone (record rate-posterior-3-20)"
+  },
+  {
+   "class": "derived",
+   "measured_in": "glm_universal.reasoning.derive_rule",
+   "result": "the gradient-descent multiplier at eta = 2/5 and a = 3 (-1/5)",
+   "why": "the template's multiplier law gives 1 - eta*a, and a fresh interpreter re-derives -1/5 and |−1/5| < 1 from the declared eta and a alone (record gd-multiplier-2-5-3)"
+  },
+  {
+   "class": "derived",
+   "measured_in": "glm_universal.reasoning.derive_rule",
+   "result": "the squared Griess distance of energy from torque (3/8)",
+   "why": "the layer-escalation instrument reports 3/8 with the substrate layer first and dimension, tensor_rank and nominal_kind carrying the difference; a fresh interpreter re-derives (1 + 1 + 1)/8 = 3/8 from the declared coordinate differences and scale alone (record layer-energy-torque-3-8)"
   }
  ],
  "lexicon": {
-  "content_words": 69,
+  "content_words": 127,
   "coverage": {
-   "__fraction__": "19/23"
+   "__fraction__": "62/127"
   },
   "coverage_with_forms": {
-   "__fraction__": "1/1"
+   "__fraction__": "74/127"
   },
   "declared_forms": 93,
   "held": [
@@ -126,12 +174,14 @@
    "convert",
    "count",
    "declaration",
+   "density",
    "derivative",
    "describe",
    "dimensional",
    "divisor",
    "element",
    "energy",
+   "entropy",
    "equal",
    "explain",
    "family",
@@ -157,7 +207,9 @@
    "number",
    "perfect",
    "periodic",
+   "photon",
    "prime",
+   "resistance",
    "return",
    "sky",
    "table",
@@ -165,27 +217,110 @@
    "two",
    "velocity",
    "water",
+   "wavelength",
    "weigh",
    "weight"
   ],
-  "in_lexicon": 57,
-  "in_lexicon_with_forms": 69,
+  "in_lexicon": 62,
+  "in_lexicon_with_forms": 74,
   "lexicon_size": 149,
   "missing": [
+   "air",
+   "angle",
+   "approximate",
+   "bits",
    "c",
+   "code",
+   "coefficient",
+   "constant",
+   "construct",
+   "decide",
    "defined",
    "defines",
+   "definite",
+   "degrees",
+   "derive",
    "dimensionally",
    "dimensions",
+   "dx",
+   "e",
+   "eigenvalue",
+   "errors",
+   "evaluate",
    "feet",
-   "makes",
-   "metres",
-   "returns",
-   "rungs",
-   "times",
-   "written"
+   "fft",
+   "find",
+   "g",
+   "goes",
+   "grid",
+   "ground",
+   "h",
+   "height",
+   "ignoring",
+   "initial",
+   "integral",
+   "j",
+   "k",
+   "launched",
+   "lengths",
+   "level",
+   "makes"
   ],
-  "missing_after_forms": [],
+  "missing_after_forms": [
+   "air",
+   "angle",
+   "approximate",
+   "bits",
+   "code",
+   "coefficient",
+   "constant",
+   "construct",
+   "decide",
+   "definite",
+   "degrees",
+   "derive",
+   "dx",
+   "e",
+   "eigenvalue",
+   "errors",
+   "evaluate",
+   "fft",
+   "find",
+   "g",
+   "goes",
+   "grid",
+   "ground",
+   "h",
+   "height",
+   "ignoring",
+   "initial",
+   "integral",
+   "j",
+   "k",
+   "launched",
+   "lengths",
+   "level",
+   "maximum",
+   "n",
+   "nm",
+   "posterior",
+   "prefix",
+   "problem",
+   "projectile",
+   "rate",
+   "reached",
+   "roots",
+   "s",
+   "simplify",
+   "solve",
+   "speed",
+   "symbols",
+   "transmission",
+   "unique",
+   "using",
+   "value",
+   "x"
+  ],
   "missing_resolved_by_a_declared_form": [
    "c",
    "defined",
@@ -200,8 +335,8 @@
    "times",
    "written"
   ],
-  "out_of_lexicon": 12,
-  "out_of_lexicon_with_forms": 0
+  "out_of_lexicon": 65,
+  "out_of_lexicon_with_forms": 53
  },
  "probe": {
   "by_domain": {
@@ -209,6 +344,11 @@
     "correct": 0,
     "refused": 3,
     "wrong": 1
+   },
+   "derivation laws": {
+    "correct": 0,
+    "refused": 7,
+    "wrong": 0
    },
    "mathematics": {
     "correct": 1,
@@ -229,25 +369,30 @@
     "correct": 0,
     "refused": 4,
     "wrong": 0
+   },
+   "school operations": {
+    "correct": 0,
+    "refused": 7,
+    "wrong": 0
    }
   },
   "canonical": {
    "correct": 2,
-   "refused": 17,
+   "refused": 31,
    "wrong": 1
   },
   "paraphrased": {
    "correct": 2,
-   "refused": 18,
+   "refused": 32,
    "wrong": 0
   },
   "pass_mark": {
-   "correct_at_least": 10,
-   "of": 20,
+   "correct_at_least": 17,
+   "of": 34,
    "wrong_at_most": 1
   },
   "passed": false,
-  "questions": 20,
+  "questions": 34,
   "reading": "a refusal costs the probe a point and is not a failure of the refusal contract; a wrong answer is both. The probe measures coverage of natural language, and the pass mark was declared before the run.",
   "rows": [
    {
@@ -629,19 +774,285 @@
     "question": "how many rungs does the norm family have?",
     "stable": true,
     "why": "a question whose answer is computed by the code itself"
+   },
+   {
+    "canonical": {
+     "detail": "unrecognised query",
+     "kind": "unknown",
+     "verdict": "refused"
+    },
+    "domain": "derivation laws",
+    "expect": "Kraft sum",
+    "key": "law-prefix",
+    "paraphrase": "construct prefix code with lengths 1, 1, 2, 2 over 3 symbols",
+    "paraphrased": {
+     "detail": "unrecognised query",
+     "kind": "unknown",
+     "verdict": "refused"
+    },
+    "question": "construct prefix code with lengths 1, 2, 3, 3",
+    "stable": true,
+    "why": "the prefix-code law at a length list, and at a ternary alphabet; both answers give the code and its Kraft sum"
+   },
+   {
+    "canonical": {
+     "detail": "unrecognised query",
+     "kind": "unknown",
+     "verdict": "refused"
+    },
+    "domain": "derivation laws",
+    "expect": "uniquely decodable",
+    "key": "law-ud",
+    "paraphrase": "decide unique decodability: 0, 01, 011",
+    "paraphrased": {
+     "detail": "unrecognised query",
+     "kind": "unknown",
+     "verdict": "refused"
+    },
+    "question": "decide unique decodability: 0, 10, 110, 111",
+    "stable": true,
+    "why": "the Sardinas-Patterson law on a prefix code, and on a code that is uniquely decodable but not prefix-free"
+   },
+   {
+    "canonical": {
+     "detail": "derive: no description derives 'maximum entropy density'; the described domains are comparison, harmonics, economics",
+     "kind": "derive",
+     "verdict": "refused"
+    },
+    "domain": "derivation laws",
+    "expect": "f*(x) = 1/(",
+    "key": "law-maxent",
+    "paraphrase": "derive maximum entropy density on [a, b]",
+    "paraphrased": {
+     "detail": "derive: no description derives 'maximum entropy density'; the described domains are comparison, harmonics, economics",
+     "kind": "derive",
+     "verdict": "refused"
+    },
+    "question": "derive maximum entropy density on [1, 5]",
+    "stable": true,
+    "why": "the maximum-entropy law on a bounded interval, at declared ends and with the ends left symbolic"
+   },
+   {
+    "canonical": {
+     "detail": "QueryError: parse_query: 'solve eigenvalue problem for y(x): d2(y)/dx2 + lambda*y = 0; y(0) = 0; y(L) = 0' -- 'solve eigenvalue problem for y(x): d2(y)/dx2 + lambda*y = 0; y(0) = 0; y(L) = 0' holds 3 ",
+     "kind": "error",
+     "verdict": "refused"
+    },
+    "domain": "derivation laws",
+    "expect": "lambda_n = (n*pi/L)^2",
+    "key": "law-eigen",
+    "paraphrase": "solve eigenvalue problem for y(x): d2(y)/dx2 + lambda*y = 0; d(y)/dx(0) = 0; d(y)/dx(L) = 0",
+    "paraphrased": {
+     "detail": "QueryError: parse_query: 'solve eigenvalue problem for y(x): d2(y)/dx2 + lambda*y = 0; d(y)/dx(0) = 0; d(y)/dx(L) = 0' -- 'solve eigenvalue problem for y(x): d2(y)/dx2 + lambda*y = 0; d(y)/dx(0) = 0; ",
+     "kind": "error",
+     "verdict": "refused"
+    },
+    "question": "solve eigenvalue problem for y(x): d2(y)/dx2 + lambda*y = 0; y(0) = 0; y(L) = 0",
+    "stable": true,
+    "why": "the eigenvalue law with Dirichlet ends and with Neumann ends; both spectra are (n*pi/L)^2"
+   },
+   {
+    "canonical": {
+     "detail": "derive: no description derives 'transmission coefficient'; the described domains are comparison, harmonics, economics",
+     "kind": "derive",
+     "verdict": "refused"
+    },
+    "domain": "derivation laws",
+    "expect": "T = 4*k1*k2/",
+    "key": "law-transmission",
+    "paraphrase": "derive transmission coefficient for V(x) = V0*step(x) + alpha*delta(x), E > V0",
+    "paraphrased": {
+     "detail": "derive: no description derives 'transmission coefficient'; the described domains are comparison, harmonics, economics",
+     "kind": "derive",
+     "verdict": "refused"
+    },
+    "question": "derive transmission coefficient for V(x) = V0*step(x), E > V0",
+    "stable": true,
+    "why": "the transmission law at a step, and at a step with a delta barrier; both T begin 4*k1*k2/"
+   },
+   {
+    "canonical": {
+     "detail": "derive: no description derives 'decimation-in-frequency fft'; the described domains are comparison, harmonics, economics",
+     "kind": "derive",
+     "verdict": "refused"
+    },
+    "domain": "derivation laws",
+    "expect": "3 stages of 4 butterflies",
+    "key": "law-fft",
+    "paraphrase": "derive decimation-in-time fft for N = 8",
+    "paraphrased": {
+     "detail": "derive: no description derives 'decimation-in-time fft'; the described domains are comparison, harmonics, economics",
+     "kind": "derive",
+     "verdict": "refused"
+    },
+    "question": "derive decimation-in-frequency fft for N = 8",
+    "stable": true,
+    "why": "the FFT law at N = 8 in each direction; both carry 3 stages of 4 butterflies"
+   },
+   {
+    "canonical": {
+     "detail": "derive: \"recipe: no description of a domain called 'n = 20 bits'\"",
+     "kind": "derive",
+     "verdict": "refused"
+    },
+    "domain": "derivation laws",
+    "expect": "Beta(k + 1, n - k + 1)",
+    "key": "law-posterior",
+    "paraphrase": "derive rate posterior for k = 3 errors in n = 20 bits on the machine's grid",
+    "paraphrased": {
+     "detail": "derive: 'recipe: no description of a domain called \"n = 20 bits on the machine\\'s grid\"'",
+     "kind": "derive",
+     "verdict": "refused"
+    },
+    "question": "derive rate posterior for k = 3 errors in n = 20 bits",
+    "stable": true,
+    "why": "the rate-posterior law at 3 flips in 20 bits, without and with the machine's grid; both give the Beta normalising constant"
+   },
+   {
+    "canonical": {
+     "detail": "unrecognised query",
+     "kind": "unknown",
+     "verdict": "refused"
+    },
+    "domain": "school operations",
+    "expect": "11x - 8",
+    "key": "school-like-terms",
+    "paraphrase": "simplify 3(3x - 4) + 2x + 4",
+    "paraphrased": {
+     "detail": "unrecognised query",
+     "kind": "unknown",
+     "verdict": "refused"
+    },
+    "question": "simplify the expression: 2(3x - 4) + 5x",
+    "stable": true,
+    "why": "a polynomial simplified by collecting like terms, in two different expansions that have the same value"
+   },
+   {
+    "canonical": {
+     "detail": "verify: unknown concept 'find'; did you mean ['bond', 'f_n', 'fd', 'file', 'fmn']?",
+     "kind": "verify",
+     "verdict": "refused"
+    },
+    "domain": "school operations",
+    "expect": "x = 2",
+    "key": "school-quadratic",
+    "paraphrase": "find the roots of x^2 - x - 2 = 0",
+    "paraphrased": {
+     "detail": "verify: unknown concept 'find'; did you mean ['bond', 'f_n', 'fd', 'file', 'fmn']?",
+     "kind": "verify",
+     "verdict": "refused"
+    },
+    "question": "find the roots of x^2 - 5x + 6 = 0",
+    "stable": true,
+    "why": "the roots of two quadratics that both carry the root x = 2"
+   },
+   {
+    "canonical": {
+     "detail": "verify: unknown concept 'find'; did you mean ['bond', 'f_n', 'fd', 'file', 'fmn']?",
+     "kind": "verify",
+     "verdict": "refused"
+    },
+    "domain": "school operations",
+    "expect": "12x^2 - 4x + 7",
+    "key": "school-derivative",
+    "paraphrase": "find the derivative of f(x) = 4x^3 - 2x^2 + 7x + 4",
+    "paraphrased": {
+     "detail": "verify: unknown concept 'find'; did you mean ['bond', 'f_n', 'fd', 'file', 'fmn']?",
+     "kind": "verify",
+     "verdict": "refused"
+    },
+    "question": "find the derivative of f(x) = 4x^3 - 2x^2 + 7x - 9",
+    "stable": true,
+    "why": "the derivative of two cubics that differ only in the constant term, so the derivative is the same"
+   },
+   {
+    "canonical": {
+     "detail": "unrecognised query",
+     "kind": "unknown",
+     "verdict": "refused"
+    },
+    "domain": "school operations",
+    "expect": "= 12",
+    "key": "school-integral",
+    "paraphrase": "evaluate the integral from 0 to 2 of 6x dx",
+    "paraphrased": {
+     "detail": "unrecognised query",
+     "kind": "unknown",
+     "verdict": "refused"
+    },
+    "question": "evaluate the definite integral: the integral from 0 to 2 of (3x^2 + 2x) dx",
+    "stable": true,
+    "why": "two definite integrals over the same interval with the same exact value"
+   },
+   {
+    "canonical": {
+     "detail": "resolve: 'value of the limit as x goes to 0 of sin(5x)/x' names no carrier in any enabled domain",
+     "kind": "describe",
+     "verdict": "refused"
+    },
+    "domain": "school operations",
+    "expect": "5",
+    "key": "school-limit",
+    "paraphrase": "what is the limit as x goes to 0 of sin(10x)/(2x)",
+    "paraphrased": {
+     "detail": "resolve: 'limit as x goes to 0 of sin(10x)/(2x)' names no carrier in any enabled domain",
+     "kind": "describe",
+     "verdict": "refused"
+    },
+    "question": "what is the value of the limit as x goes to 0 of sin(5x)/x",
+    "stable": true,
+    "why": "the declared sine limit at two representations of the same quotient"
+   },
+   {
+    "canonical": {
+     "detail": "verify: unknown concept 'a'; did you mean ['a', 'a0', 'a4', 'aa', 'ac']?",
+     "kind": "verify",
+     "verdict": "refused"
+    },
+    "domain": "school operations",
+    "expect": "5",
+    "key": "school-projectile",
+    "paraphrase": "what is the maximum height of a projectile launched at 45 degrees with 20 m/s and g = 20 m/s^2",
+    "paraphrased": {
+     "detail": "resolve: 'maximum height of a projectile launched at 45 degrees with 20 m/s and g = 20 m/s^2' names no carrier in any enabled domain",
+     "kind": "describe",
+     "verdict": "refused"
+    },
+    "question": "a projectile is launched from level ground at an angle of 30 degrees with an initial speed of 20 m/s. Ignoring air resistance and using g = 10 m/s^2, what is the maximum height reached?",
+    "stable": true,
+    "why": "the projectile height from exact sine squared, at the supplied angle and at 45 degrees with a second gravity"
+   },
+   {
+    "canonical": {
+     "detail": "QueryError: parse_query: \"a photon has a wavelength of 400 nm. Using Planck's constant h = 6.63e-34 J s and c = 3e8 m/s, what is its approximate energy?\" -- \"a photon has a wavelength of 400 nm. Using",
+     "kind": "error",
+     "verdict": "refused"
+    },
+    "domain": "school operations",
+    "expect": "4.97",
+    "key": "school-photon",
+    "paraphrase": "what is the energy of a photon with wavelength 400 nm",
+    "paraphrased": {
+     "detail": "resolve: 'energy of a photon with wavelength 400 nm' names no carrier in any enabled domain",
+     "kind": "describe",
+     "verdict": "refused"
+    },
+    "question": "a photon has a wavelength of 400 nm. Using Planck's constant h = 6.63e-34 J s and c = 3e8 m/s, what is its approximate energy?",
+    "stable": true,
+    "why": "the photon energy with declared rounding, in the supplied wording and in the machine's own wording"
    }
   ],
-  "stable": 17
+  "stable": 31
  },
  "python": {
   "beats_chance": true,
   "beats_control": true,
   "chance": {
-   "__fraction__": "1093/14340"
+   "__fraction__": "95/1434"
   },
-  "digest_control": 13,
+  "digest_control": 11,
   "expected_by_chance": {
-   "__fraction__": "4372/239"
+   "__fraction__": "3800/239"
   },
   "features": [
    "arguments",
@@ -670,16 +1081,16 @@
    "name_length"
   ],
   "functions": 240,
-  "modules": 18,
-  "nearest_shares_module": 65,
+  "modules": 19,
+  "nearest_shares_module": 59,
   "rate": {
-   "__fraction__": "13/48"
+   "__fraction__": "59/240"
   },
   "reading": "the vector holds syntax counts only -- no name, no module, no path -- so a rate above chance is the geometry carrying something about the code",
   "usable": true
  },
- "source_digest": "7418f36dc9c60ecd9a5c5f52cbead9537c0955c3bdacde3202c076c0b387872b",
- "unrecognised": 11,
+ "source_digest": "1f21ad665977c74c32038a6c0ee978ef9d520e78097290c60c35dfc4c5090172",
+ "unrecognised": 17,
  "vocabulary": {
   "baseline": {
    "content_words": 69,
@@ -691,10 +1102,10 @@
   },
   "carried_out": true,
   "coverage_after": {
-   "__fraction__": "19/23"
+   "__fraction__": "62/127"
   },
   "coverage_after_with_forms": {
-   "__fraction__": "1/1"
+   "__fraction__": "74/127"
   },
   "coverage_before": {
    "__fraction__": "10/69"
@@ -704,7 +1115,7 @@
   "reading": "coverage must rise by at least half of the words that were missing for the experiment to have been carried out at all; if it does and the canonical score moves by at most one asking, the vocabulary is not the binding constraint and blocker `parse` is",
   "score_after": {
    "correct": 2,
-   "refused": 17,
+   "refused": 31,
    "wrong": 1
   },
   "score_before": {
@@ -716,6 +1127,6 @@
   "verdict": "the vocabulary is not the binding constraint: the register now holds the probe's words and the probe scores the same",
   "was_missing": 59,
   "words_added": 54,
-  "words_gained": 47
+  "words_gained": 52
  }
 }

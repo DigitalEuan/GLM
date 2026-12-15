@@ -4,13 +4,15 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 17 November 2026 (study_manifest --sync).
+# Last altered 14 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: '63 of 64 laws licensed and 0 of 51 not-a-laws licensed with the cent wheels (bars: at
   least 56, at most 0), against 1 of 64 laws with the fifteen wheels alone (bar: at most 4); 33 of 33
   supplied negative controls refused; 5 supplied axioms failing at SI7, 0 absorbed.'
 directives:
+- D13
+- D21
 - D22
 evidence: []
 faculty: unknown
@@ -19,10 +21,22 @@ file_refs:
   - engineering/domains.py
   - engineering/wheels.py
   - lean_check.py
+  - reasoning/design_front.py
+  - reasoning/device_budget.py
+  - reasoning/lean_address.py
+  - reasoning/lean_tree.py
+  - reasoning/leech_class_map.py
+  - reasoning/machine_composition.py
+  - reasoning/square_table.py
+  - runtime/toolbox.py
+  - substrate/leech2.py
+  - tools.py
   - wheels/__init__.py
+  - wheels/axiom_graph.py
   - wheels/cent_wheels.py
   - wheels/cent_wheels_study.py
   - wheels/lean_cent_data.py
+  - wheels/quantity_graph.py
   - wheels/w11.py
   - wheels/w15.py
   lean:
@@ -31,16 +45,36 @@ file_refs:
   - Wheels/CentWheels
   lean_held: []
   lean_missing: []
-  missing: []
+  missing:
+  - tests/test_design.py
+  - wheels/domain.py
   prose: CENT_WHEELS_STUDY.md
   test:
+  - test_axiom_graph.py
+  - test_blueprint.py
   - test_cent_wheels.py
+  - test_constants.py
+  - test_design_front.py
+  - test_device_budget.py
+  - test_dynamic_plan.py
+  - test_engineering.py
+  - test_exact_interval.py
+  - test_exactness.py
+  - test_fabrication_plan.py
+  - test_lattice_shortcut.py
+  - test_leech_class_map.py
+  - test_machine_composition.py
+  - test_machine_dynamics.py
+  - test_method_discovery.py
+  - test_physical_plan.py
+  - test_project_directives.py
+  - test_route_assembly.py
   wheel: []
 follow_ups: []
 hand_fields: []
 id: CENT_WHEELS_STUDY
 junctions: []
-last_altered: 17 November 2026
+last_altered: 14 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -66,6 +100,49 @@ marks:
   - M3
   - M4
   - I4
+  - X1
+  - X2
+  - X3
+  - X4
+  - Y1
+  - Y2
+  - Y3
+  - Y4
+  - Y5
+  - Z1
+  - Z2
+  - Z3
+  - Z4
+  - AA1
+  - AA2
+  - AA3
+  - AA4
+  - AB1
+  - AB2
+  - AB3
+  - AB4
+  - AB5
+  - AC1
+  - AC2
+  - AC3
+  - AC4
+  - AC5
+  - MB1
+  - MB2
+  - MB3
+  - MB4
+  - MB5
+  - PC1
+  - PC2
+  - PC3
+  - PC4
+  - PC5
+  - DY1
+  - DY2
+  - DY3
+  - DY4
+  - DY5
+  - DY6
   met:
   - I1
   - D1
@@ -81,6 +158,44 @@ marks:
   - M2
   - M3
   - I4
+  - X1
+  - X2
+  - X3
+  - X4
+  - Y1
+  - Y2
+  - Y3
+  - Y4
+  - Y5
+  - Z1
+  - Z2
+  - Z3
+  - Z4
+  - AA1
+  - AA2
+  - AA3
+  - AA4
+  - AB1
+  - AB2
+  - AB3
+  - AB4
+  - AB5
+  - AC1
+  - AC2
+  - AC3
+  - AC4
+  - AC5
+  - PC1
+  - PC2
+  - PC3
+  - PC4
+  - PC5
+  - DY1
+  - DY2
+  - DY3
+  - DY4
+  - DY5
+  - DY6
   missed:
   - E2
 perturbations: []
@@ -116,6 +231,26 @@ sections:
   heading: 7. Files
 - anchor: 8-the-measurement
   heading: 8. The measurement
+- anchor: 7-the-folder-docs-its-system-the-24-bit-class-map
+  heading: '7. The folder `docs/`, its system: the 24-bit class map'
+- anchor: 8-the-folder-centcompiler-the-engine-and-the-design-solvers-core-taken
+  heading: '8. The folder `cent_compiler/`: the engine, and the design solver''s core taken'
+- anchor: 9-the-exact-core-under-the-solver-certified-rational-enclosures
+  heading: '9. The exact core under the solver: certified rational enclosures'
+- anchor: 10-the-first-device-binding-the-log-domain-error-budget-computed-here
+  heading: '10. The first device binding: the log-domain error budget, computed here'
+- anchor: 11-assemblypy-with-typedgraphpy-the-exact-route-layer
+  heading: '11. `assembly.py` with `typed_graph.py`: the exact route layer'
+- anchor: 12-axiomgraphpy-with-discoverypy-the-flattened-wheel-graph-and-the-front-end
+  heading: '12. `axiom_graph.py` with `discovery.py`: the flattened wheel graph and the front end'
+- anchor: 13-machinepy-with-dynamicspy-the-machine-template-and-its-time-domain
+  heading: '13. `machine.py` with `dynamics.py`: the machine template and its time domain'
+- anchor: 14-physicalpy-with-fabricationpy-the-reference-netlist-and-the-declared-geometry
+  heading: '14. `physical.py` with `fabrication.py`: the reference netlist and the declared geometry'
+- anchor: 15-devicepys-dynamic-bindings-with-dynamicspy-the-continuous-models-run
+  heading: '15. `device.py`''s dynamic bindings with `dynamics.py`: the continuous models run'
+- anchor: the-folders-one-at-a-time
+  heading: The folders, one at a time
 status: closed
 successors:
 - INTAKE_CAPABILITY_STUDY

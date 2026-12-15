@@ -20,14 +20,23 @@ The refusal is the point.  ``compare`` in :mod:`exact_real` returns ``0`` for
 always separate at some finite precision, but no precision is known in
 advance, and for one process against itself none exists.  This module spends
 a declared budget looking, and says which of the two happened.
+
+*Last altered 15 December 2026 (Phase 297: a side containing `sqrt` is
+first tried in :mod:`exact_surd` for exact canonical equality; everything
+outside that algebra keeps the process comparison; Phase 221: the null model
+drew its rationals
+from :mod:`random`, an import the UBP bans and the site that made the
+blueprint's §1 claim read false. It draws them from
+:func:`glm_universal.integrity.stream_words` now -- exact, reproducible across
+interpreters, and carrying nothing about the subject).*
 """
 
 from __future__ import annotations
 
-import random
 from fractions import Fraction
 from typing import Dict, List, Optional, Tuple
 
+from ..integrity import stream_words
 from . import exact_real as er
 
 __all__ = [
@@ -105,6 +114,30 @@ def compare_notation(
         raise TypeError("compare_notation: budget must be an int")
     if budget < 0:
         raise ValueError("compare_notation: budget must be >= 0")
+    #  Expressions built from rationals and square roots are first tried in
+    #  the exact multi-radical algebra: equality there is decided by canonical
+    #  form instead of by a precision budget (Phase 297, from the supplied
+    #  Process-Based Exact Arithmetic package).  Outside that algebra the
+    #  process comparison below is unchanged.
+    if "sqrt" in str(left).lower() or "sqrt" in str(right).lower():
+        from . import exact_surd
+        equality = exact_surd.surd_equality(left, right)
+        if equality is True:
+            a_surd = exact_surd.parse_surd(left)
+            b_surd = exact_surd.parse_surd(right)
+            return {
+                "left": left,
+                "right": right,
+                "order": "equal",
+                "decided_at": 0,
+                "exact_surds": True,
+                "certificate": {
+                    "left_form": a_surd.text(),
+                    "right_form": b_surd.text(),
+                    "slack": Fraction(0),
+                },
+                "rounded": rounded_answer(left, right),
+            }
     a = er.parse_real(left)
     b = er.parse_real(right)
     #  Two rationals known exactly have a decidable order at no precision at
@@ -169,12 +202,18 @@ def rounded_answer(left: str, right: str) -> str:
     return {1: "above", -1: "below", 0: "equal"}[(a > b) - (a < b)]
 
 
-def _random_rationals(count: int, seed: int = 20261210) -> List[Fraction]:
-    rng = random.Random(seed)
+def _sampled_rationals(count: int,
+                       seed: str = "exact-compare-null") -> List[Fraction]:
+    """``count`` rationals from the project's exact seeded stream.
+
+    The stream is :func:`glm_universal.integrity.stream_words`: no import of
+    :mod:`random`, and the same draw on every interpreter.
+    """
+    words = stream_words(seed, 2 * count)
     out: List[Fraction] = []
     for _ in range(count):
-        numerator = rng.randint(-10**6, 10**6)
-        denominator = rng.randint(1, 10**6)
+        numerator = next(words) % 2_000_001 - 1_000_000
+        denominator = next(words) % 1_000_000 + 1
         out.append(Fraction(numerator, denominator))
     return out
 
@@ -213,7 +252,7 @@ def compare_report() -> Dict[str, object]:
     })
 
     #  D2 -- 100 random rational pairs agree with Fraction's own order.
-    pairs = _random_rationals(200)
+    pairs = _sampled_rationals(200)
     agree = 0
     worst = 0
     for i in range(0, len(pairs), 2):
@@ -225,7 +264,7 @@ def compare_report() -> Dict[str, object]:
         worst = max(worst, int(answer.get("decided_at", 0)))
     marks.append({
         "mark": "D2",
-        "says": "100 random rational pairs agree with Fraction's order, each "
+        "says": "100 sampled rational pairs agree with Fraction's order, each "
                 "decided inside the budget",
         "holds": agree == 100 and worst <= BUDGET,
         "agree": agree,

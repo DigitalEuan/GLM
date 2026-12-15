@@ -25,6 +25,11 @@ rung         what it reads                   ambiguity, as given
 So two rungs cannot be tested at all, and three can.  The rule is applied to
 the item's own six rows, and the finding is the count of rows that the rule
 could have produced.
+
+*Created 9 December 2026.*
+*Last altered 13 December 2026 (Phase 246): the marks, declared before the
+figures are read and printed by `tool nowmoment-ladder` -- the line that
+reaches the module.*
 """
 
 from __future__ import annotations
@@ -32,7 +37,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Dict, Mapping, Optional, Sequence, Tuple
 
-__all__ = ["RUNGS", "AMBIGUITY", "QUERIES", "QUERY", "first_resolving", "audit", "report"]
+__all__ = ["RUNGS", "AMBIGUITY", "QUERIES", "QUERY", "first_resolving", "audit", "report",
+           "MARKS", "marks", "marks_report"]
 
 #: The five rungs, in the order the item evaluates them.
 RUNGS: Tuple[str, ...] = ("Z", "D", "A", "C", "B")
@@ -118,3 +124,41 @@ def report() -> str:
     lines.append("  the rule resolves a query only where a rung's ambiguity is a number <= 1;")
     lines.append("  Z states 4,096 cosets, and D and A state no number at all.")
     return "\n".join(lines)
+
+
+# ---------------------------------------------------------------------------
+# the marks
+# ---------------------------------------------------------------------------
+
+#: The marks this line declares before it reads anything (D13): each is a
+#: statement the item or its study makes, and :func:`marks` reads it against the
+#: table above.  A missed mark is the finding, not a fault of the line.
+MARKS: Tuple[Tuple[str, str], ...] = (
+    ("N1", "the item evaluates every query at five rungs, Z, D, A, C and B"),
+    ("N2", "the first rung whose ambiguity is at most 1 resolves the query"),
+    ("N3", "every row the item resolves carries a number at its rung"),
+    ("N4", "the rule reproduces the item's own rate of 6 of 6"),
+    ("N5", "the rule's own rate is 1 of 6, as the study recorded on 9 December 2026"),
+)
+
+
+def marks() -> Tuple[Tuple[str, str, bool], ...]:
+    """``(name, the declared statement, held)`` for each mark, read here."""
+    figures = audit()
+    resolves = first_resolving({"Z": 4096, "D": None, "A": None, "C": 1, "B": 0})
+    none_resolves = first_resolving({"Z": 4096, "D": None, "A": None, "C": 5, "B": 5})
+    held = {
+        "N1": RUNGS == ("Z", "D", "A", "C", "B"),
+        "N2": resolves == "C" and none_resolves == "",
+        "N3": all(query.ambiguity is not None for query in QUERIES),
+        "N4": figures["consistent with the rule"] == figures["queries"],
+        "N5": figures["the rule's own rate"] == "1/6",
+    }
+    return tuple((name, statement, held[name]) for name, statement in MARKS)
+
+
+def marks_report() -> Dict[str, object]:
+    """The marks, counted: how many hold, and which ones miss."""
+    got = marks()
+    return {"marks": len(got), "met": sum(1 for _, _, ok in got if ok),
+            "missed": [name for name, _, ok in got if not ok]}

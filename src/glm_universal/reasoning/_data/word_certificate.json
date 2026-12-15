@@ -1,0 +1,47 @@
+{
+ "k": 10,
+ "parts": 4,
+ "source_digest": "7f7d199d59f5f1665a193243d8328b963888589f94f4fb4ce25a9b23229b6ebe",
+ "widths": {
+  "1": {
+   "addresses": 9658,
+   "cells": 8905871,
+   "compared": 60109480,
+   "disagreements": [],
+   "least_compared": 56,
+   "most_compared": 9469,
+   "states": {
+    "certified_complete": 7367,
+    "certified_tie_complete": 12008,
+    "exact_exhaustive": 0
+   }
+  },
+  "2": {
+   "addresses": 9658,
+   "cells": 9122199,
+   "compared": 60950356,
+   "disagreements": [],
+   "least_compared": 60,
+   "most_compared": 9491,
+   "states": {
+    "certified_complete": 8881,
+    "certified_tie_complete": 10494,
+    "exact_exhaustive": 0
+   }
+  },
+  "4": {
+   "addresses": 9658,
+   "cells": 8843839,
+   "compared": 62991090,
+   "disagreements": [],
+   "least_compared": 72,
+   "most_compared": 9515,
+   "states": {
+    "certified_complete": 10844,
+    "certified_tie_complete": 8531,
+    "exact_exhaustive": 0
+   }
+  }
+ },
+ "words": 19375
+}

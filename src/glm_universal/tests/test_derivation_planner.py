@@ -4,6 +4,63 @@ Created 10 December 2026 (the roadmap round, P3).  The marks are those of
 ``studies/DERIVATION_PLANNER_STUDY.md`` §2, declared before the module was
 written; the answer key is ``reasoning.derivation_tasks``, which was declared
 on 9 December and is not touched here.
+
+*Last altered 15 December 2026 (Phase 293, `BUILD_ORDER.md` #4: the
+information-inequality program of `runtime/derivation_two_frames` is a law of
+the planner -- all 16 declared inequalities exact through it (16 of 16, 0
+wrong), its own `UNREADABLE` and `TOO_MANY_VARIABLES` refusals, four controls
+at their own precondition, and the frame's phrase read by
+`ask_information_inequality`; the declared path accepts the claim as a
+symbol in the unit `inequality`, including its semicolons).*
+
+*Last altered 15 December 2026 (Phase 289, `BUILD_ORDER.md` #4: the
+rate-distortion program of `runtime/derivation_two_frames` is a law of the
+planner -- five declared sources exact through it, its own `UNSUPPORTED`
+refusal, four controls at their own precondition, and the frame's phrase read
+by `ask_rate_distortion`).*
+
+*Last altered 15 December 2026 (Phase 287, `BUILD_ORDER.md` #4: the
+rate-posterior program of `runtime/derivation_two_frames` is a law of the
+planner -- four declared posteriors exact through it, its own `INCONSISTENT`
+refusal, four controls at their own precondition, and the frame's phrase read
+by `ask_rate_posterior`).*
+
+*Last altered 14 December 2026 (Phase 282, `BUILD_ORDER.md` #4: the eigenvalue
+program of `runtime/derivation_two_frames` is a law of the planner -- six
+declared problems exact through it, its own four refusals, four controls at
+their own precondition, and the frame's phrase read by
+`ask_eigenvalue_problem`).*
+
+*Last altered 14 December 2026 (Phase 281, `BUILD_ORDER.md` #4: the
+maximum-entropy program of `runtime/derivation_two_frames` is a law of the
+planner -- four declared problems exact through it, its own four refusals, four
+controls at their own precondition, and the frame's phrase read by
+`ask_maximum_entropy`).*
+
+*Last altered 14 December 2026 (Phase 279, `BUILD_ORDER.md` #4: the frame's own
+phrasing, `construct prefix code with lengths 1, 2, 3, 3`, is read by
+`ask_prefix_code` and answered by the same law, so the frame and the declared
+path share one reader and one refusal model).*
+
+*Last altered 14 December 2026 (Phase 278, `BUILD_ORDER.md` #4: the router keeps
+the law's own refusal for a text the geometry reading takes, so two points of
+different lengths are told their dimension is wrong; and the prefix-code
+program of `runtime/derivation_two_frames` is a law of this planner, with its
+three constructions, its `KRAFT_VIOLATED` case and five controls).*
+
+*Last altered 14 December 2026 (Phase 277, `BUILD_ORDER.md` #4: the geometry
+law reached from an ordinary question through the router -- five questions
+answer their exact squared distance, three texts the reading must not take are
+named, and two points of different lengths are refused by the law, with the gate
+written down before the reading was measured).*
+
+*Last altered 14 December 2026 (Phase 276, `BUILD_ORDER.md` #4: ten
+declared squared-distance derivations and five controls, with the gate
+written down before the law was measured).*
+
+*Last altered 11 December 2026 (I3's control: one test that
+``control_report`` asks all thirty questions through the router and counts
+what comes back).*
 """
 
 from __future__ import annotations
@@ -83,6 +140,397 @@ class TestTheRefusals:
         assert got["witness"] == "the mass fraction law"
 
 
+class TestTheGeometryLaw:
+    """`BUILD_ORDER.md` #4's first derivation class, declared before the code.
+
+    A squared distance is not a row in any column: the exact substrate
+    composes it from any number of rational coordinates.  The gate is at
+    least 9 of these 10 derivations exact, 0 confident-wrong, and every
+    control refused at its own precondition.
+    """
+
+    DERIVATIONS = (
+        ("coordinate a1=0 m; coordinate a2=3 m; coordinate b1=4 m; "
+         "coordinate b2=0 m at what is the squared distance from a to b?",
+         "25 m^2"),
+        ("coordinate a1=5 m; coordinate b1=2 m at what is the squared "
+         "distance from a to b?", "9 m^2"),
+        ("coordinate a1=1 m; coordinate a2=2 m; coordinate a3=2 m; "
+         "coordinate b1=0 m; coordinate b2=0 m; coordinate b3=0 m at what "
+         "is the squared distance from a to b?", "9 m^2"),
+        ("coordinate a1=0 m; coordinate a2=0 m; coordinate b1=1/2 m; "
+         "coordinate b2=0 m at what is the squared distance from a to b?",
+         "0.25 m^2"),
+        ("coordinate a1=1 m; coordinate a2=0 m; coordinate a3=0 m; "
+         "coordinate a4=1 m; coordinate b1=0 m; coordinate b2=0 m; "
+         "coordinate b3=0 m; coordinate b4=0 m at what is the squared "
+         "distance from a to b?", "2 m^2"),
+        ("coordinate a1=1 m; coordinate a2=1 m; coordinate a3=1 m; "
+         "coordinate a4=1 m; coordinate a5=1 m; coordinate b1=0 m; "
+         "coordinate b2=0 m; coordinate b3=0 m; coordinate b4=0 m; "
+         "coordinate b5=0 m at what is the squared distance from a to b?",
+         "5 m^2"),
+        ("coordinate a1=7 m; coordinate a2=-2 m; coordinate b1=7 m; "
+         "coordinate b2=-2 m at what is the squared distance from a to b?",
+         "0 m^2"),
+        ("coordinate a1=1/3 m; coordinate a2=0 m; coordinate b1=0 m; "
+         "coordinate b2=0 m at what is the squared distance from a to b?",
+         "1/9 m^2"),
+        ("coordinate a1=1 -; coordinate a2=2 -; coordinate b1=4 -; "
+         "coordinate b2=6 - at what is the squared distance from a to b?",
+         "25"),
+        ("coordinate a1=1000 m; coordinate a2=2000 m; coordinate b1=0 m; "
+         "coordinate b2=0 m at what is the squared distance from a to b?",
+         "5000000 m^2"),
+    )
+
+    CONTROLS = (
+        ("coordinate a1=0 m; coordinate a2=hole m; coordinate b1=4 m; "
+         "coordinate b2=0 m at what is the squared distance from a to b?",
+         "data"),
+        ("coordinate a1=0 m; coordinate a2=3 m; coordinate b1=400 cm; "
+         "coordinate b2=0 m at what is the squared distance from a to b?",
+         "unit"),
+        ("coordinate a1=? m; coordinate a2=3 m; coordinate b1=4 m; "
+         "coordinate b2=0 m at what is the squared distance from a to b?",
+         "unknowns"),
+        ("coordinate a1=0 m; coordinate a2=3 m; coordinate b1=4 m at what "
+         "is the squared distance from a to b?", "law"),
+        ("coordinate a1=0 m; coordinate a2=3 m; coordinate b1=4 m; "
+         "coordinate b2=0 m at what is the squared distance from a to b "
+         "using the law speed = distance / time?", "law"),
+    )
+
+    def test_ten_declarations_are_exact_and_none_is_wrong(self):
+        exact = wrong = 0
+        for text, answer in self.DERIVATIONS:
+            got = dp.plan_declared(text)
+            if got["ok"] and got["answer"] == answer:
+                exact += 1
+            elif got["ok"]:
+                wrong += 1
+        assert exact == 10
+        assert wrong == 0
+
+    def test_every_control_is_refused_at_its_own_precondition(self):
+        for text, precondition in self.CONTROLS:
+            got = dp.plan_declared(text)
+            assert not got["ok"], text
+            assert got["precondition"] == precondition, text
+
+    def test_the_answer_carries_the_law_and_the_declared_plan(self):
+        got = dp.plan_declared(self.DERIVATIONS[0][0])
+        assert got["law"] == "squared distance"
+        assert got["value"] == "25"
+        assert got["plan"] == list(dp.DECLARED_PLAN)
+
+
+class TestTheOrdinaryQuestion:
+    """`BUILD_ORDER.md` #4's second step: the law from an ordinary question.
+
+    Declared before the reading was written: at least 4 of these 5 questions
+    answer their exact squared distance through `ask_routed`, the answer is the
+    law's and no lookup's, 0 is answered wrongly, and the three texts the
+    reading must not take keep the refusal they had.
+    """
+
+    QUESTIONS = (
+        ("What is the squared distance from (0, 3) to (4, 0)?", "25"),
+        ("what is the squared distance between (1/2, 0) and (0, 0)?", "0.25"),
+        ("What is the square of the distance from (1, 2, 2) to (0, 0, 0)?",
+         "9"),
+        ("what is the squared distance from (7, -2) to (7, -2)?", "0"),
+        ("What is the squared distance from (0, 0, 0, 1) to (1, 0, 0, 0)?",
+         "2"),
+    )
+
+    #: Texts the reading must not take, and why.
+    NOT_TAKEN = (
+        ("what is the distance from (0, 3) to (4, 0)?", "not squared"),
+        ("what is the squared distance from (0, 3) to (4, 0) to (1, 1)?",
+         "three points"),
+        ("what is the squared distance from (near) to (far)?",
+         "no exact coordinate"),
+    )
+
+    @staticmethod
+    def _ask(text):
+        from glm_universal.runtime.router import ask_routed
+        from glm_universal.runtime.session import GeometricSession
+        return ask_routed(GeometricSession(), text)
+
+    def test_five_ordinary_questions_answer_their_exact_distance(self):
+        exact = wrong = 0
+        for question, answer in self.QUESTIONS:
+            got = self._ask(question)
+            if not got.ok:
+                continue
+            said = (got.answer or "").strip()
+            if said == answer:
+                exact += 1
+            else:
+                wrong += 1
+        assert exact >= 4
+        assert wrong == 0
+
+    def test_the_answer_is_the_laws_and_not_a_lookup(self):
+        got = self._ask(self.QUESTIONS[0][0])
+        assert got.ok
+        assert got.payload["surface"] == "planner"
+        assert got.payload["faculty"] == "derive"
+
+    def test_a_text_of_another_shape_is_not_read(self):
+        for question, why in self.NOT_TAKEN:
+            assert dp.ask_geometry(question) is None, why
+
+    def test_two_points_of_different_lengths_are_refused_by_the_law(self):
+        got = dp.ask_geometry("what is the squared distance from (0, 3) to "
+                              "(4, 0, 0)?")
+        assert not got["ok"]
+        assert got["precondition"] == "law"
+        assert "same coordinates" in got["text"]
+
+    def test_a_question_the_reading_does_not_take_answers_25_for_nothing(self):
+        #  The control: a plain distance is not turned into a squared one.
+        got = self._ask(self.NOT_TAKEN[0][0])
+        assert not (got.ok and (got.answer or "").strip() == "25")
+
+    def test_the_laws_own_refusal_is_the_verdict_for_two_lengths(self):
+        """`BUILD_ORDER.md` #4, Phase 278: the dimension fault is named.
+
+        The router keeps the law's refusal for a text the reading takes, so the
+        answer says what is wrong instead of *names no carrier*.
+        """
+        got = self._ask("what is the squared distance from (0, 3) to "
+                        "(4, 0, 0)?")
+        assert not got.ok
+        assert got.payload["surface"] == "planner"
+        assert got.payload["faculty"] == "refusal"
+        assert "same coordinates" in got.answer
+
+    def test_a_text_the_reading_does_not_take_keeps_its_own_refusal(self):
+        got = self._ask(self.NOT_TAKEN[0][0])
+        assert not got.ok
+        assert "same coordinates" not in got.answer
+
+
+class TestThePrefixCodeLaw:
+    """`BUILD_ORDER.md` #4's third step: a `runtime/derivation_*` program in
+    the typed graph.
+
+    The prefix-code program of `runtime/derivation_two_frames` is one law --
+    Kraft's -- read from declared lengths and an alphabet size, under the same
+    four preconditions in the same order as every other law of this planner.
+    Declared before the law was measured: the program's own three constructions
+    answer exactly, its own `KRAFT_VIOLATED` case is refused by the law, five
+    controls are refused at their own precondition, and the code the planner
+    builds is the program's own, not a copy.
+    """
+
+    DERIVATIONS = (
+        ("length 1=1 -; length 2=2 -; length 3=3 -; length 4=3 -; "
+         "alphabet=2 - at what is the prefix code for these lengths?",
+         "prefix code 0, 10, 110, 111 (Kraft sum 1 <= 1)", "1"),
+        #  The Kraft sum is written as the exact ratio the program and its
+        #  study compare with 1, never as a decimal.
+        ("length 1=2 -; length 2=2 -; length 3=2 -; alphabet=2 - at what is "
+         "the prefix code for these lengths?",
+         "prefix code 00, 01, 10 (Kraft sum 3/4 <= 1)", "3/4"),
+        ("length 1=1 -; length 2=1 -; length 3=2 -; length 4=2 -; "
+         "alphabet=3 - at what is the prefix code for these lengths?",
+         "prefix code 0, 1, 20, 21 (Kraft sum 8/9 <= 1)", "8/9"),
+    )
+
+    CONTROLS = (
+        ("length 1=1 -; length 2=hole -; alphabet=2 - at what is the "
+         "prefix code for these lengths?", "data", "length 2"),
+        ("length 1=1 m; length 2=2 -; alphabet=2 - at what is the prefix "
+         "code for these lengths?", "unit", "not a count"),
+        ("length 1=? -; length 2=2 -; alphabet=2 - at what is the prefix "
+         "code for these lengths?", "unknowns", "unknown"),
+        ("length 1=1 -; length 2=2 - at what is the prefix code for these "
+         "lengths?", "law", "alphabet"),
+        ("length 1=3/2 -; length 2=2 -; alphabet=2 - at what is the prefix "
+         "code for these lengths?", "law", "whole numbers"),
+        ("alphabet=2 - at what is the prefix code for these lengths?",
+         "law", "code length"),
+    )
+
+    def test_the_programs_three_constructions_answer(self):
+        for text, answer, value in self.DERIVATIONS:
+            got = dp.plan_declared(text)
+            assert got["ok"], text
+            assert got["answer"] == answer, text
+            assert got["value"] == value, text
+            assert got["law"] == "prefix code", text
+            assert got["plan"] == list(dp.DECLARED_PLAN), text
+
+    def test_the_programs_kraft_refusal_is_the_laws(self):
+        got = dp.plan_declared("length 1=1 -; length 2=1 -; length 3=2 -; "
+                               "alphabet=2 - at what is the prefix code for "
+                               "these lengths?")
+        assert not got["ok"]
+        assert got["precondition"] == "law"
+        assert "Kraft sum is 5/4 > 1" in got["text"]
+
+    def test_every_control_is_refused_at_its_own_precondition(self):
+        for text, precondition, word in self.CONTROLS:
+            got = dp.plan_declared(text)
+            assert not got["ok"], text
+            assert got["precondition"] == precondition, text
+            assert word in got["text"], text
+
+    def test_the_frames_phrasing_is_read_here(self):
+        """Phase 279: the frame's instruction is this planner's reader.
+
+        `construct prefix code with lengths 1, 2, 3, 3 [over 3 symbols]` gives
+        the same answer the declared form gives, and comes back with the whole
+        lengths and the alphabet size a column-3 script needs.
+        """
+        got = dp.ask_prefix_code("construct prefix code with lengths "
+                                 "1, 2, 3, 3")
+        assert got["ok"] and got["answer"] == self.DERIVATIONS[0][1]
+        assert got["lengths"] == [1, 2, 3, 3] and got["alphabet"] == 2
+        base3 = dp.ask_prefix_code("construct prefix code with lengths "
+                                   "1, 1, 2, 2 over 3 symbols")
+        assert base3["ok"] and base3["answer"] == self.DERIVATIONS[2][1]
+        assert base3["alphabet"] == 3
+        assert dp.ask_prefix_code("what is the weather in Lisbon") is None
+
+    def test_the_frames_kraft_refusal_is_the_laws_and_carries_the_counts(self):
+        got = dp.ask_prefix_code("construct prefix code with lengths 1, 1, 2")
+        assert not got["ok"] and got["precondition"] == "law"
+        assert got["witness"] == "KRAFT_VIOLATED"
+        assert got["lengths"] == [1, 1, 2] and got["alphabet"] == 2
+
+    def test_the_code_is_the_programs_own(self):
+        """One definition: the planner builds the code the frame builds."""
+        from glm_universal.reasoning import coding_theory as ct
+        code = ct.canonical_prefix_code([1, 1, 2, 2], 3)
+        got = dp.plan_declared(self.DERIVATIONS[2][0])
+        assert got["answer"].startswith("prefix code " + ", ".join(code))
+        assert dp.render(ct.kraft_sum([1, 1, 2, 2], 3)) == got["value"]
+
+
+class TestTheUniqueDecodabilityLaw:
+    """`BUILD_ORDER.md` #4's fourth step: the code program's other half.
+
+    The `decide unique decodability` program of `runtime/derivation_two_frames`
+    is one law here -- Sardinas-Patterson for the verdict and Kraft's sum for
+    the bound -- read from declared codewords, under the same four
+    preconditions in the same order as every other law of this planner.
+
+    Declared before the law was measured (D13): the program's own declared
+    cases answer with its own verdict -- unique or not, prefix-free or not, the
+    Kraft sum -- with 0 wrong; a code that is not uniquely decodable is an
+    answer that names the string with two parsings; six controls are refused at
+    their own precondition; and the verdict is the program's own function, not a
+    copy.  The law answers a code of eight of the program's cases, held
+    beside them in `tests/test_derivation_two.py`.
+    """
+
+    DERIVATIONS = (
+        ("word 1=0 codeword; word 2=10 codeword; word 3=110 codeword; "
+         "word 4=111 codeword at is this code uniquely decodable?",
+         "uniquely decodable (a prefix code); Kraft sum over 2 symbols = 1 "
+         "<= 1; a prefix code with the same lengths: 0, 10, 110, 111", "1"),
+        #  The Kraft sum is written as the exact ratio: 7/8, never 0.875.
+        ("word 1=0 codeword; word 2=01 codeword; word 3=011 codeword at is "
+         "this code uniquely decodable?",
+         "uniquely decodable (uniquely decodable but not prefix-free); Kraft "
+         "sum over 2 symbols = 7/8 <= 1; a prefix code with the same "
+         "lengths: 0, 10, 110", "7/8"),
+        ("word 1=0 codeword; word 2=1 codeword; word 3=20 codeword; "
+         "word 4=21 codeword; word 5=22 codeword; alphabet=3 - at is this "
+         "code uniquely decodable?",
+         "uniquely decodable (a prefix code); Kraft sum over 3 symbols = 1 "
+         "<= 1; a prefix code with the same lengths: 0, 1, 20, 21, 22", "1"),
+    )
+
+    CONTROLS = (
+        ("word 1=0 codeword; word 2=hole codeword at is this code uniquely "
+         "decodable?", "data", "word 2"),
+        ("word 1=0 m; word 2=10 codeword at is this code uniquely "
+         "decodable?", "unit", "not one"),
+        ("word 1=? codeword; word 2=10 codeword at is this code uniquely "
+         "decodable?", "unknowns", "unknown"),
+        ("alphabet=2 - at is this code uniquely decodable?", "law",
+         "at least one codeword"),
+        ("word 1=0 codeword; word 2=10 codeword; alphabet=1 - at is this "
+         "code uniquely decodable?", "law", "1 declared"),
+        ("word 1=0 codeword; word 2=10 codeword; alphabet=5/2 - at is this "
+         "code uniquely decodable?", "law", "whole number"),
+    )
+
+    def test_the_programs_codes_answer_in_the_law(self):
+        for text, answer, value in self.DERIVATIONS:
+            got = dp.plan_declared(text)
+            assert got["ok"], text
+            assert got["answer"] == answer, text
+            assert got["value"] == value, text
+            assert got["law"] == "unique decodability", text
+            assert got["plan"] == list(dp.DECLARED_PLAN), text
+
+    def test_a_code_that_is_not_unique_is_an_answer_with_its_witness(self):
+        got = dp.plan_declared("word 1=0 codeword; word 2=01 codeword; "
+                               "word 3=10 codeword at is this code uniquely "
+                               "decodable?")
+        assert got["ok"]
+        assert got["answer"].startswith("not uniquely decodable: 010 = 01.0 = ")
+
+    def test_the_kraft_bound_is_named_when_it_is_broken(self):
+        got = dp.plan_declared("word 1=00 codeword; word 2=01 codeword; "
+                               "word 3=10 codeword; word 4=11 codeword; "
+                               "word 5=0 codeword at is this code uniquely "
+                               "decodable?")
+        assert got["ok"]
+        assert "Kraft sum 3/2 > 1" in got["answer"]
+
+    def test_every_control_is_refused_at_its_own_precondition(self):
+        for text, precondition, word in self.CONTROLS:
+            got = dp.plan_declared(text)
+            assert not got["ok"], text
+            assert got["precondition"] == precondition, text
+            assert word in got["text"], text
+
+    def test_the_frames_phrasing_is_read_here(self):
+        """Phase 280: the frame's instruction is this planner's reader.
+
+        `decide unique decodability: 0, 10, 110, 111` gives the answer the
+        declared form gives, and comes back with the program's verdict, so a
+        column-3 script is rebuilt from the law and not parsed again.
+        """
+        got = dp.ask_unique_decodability("decide unique decodability: "
+                                        "0, 10, 110, 111")
+        assert got["ok"] and got["answer"] == self.DERIVATIONS[0][1]
+        verdict = got["verdict"]
+        assert verdict.unique and verdict.prefix_free and verdict.d == 2
+        assert dp.render(verdict.kraft) == "1"
+        assert dp.ask_unique_decodability("what is the weather in "
+                                          "Lisbon") is None
+
+    def test_the_kraft_sum_is_written_as_a_ratio(self):
+        """D7 keeps the value exact; the text is the ratio the program uses."""
+        got = dp.plan_declared("word 1=0 codeword; word 2=01 codeword; "
+                               "word 3=011 codeword at is this code uniquely "
+                               "decodable?")
+        assert got["value"] == "7/8"
+        assert "Kraft sum over 2 symbols = 7/8 <= 1" in got["answer"]
+        assert dp.ratio(Fraction(7, 8)) == "7/8"
+        assert dp.ratio(Fraction(4)) == "4"
+        assert dp.ratio(Fraction(3, 2)) == "3/2"
+
+    def test_the_verdict_is_the_programs_own(self):
+        """One definition: the planner decides a code the program decides."""
+        from glm_universal.reasoning import coding_theory as ct
+        words = ["0", "01", "011"]
+        own = ct.decide_words(words)
+        got = dp.ask_unique_decodability("decide unique decodability: " +
+                                         ", ".join(words))
+        assert got["verdict"] == own
+        assert got["verdict"].kraft == ct.kraft_sum([len(w) for w in words], 2)
+
+
 class TestTheRendering:
     def test_an_integer(self):
         assert dp.render(Fraction(6)) == "6"
@@ -96,6 +544,58 @@ class TestTheRendering:
 
     def test_a_negative_terminating_value(self):
         assert dp.render(Fraction(-1, 4)) == "-0.25"
+
+
+class TestTheDeclaredDerivation:
+    """The marks of ``DERIVATION_PLANNER_STUDY.md`` §8, declared before the code."""
+
+    def test_every_solvable_task_redeclared_answers_with_the_key(self):
+        for task in dt.TASKS:
+            if task.kind != "solvable":
+                continue
+            got = dp.plan_declared(dp._declaration_text(task))
+            assert got["ok"], task.id
+            assert got["answer"] == task.expected, task.id
+
+    def test_every_control_redeclared_refuses_at_its_own_precondition(self):
+        for task in dt.TASKS:
+            if task.kind == "solvable":
+                continue
+            got = dp.plan_declared(dp._declaration_text(task))
+            assert not got["ok"], task.id
+            assert got["precondition"] == dp.KIND_TO_PRECONDITION[task.kind], task.id
+            assert dp._names(str(got["witness"]), task.first_unmet), task.id
+
+    def test_the_answer_follows_the_callers_number(self):
+        #  S1's time is changed from 25 s to 30 s: the answer is 5 m/s, not 6.
+        got = dp.plan_declared("distance=150 m; time=30 s at what is its speed")
+        assert got["answer"] == "5 m/s"
+        assert got["value"] == "5"
+
+    def test_a_hole_and_an_unknown_are_written_as_themselves(self):
+        hole = dp.plan_declared("mass=2400 g; volume=hole cm^3 at what is its density")
+        assert hole["precondition"] == "data"
+        assert hole["witness"] == "volume"
+        unknown = dp.plan_declared("distance=? m; time=? s at what is its speed")
+        assert unknown["precondition"] == "unknowns"
+
+    def test_a_malformed_declaration_is_refused_by_name(self):
+        for text, word in dp.MALFORMED:
+            got = dp.plan_declared(text)
+            assert not got["ok"], text
+            assert got["precondition"] == "declaration", text
+            assert word in got["text"], text
+
+    def test_the_declared_report_holds_all_three(self):
+        report = dp.declared_report()
+        assert report["holds"], [m for m in report["marks"] if not m["holds"]]
+        assert report["held"] == 3
+        assert report["of"] == 3
+
+    def test_no_float_on_the_declared_path(self):
+        got = dp.plan_declared("distance=150 m; time=25 s at what is its speed")
+        assert isinstance(got["value"], str)
+        assert "/" not in got["value"] or got["value"].count("/") == 1
 
 
 class TestTheTool:
@@ -127,6 +627,651 @@ class TestTheTool:
         assert phrase_tool("derivation task M4") == "tool plan M4"
         assert phrase_tool("what does the derivation plan say for S4") == "tool plan S4"
 
+    def test_a_declared_derivation_answers_through_the_tool(self):
+        got = run_tool("tool plan declared distance=150 m; time=30 s at what is "
+                       "its speed")
+        assert got.ok
+        assert "5 m/s" in got.text
+        assert "speed law" in got.text
+
+    def test_a_declared_derivation_refuses_through_the_tool(self):
+        got = run_tool("tool plan declared distance=150 cm; time=25 s at what "
+                       "is its speed")
+        assert got.ok
+        assert "Refused at the unit precondition" in got.text
+
+    def test_a_text_that_is_not_a_declaration_is_refused(self):
+        got = run_tool("tool plan declared distance 150 m at what is its speed")
+        assert not got.ok
+        assert "no '='" in got.text
+
+    def test_the_sentence_route_reaches_a_declared_derivation(self):
+        assert phrase_tool("derive distance=150 m; time=25 s at what is its speed") \
+            == "tool plan declared distance=150 m; time=25 s at what is its speed"
+
+
+class TestTheMaximumEntropyLaw:
+    """`BUILD_ORDER.md` #4, Phase 281: the maximum-entropy program's law.
+
+    The gate, declared before it was measured (D13): the program's own four
+    declared problems answer through :func:`derivation_planner.plan_declared`
+    with the density and entropy the study declares (4 of 4); its own three
+    refusals are the law's, in the program's own words; four controls are
+    refused at their own precondition; and the frame's phrasing reaches the
+    same law with the same answer.
+    """
+
+    DERIVATIONS = (
+        ("support=(-inf,inf) support; mean=mu constraint; variance=sigma^2 "
+         "constraint at what is the maximum entropy density?",
+         "exp(-(x - mu)^2/(2*sigma^2))/sqrt(2*pi*sigma^2)",
+         "(1/2)*ln(2*pi*e*sigma^2)"),
+        ("support=(-inf,inf) support; second moment=s constraint at what is "
+         "the maximum entropy density?",
+         "exp(-x^2/(2*s))/sqrt(2*pi*s)", "(1/2)*ln(2*pi*e*s)"),
+        ("support=[0,inf) support; mean=mu constraint at what is the maximum "
+         "entropy density?", "exp(-x/mu)/mu", "1 + ln(mu)"),
+        ("support=[a,b] support at what is the maximum entropy density?",
+         "1/(b - a)", "ln(b - a)"),
+    )
+
+    def test_the_programs_problems_answer_through_the_law(self):
+        for text, density, entropy in self.DERIVATIONS:
+            got = dp.plan_declared(text)
+            assert got["ok"], got
+            assert got["law"] == "maximum entropy"
+            assert got["precondition"] is None
+            assert got["plan"] == list(dp.DECLARED_PLAN)
+            assert f"f*(x) = {density}" in got["answer"]
+            assert f"h = {entropy} nats" in got["answer"]
+            assert got["value"] == entropy
+
+    def test_the_gibbs_bound_is_stated(self):
+        got = dp.plan_declared(self.DERIVATIONS[0][0])
+        assert "h(f) = h(f*) - D(f || f*) <= h(f*)" in got["answer"]
+        assert "with equality only for f = f*" in got["answer"]
+
+    def test_the_programs_refusals_are_the_laws(self):
+        cases = (
+            #  A mean alone on the real line: no integrable candidate.
+            ("support=(-inf,inf) support; mean=mu constraint", "UNBOUNDED"),
+            #  A mean on a bounded interval: no closed-form multiplier.
+            ("support=[a,b] support; mean=mu constraint", "TRANSCENDENTAL"),
+            #  A second moment on the half line: the partition needs erf.
+            ("support=[0,inf) support; second moment=s constraint",
+             "UNSUPPORTED"),
+            #  A constraint the program's reader does not know.
+            ("support=(-inf,inf) support; width=2 constraint", "UNREADABLE"),
+        )
+        for premises, code in cases:
+            got = dp.plan_declared(premises + " at what is the maximum entropy "
+                                   "density?")
+            assert not got["ok"], premises
+            assert got["precondition"] == "law", premises
+            assert got["witness"] == code, premises
+
+    def test_the_four_preconditions_are_checked_in_order(self):
+        cases = (
+            ("mass=2 g", "law"),                 # no support at all
+            ("support=hole support", "data"),
+            #  A support written as a length: `(-inf, inf) m` cannot even be
+            #  declared, since a value in a unit that is no symbol unit must be
+            #  a rational, so the unit control is a number with a unit.
+            ("support=2 m", "unit"),
+            ("support=? support", "unknowns"),
+        )
+        for premises, precondition in cases:
+            got = dp.plan_declared(premises + " at what is the maximum entropy "
+                                   "density?")
+            assert not got["ok"], premises
+            assert got["precondition"] == precondition, premises
+
+    def test_the_frames_phrasing_is_read_here(self):
+        got = dp.ask_maximum_entropy(
+            "derive maximum entropy density on [0, inf) with mean mu")
+        assert got["ok"], got
+        assert got["value"] == "1 + ln(mu)"
+        assert got["record"].family == "exponential"
+        assert got["record"].constraints == {"mean": "mu"}
+        assert dp.ask_maximum_entropy(
+            "derive maximum entropy density on") is None
+
+    def test_a_constraint_is_read_by_the_program(self):
+        from glm_universal.reasoning import maxent as ME
+        assert ME.parse_constraints("mean mu and variance sigma^2") == \
+            {"mean": "mu", "variance": "sigma^2"}
+        with pytest.raises(ME.MaxEntError):
+            ME.parse_constraints("mean")
+
+
+class TestTheEigenvalueProblemLaw:
+    """`BUILD_ORDER.md` #4, Phase 282: the eigenvalue program's law.
+
+    The gate, declared before it was measured (D13): the program's own six
+    declared problems answer through :func:`derivation_planner.plan_declared`
+    with its own eigenvalue, index range and eigenfunction (6 of 6, 0 wrong);
+    its own four refusals are the law's, in its own words; four controls are
+    refused at their own precondition; and the frame's phrasing reaches the
+    same law with the same answer.
+    """
+
+    ODE = "d2(y)/dx2+lambda*y=0"
+
+    #: ``(conditions, eigenvalue, index range, eigenfunction)`` from the
+    #: program's own declared cases (:data:`evaluation.derivation_two_cases`).
+    DERIVATIONS = (
+        (("y(0)=0", "y(L)=0"), "(n*pi/L)^2", "n = 1, 2, 3, ...",
+         "sqrt(2/L)*sin(n*pi*x/L)"),
+        (("d(y)/dx(0)=0", "d(y)/dx(L)=0"), "(n*pi/L)^2",
+         "n = 0, 1, 2, ...",
+         "1/sqrt(L) for n = 0; sqrt(2/L)*cos(n*pi*x/L)"),
+        (("y(0)=0", "d(y)/dx(L)=0"), "((2*n - 1)*pi/(2*L))^2",
+         "n = 1, 2, 3, ...", "sqrt(2/L)*sin((2*n - 1)*pi*x/(2*L))"),
+        (("d(y)/dx(0)=0", "y(L)=0"), "((2*n - 1)*pi/(2*L))^2",
+         "n = 1, 2, 3, ...", "sqrt(2/L)*cos((2*n - 1)*pi*x/(2*L))"),
+        (("y(0)=y(2*pi)", "d(y)/dx(0)=d(y)/dx(2*pi)"), "m^2",
+         "m = 0, +-1, +-2, ...", "exp(i*m*x)/sqrt(2*pi)"),
+        (("y(0)=y(L)", "d(y)/dx(0)=d(y)/dx(L)"), "(2*pi*m/L)^2",
+         "m = 0, +-1, +-2, ...", "exp(2*pi*i*m*x/L)/sqrt(L)"),
+    )
+
+    def _text(self, conditions):
+        premises = [f"equation={self.ODE} equation"]
+        premises += [f"condition {axis}={condition} condition"
+                     for axis, condition in enumerate(conditions, start=1)]
+        return "; ".join(premises) + \
+            " at what are the eigenvalues and eigenfunctions?"
+
+    def test_the_programs_problems_answer_through_the_law(self):
+        for conditions, lam, index, function in self.DERIVATIONS:
+            got = dp.plan_declared(self._text(conditions))
+            assert got["ok"], got
+            assert got["law"] == "eigenvalue problem"
+            assert got["plan"] == list(dp.DECLARED_PLAN)
+            assert got["value"] == lam, conditions
+            assert got["eigen"].index == index, conditions
+            assert got["eigen"].eigenfunction == function, conditions
+
+    def test_the_value_is_the_programs_own_text(self):
+        got = dp.plan_declared(self._text(("y(0)=0", "y(L)=0")))
+        assert got["answer"] == ("lambda_n = (n*pi/L)^2, n = 1, 2, 3, ...; "
+                                 "y = sqrt(2/L)*sin(n*pi*x/L)")
+
+    def test_the_programs_refusals_are_the_laws(self):
+        cases = (
+            #  A second-order problem with one condition.
+            (f"equation={self.ODE} equation; condition 1=y(0)=0 condition",
+             "UNDERDETERMINED"),
+            #  A condition mixing y and y' at one end: no closed form.
+            (f"equation={self.ODE} equation; condition 1=y(0)+d(y)/dx(0)=0 "
+             "condition; condition 2=y(L)=0 condition", "TRANSCENDENTAL"),
+            #  A coefficient that varies with x.
+            ("equation=d2(y)/dx2+lambda*y*x=0 equation; "
+             "condition 1=y(0)=0 condition; "
+             "condition 2=y(L)=0 condition", "UNSUPPORTED"),
+            #  More than two conditions.
+            (f"equation={self.ODE} equation; condition 1=y(0)=0 condition; "
+             "condition 2=y(L)=0 condition; "
+             "condition 3=d(y)/dx(0)=0 condition", "UNREADABLE"),
+        )
+        for premises, code in cases:
+            got = dp.plan_declared(
+                premises + " at what are the eigenvalues and eigenfunctions?")
+            assert not got["ok"], premises
+            assert got["precondition"] == "law", premises
+            assert got["witness"] == code, premises
+
+    def test_the_four_preconditions_are_checked_in_order(self):
+        question = " at what are the eigenvalues and eigenfunctions?"
+        cases = (
+            ("condition 1=y(0)=0 condition", "law"),        # no equation
+            (f"equation={self.ODE} equation; "
+             "condition 1=hole condition", "data"),
+            ("equation=2 m; condition 1=y(0)=0 condition", "unit"),
+            (f"equation={self.ODE} equation; "
+             "condition 2=? condition", "unknowns"),
+        )
+        for premises, precondition in cases:
+            got = dp.plan_declared(premises + question)
+            assert not got["ok"], premises
+            assert got["precondition"] == precondition, premises
+
+    def test_the_condition_order_is_not_significant(self):
+        """The program groups by end point, so 2 before 1 is the same problem."""
+        forward = dp.plan_declared(self._text(("y(0)=y(L)",
+                                               "d(y)/dx(0)=d(y)/dx(L)")))
+        backward = dp.plan_declared(
+            f"equation={self.ODE} equation; "
+            "condition 2=d(y)/dx(0)=d(y)/dx(L) condition; "
+            "condition 1=y(0)=y(L) condition at what are the eigenvalues "
+            "and eigenfunctions?")
+        assert forward["ok"] and backward["ok"]
+        assert forward["value"] == backward["value"] == "(2*pi*m/L)^2"
+        assert forward["eigen"].eigenfunction == \
+            backward["eigen"].eigenfunction
+
+    def test_the_frames_phrasing_is_read_here(self):
+        got = dp.ask_eigenvalue_problem(
+            "solve eigenvalue problem for y(x): d2(y)/dx2 + lambda*y = 0; "
+            "y(0) = 0; y(L) = 0")
+        assert got["ok"], got
+        assert got["value"] == "(n*pi/L)^2"
+        assert got["parts"] == ["d2(y)/dx2 + lambda*y = 0", "y(0) = 0",
+                                "y(L) = 0"]
+        assert dp.ask_eigenvalue_problem(
+            "solve eigenvalue problem for y(x) d2(y)/dx2") is None
+
+
+class TestTheTransmissionLaw:
+    """`BUILD_ORDER.md` #4, Phase 283: the transmission program's law.
+
+    The gate, declared before it was measured (D13): the program's own five
+    declared potentials answer through :func:`derivation_planner.plan_declared`
+    with its own coefficient (5 of 5, 0 wrong); its own four refusals are the
+    law's, in its own words; four controls are refused at their own
+    precondition; and the frame's phrasing reaches the same law.
+    """
+
+    #: ``(potential, relation, coefficient, below)`` from the program's own
+    #: declared cases (:data:`evaluation.derivation_two_cases`).
+    DERIVATIONS = (
+        ("alpha*delta(x)", None, "1/(1 + m*alpha^2/(2*hbar^2*E))", False),
+        ("-beta*delta(x)", None, "1/(1 + m*beta^2/(2*hbar^2*E))", False),
+        ("V0*step(x)", "E>V0", "4*k1*k2/(k1 + k2)^2", False),
+        ("V0*step(x)", "E<V0", "0", True),
+        ("V0*step(x)+alpha*delta(x)", "E>V0",
+         "4*k1*k2/((k1 + k2)^2 + (2*m*alpha/hbar^2)^2)", False),
+    )
+
+    def _text(self, potential, relation):
+        premises = [f"potential={potential} potential"]
+        if relation is not None:
+            premises.append(f"relation={relation} relation")
+        return "; ".join(premises) + \
+            " at what is the transmission coefficient?"
+
+    def test_the_programs_potentials_answer_through_the_law(self):
+        for potential, relation, coefficient, below in self.DERIVATIONS:
+            got = dp.plan_declared(self._text(potential, relation))
+            assert got["ok"], got
+            assert got["law"] == "transmission"
+            assert got["plan"] == list(dp.DECLARED_PLAN)
+            assert got["value"] == coefficient, potential
+            assert got["scattering"].below is below, potential
+            assert "R = 1 - T" in got["answer"] or below, potential
+
+    def test_the_gibbs_style_definition_is_stated(self):
+        got = dp.plan_declared(self._text("alpha*delta(x)", None))
+        assert "T = 1/(1 + m*alpha^2/(2*hbar^2*E))" in got["answer"]
+        assert "g = 2*m*alpha/hbar^2" in got["answer"]
+        assert "k = sqrt(2*m*E)/hbar" in got["answer"]
+
+    def test_the_programs_refusals_are_the_laws(self):
+        cases = (
+            #  Two deltas at the one point.
+            ("potential=alpha*delta(x)+beta*delta(x) potential", "UNSUPPORTED"),
+            #  A step with its energy side unsaid.
+            ("potential=V0*step(x) potential", "UNREADABLE"),
+            #  A potential at another point.
+            ("potential=alpha*delta(x-1) potential", "UNSUPPORTED"),
+            #  A term that is neither a delta nor a step.
+            ("potential=3 potential", "UNREADABLE"),
+        )
+        for premises, code in cases:
+            got = dp.plan_declared(
+                premises + " at what is the transmission coefficient?")
+            assert not got["ok"], premises
+            assert got["precondition"] == "law", premises
+            assert got["witness"] == code, premises
+
+    def test_the_four_preconditions_are_checked_in_order(self):
+        question = " at what is the transmission coefficient?"
+        cases = (
+            ("relation=E>V0 relation", "law"),           # no potential
+            ("potential=hole potential", "data"),
+            ("potential=2 m", "unit"),
+            ("potential=alpha*delta(x) potential; relation=? relation",
+             "unknowns"),
+        )
+        for premises, precondition in cases:
+            got = dp.plan_declared(premises + question)
+            assert not got["ok"], premises
+            assert got["precondition"] == precondition, premises
+
+    def test_the_frames_phrasing_is_read_here(self):
+        got = dp.ask_transmission(
+            "derive transmission coefficient for V(x) = V0*step(x), E > V0")
+        assert got["ok"], got
+        assert got["value"] == "4*k1*k2/(k1 + k2)^2"
+        assert got["scattering"].has_step and not got["scattering"].has_delta
+        assert dp.ask_transmission("derive transmission coefficient for") is None
+
+
+class TestTheFFTLaw:
+    """`BUILD_ORDER.md` #4, Phase 284: the FFT program's law.
+
+    The gate, declared before it was measured (D13): the program's own four
+    declared transforms answer through :func:`derivation_planner.plan_declared`
+    with its own stages, butterflies, twiddle count and orders (4 of 4, 0
+    wrong); its own refusal is the law's, in its own words; four controls are
+    refused at their own precondition; and the frame's phrasing reaches the
+    same law.
+    """
+
+    #: ``(size, direction, stages, butterflies, twiddles, output order,
+    #: input order)`` from the program's own declared cases.
+    DERIVATIONS = (
+        (8, "dif", 3, 12, 5, [0, 4, 2, 6, 1, 5, 3, 7], None),
+        (8, "dit", 3, 12, 5, None, [0, 4, 2, 6, 1, 5, 3, 7]),
+        (16, "dif", 4, 32, 17,
+         [0, 8, 4, 12, 2, 10, 6, 14, 1, 9, 5, 13, 3, 11, 7, 15], None),
+        (2, "dif", 1, 1, 0, [0, 1], None),
+    )
+
+    def _text(self, size, kind):
+        return (f"size={size} -; direction={kind} direction at what is the "
+                "fft?")
+
+    def test_the_programs_transforms_answer_through_the_law(self):
+        for size, kind, stages, flies, twiddles, out_order, in_order in \
+                self.DERIVATIONS:
+            got = dp.plan_declared(self._text(size, kind))
+            assert got["ok"], got
+            assert got["law"] == "fft"
+            assert got["plan"] == list(dp.DECLARED_PLAN)
+            f = got["fft"]
+            assert (f.stages, len(f.butterflies), f.nontrivial_twiddles) == \
+                (stages, flies, twiddles), (size, kind)
+            assert f.output_order == (out_order or list(range(size)))
+            assert f.input_order == (in_order or list(range(size)))
+
+    def test_the_two_directions_are_written_differently(self):
+        dif = dp.plan_declared(self._text(4, "dif"))["answer"]
+        dit = dp.plan_declared(self._text(4, "dit"))["answer"]
+        assert "outputs in bit-reversed order" in dif
+        assert "inputs in bit-reversed order" in dit
+        assert "W_N^e)" in dif and "a + W_N^e*b" in dit
+
+    def test_the_programs_refusal_is_the_laws(self):
+        got = dp.plan_declared(self._text(6, "dif"))
+        assert not got["ok"]
+        assert got["precondition"] == "law"
+        assert got["witness"] == "NOT_POWER_OF_TWO"
+
+    def test_a_direction_that_is_neither_is_the_laws_refusal(self):
+        got = dp.plan_declared(self._text(8, "dft"))
+        assert not got["ok"]
+        assert got["precondition"] == "law"
+        assert "dif or dit" in got["text"]
+
+    def test_the_four_preconditions_are_checked_in_order(self):
+        question = " at what is the fft?"
+        cases = (
+            ("direction=dif direction", "law"),          # no size
+            ("size=hole -", "data"),
+            ("size=8 m", "unit"),
+            ("size=? -", "unknowns"),
+        )
+        for premises, precondition in cases:
+            got = dp.plan_declared(premises + question)
+            assert not got["ok"], premises
+            assert got["precondition"] == precondition, premises
+
+    def test_the_frames_phrasing_is_read_here(self):
+        got = dp.ask_fft("derive decimation-in-frequency fft for N = 8")
+        assert got["ok"], got
+        assert got["fft"].stages == 3
+        assert got["value"] == "3 stages, 12 butterflies"
+        assert dp.ask_fft("derive decimation-in-frequency fft for N =") is None
+
+
+class TestTheRateDistortionLaw:
+    """`BUILD_ORDER.md` #4, Phase 289: the rate-distortion program's law.
+
+    The gate, declared before it was measured (D13): the program's own five
+    declared sources answer through :func:`derivation_planner.plan_declared`
+    with its own function, tight end, zero point and gap flag (5 of 5, 0
+    wrong); the program's Hamming-distortion refusal is the law's, in its own
+    words; four controls are refused at their own precondition; and the
+    frame's phrasing reaches the same law.
+    """
+
+    #: ``(source, function, tight_end, zero_from, gap)`` from the program's
+    #: own declared cases.
+    DERIVATIONS = (
+        ("bernoulli(p)", "H(p) - H(D)", "p", "p", False),
+        ("bernoulli(1/4)", "H(1/4) - H(D)", "1/4", "1/4", False),
+        ("bernoulli(3/4)", "H(1/4) - H(D)", "1/4", "1/4", False),
+        ("uniform(3)", "log2(3) - H(D) - D", "2/3", "2/3", False),
+        ("[1/2,1/3,1/6]", "H(1/2, 1/3, 1/6) - H(D) - D", "1/3", "1/2", True),
+    )
+
+    @staticmethod
+    def _text(source, distortion="hamming"):
+        return (f"source={source} source; distortion={distortion} distortion "
+                "at what is the rate distortion function?")
+
+    def test_the_programs_sources_answer_through_the_law(self):
+        for source, fn, tight, zero, gap in self.DERIVATIONS:
+            got = dp.plan_declared(self._text(source))
+            assert got["ok"], got
+            assert got["law"] == "rate distortion"
+            assert got["plan"] == list(dp.DECLARED_PLAN)
+            assert got["value"] == fn
+            r = got["rd"]
+            assert (r.source_text, r.function, r.tight_end, r.zero_from,
+                    r.gap) == (source, fn, tight, zero, gap)
+            if gap:
+                assert "NOT_TIGHT" in got["answer"]
+
+    def test_the_programs_hamming_refusal_is_the_laws(self):
+        got = dp.plan_declared(
+            self._text("bernoulli(1/3)", "distortion[[0,1],[2,0]]"))
+        assert not got["ok"]
+        assert got["precondition"] == "law"
+        assert got["witness"] == "UNSUPPORTED"
+        assert "Hamming" in got["text"]
+
+    def test_a_source_it_cannot_read_is_the_laws_refusal(self):
+        got = dp.plan_declared(self._text("tuesday"))
+        assert not got["ok"] and got["precondition"] == "law"
+        assert got["witness"] == "UNREADABLE"
+
+    def test_the_four_preconditions_are_checked_in_order(self):
+        question = " at what is the rate distortion function?"
+        cases = (
+            ("distortion=hamming distortion", "law"),
+            ("source=hole source; distortion=hamming distortion", "data"),
+            ("source=1/4 metres; distortion=hamming distortion", "unit"),
+            ("source=? source; distortion=hamming distortion", "unknowns"),
+        )
+        for premises, precondition in cases:
+            got = dp.plan_declared(premises + question)
+            assert not got["ok"], premises
+            assert got["precondition"] == precondition, premises
+
+    def test_the_frames_phrasing_is_read_here(self):
+        got = dp.ask_rate_distortion(
+            "derive rate distortion function for bernoulli(1/4) source "
+            "with hamming distortion")
+        assert got["ok"], got
+        assert got["law"] == "rate distortion"
+        assert got["rd"].function == "H(1/4) - H(D)"
+        got = dp.ask_rate_distortion(
+            "derive rate distortion function for [1/2, 1/3, 1/6] source "
+            "with hamming distortion")
+        assert got["ok"], got
+        assert got["rd"].source_text == "[1/2,1/3,1/6]"
+        assert got["rd"].gap
+        got = dp.ask_rate_distortion(
+            "derive rate distortion function for bernoulli(1/3) source "
+            "with distortion [[0, 1], [2, 0]]")
+        assert not got["ok"] and got["witness"] == "UNSUPPORTED"
+        assert dp.ask_rate_distortion(
+            "derive rate distortion function for bernoulli(1/4) source") \
+            is None
+
+
+class TestTheRatePosteriorLaw:
+    """`BUILD_ORDER.md` #4, Phase 287: the rate-posterior program's law.
+
+    The gate, declared before it was measured (D13): the program's own four
+    declared posteriors answer through :func:`derivation_planner.plan_declared`
+    with its own normalising constant or formula, mode, grid peak and guard
+    flag (4 of 4, 0 wrong); its own refusal is the law's, in its own words;
+    four controls are refused at their own precondition; and the frame's
+    phrasing reaches the same law.
+    """
+
+    #: ``(k, n, constant, mode, peak, guard)`` from the program's own declared
+    #: cases; ``None`` k and n is the general Beta(k + 1, n - k + 1) density.
+    DERIVATIONS = (
+        (None, None, "(n + 1)!/(k!*(n - k)!)", "k/n", None, False),
+        (3, 20, "23940", "3/20", "1/5", True),
+        (1, 100, "10100", "1/100", "1/100", False),
+        (0, 10, "11", "0", "1/1000", False),
+    )
+
+    @staticmethod
+    def _text(k, n, grid=False):
+        if k is None:
+            premises = ["k=k errors", "n=n bits"]
+        else:
+            premises = [f"k={k} errors", f"n={n} bits"]
+        if grid:
+            premises.append("grid=1 -")
+        return "; ".join(premises) + " at what is the rate posterior?"
+
+    def test_the_programs_posteriors_answer_through_the_law(self):
+        for k, n, const, mode, peak, guard in self.DERIVATIONS:
+            got = dp.plan_declared(self._text(k, n, grid=peak is not None))
+            assert got["ok"], got
+            assert got["law"] == "rate posterior"
+            assert got["plan"] == list(dp.DECLARED_PLAN)
+            assert got["value"] == const
+            post = got["posterior"]
+            assert (post.constant, post.mode) == (const, mode)
+            if k is None:
+                assert post.k is None and post.n is None and post.grid is None
+            else:
+                assert (post.k, post.n, str(post.peak)) == (k, n, peak)
+                assert (post.peak == post.guard) == guard
+            if peak is not None:
+                assert "On the machine's grid" in got["answer"]
+
+    def test_the_programs_refusal_is_the_laws(self):
+        got = dp.plan_declared(self._text(5, 3))
+        assert not got["ok"]
+        assert got["precondition"] == "law"
+        assert got["witness"] == "INCONSISTENT"
+        assert "5 flips cannot be observed in 3 bits" in got["text"]
+
+    def test_a_count_that_is_not_whole_or_its_symbol_is_the_laws_refusal(self):
+        got = dp.plan_declared(
+            "k=3/2 errors; n=4 bits at what is the rate posterior?")
+        assert not got["ok"] and got["precondition"] == "law"
+        got = dp.plan_declared(
+            "k=3 errors; n=x bits at what is the rate posterior?")
+        assert not got["ok"] and got["precondition"] == "law"
+
+    def test_the_grid_flag_is_a_flag(self):
+        got = dp.plan_declared(
+            "k=3 errors; n=20 bits; grid=2 - at what is the rate posterior?")
+        assert not got["ok"] and got["precondition"] == "law"
+        assert "grid flag is 1 or 0" in got["text"]
+
+    def test_the_four_preconditions_are_checked_in_order(self):
+        question = " at what is the rate posterior?"
+        cases = (
+            ("n=20 bits", "law"),                    # no k
+            ("k=3 errors; n=hole bits", "data"),
+            ("k=3 errors; n=20 metres", "unit"),
+            ("k=? errors; n=20 bits", "unknowns"),
+        )
+        for premises, precondition in cases:
+            got = dp.plan_declared(premises + question)
+            assert not got["ok"], premises
+            assert got["precondition"] == precondition, premises
+
+    def test_the_frames_phrasing_is_read_here(self):
+        got = dp.ask_rate_posterior(
+            "derive rate posterior for k = 3 errors in n = 20 bits "
+            "on the machine's grid")
+        assert got["ok"], got
+        assert got["value"] == "23940"
+        assert str(got["posterior"].peak) == "1/5"
+        assert got["posterior"].peak == got["posterior"].guard
+        symbolic = dp.ask_rate_posterior(
+            "derive rate posterior for k errors in n bits")
+        assert symbolic["ok"], symbolic
+        assert symbolic["value"] == "(n + 1)!/(k!*(n - k)!)"
+        malformed = dp.ask_rate_posterior("derive rate posterior for k = 3")
+        assert malformed is not None and not malformed["ok"]
+        assert malformed["precondition"] == "declaration"
+        assert dp.ask_rate_posterior("what is the rate of a bit?") is None
+
+
+class TestTheInformationInequalityLaw:
+    """`BUILD_ORDER.md` #4, Phase 293: the information-inequality law.
+
+    The gate, declared before it was measured (D13): all 16 declared
+    inequalities of the program answer through
+    :func:`derivation_planner.ask_information_inequality` and through the
+    declared path with their declared verdict (16 of 16, 0 wrong); the
+    program's `UNREADABLE` and `TOO_MANY_VARIABLES` refusals are the law's;
+    four controls are refused at their own precondition; and the frame's
+    phrasing reaches the same law.
+    """
+
+    def test_all_16_declared_inequalities_answer_with_their_verdict(self):
+        from glm_universal.evaluation.derivation_two_cases import INEQUALITIES
+        for cid, question, want in INEQUALITIES:
+            got = dp.ask_information_inequality(question)
+            assert got is not None and got["ok"], cid
+            assert got["law"] == "information inequality", cid
+            assert got["plan"] == list(dp.DECLARED_PLAN), cid
+            assert got["value"] == want, cid
+            assert got["verdict"].kind == want, cid
+            body = question.split(":", 1)[1].strip()
+            declared = dp.plan_declared(
+                f"claim={body} inequality at is this information inequality "
+                "true?")
+            assert declared["ok"], cid
+            assert declared["value"] == want, cid
+
+    def test_the_programs_refusals_are_the_laws(self):
+        from glm_universal.evaluation.derivation_two_cases import REFUSALS
+        for cid, question, code in REFUSALS:
+            if not cid.startswith("inequality-"):
+                continue
+            got = dp.ask_information_inequality(question)
+            assert got is not None and not got["ok"], cid
+            assert got["precondition"] == "law", cid
+            assert got["witness"] == code, cid
+            assert got["text"].startswith("refused: "), cid
+
+    def test_four_controls_are_refused_at_their_own_precondition(self):
+        question = " at is this information inequality true?"
+        cases = (
+            ("proved=1 -", "law"),
+            ("claim=hole inequality", "data"),
+            ("claim=|-I(X;Y)>=0 formula", "unit"),
+            ("claim=? inequality", "unknowns"),
+        )
+        for premises, precondition in cases:
+            got = dp.plan_declared(premises + question)
+            assert not got["ok"], premises
+            assert got["precondition"] == precondition, premises
+
+    def test_the_frames_phrasing_is_read_here(self):
+        got = dp.ask_information_inequality(
+            "prove information inequality: |- H(X) + H(Y) >= H(X,Y)")
+        assert got["ok"], got
+        assert got["law"] == "information inequality"
+        assert got["value"] == "proved"
+        assert got["verdict"].kind == "proved"
+        assert got["problem"].claim_text == "H(X) + H(Y) >= H(X,Y)"
+        assert dp.ask_information_inequality("what is entropy?") is None
 
 class TestTheMarks:
     def test_the_report_holds_all_three(self):
@@ -144,3 +1289,59 @@ class TestTheMarks:
         #  The planner reads the tasks; it does not define its own key.
         assert dt.check() == ()
         assert len(dt.TASKS) == len(dt.KINDS) * dt.PER_KIND
+
+
+class _FakeSolution:
+    def __init__(self, ok: bool, answer: str) -> None:
+        self.ok, self.answer = ok, answer
+
+
+class TestTheControlWithoutThePlanner:
+    """I3's control: the thirty questions asked with no planner on the path."""
+
+    def test_it_asks_all_thirty_and_counts_what_came_back(self):
+        from unittest import mock
+        asked = []
+
+        def fake(session, text):
+            asked.append(text)
+            if text == "How many metres are in 2.5 km?":
+                return _FakeSolution(True, "2500 m")
+            if text == "A train covers 150 m in 25 s. What is its speed?":
+                return _FakeSolution(True, "150 / 25 = 6 km/h")
+            return _FakeSolution(False, "refused: it names no carrier")
+
+        with mock.patch("glm_universal.runtime.router.ask_routed", fake):
+            report = dp.control_report()
+        assert report["of"] == 30
+        assert asked == [task.question for task in dt.TASKS]
+        assert report["answered_ids"] == ["S1", "S3"]
+        assert report["solvable_exact"] == 1
+        assert report["controls_answered"] == 0
+        assert report["refused"] == 28
+
+    def test_a_unit_spelled_out_is_not_the_keys_text(self):
+        #  The tight reading: "2500 m" sits inside "2500 metres" as a
+        #  substring, and inside "12500 m" as a substring, and neither is the
+        #  key's own text.
+        assert dp._shows_key("the answer is 2500 m", "2500 m")
+        assert not dp._shows_key("2.5 kilometres = 2500 metres", "2500 m")
+        assert not dp._shows_key("that is 12500 m", "2500 m")
+        assert not dp._shows_key("16 m across", "6 m")
+        #  A decimal point or a minus continues the number: neither is the key.
+        assert not dp._shows_key("that is 2.2500 m", "2500 m")
+        assert not dp._shows_key("it moved -2500 m", "2500 m")
+
+    def test_the_control_s_answer_in_words_does_not_count_as_exact(self):
+        from unittest import mock
+
+        def fake(session, text):
+            if text == "How many metres are in 2.5 km?":
+                return _FakeSolution(True, "2.5 kilometres = 2500 metres")
+            return _FakeSolution(False, "refused: names no carrier")
+
+        with mock.patch("glm_universal.runtime.router.ask_routed", fake):
+            report = dp.control_report()
+        assert report["answered_ids"] == ["S3"]
+        assert report["exact"] == 0
+        assert report["solvable_exact"] == 0

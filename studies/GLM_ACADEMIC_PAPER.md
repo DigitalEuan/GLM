@@ -8,7 +8,7 @@ https://github.com/DigitalEuan/GLM
 
 **Verdict.** The system rejects floating-point arithmetic entirely, operating instead with exact rational arithmetic.
 
-**Deciding figure.** A working paper over the whole system — the substrate studies of the supplied archive and the machine built on them, <!--figure:registers-->8 registers<!--/figure--> reached through <!--figure:query-kinds-->32 query kinds<!--/figure--> and checked by <!--figure:lean-files-->433 Lean files<!--/figure--> — kept beside the studies it draws on.
+**Deciding figure.** A working paper over the whole system — the substrate studies of the supplied archive and the machine built on them, <!--figure:registers-->8 registers<!--/figure--> reached through <!--figure:query-kinds-->32 query kinds<!--/figure--> and checked by <!--figure:lean-files-->435 Lean files<!--/figure--> — kept beside the studies it draws on.
 
 **Recomputed by.** (hand-written argument; nothing to recompute)
 
@@ -23,6 +23,12 @@ https://github.com/DigitalEuan/GLM
 *Last altered 14 November 2026 (Phase 187: §20.60, the chat surface — one echo per query, `:kinds` from the parser's own table, and a refusal that says why; the studies table gains its row.)*
 
 *Last altered 14 November 2026 (Phase 188: §20.61, the iteration lane — the machine's 8 CPUs, the evaluation's own default worker count, the cheap lane and the close order; the studies table gains its row.)*
+
+*Last altered 15 December 2026 (Phase 296: the probe and typed-planner markers follow the widened 34-question probe and its retaken plans cache: planner 26 correct, 0 wrong and 8 refused, grammar 2, 1 and 31, held-out 110 and plans questions 225).*
+
+*Last altered 15 December 2026 (Phase 294: §17's reasoning-module marker follows the kernel's 313 modules and the Lean-file marker follows the 435 files, with the two Derivation certificates among them).*
+
+*Last altered 15 December 2026 (Phase 293: §17's reasoning-module marker follows the kernel's 311 modules).*
 
 *Last altered 15 November 2026 (the Squares in Squares probe: §20.62 — the working submission 22.218057 against the documented 22.642387, and two measured nulls, the public merge and the tighter clearance).*
 
@@ -63,7 +69,7 @@ Physical calibration studies anchor the substrate to measured reality: the elect
 
 Application studies demonstrate that encoding chemical elements as 24-bit data objects in the Leech lattice produces element-property correlations exceeding r = 0.90 for electronegativity and boiling point, and that spatial arithmetic operations on these encodings predict bond energies and bond orders with measurable accuracy. A machine-checked semantics on the MOG cube surface builds a complete micro-language — words with physical dimension, true sentences, connectives with measured meanings, and conversation with memory — proved in the supplied archive's own Lean development.
 
-On that substrate this repository has built and measured the machine itself: a pure-standard-library Python package holding <!--figure:registers-->8 registers<!--/figure--> of exact carriers, answering <!--figure:query-kinds-->32 query kinds<!--/figure--> (one of which dispatches <!--figure:report-subjects-->68 report subjects<!--/figure-->) as three-column answers whose third column re-derives the second in a fresh interpreter, and refusing — with a named reason — wherever an answer would have been a guess. Its faculties are measured rather than described: an end-to-end evaluation of <!--figure:evaluation-cases-->245 CLI cases<!--/figure--> with no confidently wrong answer, 33 capability probes of which 13 locate a boundary, five benchmark suites, pre-registered probes for language, conversation, ordering, extremum, scale conversion, typed question plans, engineering languages, a Python dialect and the router that reaches all of them from one question path, and escalation ladders read over the construction ladder and the norm family. The formal layer is a Lean 4 / Mathlib development of <!--figure:lean-files-->433 Lean files<!--/figure--> and <!--figure:lean-declarations-->9,845<!--/figure--> declarations with no `sorry`, and the repository is kept by <!--figure:directive-count-->22<!--/figure--> standing rules, each enforced by an instrument.
+On that substrate this repository has built and measured the machine itself: a pure-standard-library Python package holding <!--figure:registers-->8 registers<!--/figure--> of exact carriers, answering <!--figure:query-kinds-->32 query kinds<!--/figure--> (one of which dispatches <!--figure:report-subjects-->68 report subjects<!--/figure-->) as three-column answers whose third column re-derives the second in a fresh interpreter, and refusing — with a named reason — wherever an answer would have been a guess. Its faculties are measured rather than described: an end-to-end evaluation of <!--figure:evaluation-cases-->245 CLI cases<!--/figure--> with no confidently wrong answer, 33 capability probes of which 13 locate a boundary, five benchmark suites, pre-registered probes for language, conversation, ordering, extremum, scale conversion, typed question plans, engineering languages, a Python dialect and the router that reaches all of them from one question path, and escalation ladders read over the construction ladder and the norm family. The formal layer is a Lean 4 / Mathlib development of <!--figure:lean-files-->435 Lean files<!--/figure--> and <!--figure:lean-declarations-->9,848<!--/figure--> declarations with no `sorry`, and the repository is kept by <!--figure:directive-count-->24<!--/figure--> standing rules, each enforced by an instrument.
 
 Since Phase 72 the machine also reasons in chains. A stepwise planner composes planner questions, derives a target from givens across the formula wheels, stitches the steps nobody asked for and carries every step's three columns, so that each answered chain is re-checked step by step in a fresh interpreter; it reads units, register values through what they measure, conversions through a stated efficiency, and folds and order statistics over a column, bounding an answer exactly where the register is silent and refusing by name where no bound holds. Since Phase 88 the Python dialect can hold what the planner and the reverse surface derive, so a program's own branches and loops choose the next question put to another surface — a reach no single surface has — and the program's script re-runs every sub-answer's own script before binding its value. The retained laws of the UBP knowledge base have been read against the running substrate: a handful are absorbed as computed facts, the rest retired or refuted by measurement.
 
@@ -987,7 +993,7 @@ The "I am Y" study (`light/aristotle_01/Y_STUDY_CLEAN_RESTATEMENT.md`) examines 
 
 ### 14.1 Scope
 
-There is one Lean development in this repository: `RequestProject/GLM/`, built from the repository root by `lake build` against Mathlib for Lean 4.28.0. It holds <!--figure:lean-files-->433 Lean files<!--/figure--> and <!--figure:lean-declarations-->9,845<!--/figure--> top-level declarations, contains no `sorry` and no `admit`, declares no axiom, and is mirrored byte-for-byte in `glm_lean/RequestProject/GLM/` so that the package's figures and its Lean citations read the same tree (`diff -r -x README.md RequestProject/GLM glm_lean/RequestProject/GLM` is empty; Phase 60 found and repaired the one time it was not).
+There is one Lean development in this repository: `RequestProject/GLM/`, built from the repository root by `lake build` against Mathlib for Lean 4.28.0. It holds <!--figure:lean-files-->435 Lean files<!--/figure--> and <!--figure:lean-declarations-->9,848<!--/figure--> top-level declarations, contains no `sorry` and no `admit`, declares no axiom, and is mirrored byte-for-byte in `glm_lean/RequestProject/GLM/` so that the package's figures and its Lean citations read the same tree (`diff -r -x README.md RequestProject/GLM glm_lean/RequestProject/GLM` is empty; Phase 60 found and repaired the one time it was not).
 
 The development grew in three ways, and Appendix B lists every file under the theme it belongs to:
 
@@ -1205,7 +1211,7 @@ strictly — `substrate`, `data_objects`, `reasoning`, `semantics`, `recipe`,
 opt-in package, the `sandbox` holding what is not yet relied on, `signoff` and
 `corpus` holding the repository's own instruments, and `integrity.py` holding
 every SHA-256 use one level above the core. The reasoning kernel alone is
-<!--figure:reasoning-modules-->261<!--/figure--> modules.
+<!--figure:reasoning-modules-->313<!--/figure--> modules.
 
 ### 17.2 The carrier
 
@@ -1348,13 +1354,13 @@ itself whether it is `table`, `address` or `derive` (§22.3).
 
 | operation | what it does | measured on its declared set | study |
 |---|---|---|---|
-| **field surface** | one named field of one named row, over <!--figure:fieldsurface-tables-->14<!--/figure--> tables, <!--figure:fieldsurface-rows-->21,067<!--/figure--> rows and <!--figure:fieldsurface-pairs-->119,980<!--/figure--> addressable pairs | answers <!--figure:fieldsurface-moved-->9<!--/figure--> of the <!--figure:fieldsurface-held-->10<!--/figure--> held-but-unreachable probe questions, exactly the <!--figure:fieldsurface-predicted-->9<!--/figure--> declared reachable | [`FIELD_SURFACE_STUDY.md`](FIELD_SURFACE_STUDY.md) |
+| **field surface** | one named field of one named row, over <!--figure:fieldsurface-tables-->14<!--/figure--> tables, <!--figure:fieldsurface-rows-->21,996<!--/figure--> rows and <!--figure:fieldsurface-pairs-->125,554<!--/figure--> addressable pairs | answers <!--figure:fieldsurface-moved-->9<!--/figure--> of the <!--figure:fieldsurface-held-->10<!--/figure--> held-but-unreachable probe questions, exactly the <!--figure:fieldsurface-predicted-->9<!--/figure--> declared reachable | [`FIELD_SURFACE_STUDY.md`](FIELD_SURFACE_STUDY.md) |
 | **ordering** | one coordinate off two rows, ordered exactly, refused across scales | answers <!--figure:ordering-answered-->4<!--/figure--> and refuses <!--figure:ordering-refused-->3<!--/figure--> of <!--figure:ordering-declared-count-->7<!--/figure-->, every one as declared | [`ORDERING_STUDY.md`](ORDERING_STUDY.md) |
 | **extremum** | one coordinate over every row of a table, folded or refused | folds <!--figure:extremum-answered-->4<!--/figure--> and refuses <!--figure:extremum-refused-->4<!--/figure--> of <!--figure:extremum-declared-count-->8<!--/figure--> columns, every one as declared | [`COLUMN_EXTREMUM_STUDY.md`](COLUMN_EXTREMUM_STUDY.md) |
 | **scale conversion** | a declared table of <!--figure:scales-rows-->10<!--/figure--> scales over <!--figure:scales-quantities-->4<!--/figure--> quantities | answers <!--figure:scales-answered-->7<!--/figure--> and refuses <!--figure:scales-refused-->5<!--/figure--> of <!--figure:scales-declared-->12<!--/figure-->; relates <!--figure:scales-bridged-->8<!--/figure--> of <!--figure:scales-pairs-->7,875<!--/figure--> scale pairs and refuses the rest | [`SCALE_CONVERSION_STUDY.md`](SCALE_CONVERSION_STUDY.md) |
 | **conversation** | a follow-up bound to an earlier turn by licensing, not recency | binds <!--figure:conversation-answered-->8<!--/figure--> and refuses <!--figure:conversation-refused-->7<!--/figure--> of <!--figure:conversation-declared-count-->15<!--/figure--> follow-ups; a session with no memory answers <!--figure:conversation-alone-->0<!--/figure--> | [`CONVERSATION_STUDY.md`](CONVERSATION_STUDY.md) |
 | **role binding and plan store** | a typed relation as one 24-bit word; a resolved follow-up kept under a digest of the whole conversation | the filler's name recovered for <!--figure:binding-recovered-->6<!--/figure--> of <!--figure:binding-declared-count-->12<!--/figure--> bindings and refused for <!--figure:binding-refused-->6<!--/figure-->; all <!--figure:planstore-replayed-->15<!--/figure--> follow-ups replay unchanged, licensing trials <!--figure:planstore-trials-first-->27<!--/figure--> → <!--figure:planstore-trials-replayed-->0<!--/figure--> | [`SUPPLIED_PORTS_STUDY.md`](SUPPLIED_PORTS_STUDY.md) |
-| **typed question plans** | <!--figure:plans-frames-->20<!--/figure--> frames read an English question into typed plans over the operations above; answered only when every licensed plan agrees | the frozen language probe <!--figure:plans-probe-correct-->19<!--/figure--> correct, <!--figure:plans-probe-wrong-->0<!--/figure--> wrong, <!--figure:plans-probe-refused-->1<!--/figure--> refused; held-out <!--figure:plans-held-correct-->86<!--/figure--> correct and <!--figure:plans-held-correct-refusal-->22<!--/figure--> correct refusals of <!--figure:plans-held-total-->110<!--/figure-->, <!--figure:plans-held-wrong-->1<!--/figure--> wrong | [`SEMANTIC_PLAN_STUDY.md`](SEMANTIC_PLAN_STUDY.md) |
+| **typed question plans** | <!--figure:plans-frames-->26<!--/figure--> frames read an English question into typed plans over the operations above; answered only when every licensed plan agrees | the frozen language probe <!--figure:plans-probe-correct-->26<!--/figure--> correct, <!--figure:plans-probe-wrong-->0<!--/figure--> wrong, <!--figure:plans-probe-refused-->8<!--/figure--> refused; held-out <!--figure:plans-held-correct-->86<!--/figure--> correct and <!--figure:plans-held-correct-refusal-->22<!--/figure--> correct refusals of <!--figure:plans-held-total-->110<!--/figure-->, <!--figure:plans-held-wrong-->1<!--/figure--> wrong | [`SEMANTIC_PLAN_STUDY.md`](SEMANTIC_PLAN_STUDY.md) |
 | **engineering languages** | formula wheels as exact exponent-vector relations, the Smith chart over the Gaussian rationals, mechanical–electrical analogy, delta–sigma modulators | 63 pre-registered questions: 53 correct, 10 correct refusals, 0 wrong, where both earlier paths answered none; wheels 41 / 41, Smith chart 16 / 16, force–voltage analogy 9 / 9 each way | [`ENGINEERING_LANGUAGE_STUDY.md`](ENGINEERING_LANGUAGE_STUDY.md) |
 | **certificate frames** (Phase 63) | interval consistency at a register's held precision; the simplest fraction a decimal or a delta–sigma window pins down, answered only with a uniqueness certificate; dimensional derivation solved exactly as unique, impossible or undetermined | 26 of 33 declared questions answered and the other 7 refused as declared, 0 wrong, where the grammar answers none | [`SUBSTRATE_NATIVE_COGNITION_STUDY.md`](SUBSTRATE_NATIVE_COGNITION_STUDY.md) |
 | **Python dialect** (Phase 64) | a deterministic subset of Python evaluated on the substrate — `Fraction` on a carrier coordinate, `int` on the dyadic tower, bitwise operations as reversible gate programs, `match` by Golay coset decoding — with a column-3 script re-run in a fresh `python3 -I` | 83 of 83 programs equal CPython in type and value, 26 of 26 refusals named, every script `VERIFIED True` and every mutated claim caught; 0 wrong over a 7,128-expression battery | [`PYTHON_SPEECH_STUDY.md`](PYTHON_SPEECH_STUDY.md) |
@@ -2824,7 +2830,7 @@ program text be mapped onto the lattice — is asked most sharply of the Lean
 development itself, because it is a corpus whose ground truth is known.
 
 * **The Lean address book.** Each of the
-  <!--figure:lean-declarations-->9,845<!--/figure--> declarations gets a
+  <!--figure:lean-declarations-->9,848<!--/figure--> declarations gets a
   deterministic Leech address computed from 24 structural counts of its
   statement, read back exactly, with nearest-by-address sharing a source file
   far more often than a SHA-256 control or a seeded reshuffle does
@@ -4094,22 +4100,22 @@ machine reporting a theorem of Parts I–IV back as behaviour.
 ### 22.2 The pre-registered language probe
 
 The sharpest single measurement of what blocks fuller reasoning is a probe of
-<!--figure:probe-questions-->20<!--/figure--> English questions with a declared
-pass mark of <!--figure:probe-pass-mark-->10<!--/figure-->. Asked through the
+<!--figure:probe-questions-->34<!--/figure--> English questions with a declared
+pass mark of <!--figure:probe-pass-mark-->17<!--/figure-->. Asked through the
 default path it scores <!--figure:probe-correct-->2<!--/figure--> correct,
 <!--figure:probe-wrong-->1<!--/figure--> wrong and
-<!--figure:probe-refused-->17<!--/figure--> refused — a declared failure, kept
+<!--figure:probe-refused-->31<!--/figure--> refused — a declared failure, kept
 as one ([`BLOCKERS_STUDY.md`](BLOCKERS_STUDY.md)). Widening the lexicon to
-<!--figure:probe-lexicon-held-->57<!--/figure--> of the probe's
-<!--figure:probe-lexicon-words-->69<!--/figure--> content words moved nothing;
-translating each question into the query grammar by hand showed the refusals
+<!--figure:probe-lexicon-held-->62<!--/figure--> of the probe's
+<!--figure:probe-lexicon-words-->127<!--/figure--> content words moved nothing;
+translating the first twenty questions into the query grammar by hand showed the refusals
 are three different failures — <!--figure:oracle-parsed-->6<!--/figure-->
 parsed, <!--figure:oracle-surface-->10<!--/figure--> held by a register but
 unreachable, <!--figure:oracle-absent-->4<!--/figure--> absent
 ([`PROBE_ORACLE_STUDY.md`](PROBE_ORACLE_STUDY.md)). The field surface, the
 ordering operation and the typed planner of §19 were built against exactly
-that diagnosis, and through the planner the same frozen probe now passes its
-mark at <!--figure:plans-probe-correct-->19<!--/figure--> correct.
+that diagnosis, and through the planner the widened frozen probe now passes its
+mark at <!--figure:plans-probe-correct-->26<!--/figure--> correct.
 
 ### 22.3 Which faculty moved
 
@@ -4119,11 +4125,11 @@ answer from the geometry when the query is not the stored key) or **refuses**
 (withholds an answer that would have been wrong) better than before, under a
 perturbation declared in advance. [`BLOCKERS_STUDY.md`](BLOCKERS_STUDY.md) §1
 separates the three mechanically, and on its own count only
-<!--figure:probe-derived-->2<!--/figure--> measured results were derivation
+<!--figure:probe-derived-->10<!--/figure--> measured results were derivation
 rather than lookup or addressing when it was taken. Across the
-<!--figure:plans-questions-->197<!--/figure--> questions asked both through the
+<!--figure:plans-questions-->225<!--/figure--> questions asked both through the
 grammar and through the typed planner, the
-<!--figure:plans-gained-->147<!--/figure--> answers the planner gains sort into <!--figure:plans-gains-derive-->70<!--/figure-->
+<!--figure:plans-gained-->161<!--/figure--> answers the planner gains sort into <!--figure:plans-gains-derive-->84<!--/figure-->
 derived, <!--figure:plans-gains-table-->76<!--/figure--> looked up and
 <!--figure:plans-gains-address-->1<!--/figure--> addressed
 ([`SEMANTIC_PLAN_STUDY.md`](SEMANTIC_PLAN_STUDY.md) §7). Derivation is the
@@ -4202,7 +4208,7 @@ a finding written nowhere, a round re-run in full because nothing recorded what
 it depended on. The repository is built against that failure.
 
 **Standing rules with instruments.** [`PROJECT_DIRECTIVES.md`](../PROJECT_DIRECTIVES.md)
-states <!--figure:directives-->22 standing rules<!--/figure-->, each naming the
+states <!--figure:directives-->24 standing rules<!--/figure-->, each naming the
 instrument that enforces it, and `report directives` prints each instrument's
 live verdict. Among them: no floats (D7), checked by parsing every module; an
 operation that is not the substrate's own used only at declared sites (D9,
@@ -4226,8 +4232,8 @@ carries a tier-0 block (question, verdict, deciding figure, the function that
 recomputes it), is addressed, and is checked — the verdict must be grounded in
 the document's own words, every link must resolve, and every current-state
 document must be reachable from [`ENTRY.md`](../ENTRY.md). The corpus holds
-<!--figure:corpus-documents-->277<!--/figure--> documents, of which
-<!--figure:corpus-state-documents-->272<!--/figure--> describe the system as it
+<!--figure:corpus-documents-->307<!--/figure--> documents, of which
+<!--figure:corpus-state-documents-->302<!--/figure--> describe the system as it
 is and <!--figure:corpus-archive-documents-->5<!--/figure--> are records of a
 round, and [`DIGEST.md`](../DIGEST.md) is their tier-0 reading, generated.
 
@@ -4384,7 +4390,7 @@ The following are empirical calibrations, internally consistent but not derived 
 The following are measurements of the machine, each against a control or a declared set, each recomputed by the instrument named in Part V:
 
 1. **No confidently wrong answer** in <!--figure:evaluation-cases-->245 CLI cases<!--/figure-->, 28 of them refusals the machine was expected to make.
-2. **The language probe passes through the planner** (<!--figure:plans-probe-correct-->19<!--/figure--> of <!--figure:probe-questions-->20<!--/figure-->) and fails through the grammar alone (<!--figure:probe-correct-->2<!--/figure-->); the planner has been the default path since Phase 63.
+2. **The language probe passes through the planner** (<!--figure:plans-probe-correct-->26<!--/figure--> of <!--figure:probe-questions-->34<!--/figure-->) and fails through the grammar alone (<!--figure:probe-correct-->2<!--/figure-->); the planner has been the default path since Phase 63.
 3. **Every declared operation behaves as declared**: field surface, ordering, extremum, scale conversion and conversation each answer and refuse exactly the cases declared before the run.
 4. **Escalation is safe where it is shipped**: 462 of 568 on the construction ladder and <!--figure:normesc-correct-->467<!--/figure--> on the repaired norm ladder, both with 0 wrong — on the queries they were chosen on: on three held-out perturbation sets the norm ladder answers 8, 1 and 2 wrongly, and the placement guard (§20.13) removes every one of those while keeping 91 to 95 per cent of the correct answers; the program-text operation made safe by a second reading at a counted cost.
 5. **The engineering surface** answers 53 of 63 pre-registered questions and correctly refuses the other 10, with 0 wrong.
@@ -4473,7 +4479,7 @@ The GLM is a mathematically rigorous 24-dimensional substrate with exact rationa
 - The velocity scale is exact (MONAD/13 → v/c = 0.339, but this is a definition, not a prediction)
 - The mass scale is internally consistent (0.009% error, cross-checks pass)
 - The photon as minimum-Tax octad is a mathematical fact on the Golay layer (`octad_min_tax`)
-- The layer architecture, the code's arithmetic and the machine's refusals are formally verified in a development of <!--figure:lean-files-->433 Lean files<!--/figure--> with no `sorry`
+- The layer architecture, the code's arithmetic and the machine's refusals are formally verified in a development of <!--figure:lean-files-->435 Lean files<!--/figure--> with no `sorry`
 - The encoding system predicts element properties at r > 0.90
 - The machine answers <!--figure:query-kinds-->32 query kinds<!--/figure--> over <!--figure:registers-->8 registers<!--/figure-->, re-derives every answer it gives, and refuses with a named reason where an answer would be a guess
 

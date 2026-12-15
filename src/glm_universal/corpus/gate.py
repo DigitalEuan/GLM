@@ -30,6 +30,13 @@ Three properties keep that honest.
   whole pass, which is also what the release does; the record is an
   optimisation, and nothing depends on it being there.
 
+*Last altered 12 December 2026 (the hold widened: the owner halted every
+standing check on 12 December 2026 -- the documents check, ``--refresh``,
+``--write``, ``--remeasure``, the cache census, the pinned takes and the
+sign-off gate -- because they cost the round and decided nothing about the work
+the round was doing.  One hold covers all of them, one command releases it, and
+a round that wants a check asks the owner first (:func:`refuse`, AGENTS.md §0).*
+
 *Last altered 10 December 2026 (the owner's lock on the documents check: when
 a session is working through ``source_material/ToDo/``, the full pass buys
 nothing and costs the round -- the tree is being read, not finished -- so the
@@ -54,7 +61,7 @@ from ..signoff import rules
 
 __all__ = ["GATE_PATH", "SCHEMA", "inputs_digest", "stored", "record",
            "unchanged_since_pass", "forget", "LOCK_PATH", "LOCK_SCHEMA",
-           "locked", "lock", "unlock"]
+           "locked", "lock", "unlock", "HELD", "refuse"]
 
 #: Where the record lives: beside the sign-off ledger, in the overlay root.
 GATE_PATH = rules.PROJECT_ROOT / ".glm_corpus_gate.json"
@@ -63,14 +70,33 @@ GATE_PATH = rules.PROJECT_ROOT / ".glm_corpus_gate.json"
 #: rather than trusted, because a digest means nothing without its rule.
 SCHEMA = 1
 
-#: Where the owner's lock on the documents check lives: the same overlay root
-#: as the record.  A lock is a decision, not a verdict -- it says the check is
-#: deferred, and nothing it prints says the tree is current.  Sec 5 of
-#: ``AGENTS.md`` carries the decision that put it there (10 December 2026).
+#: Where the owner's hold on the standing checks lives: the same overlay root
+#: as the record.  A hold is a decision, not a verdict -- it says the checks are
+#: deferred, and nothing it prints says the tree is current.  Sec 0 of
+#: ``AGENTS.md`` carries the decision that put it there (12 December 2026,
+#: widened from the documents check of 10 December 2026).
 LOCK_PATH = rules.PROJECT_ROOT / ".glm_corpus_gate_lock.json"
 
 #: Bumped when the lock file's fields change.
 LOCK_SCHEMA = 1
+
+#: The standing checks the hold covers, named as a session types them.  The
+#: corpus commands read this through :func:`refuse`; ``signoff`` asks the same
+#: question before it runs a unit, and AGENTS.md §0 states the rule for every
+#: other check (the cache census, the pinned takes, the evaluation).
+HELD = (
+    "corpus --check",
+    "corpus --refresh",
+    "corpus --write",
+    "corpus --remeasure",
+    "signoff --close",
+    "signoff --release",
+    "signoff --run-everything",
+    "signoff --run-all",
+    "signoff --run",
+    "signoff --run-checks",
+    "signoff --run-checks-all",
+)
 
 #: The documents check itself (fixed 31 October 2026: the package moved to
 #: ``src/glm_universal`` in the reorganisation, so it is found from the
@@ -152,7 +178,7 @@ def forget() -> None:
 
 
 def locked() -> Optional[Dict[str, object]]:
-    """The owner's lock on the documents check, or ``None`` when there is none.
+    """The owner's hold on the standing checks, or ``None`` when there is none.
 
     A lock file that cannot be read is still a lock: the safe direction is to
     defer the check and say why, never to run the pass as if the owner had
@@ -172,8 +198,27 @@ def locked() -> Optional[Dict[str, object]]:
     return data
 
 
+def refuse(what: str) -> Optional[int]:
+    """Stop a held check: ``3`` and the reason, or ``None`` when there is no hold.
+
+    Exit 3 is the tree's word for *deferred, and named* -- the same code
+    ``corpus --check --develop`` returns for a deferral.  Nothing printed here
+    says the tree is current, because a held check has compared nothing.
+    """
+    held = locked()
+    if held is None:
+        return None
+    print(f"held: {held.get('why')}")
+    print(f"  {what} is held by {held.get('by')} at {held.get('at')}: every "
+          f"standing check is deferred, not passed")
+    print("  the owner releases them; ask first, and run --unlock only on "
+          "their words (AGENTS.md §0)")
+    print("deferred")
+    return 3
+
+
 def lock(why: str, by: str = "the owner") -> Dict[str, object]:
-    """Hold the documents check: record why, by whose decision, and when."""
+    """Hold the standing checks: record why, by whose decision, and when."""
     data = {
         "schema": LOCK_SCHEMA,
         "why": str(why),

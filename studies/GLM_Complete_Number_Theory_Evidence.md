@@ -883,7 +883,7 @@ What is and is not being claimed of it is stated once, in the Positioning
 section of [`PROJECT_DIRECTIVES.md`](../PROJECT_DIRECTIVES.md), and this paper
 is written under it. It is a
 mathematical object with unusual fidelity to the structure of numbers, and the
-fidelity is provable (<!--figure:lean-files-->433 Lean files<!--/figure-->, 0 `sorry`) and measurable (exact integer
+fidelity is provable (<!--figure:lean-files-->435 Lean files<!--/figure-->, 0 `sorry`) and measurable (exact integer
 experiments, 24/24 Sturmian matches).
 
 ### 13.2 What it holds

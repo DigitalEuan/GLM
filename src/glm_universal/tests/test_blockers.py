@@ -11,6 +11,14 @@ The probe's *outcome* is read from the cache rather than asserted: a probe
 whose result was pinned in a test would no longer be a measurement.
 
 Directive D7 -- no float anywhere -- is checked statically.
+
+*Last altered 15 December 2026 (Phase 296: the probe is thirty-four questions
+-- seven school-operation questions, one for each school form added on
+15 December 2026 -- and the pass mark is 17 of 34 with at most 1 wrong).*
+
+*Last altered 15 December 2026 (Phase 290: the probe is twenty-seven questions
+-- one more law question, the rate-posterior law -- and the pass mark is 14 of
+27 with at most 1 wrong).*
 """
 
 from __future__ import annotations
@@ -35,13 +43,27 @@ def stored():
 
 class TestPreRegistration:
 
-    def test_twenty_questions_over_five_domains(self):
-        assert len(BL.PROBE) == 20
-        domains = {question.domain for question in BL.PROBE}
+    def test_thirty_four_questions_over_the_domains(self):
+        """The original twenty, seven law questions, seven school questions."""
+        assert len(BL.PROBE) == 34
+        original = BL.PROBE[:20]
+        domains = {question.domain for question in original}
         assert domains == {"natural language", "mathematics", "physics",
                            "chemistry", "program text"}
         for domain in domains:
-            assert sum(1 for q in BL.PROBE if q.domain == domain) == 4
+            assert sum(1 for q in original if q.domain == domain) == 4
+        laws = BL.PROBE[20:27]
+        assert [q.domain for q in laws] == ["derivation laws"] * 7
+        assert {q.key for q in laws} == {
+            "law-prefix", "law-ud", "law-maxent", "law-eigen",
+            "law-transmission", "law-fft", "law-posterior"}
+        school = BL.PROBE[27:]
+        assert len(school) == 7
+        assert [q.domain for q in school] == ["school operations"] * 7
+        assert {q.key for q in school} == {
+            "school-like-terms", "school-quadratic", "school-derivative",
+            "school-integral", "school-limit", "school-projectile",
+            "school-photon"}
 
     def test_every_question_has_a_paraphrase_and_an_expectation(self):
         for question in BL.PROBE:
@@ -51,7 +73,7 @@ class TestPreRegistration:
 
     def test_the_pass_mark_is_declared(self):
         assert BL.PASS_MARK["of"] == len(BL.PROBE)
-        assert BL.PASS_MARK["correct_at_least"] == 10
+        assert BL.PASS_MARK["correct_at_least"] == 17
         assert BL.PASS_MARK["wrong_at_most"] == 1
 
     def test_the_keys_are_unique(self):

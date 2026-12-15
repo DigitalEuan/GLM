@@ -26,6 +26,10 @@ consumer can compare evidence without re-deriving what it means.
 
 Everything is recomputed on each call -- about two seconds -- so there is no
 cache to go stale.  Exact and float-free.
+
+*Last altered 13 December 2026 (Phase 239: the cross-wheel producer -- the four
+statements that carry the typed operators to wheel W5 -- and the declared
+mechanical set scored through the same frame.  Phase 238: the lossy line.)*
 """
 
 from __future__ import annotations
@@ -33,18 +37,21 @@ from __future__ import annotations
 import json
 from typing import Dict, List
 
-from . import analogy, delta_sigma, smith, speak, wheels
+from . import analogy, delta_sigma, phasors, smith, speak, wheels
 from .. import integrity
 from ..evaluation import engineering_heldout as held
 
 __all__ = ["interference", "language_report", "engineering_report",
-           "evidence_envelopes",
+           "evidence_envelopes", "phasor_language_report",
+           "lossy_language_report", "cross_wheel_language_report",
+           "rotating_language_report",
            "FACULTY_OF_FRAME"]
 
 #: D15: what a right answer from each frame is worth.
 FACULTY_OF_FRAME: Dict[str, str] = {
     "derive": "derive", "wheel": "derive", "check": "derive",
-    "smith": "derive", "resonance": "derive", "delta-sigma": "derive",
+    "smith": "derive", "line": "derive", "phasor": "derive",
+    "resonance": "derive", "delta-sigma": "derive",
     "analogy": "derive or address (translation derives; a counterpart "
                "is read off a declared dictionary)",
 }
@@ -93,6 +100,52 @@ def language_report() -> Dict[str, object]:
             "interference": interference()}
 
 
+def phasor_language_report() -> Dict[str, object]:
+    """The declared AC-power set, asked through the surface.
+
+    ``before`` is the same 12 questions on the surface *without* the ``phasor``
+    frame -- the measure of what this round added, not a memory of it.
+    """
+    without = tuple((n, f) for n, f in speak.FRAMES if n != "phasor")
+    tally = _tally(held.PHASORS)
+    before = {"answered": 0, "refused": 0}
+    for q in held.PHASORS:
+        was, _, _ = speak.answer(q.question, without)
+        before["answered" if was == "answered" else "refused"] += 1
+    return {"questions": len(held.PHASORS), "counts": tally["counts"],
+            "wrong": tally["wrong"], "before": before,
+            "first_run": held.PHASORS_FIRST_RUN}
+
+
+def cross_wheel_language_report() -> Dict[str, object]:
+    """The declared mechanical set, asked through the same ``phasor`` frame."""
+    tally = _tally(held.CROSS_WHEEL)
+    return {"questions": len(held.CROSS_WHEEL), "counts": tally["counts"],
+            "wrong": tally["wrong"],
+            "first_run": held.CROSS_WHEEL_FIRST_RUN}
+
+
+def rotating_language_report() -> Dict[str, object]:
+    """The declared rotational set, asked through the same ``phasor`` frame."""
+    tally = _tally(held.ROTATIONAL)
+    return {"questions": len(held.ROTATIONAL), "counts": tally["counts"],
+            "wrong": tally["wrong"],
+            "first_run": held.ROTATIONAL_FIRST_RUN}
+
+
+def lossy_language_report() -> Dict[str, object]:
+    """The declared lossy-line set, asked through the surface.
+
+    ``before`` is frozen in :data:`held.LOSSY_BEFORE`: the same questions were
+    measured on the surface as it stood before a loss could be read, and that
+    figure is a record of one run, not something this call can recompute.
+    """
+    tally = _tally(held.LOSSY_LINE)
+    return {"questions": len(held.LOSSY_LINE), "counts": tally["counts"],
+            "wrong": tally["wrong"], "before": dict(held.LOSSY_BEFORE),
+            "first_run": held.LOSSY_FIRST_RUN}
+
+
 def engineering_report() -> Dict[str, object]:
     ds = delta_sigma.delta_sigma_report()
     sr = smith.smith_report()
@@ -101,6 +154,7 @@ def engineering_report() -> Dict[str, object]:
         "wheels": wheels.wheels_report(),
         "smith": {"checks": sr["checks"], "passed": sr["passed"],
                   "failed": sr["failed"],
+                  "line": sr["line"],
                   "match": {k: str(v) for k, v in match.items()}},
         "analogy": analogy.analogy_report(),
         "delta_sigma": {"passed": ds["passed"],
@@ -110,6 +164,14 @@ def engineering_report() -> Dict[str, object]:
                         "second_order_peak_state":
                             ds["second_order_peak_state"]},
         "language": language_report(),
+        "line_language": speak.line_surface(),
+        "phasors": phasors.phasor_report(),
+        "phasor_language": phasor_language_report(),
+        "lossy_language": lossy_language_report(),
+        "cross_wheel": phasors.cross_wheel_report(),
+        "cross_wheel_language": cross_wheel_language_report(),
+        "rotating": phasors.rotating_report(),
+        "rotating_language": rotating_language_report(),
     }
 
 

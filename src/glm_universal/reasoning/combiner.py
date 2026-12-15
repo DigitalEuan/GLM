@@ -393,6 +393,13 @@ XOR_SITES: Tuple[Tuple[str, Tuple[str, ...], str], ...] = (
     ("reasoning/second_view.py", ("group-law", "metric"),
      "an error burst added to each stored view in F2^24, and the octad "
      "gaps between declared cases"),
+    ("reasoning/sextet_atlas.py", ("group-law",),
+     "the octads and tetrads are F2^24 masks: the other five tetrads of a "
+     "class are the octads that carry one added to it, and the QR code's "
+     "division is addition in F2"),
+    ("reasoning/rgb_space.py", ("metric",),
+     "hamming(): the popcount of the difference of two 24-bit masks, which "
+     "is a distance between addresses"),
     ("reasoning/catalog.py", ("group-law",),
      "study addresses combined in F2^24"),
     ("reasoning/coherence.py", ("metric",),
@@ -488,6 +495,17 @@ XOR_SITES: Tuple[Tuple[str, Tuple[str, ...], str], ...] = (
     ("reasoning/frame_plane_study.py", ("group-law",),
      "the study's xorshift sampler: each step adds a word to its own shift "
      "in F2^64, an invertible F2-linear map, so nothing is lost"),
+    #  Last altered 14 December 2026 (Phase 268): the two Leech sites below
+    #  were used without a declaration; each is declared with its role.
+    ("reasoning/lattice_shortcut.py", ("group-law", "metric"),
+     "the supplied Leech-lattice shortcut (the item's ``07_leech_lattice``): "
+     "the snap adds a coset leader to the encoded word in F2^24, and the O(1) "
+     "formula is ``popcount(gray(a XOR b))`` -- the Hamming distance of two "
+     "encoded integers, so the metric is the substrate's own"),
+    ("reasoning/leech_class_map.py", ("group-law",),
+     "the 24-bit class map of the item's ``LEECH_ISOMORPHISM.md``: a basis "
+     "row's class word is read through the Leech lattice mod 2, and the "
+     "composition test adds two rows as vectors in F2^24"),
     ("reasoning/leech_shells.py", ("group-law",),
      "the Golay census enumerates codewords by adding generator rows (a Gray "
      "walk over the span)"),

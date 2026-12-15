@@ -183,12 +183,197 @@ rule this round declared and counted every shell; Phase 166
 * *`π`'s enclosure is a declared constant (Mathlib's proved bounds), where a
   series the machine sums would make it computed like `e`* (the line Phase 166
   quotes and took).
-* The Leech shells beyond the minimal one (GLM-BAT counts only the minimal
-  shell).
-* The census cached by digest: a kissing-number question costs about 164,000
-  machine steps.
+* The Leech shells beyond the second one (GLM-BAT counts the minimal shell
+  and, since Phase 230, the second: §7.4.1).
+* The census cached by digest: a kissing-number question costs machine steps.
+  *Re-read 12 December 2026 (Phase 229):* the program the tree generates halts
+  after **327,534** steps in both the plain and the jumped reading, so the
+  *about 164,000* this section was written with is not reproduced. The census
+  now sums the parity block's weight once a row instead of once a set bit and
+  drops the dodecad counter nothing reads (`reasoning/tool_machine.py`,
+  `_PARITY_SUM`), and the same question then costs **253,816** -- 73,718 fewer
+  steps, 22.5 % of the cost, with the census and the kissing number unchanged.
+  The stored readings that record a step count are not re-taken: the owner
+  holds the re-takes.
 * The typed planner's plans said as GLM-BAT (ordering and extremum, linear,
   Bezout, factorise, substrate facts).
+
+*Last altered 13 December 2026 (Phase 230: §7.4.1 new -- GLM-BAT counts the
+second Leech shell, 16,773,120 from the same census, by a rule worked out from
+the definition; 262,010 steps in the program, 131,038 in a plan).*
+
+*Last altered 12 December 2026 (Phase 229: §7.4's census cost re-read -- 327,534
+steps before the cheaper census, 253,816 after, the census unchanged).*
+
+### 7.4.1 The second shell, counted by the machine (Phase 230)
+
+**What is counted now.** `tool llvq` catalogues six shells, from the origin to
+the 34,417,656,000 vectors of norm 48, and `reasoning/leech_shells.py` counts
+every one from the Golay code's weight census. GLM-BAT counted the minimal
+shell only (`entry shell_counts 16` → 196,560). It counts the second shell
+too: `entry shell_counts 24` → **16,773,120**, worked out from the code's own
+generator rows, and in a plan that step is computed, not carried.
+
+**The rule, worked out from the definition.** The definition (Conway's
+construction from the code, coordinates scaled by √8) splits the lattice's
+vectors by parity, and the vector's residue pattern on the codeword decides
+the count. For the second shell the sum of squares is 48, and the arithmetic
+is short:
+
+* *Odd parity* — every coordinate is odd, so each is at least 1 in absolute
+  value; the excess is 8 for ±3 and 24 for ±5, and the total excess is 24. So
+  either three coordinates are ±3 or one is ±5.
+  * Three ±3: −3 sits on the codeword and +3 off it, so `a` on-codeword and
+    `3 − a` off-codeword coordinates give `C(w,a)·C(24 − w, 3 − a)` patterns,
+    all at the class 4 mod 8 the definition asks for; summed over `a` this is
+    `C(24,3) = 2024` (Vandermonde), for every weight `w`.
+  * One ±5: `w` positions on the codeword take +5 and `24 − w` off it take
+    −5, both at the class the definition asks for, so `24` patterns.
+  * The odd part is `2024 + 24 = 2048` on **every** codeword.
+* *Even parity* — a codeword coordinate is ≡ 2 mod 4 and non-zero, an
+  off-codeword one is 0 or ±4. So `w = 16` and `w = 24` are too long
+  (16·4 > 48); `w = 0` has only three ±4, sum 12 ≡ 4 mod 8 where 0 is asked
+  for, so 0; and `w = 8` is eight ±2 (32) with one ±4 (16), where the class
+  asks for an odd number of +2 — `2^7` of the `2^8` sign patterns, times the
+  16 off positions and their two signs, `128·32 = 4096`; `w = 12` is twelve ±2
+  and nothing else, where the class asks for an even number of +2, so
+  `2^11 = 2048`.
+* The second shell is therefore
+  `4096·759 + 2048·2576 + 2048·4096 = 3,108,864 + 5,275,648 + 8,388,608 = 16,773,120`
+  — 4096 per octad, 2048 per dodecad, 2048 per codeword.
+
+The rule is not read from a table: it is the definition's count at each of the
+five weights the code has, and those five are the whole census, so the check
+over them is a complete check (`tests/test_tool_machine.py`). `GLM-BAT` writes
+it as one line, `4096*YN8 + 2048*YN12 + 2048*YNALL`, and checks the three
+counters the line reads.
+
+**The marks, declared before the run** (D13). The per-weight counts were read
+first, as exploration; the rule was then worked out and the marks below
+written before the machine's program was run.
+
+| mark | what it asks | pass mark | read |
+|---|---|---|---|
+| **T1** | the machine reaches the second shell from the census alone | halts, exit 0, output `16773120/1` | met: **131,009** steps in one walk (262,010 with the definition appended, two walks; see the cost below) |
+| **T2** | the census it walks is the code's | 4,096 codewords, 759 octads, 2,576 dodecads, checked in the program | met: exit 0, no check fired |
+| **T3** | the rule is the definition's count at every weight, parity by parity | 5 of 5 for each parity | met |
+| **T4** | the rule is complete and sums to the shell | 5 weights = the census; total = `shell_count(3)` = 16,773,120 | met |
+| **T5** | a plan reaches it within the stage budget | halts and admits, at most 200,000 steps | met: **131,038** steps |
+| **C1** | a claim one below is refused (control) | not admitted | met |
+
+**The cost, and why two numbers are quoted.** A run costs one walk of the
+census or two, and which one is the *program's* shape, not the machine's work.
+The census is a subroutine: `CALL :GOLAY` walks the 4,096 codewords and
+`EXIT /B 0` returns. A program that ends with the definition appended walks
+the code a second time, because after its last statement execution falls into
+`:GOLAY`. Measured on 13 December 2026:
+
+| program | walks | steps | output |
+|---|---|---|---|
+| the second shell, `EXIT /B 0` before the census | 1 | **131,009** | `16773120/1` |
+| the second shell, the definition appended | 2 | **262,010** | `16773120/1` |
+| the kissing number, `EXIT /B 0` before the census | 1 | **126,911** | `196560/1` |
+| the kissing number, the definition appended | 2 | **253,816** | `196560/1` |
+
+So one walk of the second shell costs **4,098** more than one walk of the
+kissing number: 4,096 for the line that counts the dodecads (one per codeword)
+and 2 for the two checks the second shell's line reads, which run once, not
+once a walk. The weight-12 counter is written only into a program that reads
+it, so the kissing number's cost does not move.
+
+The one-step plan costs **131,038**: the plan writes the step's own lines and
+returns, so its census is walked once, and the 29 steps above the 131,009 are
+the plan's own (the pair copy and the verdict).
+
+**The two earlier records counted different numbers of walks.** The program as
+Phases 163 to 228 built it halts after **327,534** steps with the definition
+appended and after **163,770** with `EXIT /B 0` before it. So the record's
+*about 164,000* is that program's **one-walk** cost, and Phase 229's 327,534
+and 253,816 are **two-walk** costs. The cost never grew; the two measurements
+counted different things. Phase 229's saving is the same either way: 163,770 →
+126,911 is 36,859 fewer per walk, 22.5 %. `STATUS.md` §2.1 item 2 and
+`WORK.yaml` now say so, and the Phase 229 and 230 blocks of `MASTER_PLAN.md`
+carry the correction.
+
+**Not claimed.** The rule is worked out and checked here; it is not proved in
+Lean, and no Lean file is written for it. The shells beyond the second are
+still counted by the tool and not by the machine. The stored readings that
+record a step count are not re-taken: the owner holds the re-takes.
+
+*Last altered 13 December 2026 (Phase 231: §7.4.2 new -- the golden ratio
+enclosed by the machine, and the questions about it worked out; §7.4.1's cost
+corrected to one walk and the two-walk confusion of the earlier records
+resolved).*
+
+### 7.4.2 The golden ratio, enclosed by the machine (Phase 231)
+
+**What changed.** `reasoning/tool_machine.py` enclosed π, `e` and `sqrt(m)`,
+and every other real sent the step back to the planner as carried. The golden
+ratio is now enclosed too: `phi`, `φ` and `golden ratio` all read, and the
+machine works it out from its definition `(1+sqrt(5))/2` — the integer root of
+five checked by squaring, as for any square root, then the enclosure
+`(M + a)/(2M)` below and `(M + a + 1)/(2M)` above, of width `1/(2M)` or
+`5·10^-31`, narrower than the square root's `10^-30`.
+
+**The marks, written before the run that reads them.** The change was first
+tried on the two questions below; the marks were then written and re-read on a
+fresh run.
+
+| mark | what it asks | pass mark | read |
+|---|---|---|---|
+| **P1** | the machine certifies the golden ratio's terms | phi's first six terms, each 1 | met: one step, **250** steps, exit 0 (**254** after the review, §7.4.3) |
+| **P2** | the enclosure is a check, not a stored constant | a moved root stops the run | met: exit 2, not admitted |
+| **P3** | no step of a golden-ratio question is carried | 0 carried on both questions | met: 36 of 36 computed (was 18 carried) at **6,615** steps; 2 of 2 on the ``+ 1`` question at **187** steps (**6,432** and **191** after the review, §7.4.3) |
+| **P4** | no answer moves | 2584/1597 and 3, as before the change | met |
+| **P5** | the names read | phi, φ and golden ratio | met |
+
+**Not claimed.** The halving `(1+sqrt(5))/2` has no theorem of its own;
+`GLM.ToolMachine.sqrt_enclosure` covers the root check only. Real numbers
+other than π, `e`, φ and `sqrt(m)` stay carried, and the shells beyond the
+second stay with the tool.
+
+*Last altered 13 December 2026 (Phase 232).*
+
+### 7.4.3 The review of Phase 231, and what it simplified (Phase 232)
+
+**Three things were checked with fresh eyes, and two of them changed.**
+
+* *One site checks a root.* Phase 231's golden-ratio branch wrote its own copy
+  of the square-root witness check: the same seven lines, with `5 * M * M`
+  where the square root has `m * M * M`. That copy is gone. `_sqrt_lines` is
+  now the one place the machine checks a root, and the golden ratio calls it
+  and halves the enclosure.
+* *An enclosure is written once per program.* Every step used to write the
+  enclosure again, so the 36-step golden-ratio question checked the root of
+  five 18 times. `_enclose` records what a program has enclosed and a later
+  step about the same real reads the four variables: nothing between two steps
+  writes them.
+* *Two shells walk the code once.* The same held for the census: a program
+  asking two shells called `:GOLAY` twice. The first shell now calls it and a
+  later one reads the counters (`_census_line`).
+
+The third name, `φ`, was kept beside `phi` and `golden ratio`, as `π` sits
+beside `pi`; nothing else was added.
+
+**Marks, read after the change** (the change was made first, as a review, and
+the marks were then read on it):
+
+| mark | what it asks | read |
+|---|---|---|
+| **V1** | one site checks a root | met: `_sqrt_lines`, called by both branches |
+| **V2** | an enclosure is written once per program | met: the 36-step question costs **6,432** steps, not 6,615 |
+| **V3** | two shells in one program walk the code once | met: **131,071** steps, both steps computed, admitted within the 200,000-step budget (two walks would not fit) |
+| **V4** | no answer moves | met: 2584/1597, 3 and 103993/33102, as before |
+| **V5** | a moved root still stops the run | met: exit 2, not admitted |
+| **V6** | a one-shell plan costs what it cost | met: 126,940 (norm 16) and 131,038 (norm 24), unchanged |
+
+**What it cost.** The ``+ 1`` question went from 187 to **191** steps: the
+halving is four lines of its own, where Phase 231 folded two of them into the
+root's lines. The trade is four steps on a program that encloses the golden
+ratio once against 183 on the 18-step question, and seven lines of duplicated
+witness check removed from the module.
+
+*Last altered 13 December 2026 (Phase 232).*
 
 ### 7.5 State of the files at this reconstruction (31 October 2026)
 

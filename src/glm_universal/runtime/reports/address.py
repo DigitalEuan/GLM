@@ -28,6 +28,8 @@ The methods are mixed into
 ``self`` comes from: the loaded registers, the concept index and the shared
 helpers.  The mixin holds no state of its own.
 
+*Last altered 12 December 2026 (Phase 213: the nearest answer's ranking states its completeness, `studies/RGB_STUDY.md` §12).*
+
 *Last altered 31 October 2026 (repository check): usage commands rewritten to start from the repository root (``PYTHONPATH=src``).*
 """
 from __future__ import annotations
@@ -162,9 +164,36 @@ class AddressReports:
             answer += (f" (the point is nearer to {head} than to "
                        f"{adr.carrier_label(rows, out['origin'])}, the "
                        f"carrier it was made from)")
+        covered = out["certificate"]
+        said = {
+            "exact_exhaustive": f"every one of the {covered['addresses']} "
+                                f"carriers was measured",
+            "certified_tie_complete": f"{covered['compared']} of the "
+                                      f"{covered['addresses']} carriers were "
+                                      f"measured and no unmeasured one can be "
+                                      f"as near as the last listed (bound "
+                                      f"{_q(covered['bound'])})",
+            "certified_complete": f"{covered['compared']} of the "
+                                  f"{covered['addresses']} carriers were "
+                                  f"measured and an unmeasured one may lie at "
+                                  f"the last listed distance (bound "
+                                  f"{_q(covered['bound'])})",
+        }[covered["state"]]
+        steps.append(Step(
+            "the ranking is complete",
+            f"The same ranking can be drawn with a lower bound on every "
+            f"carrier not yet measured: cells on the eight widest coordinates "
+            f"give a squared distance no point inside them can be nearer "
+            f"than, and the walk stops when the least such bound reaches the "
+            f"last distance of the list (studies/RGB_STUDY.md §12).",
+            f"state = {covered['state']}; compared "
+            f"{covered['compared']}/{covered['addresses']}; bound = "
+            f"{_q(covered['bound'])}; cutoff = {_q(covered['cutoff'])}"))
+        answer += f"; the ranking is complete: {said}"
         expected = {"head": head, "top_names": str(names),
                     "top_distances2": str([_q(d) for _i, d in ranked]),
-                    "certified": str(out["certified"])}
+                    "certified": str(out["certified"]),
+                    "completeness": covered["state"]}
         if out["certified"]:
             expected["margin"] = _q(out["margin"])
         # Phase 150: a head of two or more carriers ends with the question

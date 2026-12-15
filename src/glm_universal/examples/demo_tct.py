@@ -6,13 +6,15 @@ Three Column Thinking: Language / Math / Script for each query.
 Run:
     PYTHONPATH=src python3 src/glm_universal/examples/demo_tct.py
 
+*Last altered 13 December 2026 (Phase 251: ``DEMOS`` names every demo and ``main`` runs the ones a caller names, so a test runs one demo in seconds instead of all seven in a minute).*
+*Last altered 13 December 2026 (Phase 250: the element data path is the package's own, so the last demo no longer fails from the repository root).*
 *Last altered 31 October 2026 (repository check): usage commands rewritten to start from the repository root (``PYTHONPATH=src``).*
 """
 
 from __future__ import annotations
 
 from fractions import Fraction
-from typing import Dict, List, Tuple
+from typing import Callable, Dict, List, Optional, Sequence, Tuple
 
 from glm_universal.data_objects import physics as DP
 from glm_universal.reasoning import (
@@ -247,10 +249,12 @@ def demo_dimension_projection():
 def demo_cross_domain():
     """What element is nearest to the word 'mass'?"""
     from glm_universal.data_objects import elements as DE
-    # Build scaled element carriers
+    # Build scaled element carriers.  The path is the package's own, so the
+    # demo runs from any working directory (13 December 2026, Phase 250: it
+    # was a relative path and failed from the repository root).
     import json
-    from pathlib import Path
-    DATA = Path('glm_universal/data_objects/_data/elements_118.json')
+    from glm_universal.constants import PACKAGE_ROOT
+    DATA = PACKAGE_ROOT / 'data_objects' / '_data' / 'elements_118.json'
     with open(DATA) as f:
         elems = json.load(f)['elements']
 
@@ -329,7 +333,29 @@ def _verify_dimension_layers(carrier):
 # MAIN
 # ═════════════════════════════════════════════════════════════════════════
 
-def main():
+#: Every demo, in the order ``main`` runs them, with the name a caller uses to
+#: ask for one.  A test that runs every demo costs about a minute, because the
+#: element and Griess demos walk the lattice, so the test names the one it
+#: needs and this list is what stops a demo being dropped silently.
+DEMOS: Tuple[Tuple[str, Callable[[], None]], ...] = (
+    ("physics distances", demo_physics_distances),
+    ("physics analogy", demo_physics_analogy),
+    ("element analogy", demo_element_analogy),
+    ("griess product", demo_griess_product),
+    ("nrci coherence", demo_nrci_coherence),
+    ("dimension projection", demo_dimension_projection),
+    ("cross domain", demo_cross_domain),
+)
+
+
+def main(only: Optional[Sequence[str]] = None) -> None:
+    """Run every demo, or the ones ``only`` names out of :data:`DEMOS`."""
+    unknown = sorted(set(only or ()) - {name for name, _ in DEMOS})
+    if unknown:
+        raise SystemExit(f"no demo named {', '.join(unknown)}")
+    chosen = [(name, run) for name, run in DEMOS
+              if only is None or name in only]
+
     print("=" * 72)
     print("GLM UNIVERSAL — Three Column Thinking Demonstration")
     print("=" * 72)
@@ -340,16 +366,15 @@ def main():
     print(f"Algebra: Griess V₂ (196,884 dims), Norton-Sakuma 2A")
     print(f"Reasoning: metric + NRCI + product + analogy + projection")
 
-    demo_physics_distances()
-    demo_physics_analogy()
-    demo_element_analogy()
-    demo_griess_product()
-    demo_nrci_coherence()
-    demo_dimension_projection()
-    demo_cross_domain()
+    for _name, run in chosen:
+        run()
 
     print(f"\n{'=' * 72}")
-    print("ALL DEMOS VERIFIED")
+    if len(chosen) == len(DEMOS):
+        print("ALL DEMOS VERIFIED")
+    else:
+        print(f"{len(chosen)} OF {len(DEMOS)} DEMOS VERIFIED: "
+              f"{', '.join(name for name, _ in chosen)}")
     print(f"{'=' * 72}")
 
 

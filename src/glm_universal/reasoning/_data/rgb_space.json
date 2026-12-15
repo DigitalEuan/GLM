@@ -1,0 +1,52 @@
+{
+ "addresses": 16777216,
+ "code": {
+  "agree": 3372,
+  "disagreement": {
+   "distance": 258,
+   "value": 81158,
+   "weights": [
+    12
+   ]
+  },
+  "least_weight": 8,
+  "max_ties": 2,
+  "rate": "843/1024",
+  "tied_sets": 56,
+  "values": 4096
+ },
+ "control": {
+  "agree": 281,
+  "disagreement": {
+   "distance": 737,
+   "value": 0,
+   "weights": [
+    6
+   ]
+  },
+  "least_weight": 4,
+  "max_ties": 2,
+  "rate": "281/4096",
+  "tied_sets": 732,
+  "values": 4096
+ },
+ "frontier_mismatches": 0,
+ "identity_holds": true,
+ "marks": {
+  "U1": true,
+  "U2": true,
+  "U3": true,
+  "U4": null
+ },
+ "queries": 64,
+ "replay_holds": true,
+ "source_digest": "92059747259e857fc83fddccd538792d0875d9a292385c1b22d70dd68c324bdd",
+ "states": {
+  "certified_complete": 0,
+  "certified_tie_complete": 64,
+  "exact_exhaustive": 0
+ },
+ "stored_bytes": 12288,
+ "stored_digest": "6b5d52280338b837625772f1ae2632b9756a738ff161f066045033c4e86e2235",
+ "values": 4096
+}

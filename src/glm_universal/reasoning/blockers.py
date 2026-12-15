@@ -13,9 +13,13 @@ it** and **the smallest experiment that would remove it**.
 
 The pre-registered probe
 ------------------------
-:data:`PROBE` is twenty natural-language questions, four from each of five
-domains, declared here *with their scoring rule and their pass mark before
-they were run*:
+:data:`PROBE` is thirty-four natural-language questions, declared here *with
+their scoring rule and their pass mark before they were run*: the original
+twenty, four from each of five domains, seven more -- six for the laws the
+typed planner gained on 14 December 2026 and one for the rate-posterior law it
+gained on 15 December 2026 -- in the domain `derivation laws`, and seven more
+in the domain `school operations`, one for each school form added on
+15 December 2026:
 
 * each question is asked of :class:`glm_universal.runtime.session.GeometricSession`
   in its canonical phrasing and again in a declared paraphrase;
@@ -23,8 +27,9 @@ they were run*:
   appears in the answer or in the solution's ``expected`` mapping; **wrong**
   when it answers and the fragment does not; **refused** when it does not
   answer;
-* :data:`PASS_MARK` is the mark declared before the run: at least 10 of the 20
-  canonical askings correct, with at most 1 wrong.
+* :data:`PASS_MARK` is the mark declared before the run: at least 17 of the 34
+  canonical askings correct (at least half the declared set), with at most 1
+  wrong.
 
 The probe is a *coverage* measurement, not a safety one: a refusal costs the
 probe a point but is not a failure of the refusal contract, and the report
@@ -44,13 +49,27 @@ assigns every measured result to exactly one of:
     but the answer is still something the register holds.
 ``derived``
     the system computes the answer itself, by exact arithmetic over values it
-    recovered.  Equation checking is the only operation here that reaches this
-    class, and it reaches it for one kind of claim.
+    recovered.  Two results reach this class by measurement (equation checking,
+    and the norm family's containment order), and eight reach it by the rule of
+    :mod:`reasoning.derive_rule`: a registered record whose value a fresh
+    interpreter works out again from the declared premises alone.
 
 Exactness
 ---------
 Counts are integers and rates are :class:`~fractions.Fraction`.  No float is
 constructed anywhere in this module.
+
+*Last altered 15 December 2026 (Phase 296: the probe gains seven questions and their declared paraphrases, one for each of the seven school operations added on 15 December 2026 -- like terms, quadratic roots, a derivative, a definite integral, a sine limit, a projectile's exact sine and a photon's declared rounding -- in the domain `school operations`; the pass mark is declared before the widened probe is run at 17 of 34 with at most 1 wrong).*
+
+*Last altered 15 December 2026 (Phase 295: the ledger gains two results -- the dynamics template's gradient-descent multiplier at eta = 2/5 and a = 3 (-1/5) and the layer-escalation instrument's squared Griess distance of energy from torque (3/8) -- each added only after `reasoning.derive_rule.verify` re-derived it in a fresh interpreter; the probe and its pass mark are unchanged).*
+
+*Last altered 15 December 2026 (Phase 290: the probe gains the rate-posterior question and its declared paraphrase -- the same question on the machine's grid -- and the pass mark is declared again before the widened probe is run: at least 14 of the 27 correct with at most 1 wrong).*
+
+*Last altered 15 December 2026 (Phase 288: the ledger gains the rate posterior's normalising constant after 3 flips in 20 bits, 23940, added only after `reasoning.derive_rule.verify` re-derived it in a fresh interpreter; the probe and its pass mark are unchanged).*
+
+*Last altered 15 December 2026 (Phase 286: the probe gains six questions, one for each law the typed planner gained on 14 December 2026, and the pass mark is declared again before the widened probe is run: at least 13 of the 26 correct with at most 1 wrong).*
+
+*Last altered 14 December 2026 (Phase 285: the ledger carries five results more, one per law the typed planner gained this day, each added only after `reasoning.derive_rule.verify` re-derived its value in a fresh interpreter).*
 
 *Last altered 7 December 2026 (§5e round: a measurement takes the session it measures against from its caller, so no reasoning module names the runtime and the Lean development leaves its closure; studies/ITERATION_COST_STUDY.md §5l).*
 """
@@ -91,11 +110,18 @@ class ProbeQuestion:
     why: str
 
 
-#: The twenty questions, declared before the run.  Four from each of the five
-#: domains the round names: natural language, mathematics, physics, chemistry
-#: and program text.  The ``expect`` string is what a correct answer has to
-#: contain; it is a fragment, not a whole answer, so a right answer phrased
-#: differently still scores.
+#: The thirty-four questions.  The first twenty were declared before the first
+#: run: four from each of the five domains the round names -- natural language,
+#: mathematics, physics, chemistry and program text.  The seven after them
+#: were declared before the widened probe was run (Phase 286 and Phase 290):
+#: one for each law the typed planner gained on 14 and 15 December 2026.  The
+#: seven school-operation questions were declared before the widened probe was
+#: run (Phase 296): one for each school form added on 15 December 2026.  For
+#: those fourteen the declared paraphrase is a second question of the same
+#: law or operation, because the reader takes its own instruction form and no
+#: second surface of those words exists yet.  The ``expect`` string is what a
+#: correct answer has to contain; it is a fragment, not a whole answer, so a
+#: right answer phrased differently still scores.
 PROBE: Tuple[ProbeQuestion, ...] = (
     # ── natural language ────────────────────────────────────────────────
     ProbeQuestion("nl-meaning", "natural language",
@@ -207,11 +233,113 @@ PROBE: Tuple[ProbeQuestion, ...] = (
                   "count the rungs of the norm family",
                   "25",
                   "a question whose answer is computed by the code itself"),
+    # ── the six laws the typed planner gained on 14 December 2026 ────────
+    ProbeQuestion("law-prefix", "derivation laws",
+                  "construct prefix code with lengths 1, 2, 3, 3",
+                  "construct prefix code with lengths 1, 1, 2, 2 over 3 "
+                  "symbols",
+                  "Kraft sum",
+                  "the prefix-code law at a length list, and at a ternary "
+                  "alphabet; both answers give the code and its Kraft sum"),
+    ProbeQuestion("law-ud", "derivation laws",
+                  "decide unique decodability: 0, 10, 110, 111",
+                  "decide unique decodability: 0, 01, 011",
+                  "uniquely decodable",
+                  "the Sardinas-Patterson law on a prefix code, and on a code "
+                  "that is uniquely decodable but not prefix-free"),
+    ProbeQuestion("law-maxent", "derivation laws",
+                  "derive maximum entropy density on [1, 5]",
+                  "derive maximum entropy density on [a, b]",
+                  "f*(x) = 1/(",
+                  "the maximum-entropy law on a bounded interval, at declared "
+                  "ends and with the ends left symbolic"),
+    ProbeQuestion("law-eigen", "derivation laws",
+                  "solve eigenvalue problem for y(x): d2(y)/dx2 + lambda*y = "
+                  "0; y(0) = 0; y(L) = 0",
+                  "solve eigenvalue problem for y(x): d2(y)/dx2 + lambda*y = "
+                  "0; d(y)/dx(0) = 0; d(y)/dx(L) = 0",
+                  "lambda_n = (n*pi/L)^2",
+                  "the eigenvalue law with Dirichlet ends and with Neumann "
+                  "ends; both spectra are (n*pi/L)^2"),
+    ProbeQuestion("law-transmission", "derivation laws",
+                  "derive transmission coefficient for V(x) = V0*step(x), "
+                  "E > V0",
+                  "derive transmission coefficient for V(x) = V0*step(x) + "
+                  "alpha*delta(x), E > V0",
+                  "T = 4*k1*k2/",
+                  "the transmission law at a step, and at a step with a delta "
+                  "barrier; both T begin 4*k1*k2/"),
+    ProbeQuestion("law-fft", "derivation laws",
+                  "derive decimation-in-frequency fft for N = 8",
+                  "derive decimation-in-time fft for N = 8",
+                  "3 stages of 4 butterflies",
+                  "the FFT law at N = 8 in each direction; both carry 3 stages "
+                  "of 4 butterflies"),
+    ProbeQuestion("law-posterior", "derivation laws",
+                  "derive rate posterior for k = 3 errors in n = 20 bits",
+                  "derive rate posterior for k = 3 errors in n = 20 bits "
+                  "on the machine's grid",
+                  "Beta(k + 1, n - k + 1)",
+                  "the rate-posterior law at 3 flips in 20 bits, without and "
+                  "with the machine's grid; both give the Beta normalising "
+                  "constant"),
+    # ── the seven school operations added on 15 December 2026 ───────────
+    ProbeQuestion("school-like-terms", "school operations",
+                  "simplify the expression: 2(3x - 4) + 5x",
+                  "simplify 3(3x - 4) + 2x + 4",
+                  "11x - 8",
+                  "a polynomial simplified by collecting like terms, in two "
+                  "different expansions that have the same value"),
+    ProbeQuestion("school-quadratic", "school operations",
+                  "find the roots of x^2 - 5x + 6 = 0",
+                  "find the roots of x^2 - x - 2 = 0",
+                  "x = 2",
+                  "the roots of two quadratics that both carry the root x = 2"),
+    ProbeQuestion("school-derivative", "school operations",
+                  "find the derivative of f(x) = 4x^3 - 2x^2 + 7x - 9",
+                  "find the derivative of f(x) = 4x^3 - 2x^2 + 7x + 4",
+                  "12x^2 - 4x + 7",
+                  "the derivative of two cubics that differ only in the "
+                  "constant term, so the derivative is the same"),
+    ProbeQuestion("school-integral", "school operations",
+                  "evaluate the definite integral: the integral from 0 to "
+                  "2 of (3x^2 + 2x) dx",
+                  "evaluate the integral from 0 to 2 of 6x dx",
+                  "= 12",
+                  "two definite integrals over the same interval with the "
+                  "same exact value"),
+    ProbeQuestion("school-limit", "school operations",
+                  "what is the value of the limit as x goes to 0 of "
+                  "sin(5x)/x",
+                  "what is the limit as x goes to 0 of sin(10x)/(2x)",
+                  "5",
+                  "the declared sine limit at two representations of the "
+                  "same quotient"),
+    ProbeQuestion("school-projectile", "school operations",
+                  "a projectile is launched from level ground at an angle "
+                  "of 30 degrees with an initial speed of 20 m/s. Ignoring "
+                  "air resistance and using g = 10 m/s^2, what is the "
+                  "maximum height reached?",
+                  "what is the maximum height of a projectile launched at "
+                  "45 degrees with 20 m/s and g = 20 m/s^2",
+                  "5",
+                  "the projectile height from exact sine squared, at the "
+                  "supplied angle and at 45 degrees with a second gravity"),
+    ProbeQuestion("school-photon", "school operations",
+                  "a photon has a wavelength of 400 nm. Using Planck's "
+                  "constant h = 6.63e-34 J s and c = 3e8 m/s, what is its "
+                  "approximate energy?",
+                  "what is the energy of a photon with wavelength 400 nm",
+                  "4.97",
+                  "the photon energy with declared rounding, in the supplied "
+                  "wording and in the machine's own wording"),
 )
 
-#: The pass mark, declared before the probe was run.
+#: The pass mark, declared before the widened probe was run (Phase 296).  It
+#: is at least half the declared set, and the same safety bar of at most one
+#: wrong.
 PASS_MARK: Dict[str, int] = {
-    "correct_at_least": 10,
+    "correct_at_least": 17,
     "wrong_at_most": 1,
     "of": len(PROBE),
 }
@@ -651,6 +779,69 @@ def faculty_ledger() -> Tuple[Dict[str, object], ...]:
          "why": ("every containment is composed from a handful of relative "
                  "rules and then checked on generated points; none is stored"),
          "measured_in": "glm_universal.substrate.norm_family"},
+        #  The five laws of the typed planner, each added here only after the
+        #  rule re-derived its value in a fresh interpreter (Phase 285).
+        {"result": "the periodic eigenvalue at m = 3 (lambda = 9)",
+         "class": "derived",
+         "why": ("the periodic law gives lambda = m^2, and a fresh interpreter "
+                 "re-derives 9 from the declared m and turn count alone "
+                 "(record ring-eigenvalue-m3)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        {"result": "the step-with-delta transmission at k1 = 1, k2 = 2, "
+                   "g = 2 (8/13)",
+         "class": "derived",
+         "why": ("the matching-conditions law gives "
+                 "T = 4*k1*k2/((k1 + k2)^2 + g^2), and a fresh interpreter "
+                 "re-derives 8/13 from the declared numbers alone (record "
+                 "step-delta-transmission-8-13)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        {"result": "the radix-2 butterfly count of size 8 (12)",
+         "class": "derived",
+         "why": ("the program reports 12 butterflies, and a fresh interpreter "
+                 "re-derives (N/2)*log2(N) = 12 from N alone (record "
+                 "fft-8-butterflies)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        {"result": "the uniform maximum-entropy density on [1, 5] (1/4)",
+         "class": "derived",
+         "why": ("the law's density field is 1/(b - a), and a fresh "
+                 "interpreter re-derives 1/4 from the declared ends alone "
+                 "(record uniform-density-1-5)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        {"result": "the Kraft sum of the code 0, 01, 011 (7/8)",
+         "class": "derived",
+         "why": ("the decider reads 7/8 as an exact Fraction, and a fresh "
+                 "interpreter re-derives it from the declared words and "
+                 "alphabet size alone (record ud-kraft-0-01-011)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        #  The rate posterior law of 15 December 2026, added here only after
+        #  the rule re-derived its value in a fresh interpreter (Phase 288).
+        {"result": "the rate posterior's normalising constant after 3 flips "
+                   "in 20 bits (23940)",
+         "class": "derived",
+         "why": ("the Beta(k + 1, n - k + 1) law gives "
+                 "(n + 1)!/(k!*(n - k)!), and a fresh interpreter re-derives "
+                 "23940 from the declared counts alone (record "
+                 "rate-posterior-3-20)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        #  Two already-measured results of the 15 December 2026 build, each
+        #  added here only after the rule re-derived its value in a fresh
+        #  interpreter (Phase 295).
+        {"result": "the gradient-descent multiplier at eta = 2/5 and a = 3 "
+                   "(-1/5)",
+         "class": "derived",
+         "why": ("the template's multiplier law gives 1 - eta*a, and a fresh "
+                 "interpreter re-derives -1/5 and |−1/5| < 1 from the "
+                 "declared eta and a alone (record gd-multiplier-2-5-3)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        {"result": "the squared Griess distance of energy from torque (3/8)",
+         "class": "derived",
+         "why": ("the layer-escalation instrument reports 3/8 with the "
+                 "substrate layer first and dimension, tensor_rank and "
+                 "nominal_kind carrying the difference; a fresh interpreter "
+                 "re-derives (1 + 1 + 1)/8 = 3/8 from the declared coordinate "
+                 "differences and scale alone (record "
+                 "layer-energy-torque-3-8)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
     )
 
 

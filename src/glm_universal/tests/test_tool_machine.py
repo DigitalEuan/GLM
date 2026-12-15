@@ -20,6 +20,15 @@ These tests pin:
 * the **switch off** carries the tool step;
 * the **stored measurement** (the original module's record).
 
+*Last altered 13 December 2026 (Phase 232: the review -- an enclosure written
+once per program, two shells walked once, and one site that checks a root).*
+
+*Last altered 13 December 2026 (Phase 231: the golden ratio enclosed by the
+machine, and the questions about it worked out rather than carried).*
+
+*Last altered 13 December 2026 (Phase 230: the second Leech shell counted by
+the machine, its rule read back at every weight, and the plan that admits it).*
+
 *Last altered 31 October 2026: the stored measurement may be the
 reconstruction's re-take (F1' not measured) as well as the original record.*
 """
@@ -130,6 +139,106 @@ def test_a_wrong_square_root_witness_stops_the_run():
         moved = pl.check_chain(chain, say=False, read=True, files=_FILES)
     assert honest["admitted"] and honest["computed"] == [1]
     assert moved["exit"] == 2 and not moved["admitted"]
+
+
+def test_the_second_leech_shell_from_the_same_census():
+    """Phase 230: the machine counts the lattice's second shell (the tool's
+    norm 24, its 16,773,120 vectors) from the same Golay census, by the rule
+    worked out from the definition and read back at every weight the code
+    has."""
+    lines = ["CALL :GOLAY",
+             "IF %YNALL% NEQ 4096 EXIT /B 2",
+             "IF %YN8% NEQ 759 EXIT /B 2",
+             "IF %YN12% NEQ 2576 EXIT /B 2",
+             "SET /A K=4096*YN8+2048*YN12+2048*YNALL",
+             "EXIT /B 0"] + list(tm.golay_census_lines(twelve=True))
+    run = bm.run_program(bm.parse_program(lines), None, {}, (),
+                         budget=1_000_000, inert=False, jump=False)
+    assert run.status == "halted" and run.exit_code == 0
+    assert (run.env["YN8"], run.env["YN12"], run.env["YNALL"]) == \
+        ("759", "2576", "4096")
+    assert run.env["K"] == "16773120"
+
+
+def test_the_second_shells_rule_reads_back_at_every_weight():
+    """The rule the machine writes (4096 per octad, 2048 per dodecad, 2048 per
+    codeword) is the definition's count at every weight the code has: the
+    five weights are the whole census, so the reading is complete."""
+    from glm_universal.reasoning import leech_shells as ls
+    census = ls.weight_census()
+    assert sorted(census) == [0, 8, 12, 16, 24]
+    for w in census:
+        even = 4096 if w == 8 else 2048 if w == 12 else 0
+        assert even == ls.pattern_count(0, w, 3), w
+        assert 2048 == ls.pattern_count(1, w, 3), w
+    total = sum(a * ((4096 if w == 8 else 2048 if w == 12 else 0) + 2048)
+                for w, a in census.items())
+    assert total == ls.shell_count(3, census) == 16773120
+
+
+def test_the_machine_takes_the_second_shell_in_a_plan():
+    """The step is the machine's, not carried: the chain halts, admits the
+    claim, and a claim one below is refused."""
+    rec = ("tool", "tool llvq", "entry", "shell_counts", "24")
+    chain = tms.held_out_chain("the second Leech shell", rec,
+                               Fraction(16773120))
+    c = pl.check_chain(chain, say=False, read=True, files=_FILES)
+    assert c["carried"] == [] and c["computed"] == [1]
+    assert c["status"] == "halted" and c["admitted"]
+    assert 0 < c["machine_steps"] <= pl.BUDGET
+    lie = pl.lie_chain(chain, 1, Fraction(16773119))
+    d = pl.check_chain(lie, say=False, read=True, files=_FILES)
+    assert not d["admitted"]
+
+
+def test_two_shells_are_one_walk_of_the_census():
+    """A program that asks two Leech shells walks the 4,096 codewords once, so
+    its run fits the stage budget that two walks would not (Phase 232)."""
+    from glm_universal.reasoning.stepwise_script import Chain, Step
+    steps = (
+        Step(1, "planned", (), Fraction(196560), "the kissing number",
+             {"computation": "tool llvq", "question": "q",
+              "recompute": ["tool", "tool llvq", "entry", "shell_counts",
+                             "16"]}),
+        Step(2, "planned", (), Fraction(16773120), "the second shell",
+             {"computation": "tool llvq", "question": "q",
+              "recompute": ["tool", "tool llvq", "entry", "shell_counts",
+                             "24"]}))
+    c = pl.check_chain(Chain("the two shells", steps, "held-out"), say=False,
+                       read=True, files=_FILES)
+    assert c["computed"] == [1, 2] and c["admitted"]
+    assert c["machine_steps"] < pl.BUDGET
+
+
+def test_the_golden_ratio_enclosed_by_the_machine():
+    """Phase 231: phi, from its definition (1+sqrt(5))/2, by a checked integer
+    root of five. Every term the machine certifies is 1, as phi's are, and a
+    moved root stops the run."""
+    rec = ("tool", "tool continued fraction golden ratio terms 6", "index",
+           "terms", "5")
+    chain = tms.held_out_chain("term 6 of the golden ratio", rec, Fraction(1))
+    with tms.switches(True):
+        c = pl.check_chain(chain, say=False, read=True, files=_FILES)
+    assert c["carried"] == [] and c["computed"] == [1] and c["admitted"]
+    with tms.switches(True, root=tms._moved_root):
+        d = pl.check_chain(chain, say=False, read=True, files=_FILES)
+    assert d["exit"] == 2 and not d["admitted"]
+
+
+def test_a_golden_ratio_question_is_worked_out_not_carried():
+    """The questions the planner answers about the golden ratio: every planned
+    step computed, none carried, and the value does not move."""
+    from glm_universal.runtime import stepwise as sw
+    from glm_universal.runtime.session import GeometricSession
+    cases = (("the first convergent of the golden ratio whose denominator is "
+              "above 1000", Fraction(2584, 1597)),
+             ("the second convergent of the golden ratio plus 1",
+              Fraction(3)))
+    for q, want in cases:
+        a = sw.answer(GeometricSession(), q)
+        assert a.answered and a.value == str(want), q
+        c = pl.check_chain(a.chain, say=False, read=True)
+        assert c["carried"] == [] and c["admitted"], q
 
 
 def test_the_switch_off_carries_the_tool_step():

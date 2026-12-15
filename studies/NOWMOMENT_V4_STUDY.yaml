@@ -4,13 +4,14 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 10 December 2026 (study_manifest --sync).
+# Last altered 13 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: 'The count of the item''s rows that its own rule could produce: **1 of 6**, against the
   6 of 6 the item reports. Two counts, no float (D7).'
 directives:
 - D7
+- D13
 - D22
 evidence: []
 faculty: unknown
@@ -20,6 +21,7 @@ file_refs:
   - substrate/construction_ladder.py
   lean:
   - AxiomAuditAll
+  - ConnectedMachine
   lean_held: []
   lean_missing: []
   missing: []
@@ -31,7 +33,7 @@ follow_ups: []
 hand_fields: []
 id: NOWMOMENT_V4_STUDY
 junctions: []
-last_altered: 10 December 2026
+last_altered: 13 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -44,8 +46,18 @@ marks:
   - I2
   - I3
   - I4
-  met: []
-  missed: []
+  - N1
+  - N2
+  - N3
+  - N4
+  - N5
+  met:
+  - N1
+  - N2
+  - N5
+  missed:
+  - N3
+  - N4
 perturbations: []
 phase: 0
 predecessors: []
@@ -77,6 +89,8 @@ sections:
   heading: 7. Files
 - anchor: 8-the-measurement
   heading: 8. The measurement
+- anchor: 9-the-line-that-reaches-it-13-december-2026
+  heading: 9. The line that reaches it (13 December 2026)
 status: closed
 successors: []
 superseded_by: ''

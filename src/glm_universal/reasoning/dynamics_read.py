@@ -3,10 +3,11 @@
 The query kind ``dynamics`` (``runtime/parser.py``) reads a question such as
 ``is the gradient descent with eta = 2.5 and a = 1 convergent, divergent or
 marginal?``, carries its numbers through as the decimal strings they were
-written as, and hands them here.  This module builds the case in the supplied
-battery's own record shape (:func:`glm_universal.reasoning.exact_arithmetic.case`),
-runs the exact engine on it, and returns the decision the four predicates of
-that engine give.
+written as, and hands them here.  This module keeps the query kind's wording
+and its refusal for a domain outside the four; the inputs, the engine record
+and the decision itself are the reusable templates of
+:mod:`glm_universal.reasoning.dynamics_templates` (D21), so the kind and the
+templates cannot answer the same question twice.
 
 Nothing is looked up by case name.  ``eta = 2.5`` is a case the battery does
 not hold, and it is answered all the same: the engine steps any parameters the
@@ -25,23 +26,27 @@ supplied exact-arithmetic study, so its baseline was 0 of 9.  The predicates
 are the engine's -- ``regime``, ``certificate``, ``conserved``, ``absorbing``
 -- and the numbers are ``Fraction``s read from decimal strings, so no float
 enters a decision, D7).*
+
+*Last altered 15 December 2026 (Phase 294, ``BUILD_ORDER.md`` #4: the
+decisions are read from :mod:`glm_universal.reasoning.dynamics_templates` --
+one definition per domain, with the query kind keeping only the four-domain
+boundary and the battery rows the report re-reads).*
 """
 from __future__ import annotations
 
 from typing import Dict, Mapping, Tuple
 
+from glm_universal.reasoning import dynamics_templates as DT
 from glm_universal.reasoning import exact_arithmetic as XA
 
 __all__ = ["NEEDS", "DECLARED", "OFF_BATTERY", "read", "report"]
 
-#: The parameters each domain's question must give.  A domain whose question
-#: needs none is listed with an empty tuple rather than left out: the list is
-#: the whole boundary, and its keys are the four domains the kind answers.
+#: The parameters each decided template's question must give.  A domain whose
+#: question needs none is listed with an empty tuple rather than left out: the
+#: list is the whole boundary, and its keys are the four domains the kind
+#: answers.
 NEEDS: Mapping[str, tuple] = {
-    "gd": ("eta", "a"),
-    "logistic": ("r", "x0"),
-    "diff": (),
-    "repl": ("matrix", "x0"),
+    name: t.needs for name, t in DT.TEMPLATES.items() if t.decides
 }
 
 
@@ -66,26 +71,6 @@ OFF_BATTERY: Tuple[Tuple[str, Mapping[str, str]], ...] = (
 )
 
 
-def _inputs(domain: str, given: Mapping[str, object]) -> Dict[str, object]:
-    """The case's inputs: what the question gave, and the battery's diffusion."""
-    missing = [name for name in NEEDS[domain] if not str(given.get(name, "")).strip()]
-    if missing:
-        raise ValueError(
-            f"a {domain} decision needs {', '.join(NEEDS[domain])}; this "
-            f"question gives none of {', '.join(missing)}")
-    out = {name: str(given[name]).strip()
-           for name in NEEDS[domain] if name in given}
-    if domain == "diff":
-        #  The conservation claim is the correction's own, and the battery's
-        #  diffusion case is the witness the engine steps: a question about
-        #  "the diffused field" names no parameters, and inventing some would
-        #  be answering a question nobody asked.
-        out = dict(XA.named("diff_P-nominal")["inputs"])
-    if domain == "gd" and "c" not in out:
-        out["c"] = "0"
-    return out
-
-
 def read(domain: str, **given: object) -> Dict[str, object]:
     """The decision a question of ``domain`` asks, answered exactly.
 
@@ -99,64 +84,7 @@ def read(domain: str, **given: object) -> Dict[str, object]:
         raise ValueError(
             f"{domain!r} is not a domain of this kind; the four are "
             f"{', '.join(NEEDS)}")
-    record = XA.case(domain, **_inputs(domain, given))
-    if domain == "gd":
-        prm = XA.params(record)
-        multiplier = 1 - prm["eta"] * prm["a"]
-        verdict = XA.regime(multiplier)
-        return {
-            "domain": domain, "record": record, "window": None,
-            "answer": verdict,
-            "certificate": (
-                f"1 - eta*a = {multiplier} exactly, with |1 - eta*a| "
-                f"compared with 1; the multiplier law x_t = (1 - eta*a)^t x_0 "
-                f"holds for every t in the window, so the threshold is "
-                f"decided by the sign of a rational and not by the orbit"),
-        }
-    taken = XA.window(record)
-    prm = XA.params(record)
-    if domain == "logistic":
-        cert = XA.certificate(taken)
-        rising = bool(cert["rising"])
-        answer = (
-            f"yes: the denominator bits rise at every step to step "
-            f"{cert['stop']} ({cert['first']} -> {cert['last']}), where the "
-            f"cap ends the branch"
-            if rising else
-            f"no: the denominator bits hold at {cert['first']} for every step "
-            f"to step {cert['stop']}, so there is no growth to certify")
-        return {"domain": domain, "record": record, "window": taken,
-                "answer": answer,
-                "certificate": (
-                    f"a denominator-growth certificate is the strict rise of "
-                    f"the bits at every step inside the cap; this orbit's bits "
-                    f"were read at each of the {cert['stop']} steps taken")}
-    if domain == "diff":
-        kept, mass = XA.conserved(taken)
-        answer = (
-            f"yes: one and the same mass {mass} at every step to step "
-            f"{taken['stop']}"
-            if kept else
-            f"no: the mass moves away from {mass} inside the window")
-        return {"domain": domain, "record": record, "window": taken,
-                "answer": answer,
-                "certificate": (
-                    f"the telescoping correction adds h[i] - h[i+1] to the "
-                    f"field at every step, and the sum of those terms is zero "
-                    f"identically; the mass was summed exactly at each of the "
-                    f"{taken['stop']} steps taken and never moved")}
-    step = XA.absorbing(taken, prm)
-    answer = (
-        f"yes: the share leaves 0 < x < 1 at step {step}"
-        if step is not None else
-        f"no: 0 < x < 1 with both fitnesses positive at every step to step "
-        f"{taken['stop']}, so no absorbing state is reached inside the window")
-    return {"domain": domain, "record": record, "window": taken,
-            "answer": answer,
-            "certificate": (
-                f"the replicator's odds law keeps the share inside (0, 1) "
-                f"only while both fitnesses are positive; both were read "
-                f"exactly at each of the {taken['stop']} steps taken")}
+    return DT.TEMPLATES[domain].decide(**given)
 
 
 def report() -> Dict[str, object]:

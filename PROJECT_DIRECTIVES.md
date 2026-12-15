@@ -13,6 +13,44 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+## The directive — read this before starting a round
+
+**Build the geometric language machine, and measure it by what it can do.**
+The work is the machine: what it can do, and how much material it can do it
+on. Two questions, in this order:
+
+1. **Capability.** Does the machine now *derive*, *address* or *refuse*
+   something it could not before (D15,
+   [`CAPABILITY_ASSESSMENT.md`](CAPABILITY_ASSESSMENT.md))? The three are
+   defined in *The target* below, and a round assigns each result to one.
+2. **Scope.** Does it reach material it did not reach before — another kind
+   of question, text, number, program or layer — while it still holds what it
+   held? A gain that costs an old answer is not a gain, and a gain that holds
+   only on the material already read is not scope.
+
+A round that moves neither cleans up, and its record says so in those words.
+
+**Exact, or declared and flagged.** Every path that feeds a result is exact:
+integers, `Fraction`, `F_2` arithmetic, and the certified rational enclosures
+of the real numbers (D7, D18). No float-like operation runs on such a path:
+no `float`, no `decimal`, no real-valued `math` call, no rounded logarithm,
+and no tolerance standing in for an equality. Where a study cannot be run
+without one, three things happen and all three are required: the site is
+declared in the D9 inventory; the experiment runs anyway (D11); and the flag
+travels with the result — the answer says which step used the operation, and
+what that step would have cost without it. *Safe* has one meaning here: the
+flagged site changes no result the machine reports, and a test beside it says
+so. *Safe* never means that it usually agrees.
+
+**The repository is the machine's structure.** This tree is not a diary of
+how the machine was built. It is the machine (`src/`), the knowledge it holds
+(`studies/`), what came in through the intake (`source_material/`), the record
+of what is closed (`archive/`) and the documents that describe the machine now
+(the root) — five faces, one place each
+([`GLM_REPOSITORY_MAP.md`](GLM_REPOSITORY_MAP.md)). A new file has a face
+before it has a name, and `python3 -m glm_universal.tools layout` names any
+top-level entry that has none.
+
 ## Positioning — read this before starting a round
 
 *This is the only place the positioning is stated. Every other document points
@@ -82,10 +120,11 @@ measurement rather than an excuse:
 
 ## The target — what a round is for
 
-The standing target is **reasoning improvement**, and it is deliberately
-narrow: a round moves the target when it makes the system *derive*, *address*
-or *refuse* better than it did, measured under a perturbation declared before
-the measurement.
+The standing target has two halves, and *The directive* above names them: the
+machine's **capability** — does it make the system *derive*, *address* or
+*refuse* better than it did? — and its **scope** — does it do that on more
+material? Both are measured under a perturbation declared before the
+measurement.
 
 * **Derive** — produce an answer no register holds. This is the scarce one.
 * **Address** — recover an answer from the geometry when the query is not the
@@ -93,6 +132,11 @@ the measurement.
   reasoning without the qualifier would be overclaiming.
 * **Refuse** — withhold an answer that would have been wrong, at a counted
   cost in answers given up.
+* **Scope** — reach material the machine did not reach: a new kind of
+  question, input, unit, program or layer, with every old answer held. Scope
+  multiplies the three rather than joining them: the same answer over more
+  material is worth more, and an answer lost while the material grew is a
+  cost the round reports. D15 still assigns each result to one of the three.
 
 [`studies/BLOCKERS_STUDY.md`](studies/BLOCKERS_STUDY.md) §1 separates the three
 mechanically — table lookup, geometric addressing, derivation — and assigns
@@ -134,7 +178,7 @@ it. It is on the close checklist of [`ITERATE.md`](ITERATE.md) §4.1.
 
 **Standing rules for anyone — person or machine — working on this repository.**
 
-These are not style preferences. There are <!--figure:directive-count-->22<!--/figure-->
+These are not style preferences. There are <!--figure:directive-count-->24<!--/figure-->
 of them, and each one exists because ignoring it has cost
 this project time or fidelity; each one names the **instrument** that
 enforces it, so that a directive can be checked rather than remembered.
@@ -166,6 +210,8 @@ if this file and the module disagree.
 | D19 | Reversibility is declared: every operation is tagged bijective/has_inverse/forward_only/declared_lossy, and inverses ship with their operations. | `glm_universal.reasoning.reversibility`, `tests/test_directives_new.py` |
 | D20 | Generate-don't-store: a stored file may be read at runtime only if a regenerator for it is registered, and the regenerator's output matches the stored digest. | `glm_universal.reasoning.generate_not_store`, `tests/test_directives_new.py` |
 | D21 | Every fundamental constant, shared path and pinned value is defined once, in `glm_universal.constants`, and imported from there. | `glm_universal.constants`, `tests/test_constants.py` |
+| D23 | An item is read folder by folder: a round names the most developed system in one folder, runs it here, and makes it work with the GLM or sets it aside with evidence; the item's study carries a register of every folder and its verdict. | `tests/test_item_depth.py` |
+| D24 | Build toward the derive faculty: one stated aim scores every round by whether it moved derivation, reach, or neither, and says so. | `glm_universal.reasoning.derive_dashboard`, `glm_universal.reasoning.derive_rule`, `glm_universal.reasoning.derive_tasks`, `glm_universal.reasoning.derive_facade`, `tests/test_derive_dashboard.py`, `tests/test_derive_rule.py`, `tests/test_derive_tasks.py`, `tests/test_derive_facade.py`, `studies/GLM_PATCH_REVIEW.md` |
 | D22 | New material enters through `source_material/ToDo/` and is absorbed only through the intake gates: a study pair in step, tests passing against the current code, Lean written, Lean verified by the owner's passing build record (the named files and everything they import), a measured gain accepted against the study's declared criterion; code waits in the item's `staged/` until then, or, by the owner's decision, is installed marked provisional; the item is filed in `source_material/done/`. | `glm_universal.intake`, `tests/test_intake.py`, `source_material/README.md` |
 
 ---
@@ -178,29 +224,36 @@ it; nothing below replaces reading that once.
 1. **Orient.** This section and the target above; [`STATUS.md`](STATUS.md) §1
    for where the work stands and §2 for the To-Do list, sharpest first;
    [`DIGEST.md`](DIGEST.md) to find the two or three studies that bear on the
-   one you take. Confirm the tree is where the last round left it with
-   `corpus --check` and `signoff --verify`.
+   one you take. `tools brief` reads all of it in one command. The standing
+   checks are held (the owner's decision, 12 December 2026), so the tree is
+   not confirmed with `corpus --check` and `signoff --verify`; `brief` prints
+   the hold where it used to print the gate.
 2. **Take a To-Do line from `STATUS.md` §2, or say in the record why not.** A round aimed
    at nothing on that list is a round that will be hard to judge against the
    target.
 3. **Declare before you measure.** The ladder, the controls, the pass mark and
    the perturbation are written down *before* the measurement, not after
    (D13). A result that was not declared in advance is evidence, not a finding.
-4. **Work against the cheapest gate that could fail** (D16), and make the edits
-   in one batch before running it rather than gate-checking between them.
+4. **Check the change, not the tree** (D16). Make the edits in one batch,
+   then run the test file you touched. While the hold stands no gate runs;
+   a round that needs one asks the owner first (AGENTS.md §0).
 5. **Record it where it belongs** (D1, D15): the finding and its controls in a
    `studies/*_STUDY.md`; what the system *is* now in [`SYSTEM.md`](SYSTEM.md);
    what is open in the To-Do list of [`STATUS.md`](STATUS.md); the round itself as a phase in
    [`MASTER_PLAN.md`](MASTER_PLAN.md); anything proved rather than measured in
    `src/lean/RequestProject/GLM/`, the one copy of the Lean
    development. Name which faculty moved, or that none did.
-6. **Close** with `corpus --refresh`, then `corpus --check`, then
-   `signoff --close`, in that order, and commit. `--close` asks the release
-   question but pays only for what moved; a from-scratch `--release` is for
-   a change to the sign-off rule itself.
+6. **Close** by dating every file the round created or altered (D17) and
+   committing. While the hold stands the close runs no `corpus --refresh`, no
+   `corpus --check` and no `signoff --close`: they print `held:` and stop, the
+   round record names them as deferred, and the tree is not claimed current.
+   When the owner releases them, the close is the three commands in that
+   order; `--close` asks the release question but pays only for what moved,
+   and a from-scratch `--release` is for a change to the sign-off rule itself.
 
 **What a round is judged on**, again, because it is the only thing that
-matters: did the system *derive*, *address* or *refuse* better than it did?
+matters: did the system *derive*, *address* or *refuse* better than it did,
+on the material it held or on more?
 Everything else — a faster gate, a tidier document, a cache that stops going
 stale — is maintenance, and maintenance is worth doing precisely because it
 buys the time the next round spends on the target. It is never reported as
@@ -470,6 +523,15 @@ run after code or Lean, and `signoff --close` once, at the close of the round
 Never re-run a unit whose closure has not moved, and never skip one whose
 closure has.
 
+**Held since 12 December 2026, by the owner's decision.** The three gates cost
+the round and did not move the work, so they are halted: `corpus --check`,
+`--refresh`, `--write`, `--remeasure`, the cache census, the pinned takes and
+the sign-off commands that run a unit all print `held:` and stop with exit 3
+until `corpus --unlock` is run on the owner's words. A round checks the file it
+touched and asks before it runs a gate ([`AGENTS.md`](AGENTS.md) §0,
+[`ITERATE.md`](ITERATE.md) §0.7). The rule above is what the gates are for, and
+it returns with them.
+
 **Checked by** `glm_universal.signoff`, `glm_universal.corpus.cost`, `ITERATE.md`. The argument this rule was written with —
 what it cost to learn, and the examples current at the time — is `D16`
 in [`archive/PROJECT_DIRECTIVES_RATIONALE_ARCHIVE.md`](archive/PROJECT_DIRECTIVES_RATIONALE_ARCHIVE.md).
@@ -633,8 +695,170 @@ overwrite a different file in the package, or the provisional register and
 the ledger disagree (a provisional part in `done/`, a register entry with no
 provisional part, a provisional module missing from the package).
 
+*Last altered 13 December 2026 (Phase 233: *The directive* stated above
+Positioning — capability and scope, exact arithmetic with declared and flagged
+sites, and the repository as five faces; *The target* extended with scope).*
+
+*Last altered 12 December 2026 (the owner's hold: D16 and the round's steps 1,
+4 and 6 say the standing checks are halted until the owner releases them).*
+
 *Last altered 31 October 2026: Lean written / Lean verified split, the build
 record gate, staged code; the synchronised manifest, current test results and
 the acceptance decision; the provisional install by the owner's decision.*
+
+## D23 — An item is read to its depth, not at its top level
+
+**The rule.** A supplied item is read folder by folder, one folder at a time.
+For each folder the round names what it holds, takes the most developed system
+in it, runs that system here, and then either makes it work with the GLM or
+sets it aside with the evidence that says why. A folder is never dismissed
+from its name, its README, or its top-level files.
+
+**Why the rule exists.** Two rounds read the top-level files of
+`spatial_arithmetic_study` and called the item measured. The unit held a
+working calculator, found in its third round (§12), and a closed-form theorem
+with a 124,251-case census, found in its fourth (§14). Both sat in folders an
+earlier round had named and passed over. Each missed folder costs a later
+round, and the later round pays for the first one's shortcut.
+
+**How it is held.** The item's study carries a register, in a section headed
+*The folders, one at a time*: one row per folder, what it holds, and its
+verdict -- `taken`, `named` (the study mentions it and does not read it),
+`unread` (the study does not mention it), `no code` (documents, data, figures),
+`not taken yet`, or `moved out` with where it went. `tests/test_item_depth.py`
+and `tools item-depth` read the folder list from the disk for every item with
+folders, and fail when a folder has no row, when a name the item no longer
+holds does not say that it moved, or when an item at `measured` or later
+carries an `unread` folder. Before that stage an `unread` folder is allowed and
+counted, so the open work is a number and not a feeling.
+
+**What a verdict must carry.** `not taken yet` names the round that will take
+it and what the folder holds; `no code` names what was read instead; `moved
+out` names the owner's instruction and the new path. "Out of scope" alone is
+not a verdict.
+
+**Checked by** `tests/test_item_depth.py` and
+`studies/SPATIAL_ARITHMETIC_STUDY.md` §13. The owner's instruction, 13
+December 2026: an item is investigated properly, not looked at and pushed to
+one side.
+
+*Last altered 13 December 2026 (D23: an item is read folder by folder).*
+
+## D24 — Build toward the derive faculty
+
+**The rule.** Every round is directed by one aim: grow `derive`, widen `reach`,
+never `confident-wrong`. The aim, its two headline metrics, its guardrails and
+its definition of done are stated once, in [`AIM.md`](AIM.md). The instrument
+that prints where the machine stands is
+`PYTHONPATH=src python3 -m glm_universal.reasoning.derive_dashboard`. A round
+reads the aim before it starts and the instrument before it closes.
+
+1. **Score the round by what it moved.** Assign every measured result to
+   `derive`, `addressed` or `table` by its mechanism -- the ledger of
+   :mod:`glm_universal.reasoning.blockers` -- and record whether the round moved
+   the derived count, the language reach, or neither. A round that moves
+   neither is a **cleanup round**, and says so in those words.
+2. **Order work by leverage.** A cheap derivation that composes facts the tree
+   already holds outranks a large new register. The route is
+   [`BUILD_ORDER.md`](BUILD_ORDER.md), read by leverage and not by size.
+3. **Widen reach without untyped guesses.** Coverage counts only where the
+   answer rests on a typed plan the solver licenses. A parser that answers more
+   by guessing is a regression, not an improvement.
+4. **Keep the guardrails.** `confident-wrong` stays at zero; exactness holds
+   (D7); constants live in `constants.py` (D21); new material enters through the
+   intake (D22).
+5. **Make it visible.** The round's record carries the instrument's figures.
+
+**A derive is counted by its check, not by a census.** The rule is implemented,
+not stated: :mod:`glm_universal.reasoning.derive_rule` holds each record with its
+claim, its exact value, what produced it and a short re-derivation script, and
+that script runs in a **fresh interpreter**, in a temporary directory, with no
+``PYTHONPATH`` and so no import of this package. A record counts as ``derived``
+only when the re-derivation matches to the last digit. A record that disagrees,
+whose script fails, or that carries no script is ``refused``, with the reason
+named. `tools brief` prints that count on every run. The instrument prints the
+round ledger beside a census of the derivation engines the tree already holds,
+because that census is larger than the count. The two numbers are printed side
+by side and are never subtracted one from the other: the count rises only when a
+fresh interpreter re-derives a result and every claim matches, as
+[`AIM.md`](AIM.md) guardrail 3 states. Making the ledger equal a census of
+"engine present" would make two numbers agree by construction and stop the
+ledger measuring anything.
+
+**The planner's thirty tasks are held the same way.**
+:mod:`glm_universal.reasoning.derive_tasks` makes one record for each of the
+thirty tasks `reasoning.derivation_tasks` declared on 9 December 2026, so the
+planner's own marks are not the check on the planner. A solvable task claims a
+value -- the planner's own answer, and the record refuses to build when that is
+not the task's answer key -- and a fresh interpreter re-derives it from the
+task's premises. A control claims a refusal: that one named precondition fails
+first. The rule gives three verdicts -- ``derived`` counts, ``held`` is a
+refusal the rule could check, ``refused`` is a record it would not accept --
+and only the first enters the ledger. The count on 14 December 2026 was six of
+thirty as values and twenty-four of twenty-four refusals held, no record
+refused; `tests/test_derive_tasks.py` holds it, and the dashboard prints it
+beside the census.
+
+**One front door, and one count.** :mod:`glm_universal.reasoning.derive_facade`
+puts one question to four routes in the order `BUILD_ORDER.md` #1 names --
+`semantic_plan`, `stepwise`, `derivation_planner`, `toolbox` -- and names the
+route that answered. The facade counts nothing of its own: each question is
+paired with the record `derive_tasks` holds for it and checked by the rule, so
+its status **is** the rule's verdict, and one derivation appears once (D21).
+Two cases are stricter than the rule, never looser: a route that answers a
+different exact value than the re-derivation is a **conflict** and is never a
+derive, and an answer with no declared record is **unfolded** and is never a
+derive. The count on 14 December 2026 was six values, twenty-four refusals
+held, no record refused, no conflict and no unfolded answer over the thirty
+questions; `tests/test_derive_facade.py` holds it.
+
+**Why the rule exists.** The tree holds 251 studies and 23 earlier directives,
+and before this one no single sentence said what a round is for. Work could tidy
+up without moving the one faculty that matters, and no instrument said whether it
+had. The aim is one sentence, and this directive is the loop that serves it.
+
+**How it is held.** `tests/test_derive_dashboard.py` holds the instrument's
+figures -- the three ledger classes, the exact share, the five census engines,
+the probe read the way `blockers` counts it, and the report's own text. A figure
+that moves is a change in the machine, so the test names each one.
+
+**Reach is read on the question path.** The probe has thirty-four questions
+since 15 December 2026: the original twenty, seven law questions and seven
+school-operation questions (like terms, rational quadratic roots, a derivative,
+a definite integral, a sine limit, a projectile's height and a photon's
+energy), with the pass mark declared before the widened run at 17 of 34 with at
+most 1 wrong. The cached figure is the grammar's alone
+(`GeometricSession.ask`): 2 correct, 1 wrong, 31 refused, and 31 of 34
+paraphrases keeping the verdict. The same thirty-four questions through the
+router (`runtime.router.ask_routed`, whose last surface is the typed planner)
+score 33 correct, 0 wrong and 1 refusal, and keep the verdict on all 34, taken
+live by `derive_dashboard.reach_on_the_question_path` and printed beside the
+grammar's figure with the path named (15 December 2026). The seven law
+questions are read by the frames surface through the seven planner laws; the
+first twenty and the seven school questions go through the typed planner and
+the grammar, as before. The gate is read on the question path; the grammar's
+figure stays in the record beside it.
+
+*Last altered 15 December 2026 (D24: the probe is widened to thirty-four
+questions -- seven school-operation questions added with the pass mark declared
+at 17 of 34 before the widened run).*
+
+*Last altered 15 December 2026 (D24: the probe is widened to twenty-six
+questions and the pass mark is declared before the widened run).*
+
+*Last altered 14 December 2026 (D24: reach is printed twice, because the figure
+the aim quoted was the grammar's, not the path a question takes).*
+
+*Last altered 14 December 2026 (D24: the derive front door is placed, and the
+facade's status is the rule's own verdict -- a conflict or an unfolded answer is
+never a derive).*
+
+*Last altered 14 December 2026 (D24: the planner's thirty tasks are held by the
+same rule, one record apiece, and only a re-derived value counts).*
+
+*Last altered 14 December 2026 (D24: one aim, one instrument, and a round scored
+by what it moved; placed from `source_material/ToDo/glm_patch` by the review in
+`studies/GLM_PATCH_REVIEW.md`, which also corrects the patch's directive number,
+its float and its paraphrase sentence).*
 
 ---

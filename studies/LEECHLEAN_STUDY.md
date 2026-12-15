@@ -125,3 +125,24 @@ TO WRITE.
 ## 8. The measurement
 
 Not yet taken.
+
+## The folders, one at a time
+
+
+The register D23 asks for: one row per folder of the supplied item,
+what it holds, and its verdict. `named` means the study names the
+folder and does not read it; `unread` means the study does not name
+it at all. Neither is a reading, and the census counts both.
+
+
+| folder | what it holds | verdict |
+|---|---|---|
+| `2_LEECHLEAN_STUDY/` | 25 files: 7 Python, 6 Lean, 3 markdown, 2 logs | named |
+| `3_leech_bridge/` | 17 files: 14 Python, 3 JSON | named |
+| `data/` | 17 files: 15 JSON and one `.npz` | no code |
+| `demo/` | 10 files: 4 Python, 4 text, 2 Lean | named |
+| `docs/` | 4 Word documents | no code |
+| `figures/` | 18 PNG figures | no code |
+| `leechlean/` | 14 Python files, the engine | named |
+
+*Last altered 13 December 2026 (D23: the folder register -- every folder of the supplied item, with what it holds and its verdict).*

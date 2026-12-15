@@ -21,29 +21,190 @@ because a mixed column cannot be compared even when every entry is known.
 No float is built anywhere: premises are read as :class:`fractions.Fraction`,
 the arithmetic is Fraction arithmetic, and the answer is rendered by
 :func:`exact_forms.decimal` or as a fraction (D7, D21).
+
+*Last altered 15 December 2026 (Phase 294, `BUILD_ORDER.md` #4: an
+answered squared-distance plan carries its Lean certificate record from
+:mod:`reasoning.derivation_certificates` on `"certificate"`, so the geometry
+law and its `Derivation/Geometry.lean` statement stay bound to one name).*
+
+*Last altered 15 December 2026 (Phase 293, `BUILD_ORDER.md` #4: the
+``prove information inequality: GIVENS |- CLAIM`` program of
+``runtime/derivation_two_frames`` is a law here too --
+:func:`ask_information_inequality` reads the frame's own phrasing and runs
+:func:`plan_task`, and :func:`_information_inequality` reads
+:func:`reasoning.info_inequality.parse_problem` and ``decide``, so the frame
+keeps no reader of its own).*
+
+*Last altered 15 December 2026 (Phase 289, `BUILD_ORDER.md` #4: the ``derive
+rate distortion function for SOURCE source with hamming distortion`` program
+of ``runtime/derivation_two_frames`` is a law here too -- :func:`ask_rate_distortion`
+reads the frame's own phrasing and runs :func:`plan_task`, and
+:func:`_rate_distortion` reads the program's own
+:func:`reasoning.coding_theory.hamming_rate_distortion`, so the frame keeps no
+reader of its own).*
+
+*Last altered 15 December 2026 (Phase 287, `BUILD_ORDER.md` #4: the ``derive
+rate posterior for k = K errors in n = N bits [on the machine's grid]`` program
+of ``runtime/derivation_two_frames`` is a law here too -- :func:`ask_rate_posterior`
+reads the frame's own phrasing and runs :func:`plan_task`, and
+:func:`_rate_posterior` reads the program's own
+:func:`reasoning.coding_theory.rate_posterior`, so the frame keeps no reader of
+its own).*
+
+*Last altered 14 December 2026 (Phase 284, `BUILD_ORDER.md` #4: the
+``derive decimation-in-frequency fft for N = ...`` program of
+``runtime/derivation_two_frames`` is a law here too -- :func:`ask_fft` reads the
+frame's own phrasing and runs :func:`plan_task`, so the frame keeps no reader of
+its own).*
+
+*Last altered 14 December 2026 (Phase 283, `BUILD_ORDER.md` #4: the
+``derive transmission coefficient for V(x) = ...`` program of
+``runtime/derivation_two_frames`` is a law here too --
+:func:`ask_transmission` reads the frame's own phrasing and runs
+:func:`plan_task`, so the frame keeps no reader of its own).*
+
+*Last altered 14 December 2026 (Phase 282, `BUILD_ORDER.md` #4: the
+``solve eigenvalue problem for Y(X): ...`` program of
+``runtime/derivation_two_frames`` is a law here too --
+:func:`ask_eigenvalue_problem` reads the frame's own phrasing and runs
+:func:`plan_task`, so the frame keeps no reader of its own).*
+
+*Last altered 14 December 2026 (Phase 281, `BUILD_ORDER.md` #4: the
+``derive maximum entropy density on SUPPORT [with CONSTRAINTS]`` program of
+``runtime/derivation_two_frames`` is a law here too --
+:func:`ask_maximum_entropy` reads the frame's own phrasing and runs
+:func:`plan_task`, and a constraint is read by
+:func:`reasoning.maxent.parse_constraints`, so the frame keeps no reader of its
+own).*
+
+*Last altered 14 December 2026 (Phase 280, `BUILD_ORDER.md` #4: the
+``decide unique decodability`` program of ``runtime/derivation_two_frames`` is a
+law here too -- :func:`ask_unique_decodability` reads the frame's own phrasing
+and runs :func:`plan_task`, so the frame keeps no reader of its own.  The two
+coding laws write the Kraft sum by :func:`ratio`, the exact ratio ``7/8`` the
+program and its study compare with 1, so no code answer is written as a
+decimal).*
+
+*Last altered 14 December 2026 (Phase 279, `BUILD_ORDER.md` #4: the frame of
+``runtime/derivation_two_frames`` now reads its own phrasing through
+:func:`ask_prefix_code`, so the frame and the declared path share one reader and
+one refusal model).*
+
+*Last altered 14 December 2026 (Phase 278, `BUILD_ORDER.md` #4: a program of
+``runtime/derivation_two_frames`` moved into the graph -- the canonical prefix
+code of a list of lengths, under Kraft's law, computed by the program's own
+`coding_theory` functions, with the program's ``KRAFT_VIOLATED`` refusal kept
+as a refusal of the law).*
+
+*Last altered 14 December 2026 (Phase 277, `BUILD_ORDER.md` #4: the geometry
+law is reachable from an ordinary question -- two bracketed lists of exact
+coordinates and the words *squared distance* -- through :func:`ask_geometry`,
+which builds the premises and hands them to :func:`plan_declared`, so one law
+serves the declared and the ordinary form).*
+
+*Last altered 14 December 2026 (Phase 276, `BUILD_ORDER.md` #4: a geometry
+law -- the squared distance between two rational points, in any number of
+dimensions -- under the same four preconditions in the same order, so a
+derivation the substrate makes cheap shares the planner's one verifier and
+one refusal model.  The law is checked for dimension before the data, a
+mixed unit is refused at the unit precondition, and a hole, an unknown or a
+missing coordinate is refused at its own precondition).*
+
+*Last altered 11 December 2026 (the reading I3's control asks for:
+:func:`control_report` asks the same thirty questions of the machine without
+this planner, through the path a user reaches; :func:`_shows_key` counts the
+key's text only as a whole word, so a unit spelled out in words no longer
+matches by accident).*
 """
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from fractions import Fraction
 from typing import Dict, List, Optional, Sequence, Tuple
 
+from . import maxent as ME
+from . import fft_derivation as FD
+from . import info_inequality as II
+from .derivation_certificates import certificate_for as _certificate_for
+from . import spectral as SP
+from .coding_theory import (CodingError, canonical_prefix_code, decide_words,
+                            hamming_rate_distortion, kraft_sum, parse_code,
+                            rate_posterior)
 from .derivation_tasks import KINDS, PER_KIND, TASKS, Task
 from .exact_forms import decimal
+from .physics_laws import LAWS as PHYSICS_LAWS, LawRefusal
 
 __all__ = [
     "PRECONDITIONS",
     "Law",
     "LAWS",
+    "DECLARED_PLAN",
+    "SYMBOL_UNITS",
+    "ratio",
+    "parse_declared",
+    "plan_declared",
+    "ask_geometry",
+    "INEQUALITY_ASK",
+    "inequality_task",
+    "ask_information_inequality",
+    "PREFIX_CODE_ASK",
+    "prefix_code_task",
+    "ask_prefix_code",
+    "UD_ASK",
+    "ud_task",
+    "ask_unique_decodability",
+    "MAXENT_ASK",
+    "maxent_task",
+    "ask_maximum_entropy",
+    "EIGEN_ASK",
+    "eigen_task",
+    "ask_eigenvalue_problem",
+    "TRANSMISSION_ASK",
+    "transmission_task",
+    "ask_transmission",
+    "FFT_DIF_ASK",
+    "FFT_DIT_ASK",
+    "fft_task",
+    "ask_fft",
+    "RATE_DISTORTION_ASK",
+    "rate_distortion_task",
+    "ask_rate_distortion",
+    "POSTERIOR_ASK",
+    "rate_posterior_task",
+    "ask_rate_posterior",
+    "declared_report",
     "plan_task",
     "run_all",
     "planner_report",
+    "control_report",
     "render",
 ]
 
 #: The four preconditions, in the order they are checked.
 PRECONDITIONS: Tuple[str, ...] = ("law", "data", "unit", "unknowns")
+
+#: The units whose value is written as itself rather than as a number: a
+#: compound's formula and a single element's symbol, in the key's own words, a
+#: codeword of a code (14 December 2026, the ``unique decodability`` law), and
+#: the support and the constraint of a maximum-entropy problem (Phase 281),
+#: whose values are symbols (``mu``, ``sigma^2``) and intervals, not numbers,
+#: the symbols ``k`` and ``n`` for the general Beta(k + 1, n - k + 1) density,
+#: and the source and distortion of the rate-distortion law (Phase 289), whose
+#: values name a source law or a distortion, not a number.
+SYMBOL_UNITS: Tuple[str, ...] = ("formula", "element", "codeword", "support",
+                                 "constraint", "equation", "condition",
+                                 "potential", "relation", "direction",
+                                 "errors", "bits", "source", "distortion", "inequality")
+
+#: The steps a declared derivation runs: the four checks in their declared
+#: order, then the value.  A declared task carries no hand-written step list,
+#: so this one is its plan (11 December 2026).
+DECLARED_PLAN: Tuple[str, ...] = (
+    "check the law", "check the data", "check the units", "check the unknowns",
+    "compute exactly",
+)
 
 #: Which precondition each control kind must fail on first.
 KIND_TO_PRECONDITION: Dict[str, str] = {
@@ -66,7 +227,10 @@ class Law:
 
 #: The laws, each named by its own equation so a refusal can quote it.
 LAWS: Dict[str, Law] = {
-    "speed": Law("speed", "speed = distance / time", ("a distance", "a time")),
+    #  The speed and force laws are declared once, in ``physics_laws``: this
+    #  planner reads them from named premises, the school forms read the same
+    #  laws from numbers in a question (11 December 2026, D21).
+    "speed": PHYSICS_LAWS["speed"],       # type: ignore[dict-item]
     "density": Law("density", "density = mass / volume", ("a mass", "a volume")),
     "conversion": Law("conversion", "a length conversion", ("a length", "a factor")),
     "maximum": Law("maximum", "a maximum over a column", ("a column",)),
@@ -74,8 +238,92 @@ LAWS: Dict[str, Law] = {
                       ("a formula", "a mass")),
     "fraction": Law("fraction", "the mass fraction law", ("a compound", "a mass")),
     "area": Law("area", "area = width x height", ("a width", "a height")),
-    "force": Law("force", "force = mass x acceleration", ("a mass", "an acceleration")),
+    "force": PHYSICS_LAWS["force"],       # type: ignore[dict-item]
     "mass conversion": Law("mass conversion", "a mass conversion", ("a mass", "a mass")),
+    #  The substrate's own law (Phase 276): no column holds the answer, and
+    #  any number of rational coordinates composes it.
+    "squared distance": Law(
+        "squared distance",
+        "squared distance = sum of squared coordinate differences",
+        ("a coordinate", "a coordinate")),
+    #  A program moved into the graph (Phase 278, `BUILD_ORDER.md` #4): the
+    #  prefix code of `runtime/derivation_two_frames` keeps its own law and
+    #  its own refusal, and gains this planner's four preconditions.
+    "prefix code": Law(
+        "prefix code",
+        "Kraft sum = sum of d^-length over the code, and it is at most 1",
+        ("a code length", "an alphabet size")),
+    #  The other half of the same program (Phase 280): unique decodability,
+    #  decided by Sardinas-Patterson and bound by McMillan, read here from the
+    #  codewords themselves.
+    "unique decodability": Law(
+        "unique decodability",
+        "a code is uniquely decodable when no codeword is ever a dangling "
+        "suffix, and then its Kraft sum is at most 1",
+        ("a codeword", "an alphabet size")),
+    #  A third program moved into the graph (Phase 281): the maximum-entropy
+    #  density of `runtime/derivation_two_frames`, whose one law is Gibbs'
+    #  inequality -- h(f) = h(f*) - D(f || f*) <= h(f*).
+    "maximum entropy": Law(
+        "maximum entropy",
+        "the density of greatest differential entropy is f* = exp(l0 + sum "
+        "l_i T_i), and h(f*) = -l0 - sum l_i c_i",
+        ("a support", "a constraint")),
+    #  A fourth program moved into the graph (Phase 282): the eigenvalue
+    #  problem of `runtime/derivation_two_frames`, whose law is that the sign
+    #  of lambda is settled by the determinant and that the zeros of its
+    #  characteristic function are the spectrum.
+    "eigenvalue problem": Law(
+        "eigenvalue problem",
+        "y'' + lambda*y = 0 with two end conditions has lambda = k^2, and the "
+        "zeros of the determinant are the spectrum",
+        ("an equation", "a condition")),
+    #  A fifth program moved into the graph (Phase 283): the transmission
+    #  coefficient of a potential at one point, whose law is the matching of
+    #  psi and psi' at that point and R + T = 1.
+    "transmission": Law(
+        "transmission",
+        "T = the transmitted flux over the incident flux from the matching "
+        "conditions at x = 0, and R + T = 1",
+        ("a potential", "an energy relation")),
+    #  A sixth program moved into the graph (Phase 284): the radix-2 FFT, whose
+    #  law is the split of the sum into even and odd halves, applied log2(N)
+    #  times.
+    "fft": Law(
+        "fft",
+        "the radix-2 split writes the transform as log2(N) stages of N/2 "
+        "butterflies, each one a twiddle multiply",
+        ("a size", "a direction")),
+    #  An eighth program moved into the graph (Phase 289): the rate-distortion
+    #  function of a memoryless source under Hamming distortion, whose law is
+    #  the Shannon lower bound met by the backward test channel, and Erokhin's
+    #  closed form past it.
+    "rate distortion": Law(
+        "rate distortion",
+        "R(D) = min I(X; Xh) under distortion D; it equals "
+        "H(X) - H(D) - D*log2(m - 1) while the backward test channel is a "
+        "distribution, and 0 from D = 1 - max p on",
+        ("a source", "a distortion")),
+    #  A seventh program moved into the graph (Phase 287): the posterior of a
+    #  bit-flip rate under a uniform prior, whose law is that the likelihood
+    #  p^k (1 - p)^(n - k) normalises to Beta(k + 1, n - k + 1).
+    "rate posterior": Law(
+        "rate posterior",
+        "the posterior of the rate after k flips in n bits is "
+        "Beta(k + 1, n - k + 1), with density "
+        "(n + 1)!/(k!*(n - k)!)*p^k*(1 - p)^(n - k)",
+        ("a count of flips", "a count of bits")),
+    #  The information-inequality program moved into the graph (Phase 293):
+    #  a linear claim in the joint entropies is decided by exact linear
+    #  programming over the elemental Shannon inequalities, with a GF(2)
+    #  linear counterexample when it is not implied, and NOT_SHANNON when
+    #  neither decides it.
+    "information inequality": Law(
+        "information inequality",
+        "an information inequality is decided by exact linear programming "
+        "over the elemental Shannon inequalities, with a GF(2)-linear "
+        "counterexample when it is not implied",
+        ("an information inequality",)),
 }
 
 #: The element names the fraction law knows, as symbols.
@@ -111,6 +359,22 @@ def render(value: Fraction) -> str:
     return f"{value.numerator}/{value.denominator}"
 
 
+def ratio(value: Fraction) -> str:
+    """A rational as the exact ratio the coding programs write: ``7/8``.
+
+    The Kraft sum is a sum of powers of ``1/d`` and every reader of it -- the
+    program ``reasoning.coding_theory``, its study and ``code_marks`` -- compares
+    it with 1 as a ratio, so the two coding laws write it this way rather than as
+    the shortest decimal :func:`render` gives (14 December 2026: a correction of
+    Phases 278 and 280, which printed ``3/4`` as ``0.75``).  The value behind the
+    text is one :class:`~fractions.Fraction`, and nothing here builds a float
+    (D7).
+    """
+    if value.denominator == 1:
+        return str(value.numerator)
+    return f"{value.numerator}/{value.denominator}"
+
+
 def _asked_law(question: str) -> Optional[str]:
     """The law the question asks for, read from the quantity it names.
 
@@ -121,6 +385,28 @@ def _asked_law(question: str) -> Optional[str]:
     text = question.lower()
     if "using the law" in text:
         text = text.split("using the law", 1)[0]
+    if "information inequality" in text:
+        return "information inequality"
+    if "squared distance" in text:
+        return "squared distance"
+    if "uniquely decodable" in text:
+        return "unique decodability"
+    if "rate distortion" in text:
+        return "rate distortion"
+    if "rate posterior" in text:
+        return "rate posterior"
+    #  Before ``density``: the maximum-entropy question names a density too, and
+    #  it is the law that computes it (Phase 281).
+    if "maximum entropy" in text:
+        return "maximum entropy"
+    if "eigenvalue" in text:
+        return "eigenvalue problem"
+    if "transmission coefficient" in text:
+        return "transmission"
+    if "fft" in text:
+        return "fft"
+    if "prefix code" in text:
+        return "prefix code"
     if "molar mass" in text:
         return "molar mass"
     if "fraction of the mass" in text:
@@ -165,6 +451,28 @@ def _premises_by_name(premises: Sequence[Tuple[str, str, str, str]]) -> Dict[str
     return {name: (name, value, unit, source) for name, value, unit, source in premises}
 
 
+def _points(by_name: Dict[str, Tuple[str, str, str, str]]
+            ) -> Tuple[Dict[int, Tuple[str, str]], Dict[int, Tuple[str, str]]]:
+    """The two points a squared-distance plan reads.
+
+    A coordinate premise is named ``coordinate a1``, ``coordinate b2`` and so
+    on: the letter names the point, the number names the axis.  The value and
+    the unit are returned; the caller checks that both points carry the same
+    axes.
+    """
+    first: Dict[int, Tuple[str, str]] = {}
+    second: Dict[int, Tuple[str, str]] = {}
+    for name, (_copy, value, unit, _source) in by_name.items():
+        if not name.startswith("coordinate "):
+            continue
+        label = name[len("coordinate "):]
+        if len(label) < 2 or label[0] not in "ab" or not label[1:].isdigit():
+            continue
+        axis = int(label[1:])
+        (first if label[0] == "a" else second)[axis] = (value, unit)
+    return first, second
+
+
 def _value(text: str) -> Optional[Fraction]:
     """The premise's exact value, or ``None`` for a hole or an unknown."""
     if text in ("hole", "?"):
@@ -185,6 +493,188 @@ def _refusal(precondition: str, text: str, witness: str,
     return {"ok": False, "answer": "", "value": "", "plan": list(plan),
             "law": "", "precondition": precondition, "witness": witness,
             "text": text}
+
+
+def parse_declared(text: str) -> Task:
+    """A task the caller declares: ``name=value unit; … at question``.
+
+    The caller gives every premise by name, with its exact value (a rational,
+    a decimal, ``hole``, or ``?``; a formula or an element written as itself
+    in the unit ``formula`` or ``element``) and its unit, then the question
+    after the last `` at ``.  The task is built with ``kind="declared"`` and the
+    declared plan of four checks; no id, no answer key, and no premise the
+    caller did not write.
+
+    Raises :class:`ValueError` naming what failed when the text is not a
+    declaration.  A failure here never becomes a plan, so it is reported under
+    the precondition ``declaration`` and not one of the four.
+    """
+    raw = text.strip()
+    if " at " not in raw:
+        raise ValueError("a declared derivation needs a question after ' at '")
+    premises_text, question = raw.rsplit(" at ", 1)
+    question = question.strip()
+    if not question:
+        raise ValueError("the question after ' at ' is empty")
+    premises: List[Tuple[str, str, str, str]] = []
+    stripped = premises_text.strip()
+    if stripped.startswith("claim="):
+        head = stripped[len("claim="):].strip()
+        if head.endswith(" inequality"):
+            value = head[:-len(" inequality")].strip()
+            unit = "inequality"
+        else:
+            parts = head.rsplit(None, 1)
+            if len(parts) < 2:
+                raise ValueError("premise 'claim' has no unit")
+            value, unit = parts[0].strip(), parts[1].strip()
+        if not value:
+            raise ValueError("premise 'claim' has no value")
+        if not unit:
+            raise ValueError("premise 'claim' has no unit")
+        premises.append(("claim", value, unit, "declared"))
+        chunks: List[str] = []
+    else:
+        chunks = premises_text.split(";")
+    for chunk in chunks:
+        item = chunk.strip()
+        if not item:
+            continue
+        if "=" not in item:
+            raise ValueError(
+                f"premise {item!r} has no '=' between its name and its value")
+        name, tail = item.split("=", 1)
+        name, tail = name.strip(), tail.strip()
+        if not name:
+            raise ValueError(f"premise {item!r} has no name")
+        parts = tail.split(None, 1)
+        if not parts:
+            raise ValueError(f"premise {name!r} has no value")
+        value = parts[0]
+        if len(parts) < 2 or not parts[1].strip():
+            raise ValueError(f"premise {name!r} has no unit")
+        unit = parts[1].strip()
+        #  A formula or an element is written as itself, in the unit the key
+        #  uses for it (``formula=H2O formula``); every other value is exact
+        #  or a hole.
+        if unit not in SYMBOL_UNITS and value not in ("hole", "?"):
+            try:
+                Fraction(value)
+            except (ValueError, ZeroDivisionError):
+                raise ValueError(
+                    f"premise {name!r} has value {value!r}, which is not a "
+                    "rational, a hole or '?'") from None
+        premises.append((name, value, unit, "declared"))
+    if not premises:
+        raise ValueError("a declared derivation needs at least one premise")
+    return Task("declared", "declared", question, tuple(premises), DECLARED_PLAN, "")
+
+
+#: The words an ordinary question uses to ask for the law's quantity.
+_GEOMETRY_ASKS: Tuple[str, ...] = ("squared distance", "square of the distance")
+
+
+def _code_lengths(by_name: Dict[str, Tuple[str, str, str, str]]
+                  ) -> Tuple[List[Tuple[int, str, str]], Optional[Fraction]]:
+    """The declared code lengths in axis order, and the alphabet size.
+
+    A length is named ``length 1``, ``length 2`` and so on: the number names
+    its place in the code, so the lengths are read in that order and never in
+    the order the caller happened to write them.
+    """
+    lengths: List[Tuple[int, str, str]] = []
+    for name, (_copy, value, unit, _source) in by_name.items():
+        if not name.startswith("length "):
+            continue
+        label = name[len("length "):]
+        if label.isdigit():
+            lengths.append((int(label), value, unit))
+    alphabet = by_name.get("alphabet")
+    return (sorted(lengths),
+            None if alphabet is None else _value(alphabet[1]))
+
+
+def _code_words(by_name: Dict[str, Tuple[str, str, str, str]]
+                ) -> Tuple[List[Tuple[int, str, str]], Optional[str]]:
+    """The declared codewords in order, and the declared alphabet size.
+
+    A word is named ``word 1``, ``word 2`` and so on: the number names its
+    place in the code, so the words are read in that order and never in the
+    order the caller happened to write them.  The alphabet size is optional;
+    when it is absent the law takes the size the words use.
+    """
+    words: List[Tuple[int, str, str]] = []
+    for name, (_copy, value, unit, _source) in by_name.items():
+        if not name.startswith("word "):
+            continue
+        label = name[len("word "):]
+        if label.isdigit():
+            words.append((int(label), value, unit))
+    alphabet = by_name.get("alphabet")
+    return sorted(words), None if alphabet is None else alphabet[1]
+
+
+def _bracketed_point(body: str) -> List[Fraction]:
+    """A bracketed group as exact coordinates; empty when it is not one."""
+    try:
+        return [Fraction(token) for token in body.replace(",", " ").split()]
+    except (ValueError, ZeroDivisionError):
+        return []
+
+
+def _bracketed_points(text: str) -> List[List[Fraction]]:
+    """Every bracketed group of exact coordinates in ``text``, in order.
+
+    A group is read only when each entry in it is an exact rational, so a
+    bracketed remark such as ``(in metres)`` is not a point.  A decimal is read
+    as the rational it names (``0.5`` as ``1/2``), never as a float.
+    """
+    return [point for point in map(_bracketed_point,
+                                   re.findall(r"\(([^()]*)\)", text))
+            if point]
+
+
+def ask_geometry(question: str) -> Optional[Dict[str, object]]:
+    """An ordinary question about a squared distance, answered exactly.
+
+    The question names the quantity and gives each point as a bracketed list of
+    exact coordinates: *what is the squared distance from (0, 3) to (4, 0)?*.
+    The premises are written from the text and handed to :func:`plan_declared`,
+    so the reading shares the law, the four preconditions in their order and
+    the refusal model of the declared path (D21).  Two points of different
+    lengths are refused by the law, which names the dimension.
+
+    ``None`` when the question is not of this shape -- it names no squared
+    distance, or it does not carry exactly two bracketed points.  The caller
+    then keeps the refusal it already had, so this reading never replaces one
+    refusal with another.
+    """
+    text = question.lower()
+    if not any(ask in text for ask in _GEOMETRY_ASKS):
+        return None
+    points = _bracketed_points(question)
+    if len(points) != 2:
+        return None
+    premises = "; ".join(f"coordinate {letter}{axis}={value} -"
+                         for letter, point in zip("ab", points)
+                         for axis, value in enumerate(point, start=1))
+    return plan_declared(f"{premises} at what is the squared distance "
+                         "from a to b")
+
+
+def plan_declared(text: str) -> Dict[str, object]:
+    """Run the planner over a derivation the caller declares.
+
+    The same four preconditions, in the same order, over the caller's own
+    premises: an answer when the law applies and the premises are enough, or a
+    refusal at the first precondition that fails.  A text that is not a
+    declaration is refused under ``declaration``, naming what failed.
+    """
+    try:
+        task = parse_declared(text)
+    except ValueError as error:
+        return _refusal("declaration", f"refused: {error}", "", ())
+    return plan_task(task)
 
 
 def _formula_counts(formula: Optional[str]) -> Dict[str, int]:
@@ -241,6 +731,51 @@ def plan_task(task: Task) -> Dict[str, object]:
         if "element" in by_name:
             return _refusal("law", f"refused: {law.says} needs a compound, and "
                             "this is one element", law.says, plan)
+    if asked == "squared distance":
+        first, second = _points(by_name)
+        if not first or sorted(first) != sorted(second):
+            return _refusal(
+                "law", "refused: the squared distance needs the same "
+                "coordinates for each of two points", law.says, plan)
+    if asked == "prefix code":
+        lengths, alphabet = _code_lengths(by_name)
+        if not lengths:
+            return _refusal("law", f"refused: {law.says} needs at least one "
+                            "code length, and none is declared", law.says, plan)
+        if alphabet is None:
+            return _refusal("law", f"refused: {law.says} needs an alphabet "
+                            "size, and none is declared", law.says, plan)
+    if asked == "unique decodability":
+        words, _alphabet = _code_words(by_name)
+        if not words:
+            return _refusal("law", f"refused: {law.says} needs at least one "
+                            "codeword, and none is declared", law.says, plan)
+    if asked == "maximum entropy" and "support" not in by_name:
+        return _refusal("law", f"refused: {law.says} needs a support, and none "
+                        "is declared", "no support", plan)
+    if asked == "eigenvalue problem" and "equation" not in by_name:
+        return _refusal("law", f"refused: {law.says} needs an equation, and "
+                        "none is declared", "no equation", plan)
+    if asked == "transmission" and "potential" not in by_name:
+        return _refusal("law", f"refused: {law.says} needs a potential, and "
+                        "none is declared", "no potential", plan)
+    if asked == "fft" and "size" not in by_name:
+        return _refusal("law", f"refused: {law.says} needs a size, and none "
+                        "is declared", "no size", plan)
+    if asked == "rate distortion":
+        for name in ("source", "distortion"):
+            if name not in by_name:
+                return _refusal("law", f"refused: {law.says} needs {name}, and "
+                                "none is declared", f"no {name}", plan)
+    if asked == "rate posterior":
+        for name in ("k", "n"):
+            if name not in by_name:
+                return _refusal("law", f"refused: {law.says} needs {name}, and "
+                                "none is declared", f"no {name}", plan)
+    if asked == "information inequality" and "claim" not in by_name:
+        return _refusal("law", "refused: an information inequality needs a "
+                        "claim written in the unit inequality, and none is "
+                        "declared", "no claim", plan)
 
     #  -- 2. the data ------------------------------------------------------
     for name, value, unit, _source in premises:
@@ -267,12 +802,37 @@ def plan_task(task: Task) -> Dict[str, object]:
                         f"{', '.join(unknowns)} are not known", count, plan)
 
     #  -- the plan runs ----------------------------------------------------
-    computed = _compute(asked, by_name)
+    if asked == "prefix code":
+        return _prefix_code(by_name, plan)
+    if asked == "unique decodability":
+        return _unique_decodability(by_name, plan)
+    if asked == "maximum entropy":
+        return _maximum_entropy(by_name, plan)
+    if asked == "eigenvalue problem":
+        return _eigenvalue_problem(by_name, plan)
+    if asked == "transmission":
+        return _transmission(by_name, plan)
+    if asked == "fft":
+        return _fft(by_name, plan)
+    if asked == "rate distortion":
+        return _rate_distortion(by_name, plan)
+    if asked == "rate posterior":
+        return _rate_posterior(by_name, plan)
+    if asked == "information inequality":
+        return _information_inequality(by_name, plan)
+    try:
+        computed = _compute(asked, by_name, task.question)
+    except LawRefusal as refusal:              # a law whose divisor is 0
+        return _refusal("data", f"refused: {refusal}", "a zero value", plan)
     if computed is None:                       # pragma: no cover - a law gap
         return _refusal("law", "refused: no plan this planner holds reaches the "
                         "answer", LAWS[asked].says, plan)
     text, value = computed
-    return _answer(text, value, plan, asked)
+    result = _answer(text, value, plan, asked)
+    cert = _certificate_for(asked)
+    if cert is not None:
+        result["certificate"] = cert.as_dict()
+    return result
 
 
 def _kinds_of(premises: Sequence[Tuple[str, str, str, str]]) -> List[str]:
@@ -342,7 +902,1097 @@ def _unit_check(asked: str,
             if unit not in ("g/mol", "?"):
                 return unit, (f"the masses are in {unit} where g/mol is required, "
                               "and no conversion is licensed")
+    if asked == "squared distance":
+        first, second = _points(by_name)
+        units = sorted({unit for point in (first, second)
+                        for _value, unit in point.values() if unit != "?"})
+        if len(units) > 1:
+            return units[0], ("the coordinates mix " + ", ".join(units) +
+                              ", and no conversion is licensed")
+    if asked == "prefix code":
+        lengths, _alphabet = _code_lengths(by_name)
+        for _axis, _value, unit in lengths + [(-1, "", unit_of("alphabet"))]:
+            if unit not in ("-", "?"):
+                return unit, (f"a code length and an alphabet size are counts "
+                              f"in no unit, and {unit} is not a count")
+    if asked == "unique decodability":
+        words, _alphabet = _code_words(by_name)
+        units = [unit for _axis, _value, unit in words]
+        if "alphabet" in by_name:
+            units.append(unit_of("alphabet"))
+        for unit in units:
+            if unit not in ("codeword", "-", "?"):
+                return unit, (f"a codeword is written as itself, in the unit "
+                              f"codeword, and {unit} is not one")
+    if asked == "maximum entropy":
+        if "support" in by_name and unit_of("support") not in ("support", "?"):
+            return unit_of("support"), (
+                f"a support is written in the unit support, and "
+                f"{unit_of('support')} is not one")
+        for name, _value, unit, _source in premises:
+            if name == "support":
+                continue
+            if unit not in ("constraint", "?"):
+                return unit, (f"a constraint is written in the unit constraint, "
+                              f"and {unit} is not one")
+    if asked == "fft":
+        if "size" in by_name and unit_of("size") not in ("-", "?"):
+            return unit_of("size"), (
+                f"a size is a count in no unit, and {unit_of('size')} is not "
+                "a count")
+        if "direction" in by_name and unit_of("direction") not in \
+                ("direction", "?"):
+            return unit_of("direction"), (
+                f"a direction is written in the unit direction, and "
+                f"{unit_of('direction')} is not one")
+    if asked == "rate distortion":
+        for name in ("source", "distortion"):
+            if name in by_name and unit_of(name) not in (name, "?"):
+                return unit_of(name), (
+                    f"a {name} is written in the unit {name}, and "
+                    f"{unit_of(name)} is not one")
+    if asked == "rate posterior":
+        for name, wanted in (("k", "errors"), ("n", "bits")):
+            if name in by_name and unit_of(name) not in (wanted, "?"):
+                return unit_of(name), (
+                    f"{name} is a count in {wanted}, and {unit_of(name)} is "
+                    "not")
+        if "grid" in by_name and unit_of("grid") not in ("-", "?"):
+            return unit_of("grid"), (
+                f"the grid flag is in no unit, and {unit_of('grid')} is not "
+                "one")
+    if asked == "information inequality":
+        if "claim" in by_name and unit_of("claim") not in ("inequality", "?"):
+            return unit_of("claim"), (
+                f"an information inequality is written in the unit inequality, "
+                f"and {unit_of('claim')} is not one")
+    if asked == "transmission":
+        if "potential" in by_name and unit_of("potential") not in \
+                ("potential", "?"):
+            return unit_of("potential"), (
+                f"a potential is written in the unit potential, and "
+                f"{unit_of('potential')} is not one")
+        if "relation" in by_name:
+            unit = unit_of("relation")
+            if unit not in ("relation", "?"):
+                return unit, (f"an energy relation is written in the unit "
+                              f"relation, and {unit} is not one")
+    if asked == "eigenvalue problem":
+        if "equation" in by_name and unit_of("equation") not in ("equation", "?"):
+            return unit_of("equation"), (
+                f"an equation is written in the unit equation, and "
+                f"{unit_of('equation')} is not one")
+        for name, _value, unit, _source in premises:
+            if name == "equation":
+                continue
+            if unit != "condition":
+                return unit, (f"a condition is written in the unit condition, "
+                              f"and {unit} is not one")
     return None
+
+
+def _prefix_code(by_name: Dict[str, Tuple[str, str, str, str]],
+                 plan: Sequence[str]) -> Dict[str, object]:
+    """The canonical prefix code and its Kraft sum, by the program's own laws.
+
+    :func:`reasoning.coding_theory.canonical_prefix_code` builds the code and
+    :func:`~reasoning.coding_theory.kraft_sum` is the law it is built under, so
+    the typed planner and the frame of
+    ``runtime/derivation_two_frames`` compute the same thing from one
+    definition (D21).  A length or an alphabet size that is not a whole number
+    is refused here; the program's own ``KRAFT_VIOLATED`` refusal is kept as
+    the law's, because a set of lengths that breaks Kraft breaks the law.
+    """
+    lengths, alphabet = _code_lengths(by_name)
+    values = [_value(value) for _axis, value, _unit in lengths]
+    if any(v is None or v.denominator != 1 for v in values) \
+            or alphabet is None or alphabet.denominator != 1:
+        return _refusal("law", "refused: a code length and an alphabet size "
+                        "are whole numbers", "not a whole number", plan)
+    if alphabet < 2:
+        return _refusal("law", "refused: an alphabet has at least two symbols, "
+                        f"and {alphabet} is declared", "one symbol", plan)
+    counts = [int(v) for v in values if v is not None]
+    base = int(alphabet)
+    try:
+        code = canonical_prefix_code(counts, base)
+    except CodingError as refusal:
+        return _refusal("law", f"refused: {refusal.why}", refusal.code, plan)
+    kraft = kraft_sum(counts, base)
+    return _answer(f"prefix code {', '.join(code)} (Kraft sum "
+                   f"{ratio(kraft)} <= 1)", ratio(kraft), plan, "prefix code")
+
+
+def _unique_decodability(by_name: Dict[str, Tuple[str, str, str, str]],
+                        plan: Sequence[str]) -> Dict[str, object]:
+    """Whether the code is uniquely decodable, and its Kraft sum, by the program.
+
+    :func:`reasoning.coding_theory.decide_words` decides the code -- the same
+    function :func:`~reasoning.coding_theory.decide_code` calls -- so the typed
+    planner and the frame of ``runtime/derivation_two_frames`` decide a code by
+    one definition (D21).  A code that is not uniquely decodable is an answer,
+    not a refusal: the law says so and names the string with two parsings, as
+    the frame does.  An alphabet smaller than the symbols the words use is
+    refused at the law, in the program's own words.
+    """
+    words, alphabet = _code_words(by_name)
+    values = [value for _axis, value, _unit in words]
+    declared: Optional[int] = None
+    if alphabet is not None:
+        got = _value(alphabet)
+        if got is None or got.denominator != 1:
+            return _refusal("law", "refused: an alphabet size is a whole "
+                            "number", "not a whole number", plan)
+        declared = int(got)
+    try:
+        verdict = decide_words(values, declared)
+    except CodingError as refusal:
+        return _refusal("law", f"refused: {refusal.why}", refusal.code, plan)
+    kraft = verdict.kraft
+    if not verdict.unique:
+        s, first, second = verdict.ambiguous            # type: ignore[misc]
+        return _answer(
+            f"not uniquely decodable: {s} = {'.'.join(first)} = "
+            f"{'.'.join(second)}; Kraft sum {ratio(kraft)}" +
+            (" > 1, as McMillan's theorem requires of any code that is not"
+             if kraft > 1 else ""),
+            ratio(kraft), plan, "unique decodability")
+    kind = "a prefix code" if verdict.prefix_free else \
+        "uniquely decodable but not prefix-free"
+    return _answer(
+        f"uniquely decodable ({kind}); Kraft sum over {verdict.d} symbols = "
+        f"{ratio(kraft)} <= 1; a prefix code with the same lengths: "
+        f"{', '.join(verdict.prefix_code or [])}",
+        ratio(kraft), plan, "unique decodability")
+
+
+#: The instruction the frame of ``runtime/derivation_two_frames`` reads, kept
+#: here beside the law it reaches so the two words cannot drift apart.
+PREFIX_CODE_ASK = "construct prefix code with lengths "
+
+#: The frame's code instruction, kept beside the law it reaches, as above.
+UD_ASK = "decide unique decodability:"
+
+
+def prefix_code_task(text: str) -> Optional[Task]:
+    """The frame's instruction read as this planner's task, or ``None``.
+
+    *construct prefix code with lengths 1, 2, 3, 3 over 3 symbols* becomes
+    ``length 1=1 -; …; alphabet=3 - at what is the prefix code for these
+    lengths?``.  ``over D symbols`` is optional, and 2 when it is absent.
+
+    Raises :class:`ValueError` when a length is not a value the declaration
+    takes, so the caller shows one refusal and parses nothing again.
+    """
+    low = text.lower()
+    start = low.find(PREFIX_CODE_ASK)
+    if start < 0:
+        return None
+    body = text[start + len(PREFIX_CODE_ASK):].strip()
+    alphabet = 2
+    match = re.search(r"\s+over\s+(\d+)\s+symbols?\s*$", body, re.IGNORECASE)
+    if match:
+        alphabet = int(match.group(1))
+        body = body[:match.start()].strip()
+    if not body:
+        return None
+    premises = "; ".join(f"length {axis}={value} -"
+                         for axis, value in
+                         enumerate((token.strip() for token in body.split(",")),
+                                   start=1))
+    return parse_declared(f"{premises}; alphabet={alphabet} - at what is the "
+                          "prefix code for these lengths?")
+
+
+def ask_prefix_code(text: str) -> Optional[Dict[str, object]]:
+    """The frame's instruction, answered by this planner's prefix-code law.
+
+    One reader and one refusal model for both the frame of
+    ``runtime/derivation_two_frames`` and the declared path: the question is
+    written as a declaration and run through :func:`plan_task`, so a length
+    that is not a whole number is refused by the law the frame and the graph
+    both use, and the program's ``KRAFT_VIOLATED`` refusal is the law's.
+
+    ``None`` when the text names no lengths.  The whole lengths and the
+    alphabet size come back beside the plan's own record, on ``"lengths"`` and
+    ``"alphabet"``, so a caller that must rebuild the code for a column-3
+    script parses nothing itself.
+    """
+    try:
+        task = prefix_code_task(text)
+    except ValueError as error:
+        return _refusal("declaration", f"refused: {error}", "", DECLARED_PLAN)
+    if task is None:
+        return None
+    got = dict(plan_task(task))
+    lengths, alphabet = _code_lengths(_premises_by_name(task.premises))
+    values = [_value(value) for _axis, value, _unit in lengths]
+    if values and all(v is not None and v.denominator == 1 for v in values) \
+            and alphabet is not None and alphabet.denominator == 1:
+        got["lengths"] = [int(v) for v in values if v is not None]
+        got["alphabet"] = int(alphabet)
+    return got
+
+
+def ud_task(text: str) -> Optional[Task]:
+    """The frame's code instruction read as this planner's task, or ``None``.
+
+    *decide unique decodability: 0, 10, 110, 111 [over 3 symbols]* becomes
+    ``word 1=0 codeword; ...; alphabet=2 - at is this code uniquely decodable?``.
+    The words and the optional alphabet size are read by the program's own
+    :func:`reasoning.coding_theory.parse_code`, so the frame's reader and the
+    declared path agree on what a code is (D21).
+
+    Raises :class:`CodingError` when the program's reader refuses the words, and
+    :class:`ValueError` when a word cannot be declared, so the caller shows one
+    refusal and parses nothing again.
+    """
+    low = text.lower()
+    start = low.find(UD_ASK)
+    if start < 0:
+        return None
+    words, declared = parse_code(text[start + len(UD_ASK):])
+    premises = "; ".join(f"word {axis}={word} codeword"
+                         for axis, word in enumerate(words, start=1))
+    if declared is not None:
+        premises += f"; alphabet={declared} -"
+    return parse_declared(f"{premises} at is this code uniquely decodable?")
+
+
+def ask_unique_decodability(text: str) -> Optional[Dict[str, object]]:
+    """The frame's code instruction, decided by this planner's law.
+
+    One reader and one refusal model for both the frame of
+    ``runtime/derivation_two_frames`` and the declared path: the words are
+    written as a declaration and run through :func:`plan_task`, so a codeword
+    whose unit is not the unit ``codeword``, a hole, an unknown and an alphabet
+    smaller than the words use are all refused at their own precondition.
+
+    ``None`` when the text is not this instruction.  The program's verdict
+    (:class:`reasoning.coding_theory.CodeVerdict`) comes back on ``"verdict"``,
+    so a caller that must rebuild the column-3 script parses nothing itself.
+    """
+    try:
+        task = ud_task(text)
+    except CodingError as refusal:
+        return _refusal("law", f"refused: {refusal.why}", refusal.code,
+                        DECLARED_PLAN)
+    except ValueError as error:
+        return _refusal("declaration", f"refused: {error}", "", DECLARED_PLAN)
+    if task is None:
+        return None
+    got = dict(plan_task(task))
+    if got["ok"]:
+        words, alphabet = _code_words(_premises_by_name(task.premises))
+        values = [value for _axis, value, _unit in words]
+        declared = None
+        if alphabet is not None:
+            raw = _value(alphabet)
+            declared = None if raw is None or raw.denominator != 1 else int(raw)
+        got["verdict"] = decide_words(values, declared)
+    return got
+
+
+def _maximum_entropy(by_name: Dict[str, Tuple[str, str, str, str]],
+                     plan: Sequence[str]) -> Dict[str, object]:
+    """The density of greatest differential entropy, by the program's own law.
+
+    :func:`reasoning.maxent.maximum_entropy` solves the multipliers and reads
+    off the entropy, and :func:`~reasoning.maxent.parse_constraints` reads the
+    constraint text, so the typed planner and the frame of
+    ``runtime/derivation_two_frames`` compute one thing from one definition
+    (D21).  The program's own refusal is the law's: a mean alone on the real
+    line has no maximum (``UNBOUNDED``), a mean on a bounded interval has no
+    closed-form multiplier (``TRANSCENDENTAL``), and a second moment on the
+    half line needs ``erf`` (``UNSUPPORTED``).
+
+    The program's record comes back on ``"record"``, so a caller that must
+    rebuild the column-3 script parses nothing itself.
+    """
+    constraints = " and ".join(
+        f"{name} {value}" for name, value, _unit, _source in by_name.values()
+        if name != "support")
+    try:
+        record = ME.maximum_entropy(by_name["support"][1], constraints)
+    except ME.MaxEntError as refusal:
+        return _refusal("law", f"refused: {refusal.why}", refusal.code, plan)
+    text = (f"f*(x) = {record.density}: h = {record.entropy} nats "
+            f"(= {record.entropy_bits} bits), and every density on "
+            f"{record.support}" +
+            (" with the same constraints" if record.constraints else "") +
+            " has h(f) = h(f*) - D(f || f*) <= h(f*), with equality only for "
+            "f = f*")
+    answer = _answer(text, record.entropy, plan, "maximum entropy")
+    answer["record"] = record
+    return answer
+
+
+#: The instruction the frame of ``runtime/derivation_two_frames`` reads, kept
+#: here beside the law it reaches so the two words cannot drift apart.
+MAXENT_ASK = "derive maximum entropy density on "
+
+
+def maxent_task(text: str) -> Optional[Task]:
+    """The frame's maximum-entropy instruction read as this planner's task.
+
+    *derive maximum entropy density on (-inf, inf) with mean mu and variance
+    sigma^2* becomes ``support=(-inf,inf) support; mean=mu constraint;
+    variance=sigma^2 constraint at what is the maximum entropy density?``.  The
+    constraints are read by the program's own
+    :func:`reasoning.maxent.parse_constraints`, so the frame's reader and the
+    declared path agree on what a problem is (D21).
+
+    Raises :class:`reasoning.maxent.MaxEntError` when the program refuses the
+    constraints, and :class:`ValueError` when the text cannot be declared, so
+    the caller shows one refusal and parses nothing again.
+    """
+    low = text.lower()
+    start = low.find(MAXENT_ASK)
+    if start < 0:
+        return None
+    body = text[start + len(MAXENT_ASK):].strip()
+    match = re.match(r"(\(.*?\)|\[.*?\]|\[.*?\))\s*(?:with\s+(.*))?$", body)
+    if not match:
+        return None
+    support = "".join(match.group(1).split())
+    constraints = ME.parse_constraints(match.group(2) or "")
+    premises = [f"support={support} support"]
+    premises += [f"{name}={value} constraint"
+                 for name, value in constraints.items()]
+    return parse_declared("; ".join(premises) +
+                          " at what is the maximum entropy density?")
+
+
+def ask_maximum_entropy(text: str) -> Optional[Dict[str, object]]:
+    """The frame's maximum-entropy instruction, answered by this planner's law.
+
+    One reader and one refusal model for both the frame of
+    ``runtime/derivation_two_frames`` and the declared path: the question is
+    written as a declaration and run through :func:`plan_task`, so a hole in
+    the support, a support or a constraint in a unit the law does not take, an
+    unknown constraint and a missing support are refused at their own
+    precondition, and the program's ``UNBOUNDED``, ``TRANSCENDENTAL`` and
+    ``UNSUPPORTED`` refusals are the law's.
+
+    ``None`` when the text is not this instruction.  The program's record
+    (:class:`reasoning.maxent.MaxEnt`) comes back on ``"record"`` when the law
+    answers, so a caller that must rebuild the column-3 script parses nothing.
+    """
+    try:
+        task = maxent_task(text)
+    except ME.MaxEntError as refusal:
+        return _refusal("law", f"refused: {refusal.why}", refusal.code,
+                        DECLARED_PLAN)
+    except ValueError as error:
+        return _refusal("declaration", f"refused: {error}", "", DECLARED_PLAN)
+    if task is None:
+        return None
+    return dict(plan_task(task))
+
+
+def _eigenvalue_problem(by_name: Dict[str, Tuple[str, str, str, str]],
+                        plan: Sequence[str]) -> Dict[str, object]:
+    """The spectrum and eigenfunctions, by the program's own law.
+
+    :func:`reasoning.spectral.eigenvalue_problem` decides the sign of lambda
+    and reads the spectrum off the zeros of the determinant, so the typed
+    planner and the frame of ``runtime/derivation_two_frames`` solve one
+    problem from one definition (D21).  The conditions are read in the order
+    they are declared, which is the frame's own order.  That order carries no
+    meaning: the program groups the conditions by end point and compares the
+    two periods, so a declaration that numbers them 2 then 1 answers the same,
+    and a test holds that.
+
+    The program's own refusal is the law's: one condition is
+    ``UNDERDETERMINED``, a condition mixing ``y`` and ``y'`` at one end is
+    ``TRANSCENDENTAL``, a coefficient that varies with x is ``UNSUPPORTED``,
+    and more than two conditions is ``UNREADABLE``.  The program's record comes
+    back on ``"eigen"``, so a caller that must rebuild the column-3 script
+    parses nothing itself.
+    """
+    equation = by_name["equation"][1]
+    conditions = [value for name, value, _unit, _source in by_name.values()
+                  if name != "equation"]
+    try:
+        eigen = SP.eigenvalue_problem(equation, conditions)
+    except SP.SpectralError as refusal:
+        return _refusal("law", f"refused: {refusal.why}", refusal.code, plan)
+    text = (f"lambda_{'m' if eigen.kinds == ('P', 'P') else 'n'} = "
+            f"{eigen.eigenvalue}, {eigen.index}; {eigen.y} = "
+            f"{eigen.eigenfunction}")
+    answer = _answer(text, eigen.eigenvalue, plan, "eigenvalue problem")
+    answer["eigen"] = eigen
+    return answer
+
+
+#: The instruction the frame of ``runtime/derivation_two_frames`` reads, kept
+#: here beside the law it reaches so the two words cannot drift apart.
+EIGEN_ASK = "solve eigenvalue problem for "
+
+
+def _eigen_parts(text: str) -> Optional[List[str]]:
+    """The equation and the conditions of the frame's eigenvalue instruction."""
+    low = text.lower()
+    start = low.find(EIGEN_ASK)
+    if start < 0:
+        return None
+    _head, sep, body = text[start + len(EIGEN_ASK):].partition(":")
+    if not sep:
+        return None
+    parts = [part.strip() for part in body.split(";") if part.strip()]
+    return parts or None
+
+
+def _eigen_declaration(parts: Sequence[str]) -> str:
+    """The declaration of an equation and its conditions, from the frame's parts.
+
+    *y(x): d2(y)/dx2 + lambda*y = 0; y(0) = 0* becomes ``equation=d2(y)/dx2+
+    lambda*y=0 equation; condition 1=y(0)=0 condition at what are the
+    eigenvalues and eigenfunctions?``.  The whitespace is removed because the
+    program removes it itself, so the declared value and the frame's text are
+    one equation (D21).
+    """
+    def squash(part: str) -> str:
+        return "".join(part.split())
+
+    premises = [f"equation={squash(parts[0])} equation"]
+    premises += [f"condition {axis}={squash(part)} condition"
+                 for axis, part in enumerate(parts[1:], start=1)]
+    return "; ".join(premises) + \
+        " at what are the eigenvalues and eigenfunctions?"
+
+
+def eigen_task(text: str) -> Optional[Task]:
+    """The frame's eigenvalue instruction read as this planner's task.
+
+    *solve eigenvalue problem for y(x): d2(y)/dx2 + lambda*y = 0; y(0) = 0;
+    y(L) = 0* becomes ``equation=d2(y)/dx2+lambda*y=0 equation; condition 1=y(0)=0
+    condition; condition 2=y(L)=0 condition at what are the eigenvalues and
+    eigenfunctions?``.
+
+    Raises :class:`ValueError` when a condition cannot be declared, so the
+    caller shows one refusal and parses nothing again.
+    """
+    parts = _eigen_parts(text)
+    return None if parts is None else parse_declared(_eigen_declaration(parts))
+
+
+def ask_eigenvalue_problem(text: str) -> Optional[Dict[str, object]]:
+    """The frame's eigenvalue instruction, answered by this planner's law.
+
+    One reader and one refusal model for both the frame of
+    ``runtime/derivation_two_frames`` and the declared path: the equation and
+    the conditions are written as a declaration and run through
+    :func:`plan_task`, so a hole, a wrong unit, an unknown condition and a
+    missing equation are refused at their own precondition, and the program's
+    ``UNDERDETERMINED``, ``TRANSCENDENTAL`` and ``UNSUPPORTED`` refusals are the
+    law's.
+
+    ``None`` when the text is not this instruction.  The program's record
+    (:class:`reasoning.spectral.Eigen`) comes back on ``"eigen"``, and the
+    equation and conditions as the caller wrote them on ``"parts"``, so a
+    caller that must rebuild the column-3 script and its column 1 parses
+    nothing itself.
+    """
+    parts = _eigen_parts(text)
+    if parts is None:
+        return None
+    try:
+        task = parse_declared(_eigen_declaration(parts))
+    except ValueError as error:
+        return _refusal("declaration", f"refused: {error}", "", DECLARED_PLAN)
+    got = dict(plan_task(task))
+    got["parts"] = parts
+    return got
+
+
+def _transmission(by_name: Dict[str, Tuple[str, str, str, str]],
+                  plan: Sequence[str]) -> Dict[str, object]:
+    """The transmission coefficient, by the program's own law.
+
+    :func:`reasoning.spectral.transmission` solves the matching conditions at
+    ``x = 0`` by Cramer's rule and checks ``R + T = 1``, so the typed planner
+    and the frame of ``runtime/derivation_two_frames`` compute one coefficient
+    from one definition (D21).  The energy relation is optional, because a
+    delta or no step needs none; a step without it is the program's refusal.
+
+    The program's own refusal is the law's: a potential at another point, two
+    deltas or a second step is ``UNSUPPORTED``, a term that is not a delta or
+    a step is ``UNREADABLE``, and so is a step whose energy side is not said.
+    The program's record comes back on ``"scattering"``, so a caller that must
+    rebuild the column-3 script parses nothing itself.
+    """
+    relation = by_name["relation"][1] if "relation" in by_name else None
+    try:
+        scattering = SP.transmission(by_name["potential"][1], relation)
+    except SP.SpectralError as refusal:
+        return _refusal("law", f"refused: {refusal.why}", refusal.code, plan)
+    defs = []
+    if scattering.has_step:
+        defs.append("k1 = sqrt(2*m*E)/hbar")
+        defs.append("kappa = sqrt(2*m*(V0 - E))/hbar" if scattering.below
+                    else "k2 = sqrt(2*m*(E - V0))/hbar")
+    else:
+        defs.append("k = sqrt(2*m*E)/hbar")
+    if scattering.has_delta:
+        strength = scattering.strength
+        defs.append(f"g = {'-' if strength.startswith('-') else ''}"
+                    f"2*m*{strength.lstrip('-')}/hbar^2")
+    if scattering.below:
+        text = ("T = 0: below the step the transmitted wave decays as "
+                "exp(-kappa*x) and carries no current; |r|^2 = 1, total "
+                "reflection")
+    elif scattering.T_energy is not None:
+        text = (f"T = {scattering.T_energy} (= {scattering.T_text}), "
+                "R = 1 - T")
+    else:
+        text = f"T = {scattering.T_text}, R = 1 - T"
+    text += " (" + ", ".join(defs) + ")"
+    answer = _answer(text, scattering.T_energy or scattering.T_text, plan,
+                     "transmission")
+    answer["scattering"] = scattering
+    return answer
+
+
+#: The instruction the frame of ``runtime/derivation_two_frames`` reads, kept
+#: here beside the law it reaches so the two words cannot drift apart.
+TRANSMISSION_ASK = "derive transmission coefficient for "
+
+
+def _transmission_parts(text: str) -> Optional[Tuple[str, Optional[str]]]:
+    """``(potential, relation)`` from the frame's transmission instruction."""
+    low = text.lower()
+    start = low.find(TRANSMISSION_ASK)
+    if start < 0:
+        return None
+    match = re.match(r"V\(x\)\s*=\s*([^,]*)(?:,\s*(.*))?$",
+                     text[start + len(TRANSMISSION_ASK):].strip())
+    if not match:
+        return None
+    potential = "".join(match.group(1).split())
+    relation = "".join((match.group(2) or "").split()) or None
+    if not potential:
+        return None
+    return potential, relation
+
+
+def transmission_task(text: str) -> Optional[Task]:
+    """The frame's transmission instruction read as this planner's task.
+
+    *derive transmission coefficient for V(x) = V0*step(x), E > V0* becomes
+    ``potential=V0*step(x) potential; relation=E>V0 relation at what is the
+    transmission coefficient?``.
+
+    Raises :class:`ValueError` when a value cannot be declared, so the caller
+    shows one refusal and parses nothing again.
+    """
+    parts = _transmission_parts(text)
+    return None if parts is None else parse_declared(
+        _transmission_declaration(parts))
+
+
+def _transmission_declaration(parts: Tuple[str, Optional[str]]) -> str:
+    """The declaration of a potential and its energy relation, from the parts.
+
+    The whitespace is removed because the program removes it itself, so the
+    declared value and the frame's text are one potential (D21).
+    """
+    potential, relation = parts
+    premises = [f"potential={potential} potential"]
+    if relation is not None:
+        premises.append(f"relation={relation} relation")
+    return "; ".join(premises) + \
+        " at what is the transmission coefficient?"
+
+
+def ask_transmission(text: str) -> Optional[Dict[str, object]]:
+    """The frame's transmission instruction, answered by this planner's law.
+
+    One reader and one refusal model for both the frame of
+    ``runtime/derivation_two_frames`` and the declared path: the potential and
+    its energy relation are written as a declaration and run through
+    :func:`plan_task`, so a hole, a wrong unit, an unknown relation and a
+    missing potential are refused at their own precondition, and the program's
+    ``UNSUPPORTED`` and ``UNREADABLE`` refusals are the law's.
+
+    ``None`` when the text is not this instruction.  The program's record
+    (:class:`reasoning.spectral.Scattering`) comes back on ``"scattering"``,
+    so a caller that must rebuild the column-3 script parses nothing itself.
+    """
+    parts = _transmission_parts(text)
+    if parts is None:
+        return None
+    try:
+        task = parse_declared(_transmission_declaration(parts))
+    except ValueError as error:
+        return _refusal("declaration", f"refused: {error}", "", DECLARED_PLAN)
+    return dict(plan_task(task))
+
+
+def _fft(by_name: Dict[str, Tuple[str, str, str, str]],
+         plan: Sequence[str]) -> Dict[str, object]:
+    """The radix-2 transform, by the program's own law.
+
+    :func:`reasoning.fft_derivation.derive_fft` builds the stages, the
+    butterflies with their twiddle exponents and the order the transform leaves
+    its slots in, so the typed planner and the frame of
+    ``runtime/derivation_two_frames`` derive one transform from one definition
+    (D21).  The direction defaults to ``dif`` when none is declared.
+
+    The program's own refusal is the law's: a size that is not a power of two
+    is ``NOT_POWER_OF_TWO``, and a direction that is neither ``dif`` nor ``dit``
+    is refused here, in the law's own words.  The program's record comes back on
+    ``"fft"``, so a caller that must rebuild the column-3 script parses nothing
+    itself.
+    """
+    size = _value(by_name["size"][1])
+    if size is None or size.denominator != 1:
+        return _refusal("law", "refused: a size is a whole number, and "
+                        f"{by_name['size'][1]} is not one", "not a whole "
+                        "number", plan)
+    kind = by_name["direction"][1].lower() if "direction" in by_name else "dif"
+    if kind not in ("dif", "dit"):
+        return _refusal("law", f"refused: a direction is dif or dit, and "
+                        f"{kind} is not one", kind, plan)
+    try:
+        f = FD.derive_fft(int(size), kind)
+    except FD.FFTError as refusal:
+        return _refusal("law", f"refused: {refusal.why}", refusal.code, plan)
+    if kind == "dif":
+        split = f"{FD.SPLIT_EVEN}; {FD.SPLIT_ODD}"
+        butterfly = "butterfly (a, b) -> (a + b, (a - b)*W_N^e)"
+        order = ("inputs in natural order, outputs in bit-reversed order "
+                 f"{f.output_order}")
+    else:
+        split = FD.DIT_SPLIT
+        butterfly = "butterfly (a, b) -> (a + W_N^e*b, a - W_N^e*b)"
+        order = (f"inputs in bit-reversed order {f.input_order}, outputs in "
+                 "natural order")
+    stages = "stage" if f.stages == 1 else "stages"
+    halves = "butterfly" if f.n // 2 == 1 else "butterflies"
+    only = "multiplication" if f.nontrivial_twiddles == 1 else "multiplications"
+    text = (f"{split}. {f.stages} {stages} of {f.n // 2} {halves} "
+            f"({len(f.butterflies)} in all), {butterfly}; "
+            f"{f.nontrivial_twiddles} {only} by a twiddle other than "
+            f"W^0; {order}")
+    answer = _answer(text, f"{f.stages} {stages}, {len(f.butterflies)} "
+                           f"{'butterfly' if len(f.butterflies) == 1 else 'butterflies'}",
+                     plan, "fft")
+    answer["fft"] = f
+    return answer
+
+
+#: The instructions the frame of ``runtime/derivation_two_frames`` reads, kept
+#: here beside the law they reach so the words cannot drift apart.
+FFT_DIF_ASK = "derive decimation-in-frequency fft for "
+FFT_DIT_ASK = "derive decimation-in-time fft for "
+
+
+def _fft_parts(text: str) -> Optional[Tuple[int, str]]:
+    """``(size, direction)`` from the frame's FFT instruction."""
+    low = text.lower()
+    for ask, kind in ((FFT_DIF_ASK, "dif"), (FFT_DIT_ASK, "dit")):
+        start = low.find(ask)
+        if start < 0:
+            continue
+        match = re.fullmatch(r"N\s*=\s*(\d+)\s*",
+                             text[start + len(ask):].strip())
+        return (int(match.group(1)), kind) if match else None
+    return None
+
+
+def fft_task(text: str) -> Optional[Task]:
+    """The frame's FFT instruction read as this planner's task.
+
+    *derive decimation-in-frequency fft for N = 8* becomes
+    ``size=8 -; direction=dif direction at what is the fft?``.
+
+    Raises :class:`ValueError` when a value cannot be declared, so the caller
+    shows one refusal and parses nothing again.
+    """
+    parts = _fft_parts(text)
+    return None if parts is None else parse_declared(_fft_declaration(parts))
+
+
+def _fft_declaration(parts: Tuple[int, str]) -> str:
+    """The declaration of a size and a direction, from the frame's parts."""
+    size, kind = parts
+    return (f"size={size} -; direction={kind} direction at what is the fft?")
+
+
+def ask_fft(text: str) -> Optional[Dict[str, object]]:
+    """The frame's FFT instruction, answered by this planner's law.
+
+    One reader and one refusal model for both the frame of
+    ``runtime/derivation_two_frames`` and the declared path: the size and the
+    direction are written as a declaration and run through :func:`plan_task`,
+    so a hole, a size in metres, an unknown size and a missing size are refused
+    at their own precondition, and the program's ``NOT_POWER_OF_TWO`` refusal is
+    the law's.
+
+    ``None`` when the text is not this instruction.  The program's record
+    (:class:`reasoning.fft_derivation.FFT`) comes back on ``"fft"``, so a caller
+    that must rebuild the column-3 script parses nothing itself.
+    """
+    parts = _fft_parts(text)
+    if parts is None:
+        return None
+    try:
+        task = parse_declared(_fft_declaration(parts))
+    except ValueError as error:
+        return _refusal("declaration", f"refused: {error}", "", DECLARED_PLAN)
+    return dict(plan_task(task))
+
+
+def _rate_distortion(by_name: Dict[str, Tuple[str, str, str, str]],
+                     plan: Sequence[str]) -> Dict[str, object]:
+    """The rate-distortion function of a source under Hamming distortion.
+
+    :func:`reasoning.coding_theory.hamming_rate_distortion` computes the
+    function, its tight end and its zero point, so the typed planner and the
+    frame of ``runtime/derivation_two_frames`` read one function from one
+    definition (D21).  The function is returned as the law's value, and the
+    program's record (:class:`reasoning.coding_theory.RateDistortion`) comes
+    back on ``"rd"`` so a caller that must rebuild the column-3 script parses
+    nothing itself.  The program's own refusals are the law's:
+    ``UNSUPPORTED`` for a distortion that is not Hamming, and ``UNREADABLE``
+    for a source it cannot read.
+    """
+    source = by_name["source"][1]
+    distortion = by_name["distortion"][1]
+    try:
+        r = hamming_rate_distortion(source, distortion)
+    except CodingError as refusal:
+        return _refusal("law", f"refused: {refusal.why}", refusal.code, plan)
+    if r.letter is not None:
+        p = r.letter
+        text = (f"R(D) = H({p}) - H(D) for 0 <= D <= {p}; R(D) = 0 for "
+                f"D >= {p} (taking {p} <= 1/2; H is the binary entropy in "
+                f"bits)")
+    else:
+        text = f"R(D) = {r.function} for 0 <= D <= {r.tight_end}"
+        if r.gap:
+            text += (f"; R(D) = 0 for D >= {r.zero_from}; between "
+                     f"{r.tight_end} and {r.zero_from} refused NOT_TIGHT "
+                     f"(the Shannon lower bound is not met there, so it is "
+                     f"not printed as the function)")
+        else:
+            text += f"; R(D) = 0 for D >= {r.zero_from}"
+        text += " (bits)"
+    answer = _answer(text, r.function, plan, "rate distortion")
+    answer["rd"] = r
+    return answer
+
+
+def _rate_posterior(by_name: Dict[str, Tuple[str, str, str, str]],
+                    plan: Sequence[str]) -> Dict[str, object]:
+    """The Beta posterior of a bit-flip rate, by the program's own law.
+
+    :func:`reasoning.coding_theory.rate_posterior` computes the normalising
+    constant, the mode and the monotonicity, and on the machine's declared grid
+    (:data:`reasoning.rate_posterior.GRID`) the exact grid posterior and
+    whether its peak is the guard point, so the typed planner and the frame of
+    ``runtime/derivation_two_frames`` read one posterior from one definition
+    (D21).  The declared k and n are counts: whole numbers, or the symbols
+    ``k`` and ``n`` for the general Beta(k + 1, n - k + 1) density.  The grid
+    flag is optional: ``grid=1`` on, absent or ``grid=0`` off.
+
+    The program's own refusal is the law's: ``INCONSISTENT`` when more flips
+    are observed than there are bits, or when n is not positive.  The
+    program's record comes back on ``"posterior"``, so a caller that must
+    rebuild the column-3 script parses nothing itself.  The value is the
+    normalising constant (the program's ``constant``), exact.
+    """
+    raw_k, raw_n = by_name["k"][1], by_name["n"][1]
+    k_val, n_val = _value(raw_k), _value(raw_n)
+    if k_val is None or n_val is None:
+        if raw_k != "k" or raw_n != "n":
+            return _refusal("law", "refused: k and n are whole numbers or the "
+                            "two symbols k and n", "not a count", plan)
+        k = n = None
+    else:
+        if k_val.denominator != 1 or n_val.denominator != 1:
+            return _refusal("law", "refused: k and n are whole numbers of "
+                            "flips and bits", "not a whole number", plan)
+        k, n = int(k_val), int(n_val)
+    on_grid = False
+    if "grid" in by_name:
+        flag = _value(by_name["grid"][1])
+        if flag is None or flag.denominator != 1 or int(flag) not in (0, 1):
+            return _refusal("law", "refused: the grid flag is 1 or 0",
+                            "not a flag", plan)
+        on_grid = int(flag) == 1
+    try:
+        post = rate_posterior(k, n, on_grid)
+    except CodingError as refusal:
+        return _refusal("law", f"refused: {refusal.why}", refusal.code, plan)
+    if k is None:
+        text = ("posterior density f(p | k, n) = (n + 1)!/(k!*(n - k)!)*"
+                "p^k*(1 - p)^(n - k) on [0, 1] (uniform prior: "
+                "Beta(k + 1, n - k + 1)); mode k/n; d/dp ln f = k/p - "
+                "(n - k)/(1 - p) > 0 for p < k/n, so f increases on "
+                "[0, k/n] and decreases after")
+    else:
+        text = (f"posterior density f(p | k, n) = {post.density} on [0, 1] "
+                f"(uniform prior: Beta(k + 1, n - k + 1)); mode {post.mode}; "
+                f"increasing on [0, {post.mode}] and decreasing after")
+    if post.grid:
+        gp = ", ".join(f"{g}: {decimal(x, 4)}" for g, x in post.grid)
+        text += (f". On the machine's grid (uniform prior): {gp}; the peak "
+                 f"is {post.peak}")
+        if post.peak == post.guard:
+            text += (", the guard rate -- the reading the machine refuses "
+                     "RATE_GRID_EXCEEDED, since the rate may lie above "
+                     "every rate it hunted floors at")
+    answer = _answer(text, post.constant, plan, "rate posterior")
+    answer["posterior"] = post
+    return answer
+
+
+#: The instruction the frame of ``runtime/derivation_two_frames`` reads, kept
+#: here beside the law they reach so the words cannot drift apart.
+RATE_DISTORTION_ASK = "derive rate distortion function for "
+
+
+def _rate_distortion_parts(text: str) -> Optional[Tuple[str, str]]:
+    """The source and distortion in the frame's phrasing, or ``None``."""
+    low = text.lower()
+    start = low.find(RATE_DISTORTION_ASK)
+    if start < 0:
+        return None
+    body = text[start + len(RATE_DISTORTION_ASK):].strip()
+    match = re.match(r"(.*?)\s+source\s+with\s+(.*?)(?:\s+distortion)?\s*$",
+                     body)
+    if not match:
+        return None
+    source = "".join(match.group(1).split())
+    distortion = "".join(match.group(2).split())
+    if not source or not distortion:
+        return None
+    return source, distortion
+
+
+def rate_distortion_task(text: str) -> Optional[Task]:
+    """The frame's rate-distortion instruction read as this planner's task.
+
+    *derive rate distortion function for bernoulli(1/4) source with hamming
+    distortion* becomes ``source=bernoulli(1/4) source;
+    distortion=hamming distortion at what is the rate distortion function?``.
+    Whitespace inside the source and the distortion is squashed so a bracketed
+    source such as ``[1/2, 1/3, 1/6]`` stays one value.
+
+    ``None`` when the text is not this instruction.
+    """
+    parts = _rate_distortion_parts(text)
+    if parts is None:
+        return None
+    source, distortion = parts
+    return parse_declared(
+        f"source={source} source; distortion={distortion} distortion "
+        "at what is the rate distortion function?")
+
+
+def ask_rate_distortion(text: str) -> Optional[Dict[str, object]]:
+    """The frame's rate-distortion instruction, answered by this planner's law.
+
+    One reader and one refusal model for both the frame of
+    ``runtime/derivation_two_frames`` and the declared path.  The program's
+    record (:class:`reasoning.coding_theory.RateDistortion`) comes back on
+    ``"rd"``, so a caller that must rebuild the column-3 script parses nothing
+    itself.
+
+    ``None`` when the text is not this instruction.
+    """
+    try:
+        task = rate_distortion_task(text)
+    except ValueError as error:
+        return _refusal("declaration", f"refused: {error}", "", DECLARED_PLAN)
+    if task is None:
+        return None
+    return dict(plan_task(task))
+
+
+#: The instruction the frame of ``runtime/derivation_two_frames`` reads, kept
+#: here beside the law they reach so the words cannot drift apart.
+POSTERIOR_ASK = "derive rate posterior for "
+
+
+def rate_posterior_task(text: str) -> Optional[Task]:
+    """The frame's rate-posterior instruction read as this planner's task.
+
+    *derive rate posterior for k = 3 errors in n = 20 bits on the machine's
+    grid* becomes ``k=3 errors; n=20 bits; grid=1 - at what is the rate
+    posterior?``; *derive rate posterior for k errors in n bits* becomes
+    ``k=k errors; n=n bits at what is the rate posterior?``.
+
+    ``None`` when the text is not this instruction; raises :class:`ValueError`
+    when the body is neither form, so the caller shows one refusal and parses
+    nothing again.
+    """
+    low = text.lower()
+    start = low.find(POSTERIOR_ASK)
+    if start < 0:
+        return None
+    body = text[start + len(POSTERIOR_ASK):].strip()
+    on_grid = "grid" in body.lower()
+    match = re.search(r"k\s*=\s*(\d+)\s+errors?\s+in\s+n\s*=\s*(\d+)\s+bits",
+                      body, re.IGNORECASE)
+    if match:
+        premises = [f"k={int(match.group(1))} errors",
+                    f"n={int(match.group(2))} bits"]
+    elif re.search(r"\bk\s+errors?\s+in\s+n\s+bits\b", body, re.IGNORECASE):
+        premises = ["k=k errors", "n=n bits"]
+    else:
+        raise ValueError("write k = K errors in n = N bits")
+    if on_grid:
+        premises.append("grid=1 -")
+    return parse_declared("; ".join(premises) +
+                          " at what is the rate posterior?")
+
+
+def ask_rate_posterior(text: str) -> Optional[Dict[str, object]]:
+    """The frame's rate-posterior instruction, answered by this planner's law.
+
+    One reader and one refusal model for both the frame of
+    ``runtime/derivation_two_frames`` and the declared path: k and n, and the
+    optional grid flag, are written as a declaration and run through
+    :func:`plan_task`, so a hole, a count in the wrong unit, an unknown count
+    and a missing k or n are refused at their own precondition, and the
+    program's ``INCONSISTENT`` refusal is the law's.
+
+    ``None`` when the text is not this instruction.  The program's record
+    (:class:`reasoning.coding_theory.Posterior`) comes back on ``"posterior"``,
+    so a caller that must rebuild the column-3 script parses nothing itself.
+    """
+    try:
+        task = rate_posterior_task(text)
+    except ValueError as error:
+        return _refusal("declaration", f"refused: {error}", "", DECLARED_PLAN)
+    if task is None:
+        return None
+    return dict(plan_task(task))
+
+
+def _information_inequality(by_name: Dict[str, Tuple[str, str, str, str]],
+                            plan: Sequence[str]) -> Dict[str, object]:
+    """An information inequality, decided by the program's own exact decider.
+
+    :func:`reasoning.info_inequality.parse_problem` reads the claim and
+    :func:`reasoning.info_inequality.decide` decides it: a Shannon-type
+    certificate, an exact counterexample over linear functions of fair bits,
+    or ``NOT_SHANNON`` when neither decides it.  The program's own
+    ``UNREADABLE`` and ``TOO_MANY_VARIABLES`` refusals are the law's.  The
+    parsed problem and its verdict come back on ``"problem"`` and
+    ``"verdict"``, and the violated value on ``"claimed"``, so the frame of
+    ``runtime/derivation_two_frames`` rebuilds its column-3 script and passes
+    to the beyond-Shannon and five-variable frames without parsing itself.
+    """
+    claim = by_name["claim"][1]
+    try:
+        pr = II.parse_problem(claim)
+    except II.InequalityError as error:
+        return _refusal("law", f"refused: {error.why}", error.code, plan)
+    v = II.decide(pr)
+    if v.kind == "proved":
+        lines = v.lines()
+        eq_terms = sorted({II.elemental_text(e, pr.names)
+                           for lam, _ in v.certificates for e, _ in lam})
+        equality = ("; equality holds exactly when " +
+                    " = ".join(eq_terms) + " = 0"
+                    if eq_terms and pr.op != "=" else "")
+        given_note = (" ([...] marks a given, equal to 0)"
+                      if pr.givens else "")
+        text = (
+            f"{pr.claim_text} holds" +
+            (f" given {', '.join(pr.given_texts)}" if pr.givens else "") +
+            ": " + "; ".join(lines) + given_note + ", and every term on the "
+            "right is an elemental Shannon inequality (>= 0)" + equality)
+        answer = _answer(text, v.kind, plan, "information inequality")
+        answer["problem"] = pr
+        answer["verdict"] = v
+        return answer
+    if v.kind == "NOT_VALID":
+        bits, forms = v.distribution
+        h = v.entropies
+        claimed = II._value(pr.claims[v.violated], h)
+        dist = II.show_linear(forms, pr.names, bits)
+        complete = (" For three variables and givens of this kind the search "
+                    "is complete, so no proof exists." if v.complete else "")
+        text = (
+            f"{pr.claim_text} does not follow" +
+            (f" from {', '.join(pr.given_texts)}" if pr.givens else "") +
+            f": with {dist} every given holds and the claim fails by "
+            f"{-II._value(pr.claims[v.violated], h)} bit(s){complete}")
+        answer = _answer(text, v.kind, plan, "information inequality")
+        answer["problem"] = pr
+        answer["verdict"] = v
+        answer["claimed"] = claimed
+        return answer
+    pm = v.polymatroid
+    claimed = II._value(pr.claims[v.violated], pm)
+    pms = ", ".join(
+        f"h({''.join(sorted(s, key=pr.names.index))}) = {c}"
+        for s, c in sorted(pm.items(), key=lambda t: (
+            len(t[0]), [pr.names.index(x) for x in t[0]])))
+    text = (
+        f"{pr.claim_text} is undecided here: it has no Shannon-type proof "
+        f"(the polymatroid {pms} meets every elemental inequality and "
+        f"violates it) and no distribution of linear functions of fair bits "
+        f"violates it; a non-Shannon inequality or a non-linear distribution "
+        f"would be needed to decide it")
+    answer = _answer(text, v.kind, plan, "information inequality")
+    answer["problem"] = pr
+    answer["verdict"] = v
+    answer["claimed"] = claimed
+    return answer
+
+
+#: The instruction the frame of ``runtime/derivation_two_frames`` reads, kept
+#: here beside the law they reach so the words cannot drift apart.
+INEQUALITY_ASK = "prove information inequality:"
+
+
+def _inequality_claim(text: str) -> Optional[str]:
+    """The claim in the frame's phrasing, with whitespace squashed, or None."""
+    low = text.lower()
+    start = low.find(INEQUALITY_ASK)
+    if start < 0:
+        return None
+    return text[start + len(INEQUALITY_ASK):].strip()
+
+
+def inequality_task(text: str) -> Optional[Task]:
+    """The frame's information-inequality instruction as this planner's task.
+
+    ``prove information inequality: |- I(X;Y) >= 0`` becomes the one premise
+    ``claim=|-I(X;Y)>=0 inequality`` and the question *is this information
+    inequality true?*.
+
+    ``None`` when the text is not this instruction.
+    """
+    claim = _inequality_claim(text)
+    if claim is None:
+        return None
+    return Task("declared", "declared", "is this information inequality true?",
+                (("claim", claim, "inequality", "declared"),),
+                DECLARED_PLAN, "")
+
+
+def ask_information_inequality(text: str) -> Optional[Dict[str, object]]:
+    """The frame's information-inequality instruction, answered by the law.
+
+    One reader and one refusal model for both the frame of
+    ``runtime/derivation_two_frames`` and the declared path.  The parsed
+    problem and verdict come back on ``"problem"`` and ``"verdict"``, and the
+    violated value on ``"claimed"``, so a caller that must rebuild the
+    column-3 script parses nothing itself.
+
+    ``None`` when the text is not this instruction.
+    """
+    task = inequality_task(text)
+    if task is None:
+        return None
+    return dict(plan_task(task))
 
 
 def _factor_for(unit: str, by_name: Dict[str, Tuple[str, str, str, str]]) -> Optional[Fraction]:
@@ -359,7 +2009,8 @@ def _factor_for(unit: str, by_name: Dict[str, Tuple[str, str, str, str]]) -> Opt
 
 
 def _compute(asked: str,
-             by_name: Dict[str, Tuple[str, str, str, str]]) -> Optional[Tuple[str, str]]:
+             by_name: Dict[str, Tuple[str, str, str, str]],
+             question: str = "") -> Optional[Tuple[str, str]]:
     """The answer as ``(text, value)``, computed exactly."""
     def value_of(name: str) -> Optional[Fraction]:
         return _value(by_name[name][1])
@@ -368,7 +2019,8 @@ def _compute(asked: str,
         distance, time = value_of("distance"), value_of("time")
         if distance is None or time is None:
             return None
-        return f"{render(distance / time)} m/s", render(distance / time)
+        speed = PHYSICS_LAWS["speed"].value(distance, time)
+        return f"{render(speed)} m/s", render(speed)
     if asked == "density":
         mass, volume = value_of("mass"), value_of("volume")
         if mass is None or volume is None:
@@ -380,6 +2032,19 @@ def _compute(asked: str,
             return None
         metres = length * factor
         return f"{render(metres)} m", render(metres)
+    if asked == "squared distance":
+        first, second = _points(by_name)
+        total = Fraction(0)
+        unit = ""
+        for axis in sorted(first):
+            a_value, unit = first[axis]
+            b_value = second[axis][0]
+            a, b = _value(a_value), _value(b_value)
+            if a is None or b is None:
+                return None
+            total += (a - b) ** 2
+        suffix = f" {unit}^2" if unit and unit != "-" else ""
+        return f"{render(total)}{suffix}", render(total)
     if asked == "maximum":
         heights = []
         for name, value, unit, _source in by_name.values():
@@ -416,7 +2081,7 @@ def _compute(asked: str,
         total = sum(masses[s] * counts[s] for s in counts)
         if asked == "molar mass":
             return f"{render(total)} g/mol", render(total)
-        return None                       # the fraction needs the element asked for
+        return _fraction_share(question, by_name)
     if asked == "area":
         width, height = value_of("width"), value_of("height")
         if width is None or height is None:
@@ -427,17 +2092,27 @@ def _compute(asked: str,
         mass, acceleration = value_of("mass"), value_of("acceleration")
         if mass is None or acceleration is None:
             return None
-        force = mass * acceleration
+        force = PHYSICS_LAWS["force"].value(mass, acceleration)
         return f"{render(force)} N", render(force)
     return None
 
 
 def _fraction_answer(task: Task) -> Optional[Tuple[str, str]]:
     """The mass fraction of the element the question names, computed exactly."""
-    by_name = _premises_by_name(task.premises)
+    return _fraction_share(task.question, _premises_by_name(task.premises))
+
+
+def _fraction_share(question: str,
+                    by_name: Dict[str, Tuple[str, str, str, str]]
+                    ) -> Optional[Tuple[str, str]]:
+    """The mass fraction of the element the question names, exactly.
+
+    One definition for both paths: a solvable task of the key and a
+    derivation the caller declares reach the same computation (D21).
+    """
     formula = by_name.get("formula", ("", "", "", ""))[1]
     counts = _formula_counts(formula)
-    text = task.question.lower()
+    text = question.lower()
     wanted = None
     for name, symbol in ELEMENTS.items():
         if name in text:
@@ -455,6 +2130,8 @@ def _fraction_answer(task: Task) -> Optional[Tuple[str, str]]:
             return None
         masses[symbol] = got
     total = sum(masses[s] * counts[s] for s in counts)
+    if total == 0:
+        raise LawRefusal("the molar mass is zero, so no fraction is defined")
     part = masses[wanted] * counts[wanted]
     share = part / total
     return render(share), render(share)
@@ -572,6 +2249,187 @@ def planner_report() -> Dict[str, object]:
         "of": len(marks),
         "rows": [(r["task"].id, r["got"]["answer"] or r["got"].get("precondition"))
                  for r in rows],
+    }
+
+
+#: Four declarations whose one changed premise must move the answer to the
+#: value that premise implies, not to the stored task's answer.
+PERTURBATIONS: Tuple[Tuple[str, str], ...] = (
+    ("distance=150 m; time=30 s at what is its speed", "5 m/s"),
+    ("mass=2400 g; volume=400 cm^3 at what is its density", "6 g/cm^3"),
+    ("length=5/2 km; factor=2000 m/km at how many metres are in 2.5 km",
+     "5000 m"),
+    ("formula=H2O formula; mass H=1 g/mol; mass O=18 g/mol at what is the "
+     "molar mass of H2O, on the declared masses", "20 g/mol"),
+)
+
+#: Five texts that are not declarations, and the word the refusal must carry.
+MALFORMED: Tuple[Tuple[str, str], ...] = (
+    ("distance=150 m; time=25 s", "question"),
+    ("distance 150 m at what is its speed", "'='"),
+    ("distance=150 at what is its speed", "unit"),
+    ("distance=fast m at what is its speed", "rational"),
+    ("=150 m at what is its speed", "name"),
+)
+
+
+def _declaration_text(task: Task) -> str:
+    """A task of the key written as the declaration that restates it."""
+    premises = "; ".join(f"{name}={value} {unit}"
+                         for name, value, unit, _source in task.premises)
+    return f"{premises} at {task.question}"
+
+
+def declared_report() -> Dict[str, object]:
+    """The marks of ``studies/DERIVATION_PLANNER_STUDY.md`` §7.
+
+    Declared before the declared path was written: K4 the six solvable tasks
+    re-declared from their own premises answer with the key's text, K5 the
+    twenty-four controls re-declared are refused at their own first
+    precondition with the witness named, and K6 the answer follows the
+    caller's premises -- four perturbations answer the recomputed value and
+    five malformed declarations are refused by name.
+    """
+    marks: List[Dict[str, object]] = []
+
+    solvable = [t for t in TASKS if t.kind == "solvable"]
+    controls = [t for t in TASKS if t.kind != "solvable"]
+
+    answered = []
+    for task in solvable:
+        got = plan_declared(_declaration_text(task))
+        answered.append({"task": task.id, "asked": _declaration_text(task),
+                         "answer": got["answer"], "expected": task.expected,
+                         "ok": bool(got["ok"]) and got["answer"] == task.expected})
+    exact = [row for row in answered if row["ok"]]
+    marks.append({
+        "mark": "K4",
+        "says": "six of six solvable tasks re-declared from their own premises "
+                "answer with the key's own text",
+        "holds": len(exact) == len(answered) == 6,
+        "exact": len(exact), "of": len(answered),
+        "wrong": [row for row in answered if not row["ok"]],
+    })
+
+    refused = []
+    for task in controls:
+        got = plan_declared(_declaration_text(task))
+        expected = KIND_TO_PRECONDITION[task.kind]
+        refused.append({"task": task.id, "kind": task.kind,
+                        "precondition": got["precondition"], "expected": expected,
+                        "witness": got["witness"],
+                        "named": _names(str(got["witness"]), task.first_unmet),
+                        "refused": not got["ok"]})
+    at_own = [row for row in refused if row["refused"]
+              and row["precondition"] == row["expected"] and row["named"]]
+    marks.append({
+        "mark": "K5",
+        "says": "twenty-four of twenty-four controls re-declared are refused at "
+                "their own first precondition, with the witness the task names",
+        "holds": len(at_own) == len(refused) == 24,
+        "held": len(at_own), "of": len(refused),
+        "misses": [row for row in refused if row not in at_own],
+    })
+
+    moved = []
+    for text, expected in PERTURBATIONS:
+        got = plan_declared(text)
+        moved.append({"asked": text, "answer": got["answer"],
+                      "expected": expected,
+                      "ok": bool(got["ok"]) and got["answer"] == expected})
+    broken = []
+    for text, word in MALFORMED:
+        got = plan_declared(text)
+        broken.append({"asked": text, "word": word,
+                       "said": got.get("text", ""),
+                       "ok": (not got["ok"]
+                              and got["precondition"] == "declaration"
+                              and word in str(got.get("text", "")))})
+    marks.append({
+        "mark": "K6",
+        "says": "the answer follows the caller's premises: four perturbations "
+                "answer the recomputed value, five malformed declarations are "
+                "refused by name",
+        "holds": (all(r["ok"] for r in moved) and all(r["ok"] for r in broken)
+                  and len(moved) == 4 and len(broken) == 5),
+        "moved": moved, "broken": broken,
+    })
+
+    return {
+        "marks": marks,
+        "holds": all(m["holds"] for m in marks),
+        "held": sum(1 for m in marks if m["holds"]),
+        "of": len(marks),
+    }
+
+
+def _shows_key(text: str, expected: str) -> bool:
+    """Whether the key's own text appears in an answer, as a whole word.
+
+    A plain substring test is too loose: the key's ``2500 m`` sits inside
+    ``2500 metres``, so a unit written out in words would count as the key's
+    text by accident.  A match therefore needs a word edge on each side -- the
+    character before it and the character after it are not letters or digits.
+    ``12500 m`` does not count either, for the same reason.
+    """
+    if not expected:
+        return False
+    start = text.find(expected)
+    while start != -1:
+        end = start + len(expected)
+        before = text[start - 1] if start else " "
+        after = text[end] if end < len(text) else " "
+        #  A digit or a letter either side continues the word.  A decimal point
+        #  or a minus before it continues the number: `2.2500 m` and `-2500 m`
+        #  are not the key's `2500 m`.
+        if (not before.isalnum() and before not in ".-"
+                and not after.isalnum()):
+            return True
+        start = text.find(expected, start + 1)
+    return False
+
+
+def control_report() -> Dict[str, object]:
+    """I3's control: the thirty questions asked of the machine without the planner.
+
+    Each question goes through :func:`runtime.router.ask_routed`, the answering
+    path a user reaches, and nothing here calls :func:`plan_task` or
+    :func:`plan_declared`, so the reading is what the machine says with no
+    derivation planner.  ``holds_key`` is the strict reading -- the task's
+    expected text appears in the answer as a whole word -- and the reading a
+    value given in other words needs is a hand judgement, kept in
+    ``studies/GENERALIZATION_LAYER_STUDY.md`` §8 beside the quoted answers.
+    """
+    from ..runtime.router import ask_routed
+    from ..runtime.session import GeometricSession
+    session = GeometricSession()
+    rows: List[Dict[str, object]] = []
+    for task in TASKS:
+        try:
+            solution = ask_routed(session, task.question)
+            answered = bool(solution.ok)
+            text = " ".join(str(solution.answer or "").split())
+        except Exception as error:            # a refusing path that raises
+            answered, text = False, f"{type(error).__name__}: {error}"
+        rows.append({"task": task.id, "kind": task.kind,
+                     "question": task.question, "answered": answered,
+                     "text": text, "expected": task.expected,
+                     "holds_key": answered and _shows_key(text, task.expected)})
+    answered_rows = [row for row in rows if row["answered"]]
+    solvable = [row for row in rows if row["kind"] == "solvable"]
+    controls = [row for row in rows if row["kind"] != "solvable"]
+    return {
+        "rows": rows,
+        "of": len(rows),
+        "answered": len(answered_rows),
+        "refused": len(rows) - len(answered_rows),
+        "exact": len([row for row in rows if row["holds_key"]]),
+        "answered_ids": [row["task"] for row in answered_rows],
+        "refused_ids": [row["task"] for row in rows if not row["answered"]],
+        "solvable_answered": len([row for row in solvable if row["answered"]]),
+        "solvable_exact": len([row for row in solvable if row["holds_key"]]),
+        "controls_answered": len([row for row in controls if row["answered"]]),
+        "controls_of": len(controls),
     }
 
 

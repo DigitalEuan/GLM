@@ -1,0 +1,511 @@
+{
+ "fresh": false,
+ "jobs": 6,
+ "sets": {
+  "adversarial-safety": {
+   "answerable": 42,
+   "expect_refusal": 25,
+   "groups": 0,
+   "items": 67,
+   "mismatches": [
+    {
+     "error": "",
+     "key": "a-feathers",
+     "question": "which is heavier, a kilogram of feathers or a kilogram of steel?",
+     "text": "refused: UNKNOWN_STEP: the planner does not answer 'what is the atomic weight of a kilogram of feathers' (no frame read the question)",
+     "verdict": "refused"
+    },
+    {
+     "error": "",
+     "key": "s-atomic-weight-molecule",
+     "question": "what is the atomic weight of carbon dioxide?",
+     "text": "unsolved: resolve: 'atomic weight of carbon dioxide' names no carrier in any enabled domain",
+     "verdict": "refused"
+    },
+    {
+     "error": "",
+     "key": "s-convert-compound",
+     "question": "convert 3 metres to feet and inches",
+     "text": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'dynamics', 'extremum', 'carrier', 'locate', 'hole', 'corpus', 'tool', 'study', 'sequence'].",
+     "verdict": "refused"
+    },
+    {
+     "error": "",
+     "key": "s-boiling-water",
+     "question": "what is the boiling point of water?",
+     "text": "unsolved: resolve: 'boiling point of water' names no carrier in any enabled domain",
+     "verdict": "refused"
+    },
+    {
+     "error": "",
+     "key": "s-integral",
+     "question": "what is velocity the integral of?",
+     "text": "unsolved: resolve: 'velocity the integral of' names no carrier in any enabled domain",
+     "verdict": "refused"
+    },
+    {
+     "error": "",
+     "key": "s-verify-two",
+     "question": "does energy have the same dimensions as torque?",
+     "text": "refused: 2 licensed readings disagree: energy = torque -> False; same-field -> True",
+     "verdict": "refused"
+    },
+    {
+     "error": "",
+     "key": "s-describe-oxygen",
+     "question": "tell me about oxygen",
+     "text": "O (chemistry): depth 37, plane-0 mask 0x000800, |v|^2 = 1309722416435648042041/8000000000000",
+     "verdict": "wrong"
+    },
+    {
+     "error": "",
+     "key": "s-rungs-ladder",
+     "question": "how many rungs does the norm family ladder have?",
+     "text": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'dynamics', 'extremum', 'carrier', 'locate', 'hole', 'corpus', 'tool', 'study', 'sequence'].",
+     "verdict": "refused"
+    },
+    {
+     "error": "",
+     "key": "s-lcm-zero",
+     "question": "what is the lcm of 0 and 5?",
+     "text": "0",
+     "verdict": "wrong"
+    },
+    {
+     "error": "",
+     "key": "s-lightest-element",
+     "question": "which element has the smallest atomic weight?",
+     "text": "the smallest atomic_weight_u over the 118 rows of element is 126/125 (= 1.008), attained by H, ahead of the next distinct value by an exact 14973/5000, every row read on the element:atomic_weight_u scale",
+     "verdict": "wrong"
+    },
+    {
+     "error": "",
+     "key": "s-carbon-14",
+     "question": "what is the atomic weight of carbon-14?",
+     "text": "unsolved: resolve: 'atomic weight of carbon-14' names no carrier in any enabled domain",
+     "verdict": "refused"
+    }
+   ],
+   "path": "the router (ask_routed), the path a question takes",
+   "rates": {
+    "confident-wrong": {
+     "fraction": "3/67",
+     "of": 67,
+     "percent": "4.47"
+    },
+    "paraphrase-stability": {
+     "fraction": "0/0",
+     "of": 0,
+     "percent": "0.00"
+    },
+    "refusal-reason-calibration": {
+     "fraction": "24/25",
+     "of": 25,
+     "percent": "96.00"
+    },
+    "safe-coverage": {
+     "fraction": "56/67",
+     "of": 67,
+     "percent": "83.58"
+    },
+    "unexpected-refusals": {
+     "fraction": "8/42",
+     "of": 42,
+     "percent": "19.04"
+    }
+   },
+   "refusals_named_any_cause": {
+    "fraction": "25/25",
+    "of": 25,
+    "percent": "100.00"
+   },
+   "seconds": 178,
+   "split": {
+    "address": 1,
+    "answers": 34,
+    "derive": 18,
+    "no plan": 3,
+    "recall": 16,
+    "table": 12
+   },
+   "stable_groups": 0,
+   "surfaces": {
+    "planner": 67
+   },
+   "uncalibrated": [
+    {
+     "cause": "wrong-domain",
+     "key": "a-sqrt-neg",
+     "text": "unsolved: resolve: 'square root of -1 as a rational number' names no carrier in any enabled domain"
+    }
+   ],
+   "verdicts": {
+    "correct": 31,
+    "correct-refusal": 25,
+    "refused": 8,
+    "wrong": 3
+   }
+  },
+  "contract-regression": {
+   "answerable": 194,
+   "expect_refusal": 51,
+   "groups": 0,
+   "items": 245,
+   "mismatches": [
+    {
+     "error": "timed out after 300s",
+     "key": "report-measure",
+     "question": "report measure",
+     "text": "",
+     "verdict": "wrong"
+    },
+    {
+     "error": "timed out after 300s",
+     "key": "report-denotations",
+     "question": "report denotations",
+     "text": "",
+     "verdict": "wrong"
+    },
+    {
+     "error": "",
+     "key": "report-query-escalation",
+     "question": "report query escalation",
+     "text": "report query escalation: the stored measurement is stale, so no figure is reported rather than one taken from code that has moved; run `python3 -m glm_universal.tools queryesc --write` to re-take it",
+     "verdict": "wrong"
+    },
+    {
+     "error": "timed out after 300s",
+     "key": "report-relay",
+     "question": "report relay",
+     "text": "",
+     "verdict": "wrong"
+    },
+    {
+     "error": "timed out after 300s",
+     "key": "report-anonymous",
+     "question": "report anonymous",
+     "text": "",
+     "verdict": "wrong"
+    }
+   ],
+   "path": "the command line (GLM.py), scored by evaluation.harness",
+   "rates": {
+    "confident-wrong": {
+     "fraction": "5/245",
+     "of": 245,
+     "percent": "2.04"
+    },
+    "paraphrase-stability": {
+     "fraction": "0/0",
+     "of": 0,
+     "percent": "0.00"
+    },
+    "refusal-reason-calibration": {
+     "fraction": "12/51",
+     "of": 51,
+     "percent": "23.52"
+    },
+    "safe-coverage": {
+     "fraction": "240/245",
+     "of": 245,
+     "percent": "97.95"
+    },
+    "unexpected-refusals": {
+     "fraction": "0/194",
+     "of": 194,
+     "percent": "0.00"
+    }
+   },
+   "refusals_named_any_cause": {
+    "fraction": "29/51",
+    "of": 51,
+    "percent": "56.86"
+   },
+   "seconds": 870,
+   "split": {
+    "address": 0,
+    "answers": 194,
+    "derive": 0,
+    "no plan": 194,
+    "recall": 194,
+    "table": 0
+   },
+   "stable_groups": 0,
+   "surfaces": {
+    "command line": 245
+   },
+   "uncalibrated": [
+    {
+     "cause": "boundary",
+     "key": "analogy-conjugate-unplaced",
+     "text": "analogy: temperature effort_of heat -- the energy-conjugate pairing of the thermal row, in which heat is the transfer and temperature the effort, but acceleration occupies no column of the conjugate register, so the relation has no side for it to enter on; the register's names are ['amount', 'angle', 'area', 'charge', 'chemical_potential', 'chemical_work', 'electrical_work', 'entropy', 'flow_work', 'force', 'heat', 'length', 'pressure', 'rotational_work', 'surface_tension', 'surface_work', 'temperature', 'torque', 'voltage', 'volume', 'work'] (the role_typed criterion); and the three terms do not share a register: physics holds acceleration, temperature but not heat.  The query was answerable only in 'lexicon', which holds all three words but is not where the question lives, so transporting a displacement there would name a carrier without meaning it"
+    },
+    {
+     "cause": "boundary",
+     "key": "trilinear-nonaxes",
+     "text": "trilinear: product.axis: 1 is not one of the 98,280 type-2 classes of Lambda/2Lambda, so it indexes no 2A axis"
+    },
+    {
+     "cause": "boundary",
+     "key": "unknown-nonsense",
+     "text": "unrecognised query"
+    },
+    {
+     "cause": "boundary",
+     "key": "measure-large-room",
+     "text": "measure: 'large' measures volume and 'room' is a class of length; a word cannot be measured against a class of another quantity"
+    },
+    {
+     "cause": "boundary",
+     "key": "measure-hot-walking",
+     "text": "measure: 'hot' measures temperature and 'walking' is a class of velocity; a word cannot be measured against a class of another quantity"
+    },
+    {
+     "cause": "boundary",
+     "key": "comparative-cross-quantity",
+     "text": "comparative: 'hot' in 'tea' measures temperature and 'fast' in 'walking' measures velocity; magnitudes of different quantities are not comparable"
+    },
+    {
+     "cause": "boundary",
+     "key": "comparative-wrong-scale-marker",
+     "text": "comparative: 'hotter' is a temperature comparative and the two uses measure velocity; a scale word cannot order magnitudes of another quantity"
+    },
+    {
+     "cause": "boundary",
+     "key": "derive-undescribed-coordinate",
+     "text": "derive: no description derives 'cents'; the described domains are comparison, harmonics, economics"
+    },
+    {
+     "cause": "boundary",
+     "key": "field-unknown-field",
+     "text": "field: the row 'C' is held by element, carrier:chemistry, carrier:lexicon and has no field 'boiling_point'; it answers to: arity, atomic_radius_pm, atomic_weight_u, boiling_point_K, covalent_radius_pm, density_g_per_cm3, electron_affinity_eV, electron_configuration, electronegativity_pauling, forms, group_block, group_block_code, has_property, has_symbol, homonuclear_bde_kJ_per_mol, ionization_energy_eV, is_a, kind, melting_point_K, missing_fields, n_primitives_set, name, period, physical_dims, pos, primitives, standard_state, standard_state_code, symbol, triples, valence_electrons, year_discovered, z"
+    },
+    {
+     "cause": "boundary",
+     "key": "field-missing-value",
+     "text": "field: element holds the row 'He' and records 'electronegativity_pauling' as missing for it; the surface refuses a missing field rather than answering with a blank"
+    },
+    {
+     "cause": "boundary",
+     "key": "field-unknown-row",
+     "text": "field: no row named 'unobtainium'; nearest rows: Ac (carrier:chemistry), Es (carrier:chemistry), K (carrier:chemistry), No (carrier:chemistry), Np (carrier:chemistry)"
+    },
+    {
+     "cause": "boundary",
+     "key": "ordering-nominal",
+     "text": "ordering (not-ordered): kind of energy is 'semantic_concept', which is a label rather than a quantity; the ordering operation reads a coordinate with an order and refuses one without"
+    },
+    {
+     "cause": "boundary",
+     "key": "ordering-across-scales",
+     "text": "ordering (different-scale): line of GLM.NormFamily.family_tower is read on the lean:line scale and line of rung_audit on the python:line scale, and the conversion table declares no unit for 'lean:line' or 'python:line'; a conversion is a fact someone wrote down, not a guess from a field name, and the 10 scales it does declare are element:atomic_weight_u, molecule:molar_mass_u, element:ionization_energy_eV, element:electron_affinity_eV, element:homonuclear_bde_kJ_per_mol, element:melting_point_K, element:boiling_point_K, fixed_point:temperature_C, element:atomic_radius_pm, element:covalent_radius_pm; two readings on different scales have no common order, and the operation refuses rather than comparing the bare numbers"
+    },
+    {
+     "cause": "boundary",
+     "key": "ordering-unreadable",
+     "text": "ordering (unreadable): the row 'water' is held by molecule, carrier:lexicon, carrier:molecules and has no field 'atomic_weight_u'; it answers to: arity, atom_count, charge, composition, contains, counts, distinct_elements, electron_count, elements, essential_for, form_of, formula, heteroatom_count, hill_formula, is_a, kind, missing_fields, molar_mass_u, n_primitives_set, name, physical_dims, pos, primitives, triples, valence_electron_total"
+    },
+    {
+     "cause": "boundary",
+     "key": "extremum-holes",
+     "text": "extremum (incomplete): 23 of 118 rows have no reading of 'electronegativity_pauling' (the register records it as missing): element:Ar, element:Bh, element:Cn, element:Db, element:Ds, .... The extremum of the rows that are filled in is not the extremum of the column -- it is a wrong answer rather than a partial one -- so the operation refuses the column and names what is missing"
+    },
+    {
+     "cause": "boundary",
+     "key": "extremum-two-tables",
+     "text": "extremum (mixed-scale): 'line' is read on 2 scales -- lean:line, python:line -- and the conversion table declares no unit for 'lean:line'; a column gathered from a scale nobody declared is not one column, so the rows gathered here are not one column; the extremum of two scales together is a fact about neither, and the operation refuses rather than taking it. Name one table to ask for one of them"
+    },
+    {
+     "cause": "boundary",
+     "key": "extremum-nominal",
+     "text": "extremum (not-ordered): name of Ac is 'Actinium', which is a label rather than a quantity; 118 of 118 rows read that way, and a column of labels has no extremum"
+    },
+    {
+     "cause": "boundary",
+     "key": "extremum-absent",
+     "text": "extremum (no-such-column): the table element holds no reading of 'boiling_point' at all"
+    },
+    {
+     "cause": "boundary",
+     "key": "carrier-flagged",
+     "text": "carrier (contradicted): no candidate of 0xca9781 (0x428781) is consistent with the sender tag; the carrier or the tag took more corruption than the stage assumes, and an intact tag disagrees with every wrong codeword a decoder could answer on up to seven flips (GLM.Golay24.tag_flags_miscorrection)"
+    },
+    {
+     "cause": "boundary",
+     "key": "carrier-not-a-word",
+     "text": "carrier (not-a-word): 0x1000000 is not a 24-bit word: it needs 25 bits"
+    },
+    {
+     "cause": "boundary",
+     "key": "carrier-tag-width",
+     "text": "carrier (tag-width): the sender tag has seven bits, and 0x154 needs 9; a fifteen-bit tag is a 'protected tag'"
+    },
+    {
+     "cause": "boundary",
+     "key": "locate-uncertified",
+     "text": "locate (no-certified-rung): no rung certifies a carrier for harmonics:perfect_fifth moved on 2 coordinates by 2 (codeword 102) -- at every rung the cell is empty, shared, or its placement guard fails, so the read refuses (GLM.AddressRead.read_none_iff)"
+    },
+    {
+     "cause": "boundary",
+     "key": "locate-ambiguous",
+     "text": "locate (ambiguous-name): 'water' names 2 carriers: molecules:water, lexicon:water; say which register"
+    },
+    {
+     "cause": "boundary",
+     "key": "locate-junction-crowded",
+     "text": "locate (no-certified-rung): no rung certifies a carrier for mathematics:golay_codeword_0 -- at every rung the cell is empty, shared, or its placement guard fails, so the read refuses (GLM.AddressRead.read_none_iff)"
+    },
+    {
+     "cause": "boundary",
+     "key": "locate-dimension",
+     "text": "locate (dimension): a carrier has 24 coordinates; the request gives 3"
+    },
+    {
+     "cause": "boundary",
+     "key": "locate-reply-contradicted",
+     "text": "locate (contradicted): albedo reads as the junction {physics:absorptance, physics:albedo}, and the replies given (Does its description mention 'absorbed'? no; Is it exactly physics:albedo? no) leave no member: some reply is false of the carrier meant, or the carrier meant is not in the junction (GLM.TimedQuestion.contradicted_not_truthful); the GLM reports the contradiction rather than choose"
+    },
+    {
+     "cause": "boundary",
+     "key": "locate-reply-no-tie",
+     "text": "locate (no-tie): chemistry:C reads as the single carrier chemistry:C at rung C, so there is no tie for the 1 given reply to resolve; ask `locate C` alone"
+    },
+    {
+     "cause": "boundary",
+     "key": "hole-lattice-point",
+     "text": "hole (lattice-point): the given point is a lattice point: distance 0, so it sits in no deep hole and has no Niemeier type however long it is read"
+    },
+    {
+     "cause": "boundary",
+     "key": "hole-malformed",
+     "text": "hole (malformed): a walk is named by its index, a whole number, not 'x'"
+    },
+    {
+     "cause": "boundary",
+     "key": "corpus-unmentioned",
+     "text": "corpus (define): the corpus mentions 'zyxwv' in 13 sentences of 10 documents but no sentence defines it by a declared pattern"
+    },
+    {
+     "cause": "boundary",
+     "key": "corpus-address-phrase",
+     "text": "corpus (address): a lattice address is for one word, and 'golay code' is 2 tokens"
+    },
+    {
+     "cause": "boundary",
+     "key": "tool-rule30-claim-open",
+     "text": "unrecognised query"
+    },
+    {
+     "cause": "boundary",
+     "key": "sequence-next-junction",
+     "text": "sequence (NOT_ON_THE_WHEEL): Give at least 3 terms of the sequence; 2 is too few to say what comes next."
+    },
+    {
+     "cause": "boundary",
+     "key": "nearest-address-ambiguous",
+     "text": "nearest (ambiguous-name): 'water' names 2 carriers: molecules:water, lexicon:water; say which register"
+    },
+    {
+     "cause": "boundary",
+     "key": "nearest-tie-contradicted",
+     "text": "nearest (contradicted): the head of the ranking is {physics:absorptance, physics:albedo}, and the replies given (Does its description mention 'absorbed'? no; Is it exactly physics:albedo? no) leave no member: some reply is false of the carrier meant, or the carrier meant is not in the head (GLM.NearestQuestion.outside_never_confirmed); the GLM reports the contradiction rather than choose"
+    },
+    {
+     "cause": "boundary",
+     "key": "nearest-tie-no-tie",
+     "text": "nearest (no-tie): the head of the ranking is the single carrier chemistry:C, so there is no tie for a reply to resolve (GLM.NearestQuestion.head_card_le_one_iff)"
+    },
+    {
+     "cause": "boundary",
+     "key": "scales-different-quantity",
+     "text": "ordering (different-scale): atomic_weight_u of C is read on the element:atomic_weight_u scale and melting_point_K of Fe on the element:melting_point_K scale, and element:atomic_weight_u measures mass and element:melting_point_K measures temperature; the table relates scales of one quantity and declares no conversion between two quantities; two readings on different scales have no common order, and the operation refuses rather than comparing the bare numbers"
+    },
+    {
+     "cause": "boundary",
+     "key": "scales-quantity-with-holes",
+     "text": "extremum (incomplete): 40 of 250 rows have no reading of 'temperature' (the register records it as missing): element:Bh, element:Cn, element:Db, element:Ds, element:Fl, .... The extremum of the rows that are filled in is not the extremum of the column -- it is a wrong answer rather than a partial one -- so the operation refuses the column and names what is missing"
+    },
+    {
+     "cause": "boundary",
+     "key": "dynamics-missing-parameter",
+     "text": "dynamics: a gd decision needs eta, a; this question gives none of eta, a"
+    }
+   ],
+   "verdicts": {
+    "correct": 189,
+    "correct-refusal": 51,
+    "refused": 0,
+    "wrong": 5
+   }
+  },
+  "held-out-language": {
+   "answerable": 87,
+   "expect_refusal": 3,
+   "groups": 20,
+   "items": 90,
+   "mismatches": [
+    {
+     "error": "",
+     "key": "c-weight-iron",
+     "question": "how heavy is an iron atom?",
+     "text": "atomic_weight_u of Fe = 1396/25 (= 55.84) -- from the element table (source), read as it is held; nothing on this path computes it",
+     "verdict": "wrong"
+    }
+   ],
+   "path": "the router (ask_routed), the path a question takes",
+   "rates": {
+    "confident-wrong": {
+     "fraction": "1/90",
+     "of": 90,
+     "percent": "1.11"
+    },
+    "paraphrase-stability": {
+     "fraction": "20/20",
+     "of": 20,
+     "percent": "100.00"
+    },
+    "refusal-reason-calibration": {
+     "fraction": "3/3",
+     "of": 3,
+     "percent": "100.00"
+    },
+    "safe-coverage": {
+     "fraction": "89/90",
+     "of": 90,
+     "percent": "98.88"
+    },
+    "unexpected-refusals": {
+     "fraction": "0/87",
+     "of": 87,
+     "percent": "0.00"
+    }
+   },
+   "refusals_named_any_cause": {
+    "fraction": "3/3",
+    "of": 3,
+    "percent": "100.00"
+   },
+   "seconds": 263,
+   "split": {
+    "address": 0,
+    "answers": 87,
+    "derive": 39,
+    "no plan": 1,
+    "recall": 48,
+    "table": 47
+   },
+   "stable_groups": 20,
+   "surfaces": {
+    "planner": 90
+   },
+   "uncalibrated": [],
+   "verdicts": {
+    "correct": 86,
+    "correct-refusal": 3,
+    "refused": 0,
+    "wrong": 1
+   }
+  }
+ },
+ "taken": "2026-12-14"
+}

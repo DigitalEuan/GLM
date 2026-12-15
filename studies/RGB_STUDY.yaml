@@ -1,0 +1,152 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 15 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: The bound reads 464 of 9,654 addresses to certify `address of seven`'s list and 5 of
+  142 carriers to certify the nearest list, with 0 disagreements to a full scan on 97 sampled words; on
+  the codewords, 3,372 of 4,096 (82.3%) have every RGB-nearest neighbour at Hamming 8 against 281 of 4,096
+  (6.9%) for the control, and all 16,777,216 addresses round-trip.
+directives:
+- D13
+- D21
+- D22
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - knowledge/model.py
+  - knowledge/word_address.py
+  - reasoning/certificate.py
+  - reasoning/lean_address.py
+  - reasoning/nearest_address.py
+  - reasoning/read_perspective.py
+  - reasoning/rgb_space.py
+  - reasoning/spatial_read.py
+  - reasoning/word_certificate_study.py
+  - tools.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: RGB_STUDY.md
+  test:
+  - test_corpus_knowledge.py
+  - test_read_perspective.py
+  - test_rgb_space.py
+  - test_spatial_read.py
+  - test_word_address.py
+  wheel: []
+follow_ups: []
+hand_fields:
+- marks
+- file_refs.test
+id: RGB_STUDY
+junctions: []
+last_altered: 15 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended:
+  - R4
+  declared:
+  - R1
+  - R2
+  - R3
+  - R4
+  - U1
+  - U2
+  - U3
+  - U4
+  - V1
+  - V2
+  - V3
+  - V4
+  met:
+  - R1
+  - R3
+  - U1
+  - U2
+  - U3
+  missed:
+  - U4
+perturbations: []
+phase: 210
+predecessors: []
+question: Does the supplied item `rgb_study` — an exact 256 × 256 × 256 RGB working space with candidate-frontier
+  certificates, byte accounting, a model-use gate and reversible read perspectives — offer the GLM a claim
+  it does not already make, and what exactly can be taken from it?
+recomputed_by: '`glm_universal.reasoning.rgb_space.rgb_space_report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 0-what-this-document-is
+  heading: 0. What this document is
+- anchor: 1-what-the-item-offers-and-what-is-taken-from-it
+  heading: 1. What the item offers, and what is taken from it
+- anchor: 2-the-questions
+  heading: 2. The questions
+- anchor: 3-the-marks-declared-before-the-code
+  heading: 3. The marks, declared before the code
+- anchor: 4-controls
+  heading: 4. Controls
+- anchor: 5-lean-obligations
+  heading: 5. Lean obligations
+- anchor: 6-what-this-round-does-not-do
+  heading: 6. What this round does not do
+- anchor: 7-files
+  heading: 7. Files
+- anchor: 8-the-measurement
+  heading: 8. The measurement
+- anchor: 10-what-the-machine-can-do-with-it-now
+  heading: 10. What the machine can do with it now
+- anchor: 11-the-certificate-on-the-answer-12-december-2026
+  heading: 11. The certificate on the answer (12 December 2026)
+- anchor: 12-every-address-reading-and-a-bound-that-cuts-12-december-2026
+  heading: 12. Every address reading, and a bound that cuts (12 December 2026)
+- anchor: 13-the-whole-book-and-what-a-narrower-cell-costs-declared-12-december-2026
+  heading: 13. The whole book, and what a narrower cell costs (declared 12 December 2026)
+- anchor: 15-the-items-own-gate-on-real-data-12-december-2026
+  heading: 15. The item's own gate, on real data (12 December 2026)
+- anchor: 16-one-walk-per-reading-the-words-own-point-and-the-audio-path-on-real-data-12-december-2026
+  heading: 16. One walk per reading, the word's own point, and the audio path on real data (12 December
+    2026)
+- anchor: 17-one-read-perspective-on-the-glms-own-sequence-12-december-2026
+  heading: 17. One read perspective on the GLM's own sequence (12 December 2026)
+- anchor: 19-the-perspective-module-reviewed-and-cut-12-december-2026
+  heading: 19. The perspective module, reviewed and cut (12 December 2026)
+- anchor: 18-u4-the-pinned-answer-set-re-taken-12-december-2026
+  heading: '18. U4: the pinned answer set, re-taken (12 December 2026)'
+- anchor: 14-where-the-answer-stands-a-spatially-oriented-read-and-the-ties-measured-declared-12-december-2026
+  heading: '14. Where the answer stands: a spatially oriented read, and the ties measured (declared 12
+    December 2026)'
+- anchor: 9-the-glms-use-of-the-space-declared-12-december-2026
+  heading: 9. The GLM's use of the space, declared (12 December 2026)
+- anchor: 19-the-space-reached-by-a-question-13-december-2026
+  heading: 19. The space reached by a question (13 December 2026)
+- anchor: 20-u4-re-taken-on-the-current-tree-15-december-2026
+  heading: 20. U4 re-taken on the current tree (15 December 2026)
+- anchor: the-folders-one-at-a-time
+  heading: The folders, one at a time
+status: open
+successors: []
+superseded_by: ''
+supersedes: []
+title: The RGB study — a certified frontier and a byte contract, and what of it the GLM can take
+verdict: Not yet finished, and the first use answers. The space stores the machine's own 4,096 24-bit
+  objects in 12,288 bytes and replays them digest-equal; it certifies a 16-nearest list on 64 queries
+  with no mismatch against brute force; and its distance puts the RGB-nearest neighbours of 3,372 of 4,096
+  codewords all at the code's own least weight of 8, against 281 of 4,096 for a structureless control
+  of the same size. The item's own numbers still refuse the compression and semantic-distance claims.
+wobble_deps: []

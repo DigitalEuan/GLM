@@ -222,7 +222,9 @@ LEGACY_PATH_SITES = frozenset({
     "reasoning/frame_operator_study.py",
     "reasoning/held_precision.py",
     "reasoning/law_absorption.py",
-    "reasoning/lean_address.py",
+    #  ``reasoning/lean_address.py`` came off this list on 14 December 2026
+    #  (Phase 268): it now takes its paths from ``constants``, and the stale
+    #  entry would have failed the "only real sites" test below.
     "reasoning/meta_evidence.py",
     "reasoning/ops_ladder.py",
     "reasoning/pi_machine_study.py",

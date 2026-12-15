@@ -1,0 +1,493 @@
+{
+ "calibration": {
+  "positions": 937456,
+  "unguarded": "185079/937456",
+  "unguarded_right": 185079
+ },
+ "candidate": {
+  "calibration": {
+   "coverage": "115781/117182",
+   "hit_rate": "290725/926248"
+  },
+  "held": {
+   "coverage": "840862/855959",
+   "hit_rate": "127689/420431"
+  }
+ },
+ "control": {
+  "positions": 855959,
+  "unguarded": "22041/855959"
+ },
+ "definitions": {
+  "answered": 22,
+  "described": 22,
+  "rows": [
+   {
+    "address": "src/glm_universal/reasoning/information_loss.py#p22.s0",
+    "agrees": true,
+    "grade": "strong",
+    "pattern": "copula:is",
+    "strength": 2,
+    "support": 3,
+    "term": "Carrier"
+   },
+   {
+    "address": "source_material/ToDo/spatial_arithmetic_study/aristotle/06/MOG_GOLAY_LEECH.md#p3.s1",
+    "agrees": false,
+    "grade": "strong",
+    "pattern": "copula:is",
+    "strength": 2,
+    "support": 3,
+    "term": "MOG"
+   },
+   {
+    "address": "source_material/ToDo/wobble/GLM_Bit_Reversibility_Study.md#p35.s1",
+    "agrees": true,
+    "grade": "strong",
+    "pattern": "copula:is",
+    "strength": 1,
+    "support": 3,
+    "term": "NRCI"
+   },
+   {
+    "address": "source_material/done/Rule30_GLM_Study/rounds/rule30_round42/r42_engine_report_v14.json#p3.s0",
+    "agrees": false,
+    "grade": "strong",
+    "pattern": "copula:is",
+    "strength": 1,
+    "support": 4,
+    "term": "TAX"
+   },
+   {
+    "refusal": "the corpus mentions 'TGIC' in 153 sentences of 65 documents but no sentence defines it by a declared pattern",
+    "term": "TGIC"
+   },
+   {
+    "address": "source_material/done/Rule30_GLM_Study/GLM_Escalation_Boundaries_Exploration_ORIGINAL.md#p20.s7",
+    "agrees": true,
+    "grade": "strong",
+    "pattern": "copula:is",
+    "strength": 1,
+    "support": 2,
+    "term": "TCT"
+   },
+   {
+    "address": "source_material/ToDo/catenary_hodge_package/hodge/hodge_conjecture_results.json#p32.s1",
+    "agrees": false,
+    "grade": "weak",
+    "pattern": "copula:is",
+    "strength": 1,
+    "support": 1,
+    "term": "UBP"
+   },
+   {
+    "address": "studies/GLM_ACADEMIC_PAPER.md#p754.s0",
+    "agrees": true,
+    "grade": "strong",
+    "pattern": "copula:is",
+    "strength": 2,
+    "support": 2,
+    "term": "GLM"
+   },
+   {
+    "address": "source_material/ToDo/cent_compiler_v12/README.md#p4.s0",
+    "agrees": true,
+    "grade": "strong",
+    "pattern": "copula:is",
+    "strength": 1,
+    "support": 4,
+    "term": "Delta-Sigma"
+   },
+   {
+    "address": "source_material/done/Rule30_GLM_Study/scripts/r30_lorentzian_lift.py#p12.s1",
+    "agrees": true,
+    "grade": "strong",
+    "pattern": "copula:is",
+    "strength": 2,
+    "support": 4,
+    "term": "Golay code"
+   },
+   {
+    "address": "source_material/ToDo/squares_in_squares/scripts/leech_address.py#p0.s2",
+    "agrees": false,
+    "grade": "strong",
+    "pattern": "copula:is",
+    "strength": 2,
+    "support": 5,
+    "term": "Leech lattice"
+   },
+   {
+    "address": "source_material/done/cardinal_geometry_synthesis.md#p52.s1",
+    "agrees": true,
+    "grade": "strong",
+    "pattern": "copula:is",
+    "strength": 2,
+    "support": 2,
+    "term": "Griess algebra"
+   },
+   {
+    "refusal": "the corpus mentions 'Construction A/B/C' in 33 sentences of 20 documents but no sentence defines it by a declared pattern",
+    "term": "Construction A/B/C"
+   },
+   {
+    "refusal": "the corpus mentions 'Hull certificate' in 40 sentences of 15 documents but no sentence defines it by a declared pattern",
+    "term": "Hull certificate"
+   },
+   {
+    "address": "studies/GLM_COMPANION_STUDIES_AUDIT.md#p19.s6",
+    "agrees": true,
+    "grade": "strong",
+    "pattern": "copula:is",
+    "strength": 2,
+    "support": 5,
+    "term": "Wobble signature"
+   },
+   {
+    "address": "source_material/done/Rule30_GLM_Study/rounds/rule30_round45/out/engine_v17.json#p70.s0",
+    "agrees": false,
+    "grade": "strong",
+    "pattern": "gloss::",
+    "strength": 0,
+    "support": 4,
+    "term": "Escalation"
+   },
+   {
+    "address": "src/lean/RequestProject/GLM/Escalation/MASTER_VIEW.md#p17.s0",
+    "agrees": false,
+    "grade": "strong",
+    "pattern": "copula:is",
+    "strength": 1,
+    "support": 2,
+    "term": "Refinement"
+   },
+   {
+    "address": "source_material/done/HISTORY_RECORDED_NOW_V3_STUDY.md#p85.s0",
+    "agrees": false,
+    "grade": "weak",
+    "pattern": "copula:is",
+    "strength": 2,
+    "support": 0,
+    "term": "Deep hole"
+   },
+   {
+    "address": "src/glm_universal/reasoning/_data/evidence_model_study.json#p3.s0",
+    "agrees": true,
+    "grade": "strong",
+    "pattern": "copula:is",
+    "strength": 2,
+    "support": 5,
+    "term": "Register"
+   },
+   {
+    "refusal": "the corpus mentions 'Query kind' in 314 sentences of 114 documents but no sentence defines it by a declared pattern",
+    "term": "Query kind"
+   },
+   {
+    "refusal": "the corpus mentions 'Licensing' in 148 sentences of 61 documents but no sentence defines it by a declared pattern",
+    "term": "Licensing"
+   },
+   {
+    "address": "src/glm_universal/reasoning/reverse_tct.py#p1.s0",
+    "agrees": false,
+    "grade": "strong",
+    "pattern": "gloss::",
+    "strength": 0,
+    "support": 2,
+    "term": "Named refusal"
+   },
+   {
+    "address": "studies/CARRIED_FORK_STUDY.md#p21.s1",
+    "agrees": false,
+    "grade": "weak",
+    "pattern": "gloss::",
+    "strength": 0,
+    "support": 1,
+    "term": "Faculty"
+   },
+   {
+    "address": "src/glm_universal/reasoning/_data/evidence_model_study.json#p2.s0",
+    "agrees": true,
+    "grade": "strong",
+    "pattern": "copula:is",
+    "strength": 1,
+    "support": 6,
+    "term": "Tier 0"
+   },
+   {
+    "address": "src/glm_universal/corpus/render.py#p152.s0",
+    "agrees": false,
+    "grade": "strong",
+    "pattern": "gloss::",
+    "strength": 0,
+    "support": 2,
+    "term": "Inline figure"
+   },
+   {
+    "address": "src/glm_universal/__init__.py#p0.s32",
+    "agrees": true,
+    "grade": "strong",
+    "pattern": "gloss::",
+    "strength": 0,
+    "support": 5,
+    "term": "Sign-off ledger"
+   },
+   {
+    "address": "studies/REGISTER_MIX_STUDY.md#p11.s2",
+    "agrees": false,
+    "grade": "weak",
+    "pattern": "copula:is",
+    "strength": 2,
+    "support": 1,
+    "term": "Sandbox"
+   }
+  ],
+  "strong": 18,
+  "strong_agree": 11,
+  "terms": 27,
+  "weak": 4,
+  "weak_agree": 0
+ },
+ "folds": {
+  "documents": 6031,
+  "sizes": [
+   1169,
+   1212,
+   1221,
+   1204,
+   1225
+  ]
+ },
+ "held": {
+  "positions": 855959,
+  "unguarded": "164954/855959",
+  "unguarded_right": 164954
+ },
+ "marks": {
+  "C1": false,
+  "C2": true,
+  "C3": true,
+  "C4": true,
+  "C5": true,
+  "C6": true,
+  "D1": true,
+  "D2": true
+ },
+ "met": 7,
+ "modes": {
+  "balanced": {
+   "bar": "555237/1874912",
+   "calibration": {
+    "answered": 352061,
+    "coverage": "352061/937456",
+    "precision": "5151/15307",
+    "right": 118473
+   },
+   "chosen": true,
+   "control": {
+    "answered": 164371,
+    "coverage": "164371/855959",
+    "precision": "6816/164371",
+    "right": 6816
+   },
+   "guard": [
+    1,
+    "1/5"
+   ],
+   "held": {
+    "answered": 347117,
+    "coverage": "347117/855959",
+    "precision": "111850/347117",
+    "right": 111850
+   }
+  },
+  "sure": {
+   "bar": "555237/937456",
+   "calibration": {
+    "answered": 59027,
+    "coverage": "59027/937456",
+    "precision": "38039/59027",
+    "right": 38039
+   },
+   "chosen": true,
+   "control": {
+    "answered": 32108,
+    "coverage": "32108/855959",
+    "precision": "2813/32108",
+    "right": 2813
+   },
+   "guard": [
+    2,
+    "2/3"
+   ],
+   "held": {
+    "answered": 60184,
+    "coverage": "60184/855959",
+    "precision": "35707/60184",
+    "right": 35707
+   }
+  }
+ },
+ "path": {
+  "continue": {
+   "balanced": {
+    "answered": 62,
+    "labelled": 200,
+    "outcomes": 200
+   },
+   "plain": {
+    "answered": 137,
+    "labelled": 0,
+    "outcomes": 200
+   },
+   "sure": {
+    "answered": 9,
+    "labelled": 200,
+    "outcomes": 200
+   }
+  },
+  "frozen": {
+   "moved": [
+    {
+     "now": "answer",
+     "question": "corpus address of seven",
+     "text_now": "'seven' sits at the Leech point (72, 44, 28, 18, 54, 64, 0, 0, 44, 54, 72, 0, 18, 26, 26, 0, 36, 62, 0, 0, 28, 44, 0, -2) (read back exactly: True), from its po",
+     "text_was": "'seven' sits at the Leech point (70, 44, 26, 18, 54, 0, 62, 0, 44, 54, 72, 0, 18, 28, 28, 0, 36, 0, 62, 0, 28, 44, 0, 0) (read back exactly: True), from its pos",
+     "was": "answer"
+    },
+    {
+     "now": "answer",
+     "question": "corpus context of gears",
+     "text_now": "The words over-represented around 'gears' at sentence scale (18 of 382224 sentences mention it): 24 (7), baryons (7), 29 (6), base (6), leptons (5), occupy (5),",
+     "text_was": "The words over-represented around 'gears' at sentence scale (13 of 382066 sentences mention it): 24 (5), 29 (4), base (4), 65 (3), baryons (3), circuits (3), co",
+     "was": "answer"
+    },
+    {
+     "now": "answer",
+     "question": "corpus continue a digest addresses",
+     "text_now": "a digest addresses … integrity never meaning d3 the corpus's own most frequent continuation stopped end of the same way (the corpus's own most frequent continua",
+     "text_was": "a digest addresses … integrity never meaning d3 (the corpus's own most frequent continuation; stopped: end of sentence). Witnesses: integrity (23/33, AGENTS.md#",
+     "was": "answer"
+    },
+    {
+     "now": "refusal",
+     "question": "corpus define zyxwv",
+     "text_now": "the corpus mentions 'zyxwv' in 10 sentences of 8 documents but no sentence defines it by a declared pattern",
+     "text_was": "the corpus mentions 'zyxwv' in 7 sentences of 6 documents but no sentence defines it by a declared pattern",
+     "was": "refusal"
+    },
+    {
+     "now": "answer",
+     "question": "corpus predict a digest",
+     "text_now": "After 'a digest' the corpus's unique most frequent next word is 'of' (60 of 238).",
+     "text_was": "After 'a digest' the corpus's unique most frequent next word is 'of' (60 of 228).",
+     "was": "answer"
+    },
+    {
+     "now": "answer",
+     "question": "corpus related to gears",
+     "text_now": "The words found with the same company as 'gears' (the squared cosine of their associated contexts, 30 features): y¹, ec, leptons, baryons, occupy, isometric, wo",
+     "text_was": "The words found with the same company as 'gears' (the squared cosine of their associated contexts, 22 features): baryons, leptons, ec, occupy, y¹, isometric, pr",
+     "was": "answer"
+    },
+    {
+     "now": "answer",
+     "question": "corpus spread of widget frame",
+     "text_now": "'widget frame' stands 7 times in 7 sentences, 7 paragraphs and 3 documents, across 2 top-level folders (src, studies); by source: state document 2, docstring 1,",
+     "text_was": "'widget frame' stands 1 times in 1 sentences, 1 paragraphs and 1 documents, across 1 top-level folders (src); by source: docstring 1. First: src/glm_universal/t",
+     "was": "answer"
+    },
+    {
+     "now": "answer",
+     "question": "corpus words like seven",
+     "text_now": "The words used like 'seven' (the squared cosine of their positional company, 206 features): ten, eight, six, five, four, nine, three, twelve, twenty, fifteen.",
+     "text_was": "The words used like 'seven' (the squared cosine of their positional company, 205 features): ten, eight, five, six, four, nine, three, twelve, twenty, fifteen.",
+     "was": "answer"
+    }
+   ],
+   "present": true,
+   "questions": 11,
+   "same_status": 11,
+   "same_text": 3
+  },
+  "modes": {
+   "balanced": {
+    "answered": 12553,
+    "coverage": "12553/29193",
+    "labelled": 29193,
+    "labelled_of": 29193,
+    "outcomes": 29193,
+    "precision": "4046/12553",
+    "refusals": 16640,
+    "right": 4046
+   },
+   "plain": {
+    "answered": 25218,
+    "coverage": "8406/9731",
+    "labelled": 0,
+    "labelled_of": 29193,
+    "outcomes": 29193,
+    "precision": "11/54",
+    "refusals": 3975,
+    "right": 5137
+   },
+   "sure": {
+    "answered": 2200,
+    "coverage": "2200/29193",
+    "labelled": 29193,
+    "labelled_of": 29193,
+    "outcomes": 29193,
+    "precision": "1313/2200",
+    "refusals": 26993,
+    "right": 1313
+   }
+  },
+  "positions": 29193,
+  "stride": 25,
+  "table": {
+   "balanced": {
+    "answered": 12553,
+    "coverage": "12553/29193",
+    "precision": "4046/12553",
+    "right": 4046
+   },
+   "plain": {
+    "answered": 20094,
+    "coverage": "6698/9731",
+    "precision": "1533/6698",
+    "right": 4599
+   },
+   "sure": {
+    "answered": 2200,
+    "coverage": "2200/29193",
+    "precision": "1313/2200",
+    "right": 1313
+   }
+  }
+ },
+ "path_marks": {
+  "P1": true,
+  "P2": false,
+  "P3": true,
+  "P4": true,
+  "P5": true,
+  "P6": true
+ },
+ "path_met": 5,
+ "path_taken": 6,
+ "phase154_guards": {
+  "(2, 0)": {
+   "answered": 553955,
+   "coverage": "553955/855959",
+   "precision": "23555/110791",
+   "right": 117775
+  },
+  "(3, 1/2)": {
+   "answered": 88127,
+   "coverage": "6779/65843",
+   "precision": "43595/88127",
+   "right": 43595
+  }
+ },
+ "source_digest": "3ef9e404d07771b681266b8ec82fd9203bcf29bad0d6d2fbd283226afb167324",
+ "taken": 8
+}

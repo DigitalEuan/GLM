@@ -4,7 +4,7 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 1 November 2026 (study_manifest --sync).
+# Last altered 13 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: '12 of 14 marks (R2, S2 missed). ARC: 9 of 50 tasks right, 0 wrong (2 before); across
@@ -21,7 +21,10 @@ file_refs:
   - reasoning/hypothesis_engine.py
   - reasoning/hypothesis_tools.py
   - reasoning/intake_capability_study.py
+  - reasoning/nowmoment_ladder.py
+  - reasoning/ubp_lexicon.py
   - runtime/toolbox.py
+  - substrate/ghost_census.py
   - tools.py
   - wheels/derive_query.py
   - wheels/next_term_battery.py
@@ -47,7 +50,7 @@ follow_ups: []
 hand_fields: []
 id: INTAKE_CAPABILITY_STUDY
 junctions: []
-last_altered: 1 November 2026
+last_altered: 13 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -120,6 +123,8 @@ sections:
   heading: '6. Lean: the standalone check'
 - anchor: 7-what-follows
   heading: 7. What follows
+- anchor: 8-the-gain-written-for-every-open-record-13-december-2026
+  heading: 8. The gain written for every open record (13 December 2026)
 status: closed
 successors: []
 superseded_by: ''

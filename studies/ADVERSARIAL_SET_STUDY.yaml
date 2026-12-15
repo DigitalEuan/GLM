@@ -1,0 +1,95 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 10 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: '37 declared cases: 30 refused with their witness named, 7 answered with their declared
+  text, 0 confident wrong answers, 0 silent refusals, safe coverage 1/1, 6 of 6 marks, and 24 tests.'
+directives:
+- D7
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - reasoning/adversarial_guard.py
+  - reasoning/adversarial_tasks.py
+  - runtime/toolbox.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: ADVERSARIAL_SET_STUDY.md
+  test:
+  - test_adversarial_guard.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: ADVERSARIAL_SET_STUDY
+junctions: []
+last_altered: 10 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - M1
+  - M2
+  - M3
+  - M4
+  - M5
+  - M6
+  met:
+  - M1
+  - M2
+  - M3
+  - M4
+  - M5
+  - M6
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: 'The roadmap''s P2 asks for an adversarial set beside the held-out one: ambiguous names, cross-scale
+  comparisons, missing fields, misleading near matches, underdetermined questions and questions whose
+  answer the registers do not hold -- scored on zero confident wrong answers first and coverage second.
+  Does the machine, asked 37 such questions, keep its refusal contract?'
+recomputed_by: '`glm_universal.reasoning.adversarial_guard.guard_report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-why-this-set-exists
+  heading: 1. Why this set exists
+- anchor: 2-the-bar-declared-before-the-runner-was-written
+  heading: 2. The bar, declared before the runner was written
+- anchor: 3-what-the-machine-answers
+  heading: 3. What the machine answers
+- anchor: 4-the-measurement
+  heading: 4. The measurement
+- anchor: 5-against-the-glm
+  heading: 5. Against the GLM
+- anchor: 6-what-it-gives-the-machine
+  heading: 6. What it gives the machine
+- anchor: 7-re-running-it
+  heading: 7. Re-running it
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: The adversarial set — thirty questions built to be refused, and seven that must not be
+verdict: 'Yes, on every declared case: the 30 questions that must be refused are refused, each refusal
+  names the word, row or quantity at fault, and the seven controls are answered with the text their registers
+  make right, so safe coverage is 37 of 37 with no confident wrong answer. One declared label was wrong
+  about the data and is recorded: the element table holds melting points, so that question is answered,
+  not refused, and it moved to the controls.'
+wobble_deps: []

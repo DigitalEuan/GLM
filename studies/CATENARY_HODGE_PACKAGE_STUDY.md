@@ -275,9 +275,71 @@ it. I2 stays owing until the Lean files of §5 are written.
 *Left: the build of the four §5 Lean files, which is the owner's, and I5, the
 help the census gives a query kind.*
 
+## 10. The line that reaches it (13 December 2026)
+
+**Question.** §9 read the census and nothing reached it: no tool line and no
+query kind named `substrate/ghost_census.py`.
+
+**What was added.** `tool ghost-census`, about 6 s. It prints four marks,
+declared in the module before the census is read (D13), then the counts under
+both labellings, the distance against its control and the octad occupancy, then
+`marks met N/M`.
+
+| mark | the statement | the reading |
+|---|---|---|
+| I3a | the NOISE=0 set holds 262,144 = 8^6 vectors under both labellings | met: 262,144 twice, equal to 8^6 |
+| I3b | 4,096 of those vectors are codewords, so 258,048 are ghosts | **missed**: 2,048 and 260,096 |
+| I4a | the ghosts' mean distance is lower than the random control's | met: 436/127 against 484837/130048 |
+| I4b | the ghosts' octad occupancy is not uniform at the 1 % level | **missed**: chi2 365690880/682687 on 758 dof, bound 1, uniform |
+
+**Measured.** `tool ghost-census`: **2 of 4 marks met**, I3b and I4b missed --
+the same two the study missed on 9 December 2026, read live rather than quoted.
+`intake use catenary_hodge_package` ran the line and recorded a pass; the
+record's `reaches` now names it.
+
+**What it gives the machine.** The census as an answer, with its refusals: a
+question about NOISE=0 gets 8^6, the 2,048 codewords under the tree's frame, and
+the uniform octads that refuse the bound-state reading.
+
+### The question that reaches it (13 December 2026, Phase 247)
+
+**The line.** The census is now a tool of the runtime's toolbox, so a question
+about it is routed to the module:
+
+```bash
+python3 src/GLM.py -q "what is the ghost census of the MOG"
+```
+
+**Measured.** The command printed `SURFACE toolbox (phrased, after the planner
+refused)` and the module's own answer -- 262,144 NOISE=0 vectors, 2,048
+codewords under the tree's frame, ghost mean distance 436/127 against the
+control's 484837/130048, marks 2/4 with I3b and I4b named -- in 17.5 s end to
+end, about 6 s of it the count. `tool ghost census` answers the same text
+directly. The opening is consulted only after every other surface refused.
+
+*Last altered 13 December 2026 (Phase 247: the question that reaches it; marks
+unchanged at 2/4).*
+
 *Last altered 9 December 2026 (the census's marks recorded in §9 — I1 and I3a
 met, I3, I3b and I4 missed — after the census read 262,144 / 2,048 / 260,096
 and the octads uniform; then §5's four Lean files written and named in §5 and
 §8, the static check green, the build still the owner's; then the four files
 rewritten to rest on evaluation rather than on named lemmas, and §5's "What
 each file rests on" recording which proofs the build still has to confirm).*
+
+## The folders, one at a time
+
+
+The register D23 asks for: one row per folder of the supplied item,
+what it holds, and its verdict. `named` means the study names the
+folder and does not read it; `unread` means the study does not name
+it at all. Neither is a reading, and the census counts both.
+
+
+| folder | what it holds | verdict |
+|---|---|---|
+| `01/` | 39 files: 21 Python, 7 JSON, 6 PNG | named |
+| `02/` | 11 files: 4 Python, 3 markdown, 3 JSON | named |
+| `hodge/` | 95 files: 31 Python, 20 JSON, 19 markdown | named |
+
+*Last altered 13 December 2026 (D23: the folder register -- every folder of the supplied item, with what it holds and its verdict).*

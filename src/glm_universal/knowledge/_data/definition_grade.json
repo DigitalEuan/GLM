@@ -1,0 +1,459 @@
+{
+ "answered": 22,
+ "bands": {
+  "low": {
+   "agree": 7,
+   "rate": "7/13",
+   "terms": 13
+  },
+  "middle": {
+   "agree": 4,
+   "rate": "4/9",
+   "terms": 9
+  },
+  "top": {
+   "agree": 0,
+   "rate": "0",
+   "terms": 0
+  }
+ },
+ "control": {
+  "low": {
+   "agree": 3,
+   "rate": "3/7",
+   "terms": 7
+  },
+  "middle": {
+   "agree": 4,
+   "rate": "4/7",
+   "terms": 7
+  },
+  "top": {
+   "agree": 4,
+   "rate": "1/2",
+   "terms": 8
+  }
+ },
+ "described": 22,
+ "marks": {
+  "G1": false,
+  "G2": false,
+  "G3": false,
+  "G4": true,
+  "G5": true
+ },
+ "met": 2,
+ "refused": [
+  {
+   "refusal": "the corpus mentions 'TGIC' in 153 sentences of 65 documents but no sentence defines it by a declared pattern",
+   "term": "TGIC"
+  },
+  {
+   "refusal": "the corpus mentions 'Construction A/B/C' in 33 sentences of 20 documents but no sentence defines it by a declared pattern",
+   "term": "Construction A/B/C"
+  },
+  {
+   "refusal": "the corpus mentions 'Hull certificate' in 40 sentences of 15 documents but no sentence defines it by a declared pattern",
+   "term": "Hull certificate"
+  },
+  {
+   "refusal": "the corpus mentions 'Query kind' in 314 sentences of 114 documents but no sentence defines it by a declared pattern",
+   "term": "Query kind"
+  },
+  {
+   "refusal": "the corpus mentions 'Licensing' in 148 sentences of 61 documents but no sentence defines it by a declared pattern",
+   "term": "Licensing"
+  }
+ ],
+ "rows": [
+  {
+   "address": "src/glm_universal/reasoning/information_loss.py#p22.s0",
+   "agrees": true,
+   "band": "low",
+   "grade": 3,
+   "parts": {
+    "half": false,
+    "strongest": false,
+    "two": true,
+    "written": false
+   },
+   "score": 1,
+   "source": "docstring",
+   "strength": 2,
+   "support": 3,
+   "term": "Carrier"
+  },
+  {
+   "address": "source_material/ToDo/spatial_arithmetic_study/aristotle/06/MOG_GOLAY_LEECH.md#p3.s1",
+   "agrees": false,
+   "band": "low",
+   "grade": 1,
+   "parts": {
+    "half": false,
+    "strongest": false,
+    "two": true,
+    "written": false
+   },
+   "score": 1,
+   "source": "archive or supplied",
+   "strength": 2,
+   "support": 3,
+   "term": "MOG"
+  },
+  {
+   "address": "source_material/ToDo/wobble/GLM_Bit_Reversibility_Study.md#p35.s1",
+   "agrees": true,
+   "band": "low",
+   "grade": 4,
+   "parts": {
+    "half": false,
+    "strongest": false,
+    "two": true,
+    "written": false
+   },
+   "score": 1,
+   "source": "archive or supplied",
+   "strength": 1,
+   "support": 3,
+   "term": "NRCI"
+  },
+  {
+   "address": "source_material/done/Rule30_GLM_Study/rounds/rule30_round42/r42_engine_report_v14.json#p3.s0",
+   "agrees": false,
+   "band": "low",
+   "grade": 0,
+   "parts": {
+    "half": false,
+    "strongest": false,
+    "two": true,
+    "written": false
+   },
+   "score": 1,
+   "source": "archive or supplied",
+   "strength": 1,
+   "support": 4,
+   "term": "TAX"
+  },
+  {
+   "address": "source_material/done/Rule30_GLM_Study/GLM_Escalation_Boundaries_Exploration_ORIGINAL.md#p20.s7",
+   "agrees": true,
+   "band": "low",
+   "grade": 2,
+   "parts": {
+    "half": false,
+    "strongest": false,
+    "two": true,
+    "written": false
+   },
+   "score": 1,
+   "source": "archive or supplied",
+   "strength": 1,
+   "support": 2,
+   "term": "TCT"
+  },
+  {
+   "address": "source_material/ToDo/catenary_hodge_package/hodge/hodge_conjecture_results.json#p32.s1",
+   "agrees": false,
+   "band": "low",
+   "grade": 0,
+   "parts": {
+    "half": false,
+    "strongest": false,
+    "two": false,
+    "written": false
+   },
+   "score": 0,
+   "source": "archive or supplied",
+   "strength": 1,
+   "support": 1,
+   "term": "UBP"
+  },
+  {
+   "address": "studies/GLM_ACADEMIC_PAPER.md#p754.s0",
+   "agrees": true,
+   "band": "middle",
+   "grade": 3,
+   "parts": {
+    "half": false,
+    "strongest": false,
+    "two": true,
+    "written": true
+   },
+   "score": 2,
+   "source": "state document",
+   "strength": 2,
+   "support": 2,
+   "term": "GLM"
+  },
+  {
+   "address": "source_material/ToDo/cent_compiler_v12/README.md#p4.s0",
+   "agrees": true,
+   "band": "low",
+   "grade": 3,
+   "parts": {
+    "half": false,
+    "strongest": false,
+    "two": true,
+    "written": false
+   },
+   "score": 1,
+   "source": "archive or supplied",
+   "strength": 1,
+   "support": 4,
+   "term": "Delta-Sigma"
+  },
+  {
+   "address": "source_material/done/Rule30_GLM_Study/scripts/r30_lorentzian_lift.py#p12.s1",
+   "agrees": true,
+   "band": "low",
+   "grade": 2,
+   "parts": {
+    "half": false,
+    "strongest": false,
+    "two": true,
+    "written": false
+   },
+   "score": 1,
+   "source": "archive or supplied",
+   "strength": 2,
+   "support": 4,
+   "term": "Golay code"
+  },
+  {
+   "address": "source_material/ToDo/squares_in_squares/scripts/leech_address.py#p0.s2",
+   "agrees": false,
+   "band": "low",
+   "grade": 1,
+   "parts": {
+    "half": false,
+    "strongest": false,
+    "two": true,
+    "written": false
+   },
+   "score": 1,
+   "source": "archive or supplied",
+   "strength": 2,
+   "support": 5,
+   "term": "Leech lattice"
+  },
+  {
+   "address": "source_material/done/cardinal_geometry_synthesis.md#p52.s1",
+   "agrees": true,
+   "band": "low",
+   "grade": 2,
+   "parts": {
+    "half": false,
+    "strongest": false,
+    "two": true,
+    "written": false
+   },
+   "score": 1,
+   "source": "archive or supplied",
+   "strength": 2,
+   "support": 2,
+   "term": "Griess algebra"
+  },
+  {
+   "address": "studies/GLM_COMPANION_STUDIES_AUDIT.md#p19.s6",
+   "agrees": true,
+   "band": "middle",
+   "grade": 2,
+   "parts": {
+    "half": false,
+    "strongest": false,
+    "two": true,
+    "written": true
+   },
+   "score": 2,
+   "source": "state document",
+   "strength": 2,
+   "support": 5,
+   "term": "Wobble signature"
+  },
+  {
+   "address": "source_material/done/Rule30_GLM_Study/rounds/rule30_round45/out/engine_v17.json#p70.s0",
+   "agrees": false,
+   "band": "middle",
+   "grade": 0,
+   "parts": {
+    "half": false,
+    "strongest": true,
+    "two": true,
+    "written": false
+   },
+   "score": 2,
+   "source": "archive or supplied",
+   "strength": 0,
+   "support": 4,
+   "term": "Escalation"
+  },
+  {
+   "address": "src/lean/RequestProject/GLM/Escalation/MASTER_VIEW.md#p17.s0",
+   "agrees": false,
+   "band": "middle",
+   "grade": 1,
+   "parts": {
+    "half": false,
+    "strongest": false,
+    "two": true,
+    "written": true
+   },
+   "score": 2,
+   "source": "state document",
+   "strength": 1,
+   "support": 2,
+   "term": "Refinement"
+  },
+  {
+   "address": "source_material/done/HISTORY_RECORDED_NOW_V3_STUDY.md#p85.s0",
+   "agrees": false,
+   "band": "low",
+   "grade": 0,
+   "parts": {
+    "half": false,
+    "strongest": false,
+    "two": false,
+    "written": false
+   },
+   "score": 0,
+   "source": "archive or supplied",
+   "strength": 2,
+   "support": 0,
+   "term": "Deep hole"
+  },
+  {
+   "address": "src/glm_universal/reasoning/_data/evidence_model_study.json#p3.s0",
+   "agrees": true,
+   "band": "low",
+   "grade": 2,
+   "parts": {
+    "half": false,
+    "strongest": false,
+    "two": true,
+    "written": false
+   },
+   "score": 1,
+   "source": "data file",
+   "strength": 2,
+   "support": 5,
+   "term": "Register"
+  },
+  {
+   "address": "src/glm_universal/reasoning/reverse_tct.py#p1.s0",
+   "agrees": false,
+   "band": "middle",
+   "grade": 1,
+   "parts": {
+    "half": false,
+    "strongest": true,
+    "two": true,
+    "written": false
+   },
+   "score": 2,
+   "source": "docstring",
+   "strength": 0,
+   "support": 2,
+   "term": "Named refusal"
+  },
+  {
+   "address": "studies/CARRIED_FORK_STUDY.md#p21.s1",
+   "agrees": false,
+   "band": "middle",
+   "grade": 0,
+   "parts": {
+    "half": false,
+    "strongest": true,
+    "two": false,
+    "written": true
+   },
+   "score": 2,
+   "source": "state document",
+   "strength": 0,
+   "support": 1,
+   "term": "Faculty"
+  },
+  {
+   "address": "src/glm_universal/reasoning/_data/evidence_model_study.json#p2.s0",
+   "agrees": true,
+   "band": "middle",
+   "grade": 3,
+   "parts": {
+    "half": true,
+    "strongest": false,
+    "two": true,
+    "written": false
+   },
+   "score": 2,
+   "source": "data file",
+   "strength": 1,
+   "support": 6,
+   "term": "Tier 0"
+  },
+  {
+   "address": "src/glm_universal/corpus/render.py#p152.s0",
+   "agrees": false,
+   "band": "middle",
+   "grade": 0,
+   "parts": {
+    "half": false,
+    "strongest": true,
+    "two": true,
+    "written": false
+   },
+   "score": 2,
+   "source": "docstring",
+   "strength": 0,
+   "support": 2,
+   "term": "Inline figure"
+  },
+  {
+   "address": "src/glm_universal/__init__.py#p0.s32",
+   "agrees": true,
+   "band": "middle",
+   "grade": 4,
+   "parts": {
+    "half": false,
+    "strongest": true,
+    "two": true,
+    "written": false
+   },
+   "score": 2,
+   "source": "docstring",
+   "strength": 0,
+   "support": 5,
+   "term": "Sign-off ledger"
+  },
+  {
+   "address": "studies/REGISTER_MIX_STUDY.md#p11.s2",
+   "agrees": false,
+   "band": "low",
+   "grade": 0,
+   "parts": {
+    "half": false,
+    "strongest": false,
+    "two": false,
+    "written": true
+   },
+   "score": 1,
+   "source": "state document",
+   "strength": 2,
+   "support": 1,
+   "term": "Sandbox"
+  }
+ ],
+ "source_digest": "6f9da5b1f5d0c1cd7e17a980beadfcc089402dede48d58065a4afba69c1547a1",
+ "taken": 5,
+ "terms": 27,
+ "two_way": {
+  "strong": {
+   "agree": 11,
+   "rate": "11/18",
+   "terms": 18
+  },
+  "weak": {
+   "agree": 0,
+   "rate": "0",
+   "terms": 4
+  }
+ }
+}

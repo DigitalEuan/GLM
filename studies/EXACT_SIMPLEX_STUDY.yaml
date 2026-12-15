@@ -1,0 +1,108 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 15 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: 8 of 8 marks; four declared programs at 7, 4, 7 and 9; Beale's cycling program at 1;
+  the game at value 0 with strategies 1/6, 1/2 and 1/3; alpha 1 on both packing grids with every final
+  coordinate exact and answered; 21 tests.
+directives: []
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - reasoning/exact_simplex.py
+  - reasoning/exact_surd.py
+  - reasoning/info_inequality.py
+  - runtime/toolbox.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: EXACT_SIMPLEX_STUDY.md
+  test:
+  - test_exact_simplex.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: EXACT_SIMPLEX_STUDY
+junctions: []
+last_altered: 15 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - S1
+  - S2
+  - S3
+  - S4
+  - S5
+  - S6
+  - S7
+  - S8
+  met:
+  - S1
+  - S2
+  - S3
+  - S4
+  - S5
+  - S6
+  - S7
+  - S8
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: The supplied item `hiding_in_floats/model_sketch/study4_exact_lp_engine.py` carries an exact
+  two-phase simplex over `Fraction`. The tree holds a phase-one feasibility check in `info_inequality`,
+  but no optimizing linear-program solver and no tool that answers a linear program a caller writes. What
+  does the supplied engine give the machine as a tool, and can the machine be asked?
+recomputed_by: '`glm_universal.reasoning.exact_simplex.simplex_report`'
+related:
+- EXACT_COMPARE_STUDY
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-what-the-tree-held
+  heading: 1. What the tree held
+- anchor: 2-the-bar-declared-before-any-measurement
+  heading: 2. The bar, declared before any measurement
+- anchor: 3-what-the-machine-answers
+  heading: 3. What the machine answers
+- anchor: 4-the-measurement
+  heading: 4. The measurement
+- anchor: 5-against-the-glm
+  heading: 5. Against the GLM
+- anchor: 6-what-it-gives-the-machine
+  heading: 6. What it gives the machine
+- anchor: 7-re-running-it
+  heading: 7. Re-running it
+- anchor: 8-the-one-declaration-that-was-wrong
+  heading: 8. The one declaration that was wrong
+- anchor: 9-the-packing-coordinate-route-s8
+  heading: 9. The packing-coordinate route (S8)
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: An exact rational two-phase simplex — an optimum in `Fraction`, or a named refusal
+verdict: 'It gives an exact rational linear-program solver: the maximum of a written objective over non-negative
+  variables, with `<=`, `>=` and `=` constraints, Phase I for the constraints that need artificial variables,
+  and Bland''s rule in both phases. It returns the optimum and one optimal point in `Fraction`, or refuses
+  an infeasible or unbounded program by name. That is now `tool simplex`, and it holds all eight declared
+  marks: four declared programs at 7, 4, 7 and 9, each certified by brute-force vertex enumeration; the
+  named refusals; Beale''s cycling program at 1; the zero-sum game at value 0 with strategies 1/6, 1/2
+  and 1/3; the coupled packing step at alpha 1 on both grids, whose final coordinates the tool answers
+  exactly; the tool and its English routes; and no float on the path.'
+wobble_deps: []

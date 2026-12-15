@@ -15,6 +15,17 @@ the exact lift as a :class:`~fractions.Fraction`.  A word against itself is 12.
 
 Nothing samples and nothing is a float; the control permutation is the
 project's deterministic null model.
+
+*Last altered 12 December 2026 (Phase 216: :func:`locate` takes a cut and an
+index it is given, so one reading walks the book once -- `studies/RGB_STUDY.md`
+§16).*
+
+*Last altered 12 December 2026 (Phase 215: :func:`coordinate_names` -- the
+coordinate names are one definition, read by the spatially oriented reading of
+`studies/RGB_STUDY.md` §14 as well).*
+
+*Last altered 12 December 2026 (Phase 212: :func:`nearest_certified` -- the
+nearest list carries a completeness certificate, `studies/RGB_STUDY.md` §11).*
 """
 
 from __future__ import annotations
@@ -25,6 +36,7 @@ from fractions import Fraction
 from typing import Dict, List, Optional, Sequence, Tuple
 
 from .. import integrity
+from ..reasoning import certificate as cert
 from ..reasoning import lean_address as la
 from . import model as mdl
 from . import study as cks
@@ -111,6 +123,20 @@ def vector(model: mdl.Model, word: str, anchor_words: Sequence[str],
     return tuple(coordinate(model, word, a) for a in anchor_words)
 
 
+def coordinate_names(anchor_words: Sequence[str], scheme: str = "window"
+                     ) -> Tuple[str, ...]:
+    """The name of each coordinate, one definition for every reader (D21).
+
+    A word in the ``window`` scheme is read against each anchor alone; in the
+    ``positional`` scheme each anchor is read twice, as the token before the
+    word (``'the _'``) and the token after it (``'_ of'``).
+    """
+    if scheme == "positional":
+        return (tuple(f"{a} _" for a in anchor_words)
+                + tuple(f"_ {a}" for a in anchor_words))
+    return tuple(anchor_words)
+
+
 # ---------------------------------------------------------------------------
 #  The address book, cached per corpus digest
 # ---------------------------------------------------------------------------
@@ -187,6 +213,65 @@ def nearest(word: str, addresses: Dict[str, Vector], index: Dict[Vector, List[st
     return out
 
 
+def bucketed(index: Dict[Vector, List[str]], cell: int = cert.CELL):
+    """One cell cut of the book's distinct addresses, for many words (D21).
+
+    ``(distinct, bucket)``: the addresses in a fixed order, and the cut that
+    :func:`nearest_certified` accepts so a whole book pays for the cutting
+    once.  The cut is the certificate's own; nothing is re-implemented here.
+    """
+    distinct = sorted(index)
+    return distinct, cert.Bucketed(distinct, cell=cell)
+
+
+def nearest_certified(word: str, addresses: Dict[str, Vector],
+                      index: Dict[Vector, List[str]], k: int = NEIGHBOURS,
+                      bucket=None) -> Dict[str, object]:
+    """The ``k`` nearest words, with a certificate on the list (§11, §12).
+
+    The distinct addresses are ranked by :func:`reasoning.certificate.
+    certified_nearest`, whose bound reads the eight widest coordinates: every
+    cell still outside the walk is at least as far as its box says, so the
+    walk can stop as soon as that bound reaches the k-th distance found.  The
+    state says what the stop proved:
+
+    ``certified_tie_complete``
+        the bound exceeds the cutoff -- no unvisited word is nearer or equal;
+    ``certified_complete``
+        the bound equals the cutoff -- none is nearer, but one may tie;
+    ``exact_exhaustive``
+        every address of the book was measured.
+
+    The neighbours are the same list :func:`nearest` gives, tie for tie.
+    """
+    here = addresses[word]
+    if bucket is not None:
+        cut, distinct = bucket, bucket.points
+    else:
+        distinct, cut = bucketed(index)
+    if len(distinct) < 2:
+        return {"neighbours": [], "state": cert.EXACT_EXHAUSTIVE, "axes": (),
+                "addresses": len(distinct), "compared": 0, "cutoff": None,
+                "bound": None, "cells": 0}
+    # One more address than words: the word itself is in the book, and it
+    # must not use up one of the k places.
+    got = cut.nearest(here, k + 1)
+    out: List[Tuple[str, int]] = []
+    for _, position in got["nearest"]:
+        address = distinct[position]
+        for other in index[address]:
+            if other != word:
+                out.append((other, la.squared_distance(here, address)))
+                if len(out) == k:
+                    break
+        if len(out) == k:
+            break
+    return {"neighbours": out, "state": got["state"], "axes": got["axes"],
+            "addresses": len(distinct), "compared": got["compared"],
+            "cutoff": got["cutoff"], "bound": got["bound"],
+            "cells": got["cells"]}
+
+
 def control_addresses(book: Dict[str, object]) -> Dict[str, Vector]:
     words = book["words"]
     perm = integrity.seeded_permutation(len(words), NULL_LABEL)
@@ -199,7 +284,14 @@ def control_addresses(book: Dict[str, object]) -> Dict[str, Vector]:
 # ---------------------------------------------------------------------------
 
 def locate(word: str, knowledge: Optional[mdl.Knowledge] = None,
-           scheme: str = "window") -> Dict[str, object]:
+           scheme: str = "window", index=None,
+           bucket=None) -> Dict[str, object]:
+    """One word: its coordinates, its address and its certified nearest list.
+
+    ``index`` and ``bucket`` let a caller that already cut the book pass its
+    cut in, so a reading is not asked to cut the book again (D21: the cut is
+    :func:`bucketed`'s, never a second one here).
+    """
     knowledge = mdl.load() if knowledge is None else knowledge
     book = address_book(knowledge, scheme)
     word = word.strip().lower()
@@ -209,14 +301,17 @@ def locate(word: str, knowledge: Optional[mdl.Knowledge] = None,
             f"the corpus never uses {word!r}" if not seen else
             f"{word!r} occurs {seen} times, too little company for a context "
             f"set, so it has no coordinates")}
-    index = _index(book["addresses"], knowledge.model.unigram)
+    if index is None:
+        index = _index(book["addresses"], knowledge.model.unigram)
     v = book["vectors"][word]
-    names = (tuple(f"{a} _" for a in book["anchors"]) + tuple(f"_ {a}" for a in book["anchors"])
-             if scheme == "positional" else book["anchors"])
+    names = coordinate_names(book["anchors"], scheme)
+    certified = nearest_certified(word, book["addresses"], index, bucket=bucket)
     return {"ok": True, "word": word, "scheme": scheme, "address": book["addresses"][word],
             "coordinates": dict(zip(names, v)),
             "readback": tuple(la.describe_address(book["addresses"][word])["recovered"]) == v,
-            "neighbours": nearest(word, book["addresses"], index)}
+            "neighbours": certified["neighbours"],
+            "certificate": {key: value for key, value in certified.items()
+                            if key != "neighbours"}}
 
 
 # ---------------------------------------------------------------------------

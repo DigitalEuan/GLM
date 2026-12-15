@@ -1,0 +1,489 @@
+"""``glm_universal.reasoning.derive_rule`` -- the rule that makes a `derive` a
+`derive`: a fresh interpreter re-derives it, and every claim matches.
+
+*Created 14 December 2026 (Phase 271, step 2 of `studies/GLM_PATCH_REVIEW.md`,
+directive D24). Last altered 15 December 2026 (Phase 295: two records for
+already-measured results of the dynamics templates and the layer-escalation
+instrument -- the gradient-descent multiplier at eta = 2/5 and a = 3, -1/5,
+and the squared Griess distance of energy from torque, 3/8, each worked out
+again in a fresh interpreter from its declared premises alone).*
+
+*Last altered 15 December 2026 (Phase 288: a record for the rate
+posterior law the typed planner gained on 15 December 2026 -- its normalising
+constant after 3 flips in 20 bits, 23940, worked out again in a fresh
+interpreter from the declared k and n alone).*
+
+*Last altered 14 December 2026 (Phase 285: five records for the
+laws the typed planner gained this day -- the periodic eigenvalue, the step with
+a delta's transmission, the radix-2 butterfly count, the uniform maximum-entropy
+density and a code's Kraft sum -- each value worked out again in a fresh
+interpreter from its declared premises alone).*
+
+*Last altered 14 December 2026 (Phase 272: a record may also claim a **refusal**
+-- that one precondition fails first, and no value is available; :func:`tally`
+counts the three verdicts, and :mod:`reasoning.derive_tasks` puts the planner's
+own thirty tasks under the rule).*
+
+What it is
+----------
+A **derivation record** holds five things: an id, the claim in words, the exact
+value claimed, the command that produced it, and a short re-derivation script
+that works the value out again from declared premises with plain Python
+integers and ``Fraction`` only.  The script runs in a **fresh interpreter**, in
+a temporary directory, with no ``PYTHONPATH`` and so no import of this package:
+it cannot see the answer it is checking, only the premises.
+
+:func:`verify` runs that script and compares the two values.  A record counts
+as ``derived`` only when the re-derivation matches to the last digit.  A
+record whose re-derivation differs, whose script fails, or that carries no
+script at all is ``refused``, with the reason named.  :func:`count` returns the
+two numbers, derived and total, and nothing else is counted.
+
+A record with no value may claim a **refusal** instead: that a named
+precondition fails first, so the premises give no value.  Its script prints
+``{"value": null, "precondition": "<name>"}``, and the record is ``held`` only
+when the fresh interpreter names the same precondition.  A held refusal is not
+a ``derive`` and never enters the ledger; it is counted so a round can say how
+many of its controls the rule could check.
+
+What it is not
+--------------
+Not a census of engines.  The dashboard prints how many derivation engines are
+in the tree; this module counts how many results have been independently
+re-derived, and the second number is the one that may enter the ledger.  It is
+also not a proof: a re-derivation in plain Python checks the arithmetic and the
+premises, not the law the arithmetic rests on.
+
+Exact throughout (D7): integers, ``Fraction`` and decimal strings, never a
+float.
+"""
+
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+import tempfile
+from dataclasses import dataclass, field
+from fractions import Fraction
+from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
+
+from .. import constants as C
+from .device_budget import thermal_voltage
+from .exact_forms import decimal
+
+__all__ = [
+    "DECLARED", "Derivation", "Result", "RuleError", "verify", "ledger",
+    "summarise", "tally", "count", "report", "check",
+]
+
+#: The seconds a re-derivation may take before it is refused as too slow.
+TIMEOUT = 30
+
+
+class RuleError(ValueError):
+    """A record, a script or a value is refused, with the reason."""
+
+
+@dataclass(frozen=True)
+class Derivation:
+    """One claimed derivation and the means to check it."""
+
+    id: str
+    claim: str
+    value: Optional[Fraction]
+    premises: Mapping[str, str]
+    produced_by: str
+    rederive: str = ""
+    #: The precondition a refusal claim names; empty for a value claim.
+    refuses: str = ""
+
+    def __post_init__(self) -> None:
+        if not self.id:
+            raise RuleError("a derivation needs an id")
+        if self.refuses:
+            if self.value is not None:
+                raise RuleError(f"derivation {self.id!r} claims a refusal and a "
+                                f"value, and it can claim only one")
+        elif not isinstance(self.value, Fraction):
+            raise RuleError(f"derivation {self.id!r}: the value must be an "
+                            f"exact Fraction, not {self.value!r}")
+        if not self.produced_by:
+            raise RuleError(f"derivation {self.id!r} does not say what produced it")
+
+
+@dataclass(frozen=True)
+class Result:
+    """What one check found."""
+
+    id: str
+    status: str
+    value: Optional[Fraction]
+    rederived: Optional[Fraction]
+    detail: str
+    #: The precondition a held refusal named; empty for a value claim.
+    precondition: str = ""
+
+    @property
+    def counts(self) -> bool:
+        return self.status == "derived"
+
+    def as_dict(self) -> Dict[str, Any]:
+        return {"id": self.id, "status": self.status,
+                "value": (None if self.value is None else
+                          f"{self.value.numerator}/{self.value.denominator}"),
+                "value_text": (None if self.value is None else
+                               decimal(self.value, 15)),
+                "rederived": (None if self.rederived is None else
+                              f"{self.rederived.numerator}/"
+                              f"{self.rederived.denominator}"),
+                "precondition": self.precondition,
+                "counts": self.counts, "detail": self.detail}
+
+
+#: The re-derivation protocol: JSON premises on stdin, one JSON value on stdout,
+#: plain integers and ``Fraction`` only, and no import of this package.
+_PREAMBLE = (
+    "import json, sys\n"
+    "from fractions import Fraction\n"
+    "p = json.load(sys.stdin)\n"
+)
+
+
+def _script(body: str) -> str:
+    """A re-derivation script: the preamble, the body, and the value printed."""
+    return (_PREAMBLE + body + "\n"
+            + "print(json.dumps({'value': f'{value.numerator}/"
+              "{value.denominator}'}))\n")
+
+
+def _refusal_script(body: str) -> str:
+    """A refusal script: the preamble, the body, and the precondition printed.
+
+    The body sets ``precondition``; the script prints no value at all, so a
+    refusal record cannot pass for a value record by accident.
+    """
+    return (_PREAMBLE + body + "\n"
+            + "print(json.dumps({'value': None, "
+              "'precondition': precondition}))\n")
+
+
+#: The declared derivations.  Each value is one this tree already produced, and
+#: `produced_by` names the command that produced it; each premise is the
+#: declared number, passed to the fresh interpreter as text.
+DECLARED: Tuple[Derivation, ...] = (
+    Derivation(
+        id="stepwise-power-36",
+        claim=("given voltage 12 V and resistance 4 ohm, the power is 36 W, by "
+               "composing the unasked current 3 A through P = V I"),
+        value=Fraction(36),
+        premises={"V": "12", "R": "4"},
+        produced_by='GLM.py -q "given voltage = 12 and resistance = 4, what is '
+                    'the power?"',
+        rederive=_script(
+            "V = Fraction(p['V'])\n"
+            "R = Fraction(p['R'])\n"
+            "value = V * V / R")),
+    Derivation(
+        id="thermal-voltage-300",
+        claim=("the thermal voltage at 300 K is k_B T / q, from the SI "
+               "constants exactly"),
+        value=thermal_voltage(Fraction(300)),
+        premises={"k_B": "1.380649e-23", "T": "300", "q": "1.602176634e-19"},
+        produced_by="tools device-budget (mark AA1 of CENT_WHEELS §10)",
+        rederive=_script(
+            "value = Fraction(p['k_B']) * Fraction(p['T']) / Fraction(p['q'])")),
+    Derivation(
+        id="fb-trace-resistance",
+        claim=("the fb net's 22.9 mm trace at 0.25 mm by 0.035 mm copper is "
+               "687/15625000 ohm, by R = rho L / (w t)"),
+        value=Fraction(687, 15_625_000),
+        premises={"rho": f"{C.COPPER_RESISTIVITY.numerator}/"
+                         f"{C.COPPER_RESISTIVITY.denominator}",
+                  "L": "229/10", "w": "1/4",
+                  "t": f"{C.COPPER_THICKNESS_MM.numerator}/"
+                       f"{C.COPPER_THICKNESS_MM.denominator}"},
+        produced_by="tools fabrication-plan (mark PC5 of CENT_WHEELS §14)",
+        rederive=_script(
+            "rho = Fraction(p['rho'])\n"
+            "length = Fraction(p['L'])\n"
+            "width = Fraction(p['w'])\n"
+            "thickness = Fraction(p['t'])\n"
+            "value = rho * length / (width * thickness)")),
+    #  The five laws the typed planner gained on 14 December 2026.  Each value
+    #  is the law's formula at the declared numbers, worked out again from the
+    #  premises alone; the first two and last two are formula evaluations, and
+    #  the FFT's butterfly count is the number the program reported.
+    Derivation(
+        id="ring-eigenvalue-m3",
+        claim=("on a ring of circumference 2*pi the periodic law k*L = 2*pi*m "
+               "gives k = m on one turn, so the third eigenvalue is 9"),
+        value=Fraction(9),
+        premises={"m": "3", "turns": "1"},
+        produced_by=("plan declared equation=d2(y)/dx2+lambda*y=0 equation; "
+                     "condition 1=y(0)=y(2*pi) condition; "
+                     "condition 2=d(y)/dx(0)=d(y)/dx(2*pi) condition"),
+        rederive=_script(
+            "m = Fraction(p['m'])\n"
+            "turns = Fraction(p['turns'])\n"
+            "k = m / turns\n"
+            "value = k * k")),
+    Derivation(
+        id="step-delta-transmission-8-13",
+        claim=("a step with a delta has T = 4*k1*k2/((k1 + k2)^2 + g^2) with "
+               "g = 2*m*alpha/hbar^2, which is 8/13 at k1 = 1, k2 = 2, g = 2"),
+        value=Fraction(8, 13),
+        premises={"k1": "1", "k2": "2", "g": "2"},
+        produced_by=("plan declared potential=V0*step(x)+alpha*delta(x) "
+                     "potential; relation=E>V0 relation"),
+        rederive=_script(
+            "k1 = Fraction(p['k1'])\n"
+            "k2 = Fraction(p['k2'])\n"
+            "g = Fraction(p['g'])\n"
+            "value = 4 * k1 * k2 / ((k1 + k2) ** 2 + g ** 2)")),
+    Derivation(
+        id="fft-8-butterflies",
+        claim=("the radix-2 transform of size 8 has (N/2)*log2(N) = 12 "
+               "butterflies"),
+        value=Fraction(12),
+        premises={"N": "8"},
+        produced_by=("plan declared size=8 -; direction=dif direction "
+                     "at what is the fft?"),
+        rederive=_script(
+            "n = int(p['N'])\n"
+            "bits = n.bit_length() - 1\n"
+            "assert n == 1 << bits, 'a power of two is needed'\n"
+            "value = Fraction((n // 2) * bits)")),
+    Derivation(
+        id="uniform-density-1-5",
+        claim=("the law's density of greatest differential entropy on [a, b] "
+               "is 1/(b - a), which is 1/4 on [1, 5]; the entropy itself, "
+               "ln(b - a), is not rational"),
+        value=Fraction(1, 4),
+        premises={"a": "1", "b": "5"},
+        produced_by=("plan declared support=[a,b] support at what is the "
+                     "maximum entropy density?"),
+        rederive=_script(
+            "a = Fraction(p['a'])\n"
+            "b = Fraction(p['b'])\n"
+            "value = 1 / (b - a)")),
+    Derivation(
+        id="ud-kraft-0-01-011",
+        claim=("the code 0, 01, 011 has Kraft sum 1/2 + 1/4 + 1/8 = 7/8"),
+        value=Fraction(7, 8),
+        premises={"words": "0,01,011", "d": "2"},
+        produced_by=("plan declared word 1=0 codeword; word 2=01 codeword; "
+                     "word 3=011 codeword at is this code uniquely "
+                     "decodable?"),
+        rederive=_script(
+            "words = [w for w in p['words'].split(',') if w]\n"
+            "d = int(p['d'])\n"
+            "value = sum((Fraction(1, d ** len(w)) for w in words), "
+            "Fraction(0))")),
+    #  The rate posterior law the typed planner gained on 15 December 2026
+    #  (Phase 287).  The value is the law's own normalising constant at the
+    #  declared counts, worked out again from the premises alone.
+    Derivation(
+        id="rate-posterior-3-20",
+        claim=("the posterior of the bit-flip rate after 3 flips in 20 bits "
+               "under a uniform prior has normalising constant "
+               "(n + 1)!/(k!*(n - k)!) = 23940"),
+        value=Fraction(23940),
+        premises={"k": "3", "n": "20"},
+        produced_by=("plan declared k=3 errors; n=20 bits at what is the "
+                     "rate posterior?"),
+        rederive=_script(
+            "from math import factorial\n"
+            "k = int(p['k'])\n"
+            "n = int(p['n'])\n"
+            "value = Fraction(factorial(n + 1), "
+            "factorial(k) * factorial(n - k))")),
+    #  Two already-measured results of the 15 December 2026 build now carry
+    #  registered derivations (Phase 295, BUILD_ORDER.md #4): a dynamics
+    #  template's multiplier and the layer-escalation instrument's squared
+    #  distance for energy against torque.  Each value is worked out again in
+    #  a fresh interpreter from the declared premises alone.
+    Derivation(
+        id="gd-multiplier-2-5-3",
+        claim=("the gradient-descent template at eta = 2/5 and a = 3 has "
+               "multiplier 1 - eta*a = -1/5, whose absolute value is less "
+               "than 1, so its declared case gd-convergent is convergent"),
+        value=Fraction(-1, 5),
+        premises={"eta": "2/5", "a": "3"},
+        produced_by=('GLM.py -q "is the gradient descent with eta = 0.4 and '
+                     'a = 3 convergent, divergent or marginal?"'),
+        rederive=_script(
+            "eta = Fraction(p['eta'])\n"
+            "a = Fraction(p['a'])\n"
+            "multiplier = 1 - eta * a\n"
+            "assert abs(multiplier) < 1, 'the verdict is not convergent'\n"
+            "value = multiplier")),
+    Derivation(
+        id="layer-energy-torque-3-8",
+        claim=("energy and torque differ in three coordinates by 1, -1 and "
+               "-1, so their squared Griess distance is (1 + 1 + 1)/8 = 3/8 "
+               "and the layer-escalation instrument separates them first at "
+               "the substrate layer"),
+        value=Fraction(3, 8),
+        premises={"diffs": "1,-1,-1", "scale": "8"},
+        produced_by="tool layer escalation energy torque",
+        rederive=_script(
+            "diffs = [Fraction(x) for x in p['diffs'].split(',')]\n"
+            "scale = Fraction(p['scale'])\n"
+            "value = sum(x * x for x in diffs) / scale")),
+)
+
+
+def verify(row: Derivation) -> Result:
+    """Run one re-derivation in a fresh interpreter and compare the claim."""
+    if not row.rederive.strip():
+        return Result(row.id, "refused", row.value, None,
+                      "no re-derivation script: a value with no independent "
+                      "re-derivation is not a derive", row.refuses)
+    with tempfile.TemporaryDirectory() as workdir:
+        try:
+            done = subprocess.run(
+                [sys.executable, "-I", "-c", row.rederive],
+                input=json.dumps(dict(row.premises)),
+                capture_output=True, text=True, timeout=TIMEOUT, cwd=workdir,
+                env={"PYTHONHASHSEED": "0", "PYTHONIOENCODING": "utf-8"})
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            return Result(row.id, "refused", row.value, None,
+                          f"the fresh interpreter did not finish: "
+                          f"{exc.__class__.__name__}", row.refuses)
+    if done.returncode != 0:
+        first = (done.stderr.strip().splitlines() or ["no message"])[-1]
+        return Result(row.id, "refused", row.value, None,
+                      f"the re-derivation failed: {first}", row.refuses)
+    try:
+        payload = json.loads(done.stdout)
+    except json.JSONDecodeError as exc:
+        return Result(row.id, "refused", row.value, None,
+                      f"the re-derivation printed no exact value: "
+                      f"{exc.__class__.__name__}", row.refuses)
+    if row.refuses:
+        if not isinstance(payload, dict) or payload.get("value") is not None:
+            return Result(row.id, "refused", None, None,
+                          "the re-derivation claimed a value, and the record "
+                          "claims a refusal", row.refuses)
+        said = str(payload.get("precondition") or "")
+        if said != row.refuses:
+            return Result(row.id, "refused", None, None,
+                          f"the re-derivation names {said or 'no precondition'} "
+                          f"first, and the record names {row.refuses}",
+                          row.refuses)
+        return Result(row.id, "held", None, None,
+                      f"a fresh interpreter re-derived the refusal: the "
+                      f"{row.refuses} precondition fails first, from the "
+                      f"declared premises alone", row.refuses)
+    try:
+        rederived = Fraction(payload["value"])
+    except (ValueError, KeyError, TypeError, ZeroDivisionError) as exc:
+        return Result(row.id, "refused", row.value, None,
+                      f"the re-derivation printed no exact value: "
+                      f"{exc.__class__.__name__}")
+    if rederived != row.value:
+        return Result(row.id, "refused", row.value, rederived,
+                      f"the re-derivation disagrees: claimed "
+                      f"{decimal(row.value, 15)}, re-derived "
+                      f"{decimal(rederived, 15)}")
+    return Result(row.id, "derived", row.value, rederived,
+                  f"a fresh interpreter re-derived it exactly "
+                  f"({decimal(row.value, 15)}), from the declared premises "
+                  f"alone")
+
+
+def ledger(rows: Optional[Sequence[Derivation]] = None) -> Tuple[Result, ...]:
+    """Every declared derivation, checked."""
+    return tuple(verify(row) for row in (DECLARED if rows is None else rows))
+
+
+def summarise(checked: Sequence[Result]) -> Dict[str, int]:
+    """The three verdicts, counted from records already checked.
+
+    This takes the checked results themselves, so a caller that has run the
+    rule once does not run it again to count it.
+    """
+    return {"derived": sum(1 for item in checked if item.status == "derived"),
+            "held": sum(1 for item in checked if item.status == "held"),
+            "refused": sum(1 for item in checked if item.status == "refused"),
+            "of": len(checked)}
+
+
+def tally(rows: Optional[Sequence[Derivation]] = None) -> Dict[str, int]:
+    """The three verdicts, and how many records were declared.
+
+    ``derived`` is the only count that may enter the ledger.  ``held`` is a
+    refusal the rule could check, and ``refused`` is a record the rule would
+    not accept; both are reported, and neither is added to ``derived``.
+    """
+    return summarise(ledger(rows))
+
+
+def count(rows: Optional[Sequence[Derivation]] = None) -> Dict[str, int]:
+    """How many results are re-derived, and how many were declared."""
+    got = tally(rows)
+    return {"derived": got["derived"], "of": got["of"]}
+
+
+def report(rows: Optional[Sequence[Derivation]] = None) -> str:
+    """The ledger as text, one line per result."""
+    checked = ledger(rows)
+    got = summarise(checked)
+    out: List[str] = [f"DERIVE RULE (D24)  {got['derived']} of {got['of']} "
+                      f"re-derived in a fresh interpreter"]
+    for item in checked:
+        out.append(f"  [{item.status:<7}] {item.id}: {item.detail}")
+    return "\n".join(out)
+
+
+# ---------------------------------------------------------------------------
+# The rule's own checks: it must be able to refuse
+# ---------------------------------------------------------------------------
+
+def check() -> Dict[str, Any]:
+    """Four checks of the rule, with two planted failures."""
+    checked = ledger()
+    summary = summarise(checked)
+    tampered = Derivation(
+        id="planted-wrong-value", claim="a claim one away from its own proof",
+        value=DECLARED[0].value + 1, premises=DECLARED[0].premises,
+        produced_by="planted", rederive=DECLARED[0].rederive)
+    silent = Derivation(
+        id="planted-no-script", claim="a claim with no re-derivation",
+        value=Fraction(1), premises={}, produced_by="planted", rederive="")
+    broken = Derivation(
+        id="planted-broken-script", claim="a script that cannot run",
+        value=Fraction(1), premises={}, produced_by="planted",
+        rederive=_script("value = 1 / 0"))
+
+    wrong = verify(tampered)
+    unproved = verify(silent)
+    failed = verify(broken)
+    marks = {
+        #  R1 is every declared record, whatever the count is: the rule is
+        #  that they all re-derive, not that there are three of them.
+        "R1": (len(checked) == len(DECLARED)
+               and all(item.counts for item in checked)
+               and summary == {"derived": len(DECLARED), "held": 0,
+                               "refused": 0, "of": len(DECLARED)}),
+        "R2": (wrong.status == "refused" and wrong.rederived is not None
+               and wrong.rederived != wrong.value
+               and "disagrees" in wrong.detail),
+        "R3": (unproved.status == "refused" and unproved.rederived is None
+               and "no re-derivation script" in unproved.detail),
+        "R4": (failed.status == "refused" and failed.rederived is None
+               and "failed" in failed.detail),
+    }
+    return {
+        "marks": marks,
+        "met": sum(1 for ok in marks.values() if ok),
+        "count": {"derived": summary["derived"], "of": summary["of"]},
+        "rows": [item.as_dict() for item in checked],
+        "planted": {"wrong": wrong.as_dict(), "no_script": unproved.as_dict(),
+                    "broken": failed.as_dict()},
+    }
+
+
+if __name__ == "__main__":
+    print(report())

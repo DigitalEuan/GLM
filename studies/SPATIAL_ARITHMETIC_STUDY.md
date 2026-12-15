@@ -4,9 +4,13 @@
 
 **Question.** Does the supplied item `spatial_arithmetic_study` help the GLM as it offers, once its tests pass, its finite claims are proved in Lean and its help is measured?
 
-**Verdict.** measured: six marks are read in §9 — I1 to I4 met, I5 written and statically checked with its build record owed, I6 read on the declared scope and not claimed — the review cut two of §4's declarations, the flat copy of the Cube surface layer is retired so that every Lean name has one definition, and the help is zero.
+**Verdict.** measured: six marks are read in §9 — I1 to I4 met, I5 written and statically checked with its build record owed, I6 read on the declared scope and not claimed — the review cut two of §4's declarations, the flat copy of the Cube surface layer is retired so that every Lean name has one definition, and the help is zero. Phase 252 gives it one road: the item's three claims answer a question (`tool spatial
+arithmetic`, §10). Phase 253 reads it on the machine's own structures (§11): the
+encoding names a structure's size and nothing else, and at a structure's own
+scale the channel reads nothing, so the item is available and is not an
+instrument on an information structure.
 
-**Deciding figure.** 41 of 41 round trips, 16 of 16 interior reads, and 9 of 9 expressions agreeing while the left-to-right control separates 3.
+**Deciding figure.** 41 of 41 round trips, 16 of 16 interior reads, and 9 of 9 expressions agreeing while the left-to-right control separates 3; and on the machine's own structures 3 of 3 sizes read with each value naming its count again, while 25 of 25 distances at a structure's own extent read nothing.
 
 **Recomputed by.** (hand-written argument; nothing to recompute)
 
@@ -15,6 +19,8 @@
 ---
 
 *Created 7 December 2026 by `python3 -m glm_universal.intake scaffold spatial_arithmetic_study` (directive D22). Every passage still marked as to be written is filled in, and the marks of §3 fixed, before any code of the round exists; the intake's measured gate refuses the study while any is left.*
+
+*Last altered 13 December 2026 (Phase 256: §15 -- `aristotle/` taken by its most developed system, the Leech-lattice shortcut, read on the machine's own Golay code).*
 
 ## 0. What this document is
 
@@ -84,6 +90,13 @@ It also does not assume the item pays its way. The four claims taken are an enco
 
 * The item, `source_material/ToDo/spatial_arithmetic_study`:
   * `.DS_Store`
+
+**Moved on 13 December 2026.** The ARC-AGI programme was moved out of the item
+to `source_material/ToDo/ARC_AGI` by the owner's instruction: it is a separate
+programme and not part of this unit.  Its files are byte as supplied; only the
+path changed (§13).  The entries below beginning `ARC_AGI/` are now under that
+folder.
+
   * `ARC_AGI/.DS_Store`
   * `ARC_AGI/04/.DS_Store`
   * `ARC_AGI/04/20.08.26bak_README.md`
@@ -166,3 +179,286 @@ One finding belongs to the record rather than to a mark. The file's §2 formalis
 What then kept the mark open was a different five, in `tests/test_lean_address.py` — a file the declared scope never covered, red for pre-existing reasons of its own. Three followed from the Lean tree holding two copies of one layer: `RequestProject/GLM/Cube/Surface.lean` and `RequestProject/GLM/CubeSurface.lean` both sat in `AxiomAuditAll.lean` and declared 80 of the same names, and `Cube/Stabiliser.lean` and `CubeStabiliser.lean` 48 more, so `test_no_duplicate_names`, `test_names_are_fully_qualified_and_unique` and `test_the_shuffle_is_a_permutation_of_the_feature_addresses` failed on them — 128 names declared twice, 9,873 declarations for 9,745 of them. The pair retired is the flat one, and which copy is canonical was already recorded rather than decided here: `salvage_second.py` reads `Cube/Surface.lean` and `Cube/Stabiliser.lean`, `ENTRY.md` calls that pair the re-verified and extended form the restoring round left, and `Cube/HexTiles.lean` already carries every `GF(4)` definition the flat surface declared for itself, so the 22 names it did not repeat were not lost with it. `lean_check --write-audit` regenerated `AxiomAuditAll.lean`'s import list without the two modules and reports OK on 427 files and 9,696 declarations, with no duplicate-declaration warning; the address book rebuilt at **9,723 declarations over 420 files**, and every name is now declared once. The fourth was the citation scanner: Python joins adjacent string literals at compile time, so a name broken across two lines to keep the width is one name in the source, and the scan now joins the fragments before it looks for names — it had read `GLM.SeedLayers.lattice_` as a whole citation because `character_ne_pi` sat on the next line. Two of the names it reported are illustrations rather than citations — `lean_address.py` names a family that had gone from the tree, and `session.py` gives one example of how a name splits into words — and both are now recorded as illustrations; `test_session.py` joins the fixture list, because the declarations it hands the context reader are made up. The fifth was this study's neighbour: `corpus --remeasure` wrote fresh measurements of the 9,723 declarations and `corpus --write` regenerated `LEAN_ADDRESS_STUDY.md`'s block, which now states **9,723 declarations checked**, with `FIGURES.md` re-rendered at 426 files and 105,288 lines. Re-run, the gate reads **266 passed, 2 skipped, 0 failed, 228 subtests** across the ten files, `tests/test_lean_address.py` alone reading 71 passed and 23 subtests, and `figures --check` matches a fresh computation. That is the gate green on what §3 declares, and the package-wide sentence the mark asks for is still not true — for a reason this round did not make and cannot repair in its own time. Thirty of the tree's fifty-nine measurement caches are stale: their digests moved when `runtime/parser.py`, `runtime/session.py`, `runtime/tct_engine.py` and `runtime/toolbox.py` were edited earlier in this session, and restoring the two retired Cube files leaves the count at thirty unchanged, which is how the retirement is cleared of being the cause. A stale cache fails the test that asserts it — `tests/test_query_escalation.py` passes seventeen cases and then errors on `the measurement cache is absent or stale; re-take it with … tools queryesc --write` — and re-taking a single cache here takes more than three minutes, so the close's stage 0 is hours of work and is named as owed rather than run. `corpus --check` is red for a second and separate reason that no re-take clears: `machine_reading_frozen` is a cached module with no re-taking command in `tools.py`, and the census counts a cache without a command as a failure by construction, so that gate cannot pass in this tree at all. Both are written into the ledger's next step; neither is a failure of the item's arithmetic, and neither is hidden.
 
 The help half of I6 is stated, and the help is zero. No surface is installed, and what the round contributes is the finding: the item's four claims are an encoding and a lookup the package already carries in exact arithmetic. §6 said before the reading that this could be the honest outcome, so it is recorded as one.
+
+## 10. The reading, reached by a question
+
+§9 left the item's reading with no road from a question to it. Phase 252 adds
+one, and declares what it must show **before** the reading below was taken:
+
+| mark | what it claims | met when |
+|---|---|---|
+| **S1** | the tool line reads the item's three claims and can fail | `tool spatial arithmetic` prints the three marks before the figures and exits 0 at 3 of 3, and a planted wrong reading (I4's agreement at 8 of 9) makes the same line exit 1 and name I4 |
+| **S2** | a question reaches it | one declared English opening maps to the tool, `GLM.py -q "what is the spatial arithmetic"` answers from the toolbox surface, and no declared question of another surface moves its verdict with the openings on and off (`test_connected_two`'s W6) |
+| **S3** | the part is not idle, by the census's own rule | `tools idle` reports no idle part, and the wiring census reaches the module with nothing undeclared or stale |
+
+What the marks deliberately do not claim: no query kind is added (the toolbox
+is the repository's own road to a module, CONNECTED_MACHINE_STUDY C4), and
+**I5 stays owed** — the Lean obligations are written and statically checked and
+no build record exists, so this study is not Lean verified by this round.
+
+**The reading, taken 13 December 2026: S1, S2 and S3 met.**
+
+* **S1.** `python3 -m glm_universal.tools spatial-arithmetic` prints
+  `spatial arithmetic: marks 3/3 read here met` before any figure and exits 0.
+  With I4's agreement planted at 8 of 9 the same line reads
+  `marks 2/3 read here met, missed I4` and exits 1;
+  `test_the_tool_line_moves_when_a_mark_does` plants exactly that, so the line
+  is a check and not a print.
+* **S2.** `phrase_tool("what is the spatial arithmetic")` returns
+  `tool spatial arithmetic`, and `GLM.py -q "what is the spatial arithmetic"`
+  answers `SURFACE toolbox (phrased, after the planner refused)` with the
+  item's own figures, 9.3 s end to end. `test_connected_two` passes whole —
+  15 tests, 129 subtests — so no declared question of another surface moves
+  its verdict with the openings on and off (W6).
+* **S3.** `tools idle` reads 56 tools, 36 reached by a question, and nothing
+  idle; the wiring census reads **231 of 289** reasoning modules reached and
+  58 declared, with `undeclared` and `stale_declarations` empty.
+
+The help is no longer zero: one road runs from a question to the item's own
+reading. The item's record carries the run — `intake use` recorded a pass on
+13 December 2026 — and the intake's never-run backlog falls from 8 to 7
+(`constants.INTAKE_NEVER_RUN`). Nothing else moved: no query kind was added,
+no Lean build ran, and I5 is still owed to the owner's machine.
+
+## 11. Is the item useful on the machine's own structures?
+
+§9 left the item as an encoding and a lookup, and §10 gave it a question.  A
+user asked what §9 does not answer: can the machine use this while it
+investigates an information structure?  Two marks are declared here, before the
+reading.  Both are read through `tool spatial arithmetic`, and the counts are
+the machine's own (`substrate.mog`), not a table typed here (D21).
+
+| mark | what it claims | met when |
+|---|---|---|
+| **S4** | the encoding reads a structure's size and nothing else | each of the machine's structures decodes, its value re-encodes to the same count and its magnitude is `(count - 4) // 2`, while a structure of fewer than four parts falls out of the image; the tool line exits 1 when one does |
+| **S5** | the channel reads nothing at a structure's own scale | with the radius the structure's whole extent (24 parts), every distance 0 to 24 reads nothing (25 of 25), while the radius that makes the ratio `m` reads all four multipliers |
+
+What the marks do not claim: that the item is useful.  S4 can be met by a
+reading that says the item is **not** useful, and that reading would go in the
+record.  Nothing is installed by §11: the module stays a measurement, and the
+tool line gains the two clauses and their control.
+
+**The reading, taken 13 December 2026: S4 and S5 met.**
+
+* **S4.** The machine's three structures read: the carrier's 24 coordinates
+  name 10, the code's 4,096 codewords name 2,046, and its 759 octads name
+  −377. Each value re-encodes to its own count (`nodes(10) = 24`,
+  `nodes(2046) = 4096`, `nodes(-377) = 759`), its magnitude is
+  `(count - 4) // 2` and its sign comes from the count's parity. So the
+  reading is the count in another form: the encoding says how many parts a
+  structure has, and nothing else about it. A structure of three parts falls
+  out of the image — the item's guard returns 0, which is not a reading of
+  that structure — and the tool line exits 1 with `fell out of the image`
+  when a fourth, planted structure is below the base
+  (`test_the_tool_line_moves_when_a_structure_does_not_read`).
+* **S5.** With the radius the structure's whole extent (24 parts), the ratio of
+  a distance to the extent is at most `1`, so all 25 distances from 0 to 24
+  read nothing: `2.5` is the table's lowest boundary. The control puts the
+  radius at `d / m` and reads all four multipliers, 4 of 4. The channel is not
+  scale-free: it carries one integer when a caller picks the radius that makes
+  the ratio 3 to 6, and carries nothing at a structure's own scale.
+
+**The answer to the question that was asked.** The item is **available** — a
+tool line, a CLI and a question (§10) — and it is **not useful as an
+instrument** on an information structure: the encoding reads the number of parts and gives
+it back written differently, and the channel needs a radius chosen for it.
+What it is useful for is what §9 and §10 give: the item's own claims, read
+exactly and reachable by a question.  Nothing is installed by §11.
+
+**§11 read the encoding only.**  A user asked the wider question -- the item
+is a *method of calculating*, so what of its calculator? -- and that is §12.
+
+## 12. The calculator: a layout of shapes computes a value
+
+§9 read the encoding, the channel and the precedence, and treated the
+engine's placement as a test fixture.  It is more than that.  The item's
+`build_expression` lays operand shapes on a line at gaps that name the
+operation, and its `observe_expression` reads the sizes back to values and the
+gaps back to operations.  That is a **calculator**: the answer comes from the
+layout, not from the expression.  Two further rules calculate: `natural_add`
+joins two shapes at one edge, and `MODIFIER_TABLE` reads one of five unary
+modifiers from an angle, so four binary operations and five modifiers give
+twenty operations.
+
+`reasoning/scene_calculator.py` takes those three rules exactly.  A scene is a
+list of node counts and one exact position for each shape's centre; every
+shape has one unit of radius, so a gap is the multiplier exactly (§9's I4
+placement control says the reading does not depend on the radius).  The reader
+is given the sizes and the positions and nothing else: no order, no operator
+name, no value.
+
+| mark | what it claims | met when |
+|---|---|---|
+| **T1** | the calculator computes | the nine expressions of the item's own test are laid out and read back, all nine agree with exact `Fraction` arithmetic under standard precedence, and a planted wrong computation makes the tool line exit 1 |
+| **T2** | the reader works from the layout alone | the reader is given the counts and the positions *in a shuffled order* and recovers the same terms and answer, while a gap outside the table refuses |
+| **T3** | the join's limit is exact | on all seven declared pairs without a sign the merged count names the sum, and on all five declared pairs with a sign it names `|a| + |b|` (or that and one) and not the sum, so the merge carries sizes and not signs |
+| **T4** | the angle channel is twenty operations | five modifiers read from a whole-degree angle with integer edges, each applied exactly at one value, a reciprocal of zero refusing and an angle outside 0 to 180 refusing |
+
+What the marks do not claim: that the arithmetic is new.  It is the GLM's own
+exact arithmetic, read through `spatial_arithmetic.evaluate`; the gain is the
+route -- a layout of parts and sizes can be read, and a value can be computed
+from it.
+
+**The reading, taken 13 December 2026: T1, T2, T3 and T4 met.**
+
+* **T1.** `tool spatial arithmetic` reads `the calculator: 9 of 9 expressions
+  computed from the layout alone, 9 recovered and 9 agreeing with exact
+  arithmetic`.  A plant at 8 of 9 makes the same line exit 1 with
+  `missed the calculator`.  `tools spatial-calc "3+4*5"` prints `3+4*5 = 23`,
+  the layout `[10, 12, 14]` nodes at `0, 4, 7` and the read-back
+  `3 add 4 multiply 5`.
+* **T2.** Given the seven shapes of `1+2x3+4` with their positions reversed,
+  the reader returns the same terms and `11`.  A gap of 2 and a gap of 7 both
+  refuse (`a gap of 2 carries nothing`), because neither is a multiplier of
+  the table.
+* **T3.** Seven pairs without a sign agree (`0,0` through `8,5`); five pairs
+  with a sign do not: `5,-3` merges to 25 nodes and names 8 where the sum is
+  2, and `-5,-3` names 9 where the sum is -8.  So the merge is
+  `|a| + |b|`, one more when both are negative, and never a negative value: a
+  join carries sizes, not signs.
+* **T4.** Five modifiers at edges 23, 68, 113 and 158 degrees: `7` at 22
+  degrees, `49` at 25, `-7` at 70, `1/7` at 115, `7` at 160 from `-7`.  A
+  reciprocal of zero and an angle of 181 degrees both refuse.
+
+**What the reading gives.** The item is a calculator, and the GLM can now use
+three of its rules: a layout of sizes and separations computes an exact value
+(T1, T2), a merged pair names the sum of two sizes and not of two numbers
+(T3), and an angle selects one of twenty exact operations (T4).  Nothing of `source_material` was edited, and no held check ran.
+
+## 13. The folders, one at a time
+
+A user read the earlier rounds as a top-level look, and was right: §9 and §12
+read the engine and passed over four folders by name.  This section is the
+register the rule now asks for (D23), with one row per folder and its verdict.
+
+| folder | what it holds | verdict |
+|---|---|---|
+| `aristotle/` | 140 files, 2.7 MB: seven numbered submissions (`01` to `06`, `07_leech_lattice`), 39 Python files including `ubp_unified_v5.py`, `tgic_v3.py`, `ldp_codec.py` and `dimension_mapping.py`, 18 Lean files under `RequestProject/`, and the `Main.lean` of five of the submissions | **taken in §15** -- the most developed system is `07_leech_lattice/` (nine Lean files, a self-contained engine, an audit and three documents); `01` to `06` are the same four engines with a Lean submission at each step, read as versions of that programme |
+| `experiments/` | 14 scripts: the final engine `spatial_arithmetic_final.py`, four earlier versions `v2` to `v4`, the EML ALU, and seven probes (`exp1` to `exp10b`) | **taken in §9 and §12** -- the final engine is the calculator; the four versions are read as versions of the same code and the probes as probes, not as claims |
+| `spatial_totient_kinetics/` | 3 files: the engine, its document and one law JSON | **taken in §14** -- the closed form for the sub-cycles of an N-gon and the defect equation, with the item's own 124,251-case census reproduced |
+| `study_notes/` | 11 text files: the author's notes, plans, the visual draft and the topological draft | **no code** -- read for the claims §1 names (the dihedral channel and fractional binding), and those are taken in §12 |
+| `ARC_AGI/` | 224 files, 11 MB: the ARC-AGI programme, its encodings, tables and benchmarks | **moved out** -- to `source_material/ToDo/ARC_AGI` on 13 December 2026 by the owner's instruction (it is a separate programme), with `git mv` so the files stay byte as supplied |
+
+**The move, recorded.** `git mv source_material/ToDo/spatial_arithmetic_study/ARC_AGI
+source_material/ToDo/ARC_AGI`; no file's bytes changed.  The intake record keeps
+its own path `ToDo/spatial_arithmetic_study`, which the move does not touch, and
+its item tests name `experiments/`, which stays.  The moved folder is a top-level
+item now, and the intake ledger holds no record of it, so `intake adopt ARC_AGI
+--kind code` gave it one at *received* with what it offers and why it moved;
+`intake check` reads 65 records and 0 errors.  That record has never been run
+through the GLM, so the never-run backlog rises by one and
+`constants.INTAKE_NEVER_RUN` is 8, recorded rather than left to drift.  `tests/test_item_depth.py`
+reads the folder list from the disk, so a folder that appears without a row, or
+an `ARC_AGI/` row that stopped saying it moved, fails the test.
+
+Nothing of the item was edited by the move, and no held check ran.
+
+## 14. The second system: the sub-cycles of an N-gon
+
+`spatial_totient_kinetics/` holds a system of its own, and it is the most
+developed thing in the item after the engine: a theorem, a closed form and a
+census.  An observer at vertex 0 of a regular N-gon who jumps `k` vertices
+visits `N / gcd(N, k)` vertices, so a jump closes a proper sub-polygon exactly
+when `gcd(N, k) > 1`; counting those jumps over `k = 2 .. N//2` is the
+**definition** of the sub-cycle count.  The item's theorem is the closed form
+`C(N) = floor(N/2) - phi(N)/2`, and its defect equation is the change in that
+count when polygons A and B are joined:
+`C(A+B) - C(A) - C(B) = [A and B both odd] + (phi(A) + phi(B) - phi(A+B)) / 2`.
+
+`reasoning/totient_cycles.py` takes the two definitions, the closed form and
+the defect equation, in integers only.  The item's radius and its "geometric
+tension" are floats and are **not** ported: no reading below needs them, and
+D7 allows no float on a path that feeds a figure.
+
+| mark | what it claims | met when |
+|---|---|---|
+| **U1** | the closed form equals the definition | every polygon from 3 to 999 edges, the jump-walk and `floor(N/2) - phi(N)/2` agree on all 997 |
+| **U2** | the totient is read twice | the product formula and a sieve agree on all 997 values from 3 to 999 |
+| **U3** | the defect equation equals the direct defect | every unordered pair from 3 to 60 (1,711 pairs) agrees with `C(A+B) - C(A) - C(B)` |
+| **U4** | the census is the item's | 124,251 reactions over unordered pairs 3 to 500 give the item's own counts: 66,649 exothermic, 55,054 endothermic and 2,548 iso-resonant |
+
+**The reading, taken 13 December 2026: U1, U2, U3 and U4 met.**
+
+* **U1.** 997 polygons, 0 mismatches.  A handful a person can draw: a square
+  has 1 sub-cycle (the two long diagonals of a 4-gon), a pentagon 0, a
+  nine-gon 1 and a twelve-gon 4.
+* **U2.** 997 values, 0 mismatches, so the closed form rests on one totient and
+  the totient is right on this window.
+* **U3.** 1,711 pairs, 0 mismatches.  The equation is not assumed: every pair
+  is read both ways.
+* **U4.** The census is exact and it is the item's: 66,649 + 55,054 + 2,548 =
+  124,251 pairs, the three counts the item's document states to the unit.
+* **The refusals.** A polygon of two edges has no reading (0 by both rules,
+  because `phi(1)` and `phi(2)` are odd and the closed form needs an even
+  totient); a totient of zero refuses with `n >= 1`.
+
+**What the reading gives the GLM.** Two exact functions the machine did not
+have: the totient of an integer, and the number of internal loops of a ring of
+`n` parts -- a property read from the part count alone, which is what an
+information structure with a cyclic part gives you.  `tools totient` prints the
+four marks and the census; it costs about 9 s, because the jump-walk is the
+check and the check is not the shortcut.  Nothing is installed ahead of the
+intake's gates: the module is a reading, like §9's, and its use is declared
+here rather than promoted.
+
+## 15. `aristotle/`: the Leech-lattice shortcut
+
+`aristotle/` holds seven numbered submissions, `01` to `06` and
+`07_leech_lattice`: 140 files, 39 Python engines, 22 result files and 18 Lean
+files under `RequestProject/`, with a `Main.lean` in five of the submissions.
+The submissions repeat one set of engines (`ubp_unified_v5.py`, `tgic_v3.py`,
+`ldp_codec.py`, `dimension_mapping.py`) with a Lean submission beside them, so
+they are steps of one programme; `07_leech_lattice/` is the last and the most
+developed, and it is what this section takes.
+
+It is a **metric** shortcut, not an arithmetic one, and it says so: an integer
+goes to three Gray-coded bytes in a 24-bit word, the word snaps to the nearest
+Golay codeword (covering radius 4, one table lookup), the step `2(c2 - c1)` is
+an exact Leech-lattice vector of norm `4 d^2`, and the distance before snapping
+is `popcount(gray(a XOR b))` -- three instructions, whatever the gap between
+the integers.  Nine Lean files carry its guarantees, `Decoder.lean` and
+`Shortcut.lean` among them.
+
+**Run here.** `python3 lattice_shortcut.py --selftest`: 20 checks, all pass, in
+0.26 s.  One of them is a finding about the engine the submission came from:
+the legacy snap leaves 43.4 % of states uncorrected, so those states were never
+on the code.
+
+`reasoning/lattice_shortcut.py` takes the integer map, the snap on the
+machine's own Golay code (`substrate/mog.py`; no second code, D21), the O(1)
+metric and the lattice class of a step.  `tools lattice-shortcut` prints the
+marks and the figures in 0.6 s.
+
+| mark | what it claims | met when |
+|---|---|---|
+| **V1** | the item's guarantees hold on the machine's code | on 400 integers every snapped state is a codeword, within four bits of its word, every step's `d^2` is one of 0, 8, 12, 16 and 24, and its norm is `4 d^2` |
+| **V2** | the item's aggregates are reproduced | 10,000 consecutive integers from 1,000,000 give its own figures: 526 distinct states, 2,517 collisions (25.17 %) and 7,482 octads (74.83 %) over 9,999 steps |
+| **V3** | the O(1) formula is the direct distance | `popcount(gray(a XOR b))` equals the Hamming distance of the two encodings on 1,600 pairs |
+| **V4** | the tie is a choice, and its size is measured | the item's rule and the rule its document names are different rules; the reading counts the words they differ on, the states each names, and the ties the machine's decoder refuses |
+
+**The reading, taken 13 December 2026: V1, V2, V3 and V4 met.**
+
+* **V1.** 400 integers, all four conditions hold.  The machine's decoder is
+  already complete, so the item's fix (a full 4,096-syndrome leader table) is
+  what the machine already does; its legacy-snap finding does not apply here.
+* **V2.** Exactly its figures: 526 states, 25.17 % collisions, 74.83 % octads,
+  every step quantised by 4.
+* **V3.** 1,600 pairs, no disagreement.
+* **V4.** The two rules differ on 136 of the 400 words, and the rule the
+  document names gives 525 distinct states against the item's 526 -- so the
+  published 526 / 25.17 % / 74.83 % belong to the rule the *code* uses.  The
+  machine's decoder refuses the tie: 178 of the 400 words have six equally near
+  codewords, and it returns `ambiguous` rather than choosing.
+
+**The finding.** The item's document says its snap breaks a weight-4 tie by
+"minimum weight, then smallest coordinate mask".  Its code does not: it keeps
+the first error pattern found in *combination* order, and the two rules name
+different codewords on a third of the sampled words.  The reading keeps both,
+and keeps the machine's refusal beside them, so the choice is visible where it
+is made.
+
+**What the reading gives the GLM.** The integer map and the 24-dimensional
+metric of an integer pair, measured on the machine's own code, with the
+machine's refusal of a tie kept.  It is not an arithmetic shortcut: it does not
+factor, test primality or skip to a target.  The item's Lean files are read
+statically only -- Lean is not installed here.

@@ -1,0 +1,191 @@
+"""Tests for ``reasoning.derive_rule`` -- a derive counts only when a fresh
+interpreter re-derives it.
+
+*Created 14 December 2026 (Phase 271, directive D24, step 2 of the review).*
+
+*Last altered 15 December 2026 (Phase 295: two records for already-measured
+results -- the dynamics template's gradient-descent multiplier
+(`gd-multiplier-2-5-3`) and the layer-escalation instrument's distance for
+energy against torque (`layer-energy-torque-3-8`) -- each held to its source
+by a test).*
+
+*Last altered 15 December 2026 (Phase 288: the rate posterior law carries a
+record, `rate-posterior-3-20`, and a test holds it to the law's own normalising
+constant).*
+"""
+
+from fractions import Fraction
+
+import pytest
+
+from glm_universal.reasoning import derive_rule as rule
+
+
+def test_the_declared_derivations_are_re_derived():
+    """Each value is checked in its own interpreter, from premises alone."""
+    checked = rule.ledger()
+    assert [item.id for item in checked] == [
+        "stepwise-power-36", "thermal-voltage-300", "fb-trace-resistance",
+        "ring-eigenvalue-m3", "step-delta-transmission-8-13",
+        "fft-8-butterflies", "uniform-density-1-5", "ud-kraft-0-01-011",
+        "rate-posterior-3-20", "gd-multiplier-2-5-3",
+        "layer-energy-torque-3-8"]
+    for item in checked:
+        assert item.status == "derived", item.detail
+        assert item.rederived == item.value
+        assert item.counts
+    assert rule.count() == {"derived": 11, "of": 11}
+
+
+def test_the_values_are_the_tree_s_own():
+    """36 W, the thermal voltage, and the fb trace's resistance."""
+    from glm_universal.reasoning import device_budget as budget
+
+    values = {item.id: item.value for item in rule.ledger()}
+    assert values["stepwise-power-36"] == 36
+    assert values["thermal-voltage-300"] == (
+        budget.BOLTZMANN * Fraction(300) / budget.ELEMENTARY_CHARGE)
+    assert values["thermal-voltage-300"] > 0
+    assert values["fb-trace-resistance"] == Fraction(687, 15_625_000)
+    assert values["ring-eigenvalue-m3"] == 9
+    assert values["step-delta-transmission-8-13"] == Fraction(8, 13)
+    assert values["fft-8-butterflies"] == 12
+    assert values["uniform-density-1-5"] == Fraction(1, 4)
+    assert values["ud-kraft-0-01-011"] == Fraction(7, 8)
+    assert values["rate-posterior-3-20"] == 23940
+    assert values["gd-multiplier-2-5-3"] == Fraction(-1, 5)
+    assert values["layer-energy-torque-3-8"] == Fraction(3, 8)
+
+
+def test_each_new_record_is_its_law_s_own_output():
+    """The five Phase-285 records name laws the typed planner answers."""
+    from glm_universal.reasoning import derivation_planner as planner
+
+    values = {item.id: item.value for item in rule.ledger()}
+
+    eigen = planner.ask_eigenvalue_problem(
+        "solve eigenvalue problem for y(x): d2(y)/dx2 + lambda*y = 0; "
+        "y(0) = y(2*pi); d(y)/dx(0) = d(y)/dx(2*pi)")
+    assert eigen["value"] == "m^2"
+    assert values["ring-eigenvalue-m3"] == Fraction(3) ** 2
+
+    step = planner.ask_transmission(
+        "derive transmission coefficient for V(x) = V0*step(x) + "
+        "alpha*delta(x), E > V0")
+    assert step["value"].startswith("4*k1*k2/((k1 + k2)^2")
+    k1, k2, g = Fraction(1), Fraction(2), Fraction(2)
+    assert values["step-delta-transmission-8-13"] == (
+        4 * k1 * k2 / ((k1 + k2) ** 2 + g ** 2))
+
+    fft = planner.ask_fft("derive decimation-in-frequency fft for N = 8")
+    assert "12 butterflies" in fft["value"]
+    assert values["fft-8-butterflies"] == 12
+
+    maxent = planner.ask_maximum_entropy(
+        "derive maximum entropy density on [a, b]")
+    assert "f*(x) = 1/(b - a)" in maxent["answer"]
+    assert values["uniform-density-1-5"] == Fraction(1, 5 - 1)
+
+    code = planner.ask_unique_decodability(
+        "decide unique decodability: 0, 01, 011")
+    assert code["value"] == "7/8"
+    assert values["ud-kraft-0-01-011"] == Fraction(7, 8)
+
+
+def test_the_rate_posterior_record_is_its_law_s_own_output():
+    """The Phase-288 record is the rate-posterior law's own constant."""
+    from glm_universal.reasoning import derivation_planner as planner
+
+    values = {item.id: item.value for item in rule.ledger()}
+    got = planner.ask_rate_posterior(
+        "derive rate posterior for k = 3 errors in n = 20 bits "
+        "on the machine's grid")
+    assert got["ok"], got
+    assert got["value"] == "23940"
+    assert got["posterior"].constant_value == 23940
+    assert values["rate-posterior-3-20"] == Fraction(
+        got["posterior"].constant_value)
+
+
+def test_the_dynamics_template_record_is_the_template_s_own_output():
+    """The Phase-295 record is the gradient-descent template's own multiplier."""
+    from glm_universal.reasoning import dynamics_templates as templates
+
+    values = {item.id: item.value for item in rule.ledger()}
+    reading = templates.template("gd").decide(eta="0.4", a="3")
+    assert reading["answer"] == "convergent"
+    eta, a = Fraction("0.4"), Fraction(3)
+    assert values["gd-multiplier-2-5-3"] == 1 - eta * a
+    assert abs(values["gd-multiplier-2-5-3"]) < 1
+
+
+def test_the_layer_separation_record_is_the_instrument_s_own_output():
+    """The Phase-295 record is the instrument's whole squared distance."""
+    from glm_universal.reasoning import layer_escalation as layer
+
+    values = {item.id: item.value for item in rule.ledger()}
+    energy = layer._carrier_for("energy")
+    torque = layer._carrier_for("torque")
+    got = layer.separation(energy, torque)
+    assert got["whole"] == values["layer-energy-torque-3-8"]
+    assert got["whole"] == Fraction(3, 8)
+    assert got["first_layer"] == "substrate"
+    assert tuple(got["carrying"]) == ("dimension", "tensor_rank",
+                                      "nominal_kind")
+    diffs = [str(a - b) for a, b in zip(energy, torque) if a != b]
+    assert diffs == ["1", "-1", "-1"]
+
+
+def test_a_claim_one_away_from_its_proof_is_refused():
+    """The rule can fail: the re-derivation disagrees, and both are named."""
+    tampered = rule.Derivation(
+        id="planted", claim="one away", value=Fraction(37),
+        premises={"V": "12", "R": "4"}, produced_by="planted",
+        rederive=rule.DECLARED[0].rederive)
+    got = rule.verify(tampered)
+    assert got.status == "refused"
+    assert not got.counts
+    assert got.rederived == Fraction(36)
+    assert "disagrees" in got.detail
+
+
+def test_a_value_with_no_re_derivation_never_counts():
+    silent = rule.Derivation(
+        id="silent", claim="no script", value=Fraction(1), premises={},
+        produced_by="planted")
+    got = rule.verify(silent)
+    assert got.status == "refused" and got.rederived is None
+    assert "no re-derivation script" in got.detail
+
+
+def test_a_broken_script_is_refused_with_the_interpreter_s_own_words():
+    broken = rule.Derivation(
+        id="broken", claim="cannot run", value=Fraction(1), premises={},
+        produced_by="planted", rederive=rule._script("value = 1 / 0"))
+    got = rule.verify(broken)
+    assert got.status == "refused"
+    assert "failed" in got.detail
+
+
+def test_the_record_refuses_a_float_value_and_an_unnamed_source():
+    with pytest.raises(rule.RuleError):
+        rule.Derivation(id="f", claim="a float", value=1.5,
+                        premises={}, produced_by="planted")
+    with pytest.raises(rule.RuleError):
+        rule.Derivation(id="u", claim="no source", value=Fraction(1),
+                        premises={}, produced_by="")
+
+
+def test_the_report_names_every_record_and_its_verdict():
+    text = rule.report()
+    assert text.startswith("DERIVE RULE (D24)  11 of 11")
+    for row in rule.DECLARED:
+        assert row.id in text
+    assert text.count("[derived]") == 11
+
+
+def test_the_rule_s_own_checks_all_hold():
+    got = rule.check()
+    assert got["met"] == len(got["marks"]) == 4
+    assert all(got["marks"].values())
+    assert got["count"] == {"derived": 11, "of": 11}

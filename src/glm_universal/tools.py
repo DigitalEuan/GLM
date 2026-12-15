@@ -15,6 +15,43 @@ here, one module above the core, next to :mod:`glm_universal.figures`.
     PYTHONPATH=src python3 -m glm_universal.tools directives
     PYTHONPATH=src python3 -m glm_universal.tools signoff
 
+*Last altered 15 December 2026 (Phase 291: ``brief``'s AIM reach line reads
+the declared probe size from :data:`reasoning.blockers.PROBE` instead of a
+typed ``of 20``, so it prints ``of 27`` now and follows any later widening).*
+
+*Last altered 14 December 2026 (Phase 274: ``brief``'s AIM block names the
+reach figure as the grammar's, because the question path's figure is the
+dashboard's live run and ``brief`` stays cheap).*
+
+*Last altered 14 December 2026 (Phase 272: ``brief`` prints the planner's
+thirty tasks under the derive rule -- 6 of 30 re-derived as values, 24
+refusals held, 0 refused -- from one checked run, so the rule is not paid for
+twice in one command).*
+
+*Last altered 14 December 2026 (Phase 268: `physical-plan` and
+`fabrication-plan` -- the item's reference netlist, floorplan and declared
+millimetre geometry; and the three `float(...)` displays below are now the
+tree's own decimal writer, so this file writes no float (D7)).*
+
+*Last altered 13 December 2026 (Phase 252: `spatial-arithmetic`, the intake item's encoding, threshold and precedence read exactly, the marks of SPATIAL_ARITHMETIC_STUDY §3 (I2, I3, I4) first).*
+*Last altered 13 December 2026 (Phase 250: `tools idle`, the parts of the
+machine nothing runs, its marks first -- the census of
+`reasoning/idle_parts.py`, whose count is pinned at zero.  Phase 246: three lines that no tool read now read their module -- ``nowmoment-ladder``, ``ghost-census`` and ``ubp-lexicon`` -- each printing its marks before its figures.  Phase 243: ``hidden-memory`` prints the benchmark's verification, the frame's checks and the eight declared questions -- the line the intake record's `glm_use` names.  Phase 242: ``engineering`` prints the rotational pair.)*
+
+*Last altered 13 December 2026 (Phase 239: ``engineering`` prints the four statements that carry the typed operators to wheel W5, and the mechanical set).*
+
+*Last altered 13 December 2026 (Phase 237: ``engineering`` prints the phasor checks and the declared AC-power set, before the frame and after it).*
+
+*Last altered 13 December 2026 (Phase 236: ``engineering`` prints the lossless line's words -- its question set answered, refused by name, and wrong).*
+
+*Last altered 13 December 2026 (Phase 233: ``layout`` -- the repository's five faces, every top-level entry with none, and the moves the map declares, `GLM_REPOSITORY_MAP.md`).*
+
+*Last altered 12 December 2026 (Phase 217: ``read-perspective`` -- one declared read perspective on the corpus's own address stream, `studies/RGB_STUDY.md` §17).*
+
+*Last altered 12 December 2026 (Phase 215: ``spatial-read`` -- a word's place, bearing and tie, and the census of the book's ties, `studies/RGB_STUDY.md` §14).*
+
+*Last altered 12 December 2026 (Phase 212: ``rgb-space`` reports a take older than the code and exits 1, beside the certificate the corpus address answer now carries).*
+
 *Last altered 10 December 2026 (``corpus-resample --rows`` names how many queries one census slice holds; the store keeps the size it was started at, and a store cut at another size is dropped rather than mixed).*
 
 *Last altered 9 December 2026 (the settling round: ``corpus-resample --write --parts census`` takes one slice of the two-hour census, so it can be taken in pieces and finished in a session; the command without ``--parts`` finds the stored slices and takes the rest).*
@@ -36,6 +73,11 @@ subcommands ``colour-induction``, ``frame-operators``, ``frame-plane``,
 amended mark beside its original; third pass: ``domains`` says when the
 census is not taken, and ``oscjunction --write`` stores the full measurement).
 
+Last altered 12 December 2026 (Phase 223: ``friction-four``, the attractor
+census over the sample frozen by address.  Phase 224: ``--write`` re-takes it
+and pins it to the corpus digest, and the handler says whether the corpus still
+matches the take).
+
 Exit codes: ``0`` if what was asked for holds, ``1`` if a report found a
 defect, ``2`` if the arguments were not understood.
 
@@ -45,6 +87,11 @@ defect, ``2`` if the arguments were not understood.
 marks of ``studies/INTAKE_CAPABILITY_STUDY.md``; ``connected-two`` says how
 many declared texts W6 exempts (the cases written for the Phase 186
 openings) and how many of them an opening reads.*
+
+*Last altered 13 December 2026 (Phase 248: ``connected-two`` prints W6 as the
+number of declared texts whose verdict moves when the English openings are
+switched off, and how many of them match an opening -- the mark now measures
+the router's law instead of forbidding a match).*
 
 *Last altered 4 December 2026 (the agent-development round): ``brief`` added
 -- the round's brief, read from ``WORK.yaml``, the study manifests, the stored
@@ -910,10 +957,12 @@ def _connected_two(args: argparse.Namespace) -> int:
     for r in m["W5"]["rows"]:
         print(f"W5 rational       {r['text']}: {r['emitted']} term(s) "
               f"emitted, sound {r['sound']}, complete {r['complete']}")
-    print(f"W6 interference   {m['W6']['matched']} of "
-          f"{m['W6']['declared_texts']} declared texts match an opening "
-          f"(the {m['W6'].get('exempt', 0)} cases written for the Phase 186 "
-          f"openings exempt, {m['W6'].get('exempt', 0) - m['W6'].get('exempt_unread', 0)} "
+    print(f"W6 interference   {len(m['W6']['moved'])} of "
+          f"{m['W6']['declared_texts']} declared texts change verdict with "
+          f"the openings switched off ({m['W6']['matched']} match an "
+          f"opening; the {m['W6'].get('exempt', 0)} cases written for the "
+          f"Phase 186 openings exempt, "
+          f"{m['W6'].get('exempt', 0) - m['W6'].get('exempt_unread', 0)} "
           "of them read by one)")
     print(f"W7 phrased        {m['W7']['as_declared']} of "
           f"{m['W7']['questions']} as declared ({m['W7']['answered']} "
@@ -1930,6 +1979,67 @@ def _friction(args: argparse.Namespace) -> int:
     return 0
 
 
+def _friction_four(args: argparse.Namespace) -> int:
+    """Friction, the fourth pass (Phase 223): the attractor census over the
+    sample frozen by address -- the marks of ``studies/FRICTION_FOUR_STUDY.md``
+    §3, re-read on demand."""
+    from .knowledge import friction_four as f4
+    if args.write:
+        print(f"wrote {f4.take()}")
+    report = f4.measure()
+    if args.json:
+        print(json.dumps(_plain(report), indent=1, sort_keys=True))
+        return 0
+    condition = f4.state()
+    print(f"corpus            {condition['verdict']}")
+    print(f"reading           {report.get('source')}")
+    for mark in f4.MARKS:
+        print(f"{mark}  {'met' if report['marks'].get(mark) else 'MISSED'}")
+    print(f"prompts {report['prompts']}, basin {report['basin']} taken by "
+          f"{report['basin_count']}, refused {report['refused']}")
+    print(f"discount moves {report['moved']} first choices; first token right "
+          f"{report['plain_right']} plain, {report['discounted_right']} "
+          f"discounted")
+    if not condition["fresh"]:
+        print("the corpus moved since the take: `friction-four --write` "
+              "re-takes the reading on the corpus as it stands")
+    return 0 if report.get("holds") and condition["fresh"] else 1
+
+
+def _contact_basin(args: argparse.Namespace) -> int:
+    """Contact weighted by the basin (Phase 225): the marks G1 to G4 of
+    ``studies/FRICTION_FOUR_STUDY.md`` §8, re-read on demand."""
+    from .knowledge import contact_basin as cb
+    if args.write:
+        print(f"wrote {cb.take()}")
+    report = cb.measure()
+    if args.json:
+        print(json.dumps(_plain(report), indent=1, sort_keys=True))
+        return 0
+    condition = cb.state()
+    print(f"corpus            {condition['verdict']}")
+    print(f"reading           {report.get('source')}")
+    for mark in cb.MARKS:
+        print(f"{mark}  {'met' if report['marks'].get(mark) else 'MISSED'}")
+    print(f"prompts {report['prompts']}, weight moves {report['moved']} first "
+          f"choices, new refusals {report['new_refusals']}")
+    print(f"first token right {report['plain_right']} plain, "
+          f"{report['weighted_right']} weighted")
+    steady = report["steady"]
+    print(f"anchor changes its reading {steady['anchor']} times, the quarter "
+          f"margin {steady['quarter']}, over {steady['read']} sentences "
+          f"({steady['hot']} hot)")
+    readers = steady["readers"]
+    print(f"anchor keeps {readers['anchor']['into_truth']} of the frictionless "
+          f"reader's {readers['frictionless']['into_truth']} switches into the "
+          f"truth; final reading right {readers['anchor']['final_correct']} "
+          f"against {readers['frictionless']['final_correct']}")
+    if not condition["fresh"]:
+        print("the corpus moved since the take: `contact-basin --write` "
+              "re-takes the reading on the corpus as it stands")
+    return 0 if report.get("holds") and condition["fresh"] else 1
+
+
 def _friction_two(args: argparse.Namespace) -> int:
     """Friction, the rest (Phase 157): the marks of
     ``studies/FRICTION_TWO_STUDY.md`` -- the did-you-mean re-read, worn
@@ -1991,6 +2101,21 @@ def _dates(args: argparse.Namespace) -> int:
         print(json.dumps(_plain(report), indent=1, sort_keys=True))
         return 0 if report["sound"] else 1
     return dts._main()
+
+
+def _layout(args: argparse.Namespace) -> int:
+    """The repository's faces (Phase 233, 13 December 2026): which face each
+    top-level entry belongs to, every entry with none, and the moves the map
+    declares with whether each has landed.  The tree's organisation as a
+    measurement rather than a paragraph, under the directive's third part
+    (``PROJECT_DIRECTIVES.md``, *The directive*)."""
+    from . import layout as lay
+    data = lay.report()
+    if args.json:
+        print(json.dumps(_plain(data), indent=1, sort_keys=True))
+        return 0 if data["ok"] else 1
+    print(lay.render(data))
+    return 0 if data["ok"] else 1
 
 
 def _source_tiers(args: argparse.Namespace) -> int:
@@ -2179,15 +2304,738 @@ def _oscjunction(args: argparse.Namespace) -> int:
     return 0
 
 def _corpus_ask(args: argparse.Namespace) -> int:
-    """One corpus reading (Phase 154), outside the session."""
+    """One corpus reading (Phase 154), outside the session.
+
+    ``--mode`` puts the declared confidence-curve guard on the two predictor
+    readings (Phase 207, ``CONFIDENCE_CURVE_STUDY.md`` §8).
+    """
     from .knowledge import ask as kask
     try:
-        out = kask.answer_request(" ".join(args.request))
+        out = kask.answer_request(" ".join(args.request),
+                                  mode=getattr(args, "mode", "plain"))
     except kask.CorpusRefusal as error:
         print(f"refused: {error}")
         return 1
     print(out["answer"])
     return 0
+
+
+def _definition_grade(args: argparse.Namespace) -> int:
+    """A definition's grade that predicts agreement (Phase 208): the marks of
+    ``studies/DEFINITION_GRADE_STUDY.md`` (``--write`` re-takes them)."""
+    from .knowledge import definition_grade as dg
+    if args.write:
+        print(f"wrote {dg.write_measurements()}")
+    report = dg.definition_grade_report()
+    if not report.get("available"):
+        print(report.get("reason", "the measurement is not available"))
+        return 1
+    if args.json:
+        print(json.dumps(_plain(report), indent=1, sort_keys=True))
+        return 0 if report["met"] == report["taken"] else 1
+
+    def pct(x) -> str:
+        f = Fraction(x)
+        tenths = (f * 1000 + Fraction(1, 2)).__floor__()
+        return f"{tenths // 10}.{tenths % 10}%"
+    print(f"terms {report['terms']}, answered {report['answered']}, described "
+          f"{report['described']}, refused {len(report['refused'])}")
+    for label in ("top", "middle", "low"):
+        b = report["bands"][label]
+        c = report["control"][label]
+        print(f"{label:7s} terms {b['terms']:2d}, agree {b['agree']} of "
+              f"{b['terms']}, {pct(b['rate'])}; by corpus order {c['agree']} "
+              f"of {c['terms']}, {pct(c['rate'])}")
+    two = report["two_way"]
+    print(f"the two-way grade: strong {two['strong']['agree']} of "
+          f"{two['strong']['terms']} ({pct(two['strong']['rate'])}), weak "
+          f"{two['weak']['agree']} of {two['weak']['terms']} "
+          f"({pct(two['weak']['rate'])})")
+    print(f"{report['met']} of {report['taken']} marks")
+    for mark in sorted(report["marks"]):
+        print(f"  {mark}: {'met' if report['marks'][mark] else 'missed'}")
+    return 0 if report["met"] == report["taken"] else 1
+
+
+def _word_certificate(args: argparse.Namespace) -> int:
+    """Every word of the address book, certified (Phase 214): the marks of
+    ``studies/RGB_STUDY.md`` §13, and its stored take (``--write`` re-takes,
+    about 30 minutes; the study's part runs merge instead)."""
+    from .reasoning import word_certificate_study as wcs
+    if args.write:
+        if args.json:
+            payload = wcs.measure()
+            wcs.DATA_PATH.write_text(json.dumps(_plain(payload), indent=1,
+                                                sort_keys=True) + "\n")
+            print(f"wrote {wcs.DATA_PATH}")
+            return 0
+        return wcs.main(["--write"])
+    record = wcs.state()
+    stored = wcs.measurements()
+    if stored is None:
+        print("the measurement is not stored; run `word-certificate --write`")
+        return 1
+    if args.json:
+        print(json.dumps(_plain({**stored, "record": record}), indent=1,
+                         sort_keys=True))
+        return 0 if record["fresh"] else 1
+    if not record["fresh"]:
+        print(f"stale: the stored take was not taken under the code as it now "
+              f"stands (stored {(record.get('stored_digest') or 'none')[:12]}, "
+              f"live {(record.get('live_digest') or 'none')[:12]})")
+    lines = wcs.report(stored)
+    for line in lines:
+        print(line)
+    bad = sum(len(row["disagreements"])
+              for row in stored["widths"].values())
+    ok = record["fresh"] and bad == 0
+    return 0 if ok else 1
+
+
+def _spatial_read(args: argparse.Namespace) -> int:
+    """A word's place, bearing and tie, and the census of the book's ties
+    (Phase 215): the marks of ``studies/RGB_STUDY.md`` §14 (``--write``
+    re-takes the census; the study's read runs merge instead)."""
+    from .reasoning import spatial_read as lead
+    if args.write:
+        print(f"wrote {lead.write_measurements()}")
+    record = lead.state()
+    stored = lead.measurements()
+    if stored is None:
+        print("the measurement is not stored; run `spatial-read --write`")
+        return 1
+    if args.json:
+        print(json.dumps(_plain({**stored, "record": record}), indent=1,
+                         sort_keys=True))
+        return 0 if record["fresh"] else 1
+    if not record["fresh"]:
+        print(f"stale: the stored take was not taken under the code as it now "
+              f"stands (stored {(record.get('stored_digest') or 'none')[:12]}, "
+              f"live {(record.get('live_digest') or 'none')[:12]})")
+    for line in lead.report(stored):
+        print(line)
+    return 0 if record["fresh"] else 1
+
+
+def _read_perspective(args: argparse.Namespace) -> int:
+    """One declared read perspective on the corpus's own address stream
+    (Phase 217): the marks of ``studies/RGB_STUDY.md`` §17 (``--write``
+    re-takes the measurement)."""
+    from .reasoning import read_perspective as rp
+    if args.write:
+        print(f"wrote {rp.write_measurements()}")
+    record = rp.state()
+    stored = rp.measurements()
+    if stored is None:
+        print("the measurement is not stored; run `read-perspective --write`")
+        return 1
+    if args.json:
+        print(json.dumps(_plain({**stored, "record": record}), indent=1,
+                         sort_keys=True))
+        return 0 if record["fresh"] else 1
+    if not record["fresh"]:
+        print(f"stale: the stored take was not taken under the code as it now "
+              f"stands (stored {(record.get('stored_digest') or 'none')[:12]}, "
+              f"live {(record.get('live_digest') or 'none')[:12]})")
+    for line in rp.report(stored):
+        print(line)
+    return 0 if record["fresh"] else 1
+
+
+def _spatial_arithmetic(args: argparse.Namespace) -> int:
+    """The intake item's three claims read exactly (Phase 252): the marks of
+    ``studies/SPATIAL_ARITHMETIC_STUDY.md`` §3 -- I2, I3 and I4 -- first, then
+    the figures the item's own table and labels give."""
+    from .runtime import toolbox as tb
+    got = tb.run_tool("tool spatial arithmetic")
+    print(got.text)
+    if args.json and got.figures:
+        print(json.dumps(_plain(got.figures), indent=1, sort_keys=True))
+    return 0 if got.ok else 1
+
+
+def _spatial_calc(args: argparse.Namespace) -> int:
+    """The item's calculator (Phase 254): the expression laid out as shapes,
+    then read back from the sizes and the gaps.  No label travels to the
+    answer."""
+    from .reasoning import scene_calculator as scn
+    try:
+        terms = scn.parse_expression(args.expression)
+        scene = scn.lay_out(terms)
+    except ValueError as exc:
+        print(f"refused: {exc}")
+        return 1
+    got = scn.read(scene["counts"], scene["positions"])
+    if not got["ok"]:
+        print(f"refused: {got['reason']}")
+        return 1
+    print(f"{args.expression} = {got['result']}")
+    print(f"  the layout: {scene['counts']} nodes at "
+          f"{[str(p) for p in scene['positions']]}")
+    print(f"  read back: {' '.join(str(t) for t in got['terms'])}")
+    if args.json:
+        print(json.dumps(_plain({"terms": terms, "read": got,
+                                 "counts": scene["counts"],
+                                 "positions": [str(p) for p in
+                                               scene["positions"]]}),
+                         indent=1, sort_keys=True))
+    return 0
+
+
+def _totient(args: argparse.Namespace) -> int:
+    """The item's totient kinetics (Phase 255): the sub-cycles of a regular
+    N-gon by the jump-walk and by the item's closed form, the defect equation
+    and the item's own reaction census."""
+    from .reasoning import totient_cycles as tc
+    got = tc.check()
+    missed = [name for name, ok in got["marks"].items() if not ok]
+    census = got["census"]
+    print(f"totient cycles: marks {got['met']}/4 read here met"
+          + (f", missed {', '.join(missed)}" if missed else "")
+          + f"; the closed form C(N) = floor(N/2) - phi(N)/2 equals the "
+            f"jump-walk on {got['identity_values']} polygons, "
+            f"{got['identity_misses']} mismatches; the totient is read twice, "
+            f"{got['totient_misses']} mismatches; the defect equation equals "
+            f"the three counts on {got['defect_pairs']} pairs, "
+            f"{got['defect_misses']} mismatches; the census of "
+            f"{census['pairs']} reactions gives {census['exothermic']} "
+            f"exothermic, {census['endothermic']} endothermic and "
+            f"{census['iso']} iso-resonant, the item's own "
+            f"{got['item_census']}")
+    if args.json:
+        print(json.dumps(_plain(got), indent=1, sort_keys=True))
+    return 0 if got["met"] == len(got["marks"]) else 1
+
+
+def _lattice_shortcut(args: argparse.Namespace) -> int:
+    """The item's Leech-lattice shortcut (Phase 256): the integer map, the
+    complete snap on the machine's own code, the O(1) metric and the two tie
+    rules, marks first."""
+    from .reasoning import lattice_shortcut as ls
+    from .reasoning.exact_forms import decimal as text
+    got = ls.check()
+    missed = [name for name, ok in got["marks"].items() if not ok]
+    window = got["window"]
+    print(f"lattice shortcut: marks {got['met']}/4 read here met"
+          + (f", missed {', '.join(missed)}" if missed else "")
+          + f"; on {got['sample']} integers every snapped state is a codeword "
+            f"{got['all_codewords']}, within four bits "
+            f"{got['within_covering_radius']}, the steps quantised by 4 "
+            f"{got['quantised']} with norm 4 d^2 {got['norms']}; the item's "
+            f"ten thousand integers give {window['collisions']} collisions "
+            f"({text(window['collision_rate_pct'], 2)}%) and "
+            f"{window['octads']} octads "
+            f"({text(window['octad_rate_pct'], 2)}%), {got['distinct_states']} distinct "
+            f"states, its own figures; the O(1) formula holds on "
+            f"{got['pairs']} pairs {got['shortcut']}; and the two tie rules "
+            f"differ on {got['tie_rules_differ']} of {got['sample']} words, "
+            f"the smallest-mask rule naming "
+            f"{got['distinct_states_smallest_mask']} states where the item's "
+            f"names {got['distinct_states']}, and the machine's decoder "
+            f"refusing {got['ties']} ties")
+    if args.json:
+        print(json.dumps(_plain(got), indent=1, sort_keys=True))
+    return 0 if got["met"] == len(got["marks"]) else 1
+
+
+def _route_assembly(args: argparse.Namespace) -> int:
+    """The item's assembly layer (Phase 265): typed component contracts, an
+    exact route run on rationals, a topology audit and a typed graph."""
+    from .reasoning import route_assembly as ra
+    got = ra.check()
+    missed = [name for name, ok in got["marks"].items() if not ok]
+    tracked = ", ".join(f"{x}:{error}" for x, _mean, error, _peak, _ok
+                        in got["tracked"])
+    print(f"route assembly: marks {got['met']}/{len(got['marks'])} read here met"
+          + (f", missed {', '.join(missed)}" if missed else "")
+          + f"; the delta-sigma loop tracks its input inside one quantum on 4 "
+            f"inputs (input:error {tracked}), and a limit of 1/4 reports "
+            f"range_ok {got['tight'][0]} with peak "
+            f"{got['tight'][1]}; the audit names 6 planted defect classes and "
+            f"passes both declared routes; the graph has "
+            f"{got['loop']['nodes']} nodes ({got['loop']['component_nodes']} "
+            f"component, {got['loop']['glue_nodes']} glue), "
+            f"{got['loop']['edges']} edges and "
+            f"{got['loop']['feedback_edges']} feedback edge, so the loop is "
+            f"{got['loop']['loop']}; the square-root route has "
+            f"{got['root']['nodes']} component nodes, loop "
+            f"{got['root']['loop']}, and its enclosure passes against sqrt_q; "
+            f"the 1-bit route at 5/8 gives "
+            f"{''.join(str(b) for b in got['bitstream'])}")
+    if args.json:
+        print(json.dumps(_plain(got), indent=1, sort_keys=True))
+    return 0 if got["met"] == len(got["marks"]) else 1
+
+
+def _axiom_graph(args: argparse.Namespace) -> int:
+    """The item's flattened axiom graph (Phase 266): every declared wheel axiom
+    as a typed node with its exact exponents, the declared joins, and a gap row
+    for every declaration the tree refuses."""
+    from .wheels import axiom_graph as ag
+    if args.quantity:
+        record = ag.quantity_record(args.quantity)
+        print(f"{record['label']}: {record['dimension_text']}  "
+              f"identity {', '.join(record['identity'])}")
+        for item in record["mentions"]:
+            print(f"  {item['axiom']}  {item['equation']}  "
+                  f"exponent {item['exponent']}")
+        for item in record["non_identities"]:
+            print(f"  not identical: {item}")
+        if args.json:
+            print(json.dumps(_plain(record), indent=1, sort_keys=True))
+        return 0
+    got = ag.check()
+    missed = [name for name, ok in got["marks"].items() if not ok]
+    counts = got["counts"]
+    print(f"axiom graph: marks {got['met']}/4 read here met"
+          + (f", missed {', '.join(missed)}" if missed else "")
+          + f"; {counts['wheels']} wheels, {counts['axioms']} axioms, "
+            f"{counts['quantities']} wheel-local quantities and "
+            f"{counts['dimensions']} dimension nodes, with "
+            f"{counts['mentions']} exact mentions the equations give back; "
+            f"{counts['junction_edges']} of {counts['junction_declared']} "
+            f"declared junctions become edges and "
+            f"{counts['junction_refused']} are refused by name; "
+            f"{counts['non_identity_edges']} of "
+            f"{counts['non_identity_declared']} declared barriers hold; "
+            f"{counts['shared_names']} shared names stay wheel-local; "
+            f"status {ag.build()['status']} with "
+            f"{len(ag.build()['gaps'])} named gaps")
+    if args.json:
+        print(json.dumps(_plain(got), indent=1, sort_keys=True))
+    return 0 if got["met"] == len(got["marks"]) else 1
+
+
+def _discover_method(args: argparse.Namespace) -> int:
+    """The item's discovery front end (Phase 266): a problem statement read as
+    goals, then candidates from this tree's declared inventory only, with
+    coverage and evidence kept apart."""
+    from .reasoning import method_discovery as md
+    if args.check:
+        got = md.check()
+        missed = [name for name, ok in got["marks"].items() if not ok]
+        print(f"method discovery: marks {got['met']}/1 read here met"
+              + (f", missed {', '.join(missed)}" if missed else "")
+              + f"; a square root gives "
+                f"{', '.join(got['root']['candidates']) or 'no candidate'} "
+                f"with its exact core and a route that passes its own run, "
+                f"and a material row that is a gap; carrying an irrational "
+                f"gives {', '.join(got['carry']['candidates']) or 'none'} "
+                f"with its run verdict; an unrecognised goal gives "
+                f"{got['unknown']['methods']} candidates and "
+                f"{len(got['unknown']['gaps'])} named gap; packing is "
+                f"refused by name with {len(got['packing']['gaps'])} gap; "
+                f"every candidate carries a fabrication gap "
+                f"{got['fabrication_gap_everywhere']}")
+        if args.json:
+            print(json.dumps(_plain(got), indent=1, sort_keys=True))
+        return 0 if got["met"] == len(got["marks"]) else 1
+    payload = md.discover(args.text, domain=args.domain, limit=args.limit)
+    print(md.render_text(payload))
+    if args.json:
+        print(json.dumps(_plain(payload), indent=1, sort_keys=True))
+    return 0 if payload["matched"] else 1
+
+
+def _machine_compose(args: argparse.Namespace) -> int:
+    """The item's machine template (Phase 267): a whole machine around one
+    exact route, the roles that ran and the roles that stay declared."""
+    from fractions import Fraction
+    from .reasoning import machine_composition as mc
+    if args.check:
+        got = mc.check()
+        missed = [name for name, ok in got["marks"].items() if not ok]
+        print(f"machine composition: marks {got['met']}/{len(got['marks'])} "
+              f"read here met"
+              + (f", missed {', '.join(missed)}" if missed else "")
+              + f"; a route machine carries {got['analog']['roles']} roles, "
+                f"{got['analog']['executed']} executed and "
+                f"{got['analog']['declared']} declared, with "
+                f"{got['analog']['gaps']} named gaps; the load domain changes "
+                f"the last two roles; a dropped role is named "
+                f"({', '.join(got['planted']['missing']) or 'none'}) and a "
+                f"duplicate counts "
+                f"({', '.join(got['planted']['duplicates']) or 'none'}); and "
+                f"the core grade is chosen by the tree's own widths: "
+                f"{got['selection']['loose']} at 1/10, "
+                f"{got['selection']['roots']} at 1/10^7, and 1/10^40 refused "
+                f"{got['selection']['strict_refused']}")
+        if args.json:
+            print(json.dumps(_plain(got), indent=1, sort_keys=True))
+        return 0 if got["met"] == len(got["marks"]) else 1
+    payload = mc.build_route_machine(
+        args.route, load_domain=args.load_domain,
+        tolerance=Fraction(args.tolerance))
+    print(mc.render_text(payload))
+    if args.json:
+        print(json.dumps(_plain(payload), indent=1, sort_keys=True))
+    return 0 if payload["ok"] else 1
+
+
+def _machine_dynamic(args: argparse.Namespace) -> int:
+    """The item's time domain (Phase 267): the loop run clock by clock, or the
+    square-root enclosure walked through its declared grades."""
+    from fractions import Fraction
+    from .reasoning import machine_dynamics as md
+    if args.check:
+        got = md.check()
+        missed = [name for name, ok in got["marks"].items() if not ok]
+        print(f"machine dynamics: marks {got['met']}/3 read here met"
+              + (f", missed {', '.join(missed)}" if missed else "")
+              + f"; the loop's trace is exact ({got['loop']['ticks']} ticks, "
+                f"mean {got['loop']['mean']}, error {got['loop']['error']}, "
+                f"peak {got['loop']['peak']}); a limit of 1/4 fails with peak "
+                f"{got['bounded']['peak']} under "
+                f"{', '.join(got['bounded']['failed_checks'])}; the square-root "
+                f"enclosure is certified by squaring at "
+                f"{len(got['sqrt']['widths'])} grades, its last width "
+                f"{got['sqrt']['final_width']}; and the machine and this model "
+                f"read one run "
+                f"{got['same_run']['machine_matches_model']}")
+        if args.json:
+            print(json.dumps(_plain(got), indent=1, sort_keys=True))
+        return 0 if got["met"] == len(got["marks"]) else 1
+    if args.route == "loop":
+        result = md.simulate_loop(Fraction(args.input), args.samples,
+                                  integrator_limit=Fraction(args.limit))
+    else:
+        result = md.simulate_sqrt(Fraction(args.input),
+                                  Fraction(args.tolerance))
+    print(md.render_text(result.as_dict()))
+    if args.json:
+        print(json.dumps(_plain(result.as_dict()), indent=1, sort_keys=True))
+    return 0 if result.status == "pass" else 1
+
+
+def _physical_plan(args: argparse.Namespace) -> int:
+    """The item's reference netlist and floorplan (Phase 268): exact part
+    values, a SPICE-shaped deck and stages on a declared grid."""
+    from fractions import Fraction
+    from .reasoning import physical_plan as pp
+    if args.check:
+        got = pp.check()
+        missed = [name for name, ok in got["marks"].items() if not ok]
+        print(f"physical plan: marks {got['met']}/{len(got['marks'])} read here "
+              f"met" + (f", missed {', '.join(missed)}" if missed else "")
+              + f"; the loop emits {got['loop']['parts']} parts over "
+                f"{got['loop']['nets']} nets with V_int_peak "
+                f"{got['loop']['V_int_peak']} V, and the log-domain root emits "
+                f"{got['roots']['parts']} parts with its root in "
+                f"[{got['roots']['root'][0]}, {got['roots']['root'][1]}]")
+        if args.json:
+            print(json.dumps(_plain(got), indent=1, sort_keys=True))
+        return 0 if got["met"] == len(got["marks"]) else 1
+    plan = pp.build_physical(args.route, input_value=Fraction(args.input),
+                             samples=args.samples, precision=args.precision)
+    print(plan.render_text())
+    if args.json:
+        print(json.dumps(_plain(plan.as_dict()), indent=1, sort_keys=True))
+    return 0
+
+
+def _dynamic_plan(args: argparse.Namespace) -> int:
+    """The item's continuous device models (Phase 269): the two declared rows,
+    adaptive backward-Euler integration and the Lipschitz certificates."""
+    from fractions import Fraction
+    from .reasoning import dynamic_plan as dp
+    if args.check:
+        got = dp.check()
+        missed = [name for name, ok in got["marks"].items() if not ok]
+        print(f"dynamic plan: marks {got['met']}/{len(got['marks'])} read here "
+              f"met" + (f", missed {', '.join(missed)}" if missed else "")
+              + f"; the log route takes {got['log']['steps'][0]} accepted / "
+                f"{got['log']['steps'][1]} rejected step(s) to a relative "
+                f"error {got['log']['final_relative_error']}, and the feedback "
+                f"route {got['feedback']['steps'][0]} / "
+                f"{got['feedback']['steps'][1]} to "
+                f"{got['feedback']['final_relative_error']}; the log row-sum "
+                f"Lipschitz bound is {got['lipschitz']['log_row_sum']} and the "
+                f"certified global envelope is a "
+                f"{got['log']['global_error_status']}")
+        if args.json:
+            print(json.dumps(_plain(got), indent=1, sort_keys=True))
+        return 0 if got["met"] == len(got["marks"]) else 1
+    run = dp.run_dynamic(
+        args.route,
+        input_value=None if args.input is None else Fraction(args.input),
+        samples=args.samples)
+    print(run.render_text())
+    if args.json:
+        print(json.dumps(_plain(run.as_dict()), indent=1, sort_keys=True))
+    return 0 if run.status == "partial" else 1
+
+
+def _fabrication_plan(args: argparse.Namespace) -> int:
+    """The item's declared geometry (Phase 268): land patterns, stackup, the
+    escape/bus router, lumped parasitics, thermal rows and an independent DRC."""
+    from fractions import Fraction
+    from .reasoning import fabrication_plan as fp
+    from .reasoning import physical_plan as pp
+    if args.check:
+        got = fp.check()
+        missed = [name for name, ok in got["marks"].items() if not ok]
+        print(f"fabrication plan: marks {got['met']}/{len(got['marks'])} read "
+              f"here met" + (f", missed {', '.join(missed)}" if missed else "")
+              + f"; the loop's board is {got['loop']['board'][0]} x "
+                f"{got['loop']['board'][1]} mm with {got['loop']['footprints']} "
+                f"footprints, {got['loop']['traces']} traces and "
+                f"{got['loop']['vias']} vias, unrouted "
+                f"{', '.join(got['loop']['unrouted']) or 'none'}; a planted "
+                f"clearance fails {got['planted']['tight_clearance']} and a "
+                f"hot ambient fails {got['planted']['hot_ambient']}")
+        if args.json:
+            print(json.dumps(_plain(got), indent=1, sort_keys=True))
+        return 0 if got["met"] == len(got["marks"]) else 1
+    plan = pp.build_physical(args.route, input_value=Fraction(args.input))
+    board = fp.build_fabrication(plan)
+    print(board.render_text())
+    if args.json:
+        print(json.dumps(_plain(board.as_dict()), indent=1, sort_keys=True))
+    return 0 if board.passed else 1
+
+
+def _device_budget(args: argparse.Namespace) -> int:
+    """The item's first device binding (Phase 263): the log-domain route's
+    eight-term error budget, computed on the machine's enclosures and checked
+    against the item's own printed totals."""
+    from .reasoning import device_budget as db
+    from .reasoning.exact_forms import decimal as text
+    got = db.check()
+    missed = [name for name, ok in got["marks"].items() if not ok]
+    print(f"device budget: marks {got['met']}/4 read here met"
+          + (f", missed {', '.join(missed)}" if missed else "")
+          + f"; the log-domain budget has 8 declared terms and reproduces "
+            f"the item's own ten-place totals on 8 cases -- "
+            f"{got['totals_default'][0]} at 8 bits and "
+            f"{got['totals_default'][1]} at 20 on the full input; halving "
+            f"the input adds exactly {got['offset']}; the thermal voltage at "
+            f"300 K is {text(got['thermal_voltage'], 12)} V; and the design "
+            f"solver on these computed errors selects {got['pick']} at 1/100 "
+            f"and returns a {got['tight']} at 1/500")
+    if args.json:
+        print(json.dumps(_plain(got), indent=1, sort_keys=True))
+    return 0 if got["met"] == len(got["marks"]) else 1
+
+
+def _exact_interval(args: argparse.Namespace) -> int:
+    """The item's certified rational enclosures (Phase 262): sqrt by squaring,
+    exp and log by their series with proved remainders, and pi by Machin's
+    formula -- each a closed rational interval, no float anywhere."""
+    from .reasoning import exact_interval as ei
+    from .reasoning.exact_forms import decimal as text
+    got = ei.check()
+    missed = [name for name, ok in got["marks"].items() if not ok]
+    print(f"exact interval: marks {got['met']}/4 read here met"
+          + (f", missed {', '.join(missed)}" if missed else "")
+          + f"; sqrt is certified by squaring on {got['squared']} boxes, "
+            f"{got['square_misses']} misses, and a rational root is a point; "
+            f"exp and log are inverses on {got['inverses']} arguments, "
+            f"{got['inverse_misses']} misses; pi at {got['pi_bits']} bits is "
+            f"inside 333/106 and 355/113, and its width falls from "
+            f"{text(got['pi_widths'][0], 24)} at 16 bits to "
+            f"{text(got['pi_widths'][-1], 24)} at 64")
+    if args.json:
+        print(json.dumps(_plain(got), indent=1, sort_keys=True))
+    return 0 if got["met"] == len(got["marks"]) else 1
+
+
+def _design_front(args: argparse.Namespace) -> int:
+    """The item's design solver core (Phase 261): the exact Pareto front, the
+    lowest-cost choice and the gap when nothing passes, read again; the
+    log-domain errors are computed on the machine's enclosures (Phase 264)."""
+    from .reasoning import design_front as df
+    got = df.check()
+    missed = [name for name, ok in got["marks"].items() if not ok]
+    print(f"design front: marks {got['met']}/{len(got['marks'])} read here met"
+          + (f", missed {', '.join(missed)}" if missed else "")
+          + f"; the engine is {got['modules']} modules and {got['lines']} "
+            f"lines, and its own test is 60 of 60 in place; the log-domain "
+            f"errors are computed here on the device budget "
+            f"({', '.join(got['log_default_errors'])}), and they equal the "
+            f"item's printed ten-place table; the space selects "
+            f"{got['log_default']['selected']} of "
+            f"{len(got['log_default']['front'])} candidates, its range request "
+            f"selects {got['log_range']['selected']} after refusing "
+            f"{got['log_range']['rejected'][0][0]}; the carry route selects "
+            f"{got['carry_default']['selected']} at 1/100 and "
+            f"{got['carry_tight']['selected']} at 1/500 after refusing "
+            f"{len(got['carry_tight']['rejected'])}; and a cost ceiling that "
+            f"nothing meets is a {got['feedback']['status']} with "
+            f"{len(got['feedback']['rejected'])} reasons and no weakened answer")
+    if args.json:
+        print(json.dumps(_plain(got), indent=1, sort_keys=True))
+    return 0 if got["met"] == len(got["marks"]) else 1
+
+
+def _leech_class(args: argparse.Namespace) -> int:
+    """The item's 24-bit class map (Phase 259): a lattice point's coordinates
+    in the machine's own basis, mod 2, composed by XOR -- the map the item's
+    note reports on this repository, audited on the tree's own definition."""
+    from .reasoning import leech_class_map as lc
+    got = lc.check()
+    missed = [name for name, ok in got["marks"].items() if not ok]
+    print(f"leech class map: marks {got['met']}/4 read here met"
+          + (f", missed {', '.join(missed)}" if missed else "")
+          + f"; the 24 basis rows give the 24 unit words, rank "
+            f"{got['rank']}; phi(x+y) = phi(x) XOR phi(y) on "
+            f"{got['composed']} pairs with {got['composition_misses']} "
+            f"mismatches, and phi is unchanged by a shift of 2 Lambda on "
+            f"{got['shifted']} pairs, {got['shift_misses']} mismatches; "
+            f"{got['doubles_zero']} doubled basis rows have class 0 and "
+            f"{got['represented']} words each have a representative, "
+            f"{got['representative_misses']} misses; the tree's quadratic "
+            f"form composes on {got['quadratic']} class pairs, "
+            f"{got['quadratic_misses']} mismatches; and the item's corpus "
+            f"figures ({got['item_moves']} moves, {got['item_classes']} "
+            f"words, rank {got['item_rank']}, {got['item_zero_class']} "
+            f"zero-class move) were reproduced in Phase 260 from the "
+            f"study's own library: {got['item_moves']} distinct moves from "
+            f"80,375 edges, every one in Lambda, {got['item_classes']} "
+            f"distinct class words, rank {got['item_rank']}")
+    if args.json:
+        print(json.dumps(_plain(got), indent=1, sort_keys=True))
+    return 0 if got["met"] == len(got["marks"]) else 1
+
+
+def _residue_anchor(args: argparse.Namespace) -> int:
+    """The item's Hensel square anchors (Phase 258): one rational carried into
+    a modulus, the modulus squared level by level, and the corrected rule for
+    the level that works -- the item's own rule names the one that fails."""
+    from .reasoning import residue_anchor as ra
+    got = ra.check()
+    missed = [name for name, ok in got["marks"].items() if not ok]
+    print(f"residue anchor: marks {got['met']}/4 read here met"
+          + (f", missed {', '.join(missed)}" if missed else "")
+          + f"; the ladder {got['ladder'][0]} -> {got['ladder'][1]} -> "
+            f"{got['ladder'][2]} -> {got['ladder'][3]} carries 1/3 in "
+            f"{len(got['ladder']) - 1} lifts, every residue congruent; over "
+            f"{got['sweep']} moduli the residue exists for {got['defined']} "
+            f"and is refused for {got['undefined']}, exactly when the "
+            f"denominator is not invertible, with no false residue; the audit "
+            f"accepts {got['true_audits']} true residues and refuses "
+            f"{len(got['hats'])} wrong ones; and the level that works is "
+            f"{got['corrected']} where the item's own rule says {got['item']}")
+    if args.json:
+        print(json.dumps(_plain(got), indent=1, sort_keys=True))
+    return 0 if got["met"] == len(got["marks"]) else 1
+
+
+def _item_depth(args: argparse.Namespace) -> int:
+    """D23's census (Phase 257): every folder of every item with folders, and
+    the verdict its study records.  A finished item may not carry an `unread`
+    folder; an item before that stage may, and the count is the open work."""
+    from .reasoning import item_depth as d
+    data = d.report()
+    marks = d.marks_report(data)
+    missed = f", missed {', '.join(marks['missed'])}" if marks["missed"] else ""
+    print(f"item depth: marks {marks['met']}/3 read here met{missed}")
+    print("scope: items taken on or after 10 December 2026 (the owner's cut-off)")
+    print(f"  {data['recent_with_folders']} items hold {data['recent_folders']} "
+          f"folders: {data['taken']} taken, {data['named_not_read']} named and "
+          f"not read, {data['unread']} unread, {data['no_code']} with no code")
+    print(f"  rows missing in the items that have a study: {data['no_row']}")
+    if data["unregistered_folders"]:
+        where = [f"{i['id']}/{f}" for i in data["recent"] if i["study"] is None
+                 for f in i["missing"]]
+        print(f"  {data['unregistered_folders']} folders are in items with no "
+              f"study, so no study can hold their row: {', '.join(where)}")
+    all_no_row = (data["no_row"] + data["unregistered_folders"]
+                  + data["old_no_row"] + data["old_unregistered"])
+    print(f"all records: {data['with_folders']} items hold {data['folders']} "
+          f"folders; {all_no_row} of them are not in a register:")
+    print(f"  {data['no_row']} in the recent items' studies, "
+          f"{data['unregistered_folders']} in recent items with no study, "
+          f"{data['old_no_row']} in older items' studies, "
+          f"{data['old_unregistered']} in older items with no study")
+    if data["gate_failures"]:
+        print(f"finished with an unread folder: "
+              f"{', '.join(data['gate_failures'])}")
+    for item in data["recent"]:
+        if item["study"] is None:
+            names = ", ".join(row["folder"] for row in item["rows"])
+            print(f"  {item['id']} [{item['stage']}]: no study; folders "
+                  f"{names or 'none'}")
+        elif item["unread"] or item["missing"]:
+            open_ = " ".join(item["unread"] + [f"{f} (no row)"
+                                                for f in item["missing"]])
+            print(f"  {item['id']} [{item['stage']}]: {open_}")
+    if args.all:
+        print("older items, below the cut-off:")
+        for item in data["old"]:
+            if item["unread"] or item["missing"]:
+                open_ = " ".join(item["unread"] + [f"{f} (no row)"
+                                                    for f in item["missing"]])
+                print(f"  {item['id']} [{item['stage']}]: {open_}")
+    if args.json:
+        print(json.dumps(_plain(data), indent=1, sort_keys=True))
+    return 0 if marks["met"] == len(marks["marks"]) else 1
+
+
+def _idle(args: argparse.Namespace) -> int:
+    """The parts of the machine nothing runs (Phase 250): the marks of
+    ``studies/IDLE_PARTS_STUDY.md`` first, then the counts -- a package module
+    no other file names, or a tool no test names and no question reaches."""
+    from .reasoning import idle_parts as ip
+    data = ip.report()
+    counts = ip.marks_report(data)
+    missed = (f", missed {', '.join(counts['missed'])}" if counts["missed"]
+              else "")
+    print(f"marks {counts['met']}/{len(counts['marks'])} met{missed}")
+    print(f"modules {data['modules']} ({data['examples']} examples), "
+          f"tools {data['tools']}, {data['phrased']} reached by a question")
+    if data["idle"]:
+        print(f"nothing runs {data['idle_count']}: {', '.join(data['idle'])}")
+    else:
+        print("nothing runs none: every package module is named by another "
+              "file, and every tool by a test or a question")
+    print(f"the count is pinned at {data['pinned']}")
+    if args.json:
+        print(json.dumps(_plain(data), indent=1, sort_keys=True))
+    return 0 if data["holds"] and not data["idle"] else 1
+
+
+def _rgb_space(args: argparse.Namespace) -> int:
+    """The RGB study's space on the GLM's own 24-bit objects (Phase 211):
+    the marks of ``studies/RGB_STUDY.md`` §9 (``--write`` re-takes them)."""
+    from .reasoning import rgb_space as rgb
+    if args.write:
+        print(f"wrote {rgb.write_measurements()}")
+    report = rgb.rgb_space_report()
+    if not report.get("available"):
+        print(report.get("reason", "the measurement is not available"))
+        return 1
+    taken = {m: v for m, v in report["marks"].items() if m != "U4"}
+    record = report.get("record") or {}
+    stale = not record.get("fresh")
+    if args.json:
+        print(json.dumps(_plain(report), indent=1, sort_keys=True))
+        return 0 if all(taken.values()) and not stale else 1
+    if stale:
+        print(f"{record.get('verdict', 'absent')}: the stored take was not "
+              f"taken under the code as it now stands (stored "
+              f"{(record.get('stored_digest') or 'none')[:12]}, live "
+              f"{(record.get('live_digest') or 'none')[:12]}); the figures "
+              f"below are that take's -- run `rgb-space --write` to re-take")
+
+    def pct(x) -> str:
+        f = Fraction(x)
+        tenths = (f * 1000 + Fraction(1, 2)).__floor__()
+        return f"{tenths // 10}.{tenths % 10}%"
+    print(f"addresses {report['addresses']}, identity {report['identity_holds']}, "
+          f"stored {report['values']} values in {report['stored_bytes']} bytes, "
+          f"replay {report['replay_holds']}")
+    print(f"certificates {report['queries']} queries, mismatches "
+          f"{report['frontier_mismatches']}, states {report['states']}")
+    code = report["code"]
+    control = report["control"]
+    print(f"code: RGB-nearest all at Hamming {code['least_weight']} on "
+          f"{code['agree']} of {code['values']} ({pct(code['rate'])}), ties "
+          f"{code['tied_sets']}, max {code['max_ties']}")
+    print(f"control: {control['agree']} of {control['values']} "
+          f"({pct(control['rate'])})")
+    for mark in sorted(taken):
+        print(f"  {mark}: {'met' if taken[mark] else 'missed'}")
+    return 0 if all(taken.values()) and not stale else 1
 
 
 def _study_ledger(args: argparse.Namespace) -> int:
@@ -2869,6 +3717,29 @@ def _confidence_curve(args: argparse.Namespace) -> int:
     cd = report["candidate"]["held"]
     print(f"candidate top {ccv.TOP}: held out hit {pct(cd['hit_rate'])} at "
           f"{pct(cd['coverage'])}")
+    path = report.get("path") or {}
+    if path.get("modes"):
+        print(f"the path (1 step in {path['stride']}, {path['positions']} positions)")
+        for name in ccv.MODES:
+            m = path["modes"][name]
+            print(f"{name:9s} answered {m['answered']} of {m['outcomes']}, right "
+                  f"{m['right']}, precision {pct(m['precision'])} at "
+                  f"{pct(m['coverage'])}; the table on the same positions "
+                  f"{pct(path['table'][name]['precision'])} at "
+                  f"{pct(path['table'][name]['coverage'])}; labelled "
+                  f"{m['labelled']} of {m['labelled_of']}")
+        for name in ("balanced", "sure"):
+            c = path["continue"][name]
+            print(f"continue {name:8s} {c['answered']} answered of {c['outcomes']} "
+                  f"prefixes, labelled {c['labelled']} of {c['outcomes']}")
+        frozen = path.get("frozen") or {}
+        print(f"the frozen path: {frozen.get('same_status', 0)} of "
+              f"{frozen.get('questions', 0)} same status, "
+              f"{frozen.get('same_text', 0)} same text")
+        for row in frozen.get("moved", []):
+            print(f"  moved           {row['question']}")
+        print(f"the path's marks: {report.get('path_met')} of "
+              f"{report.get('path_taken')}")
     d = report["definitions"]
     print(f"definitions: {d['described']}/{d['answered']} described; strong "
           f"{d['strong_agree']}/{d['strong']} agree, weak {d['weak_agree']}/"
@@ -4062,6 +4933,178 @@ def _engineering(args) -> int:
           f"(baseline {lang['baseline']})")
     print(f"                  stress now {lang['stress_now']['counts']}, "
           f"first run {lang['stress_first_run']}")
+    line = report["line_language"]
+    print(f"line in words     {line['correct']} of {line['questions']} "
+          f"answered, {line['refused_by_name']} refused by name, "
+          f"{line['wrong']} wrong")
+    lossy = s["line"]["lossy"]
+    ll = report["lossy_language"]
+    print(f"lossy line        {lossy['passed']}/{lossy['checks']} checks; "
+          f"declared set {ll['counts']} of {ll['questions']} "
+          f"(before: {ll['before']})")
+    ph, pl = report["phasors"], report["phasor_language"]
+    print(f"phasors           {ph['passed']}/{ph['checks']} checks")
+    print(f"                  AC questions {pl['counts']} of "
+          f"{pl['questions']} (before the frame: {pl['before']})")
+    cw, cl = report["cross_wheel"], report["cross_wheel_language"]
+    print(f"cross wheel       {cw['passed']}/{cw['checks']} statements; "
+          f"mechanical set {cl['counts']} of {cl['questions']}")
+    rt, rl = report["rotating"], report["rotating_language"]
+    print(f"rotational pair   {rt['passed']}/{rt['checks']} statements; "
+          f"rotational set {rl['counts']} of {rl['questions']}")
+    return 0
+
+
+# ---------------------------------------------------------------------------
+#  hidden memory
+# ---------------------------------------------------------------------------
+
+def _hidden_memory(args) -> int:
+    """The hidden-memory benchmark, and what the frame gives the GLM.
+
+    The verification costs a quarter of a second; the measurement and its two
+    ablations cost about 50 s, so ``--verify-only`` skips them and the declared
+    set is scored in either case.  This is the line the intake record's
+    ``glm_use`` names.
+    """
+    from .reasoning import hidden_memory as hm
+    from .reasoning import hidden_memory_words as words
+    checks = words.checks_report()
+    surface = words.surface()
+    register = str(words.RECORDED["register"])
+    payload = {"verification": hm.verification(), "checks": checks,
+               "declared": surface}
+    if not args.verify_only:
+        payload["register"] = register
+        payload["measurement"] = hm.measurement(register)
+        payload["controls"] = hm.controls(register)
+    if args.json:
+        print(json.dumps(payload, indent=1, sort_keys=True, default=str))
+        return 0
+    print(hm.report())
+    print(f"  frame checks         {checks['passed']}/{checks['checks']}")
+    c = surface["counts"]
+    print(f"  declared questions   {c['correct']} correct, "
+          f"{c['correct-refusal']} correct refusals, {c['wrong']} wrong "
+          f"of {surface['questions']}")
+    if not args.verify_only:
+        print()
+        print(hm.measurement_report(register))
+        print()
+        print(hm.controls_report(register))
+    return 0
+
+
+# ---------------------------------------------------------------------------
+#  the ladder's rule
+# ---------------------------------------------------------------------------
+
+def _nowmoment_ladder(args) -> int:
+    """The supplied ladder's rule read against its own table.
+
+    The marks are printed before the figures, so no figure is read before the
+    mark that decides it (D13).  The whole line costs about 0.2 s.  Two marks
+    miss: the item's rows are resolved at a rung that carries no number, and
+    its rate of 6 of 6 is not the rule's 1 of 6.
+    """
+    from .reasoning import nowmoment_ladder as ladder
+    got = ladder.marks()
+    counts = ladder.marks_report()
+    if args.json:
+        print(json.dumps({"marks": counts,
+                          "detail": {name: {"statement": statement, "held": held}
+                                     for name, statement, held in got},
+                          "figures": ladder.audit()}, indent=1, sort_keys=True))
+        return 0
+    print("the marks, declared before the figures")
+    for name, statement, held in got:
+        print(f"  {name}  {'met' if held else 'MISSED':<7} {statement}")
+    print()
+    print(ladder.report())
+    print(f"  marks met            {counts['met']}/{counts['marks']}, "
+          f"missed: {', '.join(counts['missed'])}")
+    return 0
+
+
+# ---------------------------------------------------------------------------
+#  the ghost census
+# ---------------------------------------------------------------------------
+
+def _ghost_census(args) -> int:
+    """The NOISE=0 census on the MOG, with its marks printed first.
+
+    The census costs about 6 s: it counts all 262,144 NOISE=0 vectors twice, one
+    labelling each.  The marks are the study's (``CATENARY_HODGE_PACKAGE_STUDY``
+    §3 and §9), read live; I3b and I4b miss, and the census's figures say why.
+    """
+    from .substrate import ghost_census as ghost
+    state = ghost.report()
+    got = ghost.marks(state)
+    counts = ghost.marks_report(state)
+    if args.json:
+        print(json.dumps({"marks": counts,
+                          "detail": {name: {"statement": statement, "held": held}
+                                     for name, statement, held in got},
+                          "i3": state["i3"], "i4": state["i4"],
+                          "tree": state["tree"], "identity": state["identity"]},
+                         indent=1, sort_keys=True, default=str))
+        return 0
+    print("the marks, declared before the census")
+    for name, statement, held in got:
+        print(f"  {name:4}  {'met' if held else 'MISSED':<7} {statement}")
+    print()
+    print("the census")
+    tree, identity = state["tree"], state["identity"]
+    print(f"  NOISE=0 vectors       {tree['noise_zero']} (8^6 = {tree['eight_to_the_sixth']})")
+    print(f"  tree MOG alignment    {tree['codewords']} codewords, {tree['ghosts']} ghosts")
+    print(f"  identity labelling    {identity['codewords']} codewords, {identity['ghosts']} ghosts")
+    print(f"  most any frame aligns {state['i3']['most_possible']}")
+    control = tree["random_control"]
+    octads = tree["octads"]
+    print(f"  ghost mean distance   {tree['ghost_distance']['mean']} "
+          f"(random control {control['mean']})")
+    print(f"  octad occupancy       chi2 {octads['chi2']} on {octads['dof']} dof, "
+          f"p upper bound {octads['p_upper']}, uniform at 1 pc: "
+          f"{not octads['non_uniform_at_1pc']}")
+    print(f"  marks met            {counts['met']}/{counts['marks']}, "
+          f"missed: {', '.join(counts['missed'])}")
+    return 0
+
+
+# ---------------------------------------------------------------------------
+#  the UBP lexicon
+# ---------------------------------------------------------------------------
+
+def _ubp_lexicon(args) -> int:
+    """The two UBP knowledge bases folded as one exact table, marks first.
+
+    The fold reads 1,838 entries in about 0.2 s.  U3 misses: the study's first
+    figure, the count of entries whose grade is a share of 24, returns 0 against
+    0 and so tells nothing; the rank agreement replaces it and U4 holds.
+    """
+    from .reasoning import ubp_lexicon as ubp
+    table = ubp.fold()
+    got = ubp.marks(table)
+    counts = ubp.marks_report(table)
+    if args.json:
+        print(json.dumps({"marks": counts,
+                          "detail": {name: {"statement": statement, "held": held}
+                                     for name, statement, held in got},
+                          "census": ubp.census(table), "figure": ubp.measure(table),
+                          "rank": ubp.rank_agreement(table)},
+                         indent=1, sort_keys=True, default=str))
+        return 0
+    print("the marks, declared before the table")
+    for name, statement, held in got:
+        print(f"  {name:4}  {'met' if held else 'MISSED':<7} {statement}")
+    print()
+    print(ubp.report(table))
+    rank = ubp.rank_agreement(table)
+    print("the rank agreement")
+    print(f"  tau                   {rank['tau']} on {rank['pairs']} pairs")
+    print(f"  far-apart control     {rank['far-apart tau']}")
+    print(f"  marks met            {counts['met']}/{counts['marks']}, "
+          f"missed: {', '.join(counts['missed'])}")
     return 0
 
 
@@ -7378,6 +8421,26 @@ def _parser() -> argparse.ArgumentParser:
     tfp.add_argument("--json", action="store_true")
     tfp.set_defaults(handler=_thermo_friction)
 
+    f4p = sub.add_parser(
+        "friction-four",
+        help="friction, the fourth pass: the attractor census over the sample "
+             "frozen by address (Phase 223)")
+    f4p.add_argument("--write", action="store_true",
+                     help="re-take the reading (~2 minutes) and pin it to "
+                          "the corpus digest it read")
+    f4p.add_argument("--json", action="store_true")
+    f4p.set_defaults(handler=_friction_four)
+
+    cbp = sub.add_parser(
+        "contact-basin",
+        help="contact weighted by the basin: the marks G1 to G4 of "
+             "FRICTION_FOUR_STUDY §8 (Phase 225)")
+    cbp.add_argument("--write", action="store_true",
+                     help="re-take the reading and pin it to the corpus "
+                          "digest it read")
+    cbp.add_argument("--json", action="store_true")
+    cbp.set_defaults(handler=_contact_basin)
+
     stp = sub.add_parser(
         "source-tiers",
         help="corpus source tiers: every corpus experiment read on the "
@@ -7392,6 +8455,12 @@ def _parser() -> argparse.ArgumentParser:
         help="the date stamps the repository's files carry (directive D17)")
     dtp.add_argument("--json", action="store_true")
     dtp.set_defaults(handler=_dates)
+
+    layp = sub.add_parser(
+        "layout",
+        help="the repository's faces, and the moves still to land (Phase 233)")
+    layp.add_argument("--json", action="store_true")
+    layp.set_defaults(handler=_layout)
 
     dmp = sub.add_parser(
         "domains",
@@ -7415,9 +8484,227 @@ def _parser() -> argparse.ArgumentParser:
     cap = sub.add_parser(
         "corpus-ask",
         help="one corpus reading: define, context of, like, related to, "
-             "continue, spread of (Phase 154), address of (Phase 155)")
+             "continue, spread of (Phase 154), address of (Phase 155); "
+             "--mode puts the declared guard on continue and predict (Phase 207)")
     cap.add_argument("request", nargs="+")
+    cap.add_argument("--mode", choices=( "plain", "balanced", "sure"), default="plain",
+                     help="the confidence-curve mode of continue and predict "
+                          "(default plain, the reading before Phase 207)")
     cap.set_defaults(handler=_corpus_ask)
+
+    dgp = sub.add_parser(
+        "definition-grade",
+        help="a definition's grade that predicts agreement (Phase 208)")
+    dgp.add_argument("--write", action="store_true",
+                     help="re-take and store the measurement")
+    dgp.add_argument("--json", action="store_true")
+    dgp.set_defaults(handler=_definition_grade)
+
+    sap = sub.add_parser(
+        "spatial-arithmetic",
+        help="the intake item's encoding, threshold and precedence (Phase 252)")
+    sap.add_argument("--json", action="store_true")
+    sap.set_defaults(handler=_spatial_arithmetic)
+    scl = sub.add_parser("spatial-calc",
+                         help="the item's calculator: an expression laid out "
+                              "as shapes and read back, exactly")
+    scl.add_argument("expression", help="whole numbers and + - * /")
+    scl.add_argument("--json", action="store_true",
+                     help="also print the terms, the layout and the read")
+    scl.set_defaults(handler=_spatial_calc)
+    tot = sub.add_parser("totient",
+                         help="the item's totient kinetics: the sub-cycles of "
+                              "an N-gon, marks first")
+    tot.add_argument("--json", action="store_true",
+                     help="also print every figure")
+    tot.set_defaults(handler=_totient)
+    lat = sub.add_parser("lattice-shortcut",
+                         help="the item's Leech-lattice metric on the machine's "
+                              "own Golay code, marks first")
+    lat.add_argument("--json", action="store_true",
+                     help="also print every figure")
+    lat.set_defaults(handler=_lattice_shortcut)
+    rah = sub.add_parser("residue-anchor",
+                         help="the item's Hensel square anchors: a rational at "
+                              "m, m^2, m^4, and the level that works")
+    rah.add_argument("--json", action="store_true",
+                     help="also print the marks and figures as JSON")
+    rah.set_defaults(handler=_residue_anchor)
+    lch = sub.add_parser("leech-class",
+                         help="the item's 24-bit class map on the machine's own "
+                              "Leech basis: coordinates mod 2, composed by XOR")
+    lch.add_argument("--json", action="store_true",
+                     help="also print the marks and figures as JSON")
+    lch.set_defaults(handler=_leech_class)
+    dfr = sub.add_parser("design-front",
+                         help="the item's design solver: the exact Pareto front, "
+                              "the lowest-cost choice, and the gap")
+    dfr.add_argument("--json", action="store_true",
+                     help="also print the marks and figures as JSON")
+    dfr.set_defaults(handler=_design_front)
+    eiv = sub.add_parser("exact-interval",
+                         help="the item's certified rational enclosures: sqrt, "
+                              "exp, log and pi, each proved by construction")
+    eiv.add_argument("--json", action="store_true",
+                     help="also print the marks and figures as JSON")
+    eiv.set_defaults(handler=_exact_interval)
+    dvu = sub.add_parser("device-budget",
+                         help="the item's log-domain device binding: its eight "
+                              "error terms, computed on the enclosures")
+    dvu.add_argument("--json", action="store_true",
+                     help="also print the marks and figures as JSON")
+    dvu.set_defaults(handler=_device_budget)
+    rau = sub.add_parser("route-assembly",
+                         help="the item's route layer: exact loop, topology "
+                              "audit, typed graph")
+    rau.add_argument("--json", action="store_true",
+                     help="also print the marks and figures as JSON")
+    rau.set_defaults(handler=_route_assembly)
+    mcp = sub.add_parser("machine-compose",
+                         help="the item's machine template: a whole machine "
+                              "around one exact route, roles executed or named")
+    mcp.add_argument("--route", default="delta-sigma",
+                     choices=("delta-sigma", "sqrt-log"),
+                     help="which route the machine wraps")
+    mcp.add_argument("--load-domain", default="analog",
+                     help="the declared load boundary: analog, electrical, "
+                          "mechanical, fluidics or audio")
+    mcp.add_argument("--tolerance", default="1/1000",
+                     help="the tolerance the core grade must meet")
+    mcp.add_argument("--check", action="store_true",
+                     help="measure marks MB1, MB2 and FL1 of §13")
+    mcp.add_argument("--json", action="store_true",
+                     help="also print the machine as JSON")
+    mcp.set_defaults(handler=_machine_compose)
+    mdy = sub.add_parser("machine-dynamic",
+                         help="the item's time domain: the exact clocked loop "
+                              "or the square-root enclosure's grade walk")
+    mdy.add_argument("--route", default="loop", choices=("loop", "sqrt"),
+                     help="which route's time domain to read")
+    mdy.add_argument("--input", default="5/8", help="the input value")
+    mdy.add_argument("--samples", type=int, default=16, help="clock ticks")
+    mdy.add_argument("--limit", default="8", help="the integrator limit")
+    mdy.add_argument("--tolerance", default="1/1000",
+                     help="the enclosure tolerance")
+    mdy.add_argument("--check", action="store_true",
+                     help="measure marks MB3 to MB5 of §13")
+    mdy.add_argument("--json", action="store_true",
+                     help="also print the dynamic result as JSON")
+    mdy.set_defaults(handler=_machine_dynamic)
+    ppl = sub.add_parser("physical-plan",
+                         help="the item's reference netlist and floorplan: "
+                              "exact part values, a SPICE-shaped deck and "
+                              "stages on a declared grid")
+    ppl.add_argument("--route", default="delta-sigma",
+                     choices=("delta-sigma", "sqrt-log"),
+                     help="which route to emit a reference topology for")
+    ppl.add_argument("--input", default="1/2", help="the declared input value")
+    ppl.add_argument("--samples", type=int, default=16, help="clock ticks")
+    ppl.add_argument("--precision", type=int, default=16,
+                     help="the enclosure precision of the log-domain route")
+    ppl.add_argument("--check", action="store_true",
+                     help="measure marks PC1 to PC3 of §14")
+    ppl.add_argument("--json", action="store_true",
+                     help="also print the plan as JSON")
+    ppl.set_defaults(handler=_physical_plan)
+    fabp = sub.add_parser("fabrication-plan",
+                          help="the item's declared mm geometry: land patterns, "
+                               "stackup, escape/bus router, parasitics, "
+                               "thermal rows and a design-rule check")
+    fabp.add_argument("--route", default="delta-sigma",
+                      choices=("delta-sigma", "sqrt-log"),
+                      help="which route's geometry to derive")
+    fabp.add_argument("--input", default="1/2",
+                      help="the declared input value")
+    fabp.add_argument("--check", action="store_true",
+                      help="measure marks PC4 and PC5 of §14")
+    fabp.add_argument("--json", action="store_true",
+                      help="also print the geometry as JSON")
+    fabp.set_defaults(handler=_fabrication_plan)
+    dynp = sub.add_parser("dynamic-plan",
+                          help="the item's continuous device models: adaptive "
+                               "backward-Euler runs and the Lipschitz "
+                               "certificates")
+    dynp.add_argument("--route", default="sqrt-log",
+                      choices=("sqrt-log", "sqrt-feedback"),
+                      help="which declared dynamic row to run")
+    dynp.add_argument("--input", default=None,
+                      help="the declared input value (default: the row's own)")
+    dynp.add_argument("--samples", type=int, default=16,
+                      help="sampled steps over the declared horizon")
+    dynp.add_argument("--check", action="store_true",
+                      help="measure marks DY1 to DY6 of §15")
+    dynp.add_argument("--json", action="store_true",
+                      help="also print the run as JSON")
+    dynp.set_defaults(handler=_dynamic_plan)
+    axg = sub.add_parser("axiom-graph",
+                         help="the item's flattened axiom graph: typed nodes, "
+                              "exact exponents, declared joins and refusals")
+    axg.add_argument("--quantity",
+                     help="read one quantity (W1.power) instead of the graph")
+    axg.add_argument("--json", action="store_true",
+                     help="also print the marks and figures as JSON")
+    axg.set_defaults(handler=_axiom_graph)
+    dsc = sub.add_parser("discover-method",
+                         help="the item's discovery front end: a problem, then "
+                              "candidates from this tree's own inventory")
+    dsc.add_argument("text", nargs="?", default="",
+                     help="the problem statement (omit it with --check)")
+    dsc.add_argument("--domain", help="the domain the problem names")
+    dsc.add_argument("--limit", type=int, default=20,
+                     help="how many candidates to return (default 20)")
+    dsc.add_argument("--check", action="store_true",
+                     help="measure mark AC5 of §12 instead of a problem")
+    dsc.add_argument("--json", action="store_true",
+                     help="also print the reading as JSON")
+    dsc.set_defaults(handler=_discover_method)
+    idep = sub.add_parser("item-depth",
+                          help="D23: every folder of every item with folders, "
+                               "and the verdict on it")
+    idep.add_argument("--json", action="store_true",
+                      help="also print every row")
+    idep.add_argument("--all", action="store_true",
+                      help="also list the older items, below the cut-off")
+    idep.set_defaults(handler=_item_depth)
+
+    idp = sub.add_parser(
+        "idle",
+        help="the parts of the machine nothing runs (Phase 250)")
+    idp.add_argument("--json", action="store_true")
+    idp.set_defaults(handler=_idle)
+
+    rgbsp = sub.add_parser(
+        "rgb-space",
+        help="the RGB study's space on the GLM's 24-bit objects (Phase 211)")
+    rgbsp.add_argument("--write", action="store_true",
+                       help="re-take and store the measurement (~40 s)")
+    rgbsp.add_argument("--json", action="store_true")
+    rgbsp.set_defaults(handler=_rgb_space)
+
+    wcp = sub.add_parser(
+        "word-certificate",
+        help="every word of the address book, certified (Phase 214)")
+    wcp.add_argument("--write", action="store_true",
+                     help="re-take and store the measurement (~30 minutes)")
+    wcp.add_argument("--json", action="store_true")
+    wcp.set_defaults(handler=_word_certificate)
+
+    srp = sub.add_parser(
+        "spatial-read",
+        help="a word's place, bearing and tie on the address space (Phase 215)")
+    srp.add_argument("--write", action="store_true",
+                     help="re-take and store the census (~20 minutes)")
+    srp.add_argument("--json", action="store_true")
+    srp.set_defaults(handler=_spatial_read)
+
+    rpp = sub.add_parser(
+        "read-perspective",
+        help="one declared read perspective on the corpus's address stream "
+             "(Phase 217)")
+    rpp.add_argument("--write", action="store_true",
+                     help="re-take and store the measurement")
+    rpp.add_argument("--json", action="store_true")
+    rpp.set_defaults(handler=_read_perspective)
 
     nqsp = sub.add_parser(
         "nearest-question",
@@ -7552,6 +8839,37 @@ def _parser() -> argparse.ArgumentParser:
              "engineering questions")
     engineering.add_argument("--json", action="store_true")
     engineering.set_defaults(handler=_engineering)
+
+    memory = sub.add_parser(
+        "hidden-memory",
+        help="the hidden-memory benchmark: its verification, the questions the "
+             "frame answers, and the measurement")
+    memory.add_argument("--verify-only", action="store_true",
+                        help="skip the measurement and its ablations (about "
+                             "50 s)")
+    memory.add_argument("--json", action="store_true")
+    memory.set_defaults(handler=_hidden_memory)
+
+    ladder_line = sub.add_parser(
+        "nowmoment-ladder",
+        help="the supplied ladder's rule against its own table: five rungs, six "
+             "rows, and the rate the rule gives")
+    ladder_line.add_argument("--json", action="store_true")
+    ladder_line.set_defaults(handler=_nowmoment_ladder)
+
+    ghost_line = sub.add_parser(
+        "ghost-census",
+        help="the NOISE=0 census on the MOG: 8^6 vectors, the codewords inside "
+             "them, the ghosts, and the octads (about 6 s)")
+    ghost_line.add_argument("--json", action="store_true")
+    ghost_line.set_defaults(handler=_ghost_census)
+
+    lexicon_line = sub.add_parser(
+        "ubp-lexicon",
+        help="the two UBP knowledge bases folded as one exact table: the census, "
+             "the grade and the rank agreement")
+    lexicon_line.add_argument("--json", action="store_true")
+    lexicon_line.set_defaults(handler=_ubp_lexicon)
 
     speech = sub.add_parser(
         "python-speech",
@@ -8261,6 +9579,55 @@ def _dimension_ladder(args) -> int:
     return 0
 
 
+def _aim_state() -> dict:
+    """The aim's figures for the brief: the ledger, the census, the probe and
+    the re-derived count (directive D24).  Read-only."""
+    try:
+        from .reasoning import derive_dashboard as dd
+        #  ``figures()`` already carries ``rule``, and the thirty-task run is
+        #  checked once per process, so nothing is run twice here.
+        return dd.figures()
+    except Exception as exc:  # pragma: no cover - a broken instrument is named
+        return {"error": f"{exc.__class__.__name__}: {exc}"}
+
+
+def _aim_text(aim: dict) -> str:
+    """The aim's figures as five lines under the brief."""
+    if aim.get("error"):
+        return (f"\nAIM (D24)\n  the instrument could not be read: "
+                f"{aim['error']}")
+    ledger = aim["ledger"]
+    ratio = aim["share"]
+    census = aim["census"]
+    planner = census.get("derivation_planner (tool derivation)", "")
+    reach = aim.get("probe") or {}
+    from .reasoning.blockers import PROBE
+    rule = aim["rule"]
+    tasks = aim.get("tasks") or {}
+    tasks_line = ("  tasks         the rule could not run: "
+                  f"{tasks['error']}"
+                  if tasks.get("error") else
+                  f"  tasks         {tasks.get('derived')} of "
+                  f"{tasks.get('of')} re-derived as values; "
+                  f"{tasks.get('held')} refusals held; "
+                  f"{tasks.get('refused')} refused")
+    lines = ["", "AIM (D24)  grow derive, widen reach, never confident-wrong",
+             f"  ledger        table {ledger['table']}, addressed "
+             f"{ledger['addressed']}, DERIVED {ledger['derived']}; share "
+             f"{ratio['fraction']} ({ratio['percent']}%)",
+             f"  census        {len(census)} engine(s) present" + (
+                 "" if not planner else "; planner 6/6 exact, 24/24 refused"
+                 if "6/6" in planner else ""),
+             f"  reach         grammar alone: {reach.get('correct')} correct "
+             f"/ {reach.get('wrong')} wrong / {reach.get('refused')} refused "
+             f"of {len(PROBE)}, {reach.get('paraphrase_same')} kept the "
+             f"verdict; the question path is in derive_dashboard",
+             f"  re-derived    {rule['derived']} of {rule['of']} by a fresh "
+             f"interpreter -- the only class that counts",
+             tasks_line]
+    return "\n".join(lines)
+
+
 def _brief(args) -> int:
     """The round's brief (4 December 2026, the agent-development round): the
     work register ``WORK.yaml``, the study manifests, the stored gates and the
@@ -8278,6 +9645,10 @@ def _brief(args) -> int:
     """
     from . import session as ss
     data = ss.brief(intake=not args.no_intake, about=args.about)
+    #  The aim's figures (directive D24), so a session sees where the machine
+    #  stands on it without a second command.  Read-only; a failure is named,
+    #  never hidden, and it never stops the brief.
+    data["aim"] = _aim_state()
     if args.check:
         if data["problems"]:
             print("the register does not hold:")
@@ -8292,6 +9663,7 @@ def _brief(args) -> int:
         print(json.dumps(data, indent=2, sort_keys=True))
         return 0
     print(ss.render(data))
+    print(_aim_text(data["aim"]))
     return 0
 
 

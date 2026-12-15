@@ -1,6 +1,12 @@
 """``glm_universal.intake.actions`` -- what the intake commands do.
 
 *Created 31 October 2026 (repository check; directive D22).*
+*Last altered 13 December 2026 (Phase 249): `status_rows` says whether the
+machine was ever run on a record (`glm_use`), so `brief` can count the open
+items it was not run on and the pinned figure holds the count.*
+*Last altered 13 December 2026 (the `hidden_memory` round): ``record_gain`` --
+the command that writes a record's ``glm_gain`` (gives, reaches, shows), where
+until now the field was written by hand or not at all.*
 *Last altered 10 December 2026: ``run_test`` takes ``item:-m <module> [args]``,
 a module of the item's scratch copy run with ``python3 -m`` from its root -- the
 only form in which a package test that imports relatively can run (the
@@ -138,7 +144,8 @@ from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 from .. import constants as C
 from . import gates
 from .ledger import (
-    AHEAD_FIELD, AHEAD_STATE, GLM_USE_FIELD, KINDS, LEAN_DEFERRED_FIELD, LEAN_OWED_FIELD,
+    AHEAD_FIELD, AHEAD_STATE, GLM_GAIN_FIELD, GLM_USE_FIELD, KINDS, LEAN_DEFERRED_FIELD,
+    LEAN_OWED_FIELD,
     STAGE_NAMES, STAGES, TERMINAL, Layout,
     LedgerError, as_list, folder_items, item_location, load, load_provisional, loose_items,
     record_by_id, save, save_provisional, stage_index, stage_key, today,
@@ -150,7 +157,7 @@ __all__ = [
     "accept", "close",
     "run_test", "run_lean_check", "next_gate", "staged_overlay", "install_staged",
     "absorb_staged", "provisional", "absorb_ahead", "confirm_build", "defer_lean",
-    "record_use", "lean_defer",
+    "record_use", "record_gain", "lean_defer",
 ]
 
 #: A test runner: ``(ref, command, cwd, env, timeout) -> (result, detail)``
@@ -206,6 +213,10 @@ def status_rows(data: Optional[Mapping[str, Any]] = None,
             "next_step": str(rec.get("next_step") or "").strip(),
             "local_only": bool(rec.get("local_only")),
             "lean_owed": bool(rec.get(LEAN_OWED_FIELD)),
+            #  13 December 2026 (Phase 249): whether the machine was ever run
+            #  on the item.  `brief` counts the ones it was not, and
+            #  `reasoning.intake_census` pins the count (D21: one reading).
+            "glm_use": bool(rec.get(GLM_USE_FIELD)),
         })
     order = {"ToDo": 0, "done": 1}
     rows.sort(key=lambda r: (order.get(r["folder"], 2), stage_index(r["stage"])
@@ -977,15 +988,23 @@ def run_test(ref: str, rec: Mapping[str, Any], layout: Layout, *, timeout: int =
             if module_run:
                 #  A module is a package folder with an ``__init__`` or a
                 #  module file; ``pirg_lattice.app_test`` is the second.
-                where = root / rel.replace(".", "/") if rel else None
+                base = (root.parent if rel.split(".")[0] == root.name
+                        else root)
+                where = base / rel.replace(".", "/") if rel else None
                 found = (where is not None
                          and (where.is_dir()
                               or where.with_suffix(".py").is_file()))
                 if not found:
                     return "error", (f"{ref}: the copy holds no module "
                                      f"{rel!r} to run")
-                return run(ref, [sys.executable, "-m", rel, *args], root,
-                           _env([root, out]), timeout)
+                #  ``-m pirg_lattice.app_test`` needs the folder that *holds*
+                #  ``pirg_lattice`` on the path, not ``pirg_lattice`` itself
+                #  (11 December 2026: the copy ran from the package folder and
+                #  could not import its own name).
+                parent = (root.parent if rel.split(".")[0] == root.name
+                          else root)
+                return run(ref, [sys.executable, "-m", rel, *args], parent,
+                           _env([parent, out]), timeout)
             if script is None or not script.exists():
                 #  A script whose folder holds a space (`Exact Integer Wobble/`)
                 #  cannot be named by splitting the reference on whitespace: the
@@ -1804,6 +1823,39 @@ def record_use(item_id: str, command: str, shows: str,
     save(data, lay, day)
     if status != "pass":
         raise LedgerError(f"the GLM-use command ended {status}: {str(detail)[:200]}")
+    return rec
+
+
+def record_gain(item_id: str, gives: str, reaches: str, shows: str,
+                layout: Optional[Layout] = None, *,
+                day: Optional[datetime.date] = None) -> Dict[str, Any]:
+    """Write what the item would give the GLM, in its three parts.
+
+    *gives* is the capability, *reaches* is where the machine reaches it (a
+    tool, a query kind, a report, a check, a table, a refusal reason) and
+    *shows* is the measurement or mark that demonstrates it.  The field was
+    added on 10 December 2026 and written only by hand until now; this is the
+    command that writes it, so `intake check` stops noting a record that has
+    one.  All three parts are required -- a record missing one says the same
+    as a record with none -- and a closed item takes no gain.
+    (Added 13 December 2026, the `hidden_memory` round.)
+    """
+    lay = layout or Layout.default()
+    data = load(lay)
+    rec = record_by_id(data, item_id)
+    if rec.get("stage") == "closed":
+        raise LedgerError(f"{item_id} is closed; there is no gain to write")
+    parts = {"gives": str(gives or "").strip(),
+             "reaches": str(reaches or "").strip(),
+             "shows": str(shows or "").strip()}
+    missing = [key for key, value in parts.items() if not value]
+    if missing:
+        raise LedgerError(f"{GLM_GAIN_FIELD} has three parts and each one is "
+                          f"written (gives, reaches, shows); missing: "
+                          + ", ".join(missing))
+    rec[GLM_GAIN_FIELD] = parts
+    _stamp(rec, f"GLM gain: {parts['gives']} -- reached by {parts['reaches']}", day)
+    save(data, lay, day)
     return rec
 
 

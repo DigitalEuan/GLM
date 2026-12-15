@@ -61,6 +61,8 @@ Every quantity is an integer or a :class:`~fractions.Fraction`, and the
 decimal renderings are exact.  No float is constructed anywhere in this
 module.
 
+*Last altered 15 December 2026 (Phase 286: the frozen table covers the original twenty probe questions and the comparison is restricted to the keys it translates, so a later question added to `blockers.PROBE` neither edits this table nor changes this experiment's English comparison).*
+
 *Last altered 7 December 2026 (§5e round: a measurement takes the session it measures against from its caller, so no reasoning module names the runtime and the Lean development leaves its closure; studies/ITERATION_COST_STUDY.md §5l).*
 """
 
@@ -450,8 +452,10 @@ def oracle_report(session,
     from .blockers import run_probe
     rows = translate(session, translations)
     probe = run_probe(session)
-    english = {str(row["key"]): str(row["canonical"]["verdict"])   # type: ignore[index]
-               for row in probe["rows"]}                          # type: ignore[union-attr]
+    asked = [str(row["key"]) for row in rows]
+    by_key = {str(row["key"]): str(row["canonical"]["verdict"])   # type: ignore[index]
+              for row in probe["rows"]}                          # type: ignore[union-attr]
+    english = {key: by_key[key] for key in asked}
     counts = {name: sum(1 for row in rows if row["class"] == name)
               for name in CLASSES}
     by_domain: Dict[str, Dict[str, int]] = {}

@@ -15,11 +15,13 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Optional, Tuple
 
+from .. import constants as C
+
 _HERE = Path(__file__).resolve()
 
-_LEAN_CANDIDATES = (
-    _HERE.parent.parent.parent / "lean" / "RequestProject" / "GLM",
-)
+#: Read from :mod:`glm_universal.constants` (D21): the tree builds no shared
+#: path by hand.  Last altered 14 December 2026 (Phase 268).
+_LEAN_CANDIDATES = (C.LEAN_GLM_DIR,)
 
 def lean_root() -> Optional[Path]:
     """The directory holding the Lean development, or ``None``."""

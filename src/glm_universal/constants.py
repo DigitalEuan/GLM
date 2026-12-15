@@ -42,6 +42,20 @@ change any value.  The consolidation is the structural face of D6
 data") extended to constants: nothing fundamental is typed in two
 places.*
 
+*Last altered 14 December 2026 (Phase 276: :data:`SCORED_SETS_REPORT`, the
+stored report of the three scored sets -- written by
+`evaluation.scored_sets --store` and read by `derive_dashboard --eval`, so a
+dashboard read launches no fresh interpreter).*
+
+*Last altered 14 December 2026 (Phase 268: the physical layer's declared
+material constants -- :data:`EPSILON_0`, :data:`COPPER_RESISTIVITY`,
+:data:`FR4_RELATIVE_PERMITTIVITY`, :data:`COPPER_THICKNESS_MM`,
+:data:`DIELECTRIC_THICKNESS_MM` and :data:`INDUCTANCE_PER_MM` -- so the
+fabrication layer of `studies/CENT_WHEELS_STUDY.md` §14 takes each one from
+here and types none of them).*
+
+*Last altered 13 December 2026 (Phase 233: :data:`REPOSITORY_MAP_DOCUMENT`, the path of the layout the directive asks for, read by ``glm_universal.layout``).*
+
 *Last altered 7 December 2026 (§5e round: a measurement takes the session it measures against from its caller, so no reasoning module names the runtime and the Lean development leaves its closure; studies/ITERATION_COST_STUDY.md §5l).*
 
 *Last altered 6 December 2026 (the exact-arithmetic round): the supplied
@@ -62,6 +76,7 @@ the last passing Lean build that the intake's Lean-verified gate reads.*
 """
 from __future__ import annotations
 
+from fractions import Fraction
 from pathlib import Path
 from typing import (
     Any,
@@ -121,6 +136,13 @@ __all__ = [
     "EXACT_ARITHMETIC_CASES",
     "EXACT_ARITHMETIC_STEPS",
     "EXACT_ARITHMETIC_CAP_BITS",
+    # Physical layer of the machine (the item's `physical.py` and `fabrication.py`)
+    "EPSILON_0",
+    "COPPER_RESISTIVITY",
+    "FR4_RELATIVE_PERMITTIVITY",
+    "COPPER_THICKNESS_MM",
+    "DIELECTRIC_THICKNESS_MM",
+    "INDUCTANCE_PER_MM",
     # Paths
     "REPOSITORY_ROOT",
     "PACKAGE_ROOT",
@@ -137,10 +159,13 @@ __all__ = [
     "STUDIES_DIR",
     "STUDY_SCHEMA_FILE",
     "LEAN_FILES_NEEDED",
+    "REPOSITORY_MAP_DOCUMENT",
     "SOURCE_MATERIAL_DIR",
     "SOURCE_TODO_DIR",
     "SOURCE_DONE_DIR",
     "INTAKE_LEDGER",
+    "INTAKE_NEVER_RUN",
+    "IDLE_PARTS",
     "WHEELS_DIR",
     "lean_file",
     "LEAN_SUFFIX",
@@ -386,6 +411,33 @@ EXACT_ARITHMETIC_CAP_BITS: int = 2 ** 20
 
 
 # ---------------------------------------------------------------------------
+# The machine's physical layer: the declared material constants
+# (studies/CENT_WHEELS_STUDY.md §14; D21, D7)
+# ---------------------------------------------------------------------------
+
+#: Vacuum permittivity, F/m: the CODATA value truncated to ten digits,
+#: ``8.8541878128e-12``.  Exact, and read only by the fabrication layer.
+EPSILON_0: Fraction = Fraction(88541878128, 10 ** 22)
+
+#: Copper resistivity at 20 C, ohm m: ``1.68e-8``, truncated.  A declared
+#: nominal value, not a measured foil.
+COPPER_RESISTIVITY: Fraction = Fraction(168, 10 ** 10)
+
+#: The declared FR-4 relative permittivity, ``22/5``: a nominal value for the
+#: stackup, not a manufacturer's tolerance.
+FR4_RELATIVE_PERMITTIVITY: Fraction = Fraction(22, 5)
+
+#: Copper thickness of one layer, mm: 1 oz copper, ``35/1000``.
+COPPER_THICKNESS_MM: Fraction = Fraction(35, 1000)
+
+#: One dielectric layer's thickness, mm: a declared prepreg/core value.
+DIELECTRIC_THICKNESS_MM: Fraction = Fraction(36, 100)
+
+#: Declared per-unit-length inductance of a routed segment, H/mm: 1 nH/mm.
+INDUCTANCE_PER_MM: Fraction = Fraction(1, 10 ** 9)
+
+
+# ---------------------------------------------------------------------------
 # Paths
 # ---------------------------------------------------------------------------
 
@@ -472,6 +524,12 @@ INTAKE_LEDGER: Path = SOURCE_MATERIAL_DIR / "INTAKE.yaml"
 FORMULA_WHEEL_CANDIDATES: Path = (
     SOURCE_TODO_DIR / "formula_wheel" / "glm_smith_matching_candidates.csv")
 
+#: The stored report of the three scored sets (`BUILD_ORDER.md` #3, Phase 276):
+#: written by `evaluation.scored_sets --store`, read by
+#: `reasoning.derive_dashboard --eval`.  A dashboard read of it launches no
+#: fresh interpreter.
+SCORED_SETS_REPORT: Path = PACKAGE_ROOT / "_derived" / "scored_sets_report.json"
+
 #: The work register: the open work of ``STATUS.md`` §2.1, machine-readable.
 #: It is the join between the To-Do list and the study manifests, and
 #: ``python3 -m glm_universal.tools brief --check`` fails when the two drift.
@@ -480,6 +538,11 @@ WORK_REGISTER: Path = REPOSITORY_ROOT / "WORK.yaml"
 
 #: The To-Do list the work register is checked against.
 STATUS_DOCUMENT: Path = REPOSITORY_ROOT / "STATUS.md"
+
+#: The repository map: the layout the directive asks for, checked by
+#: ``glm_universal.layout`` against the tree.  (Added 13 December 2026,
+#: Phase 233: the repository, reorganised to the directive.)
+REPOSITORY_MAP_DOCUMENT: Path = REPOSITORY_ROOT / "GLM_REPOSITORY_MAP.md"
 
 #: What a work-register row may say about the work: a round can take it
 #: (``ready``), it is a standing programme (``ongoing``), it needs the owner's
@@ -490,6 +553,33 @@ STATUS_DOCUMENT: Path = REPOSITORY_ROOT / "STATUS.md"
 WORK_STAGES: Tuple[str, ...] = (
     "ready", "ongoing", "blocked-owner", "parked", "measured", "done",
 )
+
+#: How many open intake records have never been run through the GLM -- no
+#: ``glm_use`` record, so nothing says the machine was run on them.  The
+#: owner's note (10 December 2026) is that an item is taken in order to be
+#: checked and to bring the machine an ability or a scope, not to keep a
+#: list moving; this figure is the backlog of items that breaks that rule.
+#: ``tests/test_intake_census.py`` holds it: growing it fails, and so does
+#: clearing one without lowering it, so a round that runs an item records
+#: the clear in the same edit.  Eight on 13 December 2026: seven after
+#: ``spatial_arithmetic_study`` was run through the GLM (`tool spatial
+#: arithmetic`), where `rgb_study` had made it eight, and then one more when
+#: `ARC_AGI` was split out of that item by the owner's instruction and adopted
+#: as its own record -- a new item that nothing has run yet, so the pin rises
+#: with it rather than the growth going unrecorded (`reasoning/intake_census.py`).
+#: (Added 13 December 2026, Phase 249; lowered by Phase 252; raised to 8 by
+#: Phase 255.)
+INTAKE_NEVER_RUN: int = 8
+
+#: How many parts of the machine nothing runs -- a package module no other
+#: file names, or a tool no test names and no English opening reaches
+#: (``reasoning/idle_parts.py``).  The owner's question of 13 December 2026:
+#: list the pointless things, give each a point or move it aside, and keep the
+#: list from filling again.  ``tests/test_idle_parts.py`` fails when the count
+#: is not this figure, so a new part with no reader is a failing test.
+#: Zero on 13 December 2026, after the three parts the census found were given
+#: a point (Phase 250).
+IDLE_PARTS: int = 0
 
 #: The workspace virtual environment's interpreter, when one has been made.
 VENV_PYTHON: Path = REPOSITORY_ROOT / ".venv" / "bin" / "python"

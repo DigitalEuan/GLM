@@ -1,0 +1,8 @@
+school_facts -- the four register facts the owner's forty school questions ask for
+Supplied 11 December 2026, read from the answer key of ToDo/40_questions.txt.
+Each line gives the fact, then the answer key entry it comes from.
+
+1. The chemical symbol for water is H2O.                            (answer 1, B)
+2. The pH of pure water is 7, at 25 degrees Celsius.                (answer 5, C)
+3. The SI unit of force is the newton.                              (answer 11, C)
+4. The proton is the particle that sets an element's atomic number. (answer 15, C)

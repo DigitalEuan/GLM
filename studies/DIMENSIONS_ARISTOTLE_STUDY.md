@@ -156,3 +156,27 @@ Taken 8 December 2026 by `tests/test_sextet_atlas.py`, 14 tests, 6.5 s, all pass
 **The controls.** A **shuffled partition**: 1,000 draws from a fixed seed, each cut into six tetrads. None has all 15 pair unions octads — a sextet is exactly that — so no draw is a class and none reproduces the count; 981 draws have no octad pair union at all and 19 have one, so the (4,4) figure of 15 is out of reach rather than nearly reached. A **wrong parity**: the same six branches, queries along unions of *triads* (each tetrad with its least coordinate dropped, so the union does split tetrads). Those separate the six branches on **10,626 of 10,626**, so EIO separates the two families of query rather than holding of parities in general.
 
 **What this settles, and what it does not.** The atlas is a property of the code the tree holds, re-derived there and not read out of the package; the four figures of I3 are reproduced and no figure had to be adjusted. It does not settle the item's own tests (I1), its Lean (I2), the six-label budget derived rather than measured (I5) or any help the atlas gives an answer (I6), and it does not absorb the item: the record stands at *tested*.
+
+## The folders, one at a time
+
+
+The register D23 asks for: one row per folder of the supplied item,
+what it holds, and its verdict. `named` means the study names the
+folder and does not read it; `unread` means the study does not name
+it at all. Neither is a reading, and the census counts both.
+
+
+| folder | what it holds | verdict |
+|---|---|---|
+| `Designed-Dimensions_consolidated/` | 199 files: 141 JSON, 21 Python, 13 TeX | named |
+| `Designed-Dimensions_fifth-sortie/` | 44 files: 13 TeX, 12 PNG, 8 Python | unread |
+| `Designed-Dimensions_fourth-sortie/` | 53 files: 22 Python, 12 TeX | unread |
+| `RequestProject/` | 5 Lean files | named |
+| `design-track/` | 23 files: 6 CSV, 5 JSON, 4 text, 4 Python | named |
+| `explorations/` | 4 files: 2 text, 1 Python, 1 C | unread |
+| `lattice_studies/` | 598 files: 197 JSON, 115 Python, 63 TeX, 59 logs | unread |
+| `phantom-hunt-certrep/` | 26 files: 8 Python, 6 JSON, 6 logs | unread |
+| `sortie3-package/` | 74 files: 29 JSON, 14 Python, 12 TeX | unread |
+| `sortie6-package/` | 36 files: 12 TeX, 9 Python, 5 JSON | unread |
+
+*Last altered 13 December 2026 (D23: the folder register -- every folder of the supplied item, with what it holds and its verdict).*

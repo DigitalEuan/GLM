@@ -1,12 +1,16 @@
 """``glm_universal.runtime.conversation`` -- the turn that refers back to an
 earlier turn, and the three ways it can refuse to.
 
-*Last altered 20 October 2026 (Phase 173: several questions stay open at
-once, newest first, each for a window of unrelated turns; a reply is read
-against the newest open question it fits, or the one it names --
+*Last altered 15 December 2026 (Phase 301: an open question can be named
+by order or topic beyond a turn number, and a true reply that is no option
+of the open question is reported as evidence that the carrier meant lies
+outside the head -- ``NAMED_QUESTION``, ``outside_evidence``, ``OUTSIDE_REASON``;
+declared in ``DIALOGUE_REST_STUDY.md`` §2). Phase 173: several questions stay
+open at once, newest first, each for a window of unrelated turns; a reply is
+read against the newest open question it fits, or the one it names --
 :meth:`Conversation.open_ties`, ``OPEN_TIE_STACK``, ``OPEN_TIE_WINDOW``.
 Phase 172: a question stays open across turns that leave it alone --
-:meth:`Conversation.open_tie`, ``RESUME_OPEN_TIE``).*
+:meth:`Conversation.open_tie`, ``RESUME_OPEN_TIE``.*
 
 Why this module exists
 ----------------------
@@ -101,22 +105,29 @@ __all__ = [
     "Mention", "Turn", "Binding", "Conversation",
     "DECLARED_FOLLOW_UPS", "conversation_report",
     "question_put", "reply_rewrite", "RESUME_OPEN_TIE", "OPEN_TIE_STACK",
-    "OPEN_TIE_WINDOW", "ADDRESSED_REPLY",
+    "OPEN_TIE_WINDOW", "ADDRESSED_REPLY", "NAMED_QUESTION",
+    "OUTSIDE_REASON",
 ]
 
 
 class FollowUpError(ValueError):
     """Raised when a follow-up has no antecedent, with the reason why.
 
-    The reason is one of :data:`REFUSAL_REASONS`, carried in :attr:`reason` so
-    a caller can act on the kind of refusal rather than on its wording.
+    The reason is one of :data:`REFUSAL_REASONS`, or :data:`OUTSIDE_REASON`
+    when a true reply that is no option of an open question is evidence that
+    the carrier meant lies outside the head.  ``considered`` holds the
+    candidates weighed on the deciding side; ``witnesses`` holds the carriers
+    outside the head that give the reply token to the question (empty for
+    every other reason).
     """
 
     def __init__(self, reason: str, message: str,
-                 considered: Sequence[str] = ()):
+                 considered: Sequence[str] = (),
+                 witnesses: Sequence[str] = ()):
         super().__init__(message)
         self.reason = reason
         self.considered: Tuple[str, ...] = tuple(considered)
+        self.witnesses: Tuple[str, ...] = tuple(witnesses)
 
 
 #: Every way a follow-up can refuse, in the order the operation checks them.
@@ -160,6 +171,60 @@ OPEN_TIE_WINDOW: int = 5
 #: question while it is open.
 ADDRESSED_REPLY = re.compile(
     r"^\s*(?:to\s+)?turn\s+(\d+)\s*[:,]\s*(.+?)\s*$", re.IGNORECASE)
+
+#: A named open question (Phase 301, ``studies/DIALOGUE_REST_STUDY.md`` §2):
+#: ``the first question: no``, ``the older question: no``,
+#: ``the unit question: dB``, ``the question about unit: dB``.  Read only
+#: under the stack, after :data:`ADDRESSED_REPLY` and before the plain reply.
+NAMED_QUESTION: Tuple[re.Pattern, ...] = (
+    re.compile(r"^\s*(?:to\s+)?the\s+question\s+about\s+(.+?)\s*[:,]\s*(.+?)\s*$",
+               re.IGNORECASE),
+    re.compile(r"^\s*(?:to\s+)?the\s+"
+               r"(first|second|third|older|newest|last)\s+question"
+               r"\s*[:,]\s*(.+?)\s*$", re.IGNORECASE),
+    re.compile(r"^\s*(?:to\s+)?the\s+(.+?)\s+question\s*[:,]\s*(.+?)\s*$",
+               re.IGNORECASE),
+)
+
+#: The reply refusal of Phase 301: the text is no option of an open question
+#: but is a possible true answer of a carrier outside its head.  It is kept
+#: beside :data:`REFUSAL_REASONS` (the antecedent refusals) so the published
+#: count of those does not move.
+OUTSIDE_REASON: str = "outside-head"
+
+
+def _parse_named_question(text: str
+                          ) -> Optional[Tuple[str, str, str]]:
+    """A Phase 301 named reply as ``(kind, selector, said)``, or ``None``.
+
+    ``kind`` is ``ordinal`` (``first``, ``second``, ``third``, ``older``,
+    ``newest``, ``last``) or ``topic`` (a phrase from ``the <topic> question``
+    or ``the question about <topic>``)."""
+    for index, pattern in enumerate(NAMED_QUESTION):
+        match = pattern.match(text)
+        if match is None:
+            continue
+        if index == 1:
+            return "ordinal", match.group(1).lower(), match.group(2)
+        return "topic", match.group(1), match.group(2)
+    return None
+
+
+def _flat_words(text: object) -> str:
+    """Lower-case words only, single spaces: a topic and a turn compare
+    without case, punctuation or underscores."""
+    return " ".join(re.sub(r"[^a-z0-9]+", " ", str(text).lower()).split())
+
+
+def _question_matches(turn: Turn, topic: str) -> bool:
+    """Whether the open ``turn`` is about ``topic``: its turn text, asked
+    query, question text or question key holds the topic's words in order."""
+    if not topic:
+        return False
+    question = turn.question or {}
+    needles = (turn.text, turn.asked, question.get("text", ""),
+               question.get("key", ""))
+    return any(f" {topic} " in f" {_flat_words(part)} " for part in needles)
 
 #: The tokens that stand for a carrier named earlier.  Deliberately two: a
 #: longer list buys coverage at the price of a rule nobody can state.
@@ -341,6 +406,9 @@ class Conversation:
         """
         shape = self.shape_of(text)
         if shape is None:
+            error = self._outside_error(text)
+            if error is not None:
+                raise error
             solution = self.session.ask(text)
             self._record(text, text, solution, None)
             return solution
@@ -416,9 +484,14 @@ class Conversation:
 
         The order matters and is part of the rule: *and the smallest?* is an
         end-flip even though it also matches the subject pattern, because
-        ``the smallest`` names no carrier.
+        ``the smallest`` names no carrier.  A Phase 301 named question is a
+        reply shape even when its name or token is refused, so the refusal
+        is named by :meth:`resolve`.
         """
         if self._reply_to(text) is not None:
+            return "reply"
+        if (OPEN_TIE_STACK and RESUME_OPEN_TIE
+                and _parse_named_question(text) is not None):
             return "reply"
         stripped = text.strip().rstrip("?").strip()
         lowered = stripped.lower()
@@ -449,6 +522,9 @@ class Conversation:
             return replayed
         shape = self.shape_of(text)
         if shape is None:
+            error = self._outside_error(text)
+            if error is not None:
+                raise error
             raise FollowUpError(
                 "not-a-follow-up",
                 f"{text!r} is a whole query, not a follow-up: it names no "
@@ -581,6 +657,13 @@ class Conversation:
                     token = tq.match_reply(turn.question, said)
                     return None if token is None else (turn, token, ())
             return None
+        named = self._named_selection(text)
+        if named is not None:
+            if named["status"] != "one":
+                return None
+            turn = named["turn"]
+            token = tq.match_reply(turn.question, named["said"])
+            return None if token is None else (turn, token, ())
         fits = [(turn, tq.match_reply(turn.question, text)) for turn in ties]
         fits = [(turn, token) for turn, token in fits if token is not None]
         if not fits:
@@ -588,12 +671,127 @@ class Conversation:
         turn, token = fits[0]
         return turn, token, tuple(t.index for t, _ in fits[1:])
 
+    def _named_selection(self, text: str) -> Optional[Dict[str, object]]:
+        """Resolve a Phase 301 named question against the open ties.
+
+        Returns ``None`` when ``text`` is not a named reply; otherwise a dict
+        with ``status`` ``one``, ``ambiguous`` or ``none``, the selected
+        ``turn`` (if any), the ``said`` reply, and the refusal reason and
+        message for a name that is not unique.
+        """
+        parsed = _parse_named_question(text)
+        if parsed is None:
+            return None
+        kind, selector, said = parsed
+        ties = list(self.open_ties())
+        ordered = sorted(ties, key=lambda t: t.index)
+        if kind == "ordinal":
+            pos = {"first": 0, "second": 1, "third": 2}.get(selector)
+            if selector in ("older", "first"):
+                pos = 0
+            elif selector in ("newest", "last"):
+                pos = -1
+            if not ordered or pos >= len(ordered) or abs(pos) > len(ordered):
+                return {"status": "none", "turn": None, "said": said,
+                        "reason": "no-antecedent",
+                        "message": (f"{text!r}: no open question is named "
+                                    f"{selector!r}; there are "
+                                    f"{len(ordered)} open")}
+            turn = ordered[pos]
+            return {"status": "one", "turn": turn, "said": said}
+        topic = _flat_words(selector)
+        matches = [t for t in ordered if _question_matches(t, topic)]
+        if len(matches) == 1:
+            return {"status": "one", "turn": matches[0], "said": said}
+        if not matches:
+            return {"status": "none", "turn": None, "said": said,
+                    "reason": "no-antecedent",
+                    "message": (f"{text!r}: no open question matches the "
+                                f"topic {selector!r}")}
+        turns = tuple(str(t.index) for t in matches)
+        return {"status": "ambiguous", "turn": None, "said": said,
+                "reason": "ambiguous-antecedent", "considered": turns,
+                "message": (f"{text!r}: the topic {selector!r} matches "
+                            f"{len(matches)} open questions (turns "
+                            f"{', '.join(turns)}); the conversation does "
+                            f"not say which is meant")}
+
+    def outside_evidence(self, text: str) -> Optional[Dict[str, object]]:
+        """A true reply that is no option read as evidence (Phase 301).
+
+        For the newest open question (or the one a named form selects), when
+        ``text`` is no option of the question but is a possible answer of a
+        carrier outside its head (:func:`timed_question.outside_witness`),
+        return the turn, the token, the witness carriers and a sentence that
+        names the refusal.  Return ``None`` when no such evidence exists.
+        """
+        from ..reasoning import timed_question as tq
+        if not (OPEN_TIE_STACK and RESUME_OPEN_TIE):
+            return None
+        ties = self.open_ties()
+        if not ties:
+            return None
+        parsed = _parse_named_question(text)
+        if parsed is not None:
+            named = self._named_selection(text)
+            if named is None or named["status"] != "one":
+                return None
+            pairs = [(named["turn"], str(named["said"]))]
+        else:
+            pairs = [(turn, text) for turn in ties]
+        for turn, said in pairs:
+            record = turn.question
+            witnesses = tq.outside_witness(record, said)
+            if not witnesses:
+                continue
+            token = tq.bare_reply(said)
+            shown = ", ".join(witnesses[:6])
+            more = f", ... ({len(witnesses)} in all)" if len(witnesses) > 6 else ""
+            message = (
+                f"{token!r} is no option of the open question of turn "
+                f"{turn.index} ({record.get('text')}): no member of its head "
+                f"gives that answer. If the reply is true, the carrier meant "
+                f"is not in the head, so this is evidence it lies outside the "
+                f"head. Carriers outside the head that answer it: {shown}"
+                f"{more}. The question stays open; no member is chosen.")
+            return {"turn": turn.index, "token": token,
+                    "witnesses": witnesses, "message": message}
+        return None
+
+    def _outside_error(self, text: str) -> Optional[FollowUpError]:
+        """The named refusal for :meth:`outside_evidence`, or ``None``."""
+        evidence = self.outside_evidence(text)
+        if evidence is None:
+            return None
+        return FollowUpError(OUTSIDE_REASON, str(evidence["message"]),
+                             witnesses=tuple(evidence["witnesses"]))
+
     def _resolve_reply(self, text: str) -> "Binding":
         """Bind a reply: the query of the turn whose open question it
         answers, with the reply added to its replies (``GLM.AnsweringQuestion.after_reply``).  The session
         answers the rewritten query exactly as it would answer it typed."""
         found = self._reply_to(text)
-        if found is None:                       # pragma: no cover -- guarded
+        if found is None:
+            if OPEN_TIE_STACK and RESUME_OPEN_TIE:
+                named = self._named_selection(text)
+                if named is not None:
+                    if named["status"] != "one":
+                        raise FollowUpError(
+                            str(named["reason"]), str(named["message"]),
+                            tuple(named.get("considered", ())))
+                    error = self._outside_error(text)
+                    if error is not None:
+                        raise error
+                    turn = named["turn"]
+                    raise FollowUpError(
+                        "no-antecedent",
+                        f"{named['said']!r} is no option of the open question "
+                        f"of turn {turn.index} "
+                        f"({turn.question.get('text')}), and no carrier "
+                        f"outside its head gives that answer")
+            error = self._outside_error(text)
+            if error is not None:
+                raise error
             raise FollowUpError("no-antecedent",
                                 f"{text!r} replies to no question")
         turn, token, also = found

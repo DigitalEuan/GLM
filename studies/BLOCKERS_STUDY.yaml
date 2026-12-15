@@ -4,12 +4,12 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 4 December 2026 (study_manifest --sync).
+# Last altered 15 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: <!--figure:probe-correct-->2<!--/figure--> correct, <!--figure:probe-wrong-->1<!--/figure-->
-  wrong and <!--figure:probe-refused-->17<!--/figure--> refused of <!--figure:probe-questions-->20<!--/figure-->
-  pre-registered questions, against a declared pass mark of <!--figure:probe-pass-mark-->10<!--/figure-->
+  wrong and <!--figure:probe-refused-->31<!--/figure--> refused of <!--figure:probe-questions-->34<!--/figure-->
+  pre-registered questions, against a declared pass mark of <!--figure:probe-pass-mark-->17<!--/figure-->
   correct and at most 1 wrong.
 directives: []
 evidence: []
@@ -37,7 +37,7 @@ follow_ups: []
 hand_fields: []
 id: BLOCKERS_STUDY
 junctions: []
-last_altered: 31 October 2026
+last_altered: 15 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -93,8 +93,8 @@ supersedes: []
 title: What is holding the GLM back — six blockers, each with its measurement and the smallest experiment
   that would remove it
 verdict: 'Every blocker names a measurement: the pre-registered language probe scores 2 correct, 1 wrong
-  and 17 refused of 20 against a declared pass mark, so it fails; the lexicon now holds 57 of the 69 words
-  the probe uses and widening it moved the score by nothing, so the binding blocker is the parser rather
-  than the vocabulary; and of this round''s measured results only 2 derive an answer rather than look
-  one up.'
+  and 31 refused of 34 against a declared pass mark, so it fails; the lexicon now holds 62 of the 127
+  words the probe uses and widening it moved the score by nothing, so the binding blocker is the parser
+  rather than the vocabulary; and of this round''s measured results 7 of the 11 derive an answer rather
+  than look one up.'
 wobble_deps: []

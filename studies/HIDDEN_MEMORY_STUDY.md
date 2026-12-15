@@ -14,6 +14,8 @@
 
 ---
 
+*Last altered 13 December 2026 (§9: the benchmark in use — the frame, the tool line, the eight declared questions scored 6 / 2 / 0 — and the `glm_gain` written by `intake gain`, so the check's note is gone; the frame read again and trimmed).*
+
 *Last altered 10 December 2026 (tier-0 repair at the corpus check's own rule: the verdict now uses the words the body uses — "the four systems of the comparison", "the bar the answer is held to", "the 3-bit register", "the 2-bit register" — and the "Recomputed by" cell names `hidden_memory.report`, which now exists, with no prose around it).*
 
 *Created 9 December 2026 by `python3 -m glm_universal.intake scaffold hidden_memory --study HIDDEN_MEMORY_STUDY` (directive D22). Last altered the same day: §§1–7 written before any module of the round exists — what is taken and what is left, the note's own four hypotheses as questions, the marks with I3's figure, control and bar fixed, the benchmark specified, the controls and the Lean obligations. Last altered the same day, after the owner read it: §1 corrected — the package **does** carry state across steps (a session's history, a question kept open across turns, a carried fork, a column carry), so the note's baseline already exists — and §3 I1 with §8 written from the benchmark check: 768 rules, 12,288 separating cases in the hidden family, 0 in the Markov control, the oracle exact on both. Last altered the same day again: §3 I3 and §8 written from the measurement on the 96 held-out rules — memory 0.2626 against no-memory 0.2636, no gain, H1 fails while the bar's letter is met — and the bar recorded as too weak. Last altered the same day, third pass: §3 I3 and §8 rewritten for the three registers declared and run — 2 bits `−0.0010`, 3 bits `0.0000`, 7 bits `+0.0048` — with I3 met on the gain alone, as the owner required, and the gain recorded as small. Last altered the same day, fourth pass: the owner refused half a point, a floor of `MIN_GAIN = 1/100` was declared before the figures were re-read, I3 is **not met** (`235/49152` = 0.0048), and the two declared ablations were run — a reset costs 2.1 points, a falsified history 8.6 — so the register is load-bearing and still not an advantage. Last altered the same day, fifth pass: the study and the record now say plainly, in the Tier 0 verdict, the deciding figure, Q4, I3 and §8, that **H1 is unsupported on this benchmark**, and a test pins the gain under the floor.*
@@ -155,3 +157,55 @@ Against it, **I3 is not met**: the 7-bit gain is `235/49152` = 0.0048. The two a
 Both ablations say the register is doing real work: emptying it costs 2.1 points and falsifying its history costs 8.6, far more than the 0.48 it wins. So the memory does carry hidden state — and the table built with it still does not beat the plain table by a point on rules it has never seen. That is the finding: **memory is load-bearing for its own predictor and not yet an advantage over the simple one** on this benchmark, and the round does not claim otherwise.
 
 Still open: I2's Lean file.
+
+## 9. The benchmark in use (13 December 2026)
+
+**Why.** Nothing reached this item: `intake check` reported no `glm_use`, and
+outside its own test the module was named only in a date line. The development
+task declared in `ENGINEERING_LANGUAGE_STUDY.md` §19 puts it to work.
+
+**What was built.** `reasoning/hidden_memory_words.py` answers eight declared
+questions in words — six from `verification()` and `MIN_GAIN`, one from the
+recorded seven-bit gain `235/49152` compared live with the floor `1/100`, and
+two by refusing (`HIDDEN_MEMORY_NOT_MEASURED` for a longer walk,
+`HIDDEN_STATE_NOT_VISIBLE` for the hidden state). `tools hidden-memory` prints
+the verification, the frame's checks, the declared set, and the measurement of
+the triple register with its two ablations.
+
+| asked | answered |
+|---|---|
+| *how many rules does the benchmark enumerate* | `768` |
+| *does the hidden family separate two configurations with the same visible state* | `12288` cases, with the first witness |
+| *does the markov control separate them* | `0` cases |
+| *is the task solvable at all* | the oracle is exact: `6144/6144` and `16/16` |
+| *the smallest gain the study will call real* | `1/100` |
+| *did the seven-bit register clear the floor* | no: `235/49152` is under `1/100` |
+| *a longer walk* | **refused** `HIDDEN_MEMORY_NOT_MEASURED` |
+| *the hidden state after ten steps* | **refused** `HIDDEN_STATE_NOT_VISIBLE` |
+
+**Measured.** The frame's checks **8 / 8**; the declared set **6 correct, 2
+correct refusals, 0 wrong**; `tests/test_hidden_memory.py` **31 passed** (10
+new); `intake retest --stale` recorded the re-run and `intake use` recorded the
+line. What the item gives the GLM: a benchmark the machine can report on, a
+frame that reads it, and a figure it did not have — the register's gain beside
+its floor, said to be **under** it.
+
+**The gain is written.** `intake gain hidden_memory --gives ... --reaches ...
+--shows ...` (added 13 December 2026) writes the field in its three parts, so
+`intake check` no longer notes it missing. The record says what the item gives
+the machine: the benchmark's own figures in words — the rule count, the family
+that separates and the control that does not, solvability, and the gain beside
+its floor; the machine reaches it through `tools hidden-memory` and the frame's
+eight declared questions; and what shows it is 8 / 8 checks and the set at
+6 correct, 2 correct refusals, 0 wrong.
+
+**Read again, and trimmed.** The frame lost the alternate spelling *seven bit*
+and the phrase *hidden family* (no declared question writes either), an unread
+`command` key in its recorded figure, a sentence of the Markov answer and of
+the floor's working that carried no figure, a set-membership test that the
+module's own test holds, and four tests that each restated a frame check or the
+declared set. The two refusal names are now built from `REFUSALS`, so each name
+is written once. `tests/test_hidden_memory.py` went from 31 to **26 passed** and
+the re-run is recorded against the code as it now stands.
+
+**Still open.** I2's Lean file is owed, and the owner's build is its gate.

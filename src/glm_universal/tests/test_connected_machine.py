@@ -4,6 +4,22 @@
 of formula wheels (:mod:`glm_universal.engineering.union`), held to the marks
 ``studies/CONNECTED_MACHINE_STUDY.md`` declared before any of them existed.
 
+*Last altered 15 December 2026 (Phase 299): the tool module set gains
+``exact_simplex``, the exact rational two-phase simplex, on the answering path
+as ``tool simplex``.*
+
+*Last altered 15 December 2026 (Phase 293): the tool module set gains
+``layer_escalation``, the layer-escalation instrument, on the answering path as
+``tool layer escalation``.*
+
+*Last altered 15 December 2026 (Phase 292): the tool module set gains
+``bit_cost``, the wobble item's I3 instrument, on the answering path as
+``tool bit cost``.*
+
+*Last altered 13 December 2026 (Phase 252): the tool module set gains
+``spatial_arithmetic``, the supplied item's encoding, threshold and precedence
+read exactly.*
+
 *Last altered 31 October 2026 (repository check): the tool module set brought
 up to Phases 175-184 as MASTER_PLAN.md records it (``pipeline_kit``,
 ``frame_operators``, ``kappa_anchor``, ``colour_induction``,
@@ -18,7 +34,12 @@ kinds were added the same day.*
 *Last altered 1 November 2026 (Phase 186): the tool module set gains
 ``hypothesis_tools`` and ``derive_query``; the contract count re-pinned at the
 237 cases of the evaluation (ten cases of the intake items absorbed ahead of
-the build).*"""
+the build).*
+
+*Last altered 13 December 2026: the tool module set gains ``nowmoment_ladder``,
+``ghost_census`` and ``ubp_lexicon``, and* ``TestTheThreeSuppliedReadings``
+*holds the round's claim -- each is answered through the toolbox, has one
+English opening, and is reached by the router.*"""
 
 from __future__ import annotations
 
@@ -180,14 +201,56 @@ class TestTheToolbox(unittest.TestCase):
                                    # question answered exactly or refused; and
                                    # tool bound, a real to k bits with its bound;
                                    # tool plan, the typed derivation planner;
-                                   # and tool dialogue, the multi-turn state.
+                                   # tool dialogue, the multi-turn state; and
+                                   # tool adversarial, the adversarial set.
                                    "exact_compare", "exact_bound",
                                    "derivation_planner", "dialogue_state",
+                                   "adversarial_guard",
+                                   # 10 December 2026: tool dashboard, the
+                                   # safety-and-coverage dashboard of P2.
+                                   "answer_dashboard",
+                                   # 11 December 2026: tool school, the
+                                   # owner's forty school questions.
+                                   "school_forty",
+                                   # 11 December 2026: tool world, the
+                                   # roadmap's external ground truth; and
+                                   # the four supplied-item tools an earlier
+                                   # round added without moving this set.
+                                   "external_truth", "elf_program",
+                                   "placement", "reach_program",
+                                   "square_table",
                                    # Phase 186: tool rule30 and tool
                                    # conjecture (the Rule 30 study's
                                    # hypothesis engine) and tool derive
                                    # (the formula wheels' derivability).
-                                   "hypothesis_tools", "derive_query"})
+                                   "hypothesis_tools", "derive_query",
+                                   # 13 December 2026: the three supplied
+                                   # readings -- the ladder, the census and
+                                   # the lexicon.
+                                   "nowmoment_ladder", "ghost_census",
+                                   "ubp_lexicon",
+                                   # 13 December 2026: tool source, whose
+                                   # module the set had not named.
+                                   "program_register",
+                                   # 13 December 2026: Phases 249 and 250 added
+                                   # tool rgb space and tool idle without
+                                   # moving this set, so it read red until
+                                   # Phase 252; and Phase 252 adds tool
+                                   # spatial arithmetic, the supplied item's
+                                   # encoding, threshold and precedence.
+                                   "rgb_space", "idle_parts",
+                                   "spatial_arithmetic",
+                                   # 15 December 2026 (Phase 292): `tool bit
+                                   # cost`, the wobble study's I3 instrument.
+                                   "bit_cost",
+                                   # 15 December 2026 (Phase 293): `tool layer
+                                   # escalation`, the layer-escalation
+                                   # instrument; Phase 299: `tool simplex`,
+                                   # the exact rational two-phase simplex; and
+                                   # Phase 300: `tool tie-forward`, the
+                                   # set-capable operations after a tie.
+                                   "layer_escalation", "exact_simplex",
+                                   "tie_forward"})
 
     def test_every_tool_names_a_lean_file_and_a_study_that_exist(self):
         # 31 October 2026: a file lost in the October 2026 reorganisation
@@ -334,3 +397,45 @@ class TestTheSpecification(unittest.TestCase):
 
     def test_the_study_exists(self):
         self.assertTrue(STUDY.exists())
+
+
+class TestTheThreeSuppliedReadings(unittest.TestCase):
+    """13 December 2026: the ladder, the census and the lexicon are reached
+    by a question -- `tool <name>`, and one English opening each -- and each
+    answer states its marks before its figures."""
+
+    TOOLS = ("nowmoment ladder", "ghost census", "ubp lexicon")
+
+    def test_each_answers_through_the_toolbox(self):
+        for name in self.TOOLS:
+            with self.subTest(tool=name):
+                got = toolbox.run_tool("tool " + name)
+                self.assertTrue(got.ok, got.text)
+                self.assertIn("marks", got.text)
+                self.assertIn("met", got.text)
+
+    def test_each_has_one_english_opening(self):
+        for name, question in (
+                ("nowmoment ladder", "what is the nowmoment ladder"),
+                ("ghost census", "what is the ghost census of the MOG"),
+                ("ubp lexicon", "read the ubp lexicon")):
+            with self.subTest(tool=name):
+                self.assertEqual(toolbox.phrase_tool(question),
+                                 "tool " + name)
+
+    def test_the_router_answers_a_natural_question(self):
+        # The claim of the round: a question typed at GLM.py reaches the
+        # module, not only the maintenance line that runs it.
+        from glm_universal.runtime.session import GeometricSession
+        got = router.route(GeometricSession(), "what is the nowmoment ladder")
+        self.assertEqual(got.surface, "toolbox")
+        self.assertTrue(got.answered, got.text)
+        self.assertIn("nowmoment ladder", got.text)
+
+    def test_the_two_reasoning_modules_are_reached(self):
+        # `ghost_census` is a substrate module, which the census does not
+        # count; the other two are reasoning modules and were undeclared.
+        c = toolbox.wiring_census()
+        for name in ("nowmoment_ladder", "ubp_lexicon"):
+            with self.subTest(module=name):
+                self.assertNotIn(name, c["undeclared"])

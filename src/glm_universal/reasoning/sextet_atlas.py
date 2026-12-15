@@ -25,6 +25,12 @@ under the 23-cycle; ``tool sextet orbits`` gives the 77 orbits of 23.
 *Created 10 December 2026 (the dimensions round: the atlas promoted onto the
 answering path, with the bar of ``studies/SEXTET_ATLAS_STUDY.md`` §2 declared
 before any measurement).*
+
+*Last altered 12 December 2026 (Phase 221: mark S6 timed the census with
+``time.time()`` and compared it against ``10.0``, two float literals and a
+float clock in a module of the core -- the site that made the blueprint's §1
+claim read false. It times in integer milliseconds now, and the mark is the
+same mark with the same bar).*
 """
 from __future__ import annotations
 
@@ -298,10 +304,10 @@ def atlas_report() -> Dict[str, object]:
     subset is refused; ``S6`` the census is quick enough to answer a question.
     """
     import time
-    started = time.time()
+    started = time.monotonic_ns()
     data = atlas()
     figures = census()
-    elapsed = time.time() - started
+    elapsed_ms = (time.monotonic_ns() - started) // 1_000_000
     classes = data["classes"]
     partitions = 0
     for sextet in classes:
@@ -339,7 +345,7 @@ def atlas_report() -> Dict[str, object]:
         "orbit_lengths": orbit_lengths,
         "tetrads_answered": answered,
         "refused": refused,
-        "seconds": round(elapsed, 2),
+        "milliseconds": elapsed_ms,
         "marks": {
             "S1": (figures["octads"] == OCTADS and figures["tetrads"] == TETRADS
                    and figures["sextets"] == SEXTETS
@@ -352,7 +358,7 @@ def atlas_report() -> Dict[str, object]:
             "S4": (figures["orbits"] == C23_ORBITS
                    and orbit_lengths == [23]),
             "S5": answered == 50 and refused == 4,
-            "S6": elapsed < 10.0,
+            "S6": elapsed_ms < 10_000,
         },
         "holds": (figures["octads"] == OCTADS and figures["tetrads"] == TETRADS
                   and figures["sextets"] == SEXTETS and partitions == SEXTETS
@@ -360,5 +366,5 @@ def atlas_report() -> Dict[str, object]:
                   and profile_totals == tuple(n * SEXTETS for n in PROFILE)
                   and figures["eio_held"] == TETRADS
                   and figures["orbits"] == C23_ORBITS and orbit_lengths == [23]
-                  and answered == 50 and refused == 4 and elapsed < 10.0),
+                  and answered == 50 and refused == 4 and elapsed_ms < 10_000),
     }

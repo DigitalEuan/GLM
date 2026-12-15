@@ -53,6 +53,17 @@ evaluation cases (``corpus-define``, ``corpus-continue``,
 original answers stored in reasoning/_data/evidence_model_study.json (the
 answer shapes are theirs), the runtime's ``_solve_corpus`` and
 ``_body_corpus``, and the ``corpus-ask`` handler of tools.py.*
+
+*Last altered 12 December 2026 (Phase 216: ``address of X`` costs one walk and
+names the tie, and column 3 recounts the tie by a full scan --
+`studies/RGB_STUDY.md` §16).*
+
+*Last altered 12 December 2026 (Phase 215: ``address of X`` says where the answer
+stands -- the place of the point, the bearing to the nearest word and the end of
+the list -- `studies/RGB_STUDY.md` §14).*
+
+*Last altered 12 December 2026 (Phase 212: ``address of X`` states whether its
+nearest list is complete, `studies/RGB_STUDY.md` §11).*
 """
 
 from __future__ import annotations
@@ -137,8 +148,15 @@ def _join(items: Sequence[Any], sep: str = ",") -> str:
     return sep.join(str(x) for x in items)
 
 
-def ask(request: str, knowledge: Optional[mdl.Knowledge] = None) -> Dict[str, Any]:
-    """Read one ``corpus`` request and answer it from the counted corpus."""
+def ask(request: str, knowledge: Optional[mdl.Knowledge] = None,
+        mode: str = "plain") -> Dict[str, Any]:
+    """Read one ``corpus`` request and answer it from the counted corpus.
+
+    ``mode`` reaches the two predictor readings only (``continue`` and
+    ``predict``): ``plain`` is the reading as it was, and ``balanced`` or
+    ``sure`` apply the declared guard of ``studies/CONFIDENCE_CURVE_STUDY.md``
+    §8, with a label naming the mode and the guard on every outcome.
+    """
     parsed = parse(request)
     if parsed is None:
         return _refused("unrecognised", f"the corpus request is not one the "
@@ -150,7 +168,10 @@ def ask(request: str, knowledge: Optional[mdl.Knowledge] = None) -> Dict[str, An
         "related": _ask_company, "continue": _ask_continue, "spread": _ask_spread,
         "predict": _ask_predict, "address": _ask_address,
     }[reading]
-    out = handler(reading, subject, scale, knowledge)
+    if reading in ("continue", "predict"):
+        out = handler(reading, subject, scale, knowledge, mode)
+    else:
+        out = handler(reading, subject, scale, knowledge)
     if out.get("ok") and not out.get("expected"):  # pragma: no cover - a contract
         raise AssertionError(f"corpus {reading}: an answer without expected figures")
     return out
@@ -216,14 +237,18 @@ def _ask_company(reading, subject, scale, knowledge) -> Dict[str, Any]:
             "witness": (f"features={got['features']}",)}
 
 
-def _ask_continue(reading, subject, scale, knowledge) -> Dict[str, Any]:
-    got = ans.continue_text(subject, knowledge)
+def _ask_continue(reading, subject, scale, knowledge,
+                  mode: str = "plain") -> Dict[str, Any]:
+    got = ans.continue_text(subject, knowledge, mode=mode)
     if not got.get("ok"):
         return _refused(reading, got["refusal"])
     expected = {"reading": "continue", "prefix": got["prefix"],
                 "continuation": got["text"], "stop": got["stop"],
                 "counts": _join(f"{s['count']}/{s['total']}" for s in got["steps"]),
                 "witnesses": _join(got["witness"], " | ")}
+    if got.get("label"):
+        expected["mode"] = got["label"]["mode"]
+        expected["guard"] = got["label"]["guard"]
     return {"ok": True, "reading": reading, "answer": got["answer"],
             "expected": expected, "witness": tuple(got["witness"])}
 
@@ -248,8 +273,9 @@ def _ask_spread(reading, subject, scale, knowledge) -> Dict[str, Any]:
             "witness": (got["witness"],)}
 
 
-def _ask_predict(reading, subject, scale, knowledge) -> Dict[str, Any]:
-    got = ans.predict(subject, knowledge)
+def _ask_predict(reading, subject, scale, knowledge,
+                 mode: str = "plain") -> Dict[str, Any]:
+    got = ans.predict(subject, knowledge, mode=mode)
     if not got.get("ok"):
         return _refused(reading, got["refusal"])
     text = (f"After {got['context']!r} the corpus's unique most frequent next "
@@ -257,42 +283,84 @@ def _ask_predict(reading, subject, scale, knowledge) -> Dict[str, Any]:
     expected = {"reading": "predict", "context": got["context"],
                 "word": got["word"], "count": str(got["count"]),
                 "total": str(got["total"])}
+    if got.get("label"):
+        text += (f" [mode: {got['label']['mode']}, guard {got['label']['guard']}, "
+                 f"{got['count']} of {got['total']}]")
+        expected["mode"] = got["label"]["mode"]
+        expected["guard"] = got["label"]["guard"]
     return {"ok": True, "reading": reading, "answer": text, "expected": expected,
             "witness": (f"context={got['context']}",)}
 
 
 def _ask_address(reading, subject, scale, knowledge) -> Dict[str, Any]:
     from . import word_address as wa
+    from ..reasoning import spatial_read as lead
     toks = ans.tokens_of(subject)
     if len(toks) != 1:
         return _refused(reading, f"a lattice address is for one word, and "
                                  f"{subject!r} is {len(toks)} tokens")
-    got = wa.locate(toks[0], knowledge, scheme="positional")
+    #  The book is cut once and the word is walked once: the reading is handed
+    #  the walk ``locate`` already made (§16).
+    book = wa.address_book(knowledge, "positional")
+    if toks[0] not in book["addresses"]:
+        return _refused(reading, wa.locate(toks[0], knowledge,
+                                           scheme="positional")["refusal"])
+    index = wa._index(book["addresses"], knowledge.model.unigram)
+    _distinct, bucket = wa.bucketed(index)
+    got = wa.locate(toks[0], knowledge, scheme="positional", index=index,
+                    bucket=bucket)
     if not got.get("ok"):
         return _refused(reading, got["refusal"])
     company = ", ".join(f"'{name}' {value}" for name, value in got["coordinates"].items()
                         if value)
     near = ", ".join(f"{w} ({d})" for w, d in got["neighbours"])
     point = tuple(got["address"])
+    c = got["certificate"]
+    certificate = {
+        "exact_exhaustive": f"exact: all {c['compared']} of the book's "
+                            f"{c['addresses']} addresses were measured",
+        "certified_tie_complete": f"certified tie-complete: {c['compared']} of "
+                                  f"{c['addresses']} addresses were measured and "
+                                  f"no unmeasured one can be as near as the last "
+                                  f"word (bound {c['bound']})",
+        "certified_complete": f"complete but not tie-complete: {c['compared']} of "
+                              f"{c['addresses']} addresses were measured, and an "
+                              f"unmeasured one may lie at the last word's "
+                              f"distance (bound {c['bound']})",
+    }.get(c["state"], c["state"])
+    vector = tuple(got["coordinates"].values())
+    #  Phase 215: the read says where the answer stands -- the place of the
+    #  point in the space, the bearing to the nearest word, and what the end
+    #  of the list is (studies/RGB_STUDY.md §14).  Phase 216 gives it the walk
+    #  ``locate`` made, so the answer costs one walk.
+    names = wa.coordinate_names(book["anchors"], "positional")
+    reading = lead.read(got["word"], book["addresses"], index, bucket, names,
+                        wa.CENTRE,
+                        vectors={got["word"]: tuple(got["coordinates"].values())},
+                        walk=dict(got["certificate"],
+                                  neighbours=got["neighbours"]))
     text = (f"{got['word']!r} sits at the Leech point {point} (read back exactly: "
             f"{got['readback']}), from its positional company {company}. Its nearest "
-            f"words on the lattice (squared distance): {near}.")
-    vector = tuple(got["coordinates"].values())
-    book = wa.address_book(knowledge, "positional")
+            f"words on the lattice (squared distance): {near}. "
+            f"{lead.phrase(reading)}. The nearest list is {certificate}.")
     expected = {"reading": "address", "word": got["word"],
                 "anchors": _join(book["anchors"]),
                 "coordinates": _join(vector), "address": _join(point),
-                "readback": str(got["readback"])}
+                "readback": str(got["readback"]),
+                "certificate": c["state"], "compared": str(c["compared"]),
+                "bound": str(c["bound"]),
+                "tie": reading["tie"]["tie"],
+                "points": str(reading["tie"]["points"])}
     return {"ok": True, "reading": reading, "answer": text, "expected": expected,
             "witness": (f"coordinates={_join(vector)}",)}
 
 
-def answer_request(text: str) -> Dict[str, Any]:
+def answer_request(text: str, mode: str = "plain") -> Dict[str, Any]:
     """Parse ``text`` and answer it; raises :class:`CorpusRefusal` on refusal.
 
     Returns the dict of :func:`ask` (with at least ``"answer"``).
     """
-    got = ask(text)
+    got = ask(text, mode=mode)
     if not got.get("ok"):
         raise CorpusRefusal(got.get("refusal") or "refused")
     return got
@@ -539,6 +607,7 @@ def _recheck_address(subject: str, knowledge: mdl.Knowledge) -> Dict[str, str]:
         unigram.update(toks)
         total += len(toks)
     anchors = sorted(unigram, key=lambda t: (-unigram[t], t))[:wa.POSITIONAL_ANCHORS]
+    book = wa.address_book(knowledge, "positional")
     before: Counter = Counter()   # anchor a directly before the word
     after: Counter = Counter()    # anchor a directly after the word
     for toks in counted:
@@ -562,9 +631,40 @@ def _recheck_address(subject: str, knowledge: mdl.Knowledge) -> Dict[str, str]:
         tuple(coord(after[a], a) for a in anchors)
     point = la.quantise(vector)
     readback = tuple(la.describe_address(point)["recovered"]) == vector
-    return {"reading": "address", "word": word, "anchors": _join(anchors),
-            "coordinates": _join(vector), "address": _join(point),
-            "readback": str(readback)}
+    out = {"reading": "address", "word": word, "anchors": _join(anchors),
+           "coordinates": _join(vector), "address": _join(point),
+           "readback": str(readback)}
+    #  Phase 215: the completeness the answer carries is recounted as well, so
+    #  column 3 sees a book that has moved.  Column 3 could not do this since
+    #  Phase 212 added the keys to ``expected``, which left that round's claim
+    #  unchecked; the recount closes it.
+    if word in book["addresses"]:
+        from ..reasoning import spatial_read as lead
+        index = wa._index(book["addresses"], knowledge.model.unigram)
+        certified = wa.nearest_certified(word, book["addresses"], index)
+        out["certificate"] = certified["state"]
+        out["compared"] = str(certified["compared"])
+        out["bound"] = str(certified["bound"])
+        #  Phase 216: the tie the answer names is recounted as well, and its
+        #  point set comes from a full scan of the book's distinct points, not
+        #  from the cut that found it (§16).
+        here = tuple(book["addresses"][word])
+        neighbours = certified["neighbours"]
+        cutoff = neighbours[-1][1] if neighbours else None
+        tied = ()
+        listed = 0
+        if cutoff is not None:
+            tied = tuple(sorted({tuple(point)
+                                 for point in book["addresses"].values()
+                                 if la.squared_distance(here, point) == cutoff}))
+            listed = sum(1 for _w, distance in neighbours
+                         if distance == cutoff)
+            if cutoff == 0:
+                listed += 1
+        kind = lead.tie_type(tied, cutoff, listed)
+        out["tie"] = kind["tie"]
+        out["points"] = str(kind["points"])
+    return out
 
 
 def recheck(request: str) -> Dict[str, str]:

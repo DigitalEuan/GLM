@@ -26,6 +26,8 @@
 
 *Last altered 6 December 2026 (the §8 measurement): I3 taken — the nine decisions of §4 answered by the exact engine, the binary64 control and the GLM, all three bars met (9 of 9 certified and none wrong, binary64 right once, GLM 0 of 9) — with the three findings it records (the item's denominator flag is a non-decrease flag; the float replicator absorbs at step 1058, outside the battery; the query kind is the next round's work) and I4's four pre-existing failures stated rather than waved through. `reasoning/exact_arithmetic.py` simplified where the shared engine made the test's own copy unnecessary.*
 
+*Last altered 15 December 2026 (Phase 294: §11 -- the exact dynamics cases extended into reusable templates, with the Hénon template record-only and a fate refusal, and the declared 10-case benchmark met at 10 of 10 exact, 0 wrong).*
+
 ## 0. What this document is
 
 A **pre-registration** for the intake of one supplied item, at the stage the item's tests pass, its finite claims are proved in Lean and its help is measured against the bars fixed here. The package now holds the engine (`reasoning/exact_arithmetic.py`) and the measurement (`reasoning/exact_arithmetic_study.py`); §8 is the measurement, and the build that would make the Lean verified (I2) is the owner's.
@@ -263,3 +265,54 @@ battery's four decisions and four parameter sets it never ran and gets eight
 distinct answers. The count of report subjects moved 67 → 68 with it.
 
 *Last altered 6 December 2026 (§10: what the kind and the engine change in earlier studies, later studies and the GLM's own operation, and in what order).*
+
+## 11. Reusable dynamics templates (15 December 2026, Phase 294)
+
+`BUILD_ORDER.md` #4 asks for the exact-arithmetic `dynamics` cases to be
+extended into reusable templates. `reasoning/dynamics_templates.py` is that
+single definition (D21): five `DynamicsTemplate` objects, one per engine
+domain, each declaring the parameters a question must give, an `instantiate`
+that builds the exact engine record from those parameters alone, and a
+`decide` that returns the query kind's reading shape (`domain`, `record`,
+`window`, `answer`, `certificate`).
+
+The four decided templates carry the study's four §4 predicates: `gd` the
+multiplier `regime(1 - eta*a)` (with an optional offset `c`), `logistic` the
+denominator-growth certificate, `diff` the conserved mass, and `repl` the
+absorbing state. The fifth, `henon`, declares its parameters and
+instantiates the Hénon record, but **decides no fate**: the Hénon crisis is
+inconclusive in exact arithmetic (§6), so its `decide` raises a refusal
+naming that reason instead of guessing. `reasoning/dynamics_read.py` keeps the
+query kind's four-domain boundary, its report and its wording, and reads every
+decision through the templates.
+
+The benchmark was declared before measurement (D13) in
+`dynamics_templates.TEMPLATE_CASES`: ten cases across the templates (four
+gradient-descent cases including a marginal point and an offset, two logistic
+cases, the diffusion case, and three replicator cases including the absorbing
+step 0), with the bar at least 9 of 10 exact and 0 wrong. The report reads
+**10 of 10 exact, 0 wrong**, `bar_met` true and `checks_hold` true;
+`tests/test_dynamics_templates.py` holds the 13 tests (declared cases,
+refusals, Hénon fate refusal, optional offset, short window, perturbation,
+the query kind reading through the templates, and exactness).
+
+*Last altered 15 December 2026 (§11: reusable exact dynamics templates).*
+
+## The folders, one at a time
+
+
+The register D23 asks for: one row per folder of the supplied item,
+what it holds, and its verdict. `named` means the study names the
+folder and does not read it; `unread` means the study does not name
+it at all. Neither is a reading, and the census counts both.
+
+
+| folder | what it holds | verdict |
+|---|---|---|
+| `Division histories as geometric traces/` | one HTML document | no code |
+| `aep/` | 3 files: 2 text and one without a suffix | no code |
+| `architectural_mathematical_findings/` | 3 files: 2 text and one without a suffix | no code |
+| `exact_arithmetic_study/` | 117 files: 61 CSV, 20 JSON, 9 Python, 9 text | named |
+| `radix_grid_pure_int/` | 13 files: 4 PNG, 2 Python, 2 text, one HTML | named |
+
+*Last altered 13 December 2026 (D23: the folder register -- every folder of the supplied item, with what it holds and its verdict).*

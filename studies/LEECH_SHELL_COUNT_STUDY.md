@@ -156,11 +156,52 @@ Conway's definition, not values of a procedure resting on an argument.
 
 * The Python procedure is checked against the Lean one on every shell read,
   not proved; a proof of the Python code is outside the Lean development.
-* The `llvq` tool's answer still says *counted from the Golay census*; citing
-  `shellArr_correct` there changes answers that frozen paths record, so it
-  needs those re-takes.
+* The `llvq` tool's answer now cites `shellArr_correct` (§8); the frozen paths
+  that record it are re-taken.
 * GLM-BAT counts only the minimal shell; the generating-function count could
   be said as GLM-BAT, at a cost the machine-step budget would have to price.
+
+## 8. The answer cites the proof (12 December 2026)
+
+The first line of §7.3 was that `tool llvq`'s answer says *counted from the
+Golay census* and never says the count is proved. It says so now.
+
+**What the answer says.** After the figure it already gave, it adds: *and the
+counting is proved -- `RequestProject/GLM/LeechShellCount.lean`'s
+`shellArr_correct` says that for every t the count is the lattice's own, and
+`leech_shell_sizes` states these counts as theorems, so the table is not only
+computed.* The figure is unchanged: 6 shells, kissing number 196,560, and norm
+48 at 34,417,656,000. The phrases the pinned cases read -- `is 34417656000` and
+`counted from the Golay census` -- are kept, so the pinned case passes.
+
+**The change moves answers, so it carries a declared cause.** The shared causes
+of `reasoning/declared_causes.py` gain one entry naming this change, so a frozen
+path that sees the text move reports the cause instead of `undeclared`. D21:
+the cause is declared in one place, where every baseline reads it.
+
+**What the frozen path says.** `tools frozen-path --write` asks all 178
+baseline cases again: **178 of 178 present, 178 of 178 the same status, 163 of
+178 the same text.** Of the 15 texts that moved, **14 carry a declared cause**
+and one does not:
+
+* `report-capabilities` reads **36 probes** where the baseline reads 33. That
+  is the three vision probes ported on 9 December 2026 (commit `936953a4`); the
+  cause is now declared, and the text is unchanged otherwise.
+* `report-blueprint` read **25 of 39** claims reproduced where the baseline
+  reads 26 at the time of this take. Phase 221 then found the cause: three
+  modules of the core had acquired a banned import or a float literal that the
+  ledger's first claim forbids. All three are fixed at the cause, and the case
+  reads the baseline's text again — see
+  [`GLM_UNIFICATION_BLUEPRINT_AUDIT.md`](GLM_UNIFICATION_BLUEPRINT_AUDIT.md) §1.
+
+**What this does not say.** It does not say the Lean count was checked on this
+machine: the citation names a proof the owner's build holds, and this workspace
+reads the file's theorem names statically. It does not say `report-blueprint`
+is wrong: at this take one of its claims had moved and no round had said why;
+Phase 221 then named the claim and fixed it.
+
+*Last altered 12 December 2026 (Phase 220: §8 -- the answer cites the proof,
+and the two undeclared drifts are named).*
 
 ## In one paragraph
 

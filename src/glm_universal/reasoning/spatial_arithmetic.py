@@ -16,6 +16,10 @@ floats, so the claims are read from the labels and the table, which is where
 they live.
 
 Created 7 December 2026.
+
+*Last altered 13 December 2026 (Phase 253: the structures the machine holds,
+read through the encoding, and the channel read at a structure's own scale --
+the two questions a user asked of the item: is it useful, and where.*)
 """
 
 from fractions import Fraction
@@ -24,6 +28,7 @@ from typing import Dict, List, Optional, Sequence, Tuple
 __all__ = [
     "BASE", "OPCODES", "EXPRESSIONS", "nodes", "decode", "bijection", "opcode",
     "threshold", "evaluate", "precedence", "reading_across_radii", "check",
+    "structures", "channel_at_scale",
 ]
 
 #: The item's smallest node count: ``BASE_NODES`` in
@@ -218,15 +223,87 @@ def reading_across_radii(multiplier: int, radii: Sequence[Fraction] = (
 
 
 # ---------------------------------------------------------------------------
+# the machine's own structures
+# ---------------------------------------------------------------------------
+
+def structures() -> Dict[str, object]:
+    """S4: the encoding applied to the structures the machine holds.
+
+    The counts are the machine's own -- the carrier's coordinates and the Golay
+    code's codeword and octad counts, read from ``substrate.mog`` -- so the
+    reading is of this tree and not of a table typed here (D21).  The claim is
+    the one §9 makes, measured on the machine: the value is the count in
+    another form, so the encoding reads a structure's size and nothing else.
+    A structure below the base of four parts has no reading; the item's guard
+    returns 0 for it, which is not a reading of that structure.
+    """
+    from ..substrate import mog
+    counts = (
+        ("the carrier's coordinates", mog.N),
+        ("the Golay code's codewords", len(mog.GOLAY.codeword_masks)),
+        ("the Golay code's octads", len(mog.GOLAY.octad_masks)),
+    )
+    rows = []
+    for name, count in counts:
+        in_image = count >= BASE
+        value = decode(count) if in_image else None
+        rows.append({
+            "structure": name,
+            "count": count,
+            "in_image": in_image,
+            "value": value,
+            "round_trip": value is not None and nodes(value) == count,
+            "magnitude": (count - BASE) // 2,
+            "sign_from_parity": value is not None and
+                                ((value >= 0) == ((count - BASE) % 2 == 0)),
+        })
+    return {
+        "rows": rows,
+        "count": len(rows),
+        "read": sum(1 for r in rows if r["in_image"]),
+        "round_trip": sum(1 for r in rows if r["round_trip"]),
+        "extent": mog.N,
+        "below_base": {"count": BASE - 1, "in_image": False,
+                       "guard": decode(BASE - 1)},
+    }
+
+
+def channel_at_scale(extent: Optional[int] = None) -> Dict[str, object]:
+    """S5: the channel read at a structure's own scale.
+
+    A structure of ``extent`` parts has distances ``0`` to ``extent``.  Taken
+    as the ratio to the structure's whole extent -- the natural radius -- every
+    ratio lies in ``[0, 1]``, far below the table's lowest boundary ``2.5``, so
+    the channel reads nothing.  The control puts the radius at ``d / m``, the
+    radius that makes the ratio ``m``, and reads the multiplier.
+    """
+    if extent is None:
+        from ..substrate import mog
+        extent = mog.N
+    distances = range(extent + 1)
+    reads = {str(d): opcode(Fraction(d, extent)) for d in distances}
+    control = {str(m): opcode(Fraction(m)) for m in OPCODES}
+    return {
+        "extent": extent,
+        "distances": len(reads),
+        "read_nothing": sum(1 for v in reads.values() if v is None),
+        "highest_ratio": str(Fraction(extent, extent)),
+        "control": control,
+        "control_reads": sum(1 for v in control.values() if v is not None),
+    }
+
+
+# ---------------------------------------------------------------------------
 # the reading
 # ---------------------------------------------------------------------------
 
 def check() -> Dict[str, object]:
-    """Every figure of §9 in one pass."""
+    """Every figure of §9, §10 and §11 in one pass."""
     bij = bijection()
     thr = threshold()
     pre = precedence()
     controls = [reading_across_radii(m) for m in OPCODES]
+    st = structures()
     return {
         "bijection": bij,
         "threshold": thr,
@@ -235,4 +312,6 @@ def check() -> Dict[str, object]:
         "placement_agrees": sum(1 for c in controls if c["same"]),
         "table_keys": sorted(OPCODES),
         "table_distinct": len(set(OPCODES.values())) == len(OPCODES),
+        "structures": st,
+        "scale": channel_at_scale(st["extent"]),
     }

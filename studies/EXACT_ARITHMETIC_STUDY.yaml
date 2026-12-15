@@ -4,7 +4,7 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 6 December 2026 (study_manifest --sync).
+# Last altered 15 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: 'Taken 6 December 2026 against the bars §3 fixed: on the nine discrete decisions of §4
@@ -14,6 +14,7 @@ deciding_figure: 'Taken 6 December 2026 against the bars §3 fixed: on the nine 
   stored `results/results_250/summary.json` case for case, 15 of 15.'
 directives:
 - D7
+- D13
 - D21
 - D22
 evidence: []
@@ -24,6 +25,7 @@ file_refs:
   - corpus/lean_deliveries.py
   - lean_check.py
   - reasoning/dynamics_read.py
+  - reasoning/dynamics_templates.py
   - reasoning/exact_arithmetic.py
   - reasoning/exact_arithmetic_study.py
   - reasoning/meta_evidence.py
@@ -36,13 +38,14 @@ file_refs:
   missing: []
   prose: EXACT_ARITHMETIC_STUDY.md
   test:
+  - test_dynamics_templates.py
   - test_exact_arithmetic.py
   wheel: []
 follow_ups: []
 hand_fields: []
 id: EXACT_ARITHMETIC_STUDY
 junctions: []
-last_altered: 6 December 2026
+last_altered: 15 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -94,6 +97,10 @@ sections:
   heading: 9. The query kind
 - anchor: 10-what-this-changes-downstream-and-in-what-order
   heading: 10. What this changes downstream, and in what order
+- anchor: 11-reusable-dynamics-templates-15-december-2026-phase-294
+  heading: 11. Reusable dynamics templates (15 December 2026, Phase 294)
+- anchor: the-folders-one-at-a-time
+  heading: The folders, one at a time
 status: closed
 successors: []
 superseded_by: ''

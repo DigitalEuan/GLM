@@ -43,7 +43,7 @@ scripts/check_repository.sh     # every Python gate, with a log in scripts/logs/
    `budget-guard-frozen` and `ties-ladder-frozen` first, then the rest, then
    refresh the corpus last.
 1. Read [`PROJECT_DIRECTIVES.md`](PROJECT_DIRECTIVES.md) — the Positioning
-   section, the target, the <!--figure:directives-->22 standing rules<!--/figure--> and *The round, end to end*.
+   section, the target, the <!--figure:directives-->24 standing rules<!--/figure--> and *The round, end to end*.
 2. Read [`STATUS.md`](STATUS.md) — the To-Do list: §1 (where the work
    stands) and §2.1 (the next round, sharpest first). **Take one of those.**
 3. Use [`DIGEST.md`](DIGEST.md) to find the two or three studies that bear on

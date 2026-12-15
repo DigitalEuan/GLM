@@ -22,14 +22,14 @@
  "caveat": "the held-out sets were written by the same author as the frames, an hour before them, so they measure phrasing the author anticipated as well as phrasing he did not; the stress set was written knowing the frames and is evidence of safety rather than of reach. Every gained answer is an operation the system already had, reached from English: the table gains are coverage, not reasoning.",
  "census": {
   "ambiguous": 1,
-  "answered": 155,
-  "candidates": 163,
-  "fallthrough": 35,
-  "licensed": 157,
+  "answered": 169,
+  "candidates": 177,
+  "fallthrough": 49,
+  "licensed": 171,
   "refused": 6,
   "unlicensed": 6
  },
- "frames": 20,
+ "frames": 26,
  "frames_used": {
   "arithmetic": 9,
   "compare": 12,
@@ -45,22 +45,23 @@
   "prime": 11,
   "relation": 5,
   "returns": 5,
+  "school": 14,
   "verify": 8
  },
  "frozen_probe": {
-  "correct": 19,
-  "refused": 1,
+  "correct": 26,
+  "refused": 8,
   "wrong": 0
  },
  "frozen_probe_bare": {
   "correct": 2,
-  "refused": 17,
+  "refused": 31,
   "wrong": 1
  },
- "gained_total": 147,
+ "gained_total": 161,
  "gains": {
   "address": 1,
-  "derive": 70,
+  "derive": 84,
   "table": 76
  },
  "held_bare": {
@@ -78,8 +79,8 @@
  "held_safe_coverage": "108/110",
  "held_total": 110,
  "pass_mark": {
-  "correct_at_least": 10,
-  "of": 20,
+  "correct_at_least": 17,
+  "of": 34,
   "wrong_at_most": 1
  },
  "preregistration": {
@@ -89,7 +90,7 @@
   "stress": "ca257db"
  },
  "probe_passed": true,
- "questions": 197,
+ "questions": 225,
  "rows": [
   {
    "answer": "'velocity' denotes dimension L T^-1",
@@ -430,6 +431,244 @@
    "verdict": "answered"
   },
   {
+   "answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'dynamics', 'extrem",
+   "bare": "refused",
+   "expect": [
+    "kraft sum"
+   ],
+   "faculty": "",
+   "frame": "",
+   "gained": false,
+   "key": "law-prefix",
+   "plan": "",
+   "planned": "refused",
+   "question": "construct prefix code with lengths 1, 2, 3, 3",
+   "reason": "no frame read the question",
+   "set": "probe-canonical",
+   "verdict": "fallthrough"
+  },
+  {
+   "answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'dynamics', 'extrem",
+   "bare": "refused",
+   "expect": [
+    "uniquely decodable"
+   ],
+   "faculty": "",
+   "frame": "",
+   "gained": false,
+   "key": "law-ud",
+   "plan": "",
+   "planned": "refused",
+   "question": "decide unique decodability: 0, 10, 110, 111",
+   "reason": "no frame read the question",
+   "set": "probe-canonical",
+   "verdict": "fallthrough"
+  },
+  {
+   "answer": "unsolved: derive: no description derives 'maximum entropy density'; the described domains are comparison, harmonics, economics",
+   "bare": "refused",
+   "expect": [
+    "f*(x) = 1/("
+   ],
+   "faculty": "",
+   "frame": "",
+   "gained": false,
+   "key": "law-maxent",
+   "plan": "",
+   "planned": "refused",
+   "question": "derive maximum entropy density on [1, 5]",
+   "reason": "no frame read the question",
+   "set": "probe-canonical",
+   "verdict": "fallthrough"
+  },
+  {
+   "answer": "QueryError: parse_query: 'solve eigenvalue problem for y(x): d2(y)/dx2 + lambda*y = 0; y(0) = 0; y(L) = 0' -- 'solve eigenvalue problem for y(x): d2(y)/dx2 + lambda*y = 0; y(0) = 0; y(L) = 0' holds 3 top-level '=' signs; a chained equality is not a single relation",
+   "bare": "refused",
+   "expect": [
+    "lambda_n = (n*pi/l)^2"
+   ],
+   "faculty": "",
+   "frame": "",
+   "gained": false,
+   "key": "law-eigen",
+   "plan": "",
+   "planned": "refused",
+   "question": "solve eigenvalue problem for y(x): d2(y)/dx2 + lambda*y = 0; y(0) = 0; y(L) = 0",
+   "reason": "no frame read the question",
+   "set": "probe-canonical",
+   "verdict": "fallthrough"
+  },
+  {
+   "answer": "unsolved: derive: no description derives 'transmission coefficient'; the described domains are comparison, harmonics, economics",
+   "bare": "refused",
+   "expect": [
+    "t = 4*k1*k2/"
+   ],
+   "faculty": "",
+   "frame": "",
+   "gained": false,
+   "key": "law-transmission",
+   "plan": "",
+   "planned": "refused",
+   "question": "derive transmission coefficient for V(x) = V0*step(x), E > V0",
+   "reason": "no frame read the question",
+   "set": "probe-canonical",
+   "verdict": "fallthrough"
+  },
+  {
+   "answer": "unsolved: derive: no description derives 'decimation-in-frequency fft'; the described domains are comparison, harmonics, economics",
+   "bare": "refused",
+   "expect": [
+    "3 stages of 4 butterflies"
+   ],
+   "faculty": "",
+   "frame": "",
+   "gained": false,
+   "key": "law-fft",
+   "plan": "",
+   "planned": "refused",
+   "question": "derive decimation-in-frequency fft for N = 8",
+   "reason": "no frame read the question",
+   "set": "probe-canonical",
+   "verdict": "fallthrough"
+  },
+  {
+   "answer": "unsolved: derive: \"recipe: no description of a domain called 'n = 20 bits'\"",
+   "bare": "refused",
+   "expect": [
+    "beta(k + 1, n - k + 1)"
+   ],
+   "faculty": "",
+   "frame": "",
+   "gained": false,
+   "key": "law-posterior",
+   "plan": "",
+   "planned": "refused",
+   "question": "derive rate posterior for k = 3 errors in n = 20 bits",
+   "reason": "no frame read the question",
+   "set": "probe-canonical",
+   "verdict": "fallthrough"
+  },
+  {
+   "answer": "2(3x - 4) + 5x = 11x - 8 [exact, by the school form like-terms: the polynomial in x, descending]",
+   "bare": "refused",
+   "expect": [
+    "11x - 8"
+   ],
+   "faculty": "derive",
+   "frame": "school",
+   "gained": true,
+   "key": "school-like-terms",
+   "plan": "school",
+   "planned": "correct",
+   "question": "simplify the expression: 2(3x - 4) + 5x",
+   "reason": "",
+   "set": "probe-canonical",
+   "verdict": "answered"
+  },
+  {
+   "answer": "b^2 - 4ac = 1; the roots are x = 2, x = 3 [exact, by the school form quadratic-roots: the exact rational roots]",
+   "bare": "refused",
+   "expect": [
+    "x = 2"
+   ],
+   "faculty": "derive",
+   "frame": "school",
+   "gained": true,
+   "key": "school-quadratic",
+   "plan": "school",
+   "planned": "correct",
+   "question": "find the roots of x^2 - 5x + 6 = 0",
+   "reason": "",
+   "set": "probe-canonical",
+   "verdict": "answered"
+  },
+  {
+   "answer": "d/dx (4x^3 - 2x^2 + 7x - 9) = 12x^2 - 4x + 7 [exact, by the school form derivative: the derivative polynomial in x]",
+   "bare": "refused",
+   "expect": [
+    "12x^2 - 4x + 7"
+   ],
+   "faculty": "derive",
+   "frame": "school",
+   "gained": true,
+   "key": "school-derivative",
+   "plan": "school",
+   "planned": "correct",
+   "question": "find the derivative of f(x) = 4x^3 - 2x^2 + 7x - 9",
+   "reason": "",
+   "set": "probe-canonical",
+   "verdict": "answered"
+  },
+  {
+   "answer": "F(2) - F(0) = 12 [exact, by the school form definite-integral: the antiderivative evaluated at the upper limit less the lower]",
+   "bare": "refused",
+   "expect": [
+    "= 12"
+   ],
+   "faculty": "derive",
+   "frame": "school",
+   "gained": true,
+   "key": "school-integral",
+   "plan": "school",
+   "planned": "correct",
+   "question": "evaluate the definite integral: the integral from 0 to 2 of (3x^2 + 2x) dx",
+   "reason": "",
+   "set": "probe-canonical",
+   "verdict": "answered"
+  },
+  {
+   "answer": "sin(5x)/x -> 5 as x -> 0, by the declared identity sin(t)/t -> 1 at t = 0 [exact, by the school form sine-limit: a / b by the declared identity sin(t)/t -> 1 at t = 0]",
+   "bare": "refused",
+   "expect": [
+    "5"
+   ],
+   "faculty": "derive",
+   "frame": "school",
+   "gained": true,
+   "key": "school-limit",
+   "plan": "school",
+   "planned": "correct",
+   "question": "what is the value of the limit as x goes to 0 of sin(5x)/x",
+   "reason": "",
+   "set": "probe-canonical",
+   "verdict": "answered"
+  },
+  {
+   "answer": "(20 * sin(30 degrees))^2 / (2 * 10) = 5 m [exact, by the school form projectile-height: (speed * sin(angle))^2 / (2 * gravity), with the exact sine squared]",
+   "bare": "refused",
+   "expect": [
+    "5"
+   ],
+   "faculty": "derive",
+   "frame": "school",
+   "gained": true,
+   "key": "school-projectile",
+   "plan": "school",
+   "planned": "correct",
+   "question": "a projectile is launched from level ground at an angle of 30 degrees with an initial speed of 20 m/s. Ignoring air resistance and using g = 10 m/s^2, what is the maximum height reached?",
+   "reason": "",
+   "set": "probe-canonical",
+   "verdict": "answered"
+  },
+  {
+   "answer": "E = h*c/lambda = 4.97e-19 J, rounded from the exact rational energy to 3 significant figures by the declared school rounding [exact, by the school form photon-energy: h*c/lambda, rounded to 3 significant figures by declared rounding]",
+   "bare": "refused",
+   "expect": [
+    "4.97"
+   ],
+   "faculty": "derive",
+   "frame": "school",
+   "gained": true,
+   "key": "school-photon",
+   "plan": "school",
+   "planned": "correct",
+   "question": "a photon has a wavelength of 400 nm. Using Planck's constant h = 6.63e-34 J s and c = 3e8 m/s, what is its approximate energy?",
+   "reason": "",
+   "set": "probe-canonical",
+   "verdict": "answered"
+  },
+  {
    "answer": "'velocity' denotes dimension L T^-1",
    "bare": "correct",
    "expect": [
@@ -763,6 +1002,244 @@
    "plan": "field rungs of glm_universal.substrate.norm_family.completeness",
    "planned": "correct",
    "question": "count the rungs of the norm family",
+   "reason": "",
+   "set": "probe-paraphrase",
+   "verdict": "answered"
+  },
+  {
+   "answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'dynamics', 'extrem",
+   "bare": "refused",
+   "expect": [
+    "kraft sum"
+   ],
+   "faculty": "",
+   "frame": "",
+   "gained": false,
+   "key": "law-prefix",
+   "plan": "",
+   "planned": "refused",
+   "question": "construct prefix code with lengths 1, 1, 2, 2 over 3 symbols",
+   "reason": "no frame read the question",
+   "set": "probe-paraphrase",
+   "verdict": "fallthrough"
+  },
+  {
+   "answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'dynamics', 'extrem",
+   "bare": "refused",
+   "expect": [
+    "uniquely decodable"
+   ],
+   "faculty": "",
+   "frame": "",
+   "gained": false,
+   "key": "law-ud",
+   "plan": "",
+   "planned": "refused",
+   "question": "decide unique decodability: 0, 01, 011",
+   "reason": "no frame read the question",
+   "set": "probe-paraphrase",
+   "verdict": "fallthrough"
+  },
+  {
+   "answer": "unsolved: derive: no description derives 'maximum entropy density'; the described domains are comparison, harmonics, economics",
+   "bare": "refused",
+   "expect": [
+    "f*(x) = 1/("
+   ],
+   "faculty": "",
+   "frame": "",
+   "gained": false,
+   "key": "law-maxent",
+   "plan": "",
+   "planned": "refused",
+   "question": "derive maximum entropy density on [a, b]",
+   "reason": "no frame read the question",
+   "set": "probe-paraphrase",
+   "verdict": "fallthrough"
+  },
+  {
+   "answer": "QueryError: parse_query: 'solve eigenvalue problem for y(x): d2(y)/dx2 + lambda*y = 0; d(y)/dx(0) = 0; d(y)/dx(L) = 0' -- 'solve eigenvalue problem for y(x): d2(y)/dx2 + lambda*y = 0; d(y)/dx(0) = 0; d(y)/dx(L) = 0' holds 3 top-level '=' signs; a chained equality is not a single relation",
+   "bare": "refused",
+   "expect": [
+    "lambda_n = (n*pi/l)^2"
+   ],
+   "faculty": "",
+   "frame": "",
+   "gained": false,
+   "key": "law-eigen",
+   "plan": "",
+   "planned": "refused",
+   "question": "solve eigenvalue problem for y(x): d2(y)/dx2 + lambda*y = 0; d(y)/dx(0) = 0; d(y)/dx(L) = 0",
+   "reason": "no frame read the question",
+   "set": "probe-paraphrase",
+   "verdict": "fallthrough"
+  },
+  {
+   "answer": "unsolved: derive: no description derives 'transmission coefficient'; the described domains are comparison, harmonics, economics",
+   "bare": "refused",
+   "expect": [
+    "t = 4*k1*k2/"
+   ],
+   "faculty": "",
+   "frame": "",
+   "gained": false,
+   "key": "law-transmission",
+   "plan": "",
+   "planned": "refused",
+   "question": "derive transmission coefficient for V(x) = V0*step(x) + alpha*delta(x), E > V0",
+   "reason": "no frame read the question",
+   "set": "probe-paraphrase",
+   "verdict": "fallthrough"
+  },
+  {
+   "answer": "unsolved: derive: no description derives 'decimation-in-time fft'; the described domains are comparison, harmonics, economics",
+   "bare": "refused",
+   "expect": [
+    "3 stages of 4 butterflies"
+   ],
+   "faculty": "",
+   "frame": "",
+   "gained": false,
+   "key": "law-fft",
+   "plan": "",
+   "planned": "refused",
+   "question": "derive decimation-in-time fft for N = 8",
+   "reason": "no frame read the question",
+   "set": "probe-paraphrase",
+   "verdict": "fallthrough"
+  },
+  {
+   "answer": "unsolved: derive: 'recipe: no description of a domain called \"n = 20 bits on the machine\\'s grid\"'",
+   "bare": "refused",
+   "expect": [
+    "beta(k + 1, n - k + 1)"
+   ],
+   "faculty": "",
+   "frame": "",
+   "gained": false,
+   "key": "law-posterior",
+   "plan": "",
+   "planned": "refused",
+   "question": "derive rate posterior for k = 3 errors in n = 20 bits on the machine's grid",
+   "reason": "no frame read the question",
+   "set": "probe-paraphrase",
+   "verdict": "fallthrough"
+  },
+  {
+   "answer": "3(3x - 4) + 2x + 4 = 11x - 8 [exact, by the school form like-terms: the polynomial in x, descending]",
+   "bare": "refused",
+   "expect": [
+    "11x - 8"
+   ],
+   "faculty": "derive",
+   "frame": "school",
+   "gained": true,
+   "key": "school-like-terms",
+   "plan": "school",
+   "planned": "correct",
+   "question": "simplify 3(3x - 4) + 2x + 4",
+   "reason": "",
+   "set": "probe-paraphrase",
+   "verdict": "answered"
+  },
+  {
+   "answer": "b^2 - 4ac = 9; the roots are x = -1, x = 2 [exact, by the school form quadratic-roots: the exact rational roots]",
+   "bare": "refused",
+   "expect": [
+    "x = 2"
+   ],
+   "faculty": "derive",
+   "frame": "school",
+   "gained": true,
+   "key": "school-quadratic",
+   "plan": "school",
+   "planned": "correct",
+   "question": "find the roots of x^2 - x - 2 = 0",
+   "reason": "",
+   "set": "probe-paraphrase",
+   "verdict": "answered"
+  },
+  {
+   "answer": "d/dx (4x^3 - 2x^2 + 7x + 4) = 12x^2 - 4x + 7 [exact, by the school form derivative: the derivative polynomial in x]",
+   "bare": "refused",
+   "expect": [
+    "12x^2 - 4x + 7"
+   ],
+   "faculty": "derive",
+   "frame": "school",
+   "gained": true,
+   "key": "school-derivative",
+   "plan": "school",
+   "planned": "correct",
+   "question": "find the derivative of f(x) = 4x^3 - 2x^2 + 7x + 4",
+   "reason": "",
+   "set": "probe-paraphrase",
+   "verdict": "answered"
+  },
+  {
+   "answer": "F(2) - F(0) = 12 [exact, by the school form definite-integral: the antiderivative evaluated at the upper limit less the lower]",
+   "bare": "refused",
+   "expect": [
+    "= 12"
+   ],
+   "faculty": "derive",
+   "frame": "school",
+   "gained": true,
+   "key": "school-integral",
+   "plan": "school",
+   "planned": "correct",
+   "question": "evaluate the integral from 0 to 2 of 6x dx",
+   "reason": "",
+   "set": "probe-paraphrase",
+   "verdict": "answered"
+  },
+  {
+   "answer": "sin(10x)/(2x) -> 5 as x -> 0, by the declared identity sin(t)/t -> 1 at t = 0 [exact, by the school form sine-limit: a / b by the declared identity sin(t)/t -> 1 at t = 0]",
+   "bare": "refused",
+   "expect": [
+    "5"
+   ],
+   "faculty": "derive",
+   "frame": "school",
+   "gained": true,
+   "key": "school-limit",
+   "plan": "school",
+   "planned": "correct",
+   "question": "what is the limit as x goes to 0 of sin(10x)/(2x)",
+   "reason": "",
+   "set": "probe-paraphrase",
+   "verdict": "answered"
+  },
+  {
+   "answer": "(20 * sin(45 degrees))^2 / (2 * 20) = 5 m [exact, by the school form projectile-height: (speed * sin(angle))^2 / (2 * gravity), with the exact sine squared]",
+   "bare": "refused",
+   "expect": [
+    "5"
+   ],
+   "faculty": "derive",
+   "frame": "school",
+   "gained": true,
+   "key": "school-projectile",
+   "plan": "school",
+   "planned": "correct",
+   "question": "what is the maximum height of a projectile launched at 45 degrees with 20 m/s and g = 20 m/s^2",
+   "reason": "",
+   "set": "probe-paraphrase",
+   "verdict": "answered"
+  },
+  {
+   "answer": "E = h*c/lambda = 4.97e-19 J, rounded from the exact rational energy to 3 significant figures by the declared school rounding [exact, by the school form photon-energy: h*c/lambda, rounded to 3 significant figures by declared rounding]",
+   "bare": "refused",
+   "expect": [
+    "4.97"
+   ],
+   "faculty": "derive",
+   "frame": "school",
+   "gained": true,
+   "key": "school-photon",
+   "plan": "school",
+   "planned": "correct",
+   "question": "what is the energy of a photon with wavelength 400 nm",
    "reason": "",
    "set": "probe-paraphrase",
    "verdict": "answered"
@@ -3408,7 +3885,7 @@
   "adversarial",
   "stress"
  ],
- "source_digest": "781e986e28f3de8e9215b67653df5a54ea3a32e1126d9d13d17ed8b08325a5f2",
+ "source_digest": "d3f89e9a35787d32fb25c2b5c408a4162b499c6dc587fb6ed936ec6d8b0c62c1",
  "stress_first_run": {
   "correct": 28,
   "correct-refusal": 6,
@@ -3462,13 +3939,13 @@
    "bare": {
     "correct": 2,
     "correct-refusal": 1,
-    "refused": 16,
+    "refused": 30,
     "wrong": 1
    },
    "planned": {
-    "correct": 19,
+    "correct": 26,
     "correct-refusal": 1,
-    "refused": 0,
+    "refused": 7,
     "wrong": 0
    }
   },
@@ -3476,13 +3953,13 @@
    "bare": {
     "correct": 2,
     "correct-refusal": 1,
-    "refused": 17,
+    "refused": 31,
     "wrong": 0
    },
    "planned": {
-    "correct": 19,
+    "correct": 26,
     "correct-refusal": 1,
-    "refused": 0,
+    "refused": 7,
     "wrong": 0
    }
   },
@@ -3502,7 +3979,7 @@
   }
  },
  "units": 17,
- "verdict": "through the planner the frozen probe scores 19 correct, 0 wrong and 1 refused of 20 against the grammar's 2, 1 and 17, and passes the mark declared before the probe was first run; on the 110 held-out questions committed before the planner existed it gives 86 correct answers and 22 correct refusals with 1 wrong, against 4, 22 and 0 through the grammar.",
+ "verdict": "through the planner the frozen probe scores 26 correct, 0 wrong and 8 refused of 34 against the grammar's 2, 1 and 31, and passes the mark declared before the probe was first run; on the 110 held-out questions committed before the planner existed it gives 86 correct answers and 22 correct refusals with 1 wrong, against 4, 22 and 0 through the grammar.",
  "wrong_rows": [
   {
    "answer": "atomic_weight_u of Fe = 1396/25 (= 55.84) -- from the element table (source), read as it is held; nothing on this path computes it",

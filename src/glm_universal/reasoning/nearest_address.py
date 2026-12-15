@@ -31,6 +31,9 @@ name keeps the register ranking it always had.
 Exactness
 ---------
 Integers and :class:`fractions.Fraction` only.
+
+*Last altered 12 December 2026 (Phase 213: the ranking carries a completeness
+certificate from :mod:`reasoning.certificate`, `studies/RGB_STUDY.md` §12).*
 """
 
 from __future__ import annotations
@@ -153,6 +156,16 @@ def nearest_read(request: str, limit: Optional[int] = None,
         "junction_table": jstate.get("verdict"),
         "unguarded": read.unguarded,
     }
+    #  The completeness of the ranking, by the shared bound (§12): the same
+    #  list, drawn with a lower bound on every unmeasured carrier.
+    from . import certificate as cert
+    vectors = [row[2] for row in rows]
+    covered = cert.certified_nearest(vectors, parts["point"], out["limit"])
+    out["certificate"] = {"state": covered["state"],
+                          "compared": covered["compared"],
+                          "addresses": len(vectors),
+                          "cutoff": covered["cutoff"],
+                          "bound": covered["bound"]}
     if read.status == "answered":
         members = tuple(read.members) if read.members else (read.carrier,)
         # GLM.NearestAddress.ranking_head_eq_read: the head is the read's

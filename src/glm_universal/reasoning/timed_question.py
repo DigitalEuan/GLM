@@ -50,6 +50,11 @@ Exactness
 and :func:`is_yes_no` -- was not in this checkout (lost in the October 2026
 reorganisation) and is reconstructed from the study: a yes-or-no question is
 answered by the words only, never by an option number.*
+
+*Last altered 15 December 2026 (Phase 301: :func:`bare_reply` and
+:func:`outside_witness`, the carriers outside a head that would answer an
+open question with a token that is no option of it; declared in
+``DIALOGUE_REST_STUDY.md`` §2).*
 """
 
 from __future__ import annotations
@@ -57,8 +62,8 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 from fractions import Fraction
-from typing import (Callable, Dict, Iterable, List, Optional, Sequence,
-                    Tuple)
+from typing import (Callable, Dict, Iterable, List, Mapping, Optional,
+                    Sequence, Tuple)
 
 __all__ = [
     "LEAN_FILE", "LEAN_THEOREMS", "Question", "TimeStep", "OpenTie",
@@ -75,7 +80,8 @@ __all__ = [
     "ANSWER_LEAN_FILE", "ANSWER_LEAN_THEOREMS", "GivenError",
     "answer_token", "split_given", "join_given", "question_of",
     "apply_given", "pending_question", "question_record",
-    "describe_question", "match_reply", "YES_NO_BY_NUMBER", "is_yes_no",
+    "describe_question", "match_reply", "outside_witness",
+    "bare_reply", "YES_NO_BY_NUMBER", "is_yes_no",
 ]
 
 LEAN_FILE = "RequestProject/GLM/TimedQuestion.lean"
@@ -971,6 +977,15 @@ def is_yes_no(record: Dict[str, object]) -> bool:
     return replies == ["no", "yes"]
 
 
+def bare_reply(text: str) -> str:
+    """The bare text of a reply: whitespace, trailing punctuation and one
+    pair of surrounding quotes removed."""
+    said = text.strip().rstrip("?.!").strip()
+    if len(said) >= 2 and said[0] == said[-1] and said[0] in "'\"":
+        said = said[1:-1]
+    return said
+
+
 def match_reply(record: Dict[str, object], text: str) -> Optional[str]:
     """The reply token ``text`` gives to the question ``record``, or
     ``None`` when it is not a reply to it.  Accepted: the option's number
@@ -978,9 +993,7 @@ def match_reply(record: Dict[str, object], text: str) -> Optional[str]:
     :data:`YES_NO_BY_NUMBER` is off --, its token, the token in quotes, or --
     for the direct choice -- a member's name without its register prefix;
     case is ignored."""
-    said = text.strip().rstrip("?.!").strip()
-    if len(said) >= 2 and said[0] == said[-1] and said[0] in "'\"":
-        said = said[1:-1]
+    said = bare_reply(text)
     low = said.lower()
     offered = [str(o["reply"]) for o in record["options"]]
     tokens = offered + [str(t) for t in record.get("others", ())]
@@ -995,3 +1008,55 @@ def match_reply(record: Dict[str, object], text: str) -> Optional[str]:
             and 1 <= int(low) <= len(offered)):
         hits = [offered[int(low) - 1]]
     return hits[0] if len(hits) == 1 else None
+
+
+def outside_witness(record: Dict[str, object], text: str) -> Tuple[str, ...]:
+    """The carriers outside the question's head whose answer to its key is
+    ``text``, when ``text`` is no option of the question (Phase 301,
+    ``studies/DIALOGUE_REST_STUDY.md`` §2).
+
+    Only a key that can have a token beyond yes/no is examined: an
+    attribute question (``attr:<name>``) and the direct choice (``choice``).
+    A reply already offered or among ``others`` returns ``()``; it is read by
+    :func:`match_reply` and is not evidence of a carrier outside the head.
+    The labels are sorted register names, so the reading stays exact."""
+    if not isinstance(record, Mapping):
+        return ()
+    key = str(record.get("key", ""))
+    if not key or record.get("kind") == "confirm":
+        return ()
+    said = bare_reply(text)
+    if not said:
+        return ()
+    low = said.lower()
+    offered = {str(o.get("reply", "")).lower()
+               for o in record.get("options", ())}
+    others = {str(t).lower() for t in record.get("others", ())}
+    if low in offered or low in others:
+        return ()
+    labels = sorted(register_objects())
+    hits: List[str] = []
+    if key == "choice" or record.get("kind") == "choice":
+        # A choice lists full labels as replies; its head is every label its
+        # options keep plus every candidate token in ``others``.  A carrier
+        # named by a bare suffix that is a head member is not outside it.
+        in_head = {str(m) for o in record.get("options", ())
+                   for m in (o.get("keeps") or ())}
+        in_head |= {t for t in record.get("others", ()) if ":" in str(t)}
+        for label in labels:
+            bare = label.split(":", 1)[1] if ":" in label else label
+            if label in in_head:
+                continue
+            if low in (label.lower(), bare.lower()):
+                hits.append(label)
+        return tuple(hits)
+    if key.startswith("attr:"):
+        attr = key[len("attr:"):]
+        for label in labels:
+            value = _attrs(label).get(attr)
+            if value is None:
+                continue
+            if answer_token(repr(value)).lower() == low:
+                hits.append(label)
+        return tuple(hits)
+    return ()

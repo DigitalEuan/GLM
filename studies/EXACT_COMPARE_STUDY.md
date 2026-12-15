@@ -6,7 +6,7 @@
 
 **Verdict.** It gives an order question answered exactly: which of two written reals is below the other, the precision at which they separated with both rationals as the certificate, and a refusal by name when the declared budget runs out first. That is now `tool compare`, and it holds all five declared marks: four witness pairs where a binary64 answers equal and the truth is not equal, 100 random rational pairs agreeing with Fraction, the refusal at a small budget and the decision at a larger one, the router and the refusal of a notation it does not read, and no float on the path.
 
-**Deciding figure.** 4 of 4 witnesses answered with the rounded answer differing, 100 of 100 random pairs agreeing with Fraction, 1 refusal at a small budget and 1 decision at a larger one, 5 of 5 marks, and 14 tests.
+**Deciding figure.** 4 of 4 witnesses answered with the rounded answer differing, 100 of 100 random pairs agreeing with Fraction, 1 refusal at a small budget and 1 decision at a larger one, 5 of 5 marks, 14 tests of `test_exact_compare.py` and 13 of `test_exact_surd.py` (27 tests).
 
 **Recomputed by.** `glm_universal.reasoning.exact_compare.compare_report`
 
@@ -15,6 +15,11 @@
 **Code:** [`exact_compare.py`](../src/glm_universal/reasoning/exact_compare.py), reached as `tool compare`
 **Supplied item:** `source_material/ToDo/hiding_in_floats` (byte as supplied)
 **Created 10 December 2026.**
+**Last altered 15 December 2026** (Phase 297 measured the
+`Process-Based Exact Arithmetic` folder in §8 and carried its canonical
+multi-radical equality as `reasoning/exact_surd.py`, reached by `tool compare`;
+Phase 221 replaced the `random` null model with `integrity.stream_words`;
+Phase 222 re-took the reading in §4, which is no longer timed).
 
 ---
 
@@ -95,12 +100,14 @@ and any arithmetic combination of those, e.g. (1+sqrt(5))/2 or pi/4.
 
 ## 4. The measurement
 
-`compare_report()` takes 0.02 seconds:
+`compare_report()` is not timed: it recomputes five marks and reports each one,
+and no mark names a duration (a timing is a property of the machine, not of the
+comparison):
 
 | mark | declared | measured |
 |---|---|---|
 | **D1** | 4 of 4 right, rounded differing on each | 4 of 4 right, rounded "equal" on all four |
-| **D2** | 100 of 100 agreeing, inside the budget | 100 of 100 agreeing, each at no budget because both sides are exact rationals |
+| **D2** | 100 of 100 agreeing, inside the budget | 100 of 100 agreeing, each at no budget because both sides are exact rationals (the pairs are drawn from `integrity.stream_words`, not from `random`) |
 | **D3** | undecided at 40, the larger budget of 96 decides, undecided against itself | undecided / above / undecided |
 | **D4** | the router answers, the unknown notation is refused | answered; refused with the notations named |
 | **D5** | no float literal, no `float()` call | none |
@@ -145,14 +152,14 @@ rational pair.
 * **Reaches:** `tool compare <a>, <b>` on the answering path, through
   `reasoning/exact_compare`, over the processes `reasoning/exact_real` already
   holds.
-* **Shows:** the five marks of §4 and the 12 tests.
+* **Shows:** the five marks of §4, the 14 tests of `test_exact_compare.py` and the 11 tests and five checks of §8.
 * **Does not give:** a bound that shrinks to zero as a question of its own. The
   bound is already in the package -- `exact_real` returns a rational within
   `2**-k` for `pi`, `e`, `phi`, `sqrt` and any root, and `EXACT_ARITHMETIC_STUDY`
   measured it -- but no tool answers "pi to k bits, with its bound" yet. The
-  item's `Process-Based Exact Arithmetic` folder holds an alias to a Desktop
-  folder (dead on this machine) and the DAG text; its own study is
-  `exact_arithmetic_study`, which the tree already carries.
+  item's `Process-Based Exact Arithmetic` folder is measured in §8: its exact
+  canonical equality is carried by `exact_surd`, while its LLL recognizer of a
+  quadratic surd from a decimal and its approximate-input floor stay open.
 * **Does not give:** the item's ten cross-domain witnesses as a report subject,
   and the decision lattice of `pirg_lattice` as a comparison under the query
   kinds that already ask whether one quantity is below another. Those stay
@@ -166,3 +173,104 @@ PYTHONPATH=src python3 -c "from glm_universal.reasoning import exact_compare as 
 PYTHONPATH=src python3 -c "from glm_universal.runtime.toolbox import run_tool; print(run_tool('tool compare 1/3 + 2^-60, 1/3'))"
 PYTHONPATH=src python3 src/GLM.py -q "is 1/3 + 2^-60 below 1/3"
 ```
+
+## 8. The `Process-Based Exact Arithmetic` folder, measured
+
+Phase 297 read the folder's seven Python scripts and ran its own suites in
+place from `scripts/`. The three phase suites print their verification lines
+(`PHASE1_L0_L3_VERIFIED=True`, `PHASE2_L4_L5_VERIFIED=True`,
+`PHASE3_L6_L8_VERIFIED=True`) and `epistemic_bench.py` prints six comparisons:
+its exact track gives five `EQUAL` and one `UNDETERMINED` (the approximate
+input `[1.41, 1.42]` against `sqrt(2)`), while its float track prints the
+rounded control beside each one, failing on `(sqrt(8))^2 == 8`.
+
+The capability the tree did not hold is exact equality of written surds.
+Before this round `compare_notation` returned `undecided` on the item's
+controls `(sqrt(8))^2` against `8`, `sqrt(3 + 2*sqrt(2))` against
+`1 + sqrt(2)` and `1 + sqrt(2) + sqrt(3)` against itself. The new module
+`src/glm_universal/reasoning/exact_surd.py` carries the item's canonical
+multi-radical algebra: rational sums of square roots of distinct square-free
+integers, prime-conjugate division, rational-square denesting, and equality by
+Besicovitch linear independence. `exact_compare.compare_notation` tries that
+algebra whenever a side contains `sqrt` and keeps its existing process
+comparison for everything outside it; `tool compare` reports the canonical
+forms at 0 bits.
+
+The five checks of this section, declared and measured 15 December 2026:
+
+| check | says | result |
+|---|---|---|
+| 1 | the item's three phase suites run in place and each prints its `VERIFIED=True` line. | met |
+| 2 | `epistemic_bench.py` prints six comparisons: the exact track gives five `EQUAL` and one `UNDETERMINED`; the float control prints beside them and fails on `(sqrt(8))^2 == 8`. | met |
+| 3 | before this round `compare_notation` returned `undecided` on `(sqrt(8))^2` against `8`, `sqrt(3 + 2*sqrt(2))` against `1 + sqrt(2)` and `1 + sqrt(2) + sqrt(3)` against itself. | met |
+| 4 | after `exact_surd`, those controls and `sqrt(9/4)` against `3/2`, the quadratic and multi-radical inverse controls, the Ramanujan denesting and `(sqrt(3) - 1)^2` against `4 - 2*sqrt(3)` all answer `equal` at 0 bits; `tool compare sqrt(8)*sqrt(8), 8` reports equal; `pi` against itself and the non-denestable `sqrt(2 + sqrt(2))` against itself stay `undecided`. | met |
+| 5 | `test_exact_surd.py` adds 11 tests, all passing, and `exact_surd.py` has no float literal or `float()` call. | met |
+
+All five checks hold, and the five D marks of §2 stand; the study now holds 27 tests. The folder's part that
+stays open is its pure-integer LLL recognizer `recognize_quad_surd` (a small
+quadratic surd recovered from a decimal within a tolerance), with its
+non-refinable approximate-input floor; no question reaches those yet, so they
+are a declared follow-up rather than a half-wired tool.
+
+### The four `study4_*` packing scripts, measured
+
+Phase 297 also ran the four `study4_*` scripts of `model_sketch/`, the folder
+the register below used to mark `named`. Three of them import
+`study4_square_packing_engine`, `study4_packing_application` and
+`study4_autonomous_relaxer`, which the item supplies only as Word files in
+`elf/Study 4_ Discrete-Tick Reachability & The Computable Wall/`. The round
+read those three Word files into `/tmp/study4_run`, outside the tree, and ran
+each script there; the supplied files stay byte as supplied. All four exit 0.
+What each one printed:
+
+| script | what it printed | verdict |
+|---|---|---|
+| `study4_exact_lp_engine.py` | `NASH_EXACT_VALUE=0`, `NASH_EXACT_PROBS=[1/6, 1/2, 1/3]`, `LP_PACKING_N5_ALPHA=1`, `LP_PACKING_N10_ALPHA=1`, `EXACT_LP_ENGINE_VERIFIED=True` | works: the exact two-phase simplex with Bland's rule solves the asymmetric zero-sum game exactly and drives the coupled packing step to `alpha = 1` on both grids |
+| `study4_rect_patch_chain.py` | the 27-square two-patch chain at `L = 5 + sqrt(2)` has `viol=0`; the bisection gives `L <= 6355063/1048576` (about 6.06066036) with `Phi == 0` | works: an exact `Q(sqrt(2))` construction with no overlap, and an exact rational upper bound from the bisection |
+| `study4_active_cluster_relaxer.py` | `viol=3 -> 2`, `phi` about 1.822803 -> 1.413574 | partial: the relaxer lowers the violation and does not clear it |
+| `study4_alpha_homotopy_packing.py` | `alpha` stops at `113/128`, `87/128` and `119/128` on the three grids | does not reach its claim: the homotopy never gets `alpha` to 1 |
+
+The two that work are the parts worth carrying. The exact simplex is a
+capability the tree did not hold: every linear problem the tree solved before
+this round was a comparison, a bound or the phase-one feasibility check of
+`info_inequality`, not an optimizing linear program over `Fraction`. It is now
+carried as `reasoning/exact_simplex.py` and `tool simplex`, with its own study
+[`EXACT_SIMPLEX_STUDY.md`](EXACT_SIMPLEX_STUDY.md) (8 of 8 marks: four declared
+programs certified by brute-force vertex enumeration, Beale's cycling program
+at 1, the zero-sum game at value 0, and the coupled packing step at alpha 1 on
+both grids with its final coordinates answered exactly; 21 tests). The patch chain adds nothing the tree lacks, because `exact_surd`
+already holds `Q(sqrt(2))` and the tree's placement code already builds these
+grids.
+
+The two that do not work are still useful. The homotopy's stall at `113/128`
+and `119/128` is the number the LP engine's own docstring says it closes, and
+this run reaches those two values independently, so the two scripts agree on
+where the homotopy stops. The relaxer's `3 -> 2` says its monotonic line
+search lowers the potential without clearing it.
+
+One weakness to name: the engine's `MR.sign()` is exact only when the value
+holds at most `sqrt(2)`. For more radicals it brackets and answers `-1` when
+the bracket straddles zero, so it can report a wrong sign. The tree does not
+copy that: `exact_surd` decides equality exactly and `exact_real` refuses by
+name when its budget cannot separate two values.
+
+## The folders, one at a time
+
+
+The register D23 asks for: one row per folder of the supplied item,
+what it holds, and its verdict. `named` means the study names the
+folder and does not read it; `unread` means the study does not name
+it at all. Neither is a reading, and the census counts both.
+
+
+| folder | what it holds | verdict |
+|---|---|---|
+| `Process-Based Exact Arithmetic/` | 15 files: 7 Python, 4 Lean | taken in §8 |
+| `atlas_of_exact-arithmetic_discoveries/` | 27 files: 11 text, 9 Python, 6 Lean | unread |
+| `elf/` | 137 files: 74 Word, 35 Python, 17 spreadsheets, 8 CSV | named |
+| `model_sketch/` | 10 files: 5 Python, 3 text, one Lean, one markdown | taken in §8 |
+| `pirg_lattice/` | 19 files: 11 Python, 4 JSON | named |
+| `sqloop/` | 117 files: 64 JSON, 36 Python, 5 C++ | named |
+| `square_packing/` | 4 files: 2 markdown, one Word, one HTML | no code |
+
+*Last altered 15 December 2026 (Phase 299: the exact simplex measured in §8 is carried as `reasoning/exact_simplex.py` and `tool simplex`, with its own study `EXACT_SIMPLEX_STUDY.md`; D23: the folder register -- every folder of the supplied item, with what it holds and its verdict; `Process-Based Exact Arithmetic/` and `model_sketch/` are taken in §8, the four `study4_*` packing scripts measured there).*

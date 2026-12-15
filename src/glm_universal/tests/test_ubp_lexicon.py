@@ -143,5 +143,25 @@ class TheFieldsTest(unittest.TestCase):
         self.assertIn("LAW_GRAVITY_RESONANCE_001", text)
 
 
+class TheMarksTest(unittest.TestCase):
+    """The four marks `tool ubp-lexicon` prints before the table."""
+
+    def test_the_declared_equality_count_is_the_one_that_misses(self) -> None:
+        got = {name: held for name, _statement, held in ubp.marks()}
+        self.assertEqual(got, {"U1": True, "U2": True, "U3": False, "U4": True})
+        self.assertEqual(ubp.marks_report()["missed"], ["U3"])
+
+    def test_the_declared_fold_is_the_count_the_study_gives(self) -> None:
+        self.assertEqual(ubp.DECLARED_FOLD, 1838)
+        self.assertEqual(len(ubp.fold()), ubp.DECLARED_FOLD)
+
+    def test_every_mark_carries_its_declared_statement(self) -> None:
+        declared = dict(ubp.MARKS)
+        self.assertEqual(list(declared), ["U1", "U2", "U3", "U4"])
+        for name, statement, held in ubp.marks():
+            self.assertEqual(statement, declared[name])
+            self.assertIsInstance(held, bool)
+
+
 if __name__ == "__main__":
     unittest.main()

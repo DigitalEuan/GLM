@@ -3,6 +3,25 @@ out (Phase 163).
 
 *Created 19 October 2026.* Last altered 19 October 2026 (Phase 166: ``pi`` summed by the machine; the kissing number's REM line cites ``GLM.LeechKissing``).
 
+*Last altered 13 December 2026 (Phase 232: the review of Phase 231 -- one
+site checks a root (``_sqrt_lines``), each real's enclosure is written once per
+program, and a program that asks two shells walks the Golay code once).*
+
+*Last altered 13 December 2026 (Phase 231: the machine encloses the golden
+ratio -- ``phi``, ``φ``, ``golden ratio`` -- from ``(1+sqrt(5))/2`` by the
+checked integer root of five, so a chain about it is computed and not carried).*
+
+*Last altered 13 December 2026 (Phase 230: the machine counts the second Leech
+shell too -- ``entry shell_counts 24`` -- from the same census, by a rule
+worked out from the lattice's definition and read back at every weight the
+code has; the weight-12 counter is written only into a program that reads it,
+so the kissing number's cost is unchanged).*
+
+*Last altered 12 December 2026 (Phase 229: the Golay census reads the parity
+block's weight once a row instead of once a set bit, and the dodecad counter
+nothing reads is gone; the census is unchanged and the program is cheaper --
+measured, not claimed).*
+
 Phase 160 (:mod:`glm_universal.reasoning.fold_machine`) left 44 steps of the
 stepwise planner's answered chains **carried** as data in the batch machine
 GLM-BAT: 31 tool answers (a convergent, a continued-fraction term, the nearest
@@ -25,7 +44,12 @@ that what the GLM answers is what its own machine computed
   ``T <- k T + 1`` (``eT_div``), and widens it by the proved error bound
   (``e_enclosure``).  ``sqrt(m)``: the program offers the integer square root
   of ``m M^2`` as a witness and the machine checks it by squaring
-  (``sqrt_enclosure``); a wrong witness stops the run.  ``pi``: since
+    (``sqrt_enclosure``); a wrong witness stops the run. ``phi``: since Phase
+  231 the machine encloses the golden ratio from ``(1+sqrt(5))/2``, the root
+  of five checked the same way (`phi` = `golden ratio`). An enclosure is
+  written **once per program** (Phase 232): a later step about the same real
+  reads the four variables rather than checking the same root again. ``pi``:
+  since
   Phase 166 the machine sums it too (``studies/PI_MACHINE_STUDY.md``):
   Machin's formula ``pi = 16 arctan(1/5) - 4 arctan(1/239)``
   (``GLM.PiMachine.machin``), each arctangent by Horner's rule on its series
@@ -53,7 +77,12 @@ that what the GLM answers is what its own machine computed
   Since Phase 164 the three shapes are proved from the lattice's definition
   (``GLM.LeechShells.minimal_shape``), and since Phase 165 both ways, with the
   count a theorem (``GLM.LeechKissing.leech_kissing_number``, cited in the
-  program's REM line since Phase 166).  The other shells (norm 6 and up) are
+  program's REM line since Phase 166).  Since Phase 230 the machine counts
+  the **second** shell too (``entry shell_counts 24``, the tool's norm 24:
+  16,773,120 vectors): the census is the same -- and it is walked once however
+  many shells a program asks (Phase 232) -- and the shapes rule is worked
+  out from the lattice's definition and read back at every weight the code
+  has (``studies/TOOL_MACHINE_STUDY.md`` §7.4).  The shells beyond it are
   counted by :mod:`glm_universal.reasoning.leech_shells` for the tool's own
   answer, but not by this machine: in a chain they stay carried.
 * **The rest.**  A conversion is the amount (read from the question) times the
@@ -63,8 +92,8 @@ that what the GLM answers is what its own machine computed
   the last true.
 
 What stays carried: a tool or real this module does not compute (any real
-other than ``pi``, ``e`` and ``sqrt(m)``, any other tool), and a step whose
-inputs the machine does not hold.
+other than ``pi``, ``e``, ``phi`` and ``sqrt(m)``, any other tool), and a step
+whose inputs the machine does not hold.
 
 Exactness
 ---------
@@ -208,13 +237,16 @@ def parse_word(text: str) -> Optional[int]:
 
 
 def enclosure_kind(expr: str) -> Optional[Tuple[str, int]]:
-    """``("pi", 0)``, ``("e", 0)`` or ``("sqrt", m)`` for a real this module
-    encloses, else ``None`` (a rational, a perfect square, anything else)."""
+    """``("pi", 0)``, ``("e", 0)``, ``("phi", 0)`` or ``("sqrt", m)`` for a
+    real this module encloses, else ``None`` (a rational, a perfect square,
+    anything else)."""
     x = expr.strip().lower().replace(" ", "")
     if x in ("pi", "π"):
         return "pi", 0
     if x == "e":
         return "e", 0
+    if x in ("phi", "φ", "goldenratio"):
+        return "phi", 0
     m = re.match(r"^(?:sqrt\((\d+)\)|sqrt(\d+))$", x)
     if m:
         n = int(m.group(1) or m.group(2))
@@ -243,7 +275,8 @@ def handles(step) -> bool:
             return True
         if kind == "llvq":
             return tuple(r[2:4]) == ("value", "kissing_number") or \
-                tuple(r[2:5]) == ("entry", "shell_counts", "16") or \
+                tuple(r[2:5]) in (("entry", "shell_counts", "16"),
+                                  ("entry", "shell_counts", "24")) or \
                 (len(r) > 5 and tuple(r[3:6]) == ("value", "kissing_number"))
         expr = args[1] if kind == "convergent" else args[0]
         return enclosure_kind(str(expr)) is not None
@@ -260,12 +293,53 @@ def _used(b) -> set:
     return b.tool_subs
 
 
+def _census_line(b) -> str:
+    """The line that makes the census current: the first shell a program asks
+    calls the subroutine, and a later shell reads the counters it left, so the
+    code is walked once however many shells the program asks (Phase 232)."""
+    if "GOLAY" in _used(b):
+        return "REM the census is walked above: its counters are read again"
+    _used(b).add("GOLAY")
+    return "CALL :GOLAY"
+
+
+def _sqrt_lines(b, m: int, why: str) -> None:
+    """Lines setting ``XLA/XLB <= sqrt(m) <= XUA/XUB`` from an offered integer
+    root, checked by squaring (``sqrt_enclosure``); ``why`` is the line that
+    says what is being enclosed.  The one place the machine checks a root
+    (Phase 232)."""
+    M = SQRT_SCALE
+    a = _root(m * M * M)
+    b.lines += [
+        f"REM {why}",
+        f"SET /A XW={a}", f"SET /A XC={m}*{M}*{M}",
+        "SET /A XQ=XW*XW",
+        "IF %XQ% GTR %XC% EXIT /B 2",
+        "SET /A XQ=(XW+1)*(XW+1)",
+        "IF %XQ% LEQ %XC% EXIT /B 2",
+        "SET /A XLA=XW", f"SET /A XLB={M}",
+        "SET /A XUA=XW+1", f"SET /A XUB={M}"]
+
+
+def _enclosed(b) -> set:
+    if not hasattr(b, "enclosed"):
+        b.enclosed = set()
+    return b.enclosed
+
+
 def _enclose(b, expr: str, k: int) -> None:
-    """Lines setting ``XLA/XLB <= x <= XUA/XUB``."""
+    """Lines setting ``XLA/XLB <= x <= XUA/XUB``.  Each enclosure is written
+    once per program: the raster steps read the four variables, and nothing
+    between two steps writes them, so a later step about the same real reuses
+    it rather than checking the same root again (Phase 232)."""
     got = enclosure_kind(expr)
     if got is None:
         raise Unsaid("a real the machine does not enclose")
     kind, m = got
+    done = _enclosed(b)
+    if (kind, m) in done:
+        return
+    done.add((kind, m))
     if kind == "pi":
         if not PI_SUMMED:
             b.lines += [
@@ -275,6 +349,14 @@ def _enclose(b, expr: str, k: int) -> None:
                 f"SET /A XUA={PI_HIGH[0]}", f"SET /A XUB={PI_HIGH[1]}"]
             return
         b.lines += pi_lines(k)
+        return
+    if kind == "phi":
+        _sqrt_lines(b, 5, "phi = (1+sqrt(5))/2: the offered root of five is "
+                          "checked by squaring "
+                          "(GLM.ToolMachine.sqrt_enclosure), then the "
+                          "enclosure is halved above one")
+        b.lines += ["SET /A XLA=XLA+XLB", "SET /A XLB=2*XLB",
+                    "SET /A XUA=XUA+XUB", "SET /A XUB=2*XUB"]
         return
     if kind == "e":
         n = E_TERMS
@@ -291,18 +373,8 @@ def _enclose(b, expr: str, k: int) -> None:
             f"SET /A XLA=ET*{n * n}-{n + 1}", f"SET /A XLB=ED*{n * n}",
             f"SET /A XUA=ET*{n * n}+{n + 1}", f"SET /A XUB=ED*{n * n}"]
         return
-    M = SQRT_SCALE
-    a = _root(m * M * M)
-    b.lines += [
-        f"REM sqrt({m}): the offered root is checked by squaring "
-        "(GLM.ToolMachine.sqrt_enclosure)",
-        f"SET /A XW={a}", f"SET /A XC={m}*{M}*{M}",
-        "SET /A XQ=XW*XW",
-        "IF %XQ% GTR %XC% EXIT /B 2",
-        "SET /A XQ=(XW+1)*(XW+1)",
-        "IF %XQ% LEQ %XC% EXIT /B 2",
-        "SET /A XLA=XW", f"SET /A XLB={M}",
-        "SET /A XUA=XW+1", f"SET /A XUB={M}"]
+    _sqrt_lines(b, m, f"sqrt({m}): the offered root is checked by squaring "
+                      "(GLM.ToolMachine.sqrt_enclosure)")
 
 
 def _horner(m: int, n: int) -> Tuple[int, int]:
@@ -499,23 +571,40 @@ def subroutines(b) -> List[str]:
     if "GATES" in used:
         out.extend(_GATES)
     if "GOLAY" in used:
-        out.extend(golay_census_lines())
+        out.extend(golay_census_lines(twelve="GOLAY12" in used))
     return out
 
 
-def golay_census_lines() -> Tuple[str, ...]:
+#: The parity block's weight, summed from the twelve bits once per row: one
+#: step where the incremental form took one per set bit (Phase 229).
+_PARITY_SUM: str = "SET /A YWP=" + "+".join(f"YP{j}" for j in range(12))
+
+
+def golay_census_lines(twelve: bool = False) -> Tuple[str, ...]:
     """The Golay census: the machine walks the 4,096 messages in Gray-code
     order, so each codeword is the last one with one generator row added
     (``GLM.LeechMachine.gray_step``), keeps the codeword's weight as it
-    flips bits, and counts the codewords (YNALL), the octads (YN8) and the
-    dodecads (YN12).  The rows are the code's own parity block ``B``
-    (``substrate.mog.GolayCode.B``, the ``Brows`` of ``Golay/Code.lean``):
-    the code's definition, written into the program as lines that flip
-    bits, not a table of answers."""
+    flips bits, and counts the codewords (YNALL) and the octads (YN8).  The
+    rows are the code's own parity block ``B`` (``substrate.mog.GolayCode.B``,
+    the ``Brows`` of ``Golay/Code.lean``): the code's definition, written into
+    the program as lines that flip bits, not a table of answers.
+
+    The weight is read once a row has been flipped (:data:`_PARITY_SUM`, one
+    line) rather than kept as each bit goes (`YWP <- YWP + 1 - 2 * YP{j}`, one
+    line per set bit), and the dodecad counter -- which nothing reads -- is
+    gone.  Both are cost, not result: the census is unchanged, and the same
+    program is 7 lines shorter per step and measured cheaper (Phase 229).
+
+    ``twelve`` adds the dodecad counter (YN12), which the second shell's rule
+    reads and the kissing number's does not (Phase 230): the two lines are
+    written only into a program that reads the count, so the census the
+    kissing number pays for is the one Phase 229 measured."""
     from ..substrate.mog import GolayCode
     B = GolayCode.B
-    lines: List[str] = [":GOLAY", "SET /A YN8=0", "SET /A YN12=0",
-                        "SET /A YNALL=1", "SET /A YWM=0", "SET /A YWP=0"]
+    lines: List[str] = [":GOLAY", "SET /A YN8=0", "SET /A YNALL=1",
+                        "SET /A YWM=0"]
+    if twelve:
+        lines.append("SET /A YN12=0")
     lines += [f"SET /A YM{r}=0" for r in range(12)]
     lines += [f"SET /A YP{j}=0" for j in range(12)]
     lines += ["SET /A YI=1", ":GOLAYLOOP",
@@ -532,12 +621,14 @@ def golay_census_lines() -> Tuple[str, ...]:
                   f"SET /A YM{r}=1-YM{r}"]
         for j in range(12):
             if B[r][j]:
-                lines += [f"SET /A YWP=YWP+1-2*YP{j}", f"SET /A YP{j}=1-YP{j}"]
+                lines.append(f"SET /A YP{j}=1-YP{j}")
+        lines.append(_PARITY_SUM)
         lines.append("GOTO GOLAYCOUNT")
     lines += [":GOLAYCOUNT", "SET /A YW=YWM+YWP",
-              "IF %YW% EQU 8 SET /A YN8=YN8+1",
-              "IF %YW% EQU 12 SET /A YN12=YN12+1",
-              "SET /A YNALL=YNALL+1", "SET /A YI=YI+1", "GOTO GOLAYLOOP"]
+              "IF %YW% EQU 8 SET /A YN8=YN8+1"]
+    if twelve:
+        lines.append("IF %YW% EQU 12 SET /A YN12=YN12+1")
+    lines += ["SET /A YNALL=YNALL+1", "SET /A YI=YI+1", "GOTO GOLAYLOOP"]
     return tuple(lines)
 
 
@@ -655,6 +746,22 @@ def _figure(b, kind: str, args, sel: Sequence[str], k: int) -> str:
             raise Unsaid("best selector")
         return t
     if kind == "llvq":
+        if tuple(sel) == ("entry", "shell_counts", "24"):
+            b.lines += [
+                "REM the second shell: the Golay code counted from its "
+                "generator rows, then the lattice's next shell by parity -- "
+                "even parity 4096 on an octad and 2048 on a dodecad, odd "
+                "parity 24 + 2024 = 2048 on every codeword; the rule is "
+                "worked out from the definition "
+                "(studies/TOOL_MACHINE_STUDY.md 7.4)",
+                _census_line(b),
+                "IF %YNALL% NEQ 4096 EXIT /B 2",
+                "IF %YN8% NEQ 759 EXIT /B 2",
+                "IF %YN12% NEQ 2576 EXIT /B 2",
+                f"SET /A {t}N=4096*YN8+2048*YN12+2048*YNALL",
+                f"SET /A {t}D=1"]
+            _used(b).add("GOLAY12")
+            return t
         if not (tuple(sel) == ("value", "kissing_number")
                 or tuple(sel) == ("entry", "shell_counts", "16")):
             raise Unsaid("a Leech shell the machine does not count")
@@ -667,11 +774,10 @@ def _figure(b, kind: str, args, sel: Sequence[str], k: int) -> str:
             "patterns on each octad, 4 sign pairs on each pair of "
             "coordinates, and 24 positions for the odd shape on each "
             "codeword",
-            "CALL :GOLAY",
+            _census_line(b),
             "IF %YNALL% NEQ 4096 EXIT /B 2",
             f"SET /A {t}N=128*YN8+4*(24*23/2)+24*YNALL",
             f"SET /A {t}D=1"]
-        _used(b).add("GOLAY")
         return t
     if kind == "gates":
         if how != "value" or len(sel) != 2 or sel[1] != "moves":
