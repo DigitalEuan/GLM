@@ -1,5 +1,5 @@
 {
- "input_digest": "dff462d1c182afbed0a70fb4b0b193ffcd8bcc4474cdc8dc6e9662652af965b6",
+ "input_digest": "fbcd4c85657bcce9c5711f678753b5a4a7fb7960a78f931cd2689bdec3c94f1c",
  "name": "lean_citation_graph",
  "payload": {
   "GLM.Address.Conflates": [
@@ -5537,6 +5537,51 @@
   "GLM.DeepHoleLadder.witnessRefs": [
    "GLM.DeepHoleLadder.Witness"
   ],
+  "GLM.Derivation.facet_normSq_eq_zero_iff": [
+   "GLM.Facets.Carrier",
+   "GLM.Facets.inner",
+   "GLM.normSq"
+  ],
+  "GLM.Derivation.facet_normSq_nonneg": [
+   "GLM.Facets.Carrier",
+   "GLM.Facets.inner",
+   "GLM.normSq"
+  ],
+  "GLM.Derivation.facet_part_nonneg": [
+   "GLM.Facets.Carrier",
+   "GLM.Facets.Facet",
+   "GLM.Facets.inner",
+   "GLM.Facets.proj",
+   "GLM.normSq"
+  ],
+  "GLM.Derivation.facet_separates_of_ne": [
+   "GLM.Facets.Carrier",
+   "GLM.Facets.Facet",
+   "GLM.Facets.proj",
+   "GLM.normSq"
+  ],
+  "GLM.Derivation.facet_sum_eq_normSq_sub": [
+   "GLM.Facets.Carrier",
+   "GLM.Facets.Facet",
+   "GLM.Facets.proj",
+   "GLM.Facets.pythagoras_pair",
+   "GLM.normSq"
+  ],
+  "GLM.Derivation.facet_sum_zero_iff": [
+   "GLM.Facets.Carrier",
+   "GLM.Facets.Facet",
+   "GLM.Facets.proj",
+   "GLM.normSq"
+  ],
+  "GLM.Derivation.no_layer_separates_of_eq": [
+   "GLM.Facets.Carrier",
+   "GLM.Info.Layer",
+   "GLM.Info.Layer.indist_refl"
+  ],
+  "GLM.Derivation.sqDist": [],
+  "GLM.Derivation.sqDist_comm": [],
+  "GLM.Derivation.sqDist_eq_zero_iff": [],
+  "GLM.Derivation.sqDist_nonneg": [],
   "GLM.Derivations.Fml": [],
   "GLM.Derivations.Fml.eval": [
    "GLM.Derivations.Fml"

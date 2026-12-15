@@ -1,6 +1,6 @@
 # The aim documents read claim by claim
 
-*Created 14 December 2026. Last altered 14 December 2026.*
+*Created 14 December 2026. Last altered 15 December 2026.*
 
 A reading of every claim in the three documents placed at the repository root on
 14 December 2026 — [AIM.md](../AIM.md), [BUILD_ORDER.md](../BUILD_ORDER.md) and
@@ -55,7 +55,7 @@ a reading, not a study with a tier-0 claim: it generates no figure of its own.
 | 28 | `check_repository.sh` is the repository's own green check | unchecked | there is no such file here; `scripts/rebuild_lean.sh` exists. What a green check means in this tree is still the owner's `signoff`, which is held |
 | 29 | evaluation sets will live in `evaluation/heldout/` and `evaluation/adversarial/` | unchecked | a proposal: neither exists yet |
 | 30 | external ground truth will live in `knowledge/external_truth/` | unchecked | a proposal: it does not exist |
-| 31 | Lean certificates will live in `src/lean/RequestProject/GLM/Derivation/` | unchecked | a proposal: the directory does not exist, and Lean does not build in this workspace |
+| 31 | Lean certificates will live in `src/lean/RequestProject/GLM/Derivation/` | unchecked | Phase 294 wrote `Geometry.lean` and `LayerEscalation.lean` there (10 theorems, audited, `lean_check` static OK), but Lean does not build in this workspace, so no certificate is verified and the build stays the owner's |
 | 32 | `stepwise` runs only when the primary planner refuses | unchecked | not traced this round: the router's order was not read far enough to say |
 | 33 | vocabulary expansion was already proved not to help | unchecked | no such measurement was read this round |
 | 34 | directive D23 is free to use | corrected | this tree's **D23** is the folder-by-folder reading; the aim's directive is **D24**. The three documents now cite D24 |

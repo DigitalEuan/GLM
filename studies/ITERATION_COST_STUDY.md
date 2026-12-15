@@ -17,6 +17,8 @@ the round's own test files: 287 units, 431 Lean files).*
 
 *Last altered 7 December 2026 (the §5e repair: the answering path requires the session it measures against instead of building one, so `field_surface.py`, `probe_oracle.py` and `coordinate_order.py` carry 1, 1 and 12 Lean files where they carried all 429; §5a re-measured -- median 229, worst 238, 229 units taking the whole development -- and `RECORDED_MEDIAN_EXCESS` re-recorded at 101; §5l closed with the mechanism).*
 
+*Last altered 15 December 2026 (Phase 294: the test-file and Lean-file markers follow the two new test files and two Derivation certificates, 341 test files and 435 Lean files).*
+
 *Last altered 15 December 2026 (Phase 293: the test-file marker follows the new test file, 339).*
 
 *Last altered 7 December 2026 (§5a table re-measured: 272 units, 424 Lean file names, a median of 236 and 236 units taking the whole development; §5l extended; `RECORDED_MEDIAN_EXCESS` re-recorded at 108).*
@@ -135,7 +137,7 @@ works for tables and not for a sentence, and the sentences were where the drift
 lived. The block mechanism is now available at the size of a phrase:
 
 ```markdown
-the suite is <!--figure:test-files-->339 test files<!--/figure--> today
+the suite is <!--figure:test-files-->341 test files<!--/figure--> today
 ```
 
 The markers are HTML comments, so a reader sees only the number. `--refresh`

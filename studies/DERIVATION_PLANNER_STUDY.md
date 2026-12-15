@@ -15,7 +15,7 @@
 **Code:** [`derivation_planner.py`](../src/glm_universal/reasoning/derivation_planner.py), reached as `tool plan`
 **Answer key:** `reasoning/derivation_tasks.py` (declared 9 December 2026, not touched)
 **Supplied item:** `source_material/ToDo/GLM_IMPROVEMENT_ROADMAP.md` (byte as supplied)
-**Created 10 December 2026.** **Last altered 11 December 2026** (a derivation the caller declares, §7; and the reading of `GENERALIZATION_LAYER_STUDY.md` §8's control, which asks the same thirty questions with this planner left out).
+**Created 10 December 2026.** **Last altered 11 December 2026** (a derivation the caller declares, §7; and the reading of `GENERALIZATION_LAYER_STUDY.md` §8's control, which asks the same thirty questions with this planner left out). *Last altered 15 December 2026 (Phase 294: an answered squared-distance plan carries its Lean certificate record from `reasoning.derivation_certificates` on `"certificate"`, binding the law to `RequestProject.GLM.Derivation.Geometry`'s `sqDist_nonneg`, `sqDist_comm` and `sqDist_eq_zero_iff`; the Lean build stays the owner's step).*
 
 ---
 

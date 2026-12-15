@@ -7,7 +7,7 @@
 
 **Verdict.** Everything is exact `int` / `fractions.Fraction` / `F_2`; nothing here imports `random`.
 
-**Deciding figure.** <!--figure:reasoning-modules-->311<!--/figure--> modules, one frozen data file, and a runnable audit.
+**Deciding figure.** <!--figure:reasoning-modules-->313<!--/figure--> modules, one frozen data file, and a runnable audit.
 
 **Recomputed by.** `glm_universal.reasoning.reasoning_report`
 
@@ -39,6 +39,8 @@
 
 *Last altered 31 October 2026 (repository check: run commands rewritten to start from the repository root, `PYTHONPATH=src` and `src/GLM.py`; the module count, which had stood at 184 since an earlier round, brought to the tree's 239.)*
 
+*Last altered 15 December 2026 (Phase 294): `derivation_certificates.py` added and counted here -- the register binding the squared-distance law and the layer-escalation instrument to their Lean certificate files and theorems under `RequestProject/GLM/Derivation/` -- and `dynamics_templates.py` added and counted here -- the reusable exact dynamics templates that `dynamics_read.py` now reads through -- and the count is 313.*
+
 *Last altered 15 December 2026 (Phase 293): `layer_escalation.py` added and counted here -- the layer-escalation instrument, on the answering path as `tool layer escalation`, naming the first separating layer or proving none at any resolution with the six facet parts summing to the whole exactly -- and the count is 311.*
 
 *Last altered 15 December 2026 (Phase 292): `bit_cost.py` added and counted here -- the wobble item's I3 instrument, on the answering path as `tool bit cost` -- and the count is 310.*
@@ -48,7 +50,7 @@
 **Parent:** [`../README.md`](../README.md) · **Repository root:**
 [`../../README.md`](../../../README.md)
 
-**Status: implemented (GLM-3+ Step 3, extended since).** **311 modules**, one
+**Status: implemented (GLM-3+ Step 3, extended since).** **313 modules**, one
 frozen data file,
 and a runnable audit. Everything is exact `int` / `fractions.Fraction` /
 `F_2`; nothing here imports `random`; nothing here imports a third-party

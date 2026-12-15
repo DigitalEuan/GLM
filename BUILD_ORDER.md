@@ -6,8 +6,18 @@ Read [`AIM.md`](AIM.md) first (the why); this is the what-and-where. Each item n
 Items are ordered by **leverage on the aim**, not by size: a cheap derivation that composes
 existing facts outranks a large new register. Companion to directive D24.*
 
-**Created 14 December 2026. Last altered 15 December 2026** (Phase 293:
-item #4 gains the information-inequality law and the layer-escalation
+**Created 14 December 2026. Last altered 15 December 2026** (Phase 294:
+item #4 gains its last two build steps -- Lean-checked derivation
+certificates in `src/lean/RequestProject/GLM/Derivation/` for the squared
+distance law and the layer-escalation instrument (2 files, 10 theorems,
+`lean_check` static OK, audited in `AxiomAuditAll.lean`; the Lean build is
+owner-deferred), and `reasoning/dynamics_templates` turns the exact-arithmetic
+dynamics cases into five reusable templates (four deciding, the Hénon one
+record-only with a fate refusal), with `dynamics_read` reading through them;
+the declared 10-case benchmark reads 10 of 10 exact, 0 wrong (bar 9), and the
+touched files pass. `derived` stays 8 of 12 and reach is unchanged, so this is
+a cleanup round. Before that, Phase 293:
+item #4 gained the information-inequality law and the layer-escalation
 instrument -- the `prove information inequality` program of
 `runtime/derivation_two_frames` reads through
 `reasoning.derivation_planner.ask_information_inequality` (all 16 declared
@@ -287,6 +297,36 @@ derives. Extend the exact-arithmetic `dynamics` cases into reusable templates.
 
 **Gate.** Each new derivation class passes its own pre-registered benchmark (≥90% exact,
 0 confident-wrong); each Lean-backed derive builds clean, 0 `sorry`.
+
+**Where it stands (15 December 2026, Phase 294).** The last two build steps are
+taken. The **Lean-checked derivation certificates** for substrate-touching
+derives live under `src/lean/RequestProject/GLM/Derivation/`:
+`Geometry.lean` proves `sqDist_nonneg`, `sqDist_comm` and
+`sqDist_eq_zero_iff` for the squared-distance law, and
+`LayerEscalation.lean` proves `facet_part_nonneg`, `facet_normSq_nonneg`,
+`facet_normSq_eq_zero_iff`, `facet_sum_eq_normSq_sub`,
+`facet_sum_zero_iff`, `facet_separates_of_ne` and
+`no_layer_separates_of_eq` for the layer-escalation instrument; both files are
+in `AxiomAuditAll.lean`, `lean_check` reads the 436-file tree OK with no
+`sorry` or `axiom`, and `reasoning.derivation_certificates` ties each derive to
+its certificate (the geometry plan carries it on `"certificate"`, the
+separation result carries it too). The Lean build is the owner's step and is
+**not** claimed: the report's `built` is always false and the certificates are
+static-checked only. The **reusable exact dynamics templates** are
+`reasoning/dynamics_templates`: `gd`, `logistic`, `diff` and `repl` decide
+exactly from a question's own parameters, `henon` instantiates its record and
+refuses a fate with the study's reason, and `dynamics_read` delegates its four
+decisions to them (one definition, D21). The benchmark declared before
+measurement (D13) reads **10 of 10 cases exact, 0 wrong** (bar 9), the query
+kind and the templates agree, a missing parameter and an unknown domain are
+refused by name, a perturbation moves the verdict, and no float sits on the
+path. The new tests (`test_derivation_certificates.py` 9,
+`test_dynamics_templates.py` 13) pass; the touched files read **236 passed,
+1 skipped, 134 subtests passed**; `test_figures.py` reads 28 passed, 2
+skipped, 2803 subtests passed. `derived` stays
+8 of 12 (66.66%) and reach is unchanged on the declared 27-question probe, so
+by the metric this is a **cleanup round**. No held check ran; generated
+document blocks were not refreshed because `corpus --refresh` is held.
 
 **Where it stands (15 December 2026, Phase 293).** Two build steps are taken.
 The `prove information inequality: GIVENS |- CLAIM` program of
@@ -765,6 +805,12 @@ classify-a-claim report is queryable.
    templates) -- with the row's earlier history kept after `Earlier:`, and
    `last_altered` reads 15 December 2026; `tools brief --check` passes
    (16 rows, 5 waiting, 249 manifests).
+7. **Finish item #4's last build steps: Lean-checked derivation certificates
+   and reusable exact dynamics templates.** **Done, Phase 294:** the two Lean
+   certificate files are in `src/lean/RequestProject/GLM/Derivation/` and
+   audited (10 theorems, static check OK; owner build deferred), and
+   `reasoning/dynamics_templates` declares five templates with the query kind
+   reading through them (10 of 10 declared cases exact, 0 wrong, bar 9).
 
 **Left out for the time being:** `ubp_system_kb` is not a task in this list
 until the owner says so.

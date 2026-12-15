@@ -21,6 +21,11 @@ the layer walk and the facet split are the existing definitions (D21).
 
 *Created 15 December 2026 (Phase 293; ``BUILD_ORDER.md`` #4 -- the
 layer-escalation instrument).*
+
+*Last altered 15 December 2026 (Phase 294, ``BUILD_ORDER.md`` #4: the
+separation result names its Lean certificate from
+:mod:`reasoning.derivation_certificates`, and the proof cites the new
+theorems of ``RequestProject.GLM.Derivation.LayerEscalation``).*
 """
 
 from __future__ import annotations
@@ -32,6 +37,7 @@ from typing import Dict, List, Optional, Sequence, Tuple
 from ..data_objects import physics as do_physics
 from . import dimension_layers, facets, metric
 from . import tasks as _tasks
+from .derivation_certificates import certificate_for as _certificate_for
 
 __all__ = [
     "LAYER_NAMES",
@@ -132,12 +138,14 @@ def separation(left: Sequence, right: Sequence) -> Dict[str, object]:
             "all five layers measure 0 and distance2 = 0, so the carriers "
             "are equal; every layer's view is a function of the carrier, so "
             "no layer at any resolution separates them "
-            "(GLM.Escalation.indist_of_carrier_eq)")
+            "(GLM.Derivation.LayerEscalation.no_layer_separates_of_eq; "
+            "GLM.Escalation.indist_of_carrier_eq)")
     else:
         proof = (
             f"every layer below {first} measures 0 and {first} measures "
             f"{first_measure}, so {first} is the first layer that separates "
-            "the claim")
+            "the claim "
+            "(GLM.Derivation.LayerEscalation.facet_separates_of_ne)")
     parts = facets.facet_distance_breakdown(a, b)
     facet_sum = sum(parts.values(), Fraction(0))
     if facet_sum != whole:                   # pragma: no cover - facet gap
@@ -145,6 +153,7 @@ def separation(left: Sequence, right: Sequence) -> Dict[str, object]:
             "layer_escalation: the facet parts sum to "
             f"{facet_sum}, not the whole {whole} (GLM.Facets.pythagoras)")
     carrying = [name for name, value in parts.items() if value != 0]
+    cert = _certificate_for("layer escalation")
     return {
         "views": views,
         "layer_measures": {name: value for name, value in
@@ -158,6 +167,7 @@ def separation(left: Sequence, right: Sequence) -> Dict[str, object]:
         "facet_sum": facet_sum,
         "whole": whole,
         "pythagoras_holds": facet_sum == whole,
+        "certificate": cert.as_dict() if cert is not None else None,
     }
 
 

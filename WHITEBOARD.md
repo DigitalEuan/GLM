@@ -1,5 +1,56 @@
 # Whiteboard — the round in progress
 
+## No round in flight — Lean derivation certificates and reusable exact dynamics templates (15 December 2026, Phase 294) — **a cleanup round**
+
+**The line.** Finish `BUILD_ORDER.md` #4's last two build steps: Lean-checked
+derivation certificates for the substrate-touching derives, and reusable exact
+dynamics templates from the exact-arithmetic cases, with every benchmark
+declared before measuring.
+
+**What was built.** `src/lean/RequestProject/GLM/Derivation/Geometry.lean`
+proves `sqDist_nonneg`, `sqDist_comm` and `sqDist_eq_zero_iff` for the
+squared-distance law; `Derivation/LayerEscalation.lean` proves
+`facet_part_nonneg`, `facet_normSq_nonneg`, `facet_normSq_eq_zero_iff`,
+`facet_sum_eq_normSq_sub`, `facet_sum_zero_iff`, `facet_separates_of_ne` and
+`no_layer_separates_of_eq` for the layer-escalation instrument. Both are
+imported by `AxiomAuditAll.lean` (`lean_check --write-audit`),
+`reasoning.derivation_certificates` registers each derive to its file and
+theorems, `derivation_planner` puts the geometry certificate on `"certificate"`
+and `layer_escalation.separation` puts the layer certificate on its result.
+`reasoning/dynamics_templates` is the single definition of the exact dynamics
+decisions (D21): `gd`, `logistic`, `diff` and `repl` decide from a question's
+own parameters, `henon` instantiates its record and refuses a fate with the
+study's reason, and `dynamics_read` keeps only the four-domain boundary and
+its report while reading every decision through the templates.
+
+**Seen.** The Lean files pass `python3 -m glm_universal.lean_check`: 436
+files (181 `module` files), 9,832 declarations, no errors; the certificate
+report reads 2 of 2 certificates exact, 10 of 10 declared theorems present,
+0 missing, none unproved, both audited, `built` false (the Lean build is the
+owner's step and was not run). The declared dynamics benchmark reads **10 of
+10 cases exact, 0 wrong** (bar 9); the query kind and the templates agree, a
+missing parameter and an unknown domain are refused by name, the Hénon fate
+is refused, a perturbation moves the verdict, and no float sits on the path.
+`test_derivation_certificates.py` (9 tests) and `test_dynamics_templates.py`
+(13 tests) pass; the touched files (`test_exact_arithmetic.py`,
+`test_layer_escalation.py`, `test_derivation_planner.py`,
+`test_connected_machine.py`, `test_idle_parts.py`, `test_exactness.py`) read
+**236 passed, 1 skipped, 134 subtests passed**; `test_figures.py` reads 28
+passed, 2 skipped, 2803 subtests passed and `test_study_manifest.py` 22 passed,
+18 subtests passed. `tools brief` reads `derived` 8 of 12
+(66.66%) and reach is unchanged on the declared 27-question probe, so by the
+metric this is a **cleanup round**. No held check ran: `corpus
+--check/--refresh/--write/--remeasure`, the cache census, the pinned takes
+(`tools friction-four`, `tools contact-basin`) and the sign-off gates were not
+run; generated document blocks were not refreshed because `corpus --refresh`
+is held.
+
+**Next.** `BUILD_ORDER.md` #4's build steps are done. `ubp_system_kb` stays
+left out until the owner says so; the Lean build waits on the owner's
+`scripts/rebuild_lean.sh`.
+
+---
+
 ## No round in flight — information-inequality law and layer-escalation instrument (15 December 2026, Phase 293) — **a cleanup round**
 
 **The line.** Continue `BUILD_ORDER.md` #4: move the remaining

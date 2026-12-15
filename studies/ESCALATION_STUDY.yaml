@@ -14,10 +14,14 @@ evidence: []
 faculty: unknown
 file_refs:
   code:
+  - lean_check.py
   - reasoning/escalation.py
   - reasoning/information_loss.py
   - reasoning/layer_escalation.py
   lean:
+  - AxiomAuditAll
+  - Derivation/Geometry
+  - Derivation/LayerEscalation
   - Escalation
   - Facets
   - LayerChain
@@ -80,6 +84,8 @@ sections:
   heading: 10. What this leaves open
 - anchor: 11-the-layer-escalation-instrument-15-december-2026-phase-293
   heading: 11. The layer-escalation instrument (15 December 2026, Phase 293)
+- anchor: 12-the-lean-certificate-15-december-2026-phase-294
+  heading: 12. The Lean certificate (15 December 2026, Phase 294)
 status: closed
 successors: []
 superseded_by: ''

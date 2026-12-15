@@ -22,6 +22,11 @@ No float is built anywhere: premises are read as :class:`fractions.Fraction`,
 the arithmetic is Fraction arithmetic, and the answer is rendered by
 :func:`exact_forms.decimal` or as a fraction (D7, D21).
 
+*Last altered 15 December 2026 (Phase 294, `BUILD_ORDER.md` #4: an
+answered squared-distance plan carries its Lean certificate record from
+:mod:`reasoning.derivation_certificates` on `"certificate"`, so the geometry
+law and its `Derivation/Geometry.lean` statement stay bound to one name).*
+
 *Last altered 15 December 2026 (Phase 293, `BUILD_ORDER.md` #4: the
 ``prove information inequality: GIVENS |- CLAIM`` program of
 ``runtime/derivation_two_frames`` is a law here too --
@@ -122,6 +127,7 @@ from typing import Dict, List, Optional, Sequence, Tuple
 from . import maxent as ME
 from . import fft_derivation as FD
 from . import info_inequality as II
+from .derivation_certificates import certificate_for as _certificate_for
 from . import spectral as SP
 from .coding_theory import (CodingError, canonical_prefix_code, decide_words,
                             hamming_rate_distortion, kraft_sum, parse_code,
@@ -822,7 +828,11 @@ def plan_task(task: Task) -> Dict[str, object]:
         return _refusal("law", "refused: no plan this planner holds reaches the "
                         "answer", LAWS[asked].says, plan)
     text, value = computed
-    return _answer(text, value, plan, asked)
+    result = _answer(text, value, plan, asked)
+    cert = _certificate_for(asked)
+    if cert is not None:
+        result["certificate"] = cert.as_dict()
+    return result
 
 
 def _kinds_of(premises: Sequence[Tuple[str, str, str, str]]) -> List[str]:

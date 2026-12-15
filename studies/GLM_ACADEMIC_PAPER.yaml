@@ -9,7 +9,7 @@
 controls: []
 deciding_figure: A working paper over the whole system — the substrate studies of the supplied archive
   and the machine built on them, <!--figure:registers-->8 registers<!--/figure--> reached through <!--figure:query-kinds-->32
-  query kinds<!--/figure--> and checked by <!--figure:lean-files-->433 Lean files<!--/figure--> — kept
+  query kinds<!--/figure--> and checked by <!--figure:lean-files-->435 Lean files<!--/figure--> — kept
   beside the studies it draws on.
 directives:
 - D3

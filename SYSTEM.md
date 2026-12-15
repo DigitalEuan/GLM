@@ -12,6 +12,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 15 December 2026 (Phase 294: the Lean-file, test-file and test-file-count markers follow the two Lean derivation certificates and two new test files).*
+
 *Last altered 15 December 2026 (Phase 293: the test-file marker follows the new test file, 339).*
 
 *Last altered 13 December 2026 (Phase 245: the intake's `glm_gain` field is written for the five records that lacked it, each from its own study, so the check stands at 64 records, 0 errors and 21 notes and no record carries the note).*
@@ -181,7 +183,7 @@ runs locally, and their logs in `scripts/logs/` are read by the next round.
 | end-to-end CLI evaluation | `python3 -m glm_universal.evaluation --jobs 8` | **<!--figure:evaluation-case-count-->245<!--/figure--> / <!--figure:evaluation-case-count-->245<!--/figure-->** — 149 answered, 28 refused as expected (all `boundary`, no `gap`), 0 unexpected refusals, 0 confidently wrong, 0 errored |
 | benchmark suites | `python3 -m glm_universal.benchmarks` | **2,389 / 2,390** across 5 suites, every suite above its baseline |
 | capability probes | `python3 -m glm_universal.capabilities` | 33 probes — 20 hold, 13 break, 0 errored, 0 surprises |
-| Lean development | `lake build` (repository root) | <!--figure:lean-files-->433 Lean files<!--/figure-->, **0 `sorry`** |
+| Lean development | `lake build` (repository root) | <!--figure:lean-files-->435 Lean files<!--/figure-->, **0 `sorry`** |
 | figures | `python3 -m glm_universal.figures --write` | regenerates `FIGURES.md`; every documented count |
 | corpus | `python3 -m glm_universal.corpus --check` | the tier contract, the archive partition, the coverage claim of `ENTRY.md`, every generated block and every derived cache — **current**, no drift |
 | layout | `python3 -m glm_universal.tools layout` | the five faces of the tree, every top-level entry placed in one, and the two moves the map declares — **0 of 2 landed**: they wait on the held `corpus --write` that re-addresses the documents |
@@ -1850,7 +1852,7 @@ units reach `PROJECT_DIRECTIVES.md` (120 before Phase 78; see
 [`studies/ITERATION_COST_STUDY.md`](studies/ITERATION_COST_STUDY.md) §5g).
 
 The seven instruments in the ledger beside the
-<!--figure:test-files-->339 test files<!--/figure--> are `lean-build`,
+<!--figure:test-files-->341 test files<!--/figure--> are `lean-build`,
 `lean-sorry-free`, `capabilities`, `benchmarks`, `evaluation`, `replay` and
 `figures`. `replay` (Phase 174) is the evaluation's replay gate of Phase 171,
 column 3 run for every case expected answered, so the close runs it when what

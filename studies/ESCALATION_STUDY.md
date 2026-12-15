@@ -288,3 +288,26 @@ layers, and `energy` against `torque`, with the bar at least 9 of 10 exact and
 `checks_hold` true, and `never_above_rational` true; `tests/test_layer_escalation.py`
 holds the 13 tests (declared cases, proof, facet attribution, refusals, exactness
 and the tool's English opening).
+
+## 12. The Lean certificate (15 December 2026, Phase 294)
+
+`BUILD_ORDER.md` #4's Lean-checked derivation certificates are written for
+the two substrate-touching derives. The layer-escalation instrument's
+certificate is `src/lean/RequestProject/GLM/Derivation/LayerEscalation.lean`
+(namespace `GLM.Derivation`): it proves every facet part non-negative
+(`facet_part_nonneg`), the squared norm non-negative and zero only at the
+zero carrier (`facet_normSq_nonneg`, `facet_normSq_eq_zero_iff`), the six
+facet parts sum to the whole by `GLM.Facets.pythagoras_pair`
+(`facet_sum_eq_normSq_sub`), that sum vanishes exactly for equal carriers
+(`facet_sum_zero_iff`), different carriers have a non-zero facet part
+(`facet_separates_of_ne`), and equal carriers are indistinguishable at every
+layer (`no_layer_separates_of_eq`). The instrument's proof text and result
+name this certificate from `reasoning.derivation_certificates`, and the
+geometry law's certificate is `Derivation/Geometry.lean` with
+`sqDist_nonneg`, `sqDist_comm` and `sqDist_eq_zero_iff`.
+
+The two files are imported by `AxiomAuditAll.lean` and pass
+`python3 -m glm_universal.lean_check` (436 files, no errors, no `sorry` or
+`axiom`). The Lean build was **not** run: it is the owner's
+`scripts/rebuild_lean.sh`, so no certificate is claimed verified here; the
+register's `built` is always false.

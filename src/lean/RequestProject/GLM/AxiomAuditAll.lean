@@ -59,6 +59,8 @@ import RequestProject.GLM.DeepHoleEscalation
 import RequestProject.GLM.DeepHoleFailure
 import RequestProject.GLM.DeltaSigma
 import RequestProject.GLM.Denotation
+import RequestProject.GLM.Derivation.Geometry
+import RequestProject.GLM.Derivation.LayerEscalation
 import RequestProject.GLM.Derivations
 import RequestProject.GLM.DerivationsTwo
 import RequestProject.GLM.DesignedSubstrate
@@ -132,11 +134,11 @@ import RequestProject.GLM.HypothesisEngine.WheelChecksData
 import RequestProject.GLM.ImperativeGrammar
 import RequestProject.GLM.InertCounter
 import RequestProject.GLM.IntakeChecks.Derivability
+import RequestProject.GLM.IntakeChecks.LeechLeanCodec
+import RequestProject.GLM.IntakeChecks.LeechLeanGolay
 import RequestProject.GLM.IntakeChecks.NextTerm
 import RequestProject.GLM.IntakeChecks.RuleThirtyBits
 import RequestProject.GLM.IntakeChecks.SporadicOrderCheck
-import RequestProject.GLM.IntakeChecks.LeechLeanGolay
-import RequestProject.GLM.IntakeChecks.LeechLeanCodec
 import RequestProject.GLM.IntegerDecision
 import RequestProject.GLM.Irrational
 import RequestProject.GLM.KappaAnchor

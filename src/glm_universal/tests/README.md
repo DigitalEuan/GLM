@@ -13,6 +13,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 15 December 2026 (Phase 294, `BUILD_ORDER.md` #4): the rows for `test_derivation_certificates.py` (9 tests) and `test_dynamics_templates.py` (13 tests) are added -- the Lean derivation certificates register and the reusable exact dynamics templates, with both benchmarks declared before measuring and the Lean build named as owner-deferred.*
+
 *Last altered 15 December 2026 (Phase 293, `BUILD_ORDER.md` #4): the rows for `test_derivation_planner.py` and `test_derivation_two.py` count 95 and 51 tests (from 91 and 47) and a new row for `test_layer_escalation.py` counts 13 -- the `prove information inequality` program of `runtime/derivation_two_frames` is the planner's information-inequality law (all 16 declared inequalities exact, 0 wrong; its `UNREADABLE` and `TOO_MANY_VARIABLES` refusals; four controls at their own precondition; the frame reads through `ask_information_inequality` with the beyond-Shannon and five-variable fallbacks kept), and `reasoning/layer_escalation` is the layer-escalation instrument (`tool layer escalation`, 10 declared cases, 0 wrong, bar 9, exact facet attribution by `GLM.Facets.pythagoras`).*
 
 *Last altered 15 December 2026 (Phase 292): the row for `test_bit_cost.py` counts 12 tests -- the wobble item's I3 instrument (`reasoning/bit_cost`), its three declared questions and three check values (positional mean `2 - 2^(1-k)`, Gray `1`, random-pair null `12`), the item's Protocol I figures, and `tool bit cost` with its English opening.*
@@ -440,6 +442,8 @@ if this README drifts from them.
 | `test_word_address.py` | 8 | Tests for the certificate carried by a word's nearest list | — |
 | `test_bit_cost.py` | 12 | Tests for the wobble study's bit-cost instrument (`reasoning/bit_cost`) | 15 December 2026 |
 | `test_layer_escalation.py` | 13 | Tests for the layer-escalation instrument (`reasoning/layer_escalation`) | 15 December 2026 |
+| `test_derivation_certificates.py` | 9 | Tests for the Lean derivation certificates (`reasoning/derivation_certificates`): static check, theorem statements, audit imports, and agreement with the planned geometry answer and layer separation | 15 December 2026 |
+| `test_dynamics_templates.py` | 13 | Tests for the reusable exact dynamics templates (`reasoning/dynamics_templates`): the declared 10-case benchmark, refusals, the Hénon fate refusal, perturbation, exactness, and the query kind reading through the templates | 15 December 2026 |
 
 
 ## Substantive vs structural tests
@@ -491,7 +495,7 @@ agrees with `glm_universal/__init__.py`.
 
 The headline row — how many test files, how many tests, how many subtests —
 is measured by running the suite over all
-<!--figure:test-file-count-->339<!--/figure--> files of this directory — <!--figure:test-files-->339 test files<!--/figure--> — and the suite contains `test_figures.py`,
+<!--figure:test-file-count-->341<!--/figure--> files of this directory — <!--figure:test-files-->341 test files<!--/figure--> — and the suite contains `test_figures.py`,
 which checks the documents that quote that row. While the row counted that
 file, the figure counted a test file whose own size depended on what the
 documents said, so two different things got called drift and only one of them
