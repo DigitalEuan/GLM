@@ -23,9 +23,9 @@ the eight is *reachable*, recorded there with the reason.
 
 Last altered 15 December 2026 (Phase 299: `tool simplex`, the exact rational
  two-phase simplex with Bland's rule, from the supplied
- `study4_exact_lp_engine.py`; it answers a written linear program and a
- zero-sum game exactly, or refuses by name, and its benchmark is
- `studies/EXACT_SIMPLEX_STUDY.md`).
+ `study4_exact_lp_engine.py`; it answers a written linear program, a zero-sum
+ game and the coupled packing step's final coordinates exactly, or refuses by
+ name, and its benchmark is `studies/EXACT_SIMPLEX_STUDY.md`).
 Last altered 15 December 2026 (Phase 297: `tool reach` and the planner's
  reach frame use the widened goal-directed search (R6-R8, seven of seven
  landmarks priced), and `tool compare` reports an exact surd equality's
@@ -614,14 +614,29 @@ def _compare(arg: str) -> ToolResult:
          "decided_at": answer["decided_at"], "rounded": answer["rounded"]})
 
 
+def _packing_squares(row) -> str:
+    """The exact coordinate list of one packing control, as text."""
+    return "; ".join(
+        f"square {i + 1}: ({', '.join(str(v) for v in c)})"
+        for i, c in enumerate(row["coords"]))
+
+
+def _packing_figures(row) -> dict:
+    """The exact coordinate figures of one packing control."""
+    return {"grid": row["name"], "alpha": str(row["alpha"]),
+            "steps": row["steps"],
+            "coords": [[str(v) for v in c] for c in row["coords"]]}
+
+
 def _simplex(arg: str) -> ToolResult:
-    """An exact rational linear program or zero-sum game, or a named refusal.
+    """An exact rational linear program, zero-sum game or packing step, or a refusal.
 
     ``tool simplex max <objective>; <constraints>`` maximizes the written
     objective over non-negative variables in exact ``Fraction`` arithmetic;
     ``tool simplex game <rows>`` returns the exact value and both optimal
-    mixed strategies of a zero-sum game.  With no argument it runs the seven
-    declared marks of ``studies/EXACT_SIMPLEX_STUDY.md`` §2.
+    mixed strategies of a zero-sum game; ``tool simplex packing <5|10>``
+    returns the coupled packing step's final coordinates.  With no argument it
+    runs the eight declared marks of ``studies/EXACT_SIMPLEX_STUDY.md`` §2.
     """
     from ..reasoning import exact_simplex as xs
     text = arg.strip()
@@ -639,9 +654,40 @@ def _simplex(arg: str) -> ToolResult:
             f"({', '.join(report['game']['row'])}) and column strategy "
             f"({', '.join(report['game']['column'])}); the coupled packing "
             f"step reaches alpha {report['packing']['n=5']} and "
-            f"{report['packing']['n=10']} on the n=5 and n=10 grids.",
+            f"{report['packing']['n=10']} on the n=5 and n=10 grids, and "
+            f"`tool simplex packing 5` or `tool simplex packing 10` answers "
+            f"every final coordinate exactly.",
             {"held": report["held"], "of": report["of"],
              "marks": [(m["mark"], m["holds"]) for m in report["marks"]]})
+    if text.lower().startswith("packing"):
+        rest = text[7:].strip()
+        if not rest:
+            rows = xs.packing_controls()
+            parts = []
+            for row in rows:
+                parts.append(
+                    f"{row['name']} reaches alpha {row['alpha']} in "
+                    f"{row['steps']} step(s): {_packing_squares(row)}")
+            return ToolResult(
+                True,
+                "simplex packing: " + " | ".join(parts)
+                + "; the rotated squares use the supplied rational proxy "
+                + "181/256 for sqrt(2)/2; every value is exact (Fractions).",
+                {"grids": [_packing_figures(row) for row in rows]})
+        try:
+            row = xs.packing_grid(rest)
+        except ValueError as error:
+            return ToolResult(False, f"refused: {error}")
+        step_word = "step" if row["steps"] == 1 else "steps"
+        return ToolResult(
+            True,
+            f"simplex packing: the coupled packing step on the {row['name']} "
+            f"grid reaches alpha {row['alpha']} in {row['steps']} "
+            f"{step_word}; the {len(row['coords'])} squares are "
+            f"(x, y, cos, sin): {_packing_squares(row)}; the rotated squares "
+            f"use the supplied rational proxy 181/256 for sqrt(2)/2; every "
+            f"value is exact (Fractions).",
+            _packing_figures(row))
     if text.lower().startswith("game"):
         rest = text[4:].strip()
         if not rest:
@@ -665,7 +711,7 @@ def _simplex(arg: str) -> ToolResult:
              "column": [str(p) for p in answer["column"]]})
     try:
         program, solution = xs.solve_linear_program(text)
-    except (ValueError, xs.SimplexRefusal) as error:
+    except ValueError as error:
         return ToolResult(False, f"refused: {error}")
     names = program["variables"]
     point = ", ".join(f"{name}={value}"
@@ -3261,14 +3307,15 @@ TOOLS: Tuple[Tool, ...] = (
          "studies/EXACT_COMPARE_STUDY.md", _compare,
          takes="two written reals, as '1/3 + 2^-60, 1/3'"),
     Tool("simplex", "reasoning.exact_simplex", "an exact rational linear "
-         "program or zero-sum game: maximize a written linear objective over "
-         "non-negative variables in Fraction arithmetic, with Phase I and "
-         "Bland's rule, and return the optimum or a named refusal; or read a "
-         "payoff matrix and give the exact value and both optimal mixed "
-         "strategies", "derive", (),
+         "program, zero-sum game or coupled packing step: maximize a written "
+         "linear objective over non-negative variables in Fraction arithmetic, "
+         "with Phase I and Bland's rule, and return the optimum or a named "
+         "refusal; read a payoff matrix and give the exact value and both "
+         "optimal mixed strategies; or answer the packing step's final "
+         "coordinates exactly", "derive", (),
          "studies/EXACT_SIMPLEX_STUDY.md", _simplex,
-         takes="`max <objective>; <constraints>` or `game <payoff rows>`, or "
-               "nothing for the declared benchmark"),
+         takes="`max <objective>; <constraints>`, `game <payoff rows>` or "
+               "`packing <5|10>`, or nothing for the declared benchmark"),
     Tool("compile", "reasoning.physical_compiler", "the cent compiler: one "
          "relation compiled into its atomic steps, the physical implementations "
          "enumerated, the cheapest with its components and cost, the five "
@@ -3594,6 +3641,9 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
      r"(.+)", "tool simplex {1}"),
     (r"(?:solve|read) (?:the )?zero[- ]sum game (.+)",
      "tool simplex game {1}"),
+    (r"(?:run|solve|give|show) (?:the )?(?:coupled )?packing step "
+     r"(?:for |on )?(?:the )?(?:n\s*=?\s*)?(\d+)(?: grid)?",
+     "tool simplex packing {1}"),
     (r"compile (?:the )?(?:formula |relation )?(.+)", "tool compile {1}"),
     (r"inspect (?:the )?row (\w+) in (?:the )?(\w+) register",
      "tool inspect {1} in {2}"),

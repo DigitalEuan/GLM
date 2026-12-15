@@ -12,19 +12,24 @@ Phase I for artificial variables, and Bland's rule in both phases. An
 infeasible or unbounded program raises `SimplexRefusal` with that cause. The
 same kernel gives the exact value and both mixed strategies of a zero-sum
 game, and the coupled packing grow step of the supplied engine. `tool simplex`
-reads a written program or payoff matrix, and `tool simplex` with no argument
-runs the benchmark.
+reads a written program or payoff matrix, answers the packing step's final
+coordinates as `tool simplex packing <5|10>`, and `tool simplex` with no
+argument runs the benchmark.
 
-**Declared before the run.** `studies/EXACT_SIMPLEX_STUDY.md` §2 declares seven
-marks S1-S7, the four LP controls, Beale's cycling program, the game and the
-two packing grids. The independent certificate is brute-force vertex
-enumeration over the same constraints, not the simplex.
+**Declared before the run.** `studies/EXACT_SIMPLEX_STUDY.md` §2 declared seven
+marks S1-S7 before the first run: the four LP controls, Beale's cycling
+program, the game and the two packing grids. The independent certificate is
+brute-force vertex enumeration over the same constraints, not the simplex.
+S8 was declared on 15 December 2026, before the packing-coordinate route was
+added: the tool answers both grids' final coordinates exactly and an English
+opening reaches it.
 
-**Seen.** `simplex_report()` reads 7 of 7 marks: the four programs at 7, 4, 7
+**Seen.** `simplex_report()` reads 8 of 8 marks: the four programs at 7, 4, 7
 and 9, each matching the brute-force maximum; the named refusals; Beale's
 cycling program at 1; the game at value 0 with row and column strategies
-`1/6, 1/2, 1/3`; alpha 1 on both packing grids; the tool and its two English
-routes; and no float site. `test_exact_simplex.py` reads 17 tests, all passing.
+`1/6, 1/2, 1/3`; alpha 1 on both packing grids; the tool and its English
+routes, including the packing coordinates; and no float site.
+`test_exact_simplex.py` reads 21 tests, all passing.
 The draft declared the three-variable control's optimum as 8; the solver and
 the independent check both gave 9, and §8 records the slip and the correction.
 
@@ -33,6 +38,18 @@ parser accepted adjacent terms, so `max x 2; x <= 3` returned 5. It now refuses
 a term with no `+` or `-` before it. S2 checks five malformed texts and that
 each message names the fault; S7 also checks for an integer division that
 makes a float; and the `maximize the LP ...` opening adds the missing `max`.
+
+**The packing route.** S8 was declared in the study before the route was
+added. `tool simplex packing 5` and `tool simplex packing 10` answer the
+final coordinates of the coupled packing step as exact fraction strings, with
+`Fraction` values; the S8 check parses each string back to `Fraction`, compares
+it with the declared §9 table, and verifies box containment and pairwise
+separation at `alpha = 1`. The rotated squares use the supplied rational proxy
+`181/256` for `sqrt(2)/2`, not a floating-point value. The executed opening
+`run the packing step on the n=5 grid` returns the n=5 coordinates, and grid
+7 is refused. A fresh review tightened S8 to enforce the §9 table, run both
+phrase routes, check the text answer, and name the `181/256` proxy;
+`test_exact_simplex.py` reads 21 tests.
 
 **A pre-existing failure was resolved.** The intake retest ran
 `test_elf_program.py`, and it failed at HEAD: the second supplied file's total
@@ -44,6 +61,13 @@ retest records a pass, so `intake check` and `test_intake.py` pass again.
 **Not run.** No held check ran: no `corpus --check`, `--refresh`, `--write` or
 `--remeasure`, no cache census, no pinned take, no sign-off gate. Lean is not
 installed here, so no Lean verification is claimed.
+
+**Next.** Take `BUILD_ORDER.md` item 5 (typed multi-turn state), tie-forward
+composition: after a tie, keep a set-valued referent and route it to a
+set-capable operation (`describe-many`, `field-of-each`,
+`extremum-over-present`). First step: read `DIALOGUE_STATE_STUDY.md` and
+`reasoning/dialogue_tasks.py`, then declare the new tie-forward dialogues and
+marks before code. `ubp_system_kb` stays left out.
 
 *Last altered 15 December 2026 (Phase 299).*
 

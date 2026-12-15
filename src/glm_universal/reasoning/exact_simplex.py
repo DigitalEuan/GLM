@@ -19,7 +19,8 @@ measured.
 Two uses of the same kernel are carried too: the exact value and optimal
 mixed strategies of a zero-sum game, and the coupled LP grow step of the
 supplied packing application.  The module also reads a linear program and a
-payoff matrix written as text, so ``tool simplex`` can answer a caller.
+payoff matrix written as text, and answers the packing step's final
+coordinates, so ``tool simplex`` can answer a caller.
 """
 
 from __future__ import annotations
@@ -40,11 +41,13 @@ __all__ = [
     "solve_zero_sum_game",
     "coupled_lp_grow_step",
     "packing_controls",
+    "packing_grid",
     "simplex_report",
     "CONTROLS",
     "BEALE",
     "GAME",
     "PACKING_ALPHAS",
+    "PACKING_EXPECTED",
 ]
 
 _NUMBER = r"(?:\d+(?:/\d+|\.\d+)?|\.\d+)"
@@ -685,8 +688,55 @@ def packing_controls() -> List[Dict[str, object]]:
             steps += 1
             if alpha == Fraction(1):
                 break
-        out.append({"name": name, "alpha": alpha, "steps": steps})
+        out.append({"name": name, "alpha": alpha, "steps": steps,
+                    "box": box, "coords": tuple(current)})
     return out
+
+
+def packing_grid(grid: str) -> Dict[str, object]:
+    """One declared packing control, by grid name: ``5``, ``10``, ``n=5`` or ``n=10``."""
+    text = str(grid).strip().lower().replace(" ", "")
+    if text.startswith("n="):
+        text = text[2:]
+    elif text.startswith("n"):
+        text = text[1:]
+    if text not in ("5", "10"):
+        raise ValueError("give one of the declared packing grids: 5 or 10")
+    name = f"n={text}"
+    for row in packing_controls():
+        if row["name"] == name:
+            return row
+    raise ValueError(f"the packing grid is not declared: {name}")
+
+
+def _packing_valid(
+    coords: Sequence[Tuple[Fraction, Fraction, Fraction, Fraction]],
+    box: Fraction,
+) -> bool:
+    """True when every square fits the box and every pair is separated at alpha 1."""
+    for x, y, c, s in coords:
+        hx = (abs(c) + abs(s)) / 2
+        if x - hx < 0 or x + hx > box or y - hx < 0 or y + hx > box:
+            return False
+    for i in range(len(coords)):
+        xi, yi, ci, si = coords[i]
+        for j in range(i + 1, len(coords)):
+            xj, yj, cj, sj = coords[j]
+            _ux, _uy, _r_sum, gap = _sat_best_axis_rational(
+                xi, yi, ci, si, xj, yj, cj, sj, Fraction(1))
+            if gap < 0:
+                return False
+    return True
+
+
+def _exact_string(value: object, want: Fraction) -> bool:
+    """True when ``value`` is an exact fraction string equal to ``want``."""
+    if not isinstance(value, str) or "." in value:
+        return False
+    try:
+        return Fraction(value) == want
+    except (ValueError, ZeroDivisionError):
+        return False
 
 
 # ===========================================================================
@@ -722,6 +772,39 @@ GAME: Tuple[Tuple[int, ...], ...] = ((0, -2, 3), (2, 0, -1), (-3, 1, 0))
 
 #: The value each packing control must reach.
 PACKING_ALPHAS: Tuple[Fraction, Fraction] = (Fraction(1), Fraction(1))
+
+#: The declared final coordinates of the two packing controls, as
+#: ``(x, y, cos, sin)`` in the order of ``studies/EXACT_SIMPLEX_STUDY.md`` §9.
+#: The ``cos`` and ``sin`` entries use the supplied rational proxy
+#: ``181/256`` for ``sqrt(2)/2`` on the rotated squares.
+PACKING_EXPECTED: Dict[
+    str, Tuple[Tuple[Fraction, Fraction, Fraction, Fraction], ...]
+] = {
+    "n=5": (
+        (Fraction(1, 2), Fraction(1, 2), Fraction(1), Fraction(0)),
+        (Fraction(2261, 1024), Fraction(1, 2), Fraction(1), Fraction(0)),
+        (Fraction(1, 2), Fraction(2259, 1024), Fraction(1), Fraction(0)),
+        (Fraction(2261, 1024), Fraction(2259, 1024), Fraction(1), Fraction(0)),
+        (Fraction(2773, 2048), Fraction(2771, 2048), Fraction(181, 256),
+         Fraction(181, 256)),
+    ),
+    "n=10": (
+        (Fraction(1, 2), Fraction(2259, 1024), Fraction(1), Fraction(0)),
+        (Fraction(1, 2), Fraction(3283, 1024), Fraction(1), Fraction(0)),
+        (Fraction(2261, 1024), Fraction(1, 2), Fraction(1), Fraction(0)),
+        (Fraction(3, 2), Fraction(3283, 1024), Fraction(1), Fraction(0)),
+        (Fraction(3285, 1024), Fraction(1, 2), Fraction(1), Fraction(0)),
+        (Fraction(3285, 1024), Fraction(3, 2), Fraction(1), Fraction(0)),
+        (Fraction(181, 256), Fraction(181, 256), Fraction(181, 256),
+         Fraction(181, 256)),
+        (Fraction(2897, 2048), Fraction(2895, 2048), Fraction(181, 256),
+         Fraction(181, 256)),
+        (Fraction(4345, 2048), Fraction(4343, 2048), Fraction(181, 256),
+         Fraction(181, 256)),
+        (Fraction(755, 256), Fraction(693, 256), Fraction(181, 256),
+         Fraction(181, 256)),
+    ),
+}
 
 
 def _solve_square(matrix: List[List[Fraction]],
@@ -817,8 +900,13 @@ def _attains(program: Dict[str, object], point: Sequence[Fraction]) -> Fraction:
                            for j in range(len(names))), Fraction(0))
 
 
+def _coord_strings(coords: Sequence[Tuple[Fraction, ...]]) -> List[List[str]]:
+    """Exact fraction strings for one coordinate list."""
+    return [[str(v) for v in c] for c in coords]
+
+
 def simplex_report() -> Dict[str, object]:
-    """Run the seven marks of ``studies/EXACT_SIMPLEX_STUDY.md`` §2."""
+    """Run the eight marks of ``studies/EXACT_SIMPLEX_STUDY.md`` §2."""
     marks: List[Dict[str, object]] = []
 
     #  S1 -- the four declared programs, each certified by brute force.
@@ -999,6 +1087,84 @@ def simplex_report() -> Dict[str, object]:
         "holds": not sites and not division_sites,
         "sites": sites,
         "division_sites": division_sites,
+    })
+
+    #  S8 -- the tool answers both packing grids' declared final coordinates.
+    packing_rows = {row["name"]: row for row in packing}
+    declared_ok = all(
+        row["coords"] == PACKING_EXPECTED[row["name"]] for row in packing)
+    packing_tool = []
+    for grid in ("5", "10"):
+        name = f"n={grid}"
+        row = packing_rows[name]
+        expected = PACKING_EXPECTED[name]
+        result = toolbox.run_tool(f"tool simplex packing {grid}")
+        figures = result.figures
+        got_coords = figures.get("coords") or []
+        exact = (
+            result.ok
+            and figures.get("grid") == name
+            and figures.get("alpha") == "1"
+            and figures.get("steps") == row["steps"]
+            and len(got_coords) == len(expected)
+            and all(
+                len(got) == 4
+                and all(_exact_string(v, want)
+                        for v, want in zip(got, want_square))
+                for got, want_square in zip(got_coords, expected))
+            and "(x, y, cos, sin)" in result.text
+            and "181/256 for sqrt(2)/2" in result.text
+            and all(v in result.text for square in got_coords for v in square))
+        packing_tool.append({
+            "grid": name,
+            "ok": bool(result.ok),
+            "exact": bool(exact),
+            "coordinates": len(got_coords),
+            "constraints": bool(_packing_valid(expected, row["box"])),
+            "text": result.text[:160],
+        })
+    coords_exact = all(
+        isinstance(v, Fraction)
+        for row in packing
+        for square in row["coords"]
+        for v in square)
+    constraints_hold = all(
+        _packing_valid(PACKING_EXPECTED[row["name"]], row["box"])
+        for row in packing)
+    route5 = toolbox.phrase_tool("run the packing step on the n=5 grid")
+    route10 = toolbox.phrase_tool("solve the coupled packing step for 10")
+    route_ok = False
+    if route5 and route10:
+        r5 = toolbox.run_tool(route5)
+        r10 = toolbox.run_tool(route10)
+        route_ok = (
+            route5 == "tool simplex packing 5"
+            and route10 == "tool simplex packing 10"
+            and r5.ok and r10.ok
+            and r5.figures.get("coords")
+            == _coord_strings(PACKING_EXPECTED["n=5"])
+            and r10.figures.get("coords")
+            == _coord_strings(PACKING_EXPECTED["n=10"]))
+    bad_packing = toolbox.run_tool("tool simplex packing 7")
+    packing_holds = (
+        declared_ok
+        and coords_exact
+        and constraints_hold
+        and all(row["ok"] and row["exact"] and row["constraints"]
+                for row in packing_tool)
+        and route_ok
+        and not bad_packing.ok
+        and "5 or 10" in bad_packing.text)
+    marks.append({
+        "mark": "S8",
+        "says": "the tool answers the declared final coordinates of the coupled "
+                "packing step on both grids, the coordinates match the declared "
+                "table, fit the box and separate every pair at alpha 1, and an "
+                "executed English opening reaches the tool",
+        "holds": bool(packing_holds),
+        "grids": packing_tool,
+        "route": [route5, route10],
+        "refused": bad_packing.text[:120],
     })
 
     packing_figure = {row["name"]: str(row["alpha"]) for row in packing}

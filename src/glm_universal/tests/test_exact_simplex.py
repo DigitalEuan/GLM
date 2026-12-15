@@ -86,6 +86,17 @@ class TestTheSimplex:
         assert [row["alpha"] for row in rows] == list(xs.PACKING_ALPHAS)
         assert [row["name"] for row in rows] == ["n=5", "n=10"]
 
+    def test_packing_grid_answers_exact_coordinates(self):
+        for grid, count in (("5", 5), ("n=10", 10)):
+            row = xs.packing_grid(grid)
+            assert len(row["coords"]) == count
+            assert row["coords"] == xs.PACKING_EXPECTED[row["name"]]
+            assert all(isinstance(v, Fraction)
+                       for c in row["coords"] for v in c)
+            assert xs._packing_valid(row["coords"], row["box"])
+        with pytest.raises(ValueError):
+            xs.packing_grid("7")
+
     def test_no_float_site_in_the_module(self):
         assert exactness.module_float_sites(Path(xs.__file__)) == {}
         assert [hit for hit in exactness.certain_float_divisions()
@@ -135,9 +146,50 @@ class TestTheTool:
         assert run_tool(phrase_tool("maximize the LP x; x <= 1")) \
             .figures["value"] == "1"
 
-    def test_the_report_holds_all_seven_marks(self):
+    def test_the_router_answers_the_packing_coordinates(self):
+        for grid, count in (("5", 5), ("10", 10)):
+            result = run_tool(f"tool simplex packing {grid}")
+            assert result.ok
+            assert result.figures["grid"] == f"n={grid}"
+            assert result.figures["alpha"] == "1"
+            assert result.figures["steps"] == 1
+            coords = result.figures["coords"]
+            assert len(coords) == count
+            expected = [[str(v) for v in c]
+                        for c in xs.PACKING_EXPECTED[f"n={grid}"]]
+            assert coords == expected
+            assert all("." not in v for c in coords for v in c)
+            assert all(v in result.text for c in coords for v in c)
+            assert "(x, y, cos, sin)" in result.text
+            assert "181/256 for sqrt(2)/2" in result.text
+        both = run_tool("tool simplex packing")
+        assert both.ok
+        assert [g["grid"] for g in both.figures["grids"]] == ["n=5", "n=10"]
+        for got in both.figures["grids"]:
+            expected = [[str(v) for v in c]
+                        for c in xs.PACKING_EXPECTED[got["grid"]]]
+            assert got["coords"] == expected
+
+    def test_the_router_refuses_an_unknown_packing_grid(self):
+        result = run_tool("tool simplex packing 7")
+        assert not result.ok
+        assert "5 or 10" in result.text
+
+    def test_the_sentence_router_reaches_the_packing_step(self):
+        for text, grid in (("run the packing step on the n=5 grid", "5"),
+                           ("solve the coupled packing step for 10", "10")):
+            phrase = phrase_tool(text)
+            assert phrase == f"tool simplex packing {grid}"
+            result = run_tool(phrase)
+            assert result.ok
+            assert result.figures["grid"] == f"n={grid}"
+            assert result.figures["coords"] == [
+                [str(v) for v in c]
+                for c in xs.PACKING_EXPECTED[f"n={grid}"]]
+
+    def test_the_report_holds_all_eight_marks(self):
         report = xs.simplex_report()
         assert report["holds"], [m for m in report["marks"] if not m["holds"]]
-        assert report["held"] == 7
+        assert report["held"] == 8
         assert report["beale"] == "1"
         assert report["packing"] == {"n=5": "1", "n=10": "1"}

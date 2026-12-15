@@ -235,10 +235,10 @@ capability the tree did not hold: every linear problem the tree solved before
 this round was a comparison, a bound or the phase-one feasibility check of
 `info_inequality`, not an optimizing linear program over `Fraction`. It is now
 carried as `reasoning/exact_simplex.py` and `tool simplex`, with its own study
-[`EXACT_SIMPLEX_STUDY.md`](EXACT_SIMPLEX_STUDY.md) (7 of 7 marks: four declared
+[`EXACT_SIMPLEX_STUDY.md`](EXACT_SIMPLEX_STUDY.md) (8 of 8 marks: four declared
 programs certified by brute-force vertex enumeration, Beale's cycling program
 at 1, the zero-sum game at value 0, and the coupled packing step at alpha 1 on
-both grids). The patch chain adds nothing the tree lacks, because `exact_surd`
+both grids with its final coordinates answered exactly; 21 tests). The patch chain adds nothing the tree lacks, because `exact_surd`
 already holds `Q(sqrt(2))` and the tree's placement code already builds these
 grids.
 

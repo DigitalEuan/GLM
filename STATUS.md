@@ -13,7 +13,7 @@
 
 *Last altered 15 December 2026 (the elf re-measurement: the supplied `submission.csv` changed in `a0d5c059` on 11 December 2026, after `ELF_PROGRAM_STUDY.md` first measured it; its current total is 180,961, not 185,797, and the study, test, README and ledger now record that. The intake retest records a pass, so `intake check` and `test_intake.py` pass again).*
 
-*Last altered 15 December 2026 (Phase 299: the exact rational two-phase simplex of the supplied `study4_exact_lp_engine.py` is carried as `reasoning/exact_simplex.py` and `tool simplex`, with the benchmark declared in `EXACT_SIMPLEX_STUDY.md` §2 before the run and all seven marks met in §4 -- four declared programs at 7, 4, 7 and 9 certified by brute-force vertex enumeration, the named refusals, Beale's cycling program at 1, the zero-sum game at value 0 with strategies 1/6, 1/2 and 1/3, the coupled packing step at alpha 1 on both grids, the tool and its two English routes, and no float on the path; 17 tests pass, and the draft's one wrong control value is recorded in §8. The review tightened the parser so adjacent terms are refused, S2 checks five malformed messages, and S7 checks for an integer division that makes a float).*
+*Last altered 15 December 2026 (Phase 299: the exact rational two-phase simplex of the supplied `study4_exact_lp_engine.py` is carried as `reasoning/exact_simplex.py` and `tool simplex`, with the benchmark declared in `EXACT_SIMPLEX_STUDY.md` §2 before the run and all eight marks met in §4 -- four declared programs at 7, 4, 7 and 9 certified by brute-force vertex enumeration, the named refusals, Beale's cycling program at 1, the zero-sum game at value 0 with strategies 1/6, 1/2 and 1/3, the coupled packing step at alpha 1 on both grids with its final coordinates answered exactly, the tool and its English routes, and no float on the path; 21 tests pass, and the draft's one wrong control value is recorded in §8. The review tightened the parser so adjacent terms are refused, S2 checks five malformed messages, S7 checks for an integer division that makes a float, and S8 was declared before the packing-coordinate route and checks both grids' coordinates against the §9 table, the executed English opening and the text answer, with the `181/256` rational proxy named).*
 
 *Last altered 15 December 2026 (Phase 298: the widened reach search and the exact surd equality are reviewed and committed; the review found and fixed two false refusals in the wide search -- a state that holds only `1` writes `2` in its first step, and `5/5 = 1` is one exact step -- and the surd parser now binds a power tighter than a leading minus, with `test_reach_program.py` at 22 tests and `test_exact_surd.py` at 13; the four `study4_*` packing scripts of `hiding_in_floats` are measured in `EXACT_COMPARE_STUDY.md` §8, where the exact simplex and the patch chain work and the relaxer and the homotopy do not reach their claims).*
 
@@ -1060,10 +1060,11 @@ that need deeper investigation and fixing/testing.
     simplex and the patch chain work; the relaxer and the homotopy do not reach
     their claims), and the `Process-Based Exact Arithmetic` folder is measured
     there too. The exact simplex is now carried as `tool simplex`, with its own
-    study [`EXACT_SIMPLEX_STUDY.md`](studies/EXACT_SIMPLEX_STUDY.md): 7 of 7
+    study [`EXACT_SIMPLEX_STUDY.md`](studies/EXACT_SIMPLEX_STUDY.md): 8 of 8
     marks, four declared programs at 7, 4, 7 and 9 certified by brute-force
     vertex enumeration, Beale's cycling program at 1, the zero-sum game at
-    value 0, and the coupled packing step at alpha 1 on both grids.
+    value 0, and the coupled packing step at alpha 1 on both grids with every
+    final coordinate answered exactly.
 
     The owner then said the item's value is its method, not its score table. The
     method is taken in [`ELF_METHOD_STUDY.md`](studies/ELF_METHOD_STUDY.md): a
