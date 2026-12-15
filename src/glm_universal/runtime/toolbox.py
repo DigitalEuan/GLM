@@ -1198,6 +1198,50 @@ def _dialogue(arg: str) -> ToolResult:
                        "got": list(got["outcome"])})
 
 
+def _tie_forward(arg: str) -> ToolResult:
+    """The tie-forward dialogues of BUILD_ORDER.md item 5, replayed or counted.
+
+    ``tool tie-forward present-electroneg-largest`` replays one of the 24
+    declared dialogues -- set-capable description, field-of-each, extremum
+    over the present rows, and the ambiguity guards.  ``tool tie-forward``
+    gives the census and the marks.
+    """
+    from ..reasoning import tie_forward as tf
+    from ..reasoning import tie_forward_tasks as tt
+    raw = arg.strip()
+    if not raw:
+        report = tf.tie_forward_report()
+        census = tt.report()
+        control = report["control"]
+        return ToolResult(
+            True, f"tie-forward: {census['cases']} declared, 6 each of "
+            f"{len(tt.GROUPS)} groups -- many, each, present-extremum, guard; "
+            f"the layer holds {report['held']} of {report['of']} marks, "
+            f"{len(report['wrong'])} confident wrong and {len(report['silent'])} "
+            f"silent; control: {control['new_as_declared']} of "
+            f"{control['new_cases']} new cases as declared with set operations "
+            f"off, old marks {control['old_marks']} of {control['old_of']}. "
+            f"Name a case for it turn by turn, as `tool tie-forward "
+            f"many-fourteen`.",
+            {"dialogues": census["cases"], "groups": census["groups"],
+             "marks": [(m["mark"], m["held"], m["of"])
+                       for m in report["marks"]],
+             "control": control})
+    wanted = raw.lower()
+    by_key = {c[0].lower(): c for c in tt.all_cases()}
+    case = by_key.get(wanted)
+    if case is None:
+        known = ", ".join(c[0] for c in tt.all_cases())
+        return ToolResult(False, f"refused: no tie-forward dialogue named "
+                          f"{raw!r}; the twenty-four are {known}")
+    key = case[0]
+    got = tf.outcome_of(tf.DS.Dialogue(tf._session()), case[1])
+    text = tf.render_tie_forward(key)
+    return ToolResult(True, text,
+                      {"dialogue": key, "declared": list(case[2]),
+                       "got": list(got["outcome"])})
+
+
 def _plan(arg: str) -> ToolResult:
     """A typed derivation plan, over a pre-registered task or one the caller declares.
 
@@ -3283,6 +3327,14 @@ TOOLS: Tuple[Tool, ...] = (
          "talk", (),
          "studies/DIALOGUE_STATE_STUDY.md", _dialogue,
          takes="a dialogue id such as C1, or nothing for the census"),
+    Tool("tie-forward", "reasoning.tie_forward", "the 24 declared tie-forward "
+         "dialogues of BUILD_ORDER.md item 5: a set-valued referent after a "
+         "tie routed to describe-many, field-of-each or extremum-over-present, "
+         "with present values exact, omitted rows named, and the ambiguity ask "
+         "and carried refusal unchanged", "talk", (),
+         "studies/TIE_FORWARD_STUDY.md", _tie_forward,
+         takes="a case id such as present-electroneg-largest, or nothing for "
+         "the census"),
     Tool("plan", "reasoning.derivation_planner", "a typed derivation plan run "
          "over one of the thirty pre-registered tasks, or over a derivation the "
          "caller declares: the answer composed from the premises with the steps "
@@ -3622,6 +3674,10 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
     (r"(?:score |read |check )?(?:the )?square table", "tool squares"),
     (r"(?:run |replay )?(?:the )?adversarial case ([\w-]+)", "tool adversarial {1}"),
     (r"(?:run |replay )?(?:the )?dialogue (\w+)", "tool dialogue {1}"),
+    (r"(?:run |replay )?(?:the )?tie[- ]forward (?:dialogue )?([\w-]+)",
+     "tool tie-forward {1}"),
+    (r"(?:run |replay )?(?:the )?tie[- ]forward(?: census)?",
+     "tool tie-forward"),
     (r"(?:run |execute )?(?:the )?derivation task (\w+)", "tool plan {1}"),
     (r"(?:what does |how does )?(?:the )?derivation plan (?:say |answer |give )?"
      r"(?:for |on |of )?(\w+)$", "tool plan {1}"),

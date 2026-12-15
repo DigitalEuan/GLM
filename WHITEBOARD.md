@@ -1,5 +1,53 @@
 # Whiteboard — the round in progress
 
+## No round in flight — tie-forward composition: describe-many, field-of-each and extremum-over-present (15 December 2026, Phase 300)
+
+**The line.** Start `BUILD_ORDER.md` item 5: tie-forward composition. Declare
+new tie-forward dialogues and marks before code, then implement and measure
+the set-capable operations after a tie.
+
+**Declared before code.** `studies/TIE_FORWARD_STUDY.md` §2 and
+`reasoning/tie_forward_tasks.py` were written first: 24 dialogues in four
+groups of six — `many`, `each`, `present-extremum` and `guard` — with marks
+T1–T6 covering the three set-capable operations, 0 confident wrong and 0
+silent, and the control.
+
+**What was built.** `reasoning/dialogue_state.py` now reads three set-capable
+phrasings over the newest set-valued referent: `describe them all`
+(`describe-many`), `field <field> of each of them` (`field-of-each`), and
+`which of them has the largest/smallest <field>` (`extremum-over-present`).
+Present cells come from the session's own field surface and keep exact
+`Fraction` values; absent rows are named; omitted rows are named; an extremum
+reports every tied winner. `field-absent`, `mixed-scale` and `not-ordered`
+refuse by name. The set survives a column and a field-of-each turn. The
+ambiguity ask stays an ask, a set operation on one row refuses
+`number-mismatch`, and a refusal is carried.
+
+**Seen.** `tie_forward_report()` reads 24 cases, 4 of 4 group marks (T1-T4),
+0 confident wrong and 0 silent; T5 and T6 hold as declared: 0 of 18 new cases
+as declared with set operations off, and the old 30 dialogues keep 5 of 5
+marks with 0 wrong and 0 silent. `test_tie_forward.py` reads 27 tests, all
+passing.
+
+**Reviewed with fresh eyes.** The phrasing regexes now normalize case,
+spacing and trailing punctuation, and read `which one of them`, `most` and
+`biggest`, `for` and `among`, `each one of them` and `every one of them`. The
+control records the old 30 case count and requires it for `held`. New tests
+cover `no-antecedent`, `mixed-scale` and `not-ordered`, and a refusal from a
+new operation carried into the next turn.
+
+**Reached.** `tool tie-forward` gives the census and marks; `tool
+tie-forward present-electroneg-largest` replays one case; the sentence route
+`run tie-forward present-electroneg-largest` reaches it.
+
+**Not run.** No held check ran: no `corpus --check`, `--refresh`, `--write` or
+`--remeasure`, no cache census, no pinned take, no sign-off gate. Lean is not
+installed here, so no Lean verification is claimed.
+
+**Next.** Take `WORK.yaml` row `dialogue-rest` (`STATUS.md` §2.1 item 8): measure the open-question window instead of the declared constant, add a way to point at an older open question beyond a turn number, and treat a true reply that is no option as evidence. First step: read `STACKED_DIALOGUE_STUDY.md` §7.3, `RESUMED_DIALOGUE_STUDY.md` §7.4, `ADVERSARIAL_DIALOGUE_STUDY.md` §7.4 and `runtime/conversation.py`, then declare the new dialogues and marks before code. `ubp_system_kb` stays left out.
+
+*Last altered 15 December 2026 (Phase 300).*
+
 ## No round in flight — the exact rational simplex wired as `tool simplex` (15 December 2026, Phase 299)
 
 **The line.** Wire the exact rational two-phase simplex of the supplied

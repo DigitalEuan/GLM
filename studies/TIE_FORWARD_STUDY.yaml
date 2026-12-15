@@ -1,0 +1,95 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 15 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: 24 dialogues in four groups of six, 4 of 4 group marks (T5 and T6 hold too), 0 confident
+  wrong, 0 silent, 0 of 18 new cases as declared with set operations off, old 30 at 5 of 5 marks and 0
+  wrong, and 27 tests.
+directives:
+- D7
+- D21
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - reasoning/dialogue_state.py
+  - reasoning/tie_forward.py
+  - reasoning/tie_forward_tasks.py
+  - runtime/toolbox.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: TIE_FORWARD_STUDY.md
+  test:
+  - test_tie_forward.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: TIE_FORWARD_STUDY
+junctions: []
+last_altered: 15 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - T1
+  - T2
+  - T3
+  - T4
+  - T5
+  - T6
+  met: []
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: '`BUILD_ORDER.md` item 5 asks for the tie-forward case of typed multi-turn state: after a fourteen-row
+  tie, keep a set-valued referent and route it to a set-capable operation (`describe-many`, `field-of-each`,
+  `extremum-over-present`), converting a refusal into composition without weakening ambiguity handling.
+  Does the dialogue layer do that?'
+recomputed_by: '`glm_universal.reasoning.tie_forward.tie_forward_report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-what-was-already-there-and-what-is-still-missing
+  heading: 1. What was already there, and what is still missing
+- anchor: 2-the-bar-declared-before-the-layer-was-written
+  heading: 2. The bar, declared before the layer was written
+- anchor: 3-what-the-machine-answers
+  heading: 3. What the machine answers
+- anchor: 4-the-measurement
+  heading: 4. The measurement
+- anchor: 5-against-the-glm
+  heading: 5. Against the GLM
+- anchor: 6-what-it-gives-the-machine
+  heading: 6. What it gives the machine
+- anchor: 7-re-running-it
+  heading: 7. Re-running it
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: Tie-forward composition — a set-valued referent routed to describe-many, field-of-each and extremum-over-present
+verdict: 'It does: the layer keeps the tied rows as a set and reads three set-capable operations over
+  it — `describe them all` describes every member in the fold''s order; `field <field> of each of them`
+  gives every present row''s exact value and names every absent row, or refuses `field-absent`; `which
+  of them has the largest/smallest <field>` takes an extremum over the present rows, naming every winner
+  and every omitted row, or refuses `field-absent`. The ambiguity ask stays an ask, a set operation on
+  one row refuses `number-mismatch`, a refusal is carried, and the old fourteen-row tie column still answers.
+  All four group marks hold, with 0 confident wrong answers or cells, 0 silent refusals or asks, and the
+  set-operations-off control gets 0 of the 18 new cases as declared while the old 30 keep 5 of 5 marks.'
+wobble_deps: []

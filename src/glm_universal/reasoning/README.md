@@ -7,7 +7,7 @@
 
 **Verdict.** Everything is exact `int` / `fractions.Fraction` / `F_2`; nothing here imports `random`.
 
-**Deciding figure.**<!--figure:reasoning-modules-->315<!--/figure--> modules, one frozen data file, and a runnable audit.
+**Deciding figure.**<!--figure:reasoning-modules-->317<!--/figure--> modules, one frozen data file, and a runnable audit.
 
 **Recomputed by.** `glm_universal.reasoning.reasoning_report`
 
@@ -41,6 +41,8 @@
 
 *Last altered 15 December 2026 (Phase 299): `exact_simplex.py` added and counted here -- the exact rational two-phase simplex with Bland's rule, on the answering path as `tool simplex`, with the bar of `studies/EXACT_SIMPLEX_STUDY.md` §2 declared before its measurement; S8 adds the coupled packing step's exact final coordinates as `tool simplex packing <5|10>`. The count is 315.*
 
+*Last altered 15 December 2026 (Phase 300): `tie_forward.py` and `tie_forward_tasks.py` added and counted here -- the 24 declared tie-forward dialogues and the set-capable operations after a tie (`describe-many`, `field-of-each`, `extremum-over-present`), on the answering path as `tool tie-forward`, with the bar of `studies/TIE_FORWARD_STUDY.md` §2 declared before the layer. The count is 317.*
+
 *Last altered 15 December 2026 (Phase 297): `exact_surd.py` added and counted here -- exact canonical equality of written algebraic surds, reached through `exact_compare` as `tool compare` -- and the count is 314.*
 
 *Last altered 15 December 2026 (Phase 294): `derivation_certificates.py` added and counted here -- the register binding the squared-distance law and the layer-escalation instrument to their Lean certificate files and theorems under `RequestProject/GLM/Derivation/` -- and `dynamics_templates.py` added and counted here -- the reusable exact dynamics templates that `dynamics_read.py` now reads through -- and the count is 313.*
@@ -54,7 +56,7 @@
 **Parent:** [`../README.md`](../README.md) · **Repository root:**
 [`../../README.md`](../../../README.md)
 
-**Status: implemented (GLM-3+ Step 3, extended since).** **315 modules**, one
+**Status: implemented (GLM-3+ Step 3, extended since).** **317 modules**, one
 frozen data file,
 and a runnable audit. Everything is exact `int` / `fractions.Fraction` /
 `F_2`; nothing here imports `random`; nothing here imports a third-party
@@ -147,6 +149,8 @@ Sections 1–4 below describe these in detail.
 | `adversarial_tasks.py` | the declared cases: six each of mistyped/ambiguous names, cross-table comparisons, holes, no-row questions and unheld facts, plus seven controls that must answer | — |
 | `dialogue_state.py` | typed multi-turn state: `tool dialogue <id>` keeps one `TurnState` per turn (intent, the rows it named, the candidates, the scale and exact value, the refusal reason) and replays one of the 30 declared dialogues — an ask naming the candidates where a reference is ambiguous, a `scale-conflict` where two turns are on different scales, an exact sum where they share one, and a refusal carried forward | `tool dialogue` |
 | `dialogue_tasks.py` | the 30 declared dialogues: six each of distractor, tie, scale, clarify and carry-forward, with the expected outcome of each last turn | — |
+| `tie_forward.py` | the tie-forward round's measurement: runs the 24 declared dialogues under `Dialogue` with set operations on and off, checks `describe-many`, `field-of-each` and `extremum-over-present`, the guard group, and the old 30 dialogue control | `tool tie-forward` |
+| `tie_forward_tasks.py` | the 24 declared tie-forward dialogues: six each of describe-many, field-of-each, extremum-over-present and guard, with the exact expected values, winners, omitted rows and refusals | — |
 | `derivation_planner.py` | the typed derivation planner: `tool plan <id>` reads one pre-registered task's premises, checks four preconditions in a declared order (the law, a hole, the unit, the unknown count), then composes the answer exactly with the steps that reached it, or refuses at the first precondition that fails and names it; sixteen laws, seven quantities, and no float on the path. Seven of the laws are not columns at all: the exact squared distance of two rational points in any dimension (Phase 276, reached from an ordinary question by `ask_geometry`, Phase 277), and the canonical prefix code with its Kraft sum (Phase 278), computed by the functions of `coding_theory`, and read from the frame's own phrase `construct prefix code with lengths 1, 2, 3, 3` by `ask_prefix_code` (Phase 279); and unique decodability of a declared code (Phase 280), decided by `coding_theory.decide_words` -- the same function `decide_code` calls -- and read from the frame's own phrase `decide unique decodability: 0, 10, 110, 111` by `ask_unique_decodability`, so the frame of `runtime/derivation_two_frames` and the declared path share one reader and one refusal model (14 December 2026); and maximum entropy of a declared support and constraints (Phase 281), derived by `maxent.maximum_entropy` from the log-partition function and read from the frame's own phrase `derive maximum entropy density on ...` by `ask_maximum_entropy`, whose constraints `maxent.parse_constraints` reads (14 December 2026); and the eigenvalue problem of a declared equation and two conditions (Phase 282), solved by `spectral.eigenvalue_problem` and read from the frame's own phrase `solve eigenvalue problem for ...` by `ask_eigenvalue_problem`, with a Robin end still reaching the frame that solves it (14 December 2026); and the transmission coefficient of a declared potential and energy relation (Phase 283), solved by `spectral.transmission` from the matching conditions at `x = 0` and read from the frame's own phrase `derive transmission coefficient for ...` by `ask_transmission` (14 December 2026); and the radix-2 FFT of a declared size and direction (Phase 284), derived by `fft_derivation.derive_fft` and read from the frame's own phrase `derive decimation-in-frequency fft for N = ...` by `ask_fft` (14 December 2026) | `tool plan` |
 | `exact_bound.py` | a named real to k bits, with the bound: `tool bound <real> to <k> bits` asks the value's own process for a rational within `2**-k`, states that bound and the interval it names, answers a value held exactly with a bound of zero, and refuses a depth past the declared cap of 4096 bits | `tool bound` |
 | `exact_compare.py` | an order question answered exactly: `tool compare <a>, <b>` decides which of two written reals is below the other by exact rational arithmetic, reports the precision at which they separated with both rationals and the slack as its certificate (no budget at all where both sides are rationals known exactly, the study's §6a repair), refuses by name when the declared budget of 96 bits runs out first, and reports the 53-bit rounded answer beside it as the item's control — computed as exact rational rounding, so no float sits on the path | `tool compare` |

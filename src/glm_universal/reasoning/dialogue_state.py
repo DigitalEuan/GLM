@@ -47,7 +47,7 @@ from dataclasses import dataclass, field as _field
 from fractions import Fraction
 from typing import Dict, List, Optional, Sequence, Tuple
 
-from ..runtime.conversation import FollowUpError, Turn
+from ..runtime.conversation import FollowUpError, Mention, Turn
 from ..runtime.discourse import ColumnBinding, Discourse
 from . import dialogue_tasks as T
 from .derivation_planner import render
@@ -77,6 +77,30 @@ BINDING: Tuple[str, ...] = ("pronoun", "prior", "plural")
 
 _VALUE = re.compile(r"=\s*(-?\d+(?:\.\d+)?)\s+([A-Za-z]+)")
 _FIELD = re.compile(r"\b([a-z][a-z0-9_]+)\s+of\b")
+
+#: The set-capable operations added by the tie-forward round.
+_END_WORDS = {
+    "largest": "largest", "highest": "largest", "maximum": "largest",
+    "greatest": "largest", "most": "largest", "biggest": "largest",
+    "smallest": "smallest", "lowest": "smallest", "minimum": "smallest",
+    "least": "smallest"}
+_EXTREMUM_PATTERN = "|".join(
+    re.escape(word) for word in sorted(_END_WORDS, key=len, reverse=True))
+_SET_MANY = re.compile(
+    r"^(?:describe|show)\s+(?:them\s+all|all\s+of\s+them|each\s+of\s+them|"
+    r"every\s+one\s+of\s+them)$", re.I)
+_SET_FIELD = re.compile(
+    r"^field\s+([A-Za-z][A-Za-z0-9_]*)\s+(?:of|for)\s+"
+    r"(?:each\s+of\s+them|all\s+of\s+them|them\s+all|"
+    r"each\s+one\s+of\s+them|every\s+one\s+of\s+them)$", re.I)
+_SET_EXTREMUM = re.compile(
+    rf"^which(?:\s+one)?\s+of\s+them\s+(?:has|have)\s+the\s+"
+    rf"({_EXTREMUM_PATTERN})\s+([A-Za-z][A-Za-z0-9_]*)$", re.I)
+_SET_EXTREMUM_SHORT = re.compile(
+    rf"^({_EXTREMUM_PATTERN})\s+([A-Za-z][A-Za-z0-9_]*)\s+"
+    rf"(?:of|over|among)\s+(?:them|all\s+of\s+them|"
+    rf"each\s+of\s+them|them\s+all)$", re.I)
+_NEW_KINDS = ("describe-many", "field-of-each", "extremum-over-present")
 
 
 @dataclass(frozen=True)
@@ -124,9 +148,11 @@ class Dialogue(Discourse):
     discourse round did; ``states`` is one :class:`TurnState` per turn.
     """
 
-    def __init__(self, session=None, surfaces: bool = True):
+    def __init__(self, session=None, surfaces: bool = True,
+                 set_ops: bool = True):
         super().__init__(session, surfaces=surfaces)
         self.states: List[TurnState] = []
+        self.set_ops = set_ops
 
     # -- one turn ------------------------------------------------------------
 
@@ -137,6 +163,14 @@ class Dialogue(Discourse):
         shape = self.shape_of(text)
         if shape in BINDING and self.states and self.states[-1].outcome == "refuse":
             self._carry(text, shape)
+        op = self._set_op_kind(text)
+        if op is not None:
+            try:
+                return self._set_op_ask(text, shape, op)
+            except FollowUpError as error:
+                self._note(text, shape, "refuse", candidates=error.considered,
+                           reason=error.reason)
+                raise
         try:
             solution = super().ask(text)
         except FollowUpError as error:
@@ -174,6 +208,283 @@ class Dialogue(Discourse):
                    fields=tuple(dict.fromkeys(_FIELD.findall(text.lower()))),
                    scale=scale, scale_word=word, value=value,
                    value_text=shown)
+
+    # -- set-capable operations after a tie (the tie-forward round) ----------
+
+    def _record(self, text, asked, solution, binding):
+        turn = super()._record(text, asked, solution, binding)
+        if solution.ok and solution.kind in _NEW_KINDS:
+            rows = tuple(solution.payload.get("answer_rows", ()))
+            if len(rows) >= 2:
+                self._groups[turn.index] = rows
+        return turn
+
+    def _mentions_of(self, index: int, solution) -> Tuple[Mention, ...]:
+        if solution.ok and solution.kind in _NEW_KINDS:
+            out: List[Mention] = []
+            for name in solution.payload.get("answer_rows", ()):
+                hit = self._lookup(name)
+                if hit is not None:
+                    domain, resolved = hit
+                    out.append(Mention(name=resolved, domain=domain,
+                                       turn=index, side="answer"))
+            if out:
+                return tuple(out)
+        return super()._mentions_of(index, solution)
+
+    def _set_op_kind(self, text: str):
+        """The tie-forward operation a set-capable phrasing asks, or ``None``."""
+        if not self.set_ops:
+            return None
+        s = re.sub(r"\s+", " ", text.strip()).rstrip("?.!").strip().lower()
+        if _SET_MANY.match(s):
+            return ("describe-many", None)
+        found = _SET_FIELD.match(s)
+        if found:
+            return ("field-of-each", found.group(1))
+        found = _SET_EXTREMUM.match(s) or _SET_EXTREMUM_SHORT.match(s)
+        if found:
+            end = _END_WORDS.get(found.group(1), "largest")
+            return ("extremum-over-present", (end, found.group(2)))
+        return None
+
+    def _set_members(self, text: str) -> Tuple[Tuple[str, ...], int]:
+        """The newest set-valued referent, or a named refusal."""
+        if not self._turns:
+            raise FollowUpError(
+                "no-antecedent",
+                f"{text!r}: no earlier turn names a set for 'them' to stand for")
+        for turn in reversed(self._turns):
+            if turn.index in self._groups:
+                members = tuple(self._groups[turn.index])
+                if len(members) >= 2:
+                    return members, turn.index
+            for side in ("answer", "subject"):
+                names = tuple(dict.fromkeys(m.name for m in turn.side(side)))
+                if not names:
+                    continue
+                if len(names) >= 2:
+                    return names, turn.index
+                raise FollowUpError(
+                    "number-mismatch",
+                    f"{text!r}: 'them' is plural and turn {turn.index} offers "
+                    f"one row ({names[0]})",
+                    considered=tuple(m.name for m in turn.mentions))
+        raise FollowUpError(
+            "no-antecedent",
+            f"{text!r}: no earlier turn names a set for 'them' to stand for")
+
+    def _set_op_ask(self, text: str, shape: Optional[str], op):
+        from ..runtime.parser import Query
+        from ..runtime.solution import Solution, Step
+        kind, data = op
+        try:
+            members, source = self._set_members(text)
+            if kind == "describe-many":
+                solution = self._describe_many(text, members, source)
+            elif kind == "field-of-each":
+                solution = self._field_of_each(text, data, members, source)
+            else:
+                end, field = data
+                solution = self._extremum_over_present(
+                    text, end, field, members, source)
+        except FollowUpError as error:
+            self._record_refusal(text, error)
+            raise
+        self._record(text, text, solution, None)
+        self._note_solution(text, shape, solution)
+        return solution
+
+    def _describe_many(self, text: str, members: Tuple[str, ...],
+                       source: int):
+        from ..runtime.parser import Query
+        from ..runtime.solution import Solution, Step
+        cells = []
+        for row in members:
+            asked = f"describe {row}"
+            solution = self._ask_one(asked)
+            cells.append({"row": row, "asked": asked, "ok": bool(solution.ok),
+                          "kind": solution.kind, "answer": solution.answer})
+        missing = tuple(c["row"] for c in cells if not c["ok"])
+        if missing:
+            raise FollowUpError(
+                "column-incomplete",
+                f"{text!r}: {len(missing)} of the {len(members)} rows of set "
+                f"turn {source} do not describe ({', '.join(missing[:6])})",
+                considered=members)
+        lines = "; ".join(f"{c['row']}: {c['answer']}" for c in cells)
+        answer = (f"the {len(members)} rows of set turn "
+                  f"{source}, each described alone -- {lines}")
+        query = Query(raw=text, normalised=text.strip(), kind="unknown",
+                      rule="dialogue:describe-many",
+                      trace=(f"dialogue: set turn {source}",))
+        steps = tuple(Step(c["row"], c["asked"], c["answer"]) for c in cells)
+        return Solution(
+            query=query, kind="describe-many", answer=answer, steps=steps,
+            ok=True,
+            payload={"members": list(members), "cells": cells,
+                     "answer_rows": list(members), "source_turn": source})
+
+    def _field_of_each(self, text: str, field: str,
+                       members: Tuple[str, ...], source: int):
+        from ..runtime import fields as fl
+        from ..runtime.parser import Query
+        from ..runtime.solution import Solution, Step
+        from .coordinate_order import as_exact
+        surface = self.session.field_surface
+        cells = []
+        present: List[Tuple[str, str]] = []
+        absent: List[str] = []
+        tables: List[str] = []
+        steps: List[Step] = []
+        for row in members:
+            try:
+                found = surface.field(field, row)
+            except fl.FieldError:
+                found = None
+            if found is None:
+                absent.append(row)
+                cells.append({"row": row, "ok": False,
+                              "answer": f"no {field}"})
+                steps.append(Step(row, f"field {field} of {row}",
+                                  f"no {field}"))
+                continue
+            exact = as_exact(found.value)
+            exact_text = str(exact) if exact is not None else found.rendered
+            present.append((row, exact_text))
+            if found.table not in tables:
+                tables.append(found.table)
+            cells.append({
+                "row": row, "ok": True, "exact": exact_text,
+                "rendered": found.rendered, "table": found.table,
+                "derived": found.derived,
+                "answer": f"{field} of {row} = {found.rendered}"})
+            steps.append(Step(row, f"field {field} of {row}",
+                              found.rendered))
+        if not present:
+            raise FollowUpError(
+                "field-absent",
+                f"{text!r}: none of the {len(members)} rows in set turn "
+                f"{source} has a reading of {field!r}; rows tried: "
+                f"{', '.join(members)}", considered=members)
+        if len(tables) > 1:
+            raise FollowUpError(
+                "mixed-scale",
+                f"{text!r}: {field!r} is read from {len(tables)} tables "
+                f"({', '.join(tables)}) across the set; the rows are not one "
+                f"column", considered=members)
+        parts = []
+        for cell in cells:
+            if cell["ok"]:
+                suffix = " (derived)" if cell["derived"] else ""
+                parts.append(f"{cell['row']}: {cell['exact']}{suffix}")
+            else:
+                parts.append(f"{cell['row']}: no {field}")
+        answer = (f"{field} for each of the {len(members)} rows of set "
+                  f"turn {source}: {len(present)} have a reading and "
+                  f"{len(absent)} do not -- {'; '.join(parts)}")
+        query = Query(raw=text, normalised=text.strip(), kind="unknown",
+                      rule="dialogue:field-of-each",
+                      trace=(f"dialogue: set turn {source}",
+                             f"dialogue: field {field}"))
+        return Solution(
+            query=query, kind="field-of-each", answer=answer,
+            steps=tuple(steps), ok=True,
+            payload={"field": field, "members": list(members),
+                     "cells": cells,
+                     "present": present, "absent": tuple(absent),
+                     "answer_rows": list(members), "source_turn": source})
+
+    def _extremum_over_present(self, text: str, end: str, field: str,
+                               members: Tuple[str, ...], source: int):
+        from ..runtime import fields as fl
+        from ..runtime.parser import Query
+        from ..runtime.solution import Solution, Step
+        from .coordinate_order import as_exact
+        surface = self.session.field_surface
+        present = []
+        omitted = []
+        tables: List[str] = []
+        cells = []
+        steps: List[Step] = []
+        for row in members:
+            try:
+                found = surface.field(field, row)
+            except fl.FieldError:
+                found = None
+            if found is None:
+                omitted.append(row)
+                cells.append({"row": row, "ok": False,
+                              "answer": f"no {field}"})
+                continue
+            exact = as_exact(found.value)
+            if exact is None:
+                raise FollowUpError(
+                    "not-ordered",
+                    f"{text!r}: {field} of {row} is {found.rendered!r}, "
+                    f"which is a label rather than a quantity; a set of "
+                    f"labels has no extremum",
+                    considered=members)
+            if found.table not in tables:
+                tables.append(found.table)
+            present.append((row, exact, found))
+            cells.append({"row": row, "ok": True, "exact": str(exact),
+                          "rendered": found.rendered,
+                          "table": found.table})
+            steps.append(Step(row, f"field {field} of {row}",
+                              found.rendered))
+        if not present:
+            raise FollowUpError(
+                "field-absent",
+                f"{text!r}: none of the {len(members)} rows in set turn "
+                f"{source} has a reading of {field!r}; rows tried: "
+                f"{', '.join(members)}", considered=members)
+        if len(tables) > 1:
+            raise FollowUpError(
+                "mixed-scale",
+                f"{text!r}: {field!r} is read from {len(tables)} tables "
+                f"({', '.join(tables)}) across the set; the rows are not one "
+                f"column", considered=members)
+        values = [entry[1] for entry in present]
+        best = max(values) if end == "largest" else min(values)
+        winners = tuple(entry[0] for entry in present if entry[1] == best)
+        rendered = next(entry[2].rendered for entry in present
+                        if entry[1] == best)
+        rest = [value for value in values if value != best]
+        runner_up = (max(rest) if end == "largest" else min(rest)) if rest \
+            else None
+        names = ", ".join(winners)
+        who = (f"{len(winners)} rows -- {names}"
+               if len(winners) > 1 else names)
+        left = (f"{len(omitted)} rows are omitted for having no reading: "
+                f"{', '.join(omitted)}" if omitted else "no row is omitted")
+        gap = ("" if runner_up is None else
+               f", ahead of the next distinct value by an exact "
+               f"{abs(best - runner_up)}")
+        steps.append(Step(
+            "the extremum over the present rows",
+            f"{len(present)} of {len(members)} rows hold {field}",
+            f"{rendered} attained by {who}"))
+        answer = (f"the {end} {field} over the "
+                  f"{len(present)} present rows of the {len(members)} in set "
+                  f"turn {source} is {rendered}, attained by {who}{gap}; "
+                  f"{left}; every present row read on the {tables[0]} scale "
+                  f"exactly")
+        query = Query(raw=text, normalised=text.strip(), kind="unknown",
+                      rule="dialogue:extremum-over-present",
+                      trace=(f"dialogue: set turn {source}",
+                             f"dialogue: field {field}",
+                             f"dialogue: end {end}"))
+        return Solution(
+            query=query, kind="extremum-over-present", answer=answer,
+            steps=tuple(steps), ok=True,
+            payload={"end": end, "field": field, "exact": str(best),
+                     "rendered": rendered, "winners": list(winners),
+                     "omitted": list(omitted),
+                     "present": [entry[0] for entry in present],
+                     "members": list(members), "cells": cells,
+                     "answer_rows": list(winners), "source_turn": source,
+                     "table": tables[0]})
 
     # -- R: a refusal is carried ---------------------------------------------
 

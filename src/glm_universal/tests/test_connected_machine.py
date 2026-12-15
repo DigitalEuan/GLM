@@ -245,9 +245,12 @@ class TestTheToolbox(unittest.TestCase):
                                    "bit_cost",
                                    # 15 December 2026 (Phase 293): `tool layer
                                    # escalation`, the layer-escalation
-                                   # instrument; and Phase 299: `tool simplex`,
-                                   # the exact rational two-phase simplex.
-                                   "layer_escalation", "exact_simplex"})
+                                   # instrument; Phase 299: `tool simplex`,
+                                   # the exact rational two-phase simplex; and
+                                   # Phase 300: `tool tie-forward`, the
+                                   # set-capable operations after a tie.
+                                   "layer_escalation", "exact_simplex",
+                                   "tie_forward"})
 
     def test_every_tool_names_a_lean_file_and_a_study_that_exist(self):
         # 31 October 2026: a file lost in the October 2026 reorganisation
