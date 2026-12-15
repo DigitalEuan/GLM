@@ -26,6 +26,11 @@ What it is not: not a measure of whether the aim is reached, and not a way to
 raise the ledger.  A ``derive`` counts when a fresh interpreter re-derives it
 (`AIM.md`, guardrail 3), never because a census names an engine.
 
+*Last altered 15 December 2026 (Phase 286: the probe is twenty-six questions, so
+the report prints the question count from the probe itself instead of a typed
+20, the reach targets are read from the declared pass mark, and the reader that
+names a question-frame answer is named as `frames` instead of `grammar`).*
+
 *Last altered 14 December 2026 (Phase 276: ``--eval`` reads the stored report
 of the three scored sets and launches no fresh interpreter; when the file is
 absent it names the one command that takes it).*
@@ -59,7 +64,7 @@ from collections import Counter
 from fractions import Fraction
 from typing import Dict, List, Mapping, Optional
 
-from .blockers import DATA_PATH, faculty_ledger
+from .blockers import DATA_PATH, PASS_MARK, PROBE, faculty_ledger
 from .exact_forms import decimal
 
 __all__ = [
@@ -68,10 +73,14 @@ __all__ = [
 ]
 
 #: The aim's gates, as `AIM.md` states them.  They are targets, not figures.
+#: The reach targets are read from the declared pass mark and probe size, so a
+#: widened probe changes them in exactly one place (:data:`blockers.PASS_MARK`).
 TARGETS: Dict[str, str] = {
     "derived_count": "rises toward the live census below",
-    "language_probe_correct": ">= 10 / 20 canonical (from 2 / 20)",
-    "language_probe_wrong": "<= 1 / 20",
+    "language_probe_correct": (
+        f">= {PASS_MARK['correct_at_least']} / {len(PROBE)} canonical "
+        f"(from 2 / {len(PROBE)})"),
+    "language_probe_wrong": f"<= {PASS_MARK['wrong_at_most']} / {len(PROBE)}",
     "confident_wrong": "0, always",
 }
 
@@ -179,6 +188,8 @@ def reader_of(solution: object) -> str:
             return "typed planner"
         if payload.get("chain") is not None:
             return "stepwise"
+        if payload.get("surface") == "frames":
+            return "frames"
     return "grammar"
 
 
@@ -385,40 +396,46 @@ def report(do_eval: bool = False, do_deep: bool = False,
     out.extend(("", "3. Language reach"))
     out.append("  -- the grammar alone (the cached blockers run)")
     grammar = got["probe"]
+    total = len(PROBE)
     if grammar is None:
         out.append("  (no cached blockers.json; run glm_universal.reasoning."
                    "blockers to populate it)")
     else:
-        out.append(_line("probe correct", f"{grammar['correct']} / 20",
+        out.append(_line("probe correct", f"{grammar['correct']} / {total}",
                          TARGETS["language_probe_correct"]))
-        out.append(_line("probe wrong", f"{grammar['wrong']} / 20",
+        out.append(_line("probe wrong", f"{grammar['wrong']} / {total}",
                          TARGETS["language_probe_wrong"]))
-        out.append(_line("probe refused", f"{grammar['refused']} / 20"))
+        out.append(_line("probe refused", f"{grammar['refused']} / {total}"))
         same = grammar["paraphrase_same"]
-        out.append(_line("paraphrase kept the verdict", f"{same} / 20",
-                         "the answer that moved is 20 minus this"))
+        out.append(_line("paraphrase kept the verdict", f"{same} / {total}",
+                         f"the answer that moved is {total} minus this"))
 
-    #  The same twenty questions on the path a question actually takes: the
+    #  The same declared questions on the path a question actually takes: the
     #  router, whose last surface is the typed planner.  Run live, never
     #  cached -- a stale reach figure is worse than an absent one -- unless
     #  the caller has just taken it and passes it in.
     live = reach if reach is not None else reach_on_the_question_path()
+    live_total = live["questions"]
     out.append("  -- the question path (the router, run live now)")
-    out.append(_line("probe correct", f"{live['canonical']['correct']} / 20",
+    out.append(_line("probe correct",
+                     f"{live['canonical']['correct']} / {live_total}",
                      TARGETS["language_probe_correct"]))
-    out.append(_line("probe wrong", f"{live['canonical']['wrong']} / 20",
+    out.append(_line("probe wrong",
+                     f"{live['canonical']['wrong']} / {live_total}",
                      TARGETS["language_probe_wrong"]))
-    out.append(_line("probe refused", f"{live['canonical']['refused']} / 20"))
+    out.append(_line("probe refused",
+                     f"{live['canonical']['refused']} / {live_total}"))
     out.append(_line("the same, paraphrased",
                      f"{live['paraphrased']['correct']} correct, "
                      f"{live['paraphrased']['wrong']} wrong, "
                      f"{live['paraphrased']['refused']} refused"))
-    out.append(_line("paraphrase kept the verdict", f"{live['stable']} / 20",
-                     "all twenty is the target"))
+    out.append(_line("paraphrase kept the verdict",
+                     f"{live['stable']} / {live_total}",
+                     f"all {live_total} is the target"))
 
     #  Whose reading each figure is.  The router's last surface is the typed
     #  planner, the grammar and stepwise together, so the surface's name alone
-    #  would let 19 / 20 be read as the typed planner's own.
+    #  would let 19 / 26 be read as the typed planner's own.
     for which in ("canonical", "paraphrased"):
         said = "; ".join(
             f"{name} {b['correct']} correct, {b['wrong']} wrong, "
@@ -426,21 +443,21 @@ def report(do_eval: bool = False, do_deep: bool = False,
             for name, b in sorted(live["by_reader"][which].items()))
         out.append(_line(f"by reader ({which})", said))
     said = "; ".join(
-        f"{name} {sum(b.values())} of 20"
+        f"{name} {sum(b.values())} of {live_total}"
         for name, b in sorted(live["by_surface"]["canonical"].items()))
     out.append(_line("by surface (canonical)", said))
     said = "; ".join(f"{name} {count}" for name, count
                      in sorted(live["by_frame"]["canonical"].items()))
     out.append(_line("the plan that answered (canonical)", said))
     out.append(_line("answers carrying a plan",
-                     f"{live['plans_named']['canonical']} of 20 canonical, "
-                     f"{live['plans_named']['paraphrased']} of 20 "
-                     f"paraphrased"))
+                     f"{live['plans_named']['canonical']} of {live_total} "
+                     f"canonical, {live['plans_named']['paraphrased']} of "
+                     f"{live_total} paraphrased"))
     for which in ("canonical", "paraphrased"):
         classes = live["by_faculty"][which]
         said = "; ".join(f"{name} {count}"
                          for name, count in sorted(classes.items()))
-        unplanned = 20 - sum(classes.values())
+        unplanned = live_total - sum(classes.values())
         out.append(_line(f"derive or recall ({which})",
                          f"{said}; {unplanned} with no plan",
                          "recall is not a derive (AIM.md)"))

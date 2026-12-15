@@ -189,7 +189,7 @@ runs locally, and their logs in `scripts/logs/` are read by the next round.
 | second reading | `python3 -m glm_universal.tools second-reading` | **<!--figure:secondread-adopted-->1<!--/figure-->** of **<!--figure:secondread-configurations-->6<!--/figure-->** declared guard configurations is adopted — `<!--figure:secondread-shipped-->strict+margin<!--/figure-->` takes the program-text operation to **<!--figure:secondread-program-correct-->422<!--/figure-->** correct and **<!--figure:secondread-program-wrong-->0<!--/figure-->** wrong, giving up **<!--figure:secondread-given-up-->105<!--/figure-->** answers where matched refusal removes **<!--figure:secondread-matched-removes-->3<!--/figure-->** of the thirteen |
 | field surface | `python3 -m glm_universal.tools fieldsurface` | the surface answers **<!--figure:fieldsurface-moved-->9<!--/figure-->** of the **<!--figure:fieldsurface-held-->10<!--/figure-->** questions the oracle found held and unreachable — exactly the **<!--figure:fieldsurface-predicted-->9<!--/figure-->** declared reachable before the run — taking the probe from **<!--figure:fieldsurface-parsed-before-->6<!--/figure-->** parsed to **<!--figure:fieldsurface-parsed-after-->15<!--/figure-->**; it is `table`, not reasoning |
 | ordering operation | `python3 -m glm_universal.tools ordering` | the operation answers **<!--figure:ordering-answered-->4<!--/figure-->** of the **<!--figure:ordering-declared-count-->7<!--/figure-->** comparisons declared before the run and refuses **<!--figure:ordering-refused-->3<!--/figure-->** under **<!--figure:ordering-reasons-->3<!--/figure-->** named reasons — **<!--figure:ordering-as-declared-->7<!--/figure-->** of **<!--figure:ordering-declared-count-->7<!--/figure-->** as declared — and closes the last held-and-unreachable probe question, taking it to **<!--figure:ordering-parsed-after-->16<!--/figure-->** parsed |
-| typed planner | `python3 -m glm_universal.tools plans` | the frozen probe through the planner scores **<!--figure:plans-probe-correct-->stale<!--/figure-->** correct, **<!--figure:plans-probe-wrong-->stale<!--/figure-->** wrong, **<!--figure:plans-probe-refused-->stale<!--/figure-->** refused; **<!--figure:plans-held-correct-->stale<!--/figure-->** correct and **<!--figure:plans-held-correct-refusal-->stale<!--/figure-->** correct refusals of **<!--figure:plans-held-total-->stale<!--/figure-->** held-out questions with **<!--figure:plans-held-wrong-->stale<!--/figure-->** wrong; the hostile stress set **<!--figure:plans-stress-wrong-->stale<!--/figure-->** wrong |
+| typed planner | `python3 -m glm_universal.tools plans` | the frozen probe through the planner scores **<!--figure:plans-probe-correct-->19<!--/figure-->** correct, **<!--figure:plans-probe-wrong-->0<!--/figure-->** wrong, **<!--figure:plans-probe-refused-->7<!--/figure-->** refused; **<!--figure:plans-held-correct-->86<!--/figure-->** correct and **<!--figure:plans-held-correct-refusal-->22<!--/figure-->** correct refusals of **<!--figure:plans-held-total-->110<!--/figure-->** held-out questions with **<!--figure:plans-held-wrong-->1<!--/figure-->** wrong; the hostile stress set **<!--figure:plans-stress-wrong-->0<!--/figure-->** wrong |
 | extremum operation | `python3 -m glm_universal.tools extremum` | the operation folds **<!--figure:extremum-answered-->4<!--/figure-->** of the **<!--figure:extremum-declared-count-->8<!--/figure-->** columns declared before the run and refuses **<!--figure:extremum-refused-->4<!--/figure-->** under all **<!--figure:extremum-reasons-->4<!--/figure-->** of its named reasons — **<!--figure:extremum-as-declared-->8<!--/figure-->** of **<!--figure:extremum-declared-count-->8<!--/figure-->** as declared — and reports **<!--figure:extremum-ties-->1<!--/figure-->** tie as a tie rather than resolving it |
 | scale conversions | `python3 -m glm_universal.tools scales` | the declared table of **<!--figure:scales-rows-->10<!--/figure-->** scales over **<!--figure:scales-quantities-->4<!--/figure-->** quantities answers **<!--figure:scales-answered-->7<!--/figure-->** of the **<!--figure:scales-declared-->12<!--/figure-->** questions declared before the run and refuses **<!--figure:scales-refused-->5<!--/figure-->** — **<!--figure:scales-as-declared-->12<!--/figure-->** of **<!--figure:scales-declared-->12<!--/figure-->** as declared — and relates **<!--figure:scales-bridged-->8<!--/figure-->** of the **<!--figure:scales-pairs-->7,875<!--/figure-->** pairs of the **<!--figure:scales-numeric-->126<!--/figure-->** numeric scales, leaving every other pair refused |
 | corpus resample | `python3 -m glm_universal.tools corpus-resample` | every sub-corpus that drops one Lean file (**171**) and every stride offset (**22** and **45**), read off one census of **4,572** declaration and **4,572** goal queries under ten rankings: **1** effect among **18** reading-and-set pairs (`native2` ≥ `features` on the declarations, **99.4 %** / **95.5 %**); W2, W4, W6, N1, N2 and the three post-hoc readings draws; the control `native2` = `features2` holds in **88.3 %** / **77.3 %**; **6 / 7** marks met; the citation index reads one-letter bound variables as citations (**3,231** of **15,012** edges) |
@@ -279,7 +279,7 @@ runs locally, and their logs in `scripts/logs/` are read by the next round.
 | measurands | `python3 -m glm_universal.tools measurands` | kinds of quantity, temperature levels and differences, the SI's defining constants: **10 / 10** kind, **15 / 15** temperature and **6 / 6** constant cases as declared, **0** wrong; the dimension-only control answers all **5** kind mismatches; **5 / 5** amended earlier verdicts; rounds one to four held; **17 / 17** chain scripts `VERIFIED`, every mutation rejected; 7 of 7 marks met |
 | integer decision | `python3 -m glm_universal.tools integer-decision` | the Omega test behind `INTEGER_UNDECIDED`: **22 / 22** declared questions as declared, **0** wrong (round three refused all 22); the declared battery **600 / 600** in agreement with enumeration, **0** undecided (round three **31**); **22 / 22** scripts `VERIFIED True`, **22 / 22** mutated Omega trees rejected; round three's corpus unchanged; 6 of 6 marks met |
 | confidence floor | `python3 -m glm_universal.tools confidence-floor` | a declared grid of **7** thresholds hunted at **5** rates over an exact channel census: the working threshold **9999/10000** up to 1/50, **999/1000** at 1/20, **none** at 1/10 (there the graded answer, not a refusal); the promise `P(wrong \| answered) ≤ 1 − t` kept in **210 / 210** cells, and in **210 / 210** with the rate overdeclared (**30** broken underdeclared); **15 / 16** runtime programs as declared, one declaration wrong; **6 / 7** marks |
-| blockers probe | `python3 -m glm_universal.tools blockers` | the pre-registered language probe scores **<!--figure:probe-correct-->stale<!--/figure-->** correct, **<!--figure:probe-wrong-->stale<!--/figure-->** wrong, **<!--figure:probe-refused-->stale<!--/figure-->** refused of **<!--figure:probe-questions-->stale<!--/figure-->** — **below the declared pass mark of <!--figure:probe-pass-mark-->stale<!--/figure-->**, a declared failure |
+| blockers probe | `python3 -m glm_universal.tools blockers` | the pre-registered language probe scores **<!--figure:probe-correct-->2<!--/figure-->** correct, **<!--figure:probe-wrong-->1<!--/figure-->** wrong, **<!--figure:probe-refused-->23<!--/figure-->** refused of **<!--figure:probe-questions-->26<!--/figure-->** — **below the declared pass mark of <!--figure:probe-pass-mark-->13<!--/figure-->**, a declared failure |
 | pipeline kit (rule induction) | `python3 -m glm_universal.tools pipeline-kit` | the owner's pipeline kit in the GLM: its bridge **0** failures in **2,000** words on `leech2`; `tool induce` over **15** families and **2,250** queries: **2,121** right, **0** wrong, **129** refused, against **12** and **19** wrong for the eager controls; `flood_fill` and `bfs_shortest` **0 → 49 / 50** each; 12 of 12 marks ([`PIPELINE_KIT_STUDY.md`](studies/PIPELINE_KIT_STUDY.md)) |
 | colour induction | `python3 -m glm_universal.tools colour-induction` | `tool induce` on colour grids and objects, and `tool arc` on the 50 stored ARC tasks: **683** right, **0** wrong, **397** refused of **1,080** in-vocabulary queries; ARC **2** of **50** right, **0** wrong; 8 of 12 marks ([`COLOUR_INDUCTION_STUDY.md`](studies/COLOUR_INDUCTION_STUDY.md)) |
 | frame plane | `python3 -m glm_universal.tools frame-plane` | `tool frame` in 1+2 dimensions: **536** right, **0** wrong of **1,080** inside its families, **0** wrong of **360** outside; Thomas–Wigner **60 / 60** with the exact Wigner rotation; 8 of 8 marks ([`COLOUR_INDUCTION_STUDY.md`](studies/COLOUR_INDUCTION_STUDY.md)) |
@@ -434,17 +434,17 @@ of the thirteen. What the guards promise rather than score is proved in
 [`SECOND_READING_STUDY.md`](studies/SECOND_READING_STUDY.md).
 
 **What blocks fuller reasoning, measured rather than asserted.** The
-pre-registered language probe — **<!--figure:probe-questions-->stale<!--/figure-->**
-questions, pass mark **<!--figure:probe-pass-mark-->stale<!--/figure-->** — scores
-**<!--figure:probe-correct-->stale<!--/figure-->** correct,
-**<!--figure:probe-wrong-->stale<!--/figure-->** wrong,
-**<!--figure:probe-refused-->stale<!--/figure-->** refused: a declared failure,
+pre-registered language probe — **<!--figure:probe-questions-->26<!--/figure-->**
+questions, pass mark **<!--figure:probe-pass-mark-->13<!--/figure-->** — scores
+**<!--figure:probe-correct-->2<!--/figure-->** correct,
+**<!--figure:probe-wrong-->1<!--/figure-->** wrong,
+**<!--figure:probe-refused-->23<!--/figure-->** refused: a declared failure,
 kept as one. Widening the lexicon to
-**<!--figure:probe-lexicon-held-->stale<!--/figure-->** of the probe's
-**<!--figure:probe-lexicon-words-->stale<!--/figure-->** content words moved the
+**<!--figure:probe-lexicon-held-->59<!--/figure-->** of the probe's
+**<!--figure:probe-lexicon-words-->88<!--/figure-->** content words moved the
 score by nothing, so the binding blocker is the absence of a parser from open
 language to a query kind, and only
-**<!--figure:probe-derived-->stale<!--/figure-->** measured results are derivation
+**<!--figure:probe-derived-->7<!--/figure-->** measured results are derivation
 rather than lookup or addressing. Write-up:
 [`BLOCKERS_STUDY.md`](studies/BLOCKERS_STUDY.md).
 
@@ -1746,12 +1746,12 @@ refused, which is what *declared* costs. `tools scales`. Write-up:
 
 **Typed question plans.** `runtime/semantic_plan.py` is the bridge from an
 English question to the operations the session already has:
-**<!--figure:plans-frames-->stale<!--/figure-->** frames, each of which reads one
+**<!--figure:plans-frames-->26<!--/figure-->** frames, each of which reads one
 shape of question into a plan whose slots are grounded against the field
 surface and the row's own fields, run, and accepted only when every licensed
 plan agrees; with none licensed the answer is the grammar's own. Two frames
 compute — exact integer arithmetic, and conversion over a declared table of
-**<!--figure:plans-units-->stale<!--/figure-->** units whose factors are
+**<!--figure:plans-units-->17<!--/figure-->** units whose factors are
 definitions. Reached with `GLM.py --plan` or
 `GeometricSession.ask_planned`; measured by `tools plans` on the frozen probe
 and four sets in `evaluation/heldout.py`, three of them committed before the

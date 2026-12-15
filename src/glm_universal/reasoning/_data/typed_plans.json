@@ -24,7 +24,7 @@
   "ambiguous": 1,
   "answered": 155,
   "candidates": 163,
-  "fallthrough": 35,
+  "fallthrough": 47,
   "licensed": 157,
   "refused": 6,
   "unlicensed": 6
@@ -49,12 +49,12 @@
  },
  "frozen_probe": {
   "correct": 19,
-  "refused": 1,
+  "refused": 7,
   "wrong": 0
  },
  "frozen_probe_bare": {
   "correct": 2,
-  "refused": 17,
+  "refused": 23,
   "wrong": 1
  },
  "gained_total": 147,
@@ -78,8 +78,8 @@
  "held_safe_coverage": "108/110",
  "held_total": 110,
  "pass_mark": {
-  "correct_at_least": 10,
-  "of": 20,
+  "correct_at_least": 13,
+  "of": 26,
   "wrong_at_most": 1
  },
  "preregistration": {
@@ -89,7 +89,7 @@
   "stress": "ca257db"
  },
  "probe_passed": true,
- "questions": 197,
+ "questions": 209,
  "rows": [
   {
    "answer": "'velocity' denotes dimension L T^-1",
@@ -430,6 +430,108 @@
    "verdict": "answered"
   },
   {
+   "answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'dynamics', 'extrem",
+   "bare": "refused",
+   "expect": [
+    "kraft sum"
+   ],
+   "faculty": "",
+   "frame": "",
+   "gained": false,
+   "key": "law-prefix",
+   "plan": "",
+   "planned": "refused",
+   "question": "construct prefix code with lengths 1, 2, 3, 3",
+   "reason": "no frame read the question",
+   "set": "probe-canonical",
+   "verdict": "fallthrough"
+  },
+  {
+   "answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'dynamics', 'extrem",
+   "bare": "refused",
+   "expect": [
+    "uniquely decodable"
+   ],
+   "faculty": "",
+   "frame": "",
+   "gained": false,
+   "key": "law-ud",
+   "plan": "",
+   "planned": "refused",
+   "question": "decide unique decodability: 0, 10, 110, 111",
+   "reason": "no frame read the question",
+   "set": "probe-canonical",
+   "verdict": "fallthrough"
+  },
+  {
+   "answer": "unsolved: derive: no description derives 'maximum entropy density'; the described domains are comparison, harmonics, economics",
+   "bare": "refused",
+   "expect": [
+    "f*(x) = 1/("
+   ],
+   "faculty": "",
+   "frame": "",
+   "gained": false,
+   "key": "law-maxent",
+   "plan": "",
+   "planned": "refused",
+   "question": "derive maximum entropy density on [1, 5]",
+   "reason": "no frame read the question",
+   "set": "probe-canonical",
+   "verdict": "fallthrough"
+  },
+  {
+   "answer": "QueryError: parse_query: 'solve eigenvalue problem for y(x): d2(y)/dx2 + lambda*y = 0; y(0) = 0; y(L) = 0' -- 'solve eigenvalue problem for y(x): d2(y)/dx2 + lambda*y = 0; y(0) = 0; y(L) = 0' holds 3 top-level '=' signs; a chained equality is not a single relation",
+   "bare": "refused",
+   "expect": [
+    "lambda_n = (n*pi/l)^2"
+   ],
+   "faculty": "",
+   "frame": "",
+   "gained": false,
+   "key": "law-eigen",
+   "plan": "",
+   "planned": "refused",
+   "question": "solve eigenvalue problem for y(x): d2(y)/dx2 + lambda*y = 0; y(0) = 0; y(L) = 0",
+   "reason": "no frame read the question",
+   "set": "probe-canonical",
+   "verdict": "fallthrough"
+  },
+  {
+   "answer": "unsolved: derive: no description derives 'transmission coefficient'; the described domains are comparison, harmonics, economics",
+   "bare": "refused",
+   "expect": [
+    "t = 4*k1*k2/"
+   ],
+   "faculty": "",
+   "frame": "",
+   "gained": false,
+   "key": "law-transmission",
+   "plan": "",
+   "planned": "refused",
+   "question": "derive transmission coefficient for V(x) = V0*step(x), E > V0",
+   "reason": "no frame read the question",
+   "set": "probe-canonical",
+   "verdict": "fallthrough"
+  },
+  {
+   "answer": "unsolved: derive: no description derives 'decimation-in-frequency fft'; the described domains are comparison, harmonics, economics",
+   "bare": "refused",
+   "expect": [
+    "3 stages of 4 butterflies"
+   ],
+   "faculty": "",
+   "frame": "",
+   "gained": false,
+   "key": "law-fft",
+   "plan": "",
+   "planned": "refused",
+   "question": "derive decimation-in-frequency fft for N = 8",
+   "reason": "no frame read the question",
+   "set": "probe-canonical",
+   "verdict": "fallthrough"
+  },
+  {
    "answer": "'velocity' denotes dimension L T^-1",
    "bare": "correct",
    "expect": [
@@ -766,6 +868,108 @@
    "reason": "",
    "set": "probe-paraphrase",
    "verdict": "answered"
+  },
+  {
+   "answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'dynamics', 'extrem",
+   "bare": "refused",
+   "expect": [
+    "kraft sum"
+   ],
+   "faculty": "",
+   "frame": "",
+   "gained": false,
+   "key": "law-prefix",
+   "plan": "",
+   "planned": "refused",
+   "question": "construct prefix code with lengths 1, 1, 2, 2 over 3 symbols",
+   "reason": "no frame read the question",
+   "set": "probe-paraphrase",
+   "verdict": "fallthrough"
+  },
+  {
+   "answer": "The query was not recognised as any of ['verify', 'analogy', 'describe', 'nearest', 'product', 'cluster', 'spatial', 'project', 'trilinear', 'coherence', 'report', 'angle', 'task', 'pi_groups', 'meaning', 'real', 'compare', 'measure', 'comparative', 'derive', 'field', 'ordering', 'dynamics', 'extrem",
+   "bare": "refused",
+   "expect": [
+    "uniquely decodable"
+   ],
+   "faculty": "",
+   "frame": "",
+   "gained": false,
+   "key": "law-ud",
+   "plan": "",
+   "planned": "refused",
+   "question": "decide unique decodability: 0, 01, 011",
+   "reason": "no frame read the question",
+   "set": "probe-paraphrase",
+   "verdict": "fallthrough"
+  },
+  {
+   "answer": "unsolved: derive: no description derives 'maximum entropy density'; the described domains are comparison, harmonics, economics",
+   "bare": "refused",
+   "expect": [
+    "f*(x) = 1/("
+   ],
+   "faculty": "",
+   "frame": "",
+   "gained": false,
+   "key": "law-maxent",
+   "plan": "",
+   "planned": "refused",
+   "question": "derive maximum entropy density on [a, b]",
+   "reason": "no frame read the question",
+   "set": "probe-paraphrase",
+   "verdict": "fallthrough"
+  },
+  {
+   "answer": "QueryError: parse_query: 'solve eigenvalue problem for y(x): d2(y)/dx2 + lambda*y = 0; d(y)/dx(0) = 0; d(y)/dx(L) = 0' -- 'solve eigenvalue problem for y(x): d2(y)/dx2 + lambda*y = 0; d(y)/dx(0) = 0; d(y)/dx(L) = 0' holds 3 top-level '=' signs; a chained equality is not a single relation",
+   "bare": "refused",
+   "expect": [
+    "lambda_n = (n*pi/l)^2"
+   ],
+   "faculty": "",
+   "frame": "",
+   "gained": false,
+   "key": "law-eigen",
+   "plan": "",
+   "planned": "refused",
+   "question": "solve eigenvalue problem for y(x): d2(y)/dx2 + lambda*y = 0; d(y)/dx(0) = 0; d(y)/dx(L) = 0",
+   "reason": "no frame read the question",
+   "set": "probe-paraphrase",
+   "verdict": "fallthrough"
+  },
+  {
+   "answer": "unsolved: derive: no description derives 'transmission coefficient'; the described domains are comparison, harmonics, economics",
+   "bare": "refused",
+   "expect": [
+    "t = 4*k1*k2/"
+   ],
+   "faculty": "",
+   "frame": "",
+   "gained": false,
+   "key": "law-transmission",
+   "plan": "",
+   "planned": "refused",
+   "question": "derive transmission coefficient for V(x) = V0*step(x) + alpha*delta(x), E > V0",
+   "reason": "no frame read the question",
+   "set": "probe-paraphrase",
+   "verdict": "fallthrough"
+  },
+  {
+   "answer": "unsolved: derive: no description derives 'decimation-in-time fft'; the described domains are comparison, harmonics, economics",
+   "bare": "refused",
+   "expect": [
+    "3 stages of 4 butterflies"
+   ],
+   "faculty": "",
+   "frame": "",
+   "gained": false,
+   "key": "law-fft",
+   "plan": "",
+   "planned": "refused",
+   "question": "derive decimation-in-time fft for N = 8",
+   "reason": "no frame read the question",
+   "set": "probe-paraphrase",
+   "verdict": "fallthrough"
   },
   {
    "answer": "'velocity' denotes dimension L T^-1",
@@ -3408,7 +3612,7 @@
   "adversarial",
   "stress"
  ],
- "source_digest": "2362dc4400892c039eb41b8029c6e1dc3f0ff323635ba2ebabf9f1d076374fe2",
+ "source_digest": "6fd37549dcd327b4cdc5d2754efe1a8abb9f0d651b62e919cfd6a3eabf4f9526",
  "stress_first_run": {
   "correct": 28,
   "correct-refusal": 6,
@@ -3462,13 +3666,13 @@
    "bare": {
     "correct": 2,
     "correct-refusal": 1,
-    "refused": 16,
+    "refused": 22,
     "wrong": 1
    },
    "planned": {
     "correct": 19,
     "correct-refusal": 1,
-    "refused": 0,
+    "refused": 6,
     "wrong": 0
    }
   },
@@ -3476,13 +3680,13 @@
    "bare": {
     "correct": 2,
     "correct-refusal": 1,
-    "refused": 17,
+    "refused": 23,
     "wrong": 0
    },
    "planned": {
     "correct": 19,
     "correct-refusal": 1,
-    "refused": 0,
+    "refused": 6,
     "wrong": 0
    }
   },
@@ -3502,7 +3706,7 @@
   }
  },
  "units": 17,
- "verdict": "through the planner the frozen probe scores 19 correct, 0 wrong and 1 refused of 20 against the grammar's 2, 1 and 17, and passes the mark declared before the probe was first run; on the 110 held-out questions committed before the planner existed it gives 86 correct answers and 22 correct refusals with 1 wrong, against 4, 22 and 0 through the grammar.",
+ "verdict": "through the planner the frozen probe scores 19 correct, 0 wrong and 7 refused of 26 against the grammar's 2, 1 and 23, and passes the mark declared before the probe was first run; on the 110 held-out questions committed before the planner existed it gives 86 correct answers and 22 correct refusals with 1 wrong, against 4, 22 and 0 through the grammar.",
  "wrong_rows": [
   {
    "answer": "atomic_weight_u of Fe = 1396/25 (= 55.84) -- from the element table (source), read as it is held; nothing on this path computes it",

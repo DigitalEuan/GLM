@@ -822,14 +822,23 @@ figures -- the three ledger classes, the exact share, the five census engines,
 the probe read the way `blockers` counts it, and the report's own text. A figure
 that moves is a change in the machine, so the test names each one.
 
-**Reach is read on the question path.** The probe's cached figure is the
-grammar's alone (`GeometricSession.ask`): 2 correct, 1 wrong, 17 refused, and 17
-of 20 paraphrases keeping the verdict. The same twenty questions through the
-router (`runtime.router.ask_routed`, whose last surface is the typed planner)
-score 19 correct, 0 wrong and 1 refusal, and keep the verdict on all 20, taken
-live by `derive_dashboard.reach_on_the_question_path` and printed beside the
-grammar's figure with the path named (14 December 2026). The gate is read on the
-question path; the grammar's figure stays in the record beside it.
+**Reach is read on the question path.** The probe has twenty-six questions
+since 15 December 2026: the original twenty and one for each of the six laws
+the typed planner gained on 14 December 2026, with the pass mark declared
+before the widened run at 13 of 26 with at most 1 wrong. The cached figure is
+the grammar's alone (`GeometricSession.ask`): 2 correct, 1 wrong, 23 refused,
+and 23 of 26 paraphrases keeping the verdict. The same twenty-six questions
+through the router (`runtime.router.ask_routed`, whose last surface is the
+typed planner) score 25 correct, 0 wrong and 1 refusal, and keep the verdict on
+all 26, taken live by `derive_dashboard.reach_on_the_question_path` and printed
+beside the grammar's figure with the path named (15 December 2026). The six law
+questions are read by the frames surface through the six planner laws; the
+first twenty go through the typed planner and the grammar, as before. The gate
+is read on the question path; the grammar's figure stays in the record beside
+it.
+
+*Last altered 15 December 2026 (D24: the probe is widened to twenty-six
+questions and the pass mark is declared before the widened run).*
 
 *Last altered 14 December 2026 (D24: reach is printed twice, because the figure
 the aim quoted was the grammar's, not the path a question takes).*

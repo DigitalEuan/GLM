@@ -1,6 +1,50 @@
 # Whiteboard — the round in progress
 
-## No round in flight — the ledger's derived share rises to 7 of 11 (14 December 2026, Phase 285)
+## No round in flight — the reach probe widens to 26 questions (15 December 2026, Phase 286)
+
+**The line.** Widen the reach probe: add questions the six new laws of the typed
+planner answer to the declared set, declare the pass mark before running the
+widened probe, and take the reading.
+
+**Declared before the run.** `reasoning.blockers.PROBE` gains six questions in
+the domain `derivation laws`, one per law the planner gained on 14 December
+2026, each with a declared paraphrase that is a second instance of the same
+law (the laws' readers take their own instruction form): prefix code at
+lengths 1, 2, 3, 3 and over three symbols; unique decodability of `0, 10, 110,
+111` and of `0, 01, 011`; maximum entropy on `[1, 5]` and on `[a, b]`; the
+eigenvalue problem with Dirichlet ends and with Neumann ends; transmission at
+a step and at a step with a delta; the FFT at `N = 8` decimation-in-frequency
+and decimation-in-time. The pass mark is declared again before the widened
+run: **at least 13 of 26 canonical askings correct** (half the declared set)
+with **at most 1 wrong**.
+
+**Seen.** The cached grammar-alone run reads **2 correct, 1 wrong and 23
+refused of 26** (`passed = False`; paraphrase stability 23 of 26). The
+question path, live through the router, reads **25 correct, 0 wrong and 1
+refused of 26**, all 26 paraphrases keep the verdict, and the declared mark
+`passed = True`. All six new questions are correct in both phrasings. By
+reader: typed planner 19 correct, frames 6 correct, grammar 1 refusal. By
+surface: planner 20 of 26, frames 6 of 26. Of the 19 planned answers, 7 are
+`derive` and 12 are `table`; the six frame answers carry no typed plan and
+are named by their law's reader. The probe was the one figure that did not
+move before: the declared set is wider and the path answers every new
+question.
+
+**What else moved.** The prose and tests follow the probe size from the
+declared probe and pass mark (`derive_dashboard` prints `n` and its targets
+from them). `probe_oracle`'s frozen table stays the twenty questions it was
+declared on, and its English comparison is restricted to the keys it
+translates. `typed_plans` treats a grammar `QueryError` as a refusal and its
+cache was retaken (`tools plans --write`), as was `tools blockers --write`.
+No held check ran; generated document blocks were not refreshed because
+`corpus --refresh` is held.
+
+**Next.** `BUILD_ORDER.md` #4's last operation, the rate posterior, through
+the same one-reader pattern.
+
+---
+
+## Stood — the ledger's derived share rises to 7 of 11 (14 December 2026, Phase 285)
 
 **The line.** Act on the answer given at the end of Phase 284: write a
 registered derivation for each law the planner gained this day, each with a

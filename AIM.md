@@ -5,12 +5,16 @@ it is working?" Every other document points here rather than repeating it, so th
 sentence to change if the aim ever changes. Companion to the D24 directive and
 `BUILD_ORDER.md`.*
 
-**Created 14 December 2026. Last altered 14 December 2026** (the three scored
-sets and their five rates are stated, with the derive-vs-recall split of each;
-phase 275.  Before that, same day: reach is stated as two figures, the grammar's
-and the question path's, because the 2 / 20 the aim quoted was the grammar
-alone, and the question path names the reader and the plan behind each verdict;
-phase 274).
+**Created 14 December 2026. Last altered 15 December 2026** (the probe is
+widened to twenty-six questions -- the original twenty and one for each of the
+six laws the typed planner gained on 14 December 2026 -- and the pass mark is
+declared before the widened run at 13 of 26 with at most 1 wrong; the question
+path now reads 25 / 26 and the grammar alone 2 / 26.  Before that, 14 December
+2026: the three scored sets and their five rates are stated, with the
+derive-vs-recall split of each; phase 275.  Before that, same day: reach is
+stated as two figures, the grammar's and the question path's, because the
+2 / 20 the aim quoted was the grammar alone, and the question path names the
+reader and the plan behind each verdict; phase 274).
 
 **Created 14 December 2026. Last altered 14 December 2026** (placed at the
 repository root by directive D24; the paraphrase sentence is corrected to the
@@ -107,28 +111,34 @@ stack already composes answers. Closing that gap *is* the measurement work of th
 dashboard also prints the derive share (`derived / (table + addressed + derived)`).
 
 ### 2. Reach — ordinary language that reaches those operations
-From the language probe (20 canonical questions, plus paraphrases). The figure
-is **two figures**, because a question can be put to the grammar alone or to the
-machine a user speaks to:
+From the language probe (26 canonical questions, plus paraphrases): the
+original twenty, four from each of five domains, and six more, one for each law
+the typed planner gained on 14 December 2026 (prefix code, unique decodability,
+maximum entropy, eigenvalue problem, transmission, FFT). The figure is **two
+figures**, because a question can be put to the grammar alone or to the machine
+a user speaks to:
 
 | path | correct | wrong | refused | paraphrase kept the verdict |
 |---|---|---|---|---|
-| the grammar alone (`GeometricSession.ask`; the cached `blockers` run) | 2 / 20 | 1 / 20 | 17 / 20 | 17 / 20 |
-| the question path (`runtime.router.ask_routed`; its last surface is the typed planner) | 19 / 20 | 0 / 20 | 1 / 20 | 20 / 20 |
+| the grammar alone (`GeometricSession.ask`; the cached `blockers` run) | 2 / 26 | 1 / 26 | 23 / 26 | 23 / 26 |
+| the question path (`runtime.router.ask_routed`; its last surface is the typed planner) | 25 / 26 | 0 / 26 | 1 / 26 | 26 / 26 |
 
-Both were taken on 14 December 2026, and `derive_dashboard.report()` prints
+Both were taken on 15 December 2026, and `derive_dashboard.report()` prints
 them side by side with the path named; the second is run live and cached
-nowhere. **Whose reading the 19 are** is printed with it: every probe question
-is read by the router's last surface, `planner`, and that surface is the typed
-planner, the grammar and stepwise at once. Inside it the **typed planner**
-answers 19 and its plan's frame is named for each (field 6, describe 2, and one
-each of arithmetic, compare, convert, count, dimension, gcd-lcm, meaning, prime,
-relation, returns, verify); the **grammar** gives the one refusal, which is the
-question nothing holds. So 19 of 20 is the typed planner's own, and 19 of 20
-answers carry the plan that gave them. **What the plans class themselves** is
-printed with it, because reach is not derivation: of the 19 answers, 7 are
-`derive` (a compare, arithmetic, prime, gcd, verify, a conversion, a molar mass)
-and 12 are `table` (a field or a description the register holds).
+nowhere. **Whose reading the 25 are** is printed with it: the first twenty
+questions go to the router's last surface, `planner`, and that surface is the
+typed planner, the grammar and stepwise at once. Inside it the **typed
+planner** answers 19 and its plan's frame is named for each (field 6, describe
+2, and one each of arithmetic, compare, convert, count, dimension, gcd-lcm,
+meaning, prime, relation, returns, verify); the **grammar** gives the one
+refusal, which is the question nothing holds. The six law questions are read by
+the **frames** surface and answered by the six `derivation_planner` laws, which
+the planner gained on 14 December 2026. So 25 of 26 are the system's own, and
+19 of 26 answers carry a typed plan. **What the plans class themselves** is
+printed with it, because reach is not derivation: of the 19 planned answers, 7
+are `derive` (a compare, arithmetic, prime, gcd, verify, a conversion, a molar
+mass) and 12 are `table` (a field or a description the register holds); the
+six frame answers carry no typed plan and are named by their law's reader.
 
 The rest of `BUILD_ORDER.md` #3 is now placed and taken (Phase 275):
 `evaluation.scored_sets` scores **three sets**, one fresh interpreter per
@@ -154,15 +164,15 @@ that exceeds the 300-second timeout.
 The gate is read on the **question path**, because that is the path a question
 takes, and it holds:
 
-* **canonical correct ≥ 10 / 20** — 19 / 20,
-* **wrong ≤ 1 / 20** — 0 / 20,
+* **canonical correct ≥ 13 / 26** — 25 / 26,
+* **wrong ≤ 1 / 26** — 0 / 26,
 * **paraphrase stability** — the same question asked three ways scores the same
   (`probe.stable` counts the questions whose paraphrase **kept** the canonical
-  verdict: 20 of 20 keep it. Read the figure the right way round: a larger
+  verdict: 26 of 26 keep it. Read the figure the right way round: a larger
   `probe.stable` is better).
 
-The grammar's 2 / 20 is kept beside it and is not deleted: it is the surface the
-router is measured against, and the 17 of 20 it keeps is the figure the aim
+The grammar's 2 / 26 is kept beside it and is not deleted: it is the surface the
+router is measured against, and the 23 of 26 it keeps is the figure the aim
 quoted before the question path was measured.
 
 ### Guard metric (never a target to optimise, only to hold)

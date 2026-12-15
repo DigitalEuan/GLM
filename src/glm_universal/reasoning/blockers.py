@@ -13,9 +13,10 @@ it** and **the smallest experiment that would remove it**.
 
 The pre-registered probe
 ------------------------
-:data:`PROBE` is twenty natural-language questions, four from each of five
-domains, declared here *with their scoring rule and their pass mark before
-they were run*:
+:data:`PROBE` is twenty-six natural-language questions, declared here *with
+their scoring rule and their pass mark before they were run*: the original
+twenty, four from each of five domains, and six more -- one for each law the
+typed planner gained on 14 December 2026 -- in the domain `derivation laws`:
 
 * each question is asked of :class:`glm_universal.runtime.session.GeometricSession`
   in its canonical phrasing and again in a declared paraphrase;
@@ -23,8 +24,8 @@ they were run*:
   appears in the answer or in the solution's ``expected`` mapping; **wrong**
   when it answers and the fragment does not; **refused** when it does not
   answer;
-* :data:`PASS_MARK` is the mark declared before the run: at least 10 of the 20
-  canonical askings correct, with at most 1 wrong.
+* :data:`PASS_MARK` is the mark declared before the run: at least 13 of the 26
+  canonical askings correct (half the declared set), with at most 1 wrong.
 
 The probe is a *coverage* measurement, not a safety one: a refusal costs the
 probe a point but is not a failure of the refusal contract, and the report
@@ -53,6 +54,8 @@ Exactness
 ---------
 Counts are integers and rates are :class:`~fractions.Fraction`.  No float is
 constructed anywhere in this module.
+
+*Last altered 15 December 2026 (Phase 286: the probe gains six questions, one for each law the typed planner gained on 14 December 2026, and the pass mark is declared again before the widened probe is run: at least 13 of the 26 correct with at most 1 wrong).*
 
 *Last altered 14 December 2026 (Phase 285: the ledger carries five results more, one per law the typed planner gained this day, each added only after `reasoning.derive_rule.verify` re-derived its value in a fresh interpreter).*
 
@@ -95,11 +98,16 @@ class ProbeQuestion:
     why: str
 
 
-#: The twenty questions, declared before the run.  Four from each of the five
-#: domains the round names: natural language, mathematics, physics, chemistry
-#: and program text.  The ``expect`` string is what a correct answer has to
-#: contain; it is a fragment, not a whole answer, so a right answer phrased
-#: differently still scores.
+#: The twenty-six questions.  The first twenty were declared before the first
+#: run: four from each of the five domains the round names -- natural language,
+#: mathematics, physics, chemistry and program text.  The six after them were
+#: declared before the widened probe was run (Phase 286): one for each law the
+#: typed planner gained on 14 December 2026.  For those six the declared
+#: paraphrase is a second question of the same law, because the law's reader
+#: takes its own instruction form and no second surface of those words exists
+#: yet.  The ``expect`` string is what a correct answer has to contain; it is a
+#: fragment, not a whole answer, so a right answer phrased differently still
+#: scores.
 PROBE: Tuple[ProbeQuestion, ...] = (
     # ── natural language ────────────────────────────────────────────────
     ProbeQuestion("nl-meaning", "natural language",
@@ -211,11 +219,54 @@ PROBE: Tuple[ProbeQuestion, ...] = (
                   "count the rungs of the norm family",
                   "25",
                   "a question whose answer is computed by the code itself"),
+    # ── the six laws the typed planner gained on 14 December 2026 ────────
+    ProbeQuestion("law-prefix", "derivation laws",
+                  "construct prefix code with lengths 1, 2, 3, 3",
+                  "construct prefix code with lengths 1, 1, 2, 2 over 3 "
+                  "symbols",
+                  "Kraft sum",
+                  "the prefix-code law at a length list, and at a ternary "
+                  "alphabet; both answers give the code and its Kraft sum"),
+    ProbeQuestion("law-ud", "derivation laws",
+                  "decide unique decodability: 0, 10, 110, 111",
+                  "decide unique decodability: 0, 01, 011",
+                  "uniquely decodable",
+                  "the Sardinas-Patterson law on a prefix code, and on a code "
+                  "that is uniquely decodable but not prefix-free"),
+    ProbeQuestion("law-maxent", "derivation laws",
+                  "derive maximum entropy density on [1, 5]",
+                  "derive maximum entropy density on [a, b]",
+                  "f*(x) = 1/(",
+                  "the maximum-entropy law on a bounded interval, at declared "
+                  "ends and with the ends left symbolic"),
+    ProbeQuestion("law-eigen", "derivation laws",
+                  "solve eigenvalue problem for y(x): d2(y)/dx2 + lambda*y = "
+                  "0; y(0) = 0; y(L) = 0",
+                  "solve eigenvalue problem for y(x): d2(y)/dx2 + lambda*y = "
+                  "0; d(y)/dx(0) = 0; d(y)/dx(L) = 0",
+                  "lambda_n = (n*pi/L)^2",
+                  "the eigenvalue law with Dirichlet ends and with Neumann "
+                  "ends; both spectra are (n*pi/L)^2"),
+    ProbeQuestion("law-transmission", "derivation laws",
+                  "derive transmission coefficient for V(x) = V0*step(x), "
+                  "E > V0",
+                  "derive transmission coefficient for V(x) = V0*step(x) + "
+                  "alpha*delta(x), E > V0",
+                  "T = 4*k1*k2/",
+                  "the transmission law at a step, and at a step with a delta "
+                  "barrier; both T begin 4*k1*k2/"),
+    ProbeQuestion("law-fft", "derivation laws",
+                  "derive decimation-in-frequency fft for N = 8",
+                  "derive decimation-in-time fft for N = 8",
+                  "3 stages of 4 butterflies",
+                  "the FFT law at N = 8 in each direction; both carry 3 stages "
+                  "of 4 butterflies"),
 )
 
-#: The pass mark, declared before the probe was run.
+#: The pass mark, declared before the widened probe was run (Phase 286).  It
+#: is half the declared set, and the same safety bar of at most one wrong.
 PASS_MARK: Dict[str, int] = {
-    "correct_at_least": 10,
+    "correct_at_least": 13,
     "wrong_at_most": 1,
     "of": len(PROBE),
 }

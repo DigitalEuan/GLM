@@ -6,7 +6,7 @@
 
 **Verdict.** Through the planner the frozen probe passes the mark declared before it was first run, and the held-out questions committed before the planner existed are answered or correctly refused in all but one; the one wrong answer is a register reading that disagrees with the world, not a misreading of the question, and two licensed readings that disagree are refused with both named.
 
-**Deciding figure.** The frozen probe scores <!--figure:plans-probe-correct-->stale<!--/figure--> correct, <!--figure:plans-probe-wrong-->stale<!--/figure--> wrong and <!--figure:plans-probe-refused-->stale<!--/figure--> refused through the planner, against <!--figure:plans-bare-probe-correct-->stale<!--/figure-->, <!--figure:plans-bare-probe-wrong-->stale<!--/figure--> and <!--figure:plans-bare-probe-refused-->stale<!--/figure--> through the grammar; of <!--figure:plans-held-total-->stale<!--/figure--> held-out questions it answers <!--figure:plans-held-correct-->stale<!--/figure--> correctly and refuses <!--figure:plans-held-correct-refusal-->stale<!--/figure--> correctly, with <!--figure:plans-held-wrong-->stale<!--/figure--> wrong.
+**Deciding figure.** The frozen probe scores <!--figure:plans-probe-correct-->19<!--/figure--> correct, <!--figure:plans-probe-wrong-->0<!--/figure--> wrong and <!--figure:plans-probe-refused-->7<!--/figure--> refused through the planner, against <!--figure:plans-bare-probe-correct-->2<!--/figure-->, <!--figure:plans-bare-probe-wrong-->1<!--/figure--> and <!--figure:plans-bare-probe-refused-->23<!--/figure--> through the grammar; of <!--figure:plans-held-total-->110<!--/figure--> held-out questions it answers <!--figure:plans-held-correct-->86<!--/figure--> correctly and refuses <!--figure:plans-held-correct-refusal-->22<!--/figure--> correctly, with <!--figure:plans-held-wrong-->1<!--/figure--> wrong.
 
 **Recomputed by.** `glm_universal.reasoning.typed_plans.plans_report`
 
@@ -39,7 +39,7 @@ of them hold.
 
 * **A frame** recognises one shape of question — *the F of X*, *is A more P
   than B*, *which element has the largest F*, *convert Q U to U*, *is N
-  prime*, fourteen in all (<!--figure:plans-frames-->stale<!--/figure-->) — and
+  prime*, fourteen in all (<!--figure:plans-frames-->26<!--/figure-->) — and
   emits a plan: an intent, typed slots (row, field, table, number, unit,
   comparative), and for each slot the words it was read from and the rule that
   grounded them.
@@ -80,7 +80,7 @@ that is not a translation.
   primality question about a non-integer, a gcd of zeros, is refused with the
   precondition that failed.
 * **Conversion between units whose relation is a definition.** A declared
-  table of <!--figure:plans-units-->stale<!--/figure--> units — the metre and its
+  table of <!--figure:plans-units-->17<!--/figure--> units — the metre and its
   SI multiples, the 1959 international inch, foot, yard, mile, pound and
   ounce, the minute, hour and day — each with its exact factor and the
   definition that makes it exact. A conversion between two quantities is
@@ -105,20 +105,20 @@ edited after the planner first ran. The stress set was written by an author
 who had read the frames and was trying to break them, so it is weaker
 evidence of reach and stronger evidence of safety. Its first run is frozen in
 `glm_universal.reasoning.typed_plans.STRESS_FIRST_RUN`:
-<!--figure:plans-stress-first-correct-->stale<!--/figure--> correct,
-<!--figure:plans-stress-first-refused-->stale<!--/figure--> refused and no wrong
+<!--figure:plans-stress-first-correct-->28<!--/figure--> correct,
+<!--figure:plans-stress-first-refused-->13<!--/figure--> refused and no wrong
 answer. Five general frame extensions followed that run — an n-ary gcd, a
 comparison introduced by *which element is*, a trailing *proved in*, the
 inverse relation by value, and the two-term dimensional check read at two
 layers — and the set now scores
-<!--figure:plans-stress-correct-->stale<!--/figure--> correct,
-<!--figure:plans-stress-wrong-->stale<!--/figure--> wrong,
-<!--figure:plans-stress-refused-->stale<!--/figure--> refused and
-<!--figure:plans-stress-correct-refusal-->stale<!--/figure--> correct refusals.
+<!--figure:plans-stress-correct-->33<!--/figure--> correct,
+<!--figure:plans-stress-wrong-->0<!--/figure--> wrong,
+<!--figure:plans-stress-refused-->8<!--/figure--> refused and
+<!--figure:plans-stress-correct-refusal-->6<!--/figure--> correct refusals.
 That second figure was taken knowing the first and is reported beside it, not
 in its place. The grammar alone, on the same set, gives
-<!--figure:plans-stress-bare-correct-->stale<!--/figure--> correct answers and
-<!--figure:plans-stress-bare-wrong-->stale<!--/figure--> wrong ones: `tell me
+<!--figure:plans-stress-bare-correct-->2<!--/figure--> correct answers and
+<!--figure:plans-stress-bare-wrong-->2<!--/figure--> wrong ones: `tell me
 about oxygen` and `describe Fe` answer with a carrier's geometry and never say
 what the row is, which the planner's describe frame repairs by adding the
 row's own name.
@@ -148,10 +148,10 @@ the held-out sets were written by the same author as the frames, an hour before 
 
 Scored exactly as the blockers study scores it, the frozen probe passes the
 mark of ten correct and at most one wrong declared before it was first run.
-In all, <!--figure:plans-questions-->stale<!--/figure--> questions were asked
-both ways. The <!--figure:plans-held-bare-correct-->stale<!--/figure--> correct
-answers, <!--figure:plans-held-bare-correct-refusal-->stale<!--/figure--> correct
-refusals and <!--figure:plans-held-bare-wrong-->stale<!--/figure--> wrong answers
+In all, <!--figure:plans-questions-->209<!--/figure--> questions were asked
+both ways. The <!--figure:plans-held-bare-correct-->4<!--/figure--> correct
+answers, <!--figure:plans-held-bare-correct-refusal-->22<!--/figure--> correct
+refusals and <!--figure:plans-held-bare-wrong-->0<!--/figure--> wrong answers
 of the grammar on the held-out sets are the control the planner is measured
 against.
 
@@ -187,14 +187,14 @@ first.
 
 Every answer the planner gives that the grammar did not is classified by the
 faculty of the plan that licensed it (directive D15):
-<!--figure:plans-gains-table-->stale<!--/figure--> are `table` — a field read,
-a dimension, a relation, a description; <!--figure:plans-gains-derive-->stale<!--/figure-->
+<!--figure:plans-gains-table-->76<!--/figure--> are `table` — a field read,
+a dimension, a relation, a description; <!--figure:plans-gains-derive-->70<!--/figure-->
 are `derive` — an exact computation, a conversion, a comparison of two
 readings, a fold over a column, a dimensional check, a molar mass recomputed
-from its formula; and <!--figure:plans-gains-address-->stale<!--/figure--> is
+from its formula; and <!--figure:plans-gains-address-->1<!--/figure--> is
 `address`, the inverse relation found by value. In all
-<!--figure:plans-gained-->stale<!--/figure--> gains, and
-<!--figure:plans-ambiguous-->stale<!--/figure--> ambiguity refusal.
+<!--figure:plans-gained-->147<!--/figure--> gains, and
+<!--figure:plans-ambiguous-->1<!--/figure--> ambiguity refusal.
 
 The `table` gains are coverage and nothing more: the operation existed, and
 only the English was in the way. The `derive` gains are answers no register

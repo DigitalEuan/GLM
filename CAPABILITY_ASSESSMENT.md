@@ -398,13 +398,13 @@ cannot show what happens to a question phrased outside them. Two measurements
 taken since do show it, and both are failures rather than boundaries.
 
 * **The pre-registered natural-language probe fails its own declared mark.**
-  **<!--figure:probe-questions-->stale<!--/figure-->** questions over natural
+  **<!--figure:probe-questions-->26<!--/figure-->** questions over natural
   language, mathematics, physics, chemistry and program text, with the scoring
-  and a pass mark of **<!--figure:probe-pass-mark-->stale<!--/figure-->** correct
+  and a pass mark of **<!--figure:probe-pass-mark-->13<!--/figure-->** correct
   declared before the run: the result is
-  **<!--figure:probe-correct-->stale<!--/figure-->** correct,
-  **<!--figure:probe-wrong-->stale<!--/figure-->** wrong and
-  **<!--figure:probe-refused-->stale<!--/figure-->** refused. The refusals are
+  **<!--figure:probe-correct-->2<!--/figure-->** correct,
+  **<!--figure:probe-wrong-->1<!--/figure-->** wrong and
+  **<!--figure:probe-refused-->23<!--/figure-->** refused. The refusals are
   honest — the system declines rather than inventing — but the faculty being
   measured is not there.
   [`studies/BLOCKERS_STUDY.md`](studies/BLOCKERS_STUDY.md) names each blocker,

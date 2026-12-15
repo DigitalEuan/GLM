@@ -4,13 +4,15 @@
 
 **Question.** Between what this system does now and reasoning over natural language, mathematics, physics, chemistry and Python script, what is actually in the way — and can each obstacle be demonstrated with a measurement rather than described with an adjective?
 
-**Verdict.** Every blocker names a measurement: the pre-registered language probe scores 2 correct, 1 wrong and 17 refused of 20 against a declared pass mark, so it fails; the lexicon now holds 57 of the 69 words the probe uses and widening it moved the score by nothing, so the binding blocker is the parser rather than the vocabulary; and of this round's measured results only 2 derive an answer rather than look one up.
+**Verdict.** Every blocker names a measurement: the pre-registered language probe scores 2 correct, 1 wrong and 23 refused of 26 against a declared pass mark, so it fails; the lexicon now holds 59 of the 88 words the probe uses and widening it moved the score by nothing, so the binding blocker is the parser rather than the vocabulary; and of this round's measured results 7 of the 11 derive an answer rather than look one up.
 
-**Deciding figure.** <!--figure:probe-correct-->stale<!--/figure--> correct, <!--figure:probe-wrong-->stale<!--/figure--> wrong and <!--figure:probe-refused-->stale<!--/figure--> refused of <!--figure:probe-questions-->stale<!--/figure--> pre-registered questions, against a declared pass mark of <!--figure:probe-pass-mark-->stale<!--/figure--> correct and at most 1 wrong.
+**Deciding figure.** <!--figure:probe-correct-->2<!--/figure--> correct, <!--figure:probe-wrong-->1<!--/figure--> wrong and <!--figure:probe-refused-->23<!--/figure--> refused of <!--figure:probe-questions-->26<!--/figure--> pre-registered questions, against a declared pass mark of <!--figure:probe-pass-mark-->13<!--/figure--> correct and at most 1 wrong.
 
 **Recomputed by.** `glm_universal.reasoning.blockers.measure`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+*Last altered 15 December 2026 (Phase 286: the probe gains six questions for the six laws the typed planner gained on 14 December 2026, with the pass mark declared again before the widened run; the grammar-alone run reads 2 correct, 1 wrong and 23 refused of 26.)*
 
 *Last altered 31 October 2026 (repository check: run commands rewritten to start from the repository root, `PYTHONPATH=src` and `src/GLM.py`; the text is otherwise unchanged.)*
 
@@ -96,13 +98,13 @@ the 20 canonical askings are correct with at most 1 wrong.
 a refusal costs the probe a point and is not a failure of the refusal contract; a wrong answer is both. The probe measures coverage of natural language, and the pass mark was declared before the run.
 <!-- end generated -->
 
-The probe scores <!--figure:probe-correct-->stale<!--/figure--> correct,
-<!--figure:probe-wrong-->stale<!--/figure--> wrong and
-<!--figure:probe-refused-->stale<!--/figure--> refused of
-<!--figure:probe-questions-->stale<!--/figure-->; the lexicon holds
-<!--figure:probe-lexicon-held-->stale<!--/figure--> of the
-<!--figure:probe-lexicon-words-->stale<!--/figure--> words it uses, and
-<!--figure:probe-derived-->stale<!--/figure--> of this round's measured results
+The probe scores <!--figure:probe-correct-->2<!--/figure--> correct,
+<!--figure:probe-wrong-->1<!--/figure--> wrong and
+<!--figure:probe-refused-->23<!--/figure--> refused of
+<!--figure:probe-questions-->26<!--/figure-->; the lexicon holds
+<!--figure:probe-lexicon-held-->59<!--/figure--> of the
+<!--figure:probe-lexicon-words-->88<!--/figure--> words it uses, and
+<!--figure:probe-derived-->7<!--/figure--> of this round's measured results
 derive an answer rather than look one up.
 
 **What that shows, carefully.** The probe fails its declared mark, and it fails
@@ -113,6 +115,22 @@ have — and the one wrong answer is instructive: asked to describe the element
 `C`, it answers with the carrier's geometry rather than with anything a person
 asking about carbon wanted. The answer is true and it is not responsive, which
 is a third failure mode the scoring rule deliberately counts as wrong.
+
+**Widened on 15 December 2026 (Phase 286).** Before the widened probe was run,
+`reasoning.blockers.PROBE` gained six questions in the domain `derivation
+laws`, one for each law the typed planner gained on 14 December 2026: prefix
+code, unique decodability, maximum entropy, the eigenvalue problem,
+transmission and the FFT. Each carries a declared paraphrase that is a second
+instance of the same law, because the law's reader takes its own instruction
+form. The pass mark was declared again before the widened run: at least 13 of
+the 26 canonical askings correct, with at most 1 wrong. The cached grammar-alone
+run reads 2 correct, 1 wrong and 23 refused of 26 (passed `False`); on the
+question path the router answers 25 correct, 0 wrong and 1 refused of 26, all 26
+paraphrases keep the verdict, and the declared mark passes. The six new
+questions are read by the frames surface and answered by the six planner laws;
+the first twenty still go through the typed planner and the grammar as before.
+The generated blocks on this page were not refreshed: `corpus --refresh` is held
+by the owner (AGENTS.md §0).
 
 **The experiment blocker 1 declares has now been run**, and it changes how
 this section should be read. Hand-written into the system's own query grammar,

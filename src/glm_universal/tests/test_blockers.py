@@ -35,13 +35,20 @@ def stored():
 
 class TestPreRegistration:
 
-    def test_twenty_questions_over_five_domains(self):
-        assert len(BL.PROBE) == 20
-        domains = {question.domain for question in BL.PROBE}
+    def test_twenty_six_questions_over_the_domains(self):
+        """The original twenty, then one question for each of six laws."""
+        assert len(BL.PROBE) == 26
+        original = BL.PROBE[:20]
+        domains = {question.domain for question in original}
         assert domains == {"natural language", "mathematics", "physics",
                            "chemistry", "program text"}
         for domain in domains:
-            assert sum(1 for q in BL.PROBE if q.domain == domain) == 4
+            assert sum(1 for q in original if q.domain == domain) == 4
+        laws = BL.PROBE[20:]
+        assert [q.domain for q in laws] == ["derivation laws"] * 6
+        assert {q.key for q in laws} == {
+            "law-prefix", "law-ud", "law-maxent", "law-eigen",
+            "law-transmission", "law-fft"}
 
     def test_every_question_has_a_paraphrase_and_an_expectation(self):
         for question in BL.PROBE:
@@ -51,7 +58,7 @@ class TestPreRegistration:
 
     def test_the_pass_mark_is_declared(self):
         assert BL.PASS_MARK["of"] == len(BL.PROBE)
-        assert BL.PASS_MARK["correct_at_least"] == 10
+        assert BL.PASS_MARK["correct_at_least"] == 13
         assert BL.PASS_MARK["wrong_at_most"] == 1
 
     def test_the_keys_are_unique(self):

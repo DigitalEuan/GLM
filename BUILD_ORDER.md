@@ -6,9 +6,13 @@ Read [`AIM.md`](AIM.md) first (the why); this is the what-and-where. Each item n
 Items are ordered by **leverage on the aim**, not by size: a cheap derivation that composes
 existing facts outranks a large new register. Companion to directive D24.*
 
-**Created 14 December 2026. Last altered 14 December 2026** (the five laws of
-item #4 taken today now each carry a registered derivation, and the ledger's
-derived share reads 7 of 11 where it read 2 of 6.  Before that, item #4 is taken
+**Created 14 December 2026. Last altered 15 December 2026** (item #2's reach
+probe is widened from twenty to twenty-six questions, one for each law item #4
+gained on 14 December 2026, and the pass mark is declared before the widened
+run at 13 of 26 with at most 1 wrong; the question path reads 25 of 26, 0
+wrong.  Before that, 14 December 2026: the five laws of item #4 taken today now
+each carry a registered derivation, and the ledger's derived share reads 7 of
+11 where it read 2 of 6.  Before that, item #4 is taken
 seven steps: the two `decimation-in-... fft` programs of
 `runtime/derivation_two_frames` are laws of the typed planner too, and the frame
 reads its own phrasing through the law -- one reader, one refusal model.
@@ -241,6 +245,30 @@ derives. Extend the exact-arithmetic `dynamics` cases into reusable templates.
 
 **Gate.** Each new derivation class passes its own pre-registered benchmark (≥90% exact,
 0 confident-wrong); each Lean-backed derive builds clean, 0 `sorry`.
+
+**Where it stands (15 December 2026, Phase 286).** The reach probe is widened
+from twenty questions to twenty-six: the original twenty, four from each of
+five domains, and six more in the domain `derivation laws`, one for each law
+the typed planner gained on 14 December 2026. Each new question names the
+law's own instruction and its declared paraphrase is a second instance of the
+same law: prefix code at lengths 1, 2, 3, 3 and over a ternary alphabet;
+unique decodability of a prefix code and of a suffix code (0, 01, 011);
+maximum entropy on [1, 5] and on [a, b]; the eigenvalue problem with Dirichlet
+and with Neumann ends; transmission at a step and at a step with a delta; the
+FFT at N = 8 in both directions. The pass mark was declared before the widened
+probe was run: at least **13 of 26** canonical askings correct (half the set)
+with at most **1** wrong. The cached grammar-alone run reads 2 correct, 1 wrong
+and 23 refused of 26 (paraphrase stability 23 of 26); the question path, live
+through the router, reads **25 correct, 0 wrong and 1 refused of 26**, with all
+26 paraphrases keeping the verdict and the declared mark passing. The six law
+questions are read by the `frames` surface and answered by the six
+`derivation_planner` laws (prefix code, unique decodability, maximum entropy,
+eigenvalue problem, transmission, FFT); the first twenty still go through the
+typed planner (19 correct) and the grammar (1 refusal). `derive_dashboard` now
+prints the probe size and the reach targets from the declared probe and pass
+mark rather than typed-in 20s. `derived` is unchanged at 7 of 11 (63.63%).
+Generated document blocks were not refreshed: the corpus check and refresh are
+held by the owner (§0 of `AGENTS.md`). No held check ran.
 
 **Where it stands (14 December 2026, Phase 285).** The ledger's derived share
 rises, and it rises one record at a time.  Each of the five laws this day added

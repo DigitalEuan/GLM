@@ -10,8 +10,8 @@ plans agree.  This module asks every question of five sets twice -- through
 scores both by the same rule
 (:func:`glm_universal.evaluation.heldout.score_answer`):
 
-* ``probe-canonical`` and ``probe-paraphrase`` -- the twenty frozen probe
-  questions of :mod:`glm_universal.reasoning.blockers` and their paraphrases,
+* ``probe-canonical`` and ``probe-paraphrase`` -- the declared probe questions
+  of :mod:`glm_universal.reasoning.blockers` and their paraphrases,
   with the one question whose right outcome is a refusal scored as such;
 * ``paraphrases``, ``compositions``, ``adversarial`` -- the held-out sets of
   :mod:`glm_universal.evaluation.heldout`, committed before the planner
@@ -35,6 +35,8 @@ dimensional check is ``derive``.
 Exact and float-free.  The figures are cached beside the digest of the
 sources they were taken from (:func:`current`), and re-taken with
 ``python3 -m glm_universal.tools plans --write``.
+
+*Last altered 15 December 2026 (Phase 286: the probe sets follow the widened `blockers.PROBE` of twenty-six questions; the held-out sets are unchanged).*
 
 *Last altered 7 December 2026 (§5e round: a measurement takes the session it measures against from its caller, so no reasoning module names the runtime and the Lean development leaves its closure; studies/ITERATION_COST_STUDY.md §5l).*
 """
@@ -114,6 +116,21 @@ def plans_report(session=None) -> Dict[str, object]:
         from ..runtime.session import GeometricSession
         session = GeometricSession()
 
+    class _Failed:
+        """A text the grammar raised a `QueryError` on, scored as a refusal.
+
+        A question the bare grammar cannot parse is a refusal, not a crash;
+        the widened probe's law instructions are such questions.
+        """
+
+        ok = False
+        kind = "error"
+        answer = ""
+        expected: Dict[str, str] = {}
+
+        def __init__(self, error: Exception) -> None:
+            self.error = f"{type(error).__name__}: {error}"[:300]
+
     rows: List[Dict[str, object]] = []
     tallies: Dict[str, Dict[str, Dict[str, int]]] = {}
     census = {"candidates": 0, "licensed": 0, "unlicensed": 0,
@@ -125,9 +142,15 @@ def plans_report(session=None) -> Dict[str, object]:
         tally = {"bare": dict.fromkeys(_VERDICTS, 0),
                  "planned": dict.fromkeys(_VERDICTS, 0)}
         for item in items:
-            bare = session.ask(item.question)                  # type: ignore[attr-defined]
+            try:
+                bare = session.ask(item.question)              # type: ignore[attr-defined]
+            except Exception as error:
+                bare = _Failed(error)
             planned_view = sp.plan_question(session, item.question)  # type: ignore[attr-defined]
-            planned = sp.ask_planned(session, item.question)   # type: ignore[attr-defined]
+            try:
+                planned = sp.ask_planned(session, item.question)  # type: ignore[attr-defined]
+            except Exception as error:
+                planned = _Failed(error)
             vb = score_answer(item, bare.ok, _haystack(bare))  # type: ignore[arg-type]
             vp = score_answer(item, planned.ok, _haystack(planned))  # type: ignore[arg-type]
             tally["bare"][vb] += 1
@@ -163,7 +186,10 @@ def plans_report(session=None) -> Dict[str, object]:
 
     class _Planned:
         def ask(self, text: str):
-            return sp.ask_planned(session, text)
+            try:
+                return sp.ask_planned(session, text)
+            except Exception as error:
+                return _Failed(error)
 
     probe_rows = [_score_asking(_Planned(), q.question, q.expect)
                   for q in PROBE]
