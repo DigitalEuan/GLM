@@ -1,6 +1,48 @@
 # Whiteboard — the round in progress
 
-## No round in flight — the rate-posterior derivation enters the ledger (15 December 2026, Phase 288)
+## No round in flight — rate distortion reads through one law (15 December 2026, Phase 289)
+
+**The line.** Continue `BUILD_ORDER.md` #4 with rate distortion, through the
+same one-reader pattern, with its benchmark declared before measuring.
+
+**What was built.** `reasoning.derivation_planner` gains a **rate distortion**
+law: `source=... source; distortion=... distortion at what is the rate
+distortion function?` is answered by
+`reasoning.coding_theory.hamming_rate_distortion`, returning the function as
+value and its `RateDistortion` record on `"rd"` with the tight end, zero point
+and gap flag.  `SYMBOL_UNITS` gains `source` and `distortion`; the program's
+`UNSUPPORTED` (non-Hamming distortion) and `UNREADABLE` (unreadable source)
+refusals are the law's.  The frame's `rd_reading` in
+`runtime/derivation_two_frames` now calls `ask_rate_distortion` and parses
+nothing itself; it rebuilds its column-3 script from the returned record, keeps
+Phase 118's whole-range reading on the gap, and passes `UNSUPPORTED` to Phase
+119's matrix-distortion reading.
+
+**Benchmark, declared before measuring (D13).** In
+`tests/test_derivation_planner.py`: the program's own five declared sources give
+their own function, tight end, zero point and gap flag through the law (5 of 5,
+0 wrong); the Hamming refusal is the law's; four controls are refused at their
+own precondition; and the frame's phrasing reaches the law.  In
+`tests/test_derivation_two.py`: all five declared sources read through the law
+(5 of 5, 0 wrong), the four tight answers equal the law's own answer, the gap
+source keeps the whole-range reading, a patched planner reader answers (so the
+frame has no reader of its own), the matrix refusal passes to the matrix frame,
+and every script verifies with its mutant rejected.
+
+**Seen.** The two new benchmark classes: **8 passed** (5 planner, 3 frame).
+The two full files: **138 passed** (91 and 47 collected, from 86 and 44).
+`derived` stays **8 of 12 (66.66%)** and reach stays **25 of 26** on the
+question path, so by the metric this is a **cleanup round**, and it says so: a
+law of the planner is not a ledger result.  `FIGURES.md` and stale inline
+markers are refreshed; `tools dates` reads sound.  No held check ran; generated
+document blocks were not refreshed because `corpus --refresh` is held.
+
+**Next.** Follow the ordered tasks in `BUILD_ORDER.md` §"Next development
+tasks, in order"; `ubp_system_kb` is left out for the time being.
+
+---
+
+## Stood — the rate-posterior derivation enters the ledger (15 December 2026, Phase 288)
 
 **The line.** Add a registerable derivation for the rate-posterior law to
 `derive_rule.DECLARED` with a fresh-interpreter script and a law test, and add

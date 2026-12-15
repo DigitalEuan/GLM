@@ -5,6 +5,12 @@ Created 10 December 2026 (the roadmap round, P3).  The marks are those of
 written; the answer key is ``reasoning.derivation_tasks``, which was declared
 on 9 December and is not touched here.
 
+*Last altered 15 December 2026 (Phase 289, `BUILD_ORDER.md` #4: the
+rate-distortion program of `runtime/derivation_two_frames` is a law of the
+planner -- five declared sources exact through it, its own `UNSUPPORTED`
+refusal, four controls at their own precondition, and the frame's phrase read
+by `ask_rate_distortion`).*
+
 *Last altered 15 December 2026 (Phase 287, `BUILD_ORDER.md` #4: the
 rate-posterior program of `runtime/derivation_two_frames` is a law of the
 planner -- four declared posteriors exact through it, its own `INCONSISTENT`
@@ -1009,6 +1015,93 @@ class TestTheFFTLaw:
         assert got["fft"].stages == 3
         assert got["value"] == "3 stages, 12 butterflies"
         assert dp.ask_fft("derive decimation-in-frequency fft for N =") is None
+
+
+class TestTheRateDistortionLaw:
+    """`BUILD_ORDER.md` #4, Phase 289: the rate-distortion program's law.
+
+    The gate, declared before it was measured (D13): the program's own five
+    declared sources answer through :func:`derivation_planner.plan_declared`
+    with its own function, tight end, zero point and gap flag (5 of 5, 0
+    wrong); the program's Hamming-distortion refusal is the law's, in its own
+    words; four controls are refused at their own precondition; and the
+    frame's phrasing reaches the same law.
+    """
+
+    #: ``(source, function, tight_end, zero_from, gap)`` from the program's
+    #: own declared cases.
+    DERIVATIONS = (
+        ("bernoulli(p)", "H(p) - H(D)", "p", "p", False),
+        ("bernoulli(1/4)", "H(1/4) - H(D)", "1/4", "1/4", False),
+        ("bernoulli(3/4)", "H(1/4) - H(D)", "1/4", "1/4", False),
+        ("uniform(3)", "log2(3) - H(D) - D", "2/3", "2/3", False),
+        ("[1/2,1/3,1/6]", "H(1/2, 1/3, 1/6) - H(D) - D", "1/3", "1/2", True),
+    )
+
+    @staticmethod
+    def _text(source, distortion="hamming"):
+        return (f"source={source} source; distortion={distortion} distortion "
+                "at what is the rate distortion function?")
+
+    def test_the_programs_sources_answer_through_the_law(self):
+        for source, fn, tight, zero, gap in self.DERIVATIONS:
+            got = dp.plan_declared(self._text(source))
+            assert got["ok"], got
+            assert got["law"] == "rate distortion"
+            assert got["plan"] == list(dp.DECLARED_PLAN)
+            assert got["value"] == fn
+            r = got["rd"]
+            assert (r.source_text, r.function, r.tight_end, r.zero_from,
+                    r.gap) == (source, fn, tight, zero, gap)
+            if gap:
+                assert "NOT_TIGHT" in got["answer"]
+
+    def test_the_programs_hamming_refusal_is_the_laws(self):
+        got = dp.plan_declared(
+            self._text("bernoulli(1/3)", "distortion[[0,1],[2,0]]"))
+        assert not got["ok"]
+        assert got["precondition"] == "law"
+        assert got["witness"] == "UNSUPPORTED"
+        assert "Hamming" in got["text"]
+
+    def test_a_source_it_cannot_read_is_the_laws_refusal(self):
+        got = dp.plan_declared(self._text("tuesday"))
+        assert not got["ok"] and got["precondition"] == "law"
+        assert got["witness"] == "UNREADABLE"
+
+    def test_the_four_preconditions_are_checked_in_order(self):
+        question = " at what is the rate distortion function?"
+        cases = (
+            ("distortion=hamming distortion", "law"),
+            ("source=hole source; distortion=hamming distortion", "data"),
+            ("source=1/4 metres; distortion=hamming distortion", "unit"),
+            ("source=? source; distortion=hamming distortion", "unknowns"),
+        )
+        for premises, precondition in cases:
+            got = dp.plan_declared(premises + question)
+            assert not got["ok"], premises
+            assert got["precondition"] == precondition, premises
+
+    def test_the_frames_phrasing_is_read_here(self):
+        got = dp.ask_rate_distortion(
+            "derive rate distortion function for bernoulli(1/4) source "
+            "with hamming distortion")
+        assert got["ok"], got
+        assert got["law"] == "rate distortion"
+        assert got["rd"].function == "H(1/4) - H(D)"
+        got = dp.ask_rate_distortion(
+            "derive rate distortion function for [1/2, 1/3, 1/6] source "
+            "with hamming distortion")
+        assert got["ok"], got
+        assert got["rd"].source_text == "[1/2,1/3,1/6]"
+        assert got["rd"].gap
+        got = dp.ask_rate_distortion(
+            "derive rate distortion function for bernoulli(1/3) source "
+            "with distortion [[0, 1], [2, 0]]")
+        assert not got["ok"] and got["witness"] == "UNSUPPORTED"
+        assert dp.ask_rate_distortion(
+            "derive rate distortion function for bernoulli(1/4) source") \
+            is None
 
 
 class TestTheRatePosteriorLaw:

@@ -9,15 +9,16 @@ column-3 script (:mod:`glm_universal.runtime.derivation_two_scripts`):
 * ``decide unique decodability: W1, W2, ...``, which reads through
   :func:`glm_universal.reasoning.derivation_planner.ask_unique_decodability` --
   the typed planner's unique-decodability law -- and ``derive rate distortion
-  function for SOURCE source with hamming distortion`` --
-  :mod:`glm_universal.reasoning.coding_theory`; ``derive rate posterior for
-  k = K errors in n = N bits [on the machine's grid]``, which reads through
+  function for SOURCE source with hamming distortion``, which reads through
+  :func:`glm_universal.reasoning.derivation_planner.ask_rate_distortion` --
+  the typed planner's rate-distortion law (Phase 289); ``derive rate posterior
+  for k = K errors in n = N bits [on the machine's grid]``, which reads through
   :func:`glm_universal.reasoning.derivation_planner.ask_rate_posterior` --
   the typed planner's rate-posterior law (Phase 287) -- and ``construct prefix
   code with lengths L1, L2, ... [over D symbols]``, which reads through
   :func:`glm_universal.reasoning.derivation_planner.ask_prefix_code` -- the
   typed planner's prefix-code law -- so the frame and the declared path share
-  one reader and one refusal model (Phases 279, 280 and 287);
+  one reader and one refusal model (Phases 279, 280, 287 and 289);
 * ``derive maximum entropy density on SUPPORT [with CONSTRAINTS]``, which
   reads through
   :func:`glm_universal.reasoning.derivation_planner.ask_maximum_entropy` --
@@ -49,6 +50,12 @@ counting bound; the propositional core, proved by the G4ip prover of Phase
 Where a question also asks for an account (*explain the physical
 significance*), the computed part is answered and the rest is named as the
 refusal ``EXPLANATION`` inside the reading.
+
+*Last altered 15 December 2026 (Phase 289: the `derive rate distortion
+  function for ...` operation reads its phrasing through
+  `reasoning.derivation_planner.ask_rate_distortion`, so the frame parses
+  nothing itself; its column-3 script is still rebuilt from the returned `rd`
+  record, with the D3 gap and D4 matrix fallbacks kept).*
 
 *Last altered 15 December 2026 (Phase 287: the `derive rate posterior for
   k = K errors in n = N bits [on the machine's grid]` operation reads its
@@ -322,24 +329,39 @@ _LETTER_SAMPLES = (Fraction(1, 3), Fraction(2, 5), Fraction(1, 4),
 
 def rd_reading(text: str, frame: str = "rate_distortion",
                col1: str = "") -> Reading:
-    backing = "reasoning.coding_theory.hamming_rate_distortion"
-    m = re.match(r"(.*?)\s+source\s+with\s+(.*?)(?:\s+distortion)?\s*$",
-                 text.strip())
-    if not m:
+    """The frame's phrasing, read and refused by the planner's own law.
+
+    *derive rate distortion function for SOURCE source with hamming distortion*
+    is written as a declaration and handed to
+    :func:`reasoning.derivation_planner.ask_rate_distortion` (Phase 289), so
+    the frame keeps no reader of its own: one reader, one law and one refusal
+    model serve the frame and the typed graph.  The frame keeps what is its
+    own: its column-3 script, rebuilt from the program's record on ``"rd"``
+    and nothing parsed again; Phase 118's whole-range reading on the gap; and
+    Phase 119's matrix-distortion reading on ``UNSUPPORTED``.
+    """
+    from ..reasoning import derivation_planner as DP
+    backing = "reasoning.derivation_planner.ask_rate_distortion"
+    got = DP.ask_rate_distortion(DP.RATE_DISTORTION_ASK + text)
+    if got is None:
         return _refusal(frame, "UNREADABLE", "write SOURCE source with "
                         "hamming distortion", col1 or text, backing=backing)
-    try:
-        r = CT.hamming_rate_distortion(m.group(1), m.group(2))
-    except CT.CodingError as e:
-        if e.code == "UNSUPPORTED":            # Phase 119, any distortion
+    if not got["ok"]:
+        witness = str(got["witness"])
+        why = str(got["text"])
+        if why.startswith("refused: "):
+            why = why[len("refused: "):]
+        if witness == "UNSUPPORTED":            # Phase 119, any distortion
             general = D4.rd_reading(text, frame, col1, MUTATE[0])
             if general is not None:
                 return general
-        return _refusal(frame, e.code, e.why, col1 or text, backing=backing)
+        code = witness if witness in _PROGRAM_CODES else "UNREADABLE"
+        return _refusal(frame, code, why, col1 or text, backing=backing)
+    r = got["rd"]
     col1 = col1 or f"R(D) for a {r.source_text} source under Hamming " \
                    f"distortion"
     if r.gap:                                  # Phase 118, past the bound
-        full = D3.rd_full_reading(m.group(1), frame, col1, MUTATE[0])
+        full = D3.rd_full_reading(r.source_text, frame, col1, MUTATE[0])
         if full is not None:
             return full
     if r.letter is not None:
@@ -348,21 +370,7 @@ def rd_reading(text: str, frame: str = "rate_distortion",
         samples = [(r.probs, r.tight_end_value, r.zero_from_value)]
     script = DS.rd_script(r.m, r.probs, samples, Fraction(1),
                           None, None, r.gap, mutate=MUTATE[0])
-    if r.letter is not None:
-        p = r.letter
-        value = (f"R(D) = H({p}) - H(D) for 0 <= D <= {p}; R(D) = 0 for "
-                 f"D >= {p} (taking {p} <= 1/2; H is the binary entropy in "
-                 f"bits)")
-    else:
-        value = f"R(D) = {r.function} for 0 <= D <= {r.tight_end}"
-        if r.gap:
-            value += (f"; R(D) = 0 for D >= {r.zero_from}; between "
-                      f"{r.tight_end} and {r.zero_from} refused NOT_TIGHT "
-                      f"(the Shannon lower bound is not met there, so it is "
-                      f"not printed as the function)")
-        else:
-            value += f"; R(D) = 0 for D >= {r.zero_from}"
-        value += " (bits)"
+    value = str(got["answer"])
     pen = {2: "", 3: " - D"}.get(r.m, f" - D*log2({r.m - 1})")
     col2 = (f"lower bound: I(X;Xh) = H(X) - H(X|Xh) >= H(X) - H(X - Xh) >= "
             f"H(X) - H(D){pen} (conditioning reduces entropy; an error "

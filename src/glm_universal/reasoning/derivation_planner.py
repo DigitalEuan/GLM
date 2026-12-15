@@ -22,6 +22,14 @@ No float is built anywhere: premises are read as :class:`fractions.Fraction`,
 the arithmetic is Fraction arithmetic, and the answer is rendered by
 :func:`exact_forms.decimal` or as a fraction (D7, D21).
 
+*Last altered 15 December 2026 (Phase 289, `BUILD_ORDER.md` #4: the ``derive
+rate distortion function for SOURCE source with hamming distortion`` program
+of ``runtime/derivation_two_frames`` is a law here too -- :func:`ask_rate_distortion`
+reads the frame's own phrasing and runs :func:`plan_task`, and
+:func:`_rate_distortion` reads the program's own
+:func:`reasoning.coding_theory.hamming_rate_distortion`, so the frame keeps no
+reader of its own).*
+
 *Last altered 15 December 2026 (Phase 287, `BUILD_ORDER.md` #4: the ``derive
 rate posterior for k = K errors in n = N bits [on the machine's grid]`` program
 of ``runtime/derivation_two_frames`` is a law here too -- :func:`ask_rate_posterior`
@@ -107,7 +115,8 @@ from . import maxent as ME
 from . import fft_derivation as FD
 from . import spectral as SP
 from .coding_theory import (CodingError, canonical_prefix_code, decide_words,
-                            kraft_sum, parse_code, rate_posterior)
+                            hamming_rate_distortion, kraft_sum, parse_code,
+                            rate_posterior)
 from .derivation_tasks import KINDS, PER_KIND, TASKS, Task
 from .exact_forms import decimal
 from .physics_laws import LAWS as PHYSICS_LAWS, LawRefusal
@@ -141,6 +150,9 @@ __all__ = [
     "FFT_DIT_ASK",
     "fft_task",
     "ask_fft",
+    "RATE_DISTORTION_ASK",
+    "rate_distortion_task",
+    "ask_rate_distortion",
     "POSTERIOR_ASK",
     "rate_posterior_task",
     "ask_rate_posterior",
@@ -160,12 +172,13 @@ PRECONDITIONS: Tuple[str, ...] = ("law", "data", "unit", "unknowns")
 #: codeword of a code (14 December 2026, the ``unique decodability`` law), and
 #: the support and the constraint of a maximum-entropy problem (Phase 281),
 #: whose values are symbols (``mu``, ``sigma^2``) and intervals, not numbers,
-#: and the counts of the rate-posterior law (Phase 287), whose values are the
-#: symbols ``k`` and ``n`` for the general Beta(k + 1, n - k + 1) density.
+#: the symbols ``k`` and ``n`` for the general Beta(k + 1, n - k + 1) density,
+#: and the source and distortion of the rate-distortion law (Phase 289), whose
+#: values name a source law or a distortion, not a number.
 SYMBOL_UNITS: Tuple[str, ...] = ("formula", "element", "codeword", "support",
                                  "constraint", "equation", "condition",
                                  "potential", "relation", "direction",
-                                 "errors", "bits")
+                                 "errors", "bits", "source", "distortion")
 
 #: The steps a declared derivation runs: the four checks in their declared
 #: order, then the value.  A declared task carries no hand-written step list,
@@ -263,6 +276,16 @@ LAWS: Dict[str, Law] = {
         "the radix-2 split writes the transform as log2(N) stages of N/2 "
         "butterflies, each one a twiddle multiply",
         ("a size", "a direction")),
+    #  An eighth program moved into the graph (Phase 289): the rate-distortion
+    #  function of a memoryless source under Hamming distortion, whose law is
+    #  the Shannon lower bound met by the backward test channel, and Erokhin's
+    #  closed form past it.
+    "rate distortion": Law(
+        "rate distortion",
+        "R(D) = min I(X; Xh) under distortion D; it equals "
+        "H(X) - H(D) - D*log2(m - 1) while the backward test channel is a "
+        "distribution, and 0 from D = 1 - max p on",
+        ("a source", "a distortion")),
     #  A seventh program moved into the graph (Phase 287): the posterior of a
     #  bit-flip rate under a uniform prior, whose law is that the likelihood
     #  p^k (1 - p)^(n - k) normalises to Beta(k + 1, n - k + 1).
@@ -337,6 +360,8 @@ def _asked_law(question: str) -> Optional[str]:
         return "squared distance"
     if "uniquely decodable" in text:
         return "unique decodability"
+    if "rate distortion" in text:
+        return "rate distortion"
     if "rate posterior" in text:
         return "rate posterior"
     #  Before ``density``: the maximum-entropy question names a density too, and
@@ -687,6 +712,11 @@ def plan_task(task: Task) -> Dict[str, object]:
     if asked == "fft" and "size" not in by_name:
         return _refusal("law", f"refused: {law.says} needs a size, and none "
                         "is declared", "no size", plan)
+    if asked == "rate distortion":
+        for name in ("source", "distortion"):
+            if name not in by_name:
+                return _refusal("law", f"refused: {law.says} needs {name}, and "
+                                "none is declared", f"no {name}", plan)
     if asked == "rate posterior":
         for name in ("k", "n"):
             if name not in by_name:
@@ -730,6 +760,8 @@ def plan_task(task: Task) -> Dict[str, object]:
         return _transmission(by_name, plan)
     if asked == "fft":
         return _fft(by_name, plan)
+    if asked == "rate distortion":
+        return _rate_distortion(by_name, plan)
     if asked == "rate posterior":
         return _rate_posterior(by_name, plan)
     try:
@@ -853,6 +885,12 @@ def _unit_check(asked: str,
             return unit_of("direction"), (
                 f"a direction is written in the unit direction, and "
                 f"{unit_of('direction')} is not one")
+    if asked == "rate distortion":
+        for name in ("source", "distortion"):
+            if name in by_name and unit_of(name) not in (name, "?"):
+                return unit_of(name), (
+                    f"a {name} is written in the unit {name}, and "
+                    f"{unit_of(name)} is not one")
     if asked == "rate posterior":
         for name, wanted in (("k", "errors"), ("n", "bits")):
             if name in by_name and unit_of(name) not in (wanted, "?"):
@@ -1541,6 +1579,46 @@ def ask_fft(text: str) -> Optional[Dict[str, object]]:
     return dict(plan_task(task))
 
 
+def _rate_distortion(by_name: Dict[str, Tuple[str, str, str, str]],
+                     plan: Sequence[str]) -> Dict[str, object]:
+    """The rate-distortion function of a source under Hamming distortion.
+
+    :func:`reasoning.coding_theory.hamming_rate_distortion` computes the
+    function, its tight end and its zero point, so the typed planner and the
+    frame of ``runtime/derivation_two_frames`` read one function from one
+    definition (D21).  The function is returned as the law's value, and the
+    program's record (:class:`reasoning.coding_theory.RateDistortion`) comes
+    back on ``"rd"`` so a caller that must rebuild the column-3 script parses
+    nothing itself.  The program's own refusals are the law's:
+    ``UNSUPPORTED`` for a distortion that is not Hamming, and ``UNREADABLE``
+    for a source it cannot read.
+    """
+    source = by_name["source"][1]
+    distortion = by_name["distortion"][1]
+    try:
+        r = hamming_rate_distortion(source, distortion)
+    except CodingError as refusal:
+        return _refusal("law", f"refused: {refusal.why}", refusal.code, plan)
+    if r.letter is not None:
+        p = r.letter
+        text = (f"R(D) = H({p}) - H(D) for 0 <= D <= {p}; R(D) = 0 for "
+                f"D >= {p} (taking {p} <= 1/2; H is the binary entropy in "
+                f"bits)")
+    else:
+        text = f"R(D) = {r.function} for 0 <= D <= {r.tight_end}"
+        if r.gap:
+            text += (f"; R(D) = 0 for D >= {r.zero_from}; between "
+                     f"{r.tight_end} and {r.zero_from} refused NOT_TIGHT "
+                     f"(the Shannon lower bound is not met there, so it is "
+                     f"not printed as the function)")
+        else:
+            text += f"; R(D) = 0 for D >= {r.zero_from}"
+        text += " (bits)"
+    answer = _answer(text, r.function, plan, "rate distortion")
+    answer["rd"] = r
+    return answer
+
+
 def _rate_posterior(by_name: Dict[str, Tuple[str, str, str, str]],
                     plan: Sequence[str]) -> Dict[str, object]:
     """The Beta posterior of a bit-flip rate, by the program's own law.
@@ -1604,6 +1682,69 @@ def _rate_posterior(by_name: Dict[str, Tuple[str, str, str, str]],
     answer = _answer(text, post.constant, plan, "rate posterior")
     answer["posterior"] = post
     return answer
+
+
+#: The instruction the frame of ``runtime/derivation_two_frames`` reads, kept
+#: here beside the law they reach so the words cannot drift apart.
+RATE_DISTORTION_ASK = "derive rate distortion function for "
+
+
+def _rate_distortion_parts(text: str) -> Optional[Tuple[str, str]]:
+    """The source and distortion in the frame's phrasing, or ``None``."""
+    low = text.lower()
+    start = low.find(RATE_DISTORTION_ASK)
+    if start < 0:
+        return None
+    body = text[start + len(RATE_DISTORTION_ASK):].strip()
+    match = re.match(r"(.*?)\s+source\s+with\s+(.*?)(?:\s+distortion)?\s*$",
+                     body)
+    if not match:
+        return None
+    source = "".join(match.group(1).split())
+    distortion = "".join(match.group(2).split())
+    if not source or not distortion:
+        return None
+    return source, distortion
+
+
+def rate_distortion_task(text: str) -> Optional[Task]:
+    """The frame's rate-distortion instruction read as this planner's task.
+
+    *derive rate distortion function for bernoulli(1/4) source with hamming
+    distortion* becomes ``source=bernoulli(1/4) source;
+    distortion=hamming distortion at what is the rate distortion function?``.
+    Whitespace inside the source and the distortion is squashed so a bracketed
+    source such as ``[1/2, 1/3, 1/6]`` stays one value.
+
+    ``None`` when the text is not this instruction.
+    """
+    parts = _rate_distortion_parts(text)
+    if parts is None:
+        return None
+    source, distortion = parts
+    return parse_declared(
+        f"source={source} source; distortion={distortion} distortion "
+        "at what is the rate distortion function?")
+
+
+def ask_rate_distortion(text: str) -> Optional[Dict[str, object]]:
+    """The frame's rate-distortion instruction, answered by this planner's law.
+
+    One reader and one refusal model for both the frame of
+    ``runtime/derivation_two_frames`` and the declared path.  The program's
+    record (:class:`reasoning.coding_theory.RateDistortion`) comes back on
+    ``"rd"``, so a caller that must rebuild the column-3 script parses nothing
+    itself.
+
+    ``None`` when the text is not this instruction.
+    """
+    try:
+        task = rate_distortion_task(text)
+    except ValueError as error:
+        return _refusal("declaration", f"refused: {error}", "", DECLARED_PLAN)
+    if task is None:
+        return None
+    return dict(plan_task(task))
 
 
 #: The instruction the frame of ``runtime/derivation_two_frames`` reads, kept

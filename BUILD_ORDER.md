@@ -6,11 +6,17 @@ Read [`AIM.md`](AIM.md) first (the why); this is the what-and-where. Each item n
 Items are ordered by **leverage on the aim**, not by size: a cheap derivation that composes
 existing facts outranks a large new register. Companion to directive D24.*
 
-**Created 14 December 2026. Last altered 15 December 2026** (the rate-posterior
-law now carries a registered derivation, `rate-posterior-3-20`, with a
-fresh-interpreter script and a law test, and a ledger row only where
-`derive_rule.verify` returns `derived` -- it does -- so the ledger reads 8 of 12
-derived (66.66%) and the rule 9 of 9.  Before that, item #4's last operation,
+**Created 14 December 2026. Last altered 15 December 2026** (item #4 gains the
+rate-distortion law: the `derive rate distortion function for SOURCE source
+with hamming distortion` program of `runtime/derivation_two_frames` reads
+through `reasoning.derivation_planner.ask_rate_distortion` -- one reader, one
+refusal model -- with its benchmark declared before measurement; the gap keeps
+Phase 118's whole-range reading and a matrix distortion passes to Phase 119.
+Before that, the rate-posterior law carries a registered derivation,
+`rate-posterior-3-20`, with a fresh-interpreter script and a law test, and a
+ledger row only where `derive_rule.verify` returns `derived` -- it does -- so
+the ledger reads 8 of 12 derived (66.66%) and the rule 9 of 9.  Before that,
+item #4's last operation,
 the rate posterior of `runtime/derivation_two_frames`, is a law of the typed
 planner and the frame reads its phrasing through `ask_rate_posterior` -- one
 reader, one refusal model -- with its benchmark declared before it was measured.
@@ -254,7 +260,34 @@ derives. Extend the exact-arithmetic `dynamics` cases into reusable templates.
 **Gate.** Each new derivation class passes its own pre-registered benchmark (≥90% exact,
 0 confident-wrong); each Lean-backed derive builds clean, 0 `sorry`.
 
-**Where it stands (15 December 2026, Phase 288).** The rate-posterior law
+**Where it stands (15 December 2026, Phase 289).** The rate-distortion program
+`derive rate distortion function for SOURCE source with hamming distortion` is
+a law of the typed planner: `reasoning.derivation_planner` answers
+`source=... source; distortion=... distortion at what is the rate distortion
+function?` through `reasoning.coding_theory.hamming_rate_distortion`, returning
+the function as its value and the program's `RateDistortion` record on `"rd"`.
+`SYMBOL_UNITS` gains `source` and `distortion`; the program's `UNSUPPORTED`
+(non-Hamming distortion) and `UNREADABLE` (unreadable source) refusals are the
+law's.  `runtime/derivation_two_frames.rd_reading` calls
+`ask_rate_distortion` and parses nothing itself: it rebuilds its column-3 script
+from the returned record, keeps Phase 118's whole-range reading on the gap, and
+passes `UNSUPPORTED` to Phase 119's matrix-distortion reading.  Its benchmark
+was declared in `tests/test_derivation_planner.py` and
+`tests/test_derivation_two.py` before measurement (D13): **the program's five
+declared sources give their own function, tight end, zero point and gap flag
+through the law -- 5 of 5 and 0 wrong; its Hamming refusal is the law's; four
+controls are refused at their own precondition; the frame's own phrasing is
+read by `ask_rate_distortion`; every tight frame answer is exactly the law's,
+the gap keeps the whole-range reading, a patched reader answers, and every
+script verifies with its mutant rejected.**  The two files read **138 passed**
+(91 and 47 collected).  `derived` is unchanged at 8 of 12 (66.66%) and reach at
+25 of 26 on the question path, so by the metric this is a **cleanup round**, and
+it says so: a law of the planner is not a ledger result.  `FIGURES.md` and
+stale inline markers are refreshed; `tools dates` reads sound.  No held check
+ran; generated document blocks were not refreshed because `corpus --refresh`
+is held.
+
+**Where it stood (15 December 2026, Phase 288).** The rate-posterior law
 now carries a registered derivation in `reasoning.derive_rule.DECLARED`:
 `rate-posterior-3-20`, the normalising constant `(n + 1)!/(k!*(n - k)!)`
 after 3 flips in 20 bits, 23940, worked out again in a fresh interpreter from
@@ -574,6 +607,34 @@ Advisory only — never in the answer path.
 classify-a-claim report is queryable.
 
 **Moves.** Trust; makes "accuracy" meaningful.
+
+---
+
+## Next development tasks, in order (15 December 2026)
+
+1. **Register the rate-posterior derivation.** Add a registerable derivation
+   for the rate-posterior law to `derive_rule.DECLARED` with a
+   fresh-interpreter script and a law test, and add it to the ledger only
+   where `verify` returns `derived`. **Done, Phase 288:**
+   `rate-posterior-3-20` re-derives 23940; the ledger reads 8 of 12 derived.
+2. **Move rate distortion through the one-reader pattern.** Continue item #4
+   with rate distortion, its benchmark declared before measuring. **Done,
+   Phase 289:** the planner's rate-distortion law answers the program's five
+   sources; the frame parses nothing itself; 5 of 5 and 0 wrong.
+3. **Widen the reach probe with the rate-posterior question.** Add the
+   rate-posterior canonical question and its declared paraphrase to the probe,
+   declare the pass mark for 27 before running it, and measure both the
+   grammar-alone and question paths.
+4. **Take the open `wobble` and `rgb_study` items.**
+5. **Clear the intake errors:** `ToDo/glm_patch` has no intake record; the
+   `GLM_IMPROVEMENT_ROADMAP` manifest's `deciding_figure` disagrees with
+   `SEMANTIC_PLAN_STUDY`; the brief reach line at
+   `src/glm_universal/tools.py:9618` hard-codes `of 20` instead of reading the
+   declared probe size.
+6. **Align `WORK.yaml` with the active `BUILD_ORDER.md` line.**
+
+**Left out for the time being:** `ubp_system_kb` is not a task in this list
+until the owner says so.
 
 ---
 

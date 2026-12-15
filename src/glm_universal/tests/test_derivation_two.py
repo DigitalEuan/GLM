@@ -4,6 +4,12 @@
 (:mod:`glm_universal.evaluation.derivation_two_cases`).  These tests hold the
 facts the round rests on at a sampled scale; the full measurement is
 ``python3 -m glm_universal.tools derivation-two``.
+
+*Last altered 15 December 2026 (Phase 289, `BUILD_ORDER.md` #4): the
+rate-distortion frame reads through the typed planner's law, its four tight
+sources answer with the law's own answer, the one gap source keeps Phase 118's
+whole-range reading, and the program's matrix distortion refusal passes to the
+matrix frame.*
 """
 
 from __future__ import annotations
@@ -455,6 +461,66 @@ class TestTheRatePosteriorFrameReadsThroughTheLaw(unittest.TestCase):
         self.assertFalse(rd.answered)
         self.assertEqual(rd.code, "INCONSISTENT")
         self.assertIn("cannot be observed", rd.value)
+
+
+class TestTheRateDistortionFrameReadsThroughTheLaw(unittest.TestCase):
+    """`BUILD_ORDER.md` #4, Phase 289: one reader for the rate-distortion frame.
+
+    Declared before the frame was rewired: every declared source of the
+    program reads through the typed planner's law with its own function, tight
+    end, zero point and gap flag -- 5 of 5, 0 wrong; the four sources whose
+    bound is tight give the frame the law's own answer, and the one gap source
+    keeps Phase 118's whole-range reading; a patched planner reader is what
+    answers, which shows the frame has no reader of its own; the program's
+    `UNSUPPORTED` refusal passes to the matrix frame; and every script verifies
+    with its mutant rejected.
+    """
+
+    def test_every_declared_source_answers_through_the_law(self):
+        from glm_universal.reasoning import derivation_planner as dp
+        for cid, q, fn, tight, zero, gap in C.RATE_DISTORTION:
+            got = dp.ask_rate_distortion(q)
+            self.assertTrue(got["ok"], cid)
+            r = got["rd"]
+            self.assertEqual(
+                (r.function, r.tight_end, r.zero_from, r.gap),
+                (fn, tight, zero, gap), cid)
+            rd = DF.read_operation(q)
+            self.assertTrue(rd.answered, cid)
+            if gap:
+                self.assertIn("NOT_TIGHT", rd.value, cid)
+                self.assertIn("Past D =", rd.value, cid)
+            else:
+                self.assertEqual(rd.value, got["answer"], cid)
+            self.assertTrue(qf.run_gate(rd.script, 20)[0], cid)
+            mut = DF.mutated_operation(q)
+            self.assertFalse(qf.run_gate(mut.script, 20)[0], cid)
+
+    def test_the_frame_has_no_reader_of_its_own(self):
+        from unittest import mock
+        from glm_universal.reasoning import derivation_planner as dp
+        record = CT.hamming_rate_distortion("bernoulli(1/4)", "hamming")
+
+        def fake(text):
+            return {"ok": True, "answer": "R(D) patched", "value": "0",
+                    "plan": [], "law": "rate distortion",
+                    "precondition": None, "witness": "", "rd": record}
+
+        with mock.patch.object(dp, "ask_rate_distortion", fake):
+            rd = DF.read_operation(C.RATE_DISTORTION[1][1])
+        self.assertTrue(rd.answered)
+        self.assertEqual(rd.value, "R(D) patched")
+
+    def test_the_programs_refusal_passes_to_the_matrix_frame(self):
+        from glm_universal.reasoning import derivation_planner as dp
+        text = next(q for cid, q, code in C.REFUSALS
+                    if cid == "rd-non-hamming")
+        got = dp.ask_rate_distortion(text)
+        self.assertFalse(got["ok"])
+        self.assertEqual(got["witness"], "UNSUPPORTED")
+        rd = DF.read_operation(text)
+        self.assertTrue(rd.answered)
+        self.assertIn("D_max = 2/3", rd.value)
 
 
 class TestReadings(unittest.TestCase):
