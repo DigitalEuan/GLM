@@ -1,5 +1,39 @@
 # Whiteboard — the round in progress
 
+## No round in flight — intake errors cleared and the brief reach line reads the probe (15 December 2026, Phase 291) — **a cleanup round**
+
+**The line.** Clear the intake errors listed in `BUILD_ORDER.md`'s ordered
+tasks: give `ToDo/glm_patch` its intake record, align the
+`SEMANTIC_PLAN_STUDY` manifest's `deciding_figure` with its document (the
+`GLM_IMPROVEMENT_ROADMAP` record's study check), and make the brief reach line
+at `src/glm_universal/tools.py` read the declared probe size instead of
+`of 20`.
+
+**What was built.** `intake adopt glm_patch --kind plan --offers ...` wrote a
+record at `received` in `source_material/INTAKE.yaml`; no item file moved.
+`python3 -m glm_universal.corpus.study_manifest --sync` rewrote the drifted
+manifests: `SEMANTIC_PLAN_STUDY.yaml` (`deciding_figure`: planner refused 7,
+bare refused 23), and also `BLOCKERS_STUDY.yaml` and
+`ITERATION_COST_STUDY.yaml`. `tools._aim_text` imports `PROBE` from
+`reasoning.blockers` and prints `of {len(PROBE)}`.
+
+**Seen.** `intake check`: 66 records, **0 error(s), 25 note(s): OK**; the two
+new notes say `glm_patch` has no `glm_gain` and no `disposition` yet.
+`study_manifest --check`: 249 study documents, 249 manifests, current.
+`tools brief` AIM block prints `reach grammar alone: 2 correct / 1 wrong / 24
+refused of 27, 24 kept the verdict`. `test_intake.py` and
+`test_study_manifest.py`: **118 passed, 18 subtests passed**. `derived` stays
+8 of 12 (66.66%) and reach does not move, so by the metric this is a
+**cleanup round**. `tools dates` reads sound. No held check ran; generated
+document blocks were not refreshed because `corpus --refresh` is held.
+
+**Next.** Follow the ordered tasks in `BUILD_ORDER.md` §"Next development
+tasks, in order": take the open `wobble` and `rgb_study` items, then align
+`WORK.yaml` with the active `BUILD_ORDER.md` line; `ubp_system_kb` is left out
+for the time being.
+
+---
+
 ## No round in flight — the reach probe widens to 27 questions (15 December 2026, Phase 290)
 
 **The line.** Widen the reach probe with the rate-posterior question and its

@@ -6,7 +6,12 @@ Read [`AIM.md`](AIM.md) first (the why); this is the what-and-where. Each item n
 Items are ordered by **leverage on the aim**, not by size: a cheap derivation that composes
 existing facts outranks a large new register. Companion to directive D24.*
 
-**Created 14 December 2026. Last altered 15 December 2026** (item #2's reach
+**Created 14 December 2026. Last altered 15 December 2026** (the intake errors
+are cleared: `ToDo/glm_patch` has an intake record at `received`; the drifted
+`SEMANTIC_PLAN_STUDY` manifest's `deciding_figure` is aligned with its document
+and the two other drifted manifests are synced; and `brief`'s AIM reach line
+reads the declared probe size, printing `of 27` instead of a typed `of 20`.
+Before that, item #2's reach
 probe is widened from twenty-six questions to twenty-seven with the
 rate-posterior question and its declared paraphrase -- the same question on the
 machine's grid -- and the pass mark is declared before the widened run at 14
@@ -264,6 +269,24 @@ derives. Extend the exact-arithmetic `dynamics` cases into reusable templates.
 
 **Gate.** Each new derivation class passes its own pre-registered benchmark (≥90% exact,
 0 confident-wrong); each Lean-backed derive builds clean, 0 `sorry`.
+
+**Where it stands (15 December 2026, Phase 291).** The intake errors are
+cleared.  `intake adopt glm_patch --kind plan --offers ...` gives the folder
+already filed at `source_material/ToDo/glm_patch` a record at `received` (no
+file moved), so `intake check` no longer reports it.  `study_manifest --sync`
+rewrites the drifted `SEMANTIC_PLAN_STUDY` manifest's `deciding_figure` from
+the document's 7 refused / 23 bare refused values (and syncs the two other
+drifted manifests, `BLOCKERS_STUDY` and `ITERATION_COST_STUDY`), so
+`study_manifest --check` reads current and the `GLM_IMPROVEMENT_ROADMAP`
+record's study check passes.  `tools._aim_text` reads the declared probe size
+from `reasoning.blockers.PROBE` instead of a typed `of 20`; `tools brief`
+prints `2 correct / 1 wrong / 24 refused of 27, 24 kept the verdict`.
+`intake check` reads **0 error(s), 25 note(s): OK** (two new notes are
+`glm_patch`'s missing `glm_gain` and `disposition`).  `test_intake.py` and
+`test_study_manifest.py`: **118 passed, 18 subtests passed**.  `derived` stays
+8 of 12 and reach does not move, so by the metric this is a **cleanup round**.
+`tools dates` reads sound.  No held check ran; generated document blocks were
+not refreshed because `corpus --refresh` is held.
 
 **Where it stands (15 December 2026, Phase 290).** The reach probe widens
 from twenty-six questions to twenty-seven: the domain `derivation laws` gains
@@ -659,7 +682,13 @@ classify-a-claim report is queryable.
    `GLM_IMPROVEMENT_ROADMAP` manifest's `deciding_figure` disagrees with
    `SEMANTIC_PLAN_STUDY`; the brief reach line at
    `src/glm_universal/tools.py:9618` hard-codes `of 20` instead of reading the
-   declared probe size.
+   declared probe size. **Done, Phase 291:** `intake adopt` gives `glm_patch` a
+   record at `received` (kind `plan`, with its offers); `study_manifest --sync`
+   aligns the `SEMANTIC_PLAN_STUDY` manifest's `deciding_figure` (and syncs the
+   drifted `BLOCKERS_STUDY` and `ITERATION_COST_STUDY` manifests); and the
+   brief reach line reads `len(reasoning.blockers.PROBE)`, printing `of 27`.
+   `intake check` reads 0 error(s), 25 note(s): OK, and `study_manifest
+   --check` reads current.
 6. **Align `WORK.yaml` with the active `BUILD_ORDER.md` line.**
 
 **Left out for the time being:** `ubp_system_kb` is not a task in this list

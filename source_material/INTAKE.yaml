@@ -80,7 +80,7 @@
 
 schema: glm-intake-ledger/v1
 created: 31 October 2026
-last_altered: 13 December 2026
+last_altered: 15 December 2026
 items:
 - id: GLM_IMPROVEMENT_ROADMAP
   path: ToDo/GLM_IMPROVEMENT_ROADMAP.md
@@ -7641,3 +7641,13 @@ items:
     the GLM, and no study of its own'
   next_step: 'triage: write kind, offers (what it claims or offers) and the next step, then `advance
     ARC_AGI triaged`'
+- id: glm_patch
+  path: ToDo/glm_patch
+  kind: plan
+  offers: 'A drop-in patch for the repository: one precise aim (grow derive, widen reach, never confident-wrong),
+    a leverage-ordered BUILD_ORDER, a capability map of the derivation and planning stack, the aim
+    directive placed as D24, and a read-only derive dashboard instrument placed as reasoning/derive_dashboard.py.'
+  stage: received
+  last_action: '15 December 2026: adopted from ToDo/ with no record in the ledger (no file moved)'
+  next_step: 'triage: write kind, offers (what it claims or offers) and the next step, then `advance
+    glm_patch triaged`'

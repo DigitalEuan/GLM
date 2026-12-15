@@ -15,6 +15,10 @@ here, one module above the core, next to :mod:`glm_universal.figures`.
     PYTHONPATH=src python3 -m glm_universal.tools directives
     PYTHONPATH=src python3 -m glm_universal.tools signoff
 
+*Last altered 15 December 2026 (Phase 291: ``brief``'s AIM reach line reads
+the declared probe size from :data:`reasoning.blockers.PROBE` instead of a
+typed ``of 20``, so it prints ``of 27`` now and follows any later widening).*
+
 *Last altered 14 December 2026 (Phase 274: ``brief``'s AIM block names the
 reach figure as the grammar's, because the question path's figure is the
 dashboard's live run and ``brief`` stays cheap).*
@@ -9597,6 +9601,7 @@ def _aim_text(aim: dict) -> str:
     census = aim["census"]
     planner = census.get("derivation_planner (tool derivation)", "")
     reach = aim.get("probe") or {}
+    from .reasoning.blockers import PROBE
     rule = aim["rule"]
     tasks = aim.get("tasks") or {}
     tasks_line = ("  tasks         the rule could not run: "
@@ -9615,8 +9620,8 @@ def _aim_text(aim: dict) -> str:
                  if "6/6" in planner else ""),
              f"  reach         grammar alone: {reach.get('correct')} correct "
              f"/ {reach.get('wrong')} wrong / {reach.get('refused')} refused "
-             f"of 20, {reach.get('paraphrase_same')} kept the verdict; the "
-             f"question path is in derive_dashboard",
+             f"of {len(PROBE)}, {reach.get('paraphrase_same')} kept the "
+             f"verdict; the question path is in derive_dashboard",
              f"  re-derived    {rule['derived']} of {rule['of']} by a fresh "
              f"interpreter -- the only class that counts",
              tasks_line]
