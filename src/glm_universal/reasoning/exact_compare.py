@@ -21,7 +21,10 @@ always separate at some finite precision, but no precision is known in
 advance, and for one process against itself none exists.  This module spends
 a declared budget looking, and says which of the two happened.
 
-*Last altered 12 December 2026 (Phase 221: the null model drew its rationals
+*Last altered 15 December 2026 (Phase 297: a side containing `sqrt` is
+first tried in :mod:`exact_surd` for exact canonical equality; everything
+outside that algebra keeps the process comparison; Phase 221: the null model
+drew its rationals
 from :mod:`random`, an import the UBP bans and the site that made the
 blueprint's §1 claim read false. It draws them from
 :func:`glm_universal.integrity.stream_words` now -- exact, reproducible across
@@ -111,6 +114,30 @@ def compare_notation(
         raise TypeError("compare_notation: budget must be an int")
     if budget < 0:
         raise ValueError("compare_notation: budget must be >= 0")
+    #  Expressions built from rationals and square roots are first tried in
+    #  the exact multi-radical algebra: equality there is decided by canonical
+    #  form instead of by a precision budget (Phase 297, from the supplied
+    #  Process-Based Exact Arithmetic package).  Outside that algebra the
+    #  process comparison below is unchanged.
+    if "sqrt" in str(left).lower() or "sqrt" in str(right).lower():
+        from . import exact_surd
+        equality = exact_surd.surd_equality(left, right)
+        if equality is True:
+            a_surd = exact_surd.parse_surd(left)
+            b_surd = exact_surd.parse_surd(right)
+            return {
+                "left": left,
+                "right": right,
+                "order": "equal",
+                "decided_at": 0,
+                "exact_surds": True,
+                "certificate": {
+                    "left_form": a_surd.text(),
+                    "right_form": b_surd.text(),
+                    "slack": Fraction(0),
+                },
+                "rounded": rounded_answer(left, right),
+            }
     a = er.parse_real(left)
     b = er.parse_real(right)
     #  Two rationals known exactly have a decidable order at no precision at

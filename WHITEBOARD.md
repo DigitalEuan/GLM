@@ -1,5 +1,45 @@
 # Whiteboard — the round in progress
 
+## No round in flight — the wide reach and the surd equality reviewed, and the four `study4_*` scripts measured (15 December 2026, Phase 298)
+
+**The line.** Review the uncommitted wide-reach and `exact_surd` changes with
+fresh eyes, commit and push them, then measure the four `study4_*` scripts of
+`hiding_in_floats`.
+
+**The review found three defects, all fixed.** The wide search's growth bound
+answered `target <= 1` for a state whose largest value is `1`, so
+`wide_price(2, (1,))` refused although `1 + 1 = 2` is one exact step; the
+bound now starts from `2` after that first step. `_wide_candidates` skipped a
+quotient of two equal values, so `5/5 = 1` was never generated as a candidate
+even though the last-step test already allowed it; it is generated now. The
+surd parser read `-sqrt(4)^2` as `(-sqrt(4))^2`; a power now binds tighter than
+a leading minus, so it reads `-4`.
+
+**Seen.** `test_reach_program.py` 22 tests and `test_exact_surd.py` 13 tests
+pass, with `test_exact_compare.py` beside them (48 passed). The four scripts,
+run from `/tmp/study4_run` with the three Word-only modules read out of the
+supplied `.docx` files: `study4_exact_lp_engine.py` prints
+`EXACT_LP_ENGINE_VERIFIED=True` (Nash value 0, probabilities `1/6, 1/2, 1/3`,
+`alpha = 1` on both grids); `study4_rect_patch_chain.py` builds the 27-square
+chain at `L = 5 + sqrt(2)` with `viol=0` and bisects to
+`L <= 6355063/1048576`; `study4_active_cluster_relaxer.py` lowers the
+violation from 3 to 2 and does not clear it; `study4_alpha_homotopy_packing.py`
+stops at `alpha = 113/128`, `87/128` and `119/128`.
+
+**Verdict.** The exact simplex is the part worth carrying: the tree holds no
+linear program over `Fraction`. The patch chain adds nothing the tree lacks.
+The homotopy and the relaxer are useful negative controls, and the homotopy's
+stall values are the ones the LP engine's own docstring says it closes.
+
+**Recorded.** `studies/EXACT_COMPARE_STUDY.md` §8, its manifest, and the
+`hiding_in_floats` intake record.
+
+**Not run.** No held check ran: no `corpus --check`, `--refresh`, `--write` or
+`--remeasure`, no cache census, no pinned take, no sign-off gate. Lean is not
+installed here, so no Lean verification is claimed.
+
+*Last altered 15 December 2026 (Phase 298).*
+
 ## No round in flight — seven school operations through the `school` frame (15 December 2026, Phase 296) — **moves `reach`**
 
 **The line.** Start follow-up 2: finish the seven open school operation

@@ -48,11 +48,16 @@ __all__ = [
     "LAYER_CAP",
     "REGISTERS",
     "SEEDS",
+    "WIDE_INSTRUCTION_BUDGET",
     "ReachRefusal",
     "answer_text",
     "landmark_census",
     "price",
     "reach_report",
+    "wide_answer_text",
+    "wide_landmark_census",
+    "wide_price",
+    "wide_reach_report",
 ]
 
 #: The declared given: the values every price starts from.  One definition
@@ -67,6 +72,10 @@ INSTRUCTION_BUDGET = 6
 #: The declared cap on one search layer.  A layer that grows past it stops the
 #: search with a named refusal, so an answer keeps its cost in time.
 LAYER_CAP = 40_000
+
+#: The wider instruction budget used by the goal-directed search when the
+#: layer search stops.  The two landmarks past the layer cap cost 6 and 8.
+WIDE_INSTRUCTION_BUDGET = 8
 
 #: The register file a written program may use, as the supplied puzzles have it.
 REGISTERS = 48
@@ -244,6 +253,243 @@ def price(target: int, seeds: Sequence[int] = SEEDS,
         f"{', '.join(str(s) for s in seeds)}")
 
 
+def _wide_candidates(state: frozenset, limit: int) -> Dict[int, Tuple[str, int, int]]:
+    """Every value one exact step writes from ``state``, with its step.
+
+    The same four moves as :func:`_written`, keyed by the value so a state
+    offers each new value once.  Nothing outside ``1`` to ``limit`` is written.
+    """
+    ordered = sorted(state)
+    out: Dict[int, Tuple[str, int, int]] = {}
+    count = len(ordered)
+    for index, left in enumerate(ordered):
+        for right in ordered[index:]:
+            total = left + right
+            if total <= limit and total not in state and total not in out:
+                out[total] = ("+", left, right)
+            if right > left:
+                difference = right - left
+                if difference not in state and difference not in out:
+                    out[difference] = ("-", right, left)
+            product = left * right
+            if product <= limit and product not in state and product not in out:
+                out[product] = ("*", left, right)
+            if left and right % left == 0:
+                quotient = right // left
+                if quotient not in state and quotient not in out:
+                    out[quotient] = ("/", right, left)
+    return out
+
+
+def _step_between(left: int, right: int, target: int) -> Optional[Tuple[str, int, int]]:
+    """One exact step from two values that writes ``target``, or ``None``."""
+    if left + right == target:
+        return ("+", left, right)
+    if left > right and left - right == target:
+        return ("-", left, right)
+    if right > left and right - left == target:
+        return ("-", right, left)
+    if left * right == target:
+        return ("*", left, right)
+    if right and left % right == 0 and left // right == target:
+        return ("/", left, right)
+    if left and right % left == 0 and right // left == target:
+        return ("/", right, left)
+    return None
+
+
+def _target_step(state: frozenset, target: int) -> Optional[Tuple[str, int, int]]:
+    """One exact step from values in ``state`` that writes ``target``."""
+    ordered = sorted(state)
+    for index, left in enumerate(ordered):
+        for right in ordered[index:]:
+            step = _step_between(left, right, target)
+            if step is not None:
+                return step
+    return None
+
+
+def _grows_to(max_value: int, steps: int, target: int) -> bool:
+    """Whether ``max_value`` can reach ``target`` in ``steps`` squarings.
+
+    Each exact step can write at most the square of the largest value held
+    (for values at least two), so after ``steps`` steps no value is larger
+    than ``max_value ** (2 ** steps)``.  A state that holds only ``1`` writes
+    ``2`` in its first step (``1 + 1``), so the bound starts from ``2`` there.
+    This bound prunes a branch that cannot reach the target; it never removes
+    a branch that can.
+    """
+    if max_value <= 1:
+        if target <= 1:
+            return True
+        if steps < 1:
+            return False
+        max_value = 2
+        steps -= 1
+    value = max_value
+    for _ in range(steps):
+        value = value * value
+        if value >= target:
+            return True
+    return value >= target
+
+
+def _candidate_score(value: int, target: int) -> int:
+    """The order candidates are tried in: target, divisors, then size."""
+    score = 0
+    if value == target:
+        score += 1_000_000_000
+    if target % value == 0:
+        score += 1_000_000
+    score += value.bit_length()
+    if value > target // 2:
+        score += 500
+    return score
+
+
+def _goal_search(state: frozenset, target: int, limit: int, remaining: int,
+                 path: List[Tuple[str, int, int, int]],
+                 failed: set, counter: List[int]) -> Optional[List[Tuple[str, int, int, int]]]:
+    """Depth-bounded exact search for a program writing ``target``.
+
+    ``remaining`` instructions are left.  A state is the set of values held,
+    so the search is exact: every exact step from any held pair is generated,
+    and the growth bound only prunes branches that cannot reach the target.
+    """
+    counter[0] += 1
+    if remaining <= 0:
+        return None
+    if not _grows_to(max(state), remaining, target):
+        return None
+    if remaining == 1:
+        direct = _target_step(state, target)
+        if direct is not None:
+            return path + [(direct[0], direct[1], direct[2], target)]
+        return None
+    key = (state, remaining)
+    if key in failed:
+        return None
+    candidates = _wide_candidates(state, limit)
+    if remaining == 2:
+        for value in sorted(candidates, key=lambda v: (-_candidate_score(v, target), v)):
+            op, left, right = candidates[value]
+            if value == target:
+                return path + [(op, left, right, value)]
+            if limit == target:
+                rest = target - value
+                if rest > 0 and rest in state:
+                    return path + [(op, left, right, value),
+                                   ("+", value, rest, target)]
+                if value and target % value == 0 and (target // value) in state:
+                    return path + [(op, left, right, value),
+                                   ("*", value, target // value, target)]
+                if value + value == target:
+                    return path + [(op, left, right, value),
+                                   ("+", value, value, target)]
+                if value * value == target:
+                    return path + [(op, left, right, value),
+                                   ("*", value, value, target)]
+                continue
+            for partner in sorted(state):
+                step = _step_between(value, partner, target)
+                if step is not None:
+                    return path + [(op, left, right, value),
+                                   (step[0], step[1], step[2], target)]
+            step = _step_between(value, value, target)
+            if step is not None:
+                return path + [(op, left, right, value),
+                               (step[0], step[1], step[2], target)]
+        failed.add(key)
+        return None
+    current_max = max(state)
+    for value in sorted(candidates, key=lambda v: (-_candidate_score(v, target), v)):
+        op, left, right = candidates[value]
+        if value == target:
+            return path + [(op, left, right, value)]
+        grown_max = current_max if current_max >= value else value
+        if not _grows_to(grown_max, remaining - 1, target):
+            continue
+        result = _goal_search(state | {value}, target, limit, remaining - 1,
+                              path + [(op, left, right, value)], failed, counter)
+        if result is not None:
+            return result
+    failed.add(key)
+    return None
+
+
+def _steps_to_program(steps: Sequence[Tuple[str, int, int, int]],
+                      seeds: Sequence[int]) -> Tuple[Step, ...]:
+    """Turn a value-level derivation into the elf rule's register program."""
+    registers = list(seeds)
+    home = {value: index for index, value in enumerate(registers)}
+    program: List[Step] = []
+    for op, left, right, value in steps:
+        a, b = home[left], home[right]
+        dst = len(registers)
+        registers.append(value)
+        home[value] = dst
+        program.append((op, a, b, dst))
+    return tuple(program)
+
+
+def wide_price(target: int, seeds: Sequence[int] = SEEDS,
+               budget: int = WIDE_INSTRUCTION_BUDGET,
+               limit: Optional[int] = None) -> Dict[str, object]:
+    """The shortest program in the wider goal-directed search, or a refusal.
+
+    Iterative deepening tries every depth from 1 up to ``budget``, so the
+    length reported is the least one inside the budget and the value limit.
+    The state is the set of values written so far, the same exact rule as
+    :func:`price`, and the two growth and order prunings keep no branch that
+    could reach the target.  The refusal names ``undecided_within_budget``
+    when no program inside the budget writes the target.
+    """
+    target = int(target)
+    seeds = tuple(int(s) for s in seeds)
+    limit = target if limit is None else int(limit)
+    if not seeds:
+        raise ReachRefusal("seed_count", "no seed value was given")
+    if len(seeds) > REGISTERS - budget:
+        raise ReachRefusal(
+            "seed_count",
+            f"{len(seeds)} seeds leave no register for {budget} instructions "
+            f"inside the {REGISTERS} the machine has")
+    if not 1 <= target <= limit:
+        raise ReachRefusal(
+            "target_out_of_range",
+            f"the target {target} is outside 1 to {limit}")
+    for seed in seeds:
+        if not 1 <= seed <= limit:
+            raise ReachRefusal(
+                "seed_out_of_range",
+                f"the seed {seed} is outside 1 to {limit}")
+    started = time.perf_counter_ns()
+    if target in seeds:
+        return {"target": target, "seeds": seeds, "limit": limit, "steps": 0,
+                "program": (), "states": 0,
+                "search": "goal",
+                "milliseconds": (time.perf_counter_ns() - started) // 1_000_000}
+    state = frozenset(seeds)
+    failed: set = set()
+    counter = [0]
+    steps: Optional[List[Tuple[str, int, int, int]]] = None
+    for depth in range(1, budget + 1):
+        steps = _goal_search(state, target, limit, depth, [], failed, counter)
+        if steps is not None:
+            break
+    if steps is None:
+        raise ReachRefusal(
+            "undecided_within_budget",
+            f"{target} is not written inside {budget} instructions from the "
+            f"seeds {', '.join(str(s) for s in seeds)}")
+    program = _steps_to_program(steps, seeds)
+    _replay(program, seeds, target, limit)
+    return {"target": target, "seeds": seeds, "limit": limit,
+            "steps": len(program), "program": program,
+            "states": counter[0], "search": "goal",
+            "milliseconds": (time.perf_counter_ns() - started) // 1_000_000}
+
+
 def write_program(program: Sequence[Step], seeds: Sequence[int],
                   limit: int) -> str:
     """A program in the words a reader can check by hand.
@@ -278,7 +524,8 @@ def answer_text(target: int, seeds: Sequence[int] = SEEDS) -> str:
                 f"instruction at all.")
     shorter = int(priced["steps"]) - 1
     word = "instruction" if shorter == 1 else "instructions"
-    return (f"{target} from {given}: {priced['steps']} exact steps inside the "
+    step_word = "step" if int(priced["steps"]) == 1 else "steps"
+    return (f"{target} from {given}: {priced['steps']} exact {step_word} inside the "
             f"limit of {priced['limit']} -- "
             f"{write_program(priced['program'], seeds, priced['limit'])}. The search is "
             f"exhaustive by layer, so no program of {shorter} {word} writes it, "
@@ -301,6 +548,57 @@ def landmark_census(seeds: Sequence[int] = SEEDS) -> List[Dict[str, object]]:
                      "states": priced["states"],
                      "milliseconds": priced["milliseconds"]})
     return rows
+
+
+def wide_landmark_census(seeds: Sequence[int] = SEEDS) -> List[Dict[str, object]]:
+    """The GLM's landmark counts, each priced by layer or goal search.
+
+    The layer search runs first so the five smaller landmarks keep the
+    programs their study records; where its layer cap stops, the wider
+    goal-directed search prices the landmark or refuses by name.
+    """
+    rows: List[Dict[str, object]] = []
+    for name, value in LANDMARKS:
+        priced: Optional[Dict[str, object]] = None
+        try:
+            priced = price(value, seeds)
+        except ReachRefusal:
+            try:
+                priced = wide_price(value, seeds)
+            except ReachRefusal as refusal:
+                rows.append({"name": name, "value": value, "steps": None,
+                             "cause": refusal.cause, "detail": refusal.detail})
+                continue
+        rows.append({"name": name, "value": value, "steps": priced["steps"],
+                     "program": write_program(priced["program"], seeds,
+                                              priced["limit"]),
+                     "program_steps": priced["program"],
+                     "states": priced["states"],
+                     "search": priced.get("search", "layer"),
+                     "milliseconds": priced["milliseconds"]})
+    return rows
+
+
+def wide_answer_text(target: int, seeds: Sequence[int] = SEEDS) -> str:
+    """One price in the wider search, in the words a reader gets."""
+    seeds = tuple(int(s) for s in seeds)
+    given = ", ".join(str(s) for s in seeds)
+    try:
+        priced = wide_price(target, seeds)
+    except ReachRefusal as refusal:
+        return (f"{target} from {given}: refused, {refusal.cause}: "
+                f"{refusal.detail}")
+    if priced["steps"] == 0:
+        return (f"{target} from {given}: already given, so it costs no "
+                f"instruction at all.")
+    shorter = int(priced["steps"]) - 1
+    word = "instruction" if shorter == 1 else "instructions"
+    step_word = "step" if int(priced["steps"]) == 1 else "steps"
+    return (f"{target} from {given}: {priced['steps']} exact {step_word} inside the "
+            f"limit of {priced['limit']} -- "
+            f"{write_program(priced['program'], seeds, priced['limit'])}. The search is "
+            f"exhaustive by iterative deepening, so no program of {shorter} {word} "
+            f"writes it, and the program replays under the elf rule.")
 
 
 def _check_marks(seeds: Sequence[int] = SEEDS) -> List[Dict[str, object]]:
@@ -388,6 +686,59 @@ def _check_marks(seeds: Sequence[int] = SEEDS) -> List[Dict[str, object]]:
     return marks
 
 
+def _wide_check_marks(seeds: Sequence[int] = SEEDS,
+                      rows: Optional[Sequence[Dict[str, object]]] = None) -> List[Dict[str, object]]:
+    """The marks of ``studies/ELF_METHOD_STUDY.md`` §8, as asked."""
+    by_value = {int(row["value"]): row for row in (rows or [])}
+    marks: List[Dict[str, object]] = []
+    for mark, target, expected in (("R6", 196560, 6), ("R7", 196883, 8)):
+        row = by_value.get(target)
+        if row is not None and row.get("steps") is not None:
+            steps = int(row["steps"])
+            program = row["program_steps"]
+            program_text = str(row["program"])
+        else:
+            priced = wide_price(target, seeds)
+            steps = int(priced["steps"])
+            program = priced["program"]
+            program_text = write_program(program, seeds, priced["limit"])
+        verdict = _replay(program, seeds, target, target)
+        try:
+            wide_price(target, seeds, budget=steps - 1)
+            shorter_refused = False
+            cause = ""
+        except ReachRefusal as refusal:
+            shorter_refused = True
+            cause = refusal.cause
+        marks.append({
+            "mark": mark,
+            "says": f"{target} is priced at {expected} exact steps, the program "
+                    f"replays under the elf rule, and no shorter program writes it",
+            "holds": (steps == expected and verdict["ok"]
+                      and shorter_refused
+                      and cause == "undecided_within_budget"),
+            "steps": steps,
+            "program": program_text,
+            "shorter_refused": shorter_refused,
+        })
+    expected_small = ((24, 3), (48, 3), (240, 4), (759, 5), (4096, 4))
+    agreed = []
+    for value, expected in expected_small:
+        try:
+            got = wide_price(value, seeds)["steps"]
+        except ReachRefusal as refusal:
+            got = refusal.cause
+        agreed.append({"value": value, "expected": expected, "got": got})
+    marks.append({
+        "mark": "R8",
+        "says": "the wide search agrees with the layer search on the five "
+                "smaller landmarks (24 in 3, 48 in 3, 240 in 4, 759 in 5, 4096 in 4)",
+        "holds": all(item["got"] == item["expected"] for item in agreed),
+        "agreed": agreed,
+    })
+    return marks
+
+
 def reach_report(seeds: Sequence[int] = SEEDS) -> Dict[str, object]:
     """The marks of ``studies/ELF_METHOD_STUDY.md`` §2, with the census."""
     started = time.perf_counter_ns()
@@ -400,6 +751,24 @@ def reach_report(seeds: Sequence[int] = SEEDS) -> Dict[str, object]:
         "of": len(marks),
         "seeds": tuple(seeds),
         "budget": INSTRUCTION_BUDGET,
+        "layer_cap": LAYER_CAP,
+        "census": census,
+        "milliseconds": (time.perf_counter_ns() - started) // 1_000_000,
+    }
+
+
+def wide_reach_report(seeds: Sequence[int] = SEEDS) -> Dict[str, object]:
+    """The marks of ``studies/ELF_METHOD_STUDY.md`` §8, with the census."""
+    started = time.perf_counter_ns()
+    census = wide_landmark_census(seeds)
+    marks = _wide_check_marks(seeds, census)
+    return {
+        "marks": marks,
+        "holds": all(mark["holds"] for mark in marks),
+        "held": sum(1 for mark in marks if mark["holds"]),
+        "of": len(marks),
+        "seeds": tuple(seeds),
+        "budget": WIDE_INSTRUCTION_BUDGET,
         "layer_cap": LAYER_CAP,
         "census": census,
         "milliseconds": (time.perf_counter_ns() - started) // 1_000_000,

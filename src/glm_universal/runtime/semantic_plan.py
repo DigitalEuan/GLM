@@ -1989,7 +1989,7 @@ def run_plan(session, plan: Plan) -> Outcome:
                 from ..reasoning import reach_program as rp
                 target, given = str(plan.args[0]), str(plan.args[1])
                 if not target:
-                    report = rp.reach_report()
+                    report = rp.wide_reach_report()
                     parts = []
                     for row in report["census"]:
                         if row["steps"] is None:
@@ -2011,13 +2011,13 @@ def run_plan(session, plan: Plan) -> Outcome:
                     seeds = (tuple(int(part) for part in given.split())
                              if given else rp.SEEDS)
                     try:
-                        priced = rp.price(int(target), seeds)
+                        priced = rp.wide_price(int(target), seeds)
                     except rp.ReachRefusal as refusal:
                         raise Refusal(
                             f"{target} is not priced: {refusal.cause}: "
                             f"{refusal.detail}") from None
                     value = str(priced["steps"])
-                    answer = rp.answer_text(int(target), seeds)
+                    answer = rp.wide_answer_text(int(target), seeds)
             elif plan.compute == "place":
                 from ..reasoning import placement as pl
                 from ..reasoning import square_table as st

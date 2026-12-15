@@ -20,6 +20,12 @@ from glm_universal.reasoning import exactness
 from glm_universal.reasoning import reach_program as rp
 
 
+@pytest.fixture(scope="module")
+def wide_report():
+    """The wider search's report, taken once for the tests that read it."""
+    return rp.wide_reach_report()
+
+
 def test_price_24_is_three_exact_steps():
     """24 costs three instructions from 1, 2, 3, and the program replays."""
     priced = rp.price(24)
@@ -117,3 +123,55 @@ def test_the_price_is_deterministic():
     second = rp.price(4096)
     assert first["program"] == second["program"]
     assert first["states"] == second["states"]
+
+
+def test_the_wider_search_prices_196560_at_six():
+    """196560 costs 6 exact steps in the wider search, and no 5-step program."""
+    priced = rp.wide_price(196560)
+    assert priced["steps"] == 6
+    assert rp.write_program(priced["program"], rp.SEEDS, 196560) == (
+        "1+3=4; 4*4=16; 16*16=256; 256*256=65536; 65536-16=65520; "
+        "65520*3=196560")
+    with pytest.raises(rp.ReachRefusal) as refused:
+        rp.wide_price(196560, budget=5)
+    assert refused.value.cause == "undecided_within_budget"
+
+
+def test_the_wider_report_prices_all_seven_and_holds_its_marks(wide_report):
+    """The wider census prices all seven landmarks and R6-R8 hold."""
+    rows = wide_report["census"]
+    assert len(rows) == 7
+    assert all(row["steps"] is not None for row in rows)
+    by_value = {row["value"]: row for row in rows}
+    assert by_value[196560]["steps"] == 6
+    assert by_value[196883]["steps"] == 8
+    assert wide_report["holds"] is True
+    assert wide_report["held"] == wide_report["of"] == 3
+    assert [mark["mark"] for mark in wide_report["marks"]] == [
+        "R6", "R7", "R8"]
+    assert by_value[196883]["program"] == (
+        "3*3=9; 9*9=81; 1+81=82; 9-2=7; 7*7=49; 49*49=2401; "
+        "82*2401=196882; 196882+1=196883")
+
+
+def test_the_wider_answer_text_states_the_cost_and_search():
+    text = rp.wide_answer_text(196560)
+    assert "6 exact steps" in text
+    assert "65520*3=196560" in text
+    assert "no program of 5 instructions" in text
+
+
+def test_wide_search_prices_from_a_state_that_holds_only_one():
+    """From 1 alone the first step writes 2 (1 + 1); the growth bound must
+    not prune that branch, and the layer search agrees on the cost."""
+    assert rp.wide_price(2, (1,), limit=10)["steps"] == 1
+    assert rp.wide_price(3, (1,), limit=10)["steps"] == 2
+    assert rp.wide_price(4, (1,), limit=10)["steps"] == 2
+    assert rp.price(3, (1,), limit=10)["steps"] == 2
+
+
+def test_wide_search_uses_a_quotient_of_equal_values():
+    """5/5 = 1 is one exact step, and 5 + 1 = 6 is the second."""
+    priced = rp.wide_price(6, (5,), limit=10)
+    assert priced["steps"] == 2
+    assert rp.write_program(priced["program"], (5,), 10) == "5/5=1; 1+5=6"

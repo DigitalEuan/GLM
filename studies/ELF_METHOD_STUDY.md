@@ -4,17 +4,18 @@
 
 **Question.** What does the supplied elf calculator give the GLM as a *method*, rather than as a score table — and can the machine use it on its own numbers?
 
-**Verdict.** It gives a costed derivation. From a declared set of given values, a small exact machine writes the shortest instruction program it can find for a target, replays that program under the item's own rule, and states the instruction count as the cost — or refuses by name where the declared instruction budget, the declared layer cap or the value limit stops the search. Five of five declared marks hold: five of the GLM's landmark counts are written in at most five exact instructions from the given `1, 2, 3` (24 in 3, 48 in 3, 240 in 4, 759 in 5, 4096 in 4), and the two largest (196560 and 196883) are refused with the cause `undecided_within_budget` at the declared layer cap rather than given a guessed length.
+**Verdict.** It gives a costed derivation. From a declared set of given values, a small exact machine writes the shortest instruction program it can find for a target, replays that program under the item's own rule, and states the instruction count as the cost — or refuses by name where the declared instruction budget, the declared layer cap or the value limit stops the search. All seven of the GLM's landmark counts are now priced from the given `1, 2, 3`: 24 in 3, 48 in 3, 240 in 4, 759 in 5, 4096 in 4, and the two past the layer cap by the wider goal-directed search, 196560 in 6 and 196883 in 8 exact instructions, with 0 refused. The earlier layer-cap refusals stand as the record of §2–§4; §8 declares and measures the two new prices.
 
-**Deciding figure.** 5 of 5 marks, five landmark counts priced at 3, 3, 4, 5 and 4 instructions, 2 refused by name, 17 tests, and 854 milliseconds to take the whole report.
+**Deciding figure.** 8 of 8 marks; seven landmark counts priced at 3, 3, 4, 5, 4, 6 and 8 instructions, 0 refused by layer or wider search, 22 tests, and the wider report about 25 seconds.
 
-**Recomputed by.** `glm_universal.reasoning.reach_program.reach_report`
+**Recomputed by.** `glm_universal.reasoning.reach_program.wide_reach_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
 **Code:** [`reach_program.py`](../src/glm_universal/reasoning/reach_program.py)
 **Supplied item:** `source_material/ToDo/hiding_in_floats/elf` (byte as supplied)
 **Created 11 December 2026.**
+**Last altered 15 December 2026** (Phase 297: §8 declares and measures the wider goal-directed search; 196560 is priced at 6 exact steps and 196883 at 8, so all seven landmarks are priced and R6–R8 hold).
 
 ---
 
@@ -188,9 +189,9 @@ scope. Nothing in the table is an estimate.
   `run_v10.py`) still need the v10 binary, which is not in the tree, so nothing
   here improves one of the item's programs; the gain is the price, not the
   contest score.
-* **Open:** Lean, as everywhere here; and a wider given — more seeds, a larger
-  value limit and a meet-in-the-middle search — would price the two refused
-  landmarks, which this round does not attempt.
+* **Open:** Lean, as everywhere here. The wider goal-directed search of §8
+  prices the two landmarks the layer cap refused (196560 in 6, 196883 in 8)
+  inside the same given `1, 2, 3` and the same value limit.
 
 ## 7. Re-running it
 
@@ -198,5 +199,44 @@ scope. Nothing in the table is an estimate.
 PYTHONPATH=src python3 -m glm_universal.reasoning.reach_program
 PYTHONPATH=src python3 src/GLM.py -q "price the landmarks"
 PYTHONPATH=src python3 src/GLM.py -q "reach 24 from 2 3 4"
+PYTHONPATH=src python3 src/GLM.py -q "price 196560"
 PYTHONPATH=src python3 -m pytest src/glm_universal/tests/test_reach_program.py -q
 ```
+
+## 8. The two large landmarks, priced (Phase 297, 15 December 2026)
+
+The layer search of §1 stopped at its declared cap on 196560 and 196883.
+The wider search in `reach_program.py` keeps the same exact rule — the state
+is the set of values written, the four moves are the same, and the limit is
+the target — but searches one depth at a time and prunes only branches that
+cannot reach the target: a branch whose largest value raised to `2**r` is
+below the target, and a candidate that cannot finish in one step. Each depth
+is tried in turn, so a price of `d` means no program of `d - 1` instructions
+writes the target inside the same limit.
+
+**Declared before the integrated run (D13).** A scratch feasibility probe
+found programs of length 6 and 8 before this section was written; the marks
+below were fixed before the measured run on the integrated module.
+
+| mark | what it claims |
+|---|---|
+| **R6** | `wide_price(196560)` returns 6 exact steps, the program replays under the elf rule, and `wide_price(196560, budget=5)` refuses with `undecided_within_budget`. |
+| **R7** | `wide_price(196883)` returns 8 exact steps, the program replays under the elf rule, and `wide_price(196883, budget=7)` refuses with `undecided_within_budget`. |
+| **R8** | The wide search agrees with the layer search on the five smaller landmarks: 24 in 3, 48 in 3, 240 in 4, 759 in 5, 4096 in 4. |
+
+**Measured.**
+
+| target | steps | program |
+|---|---|---|
+| 196560 | 6 | `1+3=4; 4*4=16; 16*16=256; 256*256=65536; 65536-16=65520; 65520*3=196560` |
+| 196883 | 8 | `3*3=9; 9*9=81; 1+81=82; 9-2=7; 7*7=49; 49*49=2401; 82*2401=196882; 196882+1=196883` |
+
+**R6, R7 and R8 met.** The wide census prices all seven landmarks and none
+is refused; `wide_reach_report()` reads 3 of 3 marks; `wide_price(196560)`
+takes about 0.16 s and `wide_price(196883)` about 17 s, and the refusal at
+`budget=7` about 8 s, on this machine. The answering path uses the wider
+search: `tool reach` shows all seven, `tool reach 196560` prints the program
+and its price, and `GLM.py -q "price 196560"` reaches it through the planner's
+`reach` frame. R3 in §2 remains the record of the earlier layer-cap
+measurement and is superseded by R6 and R7; the earlier `reach_report()` and
+`landmark_census()` keep that earlier reading.

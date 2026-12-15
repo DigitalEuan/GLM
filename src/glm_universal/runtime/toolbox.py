@@ -21,6 +21,10 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 15 December 2026 (Phase 297: `tool reach` and the planner's
+ reach frame use the widened goal-directed search (R6-R8, seven of seven
+ landmarks priced), and `tool compare` reports an exact surd equality's
+ canonical forms from `exact_compare`'s new exact-surds branch).
 Last altered 15 December 2026 (Phase 293: `tool layer escalation`, the first
  layer where a claim separates two carriers or the proof that none does at any
  resolution, with the six facet parts checked to sum to the whole squared
@@ -587,6 +591,14 @@ def _compare(arg: str) -> ToolResult:
             f"A binary64 would answer {answer['rounded']}.",
             {"left": left, "right": right, "order": answer["order"],
              "exact_rationals": True, "rounded": answer["rounded"]})
+    if answer.get("exact_surds"):
+        return ToolResult(
+            True, f"{left} is equal to {right}: both sides have the same "
+            f"canonical surd form ({certificate['left_form']} and "
+            f"{certificate['right_form']}), so equality needs no budget. "
+            f"A binary64 would answer {answer['rounded']}.",
+            {"left": left, "right": right, "order": answer["order"],
+             "exact_surds": True, "rounded": answer["rounded"]})
     return ToolResult(
         True, f"{left} is {answer['order']} {right}: decided at "
         f"{answer['decided_at']} bits, with {left} at "
@@ -779,7 +791,7 @@ def _reach(arg: str) -> ToolResult:
     from ..reasoning import reach_program as rp
     text = " ".join(arg.split()).strip().lower().rstrip("?.")
     if not text or text in ("landmarks", "the landmarks"):
-        report = rp.reach_report()
+        report = rp.wide_reach_report()
         parts = []
         for row in report["census"]:
             if row["steps"] is None:
@@ -790,8 +802,9 @@ def _reach(arg: str) -> ToolResult:
         message = (
             f"the GLM's landmark counts priced by the elf method from the "
             f"given {', '.join(str(s) for s in rp.SEEDS)}, inside "
-            f"{rp.INSTRUCTION_BUDGET} exact instructions and a layer cap of "
-            f"{rp.LAYER_CAP} states: " + "; ".join(parts) +
+            f"{rp.WIDE_INSTRUCTION_BUDGET} exact instructions by the wider "
+            f"goal-directed search where the layer cap of "
+            f"{rp.LAYER_CAP} states stops the layer search: " + "; ".join(parts) +
             f". {report['held']} of {report['of']} declared marks hold.")
         return ToolResult(True, message, {
             "priced": sum(1 for r in report["census"]
@@ -819,11 +832,11 @@ def _reach(arg: str) -> ToolResult:
         if not seeds:
             return ToolResult(False, "refused: no given value was named")
     try:
-        priced = rp.price(target, seeds)
+        priced = rp.wide_price(target, seeds)
     except rp.ReachRefusal as refusal:
         return ToolResult(False, f"{target} is not priced: "
                                  f"{refusal.cause}: {refusal.detail}")
-    return ToolResult(True, rp.answer_text(target, seeds),
+    return ToolResult(True, rp.wide_answer_text(target, seeds),
                       {"target": target, "seeds": list(seeds),
                        "steps": priced["steps"], "states": priced["states"]})
 
@@ -3124,8 +3137,8 @@ TOOLS: Tuple[Tool, ...] = (
          "derivation: from the declared given 1, 2, 3 the machine writes the "
          "shortest exact instruction program it can find for a target, "
          "replays it on the elf interpreter and states its instruction cost "
-         "-- or refuses by name where the declared budget or the layer cap "
-         "stops the search; the GLM's own landmark counts are the census",
+         "-- by layer search, or by the wider goal-directed search where the "
+         "layer cap stops; the GLM's seven landmark counts are the census",
          "verify", (), "studies/ELF_METHOD_STUDY.md", _reach,
          takes="a target such as 24, optionally 'from 2 3 4', or nothing "
                "for the landmarks"),

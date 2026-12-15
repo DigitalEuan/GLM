@@ -4505,10 +4505,15 @@ items:
     detail: 'passed (exit 0): the script ran to completion'
     date: 11 December 2026
     fingerprint: sha256:33075315c6e7d0b1c0edb1bcf602f11583a31b7b16db6c478e1c6b3bde1fbb51
-  last_action: '11 December 2026: tests run again: 1 of 1 passed'
-  next_step: run `intake retest pirg_lattice` to record the test result; then decide whether the cap-aware
-    oracle is worth a lane of its own -- the tree's exact comparison already decides every case the
-    oracle decides, so a lane would carry only the refusal and the witness
+  - test: item:-m pirg_lattice.app_test
+    result: pass
+    detail: 'passed (exit 0): the script ran to completion'
+    date: 15 December 2026
+    fingerprint: sha256:013a27eb15a9967f03964e46f19a06eb0dd8a2fd50877e6f6c84c6a697f8242e
+  last_action: '15 December 2026: tests run again: 1 of 1 passed'
+  next_step: the test was retaken on 15 December 2026 and passes in place (26 of 26 groups); decide
+    whether the cap-aware oracle is worth a lane of its own -- the tree's exact comparison already
+    decides every case the oracle decides, so a lane would carry only the refusal and the witness
 - id: lean_recovery
   path: ToDo/lean_recovery
   kind: Lean
@@ -5645,28 +5650,32 @@ items:
     reading 22.208484395 down to 22.206110528, and its report).'
   glm_gain:
     gives: 'answers with a stated bound and a named refusal: an exact rational enclosure whose bound
-      shrinks to zero (a cube root, pi), and the honest refusal where no bound exists (an uncomputable
-      limit, or a budget too small for the precision asked); plus an exact decision that says inconclusive
-      rather than guess, and the witnesses that show a float answering the same question wrongly;
-      and an exact reading of the elf calculator, which decides every one of 1,000 supplied programs
-      and counts the instructions it takes.'
-    reaches: '`tool compare <a>, <b>` for the order question and `tool bound <real> to <k> bits` for
-      the bound, both on the answering path through `reasoning/exact_compare` and `reasoning/exact_bound`
-      over the processes `reasoning/exact_real` already holds; `tool elf` and `tool elf <id>` read
-      the elf programs through `reasoning/elf_program`; the rounded answer and the bound are controls,
-      not results'
-    shows: '`studies/EXACT_COMPARE_STUDY` §4 and `studies/EXACT_BOUND_STUDY` §4: 5 of 5 marks each
-      -- 4 of 4 witness pairs with the rounded answer differing, 100 of 100 random pairs agreeing
-      with Fraction, the refusal at 40 bits and the decision at 96, and 20 of 20 bound checks on five
-      constants at four depths with the worst gap 0.952099 of the stated bound; `studies/ELF_PROGRAM_STUDY`
-      §4: 5 of 5 marks -- 1,000 of 1,000 programs valid at 196,967 instructions, which is the item''s
-      own figure, and a second supplied file valid at 185,797, 11,170 fewer'
+      shrinks to zero, the honest refusal where none exists, an exact decision that says inconclusive
+      rather than guess, exact canonical equality of written surds, and an exact reading and costed
+      derivation of the elf calculator'
+    reaches: '`tool compare <a>, <b>` for order and surd equality through reasoning/exact_compare
+      and reasoning/exact_surd, `tool bound <real> to <k> bits` through reasoning/exact_bound, `tool
+      elf` and `tool reach` through reasoning/elf_program and reasoning/reach_program; the rounded
+      answer and the bound are controls, not results'
+    shows: '`studies/EXACT_COMPARE_STUDY` §4 and §8 (5 of 5 marks; five section checks hold; `tool
+      compare` answers `sqrt(8)*sqrt(8)` equal to 8 at 0 bits, 27 tests; the four `study4_*` packing
+      scripts run, and the exact simplex and the patch chain work while the relaxer and the homotopy
+      do not reach their claims), `studies/EXACT_BOUND_STUDY`
+      §4 (5 of 5 marks, 20 of 20 bound checks), `studies/ELF_PROGRAM_STUDY` §4 (5 of 5 marks, 1,000
+      of 1,000 programs valid at 196,967 instructions), and `studies/ELF_METHOD_STUDY` §8 (8 of 8
+      marks, all seven landmarks priced: 24 in 3, 48 in 3, 240 in 4, 759 in 5, 4096 in 4, 196560 in
+      6 and 196883 in 8)'
   disposition:
     decision: helps
     basis: Three of its parts reproduce as ledger test results (5 of 5 marks, 26 of 26 groups, 8 of
-      8 scripts) and its gain is written; `Process-Based Exact Arithmetic` and the four `study4_*`
-      packing scripts are unmeasured.
-    date: 10 December 2026
+      8 scripts) and its gain is written. The `Process-Based Exact Arithmetic` folder is measured
+      in EXACT_COMPARE_STUDY.md §8 (its phase suites print verified, its bench prints five exact equal
+      and one undetermined, its canonical multi-radical equality is carried as reasoning/exact_surd
+      and tool compare answers surd equality at 0 bits); the elf movement is widened (`tool reach`,
+      R1-R8, all seven landmarks priced). The four `study4_*` packing scripts are measured in the same
+      section, where the exact simplex and the patch chain work and the relaxer and the homotopy do
+      not reach their claims, and the `pirg_lattice` test was retaken and passes in place.
+    date: 15 December 2026
   stage: tested
   studies:
   - EXACT_COMPARE_STUDY
@@ -7437,9 +7446,17 @@ items:
     line 24 `2584.0`). That split is what those scripts are for: the column-3 scripts derive the claim
     exactly, and the study scripts materialise an f32/f64 value to show it failing. The audit is aimed
     at the former, so a clean audit of the study scripts was never available.'
-  last_action: '11 December 2026: tests run again: 14 of 14 passed'
-  next_step: the ten cross-domain witnesses as a report subject, and the decision lattice as the comparison
-    under the query kinds that already ask whether one quantity is below another. elf and the square-packing
+  last_action: '15 December 2026: GLM gain: answers with a stated bound and a named refusal: an exact
+    rational enclosure whose bound shrinks to zero, the honest refusal where none exists, an exact
+    decision that says inconclusive rather than guess, exact canonical equality of written surds,
+    and an exact reading and costed derivation of the elf calculator -- reached by `tool compare <a>,
+    <b>` for order and surd equality through reasoning/exact_compare and reasoning/exact_surd, `tool
+    bound <real> to <k> bits` through reasoning/exact_bound, `tool elf` and `tool reach` through reasoning/elf_program
+    and reasoning/reach_program; the rounded answer and the bound are controls, not results'
+  next_step: measure the four `study4_*` scripts of `hiding_in_floats`, and decide whether the Process-Based
+    Exact Arithmetic LLL decimal recognizer and approximate-input floor need a tool; the ten cross-domain
+    witnesses as a report subject and the decision lattice as the comparison under the query kinds
+    that already ask whether one quantity is below another still stand; elf and the square-packing
     pair stay with their own projects.
 - id: 40_questions
   path: ToDo/40_questions.txt
@@ -7646,7 +7663,24 @@ items:
   offers: 'A drop-in patch for the repository: one precise aim (grow derive, widen reach, never confident-wrong),
     a leverage-ordered BUILD_ORDER, a capability map of the derivation and planning stack, the aim
     directive placed as D24, and a read-only derive dashboard instrument placed as reasoning/derive_dashboard.py.'
-  stage: received
-  last_action: '15 December 2026: adopted from ToDo/ with no record in the ledger (no file moved)'
-  next_step: 'triage: write kind, offers (what it claims or offers) and the next step, then `advance
-    glm_patch triaged`'
+  glm_gain:
+    gives: one stated aim for every round (grow derive, widen reach, never confident-wrong), a leverage-ordered
+      build plan, a capability map of the buried derivation and planning stack, directive D24, and
+      a read-only derive dashboard with a rule, task table and derive facade
+    reaches: AIM.md, BUILD_ORDER.md and CAPABILITY_MAP.md at the repository root; PROJECT_DIRECTIVES.md
+      D24; `reasoning.derive_dashboard`, `reasoning.derive_rule`, `reasoning.derive_tasks` and `reasoning.derive_facade`;
+      `tools brief` reads the aim figures
+    shows: '`studies/GLM_PATCH_REVIEW.md`: the review and placement, with test_derive_dashboard.py
+      (12 tests), test_derive_rule.py (12 tests), test_derive_tasks.py and test_derive_facade.py;
+      Phases 293-297 build against the placed AIM.md and BUILD_ORDER.md'
+  disposition:
+    decision: helps
+    basis: 'studies/GLM_PATCH_REVIEW.md and Phases 270-297: the review, the placed D24 and aim documents,
+      the derive dashboard, rule, task table and facade, and the build steps taken against them; the
+      pending record was left at received until triage.'
+    date: 15 December 2026
+  stage: triaged
+  last_action: '15 December 2026: advanced to triaged'
+  next_step: the triage is recorded, and its review and placement are in GLM_PATCH_REVIEW.md while
+    the aim documents are in use by Phases 293-297; the item stays in ToDo until the owner closes
+    or absorbs it, or a study manifest is opened for GLM_PATCH_REVIEW to take the study-drafted gate

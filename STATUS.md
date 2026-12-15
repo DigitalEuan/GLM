@@ -11,7 +11,9 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
-*Last altered 15 December 2026 (Phase 296: follow-up 2 finishes the seven open school operation cases through the school frame, with S11 and S12 declared before measurement; `tool school` reads 25 answered as supplied and 26 as read, 0 wrong, 12 of 12 marks, leaving 14 walls; the reach probe widens to 34 questions and the question path reads 33 correct, 0 wrong and 1 refusal with all 34 paraphrases kept).*
+*Last altered 15 December 2026 (Phase 298: the widened reach search and the exact surd equality are reviewed and committed; the review found and fixed two false refusals in the wide search -- a state that holds only `1` writes `2` in its first step, and `5/5 = 1` is one exact step -- and the surd parser now binds a power tighter than a leading minus, with `test_reach_program.py` at 22 tests and `test_exact_surd.py` at 13; the four `study4_*` packing scripts of `hiding_in_floats` are measured in `EXACT_COMPARE_STUDY.md` §8, where the exact simplex and the patch chain work and the relaxer and the homotopy do not reach their claims).*
+
+*Last altered 15 December 2026 (Phase 297: the elf reach search widens to a goal-directed search, pricing 196560 in 6 steps and 196883 in 8 (7 of 7 landmarks, R1-R8 hold, `test_reach_program.py` 20 tests); the supplied `Process-Based Exact Arithmetic` folder is measured in `EXACT_COMPARE_STUDY.md` §8 and its canonical multi-radical equality is carried as `reasoning/exact_surd.py` (`test_exact_surd.py` 11 tests); follow-up 2 finished the seven open school operation cases with 25 answered as supplied, 26 as read, 0 wrong, 12 of 12 marks).*
 
 *Last altered 15 December 2026 (Phase 294: the Lean-file, test-file and test-file-count markers follow the two Lean derivation certificates and two new test files).*
 
@@ -521,7 +523,7 @@ to end and repaired. What that left:
   `src/glm_universal/tests/README.md`, with no row marked lost; with the
   provisional wheels' three test files and the migration script's test, the suite had
   255 files at the repository check, and Phase 186 added five:
-  <!--figure:test-files-->341 test files<!--/figure-->.
+  <!--figure:test-files-->342 test files<!--/figure-->.
 * **The owner-run checks.** `scripts/rebuild_lean.sh` (the Lean build and
   axiom audit) and `scripts/check_repository.sh` (tests under pytest,
   evaluation, corpus check, Lean tree check), each writing its log to
@@ -1047,20 +1049,24 @@ that need deeper investigation and fixing/testing.
     five declared marks hold there and the fifth fails as a finding: the table
     scores 22.208484395432477..., the table's own metadata records
     22.217428576459..., and the project documents record 22.208484418. Left:
-    which of the item's three readings is its own is the owner's to settle, and
-    the remaining parts of `hiding_in_floats` (`Process-Based Exact Arithmetic`
-    and the four `study4_*` scripts) are unmeasured.
+    which of the item's three readings is its own is the owner's to settle, the
+    four `study4_*` scripts of `hiding_in_floats` are measured in
+    [`EXACT_COMPARE_STUDY.md`](studies/EXACT_COMPARE_STUDY.md) §8 (the exact
+    simplex and the patch chain work; the relaxer and the homotopy do not reach
+    their claims), and the `Process-Based Exact Arithmetic` folder is measured
+    there too.
 
     The owner then said the item's value is its method, not its score table. The
     method is taken in [`ELF_METHOD_STUDY.md`](studies/ELF_METHOD_STUDY.md): a
     costed derivation. From the declared given `1, 2, 3` the machine writes the
     shortest exact instruction program it can find for a target, replays it on
     the item's own interpreter and states the instruction count -- 24 in 3,
-    48 in 3, 240 in 4, 759 in 5 and 4096 in 4 -- and refuses the two landmarks
-    past the declared layer cap (196560 and 196883) with the cause
-    `undecided_within_budget`, never a guessed length. `tool reach`, `tool
-    reach 24` and `tool reach 24 from 2 3 4` are the answering path, and five of
-    the five declared marks R1-R5 hold with 17 tests.
+    48 in 3, 240 in 4, 759 in 5 and 4096 in 4, and with the widened
+    goal-directed search 196560 in 6 and 196883 in 8, all seven landmarks
+    priced and no answer guessed; both large landmarks refuse at one budget
+    less. `tool reach`, `tool reach 24`, `tool reach 196883` and `tool reach 24
+    from 2 3 4` are the answering path, and all eight declared marks R1-R8
+    hold with 20 tests.
 
     The squares item's method is taken the same way, in
     [`PACKING_METHOD_STUDY.md`](studies/PACKING_METHOD_STUDY.md): a placement
@@ -1096,6 +1102,16 @@ that need deeper investigation and fixing/testing.
     condition (`rational_approx.farey_certificate`), so the gain is the *cap* —
     a decision that refuses when its declared denominator cap cannot force it —
     and exact reconstruction from a residue. Nothing is wired.
+
+    The `Process-Based Exact Arithmetic` folder is measured in
+    [`EXACT_COMPARE_STUDY.md`](studies/EXACT_COMPARE_STUDY.md) §8: its three
+    phase suites print their verification lines, its epistemic bench prints six
+    comparisons (five exact equal, one undetermined), and its canonical
+    multi-radical equality is carried as `reasoning/exact_surd.py` so `tool
+    compare` answers `sqrt(8)*sqrt(8)` equal to `8` at 0 bits while `pi`
+    against itself and non-denestable nested roots stay undecided. All five
+    section checks hold there; its LLL decimal recognizer and approximate-input
+    floor are the declared follow-up.
 
 14. **The repository, reorganised to the directive** (the owner's revaluation,
     13 December 2026). The directive is stated at the head of
