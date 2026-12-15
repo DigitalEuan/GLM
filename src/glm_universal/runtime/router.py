@@ -1,5 +1,9 @@
 """``glm_universal.runtime.router`` -- one question path to every surface.
 
+*Last altered 15 December 2026 (a question a school form reads, or half reads,
+goes to the typed planner before the symbolic frames, so quadratic roots use
+the `school` frame instead of the symbolic surface).*
+
 *Last altered 14 December 2026 (Phase 277, `BUILD_ORDER.md` #4: a question that
 names a squared distance and brackets two points is answered by the typed
 planner's geometry law -- *what is the squared distance from (0, 3) to (4, 0)*
@@ -166,6 +170,11 @@ def reader_of(text: str) -> str:
     # to the planner, whose rule 0 reads it, before a frame can take it.
     from .lookup_kinds import claimed_kind
     if claimed_kind(text) in ("corpus", "study", "sequence"):
+        return "planner"
+    #  A school form (or a half-read one) belongs to the typed planner's
+    #  `school` frame, before a symbolic frame can claim the same wording.
+    from ..reasoning import school_forms as sf
+    if sf.read(text) is not None or sf.read_half(text) is not None:
         return "planner"
     if FRAMES:
         from .planner_bridge import frame_of

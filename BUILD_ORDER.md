@@ -6,7 +6,17 @@ Read [`AIM.md`](AIM.md) first (the why); this is the what-and-where. Each item n
 Items are ordered by **leverage on the aim**, not by size: a cheap derivation that composes
 existing facts outranks a large new register. Companion to directive D24.*
 
-**Created 14 December 2026. Last altered 15 December 2026** (Phase 295: two
+**Created 14 December 2026. Last altered 15 December 2026** (Phase 296:
+follow-up 2 finishes the seven open school operation cases through the typed
+planner's `school` frame -- like terms, rational quadratic roots, a derivative,
+a definite integral, a sine limit, a projectile's exact height and a photon's
+energy with declared rounding -- with S11 and S12 declared before measurement:
+`tool school` reads 25 answered as supplied and 26 as read, 0 wrong, 12 of 12
+marks, leaving the 14 walls. The reach probe widens to 34 questions with seven
+school-operation questions and their paraphrases, pass mark declared at 17 of
+34; the question path reads 33 correct, 0 wrong and 1 refusal, with all 34
+paraphrases kept, the grammar alone 2 correct, 1 wrong and 31 refused, the typed
+planner 26 answers and the frames 7. Before that, Phase 295: two
 already-measured results of item #4 -- the dynamics template's
 gradient-descent multiplier at eta = 2/5 and a = 3 (-1/5) and the
 layer-escalation instrument's squared Griess distance of energy from torque
@@ -225,6 +235,20 @@ each of arithmetic, compare, convert, count, dimension, gcd-lcm, meaning, prime,
 returns, verify) -- while the **grammar** gives the one refusal, the sky question nothing
 holds. So the last demand of the gate holds too: 19 of 19 answers carry their selected plan,
 and the refusal names its reason.
+
+**Where the gate stands (15 December 2026, Phase 296).** The declared probe is
+now 34 questions: the original twenty, seven law questions and seven school
+operation questions. The pass mark was declared before the widened run at
+at least **17 of 34** canonical askings correct with at most 1 wrong. The
+question path reads **33 correct, 0 wrong and 1 refusal of 34**, with all 34
+paraphrases keeping the verdict; the grammar alone reads 2 correct, 1 wrong and
+31 refused of 34 (31 kept). By surface: planner 27 of 34 (26 answers and the
+grammar's refusal) and frames 7 of 34. By reader: typed planner 26, frames 7,
+grammar 1 refusal. By plan: 26 of 34 answers carry a plan, and their faculty
+split is `derive` 14 and `table` 12 (the school frame adds 7 to `derive` and
+the `school` frame is named for each). The same measurement reads the forty
+school questions at 25 answered as supplied and 26 as read, 0 wrong, 12 of 12
+marks, S11 and S12 holding.
 
 **Moves.** Reach ↑↑; more questions land in the Phase-1 derive path.
 
@@ -841,6 +865,17 @@ classify-a-claim report is queryable.
    `gd-multiplier-2-5-3` re-derives -1/5 and `layer-energy-torque-3-8`
    re-derives 3/8; the rule reads 11 of 11 and the ledger reads 10 of 14
    derived (71.42%).
+9. **Finish the seven open school operations through the `school` frame.**
+   Start follow-up 2: declare S11 and S12 before writing the seven operation
+   forms, add a probe question and paraphrase for each, and measure the forty
+   school questions and the question path. **Done, Phase 296:**
+   `like-terms`, `quadratic-roots`, `derivative`, `definite-integral`,
+   `sine-limit`, `projectile-height` and `photon-energy` answer through the
+   typed planner's `school` frame using exact `Fraction` arithmetic; the forty
+   read 25 answered as supplied and 26 as read, 0 wrong, 12 of 12 marks, with
+   the 14 walls left and `school-20` the one wording refusal; the 34-question
+   probe passes its declared 17/34 mark at 33 correct, 0 wrong and 1 refusal,
+   all 34 paraphrases kept.
 
 **Left out for the time being:** `ubp_system_kb` is not a task in this list
 until the owner says so.

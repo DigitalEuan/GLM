@@ -4,11 +4,12 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 11 December 2026 (study_manifest --sync).
+# Last altered 15 December 2026 (study_manifest --sync).
 
 controls: []
-deciding_figure: '40 cases: 19 answered as supplied, 20 answered as read, 0 confidently wrong in either
-  pass; of the 21 remaining refusals, 7 need an operation and 14 are a wall; 10 of 10 marks hold.'
+deciding_figure: '40 cases: 25 answered as supplied, 26 answered as read, 0 confidently wrong in either
+  pass; the reading pass leaves 14 walls, the supplied pass adds the quadratic''s wording refusal, and
+  12 of 12 marks hold.'
 directives: []
 evidence: []
 faculty: unknown
@@ -33,7 +34,7 @@ follow_ups: []
 hand_fields: []
 id: SCHOOL_FORTY_STUDY
 junctions: []
-last_altered: 11 December 2026
+last_altered: 15 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -52,6 +53,8 @@ marks:
   - S8
   - S9
   - S10
+  - S11
+  - S12
   met:
   - S1
   - S2
@@ -63,6 +66,8 @@ marks:
   - S8
   - S9
   - S10
+  - S11
+  - S12
   missed: []
 perturbations: []
 phase: 0
@@ -75,6 +80,7 @@ question: 'The owner supplied forty multiple-choice questions at school level an
   cost, and what is left after both are fixed?'
 recomputed_by: '`glm_universal.evaluation.school_forty.school_report`'
 related:
+- BLOCKERS_STUDY
 - SCHOOL_FACTS_STUDY
 reversibility:
   class: unknown
@@ -104,12 +110,15 @@ superseded_by: ''
 supersedes: []
 title: The forty school questions — the wiring and the presentation, measured
 verdict: 'The first round measured the tree honestly and drew the wrong conclusion from it: 39 refusals
-  were read as absent capability, and most were absent **wiring**.  Fourteen school forms are now declared
+  were read as absent capability, and most were absent **wiring**.  Twenty-one school forms are now declared
   in `reasoning/school_forms` and read by the typed planner''s `school` frame, so a question of those
-  shapes is answered on the ordinary path: 15 of the 40 are answered as the owner wrote them and 20 as
+  shapes is answered on the ordinary path: 25 of the 40 are answered as the owner wrote them and 26 as
   the machine reads them, with 0 wrong in both passes.  The presentation moves one case (the quadratic),
   and the reading pass found two wrong answers the supplied pass hid — a permutation counted from the
-  word `the`, and a sine written `0.6` where the key says `3/5`. What is left is 21 refusals: 7 want an
-  operation the tree does not hold (calculus, like terms, a projectile, a photon), and 14 are walls.  No
-  refusal is a fact away any more.'
+  word `the`, and a sine written `0.6` where the key says `3/5`. The seven open operation cases were declared
+  as S11 and S12 before they were written, and they now answer through the school forms: collecting like
+  terms, a quadratic''s rational roots, a derivative, a definite integral, a sine limit, a projectile''s
+  height from an exact sine squared, and a photon''s energy with a declared rounding.  What is left is
+  the fourteen walls, and the quadratic''s supplied wording remains a half-read refusal while the reading
+  pass answers it. No refusal is a fact or an operation away any more.'
 wobble_deps: []

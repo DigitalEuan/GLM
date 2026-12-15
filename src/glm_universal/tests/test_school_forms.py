@@ -4,6 +4,9 @@ Created 11 December 2026 (the school fortnight).  The forms are declared in
 ``reasoning/school_forms`` and read by the typed planner's ``school`` frame, so
 a question of one of these shapes is answered by the ordinary path
 (``GLM.py -q``), not by a set of its own.
+
+Last altered 15 December 2026 (the seven operation forms, their refusals and
+their second cases).
 """
 
 from __future__ import annotations
@@ -19,7 +22,7 @@ from glm_universal.runtime.session import GeometricSession
 
 class TestTheForms:
     def test_every_form_is_declared_once(self):
-        assert len(sf.FORMS) == len({form.id for form in sf.FORMS}) == 14
+        assert len(sf.FORMS) == len({form.id for form in sf.FORMS}) == 21
         assert set(sf.FORMS_BY_ID) == {form.id for form in sf.FORMS}
 
     @pytest.mark.parametrize("question,expected", [
@@ -41,6 +44,19 @@ class TestTheForms:
         ("what is the area of a circle with radius 4 cm", "16*pi"),
         ("what is sin(theta) in a right triangle with opposite 3 and adjacent 4",
          "3/5"),
+        ("simplify the expression: 2(3x - 4) + 5x", "11x - 8"),
+        ("find the roots of x^2 - 5x + 6 = 0", "x = 2, x = 3"),
+        ("find the derivative of f(x) = 4x^3 - 2x^2 + 7x - 9",
+         "12x^2 - 4x + 7"),
+        ("evaluate the definite integral: the integral from 0 to 2 of "
+         "(3x^2 + 2x) dx", "12"),
+        ("what is the value of the limit as x goes to 0 of sin(5x)/x", "5"),
+        ("A projectile is launched from level ground at an angle of 30 "
+         "degrees with an initial speed of 20 m/s. Ignoring air resistance "
+         "and using g = 10 m/s^2, what is the maximum height reached?", "5"),
+        ("A photon has a wavelength of 400 nm. Using Planck's constant "
+         "h = 6.63e-34 J s and c = 3e8 m/s, what is its approximate energy?",
+         "4.97e-19"),
     ])
     def test_a_form_answers_its_own_value(self, question, expected):
         got = sf.read(question)
@@ -74,6 +90,35 @@ class TestTheRefusals:
         #  1 + 1 = 2, whose square root is not rational.
         with pytest.raises(sf.FormRefusal):
             sf.solve("modulus", Fraction(1), Fraction(1))
+
+    def test_a_quadratic_with_no_rational_root_refuses(self):
+        with pytest.raises(sf.FormRefusal):
+            sf.solve("quadratic-roots", "x^2 - 2")
+
+    def test_a_non_polynomial_refuses_derivative_and_integral(self):
+        with pytest.raises(sf.FormRefusal):
+            sf.solve("derivative", "sin(x)")
+        with pytest.raises(sf.FormRefusal):
+            sf.solve("definite-integral", Fraction(0), Fraction(2), "1/x")
+
+    def test_a_sine_limit_with_zero_denominator_or_other_point_refuses(self):
+        with pytest.raises(sf.FormRefusal):
+            sf.solve("sine-limit", Fraction(5), Fraction(0), Fraction(0))
+        with pytest.raises(sf.FormRefusal):
+            sf.solve("sine-limit", Fraction(5), Fraction(1), Fraction(1))
+
+    def test_a_projectile_with_no_exact_sine_or_zero_g_refuses(self):
+        with pytest.raises(sf.FormRefusal):
+            sf.solve("projectile-height", Fraction(20), Fraction(20),
+                     Fraction(10))
+        with pytest.raises(sf.FormRefusal):
+            sf.solve("projectile-height", Fraction(20), Fraction(30),
+                     Fraction(0))
+
+    def test_a_photon_with_zero_wavelength_refuses(self):
+        with pytest.raises(sf.FormRefusal):
+            sf.solve("photon-energy", sf.SCHOOL_CONSTANTS["h"],
+                     sf.SCHOOL_CONSTANTS["c"], Fraction(0))
 
 
 class TestTheReading:
@@ -121,6 +166,35 @@ class TestTheReading:
         got = sf.read("what is 25% of 160")
         assert got is not None and got[2] == ("25", "160")
 
+    @pytest.mark.parametrize("question,expected", [
+        ("simplify 3(3x - 4) + 2x + 4", "11x - 8"),
+        ("find the roots of x^2 - x - 2 = 0", "x = 2"),
+        ("find the derivative of f(x) = 4x^3 - 2x^2 + 7x + 4",
+         "12x^2 - 4x + 7"),
+        ("evaluate the integral from 0 to 2 of 6x dx", "12"),
+        ("what is the limit as x goes to 0 of sin(10x)/(2x)", "5"),
+        ("what is the maximum height of a projectile launched at 45 degrees "
+         "with 20 m/s and g = 20 m/s^2", "5"),
+        ("what is the energy of a photon with wavelength 400 nm", "4.97"),
+    ])
+    def test_the_new_forms_answer_a_second_case(self, question, expected):
+        got = sf.read(question)
+        assert got is not None
+        form_id, values, words = got
+        value, answer = sf.solve(form_id, *values, words=words)
+        assert expected in answer and expected in value
+
+    def test_the_supplied_quadratic_wording_is_a_half_match(self):
+        #  The two words the machine's presentation leaves out are the half
+        #  the form does not read; the reading pass answers it.
+        question = ("find the roots of the quadratic equation "
+                    "x^2 - 5x + 6 = 0")
+        assert sf.read(question) is None
+        assert sf.read_half(question) == ("quadratic-roots",
+                                          ("quadratic", "equation"))
+        read = sf.read("find the roots of x^2 - 5x + 6 = 0")
+        assert read is not None and read[0] == "quadratic-roots"
+
 
 class TestTheWholeQuestion:
     """A form answers only when it consumes the whole question (11 December 2026)."""
@@ -153,6 +227,10 @@ class TestTheWholeQuestion:
         "what is the third angle of a triangle whose other angles are 45 "
         "degrees and 65 degrees",
         "what is the kinetic energy of a 2 kg ball moving at 4 m/s",
+        "simplify the expression: 2(3x - 4) + 5x",
+        "find the derivative of f(x) = 4x^3 - 2x^2 + 7x - 9",
+        "what is the value of the limit as x goes to 0 of sin(5x)/x",
+        "what is the energy of a photon with wavelength 400 nm",
     ])
     def test_a_full_match_leaves_no_word_over(self, question):
         got = sf.read(question)
@@ -182,6 +260,12 @@ class TestTheWiring:
         ("what is 25% of 160", "40"),
         ("what is log2(32)", "32"),
         ("what is the modulus of 3+4i", "5"),
+        ("find the roots of x^2 - 5x + 6 = 0", "x = 2"),
+        ("find the derivative of f(x) = 4x^3 - 2x^2 + 7x - 9",
+         "12x^2 - 4x + 7"),
+        ("what is the maximum height of a projectile launched at 30 degrees "
+         "with 20 m/s and g = 10 m/s^2", "5"),
+        ("what is the energy of a photon with wavelength 400 nm", "4.97"),
     ])
     def test_a_school_question_answers_on_the_ordinary_path(self, question,
                                                             fragment):
@@ -192,3 +276,9 @@ class TestTheWiring:
     def test_the_planner_holds_the_frame(self):
         from glm_universal.runtime import semantic_plan as sp
         assert "school" in [name for name, _frame in sp.FRAMES]
+
+    def test_a_school_form_goes_to_the_planner_before_the_symbolic_frame(self):
+        from glm_universal.runtime.router import reader_of
+        assert reader_of("find the roots of x^2 - 5x + 6 = 0") == "planner"
+        assert reader_of("find the roots of the quadratic equation "
+                         "x^2 - 5x + 6 = 0") == "planner"

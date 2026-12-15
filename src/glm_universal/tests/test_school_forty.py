@@ -5,6 +5,9 @@ are the file supplied in ``source_material/ToDo/40_questions.txt`` as it stands;
 the measurement is ``evaluation/school_forty``; the marks are those of
 ``studies/SCHOOL_FORTY_STUDY.md`` §2.  Only one case is asked through the routed
 path here, so the suite does not pay for all forty.
+
+Last altered 15 December 2026 (the seven open operation cases and the twelve
+declared marks).
 """
 
 from __future__ import annotations
@@ -51,8 +54,17 @@ class TestTheList:
 
     def test_the_declared_right_keys_are_cases(self):
         keys = {c.key for c in sf.CASES}
-        assert len(sf.RIGHT_KEYS) == 19 and len(sf.RIGHT_KEYS_READ) == 20
+        assert len(sf.RIGHT_KEYS) == 25 and len(sf.RIGHT_KEYS_READ) == 26
         assert set(sf.RIGHT_KEYS) <= keys and set(sf.RIGHT_KEYS_READ) <= keys
+        assert set(sf.RIGHT_KEYS_READ) - set(sf.RIGHT_KEYS) == {"school-20"}
+
+    def test_the_seven_operation_cases_are_declared(self):
+        assert len(sf.OPERATION_KEYS) == 7
+        assert set(sf.OPERATION_KEYS) == {
+            "school-09", "school-20", "school-24", "school-33",
+            "school-34", "school-37", "school-40"}
+        assert len(sf.SUPPLIED_OPERATION_KEYS) == 6
+        assert "school-20" not in sf.SUPPLIED_OPERATION_KEYS
 
     def test_the_reading_presentation_is_declared_for_every_case(self):
         assert len(sf.PRESENTED) == 40
@@ -126,9 +138,10 @@ class TestTheCounts:
 
 
 class TestTheMarks:
-    def test_ten_marks_are_declared(self):
+    def test_twelve_marks_are_declared(self):
         assert [mark for mark, _ in sf.MARK_CLAIMS] == [
-            "S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9", "S10"]
+            "S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9",
+            "S10", "S11", "S12"]
 
     def test_no_float_is_declared_in_a_case(self):
         for case in sf.CASES:

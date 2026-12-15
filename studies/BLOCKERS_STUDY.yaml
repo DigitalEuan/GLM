@@ -8,8 +8,8 @@
 
 controls: []
 deciding_figure: <!--figure:probe-correct-->2<!--/figure--> correct, <!--figure:probe-wrong-->1<!--/figure-->
-  wrong and <!--figure:probe-refused-->23<!--/figure--> refused of <!--figure:probe-questions-->26<!--/figure-->
-  pre-registered questions, against a declared pass mark of <!--figure:probe-pass-mark-->13<!--/figure-->
+  wrong and <!--figure:probe-refused-->31<!--/figure--> refused of <!--figure:probe-questions-->34<!--/figure-->
+  pre-registered questions, against a declared pass mark of <!--figure:probe-pass-mark-->17<!--/figure-->
   correct and at most 1 wrong.
 directives: []
 evidence: []
@@ -93,8 +93,8 @@ supersedes: []
 title: What is holding the GLM back — six blockers, each with its measurement and the smallest experiment
   that would remove it
 verdict: 'Every blocker names a measurement: the pre-registered language probe scores 2 correct, 1 wrong
-  and 23 refused of 26 against a declared pass mark, so it fails; the lexicon now holds 59 of the 88 words
-  the probe uses and widening it moved the score by nothing, so the binding blocker is the parser rather
-  than the vocabulary; and of this round''s measured results 7 of the 11 derive an answer rather than
-  look one up.'
+  and 31 refused of 34 against a declared pass mark, so it fails; the lexicon now holds 62 of the 127
+  words the probe uses and widening it moved the score by nothing, so the binding blocker is the parser
+  rather than the vocabulary; and of this round''s measured results 7 of the 11 derive an answer rather
+  than look one up.'
 wobble_deps: []

@@ -1,5 +1,10 @@
 """``glm_universal.runtime.semantic_plan`` -- typed question plans.
 
+*Last altered 15 December 2026 (the seven new school forms are read by the
+same frame, and a grammar parse failure no longer blocks a plan the typed
+planner has already answered -- the photon question writes two ``=`` signs in
+its prose).*
+
 *Last altered 14 December 2026 (a school form is handed the words its slots
 were read from, so a mean speed says ``6 m/s`` for ``150 m in 25 s`` and not
 the fixed ``6 km/h``).*
@@ -71,7 +76,7 @@ from typing import (Callable, Dict, List, Mapping, Optional, Sequence, Tuple)
 
 from ..reasoning import certificates as _cert
 from .fields import FieldError, exact_decimal
-from .parser import normalise, parse_query
+from .parser import Query, QueryError, normalise, parse_query
 from .solution import Solution, Step
 
 __all__ = [
@@ -969,15 +974,18 @@ def frame_arithmetic(t: str, g: Grounder) -> List[Plan]:
 
 
 def frame_school(t: str, g: Grounder) -> List[Plan]:
-    """A school question form (11 December 2026).
+    """A school question form (11 December 2026; seven more 15 December 2026).
 
-    Fourteen shapes the forty supplied school questions needed -- a percent of a
-    number, a third angle, a mean speed, a force, a kinetic energy, a wave's
-    speed, Ohm's law, two resistors in parallel, a slope, a base-2 logarithm, a
-    multiset permutation and a modulus.  The forms and their exact computations
-    are declared in :mod:`glm_universal.reasoning.school_forms`; a form reads
-    only when its own words are present and its own slots are grounded, so a
-    question that names a force but gives no mass falls through unchanged.
+    Twenty-one shapes the forty supplied school questions needed -- a percent
+    of a number, a third angle, a mean speed, a force, a kinetic energy, a
+    wave's speed, Ohm's law, two resistors in parallel, a slope, a base-2
+    logarithm, a multiset permutation, a modulus, a circle's area, a right
+    triangle's sine, and the seven operations (like terms, quadratic roots, a
+    derivative, a definite integral, a sine limit, a projectile's height and a
+    photon's energy).  The forms and their exact computations are declared in
+    :mod:`glm_universal.reasoning.school_forms`; a form reads only when its own
+    words are present and its own slots are grounded, so a question that names
+    a force but gives no mass falls through unchanged.
     """
     from ..reasoning import school_forms as sf
     got = sf.read(t)
@@ -2227,7 +2235,19 @@ def ask_planned(session, text: str) -> Solution:
     """
     planned = plan_question(session, text)
     trace = _trace(planned)
-    query = parse_query(text, session.index)
+    try:
+        query = parse_query(text, session.index)
+    except QueryError:
+        if planned.verdict != "answered" or planned.chosen is None:
+            raise
+        #  A plan that answered is its own reading of the question; a prose
+        #  ``=`` the grammar sees as a chained equality does not hide it.
+        query = Query(raw=text, normalised=normalise(text) or text.strip(),
+                      kind="plan", domain=None,
+                      operands=(planned.chosen.value,),
+                      rule="typed_planner",
+                      trace=("the typed planner answered this question; "
+                             "the grammar did not parse it",))
     if planned.verdict == "answered" and planned.chosen is not None:
         o = planned.chosen
         steps = (

@@ -13,6 +13,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 15 December 2026 (Phase 296: the probe markers follow the widened 34-question probe, 2 correct, 1 wrong and 31 refused against a pass mark of 17).*
+
 *Last altered 31 October 2026 (repository check: the end-to-end CLI evaluation re-taken, 227 of 227, §1 and §2; re-taken again after the sequence wheels were staged: 178 answered, 49 refused; and again after they were installed provisionally by the owner's decision: 179 answered, 48 refused).*
 
 *Last altered 6 December 2026 (the exact-arithmetic round: six `dynamics` cases added — the two sides of the gradient-descent threshold, the logistic dyadic control, the telescoping conservation, the replicator's absorbing state and a refusal of a question missing its `eta` — so the set is 245 cases, 194 expected answers and 51 expected refusals; §2's counts follow it, and the run recorded in §1 and §2 is the 1 November one it replaced).*
@@ -398,13 +400,13 @@ cannot show what happens to a question phrased outside them. Two measurements
 taken since do show it, and both are failures rather than boundaries.
 
 * **The pre-registered natural-language probe fails its own declared mark.**
-  **<!--figure:probe-questions-->26<!--/figure-->** questions over natural
-  language, mathematics, physics, chemistry and program text, with the scoring
-  and a pass mark of **<!--figure:probe-pass-mark-->13<!--/figure-->** correct
-  declared before the run: the result is
-  **<!--figure:probe-correct-->2<!--/figure-->** correct,
+  **<!--figure:probe-questions-->34<!--/figure-->** questions over natural
+  language, mathematics, physics, chemistry, program text, derivation laws and
+  school operations, with the scoring and a pass mark of
+  **<!--figure:probe-pass-mark-->17<!--/figure-->** correct declared before the
+  run: the result is **<!--figure:probe-correct-->2<!--/figure-->** correct,
   **<!--figure:probe-wrong-->1<!--/figure-->** wrong and
-  **<!--figure:probe-refused-->23<!--/figure-->** refused. The refusals are
+  **<!--figure:probe-refused-->31<!--/figure-->** refused. The refusals are
   honest — the system declines rather than inventing — but the faculty being
   measured is not there.
   [`studies/BLOCKERS_STUDY.md`](studies/BLOCKERS_STUDY.md) names each blocker,

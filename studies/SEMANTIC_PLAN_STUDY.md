@@ -6,11 +6,13 @@
 
 **Verdict.** Through the planner the frozen probe passes the mark declared before it was first run, and the held-out questions committed before the planner existed are answered or correctly refused in all but one; the one wrong answer is a register reading that disagrees with the world, not a misreading of the question, and two licensed readings that disagree are refused with both named.
 
-**Deciding figure.** The frozen probe scores <!--figure:plans-probe-correct-->19<!--/figure--> correct, <!--figure:plans-probe-wrong-->0<!--/figure--> wrong and <!--figure:plans-probe-refused-->7<!--/figure--> refused through the planner, against <!--figure:plans-bare-probe-correct-->2<!--/figure-->, <!--figure:plans-bare-probe-wrong-->1<!--/figure--> and <!--figure:plans-bare-probe-refused-->23<!--/figure--> through the grammar; of <!--figure:plans-held-total-->110<!--/figure--> held-out questions it answers <!--figure:plans-held-correct-->86<!--/figure--> correctly and refuses <!--figure:plans-held-correct-refusal-->22<!--/figure--> correctly, with <!--figure:plans-held-wrong-->1<!--/figure--> wrong.
+**Deciding figure.** The frozen probe scores <!--figure:plans-probe-correct-->26<!--/figure--> correct, <!--figure:plans-probe-wrong-->0<!--/figure--> wrong and <!--figure:plans-probe-refused-->8<!--/figure--> refused through the planner, against <!--figure:plans-bare-probe-correct-->2<!--/figure-->, <!--figure:plans-bare-probe-wrong-->1<!--/figure--> and <!--figure:plans-bare-probe-refused-->31<!--/figure--> through the grammar; of <!--figure:plans-held-total-->110<!--/figure--> held-out questions it answers <!--figure:plans-held-correct-->86<!--/figure--> correctly and refuses <!--figure:plans-held-correct-refusal-->22<!--/figure--> correctly, with <!--figure:plans-held-wrong-->1<!--/figure--> wrong.
 
 **Recomputed by.** `glm_universal.reasoning.typed_plans.plans_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+*Last altered 15 December 2026 (the probe widens to 34 questions with seven school-operation questions: the planner reads 26 correct, 0 wrong and 8 refused, the grammar 2, 1 and 31; the held-out 110 are unchanged).*
 
 ---
 
@@ -148,7 +150,11 @@ the held-out sets were written by the same author as the frames, an hour before 
 
 Scored exactly as the blockers study scores it, the frozen probe passes the
 mark of ten correct and at most one wrong declared before it was first run.
-In all, <!--figure:plans-questions-->209<!--/figure--> questions were asked
+On the widened 34-question probe of 15 December 2026 the planner reads 26
+correct, 0 wrong and 8 refused, and the grammar reads 2, 1 and 31; the generated
+`plans-sets` block above is the first round's 20-question snapshot and was not
+refreshed because `corpus --write` is held by the owner. In all,
+<!--figure:plans-questions-->225<!--/figure--> questions were asked
 both ways. The <!--figure:plans-held-bare-correct-->4<!--/figure--> correct
 answers, <!--figure:plans-held-bare-correct-refusal-->22<!--/figure--> correct
 refusals and <!--figure:plans-held-bare-wrong-->0<!--/figure--> wrong answers
@@ -188,12 +194,12 @@ first.
 Every answer the planner gives that the grammar did not is classified by the
 faculty of the plan that licensed it (directive D15):
 <!--figure:plans-gains-table-->76<!--/figure--> are `table` — a field read,
-a dimension, a relation, a description; <!--figure:plans-gains-derive-->70<!--/figure-->
+a dimension, a relation, a description; <!--figure:plans-gains-derive-->84<!--/figure-->
 are `derive` — an exact computation, a conversion, a comparison of two
 readings, a fold over a column, a dimensional check, a molar mass recomputed
 from its formula; and <!--figure:plans-gains-address-->1<!--/figure--> is
 `address`, the inverse relation found by value. In all
-<!--figure:plans-gained-->147<!--/figure--> gains, and
+<!--figure:plans-gained-->161<!--/figure--> gains, and
 <!--figure:plans-ambiguous-->1<!--/figure--> ambiguity refusal.
 
 The `table` gains are coverage and nothing more: the operation existed, and

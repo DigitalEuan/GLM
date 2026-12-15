@@ -47,14 +47,14 @@
  "figures": {
   "escalation.refused": 101,
   "faculty.derived_count": 10,
-  "lexicon.coverage": "59/94",
-  "lexicon.coverage_with_forms": "71/94",
-  "lexicon.out_of_lexicon": 35,
+  "lexicon.coverage": "62/127",
+  "lexicon.coverage_with_forms": "74/127",
+  "lexicon.out_of_lexicon": 65,
   "probe.canonical.correct": 2,
-  "probe.canonical.refused": 24,
+  "probe.canonical.refused": 31,
   "probe.canonical.wrong": 1,
-  "probe.stable": 24,
-  "probe.unrecognised": 14,
+  "probe.stable": 31,
+  "probe.unrecognised": 17,
   "python.chance": "95/1434",
   "python.digest_control": 11,
   "python.nearest_shares_module": 59,
@@ -149,12 +149,12 @@
   }
  ],
  "lexicon": {
-  "content_words": 94,
+  "content_words": 127,
   "coverage": {
-   "__fraction__": "59/94"
+   "__fraction__": "62/127"
   },
   "coverage_with_forms": {
-   "__fraction__": "71/94"
+   "__fraction__": "74/127"
   },
   "declared_forms": 93,
   "held": [
@@ -207,7 +207,9 @@
    "number",
    "perfect",
    "periodic",
+   "photon",
    "prime",
+   "resistance",
    "return",
    "sky",
    "table",
@@ -215,73 +217,109 @@
    "two",
    "velocity",
    "water",
+   "wavelength",
    "weigh",
    "weight"
   ],
-  "in_lexicon": 59,
-  "in_lexicon_with_forms": 71,
+  "in_lexicon": 62,
+  "in_lexicon_with_forms": 74,
   "lexicon_size": 149,
   "missing": [
+   "air",
+   "angle",
+   "approximate",
    "bits",
    "c",
    "code",
    "coefficient",
+   "constant",
    "construct",
    "decide",
    "defined",
    "defines",
+   "definite",
+   "degrees",
    "derive",
    "dimensionally",
    "dimensions",
+   "dx",
    "e",
    "eigenvalue",
    "errors",
+   "evaluate",
    "feet",
    "fft",
+   "find",
+   "g",
+   "goes",
    "grid",
+   "ground",
+   "h",
+   "height",
+   "ignoring",
+   "initial",
+   "integral",
+   "j",
    "k",
+   "launched",
    "lengths",
-   "makes",
-   "maximum",
-   "metres",
-   "n",
-   "posterior",
-   "prefix",
-   "problem",
-   "rate",
-   "returns",
-   "rungs",
-   "solve",
-   "symbols",
-   "times",
-   "transmission",
-   "unique",
-   "written"
+   "level",
+   "makes"
   ],
   "missing_after_forms": [
+   "air",
+   "angle",
+   "approximate",
    "bits",
    "code",
    "coefficient",
+   "constant",
    "construct",
    "decide",
+   "definite",
+   "degrees",
    "derive",
+   "dx",
    "e",
    "eigenvalue",
    "errors",
+   "evaluate",
    "fft",
+   "find",
+   "g",
+   "goes",
    "grid",
+   "ground",
+   "h",
+   "height",
+   "ignoring",
+   "initial",
+   "integral",
+   "j",
    "k",
+   "launched",
    "lengths",
+   "level",
    "maximum",
    "n",
+   "nm",
    "posterior",
    "prefix",
    "problem",
+   "projectile",
    "rate",
+   "reached",
+   "roots",
+   "s",
+   "simplify",
    "solve",
+   "speed",
    "symbols",
    "transmission",
-   "unique"
+   "unique",
+   "using",
+   "value",
+   "x"
   ],
   "missing_resolved_by_a_declared_form": [
    "c",
@@ -297,8 +335,8 @@
    "times",
    "written"
   ],
-  "out_of_lexicon": 35,
-  "out_of_lexicon_with_forms": 23
+  "out_of_lexicon": 65,
+  "out_of_lexicon_with_forms": 53
  },
  "probe": {
   "by_domain": {
@@ -331,25 +369,30 @@
     "correct": 0,
     "refused": 4,
     "wrong": 0
+   },
+   "school operations": {
+    "correct": 0,
+    "refused": 7,
+    "wrong": 0
    }
   },
   "canonical": {
    "correct": 2,
-   "refused": 24,
+   "refused": 31,
    "wrong": 1
   },
   "paraphrased": {
    "correct": 2,
-   "refused": 25,
+   "refused": 32,
    "wrong": 0
   },
   "pass_mark": {
-   "correct_at_least": 14,
-   "of": 27,
+   "correct_at_least": 17,
+   "of": 34,
    "wrong_at_most": 1
   },
   "passed": false,
-  "questions": 27,
+  "questions": 34,
   "reading": "a refusal costs the probe a point and is not a failure of the refusal contract; a wrong answer is both. The probe measures coverage of natural language, and the pass mark was declared before the run.",
   "rows": [
    {
@@ -864,9 +907,142 @@
     "question": "derive rate posterior for k = 3 errors in n = 20 bits",
     "stable": true,
     "why": "the rate-posterior law at 3 flips in 20 bits, without and with the machine's grid; both give the Beta normalising constant"
+   },
+   {
+    "canonical": {
+     "detail": "unrecognised query",
+     "kind": "unknown",
+     "verdict": "refused"
+    },
+    "domain": "school operations",
+    "expect": "11x - 8",
+    "key": "school-like-terms",
+    "paraphrase": "simplify 3(3x - 4) + 2x + 4",
+    "paraphrased": {
+     "detail": "unrecognised query",
+     "kind": "unknown",
+     "verdict": "refused"
+    },
+    "question": "simplify the expression: 2(3x - 4) + 5x",
+    "stable": true,
+    "why": "a polynomial simplified by collecting like terms, in two different expansions that have the same value"
+   },
+   {
+    "canonical": {
+     "detail": "verify: unknown concept 'find'; did you mean ['bond', 'f_n', 'fd', 'file', 'fmn']?",
+     "kind": "verify",
+     "verdict": "refused"
+    },
+    "domain": "school operations",
+    "expect": "x = 2",
+    "key": "school-quadratic",
+    "paraphrase": "find the roots of x^2 - x - 2 = 0",
+    "paraphrased": {
+     "detail": "verify: unknown concept 'find'; did you mean ['bond', 'f_n', 'fd', 'file', 'fmn']?",
+     "kind": "verify",
+     "verdict": "refused"
+    },
+    "question": "find the roots of x^2 - 5x + 6 = 0",
+    "stable": true,
+    "why": "the roots of two quadratics that both carry the root x = 2"
+   },
+   {
+    "canonical": {
+     "detail": "verify: unknown concept 'find'; did you mean ['bond', 'f_n', 'fd', 'file', 'fmn']?",
+     "kind": "verify",
+     "verdict": "refused"
+    },
+    "domain": "school operations",
+    "expect": "12x^2 - 4x + 7",
+    "key": "school-derivative",
+    "paraphrase": "find the derivative of f(x) = 4x^3 - 2x^2 + 7x + 4",
+    "paraphrased": {
+     "detail": "verify: unknown concept 'find'; did you mean ['bond', 'f_n', 'fd', 'file', 'fmn']?",
+     "kind": "verify",
+     "verdict": "refused"
+    },
+    "question": "find the derivative of f(x) = 4x^3 - 2x^2 + 7x - 9",
+    "stable": true,
+    "why": "the derivative of two cubics that differ only in the constant term, so the derivative is the same"
+   },
+   {
+    "canonical": {
+     "detail": "unrecognised query",
+     "kind": "unknown",
+     "verdict": "refused"
+    },
+    "domain": "school operations",
+    "expect": "= 12",
+    "key": "school-integral",
+    "paraphrase": "evaluate the integral from 0 to 2 of 6x dx",
+    "paraphrased": {
+     "detail": "unrecognised query",
+     "kind": "unknown",
+     "verdict": "refused"
+    },
+    "question": "evaluate the definite integral: the integral from 0 to 2 of (3x^2 + 2x) dx",
+    "stable": true,
+    "why": "two definite integrals over the same interval with the same exact value"
+   },
+   {
+    "canonical": {
+     "detail": "resolve: 'value of the limit as x goes to 0 of sin(5x)/x' names no carrier in any enabled domain",
+     "kind": "describe",
+     "verdict": "refused"
+    },
+    "domain": "school operations",
+    "expect": "5",
+    "key": "school-limit",
+    "paraphrase": "what is the limit as x goes to 0 of sin(10x)/(2x)",
+    "paraphrased": {
+     "detail": "resolve: 'limit as x goes to 0 of sin(10x)/(2x)' names no carrier in any enabled domain",
+     "kind": "describe",
+     "verdict": "refused"
+    },
+    "question": "what is the value of the limit as x goes to 0 of sin(5x)/x",
+    "stable": true,
+    "why": "the declared sine limit at two representations of the same quotient"
+   },
+   {
+    "canonical": {
+     "detail": "verify: unknown concept 'a'; did you mean ['a', 'a0', 'a4', 'aa', 'ac']?",
+     "kind": "verify",
+     "verdict": "refused"
+    },
+    "domain": "school operations",
+    "expect": "5",
+    "key": "school-projectile",
+    "paraphrase": "what is the maximum height of a projectile launched at 45 degrees with 20 m/s and g = 20 m/s^2",
+    "paraphrased": {
+     "detail": "resolve: 'maximum height of a projectile launched at 45 degrees with 20 m/s and g = 20 m/s^2' names no carrier in any enabled domain",
+     "kind": "describe",
+     "verdict": "refused"
+    },
+    "question": "a projectile is launched from level ground at an angle of 30 degrees with an initial speed of 20 m/s. Ignoring air resistance and using g = 10 m/s^2, what is the maximum height reached?",
+    "stable": true,
+    "why": "the projectile height from exact sine squared, at the supplied angle and at 45 degrees with a second gravity"
+   },
+   {
+    "canonical": {
+     "detail": "QueryError: parse_query: \"a photon has a wavelength of 400 nm. Using Planck's constant h = 6.63e-34 J s and c = 3e8 m/s, what is its approximate energy?\" -- \"a photon has a wavelength of 400 nm. Using",
+     "kind": "error",
+     "verdict": "refused"
+    },
+    "domain": "school operations",
+    "expect": "4.97",
+    "key": "school-photon",
+    "paraphrase": "what is the energy of a photon with wavelength 400 nm",
+    "paraphrased": {
+     "detail": "resolve: 'energy of a photon with wavelength 400 nm' names no carrier in any enabled domain",
+     "kind": "describe",
+     "verdict": "refused"
+    },
+    "question": "a photon has a wavelength of 400 nm. Using Planck's constant h = 6.63e-34 J s and c = 3e8 m/s, what is its approximate energy?",
+    "stable": true,
+    "why": "the photon energy with declared rounding, in the supplied wording and in the machine's own wording"
    }
   ],
-  "stable": 24
+  "stable": 31
  },
  "python": {
   "beats_chance": true,
@@ -913,8 +1089,8 @@
   "reading": "the vector holds syntax counts only -- no name, no module, no path -- so a rate above chance is the geometry carrying something about the code",
   "usable": true
  },
- "source_digest": "88e2f4b11eccfd9660a2e2e68f7ae45d925e296b4ecc0e10a6a3b26993ae1906",
- "unrecognised": 14,
+ "source_digest": "1f21ad665977c74c32038a6c0ee978ef9d520e78097290c60c35dfc4c5090172",
+ "unrecognised": 17,
  "vocabulary": {
   "baseline": {
    "content_words": 69,
@@ -926,10 +1102,10 @@
   },
   "carried_out": true,
   "coverage_after": {
-   "__fraction__": "59/94"
+   "__fraction__": "62/127"
   },
   "coverage_after_with_forms": {
-   "__fraction__": "71/94"
+   "__fraction__": "74/127"
   },
   "coverage_before": {
    "__fraction__": "10/69"
@@ -939,7 +1115,7 @@
   "reading": "coverage must rise by at least half of the words that were missing for the experiment to have been carried out at all; if it does and the canonical score moves by at most one asking, the vocabulary is not the binding constraint and blocker `parse` is",
   "score_after": {
    "correct": 2,
-   "refused": 24,
+   "refused": 31,
    "wrong": 1
   },
   "score_before": {
@@ -951,6 +1127,6 @@
   "verdict": "the vocabulary is not the binding constraint: the register now holds the probe's words and the probe scores the same",
   "was_missing": 59,
   "words_added": 54,
-  "words_gained": 49
+  "words_gained": 52
  }
 }

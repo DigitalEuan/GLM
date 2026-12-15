@@ -1,6 +1,57 @@
 # Whiteboard — the round in progress
 
-## No round in flight — two derivations for already-measured results (15 December 2026, Phase 295) — **moves `derive`**
+## No round in flight — seven school operations through the `school` frame (15 December 2026, Phase 296) — **moves `reach`**
+
+**The line.** Start follow-up 2: finish the seven open school operation
+cases through the typed planner's `school` frame, declare S11 and S12 before
+measuring, and widen the probe with a question and a paraphrase for each.
+
+**What was built.** `reasoning/school_forms.py` now declares through 21
+forms: `like-terms` (`11x - 8`), `quadratic-roots` (`x = 2` and `x = 3`),
+`derivative` (`12x^2 - 4x + 7`), `definite-integral` (`12`), `sine-limit`
+(`5`), `projectile-height` (`5` m from the exact sine squared at 30 degrees)
+and `photon-energy` (`4.97e-19` J by the declared 3-figure rounding).  Every
+value is exact `Fraction` arithmetic; non-rational roots, non-polynomials, a
+missing exact sine, a zero denominator and a zero wavelength refuse by name.
+The `school` frame reads them, and two causes were fixed: school forms route
+to the planner before the symbolic frame, and a planned answer is kept when
+`parse_query` refuses a supplied photon wording that carries two `=` signs.
+`evaluation/school_forty.py` records the declared S11 and S12 marks, the seven
+operation keys and the observed `RIGHT_KEYS` (25 supplied, 26 read).
+`reasoning/blockers.py` gains seven `school operations` questions with
+declared paraphrases (34 in all) and the pass mark 17 of 34, declared before
+the measurement.
+
+**Seen.** `evaluation.school_forty`: 40 cases, **25 right, 15 refused, 0 wrong**
+as supplied; **26 right, 14 refused, 0 wrong** as read; moved `school-20`;
+**12 of 12 marks** hold (S11: 7 of 7 through a school form, 0 wrong; S12:
+supplied 25, reading 26, moved keys `school-20`).  `blockers.run_probe`:
+grammar alone **2 correct, 1 wrong, 31 refused of 34** (31 paraphrases kept,
+passed `False`).  `derive_dashboard.reach_on_the_question_path`: **33 correct,
+0 wrong, 1 refusal of 34**, all 34 paraphrases kept, passed `True`; by reader
+typed planner 26, frames 7, grammar 1 refusal; by surface planner 27 of 34,
+frames 7 of 34; plans named 26 of 34; by faculty derive 14, table 12.
+`tools blockers --write`, `tools plans --write` and `figures --write` stored
+the current measurements.  `pytest` on `test_semantic_plan.py`,
+`test_school_forms.py`, `test_school_forty.py`, `test_blockers.py` and
+`test_derive_dashboard.py`: **151 passed, 17 subtests passed** in 49.93 s.
+
+The seven open school cases no longer need an operation; the 14 walls stay
+named and `school-20`'s supplied wording remains the one half-read refusal.
+`derived` is unchanged at 10 of 14 (71.42%) and the ledger 10 of 14; reach
+rises on the widened probe.  No held check ran: `corpus --check/--refresh/--write/--remeasure`,
+the cache census, the pinned takes (`tools friction-four`, `tools contact-basin`)
+and the sign-off gates were not run; generated document blocks and `DIGEST.md`
+were not refreshed because `corpus --write` is held.  No Lean verification is
+claimed; the Lean build waits on the owner's `scripts/rebuild_lean.sh`.
+
+**Next.** Take follow-up 3 (tie-forward composition) or follow-up 4
+(`hiding_in_floats` exact arithmetic) from the parked list; `ubp_system_kb`
+stays left out until the owner says so.
+
+---
+
+## Stood — two derivations for already-measured results (15 December 2026, Phase 295) — **moves `derive`**
 
 **The line.** Start follow-up 1: register a dynamics template result and a
 layer-escalation result in `derive_rule.DECLARED` with fresh-interpreter

@@ -24,6 +24,8 @@ https://github.com/DigitalEuan/GLM
 
 *Last altered 14 November 2026 (Phase 188: §20.61, the iteration lane — the machine's 8 CPUs, the evaluation's own default worker count, the cheap lane and the close order; the studies table gains its row.)*
 
+*Last altered 15 December 2026 (Phase 296: the probe and typed-planner markers follow the widened 34-question probe and its retaken plans cache: planner 26 correct, 0 wrong and 8 refused, grammar 2, 1 and 31, held-out 110 and plans questions 225).*
+
 *Last altered 15 December 2026 (Phase 294: §17's reasoning-module marker follows the kernel's 313 modules and the Lean-file marker follows the 435 files, with the two Derivation certificates among them).*
 
 *Last altered 15 December 2026 (Phase 293: §17's reasoning-module marker follows the kernel's 311 modules).*
@@ -1358,7 +1360,7 @@ itself whether it is `table`, `address` or `derive` (§22.3).
 | **scale conversion** | a declared table of <!--figure:scales-rows-->10<!--/figure--> scales over <!--figure:scales-quantities-->4<!--/figure--> quantities | answers <!--figure:scales-answered-->7<!--/figure--> and refuses <!--figure:scales-refused-->5<!--/figure--> of <!--figure:scales-declared-->12<!--/figure-->; relates <!--figure:scales-bridged-->8<!--/figure--> of <!--figure:scales-pairs-->7,875<!--/figure--> scale pairs and refuses the rest | [`SCALE_CONVERSION_STUDY.md`](SCALE_CONVERSION_STUDY.md) |
 | **conversation** | a follow-up bound to an earlier turn by licensing, not recency | binds <!--figure:conversation-answered-->8<!--/figure--> and refuses <!--figure:conversation-refused-->7<!--/figure--> of <!--figure:conversation-declared-count-->15<!--/figure--> follow-ups; a session with no memory answers <!--figure:conversation-alone-->0<!--/figure--> | [`CONVERSATION_STUDY.md`](CONVERSATION_STUDY.md) |
 | **role binding and plan store** | a typed relation as one 24-bit word; a resolved follow-up kept under a digest of the whole conversation | the filler's name recovered for <!--figure:binding-recovered-->6<!--/figure--> of <!--figure:binding-declared-count-->12<!--/figure--> bindings and refused for <!--figure:binding-refused-->6<!--/figure-->; all <!--figure:planstore-replayed-->15<!--/figure--> follow-ups replay unchanged, licensing trials <!--figure:planstore-trials-first-->27<!--/figure--> → <!--figure:planstore-trials-replayed-->0<!--/figure--> | [`SUPPLIED_PORTS_STUDY.md`](SUPPLIED_PORTS_STUDY.md) |
-| **typed question plans** | <!--figure:plans-frames-->26<!--/figure--> frames read an English question into typed plans over the operations above; answered only when every licensed plan agrees | the frozen language probe <!--figure:plans-probe-correct-->19<!--/figure--> correct, <!--figure:plans-probe-wrong-->0<!--/figure--> wrong, <!--figure:plans-probe-refused-->7<!--/figure--> refused; held-out <!--figure:plans-held-correct-->86<!--/figure--> correct and <!--figure:plans-held-correct-refusal-->22<!--/figure--> correct refusals of <!--figure:plans-held-total-->110<!--/figure-->, <!--figure:plans-held-wrong-->1<!--/figure--> wrong | [`SEMANTIC_PLAN_STUDY.md`](SEMANTIC_PLAN_STUDY.md) |
+| **typed question plans** | <!--figure:plans-frames-->26<!--/figure--> frames read an English question into typed plans over the operations above; answered only when every licensed plan agrees | the frozen language probe <!--figure:plans-probe-correct-->26<!--/figure--> correct, <!--figure:plans-probe-wrong-->0<!--/figure--> wrong, <!--figure:plans-probe-refused-->8<!--/figure--> refused; held-out <!--figure:plans-held-correct-->86<!--/figure--> correct and <!--figure:plans-held-correct-refusal-->22<!--/figure--> correct refusals of <!--figure:plans-held-total-->110<!--/figure-->, <!--figure:plans-held-wrong-->1<!--/figure--> wrong | [`SEMANTIC_PLAN_STUDY.md`](SEMANTIC_PLAN_STUDY.md) |
 | **engineering languages** | formula wheels as exact exponent-vector relations, the Smith chart over the Gaussian rationals, mechanical–electrical analogy, delta–sigma modulators | 63 pre-registered questions: 53 correct, 10 correct refusals, 0 wrong, where both earlier paths answered none; wheels 41 / 41, Smith chart 16 / 16, force–voltage analogy 9 / 9 each way | [`ENGINEERING_LANGUAGE_STUDY.md`](ENGINEERING_LANGUAGE_STUDY.md) |
 | **certificate frames** (Phase 63) | interval consistency at a register's held precision; the simplest fraction a decimal or a delta–sigma window pins down, answered only with a uniqueness certificate; dimensional derivation solved exactly as unique, impossible or undetermined | 26 of 33 declared questions answered and the other 7 refused as declared, 0 wrong, where the grammar answers none | [`SUBSTRATE_NATIVE_COGNITION_STUDY.md`](SUBSTRATE_NATIVE_COGNITION_STUDY.md) |
 | **Python dialect** (Phase 64) | a deterministic subset of Python evaluated on the substrate — `Fraction` on a carrier coordinate, `int` on the dyadic tower, bitwise operations as reversible gate programs, `match` by Golay coset decoding — with a column-3 script re-run in a fresh `python3 -I` | 83 of 83 programs equal CPython in type and value, 26 of 26 refusals named, every script `VERIFIED True` and every mutated claim caught; 0 wrong over a 7,128-expression battery | [`PYTHON_SPEECH_STUDY.md`](PYTHON_SPEECH_STUDY.md) |
@@ -4098,22 +4100,22 @@ machine reporting a theorem of Parts I–IV back as behaviour.
 ### 22.2 The pre-registered language probe
 
 The sharpest single measurement of what blocks fuller reasoning is a probe of
-<!--figure:probe-questions-->26<!--/figure--> English questions with a declared
-pass mark of <!--figure:probe-pass-mark-->13<!--/figure-->. Asked through the
+<!--figure:probe-questions-->34<!--/figure--> English questions with a declared
+pass mark of <!--figure:probe-pass-mark-->17<!--/figure-->. Asked through the
 default path it scores <!--figure:probe-correct-->2<!--/figure--> correct,
 <!--figure:probe-wrong-->1<!--/figure--> wrong and
-<!--figure:probe-refused-->23<!--/figure--> refused — a declared failure, kept
+<!--figure:probe-refused-->31<!--/figure--> refused — a declared failure, kept
 as one ([`BLOCKERS_STUDY.md`](BLOCKERS_STUDY.md)). Widening the lexicon to
-<!--figure:probe-lexicon-held-->59<!--/figure--> of the probe's
-<!--figure:probe-lexicon-words-->88<!--/figure--> content words moved nothing;
-translating each question into the query grammar by hand showed the refusals
+<!--figure:probe-lexicon-held-->62<!--/figure--> of the probe's
+<!--figure:probe-lexicon-words-->127<!--/figure--> content words moved nothing;
+translating the first twenty questions into the query grammar by hand showed the refusals
 are three different failures — <!--figure:oracle-parsed-->6<!--/figure-->
 parsed, <!--figure:oracle-surface-->10<!--/figure--> held by a register but
 unreachable, <!--figure:oracle-absent-->4<!--/figure--> absent
 ([`PROBE_ORACLE_STUDY.md`](PROBE_ORACLE_STUDY.md)). The field surface, the
 ordering operation and the typed planner of §19 were built against exactly
-that diagnosis, and through the planner the same frozen probe now passes its
-mark at <!--figure:plans-probe-correct-->19<!--/figure--> correct.
+that diagnosis, and through the planner the widened frozen probe now passes its
+mark at <!--figure:plans-probe-correct-->26<!--/figure--> correct.
 
 ### 22.3 Which faculty moved
 
@@ -4123,11 +4125,11 @@ answer from the geometry when the query is not the stored key) or **refuses**
 (withholds an answer that would have been wrong) better than before, under a
 perturbation declared in advance. [`BLOCKERS_STUDY.md`](BLOCKERS_STUDY.md) §1
 separates the three mechanically, and on its own count only
-<!--figure:probe-derived-->7<!--/figure--> measured results were derivation
+<!--figure:probe-derived-->10<!--/figure--> measured results were derivation
 rather than lookup or addressing when it was taken. Across the
-<!--figure:plans-questions-->209<!--/figure--> questions asked both through the
+<!--figure:plans-questions-->225<!--/figure--> questions asked both through the
 grammar and through the typed planner, the
-<!--figure:plans-gained-->147<!--/figure--> answers the planner gains sort into <!--figure:plans-gains-derive-->70<!--/figure-->
+<!--figure:plans-gained-->161<!--/figure--> answers the planner gains sort into <!--figure:plans-gains-derive-->84<!--/figure-->
 derived, <!--figure:plans-gains-table-->76<!--/figure--> looked up and
 <!--figure:plans-gains-address-->1<!--/figure--> addressed
 ([`SEMANTIC_PLAN_STUDY.md`](SEMANTIC_PLAN_STUDY.md) §7). Derivation is the
@@ -4388,7 +4390,7 @@ The following are empirical calibrations, internally consistent but not derived 
 The following are measurements of the machine, each against a control or a declared set, each recomputed by the instrument named in Part V:
 
 1. **No confidently wrong answer** in <!--figure:evaluation-cases-->245 CLI cases<!--/figure-->, 28 of them refusals the machine was expected to make.
-2. **The language probe passes through the planner** (<!--figure:plans-probe-correct-->19<!--/figure--> of <!--figure:probe-questions-->26<!--/figure-->) and fails through the grammar alone (<!--figure:probe-correct-->2<!--/figure-->); the planner has been the default path since Phase 63.
+2. **The language probe passes through the planner** (<!--figure:plans-probe-correct-->26<!--/figure--> of <!--figure:probe-questions-->34<!--/figure-->) and fails through the grammar alone (<!--figure:probe-correct-->2<!--/figure-->); the planner has been the default path since Phase 63.
 3. **Every declared operation behaves as declared**: field surface, ordering, extremum, scale conversion and conversation each answer and refuse exactly the cases declared before the run.
 4. **Escalation is safe where it is shipped**: 462 of 568 on the construction ladder and <!--figure:normesc-correct-->467<!--/figure--> on the repaired norm ladder, both with 0 wrong — on the queries they were chosen on: on three held-out perturbation sets the norm ladder answers 8, 1 and 2 wrongly, and the placement guard (§20.13) removes every one of those while keeping 91 to 95 per cent of the correct answers; the program-text operation made safe by a second reading at a counted cost.
 5. **The engineering surface** answers 53 of 63 pre-registered questions and correctly refuses the other 10, with 0 wrong.

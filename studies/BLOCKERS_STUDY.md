@@ -4,13 +4,15 @@
 
 **Question.** Between what this system does now and reasoning over natural language, mathematics, physics, chemistry and Python script, what is actually in the way — and can each obstacle be demonstrated with a measurement rather than described with an adjective?
 
-**Verdict.** Every blocker names a measurement: the pre-registered language probe scores 2 correct, 1 wrong and 23 refused of 26 against a declared pass mark, so it fails; the lexicon now holds 59 of the 88 words the probe uses and widening it moved the score by nothing, so the binding blocker is the parser rather than the vocabulary; and of this round's measured results 7 of the 11 derive an answer rather than look one up.
+**Verdict.** Every blocker names a measurement: the pre-registered language probe scores 2 correct, 1 wrong and 31 refused of 34 against a declared pass mark, so it fails; the lexicon now holds 62 of the 127 words the probe uses and widening it moved the score by nothing, so the binding blocker is the parser rather than the vocabulary; and of this round's measured results 7 of the 11 derive an answer rather than look one up.
 
-**Deciding figure.** <!--figure:probe-correct-->2<!--/figure--> correct, <!--figure:probe-wrong-->1<!--/figure--> wrong and <!--figure:probe-refused-->23<!--/figure--> refused of <!--figure:probe-questions-->26<!--/figure--> pre-registered questions, against a declared pass mark of <!--figure:probe-pass-mark-->13<!--/figure--> correct and at most 1 wrong.
+**Deciding figure.** <!--figure:probe-correct-->2<!--/figure--> correct, <!--figure:probe-wrong-->1<!--/figure--> wrong and <!--figure:probe-refused-->31<!--/figure--> refused of <!--figure:probe-questions-->34<!--/figure--> pre-registered questions, against a declared pass mark of <!--figure:probe-pass-mark-->17<!--/figure--> correct and at most 1 wrong.
 
 **Recomputed by.** `glm_universal.reasoning.blockers.measure`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+*Last altered 15 December 2026 (Phase 296: the probe gains seven school-operation questions, with the pass mark declared again at 17 of 34 before the widened run; the grammar-alone run reads 2 correct, 1 wrong and 31 refused of 34, while the question path reads 33 correct, 0 wrong and 1 refusal with all 34 paraphrases kept.)*
 
 *Last altered 15 December 2026 (Phase 286: the probe gains six questions for the six laws the typed planner gained on 14 December 2026, with the pass mark declared again before the widened run; the grammar-alone run reads 2 correct, 1 wrong and 23 refused of 26.)*
 
@@ -100,12 +102,13 @@ a refusal costs the probe a point and is not a failure of the refusal contract; 
 
 The probe scores <!--figure:probe-correct-->2<!--/figure--> correct,
 <!--figure:probe-wrong-->1<!--/figure--> wrong and
-<!--figure:probe-refused-->23<!--/figure--> refused of
-<!--figure:probe-questions-->26<!--/figure-->; the lexicon holds
-<!--figure:probe-lexicon-held-->59<!--/figure--> of the
-<!--figure:probe-lexicon-words-->88<!--/figure--> words it uses, and
-<!--figure:probe-derived-->7<!--/figure--> of this round's measured results
-derive an answer rather than look one up.
+<!--figure:probe-refused-->31<!--/figure--> refused of
+<!--figure:probe-questions-->34<!--/figure-->; the lexicon holds
+<!--figure:probe-lexicon-held-->62<!--/figure--> of the
+<!--figure:probe-lexicon-words-->127<!--/figure--> words it uses, and
+this round's measured results include 7 that
+derive an answer rather than look one up (the live ledger's derived count is
+<!--figure:probe-derived-->10<!--/figure-->).
 
 **What that shows, carefully.** The probe fails its declared mark, and it fails
 it in a particular way: almost every miss is a *refusal*, and most refusals are
@@ -131,6 +134,27 @@ questions are read by the frames surface and answered by the six planner laws;
 the first twenty still go through the typed planner and the grammar as before.
 The generated blocks on this page were not refreshed: `corpus --refresh` is held
 by the owner (AGENTS.md §0).
+
+**Widened again on 15 December 2026 (Phase 296).** Before the widened probe
+was run, `reasoning.blockers.PROBE` gained seven questions in the domain
+`school operations`, one for each school form added that day: collecting like
+terms, rational quadratic roots, a derivative, a definite integral, a sine
+limit, a projectile's exact height and a photon's rounded energy.  Each carries
+a declared paraphrase that asks a second case with the same right fragment, so
+a form that only repeats a memorised answer would fail.  The pass mark was
+declared again before the widened run: at least **17 of 34** canonical askings
+correct, with at most 1 wrong.  The cached grammar-alone run reads **2 correct,
+1 wrong and 31 refused of 34** (paraphrase stability 31 of 34, passed `False`);
+the question path reads **33 correct, 0 wrong and 1 refused of 34**, with all 34
+paraphrases keeping the verdict and the declared mark passing.  By reader the
+typed planner answers 26 (19 earlier questions plus the seven school ones),
+the frames answer 7 and the grammar gives the one refusal; by surface the
+planner holds 27 of 34 (26 answers and the refusal) and frames 7 of 34; the seven
+school answers are plans of the `school` frame with faculty `derive`, taking
+the planned answers from 19 to 26 and the `derive`/`table` split from 7/12 to
+14/12.  The generated probe table below and the other documents' inline
+figures were not refreshed by `corpus --write`, which is held by the owner;
+the cached measurement is current in `reasoning/_data/blockers.json`.
 
 **The experiment blocker 1 declares has now been run**, and it changes how
 this section should be read. Hand-written into the system's own query grammar,

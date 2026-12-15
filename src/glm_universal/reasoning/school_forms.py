@@ -37,6 +37,11 @@ speed and a force are computed in one place and not two.
 needed, so the same forty presented the way the machine reads them are
 answered).*
 
+*Last altered 15 December 2026 (the seven open operation cases: like terms,
+quadratic roots, a derivative, a definite integral, a sine limit, a
+projectile's exact sine and a photon's declared rounding are declared as school
+forms, so the same forty answer 25 as supplied and 26 as read).*
+
 *Last altered 14 December 2026 (a mean speed says the units it was read in:
 ``150 m in 25 s`` is ``6 m/s``, where the form used to print ``6 km/h``).*
 """
@@ -147,7 +152,63 @@ FORMS: Tuple[Form, ...] = (
          "a^2 + b^2",
          ("sin", "sine", "theta", "right", "angled", "angle", "triangle",
           "opposite", "adjacent", "side", "sides", "hypotenuse")),
+    #  The seven operations the forty still needed (15 December 2026).
+    Form("like-terms", "a polynomial expression simplified by collecting like "
+         "terms", ("an expression in x",), "the polynomial in x, descending",
+         ("simplify", "simplifying", "expand", "collect", "like", "terms",
+          "expression", "expressions")),
+    Form("quadratic-roots", "the roots of a quadratic expression in x equal "
+         "to zero", ("a quadratic expression",), "the exact rational roots",
+         ("find", "solve", "root", "roots", "x")),
+    Form("derivative", "the derivative of a polynomial in x",
+         ("a polynomial expression",), "the derivative polynomial in x",
+         ("derivative", "derivatives", "differentiate", "f", "x")),
+    Form("definite-integral", "a definite integral of a polynomial in x",
+         ("two limits", "a polynomial expression"),
+         "the antiderivative evaluated at the upper limit less the lower",
+         ("integral", "integrals", "definite", "dx", "x")),
+    Form("sine-limit", "the limit of sin(a*x)/(b*x) as x goes to zero",
+         ("two coefficients", "a limit point"),
+         "a / b by the declared identity sin(t)/t -> 1 at t = 0",
+         ("limit", "limits", "value", "goes", "sin", "x")),
+    Form("projectile-height", "the maximum height of a projectile from its "
+         "speed, angle and gravity", ("a speed", "an angle", "a gravity"),
+         "(speed * sin(angle))^2 / (2 * gravity), with the exact sine squared",
+         ("projectile", "launched", "level", "ground", "angle", "angles",
+          "degree", "degrees", "initial", "speed", "ignoring", "air",
+          "resistance", "using", "g", "maximum", "height", "reached",
+          "m", "s")),
+    Form("photon-energy", "a photon's energy from its wavelength",
+         ("a wavelength", "a Planck constant", "a speed of light"),
+         "h*c/lambda, rounded to 3 significant figures by declared rounding",
+         ("photon", "photons", "energy", "energies", "wavelength",
+          "wavelengths", "nm", "nanometre", "nanometres", "nanometer",
+          "nanometers", "micrometre", "micrometres", "micrometer",
+          "micrometers", "m", "using", "planck's", "planck", "constant",
+          "constants", "h", "j", "s", "c", "approximate", "approximately")),
 )
+
+#: The exact squared sines of the school angles whose value is rational, so a
+#: projectile height stays an exact rational without a float (D7).  Declared
+#: once, for angles in degrees (0 to 90); a question whose angle is not here
+#: is refused by the form, not rounded.
+SINE_SQUARED_DEGREES: dict = {
+    Fraction(0): Fraction(0),
+    Fraction(30): Fraction(1, 4),
+    Fraction(45): Fraction(1, 2),
+    Fraction(60): Fraction(3, 4),
+    Fraction(90): Fraction(1),
+}
+
+#: The school constants the supplied photon question states, declared once
+#: for the reading presentation that gives a wavelength and no constants.
+_SCHOOL_CONSTANT_TEXTS: dict = {"h": "6.63e-34", "c": "3e8"}
+SCHOOL_CONSTANTS: dict = {name: Fraction(text)
+                         for name, text in _SCHOOL_CONSTANT_TEXTS.items()}
+
+#: The photon's declared rounding: three significant figures, half away from
+#: zero, by exact integer arithmetic.
+PHOTON_SIGNIFICANT_DIGITS: int = 3
 
 FORMS_BY_ID = {form.id: form for form in FORMS}
 
@@ -165,7 +226,7 @@ _FILLER = frozenset("""
     value answer result total entire
 """.split())
 
-_TOKEN = re.compile(r"[a-z][a-z'\u2019]*|\d[\d/.]*%?")
+_TOKEN = re.compile(r"[a-z][a-z'\u2019]*|\d[\d/.]*(?:e[+-]?\d+)?%?")
 
 
 def _tokens(text: str) -> Tuple[str, ...]:
@@ -187,7 +248,8 @@ def residue(form_id: str, text: str,
         left.append(token)
     return tuple(left)
 
-_NUM = r"(-?\d+(?:/\d+)?(?:\.\d+)?)"
+_NUM_BARE = r"-?\d+(?:/\d+)?(?:\.\d+)?"
+_NUM = rf"({_NUM_BARE})"
 
 
 def render_value(value: Fraction) -> str:
@@ -402,7 +464,172 @@ def _read_modulus(t: str):
     return ((_number(m.group(1)), _number(m.group(2))), (m.group(1), m.group(2)))
 
 
-_READERS: Tuple[Tuple[str, Callable[[str], Optional[Tuple[Tuple[Fraction, ...], Tuple[str, ...]]]]], ...] = (
+def _clean_expression(text: str) -> str:
+    """An expression as a question writes it, without trailing punctuation."""
+    return text.strip().strip("?. ").strip()
+
+
+def _read_like_terms(t: str):
+    if not any(word in t for word in ("simplify", "expand", "collect")):
+        return None
+    m = re.search(r"(?:simplify|expanding|expand|collect(?:ing)?(?:\s+like\s+"
+                  r"terms)?)\s*(?:the\s+)?(?:expression\s*)?:?\s*(.+)$",
+                  t)
+    if not m:
+        return None
+    expression = _clean_expression(m.group(1))
+    if not expression or not any(ch.isdigit() or ch == "x"
+                                  for ch in expression):
+        return None
+    return ((expression,), (expression,))
+
+
+def _read_quadratic_roots(t: str):
+    if "root" not in t and "solve" not in t:
+        return None
+    #  The optional phrases let the supplied wording be read as a half match:
+    #  the form reads the equation, and leaves 'quadratic' and 'equation' over,
+    #  so the second presentation is still the one that answers it.
+    m = re.search(r"(?:roots?\s+of|solve(?:\s+for\s+x)?\s*:?)\s+"
+                  r"(?:the\s+)?(?:quadratic\s+)?(?:equation\s+)?"
+                  r"(.+?)\s*=\s*0\b", t)
+    if not m:
+        return None
+    expression = _clean_expression(m.group(1))
+    if not expression:
+        return None
+    if "x^2" not in expression.replace(" ", "") and "quadratic" not in t:
+        return None
+    return ((expression,), (expression,))
+
+
+def _read_derivative(t: str):
+    if "derivative" not in t and "differentiate" not in t:
+        return None
+    m = re.search(r"(?:the\s+)?derivative\s+(?:of\s+)?"
+                  r"(?:[a-z]\s*\(\s*x\s*\)\s*=\s*)?(.+)$", t)
+    if not m:
+        return None
+    expression = _clean_expression(m.group(1))
+    if not expression or not any(ch.isdigit() or ch == "x"
+                                  for ch in expression):
+        return None
+    return ((expression,), (expression,))
+
+
+def _read_definite_integral(t: str):
+    if "integral" not in t:
+        return None
+    m = re.search(rf"integral\s+from\s+({_NUM_BARE})\s+to\s+({_NUM_BARE})\s+"
+                  rf"of\s+(.+?)(?:\s+dx)?$", t)
+    if not m:
+        return None
+    expression = _clean_expression(m.group(3))
+    expression = _strip_parens(expression)
+    if not expression:
+        return None
+    lower, upper = _number(m.group(1)), _number(m.group(2))
+    return ((lower, upper, expression),
+            (m.group(1), m.group(2), expression))
+
+
+def _strip_parens(text: str) -> str:
+    """Remove one balanced pair of outer parentheses, when there is one."""
+    value = text.strip()
+    while len(value) >= 2 and value.startswith("(") and value.endswith(")"):
+        depth = 0
+        balanced = True
+        for index, char in enumerate(value):
+            if char == "(":
+                depth += 1
+            elif char == ")":
+                depth -= 1
+            if depth == 0 and index < len(value) - 1:
+                balanced = False
+                break
+        if not balanced:
+            break
+        value = value[1:-1].strip()
+    return value
+
+
+def _read_sine_limit(t: str):
+    if "limit" not in t or "sin" not in t:
+        return None
+    sin_part = (r"sin\s*\(\s*(?:(?P<num>" + _NUM_BARE
+                + r")\s*\*?\s*)?x\s*\)\s*/\s*")
+    denominator = (r"(?:\(\s*)?(?:(?P<den>" + _NUM_BARE
+                   + r")\s*\*?\s*)?x\s*\)?")
+    m = re.search(rf"limit\s+as\s+x\s+goes\s+to\s+(?P<point>"
+                  rf"{_NUM_BARE})\s+of\s+{sin_part}{denominator}", t)
+    second = re.search(rf"limit\s+of\s+{sin_part}{denominator}\s+"
+                       rf"as\s+x\s+goes\s+to\s+(?P<point>"
+                       rf"{_NUM_BARE})", t)
+    found = m or second
+    if not found:
+        return None
+    numerator = found.group("num") or "1"
+    ratio = found.group("den") or "1"
+    point = found.group("point")
+    return ((_number(numerator), _number(ratio), _number(point)),
+            (numerator, ratio, point))
+
+
+def _read_projectile_height(t: str):
+    if "projectile" not in t or "height" not in t:
+        return None
+    angle = re.search(rf"({_NUM_BARE})\s*degrees?\b", t)
+    speed = (re.search(rf"speed\s*(?:of|is|=)?\s*({_NUM_BARE})\s*m/s(?!\s*\^)", t)
+             or re.search(rf"({_NUM_BARE})\s*m/s(?!\s*\^)", t))
+    gravity = re.search(rf"\bg\s*(?:=|is)\s*({_NUM_BARE})\s*m/s\s*(?:\^2|2|²)",
+                        t)
+    if angle is None or speed is None or gravity is None:
+        return None
+    return ((_number(speed.group(1)), _number(angle.group(1)),
+             _number(gravity.group(1))),
+            (speed.group(1), angle.group(1), gravity.group(1)))
+
+
+def _read_photon_energy(t: str):
+    if "photon" not in t or "energy" not in t or "wavelength" not in t:
+        return None
+    exact_num = r"-?\d+(?:\.\d+)?(?:e[+-]?\d+)?"
+    m = re.search(rf"wavelength\s*(?:of|is|=)?\s*({exact_num})\s*"
+                  rf"(nm|nanometres?|nanometers?|micrometres?|micrometers?|um|m)\b",
+                  t)
+    if not m:
+        return None
+    h_match = re.search(rf"\bh\s*=\s*({exact_num})", t)
+    c_match = re.search(rf"\bc\s*=\s*({exact_num})", t)
+    h_text = h_match.group(1) if h_match else _SCHOOL_CONSTANT_TEXTS["h"]
+    c_text = c_match.group(1) if c_match else _SCHOOL_CONSTANT_TEXTS["c"]
+    if h_match is None:
+        h_value = SCHOOL_CONSTANTS["h"]
+    else:
+        h_value = _number(h_text)
+    if c_match is None:
+        c_value = SCHOOL_CONSTANTS["c"]
+    else:
+        c_value = _number(c_text)
+    unit = m.group(2)
+    scale = {
+        "nm": Fraction(1, 10 ** 9),
+        "nanometre": Fraction(1, 10 ** 9),
+        "nanometres": Fraction(1, 10 ** 9),
+        "nanometer": Fraction(1, 10 ** 9),
+        "nanometers": Fraction(1, 10 ** 9),
+        "um": Fraction(1, 10 ** 6),
+        "micrometre": Fraction(1, 10 ** 6),
+        "micrometres": Fraction(1, 10 ** 6),
+        "micrometer": Fraction(1, 10 ** 6),
+        "micrometers": Fraction(1, 10 ** 6),
+        "m": Fraction(1),
+    }[unit]
+    wavelength = _number(m.group(1)) * scale
+    return ((h_value, c_value, wavelength), (h_text, c_text, m.group(1)))
+
+
+_READERS: Tuple[Tuple[str, Callable[[str], Optional[Tuple[Tuple[object, ...], Tuple[str, ...]]]]], ...] = (
     ("percent-of", _read_percent),
     ("third-angle", _read_third_angle),
     ("average-speed", _read_average_speed),
@@ -417,6 +644,13 @@ _READERS: Tuple[Tuple[str, Callable[[str], Optional[Tuple[Tuple[Fraction, ...], 
     ("modulus", _read_modulus),
     ("circle-area", _read_circle_area),
     ("right-triangle-sine", _read_right_triangle_sine),
+    ("like-terms", _read_like_terms),
+    ("quadratic-roots", _read_quadratic_roots),
+    ("derivative", _read_derivative),
+    ("definite-integral", _read_definite_integral),
+    ("sine-limit", _read_sine_limit),
+    ("projectile-height", _read_projectile_height),
+    ("photon-energy", _read_photon_energy),
 )
 
 
@@ -536,6 +770,122 @@ def _law_value(law_id: str, *values: Fraction) -> Fraction:
         raise FormRefusal(str(refusal)) from None
 
 
+def _polynomial(expression: str, var: str = "x") -> dict:
+    """The exact coefficients ``{power: Fraction}`` of a polynomial in ``x``.
+
+    The symbolic layer's own reader parses the expression (D21); a denominator
+    that names a variable, or an atom or variable other than ``x``, refuses.
+    """
+    from . import symbolic as symbolic_reader
+    text = str(expression).strip()
+    try:
+        rf = symbolic_reader.parse(text)
+    except symbolic_reader.SymbolicError as error:
+        raise FormRefusal(
+            f"{text!r} is not a polynomial in {var}: {error}") from None
+    if not rf.den.is_const():
+        raise FormRefusal(
+            f"{text!r} is not a polynomial in {var}: its denominator depends "
+            f"on a variable")
+    denominator = rf.den.const_value()
+    if denominator is None or denominator == 0:   # pragma: no cover
+        raise FormRefusal(f"{text!r} has a zero denominator")
+    terms = rf.num.t
+    if any(name != var for monomial in terms for name, _power in monomial):
+        names = ", ".join(sorted({name for monomial in terms
+                                  for name, _power in monomial
+                                  if name != var}))
+        raise FormRefusal(
+            f"{text!r} is not a polynomial in {var} alone; it names {names}")
+    coeffs: dict = {}
+    for monomial, coefficient in terms.items():
+        power = dict(monomial).get(var, 0)
+        coeffs[power] = coeffs.get(power, Fraction(0)) + coefficient / denominator
+    coeffs = {power: value for power, value in coeffs.items() if value != 0}
+    return coeffs or {0: Fraction(0)}
+
+
+def _poly_text(coeffs: dict, var: str = "x") -> str:
+    """A polynomial as the school answer key writes it: ``11x - 8``."""
+    items = [(power, value) for power, value in sorted(coeffs.items(),
+                                                       reverse=True)
+             if value != 0]
+    if not items:
+        return "0"
+    out: List[str] = []
+    for index, (power, value) in enumerate(items):
+        negative = value < 0
+        size = abs(value)
+        if power == 0:
+            body = render_value(size)
+        else:
+            if size == 1:
+                coefficient = ""
+            else:
+                text = render_value(size)
+                coefficient = f"({text})" if "/" in text else text
+            body = f"{coefficient}{var}" + (f"^{power}" if power != 1 else "")
+        if index == 0:
+            out.append(("-" if negative else "") + body)
+        else:
+            out.append((" - " if negative else " + ") + body)
+    return "".join(out)
+
+
+def _poly_derivative(coeffs: dict) -> dict:
+    out = {power - 1: value * power for power, value in coeffs.items()
+           if power > 0}
+    return out or {0: Fraction(0)}
+
+
+def _poly_integral(coeffs: dict) -> dict:
+    return {power + 1: value / (power + 1)
+            for power, value in coeffs.items()}
+
+
+def _poly_eval(coeffs: dict, point: Fraction) -> Fraction:
+    if not coeffs:
+        return Fraction(0)
+    top = max(coeffs)
+    value = Fraction(0)
+    for power in range(top, -1, -1):
+        value = value * point + coeffs.get(power, Fraction(0))
+    return value
+
+
+def _round_significant(value: Fraction, digits: int = 3) -> str:
+    """``value`` rounded to ``digits`` significant figures, half away from zero.
+
+    Exact integer arithmetic only (D7): the mantissa is scaled by a power of
+    ten and rounded by an integer comparison with one half.
+    """
+    if value == 0:
+        return "0"
+    negative = value < 0
+    magnitude = abs(value)
+    exponent = 0
+    mantissa = magnitude
+    ten = Fraction(10)
+    while mantissa >= ten:
+        mantissa /= ten
+        exponent += 1
+    while mantissa < 1:
+        mantissa *= ten
+        exponent -= 1
+    scaled = mantissa * (10 ** (digits - 1))
+    whole = scaled.numerator // scaled.denominator
+    fraction = scaled - whole
+    rounded = whole + 1 if fraction >= Fraction(1, 2) else whole
+    if rounded >= 10 ** digits:
+        rounded //= 10
+        exponent += 1
+    text = str(rounded).zfill(digits)
+    body = text[0] + "." + text[1:] if len(text) > 1 else text
+    if exponent:
+        body = f"{body}e{exponent}"
+    return ("-" if negative else "") + body
+
+
 def solve(form_id: str, *values: Fraction,
           words: Tuple[str, ...] = ()) -> Tuple[str, str]:
     """The exact value and the answer text of one form, or :class:`FormRefusal`.
@@ -645,6 +995,98 @@ def solve(form_id: str, *values: Fraction,
         answer = _modulus(a, b)
         said = (f"|{render_value(a)} + {render_value(b)}i| = "
                 f"{render_value(answer)}")
+    elif form_id == "like-terms":
+        coeffs = _polynomial(str(values[0]))
+        answer = _poly_text(coeffs)
+        said = f"{values[0]} = {answer}"
+        return answer, f"{said} [exact, by the school form {form.id}: " \
+                       f"{form.answers}]"
+    elif form_id == "quadratic-roots":
+        coeffs = _polynomial(str(values[0]))
+        a = coeffs.get(2, Fraction(0))
+        b = coeffs.get(1, Fraction(0))
+        c = coeffs.get(0, Fraction(0))
+        if a == 0:
+            raise FormRefusal(f"{values[0]} = 0 is not quadratic: the "
+                              f"coefficient of x^2 is 0")
+        discriminant = b * b - 4 * a * c
+        root = _integer_root(discriminant)
+        if root is None:
+            raise FormRefusal(
+                f"the discriminant {render_value(discriminant)} is not the "
+                f"square of a rational, so the roots are not rational this "
+                f"form answers")
+        roots = sorted({(-b - root) / (2 * a), (-b + root) / (2 * a)})
+        answer = ", ".join(f"x = {render_value(item)}" for item in roots)
+        said = (f"b^2 - 4ac = {render_value(discriminant)}; the roots are "
+                f"{answer}")
+        return answer, f"{said} [exact, by the school form {form.id}: " \
+                       f"{form.answers}]"
+    elif form_id == "derivative":
+        coeffs = _polynomial(str(values[0]))
+        answer = _poly_text(_poly_derivative(coeffs))
+        said = f"d/dx ({values[0]}) = {answer}"
+        return answer, f"{said} [exact, by the school form {form.id}: " \
+                       f"{form.answers}]"
+    elif form_id == "definite-integral":
+        lower, upper, expression = values
+        coeffs = _polynomial(str(expression))
+        antiderivative = _poly_integral(coeffs)
+        at_upper = _poly_eval(antiderivative, Fraction(upper))
+        at_lower = _poly_eval(antiderivative, Fraction(lower))
+        answer_value = at_upper - at_lower
+        answer = render_value(answer_value)
+        said = (f"F({render_value(Fraction(upper))}) - "
+                f"F({render_value(Fraction(lower))}) = {answer}")
+        return answer, f"{said} [exact, by the school form {form.id}: " \
+                       f"{form.answers}]"
+    elif form_id == "sine-limit":
+        numerator, denominator, point = values
+        if Fraction(point) != 0:
+            raise FormRefusal(
+                f"the declared identity sin(t)/t -> 1 holds at t = 0, and "
+                f"this limit is at {render_value(Fraction(point))}")
+        if denominator == 0:
+            raise FormRefusal("sin(a*x)/(b*x) has b = 0, so the quotient is "
+                              "not defined")
+        answer_value = Fraction(numerator) / Fraction(denominator)
+        answer = render_value(answer_value)
+        top = ("sin(x)" if Fraction(numerator) == 1 else
+               f"sin({render_value(Fraction(numerator))}x)")
+        bottom = ("x" if Fraction(denominator) == 1 else
+                  f"({render_value(Fraction(denominator))}x)")
+        said = (f"{top}/{bottom} -> {answer} as "
+                f"x -> 0, by the declared identity sin(t)/t -> 1 at t = 0")
+        return answer, f"{said} [exact, by the school form {form.id}: " \
+                       f"{form.answers}]"
+    elif form_id == "projectile-height":
+        speed, angle, gravity = values
+        sine_squared = SINE_SQUARED_DEGREES.get(Fraction(angle))
+        if sine_squared is None:
+            raise FormRefusal(
+                f"sin^2({render_value(Fraction(angle))} degrees) is not "
+                f"declared exact, so the height would not be exact")
+        if gravity == 0:
+            raise FormRefusal("a projectile with g = 0 has no finite maximum "
+                              "height under this law")
+        answer_value = Fraction(speed) ** 2 * sine_squared / (2 * Fraction(gravity))
+        answer = render_value(answer_value)
+        said = (f"({render_value(Fraction(speed))} * sin({render_value(Fraction(angle))} "
+                f"degrees))^2 / (2 * {render_value(Fraction(gravity))}) = "
+                f"{answer} m")
+        return answer, f"{said} [exact, by the school form {form.id}: " \
+                       f"{form.answers}]"
+    elif form_id == "photon-energy":
+        h_value, c_value, wavelength = values
+        if wavelength == 0:
+            raise FormRefusal("a photon with wavelength 0 has no finite energy")
+        energy = Fraction(h_value) * Fraction(c_value) / Fraction(wavelength)
+        answer = _round_significant(energy, PHOTON_SIGNIFICANT_DIGITS)
+        said = (f"E = h*c/lambda = {answer} J, rounded from the exact "
+                f"rational energy to {PHOTON_SIGNIFICANT_DIGITS} significant "
+                f"figures by the declared school rounding")
+        return answer, f"{said} [exact, by the school form {form.id}: " \
+                       f"{form.answers}]"
     else:                                              # pragma: no cover
         raise FormRefusal(f"no computation for {form_id!r}")
     return render_value(answer), f"{said} [exact, by the school form {form.id}: " \

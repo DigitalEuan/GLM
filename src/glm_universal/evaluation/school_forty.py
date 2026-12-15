@@ -48,6 +48,10 @@ Exact and float-free: the module holds strings and integers only, and every
 count on the path is an ``int`` (D7).
 
 *Created 11 December 2026.*
+
+*Last altered 15 December 2026 (the seven open operation cases are answered
+through the school forms: 25 as supplied and 26 as read, 0 wrong, and S11-S12
+were declared before the forms were measured).*
 """
 
 from __future__ import annotations
@@ -107,18 +111,33 @@ CAUSES: Tuple[Tuple[str, str], ...] = (
 #: case that starts answering right is a name missing here and not a pass.
 RIGHT_KEYS: Tuple[str, ...] = (
     "school-01", "school-05", "school-06", "school-07", "school-08",
-    "school-10", "school-11", "school-12", "school-15", "school-21",
-    "school-22", "school-23", "school-25", "school-26", "school-27",
-    "school-28", "school-35", "school-36", "school-38")
+    "school-09", "school-10", "school-11", "school-12", "school-15",
+    "school-21", "school-22", "school-23", "school-24", "school-25",
+    "school-26", "school-27", "school-28", "school-33", "school-34",
+    "school-35", "school-36", "school-37", "school-38", "school-40")
 
 #: The cases the reading pass answers right, written down the same way.  It is
 #: one case longer than :data:`RIGHT_KEYS`: the quadratic's roots are read from
 #: the question once the words "the quadratic equation" are not in front of it.
 RIGHT_KEYS_READ: Tuple[str, ...] = (
     "school-01", "school-05", "school-06", "school-07", "school-08",
-    "school-10", "school-11", "school-12", "school-15", "school-20",
-    "school-21", "school-22", "school-23", "school-25", "school-26",
-    "school-27", "school-28", "school-35", "school-36", "school-38")
+    "school-09", "school-10", "school-11", "school-12", "school-15",
+    "school-20", "school-21", "school-22", "school-23", "school-24",
+    "school-25", "school-26", "school-27", "school-28", "school-33",
+    "school-34", "school-35", "school-36", "school-37", "school-38",
+    "school-40")
+
+#: The seven open operation cases declared before their forms were written
+#: (15 December 2026, D13): like terms, the quadratic roots, a derivative, a
+#: definite integral, a sine limit, a projectile's height and a photon's
+#: energy.  S11 holds when all seven answer through a school form in the
+#: reading pass; S12 holds when the six supplied-worded cases answer as
+#: supplied too while `school-20` remains the declared wording refusal.
+OPERATION_KEYS: Tuple[str, ...] = (
+    "school-09", "school-20", "school-24", "school-33", "school-34",
+    "school-37", "school-40")
+SUPPLIED_OPERATION_KEYS: Tuple[str, ...] = tuple(
+    key for key in OPERATION_KEYS if key != "school-20")
 
 
 CASES: Tuple[SchoolItem, ...] = (
@@ -163,8 +182,8 @@ CASES: Tuple[SchoolItem, ...] = (
            "test, and no new arithmetic."),
     _c(9, "mathematics", "easy", "Simplify the expression: 2(3x - 4) + 5x",
        "A) 11x - 8", "11x", need="operation",
-       why="the symbolic frame solves for an unknown but does not collect "
-           "like terms; one simplification step over exact coefficients."),
+       why="answered: the school form like-terms expands the expression and "
+           "collects like terms over exact polynomial coefficients (11x - 8)."),
     _c(10, "mathematics", "easy",
        "If a triangle has angles measuring 45 degrees and 65 degrees, what is "
        "the measure of the third angle?", "B) 70 degrees", "70",
@@ -220,9 +239,9 @@ CASES: Tuple[SchoolItem, ...] = (
     _c(20, "mathematics", "medium",
        "Find the roots of the quadratic equation x^2 - 5x + 6 = 0.",
        "B) x = 2, 3", "x = 2", need="operation",
-       why="the symbolic frame isolates an unknown in a linear equation; a "
-           "quadratic needs one declared step (the discriminant) over exact "
-           "rationals."),
+       why="answered when read: the school form quadratic-roots takes the "
+           "discriminant and returns exact rational roots; the supplied words "
+           "`the quadratic equation` are a half match and are not read."),
     _c(21, "mathematics", "medium", "What is the value of log2(32)?",
        "B) 5", "5", need="operation",
        why="a base-2 logarithm of an exact power: one integer search the "
@@ -240,8 +259,8 @@ CASES: Tuple[SchoolItem, ...] = (
     _c(24, "mathematics", "medium",
        "Find the derivative of f(x) = 4x^3 - 2x^2 + 7x - 9.",
        "A) 12x^2 - 4x + 7", "12x", need="operation",
-       why="a polynomial's derivative is a rule over integer powers; the tree "
-           "holds no differentiation."),
+       why="answered: the school form derivative differentiates each integer "
+           "power of the polynomial exactly (12x^2 - 4x + 7)."),
     # Medium -- physics
     _c(25, "physics", "medium",
        "A 5 kg object accelerates at 3 m/s^2. What is the net force acting on "
@@ -289,13 +308,14 @@ CASES: Tuple[SchoolItem, ...] = (
     _c(33, "mathematics", "hard",
        "Evaluate the definite integral: the integral from 0 to 2 of "
        "(3x^2 + 2x) dx", "C) 12", "12", need="operation",
-       why="an antiderivative of a polynomial evaluated at two rational "
-           "points: the arithmetic is exact; the rule is absent."),
+       why="answered: the school form definite-integral takes the polynomial's "
+           "exact antiderivative and evaluates it at the two rational limits "
+           "(12)."),
     _c(34, "mathematics", "hard",
        "What is the value of the limit as x goes to 0 of sin(5x)/x?",
        "C) 5", "5", need="operation",
-       why="the limit stands on one declared identity (sin t / t = 1); the "
-           "tree holds no real analysis and no limit."),
+       why="answered: the school form sine-limit uses the declared identity "
+           "sin(t)/t -> 1 at t = 0 exactly (5)."),
     _c(35, "mathematics", "hard",
        "If z = 3 + 4i, what is the modulus of this complex number?",
        "A) 5", "5", need="operation",
@@ -313,8 +333,9 @@ CASES: Tuple[SchoolItem, ...] = (
        "with an initial speed of 20 m/s. Ignoring air resistance and using "
        "g = 10 m/s^2, what is the maximum height reached?", "A) 5 m", "5",
        need="operation",
-       why="(v sin a)^2 / (2g) over exact rationals, with sin 30 = 1/2 a "
-           "declared value."),
+       why="answered: the school form projectile-height computes "
+           "(v sin a)^2 / (2g) with the exact declared sine squared at 30 "
+           "degrees (5 m)."),
     _c(38, "physics", "hard",
        "Two resistors of 6 ohm and 3 ohm are connected in parallel. What is "
        "their equivalent resistance?", "B) 2 ohm", "2", need="operation",
@@ -329,8 +350,9 @@ CASES: Tuple[SchoolItem, ...] = (
        "A photon has a wavelength of 400 nm. Using Planck's constant "
        "h = 6.63e-34 J s and c = 3e8 m/s, what is its approximate energy?",
        "B) 4.97e-19 J", "4.97", need="operation",
-       why="E = hc/lambda is a product over three rationals; the half of it "
-           "the tree cannot do is the rounding the key's 4.97 needs."),
+       why="answered: the school form photon-energy multiplies h, c and the "
+           "reciprocal wavelength exactly and applies the declared 3-figure "
+           "rounding (4.97e-19 J)."),
 )
 
 
@@ -466,6 +488,8 @@ def run(session=None, limit: Optional[int] = None) -> List[Dict[str, object]]:
             "text_presented": " ".join(str(text2).split())[:300],
             "half": left,
             "half_presented": left2,
+            "school_form": "by the school form" in str(text).lower(),
+            "school_form_presented": "by the school form" in str(text2).lower(),
         })
     return rows
 
@@ -529,6 +553,11 @@ MARK_CLAIMS: Tuple[Tuple[str, str], ...] = (
            "all forty"),
     ("S10", "the reading pass answers more cases than the supplied pass, and "
             "the cases that moved are named"),
+    ("S11", "the seven declared operation cases answer through a school form "
+            "in the reading pass: 7 of 7 right and 0 wrong"),
+    ("S12", "the six other operation cases answer as supplied too, while "
+            "school-20 stays the wording refusal: supplied 25, reading 26, "
+            "moved keys school-20"),
 )
 
 
@@ -569,7 +598,22 @@ def school_report(limit: Optional[int] = None) -> Dict[str, object]:
                and read["right"] + read["refused"] + read["wrong"] == 40) else 0
     s9 = 1 if read["wrong"] == 0 else 0
     s10 = 1 if read["right"] > total["right"] else 0       # type: ignore[operator]
-    held = [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10]
+    by_key = {str(row.get("key", "")): row for row in rows}
+    operation_rows = [by_key.get(key) for key in OPERATION_KEYS]
+    s11 = 1 if (all(row is not None
+                    and row.get("verdict_presented") == "right"
+                    and row.get("school_form_presented")
+                    for row in operation_rows)) else 0
+    supplied_rows = [by_key.get(key) for key in SUPPLIED_OPERATION_KEYS]
+    s12 = 1 if (
+        all(row is not None and row.get("verdict") == "right"
+            and row.get("school_form") for row in supplied_rows)
+        and by_key.get("school-20", {}).get("verdict") == "refused"
+        and total["right"] == 25                                # type: ignore[index]
+        and read["right"] == 26                                 # type: ignore[index]
+        and total["moved_keys"] == ["school-20"]               # type: ignore[index]
+    ) else 0
+    held = [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12]
     marks = [{"mark": mark, "claim": claim, "held": value, "of": 1}
              for (mark, claim), value in zip(MARK_CLAIMS, held)]
     return {"rows": rows, "total": total, "marks": marks,

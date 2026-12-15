@@ -11,6 +11,8 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
+*Last altered 15 December 2026 (Phase 296: follow-up 2 finishes the seven open school operation cases through the school frame, with S11 and S12 declared before measurement; `tool school` reads 25 answered as supplied and 26 as read, 0 wrong, 12 of 12 marks, leaving 14 walls; the reach probe widens to 34 questions and the question path reads 33 correct, 0 wrong and 1 refusal with all 34 paraphrases kept).*
+
 *Last altered 15 December 2026 (Phase 294: the Lean-file, test-file and test-file-count markers follow the two Lean derivation certificates and two new test files).*
 
 *Last altered 15 December 2026 (Phase 293: the test-file marker follows the new test file, 339).*
@@ -1012,9 +1014,9 @@ that need deeper investigation and fixing/testing.
 12. **The forty supplied school questions** (11 December 2026). The owner
     supplied forty multiple-choice questions at school level and asked that
     they be worked through and kept. The first round answered 1 and the owner
-    answered it: that is not missing capability but missing wiring. Fourteen
+    answered it: that is not missing capability but missing wiring. Twenty-one
     school forms now stand in `reasoning/school_forms` and the planner reads
-    them, so 19 of the 40 answer as supplied and 20 as the machine reads them,
+    them, so 25 of the 40 answer as supplied and 26 as the machine reads them,
     with 0 wrong in either pass
     ([`SCHOOL_FORTY_STUDY.md`](studies/SCHOOL_FORTY_STUDY.md) §3-§4). Two more
     faults the owner named are fixed: a speed and a force are now declared once
@@ -1024,10 +1026,10 @@ that need deeper investigation and fixing/testing.
     register facts (water's formula, pure water's pH, the newton, the proton)
     are supplied through intake as `school_facts` and measured: two of them
     were already held by the tree and are read from it
-    ([`SCHOOL_FACTS_STUDY.md`](studies/SCHOOL_FACTS_STUDY.md)). Left: 7
-    operations (like terms, a derivative, an integral, a limit, a projectile's
-    exact sine, a photon's declared rounding, and the quadratic's prose) and
-    the 14 walls, which stay named.
+    ([`SCHOOL_FACTS_STUDY.md`](studies/SCHOOL_FACTS_STUDY.md)). Left: the 14
+    walls, which stay named, and the quadratic's supplied wording (`the
+    quadratic equation`), which remains the one half-read refusal while the
+    reading pass answers it.
 
 13. **The two supplied items the owner made ready** (11 December 2026). The
     owner said `squares_in_squares` and `hiding_in_floats/elf` are ready for

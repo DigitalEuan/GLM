@@ -13,11 +13,13 @@ it** and **the smallest experiment that would remove it**.
 
 The pre-registered probe
 ------------------------
-:data:`PROBE` is twenty-seven natural-language questions, declared here *with
+:data:`PROBE` is thirty-four natural-language questions, declared here *with
 their scoring rule and their pass mark before they were run*: the original
-twenty, four from each of five domains, and seven more -- six for the laws the
+twenty, four from each of five domains, seven more -- six for the laws the
 typed planner gained on 14 December 2026 and one for the rate-posterior law it
-gained on 15 December 2026 -- in the domain `derivation laws`:
+gained on 15 December 2026 -- in the domain `derivation laws`, and seven more
+in the domain `school operations`, one for each school form added on
+15 December 2026:
 
 * each question is asked of :class:`glm_universal.runtime.session.GeometricSession`
   in its canonical phrasing and again in a declared paraphrase;
@@ -25,7 +27,7 @@ gained on 15 December 2026 -- in the domain `derivation laws`:
   appears in the answer or in the solution's ``expected`` mapping; **wrong**
   when it answers and the fragment does not; **refused** when it does not
   answer;
-* :data:`PASS_MARK` is the mark declared before the run: at least 14 of the 27
+* :data:`PASS_MARK` is the mark declared before the run: at least 17 of the 34
   canonical askings correct (at least half the declared set), with at most 1
   wrong.
 
@@ -56,6 +58,8 @@ Exactness
 ---------
 Counts are integers and rates are :class:`~fractions.Fraction`.  No float is
 constructed anywhere in this module.
+
+*Last altered 15 December 2026 (Phase 296: the probe gains seven questions and their declared paraphrases, one for each of the seven school operations added on 15 December 2026 -- like terms, quadratic roots, a derivative, a definite integral, a sine limit, a projectile's exact sine and a photon's declared rounding -- in the domain `school operations`; the pass mark is declared before the widened probe is run at 17 of 34 with at most 1 wrong).*
 
 *Last altered 15 December 2026 (Phase 295: the ledger gains two results -- the dynamics template's gradient-descent multiplier at eta = 2/5 and a = 3 (-1/5) and the layer-escalation instrument's squared Griess distance of energy from torque (3/8) -- each added only after `reasoning.derive_rule.verify` re-derived it in a fresh interpreter; the probe and its pass mark are unchanged).*
 
@@ -106,17 +110,18 @@ class ProbeQuestion:
     why: str
 
 
-#: The twenty-seven questions.  The first twenty were declared before the first
+#: The thirty-four questions.  The first twenty were declared before the first
 #: run: four from each of the five domains the round names -- natural language,
-#: mathematics, physics, chemistry and program text.  The six after them were
-#: declared before the widened probe was run (Phase 286): one for each law the
-#: typed planner gained on 14 December 2026.  The last was declared before the
-#: widened probe was run (Phase 290): the rate-posterior law the typed planner
-#: gained on 15 December 2026.  For those seven the declared paraphrase is a
-#: second question of the same law, because the law's reader takes its own
-#: instruction form and no second surface of those words exists yet.  The
-#: ``expect`` string is what a correct answer has to contain; it is a fragment,
-#: not a whole answer, so a right answer phrased differently still scores.
+#: mathematics, physics, chemistry and program text.  The seven after them
+#: were declared before the widened probe was run (Phase 286 and Phase 290):
+#: one for each law the typed planner gained on 14 and 15 December 2026.  The
+#: seven school-operation questions were declared before the widened probe was
+#: run (Phase 296): one for each school form added on 15 December 2026.  For
+#: those fourteen the declared paraphrase is a second question of the same
+#: law or operation, because the reader takes its own instruction form and no
+#: second surface of those words exists yet.  The ``expect`` string is what a
+#: correct answer has to contain; it is a fragment, not a whole answer, so a
+#: right answer phrased differently still scores.
 PROBE: Tuple[ProbeQuestion, ...] = (
     # ── natural language ────────────────────────────────────────────────
     ProbeQuestion("nl-meaning", "natural language",
@@ -278,13 +283,63 @@ PROBE: Tuple[ProbeQuestion, ...] = (
                   "the rate-posterior law at 3 flips in 20 bits, without and "
                   "with the machine's grid; both give the Beta normalising "
                   "constant"),
+    # ── the seven school operations added on 15 December 2026 ───────────
+    ProbeQuestion("school-like-terms", "school operations",
+                  "simplify the expression: 2(3x - 4) + 5x",
+                  "simplify 3(3x - 4) + 2x + 4",
+                  "11x - 8",
+                  "a polynomial simplified by collecting like terms, in two "
+                  "different expansions that have the same value"),
+    ProbeQuestion("school-quadratic", "school operations",
+                  "find the roots of x^2 - 5x + 6 = 0",
+                  "find the roots of x^2 - x - 2 = 0",
+                  "x = 2",
+                  "the roots of two quadratics that both carry the root x = 2"),
+    ProbeQuestion("school-derivative", "school operations",
+                  "find the derivative of f(x) = 4x^3 - 2x^2 + 7x - 9",
+                  "find the derivative of f(x) = 4x^3 - 2x^2 + 7x + 4",
+                  "12x^2 - 4x + 7",
+                  "the derivative of two cubics that differ only in the "
+                  "constant term, so the derivative is the same"),
+    ProbeQuestion("school-integral", "school operations",
+                  "evaluate the definite integral: the integral from 0 to "
+                  "2 of (3x^2 + 2x) dx",
+                  "evaluate the integral from 0 to 2 of 6x dx",
+                  "= 12",
+                  "two definite integrals over the same interval with the "
+                  "same exact value"),
+    ProbeQuestion("school-limit", "school operations",
+                  "what is the value of the limit as x goes to 0 of "
+                  "sin(5x)/x",
+                  "what is the limit as x goes to 0 of sin(10x)/(2x)",
+                  "5",
+                  "the declared sine limit at two representations of the "
+                  "same quotient"),
+    ProbeQuestion("school-projectile", "school operations",
+                  "a projectile is launched from level ground at an angle "
+                  "of 30 degrees with an initial speed of 20 m/s. Ignoring "
+                  "air resistance and using g = 10 m/s^2, what is the "
+                  "maximum height reached?",
+                  "what is the maximum height of a projectile launched at "
+                  "45 degrees with 20 m/s and g = 20 m/s^2",
+                  "5",
+                  "the projectile height from exact sine squared, at the "
+                  "supplied angle and at 45 degrees with a second gravity"),
+    ProbeQuestion("school-photon", "school operations",
+                  "a photon has a wavelength of 400 nm. Using Planck's "
+                  "constant h = 6.63e-34 J s and c = 3e8 m/s, what is its "
+                  "approximate energy?",
+                  "what is the energy of a photon with wavelength 400 nm",
+                  "4.97",
+                  "the photon energy with declared rounding, in the supplied "
+                  "wording and in the machine's own wording"),
 )
 
-#: The pass mark, declared before the widened probe was run (Phase 290).  It
+#: The pass mark, declared before the widened probe was run (Phase 296).  It
 #: is at least half the declared set, and the same safety bar of at most one
 #: wrong.
 PASS_MARK: Dict[str, int] = {
-    "correct_at_least": 14,
+    "correct_at_least": 17,
     "wrong_at_most": 1,
     "of": len(PROBE),
 }

@@ -822,20 +822,26 @@ figures -- the three ledger classes, the exact share, the five census engines,
 the probe read the way `blockers` counts it, and the report's own text. A figure
 that moves is a change in the machine, so the test names each one.
 
-**Reach is read on the question path.** The probe has twenty-six questions
-since 15 December 2026: the original twenty and one for each of the six laws
-the typed planner gained on 14 December 2026, with the pass mark declared
-before the widened run at 13 of 26 with at most 1 wrong. The cached figure is
-the grammar's alone (`GeometricSession.ask`): 2 correct, 1 wrong, 23 refused,
-and 23 of 26 paraphrases keeping the verdict. The same twenty-six questions
-through the router (`runtime.router.ask_routed`, whose last surface is the
-typed planner) score 25 correct, 0 wrong and 1 refusal, and keep the verdict on
-all 26, taken live by `derive_dashboard.reach_on_the_question_path` and printed
-beside the grammar's figure with the path named (15 December 2026). The six law
-questions are read by the frames surface through the six planner laws; the
-first twenty go through the typed planner and the grammar, as before. The gate
-is read on the question path; the grammar's figure stays in the record beside
-it.
+**Reach is read on the question path.** The probe has thirty-four questions
+since 15 December 2026: the original twenty, seven law questions and seven
+school-operation questions (like terms, rational quadratic roots, a derivative,
+a definite integral, a sine limit, a projectile's height and a photon's
+energy), with the pass mark declared before the widened run at 17 of 34 with at
+most 1 wrong. The cached figure is the grammar's alone
+(`GeometricSession.ask`): 2 correct, 1 wrong, 31 refused, and 31 of 34
+paraphrases keeping the verdict. The same thirty-four questions through the
+router (`runtime.router.ask_routed`, whose last surface is the typed planner)
+score 33 correct, 0 wrong and 1 refusal, and keep the verdict on all 34, taken
+live by `derive_dashboard.reach_on_the_question_path` and printed beside the
+grammar's figure with the path named (15 December 2026). The seven law
+questions are read by the frames surface through the seven planner laws; the
+first twenty and the seven school questions go through the typed planner and
+the grammar, as before. The gate is read on the question path; the grammar's
+figure stays in the record beside it.
+
+*Last altered 15 December 2026 (D24: the probe is widened to thirty-four
+questions -- seven school-operation questions added with the pass mark declared
+at 17 of 34 before the widened run).*
 
 *Last altered 15 December 2026 (D24: the probe is widened to twenty-six
 questions and the pass mark is declared before the widened run).*

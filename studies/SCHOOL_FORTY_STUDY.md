@@ -13,20 +13,24 @@ what is left after both are fixed?
 
 **Verdict.** The first round measured the tree honestly and drew the wrong
 conclusion from it: 39 refusals were read as absent capability, and most were
-absent **wiring**.  Fourteen school forms are now declared in
+absent **wiring**.  Twenty-one school forms are now declared in
 `reasoning/school_forms` and read by the typed planner's `school` frame, so a
-question of those shapes is answered on the ordinary path: 15 of the 40 are
-answered as the owner wrote them and 20 as the machine reads them, with 0 wrong
+question of those shapes is answered on the ordinary path: 25 of the 40 are
+answered as the owner wrote them and 26 as the machine reads them, with 0 wrong
 in both passes.  The presentation moves one case (the quadratic), and the
 reading pass found two wrong answers the supplied pass hid — a permutation
 counted from the word `the`, and a sine written `0.6` where the key says `3/5`.
-What is left is 21 refusals: 7 want an operation
-the tree does not hold (calculus, like terms, a projectile, a photon), and 14
-are walls.  No refusal is a fact away any more.
+The seven open operation cases were declared as S11 and S12 before they were
+written, and they now answer through the school forms: collecting like terms,
+a quadratic's rational roots, a derivative, a definite integral, a sine limit,
+a projectile's height from an exact sine squared, and a photon's energy with a
+declared rounding.  What is left is the fourteen walls, and the quadratic's
+supplied wording remains a half-read refusal while the reading pass answers it.
+No refusal is a fact or an operation away any more.
 
-**Deciding figure.** 40 cases: 19 answered as supplied, 20 answered as read,
-0 confidently wrong in either pass; of the 21 remaining refusals, 7 need an
-operation and 14 are a wall; 10 of 10 marks hold.
+**Deciding figure.** 40 cases: 25 answered as supplied, 26 answered as read,
+0 confidently wrong in either pass; the reading pass leaves 14 walls, the
+supplied pass adds the quadratic's wording refusal, and 12 of 12 marks hold.
 
 **Recomputed by.** `glm_universal.evaluation.school_forty.school_report`
 
@@ -36,12 +40,16 @@ and the figure above are grounded in the body below, and
 
 **Code:** [`school_forty.py`](../src/glm_universal/evaluation/school_forty.py), reached as `tool school`; the forms are [`school_forms.py`](../src/glm_universal/reasoning/school_forms.py), reached by every question
 **Declarations:** the forty questions and their answer key are the supplied
-file's; the fourteen forms are declared in `school_forms.FORMS`; the second
+file's; the twenty-one forms are declared in `school_forms.FORMS`; the second
 presentation is `school_forty.PRESENTED`; the cases that answer right are the
 written records `RIGHT_KEYS` and `RIGHT_KEYS_READ`.
 **Supplied item:** `source_material/ToDo/40_questions.txt`, digest
 `27c578c3…0e4ff`, byte as supplied
 **Created 11 December 2026.**
+**Last altered 15 December 2026** (the seven open operation cases answer
+through the school forms, S11 and S12 were declared before measurement, and the
+forty read 25 as supplied and 26 as read, 0 wrong, 12 of 12 marks).
+
 **Last altered 11 December 2026** (the four register facts supplied as the
 intake item `school_facts`: 19 answered as supplied and 20 as read, 0 wrong, 21
 refusals left — 7 operations and 14 walls, no fact
@@ -127,10 +135,14 @@ UNSOLVED  refused: the school form percent-of reads part of this question and
           does not read 'grams', so the question is half read and is not answered
 ```
 
-Of the forty, no form half-reads a question today, so the census is empty and
-the counts stay 15 and 16. The rule is not free: every word a form may read is
-now written down in `school_forms.FORMS`, and a word missing from that list
-costs an answer rather than buying one.
+When the rule was first measured, no form half-read a question, so the census
+was empty and the counts stayed 15 and 16. After the seven operation forms,
+one supplied question is a half match: `school-20`'s four words "the quadratic
+equation" are not read by `quadratic-roots`, so the supplied pass refuses it
+while the reading pass answers it. That is the one case the reading moves. The
+rule is not free: every word a form may read is written down in
+`school_forms.FORMS`, and a word missing from that list costs an answer rather
+than buying one.
 
 ## 2. The bar, declared before the first run
 
@@ -155,6 +167,19 @@ the tree's own modules, not from an answer.
 presentation existed and before any pass was read against it; §4 records the
 two runs it took to make S9 hold honestly.
 
+**S11 and S12 were declared 15 December 2026**, before the seven new school
+forms were written or measured, in the order the list gives (like terms, a
+declared derivative, a definite integral, a sine limit, a projectile's exact
+sine and a photon's declared rounding, with the quadratic's roots read through
+the school frame once the prose is out of the way).  The pass mark is at least
+6 of the 7 operation cases right through a school form in the reading pass,
+with 0 wrong; the exact claims below are the declared bar, not a reading:
+
+| mark | claim |
+|---|---|
+| **S11** | the seven declared operation cases answer through a school form in the reading pass: 7 of 7 right and 0 wrong. |
+| **S12** | the six other operation cases answer as supplied too, while `school-20` stays the wording refusal: supplied 25, reading 26, moved keys `school-20`. |
+
 The three needs, declared in `NEEDS` and unchanged by this round:
 
 * **operation** — the tree holds the substrate but not this one operation;
@@ -166,7 +191,7 @@ The three needs, declared in `NEEDS` and unchanged by this round:
 
 `tool school` asks every case twice, once as the owner wrote it and once as the
 machine reads it. The forms themselves are declared in the reasoning package,
-so a caller who never opens the set reaches them through the planner.  The twenty the reading pass answers:
+so a caller who never opens the set reaches them through the planner.  The twenty-six the reading pass answers:
 
 | case | as the machine reads it | answer |
 |---|---|---|
@@ -175,36 +200,44 @@ so a caller who never opens the set reaches them through the planner.  The twent
 | `school-06` | solve for x: 3x + 7 = 22 | `x = 5` (symbolic frame) |
 | `school-07` | what is the area of a circle with radius 4 cm | `16*pi` square units, pi kept exact |
 | `school-08` | what is 25% of 160 | `40` |
+| `school-09` | simplify 2(3x - 4) + 5x | `11x - 8` (school form `like-terms`) |
 | `school-10` | the third angle of a triangle whose other angles are 45 and 65 degrees | `70` degrees |
 | `school-11` | what is the SI unit of force | `newton`, read from the semantic lexicon |
 | `school-12` | the average speed of a car that travels 120 km in 2 hours | `60` km/h |
 | `school-15` | the particle that sets an element's atomic number | `proton` |
-| `school-20` | find the roots of x^2 - 5x + 6 = 0 | `x = 2` and `x = 3` (symbolic frame) |
+| `school-20` | find the roots of x^2 - 5x + 6 = 0 | `x = 2` and `x = 3` (school form `quadratic-roots`; the supplied wording is half read) |
 | `school-21` | what is log2(32) | `5`, because `2^5 = 32` |
 | `school-22` | sin(theta) with opposite 3 and adjacent 4 | `3/5`, which is `0.6` |
 | `school-23` | the slope through (2, 5) and (6, 13) | `2` |
+| `school-24` | find the derivative of 4x^3 - 2x^2 + 7x - 9 | `12x^2 - 4x + 7` (school form `derivative`) |
 | `school-25` | the net force on a 5 kg object accelerating at 3 m/s^2 | `15` N |
 | `school-26` | the kinetic energy of a 2 kg ball at 4 m/s | `16` J |
 | `school-27` | the speed of a wave with frequency 50 Hz and wavelength 4 m | `200` m/s |
 | `school-28` | the current through a 10 ohm resistor across 20 V | `2` A |
+| `school-33` | the integral from 0 to 2 of 3x^2 + 2x | `12` (school form `definite-integral`) |
+| `school-34` | the limit of sin(5x)/x as x goes to 0 | `5` (school form `sine-limit`) |
 | `school-35` | the modulus of 3+4i | `5` |
 | `school-36` | the permutations of the letters of STATISTICS | `50,400` |
+| `school-37` | the maximum height of a projectile at 30 degrees, 20 m/s, g = 10 m/s^2 | `5` m (school form `projectile-height`, 30 degrees' exact sine squared) |
 | `school-38` | the equivalent resistance of 6 ohm and 3 ohm in parallel | `2` ohm |
+| `school-40` | the energy of a photon with wavelength 400 nm | `4.97e-19` J (school form `photon-energy`, declared 3-figure rounding) |
 
-The 21 that are refused, with what each needs:
+The supplied pass answers 25 of those 26: the one difference is `school-20`,
+whose supplied wording `the quadratic equation` is a half match and is refused.
+The 15 refusals as supplied, and the 14 as read, with what each needs:
 
 | need | cases | what stands in the way |
 |---|---|---|
-| operation (7) | 09, 24, 33, 34, 37, 40, and 20 as supplied | collecting like terms; a derivative; a definite integral; a limit; a projectile's height (a declared exact sine); a photon's energy (a rounded constant, so a declared rounding); and the quadratic's roots behind four words of prose |
+| operation (1 as supplied, 0 as read) | `school-20` as supplied | four words of prose (`the quadratic equation`) are not read by `quadratic-roots`; the reading pass drops them and answers |
 | fact (0) | none | the four facts are supplied by `studies/SCHOOL_FACTS_STUDY.md` |
 | wall (14) | 02, 03, 04, 13, 14, 16, 17, 18, 19, 29, 30, 31, 32, 39 | cell biology, genetics, bonding, the atmosphere, magnetism, the planets, the kinds of energy, relativity, the laws of thermodynamics: the tree models no such subject |
 
 The whole table, after 23 seconds of asking (80 questions):
 
 ```
-forty       40 cases: 19 right, 21 refused, 0 wrong -- answers gained 19/40
+forty       40 cases: 25 right, 15 refused, 0 wrong -- answers gained 25/40
 what a refusal needs: operation 26, fact 0, wall 14
-read as the machine reads it: 20 right, 20 refused, 0 wrong -- answers gained 20/40
+read as the machine reads it: 26 right, 14 refused, 0 wrong -- answers gained 26/40
 moved by the reading: school-20
 ```
 
@@ -225,6 +258,8 @@ moved by the reading: school-20
 | **S8** | the two passes counted apart | 1 of 1 |
 | **S9** | 0 wrong in the reading pass | 1 of 1 |
 | **S10** | the reading pass answers more, and names what moved | 1 of 1 |
+| **S11** | the seven declared operation cases answer through a school form in the reading pass, 7 of 7 right and 0 wrong | 1 of 1 |
+| **S12** | the six other operation cases answer as supplied too, while `school-20` stays the wording refusal | 1 of 1 |
 
 **Run 1 (11 December 2026, commit `8ecfe2ba`).** 1 answered, 39 refused, 0
 wrong, 4 of 7 marks, then 7 of 7 once `RIGHT_KEYS`, the digest and the missing
@@ -278,6 +313,24 @@ not a missing fact.  The refusal census is now 7 operations and 14 walls, with
 no fact left, and the run is faster (23 seconds against 39) because four
 questions no longer walk the whole refusal path.
 
+**Run 8, after the seven operation forms (15 December 2026).** 25
+answered as supplied, 26 as read, 0 wrong, 12 of 12 marks.  S11 and S12 were
+declared in §2 before the forms were written.  The seven forms are
+`like-terms` (`11x - 8`), `quadratic-roots` (`x = 2` and `x = 3`),
+`derivative` (`12x^2 - 4x + 7`), `definite-integral` (`12`),
+`sine-limit` (`5`), `projectile-height` (`5` m from exact sin squared at 30
+degrees) and `photon-energy` (`4.97e-19` J by declared 3-figure rounding).  Each
+uses exact `Fraction` arithmetic; a non-rational root, a non-polynomial, a
+missing exact sine, a zero denominator or a zero wavelength refuses by name.
+All seven answer through the typed planner's `school` frame in the reading
+pass, and the six non-quadratic ones answer in the supplied wording too.  The
+phase also fixed two causes: a school form now routes to the planner before the
+symbolic frame (so the quadratic answers through the school frame), and the
+photon's supplied text with two `=` signs falls back to the planned answer
+instead of failing in `parse_query`.  The 34-question probe was widened by
+seven school-operation questions in the same round; see
+[`BLOCKERS_STUDY.md`](BLOCKERS_STUDY.md) §2.
+
 **What the two passes differ in.** One case: the quadratic. Four words of
 English prose cost a whole answer, which is the owner's point about presenting
 questions and is exactly why the second column exists.
@@ -306,21 +359,23 @@ PYTHONPATH=src python3 -m pytest -q src/glm_universal/tests/test_school_forms.py
 
 ## 6. What it gives the machine
 
-* **Gives:** fourteen school forms as declared operations — a percent, a third
-  angle, a mean speed, a force, a kinetic energy, a wave's speed, Ohm's law,
-  two resistors in parallel, a slope, a base-2 logarithm, a multiset
-  permutation, a modulus, a circle's area, a right triangle's sine — each read
-  from a question's own words and each refused with a reason when its
+* **Gives:** twenty-one school forms as declared operations — a percent, a
+  third angle, a mean speed, a force, a kinetic energy, a wave's speed, Ohm's
+  law, two resistors in parallel, a slope, a base-2 logarithm, a multiset
+  permutation, a modulus, a circle's area, a right triangle's sine, collected
+  like terms, rational quadratic roots, a derivative, a definite integral, a
+  sine limit, a projectile's exact height and a photon's rounded energy — each
+  read from a question's own words and each refused with a reason when its
   precondition fails.
 * **Reaches:** every question of those shapes on the ordinary path, through the
   planner's `school` frame, so `GLM.py -q "what is 25% of 160"` answers without
   a set or a tool.
-* **Shows:** 19 of the 40 answered as supplied and 20 as read, 0 wrong in
-  either pass, and the 21 remaining refusals each with what it needs.
+* **Shows:** 25 of the 40 answered as supplied and 26 as read, 0 wrong in
+  either pass, and the 14 walls as the only reading-pass refusals.
 * **Does not give:** a second copy of any law: a speed and a force are computed
   in `physics_laws` once, and both readers call it.
-* **Does not give:** the calculus, the like terms, the projectile, the photon,
-  the four facts or the fourteen walls. They are named, not filled.
+* **Does not give:** the fourteen walls. They are named, not filled; the four
+  facts are supplied and the seven operations are now answered.
 * **Does not give:** an independent author, and not a reading of the four
   options. The machine is asked the question text only.
 
@@ -334,10 +389,9 @@ PYTHONPATH=src python3 -m glm_universal.tools plans --write   # after any frame 
 
 ## 8. What is still open
 
-`WORK.yaml`'s `school-forty` row carries the rest, in the order the list gives:
-the seven operations (a declared exact sine for the projectile, a declared
-rounding for the photon, and the calculus three), and the fourteen walls stay
-named. The four facts are supplied and measured in
-[`SCHOOL_FACTS_STUDY.md`](SCHOOL_FACTS_STUDY.md). The quadratic is not work: it
-is a wording, and the second column is where a reader finds the wording the
-machine takes.
+`WORK.yaml`'s `school-forty` row carries the rest: only the fourteen walls stay
+named. The seven operations now answer through the `school` frame and the
+four facts are supplied and measured in
+[`SCHOOL_FACTS_STUDY.md`](SCHOOL_FACTS_STUDY.md). The quadratic's supplied
+wording remains the declared half-read refusal; the reading pass is where a
+reader finds the wording the machine takes.
