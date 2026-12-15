@@ -1,44 +1,51 @@
 # Whiteboard — the round in progress
 
-## No round in flight — the wide reach and the surd equality reviewed, and the four `study4_*` scripts measured (15 December 2026, Phase 298)
+## No round in flight — the exact rational simplex wired as `tool simplex` (15 December 2026, Phase 299)
 
-**The line.** Review the uncommitted wide-reach and `exact_surd` changes with
-fresh eyes, commit and push them, then measure the four `study4_*` scripts of
-`hiding_in_floats`.
+**The line.** Wire the exact rational two-phase simplex of the supplied
+`study4_exact_lp_engine.py` as a tool, declare the benchmark before measuring,
+keep it float-free, and record it in a study.
 
-**The review found three defects, all fixed.** The wide search's growth bound
-answered `target <= 1` for a state whose largest value is `1`, so
-`wide_price(2, (1,))` refused although `1 + 1 = 2` is one exact step; the
-bound now starts from `2` after that first step. `_wide_candidates` skipped a
-quotient of two equal values, so `5/5 = 1` was never generated as a candidate
-even though the last-step test already allowed it; it is generated now. The
-surd parser read `-sqrt(4)^2` as `(-sqrt(4))^2`; a power now binds tighter than
-a leading minus, so it reads `-4`.
+**What was built.** `reasoning/exact_simplex.py` carries the supplied engine's
+kernel: maximize `c^T x` over `Fraction`s with `<=`, `>=` and `=` constraints,
+Phase I for artificial variables, and Bland's rule in both phases. An
+infeasible or unbounded program raises `SimplexRefusal` with that cause. The
+same kernel gives the exact value and both mixed strategies of a zero-sum
+game, and the coupled packing grow step of the supplied engine. `tool simplex`
+reads a written program or payoff matrix, and `tool simplex` with no argument
+runs the benchmark.
 
-**Seen.** `test_reach_program.py` 22 tests and `test_exact_surd.py` 13 tests
-pass, with `test_exact_compare.py` beside them (48 passed). The four scripts,
-run from `/tmp/study4_run` with the three Word-only modules read out of the
-supplied `.docx` files: `study4_exact_lp_engine.py` prints
-`EXACT_LP_ENGINE_VERIFIED=True` (Nash value 0, probabilities `1/6, 1/2, 1/3`,
-`alpha = 1` on both grids); `study4_rect_patch_chain.py` builds the 27-square
-chain at `L = 5 + sqrt(2)` with `viol=0` and bisects to
-`L <= 6355063/1048576`; `study4_active_cluster_relaxer.py` lowers the
-violation from 3 to 2 and does not clear it; `study4_alpha_homotopy_packing.py`
-stops at `alpha = 113/128`, `87/128` and `119/128`.
+**Declared before the run.** `studies/EXACT_SIMPLEX_STUDY.md` §2 declares seven
+marks S1-S7, the four LP controls, Beale's cycling program, the game and the
+two packing grids. The independent certificate is brute-force vertex
+enumeration over the same constraints, not the simplex.
 
-**Verdict.** The exact simplex is the part worth carrying: the tree holds no
-linear program over `Fraction`. The patch chain adds nothing the tree lacks.
-The homotopy and the relaxer are useful negative controls, and the homotopy's
-stall values are the ones the LP engine's own docstring says it closes.
+**Seen.** `simplex_report()` reads 7 of 7 marks: the four programs at 7, 4, 7
+and 9, each matching the brute-force maximum; the named refusals; Beale's
+cycling program at 1; the game at value 0 with row and column strategies
+`1/6, 1/2, 1/3`; alpha 1 on both packing grids; the tool and its two English
+routes; and no float site. `test_exact_simplex.py` reads 17 tests, all passing.
+The draft declared the three-variable control's optimum as 8; the solver and
+the independent check both gave 9, and §8 records the slip and the correction.
 
-**Recorded.** `studies/EXACT_COMPARE_STUDY.md` §8, its manifest, and the
-`hiding_in_floats` intake record.
+**Reviewed with fresh eyes.** The review found one silent wrong answer: the
+parser accepted adjacent terms, so `max x 2; x <= 3` returned 5. It now refuses
+a term with no `+` or `-` before it. S2 checks five malformed texts and that
+each message names the fault; S7 also checks for an integer division that
+makes a float; and the `maximize the LP ...` opening adds the missing `max`.
+
+**A pre-existing failure was resolved.** The intake retest ran
+`test_elf_program.py`, and it failed at HEAD: the second supplied file's total
+is 180,961 where the test expected 185,797. The supplied `submission.csv`
+changed in `a0d5c059` on 11 December 2026, after the study's first measurement.
+The study, test, README and ledger now record the current total, 180,961; the
+retest records a pass, so `intake check` and `test_intake.py` pass again.
 
 **Not run.** No held check ran: no `corpus --check`, `--refresh`, `--write` or
 `--remeasure`, no cache census, no pinned take, no sign-off gate. Lean is not
 installed here, so no Lean verification is claimed.
 
-*Last altered 15 December 2026 (Phase 298).*
+*Last altered 15 December 2026 (Phase 299).*
 
 ## No round in flight — seven school operations through the `school` frame (15 December 2026, Phase 296) — **moves `reach`**
 

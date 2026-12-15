@@ -4,7 +4,7 @@
 
 **Question.** The intake item `hiding_in_floats/elf` offers 1,000 calculator puzzles and 1,000 programs, and its own report claims 1,000 valid at 196,967 instructions. Its rule checker is not in the supplied tree: every script points at `/home/z/my-project`. What can the machine read here, and can it be asked?
 
-**Verdict.** It gives an exact reader for the item's own program language: a program either reaches every target inside the value limit and its registers, or it is refused with one cause named. The rule was read from the item's own exact verifier (`verify_full` in `study4_elf_puzzles_opt.py`) and then run here on all 1,000 programs: 1,000 valid, 196,967 instructions, matching the item's report figure for figure. A second supplied file is also valid and shorter, at 185,797; the item's report does not name it, and this study records it.
+**Verdict.** It gives an exact reader for the item's own program language: a program either reaches every target inside the value limit and its registers, or it is refused with one cause named. The rule was read from the item's own exact verifier (`verify_full` in `study4_elf_puzzles_opt.py`) and then run here on all 1,000 programs: 1,000 valid, 196,967 instructions, matching the item's report figure for figure. A second supplied file is also valid and shorter, at 180,961; the item's report does not name it, and this study records it.
 
 **Deciding figure.** 1,000 of 1,000 programs valid, 196,967 instructions, 0 refusals of any cause, 5 of 5 marks, 20 tests, and 103 milliseconds to decide the whole file.
 
@@ -15,6 +15,9 @@
 **Code:** [`elf_program.py`](../src/glm_universal/reasoning/elf_program.py)
 **Supplied item:** `source_material/ToDo/hiding_in_floats/elf` (byte as supplied)
 **Created 11 December 2026.**
+**Last altered 15 December 2026** (the supplied `submission.csv` changed in
+`a0d5c059` on 11 December 2026; its total is re-measured at 180,961, not
+185,797, and the study, test and records follow).
 
 ---
 
@@ -128,11 +131,13 @@ The two supplied program files, read by the same reader:
 | file | rows | valid | instructions | refusals | time |
 |---|---|---|---|---|---|
 | `1_submission.csv` (the file the item's report is about) | 1,000 | 1,000 | 196,967 | none | 103 ms |
-| `submission.csv` (a second file, not named by the report) | 1,000 | 1,000 | 185,797 | none | 97 ms |
+| `submission.csv` (a second file, not named by the report) | 1,000 | 1,000 | 180,961 | none | 97 ms |
 
-The second file is 11,170 instructions shorter than the report's. That is a
+The second file is 16,006 instructions shorter than the report's. That is a
 fact about the supplied material, not a repair: both files are byte as supplied
-(D22), and the reader decides both.
+(D22), and the reader decides both. The second file changed in `a0d5c059` on
+11 December 2026, after this study's first measurement, so its total is
+re-measured here at 180,961.
 
 ## 5. Against the GLM
 
@@ -150,7 +155,7 @@ fact about the supplied material, not a repair: both files are byte as supplied
   `instruction_cap`, `unknown_op`, `program_shape`, `seed_count`. A caller can
   count them without reading text.
 * The instruction count is the item's score. The reader states it and does not
-  optimise it: the 185,797 file is the item's own work, not this module's.
+  optimise it: the 180,961 file is the item's own work, not this module's.
 * 20 tests pass in `tests/test_elf_program.py` (5.2 s), including both file
   totals, the three controls, and every refusal by name.
 

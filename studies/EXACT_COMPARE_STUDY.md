@@ -231,10 +231,16 @@ What each one printed:
 | `study4_alpha_homotopy_packing.py` | `alpha` stops at `113/128`, `87/128` and `119/128` on the three grids | does not reach its claim: the homotopy never gets `alpha` to 1 |
 
 The two that work are the parts worth carrying. The exact simplex is a
-capability the tree does not hold: every linear problem the tree solves today
-is a comparison or a bound, not a linear program over `Fraction`. The patch
-chain adds nothing the tree lacks, because `exact_surd` already holds
-`Q(sqrt(2))` and the tree's placement code already builds these grids.
+capability the tree did not hold: every linear problem the tree solved before
+this round was a comparison, a bound or the phase-one feasibility check of
+`info_inequality`, not an optimizing linear program over `Fraction`. It is now
+carried as `reasoning/exact_simplex.py` and `tool simplex`, with its own study
+[`EXACT_SIMPLEX_STUDY.md`](EXACT_SIMPLEX_STUDY.md) (7 of 7 marks: four declared
+programs certified by brute-force vertex enumeration, Beale's cycling program
+at 1, the zero-sum game at value 0, and the coupled packing step at alpha 1 on
+both grids). The patch chain adds nothing the tree lacks, because `exact_surd`
+already holds `Q(sqrt(2))` and the tree's placement code already builds these
+grids.
 
 The two that do not work are still useful. The homotopy's stall at `113/128`
 and `119/128` is the number the LP engine's own docstring says it closes, and
@@ -267,4 +273,4 @@ it at all. Neither is a reading, and the census counts both.
 | `sqloop/` | 117 files: 64 JSON, 36 Python, 5 C++ | named |
 | `square_packing/` | 4 files: 2 markdown, one Word, one HTML | no code |
 
-*Last altered 15 December 2026 (D23: the folder register -- every folder of the supplied item, with what it holds and its verdict; `Process-Based Exact Arithmetic/` and `model_sketch/` are taken in §8, the four `study4_*` packing scripts measured there).*
+*Last altered 15 December 2026 (Phase 299: the exact simplex measured in §8 is carried as `reasoning/exact_simplex.py` and `tool simplex`, with its own study `EXACT_SIMPLEX_STUDY.md`; D23: the folder register -- every folder of the supplied item, with what it holds and its verdict; `Process-Based Exact Arithmetic/` and `model_sketch/` are taken in §8, the four `study4_*` packing scripts measured there).*

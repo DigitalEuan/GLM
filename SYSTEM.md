@@ -86,7 +86,8 @@ supplied programs on the tree's own integer interpreter and decides it — every
 target reached, inside the value limit, every division exact, inside the 48
 registers the puzzle names — and the instruction total it counts is 196,967,
 which is the item's own figure. The second supplied file is valid too, at
-185,797 instructions. `tool squares` reads the supplied square table exactly:
+180,961 instructions, re-measured after the supplied file changed in
+`a0d5c059`. `tool squares` reads the supplied square table exactly:
 the 1,000 rows and the 500,500-row submission, `L` kept as its 39-place decimal
 and never as a float; 445 angle-0 rows verified in `Fraction` arithmetic with 0
 overlaps and 65,832,167 pairs decided; 555 rows refused as rotated, because a
@@ -1858,7 +1859,7 @@ units reach `PROJECT_DIRECTIVES.md` (120 before Phase 78; see
 [`studies/ITERATION_COST_STUDY.md`](studies/ITERATION_COST_STUDY.md) §5g).
 
 The seven instruments in the ledger beside the
-<!--figure:test-files-->342 test files<!--/figure--> are `lean-build`,
+<!--figure:test-files-->343 test files<!--/figure--> are `lean-build`,
 `lean-sorry-free`, `capabilities`, `benchmarks`, `evaluation`, `replay` and
 `figures`. `replay` (Phase 174) is the evaluation's replay gate of Phase 171,
 column 3 run for every case expected answered, so the close runs it when what

@@ -7,7 +7,7 @@
 
 **Verdict.** Everything is exact `int` / `fractions.Fraction` / `F_2`; nothing here imports `random`.
 
-**Deciding figure.** <!--figure:reasoning-modules-->314<!--/figure--> modules, one frozen data file, and a runnable audit.
+**Deciding figure.**<!--figure:reasoning-modules-->315<!--/figure--> modules, one frozen data file, and a runnable audit.
 
 **Recomputed by.** `glm_universal.reasoning.reasoning_report`
 
@@ -39,6 +39,8 @@
 
 *Last altered 31 October 2026 (repository check: run commands rewritten to start from the repository root, `PYTHONPATH=src` and `src/GLM.py`; the module count, which had stood at 184 since an earlier round, brought to the tree's 239.)*
 
+*Last altered 15 December 2026 (Phase 299): `exact_simplex.py` added and counted here -- the exact rational two-phase simplex with Bland's rule, on the answering path as `tool simplex`, with the bar of `studies/EXACT_SIMPLEX_STUDY.md` §2 declared before its measurement. The count is 315.*
+
 *Last altered 15 December 2026 (Phase 297): `exact_surd.py` added and counted here -- exact canonical equality of written algebraic surds, reached through `exact_compare` as `tool compare` -- and the count is 314.*
 
 *Last altered 15 December 2026 (Phase 294): `derivation_certificates.py` added and counted here -- the register binding the squared-distance law and the layer-escalation instrument to their Lean certificate files and theorems under `RequestProject/GLM/Derivation/` -- and `dynamics_templates.py` added and counted here -- the reusable exact dynamics templates that `dynamics_read.py` now reads through -- and the count is 313.*
@@ -52,7 +54,7 @@
 **Parent:** [`../README.md`](../README.md) · **Repository root:**
 [`../../README.md`](../../../README.md)
 
-**Status: implemented (GLM-3+ Step 3, extended since).** **314 modules**, one
+**Status: implemented (GLM-3+ Step 3, extended since).** **315 modules**, one
 frozen data file,
 and a runnable audit. Everything is exact `int` / `fractions.Fraction` /
 `F_2`; nothing here imports `random`; nothing here imports a third-party
@@ -149,6 +151,7 @@ Sections 1–4 below describe these in detail.
 | `exact_bound.py` | a named real to k bits, with the bound: `tool bound <real> to <k> bits` asks the value's own process for a rational within `2**-k`, states that bound and the interval it names, answers a value held exactly with a bound of zero, and refuses a depth past the declared cap of 4096 bits | `tool bound` |
 | `exact_compare.py` | an order question answered exactly: `tool compare <a>, <b>` decides which of two written reals is below the other by exact rational arithmetic, reports the precision at which they separated with both rationals and the slack as its certificate (no budget at all where both sides are rationals known exactly, the study's §6a repair), refuses by name when the declared budget of 96 bits runs out first, and reports the 53-bit rounded answer beside it as the item's control — computed as exact rational rounding, so no float sits on the path | `tool compare` |
 | `exact_surd.py` | canonical multi-radical equality for written surds: sums of rational multiples of square roots of distinct square-free integers, prime-conjugate division and rational-square denesting, with equality by Besicovitch linear independence; `exact_compare.compare_notation` tries it whenever a side contains `sqrt` and `tool compare` reports the canonical forms at 0 bits, while `pi` and non-denestable nested roots keep the process comparison's `undecided` | `tool compare` |
+| `exact_simplex.py` | an exact rational two-phase simplex with Bland's rule: maximize a linear objective over `Fraction`s with `<=`, `>=` and `=` constraints, refuse an infeasible or unbounded program by name, and read a written program or payoff matrix; also the exact value and mixed strategies of a zero-sum game and the coupled packing grow step of the supplied engine, all with no float on the path | `tool simplex` |
 | `sextet_atlas.py` | the Golay code's sextet atlas, computed from the code's own octads: `tool sextet` gives the census (759 octads, 10,626 tetrads each in five octads, 1,771 classes of six, the octad profile 15 / 384 / 360 on every class, Lemma EIO on 10,626 of 10,626, 77 orbits of 23), `tool sextet 1,2,3,4` gives one tetrad's class (its six tetrads, its five octads, its profile) and `tool sextet orbits` gives the 77 orbits; the derivation moved here from `tests/test_sextet_atlas.py`, which now asserts against it | `tool sextet` |
 | `physical_compiler.py` | the cent compiler on the answering path: `tool compile <formula>` runs the supplied compiler and reads out its answer — the atomic steps in order, the implementations enumerated with the delta-sigma count, the cheapest with its components and cost, the five fidelity layers, the SPICE netlist (template, match status, line and element counts) and the certificate's status with its named gaps — with the compiler's own boundary (a declared proposal, not a fabricated device) carried in every answer, and a guard that refuses a symbol which is not one of the GLM's 149 quantities, because the compiler would take it as one; `compile_report` recomputes the study's seven marks | `tool compile` |
 | `substrate_inspection.py` | the GLM looking at its own substrate, ported from `glm_vision_experiments_v14`: `tool inspect <row> [in <register>]` reads one register row as the item's three faculties do — the carrier's shape and kind index, the codec's decode verdict and its own reason, support and peak coordinate, the exact squared length in the plain and the Griess form, the three nearest rows by the shipped metric, and the operations that reach it — and `tool inspect number|day|mask|compound ...` looks at a constructed meaning the same three ways (with the mask's Golay delta-sigma reachability); `inspection_report` recomputes the study's five marks over all 149 lexicon rows | `tool inspect` |

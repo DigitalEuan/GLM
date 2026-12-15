@@ -17,7 +17,9 @@ file_refs:
   code:
   - reasoning/exact_compare.py
   - reasoning/exact_real.py
+  - reasoning/exact_simplex.py
   - reasoning/exact_surd.py
+  - reasoning/info_inequality.py
   - runtime/toolbox.py
   lean: []
   lean_held: []
@@ -61,7 +63,8 @@ question: 'The intake item `hiding_in_floats` carries seven supplied packages on
   is the precision it took, and an honest refusal where no answer is reached. Nothing of it was in the
   package. What does it give the machine, and can the machine be asked?'
 recomputed_by: '`glm_universal.reasoning.exact_compare.compare_report`'
-related: []
+related:
+- EXACT_SIMPLEX_STUDY
 reversibility:
   class: unknown
 schema: glm-study-manifest/v1

@@ -2,6 +2,9 @@
 
 Created 11 December 2026.  The marks are those of
 ``studies/ELF_PROGRAM_STUDY.md`` §2, declared before the module was written.
+
+Last altered 15 December 2026: the supplied ``submission.csv`` changed in
+``a0d5c059``, so its total is re-measured at 180,961, not 185,797.
 """
 
 from __future__ import annotations
@@ -102,8 +105,10 @@ class TestTheSuppliedPrograms:
         assert figures["total_instructions"] == 196_967
 
     def test_the_second_file_is_shorter_and_the_report_does_not_name_it(self):
+        #  The supplied file changed in a0d5c059 on 11 December 2026, after
+        #  the study's first measurement; 180,961 is the current file's total.
         figures = ep.elf_report()["files"][ep.SECOND_FILE]
-        assert figures["total_instructions"] == 185_797
+        assert figures["total_instructions"] == 180_961
         assert figures["total_instructions"] < 196_967
 
     def test_the_longest_program_is_inside_the_cap(self):

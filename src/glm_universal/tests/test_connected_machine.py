@@ -4,6 +4,10 @@
 of formula wheels (:mod:`glm_universal.engineering.union`), held to the marks
 ``studies/CONNECTED_MACHINE_STUDY.md`` declared before any of them existed.
 
+*Last altered 15 December 2026 (Phase 299): the tool module set gains
+``exact_simplex``, the exact rational two-phase simplex, on the answering path
+as ``tool simplex``.*
+
 *Last altered 15 December 2026 (Phase 293): the tool module set gains
 ``layer_escalation``, the layer-escalation instrument, on the answering path as
 ``tool layer escalation``.*
@@ -241,8 +245,9 @@ class TestTheToolbox(unittest.TestCase):
                                    "bit_cost",
                                    # 15 December 2026 (Phase 293): `tool layer
                                    # escalation`, the layer-escalation
-                                   # instrument.
-                                   "layer_escalation"})
+                                   # instrument; and Phase 299: `tool simplex`,
+                                   # the exact rational two-phase simplex.
+                                   "layer_escalation", "exact_simplex"})
 
     def test_every_tool_names_a_lean_file_and_a_study_that_exist(self):
         # 31 October 2026: a file lost in the October 2026 reorganisation

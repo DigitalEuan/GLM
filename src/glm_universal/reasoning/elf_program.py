@@ -33,10 +33,13 @@ are integers, so a step is exact or refused by name.  No float is built here.
 The item's report claims 1,000 valid programs at 196,967 instructions.  That
 total belongs to ``1_submission.csv`` (and its Kaggle-ready copy,
 ``submission_ID_header.csv``).  ``submission.csv`` is a second supplied file
-that is also valid and shorter, at 185,797 instructions; the report does not
-name it, and :func:`score_submission` records both.
+that is also valid and shorter, at 180,961 instructions; the report does not
+name it, and :func:`score_submission` records both.  The second file changed in
+commit ``a0d5c059`` on 11 December 2026, after the study's first measurement,
+so its total is re-measured here.
 
-Last altered 11 December 2026.
+Last altered 15 December 2026 (the supplied ``submission.csv`` changed in
+``a0d5c059``; its total is re-measured at 180,961).
 """
 
 from __future__ import annotations
@@ -78,7 +81,7 @@ ELF_DIR = SOURCE_TODO_DIR / "hiding_in_floats" / "elf"
 DECLARED_FILE = "1_submission.csv"
 
 #: A second supplied program file, valid and shorter, that the report does not
-#: name: 1,000 valid programs, 185,797 instructions.
+#: name: 1,000 valid programs, 180,961 instructions.
 SECOND_FILE = "submission.csv"
 
 #: The instruction ceiling this module enforces.  Declared, and anchored in the

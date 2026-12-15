@@ -11,6 +11,10 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
+*Last altered 15 December 2026 (the elf re-measurement: the supplied `submission.csv` changed in `a0d5c059` on 11 December 2026, after `ELF_PROGRAM_STUDY.md` first measured it; its current total is 180,961, not 185,797, and the study, test, README and ledger now record that. The intake retest records a pass, so `intake check` and `test_intake.py` pass again).*
+
+*Last altered 15 December 2026 (Phase 299: the exact rational two-phase simplex of the supplied `study4_exact_lp_engine.py` is carried as `reasoning/exact_simplex.py` and `tool simplex`, with the benchmark declared in `EXACT_SIMPLEX_STUDY.md` §2 before the run and all seven marks met in §4 -- four declared programs at 7, 4, 7 and 9 certified by brute-force vertex enumeration, the named refusals, Beale's cycling program at 1, the zero-sum game at value 0 with strategies 1/6, 1/2 and 1/3, the coupled packing step at alpha 1 on both grids, the tool and its two English routes, and no float on the path; 17 tests pass, and the draft's one wrong control value is recorded in §8. The review tightened the parser so adjacent terms are refused, S2 checks five malformed messages, and S7 checks for an integer division that makes a float).*
+
 *Last altered 15 December 2026 (Phase 298: the widened reach search and the exact surd equality are reviewed and committed; the review found and fixed two false refusals in the wide search -- a state that holds only `1` writes `2` in its first step, and `5/5 = 1` is one exact step -- and the surd parser now binds a power tighter than a leading minus, with `test_reach_program.py` at 22 tests and `test_exact_surd.py` at 13; the four `study4_*` packing scripts of `hiding_in_floats` are measured in `EXACT_COMPARE_STUDY.md` §8, where the exact simplex and the patch chain work and the relaxer and the homotopy do not reach their claims).*
 
 *Last altered 15 December 2026 (Phase 297: the elf reach search widens to a goal-directed search, pricing 196560 in 6 steps and 196883 in 8 (7 of 7 landmarks, R1-R8 hold, `test_reach_program.py` 20 tests); the supplied `Process-Based Exact Arithmetic` folder is measured in `EXACT_COMPARE_STUDY.md` §8 and its canonical multi-radical equality is carried as `reasoning/exact_surd.py` (`test_exact_surd.py` 11 tests); follow-up 2 finished the seven open school operation cases with 25 answered as supplied, 26 as read, 0 wrong, 12 of 12 marks).*
@@ -523,7 +527,7 @@ to end and repaired. What that left:
   `src/glm_universal/tests/README.md`, with no row marked lost; with the
   provisional wheels' three test files and the migration script's test, the suite had
   255 files at the repository check, and Phase 186 added five:
-  <!--figure:test-files-->342 test files<!--/figure-->.
+  <!--figure:test-files-->343 test files<!--/figure-->.
 * **The owner-run checks.** `scripts/rebuild_lean.sh` (the Lean build and
   axiom audit) and `scripts/check_repository.sh` (tests under pytest,
   evaluation, corpus check, Lean tree check), each writing its log to
@@ -1040,7 +1044,8 @@ that need deeper investigation and fixing/testing.
     both are on the answering path. `tool elf` runs each of the 1,000 supplied
     programs on the tree's own integer interpreter: 1,000 of 1,000 reach every
     target at 196,967 instructions, which is the item's own figure, and the
-    second supplied file is valid at 185,797
+    second supplied file is valid at 180,961, re-measured after the supplied
+    file changed in `a0d5c059`
     ([`ELF_PROGRAM_STUDY.md`](studies/ELF_PROGRAM_STUDY.md) §4). `tool squares`
     reads the table exactly: 445 angle-0 rows verified in `Fraction` arithmetic
     with 0 overlaps, 555 refused as rotated, 555 beating the grid, and the
@@ -1054,7 +1059,11 @@ that need deeper investigation and fixing/testing.
     [`EXACT_COMPARE_STUDY.md`](studies/EXACT_COMPARE_STUDY.md) §8 (the exact
     simplex and the patch chain work; the relaxer and the homotopy do not reach
     their claims), and the `Process-Based Exact Arithmetic` folder is measured
-    there too.
+    there too. The exact simplex is now carried as `tool simplex`, with its own
+    study [`EXACT_SIMPLEX_STUDY.md`](studies/EXACT_SIMPLEX_STUDY.md): 7 of 7
+    marks, four declared programs at 7, 4, 7 and 9 certified by brute-force
+    vertex enumeration, Beale's cycling program at 1, the zero-sum game at
+    value 0, and the coupled packing step at alpha 1 on both grids.
 
     The owner then said the item's value is its method, not its score table. The
     method is taken in [`ELF_METHOD_STUDY.md`](studies/ELF_METHOD_STUDY.md): a

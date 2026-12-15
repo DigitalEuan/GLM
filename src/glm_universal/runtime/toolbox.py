@@ -21,6 +21,11 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 15 December 2026 (Phase 299: `tool simplex`, the exact rational
+ two-phase simplex with Bland's rule, from the supplied
+ `study4_exact_lp_engine.py`; it answers a written linear program and a
+ zero-sum game exactly, or refuses by name, and its benchmark is
+ `studies/EXACT_SIMPLEX_STUDY.md`).
 Last altered 15 December 2026 (Phase 297: `tool reach` and the planner's
  reach frame use the widened goal-directed search (R6-R8, seven of seven
  landmarks priced), and `tool compare` reports an exact surd equality's
@@ -607,6 +612,72 @@ def _compare(arg: str) -> ToolResult:
         f"{answer['rounded']}.",
         {"left": left, "right": right, "order": answer["order"],
          "decided_at": answer["decided_at"], "rounded": answer["rounded"]})
+
+
+def _simplex(arg: str) -> ToolResult:
+    """An exact rational linear program or zero-sum game, or a named refusal.
+
+    ``tool simplex max <objective>; <constraints>`` maximizes the written
+    objective over non-negative variables in exact ``Fraction`` arithmetic;
+    ``tool simplex game <rows>`` returns the exact value and both optimal
+    mixed strategies of a zero-sum game.  With no argument it runs the seven
+    declared marks of ``studies/EXACT_SIMPLEX_STUDY.md`` §2.
+    """
+    from ..reasoning import exact_simplex as xs
+    text = arg.strip()
+    if not text:
+        report = xs.simplex_report()
+        marks = "; ".join(
+            f"{m['mark']} {'holds' if m['holds'] else 'FAILS'}"
+            for m in report["marks"])
+        return ToolResult(
+            bool(report["holds"]),
+            f"exact simplex: {report['held']} of {report['of']} marks hold "
+            f"({marks}); Beale's cycling program stops at "
+            f"{report['beale']}; the zero-sum game has value "
+            f"{report['game']['value']} with row strategy "
+            f"({', '.join(report['game']['row'])}) and column strategy "
+            f"({', '.join(report['game']['column'])}); the coupled packing "
+            f"step reaches alpha {report['packing']['n=5']} and "
+            f"{report['packing']['n=10']} on the n=5 and n=10 grids.",
+            {"held": report["held"], "of": report["of"],
+             "marks": [(m["mark"], m["holds"]) for m in report["marks"]]})
+    if text.lower().startswith("game"):
+        rest = text[4:].strip()
+        if not rest:
+            return ToolResult(
+                False, "refused: give a payoff matrix as rows separated by ';' "
+                "and entries by ',', as 'tool simplex game 0,-2,3; 2,0,-1; "
+                "-3,1,0'")
+        try:
+            answer = xs.solve_zero_sum_game(xs.parse_payoff(rest))
+        except ValueError as error:
+            return ToolResult(False, f"refused: {error}")
+        return ToolResult(
+            True,
+            f"simplex game: the value of the zero-sum game is "
+            f"{answer['value']}; the row player's optimal strategy is "
+            f"({', '.join(str(p) for p in answer['row'])}) and the column "
+            f"player's is ({', '.join(str(p) for p in answer['column'])}); "
+            f"every value is exact (Fractions).",
+            {"value": str(answer["value"]),
+             "row": [str(p) for p in answer["row"]],
+             "column": [str(p) for p in answer["column"]]})
+    try:
+        program, solution = xs.solve_linear_program(text)
+    except (ValueError, xs.SimplexRefusal) as error:
+        return ToolResult(False, f"refused: {error}")
+    names = program["variables"]
+    point = ", ".join(f"{name}={value}"
+                      for name, value in zip(names, solution.point))
+    return ToolResult(
+        True,
+        f"simplex: the maximum of the written objective is {solution.value}, "
+        f"at {point}; every value is exact (Fractions), and every variable "
+        f"is non-negative.",
+        {"value": str(solution.value),
+         "point": {name: str(value)
+                   for name, value in zip(names, solution.point)}})
 
 
 def _adversarial(arg: str) -> ToolResult:
@@ -3189,6 +3260,15 @@ TOOLS: Tuple[Tool, ...] = (
          "rounded answer beside it as the control", "derive", (),
          "studies/EXACT_COMPARE_STUDY.md", _compare,
          takes="two written reals, as '1/3 + 2^-60, 1/3'"),
+    Tool("simplex", "reasoning.exact_simplex", "an exact rational linear "
+         "program or zero-sum game: maximize a written linear objective over "
+         "non-negative variables in Fraction arithmetic, with Phase I and "
+         "Bland's rule, and return the optimum or a named refusal; or read a "
+         "payoff matrix and give the exact value and both optimal mixed "
+         "strategies", "derive", (),
+         "studies/EXACT_SIMPLEX_STUDY.md", _simplex,
+         takes="`max <objective>; <constraints>` or `game <payoff rows>`, or "
+               "nothing for the declared benchmark"),
     Tool("compile", "reasoning.physical_compiler", "the cent compiler: one "
          "relation compiled into its atomic steps, the physical implementations "
          "enumerated, the cheapest with its components and cost, the five "
@@ -3505,6 +3585,15 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
     (r"is (.+?) (?:below|less than|smaller than|under) (.+)",
      "tool compare {1}, {2}"),
     (r"compare (.+?) (?:with|and|to) (.+)", "tool compare {1}, {2}"),
+    # 15 December 2026 (Phase 299): the exact rational two-phase simplex.
+    (r"(?:maximize|maximise|max) (?:the )?(?:linear program(?:me)?|lp) "
+     r"max (.+)", "tool simplex max {1}"),
+    (r"(?:maximize|maximise|max) (?:the )?(?:linear program(?:me)?|lp) "
+     r"(.+)", "tool simplex max {1}"),
+    (r"(?:solve|read) (?:the )?(?:linear program(?:me)?|lp) "
+     r"(.+)", "tool simplex {1}"),
+    (r"(?:solve|read) (?:the )?zero[- ]sum game (.+)",
+     "tool simplex game {1}"),
     (r"compile (?:the )?(?:formula |relation )?(.+)", "tool compile {1}"),
     (r"inspect (?:the )?row (\w+) in (?:the )?(\w+) register",
      "tool inspect {1} in {2}"),
