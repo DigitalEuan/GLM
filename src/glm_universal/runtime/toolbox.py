@@ -21,6 +21,11 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 15 December 2026 (Phase 292: `tool bit cost`, the wobble study's
+ I3 instrument -- three declared questions about a 24-bit ordering, with the
+ three check values read exactly; and `tool rgb space` no longer says U4 is
+ untaken: the round's gate re-took it in RGB_STUDY §20, 244 of 245 cases pass,
+ one stopped by the held corpus measurement).
 Last altered 20 October 2026 (Phase 167: `adversarial_dialogue_study` declared in the wiring census; Phase 169: `evidence_model_study`; Phase 170: the engineering surface's ten frames; Phase 171: `evidence_in_use_study`; Phase 172: `resumed_dialogue_study`; Phase 173: `stacked_dialogue_study`; Phase 174: `quoted_measurements_study`). Last altered 21 October 2026 (Phase 175: `tool induce`, the owner's pipeline kit as a reachable tool; `pipeline_kit_study` declared in the wiring census).
 Last altered 31 October 2026 (repository check: the `tool` wiring of Phases
 176-184 restored -- `tool frame`, `tool kappa`, `tool lorentz`, `tool
@@ -2777,9 +2782,10 @@ def _ubp_lexicon(arg: str) -> ToolResult:
 def _rgb_space(arg: str) -> ToolResult:
     """``tool rgb space`` -- the supplied RGB study's space, marks first.
 
-    The marks are the study's (``RGB_STUDY`` §9); U4 is not taken, because
-    the corpus is not re-asked, and the answer says so rather than claiming
-    it.  The take is read from its stored record
+    The marks are the study's (``RGB_STUDY`` §9); U4 is read by the round's
+    evaluation gate, not by this measurement (``RGB_STUDY`` §20: 244 of 245
+    cases pass, one stopped by the held corpus measurement).  The take is
+    read from its stored record
     (``reasoning/_data/rgb_space.json``); ``tools rgb-space --write``
     re-takes it, about a minute.  About 0.1 s.
     """
@@ -2794,8 +2800,8 @@ def _rgb_space(arg: str) -> ToolResult:
     states = report["states"]
     tie = states.get("certified_tie_complete", 0)
     code, control = report["code"], report["control"]
-    text = (f"rgb space: marks {met}/{len(taken)} taken are met, U4 not "
-            f"taken (the corpus is not re-asked); "
+    text = (f"rgb space: marks {met}/{len(taken)} taken are met, U4 read by "
+            f"the evaluation gate, not by this measurement (RGB_STUDY §20); "
             f"{report['addresses']} addresses, identity "
             f"{report['identity_holds']}, {report['values']} values in "
             f"{report['stored_bytes']} bytes, replay "
@@ -2810,6 +2816,45 @@ def _rgb_space(arg: str) -> ToolResult:
         "replay_holds", "queries", "frontier_mismatches")}
     figures["certified tie complete"] = tie
     figures["marks met"] = f"{met}/{len(taken)} taken"
+    return ToolResult(True, text, figures)
+
+
+def _bit_cost(arg: str) -> ToolResult:
+    """``tool bit cost`` -- the wobble study's I3 instrument.
+
+    The three declared questions about an ordering of 24-bit addresses -- mean
+    flips per step, the largest single step, and the Gray ordering's cost --
+    and the three check values of ``WOBBLE_BIT_REVERSIBILITY_STUDY`` §3: the
+    positional mean over ``2**k`` steps is ``2 - 2**(1-k)``, Gray is ``1``, and
+    the random-pair null on 24-bit words is ``12``.  About 20 ms.
+    """
+    from ..reasoning import bit_cost as bc
+    report = bc.bit_cost_report()
+    checks = report["checks"]
+    proto = report["protocol_one"]
+    largest = report["questions"][1]["answer"]
+    text = (f"bit cost: {report['answered']} of {report['asked']} declared "
+            f"questions answered (bar {report['bar']}; without the "
+            f"instrument {report['without']} are); {report['width']}-bit "
+            f"positional mean {checks['positional_mean']} flips per step = "
+            f"{checks['positional_mean_formula']}, largest step {largest} "
+            f"inside the cycle ({int(largest) + 1} on leaving the window); "
+            f"Gray ordering {checks['gray']} flip per step (largest "
+            f"{bc.gray_largest()}); random-pair null "
+            f"{checks['random_pair_null']}; checks hold "
+            f"{report['checks_hold']}; first 10,000 steps: positional "
+            f"{proto['binary_mean']} with largest {proto['binary_largest']}, "
+            f"Gray {proto['gray_mean']} with largest {proto['gray_largest']}")
+    figures = {
+        "width": report["width"],
+        "answered": report["answered"],
+        "bar": report["bar"],
+        "bar_met": report["bar_met"],
+        "positional_mean": checks["positional_mean"],
+        "gray": checks["gray"],
+        "random_pair_null": checks["random_pair_null"],
+        "checks_hold": report["checks_hold"],
+    }
     return ToolResult(True, text, figures)
 
 
@@ -3348,6 +3393,15 @@ TOOLS: Tuple[Tool, ...] = (
          "read against the code's Hamming order", "address", (),
          "studies/RGB_STUDY.md", _rgb_space,
          takes="nothing: the take is on the machine's own codewords"),
+    # 15 December 2026 (Phase 292): `tool bit cost`, the wobble study's I3
+    # instrument -- three declared questions about a 24-bit ordering, with the
+    # three check values read exactly.
+    Tool("bit cost", "reasoning.bit_cost", "the wobble study's bit-cost "
+         "instrument: mean flips per step, the largest single step and the "
+         "Gray ordering's cost on 24-bit addresses, with the three check "
+         "values read exactly", "derive", (),
+         "studies/WOBBLE_BIT_REVERSIBILITY_STUDY.md", _bit_cost,
+         takes="nothing: the ordering is the declared counter or Gray code"),
 )
 
 
@@ -3506,6 +3560,10 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
      "tool ubp lexicon"),
     (r"(?:what is |what's |read |show |give me )?(?:the )?rgb space",
      "tool rgb space"),
+    # 15 December 2026 (Phase 292): the wobble study's bit-cost instrument.
+    (r"(?:what is |what's |read |show |give me )?(?:the )?bit cost"
+     r"(?: of (?:a |the )?(?:24-bit )?(?:positional |binary |gray )?"
+     r"(?:counter|ordering|order))?", "tool bit cost"),
     # 13 December 2026 (Phase 252): the spatial arithmetic item's three claims
     # asked in English.  The pattern names the item, so no declared question of
     # another surface matches it.

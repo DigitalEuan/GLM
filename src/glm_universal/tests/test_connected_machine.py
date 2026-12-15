@@ -4,6 +4,10 @@
 of formula wheels (:mod:`glm_universal.engineering.union`), held to the marks
 ``studies/CONNECTED_MACHINE_STUDY.md`` declared before any of them existed.
 
+*Last altered 15 December 2026 (Phase 292): the tool module set gains
+``bit_cost``, the wobble item's I3 instrument, on the answering path as
+``tool bit cost``.*
+
 *Last altered 13 December 2026 (Phase 252): the tool module set gains
 ``spatial_arithmetic``, the supplied item's encoding, threshold and precedence
 read exactly.*
@@ -227,7 +231,10 @@ class TestTheToolbox(unittest.TestCase):
                                    # spatial arithmetic, the supplied item's
                                    # encoding, threshold and precedence.
                                    "rgb_space", "idle_parts",
-                                   "spatial_arithmetic"})
+                                   "spatial_arithmetic",
+                                   # 15 December 2026 (Phase 292): `tool bit
+                                   # cost`, the wobble study's I3 instrument.
+                                   "bit_cost"})
 
     def test_every_tool_names_a_lean_file_and_a_study_that_exist(self):
         # 31 October 2026: a file lost in the October 2026 reorganisation

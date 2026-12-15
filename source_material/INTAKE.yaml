@@ -5567,6 +5567,17 @@ items:
   lean:
   - WobbleBits.lean
   lean_check: '9 December 2026: OK'
+  glm_use:
+    command: .venv/bin/python src/GLM.py -q "what is the bit cost of the 24-bit binary counter"
+    date: 15 December 2026
+    shows: 3 of 3 declared questions answered (bar 2); positional mean 16777215/8388608 flips per
+      step = 2 - 2^(1-24); Gray 1 flip per step; random-pair null 12; checks hold True
+    status: pass
+    output: 'ANSWER  bit cost: 3 of 3 declared questions answered (bar 2; without the instrument 0
+      are); 24-bit positional mean 16777215/8388608 flips per step = 2 - 2^(1-24), largest step 24
+      inside the cycle (25 on leaving the window); Gray ordering 1 flip per step (largest 1); random-pair
+      null 12; checks hold True; first 10,000 steps: positional 3999/2000 with largest 14, Gray 1
+      with largest 1 [read as `tool'
   evidence:
   - 'measured 9 December 2026, first attempt: in a scratch copy outside the tree, with numpy 2.5.5
     installed there, `bit_reversibility_study.py` imports numpy and then fails at line 23, `os.makedirs("/home/z/my-project/research/bit_study_results")`,
@@ -5615,10 +5626,13 @@ items:
     bound and the integer residue are new. `lean_check` passes: 432 files (181 module files), 9776
     declarations. This is the static check only -- no Lean toolchain here, so no proof is typechecked
     and no file is Lean verified until the owner''s `scripts/rebuild_lean.sh` writes its build record.'
-  last_action: '9 December 2026: tests run again: 2 of 2 passed'
-  next_step: 'I3''s instrument `glm_universal.reasoning.bit_cost`: the mean flips per step, the largest
-    step and the Gray cost of a 24-bit ordering, against the bars the study fixed; then the owner''s
-    `scripts/rebuild_lean.sh` for I2'
+  last_action: '15 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "what is the bit cost
+    of the 24-bit binary counter" -- 3 of 3 declared questions answered (bar 2); positional mean 16777215/8388608
+    flips per step = 2 - 2^(1-24); Gray 1 flip per step; random-pair null 12; checks hold True'
+  next_step: 'I3 is taken (15 December 2026, WOBBLE_BIT_REVERSIBILITY_STUDY §9): `reasoning/bit_cost`
+    and `tool bit cost` answer 3 of 3 declared questions with the three check values exact (`2 - 2^(1-24)`
+    = 16777215/8388608, Gray 1, random-pair null 12), and I1 is met. Next: I2, the owner''s `scripts/rebuild_lean.sh`
+    for the written Lean claims; then I4.'
 - id: hiding_in_floats
   path: ToDo/hiding_in_floats
   kind: full study
@@ -7601,29 +7615,14 @@ items:
       16777216 addresses, identity True, 4096 values in 12288 bytes, replay True; 64 frontier queries,
       0 mismatches, 64 of 64 certified tie-complete; RGB-nearest sets all at Hamming 8 on 3372 of
       4096, the control 281 of 4096 [read as `tool rgb space`]'
-  last_action: '13 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "what is the rgb space"
-    -- the question reaches the RGB space through the toolbox: 3/3 taken marks met (U4 not taken),
-    64 of 64 frontiers certified tie-complete, RGB-nearest at Hamming 8 on 3372 of 4096 against the
-    control 281 of 4096'
-  next_step: 'the item''s own tested stage (U4) is the open one: the address answer changed shape
-    again (12 December 2026, RGB_STUDY §16), so the pinned answer set must be re-taken against it,
-    and the owner''s note that a file named submission.csv may belong to the elf study means the squares
-    CSV must be named by its folder (source_material/ToDo/squares_in_squares/workspace/submission/submission.csv).
-    Earlier: the spatially oriented read and the tie census are taken (12 December 2026, RGB_STUDY
-    §14): every word is read as a place, a bearing and a tie, and the ends of the lists are no_tie
-    6,168, shared_point 10,703, shell 927 and cross_over 1,579 over 19,377 words. The owner notes
-    that real images and audio can be fetched and that the submission CSV is in the tree (source_material/ToDo/squares_in_squares/workspace/submission/submission.csv),
-    so the item''s own tested stage is no longer blocked by data it does not ship. Earlier: the item''s
-    own tests still wait on data it does not ship (Pillow, one real image, the PCM16 excerpt, puzzles.csv);
-    the certificate now rides on the corpus address answer (12 December 2026, `address of seven` says
-    all 9655 addresses were measured, the state exhaustive on this book), so the next use is R1 over
-    the whole address table (97 words were sampled), then R2, a stored take''s byte cost -- both on
-    tree data, no item data needed. The certificate now rides on every address reading (12 December
-    2026, RGB_STUDY §12): a bound on the eight widest coordinates measures 464 of 9654 addresses for
-    `address of seven` and 5 of 142 carriers for the nearest list. All 19,375 words are now certified
-    against the full scan (RGB_STUDY §13): 0 disagreements at cell widths 4, 2 and 1; width 1 wins
-    3,477 words back to tie-complete and measures 4.6% fewer addresses; next is R2, a stored take''s
-    byte cost'
+  last_action: '15 December 2026: U4 re-taken on the current tree with `python3 -m glm_universal.evaluation
+    --jobs 4`: 244 of 245 CLI cases pass (193 correct, 51 refused as expected, 0 errored); the one
+    failure is `report-query-escalation`, stopped by the held corpus measurement (RGB_STUDY §20)'
+  next_step: 'U4 is re-taken on the current tree (15 December 2026, RGB_STUDY §20): 244 of 245 CLI
+    cases pass; the one failure is `report-query-escalation`, whose stored measurement is stale and
+    whose re-take `tools queryesc --write` was not run because the corpus checks are held. Next: R2
+    (a stored take''s byte cost) and the item''s own data stage, and U4 cannot read clean until the
+    owner releases the corpus check that refreshes the stored measurement.'
 - id: ARC_AGI
   path: ToDo/ARC_AGI
   kind: code

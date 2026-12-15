@@ -1205,7 +1205,7 @@ strictly — `substrate`, `data_objects`, `reasoning`, `semantics`, `recipe`,
 opt-in package, the `sandbox` holding what is not yet relied on, `signoff` and
 `corpus` holding the repository's own instruments, and `integrity.py` holding
 every SHA-256 use one level above the core. The reasoning kernel alone is
-<!--figure:reasoning-modules-->309<!--/figure--> modules.
+<!--figure:reasoning-modules-->310<!--/figure--> modules.
 
 ### 17.2 The carrier
 

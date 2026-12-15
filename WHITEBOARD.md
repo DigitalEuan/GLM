@@ -1,5 +1,66 @@
 # Whiteboard — the round in progress
 
+## No round in flight — wobble I3 and rgb_study U4 taken, WORK.yaml aligned (15 December 2026, Phase 292) — **a cleanup round**
+
+**The line.** Follow `BUILD_ORDER.md` §"Next development tasks, in order":
+take the open `wobble` and `rgb_study` items, then align `WORK.yaml` with the
+active `BUILD_ORDER.md` line.
+
+**What was built.** `reasoning/bit_cost.py` is the wobble item's I3
+instrument. It answers the three declared questions about a 24-bit ordering in
+exact integers and fractions (D7) and reuses `reasoning/reversible.py` for the
+bit vector, Gray code and Hamming step (D21): mean flips per step of the
+positional binary ordering, its largest single step, and the Gray ordering's
+cost. `tool bit cost` and the English opening `what is the bit cost of the
+24-bit binary counter` put it on the answering path. `tests/test_bit_cost.py`
+holds the gate declared before measurement: the three questions answered, the
+three check values exact (`2 - 2^(1-k)` = `16777215/8388608` at k = 24, Gray
+`1`, random-pair null `12`), the closed forms equal an enumerated cycle for
+widths 1 to 8, Protocol I reproduces the item's 3999/2000, 14 and 1, and the
+tool answers and is reached by the opening. `RGB_STUDY.md` §20 records U4
+re-taken on the current tree; the intake records for `wobble` and `rgb_study`
+carry new `next_step` texts, and `intake use wobble` records the GLM pass.
+`WORK.yaml`'s `machine-reading` row now leads with the active `BUILD_ORDER.md`
+line (ordered tasks 1-6 done; next is item #4's remaining build steps) and its
+`last_altered` reads 15 December 2026.
+
+**Seen.** `test_bit_cost.py`: **12 passed**. `test_connected_machine.py`,
+`test_exactness.py` and `test_idle_parts.py` with it: **87 passed, 1 skipped,
+118 subtests passed**. `test_study_manifest.py`, `test_intake.py`,
+`test_rgb_space.py` and `test_bit_cost.py`: **148 passed, 18 subtests passed**;
+`test_figures.py`: **28 passed, 2 skipped, 2803 subtests passed**. The
+`GLM.py -q "what is the bit cost of the 24-bit binary counter"` and
+`what is the rgb space` queries answer through the toolbox; the wobble
+instrument reads 3 of 3 declared questions, checks hold True, positional mean
+`16777215/8388608`, Gray 1, random-pair null 12, first 10,000 steps positional
+`3999/2000` with largest 14 and Gray 1 with largest 1. The wobble manifest's
+marks now read I1 and I3 met (I2 waits on the owner's Lean build). The U4
+re-take with `python3 -m glm_universal.evaluation --jobs 4` ran in 807.8 s:
+**244 of 245 CLI cases pass** (193 answered correctly, 51 refused as expected,
+0 unexpected refusals, 0 errored), one failure `report-query-escalation`
+scored wrong because the stored measurement is stale (the corpus checks are
+held), so U4 is **not met** (RGB_STUDY §20); the four load timeouts of §18 did
+not recur. `study_manifest --check`: 249 of 249 current; `intake check`: 66
+records, **0 error(s), 25 note(s): OK**; `tools brief --check`: the register
+holds 16 rows, 5 waiting on the owner, 249 manifests; `tools brief` prints
+never run through the GLM **8 (pinned 8)** and ledger `table 1, addressed 3,
+DERIVED 8` (8/12, 66.66%). `tools dates` reads sound (2036 stamps in 964 of
+2051 files). `derived` stays 8 of 12 and reach does not move, so by the metric
+this is a **cleanup round**. No held check ran: `corpus
+--check/--refresh/--write/--remeasure`, the cache census, the pinned takes
+(`tools friction-four`, `tools contact-basin`) and the sign-off gates were not
+run; generated document blocks were not refreshed because `corpus --refresh`
+is held, while `FIGURES.md` and the stale `test-files`, `test-file-count` and
+`reasoning-modules` inline markers were refreshed.
+
+**Next.** Take the first open `BUILD_ORDER.md` item -- item #4's remaining
+build steps: move the `runtime/derivation_*` programs into the typed graph and
+verifier, the layer-escalation instrument, the Lean-checked derivation
+certificates, and reusable exact dynamics templates. `ubp_system_kb` stays
+left out until the owner says so.
+
+---
+
 ## No round in flight — intake errors cleared and the brief reach line reads the probe (15 December 2026, Phase 291) — **a cleanup round**
 
 **The line.** Clear the intake errors listed in `BUILD_ORDER.md`'s ordered

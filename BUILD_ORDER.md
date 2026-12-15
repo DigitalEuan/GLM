@@ -6,7 +6,15 @@ Read [`AIM.md`](AIM.md) first (the why); this is the what-and-where. Each item n
 Items are ordered by **leverage on the aim**, not by size: a cheap derivation that composes
 existing facts outranks a large new register. Companion to directive D24.*
 
-**Created 14 December 2026. Last altered 15 December 2026** (the intake errors
+**Created 14 December 2026. Last altered 15 December 2026** (Phase 292:
+ordered tasks 4 and 6 are done -- the open `wobble` item's I3 instrument is
+`reasoning/bit_cost` with `tool bit cost` (3 of 3 declared questions answered,
+the three check values exact; I1 and I3 met, I2 waits on the owner's Lean
+build); `rgb_study`'s U4 is re-taken on the current tree at 244 of 245 CLI
+cases passing (807.8 s), one pinned case stopped by the held corpus
+measurement, so U4 is not met (RGB_STUDY §20); and `WORK.yaml`'s
+machine-reading row now leads with the active `BUILD_ORDER.md` line.
+Before that, the intake errors
 are cleared: `ToDo/glm_patch` has an intake record at `received`; the drifted
 `SEMANTIC_PLAN_STUDY` manifest's `deciding_figure` is aligned with its document
 and the two other drifted manifests are synced; and `brief`'s AIM reach line
@@ -269,6 +277,19 @@ derives. Extend the exact-arithmetic `dynamics` cases into reusable templates.
 
 **Gate.** Each new derivation class passes its own pre-registered benchmark (≥90% exact,
 0 confident-wrong); each Lean-backed derive builds clean, 0 `sorry`.
+
+**Where it stands (15 December 2026, Phase 292).** The open `wobble` and
+`rgb_study` items are taken, and `WORK.yaml` is aligned with the active line.
+`reasoning/bit_cost` is the wobble item's I3 instrument: with `tool bit cost`
+it answers 3 of 3 declared questions exactly (positional mean
+`2 - 2^(1-k)` = `16777215/8388608` at k = 24, Gray 1, random-pair null 12) and
+holds the three check values, so I1 and I3 are met and I2 waits on the owner's
+`scripts/rebuild_lean.sh`. `rgb_study`'s U4 is re-taken with
+`python3 -m glm_universal.evaluation --jobs 4`: 244 of 245 CLI cases pass
+(807.8 s; 193 correct, 51 refused as expected, 0 errored), one failure
+`report-query-escalation` stopped by the held corpus measurement, so U4 is not
+met (RGB_STUDY §20). `derived` stays 8 of 12 and reach does not move, so the
+round is a **cleanup round**. No held check ran.
 
 **Where it stands (15 December 2026, Phase 291).** The intake errors are
 cleared.  `intake adopt glm_patch --kind plan --offers ...` gives the folder
@@ -677,7 +698,18 @@ classify-a-claim report is queryable.
    (24 kept), and the question path reads 26 correct, 0 wrong and 1 refused of
    27 with all 27 kept; the new question is answered by the frames surface
    through the rate-posterior law.
-4. **Take the open `wobble` and `rgb_study` items.**
+4. **Take the open `wobble` and `rgb_study` items.** **Done, Phase 292:** the
+   `wobble` item's I3 instrument is `reasoning/bit_cost` with `tool bit cost`:
+   it answers 3 of 3 declared questions exactly -- the positional mean over
+   `2^k` steps is `2 - 2^(1-k)` (`16777215/8388608` at k = 24), the Gray
+   ordering is `1` flip per step, and the random-pair null is `12` on 24-bit
+   words -- and the first 10,000 steps recompute the item's 3999/2000, 14 and
+   1; I1 and I3 are met, I2 waits on the owner's `scripts/rebuild_lean.sh`,
+   and `intake use wobble` records the pass. `rgb_study`'s U4 was re-taken with
+   `python3 -m glm_universal.evaluation --jobs 4`: 244 of 245 CLI cases pass
+   (193 answered correctly, 51 refused as expected, 0 errored) in 807.8 s;
+   the one failure is `report-query-escalation`, stopped by the held corpus
+   measurement, so U4 is not met (RGB_STUDY §20).
 5. **Clear the intake errors:** `ToDo/glm_patch` has no intake record; the
    `GLM_IMPROVEMENT_ROADMAP` manifest's `deciding_figure` disagrees with
    `SEMANTIC_PLAN_STUDY`; the brief reach line at
@@ -689,7 +721,15 @@ classify-a-claim report is queryable.
    brief reach line reads `len(reasoning.blockers.PROBE)`, printing `of 27`.
    `intake check` reads 0 error(s), 25 note(s): OK, and `study_manifest
    --check` reads current.
-6. **Align `WORK.yaml` with the active `BUILD_ORDER.md` line.**
+6. **Align `WORK.yaml` with the active `BUILD_ORDER.md` line.** **Done,
+   Phase 292:** the `machine-reading` row's `next` now leads with the active
+   `BUILD_ORDER.md` line -- ordered tasks 1-6 are done and the next open item
+   is #4's remaining build steps (the `runtime/derivation_*` programs moved
+   into the typed graph and verifier, the layer-escalation instrument, the
+   Lean-checked derivation certificates and reusable exact dynamics
+   templates) -- with the row's earlier history kept after `Earlier:`, and
+   `last_altered` reads 15 December 2026; `tools brief --check` passes
+   (16 rows, 5 waiting, 249 manifests).
 
 **Left out for the time being:** `ubp_system_kb` is not a task in this list
 until the owner says so.

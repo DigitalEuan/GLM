@@ -13,6 +13,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 15 December 2026 (Phase 292): the row for `test_bit_cost.py` counts 12 tests -- the wobble item's I3 instrument (`reasoning/bit_cost`), its three declared questions and three check values (positional mean `2 - 2^(1-k)`, Gray `1`, random-pair null `12`), the item's Protocol I figures, and `tool bit cost` with its English opening.*
+
 *Last altered 15 December 2026 (Phase 290): the row for `test_blockers.py` still counts 14 tests -- the probe is twenty-seven questions, the rate-posterior question and its declared paraphrase included, with the pass mark declared before the widened run at 14 of 27 with at most 1 wrong.*
 
 *Last altered 15 December 2026 (Phase 289, `BUILD_ORDER.md` #4): the row for `test_derivation_planner.py` counts 91 tests and the row for `test_derivation_two.py` counts 47 -- the `derive rate distortion function for ...` program of `runtime/derivation_two_frames` is the planner's rate-distortion law (`source=... source; distortion=... distortion` premises answered by `coding_theory.hamming_rate_distortion`), the program's five declared sources give their function, tight end, zero point and gap flag through it, its Hamming refusal and unreadable-source refusal are the law's, four controls are refused at their own precondition, the frame's phrasing is read by `ask_rate_distortion`, every tight frame answer equals the law's, the gap keeps Phase 118's whole-range reading, the matrix refusal passes to Phase 119, and every script verifies with its mutant rejected.*
@@ -434,6 +436,7 @@ if this README drifts from them.
 | `test_ubp_lexicon.py` | 21 | Tests for the fold of the two UBP tables (`ubp_system_kb` and `ubp_lang_kb_combined_v4`) | — |
 | `test_vision_faculties.py` | 14 | Tests for the three faculties ported from `glm_vision_experiments_v14` | — |
 | `test_word_address.py` | 8 | Tests for the certificate carried by a word's nearest list | — |
+| `test_bit_cost.py` | 12 | Tests for the wobble study's bit-cost instrument (`reasoning/bit_cost`) | 15 December 2026 |
 
 
 ## Substantive vs structural tests
@@ -485,7 +488,7 @@ agrees with `glm_universal/__init__.py`.
 
 The headline row — how many test files, how many tests, how many subtests —
 is measured by running the suite over all
-<!--figure:test-file-count-->337<!--/figure--> files of this directory — <!--figure:test-files-->337 test files<!--/figure--> — and the suite contains `test_figures.py`,
+<!--figure:test-file-count-->338<!--/figure--> files of this directory — <!--figure:test-files-->338 test files<!--/figure--> — and the suite contains `test_figures.py`,
 which checks the documents that quote that row. While the row counted that
 file, the figure counted a test file whose own size depended on what the
 documents said, so two different things got called drift and only one of them

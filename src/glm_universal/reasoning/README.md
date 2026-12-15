@@ -7,7 +7,7 @@
 
 **Verdict.** Everything is exact `int` / `fractions.Fraction` / `F_2`; nothing here imports `random`.
 
-**Deciding figure.** <!--figure:reasoning-modules-->309<!--/figure--> modules, one frozen data file, and a runnable audit.
+**Deciding figure.** <!--figure:reasoning-modules-->310<!--/figure--> modules, one frozen data file, and a runnable audit.
 
 **Recomputed by.** `glm_universal.reasoning.reasoning_report`
 
@@ -39,12 +39,14 @@
 
 *Last altered 31 October 2026 (repository check: run commands rewritten to start from the repository root, `PYTHONPATH=src` and `src/GLM.py`; the module count, which had stood at 184 since an earlier round, brought to the tree's 239.)*
 
+*Last altered 15 December 2026 (Phase 292): `bit_cost.py` added and counted here -- the wobble item's I3 instrument, on the answering path as `tool bit cost` -- and the count is 310.*
+
 *Last altered 8 December 2026 (the cache sweep): the prose count brought to the figure's 251, the prose having stood at 249; no module was added or removed by this round.*
 
 **Parent:** [`../README.md`](../README.md) · **Repository root:**
 [`../../README.md`](../../../README.md)
 
-**Status: implemented (GLM-3+ Step 3, extended since).** **309 modules**, one
+**Status: implemented (GLM-3+ Step 3, extended since).** **310 modules**, one
 frozen data file,
 and a runnable audit. Everything is exact `int` / `fractions.Fraction` /
 `F_2`; nothing here imports `random`; nothing here imports a third-party

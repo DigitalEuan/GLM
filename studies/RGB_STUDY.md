@@ -16,6 +16,8 @@
 
 *Created 12 December 2026 by `python3 -m glm_universal.intake scaffold rgb_study` (directive D22), and written the same day from the item's two documents and its scripts. The marks of §3 are fixed before any code of the GLM's round exists.*
 
+*Last altered 15 December 2026 (Phase 292: §20 -- U4 re-taken on the current tree; 244 of 245 CLI cases pass, one pinned case stopped by the held corpus measurement).*
+
 ## 0. What this document is
 
 A **pre-registration** for the intake of one supplied item, and the answer to
@@ -806,6 +808,43 @@ reaches the space.
 
 *Last altered 13 December 2026 (Phase 249: §19 -- the space reached by a
 question, and the take re-taken).*
+
+## 20. U4 re-taken on the current tree (15 December 2026)
+
+U4 of §9.1 asks that the tree's pinned answers hold after this line's work.
+The answer set was run again on the current tree, after the wobble instrument
+was wired and the work register was aligned:
+
+```bash
+PYTHONPATH=src .venv/bin/python -m glm_universal.evaluation --jobs 4
+```
+
+**The run, seen.** 245 CLI cases: **244/245 passed** (193 answered correctly,
+51 refused as expected, 0 unexpected refusals, 1 confidently wrong, 0 errored)
+in 807.8 s. Every query kind is full except `report` (69 of 70); `corpus` is
+5/5, `tool` 9/9 and `derive` 4/4. The four load timeouts of §18 did not recur.
+
+**The one failure is the held corpus measurement.**
+`report-query-escalation` is scored wrong because its answer refuses to quote
+figures: *the stored measurement is stale, so no figure is reported rather
+than one taken from code that has moved; run `python3 -m
+ glm_universal.tools queryesc --write` to re-take it*. The stored measurement
+predates code that has moved, and the corpus checks that refresh it are held by
+the owner's decision (`AGENTS.md` §0); this round ran neither that tool nor any
+corpus check. The case's pin expects the re-taken figures (*245 evaluation
+cases*, *no answer moves*, *4 of 18 declared probes*), so it cannot pass while
+the hold stands.
+
+**U4 is not met (15 December 2026).** The pinned set reads 244 of 245 on the
+current tree, not clean: one case is stopped by the held state and is not a
+regression from this line. `corpus` 5/5, the address pins and every other
+answer hold. R4 stays amended (§18), not met.
+
+**What this does not say.** It does not say the tree is current: the corpus
+gate is held, and no sign-off is recorded.
+
+*Last altered 15 December 2026 (Phase 292: §20 -- U4 re-taken; 244 of 245
+cases pass, one pinned case stopped by the held corpus measurement).*
 
 ## The folders, one at a time
 
