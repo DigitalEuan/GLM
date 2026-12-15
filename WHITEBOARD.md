@@ -46,12 +46,28 @@ reply, `the third question`, `to the ...` forms, `Discourse` and `--converse`.
 `--remeasure`, no cache census, no pinned take, no sign-off gate. Lean is not
 installed here, so no Lean verification is claimed.
 
-**Next.** The next task is wider, measured natural-language composition with a
-clear refusal when it cannot derive an answer, including harvesting
-deterministic definitions already in this repository. `ubp_system_kb` stays
-left out.
+**Next task prepared — wider natural-language composition with a clear refusal.**
+Goal: widen measured natural-language composition over the typed planner and
+frames, with every answer read or derived from an exact source and a named
+refusal when the question cannot derive one. Declare the benchmark and marks
+before code: composition questions with independent paraphrases, negative and
+underivable controls that must refuse with the missing step or definition
+named, and controls on the existing 34-question reach probe and old cases.
+The deterministic definitions to harvest already in this repository (read from
+sources, never copied: D21): 1,094 register objects (8 registers, exact fields
+and values), 149 semantic-lexicon concepts with relations, 21 school forms
+with their `says`/`takes`/`answers` formulas, 2 physics laws, 4 science facts
+(2 read from registers), 17 exact unit definitions and 29 field synonyms, 11
+declared derived-rule entries, 436 Lean files for definition and theorem names,
+and 252 study manifests for already-measured verdicts. Each harvested row must
+carry its source and existing check; a question whose definition is absent or
+cannot be derived refuses with that definition or step named. First step:
+read `runtime/semantic_plan.py`, `runtime/stepwise.py`, `reasoning/school_forms.py`,
+`reasoning/science_facts.py`, `data_objects/semantic_lexicon.py` and
+`SCHOOL_FORTY_STUDY.md`/`SEMANTIC_PLAN_STUDY.md`, then declare the new
+dialogues and marks before code. `ubp_system_kb` stays left out.
 
-*Last altered 15 December 2026 (Phase 301).*
+*Last altered 15 December 2026 (Phase 301; next task prepared).*
 
 ## No round in flight — tie-forward composition: describe-many, field-of-each and extremum-over-present (15 December 2026, Phase 300)
 
