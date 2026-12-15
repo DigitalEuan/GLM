@@ -1,5 +1,57 @@
 # Whiteboard — the round in progress
 
+## No round in flight — information-inequality law and layer-escalation instrument (15 December 2026, Phase 293) — **a cleanup round**
+
+**The line.** Continue `BUILD_ORDER.md` #4: move the remaining
+`runtime/derivation_*` program into the typed graph and verifier, then build
+the layer-escalation instrument, each with its benchmark declared before
+measuring.
+
+**What was built.** `reasoning.derivation_planner` gains the **information
+inequality** law: the one premise `claim=<GIVENS |- CLAIM> inequality` is read
+by `reasoning.info_inequality.parse_problem` and decided by `decide`, with the
+program's `UNREADABLE` and `TOO_MANY_VARIABLES` refusals kept as the law's.
+`SYMBOL_UNITS` gains `inequality`, and the declared path accepts a claim with
+semicolons and spaces. `ask_information_inequality` reads the frame's phrasing
+and returns the parsed problem, verdict and claimed value on the result, so
+`runtime/derivation_two_frames.inequality_reading` parses nothing itself; its
+column-3 script is rebuilt from those records and the Phase 118 beyond-Shannon
+and Phase 119 five-variable fallbacks stand. `reasoning/layer_escalation` is
+the layer-escalation instrument: `separation` walks the five cumulative layers
+through `dimension_layers.escalate`, names the first with a non-zero measure or
+proves no layer at any resolution separates the carriers (equal carriers, every
+view a function of the carrier, `GLM.Escalation.indist_of_carrier_eq`), and
+sums the six facet parts from `facets.facet_distance_breakdown` against the
+whole `metric.distance2` exactly (`GLM.Facets.pythagoras`). `tool layer
+escalation` and its English opening put it on the answering path; the tool
+catalogue's module set gains `layer_escalation`.
+
+**Seen.** The benchmark classes, declared before measuring (D13):
+`test_derivation_planner.py::TestTheInformationInequalityLaw` (4 tests),
+`test_derivation_two.py::TestTheInformationInequalityFrameReadsThroughTheLaw`
+(4 tests) and `test_layer_escalation.py` (13 tests): **21 passed**. All 16
+declared inequalities read through the law with their declared verdicts (16 of
+16, 0 wrong); the layer benchmark reads 10 of 10 declared cases exact, 0 wrong,
+bar 9, `checks_hold` true and `never_above_rational` true. The full touched
+files (`test_derivation_planner.py` 95 collected, `test_derivation_two.py` 51,
+`test_layer_escalation.py` 13, `test_connected_machine.py`,
+`test_idle_parts.py`): **207 passed, 1 skipped, 119 subtests passed**.
+`tools brief` reads `derived` 8 of 12 (66.66%), census planner 6/6 exact and
+24/24 refused, tasks 6 of 30 re-derived and 24 refusals held; reach is not
+re-measured on a new probe (the declared probe is unchanged at 27 questions),
+so by the metric this is a **cleanup round**. `tools dates` reads sound; no
+held check ran: `corpus --check/--refresh/--write/--remeasure`, the cache
+census, the pinned takes (`tools friction-four`, `tools contact-basin`) and
+the sign-off gates were not run; generated document blocks were not refreshed
+because `corpus --refresh` is held while `FIGURES.md` and stale inline markers
+are refreshed.
+
+**Next.** The next open `BUILD_ORDER.md` item is #4's remaining build steps:
+the Lean-checked derivation certificates and reusable exact dynamics
+templates. `ubp_system_kb` stays left out until the owner says so.
+
+---
+
 ## No round in flight — wobble I3 and rgb_study U4 taken, WORK.yaml aligned (15 December 2026, Phase 292) — **a cleanup round**
 
 **The line.** Follow `BUILD_ORDER.md` §"Next development tasks, in order":

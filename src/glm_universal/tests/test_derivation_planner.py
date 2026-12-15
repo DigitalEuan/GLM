@@ -5,6 +5,14 @@ Created 10 December 2026 (the roadmap round, P3).  The marks are those of
 written; the answer key is ``reasoning.derivation_tasks``, which was declared
 on 9 December and is not touched here.
 
+*Last altered 15 December 2026 (Phase 293, `BUILD_ORDER.md` #4: the
+information-inequality program of `runtime/derivation_two_frames` is a law of
+the planner -- all 16 declared inequalities exact through it (16 of 16, 0
+wrong), its own `UNREADABLE` and `TOO_MANY_VARIABLES` refusals, four controls
+at their own precondition, and the frame's phrase read by
+`ask_information_inequality`; the declared path accepts the claim as a
+symbol in the unit `inequality`, including its semicolons).*
+
 *Last altered 15 December 2026 (Phase 289, `BUILD_ORDER.md` #4: the
 rate-distortion program of `runtime/derivation_two_frames` is a law of the
 planner -- five declared sources exact through it, its own `UNSUPPORTED`
@@ -1202,6 +1210,68 @@ class TestTheRatePosteriorLaw:
         assert malformed["precondition"] == "declaration"
         assert dp.ask_rate_posterior("what is the rate of a bit?") is None
 
+
+class TestTheInformationInequalityLaw:
+    """`BUILD_ORDER.md` #4, Phase 293: the information-inequality law.
+
+    The gate, declared before it was measured (D13): all 16 declared
+    inequalities of the program answer through
+    :func:`derivation_planner.ask_information_inequality` and through the
+    declared path with their declared verdict (16 of 16, 0 wrong); the
+    program's `UNREADABLE` and `TOO_MANY_VARIABLES` refusals are the law's;
+    four controls are refused at their own precondition; and the frame's
+    phrasing reaches the same law.
+    """
+
+    def test_all_16_declared_inequalities_answer_with_their_verdict(self):
+        from glm_universal.evaluation.derivation_two_cases import INEQUALITIES
+        for cid, question, want in INEQUALITIES:
+            got = dp.ask_information_inequality(question)
+            assert got is not None and got["ok"], cid
+            assert got["law"] == "information inequality", cid
+            assert got["plan"] == list(dp.DECLARED_PLAN), cid
+            assert got["value"] == want, cid
+            assert got["verdict"].kind == want, cid
+            body = question.split(":", 1)[1].strip()
+            declared = dp.plan_declared(
+                f"claim={body} inequality at is this information inequality "
+                "true?")
+            assert declared["ok"], cid
+            assert declared["value"] == want, cid
+
+    def test_the_programs_refusals_are_the_laws(self):
+        from glm_universal.evaluation.derivation_two_cases import REFUSALS
+        for cid, question, code in REFUSALS:
+            if not cid.startswith("inequality-"):
+                continue
+            got = dp.ask_information_inequality(question)
+            assert got is not None and not got["ok"], cid
+            assert got["precondition"] == "law", cid
+            assert got["witness"] == code, cid
+            assert got["text"].startswith("refused: "), cid
+
+    def test_four_controls_are_refused_at_their_own_precondition(self):
+        question = " at is this information inequality true?"
+        cases = (
+            ("proved=1 -", "law"),
+            ("claim=hole inequality", "data"),
+            ("claim=|-I(X;Y)>=0 formula", "unit"),
+            ("claim=? inequality", "unknowns"),
+        )
+        for premises, precondition in cases:
+            got = dp.plan_declared(premises + question)
+            assert not got["ok"], premises
+            assert got["precondition"] == precondition, premises
+
+    def test_the_frames_phrasing_is_read_here(self):
+        got = dp.ask_information_inequality(
+            "prove information inequality: |- H(X) + H(Y) >= H(X,Y)")
+        assert got["ok"], got
+        assert got["law"] == "information inequality"
+        assert got["value"] == "proved"
+        assert got["verdict"].kind == "proved"
+        assert got["problem"].claim_text == "H(X) + H(Y) >= H(X,Y)"
+        assert dp.ask_information_inequality("what is entropy?") is None
 
 class TestTheMarks:
     def test_the_report_holds_all_three(self):

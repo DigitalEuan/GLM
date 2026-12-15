@@ -22,6 +22,14 @@ No float is built anywhere: premises are read as :class:`fractions.Fraction`,
 the arithmetic is Fraction arithmetic, and the answer is rendered by
 :func:`exact_forms.decimal` or as a fraction (D7, D21).
 
+*Last altered 15 December 2026 (Phase 293, `BUILD_ORDER.md` #4: the
+``prove information inequality: GIVENS |- CLAIM`` program of
+``runtime/derivation_two_frames`` is a law here too --
+:func:`ask_information_inequality` reads the frame's own phrasing and runs
+:func:`plan_task`, and :func:`_information_inequality` reads
+:func:`reasoning.info_inequality.parse_problem` and ``decide``, so the frame
+keeps no reader of its own).*
+
 *Last altered 15 December 2026 (Phase 289, `BUILD_ORDER.md` #4: the ``derive
 rate distortion function for SOURCE source with hamming distortion`` program
 of ``runtime/derivation_two_frames`` is a law here too -- :func:`ask_rate_distortion`
@@ -113,6 +121,7 @@ from typing import Dict, List, Optional, Sequence, Tuple
 
 from . import maxent as ME
 from . import fft_derivation as FD
+from . import info_inequality as II
 from . import spectral as SP
 from .coding_theory import (CodingError, canonical_prefix_code, decide_words,
                             hamming_rate_distortion, kraft_sum, parse_code,
@@ -131,6 +140,9 @@ __all__ = [
     "parse_declared",
     "plan_declared",
     "ask_geometry",
+    "INEQUALITY_ASK",
+    "inequality_task",
+    "ask_information_inequality",
     "PREFIX_CODE_ASK",
     "prefix_code_task",
     "ask_prefix_code",
@@ -178,7 +190,7 @@ PRECONDITIONS: Tuple[str, ...] = ("law", "data", "unit", "unknowns")
 SYMBOL_UNITS: Tuple[str, ...] = ("formula", "element", "codeword", "support",
                                  "constraint", "equation", "condition",
                                  "potential", "relation", "direction",
-                                 "errors", "bits", "source", "distortion")
+                                 "errors", "bits", "source", "distortion", "inequality")
 
 #: The steps a declared derivation runs: the four checks in their declared
 #: order, then the value.  A declared task carries no hand-written step list,
@@ -295,6 +307,17 @@ LAWS: Dict[str, Law] = {
         "Beta(k + 1, n - k + 1), with density "
         "(n + 1)!/(k!*(n - k)!)*p^k*(1 - p)^(n - k)",
         ("a count of flips", "a count of bits")),
+    #  The information-inequality program moved into the graph (Phase 293):
+    #  a linear claim in the joint entropies is decided by exact linear
+    #  programming over the elemental Shannon inequalities, with a GF(2)
+    #  linear counterexample when it is not implied, and NOT_SHANNON when
+    #  neither decides it.
+    "information inequality": Law(
+        "information inequality",
+        "an information inequality is decided by exact linear programming "
+        "over the elemental Shannon inequalities, with a GF(2)-linear "
+        "counterexample when it is not implied",
+        ("an information inequality",)),
 }
 
 #: The element names the fraction law knows, as symbols.
@@ -356,6 +379,8 @@ def _asked_law(question: str) -> Optional[str]:
     text = question.lower()
     if "using the law" in text:
         text = text.split("using the law", 1)[0]
+    if "information inequality" in text:
+        return "information inequality"
     if "squared distance" in text:
         return "squared distance"
     if "uniquely decodable" in text:
@@ -486,7 +511,26 @@ def parse_declared(text: str) -> Task:
     if not question:
         raise ValueError("the question after ' at ' is empty")
     premises: List[Tuple[str, str, str, str]] = []
-    for chunk in premises_text.split(";"):
+    stripped = premises_text.strip()
+    if stripped.startswith("claim="):
+        head = stripped[len("claim="):].strip()
+        if head.endswith(" inequality"):
+            value = head[:-len(" inequality")].strip()
+            unit = "inequality"
+        else:
+            parts = head.rsplit(None, 1)
+            if len(parts) < 2:
+                raise ValueError("premise 'claim' has no unit")
+            value, unit = parts[0].strip(), parts[1].strip()
+        if not value:
+            raise ValueError("premise 'claim' has no value")
+        if not unit:
+            raise ValueError("premise 'claim' has no unit")
+        premises.append(("claim", value, unit, "declared"))
+        chunks: List[str] = []
+    else:
+        chunks = premises_text.split(";")
+    for chunk in chunks:
         item = chunk.strip()
         if not item:
             continue
@@ -722,6 +766,10 @@ def plan_task(task: Task) -> Dict[str, object]:
             if name not in by_name:
                 return _refusal("law", f"refused: {law.says} needs {name}, and "
                                 "none is declared", f"no {name}", plan)
+    if asked == "information inequality" and "claim" not in by_name:
+        return _refusal("law", "refused: an information inequality needs a "
+                        "claim written in the unit inequality, and none is "
+                        "declared", "no claim", plan)
 
     #  -- 2. the data ------------------------------------------------------
     for name, value, unit, _source in premises:
@@ -764,6 +812,8 @@ def plan_task(task: Task) -> Dict[str, object]:
         return _rate_distortion(by_name, plan)
     if asked == "rate posterior":
         return _rate_posterior(by_name, plan)
+    if asked == "information inequality":
+        return _information_inequality(by_name, plan)
     try:
         computed = _compute(asked, by_name, task.question)
     except LawRefusal as refusal:              # a law whose divisor is 0
@@ -901,6 +951,11 @@ def _unit_check(asked: str,
             return unit_of("grid"), (
                 f"the grid flag is in no unit, and {unit_of('grid')} is not "
                 "one")
+    if asked == "information inequality":
+        if "claim" in by_name and unit_of("claim") not in ("inequality", "?"):
+            return unit_of("claim"), (
+                f"an information inequality is written in the unit inequality, "
+                f"and {unit_of('claim')} is not one")
     if asked == "transmission":
         if "potential" in by_name and unit_of("potential") not in \
                 ("potential", "?"):
@@ -1803,6 +1858,128 @@ def ask_rate_posterior(text: str) -> Optional[Dict[str, object]]:
         task = rate_posterior_task(text)
     except ValueError as error:
         return _refusal("declaration", f"refused: {error}", "", DECLARED_PLAN)
+    if task is None:
+        return None
+    return dict(plan_task(task))
+
+
+def _information_inequality(by_name: Dict[str, Tuple[str, str, str, str]],
+                            plan: Sequence[str]) -> Dict[str, object]:
+    """An information inequality, decided by the program's own exact decider.
+
+    :func:`reasoning.info_inequality.parse_problem` reads the claim and
+    :func:`reasoning.info_inequality.decide` decides it: a Shannon-type
+    certificate, an exact counterexample over linear functions of fair bits,
+    or ``NOT_SHANNON`` when neither decides it.  The program's own
+    ``UNREADABLE`` and ``TOO_MANY_VARIABLES`` refusals are the law's.  The
+    parsed problem and its verdict come back on ``"problem"`` and
+    ``"verdict"``, and the violated value on ``"claimed"``, so the frame of
+    ``runtime/derivation_two_frames`` rebuilds its column-3 script and passes
+    to the beyond-Shannon and five-variable frames without parsing itself.
+    """
+    claim = by_name["claim"][1]
+    try:
+        pr = II.parse_problem(claim)
+    except II.InequalityError as error:
+        return _refusal("law", f"refused: {error.why}", error.code, plan)
+    v = II.decide(pr)
+    if v.kind == "proved":
+        lines = v.lines()
+        eq_terms = sorted({II.elemental_text(e, pr.names)
+                           for lam, _ in v.certificates for e, _ in lam})
+        equality = ("; equality holds exactly when " +
+                    " = ".join(eq_terms) + " = 0"
+                    if eq_terms and pr.op != "=" else "")
+        given_note = (" ([...] marks a given, equal to 0)"
+                      if pr.givens else "")
+        text = (
+            f"{pr.claim_text} holds" +
+            (f" given {', '.join(pr.given_texts)}" if pr.givens else "") +
+            ": " + "; ".join(lines) + given_note + ", and every term on the "
+            "right is an elemental Shannon inequality (>= 0)" + equality)
+        answer = _answer(text, v.kind, plan, "information inequality")
+        answer["problem"] = pr
+        answer["verdict"] = v
+        return answer
+    if v.kind == "NOT_VALID":
+        bits, forms = v.distribution
+        h = v.entropies
+        claimed = II._value(pr.claims[v.violated], h)
+        dist = II.show_linear(forms, pr.names, bits)
+        complete = (" For three variables and givens of this kind the search "
+                    "is complete, so no proof exists." if v.complete else "")
+        text = (
+            f"{pr.claim_text} does not follow" +
+            (f" from {', '.join(pr.given_texts)}" if pr.givens else "") +
+            f": with {dist} every given holds and the claim fails by "
+            f"{-II._value(pr.claims[v.violated], h)} bit(s){complete}")
+        answer = _answer(text, v.kind, plan, "information inequality")
+        answer["problem"] = pr
+        answer["verdict"] = v
+        answer["claimed"] = claimed
+        return answer
+    pm = v.polymatroid
+    claimed = II._value(pr.claims[v.violated], pm)
+    pms = ", ".join(
+        f"h({''.join(sorted(s, key=pr.names.index))}) = {c}"
+        for s, c in sorted(pm.items(), key=lambda t: (
+            len(t[0]), [pr.names.index(x) for x in t[0]])))
+    text = (
+        f"{pr.claim_text} is undecided here: it has no Shannon-type proof "
+        f"(the polymatroid {pms} meets every elemental inequality and "
+        f"violates it) and no distribution of linear functions of fair bits "
+        f"violates it; a non-Shannon inequality or a non-linear distribution "
+        f"would be needed to decide it")
+    answer = _answer(text, v.kind, plan, "information inequality")
+    answer["problem"] = pr
+    answer["verdict"] = v
+    answer["claimed"] = claimed
+    return answer
+
+
+#: The instruction the frame of ``runtime/derivation_two_frames`` reads, kept
+#: here beside the law they reach so the words cannot drift apart.
+INEQUALITY_ASK = "prove information inequality:"
+
+
+def _inequality_claim(text: str) -> Optional[str]:
+    """The claim in the frame's phrasing, with whitespace squashed, or None."""
+    low = text.lower()
+    start = low.find(INEQUALITY_ASK)
+    if start < 0:
+        return None
+    return text[start + len(INEQUALITY_ASK):].strip()
+
+
+def inequality_task(text: str) -> Optional[Task]:
+    """The frame's information-inequality instruction as this planner's task.
+
+    ``prove information inequality: |- I(X;Y) >= 0`` becomes the one premise
+    ``claim=|-I(X;Y)>=0 inequality`` and the question *is this information
+    inequality true?*.
+
+    ``None`` when the text is not this instruction.
+    """
+    claim = _inequality_claim(text)
+    if claim is None:
+        return None
+    return Task("declared", "declared", "is this information inequality true?",
+                (("claim", claim, "inequality", "declared"),),
+                DECLARED_PLAN, "")
+
+
+def ask_information_inequality(text: str) -> Optional[Dict[str, object]]:
+    """The frame's information-inequality instruction, answered by the law.
+
+    One reader and one refusal model for both the frame of
+    ``runtime/derivation_two_frames`` and the declared path.  The parsed
+    problem and verdict come back on ``"problem"`` and ``"verdict"``, and the
+    violated value on ``"claimed"``, so a caller that must rebuild the
+    column-3 script parses nothing itself.
+
+    ``None`` when the text is not this instruction.
+    """
+    task = inequality_task(text)
     if task is None:
         return None
     return dict(plan_task(task))

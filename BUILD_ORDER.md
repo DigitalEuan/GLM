@@ -6,7 +6,17 @@ Read [`AIM.md`](AIM.md) first (the why); this is the what-and-where. Each item n
 Items are ordered by **leverage on the aim**, not by size: a cheap derivation that composes
 existing facts outranks a large new register. Companion to directive D24.*
 
-**Created 14 December 2026. Last altered 15 December 2026** (Phase 292:
+**Created 14 December 2026. Last altered 15 December 2026** (Phase 293:
+item #4 gains the information-inequality law and the layer-escalation
+instrument -- the `prove information inequality` program of
+`runtime/derivation_two_frames` reads through
+`reasoning.derivation_planner.ask_information_inequality` (all 16 declared
+inequalities exact through the law, 0 wrong; the frame parses nothing itself,
+with the beyond-Shannon and five-variable fallbacks kept), and
+`reasoning/layer_escalation` with `tool layer escalation` derives the first
+separating layer or proves none separates at any resolution, with the six
+facet parts summing to the whole exactly (10 of 10 declared cases, 0 wrong,
+bar 9). Before that, Phase 292:
 ordered tasks 4 and 6 are done -- the open `wobble` item's I3 instrument is
 `reasoning/bit_cost` with `tool bit cost` (3 of 3 declared questions answered,
 the three check values exact; I1 and I3 met, I2 waits on the owner's Lean
@@ -277,6 +287,31 @@ derives. Extend the exact-arithmetic `dynamics` cases into reusable templates.
 
 **Gate.** Each new derivation class passes its own pre-registered benchmark (≥90% exact,
 0 confident-wrong); each Lean-backed derive builds clean, 0 `sorry`.
+
+**Where it stands (15 December 2026, Phase 293).** Two build steps are taken.
+The `prove information inequality: GIVENS |- CLAIM` program of
+`runtime/derivation_two_frames` is a law of the typed planner:
+`claim=... inequality` is read by `reasoning.info_inequality.parse_problem`
+and decided by `decide`, and the frame reads its phrasing through
+`ask_information_inequality`, parses nothing itself, and keeps the Phase 118
+beyond-Shannon and Phase 119 five-variable fallbacks. The benchmark declared
+before measurement reads **16 of 16 declared inequalities exact, 0 wrong**,
+with the `UNREADABLE` and `TOO_MANY_VARIABLES` refusals the law's, four
+controls at
+their own precondition, and the frame's scripts verifying with mutants
+rejected. The layer-escalation instrument is `reasoning/layer_escalation`
+with `tool layer escalation` and its English opening: for two carriers it
+names the first of the five cumulative layers with a non-zero measure, or
+proves no layer at any resolution separates them (the carriers are equal and
+every view is a function of the carrier), and it splits the squared Griess
+distance into the six facets with the parts summing to the whole exactly by
+`GLM.Facets.pythagoras`; the declared benchmark reads **10 of 10 cases exact,
+0 wrong** (bar 9). The 21 new benchmark tests pass (13 layer, 4 planner, 4
+frame); the touched files read **207 passed, 1 skipped, 119 subtests passed**.
+`derived` stays 8 of 12 (66.66%) and reach is not re-measured on a new probe
+(the declared probe is unchanged at 27 questions), so by the metric this is a
+**cleanup round**. No held check ran; generated document blocks were not
+refreshed because `corpus --refresh` is held.
 
 **Where it stands (15 December 2026, Phase 292).** The open `wobble` and
 `rgb_study` items are taken, and `WORK.yaml` is aligned with the active line.

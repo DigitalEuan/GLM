@@ -13,6 +13,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 15 December 2026 (Phase 293: §11, the layer-escalation instrument `reasoning/layer_escalation` and `tool layer escalation` added, with its ten declared cases, proof of no separation and facet attribution).*
+
 *Last altered 31 October 2026 (repository check: run commands rewritten to start from the repository root, `PYTHONPATH=src` and `src/GLM.py`; the text is otherwise unchanged.)*
 
 *What `reasoning/escalation.py`, `RequestProject/GLM/Escalation.lean` and
@@ -243,6 +245,7 @@ only on Lean's standard axioms.
 | `report information loss` | the same audit on the seven boundary fixtures |
 | `tests/test_escalation.py` | 34 tests: the keys against the slow audit, the carrier set, the resolution column, the boundaries, the ceiling and its per-register attribution, descent, the rejected reading, and the report subject |
 | `RequestProject/GLM/Escalation.lean` | the six results above |
+| `tool layer escalation` | the first separating layer or the proof of none, with the exact facet breakdown, on two physics names or bracketed carriers |
 
 ## 10. What this leaves open
 
@@ -257,3 +260,31 @@ only on Lean's standard axioms.
   tested refusal) are untouched. Step 1's result is a reason to take the
   proposal's warning seriously: adding *data* to a register moves these numbers
   much more than adding machinery to the stack does.
+
+## 11. The layer-escalation instrument (15 December 2026, Phase 293)
+
+`BUILD_ORDER.md` #4 asks for layer escalation as a derivation instrument:
+derive the first layer where a claim separates, or prove it does not at any
+resolution, with exact facet attribution (`GLM.Facets.pythagoras`).
+`reasoning/layer_escalation.py` is that instrument and `tool layer escalation`
+is its answer surface.
+
+For two 24-coordinate carriers, `separation` walks the five cumulative layers
+through `dimension_layers.escalate` (one definition, D21). The first non-zero
+measure names the first layer that separates the claim; when every measure is
+zero the rational distance is zero, so the carriers are equal and every layer,
+as a function of the carrier, agrees -- the returned proof cites
+`GLM.Escalation.indist_of_carrier_eq`. The six facet distances from
+`facets.facet_distance_breakdown` are summed and checked against the whole
+`metric.distance2` on every call, exactly, by `GLM.Facets.pythagoras`; the
+non-zero facets carry the difference. No distinct carrier can first separate
+above the rational layer in this stack.
+
+The benchmark was declared before measurement (D13) in
+`layer_escalation.SEPARATION_CASES`: ten cases covering all six facets, both
+outcomes (separation and no separation), the substrate, integer and rational
+layers, and `energy` against `torque`, with the bar at least 9 of 10 exact and
+0 wrong. The report reads **10 of 10 exact, 0 wrong**, `bar_met` true,
+`checks_hold` true, and `never_above_rational` true; `tests/test_layer_escalation.py`
+holds the 13 tests (declared cases, proof, facet attribution, refusals, exactness
+and the tool's English opening).

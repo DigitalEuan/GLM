@@ -21,6 +21,11 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 15 December 2026 (Phase 293: `tool layer escalation`, the first
+ layer where a claim separates two carriers or the proof that none does at any
+ resolution, with the six facet parts checked to sum to the whole squared
+ distance, and its English opening; and the information-inequality frame
+ reads through the typed planner's law).
 Last altered 15 December 2026 (Phase 292: `tool bit cost`, the wobble study's
  I3 instrument -- three declared questions about a 24-bit ordering, with the
  three check values read exactly; and `tool rgb space` no longer says U4 is
@@ -2858,6 +2863,19 @@ def _bit_cost(arg: str) -> ToolResult:
     return ToolResult(True, text, figures)
 
 
+def _layer_escalation(arg: str) -> ToolResult:
+    """``tool layer escalation A B`` -- the layer-escalation instrument.
+
+    Walks the five cumulative layers for two carriers and names the first
+    layer whose measure is non-zero, or proves that no layer at any
+    resolution separates them; the six facet parts are checked to sum to the
+    whole squared Griess distance (Phase 293, ``BUILD_ORDER.md`` #4).
+    """
+    from ..reasoning import layer_escalation as le
+    ok, text, figures = le.layer_text(arg)
+    return ToolResult(ok, text, figures)
+
+
 def _spatial_arithmetic(arg: str) -> ToolResult:
     """``tool spatial arithmetic`` -- the intake item's three claims read
     exactly, marks first (D13).  Phase 252; Phase 253 adds the machine's own
@@ -3393,6 +3411,17 @@ TOOLS: Tuple[Tool, ...] = (
          "read against the code's Hamming order", "address", (),
          "studies/RGB_STUDY.md", _rgb_space,
          takes="nothing: the take is on the machine's own codewords"),
+    # 15 December 2026 (Phase 293): `tool layer escalation`, the first layer
+    # where a claim separates, or the proof that none does, with exact facet
+    # attribution (`GLM.Facets.pythagoras`).
+    Tool("layer escalation", "reasoning.layer_escalation", "the first layer "
+         "where a claim separates two carriers, or the proof that no layer "
+         "does at any resolution, with the exact facet breakdown that sums "
+         "to the whole squared distance", "derive",
+         ("RequestProject/GLM/Facets.lean", "RequestProject/GLM/Layers.lean",
+          "RequestProject/GLM/Escalation.lean"),
+         "studies/ESCALATION_STUDY.md", _layer_escalation,
+         takes="two carriers: physics names or bracketed exact coordinates"),
     # 15 December 2026 (Phase 292): `tool bit cost`, the wobble study's I3
     # instrument -- three declared questions about a 24-bit ordering, with the
     # three check values read exactly.
@@ -3560,6 +3589,9 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
      "tool ubp lexicon"),
     (r"(?:what is |what's |read |show |give me )?(?:the )?rgb space",
      "tool rgb space"),
+    # 15 December 2026 (Phase 293): the layer-escalation instrument.
+    (r"(?:which|what) layer separates (\S+) from (\S+)",
+     "tool layer escalation {1} {2}"),
     # 15 December 2026 (Phase 292): the wobble study's bit-cost instrument.
     (r"(?:what is |what's |read |show |give me )?(?:the )?bit cost"
      r"(?: of (?:a |the )?(?:24-bit )?(?:positional |binary |gray )?"

@@ -4,6 +4,10 @@
 of formula wheels (:mod:`glm_universal.engineering.union`), held to the marks
 ``studies/CONNECTED_MACHINE_STUDY.md`` declared before any of them existed.
 
+*Last altered 15 December 2026 (Phase 293): the tool module set gains
+``layer_escalation``, the layer-escalation instrument, on the answering path as
+``tool layer escalation``.*
+
 *Last altered 15 December 2026 (Phase 292): the tool module set gains
 ``bit_cost``, the wobble item's I3 instrument, on the answering path as
 ``tool bit cost``.*
@@ -234,7 +238,11 @@ class TestTheToolbox(unittest.TestCase):
                                    "spatial_arithmetic",
                                    # 15 December 2026 (Phase 292): `tool bit
                                    # cost`, the wobble study's I3 instrument.
-                                   "bit_cost"})
+                                   "bit_cost",
+                                   # 15 December 2026 (Phase 293): `tool layer
+                                   # escalation`, the layer-escalation
+                                   # instrument.
+                                   "layer_escalation"})
 
     def test_every_tool_names_a_lean_file_and_a_study_that_exist(self):
         # 31 October 2026: a file lost in the October 2026 reorganisation

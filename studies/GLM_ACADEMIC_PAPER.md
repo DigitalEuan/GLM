@@ -24,6 +24,8 @@ https://github.com/DigitalEuan/GLM
 
 *Last altered 14 November 2026 (Phase 188: §20.61, the iteration lane — the machine's 8 CPUs, the evaluation's own default worker count, the cheap lane and the close order; the studies table gains its row.)*
 
+*Last altered 15 December 2026 (Phase 293: §17's reasoning-module marker follows the kernel's 311 modules).*
+
 *Last altered 15 November 2026 (the Squares in Squares probe: §20.62 — the working submission 22.218057 against the documented 22.642387, and two measured nulls, the public merge and the tighter clearance).*
 
 ## A Technical Documentation Paper
@@ -1205,7 +1207,7 @@ strictly — `substrate`, `data_objects`, `reasoning`, `semantics`, `recipe`,
 opt-in package, the `sandbox` holding what is not yet relied on, `signoff` and
 `corpus` holding the repository's own instruments, and `integrity.py` holding
 every SHA-256 use one level above the core. The reasoning kernel alone is
-<!--figure:reasoning-modules-->310<!--/figure--> modules.
+<!--figure:reasoning-modules-->311<!--/figure--> modules.
 
 ### 17.2 The carrier
 

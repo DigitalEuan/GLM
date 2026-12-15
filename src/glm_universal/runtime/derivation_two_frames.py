@@ -51,6 +51,13 @@ Where a question also asks for an account (*explain the physical
 significance*), the computed part is answered and the rest is named as the
 refusal ``EXPLANATION`` inside the reading.
 
+*Last altered 15 December 2026 (Phase 293: the `prove information inequality`
+  operation reads its phrasing through
+  `reasoning.derivation_planner.ask_information_inequality`, so the frame
+  parses nothing itself; its column-3 script is rebuilt from the returned
+  `problem`, `verdict` and `claimed` records, with the Phase 118 beyond-Shannon
+  and Phase 119 five-variable fallbacks kept).*
+
 *Last altered 15 December 2026 (Phase 289: the `derive rate distortion
   function for ...` operation reads its phrasing through
   `reasoning.derivation_planner.ask_rate_distortion`, so the frame parses
@@ -101,7 +108,6 @@ from typing import Dict, List, Optional, Sequence, Tuple
 
 from ..reasoning import coding_theory as CT
 from ..reasoning import fft_derivation as FD
-from ..reasoning import info_inequality as II
 from ..reasoning import spectral as SP
 from ..reasoning import symbolic as S
 from . import derivation_three_frames as D3
@@ -146,16 +152,36 @@ def _refusal(frame: str, code: str, why: str, col1: str,
 
 def inequality_reading(text: str, frame: str = "information_inequality",
                        col1: str = "") -> Reading:
-    backing = "reasoning.info_inequality (exact simplex, GF(2) distributions)"
-    try:
-        pr = II.parse_problem(text)
-    except II.InequalityError as e:
-        if e.code == "TOO_MANY_VARIABLES":     # Phase 119, five variables
+    """The frame's phrasing, read and refused by the planner's own law.
+
+    *prove information inequality: GIVENS |- CLAIM* is written as a declaration
+    and handed to :func:`reasoning.derivation_planner.ask_information_inequality`
+    (Phase 293), so the frame keeps no reader of its own: one reader, one law
+    and one refusal model serve the frame and the typed graph.  The frame keeps
+    what is its own -- its column 1, its column-3 script rebuilt from the
+    returned problem, verdict and claimed records, and the Phase 118
+    beyond-Shannon and Phase 119 five-variable fallbacks for ``NOT_SHANNON``.
+    """
+    from ..reasoning.derivation_planner import ask_information_inequality
+    backing = ("reasoning.derivation_planner.ask_information_inequality "
+               "(exact simplex, GF(2) distributions)")
+    got = ask_information_inequality(INEQ + " " + text)
+    if got is None:
+        return _refusal(frame, "UNREADABLE", "write GIVENS |- CLAIM",
+                        col1 or text, backing=backing)
+    if not got["ok"]:
+        code = str(got.get("witness") or "UNREADABLE")
+        why = str(got.get("text") or "")
+        if why.startswith("refused: "):
+            why = why[len("refused: "):]
+        if code == "TOO_MANY_VARIABLES":       # Phase 119, five variables
             five = D4.five_reading(text, frame, col1 or text, MUTATE[0])
             if five is not None:
                 return five
-        return _refusal(frame, e.code, e.why, col1 or text, backing=backing)
-    v = II.decide(pr)
+        return _refusal(frame, code, why or "the law refused the claim",
+                        col1 or text, backing=backing)
+    pr = got["problem"]
+    v = got["verdict"]
     col1 = col1 or (f"does {pr.claim_text} follow from "
                     f"{', '.join(pr.given_texts) or 'the Shannon inequalities'}"
                     f" alone?")
@@ -169,47 +195,26 @@ def inequality_reading(text: str, frame: str = "information_inequality",
         script = DS.inequality_script(pr.names, pr.given_texts, claim,
                                       "proved", v.certificates,
                                       label="INEQUALITY")
-        eq_terms = sorted({II.elemental_text(e, pr.names)
-                           for lam, _ in v.certificates for e, _ in lam})
-        equality = ("; equality holds exactly when " +
-                    " = ".join(eq_terms) + " = 0" if eq_terms and pr.op != "="
-                    else "")
-        given_note = (" ([...] marks a given, equal to 0)"
-                      if pr.givens else "")
-        return Reading(
-            frame, True,
-            f"{pr.claim_text} holds" +
-            (f" given {', '.join(pr.given_texts)}" if pr.givens else "") +
-            ": " + "; ".join(lines) + given_note + ", and every term on the "
-            "right is an elemental Shannon inequality (>= 0)" + equality,
-            col1,
-            "Shannon-type certificate found by exact linear programming over "
-            "the elemental inequalities of " + ", ".join(pr.names) + ": " +
-            "; ".join(lines), script, backing=backing)
+        col2 = ("Shannon-type certificate found by exact linear programming "
+                "over the elemental inequalities of " + ", ".join(pr.names) +
+                ": " + "; ".join(lines))
+        return Reading(frame, True, str(got["answer"]), col1, col2, script,
+                       backing=backing)
     if v.kind == "NOT_VALID":
-        bits, forms = v.distribution
-        h = v.entropies
-        claimed = II._value(pr.claims[v.violated], h)
+        claimed = got["claimed"]
         if MUTATE[0]:
             claimed += 1
         script = DS.inequality_script(pr.names, pr.given_texts,
                                       pr.claim_text, "NOT_VALID", [],
                                       v.distribution, v.violated, claimed,
                                       label="COUNTEREXAMPLE")
+        h = v.entropies
         hs = ", ".join(f"H({','.join(sorted(s, key=pr.names.index))}) = "
                        f"{h[s]}" for s in sorted(h, key=lambda s: (len(s),
                        [pr.names.index(x) for x in s])))
-        dist = II.show_linear(forms, pr.names, bits)
-        comp = (" For three variables and givens of this kind the search "
-                "is complete, so no proof exists." if v.complete else "")
-        return Reading(
-            frame, False,
-            f"{pr.claim_text} does not follow" +
-            (f" from {', '.join(pr.given_texts)}" if pr.givens else "") +
-            f": with {dist} every given holds and the claim fails by "
-            f"{-II._value(pr.claims[v.violated], h)} bit(s){comp}",
-            col1, f"entropies in bits: {hs}", script, code="NOT_VALID",
-            backing=backing)
+        return Reading(frame, False, str(got["answer"]), col1,
+                       f"entropies in bits: {hs}", script, code="NOT_VALID",
+                       backing=backing)
     beyond = D3.beyond_reading(pr, v, frame, col1, MUTATE[0])
     if beyond is not None:                     # Phase 118, past the cone
         return beyond
@@ -217,22 +222,14 @@ def inequality_reading(text: str, frame: str = "information_inequality",
     if chain is not None:                      # Phase 119, chained copies
         return chain
     pm = v.polymatroid
-    claimed = II._value(pr.claims[v.violated], pm)
+    claimed = got["claimed"]
     if MUTATE[0]:
         claimed += 1
     script = DS.inequality_script(pr.names, pr.given_texts, pr.claim_text,
                                   "NOT_SHANNON", [], None, v.violated,
                                   claimed, pm)
-    pms = ", ".join(f"h({''.join(sorted(s, key=pr.names.index))}) = {c}"
-                    for s, c in sorted(pm.items(), key=lambda t: (
-                        len(t[0]), [pr.names.index(x) for x in t[0]])))
     return Reading(
-        frame, False,
-        f"{pr.claim_text} is undecided here: it has no Shannon-type proof "
-        f"(the polymatroid {pms} meets every elemental inequality and "
-        f"violates it) and no distribution of linear functions of fair bits "
-        f"violates it; a non-Shannon inequality or a non-linear distribution "
-        f"would be needed to decide it" + D3.undecided_note(pr),
+        frame, False, str(got["answer"]) + D3.undecided_note(pr),
         col1, "exact linear programming: infeasible; Farkas witness given",
         script, code="NOT_SHANNON", backing=backing)
 

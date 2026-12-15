@@ -11,6 +11,8 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
+*Last altered 15 December 2026 (Phase 293: the test-file marker follows the new test file, 339).*
+
 *Last altered 13 December 2026 (item 14, new: the repository reorganised to
 the directive — the directive stated, the map a rule, `tools layout`; the two
 moves wait on the held `corpus --write`).*
@@ -515,7 +517,7 @@ to end and repaired. What that left:
   `src/glm_universal/tests/README.md`, with no row marked lost; with the
   provisional wheels' three test files and the migration script's test, the suite had
   255 files at the repository check, and Phase 186 added five:
-  <!--figure:test-files-->338 test files<!--/figure-->.
+  <!--figure:test-files-->339 test files<!--/figure-->.
 * **The owner-run checks.** `scripts/rebuild_lean.sh` (the Lean build and
   axiom audit) and `scripts/check_repository.sh` (tests under pytest,
   evaluation, corpus check, Lean tree check), each writing its log to

@@ -5,6 +5,14 @@
 facts the round rests on at a sampled scale; the full measurement is
 ``python3 -m glm_universal.tools derivation-two``.
 
+*Last altered 15 December 2026 (Phase 293, `BUILD_ORDER.md` #4): the
+information-inequality frame reads through the typed planner's law -- all 16
+declared inequalities give their declared verdict through
+`ask_information_inequality`, every answer that stops at the law's verdict
+equals the law's own answer, the beyond-Shannon and five-variable fallbacks
+stand, a patched planner reader answers (so the frame has no reader of its
+own), and scripts verify with their mutants rejected.*
+
 *Last altered 15 December 2026 (Phase 289, `BUILD_ORDER.md` #4): the
 rate-distortion frame reads through the typed planner's law, its four tight
 sources answer with the law's own answer, the one gap source keeps Phase 118's
@@ -521,6 +529,79 @@ class TestTheRateDistortionFrameReadsThroughTheLaw(unittest.TestCase):
         rd = DF.read_operation(text)
         self.assertTrue(rd.answered)
         self.assertIn("D_max = 2/3", rd.value)
+
+
+class TestTheInformationInequalityFrameReadsThroughTheLaw(unittest.TestCase):
+    """`BUILD_ORDER.md` #4, Phase 293: one reader for the inequality frame.
+
+    Declared before the frame was rewired: every declared inequality of the
+    program reads through the typed planner's law with its declared verdict --
+    16 of 16, 0 wrong; an answer that stops at the law's verdict equals the
+    law's own answer, while the beyond-Shannon and five-variable cases keep
+    their Phase 118 and Phase 119 readings; a patched planner reader is what
+    answers, which shows the frame has no reader of its own; the program's
+    `UNREADABLE` refusal stays the frame's; and scripts verify with their
+    mutants rejected.
+    """
+
+    def test_every_declared_inequality_answers_through_the_law(self):
+        from glm_universal.reasoning import derivation_planner as dp
+        for cid, question, want in C.INEQUALITIES:
+            got = dp.ask_information_inequality(question)
+            self.assertTrue(got["ok"], cid)
+            self.assertEqual(got["value"], want, cid)
+            self.assertEqual(got["verdict"].kind, want, cid)
+            rd = DF.read_operation(question)
+            if want == "proved":
+                self.assertTrue(rd.answered, cid)
+                self.assertEqual(rd.value, got["answer"], cid)
+            elif want == "NOT_VALID":
+                self.assertFalse(rd.answered, cid)
+                self.assertEqual(rd.code, "NOT_VALID", cid)
+                self.assertEqual(rd.value, got["answer"], cid)
+            else:
+                self.assertTrue(rd.script, cid)
+
+    def test_the_frame_has_no_reader_of_its_own(self):
+        from unittest import mock
+        from glm_universal.reasoning import derivation_planner as dp
+        question = C.INEQUALITIES[0][1]
+        real = dp.ask_information_inequality(question)
+
+        def fake(text):
+            out = dict(real)
+            out["answer"] = "information inequality patched"
+            return out
+
+        with mock.patch.object(dp, "ask_information_inequality", fake):
+            rd = DF.read_operation(question)
+        self.assertTrue(rd.answered)
+        self.assertEqual(rd.value, "information inequality patched")
+
+    def test_the_fallbacks_and_unreadable_refusal_stand(self):
+        from glm_universal.reasoning import derivation_planner as dp
+        questions = dict((cid, q) for cid, q, _ in C.INEQUALITIES)
+        refusals = dict((cid, q) for cid, q, _ in C.REFUSALS)
+        zhang = questions["zhang-yeung"]
+        got = dp.ask_information_inequality(zhang)
+        rd = DF.read_operation(zhang)
+        self.assertTrue(rd.answered)
+        self.assertNotEqual(rd.value, got["answer"])
+        five = DF.read_operation(refusals["inequality-five-variables"])
+        self.assertTrue(five.answered)
+        bad = DF.read_operation(refusals["inequality-unreadable"])
+        self.assertFalse(bad.answered)
+        self.assertEqual(bad.code, "UNREADABLE")
+
+    def test_scripts_verify_and_mutants_are_rejected(self):
+        for question in (C.INEQUALITIES[0][1], C.INEQUALITIES[10][1],
+                         C.INEQUALITIES[14][1],
+                         dict((cid, q) for cid, q, _ in C.REFUSALS)[
+                             "inequality-five-variables"]):
+            rd = DF.read_operation(question)
+            self.assertTrue(qf.run_gate(rd.script, 20)[0], question)
+            mut = DF.mutated_operation(question)
+            self.assertFalse(qf.run_gate(mut.script, 20)[0], question)
 
 
 class TestReadings(unittest.TestCase):

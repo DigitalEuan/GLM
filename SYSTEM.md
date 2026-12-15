@@ -12,6 +12,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 15 December 2026 (Phase 293: the test-file marker follows the new test file, 339).*
+
 *Last altered 13 December 2026 (Phase 245: the intake's `glm_gain` field is written for the five records that lacked it, each from its own study, so the check stands at 64 records, 0 errors and 21 notes and no record carries the note).*
 
 *Last altered 13 December 2026 (Phase 244: the intake writes `glm_gain` — `intake gain <id> --gives ... --reaches ... --shows ...`, so `hidden_memory`'s field is written and the check's note is gone (26 notes of 64 records); the hidden-memory frame lost an unread key, two unneeded phrasings, a sentence and four tests, its checks still 8 and its set still 6 / 2 / 0).*
@@ -1848,7 +1850,7 @@ units reach `PROJECT_DIRECTIVES.md` (120 before Phase 78; see
 [`studies/ITERATION_COST_STUDY.md`](studies/ITERATION_COST_STUDY.md) §5g).
 
 The seven instruments in the ledger beside the
-<!--figure:test-files-->338 test files<!--/figure--> are `lean-build`,
+<!--figure:test-files-->339 test files<!--/figure--> are `lean-build`,
 `lean-sorry-free`, `capabilities`, `benchmarks`, `evaluation`, `replay` and
 `figures`. `replay` (Phase 174) is the evaluation's replay gate of Phase 171,
 column 3 run for every case expected answered, so the close runs it when what
