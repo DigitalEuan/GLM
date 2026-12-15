@@ -2,6 +2,10 @@
 interpreter re-derives it.
 
 *Created 14 December 2026 (Phase 271, directive D24, step 2 of the review).*
+
+*Last altered 15 December 2026 (Phase 288: the rate posterior law carries a
+record, `rate-posterior-3-20`, and a test holds it to the law's own normalising
+constant).*
 """
 
 from fractions import Fraction
@@ -17,12 +21,13 @@ def test_the_declared_derivations_are_re_derived():
     assert [item.id for item in checked] == [
         "stepwise-power-36", "thermal-voltage-300", "fb-trace-resistance",
         "ring-eigenvalue-m3", "step-delta-transmission-8-13",
-        "fft-8-butterflies", "uniform-density-1-5", "ud-kraft-0-01-011"]
+        "fft-8-butterflies", "uniform-density-1-5", "ud-kraft-0-01-011",
+        "rate-posterior-3-20"]
     for item in checked:
         assert item.status == "derived", item.detail
         assert item.rederived == item.value
         assert item.counts
-    assert rule.count() == {"derived": 8, "of": 8}
+    assert rule.count() == {"derived": 9, "of": 9}
 
 
 def test_the_values_are_the_tree_s_own():
@@ -40,6 +45,7 @@ def test_the_values_are_the_tree_s_own():
     assert values["fft-8-butterflies"] == 12
     assert values["uniform-density-1-5"] == Fraction(1, 4)
     assert values["ud-kraft-0-01-011"] == Fraction(7, 8)
+    assert values["rate-posterior-3-20"] == 23940
 
 
 def test_each_new_record_is_its_law_s_own_output():
@@ -75,6 +81,21 @@ def test_each_new_record_is_its_law_s_own_output():
         "decide unique decodability: 0, 01, 011")
     assert code["value"] == "7/8"
     assert values["ud-kraft-0-01-011"] == Fraction(7, 8)
+
+
+def test_the_rate_posterior_record_is_its_law_s_own_output():
+    """The Phase-288 record is the rate-posterior law's own constant."""
+    from glm_universal.reasoning import derivation_planner as planner
+
+    values = {item.id: item.value for item in rule.ledger()}
+    got = planner.ask_rate_posterior(
+        "derive rate posterior for k = 3 errors in n = 20 bits "
+        "on the machine's grid")
+    assert got["ok"], got
+    assert got["value"] == "23940"
+    assert got["posterior"].constant_value == 23940
+    assert values["rate-posterior-3-20"] == Fraction(
+        got["posterior"].constant_value)
 
 
 def test_a_claim_one_away_from_its_proof_is_refused():
@@ -119,14 +140,14 @@ def test_the_record_refuses_a_float_value_and_an_unnamed_source():
 
 def test_the_report_names_every_record_and_its_verdict():
     text = rule.report()
-    assert text.startswith("DERIVE RULE (D24)  8 of 8")
+    assert text.startswith("DERIVE RULE (D24)  9 of 9")
     for row in rule.DECLARED:
         assert row.id in text
-    assert text.count("[derived]") == 8
+    assert text.count("[derived]") == 9
 
 
 def test_the_rule_s_own_checks_all_hold():
     got = rule.check()
     assert got["met"] == len(got["marks"]) == 4
     assert all(got["marks"].values())
-    assert got["count"] == {"derived": 8, "of": 8}
+    assert got["count"] == {"derived": 9, "of": 9}

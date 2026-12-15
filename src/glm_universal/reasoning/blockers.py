@@ -55,6 +55,8 @@ Exactness
 Counts are integers and rates are :class:`~fractions.Fraction`.  No float is
 constructed anywhere in this module.
 
+*Last altered 15 December 2026 (Phase 288: the ledger gains the rate posterior's normalising constant after 3 flips in 20 bits, 23940, added only after `reasoning.derive_rule.verify` re-derived it in a fresh interpreter; the probe and its pass mark are unchanged).*
+
 *Last altered 15 December 2026 (Phase 286: the probe gains six questions, one for each law the typed planner gained on 14 December 2026, and the pass mark is declared again before the widened probe is run: at least 13 of the 26 correct with at most 1 wrong).*
 
 *Last altered 14 December 2026 (Phase 285: the ledger carries five results more, one per law the typed planner gained this day, each added only after `reasoning.derive_rule.verify` re-derived its value in a fresh interpreter).*
@@ -739,6 +741,16 @@ def faculty_ledger() -> Tuple[Dict[str, object], ...]:
          "why": ("the decider reads 7/8 as an exact Fraction, and a fresh "
                  "interpreter re-derives it from the declared words and "
                  "alphabet size alone (record ud-kraft-0-01-011)"),
+         "measured_in": "glm_universal.reasoning.derive_rule"},
+        #  The rate posterior law of 15 December 2026, added here only after
+        #  the rule re-derived its value in a fresh interpreter (Phase 288).
+        {"result": "the rate posterior's normalising constant after 3 flips "
+                   "in 20 bits (23940)",
+         "class": "derived",
+         "why": ("the Beta(k + 1, n - k + 1) law gives "
+                 "(n + 1)!/(k!*(n - k)!), and a fresh interpreter re-derives "
+                 "23940 from the declared counts alone (record "
+                 "rate-posterior-3-20)"),
          "measured_in": "glm_universal.reasoning.derive_rule"},
     )
 

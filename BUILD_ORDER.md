@@ -6,11 +6,15 @@ Read [`AIM.md`](AIM.md) first (the why); this is the what-and-where. Each item n
 Items are ordered by **leverage on the aim**, not by size: a cheap derivation that composes
 existing facts outranks a large new register. Companion to directive D24.*
 
-**Created 14 December 2026. Last altered 15 December 2026** (item #4's last
-operation, the rate posterior of `runtime/derivation_two_frames`, is now a law of
-the typed planner and the frame reads its phrasing through
-`ask_rate_posterior` -- one reader, one refusal model -- with its benchmark
-declared before it was measured.  Before that, item #2's reach
+**Created 14 December 2026. Last altered 15 December 2026** (the rate-posterior
+law now carries a registered derivation, `rate-posterior-3-20`, with a
+fresh-interpreter script and a law test, and a ledger row only where
+`derive_rule.verify` returns `derived` -- it does -- so the ledger reads 8 of 12
+derived (66.66%) and the rule 9 of 9.  Before that, item #4's last operation,
+the rate posterior of `runtime/derivation_two_frames`, is a law of the typed
+planner and the frame reads its phrasing through `ask_rate_posterior` -- one
+reader, one refusal model -- with its benchmark declared before it was measured.
+Before that, item #2's reach
 probe is widened from twenty to twenty-six questions, one for each law item #4
 gained on 14 December 2026, and the pass mark is declared before the widened
 run at 13 of 26 with at most 1 wrong; the question path reads 25 of 26, 0
@@ -250,7 +254,20 @@ derives. Extend the exact-arithmetic `dynamics` cases into reusable templates.
 **Gate.** Each new derivation class passes its own pre-registered benchmark (≥90% exact,
 0 confident-wrong); each Lean-backed derive builds clean, 0 `sorry`.
 
-**Where it stands (15 December 2026, Phase 287).** The rate posterior is in the
+**Where it stands (15 December 2026, Phase 288).** The rate-posterior law
+now carries a registered derivation in `reasoning.derive_rule.DECLARED`:
+`rate-posterior-3-20`, the normalising constant `(n + 1)!/(k!*(n - k)!)`
+after 3 flips in 20 bits, 23940, worked out again in a fresh interpreter from
+the declared k and n alone.  The law test calls `ask_rate_posterior` and holds
+the record to the law's own constant (`Posterior.constant_value`).  The record
+was added to `blockers.faculty_ledger` only after `derive_rule.verify` returned
+`derived`; the rule reads **9 of 9** and the ledger reads **table 1,
+addressed 3, derived 8**, a share of **8/12 = 66.66%** (it was 7/11 = 63.63%).
+Reach is unchanged at 25 of 26 on the question path, so the round moves
+`derive` and is not a cleanup round.  No held check ran; generated document
+blocks were not refreshed because `corpus --refresh` is held.
+
+**Where it stood (15 December 2026, Phase 287).** The rate posterior is in the
 graph, and the frame reads through it.  `derive rate posterior for k = K errors
 in n = N bits [on the machine's grid]` is now the typed planner's **rate
 posterior** law: k and n are declared as counts (`k=3 errors; n=20 bits`, or

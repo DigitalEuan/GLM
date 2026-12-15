@@ -1,6 +1,41 @@
 # Whiteboard — the round in progress
 
-## No round in flight — the rate posterior reads through one law (15 December 2026, Phase 287)
+## No round in flight — the rate-posterior derivation enters the ledger (15 December 2026, Phase 288)
+
+**The line.** Add a registerable derivation for the rate-posterior law to
+`derive_rule.DECLARED` with a fresh-interpreter script and a law test, and add
+it to the ledger only where `verify` returns `derived`.
+
+**What was built.** `reasoning.derive_rule.DECLARED` gains
+`rate-posterior-3-20`: the posterior of the bit-flip rate after 3 flips in 20
+bits has normalising constant `(n + 1)!/(k!*(n - k)!) = 23940`.  Its script
+imports only `math.factorial` and `Fraction` and works 23940 out again from
+the declared k and n alone in a fresh interpreter.  `tests/test_derive_rule.py`
+calls `ask_rate_posterior` on the frame's phrasing and holds the record to the
+law's own `Posterior.constant_value` (23940).
+
+**Added only after `verify` passed.** `derive_rule` ran first and reported
+`[derived] rate-posterior-3-20: a fresh interpreter re-derived it exactly
+(23940.000000000000000), from the declared premises alone`; only then did
+`blockers.faculty_ledger` gain its row, as the round ledger's eighth derived
+result.  `derive_rule.report()` now reads **9 of 9 re-derived in a fresh
+interpreter**, and the ledger reads **table 1, addressed 3, derived 8**, a share
+of **8/12 = 66.66%** (it was 7/11 = 63.63%).
+
+**Seen.** `test_derive_rule.py`: **10 passed** (9 before; 1 new);
+`test_derive_dashboard.py`: **12 passed**.  `tools blockers --write` stored the
+new count.  Reach is unchanged at 25 of 26 on the question path and 2 of 26 on
+the grammar alone; `derived` rose, so by the metric this is **not** a cleanup
+round.  `FIGURES.md` and stale inline markers are refreshed; `tools dates`
+reads sound.  No held check ran; generated document blocks were not refreshed
+because `corpus --refresh` is held.
+
+**Next.** Continue `BUILD_ORDER.md` #4 with rate distortion, through the same
+one-reader pattern and with its benchmark declared before measuring.
+
+---
+
+## Stood — the rate posterior reads through one law (15 December 2026, Phase 287)
 
 **The line.** Continue `BUILD_ORDER.md` #4 with the rate posterior, through the
 same one-reader pattern as the other laws, with its benchmark declared before

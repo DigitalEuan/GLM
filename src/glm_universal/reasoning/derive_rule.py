@@ -2,7 +2,12 @@
 `derive`: a fresh interpreter re-derives it, and every claim matches.
 
 *Created 14 December 2026 (Phase 271, step 2 of `studies/GLM_PATCH_REVIEW.md`,
-directive D24). Last altered 14 December 2026 (Phase 285: five records for the
+directive D24). Last altered 15 December 2026 (Phase 288: a record for the rate
+posterior law the typed planner gained on 15 December 2026 -- its normalising
+constant after 3 flips in 20 bits, 23940, worked out again in a fresh
+interpreter from the declared k and n alone).*
+
+*Last altered 14 December 2026 (Phase 285: five records for the
 laws the typed planner gained this day -- the periodic eigenvalue, the step with
 a delta's transmission, the radix-2 butterfly count, the uniform maximum-entropy
 density and a code's Kraft sum -- each value worked out again in a fresh
@@ -269,6 +274,24 @@ DECLARED: Tuple[Derivation, ...] = (
             "d = int(p['d'])\n"
             "value = sum((Fraction(1, d ** len(w)) for w in words), "
             "Fraction(0))")),
+    #  The rate posterior law the typed planner gained on 15 December 2026
+    #  (Phase 287).  The value is the law's own normalising constant at the
+    #  declared counts, worked out again from the premises alone.
+    Derivation(
+        id="rate-posterior-3-20",
+        claim=("the posterior of the bit-flip rate after 3 flips in 20 bits "
+               "under a uniform prior has normalising constant "
+               "(n + 1)!/(k!*(n - k)!) = 23940"),
+        value=Fraction(23940),
+        premises={"k": "3", "n": "20"},
+        produced_by=("plan declared k=3 errors; n=20 bits at what is the "
+                     "rate posterior?"),
+        rederive=_script(
+            "from math import factorial\n"
+            "k = int(p['k'])\n"
+            "n = int(p['n'])\n"
+            "value = Fraction(factorial(n + 1), "
+            "factorial(k) * factorial(n - k))")),
 )
 
 

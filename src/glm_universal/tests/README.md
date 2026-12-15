@@ -13,6 +13,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 15 December 2026 (Phase 288): the row for `test_derive_rule.py` counts 10 tests -- the rate-posterior law's record, `rate-posterior-3-20`, is re-derived in a fresh interpreter and added to the ledger only after `derive_rule.verify` returns `derived`, so the rule reads 9 of 9 and the ledger reads 8 of 12 derived (66.66%).*
+
 *Last altered 15 December 2026 (Phase 287, `BUILD_ORDER.md` #4): the row for `test_derivation_planner.py` counts 86 tests and the row for `test_derivation_two.py` counts 44 -- the `derive rate posterior for k = K errors in n = N bits [on the machine's grid]` program of `runtime/derivation_two_frames` is the planner's rate-posterior law (`k=... errors; n=... bits [; grid=1 -]` premises answered by `coding_theory.rate_posterior`), the program's own four posteriors give its own normalising constant or formula, mode, grid peak and guard flag through it, its own `INCONSISTENT` refusal is the law's, four controls are refused at their own precondition, and the frame's own phrasing is read by `ask_rate_posterior`, so the frame parses nothing itself.*
 
 *Last altered 14 December 2026 (Phase 285): the row for `test_derive_rule.py` counts 9 tests -- five records more in `reasoning.derive_rule.DECLARED`, one per law the typed planner gained this day, each value re-derived in a fresh interpreter, each added to the ledger only where `verify` returned `derived`, and a test holding every record to its law's own answer; the ledger's derived share reads 7 of 11.*
@@ -405,7 +407,7 @@ if this README drifts from them.
 | `test_derivation_tasks.py` | 12 | Tests for the 30 pre-registered derivation tasks (roadmap P3) | — |
 | `test_derive_dashboard.py` | 12 | Tests for `reasoning.derive_dashboard` -- the aim's instrument | — |
 | `test_derive_facade.py` | 11 | Tests for `reasoning.derive_facade` -- one derive door, folded through the | — |
-| `test_derive_rule.py` | 9 | Tests for `reasoning.derive_rule` -- a derive counts only when a fresh | — |
+| `test_derive_rule.py` | 10 | Tests for `reasoning.derive_rule` -- a derive counts only when a fresh | — |
 | `test_derive_tasks.py` | 8 | Tests for `reasoning.derive_tasks` -- the planner's thirty tasks under the | — |
 | `test_formula_wheel_ranking.py` | 10 | Tests for the formula-wheel instrument check and the rank instrument | — |
 | `test_friction_four.py` | 11 | The fourth friction line: the address sample and the attractor census | — |

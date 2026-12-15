@@ -6,10 +6,13 @@ sentence to change if the aim ever changes. Companion to the D24 directive and
 `BUILD_ORDER.md`.*
 
 **Created 14 December 2026. Last altered 15 December 2026** (the rate-posterior
-operation of `runtime/derivation_two_frames` now reads through the typed
-planner's rate-posterior law, with its benchmark declared before it was
-measured, so the frame keeps no reader of its own; Phase 287.  Before that, the
-probe is
+law now carries a registered derivation, `rate-posterior-3-20`, re-derived in a
+fresh interpreter and added to the round ledger only after `derive_rule.verify`
+returned `derived`; the rule reads 9 of 9 and the ledger reads 8 of 12 derived,
+66.66%, with reach unchanged at 25 of 26.  Before that, the rate-posterior
+operation of `runtime/derivation_two_frames` reads through the typed planner's
+rate-posterior law, with its benchmark declared before it was measured, so the
+frame keeps no reader of its own; Phase 287.  Before that, the probe is
 widened to twenty-six questions -- the original twenty and one for each of the
 six laws the typed planner gained on 14 December 2026 -- and the pass mark is
 declared before the widened run at 13 of 26 with at most 1 wrong; the question

@@ -46,7 +46,7 @@
  "claim": "what is demonstrated here is coverage and mechanism, not reasoning: the probe measures how much open natural language the system takes at all, the ledger says which of table lookup, geometric addressing and derivation each measured result actually is, and the blockers name what stands between the two.",
  "figures": {
   "escalation.refused": 101,
-  "faculty.derived_count": 7,
+  "faculty.derived_count": 8,
   "lexicon.coverage": "59/88",
   "lexicon.coverage_with_forms": "71/88",
   "lexicon.out_of_lexicon": 29,
@@ -128,6 +128,12 @@
    "measured_in": "glm_universal.reasoning.derive_rule",
    "result": "the Kraft sum of the code 0, 01, 011 (7/8)",
    "why": "the decider reads 7/8 as an exact Fraction, and a fresh interpreter re-derives it from the declared words and alphabet size alone (record ud-kraft-0-01-011)"
+  },
+  {
+   "class": "derived",
+   "measured_in": "glm_universal.reasoning.derive_rule",
+   "result": "the rate posterior's normalising constant after 3 flips in 20 bits (23940)",
+   "why": "the Beta(k + 1, n - k + 1) law gives (n + 1)!/(k!*(n - k)!), and a fresh interpreter re-derives 23940 from the declared counts alone (record rate-posterior-3-20)"
   }
  ],
  "lexicon": {
@@ -864,7 +870,7 @@
   "reading": "the vector holds syntax counts only -- no name, no module, no path -- so a rate above chance is the geometry carrying something about the code",
   "usable": true
  },
- "source_digest": "580b050640705c7e408beebf06930d34e2e5c657f0d2d401f998bda736cd3744",
+ "source_digest": "a1d596388d449c4706fa84cb5dcd6d4a7e4f2b0c2d5fb65e024cdf63c26287f9",
  "unrecognised": 14,
  "vocabulary": {
   "baseline": {
