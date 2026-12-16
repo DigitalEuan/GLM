@@ -1,5 +1,36 @@
 # Whiteboard — the round in progress
 
+## No round in flight — prose definitions in later paragraphs (16 December 2026, Phase 307)
+
+**The line.** Take the named prose gap from Phase 306: definitions in later
+paragraphs — blockquoted labelled definitions continued across later quoted
+lines and paragraphs — while keeping the earlier 1,510 records and marks
+intact.
+
+**Declared before code.** `studies/PROSE_PARAGRAPHS_STUDY.md` §1 and
+`reasoning/prose_paragraph_tasks.py` were written first: seven blockquoted
+labelled definitions in the declared `## 1. The exact definitions` section of
+`SUBSTRATE_LIGHTSPEED_REPORT.md`, questions Q1-Q8, refusal controls QR1-QR2,
+old controls O1-O4 and marks Q1-Q6.
+
+**What was built.** `reasoning/prose_paragraphs.py` reads the blockquoted
+labels and their continued quoted lines and paragraphs with label-line
+addresses; `definition_harvest.py` adds them as kind `prose`. The harvest
+holds 1,518 records (1,213 structured, 45 prose, 260 YAML including this
+round's manifest).
+
+**Seen.** All 6 of 6 marks are met: 8 of 8 paragraph questions answer with
+provenance, both unknown terms refuse `no harvested definition`, the 4 old
+answers stay kept, no float is on the path, and Phase 302 (8 of 8), 303 (6 of 6),
+304 (6 of 6), 305 (6 of 6) and 306 (6 of 6) still hold with current stored
+measurements. `test_prose_paragraphs.py` has 26 tests; the CLI answers
+`what is the molar Planck constant?` and
+`what is the signal speed and refractive index?`.
+
+**Not run.** No held check ran and no Lean verification is claimed.
+
+**Next.** A general YAML grammar remains open, declared before code.
+
 ## No round in flight — prose definitions carried by code blocks (16 December 2026, Phase 306)
 
 **The line.** Take the named prose gap from Phase 305: definitions carried by

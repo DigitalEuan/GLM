@@ -1,0 +1,289 @@
+{
+ "float_sites": {},
+ "groups": {
+  "dialogue": [
+   {
+    "answered": true,
+    "failure": "",
+    "id": "Q1",
+    "missing": [],
+    "passed": true,
+    "question": "what is the molar Planck constant?",
+    "text": "molar planck constant: prose definition (paragraph:quoted-definition): `h·N_A = 19 951 563 564 467 157 / (5 × 10²⁵) J·s·mol⁻¹ = 3.990 312 712 893 43 × 10⁻¹⁰` — exact. *(`UBPLightspeed.molarPlanck_eq`)*; harvested: prose:source_material/ToDo/lean_to_add/aristotle_01/SUBSTRATE_LIGHTSPEED_REPORT.md#l73"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "Q2",
+    "missing": [],
+    "passed": true,
+    "question": "define the work anchor",
+    "text": "work anchor: prose definition (paragraph:quoted-definition): `κ` = joules **per mole** per unit of geometric work. The note's fitted value from 114 element pairs is `κ = 190 kJ/mol = 190 000 J·mol⁻¹`; harvested: prose:source_material/ToDo/lean_to_add/aristotle_01/SUBSTRATE_LIGHTSPEED_REPORT.md#l79"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "Q3",
+    "missing": [],
+    "passed": true,
+    "question": "what is work energy?",
+    "text": "work energy: prose definition (paragraph:quoted-definition): `E₁(κ) = κ / N_A`, joules per work unit; harvested: prose:source_material/ToDo/lean_to_add/aristotle_01/SUBSTRATE_LIGHTSPEED_REPORT.md#l85"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "Q4",
+    "missing": [],
+    "passed": true,
+    "question": "what does the tick mean",
+    "text": "tick: prose definition (paragraph:quoted-definition): `τ(κ) = h / E₁(κ)`, seconds. Equivalently `τ(κ) = h·N_A / κ`. *(`UBPLightspeed.tick_eq`)* This is the Planck–Einstein period of a quantum of energy `E₁`; harvested: prose:source_material/ToDo/lean_to_add/aristotle_01/SUBSTRATE_LIGHTSPEED_REPORT.md#l87"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "Q5",
+    "missing": [],
+    "passed": true,
+    "question": "what is the tick budget?",
+    "text": "tick budget: prose definition (paragraph:quoted-definition): `ν(T) = 24 + T`, dimensionless: 24 bit-shifts plus `T` ticks of TAX overhead. The note takes `T = T₀ = 3` for the vacuum; harvested: prose:source_material/ToDo/lean_to_add/aristotle_01/SUBSTRATE_LIGHTSPEED_REPORT.md#l91"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "Q6",
+    "missing": [],
+    "passed": true,
+    "question": "what is the cell duration and cell length?",
+    "text": "cell duration and cell length: prose definition (paragraph:quoted-definition): `T_cell(κ,T) = ν(T)·τ(κ)` seconds, and `ℓ_cell(κ,T) = c · T_cell(κ,T)` metres; harvested: prose:source_material/ToDo/lean_to_add/aristotle_01/SUBSTRATE_LIGHTSPEED_REPORT.md#l94"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "Q7",
+    "missing": [],
+    "passed": true,
+    "question": "what is the signal speed and refractive index?",
+    "text": "signal speed and refractive index: prose definition (paragraph:quoted-definition): For a region of TAX `T` against a reference TAX `T₀`, v(T) = ℓ_cell(κ,T₀) / (ν(T)·τ(κ)) = c·(24+T₀)/(24+T) n(T) = c / v(T) = (24+T)/(24+T₀) Both are independent of `κ`. *(`UBPLightspeed.signalSpeed`, `refIndex`)*; harvested: prose:source_material/ToDo/lean_to_add/aristotle_01/SUBSTRATE_LIGHTSPEED_REPORT.md#l102"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "Q8",
+    "missing": [],
+    "passed": true,
+    "question": "define the tick budget",
+    "text": "tick budget: prose definition (paragraph:quoted-definition): `ν(T) = 24 + T`, dimensionless: 24 bit-shifts plus `T` ticks of TAX overhead. The note takes `T = T₀ = 3` for the vacuum; harvested: prose:source_material/ToDo/lean_to_add/aristotle_01/SUBSTRATE_LIGHTSPEED_REPORT.md#l91"
+   }
+  ],
+  "old": [
+   {
+    "answered": true,
+    "failure": "",
+    "id": "O1",
+    "missing": [],
+    "passed": true,
+    "question": "what is acceleration?",
+    "text": "acceleration: rate of change of velocity: quantity; symbol a; unit m/s^2; dimension L T^-2; domain kinematics; concept (noun); dimension L T^-2; relations: derivative_of velocity, related_to force, caused_by force, measured_in meter_per_second_squared; harvested: registers.physics:acceleration, registers.lexicon:acceleration"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "O2",
+    "missing": [],
+    "passed": true,
+    "question": "what is a packing?",
+    "text": "packing: prose definition (copula:is): A packing is a finite set of unit squares, each given by a centre `(x_i, y_i)` and a spinor `u_i = (c_i, s_i) = (cos θ_i, sin θ_i)`; harvested: prose:source_material/ToDo/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p6.s0"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "O3",
+    "missing": [],
+    "passed": true,
+    "question": "what is a contact?",
+    "text": "contact: prose definition (table:object-definition): a pair whose best-axis slack is exactly 0; why it matters: the only way the gate's side is held; no contact, no obstruction; harvested: prose:source_material/ToDo/squares_in_squares/70-RELATIONAL.md#l19"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "O4",
+    "missing": [],
+    "passed": true,
+    "question": "what is K(n)?",
+    "text": "k(n): prose definition (codeblock:notation-line): ceil(sqrt n), exact via isqrt; harvested: prose:source_material/ToDo/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#l518"
+   }
+  ],
+  "refusal": [
+   {
+    "answered": false,
+    "failure": "",
+    "id": "QR1",
+    "missing": [],
+    "passed": true,
+    "question": "what is the unit of the zarl paragraph?",
+    "text": "refused: no harvested definition: no harvested definition for 'zarl paragraph'"
+   },
+   {
+    "answered": false,
+    "failure": "",
+    "id": "QR2",
+    "missing": [],
+    "passed": true,
+    "question": "what is the unit of the flarg definition?",
+    "text": "refused: no harvested definition: no harvested definition for 'flarg definition'"
+   }
+  ]
+ },
+ "held": 6,
+ "language": {
+  "counts": {
+   "prose": 45,
+   "yaml": 260
+  },
+  "fresh_records": 7,
+  "minima": {
+   "prose": 45,
+   "yaml": 260
+  },
+  "study_minimum": 259,
+  "verification": {
+   "checked": 1518,
+   "counts": {
+    "chemistry": 118,
+    "derivation": 11,
+    "fact": 4,
+    "form": 21,
+    "harmonics": 28,
+    "law": 2,
+    "lexicon": 149,
+    "mathematics": 22,
+    "measure": 64,
+    "molecules": 51,
+    "physics": 726,
+    "prose": 45,
+    "units": 17,
+    "yaml": 260
+   },
+   "derivations_rechecked": 11,
+   "failed": [],
+   "fresh_total": 1518,
+   "ok": true,
+   "records_total": 1518
+  },
+  "yaml": {
+   "studies": 259,
+   "witness": 1,
+   "yaml": 260
+  }
+ },
+ "marks": {
+  "Q1": true,
+  "Q2": true,
+  "Q3": true,
+  "Q4": true,
+  "Q5": true,
+  "Q6": true
+ },
+ "marks_declared": [
+  "Q1",
+  "Q2",
+  "Q3",
+  "Q4",
+  "Q5",
+  "Q6"
+ ],
+ "marks_met": [
+  "Q1",
+  "Q2",
+  "Q3",
+  "Q4",
+  "Q5",
+  "Q6"
+ ],
+ "marks_missed": [],
+ "module_digest": "0a1b7f71475f22f76149a1d134fd1641432991a96ef7848e85a95b029464b51e",
+ "of": 6,
+ "phase": 307,
+ "prior_studies": {
+  "phase_302": {
+   "held": 8,
+   "marks_missed": [],
+   "of": 8,
+   "stored_current": true
+  },
+  "phase_303": {
+   "held": 6,
+   "marks_missed": [],
+   "of": 6,
+   "stored_current": true
+  },
+  "phase_304": {
+   "held": 6,
+   "marks_missed": [],
+   "of": 6,
+   "stored_current": true
+  },
+  "phase_305": {
+   "held": 6,
+   "marks_missed": [],
+   "of": 6,
+   "stored_current": true
+  },
+  "phase_306": {
+   "held": 6,
+   "marks_missed": [],
+   "of": 6,
+   "stored_current": true
+  }
+ },
+ "shapes": {
+  "by_pattern": {
+   "paragraph:quoted-definition": 7
+  },
+  "records": 7,
+  "sources": {
+   "paragraphs": "832cc126e0301a1159145a4c74ee5ac8a73752e7977be438fcf4614bf333e28d"
+  },
+  "terms": [
+   "cell duration and cell length",
+   "molar planck constant",
+   "signal speed and refractive index",
+   "tick",
+   "tick budget",
+   "work anchor",
+   "work energy"
+  ]
+ },
+ "structured": {
+  "counts": {
+   "chemistry": 118,
+   "derivations": 11,
+   "facts": 4,
+   "forms": 21,
+   "harmonics": 28,
+   "laws": 2,
+   "lexicon": 149,
+   "mathematics": 22,
+   "measure_words": 64,
+   "molecules": 51,
+   "physics": 726,
+   "units": 17
+  },
+  "expected": {
+   "chemistry": 118,
+   "derivations": 11,
+   "facts": 4,
+   "forms": 21,
+   "harmonics": 28,
+   "laws": 2,
+   "lexicon": 149,
+   "mathematics": 22,
+   "measure_words": 64,
+   "molecules": 51,
+   "physics": 726,
+   "units": 17
+  },
+  "intact": true,
+  "records_total": 1213
+ }
+}

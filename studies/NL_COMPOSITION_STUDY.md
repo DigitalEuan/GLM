@@ -4,15 +4,17 @@
 
 **Question.** Can the GLM answer wider natural-language questions by composing the deterministic meanings already in the repository, and refuse clearly with the missing meaning named when it cannot derive an answer?
 
-**Verdict.** Yes on the declared benchmark. The harvest reads 1,510 deterministic meaning records with full facets and provenance from 16 sources (structured registers, prose definitions, code-block definitions and YAML data), and every record passes its live source check. Composition over those meanings answers all 10 full-meaning dialogues, all 14 composition dialogues and all 14 paraphrases; all 8 refusal controls refuse with the missing comparison class, condition, term, relation or unit named and no guess; all 8 old controls keep their previous answers. The word `hot` is the test case: its meaning carries `property_of temperature`, `opposite_of cold`, the temperature scale and six context readings (`hot` in `tea` is 363 K, on a `stellar_surface` 44,000 K). A question without its comparison class refuses `meaning incomplete` and names the missing class.
+**Verdict.** Yes on the declared benchmark. The harvest reads 1,518 deterministic meaning records with full facets and provenance from 17 sources (structured registers, prose definitions, later-paragraph definitions, code-block definitions and YAML data), and every record passes its live source check. Composition over those meanings answers all 10 full-meaning dialogues, all 14 composition dialogues and all 14 paraphrases; all 8 refusal controls refuse with the missing comparison class, condition, term, relation or unit named and no guess; all 8 old controls keep their previous answers. The word `hot` is the test case: its meaning carries `property_of temperature`, `opposite_of cold`, the temperature scale and six context readings (`hot` in `tea` is 363 K, on a `stellar_surface` 44,000 K). A question without its comparison class refuses `meaning incomplete` and names the missing class.
 
-**Deciding figure.** 8 of 8 marks met; 10 of 10 dialogues, 14 of 14 compositions, 14 of 14 paraphrases, 8 of 8 refusal controls and 8 of 8 old controls; 1,510 harvested records, 0 failed source checks, 11 derivations re-derived.
+**Deciding figure.** 8 of 8 marks met; 10 of 10 dialogues, 14 of 14 compositions, 14 of 14 paraphrases, 8 of 8 refusal controls and 8 of 8 old controls; 1,518 harvested records, 0 failed source checks, 11 derivations re-derived.
 
 **Recomputed by.** `glm_universal.reasoning.nl_composition.nl_composition_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
 *Created 15 December 2026 (Phase 302; pre-registered before code; the dialogues, paraphrases, refusal controls and marks were written with `reasoning/nl_composition_tasks.py` before the first run).*
+
+*Last altered 16 December 2026 (Phase 307: 7 later-paragraph prose records and this round's manifest join the harvest, so the total is 1,518 records (45 prose, 260 YAML); the 8 of 8 marks still hold. The paragraph round is in `PROSE_PARAGRAPHS_STUDY.md`).*
 
 *Last altered 16 December 2026 (Phase 306: 11 code-block prose records and this round's manifest join the harvest, so the total is 1,510 records (38 prose, 259 YAML); the 8 of 8 marks still hold. The code-block round is in `PROSE_CODEBLOCKS_STUDY.md`).*
 
@@ -61,7 +63,7 @@ Declared before the first run:
 
 ## 3. The harvest
 
-`reasoning/definition_harvest.py` reads 1,510 records from the sources already in the repository:
+`reasoning/definition_harvest.py` reads 1,518 records from the sources already in the repository:
 
 | source | records | what each record carries |
 |---|---:|---|
@@ -79,11 +81,12 @@ Declared before the first run:
 | `derive_rule.DECLARED` | 11 | claim, premises, exact value and fresh-interpreter re-derivation |
 | `prose_definitions` (supplied canonical document) | 6 | quoted definition sentence, term, sentence address, pattern and source |
 | `language_sources` (bullet prose, supplied contact model) | 6 | bold-term bullet definition, term, line address, pattern and source |
-| `language_sources` (YAML study manifests and packing witness) | 258 | study title, question, verdict and deciding figure, or the witness fields with exact rational side; YAML key-path address, pattern and source |
+| `language_sources` (YAML study manifests and packing witness) | 259 | study title, question, verdict and deciding figure, or the witness fields with exact rational side; YAML key-path address, pattern and source |
 | `prose_shapes` (definition tables and plain-term bullets) | 15 | object-table and term-table rows with their extra columns, and plain-term colon bullets; line address, pattern and source |
 | `prose_codeblocks` (notation lines and fenced equation blocks) | 11 | notation-block lines and fenced equation blocks introduced by a named statement; line address, pattern and source |
+| `prose_paragraphs` (later blockquoted definitions) | 7 | blockquoted labelled definitions with their continued quoted lines and paragraphs; label line address, pattern and source |
 
-Every record names its source and has a live source check: the verifier rebuilds every record from the source modules and live files, checks the required facets by kind, and re-runs the 11 derivations in a fresh interpreter. In the measurement `checked = 1510`, `fresh_total = 1510`, `derivations_rechecked = 11`, and `failed = []`.
+Every record names its source and has a live source check: the verifier rebuilds every record from the source modules and live files, checks the required facets by kind, and re-runs the 11 derivations in a fresh interpreter. In the measurement `checked = 1518`, `fresh_total = 1518`, `derivations_rechecked = 11`, and `failed = []`.
 
 The reader in `reasoning/nl_composition.py` composes these records: relation chains (`energy converts_to power`, then `power measured_in watt`), dimensions (`voltage drives current`, then current's register dimension `I`), exact units (`1 foot = 0.3048 metre`), laws and forms, facts with conditions, and contextual measure readings (`hot` in `tea` is 363 K at position 7/8). A relation or definition that is absent refuses with the missing relation, term, condition or comparison class named.
 
@@ -93,8 +96,8 @@ The reader in `reasoning/nl_composition.py` composes these records: relation cha
 
 | mark | result |
 |---|---|
-| **H1** | 1,510 records: 38 prose, 259 YAML, 726 physics, 118 chemistry, 51 molecules, 22 mathematics, 28 harmonics, 149 lexicon, 17 units, 2 laws, 21 forms, 4 facts, 64 measure words, 11 derivations; every record rich and complete; 0 minimum gaps |
-| **H2** | 1,510 of 1,510 records pass the live source check; 11 of 11 derivations re-derived; 0 failed; fresh harvest agrees |
+| **H1** | 1,518 records: 45 prose, 260 YAML, 726 physics, 118 chemistry, 51 molecules, 22 mathematics, 28 harmonics, 149 lexicon, 17 units, 2 laws, 21 forms, 4 facts, 64 measure words, 11 derivations; every record rich and complete; 0 minimum gaps |
+| **H2** | 1,518 of 1,518 records pass the live source check; 11 of 11 derivations re-derived; 0 failed; fresh harvest agrees |
 | **M1** | 10 of 10 full-meaning dialogues pass (`D1`–`D10`): acceleration, energy, temperature, carbon, water, foot, speed law, kinetic energy formula, hot, pure-water pH |
 | **M2** | 14 of 14 composition dialogues pass (`C1`–`C14`): relations, units, dimensions, cross-source chains and contextual measures |
 | **M3** | 14 of 14 paraphrases pass (`P1`–`P14`) |

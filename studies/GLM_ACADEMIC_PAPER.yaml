@@ -37,6 +37,8 @@ file_refs:
   - reasoning/nl_composition.py
   - reasoning/prose_code_tasks.py
   - reasoning/prose_codeblocks.py
+  - reasoning/prose_paragraph_tasks.py
+  - reasoning/prose_paragraphs.py
   - reasoning/prose_shapes.py
   - reasoning/salvage_second.py
   - reasoning/spatial_arithmetic.py
@@ -377,6 +379,7 @@ related:
 - PROBE_ORACLE_STUDY
 - PROSE_CODEBLOCKS_STUDY
 - PROSE_DEFINITIONS_STUDY
+- PROSE_PARAGRAPHS_STUDY
 - PROSE_SHAPES_STUDY
 - PROTECTED_TAG_STUDY
 - PYTHON_SPEECH_STUDY

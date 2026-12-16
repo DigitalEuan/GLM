@@ -5,6 +5,10 @@ fenced code blocks: a notation block and labelled equation blocks.
 ``reasoning/prose_code_tasks.py`` and ``studies/PROSE_CODEBLOCKS_STUDY.md``
 before this module).*
 
+*Last altered 16 December 2026 (Phase 307: the module digest also covers the
+later-paragraph reader and its declared tasks, and the total check accepts the
+later records while keeping the 1,510 baseline intact).*
+
 This module adds two declared code-block prose shapes beyond the tables,
 plain-term bullets and labelled sentences already harvested:
 
@@ -54,6 +58,8 @@ DATA_PATH = (Path(__file__).resolve().parent / "_data"
 _SOURCES: Tuple[str, ...] = (
     "reasoning/prose_codeblocks.py",
     "reasoning/prose_code_tasks.py",
+    "reasoning/prose_paragraphs.py",
+    "reasoning/prose_paragraph_tasks.py",
     "reasoning/prose_shapes.py",
     "reasoning/prose_shape_tasks.py",
     "reasoning/language_sources.py",
@@ -343,7 +349,7 @@ def prose_code_report(session=None) -> Dict[str, object]:
         and len(yaml_records) >= T.YAML_MINIMUM
         and len(studies) >= T.STUDY_MINIMUM
         and structured_ok
-        and len(all_records) == T.TOTAL_RECORDS)
+        and len(all_records) >= T.TOTAL_RECORDS)
 
     dialogue_rows = _group(session, T.DIALOGUES, True)
     refusal_rows = _group(session, T.REFUSAL_CONTROLS, False)

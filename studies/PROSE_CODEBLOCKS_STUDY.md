@@ -4,15 +4,17 @@
 
 **Question.** Can the definition harvest read definitions carried by fenced code blocks — a notation block and labelled equation blocks — while keeping the earlier 1,498 records and the marks already held intact?
 
-**Verdict.** Yes on the declared benchmark. The harvest now holds 1,510 records: the 1,213 structured records unchanged, 38 prose records (the 27 earlier records plus 11 new code-block records), and 259 YAML records (258 study manifests including this study's own, plus the supplied packing witness). The 11 new prose records are 8 notation-block lines from the canonical squares document and 3 fenced equation blocks from two supplied evidence READMEs. The eight declared questions answer with provenance; the two unknown terms refuse with the named gap; the four old answers and the marks of Phases 302, 303, 304 and 305 still hold.
+**Verdict.** Yes on the declared benchmark. The harvest now holds 1,510 records: the 1,213 structured records unchanged, 38 prose records (the 27 earlier records plus 11 new code-block records), and 259 YAML records (258 study manifests including this study's own, plus the supplied packing witness). The 11 new prose records are 8 notation-block lines from the canonical squares document and 3 fenced equation blocks from two supplied evidence READMEs. The eight declared questions answer with provenance; the two unknown terms refuse with the named gap; the four old answers and the marks of Phases 302, 303, 304 and 305 still hold. Phase 307 adds 7 later-paragraph prose records and its own manifest (`PROSE_PARAGRAPHS_STUDY.md`), so the harvest now holds 1,518 records (1,213 structured, 45 prose and 260 YAML), and the 6 of 6 marks still hold.
 
-**Deciding figure.** 6 of 6 marks met; 1,510 total records (1,213 structured, 38 prose and 259 YAML), 0 failed live source checks, 11 new records from three supplied prose sources, 8 of 8 questions answered with provenance, 2 of 2 unknown-term refusals kept, 4 of 4 old answers kept, no float site on the path, and the Phase 302 (8 of 8), 303 (6 of 6), 304 (6 of 6) and 305 (6 of 6) marks still hold.
+**Deciding figure.** 6 of 6 marks met; 1,518 total records at the close of Phase 307 (1,213 structured, 45 prose and 260 YAML; 1,510 at this study's own close), 0 failed live source checks, 11 new records from three supplied prose sources, 8 of 8 questions answered with provenance, 2 of 2 unknown-term refusals kept, 4 of 4 old answers kept, no float site on the path, and the Phase 302 (8 of 8), 303 (6 of 6), 304 (6 of 6) and 305 (6 of 6) marks still hold.
 
 **Recomputed by.** `glm_universal.reasoning.prose_codeblocks.prose_code_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
 *Created 16 December 2026 (Phase 306; pre-registered before code).*
+
+*Last altered 16 December 2026 (Phase 307: 7 later-paragraph prose records and this round's manifest join the harvest; the live check now covers 1,518 records and the stored measurement is re-taken. The paragraph round is in `PROSE_PARAGRAPHS_STUDY.md`).*
 
 *Last altered 16 December 2026 (Phase 306 review: the fenced equation reader now requires the declared `text` info string and ignores other fences; the test file reads 26 tests).*
 
@@ -74,8 +76,8 @@ The eight questions are:
 
 | mark | result |
 |---|---|
-| **C1** | Holds: 11 new records (8 notation-block lines and 3 fenced equation blocks) with their declared terms; 38 prose and 259 YAML records (258 studies, 1 witness); 1,213 structured records intact; total 1,510. |
-| **C2** | Holds: 1,510 of 1,510 records pass the live source check, 0 failed, 11 derivations re-derived; the 11 new records are re-extracted live and a changed field fails the check. |
+| **C1** | Holds: 11 new records (8 notation-block lines and 3 fenced equation blocks) with their declared terms; 45 prose and 260 YAML records (259 studies, 1 witness) at the close of Phase 307; 1,213 structured records intact; total 1,518 (1,510 at this study's own close). |
+| **C2** | Holds: 1,518 of 1,518 records pass the live source check, 0 failed, 11 derivations re-derived; the 11 new records are re-extracted live and a changed field fails the check. |
 | **C3** | Holds: 8 of 8 code-block questions answer with their declared fragments and the source address. |
 | **C4** | Holds: the earlier 1,498 records are intact; 4 of 4 old answers kept; both unknown terms refuse `no harvested definition`. |
 | **C5** | Holds: no float site in `reasoning/prose_codeblocks.py` or `reasoning/prose_code_tasks.py`. |
@@ -85,7 +87,7 @@ The eight questions are:
 
 ## 5. What is not claimed
 
-No Lean theorem or build is claimed this round. Lean is not installed here. The standing corpus checks, cache census, pinned takes and sign-off gates are held and not run. The code-block reader reads the declared notation block and the declared `text` fences in the `## Definition` sections; it is not a general Markdown code-block parser, and it does not read definitions in later paragraphs or a general YAML grammar. A source edit changes a source digest, so the stored measurement is named stale until re-taken.
+No Lean theorem or build is claimed this round. Lean is not installed here. The standing corpus checks, cache census, pinned takes and sign-off gates are held and not run. The code-block reader reads the declared notation block and the declared `text` fences in the `## Definition` sections; it is not a general Markdown code-block parser, and it does not read definitions in later paragraphs or a general YAML grammar (Phase 307 extends the harvest to blockquoted definitions in later paragraphs by `PROSE_PARAGRAPHS_STUDY.md`; a general YAML grammar stays open). A source edit changes a source digest, so the stored measurement is named stale until re-taken.
 
 ## 6. How another shape joins
 

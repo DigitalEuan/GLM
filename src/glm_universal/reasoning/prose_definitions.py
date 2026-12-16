@@ -4,6 +4,10 @@
 ``reasoning/prose_definition_tasks.py`` and ``studies/PROSE_DEFINITIONS_STUDY.md``
 before this module).*
 
+*Last altered 16 December 2026 (Phase 307: the module digest also covers the
+later-paragraph reader and its declared tasks; the stored measurement is
+re-taken with the new prose records and this round's study manifest).*
+
 *Last altered 16 December 2026 (Phase 306: the Phase 303 prose list is scoped
 to the records its own extractor returns, so later code-block records from the
 same canonical source leave the P1/P2 baseline intact).*
@@ -79,6 +83,8 @@ _SOURCES: Tuple[str, ...] = (
     "reasoning/prose_shape_tasks.py",
     "reasoning/prose_codeblocks.py",
     "reasoning/prose_code_tasks.py",
+    "reasoning/prose_paragraphs.py",
+    "reasoning/prose_paragraph_tasks.py",
     "knowledge/reader.py",
     "knowledge/answer.py",
     "runtime/router.py",

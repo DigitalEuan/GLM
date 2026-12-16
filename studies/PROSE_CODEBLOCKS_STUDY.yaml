@@ -7,10 +7,11 @@
 # Last altered 16 December 2026 (study_manifest --sync).
 
 controls: []
-deciding_figure: 6 of 6 marks met; 1,510 total records (1,213 structured, 38 prose and 259 YAML), 0 failed
-  live source checks, 11 new records from three supplied prose sources, 8 of 8 questions answered with
-  provenance, 2 of 2 unknown-term refusals kept, 4 of 4 old answers kept, no float site on the path, and
-  the Phase 302 (8 of 8), 303 (6 of 6), 304 (6 of 6) and 305 (6 of 6) marks still hold.
+deciding_figure: 6 of 6 marks met; 1,518 total records at the close of Phase 307 (1,213 structured, 45
+  prose and 260 YAML; 1,510 at this study's own close), 0 failed live source checks, 11 new records from
+  three supplied prose sources, 8 of 8 questions answered with provenance, 2 of 2 unknown-term refusals
+  kept, 4 of 4 old answers kept, no float site on the path, and the Phase 302 (8 of 8), 303 (6 of 6),
+  304 (6 of 6) and 305 (6 of 6) marks still hold.
 directives: []
 evidence: []
 faculty: unknown
@@ -94,5 +95,7 @@ verdict: 'Yes on the declared benchmark. The harvest now holds 1,510 records: th
   records are 8 notation-block lines from the canonical squares document and 3 fenced equation blocks
   from two supplied evidence READMEs. The eight declared questions answer with provenance; the two unknown
   terms refuse with the named gap; the four old answers and the marks of Phases 302, 303, 304 and 305
+  still hold. Phase 307 adds 7 later-paragraph prose records and its own manifest (`PROSE_PARAGRAPHS_STUDY.md`),
+  so the harvest now holds 1,518 records (1,213 structured, 45 prose and 260 YAML), and the 6 of 6 marks
   still hold.'
 wobble_deps: []

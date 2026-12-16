@@ -9,6 +9,10 @@ before this code or its measurement).*
 the harvest and render through the same meaning path; the source digest covers
 the language modules too).*
 
+*Last altered 16 December 2026 (Phase 307: the module digest also covers the
+later-paragraph reader and its declared tasks; the stored measurement is
+re-taken with the new prose records and this round's study manifest).*
+
 *Last altered 16 December 2026 (Phase 306: the module digest also covers the
 code-block reader and its declared tasks; the stored measurement is re-taken
 with the new prose records and this round's study manifest).*
@@ -621,6 +625,8 @@ _SOURCES: Tuple[str, ...] = (
     "reasoning/prose_shape_tasks.py",
     "reasoning/prose_codeblocks.py",
     "reasoning/prose_code_tasks.py",
+    "reasoning/prose_paragraphs.py",
+    "reasoning/prose_paragraph_tasks.py",
     "knowledge/reader.py",
     "knowledge/answer.py",
     "reasoning/measure_view.py",

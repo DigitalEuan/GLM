@@ -1,0 +1,99 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 16 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: 6 of 6 marks met; 1,518 total records (1,213 structured, 45 prose and 260 YAML), 0 failed
+  live source checks, 7 new records from one supplied report, 8 of 8 questions answered with provenance,
+  2 of 2 unknown-term refusals kept, 4 of 4 old answers kept, no float site on the path, and the Phase
+  302 (8 of 8), 303 (6 of 6), 304 (6 of 6), 305 (6 of 6) and 306 (6 of 6) marks still hold.
+directives: []
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - reasoning/definition_harvest.py
+  - reasoning/prose_paragraph_tasks.py
+  - reasoning/prose_paragraphs.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: PROSE_PARAGRAPHS_STUDY.md
+  test:
+  - test_prose_paragraphs.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: PROSE_PARAGRAPHS_STUDY
+junctions: []
+last_altered: 16 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - Q1
+  - Q2
+  - Q3
+  - Q4
+  - Q5
+  - Q6
+  met:
+  - Q1
+  - Q2
+  - Q3
+  - Q4
+  - Q5
+  - Q6
+  missed: []
+perturbations: []
+phase: 307
+predecessors: []
+question: Can the definition harvest read labelled definitions that sit in later blockquoted paragraphs
+  and continue across later quoted lines and paragraphs — including a quoted fenced block — while keeping
+  the earlier 1,510 records and the marks already held intact?
+recomputed_by: '`glm_universal.reasoning.prose_paragraphs.prose_paragraph_report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 0-what-this-document-is
+  heading: 0. What this document is
+- anchor: 1-what-is-pre-registered-before-code
+  heading: 1. What is pre-registered, before code
+- anchor: 2-the-marks
+  heading: 2. The marks
+- anchor: 3-the-shape-and-the-reader
+  heading: 3. The shape and the reader
+- anchor: 4-what-came-out
+  heading: 4. What came out
+- anchor: 5-what-is-not-claimed
+  heading: 5. What is not claimed
+- anchor: 6-how-another-shape-joins
+  heading: 6. How another shape joins
+- anchor: 7-re-running-it
+  heading: 7. Re-running it
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: Prose definitions in later paragraphs — blockquoted labelled definitions
+verdict: 'Yes on the declared benchmark. The harvest now holds 1,518 records: the 1,213 structured records
+  unchanged, 45 prose records (the 38 earlier records plus 7 new blockquoted definition records), and
+  260 YAML records (259 study manifests including this study''s own, plus the supplied packing witness).
+  The 7 new prose records are the seven labelled definitions in the declared `## 1. The exact definitions`
+  section of `SUBSTRATE_LIGHTSPEED_REPORT.md`, read with their continued quoted lines and paragraphs.
+  The eight declared questions answer with provenance; the two unknown terms refuse with the named gap;
+  the four old answers and the marks of Phases 302, 303, 304, 305 and 306 still hold.'
+wobble_deps: []

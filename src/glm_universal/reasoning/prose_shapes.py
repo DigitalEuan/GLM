@@ -5,6 +5,10 @@ markdown definition tables and plain-term colon bullets.
 ``reasoning/prose_shape_tasks.py`` and ``studies/PROSE_SHAPES_STUDY.md``
 before this module).*
 
+*Last altered 16 December 2026 (Phase 307: the module digest also covers the
+later-paragraph reader and its declared tasks; the stored measurement is
+re-taken with the new prose records and this round's study manifest).*
+
 *Last altered 16 December 2026 (Phase 306: the module digest also covers the
 code-block reader and its declared tasks, the total check accepts the later
 Phase 306 records while keeping the 1,498 baseline intact, and the Phase 303
@@ -61,6 +65,8 @@ _SOURCES: Tuple[str, ...] = (
     "reasoning/prose_shape_tasks.py",
     "reasoning/prose_codeblocks.py",
     "reasoning/prose_code_tasks.py",
+    "reasoning/prose_paragraphs.py",
+    "reasoning/prose_paragraph_tasks.py",
     "reasoning/definition_harvest.py",
     "reasoning/language_sources.py",
     "reasoning/language_tasks.py",

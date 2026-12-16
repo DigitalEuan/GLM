@@ -5,6 +5,10 @@ already held by the repository, harvested with their full facets and sources.
 ``studies/NL_COMPOSITION_STUDY.md`` and measured by
 ``reasoning/nl_composition.py``).*
 
+*Last altered 16 December 2026 (Phase 307: later-paragraph blockquoted
+prose records join the language harvest; the earlier prose and YAML records
+are unchanged).*
+
 *Last altered 16 December 2026 (Phase 306: notation-line and fenced
 equation-block prose records join the language harvest; the earlier prose and
 YAML records are unchanged).*
@@ -523,11 +527,13 @@ def _harvest_language(h: Harvest) -> None:
     from . import language_sources as ls
     from . import prose_codeblocks as pc
     from . import prose_definitions as pd
+    from . import prose_paragraphs as pp
     from . import prose_shapes as ps
     rows = (tuple(pd.extract_records())
             + tuple(ls.extract_prose_records())
             + tuple(ps.extract_records())
-            + tuple(pc.extract_records()))
+            + tuple(pc.extract_records())
+            + tuple(pp.extract_records()))
     for row in rows:
         facets = (("gloss", row["gloss"]),
                   ("address", row["address"]),
