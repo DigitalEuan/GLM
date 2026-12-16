@@ -8,7 +8,7 @@
 
 controls: []
 deciding_figure: 8 of 8 marks met; 10 of 10 dialogues, 14 of 14 compositions, 14 of 14 paraphrases, 8
-  of 8 refusal controls and 8 of 8 old controls; 1,580 harvested records, 0 failed source checks, 11 derivations
+  of 8 refusal controls and 8 of 8 old controls; 1,581 harvested records, 0 failed source checks, 11 derivations
   re-derived.
 directives: []
 evidence: []
@@ -101,7 +101,7 @@ successors: []
 superseded_by: ''
 supersedes: []
 title: Wider natural-language composition — meanings, context and the definition harvest
-verdict: 'Yes on the declared benchmark. The harvest reads 1,580 deterministic meaning records with full
+verdict: 'Yes on the declared benchmark. The harvest reads 1,581 deterministic meaning records with full
   facets and provenance from 18 sources (structured registers, prose definitions, later-paragraph definitions,
   code-block definitions, YAML data and general YAML scalar paths), and every record passes its live source
   check. Composition over those meanings answers all 10 full-meaning dialogues, all 14 composition dialogues

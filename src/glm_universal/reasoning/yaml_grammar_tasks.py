@@ -13,6 +13,10 @@ sequences and scalar leaves, with the YAML path as the term and address.
 The earlier 1,518 records and the marks of Phases 302 to 307 stay intact.
 
 *Created 16 December 2026 (Phase 308; pre-registered before code).*
+
+*Last altered 16 December 2026 (Phase 309: the new SCHOOL_PHRASES_STUDY
+manifest joins the live YAML set; the Phase 308 declared minima and the 61
+scalar paths are unchanged).**
 """
 
 from __future__ import annotations

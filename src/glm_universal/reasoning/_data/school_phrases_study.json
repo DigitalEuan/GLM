@@ -1,0 +1,244 @@
+{
+ "float_sites": {},
+ "groups": {
+  "dialogue": [
+   {
+    "answer": "d/dx (x^3) = 3x^2 [exact, by the school form derivative: the derivative polynomial in x]",
+    "id": "E1",
+    "missing": [],
+    "ok": true,
+    "passed": true,
+    "question": "what is the derivative of x cubed?"
+   },
+   {
+    "answer": "d/dx (2x^2 + 3x) = 4x + 3 [exact, by the school form derivative: the derivative polynomial in x]",
+    "id": "E2",
+    "missing": [],
+    "ok": true,
+    "passed": true,
+    "question": "what is the derivative of 2x squared + 3x?"
+   },
+   {
+    "answer": "F(2) - F(0) = 8/3 [exact, by the school form definite-integral: the antiderivative evaluated at the upper limit less the lower]",
+    "id": "E3",
+    "missing": [],
+    "ok": true,
+    "passed": true,
+    "question": "what is the integral from 0 to 2 of x squared dx?"
+   },
+   {
+    "answer": "x^2 + 2x + x^2 = 2x^2 + 2x [exact, by the school form like-terms: the polynomial in x, descending]",
+    "id": "E4",
+    "missing": [],
+    "ok": true,
+    "passed": true,
+    "question": "simplify x squared + 2x + x squared"
+   },
+   {
+    "answer": "b^2 - 4ac = 1; the roots are x = 2, x = 3 [exact, by the school form quadratic-roots: the exact rational roots]",
+    "id": "E5",
+    "missing": [],
+    "ok": true,
+    "passed": true,
+    "question": "find the roots of x squared - 5x + 6 = 0"
+   },
+   {
+    "answer": "d/dx (x^4) = 4x^3 [exact, by the school form derivative: the derivative polynomial in x]",
+    "id": "E6",
+    "missing": [],
+    "ok": true,
+    "passed": true,
+    "question": "what is the derivative of x to the fourth power?"
+   },
+   {
+    "answer": "F(3) - F(1) = 20 [exact, by the school form definite-integral: the antiderivative evaluated at the upper limit less the lower]",
+    "id": "E7",
+    "missing": [],
+    "ok": true,
+    "passed": true,
+    "question": "what is the integral from 1 to 3 of x cubed dx?"
+   },
+   {
+    "answer": "3x^2 + x^2 = 4x^2 [exact, by the school form like-terms: the polynomial in x, descending]",
+    "id": "E8",
+    "missing": [],
+    "ok": true,
+    "passed": true,
+    "question": "simplify 3x to the power 2 + x to the power 2"
+   }
+  ],
+  "old": [
+   {
+    "answer": "d/dx (4x^3 - 2x^2 + 7x - 9) = 12x^2 - 4x + 7 [exact, by the school form derivative: the derivative polynomial in x]",
+    "id": "O1",
+    "missing": [],
+    "ok": true,
+    "passed": true,
+    "question": "find the derivative of f(x) = 4x^3 - 2x^2 + 7x - 9"
+   },
+   {
+    "answer": "F(2) - F(0) = 12 [exact, by the school form definite-integral: the antiderivative evaluated at the upper limit less the lower]",
+    "id": "O2",
+    "missing": [],
+    "ok": true,
+    "passed": true,
+    "question": "evaluate the definite integral: the integral from 0 to 2 of (3x^2 + 2x) dx"
+   },
+   {
+    "answer": "2(3x - 4) + 5x = 11x - 8 [exact, by the school form like-terms: the polynomial in x, descending]",
+    "id": "O3",
+    "missing": [],
+    "ok": true,
+    "passed": true,
+    "question": "simplify the expression: 2(3x - 4) + 5x"
+   },
+   {
+    "answer": "b^2 - 4ac = 1; the roots are x = 2, x = 3 [exact, by the school form quadratic-roots: the exact rational roots]",
+    "id": "O4",
+    "missing": [],
+    "ok": true,
+    "passed": true,
+    "question": "find the roots of x^2 - 5x + 6 = 0"
+   }
+  ],
+  "phrases": [
+   {
+    "expression": "x^2",
+    "passed": true,
+    "phrase": "squared",
+    "read": "derivative",
+    "target": "^2"
+   },
+   {
+    "expression": "x^3",
+    "passed": true,
+    "phrase": "cubed",
+    "read": "derivative",
+    "target": "^3"
+   },
+   {
+    "expression": "x^4",
+    "passed": true,
+    "phrase": "to the fourth power",
+    "read": "derivative",
+    "target": "^4"
+   },
+   {
+    "expression": "x^2",
+    "passed": true,
+    "phrase": "to the power 2",
+    "read": "derivative",
+    "target": "^2"
+   }
+  ],
+  "refusal": [
+   {
+    "answer": "unsolved: 'x to the banana power' is not a polynomial in x alone; it names banana, power, the, to (and the grammar: resolve: 'derivative of x to the banana power' names no carrier in any enabled domain)",
+    "id": "ER1",
+    "missing": [],
+    "ok": false,
+    "passed": true,
+    "question": "what is the derivative of x to the banana power?"
+   },
+   {
+    "answer": "refused: UNKNOWN_STEP: the planner does not answer 'what is the derivative of sin(x)' ('sin(x)' is not a polynomial in x alone; it names sin(x))",
+    "id": "ER2",
+    "missing": [],
+    "ok": false,
+    "passed": true,
+    "question": "what is the derivative of sin(x) squared?"
+   }
+  ]
+ },
+ "held": 6,
+ "language": {
+  "prose": 45,
+  "structured": 1213,
+  "total": 1581,
+  "yaml": 323
+ },
+ "marks": {
+  "E1": true,
+  "E2": true,
+  "E3": true,
+  "E4": true,
+  "E5": true,
+  "E6": true
+ },
+ "marks_declared": [
+  "E1",
+  "E2",
+  "E3",
+  "E4",
+  "E5",
+  "E6"
+ ],
+ "marks_met": [
+  "E1",
+  "E2",
+  "E3",
+  "E4",
+  "E5",
+  "E6"
+ ],
+ "marks_missed": [],
+ "module_digest": "421caade7391c35d6b6096cba16c7f41603b20812aaca8e6160a6dbe770adccc",
+ "of": 6,
+ "phase": 309,
+ "prior_studies": {
+  "phase_302": {
+   "expected_held": 8,
+   "held": 8,
+   "of": 8,
+   "stored_current": true
+  },
+  "phase_303": {
+   "expected_held": 6,
+   "held": 6,
+   "of": 6,
+   "stored_current": true
+  },
+  "phase_304": {
+   "expected_held": 6,
+   "held": 6,
+   "of": 6,
+   "stored_current": true
+  },
+  "phase_305": {
+   "expected_held": 6,
+   "held": 6,
+   "of": 6,
+   "stored_current": true
+  },
+  "phase_306": {
+   "expected_held": 6,
+   "held": 6,
+   "of": 6,
+   "stored_current": true
+  },
+  "phase_307": {
+   "expected_held": 6,
+   "held": 6,
+   "of": 6,
+   "stored_current": true
+  },
+  "phase_308": {
+   "expected_held": 6,
+   "held": 6,
+   "of": 6,
+   "stored_current": true
+  }
+ },
+ "school_forty": {
+  "cases": 40,
+  "held": 12,
+  "of": 12,
+  "read_right": 26,
+  "read_wrong": 0,
+  "right": 25,
+  "wrong": 0
+ },
+ "sources": {
+  "yaml": "ad256ca63b85e77d70266d1488a4648213e3d4cdb9b9652fee54c3f4172c404f"
+ }
+}

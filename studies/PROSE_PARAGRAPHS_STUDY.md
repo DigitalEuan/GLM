@@ -4,15 +4,17 @@
 
 **Question.** Can the definition harvest read labelled definitions that sit in later blockquoted paragraphs and continue across later quoted lines and paragraphs — including a quoted fenced block — while keeping the earlier 1,510 records and the marks already held intact?
 
-**Verdict.** Yes on the declared benchmark. The harvest now holds 1,518 records: the 1,213 structured records unchanged, 45 prose records (the 38 earlier records plus 7 new blockquoted definition records), and 260 YAML records (259 study manifests including this study's own, plus the supplied packing witness). The 7 new prose records are the seven labelled definitions in the declared `## 1. The exact definitions` section of `SUBSTRATE_LIGHTSPEED_REPORT.md`, read with their continued quoted lines and paragraphs. The eight declared questions answer with provenance; the two unknown terms refuse with the named gap; the four old answers and the marks of Phases 302, 303, 304, 305 and 306 still hold. Phase 308 adds 61 general YAML scalar-path records and its own manifest (`YAML_GRAMMAR_STUDY.md`), so the harvest now holds 1,580 records (1,213 structured, 45 prose and 322 YAML), and the 6 of 6 marks still hold.
+**Verdict.** Yes on the declared benchmark. The harvest now holds 1,518 records: the 1,213 structured records unchanged, 45 prose records (the 38 earlier records plus 7 new blockquoted definition records), and 260 YAML records (259 study manifests including this study's own, plus the supplied packing witness). The 7 new prose records are the seven labelled definitions in the declared `## 1. The exact definitions` section of `SUBSTRATE_LIGHTSPEED_REPORT.md`, read with their continued quoted lines and paragraphs. The eight declared questions answer with provenance; the two unknown terms refuse with the named gap; the four old answers and the marks of Phases 302, 303, 304, 305 and 306 still hold. Phase 308 adds 61 general YAML scalar-path records and its own manifest (`YAML_GRAMMAR_STUDY.md`); Phase 309 adds its own manifest (`SCHOOL_PHRASES_STUDY.md`), so the harvest now holds 1,581 records (1,213 structured, 45 prose and 323 YAML), and the 6 of 6 marks still hold.
 
-**Deciding figure.** 6 of 6 marks met; 1,580 total records at the close of Phase 308 (1,213 structured, 45 prose and 322 YAML; 1,518 at this study's own close), 0 failed live source checks, 7 new records from one supplied report, 8 of 8 questions answered with provenance, 2 of 2 unknown-term refusals kept, 4 of 4 old answers kept, no float site on the path, and the Phase 302 (8 of 8), 303 (6 of 6), 304 (6 of 6), 305 (6 of 6) and 306 (6 of 6) marks still hold.
+**Deciding figure.** 6 of 6 marks met; 1,581 total records at the close of Phase 309 (1,213 structured, 45 prose and 323 YAML; 1,518 at this study's own close), 0 failed live source checks, 7 new records from one supplied report, 8 of 8 questions answered with provenance, 2 of 2 unknown-term refusals kept, 4 of 4 old answers kept, no float site on the path, and the Phase 302 (8 of 8), 303 (6 of 6), 304 (6 of 6), 305 (6 of 6) and 306 (6 of 6) marks still hold.
 
 **Recomputed by.** `glm_universal.reasoning.prose_paragraphs.prose_paragraph_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
 *Created 16 December 2026 (Phase 307; pre-registered before code).*
+
+*Last altered 16 December 2026 (Phase 309: the new `SCHOOL_PHRASES_STUDY.md` manifest joins the harvest; the live check now covers 1,581 records and the stored measurement is re-taken. The spoken-power round is in `SCHOOL_PHRASES_STUDY.md`).*
 
 *Last altered 16 December 2026 (Phase 308: 61 general YAML scalar-path records and this round's manifest join the harvest; the live check now covers 1,580 records and the stored measurement is re-taken. The general YAML grammar is in `YAML_GRAMMAR_STUDY.md`).*
 
@@ -74,8 +76,8 @@ The eight questions are:
 
 | mark | result |
 |---|---|
-| **Q1** | Holds: 7 new records with their declared terms; 45 prose and 322 YAML records (260 studies, 1 witness) at the close of Phase 308; 1,213 structured records intact; total 1,580 (1,518 at this study's own close). |
-| **Q2** | Holds: 1,580 of 1,580 records pass the live source check, 0 failed, 11 derivations re-derived; the 7 new records are re-extracted live and a changed field fails the check. |
+| **Q1** | Holds: 7 new records with their declared terms; 45 prose and 323 YAML records (261 studies, 1 witness) at the close of Phase 309; 1,213 structured records intact; total 1,581 (1,518 at this study's own close). |
+| **Q2** | Holds: 1,581 of 1,581 records pass the live source check, 0 failed, 11 derivations re-derived; the 7 new records are re-extracted live and a changed field fails the check. |
 | **Q3** | Holds: 8 of 8 paragraph questions answer with their declared fragments and the source address. |
 | **Q4** | Holds: the earlier 1,510 records are intact; 4 of 4 old answers kept; both unknown terms refuse `no harvested definition`. |
 | **Q5** | Holds: no float site in `reasoning/prose_paragraphs.py` or `reasoning/prose_paragraph_tasks.py`. |

@@ -23,6 +23,10 @@ round and must stay as they were.
 
 *Created 15 December 2026 (Phase 302; pre-registered before code).*
 
+*Last altered 16 December 2026 (Phase 309: the new SCHOOL_PHRASES_STUDY
+manifest joins the YAML set, so the YAML count rises to 323; the 45 prose
+records and the structured counts are unchanged).*
+
 *Last altered 16 December 2026 (Phase 308: the YAML count rises to 322 with
 the 61 general scalar-path records and this round's study manifest; the
 Phase 302 structured counts and the 45 prose records are unchanged).*
@@ -234,7 +238,7 @@ MARKS: Tuple[str, ...] = ("H1", "H2", "M1", "M2", "M3", "R1", "R2", "O1")
 #: Minimum harvested full-meaning records by source, declared before the run.
 HARVEST_MINIMUMS = {
     "prose": 45,
-    "yaml": 322,
+    "yaml": 323,
     "physics": 726,
     "chemistry": 118,
     "molecules": 51,

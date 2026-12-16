@@ -8,7 +8,7 @@
 
 controls: []
 deciding_figure: 6 of 6 marks met; 1,482 records at this study's close (1,213 structured, 12 prose and
-  257 YAML), now 1,580 after Phases 305, 306, 307 and 308; 0 failed live source checks, 8 of 8 questions
+  257 YAML), now 1,581 after Phases 305, 306, 307, 308 and 309; 0 failed live source checks, 8 of 8 questions
   answered with provenance, 2 of 2 unknown-term refusals kept, 3 of 3 old answers kept, no float site
   on the path, and 8 of 8 Phase 302 marks plus 6 of 6 Phase 303 marks still hold.
 directives: []
@@ -100,6 +100,7 @@ verdict: 'Yes on the declared benchmark. At the close of Phase 304 the harvest h
   as language. Phase 305 adds 15 prose records from definition tables and plain-term bullets and its own
   manifest, so the harvest then holds 1,498 records (1,213 structured, 27 prose and 258 YAML); Phase 306
   adds 11 code-block prose records and its own manifest; Phase 307 adds 7 later-paragraph prose records
-  and its own manifest; Phase 308 adds 61 general YAML scalar-path records and its own manifest, so the
-  harvest now holds 1,580 records (1,213 structured, 45 prose and 322 YAML). The 6 of 6 marks still hold.'
+  and its own manifest; Phase 308 adds 61 general YAML scalar-path records and its own manifest; Phase
+  309 adds its own manifest (`SCHOOL_PHRASES_STUDY.md`), so the harvest now holds 1,581 records (1,213
+  structured, 45 prose and 323 YAML). The 6 of 6 marks still hold.'
 wobble_deps: []

@@ -41,6 +41,8 @@ file_refs:
   - reasoning/prose_paragraphs.py
   - reasoning/prose_shapes.py
   - reasoning/salvage_second.py
+  - reasoning/school_forms.py
+  - reasoning/school_phrase_tasks.py
   - reasoning/spatial_arithmetic.py
   - reasoning/yaml_grammar.py
   - reasoning/yaml_grammar_tasks.py
@@ -402,6 +404,7 @@ related:
 - REVIEW_SWEEP_STUDY
 - ROADMAP_STUDY
 - SCALE_CONVERSION_STUDY
+- SCHOOL_PHRASES_STUDY
 - SEARCH_LOOP_STUDY
 - SECOND_READING_STUDY
 - SECOND_VIEW_STUDY

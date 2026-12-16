@@ -1,5 +1,37 @@
 # Whiteboard — the round in progress
 
+## No round in flight — spoken powers in the school forms (16 December 2026, Phase 309)
+
+**The line.** Close a school-form gap found by random questions: ordinary English power
+phrases (`x squared`, `x cubed`, `x to the fourth power`, `x to the power 2`) in the
+polynomial expressions the forms already read, with no new form and the earlier 1,580
+records and marks intact.
+
+**Declared before code.** `studies/SCHOOL_PHRASES_STUDY.md` §1 and
+`reasoning/school_phrase_tasks.py` were written first: four power phrases, eight
+routed questions E1-E8, two refusal controls ER1-ER2, four old controls O1-O4 and
+marks E1-E6.
+
+**What was built.** `_clean_expression` in `reasoning/school_forms.py` normalises the
+declared spoken power phrases to caret powers before the existing derivative,
+definite-integral, like-terms and quadratic-roots readers; the polynomial readers keep
+the raw words so an undeclared phrase still refuses `not a polynomial`. The school-form
+count stays 21 and the language harvest holds 1,581 records (1,213 structured, 45 prose,
+323 YAML including this round's manifest).
+
+**Seen.** All 6 of 6 marks are met: 8 of 8 spoken-power questions answer with their
+exact values and school-form names, both refusal controls refuse `not a polynomial`,
+the 4 old controls keep their answers, the 40 supplied school cases stay 25 as supplied
+and 26 as read with 0 wrong, no float is on the path, and the earlier language studies
+hold with current stored measurements at 1,581 records. `test_school_phrases.py` covers
+the round; the CLI answers `what is the derivative of x cubed?` and
+`what is the integral from 0 to 2 of x squared dx?`.
+
+**Not run.** No held check ran and no Lean verification is claimed.
+
+**Next.** Only the declared English power phrases are read; a general natural-language
+algebra parser remains open.
+
 ## No round in flight — a general YAML grammar (16 December 2026, Phase 308)
 
 **The line.** Take the named language-source gap from Phase 307: a general YAML

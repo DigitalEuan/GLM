@@ -37,6 +37,12 @@ speed and a force are computed in one place and not two.
 needed, so the same forty presented the way the machine reads them are
 answered).*
 
+*Last altered 16 December 2026 (Phase 309: spoken power phrases -- squared,
+ cubed, to the fourth power and to the power N -- are normalised to caret
+ powers by the shared expression reader, so the existing polynomial forms
+ read them without a new form; the earlier behaviour and the forty supplied
+ questions are unchanged).*
+
 *Last altered 15 December 2026 (the seven open operation cases: like terms,
 quadratic roots, a derivative, a definite integral, a sine limit, a
 projectile's exact sine and a photon's declared rounding are declared as school
@@ -464,9 +470,28 @@ def _read_modulus(t: str):
     return ((_number(m.group(1)), _number(m.group(2))), (m.group(1), m.group(2)))
 
 
+_ORDINAL_POWERS = {
+    "first": "1", "second": "2", "third": "3", "fourth": "4",
+    "fifth": "5", "sixth": "6", "seventh": "7", "eighth": "8",
+    "ninth": "9", "tenth": "10",
+}
+
+
 def _clean_expression(text: str) -> str:
-    """An expression as a question writes it, without trailing punctuation."""
-    return text.strip().strip("?. ").strip()
+    """An expression as a question writes it, with spoken powers as carets."""
+    expression = text.strip().strip("?. ").strip()
+    expression = re.sub(r"\bto\s+the\s+power\s+(\d+)\b", r"^\1",
+                        expression, flags=re.IGNORECASE)
+    expression = re.sub(r"\bto\s+the\s+(\d+)(?:st|nd|rd|th)?\s+power\b",
+                        r"^\1", expression, flags=re.IGNORECASE)
+    expression = re.sub(
+        r"\bto\s+the\s+(first|second|third|fourth|fifth|sixth|seventh|"
+        r"eighth|ninth|tenth)\s+power\b",
+        lambda match: "^" + _ORDINAL_POWERS[match.group(1).lower()],
+        expression, flags=re.IGNORECASE)
+    expression = re.sub(r"\bsquared\b", "^2", expression, flags=re.IGNORECASE)
+    expression = re.sub(r"\bcubed\b", "^3", expression, flags=re.IGNORECASE)
+    return re.sub(r"\s*\^\s*", "^", expression)
 
 
 def _read_like_terms(t: str):
@@ -477,11 +502,12 @@ def _read_like_terms(t: str):
                   t)
     if not m:
         return None
+    raw = m.group(1).strip()
     expression = _clean_expression(m.group(1))
     if not expression or not any(ch.isdigit() or ch == "x"
                                   for ch in expression):
         return None
-    return ((expression,), (expression,))
+    return ((expression,), (raw,))
 
 
 def _read_quadratic_roots(t: str):
@@ -500,7 +526,7 @@ def _read_quadratic_roots(t: str):
         return None
     if "x^2" not in expression.replace(" ", "") and "quadratic" not in t:
         return None
-    return ((expression,), (expression,))
+    return ((expression,), (m.group(1).strip(),))
 
 
 def _read_derivative(t: str):
@@ -510,16 +536,18 @@ def _read_derivative(t: str):
                   r"(?:[a-z]\s*\(\s*x\s*\)\s*=\s*)?(.+)$", t)
     if not m:
         return None
+    raw = m.group(1).strip()
     expression = _clean_expression(m.group(1))
     if not expression or not any(ch.isdigit() or ch == "x"
                                   for ch in expression):
         return None
-    return ((expression,), (expression,))
+    return ((expression,), (raw,))
 
 
 def _read_definite_integral(t: str):
     if "integral" not in t:
         return None
+    t = t.strip().rstrip("?. ").strip()
     m = re.search(rf"integral\s+from\s+({_NUM_BARE})\s+to\s+({_NUM_BARE})\s+"
                   rf"of\s+(.+?)(?:\s+dx)?$", t)
     if not m:
@@ -530,7 +558,7 @@ def _read_definite_integral(t: str):
         return None
     lower, upper = _number(m.group(1)), _number(m.group(2))
     return ((lower, upper, expression),
-            (m.group(1), m.group(2), expression))
+            (m.group(1), m.group(2), m.group(3).strip()))
 
 
 def _strip_parens(text: str) -> str:

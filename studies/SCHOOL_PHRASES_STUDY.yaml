@@ -1,0 +1,97 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 16 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: 6 of 6 marks met; 8 of 8 spoken-power questions answered with their exact values, 2 of
+  2 refusals named, 4 of 4 old answers kept, 40 supplied cases still 25 as supplied and 26 as read with
+  0 wrong, no float site on the path, and the language harvest holds 1,581 records after this round's
+  manifest joins it.
+directives: []
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - reasoning/school_forms.py
+  - reasoning/school_phrase_tasks.py
+  - reasoning/school_phrases.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: SCHOOL_PHRASES_STUDY.md
+  test:
+  - test_school_phrases.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: SCHOOL_PHRASES_STUDY
+junctions: []
+last_altered: 16 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - E1
+  - E2
+  - E3
+  - E4
+  - E5
+  - E6
+  met:
+  - E1
+  - E2
+  - E3
+  - E4
+  - E5
+  - E6
+  missed: []
+perturbations: []
+phase: 309
+predecessors: []
+question: Can the school-form readers accept ordinary English power phrases — `squared`, `cubed`, `to
+  the fourth power` and `to the power 2` — in the polynomial expressions they already read, without adding
+  a school form, changing the forty supplied school questions, or using a float?
+recomputed_by: '`glm_universal.reasoning.school_phrases.school_phrase_report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 0-what-this-document-is
+  heading: 0. What this document is
+- anchor: 1-what-is-pre-registered-before-code
+  heading: 1. What is pre-registered, before code
+- anchor: 2-the-marks
+  heading: 2. The marks
+- anchor: 3-the-reader-change
+  heading: 3. The reader change
+- anchor: 4-what-came-out
+  heading: 4. What came out
+- anchor: 5-what-is-not-claimed
+  heading: 5. What is not claimed
+- anchor: 6-re-running-it
+  heading: 6. Re-running it
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: Spoken powers in the school forms — ordinary English phrases read as powers
+verdict: Yes on the declared benchmark. Random questions put to the GLM showed that `what is the derivative
+  of x cubed?` and `what is the integral from 0 to 2 of x squared dx?` refused although the same questions
+  with `x^3` and `x^2` answered. The shared expression reader in `reasoning/school_forms.py` now turns
+  those declared power phrases into caret powers before the existing derivative, definite-integral, like-terms
+  and quadratic-roots forms read the expression. Eight declared questions answer through the ordinary
+  routed path with their exact values; two malformed or non-polynomial controls keep refusing by name;
+  four old controls and the forty supplied school questions are unchanged.
+wobble_deps: []
