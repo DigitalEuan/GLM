@@ -2,6 +2,8 @@
 
 Created 16 December 2026 (Phase 311).  The marks are those of
 ``studies/EXACT_COMPARE_STUDY.md`` §9, declared before the module was written.
+Last altered 16 December 2026 (Phase 311 review: cover the exhausted-budget
+floor branch).
 """
 
 from __future__ import annotations
@@ -76,6 +78,11 @@ class TestTheMeasurementFloor:
             assert answer["provenance"] == "canvas_drag_1px"
             assert answer["witnesses"] == {
                 "target_vs_lo": "above", "target_vs_hi": "below"}
+        exhausted = xi.compare_measurement("3", "4", "pi", budget=2)
+        assert exhausted["relation"] == "undecided"
+        assert exhausted["reason"] == "budget_not_separated_within_floor"
+        assert exhausted["witnesses"] == {
+            "target_vs_lo": "undecided", "target_vs_hi": "below"}
 
     def test_below_and_above_have_exact_certificates(self):
         below = xi.compare_measurement("1.40", "1.41", "sqrt(2)")

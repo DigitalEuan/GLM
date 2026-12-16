@@ -231,6 +231,11 @@
 # records are completed in MASTER_PLAN.md, SYSTEM.md, the paper and
 # WHITEBOARD.md, with the 1,498 records and all marks holding).
 #
+# Also 16 December 2026 (Phase 311 review: the unused `_dot` helper is removed
+# and the LLL helper names its exact rational arithmetic; the tests cover the
+# exhausted-budget floor branch while the count stays 18, and the paper's §20.64
+# records the phase; 6 of 6 marks and 45 study tests still hold).
+#
 # Also 16 December 2026 (Phase 311: the follow-up from EXACT_COMPARE_STUDY §8's
 # Process-Based Exact Arithmetic folder is taken in §9 before code:
 # reasoning/exact_input.py carries the supplied pure-integer LLL recognizer
@@ -321,7 +326,7 @@
 # exact float-free frame in Fraction as row `rotated-rows-frame`).
 
 schema: glm-work/v1
-last_altered: 16 December 2026  # Phase 311: exact input tools measured
+last_altered: 16 December 2026  # Phase 311 review: helper simplified, floor branch tested, paper levelled
 
 items:
 

@@ -12,9 +12,10 @@ at 1,583 records.
 seven positive decimal controls, four undetermined controls, seven malformed
 refusals and five floor controls before `reasoning/exact_input.py` was written.
 
-**What was built.** `reasoning/exact_input.py` carries the supplied pure-integer
-3D LLL recognizer `recognize_quad_surd` and `compare_measurement` for a bounded
-floor `[lo, hi]` against a written real, with no float on the path.
+**What was built.** `reasoning/exact_input.py` carries the supplied exact LLL
+recognizer `recognize_quad_surd` over a pure-integer 3D basis and
+`compare_measurement` for a bounded floor `[lo, hi]` against a written real,
+with no float on the path.
 `tool recognize` and `tool measurement` are wired into `runtime/toolbox.py` with
 three English routes; the toolbox expected set also names the earlier
 `rotated_frame` omission.
@@ -26,7 +27,10 @@ candidate; 7 malformed cases are refused by name; the floor overlap stays
 undecided and non-refinable at budgets 16 and 96 with width `1/100` and its
 provenance, separated floors answer `below`/`above` with exact certificates, a
 point floor equals its target, and an endpoint overlaps; both tools and all
-three routes answer. `test_exact_input.py` adds 18 tests and the study holds 45.
+three routes answer. `test_exact_input.py` holds 18 tests after review (now
+including the exhausted-budget floor branch) and the study holds 45. The fresh
+review removed an unused helper, named the LLL arithmetic exactly, and recorded
+the phase in the paper's §20.64.
 
 **Not run.** No held check ran and no Lean verification is claimed.
 

@@ -34,6 +34,7 @@ file_refs:
   - integrity.py
   - reasoning/deep_dive.py
   - reasoning/definition_harvest.py
+  - reasoning/exact_input.py
   - reasoning/indefinite_integral_tasks.py
   - reasoning/nl_composition.py
   - reasoning/prose_code_tasks.py
@@ -215,6 +216,7 @@ file_refs:
   missing: []
   prose: GLM_ACADEMIC_PAPER.md
   test:
+  - test_exact_input.py
   - test_figures.py
   - test_inherited_graph.py
   - test_lean_address.py
@@ -306,6 +308,7 @@ related:
 - ESCALATION_STUDY
 - EVIDENCE_IN_USE_STUDY
 - EVIDENCE_MODEL_STUDY
+- EXACT_COMPARE_STUDY
 - EXPLANATION_ANCHOR_STUDY
 - FIELD_SURFACE_STUDY
 - FOLD_MACHINE_STUDY

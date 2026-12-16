@@ -3,12 +3,15 @@
 Created 16 December 2026 (Phase 311) from the supplied item
 ``hiding_in_floats/Process-Based Exact Arithmetic`` (the L5/L6 follow-up
 named in ``studies/EXACT_COMPARE_STUDY.md`` §8).
+Last altered 16 December 2026 (Phase 311 review: removed an unused helper
+and named the LLL arithmetic exactly).
 
 Two capabilities the tree did not hold:
 
 * :func:`recognize_quad_surd` lifts a rational approximation to a small
-  quadratic surd ``a + b*sqrt(s)`` with the supplied pure-integer 3D LLL
-  lattice reduction, over the candidate radicands ``(2, 3, 5, 6, 7)``.  It
+  quadratic surd ``a + b*sqrt(s)`` with the supplied exact LLL reduction over
+  a pure-integer 3D lattice basis, over the candidate radicands
+  ``(2, 3, 5, 6, 7)``.  It
   returns a unique candidate only when one lies within the declared tolerance,
   and otherwise returns ``undetermined`` with the tolerance named.  The
   lattice scale, maximum denominator and candidate radicands are the supplied
@@ -95,12 +98,9 @@ def _rational(text: str, label: str) -> Fraction:
     return value.exact
 
 
-def _dot(u: List[int], v: List[int]) -> int:
-    return sum(x * y for x, y in zip(u, v))
-
-
 def _lll_integer_3d(basis: List[List[int]]) -> List[List[int]]:
-    """Pure-integer exact Gram-Schmidt / LLL reduction (3 vectors in Z^4), delta = 3/4."""
+    """Exact rational Gram-Schmidt / LLL reduction of an integer basis
+    (3 rows in Z^4), delta = 3/4; no float is used."""
     vectors = [row[:] for row in basis]
     count = len(vectors)
 
@@ -326,12 +326,8 @@ def _check_marks() -> List[Dict[str, object]]:
         answer = recognize_quad_surd(decimal_text, eps_text)
         q = Fraction(decimal_text)
         eps = Fraction(eps_text)
-        inside = False
-        if answer["candidate"]:
-            low = ec.compare_notation(str(answer["candidate"]), str(q - eps))
-            high = ec.compare_notation(str(answer["candidate"]), str(q + eps))
-            inside = (low["order"] in ("above", "equal")
-                      and high["order"] in ("below", "equal"))
+        inside = (bool(answer["candidate"])
+                  and _within_tolerance(str(answer["candidate"]), q, eps))
         positive_rows.append({
             "decimal": decimal_text,
             "expected": expected,
