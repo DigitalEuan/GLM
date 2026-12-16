@@ -5,6 +5,10 @@ already held by the repository, harvested with their full facets and sources.
 ``studies/NL_COMPOSITION_STUDY.md`` and measured by
 ``reasoning/nl_composition.py``).*
 
+*Last altered 16 December 2026 (Phase 305 review: a trailing period on a
+prose gloss is not printed before the column-3 separator, so a punctuated
+bullet reads cleanly beside its extras; no record changes).*
+
 *Last altered 16 December 2026 (Phase 305: definition-table rows and
 plain-term colon bullets join the prose harvest with their extra columns
 rendered; the earlier prose and YAML records are unchanged).*
@@ -745,7 +749,9 @@ def _join_facets(records: Sequence[Meaning]) -> str:
         elif record.kind == "measure":
             measured_words.append(record)
         elif record.kind == "prose":
-            gloss = record.facet("gloss")
+            gloss = record.facet("gloss").rstrip()
+            if gloss.endswith("."):
+                gloss = gloss[:-1]
             parts = []
             for key, value in record.facets:
                 if key in ("gloss", "address", "pattern") or not value:

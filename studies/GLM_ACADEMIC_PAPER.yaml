@@ -4,7 +4,7 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 15 December 2026 (study_manifest --sync).
+# Last altered 16 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: A working paper over the whole system — the substrate studies of the supplied archive
@@ -33,6 +33,9 @@ file_refs:
   - figures.py
   - integrity.py
   - reasoning/deep_dive.py
+  - reasoning/definition_harvest.py
+  - reasoning/nl_composition.py
+  - reasoning/prose_shapes.py
   - reasoning/salvage_second.py
   - reasoning/spatial_arithmetic.py
   - runtime/router.py
@@ -211,7 +214,7 @@ follow_ups: []
 hand_fields: []
 id: GLM_ACADEMIC_PAPER
 junctions: []
-last_altered: 15 December 2026
+last_altered: 16 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -325,6 +328,7 @@ related:
 - ITERATION_COST_STUDY
 - ITERATION_LANE_STUDY
 - L5_FIRST_BUDGET_STUDY
+- LANGUAGE_SOURCES_STUDY
 - LANGUAGE_STUDY
 - LATTICE_COMPLETION_STUDY
 - LAW_ABSORPTION_STUDY
@@ -346,6 +350,7 @@ related:
 - NATIVE_WORDS_STUDY
 - NEAREST_ADDRESS_STUDY
 - NEAREST_QUESTION_STUDY
+- NL_COMPOSITION_STUDY
 - NOISE_EXPERIMENT_STUDY
 - NONLINEAR_ELIMINATION_STUDY
 - NORM_256_HEX_STUDY
@@ -368,6 +373,8 @@ related:
 - PRIMITIVE_RADICAL_STUDY
 - PROBE_BUDGET_STUDY
 - PROBE_ORACLE_STUDY
+- PROSE_DEFINITIONS_STUDY
+- PROSE_SHAPES_STUDY
 - PROTECTED_TAG_STUDY
 - PYTHON_SPEECH_STUDY
 - QUADRATIC_LASSO_STUDY

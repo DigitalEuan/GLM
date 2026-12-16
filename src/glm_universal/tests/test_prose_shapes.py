@@ -6,6 +6,10 @@ composition answers with provenance, the refusals, the old answers, the
 absence of a float on the path, and the stored measurement.
 
 *Created 16 December 2026 (Phase 305).*
+
+*Last altered 16 December 2026 (Phase 305 review: a changed supplemental
+facet fails the live check, a moved source digest names the stored
+measurement stale, and a gloss with a trailing period renders cleanly).*
 """
 
 from __future__ import annotations
@@ -140,6 +144,29 @@ class TestTheShapeHarvest:
         assert got["ok"] is False
         assert any("live source check disagrees" in x for x in got["failed"])
 
+        term_record = [r for r in harvested.all_records()
+                       if r.kind == "prose"
+                       and r.facet("pattern") == T.TERM_TABLE_PATTERN][0]
+        changed_facets = tuple(
+            (key, value + " changed" if key == "example" else value)
+            for key, value in term_record.facets)
+        facet_changed = dataclasses.replace(term_record,
+                                            facets=changed_facets)
+
+        class _ChangedFacet:
+            counts = {}
+            records = {}
+            aliases = {}
+            records_total = 1
+
+            def all_records(self):
+                return (facet_changed,)
+
+        got_facet = DH.verify_harvest(_ChangedFacet())  # type: ignore[arg-type]
+        assert got_facet["ok"] is False
+        assert any("live source check disagrees" in x
+                   for x in got_facet["failed"])
+
     def test_the_declared_shape_sources_are_live_from_disk(self):
         digests = PS.source_digests()
         assert all(digests.values())
@@ -250,6 +277,26 @@ class TestTheMeasurement:
         assert stored["prior_studies"]["phase_304"]["stored_current"] is True
         assert stored["module_digest"] == PS.module_digest()
         assert stored["shapes"]["sources"] == PS.source_digests()
+
+    def test_a_trailing_period_does_not_make_dot_semicolon(self, harvested):
+        text = DH.render_meaning(harvested, "pirg x verdict") or ""
+        assert "N=2^16; harvested:" in text
+        assert "N=2^16.;" not in text
+
+    def test_the_shape_state_turns_stale_when_a_source_digest_moves(
+            self, monkeypatch):
+        stored = PS.measurements(refresh=True)
+        assert stored is not None
+        live = dict(stored["shapes"]["sources"])
+        assert all(live.values())
+        moved = dict(live)
+        moved["object_table"] = "0" * 64
+        monkeypatch.setattr(PS, "source_digests", lambda: moved)
+        state = PS.state()
+        assert state["present"] is True
+        assert state["fresh"] is False
+        assert state["verdict"] == "stale"
+        assert state["live_sources"] == moved
 
     def test_the_study_declares_the_same_marks(self):
         root = Path(__file__).resolve().parents[3]

@@ -9,7 +9,7 @@
     "missing": [],
     "passed": true,
     "question": "what is a packing?",
-    "text": "packing: prose definition (copula:is): A packing is a finite set of unit squares, each given by a centre `(x_i, y_i)` and a spinor `u_i = (c_i, s_i) = (cos θ_i, sin θ_i)`.; harvested: prose:source_material/ToDo/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p6.s0"
+    "text": "packing: prose definition (copula:is): A packing is a finite set of unit squares, each given by a centre `(x_i, y_i)` and a spinor `u_i = (c_i, s_i) = (cos θ_i, sin θ_i)`; harvested: prose:source_material/ToDo/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p6.s0"
    },
    {
     "answered": true,
@@ -18,7 +18,7 @@
     "missing": [],
     "passed": true,
     "question": "what is legality?",
-    "text": "legality: prose definition (copula:is): Legality is two families of predicates: **containment** in a square of side `L`, which is two interval inequalities per cell, and **separation**, which is a four-way disjunction of interval inequalities per pair (the separating-axis theorem).; harvested: prose:source_material/ToDo/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p6.s1"
+    "text": "legality: prose definition (copula:is): Legality is two families of predicates: **containment** in a square of side `L`, which is two interval inequalities per cell, and **separation**, which is a four-way disjunction of interval inequalities per pair (the separating-axis theorem); harvested: prose:source_material/ToDo/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p6.s1"
    },
    {
     "answered": true,
@@ -27,7 +27,7 @@
     "missing": [],
     "passed": true,
     "question": "what is a state?",
-    "text": "state: prose definition (label:Definition 1): For `n ≥ 1`, a state is `S = ((x_i, y_i, θ_i))_{i<n}` with `x_i, y_i, θ_i ∈ ℝ`.; harvested: prose:source_material/ToDo/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p10.s0"
+    "text": "state: prose definition (label:Definition 1): For `n ≥ 1`, a state is `S = ((x_i, y_i, θ_i))_{i<n}` with `x_i, y_i, θ_i ∈ ℝ`; harvested: prose:source_material/ToDo/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p10.s0"
    },
    {
     "answered": true,
@@ -36,7 +36,7 @@
     "missing": [],
     "passed": true,
     "question": "what is the side?",
-    "text": "side: prose definition (label:Definition 2): `L(S) = max(W(S), H(S))` with `W = max_i (x_i + h_i) − min_i (x_i − h_i)` and `H` the same in `y`. `L(S)` is the smallest axis-aligned square that contains `S`; it is exactly `max` of two affine functions of the centres.; harvested: prose:source_material/ToDo/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p12.s0"
+    "text": "side: prose definition (label:Definition 2): `L(S) = max(W(S), H(S))` with `W = max_i (x_i + h_i) − min_i (x_i − h_i)` and `H` the same in `y`. `L(S)` is the smallest axis-aligned square that contains `S`; it is exactly `max` of two affine functions of the centres; harvested: prose:source_material/ToDo/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p12.s0"
    },
    {
     "answered": true,
@@ -54,7 +54,7 @@
     "missing": [],
     "passed": true,
     "question": "what is the deficit?",
-    "text": "deficit: prose definition (label:Definition 4): For row `n`, `K(n) = ceil(√n)` (exact by `isqrt`) and `r(n) = K² − n`. `r` is the number of unit cells missing from the `K × K` grid. `r = 0` is a perfect square; `0 < r < 2K − 1` keeps `n` inside band `K`.; harvested: prose:source_material/ToDo/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p34.s0"
+    "text": "deficit: prose definition (label:Definition 4): For row `n`, `K(n) = ceil(√n)` (exact by `isqrt`) and `r(n) = K² − n`. `r` is the number of unit cells missing from the `K × K` grid. `r = 0` is a perfect square; `0 < r < 2K − 1` keeps `n` inside band `K`; harvested: prose:source_material/ToDo/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p34.s0"
    }
   ],
   "old": [
@@ -124,7 +124,7 @@
   "P6"
  ],
  "marks_missed": [],
- "module_digest": "c0a6a91a01c853de5681c9aed23e854f840ca91f718b57b1e96840a01194e07e",
+ "module_digest": "edea866b173229bf0967097ca2c448ce3e7344aaf34a0339ae92766cd9712ef3",
  "of": 6,
  "phase": 303,
  "prior_benchmark": {

@@ -14,6 +14,8 @@
 
 *Created 16 December 2026 (Phase 305; pre-registered before code).*
 
+*Last altered 16 December 2026 (Phase 305 review: the tests now cover a changed supplemental facet and a moved source digest, the rendered gloss no longer carries a period before a semicolon, the rerun commands use the workspace interpreter, and the count is 26 tests).*
+
 *Last altered 16 December 2026 (Phase 305: the study records the definition-table and plain-term-bullet shapes and their measurement).*
 
 ## 0. What this document is
@@ -81,7 +83,7 @@ The eight questions are:
 | **S5** | Holds: no float site in `reasoning/prose_shapes.py` or `reasoning/prose_shape_tasks.py`. |
 | **S6** | Holds: `NL_COMPOSITION_STUDY.md` reads 8 of 8 marks, `PROSE_DEFINITIONS_STUDY.md` reads 6 of 6 and `LANGUAGE_SOURCES_STUDY.md` reads 6 of 6, each stored measurement current. |
 
-`test_prose_shapes.py` has 24 tests covering the new records, their live check, the questions, the refusals, the old answers, exactness and the stored measurement.
+`test_prose_shapes.py` has 26 tests covering the new records, their live check (including a changed supplemental facet), the questions, the refusals, the old answers, exactness, the stored measurement and its stale state when a source digest moves.
 
 ## 5. What is not claimed
 
@@ -94,8 +96,10 @@ A new shape is declared in `reasoning/prose_shape_tasks.py` with its source, hea
 ## 7. Re-running it
 
 ```bash
-PYTHONPATH=src python3 -m glm_universal.reasoning.prose_shapes
-PYTHONPATH=src python3 -m pytest src/glm_universal/tests/test_prose_shapes.py -q
-PYTHONPATH=src python3 src/GLM.py -q "what is a contact?"
-PYTHONPATH=src python3 src/GLM.py -q "what is the PIRG-X verdict?"
+PYTHONPATH=src .venv/bin/python -m glm_universal.reasoning.prose_shapes
+PYTHONPATH=src .venv/bin/python -m pytest src/glm_universal/tests/test_prose_shapes.py -q
+PYTHONPATH=src .venv/bin/python src/GLM.py -q "what is a contact?"
+PYTHONPATH=src .venv/bin/python src/GLM.py -q "what is the PIRG-X verdict?"
 ```
+
+The workspace interpreter is `.venv/bin/python`: the system `python3` has no PyYAML, so the study manifest and the language harvest cannot be read with it.

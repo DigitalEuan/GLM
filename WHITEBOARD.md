@@ -1,5 +1,39 @@
 # Whiteboard — the round in progress
 
+## No round in flight — prose definition shapes beyond labels and bold bullets (16 December 2026, Phase 305)
+
+**The line.** Take the machine-reading row's next prose-shape gap: definition
+tables and plain-term colon bullets, beyond labelled definitions and bold-term
+bullets, while keeping the earlier 1,482 records and marks intact.
+
+**Declared before code.** `studies/PROSE_SHAPES_STUDY.md` §1 and
+`reasoning/prose_shape_tasks.py` were written first: two supplied definition
+tables (4 object rows and 8 term rows) and 3 plain-term colon bullets from the
+declared `## Event definitions` section, eight questions S1-S8, two refusal
+controls SR1-SR2, four old controls O1-O4 and marks S1-S6.
+
+**What was built.** `reasoning/prose_shapes.py` reads the tables with their
+extra columns and symbols and the bullets with wrapped lines; `definition_harvest.py`
+adds them as kind `prose` and renders the extra facets. The harvest holds
+1,498 records (1,213 structured, 27 prose, 258 YAML including this round's
+manifest).
+
+**Seen.** All 6 of 6 marks are met: 8 of 8 shape questions answer with
+provenance, both unknown terms refuse `no harvested definition`, the 4 old
+answers stay kept, no float is on the path, and Phase 302 (8 of 8), 303 (6 of 6)
+and 304 (6 of 6) still hold with current stored measurements. `test_prose_shapes.py`
+has 26 tests; the CLI answers `what is a contact?` and `what is the PIRG-X verdict?`.
+
+**Reviewed with fresh eyes.** Fixed the trailing-period rendering before the
+column-3 separator, added tests for a changed supplemental facet and a moved
+source digest, updated the rerun commands to `.venv/bin/python`, and completed
+the round records in `MASTER_PLAN.md`, `SYSTEM.md`, the paper and this file.
+
+**Not run.** No held check ran and no Lean verification is claimed.
+
+**Next.** The named prose gap: definitions in code blocks or later paragraphs,
+and a general YAML grammar, declared before code.
+
 ## No round in flight — wider natural-language composition and the definition harvest (15 December 2026, Phase 302)
 
 **The line.** Take the prepared next task from the `machine-reading` row:
@@ -3483,7 +3517,7 @@ c-weight-iron`, is still named.
 **Deciding figure.** 234 cases in seven sets, 164 answered, 60 refused with
 their witness, 8 refused where an answer was owed, 0 silent refusals, 1
 confident wrong answer, 1 right value in the wrong form, safe coverage 112/117,
-7 of 7 marks, 25 tests, and 27.5 seconds to ask every question once.
+7 of 7 marks, 26 tests, and 27.5 seconds to ask every question once.
 
 **Recomputed by.** `glm_universal.reasoning.exact_bound.bound_report`
 
@@ -3597,7 +3631,7 @@ questions are 20 + 20 + 60 + 30 + 20 + 47), corrected before the full run; and
 D5's wording, which presumed only one set would hold a wrong answer, was
 restated as the order rule the dashboard actually keeps.
 
-25 tests pass in 20.8 seconds. `tool dashboard compositions` answers one set in
+26 tests pass in 20.8 seconds. `tool dashboard compositions` answers one set in
 14 seconds, and the whole table takes 27.5 seconds.
 
 ## The roadmap round — round 3, the adversarial half of P2

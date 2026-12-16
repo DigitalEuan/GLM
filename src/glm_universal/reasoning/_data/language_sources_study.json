@@ -27,7 +27,7 @@
     "missing": [],
     "passed": true,
     "question": "what is removal?",
-    "text": "removal: prose definition (bullet:bold-term): deleting a square keeps the side, so `s(n−1) ≤ s(n)`.; harvested: prose:source_material/ToDo/hiding_in_floats/sqloop/vendor/PACKBODY-CONTACT-MODEL.md#l100"
+    "text": "removal: prose definition (bullet:bold-term): deleting a square keeps the side, so `s(n−1) ≤ s(n)`; harvested: prose:source_material/ToDo/hiding_in_floats/sqloop/vendor/PACKBODY-CONTACT-MODEL.md#l100"
    },
    {
     "answered": true,
@@ -36,7 +36,7 @@
     "missing": [],
     "passed": true,
     "question": "what is l-strip?",
-    "text": "l strip: prose definition (bullet:bold-term): adding a unit strip on two sides of a packing of side `S` makes room for `2⌊S⌋ + 1` more squares at side `S + 1`.; harvested: prose:source_material/ToDo/hiding_in_floats/sqloop/vendor/PACKBODY-CONTACT-MODEL.md#l101"
+    "text": "l strip: prose definition (bullet:bold-term): adding a unit strip on two sides of a packing of side `S` makes room for `2⌊S⌋ + 1` more squares at side `S + 1`; harvested: prose:source_material/ToDo/hiding_in_floats/sqloop/vendor/PACKBODY-CONTACT-MODEL.md#l101"
    },
    {
     "answered": true,
@@ -45,7 +45,7 @@
     "missing": [],
     "passed": true,
     "question": "what is squeeze?",
-    "text": "squeeze: prose definition (bullet:bold-term): linearise the current branch, solve a linear program for the step in `(x, y, θ, L)` that lowers `L` most inside a trust region, restore legality by scaling the centres apart, and keep the step only if the legal side went down. The program's dual values act as contact forces.; harvested: prose:source_material/ToDo/hiding_in_floats/sqloop/vendor/PACKBODY-CONTACT-MODEL.md#l113"
+    "text": "squeeze: prose definition (bullet:bold-term): linearise the current branch, solve a linear program for the step in `(x, y, θ, L)` that lowers `L` most inside a trust region, restore legality by scaling the centres apart, and keep the step only if the legal side went down. The program's dual values act as contact forces; harvested: prose:source_material/ToDo/hiding_in_floats/sqloop/vendor/PACKBODY-CONTACT-MODEL.md#l113"
    },
    {
     "answered": true,
@@ -101,7 +101,7 @@
     "missing": [],
     "passed": true,
     "question": "what is a packing?",
-    "text": "packing: prose definition (copula:is): A packing is a finite set of unit squares, each given by a centre `(x_i, y_i)` and a spinor `u_i = (c_i, s_i) = (cos θ_i, sin θ_i)`.; harvested: prose:source_material/ToDo/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p6.s0"
+    "text": "packing: prose definition (copula:is): A packing is a finite set of unit squares, each given by a centre `(x_i, y_i)` and a spinor `u_i = (c_i, s_i) = (cos θ_i, sin θ_i)`; harvested: prose:source_material/ToDo/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p6.s0"
    }
   ],
   "refusal": [
@@ -221,7 +221,7 @@
   "L6"
  ],
  "marks_missed": [],
- "module_digest": "fa3e88ac43b1d8983fb7a223aac23561d581eb691eb50e682c14ea50419aed32",
+ "module_digest": "151b4b605fe40c69810d80d3e69d86b2b9dea89e45ee3f049386e8cf2f5010ea",
  "of": 6,
  "phase": 304,
  "prior_studies": {
@@ -241,7 +241,7 @@
  "sources": {
   "prose_bullet": "0e1db34819ed485e517cc9294ebb8ca6e6687fd175bbd8992ef05915d621110c",
   "prose_canonical": "de6553d41a2445b54b6ee0cf71973a64a5f9580c44cc278e7cc402514357b051",
-  "yaml": "06c58b0bca500b23c6fa7685b46e1cde823e0ca7932d6b0594628f6d572f9c1f"
+  "yaml": "5487d3fc1c40e0418a05f05f1017cf30ac0581e8dd768a5e04485d15f88fb135"
  },
  "structured": {
   "counts": {
