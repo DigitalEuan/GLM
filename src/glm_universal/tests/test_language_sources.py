@@ -7,6 +7,11 @@ answers, the absence of a float on the path, and the stored measurement.
 
 *Created 16 December 2026 (Phase 304).*
 
+*Last altered 16 December 2026 (Phase 305: 15 definition-table and
+plain-term-bullet prose records and this round's manifest join the harvest,
+so the live total is 1,498, prose 27 and YAML 258; this study's extractor
+adds the new manifest to its YAML set, 264 records).*
+
 *Last altered 16 December 2026 (review: study facets are checked from the
 declared field list, and the default command line is checked too).*
 """
@@ -25,6 +30,7 @@ from glm_universal.reasoning import language_sources as LS
 from glm_universal.reasoning import language_tasks as T
 from glm_universal.reasoning import nl_composition as NC
 from glm_universal.reasoning import prose_definitions as PD
+from glm_universal.reasoning import prose_shape_tasks as PT
 from glm_universal.runtime import router
 from glm_universal.runtime.session import GeometricSession
 
@@ -114,11 +120,12 @@ class TestTheLanguageHarvest:
         checked = DH.verify_harvest(harvested)
         assert checked["ok"] is True
         assert checked["failed"] == []
-        assert checked["checked"] == checked["fresh_total"] == T.TOTAL_RECORDS
-        assert checked["counts"].get("prose", 0) == 12
-        assert checked["counts"].get("yaml", 0) == 257
+        assert checked["checked"] == checked["fresh_total"] == PT.TOTAL_RECORDS
+        assert PT.TOTAL_RECORDS > T.TOTAL_RECORDS
+        assert checked["counts"].get("prose", 0) == 27
+        assert checked["counts"].get("yaml", 0) == 258
         fresh = LS.extract_records()
-        assert len(fresh) == 263
+        assert len(fresh) == 264
         record = [r for r in harvested.all_records()
                   if r.kind == "yaml"][0]
         changed = dataclasses.replace(record, says="changed")
@@ -145,7 +152,7 @@ class TestTheLanguageHarvest:
         assert [r["term"] for r in bullet] == [
             DH.normalise_term(t) for t in T.BULLET_TERMS]
         yaml_rows = LS.extract_yaml_records()
-        assert len(yaml_rows) == 257
+        assert len(yaml_rows) == 258
         assert sum(1 for r in yaml_rows
                    if r["pattern"] == "yaml:witness") == 1
 
@@ -223,9 +230,9 @@ class TestTheMeasurement:
         assert stored is not None, \
             "the stored measurement is stale; run the report writer"
         assert stored["held"] == stored["of"] == 6
-        assert stored["language"]["counts"] == {"prose": 12, "yaml": 257}
+        assert stored["language"]["counts"] == {"prose": 27, "yaml": 258}
         assert stored["language"]["yaml"]["counts"] == {
-            "studies": 256, "witness": 1, "yaml": 257}
+            "studies": 257, "witness": 1, "yaml": 258}
         assert stored["structured"]["records_total"] == 1213
         assert stored["prior_studies"]["phase_302"]["held"] == 8
         assert stored["prior_studies"]["phase_303"]["held"] == 6

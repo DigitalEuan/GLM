@@ -7,10 +7,10 @@
 # Last altered 16 December 2026 (study_manifest --sync).
 
 controls: []
-deciding_figure: 6 of 6 marks met; 1,482 total records (1,213 structured, 12 prose and 257 YAML), 0 failed
-  live source checks, 8 of 8 questions answered with provenance, 2 of 2 unknown-term refusals kept, 3
-  of 3 old answers kept, no float site on the path, and 8 of 8 Phase 302 marks plus 6 of 6 Phase 303 marks
-  still hold.
+deciding_figure: 6 of 6 marks met; 1,482 records at this study's close (1,213 structured, 12 prose and
+  257 YAML), now 1,498 after Phase 305; 0 failed live source checks, 8 of 8 questions answered with provenance,
+  2 of 2 unknown-term refusals kept, 3 of 3 old answers kept, no float site on the path, and 8 of 8 Phase
+  302 marks plus 6 of 6 Phase 303 marks still hold.
 directives: []
 evidence: []
 faculty: unknown
@@ -90,10 +90,13 @@ successors: []
 superseded_by: ''
 supersedes: []
 title: Language sources in the meaning harvest — a second prose shape and YAML data read as language
-verdict: 'Yes on the declared benchmark. The harvest now holds 1,482 records: the 1,213 structured records
-  unchanged, 12 prose records (the six of Phase 303 and six bold-term bullet definitions from the supplied
-  contact-model document), and 257 YAML records (256 study manifests and the supplied 299-square packing
-  witness read with an exact rational side). The eight declared questions answer with provenance; the
-  two unknown terms refuse with the named gap; the old answers and the Phase 302 and 303 marks still hold.
-  `prose` is no longer one document or one shape, and YAML data is read as language.'
+verdict: 'Yes on the declared benchmark. At the close of Phase 304 the harvest held 1,482 records: the
+  1,213 structured records unchanged, 12 prose records (the six of Phase 303 and six bold-term bullet
+  definitions from the supplied contact-model document), and 257 YAML records (256 study manifests and
+  the supplied 299-square packing witness read with an exact rational side). The eight declared questions
+  answer with provenance; the two unknown terms refuse with the named gap; the old answers and the Phase
+  302 and 303 marks still hold. `prose` is no longer one document or one shape, and YAML data is read
+  as language. Phase 305 adds 15 prose records from definition tables and plain-term bullets and its own
+  manifest, so the harvest now holds 1,498 records (1,213 structured, 27 prose and 258 YAML); the 6 of
+  6 marks still hold.'
 wobble_deps: []

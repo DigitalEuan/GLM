@@ -4,6 +4,10 @@
 ``reasoning/prose_definition_tasks.py`` and ``studies/PROSE_DEFINITIONS_STUDY.md``
 before this module).*
 
+*Last altered 16 December 2026 (Phase 305: the module digest also covers the
+prose-shape reader and its declared tasks; the stored measurement is re-taken
+with the new prose records and this round's study manifest).*
+
 *Last altered 16 December 2026 (Phase 304: this study's report is scoped to
 its own declared source and excludes YAML records from the structured total,
 so the 6 of 6 marks stay true while later language sources join the harvest).*
@@ -63,6 +67,8 @@ _SOURCES: Tuple[str, ...] = (
     "reasoning/nl_composition_tasks.py",
     "reasoning/language_sources.py",
     "reasoning/language_tasks.py",
+    "reasoning/prose_shapes.py",
+    "reasoning/prose_shape_tasks.py",
     "knowledge/reader.py",
     "knowledge/answer.py",
     "runtime/router.py",

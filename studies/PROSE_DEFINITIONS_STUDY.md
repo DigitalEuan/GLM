@@ -4,7 +4,7 @@
 
 **Question.** Can the definition harvest read prose definitions from a supplied canonical document, with the quoted sentence, its address and a live source check, and compose them through the same natural-language path without changing the structured meanings already held?
 
-**Verdict.** Yes on the declared benchmark. One declared supplied document gives six prose definitions — `packing`, `legality`, `state`, `side`, `rational spinor` and `deficit` — each with the quoted defining sentence, the corpus address of its sentence, its pattern and a live source check from the file as supplied. The six declared questions compose those definitions through the same path; the structured harvest stays at 1,213 records and the 8 of 8 marks of Phase 302 still hold. At the close of Phase 303 the harvest held 1,219 records from 13 source groups; Phase 304 adds 263 language records in a second prose shape and YAML data (`LANGUAGE_SOURCES_STUDY.md`).
+**Verdict.** Yes on the declared benchmark. One declared supplied document gives six prose definitions — `packing`, `legality`, `state`, `side`, `rational spinor` and `deficit` — each with the quoted defining sentence, the corpus address of its sentence, its pattern and a live source check from the file as supplied. The six declared questions compose those definitions through the same path; the structured harvest stays at 1,213 records and the 8 of 8 marks of Phase 302 still hold. At the close of Phase 303 the harvest held 1,219 records from 13 source groups; Phase 304 adds 263 language records in a second prose shape and YAML data (`LANGUAGE_SOURCES_STUDY.md`), and Phase 305 adds 15 prose records in definition tables and plain-term bullets plus its manifest (`PROSE_SHAPES_STUDY.md`).
 
 **Deciding figure.** 6 of 6 marks met; 6 prose definitions from one declared source, 1,219 records at this study's close (1,213 structured and 6 prose), 0 failed live source checks, 6 of 6 prose questions answered with provenance, 1 of 1 unknown-term refusal kept, 3 of 3 old answers kept, and 8 of 8 Phase 302 marks still hold.
 
@@ -13,6 +13,8 @@
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
 *Created 16 December 2026 (Phase 303; pre-registered before code).*
+
+*Last altered 16 December 2026 (Phase 305: 15 prose shape records and this round's manifest join the harvest; the live check now covers 1,498 records and the stored measurement is re-taken. The shape round is in `PROSE_SHAPES_STUDY.md`).*
 
 *Last altered 16 December 2026 (Phase 304: the report is scoped to its declared source and excludes YAML from the structured total; the live check now covers 1,482 records and the stored measurement is re-taken. The wider language harvest is in `LANGUAGE_SOURCES_STUDY.md`).*
 
@@ -69,12 +71,12 @@ The file is read as supplied and never written. `definition_harvest.py` adds the
 
 | mark | result |
 |---|---|
-| **P1** | Holds: 6 prose records from this source with gloss, address, pattern and source; 1,213 structured records complete; 1,482 records in the harvest after Phase 304. |
-| **P2** | Holds: 1,482 of 1,482 records pass the live source check (this study's 6 prose records are re-extracted from the declared source), 0 failed, 11 derivations re-derived; a changed prose field fails the check. |
+| **P1** | Holds: 6 prose records from this source with gloss, address, pattern and source; 1,213 structured records complete; 1,498 records in the harvest after Phase 305. |
+| **P2** | Holds: 1,498 of 1,498 records pass the live source check (this study's 6 prose records are re-extracted from the declared source), 0 failed, 11 derivations re-derived; a changed prose field fails the check. |
 | **P3** | Holds: 6 of 6 prose questions answer with their declared fragments and the source address, including `what is a packing?` and `what is the side?`. |
 | **P4** | Holds: 1,213 structured records match their declared counts; 3 of 3 old answers kept; the unknown term refuses `no harvested definition`. |
 | **P5** | Holds: no float site in `reasoning/prose_definitions.py` or `reasoning/prose_definition_tasks.py`. |
-| **P6** | Holds: `NL_COMPOSITION_STUDY.md` still reads 8 of 8 marks with its stored measurement current (now 1,482 records from 14 source groups). |
+| **P6** | Holds: `NL_COMPOSITION_STUDY.md` still reads 8 of 8 marks with its stored measurement current (now 1,498 records from 14 source groups). |
 
 `test_prose_definitions.py` has 17 tests.
 
@@ -86,7 +88,7 @@ packing: prose definition (copula:is): A packing is a finite set of unit squares
 
 ## 5. What is not claimed
 
-No Lean theorem or build is claimed this round. Lean is not installed here. The standing corpus checks, cache census, pinned takes and sign-off gates are held and not run. The prose harvest covers one declared supplied document and sentence-level definitions; it is not a general parser for every prose document. A definition continued in a code block or a later paragraph is not captured beyond the defining sentences of its paragraph. The file's digest and the module digest are stored, so a stale reading is named. Phase 304 extends the same harvest to a second prose shape and YAML data (`LANGUAGE_SOURCES_STUDY.md`); this study's six records and marks are unchanged.
+No Lean theorem or build is claimed this round. Lean is not installed here. The standing corpus checks, cache census, pinned takes and sign-off gates are held and not run. The prose harvest covers one declared supplied document and sentence-level definitions; it is not a general parser for every prose document. A definition continued in a code block or a later paragraph is not captured beyond the defining sentences of its paragraph. The file's digest and the module digest are stored, so a stale reading is named. Phase 304 extends the same harvest to a second prose shape and YAML data (`LANGUAGE_SOURCES_STUDY.md`), and Phase 305 extends it to definition tables and plain-term bullets (`PROSE_SHAPES_STUDY.md`); this study's six records and marks are unchanged.
 
 ## 6. How another prose source joins
 

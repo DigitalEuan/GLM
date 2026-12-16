@@ -1,0 +1,98 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 16 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: 6 of 6 marks met; 1,498 total records (1,213 structured, 27 prose and 258 YAML), 0 failed
+  live source checks, 15 new records from three supplied prose sources, 8 of 8 questions answered with
+  provenance, 2 of 2 unknown-term refusals kept, 4 of 4 old answers kept, no float site on the path, and
+  8 of 8 Phase 302 marks, 6 of 6 Phase 303 marks and 6 of 6 Phase 304 marks still hold.
+directives: []
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - reasoning/definition_harvest.py
+  - reasoning/prose_shape_tasks.py
+  - reasoning/prose_shapes.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: PROSE_SHAPES_STUDY.md
+  test:
+  - test_prose_shapes.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: PROSE_SHAPES_STUDY
+junctions: []
+last_altered: 16 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - S1
+  - S2
+  - S3
+  - S4
+  - S5
+  - S6
+  met:
+  - S1
+  - S2
+  - S3
+  - S4
+  - S5
+  - S6
+  missed: []
+perturbations: []
+phase: 305
+predecessors: []
+question: Can the definition harvest read the next prose definition shapes — markdown definition tables
+  and plain-term colon bullets — with their addresses and extra columns, while keeping the 1,482 records
+  and the marks already held intact?
+recomputed_by: '`glm_universal.reasoning.prose_shapes.prose_shape_report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 0-what-this-document-is
+  heading: 0. What this document is
+- anchor: 1-what-is-pre-registered-before-code
+  heading: 1. What is pre-registered, before code
+- anchor: 2-the-marks
+  heading: 2. The marks
+- anchor: 3-the-shapes-and-the-reader
+  heading: 3. The shapes and the reader
+- anchor: 4-what-came-out
+  heading: 4. What came out
+- anchor: 5-what-is-not-claimed
+  heading: 5. What is not claimed
+- anchor: 6-how-another-shape-joins
+  heading: 6. How another shape joins
+- anchor: 7-re-running-it
+  heading: 7. Re-running it
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: Prose definition shapes beyond labels and bold bullets — definition tables and plain-term bullets
+verdict: 'Yes on the declared benchmark. The harvest now holds 1,498 records: the 1,213 structured records
+  unchanged, 27 prose records (the 12 earlier records plus 15 new ones), and 258 YAML records (257 study
+  manifests including this study''s own, plus the supplied packing witness). The 15 new prose records
+  are 4 rows of an object definition table, 8 rows of a term definition table and 3 plain-term colon bullets.
+  The eight declared questions answer with provenance; the two unknown terms refuse with the named gap;
+  the four old answers and the marks of Phases 302, 303 and 304 still hold.'
+wobble_deps: []

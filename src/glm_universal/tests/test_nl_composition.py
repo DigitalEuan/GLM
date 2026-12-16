@@ -4,6 +4,10 @@
 ``reasoning/nl_composition_tasks.py`` and the measurement is stored in
 ``reasoning/_data/nl_composition_study.json``).*
 
+*Last altered 16 December 2026 (Phase 305: 15 definition-table and
+plain-term-bullet prose records plus this round's manifest join the harvest,
+so the totals are 1,498 records; the earlier records are unchanged).*
+
 *Last altered 16 December 2026 (Phase 304: six bullet prose definitions and
 257 YAML records join the harvest, so the declared totals are 1,482 records
 from 14 source groups).*
@@ -57,15 +61,15 @@ class TestTheHarvest:
             "derivations": harvested.counts.get("derivation", 0),
         }
         assert counts == T.HARVEST_MINIMUMS
-        assert harvested.records_total == sum(counts.values()) == 1482
-        assert len(harvested.all_records()) == 1482
+        assert harvested.records_total == sum(counts.values()) == 1498
+        assert len(harvested.all_records()) == 1498
 
     def test_every_record_passes_the_live_source_check(self, harvested):
         checked = DH.verify_harvest(harvested)
         assert checked["ok"] is True
         assert checked["failed"] == []
-        assert checked["checked"] == 1482
-        assert checked["fresh_total"] == 1482
+        assert checked["checked"] == 1498
+        assert checked["fresh_total"] == 1498
         assert checked["derivations_rechecked"] == 11
 
     def test_a_record_without_meaning_or_source_fails(self, harvested):

@@ -5,6 +5,10 @@ already held by the repository, harvested with their full facets and sources.
 ``studies/NL_COMPOSITION_STUDY.md`` and measured by
 ``reasoning/nl_composition.py``).*
 
+*Last altered 16 December 2026 (Phase 305: definition-table rows and
+plain-term colon bullets join the prose harvest with their extra columns
+rendered; the earlier prose and YAML records are unchanged).*
+
 *Last altered 16 December 2026 (Phase 304 review: the language harvest helper
 is named for what it reads, prose and YAML; the reader and the renderer use
 the declared study field list).*
@@ -510,13 +514,18 @@ def _harvest_language(h: Harvest) -> None:
     """Read the declared prose and YAML language sources with addresses."""
     from . import language_sources as ls
     from . import prose_definitions as pd
-    for row in tuple(pd.extract_records()) + tuple(ls.extract_prose_records()):
+    from . import prose_shapes as ps
+    rows = (tuple(pd.extract_records())
+            + tuple(ls.extract_prose_records())
+            + tuple(ps.extract_records()))
+    for row in rows:
+        facets = (("gloss", row["gloss"]),
+                  ("address", row["address"]),
+                  ("pattern", row["pattern"])) + tuple(row.get("facets", ()))
         record = Meaning(
             term=normalise_term(row["term"]), kind="prose",
             source=row["source"], says=row["says"],
-            facets=(("gloss", row["gloss"]),
-                    ("address", row["address"]),
-                    ("pattern", row["pattern"])),
+            facets=facets,
             complete=bool(row["gloss"] and row["address"] and row["says"]),
             ref=row["address"])
         h.add(record)
@@ -736,9 +745,20 @@ def _join_facets(records: Sequence[Meaning]) -> str:
         elif record.kind == "measure":
             measured_words.append(record)
         elif record.kind == "prose":
-            chunks.append(
-                f"prose definition ({record.facet('pattern')}): "
-                f"{record.facet('gloss')}")
+            gloss = record.facet("gloss")
+            parts = []
+            for key, value in record.facets:
+                if key in ("gloss", "address", "pattern") or not value:
+                    continue
+                parts.append(f"{key.replace('_', ' ')}: {value}")
+            if parts:
+                chunks.append(
+                    f"prose definition ({record.facet('pattern')}): "
+                    f"{gloss}; " + "; ".join(parts))
+            else:
+                chunks.append(
+                    f"prose definition ({record.facet('pattern')}): "
+                    f"{gloss}")
         elif record.kind == "yaml":
             gloss = record.facet("gloss")
             parts = []

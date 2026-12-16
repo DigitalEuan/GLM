@@ -7,6 +7,10 @@ prose path, and the stored measurement.
 
 *Created 16 December 2026 (Phase 303).*
 
+*Last altered 16 December 2026 (Phase 305: 15 more prose records and this
+round's manifest join the harvest, so the live check covers 1,498 records;
+the Phase 303 records and marks are unchanged).*
+
 *Last altered 16 December 2026 (Phase 304: the Phase 303 assertions scope the
 prose records to the declared canonical source and use the 1,482-record
 total).*
@@ -69,7 +73,7 @@ class TestTheProseHarvest:
         checked = DH.verify_harvest(harvested)
         assert checked["ok"] is True
         assert checked["failed"] == []
-        assert checked["checked"] == checked["fresh_total"] == 1482
+        assert checked["checked"] == checked["fresh_total"] == 1498
         assert checked["derivations_rechecked"] == 11
         record = [r for r in harvested.all_records()
                   if r.kind == "prose"
