@@ -14,6 +14,8 @@
 
 *Created 16 December 2026 (Phase 306; pre-registered before code).*
 
+*Last altered 16 December 2026 (Phase 306 review: the fenced equation reader now requires the declared `text` info string and ignores other fences; the test file reads 26 tests).*
+
 *Last altered 16 December 2026 (Phase 306: the study records the notation-block and fenced-equation shapes and their measurement).*
 
 ## 0. What this document is
@@ -49,7 +51,7 @@ Declared before the first run:
 `reasoning/prose_codeblocks.py` reads two declared code-block shapes:
 
 * **notation lines**: finds the declared section, enters its first fenced block and reads every line of the form `symbol  gloss` with two or more spaces between the symbol and the gloss. A single-character symbol is skipped because it would collide with an element-symbol alias (`n` and `c` are already nitrogen and carbon). The address is the source path with the line number (`#l518` and so on) and the pattern is `codeblock:notation-line`;
-* **fenced equation blocks**: inside the declared `## Definition` section, takes the paragraph immediately before a fenced block and reads the named term from a statement ending `is` (after `The` or `A`, with an optional `declared`) or from `use the ...`. The fenced code is the gloss, the address is the opening fence line (`#l12`, `#l23` and so on) and the pattern is `codeblock:equation-definition`. The reader does not read fences outside the declared sections or infer a term from any other sentence.
+* **fenced equation blocks**: inside the declared `## Definition` section, takes the paragraph immediately before a fence whose info string is `text` and reads the named term from a statement ending `is` (after `The` or `A`, with an optional `declared`) or from `use the ...`; a fence with another info string is ignored. The fenced code is the gloss, the address is the opening fence line (`#l12`, `#l23` and so on) and the pattern is `codeblock:equation-definition`. The reader does not read fences outside the declared sections or infer a term from any other sentence.
 
 `definition_harvest.py` adds the records as kind `prose`; `render_meaning` shows the gloss with the source address; `verify_harvest` rebuilds every record from the live files. The three source digests and the freshness of the Phase 302, 303, 304 and 305 stored measurements are stored beside the module digest.
 
@@ -79,11 +81,11 @@ The eight questions are:
 | **C5** | Holds: no float site in `reasoning/prose_codeblocks.py` or `reasoning/prose_code_tasks.py`. |
 | **C6** | Holds: `NL_COMPOSITION_STUDY.md` reads 8 of 8 marks, `PROSE_DEFINITIONS_STUDY.md` reads 6 of 6, `LANGUAGE_SOURCES_STUDY.md` reads 6 of 6 and `PROSE_SHAPES_STUDY.md` reads 6 of 6, each stored measurement current. |
 
-`test_prose_codeblocks.py` has 25 tests covering the new records, their live check, the questions, the refusals, the old answers, exactness and the stored measurement.
+`test_prose_codeblocks.py` has 26 tests covering the new records, their live check, the `text` fence check, the questions, the refusals, the old answers, exactness and the stored measurement.
 
 ## 5. What is not claimed
 
-No Lean theorem or build is claimed this round. Lean is not installed here. The standing corpus checks, cache census, pinned takes and sign-off gates are held and not run. The code-block reader reads the declared notation block and the declared `## Definition` sections; it is not a general Markdown code-block parser, and it does not read definitions in later paragraphs or a general YAML grammar. A source edit changes a source digest, so the stored measurement is named stale until re-taken.
+No Lean theorem or build is claimed this round. Lean is not installed here. The standing corpus checks, cache census, pinned takes and sign-off gates are held and not run. The code-block reader reads the declared notation block and the declared `text` fences in the `## Definition` sections; it is not a general Markdown code-block parser, and it does not read definitions in later paragraphs or a general YAML grammar. A source edit changes a source digest, so the stored measurement is named stale until re-taken.
 
 ## 6. How another shape joins
 

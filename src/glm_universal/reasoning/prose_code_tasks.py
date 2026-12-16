@@ -28,7 +28,8 @@ from typing import Tuple
 __all__ = [
     "PHASE", "NOTATION_SOURCE", "NOTATION_SECTION", "NOTATION_PATTERN",
     "NOTATION_TERMS", "EQUATION_SOURCES", "EQUATION_SECTION",
-    "EQUATION_PATTERN", "EQUATION_TERMS", "MINIMUM_NEW_RECORDS",
+    "EQUATION_PATTERN", "EQUATION_FENCE", "EQUATION_TERMS",
+    "MINIMUM_NEW_RECORDS",
     "DIALOGUES", "REFUSAL_CONTROLS", "OLD_CONTROLS", "MARKS",
     "PROSE_MINIMUM", "YAML_MINIMUM", "STUDY_MINIMUM", "STRUCTURED_TOTAL",
     "TOTAL_RECORDS",
@@ -57,6 +58,7 @@ EQUATION_SOURCES: Tuple[str, ...] = (
 )
 EQUATION_SECTION: str = "## Definition"
 EQUATION_PATTERN: str = "codeblock:equation-definition"
+EQUATION_FENCE: str = "text"
 EQUATION_TERMS: Tuple[str, ...] = (
     "integer DDA member of the Bresenham error-accumulation family",
     "one-tick floor delta-sigma reconstruction",

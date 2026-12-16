@@ -22,8 +22,13 @@ round's manifest).
 provenance, both unknown terms refuse `no harvested definition`, the 4 old
 answers stay kept, no float is on the path, and Phase 302 (8 of 8), 303 (6 of 6),
 304 (6 of 6) and 305 (6 of 6) still hold with current stored measurements.
-`test_prose_codeblocks.py` has 25 tests; the CLI answers `what is K(n)?` and
-`what is the symmetric traceless Q-tensor?`.
+`test_prose_codeblocks.py` has 26 tests after review; the CLI answers
+`what is K(n)?` and `what is the symmetric traceless Q-tensor?`.
+
+**Reviewed with fresh eyes.** The equation reader now requires the declared
+`text` fence info string and ignores other fences, with one test added (26 in
+all). The five stored measurements were re-taken in order and the round
+records stay level at 1,510 records and 6 of 6 marks.
 
 **Not run.** No held check ran and no Lean verification is claimed.
 

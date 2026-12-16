@@ -87,6 +87,20 @@ class TestTheCodeblockHarvest:
         assert "2 n n^T - I2" in by_term[
             DH.normalise_term(T.EQUATION_TERMS[2])].facet("gloss")
 
+    def test_an_equation_fence_must_declare_text_language(
+            self, tmp_path, monkeypatch):
+        sample = tmp_path / "README.md"
+        sample.write_text(
+            "# Sample\n\n## Definition\n\n"
+            "The alpha widget is\n\n```python\nalpha = 1\n```\n\n"
+            "The beta widget is\n\n```text\nbeta = 2\n```\n",
+            encoding="utf-8")
+        monkeypatch.setattr(PC, "_path", lambda _relative: sample)
+        monkeypatch.setattr(PC.T, "EQUATION_SOURCES", ("README.md",))
+        rows = PC.extract_equation_records()
+        assert [r["term"] for r in rows] == ["beta widget"]
+        assert rows[0]["gloss"] == "beta = 2"
+
     def test_total_records_live_check_and_a_change_fails(self, harvested):
         checked = DH.verify_harvest(harvested)
         assert checked["ok"] is True

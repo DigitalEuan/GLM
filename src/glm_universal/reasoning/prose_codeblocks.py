@@ -78,6 +78,15 @@ def _one_line(text: str) -> str:
     return kanswer.one_line(str(text))
 
 
+def _fence_language(line: str) -> str:
+    """The first info token of a fenced-block opening line, lower-cased."""
+    stripped = line.strip()
+    if not stripped.startswith("```"):
+        return ""
+    info = stripped[3:].strip()
+    return info.split()[0].lower() if info else ""
+
+
 def _root() -> Path:
     return Path(constants.REPOSITORY_ROOT)
 
@@ -170,6 +179,7 @@ def _equation_records(relative: str) -> List[Dict[str, Any]]:
         if line.startswith("#"):
             break
         if line.strip().startswith("```"):
+            language = _fence_language(line)
             source_lines = current if current else previous
             lead = " ".join(part.strip() for part in source_lines
                             if part.strip())
@@ -184,7 +194,7 @@ def _equation_records(relative: str) -> List[Dict[str, Any]]:
                 break
             gloss = _one_line(" ".join(body))
             address = f"{relative}#l{i + 1}"
-            if term and gloss:
+            if language == T.EQUATION_FENCE and term and gloss:
                 rows.append({
                     "kind": "prose", "term": term, "gloss": gloss,
                     "says": f"{term}: {gloss}", "address": address,
