@@ -5,6 +5,10 @@ already held by the repository, harvested with their full facets and sources.
 ``studies/NL_COMPOSITION_STUDY.md`` and measured by
 ``reasoning/nl_composition.py``).*
 
+*Last altered 16 December 2026 (Phase 304 review: the language harvest helper
+is named for what it reads, prose and YAML, and the reader uses the declared
+study field list).*
+
 *Last altered 16 December 2026 (Phase 304: bold-term prose definitions and
 YAML records -- study manifests and one packing witness -- join the harvest as
 kinds ``prose`` and ``yaml``, with their addresses and a live source check; the
@@ -502,7 +506,7 @@ def _harvest_derivations(h: Harvest) -> None:
         h.add(record)
 
 
-def _harvest_prose(h: Harvest) -> None:
+def _harvest_language(h: Harvest) -> None:
     """Read the declared prose and YAML language sources with addresses."""
     from . import language_sources as ls
     from . import prose_definitions as pd
@@ -537,7 +541,7 @@ def _harvest() -> Harvest:
     _harvest_facts(h)
     _harvest_measure_words(h)
     _harvest_derivations(h)
-    _harvest_prose(h)
+    _harvest_language(h)
     counts: Dict[str, int] = {}
     for term, records in h.records.items():
         for record in records:

@@ -6,6 +6,9 @@ source check, the composition answers with provenance, the refusals, the old
 answers, the absence of a float on the path, and the stored measurement.
 
 *Created 16 December 2026 (Phase 304).*
+
+*Last altered 16 December 2026 (review: study facets are checked from the
+declared field list).*
 """
 
 from __future__ import annotations
@@ -81,8 +84,11 @@ class TestTheLanguageHarvest:
         assert "authoritative" in record.facet("verdict")
         assert record.facet("deciding_figure")
         for row in studies:
-            for key in ("title", "question", "verdict", "deciding_figure"):
-                assert row.facet(key), (row.term, key)
+            assert row.facet("pattern") == "yaml:verdict"
+            assert row.facet("address").startswith("studies/")
+            for key in T.YAML_STUDY_FIELDS:
+                if key != "id":
+                    assert row.facet(key), (row.term, key)
 
     def test_the_witness_yaml_is_read_with_exact_rational_fields(self,
                                                                  harvested):

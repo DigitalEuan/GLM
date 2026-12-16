@@ -5,6 +5,9 @@ lists and from YAML data.
 ``reasoning/language_tasks.py`` and ``studies/LANGUAGE_SOURCES_STUDY.md``
 before this module).*
 
+*Last altered 16 December 2026 (review: the study reader uses the declared
+``YAML_STUDY_FIELDS`` list, and the module digest covers the reader module).*
+
 Phase 303 read one declared prose document with sentence-level definitions.
 This module adds three declared source families so the harvest reads more
 kinds of data as language:
@@ -59,6 +62,7 @@ _SOURCES: Tuple[str, ...] = (
     "reasoning/nl_composition.py",
     "reasoning/nl_composition_tasks.py",
     "knowledge/answer.py",
+    "knowledge/reader.py",
     "runtime/router.py",
 )
 
@@ -143,29 +147,28 @@ def extract_prose_records() -> Tuple[Dict[str, Any], ...]:
 
 
 def _study_record(path: Path, data: Dict[str, Any]) -> Optional[Dict[str, Any]]:
-    required = ("id", "title", "question", "verdict", "deciding_figure")
     if not all(isinstance(data.get(key), str) and data[key].strip()
-               for key in required):
+               for key in T.YAML_STUDY_FIELDS):
         return None
+    fields = {key: _one_line(data[key]) for key in T.YAML_STUDY_FIELDS}
     study_id = data["id"].strip()
     term = _normalise(study_id)
-    title = _one_line(data["title"])
-    question = _one_line(data["question"])
-    verdict = _one_line(data["verdict"])
-    deciding = _one_line(data["deciding_figure"])
+    title = fields["title"]
+    question = fields["question"]
+    verdict = fields["verdict"]
     try:
         relative = str(path.resolve().relative_to(_root().resolve()))
     except ValueError:                          # pragma: no cover
         relative = path.name
     relative = relative.replace("\\", "/")
     address = f"{relative}#verdict"
+    facets = tuple((key, fields[key]) for key in T.YAML_STUDY_FIELDS
+                   if key != "id")
     return {
         "kind": "yaml", "term": term, "gloss": verdict,
         "says": f"{term} ({title}): {verdict}",
         "address": address, "pattern": "yaml:verdict",
-        "source": f"yaml:{address}",
-        "facets": (("title", title), ("question", question),
-                   ("verdict", verdict), ("deciding_figure", deciding)),
+        "source": f"yaml:{address}", "facets": facets,
         "complete": True, "study_id": study_id,
     }
 
