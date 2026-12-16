@@ -23,9 +23,14 @@ round's manifest).
 provenance, both unknown terms refuse `no harvested definition`, the 4 old
 answers stay kept, no float is on the path, and Phase 302 (8 of 8), 303 (6 of 6),
 304 (6 of 6), 305 (6 of 6) and 306 (6 of 6) still hold with current stored
-measurements. `test_prose_paragraphs.py` has 26 tests; the CLI answers
-`what is the molar Planck constant?` and
+measurements. `test_prose_paragraphs.py` has 27 tests after review; the CLI
+answers `what is the molar Planck constant?` and
 `what is the signal speed and refractive index?`.
+
+**Reviewed with fresh eyes.** The tests now cover quoted fence delimiters,
+the non-quoted stop and a quoted label outside the declared section (27 in
+all). The six stored measurements were re-taken in order and the round records
+stay level at 1,518 records and 6 of 6 marks.
 
 **Not run.** No held check ran and no Lean verification is claimed.
 

@@ -7,6 +7,10 @@ refusals, the old answers, the absence of a float on the path, and the stored
 measurement.
 
 *Created 16 December 2026 (Phase 307).*
+
+*Last altered 16 December 2026 (Phase 307 review: the sample checks that
+a quoted label outside the declared section is ignored, and that quoted fence
+delimiters are skipped while a non-quoted line ends the gloss; 27 tests).*
 """
 
 from __future__ import annotations
@@ -88,12 +92,39 @@ class TestTheParagraphHarvest:
         sample.write_text(
             "# Sample\n\n## 1. The exact definitions\n\n"
             "**Definition 1 (alpha widget).** The alpha widget is one.\n\n"
-            "> **Definition 2 (beta widget).** The beta widget is two.\n",
+            "> **Definition 2 (beta widget).** The beta widget is two.\n\n"
+            "## 2. Another section\n\n"
+            "> **Definition 3 (gamma widget).** The gamma widget is three.\n",
             encoding="utf-8")
         monkeypatch.setattr(PP, "_path", lambda _relative: sample)
         rows = PP.extract_records()
         assert [r["term"] for r in rows] == ["beta widget"]
         assert rows[0]["gloss"] == "The beta widget is two."
+
+    def test_quoted_fences_are_skipped_and_a_non_quoted_line_ends_the_gloss(
+            self, tmp_path, monkeypatch):
+        sample = tmp_path / "report.md"
+        sample.write_text(
+            "# Sample\n\n## 1. The exact definitions\n\n"
+            "> **Definition 1 (delta widget).** The delta widget has\n"
+            "> a fenced block:\n"
+            ">\n"
+            "> ```\n"
+            "> x = 1\n"
+            "> ```\n"
+            ">\n"
+            "> and one later quoted paragraph.\n"
+            "This unquoted line is not part of the definition.\n\n"
+            "> **Definition 2 (epsilon widget).** The epsilon widget is two.\n",
+            encoding="utf-8")
+        monkeypatch.setattr(PP, "_path", lambda _relative: sample)
+        rows = {r["term"]: r["gloss"] for r in PP.extract_records()}
+        assert set(rows) == {"delta widget", "epsilon widget"}
+        assert "x = 1" in rows["delta widget"]
+        assert "one later quoted paragraph" in rows["delta widget"]
+        assert "```" not in rows["delta widget"]
+        assert "This unquoted line" not in rows["delta widget"]
+        assert rows["epsilon widget"] == "The epsilon widget is two."
 
     def test_total_records_live_check_and_a_change_fails(self, harvested):
         checked = DH.verify_harvest(harvested)
