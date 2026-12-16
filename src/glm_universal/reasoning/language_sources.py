@@ -6,7 +6,9 @@ lists and from YAML data.
 before this module).*
 
 *Last altered 16 December 2026 (review: the study reader uses the declared
-``YAML_STUDY_FIELDS`` list, and the module digest covers the reader module).*
+``YAML_STUDY_FIELDS`` list, the address and witness counts come from the
+declared constants, the report freshness includes the earlier studies, and
+the module digest covers the reader module).*
 
 Phase 303 read one declared prose document with sentence-level definitions.
 This module adds three declared source families so the harvest reads more
@@ -40,7 +42,8 @@ from ..knowledge import answer as kanswer
 from . import language_tasks as T
 
 __all__ = [
-    "BULLET_PATTERN", "DATA_PATH", "extract_prose_records",
+    "BULLET_PATTERN", "STUDY_PATTERN", "WITNESS_PATTERN", "DATA_PATH",
+    "extract_prose_records",
     "extract_yaml_records", "extract_records", "bullet_source_digest",
     "yaml_source_digest", "language_report", "measure", "write_measurements",
     "measurements", "state", "current", "module_digest",
@@ -49,6 +52,10 @@ __all__ = [
 #: The bold-term bullet shape of the second declared prose source.
 BULLET_PATTERN = re.compile(
     r"^\s*[-*]\s+\*\*(?P<term>[^*]+?):\*\*\s*(?P<body>.*)$")
+
+#: The pattern names of the YAML language records.
+STUDY_PATTERN = f"yaml:{T.STUDY_ADDRESS_FIELD}"
+WITNESS_PATTERN = "yaml:witness"
 
 DATA_PATH = (Path(__file__).resolve().parent / "_data"
              / "language_sources_study.json")
@@ -154,20 +161,19 @@ def _study_record(path: Path, data: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     study_id = data["id"].strip()
     term = _normalise(study_id)
     title = fields["title"]
-    question = fields["question"]
-    verdict = fields["verdict"]
+    verdict = fields[T.STUDY_ADDRESS_FIELD]
     try:
         relative = str(path.resolve().relative_to(_root().resolve()))
     except ValueError:                          # pragma: no cover
         relative = path.name
     relative = relative.replace("\\", "/")
-    address = f"{relative}#verdict"
+    address = f"{relative}#{T.STUDY_ADDRESS_FIELD}"
     facets = tuple((key, fields[key]) for key in T.YAML_STUDY_FIELDS
                    if key != "id")
     return {
         "kind": "yaml", "term": term, "gloss": verdict,
         "says": f"{term} ({title}): {verdict}",
-        "address": address, "pattern": "yaml:verdict",
+        "address": address, "pattern": STUDY_PATTERN,
         "source": f"yaml:{address}", "facets": facets,
         "complete": True, "study_id": study_id,
     }
@@ -231,7 +237,7 @@ def _witness_record() -> Optional[Dict[str, Any]]:
         and size == 1 and len(squares) == n)
     return {
         "kind": "yaml", "term": term, "gloss": gloss, "says": gloss,
-        "address": address, "pattern": "yaml:witness",
+        "address": address, "pattern": WITNESS_PATTERN,
         "source": f"yaml:{address}", "facets": facets,
         "complete": complete,
     }
@@ -338,9 +344,9 @@ def language_report(session=None) -> Dict[str, object]:
                     if r.source.startswith("prose:" + T.BULLET_SOURCE)]
     yaml_records = [r for r in all_records if r.kind == "yaml"]
     studies = [r for r in yaml_records
-               if r.source.startswith("yaml:studies/")]
+               if r.facet("pattern") == STUDY_PATTERN]
     witness = [r for r in yaml_records
-               if r.facet("pattern") == "yaml:witness"]
+               if r.facet("pattern") == WITNESS_PATTERN]
 
     new_records = bullet_prose + yaml_records
     new_ok = all(
@@ -361,8 +367,8 @@ def language_report(session=None) -> Dict[str, object]:
             side_exact = False
         witness_ok = (
             witness[0].term == dh.normalise_term(T.YAML_WITNESS_TERM)
-            and witness[0].facet("n") == "299"
-            and witness[0].facet("squares") == "299"
+            and witness[0].facet("n") == str(T.YAML_WITNESS_N)
+            and witness[0].facet("squares") == str(T.YAML_WITNESS_SQUARES)
             and side_exact and witness[0].complete)
     l1 = (
         len(prose) >= T.LANGUAGE_MINIMUMS["prose"]
@@ -522,6 +528,7 @@ def measurements(refresh: bool = False) -> Optional[Dict[str, object]]:
 
 
 def state() -> Dict[str, object]:
+    from . import nl_composition as nc
     from . import prose_definitions as pd
     stored = measurements()
     live_module = module_digest()
@@ -530,21 +537,28 @@ def state() -> Dict[str, object]:
         "prose_bullet": bullet_source_digest(),
         "yaml": yaml_source_digest(),
     }
+    fresh = stored is not None and stored.get("module_digest") == live_module
+    same_sources = stored is not None and stored.get("sources") == live_sources
+    prior_fresh = {
+        "phase_302": bool(nc.state()["fresh"]),
+        "phase_303": bool(pd.state()["fresh"]),
+    }
     if stored is None:
         return {"present": False, "fresh": False,
                 "live_module_digest": live_module,
                 "stored_module_digest": None,
                 "live_sources": live_sources, "stored_sources": None,
+                "prior_studies_fresh": prior_fresh,
                 "verdict": "absent"}
-    same_module = stored.get("module_digest") == live_module
-    same_sources = stored.get("sources") == live_sources
+    is_fresh = bool(fresh and same_sources and all(prior_fresh.values()))
     return {
-        "present": True, "fresh": same_module and same_sources,
+        "present": True, "fresh": is_fresh,
         "live_module_digest": live_module,
         "stored_module_digest": stored.get("module_digest"),
         "live_sources": live_sources,
         "stored_sources": stored.get("sources"),
-        "verdict": "fresh" if same_module and same_sources else "stale",
+        "prior_studies_fresh": prior_fresh,
+        "verdict": "fresh" if is_fresh else "stale",
     }
 
 

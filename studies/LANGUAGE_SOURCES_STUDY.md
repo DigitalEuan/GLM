@@ -14,7 +14,7 @@
 
 *Created 16 December 2026 (Phase 304; pre-registered before code).*
 
-*Last altered 16 December 2026 (review: the reader uses the declared `YAML_STUDY_FIELDS` list and the study names the 22 tests).*
+*Last altered 16 December 2026 (review: the reader uses the declared `YAML_STUDY_FIELDS` list, the study names the 22 tests, the report names three source digests and the prior-study freshness, and the default `-q`/`--ask` command line now consults the meaning harvest before the typed planner).*
 
 ## 0. What this document is
 
@@ -52,9 +52,9 @@ Declared before the first run:
 * **bullet prose**: a line matching `- **term:** gloss`, with wrapped continuation lines joined until a blank line or the next bullet. It reads the declared contact-model document and yields six records, each with its line address (`#l39` and so on) and the pattern `bullet:bold-term`;
 * **YAML records**: a study manifest is read by its declared fields with the address `studies/<ID>.yaml#verdict`, the pattern `yaml:verdict`, and facets for title, question, verdict and deciding figure; the packing witness is read with exact `Fraction` arithmetic for its side and size, with the address `...s299_T263.yaml#witness` and the pattern `yaml:witness`.
 
-The Phase 303 canonical source and its sentence-level extractor are unchanged. `definition_harvest.py` adds prose records as kind `prose` and YAML records as kind `yaml`; `render_meaning` shows the YAML fields when a study is asked for, or the witness gloss, with the source; `verify_harvest` rebuilds every record from the live files. The two source digests (bullet prose and the YAML set) are stored beside the module digest, so a changed document or manifest is named as a stale reading.
+The Phase 303 canonical source and its sentence-level extractor are unchanged. `definition_harvest.py` adds prose records as kind `prose` and YAML records as kind `yaml`; `render_meaning` shows the YAML fields when a study is asked for, or the witness gloss, with the source; `verify_harvest` rebuilds every record from the live files. The three source digests (the canonical prose file, the bullet prose file and the YAML set) and the freshness of the Phase 302 and Phase 303 stored measurements are stored beside the module digest, so a changed document, manifest or earlier result is named as a stale reading.
 
-The eight questions through the existing router are:
+The eight questions through the existing router, and through the default `-q` and `--ask` command line, are:
 
 | id | question | answered from |
 |---|---|---|

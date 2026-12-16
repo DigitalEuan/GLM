@@ -16,6 +16,9 @@ document:
   packing instance.
 
 *Created 16 December 2026 (Phase 304; pre-registered before code).*
+
+*Last altered 16 December 2026 (review: declares the study address field and
+the witness counts used by the reader and the report).*
 """
 
 from __future__ import annotations
@@ -49,6 +52,13 @@ YAML_STUDY_GLOB: str = "studies/*.yaml"
 YAML_STUDY_FIELDS: Tuple[str, ...] = (
     "id", "title", "question", "verdict", "deciding_figure",
 )
+
+#: The declared study field whose value is the record's address and gloss.
+STUDY_ADDRESS_FIELD: str = "verdict"
+
+#: The declared witness counts the record must equal.
+YAML_WITNESS_N: int = 299
+YAML_WITNESS_SQUARES: int = 299
 
 #: The one declared supplied packing-witness YAML, read exactly.
 YAML_WITNESS: str = (

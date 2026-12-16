@@ -8,7 +8,7 @@ answers, the absence of a float on the path, and the stored measurement.
 *Created 16 December 2026 (Phase 304).*
 
 *Last altered 16 December 2026 (review: study facets are checked from the
-declared field list).*
+declared field list, and the default command line is checked too).*
 """
 
 from __future__ import annotations
@@ -177,6 +177,20 @@ class TestTheLanguageComposition:
         assert witness.answered is True
         assert "299 unit squares" in witness.text
         assert "s299_T263.yaml#witness" in witness.text
+        import importlib.util
+        import io
+        root = Path(__file__).resolve().parents[3]
+        spec = importlib.util.spec_from_file_location(
+            "glm_entry", root / "src" / "GLM.py")
+        glm = importlib.util.module_from_spec(spec)
+        assert spec.loader is not None
+        spec.loader.exec_module(glm)
+        out = io.StringIO()
+        assert glm.main(["-q", "what is non-overlap?"], out=out) == 0
+        assert "four outward normals" in out.getvalue()
+        out = io.StringIO()
+        assert glm.main(["-q", "what is W-candidate-n299?"], out=out) == 0
+        assert "299 unit squares" in out.getvalue()
 
     @pytest.mark.parametrize("rid, question, marker, fragments",
                              T.REFUSAL_CONTROLS)

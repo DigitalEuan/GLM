@@ -48,6 +48,8 @@ each answer, or refusal, read into the one result model of Phase 169
 column 3 is replayed and the field ``replayed`` says whether it verified.  The
 reading changes no answer.
 
+*Last altered 16 December 2026 (Phase 304 review: `-q` and `--ask` ask `reasoning.nl_composition` before the typed planner, so a meaning the harvest holds is answered from the default command line as well as from the router and `--result`).*
+
 *Last altered 14 November 2026 (platform round, P5 the chat surface: the query is echoed once, `:kinds` lists the declared readings, and a refusal says so -- `studies/CHAT_SURFACE_STUDY.md`; Phase 188 adds the second refusal hint, naming `:domains` when a question resolves to a real kind and no register names what it asks about).*
 
 *Last altered 20 October 2026 (Phase 173: `--converse` says when a reply is late -- its question closed by the window; Phase 171: ``--result``).*
@@ -1256,6 +1258,14 @@ def _ask_connected(out: "Out", texts: Sequence[str], columns: Sequence[int],
         else:
             if session is None:
                 session = GeometricSession()
+            if surface == "planner":
+                from glm_universal.reasoning import nl_composition as nl
+                meaning = nl.ask(session, text)
+                if meaning is not None:
+                    code = _print_meaning(out, text, meaning, fmt,
+                                          show_surface=False)
+                    worst = max(worst, code)
+                    continue
             stepped = None
             phrased = None
             if surface == "planner":
@@ -1349,6 +1359,23 @@ def _respelt_query(out: "Out", session: GeometricSession, text: str,
     return code, trace
 
 
+def _print_meaning(out: "Out", text: str, solution, fmt: str,
+                   show_surface: bool = True) -> int:
+    """Print a meaning-harvest answer or named refusal for one question."""
+    if fmt == "json":
+        out.line(json.dumps({"surface": "planner", "definition": True,
+                             "query": text, "answered": bool(solution.ok),
+                             "answer": solution.answer}, indent=1,
+                            ensure_ascii=False))
+    else:
+        if show_surface:
+            out.line("SURFACE planner (definition harvest)")
+        out.line(f"QUERY   {text}")
+        out.line(("ANSWER  " if solution.ok else "REFUSED ")
+                 + str(solution.answer))
+    return 0 if solution.ok else 1
+
+
 def _routed_query(out: "Out", session: GeometricSession, text: str,
                   columns: Sequence[int], fmt: str, verify: bool,
                   exactness_check: bool, cross_check: bool = False
@@ -1370,6 +1397,10 @@ def _routed_query(out: "Out", session: GeometricSession, text: str,
                      ("answers" if _planner_answers(session, text)
                       else "refuses (no check available)"))
         return code, None
+    from glm_universal.reasoning import nl_composition as nl
+    meaning = nl.ask(session, text)
+    if meaning is not None:
+        return _print_meaning(out, text, meaning, fmt), None
     if not _planner_answers(session, text):
         stepped = router._stepwise(session, text)
         if stepped is None or not stepped.answered:

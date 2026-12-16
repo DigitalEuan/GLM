@@ -6,8 +6,8 @@ already held by the repository, harvested with their full facets and sources.
 ``reasoning/nl_composition.py``).*
 
 *Last altered 16 December 2026 (Phase 304 review: the language harvest helper
-is named for what it reads, prose and YAML, and the reader uses the declared
-study field list).*
+is named for what it reads, prose and YAML; the reader and the renderer use
+the declared study field list).*
 
 *Last altered 16 December 2026 (Phase 304: bold-term prose definitions and
 YAML records -- study manifests and one packing witness -- join the harvest as
@@ -740,22 +740,23 @@ def _join_facets(records: Sequence[Meaning]) -> str:
                 f"prose definition ({record.facet('pattern')}): "
                 f"{record.facet('gloss')}")
         elif record.kind == "yaml":
+            gloss = record.facet("gloss")
             parts = []
-            for key, label in (("title", "title"),
-                               ("question", "question"),
-                               ("verdict", "verdict"),
-                               ("deciding_figure", "deciding figure")):
-                value = record.facet(key)
-                if value:
-                    parts.append(f"{label}: {value}")
+            values = set()
+            for key, value in record.facets:
+                if key in ("gloss", "address", "pattern") or not value:
+                    continue
+                values.add(value)
+                parts.append(f"{key.replace('_', ' ')}: {value}")
+            if gloss and gloss not in values:
+                parts.insert(0, gloss)
             if parts:
                 chunks.append(
-                    f"yaml study record ({record.facet('pattern')}): "
+                    f"yaml record ({record.facet('pattern')}): "
                     + "; ".join(parts))
             else:
                 chunks.append(
-                    f"yaml record ({record.facet('pattern')}): "
-                    f"{record.facet('gloss')}")
+                    f"yaml record ({record.facet('pattern')}): {gloss}")
         elif record.kind in ("element", "harmonic", "mathematics",
                              "derivation"):
             chunks.append(record.says)
