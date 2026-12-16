@@ -34,6 +34,7 @@ file_refs:
   - integrity.py
   - reasoning/deep_dive.py
   - reasoning/definition_harvest.py
+  - reasoning/indefinite_integral_tasks.py
   - reasoning/nl_composition.py
   - reasoning/prose_code_tasks.py
   - reasoning/prose_codeblocks.py
@@ -326,6 +327,7 @@ related:
 - IMPERATIVE_GRAMMAR_STUDY
 - IMPROPER_FRAME_STUDY
 - IMPROPER_UNITS_STUDY
+- INDEFINITE_INTEGRAL_STUDY
 - INERT_COUNTER_STUDY
 - INFINITE_VALUES_STUDY
 - INFORMATION_LOSS_STUDY

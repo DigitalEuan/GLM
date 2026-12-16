@@ -129,7 +129,7 @@
  "language": {
   "counts": {
    "prose": 45,
-   "yaml": 323
+   "yaml": 324
   },
   "minima": {
    "prose": 12,
@@ -151,12 +151,12 @@
   },
   "study_minimum": 256,
   "verification": {
-   "checked": 1581,
+   "checked": 1583,
    "counts": {
     "chemistry": 118,
     "derivation": 11,
     "fact": 4,
-    "form": 21,
+    "form": 22,
     "harmonics": 28,
     "law": 2,
     "lexicon": 149,
@@ -166,21 +166,21 @@
     "physics": 726,
     "prose": 45,
     "units": 17,
-    "yaml": 323
+    "yaml": 324
    },
    "derivations_rechecked": 11,
    "failed": [],
-   "fresh_total": 1581,
+   "fresh_total": 1583,
    "ok": true,
-   "records_total": 1581
+   "records_total": 1583
   },
   "yaml": {
    "counts": {
-    "studies": 261,
+    "studies": 262,
     "witness": 1,
-    "yaml": 323
+    "yaml": 324
    },
-   "fresh_records": 268,
+   "fresh_records": 269,
    "study_glob": "studies/*.yaml",
    "witness": [
     {
@@ -221,7 +221,7 @@
   "L6"
  ],
  "marks_missed": [],
- "module_digest": "b0cf38500ba5a3a01f8a297ee812a55c03d0b88337997f6d0a357ec40894e6b4",
+ "module_digest": "52265cb7b8aeb91d906d15b079c3301320c151be19c17cd926f6746709e99fca",
  "of": 6,
  "phase": 304,
  "prior_studies": {
@@ -241,14 +241,14 @@
  "sources": {
   "prose_bullet": "0e1db34819ed485e517cc9294ebb8ca6e6687fd175bbd8992ef05915d621110c",
   "prose_canonical": "de6553d41a2445b54b6ee0cf71973a64a5f9580c44cc278e7cc402514357b051",
-  "yaml": "ad256ca63b85e77d70266d1488a4648213e3d4cdb9b9652fee54c3f4172c404f"
+  "yaml": "ba8fe2d0f504d13aa30aac6bd9f165db3b17a5b13402ae8beba5bc54b70f86eb"
  },
  "structured": {
   "counts": {
    "chemistry": 118,
    "derivations": 11,
    "facts": 4,
-   "forms": 21,
+   "forms": 22,
    "harmonics": 28,
    "laws": 2,
    "lexicon": 149,
@@ -262,7 +262,7 @@
    "chemistry": 118,
    "derivations": 11,
    "facts": 4,
-   "forms": 21,
+   "forms": 22,
    "harmonics": 28,
    "laws": 2,
    "lexicon": 149,
@@ -273,6 +273,6 @@
    "units": 17
   },
   "intact": true,
-  "records_total": 1213
+  "records_total": 1214
  }
 }

@@ -11,6 +11,10 @@ item -- and declares what a prose definition record must carry, which terms
 are asked, and which failures must stay refused.
 
 *Created 16 December 2026 (Phase 303; pre-registered before code).*
+
+*Last altered 16 December 2026 (Phase 310: one new school form raises the
+structured harvest total from 1,213 to 1,214; the Phase 303 minima and marks
+are unchanged).*
 """
 
 from __future__ import annotations
@@ -78,7 +82,7 @@ MARKS: Tuple[str, ...] = ("P1", "P2", "P3", "P4", "P5", "P6")
 PROSE_MINIMUMS = {"prose": 6}
 
 #: The structured harvest total before prose joins, declared from Phase 302.
-STRUCTURED_TOTAL: int = 1213
+STRUCTURED_TOTAL: int = 1214
 
 #: The expected total after the six prose records join.
 TOTAL_RECORDS: int = STRUCTURED_TOTAL + PROSE_MINIMUMS["prose"]

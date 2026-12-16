@@ -37,6 +37,11 @@ speed and a force are computed in one place and not two.
 needed, so the same forty presented the way the machine reads them are
 answered).*
 
+*Last altered 16 December 2026 (Phase 310: the indefinite-integral form --
+ an integral of a polynomial in x without limits -- takes the exact
+ antiderivative already used by the definite-integral form and states the
+ constant of integration C; the form count moves from 21 to 22).*
+
 *Last altered 16 December 2026 (Phase 309: spoken power phrases -- squared,
  cubed, to the fourth power and to the power N -- are normalised to caret
  powers by the shared expression reader, so the existing polynomial forms
@@ -169,6 +174,10 @@ FORMS: Tuple[Form, ...] = (
     Form("derivative", "the derivative of a polynomial in x",
          ("a polynomial expression",), "the derivative polynomial in x",
          ("derivative", "derivatives", "differentiate", "f", "x")),
+    Form("indefinite-integral", "an indefinite integral of a polynomial in x",
+         ("a polynomial expression",),
+         "the antiderivative polynomial in x plus the constant of integration C",
+         ("integral", "integrals", "indefinite", "dx", "x")),
     Form("definite-integral", "a definite integral of a polynomial in x",
          ("two limits", "a polynomial expression"),
          "the antiderivative evaluated at the upper limit less the lower",
@@ -544,6 +553,22 @@ def _read_derivative(t: str):
     return ((expression,), (raw,))
 
 
+def _read_indefinite_integral(t: str):
+    if "integral" not in t or re.search(r"\bdefinite\b", t):
+        return None
+    if re.search(r"\bintegral\s+from\b", t):
+        return None
+    t = t.strip().rstrip("?. ").strip()
+    m = re.search(r"\bintegral\s+of\s+(.+?)(?:\s+dx)?$", t)
+    if not m:
+        return None
+    raw = m.group(1).strip()
+    expression = _strip_parens(_clean_expression(raw))
+    if not expression:
+        return None
+    return ((expression,), (raw,))
+
+
 def _read_definite_integral(t: str):
     if "integral" not in t:
         return None
@@ -675,6 +700,7 @@ _READERS: Tuple[Tuple[str, Callable[[str], Optional[Tuple[Tuple[object, ...], Tu
     ("like-terms", _read_like_terms),
     ("quadratic-roots", _read_quadratic_roots),
     ("derivative", _read_derivative),
+    ("indefinite-integral", _read_indefinite_integral),
     ("definite-integral", _read_definite_integral),
     ("sine-limit", _read_sine_limit),
     ("projectile-height", _read_projectile_height),
@@ -1054,6 +1080,14 @@ def solve(form_id: str, *values: Fraction,
         coeffs = _polynomial(str(values[0]))
         answer = _poly_text(_poly_derivative(coeffs))
         said = f"d/dx ({values[0]}) = {answer}"
+        return answer, f"{said} [exact, by the school form {form.id}: " \
+                       f"{form.answers}]"
+    elif form_id == "indefinite-integral":
+        coeffs = _polynomial(str(values[0]))
+        antiderivative = _poly_integral(coeffs)
+        poly = _poly_text(antiderivative)
+        answer = "C" if poly == "0" else f"{poly} + C"
+        said = f"integral of ({values[0]}) dx = {answer}"
         return answer, f"{said} [exact, by the school form {form.id}: " \
                        f"{form.answers}]"
     elif form_id == "definite-integral":

@@ -1,5 +1,40 @@
 # Whiteboard — the round in progress
 
+## No round in flight — indefinite integrals in the school forms (16 December 2026, Phase 310)
+
+**The line.** Close a school-form gap found by random questions: an integral of a
+polynomial without limits, with the constant of integration stated, while keeping
+the definite integral, the forty supplied school questions and the earlier 1,581
+records intact.
+
+**Declared before code.** `studies/INDEFINITE_INTEGRAL_STUDY.md` §1 and
+`reasoning/indefinite_integral_tasks.py` were written first: one new form
+`indefinite-integral`, eight routed questions I1-I8, two refusal controls IR1-IR2,
+four old controls O1-O4 and marks I1-I6.
+
+**What was built.** `reasoning/school_forms.py` adds the `indefinite-integral`
+form and its reader before the definite-integral form; the reader accepts
+`integral of <polynomial> dx` with the optional word `indefinite`, refuses the
+definite wording, and uses the existing exact `_polynomial`, `_poly_integral` and
+`_poly_text` helpers, appending ` + C`. Non-polynomial integrands refuse `not a
+polynomial`. The form count moves from 21 to 22; the language harvest holds 1,583
+records (1,214 structured, 45 prose, 324 YAML including this round's manifest,
+262 study manifests).
+
+**Seen.** All 6 of 6 marks are met: 8 of 8 indefinite-integral questions answer
+with their exact values and form name, both refusal controls refuse `not a
+polynomial`, the 4 old controls keep their answers, the 40 supplied school cases
+stay 25 as supplied and 26 as read with 0 wrong, no float is on the path, and the
+earlier language and school studies hold with current stored measurements at
+1,583 records. `test_indefinite_integrals.py` covers the round; the CLI answers
+`what is the integral of x squared?` with `(1/3)x^3 + C`.
+
+**Not run.** No held check ran and no Lean verification is claimed.
+
+**Next.** The form reads polynomials in `x` only and does not add the constant of
+integration as a chosen value; general functions and definite limits remain the
+separate definite form.
+
 ## No round in flight — spoken powers in the school forms (16 December 2026, Phase 309)
 
 **The line.** Close a school-form gap found by random questions: ordinary English power

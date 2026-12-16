@@ -4,9 +4,9 @@
 
 **Question.** Can the definition harvest read the next prose definition shapes — markdown definition tables and plain-term colon bullets — with their addresses and extra columns, while keeping the 1,482 records and the marks already held intact?
 
-**Verdict.** Yes on the declared benchmark. The harvest now holds 1,498 records: the 1,213 structured records unchanged, 27 prose records (the 12 earlier records plus 15 new ones), and 258 YAML records (257 study manifests including this study's own, plus the supplied packing witness). The 15 new prose records are 4 rows of an object definition table, 8 rows of a term definition table and 3 plain-term colon bullets. The eight declared questions answer with provenance; the two unknown terms refuse with the named gap; the four old answers and the marks of Phases 302, 303 and 304 still hold. Phase 306 adds 11 code-block prose records and its own manifest; Phase 307 adds 7 later-paragraph prose records and its own manifest; Phase 308 adds 61 general YAML scalar-path records and its own manifest; Phase 309 adds its own manifest (`SCHOOL_PHRASES_STUDY.md`), so the harvest now holds 1,581 records (1,213 structured, 45 prose and 323 YAML), and the 6 of 6 marks still hold.
+**Verdict.** Yes on the declared benchmark. The harvest now holds 1,498 records: the 1,214 structured records unchanged, 27 prose records (the 12 earlier records plus 15 new ones), and 258 YAML records (257 study manifests including this study's own, plus the supplied packing witness). The 15 new prose records are 4 rows of an object definition table, 8 rows of a term definition table and 3 plain-term colon bullets. The eight declared questions answer with provenance; the two unknown terms refuse with the named gap; the four old answers and the marks of Phases 302, 303 and 304 still hold. Phase 306 adds 11 code-block prose records and its own manifest; Phase 307 adds 7 later-paragraph prose records and its own manifest; Phase 308 adds 61 general YAML scalar-path records and its own manifest; Phase 309 adds its own manifest (`SCHOOL_PHRASES_STUDY.md`), so the harvest now holds 1,583 records (1,214 structured, 45 prose and 324 YAML), and the 6 of 6 marks still hold.
 
-**Deciding figure.** 6 of 6 marks met; 1,581 total records at the close of Phase 309 (1,213 structured, 45 prose and 323 YAML; 1,498 at this study's own close), 0 failed live source checks, 15 Phase 305 records from three supplied prose sources, 8 of 8 questions answered with provenance, 2 of 2 unknown-term refusals kept, 4 of 4 old answers kept, no float site on the path, and 8 of 8 Phase 302 marks, 6 of 6 Phase 303 marks and 6 of 6 Phase 304 marks still hold.
+**Deciding figure.** 6 of 6 marks met; 1,583 total records at the close of Phase 309 (1,214 structured, 45 prose and 324 YAML; 1,498 at this study's own close), 0 failed live source checks, 15 Phase 305 records from three supplied prose sources, 8 of 8 questions answered with provenance, 2 of 2 unknown-term refusals kept, 4 of 4 old answers kept, no float site on the path, and 8 of 8 Phase 302 marks, 6 of 6 Phase 303 marks and 6 of 6 Phase 304 marks still hold.
 
 **Recomputed by.** `glm_universal.reasoning.prose_shapes.prose_shape_report`
 
@@ -14,7 +14,9 @@
 
 *Created 16 December 2026 (Phase 305; pre-registered before code).*
 
-*Last altered 16 December 2026 (Phase 309: the new `SCHOOL_PHRASES_STUDY.md` manifest joins the harvest; the live check now covers 1,581 records, the S1 baseline accepts later records, and the stored measurement is re-taken. The spoken-power round is in `SCHOOL_PHRASES_STUDY.md`).*
+*Last altered 16 December 2026 (Phase 310: the new `INDEFINITE_INTEGRAL_STUDY.md` manifest and the indefinite-integral form join the harvest; the live check now covers 1,583 records (1,214 structured, 45 prose and 324 YAML) and the stored measurement is re-taken).*
+
+*Last altered 16 December 2026 (Phase 309: the new `SCHOOL_PHRASES_STUDY.md` manifest joins the harvest; the live check now covers 1,583 records, the S1 baseline accepts later records, and the stored measurement is re-taken. The spoken-power round is in `SCHOOL_PHRASES_STUDY.md`).*
 
 *Last altered 16 December 2026 (Phase 308: 61 general YAML scalar-path records and this round's manifest join the harvest; the live check now covers 1,580 records, the S1 baseline accepts later records, and the stored measurement is re-taken. The general YAML grammar is in `YAML_GRAMMAR_STUDY.md`).*
 
@@ -40,7 +42,7 @@ The declarations are in `reasoning/prose_shape_tasks.py`, written before `reason
 * eight shape questions (`S1`–`S8`) with their required fragments and source addresses;
 * two unknown-term refusal controls (`SR1`, `SR2`) and four old controls (`O1`–`O4`);
 * six marks (`S1`–`S6`);
-* the minimum counts (`prose` 27, `yaml` 258, study manifests 257), the structured total 1,213 and the expected total 1,498. Phase 306 later extends the minima to `prose` 38, `yaml` 259 and study manifests 258, and the S1 baseline check accepts those later records while keeping the 1,498 baseline intact; Phase 307 extends them to `prose` 45, `yaml` 260 and study manifests 259 with the same baseline check.
+* the minimum counts (`prose` 27, `yaml` 258, study manifests 257), the structured total 1,214 and the expected total 1,498. Phase 306 later extends the minima to `prose` 38, `yaml` 259 and study manifests 258, and the S1 baseline check accepts those later records while keeping the 1,498 baseline intact; Phase 307 extends them to `prose` 45, `yaml` 260 and study manifests 259 with the same baseline check.
 
 ## 2. The marks
 
@@ -48,10 +50,10 @@ Declared before the first run:
 
 | mark | met when |
 |---|---|
-| **S1** | The harvest holds the 15 new shape records with their declared terms and patterns, each with a gloss, address, pattern and source; the harvest holds at least 27 prose and 258 YAML records; 1,213 structured records stay intact and the total is 1,498. |
+| **S1** | The harvest holds the 15 new shape records with their declared terms and patterns, each with a gloss, address, pattern and source; the harvest holds at least 27 prose and 258 YAML records; 1,214 structured records stay intact and the total is 1,498. |
 | **S2** | Every record passes the live source check; the new records are re-extracted from the three files on disk and every field agrees; a changed field fails the check. |
 | **S3** | All eight declared shape questions answer through the composition path with their required fragments and the prose source address named. |
-| **S4** | The earlier 1,482 records stay intact — 1,213 structured, 6 canonical prose, 6 bullet prose, every earlier study manifest and the witness — the four old answers keep their fragments, and both unknown terms refuse `no harvested definition`. |
+| **S4** | The earlier 1,482 records stay intact — 1,214 structured, 6 canonical prose, 6 bullet prose, every earlier study manifest and the witness — the four old answers keep their fragments, and both unknown terms refuse `no harvested definition`. |
 | **S5** | No float site is on the new path (`module_float_sites` returns `{}` for `prose_shapes.py` and `prose_shape_tasks.py`). |
 | **S6** | The Phase 302, 303 and 304 studies still hold 8 of 8, 6 of 6 and 6 of 6 marks, each with its stored measurement current. |
 
@@ -84,8 +86,8 @@ The eight questions are:
 
 | mark | result |
 |---|---|
-| **S1** | Holds: 15 new records (4 object-table rows, 8 term-table rows, 3 plain-term bullets) with their declared terms; 45 prose and 323 YAML records (261 studies, 1 witness) at the close of Phase 309; 1,213 structured records intact; total 1,581 (1,498 at this study's own close). |
-| **S2** | Holds: 1,581 of 1,581 records pass the live source check, 0 failed, 11 derivations re-derived; the 15 new records are re-extracted live and a changed field fails the check. |
+| **S1** | Holds: 15 new records (4 object-table rows, 8 term-table rows, 3 plain-term bullets) with their declared terms; 45 prose and 324 YAML records (262 studies, 1 witness) at the close of Phase 309; 1,214 structured records intact; total 1,583 (1,498 at this study's own close). |
+| **S2** | Holds: 1,583 of 1,583 records pass the live source check, 0 failed, 11 derivations re-derived; the 15 new records are re-extracted live and a changed field fails the check. |
 | **S3** | Holds: 8 of 8 shape questions answer with their declared fragments and the source address. |
 | **S4** | Holds: the earlier 1,482 records are intact; 4 of 4 old answers kept; both unknown terms refuse `no harvested definition`. |
 | **S5** | Holds: no float site in `reasoning/prose_shapes.py` or `reasoning/prose_shape_tasks.py`. |

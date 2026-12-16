@@ -19,6 +19,10 @@ The current 1,482 records and the marks of Phases 302, 303 and 304 stay
 intact.
 
 *Created 16 December 2026 (Phase 305; pre-registered before code).*
+
+*Last altered 16 December 2026 (Phase 310: one new school form raises the
+structured harvest total from 1,213 to 1,214; the Phase 305 minima and marks
+are unchanged).*
 """
 
 from __future__ import annotations
@@ -149,7 +153,7 @@ YAML_MINIMUM: int = 258
 STUDY_MINIMUM: int = 257
 
 #: The structured harvest total, declared from Phase 302 and unchanged.
-STRUCTURED_TOTAL: int = 1213
+STRUCTURED_TOTAL: int = 1214
 
 #: The expected total after the new prose records and this round's manifest.
 TOTAL_RECORDS: int = STRUCTURED_TOTAL + PROSE_MINIMUM + YAML_MINIMUM

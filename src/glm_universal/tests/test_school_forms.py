@@ -5,6 +5,9 @@ Created 11 December 2026 (the school fortnight).  The forms are declared in
 a question of one of these shapes is answered by the ordinary path
 (``GLM.py -q``), not by a set of its own.
 
+Last altered 16 December 2026 (Phase 310: the indefinite-integral form, its
+refusal and its second case; the form count is 22).
+
 Last altered 15 December 2026 (the seven operation forms, their refusals and
 their second cases).
 """
@@ -22,7 +25,7 @@ from glm_universal.runtime.session import GeometricSession
 
 class TestTheForms:
     def test_every_form_is_declared_once(self):
-        assert len(sf.FORMS) == len({form.id for form in sf.FORMS}) == 21
+        assert len(sf.FORMS) == len({form.id for form in sf.FORMS}) == 22
         assert set(sf.FORMS_BY_ID) == {form.id for form in sf.FORMS}
 
     @pytest.mark.parametrize("question,expected", [
@@ -48,6 +51,7 @@ class TestTheForms:
         ("find the roots of x^2 - 5x + 6 = 0", "x = 2, x = 3"),
         ("find the derivative of f(x) = 4x^3 - 2x^2 + 7x - 9",
          "12x^2 - 4x + 7"),
+        ("what is the integral of x squared?", "(1/3)x^3 + C"),
         ("evaluate the definite integral: the integral from 0 to 2 of "
          "(3x^2 + 2x) dx", "12"),
         ("what is the value of the limit as x goes to 0 of sin(5x)/x", "5"),

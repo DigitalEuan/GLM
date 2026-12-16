@@ -1,0 +1,225 @@
+{
+ "float_sites": {},
+ "forms": {
+  "count": 22,
+  "expected": 22,
+  "indefinite_integral": "indefinite-integral"
+ },
+ "groups": {
+  "dialogue": [
+   {
+    "answer": "integral of (x^2) dx = (1/3)x^3 + C [exact, by the school form indefinite-integral: the antiderivative polynomial in x plus the constant of integration C]",
+    "id": "I1",
+    "missing": [],
+    "ok": true,
+    "passed": true,
+    "question": "what is the integral of x squared?"
+   },
+   {
+    "answer": "integral of (2x) dx = x^2 + C [exact, by the school form indefinite-integral: the antiderivative polynomial in x plus the constant of integration C]",
+    "id": "I2",
+    "missing": [],
+    "ok": true,
+    "passed": true,
+    "question": "what is the integral of 2x dx?"
+   },
+   {
+    "answer": "integral of (6x^2 + 2x) dx = 2x^3 + x^2 + C [exact, by the school form indefinite-integral: the antiderivative polynomial in x plus the constant of integration C]",
+    "id": "I3",
+    "missing": [],
+    "ok": true,
+    "passed": true,
+    "question": "what is the integral of 6x^2 + 2x dx?"
+   },
+   {
+    "answer": "integral of (5) dx = 5x + C [exact, by the school form indefinite-integral: the antiderivative polynomial in x plus the constant of integration C]",
+    "id": "I4",
+    "missing": [],
+    "ok": true,
+    "passed": true,
+    "question": "what is the indefinite integral of 5 dx?"
+   },
+   {
+    "answer": "integral of (x^4) dx = 0.2x^5 + C [exact, by the school form indefinite-integral: the antiderivative polynomial in x plus the constant of integration C]",
+    "id": "I5",
+    "missing": [],
+    "ok": true,
+    "passed": true,
+    "question": "find the integral of x to the fourth power dx"
+   },
+   {
+    "answer": "integral of (3x^3) dx = 0.75x^4 + C [exact, by the school form indefinite-integral: the antiderivative polynomial in x plus the constant of integration C]",
+    "id": "I6",
+    "missing": [],
+    "ok": true,
+    "passed": true,
+    "question": "what is the integral of 3x cubed dx?"
+   },
+   {
+    "answer": "integral of (2x + 3) dx = x^2 + 3x + C [exact, by the school form indefinite-integral: the antiderivative polynomial in x plus the constant of integration C]",
+    "id": "I7",
+    "missing": [],
+    "ok": true,
+    "passed": true,
+    "question": "what is the integral of (2x + 3) dx?"
+   },
+   {
+    "answer": "integral of (3x^2 - 4x + 1) dx = x^3 - 2x^2 + x + C [exact, by the school form indefinite-integral: the antiderivative polynomial in x plus the constant of integration C]",
+    "id": "I8",
+    "missing": [],
+    "ok": true,
+    "passed": true,
+    "question": "what is the integral of 3x^2 - 4x + 1 dx?"
+   }
+  ],
+  "old": [
+   {
+    "answer": "F(2) - F(0) = 12 [exact, by the school form definite-integral: the antiderivative evaluated at the upper limit less the lower]",
+    "id": "O1",
+    "missing": [],
+    "ok": true,
+    "passed": true,
+    "question": "evaluate the definite integral: the integral from 0 to 2 of (3x^2 + 2x) dx"
+   },
+   {
+    "answer": "d/dx (x^3) = 3x^2 [exact, by the school form derivative: the derivative polynomial in x]",
+    "id": "O2",
+    "missing": [],
+    "ok": true,
+    "passed": true,
+    "question": "what is the derivative of x cubed?"
+   },
+   {
+    "answer": "2(3x - 4) + 5x = 11x - 8 [exact, by the school form like-terms: the polynomial in x, descending]",
+    "id": "O3",
+    "missing": [],
+    "ok": true,
+    "passed": true,
+    "question": "simplify the expression: 2(3x - 4) + 5x"
+   },
+   {
+    "answer": "b^2 - 4ac = 1; the roots are x = 2, x = 3 [exact, by the school form quadratic-roots: the exact rational roots]",
+    "id": "O4",
+    "missing": [],
+    "ok": true,
+    "passed": true,
+    "question": "find the roots of x^2 - 5x + 6 = 0"
+   }
+  ],
+  "refusal": [
+   {
+    "answer": "unsolved: 'sin(x)' is not a polynomial in x alone; it names sin(x) (and the grammar: resolve: 'integral of sin(x) dx' names no carrier in any enabled domain)",
+    "id": "IR1",
+    "missing": [],
+    "ok": false,
+    "passed": true,
+    "question": "what is the integral of sin(x) dx?"
+   },
+   {
+    "answer": "unsolved: '1/x' is not a polynomial in x: its denominator depends on a variable (and the grammar: resolve: 'integral of 1/x dx' names no carrier in any enabled domain)",
+    "id": "IR2",
+    "missing": [],
+    "ok": false,
+    "passed": true,
+    "question": "what is the integral of 1/x dx?"
+   }
+  ]
+ },
+ "held": 6,
+ "language": {
+  "prose": 45,
+  "structured": 1214,
+  "total": 1583,
+  "yaml": 324
+ },
+ "marks": {
+  "I1": true,
+  "I2": true,
+  "I3": true,
+  "I4": true,
+  "I5": true,
+  "I6": true
+ },
+ "marks_declared": [
+  "I1",
+  "I2",
+  "I3",
+  "I4",
+  "I5",
+  "I6"
+ ],
+ "marks_met": [
+  "I1",
+  "I2",
+  "I3",
+  "I4",
+  "I5",
+  "I6"
+ ],
+ "marks_missed": [],
+ "module_digest": "2b85bd7533123c43d73a9d100475aac625dad18f3fde81cb69227940c57a61f1",
+ "of": 6,
+ "phase": 310,
+ "prior_studies": {
+  "phase_302": {
+   "expected_held": 8,
+   "held": 8,
+   "of": 8,
+   "stored_current": true
+  },
+  "phase_303": {
+   "expected_held": 6,
+   "held": 6,
+   "of": 6,
+   "stored_current": true
+  },
+  "phase_304": {
+   "expected_held": 6,
+   "held": 6,
+   "of": 6,
+   "stored_current": true
+  },
+  "phase_305": {
+   "expected_held": 6,
+   "held": 6,
+   "of": 6,
+   "stored_current": true
+  },
+  "phase_306": {
+   "expected_held": 6,
+   "held": 6,
+   "of": 6,
+   "stored_current": true
+  },
+  "phase_307": {
+   "expected_held": 6,
+   "held": 6,
+   "of": 6,
+   "stored_current": true
+  },
+  "phase_308": {
+   "expected_held": 6,
+   "held": 6,
+   "of": 6,
+   "stored_current": true
+  },
+  "phase_309": {
+   "expected_held": 6,
+   "held": 6,
+   "of": 6,
+   "stored_current": true
+  }
+ },
+ "school_forty": {
+  "cases": 40,
+  "held": 12,
+  "of": 12,
+  "read_right": 26,
+  "read_wrong": 0,
+  "right": 25,
+  "wrong": 0
+ },
+ "sources": {
+  "yaml": "ba8fe2d0f504d13aa30aac6bd9f165db3b17a5b13402ae8beba5bc54b70f86eb"
+ }
+}

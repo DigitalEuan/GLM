@@ -13,7 +13,7 @@ what is left after both are fixed?
 
 **Verdict.** The first round measured the tree honestly and drew the wrong
 conclusion from it: 39 refusals were read as absent capability, and most were
-absent **wiring**.  Twenty-one school forms are now declared in
+absent **wiring**.  Twenty-two school forms are now declared in
 `reasoning/school_forms` and read by the typed planner's `school` frame, so a
 question of those shapes is answered on the ordinary path: 25 of the 40 are
 answered as the owner wrote them and 26 as the machine reads them, with 0 wrong
@@ -40,12 +40,14 @@ and the figure above are grounded in the body below, and
 
 **Code:** [`school_forty.py`](../src/glm_universal/evaluation/school_forty.py), reached as `tool school`; the forms are [`school_forms.py`](../src/glm_universal/reasoning/school_forms.py), reached by every question
 **Declarations:** the forty questions and their answer key are the supplied
-file's; the twenty-one forms are declared in `school_forms.FORMS`; the second
+file's; the twenty-two forms are declared in `school_forms.FORMS`; the second
 presentation is `school_forty.PRESENTED`; the cases that answer right are the
 written records `RIGHT_KEYS` and `RIGHT_KEYS_READ`.
 **Supplied item:** `source_material/ToDo/40_questions.txt`, digest
 `27c578c3…0e4ff`, byte as supplied
 **Created 11 December 2026.**
+**Last altered 16 December 2026** (Phase 310 adds the indefinite-integral form: 22 school forms in all; the forty supplied and reading-pass answers stay 25 and 26 with 0 wrong and 12 of 12 marks; `INDEFINITE_INTEGRAL_STUDY.md`).
+
 **Last altered 15 December 2026** (the seven open operation cases answer
 through the school forms, S11 and S12 were declared before measurement, and the
 forty read 25 as supplied and 26 as read, 0 wrong, 12 of 12 marks).
@@ -359,7 +361,7 @@ PYTHONPATH=src python3 -m pytest -q src/glm_universal/tests/test_school_forms.py
 
 ## 6. What it gives the machine
 
-* **Gives:** twenty-one school forms as declared operations — a percent, a
+* **Gives:** twenty-two school forms as declared operations — a percent, a
   third angle, a mean speed, a force, a kinetic energy, a wave's speed, Ohm's
   law, two resistors in parallel, a slope, a base-2 logarithm, a multiset
   permutation, a modulus, a circle's area, a right triangle's sine, collected

@@ -5,6 +5,10 @@ declared phrases, the eight routed answers, the refusal controls, the old
 controls, exactness, routing and the stored measurement.
 
 *Created 16 December 2026 (Phase 309).*
+
+*Last altered 16 December 2026 (Phase 310: the school-form count is 22 after
+the indefinite-integral form; the declared spoken-power fragments are
+unchanged).*
 """
 
 from __future__ import annotations
@@ -63,7 +67,7 @@ class TestTheReading:
             SF.solve(got[0], *got[1])
 
     def test_the_form_count_is_unchanged(self):
-        assert len(SF.FORMS) == len({form.id for form in SF.FORMS}) == 21
+        assert len(SF.FORMS) == len({form.id for form in SF.FORMS}) == 22
 
 
 class TestTheRefusals:

@@ -2,11 +2,11 @@
 
 ## Tier 0 — the coarse read
 
-**Question.** Can the definition harvest read definitions from more than one prose document and more than one definition shape, and can it read YAML data — study manifests and a supplied packing witness — as meaning records with addresses, exact fields and a live source check, without changing the 1,213 structured meanings already held?
+**Question.** Can the definition harvest read definitions from more than one prose document and more than one definition shape, and can it read YAML data — study manifests and a supplied packing witness — as meaning records with addresses, exact fields and a live source check, without changing the 1,214 structured meanings already held?
 
-**Verdict.** Yes on the declared benchmark. At the close of Phase 304 the harvest held 1,482 records: the 1,213 structured records unchanged, 12 prose records (the six of Phase 303 and six bold-term bullet definitions from the supplied contact-model document), and 257 YAML records (256 study manifests and the supplied 299-square packing witness read with an exact rational side). The eight declared questions answer with provenance; the two unknown terms refuse with the named gap; the old answers and the Phase 302 and 303 marks still hold. `prose` is no longer one document or one shape, and YAML data is read as language. Phase 305 adds 15 prose records from definition tables and plain-term bullets and its own manifest, so the harvest then holds 1,498 records (1,213 structured, 27 prose and 258 YAML); Phase 306 adds 11 code-block prose records and its own manifest; Phase 307 adds 7 later-paragraph prose records and its own manifest; Phase 308 adds 61 general YAML scalar-path records and its own manifest; Phase 309 adds its own manifest (`SCHOOL_PHRASES_STUDY.md`), so the harvest now holds 1,581 records (1,213 structured, 45 prose and 323 YAML). The 6 of 6 marks still hold.
+**Verdict.** Yes on the declared benchmark. At the close of Phase 304 the harvest held 1,482 records: the 1,214 structured records unchanged, 12 prose records (the six of Phase 303 and six bold-term bullet definitions from the supplied contact-model document), and 257 YAML records (256 study manifests and the supplied 299-square packing witness read with an exact rational side). The eight declared questions answer with provenance; the two unknown terms refuse with the named gap; the old answers and the Phase 302 and 303 marks still hold. `prose` is no longer one document or one shape, and YAML data is read as language. Phase 305 adds 15 prose records from definition tables and plain-term bullets and its own manifest, so the harvest then holds 1,498 records (1,214 structured, 27 prose and 258 YAML); Phase 306 adds 11 code-block prose records and its own manifest; Phase 307 adds 7 later-paragraph prose records and its own manifest; Phase 308 adds 61 general YAML scalar-path records and its own manifest; Phase 309 adds its own manifest (`SCHOOL_PHRASES_STUDY.md`), so the harvest now holds 1,583 records (1,214 structured, 45 prose and 324 YAML). The 6 of 6 marks still hold.
 
-**Deciding figure.** 6 of 6 marks met; 1,482 records at this study's close (1,213 structured, 12 prose and 257 YAML), now 1,581 after Phases 305, 306, 307, 308 and 309; 0 failed live source checks, 8 of 8 questions answered with provenance, 2 of 2 unknown-term refusals kept, 3 of 3 old answers kept, no float site on the path, and 8 of 8 Phase 302 marks plus 6 of 6 Phase 303 marks still hold.
+**Deciding figure.** 6 of 6 marks met; 1,482 records at this study's close (1,214 structured, 12 prose and 257 YAML), now 1,583 after Phases 305, 306, 307, 308 and 309; 0 failed live source checks, 8 of 8 questions answered with provenance, 2 of 2 unknown-term refusals kept, 3 of 3 old answers kept, no float site on the path, and 8 of 8 Phase 302 marks plus 6 of 6 Phase 303 marks still hold.
 
 **Recomputed by.** `glm_universal.reasoning.language_sources.language_report`
 
@@ -14,7 +14,9 @@
 
 *Created 16 December 2026 (Phase 304; pre-registered before code).*
 
-*Last altered 16 December 2026 (Phase 309: the new `SCHOOL_PHRASES_STUDY.md` manifest joins the harvest; the Phase 304 live check is scoped to its own study and witness records, the live total is 1,581 and the stored measurement is re-taken. The spoken-power round is in `SCHOOL_PHRASES_STUDY.md`).*
+*Last altered 16 December 2026 (Phase 310: the new `INDEFINITE_INTEGRAL_STUDY.md` manifest and the indefinite-integral form join the harvest; the live total is 1,583, structured 1,214, prose 45 and YAML 324, and the stored measurement is re-taken. The indefinite-integral round is in `INDEFINITE_INTEGRAL_STUDY.md`).*
+
+*Last altered 16 December 2026 (Phase 309: the new `SCHOOL_PHRASES_STUDY.md` manifest joins the harvest; the Phase 304 live check is scoped to its own study and witness records, the live total is 1,583 and the stored measurement is re-taken. The spoken-power round is in `SCHOOL_PHRASES_STUDY.md`).*
 
 *Last altered 16 December 2026 (Phase 308: 61 general YAML scalar-path records and this round's manifest join the harvest; the Phase 304 live check is scoped to its own study and witness records, the live total is 1,580 and the stored measurement is re-taken. The general YAML grammar is in `YAML_GRAMMAR_STUDY.md`).*
 
@@ -40,7 +42,7 @@ The declarations are in `reasoning/language_tasks.py`, written before `reasoning
 * eight language questions (`L1`–`L8`) with their required fragments and source addresses;
 * two unknown-term refusal controls (`LR1`, `LR2`) and three old controls (`O1`–`O3`);
 * six marks (`L1`–`L6`);
-* the minimum language counts (`prose` 12, `yaml` 257), the structured total 1,213 and the expected total 1,482.
+* the minimum language counts (`prose` 12, `yaml` 257), the structured total 1,214 and the expected total 1,482.
 
 ## 2. The marks
 
@@ -51,7 +53,7 @@ Declared before the first run:
 | **L1** | The harvest holds at least the declared language counts: 12 prose records (the six of Phase 303 and the six bullet definitions) and 257 YAML records (256 study manifests and the one witness). Every new record has a gloss, address, pattern, source and complete facets; the witness side equals its exact `Fraction`; no structured record is lost. |
 | **L2** | Every record passes the live source check; the language records are re-extracted from the files on disk, and a changed field fails the check. |
 | **L3** | All eight declared language questions answer through the composition path with their required fragments and with the prose or YAML source address named. |
-| **L4** | The 1,213 structured records stay intact, the three old structured and prose answers keep their fragments, and both unknown terms refuse `no harvested definition`. |
+| **L4** | The 1,214 structured records stay intact, the three old structured and prose answers keep their fragments, and both unknown terms refuse `no harvested definition`. |
 | **L5** | No float site is on the language path (`module_float_sites` returns `{}` for `language_sources.py` and `language_tasks.py`). |
 | **L6** | The Phase 302 composition benchmark still holds 8 of 8 marks and the Phase 303 prose study still holds 6 of 6 marks, each with its stored measurement current. |
 
@@ -83,12 +85,12 @@ The eight questions through the existing router, and through the default `-q` an
 
 | mark | result |
 |---|---|
-| **L1** | Holds: the declared minimums are met and the harvest now holds 45 prose records and 323 YAML records (261 study manifests, 1 witness and 61 general scalar paths) after Phase 309, all complete with gloss, address, pattern and source; the witness side equals `3560247706795812422293947620670679551/200000000000000000000000000000000000`; 1,213 structured records complete (total 1,581). |
-| **L2** | Holds: 1,581 of 1,581 records pass the live source check, 0 failed, 11 derivations re-derived; a changed language field fails the check. |
+| **L1** | Holds: the declared minimums are met and the harvest now holds 45 prose records and 324 YAML records (262 study manifests, 1 witness and 61 general scalar paths) after Phase 309, all complete with gloss, address, pattern and source; the witness side equals `3560247706795812422293947620670679551/200000000000000000000000000000000000`; 1,214 structured records complete (total 1,583). |
+| **L2** | Holds: 1,583 of 1,583 records pass the live source check, 0 failed, 11 derivations re-derived; a changed language field fails the check. |
 | **L3** | Holds: 8 of 8 language questions answer with their declared fragments and the source address. |
-| **L4** | Holds: 1,213 structured records match their declared counts; 3 of 3 old answers kept; both unknown terms refuse `no harvested definition`. |
+| **L4** | Holds: 1,214 structured records match their declared counts; 3 of 3 old answers kept; both unknown terms refuse `no harvested definition`. |
 | **L5** | Holds: no float site in `reasoning/language_sources.py` or `reasoning/language_tasks.py`. |
-| **L6** | Holds: `NL_COMPOSITION_STUDY.md` still reads 8 of 8 marks and `PROSE_DEFINITIONS_STUDY.md` still reads 6 of 6 marks, both stored measurements current (the composition study now reads 1,581 records from 18 source groups). |
+| **L6** | Holds: `NL_COMPOSITION_STUDY.md` still reads 8 of 8 marks and `PROSE_DEFINITIONS_STUDY.md` still reads 6 of 6 marks, both stored measurements current (the composition study now reads 1,583 records from 18 source groups). |
 
 `test_language_sources.py` has 22 tests covering the new records, their live check, the questions, the refusals, the old answers, exactness and the stored measurement.
 

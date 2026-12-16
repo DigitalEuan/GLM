@@ -9,6 +9,10 @@ the unchanged forty supplied cases and the six marks.
 *Created 16 December 2026 (Phase 309; pre-registered in
 ``reasoning/school_phrase_tasks.py`` and ``studies/SCHOOL_PHRASES_STUDY.md``
 before the reader change).*
+
+*Last altered 16 December 2026 (Phase 310: the new indefinite-integral form
+raises the school-form count from 21 to 22; the stored measurement is
+re-taken at 1,583 records and 324 YAML).*
 """
 
 from __future__ import annotations
@@ -127,7 +131,7 @@ def school_phrase_report(session=None) -> Dict[str, object]:
                            and got[1][0] == expected),
         })
     e5 = (all(row["passed"] for row in phrase_rows)
-          and len(sf.FORMS) == 21)
+          and len(sf.FORMS) == 22)
 
     h = dh.harvest()
     counts = dict(h.counts)

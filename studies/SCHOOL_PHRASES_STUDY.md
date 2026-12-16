@@ -6,13 +6,15 @@
 
 **Verdict.** Yes on the declared benchmark. Random questions put to the GLM showed that `what is the derivative of x cubed?` and `what is the integral from 0 to 2 of x squared dx?` refused although the same questions with `x^3` and `x^2` answered. The shared expression reader in `reasoning/school_forms.py` now turns those declared power phrases into caret powers before the existing derivative, definite-integral, like-terms and quadratic-roots forms read the expression. Eight declared questions answer through the ordinary routed path with their exact values; two malformed or non-polynomial controls keep refusing by name; four old controls and the forty supplied school questions are unchanged.
 
-**Deciding figure.** 6 of 6 marks met; 8 of 8 spoken-power questions answered with their exact values, 2 of 2 refusals named, 4 of 4 old answers kept, 40 supplied cases still 25 as supplied and 26 as read with 0 wrong, no float site on the path, and the language harvest holds 1,581 records after this round's manifest joins it.
+**Deciding figure.** 6 of 6 marks met; 8 of 8 spoken-power questions answered with their exact values, 2 of 2 refusals named, 4 of 4 old answers kept, 40 supplied cases still 25 as supplied and 26 as read with 0 wrong, no float site on the path, and the language harvest holds 1,583 records after this round's manifest joins it.
 
 **Recomputed by.** `glm_universal.reasoning.school_phrases.school_phrase_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
 *Created 16 December 2026 (Phase 309; pre-registered before code).*
+
+*Last altered 16 December 2026 (Phase 310: the new `INDEFINITE_INTEGRAL_STUDY.md` manifest and the indefinite-integral form join the harvest; the live total is 1,583 records (1,214 structured, 45 prose and 324 YAML), the school-form count is 22 after the new form, and the stored measurement is re-taken. The indefinite-integral round is in `INDEFINITE_INTEGRAL_STUDY.md`).*
 
 *Last altered 16 December 2026 (Phase 309: the spoken-power reader and its measurement).*
 
@@ -29,7 +31,7 @@ The declarations are in `reasoning/school_phrase_tasks.py`, written before the c
 * two refusal controls (`ER1`, `ER2`) that must keep refusing `not a polynomial`;
 * four old controls (`O1`–`O4`) that must keep their answers;
 * six marks (`E1`–`E6`);
-* the language harvest after this round's manifest: 1,581 records, 323 YAML records and 261 study manifests.
+* the language harvest after this round's manifest: 1,583 records, 324 YAML records and 262 study manifests.
 
 ## 2. The marks
 
@@ -42,7 +44,7 @@ Declared before the first run:
 | **E3** | All four old controls keep their fragments, and the forty supplied school questions still read 25 answered as supplied and 26 as read, 0 wrong, 12 of 12 marks. |
 | **E4** | No float site is on the path (`module_float_sites` returns `{}` for `school_forms.py` and the new Phase 309 modules). |
 | **E5** | The declared English phrases are read by the shared expression reader and stay inside the existing school forms; the declared form count is unchanged. |
-| **E6** | The stored measurement is current, and the earlier language studies (Phases 302–308) still hold with current stored measurements at 1,581 records. |
+| **E6** | The stored measurement is current, and the earlier language studies (Phases 302–308) still hold with current stored measurements at 1,583 records. |
 
 ## 3. The reader change
 
@@ -65,7 +67,7 @@ The existing derivative, definite-integral, like-terms and quadratic-roots forms
 | **E2** | Holds: 2 of 2 refusal controls refuse `not a polynomial`. |
 | **E3** | Holds: 4 of 4 old controls kept; the forty supplied school questions stay 25 as supplied and 26 as read, 0 wrong, 12 of 12 marks. |
 | **E4** | Holds: no float site in `reasoning/school_forms.py`, `reasoning/school_phrases.py` or `reasoning/school_phrase_tasks.py`. |
-| **E5** | Holds: all four declared phrases are read, and the school-form count is still 21. |
+| **E5** | Holds: all four declared phrases are read, and the school-form count is 22 after Phase 310's new form. |
 | **E6** | Holds: the stored measurement is current; `NL_COMPOSITION_STUDY.md` reads 8 of 8, `PROSE_DEFINITIONS_STUDY.md` 6 of 6, `LANGUAGE_SOURCES_STUDY.md` 6 of 6, `PROSE_SHAPES_STUDY.md` 6 of 6, `PROSE_CODEBLOCKS_STUDY.md` 6 of 6, `PROSE_PARAGRAPHS_STUDY.md` 6 of 6 and `YAML_GRAMMAR_STUDY.md` 6 of 6, each stored measurement current. |
 
 `test_school_phrases.py` covers the declared questions, refusals, old controls, phrase normalisation, exactness, routing and the stored measurement.

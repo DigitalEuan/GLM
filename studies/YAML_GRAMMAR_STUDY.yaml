@@ -7,7 +7,7 @@
 # Last altered 16 December 2026 (study_manifest --sync).
 
 controls: []
-deciding_figure: 6 of 6 marks met; 1,581 total records (1,213 structured, 45 prose and 323 YAML), 0 failed
+deciding_figure: 6 of 6 marks met; 1,583 total records (1,214 structured, 45 prose and 324 YAML), 0 failed
   live source checks, 61 new records from one supplied YAML document, 8 of 8 questions answered with provenance,
   2 of 2 unknown-term refusals kept, 4 of 4 old answers kept, no float site on the path, and the Phase
   302 (8 of 8), 303 (6 of 6), 304 (6 of 6), 305 (6 of 6), 306 (6 of 6) and 307 (6 of 6) marks still hold.
@@ -90,8 +90,8 @@ successors: []
 superseded_by: ''
 supersedes: []
 title: A general YAML grammar — scalar paths read as meaning records
-verdict: 'Yes on the declared benchmark. The harvest now holds 1,581 records: the 1,213 structured records
-  unchanged, 45 prose records unchanged, and 323 YAML records (261 study manifests including this study''s
+verdict: 'Yes on the declared benchmark. The harvest now holds 1,583 records: the 1,214 structured records
+  unchanged, 45 prose records unchanged, and 324 YAML records (262 study manifests including this study''s
   own and phase 309''s, the supplied packing witness, and 61 new scalar-path records from `LEECHLEAN_STUDY.yaml`).
   The 61 new records are every scalar leaf of the declared supplied YAML document, read through a general
   grammar over nested mappings and sequences. The eight declared questions answer with provenance; the

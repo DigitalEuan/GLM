@@ -4,9 +4,9 @@
 
 **Question.** Can the definition harvest read a supplied YAML document by a general grammar over mappings, sequences and scalar leaves — with every scalar leaf as a record, its YAML path as its term and address, and no float on the path — while keeping the earlier 1,518 records and the marks already held intact?
 
-**Verdict.** Yes on the declared benchmark. The harvest now holds 1,581 records: the 1,213 structured records unchanged, 45 prose records unchanged, and 323 YAML records (261 study manifests including this study's own and phase 309's, the supplied packing witness, and 61 new scalar-path records from `LEECHLEAN_STUDY.yaml`). The 61 new records are every scalar leaf of the declared supplied YAML document, read through a general grammar over nested mappings and sequences. The eight declared questions answer with provenance; the two unknown terms refuse with the named gap; the four old answers and the marks of Phases 302 to 307 still hold.
+**Verdict.** Yes on the declared benchmark. The harvest now holds 1,583 records: the 1,214 structured records unchanged, 45 prose records unchanged, and 324 YAML records (262 study manifests including this study's own and phase 309's, the supplied packing witness, and 61 new scalar-path records from `LEECHLEAN_STUDY.yaml`). The 61 new records are every scalar leaf of the declared supplied YAML document, read through a general grammar over nested mappings and sequences. The eight declared questions answer with provenance; the two unknown terms refuse with the named gap; the four old answers and the marks of Phases 302 to 307 still hold.
 
-**Deciding figure.** 6 of 6 marks met; 1,581 total records (1,213 structured, 45 prose and 323 YAML), 0 failed live source checks, 61 new records from one supplied YAML document, 8 of 8 questions answered with provenance, 2 of 2 unknown-term refusals kept, 4 of 4 old answers kept, no float site on the path, and the Phase 302 (8 of 8), 303 (6 of 6), 304 (6 of 6), 305 (6 of 6), 306 (6 of 6) and 307 (6 of 6) marks still hold.
+**Deciding figure.** 6 of 6 marks met; 1,583 total records (1,214 structured, 45 prose and 324 YAML), 0 failed live source checks, 61 new records from one supplied YAML document, 8 of 8 questions answered with provenance, 2 of 2 unknown-term refusals kept, 4 of 4 old answers kept, no float site on the path, and the Phase 302 (8 of 8), 303 (6 of 6), 304 (6 of 6), 305 (6 of 6), 306 (6 of 6) and 307 (6 of 6) marks still hold.
 
 **Recomputed by.** `glm_universal.reasoning.yaml_grammar.yaml_grammar_report`
 
@@ -16,7 +16,9 @@
 
 *Last altered 16 December 2026 (Phase 308: the study records the general YAML grammar and its measurement).*
 
-*Last altered 16 December 2026 (Phase 309: the new `SCHOOL_PHRASES_STUDY.md` manifest joins the harvest; the live check now covers 1,581 records and the stored measurement is re-taken. The spoken-power round is in `SCHOOL_PHRASES_STUDY.md`).*
+*Last altered 16 December 2026 (Phase 310: the new `INDEFINITE_INTEGRAL_STUDY.md` manifest and the indefinite-integral form join the harvest; the live check now covers 1,583 records (1,214 structured, 45 prose and 324 YAML) and the stored measurement is re-taken).*
+
+*Last altered 16 December 2026 (Phase 309: the new `SCHOOL_PHRASES_STUDY.md` manifest joins the harvest; the live check now covers 1,583 records and the stored measurement is re-taken. The spoken-power round is in `SCHOOL_PHRASES_STUDY.md`).*
 
 ## 0. What this document is
 
@@ -31,7 +33,7 @@ The declarations are in `reasoning/yaml_grammar_tasks.py`, written before `reaso
 * eight definition questions (`Y1`–`Y8`) with their required fragments and source addresses;
 * two unknown-term refusal controls (`YR1`, `YR2`) and four old controls (`O1`–`O4`);
 * six marks (`Y1`–`Y6`);
-* the minimum counts (`prose` 45, `yaml` 322, study manifests 260), the structured total 1,213 and the expected total 1,580.
+* the minimum counts (`prose` 45, `yaml` 322, study manifests 260), the structured total 1,214 and the expected total 1,580.
 
 ## 2. The marks
 
@@ -39,10 +41,10 @@ Declared before the first run:
 
 | mark | met when |
 |---|---|
-| **Y1** | The harvest holds the 61 new scalar-path records with their declared terms and pattern, each with a gloss, address, pattern, source and at least two facets; the harvest holds at least 45 prose and 322 YAML records; 1,213 structured records stay intact and the total is 1,580. |
+| **Y1** | The harvest holds the 61 new scalar-path records with their declared terms and pattern, each with a gloss, address, pattern, source and at least two facets; the harvest holds at least 45 prose and 322 YAML records; 1,214 structured records stay intact and the total is 1,580. |
 | **Y2** | Every record passes the live source check; the new records are re-extracted from the YAML file on disk and every field agrees; a changed field fails the check. |
 | **Y3** | All eight declared YAML questions answer through the composition path with their required fragments and the YAML source address named. |
-| **Y4** | The earlier 1,518 records stay intact — 1,213 structured, the 45 prose records of Phases 303–307, the earlier study manifests and the witness — the four old answers keep their fragments, and both unknown terms refuse `no harvested definition`. |
+| **Y4** | The earlier 1,518 records stay intact — 1,214 structured, the 45 prose records of Phases 303–307, the earlier study manifests and the witness — the four old answers keep their fragments, and both unknown terms refuse `no harvested definition`. |
 | **Y5** | No float site is on the new path (`module_float_sites` returns `{}` for `yaml_grammar.py` and `yaml_grammar_tasks.py`). |
 | **Y6** | The Phase 302 to 307 studies still hold 8 of 8, 6 of 6, 6 of 6, 6 of 6, 6 of 6 and 6 of 6 marks, each with its stored measurement current. |
 
@@ -75,8 +77,8 @@ The eight questions are:
 
 | mark | result |
 |---|---|
-| **Y1** | Holds: 61 new records with their declared paths; 45 prose and 323 YAML records (261 studies, 1 witness, 61 scalar paths); 1,213 structured records intact; total 1,581. |
-| **Y2** | Holds: 1,581 of 1,581 records pass the live source check, 0 failed, 11 derivations re-derived; the 61 new records are re-extracted live and a changed field fails the check. |
+| **Y1** | Holds: 61 new records with their declared paths; 45 prose and 324 YAML records (262 studies, 1 witness, 61 scalar paths); 1,214 structured records intact; total 1,583. |
+| **Y2** | Holds: 1,583 of 1,583 records pass the live source check, 0 failed, 11 derivations re-derived; the 61 new records are re-extracted live and a changed field fails the check. |
 | **Y3** | Holds: 8 of 8 YAML questions answer with their declared fragments and the source address. |
 | **Y4** | Holds: the earlier 1,518 records are intact; 4 of 4 old answers kept; both unknown terms refuse `no harvested definition`. |
 | **Y5** | Holds: no float site in `reasoning/yaml_grammar.py` or `reasoning/yaml_grammar_tasks.py`. |

@@ -8,8 +8,13 @@ measurement.
 
 *Created 16 December 2026 (Phase 307).*
 
+*Last altered 16 December 2026 (Phase 310: the new INDEFINITE_INTEGRAL_STUDY
+manifest and indefinite-integral form join the harvest, so the live total is
+1,583, structured 1,214 and YAML 324; the Phase 307 baseline accepts the
+later records).*
+
 *Last altered 16 December 2026 (Phase 309: this round's new study manifest
-joins the harvest, so the live total is 1,581 and YAML 323; the Phase 307
+joins the harvest, so the live total is 1,583 and YAML 324; the Phase 307
 baseline accepts the later records).*
 
 *Last altered 16 December 2026 (Phase 308: 61 general YAML scalar-path
@@ -138,9 +143,9 @@ class TestTheParagraphHarvest:
         checked = DH.verify_harvest(harvested)
         assert checked["ok"] is True
         assert checked["failed"] == []
-        assert checked["checked"] == checked["fresh_total"] == 1581
+        assert checked["checked"] == checked["fresh_total"] == 1583
         assert checked["counts"].get("prose", 0) == 45
-        assert checked["counts"].get("yaml", 0) == 323
+        assert checked["counts"].get("yaml", 0) == 324
         assert checked["derivations_rechecked"] == 11
         fresh = PP.extract_records()
         assert len(fresh) == T.MINIMUM_NEW_RECORDS
@@ -264,7 +269,7 @@ class TestTheParagraphComposition:
                        P306.NOTATION_PATTERN,
                        P306.EQUATION_PATTERN}) == 11
         yaml_rows = [r for r in all_records if r.kind == "yaml"]
-        assert len(yaml_rows) == 323
+        assert len(yaml_rows) == 324
         assert sum(1 for r in yaml_rows
                    if r.facet("pattern") == "yaml:witness") == 1
 
@@ -285,10 +290,10 @@ class TestTheMeasurement:
         assert stored["held"] == stored["of"] == 6
         assert stored["shapes"]["records"] == 7
         assert stored["shapes"]["by_pattern"] == {T.PATTERN: 7}
-        assert stored["language"]["counts"] == {"prose": 45, "yaml": 323}
+        assert stored["language"]["counts"] == {"prose": 45, "yaml": 324}
         assert stored["language"]["yaml"] == {
-            "studies": 261, "witness": 1, "yaml": 323}
-        assert stored["structured"]["records_total"] == 1213
+            "studies": 262, "witness": 1, "yaml": 324}
+        assert stored["structured"]["records_total"] == 1214
         assert stored["structured"]["intact"] is True
         for key, held in (("phase_302", 8), ("phase_303", 6),
                           ("phase_304", 6), ("phase_305", 6),

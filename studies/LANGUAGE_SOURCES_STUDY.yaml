@@ -7,8 +7,8 @@
 # Last altered 16 December 2026 (study_manifest --sync).
 
 controls: []
-deciding_figure: 6 of 6 marks met; 1,482 records at this study's close (1,213 structured, 12 prose and
-  257 YAML), now 1,581 after Phases 305, 306, 307, 308 and 309; 0 failed live source checks, 8 of 8 questions
+deciding_figure: 6 of 6 marks met; 1,482 records at this study's close (1,214 structured, 12 prose and
+  257 YAML), now 1,583 after Phases 305, 306, 307, 308 and 309; 0 failed live source checks, 8 of 8 questions
   answered with provenance, 2 of 2 unknown-term refusals kept, 3 of 3 old answers kept, no float site
   on the path, and 8 of 8 Phase 302 marks plus 6 of 6 Phase 303 marks still hold.
 directives: []
@@ -60,7 +60,7 @@ phase: 304
 predecessors: []
 question: Can the definition harvest read definitions from more than one prose document and more than
   one definition shape, and can it read YAML data — study manifests and a supplied packing witness — as
-  meaning records with addresses, exact fields and a live source check, without changing the 1,213 structured
+  meaning records with addresses, exact fields and a live source check, without changing the 1,214 structured
   meanings already held?
 recomputed_by: '`glm_universal.reasoning.language_sources.language_report`'
 related: []
@@ -92,15 +92,15 @@ superseded_by: ''
 supersedes: []
 title: Language sources in the meaning harvest — a second prose shape and YAML data read as language
 verdict: 'Yes on the declared benchmark. At the close of Phase 304 the harvest held 1,482 records: the
-  1,213 structured records unchanged, 12 prose records (the six of Phase 303 and six bold-term bullet
+  1,214 structured records unchanged, 12 prose records (the six of Phase 303 and six bold-term bullet
   definitions from the supplied contact-model document), and 257 YAML records (256 study manifests and
   the supplied 299-square packing witness read with an exact rational side). The eight declared questions
   answer with provenance; the two unknown terms refuse with the named gap; the old answers and the Phase
   302 and 303 marks still hold. `prose` is no longer one document or one shape, and YAML data is read
   as language. Phase 305 adds 15 prose records from definition tables and plain-term bullets and its own
-  manifest, so the harvest then holds 1,498 records (1,213 structured, 27 prose and 258 YAML); Phase 306
+  manifest, so the harvest then holds 1,498 records (1,214 structured, 27 prose and 258 YAML); Phase 306
   adds 11 code-block prose records and its own manifest; Phase 307 adds 7 later-paragraph prose records
   and its own manifest; Phase 308 adds 61 general YAML scalar-path records and its own manifest; Phase
-  309 adds its own manifest (`SCHOOL_PHRASES_STUDY.md`), so the harvest now holds 1,581 records (1,213
-  structured, 45 prose and 323 YAML). The 6 of 6 marks still hold.'
+  309 adds its own manifest (`SCHOOL_PHRASES_STUDY.md`), so the harvest now holds 1,583 records (1,214
+  structured, 45 prose and 324 YAML). The 6 of 6 marks still hold.'
 wobble_deps: []

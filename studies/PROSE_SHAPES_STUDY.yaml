@@ -7,8 +7,8 @@
 # Last altered 16 December 2026 (study_manifest --sync).
 
 controls: []
-deciding_figure: 6 of 6 marks met; 1,581 total records at the close of Phase 309 (1,213 structured, 45
-  prose and 323 YAML; 1,498 at this study's own close), 0 failed live source checks, 15 Phase 305 records
+deciding_figure: 6 of 6 marks met; 1,583 total records at the close of Phase 309 (1,214 structured, 45
+  prose and 324 YAML; 1,498 at this study's own close), 0 failed live source checks, 15 Phase 305 records
   from three supplied prose sources, 8 of 8 questions answered with provenance, 2 of 2 unknown-term refusals
   kept, 4 of 4 old answers kept, no float site on the path, and 8 of 8 Phase 302 marks, 6 of 6 Phase 303
   marks and 6 of 6 Phase 304 marks still hold.
@@ -90,7 +90,7 @@ successors: []
 superseded_by: ''
 supersedes: []
 title: Prose definition shapes beyond labels and bold bullets — definition tables and plain-term bullets
-verdict: 'Yes on the declared benchmark. The harvest now holds 1,498 records: the 1,213 structured records
+verdict: 'Yes on the declared benchmark. The harvest now holds 1,498 records: the 1,214 structured records
   unchanged, 27 prose records (the 12 earlier records plus 15 new ones), and 258 YAML records (257 study
   manifests including this study''s own, plus the supplied packing witness). The 15 new prose records
   are 4 rows of an object definition table, 8 rows of a term definition table and 3 plain-term colon bullets.
@@ -98,6 +98,6 @@ verdict: 'Yes on the declared benchmark. The harvest now holds 1,498 records: th
   the four old answers and the marks of Phases 302, 303 and 304 still hold. Phase 306 adds 11 code-block
   prose records and its own manifest; Phase 307 adds 7 later-paragraph prose records and its own manifest;
   Phase 308 adds 61 general YAML scalar-path records and its own manifest; Phase 309 adds its own manifest
-  (`SCHOOL_PHRASES_STUDY.md`), so the harvest now holds 1,581 records (1,213 structured, 45 prose and
-  323 YAML), and the 6 of 6 marks still hold.'
+  (`SCHOOL_PHRASES_STUDY.md`), so the harvest now holds 1,583 records (1,214 structured, 45 prose and
+  324 YAML), and the 6 of 6 marks still hold.'
 wobble_deps: []

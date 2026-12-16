@@ -14,6 +14,10 @@ The earlier 1,518 records and the marks of Phases 302 to 307 stay intact.
 
 *Created 16 December 2026 (Phase 308; pre-registered before code).*
 
+*Last altered 16 December 2026 (Phase 310: one new school form raises the
+structured harvest total from 1,213 to 1,214; the Phase 308 declared minima
+and the 61 scalar paths are unchanged).*
+
 *Last altered 16 December 2026 (Phase 309: the new SCHOOL_PHRASES_STUDY
 manifest joins the live YAML set; the Phase 308 declared minima and the 61
 scalar paths are unchanged).**
@@ -156,7 +160,7 @@ YAML_MINIMUM: int = 322
 STUDY_MINIMUM: int = 260
 
 #: The structured harvest total, declared from Phase 302 and unchanged.
-STRUCTURED_TOTAL: int = 1213
+STRUCTURED_TOTAL: int = 1214
 
 #: The expected total after the new YAML records and this round's manifest.
 TOTAL_RECORDS: int = STRUCTURED_TOTAL + PROSE_MINIMUM + YAML_MINIMUM

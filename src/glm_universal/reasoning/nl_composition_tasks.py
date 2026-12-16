@@ -23,6 +23,10 @@ round and must stay as they were.
 
 *Created 15 December 2026 (Phase 302; pre-registered before code).*
 
+*Last altered 16 December 2026 (Phase 310: the new INDEFINITE_INTEGRAL_STUDY
+manifest raises the YAML count to 324, and the new indefinite-integral form
+raises the form count to 22; the 45 prose records are unchanged).*
+
 *Last altered 16 December 2026 (Phase 309: the new SCHOOL_PHRASES_STUDY
 manifest joins the YAML set, so the YAML count rises to 323; the 45 prose
 records and the structured counts are unchanged).*
@@ -238,7 +242,7 @@ MARKS: Tuple[str, ...] = ("H1", "H2", "M1", "M2", "M3", "R1", "R2", "O1")
 #: Minimum harvested full-meaning records by source, declared before the run.
 HARVEST_MINIMUMS = {
     "prose": 45,
-    "yaml": 323,
+    "yaml": 324,
     "physics": 726,
     "chemistry": 118,
     "molecules": 51,
@@ -247,7 +251,7 @@ HARVEST_MINIMUMS = {
     "lexicon": 149,
     "units": 17,
     "laws": 2,
-    "forms": 21,
+    "forms": 22,
     "facts": 4,
     "measure_words": 64,
     "derivations": 11,

@@ -1,5 +1,8 @@
 """``glm_universal.runtime.semantic_plan`` -- typed question plans.
 
+*Last altered 16 December 2026 (the indefinite-integral school form is read
+by the same ``school`` frame; the form count is 22).*
+
 *Last altered 15 December 2026 (the seven new school forms are read by the
 same frame, and a grammar parse failure no longer blocks a plan the typed
 planner has already answered -- the photon question writes two ``=`` signs in
@@ -976,13 +979,13 @@ def frame_arithmetic(t: str, g: Grounder) -> List[Plan]:
 def frame_school(t: str, g: Grounder) -> List[Plan]:
     """A school question form (11 December 2026; seven more 15 December 2026).
 
-    Twenty-one shapes the forty supplied school questions needed -- a percent
-    of a number, a third angle, a mean speed, a force, a kinetic energy, a
-    wave's speed, Ohm's law, two resistors in parallel, a slope, a base-2
-    logarithm, a multiset permutation, a modulus, a circle's area, a right
-    triangle's sine, and the seven operations (like terms, quadratic roots, a
-    derivative, a definite integral, a sine limit, a projectile's height and a
-    photon's energy).  The forms and their exact computations are declared in
+    Twenty-two shapes the school questions needed -- a percent of a number, a
+    third angle, a mean speed, a force, a kinetic energy, a wave's speed,
+    Ohm's law, two resistors in parallel, a slope, a base-2 logarithm, a
+    multiset permutation, a modulus, a circle's area, a right triangle's sine,
+    and the eight operations (like terms, quadratic roots, a derivative, an
+    indefinite integral, a definite integral, a sine limit, a projectile's
+    height and a photon's energy).  The forms and their exact computations are declared in
     :mod:`glm_universal.reasoning.school_forms`; a form reads only when its own
     words are present and its own slots are grounded, so a question that names
     a force but gives no mass falls through unchanged.

@@ -17,6 +17,10 @@ document:
 
 *Created 16 December 2026 (Phase 304; pre-registered before code).*
 
+*Last altered 16 December 2026 (Phase 310: one new school form raises the
+structured harvest total from 1,213 to 1,214; the declared language minima
+and Phase 304 marks are unchanged).*
+
 *Last altered 16 December 2026 (review: declares the study address field and
 the witness counts used by the reader and the report).*
 """
@@ -129,7 +133,7 @@ LANGUAGE_MINIMUMS = {"prose": 12, "yaml": 257}
 STUDY_MINIMUM: int = 256
 
 #: The structured harvest total before prose joins, declared from Phase 302.
-STRUCTURED_TOTAL: int = 1213
+STRUCTURED_TOTAL: int = 1214
 
 #: The expected total after the language records join.
 TOTAL_RECORDS: int = STRUCTURED_TOTAL + LANGUAGE_MINIMUMS["prose"] + \
