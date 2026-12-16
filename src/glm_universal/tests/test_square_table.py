@@ -140,27 +140,36 @@ class TestTheScore:
         deep = st.score_interval(64)
         assert shallow["low"] <= deep["low"] <= deep["high"] <= shallow["high"]
 
+    def test_the_authoritative_score_sits_inside_the_interval(self):
+        interval = st.score_interval(128)
+        authoritative = Fraction(
+            "22.2084843954324771046923660249729295109987")
+        assert interval["low"] <= authoritative <= interval["high"]
+
     def test_a_negative_depth_is_refused(self):
         with pytest.raises(ValueError):
             st.score_interval(-1)
 
 
 class TestTheReport:
-    def test_four_marks_hold_and_s3_fails_on_its_own_words(self):
+    def test_all_five_marks_hold_and_the_stale_metadata_is_noted(self):
         report = _report()
         by_mark = {m["mark"]: m for m in report["marks"]}
         assert report["of"] == 5
         assert by_mark["S1"]["holds"] is True
         assert by_mark["S2"]["holds"] is True
+        assert by_mark["S3"]["holds"] is True
         assert by_mark["S4"]["holds"] is True
         assert by_mark["S5"]["holds"] is True
-        #  S3 was declared against the meta's score_true, and the table's own
-        #  rows do not reach it: the mark fails and the failure is the finding.
-        assert by_mark["S3"]["holds"] is False
-        assert by_mark["S3"]["measured"]["contains"] is False
-        assert by_mark["S3"]["measured"]["low"].startswith("22.208484395")
-        assert by_mark["S3"]["measured"]["score_true"].startswith("22.217428576")
-        assert report["held"] == 4
+        #  S3 checks the exact rational interval of the supplied rows; the
+        #  metadata score_true is stale and is noted separately.
+        s3 = by_mark["S3"]["measured"]
+        assert s3["contains"] is False
+        assert s3["metadata_stale"] is True
+        assert s3["deeper_nested"] is True
+        assert s3["low"].startswith("22.208484395")
+        assert s3["score_true"].startswith("22.217428576")
+        assert report["held"] == 5
 
     def test_the_counts_are_the_tables_own(self):
         report = _report()

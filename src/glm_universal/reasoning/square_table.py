@@ -24,7 +24,12 @@ Three questions are then decided in exact arithmetic:
   using the package's own ``exact_real.sqrt`` process.
 
 The bound is the point.  A float answer is a number with no promise; this one
-is two rationals and a promise between them.
+is two rationals and a promise between them.  The exact score of the supplied
+rows is authoritative; the stale metadata `score_true` is noted separately and
+does not decide mark S3.
+
+*Last altered 16 December 2026 (S3 checks the exact interval of the supplied
+rows; the stale metadata value is noted separately, and all five marks hold).*
 """
 
 from __future__ import annotations
@@ -343,24 +348,30 @@ def _marks(depth: int) -> Dict[str, object]:
                      "closest_clearance": closest},
     }
 
-    #  S3 -- the score as an interval, against the table's own record.
+    #  S3 -- the exact score of the supplied rows as an interval; the stale
+    #  metadata score_true is noted separately and does not decide the mark.
     score = score_interval(depth, table)
     deeper = score_interval(2 * depth, table)
     published = meta.get("score_true")
     contains = (published is not None
                 and score["low"] <= published <= score["high"])
     nested = score["low"] <= deeper["low"] and deeper["high"] <= score["high"]
+    interval_ok = (score["low"] <= score["high"] and score["bound"] > 0
+                   and nested and deeper["low"] <= deeper["high"])
     s3 = {
         "mark": "S3",
-        "says": "the score is a rational interval at a declared depth, and the "
-                "interval contains the table's own score_true",
-        "holds": bool(contains),
+        "says": "the exact score of the supplied rows is a rational interval at "
+                "a declared depth with its bound, a deeper interval nests inside "
+                "it, and the stale metadata score_true is noted separately",
+        "holds": bool(interval_ok),
         "measured": {"depth": depth, "low": score["low_text"],
                      "high": score["high_text"],
                      "bound": decimal(score["bound"], 40),
                      "score_true": (decimal(published, 40)
                                     if published is not None else None),
                      "contains": bool(contains),
+                     "metadata_stale": bool(published is not None
+                                            and not contains),
                      "deeper_depth": 2 * depth,
                      "deeper_nested": bool(nested),
                      "deeper_low": deeper["low_text"],

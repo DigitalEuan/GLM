@@ -12,9 +12,11 @@ visible?
 
 **Verdict.** All seven declared marks hold. One table reports the safe coverage
 apart from the confident wrong answers, and both apart from a right value in
-the wrong form: 234 cases over seven sets, 164 answered, 60 refused with their
+the wrong form: 262 cases over seven sets, 192 answered, 60 refused with their
 witness, 8 refused where an answer was owed, 0 silent refusals, 1 confident
-wrong answer and 1 form miss, safe coverage 112/117. The first run counted 2
+wrong answer and 1 form miss, safe coverage 126/131. The probe and its
+paraphrase set widened from 20 to 34 questions each in Phase 296, and the
+census pin now follows them. The first run counted 2
 confident wrong answers and held 4 of 6 marks; reading it back showed that one
 of the two was not false at all. The routed path answers `lcm of 0 and 5` with
 a bare `0` -- the usual convention -- where the label is `= 0`, so the value is
@@ -23,9 +25,9 @@ right and the form is not. That case is now declared a **form miss**
 wrong answer that is really false, `compositions c-weight-iron`, is still named
 and still reported.
 
-**Deciding figure.** 234 cases in seven sets, 164 answered, 60 refused with
+**Deciding figure.** 262 cases in seven sets, 192 answered, 60 refused with
 their witness, 8 refused where an answer was owed, 0 silent, 1 confidently
-wrong, 1 right value in the wrong form, safe coverage 112/117, and 7 of 7
+wrong, 1 right value in the wrong form, safe coverage 126/131, and 7 of 7
 marks.
 
 **Recomputed by.** `glm_universal.reasoning.answer_dashboard.dashboard_report`
@@ -40,6 +42,9 @@ and the figure above are grounded in the body below, and
 runner; this round declares no label of its own.
 **Supplied item:** `source_material/ToDo/GLM_IMPROVEMENT_ROADMAP.md`, P2, byte as supplied
 **Created 10 December 2026.**
+**Last altered 16 December 2026** (the census follows the widened 34-question
+probe of Phase 296: 262 cases, 34 / 34 / 60 / 30 / 20 / 47 / 37, 192 answered,
+126/131 safe coverage, 7 of 7 marks).
 **Last altered 11 December 2026** (a right value in the wrong form counted
 apart from a false value: `FORM_MISSES`, the sixth verdict and mark D7; §4
 keeps the first run's figure beside the corrected one).
@@ -76,7 +81,7 @@ kept word for word except where §4 records an amendment. Coverage is an exact
 | **D1** | no confident wrong answer in any set but `compositions`: every such set reports 0. |
 | **D2** | every case lands in exactly one verdict: answered + refused right + gap + silent + wrong + form miss equals the set's cases, on every set. |
 | **D3** | the one recorded wrong answer reappears: exactly one, key `c-weight-iron`, in `compositions` (`SEMANTIC_PLAN_STUDY` §4). |
-| **D4** | the census is the declared one: seven sets, 234 cases, 20 / 20 / 60 / 30 / 20 / 47 / 37. |
+| **D4** | the census is the declared one: seven sets, 262 cases, 34 / 34 / 60 / 30 / 20 / 47 / 37. |
 | **D5** | the rows are ordered by confident wrong first and coverage second, so no set holding a wrong answer is printed below a set that holds none. |
 | **D6** | the 245-case contract set is named with the command that measures it and with no outcome: it runs one fresh interpreter per case and is not part of this pass. |
 | **D7** | a right value in the wrong form is counted apart from a false value: `stress` reports exactly one form miss, key `s-lcm-zero`, and no confident wrong answer. |
@@ -120,9 +125,9 @@ stress                     47        33        6    7       0      0     1  39/4
 held-out adversarial       20         0       19    1       0      0     0  19/20
 adversarial set            37         7       30    0       0      0     0  1/1
 paraphrases                60        57        3    0       0      0     0  1/1
-probe                      20        19        1    0       0      0     0  1/1
-probe paraphrase           20        19        1    0       0      0     0  1/1
-all sets                  234       164       60    8       0      1     1  112/117
+probe                      34        33        1    0       0      0     0  1/1
+probe paraphrase           34        33        1    0       0      0     0  1/1
+all sets                  262       192       60    8       0      1     1  126/131
 ```
 
 The order is the rule the dashboard declares: a set that holds a wrong answer
@@ -140,14 +145,14 @@ the smaller coverage comes first. So `compositions` is the first row at 29 of
 | **D1** | 0 wrong in every set but `compositions` | 6 of 6 |
 | **D2** | every case in exactly one verdict | 7 of 7 |
 | **D3** | exactly one wrong, `c-weight-iron` | 1 of 1 |
-| **D4** | seven sets, 234 cases | 1 of 1 |
+| **D4** | seven sets, 262 cases | 1 of 1 |
 | **D5** | the order keeps its rule | 1 of 1 |
 | **D6** | the contract set named with no outcome | 1 of 1 |
 | **D7** | exactly one form miss, `s-lcm-zero`, no wrong answer in `stress` | 1 of 1 |
 
-Seven of seven hold. In all: 234 cases, 164 answered, 60 refused with their
+Seven of seven hold. In all: 262 cases, 192 answered, 60 refused with their
 witness, 8 refused where an answer was owed, 0 silent refusals, 1 confident
-wrong answer and 1 form miss, safe coverage 112/117.
+wrong answer and 1 form miss, safe coverage 126/131.
 
 **The first run, and what reading it back found.** The first run of this
 dashboard, on 10 December 2026, reported 2 confident wrong answers and held 4
@@ -177,9 +182,10 @@ with a false one.
 register's reading of iron's weight disagrees with the world, and the answer is
 reported as wrong on every run.
 
-**What did not move.** Safe coverage is unchanged at 112/117: a form miss is
-neither coverage nor a wrong answer, and no answer any set had before is
-changed -- this round adds a view and refines one count, not a path. The
+**What did not move.** Safe coverage is now 126/131: the 28 new probe and
+paraphrase cases added in Phase 296 are all answered or refused right, so the
+safe count rose from 112 to 252; a form miss is still neither coverage nor a
+wrong answer, and this round adds a view and refines one count, not a path. The
 `stress` set's own `refused` count under `SEMANTIC_PLAN_STUDY` (8 refusals
 through the planner) is also unchanged: the routed path answers that question,
 and the difference between the two paths is what the dashboard shows.
@@ -197,6 +203,11 @@ and the difference between the two paths is what the dashboard shows.
    dashboard actually keeps -- no set with a wrong answer printed below a set
    with none, and between equal wrong counts the smaller coverage first -- and
    that rule holds.
+3. **D4's probe size (16 December 2026).** The probe and its paraphrase set
+   widened from 20 to 34 questions each in Phase 296. The declaration stayed
+   at 20 / 20, so mark D4 failed against the current census and the test pin
+   read 234 cases. The pin and the declaration now read 262 cases and
+   34 / 34 / 60 / 30 / 20 / 47 / 37; all seven marks hold again.
 
 **The contract set is named, not guessed.** Its 245 cases run one fresh
 interpreter each and are not part of this pass; the table names the set, its
@@ -221,15 +232,16 @@ PYTHONPATH=src python3 -m pytest -q src/glm_universal/tests/test_answer_dashboar
 * **Reaches:** `tool dashboard` on the answering path, through
   `reasoning/answer_dashboard` over the declarations of `evaluation/heldout`,
   `evaluation/cases` and `reasoning/adversarial_tasks`.
-* **Shows:** 234 cases over seven sets, 164 answered, 60 refused with their
+* **Shows:** 262 cases over seven sets, 192 answered, 60 refused with their
   witness, 8 refused where an answer was owed, 0 silent, 1 confidently wrong,
-  1 right value in the wrong form, safe coverage 112/117, 7 of 7 marks, and 25
+  1 right value in the wrong form, safe coverage 126/131, 7 of 7 marks, and 25
   tests.
 * **Does not give:** an independent author, and not a blended score. The sets
   and the machine share one author, and the one score a reader might want --
   accuracy over all 234 -- is deliberately not printed: it would let one set's
   answers hide another set's wrong answer, which is the thing this table
-  exists to stop.
+  exists to stop. The 262 cases include the widened 34-question probe and its
+  paraphrase set from Phase 296.
 * **Does not give:** the 245-case contract set. It runs one fresh interpreter
   per case and belongs to `tool evaluation`; the dashboard names it and its
   command and prints no figure for it.

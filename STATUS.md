@@ -11,6 +11,8 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
+*Last altered 16 December 2026 (the owner's ToDo list: the dashboard census pin follows the widened 34-question probe -- 262 cases, 34 / 34 / 60 / 30 / 20 / 47 / 37, 7 of 7 marks; `numpy` is available for the cent compiler path and `test_physical_compiler.py` passes; `ARC_AGI` is triaged with the new `ARC_50` puzzle set; the square table's exact `submission.csv` score is authoritative, S3 checks its exact rational interval with the stale metadata noted separately, all five marks hold, and the owner-decision blocker is cleared; the 555 rotated rows are recorded as an optimized 2D square-in-square packing reference set with a follow-up exact float-free frame in `WORK.yaml` row `rotated-rows-frame`).*
+
 *Last altered 15 December 2026 (the elf re-measurement: the supplied `submission.csv` changed in `a0d5c059` on 11 December 2026, after `ELF_PROGRAM_STUDY.md` first measured it; its current total is 180,961, not 185,797, and the study, test, README and ledger now record that. The intake retest records a pass, so `intake check` and `test_intake.py` pass again).*
 
 *Last altered 15 December 2026 (Phase 299: the exact rational two-phase simplex of the supplied `study4_exact_lp_engine.py` is carried as `reasoning/exact_simplex.py` and `tool simplex`, with the benchmark declared in `EXACT_SIMPLEX_STUDY.md` §2 before the run and all eight marks met in §4 -- four declared programs at 7, 4, 7 and 9 certified by brute-force vertex enumeration, the named refusals, Beale's cycling program at 1, the zero-sum game at value 0 with strategies 1/6, 1/2 and 1/3, the coupled packing step at alpha 1 on both grids with its final coordinates answered exactly, the tool and its English routes, and no float on the path; 21 tests pass, and the draft's one wrong control value is recorded in §8. The review tightened the parser so adjacent terms are refused, S2 checks five malformed messages, S7 checks for an integer division that makes a float, and S8 was declared before the packing-coordinate route and checks both grids' coordinates against the §9 table, the executed English opening and the text answer, with the `181/256` rational proxy named).*
@@ -1068,13 +1070,15 @@ that need deeper investigation and fixing/testing.
     ([`ELF_PROGRAM_STUDY.md`](studies/ELF_PROGRAM_STUDY.md) §4). `tool squares`
     reads the table exactly: 445 angle-0 rows verified in `Fraction` arithmetic
     with 0 overlaps, 555 refused as rotated, 555 beating the grid, and the
-    score a rational interval at 128 bits
-    ([`SQUARE_TABLE_STUDY.md`](studies/SQUARE_TABLE_STUDY.md) §4). Four of the
-    five declared marks hold there and the fifth fails as a finding: the table
-    scores 22.208484395432477..., the table's own metadata records
-    22.217428576459..., and the project documents record 22.208484418. Left:
-    which of the item's three readings is its own is the owner's to settle, the
-    four `study4_*` scripts of `hiding_in_floats` are measured in
+    exact score a rational interval at 128 bits
+    ([`SQUARE_TABLE_STUDY.md`](studies/SQUARE_TABLE_STUDY.md) §4). The owner's
+    decision of 16 December 2026 makes `submission.csv`'s exact score
+    22.2084843954324771046923660249729295109987 within 1.767e-37 the
+    authoritative score; S3 now checks that exact rational interval and all
+    five declared marks hold, with the stale metadata `score_true` of
+    22.217428576459... noted separately (it had not been updated when the table
+    was regenerated). The four `study4_*` scripts of `hiding_in_floats` are
+    measured in
     [`EXACT_COMPARE_STUDY.md`](studies/EXACT_COMPARE_STUDY.md) §8 (the exact
     simplex and the patch chain work; the relaxer and the homotopy do not reach
     their claims), and the `Process-Based Exact Arithmetic` folder is measured
@@ -1538,6 +1542,62 @@ round from §2.1 or taken as a short round of its own.
   system.
 * **Ongoing rather than finishable:** the lexicon's vague `related_to`
   triples and the sparse chemistry cells — see [`SYSTEM.md`](SYSTEM.md) §3.2.
+
+### 2.5 The owner's ToDo list — 16 December 2026
+
+The list made from the systems review of 15 December 2026 and the owner's
+answers. Each line says what the owner asked, the decision, and where it stands.
+
+| # | item | owner's answer | where it stands |
+|---|---|---|---|
+| 1 | The review's open work | make a ToDo list of the items and answers, then work through it, including items with work left | this section; the owner's items 2-6 are taken below, and the remaining open items are listed after the table |
+| 2 | `ubp_lang_kb_combined_v4`, `ubp_system_kb` | leave them alone for now unless clear usage potential and no interference with the rest of the system | left alone; no change made |
+| 3 | `ARC_50` puzzle set | added at `source_material/ToDo/ARC_AGI/ARC_50` | merged from `main` (`5e9ae673`): 50 tasks, `arc_loader/loader.py` and `crg_state.json` |
+| 4a | Stale dashboard test pin | fix it and re-run | fixed: `DECLARED_CASES` is 34 / 34 / 60 / 30 / 20 / 47 / 37 (262 cases); `test_answer_dashboard.py` passes |
+| 4b | `numpy` for the cent compiler path | make it available and re-run | `numpy 2.5.5` installed in `.venv`; `test_physical_compiler.py` 9 passed |
+| 4c | `ARC_AGI` triage | triage with kind, offers and next step | advanced to *triaged*: kind `code`, two folders (`04`, `ARC_50`), next step recorded |
+| 5 | Square table S3 and metadata | `submission.csv`'s exact score 22.2084843954324771046923660249729295109987 within 1.767e-37 is authoritative; the stale `score_true` was not updated; update study, manifest, S3 and test; clear the owner blocker | done: S3 checks the exact rational interval of the supplied rows; stale metadata noted separately; 5 of 5 marks, 20 tests; `WORK.yaml` owner blocker cleared |
+| 6 | Rotated Rows (555 rows) | note the dataset is an optimized 2D square-in-square packing reference set for the GLM to study and generalize spatial packing strategies; add a follow-up exact float-free frame in `Fraction` | noted in `SQUARE_TABLE_STUDY.md`, `PACKING_METHOD_STUDY.md` and `WORK.yaml`; follow-up row `rotated-rows-frame` added |
+
+**The review's open ToDo items still to go through.** Stages are the intake
+ledger's own on 16 December 2026. Each is a candidate for the next round;
+nothing in the owner's answers above closed a different open item.
+
+| item | stage | what remains, and the next step |
+|---|---|---|
+| `ARC_AGI` | triaged | read its two folders (`04` data-object encoding system, `ARC_50` 50 tasks) folder by folder; draft its study. `ARC_50` also gives the vision grid half a supplied ARC set |
+| `erdos_lefttosolve_study` | triaged | waits on the owner's lane decision (Erdos board or formalize lane) |
+| `glm_patch` | triaged | its review and placement are in use; awaits the owner's close or absorb, or a study manifest for `GLM_PATCH_REVIEW` |
+| `lean_recovery` | triaged | waits on the owner's Lean build; `confirm-build` after it |
+| `lean_to_add` | triaged | port one sub-project at a time, each ending in `lean_check --write-audit` and the owner's build |
+| `ubp_system_kb` | triaged | left alone by the owner's instruction of 16 December 2026 |
+| `formula_wheel` | study drafted | blind ranking needs calibrated VNA traces / real load data the item does not supply; 06 and 08 need unsupplied modules |
+| `HISTORY_RECORDED_NOW_V4_STUDY` | study drafted | declined earlier on its own rule; kept at its stage |
+| `rgb_study` | study drafted | U4 244 of 245; the one failure is a stored measurement held by the owner's lock. Owner decision on release |
+| `ubp_lang_kb_combined_v4` | study drafted | left alone by the owner's instruction of 16 December 2026 |
+| `40_questions` | tested | seven school operations now answer through the school frame; bring its record level with `SCHOOL_FORTY_STUDY` |
+| `attention` | tested | finite claims need Lean verification (owner build), then promotion measured against the GLM |
+| `catenary_hodge_package` | tested | Lean lane decision open (`lean-defer` or owner build); supplied suite needs `mpmath`, which `.venv` does not have |
+| `dimensions_aristotle` | tested | Lean obligations L1-L5 written; owner build and the remaining marks |
+| `glm_vision_experiments_v14` | tested | the grid half at scale; the new `ARC_50` set gives a supplied ARC corpus to try |
+| `hidden_memory` | tested | `HiddenMemory.lean` for L1-L4 and the owner build |
+| `hiding_in_floats` | tested | decide whether the LLL decimal recognizer and approximate-input floor are worth a tool; four `study4_*` scripts measured |
+| `pirg_lattice` | tested | its test passes in place; nothing wired and never run through the GLM — decide whether to wire the denominator cap |
+| `school_facts` | tested | confirm closure with `SCHOOL_FORTY_STUDY` and the record's next step |
+| `squares_in_squares` | tested | S3 and metadata settled; next is the `rotated-rows-frame` follow-up; the stored-side convention and 448 non-word rows remain open |
+| `cent_compiler_v12` | Lean written | compiler and `tool compile` on the path; `numpy` available now; owner `confirm-build` after `rebuild_lean.sh` |
+| `exact_arithmetic_study` | Lean written | owner Lean build, then `confirm-build`, then the query kind and `intake use` |
+| `leechlean` | Lean written | owner Lean build; the Python bridge port (13 modules) awaits a decision |
+| `spatial_arithmetic_study` | Lean written | Lean written and four of six marks; the owner build and the remaining open items |
+| `wobble` | Lean written | I3 taken; the owner build and its remaining Lean debt |
+| `GLM_IMPROVEMENT_ROADMAP` | measured | P7 is the next package and waits on chemistry provenance for its 210 records |
+
+**Review findings not yet closed:** `test_catenary_hodge_item.py` fails its
+supplied suite modules 1, 4 and 5 because `mpmath` is absent from `.venv`;
+`source_material/ToDo/README.md` is a stale 6 December snapshot of the ledger;
+`erdos_lefttosolve_study/raw` and the two `ARC_AGI` folders have no study
+register yet; the held checks block the refresh of the 37 stale stored
+measurements; and Lean is not installed here, so no item is Lean verified.
 
 **The discipline any item is taken under**, unchanged: describe or measure,
 never assert; count what does not generalise; freeze the path being replaced

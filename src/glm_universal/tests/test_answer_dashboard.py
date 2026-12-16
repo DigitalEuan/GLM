@@ -35,7 +35,7 @@ class TestTheCensus:
         census = ad.census()
         assert list(census) == list(ad.SETS)
         assert [census[name] for name in ad.SETS] == list(ad.DECLARED_CASES)
-        assert sum(census.values()) == 234
+        assert sum(census.values()) == 262
 
     def test_the_stress_set_holds_47_as_the_planner_study_records(self):
         #  Declared 48 before the run; SEMANTIC_PLAN_STUDY's 197 questions

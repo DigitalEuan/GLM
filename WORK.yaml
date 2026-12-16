@@ -217,8 +217,17 @@
 # leads with the active BUILD_ORDER.md line; its earlier history is kept
 # after `Earlier:`).
 
+# Also 16 December 2026 (the owner's ToDo list: the dashboard census pin follows
+# the widened 34-question probe; numpy is available for the cent compiler;
+# ARC_AGI is triaged with its kind, offers and next step; the square table's
+# exact score from submission.csv is authoritative and S3 checks its rational
+# interval while the stale metadata is noted separately; the 555 rotated rows
+# are recorded as an optimized 2D square-in-square packing reference set for the
+# GLM to study and generalize spatial packing strategies, with the follow-up
+# exact float-free frame in Fraction as row `rotated-rows-frame`).
+
 schema: glm-work/v1
-last_altered: 15 December 2026
+last_altered: 16 December 2026
 
 items:
 
@@ -355,7 +364,15 @@ items:
     stage: ready
     studies: [ELF_PROGRAM_STUDY, ELF_METHOD_STUDY, SQUARE_TABLE_STUDY, PACKING_METHOD_STUDY, PIRG_LATTICE_STUDY, EXACT_COMPARE_STUDY]
     read: "ELF_PROGRAM_STUDY.md §4; ELF_METHOD_STUDY.md §4 and §8; SQUARE_TABLE_STUDY.md §4; PACKING_METHOD_STUDY.md §4; PIRG_LATTICE_STUDY.md §3; EXACT_COMPARE_STUDY.md §8"
-    next: "The elf calculator is read (1,000 of 1,000 programs valid at 196,967 instructions, the item's own figure); its method is a costed derivation (`tool reach`, R1-R8, all seven landmarks priced, 196560 in 6 steps and 196883 in 8); the square table is read exactly (445 rows verified, 555 refused as rotated, 555 beating the grid, the score a rational interval that does not contain the table's own metadata figure of 22.217428576459...); and `Process-Based Exact Arithmetic` is measured (`EXACT_COMPARE_STUDY.md` §8, its five section checks hold, its canonical multi-radical equality carried as `exact_surd`, `tool compare` answers surd equalities at 0 bits). Next: measure the four `study4_*` scripts of `hiding_in_floats`, decide whether its LLL decimal recognizer and approximate-input floor are worth a tool, and ask the owner which of the square table's three readings is its own. The bracket track is taken; what it leaves is the 448 rows whose cells are outside the item's own word vocabulary."
+    next: "The elf calculator is read (1,000 of 1,000 programs valid at 196,967 instructions, the item's own figure); its method is a costed derivation (`tool reach`, R1-R8, all seven landmarks priced, 196560 in 6 steps and 196883 in 8); the square table is read exactly (445 rows verified, 555 refused as rotated, 555 beating the grid; the owner's decision of 16 December 2026 makes `submission.csv`'s exact score 22.2084843954324771046923660249729295109987 within 1.767e-37 authoritative, S3 checks that exact rational interval and all five marks hold, and the stale metadata score_true 22.217428576459... is noted separately); and `Process-Based Exact Arithmetic` is measured (`EXACT_COMPARE_STUDY.md` §8, its five section checks hold, its canonical multi-radical equality carried as `exact_surd`, `tool compare` answers surd equalities at 0 bits). The 555 rotated rows are an optimized 2D square-in-square packing reference set intended for the GLM to study and generalize spatial packing strategies; next: build the exact float-free frame for them in `rotated-rows-frame`, measure the four `study4_*` scripts of `hiding_in_floats`, and decide whether its LLL decimal recognizer and approximate-input floor are worth a tool. The bracket track is taken; what it leaves is the 448 rows whose cells are outside the item's own word vocabulary."
+
+  - id: rotated-rows-frame
+    title: "The 555 rotated rows — an exact float-free frame for a 2D packing reference set"
+    section: "2.2"
+    stage: ready
+    studies: [SQUARE_TABLE_STUDY, PACKING_METHOD_STUDY]
+    read: "SQUARE_TABLE_STUDY.md §5; PACKING_METHOD_STUDY.md §8"
+    next: "The dataset is an optimized 2D square-in-square packing reference set intended for the GLM to study and generalize spatial packing strategies. Build an exact float-free frame for the 555 rotated rows: exact rational and algebraic rotation bounds in Fraction (cosine/sine brackets and exact quadratic checks) so the GLM verifies and learns from the rotated rows without falling back to binary64 floats. The authoritative exact score of the table is 22.2084843954324771046923660249729295109987 within 1.767e-37; the stale metadata score_true is noted separately."
 
   - id: organisation
     marker: "14"

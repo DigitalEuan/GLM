@@ -4,11 +4,11 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 11 December 2026 (study_manifest --sync).
+# Last altered 16 December 2026 (study_manifest --sync).
 
 controls: []
-deciding_figure: 234 cases in seven sets, 164 answered, 60 refused with their witness, 8 refused where
-  an answer was owed, 0 silent, 1 confidently wrong, 1 right value in the wrong form, safe coverage 112/117,
+deciding_figure: 262 cases in seven sets, 192 answered, 60 refused with their witness, 8 refused where
+  an answer was owed, 0 silent, 1 confidently wrong, 1 right value in the wrong form, safe coverage 126/131,
   and 7 of 7 marks.
 directives: []
 evidence: []
@@ -33,7 +33,7 @@ follow_ups: []
 hand_fields: []
 id: ANSWER_DASHBOARD_STUDY
 junctions: []
-last_altered: 11 December 2026
+last_altered: 16 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -94,12 +94,13 @@ superseded_by: ''
 supersedes: []
 title: The answer dashboard — safety and coverage, set by set, never in one score
 verdict: 'All seven declared marks hold. One table reports the safe coverage apart from the confident
-  wrong answers, and both apart from a right value in the wrong form: 234 cases over seven sets, 164 answered,
+  wrong answers, and both apart from a right value in the wrong form: 262 cases over seven sets, 192 answered,
   60 refused with their witness, 8 refused where an answer was owed, 0 silent refusals, 1 confident wrong
-  answer and 1 form miss, safe coverage 112/117. The first run counted 2 confident wrong answers and held
-  4 of 6 marks; reading it back showed that one of the two was not false at all. The routed path answers
-  `lcm of 0 and 5` with a bare `0` -- the usual convention -- where the label is `= 0`, so the value is
-  right and the form is not. That case is now declared a **form miss** (`FORM_MISSES`), counted on its
-  own, and pinned by a seventh mark, D7. The wrong answer that is really false, `compositions c-weight-iron`,
-  is still named and still reported.'
+  answer and 1 form miss, safe coverage 126/131. The probe and its paraphrase set widened from 20 to 34
+  questions each in Phase 296, and the census pin now follows them. The first run counted 2 confident
+  wrong answers and held 4 of 6 marks; reading it back showed that one of the two was not false at all.
+  The routed path answers `lcm of 0 and 5` with a bare `0` -- the usual convention -- where the label
+  is `= 0`, so the value is right and the form is not. That case is now declared a **form miss** (`FORM_MISSES`),
+  counted on its own, and pinned by a seventh mark, D7. The wrong answer that is really false, `compositions
+  c-weight-iron`, is still named and still reported.'
 wobble_deps: []

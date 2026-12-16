@@ -1096,7 +1096,7 @@ def _squares(arg: str) -> ToolResult:
         s3 = by_mark["S3"]["measured"]
         s4 = by_mark["S4"]["measured"]
         nests = "nests inside it" if s3["deeper_nested"] else "does not nest"
-        contains = "contains it" if s3["contains"] else "does not contain it"
+        contains = "matches" if s3["contains"] else "does not match"
         s3_word = "holds" if by_mark["S3"]["holds"] else "fails"
         message = (
             f"the supplied square table read exactly: {report['table_rows']} "
@@ -1106,11 +1106,12 @@ def _squares(arg: str) -> ToolResult:
             f"outside the box, {s2['refused_rotated']} refused as rotated, "
             f"{s2['pairs_decided']} pairs decided. {s4['beating_grid']} rows "
             f"beat the grid, decided in integers. At {s3['depth']} bits the "
-            f"score lies in [{s3['low']}, {s3['high']}], and a run at twice "
-            f"the depth {nests}. The table's own meta records "
-            f"{s3['score_true']} and the interval {contains}, so mark S3 "
-            f"{s3_word}. {report['held']} of {report['of']} declared marks "
-            f"hold.")
+            f"exact score of the supplied rows lies in [{s3['low']}, "
+            f"{s3['high']}], bounded by {s3['bound']}, and a run at twice "
+            f"the depth {nests}. The table's metadata records the stale value "
+            f"{s3['score_true']}, which {contains} the interval and is noted "
+            f"separately; mark S3 {s3_word}. {report['held']} of "
+            f"{report['of']} declared marks hold.")
         return ToolResult(True, message, {
             "table_rows": report["table_rows"],
             "submission_rows": report["submission_rows"],
@@ -1118,6 +1119,7 @@ def _squares(arg: str) -> ToolResult:
             "beating_grid": s4["beating_grid"],
             "score_low": s3["low"], "score_high": s3["high"],
             "score_true": s3["score_true"],
+            "metadata_stale": s3["metadata_stale"],
             "marks": [(m["mark"], m["holds"]) for m in report["marks"]]})
     if not text.isdigit():
         return ToolResult(

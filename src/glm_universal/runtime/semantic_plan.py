@@ -1974,17 +1974,21 @@ def run_plan(session, plan: Plan) -> Outcome:
                     s3 = by_mark["S3"]["measured"]
                     s4 = by_mark["S4"]["measured"]
                     value = s3["low"]
+                    nests = ("nests inside it" if s3["deeper_nested"]
+                             else "does not nest")
+                    contains = ("matches" if s3["contains"]
+                                else "does not match")
                     answer = (
                         f"the supplied square table: {report['table_rows']} "
                         f"rows, {s2['verified']} verified exactly, "
                         f"{s2['refused_rotated']} refused as rotated, "
-                        f"{s4['beating_grid']} beating the grid. The score at "
-                        f"{s3['depth']} bits lies in [{s3['low']}, "
-                        f"{s3['high']}]; the table's own meta records "
-                        f"{s3['score_true']} and the interval "
-                        f"{'contains it' if s3['contains'] else 'does not contain it'}. "
-                        f"{report['held']} of {report['of']} declared marks "
-                        f"hold.")
+                        f"{s4['beating_grid']} beating the grid. The exact "
+                        f"score at {s3['depth']} bits lies in [{s3['low']}, "
+                        f"{s3['high']}], bounded by {s3['bound']}, and a run "
+                        f"at twice the depth {nests}. The stale metadata "
+                        f"score_true {s3['score_true']} {contains} the "
+                        f"interval and is noted separately. {report['held']} "
+                        f"of {report['of']} declared marks hold.")
             elif plan.compute == "reach":
                 from ..reasoning import reach_program as rp
                 target, given = str(plan.args[0]), str(plan.args[1])

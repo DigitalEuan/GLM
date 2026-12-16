@@ -15,6 +15,7 @@
 **Code:** [`placement.py`](../src/glm_universal/reasoning/placement.py)
 **Supplied item:** `source_material/ToDo/squares_in_squares` (byte as supplied)
 **Created 11 December 2026.**
+**Last altered 16 December 2026** (§8 records the rotated rows as an optimized 2D square-in-square packing reference set for the GLM to study and generalize spatial packing strategies, with the follow-up exact float-free frame in `Fraction`).
 
 ---
 
@@ -303,6 +304,14 @@ question, not the reader's.
 
 The bracket track decides the rows; it does not prove the item's geometry
 optimal, and an `ambiguous` row would be reported as one. None is.
+
+**The rotated rows are a reference set for spatial packing (16 December
+2026).** The dataset is an optimized 2D square-in-square packing reference
+set, intended for the GLM to study and generalize spatial packing strategies.
+**Follow-up task:** build an exact float-free frame for the 555 rotated rows,
+using exact rational and algebraic rotation bounds in `Fraction`, so the GLM
+can verify and learn from the rotated rows without falling back to binary64
+floats. The follow-up is recorded in `WORK.yaml` as `rotated-rows-frame`.
 
 ## 9. Re-running it
 
