@@ -190,7 +190,7 @@ wrong answer, and this round adds a view and refines one count, not a path. The
 through the planner) is also unchanged: the routed path answers that question,
 and the difference between the two paths is what the dashboard shows.
 
-**Two corrections to the declarations, both recorded.**
+**Three corrections to the declarations, all recorded.**
 
 1. **D4's stress size.** The bar declared 48 cases for the stress set, and the
    set holds 47: `SEMANTIC_PLAN_STUDY`'s 197 questions are
@@ -238,7 +238,7 @@ PYTHONPATH=src python3 -m pytest -q src/glm_universal/tests/test_answer_dashboar
   tests.
 * **Does not give:** an independent author, and not a blended score. The sets
   and the machine share one author, and the one score a reader might want --
-  accuracy over all 234 -- is deliberately not printed: it would let one set's
+  accuracy over all 262 -- is deliberately not printed: it would let one set's
   answers hide another set's wrong answer, which is the thing this table
   exists to stop. The 262 cases include the widened 34-question probe and its
   paraphrase set from Phase 296.

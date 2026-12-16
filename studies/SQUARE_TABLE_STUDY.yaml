@@ -9,7 +9,7 @@
 controls: []
 deciding_figure: 1,000 rows, 500,500 submission rows in 1,000 puzzles, 445 rows verified, 555 refused
   as rotated, 0 overlaps, 65,832,167 pairs decided, 555 rows beating the grid, the authoritative score
-  `22.2084843954324771046923660249729295109987` within `1.767e-37`, 5 of 5 marks, 20 tests, and 23.8 seconds
+  `22.2084843954324771046923660249729295109987` within `1.767e-37`, 5 of 5 marks, 21 tests, and 23.8 seconds
   for the whole report.
 directives:
 - D22

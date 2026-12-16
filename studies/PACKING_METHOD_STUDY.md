@@ -163,10 +163,10 @@ density is `2 / (1 + √2)² = 6 − 4·√2`.
 
 The two counts differ by one row, and the price differs in the ninth decimal,
 because the item's own documents record an earlier run of the same table
-(`118` is run 162; the supplied `table.json` is later). This study does not
-settle which run is canonical — that is the same open question the square
-table's three readings already carry — and it states both rather than quoting
-one as the other.
+(`118` is run 162; the supplied `table.json` is later). The owner's decision
+of 16 December 2026 settles the table's score reading: the exact score of the
+supplied `submission.csv` is authoritative in `SQUARE_TABLE_STUDY.md`; the two
+counts still state both readings rather than quoting one as the other.
 
 ## 5. Against the GLM
 
@@ -198,13 +198,12 @@ one as the other.
   word the machine does not hold.
 * **Reaches:** `reasoning/placement.certify` and `packing_report`, and
   `tool place` on the answering path with its three sentence routes.
-* **Shows:** the five marks of §4, the declared pair, the three laws and 13
-  tests.
-* **Does not give:** a search for a better packing, the bracket track for a
-  decimal pose (the item's `interval_verifier` route, which would decide the
-  555 rotated rows the square-table reader refuses), or a proof that a packing
-  is optimal. The item's own engines need its working tree, which is not
-  copied here, so nothing here improves one of its rows.
+* **Shows:** the five marks of §4, the four bracket marks, the declared pair,
+  the three laws and 21 tests.
+* **Does not give:** a search for a better packing or a proof that a packing
+  is optimal. The bracket track in §8 decides the 555 rotated rows; the item's
+  own search engines need its working tree, which is not copied here, so
+  nothing here improves one of its rows.
 
 ### The information-packing reading
 

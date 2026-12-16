@@ -1177,6 +1177,12 @@ that need deeper investigation and fixing/testing.
 Each is a section a closed study ends on; any of them can be folded into a
 round from §2.1 or taken as a short round of its own.
 
+* **The rotated rows' exact frame** (left by `SQUARE_TABLE_STUDY` and
+  `PACKING_METHOD_STUDY`, 16 December 2026). Build an exact float-free frame
+  for the 555 rotated rows in `Fraction`, using exact rational and algebraic
+  rotation bounds, so the GLM can verify and learn from them without
+  binary64 floats. Recorded in `WORK.yaml` as `rotated-rows-frame`.
+
 * **Tidiness, the rest** (noted in Phase 172). `MASTER_PLAN.md` holds every
   phase from 38 to 172 in full (about ten thousand lines) although its own
   rule is that only the open phase is state and the rest belongs in
@@ -1556,7 +1562,7 @@ answers. Each line says what the owner asked, the decision, and where it stands.
 | 4a | Stale dashboard test pin | fix it and re-run | fixed: `DECLARED_CASES` is 34 / 34 / 60 / 30 / 20 / 47 / 37 (262 cases); `test_answer_dashboard.py` passes |
 | 4b | `numpy` for the cent compiler path | make it available and re-run | `numpy 2.5.5` installed in `.venv`; `test_physical_compiler.py` 9 passed |
 | 4c | `ARC_AGI` triage | triage with kind, offers and next step | advanced to *triaged*: kind `code`, two folders (`04`, `ARC_50`), next step recorded |
-| 5 | Square table S3 and metadata | `submission.csv`'s exact score 22.2084843954324771046923660249729295109987 within 1.767e-37 is authoritative; the stale `score_true` was not updated; update study, manifest, S3 and test; clear the owner blocker | done: S3 checks the exact rational interval of the supplied rows; stale metadata noted separately; 5 of 5 marks, 20 tests; `WORK.yaml` owner blocker cleared |
+| 5 | Square table S3 and metadata | `submission.csv`'s exact score 22.2084843954324771046923660249729295109987 within 1.767e-37 is authoritative; the stale `score_true` was not updated; update study, manifest, S3 and test; clear the owner blocker | done: S3 checks the exact rational interval of the supplied rows; stale metadata noted separately; 5 of 5 marks, 21 tests; `WORK.yaml` owner blocker cleared |
 | 6 | Rotated Rows (555 rows) | note the dataset is an optimized 2D square-in-square packing reference set for the GLM to study and generalize spatial packing strategies; add a follow-up exact float-free frame in `Fraction` | noted in `SQUARE_TABLE_STUDY.md`, `PACKING_METHOD_STUDY.md` and `WORK.yaml`; follow-up row `rotated-rows-frame` added |
 
 **The review's open ToDo items still to go through.** Stages are the intake
@@ -1596,7 +1602,7 @@ nothing in the owner's answers above closed a different open item.
 supplied suite modules 1, 4 and 5 because `mpmath` is absent from `.venv`;
 `source_material/ToDo/README.md` is a stale 6 December snapshot of the ledger;
 `erdos_lefttosolve_study/raw` and the two `ARC_AGI` folders have no study
-register yet; the held checks block the refresh of the 37 stale stored
+register yet; the held checks block the refresh of the held stale stored
 measurements; and Lean is not installed here, so no item is Lean verified.
 
 **The discipline any item is taken under**, unchanged: describe or measure,

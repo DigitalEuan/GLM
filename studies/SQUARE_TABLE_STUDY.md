@@ -6,7 +6,7 @@
 
 **Verdict.** It gives an exact read and the authoritative score as a rational interval with its bound: 1,000 rows and 500,500 squares, 445 rows verified exactly (0 overlaps, 0 outside the box, 65,832,167 pairs decided), the other 555 refused by name because they carry a rotated square, 555 rows beating the grid decided in integers, and the exact score of `submission.csv`, `22.2084843954324771046923660249729295109987` within `1.767e-37`. All five of the five declared marks hold: S3 checks the exact rational interval of the supplied rows, and the stale metadata record `score_true = 22.217428576459...` is noted separately. The owner's decision of 16 December 2026 settles the reading: `submission.csv`'s exact score is authoritative, and the stale record had not been updated when the table was regenerated.
 
-**Deciding figure.** 1,000 rows, 500,500 submission rows in 1,000 puzzles, 445 rows verified, 555 refused as rotated, 0 overlaps, 65,832,167 pairs decided, 555 rows beating the grid, the authoritative score `22.2084843954324771046923660249729295109987` within `1.767e-37`, 5 of 5 marks, 20 tests, and 23.8 seconds for the whole report.
+**Deciding figure.** 1,000 rows, 500,500 submission rows in 1,000 puzzles, 445 rows verified, 555 refused as rotated, 0 overlaps, 65,832,167 pairs decided, 555 rows beating the grid, the authoritative score `22.2084843954324771046923660249729295109987` within `1.767e-37`, 5 of 5 marks, 21 tests, and 23.8 seconds for the whole report.
 
 **Recomputed by.** `glm_universal.reasoning.square_table.square_report`
 
@@ -73,10 +73,10 @@ here rather than in a later repair**:
 | **S1** | All 1,000 rows of the supplied table are read, and the 500,500 submission rows are grouped into 1,000 puzzles of `n` squares each, with 0 rows dropped. |
 | **S2** | Every row whose squares all sit at angle 0 is verified exactly -- the container fit and every pairwise non-overlap decided in `Fraction` -- and every other row is refused by name with its count. |
 | **S3** | The exact score of the supplied rows is stated as a rational interval at a declared depth with its bound, a deeper interval nests inside it, and the stale metadata `score_true` (22.217428576459...) is noted separately. |
-
-**S3's wording was amended on 16 December 2026** by the owner's decision: the supplied rows' exact score is authoritative, and the old requirement that the interval contain the metadata `score_true` treated a stale record as truth. The mark now checks the exact rational interval of the supplied rows; the metadata value is reported beside it and does not decide the mark.
 | **S4** | Each row's order against the grid is decided by `L^2` against `n` in integers, the count of rows that beat the grid is printed, and it agrees with a second integer path. |
 | **S5** | No float on the path: no float literal and no `float()` call in the module. |
+
+**S3's wording was amended on 16 December 2026** by the owner's decision: the supplied rows' exact score is authoritative, and the old requirement that the interval contain the metadata `score_true` treated a stale record as truth. The mark now checks the exact rational interval of the supplied rows; the metadata value is reported beside it and does not decide the mark.
 
 The declared depth for the score is 128 bits. It is declared, not discovered:
 at 128 bits and at 256 bits the interval agrees to every one of its 40 printed

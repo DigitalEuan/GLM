@@ -4362,7 +4362,7 @@ items:
   - SQUARE_TABLE_STUDY
   - PACKING_METHOD_STUDY
   tests:
-  - 'tests/test_square_table.py (20 tests: the read, the exact fit and pairwise separation, the rotated
+  - 'tests/test_square_table.py (21 tests: the read, the exact fit and pairwise separation, the rotated
     refusal, the beats-grid boundary, the score interval, and the five declared marks; all 5 hold,
     S3 checks the exact rational interval and the stale metadata is noted separately)'
   - tests/test_placement.py
@@ -4406,6 +4406,18 @@ items:
     date: 11 December 2026
     fingerprint: sha256:290f46f98aca0142c0d22bb29073ebd389d2ebb0f6b78a872ef1d392d6f05aee
   - test: 'tests/test_square_table.py (20 tests: the read, the exact fit and pairwise separation,
+      the rotated refusal, the beats-grid boundary, the score interval, and the five declared marks;
+      all 5 hold, S3 checks the exact rational interval and the stale metadata is noted separately)'
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 21 passed'
+    date: 16 December 2026
+    fingerprint: sha256:f30d52a14faaf9c934beef5d171c90a868def099d225b8ac132d634822f1840c
+  - test: tests/test_placement.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 21 passed'
+    date: 16 December 2026
+    fingerprint: sha256:f30d52a14faaf9c934beef5d171c90a868def099d225b8ac132d634822f1840c
+  - test: 'tests/test_square_table.py (21 tests: the read, the exact fit and pairwise separation,
       the rotated refusal, the beats-grid boundary, the score interval, and the five declared marks;
       all 5 hold, S3 checks the exact rational interval and the stale metadata is noted separately)'
     result: pass
