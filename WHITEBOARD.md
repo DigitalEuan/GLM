@@ -1,5 +1,48 @@
 # Whiteboard — the round in progress
 
+## No round in flight — wider natural-language composition and the definition harvest (15 December 2026, Phase 302)
+
+**The line.** Take the prepared next task from the `machine-reading` row:
+declare wider natural-language composition dialogues, paraphrases and refusal
+controls with marks before code, then harvest deterministic definitions from
+the repository's structured sources and measure them. Words carry their real
+meaning, not a flat word-to-value list: `hot` must say in what context, how
+hot and compared with what.
+
+**Declared before code.** `studies/NL_COMPOSITION_STUDY.md` §2 and
+`reasoning/nl_composition_tasks.py` were written first: 10 dialogues, 14
+compositions, 14 paraphrases, 8 refusal controls, 8 old controls, marks H1,
+H2, M1, M2, M3, R1, R2, O1, and the source minima.
+
+**What was built.** `reasoning/definition_harvest.py` builds 1,213 rich
+`Meaning` records from 12 source groups (physics, chemistry, molecules,
+mathematics, harmonics, lexicon, units, laws, forms, facts, measure words and
+derivations), each with its source, facets, relations, conditions, units,
+dimensions and checks; `verify_harvest` checks the records and re-derives the
+11 declared derivations. `reasoning/nl_composition.py` reads and answers
+meanings, relations, units, dimensions, chains and contextual measures, and
+returns named refusals. Contextual `hot` reads through the existing comparison
+classes and measure view: 363 K in tea, 44000 K on a stellar surface, no
+context refuses `meaning incomplete`, and the wrong quantity class refuses
+`class mismatch`. `runtime/router.py` consults this reader before the planner
+for the shapes it owns; every other text falls through unchanged.
+
+**Seen.** `nl_composition_report()` meets 8 of 8 marks: dialogue 10/10,
+composition 14/14, paraphrase 14/14, refusal 8/8, old 8/8. The first report
+read 7 of 8 because M2 missed C10: the relation object had been normalised to
+spaces; `_unit_of` now keeps the exact source token and the re-take reads 8 of
+8. Harvest verification is OK: 1,213 checked, 0 failed, 11 derivations
+rechecked. `test_nl_composition.py` passes 26 tests. The study manifest and
+figures were refreshed; no held check ran and no Lean verification is claimed.
+
+**Review (16 December 2026).** The live check now compares every record field
+and checks aliases; formula and symbol aliases reach the harvest (`H2O` reaches
+`water`, `C` reaches `carbon`); `refresh_harvest()` rebuilds from live sources;
+the source digest covers the register, rule and router modules; and the
+class-mismatch refusal no longer repeats its marker. All 8 marks still hold.
+
+**Next.** No new task is declared after this one.
+
 ## No round in flight — dialogue rest: measured window, named open questions, outside-head evidence (15 December 2026, Phase 301)
 
 **The line.** Take `WORK.yaml` row `dialogue-rest` (`STATUS.md` §2.1 item 8):

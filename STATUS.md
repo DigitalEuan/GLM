@@ -17,6 +17,8 @@
 
 *Last altered 15 December 2026 (Phase 300: `BUILD_ORDER.md` item 5's tie-forward case is declared in `TIE_FORWARD_STUDY.md` §2 before the layer and carried in `reasoning/tie_forward_tasks.py`, `reasoning/tie_forward.py` and `tool tie-forward`. `Dialogue` now routes a set-valued referent after a tie to `describe-many`, `field-of-each` and `extremum-over-present`: all 24 declared dialogues in four groups of six hold, with 4 of 4 group marks, 0 confident wrong, 0 silent, and 0 of 18 new cases as declared with set operations off while the old 30 keep 5 of 5 marks; `test_tie_forward.py` reads 27 tests. The fresh review normalized the phrasing regexes, made the control count the old 30 cases, and added tests for `no-antecedent`, `mixed-scale`, `not-ordered` and a carried new refusal. No held check ran and no Lean verification is claimed).*
 
+*Last altered 15 December 2026 (Phase 302, `WORK.yaml` row `machine-reading`, prepared next task: the wider natural-language composition task is taken in `NL_COMPOSITION_STUDY.md` §2 before code: 10 dialogues, 14 compositions, 14 paraphrases, 8 refusal controls, 8 old controls and the marks H1, H2, M1, M2, M3, R1, R2, O1 are declared first; `reasoning/definition_harvest.py` harvests 1,213 rich `Meaning` records from 12 source groups, each with source and facets, and re-derives the 11 declared derivations (OK, 0 failed); `reasoning/nl_composition.py` reads meanings, relations, units, dimensions, chains and contextual measures and returns named refusals (`meaning incomplete` for `hot` without context, `class mismatch` for the wrong quantity class), and `runtime/router.py` consults it before the planner for the shapes it owns. All 8 of 8 marks are met on the re-take: dialogue 10/10, composition 14/14, paraphrase 14/14, refusal 8/8, old 8/8, with the first-run M2 miss on C10 recorded and fixed; `test_nl_composition.py` adds 26 tests after the review (full-record freshness check, formula and symbol aliases, and a refreshable live harvest; the source digest covers the register, rule and router modules; the class-mismatch refusal repeats no marker). No held check ran and no Lean verification is claimed).*
+
 *Last altered 15 December 2026 (Phase 301: the three open dialogue lines of §2.1 item 8 are taken in `DIALOGUE_REST_STUDY.md` §2 before code: the open-question window boundary and capture cost are verified on three declared `locate` ties over gaps 0..8 (the length 5 remains the declared requirement, equal to `OPEN_TIE_WINDOW`; 0 of 60 controls captured), an older open question can be named by order (`the first question`, `the older question`, `the newest question`) or topic (`the unit question`, `the question about unit`), and a true reply that is no option refuses `outside-head` with witness carriers outside the head and leaves the question, head and turn count unchanged on `Conversation` and `Discourse`/`--converse`. All 8 marks are met on the first take; the fresh review fixed `Discourse` evidence dispatch and refusal recording and gave witnesses their own field; `test_dialogue_rest.py` covers 14 tests, and no held check ran and no Lean verification is claimed).*
 
 *Last altered 15 December 2026 (Phase 298: the widened reach search and the exact surd equality are reviewed and committed; the review found and fixed two false refusals in the wide search -- a state that holds only `1` writes `2` in its first step, and `5/5 = 1` is one exact step -- and the surd parser now binds a power tighter than a leading minus, with `test_reach_program.py` at 22 tests and `test_exact_surd.py` at 13; the four `study4_*` packing scripts of `hiding_in_floats` are measured in `EXACT_COMPARE_STUDY.md` §8, where the exact simplex and the patch chain work and the relaxer and the homotopy do not reach their claims).*
@@ -531,7 +533,7 @@ to end and repaired. What that left:
   `src/glm_universal/tests/README.md`, with no row marked lost; with the
   provisional wheels' three test files and the migration script's test, the suite had
   255 files at the repository check, and Phase 186 added five:
-  <!--figure:test-files-->345 test files<!--/figure-->.
+  <!--figure:test-files-->346 test files<!--/figure-->.
 * **The owner-run checks.** `scripts/rebuild_lean.sh` (the Lean build and
   axiom audit) and `scripts/check_repository.sh` (tests under pytest,
   evaluation, corpus check, Lean tree check), each writing its log to
@@ -967,9 +969,10 @@ that need deeper investigation and fixing/testing.
    question, head and turn count unchanged on `Conversation` and
    `Discourse`/`--converse`. A word echo (`yes`, then `yes`) is still read as
    a confirmation, inside the proved limit. The window boundary is verified
-   on the declared ties, not a corpus of human dialogues; the next useful
-   step is wider, measured natural-language composition with a clear refusal
-   when it cannot derive an answer.
+   on the declared ties, not a corpus of human dialogues. Phase 302 took the
+   next wider step, natural-language composition over the harvested
+   deterministic definitions with named refusals, in
+   [`NL_COMPOSITION_STUDY.md`](studies/NL_COMPOSITION_STUDY.md) §2 and §4.
    [`DIALOGUE_REST_STUDY.md`](studies/DIALOGUE_REST_STUDY.md) §7,
    [`STACKED_DIALOGUE_STUDY.md`](studies/STACKED_DIALOGUE_STUDY.md) §7.3,
    [`RESUMED_DIALOGUE_STUDY.md`](studies/RESUMED_DIALOGUE_STUDY.md) §7.4,

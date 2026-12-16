@@ -7,11 +7,13 @@
 
 **Verdict.** Everything is exact `int` / `fractions.Fraction` / `F_2`; nothing here imports `random`.
 
-**Deciding figure.**<!--figure:reasoning-modules-->319<!--/figure--> modules, one frozen data file, and a runnable audit.
+**Deciding figure.**<!--figure:reasoning-modules-->322<!--/figure--> modules, one frozen data file, and a runnable audit.
 
 **Recomputed by.** `glm_universal.reasoning.reasoning_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+*Last altered 15 December 2026 (Phase 302: `definition_harvest.py`, `nl_composition.py` and `nl_composition_tasks.py` added and counted here — the 1,213-record deterministic definition harvest, its reader and named refusals, and the declared wider composition benchmark of `NL_COMPOSITION_STUDY.md`. The count is 322.)*
 
 *Last altered 15 December 2026 (Phase 301: `dialogue_rest.py` and `dialogue_rest_tasks.py` added and counted here — the measured window, named open questions and outside-head evidence of `DIALOGUE_REST_STUDY.md`. The count is 319.)*
 
@@ -58,7 +60,7 @@
 **Parent:** [`../README.md`](../README.md) · **Repository root:**
 [`../../README.md`](../../../README.md)
 
-**Status: implemented (GLM-3+ Step 3, extended since).** **319 modules**, one
+**Status: implemented (GLM-3+ Step 3, extended since).** **322 modules**, one
 frozen data file,
 and a runnable audit. Everything is exact `int` / `fractions.Fraction` /
 `F_2`; nothing here imports `random`; nothing here imports a third-party
