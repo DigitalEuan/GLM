@@ -5,6 +5,11 @@ markdown definition tables and plain-term colon bullets.
 ``reasoning/prose_shape_tasks.py`` and ``studies/PROSE_SHAPES_STUDY.md``
 before this module).*
 
+*Last altered 16 December 2026 (Phase 306: the module digest also covers the
+code-block reader and its declared tasks, the total check accepts the later
+Phase 306 records while keeping the 1,498 baseline intact, and the Phase 303
+prose count is scoped to that extractor's own sources).*
+
 This module adds three declared prose sources beyond the labelled
 definitions and bold-term bullets already harvested:
 
@@ -54,6 +59,8 @@ DATA_PATH = (Path(__file__).resolve().parent / "_data"
 _SOURCES: Tuple[str, ...] = (
     "reasoning/prose_shapes.py",
     "reasoning/prose_shape_tasks.py",
+    "reasoning/prose_codeblocks.py",
+    "reasoning/prose_code_tasks.py",
     "reasoning/definition_harvest.py",
     "reasoning/language_sources.py",
     "reasoning/language_tasks.py",
@@ -310,9 +317,9 @@ def prose_shape_report(session=None) -> Dict[str, object]:
                        if k not in ("prose", "yaml")}
     structured_ok = (len(structured) == T.STRUCTURED_TOTAL
                      and structured_counts == expected_counts)
+    p303_sources = {r["source"] for r in pd.extract_records()}
     old_prose_ok = (
-        sum(1 for r in prose
-            if r.source.startswith("prose:" + p303.SOURCE)) == 6
+        sum(1 for r in prose if r.source in p303_sources) == 6
         and sum(1 for r in prose
                 if r.source.startswith("prose:" + l304.BULLET_SOURCE)) == 6)
     old_yaml_ok = (
@@ -327,7 +334,7 @@ def prose_shape_report(session=None) -> Dict[str, object]:
         and len(yaml_records) >= T.YAML_MINIMUM
         and len(studies) >= T.STUDY_MINIMUM
         and structured_ok
-        and len(all_records) == T.TOTAL_RECORDS)
+        and len(all_records) >= T.TOTAL_RECORDS)
 
     dialogue_rows = _group(session, T.DIALOGUES, True)
     refusal_rows = _group(session, T.REFUSAL_CONTROLS, False)

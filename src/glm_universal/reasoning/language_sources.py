@@ -5,6 +5,10 @@ lists and from YAML data.
 ``reasoning/language_tasks.py`` and ``studies/LANGUAGE_SOURCES_STUDY.md``
 before this module).*
 
+*Last altered 16 December 2026 (Phase 306: the module digest also covers the
+code-block reader and its declared tasks; the stored measurement is re-taken
+with the new prose records and this round's study manifest).*
+
 *Last altered 16 December 2026 (Phase 305: the module digest also covers the
 prose-shape reader and its declared tasks; the stored measurement is re-taken
 with the new prose records and this round's study manifest).*
@@ -69,6 +73,8 @@ _SOURCES: Tuple[str, ...] = (
     "reasoning/language_tasks.py",
     "reasoning/prose_shapes.py",
     "reasoning/prose_shape_tasks.py",
+    "reasoning/prose_codeblocks.py",
+    "reasoning/prose_code_tasks.py",
     "reasoning/definition_harvest.py",
     "reasoning/prose_definitions.py",
     "reasoning/prose_definition_tasks.py",

@@ -97,5 +97,7 @@ verdict: Yes on the declared benchmark. One declared supplied document gives six
   at 1,213 records and the 8 of 8 marks of Phase 302 still hold. At the close of Phase 303 the harvest
   held 1,219 records from 13 source groups; Phase 304 adds 263 language records in a second prose shape
   and YAML data (`LANGUAGE_SOURCES_STUDY.md`), and Phase 305 adds 15 prose records in definition tables
-  and plain-term bullets plus its manifest (`PROSE_SHAPES_STUDY.md`).
+  and plain-term bullets plus its manifest (`PROSE_SHAPES_STUDY.md`). Phase 306 adds 11 code-block prose
+  records and its manifest (`PROSE_CODEBLOCKS_STUDY.md`), so the harvest now holds 1,510 records (1,213
+  structured, 38 prose and 259 YAML).
 wobble_deps: []

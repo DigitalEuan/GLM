@@ -4,6 +4,14 @@
 ``reasoning/prose_definition_tasks.py`` and ``studies/PROSE_DEFINITIONS_STUDY.md``
 before this module).*
 
+*Last altered 16 December 2026 (Phase 306: the Phase 303 prose list is scoped
+to the records its own extractor returns, so later code-block records from the
+same canonical source leave the P1/P2 baseline intact).*
+
+*Last altered 16 December 2026 (Phase 306: the module digest also covers the
+code-block reader and its declared tasks; the stored measurement is re-taken
+with the new prose records and this round's study manifest).*
+
 *Last altered 16 December 2026 (Phase 305: the module digest also covers the
 prose-shape reader and its declared tasks; the stored measurement is re-taken
 with the new prose records and this round's study manifest).*
@@ -69,6 +77,8 @@ _SOURCES: Tuple[str, ...] = (
     "reasoning/language_tasks.py",
     "reasoning/prose_shapes.py",
     "reasoning/prose_shape_tasks.py",
+    "reasoning/prose_codeblocks.py",
+    "reasoning/prose_code_tasks.py",
     "knowledge/reader.py",
     "knowledge/answer.py",
     "runtime/router.py",
@@ -230,11 +240,12 @@ def prose_definition_report(session=None) -> Dict[str, object]:
         session = GeometricSession()
     h = dh.harvest()
     verification = dh.verify_harvest(h)
-    prose = [r for r in h.all_records()
-             if r.kind == "prose" and r.source.startswith("prose:" + T.SOURCE)]
-    prose_terms = sorted(r.term for r in prose)
     fresh = extract_records()
     fresh_by_source = {r["source"]: r for r in fresh}
+    prose = [r for r in h.all_records()
+             if r.kind == "prose" and r.source.startswith("prose:" + T.SOURCE)
+             and r.source in fresh_by_source]
+    prose_terms = sorted(r.term for r in prose)
     p1 = (
         all(term in prose_terms for term in T.TERMS)
         and len(prose) >= T.PROSE_MINIMUMS["prose"]

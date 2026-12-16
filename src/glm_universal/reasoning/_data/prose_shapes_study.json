@@ -137,8 +137,8 @@
  "held": 6,
  "language": {
   "counts": {
-   "prose": 27,
-   "yaml": 258
+   "prose": 38,
+   "yaml": 259
   },
   "fresh_records": 15,
   "minima": {
@@ -147,7 +147,7 @@
   },
   "study_minimum": 257,
   "verification": {
-   "checked": 1498,
+   "checked": 1510,
    "counts": {
     "chemistry": 118,
     "derivation": 11,
@@ -160,20 +160,20 @@
     "measure": 64,
     "molecules": 51,
     "physics": 726,
-    "prose": 27,
+    "prose": 38,
     "units": 17,
-    "yaml": 258
+    "yaml": 259
    },
    "derivations_rechecked": 11,
    "failed": [],
-   "fresh_total": 1498,
+   "fresh_total": 1510,
    "ok": true,
-   "records_total": 1498
+   "records_total": 1510
   },
   "yaml": {
-   "studies": 257,
+   "studies": 258,
    "witness": 1,
-   "yaml": 258
+   "yaml": 259
   }
  },
  "marks": {
@@ -201,7 +201,7 @@
   "S6"
  ],
  "marks_missed": [],
- "module_digest": "7d3c2520fccf65f560bbb5d0d500d62caa134711776bab5751af8f58cb5c1d06",
+ "module_digest": "9ce040ea23f516c6030384096ed82fbf08248c3935644dd2ae4ee2f8ae1f2b15",
  "of": 6,
  "phase": 305,
  "prior_studies": {

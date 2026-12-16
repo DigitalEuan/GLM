@@ -4,15 +4,17 @@
 
 **Question.** Can the definition harvest read the next prose definition shapes — markdown definition tables and plain-term colon bullets — with their addresses and extra columns, while keeping the 1,482 records and the marks already held intact?
 
-**Verdict.** Yes on the declared benchmark. The harvest now holds 1,498 records: the 1,213 structured records unchanged, 27 prose records (the 12 earlier records plus 15 new ones), and 258 YAML records (257 study manifests including this study's own, plus the supplied packing witness). The 15 new prose records are 4 rows of an object definition table, 8 rows of a term definition table and 3 plain-term colon bullets. The eight declared questions answer with provenance; the two unknown terms refuse with the named gap; the four old answers and the marks of Phases 302, 303 and 304 still hold.
+**Verdict.** Yes on the declared benchmark. The harvest now holds 1,498 records: the 1,213 structured records unchanged, 27 prose records (the 12 earlier records plus 15 new ones), and 258 YAML records (257 study manifests including this study's own, plus the supplied packing witness). The 15 new prose records are 4 rows of an object definition table, 8 rows of a term definition table and 3 plain-term colon bullets. The eight declared questions answer with provenance; the two unknown terms refuse with the named gap; the four old answers and the marks of Phases 302, 303 and 304 still hold. Phase 306 adds 11 code-block prose records and its own manifest, so the harvest now holds 1,510 records (1,213 structured, 38 prose and 259 YAML), and the 6 of 6 marks still hold.
 
-**Deciding figure.** 6 of 6 marks met; 1,498 total records (1,213 structured, 27 prose and 258 YAML), 0 failed live source checks, 15 new records from three supplied prose sources, 8 of 8 questions answered with provenance, 2 of 2 unknown-term refusals kept, 4 of 4 old answers kept, no float site on the path, and 8 of 8 Phase 302 marks, 6 of 6 Phase 303 marks and 6 of 6 Phase 304 marks still hold.
+**Deciding figure.** 6 of 6 marks met; 1,510 total records at the close of Phase 306 (1,213 structured, 38 prose and 259 YAML; 1,498 at this study's own close), 0 failed live source checks, 15 Phase 305 records from three supplied prose sources, 8 of 8 questions answered with provenance, 2 of 2 unknown-term refusals kept, 4 of 4 old answers kept, no float site on the path, and 8 of 8 Phase 302 marks, 6 of 6 Phase 303 marks and 6 of 6 Phase 304 marks still hold.
 
 **Recomputed by.** `glm_universal.reasoning.prose_shapes.prose_shape_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
 *Created 16 December 2026 (Phase 305; pre-registered before code).*
+
+*Last altered 16 December 2026 (Phase 306: 11 code-block prose records and this round's manifest join the harvest; the live check now covers 1,510 records, the S1 baseline accepts later records, and the stored measurement is re-taken. The code-block round is in `PROSE_CODEBLOCKS_STUDY.md`).*
 
 *Last altered 16 December 2026 (Phase 305 review: the tests now cover a changed supplemental facet and a moved source digest, the rendered gloss no longer carries a period before a semicolon, the rerun commands use the workspace interpreter, and the count is 26 tests).*
 
@@ -32,7 +34,7 @@ The declarations are in `reasoning/prose_shape_tasks.py`, written before `reason
 * eight shape questions (`S1`–`S8`) with their required fragments and source addresses;
 * two unknown-term refusal controls (`SR1`, `SR2`) and four old controls (`O1`–`O4`);
 * six marks (`S1`–`S6`);
-* the minimum counts (`prose` 27, `yaml` 258, study manifests 257), the structured total 1,213 and the expected total 1,498.
+* the minimum counts (`prose` 27, `yaml` 258, study manifests 257), the structured total 1,213 and the expected total 1,498. Phase 306 later extends the minima to `prose` 38, `yaml` 259 and study manifests 258, and the S1 baseline check accepts those later records while keeping the 1,498 baseline intact.
 
 ## 2. The marks
 
@@ -76,8 +78,8 @@ The eight questions are:
 
 | mark | result |
 |---|---|
-| **S1** | Holds: 15 new records (4 object-table rows, 8 term-table rows, 3 plain-term bullets) with their declared terms; 27 prose and 258 YAML records (257 studies, 1 witness); 1,213 structured records intact; total 1,498. |
-| **S2** | Holds: 1,498 of 1,498 records pass the live source check, 0 failed, 11 derivations re-derived; the 15 new records are re-extracted live and a changed field fails the check. |
+| **S1** | Holds: 15 new records (4 object-table rows, 8 term-table rows, 3 plain-term bullets) with their declared terms; 38 prose and 259 YAML records (258 studies, 1 witness) at the close of Phase 306; 1,213 structured records intact; total 1,510 (1,498 at this study's own close). |
+| **S2** | Holds: 1,510 of 1,510 records pass the live source check, 0 failed, 11 derivations re-derived; the 15 new records are re-extracted live and a changed field fails the check. |
 | **S3** | Holds: 8 of 8 shape questions answer with their declared fragments and the source address. |
 | **S4** | Holds: the earlier 1,482 records are intact; 4 of 4 old answers kept; both unknown terms refuse `no harvested definition`. |
 | **S5** | Holds: no float site in `reasoning/prose_shapes.py` or `reasoning/prose_shape_tasks.py`. |

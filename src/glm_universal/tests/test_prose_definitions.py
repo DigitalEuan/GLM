@@ -7,6 +7,10 @@ prose path, and the stored measurement.
 
 *Created 16 December 2026 (Phase 303).*
 
+*Last altered 16 December 2026 (Phase 306: 11 more code-block prose records
+and this round's manifest join the harvest, so the live check covers 1,510
+records; the Phase 303 records and marks are unchanged).*
+
 *Last altered 16 December 2026 (Phase 305: 15 more prose records and this
 round's manifest join the harvest, so the live check covers 1,498 records;
 the Phase 303 records and marks are unchanged).*
@@ -54,7 +58,8 @@ class TestTheProseHarvest:
                                                                         harvested):
         records = [r for r in harvested.all_records()
                    if r.kind == "prose"
-                   and r.source.startswith("prose:" + T.SOURCE)]
+                   and r.source.startswith("prose:" + T.SOURCE)
+                   and not r.facet("pattern").startswith("codeblock:")]
         assert {r.term for r in records} == set(T.TERMS)
         assert len(records) == 6
         for record in records:
@@ -73,7 +78,7 @@ class TestTheProseHarvest:
         checked = DH.verify_harvest(harvested)
         assert checked["ok"] is True
         assert checked["failed"] == []
-        assert checked["checked"] == checked["fresh_total"] == 1498
+        assert checked["checked"] == checked["fresh_total"] == 1510
         assert checked["derivations_rechecked"] == 11
         record = [r for r in harvested.all_records()
                   if r.kind == "prose"

@@ -1,5 +1,35 @@
 # Whiteboard — the round in progress
 
+## No round in flight — prose definitions carried by code blocks (16 December 2026, Phase 306)
+
+**The line.** Take the named prose gap from Phase 305: definitions carried by
+fenced code blocks — a notation block and labelled equation blocks — while
+keeping the earlier 1,498 records and marks intact.
+
+**Declared before code.** `studies/PROSE_CODEBLOCKS_STUDY.md` §1 and
+`reasoning/prose_code_tasks.py` were written first: a notation block of eight
+terms in the canonical squares document, three fenced equation blocks in two
+supplied evidence READMEs, questions C1-C8, refusal controls CR1-CR2, old
+controls O1-O4 and marks C1-C6.
+
+**What was built.** `reasoning/prose_codeblocks.py` reads the notation-block
+lines and the declared `## Definition` fenced equation blocks with line
+addresses; `definition_harvest.py` adds them as kind `prose`. The harvest
+holds 1,510 records (1,213 structured, 38 prose, 259 YAML including this
+round's manifest).
+
+**Seen.** All 6 of 6 marks are met: 8 of 8 code-block questions answer with
+provenance, both unknown terms refuse `no harvested definition`, the 4 old
+answers stay kept, no float is on the path, and Phase 302 (8 of 8), 303 (6 of 6),
+304 (6 of 6) and 305 (6 of 6) still hold with current stored measurements.
+`test_prose_codeblocks.py` has 25 tests; the CLI answers `what is K(n)?` and
+`what is the symmetric traceless Q-tensor?`.
+
+**Not run.** No held check ran and no Lean verification is claimed.
+
+**Next.** Definitions in later paragraphs and a general YAML grammar remain
+open, declared before code.
+
 ## No round in flight — prose definition shapes beyond labels and bold bullets (16 December 2026, Phase 305)
 
 **The line.** Take the machine-reading row's next prose-shape gap: definition

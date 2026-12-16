@@ -23,6 +23,10 @@ round and must stay as they were.
 
 *Created 15 December 2026 (Phase 302; pre-registered before code).*
 
+*Last altered 16 December 2026 (Phase 306: the prose count rises to 38 with
+the notation-line and fenced-equation shapes, and the YAML count to 259 with
+this round's study manifest; the Phase 302 structured counts are unchanged).*
+
 *Last altered 16 December 2026 (Phase 305: the prose count rises to 27 with
 the definition-table and plain-term-bullet shapes, and the YAML count to 258
 with this round's study manifest; the Phase 302 structured counts are
@@ -221,8 +225,8 @@ MARKS: Tuple[str, ...] = ("H1", "H2", "M1", "M2", "M3", "R1", "R2", "O1")
 
 #: Minimum harvested full-meaning records by source, declared before the run.
 HARVEST_MINIMUMS = {
-    "prose": 27,
-    "yaml": 258,
+    "prose": 38,
+    "yaml": 259,
     "physics": 726,
     "chemistry": 118,
     "molecules": 51,

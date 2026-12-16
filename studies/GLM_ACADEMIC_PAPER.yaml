@@ -35,6 +35,8 @@ file_refs:
   - reasoning/deep_dive.py
   - reasoning/definition_harvest.py
   - reasoning/nl_composition.py
+  - reasoning/prose_code_tasks.py
+  - reasoning/prose_codeblocks.py
   - reasoning/prose_shapes.py
   - reasoning/salvage_second.py
   - reasoning/spatial_arithmetic.py
@@ -373,6 +375,7 @@ related:
 - PRIMITIVE_RADICAL_STUDY
 - PROBE_BUDGET_STUDY
 - PROBE_ORACLE_STUDY
+- PROSE_CODEBLOCKS_STUDY
 - PROSE_DEFINITIONS_STUDY
 - PROSE_SHAPES_STUDY
 - PROTECTED_TAG_STUDY

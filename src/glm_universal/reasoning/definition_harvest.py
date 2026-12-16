@@ -5,6 +5,10 @@ already held by the repository, harvested with their full facets and sources.
 ``studies/NL_COMPOSITION_STUDY.md`` and measured by
 ``reasoning/nl_composition.py``).*
 
+*Last altered 16 December 2026 (Phase 306: notation-line and fenced
+equation-block prose records join the language harvest; the earlier prose and
+YAML records are unchanged).*
+
 *Last altered 16 December 2026 (Phase 305 review: a trailing period on a
 prose gloss is not printed before the column-3 separator, so a punctuated
 bullet reads cleanly beside its extras; no record changes).*
@@ -517,11 +521,13 @@ def _harvest_derivations(h: Harvest) -> None:
 def _harvest_language(h: Harvest) -> None:
     """Read the declared prose and YAML language sources with addresses."""
     from . import language_sources as ls
+    from . import prose_codeblocks as pc
     from . import prose_definitions as pd
     from . import prose_shapes as ps
     rows = (tuple(pd.extract_records())
             + tuple(ls.extract_prose_records())
-            + tuple(ps.extract_records()))
+            + tuple(ps.extract_records())
+            + tuple(pc.extract_records()))
     for row in rows:
         facets = (("gloss", row["gloss"]),
                   ("address", row["address"]),

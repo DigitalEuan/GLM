@@ -7,6 +7,10 @@ absence of a float on the path, and the stored measurement.
 
 *Created 16 December 2026 (Phase 305).*
 
+*Last altered 16 December 2026 (Phase 306: 11 code-block prose records and
+this round's manifest join the harvest, so the live total is 1,510 and the
+Phase 305 baseline check accepts the later records).*
+
 *Last altered 16 December 2026 (Phase 305 review: a changed supplemental
 facet fails the live check, a moved source digest names the stored
 measurement stale, and a gloss with a trailing period renders cleanly).*
@@ -120,9 +124,10 @@ class TestTheShapeHarvest:
         checked = DH.verify_harvest(harvested)
         assert checked["ok"] is True
         assert checked["failed"] == []
-        assert checked["checked"] == checked["fresh_total"] == T.TOTAL_RECORDS
-        assert checked["counts"].get("prose", 0) == 27
-        assert checked["counts"].get("yaml", 0) == 258
+        assert checked["checked"] == checked["fresh_total"] == 1510
+        assert checked["checked"] >= T.TOTAL_RECORDS
+        assert checked["counts"].get("prose", 0) == 38
+        assert checked["counts"].get("yaml", 0) == 259
         assert checked["derivations_rechecked"] == 11
         fresh = PS.extract_records()
         assert len(fresh) == T.MINIMUM_NEW_RECORDS
@@ -233,14 +238,15 @@ class TestTheShapeComposition:
         all_records = harvested.all_records()
         prose = [r for r in all_records if r.kind == "prose"]
         assert sum(1 for r in prose
-                   if r.source.startswith("prose:" + P303.SOURCE)) == 6
+                   if r.source.startswith("prose:" + P303.SOURCE)
+                   and not r.facet("pattern").startswith("codeblock:")) == 6
         assert sum(1 for r in prose
                    if r.facet("pattern") == "bullet:bold-term") == 6
         assert sum(1 for r in all_records
                    if r.kind == "prose"
                    and r.facet("pattern") == "copula:is") >= 1
         assert len(LS.extract_prose_records()) == 6
-        assert len(LS.extract_yaml_records()) == T.YAML_MINIMUM
+        assert len(LS.extract_yaml_records()) >= T.YAML_MINIMUM
         assert sum(1 for r in all_records
                    if r.kind == "yaml"
                    and r.facet("pattern") == "yaml:witness") == 1
@@ -268,8 +274,8 @@ class TestTheMeasurement:
             T.TERM_TABLE_PATTERN: 8,
             T.BULLET_PATTERN: 3,
         }
-        assert stored["language"]["counts"] == {"prose": 27, "yaml": 258}
-        assert stored["language"]["yaml"]["studies"] == 257
+        assert stored["language"]["counts"] == {"prose": 38, "yaml": 259}
+        assert stored["language"]["yaml"]["studies"] == 258
         assert stored["structured"]["records_total"] == 1213
         assert stored["prior_studies"]["phase_302"]["held"] == 8
         assert stored["prior_studies"]["phase_303"]["held"] == 6
