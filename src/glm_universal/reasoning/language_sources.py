@@ -5,6 +5,12 @@ lists and from YAML data.
 ``reasoning/language_tasks.py`` and ``studies/LANGUAGE_SOURCES_STUDY.md``
 before this module).*
 
+*Last altered 16 December 2026 (Phase 308: the module digest also covers the
+general YAML reader and its declared tasks, and the Phase 304 live check is
+scoped to the study and witness records that this extractor returns; the
+stored measurement is re-taken with the new scalar-path records and this
+round's study manifest).*
+
 *Last altered 16 December 2026 (Phase 307: the module digest also covers the
 later-paragraph reader and its declared tasks; the stored measurement is
 re-taken with the new prose records and this round's study manifest).*
@@ -81,6 +87,8 @@ _SOURCES: Tuple[str, ...] = (
     "reasoning/prose_code_tasks.py",
     "reasoning/prose_paragraphs.py",
     "reasoning/prose_paragraph_tasks.py",
+    "reasoning/yaml_grammar.py",
+    "reasoning/yaml_grammar_tasks.py",
     "reasoning/definition_harvest.py",
     "reasoning/prose_definitions.py",
     "reasoning/prose_definition_tasks.py",
@@ -366,7 +374,9 @@ def language_report(session=None) -> Dict[str, object]:
     witness = [r for r in yaml_records
                if r.facet("pattern") == WITNESS_PATTERN]
 
-    new_records = bullet_prose + yaml_records
+    own_yaml = [r for r in yaml_records
+                if r.facet("pattern") in (STUDY_PATTERN, WITNESS_PATTERN)]
+    new_records = bullet_prose + own_yaml
     new_ok = all(
         r.complete and r.facet("gloss") and r.facet("address")
         and r.facet("pattern")

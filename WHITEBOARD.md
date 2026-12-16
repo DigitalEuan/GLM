@@ -1,5 +1,34 @@
 # Whiteboard — the round in progress
 
+## No round in flight — a general YAML grammar (16 December 2026, Phase 308)
+
+**The line.** Take the named language-source gap from Phase 307: a general YAML
+over one supplied document, reading nested mappings, sequences and scalar
+leaves as meaning records with their YAML paths, while keeping the earlier
+1,518 records and marks intact.
+
+**Declared before code.** `studies/YAML_GRAMMAR_STUDY.md` §1 and
+`reasoning/yaml_grammar_tasks.py` were written first: the supplied
+`LEECHLEAN_STUDY.yaml`, 61 declared scalar paths, questions Y1-Y8, refusal
+controls YR1-YR2, old controls O1-O4 and marks Y1-Y6.
+
+**What was built.** `reasoning/yaml_grammar.py` reads all 61 scalar leaves
+with `yaml.BaseLoader` — mappings joined by `.`, sequences by `[i]` — and
+`definition_harvest.py` adds them as kind `yaml`. The harvest holds 1,580
+records (1,213 structured, 45 prose, 322 YAML including this round's manifest).
+
+**Seen.** All 6 of 6 marks are met: 8 of 8 YAML questions answer with
+provenance, both unknown terms refuse `no harvested definition`, the 4 old
+answers stay kept, no float is on the path, and Phase 302 (8 of 8), 303 (6 of 6),
+304 (6 of 6), 305 (6 of 6), 306 (6 of 6) and 307 (6 of 6) still hold with
+current stored measurements. `test_yaml_grammar.py` has 26 tests; the CLI
+answers `what is file_refs.prose?` and `what is phase?`.
+
+**Not run.** No held check ran and no Lean verification is claimed.
+
+**Next.** YAML tags, anchors, aliases and non-scalar nodes remain open, and
+the grammar reads one declared source.
+
 ## No round in flight — prose definitions in later paragraphs (16 December 2026, Phase 307)
 
 **The line.** Take the named prose gap from Phase 306: definitions in later

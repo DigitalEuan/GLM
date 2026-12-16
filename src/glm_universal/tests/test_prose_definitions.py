@@ -7,6 +7,10 @@ prose path, and the stored measurement.
 
 *Created 16 December 2026 (Phase 303).*
 
+*Last altered 16 December 2026 (Phase 308: 61 general YAML scalar-path
+records and this round's manifest join the harvest, so the live check covers
+1,580 records; the Phase 303 records and marks are unchanged).*
+
 *Last altered 16 December 2026 (Phase 307: 7 later-paragraph prose records
 and this round's manifest join the harvest, so the live check covers 1,518
 records; the Phase 303 records and marks are unchanged).*
@@ -82,7 +86,7 @@ class TestTheProseHarvest:
         checked = DH.verify_harvest(harvested)
         assert checked["ok"] is True
         assert checked["failed"] == []
-        assert checked["checked"] == checked["fresh_total"] == 1518
+        assert checked["checked"] == checked["fresh_total"] == 1580
         assert checked["derivations_rechecked"] == 11
         record = [r for r in harvested.all_records()
                   if r.kind == "prose"

@@ -5,6 +5,10 @@ blockquoted paragraphs.
 ``reasoning/prose_paragraph_tasks.py`` and ``studies/PROSE_PARAGRAPHS_STUDY.md``
 before this module).*
 
+*Last altered 16 December 2026 (Phase 308: the module digest also covers the
+general YAML reader and its declared tasks, and the total check accepts the
+later records while keeping the 1,518 baseline intact).*
+
 This module adds the prose shape named before it: a labelled definition that
 appears in a later blockquoted paragraph and continues over later quoted lines
 and paragraphs, including a quoted fenced block.  The reader is scoped to the
@@ -46,6 +50,8 @@ DATA_PATH = (Path(__file__).resolve().parent / "_data"
 _SOURCES: Tuple[str, ...] = (
     "reasoning/prose_paragraphs.py",
     "reasoning/prose_paragraph_tasks.py",
+    "reasoning/yaml_grammar.py",
+    "reasoning/yaml_grammar_tasks.py",
     "reasoning/prose_codeblocks.py",
     "reasoning/prose_code_tasks.py",
     "reasoning/prose_shapes.py",
@@ -249,7 +255,7 @@ def prose_paragraph_report(session=None) -> Dict[str, object]:
         and len(yaml_records) >= T.YAML_MINIMUM
         and len(studies) >= T.STUDY_MINIMUM
         and structured_ok
-        and len(all_records) == T.TOTAL_RECORDS)
+        and len(all_records) >= T.TOTAL_RECORDS)
 
     dialogue_rows = _group(session, T.DIALOGUES, True)
     refusal_rows = _group(session, T.REFUSAL_CONTROLS, False)

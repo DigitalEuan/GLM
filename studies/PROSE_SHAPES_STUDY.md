@@ -4,15 +4,17 @@
 
 **Question.** Can the definition harvest read the next prose definition shapes — markdown definition tables and plain-term colon bullets — with their addresses and extra columns, while keeping the 1,482 records and the marks already held intact?
 
-**Verdict.** Yes on the declared benchmark. The harvest now holds 1,498 records: the 1,213 structured records unchanged, 27 prose records (the 12 earlier records plus 15 new ones), and 258 YAML records (257 study manifests including this study's own, plus the supplied packing witness). The 15 new prose records are 4 rows of an object definition table, 8 rows of a term definition table and 3 plain-term colon bullets. The eight declared questions answer with provenance; the two unknown terms refuse with the named gap; the four old answers and the marks of Phases 302, 303 and 304 still hold. Phase 306 adds 11 code-block prose records and its own manifest; Phase 307 adds 7 later-paragraph prose records and its own manifest, so the harvest now holds 1,518 records (1,213 structured, 45 prose and 260 YAML), and the 6 of 6 marks still hold.
+**Verdict.** Yes on the declared benchmark. The harvest now holds 1,498 records: the 1,213 structured records unchanged, 27 prose records (the 12 earlier records plus 15 new ones), and 258 YAML records (257 study manifests including this study's own, plus the supplied packing witness). The 15 new prose records are 4 rows of an object definition table, 8 rows of a term definition table and 3 plain-term colon bullets. The eight declared questions answer with provenance; the two unknown terms refuse with the named gap; the four old answers and the marks of Phases 302, 303 and 304 still hold. Phase 306 adds 11 code-block prose records and its own manifest; Phase 307 adds 7 later-paragraph prose records and its own manifest; Phase 308 adds 61 general YAML scalar-path records and its own manifest, so the harvest now holds 1,580 records (1,213 structured, 45 prose and 322 YAML), and the 6 of 6 marks still hold.
 
-**Deciding figure.** 6 of 6 marks met; 1,518 total records at the close of Phase 307 (1,213 structured, 45 prose and 260 YAML; 1,498 at this study's own close), 0 failed live source checks, 15 Phase 305 records from three supplied prose sources, 8 of 8 questions answered with provenance, 2 of 2 unknown-term refusals kept, 4 of 4 old answers kept, no float site on the path, and 8 of 8 Phase 302 marks, 6 of 6 Phase 303 marks and 6 of 6 Phase 304 marks still hold.
+**Deciding figure.** 6 of 6 marks met; 1,580 total records at the close of Phase 308 (1,213 structured, 45 prose and 322 YAML; 1,498 at this study's own close), 0 failed live source checks, 15 Phase 305 records from three supplied prose sources, 8 of 8 questions answered with provenance, 2 of 2 unknown-term refusals kept, 4 of 4 old answers kept, no float site on the path, and 8 of 8 Phase 302 marks, 6 of 6 Phase 303 marks and 6 of 6 Phase 304 marks still hold.
 
 **Recomputed by.** `glm_universal.reasoning.prose_shapes.prose_shape_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
 *Created 16 December 2026 (Phase 305; pre-registered before code).*
+
+*Last altered 16 December 2026 (Phase 308: 61 general YAML scalar-path records and this round's manifest join the harvest; the live check now covers 1,580 records, the S1 baseline accepts later records, and the stored measurement is re-taken. The general YAML grammar is in `YAML_GRAMMAR_STUDY.md`).*
 
 *Last altered 16 December 2026 (Phase 307: 7 later-paragraph prose records and this round's manifest join the harvest; the live check now covers 1,518 records, the S1 baseline accepts later records, and the stored measurement is re-taken. The paragraph round is in `PROSE_PARAGRAPHS_STUDY.md`).*
 
@@ -80,8 +82,8 @@ The eight questions are:
 
 | mark | result |
 |---|---|
-| **S1** | Holds: 15 new records (4 object-table rows, 8 term-table rows, 3 plain-term bullets) with their declared terms; 45 prose and 260 YAML records (259 studies, 1 witness) at the close of Phase 307; 1,213 structured records intact; total 1,518 (1,498 at this study's own close). |
-| **S2** | Holds: 1,518 of 1,518 records pass the live source check, 0 failed, 11 derivations re-derived; the 15 new records are re-extracted live and a changed field fails the check. |
+| **S1** | Holds: 15 new records (4 object-table rows, 8 term-table rows, 3 plain-term bullets) with their declared terms; 45 prose and 322 YAML records (260 studies, 1 witness) at the close of Phase 308; 1,213 structured records intact; total 1,580 (1,498 at this study's own close). |
+| **S2** | Holds: 1,580 of 1,580 records pass the live source check, 0 failed, 11 derivations re-derived; the 15 new records are re-extracted live and a changed field fails the check. |
 | **S3** | Holds: 8 of 8 shape questions answer with their declared fragments and the source address. |
 | **S4** | Holds: the earlier 1,482 records are intact; 4 of 4 old answers kept; both unknown terms refuse `no harvested definition`. |
 | **S5** | Holds: no float site in `reasoning/prose_shapes.py` or `reasoning/prose_shape_tasks.py`. |
@@ -91,7 +93,7 @@ The eight questions are:
 
 ## 5. What is not claimed
 
-No Lean theorem or build is claimed this round. Lean is not installed here. The standing corpus checks, cache census, pinned takes and sign-off gates are held and not run. The table reader reads the declared headers in two declared documents; it is not a general Markdown table parser. The bullet reader reads one declared section of one document; it is not a parser for every list. A source edit changes a source digest, so the stored measurement is named stale until re-taken.
+No Lean theorem or build is claimed this round. Lean is not installed here. The standing corpus checks, cache census, pinned takes and sign-off gates are held and not run. The table reader reads the declared headers in two declared documents; it is not a general Markdown table parser. The bullet reader reads one declared section of one document; it is not a parser for every list. Phase 308 extends the harvest to a general YAML scalar-path grammar (`YAML_GRAMMAR_STUDY.md`); this study's 15 records and marks are unchanged. A source edit changes a source digest, so the stored measurement is named stale until re-taken.
 
 ## 6. How another shape joins
 

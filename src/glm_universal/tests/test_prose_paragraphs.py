@@ -8,6 +8,10 @@ measurement.
 
 *Created 16 December 2026 (Phase 307).*
 
+*Last altered 16 December 2026 (Phase 308: 61 general YAML scalar-path
+records and this round's manifest join the harvest, so the live total is
+1,580 and YAML 322; the Phase 307 baseline accepts the later records).*
+
 *Last altered 16 December 2026 (Phase 307 review: the sample checks that
 a quoted label outside the declared section is ignored, and that quoted fence
 delimiters are skipped while a non-quoted line ends the gloss; 27 tests).*
@@ -130,9 +134,9 @@ class TestTheParagraphHarvest:
         checked = DH.verify_harvest(harvested)
         assert checked["ok"] is True
         assert checked["failed"] == []
-        assert checked["checked"] == checked["fresh_total"] == 1518
+        assert checked["checked"] == checked["fresh_total"] == 1580
         assert checked["counts"].get("prose", 0) == 45
-        assert checked["counts"].get("yaml", 0) == 260
+        assert checked["counts"].get("yaml", 0) == 322
         assert checked["derivations_rechecked"] == 11
         fresh = PP.extract_records()
         assert len(fresh) == T.MINIMUM_NEW_RECORDS
@@ -256,7 +260,7 @@ class TestTheParagraphComposition:
                        P306.NOTATION_PATTERN,
                        P306.EQUATION_PATTERN}) == 11
         yaml_rows = [r for r in all_records if r.kind == "yaml"]
-        assert len(yaml_rows) == 260
+        assert len(yaml_rows) == 322
         assert sum(1 for r in yaml_rows
                    if r.facet("pattern") == "yaml:witness") == 1
 
@@ -277,9 +281,9 @@ class TestTheMeasurement:
         assert stored["held"] == stored["of"] == 6
         assert stored["shapes"]["records"] == 7
         assert stored["shapes"]["by_pattern"] == {T.PATTERN: 7}
-        assert stored["language"]["counts"] == {"prose": 45, "yaml": 260}
+        assert stored["language"]["counts"] == {"prose": 45, "yaml": 322}
         assert stored["language"]["yaml"] == {
-            "studies": 259, "witness": 1, "yaml": 260}
+            "studies": 260, "witness": 1, "yaml": 322}
         assert stored["structured"]["records_total"] == 1213
         assert stored["structured"]["intact"] is True
         for key, held in (("phase_302", 8), ("phase_303", 6),

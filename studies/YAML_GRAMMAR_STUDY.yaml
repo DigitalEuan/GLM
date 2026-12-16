@@ -1,0 +1,100 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 16 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: 6 of 6 marks met; 1,580 total records (1,213 structured, 45 prose and 322 YAML), 0 failed
+  live source checks, 61 new records from one supplied YAML document, 8 of 8 questions answered with provenance,
+  2 of 2 unknown-term refusals kept, 4 of 4 old answers kept, no float site on the path, and the Phase
+  302 (8 of 8), 303 (6 of 6), 304 (6 of 6), 305 (6 of 6), 306 (6 of 6) and 307 (6 of 6) marks still hold.
+directives:
+- D7
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - reasoning/definition_harvest.py
+  - reasoning/yaml_grammar.py
+  - reasoning/yaml_grammar_tasks.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: YAML_GRAMMAR_STUDY.md
+  test:
+  - test_yaml_grammar.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: YAML_GRAMMAR_STUDY
+junctions: []
+last_altered: 16 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - Y1
+  - Y2
+  - Y3
+  - Y4
+  - Y5
+  - Y6
+  met:
+  - Y1
+  - Y2
+  - Y3
+  - Y4
+  - Y5
+  - Y6
+  missed: []
+perturbations: []
+phase: 308
+predecessors: []
+question: Can the definition harvest read a supplied YAML document by a general grammar over mappings,
+  sequences and scalar leaves — with every scalar leaf as a record, its YAML path as its term and address,
+  and no float on the path — while keeping the earlier 1,518 records and the marks already held intact?
+recomputed_by: '`glm_universal.reasoning.yaml_grammar.yaml_grammar_report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 0-what-this-document-is
+  heading: 0. What this document is
+- anchor: 1-what-is-pre-registered-before-code
+  heading: 1. What is pre-registered, before code
+- anchor: 2-the-marks
+  heading: 2. The marks
+- anchor: 3-the-grammar-and-the-reader
+  heading: 3. The grammar and the reader
+- anchor: 4-what-came-out
+  heading: 4. What came out
+- anchor: 5-what-is-not-claimed
+  heading: 5. What is not claimed
+- anchor: 6-how-another-yaml-source-joins
+  heading: 6. How another YAML source joins
+- anchor: 7-re-running-it
+  heading: 7. Re-running it
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: A general YAML grammar — scalar paths read as meaning records
+verdict: 'Yes on the declared benchmark. The harvest now holds 1,580 records: the 1,213 structured records
+  unchanged, 45 prose records unchanged, and 322 YAML records (260 study manifests including this study''s
+  own, the supplied packing witness, and 61 new scalar-path records from `LEECHLEAN_STUDY.yaml`). The
+  61 new records are every scalar leaf of the declared supplied YAML document, read through a general
+  grammar over nested mappings and sequences. The eight declared questions answer with provenance; the
+  two unknown terms refuse with the named gap; the four old answers and the marks of Phases 302 to 307
+  still hold.'
+wobble_deps: []

@@ -7,10 +7,11 @@
 # Last altered 16 December 2026 (study_manifest --sync).
 
 controls: []
-deciding_figure: 6 of 6 marks met; 1,518 total records (1,213 structured, 45 prose and 260 YAML), 0 failed
-  live source checks, 7 new records from one supplied report, 8 of 8 questions answered with provenance,
-  2 of 2 unknown-term refusals kept, 4 of 4 old answers kept, no float site on the path, and the Phase
-  302 (8 of 8), 303 (6 of 6), 304 (6 of 6), 305 (6 of 6) and 306 (6 of 6) marks still hold.
+deciding_figure: 6 of 6 marks met; 1,580 total records at the close of Phase 308 (1,213 structured, 45
+  prose and 322 YAML; 1,518 at this study's own close), 0 failed live source checks, 7 new records from
+  one supplied report, 8 of 8 questions answered with provenance, 2 of 2 unknown-term refusals kept, 4
+  of 4 old answers kept, no float site on the path, and the Phase 302 (8 of 8), 303 (6 of 6), 304 (6 of
+  6), 305 (6 of 6) and 306 (6 of 6) marks still hold.
 directives: []
 evidence: []
 faculty: unknown
@@ -95,5 +96,7 @@ verdict: 'Yes on the declared benchmark. The harvest now holds 1,518 records: th
   The 7 new prose records are the seven labelled definitions in the declared `## 1. The exact definitions`
   section of `SUBSTRATE_LIGHTSPEED_REPORT.md`, read with their continued quoted lines and paragraphs.
   The eight declared questions answer with provenance; the two unknown terms refuse with the named gap;
-  the four old answers and the marks of Phases 302, 303, 304, 305 and 306 still hold.'
+  the four old answers and the marks of Phases 302, 303, 304, 305 and 306 still hold. Phase 308 adds 61
+  general YAML scalar-path records and its own manifest (`YAML_GRAMMAR_STUDY.md`), so the harvest now
+  holds 1,580 records (1,213 structured, 45 prose and 322 YAML), and the 6 of 6 marks still hold.'
 wobble_deps: []

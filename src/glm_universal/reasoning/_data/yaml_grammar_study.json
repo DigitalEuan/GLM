@@ -1,0 +1,349 @@
+{
+ "float_sites": {},
+ "groups": {
+  "dialogue": [
+   {
+    "answered": true,
+    "failure": "",
+    "id": "Y1",
+    "missing": [],
+    "passed": true,
+    "question": "what is deciding_figure?",
+    "text": "deciding figure: yaml record (yaml:scalar-path): 15 of 15 questions answered right and 0 wrong through the tool leechlean surface, against 0 of 15 through the GLM without it; 6 of 6 negative controls refused or left alone; and on the 30-file leave-one-file-out sample the move model 51.6% against the part model 42.5% greedy top-1 (+9.1 points); yaml path: deciding_figure; yaml type: scalar; harvested: yaml:source_material/ToDo/leechlean/2_LEECHLEAN_STUDY/LEECHLEAN_STUDY.yaml#deciding_figure"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "Y2",
+    "missing": [],
+    "passed": true,
+    "question": "what is file_refs.prose?",
+    "text": "file refs.prose: yaml record (yaml:scalar-path): LEECHLEAN_STUDY.md; yaml path: file_refs.prose; yaml type: scalar; harvested: yaml:source_material/ToDo/leechlean/2_LEECHLEAN_STUDY/LEECHLEAN_STUDY.yaml#file_refs.prose"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "Y3",
+    "missing": [],
+    "passed": true,
+    "question": "what is file_refs.lean[3]?",
+    "text": "file refs.lean[3]: yaml record (yaml:scalar-path): IntakeChecks/LeechLeanCodec; yaml path: file_refs.lean[3]; yaml type: scalar; harvested: yaml:source_material/ToDo/leechlean/2_LEECHLEAN_STUDY/LEECHLEAN_STUDY.yaml#file_refs.lean[3]"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "Y4",
+    "missing": [],
+    "passed": true,
+    "question": "what is marks.met[1]?",
+    "text": "marks.met[1]: yaml record (yaml:scalar-path): I3; yaml path: marks.met[1]; yaml type: scalar; harvested: yaml:source_material/ToDo/leechlean/2_LEECHLEAN_STUDY/LEECHLEAN_STUDY.yaml#marks.met[1]"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "Y5",
+    "missing": [],
+    "passed": true,
+    "question": "what is phase?",
+    "text": "phase: yaml record (yaml:scalar-path): 0; yaml path: phase; yaml type: scalar; harvested: yaml:source_material/ToDo/leechlean/2_LEECHLEAN_STUDY/LEECHLEAN_STUDY.yaml#phase"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "Y6",
+    "missing": [],
+    "passed": true,
+    "question": "what is sections[4].heading?",
+    "text": "sections[4].heading: yaml record (yaml:scalar-path): 3. The marks, declared before the code; yaml path: sections[4].heading; yaml type: scalar; harvested: yaml:source_material/ToDo/leechlean/2_LEECHLEAN_STUDY/LEECHLEAN_STUDY.yaml#sections[4].heading"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "Y7",
+    "missing": [],
+    "passed": true,
+    "question": "what is title?",
+    "text": "title: yaml record (yaml:scalar-path): LEECHLEAN_STUDY — the supplied `leechlean` item, taken through the intake; yaml path: title; yaml type: scalar; harvested: yaml:source_material/ToDo/leechlean/2_LEECHLEAN_STUDY/LEECHLEAN_STUDY.yaml#title"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "Y8",
+    "missing": [],
+    "passed": true,
+    "question": "define verdict",
+    "text": "verdict: yaml record (yaml:scalar-path): Yes. Tested inside the full GLM environment the item holds: its engine agrees with the substrate everywhere its 37-check battery cross-checks it, its codec is byte-exact over the repository's actual Lean tree (442 of 442 files through the 442-file codebook), its correction re-measures at 100% detection with 0 false alarms and 97.3-100% correction, and taking it in lets the GLM answer questions about its own Lean development that it refused before -- with the move model's advantage reproduced live.; yaml path: verdict; yaml type: scalar; harvested: yaml:source_material/ToDo/leechlean/2_LEECHLEAN_STUDY/LEECHLEAN_STUDY.yaml#verdict"
+   }
+  ],
+  "old": [
+   {
+    "answered": true,
+    "failure": "",
+    "id": "O1",
+    "missing": [],
+    "passed": true,
+    "question": "what is acceleration?",
+    "text": "acceleration: rate of change of velocity: quantity; symbol a; unit m/s^2; dimension L T^-2; domain kinematics; concept (noun); dimension L T^-2; relations: derivative_of velocity, related_to force, caused_by force, measured_in meter_per_second_squared; harvested: registers.physics:acceleration, registers.lexicon:acceleration"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "O2",
+    "missing": [],
+    "passed": true,
+    "question": "what is a packing?",
+    "text": "packing: prose definition (copula:is): A packing is a finite set of unit squares, each given by a centre `(x_i, y_i)` and a spinor `u_i = (c_i, s_i) = (cos θ_i, sin θ_i)`; harvested: prose:source_material/ToDo/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p6.s0"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "O3",
+    "missing": [],
+    "passed": true,
+    "question": "what is a contact?",
+    "text": "contact: prose definition (table:object-definition): a pair whose best-axis slack is exactly 0; why it matters: the only way the gate's side is held; no contact, no obstruction; harvested: prose:source_material/ToDo/squares_in_squares/70-RELATIONAL.md#l19"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "O4",
+    "missing": [],
+    "passed": true,
+    "question": "what is the square table study?",
+    "text": "square table study: yaml record (yaml:verdict): title: The square table read exactly — the authoritative score, its bound, and a stale metadata record; question: The intake item `squares_in_squares` offers 1,000 packings of `n` unit squares with a side `L` each, scored as the sum of `L/sqrt(n) - 1`. Its own instruments score that sum in binary64, so the published number is rounded and no row's order against the grid is a fact. What does the table give the machine when it is read exactly, and can the machine be asked?; verdict: It gives an exact read and the authoritative score as a rational interval with its bound: 1,000 rows and 500,500 squares, 445 rows verified exactly (0 overlaps, 0 outside the box, 65,832,167 pairs decided), the other 555 refused by name because they carry a rotated square, 555 rows beating the grid decided in integers, and the exact score of `submission.csv`, `22.2084843954324771046923660249729295109987` within `1.767e-37`. All five of the five declared marks hold: S3 checks the exact rational interval of the supplied rows, and the stale metadata record `score_true = 22.217428576459...` is noted separately. The owner's decision of 16 December 2026 settles the reading: `submission.csv`'s exact score is authoritative, and the stale record had not been updated when the table was regenerated.; deciding figure: 1,000 rows, 500,500 submission rows in 1,000 puzzles, 445 rows verified, 555 refused as rotated, 0 overlaps, 65,832,167 pairs decided, 555 rows beating the grid, the authoritative score `22.2084843954324771046923660249729295109987` within `1.767e-37`, 5 of 5 marks, 21 tests, and 23.8 seconds for the whole report.; harvested: yaml:studies/SQUARE_TABLE_STUDY.yaml#verdict"
+   }
+  ],
+  "refusal": [
+   {
+    "answered": false,
+    "failure": "",
+    "id": "YR1",
+    "missing": [],
+    "passed": true,
+    "question": "what is the unit of the zarl yaml?",
+    "text": "refused: no harvested definition: no harvested definition for 'zarl yaml'"
+   },
+   {
+    "answered": false,
+    "failure": "",
+    "id": "YR2",
+    "missing": [],
+    "passed": true,
+    "question": "what is the unit of the flarg path?",
+    "text": "refused: no harvested definition: no harvested definition for 'flarg path'"
+   }
+  ]
+ },
+ "held": 6,
+ "language": {
+  "counts": {
+   "prose": 45,
+   "yaml": 322
+  },
+  "fresh_records": 61,
+  "minima": {
+   "prose": 45,
+   "yaml": 322
+  },
+  "study_minimum": 260,
+  "verification": {
+   "checked": 1580,
+   "counts": {
+    "chemistry": 118,
+    "derivation": 11,
+    "fact": 4,
+    "form": 21,
+    "harmonics": 28,
+    "law": 2,
+    "lexicon": 149,
+    "mathematics": 22,
+    "measure": 64,
+    "molecules": 51,
+    "physics": 726,
+    "prose": 45,
+    "units": 17,
+    "yaml": 322
+   },
+   "derivations_rechecked": 11,
+   "failed": [],
+   "fresh_total": 1580,
+   "ok": true,
+   "records_total": 1580
+  },
+  "yaml": {
+   "studies": 260,
+   "witness": 1,
+   "yaml": 322
+  }
+ },
+ "marks": {
+  "Y1": true,
+  "Y2": true,
+  "Y3": true,
+  "Y4": true,
+  "Y5": true,
+  "Y6": true
+ },
+ "marks_declared": [
+  "Y1",
+  "Y2",
+  "Y3",
+  "Y4",
+  "Y5",
+  "Y6"
+ ],
+ "marks_met": [
+  "Y1",
+  "Y2",
+  "Y3",
+  "Y4",
+  "Y5",
+  "Y6"
+ ],
+ "marks_missed": [],
+ "module_digest": "5479a3929093af6d71658e5e4da407e6b91023bce160a89c4ecf71e73c878117",
+ "of": 6,
+ "phase": 308,
+ "prior_studies": {
+  "phase_302": {
+   "held": 8,
+   "marks_missed": [],
+   "of": 8,
+   "stored_current": true
+  },
+  "phase_303": {
+   "held": 6,
+   "marks_missed": [],
+   "of": 6,
+   "stored_current": true
+  },
+  "phase_304": {
+   "held": 6,
+   "marks_missed": [],
+   "of": 6,
+   "stored_current": true
+  },
+  "phase_305": {
+   "held": 6,
+   "marks_missed": [],
+   "of": 6,
+   "stored_current": true
+  },
+  "phase_306": {
+   "held": 6,
+   "marks_missed": [],
+   "of": 6,
+   "stored_current": true
+  },
+  "phase_307": {
+   "held": 6,
+   "marks_missed": [],
+   "of": 6,
+   "stored_current": true
+  }
+ },
+ "shapes": {
+  "by_pattern": {
+   "yaml:scalar-path": 61
+  },
+  "records": 61,
+  "sources": {
+   "yaml_grammar": "dfbd834d56e23d63a761fd70381a4e9fa351cc053ef003a43cebb8143eb1e815"
+  },
+  "terms": [
+   "deciding figure",
+   "directives[0]",
+   "faculty",
+   "file refs.code[0]",
+   "file refs.code[1]",
+   "file refs.code[2]",
+   "file refs.code[3]",
+   "file refs.code[4]",
+   "file refs.code[5]",
+   "file refs.lean[0]",
+   "file refs.lean[1]",
+   "file refs.lean[2]",
+   "file refs.lean[3]",
+   "file refs.lean[4]",
+   "file refs.missing[0]",
+   "file refs.missing[1]",
+   "file refs.missing[2]",
+   "file refs.missing[3]",
+   "file refs.missing[4]",
+   "file refs.prose",
+   "file refs.test[0]",
+   "file refs.test[1]",
+   "id",
+   "last altered",
+   "layer.primary",
+   "layer.refinement of",
+   "marks.declared[0]",
+   "marks.declared[1]",
+   "marks.declared[2]",
+   "marks.declared[3]",
+   "marks.met[0]",
+   "marks.met[1]",
+   "phase",
+   "question",
+   "recomputed by",
+   "reversibility.class",
+   "schema",
+   "sections[0].anchor",
+   "sections[0].heading",
+   "sections[1].anchor",
+   "sections[1].heading",
+   "sections[2].anchor",
+   "sections[2].heading",
+   "sections[3].anchor",
+   "sections[3].heading",
+   "sections[4].anchor",
+   "sections[4].heading",
+   "sections[5].anchor",
+   "sections[5].heading",
+   "sections[6].anchor",
+   "sections[6].heading",
+   "sections[7].anchor",
+   "sections[7].heading",
+   "sections[8].anchor",
+   "sections[8].heading",
+   "sections[9].anchor",
+   "sections[9].heading",
+   "status",
+   "superseded by",
+   "title",
+   "verdict"
+  ]
+ },
+ "structured": {
+  "counts": {
+   "chemistry": 118,
+   "derivations": 11,
+   "facts": 4,
+   "forms": 21,
+   "harmonics": 28,
+   "laws": 2,
+   "lexicon": 149,
+   "mathematics": 22,
+   "measure_words": 64,
+   "molecules": 51,
+   "physics": 726,
+   "units": 17
+  },
+  "expected": {
+   "chemistry": 118,
+   "derivations": 11,
+   "facts": 4,
+   "forms": 21,
+   "harmonics": 28,
+   "laws": 2,
+   "lexicon": 149,
+   "mathematics": 22,
+   "measure_words": 64,
+   "molecules": 51,
+   "physics": 726,
+   "units": 17
+  },
+  "intact": true,
+  "records_total": 1213
+ }
+}

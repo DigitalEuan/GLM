@@ -42,6 +42,8 @@ file_refs:
   - reasoning/prose_shapes.py
   - reasoning/salvage_second.py
   - reasoning/spatial_arithmetic.py
+  - reasoning/yaml_grammar.py
+  - reasoning/yaml_grammar_tasks.py
   - runtime/router.py
   - runtime/toolbox.py
   - substrate/leech_construct.py
@@ -430,6 +432,7 @@ related:
 - UNPACKING_RESCORE_STUDY
 - VAGUENESS_STUDY
 - WOBBLE_LANDSCAPE_STUDY
+- YAML_GRAMMAR_STUDY
 - ZERO_STORAGE_STUDY
 - ZERO_STORAGE_V5_STUDY
 reversibility:
