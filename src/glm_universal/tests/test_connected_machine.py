@@ -248,9 +248,15 @@ class TestTheToolbox(unittest.TestCase):
                                    # instrument; Phase 299: `tool simplex`,
                                    # the exact rational two-phase simplex; and
                                    # Phase 300: `tool tie-forward`, the
-                                   # set-capable operations after a tie.
+                                   # set-capable operations after a tie; and
+                                   # Phase 311: `tool recognize` and `tool
+                                   # measurement`, the decimal recognizer and
+                                   # the approximate-input floor.
                                    "layer_escalation", "exact_simplex",
-                                   "tie_forward"})
+                                   "tie_forward", "exact_input",
+                                   # 16 December 2026: the rotated-rows frame
+                                   # tool was missing from this set.
+                                   "rotated_frame"})
 
     def test_every_tool_names_a_lean_file_and_a_study_that_exist(self):
         # 31 October 2026: a file lost in the October 2026 reorganisation

@@ -5728,28 +5728,31 @@ items:
   glm_gain:
     gives: 'answers with a stated bound and a named refusal: an exact rational enclosure whose bound
       shrinks to zero, the honest refusal where none exists, an exact decision that says inconclusive
-      rather than guess, exact canonical equality of written surds, and an exact reading and costed
-      derivation of the elf calculator'
+      rather than guess, exact canonical equality of written surds, a small quadratic surd lifted
+      from a decimal within a tolerance, a non-refinable approximate-input floor compared with a written
+      real, and an exact reading and costed derivation of the elf calculator'
     reaches: '`tool compare <a>, <b>` for order and surd equality through reasoning/exact_compare
-      and reasoning/exact_surd, `tool bound <real> to <k> bits` through reasoning/exact_bound, `tool
-      simplex <program>`, `tool simplex game <payoff>` and `tool simplex packing <5|10>` through reasoning/exact_simplex,
-      `tool elf` and `tool reach` through reasoning/elf_program and reasoning/reach_program; the rounded
-      answer and the bound are controls, not results'
-    shows: '`studies/EXACT_COMPARE_STUDY` §4 and §8 (5 of 5 marks; five section checks hold; `tool
-      compare` answers `sqrt(8)*sqrt(8)` equal to 8 at 0 bits, 27 tests; the four `study4_*` packing
-      scripts run, and the exact simplex and the patch chain work while the relaxer and the homotopy
-      do not reach their claims), `studies/EXACT_SIMPLEX_STUDY` §4 (8 of 8 marks; four declared programs
-      at 7, 4, 7 and 9 certified by brute-force vertex enumeration, the Beale cycling program at 1,
-      the zero-sum game at value 0 with strategies 1/6, 1/2 and 1/3, alpha 1 on both packing grids
-      with every final coordinate exact, and the packing-coordinate route; 21 tests), `studies/EXACT_BOUND_STUDY`
-      §4 (5 of 5 marks, 20 of 20 bound checks), `studies/ELF_PROGRAM_STUDY` §4 (5 of 5 marks, 1,000
-      of 1,000 programs valid at 196,967 instructions), and `studies/ELF_METHOD_STUDY` §8 (8 of 8
-      marks, all seven landmarks priced: 24 in 3, 48 in 3, 240 in 4, 759 in 5, 4096 in 4, 196560 in
-      6 and 196883 in 8)'
+      and reasoning/exact_surd, `tool recognize <decimal> within <eps>` and `tool measurement <lo>,
+      <hi> against <real>` through reasoning/exact_input, `tool bound <real> to <k> bits` through
+      reasoning/exact_bound, `tool simplex <program>`, `tool simplex game <payoff>` and `tool simplex
+      packing <5|10>` through reasoning/exact_simplex, `tool elf` and `tool reach` through reasoning/elf_program
+      and reasoning/reach_program; the rounded answer and the bound are controls, not results'
+    shows: '`studies/EXACT_COMPARE_STUDY` §4, §8 and §9 (5 of 5 D marks; five section checks hold;
+      §9 holds 6 of 6 M marks on the LLL decimal recognizer and approximate-input floor with 18 tests,
+      and the study holds 45 tests; `tool compare` answers `sqrt(8)*sqrt(8)` equal to 8 at 0 bits;
+      the four `study4_*` packing scripts run, and the exact simplex and the patch chain work while
+      the relaxer and the homotopy do not reach their claims), `studies/EXACT_SIMPLEX_STUDY` §4 (8
+      of 8 marks; four declared programs at 7, 4, 7 and 9 certified by brute-force vertex enumeration,
+      the Beale cycling program at 1, the zero-sum game at value 0 with strategies 1/6, 1/2 and 1/3,
+      alpha 1 on both packing grids with every final coordinate exact, and the packing-coordinate
+      route; 21 tests), `studies/EXACT_BOUND_STUDY` §4 (5 of 5 marks, 20 of 20 bound checks), `studies/ELF_PROGRAM_STUDY`
+      §4 (5 of 5 marks, 1,000 of 1,000 programs valid at 196,967 instructions), and `studies/ELF_METHOD_STUDY`
+      §8 (8 of 8 marks, all seven landmarks priced: 24 in 3, 48 in 3, 240 in 4, 759 in 5, 4096 in
+      4, 196560 in 6 and 196883 in 8)'
   disposition:
     decision: helps
-    basis: Three of its parts reproduce as ledger test results (5 of 5 marks, 26 of 26 groups, 8 of
-      8 scripts) and its gain is written. The `Process-Based Exact Arithmetic` folder is measured
+    basis: 'Three of its parts reproduce as ledger test results (5 of 5 marks, 26 of 26 groups, 8
+      of 8 scripts) and its gain is written. The `Process-Based Exact Arithmetic` folder is measured
       in EXACT_COMPARE_STUDY.md §8 (its phase suites print verified, its bench prints five exact equal
       and one undetermined, its canonical multi-radical equality is carried as reasoning/exact_surd
       and tool compare answers surd equality at 0 bits); the elf movement is widened (`tool reach`,
@@ -5757,8 +5760,11 @@ items:
       same section, where the exact simplex and the patch chain work and the relaxer and the homotopy
       do not reach their claims, and the `pirg_lattice` test was retaken and passes in place. The
       exact simplex is carried as reasoning/exact_simplex and `tool simplex`, with its own study EXACT_SIMPLEX_STUDY.md
-      (8 of 8 marks, 21 tests).
-    date: 15 December 2026
+      (8 of 8 marks, 21 tests). The exact-input follow-up is taken: reasoning/exact_input.py carries
+      the pure-integer LLL decimal recognizer and the non-refinable approximate-input floor as `tool
+      recognize` and `tool measurement`, 6 of 6 marks in EXACT_COMPARE_STUDY §9 and 18 tests (16 December
+      2026).'
+    date: 16 December 2026
   stage: tested
   studies:
   - EXACT_COMPARE_STUDY
@@ -8740,18 +8746,16 @@ items:
     date: 15 December 2026
     fingerprint: sha256:edbbf205d303f503054c4befb578fdbcc666c3397547de01b6e64e54378aebb1
   glm_use:
-    command: .venv/bin/python src/GLM.py -q "price the landmarks"
-    date: 11 December 2026
-    shows: 'the elf method on the answering path: the GLM''s landmark counts priced from the given
-      1, 2, 3 -- 24 in 3, 48 in 3, 240 in 4, 759 in 5 and 4096 in 4 exact instructions -- and the
-      two largest refused with the cause undecided_within_budget at the layer cap; the earlier elf-program
-      command ("run the elf programs") passed with 1,000 of 1,000 programs at 196,967 instructions'
+    command: .venv/bin/python src/GLM.py -q "recognize 2.414213562373095 within 1/1000000000000"
+    date: 16 December 2026
+    shows: 'the exact-input tools answer through the GLM: tool recognize lifts 2.414213562373095 within
+      1/1000000000000 to 1 + sqrt(2), and tool measurement compares a non-refinable approximate-input
+      floor with a written real (6 of 6 marks, 18 tests, EXACT_COMPARE_STUDY §9)'
     status: pass
-    output: 'ANSWER  the GLM''s landmark counts priced by the elf method from the given 1, 2, 3: 24
-      in 3 (1+3=4; 2*3=6; 4*6=24); 48 in 3 (1+3=4; 3*4=12; 4*12=48); 240 in 4 (1+3=4; 4*4=16; 16-1=15;
-      15*16=240); 759 in 5 (1+3=4; 4*4=16; 16*16=256; 256-3=253; 3*253=759); 4096 in 4 (1+3=4; 2*4=8;
-      8*8=64; 64*64=4096); 196560 refused (undecided_within_budget); 196883 refused (undecided_within_budget).
-      5 of 5 declared marks hold.'
+    output: 'ANSWER  recognize: 2.414213562373095 within 1/1000000000000 is 1 + sqrt(2) (a small quadratic
+      surd with radicand 2); the pure-integer LLL lattice found a unique match within 1/1000000000000,
+      and the tolerance is the declared input, not a measured error. [read as `tool recognize 2.414213562373095
+      within 1/1000000000000`]'
   parts:
   - part: the order question answered exactly, or refused by name
     status: absorbed
@@ -8812,15 +8816,24 @@ items:
     line 24 `2584.0`). That split is what those scripts are for: the column-3 scripts derive the claim
     exactly, and the study scripts materialise an f32/f64 value to show it failing. The audit is aimed
     at the former, so a clean audit of the study scripts was never available.'
-  last_action: '15 December 2026: tests run again: 15 of 15 passed; the elf second file is re-measured
-    at 180,961 after the supplied submission.csv changed in a0d5c059; the coupled packing step''s
-    exact final coordinates are answered as tool simplex packing <5|10>; the S8 review enforces the
-    §9 declared table, both executed phrase routes and the text answer, and names the 181/256 rational
-    proxy (8 of 8 marks, 21 tests)'
-  next_step: decide whether the Process-Based Exact Arithmetic LLL decimal recognizer and approximate-input
-    floor need a tool; the ten cross-domain witnesses as a report subject and the decision lattice
-    as the comparison under the query kinds that already ask whether one quantity is below another
-    still stand; elf and the square-packing pair stay with their own projects.
+  last_action: '16 December 2026: GLM gain: answers with a stated bound and a named refusal: an exact
+    rational enclosure whose bound shrinks to zero, the honest refusal where none exists, an exact
+    decision that says inconclusive rather than guess, exact canonical equality of written surds,
+    a small quadratic surd lifted from a decimal within a tolerance, a non-refinable approximate-input
+    floor compared with a written real, and an exact reading and costed derivation of the elf calculator
+    -- reached by `tool compare <a>, <b>` for order and surd equality through reasoning/exact_compare
+    and reasoning/exact_surd, `tool recognize <decimal> within <eps>` and `tool measurement <lo>,
+    <hi> against <real>` through reasoning/exact_input, `tool bound <real> to <k> bits` through reasoning/exact_bound,
+    `tool simplex <program>`, `tool simplex game <payoff>` and `tool simplex packing <5|10>` through
+    reasoning/exact_simplex, `tool elf` and `tool reach` through reasoning/elf_program and reasoning/reach_program;
+    the rounded answer and the bound are controls, not results'
+  next_step: 'the exact-input tools are taken (16 December 2026, Phase 311, EXACT_COMPARE_STUDY §9):
+    the supplied pure-integer LLL decimal recognizer is carried as reasoning/exact_input.py and `tool
+    recognize`, and the non-refinable approximate-input floor as `tool measurement`, 6 of 6 marks
+    and 18 tests; the ten cross-domain witnesses as a report subject and the decision lattice as the
+    comparison under the query kinds that already ask whether one quantity is below another still
+    stand; the 448 rotated rows whose cells are outside the item''s word vocabulary remain outside
+    that vocabulary; elf and the square-packing pair stay with their own projects.'
 - id: 40_questions
   path: ToDo/40_questions.txt
   kind: data

@@ -12,6 +12,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 16 December 2026 (Phase 311: `tool recognize` and `tool measurement` carry the supplied LLL decimal recognizer and non-refinable approximate-input floor of `hiding_in_floats` in `reasoning/exact_input.py`; 6 of 6 marks M1-M6 in `EXACT_COMPARE_STUDY.md` §9 and 18 tests).*
+
 *Last altered 16 December 2026 (Phase 310: the meaning and prose harvest is listed in the instrument table and the standing description — 1,583 records, 1,214 structured, 45 prose and 324 YAML, with 6 of 6 Phase 310 marks and the earlier language and school marks holding; the school forms hold 22 forms including the indefinite integral).*
 
 *Last altered 16 December 2026 (Phase 309: the meaning and prose harvest is listed in the instrument table and the standing description — 1,581 records, 1,213 structured, 45 prose and 323 YAML, with 6 of 6 Phase 309 marks and the earlier language and school marks holding).*

@@ -1,5 +1,40 @@
 # Whiteboard — the round in progress
 
+## No round in flight — the decimal recognizer and measurement floor (16 December 2026, Phase 311)
+
+**The line.** Take the follow-up from `EXACT_COMPARE_STUDY.md` §8's
+`Process-Based Exact Arithmetic` folder: the supplied pure-integer LLL decimal
+recognizer and the non-refinable approximate-input floor, carried only if they
+add a real capability and pass declared tests, while the language harvest stays
+at 1,583 records.
+
+**Declared before code.** `EXACT_COMPARE_STUDY.md` §9 declared marks M1-M6,
+seven positive decimal controls, four undetermined controls, seven malformed
+refusals and five floor controls before `reasoning/exact_input.py` was written.
+
+**What was built.** `reasoning/exact_input.py` carries the supplied pure-integer
+3D LLL recognizer `recognize_quad_surd` and `compare_measurement` for a bounded
+floor `[lo, hi]` against a written real, with no float on the path.
+`tool recognize` and `tool measurement` are wired into `runtime/toolbox.py` with
+three English routes; the toolbox expected set also names the earlier
+`rotated_frame` omission.
+
+**Seen.** All 6 of 6 marks hold: 7 positive controls lift to `1 + sqrt(2)`,
+`1 + sqrt(5)`, `sqrt(2)`, `sqrt(3)`, `sqrt(5)`, `2 - sqrt(2)` and `2*sqrt(3)`
+inside their exact tolerance intervals; 4 undetermined controls refuse with no
+candidate; 7 malformed cases are refused by name; the floor overlap stays
+undecided and non-refinable at budgets 16 and 96 with width `1/100` and its
+provenance, separated floors answer `below`/`above` with exact certificates, a
+point floor equals its target, and an endpoint overlaps; both tools and all
+three routes answer. `test_exact_input.py` adds 18 tests and the study holds 45.
+
+**Not run.** No held check ran and no Lean verification is claimed.
+
+**Next.** The recognizer covers one quadratic surd with the supplied candidate
+radicands and lattice floor; the study's remaining open lines are the ten
+cross-domain witnesses as a report subject and the `pirg_lattice` decision
+lattice as a comparison.
+
 ## No round in flight — indefinite integrals in the school forms (16 December 2026, Phase 310)
 
 **The line.** Close a school-form gap found by random questions: an integral of a

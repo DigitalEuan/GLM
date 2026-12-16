@@ -21,6 +21,12 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 16 December 2026 (Phase 311: `tool recognize`, the supplied
+ pure-integer LLL recognizer that lifts a decimal within a tolerance to a
+ small quadratic surd or returns undetermined, and `tool measurement`, the
+ non-refinable approximate-input floor compared with a written real, both
+ from `reasoning/exact_input.py`, with their English routes; marks M1-M6 in
+ `studies/EXACT_COMPARE_STUDY.md` §9).
 Last altered 16 December 2026 (the rotated-rows frame follow-up: `tool rotated
  frame` and `tool rotated frame row <n>` reach `reasoning/rotated_frame.py`,
  with the English phrase routes; the exact float-free frame is measured in
@@ -616,6 +622,142 @@ def _compare(arg: str) -> ToolResult:
         f"{answer['rounded']}.",
         {"left": left, "right": right, "order": answer["order"],
          "decided_at": answer["decided_at"], "rounded": answer["rounded"]})
+
+
+def _input_census_result(report: dict) -> ToolResult:
+    """The six-mark summary returned by either exact-input tool with no argument."""
+    marks = "; ".join(
+        f"{m['mark']} {'holds' if m['holds'] else 'FAILS'}"
+        for m in report["marks"])
+    return ToolResult(
+        bool(report["holds"]),
+        f"exact input: {report['held']} of {report['of']} marks hold ({marks}); "
+        "`tool recognize <decimal> within <eps>` lifts a decimal to a small "
+        "quadratic surd or answers undetermined; `tool measurement <lo>, <hi> "
+        "against <real>` compares a non-refinable measurement floor with a "
+        "written real.",
+        {"held": report["held"], "of": report["of"],
+         "marks": [(m["mark"], m["holds"]) for m in report["marks"]]})
+
+
+def _recognize(arg: str) -> ToolResult:
+    """A decimal lifted to a small quadratic surd by pure-integer LLL, or refused.
+
+    ``tool recognize 2.414213562373095 within 1/1000000000000`` returns
+    ``1 + sqrt(2)`` when a unique candidate ``a + b*sqrt(s)`` lies inside
+    ``[q - eps, q + eps]``; no unique candidate answers ``undetermined`` with
+    the tolerance named.  An unread notation, a non-positive tolerance or one
+    below the declared lattice floor is refused by name.
+    """
+    import re as _re
+    from ..reasoning import exact_input as ei
+    text = arg.strip()
+    if not text:
+        return _input_census_result(ei.input_report())
+    match = _re.fullmatch(r"(.+?)\s+within\s+(.+)", text, _re.IGNORECASE)
+    if not match:
+        return ToolResult(
+            False, "refused: give a rational approximation and a tolerance, as "
+            "'tool recognize 2.414213562373095 within 1/1000000000000'")
+    q_text, eps_text = match.group(1).strip(), match.group(2).strip()
+    try:
+        answer = ei.recognize_quad_surd(q_text, eps_text)
+    except ValueError as error:
+        return ToolResult(False, f"refused: {error}")
+    if answer["verdict"] == "recognized":
+        return ToolResult(
+            True,
+            f"recognize: {q_text} within {eps_text} is {answer['candidate']} "
+            f"(a small quadratic surd with radicand {answer['radicand']}); "
+            f"the pure-integer LLL lattice found a unique match within "
+            f"{answer['eps']}, and the tolerance is the declared input, not a "
+            f"measured error.",
+            {"verdict": answer["verdict"], "candidate": answer["candidate"],
+             "radicand": answer["radicand"], "a": answer["a"],
+             "b": answer["b"], "eps": answer["eps"]})
+    return ToolResult(
+        True,
+        f"undetermined: no unique small quadratic surd is within {eps_text} "
+        f"of {q_text} -- {answer['reason']}; the recognizer refuses rather "
+        f"than guessing.",
+        {"verdict": answer["verdict"], "candidate": None,
+         "eps": answer["eps"], "reason": answer["reason"]})
+
+
+def _measurement(arg: str) -> ToolResult:
+    """A bounded measurement compared with a written real, or refused by name.
+
+    ``tool measurement 1.41, 1.42 against sqrt(2)`` keeps the floor ``[1.41,
+    1.42]`` fixed: a disjoint floor answers ``below`` or ``above`` with its
+    exact certificate, a floor that contains the target answers ``undecided``
+    with reason ``approximate_floor_overlaps_target``, a point floor equal to
+    the target answers ``equal``, and malformed or reversed bounds are refused.
+    """
+    import re as _re
+    from ..reasoning import exact_input as ei
+    text = arg.strip()
+    if not text:
+        return _input_census_result(ei.input_report())
+    match = _re.fullmatch(r"(.+?)\s*,\s*(.+?)\s+against\s+(.+)", text,
+                          _re.IGNORECASE)
+    if not match:
+        return ToolResult(
+            False, "refused: give two rational bounds and a written real, as "
+            "'tool measurement 1.41, 1.42 against sqrt(2)'")
+    lo_text, hi_text, target = (part.strip() for part in match.groups())
+    try:
+        answer = ei.compare_measurement(
+            lo_text, hi_text, target, provenance="written interval")
+    except ValueError as error:
+        return ToolResult(False, f"refused: {error}")
+    relation = answer["relation"]
+    reason = answer["reason"]
+    figures = {
+        "relation": relation, "lo": answer["lo"], "hi": answer["hi"],
+        "width": answer["width"], "provenance": answer["provenance"],
+        "target": answer["target"], "reason": reason,
+    }
+    if relation == "equal":
+        return ToolResult(
+            True,
+            f"measurement floor: the point interval [{lo_text}, {hi_text}] "
+            f"equals {target} exactly; the floor width is 0.",
+            figures)
+    certificate = answer.get("certificate") or {}
+    if relation == "below":
+        return ToolResult(
+            True,
+            f"measurement floor: [{lo_text}, {hi_text}] is below {target}: "
+            f"{target} is above {hi_text}, decided at {answer['decided_at']} "
+            f"bits with {target} at {certificate.get('left_at')} and "
+            f"{hi_text} at {certificate.get('right_at')}, a slack of "
+            f"{certificate.get('slack')}; the floor width is {answer['width']} "
+            f"({answer['provenance']}) and cannot be refined.",
+            {**figures, "decided_at": answer["decided_at"]})
+    if relation == "above":
+        return ToolResult(
+            True,
+            f"measurement floor: [{lo_text}, {hi_text}] is above {target}: "
+            f"{target} is below {lo_text}, decided at {answer['decided_at']} "
+            f"bits with {target} at {certificate.get('left_at')} and "
+            f"{lo_text} at {certificate.get('right_at')}, a slack of "
+            f"{certificate.get('slack')}; the floor width is {answer['width']} "
+            f"({answer['provenance']}) and cannot be refined.",
+            {**figures, "decided_at": answer["decided_at"]})
+    if reason == "approximate_floor_overlaps_target":
+        return ToolResult(
+            True,
+            f"undecided: the measurement floor [{lo_text}, {hi_text}] overlaps "
+            f"{target} -- {reason}; the floor has width {answer['width']} "
+            f"({answer['provenance']}) and cannot be refined, so no order is "
+            f"claimed.",
+            figures)
+    return ToolResult(
+        True,
+        f"undecided: the measurement floor [{lo_text}, {hi_text}] could not "
+        f"be separated from {target} within {answer['budget']} bits -- "
+        f"{reason}; no order is claimed.",
+        figures)
 
 
 def _packing_squares(row) -> str:
@@ -3425,6 +3567,24 @@ TOOLS: Tuple[Tool, ...] = (
          "rounded answer beside it as the control", "derive", (),
          "studies/EXACT_COMPARE_STUDY.md", _compare,
          takes="two written reals, as '1/3 + 2^-60, 1/3'"),
+    Tool("recognize", "reasoning.exact_input", "a decimal within a tolerance "
+         "lifted to the small quadratic surd it names by pure-integer LLL: a "
+         "unique candidate a + b*sqrt(s) inside [q - eps, q + eps], or an "
+         "honest undetermined verdict naming the tolerance; unread notations, "
+         "non-positive tolerances and tolerances below the declared lattice "
+         "floor are refused by name", "derive", (),
+         "studies/EXACT_COMPARE_STUDY.md", _recognize,
+         takes="a rational approximation and a tolerance, as "
+               "'2.414213562373095 within 1/1000000000000', or nothing for "
+               "the six marks"),
+    Tool("measurement", "reasoning.exact_input", "a bounded approximate input "
+         "compared with a written real: a separated floor answered below or "
+         "above with its exact certificate, a point floor answered equal, or "
+         "an undecided floor-overlap verdict naming the non-refinable floor; "
+         "reversed or malformed bounds are refused by name", "derive", (),
+         "studies/EXACT_COMPARE_STUDY.md", _measurement,
+         takes="two rational bounds and a written real, as "
+               "'1.41, 1.42 against sqrt(2)', or nothing for the six marks"),
     Tool("simplex", "reasoning.exact_simplex", "an exact rational linear "
          "program, zero-sum game or coupled packing step: maximize a written "
          "linear objective over non-negative variables in Fraction arithmetic, "
@@ -3756,6 +3916,16 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
      r"(?:,? with its bound)?", "tool bound {1} to {2} bits"),
     (r"(?:what is |give me )?(.+?) to (\d+) bits?(?:,? with its bound)?",
      "tool bound {1} to {2} bits"),
+    # 16 December 2026 (Phase 311): the decimal recognizer and the
+    # approximate-input measurement floor.
+    (r"(?:recogni[sz]e|what (?:small )?quadratic surd is) (.+?) within (.+)",
+     "tool recognize {1} within {2}"),
+    (r"is (?:the )?(?:measurement|interval|floor) (?:from )?(.+?) to (.+?) "
+     r"(?:below|less than|above|greater than) (.+)",
+     "tool measurement {1}, {2} against {3}"),
+    (r"compare (?:the )?(?:measurement|interval|floor) (?:from )?(.+?) to "
+     r"(.+?) (?:with|against|to) (.+)",
+     "tool measurement {1}, {2} against {3}"),
     (r"is (.+?) (?:below|less than|smaller than|under) (.+)",
      "tool compare {1}, {2}"),
     (r"compare (.+?) (?:with|and|to) (.+)", "tool compare {1}, {2}"),

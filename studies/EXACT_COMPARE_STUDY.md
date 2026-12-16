@@ -4,22 +4,24 @@
 
 **Question.** The intake item `hiding_in_floats` carries seven supplied packages on what floating point hides. Its written gain is "answers with a stated bound and a named refusal": an exact comparison whose certificate is the precision it took, and an honest refusal where no answer is reached. Nothing of it was in the package. What does it give the machine, and can the machine be asked?
 
-**Verdict.** It gives an order question answered exactly: which of two written reals is below the other, the precision at which they separated with both rationals as the certificate, and a refusal by name when the declared budget runs out first. That is now `tool compare`, and it holds all five declared marks: four witness pairs where a binary64 answers equal and the truth is not equal, 100 random rational pairs agreeing with Fraction, the refusal at a small budget and the decision at a larger one, the router and the refusal of a notation it does not read, and no float on the path.
+**Verdict.** It gives an order question answered exactly: which of two written reals is below the other, the precision at which they separated with both rationals as the certificate, and a refusal by name when the declared budget runs out first. That is now `tool compare`, and it holds all five declared marks: four witness pairs where a binary64 answers equal and the truth is not equal, 100 random rational pairs agreeing with Fraction, the refusal at a small budget and the decision at a larger one, the router and the refusal of a notation it does not read, and no float on the path. Its follow-up from the supplied `Process-Based Exact Arithmetic` folder is carried too: `tool recognize` lifts a decimal to a small quadratic surd by pure-integer LLL, and `tool measurement` compares a non-refinable approximate-input floor with a written real; both hold all six marks M1-M6 of §9.
 
-**Deciding figure.** 4 of 4 witnesses answered with the rounded answer differing, 100 of 100 random pairs agreeing with Fraction, 1 refusal at a small budget and 1 decision at a larger one, 5 of 5 marks, 14 tests of `test_exact_compare.py` and 13 of `test_exact_surd.py` (27 tests).
+**Deciding figure.** 4 of 4 witnesses answered with the rounded answer differing, 100 of 100 random pairs agreeing with Fraction, 1 refusal at a small budget and 1 decision at a larger one, 5 of 5 D marks and 6 of 6 M marks, 14 tests of `test_exact_compare.py`, 13 of `test_exact_surd.py` and 18 of `test_exact_input.py` (45 tests).
 
-**Recomputed by.** `glm_universal.reasoning.exact_compare.compare_report`
+**Recomputed by.** `glm_universal.reasoning.exact_compare.compare_report` and `glm_universal.reasoning.exact_input.input_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
-**Code:** [`exact_compare.py`](../src/glm_universal/reasoning/exact_compare.py), reached as `tool compare`
+**Code:** [`exact_compare.py`](../src/glm_universal/reasoning/exact_compare.py), reached as `tool compare`; [`exact_input.py`](../src/glm_universal/reasoning/exact_input.py), reached as `tool recognize` and `tool measurement`
 **Supplied item:** `source_material/ToDo/hiding_in_floats` (byte as supplied)
 **Created 10 December 2026.**
-**Last altered 15 December 2026** (Phase 297 measured the
-`Process-Based Exact Arithmetic` folder in §8 and carried its canonical
-multi-radical equality as `reasoning/exact_surd.py`, reached by `tool compare`;
-Phase 221 replaced the `random` null model with `integrity.stream_words`;
-Phase 222 re-took the reading in §4, which is no longer timed).
+**Last altered 16 December 2026** (Phase 311 measured §9's LLL decimal
+recognizer and approximate-input floor: 6 of 6 marks, 18 tests, `tool
+recognize` and `tool measurement`; Phase 297 measured the `Process-Based
+Exact Arithmetic` folder in §8 and carried its canonical multi-radical
+equality as `reasoning/exact_surd.py`, reached by `tool compare`; Phase 221
+replaced the `random` null model with `integrity.stream_words`; Phase 222
+re-took the reading in §4, which is no longer timed).
 
 ---
 
@@ -156,10 +158,12 @@ rational pair.
 * **Does not give:** a bound that shrinks to zero as a question of its own. The
   bound is already in the package -- `exact_real` returns a rational within
   `2**-k` for `pi`, `e`, `phi`, `sqrt` and any root, and `EXACT_ARITHMETIC_STUDY`
-  measured it -- but no tool answers "pi to k bits, with its bound" yet. The
+  measured it -- but no tool answers "pi to k bits, with its bound" yet
+  (though `tool bound` does answer it, as `EXACT_BOUND_STUDY` records). The
   item's `Process-Based Exact Arithmetic` folder is measured in §8: its exact
-  canonical equality is carried by `exact_surd`, while its LLL recognizer of a
-  quadratic surd from a decimal and its approximate-input floor stay open.
+  canonical equality is carried by `exact_surd`, and its LLL recognizer of a
+  quadratic surd from a decimal and its approximate-input floor are carried
+  as `tool recognize` and `tool measurement` in §9, 6 of 6 marks.
 * **Does not give:** the item's ten cross-domain witnesses as a report subject,
   and the decision lattice of `pirg_lattice` as a comparison under the query
   kinds that already ask whether one quantity is below another. Those stay
@@ -206,11 +210,13 @@ The five checks of this section, declared and measured 15 December 2026:
 | 4 | after `exact_surd`, those controls and `sqrt(9/4)` against `3/2`, the quadratic and multi-radical inverse controls, the Ramanujan denesting and `(sqrt(3) - 1)^2` against `4 - 2*sqrt(3)` all answer `equal` at 0 bits; `tool compare sqrt(8)*sqrt(8), 8` reports equal; `pi` against itself and the non-denestable `sqrt(2 + sqrt(2))` against itself stay `undecided`. | met |
 | 5 | `test_exact_surd.py` adds 11 tests, all passing, and `exact_surd.py` has no float literal or `float()` call. | met |
 
-All five checks hold, and the five D marks of §2 stand; the study now holds 27 tests. The folder's part that
-stays open is its pure-integer LLL recognizer `recognize_quad_surd` (a small
-quadratic surd recovered from a decimal within a tolerance), with its
-non-refinable approximate-input floor; no question reaches those yet, so they
-are a declared follow-up rather than a half-wired tool.
+All five checks hold, and the five D marks of §2 stand. The folder's remaining
+part is its pure-integer LLL recognizer `recognize_quad_surd` (a small
+quadratic surd recovered from a decimal within a tolerance) and its
+non-refinable approximate-input floor; §9 declares and measures both, carries
+them as `reasoning/exact_input.py` and exposes them as `tool recognize` and
+`tool measurement`. The study now holds 45 tests: 14 in `test_exact_compare.py`,
+13 in `test_exact_surd.py` and 18 in `test_exact_input.py`.
 
 ### The four `study4_*` packing scripts, measured
 
@@ -254,6 +260,46 @@ the bracket straddles zero, so it can report a wrong sign. The tree does not
 copy that: `exact_surd` decides equality exactly and `exact_real` refuses by
 name when its budget cannot separate two values.
 
+## 9. The folder's follow-up: the decimal recognizer and the measurement floor
+
+Declared 16 December 2026 (Phase 311), before the module or the tool was
+written. The follow-up named at the end of §8 has two parts: the supplied
+pure-integer LLL recognizer `recognize_quad_surd` (a small quadratic surd
+recovered from a decimal within a declared tolerance) and the non-refinable
+approximate-input floor `ApproxInputProc` (a bounded measurement compared
+with an exact value, undecided while the floor overlaps the target). Both are
+carried in `reasoning/exact_input.py` and exposed as `tool recognize` and
+`tool measurement` only if the marks below hold.
+
+| mark | what it claims |
+|---|---|
+| **M1** | The LLL recognizer lifts the declared decimal controls: `2.414213562373095` within `1/1000000000000` to `1 + sqrt(2)`, `3.23606797749979` within `1/1000000000000` to `1 + sqrt(5)`, `1.414213562373095` to `sqrt(2)`, `1.7320508075688772` to `sqrt(3)`, `2.23606797749979` to `sqrt(5)`, `0.5857864376269049` to `2 - sqrt(2)` and `3.4641016151377544` to `2*sqrt(3)`, all at the same tolerance `1/1000000000000`. For each one the candidate is a quadratic surd with a non-zero radical coefficient and the exact interval `[q - eps, q + eps]` contains it. |
+| **M2** | The undetermined controls stay honest: `2.41` within `1/10`, `1.5` and `0.3333333333333333` within `1/1000000000000`, and the two-radical decimal `3.1462643699419726` within `1/1000000000000` each return `undetermined` with no candidate and a reason naming the tolerance. |
+| **M3** | Refusals are by name: a non-positive tolerance, a tolerance below the declared lattice floor `1/1000000000000000000000`, a non-rational approximation and a non-rational tolerance each raise `ExactInputError` naming the failing quantity; measurement bounds with `lo > hi` raise `ExactInputError`, and an unread target text raises `ValueError`. |
+| **M4** | The approximate-input floor answers its declared controls: `[1.41, 1.42]` against `sqrt(2)` is `undecided` with reason `approximate_floor_overlaps_target`, width `1/100` and its provenance kept, and stays the same verdict at budgets 16 and 96; `[1.40, 1.41]` is `below` `sqrt(2)` with a separation certificate; `[1.42, 1.43]` is `above`; a point floor `[3/2, 3/2]` against `3/2` is `equal`; and a target on a non-zero floor's endpoint is `undecided` and overlaps. |
+| **M5** | The tools and routes answer: `tool recognize 2.414213562373095 within 1/1000000000000` returns `1 + sqrt(2)`, `tool recognize 2.41 within 1/10` returns `undetermined`, and an unread notation is refused; `tool measurement 1.41, 1.42 against sqrt(2)` returns `undecided`, the `1.40, 1.41` and `1.42, 1.43` floors return `below` and `above`, and malformed bounds or a reversed interval are refused; the three declared English routes reach the tools. |
+| **M6** | No float on the path: the module holds no float literal, no `float()` call and no integer division that makes a float. |
+
+The study fails as a whole if any mark fails. The LLL scale `10**18`,
+maximum denominator `1000` and candidate radicands `(2, 3, 5, 6, 7)` are the
+supplied item's declared values, kept as single constants; no timing is a
+mark.
+
+Measured 16 December 2026 by `exact_input.input_report()`; no mark names a
+duration:
+
+| mark | says | result |
+|---|---|---|
+| **M1** | seven declared positive decimal controls lift to their exact quadratic surds, each inside its tolerance interval | met: `1 + sqrt(2)`, `1 + sqrt(5)`, `sqrt(2)`, `sqrt(3)`, `sqrt(5)`, `2 - sqrt(2)` and `2*sqrt(3)`; every candidate matched and lay in `[q - eps, q + eps]` |
+| **M2** | four declared undetermined controls stay undetermined with no candidate | met: `2.41` at `1/10`, `1.5` and `1/3`'s decimal at `1/1000000000000`, and the two-radical decimal; each returned `undetermined` with `no_small_surd_within_<eps>` |
+| **M3** | seven malformed cases are refused by name | met: zero and negative tolerance, tolerance below the lattice floor, non-rational approximation and tolerance, reversed bounds, unread target; each message named the fault |
+| **M4** | the floor controls answer as declared | met: overlap undecided with reason `approximate_floor_overlaps_target`, width `1/100`, provenance kept and same verdict at budgets 16 and 96; below and above separated with certificates; point floor equal; endpoint overlapping |
+| **M5** | the tools and three English routes answer and refuse as declared | met: `tool recognize` answered `1 + sqrt(2)`, returned `undetermined` on `2.41`, and refused an unread notation; `tool measurement` answered overlap, below and above and refused malformed and reversed bounds; all three routes reached the tools |
+| **M6** | no float literal, `float()` call or certain float division on the path | met: no float sites and no certain float divisions in `reasoning/exact_input.py` |
+
+All six hold; `holds` is true. `tests/test_exact_input.py` adds 18 tests, all
+passing.
+
 ## The folders, one at a time
 
 
@@ -273,4 +319,4 @@ it at all. Neither is a reading, and the census counts both.
 | `sqloop/` | 117 files: 64 JSON, 36 Python, 5 C++ | named |
 | `square_packing/` | 4 files: 2 markdown, one Word, one HTML | no code |
 
-*Last altered 15 December 2026 (Phase 299: the exact simplex measured in §8 is carried as `reasoning/exact_simplex.py` and `tool simplex`, with its own study `EXACT_SIMPLEX_STUDY.md`; D23: the folder register -- every folder of the supplied item, with what it holds and its verdict; `Process-Based Exact Arithmetic/` and `model_sketch/` are taken in §8, the four `study4_*` packing scripts measured there).*
+*Last altered 16 December 2026 (Phase 311: §9's follow-up from §8 is measured and carried as `reasoning/exact_input.py`, `tool recognize` and `tool measurement`; marks M1-M6 all hold, 18 tests pass, and the study now holds 45 tests).*

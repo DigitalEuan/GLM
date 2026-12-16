@@ -11,6 +11,8 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
+*Last altered 16 December 2026 (Phase 311, `WORK.yaml` row `supplied-items`: the follow-up from `EXACT_COMPARE_STUDY.md` §8 is taken in §9. `reasoning/exact_input.py` carries the supplied pure-integer LLL recognizer for a decimal within a tolerance (seven positive controls, four undetermined controls, seven named refusals) and the non-refinable approximate-input floor comparison; `tool recognize` and `tool measurement` with three English routes answer. All 6 of 6 marks M1-M6 are met, `test_exact_input.py` adds 18 tests (45 in the study), the earlier D marks and the language harvest hold, and the round records are completed in `MASTER_PLAN.md`, `SYSTEM.md` and `WHITEBOARD.md`. No held check ran and no Lean verification is claimed).*
+
 *Last altered 16 December 2026 (Phase 310, `WORK.yaml` row `machine-reading`: a school-form gap found by random questions is closed in `INDEFINITE_INTEGRAL_STUDY.md` §1 and `reasoning/indefinite_integral_tasks.py` before code. One new school form, `indefinite-integral`, reads an indefinite integral of a polynomial in `x` with the optional word `indefinite`, uses the exact antiderivative already held by the definite-integral form, states the constant of integration `C`, and refuses a non-polynomial integrand by name; the form count moves from 21 to 22 and the definite integral and the forty supplied school questions are unchanged. The round declares eight routed questions, two refusal controls, four old controls and marks I1-I6. All 6 of 6 marks are met: 8 of 8 indefinite-integral questions answer with their exact values and form name, both refusal controls refuse `not a polynomial`, the 4 old controls keep their answers, the 40 supplied school cases stay 25 as supplied and 26 as read with 0 wrong and 12 of 12 marks, no float is on the path, and the language harvest holds 1,583 records (1,214 structured, 45 prose, 324 YAML including this round's manifest, 262 study manifests, 1 witness and 61 scalar paths), all 1,583 passing the live source check with the earlier language and school marks holding and their stored measurements re-taken. `test_indefinite_integrals.py` covers the round, and the round records are completed in `MASTER_PLAN.md`, `SYSTEM.md`, the paper and `WHITEBOARD.md`. No held check ran and no Lean verification is claimed).*
 
 *Last altered 16 December 2026 (Phase 309, `WORK.yaml` row `machine-reading`: a school-form gap found by random questions is closed in `SCHOOL_PHRASES_STUDY.md` §1 and `reasoning/school_phrase_tasks.py` before code. Four ordinary English power phrases — `squared`, `cubed`, `to the fourth power` and `to the power 2` — are read by the shared expression reader in `reasoning/school_forms.py` without adding a form or changing the count of 21; the round declares eight routed questions, two refusal controls, four old controls and marks E1-E6. All 6 of 6 marks are met: 8 of 8 spoken-power questions answer with their exact values and school-form names, both refusal controls keep refusing `not a polynomial`, the 4 old controls keep their answers, the 40 supplied school cases stay 25 as supplied and 26 as read with 0 wrong and 12 of 12 marks, no float is on the path, and the language harvest holds 1,581 records (1,213 structured, 45 prose, 323 YAML including this round's manifest, 261 study manifests, 1 witness and 61 scalar paths), all 1,581 passing the live source check with the earlier language marks holding and their stored measurements re-taken. `test_school_phrases.py` covers the round, and the round records are completed in `MASTER_PLAN.md`, `SYSTEM.md`, the paper and `WHITEBOARD.md`. No held check ran and no Lean verification is claimed).*
@@ -1177,9 +1179,10 @@ that need deeper investigation and fixing/testing.
     comparisons (five exact equal, one undetermined), and its canonical
     multi-radical equality is carried as `reasoning/exact_surd.py` so `tool
     compare` answers `sqrt(8)*sqrt(8)` equal to `8` at 0 bits while `pi`
-    against itself and non-denestable nested roots stay undecided. All five
-    section checks hold there; its LLL decimal recognizer and approximate-input
-    floor are the declared follow-up.
+    against itself and non-denestable nested roots stay undecided.     All five section checks hold there. The declared follow-up is taken in §9:
+    `reasoning/exact_input.py` carries the pure-integer LLL recognizer
+    (`tool recognize`) and the non-refinable approximate-input floor
+    (`tool measurement`), with 6 of 6 marks and 18 tests (45 in the study).
 
 14. **The repository, reorganised to the directive** (the owner's revaluation,
     13 December 2026). The directive is stated at the head of
@@ -1616,7 +1619,7 @@ nothing in the owner's answers above closed a different open item.
 | `dimensions_aristotle` | tested | Lean obligations L1-L5 written; owner build and the remaining marks |
 | `glm_vision_experiments_v14` | tested | the grid half at scale; the new `ARC_50` set gives a supplied ARC corpus to try |
 | `hidden_memory` | tested | `HiddenMemory.lean` for L1-L4 and the owner build |
-| `hiding_in_floats` | tested | decide whether the LLL decimal recognizer and approximate-input floor are worth a tool; four `study4_*` scripts measured |
+| `hiding_in_floats` | tested | LLL decimal recognizer and approximate-input floor carried as `tool recognize` and `tool measurement` (`EXACT_COMPARE_STUDY` §9, 6 of 6 marks, 18 tests); four `study4_*` scripts measured; ten cross-domain witnesses and the decision lattice remain open |
 | `pirg_lattice` | tested | its test passes in place; nothing wired and never run through the GLM — decide whether to wire the denominator cap |
 | `school_facts` | tested | confirm closure with `SCHOOL_FORTY_STUDY` and the record's next step |
 | `squares_in_squares` | tested | S3 and metadata settled; the rotated-rows frame follow-up is done (`ROTATED_FRAME_STUDY.md`, 5 of 5 module marks plus F6, 9 tests); stored side is bounding width (346 rows need translation); the 448 rows whose cells are outside the item's own word vocabulary are measured by the frame but remain outside that vocabulary |
