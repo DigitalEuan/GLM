@@ -22,6 +22,8 @@ missing meaning.  ``OLD_CONTROLS`` are answers already given before this
 round and must stay as they were.
 
 *Created 15 December 2026 (Phase 302; pre-registered before code).*
+
+*Last altered 16 December 2026 (Phase 303: the prose source minimum, 6, joins the harvest minima; the Phase 302 counts are otherwise unchanged).*
 """
 
 from __future__ import annotations
@@ -210,6 +212,7 @@ MARKS: Tuple[str, ...] = ("H1", "H2", "M1", "M2", "M3", "R1", "R2", "O1")
 
 #: Minimum harvested full-meaning records by source, declared before the run.
 HARVEST_MINIMUMS = {
+    "prose": 6,
     "physics": 726,
     "chemistry": 118,
     "molecules": 51,

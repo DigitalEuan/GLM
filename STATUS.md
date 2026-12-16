@@ -11,6 +11,8 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
+*Last altered 16 December 2026 (Phase 303, `WORK.yaml` row `machine-reading`: the prose-definition gap of Phase 302 is taken in `PROSE_DEFINITIONS_STUDY.md` §1 before code with one declared supplied canonical document, six terms, six questions, one refusal control, three old controls and the marks P1-P6. `reasoning/prose_definitions.py` reads the six definitions with their quoted sentence, sentence address, pattern and source; `reasoning/definition_harvest.py` adds them as kind `prose`, so the harvest holds 1,219 records (1,213 structured unchanged plus 6 prose), all 1,219 pass the live source check and the 11 derivations re-derive. All 6 of 6 marks are met: 6 of 6 prose questions answer with provenance, the unknown term refuses `no harvested definition`, the 3 old answers are kept, no float is on the prose path, and `NL_COMPOSITION_STUDY.md` still holds 8 of 8 marks with its stored measurement re-taken at 1,219 records from 13 sources; `test_prose_definitions.py` adds 17 tests. No held check ran and no Lean verification is claimed).*
+
 *Last altered 16 December 2026 (the rotated-rows-frame follow-up: the exact float-free frame for the 555 rotated rows is built in `reasoning/rotated_frame.py` and measured in `ROTATED_FRAME_STUDY.md` -- 555 rows, 295,465 squares, 176,654 rotated cells, 100,834,333 pairs decided with 0 overlaps and 0 ambiguous, 5 of 5 module marks plus F6, 9 tests; `tool rotated frame` and `tool rotated frame row 5` answer; 346 rows need translation into the stored box, width equals stored side for all 555, and the origin-anchored side-gap reading in `PACKING_METHOD_STUDY.md` §8 is corrected; the open row `rotated-rows-frame` is removed from `WORK.yaml` and §2.2; §2.5 item 6 and the `squares_in_squares` row are updated).*
 
 *Last altered 16 December 2026 (the owner's ToDo list: the dashboard census pin follows the widened 34-question probe -- 262 cases, 34 / 34 / 60 / 30 / 20 / 47 / 37, 7 of 7 marks; `numpy` is available for the cent compiler path and `test_physical_compiler.py` passes; `ARC_AGI` is triaged with the new `ARC_50` puzzle set; the square table's exact `submission.csv` score is authoritative, S3 checks its exact rational interval with the stale metadata noted separately, all five marks hold, and the owner-decision blocker is cleared; the 555 rotated rows are recorded as an optimized 2D square-in-square packing reference set with a follow-up exact float-free frame in `WORK.yaml` row `rotated-rows-frame`).*
@@ -976,7 +978,10 @@ that need deeper investigation and fixing/testing.
    on the declared ties, not a corpus of human dialogues. Phase 302 took the
    next wider step, natural-language composition over the harvested
    deterministic definitions with named refusals, in
-   [`NL_COMPOSITION_STUDY.md`](studies/NL_COMPOSITION_STUDY.md) §2 and §4.
+   [`NL_COMPOSITION_STUDY.md`](studies/NL_COMPOSITION_STUDY.md) §2 and §4;
+   Phase 303 added prose definitions from the supplied canonical squares
+   document in
+   [`PROSE_DEFINITIONS_STUDY.md`](studies/PROSE_DEFINITIONS_STUDY.md).
    [`DIALOGUE_REST_STUDY.md`](studies/DIALOGUE_REST_STUDY.md) §7,
    [`STACKED_DIALOGUE_STUDY.md`](studies/STACKED_DIALOGUE_STUDY.md) §7.3,
    [`RESUMED_DIALOGUE_STUDY.md`](studies/RESUMED_DIALOGUE_STUDY.md) §7.4,

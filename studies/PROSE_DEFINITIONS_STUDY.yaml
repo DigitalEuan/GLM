@@ -1,0 +1,98 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 16 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: 6 of 6 marks met; 6 prose definitions from one declared source, 1,219 total records (1,213
+  structured and 6 prose), 0 failed live source checks, 6 of 6 prose questions answered with provenance,
+  1 of 1 unknown-term refusal kept, 3 of 3 old answers kept, and 8 of 8 Phase 302 marks still hold.
+directives: []
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - reasoning/definition_harvest.py
+  - reasoning/prose_definition_tasks.py
+  - reasoning/prose_definitions.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: PROSE_DEFINITIONS_STUDY.md
+  test:
+  - test_prose_definitions.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: PROSE_DEFINITIONS_STUDY
+junctions: []
+last_altered: 16 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - P1
+  - P2
+  - P3
+  - P4
+  - P5
+  - P6
+  met:
+  - P1
+  - P2
+  - P3
+  - P4
+  - P5
+  - P6
+  missed: []
+perturbations: []
+phase: 303
+predecessors: []
+question: Can the definition harvest read prose definitions from a supplied canonical document, with the
+  quoted sentence, its address and a live source check, and compose them through the same natural-language
+  path without changing the structured meanings already held?
+recomputed_by: '`glm_universal.reasoning.prose_definitions.prose_definition_report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 0-what-this-document-is
+  heading: 0. What this document is
+- anchor: 1-what-is-pre-registered-before-code
+  heading: 1. What is pre-registered, before code
+- anchor: 2-the-marks
+  heading: 2. The marks
+- anchor: 3-the-prose-harvest
+  heading: 3. The prose harvest
+- anchor: 4-what-came-out
+  heading: 4. What came out
+- anchor: 5-what-is-not-claimed
+  heading: 5. What is not claimed
+- anchor: 6-how-another-prose-source-joins
+  heading: 6. How another prose source joins
+- anchor: 7-re-running-it
+  heading: 7. Re-running it
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: Prose definitions in the meaning harvest — six definitions read from the supplied canonical system
+  document
+verdict: Yes on the declared benchmark. One declared supplied document gives six prose definitions — `packing`,
+  `legality`, `state`, `side`, `rational spinor` and `deficit` — each with the quoted defining sentence,
+  the corpus address of its sentence, its pattern and a live source check from the file as supplied. The
+  six declared questions compose those definitions through the same path; the structured harvest stays
+  at 1,213 records and the 8 of 8 marks of Phase 302 still hold. The harvest now holds 1,219 records from
+  13 source groups.
+wobble_deps: []

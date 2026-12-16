@@ -5,6 +5,10 @@ already held by the repository, harvested with their full facets and sources.
 ``studies/NL_COMPOSITION_STUDY.md`` and measured by
 ``reasoning/nl_composition.py``).*
 
+*Last altered 16 December 2026 (Phase 303: prose definitions from the declared
+supplied document join the harvest as kind ``prose``, with the sentence address
+and a live source check; the structured 1,213 records are unchanged).*
+
 *Last altered 16 December 2026 (review: the live check now compares every
 field of a record, aliases are checked and formula/symbol aliases are
 harvested, and ``refresh_harvest`` rebuilds from the live sources when called).*
@@ -493,6 +497,21 @@ def _harvest_derivations(h: Harvest) -> None:
         h.add(record)
 
 
+def _harvest_prose(h: Harvest) -> None:
+    """Read the declared prose definitions with their sentence addresses."""
+    from . import prose_definitions as pd
+    for row in pd.extract_records():
+        record = Meaning(
+            term=normalise_term(row["term"]), kind="prose",
+            source=row["source"], says=row["says"],
+            facets=(("gloss", row["gloss"]),
+                    ("address", row["address"]),
+                    ("pattern", row["pattern"])),
+            complete=bool(row["gloss"] and row["address"] and row["says"]),
+            ref=row["address"])
+        h.add(record)
+
+
 def _harvest() -> Harvest:
     h = Harvest()
     _harvest_registers(h)
@@ -501,6 +520,7 @@ def _harvest() -> Harvest:
     _harvest_facts(h)
     _harvest_measure_words(h)
     _harvest_derivations(h)
+    _harvest_prose(h)
     counts: Dict[str, int] = {}
     for term, records in h.records.items():
         for record in records:
@@ -596,6 +616,17 @@ def verify_harvest(harvested: Optional[Harvest] = None) -> Dict[str, object]:
             if not any(k.startswith("reading:") for k, _v in record.facets):
                 failures.append(f"{record.term} ({record.kind}): "
                                 f"no contextual reading")
+        elif record.kind == "prose":
+            for key in ("gloss", "address", "pattern"):
+                if not record.facet(key):
+                    failures.append(f"{record.term} ({record.kind}): "
+                                    f"missing {key}")
+            if record.ref != record.facet("address"):
+                failures.append(f"{record.term} ({record.kind}): "
+                                f"address does not match its source")
+            if not record.source.startswith("prose:"):
+                failures.append(f"{record.term} ({record.kind}): "
+                                f"source is not a prose source")
     for alias, target in sorted(h.aliases.items()):
         if target and target not in h.records:
             failures.append(f"alias {alias}: target {target!r} is not held")
@@ -672,6 +703,10 @@ def _join_facets(records: Sequence[Meaning]) -> str:
             chunks.append(f"fact: {record.says}")
         elif record.kind == "measure":
             measured_words.append(record)
+        elif record.kind == "prose":
+            chunks.append(
+                f"prose definition ({record.facet('pattern')}): "
+                f"{record.facet('gloss')}")
         elif record.kind in ("element", "harmonic", "mathematics",
                              "derivation"):
             chunks.append(record.says)
