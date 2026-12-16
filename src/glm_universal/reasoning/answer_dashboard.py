@@ -51,6 +51,8 @@ No float is built on the path (D7).
 
 The tool is ``tool dashboard``: every set, or one named set.
 
+*Last altered 16 December 2026 (the census pin follows the widened 34-question
+probe of Phase 296: 262 cases, 34 / 34 / 60 / 30 / 20 / 47 / 37, so D4 holds).*
 *Last altered 11 December 2026 (a right value in the wrong form is counted
 apart from a false value: `FORM_MISSES`, the sixth verdict, and mark D7).*
 """
@@ -97,8 +99,10 @@ VERDICTS: Tuple[str, ...] = (
 #: The declared sizes, before any question is asked.  The stress set's entry
 #: was declared 48 and is 47: `SEMANTIC_PLAN_STUDY`'s 197 questions are
 #: 20 + 20 + 60 + 30 + 20 + 47, and the declaration was wrong about the data
-#: (the study's §4 records the correction).
-DECLARED_CASES: Tuple[int, ...] = (20, 20, 60, 30, 20, 47, 37)
+#: (the study's §4 records the correction).  The probe and its paraphrase set
+#: widened from 20 to 34 questions each on 15 December 2026 (Phase 296), so
+#: the census is 262 cases with 34 / 34 in the first two places.
+DECLARED_CASES: Tuple[int, ...] = (34, 34, 60, 30, 20, 47, 37)
 
 MARKS: Tuple[Tuple[str, str], ...] = (
     ("D1", "no confident wrong answer in any set but compositions: every "
@@ -107,8 +111,8 @@ MARKS: Tuple[Tuple[str, str], ...] = (
            "to the set's cases, on every set"),
     ("D3", "the one recorded wrong answer reappears: exactly one, key "
            "c-weight-iron, in compositions"),
-    ("D4", "the census is the declared one: seven sets, 234 cases, "
-           "20 / 20 / 60 / 30 / 20 / 47 / 37"),
+    ("D4", "the census is the declared one: seven sets, 262 cases, "
+           "34 / 34 / 60 / 30 / 20 / 47 / 37"),
     ("D5", "the rows keep the order the rule gives: no set with a confident "
            "wrong answer is printed below a set with none, and between sets "
            "with equal wrong counts the smaller coverage comes first"),

@@ -80,7 +80,7 @@
 
 schema: glm-intake-ledger/v1
 created: 31 October 2026
-last_altered: 15 December 2026
+last_altered: 16 December 2026
 items:
 - id: GLM_IMPROVEMENT_ROADMAP
   path: ToDo/GLM_IMPROVEMENT_ROADMAP.md
@@ -4336,35 +4336,45 @@ items:
     the import scripts for the public catalogues, the propagation closure and a 500,500-row submission
     whose working file scores 22.218057 by its own verifier.'
   glm_gain:
-    gives: 'an exact read of the supplied square table: every angle-0 row verified in Fraction arithmetic
-      (the container fit and every pairwise separation), the rotated rows refused by name, the score
-      stated as a rational interval with its bound, and each row''s order against the grid decided
-      by an integer comparison'
-    reaches: '`tool squares` for the census and `tool squares <n>` for one row, with the sentence
-      routes "score the square table" and "score the square table 26", through `reasoning/square_table.py`;
+    gives: 'an exact read of the supplied square table: every angle-0 row verified in Fraction arithmetic,
+      the rotated rows refused by name, the score stated as a rational interval with its bound, each
+      row''s order against the grid decided by an integer comparison, and an exact float-free frame
+      for all 555 rotated rows (rational cosine/sine/half-extent bounds, exact quadratic checks, containment
+      and all 100,834,333 pairs decided apart; 5 of 5 module marks plus the tool mark F6)'
+    reaches: '`tool squares` and `tool squares <n>`, and `tool rotated frame` and `tool rotated frame
+      <n>`, with the sentence routes "score the square table", "score the square table 26", "rotated
+      frame" and "rotated frame row 5", through `reasoning/square_table.py` and `reasoning/rotated_frame.py`;
       the item''s own float score is the control, not the result'
-    shows: '`studies/SQUARE_TABLE_STUDY.md` §4: S1, S2, S4 and S5 hold -- 1,000 rows and 500,500 submission
-      rows read, 445 angle-0 rows verified with 0 overlaps, 555 refused as rotated, 65,832,167 pairs
-      decided, 555 rows beating the grid -- and S3 fails: the score interval at 128 bits is [22.2084843954324771046923660249729295109090,
-      22.2084843954324771046923660249729295112626], and the table''s own meta records 22.217428576459144153009191977302028683060624983564,
-      which the interval does not contain'
+    shows: '`studies/SQUARE_TABLE_STUDY.md` §4: all five marks S1-S5 hold -- 1,000 rows and 500,500
+      submission rows read, 445 angle-0 rows verified with 0 overlaps, 555 refused as rotated, 65,832,167
+      pairs decided, 555 rows beating the grid, the exact score of the supplied rows at 128 bits in
+      [22.2084843954324771046923660249729295109090, 22.2084843954324771046923660249729295112626] (authoritative
+      22.2084843954324771046923660249729295109987 within 1.767e-37, nested at 256 bits), and the stale
+      metadata score_true 22.217428576459... noted separately; `studies/ROTATED_FRAME_STUDY.md` §4:
+      F1-F5 hold and F6 is tested -- 555 rotated rows, 295,465 squares, 176,654 rotated cells, 100,834,333
+      pairs decided (0 overlaps, 0 ambiguous), worst certified clearance lower bound 1.03380674903494631e-13,
+      346 translated rows, 9 tests'
   disposition:
     decision: helps
     basis: The owner's word of 11 December 2026 makes the item ready for testing and use, which reverses
       the 'elsewhere' decision of 10 December 2026 and is recorded here as the later decision. The
-      table reads exactly, four of the five declared marks hold, and the gain is on the answering
-      path. The fifth mark fails against the item's own metadata, and the failure is the item's, not
-      the reader's.
-    date: 11 December 2026
+      owner's decision of 16 December 2026 makes the exact score of submission.csv authoritative --
+      all five declared marks hold, S3 checks the exact rational interval of the supplied rows, and
+      the stale metadata score_true is noted separately. The gain is on the answering path.
+    date: 16 December 2026
   stage: tested
   studies:
   - SQUARE_TABLE_STUDY
   - PACKING_METHOD_STUDY
+  - ROTATED_FRAME_STUDY
   tests:
-  - 'tests/test_square_table.py (20 tests: the read, the exact fit and pairwise separation, the rotated
-    refusal, the beats-grid boundary, the score interval, and the five declared marks; 4 of 5 hold
-    and the S3 failure is pinned, so a later change must change the measurement)'
+  - 'tests/test_square_table.py (21 tests: the read, the exact fit and pairwise separation, the rotated
+    refusal, the beats-grid boundary, the score interval, and the five declared marks; all 5 hold,
+    S3 checks the exact rational interval and the stale metadata is noted separately)'
   - tests/test_placement.py
+  - 'tests/test_rotated_frame.py (9 tests: the exact frame of a rotated angle and its quadratic checks,
+    row 5, the overlap control, a translated row, the small-set report holding F1-F5, no float site,
+    and the tool and phrase routes)'
   test_results:
   - test: 'tests/test_square_table.py (20 tests: the read, the exact fit and pairwise separation,
       the rotated refusal, the beats-grid boundary, the score interval, and the five declared marks;
@@ -4404,6 +4414,68 @@ items:
     detail: 'passed (exit 0): every collected test passed (pytest); 21 passed'
     date: 11 December 2026
     fingerprint: sha256:290f46f98aca0142c0d22bb29073ebd389d2ebb0f6b78a872ef1d392d6f05aee
+  - test: 'tests/test_square_table.py (20 tests: the read, the exact fit and pairwise separation,
+      the rotated refusal, the beats-grid boundary, the score interval, and the five declared marks;
+      all 5 hold, S3 checks the exact rational interval and the stale metadata is noted separately)'
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 21 passed'
+    date: 16 December 2026
+    fingerprint: sha256:f30d52a14faaf9c934beef5d171c90a868def099d225b8ac132d634822f1840c
+  - test: tests/test_placement.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 21 passed'
+    date: 16 December 2026
+    fingerprint: sha256:f30d52a14faaf9c934beef5d171c90a868def099d225b8ac132d634822f1840c
+  - test: 'tests/test_square_table.py (21 tests: the read, the exact fit and pairwise separation,
+      the rotated refusal, the beats-grid boundary, the score interval, and the five declared marks;
+      all 5 hold, S3 checks the exact rational interval and the stale metadata is noted separately)'
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 21 passed'
+    date: 16 December 2026
+    fingerprint: sha256:f30d52a14faaf9c934beef5d171c90a868def099d225b8ac132d634822f1840c
+  - test: tests/test_placement.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 21 passed'
+    date: 16 December 2026
+    fingerprint: sha256:f30d52a14faaf9c934beef5d171c90a868def099d225b8ac132d634822f1840c
+  - test: 'tests/test_square_table.py (21 tests: the read, the exact fit and pairwise separation,
+      the rotated refusal, the beats-grid boundary, the score interval, and the five declared marks;
+      all 5 hold, S3 checks the exact rational interval and the stale metadata is noted separately)'
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 21 passed'
+    date: 16 December 2026
+    fingerprint: sha256:de92c9920c020b2d959ea07f21b59f5563ad824ec42ed2a566bcc3a74a2f9dad
+  - test: tests/test_placement.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 21 passed'
+    date: 16 December 2026
+    fingerprint: sha256:de92c9920c020b2d959ea07f21b59f5563ad824ec42ed2a566bcc3a74a2f9dad
+  - test: 'tests/test_rotated_frame.py (9 tests: the exact frame of a rotated angle and its quadratic
+      checks, row 5, the overlap control, a translated row, the small-set report holding F1-F5, no
+      float site, and the tool and phrase routes)'
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 9 passed'
+    date: 16 December 2026
+    fingerprint: sha256:de92c9920c020b2d959ea07f21b59f5563ad824ec42ed2a566bcc3a74a2f9dad
+  - test: 'tests/test_square_table.py (21 tests: the read, the exact fit and pairwise separation,
+      the rotated refusal, the beats-grid boundary, the score interval, and the five declared marks;
+      all 5 hold, S3 checks the exact rational interval and the stale metadata is noted separately)'
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 21 passed'
+    date: 16 December 2026
+    fingerprint: sha256:9a765ea5e31a370d2df5d728bc6d522780ee35feddfad119f0f4627c37400ecf
+  - test: tests/test_placement.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 21 passed'
+    date: 16 December 2026
+    fingerprint: sha256:9a765ea5e31a370d2df5d728bc6d522780ee35feddfad119f0f4627c37400ecf
+  - test: 'tests/test_rotated_frame.py (9 tests: the exact frame of a rotated angle and its quadratic
+      checks, row 5, the overlap control, a translated row, the small-set report holding F1-F5, no
+      float site, and the tool and phrase routes)'
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 9 passed'
+    date: 16 December 2026
+    fingerprint: sha256:9a765ea5e31a370d2df5d728bc6d522780ee35feddfad119f0f4627c37400ecf
   glm_use:
     command: .venv/bin/python src/GLM.py -q "the packing method"
     date: 11 December 2026
@@ -4419,17 +4491,22 @@ items:
     output: 'ANSWER  the packing method: 555 of the 1000 supplied rows beat the grid and every one
       carries a tilted square; the 445 that tie carry none. The ties'' excess over the grid is 0.000000053231178
       of score, the tilts'' gain is 6.729185574. 5 of 5 declared marks hold.'
-  last_action: '11 December 2026: tests run again: 2 of 2 passed'
-  next_step: 'the item''s own three readings of its score do not agree and the difference is named,
-    not settled: the supplied table scores 22.208484395432477... exactly, table.meta.json records
-    22.217428576459..., and the documents'' canonical figure is 22.208484418 (which is 2.2567522895e-8
-    above the table). Settling which reading is the item''s own is its owner''s. The method is taken
-    (`PACKING_METHOD_STUDY`, `tool place`), and the bracket track decides all 555 rotated rows at
-    40 bits: 555 `ok`, 0 overlaps, 0 undecided, over 100,834,333 pairs. Open: the stored side is not
-    one convention -- row 5 stores the pose''s own extent to 3.7e-10, row 994 stores twice the extent,
-    and rows 700, 993 and 912 store a side below their pose (by 0.0105, 0.0046, 0.0024) -- so which
-    side is a row''s own is the owner''s question; and the 448 rows whose cells are outside the item''s
-    own word vocabulary are unmeasured'
+  last_action: '16 December 2026: tests run again: 3 of 3 passed'
+  next_step: 'the owner''s decision of 16 December 2026 settles the score reading: submission.csv''s
+    exact score 22.2084843954324771046923660249729295109987 within 1.767e-37 is authoritative, S3
+    checks that exact rational interval of the supplied rows and all five marks hold, and the stale
+    table.meta.json score_true of 22.217428576459... is noted separately (it had not been updated
+    when the table was regenerated). The method is taken (`PACKING_METHOD_STUDY`, `tool place`), the
+    bracket track decides all 555 rotated rows at 40 bits (555 `ok`, 0 overlaps, 0 undecided, over
+    100,834,333 pairs), and the follow-up exact float-free frame is built and measured in `ROTATED_FRAME_STUDY.md`:
+    555 rows, 295,465 squares, 176,654 rotated cells, 100,834,333 pairs decided with 0 overlaps and
+    0 ambiguous, 5 of 5 module marks plus F6, 9 tests, `tool rotated frame` and `tool rotated frame
+    <n>`. The 555 rotated rows are an optimized 2D square-in-square packing reference set for the
+    GLM to study and generalize spatial packing strategies. The stored side is bounding width/height
+    (every row equals its stored side within bracket); 346 rows need a free translation into [0,L]^2
+    (209 sit inside within 1e-9), and the earlier origin-anchored side-gap reading is corrected. Open:
+    the 448 rows whose cells are outside the item''s own word vocabulary remain outside that vocabulary,
+    though their exact frames are measured there'
   readings:
   - 'scripts/packlib.py (the item''s own self-tests: self-tests passed)'
   - 'scripts/score_submission.py (independent score of submission.csv: 22.218057, no overlap failures)'
@@ -8735,7 +8812,11 @@ items:
     line 24 `2584.0`). That split is what those scripts are for: the column-3 scripts derive the claim
     exactly, and the study scripts materialise an f32/f64 value to show it failing. The audit is aimed
     at the former, so a clean audit of the study scripts was never available.'
-  last_action: '15 December 2026: tests run again: 15 of 15 passed; the elf second file is re-measured at 180,961 after the supplied submission.csv changed in a0d5c059; the coupled packing step''s exact final coordinates are answered as tool simplex packing <5|10>; the S8 review enforces the §9 declared table, both executed phrase routes and the text answer, and names the 181/256 rational proxy (8 of 8 marks, 21 tests)'
+  last_action: '15 December 2026: tests run again: 15 of 15 passed; the elf second file is re-measured
+    at 180,961 after the supplied submission.csv changed in a0d5c059; the coupled packing step''s
+    exact final coordinates are answered as tool simplex packing <5|10>; the S8 review enforces the
+    §9 declared table, both executed phrase routes and the text answer, and names the 181/256 rational
+    proxy (8 of 8 marks, 21 tests)'
   next_step: decide whether the Process-Based Exact Arithmetic LLL decimal recognizer and approximate-input
     floor need a tool; the ten cross-domain witnesses as a report subject and the decision lattice
     as the comparison under the query kinds that already ask whether one quantity is below another
@@ -8925,20 +9006,31 @@ items:
 - id: ARC_AGI
   path: ToDo/ARC_AGI
   kind: code
-  offers: 'the ARC-AGI programme of the spatial arithmetic study: 361 files of MOG encodings, tables
-    and benchmark data, moved out of spatial_arithmetic_study by the owner''s instruction on 13 December
-    2026 because it is a separate programme'
+  offers: 'the ARC-AGI programme split out of spatial_arithmetic_study on 13 December 2026: 271 files
+    in two folders -- 04 (218 files: the data-object encoding system, MOG/Golay element and molecule
+    encodings, training scripts, benchmark data and two Lean encoding attempts) and ARC_50 (53 files
+    added by the owner on 16 December 2026: 50 ARC tasks with train/test pairs, a task loader and
+    a 161-node, 140-edge colour-relation graph state)'
   glm_gain:
-    gives: 'an ARC-AGI programme of its own, split out of spatial_arithmetic_study: 224 files of MOG
-      encodings, tables and benchmark data'
-    reaches: 'nothing yet: not read through the GLM, and no study of its own'
-    shows: not measured; the owner moved it out on 13 December 2026 because it is a separate programme
-  stage: received
-  last_action: '13 December 2026: GLM gain: an ARC-AGI programme of its own, split out of spatial_arithmetic_study:
-    224 files of MOG encodings, tables and benchmark data -- reached by nothing yet: not read through
-    the GLM, and no study of its own'
-  next_step: 'triage: write kind, offers (what it claims or offers) and the next step, then `advance
-    ARC_AGI triaged`'
+    gives: 'a supplied ARC-AGI programme for spatial and rule study: the 04 data-object encoding system
+      (MOG/Golay encodings of elements, molecules and bonds with benchmark data) and the ARC_50 set
+      of 50 ARC tasks with train/test pairs, a loader and a colour-relation graph'
+    reaches: 'nothing yet: not read through the GLM and no study of its own; when read, the existing
+      ARC surfaces (`tool arc`, `tool induce`) and the spatial packing tools (`tool place`, `tool
+      squares`) are the reach points'
+    shows: not measured yet; the triage reads 271 files in 2 folders and records 50 tasks in ARC_50,
+      with the item advanced to triaged on 16 December 2026
+  disposition:
+    decision: helps
+    basis: the owner added the 50-task ARC_50 set on 16 December 2026 for the programme, and the two
+      folders supply an ARC corpus and a Golay/MOG data-object encoding system that the existing ARC
+      and spatial tools can study and measure; read folder by folder before any study is drafted
+    date: 16 December 2026
+  stage: triaged
+  last_action: '16 December 2026: advanced to triaged'
+  next_step: read the two folders folder by folder (04 data-object encoding system; ARC_50 50 ARC
+    tasks with loader and relation graph) and draft the item study; run one folder's most developed
+    system through the GLM and record what it gives; the study register must give one row per folder
 - id: glm_patch
   path: ToDo/glm_patch
   kind: plan

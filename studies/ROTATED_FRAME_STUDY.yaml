@@ -1,0 +1,94 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 16 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: 555 rotated rows, 295,465 squares, 176,654 rotated cells, 100,834,333 pairs decided (0
+  overlaps, 0 ambiguous), 251,805 SAT pairs after 90,918,851 x-sweep skips, 9,915,482 inspected candidates
+  (3,147,242 x-pruned and 6,516,435 y-pruned), 0 quadratic failures, worst certified clearance 1.03380674903494631×10⁻¹³,
+  346 translated rows, 5 of 5 module marks plus F6, 9 tests, and 175.5 seconds for the full census on
+  4 workers.
+directives: []
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - reasoning/rotated_frame.py
+  - reasoning/square_table.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: ROTATED_FRAME_STUDY.md
+  test:
+  - test_rotated_frame.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: ROTATED_FRAME_STUDY
+junctions: []
+last_altered: 16 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - F1
+  - F2
+  - F3
+  - F4
+  - F5
+  - F6
+  met: []
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: 555 of the 1,000 supplied square-table rows carry at least one square at a rational angle in
+  radians. A rational angle's cosine is transcendental, so `square_table.py` refuses those rows by name.
+  Can the machine give the 555 rotated rows an exact, float-free frame — rational bounds for a square's
+  cosine, sine and half-extent, plus exact quadratic checks — so it can verify each row and learn from
+  the reference set without binary64 floats?
+recomputed_by: '`glm_universal.reasoning.rotated_frame.frame_report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-why-a-frame-and-what-it-carries
+  heading: 1. Why a frame, and what it carries
+- anchor: 2-the-bar-declared-before-any-measurement
+  heading: 2. The bar, declared before any measurement
+- anchor: 3-what-the-machine-answers
+  heading: 3. What the machine answers
+- anchor: 4-the-measurement
+  heading: 4. The measurement
+- anchor: 5-what-it-leaves
+  heading: 5. What it leaves
+- anchor: 6-re-running-it
+  heading: 6. Re-running it
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: The rotated rows' exact frame — 555 packings in Fraction with no binary64 fallback
+verdict: 'Yes. Every one of the 555 rotated rows and all 295,465 squares in them has an exact frame: the
+  stored decimal centre and angle as `Fraction`, cosine and sine enclosed in rational intervals at 64
+  bits, a half-extent interval, and exact quadratic checks (`c^2 + s^2` contains 1 and `u · v` contains
+  0) on every frame; 176,654 cells are rotated. All 100,834,333 pairs are decided apart: 0 overlaps and
+  0 ambiguous pairs, with the certified clearance lower bound 1.03380674903494631×10⁻¹³. Every row''s
+  bounding width fits its stored side within clearance (the upper bracket exceeds the stored side by at
+  most 1.224181×10⁻¹⁹); 346 rows need a translation to sit inside `[0, L]^2`, while 209 already sit inside
+  within the item''s 10⁻⁹ clearance. No float literal, float call or inexact library is on the path. The
+  tool `tool rotated frame` gives the census, `tool rotated frame row 5` gives one row, and the phrase
+  routes reach both.'
+wobble_deps: []

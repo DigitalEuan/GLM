@@ -1,0 +1,603 @@
+{
+ "groups": {
+  "composition": [
+   {
+    "answered": true,
+    "failure": "",
+    "id": "C1",
+    "missing": [],
+    "passed": true,
+    "question": "what is energy measured in?",
+    "text": "energy is measured in joule (unit symbol J); measured_in joule [harvested: registers.physics:energy, registers.lexicon:energy]"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "C2",
+    "missing": [],
+    "passed": true,
+    "question": "what is the SI unit of energy?",
+    "text": "energy is measured in joule (unit symbol J); measured_in joule [harvested: registers.physics:energy, registers.lexicon:energy]"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "C3",
+    "missing": [],
+    "passed": true,
+    "question": "what is energy converted to?",
+    "text": "energy converts_to power: energy converts to power [harvested relation: registers.lexicon:energy]"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "C4",
+    "missing": [],
+    "passed": true,
+    "question": "what is energy related to?",
+    "text": "energy related_to force: energy related to force [harvested relation: registers.lexicon:energy]"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "C5",
+    "missing": [],
+    "passed": true,
+    "question": "what is the unit of the quantity energy converts to?",
+    "text": "power is measured in watt (unit symbol W); measured_in watt; path: energy converts_to power -> power measured_in watt [harvested: registers.physics:power, registers.lexicon:power]"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "C6",
+    "missing": [],
+    "passed": true,
+    "question": "what is the SI unit of the quantity that energy converts to?",
+    "text": "power is measured in watt (unit symbol W); measured_in watt; path: energy converts_to power -> power measured_in watt [harvested: registers.physics:power, registers.lexicon:power]"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "C7",
+    "missing": [],
+    "passed": true,
+    "question": "what is the dimension of the quantity energy converts to?",
+    "text": "power has dimension L^2 M T^-3; path: energy converts_to power -> dimension of power = L^2 M T^-3 [harvested: registers.physics:power, registers.lexicon:power]"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "C8",
+    "missing": [],
+    "passed": true,
+    "question": "what is the dimension of the quantity that power is a derivative of?",
+    "text": "energy has dimension L^2 M T^-2; path: power derivative_of energy -> dimension of energy = L^2 M T^-2 [harvested: registers.physics:energy, registers.lexicon:energy]"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "C9",
+    "missing": [],
+    "passed": true,
+    "question": "what is the dimension of the quantity that voltage drives?",
+    "text": "current has dimension I; path: voltage drives current -> dimension of current = I [harvested: registers.physics:current]"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "C10",
+    "missing": [],
+    "passed": true,
+    "question": "what is the unit of the quantity that force causes?",
+    "text": "acceleration is measured in meter_per_second_squared (unit symbol m/s^2); measured_in meter_per_second_squared; path: force causes acceleration -> acceleration measured_in meter_per_second_squared [harvested: registers.physics:acceleration, registers.lexicon:acceleration]"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "C11",
+    "missing": [],
+    "passed": true,
+    "question": "what is the unit of the quantity that work is a form of?",
+    "text": "energy is measured in joule (unit symbol J); measured_in joule; path: work form_of energy -> energy measured_in joule [harvested: registers.physics:energy, registers.lexicon:energy]"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "C12",
+    "missing": [],
+    "passed": true,
+    "question": "what is hot in tea?",
+    "text": "hot in tea is 363 K at position 7/8 of the temperature bracket [293, 373] K; measured_in temperature; path: hot measures temperature, read in comparison class tea; context examples: tea = 363 K; stellar_surface = 44000 K"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "C13",
+    "missing": [],
+    "passed": true,
+    "question": "what does force cause?",
+    "text": "force causes acceleration: force causes acceleration [harvested relation: registers.lexicon:force]"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "C14",
+    "missing": [],
+    "passed": true,
+    "question": "is cold in stellar_surface hotter than hot in tea?",
+    "text": "Yes: cold in stellar_surface is hotter than hot in tea is true -- cold in stellar_surface is 8000/1 K and hot in tea is 363/1 K; the scale order of the two words disagrees with the magnitudes, so the comparison class decides it"
+   }
+  ],
+  "dialogue": [
+   {
+    "answered": true,
+    "failure": "",
+    "id": "D1",
+    "missing": [],
+    "passed": true,
+    "question": "what is acceleration?",
+    "text": "acceleration: rate of change of velocity: quantity; symbol a; unit m/s^2; dimension L T^-2; domain kinematics; concept (noun); dimension L T^-2; relations: derivative_of velocity, related_to force, caused_by force, measured_in meter_per_second_squared; harvested: registers.physics:acceleration, registers.lexicon:acceleration"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "D2",
+    "missing": [],
+    "passed": true,
+    "question": "what is energy?",
+    "text": "energy: energy: quantity; symbol E; unit J; dimension L^2 M T^-2; domain mechanics; concept (noun); dimension L^2 M T^-2; relations: converts_to power, measured_in joule, form_of work, related_to force; harvested: registers.physics:energy, registers.lexicon:energy"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "D3",
+    "missing": [],
+    "passed": true,
+    "question": "what is temperature?",
+    "text": "temperature: thermodynamic temperature: quantity; symbol Th; unit K; dimension H; domain base; concept (noun); relations: measured_in kelvin, related_to heat, property_of matter, drives heat; harvested: registers.physics:temperature, registers.lexicon:temperature"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "D4",
+    "missing": [],
+    "passed": true,
+    "question": "what is carbon?",
+    "text": "carbon: element Carbon (symbol C): atomic number 6; electron configuration [He]2s2 2p2; group block Nonmetal; standard state Solid; period 2; concept (noun); relations: is_a element, has_symbol c, forms molecule, has_property atomic; harvested: registers.chemistry:C, registers.lexicon:carbon"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "D5",
+    "missing": [],
+    "passed": true,
+    "question": "what is water?",
+    "text": "water: molecule: formula H2O; composition H: 2, O: 1; charge 0; elements H, O; hill formula H2O; concept (noun); fact: the chemical symbol for water is H2O; relations: is_a liquid, contains hydrogen, form_of compound, essential_for life; harvested: registers.molecules:water, registers.lexicon:water, science_facts:water-symbol"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "D6",
+    "missing": [],
+    "passed": true,
+    "question": "what is a foot?",
+    "text": "foot: concept (noun); dimension L; unit of length: 1 foot = 0.3048 metre (exact by the 1959 international yard and pound agreement); relations: is_a unit, measures distance, related_to metre, used_in convert; harvested: registers.lexicon:foot, semantic_plan.UNITS:foot"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "D7",
+    "missing": [],
+    "passed": true,
+    "question": "what is the speed law?",
+    "text": "speed: magnitude of velocity: quantity; symbol v; unit m/s; dimension L T^-1; domain kinematics; law: speed = distance / time; takes a distance, a time; answers distance / time; harvested: registers.physics:speed, physics_laws:speed"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "D8",
+    "missing": [],
+    "passed": true,
+    "question": "what is the kinetic energy formula?",
+    "text": "kinetic energy: energy of motion: quantity; symbol KE; unit J; dimension L^2 M T^-2; domain mechanics; operation: a kinetic energy from a mass and a speed; formula mass x speed^2 / 2; takes a mass, a speed; harvested: registers.physics:kinetic_energy, school_forms:kinetic-energy"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "D9",
+    "missing": [],
+    "passed": true,
+    "question": "what is hot?",
+    "text": "hot: concept (adjective); relations: property_of temperature, opposite_of cold, related_to heat, form_of property; measure word on the temperature scale at position 7/8; comparison classes: cryostat, weather, human_body, tea, oven, stellar_surface; readings: cryostat = 87.50125 K; weather = 311.75 K; human_body = 313.125 K; tea = 363 K; oven = 518.75 K; stellar_surface = 44000 K; a comparison class is required: the same word has different exact magnitudes in different contexts; harvested: registers.lexicon:hot, measure_view:hot"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "D10",
+    "missing": [],
+    "passed": true,
+    "question": "what is the pH of pure water?",
+    "text": "the pH of pure water at 25 degrees celsius is 7 [declared fact: supplied 11 December 2026: answer 5 of the forty, C) 7]"
+   }
+  ],
+  "old": [
+   {
+    "answered": true,
+    "failure": "",
+    "id": "O1",
+    "missing": [],
+    "passed": true,
+    "question": "what is the SI unit of force?",
+    "text": "force is measured in newton (unit symbol N); measured_in newton [harvested: registers.physics:force, registers.lexicon:force]"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "O2",
+    "missing": [],
+    "passed": true,
+    "question": "what is the derivative of position?",
+    "text": "velocity -- the carrier:lexicon table holds (velocity, derivative_of, position), so velocity is the derivative of position"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "O3",
+    "missing": [],
+    "passed": true,
+    "question": "what is the atomic weight of carbon?",
+    "text": "atomic_weight_u of C = 12011/1000 (= 12.011) -- from the element table (source), read as it is held; nothing on this path computes it"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "O4",
+    "missing": [],
+    "passed": true,
+    "question": "convert 3 metres to feet",
+    "text": "3 metres = 1250/127 (= 9.8425 rounded to 4 places) feet -- 1 metre = 1 metre (the SI base unit) and 1 foot = 0.3048 metre (exact by the 1959 international yard and pound agreement)"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "O5",
+    "missing": [],
+    "passed": true,
+    "question": "what is 2 + 2?",
+    "text": "2 + 2 = 4"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "O6",
+    "missing": [],
+    "passed": true,
+    "question": "what is velocity the derivative of?",
+    "text": "velocity derivative_of position: velocity derivative of position [harvested relation: registers.lexicon:velocity]"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "O7",
+    "missing": [],
+    "passed": true,
+    "question": "what is the dimension of force?",
+    "text": "force has dimension L M T^-2 [harvested: registers.physics:force, registers.lexicon:force]"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "O8",
+    "missing": [],
+    "passed": true,
+    "question": "describe energy",
+    "text": "energy (physics): depth 4, plane-0 mask 0x400802, |v|^2 = 47/8"
+   }
+  ],
+  "paraphrase": [
+   {
+    "answered": true,
+    "failure": "",
+    "id": "P1",
+    "missing": [],
+    "passed": true,
+    "question": "what does acceleration mean?",
+    "text": "acceleration: rate of change of velocity: quantity; symbol a; unit m/s^2; dimension L T^-2; domain kinematics; concept (noun); dimension L T^-2; relations: derivative_of velocity, related_to force, caused_by force, measured_in meter_per_second_squared; harvested: registers.physics:acceleration, registers.lexicon:acceleration"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "P2",
+    "missing": [],
+    "passed": true,
+    "question": "define acceleration",
+    "text": "acceleration: rate of change of velocity: quantity; symbol a; unit m/s^2; dimension L T^-2; domain kinematics; concept (noun); dimension L T^-2; relations: derivative_of velocity, related_to force, caused_by force, measured_in meter_per_second_squared; harvested: registers.physics:acceleration, registers.lexicon:acceleration"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "P3",
+    "missing": [],
+    "passed": true,
+    "question": "in what unit is energy measured?",
+    "text": "energy is measured in joule (unit symbol J); measured_in joule [harvested: registers.physics:energy, registers.lexicon:energy]"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "P4",
+    "missing": [],
+    "passed": true,
+    "question": "which unit measures energy?",
+    "text": "energy is measured in joule (unit symbol J); measured_in joule [harvested: registers.physics:energy, registers.lexicon:energy]"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "P5",
+    "missing": [],
+    "passed": true,
+    "question": "what does energy convert to?",
+    "text": "energy converts_to power: energy converts to power [harvested relation: registers.lexicon:energy]"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "P6",
+    "missing": [],
+    "passed": true,
+    "question": "energy converts to what?",
+    "text": "energy converts_to power: energy converts to power [harvested relation: registers.lexicon:energy]"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "P7",
+    "missing": [],
+    "passed": true,
+    "question": "what is the formula for speed?",
+    "text": "speed: magnitude of velocity: quantity; symbol v; unit m/s; dimension L T^-1; domain kinematics; law: speed = distance / time; takes a distance, a time; answers distance / time; harvested: registers.physics:speed, physics_laws:speed"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "P8",
+    "missing": [],
+    "passed": true,
+    "question": "what is the law of force?",
+    "text": "force: Newtonian force: quantity; symbol F; unit N; dimension L M T^-2; domain mechanics; concept (noun); dimension L M T^-2; law: force = mass x acceleration; takes a mass, an acceleration; answers mass x acceleration; operation: force = mass x acceleration; formula mass x acceleration; takes a mass, an acceleration; fact: the SI unit of force is the newton; relations: causes acceleration, measured_in newton, related_to energy, form_of push; harvested: registers.physics:force, registers.lexicon:force, physics_laws:force, school_forms:force, science_facts:force-unit"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "P9",
+    "missing": [],
+    "passed": true,
+    "question": "define a foot",
+    "text": "foot: concept (noun); dimension L; unit of length: 1 foot = 0.3048 metre (exact by the 1959 international yard and pound agreement); relations: is_a unit, measures distance, related_to metre, used_in convert; harvested: registers.lexicon:foot, semantic_plan.UNITS:foot"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "P10",
+    "missing": [],
+    "passed": true,
+    "question": "what does carbon mean?",
+    "text": "carbon: element Carbon (symbol C): atomic number 6; electron configuration [He]2s2 2p2; group block Nonmetal; standard state Solid; period 2; concept (noun); relations: is_a element, has_symbol c, forms molecule, has_property atomic; harvested: registers.chemistry:C, registers.lexicon:carbon"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "P11",
+    "missing": [],
+    "passed": true,
+    "question": "what unit is the quantity that power is a derivative of measured in?",
+    "text": "energy is measured in joule (unit symbol J); measured_in joule; path: power derivative_of energy -> energy measured_in joule [harvested: registers.physics:energy, registers.lexicon:energy]"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "P12",
+    "missing": [],
+    "passed": true,
+    "question": "what does hot mean for tea?",
+    "text": "hot in tea is 363 K at position 7/8 of the temperature bracket [293, 373] K; measured_in temperature; path: hot measures temperature, read in comparison class tea; context examples: tea = 363 K; stellar_surface = 44000 K"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "P13",
+    "missing": [],
+    "passed": true,
+    "question": "what is the dimension of the quantity that force causes?",
+    "text": "acceleration has dimension L T^-2; path: force causes acceleration -> dimension of acceleration = L T^-2 [harvested: registers.physics:acceleration, registers.lexicon:acceleration]"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "P14",
+    "missing": [],
+    "passed": true,
+    "question": "what does voltage drive?",
+    "text": "voltage drives current: voltage drives current [harvested relation: registers.lexicon:voltage]"
+   }
+  ],
+  "refusal": [
+   {
+    "answered": false,
+    "failure": "",
+    "id": "R1",
+    "missing": [],
+    "passed": true,
+    "question": "is 40 degrees Celsius hot?",
+    "text": "refused: meaning incomplete: 'hot' is a judge word on the temperature scale and needs a comparison class (context) to decide whether 40 degrees celsius is hot; available classes: cryostat, weather, human_body, tea, oven, stellar_surface; the same word is 363 K in tea and 44000 K on stellar_surface; without a comparison class the answer cannot be derived"
+   },
+   {
+    "answered": false,
+    "failure": "",
+    "id": "R2",
+    "missing": [],
+    "passed": true,
+    "question": "is the water hot?",
+    "text": "refused: meaning incomplete: 'hot' is a judge word on the temperature scale and needs a comparison class (context) to decide whether the water is hot; available classes: cryostat, weather, human_body, tea, oven, stellar_surface; the same word is 363 K in tea and 44000 K on stellar_surface; without a comparison class the answer cannot be derived"
+   },
+   {
+    "answered": false,
+    "failure": "",
+    "id": "R3",
+    "missing": [],
+    "passed": true,
+    "question": "is it hot?",
+    "text": "refused: meaning incomplete: 'hot' is a judge word on the temperature scale and needs a comparison class (context) to decide whether it is hot; available classes: cryostat, weather, human_body, tea, oven, stellar_surface; the same word is 363 K in tea and 44000 K on stellar_surface; without a comparison class the answer cannot be derived"
+   },
+   {
+    "answered": false,
+    "failure": "",
+    "id": "R4",
+    "missing": [],
+    "passed": true,
+    "question": "what is hot in walking?",
+    "text": "refused: class mismatch: 'hot' measures temperature and comparison class 'walking' is velocity; a comparison class of the wrong quantity cannot be read"
+   },
+   {
+    "answered": false,
+    "failure": "",
+    "id": "R5",
+    "missing": [],
+    "passed": true,
+    "question": "what is the pH of pure water at 50 degrees Celsius?",
+    "text": "unsolved: the row holds pure water's pH at 25 degrees celsius, and the question asks at 50 degrees celsius (and the grammar: resolve: 'pH of pure water at 50 degrees Celsius' names no carrier in any enabled domain)"
+   },
+   {
+    "answered": false,
+    "failure": "",
+    "id": "R6",
+    "missing": [],
+    "passed": true,
+    "question": "what is the unit of the quantity temperature is related to?",
+    "text": "refused: underivable: heat has no harvested measured_in relation or unit, so its unit cannot be derived"
+   },
+   {
+    "answered": false,
+    "failure": "",
+    "id": "R7",
+    "missing": [],
+    "passed": true,
+    "question": "what is the unit of flarg?",
+    "text": "refused: no harvested definition: no harvested definition for 'flarg'"
+   },
+   {
+    "answered": false,
+    "failure": "",
+    "id": "R8",
+    "missing": [],
+    "passed": true,
+    "question": "what is the unit of the quantity energy consumes?",
+    "text": "refused: underivable: the harvested meaning of energy holds no relation 'consumes', so the quantity in 'quantity energy consumes' cannot be derived"
+   }
+  ]
+ },
+ "harvest": {
+  "all_rich": true,
+  "counts": {
+   "chemistry": 118,
+   "derivations": 11,
+   "facts": 4,
+   "forms": 21,
+   "harmonics": 28,
+   "laws": 2,
+   "lexicon": 149,
+   "mathematics": 22,
+   "measure_words": 64,
+   "molecules": 51,
+   "physics": 726,
+   "units": 17
+  },
+  "minima": {
+   "chemistry": 118,
+   "derivations": 11,
+   "facts": 4,
+   "forms": 21,
+   "harmonics": 28,
+   "laws": 2,
+   "lexicon": 149,
+   "mathematics": 22,
+   "measure_words": 64,
+   "molecules": 51,
+   "physics": 726,
+   "units": 17
+  },
+  "minimum_gaps": {
+   "chemistry": 0,
+   "derivations": 0,
+   "facts": 0,
+   "forms": 0,
+   "harmonics": 0,
+   "laws": 0,
+   "lexicon": 0,
+   "mathematics": 0,
+   "measure_words": 0,
+   "molecules": 0,
+   "physics": 0,
+   "units": 0
+  },
+  "records_total": 1213,
+  "verification": {
+   "checked": 1213,
+   "counts": {
+    "chemistry": 118,
+    "derivation": 11,
+    "fact": 4,
+    "form": 21,
+    "harmonics": 28,
+    "law": 2,
+    "lexicon": 149,
+    "mathematics": 22,
+    "measure": 64,
+    "molecules": 51,
+    "physics": 726,
+    "units": 17
+   },
+   "derivations_rechecked": 11,
+   "failed": [],
+   "fresh_total": 1213,
+   "ok": true,
+   "records_total": 1213
+  }
+ },
+ "held": 8,
+ "marks": {
+  "H1": true,
+  "H2": true,
+  "M1": true,
+  "M2": true,
+  "M3": true,
+  "O1": true,
+  "R1": true,
+  "R2": true
+ },
+ "marks_declared": [
+  "H1",
+  "H2",
+  "M1",
+  "M2",
+  "M3",
+  "R1",
+  "R2",
+  "O1"
+ ],
+ "marks_met": [
+  "H1",
+  "H2",
+  "M1",
+  "M2",
+  "M3",
+  "R1",
+  "R2",
+  "O1"
+ ],
+ "marks_missed": [],
+ "of": 8,
+ "phase": 302,
+ "source_digest": "5437cb266d7260abe840b14cf1eb21553cb0eec662e5ab7527903a1c2b6ac1f2"
+}

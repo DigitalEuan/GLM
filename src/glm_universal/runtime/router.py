@@ -1,5 +1,11 @@
 """``glm_universal.runtime.router`` -- one question path to every surface.
 
+*Last altered 15 December 2026 (Phase 302: the planner path first asks
+``reasoning.nl_composition`` for the definition and composition shapes it
+owns; every other text falls through to the typed planner and grammar
+unchanged, and a named refusal from the meaning reader is returned as the
+verdict).*
+
 *Last altered 15 December 2026 (a question a school form reads, or half reads,
 goes to the typed planner before the symbolic frames, so quadratic roots use
 the `school` frame instead of the symbolic surface).*
@@ -243,6 +249,18 @@ def route(session, text: str) -> Routed:
         return Routed("engineering", bool(sol.ok), sol.answer, solution=sol,
                       faculty=str((sol.payload or {}).get("faculty", ""))
                       if sol.ok else "refusal")
+    # Phase 302: the wider natural-language definition composition reads the
+    # harvested meanings first, only for the shapes it owns (a definition,
+    # relation, unit, dimension, contextual measure or named refusal).  Every
+    # other text falls through to the planner and grammar unchanged.
+    from ..reasoning import nl_composition as nl
+    definition_solution = nl.ask(session, text)
+    if definition_solution is not None:
+        return Routed("planner", bool(definition_solution.ok),
+                      definition_solution.answer,
+                      solution=definition_solution,
+                      payload=definition_solution.payload,
+                      faculty="derive" if definition_solution.ok else "refusal")
     from .parser import QueryError
     try:
         sol = session.ask_planned(text)
