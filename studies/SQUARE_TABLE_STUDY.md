@@ -146,11 +146,12 @@ a later version of the same table. **The item is supplied and is not edited
   them in the item's word vocabulary. The dataset is an optimized 2D
   square-in-square packing reference set, intended for the GLM to study and
   generalize spatial packing strategies. The item's own `exact_sides.py` takes
-  the ideal construction as the algebraic object. **Follow-up task:** build an
-  exact float-free frame for the 555 rotated rows, using exact rational and
-  algebraic rotation bounds in `Fraction`, so the GLM can verify and learn from
-  the rotated rows without falling back to binary64 floats. The follow-up is
-  recorded in `WORK.yaml` as `rotated-rows-frame`.
+  the ideal construction as the algebraic object. **Follow-up completed (16
+  December 2026):** the exact float-free frame is built in
+  `reasoning/rotated_frame.py` and measured in `ROTATED_FRAME_STUDY.md` — 555
+  rows, 295,465 squares, 176,654 rotated cells, 100,834,333 pairs decided
+  (0 overlaps, 0 ambiguous), 5 of 5 module marks plus F6, 9 tests; reached by
+  `tool rotated frame` and `tool rotated frame <n>`.
 * **The bound is on the square roots, not on the state.** The interval is exact
   given the stored decimals; the decimals themselves carry a `1/10**9`
   clearance against the ideal packing, which is the item's convention for CSV
@@ -183,5 +184,5 @@ it at all. Neither is a reading, and the census counts both.
 | `scripts/` | 287 files: 282 Python, 3 JavaScript, one JSON and one shell | named |
 | `workspace/` | 880 files: 358 JSON, 243 SVG, 131 Python, 47 markdown | unread |
 
-*Last altered 16 December 2026 (the owner settles the score reading as authoritative: S3 checks the exact rational score interval of the supplied rows, the stale metadata `score_true` is noted separately, all five marks hold, and the rotated rows are recorded as an optimized 2D square-in-square packing reference set with a follow-up exact float-free frame).*
+*Last altered 16 December 2026 (the owner settles the score reading as authoritative: S3 checks the exact rational score interval of the supplied rows, the stale metadata `score_true` is noted separately, all five marks hold; the rotated rows are a packing reference set and their follow-up exact float-free frame is completed in `ROTATED_FRAME_STUDY.md`).*
 *Last altered 13 December 2026 (D23: the folder register -- every folder of the supplied item, with what it holds and its verdict).*

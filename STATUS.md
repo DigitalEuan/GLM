@@ -11,6 +11,8 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
+*Last altered 16 December 2026 (the rotated-rows-frame follow-up: the exact float-free frame for the 555 rotated rows is built in `reasoning/rotated_frame.py` and measured in `ROTATED_FRAME_STUDY.md` -- 555 rows, 295,465 squares, 176,654 rotated cells, 100,834,333 pairs decided with 0 overlaps and 0 ambiguous, 5 of 5 module marks plus F6, 9 tests; `tool rotated frame` and `tool rotated frame row 5` answer; 346 rows need translation into the stored box, width equals stored side for all 555, and the origin-anchored side-gap reading in `PACKING_METHOD_STUDY.md` §8 is corrected; the open row `rotated-rows-frame` is removed from `WORK.yaml` and §2.2; §2.5 item 6 and the `squares_in_squares` row are updated).*
+
 *Last altered 16 December 2026 (the owner's ToDo list: the dashboard census pin follows the widened 34-question probe -- 262 cases, 34 / 34 / 60 / 30 / 20 / 47 / 37, 7 of 7 marks; `numpy` is available for the cent compiler path and `test_physical_compiler.py` passes; `ARC_AGI` is triaged with the new `ARC_50` puzzle set; the square table's exact `submission.csv` score is authoritative, S3 checks its exact rational interval with the stale metadata noted separately, all five marks hold, and the owner-decision blocker is cleared; the 555 rotated rows are recorded as an optimized 2D square-in-square packing reference set with a follow-up exact float-free frame in `WORK.yaml` row `rotated-rows-frame`).*
 
 *Last altered 15 December 2026 (the elf re-measurement: the supplied `submission.csv` changed in `a0d5c059` on 11 December 2026, after `ELF_PROGRAM_STUDY.md` first measured it; its current total is 180,961, not 185,797, and the study, test, README and ledger now record that. The intake retest records a pass, so `intake check` and `test_intake.py` pass again).*
@@ -1177,12 +1179,6 @@ that need deeper investigation and fixing/testing.
 Each is a section a closed study ends on; any of them can be folded into a
 round from §2.1 or taken as a short round of its own.
 
-* **The rotated rows' exact frame** (left by `SQUARE_TABLE_STUDY` and
-  `PACKING_METHOD_STUDY`, 16 December 2026). Build an exact float-free frame
-  for the 555 rotated rows in `Fraction`, using exact rational and algebraic
-  rotation bounds, so the GLM can verify and learn from them without
-  binary64 floats. Recorded in `WORK.yaml` as `rotated-rows-frame`.
-
 * **Tidiness, the rest** (noted in Phase 172). `MASTER_PLAN.md` holds every
   phase from 38 to 172 in full (about ten thousand lines) although its own
   rule is that only the open phase is state and the rest belongs in
@@ -1563,7 +1559,7 @@ answers. Each line says what the owner asked, the decision, and where it stands.
 | 4b | `numpy` for the cent compiler path | make it available and re-run | `numpy 2.5.5` installed in `.venv`; `test_physical_compiler.py` 9 passed |
 | 4c | `ARC_AGI` triage | triage with kind, offers and next step | advanced to *triaged*: kind `code`, two folders (`04`, `ARC_50`), next step recorded |
 | 5 | Square table S3 and metadata | `submission.csv`'s exact score 22.2084843954324771046923660249729295109987 within 1.767e-37 is authoritative; the stale `score_true` was not updated; update study, manifest, S3 and test; clear the owner blocker | done: S3 checks the exact rational interval of the supplied rows; stale metadata noted separately; 5 of 5 marks, 21 tests; `WORK.yaml` owner blocker cleared |
-| 6 | Rotated Rows (555 rows) | note the dataset is an optimized 2D square-in-square packing reference set for the GLM to study and generalize spatial packing strategies; add a follow-up exact float-free frame in `Fraction` | noted in `SQUARE_TABLE_STUDY.md`, `PACKING_METHOD_STUDY.md` and `WORK.yaml`; follow-up row `rotated-rows-frame` added |
+| 6 | Rotated Rows (555 rows) | note the dataset is an optimized 2D square-in-square packing reference set for the GLM to study and generalize spatial packing strategies; add a follow-up exact float-free frame in `Fraction` | done: `reasoning/rotated_frame.py` and `ROTATED_FRAME_STUDY.md` -- 555 rows, 295,465 squares, 176,654 rotated cells, 100,834,333 pairs decided (0 overlaps, 0 ambiguous), 5 of 5 module marks plus F6, 9 tests; `tool rotated frame` added; 346 translated rows and the width-vs-origin correction recorded; `rotated-rows-frame` removed from `WORK.yaml` |
 
 **The review's open ToDo items still to go through.** Stages are the intake
 ledger's own on 16 December 2026. Each is a candidate for the next round;
@@ -1590,7 +1586,7 @@ nothing in the owner's answers above closed a different open item.
 | `hiding_in_floats` | tested | decide whether the LLL decimal recognizer and approximate-input floor are worth a tool; four `study4_*` scripts measured |
 | `pirg_lattice` | tested | its test passes in place; nothing wired and never run through the GLM — decide whether to wire the denominator cap |
 | `school_facts` | tested | confirm closure with `SCHOOL_FORTY_STUDY` and the record's next step |
-| `squares_in_squares` | tested | S3 and metadata settled; next is the `rotated-rows-frame` follow-up; the stored-side convention and 448 non-word rows remain open |
+| `squares_in_squares` | tested | S3 and metadata settled; the rotated-rows frame follow-up is done (`ROTATED_FRAME_STUDY.md`, 5 of 5 module marks plus F6, 9 tests); stored side is bounding width (346 rows need translation); the 448 rows whose cells are outside the item's own word vocabulary are measured by the frame but remain outside that vocabulary |
 | `cent_compiler_v12` | Lean written | compiler and `tool compile` on the path; `numpy` available now; owner `confirm-build` after `rebuild_lean.sh` |
 | `exact_arithmetic_study` | Lean written | owner Lean build, then `confirm-build`, then the query kind and `intake use` |
 | `leechlean` | Lean written | owner Lean build; the Python bridge port (13 modules) awaits a decision |

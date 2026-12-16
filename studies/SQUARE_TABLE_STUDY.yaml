@@ -17,6 +17,7 @@ evidence: []
 faculty: unknown
 file_refs:
   code:
+  - reasoning/rotated_frame.py
   - reasoning/square_table.py
   lean: []
   lean_held: []

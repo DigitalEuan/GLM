@@ -15,7 +15,7 @@
 **Code:** [`placement.py`](../src/glm_universal/reasoning/placement.py)
 **Supplied item:** `source_material/ToDo/squares_in_squares` (byte as supplied)
 **Created 11 December 2026.**
-**Last altered 16 December 2026** (§8 records the rotated rows as an optimized 2D square-in-square packing reference set for the GLM to study and generalize spatial packing strategies, with the follow-up exact float-free frame in `Fraction`).
+**Last altered 16 December 2026** (§8 records the rotated rows as an optimized 2D square-in-square packing reference set and the completed follow-up exact float-free frame in `ROTATED_FRAME_STUDY.md`; the origin-anchored side gap is corrected there).
 
 ---
 
@@ -139,7 +139,7 @@ The four bracket marks, taken by `bracket_report`:
 | **B1** | a declared placement is certified from its text | the pair at `0.5 0.5 axis; 1.7071067812 0.7071067812 45 at 2.4142135624` is inside, 1 pair, clearance 1.3×10⁻¹¹ |
 | **B2** | every rotated row is decided | 555 of 555 `ok`, 0 `ambiguous` |
 | **B3** | no rotated row overlaps | 0 overlaps over 100,834,333 pairs |
-| **B4** | the clearance is an interval and the side gap is measured | the tightest gap is `[1.81×10⁻¹³, 3.36×10⁻¹²]`; the side gap runs from −0.010489 to +15.970 |
+| **B4** | the clearance is an interval and the side gap is measured | the tightest gap is `[1.81×10⁻¹³, 3.36×10⁻¹²]`; the origin-anchored side gap runs from −0.010489 to +15.970 (see the width correction below and in §8) |
 
 All four hold (4 of 4). B2 and B3 are the census of §8; B1 and B4 are the
 declared pair and the gap.
@@ -294,12 +294,7 @@ The tightest pair gap anywhere in the table lies in `[1.81×10⁻¹³, 3.36×10�
 It is decided, and a coarser bracket would have called that row undecided — the
 depth is part of the answer, not a detail.
 
-The side gap runs from −0.010489 to +15.970, and the stored side is not one
-convention. Row 5 stores the pose's own extent to a hair (3.69×10⁻¹⁰); row 994
-stores twice the pose's extent; rows 700, 993 and 912 store a side 0.0105,
-0.0046 and 0.0024 *below* their pose's extent. The bracket reports the gap and
-does not judge the convention; which side is a row's own is the item's
-question, not the reader's.
+**The side-gap correction (16 December 2026).** The side gap here is `side − max(x + h, y + h)` from the origin, not the bounding width and height. It therefore reads translation as a side convention. The exact frame in `ROTATED_FRAME_STUDY.md` computes the proper extent: every row's stored side equals its bracketed width/height to within `1.224181×10⁻¹⁹` (the upper bracket), so the range `−0.010489 to +15.970` and the "not one convention" / "twice the extent" readings above are artifacts of the origin anchor. Row 5's width equals its stored side and its whole pose is shifted by `+3.69×10⁻¹⁰` inside the box; row 994 is centred on the origin, with squares spanning `±15.970` and width equal to its stored side. What is true: 346 of the 555 rows have coordinates outside `[0, L]^2` and need a free translation, while 209 sit inside within `10⁻⁹`. Translation changes no separation, containment as width/height, or score. The old `certify_bracket` function still reports its origin-anchored gap; the frame is authoritative for width.
 
 The bracket track decides the rows; it does not prove the item's geometry
 optimal, and an `ambiguous` row would be reported as one. None is.
@@ -307,10 +302,12 @@ optimal, and an `ambiguous` row would be reported as one. None is.
 **The rotated rows are a reference set for spatial packing (16 December
 2026).** The dataset is an optimized 2D square-in-square packing reference
 set, intended for the GLM to study and generalize spatial packing strategies.
-**Follow-up task:** build an exact float-free frame for the 555 rotated rows,
-using exact rational and algebraic rotation bounds in `Fraction`, so the GLM
-can verify and learn from the rotated rows without falling back to binary64
-floats. The follow-up is recorded in `WORK.yaml` as `rotated-rows-frame`.
+**Follow-up completed (16 December 2026):** the exact float-free frame is
+built in `reasoning/rotated_frame.py` and measured in
+`ROTATED_FRAME_STUDY.md` — 555 rows, 295,465 squares, 176,654 rotated cells,
+100,834,333 pairs decided (0 overlaps, 0 ambiguous), 5 of 5 module marks plus
+the tool mark F6, 9 tests; `tool rotated frame` and `tool rotated frame <n>`
+reach it; the `rotated-rows-frame` row is removed from `WORK.yaml`.
 
 ## 9. Re-running it
 

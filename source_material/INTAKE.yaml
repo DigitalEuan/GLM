@@ -4336,19 +4336,24 @@ items:
     the import scripts for the public catalogues, the propagation closure and a 500,500-row submission
     whose working file scores 22.218057 by its own verifier.'
   glm_gain:
-    gives: 'an exact read of the supplied square table: every angle-0 row verified in Fraction arithmetic
-      (the container fit and every pairwise separation), the rotated rows refused by name, the score
-      stated as a rational interval with its bound, and each row''s order against the grid decided
-      by an integer comparison'
-    reaches: '`tool squares` for the census and `tool squares <n>` for one row, with the sentence
-      routes "score the square table" and "score the square table 26", through `reasoning/square_table.py`;
+    gives: 'an exact read of the supplied square table: every angle-0 row verified in Fraction arithmetic,
+      the rotated rows refused by name, the score stated as a rational interval with its bound, each
+      row''s order against the grid decided by an integer comparison, and an exact float-free frame
+      for all 555 rotated rows (rational cosine/sine/half-extent bounds, exact quadratic checks, containment
+      and all 100,834,333 pairs decided apart; 5 of 5 module marks plus the tool mark F6)'
+    reaches: '`tool squares` and `tool squares <n>`, and `tool rotated frame` and `tool rotated frame
+      <n>`, with the sentence routes "score the square table", "score the square table 26", "rotated
+      frame" and "rotated frame row 5", through `reasoning/square_table.py` and `reasoning/rotated_frame.py`;
       the item''s own float score is the control, not the result'
     shows: '`studies/SQUARE_TABLE_STUDY.md` §4: all five marks S1-S5 hold -- 1,000 rows and 500,500
       submission rows read, 445 angle-0 rows verified with 0 overlaps, 555 refused as rotated, 65,832,167
       pairs decided, 555 rows beating the grid, the exact score of the supplied rows at 128 bits in
       [22.2084843954324771046923660249729295109090, 22.2084843954324771046923660249729295112626] (authoritative
       22.2084843954324771046923660249729295109987 within 1.767e-37, nested at 256 bits), and the stale
-      metadata score_true 22.217428576459... noted separately'
+      metadata score_true 22.217428576459... noted separately; `studies/ROTATED_FRAME_STUDY.md` §4:
+      F1-F5 hold and F6 is tested -- 555 rotated rows, 295,465 squares, 176,654 rotated cells, 100,834,333
+      pairs decided (0 overlaps, 0 ambiguous), worst certified clearance lower bound 1.03380674903494631e-13,
+      346 translated rows, 9 tests'
   disposition:
     decision: helps
     basis: The owner's word of 11 December 2026 makes the item ready for testing and use, which reverses
@@ -4361,11 +4366,15 @@ items:
   studies:
   - SQUARE_TABLE_STUDY
   - PACKING_METHOD_STUDY
+  - ROTATED_FRAME_STUDY
   tests:
   - 'tests/test_square_table.py (21 tests: the read, the exact fit and pairwise separation, the rotated
     refusal, the beats-grid boundary, the score interval, and the five declared marks; all 5 hold,
     S3 checks the exact rational interval and the stale metadata is noted separately)'
   - tests/test_placement.py
+  - 'tests/test_rotated_frame.py (9 tests: the exact frame of a rotated angle and its quadratic checks,
+    row 5, the overlap control, a translated row, the small-set report holding F1-F5, no float site,
+    and the tool and phrase routes)'
   test_results:
   - test: 'tests/test_square_table.py (20 tests: the read, the exact fit and pairwise separation,
       the rotated refusal, the beats-grid boundary, the score interval, and the five declared marks;
@@ -4429,6 +4438,44 @@ items:
     detail: 'passed (exit 0): every collected test passed (pytest); 21 passed'
     date: 16 December 2026
     fingerprint: sha256:f30d52a14faaf9c934beef5d171c90a868def099d225b8ac132d634822f1840c
+  - test: 'tests/test_square_table.py (21 tests: the read, the exact fit and pairwise separation,
+      the rotated refusal, the beats-grid boundary, the score interval, and the five declared marks;
+      all 5 hold, S3 checks the exact rational interval and the stale metadata is noted separately)'
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 21 passed'
+    date: 16 December 2026
+    fingerprint: sha256:de92c9920c020b2d959ea07f21b59f5563ad824ec42ed2a566bcc3a74a2f9dad
+  - test: tests/test_placement.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 21 passed'
+    date: 16 December 2026
+    fingerprint: sha256:de92c9920c020b2d959ea07f21b59f5563ad824ec42ed2a566bcc3a74a2f9dad
+  - test: 'tests/test_rotated_frame.py (9 tests: the exact frame of a rotated angle and its quadratic
+      checks, row 5, the overlap control, a translated row, the small-set report holding F1-F5, no
+      float site, and the tool and phrase routes)'
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 9 passed'
+    date: 16 December 2026
+    fingerprint: sha256:de92c9920c020b2d959ea07f21b59f5563ad824ec42ed2a566bcc3a74a2f9dad
+  - test: 'tests/test_square_table.py (21 tests: the read, the exact fit and pairwise separation,
+      the rotated refusal, the beats-grid boundary, the score interval, and the five declared marks;
+      all 5 hold, S3 checks the exact rational interval and the stale metadata is noted separately)'
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 21 passed'
+    date: 16 December 2026
+    fingerprint: sha256:9a765ea5e31a370d2df5d728bc6d522780ee35feddfad119f0f4627c37400ecf
+  - test: tests/test_placement.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 21 passed'
+    date: 16 December 2026
+    fingerprint: sha256:9a765ea5e31a370d2df5d728bc6d522780ee35feddfad119f0f4627c37400ecf
+  - test: 'tests/test_rotated_frame.py (9 tests: the exact frame of a rotated angle and its quadratic
+      checks, row 5, the overlap control, a translated row, the small-set report holding F1-F5, no
+      float site, and the tool and phrase routes)'
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 9 passed'
+    date: 16 December 2026
+    fingerprint: sha256:9a765ea5e31a370d2df5d728bc6d522780ee35feddfad119f0f4627c37400ecf
   glm_use:
     command: .venv/bin/python src/GLM.py -q "the packing method"
     date: 11 December 2026
@@ -4444,19 +4491,22 @@ items:
     output: 'ANSWER  the packing method: 555 of the 1000 supplied rows beat the grid and every one
       carries a tilted square; the 445 that tie carry none. The ties'' excess over the grid is 0.000000053231178
       of score, the tilts'' gain is 6.729185574. 5 of 5 declared marks hold.'
-  last_action: '16 December 2026: tests run again: 2 of 2 passed'
+  last_action: '16 December 2026: tests run again: 3 of 3 passed'
   next_step: 'the owner''s decision of 16 December 2026 settles the score reading: submission.csv''s
     exact score 22.2084843954324771046923660249729295109987 within 1.767e-37 is authoritative, S3
     checks that exact rational interval of the supplied rows and all five marks hold, and the stale
     table.meta.json score_true of 22.217428576459... is noted separately (it had not been updated
-    when the table was regenerated). The method is taken (`PACKING_METHOD_STUDY`, `tool place`), and
-    the bracket track decides all 555 rotated rows at 40 bits: 555 `ok`, 0 overlaps, 0 undecided,
-    over 100,834,333 pairs. The 555 rotated rows are an optimized 2D square-in-square packing reference
-    set for the GLM to study and generalize spatial packing strategies; follow-up: build the exact
-    float-free frame in Fraction (`WORK.yaml` row `rotated-rows-frame`). Open: the stored side is
-    not one convention -- row 5 stores the pose''s own extent to 3.7e-10, row 994 stores twice the
-    extent, and rows 700, 993 and 912 store a side below their pose (by 0.0105, 0.0046, 0.0024) --
-    and the 448 rows whose cells are outside the item''s own word vocabulary are unmeasured'
+    when the table was regenerated). The method is taken (`PACKING_METHOD_STUDY`, `tool place`), the
+    bracket track decides all 555 rotated rows at 40 bits (555 `ok`, 0 overlaps, 0 undecided, over
+    100,834,333 pairs), and the follow-up exact float-free frame is built and measured in `ROTATED_FRAME_STUDY.md`:
+    555 rows, 295,465 squares, 176,654 rotated cells, 100,834,333 pairs decided with 0 overlaps and
+    0 ambiguous, 5 of 5 module marks plus F6, 9 tests, `tool rotated frame` and `tool rotated frame
+    <n>`. The 555 rotated rows are an optimized 2D square-in-square packing reference set for the
+    GLM to study and generalize spatial packing strategies. The stored side is bounding width/height
+    (every row equals its stored side within bracket); 346 rows need a free translation into [0,L]^2
+    (209 sit inside within 1e-9), and the earlier origin-anchored side-gap reading is corrected. Open:
+    the 448 rows whose cells are outside the item''s own word vocabulary remain outside that vocabulary,
+    though their exact frames are measured there'
   readings:
   - 'scripts/packlib.py (the item''s own self-tests: self-tests passed)'
   - 'scripts/score_submission.py (independent score of submission.csv: 22.218057, no overlap failures)'

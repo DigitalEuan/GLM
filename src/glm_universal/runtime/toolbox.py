@@ -21,6 +21,10 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 16 December 2026 (the rotated-rows frame follow-up: `tool rotated
+ frame` and `tool rotated frame row <n>` reach `reasoning/rotated_frame.py`,
+ with the English phrase routes; the exact float-free frame is measured in
+ `studies/ROTATED_FRAME_STUDY.md`).
 Last altered 15 December 2026 (Phase 299: `tool simplex`, the exact rational
  two-phase simplex with Bland's rule, from the supplied
  `study4_exact_lp_engine.py`; it answers a written linear program, a zero-sum
@@ -956,6 +960,60 @@ def _reach(arg: str) -> ToolResult:
     return ToolResult(True, rp.wide_answer_text(target, seeds),
                       {"target": target, "seeds": list(seeds),
                        "steps": priced["steps"], "states": priced["states"]})
+
+
+def _rotated_frame(arg: str) -> ToolResult:
+    """The exact float-free frame for the 555 rotated rows (16 December 2026)."""
+    from ..reasoning import rotated_frame as rframe
+    from ..reasoning.exact_forms import decimal
+    text = " ".join(arg.split()).strip().lower().rstrip("?.")
+    if not text or text in ("census", "the census", "rows"):
+        report = rframe.frame_report()
+        message = (
+            f"the rotated rows' frame: {report['rows']} rows, "
+            f"{report['rotated_cells']} rotated cells in {report['cells']} "
+            f"squares at {report['depth']} bits; separation {report['marks'][2]['holds']} "
+            f"({report['pairs']} pairs, 0 overlaps, 0 ambiguous), quadratic "
+            f"checks {report['marks'][1]['holds']}, stored-box outside rows "
+            f"{len(report['outside_rows'])} (translation is reported separately). "
+            f"{report['held']} of {report['of']} module marks hold.")
+        return ToolResult(True, message, {
+            "rows": report["rows"], "rotated_cells": report["rotated_cells"],
+            "pairs": report["pairs"], "depth": report["depth"],
+            "marks": [(m["mark"], m["holds"]) for m in report["marks"]]})
+    if text.startswith("row "):
+        try:
+            n = int(text[4:].strip())
+        except ValueError:
+            return ToolResult(False, "refused: give a row number, as "
+                                     "'tool rotated frame row 5'")
+        try:
+            row = rframe.frame_row(n)
+        except rframe.pl.PlacementRefusal as exc:
+            return ToolResult(False, f"refused: {exc.cause}: {exc.detail}")
+        verdict = rframe.verify_row_frame(row)
+        lo = verdict["clearance_lower"]
+        message = (
+            f"row {n}: the exact float-free frame at {row.depth} bits holds "
+            f"{len(row.frames)} squares and {row.rotated_cells} rotated "
+            f"cells; separation {verdict['separation']}, stored-box "
+            f"containment {verdict['containment']} (translation needed: "
+            f"{verdict['translation_needed']}), width gap "
+            f"{decimal(verdict['side_gap'], 12)}, closest certified slack "
+            f"{decimal(lo, 12) if lo is not None else 'none'}; quadratic "
+            f"checks {'ok' if verdict['quadratic_ok'] else 'FAIL'}; "
+            f"{verdict['pairs']} pairs, {verdict['violations']} overlaps, "
+            f"{verdict['ambiguous']} ambiguous.")
+        return ToolResult(True, message, {
+            "row": n, "squares": len(row.frames),
+            "rotated_cells": row.rotated_cells,
+            "separation": verdict["separation"],
+            "containment": verdict["containment"],
+            "translation_needed": verdict["translation_needed"],
+            "quadratic_ok": verdict["quadratic_ok"],
+            "pairs": verdict["pairs"], "violations": verdict["violations"],
+            "ambiguous": verdict["ambiguous"]})
+    return ToolResult(False, "refused: give 'row <n>', or nothing for the census")
 
 
 def _place(arg: str) -> ToolResult:
@@ -3305,6 +3363,13 @@ TOOLS: Tuple[Tool, ...] = (
          "verify", (), "studies/ELF_METHOD_STUDY.md", _reach,
          takes="a target such as 24, optionally 'from 2 3 4', or nothing "
                "for the landmarks"),
+    Tool("rotated frame", "reasoning.rotated_frame", "the exact float-free "
+         "frame for the 555 rotated rows: rational cosine and sine bounds, "
+         "exact quadratic checks on the rotation, containment against the "
+         "stored side (translation reported separately) and every pair "
+         "decided by exact interval SAT, with no binary64 float on the path",
+         "verify", (), "studies/ROTATED_FRAME_STUDY.md", _rotated_frame,
+         takes="'row 5' for one row's frame, or nothing for the census"),
     Tool("place", "reasoning.placement", "the square-packing method as a "
          "certificate: a placement is unit squares with exact centres and "
          "spinors, legality is containment and separation by exact sign "
@@ -3664,6 +3729,10 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
     (r"(?:reach|price|cost)\s+(?:the\s+)?(?:number\s+)?(\d{1,6})",
      "tool reach {1}"),
     (r"(?:price|reach)\s+(?:the\s+)?landmarks?", "tool reach"),
+    (r"(?:show |run |give me |print )?(?:the )?rotated (?:row )?frame "
+     r"(?:for |of )?row (\d{1,4})", "tool rotated frame row {1}"),
+    (r"(?:show |run |give me |print )?(?:the )?rotated (?:row )?frames?"
+     r"(?: census)?", "tool rotated frame"),
     (r"(?:show |read |run )?(?:the )?packing method", "tool place"),
     (r"(?:place|pack) (?:the )?pair", "tool place pair"),
     (r"(?:packing )?density of (?:the )?row (\d{1,4})",
