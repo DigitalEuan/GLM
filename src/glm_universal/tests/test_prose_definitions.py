@@ -6,6 +6,10 @@ provenance, the unchanged structured answers, the absence of a float on the
 prose path, and the stored measurement.
 
 *Created 16 December 2026 (Phase 303).*
+
+*Last altered 16 December 2026 (Phase 304: the Phase 303 assertions scope the
+prose records to the declared canonical source and use the 1,482-record
+total).*
 """
 
 from __future__ import annotations
@@ -44,7 +48,9 @@ class TestTheProseHarvest:
 
     def test_six_declared_prose_records_carry_gloss_address_and_pattern(self,
                                                                         harvested):
-        records = [r for r in harvested.all_records() if r.kind == "prose"]
+        records = [r for r in harvested.all_records()
+                   if r.kind == "prose"
+                   and r.source.startswith("prose:" + T.SOURCE)]
         assert {r.term for r in records} == set(T.TERMS)
         assert len(records) == 6
         for record in records:
@@ -63,9 +69,11 @@ class TestTheProseHarvest:
         checked = DH.verify_harvest(harvested)
         assert checked["ok"] is True
         assert checked["failed"] == []
-        assert checked["checked"] == checked["fresh_total"] == 1219
+        assert checked["checked"] == checked["fresh_total"] == 1482
         assert checked["derivations_rechecked"] == 11
-        record = [r for r in harvested.all_records() if r.kind == "prose"][0]
+        record = [r for r in harvested.all_records()
+                  if r.kind == "prose"
+                  and r.source.startswith("prose:" + T.SOURCE)][0]
         changed = dataclasses.replace(record, says="changed")
 
         class _Changed:

@@ -5,6 +5,11 @@ already held by the repository, harvested with their full facets and sources.
 ``studies/NL_COMPOSITION_STUDY.md`` and measured by
 ``reasoning/nl_composition.py``).*
 
+*Last altered 16 December 2026 (Phase 304: bold-term prose definitions and
+YAML records -- study manifests and one packing witness -- join the harvest as
+kinds ``prose`` and ``yaml``, with their addresses and a live source check; the
+structured 1,213 records are unchanged).*
+
 *Last altered 16 December 2026 (Phase 303: prose definitions from the declared
 supplied document join the harvest as kind ``prose``, with the sentence address
 and a live source check; the structured 1,213 records are unchanged).*
@@ -498,9 +503,10 @@ def _harvest_derivations(h: Harvest) -> None:
 
 
 def _harvest_prose(h: Harvest) -> None:
-    """Read the declared prose definitions with their sentence addresses."""
+    """Read the declared prose and YAML language sources with addresses."""
+    from . import language_sources as ls
     from . import prose_definitions as pd
-    for row in pd.extract_records():
+    for row in tuple(pd.extract_records()) + tuple(ls.extract_prose_records()):
         record = Meaning(
             term=normalise_term(row["term"]), kind="prose",
             source=row["source"], says=row["says"],
@@ -508,6 +514,17 @@ def _harvest_prose(h: Harvest) -> None:
                     ("address", row["address"]),
                     ("pattern", row["pattern"])),
             complete=bool(row["gloss"] and row["address"] and row["says"]),
+            ref=row["address"])
+        h.add(record)
+    for row in ls.extract_yaml_records():
+        facets = (("gloss", row["gloss"]),
+                  ("address", row["address"]),
+                  ("pattern", row["pattern"])) + tuple(row.get("facets", ()))
+        record = Meaning(
+            term=normalise_term(row["term"]), kind="yaml",
+            source=row["source"], says=row["says"], facets=facets,
+            complete=bool(row.get("complete", True) and row["gloss"]
+                          and row["address"] and row["says"]),
             ref=row["address"])
         h.add(record)
 
@@ -627,6 +644,17 @@ def verify_harvest(harvested: Optional[Harvest] = None) -> Dict[str, object]:
             if not record.source.startswith("prose:"):
                 failures.append(f"{record.term} ({record.kind}): "
                                 f"source is not a prose source")
+        elif record.kind == "yaml":
+            for key in ("gloss", "address", "pattern"):
+                if not record.facet(key):
+                    failures.append(f"{record.term} ({record.kind}): "
+                                    f"missing {key}")
+            if record.ref != record.facet("address"):
+                failures.append(f"{record.term} ({record.kind}): "
+                                f"address does not match its source")
+            if not record.source.startswith("yaml:"):
+                failures.append(f"{record.term} ({record.kind}): "
+                                f"source is not a yaml source")
     for alias, target in sorted(h.aliases.items()):
         if target and target not in h.records:
             failures.append(f"alias {alias}: target {target!r} is not held")
@@ -707,6 +735,23 @@ def _join_facets(records: Sequence[Meaning]) -> str:
             chunks.append(
                 f"prose definition ({record.facet('pattern')}): "
                 f"{record.facet('gloss')}")
+        elif record.kind == "yaml":
+            parts = []
+            for key, label in (("title", "title"),
+                               ("question", "question"),
+                               ("verdict", "verdict"),
+                               ("deciding_figure", "deciding figure")):
+                value = record.facet(key)
+                if value:
+                    parts.append(f"{label}: {value}")
+            if parts:
+                chunks.append(
+                    f"yaml study record ({record.facet('pattern')}): "
+                    + "; ".join(parts))
+            else:
+                chunks.append(
+                    f"yaml record ({record.facet('pattern')}): "
+                    f"{record.facet('gloss')}")
         elif record.kind in ("element", "harmonic", "mathematics",
                              "derivation"):
             chunks.append(record.says)

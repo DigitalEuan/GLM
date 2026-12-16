@@ -4,6 +4,10 @@
 ``reasoning/prose_definition_tasks.py`` and ``studies/PROSE_DEFINITIONS_STUDY.md``
 before this module).*
 
+*Last altered 16 December 2026 (Phase 304: this study's report is scoped to
+its own declared source and excludes YAML records from the structured total,
+so the 6 of 6 marks stay true while later language sources join the harvest).*
+
 *Last altered 16 December 2026 (the structured-count check maps raw count keys
 to the declared display names before the stored measurement).*
 
@@ -57,6 +61,8 @@ _SOURCES: Tuple[str, ...] = (
     "reasoning/definition_harvest.py",
     "reasoning/nl_composition.py",
     "reasoning/nl_composition_tasks.py",
+    "reasoning/language_sources.py",
+    "reasoning/language_tasks.py",
     "knowledge/reader.py",
     "knowledge/answer.py",
     "runtime/router.py",
@@ -218,7 +224,8 @@ def prose_definition_report(session=None) -> Dict[str, object]:
         session = GeometricSession()
     h = dh.harvest()
     verification = dh.verify_harvest(h)
-    prose = [r for r in h.all_records() if r.kind == "prose"]
+    prose = [r for r in h.all_records()
+             if r.kind == "prose" and r.source.startswith("prose:" + T.SOURCE)]
     prose_terms = sorted(r.term for r in prose)
     fresh = extract_records()
     fresh_by_source = {r["source"]: r for r in fresh}
@@ -247,7 +254,8 @@ def prose_definition_report(session=None) -> Dict[str, object]:
     old_rows = _group(session, T.OLD_CONTROLS, True)
     p3 = all(row["passed"] for row in dialogue_rows)
 
-    structured = [r for r in h.all_records() if r.kind != "prose"]
+    structured = [r for r in h.all_records()
+                  if r.kind not in ("prose", "yaml")]
     raw_counts: Dict[str, int] = {}
     for record in structured:
         key = record.register if record.register else record.kind
@@ -267,7 +275,7 @@ def prose_definition_report(session=None) -> Dict[str, object]:
         "derivations": raw_counts.get("derivation", 0),
     }
     expected_counts = {k: v for k, v in nt.HARVEST_MINIMUMS.items()
-                       if k != "prose"}
+                       if k not in ("prose", "yaml")}
     structured_ok = (len(structured) == T.STRUCTURED_TOTAL
                      and structured_counts == expected_counts)
     p4 = structured_ok and all(row["passed"] for row in old_rows)

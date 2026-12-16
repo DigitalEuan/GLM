@@ -11,6 +11,8 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
+*Last altered 16 December 2026 (Phase 304, `WORK.yaml` row `machine-reading`: the language-source gap is taken in `LANGUAGE_SOURCES_STUDY.md` §1 before code with a second supplied prose document read by bold-term bullets, every study manifest `studies/*.yaml`, one supplied packing-witness YAML, eight questions, two refusal controls, three old controls and the marks L1-L6. `reasoning/language_sources.py` reads the 6 bullet definitions with their line addresses, 256 study manifests by title, question, verdict and deciding figure, and the witness with its exact rational side; `reasoning/definition_harvest.py` adds them as kind `prose` and kind `yaml`, so the harvest holds 1,482 records (1,213 structured, 12 prose, 257 YAML), all 1,482 pass the live source check and the 11 derivations re-derive. All 6 of 6 marks are met: 8 of 8 language questions answer with provenance, the two unknown terms refuse `no harvested definition`, the 3 old answers are kept, no float is on the language path, and `NL_COMPOSITION_STUDY.md` holds 8 of 8 marks and `PROSE_DEFINITIONS_STUDY.md` holds 6 of 6 marks with their stored measurements re-taken at 1,482 records from 14 sources; `test_language_sources.py` adds 13 tests. No held check ran and no Lean verification is claimed).*
+
 *Last altered 16 December 2026 (Phase 303, `WORK.yaml` row `machine-reading`: the prose-definition gap of Phase 302 is taken in `PROSE_DEFINITIONS_STUDY.md` §1 before code with one declared supplied canonical document, six terms, six questions, one refusal control, three old controls and the marks P1-P6. `reasoning/prose_definitions.py` reads the six definitions with their quoted sentence, sentence address, pattern and source; `reasoning/definition_harvest.py` adds them as kind `prose`, so the harvest holds 1,219 records (1,213 structured unchanged plus 6 prose), all 1,219 pass the live source check and the 11 derivations re-derive. All 6 of 6 marks are met: 6 of 6 prose questions answer with provenance, the unknown term refuses `no harvested definition`, the 3 old answers are kept, no float is on the prose path, and `NL_COMPOSITION_STUDY.md` still holds 8 of 8 marks with its stored measurement re-taken at 1,219 records from 13 sources; `test_prose_definitions.py` adds 17 tests. No held check ran and no Lean verification is claimed).*
 
 *Last altered 16 December 2026 (the rotated-rows-frame follow-up: the exact float-free frame for the 555 rotated rows is built in `reasoning/rotated_frame.py` and measured in `ROTATED_FRAME_STUDY.md` -- 555 rows, 295,465 squares, 176,654 rotated cells, 100,834,333 pairs decided with 0 overlaps and 0 ambiguous, 5 of 5 module marks plus F6, 9 tests; `tool rotated frame` and `tool rotated frame row 5` answer; 346 rows need translation into the stored box, width equals stored side for all 555, and the origin-anchored side-gap reading in `PACKING_METHOD_STUDY.md` §8 is corrected; the open row `rotated-rows-frame` is removed from `WORK.yaml` and §2.2; §2.5 item 6 and the `squares_in_squares` row are updated).*
@@ -982,6 +984,10 @@ that need deeper investigation and fixing/testing.
    Phase 303 added prose definitions from the supplied canonical squares
    document in
    [`PROSE_DEFINITIONS_STUDY.md`](studies/PROSE_DEFINITIONS_STUDY.md).
+   Phase 304 added language sources in
+   [`LANGUAGE_SOURCES_STUDY.md`](studies/LANGUAGE_SOURCES_STUDY.md): a second
+   supplied prose document read by bold-term bullets, every study manifest
+   YAML and one supplied packing-witness YAML read as meaning records.
    [`DIALOGUE_REST_STUDY.md`](studies/DIALOGUE_REST_STUDY.md) §7,
    [`STACKED_DIALOGUE_STUDY.md`](studies/STACKED_DIALOGUE_STUDY.md) §7.3,
    [`RESUMED_DIALOGUE_STUDY.md`](studies/RESUMED_DIALOGUE_STUDY.md) §7.4,

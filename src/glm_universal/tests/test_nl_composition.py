@@ -4,6 +4,10 @@
 ``reasoning/nl_composition_tasks.py`` and the measurement is stored in
 ``reasoning/_data/nl_composition_study.json``).*
 
+*Last altered 16 December 2026 (Phase 304: six bullet prose definitions and
+257 YAML records join the harvest, so the declared totals are 1,482 records
+from 14 source groups).*
+
 *Last altered 16 December 2026 (Phase 303: six prose definitions join the
 harvest, so the declared totals are 1,219 records from 13 source groups).*
 
@@ -38,6 +42,7 @@ class TestTheHarvest:
     def test_the_declared_minimum_counts_exactly(self, harvested):
         counts = {
             "prose": harvested.counts.get("prose", 0),
+            "yaml": harvested.counts.get("yaml", 0),
             "physics": harvested.counts.get("physics", 0),
             "chemistry": harvested.counts.get("chemistry", 0),
             "molecules": harvested.counts.get("molecules", 0),
@@ -52,15 +57,15 @@ class TestTheHarvest:
             "derivations": harvested.counts.get("derivation", 0),
         }
         assert counts == T.HARVEST_MINIMUMS
-        assert harvested.records_total == sum(counts.values()) == 1219
-        assert len(harvested.all_records()) == 1219
+        assert harvested.records_total == sum(counts.values()) == 1482
+        assert len(harvested.all_records()) == 1482
 
     def test_every_record_passes_the_live_source_check(self, harvested):
         checked = DH.verify_harvest(harvested)
         assert checked["ok"] is True
         assert checked["failed"] == []
-        assert checked["checked"] == 1219
-        assert checked["fresh_total"] == 1219
+        assert checked["checked"] == 1482
+        assert checked["fresh_total"] == 1482
         assert checked["derivations_rechecked"] == 11
 
     def test_a_record_without_meaning_or_source_fails(self, harvested):

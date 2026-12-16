@@ -1,0 +1,99 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 16 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: 6 of 6 marks met; 1,482 total records (1,213 structured, 12 prose and 257 YAML), 0 failed
+  live source checks, 8 of 8 questions answered with provenance, 2 of 2 unknown-term refusals kept, 3
+  of 3 old answers kept, no float site on the path, and 8 of 8 Phase 302 marks plus 6 of 6 Phase 303 marks
+  still hold.
+directives: []
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - reasoning/definition_harvest.py
+  - reasoning/language_sources.py
+  - reasoning/language_tasks.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: LANGUAGE_SOURCES_STUDY.md
+  test:
+  - test_language_sources.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: LANGUAGE_SOURCES_STUDY
+junctions: []
+last_altered: 16 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - L1
+  - L2
+  - L3
+  - L4
+  - L5
+  - L6
+  met:
+  - L1
+  - L2
+  - L3
+  - L4
+  - L5
+  - L6
+  missed: []
+perturbations: []
+phase: 304
+predecessors: []
+question: Can the definition harvest read definitions from more than one prose document and more than
+  one definition shape, and can it read YAML data — study manifests and a supplied packing witness — as
+  meaning records with addresses, exact fields and a live source check, without changing the 1,213 structured
+  meanings already held?
+recomputed_by: '`glm_universal.reasoning.language_sources.language_report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 0-what-this-document-is
+  heading: 0. What this document is
+- anchor: 1-what-is-pre-registered-before-code
+  heading: 1. What is pre-registered, before code
+- anchor: 2-the-marks
+  heading: 2. The marks
+- anchor: 3-the-language-sources
+  heading: 3. The language sources
+- anchor: 4-what-came-out
+  heading: 4. What came out
+- anchor: 5-what-is-not-claimed
+  heading: 5. What is not claimed
+- anchor: 6-how-another-source-joins
+  heading: 6. How another source joins
+- anchor: 7-re-running-it
+  heading: 7. Re-running it
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: Language sources in the meaning harvest — a second prose shape and YAML data read as language
+verdict: 'Yes on the declared benchmark. The harvest now holds 1,482 records: the 1,213 structured records
+  unchanged, 12 prose records (the six of Phase 303 and six bold-term bullet definitions from the supplied
+  contact-model document), and 257 YAML records (256 study manifests and the supplied 299-square packing
+  witness read with an exact rational side). The eight declared questions answer with provenance; the
+  two unknown terms refuse with the named gap; the old answers and the Phase 302 and 303 marks still hold.
+  `prose` is no longer one document or one shape, and YAML data is read as language.'
+wobble_deps: []

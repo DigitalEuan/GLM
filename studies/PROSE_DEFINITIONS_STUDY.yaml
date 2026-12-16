@@ -7,9 +7,10 @@
 # Last altered 16 December 2026 (study_manifest --sync).
 
 controls: []
-deciding_figure: 6 of 6 marks met; 6 prose definitions from one declared source, 1,219 total records (1,213
-  structured and 6 prose), 0 failed live source checks, 6 of 6 prose questions answered with provenance,
-  1 of 1 unknown-term refusal kept, 3 of 3 old answers kept, and 8 of 8 Phase 302 marks still hold.
+deciding_figure: 6 of 6 marks met; 6 prose definitions from one declared source, 1,219 records at this
+  study's close (1,213 structured and 6 prose), 0 failed live source checks, 6 of 6 prose questions answered
+  with provenance, 1 of 1 unknown-term refusal kept, 3 of 3 old answers kept, and 8 of 8 Phase 302 marks
+  still hold.
 directives: []
 evidence: []
 faculty: unknown
@@ -93,6 +94,7 @@ verdict: Yes on the declared benchmark. One declared supplied document gives six
   `legality`, `state`, `side`, `rational spinor` and `deficit` — each with the quoted defining sentence,
   the corpus address of its sentence, its pattern and a live source check from the file as supplied. The
   six declared questions compose those definitions through the same path; the structured harvest stays
-  at 1,213 records and the 8 of 8 marks of Phase 302 still hold. The harvest now holds 1,219 records from
-  13 source groups.
+  at 1,213 records and the 8 of 8 marks of Phase 302 still hold. At the close of Phase 303 the harvest
+  held 1,219 records from 13 source groups; Phase 304 adds 263 language records in a second prose shape
+  and YAML data (`LANGUAGE_SOURCES_STUDY.md`).
 wobble_deps: []

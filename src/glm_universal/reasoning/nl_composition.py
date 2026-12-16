@@ -5,6 +5,10 @@ composition over harvested meanings, with clear refusals.
 ``studies/NL_COMPOSITION_STUDY.md`` and ``reasoning/nl_composition_tasks.py``
 before this code or its measurement).*
 
+*Last altered 16 December 2026 (Phase 304: YAML study and witness records join
+the harvest and render through the same meaning path; the source digest covers
+the language modules too).*
+
 *Last altered 16 December 2026 (Phase 303: prose definition records join the
 harvest and render through the same meaning path; the source digest covers the
 prose modules too).*
@@ -603,6 +607,8 @@ _SOURCES: Tuple[str, ...] = (
     "reasoning/definition_harvest.py",
     "reasoning/prose_definitions.py",
     "reasoning/prose_definition_tasks.py",
+    "reasoning/language_sources.py",
+    "reasoning/language_tasks.py",
     "knowledge/reader.py",
     "knowledge/answer.py",
     "reasoning/measure_view.py",
@@ -684,6 +690,7 @@ def nl_composition_report(session=None) -> Dict[str, object]:
     counts_raw = dh.source_counts(h)
     counts = {
         "prose": counts_raw.get("prose", 0),
+        "yaml": counts_raw.get("yaml", 0),
         "physics": counts_raw.get("physics", 0),
         "chemistry": counts_raw.get("chemistry", 0),
         "molecules": counts_raw.get("molecules", 0),
