@@ -348,9 +348,15 @@
 # atlas witnesses are carried in `reasoning/cross_domain_atlas.py` as `tool atlas`,
 # marks X1-X6 in `EXACT_COMPARE_STUDY.md` §10, 8 tests; the folder row is no longer
 # unread).
+#
+# Also 17 December 2026 (Phase 315: the remaining `hiding_in_floats` open computation --
+# the capped decision lattice of `pirg_lattice` -- is carried in
+# `reasoning/pirg_decide.py` as `tool compare capped <N> <a>, <b>` with two English
+# routes; marks C1-C6 in `EXACT_COMPARE_STUDY.md` §11, 8 tests; ordinary `tool compare`
+# holds its 5 of 5 D marks).
 
 schema: glm-work/v1
-last_altered: 17 December 2026  # Phase 314: glm_vision_experiments_v14 absorbed; next task taken from hiding_in_floats
+last_altered: 17 December 2026  # Phase 315: capped rational comparison from pirg_lattice carried as tool compare capped
 
 items:
 

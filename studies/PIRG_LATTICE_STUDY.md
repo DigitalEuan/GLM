@@ -93,8 +93,9 @@ in Lean as `GLM.NearestFraction.farey_certificate`.
 
 * **Gives:** a decision that refuses when its declared cap cannot force it, and
   exact ratio recovery from a single residue mod `m`.
-* **Reaches:** nothing yet. The item is read in place and measured; the tree
-  does not import it, and no lane is wired.
+* **Reaches:** since Phase 315, the capped comparison lane `tool compare capped
+  <N> <a>, <b>` and two English routes through `reasoning/pirg_decide.py`;
+  the uncapped comparison and its five marks are unchanged (§7).
 * **Shows:** 26 of 26 groups, the five-case battery, the witness determinant,
   and the reconstruction.
 * **Does not give:** a new decision. The tree's `exact_compare` decides every
@@ -177,6 +178,27 @@ bracket of §3 as a second witness kind: the bracket bounds the value between
 two rationals, the anchor pins it in a residue class. The audit is the part the
 tree can use on any claimed residue it is given.
 
+## 7. The capped comparison lane (Phase 315)
+
+Declared 17 December 2026 in `EXACT_COMPARE_STUDY.md` §11 before code.
+`reasoning/pirg_decide.py` carries the supplied `decide(x, boundary, cap)`
+condition as a comparison lane:
+
+* `tool compare capped 100 1/3, 1/2` returns `cert_event` with the Farey
+  witness `[0/1, 1/3]` and determinant 1.
+* `tool compare capped 3 9/20, 2/5` returns `inconclusive` with `[1/3, 1/2]`,
+  because the bracket straddles the boundary; at cap 20 the same pair is
+  certified `cert_not_event` with `[4/9, 9/20]`.
+* The English routes `is 9/20 below 2/5 at cap 3` and `compare 1/3 and 1/2 at
+  cap 100` reach the lane.
+
+All six marks C1-C6 in `EXACT_COMPARE_STUDY.md` §11 hold, including a
+6,400-decision soundness grid with 0 wrong certificates and 0 bad witnesses.
+The supplied source brackets non-negative values only; the port refuses a
+negative value by name rather than give a wrong answer. Ordinary `tool
+compare` still holds its five D marks. No new report subject was added, and
+no held check ran.
+
 ## The folders, one at a time
 
 
@@ -188,10 +210,12 @@ it at all. Neither is a reading, and the census counts both.
 
 | folder | what it holds | verdict |
 |---|---|---|
-| `core/` | 4 Python files | named |
+| `core/` | 4 Python files | named; `decide.py` and the bracket of `pirg_core.py` taken in §7 |
 | `expand/` | 4 Python files: `anchor.py` (the Hensel anchors), `depth.py` (one helper with no caller), `extent.py` (the coprime count and a `dilate` that returns its input) | taken in §6 |
 | `results/` | 4 JSON result files | no code |
 | `spec/` | 2 markdown specifications | no code |
+
+*Last altered 17 December 2026 (Phase 315: §7 carries the capped comparison lane as `reasoning/pirg_decide.py` and `tool compare capped`; six marks C1-C6 in `EXACT_COMPARE_STUDY.md` §11 hold).*
 
 *Last altered 13 December 2026 (D23: the folder register -- every folder of the supplied item, with what it holds and its verdict).*
 

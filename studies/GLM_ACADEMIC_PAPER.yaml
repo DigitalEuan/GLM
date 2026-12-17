@@ -39,6 +39,7 @@ file_refs:
   - reasoning/exact_input.py
   - reasoning/indefinite_integral_tasks.py
   - reasoning/nl_composition.py
+  - reasoning/pirg_decide.py
   - reasoning/prose_code_tasks.py
   - reasoning/prose_codeblocks.py
   - reasoning/prose_paragraph_tasks.py
@@ -228,6 +229,7 @@ file_refs:
   - test_figures.py
   - test_inherited_graph.py
   - test_lean_address.py
+  - test_pirg_decide.py
   - test_vision_grid.py
   wheel: []
 follow_ups: []
@@ -508,6 +510,8 @@ sections:
   heading: 20. Escalation and Ladders
 - anchor: 21-addressing-the-geometry-as-an-index
   heading: '21. Addressing: The Geometry as an Index'
+- anchor: 2067-the-ten-cross-domain-witnesses-of-the-supplied-exact-arithmetic-atlas-phase-314
+  heading: 20.67 The ten cross-domain witnesses of the supplied exact-arithmetic atlas (Phase 314)
 - anchor: 2066-the-grid-half-of-glmvisionexperimentsv14-at-scale-on-the-supplied-arc50-tasks-phase-313
   heading: 20.66 The grid half of glm_vision_experiments_v14 at scale on the supplied ARC_50 tasks (Phase
     313)

@@ -21,6 +21,10 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 17 December 2026 (Phase 315: `tool compare capped` carries the
+ capped rational comparison from `pirg_lattice` through
+ `reasoning/pirg_decide.py`, with two English routes; marks C1-C6 in
+ `studies/EXACT_COMPARE_STUDY.md` §11).
 Last altered 17 December 2026 (Phase 314: `tool atlas` recomputes the ten
  cross-domain witnesses through `reasoning/cross_domain_atlas.py`, with its
  English phrase route; marks X1-X6 in `studies/EXACT_COMPARE_STUDY.md` §10).
@@ -586,6 +590,36 @@ def _compare(arg: str) -> ToolResult:
     """
     from ..reasoning import exact_compare as ec
     text = arg.strip()
+    if text.lower().startswith("capped"):
+        from ..reasoning import pirg_decide as pd
+        rest = text[len("capped"):].strip()
+        parts = rest.split(None, 1)
+        if len(parts) != 2:
+            return ToolResult(
+                False, "refused: give a positive cap and two exact rationals, "
+                "as 'tool compare capped 100 1/3, 1/2'")
+        cap_text, pair = parts
+        if not cap_text.isdigit() or int(cap_text) < 1:
+            return ToolResult(
+                False, f"refused: cap must be a positive integer, not "
+                f"{cap_text!r}")
+        if "," not in pair:
+            return ToolResult(
+                False, "refused: give two exact rationals after the cap, as "
+                "'tool compare capped 100 1/3, 1/2'")
+        left, right = (part.strip() for part in pair.split(",", 1))
+        if not left or not right:
+            return ToolResult(False, "refused: one side of the comparison is empty")
+        try:
+            answer = pd.compare_capped(left, right, int(cap_text))
+        except pd.PirgDecisionError as error:
+            return ToolResult(False, f"refused: {error}")
+        return ToolResult(True, pd.tool_text(answer), {
+            "left": answer["left"], "right": answer["right"],
+            "cap": answer["cap"], "verdict": answer["verdict"],
+            "status": answer["status"], "witness": answer["witness"],
+            "determinant": answer["determinant"],
+            "exact_order": answer["exact_order"]})
     if "," not in text:
         return ToolResult(
             False, "refused: give two written reals, as 'tool compare 1/3 + "
@@ -3609,7 +3643,9 @@ TOOLS: Tuple[Tool, ...] = (
          "exactly: which of two written reals is below the other, the precision "
          "at which they separated with both rationals as its certificate, the "
          "refusal when the declared budget runs out first, and the 53-bit "
-         "rounded answer beside it as the control", "derive", (),
+         "rounded answer beside it as the control; `tool compare capped <N> "
+         "<a>, <b>` is the capped rational comparison with a Farey witness "
+         "or an honest inconclusive verdict", "derive", (),
          "studies/EXACT_COMPARE_STUDY.md", _compare,
          takes="two written reals, as '1/3 + 2^-60, 1/3'"),
     Tool("recognize", "reasoning.exact_input", "a decimal within a tolerance "
@@ -3987,6 +4023,14 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
     (r"compare (?:the )?(?:measurement|interval|floor) (?:from )?(.+?) to "
      r"(.+?) (?:with|against|to) (.+)",
      "tool measurement {1}, {2} against {3}"),
+    # 17 December 2026 (Phase 315): the capped rational comparison from
+    # pirg_lattice, with its declared denominator cap in the sentence.
+    (r"is (.+?) (?:below|less than|smaller than|under) (.+?) "
+     r"(?:at|with) (?:denominator )?cap (?:of )?(\d+)",
+     "tool compare capped {3} {1}, {2}"),
+    (r"compare (.+?) (?:with|and|to) (.+?) (?:at|with) "
+     r"(?:denominator )?cap (?:of )?(\d+)",
+     "tool compare capped {3} {1}, {2}"),
     (r"is (.+?) (?:below|less than|smaller than|under) (.+)",
      "tool compare {1}, {2}"),
     (r"compare (.+?) (?:with|and|to) (.+)", "tool compare {1}, {2}"),

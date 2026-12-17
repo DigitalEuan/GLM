@@ -1,5 +1,19 @@
 # Whiteboard — the round in progress
 
+## No round in flight — capped rational comparison from pirg_lattice (17 December 2026, Phase 315)
+
+**The line.** Carry the last open computation of `hiding_in_floats`: the `pirg_lattice` decision lattice as a comparison lane under `tool compare`. The first ready `WORK.yaml` row is `machine-reading`; its remaining gaps touch shared harvest modules and would make held stored measurements stale, so this round takes the item's remaining computation as a separate module and leaves those measurements alone.
+
+**Declared before code.** `EXACT_COMPARE_STUDY.md` §11 declared marks C1–C6 and the five battery cases, including the soundness grid and named refusals.
+
+**What was built.** `reasoning/pirg_decide.py` ports `decide(x, boundary, cap)` with the Farey bracket, determinant and `inconclusive` refusal. `tool compare capped <N> <a>, <b>` and the routes `is 9/20 below 2/5 at cap 3` and `compare 1/3 and 1/2 at cap 100` answer. Negative values and non-rational sides are refused by name because the supplied bracket covers non-negative rationals only. Ordinary `tool compare` is unchanged; no report subject or held report answer was touched.
+
+**Seen.** All 6 of 6 C marks hold: the five battery cases match, the 6,400-decision grid has 0 wrong certificates and 0 bad witnesses, cap 3 is `inconclusive` for `9/20` against `2/5` while cap 20 certifies `cert_not_event`, refusals name their faults, and no float site or certain float division sits in the module. `test_pirg_decide.py` adds 8 tests; all pass beside `test_exact_compare.py` (22 tests total in that run). `GLM.py -q` reaches the lane through both English routes.
+
+**Not run.** No held check ran and no Lean verification is claimed.
+
+**Next.** The `hiding_in_floats` computations are wired. The item record can be reviewed for acceptance, and the `pirg_lattice` record can be advanced when the owner agrees.
+
 ## No round in flight — glm_vision_experiments_v14 absorbed; exact cross-domain atlas tool (17 December 2026, Phase 314)
 
 **The line.** Complete the supplied `glm_vision_experiments_v14` item through the intake ladder without Lean or held checks, then take the next open planned task: carry the ten cross-domain witnesses of the supplied `atlas_of_exact-arithmetic_discoveries` into the package.

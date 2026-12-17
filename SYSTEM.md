@@ -12,6 +12,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 17 December 2026 (Phase 315: `tool compare capped <N> <a>, <b>` carries the capped rational comparison from the supplied `pirg_lattice` decision oracle through `reasoning/pirg_decide.py`, with two English routes; 6 of 6 C marks in `EXACT_COMPARE_STUDY.md` §11 and 8 tests).*
+
 *Last altered 17 December 2026 (Phase 314: `glm_vision_experiments_v14` is completed and absorbed with `lean_not_owed`, its `tool vision grid` route, and 11 of 11 study marks; the ten cross-domain atlas witnesses are carried exactly in `reasoning/cross_domain_atlas.py` and exposed through `tool atlas`).*
 
 *Last altered 17 December 2026 (Phase 313: `tool vision grid` reads the grid half of `glm_vision_experiments_v14` at scale over the supplied ARC_50 tasks through `reasoning/vision_grid.py`; 6 of 6 marks V1-V6 in `VISION_INSPECTION_STUDY.md` §8 and 7 tests; 600 proposals, 548 cut (137/150), 1 verified rule solving its test, 0 wrong and 49 refused).*
