@@ -4,9 +4,9 @@
 
 **Question.** How should YAML tags be read when the supplied documents carry no explicit tags — do any of the 50 supplied YAML files under `source_material/` carry an explicit tag, and can the harvest record that zero with a scanner proved by positive and negative controls while keeping the earlier 1,703 records and marks intact?
 
-**Verdict.** No supplied document carries an explicit tag. All 50 files (33 under `ToDo/`, 16 under `done/` and the ledger `INTAKE.yaml`, 78,915 lines) parse with `yaml.BaseLoader` and yield 0 explicit tag events and 0 parse errors; the scanner finds the declared tags on all 7 positive controls and none on all 5 negative controls, so the zero is measured and not a scanner failure. The round adds no tag record and no `yaml:tag` pattern record: the harvest holds 1,704 records (1,214 structured, 45 prose and 445 YAML: 266 study manifests including this study's own, 1 witness, 61 scalar paths, 75 slice scalars, 2 slice aliases and 40 non-scalar nodes). All 6 of 6 marks hold; the four old answers and the marks of Phases 302 to 310, 316 and 318 still hold; and `Q-004` is answered.
+**Verdict.** No supplied document carries an explicit tag. All 50 files (33 under `ToDo/`, 16 under `done/` and the ledger `INTAKE.yaml`; at least 78,890 lines) parse with `yaml.BaseLoader` and yield 0 explicit tag events and 0 parse errors; the scanner finds the declared tags on all 7 positive controls and none on all 5 negative controls, so the zero is measured and not a scanner failure. The round adds no tag record and no `yaml:tag` pattern record: the harvest holds 1,704 records (1,214 structured, 45 prose and 445 YAML: 266 study manifests including this study's own, 1 witness, 61 scalar paths, 75 slice scalars, 2 slice aliases and 40 non-scalar nodes). All 6 of 6 marks hold; the four old answers and the marks of Phases 302 to 310, 316 and 318 still hold; and `Q-004` is answered.
 
-**Deciding figure.** 6 of 6 marks met; 50 supplied YAML files read (33 ToDo, 16 done, 1 ledger; 78,915 lines) with 0 parse errors and 0 explicit tag events; 7 of 7 positive controls and 5 of 5 negative controls pass; 1,704 total records (1,214 structured, 45 prose and 445 YAML), 0 failed live source checks, 0 `yaml:tag` records, 2 of 2 unknown-term refusals kept, 4 of 4 old answers kept, no float site on the path, and the Phase 302 (8 of 8), 303 (6 of 6), 304 (6 of 6), 305 (6 of 6), 306 (6 of 6), 307 (6 of 6), 308 (6 of 6), 309 (6 of 6), 310 (6 of 6), 316 (6 of 6) and 318 (6 of 6) marks still hold.
+**Deciding figure.** 6 of 6 marks met; 50 supplied YAML files read (33 ToDo, 16 done, 1 ledger; at least 78,890 lines) with 0 parse errors and 0 explicit tag events; 7 of 7 positive controls and 5 of 5 negative controls pass; 1,704 total records (1,214 structured, 45 prose and 445 YAML), 0 failed live source checks, 0 `yaml:tag` records, 2 of 2 unknown-term refusals kept, 4 of 4 old answers kept, no float site on the path, and the Phase 302 (8 of 8), 303 (6 of 6), 304 (6 of 6), 305 (6 of 6), 306 (6 of 6), 307 (6 of 6), 308 (6 of 6), 309 (6 of 6), 310 (6 of 6), 316 (6 of 6) and 318 (6 of 6) marks still hold.
 
 **Recomputed by.** `glm_universal.reasoning.yaml_tags.yaml_tags_report`
 
@@ -15,6 +15,8 @@
 *Created 17 December 2026 (Phase 319; pre-registered before code).*
 
 *Last altered 17 December 2026 (Phase 319: the study records the YAML tags census and its measurement).*
+
+*Last altered 17 December 2026 (Phase 320 review: the line count is stated as the declared minimum, because the ledger INTAKE.yaml grows with each intake record).*
 
 ## 0. What this document is
 
@@ -61,7 +63,7 @@ Declared before the first run:
 
 | mark | result |
 |---|---|
-| **T1** | met: 50 supplied YAML files read (33 `ToDo`, 16 `done`, 1 ledger), 78,915 lines, 7,842,568 bytes, 0 parse errors, non-empty source digest. |
+| **T1** | met: 50 supplied YAML files read (33 `ToDo`, 16 `done`, 1 ledger), at least 78,890 lines, 0 parse errors, non-empty source digest. |
 | **T2** | met: 0 explicit tag events, 0 files with tags, 0 `yaml:tag` records; the harvest holds 45 prose and 445 YAML records (266 studies, 1 witness, 61 scalar paths, 75 slice scalars, 2 slice aliases, 40 non-scalar nodes, 0 tags), 1,214 structured records and 1,704 total records; no record is added. |
 | **T3** | met: 7 of 7 positive controls yield their declared tags; 5 of 5 negative controls yield 0 tags. |
 | **T4** | met: the earlier 1,703 records are intact; 1,704 of 1,704 records pass the live source check, 0 failed, 11 derivations re-derived; 4 of 4 old answers kept; both unknown terms refuse `no harvested definition`. |

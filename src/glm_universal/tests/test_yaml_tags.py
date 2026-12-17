@@ -7,6 +7,10 @@ harvest totals without a tag record, the live source check, the refusals, the
 old answers, the absence of a float on the path, and the stored measurement.
 
 *Created 17 December 2026 (Phase 319).*
+
+*Last altered 17 December 2026 (Phase 320 review: the census line count is
+checked against the declared minimum and the byte count is only positive,
+because the ledger INTAKE.yaml grows with each intake record).*
 """
 
 from __future__ import annotations
@@ -53,9 +57,8 @@ class TestTheTagCensus:
             "ledger": 1, "other": 0}
         assert scan["buckets"]["ToDo"] == 33
         assert scan["buckets"]["done"] == 16
-        assert scan["lines_total"] == 78915
         assert scan["lines_total"] >= T.LINE_MINIMUM
-        assert scan["bytes_total"] == 7842568
+        assert scan["bytes_total"] > 0
         assert scan["parse_errors"] == []
         assert scan["tag_count"] == 0
         assert scan["files_with_tags"] == []
@@ -240,8 +243,8 @@ class TestTheMeasurement:
         assert stored["scan"]["files_total"] == 50
         assert stored["scan"]["buckets"] == {
             "ToDo": 33, "done": 16, "ledger": 1, "other": 0}
-        assert stored["scan"]["lines_total"] == 78915
-        assert stored["scan"]["bytes_total"] == 7842568
+        assert stored["scan"]["lines_total"] >= T.LINE_MINIMUM
+        assert stored["scan"]["bytes_total"] > 0
         assert stored["scan"]["tag_count"] == 0
         assert stored["scan"]["files_with_tags"] == []
         assert stored["scan"]["tag_events"] == []

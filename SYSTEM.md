@@ -12,6 +12,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 17 December 2026 (Phase 320: the supplied school facts item is completed and absorbed into `reasoning/science_facts` and `runtime/semantic_plan`, 4 of 4 marks I1-I4, filed in `source_material/done/school_facts.txt`; the school facts paragraph notes the absorption).*
+
 *Last altered 17 December 2026 (Phase 319: the YAML tags census scans all 50 supplied YAML files with `reasoning/yaml_tags.py` — 0 explicit tag events and 0 parse errors, proved by 7 positive and 5 negative controls — adds no record, and answers `Q-004`; the supplied `ARC_AGI` item is absorbed on its measured study into `reasoning/arc_relation_graph` and `runtime/toolbox`).*
 
 *Last altered 17 December 2026 (Phase 318: YAML non-scalar nodes below the root of the supplied `LEECHLEAN_STUDY.yaml` join the language harvest as 40 `yaml:non-scalar` records (14 mappings and 26 sequences, 18 empty sequences) read by `reasoning/yaml_nodes.py`, with marks N1-N6 in `YAML_NODES_STUDY.md` §1 and 25 tests; the harvest holds 1,703 records, 444 of them YAML).*
@@ -195,7 +197,9 @@ water row and the semantic lexicon's `measured_in` relation), so the value
 exists once; the other two are supplied rows that carry the condition they hold
 at.  A subject no row holds refuses and names the subject.  The supply is the
 intake item `school_facts`, and [`studies/SCHOOL_FACTS_STUDY.md`](studies/SCHOOL_FACTS_STUDY.md)
-is its study.
+is its study.  The item is completed and absorbed into `reasoning/science_facts`
+and `runtime/semantic_plan` on 17 December 2026 (Phase 320), 4 of 4 marks I1-I4,
+and filed in `source_material/done/school_facts.txt`.
 
 *Split out of [`STATUS.md`](STATUS.md) in Phase 111, so that the status
 document can be a list of what is still to do. This file holds the present

@@ -334,12 +334,12 @@
    "ledger": 1,
    "other": 0
   },
-  "bytes_total": 7842568,
+  "bytes_total": 7844016,
   "files": [
    {
     "bucket": "ledger",
-    "bytes": 612910,
-    "lines": 9237,
+    "bytes": 614358,
+    "lines": 9276,
     "path": "source_material/INTAKE.yaml",
     "tags": 0
    },
@@ -689,7 +689,7 @@
   ],
   "files_total": 50,
   "files_with_tags": [],
-  "lines_total": 78915,
+  "lines_total": 78954,
   "parse_errors": [],
   "tag_count": 0,
   "tag_events": []
@@ -698,7 +698,7 @@
   "by_pattern": {},
   "records": 0,
   "sources": {
-   "yaml_tags": "a38c22b090991c95d9f8b25639dafa3e352cbf0476771429dc635cbdb534a834"
+   "yaml_tags": "afca4cb864e28c21f05e989540f487893d3c7b17ab1de1ad875c2782b9084709"
   }
  },
  "structured": {

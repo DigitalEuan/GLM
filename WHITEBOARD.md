@@ -1,5 +1,17 @@
 # Whiteboard — the round in progress
 
+## No round in flight — supplied school facts item absorbed (17 December 2026, Phase 320)
+
+**The line.** Complete the next supplied `source_material/ToDo` item that does not wait on the owner or held checks: `school_facts`.
+
+**What was built.** `SCHOOL_FACTS_STUDY.md` now tabulates its four marks I1–I4 as met in the manifest and states the criterion and result. `lean_not_owed` is recorded against it, acceptance quotes the study with 4 of 4 marks, and the item advances `tested -> measured -> absorbed` into `source_material/done/school_facts.txt`, absorbed into `reasoning/science_facts` and `runtime/semantic_plan`.
+
+**Seen.** All 4 of 4 marks I1–I4 hold in the manifest; acceptance is recorded; the two named tests pass again at absorption (`test_science_facts.py` 19, `test_school_forty.py` 25); the forty reads 25 as supplied and 26 as read, 0 wrong, 12 of 12 marks; `intake check` reports 0 errors.
+
+**Not run.** No held check ran and no Lean verification is claimed.
+
+**Next.** `40_questions` is a tested item whose study already holds 12 of 12 marks; its record is the next candidate.
+
 ## No round in flight — YAML tags census and the ARC_AGI item absorbed (17 December 2026, Phase 319)
 
 **The line.** Take `Q-004`: how YAML tags should be read when the supplied documents carry no explicit tags. Also complete a supplied `source_material/ToDo` item that works and is tested.
@@ -8,7 +20,7 @@
 
 **What was built.** `reasoning/yaml_tags.py` scans every `.yaml` and `.yml` file under `source_material/` with `yaml.parse` and `yaml.BaseLoader`; every parse event with a non-null `tag` is an explicit tag recorded with file, line, column, event and tag. `extract_records()` returns `()` and the reserved `yaml:tag` pattern matches nothing. The earlier language modules cover the new files in their digests. `ARC_AGI` was accepted with `lean_not_owed` and all 6 marks G1–G6, advanced `tested -> measured -> absorbed` into `source_material/done/ARC_AGI/`, and absorbed into `reasoning/arc_relation_graph` and `runtime/toolbox`.
 
-**Seen.** All 6 of 6 marks hold: 50 supplied YAML files (33 `ToDo`, 16 `done`, 1 ledger; 78,915 lines, 7,842,568 bytes) with 0 parse errors and 0 explicit tag events; 7 of 7 positive controls and 5 of 5 negative controls pass; the harvest holds 1,704 records (1,214 structured, 45 prose and 445 YAML: 266 study manifests, 1 witness, 61 scalar paths, 75 slice scalars, 2 slice aliases, 40 non-scalar nodes and 0 tags); 1,704 of 1,704 pass the live source check; 4 old answers stay kept; both unknown terms refuse; no float site is on the path; and the 302–310, 316 and 318 marks hold with stored measurements re-taken. `test_yaml_tags.py` has 30 tests. `intake check` reports 0 errors and `ARC_AGI` is filed in `done/`.
+**Seen.** All 6 of 6 marks hold: 50 supplied YAML files (33 `ToDo`, 16 `done`, 1 ledger; at least 78,890 lines) with 0 parse errors and 0 explicit tag events; 7 of 7 positive controls and 5 of 5 negative controls pass; the harvest holds 1,704 records (1,214 structured, 45 prose and 445 YAML: 266 study manifests, 1 witness, 61 scalar paths, 75 slice scalars, 2 slice aliases, 40 non-scalar nodes and 0 tags); 1,704 of 1,704 pass the live source check; 4 old answers stay kept; both unknown terms refuse; no float site is on the path; and the 302–310, 316 and 318 marks hold with stored measurements re-taken. `test_yaml_tags.py` has 30 tests. `intake check` reports 0 errors and `ARC_AGI` is filed in `done/`.
 
 **Not run.** No held check ran and no Lean verification is claimed.
 

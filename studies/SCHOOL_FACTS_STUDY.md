@@ -11,13 +11,15 @@ forty questions move?
 **Verdict.** Four rows answer the four questions on the ordinary path, and two
 of the four were **already held** by the tree — water is in the molecule
 register and force is `measured_in` newton in the semantic lexicon — so those
-two rows are read and not copied.  Of the forty, 19 answer as supplied and 20
-as the machine reads them, 0 wrong in either pass, and the four cases are the
-only ones that move.
+two rows are read and not copied.  When measured, 19 of the forty answered as
+supplied and 20 as the machine reads them, 0 wrong in either pass, and the four
+cases were the only ones that moved.  Later school-form rounds raise the forty
+to 25 answered as supplied and 26 as read, 0 wrong, 12 of 12 marks on
+`SCHOOL_FORTY_STUDY`; the four facts stay answered.
 
 **Deciding figure.** 40 cases: 15 answered before the supply and 19 after, 16
-and 20 as read, 0 confidently wrong in either pass, and 4 rows of which 2 read
-a register the tree already kept.
+and 20 as read, 0 confidently wrong in either pass, 4 rows of which 2 read a
+register the tree already kept, and 4 of 4 marks I1–I4 hold.
 
 **Recomputed by.** `glm_universal.evaluation.school_forty.school_report`
 
@@ -40,7 +42,7 @@ registered item rather than as a hand edit of a register.*
 ## 0. What this document is
 
 The record of one supply.  The item is
-[`source_material/ToDo/school_facts.txt`](../source_material/ToDo/school_facts.txt)
+[`source_material/done/school_facts.txt`](../source_material/done/school_facts.txt)
 (kind: data); its record is `school_facts` in
 [`source_material/INTAKE.yaml`](../source_material/INTAKE.yaml).
 
@@ -64,6 +66,11 @@ correction is kept here, not dropped.
 
 **Last altered 11 December 2026** (the measurement: 19 answered as supplied and
 20 as read, 0 wrong, 10 of 10 marks on the forty).
+
+**Last altered 17 December 2026** (Phase 320: the four measured marks I1–I4
+are tabulated as met in the manifest, the criterion and result are stated, and
+the item is completed through the intake ladder and filed in
+`source_material/done/school_facts.txt`).
 
 ## 1. What the item offers, and what is taken
 
@@ -105,6 +112,8 @@ place is the measurement; there was no pass before it.
 | **I3** | the help it gives | of the forty, at least the four cases answer as supplied, no case answers wrongly, and no case that answered before stops answering |
 | **I4** | no regression | the touched test files pass, and the planner's stored measurement moves in its digest and its frame count only |
 
+The study fails as a whole if any mark fails.
+
 ## 4. Controls
 
 * **Before.** The same forty questions through the same path, before the supply:
@@ -135,7 +144,7 @@ verified.  The wider Lean debt of the school rounds stays on `STATUS.md` §2.3.
 
 ## 7. Files
 
-* The item, `source_material/ToDo/school_facts.txt`.
+* The item, `source_material/done/school_facts.txt` (filed here on absorption, 17 December 2026).
 * The register and its reading:
   [`reasoning/science_facts.py`](../src/glm_universal/reasoning/science_facts.py).
 * The frame: `frame_science_fact` in
@@ -163,12 +172,19 @@ moved by the reading: school-20
 | `school-11` | refused, one fact away | right | `newton`, read from the semantic lexicon |
 | `school-15` | refused, one fact away | right | `proton`, supplied |
 
-| mark | declared | measured |
+| mark | declared | result |
 |---|---|---|
-| **I1** | the named tests pass | pass, 19 and 24 tests |
-| **I2** | no Lean claimed | held: none written, none claimed |
-| **I3** | the four answer, none wrong, none lost | 19 of 40 against 15, 0 wrong, nothing lost |
-| **I4** | no regression | pass |
+| **I1** | the named tests pass | met: pass, 19 and 25 tests |
+| **I2** | no Lean claimed | met: none written, none claimed |
+| **I3** | the four answer, none wrong, none lost | met: 19 of 40 against 15, 0 wrong, nothing lost |
+| **I4** | no regression | met: pass |
+
+All 4 of 4 marks hold.
+
+**Later rounds.** Phases 305–310 added school forms to the same forty: the
+current `tool school` reports 25 answered as supplied and 26 as read, 0 wrong,
+12 of 12 marks on `SCHOOL_FORTY_STUDY`.  The four facts of this item are still
+answered, and the four cases above stay the cases this supply moved.
 
 The four cases are the only ones that move, and no case answers wrongly in
 either pass.  The
