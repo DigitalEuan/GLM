@@ -53,6 +53,7 @@ file_refs:
   - reasoning/vision_faculties.py
   - reasoning/vision_grid.py
   - reasoning/vision_stack.py
+  - reasoning/yaml_aliases.py
   - reasoning/yaml_grammar.py
   - reasoning/yaml_grammar_tasks.py
   - runtime/router.py
@@ -231,6 +232,7 @@ file_refs:
   - test_lean_address.py
   - test_pirg_decide.py
   - test_vision_grid.py
+  - test_yaml_aliases.py
   wheel: []
 follow_ups: []
 hand_fields: []
@@ -453,6 +455,7 @@ related:
 - VAGUENESS_STUDY
 - VISION_INSPECTION_STUDY
 - WOBBLE_LANDSCAPE_STUDY
+- YAML_ALIASES_STUDY
 - YAML_GRAMMAR_STUDY
 - ZERO_STORAGE_STUDY
 - ZERO_STORAGE_V5_STUDY
@@ -510,6 +513,10 @@ sections:
   heading: 20. Escalation and Ladders
 - anchor: 21-addressing-the-geometry-as-an-index
   heading: '21. Addressing: The Geometry as an Index'
+- anchor: 2069-yaml-anchors-and-aliases-over-a-declared-slice-phase-316
+  heading: 20.69 YAML anchors and aliases over a declared slice (Phase 316)
+- anchor: 2068-the-capped-rational-comparison-from-pirglattice-phase-315
+  heading: 20.68 The capped rational comparison from pirg_lattice (Phase 315)
 - anchor: 2067-the-ten-cross-domain-witnesses-of-the-supplied-exact-arithmetic-atlas-phase-314
   heading: 20.67 The ten cross-domain witnesses of the supplied exact-arithmetic atlas (Phase 314)
 - anchor: 2066-the-grid-half-of-glmvisionexperimentsv14-at-scale-on-the-supplied-arc50-tasks-phase-313

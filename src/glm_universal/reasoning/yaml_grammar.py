@@ -5,6 +5,10 @@ supplied YAML document by a general grammar.
 ``reasoning/yaml_grammar_tasks.py`` and ``studies/YAML_GRAMMAR_STUDY.md``
 before this module).*
 
+*Last altered 17 December 2026 (Phase 316: the module digest also covers the
+YAML anchors-and-aliases reader and its declared tasks; the stored measurement
+is re-taken with the new slice records and this round's study manifest).*
+
 This module adds the language-source shape named before it: a general YAML
 grammar that reads nested mappings, sequences and scalar leaves, with the YAML
 path as each record's term and address.  It uses ``yaml.BaseLoader`` so every
@@ -40,6 +44,8 @@ DATA_PATH = (Path(__file__).resolve().parent / "_data"
 _SOURCES: Tuple[str, ...] = (
     "reasoning/yaml_grammar.py",
     "reasoning/yaml_grammar_tasks.py",
+    "reasoning/yaml_aliases.py",
+    "reasoning/yaml_alias_tasks.py",
     "reasoning/prose_paragraphs.py",
     "reasoning/prose_paragraph_tasks.py",
     "reasoning/prose_codeblocks.py",

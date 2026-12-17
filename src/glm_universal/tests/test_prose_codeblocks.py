@@ -127,9 +127,9 @@ class TestTheCodeblockHarvest:
         checked = DH.verify_harvest(harvested)
         assert checked["ok"] is True
         assert checked["failed"] == []
-        assert checked["checked"] == checked["fresh_total"] == 1584
+        assert checked["checked"] == checked["fresh_total"] == 1662
         assert checked["counts"].get("prose", 0) == 45
-        assert checked["counts"].get("yaml", 0) == 325
+        assert checked["counts"].get("yaml", 0) == 403
         assert checked["derivations_rechecked"] == 11
         fresh = PC.extract_records()
         assert len(fresh) == T.MINIMUM_NEW_RECORDS
@@ -262,7 +262,7 @@ class TestTheCodeblockComposition:
                        P305.OBJECT_TABLE_PATTERN, P305.TERM_TABLE_PATTERN,
                        P305.BULLET_PATTERN}) == 15
         yaml_rows = [r for r in all_records if r.kind == "yaml"]
-        assert len(yaml_rows) == 325
+        assert len(yaml_rows) == 403
         assert sum(1 for r in yaml_rows
                    if r.facet("pattern") == "yaml:witness") == 1
 
@@ -286,9 +286,9 @@ class TestTheMeasurement:
             T.NOTATION_PATTERN: 8,
             T.EQUATION_PATTERN: 3,
         }
-        assert stored["language"]["counts"] == {"prose": 45, "yaml": 325}
+        assert stored["language"]["counts"] == {"prose": 45, "yaml": 403}
         assert stored["language"]["yaml"] == {
-            "studies": 263, "witness": 1, "yaml": 325}
+            "studies": 264, "witness": 1, "yaml": 403}
         assert stored["structured"]["records_total"] == 1214
         assert stored["structured"]["intact"] is True
         for key, held in (("phase_302", 8), ("phase_303", 6),

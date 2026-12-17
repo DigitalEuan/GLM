@@ -16,6 +16,8 @@
 
 *Last altered 16 December 2026 (Phase 308: the study records the general YAML grammar and its measurement).*
 
+*Last altered 17 December 2026 (Phase 316: the `YAML_ALIASES_STUDY.md` manifest and its 77 slice records join the harvest; the live check now covers 1,662 records (1,214 structured, 45 prose and 403 YAML) and the stored measurement is re-taken).*
+
 *Last altered 16 December 2026 (Phase 310: the new `INDEFINITE_INTEGRAL_STUDY.md` manifest and the indefinite-integral form join the harvest; the live check now covers 1,583 records (1,214 structured, 45 prose and 324 YAML) and the stored measurement is re-taken).*
 
 *Last altered 16 December 2026 (Phase 309: the new `SCHOOL_PHRASES_STUDY.md` manifest joins the harvest; the live check now covers 1,583 records and the stored measurement is re-taken. The spoken-power round is in `SCHOOL_PHRASES_STUDY.md`).*

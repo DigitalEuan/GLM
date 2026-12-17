@@ -5,6 +5,10 @@ composition over harvested meanings, with clear refusals.
 ``studies/NL_COMPOSITION_STUDY.md`` and ``reasoning/nl_composition_tasks.py``
 before this code or its measurement).*
 
+*Last altered 17 December 2026 (Phase 316: the module digest also covers the
+YAML anchors-and-aliases reader and its declared tasks; the stored measurement
+is re-taken with the new slice records and this round's study manifest).*
+
 *Last altered 16 December 2026 (Phase 304: YAML study and witness records join
 the harvest and render through the same meaning path; the source digest covers
 the language modules too).*
@@ -633,6 +637,8 @@ _SOURCES: Tuple[str, ...] = (
     "reasoning/prose_paragraph_tasks.py",
     "reasoning/yaml_grammar.py",
     "reasoning/yaml_grammar_tasks.py",
+    "reasoning/yaml_aliases.py",
+    "reasoning/yaml_alias_tasks.py",
     "knowledge/reader.py",
     "knowledge/answer.py",
     "reasoning/measure_view.py",

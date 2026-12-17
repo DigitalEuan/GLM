@@ -85,15 +85,15 @@ class TestTheHarvest:
             "derivations": harvested.counts.get("derivation", 0),
         }
         assert counts == T.HARVEST_MINIMUMS
-        assert harvested.records_total == sum(counts.values()) == 1584
-        assert len(harvested.all_records()) == 1584
+        assert harvested.records_total == sum(counts.values()) == 1662
+        assert len(harvested.all_records()) == 1662
 
     def test_every_record_passes_the_live_source_check(self, harvested):
         checked = DH.verify_harvest(harvested)
         assert checked["ok"] is True
         assert checked["failed"] == []
-        assert checked["checked"] == 1584
-        assert checked["fresh_total"] == 1584
+        assert checked["checked"] == 1662
+        assert checked["fresh_total"] == 1662
         assert checked["derivations_rechecked"] == 11
 
     def test_a_record_without_meaning_or_source_fails(self, harvested):

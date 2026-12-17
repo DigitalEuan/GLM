@@ -1,14 +1,18 @@
 # Whiteboard — the round in progress
 
-## Next task prepared — YAML anchors and aliases (Phase 316, not started)
+## No round in flight — YAML anchors and aliases over a declared slice (17 December 2026, Phase 316)
 
 **The line.** The first ready `WORK.yaml` row is `machine-reading`. Its open line names YAML tags, anchors, aliases and non-scalar nodes, and says the general grammar reads one declared source.
 
-**Prepared slice.** `source_material/ToDo/leechlean/2_LEECHLEAN_STUDY/INTAKE_snapshot.yaml`, records `items[11]` (`devops_ladder`) and `items[12]` (`GLM_Pipeline_Kit`). Each has an anchor on `studies` and an alias at `evidence` (`*id001`, `*id002`). The slice is two records; the rest of the 45-item file is not read. `yaml.compose` exposes the shared node, and `yaml.BaseLoader` resolves the alias without building a float.
+**Declared before code.** `YAML_ALIASES_STUDY.md` §1 and `reasoning/yaml_alias_tasks.py` declare marks A1–A6, the two-record slice `items[11]` and `items[12]` of `source_material/ToDo/leechlean/2_LEECHLEAN_STUDY/INTAKE_snapshot.yaml`, the 75 scalar paths, the 2 alias paths, 8 questions, 2 refusals, 4 old controls and the expected harvest counts.
 
-**Planned marks (to declare in a study before code).** A1: the harvest holds the declared scalar leaves of the two records, records the alias paths, and does not duplicate scalar records for the alias. A2: the live source check re-extracts the slice and fails on a changed field. A3: eight declared questions answer with provenance, including an alias path. A4: the earlier records and marks stay intact. A5: no float site is on the new path. A6: the earlier language studies hold with current stored measurements.
+**What was built.** `reasoning/yaml_aliases.py` reads the slice with `yaml.compose` and `yaml.BaseLoader`, so every scalar stays exact text and no float is built. A shared node is recorded once as an alias path with its target path and anchor; the traversal does not descend into it, so the aliased scalars are not duplicated. `reasoning/definition_harvest.py` adds the records as kind `yaml`; `reasoning/language_sources.py` and the earlier language modules cover the new module in their stored-measurement digests.
 
-**Read first.** `reasoning/yaml_grammar.py`, `reasoning/yaml_grammar_tasks.py`, `reasoning/definition_harvest.py`, `reasoning/language_sources.py`, and `studies/YAML_GRAMMAR_STUDY.md`.
+**Seen.** All 6 of 6 marks hold: 75 scalar leaves and 2 alias paths (`items[11].evidence` → `items[11].studies`, anchor `id001`; `items[12].evidence` → `items[12].studies`, anchor `id002`) with no scalar record under an alias path; the harvest holds 1,662 records (1,214 structured, 45 prose and 403 YAML); 8 of 8 questions answer with provenance; both unknown terms refuse; 4 old answers stay kept; no float site is on the path; and the earlier 302–310 marks hold with stored measurements re-taken. `test_yaml_aliases.py` has 25 tests and passes.
+
+**Not run.** No held check ran and no Lean verification is claimed.
+
+**Next.** The open YAML gap left is tags and non-scalar nodes, and the general grammar still reads only its declared sources.
 
 ## No round in flight — capped rational comparison from pirg_lattice (17 December 2026, Phase 315)
 

@@ -146,10 +146,10 @@ class TestTheShapeHarvest:
         checked = DH.verify_harvest(harvested)
         assert checked["ok"] is True
         assert checked["failed"] == []
-        assert checked["checked"] == checked["fresh_total"] == 1584
+        assert checked["checked"] == checked["fresh_total"] == 1662
         assert checked["checked"] >= T.TOTAL_RECORDS
         assert checked["counts"].get("prose", 0) == 45
-        assert checked["counts"].get("yaml", 0) == 325
+        assert checked["counts"].get("yaml", 0) == 403
         assert checked["derivations_rechecked"] == 11
         fresh = PS.extract_records()
         assert len(fresh) == T.MINIMUM_NEW_RECORDS
@@ -296,8 +296,8 @@ class TestTheMeasurement:
             T.TERM_TABLE_PATTERN: 8,
             T.BULLET_PATTERN: 3,
         }
-        assert stored["language"]["counts"] == {"prose": 45, "yaml": 325}
-        assert stored["language"]["yaml"]["studies"] == 263
+        assert stored["language"]["counts"] == {"prose": 45, "yaml": 403}
+        assert stored["language"]["yaml"]["studies"] == 264
         assert stored["structured"]["records_total"] == 1214
         assert stored["prior_studies"]["phase_302"]["held"] == 8
         assert stored["prior_studies"]["phase_303"]["held"] == 6

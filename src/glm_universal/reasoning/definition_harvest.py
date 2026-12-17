@@ -5,6 +5,10 @@ already held by the repository, harvested with their full facets and sources.
 ``studies/NL_COMPOSITION_STUDY.md`` and measured by
 ``reasoning/nl_composition.py``).*
 
+*Last altered 17 December 2026 (Phase 316: YAML anchors-and-aliases slice
+records join the language harvest as kind ``yaml``; the earlier prose and YAML
+records are unchanged).*
+
 *Last altered 16 December 2026 (Phase 308: general YAML scalar-path records
 join the language harvest as kind ``yaml``; the earlier prose and YAML records
 are unchanged).*
@@ -533,6 +537,7 @@ def _harvest_language(h: Harvest) -> None:
     from . import prose_definitions as pd
     from . import prose_paragraphs as pp
     from . import prose_shapes as ps
+    from . import yaml_aliases as ya
     from . import yaml_grammar as yg
     rows = (tuple(pd.extract_records())
             + tuple(ls.extract_prose_records())
@@ -551,7 +556,8 @@ def _harvest_language(h: Harvest) -> None:
             ref=row["address"])
         h.add(record)
     yaml_rows = (tuple(ls.extract_yaml_records())
-                 + tuple(yg.extract_records()))
+                 + tuple(yg.extract_records())
+                 + tuple(ya.extract_records()))
     for row in yaml_rows:
         facets = (("gloss", row["gloss"]),
                   ("address", row["address"]),

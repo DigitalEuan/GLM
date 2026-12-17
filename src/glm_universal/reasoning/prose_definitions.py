@@ -4,6 +4,10 @@
 ``reasoning/prose_definition_tasks.py`` and ``studies/PROSE_DEFINITIONS_STUDY.md``
 before this module).*
 
+*Last altered 17 December 2026 (Phase 316: the module digest also covers the
+YAML anchors-and-aliases reader and its declared tasks; the stored measurement
+is re-taken with the new slice records and this round's study manifest).*
+
 *Last altered 16 December 2026 (Phase 308: the module digest also covers the
 general YAML reader and its declared tasks; the stored measurement is
 re-taken with the new scalar-path records and this round's study manifest).*
@@ -91,6 +95,8 @@ _SOURCES: Tuple[str, ...] = (
     "reasoning/prose_paragraph_tasks.py",
     "reasoning/yaml_grammar.py",
     "reasoning/yaml_grammar_tasks.py",
+    "reasoning/yaml_aliases.py",
+    "reasoning/yaml_alias_tasks.py",
     "knowledge/reader.py",
     "knowledge/answer.py",
     "runtime/router.py",

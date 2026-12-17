@@ -5,6 +5,10 @@ lists and from YAML data.
 ``reasoning/language_tasks.py`` and ``studies/LANGUAGE_SOURCES_STUDY.md``
 before this module).*
 
+*Last altered 17 December 2026 (Phase 316: the module digest also covers the
+YAML anchors-and-aliases reader and its declared tasks; the stored measurement
+is re-taken with the new slice records and this round's study manifest).*
+
 *Last altered 16 December 2026 (Phase 308: the module digest also covers the
 general YAML reader and its declared tasks, and the Phase 304 live check is
 scoped to the study and witness records that this extractor returns; the
@@ -89,6 +93,8 @@ _SOURCES: Tuple[str, ...] = (
     "reasoning/prose_paragraph_tasks.py",
     "reasoning/yaml_grammar.py",
     "reasoning/yaml_grammar_tasks.py",
+    "reasoning/yaml_aliases.py",
+    "reasoning/yaml_alias_tasks.py",
     "reasoning/definition_harvest.py",
     "reasoning/prose_definitions.py",
     "reasoning/prose_definition_tasks.py",

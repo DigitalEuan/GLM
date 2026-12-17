@@ -124,7 +124,7 @@
   "P6"
  ],
  "marks_missed": [],
- "module_digest": "79cc909aeade5395b11009e1974552d8b7368f7352f118a2ba6faaca29605763",
+ "module_digest": "516bca32c6e4a8d96887313865c3d8a2b0d67f25420096dae4621cfef5bc8fcd",
  "of": 6,
  "phase": 303,
  "prior_benchmark": {
@@ -196,7 +196,7 @@
    "state"
   ],
   "verification": {
-   "checked": 1584,
+   "checked": 1662,
    "counts": {
     "chemistry": 118,
     "derivation": 11,
@@ -211,13 +211,13 @@
     "physics": 726,
     "prose": 45,
     "units": 17,
-    "yaml": 325
+    "yaml": 403
    },
    "derivations_rechecked": 11,
    "failed": [],
-   "fresh_total": 1584,
+   "fresh_total": 1662,
    "ok": true,
-   "records_total": 1584
+   "records_total": 1662
   }
  },
  "structured": {

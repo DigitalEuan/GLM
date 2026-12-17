@@ -5,6 +5,10 @@ blockquoted paragraphs.
 ``reasoning/prose_paragraph_tasks.py`` and ``studies/PROSE_PARAGRAPHS_STUDY.md``
 before this module).*
 
+*Last altered 17 December 2026 (Phase 316: the module digest also covers the
+YAML anchors-and-aliases reader and its declared tasks; the stored measurement
+is re-taken with the new slice records and this round's study manifest).*
+
 *Last altered 16 December 2026 (Phase 308: the module digest also covers the
 general YAML reader and its declared tasks, and the total check accepts the
 later records while keeping the 1,518 baseline intact).*
@@ -52,6 +56,8 @@ _SOURCES: Tuple[str, ...] = (
     "reasoning/prose_paragraph_tasks.py",
     "reasoning/yaml_grammar.py",
     "reasoning/yaml_grammar_tasks.py",
+    "reasoning/yaml_aliases.py",
+    "reasoning/yaml_alias_tasks.py",
     "reasoning/prose_codeblocks.py",
     "reasoning/prose_code_tasks.py",
     "reasoning/prose_shapes.py",

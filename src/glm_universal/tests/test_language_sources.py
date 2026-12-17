@@ -7,9 +7,10 @@ answers, the absence of a float on the path, and the stored measurement.
 
 *Created 16 December 2026 (Phase 304).*
 
-*Last altered 16 December 2026 (Phase 312: the ARC_AGI_STUDY manifest joins
-the harvest, so the live total is 1,584, prose 45 and YAML 325; this study's
-extractor adds the new manifest to its YAML set, 270 records).*
+*Last altered 17 December 2026 (Phase 316: the YAML_ALIASES_STUDY manifest and
+its 77 slice records join the harvest, so the live total is 1,662, prose 45
+and YAML 403; this study's extractor adds the new manifest to its YAML set,
+271 records).*
 
 *Last altered 16 December 2026 (Phase 310: the new INDEFINITE_INTEGRAL_STUDY
 manifest joins the harvest, so the live total is 1,583, prose 45 and YAML 324;
@@ -147,13 +148,13 @@ class TestTheLanguageHarvest:
         checked = DH.verify_harvest(harvested)
         assert checked["ok"] is True
         assert checked["failed"] == []
-        assert checked["checked"] == checked["fresh_total"] == 1584
+        assert checked["checked"] == checked["fresh_total"] == 1662
         assert PT.TOTAL_RECORDS > T.TOTAL_RECORDS
         assert checked["counts"].get("prose", 0) == 45
-        assert checked["counts"].get("yaml", 0) == 325
-        assert len(harvested.all_records()) == 1584
+        assert checked["counts"].get("yaml", 0) == 403
+        assert len(harvested.all_records()) == 1662
         fresh = LS.extract_records()
-        assert len(fresh) == 270
+        assert len(fresh) == 271
         record = [r for r in harvested.all_records()
                   if r.kind == "yaml"][0]
         changed = dataclasses.replace(record, says="changed")
@@ -180,7 +181,7 @@ class TestTheLanguageHarvest:
         assert [r["term"] for r in bullet] == [
             DH.normalise_term(t) for t in T.BULLET_TERMS]
         yaml_rows = LS.extract_yaml_records()
-        assert len(yaml_rows) == 264
+        assert len(yaml_rows) == 265
         assert sum(1 for r in yaml_rows
                    if r["pattern"] == "yaml:witness") == 1
 
@@ -258,9 +259,9 @@ class TestTheMeasurement:
         assert stored is not None, \
             "the stored measurement is stale; run the report writer"
         assert stored["held"] == stored["of"] == 6
-        assert stored["language"]["counts"] == {"prose": 45, "yaml": 325}
+        assert stored["language"]["counts"] == {"prose": 45, "yaml": 403}
         assert stored["language"]["yaml"]["counts"] == {
-            "studies": 263, "witness": 1, "yaml": 325}
+            "studies": 264, "witness": 1, "yaml": 403}
         assert stored["structured"]["records_total"] == 1214
         assert stored["prior_studies"]["phase_302"]["held"] == 8
         assert stored["prior_studies"]["phase_303"]["held"] == 6

@@ -1,0 +1,99 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 17 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: 6 of 6 marks met; 1,662 total records (1,214 structured, 45 prose and 403 YAML), 0 failed
+  live source checks, 75 scalar leaves and 2 alias paths from two records of one supplied YAML document,
+  8 of 8 questions answered with provenance, 2 of 2 unknown-term refusals kept, 4 of 4 old answers kept,
+  no float site on the path, and the Phase 302 (8 of 8), 303 (6 of 6), 304 (6 of 6), 305 (6 of 6), 306
+  (6 of 6), 307 (6 of 6), 308 (6 of 6), 309 (6 of 6) and 310 (6 of 6) marks still hold.
+directives:
+- D7
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - reasoning/definition_harvest.py
+  - reasoning/yaml_alias_tasks.py
+  - reasoning/yaml_aliases.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: YAML_ALIASES_STUDY.md
+  test:
+  - test_yaml_aliases.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: YAML_ALIASES_STUDY
+junctions: []
+last_altered: 17 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - A1
+  - A2
+  - A3
+  - A4
+  - A5
+  - A6
+  met:
+  - A1
+  - A2
+  - A3
+  - A4
+  - A5
+  - A6
+  missed: []
+perturbations: []
+phase: 316
+predecessors: []
+question: Can the definition harvest read a declared two-record slice of a supplied YAML document that
+  uses anchors and aliases — recording each unique scalar leaf once, recording each alias path without
+  duplicating the aliased scalars, and naming the anchor — while keeping the earlier 1,584 records and
+  the marks already held intact?
+recomputed_by: '`glm_universal.reasoning.yaml_aliases.yaml_aliases_report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 0-what-this-document-is
+  heading: 0. What this document is
+- anchor: 1-what-is-pre-registered-before-code
+  heading: 1. What is pre-registered, before code
+- anchor: 2-the-marks
+  heading: 2. The marks
+- anchor: 3-the-grammar-and-the-reader
+  heading: 3. The grammar and the reader
+- anchor: 4-what-came-out
+  heading: 4. What came out
+- anchor: 5-what-is-not-claimed
+  heading: 5. What is not claimed
+- anchor: 6-re-running-it
+  heading: 6. Re-running it
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: YAML anchors and aliases — a declared slice read with shared nodes
+verdict: 'Yes on the declared benchmark. The harvest now holds 1,662 records: the 1,214 structured records
+  unchanged, 45 prose records unchanged, and 403 YAML records (264 study manifests including this study''s
+  own, the supplied packing witness, the 61 scalar-path records of Phase 308, and 77 new records from
+  the declared slice: 75 scalar leaves and 2 alias paths). The eight declared questions answer with provenance,
+  including both alias paths; the two unknown terms refuse with the named gap; the four old answers and
+  the marks of Phases 302 to 310 still hold.'
+wobble_deps: []

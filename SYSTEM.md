@@ -12,6 +12,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 17 December 2026 (Phase 316: YAML anchors and aliases are read over the declared two-record slice of `INTAKE_snapshot.yaml` by `reasoning/yaml_aliases.py`, with 75 scalar leaves and 2 alias paths in `YAML_ALIASES_STUDY.md` marks A1-A6 and 25 tests).*
+
 *Last altered 17 December 2026 (Phase 315: `tool compare capped <N> <a>, <b>` carries the capped rational comparison from the supplied `pirg_lattice` decision oracle through `reasoning/pirg_decide.py`, with two English routes; 6 of 6 C marks in `EXACT_COMPARE_STUDY.md` §11 and 9 tests).*
 
 *Last altered 17 December 2026 (Phase 314: `glm_vision_experiments_v14` is completed and absorbed with `lean_not_owed`, its `tool vision grid` route, and 11 of 11 study marks; the ten cross-domain atlas witnesses are carried exactly in `reasoning/cross_domain_atlas.py` and exposed through `tool atlas`).*

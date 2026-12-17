@@ -7,11 +7,13 @@
 
 **Verdict.** Everything is exact `int` / `fractions.Fraction` / `F_2`; nothing here imports `random`.
 
-**Deciding figure.**<!--figure:reasoning-modules-->345<!--/figure--> modules, one frozen data file, and a runnable audit.
+**Deciding figure.**<!--figure:reasoning-modules-->347<!--/figure--> modules, one frozen data file, and a runnable audit.
 
 **Recomputed by.** `glm_universal.reasoning.reasoning_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+*Last altered 17 December 2026 (Phase 316): `yaml_aliases.py` and `yaml_alias_tasks.py` added and counted here -- YAML anchors and aliases over the declared two-record slice of `INTAKE_snapshot.yaml`, on the language harvest as 75 scalar leaves and 2 alias paths, marks A1-A6 in `YAML_ALIASES_STUDY.md` §1 and 25 tests; the module count is 347.*
 
 *Last altered 17 December 2026 (Phase 315): `pirg_decide.py` added and counted here -- the capped rational comparison from the supplied `pirg_lattice` decision oracle, on the answering path as `tool compare capped` with two English routes, marks C1-C6 in `EXACT_COMPARE_STUDY.md` §11 and 9 tests; the module count is 345.*
 
@@ -172,6 +174,7 @@ Sections 1–4 below describe these in detail.
 | `exact_simplex.py` | an exact rational two-phase simplex with Bland's rule: maximize a linear objective over `Fraction`s with `<=`, `>=` and `=` constraints, refuse an infeasible or unbounded program by name, and read a written program or payoff matrix; also the exact value and mixed strategies of a zero-sum game, the coupled packing grow step of the supplied engine, and that step's final coordinates on both declared grids (the rotated squares use the supplied rational proxy `181/256` for `sqrt(2)/2`), all with no float on the path | `tool simplex`, `tool simplex packing <5\|10>` |
 | `cross_domain_atlas.py` | the ten exact cross-domain witnesses of the supplied exact-arithmetic atlas (Gauss map, Hilbert, Cassini, D'Hondt, dead ReLU, simplex sign, PageRank, branching, rotation and audio, currency triangle), recomputed in Fraction; no float on the path | `tool atlas` |
 | `pirg_decide.py` | the capped rational comparison from `pirg_lattice`: `decide(x, boundary, cap)` returns `cert_event` or `cert_not_event` with a Farey bracket witness, or `inconclusive` when the cap cannot force it; non-negative exact rationals only, no float on the path | `tool compare capped` |
+| `yaml_aliases.py` | YAML anchors and aliases over a declared two-record slice: `yaml.compose` with `yaml.BaseLoader` records unique scalar leaves once and alias paths with target and anchor, without duplicating aliased scalars | — (language harvest) |
 | `exact_input.py` | the supplied `Process-Based Exact Arithmetic` LLL decimal recognizer and approximate-input floor: `tool recognize <decimal> within <eps>` lifts a decimal to a small quadratic surd `a + b*sqrt(s)` by pure-integer LLL or answers undetermined, and `tool measurement <lo>, <hi> against <real>` answers below or above with an exact certificate, equal for a point floor, or undecided overlapping with the non-refinable floor; no float on the path | `tool recognize`, `tool measurement` |
 | `arc_relation_graph.py` | the supplied `ARC_AGI/ARC_50` colour-relation graph read with `parse_float=Fraction`: 161 unique nodes, 140 edges, weight 2,022 reconciled across seven transform types, 92 colour pairs, 10 global colour mappings with 7 distinct values, and exact position deltas and size ratios; also compares the 50 ARC_50 task files with `arc_agi_17` and records the `04` folder evidence; no float on the path | `tool arc graph` |
 | `sextet_atlas.py` | the Golay code's sextet atlas, computed from the code's own octads: `tool sextet` gives the census (759 octads, 10,626 tetrads each in five octads, 1,771 classes of six, the octad profile 15 / 384 / 360 on every class, Lemma EIO on 10,626 of 10,626, 77 orbits of 23), `tool sextet 1,2,3,4` gives one tetrad's class (its six tetrads, its five octads, its profile) and `tool sextet orbits` gives the 77 orbits; the derivation moved here from `tests/test_sextet_atlas.py`, which now asserts against it | `tool sextet` |

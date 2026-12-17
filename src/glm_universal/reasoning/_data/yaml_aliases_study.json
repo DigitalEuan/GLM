@@ -1,0 +1,393 @@
+{
+ "float_sites": {},
+ "groups": {
+  "dialogue": [
+   {
+    "answered": true,
+    "failure": "",
+    "id": "A1",
+    "missing": [],
+    "passed": true,
+    "question": "what is items[11].id?",
+    "text": "items[11].id: yaml record (yaml:slice-scalar): devops_ladder; yaml path: items[11].id; yaml type: scalar; harvested: yaml:source_material/ToDo/leechlean/2_LEECHLEAN_STUDY/INTAKE_snapshot.yaml#items[11].id"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "A2",
+    "missing": [],
+    "passed": true,
+    "question": "what is items[11].offers?",
+    "text": "items[11].offers: yaml record (yaml:slice-scalar): A ten-tier DevOps ladder (DevOps-Ladder.txt): 97 operational terms, each defined as a composition of lower ones, from the machine substrate to culture.; yaml path: items[11].offers; yaml type: scalar; harvested: yaml:source_material/ToDo/leechlean/2_LEECHLEAN_STUDY/INTAKE_snapshot.yaml#items[11].offers"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "A3",
+    "missing": [],
+    "passed": true,
+    "question": "what is items[11].evidence?",
+    "text": "items[11].evidence: yaml record (yaml:slice-alias): alias of items[11].studies; yaml path: items[11].evidence; yaml type: alias; alias of: items[11].studies; anchor: id001; harvested: yaml:source_material/ToDo/leechlean/2_LEECHLEAN_STUDY/INTAKE_snapshot.yaml#items[11].evidence"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "A4",
+    "missing": [],
+    "passed": true,
+    "question": "what is items[12].id?",
+    "text": "items[12].id: yaml record (yaml:slice-scalar): GLM_Pipeline_Kit; yaml path: items[12].id; yaml type: scalar; harvested: yaml:source_material/ToDo/leechlean/2_LEECHLEAN_STUDY/INTAKE_snapshot.yaml#items[12].id"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "A5",
+    "missing": [],
+    "passed": true,
+    "question": "what is items[12].studies[1]?",
+    "text": "items[12].studies[1]: yaml record (yaml:slice-scalar): PIPELINE_ASK_STUDY; yaml path: items[12].studies[1]; yaml type: scalar; harvested: yaml:source_material/ToDo/leechlean/2_LEECHLEAN_STUDY/INTAKE_snapshot.yaml#items[12].studies[1]"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "A6",
+    "missing": [],
+    "passed": true,
+    "question": "what is items[12].evidence?",
+    "text": "items[12].evidence: yaml record (yaml:slice-alias): alias of items[12].studies; yaml path: items[12].evidence; yaml type: alias; alias of: items[12].studies; anchor: id002; harvested: yaml:source_material/ToDo/leechlean/2_LEECHLEAN_STUDY/INTAKE_snapshot.yaml#items[12].evidence"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "A7",
+    "missing": [],
+    "passed": true,
+    "question": "define items[12].stage",
+    "text": "items[12].stage: yaml record (yaml:slice-scalar): absorbed; yaml path: items[12].stage; yaml type: scalar; harvested: yaml:source_material/ToDo/leechlean/2_LEECHLEAN_STUDY/INTAKE_snapshot.yaml#items[12].stage"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "A8",
+    "missing": [],
+    "passed": true,
+    "question": "what is items[12].parts[2].note?",
+    "text": "items[12].parts[2].note: yaml record (yaml:slice-scalar): not re-run; the kit's own audit marks them unverified (PIPELINE_KIT_STUDY); yaml path: items[12].parts[2].note; yaml type: scalar; harvested: yaml:source_material/ToDo/leechlean/2_LEECHLEAN_STUDY/INTAKE_snapshot.yaml#items[12].parts[2].note"
+   }
+  ],
+  "old": [
+   {
+    "answered": true,
+    "failure": "",
+    "id": "O1",
+    "missing": [],
+    "passed": true,
+    "question": "what is acceleration?",
+    "text": "acceleration: rate of change of velocity: quantity; symbol a; unit m/s^2; dimension L T^-2; domain kinematics; concept (noun); dimension L T^-2; relations: derivative_of velocity, related_to force, caused_by force, measured_in meter_per_second_squared; harvested: registers.physics:acceleration, registers.lexicon:acceleration"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "O2",
+    "missing": [],
+    "passed": true,
+    "question": "what is a packing?",
+    "text": "packing: prose definition (copula:is): A packing is a finite set of unit squares, each given by a centre `(x_i, y_i)` and a spinor `u_i = (c_i, s_i) = (cos θ_i, sin θ_i)`; harvested: prose:source_material/ToDo/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p6.s0"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "O3",
+    "missing": [],
+    "passed": true,
+    "question": "what is a contact?",
+    "text": "contact: prose definition (table:object-definition): a pair whose best-axis slack is exactly 0; why it matters: the only way the gate's side is held; no contact, no obstruction; harvested: prose:source_material/ToDo/squares_in_squares/70-RELATIONAL.md#l19"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "O4",
+    "missing": [],
+    "passed": true,
+    "question": "what is the square table study?",
+    "text": "square table study: yaml record (yaml:verdict): title: The square table read exactly — the authoritative score, its bound, and a stale metadata record; question: The intake item `squares_in_squares` offers 1,000 packings of `n` unit squares with a side `L` each, scored as the sum of `L/sqrt(n) - 1`. Its own instruments score that sum in binary64, so the published number is rounded and no row's order against the grid is a fact. What does the table give the machine when it is read exactly, and can the machine be asked?; verdict: It gives an exact read and the authoritative score as a rational interval with its bound: 1,000 rows and 500,500 squares, 445 rows verified exactly (0 overlaps, 0 outside the box, 65,832,167 pairs decided), the other 555 refused by name because they carry a rotated square, 555 rows beating the grid decided in integers, and the exact score of `submission.csv`, `22.2084843954324771046923660249729295109987` within `1.767e-37`. All five of the five declared marks hold: S3 checks the exact rational interval of the supplied rows, and the stale metadata record `score_true = 22.217428576459...` is noted separately. The owner's decision of 16 December 2026 settles the reading: `submission.csv`'s exact score is authoritative, and the stale record had not been updated when the table was regenerated.; deciding figure: 1,000 rows, 500,500 submission rows in 1,000 puzzles, 445 rows verified, 555 refused as rotated, 0 overlaps, 65,832,167 pairs decided, 555 rows beating the grid, the authoritative score `22.2084843954324771046923660249729295109987` within `1.767e-37`, 5 of 5 marks, 21 tests, and 23.8 seconds for the whole report.; harvested: yaml:studies/SQUARE_TABLE_STUDY.yaml#verdict"
+   }
+  ],
+  "refusal": [
+   {
+    "answered": false,
+    "failure": "",
+    "id": "AR1",
+    "missing": [],
+    "passed": true,
+    "question": "what is the unit of the zarl alias?",
+    "text": "refused: no harvested definition: no harvested definition for 'zarl alias'"
+   },
+   {
+    "answered": false,
+    "failure": "",
+    "id": "AR2",
+    "missing": [],
+    "passed": true,
+    "question": "what is the unit of the flarg anchor?",
+    "text": "refused: no harvested definition: no harvested definition for 'flarg anchor'"
+   }
+  ]
+ },
+ "held": 6,
+ "language": {
+  "counts": {
+   "prose": 45,
+   "yaml": 403
+  },
+  "fresh_records": 77,
+  "minima": {
+   "prose": 45,
+   "yaml": 403
+  },
+  "study_minimum": 264,
+  "verification": {
+   "checked": 1662,
+   "counts": {
+    "chemistry": 118,
+    "derivation": 11,
+    "fact": 4,
+    "form": 22,
+    "harmonics": 28,
+    "law": 2,
+    "lexicon": 149,
+    "mathematics": 22,
+    "measure": 64,
+    "molecules": 51,
+    "physics": 726,
+    "prose": 45,
+    "units": 17,
+    "yaml": 403
+   },
+   "derivations_rechecked": 11,
+   "failed": [],
+   "fresh_total": 1662,
+   "ok": true,
+   "records_total": 1662
+  },
+  "yaml": {
+   "studies": 264,
+   "witness": 1,
+   "yaml": 403
+  }
+ },
+ "marks": {
+  "A1": true,
+  "A2": true,
+  "A3": true,
+  "A4": true,
+  "A5": true,
+  "A6": true
+ },
+ "marks_declared": [
+  "A1",
+  "A2",
+  "A3",
+  "A4",
+  "A5",
+  "A6"
+ ],
+ "marks_met": [
+  "A1",
+  "A2",
+  "A3",
+  "A4",
+  "A5",
+  "A6"
+ ],
+ "marks_missed": [],
+ "module_digest": "512ffe12d186fd7e6ffd3d76ad3bb15ffde8af45081bf7d917b057c301c8d302",
+ "of": 6,
+ "phase": 316,
+ "prior_studies": {
+  "phase_302": {
+   "expected_held": 8,
+   "held": 8,
+   "marks_missed": [],
+   "of": 8,
+   "stored_current": true
+  },
+  "phase_303": {
+   "expected_held": 6,
+   "held": 6,
+   "marks_missed": [],
+   "of": 6,
+   "stored_current": true
+  },
+  "phase_304": {
+   "expected_held": 6,
+   "held": 6,
+   "marks_missed": [],
+   "of": 6,
+   "stored_current": true
+  },
+  "phase_305": {
+   "expected_held": 6,
+   "held": 6,
+   "marks_missed": [],
+   "of": 6,
+   "stored_current": true
+  },
+  "phase_306": {
+   "expected_held": 6,
+   "held": 6,
+   "marks_missed": [],
+   "of": 6,
+   "stored_current": true
+  },
+  "phase_307": {
+   "expected_held": 6,
+   "held": 6,
+   "marks_missed": [],
+   "of": 6,
+   "stored_current": true
+  },
+  "phase_308": {
+   "expected_held": 6,
+   "held": 6,
+   "marks_missed": [],
+   "of": 6,
+   "stored_current": true
+  },
+  "phase_309": {
+   "expected_held": 6,
+   "held": 6,
+   "marks_missed": [],
+   "of": 6,
+   "stored_current": true
+  },
+  "phase_310": {
+   "expected_held": 6,
+   "held": 6,
+   "marks_missed": [],
+   "of": 6,
+   "stored_current": true
+  }
+ },
+ "shapes": {
+  "by_pattern": {
+   "yaml:slice-alias": 2,
+   "yaml:slice-scalar": 75
+  },
+  "records": 77,
+  "sources": {
+   "yaml_aliases": "b039e4cde5a4feeba9a1ab6f9a91c6a4c16b8efe51b9eed4f3149200c0a7b07e"
+  },
+  "terms": [
+   "items[11].absorbed into[0]",
+   "items[11].absorbed into[1]",
+   "items[11].absorbed into[2]",
+   "items[11].absorbed into[3]",
+   "items[11].evidence",
+   "items[11].id",
+   "items[11].kind",
+   "items[11].last action",
+   "items[11].lean build",
+   "items[11].lean[0]",
+   "items[11].legacy absorption",
+   "items[11].measured",
+   "items[11].offers",
+   "items[11].parts[0].absorbed into[0]",
+   "items[11].parts[0].absorbed into[1]",
+   "items[11].parts[0].part",
+   "items[11].parts[0].status",
+   "items[11].parts[0].studies[0]",
+   "items[11].path",
+   "items[11].stage",
+   "items[11].studies[0]",
+   "items[11].test results[0].date",
+   "items[11].test results[0].detail",
+   "items[11].test results[0].result",
+   "items[11].test results[0].test",
+   "items[11].tests[0]",
+   "items[12].absorbed into[0]",
+   "items[12].absorbed into[1]",
+   "items[12].evidence",
+   "items[12].id",
+   "items[12].kind",
+   "items[12].last action",
+   "items[12].lean build",
+   "items[12].lean[0]",
+   "items[12].lean[1]",
+   "items[12].lean[2]",
+   "items[12].lean[3]",
+   "items[12].lean[4]",
+   "items[12].lean[5]",
+   "items[12].lean[6]",
+   "items[12].lean[7]",
+   "items[12].lean[8]",
+   "items[12].legacy absorption",
+   "items[12].measured",
+   "items[12].offers",
+   "items[12].parts[0].lean[0]",
+   "items[12].parts[0].lean[1]",
+   "items[12].parts[0].lean[2]",
+   "items[12].parts[0].part",
+   "items[12].parts[0].status",
+   "items[12].parts[0].studies[0]",
+   "items[12].parts[1].absorbed into[0]",
+   "items[12].parts[1].part",
+   "items[12].parts[1].status",
+   "items[12].parts[1].studies[0]",
+   "items[12].parts[2].note",
+   "items[12].parts[2].part",
+   "items[12].parts[2].status",
+   "items[12].path",
+   "items[12].stage",
+   "items[12].studies[0]",
+   "items[12].studies[1]",
+   "items[12].test results[0].date",
+   "items[12].test results[0].detail",
+   "items[12].test results[0].result",
+   "items[12].test results[0].test",
+   "items[12].test results[1].date",
+   "items[12].test results[1].detail",
+   "items[12].test results[1].result",
+   "items[12].test results[1].test",
+   "items[12].test results[2].date",
+   "items[12].test results[2].detail",
+   "items[12].test results[2].result",
+   "items[12].test results[2].test",
+   "items[12].tests[0]",
+   "items[12].tests[1]",
+   "items[12].tests[2]"
+  ]
+ },
+ "structured": {
+  "counts": {
+   "chemistry": 118,
+   "derivations": 11,
+   "facts": 4,
+   "forms": 22,
+   "harmonics": 28,
+   "laws": 2,
+   "lexicon": 149,
+   "mathematics": 22,
+   "measure_words": 64,
+   "molecules": 51,
+   "physics": 726,
+   "units": 17
+  },
+  "expected": {
+   "chemistry": 118,
+   "derivations": 11,
+   "facts": 4,
+   "forms": 22,
+   "harmonics": 28,
+   "laws": 2,
+   "lexicon": 149,
+   "mathematics": 22,
+   "measure_words": 64,
+   "molecules": 51,
+   "physics": 726,
+   "units": 17
+  },
+  "intact": true,
+  "records_total": 1214
+ }
+}
