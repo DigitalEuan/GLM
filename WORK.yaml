@@ -372,9 +372,20 @@
 # Also 17 December 2026 (Phase 317: the register gains the structured active task
 # card, decisions and open questions; `tools brief` prints the current task card
 # and checks these fields in `brief --check`).
+#
+# Also 17 December 2026 (Phase 319: `Q-004` is answered by the YAML tags census,
+# 50 supplied YAML files with 0 explicit tags and 0 parse errors, marks T1-T6 in
+# `YAML_TAGS_STUDY.md`, 30 tests; `ARC_AGI` is completed and absorbed; the
+# machine-reading row is brought level).
+#
+# Also 17 December 2026 (Phase 320: the supplied `school_facts` item is completed
+# through the intake ladder -- `SCHOOL_FACTS_STUDY.md` records 4 of 4 marks
+# I1-I4 as met, `lean_not_owed` is recorded, acceptance quotes the study, and it
+# advances tested -> measured -> absorbed into `done/` -- and the school-forty
+# row names the study; Phase 321 is prepared on that row).
 
 schema: glm-work/v1
-last_altered: 17 December 2026  # Phase 318 review: row updated, next tags task prepared
+last_altered: 17 December 2026  # Phase 320: school_facts absorbed, Phase 321 prepared
 
 # The active task card: tools brief prints this first.  The row names one
 # entry below; the focus, next action, files and checks stay structured.

@@ -2,9 +2,10 @@
 
 ``studies/YAML_TAGS_STUDY.md`` declares marks T1-T6.  The supplied YAML
 documents carry no explicit tags, so these tests pin the census of all 50
-supplied files, the zero tag count, the positive and negative controls, the
-harvest totals without a tag record, the live source check, the refusals, the
-old answers, the absence of a float on the path, and the stored measurement.
+supplied files (the growing ledger's line count is checked against its declared
+minimum), the zero tag count, the positive and negative controls, the harvest
+totals without a tag record, the live source check, the refusals, the old
+answers, the absence of a float on the path, and the stored measurement.
 
 *Created 17 December 2026 (Phase 319).*
 
@@ -55,8 +56,6 @@ class TestTheTagCensus:
         assert scan["buckets"] == {
             "ToDo": T.TODO_MINIMUM, "done": T.DONE_MINIMUM,
             "ledger": 1, "other": 0}
-        assert scan["buckets"]["ToDo"] == 33
-        assert scan["buckets"]["done"] == 16
         assert scan["lines_total"] >= T.LINE_MINIMUM
         assert scan["bytes_total"] > 0
         assert scan["parse_errors"] == []
