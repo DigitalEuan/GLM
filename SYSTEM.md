@@ -12,6 +12,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 17 December 2026 (Phase 325: `dimensions_aristotle` I5 met via `reasoning/sextet_atlas.label_budget()` deriving 6 and comparing with `TIE_COUNT`; `rgb_study` R2 met via `reasoning/read_perspective.take_byte_contract()` with exact totals 1,512,940 and 2,089,354 against raw 2,369,310; `CENT_OPEN_PARTS_STUDY.md` evaluates the four unevaluated `cent_compiler_v12` parts and closes them, leaving the two known compiler certificate gaps; census and full retake stay locked).*
+
 *Last altered 17 December 2026 (Phase 324: the supplied `squares_in_squares` item is completed and absorbed into `reasoning/square_table`, `reasoning/placement` and `reasoning/rotated_frame`, 5 of 5 marks S1–S5, 9 of 9 marks P1–P5 and B1–B4, 6 of 6 marks F1–F6, filed in `source_material/done/squares_in_squares`; the supplied items paragraph notes the absorption and the YAML tags T1 bucket amendment).*
 
 *Last altered 17 December 2026 (Phase 323: the supplied `hiding_in_floats` item is completed and absorbed into `reasoning/exact_compare`, `reasoning/exact_surd`, `reasoning/exact_input`, `reasoning/exact_bound`, `reasoning/exact_simplex`, `reasoning/elf_program`, `reasoning/reach_program` and `reasoning/cross_domain_atlas`, 23 of 23 marks D1–D5, M1–M6, X1–X6 and C1–C6, filed in `source_material/done/hiding_in_floats`; the supplied items paragraph notes the absorption).*
@@ -162,6 +164,8 @@ for D7 and absent numpy. The item is filed in
 follow the filing move from 33 `ToDo` and 16 `done` to 2 `ToDo` and 47 `done`;
 the total 50 files, line floor 78,890, 0 parse errors and 0 explicit tags are
 unchanged.
+
+**The owner-free blocked-item work (17 December 2026, Phase 325).** Three blocked ToDo items moved without the owner or held checks. `dimensions_aristotle` mark I5 is met: `sextet_atlas.label_budget()` derives 6 from 10,626 tetrads in 1,771 classes and EIO, then compares with `TIE_COUNT`; `RGB_STUDY` §21 meets R2 on the stored read-perspective take with exact totals 1,512,940 and 2,089,354 bytes against raw 2,369,310; `CENT_OPEN_PARTS_STUDY.md` evaluates the four unevaluated `cent_compiler_v12` parts in a scratch copy, closing parts 5–8 while the two known compiler certificate gaps remain open work. The census and full retake stay locked, no held check ran, and no Lean verification is claimed.
 
 **The elf method, on the answering path (11 December 2026).** The item's gain
 is its method, not its table: a small exact machine whose score is the number

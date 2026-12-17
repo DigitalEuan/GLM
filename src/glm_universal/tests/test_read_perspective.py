@@ -4,6 +4,8 @@
 Fast and synthetic: a hand-made sequence, no corpus, nothing written.
 
 *Created 12 December 2026 (Phase 217).*
+*Last altered 17 December 2026 (Phase 325: R2 -- the byte contract on the
+stored take, exact integers and the rule fixed before the count).*
 """
 from __future__ import annotations
 
@@ -84,6 +86,44 @@ def _result(sequence):
         "boundaries": {"points": rp._splits(len(sequence)), "same": True},
         "elements_differing": 3,
     }
+
+
+class TestTheByteContract(unittest.TestCase):
+
+    def _take(self):
+        return rp.take_byte_contract()
+
+    def test_the_stored_take_closes_and_compares_with_raw(self):
+        got = self._take()
+        self.assertTrue(got["marks"]["R2"])
+        self.assertEqual({row["view"] for row in got["rows"]}, set(rp.VIEWS))
+        for row in got["rows"]:
+            self.assertTrue(row["arithmetic_closes"])
+            self.assertEqual(
+                row["payload_bytes"],
+                row["rank_bytes"] + row["literal_bytes"] + row["bitmap_bytes"])
+            self.assertEqual(
+                row["model_bytes"],
+                row["frequency_table_bytes"] + row["relation_table_bytes"]
+                + row["model_digest_bytes"])
+            self.assertEqual(row["total_bytes"],
+                             row["payload_bytes"] + row["model_bytes"])
+            self.assertEqual(row["raw_bytes"], 3 * row["transitions"])
+            self.assertEqual(row["raw_minus_total"],
+                             row["raw_bytes"] - row["total_bytes"])
+
+    def test_the_rule_is_stated_before_the_count(self):
+        got = self._take()
+        self.assertEqual(got["rule"]["literal_bytes"], 3)
+        self.assertEqual(got["rule"]["rank_bytes"], 1)
+        self.assertEqual(got["rule"]["frequency_entry_bytes"], 7)
+        self.assertEqual(got["rule"]["relation_edge_bytes"], 10)
+        self.assertEqual(got["rule"]["bitmap"], "ceil(transitions / 8)")
+        self.assertIn("total against raw", got["rule"]["comparison"])
+
+    def test_a_missing_row_is_refused(self):
+        with self.assertRaises(ValueError):
+            rp.byte_contract({"rows": [], "views": {}}, "absolute_index")
 
 
 class TestTheMarks(unittest.TestCase):

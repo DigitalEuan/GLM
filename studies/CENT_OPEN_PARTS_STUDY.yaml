@@ -1,0 +1,102 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 17 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: 27 of 27 own suites pass with `GLM_CLI` set to `src/GLM.py`, `cent test` passes 7 of
+  7, `tests/show_work.py` passes 22 of 22, all 22 netlists end `.END`, and the legacy application suite
+  is 6 of 7 pass plus 1 declared dimensional check.
+directives:
+- D13
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - cent_bridge.py
+  - reasoning/physical_compiler.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing:
+  - tests/check_docs_consistency.py
+  - tests/run_all.py
+  - tests/show_work.py
+  - tests/test_all.py
+  - tests/test_core.py
+  - tests/test_glm_application_audit.py
+  - tests/test_glm_direct_questions.py
+  - tests/test_physical.py
+  - tests/test_transfer_contracts.py
+  - tests/test_ui.py
+  prose: CENT_OPEN_PARTS_STUDY.md
+  test: []
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: CENT_OPEN_PARTS_STUDY
+junctions: []
+last_altered: 17 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - O1
+  - O2
+  - O3
+  - O4
+  - O5
+  met:
+  - O1
+  - O2
+  - O3
+  - O4
+  - O5
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: What do the four open parts of the supplied `cent_compiler_v12` item — the compiler and its
+  tests, the SPICE emitter and its 22 netlists, the 22 application proposals, and the notes and reports
+  — give the machine, and can their evaluation close them without the owner's Lean build?
+recomputed_by: (hand-written argument; nothing to recompute)
+related:
+- CENT_COMPILER_STUDY
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-what-was-open-and-why-this-round-takes-it
+  heading: 1. What was open, and why this round takes it
+- anchor: 2-the-bar-declared-before-the-result-table
+  heading: 2. The bar, declared before the result table
+- anchor: 3-the-measurement
+  heading: 3. The measurement
+- anchor: 4-what-was-read-part-by-part
+  heading: 4. What was read, part by part
+- anchor: 5-against-the-machine
+  heading: 5. Against the machine
+- anchor: 6-what-the-four-parts-give-and-what-stays-open
+  heading: 6. What the four parts give, and what stays open
+- anchor: 7-re-running-it
+  heading: 7. Re-running it
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: The cent compiler's open parts — a measured evaluation of the compiler, SPICE, applications and
+  reports
+verdict: 'The four open supplied parts are evaluated and close: the compiler passes its own controls,
+  the 22 netlists are well formed but no SPICE simulator is present, the 22 proposals are historical show-work,
+  and the notes are historical records. No new package code is absorbed, and the item still waits on the
+  owner''s build record and the compiler''s two known certificate gaps.'
+wobble_deps: []

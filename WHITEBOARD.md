@@ -1,6 +1,16 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — owner-free work on three blocked items (17 December 2026, Phase 325)
+
+**The line.** Take the open work of blocked `source_material/ToDo` items that does not need the owner or held checks: `dimensions_aristotle` I5, `rgb_study` R2, and the unevaluated `cent_compiler_v12` open parts.
+
+**What was built.** `sextet_atlas.label_budget()` derives the six-label budget from the atlas's 10,626 tetrads in 1,771 classes and EIO, then compares with `TIE_COUNT` (`DIMENSIONS_ARISTOTLE_STUDY.md` §9, I5 met, 23 tests). `read_perspective.take_byte_contract()` charges the stored take at checkpoint 7/8 under the rule stated before the count: `absolute_index` total 1,512,940 bytes (payload 1,445,050 + model 67,890) and `temporal_delta` total 2,089,354 bytes (payload 1,953,662 + model 135,692), both against raw 2,369,310 bytes and arithmetic closed (`RGB_STUDY.md` §21, R2 met, 15 tests). `CENT_OPEN_PARTS_STUDY.md` evaluates the four unevaluated `cent_compiler_v12` parts in a scratch copy and closes parts 5–8: 27 of 27 own suites and 1061 of 1061 checks with `GLM_CLI` set, `cent test` 7/7, `show_work.py` 22/22, 22 netlists ending `.END`, `test_all.py` 14/15 with proposal 07 a declared dimensional check, docs consistency OK; the compiler's two known certificate gaps stay open work.
+
+**Seen.** Focused tests pass (`test_sextet_atlas.py` 23, `test_read_perspective.py` 15, `test_physical_compiler.py` with the other touched baseline test files); `study_manifest --check` reports 267 study documents and 267 manifests current; `intake check` reports 0 errors. The census and full retake stay locked; no held check ran and no Lean verification is claimed.
+
+**Next.** Read the owner action list and take the next owner-free work when available; the census and full retake stay locked for now.
+
 ## No round in flight — supplied squares in squares item absorbed (17 December 2026, Phase 324)
 
 **The line.** Complete the next supplied `source_material/ToDo` item that does not wait on the owner or held checks: `squares_in_squares`.

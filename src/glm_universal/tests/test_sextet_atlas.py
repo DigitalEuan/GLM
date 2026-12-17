@@ -9,6 +9,9 @@ existed (D13), and the bar of the promotion is
 ``studies/SEXTET_ATLAS_STUDY.md`` §2.
 
 *Created 8 December 2026 (intake ``dimensions_aristotle``, mark I3).*
+*Last altered 17 December 2026 (Phase 325: I5 -- the label budget derived
+from the atlas and compared, afterwards, with the measured tie count).*
+
 *Last altered 10 December 2026 (the dimensions round: the computation moved to
 `reasoning/sextet_atlas`; the assertions are unchanged).*
 """
@@ -253,6 +256,28 @@ if __name__ == "__main__":  # pragma: no cover
 # ===========================================================================
 # 9.  THE TOOL: THE ATLAS ON THE ANSWERING PATH
 # ===========================================================================
+
+class TestI5TheLabelBudget(unittest.TestCase):
+    """I5: the atlas derives the label budget before the measured six is read."""
+
+    def test_the_budget_is_the_tetrads_divided_by_the_partition_classes(self):
+        got = SA.label_budget()
+        self.assertEqual(got["tetrads"], TETRADS)
+        self.assertEqual(got["classes"], SEXTETS)
+        self.assertEqual(got["class_sizes"], [6])
+        self.assertEqual(got["labels"], TETRADS // SEXTETS)
+        self.assertEqual(got["labels"], got["class_sizes"][0])
+
+    def test_eio_holds_across_every_derived_branch(self):
+        got = SA.label_budget()
+        self.assertTrue(got["branches_equal_on_every_tetrad"])
+        self.assertEqual(got["eio_held"], TETRADS)
+        self.assertEqual(got["eio_total"], TETRADS)
+
+    def test_the_derived_budget_agrees_with_the_trees_measured_tie_count(self):
+        from glm_universal.substrate.superposition import TIE_COUNT
+        self.assertEqual(SA.label_budget()["labels"], TIE_COUNT)
+
 
 class TestTheTool(unittest.TestCase):
     """`tool sextet`, the atlas reached from the machine's own surface."""

@@ -29,6 +29,16 @@ costs three bytes for a literal, a hit one byte for its rank, and every
 transition one bit of bitmap.  Both views are scored at the same seven
 checkpoints, so the difference is the perspective and nothing else.
 
+**The byte contract (R2, §21).**  One stored take is charged in exact
+integers under a rule fixed before the count.  A literal is three bytes, a
+rank one byte, and the miss bitmap ``ceil(transitions / 8)`` bytes.  The model
+is the global-frequency table: one 7-byte entry per distinct value of the
+view, zero 10-byte relation edges (this is the declared global-frequency
+method), and one 32-byte model digest.  Payload is rank + literal + bitmap;
+model is the table + edges + digest; total is payload + model; raw is three
+bytes per transition.  The comparison is total against raw, not a ratio, and
+nothing is rounded or hidden.
+
 **Marks, declared before the measurement (D13).**
 
 ``P1``
@@ -54,6 +64,10 @@ whole-number rule, not a measurement of an encoder.
 
 *Created 12 December 2026 (Phase 217, studies/RGB_STUDY.md §17).*
 
+*Last altered 17 December 2026 (Phase 325: ``byte_contract`` and
+``take_byte_contract`` add mark R2 of RGB_STUDY -- the exact byte rule on the
+stored take's final checkpoint, model and payload charged separately).*
+
 *Last altered 12 December 2026 (Phase 219: reviewed and simplified -- the range
 guard reads the ends not every element, the views are one table, the hollow
 "counts add" fields are gone, and P4 is checked by the blocks tiling the
@@ -69,10 +83,14 @@ from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 from .. import integrity
 from ..knowledge import model as mdl
 from ..knowledge import word_address as wa
+from .rgb_space import ADDRESS_BYTES as LITERAL_BYTES
 
 __all__ = [
     "OFFSET", "LIMIT", "CANDIDATES", "CHECKPOINTS", "VIEWS", "DATA_PATH",
+    "LITERAL_BYTES", "RANK_BYTES", "FREQUENCY_ENTRY_BYTES",
+    "RELATION_EDGE_BYTES", "MODEL_DIGEST_BYTES",
     "stream", "absolute_view", "delta_view", "inverse", "relation", "score",
+    "byte_contract", "take_byte_contract",
     "measure", "aggregate", "report", "marks", "write_measurements",
     "measurements", "state", "module_digest",
 ]
@@ -89,6 +107,14 @@ CHECKPOINTS: int = 8
 
 #: The two declared views: the name, and how it is written (D21).
 VIEWS: Tuple[str, ...] = ("absolute_index", "temporal_delta")
+
+#: The item's byte contract (RGB_STUDY §1(b), §21): three bytes per literal
+#: address, one byte per rank, one bit per transition, seven bytes per
+#: frequency-table entry, ten bytes per relation edge, model bytes separate.
+RANK_BYTES: int = 1
+FREQUENCY_ENTRY_BYTES: int = 7
+RELATION_EDGE_BYTES: int = 10
+MODEL_DIGEST_BYTES: int = 32
 
 DATA_PATH: Path = Path(__file__).resolve().parent / "_data" / "read_perspective.json"
 
@@ -219,6 +245,94 @@ def score(view: Sequence[int], checkpoint: int,
         "contexts": contexts, "global_hits": global_hits,
         "payload_bytes": hits + 3 * misses + bitmap,
         "raw_bytes": 3 * transitions, "bitmap_bytes": bitmap,
+    }
+
+
+# ---------------------------------------------------------------------------
+#  R2: the byte contract on the stored take
+# ---------------------------------------------------------------------------
+
+def byte_contract(result: Dict[str, Any], view: str,
+                  checkpoint: Optional[str] = None) -> Dict[str, Any]:
+    """Charge one view of the stored take under the declared rule (§21).
+
+    The payload is the final block's global-frequency token stream: one byte
+    for each stored ``global_hits`` rank, three bytes for each of its misses,
+    and the exact ``ceil(transitions / 8)`` bitmap.  The model is the view's
+    global-frequency table (seven bytes for each of its ``distinct`` values),
+    zero relation edges under this declared method, and a 32-byte model digest.
+    The arithmetic is closed and checked, and raw is three bytes per
+    transition.  No measured or rounded figure is used.
+    """
+    if view not in VIEWS:
+        raise ValueError(f"view must be one of {VIEWS}")
+    checkpoint = checkpoint or f"{CHECKPOINTS - 1}/{CHECKPOINTS}"
+    rows = [row for row in result.get("rows") or ()
+            if row.get("view") == view and row.get("checkpoint") == checkpoint]
+    if len(rows) != 1:
+        raise ValueError(f"the take has {len(rows)} rows for {view} at {checkpoint}")
+    row = rows[0]
+    distinct = int(result["views"][view]["distinct"])
+    transitions = int(row["transitions"])
+    hits = int(row["global_hits"])
+    if not 0 <= hits <= transitions:
+        raise ValueError("global_hits must lie between 0 and transitions")
+    misses = transitions - hits
+    bitmap = (transitions + 7) // 8
+    rank_bytes = hits * RANK_BYTES
+    literal_bytes = misses * LITERAL_BYTES
+    payload = rank_bytes + literal_bytes + bitmap
+    frequency_bytes = distinct * FREQUENCY_ENTRY_BYTES
+    relation_edges = 0
+    relation_bytes = relation_edges * RELATION_EDGE_BYTES
+    model = frequency_bytes + relation_bytes + MODEL_DIGEST_BYTES
+    total = payload + model
+    raw = transitions * LITERAL_BYTES
+    stored_raw = int(row.get("raw_bytes", raw))
+    stored_bitmap = int(row.get("bitmap_bytes", bitmap))
+    closes = (payload == rank_bytes + literal_bytes + bitmap
+              and model == frequency_bytes + relation_bytes + MODEL_DIGEST_BYTES
+              and total == payload + model and raw == stored_raw
+              and bitmap == stored_bitmap)
+    return {
+        "view": view, "checkpoint": checkpoint,
+        "transitions": transitions, "global_hits": hits, "misses": misses,
+        "distinct": distinct, "relation_edges": relation_edges,
+        "rank_bytes": rank_bytes, "literal_bytes": literal_bytes,
+        "bitmap_bytes": bitmap, "frequency_table_bytes": frequency_bytes,
+        "relation_table_bytes": relation_bytes,
+        "model_digest_bytes": MODEL_DIGEST_BYTES,
+        "payload_bytes": payload, "model_bytes": model,
+        "total_bytes": total, "raw_bytes": raw,
+        "raw_minus_total": raw - total,
+        "total_beats_raw": total < raw,
+        "arithmetic_closes": closes,
+    }
+
+
+def take_byte_contract(result: Optional[Dict[str, Any]] = None
+                       ) -> Dict[str, Any]:
+    """R2 on the stored take: both views at the final checkpoint, charged."""
+    if result is None:
+        result = measurements()
+    if result is None:
+        raise ValueError("the measurement is not stored; run --write")
+    rows = [byte_contract(result, view) for view in VIEWS]
+    return {
+        "take": "reasoning/_data/read_perspective.json",
+        "checkpoint": f"{CHECKPOINTS - 1}/{CHECKPOINTS}",
+        "rule": {
+            "literal_bytes": LITERAL_BYTES, "rank_bytes": RANK_BYTES,
+            "bitmap": "ceil(transitions / 8)",
+            "frequency_entry_bytes": FREQUENCY_ENTRY_BYTES,
+            "relation_edge_bytes": RELATION_EDGE_BYTES,
+            "model_digest_bytes": MODEL_DIGEST_BYTES,
+            "method": "global-frequency table; zero relation edges",
+            "comparison": "total against raw (no ratio)",
+        },
+        "rows": rows,
+        "marks": {"R2": bool(rows) and all(
+            row["arithmetic_closes"] for row in rows)},
     }
 
 

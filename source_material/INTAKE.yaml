@@ -945,6 +945,7 @@ items:
   - CENT_WHEELS_STUDY
   - INTAKE_CAPABILITY_STUDY
   - CENT_COMPILER_STUDY
+  - CENT_OPEN_PARTS_STUDY
   tests:
   - tests/test_physical_compiler.py
   - item:cent test
@@ -1704,21 +1705,32 @@ items:
   - part: 'cent, cent_compiler/*.py (the compiler: grammar, pattern matcher, substrate library, cost
       function, isomorphism gate, hypothesis bridge, simulators, delta-sigma, its own wheel copies)
       and tests/ (test_all.py, show_work.py, test_applications.py, extract_wheels.py, generate_new_wheels.py)'
-    status: open
-    note: 'not evaluated (CENT_WHEELS_STUDY sections 1 and 6); run in place: cent test pass (7/7),
-      show_work.py pass, test_all.py 14/15 because proposal 07 is filed by the item itself as DIMENSIONAL
-      CHECK (a declared tautology), not a plain bug, so nothing was fixed'
+    status: closed
+    studies:
+    - CENT_OPEN_PARTS_STUDY
+    note: 'evaluated in a scratch copy (17 December 2026, CENT_OPEN_PARTS_STUDY §3): cent test 7/7 (exit 0); tests/run_all.py 27/27 suites and 1061/1061 checks with GLM_CLI set to src/GLM.py; tests/test_all.py 14/15 because proposal 07 is filed by the item itself as DIMENSIONAL CHECK (a declared tautology), not a plain bug; core 75/75, physical 36/36, UI 29/29; no new package code absorbed'
   - part: cent_compiler/spice_emitter.py and examples/*.cir (the SPICE emission, 22 netlists)
-    status: open
-    note: not evaluated
+    status: closed
+    studies:
+    - CENT_OPEN_PARTS_STUDY
+    note: 'evaluated in a scratch copy (17 December 2026, CENT_OPEN_PARTS_STUDY §3): 22 of 22 examples/proposal_*.cir files are non-empty, at least 4 lines and end .END; physical tests 36/36; emitter and netlists read; ngspice is not installed, so no simulation run is claimed'
   - part: applications/proposal_01 ... proposal_22 (the 22 application proposals)
-    status: open
-    note: not evaluated; proposals 13, 15, 17, 18 and 19 rest on axioms CENT_WHEELS_STUDY corrected
-      or dropped (W22, W25, W32, W34, W35)
+    status: closed
+    studies:
+    - CENT_OPEN_PARTS_STUDY
+    note: 'evaluated in a scratch copy (17 December 2026, CENT_OPEN_PARTS_STUDY §3): tests/show_work.py 22/22 and 22 netlists written; original test_all.py application group 6/7 PASS + 1 declared DIMENSIONAL CHECK; proposals 13, 15, 17, 18 and 19 rest on axioms CENT_WHEELS_STUDY corrected or dropped (W22, W25, W32, W34, W35); the applications README calls these legacy show-work, not current transfer proposals; nothing absorbed'
   - part: expansion/, CENT_FRAMEWORK.md, VALIDATION_REPORT.md, README.md, examples/demo_output.txt
       (notes and reports)
+    status: closed
+    studies:
+    - CENT_OPEN_PARTS_STUDY
+    note: 'evaluated in a scratch copy (17 December 2026, CENT_OPEN_PARTS_STUDY §3): docs/README.md calls docs/archive/expansion/ (6 files) historical and archived; docs/CENT_FRAMEWORK.md 15,440 bytes; docs/VALIDATION_REPORT.md 12,836 bytes and historical 38/39 (1 dimensional check);       README.md 46,871 bytes; examples/demo_output.txt 3,925 bytes with an old traceback and a truncated final line; tests/check_docs_consistency.py OK (exit 0); nothing historical absorbed'
+  - part: the compiler's two certificate gaps on the square-root formula (validated transfer handoff, stage boundary contracts)
     status: open
-    note: not evaluated
+    studies:
+    - CENT_COMPILER_STUDY
+    - CENT_OPEN_PARTS_STUDY
+    note: 'the compiler''s own open work, already carried on the answering path by CENT_COMPILER_STUDY §4 and not changed by this evaluation; kept open so the item stays at lean_written in ToDo/ with the four evaluated supplied parts 5-8 closed above'
   wheels:
   - name: cent W1-W10
     file: wheels/W1.json ... W10.json
@@ -1779,20 +1791,8 @@ items:
       so the span statement is over Q for exponents as well
     - 'W22-03 (diffusion_coefficient = diffusion_flux / concentration_gradient): settle whether it
       is derivable; the engine says no, the wheel says yes'
-  last_action: '10 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "compile velocity =
-    (2 * energy / mass)^(1/2)" -- the compiler on the answering path: 3 atomic steps, 40 implementations
-    (10 delta-sigma), the cheapest at cost 9, a 20-line netlist ending .END, and the certificate''s
-    two gaps named'
-  next_step: 'the compiler is on the answering path (`tool compile`, 10 December 2026), and its two
-    certificate gaps are the compiler''s own open work; owner: run scripts/rebuild_lean.sh; when its
-    build record verifies the Lean files, `python3 -m glm_universal.intake confirm-build cent_compiler_v12`;
-    the open part(s) (cent, cent_compiler/*.py (the compiler: grammar, pattern matcher, substrate
-    library, cost function, isomorphism gate, hypothesis bridge, simulators, delta-sigma, its own
-    wheel copies) and tests/ (test_all.py, show_work.py, test_applications.py, extract_wheels.py,
-    generate_new_wheels.py), cent_compiler/spice_emitter.py and examples/*.cir (the SPICE emission,
-    22 netlists), applications/proposal_01 ... proposal_22 (the 22 application proposals), expansion/,
-    CENT_FRAMEWORK.md, VALIDATION_REPORT.md, README.md, examples/demo_output.txt (notes and reports))
-    stay open: measure them or close them'
+  last_action: '17 December 2026: the four unevaluated supplied parts evaluated in a scratch copy (CENT_OPEN_PARTS_STUDY): all 27 own suites and 1061 checks pass with GLM_CLI set, cent test 7/7, show_work.py 22/22, 22 netlists end .END, test_all.py 14/15 with proposal 07 a declared dimensional check, docs consistency OK; parts 5-8 closed; the compiler''s two certificate gaps remain the one open part; no held check ran'
+  next_step: 'the four unevaluated supplied parts 5-8 of cent_compiler_v12 are closed (17 December 2026, CENT_OPEN_PARTS_STUDY); the compiler remains on the answering path (`tool compile`) and its two certificate gaps remain open compiler work; owner: run scripts/rebuild_lean.sh; when its build record verifies the Lean files, `python3 -m glm_universal.intake confirm-build cent_compiler_v12`; no held check ran and no Lean verification is claimed'
 - id: conversation_experiment
   path: done/conversation_experiment
   kind: code
@@ -5104,10 +5104,8 @@ items:
     - runtime/toolbox
     note: the derivation moved out of `tests/test_sextet_atlas.py` into the module, so the two cannot
       drift apart; `tool sextet` answers the census, one tetrad's class, and the 77 orbits of 23.
-  last_action: '10 December 2026: tests run again: 1 of 1 passed'
-  next_step: the Lean obligations L1-L5 of study section 5 written in the package idiom as finite
-    decisions over the enumerated sets, statically checked and owed to the owner's build; and mark
-    I5, the six-label budget derived from EIO and the class count rather than fed the measured 6
+  last_action: '17 December 2026: mark I5 met (DIMENSIONS_ARISTOTLE_STUDY §9): `reasoning/sextet_atlas.label_budget()` derives 10,626 / 1,771 = 6 from the atlas and EIO, then compares with TIE_COUNT; tests/test_sextet_atlas.py 23 passed'
+  next_step: 'the Lean obligations L1-L5 of study section 5 remain owed to the owner''s build; mark I5 is met (17 December 2026, §9); the other marks I1, I2, I4 and I6 still wait on the owner''s build, absorption, or help work, and no held check ran'
 - id: exact_arithmetic_study
   path: ToDo/exact_arithmetic_study
   kind: full study
@@ -9481,14 +9479,8 @@ items:
       16777216 addresses, identity True, 4096 values in 12288 bytes, replay True; 64 frontier queries,
       0 mismatches, 64 of 64 certified tie-complete; RGB-nearest sets all at Hamming 8 on 3372 of
       4096, the control 281 of 4096 [read as `tool rgb space`]'
-  last_action: '15 December 2026: U4 re-taken on the current tree with `python3 -m glm_universal.evaluation
-    --jobs 4`: 244 of 245 CLI cases pass (193 correct, 51 refused as expected, 0 errored); the one
-    failure is `report-query-escalation`, stopped by the held corpus measurement (RGB_STUDY §20)'
-  next_step: 'U4 is re-taken on the current tree (15 December 2026, RGB_STUDY §20): 244 of 245 CLI
-    cases pass; the one failure is `report-query-escalation`, whose stored measurement is stale and
-    whose re-take `tools queryesc --write` was not run because the corpus checks are held. Next: R2
-    (a stored take''s byte cost) and the item''s own data stage, and U4 cannot read clean until the
-    owner releases the corpus check that refreshes the stored measurement.'
+  last_action: '17 December 2026: mark R2 met (RGB_STUDY §21): the stored read_perspective take is charged at checkpoint 7/8 under the rule stated before the count; absolute_index total 1,512,940 bytes (payload 1,445,050 + model 67,890) and temporal_delta total 2,089,354 bytes (payload 1,953,662 + model 135,692), both against raw 2,369,310 bytes and arithmetic closed; tests/test_read_perspective.py 15 passed'
+  next_step: 'R2 is met (17 December 2026, RGB_STUDY §21), while U4 remains stopped by the held corpus measurement (15 December 2026, §20: 244 of 245 CLI cases pass; report-query-escalation needs the owner to release the held check and its `tools queryesc --write` refresh); the item''s own data stage remains, and no held check ran'
 - id: ARC_AGI
   path: done/ARC_AGI
   kind: code

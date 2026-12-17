@@ -241,7 +241,8 @@ file_refs:
   - StudyLedger
   - ThermoFriction
   - ToolMachine
-  missing: []
+  missing:
+  - tests/test_all.py
   prose: GLM_ACADEMIC_PAPER.md
   test:
   - test_arc_agi.py
@@ -251,10 +252,12 @@ file_refs:
   - test_inherited_graph.py
   - test_lean_address.py
   - test_pirg_decide.py
+  - test_read_perspective.py
   - test_school_forms.py
   - test_school_forty.py
   - test_science_facts.py
   - test_session.py
+  - test_sextet_atlas.py
   - test_vision_grid.py
   - test_yaml_aliases.py
   - test_yaml_nodes.py
@@ -545,6 +548,8 @@ sections:
   heading: 20. Escalation and Ladders
 - anchor: 21-addressing-the-geometry-as-an-index
   heading: '21. Addressing: The Geometry as an Index'
+- anchor: 2078-owner-free-work-on-three-blocked-items-phase-325
+  heading: 20.78 Owner-free work on three blocked items (Phase 325)
 - anchor: 2077-the-supplied-squares-in-squares-item-completed-phase-324
   heading: 20.77 The supplied squares in squares item completed (Phase 324)
 - anchor: 2076-the-supplied-hiding-in-floats-item-completed-phase-323

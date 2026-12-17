@@ -850,6 +850,32 @@ gate is held, and no sign-off is recorded.
 *Last altered 15 December 2026 (Phase 292: §20 -- U4 re-taken; 244 of 245
 cases pass, one pinned case stopped by the held corpus measurement).*
 
+## 21. R2: the byte contract on one stored take (17 December 2026)
+
+R2 of §3 asks for the byte contract on one stored take: payload bytes, model bytes and their sum, against a raw baseline. The rule is stated here before the count, and the count is taken on one stored take only: `reasoning/_data/read_perspective.json`, the read-perspective take of §17, at its final checkpoint `7/8` and in both declared views.
+
+**The rule, stated before the count.**
+
+* A literal address costs 3 bytes, a hit rank 1 byte, and the miss bitmap `ceil(transitions / 8)` bytes.
+* Payload bytes are `rank bytes + literal bytes + bitmap bytes`.
+* The model is the declared global-frequency table: one 7-byte entry for each distinct value in the view (`views[view].distinct`), zero relation edges at the contract's 10 bytes per edge because this declared method uses no relation table, and one 32-byte model digest.
+* Model bytes are `frequency-table bytes + relation-edge bytes + model-digest bytes`.
+* Total bytes are `payload bytes + model bytes`; raw bytes are `3 × transitions`.
+* The arithmetic is exact integers, with no rounding and no hidden component, and the comparison is total against raw, not a ratio.
+
+**The count, taken under that rule.** `reasoning/read_perspective.py`'s `take_byte_contract()` reads the stored take's final row for each view and applies the rule above:
+
+| view | transitions | global hits | payload bytes | model bytes | total bytes | raw bytes | raw − total |
+|---|---|---|---|---|---|---|---|
+| `absolute_index` | 789,770 | 511,491 | 1,445,050 | 67,890 | 1,512,940 | 2,369,310 | 856,370 |
+| `temporal_delta` | 789,770 | 257,185 | 1,953,662 | 135,692 | 2,089,354 | 2,369,310 | 279,956 |
+
+Both rows close exactly: `511,491 + 3 × 278,279 + 98,722 = 1,445,050` payload bytes and `9,694 × 7 + 32 = 67,890` model bytes, summing to `1,512,940`; and `257,185 + 3 × 532,585 + 98,722 = 1,953,662` payload bytes and `19,380 × 7 + 32 = 135,692` model bytes, summing to `2,089,354`. Both totals are below the raw baseline on this final block. This is one stored take's final checkpoint and one declared global-frequency model; it is not a compression claim for the stream, and the relation method's larger model is not charged here. `take_byte_contract()['marks']['R2']` is true, and `tests/test_read_perspective.py` checks the closure and the rule.
+
+**What this does not say.** It does not amend §17's relation-method loss, which counted payload without model bytes; charging the model under this declared method is a separate reading of the stored take. It does not put a byte cost line into every stored take, and it does not change a pinned answer.
+
+*Last altered 17 December 2026 (Phase 325: §21 -- R2 met, the exact byte contract on the stored read-perspective take).*
+
 ## The folders, one at a time
 
 

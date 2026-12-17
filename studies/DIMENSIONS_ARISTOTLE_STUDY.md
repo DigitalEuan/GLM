@@ -18,7 +18,7 @@
 
 ## 0. What this document is
 
-A **pre-registration** for the intake of one supplied item, and then the measurement of it. The marks of §3 were fixed at intake, before the test existed; mark I3 is now taken and met by `tests/test_sextet_atlas.py` (§8), and the rest are open. No module of the package was written for the item: the atlas is re-derived from the code the tree already holds.
+A **pre-registration** for the intake of one supplied item, and then the measurement of it. The marks of §3 were fixed at intake, before the test existed; marks I3 and I5 are now met by `tests/test_sextet_atlas.py` (§8, §9), and the rest are open. No module of the package was written for the item: the atlas is re-derived from the code the tree already holds.
 
 The item is [`source_material/ToDo/dimensions_aristotle`](../source_material/ToDo/dimensions_aristotle) (kind: full study); its record is `dimensions_aristotle` in [`source_material/INTAKE.yaml`](../source_material/INTAKE.yaml), where it stands at *tested*.
 
@@ -62,7 +62,7 @@ That table is itself the round's finding: the package's *decoding* results are a
 | I1 | the item's named tests | every named test passes (`intake advance dimensions_aristotle tested`) | not met — the item's tests are not run here, and its own audit says the census cannot be reproduced from the upload |
 | I2 | the Lean obligations of §5 | every file is in the build, imported by `AxiomAuditAll.lean`, and the build record of `scripts/rebuild_lean.sh` (a passing `lake build`) matches it and every file it imports | not met — no Lean build in this workspace (AGENTS.md §5), and the obligations are not written yet |
 | I3 | the atlas re-derived | every one of the five atlas figures reproduced in the package's own exact substrate: **1,771** classes, the octad profile **15 / 384 / 360**, C23 acting as **77 orbits x 23**, and Lemma EIO holding on **10,626 of 10,626** four-subsets; any figure that does not reproduce is reported as not reproduced, never adjusted | met — `tests/test_sextet_atlas.py`, 14 tests, every figure reproduced (§8); C23 on the cyclic model of the same code, whose atlas census is checked equal to the tree's |
-| I5 | the atlas predicts what the tree measured | the six-label budget of `GEOMETRIC_AMBIGUITY_STUDY.md` is recovered as a corollary of EIO and the partition count, with the tree's measured 6 not fed in; bar: derived and written before the two are compared | not met — not attempted yet |
+| I5 | the atlas predicts what the tree measured | the six-label budget of `GEOMETRIC_AMBIGUITY_STUDY.md` is recovered as a corollary of EIO and the partition count, with the tree's measured 6 not fed in; bar: derived and written before the two are compared | met — `sextet_atlas.label_budget()` derives 10,626 / 1,771 = 6 from the atlas and checks EIO on all 10,626 tetrads; the comparison after the derivation agrees with `TIE_COUNT` (§9) |
 | I6 | the help it gives | one declared query kind answers through the atlas where it does not now, on the frozen inputs of §4, with its answer certified by the atlas rather than by a count | not met — no query kind answers through the atlas |
 | I4 | no regression | the package's tests pass after absorption | not met — nothing is absorbed |
 
@@ -156,6 +156,18 @@ Taken 8 December 2026 by `tests/test_sextet_atlas.py`, 14 tests, 6.5 s, all pass
 **The controls.** A **shuffled partition**: 1,000 draws from a fixed seed, each cut into six tetrads. None has all 15 pair unions octads — a sextet is exactly that — so no draw is a class and none reproduces the count; 981 draws have no octad pair union at all and 19 have one, so the (4,4) figure of 15 is out of reach rather than nearly reached. A **wrong parity**: the same six branches, queries along unions of *triads* (each tetrad with its least coordinate dropped, so the union does split tetrads). Those separate the six branches on **10,626 of 10,626**, so EIO separates the two families of query rather than holding of parities in general.
 
 **What this settles, and what it does not.** The atlas is a property of the code the tree holds, re-derived there and not read out of the package; the four figures of I3 are reproduced and no figure had to be adjusted. It does not settle the item's own tests (I1), its Lean (I2), the six-label budget derived rather than measured (I5) or any help the atlas gives an answer (I6), and it does not absorb the item: the record stands at *tested*.
+
+## 9. I5: the label budget, derived before the measured six (17 December 2026)
+
+I5 asks the atlas to recover the six-label budget of `GEOMETRIC_AMBIGUITY_STUDY.md` as a corollary of EIO and the partition count, with the tree's measured 6 not fed in. The derivation is written here first; the comparison with the tree's measured figure is written after it.
+
+**The derivation.** The atlas of §8 holds 10,626 four-subsets (tetrads) in 1,771 partition classes, and every class has the same size. Exact integer division gives the number of tetrads in a class: 10,626 / 1,771 = 6. No measured tie count enters this step. Lemma EIO holds on all 10,626 tetrads: a parity along any union of tetrads answers the same on every branch of its class. A parity query therefore leaves every branch of a class equal; the number of labels the query must carry together is the class size, 6. `sextet_atlas.label_budget()` computes this from the atlas's own tetrad count, class count, class sizes and EIO result, and takes no measured 6 as an argument.
+
+**The comparison, made afterwards.** `GEOMETRIC_AMBIGUITY_STUDY.md` records the tree's measured tie count as the constant `TIE_COUNT = 6` (its `ties_card_eq_six` statement and §1). The derived label budget is 6 and equals `TIE_COUNT`; `tests/test_sextet_atlas.py` checks the derivation and then compares the result with that constant. I5 is met. The comparison adds no input to the derivation: it only confirms that the number the atlas predicts is the number the tree already measured.
+
+**What this does not say.** It does not prove the tree's measured figure again, and it does not settle I1, I2, I6 or I4. It says only that the six-label budget follows from the atlas's own counts and EIO.
+
+*Last altered 17 December 2026 (Phase 325: I5 met -- `label_budget` derives the budget from 10,626 tetrads in 1,771 classes and EIO, then compares with `TIE_COUNT`).*
 
 ## The folders, one at a time
 

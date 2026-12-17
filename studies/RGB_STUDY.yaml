@@ -71,6 +71,7 @@ marks:
   - V4
   met:
   - R1
+  - R2
   - R3
   - U1
   - U2
@@ -137,6 +138,8 @@ sections:
   heading: 19. The space reached by a question (13 December 2026)
 - anchor: 20-u4-re-taken-on-the-current-tree-15-december-2026
   heading: 20. U4 re-taken on the current tree (15 December 2026)
+- anchor: 21-r2-the-byte-contract-on-one-stored-take-17-december-2026
+  heading: '21. R2: the byte contract on one stored take (17 December 2026)'
 - anchor: the-folders-one-at-a-time
   heading: The folders, one at a time
 status: open

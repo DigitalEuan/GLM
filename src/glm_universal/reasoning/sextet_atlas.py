@@ -26,6 +26,10 @@ under the 23-cycle; ``tool sextet orbits`` gives the 77 orbits of 23.
 answering path, with the bar of ``studies/SEXTET_ATLAS_STUDY.md`` §2 declared
 before any measurement).*
 
+*Last altered 17 December 2026 (Phase 325: ``label_budget`` derives the
+six-label budget of mark I5 from the atlas's tetrad and class counts and
+Lemma EIO, without reading the measured tie count).*
+
 *Last altered 12 December 2026 (Phase 221: mark S6 timed the census with
 ``time.time()`` and compared it against ``10.0``, two float literals and a
 float clock in a module of the core -- the site that made the blueprint's §1
@@ -42,7 +46,7 @@ from typing import Dict, FrozenSet, Iterable, List, Sequence, Tuple
 from ..substrate.mog import GOLAY_MASKS
 
 __all__ = ["AtlasRefusal", "N", "atlas", "census", "class_of", "orbits",
-           "atlas_report", "cyclic_code", "rho", "mask_of", "points_of"]
+           "label_budget", "atlas_report", "cyclic_code", "rho", "mask_of", "points_of"]
 
 N = 24
 FULL = (1 << N) - 1
@@ -291,6 +295,41 @@ def class_of(points: Sequence[int]) -> Dict[str, object]:
         #  No orbit count here: it is a fact of the cyclic labelling of the
         #  same code, and building that atlas to repeat it would cost the
         #  caller a second derivation for a figure the census already gives.
+    }
+
+
+def label_budget() -> Dict[str, object]:
+    """The number of branches a six-tetrad class has, derived from the atlas.
+
+    Mark I5 of ``studies/DIMENSIONS_ARISTOTLE_STUDY.md`` asks the atlas to
+    predict the tree's six-label budget without feeding the measured six in.
+    The derivation reads only the atlas: the number of tetrads, the number of
+    partition classes, and the classes' size.  Exact integer division gives
+    ``labels = tetrads // classes``; no measured tie count is read or passed.
+    Lemma EIO is checked on every tetrad in the same atlas, so the parity along
+    a union of tetrads is constant across those labels rather than separating
+    them.  The caller compares the derived number with the measured count
+    afterwards.
+    """
+    data = atlas()
+    tetrads = len(data["octads_of_tetrad"])
+    classes = data["classes"]
+    class_count = len(classes)
+    if not class_count or tetrads % class_count:
+        raise AtlasRefusal(
+            f"the atlas has {tetrads} tetrads in {class_count} classes, which "
+            "does not divide into one class size")
+    sizes = {len(sextet) for sextet in classes}
+    labels = tetrads // class_count
+    return {
+        "tetrads": tetrads,
+        "classes": class_count,
+        "class_sizes": sorted(sizes),
+        "labels": labels,
+        "eio_held": data["eio_held"],
+        "eio_total": data["eio_total"],
+        "branches_equal_on_every_tetrad": (
+            data["eio_held"] == data["eio_total"] == tetrads),
     }
 
 
