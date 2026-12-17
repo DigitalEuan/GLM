@@ -24,6 +24,8 @@ https://github.com/DigitalEuan/GLM
 
 *Last altered 14 November 2026 (Phase 188: §20.61, the iteration lane — the machine's 8 CPUs, the evaluation's own default worker count, the cheap lane and the close order; the studies table gains its row.)*
 
+*Last altered 17 December 2026 (Phase 313: §20.66 records the grid half of `glm_vision_experiments_v14` at scale on the supplied ARC_50 tasks — 50 tasks, 600 proposals, 548 cut (137/150), 0 false cuts, 1 verified rule solving its test, 0 wrong and 49 refused, 6 of 6 V marks and `tool vision grid`; Appendix A lists the study).*
+
 *Last altered 16 December 2026 (Phase 312: §20.65 records the supplied ARC_AGI item — the exact ARC_50 colour-relation graph as `tool arc graph`, the byte-identical 50-task check and the 04 folder set aside; Appendix A lists the study).*
 
 *Last altered 16 December 2026 (Phase 311: §20.64 records the exact decimal recognizer and approximate-input floor of Phase 311, and Appendix A lists the study).*
@@ -4105,6 +4107,10 @@ Phase 311 carried the `Process-Based Exact Arithmetic` follow-up named in `EXACT
 
 Phase 312 read `ARC_AGI` folder by folder in `ARC_AGI_STUDY.md`, declaring marks G1–G6 before code. `reasoning/arc_relation_graph.py` reads `ARC_50/data/crg_state.json` with `parse_float=Fraction`: 161 unique nodes, 140 edges, total edge weight 2,022 reconciled across seven transform types, 92 colour pairs, 10 global colour mappings with 7 distinct values, and 68 position deltas plus 48 size ratios as exact values; `tool arc graph` exposes it with the English route `read the arc relation graph`. The 50 `ARC_50` task files are byte-identical to the existing `arc_agi_17/data/training` set; the existing solver answers 2 right, 0 wrong and 48 refused. The `04` encoding folder is read and set aside: its stored counts are 118 elements, 82 molecules and 36 bonds, while its symlink `scripts/ubp_unified_v5.py` points to an absent `GMHGL` file, its KB path is external, its README names a missing `mog_cube_1/`, and `encoding_spec.py` uses `float(`. All 6 of 6 marks hold; `test_arc_agi.py` holds 6 tests. The language harvest now holds 1,584 records (1,214 structured, 45 prose, 325 YAML including this round's manifest, 263 study manifests). No held check ran and no Lean verification is claimed.
 
+### 20.66 The grid half of glm_vision_experiments_v14 at scale on the supplied ARC_50 tasks (Phase 313)
+
+Phase 313 closed the limit recorded in `VISION_INSPECTION_STUDY.md` §2: the supplied `glm_vision_experiments_v14` filter, understand and cross-domain passes were not measured at scale because the ARC puzzles were absent. The supplied `ARC_AGI/ARC_50` item now carries the 50 ARC training tasks byte-identical to `arc_agi_17`; §8 declared marks V1–V6 before code and `reasoning/vision_grid.py` applies the ported `vision_faculties.py` unchanged over those files. All 50 tasks are read (167 training pairs, 53 test pairs), `understand` proposes 600 candidates, the eight-dimension filter keeps 52 and cuts 548 (exact share 137/150, about 91.3 %), every cut has a named reason, and 0 verified candidates are cut (0 false cuts). One rule verifies on training — `rotate_90` on `1e0a9b12` — and predicts its stored test output exactly; 1 test pair is solved, 0 wrong, 0 ambiguous and 52 test pairs (49 tasks) are refused. `ae58858e` is not solved because this port leaves out the conditional recolour that `vision_stack.py` carries; that is the module's own recorded limit. `tool vision grid` and the English route `read the vision grid report` answer the census, the stored report is `reasoning/_data/vision_grid_study.json`, no float site or certain float division sits in the three grid modules, and `test_vision_grid.py` adds 7 tests beside the 14 existing vision-faculty tests. The self-inspection marks P1–P5 stay met; the study manifest holds 11 of 11 marks. No held check ran and no Lean verification is claimed.
+
 ## 22. Measured Capability
 
 ### 22.1 The four instruments
@@ -4760,6 +4766,7 @@ says what each is *about* and where this paper uses it.
 | [`INDEFINITE_INTEGRAL_STUDY.md`](INDEFINITE_INTEGRAL_STUDY.md) | the indefinite-integral school form: an integral of a polynomial in `x` without limits answered with the exact antiderivative plus `C`; 6 of 6 marks | §20.63 |
 | [`EXACT_COMPARE_STUDY.md`](EXACT_COMPARE_STUDY.md) | exact comparison of written reals (`tool compare`) and the exact-input follow-up: the LLL decimal recognizer and non-refinable approximate-input floor (`tool recognize`, `tool measurement`); 5 of 5 D marks, 6 of 6 M marks, 45 tests | §20.64 |
 | [`ARC_AGI_STUDY.md`](ARC_AGI_STUDY.md) | the supplied ARC_AGI item: the exact 161-node, 140-edge ARC_50 colour-relation graph (`tool arc graph`), 50 tasks byte-identical to `arc_agi_17`, and the 04 encoding folder set aside; 6 of 6 marks, 6 tests | §20.65 |
+| [`VISION_INSPECTION_STUDY.md`](VISION_INSPECTION_STUDY.md) | the self-inspection of `glm_vision_experiments_v14` (`tool inspect`) and its grid half at scale on the supplied ARC_50 tasks (`tool vision grid`): 5 of 5 P marks and 6 of 6 V marks, 10 + 14 + 7 tests | §20.66 |
 
 ---
 

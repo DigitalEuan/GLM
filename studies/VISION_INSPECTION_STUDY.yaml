@@ -4,11 +4,13 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 10 December 2026 (study_manifest --sync).
+# Last altered 17 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: 149 of 149 rows well formed, 149 of 149 with the geometry exact, 149 of 149 with the
-  nearest three right, 2 refusals by name, and 4 of the 4 meaning kinds well formed.
+  nearest three right, 2 refusals by name, 4 of the 4 meaning kinds well formed, 50 of 50 ARC_50 tasks
+  read (167 training pairs, 53 test pairs), 600 proposals with 548 cut (137/150), 1 verified task solved
+  1 of 1 test, 0 wrong, 49 refused, 0 false cuts, and 11 of 11 marks met (five P marks and six V marks).
 directives: []
 evidence: []
 faculty: unknown
@@ -16,6 +18,9 @@ file_refs:
   code:
   - reasoning/substrate_inspection.py
   - reasoning/vision_faculties.py
+  - reasoning/vision_grid.py
+  - reasoning/vision_grid_tasks.py
+  - reasoning/vision_stack.py
   - runtime/toolbox.py
   lean: []
   lean_held: []
@@ -23,13 +28,14 @@ file_refs:
   missing: []
   prose: VISION_INSPECTION_STUDY.md
   test:
+  - test_vision_grid.py
   - test_vision_inspection.py
   wheel: []
 follow_ups: []
 hand_fields: []
 id: VISION_INSPECTION_STUDY
 junctions: []
-last_altered: 10 December 2026
+last_altered: 17 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -43,7 +49,24 @@ marks:
   - P3
   - P4
   - P5
-  met: []
+  - V1
+  - V2
+  - V3
+  - V4
+  - V5
+  - V6
+  met:
+  - P1
+  - P2
+  - P3
+  - P4
+  - P5
+  - V1
+  - V2
+  - V3
+  - V4
+  - V5
+  - V6
   missed: []
 perturbations: []
 phase: 0
@@ -51,7 +74,7 @@ predecessors: []
 question: 'The supplied file `glm_vision_experiments_v14.py` says the GLM could use its method to look
   at its own substrate and consider things: "like visualizing a geometry but everything means something".
   What does that give the machine, and can it be made to do it?'
-recomputed_by: '`glm_universal.reasoning.substrate_inspection.inspection_report`'
+recomputed_by: '`glm_universal.reasoning.substrate_inspection.inspection_report` and `glm_universal.reasoning.vision_grid.vision_grid_report`'
 related: []
 reversibility:
   class: unknown
@@ -73,15 +96,18 @@ sections:
   heading: 6. What it gives the machine
 - anchor: 7-re-running-it
   heading: 7. Re-running it
+- anchor: 8-the-grid-half-at-scale-on-the-supplied-arc50-tasks
+  heading: 8. The grid half at scale on the supplied ARC_50 tasks
 status: closed
 successors: []
 superseded_by: ''
 supersedes: []
 title: The self-inspection — the GLM looking at its own substrate, promoted
-verdict: 'It gives one answer about one row of the GLM''s own registers: what the carrier is (24 coordinates,
-  a kind index, and whether it is a decodable meaning), its exact squared length, the three nearest rows,
-  and the operations that reach it. That is now `tool inspect`, and it holds on all 149 lexicon rows.
-  The item''s other half — the filter, understand and cross-domain passes over ARC grid puzzles — is not
-  promoted: the puzzles are not in this workspace, so it stays a library with its tests and no tool, and
-  that is recorded as why it cannot be used here.'
+verdict: 'It gives two gains. The self-inspection half gives one answer about one row of the GLM''s own
+  registers: what the carrier is (24 coordinates, a kind index, and whether it is a decodable meaning),
+  its exact squared length, the three nearest rows, and the operations that reach it. That is `tool inspect`,
+  and it holds on all 149 lexicon rows. The grid half is now measured at scale on the 50 supplied `ARC_AGI/ARC_50`
+  tasks through `reasoning/vision_grid.py` and `tool vision grid`: 600 candidates are proposed, the eight-dimension
+  filter keeps 52 and cuts 548 (exact share 137/150) with 0 false cuts, one rule verifies on training
+  and solves its test (`1e0a9b12`), 0 are wrong, and 49 tasks are refused.'
 wobble_deps: []

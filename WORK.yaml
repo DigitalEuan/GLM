@@ -339,8 +339,12 @@
 # GLM to study and generalize spatial packing strategies, with the follow-up
 # exact float-free frame in Fraction as row `rotated-rows-frame`).
 
+# Also 17 December 2026 (Phase 313: the grid half of `glm_vision_experiments_v14` is
+# measured at scale on the supplied ARC_50 50 tasks as `tool vision grid`, marks V1-V6
+# in `VISION_INSPECTION_STUDY.md` §8, 7 tests; the self-inspection P marks stay met).
+
 schema: glm-work/v1
-last_altered: 16 December 2026  # Phase 312: ARC_AGI read; exact ARC_50 graph as tool arc graph; 6 marks, 6 tests
+last_altered: 17 December 2026  # Phase 313: vision grid half at scale; 6 marks, 7 tests
 
 items:
 

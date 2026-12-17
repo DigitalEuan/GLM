@@ -7,11 +7,13 @@
 
 **Verdict.** Everything is exact `int` / `fractions.Fraction` / `F_2`; nothing here imports `random`.
 
-**Deciding figure.**<!--figure:reasoning-modules-->341<!--/figure--> modules, one frozen data file, and a runnable audit.
+**Deciding figure.**<!--figure:reasoning-modules-->343<!--/figure--> modules, one frozen data file, and a runnable audit.
 
 **Recomputed by.** `glm_universal.reasoning.reasoning_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+*Last altered 17 December 2026 (Phase 313): `vision_grid.py` and `vision_grid_tasks.py` added and counted here -- the grid half of `glm_vision_experiments_v14` at scale over the 50 supplied ARC_50 tasks, on the answering path as `tool vision grid` with the English route, marks V1-V6 in `VISION_INSPECTION_STUDY.md` §8 and 7 tests; the module count is 343.*
 
 *Last altered 16 December 2026 (Phase 312): `arc_relation_graph.py` added and counted here -- the supplied `ARC_AGI` item's exact `ARC_50` colour-relation graph, on the answering path as `tool arc graph` with the English route, marks G1-G6 in `ARC_AGI_STUDY.md` §3 and 6 tests; the module count is 341.*
 
@@ -64,7 +66,7 @@
 **Parent:** [`../README.md`](../README.md) · **Repository root:**
 [`../../README.md`](../../../README.md)
 
-**Status: implemented (GLM-3+ Step 3, extended since).** **322 modules**, one
+**Status: implemented (GLM-3+ Step 3, extended since).** **343 modules**, one
 frozen data file,
 and a runnable audit. Everything is exact `int` / `fractions.Fraction` /
 `F_2`; nothing here imports `random`; nothing here imports a third-party
@@ -185,6 +187,7 @@ Sections 1–4 below describe these in detail.
 | `search_loop.py` | the archive's reasoning loop read as a program space: what the hard gate admits, what the ranking cannot separate, and the loop's soundness, monotonicity and termination | `report searchloop` |
 | `retrieval.py` | the address book used as a retrieval index, and the controls that decide whether it earns the role: eight ranking schemes over the Lean corpus — address, raw features, a lexical address book, a plain text search, a name search, a digest, a seeded reshuffle and a random order — scored against closed-form chance, with the completeness bound of `Retrieval.lean` checked pair by pair | `report retrieval` |
 | `stack.py` | the faculties arranged as a stack rather than scored one at a time: a confidence that says when the leading faculty has no evidence for *this* query, a stated gate, and an interleave that lets the two geometric address books answer when it abstains — measured against the text control on a tuning stride, a disjoint held-out stride and bare goal queries, with a digest-and-reshuffle relay as the control | `report relay` |
+| `vision_grid.py` | the grid half of `glm_vision_experiments_v14` at scale on the supplied ARC_50 tasks: `vision_grid_report` reads 50 tasks and 167 training pairs, proposes 600 candidates, the eight-dimension filter keeps 52 and cuts 548 (exact share 137/150), 0 false cuts, 1 verified rule (`1e0a9b12`) solves its test, 0 wrong and 49 tasks refused; all counts exact, no float on the path | `tool vision grid` |
 | `vision_stack.py` | the same relay in the grid register: a generator, an eight-dimension visual filter and a cross-domain check over the 50 ARC training puzzles, with the carry table saying which faculty supplied the rule that verified | `report relay` |
 | `anonymous.py` | the register where the structural address is the only faculty still reading: a query whose identifiers are not the corpus's, modelled by renaming everything outside a declared vocabulary, with every faculty scored on both readings of the same 838 queries, the invariance of the syntax coordinates checked coordinate by coordinate against the shipped feature map, and the stack's own gate left untouched | `report anonymous` |
 | `controller.py` | the propose–check–refuse loop: a bounded beam over dimensional derivations from the ten EXT10 generators, six heuristics including two address-guided ones, every returned plan re-verified independently, and two kinds of refusal — exhausted, and unreachable with an invariant proof | `report controller` |

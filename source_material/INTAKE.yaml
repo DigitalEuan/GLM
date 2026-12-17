@@ -2028,20 +2028,26 @@ items:
     gives: 'an answer about one row of the GLM''s own substrate: the carrier''s shape and kind index,
       whether the codec can decode it and its own reason if not, the exact squared length in the plain
       and the Griess form, the three nearest rows with exact distances, and the operations that reach
-      it -- plus the four meaning kinds the item carries, each looked at the item''s three ways'
+      it -- plus the four meaning kinds the item carries, each looked at the item''s three ways;
+      and the grid half at scale on the supplied ARC_50 tasks: 50 tasks, 600 proposals, 548 cut
+      (137/150), 0 false cuts, 1 verified rule (`1e0a9b12`) solving its test, 0 wrong and 49 refused'
     reaches: '`tool inspect <row> [in <register>]` and `tool inspect number|day|mask|compound ...`
       on the answering path: `reasoning/substrate_inspection` behind `runtime.toolbox`, the sentence
-      router and `GLM.py -q`'
+      router and `GLM.py -q`; `tool vision grid` and the route `read the vision grid report` answer
+      the grid half at scale through `reasoning/vision_grid`'
     shows: '`studies/VISION_INSPECTION_STUDY` §4: 149 of 149 lexicon rows well formed, the geometry
       exact on 149 by a second path, the nearest three right on 149, 2 refusals by name, the perturbed
-      carrier moving the answer, and 0 of 149 rows decodable as a meaning'
+      carrier moving the answer, and 0 of 149 rows decodable as a meaning; §8: 50 of 50 ARC_50
+      tasks read (167 training pairs, 53 test pairs), 600 proposals with 548 cut (137/150), 0 false
+      cuts, 1 verified rule (`1e0a9b12`) solves its test, 0 wrong and 49 refused'
   disposition:
     decision: helps
     basis: 'Promoted on 10 December 2026: the self-inspection half is `tool inspect` and holds every
-      mark of `studies/VISION_INSPECTION_STUDY`; the grid half stays a library, because the ARC puzzles
-      are not in this workspace and the filter cuts only 1 of 13 candidates on the one puzzle the
-      port measures -- recorded as why it cannot be used here, not counted as a gain.'
-    date: 10 December 2026
+      mark of `studies/VISION_INSPECTION_STUDY`. On 17 December 2026 the grid half is measured at
+      scale on the supplied `ARC_50` 50 tasks (§8): 600 proposals, 548 cut (137/150), 0 false cuts,
+      1 verified rule (`1e0a9b12`) solving its test, 0 wrong and 49 refused; it is reached as
+      `tool vision grid` and holds 6 of 6 V marks beside the five P marks.'
+    date: 17 December 2026
   stage: tested
   studies:
   - VISION_INSPECTION_STUDY
@@ -2049,6 +2055,7 @@ items:
   - tests/test_vision_faculties.py
   - tests/test_substrate_inspection.py
   - tests/test_vision_inspection.py
+  - tests/test_vision_grid.py
   test_results:
   - test: 'item:'
     result: fail
@@ -2110,6 +2117,26 @@ items:
     detail: 'passed (exit 0): every collected test passed (pytest); 10 passed'
     date: 10 December 2026
     fingerprint: sha256:845f1828de7300b4d20e6e4e1dbf6ad4324e977ad70fbe80a801891222d27596
+  - test: tests/test_vision_faculties.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 14 passed'
+    date: 17 December 2026
+    fingerprint: sha256:07a84502341bceb0776b25a62a0512fc31594bc82581eac80c27c6ee04f4a3ce
+  - test: tests/test_substrate_inspection.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 7 passed'
+    date: 17 December 2026
+    fingerprint: sha256:07a84502341bceb0776b25a62a0512fc31594bc82581eac80c27c6ee04f4a3ce
+  - test: tests/test_vision_inspection.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 10 passed'
+    date: 17 December 2026
+    fingerprint: sha256:07a84502341bceb0776b25a62a0512fc31594bc82581eac80c27c6ee04f4a3ce
+  - test: tests/test_vision_grid.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 7 passed'
+    date: 17 December 2026
+    fingerprint: sha256:07a84502341bceb0776b25a62a0512fc31594bc82581eac80c27c6ee04f4a3ce
   glm_use:
     command: .venv/bin/python src/GLM.py -q "inspect the row energy"
     date: 10 December 2026
@@ -2133,11 +2160,17 @@ items:
       length, three nearest, operations) and the four meaning kinds; the grid half is not in this
       part.'
   - part: the grid half (filter, understand, cross-domain)
-    status: open
+    status: absorbed
+    studies:
+    - VISION_INSPECTION_STUDY
     absorbed_into:
     - reasoning/vision_faculties
-    note: 'a library with its own tests and no tool: the ARC training puzzles are not in this workspace,
-      so the filter''s 1-of-13 cut cannot be measured at scale here.'
+    - reasoning/vision_grid
+    - runtime/toolbox
+    note: 'measured at scale on the supplied ARC_50 50 tasks (§8) and reached as `tool vision grid`:
+      600 proposals, 548 cut (137/150), 0 false cuts, 1 verified rule (`1e0a9b12`) solving its test,
+      0 wrong and 49 refused; `ae58858e` stays unsolved because this port leaves out the conditional
+      recolour that `vision_stack.py` carries.'
   evidence:
   - 'triaged again 9 December 2026, the item''s open question settled: it is NOT close-able. `reasoning/vision_stack.py`
     is the same relay mechanism in the ARC grid register (`geometry`, `recolour`, `shape` faculties
@@ -2181,10 +2214,10 @@ items:
     about the pairs, so a rule that works only at those cut points would look like understanding when
     it is a lookup. The port keeps the plain recolour, which the pairs force. So the three faculties
     here are the item''s three minus those two parts.'
-  last_action: '10 December 2026: tests run again: 3 of 3 passed'
-  next_step: 'the grid half at scale: the filter''s 1-of-13 cut needs the 50 ARC training puzzles,
-    which are not in this workspace, so it waits on the owner supplying them; the self-inspection
-    half is promoted and measured'
+  last_action: '17 December 2026: tests run again: 4 of 4 passed'
+  next_step: 'the grid half at scale is measured (`studies/VISION_INSPECTION_STUDY` §8, 6 of 6 V
+    marks, `tool vision grid`) and the self-inspection half stays promoted (`tool inspect`); the
+    item awaits the owner''s close or absorb'
 - id: glm_wheels_bundle
   path: done/glm_wheels_bundle
   kind: code

@@ -47,6 +47,9 @@ file_refs:
   - reasoning/school_forms.py
   - reasoning/school_phrase_tasks.py
   - reasoning/spatial_arithmetic.py
+  - reasoning/vision_faculties.py
+  - reasoning/vision_grid.py
+  - reasoning/vision_stack.py
   - reasoning/yaml_grammar.py
   - reasoning/yaml_grammar_tasks.py
   - runtime/router.py
@@ -222,12 +225,13 @@ file_refs:
   - test_figures.py
   - test_inherited_graph.py
   - test_lean_address.py
+  - test_vision_grid.py
   wheel: []
 follow_ups: []
 hand_fields: []
 id: GLM_ACADEMIC_PAPER
 junctions: []
-last_altered: 16 December 2026
+last_altered: 17 December 2026
 layer:
   non_edges: []
   primary: ''
@@ -442,6 +446,7 @@ related:
 - TYPED_OPERATORS_STUDY
 - UNPACKING_RESCORE_STUDY
 - VAGUENESS_STUDY
+- VISION_INSPECTION_STUDY
 - WOBBLE_LANDSCAPE_STUDY
 - YAML_GRAMMAR_STUDY
 - ZERO_STORAGE_STUDY

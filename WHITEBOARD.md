@@ -1,5 +1,42 @@
 # Whiteboard — the round in progress
 
+## No round in flight — the grid half at scale on the supplied ARC_50 tasks (17 December 2026, Phase 313)
+
+**The line.** Finish the open limit of `VISION_INSPECTION_STUDY.md` §2: the
+supplied `glm_vision_experiments_v14` grid half was not measured because the
+ARC tasks were not in this workspace. The owner added `ARC_AGI/ARC_50`, so
+this round measures the ported grid faculties at scale over its 50 tasks.
+
+**Declared before code.** `VISION_INSPECTION_STUDY.md` §8 and
+`reasoning/vision_grid_tasks.py` were written first: marks V1-V6, 50 tasks,
+53 test pairs, the cut bar `1/2`, and the English route `read the vision grid
+report`.
+
+**What was built.** `reasoning/vision_grid.py` reads the supplied
+`ARC_AGI/ARC_50/data/training` files and applies `vision_faculties.py`
+unchanged (`understand`, `filter_candidates`, `verify`), records the exact
+proposal, kept and cut counts, the cut share and false cuts, the training
+verifications and the test predictions. `tool vision grid` and its English
+route answer the census; the stored report is
+`reasoning/_data/vision_grid_study.json`; `test_vision_grid.py` adds 7 tests.
+
+**Seen.** All 6 of 6 V marks hold: 50 of 50 tasks read with 167 training
+pairs and 53 test pairs, 600 candidates proposed, the filter kept 52 and cut
+548 (exact share 137/150), 0 cut candidates without a reason, 0 false cuts,
+0 replay mismatches, one verified rule (`rotate_90` on `1e0a9b12`) which
+solves its test, 0 wrong, 0 ambiguous, and 49 tasks (52 test pairs) refused.
+No float site or certain float division sits in the three grid modules; the
+old 14 vision-faculty tests and the old quarter-turn report are unchanged.
+`ae58858e` is not solved here because `vision_faculties.py` leaves out the
+conditional recolour that `vision_stack.py` carries; that is the port's own
+recorded limit and is not changed in this round.
+
+**Not run.** No held check ran and no Lean verification is claimed.
+
+**Next.** `glm_vision_experiments_v14` is recorded at `tested`; the grid
+half is promoted as `tool vision grid` and the item awaits the owner's close
+or absorb.
+
 ## No round in flight — the supplied ARC_AGI item: exact ARC_50 relation graph and the 04 folder (16 December 2026, Phase 312)
 
 **The line.** Take the supplied `ARC_AGI` item, read its two folders (`04` and

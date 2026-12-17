@@ -21,6 +21,10 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 17 December 2026 (Phase 313: `tool vision grid` reads the grid
+ half at scale over the supplied ARC_50 tasks through
+ `reasoning/vision_grid.py`, with its English phrase route; marks V1-V6 in
+ `studies/VISION_INSPECTION_STUDY.md` §8).
 Last altered 16 December 2026 (Phase 312: `tool arc graph` reads the supplied
  ARC_AGI/ARC_50 colour-relation graph exactly through
  `reasoning/arc_relation_graph.py`, with its English phrase route; marks G1-G6
@@ -2796,6 +2800,21 @@ def _arc_graph() -> ToolResult:
     return ToolResult(bool(report["holds"]), payload["text"], figures)
 
 
+def _vision_grid(arg: str) -> ToolResult:
+    """``tool vision grid``: the ported grid faculties at scale, exact."""
+    from ..reasoning import vision_grid as vg
+    choice = arg.strip().lower()
+    if choice not in ("", "grid", "report"):
+        return ToolResult(False, f"vision: refused -- {arg!r} is not read; "
+                          "use `tool vision grid`",
+                          {"usage": "tool vision grid"})
+    report = vg.vision_grid_report()
+    payload = vg.grid_tool_text(report["measurement"], report["marks"])
+    figures = dict(payload["figures"])
+    figures.update({"held": report["held"], "of": report["of"]})
+    return ToolResult(bool(report["holds"]), payload["text"], figures)
+
+
 def _arc(arg: str) -> ToolResult:
     """``NAME``: a stored ARC task's demonstrations induced by the colour
     solver, every test input answered or refused, and each answer checked
@@ -3696,6 +3715,13 @@ TOOLS: Tuple[Tool, ...] = (
          ("RequestProject/GLM/ColourInduction.lean",),
          "studies/COLOUR_INDUCTION_STUDY.md", _arc,
          takes="a task name, or nothing for the list"),
+    Tool("vision", "reasoning.vision_grid", "the ported grid faculties "
+         "(understand, eight-dimension filter, cross-domain check) at "
+         "scale over the 50 supplied ARC_50 tasks: exact proposed, kept "
+         "and cut counts, the cut share, verified rules and test results",
+         "derive, refusal", (),
+         "studies/VISION_INSPECTION_STUDY.md", _vision_grid,
+         takes="grid"),
     Tool("frame", "reasoning.frame_operators", "an operator on exact "
          "rational 2-vectors inferred from example pairs, layer by layer: the "
          "invariant kept (E^2-p^2 or E^2+p^2) says which family it can be, "
@@ -4000,6 +4026,8 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
     # SYSTEM.md ("what is the anchor kappa").*
     (r"(?:read |show |explain |what is )?(?:the )?arc (?:colour )?"
      r"(?:relation )?graph", "tool arc graph"),
+    (r"(?:read |show |give me )?(?:the )?vision grid(?: report)?",
+     "tool vision grid"),
     (r"(?:solve|answer|try) (?:the )?arc (?:task|puzzle) ([0-9a-f]{8})",
      "tool arc {1}"),
     (r"(?:which|what) (?:frame )?operator (?:maps|takes|sends) (.+\?.+)",

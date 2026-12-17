@@ -4,17 +4,18 @@
 
 **Question.** The supplied file `glm_vision_experiments_v14.py` says the GLM could use its method to look at its own substrate and consider things: "like visualizing a geometry but everything means something". What does that give the machine, and can it be made to do it?
 
-**Verdict.** It gives one answer about one row of the GLM's own registers: what the carrier is (24 coordinates, a kind index, and whether it is a decodable meaning), its exact squared length, the three nearest rows, and the operations that reach it. That is now `tool inspect`, and it holds on all 149 lexicon rows. The item's other half — the filter, understand and cross-domain passes over ARC grid puzzles — is not promoted: the puzzles are not in this workspace, so it stays a library with its tests and no tool, and that is recorded as why it cannot be used here.
+**Verdict.** It gives two gains. The self-inspection half gives one answer about one row of the GLM's own registers: what the carrier is (24 coordinates, a kind index, and whether it is a decodable meaning), its exact squared length, the three nearest rows, and the operations that reach it. That is `tool inspect`, and it holds on all 149 lexicon rows. The grid half is now measured at scale on the 50 supplied `ARC_AGI/ARC_50` tasks through `reasoning/vision_grid.py` and `tool vision grid`: 600 candidates are proposed, the eight-dimension filter keeps 52 and cuts 548 (exact share 137/150) with 0 false cuts, one rule verifies on training and solves its test (`1e0a9b12`), 0 are wrong, and 49 tasks are refused.
 
-**Deciding figure.** 149 of 149 rows well formed, 149 of 149 with the geometry exact, 149 of 149 with the nearest three right, 2 refusals by name, and 4 of the 4 meaning kinds well formed.
+**Deciding figure.** 149 of 149 rows well formed, 149 of 149 with the geometry exact, 149 of 149 with the nearest three right, 2 refusals by name, 4 of the 4 meaning kinds well formed, 50 of 50 ARC_50 tasks read (167 training pairs, 53 test pairs), 600 proposals with 548 cut (137/150), 1 verified task solved 1 of 1 test, 0 wrong, 49 refused, 0 false cuts, and 11 of 11 marks met (five P marks and six V marks).
 
-**Recomputed by.** `glm_universal.reasoning.substrate_inspection.inspection_report`
+**Recomputed by.** `glm_universal.reasoning.substrate_inspection.inspection_report` and `glm_universal.reasoning.vision_grid.vision_grid_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
-**Code:** [`substrate_inspection.py`](../src/glm_universal/reasoning/substrate_inspection.py), reached as `tool inspect`; the grid half is [`vision_faculties.py`](../src/glm_universal/reasoning/vision_faculties.py)
+**Code:** [`substrate_inspection.py`](../src/glm_universal/reasoning/substrate_inspection.py), reached as `tool inspect`; the grid half is [`vision_faculties.py`](../src/glm_universal/reasoning/vision_faculties.py) and [`vision_grid.py`](../src/glm_universal/reasoning/vision_grid.py), reached as `tool vision grid`
 **Supplied item:** `source_material/ToDo/glm_vision_experiments_v14.py` (969 lines, byte as supplied)
 **Created 10 December 2026.**
+**Last altered 17 December 2026** (Phase 313 measured §8's grid half at scale on the supplied ARC_50 tasks: 6 of 6 V marks met, 7 tests in `test_vision_grid.py`; the self-inspection P1–P5 stay met).
 
 ---
 
@@ -135,3 +136,62 @@ PYTHONPATH=src python3 -c "from glm_universal.reasoning import substrate_inspect
 PYTHONPATH=src python3 -c "from glm_universal.runtime.toolbox import run_tool; print(run_tool('tool inspect energy'))"
 PYTHONPATH=src python3 src/GLM.py -q "inspect the row energy"
 ```
+
+## 8. The grid half at scale on the supplied ARC_50 tasks
+
+Declared 17 December 2026 (Phase 313), before `reasoning/vision_grid.py`,
+`reasoning/vision_grid_tasks.py` or the tool route was written. Section 2
+recorded the earlier limit: the ARC half was not measured because the puzzles
+were not in this workspace. The supplied `ARC_AGI/ARC_50` item now carries
+the 50 ARC training tasks byte-identical to `arc_agi_17`; this section takes
+the grid half at scale on those 50 tasks. It uses the ported
+`reasoning/vision_faculties.py` (`understand`, `filter_candidates`, `verify`)
+unchanged; no candidate vocabulary or filter dimension is added. The
+measurement reads the supplied files and stores no rule.
+
+| mark | what it claims |
+|---|---|
+| **V1** | All 50 supplied `ARC_AGI/ARC_50/data/training` task files are read; each has at least one training pair and at least one test entry with input and output; all grids are rectangular with colours in 0..9; the 50 tasks carry 53 test pairs. |
+| **V2** | On every task `understand` proposes at least one candidate, every candidate is looked at with all eight dimensions, and `kept + cut = proposed`; the per-task and total proposed, kept and cut counts are reported exactly. |
+| **V3** | Every candidate the filter cuts carries at least one named look reason; the report counts and names every verified candidate the filter cuts (the false cuts) per task and in total, so the filter's soundness is a measured number and not an assumption. |
+| **V4** | Every candidate `verify` accepts reproduces every training pair on independent replay, with 0 replay mismatches; the kept verified candidates' predictions are compared with all 53 supplied test outputs, and a task counts solved only when all kept verified candidates predict the same grid and it equals the stored output; disagreement is counted ambiguous, and no candidate verification is false. |
+| **V5** | The visual filter removes more than half of all proposals before verification on these 50 tasks (`cut / proposed > 1/2`); the exact proposed, kept and cut counts and the exact rational share are reported. |
+| **V6** | The report is live and exact: `tool vision grid` and the English route `read the vision grid report` answer with the same census, the stored measurement `reasoning/_data/vision_grid_study.json` matches a fresh report, no float literal, `float()` call or certain float division sits in `vision_faculties.py`, `vision_grid.py` or `vision_grid_tasks.py`, and the earlier 14 vision-faculty tests still pass. |
+
+The study fails as a whole if any V mark fails. Declared before the first
+run: the cut bar is `1/2`; the filter is not changed to improve its cut; the
+old quarter-turn report of §4 and its tests stay as they are.
+
+### What came out
+
+**6 of 6 V marks met.** `vision_grid_report()` (stored in
+`reasoning/_data/vision_grid_study.json`) reads the supplied
+`ARC_AGI/ARC_50/data/training` directory: 50 task files, 167 training pairs
+and 53 test pairs. Across the 50 tasks `understand` proposes 600 candidates
+(12 or 13 per task; the tasks whose pairs are unchanged also get `identity`),
+the eight-dimension filter keeps 52 and cuts 548 — the exact share
+`137/150`, about 91.3 % — and no cut candidate lacks a named reason. No
+candidate that verifies on the training pairs is cut (0 false cuts). One
+rule verifies on the training pairs: `rotate_90` on `1e0a9b12`; it predicts
+the stored test output exactly, so 1 test pair is solved, 0 wrong, 0
+ambiguous and 52 test pairs (49 tasks) are refused. `ae58858e` is not solved
+by this port because `vision_faculties.py` leaves out the conditional
+recolour that `vision_stack.py` carries; that limit is the module's own,
+recorded in its docstring, and is not changed here.
+
+| mark | result |
+|---|---|
+| **V1** | met: 50 of 50 supplied task files read, 0 errors, 167 training pairs, 53 test pairs, all grids rectangular with colours 0..9 |
+| **V2** | met: every task proposes at least one candidate, all eight look dimensions are recorded, 600 proposed, 52 kept, 548 cut, kept + cut = proposed on all 50 tasks |
+| **V3** | met: 0 cut candidates without a reason; 0 verified candidates cut (0 false cuts, no false-cut task) |
+| **V4** | met: 0 replay mismatches over accepted candidates; 1 verified task (`1e0a9b12`), 1 kept verified candidate, 1 test pair correct, 0 wrong, 0 ambiguous, 52 refused, all 53 test pairs compared |
+| **V5** | met: cut/proposed = 137/150, greater than the declared bar 1/2; counts 600/52/548 exact |
+| **V6** | met: `tool vision grid` and `read the vision grid report` answer, the stored report is current, no float site or certain float division sits in `vision_faculties.py`, `vision_grid.py` or `vision_grid_tasks.py`, and the earlier 14 tests pass beside the 7 new tests |
+
+No rule is stored and no candidate vocabulary or filter dimension is added;
+the ported `vision_faculties.py` is used unchanged. The `tool vision grid`
+answer states the census and the marks, and the English route reaches it.
+The study's old quarter-turn report still builds 13 candidates, keeps 12,
+cuts 1 and verifies 2.
+
+*Re-running §8:* `PYTHONPATH=src .venv/bin/python -c "from glm_universal.reasoning import vision_grid as vg; import json; print(json.dumps(vg.vision_grid_report(), indent=2, sort_keys=True))"`
