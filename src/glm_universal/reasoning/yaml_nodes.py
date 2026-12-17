@@ -5,6 +5,10 @@ records.
 ``reasoning/yaml_node_tasks.py`` and ``studies/YAML_NODES_STUDY.md``
 before this module).*
 
+*Last altered 17 December 2026 (Phase 318 review: the unused ``_one_line``
+helper and its import are removed, and the shape check compares the node
+records in declared document order).*
+
 This module reads the declared supplied ``LEECHLEAN_STUDY.yaml`` with
 ``yaml.compose`` and ``yaml.BaseLoader`` so every scalar stays exact text and
 no float is built (D7).  Every mapping and sequence below the root becomes one
@@ -26,7 +30,6 @@ from typing import Any, Dict, List, Optional, Tuple
 import yaml
 
 from .. import constants, integrity
-from ..knowledge import answer as kanswer
 from . import yaml_node_tasks as T
 from .language_sources import _group, _structured_counts
 
@@ -68,10 +71,6 @@ _SOURCES: Tuple[str, ...] = (
 def _normalise(term: str) -> str:
     from .definition_harvest import normalise_term
     return normalise_term(term)
-
-
-def _one_line(text: str) -> str:
-    return kanswer.one_line(str(text))
 
 
 def _root() -> Path:
@@ -204,8 +203,8 @@ def yaml_nodes_report(session=None) -> Dict[str, object]:
                      if r.facet("pattern") == yat.ALIAS_PATTERN]
     node_records = [r for r in yaml_records
                     if r.facet("pattern") == T.PATTERN]
-    expected = {_normalise(term) for term in T.TERMS}
-    shapes_ok = ({r.term for r in node_records} == expected
+    expected_terms = [_normalise(term) for term in T.TERMS]
+    shapes_ok = ([r.term for r in node_records] == expected_terms
                  and len(node_records) == len(T.TERMS))
     for record in node_records:
         path = record.facet("yaml_path")

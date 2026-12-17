@@ -6,6 +6,9 @@ with provenance, the refusals, the old answers, the absence of a float on the
 path, and the stored measurement.
 
 *Created 17 December 2026 (Phase 318).*
+
+*Last altered 17 December 2026 (Phase 318 review: the node records and live
+terms are checked in declared document order).*
 """
 
 from __future__ import annotations
@@ -54,8 +57,8 @@ class TestTheNodeHarvest:
         rows = [r for r in harvested.all_records()
                 if r.kind == "yaml"
                 and r.facet("pattern") == T.PATTERN]
-        assert {r.term for r in rows} == {
-            DH.normalise_term(term) for term in T.TERMS}
+        assert [r.term for r in rows] == [
+            DH.normalise_term(term) for term in T.TERMS]
         assert len(rows) == T.MINIMUM_NEW_RECORDS
         kinds = {"mapping": 0, "sequence": 0}
         empty = 0
@@ -192,8 +195,8 @@ class TestTheNodeComposition:
         assert "mapping with 8 entries" in out.getvalue()
 
     def test_the_declared_terms_are_exactly_the_live_terms(self):
-        expected = {DH.normalise_term(term) for term in T.TERMS}
-        assert {row["term"] for row in YN.extract_records()} == expected
+        expected = [DH.normalise_term(term) for term in T.TERMS]
+        assert [row["term"] for row in YN.extract_records()] == expected
 
     @pytest.mark.parametrize("rid, question, marker, fragments",
                              T.REFUSAL_CONTROLS)

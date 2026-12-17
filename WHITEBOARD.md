@@ -12,7 +12,9 @@
 
 **Not run.** No held check ran and no Lean verification is claimed.
 
-**Next.** `Q-001` is answered; YAML tags remain open as `Q-004`, and the owner waits are `Q-002` and `Q-003`.
+**Review.** Fresh review removed the unused `kanswer` helper, made N1 and the tests check the declared document order, brought the `machine-reading` row level with Phase 318 (1,703 records, 444 YAML, next gap YAML tags), and prepared `Q-004` as the active Phase 319 task card.
+
+**Next.** `Q-001` is answered; YAML tags are open as `Q-004` with its next action stated, and the owner waits are `Q-002` and `Q-003`.
 
 ## No round in flight — structured shared register and task card (17 December 2026, Phase 317)
 

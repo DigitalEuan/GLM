@@ -5,6 +5,9 @@
 *Last altered 17 December 2026 (Phase 317: the structured task card, decisions
 and open questions in the work register, and the brief's CURRENT TASK CARD).*
 
+*Last altered 17 December 2026 (Phase 318 review: the repository card test checks
+the open question Q-004 now that Q-001 is answered).*
+
 *Last altered 12 December 2026 (the owner's hold: a held tree makes the hold the
 brief's next action, and no gate command is printed with a line to take).*
 
@@ -677,7 +680,7 @@ class TheRepositorysOwnRegisterTest(unittest.TestCase):
         self.assertIn("CURRENT TASK CARD", text)
         self.assertIn("machine-reading", text)
         self.assertIn("D-001", text)
-        self.assertIn("Q-001", text)
+        self.assertIn("Q-004", text)
 
 
 if __name__ == "__main__":  # pragma: no cover

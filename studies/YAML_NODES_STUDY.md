@@ -16,6 +16,8 @@
 
 *Last altered 17 December 2026 (Phase 318: the study records the YAML non-scalar node slice and its measurement).*
 
+*Last altered 17 December 2026 (Phase 318 review: N1 states and checks the declared document order).*
+
 ## 0. What this document is
 
 This study is Phase 318. Phase 308 read one supplied YAML document by a general grammar over mappings, sequences and scalar leaves, and left non-scalar nodes as an open gap: an empty collection had no scalar leaf and produced no record. Phase 316 read anchors and aliases over a declared slice of a second supplied YAML document and left YAML tags and non-scalar nodes open. The task card `Q-001` asks which gap comes next: tags or non-scalar nodes. This round takes non-scalar nodes, because the supplied YAML documents have empty collections but no explicit tags. Tags remain a named open gap.
@@ -37,7 +39,7 @@ Declared before the first run:
 
 | mark | met when |
 |---|---|
-| **N1** | The harvest holds the 40 new non-scalar records with their declared terms and pattern, each with a gloss, address, pattern, source and facets for YAML path, node kind, child count and emptiness; the harvest holds at least 45 prose and 444 YAML records, 265 study manifests, 1,214 structured records and 1,703 total records. |
+| **N1** | The harvest holds the 40 new non-scalar records in document order with their declared terms and pattern, each with a gloss, address, pattern, source and facets for YAML path, node kind, child count and emptiness; the harvest holds at least 45 prose and 444 YAML records, 265 study manifests, 1,214 structured records and 1,703 total records. |
 | **N2** | Every record passes the live source check; the new records are re-extracted from the YAML file on disk and every field agrees; a changed field fails the check. |
 | **N3** | All eight declared YAML node questions answer through the composition path with their required fragments and the YAML source address named, including an empty sequence, a non-empty mapping and a mapping inside a sequence. |
 | **N4** | The earlier 1,662 records stay intact — 1,214 structured, the 45 prose records of Phases 303–307, the earlier study manifests, the witness, the 61 scalar-path records of Phase 308 and the 77 slice records of Phase 316 — the four old answers keep their fragments, and both unknown terms refuse `no harvested definition`. |
@@ -73,7 +75,7 @@ The eight questions are:
 
 | mark | result |
 |---|---|
-| **N1** | met: 40 non-scalar records with their declared paths; 45 prose and 444 YAML records (265 studies, 1 witness, 61 scalar paths, 75 slice scalars, 2 slice aliases, 40 non-scalar nodes); 1,214 structured records intact; total 1,703. |
+| **N1** | met: 40 non-scalar records in document order with their declared paths; 45 prose and 444 YAML records (265 studies, 1 witness, 61 scalar paths, 75 slice scalars, 2 slice aliases, 40 non-scalar nodes); 1,214 structured records intact; total 1,703. |
 | **N2** | met: 1,703 of 1,703 records pass the live source check, 0 failed, 11 derivations re-derived; the 40 new records are re-extracted live and a changed field fails the check. |
 | **N3** | met: 8 of 8 YAML node questions answer with their declared fragments and the source address, including `controls`, `file_refs`, `file_refs.wheel` and `sections[0]`. |
 | **N4** | met: the earlier 1,662 records are intact; 4 of 4 old answers kept; both unknown terms refuse `no harvested definition`. |
