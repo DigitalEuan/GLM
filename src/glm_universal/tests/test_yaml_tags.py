@@ -43,12 +43,6 @@ def session():
     return GeometricSession()
 
 
-def _contains(text: str, fragment: str) -> bool:
-    if any(ch.isupper() for ch in fragment):
-        return fragment in text
-    return fragment.lower() in text.lower()
-
-
 class TestTheTagCensus:
 
     def test_the_scan_covers_every_supplied_yaml_file(self):
