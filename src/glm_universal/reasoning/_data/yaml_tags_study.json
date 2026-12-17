@@ -131,7 +131,7 @@
     "missing": [],
     "passed": true,
     "question": "what is a packing?",
-    "text": "packing: prose definition (copula:is): A packing is a finite set of unit squares, each given by a centre `(x_i, y_i)` and a spinor `u_i = (c_i, s_i) = (cos θ_i, sin θ_i)`; harvested: prose:source_material/ToDo/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p6.s0"
+    "text": "packing: prose definition (copula:is): A packing is a finite set of unit squares, each given by a centre `(x_i, y_i)` and a spinor `u_i = (c_i, s_i) = (cos θ_i, sin θ_i)`; harvested: prose:source_material/done/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p6.s0"
    },
    {
     "answered": true,
@@ -140,7 +140,7 @@
     "missing": [],
     "passed": true,
     "question": "what is a contact?",
-    "text": "contact: prose definition (table:object-definition): a pair whose best-axis slack is exactly 0; why it matters: the only way the gate's side is held; no contact, no obstruction; harvested: prose:source_material/ToDo/squares_in_squares/70-RELATIONAL.md#l19"
+    "text": "contact: prose definition (table:object-definition): a pair whose best-axis slack is exactly 0; why it matters: the only way the gate's side is held; no contact, no obstruction; harvested: prose:source_material/done/squares_in_squares/70-RELATIONAL.md#l19"
    },
    {
     "answered": true,
@@ -245,7 +245,7 @@
   "T6"
  ],
  "marks_missed": [],
- "module_digest": "776f4c555495f5306ba7fdddbe3df66c643b4bfd37a8733405f52c97abcc4d20",
+ "module_digest": "21a2a4f41d8f02c4aa98e03b037c4e5e85203d0e132c72ae51d88f8d3dea4e2a",
  "of": 6,
  "phase": 319,
  "prior_studies": {
@@ -329,17 +329,17 @@
  },
  "scan": {
   "buckets": {
-   "ToDo": 33,
-   "done": 16,
+   "ToDo": 2,
+   "done": 47,
    "ledger": 1,
    "other": 0
   },
-  "bytes_total": 7861776,
+  "bytes_total": 7862406,
   "files": [
    {
     "bucket": "ledger",
-    "bytes": 632118,
-    "lines": 9581,
+    "bytes": 632748,
+    "lines": 9609,
     "path": "source_material/INTAKE.yaml",
     "tags": 0
    },
@@ -355,223 +355,6 @@
     "bytes": 3784,
     "lines": 109,
     "path": "source_material/ToDo/leechlean/2_LEECHLEAN_STUDY/LEECHLEAN_STUDY.yaml",
-    "tags": 0
-   },
-   {
-    "bucket": "ToDo",
-    "bytes": 42574,
-    "lines": 938,
-    "path": "source_material/ToDo/squares_in_squares/workspace/sources/house163/n-127.yaml",
-    "tags": 0
-   },
-   {
-    "bucket": "ToDo",
-    "bytes": 236880,
-    "lines": 976,
-    "path": "source_material/ToDo/squares_in_squares/workspace/sources/house163/n-132.yaml",
-    "tags": 0
-   },
-   {
-    "bucket": "ToDo",
-    "bytes": 132523,
-    "lines": 1079,
-    "path": "source_material/ToDo/squares_in_squares/workspace/sources/house163/n-147.yaml",
-    "tags": 0
-   },
-   {
-    "bucket": "ToDo",
-    "bytes": 144094,
-    "lines": 1142,
-    "path": "source_material/ToDo/squares_in_squares/workspace/sources/house163/n-156.yaml",
-    "tags": 0
-   },
-   {
-    "bucket": "ToDo",
-    "bytes": 318914,
-    "lines": 1151,
-    "path": "source_material/ToDo/squares_in_squares/workspace/sources/house163/n-157.yaml",
-    "tags": 0
-   },
-   {
-    "bucket": "ToDo",
-    "bytes": 496568,
-    "lines": 1255,
-    "path": "source_material/ToDo/squares_in_squares/workspace/sources/house163/n-172.yaml",
-    "tags": 0
-   },
-   {
-    "bucket": "ToDo",
-    "bytes": 39533,
-    "lines": 2216,
-    "path": "source_material/ToDo/squares_in_squares/workspace/sources/house163/n-179.yaml",
-    "tags": 0
-   },
-   {
-    "bucket": "ToDo",
-    "bytes": 150562,
-    "lines": 1310,
-    "path": "source_material/ToDo/squares_in_squares/workspace/sources/house163/n-180.yaml",
-    "tags": 0
-   },
-   {
-    "bucket": "ToDo",
-    "bytes": 160081,
-    "lines": 1444,
-    "path": "source_material/ToDo/squares_in_squares/workspace/sources/house163/n-199.yaml",
-    "tags": 0
-   },
-   {
-    "bucket": "ToDo",
-    "bytes": 35165,
-    "lines": 1836,
-    "path": "source_material/ToDo/squares_in_squares/workspace/sources/house163/n-202.yaml",
-    "tags": 0
-   },
-   {
-    "bucket": "ToDo",
-    "bytes": 160909,
-    "lines": 1480,
-    "path": "source_material/ToDo/squares_in_squares/workspace/sources/house163/n-204.yaml",
-    "tags": 0
-   },
-   {
-    "bucket": "ToDo",
-    "bytes": 192568,
-    "lines": 1520,
-    "path": "source_material/ToDo/squares_in_squares/workspace/sources/house163/n-210.yaml",
-    "tags": 0
-   },
-   {
-    "bucket": "ToDo",
-    "bytes": 57115,
-    "lines": 1646,
-    "path": "source_material/ToDo/squares_in_squares/workspace/sources/house163/n-228.yaml",
-    "tags": 0
-   },
-   {
-    "bucket": "ToDo",
-    "bytes": 693292,
-    "lines": 1673,
-    "path": "source_material/ToDo/squares_in_squares/workspace/sources/house163/n-232.yaml",
-    "tags": 0
-   },
-   {
-    "bucket": "ToDo",
-    "bytes": 185775,
-    "lines": 1709,
-    "path": "source_material/ToDo/squares_in_squares/workspace/sources/house163/n-237.yaml",
-    "tags": 0
-   },
-   {
-    "bucket": "ToDo",
-    "bytes": 204064,
-    "lines": 1860,
-    "path": "source_material/ToDo/squares_in_squares/workspace/sources/house163/n-259.yaml",
-    "tags": 0
-   },
-   {
-    "bucket": "ToDo",
-    "bytes": 238796,
-    "lines": 1870,
-    "path": "source_material/ToDo/squares_in_squares/workspace/sources/house163/n-260.yaml",
-    "tags": 0
-   },
-   {
-    "bucket": "ToDo",
-    "bytes": 172509,
-    "lines": 1884,
-    "path": "source_material/ToDo/squares_in_squares/workspace/sources/house163/n-262.yaml",
-    "tags": 0
-   },
-   {
-    "bucket": "ToDo",
-    "bytes": 45439,
-    "lines": 2312,
-    "path": "source_material/ToDo/squares_in_squares/workspace/sources/house163/n-263.yaml",
-    "tags": 0
-   },
-   {
-    "bucket": "ToDo",
-    "bytes": 195744,
-    "lines": 1897,
-    "path": "source_material/ToDo/squares_in_squares/workspace/sources/house163/n-264.yaml",
-    "tags": 0
-   },
-   {
-    "bucket": "ToDo",
-    "bytes": 108529,
-    "lines": 1927,
-    "path": "source_material/ToDo/squares_in_squares/workspace/sources/house163/n-268.yaml",
-    "tags": 0
-   },
-   {
-    "bucket": "ToDo",
-    "bytes": 217276,
-    "lines": 1933,
-    "path": "source_material/ToDo/squares_in_squares/workspace/sources/house163/n-269.yaml",
-    "tags": 0
-   },
-   {
-    "bucket": "ToDo",
-    "bytes": 126252,
-    "lines": 1941,
-    "path": "source_material/ToDo/squares_in_squares/workspace/sources/house163/n-270.yaml",
-    "tags": 0
-   },
-   {
-    "bucket": "ToDo",
-    "bytes": 251644,
-    "lines": 1954,
-    "path": "source_material/ToDo/squares_in_squares/workspace/sources/house163/n-272.yaml",
-    "tags": 0
-   },
-   {
-    "bucket": "ToDo",
-    "bytes": 199469,
-    "lines": 2094,
-    "path": "source_material/ToDo/squares_in_squares/workspace/sources/house163/n-292.yaml",
-    "tags": 0
-   },
-   {
-    "bucket": "ToDo",
-    "bytes": 199053,
-    "lines": 2115,
-    "path": "source_material/ToDo/squares_in_squares/workspace/sources/house163/n-295.yaml",
-    "tags": 0
-   },
-   {
-    "bucket": "ToDo",
-    "bytes": 473358,
-    "lines": 2130,
-    "path": "source_material/ToDo/squares_in_squares/workspace/sources/house163/n-297.yaml",
-    "tags": 0
-   },
-   {
-    "bucket": "ToDo",
-    "bytes": 193194,
-    "lines": 2145,
-    "path": "source_material/ToDo/squares_in_squares/workspace/sources/house163/n-299.yaml",
-    "tags": 0
-   },
-   {
-    "bucket": "ToDo",
-    "bytes": 239275,
-    "lines": 2171,
-    "path": "source_material/ToDo/squares_in_squares/workspace/sources/house163/n-303.yaml",
-    "tags": 0
-   },
-   {
-    "bucket": "ToDo",
-    "bytes": 340189,
-    "lines": 2185,
-    "path": "source_material/ToDo/squares_in_squares/workspace/sources/house163/n-305.yaml",
-    "tags": 0
-   },
-   {
-    "bucket": "ToDo",
-    "bytes": 73526,
-    "lines": 2116,
-    "path": "source_material/ToDo/squares_in_squares/workspace/sources/s299_T263.yaml",
     "tags": 0
    },
    {
@@ -685,11 +468,228 @@
     "lines": 81,
     "path": "source_material/done/Rule30_GLM_Study/tools/templates/STUDY_TEMPLATE.yaml",
     "tags": 0
+   },
+   {
+    "bucket": "done",
+    "bytes": 42574,
+    "lines": 938,
+    "path": "source_material/done/squares_in_squares/workspace/sources/house163/n-127.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "done",
+    "bytes": 236880,
+    "lines": 976,
+    "path": "source_material/done/squares_in_squares/workspace/sources/house163/n-132.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "done",
+    "bytes": 132523,
+    "lines": 1079,
+    "path": "source_material/done/squares_in_squares/workspace/sources/house163/n-147.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "done",
+    "bytes": 144094,
+    "lines": 1142,
+    "path": "source_material/done/squares_in_squares/workspace/sources/house163/n-156.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "done",
+    "bytes": 318914,
+    "lines": 1151,
+    "path": "source_material/done/squares_in_squares/workspace/sources/house163/n-157.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "done",
+    "bytes": 496568,
+    "lines": 1255,
+    "path": "source_material/done/squares_in_squares/workspace/sources/house163/n-172.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "done",
+    "bytes": 39533,
+    "lines": 2216,
+    "path": "source_material/done/squares_in_squares/workspace/sources/house163/n-179.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "done",
+    "bytes": 150562,
+    "lines": 1310,
+    "path": "source_material/done/squares_in_squares/workspace/sources/house163/n-180.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "done",
+    "bytes": 160081,
+    "lines": 1444,
+    "path": "source_material/done/squares_in_squares/workspace/sources/house163/n-199.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "done",
+    "bytes": 35165,
+    "lines": 1836,
+    "path": "source_material/done/squares_in_squares/workspace/sources/house163/n-202.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "done",
+    "bytes": 160909,
+    "lines": 1480,
+    "path": "source_material/done/squares_in_squares/workspace/sources/house163/n-204.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "done",
+    "bytes": 192568,
+    "lines": 1520,
+    "path": "source_material/done/squares_in_squares/workspace/sources/house163/n-210.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "done",
+    "bytes": 57115,
+    "lines": 1646,
+    "path": "source_material/done/squares_in_squares/workspace/sources/house163/n-228.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "done",
+    "bytes": 693292,
+    "lines": 1673,
+    "path": "source_material/done/squares_in_squares/workspace/sources/house163/n-232.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "done",
+    "bytes": 185775,
+    "lines": 1709,
+    "path": "source_material/done/squares_in_squares/workspace/sources/house163/n-237.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "done",
+    "bytes": 204064,
+    "lines": 1860,
+    "path": "source_material/done/squares_in_squares/workspace/sources/house163/n-259.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "done",
+    "bytes": 238796,
+    "lines": 1870,
+    "path": "source_material/done/squares_in_squares/workspace/sources/house163/n-260.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "done",
+    "bytes": 172509,
+    "lines": 1884,
+    "path": "source_material/done/squares_in_squares/workspace/sources/house163/n-262.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "done",
+    "bytes": 45439,
+    "lines": 2312,
+    "path": "source_material/done/squares_in_squares/workspace/sources/house163/n-263.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "done",
+    "bytes": 195744,
+    "lines": 1897,
+    "path": "source_material/done/squares_in_squares/workspace/sources/house163/n-264.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "done",
+    "bytes": 108529,
+    "lines": 1927,
+    "path": "source_material/done/squares_in_squares/workspace/sources/house163/n-268.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "done",
+    "bytes": 217276,
+    "lines": 1933,
+    "path": "source_material/done/squares_in_squares/workspace/sources/house163/n-269.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "done",
+    "bytes": 126252,
+    "lines": 1941,
+    "path": "source_material/done/squares_in_squares/workspace/sources/house163/n-270.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "done",
+    "bytes": 251644,
+    "lines": 1954,
+    "path": "source_material/done/squares_in_squares/workspace/sources/house163/n-272.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "done",
+    "bytes": 199469,
+    "lines": 2094,
+    "path": "source_material/done/squares_in_squares/workspace/sources/house163/n-292.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "done",
+    "bytes": 199053,
+    "lines": 2115,
+    "path": "source_material/done/squares_in_squares/workspace/sources/house163/n-295.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "done",
+    "bytes": 473358,
+    "lines": 2130,
+    "path": "source_material/done/squares_in_squares/workspace/sources/house163/n-297.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "done",
+    "bytes": 193194,
+    "lines": 2145,
+    "path": "source_material/done/squares_in_squares/workspace/sources/house163/n-299.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "done",
+    "bytes": 239275,
+    "lines": 2171,
+    "path": "source_material/done/squares_in_squares/workspace/sources/house163/n-303.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "done",
+    "bytes": 340189,
+    "lines": 2185,
+    "path": "source_material/done/squares_in_squares/workspace/sources/house163/n-305.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "done",
+    "bytes": 73526,
+    "lines": 2116,
+    "path": "source_material/done/squares_in_squares/workspace/sources/s299_T263.yaml",
+    "tags": 0
    }
   ],
   "files_total": 50,
   "files_with_tags": [],
-  "lines_total": 79259,
+  "lines_total": 79287,
   "parse_errors": [],
   "tag_count": 0,
   "tag_events": []
@@ -698,7 +698,7 @@
   "by_pattern": {},
   "records": 0,
   "sources": {
-   "yaml_tags": "c9120005c6f7b9bb2051fc3bfa888d399a75f75414fc614364485e8fdefcddb1"
+   "yaml_tags": "f860c77011d22cc5ecc45821180eb7dd533e480ebce7899ed361a93e28132386"
   }
  },
  "structured": {

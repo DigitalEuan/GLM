@@ -9,7 +9,7 @@
     "missing": [],
     "passed": true,
     "question": "what is a contact?",
-    "text": "contact: prose definition (table:object-definition): a pair whose best-axis slack is exactly 0; why it matters: the only way the gate's side is held; no contact, no obstruction; harvested: prose:source_material/ToDo/squares_in_squares/70-RELATIONAL.md#l19"
+    "text": "contact: prose definition (table:object-definition): a pair whose best-axis slack is exactly 0; why it matters: the only way the gate's side is held; no contact, no obstruction; harvested: prose:source_material/done/squares_in_squares/70-RELATIONAL.md#l19"
    },
    {
     "answered": true,
@@ -18,7 +18,7 @@
     "missing": [],
     "passed": true,
     "question": "what is a pin?",
-    "text": "pin: prose definition (table:object-definition): for a bbox side, a wall cell whose contact *narrows* under that side's inward direction; why it matters: this is why a single-cell slide is useless: the cell is held by the very thing it must move away from; harvested: prose:source_material/ToDo/squares_in_squares/70-RELATIONAL.md#l20"
+    "text": "pin: prose definition (table:object-definition): for a bbox side, a wall cell whose contact *narrows* under that side's inward direction; why it matters: this is why a single-cell slide is useless: the cell is held by the very thing it must move away from; harvested: prose:source_material/done/squares_in_squares/70-RELATIONAL.md#l20"
    },
    {
     "answered": true,
@@ -27,7 +27,7 @@
     "missing": [],
     "passed": true,
     "question": "what is a bottleneck chain?",
-    "text": "bottleneck chain: prose definition (table:object-definition): wall cell `w` → its pin `b` → *`b`'s own pin*; why it matters: the shortest relational obstruction: to free `w` you must first free `b`, which is held in turn; harvested: prose:source_material/ToDo/squares_in_squares/70-RELATIONAL.md#l21"
+    "text": "bottleneck chain: prose definition (table:object-definition): wall cell `w` → its pin `b` → *`b`'s own pin*; why it matters: the shortest relational obstruction: to free `w` you must first free `b`, which is held in turn; harvested: prose:source_material/done/squares_in_squares/70-RELATIONAL.md#l21"
    },
    {
     "answered": true,
@@ -36,7 +36,7 @@
     "missing": [],
     "passed": true,
     "question": "what is a void pocket?",
-    "text": "void pocket: prose definition (table:object-definition): a connected component (in the contact graph) of wall cells that still have positive inward room; why it matters: the free space a coupled move could spend; harvested: prose:source_material/ToDo/squares_in_squares/70-RELATIONAL.md#l22"
+    "text": "void pocket: prose definition (table:object-definition): a connected component (in the contact graph) of wall cells that still have positive inward room; why it matters: the free space a coupled move could spend; harvested: prose:source_material/done/squares_in_squares/70-RELATIONAL.md#l22"
    },
    {
     "answered": true,
@@ -92,7 +92,7 @@
     "missing": [],
     "passed": true,
     "question": "what is a packing?",
-    "text": "packing: prose definition (copula:is): A packing is a finite set of unit squares, each given by a centre `(x_i, y_i)` and a spinor `u_i = (c_i, s_i) = (cos θ_i, sin θ_i)`; harvested: prose:source_material/ToDo/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p6.s0"
+    "text": "packing: prose definition (copula:is): A packing is a finite set of unit squares, each given by a centre `(x_i, y_i)` and a spinor `u_i = (c_i, s_i) = (cos θ_i, sin θ_i)`; harvested: prose:source_material/done/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p6.s0"
    },
    {
     "answered": true,
@@ -201,7 +201,7 @@
   "S6"
  ],
  "marks_missed": [],
- "module_digest": "f9d810056ca555b14fc4fe0ef661a0343698f4927778b035019f81a0477a0a09",
+ "module_digest": "ede815155514ea08876d1f6c49f258c26d8f9d7e705e3ed42dca25cf33b0826d",
  "of": 6,
  "phase": 305,
  "prior_studies": {

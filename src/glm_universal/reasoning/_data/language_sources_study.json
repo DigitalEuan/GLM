@@ -72,7 +72,7 @@
     "missing": [],
     "passed": true,
     "question": "what is W-candidate-n299?",
-    "text": "w candidate n299: yaml record (yaml:witness): packing witness W-candidate-n299: 299 unit squares in a box of side 3560247706795812422293947620670679551/200000000000000000000000000000000000; 299 squares; representation center-basis; scalar rational; origin lower-left; axes x-right-y-up; witness id: W-candidate-n299; n: 299; side: 3560247706795812422293947620670679551/200000000000000000000000000000000000; square size: 1; squares: 299; representation: center-basis; scalar: rational; origin: lower-left; axes: x-right-y-up; harvested: yaml:source_material/ToDo/squares_in_squares/workspace/sources/s299_T263.yaml#witness"
+    "text": "w candidate n299: yaml record (yaml:witness): packing witness W-candidate-n299: 299 unit squares in a box of side 3560247706795812422293947620670679551/200000000000000000000000000000000000; 299 squares; representation center-basis; scalar rational; origin lower-left; axes x-right-y-up; witness id: W-candidate-n299; n: 299; side: 3560247706795812422293947620670679551/200000000000000000000000000000000000; square size: 1; squares: 299; representation: center-basis; scalar: rational; origin: lower-left; axes: x-right-y-up; harvested: yaml:source_material/done/squares_in_squares/workspace/sources/s299_T263.yaml#witness"
    }
   ],
   "old": [
@@ -101,7 +101,7 @@
     "missing": [],
     "passed": true,
     "question": "what is a packing?",
-    "text": "packing: prose definition (copula:is): A packing is a finite set of unit squares, each given by a centre `(x_i, y_i)` and a spinor `u_i = (c_i, s_i) = (cos θ_i, sin θ_i)`; harvested: prose:source_material/ToDo/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p6.s0"
+    "text": "packing: prose definition (copula:is): A packing is a finite set of unit squares, each given by a centre `(x_i, y_i)` and a spinor `u_i = (c_i, s_i) = (cos θ_i, sin θ_i)`; harvested: prose:source_material/done/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p6.s0"
    }
   ],
   "refusal": [
@@ -184,16 +184,16 @@
    "study_glob": "studies/*.yaml",
    "witness": [
     {
-     "address": "source_material/ToDo/squares_in_squares/workspace/sources/s299_T263.yaml#witness",
+     "address": "source_material/done/squares_in_squares/workspace/sources/s299_T263.yaml#witness",
      "n": "299",
      "pattern": "yaml:witness",
      "side": "3560247706795812422293947620670679551/200000000000000000000000000000000000",
-     "source": "yaml:source_material/ToDo/squares_in_squares/workspace/sources/s299_T263.yaml#witness",
+     "source": "yaml:source_material/done/squares_in_squares/workspace/sources/s299_T263.yaml#witness",
      "squares": "299",
      "term": "w candidate n299"
     }
    ],
-   "witness_source": "source_material/ToDo/squares_in_squares/workspace/sources/s299_T263.yaml"
+   "witness_source": "source_material/done/squares_in_squares/workspace/sources/s299_T263.yaml"
   }
  },
  "marks": {
@@ -221,7 +221,7 @@
   "L6"
  ],
  "marks_missed": [],
- "module_digest": "d5ad4ee9c1b237a5602182016da15018969f2d3b00f9a66de0a4b24c0d804348",
+ "module_digest": "d5fe80556249fb786b4865701457446d1a975bb965e856eca12958c44ca40627",
  "of": 6,
  "phase": 304,
  "prior_studies": {
@@ -241,7 +241,7 @@
  "sources": {
   "prose_bullet": "0e1db34819ed485e517cc9294ebb8ca6e6687fd175bbd8992ef05915d621110c",
   "prose_canonical": "de6553d41a2445b54b6ee0cf71973a64a5f9580c44cc278e7cc402514357b051",
-  "yaml": "e1660349f2c2eacb1fe02cab658f82eab381570082528e065bf02c8c278065a8"
+  "yaml": "9d61242b6798620d9c82d5e1ef2a73b3baa34da10e34a6b4641ba5d3b7136c2a"
  },
  "structured": {
   "counts": {

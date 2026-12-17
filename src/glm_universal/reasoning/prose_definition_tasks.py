@@ -12,6 +12,9 @@ are asked, and which failures must stay refused.
 
 *Created 16 December 2026 (Phase 303; pre-registered before code).*
 
+*Last altered 17 December 2026 (Phase 324: the canonical prose source moves
+with the absorbed `squares_in_squares` item into `done/squares_in_squares`).*
+
 *Last altered 16 December 2026 (Phase 310: one new school form raises the
 structured harvest total from 1,213 to 1,214; the Phase 303 minima and marks
 are unchanged).*
@@ -31,7 +34,7 @@ PHASE: int = 303
 
 #: The one declared prose source, read as supplied and never edited.
 SOURCE: str = (
-    "source_material/ToDo/squares_in_squares/"
+    "source_material/done/squares_in_squares/"
     "128-EXACT-SYSTEM-DEFINITION.md"
 )
 

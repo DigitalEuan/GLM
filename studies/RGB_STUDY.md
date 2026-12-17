@@ -16,6 +16,8 @@
 
 *Created 12 December 2026 by `python3 -m glm_universal.intake scaffold rgb_study` (directive D22), and written the same day from the item's two documents and its scripts. The marks of §3 are fixed before any code of the GLM's round exists.*
 
+*Last altered 17 December 2026 (Phase 324: the square-table submission path follows the absorbed `squares_in_squares` item into `source_material/done/squares_in_squares`).*
+
 *Last altered 17 December 2026 (Phase 323: the supplied elf paths follow the absorbed `hiding_in_floats` item to `source_material/done/hiding_in_floats`).*
 
 *Last altered 15 December 2026 (Phase 292: §20 -- U4 re-taken on the current tree; 244 of 245 CLI cases pass, one pinned case stopped by the held corpus measurement).*
@@ -362,7 +364,7 @@ addresses measured; it does not show that any width proves every tie.
 The intake's open item was that the item's own scripts wait on data it does not
 ship. The owner notes that real images and audio can be fetched, and that a
 submission CSV sits in
-`source_material/ToDo/squares_in_squares/workspace/submission/submission.csv`.
+`source_material/done/squares_in_squares/workspace/submission/submission.csv`.
 So this round runs the item's promoted path from its own `scripts/`, with the
 output written outside the tree.
 

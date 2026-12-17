@@ -13,8 +13,11 @@
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
 **Code:** [`square_table.py`](../src/glm_universal/reasoning/square_table.py); the round adds the `tool squares` entry for it
-**Supplied item:** `source_material/ToDo/squares_in_squares` (byte as supplied)
+**Supplied item:** `source_material/done/squares_in_squares` (byte as supplied)
 **Created 11 December 2026.**
+**Last altered 17 December 2026** (Phase 324: the item is absorbed and filed in
+`source_material/done/squares_in_squares`; the criterion and result are stated
+for acceptance, and the `workspace/` folder is `taken`).
 **Last altered 16 December 2026** (the owner settles the score reading as authoritative: S3 checks the exact rational score interval of the supplied rows, the stale metadata `score_true` is noted separately, all five marks hold, and the rotated rows are recorded as an optimized 2D square-in-square packing reference set with a follow-up exact float-free frame).
 
 ---
@@ -78,6 +81,9 @@ here rather than in a later repair**:
 
 **S3's wording was amended on 16 December 2026** by the owner's decision: the supplied rows' exact score is authoritative, and the old requirement that the interval contain the metadata `score_true` treated a stale record as truth. The mark now checks the exact rational interval of the supplied rows; the metadata value is reported beside it and does not decide the mark.
 
+**The criterion.** The study fails as a whole if any mark fails. All five
+declared marks S1–S5 must hold.
+
 The declared depth for the score is 128 bits. It is declared, not discovered:
 at 128 bits and at 256 bits the interval agrees to every one of its 40 printed
 places.
@@ -125,6 +131,8 @@ scripts/exact_sides.py records the same limit.
 | **S3** | the exact score of the supplied rows is a rational interval with its bound, a deeper run nests, and the stale metadata is noted separately | **Holds**: interval `[22.2084843954324771046923660249729295109090, 22.2084843954324771046923660249729295112626]`, bound `1.767e-37`; the authoritative score `22.2084843954324771046923660249729295109987` lies in it; the 256-bit interval nests inside the 128-bit one; the stale metadata `score_true` is `22.217428576459...`, outside it by `0.0089441810266670`, noted separately and not used to decide the mark |
 | **S4** | two integer paths agree, count printed | 555 rows beat the grid, 0 rows below the area bound, 0 paths disagreed |
 | **S5** | no float literal, no `float()` call | none (`exactness.module_float_sites` returns `{}`) |
+
+S1, S2, S3, S4 and S5 met. All five of the five declared marks hold.
 
 **The S3 finding, stated plainly.** The metadata record says `score_true` is over
 the true sides `L` and names `submission.csv` as its state source. The table's
@@ -182,7 +190,19 @@ it at all. Neither is a reading, and the census counts both.
 | `json/` | 23 JSON result files | no code |
 | `notes/` | 17 markdown notes | no code |
 | `scripts/` | 287 files: 282 Python, 3 JavaScript, one JSON and one shell | named |
-| `workspace/` | 880 files: 358 JSON, 243 SVG, 131 Python, 47 markdown | unread |
+| `workspace/` | 880 files: 358 JSON, 243 SVG, 131 Python, 47 markdown | taken |
+
+The `workspace/` folder is taken. Its submission files
+`workspace/submission/table.json`, `workspace/submission/submission.csv` and
+`workspace/submission/table.meta.json` are the table read exactly in §1 and
+§4; its 31 YAML sources under `workspace/sources/` enter the `yaml_tags`
+census and `s299_T263.yaml` is the witness read by `language_sources`. Its most
+developed system, `workspace/scripts/packlib.py`, is the item's own
+numpy/float verifier (`import numpy as np`), set aside because the tree puts no
+float on the path (D7) and numpy is not installed in this workspace's `.venv`;
+the exact `square_table.py` and `rotated_frame.py` readers supersede it.
+
+*Last altered 17 December 2026 (Phase 324: the supplied item is absorbed and filed in `source_material/done/squares_in_squares`, so its path follows the move; the criterion and the result are stated, and the `workspace/` folder is `taken`).*
 
 *Last altered 16 December 2026 (the owner settles the score reading as authoritative: S3 checks the exact rational score interval of the supplied rows, the stale metadata `score_true` is noted separately, all five marks hold; the rotated rows are a packing reference set and their follow-up exact float-free frame is completed in `ROTATED_FRAME_STUDY.md`).*
 *Last altered 13 December 2026 (D23: the folder register -- every folder of the supplied item, with what it holds and its verdict).*

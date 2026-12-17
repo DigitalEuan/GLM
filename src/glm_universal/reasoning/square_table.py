@@ -28,6 +28,10 @@ is two rationals and a promise between them.  The exact score of the supplied
 rows is authoritative; the stale metadata `score_true` is noted separately and
 does not decide mark S3.
 
+*Last altered 17 December 2026 (Phase 324: the item is absorbed and filed in
+``source_material/done/squares_in_squares``, so ``ITEM`` reads it through
+``SOURCE_DONE_DIR``).*
+
 *Last altered 16 December 2026 (S3 checks the exact interval of the supplied
 rows; the stale metadata value is noted separately, and all five marks hold).*
 """
@@ -55,11 +59,12 @@ __all__ = [
 
 #: The supplied item, byte as supplied (:data:`~glm_universal.reasoning` never
 #: writes to it).  One definition of each path (D21): the folder comes from
-#: :data:`glm_universal.constants.SOURCE_TODO_DIR`, not a hand-built path.
-#: Last altered 14 December 2026 (Phase 268).
+#: :data:`glm_universal.constants.SOURCE_DONE_DIR`, not a hand-built path.
+#: Last altered 17 December 2026 (Phase 324: the absorbed item is filed in
+#: ``source_material/done/squares_in_squares``).
 from .. import constants as C
 
-ITEM = C.SOURCE_TODO_DIR / "squares_in_squares"
+ITEM = C.SOURCE_DONE_DIR / "squares_in_squares"
 TABLE_PATH = ITEM / "workspace" / "submission" / "table.json"
 SUBMISSION_PATH = ITEM / "workspace" / "submission" / "submission.csv"
 META_PATH = ITEM / "workspace" / "submission" / "table.meta.json"

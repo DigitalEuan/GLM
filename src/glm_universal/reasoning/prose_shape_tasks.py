@@ -24,6 +24,9 @@ intact.
 structured harvest total from 1,213 to 1,214; the Phase 305 minima and marks
 are unchanged).*
 
+*Last altered 17 December 2026 (Phase 324: the object-table source moves with
+the absorbed `squares_in_squares` item into `done/squares_in_squares`).*
+
 *Last altered 17 December 2026 (Phase 322: the plain-term bullet source moves
 with the absorbed `pirg_lattice` item into `done/pirg_lattice`).*
 """
@@ -48,7 +51,7 @@ PHASE: int = 305
 
 #: Definition table with an object / definition / why-it-matters header.
 OBJECT_TABLE_SOURCE: str = (
-    "source_material/ToDo/squares_in_squares/70-RELATIONAL.md"
+    "source_material/done/squares_in_squares/70-RELATIONAL.md"
 )
 OBJECT_TABLE_HEADER: Tuple[str, ...] = ("object", "definition",
                                         "why it matters")

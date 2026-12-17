@@ -16,6 +16,8 @@
 
 *Created 5 December 2026 by `python3 -m glm_universal.intake scaffold dimension_ladder` (directive D22); filled in and measured the same day. The scaffold's marks (I1–I4) were written before any code of the round existed; the seven marks of §3 were written before the module did and the module was then written to them.*
 
+*Last altered 17 December 2026 (Phase 324: the cross-link to the absorbed `squares_in_squares` item follows the move into `source_material/done/squares_in_squares`).*
+
 ## 0. What this document is
 
 The study of the intake item [`source_material/done/dimension_ladder`](../source_material/done/dimension_ladder) (kind: concept note), whose record is `dimension_ladder` in [`source_material/INTAKE.yaml`](../source_material/INTAKE.yaml) — absorbed and filed in `done/` on 5 December 2026, byte as supplied. This round is Phase 193. It takes the item's table and its bridge into the package as a measurement.
@@ -47,7 +49,7 @@ ties 13.
 **Not taken:**
 
 * the **published decimal strings**. They are a float transcription check on Cohn's table; the package forbids a float on any path that feeds a result (D7), and the row's exact `(centres, mu, det, delta²)` reproduces the value without one. The transcription itself is the item's own business and its `--selftest` still runs it;
-* **`SQUARES.md`**. Its finding is a diagnosis of another project's table (that the bridge cannot bound an `L` there), not a measurement of this one; it is cited in [`squares_in_squares`](../source_material/ToDo/squares_in_squares) and is not machinery;
+* **`SQUARES.md`**. Its finding is a diagnosis of another project's table (that the bridge cannot bound an `L` there), not a measurement of this one; it is cited in [`squares_in_squares`](../source_material/done/squares_in_squares) and is not machinery;
 * the **rows above 24** (BW₃₂, the 48-dimensional rung): already held, exactly, by [`higher_lattices.py`](../src/glm_universal/reasoning/higher_lattices.py), and this module cross-checks its E8 and Leech rows against that module rather than restating it.
 
 ## 2. The questions

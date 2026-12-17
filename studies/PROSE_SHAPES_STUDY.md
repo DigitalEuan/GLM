@@ -14,6 +14,8 @@
 
 *Created 16 December 2026 (Phase 305; pre-registered before code).*
 
+*Last altered 17 December 2026 (Phase 324: the object-table source moves with the absorbed `squares_in_squares` item into `source_material/done/squares_in_squares`; the stored measurement is re-taken).*
+
 *Last altered 17 December 2026 (Phase 322: the plain-term bullet source moves with the absorbed `pirg_lattice` item into `source_material/done/pirg_lattice`; the declared terms and records are unchanged).*
 
 *Last altered 16 December 2026 (Phase 310: the new `INDEFINITE_INTEGRAL_STUDY.md` manifest and the indefinite-integral form join the harvest; the live check now covers 1,583 records (1,214 structured, 45 prose and 324 YAML) and the stored measurement is re-taken).*
@@ -38,7 +40,7 @@ This study is Phase 305. Phase 303 read sentence-level and labelled definitions 
 
 The declarations are in `reasoning/prose_shape_tasks.py`, written before `reasoning/prose_shapes.py`:
 
-* an object definition table from `source_material/ToDo/squares_in_squares/70-RELATIONAL.md`, with header `object | definition | why it matters` and four terms: `contact`, `pin`, `bottleneck chain` and `void pocket`;
+* an object definition table from `source_material/done/squares_in_squares/70-RELATIONAL.md`, with header `object | definition | why it matters` and four terms: `contact`, `pin`, `bottleneck chain` and `void pocket`;
 * a term definition table from `source_material/ToDo/cent_compiler_v12/docs/TRANSFER_COMPILER_OBJECTIVE.md`, with header `Term | Meaning | Example` and eight terms: `operation contract`, `primitive chain`, `mechanism`, `domain interpretation`, `carrier / encoding`, `transfer mapping`, `artifact` and `evidence level`;
 * a plain-term colon bullet list from the declared `## Event definitions` section of `source_material/done/pirg_lattice/spec/PREREGISTRATION.md`, with three terms: `truth`, `f64 baseline verdict` and `pirg x verdict`;
 * eight shape questions (`S1`–`S8`) with their required fragments and source addresses;

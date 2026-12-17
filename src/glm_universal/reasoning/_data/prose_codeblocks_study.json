@@ -9,7 +9,7 @@
     "missing": [],
     "passed": true,
     "question": "what is K(n)?",
-    "text": "k(n): prose definition (codeblock:notation-line): ceil(sqrt n), exact via isqrt; harvested: prose:source_material/ToDo/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#l518"
+    "text": "k(n): prose definition (codeblock:notation-line): ceil(sqrt n), exact via isqrt; harvested: prose:source_material/done/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#l518"
    },
    {
     "answered": true,
@@ -18,7 +18,7 @@
     "missing": [],
     "passed": true,
     "question": "what is r(n)?",
-    "text": "r(n): prose definition (codeblock:notation-line): K^2 - n, the grid deficit; harvested: prose:source_material/ToDo/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#l519"
+    "text": "r(n): prose definition (codeblock:notation-line): K^2 - n, the grid deficit; harvested: prose:source_material/done/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#l519"
    },
    {
     "answered": true,
@@ -27,7 +27,7 @@
     "missing": [],
     "passed": true,
     "question": "what is gate(S)?",
-    "text": "gate(s): prose definition (codeblock:notation-line): (ok, L, clearance, contacts, violations) — exact sign tests; harvested: prose:source_material/ToDo/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#l525"
+    "text": "gate(s): prose definition (codeblock:notation-line): (ok, L, clearance, contacts, violations) — exact sign tests; harvested: prose:source_material/done/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#l525"
    },
    {
     "answered": true,
@@ -36,7 +36,7 @@
     "missing": [],
     "passed": true,
     "question": "what is (c_i, s_i)?",
-    "text": "(c i, s i): prose definition (codeblock:notation-line): spinor of cell i, c^2 + s^2 = 1; harvested: prose:source_material/ToDo/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#l521"
+    "text": "(c i, s i): prose definition (codeblock:notation-line): spinor of cell i, c^2 + s^2 = 1; harvested: prose:source_material/done/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#l521"
    },
    {
     "answered": true,
@@ -45,7 +45,7 @@
     "missing": [],
     "passed": true,
     "question": "what is (p, q)?",
-    "text": "(p, q): prose definition (codeblock:notation-line): primitive spinor parameters, c = (q^2-p^2)/d, s = 2pq/d, d = p^2+q^2; harvested: prose:source_material/ToDo/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#l523"
+    "text": "(p, q): prose definition (codeblock:notation-line): primitive spinor parameters, c = (q^2-p^2)/d, s = 2pq/d, d = p^2+q^2; harvested: prose:source_material/done/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#l523"
    },
    {
     "answered": true,
@@ -92,7 +92,7 @@
     "missing": [],
     "passed": true,
     "question": "what is a packing?",
-    "text": "packing: prose definition (copula:is): A packing is a finite set of unit squares, each given by a centre `(x_i, y_i)` and a spinor `u_i = (c_i, s_i) = (cos θ_i, sin θ_i)`; harvested: prose:source_material/ToDo/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p6.s0"
+    "text": "packing: prose definition (copula:is): A packing is a finite set of unit squares, each given by a centre `(x_i, y_i)` and a spinor `u_i = (c_i, s_i) = (cos θ_i, sin θ_i)`; harvested: prose:source_material/done/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p6.s0"
    },
    {
     "answered": true,
@@ -101,7 +101,7 @@
     "missing": [],
     "passed": true,
     "question": "what is a contact?",
-    "text": "contact: prose definition (table:object-definition): a pair whose best-axis slack is exactly 0; why it matters: the only way the gate's side is held; no contact, no obstruction; harvested: prose:source_material/ToDo/squares_in_squares/70-RELATIONAL.md#l19"
+    "text": "contact: prose definition (table:object-definition): a pair whose best-axis slack is exactly 0; why it matters: the only way the gate's side is held; no contact, no obstruction; harvested: prose:source_material/done/squares_in_squares/70-RELATIONAL.md#l19"
    },
    {
     "answered": true,
@@ -201,7 +201,7 @@
   "C6"
  ],
  "marks_missed": [],
- "module_digest": "19928f645b1a99f29824483ef602807f473d894a11f0e7e1a26fb29f226116ab",
+ "module_digest": "b1a7638843b0de31192a412fa475b75515d561b19f55b052591661ac7fd250ac",
  "of": 6,
  "phase": 306,
  "prior_studies": {

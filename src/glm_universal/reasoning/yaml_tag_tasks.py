@@ -18,6 +18,12 @@ The earlier 1,703 records and the marks of Phases 302 to 310, 316 and 318
 stay intact; this round's study manifest raises the harvest to 1,704 records.
 
 *Created 17 December 2026 (Phase 319; pre-registered before code).*
+
+*Last altered 17 December 2026 (Phase 324: the supplied `squares_in_squares`
+item is absorbed and filed in `done/`, moving its 31 YAML files from `ToDo/`
+to `done/`; the bucket floors follow the filing move to 2 `ToDo` and 47
+`done`, while the total floor 50, line floor 78,890, 0 parse errors and 0 tags
+are unchanged).*
 """
 
 from __future__ import annotations
@@ -45,12 +51,14 @@ LEDGER: str = "source_material/INTAKE.yaml"
 #: record of this pattern, because the supplied documents carry no explicit tag.
 PATTERN: str = "yaml:tag"
 
-#: The supplied YAML census declared before the run: at least 50 files -- 33
-#: under ``ToDo/``, 16 under ``done/`` and the ledger -- and at least 78,890
-#: lines read from them, with 0 parse errors.
+#: The supplied YAML census declared before the run: at least 50 files -- 2
+#: under ``ToDo/``, 47 under ``done/`` and the ledger -- and at least 78,890
+#: lines read from them, with 0 parse errors.  Amended 17 December 2026
+#: (Phase 324) when the absorbed ``squares_in_squares`` item moved 31 supplied
+#: YAML files from ``ToDo/`` to ``done/``; the total and line floors are unchanged.
 FILES_MINIMUM: int = 50
-TODO_MINIMUM: int = 33
-DONE_MINIMUM: int = 16
+TODO_MINIMUM: int = 2
+DONE_MINIMUM: int = 47
 LINE_MINIMUM: int = 78890
 
 #: Positive controls: id, name, YAML text, expected tags (in event order).

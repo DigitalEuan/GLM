@@ -12,6 +12,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 17 December 2026 (Phase 324: the supplied `squares_in_squares` item is completed and absorbed into `reasoning/square_table`, `reasoning/placement` and `reasoning/rotated_frame`, 5 of 5 marks S1–S5, 9 of 9 marks P1–P5 and B1–B4, 6 of 6 marks F1–F6, filed in `source_material/done/squares_in_squares`; the supplied items paragraph notes the absorption and the YAML tags T1 bucket amendment).*
+
 *Last altered 17 December 2026 (Phase 323: the supplied `hiding_in_floats` item is completed and absorbed into `reasoning/exact_compare`, `reasoning/exact_surd`, `reasoning/exact_input`, `reasoning/exact_bound`, `reasoning/exact_simplex`, `reasoning/elf_program`, `reasoning/reach_program` and `reasoning/cross_domain_atlas`, 23 of 23 marks D1–D5, M1–M6, X1–X6 and C1–C6, filed in `source_material/done/hiding_in_floats`; the supplied items paragraph notes the absorption).*
 
 *Last altered 17 December 2026 (Phase 322: the supplied `pirg_lattice` item is completed and absorbed into `reasoning/pirg_decide` and `reasoning/residue_anchor`, 8 of 8 marks G1–G4 and W1–W4, filed in `source_material/done/pirg_lattice`; the supplied items paragraph notes the absorption).*
@@ -135,9 +137,10 @@ overlaps and 65,832,167 pairs decided; 555 rows refused as rotated, because a
 rational angle's cosine is transcendental and the item's own vocabulary holds
 no exact half-extent for it; 555 rows beating the grid, decided by an integer
 comparison; and the score a rational interval at 128 bits. Four of that
-reader's five declared marks hold and the fifth fails as a finding: the table
-scores 22.208484395432477..., its own metadata records 22.217428576459..., and
-the project documents record 22.208484418. The two records are
+reader's five declared marks all hold: the table scores
+22.2084843954324771046923660249729295109987 within 1.767e-37, its own stale
+metadata records 22.217428576459... and is noted separately, and the project
+documents record 22.208484418. The two records are
 [`studies/ELF_PROGRAM_STUDY.md`](studies/ELF_PROGRAM_STUDY.md) and
 [`studies/SQUARE_TABLE_STUDY.md`](studies/SQUARE_TABLE_STUDY.md). The supplied
 `pirg_lattice` package inside `hiding_in_floats` is completed and absorbed
@@ -149,7 +152,16 @@ completed and absorbed into `reasoning/exact_compare`, `reasoning/exact_surd`,
 `reasoning/elf_program`, `reasoning/reach_program` and
 `reasoning/cross_domain_atlas` on 17 December 2026 (Phase 323), 23 of 23 marks
 D1–D5, M1–M6, X1–X6 and C1–C6, and filed in
-`source_material/done/hiding_in_floats`.
+`source_material/done/hiding_in_floats`. The supplied `squares_in_squares` item is
+completed and absorbed into `reasoning/square_table`, `reasoning/placement` and
+`reasoning/rotated_frame` on 17 December 2026 (Phase 324): 5 of 5 marks S1–S5,
+9 of 9 marks P1–P5 and B1–B4, and 6 of 6 marks F1–F6; its `workspace/` folder is
+`taken`, its table is read exactly, and its numpy/float verifier is set aside
+for D7 and absent numpy. The item is filed in
+`source_material/done/squares_in_squares`. The YAML tags census T1 bucket floors
+follow the filing move from 33 `ToDo` and 16 `done` to 2 `ToDo` and 47 `done`;
+the total 50 files, line floor 78,890, 0 parse errors and 0 explicit tags are
+unchanged.
 
 **The elf method, on the answering path (11 December 2026).** The item's gain
 is its method, not its table: a small exact machine whose score is the number

@@ -9,6 +9,10 @@ answers, the absence of a float on the path, and the stored measurement.
 
 *Created 17 December 2026 (Phase 319).*
 
+*Last altered 17 December 2026 (Phase 324: the absorbed `squares_in_squares`
+item moves 31 supplied YAML files into `done/`, so the stored bucket pins and
+the declared bucket floors follow the filing move to 2 `ToDo` and 47 `done`).*
+
 *Last altered 17 December 2026 (Phase 320 review: the census line count is
 checked against the declared minimum and the byte count is only positive,
 because the ledger INTAKE.yaml grows with each intake record).*
@@ -241,7 +245,7 @@ class TestTheMeasurement:
         assert stored["held"] == stored["of"] == 6
         assert stored["scan"]["files_total"] == 50
         assert stored["scan"]["buckets"] == {
-            "ToDo": 33, "done": 16, "ledger": 1, "other": 0}
+            "ToDo": 2, "done": 47, "ledger": 1, "other": 0}
         assert stored["scan"]["lines_total"] >= T.LINE_MINIMUM
         assert stored["scan"]["bytes_total"] > 0
         assert stored["scan"]["tag_count"] == 0

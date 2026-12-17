@@ -9,7 +9,7 @@
     "missing": [],
     "passed": true,
     "question": "what is a packing?",
-    "text": "packing: prose definition (copula:is): A packing is a finite set of unit squares, each given by a centre `(x_i, y_i)` and a spinor `u_i = (c_i, s_i) = (cos θ_i, sin θ_i)`; harvested: prose:source_material/ToDo/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p6.s0"
+    "text": "packing: prose definition (copula:is): A packing is a finite set of unit squares, each given by a centre `(x_i, y_i)` and a spinor `u_i = (c_i, s_i) = (cos θ_i, sin θ_i)`; harvested: prose:source_material/done/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p6.s0"
    },
    {
     "answered": true,
@@ -18,7 +18,7 @@
     "missing": [],
     "passed": true,
     "question": "what is legality?",
-    "text": "legality: prose definition (copula:is): Legality is two families of predicates: **containment** in a square of side `L`, which is two interval inequalities per cell, and **separation**, which is a four-way disjunction of interval inequalities per pair (the separating-axis theorem); harvested: prose:source_material/ToDo/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p6.s1"
+    "text": "legality: prose definition (copula:is): Legality is two families of predicates: **containment** in a square of side `L`, which is two interval inequalities per cell, and **separation**, which is a four-way disjunction of interval inequalities per pair (the separating-axis theorem); harvested: prose:source_material/done/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p6.s1"
    },
    {
     "answered": true,
@@ -27,7 +27,7 @@
     "missing": [],
     "passed": true,
     "question": "what is a state?",
-    "text": "state: prose definition (label:Definition 1): For `n ≥ 1`, a state is `S = ((x_i, y_i, θ_i))_{i<n}` with `x_i, y_i, θ_i ∈ ℝ`; harvested: prose:source_material/ToDo/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p10.s0"
+    "text": "state: prose definition (label:Definition 1): For `n ≥ 1`, a state is `S = ((x_i, y_i, θ_i))_{i<n}` with `x_i, y_i, θ_i ∈ ℝ`; harvested: prose:source_material/done/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p10.s0"
    },
    {
     "answered": true,
@@ -36,7 +36,7 @@
     "missing": [],
     "passed": true,
     "question": "what is the side?",
-    "text": "side: prose definition (label:Definition 2): `L(S) = max(W(S), H(S))` with `W = max_i (x_i + h_i) − min_i (x_i − h_i)` and `H` the same in `y`. `L(S)` is the smallest axis-aligned square that contains `S`; it is exactly `max` of two affine functions of the centres; harvested: prose:source_material/ToDo/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p12.s0"
+    "text": "side: prose definition (label:Definition 2): `L(S) = max(W(S), H(S))` with `W = max_i (x_i + h_i) − min_i (x_i − h_i)` and `H` the same in `y`. `L(S)` is the smallest axis-aligned square that contains `S`; it is exactly `max` of two affine functions of the centres; harvested: prose:source_material/done/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p12.s0"
    },
    {
     "answered": true,
@@ -45,7 +45,7 @@
     "missing": [],
     "passed": true,
     "question": "what is a rational spinor?",
-    "text": "rational spinor: prose definition (label:Definition 3): For `t = tan(θ/2) ∈ Q`,; harvested: prose:source_material/ToDo/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p21.s0"
+    "text": "rational spinor: prose definition (label:Definition 3): For `t = tan(θ/2) ∈ Q`,; harvested: prose:source_material/done/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p21.s0"
    },
    {
     "answered": true,
@@ -54,7 +54,7 @@
     "missing": [],
     "passed": true,
     "question": "what is the deficit?",
-    "text": "deficit: prose definition (label:Definition 4): For row `n`, `K(n) = ceil(√n)` (exact by `isqrt`) and `r(n) = K² − n`. `r` is the number of unit cells missing from the `K × K` grid. `r = 0` is a perfect square; `0 < r < 2K − 1` keeps `n` inside band `K`; harvested: prose:source_material/ToDo/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p34.s0"
+    "text": "deficit: prose definition (label:Definition 4): For row `n`, `K(n) = ceil(√n)` (exact by `isqrt`) and `r(n) = K² − n`. `r` is the number of unit cells missing from the `K × K` grid. `r = 0` is a perfect square; `0 < r < 2K − 1` keeps `n` inside band `K`; harvested: prose:source_material/done/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p34.s0"
    }
   ],
   "old": [
@@ -124,7 +124,7 @@
   "P6"
  ],
  "marks_missed": [],
- "module_digest": "b0632df202fcb82837d4c531e29aa732a6be50186d03d29b97e37a9c1b67716f",
+ "module_digest": "9eee9db65b178bb82c66a90ae72b2a6fd84cad62a5842bb1c2286fe234aa075d",
  "of": 6,
  "phase": 303,
  "prior_benchmark": {
@@ -143,49 +143,49 @@
   },
   "records": [
    {
-    "address": "source_material/ToDo/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p34.s0",
+    "address": "source_material/done/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p34.s0",
     "gloss": "For row `n`, `K(n) = ceil(√n)` (exact by `isqrt`) and `r(n) = K² − n`. `r` is the number of unit cells missing from the `K × K` grid. `r = 0` is a perfect square; `0 < r < 2K − 1` keeps `n` inside band `K`.",
     "pattern": "label:Definition 4",
-    "source": "prose:source_material/ToDo/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p34.s0",
+    "source": "prose:source_material/done/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p34.s0",
     "term": "deficit"
    },
    {
-    "address": "source_material/ToDo/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p6.s1",
+    "address": "source_material/done/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p6.s1",
     "gloss": "Legality is two families of predicates: **containment** in a square of side `L`, which is two interval inequalities per cell, and **separation**, which is a four-way disjunction of interval inequalities per pair (the separating-axis theorem).",
     "pattern": "copula:is",
-    "source": "prose:source_material/ToDo/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p6.s1",
+    "source": "prose:source_material/done/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p6.s1",
     "term": "legality"
    },
    {
-    "address": "source_material/ToDo/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p6.s0",
+    "address": "source_material/done/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p6.s0",
     "gloss": "A packing is a finite set of unit squares, each given by a centre `(x_i, y_i)` and a spinor `u_i = (c_i, s_i) = (cos θ_i, sin θ_i)`.",
     "pattern": "copula:is",
-    "source": "prose:source_material/ToDo/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p6.s0",
+    "source": "prose:source_material/done/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p6.s0",
     "term": "packing"
    },
    {
-    "address": "source_material/ToDo/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p21.s0",
+    "address": "source_material/done/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p21.s0",
     "gloss": "For `t = tan(θ/2) ∈ Q`,",
     "pattern": "label:Definition 3",
-    "source": "prose:source_material/ToDo/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p21.s0",
+    "source": "prose:source_material/done/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p21.s0",
     "term": "rational spinor"
    },
    {
-    "address": "source_material/ToDo/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p12.s0",
+    "address": "source_material/done/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p12.s0",
     "gloss": "`L(S) = max(W(S), H(S))` with `W = max_i (x_i + h_i) − min_i (x_i − h_i)` and `H` the same in `y`. `L(S)` is the smallest axis-aligned square that contains `S`; it is exactly `max` of two affine functions of the centres.",
     "pattern": "label:Definition 2",
-    "source": "prose:source_material/ToDo/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p12.s0",
+    "source": "prose:source_material/done/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p12.s0",
     "term": "side"
    },
    {
-    "address": "source_material/ToDo/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p10.s0",
+    "address": "source_material/done/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p10.s0",
     "gloss": "For `n ≥ 1`, a state is `S = ((x_i, y_i, θ_i))_{i<n}` with `x_i, y_i, θ_i ∈ ℝ`.",
     "pattern": "label:Definition 1",
-    "source": "prose:source_material/ToDo/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p10.s0",
+    "source": "prose:source_material/done/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p10.s0",
     "term": "state"
    }
   ],
-  "source": "source_material/ToDo/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md",
+  "source": "source_material/done/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md",
   "source_digest": "de6553d41a2445b54b6ee0cf71973a64a5f9580c44cc278e7cc402514357b051",
   "terms": [
    "deficit",

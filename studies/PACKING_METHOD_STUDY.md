@@ -13,8 +13,11 @@
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
 **Code:** [`placement.py`](../src/glm_universal/reasoning/placement.py)
-**Supplied item:** `source_material/ToDo/squares_in_squares` (byte as supplied)
+**Supplied item:** `source_material/done/squares_in_squares` (byte as supplied)
 **Created 11 December 2026.**
+**Last altered 17 December 2026** (Phase 324: the item is absorbed and filed in
+`source_material/done/squares_in_squares`; the nine declared marks P1–P5 and
+B1–B4 are stated met beside their measured table).
 **Last altered 16 December 2026** (§8 records the rotated rows as an optimized 2D square-in-square packing reference set and the completed follow-up exact float-free frame in `ROTATED_FRAME_STUDY.md`; the origin-anchored side gap is corrected there).
 
 ---
@@ -142,7 +145,7 @@ The four bracket marks, taken by `bracket_report`:
 | **B4** | the clearance is an interval and the side gap is measured | the tightest gap is `[1.81×10⁻¹³, 3.36×10⁻¹²]`; the origin-anchored side gap runs from −0.010489 to +15.970 (see the width correction below and in §8) |
 
 All four hold (4 of 4). B2 and B3 are the census of §8; B1 and B4 are the
-declared pair and the gap.
+declared pair and the gap. P1, P2, P3, P4 and P5 met; B1, B2, B3 and B4 met.
 
 The declared pair is worth stating in full, because it is the whole method in
 two squares. One axis square at `(1/2, 1/2)`; one at 45° at

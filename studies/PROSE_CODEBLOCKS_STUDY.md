@@ -14,6 +14,8 @@
 
 *Created 16 December 2026 (Phase 306; pre-registered before code).*
 
+*Last altered 17 December 2026 (Phase 324: the notation source moves with the absorbed `squares_in_squares` item into `source_material/done/squares_in_squares`; the stored measurement is re-taken).*
+
 *Last altered 16 December 2026 (Phase 310: the new `INDEFINITE_INTEGRAL_STUDY.md` manifest and the indefinite-integral form join the harvest; the live check now covers 1,583 records (1,214 structured, 45 prose and 324 YAML) and the stored measurement is re-taken).*
 
 *Last altered 16 December 2026 (Phase 309: the new `SCHOOL_PHRASES_STUDY.md` manifest joins the harvest; the live check now covers 1,583 records and the stored measurement is re-taken. The spoken-power round is in `SCHOOL_PHRASES_STUDY.md`).*
@@ -34,7 +36,7 @@ This study is Phase 306. Phase 305 read definition tables and plain-term colon b
 
 The declarations are in `reasoning/prose_code_tasks.py`, written before `reasoning/prose_codeblocks.py`:
 
-* the notation block in the declared `### Appendix: the notation, in one block` section of `source_material/ToDo/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md`, with eight declared terms: `K(n)`, `r(n)`, `L(S)`, `(c_i, s_i)`, `h_i`, `(p, q)`, `Q(d)` and `gate(S)`;
+* the notation block in the declared `### Appendix: the notation, in one block` section of `source_material/done/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md`, with eight declared terms: `K(n)`, `r(n)`, `L(S)`, `(c_i, s_i)`, `h_i`, `(p, q)`, `Q(d)` and `gate(S)`;
 * the `## Definition` sections of two supplied evidence READMEs, `cent_compiler_v12/docs/evidence/bresenham/README.md` and `cent_compiler_v12/docs/evidence/nematic-q-tensor/README.md`, with three declared terms: `integer DDA member of the Bresenham error-accumulation family`, `one-tick floor delta-sigma reconstruction` and `symmetric traceless Q-tensor`;
 * eight shape questions (`C1`–`C8`) with their required fragments and source addresses;
 * two unknown-term refusal controls (`CR1`, `CR2`) and four old controls (`O1`–`O4`);

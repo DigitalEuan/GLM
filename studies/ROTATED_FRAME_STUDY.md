@@ -13,8 +13,11 @@
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
 **Code:** [`rotated_frame.py`](../src/glm_universal/reasoning/rotated_frame.py)
-**Supplied item:** `source_material/ToDo/squares_in_squares` (byte as supplied)
+**Supplied item:** `source_material/done/squares_in_squares` (byte as supplied)
 **Created 16 December 2026.**
+**Last altered 17 December 2026** (Phase 324: the item is absorbed and filed in
+`source_material/done/squares_in_squares`; the six declared marks F1–F6 are
+stated met beside their measured table).
 **Last altered 16 December 2026** (the exact float-free frame for the 555 rotated rows is built and measured, and the translation/anchor reading of the earlier bracket track is corrected).
 
 ---
@@ -92,6 +95,8 @@ The 346 stored-box outside rows are not failures of the packing: their width fit
 | **F4** | width fits stored side, translated rows named | **Holds**: all 555 widths fit; width gap from `-0.0000000000000000001224181` (upper bracket rounding) to `0`; 0 width exceeds; 209 rows sit inside `[0, L]^2`, 346 need translation (including row 994 centered at the origin) |
 | **F5** | no float site | **Holds**: `module_float_sites` returns `{}` |
 | **F6** | tool and phrase routes reach the frame | **Holds**: `tool rotated frame row 5` answers; both phrase routes map to it; `test_rotated_frame.py` passes 9 tests |
+
+F1, F2, F3, F4, F5 and F6 met: all six of the six declared marks hold.
 
 **The side-gap correction, stated plainly.** The earlier bracket track (`PACKING_METHOD_STUDY.md` §8) measured `max(x + h)` and `max(y + h)` from the origin, not the bounding width and height. That made row 994 look as if the stored side were twice its extent (it is centred at the origin, from −15.97 to +15.97) and row 5 look 3.69×10⁻¹⁰ outside its side (it is translated by that hair; its width equals the stored side). The exact frame computes the proper width and height: every stored side equals its row's bracketed width/height to within 1.224181×10⁻¹⁹ (the upper bracket), and the only issue is that 346 rows are not anchored in `[0, L]^2`. Translation does not change any pairwise separation, containment as width/height or score. The old `certify_bracket` extent display is left as it was; the new frame is the authoritative reading.
 

@@ -47,19 +47,23 @@ file_refs:
   - reasoning/language_tasks.py
   - reasoning/nl_composition.py
   - reasoning/pirg_decide.py
+  - reasoning/placement.py
   - reasoning/prose_code_tasks.py
   - reasoning/prose_codeblocks.py
+  - reasoning/prose_definition_tasks.py
   - reasoning/prose_paragraph_tasks.py
   - reasoning/prose_paragraphs.py
   - reasoning/prose_shape_tasks.py
   - reasoning/prose_shapes.py
   - reasoning/reach_program.py
   - reasoning/residue_anchor.py
+  - reasoning/rotated_frame.py
   - reasoning/salvage_second.py
   - reasoning/school_forms.py
   - reasoning/school_phrase_tasks.py
   - reasoning/science_facts.py
   - reasoning/spatial_arithmetic.py
+  - reasoning/square_table.py
   - reasoning/substrate_inspection.py
   - reasoning/vision_faculties.py
   - reasoning/vision_grid.py
@@ -458,6 +462,7 @@ related:
 - SOURCE_SALVAGE_AUDIT
 - SOURCE_SALVAGE_SECOND_PASS
 - SOURCE_TIERS_STUDY
+- SQUARE_TABLE_STUDY
 - STACKED_DIALOGUE_STUDY
 - STACK_RELAY_STUDY
 - STEPWISE_PLANNER_STUDY
@@ -540,6 +545,8 @@ sections:
   heading: 20. Escalation and Ladders
 - anchor: 21-addressing-the-geometry-as-an-index
   heading: '21. Addressing: The Geometry as an Index'
+- anchor: 2077-the-supplied-squares-in-squares-item-completed-phase-324
+  heading: 20.77 The supplied squares in squares item completed (Phase 324)
 - anchor: 2076-the-supplied-hiding-in-floats-item-completed-phase-323
   heading: 20.76 The supplied hiding in floats item completed (Phase 323)
 - anchor: 2075-the-supplied-pirg-lattice-item-completed-phase-322

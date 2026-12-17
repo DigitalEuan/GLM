@@ -14,6 +14,8 @@
 
 *Created 16 December 2026 (Phase 304; pre-registered before code).*
 
+*Last altered 17 December 2026 (Phase 324: the packing-witness source moves with the absorbed `squares_in_squares` item into `source_material/done/squares_in_squares`; the stored measurement is re-taken).*
+
 *Last altered 17 December 2026 (Phase 323: the second prose source moves with the absorbed `hiding_in_floats` item to `source_material/done/hiding_in_floats/sqloop/vendor/PACKBODY-CONTACT-MODEL.md`, and the stored measurement is re-taken).*
 
 *Last altered 16 December 2026 (Phase 310: the new `INDEFINITE_INTEGRAL_STUDY.md` manifest and the indefinite-integral form join the harvest; the live total is 1,583, structured 1,214, prose 45 and YAML 324, and the stored measurement is re-taken. The indefinite-integral round is in `INDEFINITE_INTEGRAL_STUDY.md`).*
@@ -40,7 +42,7 @@ The declarations are in `reasoning/language_tasks.py`, written before `reasoning
 
 * the second prose source: `source_material/done/hiding_in_floats/sqloop/vendor/PACKBODY-CONTACT-MODEL.md`, read as supplied, and its six bold-term bullet definitions: `walls`, `non-overlap`, `removal`, `l-strip`, `squeeze` and `choice of moves`;
 * the study-manifest source: every `studies/*.yaml`, read for `id`, `title`, `question`, `verdict` and `deciding_figure`, with a declared minimum of 256 manifests (the 255 on disk plus this round's own);
-* the packing-witness source: `source_material/ToDo/squares_in_squares/workspace/sources/s299_T263.yaml`, term `W-candidate-n299`, with its `n`, exact rational `side`, `square_size`, `squares` count, representation, scalar and coordinates;
+* the packing-witness source: `source_material/done/squares_in_squares/workspace/sources/s299_T263.yaml`, term `W-candidate-n299`, with its `n`, exact rational `side`, `square_size`, `squares` count, representation, scalar and coordinates;
 * eight language questions (`L1`–`L8`) with their required fragments and source addresses;
 * two unknown-term refusal controls (`LR1`, `LR2`) and three old controls (`O1`–`O3`);
 * six marks (`L1`–`L6`);

@@ -1,6 +1,18 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — supplied squares in squares item absorbed (17 December 2026, Phase 324)
+
+**The line.** Complete the next supplied `source_material/ToDo` item that does not wait on the owner or held checks: `squares_in_squares`.
+
+**What was built.** `SQUARE_TABLE_STUDY.md` states its criterion and result, with all five marks S1–S5 met; `PACKING_METHOD_STUDY.md` states P1–P5 and B1–B4 met; `ROTATED_FRAME_STUDY.md` states F1–F6 met. `lean_not_owed` is recorded against `SQUARE_TABLE_STUDY`, acceptance quotes the study with 5 of 5 marks, and the item advances `tested -> measured -> absorbed` into `source_material/done/squares_in_squares`, absorbed into `reasoning/square_table`, `reasoning/placement` and `reasoning/rotated_frame`. The `workspace/` folder is `taken`: its submission table is read exactly, its 31 YAML sources enter the census and witness language harvest, and its numpy/float verifier `workspace/scripts/packlib.py` is set aside for D7 and absent numpy. The task paths follow the move in `reasoning/square_table.py`, `reasoning/prose_definition_tasks.py`, `reasoning/prose_code_tasks.py`, `reasoning/prose_shape_tasks.py` and `reasoning/language_tasks.py`. Because the move takes 31 supplied YAML files from `ToDo/` to `done/`, `YAML_TAGS_STUDY.md` and `reasoning/yaml_tag_tasks.py` amend T1's bucket floors from 33 `ToDo` and 16 `done` to 2 `ToDo` and 47 `done`; the total 50 files, line floor 78,890, 0 parse errors and 0 explicit tags are unchanged.
+
+**Seen.** All 5 of 5 S marks, 9 of 9 P/B marks and 6 of 6 F marks hold in the manifests; acceptance is recorded; `glm_use` passes on `the packing method`; the three named test files pass again; `intake check` reports 0 errors; the twelve language stored measurements are re-taken.
+
+**Not run.** No held check ran and no Lean verification is claimed.
+
+**Next.** Read `intake status` and take the next supplied item whose closed studies can be accepted and absorbed without the owner or held checks; the remaining tested items need Lean or the owner's decision.
+
 ## No round in flight — supplied hiding in floats item absorbed (17 December 2026, Phase 323)
 
 **The line.** Complete the next supplied `source_material/ToDo` item that does not wait on the owner or held checks: `hiding_in_floats`.

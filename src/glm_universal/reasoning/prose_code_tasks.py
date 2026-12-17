@@ -20,6 +20,9 @@ intact.
 
 *Created 16 December 2026 (Phase 306; pre-registered before code).*
 
+*Last altered 17 December 2026 (Phase 324: the notation source moves with the
+absorbed `squares_in_squares` item into `done/squares_in_squares`).*
+
 *Last altered 16 December 2026 (Phase 310: one new school form raises the
 structured harvest total from 1,213 to 1,214; the Phase 306 minima and marks
 are unchanged).*
@@ -43,7 +46,7 @@ PHASE: int = 306
 
 #: The notation block in the supplied canonical squares document.
 NOTATION_SOURCE: str = (
-    "source_material/ToDo/squares_in_squares/"
+    "source_material/done/squares_in_squares/"
     "128-EXACT-SYSTEM-DEFINITION.md"
 )
 NOTATION_SECTION: str = "### Appendix: the notation, in one block"

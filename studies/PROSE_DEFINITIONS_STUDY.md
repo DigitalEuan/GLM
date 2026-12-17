@@ -14,6 +14,8 @@
 
 *Created 16 December 2026 (Phase 303; pre-registered before code).*
 
+*Last altered 17 December 2026 (Phase 324: the canonical prose source moves with the absorbed `squares_in_squares` item into `source_material/done/squares_in_squares`; the stored measurement is re-taken).*
+
 *Last altered 16 December 2026 (Phase 310: the new `INDEFINITE_INTEGRAL_STUDY.md` manifest and the indefinite-integral form join the harvest; the live check now covers 1,583 records (1,214 structured, 45 prose and 324 YAML) and the stored measurement is re-taken).*
 
 *Last altered 16 December 2026 (Phase 309: the new `SCHOOL_PHRASES_STUDY.md` manifest joins the harvest; the live check now covers 1,583 records and the stored measurement is re-taken. The spoken-power round is in `SCHOOL_PHRASES_STUDY.md`).*
@@ -36,7 +38,7 @@ This study is Phase 303. It takes the open note left by Phase 302: the meaning h
 
 The declarations are in `reasoning/prose_definition_tasks.py`, written before `reasoning/prose_definitions.py`:
 
-* the one declared prose source: `source_material/ToDo/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md`, read as supplied;
+* the one declared prose source: `source_material/done/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md`, read as supplied;
 * the six terms: `packing`, `legality`, `state`, `side`, `rational spinor` and `deficit`;
 * the two terms read by copula/opening pattern (`packing`, `legality`) and the four read by explicit `Definition N (term)` labels;
 * six definition questions (`Q1`–`Q6`) with their required fragments;
@@ -93,7 +95,7 @@ The file is read as supplied and never written. `definition_harvest.py` adds the
 The answer for `what is a packing?` through the existing router is:
 
 ```
-packing: prose definition (copula:is): A packing is a finite set of unit squares, each given by a centre `(x_i, y_i)` and a spinor `u_i = (c_i, s_i) = (cos θ_i, sin θ_i)`.; harvested: prose:source_material/ToDo/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p6.s0
+packing: prose definition (copula:is): A packing is a finite set of unit squares, each given by a centre `(x_i, y_i)` and a spinor `u_i = (c_i, s_i) = (cos θ_i, sin θ_i)`.; harvested: prose:source_material/done/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p6.s0
 ```
 
 ## 5. What is not claimed

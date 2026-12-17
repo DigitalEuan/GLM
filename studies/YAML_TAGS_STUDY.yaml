@@ -7,7 +7,7 @@
 # Last altered 17 December 2026 (study_manifest --sync).
 
 controls: []
-deciding_figure: 6 of 6 marks met; 50 supplied YAML files read (33 ToDo, 16 done, 1 ledger; at least 78,890
+deciding_figure: 6 of 6 marks met; 50 supplied YAML files read (2 ToDo, 47 done, 1 ledger; at least 78,890
   lines) with 0 parse errors and 0 explicit tag events; 7 of 7 positive controls and 5 of 5 negative controls
   pass; 1,704 total records (1,214 structured, 45 prose and 445 YAML), 0 failed live source checks, 0
   `yaml:tag` records, 2 of 2 unknown-term refusals kept, 4 of 4 old answers kept, no float site on the
@@ -92,7 +92,7 @@ successors: []
 superseded_by: ''
 supersedes: []
 title: YAML tags — the supplied documents carry no explicit tags
-verdict: 'No supplied document carries an explicit tag. All 50 files (33 under `ToDo/`, 16 under `done/`
+verdict: 'No supplied document carries an explicit tag. All 50 files (2 under `ToDo/`, 47 under `done/`
   and the ledger `INTAKE.yaml`; at least 78,890 lines) parse with `yaml.BaseLoader` and yield 0 explicit
   tag events and 0 parse errors; the scanner finds the declared tags on all 7 positive controls and none
   on all 5 negative controls, so the zero is measured and not a scanner failure. The round adds no tag

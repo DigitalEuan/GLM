@@ -92,7 +92,7 @@
     "missing": [],
     "passed": true,
     "question": "what is a packing?",
-    "text": "packing: prose definition (copula:is): A packing is a finite set of unit squares, each given by a centre `(x_i, y_i)` and a spinor `u_i = (c_i, s_i) = (cos θ_i, sin θ_i)`; harvested: prose:source_material/ToDo/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p6.s0"
+    "text": "packing: prose definition (copula:is): A packing is a finite set of unit squares, each given by a centre `(x_i, y_i)` and a spinor `u_i = (c_i, s_i) = (cos θ_i, sin θ_i)`; harvested: prose:source_material/done/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p6.s0"
    },
    {
     "answered": true,
@@ -101,7 +101,7 @@
     "missing": [],
     "passed": true,
     "question": "what is a contact?",
-    "text": "contact: prose definition (table:object-definition): a pair whose best-axis slack is exactly 0; why it matters: the only way the gate's side is held; no contact, no obstruction; harvested: prose:source_material/ToDo/squares_in_squares/70-RELATIONAL.md#l19"
+    "text": "contact: prose definition (table:object-definition): a pair whose best-axis slack is exactly 0; why it matters: the only way the gate's side is held; no contact, no obstruction; harvested: prose:source_material/done/squares_in_squares/70-RELATIONAL.md#l19"
    },
    {
     "answered": true,
@@ -205,7 +205,7 @@
   "N6"
  ],
  "marks_missed": [],
- "module_digest": "776f4c555495f5306ba7fdddbe3df66c643b4bfd37a8733405f52c97abcc4d20",
+ "module_digest": "21a2a4f41d8f02c4aa98e03b037c4e5e85203d0e132c72ae51d88f8d3dea4e2a",
  "of": 6,
  "phase": 318,
  "prior_studies": {

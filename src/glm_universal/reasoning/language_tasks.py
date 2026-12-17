@@ -17,6 +17,10 @@ document:
 
 *Created 16 December 2026 (Phase 304; pre-registered before code).*
 
+*Last altered 17 December 2026 (Phase 324: the witness source moves with the
+absorbed `squares_in_squares` item to `source_material/done/squares_in_squares`;
+the declared source path is this file's only change).*
+
 *Last altered 17 December 2026 (Phase 323: the bullet source moves with the
 absorbed `hiding_in_floats` item to `source_material/done/hiding_in_floats`; the
 declared source path is this file's only change).*
@@ -70,7 +74,7 @@ YAML_WITNESS_SQUARES: int = 299
 
 #: The one declared supplied packing-witness YAML, read exactly.
 YAML_WITNESS: str = (
-    "source_material/ToDo/squares_in_squares/workspace/sources/"
+    "source_material/done/squares_in_squares/workspace/sources/"
     "s299_T263.yaml"
 )
 YAML_WITNESS_TERM: str = "W-candidate-n299"
