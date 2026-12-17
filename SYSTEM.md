@@ -112,7 +112,7 @@ answered as supplied, 26 as read, 0 confidently wrong in either pass, and the
 form answers only when it consumes the whole question, so a word it does not
 read refuses the question and is named in the refusal. That record is the list [`STATUS.md`](STATUS.md) §2.1 item 12 works
 from, and [`studies/SCHOOL_FORTY_STUDY.md`](studies/SCHOOL_FORTY_STUDY.md) is its
-study.  The supplied item `40_questions` is completed and absorbed into
+study. The supplied item `40_questions` is completed and absorbed into
 `evaluation/school_forty` and `reasoning/school_forms` on 17 December 2026
 (Phase 321), 12 of 12 marks S1-S12, and filed in
 `source_material/done/40_questions.txt`.
