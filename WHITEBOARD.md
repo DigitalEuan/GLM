@@ -1,5 +1,17 @@
 # Whiteboard — the round in progress
 
+## No round in flight — supplied forty questions item absorbed (17 December 2026, Phase 321)
+
+**The line.** Complete the next supplied `source_material/ToDo` item that does not wait on the owner or held checks: `40_questions`.
+
+**What was built.** `SCHOOL_FORTY_STUDY.md` states its criterion and result, and its twelve measured marks S1–S12 are met in the manifest. `lean_not_owed` is recorded against it, acceptance quotes the study with 12 of 12 marks, and the item advances `tested -> measured -> absorbed` into `source_material/done/40_questions.txt`, absorbed into `evaluation/school_forty` and `reasoning/school_forms`.
+
+**Seen.** All 12 of 12 marks S1–S12 hold in the manifest; acceptance is recorded; the two named tests pass again at absorption (`test_school_forty.py` 25, `test_school_forms.py` 69); the forty reads 25 as supplied and 26 as read, 0 wrong, 12 of 12 marks; `intake check` reports 0 errors.
+
+**Not run.** No held check ran and no Lean verification is claimed.
+
+**Next.** Read `intake status` and take the next supplied item whose closed study can be accepted and absorbed without the owner or held checks; candidates include `squares_in_squares`, `pirg_lattice` and `hiding_in_floats`.
+
 ## No round in flight — supplied school facts item absorbed (17 December 2026, Phase 320)
 
 **The line.** Complete the next supplied `source_material/ToDo` item that does not wait on the owner or held checks: `school_facts`.

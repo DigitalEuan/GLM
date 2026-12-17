@@ -383,21 +383,28 @@
 # I1-I4 as met, `lean_not_owed` is recorded, acceptance quotes the study, and it
 # advances tested -> measured -> absorbed into `done/` -- and the school-forty
 # row names the study; Phase 321 is prepared on that row).
+#
+# Also 17 December 2026 (Phase 321: the supplied `40_questions` item is completed
+# through the intake ladder -- `SCHOOL_FORTY_STUDY.md` records 12 of 12 marks
+# S1-S12 as met and states its criterion and result, `lean_not_owed` is recorded,
+# acceptance quotes the study, and it advances tested -> measured -> absorbed
+# into `done/` -- absorbed into `evaluation/school_forty` and
+# `reasoning/school_forms`; Phase 322 is prepared on the supplied-items row).
 
 schema: glm-work/v1
-last_altered: 17 December 2026  # Phase 320: school_facts absorbed, Phase 321 prepared
+last_altered: 17 December 2026  # Phase 321: 40_questions absorbed, Phase 322 prepared
 
 # The active task card: tools brief prints this first.  The row names one
 # entry below; the focus, next action, files and checks stay structured.
 active_task:
-  row: school-forty
-  phase: 321
+  row: supplied-items
+  phase: 322
   focus: "Complete the next supplied source_material/ToDo item that can be taken without the owner or held checks."
-  next_action: "Phase 321: read the intake status, choose the next ready supplied item (for example `40_questions`, whose study already holds 12 of 12 marks), run its own checks and tests, and make it available to the GLM through its gates or record why it is blocked."
+  next_action: "Phase 322: read `intake status` and choose the next supplied item whose closed study can be accepted and absorbed without the owner or held checks (candidates include `squares_in_squares`, `pirg_lattice` and `hiding_in_floats`); bring its record level with its study, run its own checks and tests, and make it available to the GLM or record why it is blocked."
   files:
     - WORK.yaml
     - source_material/INTAKE.yaml
-    - studies/SCHOOL_FACTS_STUDY.md
+    - studies/EXACT_COMPARE_STUDY.md
   checks:
     - "PYTHONPATH=src .venv/bin/python -m glm_universal.intake check"
     - "PYTHONPATH=src .venv/bin/python -m glm_universal.tools brief --check"
@@ -573,7 +580,7 @@ items:
     stage: ready
     studies: [SCHOOL_FORTY_STUDY, SCHOOL_FACTS_STUDY]
     read: "SCHOOL_FORTY_STUDY.md §3-§4; SCHOOL_FACTS_STUDY.md §1-§4"
-    next: "The seven open operations are answered through the school frame (`like-terms`, `quadratic-roots`, `derivative`, `indefinite-integral`, `definite-integral`, `sine-limit`, `projectile-height`, `photon-energy`), so 22 forms are read and 25 of the 40 answer as supplied and 26 as read with 0 wrong, 12 of 12 marks; the fourteen walls stay named, and `school-20`'s supplied wording stays the one half-read refusal. Each law is declared once, each form answers only the whole question, and the four facts are supplied (`studies/SCHOOL_FACTS_STUDY.md`). Phase 320 completed the supplied `school_facts` item: its study is closed with 4 of 4 marks I1-I4 met in the manifest, `lean_not_owed` is recorded, acceptance quotes the study criterion and result, and the item advanced tested -> measured -> absorbed into `source_material/done/school_facts.txt`, absorbed into `reasoning/science_facts` and `runtime/semantic_plan`. `40_questions` is the next tested item whose study already holds 12 of 12 marks."
+    next: "The seven open operations are answered through the school frame (`like-terms`, `quadratic-roots`, `derivative`, `indefinite-integral`, `definite-integral`, `sine-limit`, `projectile-height`, `photon-energy`), so 22 forms are read and 25 of the 40 answer as supplied and 26 as read with 0 wrong, 12 of 12 marks; the fourteen walls stay named, and `school-20`'s supplied wording stays the one half-read refusal. Each law is declared once, each form answers only the whole question, and the four facts are supplied (`studies/SCHOOL_FACTS_STUDY.md`). Phase 320 completed the supplied `school_facts` item: its study is closed with 4 of 4 marks I1-I4 met in the manifest, `lean_not_owed` is recorded, acceptance quotes the study criterion and result, and the item advanced tested -> measured -> absorbed into `source_material/done/school_facts.txt`, absorbed into `reasoning/science_facts` and `runtime/semantic_plan`. Phase 321 completed the supplied `40_questions` item through the intake ladder: its study is closed with 12 of 12 marks S1-S12 met in the manifest, `lean_not_owed` is recorded, acceptance quotes the study criterion and result, and the item advanced tested -> measured -> absorbed into `source_material/done/40_questions.txt`, absorbed into `evaluation/school_forty` and `reasoning/school_forms`."
 
   - id: supplied-items
     marker: "13"

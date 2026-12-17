@@ -43,9 +43,11 @@ and the figure above are grounded in the body below, and
 file's; the twenty-two forms are declared in `school_forms.FORMS`; the second
 presentation is `school_forty.PRESENTED`; the cases that answer right are the
 written records `RIGHT_KEYS` and `RIGHT_KEYS_READ`.
-**Supplied item:** `source_material/ToDo/40_questions.txt`, digest
+**Supplied item:** `source_material/done/40_questions.txt`, digest
 `27c578c3…0e4ff`, byte as supplied
 **Created 11 December 2026.**
+**Last altered 17 December 2026** (Phase 321: the twelve measured marks S1–S12 are met in the manifest and the study states its criterion and result; the supplied `40_questions` item is completed through the intake ladder and filed in `source_material/done/40_questions.txt`).
+
 **Last altered 16 December 2026** (Phase 310 adds the indefinite-integral form: 22 school forms in all; the forty supplied and reading-pass answers stay 25 and 26 with 0 wrong and 12 of 12 marks; `INDEFINITE_INTEGRAL_STUDY.md`).
 
 **Last altered 15 December 2026** (the seven open operation cases answer
@@ -182,6 +184,8 @@ with 0 wrong; the exact claims below are the declared bar, not a reading:
 | **S11** | the seven declared operation cases answer through a school form in the reading pass: 7 of 7 right and 0 wrong. |
 | **S12** | the six other operation cases answer as supplied too, while `school-20` stays the wording refusal: supplied 25, reading 26, moved keys `school-20`. |
 
+The study fails as a whole if any mark fails.
+
 The three needs, declared in `NEEDS` and unchanged by this round:
 
 * **operation** — the tree holds the substrate but not this one operation;
@@ -262,6 +266,8 @@ moved by the reading: school-20
 | **S10** | the reading pass answers more, and names what moved | 1 of 1 |
 | **S11** | the seven declared operation cases answer through a school form in the reading pass, 7 of 7 right and 0 wrong | 1 of 1 |
 | **S12** | the six other operation cases answer as supplied too, while `school-20` stays the wording refusal | 1 of 1 |
+
+All 12 of 12 marks hold.
 
 **Run 1 (11 December 2026, commit `8ecfe2ba`).** 1 answered, 39 refused, 0
 wrong, 4 of 7 marks, then 7 of 7 once `RIGHT_KEYS`, the digest and the missing
@@ -397,3 +403,7 @@ four facts are supplied and measured in
 [`SCHOOL_FACTS_STUDY.md`](SCHOOL_FACTS_STUDY.md). The quadratic's supplied
 wording remains the declared half-read refusal; the reading pass is where a
 reader finds the wording the machine takes.
+
+The supplied `40_questions` item is completed through the intake ladder on
+17 December 2026 (Phase 321), absorbed into `evaluation/school_forty` and
+`reasoning/school_forms` and filed in `source_material/done/40_questions.txt`.

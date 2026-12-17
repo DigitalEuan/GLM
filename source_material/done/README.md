@@ -1,6 +1,7 @@
 # source_material/done — items whose intake is finished
 
 *Created 31 October 2026 (repository check; directive D22).*
+*Last altered 17 December 2026: `40_questions` filed here, absorbed into `evaluation/school_forty` and `reasoning/school_forms` on its measured study (`SCHOOL_FORTY_STUDY`, 12 of 12 marks S1-S12) with no Lean owed (`lean_not_owed`); the snapshot is re-taken from the ledger.*
 *Last altered 17 December 2026: `school_facts` filed here, absorbed into `reasoning/science_facts` and `runtime/semantic_plan` on its measured study (`SCHOOL_FACTS_STUDY`, 4 of 4 marks I1–I4) with no Lean owed (`lean_not_owed`); the snapshot is re-taken from the ledger.*
 *Last altered 17 December 2026: `ARC_AGI` filed here, absorbed into `reasoning/arc_relation_graph` and `runtime/toolbox` on its measured study (`ARC_AGI_STUDY`, 6 of 6 marks G1–G6) with no Lean owed (`lean_not_owed`); the snapshot is re-taken from the ledger.*
 *Last altered 7 December 2026: `pi+phi_e_deepdive_results` filed here, absorbed into `reasoning/frame_layers` on its measured study -- M3 the exact projection check over the package's eight frame-operator families (23 members, 11 of finite order, π, e and φ refused on all 23, φ admitted at the rotation of order ten in ℤ[ζ₁₀]) and M4 the surface `tool layer`, 14 tests; M1, the item's refined 196-check audit script, was never supplied and stays missed, the absorption resting on the material the item did carry. One legacy absorbed here: `dimension_ladder` on 5 December 2026.*

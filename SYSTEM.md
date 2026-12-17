@@ -12,6 +12,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 17 December 2026 (Phase 321: the supplied `40_questions` item is completed and absorbed into `evaluation/school_forty` and `reasoning/school_forms`, 12 of 12 marks S1-S12, filed in `source_material/done/40_questions.txt`; the school forms paragraph notes the absorption).*
+
 *Last altered 17 December 2026 (Phase 320: the supplied school facts item is completed and absorbed into `reasoning/science_facts` and `runtime/semantic_plan`, 4 of 4 marks I1-I4, filed in `source_material/done/school_facts.txt`; the school facts paragraph notes the absorption).*
 
 *Last altered 17 December 2026 (Phase 319: the YAML tags census scans all 50 supplied YAML files with `reasoning/yaml_tags.py` — 0 explicit tag events and 0 parse errors, proved by 7 positive and 5 negative controls — adds no record, and answers `Q-004`; the supplied `ARC_AGI` item is absorbed on its measured study into `reasoning/arc_relation_graph` and `runtime/toolbox`).*
@@ -110,7 +112,10 @@ answered as supplied, 26 as read, 0 confidently wrong in either pass, and the
 form answers only when it consumes the whole question, so a word it does not
 read refuses the question and is named in the refusal. That record is the list [`STATUS.md`](STATUS.md) §2.1 item 12 works
 from, and [`studies/SCHOOL_FORTY_STUDY.md`](studies/SCHOOL_FORTY_STUDY.md) is its
-study.
+study.  The supplied item `40_questions` is completed and absorbed into
+`evaluation/school_forty` and `reasoning/school_forms` on 17 December 2026
+(Phase 321), 12 of 12 marks S1-S12, and filed in
+`source_material/done/40_questions.txt`.
 
 **The two supplied items the owner made ready (11 December 2026).** `tool elf`
 reads the elf calculator of `hiding_in_floats`: it runs each of the 1,000

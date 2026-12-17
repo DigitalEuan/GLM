@@ -30,6 +30,7 @@ evidence: []
 faculty: unknown
 file_refs:
   code:
+  - evaluation/school_forty.py
   - figures.py
   - integrity.py
   - reasoning/arc_relation_graph.py
@@ -237,6 +238,7 @@ file_refs:
   - test_inherited_graph.py
   - test_lean_address.py
   - test_pirg_decide.py
+  - test_school_forms.py
   - test_school_forty.py
   - test_science_facts.py
   - test_session.py
@@ -435,6 +437,7 @@ related:
 - ROADMAP_STUDY
 - SCALE_CONVERSION_STUDY
 - SCHOOL_FACTS_STUDY
+- SCHOOL_FORTY_STUDY
 - SCHOOL_PHRASES_STUDY
 - SEARCH_LOOP_STUDY
 - SECOND_READING_STUDY
@@ -527,6 +530,8 @@ sections:
   heading: 20. Escalation and Ladders
 - anchor: 21-addressing-the-geometry-as-an-index
   heading: '21. Addressing: The Geometry as an Index'
+- anchor: 2074-the-supplied-forty-questions-item-completed-phase-321
+  heading: 20.74 The supplied forty questions item completed (Phase 321)
 - anchor: 2073-the-supplied-school-facts-item-completed-phase-320
   heading: 20.73 The supplied school facts item completed (Phase 320)
 - anchor: 2072-the-yaml-tags-census-and-the-answer-to-q-004-phase-319
