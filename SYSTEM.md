@@ -12,6 +12,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 17 December 2026 (Phase 318: YAML non-scalar nodes below the root of the supplied `LEECHLEAN_STUDY.yaml` join the language harvest as 40 `yaml:non-scalar` records (14 mappings and 26 sequences, 18 empty sequences) read by `reasoning/yaml_nodes.py`, with marks N1-N6 in `YAML_NODES_STUDY.md` §1 and 25 tests; the harvest holds 1,703 records, 444 of them YAML).*
+
 *Last altered 17 December 2026 (Phase 317: `WORK.yaml` gains the structured `active_task`, `decisions` and `open_questions` sections; `session.task_card()` builds the current task card and `tools brief` prints `CURRENT TASK CARD`, while `brief --check` validates the new fields and keeps the older register valid).*
 
 *Last altered 17 December 2026 (Phase 316: YAML anchors and aliases are read over the declared two-record slice of `INTAKE_snapshot.yaml` by `reasoning/yaml_aliases.py`, with 75 scalar leaves and 2 alias paths in `YAML_ALIASES_STUDY.md` marks A1-A6 and 25 tests).*

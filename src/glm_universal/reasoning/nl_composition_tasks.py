@@ -35,6 +35,10 @@ raises the form count to 22; the 45 prose records are unchanged).*
 manifest joins the YAML set, so the YAML count rises to 323; the 45 prose
 records and the structured counts are unchanged).*
 
+*Last altered 17 December 2026 (Phase 318: the YAML count rises to 444 with
+the 40 non-scalar node records and this round's study manifest; the Phase 302
+structured counts and the 45 prose records are unchanged).*
+
 *Last altered 17 December 2026 (Phase 316: the YAML count rises to 403 with
 the 75 slice scalars, 2 slice aliases and this round's study manifest; the
 Phase 302 structured counts and the 45 prose records are unchanged).*
@@ -250,7 +254,7 @@ MARKS: Tuple[str, ...] = ("H1", "H2", "M1", "M2", "M3", "R1", "R2", "O1")
 #: Minimum harvested full-meaning records by source, declared before the run.
 HARVEST_MINIMUMS = {
     "prose": 45,
-    "yaml": 403,
+    "yaml": 444,
     "physics": 726,
     "chemistry": 118,
     "molecules": 51,

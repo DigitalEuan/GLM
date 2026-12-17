@@ -72,6 +72,8 @@ _SOURCES: Tuple[str, ...] = (
     "reasoning/yaml_grammar_tasks.py",
     "reasoning/yaml_aliases.py",
     "reasoning/yaml_alias_tasks.py",
+    "reasoning/yaml_nodes.py",
+    "reasoning/yaml_node_tasks.py",
     "reasoning/prose_shapes.py",
     "reasoning/prose_shape_tasks.py",
     "reasoning/language_sources.py",

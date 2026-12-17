@@ -56,6 +56,8 @@ file_refs:
   - reasoning/yaml_aliases.py
   - reasoning/yaml_grammar.py
   - reasoning/yaml_grammar_tasks.py
+  - reasoning/yaml_node_tasks.py
+  - reasoning/yaml_nodes.py
   - runtime/router.py
   - runtime/toolbox.py
   - substrate/leech_construct.py
@@ -234,6 +236,7 @@ file_refs:
   - test_session.py
   - test_vision_grid.py
   - test_yaml_aliases.py
+  - test_yaml_nodes.py
   wheel: []
 follow_ups: []
 hand_fields: []
@@ -458,6 +461,7 @@ related:
 - WOBBLE_LANDSCAPE_STUDY
 - YAML_ALIASES_STUDY
 - YAML_GRAMMAR_STUDY
+- YAML_NODES_STUDY
 - ZERO_STORAGE_STUDY
 - ZERO_STORAGE_V5_STUDY
 reversibility:
@@ -514,6 +518,8 @@ sections:
   heading: 20. Escalation and Ladders
 - anchor: 21-addressing-the-geometry-as-an-index
   heading: '21. Addressing: The Geometry as an Index'
+- anchor: 2071-yaml-non-scalar-nodes-below-the-root-phase-318
+  heading: 20.71 YAML non-scalar nodes below the root (Phase 318)
 - anchor: 2070-the-structured-work-register-and-current-task-card-phase-317
   heading: 20.70 The structured work register and current task card (Phase 317)
 - anchor: 2069-yaml-anchors-and-aliases-over-a-declared-slice-phase-316

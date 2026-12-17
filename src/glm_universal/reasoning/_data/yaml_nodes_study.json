@@ -1,0 +1,366 @@
+{
+ "float_sites": {},
+ "groups": {
+  "dialogue": [
+   {
+    "answered": true,
+    "failure": "",
+    "id": "N1",
+    "missing": [],
+    "passed": true,
+    "question": "what is controls?",
+    "text": "controls: yaml record (yaml:non-scalar): sequence with 0 items; yaml path: controls; yaml type: sequence; yaml size: 0; yaml empty: yes; harvested: yaml:source_material/ToDo/leechlean/2_LEECHLEAN_STUDY/LEECHLEAN_STUDY.yaml#controls"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "N2",
+    "missing": [],
+    "passed": true,
+    "question": "what is file_refs?",
+    "text": "file refs: yaml record (yaml:non-scalar): mapping with 8 entries; yaml path: file_refs; yaml type: mapping; yaml size: 8; yaml empty: no; harvested: yaml:source_material/ToDo/leechlean/2_LEECHLEAN_STUDY/LEECHLEAN_STUDY.yaml#file_refs"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "N3",
+    "missing": [],
+    "passed": true,
+    "question": "what is file_refs.wheel?",
+    "text": "file refs.wheel: yaml record (yaml:non-scalar): sequence with 0 items; yaml path: file_refs.wheel; yaml type: sequence; yaml size: 0; yaml empty: yes; harvested: yaml:source_material/ToDo/leechlean/2_LEECHLEAN_STUDY/LEECHLEAN_STUDY.yaml#file_refs.wheel"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "N4",
+    "missing": [],
+    "passed": true,
+    "question": "what is directives?",
+    "text": "directives: yaml record (yaml:non-scalar): sequence with 1 item; yaml path: directives; yaml type: sequence; yaml size: 1; yaml empty: no; harvested: yaml:source_material/ToDo/leechlean/2_LEECHLEAN_STUDY/LEECHLEAN_STUDY.yaml#directives"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "N5",
+    "missing": [],
+    "passed": true,
+    "question": "what is layer?",
+    "text": "layer: yaml record (yaml:non-scalar): mapping with 4 entries; yaml path: layer; yaml type: mapping; yaml size: 4; yaml empty: no; harvested: yaml:source_material/ToDo/leechlean/2_LEECHLEAN_STUDY/LEECHLEAN_STUDY.yaml#layer"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "N6",
+    "missing": [],
+    "passed": true,
+    "question": "what is marks.declared?",
+    "text": "marks.declared: yaml record (yaml:non-scalar): sequence with 4 items; yaml path: marks.declared; yaml type: sequence; yaml size: 4; yaml empty: no; harvested: yaml:source_material/ToDo/leechlean/2_LEECHLEAN_STUDY/LEECHLEAN_STUDY.yaml#marks.declared"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "N7",
+    "missing": [],
+    "passed": true,
+    "question": "what is sections?",
+    "text": "sections: yaml record (yaml:non-scalar): sequence with 10 items; yaml path: sections; yaml type: sequence; yaml size: 10; yaml empty: no; harvested: yaml:source_material/ToDo/leechlean/2_LEECHLEAN_STUDY/LEECHLEAN_STUDY.yaml#sections"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "N8",
+    "missing": [],
+    "passed": true,
+    "question": "define sections[0]",
+    "text": "sections[0]: yaml record (yaml:non-scalar): mapping with 2 entries; yaml path: sections[0]; yaml type: mapping; yaml size: 2; yaml empty: no; harvested: yaml:source_material/ToDo/leechlean/2_LEECHLEAN_STUDY/LEECHLEAN_STUDY.yaml#sections[0]"
+   }
+  ],
+  "old": [
+   {
+    "answered": true,
+    "failure": "",
+    "id": "O1",
+    "missing": [],
+    "passed": true,
+    "question": "what is acceleration?",
+    "text": "acceleration: rate of change of velocity: quantity; symbol a; unit m/s^2; dimension L T^-2; domain kinematics; concept (noun); dimension L T^-2; relations: derivative_of velocity, related_to force, caused_by force, measured_in meter_per_second_squared; harvested: registers.physics:acceleration, registers.lexicon:acceleration"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "O2",
+    "missing": [],
+    "passed": true,
+    "question": "what is a packing?",
+    "text": "packing: prose definition (copula:is): A packing is a finite set of unit squares, each given by a centre `(x_i, y_i)` and a spinor `u_i = (c_i, s_i) = (cos θ_i, sin θ_i)`; harvested: prose:source_material/ToDo/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p6.s0"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "O3",
+    "missing": [],
+    "passed": true,
+    "question": "what is a contact?",
+    "text": "contact: prose definition (table:object-definition): a pair whose best-axis slack is exactly 0; why it matters: the only way the gate's side is held; no contact, no obstruction; harvested: prose:source_material/ToDo/squares_in_squares/70-RELATIONAL.md#l19"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "O4",
+    "missing": [],
+    "passed": true,
+    "question": "what is the square table study?",
+    "text": "square table study: yaml record (yaml:verdict): title: The square table read exactly — the authoritative score, its bound, and a stale metadata record; question: The intake item `squares_in_squares` offers 1,000 packings of `n` unit squares with a side `L` each, scored as the sum of `L/sqrt(n) - 1`. Its own instruments score that sum in binary64, so the published number is rounded and no row's order against the grid is a fact. What does the table give the machine when it is read exactly, and can the machine be asked?; verdict: It gives an exact read and the authoritative score as a rational interval with its bound: 1,000 rows and 500,500 squares, 445 rows verified exactly (0 overlaps, 0 outside the box, 65,832,167 pairs decided), the other 555 refused by name because they carry a rotated square, 555 rows beating the grid decided in integers, and the exact score of `submission.csv`, `22.2084843954324771046923660249729295109987` within `1.767e-37`. All five of the five declared marks hold: S3 checks the exact rational interval of the supplied rows, and the stale metadata record `score_true = 22.217428576459...` is noted separately. The owner's decision of 16 December 2026 settles the reading: `submission.csv`'s exact score is authoritative, and the stale record had not been updated when the table was regenerated.; deciding figure: 1,000 rows, 500,500 submission rows in 1,000 puzzles, 445 rows verified, 555 refused as rotated, 0 overlaps, 65,832,167 pairs decided, 555 rows beating the grid, the authoritative score `22.2084843954324771046923660249729295109987` within `1.767e-37`, 5 of 5 marks, 21 tests, and 23.8 seconds for the whole report.; harvested: yaml:studies/SQUARE_TABLE_STUDY.yaml#verdict"
+   }
+  ],
+  "refusal": [
+   {
+    "answered": false,
+    "failure": "",
+    "id": "NR1",
+    "missing": [],
+    "passed": true,
+    "question": "what is the unit of the zarl node?",
+    "text": "refused: no harvested definition: no harvested definition for 'zarl node'"
+   },
+   {
+    "answered": false,
+    "failure": "",
+    "id": "NR2",
+    "missing": [],
+    "passed": true,
+    "question": "what is the unit of the flarg container?",
+    "text": "refused: no harvested definition: no harvested definition for 'flarg container'"
+   }
+  ]
+ },
+ "held": 6,
+ "language": {
+  "counts": {
+   "prose": 45,
+   "yaml": 444
+  },
+  "fresh_records": 40,
+  "minima": {
+   "prose": 45,
+   "yaml": 444
+  },
+  "study_minimum": 265,
+  "verification": {
+   "checked": 1703,
+   "counts": {
+    "chemistry": 118,
+    "derivation": 11,
+    "fact": 4,
+    "form": 22,
+    "harmonics": 28,
+    "law": 2,
+    "lexicon": 149,
+    "mathematics": 22,
+    "measure": 64,
+    "molecules": 51,
+    "physics": 726,
+    "prose": 45,
+    "units": 17,
+    "yaml": 444
+   },
+   "derivations_rechecked": 11,
+   "failed": [],
+   "fresh_total": 1703,
+   "ok": true,
+   "records_total": 1703
+  },
+  "yaml": {
+   "non_scalar": 40,
+   "scalar_paths": 61,
+   "slice_aliases": 2,
+   "slice_scalars": 75,
+   "studies": 265,
+   "witness": 1,
+   "yaml": 444
+  }
+ },
+ "marks": {
+  "N1": true,
+  "N2": true,
+  "N3": true,
+  "N4": true,
+  "N5": true,
+  "N6": true
+ },
+ "marks_declared": [
+  "N1",
+  "N2",
+  "N3",
+  "N4",
+  "N5",
+  "N6"
+ ],
+ "marks_met": [
+  "N1",
+  "N2",
+  "N3",
+  "N4",
+  "N5",
+  "N6"
+ ],
+ "marks_missed": [],
+ "module_digest": "d6080ceb83cbaaecbfcdd101f2dc6050872117b2b0297970732ea9b0e75d865d",
+ "of": 6,
+ "phase": 318,
+ "prior_studies": {
+  "phase_302": {
+   "expected_held": 8,
+   "held": 8,
+   "marks_missed": [],
+   "of": 8,
+   "stored_current": true
+  },
+  "phase_303": {
+   "expected_held": 6,
+   "held": 6,
+   "marks_missed": [],
+   "of": 6,
+   "stored_current": true
+  },
+  "phase_304": {
+   "expected_held": 6,
+   "held": 6,
+   "marks_missed": [],
+   "of": 6,
+   "stored_current": true
+  },
+  "phase_305": {
+   "expected_held": 6,
+   "held": 6,
+   "marks_missed": [],
+   "of": 6,
+   "stored_current": true
+  },
+  "phase_306": {
+   "expected_held": 6,
+   "held": 6,
+   "marks_missed": [],
+   "of": 6,
+   "stored_current": true
+  },
+  "phase_307": {
+   "expected_held": 6,
+   "held": 6,
+   "marks_missed": [],
+   "of": 6,
+   "stored_current": true
+  },
+  "phase_308": {
+   "expected_held": 6,
+   "held": 6,
+   "marks_missed": [],
+   "of": 6,
+   "stored_current": true
+  },
+  "phase_309": {
+   "expected_held": 6,
+   "held": 6,
+   "marks_missed": [],
+   "of": 6,
+   "stored_current": true
+  },
+  "phase_310": {
+   "expected_held": 6,
+   "held": 6,
+   "marks_missed": [],
+   "of": 6,
+   "stored_current": true
+  },
+  "phase_316": {
+   "expected_held": 6,
+   "held": 6,
+   "marks_missed": [],
+   "of": 6,
+   "stored_current": true
+  }
+ },
+ "shapes": {
+  "by_pattern": {
+   "yaml:non-scalar": 40
+  },
+  "records": 40,
+  "sources": {
+   "yaml_nodes": "dfbd834d56e23d63a761fd70381a4e9fa351cc053ef003a43cebb8143eb1e815"
+  },
+  "terms": [
+   "controls",
+   "directives",
+   "evidence",
+   "file refs",
+   "file refs.code",
+   "file refs.lean",
+   "file refs.lean held",
+   "file refs.lean missing",
+   "file refs.missing",
+   "file refs.test",
+   "file refs.wheel",
+   "follow ups",
+   "hand fields",
+   "junctions",
+   "layer",
+   "layer.non edges",
+   "layer.resolutions tried",
+   "marks",
+   "marks.amended",
+   "marks.declared",
+   "marks.met",
+   "marks.missed",
+   "perturbations",
+   "predecessors",
+   "related",
+   "reversibility",
+   "sections",
+   "sections[0]",
+   "sections[1]",
+   "sections[2]",
+   "sections[3]",
+   "sections[4]",
+   "sections[5]",
+   "sections[6]",
+   "sections[7]",
+   "sections[8]",
+   "sections[9]",
+   "successors",
+   "supersedes",
+   "wobble deps"
+  ]
+ },
+ "structured": {
+  "counts": {
+   "chemistry": 118,
+   "derivations": 11,
+   "facts": 4,
+   "forms": 22,
+   "harmonics": 28,
+   "laws": 2,
+   "lexicon": 149,
+   "mathematics": 22,
+   "measure_words": 64,
+   "molecules": 51,
+   "physics": 726,
+   "units": 17
+  },
+  "expected": {
+   "chemistry": 118,
+   "derivations": 11,
+   "facts": 4,
+   "forms": 22,
+   "harmonics": 28,
+   "laws": 2,
+   "lexicon": 149,
+   "mathematics": 22,
+   "measure_words": 64,
+   "molecules": 51,
+   "physics": 726,
+   "units": 17
+  },
+  "intact": true,
+  "records_total": 1214
+ }
+}

@@ -1,5 +1,19 @@
 # Whiteboard — the round in progress
 
+## No round in flight — YAML non-scalar nodes read as records (17 December 2026, Phase 318)
+
+**The line.** Take `Q-001` from the task card: YAML tags or non-scalar nodes. The supplied YAML documents inspected carry empty collections but no explicit tags, so this round takes non-scalar nodes and leaves tags open.
+
+**Declared before code.** `YAML_NODES_STUDY.md` §1 and `reasoning/yaml_node_tasks.py` declare marks N1–N6, the 40 non-scalar nodes below the root of `source_material/ToDo/leechlean/2_LEECHLEAN_STUDY/LEECHLEAN_STUDY.yaml` (14 mappings and 26 sequences, 18 empty sequences), 8 questions, 2 refusals, 4 old controls and the counts 1,703 total / 444 YAML / 265 study manifests.
+
+**What was built.** `reasoning/yaml_nodes.py` reads the document with `yaml.compose` and `yaml.BaseLoader`; each mapping and sequence below the root becomes one `yaml:non-scalar` record with path, type, size and emptiness facets, gloss `mapping with N entries` or `sequence with N items`, and address `<source>#<path>`. `reasoning/definition_harvest.py` adds them to the language harvest, and the earlier language modules cover the new files in their digests.
+
+**Seen.** All 6 of 6 marks hold: 40 non-scalar records match the declared terms and shape (14 mappings, 26 sequences, 18 empty); the harvest holds 1,703 records (1,214 structured, 45 prose and 444 YAML); 1,703 of 1,703 pass the live source check and a changed field fails; 8 of 8 questions answer with provenance; both unknown terms refuse; 4 old answers stay kept; no float site is on the path; and the 302–310 and 316 marks hold with stored measurements re-taken. `test_yaml_nodes.py` has 25 tests and passes.
+
+**Not run.** No held check ran and no Lean verification is claimed.
+
+**Next.** `Q-001` is answered; YAML tags remain open as `Q-004`, and the owner waits are `Q-002` and `Q-003`.
+
 ## No round in flight — structured shared register and task card (17 December 2026, Phase 317)
 
 **The line.** Make `WORK.yaml` a structured shared register for the active task, decisions and open questions, and let `tools brief` show the current task card.

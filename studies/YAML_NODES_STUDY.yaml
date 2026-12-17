@@ -1,0 +1,101 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 17 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: 6 of 6 marks met; 1,703 total records (1,214 structured, 45 prose and 444 YAML), 0 failed
+  live source checks, 40 non-scalar nodes from one supplied YAML document (14 mappings and 26 sequences,
+  18 empty), 8 of 8 questions answered with provenance, 2 of 2 unknown-term refusals kept, 4 of 4 old
+  answers kept, no float site on the path, and the Phase 302 (8 of 8), 303 (6 of 6), 304 (6 of 6), 305
+  (6 of 6), 306 (6 of 6), 307 (6 of 6), 308 (6 of 6), 309 (6 of 6), 310 (6 of 6) and 316 (6 of 6) marks
+  still hold.
+directives:
+- D7
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - reasoning/definition_harvest.py
+  - reasoning/yaml_node_tasks.py
+  - reasoning/yaml_nodes.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: YAML_NODES_STUDY.md
+  test:
+  - test_yaml_nodes.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: YAML_NODES_STUDY
+junctions: []
+last_altered: 17 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - N1
+  - N2
+  - N3
+  - N4
+  - N5
+  - N6
+  met:
+  - N1
+  - N2
+  - N3
+  - N4
+  - N5
+  - N6
+  missed: []
+perturbations: []
+phase: 318
+predecessors: []
+question: Can the definition harvest read every non-scalar node below the root of the supplied `LEECHLEAN_STUDY.yaml`
+  — each mapping and each sequence, including the empty collections that produce no scalar leaf — as one
+  record with its node kind and child count, while keeping the earlier 1,662 records and the marks already
+  held intact?
+recomputed_by: '`glm_universal.reasoning.yaml_nodes.yaml_nodes_report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 0-what-this-document-is
+  heading: 0. What this document is
+- anchor: 1-what-is-pre-registered-before-code
+  heading: 1. What is pre-registered, before code
+- anchor: 2-the-marks
+  heading: 2. The marks
+- anchor: 3-the-grammar-and-the-reader
+  heading: 3. The grammar and the reader
+- anchor: 4-what-came-out
+  heading: 4. What came out
+- anchor: 5-what-is-not-claimed
+  heading: 5. What is not claimed
+- anchor: 6-re-running-it
+  heading: 6. Re-running it
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: YAML non-scalar nodes — mappings and sequences read as records
+verdict: 'Yes on the declared benchmark. The harvest now holds 1,703 records: the 1,214 structured records
+  unchanged, 45 prose records unchanged, and 444 YAML records (265 study manifests including this study''s
+  own, the supplied packing witness, the 61 scalar-path records of Phase 308, the 77 anchors-and-aliases
+  slice records of Phase 316, and 40 new non-scalar node records from `LEECHLEAN_STUDY.yaml`: 14 mappings
+  and 26 sequences, of which 18 are empty sequences). The eight declared questions answer with provenance;
+  the two unknown terms refuse with the named gap; the four old answers and the marks of Phases 302 to
+  310 and 316 still hold.'
+wobble_deps: []

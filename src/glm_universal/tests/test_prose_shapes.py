@@ -7,6 +7,11 @@ absence of a float on the path, and the stored measurement.
 
 *Created 16 December 2026 (Phase 305).*
 
+*Last altered 17 December 2026 (Phase 318: 40 non-scalar YAML node records and
+this round's study manifest join the harvest, so the live total is 1,703,
+prose 45, structured 1,214 and YAML 444; the Phase 305 baseline accepts the
+later records).*
+
 *Last altered 16 December 2026 (Phase 312: the ARC_AGI_STUDY manifest joins
 the harvest, so the live total is 1,584, prose 45, structured 1,214 and YAML
 325; the Phase 305 baseline accepts the later records).*
@@ -146,10 +151,10 @@ class TestTheShapeHarvest:
         checked = DH.verify_harvest(harvested)
         assert checked["ok"] is True
         assert checked["failed"] == []
-        assert checked["checked"] == checked["fresh_total"] == 1662
+        assert checked["checked"] == checked["fresh_total"] == 1703
         assert checked["checked"] >= T.TOTAL_RECORDS
         assert checked["counts"].get("prose", 0) == 45
-        assert checked["counts"].get("yaml", 0) == 403
+        assert checked["counts"].get("yaml", 0) == 444
         assert checked["derivations_rechecked"] == 11
         fresh = PS.extract_records()
         assert len(fresh) == T.MINIMUM_NEW_RECORDS
@@ -296,8 +301,8 @@ class TestTheMeasurement:
             T.TERM_TABLE_PATTERN: 8,
             T.BULLET_PATTERN: 3,
         }
-        assert stored["language"]["counts"] == {"prose": 45, "yaml": 403}
-        assert stored["language"]["yaml"]["studies"] == 264
+        assert stored["language"]["counts"] == {"prose": 45, "yaml": 444}
+        assert stored["language"]["yaml"]["studies"] == 265
         assert stored["structured"]["records_total"] == 1214
         assert stored["prior_studies"]["phase_302"]["held"] == 8
         assert stored["prior_studies"]["phase_303"]["held"] == 6
