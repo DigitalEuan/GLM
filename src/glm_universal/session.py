@@ -2,6 +2,10 @@
 
 *Created 4 December 2026 (the agent-development round).*
 
+*Last altered 17 December 2026 (Phase 317: ``WORK.yaml`` carries ``active_task``,
+``decisions`` and ``open_questions``; :func:`task_card` builds the current
+task card and :func:`brief` and :func:`render` show it).*
+
 *Last altered 12 December 2026 (the owner's hold on the standing checks: while
 it is held the brief's next action is the hold itself, no gate command is
 printed with a line to take, and a stale measurement is reported as held rather
@@ -33,7 +37,9 @@ remembering the repository.
 
 **``WORK.yaml``** (schema ``glm-work/v1``) is the join: one row per open
 §2.1 line, naming the studies that state it and what is next.  The register is
-the only hand-written part; everything else here is read from the tree.
+the only hand-written part; everything else here is read from the tree.  It
+also holds the active task card, the decisions and the open questions, so a
+session reads them in the same file as the task rows.
 
 What it reads, and nothing else
 -------------------------------
@@ -110,6 +116,8 @@ __all__ = [
     "load_register",
     "validate_register",
     "register_rows",
+    "task_card",
+    "QUESTION_STATUSES",
     "status_todo",
     "study_state",
     "tree_state",
@@ -140,6 +148,9 @@ STAGE_WORDS: Mapping[str, str] = {
     "measured": "done, awaiting the close",
     "done": "done",
 }
+
+#: What an entry of ``WORK.yaml`` ``open_questions`` may say about its state.
+QUESTION_STATUSES: Tuple[str, ...] = ("open", "answered", "closed")
 
 #: The ``STATUS.md`` subsections the register is checked against.
 _ITEM_SECTIONS: Tuple[str, ...] = ("2.1", "2.2", "2.3")
@@ -251,7 +262,140 @@ def validate_register(register: Mapping[str, Any]) -> List[str]:
     for row_id, count in sorted(ids.items()):
         if count > 1:
             problems.append(f"register id {row_id!r} is used {count} times")
+    row_ids = {row["id"] for row in _all_rows(register) if row["id"]}
+    active = register.get("active_task")
+    if active is not None:
+        if not isinstance(active, Mapping):
+            problems.append("field active_task must be a mapping")
+        else:
+            active_row = str(active.get("row") or "").strip()
+            if not active_row:
+                problems.append("active_task has no row")
+            elif active_row not in row_ids:
+                problems.append(
+                    f"active_task row {active_row!r} is not a register row")
+            if not str(active.get("phase") or "").strip():
+                problems.append("active_task has no phase")
+            for key in ("focus", "next_action"):
+                if not str(active.get(key) or "").strip():
+                    problems.append(f"active_task has no {key}")
+            for key in ("files", "checks"):
+                value = active.get(key)
+                if value is not None and (
+                        not isinstance(value, list)
+                        or any(not isinstance(item, str)
+                               or not item.strip() for item in value)):
+                    problems.append(
+                        f"active_task {key} must be a list of names or commands")
+    for section, kind in (("decisions", "decision"),
+                          ("open_questions", "question")):
+        entries = register.get(section)
+        if entries is None:
+            continue
+        if not isinstance(entries, list):
+            problems.append(f"field {section} must be a list")
+            continue
+        seen_entries: Dict[str, int] = {}
+        for index, entry in enumerate(entries):
+            if not isinstance(entry, Mapping):
+                problems.append(f"{section}[{index}] must be a mapping")
+                continue
+            entry_id = str(entry.get("id") or "").strip()
+            if not entry_id:
+                problems.append(f"{section}[{index}] has no id")
+            else:
+                seen_entries[entry_id] = seen_entries.get(entry_id, 0) + 1
+            if not str(entry.get(kind) or "").strip():
+                problems.append(f"{section}[{index}] has no {kind}")
+            if not str(entry.get("date") or "").strip():
+                problems.append(f"{section}[{index}] has no date")
+            row_id = str(entry.get("row") or "").strip()
+            if row_id and row_id not in row_ids:
+                problems.append(
+                    f"{section}[{index}] row {row_id!r} is not a register row")
+            if section == "open_questions":
+                status = str(entry.get("status") or "").strip()
+                if not status:
+                    problems.append(f"{section}[{index}] has no status")
+                elif status not in QUESTION_STATUSES:
+                    problems.append(
+                        f"{section}[{index}] status {status!r} is not one of "
+                        f"{', '.join(QUESTION_STATUSES)}")
+                if not str(entry.get("needs") or "").strip():
+                    problems.append(f"{section}[{index}] has no needs")
+        for entry_id, count in sorted(seen_entries.items()):
+            if count > 1:
+                problems.append(
+                    f"{section} id {entry_id!r} is used {count} times")
     return problems
+
+
+def _task_entries(entries: Any, kind: str) -> List[Dict[str, Any]]:
+    """Normalise the decisions or open questions of ``WORK.yaml``."""
+    out: List[Dict[str, Any]] = []
+    for entry in entries or []:
+        if not isinstance(entry, Mapping):
+            continue
+        if kind == "decisions":
+            out.append({
+                "id": str(entry.get("id") or ""),
+                "date": str(entry.get("date") or ""),
+                "row": str(entry.get("row") or ""),
+                "decision": str(entry.get("decision") or ""),
+                "why": str(entry.get("why") or ""),
+            })
+        else:
+            out.append({
+                "id": str(entry.get("id") or ""),
+                "date": str(entry.get("date") or ""),
+                "row": str(entry.get("row") or ""),
+                "question": str(entry.get("question") or ""),
+                "needs": str(entry.get("needs") or ""),
+                "status": str(entry.get("status") or "open"),
+            })
+    return out
+
+
+def task_card(register: Mapping[str, Any],
+              rows: Sequence[Mapping[str, Any]],
+              waiting: Sequence[Mapping[str, Any]] = ()) -> Dict[str, Any]:
+    """The current task card: active row, focus, next step, decisions and questions."""
+    if not isinstance(register, Mapping):
+        return {}
+    active = register.get("active_task")
+    active = active if isinstance(active, Mapping) else {}
+    every = list(rows) + list(waiting)
+    by_id = {row["id"]: row for row in every if row.get("id")}
+    row = by_id.get(str(active.get("row") or "").strip())
+    if row is None:
+        row = next((item for item in rows if item.get("stage") == "ready"), None)
+    if row is None and not active:
+        return {}
+    decisions = _task_entries(register.get("decisions"), "decisions")
+    questions = [entry for entry in _task_entries(
+        register.get("open_questions"), "open_questions")
+        if entry["status"] == "open"]
+    files = active.get("files") or []
+    checks = active.get("checks") or []
+    return {
+        "row": row["id"] if row else "",
+        "title": row["title"] if row else "",
+        "stage": row["stage"] if row else "",
+        "marker": row["marker"] if row else "",
+        "section": row["section"] if row else "",
+        "studies": list(row["studies"]) if row else [],
+        "read": row["read"] if row else "",
+        "phase": active.get("phase", ""),
+        "focus": str(active.get("focus") or ""),
+        "next_action": str(active.get("next_action")
+                           or (row["next"] if row else "")),
+        "files": [str(item) for item in files]
+        if isinstance(files, list) else [],
+        "checks": [str(item) for item in checks]
+        if isinstance(checks, list) else [],
+        "decisions": decisions,
+        "open_questions": questions,
+    }
 
 
 def _norm_title(text: Any) -> str:
@@ -1065,12 +1209,14 @@ def brief(*, index: Optional[si.StudyIndex] = None,
                          register=loaded, declarations=declarations,
                          intake=intake, intake_seen=intake_now, limit=6)
                  if about else {})
+    card = task_card(loaded, rows, waiting) if loaded is not None else {}
     return {
         "schema": WORK_SCHEMA,
         "date": date.today().isoformat(),
         "status_document": doc.get("document", ""),
         "environment": environment,
         "tree": tree_state_now,
+        "task_card": card,
         "work": {
             "rows": rows,
             "waiting": waiting,
@@ -1184,6 +1330,48 @@ def render(data: Mapping[str, Any]) -> str:
                        f"schema {signoff['superseded_schema']} and signs "
                        f"nothing under schema {signoff.get('schema')}: the "
                        f"tree arrived unclosed (signoff --close re-takes it)")
+
+    card = data.get("task_card") or {}
+    if card.get("row") or card.get("focus"):
+        out.append("")
+        out.append("CURRENT TASK CARD  WORK.yaml (active task, decisions, "
+                   "open questions)")
+        if card.get("row"):
+            marker = (f"§{card['section']} item {card['marker']}"
+                      if card.get("marker") else f"§{card.get('section', '')}")
+            out.append(f"  active: {card['row']} [{card['stage']}] "
+                       f"{_clip(card.get('title', ''), 80)}")
+            out.append(f"    {marker}; studies: "
+                       f"{', '.join(card.get('studies') or []) or '(none)'}")
+        if str(card.get("phase") or "").strip():
+            out.append(f"    phase: {card['phase']}")
+        if card.get("focus"):
+            out.append(f"    focus: {_clip(card['focus'], 180)}")
+        if card.get("next_action"):
+            out.append(f"    next: {_clip(card['next_action'], 180)}")
+        if card.get("files"):
+            shown = card["files"][:6]
+            more = " …" if len(card["files"]) > len(shown) else ""
+            out.append(f"    files: {', '.join(shown)}{more}")
+        for check in (card.get("checks") or [])[:4]:
+            out.append(f"    check: {check}")
+        decisions = card.get("decisions") or []
+        if decisions:
+            out.append(f"  decisions ({len(decisions)})")
+            for entry in decisions[:4]:
+                out.append(f"    - [{entry['id']}] {entry['date']}: "
+                           f"{_clip(entry['decision'], 140)}")
+            if len(decisions) > 4:
+                out.append(f"    ... and {len(decisions) - 4} more")
+        questions = card.get("open_questions") or []
+        if questions:
+            out.append(f"  open questions ({len(questions)})")
+            for entry in questions[:4]:
+                out.append(f"    - [{entry['id']}] "
+                           f"{_clip(entry['question'], 140)}"
+                           f" (needs {entry['needs']}; {entry['status']})")
+            if len(questions) > 4:
+                out.append(f"    ... and {len(questions) - 4} more")
 
     work = data["work"]
     rows = work["rows"]

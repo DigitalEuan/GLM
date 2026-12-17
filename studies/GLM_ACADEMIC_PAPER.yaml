@@ -231,6 +231,7 @@ file_refs:
   - test_inherited_graph.py
   - test_lean_address.py
   - test_pirg_decide.py
+  - test_session.py
   - test_vision_grid.py
   - test_yaml_aliases.py
   wheel: []
@@ -513,6 +514,8 @@ sections:
   heading: 20. Escalation and Ladders
 - anchor: 21-addressing-the-geometry-as-an-index
   heading: '21. Addressing: The Geometry as an Index'
+- anchor: 2070-the-structured-work-register-and-current-task-card-phase-317
+  heading: 20.70 The structured work register and current task card (Phase 317)
 - anchor: 2069-yaml-anchors-and-aliases-over-a-declared-slice-phase-316
   heading: 20.69 YAML anchors and aliases over a declared slice (Phase 316)
 - anchor: 2068-the-capped-rational-comparison-from-pirglattice-phase-315

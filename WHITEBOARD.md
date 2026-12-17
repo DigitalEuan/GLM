@@ -1,5 +1,19 @@
 # Whiteboard — the round in progress
 
+## No round in flight — structured shared register and task card (17 December 2026, Phase 317)
+
+**The line.** Make `WORK.yaml` a structured shared register for the active task, decisions and open questions, and let `tools brief` show the current task card.
+
+**Declared before code.** Marks B1–B6 in the prepared whiteboard note: `WORK.yaml` carries `active_task`, `decisions` and `open_questions`; the register check rejects a bad row or entry; `brief --json` returns a `task_card`; `tools brief` prints `CURRENT TASK CARD`; the repository's own register holds; and `test_session.py` covers it.
+
+**What was built.** `session.py` adds `task_card()` and validates the three new optional sections in `validate_register()`. `WORK.yaml` now names the active row `machine-reading`, its phase, focus, next action, files and checks, three decisions `D-001` to `D-003`, and three open questions `Q-001` to `Q-003`. `render()` puts the card near the top of the brief, with the active line, focus, next step, files, checks, decisions and open questions; an older register without the new fields still gets a card from its first ready row.
+
+**Seen.** `test_session.py`: 49 passed. `tools brief --check`: 16 rows, 5 waiting on the owner, 264 study manifests. `tools brief --no-intake` prints the `CURRENT TASK CARD` with all three decisions and three open questions. All six marks B1–B6 hold.
+
+**Not run.** No held check ran and no Lean verification is claimed. This is a maintenance round and moves none of derive, address or refuse.
+
+**Next.** The next `machine-reading` gap named by `Q-001` is YAML tags or non-scalar nodes; the owner waits are in `Q-002` and `Q-003`.
+
 ## No round in flight — YAML anchors and aliases over a declared slice (17 December 2026, Phase 316)
 
 **The line.** The first ready `WORK.yaml` row is `machine-reading`. Its open line names YAML tags, anchors, aliases and non-scalar nodes, and says the general grammar reads one declared source.

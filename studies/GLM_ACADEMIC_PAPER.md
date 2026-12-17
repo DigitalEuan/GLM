@@ -24,6 +24,8 @@ https://github.com/DigitalEuan/GLM
 
 *Last altered 14 November 2026 (Phase 188: §20.61, the iteration lane — the machine's 8 CPUs, the evaluation's own default worker count, the cheap lane and the close order; the studies table gains its row.)*
 
+*Last altered 17 December 2026 (Phase 317: §20.70 records the structured work register, the active task card, decisions and open questions, and the `CURRENT TASK CARD` printed by `tools brief`).*
+
 *Last altered 17 December 2026 (Phase 316: §20.69 records YAML anchors and aliases over a declared two-record slice of `INTAKE_snapshot.yaml`, marks A1–A6 in `YAML_ALIASES_STUDY.md` §1, and the paper table lists the study).*
 
 *Last altered 17 December 2026 (Phase 315: §20.68 records the capped rational comparison from `pirg_lattice` as `tool compare capped`, marks C1–C6 in `EXACT_COMPARE_STUDY.md` §11, and the paper table updates the study's test count).*
@@ -4112,6 +4114,10 @@ Phase 311 carried the `Process-Based Exact Arithmetic` follow-up named in `EXACT
 ### 20.65 The supplied ARC_AGI item: exact ARC_50 relation graph and the 04 folder (Phase 312)
 
 Phase 312 read `ARC_AGI` folder by folder in `ARC_AGI_STUDY.md`, declaring marks G1–G6 before code. `reasoning/arc_relation_graph.py` reads `ARC_50/data/crg_state.json` with `parse_float=Fraction`: 161 unique nodes, 140 edges, total edge weight 2,022 reconciled across seven transform types, 92 colour pairs, 10 global colour mappings with 7 distinct values, and 68 position deltas plus 48 size ratios as exact values; `tool arc graph` exposes it with the English route `read the arc relation graph`. The 50 `ARC_50` task files are byte-identical to the existing `arc_agi_17/data/training` set; the existing solver answers 2 right, 0 wrong and 48 refused. The `04` encoding folder is read and set aside: its stored counts are 118 elements, 82 molecules and 36 bonds, while its symlink `scripts/ubp_unified_v5.py` points to an absent `GMHGL` file, its KB path is external, its README names a missing `mog_cube_1/`, and `encoding_spec.py` uses `float(`. All 6 of 6 marks hold; `test_arc_agi.py` holds 6 tests. The language harvest now holds 1,584 records (1,214 structured, 45 prose, 325 YAML including this round's manifest, 263 study manifests). No held check ran and no Lean verification is claimed.
+
+## 20.70 The structured work register and current task card (Phase 317)
+
+Phase 317 makes `WORK.yaml` a structured shared register for the active task, decisions and open questions. It adds the optional top-level sections `active_task`, `decisions` and `open_questions`; `session.task_card()` resolves the active row and its fields, and `session.validate_register()` checks that the active row exists, that focus and next action are present, that decision and question ids are unique, and that each entry has its required text, date and state. `tools brief` prints a `CURRENT TASK CARD` near the top with the active row, phase, focus, next action, files, checks, decisions and open questions; `brief --json` carries the same `task_card` object. An older register without the new fields still gets a card from its first ready row. The repository's own `WORK.yaml` names the active row `machine-reading`, decisions `D-001` to `D-003` and open questions `Q-001` to `Q-003`. This is a maintenance round and moves none of derive, address or refuse; `test_session.py` has 49 tests, and no held check ran and no Lean verification is claimed.
 
 ## 20.69 YAML anchors and aliases over a declared slice (Phase 316)
 

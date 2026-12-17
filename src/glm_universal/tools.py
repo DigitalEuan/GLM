@@ -15,6 +15,10 @@ here, one module above the core, next to :mod:`glm_universal.figures`.
     PYTHONPATH=src python3 -m glm_universal.tools directives
     PYTHONPATH=src python3 -m glm_universal.tools signoff
 
+*Last altered 17 December 2026 (Phase 317: ``brief`` prints the current task
+card from the structured ``active_task``, ``decisions`` and ``open_questions``
+fields of ``WORK.yaml``).*
+
 *Last altered 15 December 2026 (Phase 291: ``brief``'s AIM reach line reads
 the declared probe size from :data:`reasoning.blockers.PROBE` instead of a
 typed ``of 20``, so it prints ``of 27`` now and follows any later widening).*

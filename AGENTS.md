@@ -83,7 +83,7 @@ under it. Lean is a different matter — see §5.
 
 | it reads | through |
 |---|---|
-| `WORK.yaml` | the work register, one row per open `STATUS.md` §2.1 line |
+| `WORK.yaml` | the work register: one row per open `STATUS.md` §2.1 line, plus the active task card, decisions and open questions |
 | `studies/*.yaml` | `corpus.study_index` — the same loader the GLM's `study` query kind reads |
 | `STATUS.md` §2 | `session.status_todo`, by rule: numbers, bold titles, line numbers |
 | `.glm_corpus_gate_lock.json`, `.glm_corpus_gate.json`, `.glm_signoff.json` | the owner's hold, the stored gate record and the sign-off ledger, as they are stored |
@@ -92,7 +92,10 @@ under it. Lean is a different matter — see §5.
 
 `brief --json` is the machine-readable form, for a script or an agent.
 `brief --check` is the register gate: about 15 s, reads only, and it is not
-held. Run it when you edit `WORK.yaml` or `STATUS.md` §2.
+held. Run it when you edit `WORK.yaml` or `STATUS.md` §2. `brief` prints the
+current task card first, read from `WORK.yaml`'s `active_task`, `decisions` and
+`open_questions`; `WORK.yaml` holds no active task fields when none is set,
+and the card then falls back to the first ready row.
 
 ## 2. The loop
 
@@ -238,6 +241,10 @@ python3 src/GLM.py -q "report lean"
 PYTHONPATH=src python3 -m glm_universal.corpus --ask "what bears on the Leech lattice?"
 PYTHONPATH=src python3 -m glm_universal.tools --help
 ```
+
+*Last altered 17 December 2026 (Phase 317: `WORK.yaml` holds the structured
+active task card, decisions and open questions, and `brief` prints the current
+task card first).*
 
 *Last altered 13 December 2026 (§2 step 2: an intake item is taken for what it
 gives the machine -- the run is recorded or the item is declined, and the open

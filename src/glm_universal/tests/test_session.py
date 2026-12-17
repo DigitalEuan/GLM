@@ -2,6 +2,9 @@
 
 *Created 4 December 2026 (the agent-development round).*
 
+*Last altered 17 December 2026 (Phase 317: the structured task card, decisions
+and open questions in the work register, and the brief's CURRENT TASK CARD).*
+
 *Last altered 12 December 2026 (the owner's hold: a held tree makes the hold the
 brief's next action, and no gate command is printed with a line to take).*
 
@@ -106,6 +109,32 @@ def _register(items=None, waiting=None):
              "way": "owner", "studies": [], "next": "then send the log"},
         ],
     }
+
+
+def _structured_register():
+    register = _register()
+    register["last_altered"] = "17 December 2026"
+    register["active_task"] = {
+        "row": "alpha",
+        "phase": 317,
+        "focus": "Build the task card",
+        "next_action": "Run the focused check",
+        "files": ["WORK.yaml", "src/glm_universal/session.py"],
+        "checks": ["pytest src/glm_universal/tests/test_session.py"],
+    }
+    register["decisions"] = [
+        {"id": "D-1", "date": "17 December 2026", "row": "alpha",
+         "decision": "Use structured fields", "why": "one place"},
+    ]
+    register["open_questions"] = [
+        {"id": "Q-1", "date": "17 December 2026", "row": "alpha",
+         "question": "Which row comes next?", "needs": "session",
+         "status": "open"},
+        {"id": "Q-2", "date": "17 December 2026", "row": "alpha",
+         "question": "An answered question", "needs": "owner",
+         "status": "answered"},
+    ]
+    return register
 
 
 class StatusTodoTest(unittest.TestCase):
@@ -498,6 +527,89 @@ class WhatAlreadyExistsTest(unittest.TestCase):
         self.assertEqual(args.about, "the leech lattice")
 
 
+class TaskCardTest(unittest.TestCase):
+    def test_the_structured_register_has_no_problems(self):
+        self.assertEqual(ss.validate_register(_structured_register()), [])
+
+    def test_the_card_carries_the_active_task_and_its_entries(self):
+        data = ss.brief(index=INDEX, register=_structured_register(),
+                        status=ss.status_todo(STATUS), tree=TREE, env=ENV,
+                        intake=False)
+        card = data["task_card"]
+        self.assertEqual(card["row"], "alpha")
+        self.assertEqual(card["phase"], 317)
+        self.assertEqual(card["focus"], "Build the task card")
+        self.assertEqual(card["next_action"], "Run the focused check")
+        self.assertEqual(card["files"],
+                         ["WORK.yaml", "src/glm_universal/session.py"])
+        self.assertEqual(card["checks"],
+                         ["pytest src/glm_universal/tests/test_session.py"])
+        self.assertEqual([d["id"] for d in card["decisions"]], ["D-1"])
+        self.assertEqual([q["id"] for q in card["open_questions"]],
+                         ["Q-1"])
+        text = ss.render(data)
+        self.assertIn("CURRENT TASK CARD", text)
+        self.assertIn("phase: 317", text)
+        self.assertIn("focus: Build the task card", text)
+        self.assertIn("D-1", text)
+        self.assertIn("Q-1", text)
+        self.assertNotIn("Q-2", text)
+
+    def test_an_older_register_still_gets_a_card_from_its_first_ready_row(self):
+        data = ss.brief(index=INDEX, register=_register(),
+                        status=ss.status_todo(STATUS), tree=TREE, env=ENV,
+                        intake=False)
+        card = data["task_card"]
+        self.assertEqual(card["row"], "alpha")
+        self.assertEqual(card["focus"], "")
+        self.assertEqual(card["decisions"], [])
+        self.assertEqual(card["open_questions"], [])
+        self.assertIn("CURRENT TASK CARD", ss.render(data))
+
+    def test_an_unknown_active_row_is_named(self):
+        register = _structured_register()
+        register["active_task"]["row"] = "gone"
+        problems = ss.validate_register(register)
+        self.assertTrue(any("active_task row 'gone'" in p
+                            for p in problems), problems)
+
+    def test_missing_focus_and_next_action_are_named(self):
+        register = _structured_register()
+        register["active_task"] = {"row": "alpha", "phase": 317}
+        problems = ss.validate_register(register)
+        self.assertTrue(any("has no focus" in p for p in problems), problems)
+        self.assertTrue(any("has no next_action" in p for p in problems), problems)
+
+    def test_duplicate_decision_and_question_ids_are_named(self):
+        register = _structured_register()
+        register["decisions"].append(dict(register["decisions"][0]))
+        register["open_questions"].append(dict(register["open_questions"][0]))
+        problems = ss.validate_register(register)
+        self.assertTrue(any("decisions id 'D-1' is used 2 times" in p
+                            for p in problems), problems)
+        self.assertTrue(any("open_questions id 'Q-1' is used 2 times" in p
+                            for p in problems), problems)
+
+    def test_question_fields_and_status_are_checked(self):
+        register = _structured_register()
+        entry = register["open_questions"][0]
+        entry.pop("question")
+        entry["status"] = "later"
+        entry["needs"] = ""
+        problems = ss.validate_register(register)
+        self.assertTrue(any("has no question" in p for p in problems), problems)
+        self.assertTrue(any("status 'later'" in p for p in problems), problems)
+        self.assertTrue(any("has no needs" in p for p in problems), problems)
+
+    def test_a_decision_must_have_its_text_and_date(self):
+        register = _structured_register()
+        register["decisions"][0].pop("decision")
+        register["decisions"][0].pop("date")
+        problems = ss.validate_register(register)
+        self.assertTrue(any("has no decision" in p for p in problems), problems)
+        self.assertTrue(any("has no date" in p for p in problems), problems)
+
+
 class ReadFieldTest(unittest.TestCase):
     """A row says what to read; a document that moved must not be silent."""
 
@@ -550,6 +662,22 @@ class TheRepositorysOwnRegisterTest(unittest.TestCase):
         self.assertEqual(data["problems"], [])
         self.assertGreater(len(data["work"]["rows"]), 0)
         self.assertGreater(data["studies"]["studies"], 0)
+
+    @unittest.skipUnless(ss.environment_state()["yaml"],
+                         "PyYAML is not installed")
+    def test_the_repository_card_names_the_active_task_and_entries(self):
+        data = ss.brief(intake=False)
+        card = data["task_card"]
+        self.assertEqual(card["row"], "machine-reading")
+        self.assertTrue(card["focus"])
+        self.assertTrue(card["next_action"])
+        self.assertTrue(card["decisions"])
+        self.assertTrue(card["open_questions"])
+        text = ss.render(data)
+        self.assertIn("CURRENT TASK CARD", text)
+        self.assertIn("machine-reading", text)
+        self.assertIn("D-001", text)
+        self.assertIn("Q-001", text)
 
 
 if __name__ == "__main__":  # pragma: no cover

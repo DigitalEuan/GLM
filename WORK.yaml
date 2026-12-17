@@ -359,9 +359,66 @@
 # the declared two-record slice `items[11]` and `items[12]` of the supplied
 # `INTAKE_snapshot.yaml`; `YAML_ALIASES_STUDY.md` marks A1-A6, 75 scalar leaves and
 # 2 alias paths, 25 tests, harvest 1,662 records).
+#
+# Also 17 December 2026 (Phase 317: the register gains the structured active task
+# card, decisions and open questions; `tools brief` prints the current task card
+# and checks these fields in `brief --check`).
 
 schema: glm-work/v1
-last_altered: 17 December 2026  # Phase 316: YAML anchors and aliases over a declared slice of INTAKE_snapshot.yaml
+last_altered: 17 December 2026  # Phase 317: structured active task, decisions and open questions
+
+# The active task card: tools brief prints this first.  The row names one
+# entry below; the focus, next action, files and checks stay structured.
+active_task:
+  row: machine-reading
+  phase: 317
+  focus: "Make the work register a structured shared card for the active task, decisions and open questions."
+  next_action: "Finish the register card round, then take the next machine-reading gap: YAML tags or non-scalar nodes."
+  files:
+    - WORK.yaml
+    - src/glm_universal/session.py
+    - src/glm_universal/tests/test_session.py
+    - AGENTS.md
+  checks:
+    - "PYTHONPATH=src .venv/bin/python -m pytest -q src/glm_universal/tests/test_session.py"
+    - "PYTHONPATH=src .venv/bin/python -m glm_universal.tools brief --check"
+
+decisions:
+  - id: D-001
+    date: 12 December 2026
+    row: release-checks
+    decision: "The standing checks stay held until the owner releases them."
+    why: "They cost the round and did not move the work."
+  - id: D-002
+    date: 17 December 2026
+    row: machine-reading
+    decision: "The active task card points to one register row and keeps focus, next action, files and checks in fields."
+    why: "One read shows the current task without repeating the same status in prose."
+  - id: D-003
+    date: 17 December 2026
+    row: machine-reading
+    decision: "Decisions and open questions live in WORK.yaml beside the task card."
+    why: "A session can read and check them in one place."
+
+open_questions:
+  - id: Q-001
+    date: 17 December 2026
+    row: machine-reading
+    question: "Which YAML gap comes next: tags or non-scalar nodes?"
+    needs: session
+    status: open
+  - id: Q-002
+    date: 12 December 2026
+    row: release-checks
+    question: "When will the owner release the standing checks?"
+    needs: owner
+    status: open
+  - id: Q-003
+    date: 17 December 2026
+    row: lean-build
+    question: "When will the Lean build record arrive from the owner's machine?"
+    needs: owner
+    status: open
 
 items:
 
