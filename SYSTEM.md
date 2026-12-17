@@ -12,6 +12,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 16 December 2026 (Phase 312: `tool arc graph` reads the supplied `ARC_AGI/ARC_50` colour-relation graph exactly through `reasoning/arc_relation_graph.py`; 6 of 6 marks G1-G6 in `ARC_AGI_STUDY.md` §3 and 6 tests; the 50 ARC_50 tasks are byte-identical to `arc_agi_17`, and the 04 encoding folder is set aside for float and absent external files).*
+
 *Last altered 16 December 2026 (Phase 311: `tool recognize` and `tool measurement` carry the supplied LLL decimal recognizer and non-refinable approximate-input floor of `hiding_in_floats` in `reasoning/exact_input.py`; 6 of 6 marks M1-M6 in `EXACT_COMPARE_STUDY.md` §9 and 18 tests).*
 
 *Last altered 16 December 2026 (Phase 310: the meaning and prose harvest is listed in the instrument table and the standing description — 1,583 records, 1,214 structured, 45 prose and 324 YAML, with 6 of 6 Phase 310 marks and the earlier language and school marks holding; the school forms hold 22 forms including the indefinite integral).*

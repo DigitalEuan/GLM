@@ -21,6 +21,10 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 16 December 2026 (Phase 312: `tool arc graph` reads the supplied
+ ARC_AGI/ARC_50 colour-relation graph exactly through
+ `reasoning/arc_relation_graph.py`, with its English phrase route; marks G1-G6
+ in `studies/ARC_AGI_STUDY.md`).
 Last altered 16 December 2026 (Phase 311: `tool recognize`, the supplied
  pure-integer LLL recognizer that lifts a decimal within a tolerance to a
  small quadratic surd or returns undetermined, and `tool measurement`, the
@@ -2782,11 +2786,22 @@ def _grid_text(g: ColourGrid) -> str:
     return "/".join("".join(str(v) for v in row) for row in g)
 
 
+def _arc_graph() -> ToolResult:
+    """``tool arc graph``: the supplied ARC_50 colour-relation graph, exact."""
+    from ..reasoning import arc_relation_graph as rg
+    report = rg.relation_graph_report()
+    payload = rg.graph_tool_text(report["graph"], report["tasks"])
+    figures = dict(payload["figures"])
+    figures.update({"held": report["held"], "of": report["of"]})
+    return ToolResult(bool(report["holds"]), payload["text"], figures)
+
+
 def _arc(arg: str) -> ToolResult:
     """``NAME``: a stored ARC task's demonstrations induced by the colour
     solver, every test input answered or refused, and each answer checked
-    against the stored output (Phase 178); ``tool arc`` with no name lists
-    the stored tasks.
+    against the stored output (Phase 178); ``tool arc graph`` reads the
+    supplied ARC_50 colour-relation graph exactly (Phase 312); ``tool arc``
+    with no name lists the stored tasks.
 
     *Reconstructed 31 October 2026 (repository check): the original was lost
     in the October 2026 reorganisation; rebuilt from MASTER_PLAN.md Phase
@@ -2800,6 +2815,8 @@ def _arc(arg: str) -> ToolResult:
     """
     import json
     name = arg.strip().removesuffix(".json").lower()
+    if name in ("graph", "relation graph", "relation-graph"):
+        return _arc_graph()
     tasks = _arc_tasks()
     ci = _colour_solver()
     if not name:
@@ -3674,7 +3691,8 @@ TOOLS: Tuple[Tool, ...] = (
          "demonstrations induced by the colour solver, every test input "
          "answered or refused and each answer checked against the stored "
          "output (refused by name if reasoning/colour_induction.py is "
-         "missing)", "derive, refusal",
+         "missing), or `tool arc graph` for the exact supplied ARC_50 "
+         "colour-relation graph", "derive, refusal",
          ("RequestProject/GLM/ColourInduction.lean",),
          "studies/COLOUR_INDUCTION_STUDY.md", _arc,
          takes="a task name, or nothing for the list"),
@@ -3980,6 +3998,8 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
     # routes as they survive in `rule30_round11/toolbox_claim.patch` and
     # `rule30_round12/toolbox_round12.patch`; the kappa route rebuilt from
     # SYSTEM.md ("what is the anchor kappa").*
+    (r"(?:read |show |explain |what is )?(?:the )?arc (?:colour )?"
+     r"(?:relation )?graph", "tool arc graph"),
     (r"(?:solve|answer|try) (?:the )?arc (?:task|puzzle) ([0-9a-f]{8})",
      "tool arc {1}"),
     (r"(?:which|what) (?:frame )?operator (?:maps|takes|sends) (.+\?.+)",

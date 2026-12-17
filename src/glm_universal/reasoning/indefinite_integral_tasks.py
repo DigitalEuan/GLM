@@ -14,6 +14,9 @@ The earlier 1,581 language records and the marks of Phases 302 to 309 stay
 intact, apart from this round's new form and its own study manifest.
 
 *Created 16 December 2026 (Phase 310; pre-registered before code).*
+
+*Last altered 16 December 2026 (Phase 312: declared totals follow the ARC_AGI_STUDY
+manifest: 1,584 language records, 325 YAML and 263 study manifests).*
 """
 
 from __future__ import annotations
@@ -73,7 +76,7 @@ MARKS: Tuple[str, ...] = ("I1", "I2", "I3", "I4", "I5", "I6")
 FORM_TOTAL: int = 22
 
 #: The language harvest after this round's form and study manifest join it.
-LANGUAGE_TOTAL: int = 1583
+LANGUAGE_TOTAL: int = 1584
 STRUCTURED_TOTAL: int = 1214
-YAML_TOTAL: int = 324
-STUDY_TOTAL: int = 262
+YAML_TOTAL: int = 325
+STUDY_TOTAL: int = 263

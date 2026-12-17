@@ -80,7 +80,7 @@
 
 schema: glm-intake-ledger/v1
 created: 31 October 2026
-last_altered: 16 December 2026
+last_altered: 17 December 2026
 items:
 - id: GLM_IMPROVEMENT_ROADMAP
   path: ToDo/GLM_IMPROVEMENT_ROADMAP.md
@@ -9025,25 +9025,63 @@ items:
     added by the owner on 16 December 2026: 50 ARC tasks with train/test pairs, a task loader and
     a 161-node, 140-edge colour-relation graph state)'
   glm_gain:
-    gives: 'a supplied ARC-AGI programme for spatial and rule study: the 04 data-object encoding system
-      (MOG/Golay encodings of elements, molecules and bonds with benchmark data) and the ARC_50 set
-      of 50 ARC tasks with train/test pairs, a loader and a colour-relation graph'
-    reaches: 'nothing yet: not read through the GLM and no study of its own; when read, the existing
-      ARC surfaces (`tool arc`, `tool induce`) and the spatial packing tools (`tool place`, `tool
-      squares`) are the reach points'
-    shows: not measured yet; the triage reads 271 files in 2 folders and records 50 tasks in ARC_50,
-      with the item advanced to triaged on 16 December 2026
+    gives: the exact supplied ARC_50 colour-relation graph read and checked with no float, and the
+      folder evidence of the ARC-AGI item; the 04 encoding system is read but not usable here
+    reaches: '`tool arc graph` and the English route `read the arc relation graph` through reasoning/arc_relation_graph.py;
+      the existing `tool arc` reads the byte-identical 50-task set'
+    shows: '`studies/ARC_AGI_STUDY.md` §8 (6 of 6 marks G1-G6; 161 nodes, 140 edges, weight 2,022
+      across 7 transform types, 92 colour pairs, 10 mappings with 7 values; 50 tasks byte-identical
+      to arc_agi_17 with 2 right, 0 wrong, 48 refused; 04 stores 118 elements, 82 molecules and 36
+      bonds and needs absent GMHGL/KB files and float; 6 tests)'
   disposition:
     decision: helps
     basis: the owner added the 50-task ARC_50 set on 16 December 2026 for the programme, and the two
       folders supply an ARC corpus and a Golay/MOG data-object encoding system that the existing ARC
       and spatial tools can study and measure; read folder by folder before any study is drafted
     date: 16 December 2026
-  stage: triaged
-  last_action: '16 December 2026: advanced to triaged'
-  next_step: read the two folders folder by folder (04 data-object encoding system; ARC_50 50 ARC
-    tasks with loader and relation graph) and draft the item study; run one folder's most developed
-    system through the GLM and record what it gives; the study register must give one row per folder
+  stage: tested
+  studies:
+  - ARC_AGI_STUDY
+  tests:
+  - tests/test_arc_agi.py
+  test_results:
+  - test: tests/test_arc_agi.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 6 passed'
+    date: 17 December 2026
+    fingerprint: sha256:b577a77f309c3db5968b7bd1339fe7f4a4c787d759ce6e3682f4c0ccd275908c
+  - test: tests/test_arc_agi.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 6 passed'
+    date: 17 December 2026
+    fingerprint: sha256:3a3537692d1ac8d363fef317bbbd80e342d618d4b20993fae9aeaec1e81bb3d6
+  - test: tests/test_arc_agi.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 6 passed'
+    date: 17 December 2026
+    fingerprint: sha256:7586f4bd27ffafb806b9e033eef2cc7c7584657d42fe3c8c423e7e1eca9140fa
+  lean_not_owed:
+    study: ARC_AGI_STUDY
+    why: the round states no finite claim to prove and adds no Lean file; it reads the supplied graph
+      and folder evidence only
+    date: 17 December 2026
+  glm_use:
+    command: .venv/bin/python src/GLM.py -q "read the arc relation graph"
+    date: 17 December 2026
+    shows: 'the exact ARC_50 colour-relation graph is answered through tool arc graph: 161 nodes,
+      140 edges, weight 2,022, 7 transform types and 6 of 6 marks'
+    status: pass
+    output: 'ANSWER  arc graph: the supplied ARC_50 colour-relation graph holds 161 unique nodes and
+      140 edges across 7 transform types; edge weights total 2,022 and reconcile with transform_type_counts;
+      92 colour pairs; 10 global colour mappings with 7 distinct values; position deltas and size
+      ratios are exact Fractions; the 50 ARC_50 tasks are byte-identical to arc_agi_17 (identical
+      50 of 50) and the existin'
+  last_action: '17 December 2026: tests run again: 1 of 1 passed'
+  next_step: 'the item is read folder by folder in studies/ARC_AGI_STUDY.md §8 (6 of 6 marks G1-G6,
+    6 tests): reasoning/arc_relation_graph.py reads the ARC_50 colour-relation graph with parse_float=Fraction
+    and `tool arc graph` answers it; the 50 ARC_50 tasks are byte-identical to arc_agi_17 (existing
+    solver 2 right, 0 wrong, 48 refused), and the 04 encoding folder is set aside for float use and
+    absent GMHGL/KB files. Next: owner close or absorb.'
 - id: glm_patch
   path: ToDo/glm_patch
   kind: plan

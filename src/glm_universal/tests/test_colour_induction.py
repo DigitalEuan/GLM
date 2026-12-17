@@ -3,6 +3,10 @@ change, and ``tool arc`` on the stored ARC tasks (Phase 178, part A).
 
 *Created 22 October 2026 (Phase 178).*
 
+*Last altered 16 December 2026 (Phase 312: the tool result comparison includes
+ the explicit `source` and `lean_files` labels of `run_tool` while keeping the
+ payload equality with `pipeline_kit.induce_text`).*
+
 *Reconstructed 31 October 2026 (repository check): the original was lost in
 the October 2026 reorganisation; rebuilt from ``tests/README.md``'s row for
 this file (ten tests), ``MASTER_PLAN.md`` Phase 178 and the reconstructed
@@ -153,7 +157,11 @@ def test_tool_induce_routes_colour_and_binary_tasks():
     # a binary task whose grids keep their shape: the pipeline kit, unchanged
     want = pk.induce_text(_BINARY)
     b = run_tool(f"tool induce {_BINARY}")
-    assert (b.ok, b.text, b.figures) == want
+    assert (b.ok, b.text) == want[:2]
+    assert {k: v for k, v in b.figures.items()
+            if k not in ("source", "lean_files")} == want[2]
+    assert b.figures.get("source") in {"lean", "python"}
+    assert isinstance(b.figures.get("lean_files"), list)
     assert ci.induce_tool_text(_BINARY) == want
     assert b.figures.get("solver") != "colour"
 

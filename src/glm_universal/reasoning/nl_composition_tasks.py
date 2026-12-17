@@ -23,6 +23,10 @@ round and must stay as they were.
 
 *Created 15 December 2026 (Phase 302; pre-registered before code).*
 
+*Last altered 16 December 2026 (Phase 312: the new ARC_AGI_STUDY manifest
+raises the YAML count to 325; the 45 prose records and the form count of 22
+are unchanged).*
+
 *Last altered 16 December 2026 (Phase 310: the new INDEFINITE_INTEGRAL_STUDY
 manifest raises the YAML count to 324, and the new indefinite-integral form
 raises the form count to 22; the 45 prose records are unchanged).*
@@ -242,7 +246,7 @@ MARKS: Tuple[str, ...] = ("H1", "H2", "M1", "M2", "M3", "R1", "R2", "O1")
 #: Minimum harvested full-meaning records by source, declared before the run.
 HARVEST_MINIMUMS = {
     "prose": 45,
-    "yaml": 324,
+    "yaml": 325,
     "physics": 726,
     "chemistry": 118,
     "molecules": 51,

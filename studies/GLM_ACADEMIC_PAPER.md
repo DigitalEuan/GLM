@@ -24,6 +24,8 @@ https://github.com/DigitalEuan/GLM
 
 *Last altered 14 November 2026 (Phase 188: §20.61, the iteration lane — the machine's 8 CPUs, the evaluation's own default worker count, the cheap lane and the close order; the studies table gains its row.)*
 
+*Last altered 16 December 2026 (Phase 312: §20.65 records the supplied ARC_AGI item — the exact ARC_50 colour-relation graph as `tool arc graph`, the byte-identical 50-task check and the 04 folder set aside; Appendix A lists the study).*
+
 *Last altered 16 December 2026 (Phase 311: §20.64 records the exact decimal recognizer and approximate-input floor of Phase 311, and Appendix A lists the study).*
 
 *Last altered 16 December 2026 (Phase 310: §20.63 records the indefinite-integral school form of Phase 310, the 22 forms and the harvest's 1,583 records; Appendix A lists the ninth study).*
@@ -4099,6 +4101,10 @@ Follow-up rounds widened the harvest from structured tables to prose and YAML. P
 
 Phase 311 carried the `Process-Based Exact Arithmetic` follow-up named in `EXACT_COMPARE_STUDY.md` §8. `reasoning/exact_input.py` holds the supplied exact LLL reduction over a pure-integer basis, which lifts a decimal within a tolerance to a small quadratic surd `a + b*sqrt(s)` or answers `undetermined` when no unique candidate is found; it also holds the non-refinable approximate-input floor, which compares a fixed rational interval `[lo, hi]` with a written real, answers `below` or `above` with an exact certificate, `equal` for a point floor equal to its target, and `undecided` when the floor overlaps the target. `tool recognize` and `tool measurement` expose both, with three declared English routes. The study declares marks M1–M6 in §9: seven positive decimal controls lift to their surds, four controls stay undetermined, seven malformed inputs are refused by name, the floor controls answer as declared at budgets 16 and 96 (and a budget too small to separate the floor's bounds still does not claim an order), both tools answer and refuse, and no float is on the path. All 6 of 6 marks hold; `test_exact_input.py` has 18 tests, and the study holds 45 tests. No held check ran and no Lean verification is claimed.
 
+### 20.65 The supplied ARC_AGI item: exact ARC_50 relation graph and the 04 folder (Phase 312)
+
+Phase 312 read `ARC_AGI` folder by folder in `ARC_AGI_STUDY.md`, declaring marks G1–G6 before code. `reasoning/arc_relation_graph.py` reads `ARC_50/data/crg_state.json` with `parse_float=Fraction`: 161 unique nodes, 140 edges, total edge weight 2,022 reconciled across seven transform types, 92 colour pairs, 10 global colour mappings with 7 distinct values, and 68 position deltas plus 48 size ratios as exact values; `tool arc graph` exposes it with the English route `read the arc relation graph`. The 50 `ARC_50` task files are byte-identical to the existing `arc_agi_17/data/training` set; the existing solver answers 2 right, 0 wrong and 48 refused. The `04` encoding folder is read and set aside: its stored counts are 118 elements, 82 molecules and 36 bonds, while its symlink `scripts/ubp_unified_v5.py` points to an absent `GMHGL` file, its KB path is external, its README names a missing `mog_cube_1/`, and `encoding_spec.py` uses `float(`. All 6 of 6 marks hold; `test_arc_agi.py` holds 6 tests. The language harvest now holds 1,584 records (1,214 structured, 45 prose, 325 YAML including this round's manifest, 263 study manifests). No held check ran and no Lean verification is claimed.
+
 ## 22. Measured Capability
 
 ### 22.1 The four instruments
@@ -4753,6 +4759,7 @@ says what each is *about* and where this paper uses it.
 | [`SCHOOL_PHRASES_STUDY.md`](SCHOOL_PHRASES_STUDY.md) | spoken English power phrases in the school forms: `squared`, `cubed`, `to the fourth power` and `to the power 2` read without a new form; 6 of 6 marks | §20.63 |
 | [`INDEFINITE_INTEGRAL_STUDY.md`](INDEFINITE_INTEGRAL_STUDY.md) | the indefinite-integral school form: an integral of a polynomial in `x` without limits answered with the exact antiderivative plus `C`; 6 of 6 marks | §20.63 |
 | [`EXACT_COMPARE_STUDY.md`](EXACT_COMPARE_STUDY.md) | exact comparison of written reals (`tool compare`) and the exact-input follow-up: the LLL decimal recognizer and non-refinable approximate-input floor (`tool recognize`, `tool measurement`); 5 of 5 D marks, 6 of 6 M marks, 45 tests | §20.64 |
+| [`ARC_AGI_STUDY.md`](ARC_AGI_STUDY.md) | the supplied ARC_AGI item: the exact 161-node, 140-edge ARC_50 colour-relation graph (`tool arc graph`), 50 tasks byte-identical to `arc_agi_17`, and the 04 encoding folder set aside; 6 of 6 marks, 6 tests | §20.65 |
 
 ---
 

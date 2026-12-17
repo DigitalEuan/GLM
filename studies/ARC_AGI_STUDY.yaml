@@ -1,0 +1,97 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 16 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: 161 unique nodes, 140 edges, edge weight 2,022 reconciled across 7 transform types, 92
+  colour pairs, 10 global colour mappings with 7 distinct values, 50 task files byte-identical to `arc_agi_17`
+  (2 right, 0 wrong, 48 refused), 6 of 6 marks and 6 tests.
+directives:
+- D21
+- D22
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - reasoning/arc_relation_graph.py
+  - runtime/toolbox.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: ARC_AGI_STUDY.md
+  test:
+  - test_arc_agi.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: ARC_AGI_STUDY
+junctions: []
+last_altered: 16 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - G1
+  - G2
+  - G3
+  - G4
+  - G5
+  - G6
+  met:
+  - G1
+  - G2
+  - G3
+  - G4
+  - G5
+  - G6
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: What does the supplied `ARC_AGI` item give the machine across its two folders, `04` and `ARC_50`?
+recomputed_by: '`glm_universal.reasoning.arc_relation_graph.relation_graph_report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-what-the-item-offers-and-what-is-taken-from-it
+  heading: 1. What the item offers, and what is taken from it
+- anchor: 2-the-questions
+  heading: 2. The questions
+- anchor: 3-the-marks-declared-before-the-code
+  heading: 3. The marks, declared before the code
+- anchor: 4-controls
+  heading: 4. Controls
+- anchor: 5-lean-obligations
+  heading: 5. Lean obligations
+- anchor: 6-what-this-round-does-not-do
+  heading: 6. What this round does not do
+- anchor: 7-files
+  heading: 7. Files
+- anchor: the-folders-one-at-a-time
+  heading: The folders, one at a time
+- anchor: 8-the-measurement
+  heading: 8. The measurement
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: ARC AGI — the supplied ARC_50 relation graph and the 04 encoding folder
+verdict: '`ARC_50` adds one exact capability: its 161-node, 140-edge colour-relation graph state is read
+  without float by `reasoning/arc_relation_graph.py` and answered as `tool arc graph`, with all 6 marks
+  G1-G6 met. Its 50 task files are byte-identical to the existing `arc_agi_17/data/training` set, so `tool
+  arc` already covers them (2 right, 0 wrong, 48 refused). The `04` folder is read and set aside: its
+  encoding system is float-based and depends on an external `GMHGL` module and KB file that are not present.'
+wobble_deps: []

@@ -62,7 +62,8 @@ __all__ = [
     "FLOAT_KINDS", "FLOAT_SITES", "EXACT_MATH_NAMES", "INEXACT_MODULES",
     "FLOAT_CLOCKS", "DIGEST_SITES", "module_float_sites",
     "module_digest_uses", "exactness_inventory", "digest_inventory",
-    "certain_float_divisions", "exactness_report",
+    "module_certain_float_divisions", "certain_float_divisions",
+    "exactness_report",
     "warranted_operations_report",
 ]
 
@@ -164,6 +165,16 @@ def _certainly_integer(node: ast.AST) -> bool:
         return (_certainly_integer(node.left)
                 and _certainly_integer(node.right))
     return False
+
+
+def module_certain_float_divisions(path: pathlib.Path) -> Tuple[int, ...]:
+    """Line numbers of certainly-integer divisions in one module."""
+    tree = ast.parse(path.read_text(encoding="utf-8"))
+    return tuple(
+        sorted(node.lineno for node in ast.walk(tree)
+               if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Div)
+               and _certainly_integer(node.left)
+               and _certainly_integer(node.right)))
 
 
 def certain_float_divisions() -> Tuple[Tuple[str, int], ...]:

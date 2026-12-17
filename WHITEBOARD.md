@@ -1,5 +1,44 @@
 # Whiteboard — the round in progress
 
+## No round in flight — the supplied ARC_AGI item: exact ARC_50 relation graph and the 04 folder (16 December 2026, Phase 312)
+
+**The line.** Take the supplied `ARC_AGI` item, read its two folders (`04` and
+`ARC_50`) folder by folder in `ARC_AGI_STUDY.md`, declare its marks before code,
+carry only the exact part that adds a real capability, and keep the language
+harvest and earlier marks intact.
+
+**Declared before code.** `ARC_AGI_STUDY.md` §3 declared marks G1-G6: the exact
+graph structure and weights, the seven transform types reconciled, the colour
+relations and exact numeric fields, the tool and phrase routes, and the folder
+evidence for the 50 tasks, solver tally and `04`. The folder register names
+both folders, `04/` as named and set aside, `ARC_50/` as taken.
+
+**What was built.** `reasoning/arc_relation_graph.py` reads
+`ARC_50/data/crg_state.json` with `parse_float=Fraction` and recomputes the
+marks; `tool arc graph` and the English route `read the arc relation graph`
+expose it, while `tool arc` keeps its task list and solver. `test_arc_agi.py`
+adds 6 tests. The new study manifest raises the language harvest to 1,584
+records (1,214 structured, 45 prose, 325 YAML, 263 study manifests), and the
+nine stored reports are re-taken.
+
+**Seen.** All 6 of 6 marks G1-G6 hold: 161 unique nodes, 140 edges, weight
+2,022 across seven transform types (composite 71, recolour 27, unchanged 9,
+appear 9, disappear 9, move 9, resize 6), 92 colour pairs, 10 global mappings
+with 7 distinct values, 68 position deltas and 48 size ratios; the 50 tasks
+are byte-identical to `arc_agi_17` and the existing solver reads 2 right, 0
+wrong and 48 refused; `04` stores 118 elements, 82 molecules and 36 bonds,
+with a broken `GMHGL` symlink and `float(` in `encoding_spec.py`. No float
+site or certain float division sits in the new module. `test_arc_agi.py`
+passes 6 tests.
+
+**Not run.** No held check ran and no Lean verification is claimed. The
+`04` encoding system was not run or ported: its dependencies are absent and
+its encoding path uses float.
+
+**Next.** `ARC_AGI` is recorded at `tested` in the intake ledger; the `04`
+encoding system stays set aside, while the exact ARC_50 relation graph is
+reached by `tool arc graph`.
+
 ## No round in flight — the decimal recognizer and measurement floor (16 December 2026, Phase 311)
 
 **The line.** Take the follow-up from `EXACT_COMPARE_STUDY.md` §8's

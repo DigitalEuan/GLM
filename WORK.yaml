@@ -231,6 +231,20 @@
 # records are completed in MASTER_PLAN.md, SYSTEM.md, the paper and
 # WHITEBOARD.md, with the 1,498 records and all marks holding).
 #
+# Also 16 December 2026 (Phase 312: the supplied `ARC_AGI` item is read folder by
+# folder in `ARC_AGI_STUDY.md` before code, with marks G1-G6 declared in §3.
+# `reasoning/arc_relation_graph.py` reads the ARC_50 colour-relation graph with
+# `parse_float=Fraction` -- 161 unique nodes, 140 edges, total weight 2,022
+# reconciled across seven transform types, 92 colour pairs, 10 global mappings
+# with 7 distinct values, and 68 position deltas plus 48 size ratios -- and
+# `tool arc graph` answers it through the English route `read the arc relation
+# graph`. The 50 ARC_50 task files are byte-identical to `arc_agi_17` (the
+# existing solver reads 2 right, 0 wrong and 48 refused), and the 04 encoding
+# folder is set aside for its float use and absent GMHGL/KB files. All 6 of 6
+# marks hold; `test_arc_agi.py` holds 6 tests; the language harvest now holds
+# 1,584 records (1,214 structured, 45 prose, 325 YAML, 263 study manifests)
+# with the stored measurements re-taken.
+#
 # Also 16 December 2026 (Phase 311 review: the unused `_dot` helper is removed
 # and the LLL helper names its exact rational arithmetic; the tests cover the
 # exhausted-budget floor branch while the count stays 18, and the paper's §20.64
@@ -326,7 +340,7 @@
 # exact float-free frame in Fraction as row `rotated-rows-frame`).
 
 schema: glm-work/v1
-last_altered: 16 December 2026  # Phase 311 review: helper simplified, floor branch tested, paper levelled
+last_altered: 16 December 2026  # Phase 312: ARC_AGI read; exact ARC_50 graph as tool arc graph; 6 marks, 6 tests
 
 items:
 
@@ -461,9 +475,9 @@ items:
     title: "The two supplied items the owner made ready"
     section: "2.1"
     stage: ready
-    studies: [ELF_PROGRAM_STUDY, ELF_METHOD_STUDY, SQUARE_TABLE_STUDY, PACKING_METHOD_STUDY, PIRG_LATTICE_STUDY, EXACT_COMPARE_STUDY]
-    read: "ELF_PROGRAM_STUDY.md §4; ELF_METHOD_STUDY.md §4 and §8; SQUARE_TABLE_STUDY.md §4; PACKING_METHOD_STUDY.md §4; PIRG_LATTICE_STUDY.md §3; EXACT_COMPARE_STUDY.md §8 and §9"
-    next: "The elf calculator is read (1,000 of 1,000 programs valid at 196,967 instructions, the item's own figure); its method is a costed derivation (`tool reach`, R1-R8, all seven landmarks priced, 196560 in 6 steps and 196883 in 8); the square table is read exactly (445 rows verified, 555 refused as rotated, 555 beating the grid; the owner's decision of 16 December 2026 makes `submission.csv`'s exact score 22.2084843954324771046923660249729295109987 within 1.767e-37 authoritative, S3 checks that exact rational interval and all five marks hold, and the stale metadata score_true 22.217428576459... is noted separately); and `Process-Based Exact Arithmetic` is measured (`EXACT_COMPARE_STUDY.md` §8, its five section checks hold, its canonical multi-radical equality carried as `exact_surd`, `tool compare` answers surd equalities at 0 bits). The 555 rotated rows are an optimized 2D square-in-square packing reference set intended for the GLM to study and generalize spatial packing strategies; the exact float-free frame is built and measured (`ROTATED_FRAME_STUDY.md`: 555 rows, 295,465 squares, 176,654 rotated cells, 100,834,333 pairs decided with 0 overlaps and 0 ambiguous, 5 of 5 module marks plus F6, 9 tests, `tool rotated frame`; 346 rows need translation and every stored side is bounding width within bracket). The follow-up is taken (Phase 311, `EXACT_COMPARE_STUDY.md` §9): the LLL decimal recognizer is carried as `tool recognize` and the non-refinable approximate-input floor as `tool measurement` in `reasoning/exact_input.py`, 6 of 6 marks, 18 tests; the four `study4_*` scripts are measured in §8. The bracket track is taken; what it leaves is the 448 rows whose cells are outside the item's own word vocabulary (their exact frames are measured, but those cells remain outside that vocabulary)."
+    studies: [ELF_PROGRAM_STUDY, ELF_METHOD_STUDY, SQUARE_TABLE_STUDY, PACKING_METHOD_STUDY, PIRG_LATTICE_STUDY, EXACT_COMPARE_STUDY, ARC_AGI_STUDY]
+    read: "ELF_PROGRAM_STUDY.md §4; ELF_METHOD_STUDY.md §4 and §8; SQUARE_TABLE_STUDY.md §4; PACKING_METHOD_STUDY.md §4; PIRG_LATTICE_STUDY.md §3; EXACT_COMPARE_STUDY.md §8 and §9; ARC_AGI_STUDY.md §8"
+    next: "The elf calculator is read (1,000 of 1,000 programs valid at 196,967 instructions, the item's own figure); its method is a costed derivation (`tool reach`, R1-R8, all seven landmarks priced, 196560 in 6 steps and 196883 in 8); the square table is read exactly (445 rows verified, 555 refused as rotated, 555 beating the grid; the owner's decision of 16 December 2026 makes `submission.csv`'s exact score 22.2084843954324771046923660249729295109987 within 1.767e-37 authoritative, S3 checks that exact rational interval and all five marks hold, and the stale metadata score_true 22.217428576459... is noted separately); and `Process-Based Exact Arithmetic` is measured (`EXACT_COMPARE_STUDY.md` §8, its five section checks hold, its canonical multi-radical equality carried as `exact_surd`, `tool compare` answers surd equalities at 0 bits). The 555 rotated rows are an optimized 2D square-in-square packing reference set intended for the GLM to study and generalize spatial packing strategies; the exact float-free frame is built and measured (`ROTATED_FRAME_STUDY.md`: 555 rows, 295,465 squares, 176,654 rotated cells, 100,834,333 pairs decided with 0 overlaps and 0 ambiguous, 5 of 5 module marks plus F6, 9 tests, `tool rotated frame`; 346 rows need translation and every stored side is bounding width within bracket). The follow-up is taken (Phase 311, `EXACT_COMPARE_STUDY.md` §9): the LLL decimal recognizer is carried as `tool recognize` and the non-refinable approximate-input floor as `tool measurement` in `reasoning/exact_input.py`, 6 of 6 marks, 18 tests; the four `study4_*` scripts are measured in §8. The bracket track is taken; what it leaves is the 448 rows whose cells are outside the item's own word vocabulary (their exact frames are measured, but those cells remain outside that vocabulary). The supplied ARC_AGI item is read folder by folder (Phase 312, `ARC_AGI_STUDY.md` §8): `reasoning/arc_relation_graph.py` reads the ARC_50 colour-relation graph with `parse_float=Fraction` (161 unique nodes, 140 edges, weight 2,022 reconciled across 7 transform types, 92 colour pairs, 10 global mappings with 7 values, 68 position deltas and 48 size ratios) and `tool arc graph` answers with the English route; the 50 ARC_50 tasks are byte-identical to `arc_agi_17` (the existing solver reads 2 right, 0 wrong, 48 refused), and the 04 encoding system is set aside for float use and absent GMHGL/KB files; 6 of 6 marks G1-G6 and 6 tests."
 
   - id: organisation
     marker: "14"
