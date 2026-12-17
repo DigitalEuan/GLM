@@ -15,7 +15,7 @@ Created 15 December 2026 (Phase 299).
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
 **Code:** [`exact_simplex.py`](../src/glm_universal/reasoning/exact_simplex.py), reached as `tool simplex`
-**Supplied item:** `source_material/ToDo/hiding_in_floats` (byte as supplied)
+**Supplied item:** `source_material/done/hiding_in_floats` (byte as supplied)
 **Created 15 December 2026.**
 
 ---
@@ -240,6 +240,8 @@ Final coordinates, as `(x, y, cos, sin)`:
 | `n=10` | 8 | `2897/2048` | `2895/2048` | `181/256` | `181/256` |
 | `n=10` | 9 | `4345/2048` | `4343/2048` | `181/256` | `181/256` |
 | `n=10` | 10 | `755/256` | `693/256` | `181/256` | `181/256` |
+
+*Last altered 17 December 2026 (Phase 323: the supplied item is absorbed and filed in `source_material/done/hiding_in_floats`, so its path follows the move).*
 
 *Last altered 15 December 2026 (Phase 299: the study created, the benchmark
 declared in §2, S1-S7 measured in §4, the draft's one wrong control recorded

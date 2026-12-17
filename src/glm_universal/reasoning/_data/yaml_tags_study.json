@@ -245,7 +245,7 @@
   "T6"
  ],
  "marks_missed": [],
- "module_digest": "53195001ec9d4167f9be889952dd6a0bf661aacecffca2e1afef87312d174b46",
+ "module_digest": "776f4c555495f5306ba7fdddbe3df66c643b4bfd37a8733405f52c97abcc4d20",
  "of": 6,
  "phase": 319,
  "prior_studies": {
@@ -334,12 +334,12 @@
    "ledger": 1,
    "other": 0
   },
-  "bytes_total": 7847341,
+  "bytes_total": 7861776,
   "files": [
    {
     "bucket": "ledger",
-    "bytes": 617683,
-    "lines": 9371,
+    "bytes": 632118,
+    "lines": 9581,
     "path": "source_material/INTAKE.yaml",
     "tags": 0
    },
@@ -689,7 +689,7 @@
   ],
   "files_total": 50,
   "files_with_tags": [],
-  "lines_total": 79049,
+  "lines_total": 79259,
   "parse_errors": [],
   "tag_count": 0,
   "tag_events": []
@@ -698,7 +698,7 @@
   "by_pattern": {},
   "records": 0,
   "sources": {
-   "yaml_tags": "247f14dc4fab66ff046b10d1e8f12052861bb25bfd201e6bf69eb1daed2e5c47"
+   "yaml_tags": "c9120005c6f7b9bb2051fc3bfa888d399a75f75414fc614364485e8fdefcddb1"
   }
  },
  "structured": {

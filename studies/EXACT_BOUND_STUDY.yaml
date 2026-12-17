@@ -4,7 +4,7 @@
 # prose, this YAML is the face the GLM reads.  Judgement fields (controls,
 # layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
 # are kept as written; a derived field listed in hand_fields is kept too.
-# Last altered 10 December 2026 (study_manifest --sync).
+# Last altered 17 December 2026 (study_manifest --sync).
 
 controls: []
 deciding_figure: 20 of 20 bound checks on five constants at four depths, a worst gap of 0.952099 of the
@@ -32,7 +32,7 @@ follow_ups: []
 hand_fields: []
 id: EXACT_BOUND_STUDY
 junctions: []
-last_altered: 10 December 2026
+last_altered: 17 December 2026
 layer:
   non_edges: []
   primary: ''

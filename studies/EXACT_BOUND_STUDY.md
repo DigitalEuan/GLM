@@ -13,8 +13,9 @@
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
 **Code:** [`exact_bound.py`](../src/glm_universal/reasoning/exact_bound.py), reached as `tool bound`
-**Supplied item:** `source_material/ToDo/hiding_in_floats` (byte as supplied)
+**Supplied item:** `source_material/done/hiding_in_floats` (byte as supplied)
 **Created 10 December 2026.**
+**Last altered 17 December 2026** (Phase 323: the supplied item is absorbed and filed in `source_material/done/hiding_in_floats`, so its path follows the move).
 
 ---
 

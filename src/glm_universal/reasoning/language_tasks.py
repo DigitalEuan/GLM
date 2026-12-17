@@ -17,6 +17,10 @@ document:
 
 *Created 16 December 2026 (Phase 304; pre-registered before code).*
 
+*Last altered 17 December 2026 (Phase 323: the bullet source moves with the
+absorbed `hiding_in_floats` item to `source_material/done/hiding_in_floats`; the
+declared source path is this file's only change).*
+
 *Last altered 16 December 2026 (Phase 310: one new school form raises the
 structured harvest total from 1,213 to 1,214; the declared language minima
 and Phase 304 marks are unchanged).*
@@ -41,7 +45,7 @@ PHASE: int = 304
 #: The second declared prose source: bold-term bullet definitions, supplied
 #: and read as given; never edited.
 BULLET_SOURCE: str = (
-    "source_material/ToDo/hiding_in_floats/sqloop/vendor/"
+    "source_material/done/hiding_in_floats/sqloop/vendor/"
     "PACKBODY-CONTACT-MODEL.md"
 )
 

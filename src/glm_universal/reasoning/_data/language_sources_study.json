@@ -9,7 +9,7 @@
     "missing": [],
     "passed": true,
     "question": "what is non-overlap?",
-    "text": "non overlap: prose definition (bullet:bold-term): for every pair `{i, j}` there is an owner `A ∈ {i, j}`, the other square `B`, and one of the four outward normals `m_Af` of `A`, with; harvested: prose:source_material/ToDo/hiding_in_floats/sqloop/vendor/PACKBODY-CONTACT-MODEL.md#l40"
+    "text": "non overlap: prose definition (bullet:bold-term): for every pair `{i, j}` there is an owner `A ∈ {i, j}`, the other square `B`, and one of the four outward normals `m_Af` of `A`, with; harvested: prose:source_material/done/hiding_in_floats/sqloop/vendor/PACKBODY-CONTACT-MODEL.md#l40"
    },
    {
     "answered": true,
@@ -18,7 +18,7 @@
     "missing": [],
     "passed": true,
     "question": "what are the walls?",
-    "text": "walls: prose definition (bullet:bold-term): both coordinates of every `p_ik` lie in `[0, L]`;; harvested: prose:source_material/ToDo/hiding_in_floats/sqloop/vendor/PACKBODY-CONTACT-MODEL.md#l39"
+    "text": "walls: prose definition (bullet:bold-term): both coordinates of every `p_ik` lie in `[0, L]`;; harvested: prose:source_material/done/hiding_in_floats/sqloop/vendor/PACKBODY-CONTACT-MODEL.md#l39"
    },
    {
     "answered": true,
@@ -27,7 +27,7 @@
     "missing": [],
     "passed": true,
     "question": "what is removal?",
-    "text": "removal: prose definition (bullet:bold-term): deleting a square keeps the side, so `s(n−1) ≤ s(n)`; harvested: prose:source_material/ToDo/hiding_in_floats/sqloop/vendor/PACKBODY-CONTACT-MODEL.md#l100"
+    "text": "removal: prose definition (bullet:bold-term): deleting a square keeps the side, so `s(n−1) ≤ s(n)`; harvested: prose:source_material/done/hiding_in_floats/sqloop/vendor/PACKBODY-CONTACT-MODEL.md#l100"
    },
    {
     "answered": true,
@@ -36,7 +36,7 @@
     "missing": [],
     "passed": true,
     "question": "what is l-strip?",
-    "text": "l strip: prose definition (bullet:bold-term): adding a unit strip on two sides of a packing of side `S` makes room for `2⌊S⌋ + 1` more squares at side `S + 1`; harvested: prose:source_material/ToDo/hiding_in_floats/sqloop/vendor/PACKBODY-CONTACT-MODEL.md#l101"
+    "text": "l strip: prose definition (bullet:bold-term): adding a unit strip on two sides of a packing of side `S` makes room for `2⌊S⌋ + 1` more squares at side `S + 1`; harvested: prose:source_material/done/hiding_in_floats/sqloop/vendor/PACKBODY-CONTACT-MODEL.md#l101"
    },
    {
     "answered": true,
@@ -45,7 +45,7 @@
     "missing": [],
     "passed": true,
     "question": "what is squeeze?",
-    "text": "squeeze: prose definition (bullet:bold-term): linearise the current branch, solve a linear program for the step in `(x, y, θ, L)` that lowers `L` most inside a trust region, restore legality by scaling the centres apart, and keep the step only if the legal side went down. The program's dual values act as contact forces; harvested: prose:source_material/ToDo/hiding_in_floats/sqloop/vendor/PACKBODY-CONTACT-MODEL.md#l113"
+    "text": "squeeze: prose definition (bullet:bold-term): linearise the current branch, solve a linear program for the step in `(x, y, θ, L)` that lowers `L` most inside a trust region, restore legality by scaling the centres apart, and keep the step only if the legal side went down. The program's dual values act as contact forces; harvested: prose:source_material/done/hiding_in_floats/sqloop/vendor/PACKBODY-CONTACT-MODEL.md#l113"
    },
    {
     "answered": true,
@@ -139,7 +139,7 @@
    "counts": {
     "prose": 6
    },
-   "source": "source_material/ToDo/hiding_in_floats/sqloop/vendor/PACKBODY-CONTACT-MODEL.md",
+   "source": "source_material/done/hiding_in_floats/sqloop/vendor/PACKBODY-CONTACT-MODEL.md",
    "terms": [
     "choice of moves",
     "l strip",
@@ -221,7 +221,7 @@
   "L6"
  ],
  "marks_missed": [],
- "module_digest": "e2b6f1c644e2d65e27623939a2d08d2b4f7301c9c6f0e90ef9f9a463e8f50877",
+ "module_digest": "d5ad4ee9c1b237a5602182016da15018969f2d3b00f9a66de0a4b24c0d804348",
  "of": 6,
  "phase": 304,
  "prior_studies": {
@@ -241,7 +241,7 @@
  "sources": {
   "prose_bullet": "0e1db34819ed485e517cc9294ebb8ca6e6687fd175bbd8992ef05915d621110c",
   "prose_canonical": "de6553d41a2445b54b6ee0cf71973a64a5f9580c44cc278e7cc402514357b051",
-  "yaml": "2dc048e508821a787ac943c65e05b679c28c9e2a2bc70b1a4026b633943bc2c6"
+  "yaml": "e1660349f2c2eacb1fe02cab658f82eab381570082528e065bf02c8c278065a8"
  },
  "structured": {
   "counts": {

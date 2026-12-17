@@ -1,5 +1,18 @@
 # Whiteboard — the round in progress
 
+
+## No round in flight — supplied hiding in floats item absorbed (17 December 2026, Phase 323)
+
+**The line.** Complete the next supplied `source_material/ToDo` item that does not wait on the owner or held checks: `hiding_in_floats`.
+
+**What was built.** `EXACT_COMPARE_STUDY.md` states D1–D5 met beside M1–M6, X1–X6 and C1–C6, so all 23 of 23 declared marks hold in the manifest. `lean_not_owed` and `glm_use` are recorded, acceptance quotes the study with 23 of 23 marks, and the item advances `tested -> measured -> absorbed` into `source_material/done/hiding_in_floats`, absorbed into `reasoning/exact_compare`, `reasoning/exact_surd`, `reasoning/exact_input`, `reasoning/exact_bound`, `reasoning/exact_simplex`, `reasoning/elf_program`, `reasoning/reach_program` and `reasoning/cross_domain_atlas`. `reasoning/elf_program.py` reads the moved elf folder through `SOURCE_DONE_DIR`, the second prose source moves with the item in `reasoning/language_tasks.py`, and the study paths follow the move.
+
+**Seen.** All 23 of 23 declared marks hold in the manifest; acceptance is recorded; `glm_use` passes on `tool recognize 2.414213562373095 within 1/1000000000000`; all 14 named tests pass again at absorption (92 pytest tests across the five test files and 9 item scripts); `intake check` reports 0 errors.
+
+**Not run.** No held check ran and no Lean verification is claimed.
+
+**Next.** Read `intake status` and take the next supplied item whose closed studies can be accepted and absorbed without the owner or held checks; the remaining tested candidate is `squares_in_squares`, whose `workspace/` folder needs its register row and whose supplied-item paths need to follow the move.
+
 ## No round in flight — supplied pirg lattice item absorbed (17 December 2026, Phase 322)
 
 **The line.** Complete the next supplied `source_material/ToDo` item that does not wait on the owner or held checks: `pirg_lattice`.

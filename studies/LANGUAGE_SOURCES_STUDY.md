@@ -14,6 +14,8 @@
 
 *Created 16 December 2026 (Phase 304; pre-registered before code).*
 
+*Last altered 17 December 2026 (Phase 323: the second prose source moves with the absorbed `hiding_in_floats` item to `source_material/done/hiding_in_floats/sqloop/vendor/PACKBODY-CONTACT-MODEL.md`, and the stored measurement is re-taken).*
+
 *Last altered 16 December 2026 (Phase 310: the new `INDEFINITE_INTEGRAL_STUDY.md` manifest and the indefinite-integral form join the harvest; the live total is 1,583, structured 1,214, prose 45 and YAML 324, and the stored measurement is re-taken. The indefinite-integral round is in `INDEFINITE_INTEGRAL_STUDY.md`).*
 
 *Last altered 16 December 2026 (Phase 309: the new `SCHOOL_PHRASES_STUDY.md` manifest joins the harvest; the Phase 304 live check is scoped to its own study and witness records, the live total is 1,583 and the stored measurement is re-taken. The spoken-power round is in `SCHOOL_PHRASES_STUDY.md`).*
@@ -36,7 +38,7 @@ This study is Phase 304. It takes the direction noted after Phase 303: prose was
 
 The declarations are in `reasoning/language_tasks.py`, written before `reasoning/language_sources.py`:
 
-* the second prose source: `source_material/ToDo/hiding_in_floats/sqloop/vendor/PACKBODY-CONTACT-MODEL.md`, read as supplied, and its six bold-term bullet definitions: `walls`, `non-overlap`, `removal`, `l-strip`, `squeeze` and `choice of moves`;
+* the second prose source: `source_material/done/hiding_in_floats/sqloop/vendor/PACKBODY-CONTACT-MODEL.md`, read as supplied, and its six bold-term bullet definitions: `walls`, `non-overlap`, `removal`, `l-strip`, `squeeze` and `choice of moves`;
 * the study-manifest source: every `studies/*.yaml`, read for `id`, `title`, `question`, `verdict` and `deciding_figure`, with a declared minimum of 256 manifests (the 255 on disk plus this round's own);
 * the packing-witness source: `source_material/ToDo/squares_in_squares/workspace/sources/s299_T263.yaml`, term `W-candidate-n299`, with its `n`, exact rational `side`, `square_size`, `squares` count, representation, scalar and coordinates;
 * eight language questions (`L1`–`L8`) with their required fragments and source addresses;

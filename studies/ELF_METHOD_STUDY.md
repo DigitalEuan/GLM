@@ -13,8 +13,9 @@
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
 **Code:** [`reach_program.py`](../src/glm_universal/reasoning/reach_program.py)
-**Supplied item:** `source_material/ToDo/hiding_in_floats/elf` (byte as supplied)
+**Supplied item:** `source_material/done/hiding_in_floats/elf` (byte as supplied)
 **Created 11 December 2026.**
+**Last altered 17 December 2026** (Phase 323: the supplied item is absorbed and filed in `source_material/done/hiding_in_floats`, so its path follows the move).
 **Last altered 15 December 2026** (Phase 297: §8 declares and measures the wider goal-directed search; 196560 is priced at 6 exact steps and 196883 at 8, so all seven landmarks are priced and R6–R8 hold).
 
 ---

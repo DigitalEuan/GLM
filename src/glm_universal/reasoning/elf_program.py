@@ -38,6 +38,10 @@ name it, and :func:`score_submission` records both.  The second file changed in
 commit ``a0d5c059`` on 11 December 2026, after the study's first measurement,
 so its total is re-measured here.
 
+Last altered 17 December 2026 (Phase 323: the supplied item is absorbed and
+filed in ``source_material/done/hiding_in_floats``, so ``ELF_DIR`` reads it
+through ``SOURCE_DONE_DIR``).
+
 Last altered 15 December 2026 (the supplied ``submission.csv`` changed in
 ``a0d5c059``; its total is re-measured at 180,961).
 """
@@ -51,7 +55,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, Mapping, Optional, Sequence, Tuple
 
-from ..constants import SOURCE_TODO_DIR
+from ..constants import SOURCE_DONE_DIR
 
 __all__ = [
     "DECLARED_FILE",
@@ -74,7 +78,7 @@ __all__ = [
 ]
 
 #: The supplied item, byte as supplied.  One definition (D21).
-ELF_DIR = SOURCE_TODO_DIR / "hiding_in_floats" / "elf"
+ELF_DIR = SOURCE_DONE_DIR / "hiding_in_floats" / "elf"
 
 #: The file the item's own validation report is written about: 1,000 valid
 #: programs, 196,967 instructions.

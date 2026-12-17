@@ -13,8 +13,9 @@
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
 **Code:** [`elf_program.py`](../src/glm_universal/reasoning/elf_program.py)
-**Supplied item:** `source_material/ToDo/hiding_in_floats/elf` (byte as supplied)
+**Supplied item:** `source_material/done/hiding_in_floats/elf` (byte as supplied)
 **Created 11 December 2026.**
+**Last altered 17 December 2026** (Phase 323: the supplied item is absorbed and filed in `source_material/done/hiding_in_floats`, so its path follows the move).
 **Last altered 15 December 2026** (the supplied `submission.csv` changed in
 `a0d5c059` on 11 December 2026; its total is re-measured at 180,961, not
 185,797, and the study, test and records follow).

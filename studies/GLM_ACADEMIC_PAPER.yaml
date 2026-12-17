@@ -37,8 +37,14 @@ file_refs:
   - reasoning/cross_domain_atlas.py
   - reasoning/deep_dive.py
   - reasoning/definition_harvest.py
+  - reasoning/elf_program.py
+  - reasoning/exact_bound.py
+  - reasoning/exact_compare.py
   - reasoning/exact_input.py
+  - reasoning/exact_simplex.py
+  - reasoning/exact_surd.py
   - reasoning/indefinite_integral_tasks.py
+  - reasoning/language_tasks.py
   - reasoning/nl_composition.py
   - reasoning/pirg_decide.py
   - reasoning/prose_code_tasks.py
@@ -47,6 +53,7 @@ file_refs:
   - reasoning/prose_paragraphs.py
   - reasoning/prose_shape_tasks.py
   - reasoning/prose_shapes.py
+  - reasoning/reach_program.py
   - reasoning/residue_anchor.py
   - reasoning/salvage_second.py
   - reasoning/school_forms.py
@@ -533,6 +540,8 @@ sections:
   heading: 20. Escalation and Ladders
 - anchor: 21-addressing-the-geometry-as-an-index
   heading: '21. Addressing: The Geometry as an Index'
+- anchor: 2076-the-supplied-hiding-in-floats-item-completed-phase-323
+  heading: 20.76 The supplied hiding in floats item completed (Phase 323)
 - anchor: 2075-the-supplied-pirg-lattice-item-completed-phase-322
   heading: 20.75 The supplied pirg lattice item completed (Phase 322)
 - anchor: 2074-the-supplied-forty-questions-item-completed-phase-321

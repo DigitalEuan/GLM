@@ -13,8 +13,11 @@
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
 **Code:** [`exact_compare.py`](../src/glm_universal/reasoning/exact_compare.py), reached as `tool compare`; [`exact_input.py`](../src/glm_universal/reasoning/exact_input.py), reached as `tool recognize` and `tool measurement`
-**Supplied item:** `source_material/ToDo/hiding_in_floats` (byte as supplied)
+**Supplied item:** `source_material/done/hiding_in_floats` (byte as supplied)
 **Created 10 December 2026.**
+**Last altered 17 December 2026** (Phase 323: the item is absorbed and filed in
+`source_material/done/hiding_in_floats`; D1-D5 are stated met beside the other
+marks, so all 23 of 23 declared marks D1-D5, M1-M6, X1-X6 and C1-C6 hold).
 **Last altered 16 December 2026** (Phase 311 measured §9's LLL decimal
 recognizer and approximate-input floor: 6 of 6 marks, 18 tests, `tool
 recognize` and `tool measurement`; Phase 297 measured the `Process-Based
@@ -114,7 +117,7 @@ comparison):
 | **D4** | the router answers, the unknown notation is refused | answered; refused with the notations named |
 | **D5** | no float literal, no `float()` call | none |
 
-All five hold; `holds` is true.
+All five hold; `holds` is true. D1, D2, D3, D4 and D5 met, so all 23 of 23 declared marks D1-D5, M1-M6, X1-X6 and C1-C6 hold.
 
 ## 5. Against the GLM
 
@@ -420,6 +423,8 @@ it at all. Neither is a reading, and the census counts both.
 | `pirg_lattice/` | 19 files: 11 Python, 4 JSON | moved out (absorbed as the `pirg_lattice` item, filed in `done/pirg_lattice`) |
 | `sqloop/` | 117 files: 64 JSON, 36 Python, 5 C++ | named |
 | `square_packing/` | 4 files: 2 markdown, one Word, one HTML | no code |
+
+*Last altered 17 December 2026 (Phase 323: the supplied item is absorbed and filed in `source_material/done/hiding_in_floats`, so its path follows the move; D1-D5 are stated met, so all 23 of 23 declared marks hold).*
 
 *Last altered 17 December 2026 (Phase 322: the `pirg_lattice` folder row is `moved out`, because the item is absorbed and filed in `done/pirg_lattice`).*
 

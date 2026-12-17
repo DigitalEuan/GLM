@@ -101,7 +101,7 @@
     "missing": [],
     "passed": true,
     "question": "what is non-overlap?",
-    "text": "non overlap: prose definition (bullet:bold-term): for every pair `{i, j}` there is an owner `A ∈ {i, j}`, the other square `B`, and one of the four outward normals `m_Af` of `A`, with; harvested: prose:source_material/ToDo/hiding_in_floats/sqloop/vendor/PACKBODY-CONTACT-MODEL.md#l40"
+    "text": "non overlap: prose definition (bullet:bold-term): for every pair `{i, j}` there is an owner `A ∈ {i, j}`, the other square `B`, and one of the four outward normals `m_Af` of `A`, with; harvested: prose:source_material/done/hiding_in_floats/sqloop/vendor/PACKBODY-CONTACT-MODEL.md#l40"
    },
    {
     "answered": true,
@@ -201,7 +201,7 @@
   "S6"
  ],
  "marks_missed": [],
- "module_digest": "4b40b04e09d9fcfcaf8a311cb77296208080cdbfc45f0cfe8cb51338757e62b0",
+ "module_digest": "f9d810056ca555b14fc4fe0ef661a0343698f4927778b035019f81a0477a0a09",
  "of": 6,
  "phase": 305,
  "prior_studies": {

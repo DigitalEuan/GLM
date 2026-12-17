@@ -16,6 +16,8 @@
 
 *Created 12 December 2026 by `python3 -m glm_universal.intake scaffold rgb_study` (directive D22), and written the same day from the item's two documents and its scripts. The marks of §3 are fixed before any code of the GLM's round exists.*
 
+*Last altered 17 December 2026 (Phase 323: the supplied elf paths follow the absorbed `hiding_in_floats` item to `source_material/done/hiding_in_floats`).*
+
 *Last altered 15 December 2026 (Phase 292: §20 -- U4 re-taken on the current tree; 244 of 245 CLI cases pass, one pinned case stopped by the held corpus measurement).*
 
 ## 0. What this document is
@@ -388,7 +390,7 @@ output written outside the tree.
 * **A name that is not one file.** The squares submission CSV is real data in
   the tree, but its schema is `id,n,square_id,x,y,angle`, so it is not the
   puzzle file. A file named `submission.csv` also sits in the elf item
-  (`source_material/ToDo/hiding_in_floats/elf/`), where it holds 1,000 programs
+  (`source_material/done/hiding_in_floats/elf/`), where it holds 1,000 programs
   and its `1_submission.csv` holds the 196,967 instructions the elf study
   counts. So the name `submission.csv` names more than one item's file, and the
   squares one must be named by its folder. The puzzle table the item's step 41
@@ -470,7 +472,7 @@ raw PCM sha256 `525c0fac23cb5d70…`), with nothing written into `source_materia
   recording, not a claim about audio.
 
 **5. The puzzle path, on real puzzles.** The item's puzzle table is
-`source_material/ToDo/hiding_in_floats/elf/puzzles.csv` (1,000 rows, columns
+`source_material/done/hiding_in_floats/elf/puzzles.csv` (1,000 rows, columns
 `starting_values`, `targets`; source sha256 `b0c70d849eca…`, 27,554 distinct
 values). Both mappings invert exactly **and the perspective reads nothing**: at
 checkpoint 1/8 the ordinal view has **0** relation hits, **0** contexts and
