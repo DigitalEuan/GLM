@@ -72,6 +72,16 @@ class PirgDecisionTest(unittest.TestCase):
         self.assertIn("inconclusive", miss.text)
         self.assertEqual(miss.figures.get("status"), "inconclusive")
 
+    def test_inconclusive_figures_do_not_carry_the_order(self) -> None:
+        hit = toolbox.run_tool("tool compare capped 100 1/3, 1/2")
+        self.assertEqual(hit.figures.get("exact_order"), "below")
+        miss = toolbox.run_tool("tool compare capped 3 9/20, 2/5")
+        self.assertTrue(miss.ok)
+        self.assertEqual(miss.figures.get("status"), "inconclusive")
+        self.assertNotIn("exact_order", miss.figures)
+        self.assertNotIn("above", miss.text.lower())
+        self.assertNotIn("below", miss.text.lower())
+
     def test_tool_refusals_are_named(self) -> None:
         for arg, fragment in (
                 ("0", "cap"), ("-1", "cap"), ("abc", "cap"),

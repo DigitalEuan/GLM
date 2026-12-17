@@ -352,7 +352,7 @@
 # Also 17 December 2026 (Phase 315: the remaining `hiding_in_floats` open computation --
 # the capped decision lattice of `pirg_lattice` -- is carried in
 # `reasoning/pirg_decide.py` as `tool compare capped <N> <a>, <b>` with two English
-# routes; marks C1-C6 in `EXACT_COMPARE_STUDY.md` §11, 8 tests; ordinary `tool compare`
+# routes; marks C1-C6 in `EXACT_COMPARE_STUDY.md` §11, 9 tests; ordinary `tool compare`
 # holds its 5 of 5 D marks).
 
 schema: glm-work/v1

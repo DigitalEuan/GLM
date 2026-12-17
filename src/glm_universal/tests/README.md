@@ -13,7 +13,7 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
-*Last altered 17 December 2026 (Phase 315): the row for `test_pirg_decide.py` counts 8 tests — the five supplied battery cases, marks C1-C6 of `EXACT_COMPARE_STUDY.md` §11, the 6,400-decision soundness grid, `tool compare capped` with two English routes and named refusals, no float site or certain float division, and the ordinary comparison unchanged.*
+*Last altered 17 December 2026 (Phase 315): the row for `test_pirg_decide.py` counts 9 tests — the five supplied battery cases, marks C1-C6 of `EXACT_COMPARE_STUDY.md` §11, the 6,400-decision soundness grid, `tool compare capped` with two English routes and named refusals, no float site or certain float division, and the ordinary comparison unchanged.*
 
 *Last altered 17 December 2026 (Phase 314): the row for `test_cross_domain_atlas.py` counts 8 tests — the ten supplied cross-domain witnesses, marks X1-X6 of `EXACT_COMPARE_STUDY.md` §10, `tool atlas` and its English route, a malformed argument refusal, and no float site or certain float division.*
 
@@ -472,7 +472,7 @@ if this README drifts from them.
 | `test_vision_faculties.py` | 14 | Tests for the three faculties ported from `glm_vision_experiments_v14` | — |
 | `test_vision_grid.py` | 7 | Tests for the grid half at scale on the 50 supplied ARC_50 tasks (`tool vision grid`) | 17 December 2026 |
 | `test_cross_domain_atlas.py` | 8 | Tests for the ten cross-domain atlas witnesses (`tool atlas`) | 17 December 2026 |
-| `test_pirg_decide.py` | 8 | Tests for the capped rational comparison (`tool compare capped`) | 17 December 2026 |
+| `test_pirg_decide.py` | 9 | Tests for the capped rational comparison (`tool compare capped`) | 17 December 2026 |
 | `test_word_address.py` | 8 | Tests for the certificate carried by a word's nearest list | — |
 | `test_bit_cost.py` | 12 | Tests for the wobble study's bit-cost instrument (`reasoning/bit_cost`) | 15 December 2026 |
 | `test_layer_escalation.py` | 13 | Tests for the layer-escalation instrument (`reasoning/layer_escalation`) | 15 December 2026 |

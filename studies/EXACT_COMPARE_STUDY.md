@@ -355,8 +355,8 @@ comparison under the query kinds that already ask whether one quantity is
 below another. This section carries its `decide(x, boundary, N)` oracle as a
 capped rational comparison, reachable as `tool compare capped <N> <a>, <b>`
 and two English routes. Ordinary `tool compare` is unchanged. The capped lane
-answers only for exact rational sides; it refuses a notation with no rational
-value by name.
+answers only for non-negative exact rational sides; it refuses a notation with
+no rational value, and a negative value, by name.
 
 Why a new module and not a change to `exact_compare`: the uncapped engine and
 its five marks stay as they are, and the capped oracle has its own witness
@@ -368,7 +368,7 @@ measurement is touched.
 | **C1** | The five supplied battery cases of `PIRG_LATTICE_STUDY.md` §3 come out exactly: `1/3 < 1/2` at cap 100 is `cert_event` with `[0/1, 1/3]`; `1/3 < 1/3 + 2^-60` at cap `2^30` is `cert_event` with `[0/1, 1/3]`; `1/3 < 1/3 - 2^-60` at cap `2^30` is `cert_not_event` with `[0/1, 1/3]`; `1000001/1000003 < 1/2` at cap 3 is `cert_not_event` with `[2/3, 1/1]`; and `9/20 < 2/5` at cap 3 is `inconclusive` with `[1/3, 1/2]`. |
 | **C2** | The oracle is sound on a declared finite battery: over every pair from 16 declared non-negative rational values and 20 boundary values, and caps 1 to 20, every certified answer agrees with exact `Fraction` comparison, every bracket has `|cb - ad| = 1` and contains the value, and no wrong certificate is issued. |
 | **C3** | The cap is the capability: `9/20` against `2/5` is `inconclusive` at cap 3 where exact comparison is above, and the same pair is certified `cert_not_event` at cap 20. |
-| **C4** | The tool and routes answer: `tool compare capped 100 1/3, 1/2` returns `cert_event` with its witness; `tool compare capped 3 9/20, 2/5` returns `inconclusive`; a non-positive, non-integer or missing cap is refused by name, a negative value is refused by name, and a side that is not an exact rational (such as `pi`) is refused by name; the two English routes reach the tool. |
+| **C4** | The tool and routes answer: `tool compare capped 100 1/3, 1/2` returns `cert_event` with its witness; `tool compare capped 3 9/20, 2/5` returns `inconclusive` and its figures omit `exact_order`; a non-positive, non-integer or missing cap is refused by name, a negative value is refused by name, and a side that is not an exact rational (such as `pi`) is refused by name; the two English routes reach the tool. |
 | **C5** | No float site, no `float()` call and no certain float division sits in `reasoning/pirg_decide.py`. |
 | **C6** | The ordinary comparison is unchanged: `EXACT_COMPARE_STUDY` still holds its five D marks, `tool compare 1/3 + 2^-60, 1/3` still answers, and `is 1/3 below 1/2` still routes to `tool compare 1/3, 1/2`. |
 
@@ -383,7 +383,9 @@ refuses a negative value by name rather than return a wrong boundary
 answer, C2's grid is the 16 declared non-negative values, and C4 names the
 negative-value refusal. C3's first draft said the exact comparison was
 `below` for `9/20` against `2/5`; `9/20` is greater, so the wording is
-`above`.
+`above`. After review, C4 also checks that the inconclusive tool result
+omits `exact_order` from its figures, and the tool accepts only the exact
+word `capped` as the lane selector.
 
 Measured 17 December 2026 by `pirg_decide.capped_report()`:
 
@@ -392,11 +394,11 @@ Measured 17 December 2026 by `pirg_decide.capped_report()`:
 | **C1** | met: all five battery cases match their declared verdicts and brackets |
 | **C2** | met: 6,400 grid decisions checked, 0 wrong certificates, 0 bad witnesses |
 | **C3** | met: cap 3 inconclusive with exact order above; cap 20 `cert_not_event` with `[4/9, 9/20]` |
-| **C4** | met: `tool compare capped` answers the event and the inconclusive case, refuses bad caps, a missing cap, `pi` and a negative value, and both English routes reach it |
+| **C4** | met: `tool compare capped` answers the event and the inconclusive case, omits `exact_order` from the inconclusive figures, refuses bad caps, a missing cap, `pi` and a negative value, and both English routes reach it |
 | **C5** | met: no float site and no certain float division in `reasoning/pirg_decide.py` |
 | **C6** | met: the ordinary comparison still holds 5 of 5 D marks, answers `1/3 + 2^-60` above `1/3` and keeps `is 1/3 below 1/2` on `tool compare` |
 
-All six hold; `holds` is true. `tests/test_pirg_decide.py` adds 8 tests,
+All six hold; `holds` is true. `tests/test_pirg_decide.py` adds 9 tests,
 all passing. No Lean file is owed: this is an exact computation over
 supplied data, not a finite theorem claim.
 
@@ -419,6 +421,6 @@ it at all. Neither is a reading, and the census counts both.
 | `sqloop/` | 117 files: 64 JSON, 36 Python, 5 C++ | named |
 | `square_packing/` | 4 files: 2 markdown, one Word, one HTML | no code |
 
-*Last altered 17 December 2026 (Phase 315: §11 carries the capped comparison from `pirg_lattice` in `reasoning/pirg_decide.py` and `tool compare capped`; marks C1-C6 all hold, 8 tests pass, and the item's §6 open line is closed).*
+*Last altered 17 December 2026 (Phase 315: §11 carries the capped comparison from `pirg_lattice` in `reasoning/pirg_decide.py` and `tool compare capped`; marks C1-C6 all hold, 9 tests pass, and the item's §6 open line is closed).*
 
 *Last altered 17 December 2026 (Phase 314: §10 carries the ten cross-domain witnesses of the supplied atlas in `reasoning/cross_domain_atlas.py` and `tool atlas`; marks X1-X6 all hold, 8 tests pass, and the folder row is no longer unread).*

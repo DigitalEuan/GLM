@@ -590,7 +590,7 @@ def _compare(arg: str) -> ToolResult:
     """
     from ..reasoning import exact_compare as ec
     text = arg.strip()
-    if text.lower().startswith("capped"):
+    if text.lower() == "capped" or text.lower().startswith("capped "):
         from ..reasoning import pirg_decide as pd
         rest = text[len("capped"):].strip()
         parts = rest.split(None, 1)
@@ -599,7 +599,8 @@ def _compare(arg: str) -> ToolResult:
                 False, "refused: give a positive cap and two exact rationals, "
                 "as 'tool compare capped 100 1/3, 1/2'")
         cap_text, pair = parts
-        if not cap_text.isdigit() or int(cap_text) < 1:
+        if (not cap_text.isascii() or not cap_text.isdigit()
+                or int(cap_text) < 1):
             return ToolResult(
                 False, f"refused: cap must be a positive integer, not "
                 f"{cap_text!r}")
@@ -614,12 +615,14 @@ def _compare(arg: str) -> ToolResult:
             answer = pd.compare_capped(left, right, int(cap_text))
         except pd.PirgDecisionError as error:
             return ToolResult(False, f"refused: {error}")
-        return ToolResult(True, pd.tool_text(answer), {
+        figures = {
             "left": answer["left"], "right": answer["right"],
             "cap": answer["cap"], "verdict": answer["verdict"],
             "status": answer["status"], "witness": answer["witness"],
-            "determinant": answer["determinant"],
-            "exact_order": answer["exact_order"]})
+            "determinant": answer["determinant"]}
+        if answer["status"] != "inconclusive":
+            figures["exact_order"] = answer["exact_order"]
+        return ToolResult(True, pd.tool_text(answer), figures)
     if "," not in text:
         return ToolResult(
             False, "refused: give two written reals, as 'tool compare 1/3 + "

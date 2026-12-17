@@ -248,6 +248,7 @@ def capped_report() -> Dict[str, object]:
     c4 = (
         r1.ok and "cert_event" in r1.text and "witness" in r1.text
         and r2.ok and "inconclusive" in r2.text
+        and "exact_order" not in r2.figures
         and all(not result.ok and "refused" in result.text for result in bad_caps)
         and not missing.ok and "cap" in missing.text
         and not irrational.ok and "exact rational" in irrational.text

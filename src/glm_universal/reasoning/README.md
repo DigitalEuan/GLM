@@ -13,7 +13,7 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
-*Last altered 17 December 2026 (Phase 315): `pirg_decide.py` added and counted here -- the capped rational comparison from the supplied `pirg_lattice` decision oracle, on the answering path as `tool compare capped` with two English routes, marks C1-C6 in `EXACT_COMPARE_STUDY.md` §11 and 8 tests; the module count is 345.*
+*Last altered 17 December 2026 (Phase 315): `pirg_decide.py` added and counted here -- the capped rational comparison from the supplied `pirg_lattice` decision oracle, on the answering path as `tool compare capped` with two English routes, marks C1-C6 in `EXACT_COMPARE_STUDY.md` §11 and 9 tests; the module count is 345.*
 
 *Last altered 17 December 2026 (Phase 314): `cross_domain_atlas.py` added and counted here -- the ten cross-domain witnesses of the supplied exact-arithmetic atlas recomputed in Fraction, on the answering path as `tool atlas` with the English route, marks X1-X6 in `EXACT_COMPARE_STUDY.md` §10 and 8 tests; the module count is 344.*
 

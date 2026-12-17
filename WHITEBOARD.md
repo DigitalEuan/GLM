@@ -8,7 +8,7 @@
 
 **What was built.** `reasoning/pirg_decide.py` ports `decide(x, boundary, cap)` with the Farey bracket, determinant and `inconclusive` refusal. `tool compare capped <N> <a>, <b>` and the routes `is 9/20 below 2/5 at cap 3` and `compare 1/3 and 1/2 at cap 100` answer. Negative values and non-rational sides are refused by name because the supplied bracket covers non-negative rationals only. Ordinary `tool compare` is unchanged; no report subject or held report answer was touched.
 
-**Seen.** All 6 of 6 C marks hold: the five battery cases match, the 6,400-decision grid has 0 wrong certificates and 0 bad witnesses, cap 3 is `inconclusive` for `9/20` against `2/5` while cap 20 certifies `cert_not_event`, refusals name their faults, and no float site or certain float division sits in the module. `test_pirg_decide.py` adds 8 tests; all pass beside `test_exact_compare.py` (22 tests total in that run). `GLM.py -q` reaches the lane through both English routes.
+**Seen.** All 6 of 6 C marks hold: the five battery cases match, the 6,400-decision grid has 0 wrong certificates and 0 bad witnesses, cap 3 is `inconclusive` for `9/20` against `2/5` while cap 20 certifies `cert_not_event`, the inconclusive figures omit `exact_order`, refusals name their faults, and no float site or certain float division sits in the module. `test_pirg_decide.py` adds 9 tests; all pass beside `test_exact_compare.py` (23 tests total in that run). `GLM.py -q` reaches the lane through both English routes.
 
 **Not run.** No held check ran and no Lean verification is claimed.
 
