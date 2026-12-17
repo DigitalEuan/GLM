@@ -12,6 +12,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 17 December 2026 (owner decision: keep the junction as the honest answer; do not merge, rename or re-encode any register row or add a measurand or unit coordinate; undeclared junctions stay read as distinct; leave the remaining 100 full-register junctions as future declarations if needed).*
+
 *Last altered 31 October 2026 (repository check: run commands rewritten to start from the repository root, `PYTHONPATH=src` and `src/GLM.py`; the text is otherwise unchanged.)*
 
 ---
@@ -311,8 +313,10 @@ all 102 physics junctions; `unit` separates only 8; in **87** of the 104 the
 members differ in nothing but name, symbol and gloss. The physics carrier is a
 dimension vector with a domain code, so two quantities of the same dimension
 and domain coincide; carrying the unit would split 8 junctions, and the rest
-would need a coordinate for the measurand itself. Whether the registers should
-carry one is the owner's decision (§7.7).
+would need a coordinate for the measurand itself. The owner's decision of
+17 December 2026 is to keep the junction as the honest answer: do not merge,
+rename or re-encode any register row, and do not add a measurand or unit
+coordinate. Undeclared junctions stay read as distinct.
 
 ### 7.5 The questions (Q1)
 
@@ -363,9 +367,10 @@ moves. What it leaves:
   register larger than the sample must re-take both tables, and each new
   junction a read can answer should get a declaration (until then it is read
   as distinct, which is never wrong, only less informative).
-* **The registers' decision.** 87 of the 104 junctions differ only in name,
-  symbol and gloss: either the encoding gains a coordinate for the measurand,
-  or the junctions stay as the honest answer. No row was merged or re-encoded
-  in this round.
+* **The registers' decision (owner, 17 December 2026).** Keep the junction as
+  the honest answer. Do not merge, rename or re-encode any register row, and
+  do not add a measurand or unit coordinate. Undeclared junctions stay read as
+  distinct, and the remaining 100 full-register junctions stay open as future
+  declarations if needed. No register row was merged or re-encoded.
 * **The other readings of the ladder** (escalation reports, `nearest`) do not
   read junctions yet; that rides with item 1 of `STATUS.md` §2.1.

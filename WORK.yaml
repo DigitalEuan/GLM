@@ -448,31 +448,40 @@
 # from the typed planner and grammar, the three D24 aim pointers are placed in
 # `AGENTS.md`, `ITERATE.md` and `STATUS.md`, and the item is filed in
 # `source_material/done/glm_patch`; the census and full retake stay locked).
+#
+# Also 17 December 2026 (Phase 328: the owner records the four decisions --
+# junction coordinates stay undeclared and read as distinct; register-world
+# discrepancies stay report-only; the aluminium melting point stays 933.437 K
+# with the 9/250 K gap reported; the planner keeps its DC power answer and
+# refuses only explicit alternating magnitudes with no phase angle. Q-005 is
+# answered and the four decisions are recorded as D-012 to D-015).
 
 schema: glm-work/v1
-last_altered: 17 December 2026  # Phase 327: glm_patch absorbed; derive reader attribution fixed
+last_altered: 17 December 2026  # Phase 328: four owner decisions recorded; Q-005 answered
 
 # The active task card: tools brief prints this first.  The row names one
 # entry below; the focus, next action, files and checks stay structured.
 active_task:
   row: supplied-items
-  phase: 327
-  focus: "Absorb the supplied `glm_patch` item as directed: retest and fix where needed, open the `GLM_PATCH_REVIEW` study manifest, run the focused checks, update the intake record and commit locally."
+  phase: 328
+  focus: "Record the owner's four decisions on junction coordinates, register-world write-back, the aluminium melting point and the planner's DC power question."
   next_action: "Verify `report-query-escalation` and record `rgb_study` U4, then take `erdos_lefttosolve_study` Lane A, `formula_wheel` split, `HISTORY_RECORDED_NOW_V4_STUDY` self-contained parts, and `GLM_IMPROVEMENT_ROADMAP` P7 split; the census and full retake stay locked."
   files:
     - WORK.yaml
-    - source_material/INTAKE.yaml
-    - studies/GLM_PATCH_REVIEW.md
-    - studies/GLM_PATCH_REVIEW.yaml
-    - studies/TIE_FORWARD_STUDY.md
-    - studies/TIE_FORWARD_STUDY.yaml
-    - src/glm_universal/reasoning/derive_dashboard.py
-    - src/glm_universal/tests/test_derive_dashboard.py
+    - STATUS.md
+    - WHITEBOARD.md
+    - studies/COORDINATE_JUNCTION_STUDY.md
+    - studies/COORDINATE_JUNCTION_STUDY.yaml
+    - studies/REGISTER_WORLD_STUDY.md
+    - studies/REGISTER_WORLD_STUDY.yaml
+    - studies/CELSIUS_REGISTER_STUDY.md
+    - studies/CELSIUS_REGISTER_STUDY.yaml
+    - studies/TYPED_OPERATORS_STUDY.md
+    - studies/TYPED_OPERATORS_STUDY.yaml
   checks:
-    - "PYTHONPATH=src .venv/bin/python -m glm_universal.intake check"
     - "PYTHONPATH=src .venv/bin/python -m glm_universal.tools brief --check"
-    - "PYTHONPATH=src .venv/bin/python -m pytest src/glm_universal/tests/test_derive_dashboard.py src/glm_universal/tests/test_derive_rule.py src/glm_universal/tests/test_derive_tasks.py src/glm_universal/tests/test_derive_facade.py -q"
-    - "PYTHONPATH=src .venv/bin/python -m glm_universal.tools directives"
+    - "PYTHONPATH=src .venv/bin/python -m glm_universal.corpus.study_manifest --check"
+    - "PYTHONPATH=src .venv/bin/python -m glm_universal.tools dates"
 
 decisions:
   - id: D-001
@@ -530,6 +539,26 @@ decisions:
     row: supplied-items
     decision: "The owner reports `Lorentz boosts.pdf` moved to `done` and `GLM-main.zip` renamed `GMHGL.zip`, left in `ToDo` for later review."
     why: "The owner's filing note; no session file move is needed now."
+  - id: D-012
+    date: 17 December 2026
+    row: supplied-items
+    decision: "Junction coordinates: keep the junction as the honest answer. Do not merge, rename or re-encode any register row, and do not add a measurand or unit coordinate. Undeclared junctions stay read as distinct. Leave the remaining 100 full-register junctions as future declarations if needed."
+    why: "The owner's decision on the register junction question."
+  - id: D-013
+    date: 17 December 2026
+    row: supplied-items
+    decision: "Register-world write-back: keep the report-only rule. Do not write any discrepancies back into the element register. Leave the 24 ionization-energy discrepancies, 1 configuration discrepancy (Lr) and 11 precision-only atomic weight differences as reported until verified against primary sources."
+    why: "The owner's decision on writing discrepancies back."
+  - id: D-014
+    date: 17 December 2026
+    row: supplied-items
+    decision: "Aluminium melting point: leave the element register at 933.437 K as its frozen source gives it, and keep the 9/250 K (0.036 K) discrepancy against ITS-90 (933.473 K) reported without modifying the register or the Lean file GLM.CelsiusRegister.aluminium_gap. It can be amended later in a deliberate, source-verified register update."
+    why: "The owner's decision on the aluminium gap."
+  - id: D-015
+    date: 17 December 2026
+    row: supplied-items
+    decision: "Planner's DC power question: keep the current answer (given voltage = 230 volts and current = 2 amperes, what is the power returns 460 W, correct for direct current). Do not break the existing evaluation pin. Refuse only if a question explicitly specifies alternating with magnitudes only and no phase angle."
+    why: "The owner's decision on the planner's power question."
 
 open_questions:
   - id: Q-001
@@ -563,7 +592,8 @@ open_questions:
     row: supplied-items
     question: "Which option does the owner choose for the four owner decisions: junction coordinate or keep the junction; write discrepancy back or report only; leave the aluminium melting point or amend it; keep the planner's DC power answer or refuse an alternating question with magnitudes only?"
     needs: owner
-    status: open
+    status: answered
+    answer: "Owner decision 17 December 2026 (D-012 to D-015): keep the junction as the honest answer and leave the remaining 100 full-register junctions as future declarations if needed; keep register-world discrepancies report-only; leave the aluminium melting point at 933.437 K with the 9/250 K gap reported; keep the planner's DC power answer and refuse only explicit alternating magnitudes with no phase angle."
 
 items:
 
@@ -740,10 +770,3 @@ waiting:
     way: owner
     studies: [CORPUS_KNOWLEDGE_STUDY]
     next: "Owner reports on 17 December 2026 that Lorentz boosts.pdf is moved to done/ and GLM-main.zip is renamed GMHGL.zip and left in ToDo for later review; no session move is needed now."
-
-  - id: decisions
-    title: "Four decisions: junction coordinates, register-world write-back, the aluminium melting point, the planner's DC power question"
-    section: "2.3"
-    way: owner
-    studies: [COORDINATE_JUNCTION_STUDY, REGISTER_WORLD_STUDY, CELSIUS_REGISTER_STUDY, TYPED_OPERATORS_STUDY]
-    next: "Each study's §7.4 or §6 states the choice; none is a measurement a session here can settle."

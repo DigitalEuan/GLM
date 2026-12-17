@@ -1,6 +1,18 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — four owner decisions recorded (17 December 2026, Phase 328)
+
+**The line.** Record the owner's four decisions on junction coordinates, register-world write-back, the aluminium melting point and the planner's DC power question.
+
+**What was recorded.** `WORK.yaml` records D-012 to D-015 and answers Q-005: keep the junction as the honest answer (no merge, rename or re-encoding of register rows; no measurand or unit coordinate; undeclared junctions stay distinct; the remaining 100 full-register junctions stay open as future declarations if needed); keep the register-world rule report-only (24 ionization-energy discrepancies, 1 configuration discrepancy for Lr and 11 precision-only atomic weight differences stay reported until verified against primary sources); keep the aluminium melting point at 933.437 K with the 9/250 K (0.036 K) gap against ITS-90 reported and do not modify the register or `GLM.CelsiusRegister.aluminium_gap`; keep the planner's DC power answer (230 V and 2 A return 460 W) and refuse only an explicit *alternating* question with magnitudes only and no phase angle. The four studies and `STATUS.md` §2.3 record the same decisions, and the `decisions` waiting row is removed.
+
+**Seen.** `brief --check` holds 16 rows, 4 waiting on the owner and 268 study manifests; `study_manifest --check` reports 268 documents and 268 manifests current; `tools dates` passes; `git diff --check` is clean.
+
+**Not run.** No code, register row or Lean file changed; no held check ran and no Lean verification is claimed.
+
+**Next.** Verify `report-query-escalation` against the rewritten query escalation cache and record `rgb_study` U4; then take `erdos_lefttosolve_study` Lane A, `formula_wheel` split, `HISTORY_RECORDED_NOW_V4_STUDY` self-contained parts, and `GLM_IMPROVEMENT_ROADMAP` P7 split; the census and full retake stay locked.
+
 ## No round in flight — supplied `glm_patch` item absorbed; targeted queryesc refresh finished (17 December 2026, Phase 327)
 
 **The line.** Absorb the supplied `glm_patch` item as directed: retest and fix where needed, open the `GLM_PATCH_REVIEW` study manifest, run the focused checks, update the intake record and commit locally.

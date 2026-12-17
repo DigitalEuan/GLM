@@ -12,6 +12,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 17 December 2026 (owner decision: keep the planner's DC power answer, given voltage = 230 volts and current = 2 amperes, what is the power returns 460 W; do not break the existing evaluation pin; refuse only if a question explicitly specifies alternating with magnitudes only and no phase angle).*
+
 *Last altered 31 October 2026 (repository check: 3 links repointed to where the files now live after the October 2026 reorganisation — the package under `src/glm_universal/`; the text is unchanged; its run commands now start from the repository root (`PYTHONPATH=src`).)*
 
 ---
@@ -174,10 +176,10 @@ product of unequal lengths, each by name. A bare *power* of phasors is
   lagging load to a target power factor) are the next widenings of the same
   algebra.
 * **The planner's own power**: *given voltage = 230 volts and current = 2
-  amperes, what is the power* is still answered 460 by the planner, correct
-  for direct current. A question that says *alternating* with magnitudes only
-  could be refused for an undeclared phase angle. That would change an earlier
-  verdict, so it is the owner's call and is not taken here.
+  amperes, what is the power* is still answered 460 W by the planner, correct
+  for direct current. **Owner decision (17 December 2026):** keep this answer
+  and do not break the existing evaluation pin. Refuse only a question that
+  explicitly specifies *alternating* with magnitudes only and no phase angle.
 * **The verifier's rank algebra** (`reasoning/verifier.py`) already separates
   `dot` from `moment` by tensor rank on the dimension side. Joining it to the
   value side, so that a relation's rank audit and its typed value come from

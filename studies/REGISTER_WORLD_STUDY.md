@@ -12,6 +12,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 17 December 2026 (owner decision: keep the report-only rule; do not write discrepancies back into the element register; leave the 24 ionization-energy discrepancies, 1 configuration discrepancy for Lr and 11 precision-only atomic weight differences as reported until verified against primary sources).*
+
 *Last altered 31 October 2026 (repository check: 5 links repointed to where the files now live after the October 2026 reorganisation — the package under `src/glm_universal/`; the text is unchanged; its run commands now start from the repository root (`PYTHONPATH=src`).)*
 
 ---
@@ -254,9 +256,12 @@ and no `sorry` (R8):
 * **A discrepancy is not a correction.** The report never says which side is
   wrong. Several of the 24 ionization-energy discrepancies look like older
   measured values the outside table has since replaced (tantalum, actinium,
-  thorium, francium); five are last-digit rounding differences. Whether to
-  write any of it back is the owner's decision, and nothing in this round
-  makes it.
+  thorium, francium); five are last-digit rounding differences. **Owner
+  decision (17 December 2026):** keep the report-only rule. Do not write any
+  discrepancies back into the element register. Leave the 24 ionization-energy
+  discrepancies, the 1 configuration discrepancy (Lr) and the 11 precision-only
+  atomic weight differences as reported until they are verified against
+  primary sources.
 * **The 34 world-silent atomic weights** hold mass numbers or isotope masses
   for radioactive elements. A second outside source — the mass of the
   longest-lived isotope — would let them be checked too.

@@ -12,6 +12,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 17 December 2026 (owner decision: leave the element register at 933.437 K as its frozen source gives it, and keep the 9/250 K (0.036 K) discrepancy against ITS-90 (933.473 K) reported without modifying the register or the Lean file `GLM.CelsiusRegister.aluminium_gap`; it can be amended later in a deliberate, source-verified register update).*
+
 *Last altered 31 October 2026 (repository check: 4 links repointed to where the files now live after the October 2026 reorganisation — the package under `src/glm_universal/`; the text is unchanged; its run commands now start from the repository root (`PYTHONPATH=src`).)*
 
 ---
@@ -158,9 +160,12 @@ The hydrogen value is the triple point as IPTS-68 assigned it (13.81 K), and
 the argon value is given to 0.1 K, so both are a precision or an older scale.
 The aluminium value is not: `933.437` and `933.473` differ by a transposition
 of the last two digits, and 0.036 K is seven times the rounding of a
-three-decimal value. The element register is left as it was — it is a frozen
-ingest of its source, and amending it is the owner's decision — and
-`GLM.CelsiusRegister.aluminium_gap` states the gap.
+three-decimal value. The element register stays at 933.437 K as its frozen
+source gives it, and `GLM.CelsiusRegister.aluminium_gap` states the 9/250 K
+(0.036 K) gap. **Owner decision (17 December 2026):** keep the register at
+933.437 K and keep the gap reported, without modifying the register or the
+Lean file `GLM.CelsiusRegister.aluminium_gap`; it can be amended later in a
+deliberate, source-verified register update.
 
 ## 5. What this moved
 
@@ -207,8 +212,10 @@ quantity, and which are related only by a conversion) is an entry of
   declaration like any other; a register in degrees Fahrenheit would take
   factor 5/9 and offset 45967/180, which
   `GLM.MeasurandKinds.fahrenheit_kelvin` already states.
-* **The element register's aluminium melting point**, 0.036 K from the ITS-90
-  value — a question for the owner, not an amendment this round makes.
+* **The element register's aluminium melting point**, 9/250 K (0.036 K) from
+  the ITS-90 value — **decided by the owner on 17 December 2026:** leave the
+  register at 933.437 K and keep the gap reported; a deliberate, source-verified
+  register update can amend it later.
 * **The ITS-90 vapour-pressure points** (helium 3–5 K, equilibrium hydrogen
   near 17 K and 20.3 K) are ranges defined by a relation, not points; a
   register of them would need a value with an interval, which the held

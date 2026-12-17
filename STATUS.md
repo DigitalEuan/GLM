@@ -11,6 +11,8 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
+*Last altered 17 December 2026 (Phase 328: the owner's four decisions are recorded: keep the junction as the honest answer and leave the remaining 100 full-register junctions as future declarations if needed; keep register-world discrepancies report-only; leave the aluminium melting point at 933.437 K with the 9/250 K gap reported; keep the planner's DC power answer and refuse only explicit alternating magnitudes with no phase angle. `Q-005` is answered and `D-012` to `D-015` hold the decisions).*
+
 *Last altered 17 December 2026 (Phase 327: the supplied `glm_patch` item is absorbed after retest and repair into D24, the three aim documents and `reasoning/derive_dashboard.py`, `reasoning/derive_rule.py`, `reasoning/derive_tasks.py` and `reasoning/derive_facade.py`, filed in `source_material/done/glm_patch`; the `GLM_PATCH_REVIEW` study manifest opens and the dashboard now names the meaning composition reader separately, so the canonical question path reads typed planner 23, nl composition 3, frames 7 and grammar 1 refusal).*
 
 *Last altered 17 December 2026 (Phase 326: the owner directions are recorded in `WORK.yaml` decisions D-005 to D-011 and the `supplied-files` waiting note; the owner reports `Lorentz boosts.pdf` in done and `GMHGL.zip` in ToDo; one targeted `tools queryesc --write` refresh for `rgb_study` U4 was approved and completed, writing `reasoning/_data/query_escalation.json`, while its single-case verification remains; the census and full retake stay locked).*
@@ -1589,15 +1591,24 @@ round from §2.1 or taken as a short round of its own.
   — goals from a second Lean development, or from a generator, scored against
   the anonymous-register controls.
   [`ANONYMOUS_REGISTER_STUDY.md`](studies/ANONYMOUS_REGISTER_STUDY.md).
-* **Decisions:** whether the registers should carry a coordinate that
-  separates the members of a junction, or keep the junction as the answer
-  ([`COORDINATE_JUNCTION_STUDY.md`](studies/COORDINATE_JUNCTION_STUDY.md)
-  §7.4); whether any discrepancy found against the outside sources is
-  ever written back into a register
-  ([`REGISTER_WORLD_STUDY.md`](studies/REGISTER_WORLD_STUDY.md) §6); the
-  element register's aluminium melting point, 933.437 K against ITS-90's
-  933.473 K ([`CELSIUS_REGISTER_STUDY.md`](studies/CELSIUS_REGISTER_STUDY.md)
-  §7); the planner's DC `power` asked an alternating question
+* **Decisions recorded (17 December 2026):** the owner keeps the junction as
+  the honest answer ([`COORDINATE_JUNCTION_STUDY.md`](studies/COORDINATE_JUNCTION_STUDY.md)
+  §7.7): no register row is merged, renamed or re-encoded, no measurand or unit
+  coordinate is added, undeclared junctions stay read as distinct, and the
+  remaining 100 full-register junctions stay open as future declarations if
+  needed. The register-world report stays report-only: no discrepancy is
+  written back into the element register, and the 24 ionization-energy
+  discrepancies, 1 configuration discrepancy (Lr) and 11 precision-only atomic
+  weight differences stay reported until verified against primary sources
+  ([`REGISTER_WORLD_STUDY.md`](studies/REGISTER_WORLD_STUDY.md) §6). The element
+  register stays at 933.437 K as its frozen source gives it, with the 9/250 K
+  (0.036 K) gap against ITS-90 (933.473 K) reported without changing the
+  register or `GLM.CelsiusRegister.aluminium_gap`; a deliberate,
+  source-verified register update can amend it later
+  ([`CELSIUS_REGISTER_STUDY.md`](studies/CELSIUS_REGISTER_STUDY.md) §7). The
+  planner keeps its DC power answer (230 V and 2 A return 460 W) and the
+  existing evaluation pin; it refuses only a question that explicitly says
+  *alternating* with magnitudes only and no phase angle
   ([`TYPED_OPERATORS_STUDY.md`](studies/TYPED_OPERATORS_STUDY.md) §6).
 * **Proposed for retirement:** candidate P's 42 PIPELINE laws, which could be
   re-read only through UBP pipelines the GLM does not implement
