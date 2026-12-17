@@ -2842,6 +2842,19 @@ def _arc_graph() -> ToolResult:
     return ToolResult(bool(report["holds"]), payload["text"], figures)
 
 
+def _erdos_lane(arg: str) -> ToolResult:
+    """``tool erdos lane``: the four supplied surveyed candidates, Lane A, exact."""
+    if arg.strip():
+        return ToolResult(False, "erdos lane: refused -- the four supplied "
+                          "survey candidates are the whole input; use "
+                          "`tool erdos lane`", {"usage": "tool erdos lane"})
+    from ..reasoning import erdos_lane_a as el
+    report = el.lane_a_report()
+    payload = el.lane_a_tool_text(report)
+    return ToolResult(bool(report["holds"]), payload["text"],
+                      dict(payload["figures"]))
+
+
 def _atlas(arg: str) -> ToolResult:
     """``tool atlas``: the ten supplied cross-domain exact witnesses."""
     from ..reasoning import cross_domain_atlas as ca
@@ -3954,6 +3967,18 @@ TOOLS: Tuple[Tool, ...] = (
          "values read exactly", "derive", (),
          "studies/WOBBLE_BIT_REVERSIBILITY_STUDY.md", _bit_cost,
          takes="nothing: the ordering is the declared counter or Gray code"),
+    # 17 December 2026 (Phase 330): `tool erdos lane`, the supplied
+    # erdos_lefttosolve_study Lane A reading, with every refusal, stall,
+    # wrong result and trap logged and marks A1-A6 first.
+    Tool("erdos lane", "reasoning.erdos_lane_a", "the supplied "
+         "erdos_lefttosolve_study Lane A reading of its four surveyed "
+         "candidates, marks first: finite Sidon enumeration, finite "
+         "arithmetic-progression products, Harborth identities and lattice "
+         "values at centred hexagonal numbers, prime-power orders <= 11 "
+         "with Bruck-Ryser, and the logged refusals, stall, trap and zero "
+         "wrong results", "derive, refusal", (),
+         "studies/ERDOS_LANE_A_STUDY.md", _erdos_lane,
+         takes="nothing: the four supplied survey candidates are the input"),
 )
 
 
@@ -4168,6 +4193,11 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
     # another surface matches it.
     (r"(?:what is |what's |read |show |give me )?(?:the )?spatial "
      r"arithmetic", "tool spatial arithmetic"),
+    # 17 December 2026 (Phase 330): the Erdos left-to-solve Lane A instrument.
+    (r"(?:run |show |read |give me )?(?:the )?erdos lane a(?: study| report)?",
+     "tool erdos lane"),
+    (r"(?:run |show |read )?lane a on (?:the )?erdos "
+     r"(?:problems|candidates|set)", "tool erdos lane"),
 )
 
 

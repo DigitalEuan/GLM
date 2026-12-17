@@ -460,32 +460,45 @@
 # the completed targeted refresh and passes 1/1, so `rgb_study` U4 is met in
 # RGB_STUDY §22; the item's own data stage remains study_drafted; the census
 # and full retake stay locked).
+#
+# Also 17 December 2026 (Phase 330: `erdos_lefttosolve_study` Lane A is run and
+# tested: `ERDOS_LANE_A_STUDY` holds 6 of 6 marks A1-A6 with 7 tests and
+# `tool erdos lane`; the four supplied candidates give 113 Sidon sets, 556 AP
+# checks with 0 perfect powers, 12 Harborth lattice cases, and Bruck-Ryser
+# excludes order 6 only while order 10 stalls; the logs hold 4 refusals, 1
+# stall, 1 trap and 0 wrong results; the item stays tested in ToDo, no Lean
+# verification or submission is claimed, and the census and full retake stay
+# locked).
 
 schema: glm-work/v1
-last_altered: 17 December 2026  # Phase 329: rgb_study U4 met after targeted refresh verification
+last_altered: 17 December 2026  # Phase 330: erdos_lefttosolve_study Lane A study and tool
 
 # The active task card: tools brief prints this first.  The row names one
 # entry below; the focus, next action, files and checks stay structured.
 active_task:
   row: supplied-items
-  phase: 329
-  focus: "Verify `report-query-escalation` against the completed queryesc refresh and record `rgb_study` U4 met."
-  next_action: "Take `erdos_lefttosolve_study` Lane A, `formula_wheel` split, `HISTORY_RECORDED_NOW_V4_STUDY` self-contained parts, and `GLM_IMPROVEMENT_ROADMAP` P7 split; the census and full retake stay locked."
+  phase: 330
+  focus: "Run `erdos_lefttosolve_study` Lane A on the surveyed four candidates for exact enumerations, candidate verdicts and shown work, logging every refusal, stall, wrong result and trap."
+  next_action: "Take `formula_wheel` split, `HISTORY_RECORDED_NOW_V4_STUDY` self-contained parts, and `GLM_IMPROVEMENT_ROADMAP` P7 split; the census and full retake stay locked."
   files:
     - WORK.yaml
     - STATUS.md
     - WHITEBOARD.md
     - source_material/INTAKE.yaml
-    - studies/RGB_STUDY.md
-    - studies/RGB_STUDY.yaml
-    - src/glm_universal/reasoning/_data/query_escalation.json
+    - studies/ERDOS_LANE_A_STUDY.md
+    - studies/ERDOS_LANE_A_STUDY.yaml
+    - src/glm_universal/reasoning/erdos_lane_a.py
     - src/glm_universal/runtime/toolbox.py
+    - src/glm_universal/tests/test_erdos_lane_a.py
+    - src/glm_universal/reasoning/README.md
+    - src/glm_universal/tests/README.md
   checks:
-    - "PYTHONPATH=src .venv/bin/python -m glm_universal.evaluation --case report-query-escalation"
-    - "PYTHONPATH=src .venv/bin/python -m pytest src/glm_universal/tests/test_rgb_space.py src/glm_universal/tests/test_idle_parts.py -q"
+    - "PYTHONPATH=src .venv/bin/python -m pytest src/glm_universal/tests/test_erdos_lane_a.py -q"
+    - "PYTHONPATH=src .venv/bin/python src/GLM.py -q \"run the erdos lane a study\""
     - "PYTHONPATH=src .venv/bin/python -m glm_universal.tools brief --check"
     - "PYTHONPATH=src .venv/bin/python -m glm_universal.corpus.study_manifest --check"
     - "PYTHONPATH=src .venv/bin/python -m glm_universal.intake check"
+    - "PYTHONPATH=src .venv/bin/python -m glm_universal.tools dates"
 
 decisions:
   - id: D-001

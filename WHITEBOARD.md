@@ -1,6 +1,18 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — `erdos_lefttosolve_study` Lane A run and tested (17 December 2026, Phase 330)
+
+**The line.** Take `erdos_lefttosolve_study` Lane A as directed: run the GLM on the surveyed four candidates for exact enumerations, candidate verdicts and shown work, log every refusal, stall, wrong result and trap, run the focused checks, update the intake record and commit locally.
+
+**What was built.** `reasoning/erdos_lane_a.py` and `tool erdos lane` (with two English routes) read the four supplied briefs and recompute marks A1-A6 of `ERDOS_LANE_A_STUDY.md`: 113 Sidon sets of size 1..3 in 0..8 plus the Singer sets at (7,3) and (13,4); 556 coprime AP products across four (k,l) pairs with 0 perfect powers; the exact Harborth identity and 12 centred-hexagonal lattice cases (7/12 to 469/1332); prime-power orders 2,3,4,5,7,8,9,11, non-prime-powers 6,10, Bruck-Ryser excluding 6 only and order 10 passing with `10 = 1^2 + 3^2` and stalling. The log holds 4 refusals, 1 stall, 1 trap and 0 wrong results; the three solved candidates are reported as already solved upstream (PR #5054/#902/#7646) and 723 as open on the desk. `test_erdos_lane_a.py` holds 7 passing tests; `ERDOS_LANE_A_STUDY.md/.yaml` records 6 of 6 marks. The intake record is at `tested` with `glm_gain` and `glm_use` pass recorded; the item stays in `ToDo/`, no Lean verification or submission is claimed.
+
+**Seen.** Focused pytest `test_erdos_lane_a.py` passes 7/7; `src/GLM.py -q "run the erdos lane a study"` answers with marks 6/6; `study_manifest --check` is current; `intake check`, `brief --check` and `tools dates` hold; `git diff --check` is clean.
+
+**Not run.** No held check ran, no Lean verification is claimed, and no `open-math-agents` submission was made.
+
+**Next.** Take `formula_wheel` split, `HISTORY_RECORDED_NOW_V4_STUDY` self-contained parts, and `GLM_IMPROVEMENT_ROADMAP` P7 split; the census and full retake stay locked.
+
 ## No round in flight — `rgb_study` U4 met after targeted refresh verification (17 December 2026, Phase 329)
 
 **The line.** Verify `report-query-escalation` against the completed targeted `queryesc` refresh, record `rgb_study` U4, and commit locally.

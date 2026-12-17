@@ -4960,30 +4960,49 @@ items:
     the Golay code or Leech lattice, and the desk bans native_decide), and a staged plan holding the
     choice of lane for the owner.'
   glm_gain:
-    gives: 'the survey''s finding measured against this substrate: the catalogue as counted (2,068
-      items; 837 open, 1,187 known, 44 warm-up), four candidates with their exact Lean targets, and
-      the finding that no Erdos statement on the desk involves the Golay code or the Leech lattice'
-    reaches: 'nothing: no module of this package reads the desk''s catalogue or its Lean targets,
-      and the item supplies no code'
-    shows: 'its own fit analysis (04-GLM-FIT.md): no statement in the desk''s Erdos slice names golay,
-      leech, kissing, steiner, Hamming, binary code, unimodular, lattice or unit distance, and three
-      of the four candidates are already solved upstream'
+    gives: 'an exact finite Lane A workbench and refusal log over the four supplied Erdos lefttosolve
+      candidates: 113 Sidon sets, 556 AP product checks with 0 perfect powers, 12 Harborth lattice
+      cases, prime-power orders 2..11 with Bruck-Ryser excluding 6 only and order 10 stalled'
+    reaches: tool erdos lane on the answering path through reasoning/erdos_lane_a and runtime/toolbox,
+      with the English routes run the erdos lane a study and run lane a on the erdos problems
+    shows: 'ERDOS_LANE_A_STUDY section 8: 6 of 6 marks A1-A6 met, 7 tests passing, 4 refusals, 1 stall,
+      1 trap and 0 wrong results; tool reports 6/6 marks'
   disposition:
     decision: declined
     basis: The item's own survey finds that no Erdos statement involves the Golay code or the Leech
       lattice, and three of its four candidates are already solved upstream; the lane is the owner's
       to choose, and nothing here helps the machine today.
     date: 10 December 2026
-  stage: triaged
-  last_action: '13 December 2026: GLM gain: the survey''s finding measured against this substrate:
-    the catalogue as counted (2,068 items; 837 open, 1,187 known, 44 warm-up), four candidates with
-    their exact Lean targets, and the finding that no Erdos statement on the desk involves the Golay
-    code or the Leech lattice -- reached by nothing: no module of this package reads the desk''s catalogue
-    or its Lean targets, and the item supplies no code'
-  next_step: 'Owner direction 17 December 2026: Lane A. Run the GLM on the surveyed problem set (including
-    the solved ones and the trap) purely for exact enumerations, candidate verdicts and shown work;
-    log every refusal, stall, wrong result or trap; drop the open-math-agents submission pipeline
-    for now. The earlier owner lane question is settled.'
+  stage: tested
+  studies:
+  - ERDOS_LANE_A_STUDY
+  tests:
+  - tests/test_erdos_lane_a.py
+  test_results:
+  - test: tests/test_erdos_lane_a.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 7 passed'
+    date: 17 December 2026
+    fingerprint: sha256:a32b1a0b87c0792a2f37808a3ec6a2953541756b87a2bd667b159f695c96e9d1
+  glm_use:
+    command: .venv/bin/python src/GLM.py -q "run the erdos lane a study"
+    date: 17 December 2026
+    shows: 'the four surveyed candidates under Lane A: 113 Sidon sets, 556 AP checks with 0 perfect
+      powers, 12 Harborth lattice cases, Bruck-Ryser excludes 6 only, order 10 stalls, 4 refusals,
+      1 stall, 1 trap, 0 wrong results'
+    status: pass
+    output: 'ANSWER  erdos lane a: marks 6/6 met; the four surveyed candidates are read under Lane
+      A. Erdos707: 113 Sidon sets of size 1..3 in 0..8 (9/36/68); Singer checks at (7,3) and (13,4)
+      hold; candidate verdict already solved upstream PR #5054, universal embedding refused. Erdos672:
+      556 coprime AP products checked for four (k,l) pairs, 0 perfect powers; verdict already solved
+      upstream PR #902, universal '
+  last_action: '17 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "run the erdos lane
+    a study" -- the four surveyed candidates under Lane A: 113 Sidon sets, 556 AP checks with 0 perfect
+    powers, 12 Harborth lattice cases, Bruck-Ryser excludes 6 only, order 10 stalls, 4 refusals, 1
+    stall, 1 trap, 0 wrong results'
+  next_step: 'Lane A done 17 December 2026 (Phase 330): ERDOS_LANE_A_STUDY holds 6 of 6 marks A1-A6
+    with 7 tests and tool erdos lane; the record is tested, the item stays in ToDo and no Lean verification
+    or open-math-agents submission is claimed. Any further lane choice is the owner''s.'
 - id: catenary_hodge_package
   path: ToDo/catenary_hodge_package
   kind: full study

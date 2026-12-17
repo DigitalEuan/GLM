@@ -11,6 +11,8 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
+*Last altered 17 December 2026 (Phase 330: `erdos_lefttosolve_study` Lane A is run and tested: `ERDOS_LANE_A_STUDY` holds 6 of 6 marks A1-A6 with 7 tests and `tool erdos lane`; exact work gives 113 Sidon sets, 556 AP checks with 0 perfect powers, 12 Harborth lattice cases, prime-power orders 2..11 with Bruck-Ryser excluding 6 only and 10 stalled, and logs 4 refusals, 1 stall, 1 trap and 0 wrong results; the item stays tested in ToDo with no Lean verification or submission claimed).*
+
 *Last altered 17 December 2026 (Phase 329: `report-query-escalation` is verified against the completed targeted `queryesc` refresh and passes 1/1, so `rgb_study` U4 is met in `RGB_STUDY` §22 and the pinned set holds on all 245 cases; the full 245-case evaluation was not run again; the item's own data stage remains `study_drafted`).*
 
 *Last altered 17 December 2026 (Phase 328: the owner's four decisions are recorded: keep the junction as the honest answer and leave the remaining 100 full-register junctions as future declarations if needed; keep register-world discrepancies report-only; leave the aluminium melting point at 933.437 K with the 9/250 K gap reported; keep the planner's DC power answer and refuse only explicit alternating magnitudes with no phase angle. `Q-005` is answered and `D-012` to `D-015` hold the decisions).*
@@ -1650,7 +1652,7 @@ nothing in the owner's answers above closed a different open item.
 | item | stage | what remains, and the next step |
 |---|---|---|
 | `ARC_AGI` | absorbed | closed 17 December 2026 (Phase 319): `lean_not_owed`, acceptance against `ARC_AGI_STUDY` with 6 of 6 marks G1-G6, filed in `source_material/done/` and absorbed into `reasoning/arc_relation_graph` and `runtime/toolbox`; `tool arc graph` answers |
-| `erdos_lefttosolve_study` | triaged | waits on the owner's lane decision (Erdos board or formalize lane) |
+| `erdos_lefttosolve_study` | tested | Lane A run 17 December 2026 (Phase 330): `ERDOS_LANE_A_STUDY` with 6 of 6 marks A1-A6, 7 tests and `tool erdos lane`; 113 Sidon sets, 556 AP checks with 0 perfect powers, 12 Harborth lattice cases, prime-power orders 2..11 with Bruck-Ryser excluding 6 only and 10 stalled, 4 refusals, 1 stall, 1 trap, 0 wrong results; the item stays in ToDo, no Lean claim or submission |
 | `glm_patch` | absorbed | closed 17 December 2026 (Phase 327): `GLM_PATCH_REVIEW` study manifest opened, `lean_not_owed`, acceptance quotes the study, filed in `source_material/done/glm_patch` and absorbed into `reasoning/derive_dashboard`, `reasoning/derive_rule`, `reasoning/derive_tasks` and `reasoning/derive_facade`; the dashboard names the meaning composition reader separately |
 | `lean_recovery` | triaged | waits on the owner's Lean build; `confirm-build` after it |
 | `lean_to_add` | triaged | port one sub-project at a time, each ending in `lean_check --write-audit` and the owner's build |
@@ -1679,8 +1681,7 @@ nothing in the owner's answers above closed a different open item.
 **Review findings not yet closed:** `test_catenary_hodge_item.py` fails its
 supplied suite modules 1, 4 and 5 because `mpmath` is absent from `.venv`;
 `source_material/ToDo/README.md` is a stale 6 December snapshot of the ledger;
-`erdos_lefttosolve_study/raw` and the two `ARC_AGI` folders have no study
-register yet; the held checks block the refresh of the held stale stored
+the held checks block the refresh of the held stale stored
 measurements; and Lean is not installed here, so no item is Lean verified.
 
 **The discipline any item is taken under**, unchanged: describe or measure,

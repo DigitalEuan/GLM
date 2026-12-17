@@ -1,0 +1,99 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 17 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: 4 candidates read, 6 of 6 marks A1–A6 met, 113 Sidon sets, 556 arithmetic-progression
+  product checks with 0 perfect powers, 12 centred-hexagonal lattice cases with 12 matches, 8 prime-power
+  orders plus 2 non-prime-power orders (6 excluded by Bruck–Ryser, 10 stalled), 4 refusals, 1 stall, 1
+  trap, 0 wrong results and 7 tests.
+directives: []
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - reasoning/erdos_lane_a.py
+  - runtime/toolbox.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: ERDOS_LANE_A_STUDY.md
+  test:
+  - test_erdos_lane_a.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: ERDOS_LANE_A_STUDY
+junctions: []
+last_altered: 17 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - A1
+  - A2
+  - A3
+  - A4
+  - A5
+  - A6
+  met:
+  - A1
+  - A2
+  - A3
+  - A4
+  - A5
+  - A6
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: What does the GLM produce on the four surveyed `erdos_lefttosolve_study` candidates under Lane
+  A — exact enumerations, candidate verdicts and shown work — and what refusals, stalls, wrong results
+  and traps does it meet?
+recomputed_by: '`glm_universal.reasoning.erdos_lane_a.lane_a_report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-what-the-item-supplies-and-what-lane-a-takes
+  heading: 1. What the item supplies, and what Lane A takes
+- anchor: 2-the-questions
+  heading: 2. The questions
+- anchor: 3-the-marks-declared-before-the-code
+  heading: 3. The marks, declared before the code
+- anchor: 4-controls
+  heading: 4. Controls
+- anchor: 5-lean-obligations
+  heading: 5. Lean obligations
+- anchor: 6-what-this-round-does-not-do
+  heading: 6. What this round does not do
+- anchor: 7-files
+  heading: 7. Files
+- anchor: 8-the-measurement
+  heading: 8. The measurement
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: Erdős left-to-solve — Lane A on the four surveyed candidates
+verdict: 'Yes, as a bounded exact workbench and refusal log, not as a proof engine. On the supplied four-candidate
+  set the GLM gives 113 finite Sidon sets of size 1..3 in 0..8 and checks the classical Singer sets at
+  (7,3) and (13,4); checks 556 coprime arithmetic-progression products across the four `(k,l)` pairs with
+  0 perfect powers; gives the exact Harborth identity and 12 centred-hexagonal lattice cases with matching
+  point and unit-edge counts; and classifies orders 2..11, where Bruck–Ryser excludes order 6 only and
+  order 10 passes with `10 = 1^2 + 3^2` and stalls. The three solved candidates are reported as already
+  solved upstream (PR #5054, #902, #7646), the fourth remains open on the desk with the order-10 trap,
+  and the log holds 4 refusals, 1 stall, 1 trap and 0 wrong results.'
+wobble_deps: []

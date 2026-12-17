@@ -7,11 +7,13 @@
 
 **Verdict.** Everything is exact `int` / `fractions.Fraction` / `F_2`; nothing here imports `random`.
 
-**Deciding figure.**<!--figure:reasoning-modules-->351<!--/figure--> modules, one frozen data file, and a runnable audit.
+**Deciding figure.**<!--figure:reasoning-modules-->352<!--/figure--> modules, one frozen data file, and a runnable audit.
 
 **Recomputed by.** `glm_universal.reasoning.reasoning_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+*Last altered 17 December 2026 (Phase 330): `erdos_lane_a.py` added and counted here -- the supplied `erdos_lefttosolve_study` Lane A reading of the four surveyed candidates, on the answering path as `tool erdos lane` with two English routes, marks A1-A6 in `ERDOS_LANE_A_STUDY.md` §3 and 7 tests; the module count is 352.*
 
 *Last altered 17 December 2026 (Phase 319): `yaml_tags.py` and `yaml_tag_tasks.py` added and counted here -- the YAML tags census over all 50 supplied YAML files with 0 explicit tag events and no record added, marks T1-T6 in `YAML_TAGS_STUDY.md` §1 and 30 tests; the module count is 351.*
 
@@ -76,7 +78,7 @@
 **Parent:** [`../README.md`](../README.md) · **Repository root:**
 [`../../README.md`](../../../README.md)
 
-**Status: implemented (GLM-3+ Step 3, extended since).** **351 modules**, one
+**Status: implemented (GLM-3+ Step 3, extended since).** **352 modules**, one
 frozen data file,
 and a runnable audit. Everything is exact `int` / `fractions.Fraction` /
 `F_2`; nothing here imports `random`; nothing here imports a third-party
@@ -183,6 +185,7 @@ Sections 1–4 below describe these in detail.
 | `yaml_nodes.py` | YAML non-scalar nodes below the root of `LEECHLEAN_STUDY.yaml`: every mapping and sequence becomes a record with its path, kind, child count and emptiness (14 mappings, 26 sequences, 18 empty), without a float on the path | — (language harvest) |
 | `exact_input.py` | the supplied `Process-Based Exact Arithmetic` LLL decimal recognizer and approximate-input floor: `tool recognize <decimal> within <eps>` lifts a decimal to a small quadratic surd `a + b*sqrt(s)` by pure-integer LLL or answers undetermined, and `tool measurement <lo>, <hi> against <real>` answers below or above with an exact certificate, equal for a point floor, or undecided overlapping with the non-refinable floor; no float on the path | `tool recognize`, `tool measurement` |
 | `arc_relation_graph.py` | the supplied `ARC_AGI/ARC_50` colour-relation graph read with `parse_float=Fraction`: 161 unique nodes, 140 edges, weight 2,022 reconciled across seven transform types, 92 colour pairs, 10 global colour mappings with 7 distinct values, and exact position deltas and size ratios; also compares the 50 ARC_50 task files with `arc_agi_17` and records the `04` folder evidence; no float on the path | `tool arc graph` |
+| `erdos_lane_a.py` | the supplied `erdos_lefttosolve_study` Lane A reading of its four surveyed candidates: 113 Sidon sets of size 1..3 in 0..8, 556 coprime AP product checks for four (k,l) pairs with 0 perfect powers, the exact Harborth identity and 12 centred-hexagonal lattice cases, prime-power orders 2..11 with Bruck-Ryser excluding 6 only and order 10 stalled, and every refusal, stall, trap and zero wrong results logged; no float on the path | `tool erdos lane` |
 | `sextet_atlas.py` | the Golay code's sextet atlas, computed from the code's own octads: `tool sextet` gives the census (759 octads, 10,626 tetrads each in five octads, 1,771 classes of six, the octad profile 15 / 384 / 360 on every class, Lemma EIO on 10,626 of 10,626, 77 orbits of 23), `tool sextet 1,2,3,4` gives one tetrad's class (its six tetrads, its five octads, its profile) and `tool sextet orbits` gives the 77 orbits; the derivation moved here from `tests/test_sextet_atlas.py`, which now asserts against it | `tool sextet` |
 | `physical_compiler.py` | the cent compiler on the answering path: `tool compile <formula>` runs the supplied compiler and reads out its answer — the atomic steps in order, the implementations enumerated with the delta-sigma count, the cheapest with its components and cost, the five fidelity layers, the SPICE netlist (template, match status, line and element counts) and the certificate's status with its named gaps — with the compiler's own boundary (a declared proposal, not a fabricated device) carried in every answer, and a guard that refuses a symbol which is not one of the GLM's 149 quantities, because the compiler would take it as one; `compile_report` recomputes the study's seven marks | `tool compile` |
 | `substrate_inspection.py` | the GLM looking at its own substrate, ported from `glm_vision_experiments_v14`: `tool inspect <row> [in <register>]` reads one register row as the item's three faculties do — the carrier's shape and kind index, the codec's decode verdict and its own reason, support and peak coordinate, the exact squared length in the plain and the Griess form, the three nearest rows by the shipped metric, and the operations that reach it — and `tool inspect number|day|mask|compound ...` looks at a constructed meaning the same three ways (with the mask's Golay delta-sigma reachability); `inspection_report` recomputes the study's five marks over all 149 lexicon rows | `tool inspect` |
