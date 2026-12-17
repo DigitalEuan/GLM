@@ -26,6 +26,8 @@ What it is not: not a measure of whether the aim is reached, and not a way to
 raise the ledger.  A ``derive`` counts when a fresh interpreter re-derives it
 (`AIM.md`, guardrail 3), never because a census names an engine.
 
+*Last altered 17 December 2026 (Phase 327: the reader inside the planner surface is named for the meaning composition reader added in Phase 302, whose payload carries `harvested` and no typed plan, so its answers are no longer counted as the grammar's).*
+
 *Last altered 15 December 2026 (Phase 286: the probe is twenty-six questions, so
 the report prints the question count from the probe itself instead of a typed
 20, the reach targets are read from the declared pass mark, and the reader that
@@ -177,10 +179,11 @@ def reader_of(solution: object) -> str:
     """The reader inside the router's surface that gave this verdict.
 
     The surface's name is not enough.  The router's last surface, ``planner``,
-    is the typed planner, then the grammar, then -- on a refusal -- stepwise,
-    so a figure quoted for ``planner`` is not the typed planner's own.  A plan
-    in the solution's payload is the typed planner's reading, a chain is
-    stepwise's, and anything else is the grammar.
+    is the meaning composition reader, the typed planner, then the grammar,
+    then -- on a refusal -- stepwise, so a figure quoted for ``planner`` is not
+    the typed planner's own.  A plan in the solution's payload is the typed
+    planner's reading, a chain is stepwise's, a harvested-meaning payload is
+    the meaning composition reader's, and anything else is the grammar.
     """
     payload = getattr(solution, "payload", None)
     if isinstance(payload, dict):
@@ -188,6 +191,8 @@ def reader_of(solution: object) -> str:
             return "typed planner"
         if payload.get("chain") is not None:
             return "stepwise"
+        if payload.get("harvested"):
+            return "nl composition"
         if payload.get("surface") == "frames":
             return "frames"
     return "grammar"

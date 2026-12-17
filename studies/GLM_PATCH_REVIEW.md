@@ -1,6 +1,22 @@
 # The `glm_patch` folder — a review before adoption
 
-*Created 14 December 2026. Last altered 14 December 2026: step 3 of §5 is
+## Tier 0 — the coarse read
+
+**Question.** Does the supplied `glm_patch` folder name a real gap in the GLM's derivation work, and which parts of it belong in this tree?
+
+**Verdict.** Yes, with five repairs and one gate change. The patch names the gap correctly: the round ledger counted 2 derived results while a tested derivation stack already existed. The five repairs are placed and tested, together with D24, the three aim documents, `reasoning/derive_dashboard.py`, `reasoning/derive_rule.py`, `reasoning/derive_tasks.py` and `reasoning/derive_facade.py`. The dashboard now names the meaning composition reader added in Phase 302 apart from the typed planner and the grammar. The owner's decision of 17 December 2026 absorbs the item.
+
+**Deciding figure.** 24 of 24 directives present; question path 33 correct, 0 wrong and 1 refusal of 34 with all 34 paraphrases kept; by reader typed planner 23, nl composition 3, frames 7, grammar 1 refusal; 23 of 34 canonical answers carry a typed plan (derive 14, table 9); 43 tests pass across the four derive test files.
+
+**Recomputed by.** `glm_universal.reasoning.derive_dashboard.report`
+
+*Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+*Created 14 December 2026.*
+
+*Last altered 17 December 2026 (Phase 327: absorbed after the five repairs and the gate change; the dashboard names the meaning composition reader, the three aim pointers are in place, the manifest opens, and the four derive test files pass).*
+
+*Last altered 14 December 2026: step 3 of §5 is
 placed -- `reasoning/derive_facade.py` is the one `derive` front door, and a
 result enters the ledger only after `reasoning.derive_rule` passes it: 30
 questions, 6 values, 24 refusals held, 0 refused, 0 conflict, 0 unfolded, with
@@ -14,11 +30,12 @@ at `reasoning/derive_dashboard.py` with an exact share, and
 moves `derive` or `reach`, so both are recorded as **cleanup rounds**.*
 
 A review of
-[`source_material/ToDo/glm_patch`](../source_material/ToDo/glm_patch), brought
-into this branch from `main` on 14 December 2026 (merge `5a513676`). Not an
-intake: nothing is installed, nothing is copied into the package, and no claim of
-the patch is adopted here. What follows is what the folder holds, what I ran,
-what held, what does not fit this tree, and a verdict.
+[`source_material/done/glm_patch`](../source_material/done/glm_patch), brought
+into this branch from `main` on 14 December 2026 (merge `5a513676`). The owner
+decided on 17 December 2026 to absorb the patch after retest and repair; the
+five repairs and the gate change below are placed and tested, and the folder is
+filed in `done/`. What follows is what the folder holds, what I ran, what held,
+what does not fit this tree, and a verdict.
 
 ## 1. What the folder holds
 
@@ -167,3 +184,11 @@ If the owner agrees, the order I would take:
 A round that does step 1 moves neither `derive` nor `reach`. By the patch's own
 rule, it is a **cleanup round**, and would say so. Steps 2 and 3 are taken; step
 3 moves reach **as printed**, and its record says so in those words.
+
+## 6. The bar at absorption
+
+**Criterion.** The patch is absorbed when the five repairs and the gate change are in place: `tools directives` reads 24 of 24 with every named instrument present, the derive dashboard prints, the three aim pointers sit in `AGENTS.md`, `ITERATE.md` and `STATUS.md`, and the four derive test files pass.
+
+**Result.** All criteria hold on 17 December 2026 (Phase 327): `tools directives` reads 24 of 24, the derive dashboard prints 33 correct, 0 wrong and 1 refusal of 34 with reader attribution typed planner 23, nl composition 3, frames 7, grammar 1 refusal, the three pointers are present, and the four derive test files pass (43 tests). The owner's decision of 17 December 2026 absorbs the item.
+
+**Lean obligations.** None. The patch states no finite claim that needs a Lean proof; the placed code is Python and its claims are tested by the four derive test files.

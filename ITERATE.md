@@ -12,6 +12,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 17 December 2026 (Phase 327: the D24 pointer to `AIM.md`, the derive dashboard and `BUILD_ORDER.md` is at the top of §0).*
+
 *Last altered 15 December 2026 (Phase 294: the test-file markers follow the two new test files, 341).*
 
 *Last altered 15 December 2026 (Phase 293: the test-file markers follow the new test file, 339).*
@@ -41,6 +43,8 @@ project is not a wrong answer — it is a session that re-runs everything it
 could have skipped, or writes a finding nowhere and loses it.
 
 ## 0. The five-minute pick-up
+
+**Direct every round by the aim (D24):** read [`AIM.md`](AIM.md), run the derive dashboard (`PYTHONPATH=src python3 -m glm_universal.reasoning.derive_dashboard`), and take the item that most raises `derive` or `reach`. [`BUILD_ORDER.md`](BUILD_ORDER.md) is the leverage-ordered route.
 
 **Before running anything, read §0.1, *Run-order hazards*.** Ten short
 rules — the first two are *don't edit documents while `corpus --refresh` is

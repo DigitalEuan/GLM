@@ -14,8 +14,9 @@
 
 **Code:** [`tie_forward.py`](../src/glm_universal/reasoning/tie_forward.py) and [`dialogue_state.py`](../src/glm_universal/reasoning/dialogue_state.py), reached as `tool tie-forward`
 **Declarations:** [`tie_forward_tasks.py`](../src/glm_universal/reasoning/tie_forward_tasks.py) (written before the layer)
-**Supplied item:** `source_material/ToDo/GLM_IMPROVEMENT_ROADMAP.md` §5 and `source_material/ToDo/glm_patch/BUILD_ORDER.md` §5, byte as supplied
+**Supplied item:** `source_material/ToDo/GLM_IMPROVEMENT_ROADMAP.md` §5 and `source_material/done/glm_patch/BUILD_ORDER.md` §5, byte as supplied
 **Created 15 December 2026.**
+**Last altered 17 December 2026** (the `glm_patch` item is filed in `source_material/done/glm_patch`, so the supplied item path follows the move).
 
 ---
 

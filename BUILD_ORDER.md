@@ -6,7 +6,7 @@ Read [`AIM.md`](AIM.md) first (the why); this is the what-and-where. Each item n
 Items are ordered by **leverage on the aim**, not by size: a cheap derivation that composes
 existing facts outranks a large new register. Companion to directive D24.*
 
-**Created 14 December 2026. Last altered 15 December 2026** (Phase 296:
+**Created 14 December 2026. Last altered 17 December 2026** (Phase 327: the derive dashboard names the meaning composition reader added in Phase 302 separately from the typed planner and the grammar; the canonical question path reads typed planner 23, nl composition 3, frames 7 and grammar 1 refusal, 23 of 34 answers carry a typed plan, and the faculty split is derive 14 and table 9. Earlier, Phase 296:
 follow-up 2 finishes the seven open school operation cases through the typed
 planner's `school` frame -- like terms, rational quadratic roots, a derivative,
 a definite integral, a sine limit, a projectile's exact height and a photon's
@@ -242,13 +242,14 @@ operation questions. The pass mark was declared before the widened run at
 at least **17 of 34** canonical askings correct with at most 1 wrong. The
 question path reads **33 correct, 0 wrong and 1 refusal of 34**, with all 34
 paraphrases keeping the verdict; the grammar alone reads 2 correct, 1 wrong and
-31 refused of 34 (31 kept). By surface: planner 27 of 34 (26 answers and the
-grammar's refusal) and frames 7 of 34. By reader: typed planner 26, frames 7,
-grammar 1 refusal. By plan: 26 of 34 answers carry a plan, and their faculty
-split is `derive` 14 and `table` 12 (the school frame adds 7 to `derive` and
-the `school` frame is named for each). The same measurement reads the forty
-school questions at 25 answered as supplied and 26 as read, 0 wrong, 12 of 12
-marks, S11 and S12 holding.
+31 refused of 34 (31 kept). By surface: planner 27 of 34 (23 typed planner, 3
+meaning composition and the grammar's refusal) and frames 7 of 34. By reader:
+typed planner 23, nl composition 3, frames 7, grammar 1 refusal. By plan: 23 of
+34 answers carry a typed plan, and their faculty split is `derive` 14 and
+`table` 9 (the school frame adds 7 to `derive` and the `school` frame is named
+for each); the seven frame answers and three meaning answers carry no typed
+plan. The same measurement reads the forty school questions at 25 answered as
+supplied and 26 as read, 0 wrong, 12 of 12 marks, S11 and S12 holding.
 
 **Moves.** Reach ↑↑; more questions land in the Phase-1 derive path.
 

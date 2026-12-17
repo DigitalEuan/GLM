@@ -419,10 +419,10 @@ items:
     status: open
     studies:
     - ELEMENT_COMPLETION_STUDY
-    note: 'Owner direction 17 December 2026: split P7 off as a deferred, low-priority data task;
-      1,257 of 1,652 cells filled; 210 stay explicitly unresolved, and the package must not fill
-      them silently; the exact 210 (element, property) pairs are listed first; it waits on sources
-      for those cells and does not block absorption of the roadmap document.'
+    note: 'Owner direction 17 December 2026: split P7 off as a deferred, low-priority data task; 1,257
+      of 1,652 cells filled; 210 stay explicitly unresolved, and the package must not fill them silently;
+      the exact 210 (element, property) pairs are listed first; it waits on sources for those cells
+      and does not block absorption of the roadmap document.'
   evidence:
   - 'taken 9 December 2026, the next package by the roadmap''s own order: P1 (typed semantic IR and
     planner) and P2 (held-out evaluation) are already absorbed in SEMANTIC_PLAN_STUDY, so the first
@@ -441,12 +441,12 @@ items:
     g/mol and 8/9. `check()` holds: 30 tasks, six per kind, unique ids, every control names its first
     unmet precondition and expects a refusal, no solvable task names one. 12 tests pass.'
   last_action: '12 December 2026: advanced to measured'
-  next_step: 'Owner direction 17 December 2026: preserve the 210 unresolved cells as explicitly
-    unresolved and split P7 off as a deferred, low-priority data task; P7 waits on provenance for
-    those cells, which is the owner''s, and must not block absorption of the roadmap document. The
-    exact 210 (element, property) pairs are supplied first. P6 records no Lean owed -- the Python
-    source index states no finite claim for the build to check; the Lean owed for P3, P4, P5, the
-    adversarial set and the dashboard needs the owner''s toolchain.'
+  next_step: 'Owner direction 17 December 2026: preserve the 210 unresolved cells as explicitly unresolved
+    and split P7 off as a deferred, low-priority data task; P7 waits on provenance for those cells,
+    which is the owner''s, and must not block absorption of the roadmap document. The exact 210 (element,
+    property) pairs are supplied first. P6 records no Lean owed -- the Python source index states
+    no finite claim for the build to check; the Lean owed for P3, P4, P5, the adversarial set and
+    the dashboard needs the owner''s toolchain.'
 - id: HISTORY_RECORDED_NOW_V4_STUDY
   path: ToDo/HISTORY_RECORDED_NOW_V4_STUDY.md
   kind: full study
@@ -533,9 +533,9 @@ items:
     -- the question reaches the ladder through the toolbox: marks 3/5, N3 and N4 named'
   next_step: 'Owner direction 17 December 2026: test, fix and re-implement only the self-contained
     parts (Phase 3 four-node network and Phase 5 256-tick rollback) and wire them into the live GLM.
-    Earlier: the item own query loop, or the earlier Construction Ladder study rung code, would
-    settle whether the rungs are ordered as stated or the ambiguities are not what is stated;
-    neither was supplied.'
+    Earlier: the item own query loop, or the earlier Construction Ladder study rung code, would settle
+    whether the rungs are ordered as stated or the ambiguities are not what is stated; neither was
+    supplied.'
 - id: R_Calculus
   path: done/R_Calculus
   kind: code
@@ -1713,29 +1713,46 @@ items:
     status: closed
     studies:
     - CENT_OPEN_PARTS_STUDY
-    note: 'evaluated in a scratch copy (17 December 2026, CENT_OPEN_PARTS_STUDY §3): cent test 7/7 (exit 0); tests/run_all.py 27/27 suites and 1061/1061 checks with GLM_CLI set to src/GLM.py; tests/test_all.py 14/15 because proposal 07 is filed by the item itself as DIMENSIONAL CHECK (a declared tautology), not a plain bug; core 75/75, physical 36/36, UI 29/29; no new package code absorbed'
+    note: 'evaluated in a scratch copy (17 December 2026, CENT_OPEN_PARTS_STUDY §3): cent test 7/7
+      (exit 0); tests/run_all.py 27/27 suites and 1061/1061 checks with GLM_CLI set to src/GLM.py;
+      tests/test_all.py 14/15 because proposal 07 is filed by the item itself as DIMENSIONAL CHECK
+      (a declared tautology), not a plain bug; core 75/75, physical 36/36, UI 29/29; no new package
+      code absorbed'
   - part: cent_compiler/spice_emitter.py and examples/*.cir (the SPICE emission, 22 netlists)
     status: closed
     studies:
     - CENT_OPEN_PARTS_STUDY
-    note: 'evaluated in a scratch copy (17 December 2026, CENT_OPEN_PARTS_STUDY §3): 22 of 22 examples/proposal_*.cir files are non-empty, at least 4 lines and end .END; physical tests 36/36; emitter and netlists read; ngspice is not installed, so no simulation run is claimed'
+    note: 'evaluated in a scratch copy (17 December 2026, CENT_OPEN_PARTS_STUDY §3): 22 of 22 examples/proposal_*.cir
+      files are non-empty, at least 4 lines and end .END; physical tests 36/36; emitter and netlists
+      read; ngspice is not installed, so no simulation run is claimed'
   - part: applications/proposal_01 ... proposal_22 (the 22 application proposals)
     status: closed
     studies:
     - CENT_OPEN_PARTS_STUDY
-    note: 'evaluated in a scratch copy (17 December 2026, CENT_OPEN_PARTS_STUDY §3): tests/show_work.py 22/22 and 22 netlists written; original test_all.py application group 6/7 PASS + 1 declared DIMENSIONAL CHECK; proposals 13, 15, 17, 18 and 19 rest on axioms CENT_WHEELS_STUDY corrected or dropped (W22, W25, W32, W34, W35); the applications README calls these legacy show-work, not current transfer proposals; nothing absorbed'
+    note: 'evaluated in a scratch copy (17 December 2026, CENT_OPEN_PARTS_STUDY §3): tests/show_work.py
+      22/22 and 22 netlists written; original test_all.py application group 6/7 PASS + 1 declared
+      DIMENSIONAL CHECK; proposals 13, 15, 17, 18 and 19 rest on axioms CENT_WHEELS_STUDY corrected
+      or dropped (W22, W25, W32, W34, W35); the applications README calls these legacy show-work,
+      not current transfer proposals; nothing absorbed'
   - part: expansion/, CENT_FRAMEWORK.md, VALIDATION_REPORT.md, README.md, examples/demo_output.txt
       (notes and reports)
     status: closed
     studies:
     - CENT_OPEN_PARTS_STUDY
-    note: 'evaluated in a scratch copy (17 December 2026, CENT_OPEN_PARTS_STUDY §3): docs/README.md calls docs/archive/expansion/ (6 files) historical and archived; docs/CENT_FRAMEWORK.md 15,440 bytes; docs/VALIDATION_REPORT.md 12,836 bytes and historical 38/39 (1 dimensional check);       README.md 46,871 bytes; examples/demo_output.txt 3,925 bytes with an old traceback and a truncated final line; tests/check_docs_consistency.py OK (exit 0); nothing historical absorbed'
-  - part: the compiler's two certificate gaps on the square-root formula (validated transfer handoff, stage boundary contracts)
+    note: 'evaluated in a scratch copy (17 December 2026, CENT_OPEN_PARTS_STUDY §3): docs/README.md
+      calls docs/archive/expansion/ (6 files) historical and archived; docs/CENT_FRAMEWORK.md 15,440
+      bytes; docs/VALIDATION_REPORT.md 12,836 bytes and historical 38/39 (1 dimensional check);       README.md
+      46,871 bytes; examples/demo_output.txt 3,925 bytes with an old traceback and a truncated final
+      line; tests/check_docs_consistency.py OK (exit 0); nothing historical absorbed'
+  - part: the compiler's two certificate gaps on the square-root formula (validated transfer handoff,
+      stage boundary contracts)
     status: open
     studies:
     - CENT_COMPILER_STUDY
     - CENT_OPEN_PARTS_STUDY
-    note: 'the compiler''s own open work, already carried on the answering path by CENT_COMPILER_STUDY §4 and not changed by this evaluation; kept open so the item stays at lean_written in ToDo/ with the four evaluated supplied parts 5-8 closed above'
+    note: the compiler's own open work, already carried on the answering path by CENT_COMPILER_STUDY
+      §4 and not changed by this evaluation; kept open so the item stays at lean_written in ToDo/
+      with the four evaluated supplied parts 5-8 closed above
   wheels:
   - name: cent W1-W10
     file: wheels/W1.json ... W10.json
@@ -1796,8 +1813,16 @@ items:
       so the span statement is over Q for exponents as well
     - 'W22-03 (diffusion_coefficient = diffusion_flux / concentration_gradient): settle whether it
       is derivable; the engine says no, the wheel says yes'
-  last_action: '17 December 2026: the four unevaluated supplied parts evaluated in a scratch copy (CENT_OPEN_PARTS_STUDY): all 27 own suites and 1061 checks pass with GLM_CLI set, cent test 7/7, show_work.py 22/22, 22 netlists end .END, test_all.py 14/15 with proposal 07 a declared dimensional check, docs consistency OK; parts 5-8 closed; the compiler''s two certificate gaps remain the one open part; no held check ran'
-  next_step: 'the four unevaluated supplied parts 5-8 of cent_compiler_v12 are closed (17 December 2026, CENT_OPEN_PARTS_STUDY); the compiler remains on the answering path (`tool compile`) and its two certificate gaps remain open compiler work; owner: run scripts/rebuild_lean.sh; when its build record verifies the Lean files, `python3 -m glm_universal.intake confirm-build cent_compiler_v12`; no held check ran and no Lean verification is claimed'
+  last_action: '17 December 2026: the four unevaluated supplied parts evaluated in a scratch copy
+    (CENT_OPEN_PARTS_STUDY): all 27 own suites and 1061 checks pass with GLM_CLI set, cent test 7/7,
+    show_work.py 22/22, 22 netlists end .END, test_all.py 14/15 with proposal 07 a declared dimensional
+    check, docs consistency OK; parts 5-8 closed; the compiler''s two certificate gaps remain the
+    one open part; no held check ran'
+  next_step: 'the four unevaluated supplied parts 5-8 of cent_compiler_v12 are closed (17 December
+    2026, CENT_OPEN_PARTS_STUDY); the compiler remains on the answering path (`tool compile`) and
+    its two certificate gaps remain open compiler work; owner: run scripts/rebuild_lean.sh; when its
+    build record verifies the Lean files, `python3 -m glm_universal.intake confirm-build cent_compiler_v12`;
+    no held check ran and no Lean verification is claimed'
 - id: conversation_experiment
   path: done/conversation_experiment
   kind: code
@@ -1990,9 +2015,8 @@ items:
     status: open
     studies:
     - FORMULA_WHEEL_OPERATORS_STUDY
-    note: 'DEFERRED by the owner on 17 December 2026 (Priority 5): built and tested in
-      engineering/operators.py (17 checks, 21 tests); not absorbed, Lean file owed; no Lean
-      verification is claimed'
+    note: 'DEFERRED by the owner on 17 December 2026 (Priority 5): built and tested in engineering/operators.py
+      (17 checks, 21 tests); not absorbed, Lean file owed; no Lean verification is claimed'
   wheels:
   - name: formula wheel v2 (02_glm_formula_wheel_study_v2.py)
     file: 02_glm_formula_wheel_study_v2.py
@@ -2026,13 +2050,13 @@ items:
     the reactive sign, refusing where the answer is not rational'
   next_step: 'Owner split of 17 December 2026: (4.1) build a read-only adapter in src/glm_universal
     with PYTHONPATH=src and run the 41 preregistered cases through the exact standalone reference,
-    raw EXT10, EXT10 + rank/P/T/C and the full Golay-Leech representation; do not mutate package
-    data or adopt ensure_physics_relations() or round(float()); keep everything exact. (4.2)
-    formalize the 11 evidence-envelope fields as a lightweight schema check against the existing
-    protocol hashes. (4.3) Priority 2 (blind RF ranking on calibrated VNA S11(f) traces / real
-    load) and Priority 5 (explicit physical operators in Lean) stay deferred and blocked in this
-    ledger; claim no measured RF validation or Lean verification. (4.4) run focused checks, update
-    this record and commit locally; no held checks.'
+    raw EXT10, EXT10 + rank/P/T/C and the full Golay-Leech representation; do not mutate package data
+    or adopt ensure_physics_relations() or round(float()); keep everything exact. (4.2) formalize
+    the 11 evidence-envelope fields as a lightweight schema check against the existing protocol hashes.
+    (4.3) Priority 2 (blind RF ranking on calibrated VNA S11(f) traces / real load) and Priority 5
+    (explicit physical operators in Lean) stay deferred and blocked in this ledger; claim no measured
+    RF validation or Lean verification. (4.4) run focused checks, update this record and commit locally;
+    no held checks.'
 - id: glm_vision_experiments_v14
   path: done/glm_vision_experiments_v14.py
   kind: code
@@ -4956,10 +4980,10 @@ items:
     their exact Lean targets, and the finding that no Erdos statement on the desk involves the Golay
     code or the Leech lattice -- reached by nothing: no module of this package reads the desk''s catalogue
     or its Lean targets, and the item supplies no code'
-  next_step: 'Owner direction 17 December 2026: Lane A. Run the GLM on the surveyed problem set
-    (including the solved ones and the trap) purely for exact enumerations, candidate verdicts and
-    shown work; log every refusal, stall, wrong result or trap; drop the open-math-agents submission
-    pipeline for now. The earlier owner lane question is settled.'
+  next_step: 'Owner direction 17 December 2026: Lane A. Run the GLM on the surveyed problem set (including
+    the solved ones and the trap) purely for exact enumerations, candidate verdicts and shown work;
+    log every refusal, stall, wrong result or trap; drop the open-math-agents submission pipeline
+    for now. The earlier owner lane question is settled.'
 - id: catenary_hodge_package
   path: ToDo/catenary_hodge_package
   kind: full study
@@ -5117,8 +5141,12 @@ items:
     - runtime/toolbox
     note: the derivation moved out of `tests/test_sextet_atlas.py` into the module, so the two cannot
       drift apart; `tool sextet` answers the census, one tetrad's class, and the 77 orbits of 23.
-  last_action: '17 December 2026: mark I5 met (DIMENSIONS_ARISTOTLE_STUDY §9): `reasoning/sextet_atlas.label_budget()` derives 10,626 / 1,771 = 6 from the atlas and EIO, then compares with TIE_COUNT; tests/test_sextet_atlas.py 23 passed'
-  next_step: 'the Lean obligations L1-L5 of study section 5 remain owed to the owner''s build; mark I5 is met (17 December 2026, §9); the other marks I1, I2, I4 and I6 still wait on the owner''s build, absorption, or help work, and no held check ran'
+  last_action: '17 December 2026: mark I5 met (DIMENSIONS_ARISTOTLE_STUDY §9): `reasoning/sextet_atlas.label_budget()`
+    derives 10,626 / 1,771 = 6 from the atlas and EIO, then compares with TIE_COUNT; tests/test_sextet_atlas.py
+    23 passed'
+  next_step: the Lean obligations L1-L5 of study section 5 remain owed to the owner's build; mark
+    I5 is met (17 December 2026, §9); the other marks I1, I2, I4 and I6 still wait on the owner's
+    build, absorption, or help work, and no held check ran
 - id: exact_arithmetic_study
   path: ToDo/exact_arithmetic_study
   kind: full study
@@ -9492,8 +9520,18 @@ items:
       16777216 addresses, identity True, 4096 values in 12288 bytes, replay True; 64 frontier queries,
       0 mismatches, 64 of 64 certified tie-complete; RGB-nearest sets all at Hamming 8 on 3372 of
       4096, the control 281 of 4096 [read as `tool rgb space`]'
-  last_action: '17 December 2026: mark R2 met (RGB_STUDY §21): the stored read_perspective take is charged at checkpoint 7/8 under the rule stated before the count; absolute_index total 1,512,940 bytes (payload 1,445,050 + model 67,890) and temporal_delta total 2,089,354 bytes (payload 1,953,662 + model 135,692), both against raw 2,369,310 bytes and arithmetic closed; tests/test_read_perspective.py 15 passed. The owner approved one targeted tools queryesc --write refresh for the stale report-query-escalation measurement (decision D-005); it is running in the background while the census and full retake stay locked'
-  next_step: 'R2 is met (17 December 2026, RGB_STUDY §21). U4 waited on the stale report-query-escalation measurement (15 December 2026, §20: 244 of 245 CLI cases pass); the owner approved one targeted `tools queryesc --write` refresh (decision D-005), now running; when it writes `reasoning/_data/query_escalation.json` run `PYTHONPATH=src .venv/bin/python -m glm_universal.evaluation --case report-query-escalation` and record the result. The census and full retake stay locked; the item''s own data stage remains'
+  last_action: '17 December 2026: mark R2 met (RGB_STUDY §21): the stored read_perspective take is
+    charged at checkpoint 7/8 under the rule stated before the count; absolute_index total 1,512,940
+    bytes (payload 1,445,050 + model 67,890) and temporal_delta total 2,089,354 bytes (payload 1,953,662
+    + model 135,692), both against raw 2,369,310 bytes and arithmetic closed; tests/test_read_perspective.py
+    15 passed. The owner approved one targeted tools queryesc --write refresh for the stale report-query-escalation
+    measurement (decision D-005); it is running in the background while the census and full retake
+    stay locked'
+  next_step: 'R2 is met (17 December 2026, RGB_STUDY §21). U4 waited on the stale report-query-escalation
+    measurement (15 December 2026, §20: 244 of 245 CLI cases pass); the owner approved one targeted
+    `tools queryesc --write` refresh (decision D-005), now running; when it writes `reasoning/_data/query_escalation.json`
+    run `PYTHONPATH=src .venv/bin/python -m glm_universal.evaluation --case report-query-escalation`
+    and record the result. The census and full retake stay locked; the item''s own data stage remains'
 - id: ARC_AGI
   path: done/ARC_AGI
   kind: code
@@ -9586,7 +9624,7 @@ items:
   - runtime/toolbox
   last_action: '17 December 2026: advanced to absorbed'
 - id: glm_patch
-  path: ToDo/glm_patch
+  path: done/glm_patch
   kind: plan
   offers: 'A drop-in patch for the repository: one precise aim (grow derive, widen reach, never confident-wrong),
     a leverage-ordered BUILD_ORDER, a capability map of the derivation and planning stack, the aim
@@ -9607,7 +9645,70 @@ items:
       the derive dashboard, rule, task table and facade, and the build steps taken against them; the
       pending record was left at received until triage.'
     date: 15 December 2026
-  stage: triaged
-  last_action: '15 December 2026: advanced to triaged'
-  next_step: 'Owner decision 17 December 2026: absorb, retest and fix where needed. Open the
-    GLM_PATCH_REVIEW study manifest and take the absorption steps; no held checks.'
+  stage: absorbed
+  studies:
+  - GLM_PATCH_REVIEW
+  tests:
+  - tests/test_derive_dashboard.py
+  - tests/test_derive_rule.py
+  - tests/test_derive_tasks.py
+  - tests/test_derive_facade.py
+  test_results:
+  - test: tests/test_derive_dashboard.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 12 passed'
+    date: 17 December 2026
+    fingerprint: sha256:08e90414b92e8972e07ab7843ee3beb2acf224c5ff9e024497c3a402f058eb2e
+  - test: tests/test_derive_rule.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 12 passed'
+    date: 17 December 2026
+    fingerprint: sha256:08e90414b92e8972e07ab7843ee3beb2acf224c5ff9e024497c3a402f058eb2e
+  - test: tests/test_derive_tasks.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 8 passed'
+    date: 17 December 2026
+    fingerprint: sha256:08e90414b92e8972e07ab7843ee3beb2acf224c5ff9e024497c3a402f058eb2e
+  - test: tests/test_derive_facade.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 11 passed'
+    date: 17 December 2026
+    fingerprint: sha256:08e90414b92e8972e07ab7843ee3beb2acf224c5ff9e024497c3a402f058eb2e
+  lean_build: 'undated (): lake build passed with the axiom audit; 0 named file(s) and 0 file(s) in
+    their import closure match scripts/logs/lean_build_evidence.json (log not named)'
+  lean_not_owed:
+    study: GLM_PATCH_REVIEW
+    why: The patch is a review and Python wiring of the derive dashboard, rule, task table and facade;
+      it states no finite claim that needs a Lean proof.
+    date: 17 December 2026
+  measured: 'GLM_PATCH_REVIEW: All criteria hold on 17 December 2026 (Phase 327): `tools directives`
+    reads 24 of 24, the derive dashboard prints 33 correct, 0 wrong and 1 refusal of 34 with reader
+    attribution typed planner 23, nl composition 3, frames 7, grammar 1 refusal, the three pointers
+    are present, and the four derive test files pass (43 tests). The owner''s decision of 17 December
+    2026 absorbs the item.'
+  glm_use:
+    command: .venv/bin/python -m glm_universal.tools directives
+    date: 17 December 2026
+    shows: 'D24 and its named instruments are present: 24 of 24 directives'
+    status: pass
+    output: 24 of 24 directives have every named instrument present
+  acceptance:
+    study: GLM_PATCH_REVIEW
+    criterion: 'The patch is absorbed when the five repairs and the gate change are in place: `tools
+      directives` reads 24 of 24 with every named instrument present, the derive dashboard prints,
+      the three aim pointers sit in `AGENTS.md`, `ITERATE.md` and `STATUS.md`, and the four derive
+      test files pass.'
+    result: 'All criteria hold on 17 December 2026 (Phase 327): `tools directives` reads 24 of 24,
+      the derive dashboard prints 33 correct, 0 wrong and 1 refusal of 34 with reader attribution
+      typed planner 23, nl composition 3, frames 7, grammar 1 refusal, the three pointers are present,
+      and the four derive test files pass (43 tests). The owner''s decision of 17 December 2026 absorbs
+      the item.'
+    marks: []
+    decision: accept
+    date: 17 December 2026
+  absorbed_into:
+  - reasoning/derive_dashboard
+  - reasoning/derive_rule
+  - reasoning/derive_tasks
+  - reasoning/derive_facade
+  last_action: '17 December 2026: advanced to absorbed'

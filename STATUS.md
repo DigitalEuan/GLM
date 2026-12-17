@@ -11,7 +11,9 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
-*Last altered 17 December 2026 (Phase 326: the owner directions are recorded in `WORK.yaml` decisions D-005 to D-011 and the `supplied-files` waiting note; the owner reports `Lorentz boosts.pdf` in done and `GMHGL.zip` in ToDo; one targeted `tools queryesc --write` refresh for `rgb_study` U4 is approved and running; the census and full retake stay locked).*
+*Last altered 17 December 2026 (Phase 327: the supplied `glm_patch` item is absorbed after retest and repair into D24, the three aim documents and `reasoning/derive_dashboard.py`, `reasoning/derive_rule.py`, `reasoning/derive_tasks.py` and `reasoning/derive_facade.py`, filed in `source_material/done/glm_patch`; the `GLM_PATCH_REVIEW` study manifest opens and the dashboard now names the meaning composition reader separately, so the canonical question path reads typed planner 23, nl composition 3, frames 7 and grammar 1 refusal).*
+
+*Last altered 17 December 2026 (Phase 326: the owner directions are recorded in `WORK.yaml` decisions D-005 to D-011 and the `supplied-files` waiting note; the owner reports `Lorentz boosts.pdf` in done and `GMHGL.zip` in ToDo; one targeted `tools queryesc --write` refresh for `rgb_study` U4 was approved and completed, writing `reasoning/_data/query_escalation.json`, while its single-case verification remains; the census and full retake stay locked).*
 
 *Last altered 17 December 2026 (Phase 325, `WORK.yaml` row `supplied-items`: owner-free work on three blocked items: `dimensions_aristotle` I5 met via `reasoning/sextet_atlas.label_budget()` (10,626 / 1,771 = 6, compared after derivation with `TIE_COUNT`, 23 tests); `rgb_study` R2 met via `reasoning/read_perspective.take_byte_contract()` (total 1,512,940 and 2,089,354 bytes against raw 2,369,310, exact closure, 15 tests); `CENT_OPEN_PARTS_STUDY.md` evaluates the four unevaluated `cent_compiler_v12` parts (27 of 27 suites, 1061 of 1061 checks with `GLM_CLI` set, `cent test` 7/7, `show_work.py` 22/22, 22 netlists end `.END`, `test_all.py` 14/15 with proposal 07 a declared dimensional check, docs consistency OK), closes parts 5–8 and leaves the compiler's two known certificate gaps as open work. The census and full retake stay locked; no held check ran and no Lean verification is claimed; `intake check` reports 0 errors.)*
 
@@ -620,6 +622,8 @@ to end and repaired. What that left:
   * the evaluation answers all 227 cases with no failures.
 
 ## 2. To Do
+
+**Ordered by the aim (D24).** The dashboard is `PYTHONPATH=src python3 -m glm_universal.reasoning.derive_dashboard`; the leverage-ordered route is [`BUILD_ORDER.md`](BUILD_ORDER.md).
 
 Sharpest first within each group. Each line names the study section that
 states the item in full; the bracketed names (`lattice item 6`, `track M`, …)
@@ -1634,7 +1638,7 @@ nothing in the owner's answers above closed a different open item.
 |---|---|---|
 | `ARC_AGI` | absorbed | closed 17 December 2026 (Phase 319): `lean_not_owed`, acceptance against `ARC_AGI_STUDY` with 6 of 6 marks G1-G6, filed in `source_material/done/` and absorbed into `reasoning/arc_relation_graph` and `runtime/toolbox`; `tool arc graph` answers |
 | `erdos_lefttosolve_study` | triaged | waits on the owner's lane decision (Erdos board or formalize lane) |
-| `glm_patch` | triaged | its review and placement are in use; awaits the owner's close or absorb, or a study manifest for `GLM_PATCH_REVIEW` |
+| `glm_patch` | absorbed | closed 17 December 2026 (Phase 327): `GLM_PATCH_REVIEW` study manifest opened, `lean_not_owed`, acceptance quotes the study, filed in `source_material/done/glm_patch` and absorbed into `reasoning/derive_dashboard`, `reasoning/derive_rule`, `reasoning/derive_tasks` and `reasoning/derive_facade`; the dashboard names the meaning composition reader separately |
 | `lean_recovery` | triaged | waits on the owner's Lean build; `confirm-build` after it |
 | `lean_to_add` | triaged | port one sub-project at a time, each ending in `lean_check --write-audit` and the owner's build |
 | `ubp_system_kb` | triaged | left alone by the owner's instruction of 16 December 2026 |

@@ -439,27 +439,40 @@
 # `HISTORY_RECORDED_NOW_V4_STUDY` are taken; `GLM_IMPROVEMENT_ROADMAP` P7 is
 # split off with the 210 unresolved cells kept explicit; the owner reports
 # `Lorentz boosts.pdf` in done and `GMHGL.zip` left in ToDo for later. The
-# target refresh is begun; the census and full retake stay locked).
+# target refresh completed and wrote `reasoning/_data/query_escalation.json`;
+# the census and full retake stay locked).
+#
+# Also 17 December 2026 (Phase 327: the supplied `glm_patch` item is absorbed
+# after retest and repair: the `GLM_PATCH_REVIEW` study gains its tier-0 block
+# and manifest, the dashboard names the meaning composition reader separately
+# from the typed planner and grammar, the three D24 aim pointers are placed in
+# `AGENTS.md`, `ITERATE.md` and `STATUS.md`, and the item is filed in
+# `source_material/done/glm_patch`; the census and full retake stay locked).
 
 schema: glm-work/v1
-last_altered: 17 December 2026  # Phase 326: owner directions recorded; targeted queryesc refresh begun
+last_altered: 17 December 2026  # Phase 327: glm_patch absorbed; derive reader attribution fixed
 
 # The active task card: tools brief prints this first.  The row names one
 # entry below; the focus, next action, files and checks stay structured.
 active_task:
   row: supplied-items
-  phase: 326
-  focus: "Record the owner's directions, answer the four owner decisions and the P7 list, and take the approved targeted `tools queryesc --write` refresh for `rgb_study` U4."
-  next_action: "Phase 326: the targeted `tools queryesc --write` refresh for `report-query-escalation` is released; verify the case and record the result, while the census and full retake stay locked. Next owner-free work: `erdos_lefttosolve_study` Lane A, `glm_patch` absorption, `formula_wheel` split, `HISTORY_RECORDED_NOW_V4_STUDY` self-contained parts, and `GLM_IMPROVEMENT_ROADMAP` P7 split."
+  phase: 327
+  focus: "Absorb the supplied `glm_patch` item as directed: retest and fix where needed, open the `GLM_PATCH_REVIEW` study manifest, run the focused checks, update the intake record and commit locally."
+  next_action: "Verify `report-query-escalation` and record `rgb_study` U4, then take `erdos_lefttosolve_study` Lane A, `formula_wheel` split, `HISTORY_RECORDED_NOW_V4_STUDY` self-contained parts, and `GLM_IMPROVEMENT_ROADMAP` P7 split; the census and full retake stay locked."
   files:
     - WORK.yaml
     - source_material/INTAKE.yaml
-    - studies/RGB_STUDY.md
-    - studies/RGB_STUDY.yaml
+    - studies/GLM_PATCH_REVIEW.md
+    - studies/GLM_PATCH_REVIEW.yaml
+    - studies/TIE_FORWARD_STUDY.md
+    - studies/TIE_FORWARD_STUDY.yaml
+    - src/glm_universal/reasoning/derive_dashboard.py
+    - src/glm_universal/tests/test_derive_dashboard.py
   checks:
     - "PYTHONPATH=src .venv/bin/python -m glm_universal.intake check"
     - "PYTHONPATH=src .venv/bin/python -m glm_universal.tools brief --check"
-    - "PYTHONPATH=src .venv/bin/python -m glm_universal.evaluation --case report-query-escalation"
+    - "PYTHONPATH=src .venv/bin/python -m pytest src/glm_universal/tests/test_derive_dashboard.py src/glm_universal/tests/test_derive_rule.py src/glm_universal/tests/test_derive_tasks.py src/glm_universal/tests/test_derive_facade.py -q"
+    - "PYTHONPATH=src .venv/bin/python -m glm_universal.tools directives"
 
 decisions:
   - id: D-001

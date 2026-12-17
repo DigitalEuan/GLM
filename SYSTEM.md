@@ -12,6 +12,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 17 December 2026 (Phase 327: the supplied `glm_patch` item is absorbed into D24, the three aim documents and `reasoning/derive_dashboard.py`, `reasoning/derive_rule.py`, `reasoning/derive_tasks.py` and `reasoning/derive_facade.py`, filed in `source_material/done/glm_patch`; the dashboard now names the meaning composition reader apart from the typed planner and the grammar, so the canonical question path reads typed planner 23, nl composition 3, frames 7 and grammar 1 refusal, with 23 of 34 planned answers splitting derive 14 and table 9; the three aim pointers are present).*
+
 *Last altered 17 December 2026 (Phase 325: `dimensions_aristotle` I5 met via `reasoning/sextet_atlas.label_budget()` deriving 6 and comparing with `TIE_COUNT`; `rgb_study` R2 met via `reasoning/read_perspective.take_byte_contract()` with exact totals 1,512,940 and 2,089,354 against raw 2,369,310; `CENT_OPEN_PARTS_STUDY.md` evaluates the four unevaluated `cent_compiler_v12` parts and closes them, leaving the two known compiler certificate gaps; census and full retake stay locked).*
 
 *Last altered 17 December 2026 (Phase 324: the supplied `squares_in_squares` item is completed and absorbed into `reasoning/square_table`, `reasoning/placement` and `reasoning/rotated_frame`, 5 of 5 marks S1–S5, 9 of 9 marks P1–P5 and B1–B4, 6 of 6 marks F1–F6, filed in `source_material/done/squares_in_squares`; the supplied items paragraph notes the absorption and the YAML tags T1 bucket amendment).*
@@ -160,9 +162,12 @@ completed and absorbed into `reasoning/square_table`, `reasoning/placement` and
 9 of 9 marks P1–P5 and B1–B4, and 6 of 6 marks F1–F6; its `workspace/` folder is
 `taken`, its table is read exactly, and its numpy/float verifier is set aside
 for D7 and absent numpy. The item is filed in
-`source_material/done/squares_in_squares`. The YAML tags census T1 bucket floors
-follow the filing move from 33 `ToDo` and 16 `done` to 2 `ToDo` and 47 `done`;
-the total 50 files, line floor 78,890, 0 parse errors and 0 explicit tags are
+`source_material/done/squares_in_squares`. The supplied `glm_patch` item is
+absorbed on 17 December 2026 (Phase 327): directive D24, the three aim documents
+and the four derive modules are placed and tested, and the folder is filed in
+`source_material/done/glm_patch`. The YAML tags census T1 bucket floors follow
+the filing move from 33 `ToDo` and 16 `done` to 2 `ToDo` and 47 `done`; the
+total 50 files, line floor 78,890, 0 parse errors and 0 explicit tags are
 unchanged.
 
 **The owner-free blocked-item work (17 December 2026, Phase 325).** Three blocked ToDo items moved without the owner or held checks. `dimensions_aristotle` mark I5 is met: `sextet_atlas.label_budget()` derives 6 from 10,626 tetrads in 1,771 classes and EIO, then compares with `TIE_COUNT`; `RGB_STUDY` §21 meets R2 on the stored read-perspective take with exact totals 1,512,940 and 2,089,354 bytes against raw 2,369,310; `CENT_OPEN_PARTS_STUDY.md` evaluates the four unevaluated `cent_compiler_v12` parts in a scratch copy, closing parts 5–8 while the two known compiler certificate gaps remain open work. The census and full retake stay locked, no held check ran, and no Lean verification is claimed.
@@ -525,8 +530,8 @@ kept as one. Widening the lexicon to
 **<!--figure:probe-lexicon-words-->127<!--/figure-->** content words moved the
 score by nothing, so the binding blocker is the absence of a parser from open
 language to a query kind, and the question path reads 33 correct, 0 wrong and 1
-refusal of 34 with all 34 paraphrases kept (the typed planner answers 26 and the
-frames 7). Write-up:
+refusal of 34 with all 34 paraphrases kept (by reader: typed planner 23, nl
+composition 3, frames 7, grammar 1 refusal). Write-up:
 [`BLOCKERS_STUDY.md`](studies/BLOCKERS_STUDY.md).
 
 **The meaning and prose harvest.** `reasoning.definition_harvest.harvest()` holds 1,704 records: 1,214 structured meanings from 12 register, unit, law, form, fact, measure-word and derivation sources, and 490 language records — 45 prose and 445 YAML (266 study manifests, one packing witness, 61 general scalar paths, 75 slice scalars, 2 slice aliases and 40 non-scalar nodes). The prose records come from one sentence-level canonical document, one bold-term bullet document, two definition tables, one plain-term colon bullet section, a notation block, three fenced equation blocks and seven later-paragraph blockquoted definitions, each with its line address and a live source check; the YAML records come from every study manifest, the witness, the general scalar-path grammar, the alias slice and the non-scalar nodes read with `yaml.BaseLoader`. `reasoning/yaml_tags.py` scans all 50 supplied YAML files for explicit tags and finds 0, adding no record. `reasoning.nl_composition.py` answers `what is ...?`, `define ...` and contextual measure questions through the same path, and refuses an unknown term with `no harvested definition`. `verify_harvest` checks all 1,704 records and re-derives the 11 declarations. Write-ups: [`NL_COMPOSITION_STUDY.md`](studies/NL_COMPOSITION_STUDY.md), [`PROSE_DEFINITIONS_STUDY.md`](studies/PROSE_DEFINITIONS_STUDY.md), [`LANGUAGE_SOURCES_STUDY.md`](studies/LANGUAGE_SOURCES_STUDY.md), [`PROSE_SHAPES_STUDY.md`](studies/PROSE_SHAPES_STUDY.md), [`PROSE_CODEBLOCKS_STUDY.md`](studies/PROSE_CODEBLOCKS_STUDY.md), [`PROSE_PARAGRAPHS_STUDY.md`](studies/PROSE_PARAGRAPHS_STUDY.md), [`YAML_GRAMMAR_STUDY.md`](studies/YAML_GRAMMAR_STUDY.md), [`SCHOOL_PHRASES_STUDY.md`](studies/SCHOOL_PHRASES_STUDY.md), [`INDEFINITE_INTEGRAL_STUDY.md`](studies/INDEFINITE_INTEGRAL_STUDY.md), [`YAML_ALIASES_STUDY.md`](studies/YAML_ALIASES_STUDY.md), [`YAML_NODES_STUDY.md`](studies/YAML_NODES_STUDY.md) and [`YAML_TAGS_STUDY.md`](studies/YAML_TAGS_STUDY.md).

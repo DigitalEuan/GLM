@@ -5,7 +5,7 @@ it is working?" Every other document points here rather than repeating it, so th
 sentence to change if the aim ever changes. Companion to the D24 directive and
 `BUILD_ORDER.md`.*
 
-**Created 14 December 2026. Last altered 15 December 2026** (Phase 296: the
+**Created 14 December 2026. Last altered 17 December 2026** (Phase 327: the derive dashboard names the meaning composition reader added in Phase 302 apart from the typed planner and the grammar, so the question path reads typed planner 23, nl composition 3, frames 7 and grammar 1 refusal on the canonical questions; 23 of 34 carry a typed plan, with derive 14 and table 9; the question path still reads 33 / 34 with 0 wrong and all 34 paraphrases kept. Earlier, Phase 296: the
 seven open school operation cases answer through the typed planner's `school`
 frame, with S11 and S12 declared before the measurement; `tool school` reads
 25 answered as supplied and 26 as read, 0 wrong, 12 of 12 marks, with the 14
@@ -163,19 +163,20 @@ Both were taken on 15 December 2026, and `derive_dashboard.report()` prints
 them side by side with the path named; the second is run live and cached
 nowhere. **Whose reading the 33 are** is printed with it: the first twenty
 questions and the seven school questions go to the router's last surface,
-`planner`, and that surface is the typed planner, the grammar and stepwise at
-once. Inside it the **typed planner** answers 26 (19 earlier answers plus the
-seven school forms) and its plan's frame is named for each (field 6, describe
-2, and one each of arithmetic, compare, convert, count, dimension, gcd-lcm,
-meaning, prime, relation, returns, verify, plus school 7); the **grammar**
-gives the one refusal, which is the question nothing holds. The seven law
-questions are read by the **frames** surface and answered by the seven
-`derivation_planner` laws. So 33 of 34 are the system's own, and 26 of 34
+`planner`, and that surface is the meaning composition reader, the typed
+planner and the grammar at once. Inside it the **meaning composition reader**
+answers 3 canonical questions (meaning, relation and dimension), the **typed
+planner** answers 23 (16 earlier answers plus the seven school forms) and its
+plan's frame is named for each (field 6, describe 2, and one each of arithmetic,
+compare, convert, count, gcd-lcm, prime, returns, verify, plus school 7); the
+**grammar** gives the one refusal, which is the question nothing holds. The
+seven law questions are read by the **frames** surface and answered by the
+seven `derivation_planner` laws. So 33 of 34 are the system's own, and 23 of 34
 answers carry a typed plan. **What the plans class themselves** is printed
-with it, because reach is not derivation: of the 26 planned answers, 14 are
-`derive` (the seven earlier derives plus the seven school forms) and 12 are
+with it, because reach is not derivation: of the 23 planned answers, 14 are
+`derive` (the seven earlier derives plus the seven school forms) and 9 are
 `table` (a field or a description the register holds); the seven frame answers
-carry no typed plan and are named by their law's reader.
+and three meaning answers carry no typed plan.
 
 The rest of `BUILD_ORDER.md` #3 is now placed and taken (Phase 275):
 `evaluation.scored_sets` scores **three sets**, one fresh interpreter per

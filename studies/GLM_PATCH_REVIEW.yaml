@@ -1,0 +1,86 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 17 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: 24 of 24 directives present; question path 33 correct, 0 wrong and 1 refusal of 34 with
+  all 34 paraphrases kept; by reader typed planner 23, nl composition 3, frames 7, grammar 1 refusal;
+  23 of 34 canonical answers carry a typed plan (derive 14, table 9); 43 tests pass across the four derive
+  test files.
+directives: []
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - reasoning/blockers.py
+  - reasoning/derivation_planner.py
+  - reasoning/derive_dashboard.py
+  - reasoning/derive_facade.py
+  - reasoning/derive_rule.py
+  - reasoning/derive_tasks.py
+  - runtime/semantic_plan.py
+  - tools.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: GLM_PATCH_REVIEW.md
+  test:
+  - test_derive_dashboard.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: GLM_PATCH_REVIEW
+junctions: []
+last_altered: 17 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared: []
+  met: []
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: Does the supplied `glm_patch` folder name a real gap in the GLM's derivation work, and which
+  parts of it belong in this tree?
+recomputed_by: '`glm_universal.reasoning.derive_dashboard.report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-what-the-folder-holds
+  heading: 1. What the folder holds
+- anchor: 2-what-i-ran-here-and-what-it-showed
+  heading: 2. What I ran here, and what it showed
+- anchor: 3-what-does-not-fit-this-tree
+  heading: 3. What does not fit this tree
+- anchor: 4-what-is-right-and-worth-having-here
+  heading: 4. What is right, and worth having here
+- anchor: 5-verdict
+  heading: 5. Verdict
+- anchor: 6-the-bar-at-absorption
+  heading: 6. The bar at absorption
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: The `glm_patch` folder — a review before adoption
+verdict: 'Yes, with five repairs and one gate change. The patch names the gap correctly: the round ledger
+  counted 2 derived results while a tested derivation stack already existed. The five repairs are placed
+  and tested, together with D24, the three aim documents, `reasoning/derive_dashboard.py`, `reasoning/derive_rule.py`,
+  `reasoning/derive_tasks.py` and `reasoning/derive_facade.py`. The dashboard now names the meaning composition
+  reader added in Phase 302 apart from the typed planner and the grammar. The owner''s decision of 17
+  December 2026 absorbs the item.'
+wobble_deps: []

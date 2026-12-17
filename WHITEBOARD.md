@@ -1,7 +1,19 @@
 # Whiteboard — the round in progress
 
 
-## Round in flight — owner directions recorded; targeted queryesc refresh running (17 December 2026, Phase 326)
+## No round in flight — supplied `glm_patch` item absorbed; targeted queryesc refresh finished (17 December 2026, Phase 327)
+
+**The line.** Absorb the supplied `glm_patch` item as directed: retest and fix where needed, open the `GLM_PATCH_REVIEW` study manifest, run the focused checks, update the intake record and commit locally.
+
+**What was built.** `GLM_PATCH_REVIEW.md` gains its Tier 0 block and §6 criterion and result, and `GLM_PATCH_REVIEW.yaml` opens as a closed manifest beside it (268 of 268 study manifests current). The dashboard reader attribution now names the meaning composition reader added in Phase 302 apart from the typed planner and grammar: `reasoning/derive_dashboard.py` returns `nl composition` for the harvested payload, and `test_derive_dashboard.py` pins the corrected figures. The three D24 aim pointers sit in `AGENTS.md`, `ITERATE.md` and `STATUS.md`, and the counts in `AIM.md`, `BUILD_ORDER.md`, `SYSTEM.md` and `STATUS.md` match the dashboard. The item records `lean_not_owed` against `GLM_PATCH_REVIEW`, accepts with the study's criterion and result, passes `glm_use` on `tools directives`, and advances `tested -> measured -> absorbed` into `source_material/done/glm_patch`, absorbed into `reasoning/derive_dashboard`, `reasoning/derive_rule`, `reasoning/derive_tasks` and `reasoning/derive_facade`.
+
+**Seen.** The four derive test files pass again (43 tests: dashboard 12, rule 12, tasks 8, facade 11); `tools directives` reads 24 of 24 with every named instrument present; the dashboard question path reads 33 correct, 0 wrong and 1 refusal of 34 with all 34 paraphrases kept, reader attribution typed planner 23, nl composition 3, frames 7 and grammar 1 refusal; the targeted `tools queryesc --write` refresh finished and wrote `reasoning/_data/query_escalation.json`; `intake check` reports 66 records, 0 errors, 16 notes; `brief --check` holds 16 rows; `tools dates` passes.
+
+**Not run.** No held check ran and no Lean verification is claimed.
+
+**Next.** Verify `report-query-escalation` against the rewritten query escalation cache and record `rgb_study` U4; then take `erdos_lefttosolve_study` Lane A, `formula_wheel` split, `HISTORY_RECORDED_NOW_V4_STUDY` self-contained parts, and `GLM_IMPROVEMENT_ROADMAP` P7 split; the census and full retake stay locked.
+
+## No round in flight — owner directions recorded; targeted queryesc refresh running (17 December 2026, Phase 326)
 
 **The line.** Record the owner's directions (WORK.yaml decisions D-005 to D-011) and begin the easiest one: the approved `tools queryesc --write` refresh for `rgb_study` U4.
 

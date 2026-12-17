@@ -74,6 +74,8 @@ python3 -m venv .venv && .venv/bin/pip install -q pyyaml pytest   # once per wor
 PYTHONPATH=src .venv/bin/python -m glm_universal.tools brief        # what is open, and what is next
 ```
 
+Read [`AIM.md`](AIM.md) — the aim this repository is built toward — and run `PYTHONPATH=src .venv/bin/python -m glm_universal.reasoning.derive_dashboard` — where the machine stands on it (directive D24).
+
 PyYAML is not optional: without it the study manifests, the intake ledger and
 `WORK.yaml` cannot be read, so the GLM answers nothing from the studies and
 the register is invisible. pytest is not optional either: a test file runs
@@ -241,6 +243,8 @@ python3 src/GLM.py -q "report lean"
 PYTHONPATH=src python3 -m glm_universal.corpus --ask "what bears on the Leech lattice?"
 PYTHONPATH=src python3 -m glm_universal.tools --help
 ```
+
+*Last altered 17 December 2026 (Phase 327: the aim pointer to `AIM.md` and the derive dashboard is placed beside the first command, completing the D24 wiring).*
 
 *Last altered 17 December 2026 (Phase 317: `WORK.yaml` holds the structured
 active task card, decisions and open questions, and `brief` prints the current
