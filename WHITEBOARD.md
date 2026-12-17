@@ -1,5 +1,15 @@
 # Whiteboard — the round in progress
 
+## Next task prepared — YAML anchors and aliases (Phase 316, not started)
+
+**The line.** The first ready `WORK.yaml` row is `machine-reading`. Its open line names YAML tags, anchors, aliases and non-scalar nodes, and says the general grammar reads one declared source.
+
+**Prepared slice.** `source_material/ToDo/leechlean/2_LEECHLEAN_STUDY/INTAKE_snapshot.yaml`, records `items[11]` (`devops_ladder`) and `items[12]` (`GLM_Pipeline_Kit`). Each has an anchor on `studies` and an alias at `evidence` (`*id001`, `*id002`). The slice is two records; the rest of the 45-item file is not read. `yaml.compose` exposes the shared node, and `yaml.BaseLoader` resolves the alias without building a float.
+
+**Planned marks (to declare in a study before code).** A1: the harvest holds the declared scalar leaves of the two records, records the alias paths, and does not duplicate scalar records for the alias. A2: the live source check re-extracts the slice and fails on a changed field. A3: eight declared questions answer with provenance, including an alias path. A4: the earlier records and marks stay intact. A5: no float site is on the new path. A6: the earlier language studies hold with current stored measurements.
+
+**Read first.** `reasoning/yaml_grammar.py`, `reasoning/yaml_grammar_tasks.py`, `reasoning/definition_harvest.py`, `reasoning/language_sources.py`, and `studies/YAML_GRAMMAR_STUDY.md`.
+
 ## No round in flight — capped rational comparison from pirg_lattice (17 December 2026, Phase 315)
 
 **The line.** Carry the last open computation of `hiding_in_floats`: the `pirg_lattice` decision lattice as a comparison lane under `tool compare`. The first ready `WORK.yaml` row is `machine-reading`; its remaining gaps touch shared harvest modules and would make held stored measurements stale, so this round takes the item's remaining computation as a separate module and leaves those measurements alone.
