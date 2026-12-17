@@ -129,6 +129,28 @@ def test_tool_route_and_phrase():
     assert phrase_tool("run lane a on the erdos problems") == "tool erdos lane"
 
 
+def test_failed_finite_check_is_logged_as_wrong_result(monkeypatch):
+    real = el.is_perfect_lth_power
+
+    def fake(value, degree):
+        if (value, degree) == (120, 2):
+            return True
+        return real(value, degree)
+
+    monkeypatch.setattr(el, "is_perfect_lth_power", fake)
+    report = el.lane_a_report()
+    assert report["oblath"]["total_violations"] == 1
+    assert report["logs"]["counts"]["wrong_result"] == 1
+    wrong = report["logs"]["wrong_results"]
+    assert len(wrong) == 1
+    assert wrong[0]["candidate"] == "Erdos672"
+    assert wrong[0]["kind"] == "wrong_result"
+    assert "120" in wrong[0]["what"]
+    marks = {m["mark"]: m["holds"] for m in report["marks"]}
+    assert marks["A3"] is False and marks["A5"] is False
+    assert report["holds"] is False
+
+
 def test_report_holds_and_no_float_sites():
     report = el.lane_a_report()
     assert report["holds"] is True

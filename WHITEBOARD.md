@@ -1,13 +1,23 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — Phase 330 Lane A reviewed and pushed (17 December 2026, Phase 331)
+
+**The line.** Review the local Phase 330 commit with fresh eyes, fix gaps, simplify unnecessary parts, run the focused checks and push it to GitHub.
+
+**What was fixed.** The Lane A report is the single source for its own log and tool text: failed finite checks (Sidon counts, Singer cover, AP violations, Harborth rows, order classification) become `wrong_result` events and fail A3/A5; an injected square at 120 is added as the negative control (8 tests). `lane_a_tool_text` derives Singers, lattice bounds, verdicts and candidate count from the report. The unused Sidon set store, duplicated hexagonal ball generation, unused Singer fields and duplicated raw filenames are removed; the toolbox docstring records Phase 330. Focused pytest passes 8/8, the GLM tool answers dynamically, manifests and intake are re-synced, and the commits are pushed to GitHub.
+
+**Not run.** No held check ran and no Lean verification is claimed.
+
+**Next.** Take the `formula_wheel` split, then `HISTORY_RECORDED_NOW_V4_STUDY` self-contained parts and `GLM_IMPROVEMENT_ROADMAP` P7 split; the census and full retake stay locked.
+
 ## No round in flight — `erdos_lefttosolve_study` Lane A run and tested (17 December 2026, Phase 330)
 
 **The line.** Take `erdos_lefttosolve_study` Lane A as directed: run the GLM on the surveyed four candidates for exact enumerations, candidate verdicts and shown work, log every refusal, stall, wrong result and trap, run the focused checks, update the intake record and commit locally.
 
-**What was built.** `reasoning/erdos_lane_a.py` and `tool erdos lane` (with two English routes) read the four supplied briefs and recompute marks A1-A6 of `ERDOS_LANE_A_STUDY.md`: 113 Sidon sets of size 1..3 in 0..8 plus the Singer sets at (7,3) and (13,4); 556 coprime AP products across four (k,l) pairs with 0 perfect powers; the exact Harborth identity and 12 centred-hexagonal lattice cases (7/12 to 469/1332); prime-power orders 2,3,4,5,7,8,9,11, non-prime-powers 6,10, Bruck-Ryser excluding 6 only and order 10 passing with `10 = 1^2 + 3^2` and stalling. The log holds 4 refusals, 1 stall, 1 trap and 0 wrong results; the three solved candidates are reported as already solved upstream (PR #5054/#902/#7646) and 723 as open on the desk. `test_erdos_lane_a.py` holds 7 passing tests; `ERDOS_LANE_A_STUDY.md/.yaml` records 6 of 6 marks. The intake record is at `tested` with `glm_gain` and `glm_use` pass recorded; the item stays in `ToDo/`, no Lean verification or submission is claimed.
+**What was built.** `reasoning/erdos_lane_a.py` and `tool erdos lane` (with two English routes) read the four supplied briefs and recompute marks A1-A6 of `ERDOS_LANE_A_STUDY.md`: 113 Sidon sets of size 1..3 in 0..8 plus the Singer sets at (7,3) and (13,4); 556 coprime AP products across four (k,l) pairs with 0 perfect powers; the exact Harborth identity and 12 centred-hexagonal lattice cases (7/12 to 469/1332); prime-power orders 2,3,4,5,7,8,9,11, non-prime-powers 6,10, Bruck-Ryser excluding 6 only and order 10 passing with `10 = 1^2 + 3^2` and stalling. The log holds 4 refusals, 1 stall, 1 trap and 0 wrong results; the three solved candidates are reported as already solved upstream (PR #5054/#902/#7646) and 723 as open on the desk. `test_erdos_lane_a.py` holds 8 passing tests; `ERDOS_LANE_A_STUDY.md/.yaml` records 6 of 6 marks. The intake record is at `tested` with `glm_gain` and `glm_use` pass recorded; the item stays in `ToDo/`, no Lean verification or submission is claimed.
 
-**Seen.** Focused pytest `test_erdos_lane_a.py` passes 7/7; `src/GLM.py -q "run the erdos lane a study"` answers with marks 6/6; `study_manifest --check` is current; `intake check`, `brief --check` and `tools dates` hold; `git diff --check` is clean.
+**Seen.** Focused pytest `test_erdos_lane_a.py` passes 8/8; `src/GLM.py -q "run the erdos lane a study"` answers with marks 6/6; `study_manifest --check` is current; `intake check`, `brief --check` and `tools dates` hold; `git diff --check` is clean.
 
 **Not run.** No held check ran, no Lean verification is claimed, and no `open-math-agents` submission was made.
 

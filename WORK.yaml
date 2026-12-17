@@ -461,8 +461,13 @@
 # RGB_STUDY §22; the item's own data stage remains study_drafted; the census
 # and full retake stay locked).
 #
+# Also 17 December 2026 (Phase 331: the Phase 330 Lane A commit is reviewed:
+# wrong-result events derive from failed finite checks with an injected-
+# violation control, the tool text derives from the report, duplicate boxes
+# and fields are removed, and 8 tests pass; the commits are pushed).
+#
 # Also 17 December 2026 (Phase 330: `erdos_lefttosolve_study` Lane A is run and
-# tested: `ERDOS_LANE_A_STUDY` holds 6 of 6 marks A1-A6 with 7 tests and
+# tested: `ERDOS_LANE_A_STUDY` holds 6 of 6 marks A1-A6 with 8 tests and
 # `tool erdos lane`; the four supplied candidates give 113 Sidon sets, 556 AP
 # checks with 0 perfect powers, 12 Harborth lattice cases, and Bruck-Ryser
 # excludes order 6 only while order 10 stalls; the logs hold 4 refusals, 1
@@ -471,7 +476,7 @@
 # locked).
 
 schema: glm-work/v1
-last_altered: 17 December 2026  # Phase 330: erdos_lefttosolve_study Lane A study and tool
+last_altered: 17 December 2026  # Phase 331: Phase 330 Lane A commit reviewed
 
 # The active task card: tools brief prints this first.  The row names one
 # entry below; the focus, next action, files and checks stay structured.

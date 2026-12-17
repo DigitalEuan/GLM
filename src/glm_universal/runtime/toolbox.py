@@ -21,6 +21,10 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 17 December 2026 (Phase 330: `tool erdos lane` reads the supplied
+ `erdos_lefttosolve_study` four candidates under Lane A through
+ `reasoning/erdos_lane_a.py`, with two English routes; marks A1-A6 in
+ `studies/ERDOS_LANE_A_STUDY.md`).
 Last altered 17 December 2026 (Phase 329: `tool rgb space` reports U4 met
  from `RGB_STUDY` §22 after the targeted refresh; `report-query-escalation`
  passes 1/1, so the pinned set holds on all 245 cases).

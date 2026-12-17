@@ -6,7 +6,7 @@
 
 **Verdict.** Yes, as a bounded exact workbench and refusal log, not as a proof engine. On the supplied four-candidate set the GLM gives 113 finite Sidon sets of size 1..3 in 0..8 and checks the classical Singer sets at (7,3) and (13,4); checks 556 coprime arithmetic-progression products across the four `(k,l)` pairs with 0 perfect powers; gives the exact Harborth identity and 12 centred-hexagonal lattice cases with matching point and unit-edge counts; and classifies orders 2..11, where Bruck–Ryser excludes order 6 only and order 10 passes with `10 = 1^2 + 3^2` and stalls. The three solved candidates are reported as already solved upstream (PR #5054, #902, #7646), the fourth remains open on the desk with the order-10 trap, and the log holds 4 refusals, 1 stall, 1 trap and 0 wrong results.
 
-**Deciding figure.** 4 candidates read, 6 of 6 marks A1–A6 met, 113 Sidon sets, 556 arithmetic-progression product checks with 0 perfect powers, 12 centred-hexagonal lattice cases with 12 matches, 8 prime-power orders plus 2 non-prime-power orders (6 excluded by Bruck–Ryser, 10 stalled), 4 refusals, 1 stall, 1 trap, 0 wrong results and 7 tests.
+**Deciding figure.** 4 candidates read, 6 of 6 marks A1–A6 met, 113 Sidon sets, 556 arithmetic-progression product checks with 0 perfect powers, 12 centred-hexagonal lattice cases with 12 matches, 8 prime-power orders plus 2 non-prime-power orders (6 excluded by Bruck–Ryser, 10 stalled), 4 refusals, 1 stall, 1 trap, 0 wrong results and 8 tests.
 
 **Recomputed by.** `glm_universal.reasoning.erdos_lane_a.lane_a_report`
 
@@ -48,6 +48,7 @@ The study fails as a whole if any mark fails. No Lean verification is claimed; n
 * The AP check uses integer arithmetic only: `integer_nth_root` is a binary search and `is_perfect_lth_power` compares an exact `root ** l` with the product. The control `120` is not a square; `64` is; `27` is a cube.
 * The Harborth check uses `math.isqrt` on the exact square `(6n+3)^2` and counts only unit-distance pairs in the explicitly generated axial-coordinate ball; the first and last rows are pinned to 7/12 and 469/1332.
 * The order-10 control checks that Bruck–Ryser is a condition for `n = 1 or 2 (mod 4)` and not a sum of two squares: it excludes 6 and does not exclude 10. The trap log names this limit.
+* A negative control makes `is_perfect_lth_power` report 120 as a square. The report then records one `wrong_result` event, fails A3 and A5 and does not hold.
 * The tool check runs `tool erdos lane` and the two English routes; an unknown tool remains refused by the existing toolbox.
 
 ## 5. Lean obligations
@@ -71,7 +72,7 @@ No Lean obligation is added this round. The four surveyed targets are not formal
 
 ## 8. The measurement
 
-`lane_a_report()` recomputes marks A1–A6 from the supplied briefs and the exact routines; all 6 of 6 marks hold and `test_erdos_lane_a.py` holds 7 tests.
+`lane_a_report()` recomputes marks A1–A6 from the supplied briefs and the exact routines; all 6 of 6 marks hold and `test_erdos_lane_a.py` holds 8 tests.
 
 | candidate | status read | exact work shown | verdict |
 |---|---|---|---|
@@ -88,8 +89,8 @@ No Lean obligation is added this round. The four surveyed targets are not formal
 | `Erdos723` | refusal | the theorem `order <= 11 -> IsPrimePow` is not proved or formalized; no Lean file is written or verified |
 | `Erdos723` | stall | order 10 is not excluded: Bruck–Ryser passes with `10 = 1^2 + 3^2`; no projective-plane search or Lam–Thiel–Swiercz certificate exists here |
 | `Erdos723` | trap | Bruck–Ryser excludes order 6, not order 10; treating non-prime-power or not-a-sum-of-two-squares as an exclusion is a wrong reason for order 10 |
-| all | wrong result | none: 0 wrong results; every finite assertion was recomputed exactly and any failure of a finite check would appear as a nonempty violation list |
+| all | wrong result | none: 0 wrong results on the real run; every failed finite check becomes a `wrong_result` event (tested by the injected-violation control) |
 
 **Usefulness.** Yes, with a boundary. Lane A gives the GLM a reproducible exact finite instrument over all four surveyed candidates and a testable answering route (`tool erdos lane`, phrase routes), and it separates what exact arithmetic settles from what must be refused: it finds no perfect power in 556 AP products, matches 12 lattice cases, excludes only order 6 by Bruck–Ryser, and names the order-10 stall instead of inventing an answer. The boundary is equally part of the result: no Erdős statement on this shelf involves the Golay code or Leech lattice, no universal proof or Lean verification is produced, three candidates are already solved upstream and the fourth is blocked at order 10, so the value is useful shown work and an honest refusal log, not progress on an open Erdős target.
 
-*Last altered 17 December 2026 (Phase 330: Lane A module, `tool erdos lane`, 7 tests and this study written; A1–A6 all met).*
+*Last altered 17 December 2026 (Phase 331: review pass derives the log and tool text from the report, removes duplicate boxes and adds the injected-violation control; 8 tests; A1–A6 still met).*

@@ -28,7 +28,6 @@ SURVEY: Tuple[Dict[str, object], ...] = (
     {
         "id": "Erdos707",
         "target": "Erdos707.erdos_707.variants.small_sidon_sets",
-        "raw": "Erdos707.erdos_707.variants.small_sidon_sets.agent.txt",
         "solved_upstream": True,
         "pr": "5054",
         "verdict": "already solved upstream (PR #5054); the GLM gives finite "
@@ -37,7 +36,6 @@ SURVEY: Tuple[Dict[str, object], ...] = (
     {
         "id": "Erdos672",
         "target": "Erdos672.erdos_672.variants.oblath",
-        "raw": "Erdos672.erdos_672.variants.oblath.agent.txt",
         "solved_upstream": True,
         "pr": "902",
         "verdict": "already solved upstream (PR #902); the GLM checks a finite "
@@ -46,7 +44,6 @@ SURVEY: Tuple[Dict[str, object], ...] = (
     {
         "id": "Erdos1084",
         "target": "Erdos1084.erdos_1084.variants.triangular_optimal_d2",
-        "raw": "Erdos1084.erdos_1084.variants.triangular_optimal_d2.agent.txt",
         "solved_upstream": True,
         "pr": "7646",
         "verdict": "already solved upstream (PR #7646); the GLM gives the "
@@ -56,7 +53,6 @@ SURVEY: Tuple[Dict[str, object], ...] = (
     {
         "id": "Erdos723",
         "target": "Erdos723.erdos_723.variants.leq_11",
-        "raw": "Erdos723.erdos_723.variants.leq_11.agent.txt",
         "solved_upstream": False,
         "pr": "",
         "verdict": "open on the desk: Bruck-Ryser excludes order 6 only; "
@@ -103,18 +99,19 @@ def sidon_enumeration(max_element: int = SIDON_MAX_ELEMENT,
                       max_size: int = SIDON_MAX_SIZE) -> Dict[str, object]:
     """Enumerate nonempty Sidon sets up to ``max_size`` in ``0..max_element``."""
     counts: Dict[str, int] = {}
-    sets: Dict[str, List[Tuple[int, ...]]] = {}
+    sample: List[Tuple[int, ...]] = []
     for size in range(1, max_size + 1):
         found = [tuple(s) for s in combinations(range(max_element + 1), size)
                  if is_sidon(s)]
         counts[str(size)] = len(found)
-        sets[str(size)] = found
+        if size == 3:
+            sample = found[:8]
     return {
         "max_element": max_element,
         "max_size": max_size,
         "counts": counts,
         "total": sum(counts.values()),
-        "sample_size_3": sets.get("3", [])[:8],
+        "sample_size_3": sample,
     }
 
 
@@ -137,8 +134,6 @@ def singer_checks() -> Dict[str, object]:
             "v": v,
             "size": len(values),
             "values": values,
-            "expected_v": p * p + p + 1,
-            "expected_size": p + 1,
             "ok": (v == p * p + p + 1 and len(values) == p + 1
                    and perfect_difference_set(v, values)),
         })
@@ -239,9 +234,9 @@ def hex_ball_points(n: int) -> List[Tuple[int, int]]:
     return points
 
 
-def hex_unit_edges(n: int) -> int:
+def hex_unit_edges(n: int, points: List[Tuple[int, int]] | None = None) -> int:
     """Count unit-distance pairs in the radius-``n`` triangular-lattice ball."""
-    points = hex_ball_points(n)
+    points = hex_ball_points(n) if points is None else points
     present = set(points)
     directions = ((1, 0), (-1, 0), (0, 1), (0, -1), (1, -1), (-1, 1))
     ordered = 0
@@ -257,8 +252,9 @@ def harborth_enumeration(n_max: int = HARBORTH_N_MAX) -> Dict[str, object]:
     rows = []
     for n in range(1, n_max + 1):
         N = centered_hexagonal(n)
-        points = len(hex_ball_points(n))
-        edges = hex_unit_edges(n)
+        ball = hex_ball_points(n)
+        points = len(ball)
+        edges = hex_unit_edges(n, ball)
         value = harborth_value(n)
         rows.append({
             "n": n,
@@ -369,8 +365,8 @@ def _brief_facts() -> Dict[str, object]:
     """Read the four supplied raw briefs and check their Step 0 facts."""
     rows = []
     for row in SURVEY:
-        path = source_material_item(
-            f"erdos_lefttosolve_study/raw/{row['raw']}")
+        raw = f"{row['target']}.agent.txt"
+        path = source_material_item(f"erdos_lefttosolve_study/raw/{raw}")
         exists = path.is_file()
         text = path.read_text(encoding="utf-8") if exists else ""
         already = "STATUS: ALREADY SOLVED" in text
@@ -379,7 +375,7 @@ def _brief_facts() -> Dict[str, object]:
         rows.append({
             "id": row["id"],
             "target": row["target"],
-            "raw": row["raw"],
+            "raw": raw,
             "brief_exists": exists,
             "brief_says_already_solved": already,
             "pr": row["pr"],
@@ -390,7 +386,53 @@ def _brief_facts() -> Dict[str, object]:
     return {"rows": rows, "all_ok": all(r["ok"] for r in rows)}
 
 
-def _lane_logs() -> Dict[str, object]:
+def _finite_wrong_results(sidon: Dict[str, object],
+                          singer: Dict[str, object],
+                          oblath: Dict[str, object],
+                          harborth: Dict[str, object],
+                          prime_powers: Dict[str, object]) -> List[Dict[str, object]]:
+    """Turn every failed finite check into a named wrong-result event."""
+    wrong: List[Dict[str, object]] = []
+    if sidon["counts"] != {"1": 9, "2": 36, "3": 68} or sidon["total"] != 113:
+        wrong.append({
+            "candidate": "Erdos707", "kind": "wrong_result",
+            "what": f"the Sidon box returned {sidon['total']} sets with counts "
+                    f"{sidon['counts']} instead of 113 and 9/36/68"})
+    if not singer["all_ok"]:
+        wrong.append({
+            "candidate": "Erdos707", "kind": "wrong_result",
+            "what": "a declared Singer difference set failed its residue cover"})
+    for pair in oblath["pairs"]:
+        for violation in pair["violations"]:
+            wrong.append({
+                "candidate": "Erdos672", "kind": "wrong_result",
+                "what": f"finite AP check found a perfect {pair['l']}-th power "
+                        f"at (k,l)=({pair['k']},{pair['l']}), "
+                        f"n={violation['n']}, d={violation['d']}, "
+                        f"product={violation['product']}"})
+    bad_harborth = [
+        row["n"] for row in harborth["rows"]
+        if not (row["identity"] and row["points_match"]
+                and row["edges_match"])]
+    if bad_harborth:
+        wrong.append({
+            "candidate": "Erdos1084", "kind": "wrong_result",
+            "what": f"Harborth check failed at n={bad_harborth}"})
+    if (prime_powers["prime_powers"] != [2, 3, 4, 5, 7, 8, 9, 11]
+            or prime_powers["non_prime_powers"] != [6, 10]
+            or prime_powers["bruck_ryser_excluded"] != [6]
+            or prime_powers["stalled"] != [10]):
+        wrong.append({
+            "candidate": "Erdos723", "kind": "wrong_result",
+            "what": "order classification differed: prime powers "
+                    f"{prime_powers['prime_powers']}, non-prime-powers "
+                    f"{prime_powers['non_prime_powers']}, Bruck-Ryser excluded "
+                    f"{prime_powers['bruck_ryser_excluded']}, stalled "
+                    f"{prime_powers['stalled']}"})
+    return wrong
+
+
+def _lane_logs(wrong_results: List[Dict[str, object]]) -> Dict[str, object]:
     """Every refusal, stall, trap and wrong-result count of the Lane A reading."""
     events = [
         {"candidate": "Erdos707", "kind": "refusal",
@@ -416,14 +458,13 @@ def _lane_logs() -> Dict[str, object]:
          "what": "Bruck-Ryser excludes order 6, not order 10; treating "
                  "non-prime-power or not-a-sum-of-two-squares as an exclusion "
                  "would give a wrong reason for order 10"},
-    ]
+    ] + list(wrong_results)
     counts = {
-        "refusal": sum(1 for e in events if e["kind"] == "refusal"),
-        "stall": sum(1 for e in events if e["kind"] == "stall"),
-        "trap": sum(1 for e in events if e["kind"] == "trap"),
-        "wrong_result": 0,
+        kind: sum(1 for e in events if e["kind"] == kind)
+        for kind in ("refusal", "stall", "trap", "wrong_result")
     }
-    return {"events": events, "counts": counts, "wrong_results": []}
+    return {"events": events, "counts": counts,
+            "wrong_results": list(wrong_results)}
 
 
 def lane_a_report() -> Dict[str, object]:
@@ -434,7 +475,9 @@ def lane_a_report() -> Dict[str, object]:
     oblath = oblath_enumeration()
     harborth = harborth_enumeration()
     prime_powers = prime_power_enumeration()
-    logs = _lane_logs()
+    wrong_results = _finite_wrong_results(
+        sidon, singer, oblath, harborth, prime_powers)
+    logs = _lane_logs(wrong_results)
 
     from . import exactness
     float_sites = exactness.module_float_sites(Path(__file__))
@@ -519,6 +562,7 @@ def lane_a_report() -> Dict[str, object]:
 
 def lane_a_tool_text(report: Dict[str, object]) -> Dict[str, object]:
     """The marks-first text and figures of ``tool erdos lane``."""
+    briefs = {row["id"]: row for row in report["briefs"]["rows"]}
     sidon = report["sidon"]
     oblath = report["oblath"]
     harborth = report["harborth"]
@@ -526,38 +570,48 @@ def lane_a_tool_text(report: Dict[str, object]) -> Dict[str, object]:
     logs = report["logs"]
     counts = logs["counts"]
     marks = f"{report['held']}/{report['of']}"
+    singer_pairs = ", ".join(
+        f"({row['v']},{row['size']})" for row in report["singer"]["rows"])
+    singer_word = "hold" if report["singer"]["all_ok"] else "FAIL"
+    h_rows = harborth["rows"]
+    first = h_rows[0] if h_rows else {}
+    last = h_rows[-1] if h_rows else {}
+    pp_list = ", ".join(map(str, prime_powers["prime_powers"]))
+    non_list = ", ".join(map(str, prime_powers["non_prime_powers"]))
+    excluded_list = ", ".join(map(str, prime_powers["bruck_ryser_excluded"]))
+    stalled_list = ", ".join(map(str, prime_powers["stalled"]))
+    harborth_ok = (harborth["all_identity"] and harborth["all_points_match"]
+                   and harborth["all_edges_match"])
     text = (
-        f"erdos lane a: marks {marks} met; the four surveyed candidates are "
-        f"read under Lane A. Erdos707: {sidon['total']} Sidon sets of size "
+        f"erdos lane a: marks {marks} met; {len(briefs)} surveyed candidates "
+        f"are read under Lane A. Erdos707: {sidon['total']} Sidon sets of size "
         f"1..{SIDON_MAX_SIZE} in 0..{SIDON_MAX_ELEMENT} "
         f"({sidon['counts']['1']}/{sidon['counts']['2']}/"
-        f"{sidon['counts']['3']}); Singer checks at (7,3) and (13,4) hold; "
-        f"candidate verdict already solved upstream PR #5054, universal "
-        f"embedding refused. Erdos672: {oblath['total_checked']} coprime AP "
-        f"products checked for four (k,l) pairs, "
-        f"{oblath['total_violations']} perfect powers; verdict already solved "
-        f"upstream PR #902, universal statement refused. Erdos1084: exact "
-        f"identity and {len(harborth['rows'])} hexagonal lattice cases match "
-        f"from n=1 to {harborth['n_max']} (7 points/12 edges to 469/1332); "
-        f"verdict already solved upstream PR #7646, optimality refused. "
-        f"Erdos723: prime powers {', '.join(map(str, prime_powers['prime_powers']))}; "
-        f"non-prime-powers {', '.join(map(str, prime_powers['non_prime_powers']))}; "
-        f"Bruck-Ryser excludes "
-        f"{', '.join(map(str, prime_powers['bruck_ryser_excluded']))} only; "
-        f"order 10 passes (10=1^2+3^2) and stalls; verdict open on the desk "
-        f"with the order-10 trap. Logs: {counts['refusal']} refusals, "
-        f"{counts['stall']} stall, {counts['trap']} trap, "
-        f"{counts['wrong_result']} wrong results.")
+        f"{sidon['counts']['3']}); Singer checks at {singer_pairs} "
+        f"{singer_word}; verdict: {briefs['Erdos707']['verdict']}. "
+        f"Erdos672: {oblath['total_checked']} coprime AP products checked for "
+        f"{len(oblath['pairs'])} (k,l) pairs, {oblath['total_violations']} "
+        f"perfect powers; verdict: {briefs['Erdos672']['verdict']}. "
+        f"Erdos1084: exact identity and {len(h_rows)} hexagonal lattice cases "
+        f"from n={first.get('n')} to {last.get('n')} "
+        f"({first.get('points')} points/{first.get('edges')} edges to "
+        f"{last.get('points')}/{last.get('edges')}), all match: "
+        f"{harborth_ok}; verdict: {briefs['Erdos1084']['verdict']}. "
+        f"Erdos723: prime powers {pp_list}; non-prime-powers {non_list}; "
+        f"Bruck-Ryser excludes {excluded_list}; stalled orders {stalled_list}; "
+        f"verdict: {briefs['Erdos723']['verdict']}. Logs: "
+        f"{counts['refusal']} refusals, {counts['stall']} stall, "
+        f"{counts['trap']} trap, {counts['wrong_result']} wrong results.")
     return {
         "text": text,
         "figures": {
             "marks": marks,
             "held": report["held"],
             "of": report["of"],
-            "candidates": 4,
+            "candidates": len(briefs),
             "sidon_sets": sidon["total"],
             "ap_checks": oblath["total_checked"],
-            "harborth_cases": len(harborth["rows"]),
+            "harborth_cases": len(h_rows),
             "prime_power_orders": len(prime_powers["prime_powers"]),
             "excluded_orders": prime_powers["bruck_ryser_excluded"],
             "stalled_orders": prime_powers["stalled"],

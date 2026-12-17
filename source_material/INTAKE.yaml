@@ -4965,8 +4965,8 @@ items:
       cases, prime-power orders 2..11 with Bruck-Ryser excluding 6 only and order 10 stalled'
     reaches: tool erdos lane on the answering path through reasoning/erdos_lane_a and runtime/toolbox,
       with the English routes run the erdos lane a study and run lane a on the erdos problems
-    shows: 'ERDOS_LANE_A_STUDY section 8: 6 of 6 marks A1-A6 met, 7 tests passing, 4 refusals, 1 stall,
-      1 trap and 0 wrong results; tool reports 6/6 marks'
+    shows: 'ERDOS_LANE_A_STUDY section 8: 6 of 6 marks A1-A6 met, 8 tests passing, 4 refusals, 1 stall,
+      1 trap and 0 wrong results; failed finite checks become wrong_result events (injected control)'
   disposition:
     decision: declined
     basis: The item's own survey finds that no Erdos statement involves the Golay code or the Leech
@@ -4984,6 +4984,11 @@ items:
     detail: 'passed (exit 0): every collected test passed (pytest); 7 passed'
     date: 17 December 2026
     fingerprint: sha256:a32b1a0b87c0792a2f37808a3ec6a2953541756b87a2bd667b159f695c96e9d1
+  - test: tests/test_erdos_lane_a.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 8 passed'
+    date: 17 December 2026
+    fingerprint: sha256:4f12af44afef2dccd606ba4c232bfde580627a89145be8fb5892cfc99b67234a
   glm_use:
     command: .venv/bin/python src/GLM.py -q "run the erdos lane a study"
     date: 17 December 2026
@@ -4996,12 +5001,14 @@ items:
       hold; candidate verdict already solved upstream PR #5054, universal embedding refused. Erdos672:
       556 coprime AP products checked for four (k,l) pairs, 0 perfect powers; verdict already solved
       upstream PR #902, universal '
-  last_action: '17 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "run the erdos lane
-    a study" -- the four surveyed candidates under Lane A: 113 Sidon sets, 556 AP checks with 0 perfect
-    powers, 12 Harborth lattice cases, Bruck-Ryser excludes 6 only, order 10 stalls, 4 refusals, 1
-    stall, 1 trap, 0 wrong results'
+  last_action: '17 December 2026: GLM gain: an exact finite Lane A workbench and refusal log over
+    the four supplied Erdos lefttosolve candidates: 113 Sidon sets, 556 AP product checks with 0 perfect
+    powers, 12 Harborth lattice cases, prime-power orders 2..11 with Bruck-Ryser excluding 6 only
+    and order 10 stalled -- reached by tool erdos lane on the answering path through reasoning/erdos_lane_a
+    and runtime/toolbox, with the English routes run the erdos lane a study and run lane a on the
+    erdos problems'
   next_step: 'Lane A done 17 December 2026 (Phase 330): ERDOS_LANE_A_STUDY holds 6 of 6 marks A1-A6
-    with 7 tests and tool erdos lane; the record is tested, the item stays in ToDo and no Lean verification
+    with 8 tests and tool erdos lane; the record is tested, the item stays in ToDo and no Lean verification
     or open-math-agents submission is claimed. Any further lane choice is the owner''s.'
 - id: catenary_hodge_package
   path: ToDo/catenary_hodge_package

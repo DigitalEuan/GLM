@@ -10,7 +10,7 @@ controls: []
 deciding_figure: 4 candidates read, 6 of 6 marks A1–A6 met, 113 Sidon sets, 556 arithmetic-progression
   product checks with 0 perfect powers, 12 centred-hexagonal lattice cases with 12 matches, 8 prime-power
   orders plus 2 non-prime-power orders (6 excluded by Bruck–Ryser, 10 stalled), 4 refusals, 1 stall, 1
-  trap, 0 wrong results and 7 tests.
+  trap, 0 wrong results and 8 tests.
 directives: []
 evidence: []
 faculty: unknown

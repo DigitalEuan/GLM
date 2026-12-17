@@ -11,7 +11,9 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
-*Last altered 17 December 2026 (Phase 330: `erdos_lefttosolve_study` Lane A is run and tested: `ERDOS_LANE_A_STUDY` holds 6 of 6 marks A1-A6 with 7 tests and `tool erdos lane`; exact work gives 113 Sidon sets, 556 AP checks with 0 perfect powers, 12 Harborth lattice cases, prime-power orders 2..11 with Bruck-Ryser excluding 6 only and 10 stalled, and logs 4 refusals, 1 stall, 1 trap and 0 wrong results; the item stays tested in ToDo with no Lean verification or submission claimed).*
+*Last altered 17 December 2026 (Phase 331: the Phase 330 Lane A commit is reviewed: failed finite checks now become `wrong_result` log events (injected-violation control), the tool text derives from the report, duplicate boxes and fields are removed, and the study is re-synced; 8 tests pass).*
+
+*Last altered 17 December 2026 (Phase 330: `erdos_lefttosolve_study` Lane A is run and tested: `ERDOS_LANE_A_STUDY` holds 6 of 6 marks A1-A6 with 8 tests and `tool erdos lane`; exact work gives 113 Sidon sets, 556 AP checks with 0 perfect powers, 12 Harborth lattice cases, prime-power orders 2..11 with Bruck-Ryser excluding 6 only and 10 stalled, and logs 4 refusals, 1 stall, 1 trap and 0 wrong results; the item stays tested in ToDo with no Lean verification or submission claimed).*
 
 *Last altered 17 December 2026 (Phase 329: `report-query-escalation` is verified against the completed targeted `queryesc` refresh and passes 1/1, so `rgb_study` U4 is met in `RGB_STUDY` §22 and the pinned set holds on all 245 cases; the full 245-case evaluation was not run again; the item's own data stage remains `study_drafted`).*
 
@@ -1652,7 +1654,7 @@ nothing in the owner's answers above closed a different open item.
 | item | stage | what remains, and the next step |
 |---|---|---|
 | `ARC_AGI` | absorbed | closed 17 December 2026 (Phase 319): `lean_not_owed`, acceptance against `ARC_AGI_STUDY` with 6 of 6 marks G1-G6, filed in `source_material/done/` and absorbed into `reasoning/arc_relation_graph` and `runtime/toolbox`; `tool arc graph` answers |
-| `erdos_lefttosolve_study` | tested | Lane A run 17 December 2026 (Phase 330): `ERDOS_LANE_A_STUDY` with 6 of 6 marks A1-A6, 7 tests and `tool erdos lane`; 113 Sidon sets, 556 AP checks with 0 perfect powers, 12 Harborth lattice cases, prime-power orders 2..11 with Bruck-Ryser excluding 6 only and 10 stalled, 4 refusals, 1 stall, 1 trap, 0 wrong results; the item stays in ToDo, no Lean claim or submission |
+| `erdos_lefttosolve_study` | tested | Lane A run 17 December 2026 (Phase 330), reviewed in Phase 331: `ERDOS_LANE_A_STUDY` with 6 of 6 marks A1-A6, 8 tests and `tool erdos lane`; 113 Sidon sets, 556 AP checks with 0 perfect powers, 12 Harborth lattice cases, prime-power orders 2..11 with Bruck-Ryser excluding 6 only and 10 stalled, 4 refusals, 1 stall, 1 trap, 0 wrong results; the item stays in ToDo, no Lean claim or submission |
 | `glm_patch` | absorbed | closed 17 December 2026 (Phase 327): `GLM_PATCH_REVIEW` study manifest opened, `lean_not_owed`, acceptance quotes the study, filed in `source_material/done/glm_patch` and absorbed into `reasoning/derive_dashboard`, `reasoning/derive_rule`, `reasoning/derive_tasks` and `reasoning/derive_facade`; the dashboard names the meaning composition reader separately |
 | `lean_recovery` | triaged | waits on the owner's Lean build; `confirm-build` after it |
 | `lean_to_add` | triaged | port one sub-project at a time, each ending in `lean_check --write-audit` and the owner's build |
