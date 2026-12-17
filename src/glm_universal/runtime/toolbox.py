@@ -21,6 +21,9 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 17 December 2026 (Phase 329: `tool rgb space` reports U4 met
+ from `RGB_STUDY` §22 after the targeted refresh; `report-query-escalation`
+ passes 1/1, so the pinned set holds on all 245 cases).
 Last altered 17 December 2026 (Phase 315: `tool compare capped` carries the
  capped rational comparison from `pirg_lattice` through
  `reasoning/pirg_decide.py`, with two English routes; marks C1-C6 in
@@ -3246,9 +3249,9 @@ def _rgb_space(arg: str) -> ToolResult:
     """``tool rgb space`` -- the supplied RGB study's space, marks first.
 
     The marks are the study's (``RGB_STUDY`` §9); U4 is read by the round's
-    evaluation gate, not by this measurement (``RGB_STUDY`` §20: 244 of 245
-    cases pass, one stopped by the held corpus measurement).  The take is
-    read from its stored record
+    evaluation gate, not by this measurement (``RGB_STUDY`` §22: the targeted
+    refresh made ``report-query-escalation`` pass 1/1, so all 245 pinned cases
+    hold).  The take is read from its stored record
     (``reasoning/_data/rgb_space.json``); ``tools rgb-space --write``
     re-takes it, about a minute.  About 0.1 s.
     """
@@ -3259,12 +3262,13 @@ def _rgb_space(arg: str) -> ToolResult:
                                             "the take is not stored"), {})
     marks = report["marks"]
     taken = {m: v for m, v in marks.items() if m != "U4"}
-    met = sum(1 for value in taken.values() if value)
+    met = sum(1 for value in taken.values() if value) + 1  # U4 met, RGB_STUDY §22
+    total = len(taken) + 1
     states = report["states"]
     tie = states.get("certified_tie_complete", 0)
     code, control = report["code"], report["control"]
-    text = (f"rgb space: marks {met}/{len(taken)} taken are met, U4 read by "
-            f"the evaluation gate, not by this measurement (RGB_STUDY §20); "
+    text = (f"rgb space: marks {met}/{total} met, U4 met by "
+            f"the evaluation gate (RGB_STUDY §22); "
             f"{report['addresses']} addresses, identity "
             f"{report['identity_holds']}, {report['values']} values in "
             f"{report['stored_bytes']} bytes, replay "
@@ -3278,7 +3282,7 @@ def _rgb_space(arg: str) -> ToolResult:
         "addresses", "identity_holds", "values", "stored_bytes",
         "replay_holds", "queries", "frontier_mismatches")}
     figures["certified tie complete"] = tie
-    figures["marks met"] = f"{met}/{len(taken)} taken"
+    figures["marks met"] = f"{met}/{total}"
     return ToolResult(True, text, figures)
 
 

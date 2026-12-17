@@ -16,6 +16,8 @@
 
 *Created 12 December 2026 by `python3 -m glm_universal.intake scaffold rgb_study` (directive D22), and written the same day from the item's two documents and its scripts. The marks of §3 are fixed before any code of the GLM's round exists.*
 
+*Last altered 17 December 2026 (Phase 329: §22 -- U4 met after the targeted `queryesc` refresh; `report-query-escalation` passes 1/1, so the pinned set holds on all 245 cases).*
+
 *Last altered 17 December 2026 (Phase 324: the square-table submission path follows the absorbed `squares_in_squares` item into `source_material/done/squares_in_squares`).*
 
 *Last altered 17 December 2026 (Phase 323: the supplied elf paths follow the absorbed `hiding_in_floats` item to `source_material/done/hiding_in_floats`).*
@@ -875,6 +877,22 @@ Both rows close exactly: `511,491 + 3 × 278,279 + 98,722 = 1,445,050` payload b
 **What this does not say.** It does not amend §17's relation-method loss, which counted payload without model bytes; charging the model under this declared method is a separate reading of the stored take. It does not put a byte cost line into every stored take, and it does not change a pinned answer.
 
 *Last altered 17 December 2026 (Phase 325: §21 -- R2 met, the exact byte contract on the stored read-perspective take).*
+
+## 22. U4 met after the targeted refresh (17 December 2026)
+
+U4 of §9.1 and §20 asks that the tree's pinned answers hold. The Phase 292 245-case run left one failure: `report-query-escalation`, whose stored measurement was stale and whose corpus refresh was held by the owner's decision. The owner approved one targeted `tools queryesc --write` refresh (D-005). The refresh completed and wrote `src/glm_universal/reasoning/_data/query_escalation.json`; the stored answers now quote the current figures (36 capability probes with 23 holding, 9,845 Lean declarations and 24 directives).
+
+**The verification, seen.**
+
+```bash
+PYTHONPATH=src .venv/bin/python -m glm_universal.evaluation --case report-query-escalation
+```
+
+It reports `1 CLI cases: 1/1 passed (1 answered correctly, 0 refused as expected), 0 unexpected refusals, 0 confidently wrong, 0 errored`, with `report` 1/1, in 3.9 s.
+
+**U4 is met (17 December 2026).** The only failing case of §20 now passes, so the pinned set holds on all 245 cases: 244 cases passed in the Phase 292 run and this one passes now. The full 245-case evaluation was not run again this round; `corpus` 5/5, `tool` 9/9 and `derive` 4/4 are unchanged from §20. The corpus gate remains held and no sign-off is recorded.
+
+*Last altered 17 December 2026 (Phase 329: §22 -- U4 met after the targeted refresh; `report-query-escalation` passes 1/1).*
 
 ## The folders, one at a time
 

@@ -76,8 +76,8 @@ marks:
   - U1
   - U2
   - U3
-  missed:
   - U4
+  missed: []
 perturbations: []
 phase: 210
 predecessors: []
@@ -140,6 +140,8 @@ sections:
   heading: 20. U4 re-taken on the current tree (15 December 2026)
 - anchor: 21-r2-the-byte-contract-on-one-stored-take-17-december-2026
   heading: '21. R2: the byte contract on one stored take (17 December 2026)'
+- anchor: 22-u4-met-after-the-targeted-refresh-17-december-2026
+  heading: 22. U4 met after the targeted refresh (17 December 2026)
 - anchor: the-folders-one-at-a-time
   heading: The folders, one at a time
 status: open

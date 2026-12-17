@@ -9520,18 +9520,13 @@ items:
       16777216 addresses, identity True, 4096 values in 12288 bytes, replay True; 64 frontier queries,
       0 mismatches, 64 of 64 certified tie-complete; RGB-nearest sets all at Hamming 8 on 3372 of
       4096, the control 281 of 4096 [read as `tool rgb space`]'
-  last_action: '17 December 2026: mark R2 met (RGB_STUDY §21): the stored read_perspective take is
-    charged at checkpoint 7/8 under the rule stated before the count; absolute_index total 1,512,940
-    bytes (payload 1,445,050 + model 67,890) and temporal_delta total 2,089,354 bytes (payload 1,953,662
-    + model 135,692), both against raw 2,369,310 bytes and arithmetic closed; tests/test_read_perspective.py
-    15 passed. The owner approved one targeted tools queryesc --write refresh for the stale report-query-escalation
-    measurement (decision D-005); it is running in the background while the census and full retake
-    stay locked'
-  next_step: 'R2 is met (17 December 2026, RGB_STUDY §21). U4 waited on the stale report-query-escalation
-    measurement (15 December 2026, §20: 244 of 245 CLI cases pass); the owner approved one targeted
-    `tools queryesc --write` refresh (decision D-005), now running; when it writes `reasoning/_data/query_escalation.json`
-    run `PYTHONPATH=src .venv/bin/python -m glm_universal.evaluation --case report-query-escalation`
-    and record the result. The census and full retake stay locked; the item''s own data stage remains'
+  last_action: '17 December 2026 (Phase 329): U4 met (RGB_STUDY §22) -- the completed targeted `tools
+    queryesc --write` refresh wrote `reasoning/_data/query_escalation.json`; `evaluation --case report-query-escalation`
+    passes 1/1, so the pinned set holds on all 245 cases (244 in the Phase 292 run). R2 was met 17
+    December 2026 (RGB_STUDY §21).'
+  next_step: 'U4 is met (17 December 2026, RGB_STUDY §22): `report-query-escalation` passes 1/1 after
+    the targeted queryesc refresh, and R2 was met 17 December 2026 (RGB_STUDY §21). The item''s own
+    data stage remains study_drafted; the census and full retake stay locked.'
 - id: ARC_AGI
   path: done/ARC_AGI
   kind: code

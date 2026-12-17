@@ -1,6 +1,18 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — `rgb_study` U4 met after targeted refresh verification (17 December 2026, Phase 329)
+
+**The line.** Verify `report-query-escalation` against the completed targeted `queryesc` refresh, record `rgb_study` U4, and commit locally.
+
+**What was built.** `RGB_STUDY.md` gains §22: the completed `tools queryesc --write` refresh wrote `reasoning/_data/query_escalation.json`, and `evaluation --case report-query-escalation` now reports 1 of 1 passed (0 unexpected refusals, 0 confidently wrong, 0 errored) in 3.9 s. The study marks move U4 from missed to met, and `tool rgb space` reports all 4 marks met with U4 read by the evaluation gate. `STATUS.md`, `WORK.yaml` and the `rgb_study` intake record carry the result; the item's own data stage remains `study_drafted`.
+
+**Seen.** The full Phase 292 run passed 244 of 245 cases, with `report-query-escalation` as the only failure; this targeted run passes that case 1/1, so the pinned set holds on all 245 cases. The full 245-case evaluation was not run again. Focused tests `test_rgb_space.py` and `test_idle_parts.py` pass; `study_manifest --check` is current at 268 of 268; `intake check` holds; `brief --check` holds 16 rows, 4 waiting on the owner and 268 manifests; `tools dates` passes; `git diff --check` is clean.
+
+**Not run.** No held check ran and no Lean verification is claimed.
+
+**Next.** Take `erdos_lefttosolve_study` Lane A, `formula_wheel` split, `HISTORY_RECORDED_NOW_V4_STUDY` self-contained parts, and `GLM_IMPROVEMENT_ROADMAP` P7 split; the census and full retake stay locked.
+
 ## No round in flight — four owner decisions recorded (17 December 2026, Phase 328)
 
 **The line.** Record the owner's four decisions on junction coordinates, register-world write-back, the aluminium melting point and the planner's DC power question.

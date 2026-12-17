@@ -455,33 +455,37 @@
 # with the 9/250 K gap reported; the planner keeps its DC power answer and
 # refuses only explicit alternating magnitudes with no phase angle. Q-005 is
 # answered and the four decisions are recorded as D-012 to D-015).
+#
+# Also 17 December 2026 (Phase 329: `report-query-escalation` is verified on
+# the completed targeted refresh and passes 1/1, so `rgb_study` U4 is met in
+# RGB_STUDY §22; the item's own data stage remains study_drafted; the census
+# and full retake stay locked).
 
 schema: glm-work/v1
-last_altered: 17 December 2026  # Phase 328: four owner decisions recorded; Q-005 answered
+last_altered: 17 December 2026  # Phase 329: rgb_study U4 met after targeted refresh verification
 
 # The active task card: tools brief prints this first.  The row names one
 # entry below; the focus, next action, files and checks stay structured.
 active_task:
   row: supplied-items
-  phase: 328
-  focus: "Record the owner's four decisions on junction coordinates, register-world write-back, the aluminium melting point and the planner's DC power question."
-  next_action: "Verify `report-query-escalation` and record `rgb_study` U4, then take `erdos_lefttosolve_study` Lane A, `formula_wheel` split, `HISTORY_RECORDED_NOW_V4_STUDY` self-contained parts, and `GLM_IMPROVEMENT_ROADMAP` P7 split; the census and full retake stay locked."
+  phase: 329
+  focus: "Verify `report-query-escalation` against the completed queryesc refresh and record `rgb_study` U4 met."
+  next_action: "Take `erdos_lefttosolve_study` Lane A, `formula_wheel` split, `HISTORY_RECORDED_NOW_V4_STUDY` self-contained parts, and `GLM_IMPROVEMENT_ROADMAP` P7 split; the census and full retake stay locked."
   files:
     - WORK.yaml
     - STATUS.md
     - WHITEBOARD.md
-    - studies/COORDINATE_JUNCTION_STUDY.md
-    - studies/COORDINATE_JUNCTION_STUDY.yaml
-    - studies/REGISTER_WORLD_STUDY.md
-    - studies/REGISTER_WORLD_STUDY.yaml
-    - studies/CELSIUS_REGISTER_STUDY.md
-    - studies/CELSIUS_REGISTER_STUDY.yaml
-    - studies/TYPED_OPERATORS_STUDY.md
-    - studies/TYPED_OPERATORS_STUDY.yaml
+    - source_material/INTAKE.yaml
+    - studies/RGB_STUDY.md
+    - studies/RGB_STUDY.yaml
+    - src/glm_universal/reasoning/_data/query_escalation.json
+    - src/glm_universal/runtime/toolbox.py
   checks:
+    - "PYTHONPATH=src .venv/bin/python -m glm_universal.evaluation --case report-query-escalation"
+    - "PYTHONPATH=src .venv/bin/python -m pytest src/glm_universal/tests/test_rgb_space.py src/glm_universal/tests/test_idle_parts.py -q"
     - "PYTHONPATH=src .venv/bin/python -m glm_universal.tools brief --check"
     - "PYTHONPATH=src .venv/bin/python -m glm_universal.corpus.study_manifest --check"
-    - "PYTHONPATH=src .venv/bin/python -m glm_universal.tools dates"
+    - "PYTHONPATH=src .venv/bin/python -m glm_universal.intake check"
 
 decisions:
   - id: D-001

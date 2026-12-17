@@ -11,6 +11,8 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
+*Last altered 17 December 2026 (Phase 329: `report-query-escalation` is verified against the completed targeted `queryesc` refresh and passes 1/1, so `rgb_study` U4 is met in `RGB_STUDY` §22 and the pinned set holds on all 245 cases; the full 245-case evaluation was not run again; the item's own data stage remains `study_drafted`).*
+
 *Last altered 17 December 2026 (Phase 328: the owner's four decisions are recorded: keep the junction as the honest answer and leave the remaining 100 full-register junctions as future declarations if needed; keep register-world discrepancies report-only; leave the aluminium melting point at 933.437 K with the 9/250 K gap reported; keep the planner's DC power answer and refuse only explicit alternating magnitudes with no phase angle. `Q-005` is answered and `D-012` to `D-015` hold the decisions).*
 
 *Last altered 17 December 2026 (Phase 327: the supplied `glm_patch` item is absorbed after retest and repair into D24, the three aim documents and `reasoning/derive_dashboard.py`, `reasoning/derive_rule.py`, `reasoning/derive_tasks.py` and `reasoning/derive_facade.py`, filed in `source_material/done/glm_patch`; the `GLM_PATCH_REVIEW` study manifest opens and the dashboard now names the meaning composition reader separately, so the canonical question path reads typed planner 23, nl composition 3, frames 7 and grammar 1 refusal).*
@@ -1655,7 +1657,7 @@ nothing in the owner's answers above closed a different open item.
 | `ubp_system_kb` | triaged | left alone by the owner's instruction of 16 December 2026 |
 | `formula_wheel` | study drafted | blind ranking needs calibrated VNA traces / real load data the item does not supply; 06 and 08 need unsupplied modules |
 | `HISTORY_RECORDED_NOW_V4_STUDY` | study drafted | declined earlier on its own rule; kept at its stage |
-| `rgb_study` | study drafted | R2 met 17 December 2026 (Phase 325, §21): stored take byte contract closes exactly (absolute 1,512,940 and temporal 2,089,354 against raw 2,369,310 bytes); U4 244 of 245, the one failure is a stored measurement held by the owner's lock; owner decision on release |
+| `rgb_study` | study drafted | R2 met 17 December 2026 (Phase 325, §21): stored take byte contract closes exactly (absolute 1,512,940 and temporal 2,089,354 against raw 2,369,310 bytes); U4 met 17 December 2026 (Phase 329, §22): the targeted `tools queryesc --write` refresh made `report-query-escalation` pass 1/1, so the pinned set holds on all 245 cases (244 passed in the Phase 292 run); the item's own data stage remains `study_drafted` |
 | `ubp_lang_kb_combined_v4` | study drafted | left alone by the owner's instruction of 16 December 2026 |
 | `40_questions` | absorbed | closed 17 December 2026 (Phase 321): `lean_not_owed`, acceptance against `SCHOOL_FORTY_STUDY` with 12 of 12 marks S1-S12, filed in `source_material/done/40_questions.txt` and absorbed into `evaluation/school_forty` and `reasoning/school_forms`; `tool school` asks the forty twice, 25 as supplied and 26 as read, 0 wrong |
 | `attention` | tested | finite claims need Lean verification (owner build), then promotion measured against the GLM |
