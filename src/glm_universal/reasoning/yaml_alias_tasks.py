@@ -38,8 +38,8 @@ SOURCE: str = (
 )
 
 #: The declared two-record slice of the 45-item file.
-SLICE: Tuple[str, ...] = ("items[11]", "items[12]")
 SLICE_INDICES: Tuple[int, ...] = (11, 12)
+SLICE: Tuple[str, ...] = tuple(f"items[{index}]" for index in SLICE_INDICES)
 
 #: The pattern names of the new records.
 SCALAR_PATTERN: str = "yaml:slice-scalar"

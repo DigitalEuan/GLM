@@ -93,9 +93,9 @@ def source_digests() -> Dict[str, str]:
     return {"yaml_aliases": source_digest()}
 
 
-def _anchor_names(text: str) -> Dict[int, str]:
-    """Map a 1-based line number to the anchor name declared on that line."""
-    names: Dict[int, str] = {}
+def _anchor_names(text: str) -> Dict[Tuple[int, int], str]:
+    """Map a 1-based line and column to the anchor name declared there."""
+    names: Dict[Tuple[int, int], str] = {}
     try:
         for event in yaml.parse(text, Loader=yaml.BaseLoader):
             anchor = getattr(event, "anchor", None)
@@ -103,7 +103,7 @@ def _anchor_names(text: str) -> Dict[int, str]:
                 continue
             mark = getattr(event, "start_mark", None)
             if mark is not None:
-                names[mark.line + 1] = anchor
+                names[(mark.line + 1, mark.column + 1)] = anchor
     except yaml.YAMLError:
         return {}
     return names
@@ -129,7 +129,7 @@ def _slice_nodes(root: Any) -> Dict[str, Any]:
 
 def _walk_node(node: Any, path: str, seen: Dict[int, str],
                entries: List[Tuple[str, str, Any]],
-               lines: Dict[str, int]) -> None:
+               lines: Dict[str, Tuple[int, int]]) -> None:
     """Collect scalar leaves and alias paths in document order."""
     if node is None:
         return
@@ -139,7 +139,7 @@ def _walk_node(node: Any, path: str, seen: Dict[int, str],
     seen[id(node)] = path
     mark = getattr(node, "start_mark", None)
     if mark is not None:
-        lines[path] = mark.line + 1
+        lines[path] = (mark.line + 1, mark.column + 1)
     if isinstance(node, yaml.MappingNode):
         for key, value in node.value:
             key_text = str(key.value)
@@ -175,7 +175,7 @@ def _slice_records() -> List[Dict[str, Any]]:
     nodes = _slice_nodes(root)
     seen: Dict[int, str] = {}
     entries: List[Tuple[str, str, Any]] = []
-    lines: Dict[str, int] = {}
+    lines: Dict[str, Tuple[int, int]] = {}
     for slice_path in T.SLICE:
         node = nodes.get(slice_path)
         if node is not None:
@@ -200,7 +200,7 @@ def _slice_records() -> List[Dict[str, Any]]:
             })
         else:
             target = str(value)
-            anchor = anchors.get(lines.get(target, 0), "")
+            anchor = anchors.get(lines.get(target, (0, 0)), "")
             gloss = f"alias of {target}"
             rows.append({
                 "kind": "yaml", "term": term, "gloss": gloss,
