@@ -11,6 +11,8 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
+*Last altered 17 December 2026 (Phase 326: the owner directions are recorded in `WORK.yaml` decisions D-005 to D-011 and the `supplied-files` waiting note; the owner reports `Lorentz boosts.pdf` in done and `GMHGL.zip` in ToDo; one targeted `tools queryesc --write` refresh for `rgb_study` U4 is approved and running; the census and full retake stay locked).*
+
 *Last altered 17 December 2026 (Phase 325, `WORK.yaml` row `supplied-items`: owner-free work on three blocked items: `dimensions_aristotle` I5 met via `reasoning/sextet_atlas.label_budget()` (10,626 / 1,771 = 6, compared after derivation with `TIE_COUNT`, 23 tests); `rgb_study` R2 met via `reasoning/read_perspective.take_byte_contract()` (total 1,512,940 and 2,089,354 bytes against raw 2,369,310, exact closure, 15 tests); `CENT_OPEN_PARTS_STUDY.md` evaluates the four unevaluated `cent_compiler_v12` parts (27 of 27 suites, 1061 of 1061 checks with `GLM_CLI` set, `cent test` 7/7, `show_work.py` 22/22, 22 netlists end `.END`, `test_all.py` 14/15 with proposal 07 a declared dimensional check, docs consistency OK), closes parts 5–8 and leaves the compiler's two known certificate gaps as open work. The census and full retake stay locked; no held check ran and no Lean verification is claimed; `intake check` reports 0 errors.)*
 
 *Last altered 16 December 2026 (Phase 312, `WORK.yaml` row `supplied-items`: the supplied `ARC_AGI` item is read folder by folder in `ARC_AGI_STUDY.md` §3 before code, with marks G1-G6. `reasoning/arc_relation_graph.py` reads `ARC_50/data/crg_state.json` with `parse_float=Fraction`: 161 unique nodes, 140 edges, total weight 2,022 reconciled across seven transform types, 92 colour pairs, 10 global colour mappings with 7 distinct values, and 68 position deltas plus 48 size ratios; `tool arc graph` and the English route `read the arc relation graph` answer it. The 50 `ARC_50` task files are byte-identical to `arc_agi_17` (the existing solver reads 2 right, 0 wrong and 48 refused), and the `04` encoding folder is set aside for float use and absent GMHGL/KB files. All 6 of 6 marks are met; `test_arc_agi.py` adds 6 tests; the new study manifest raises the language harvest to 1,584 records (1,214 structured, 45 prose, 325 YAML, 263 study manifests) with the stored measurements re-taken; the round records are completed in `MASTER_PLAN.md`, `SYSTEM.md`, the paper and `WHITEBOARD.md`. No held check ran and no Lean verification is claimed).*
@@ -1567,9 +1569,10 @@ round from §2.1 or taken as a short round of its own.
     these runs the item's named tests again where their last pass was taken
     against other code (absorption always runs them all), so a promotion
     never rests on a stale pass; `... retest <id> --stale` runs them ahead;
-  * move the two supplied files kept out of version control,
-    `GLM-main.zip` and `Lorentz boosts.pdf`, into `source_material/done/`
-    (the ledger already records them there);
+  * the two supplied files kept out of version control: the owner reports on
+    17 December 2026 that `Lorentz boosts.pdf` is moved to `source_material/done/`
+    and `GLM-main.zip` is renamed `GMHGL.zip` and left in `source_material/ToDo/`
+    for later review (the ledger already records the archive in done/);
   * on any older checkout, run `scripts/apply_reorganisation.sh --dry-run` and
     then `scripts/apply_reorganisation.sh` once from the repository root to
     make the check's moves and deletions (it deletes only files whose bytes it

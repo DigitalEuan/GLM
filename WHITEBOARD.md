@@ -1,6 +1,16 @@
 # Whiteboard — the round in progress
 
 
+## Round in flight — owner directions recorded; targeted queryesc refresh running (17 December 2026, Phase 326)
+
+**The line.** Record the owner's directions (WORK.yaml decisions D-005 to D-011) and begin the easiest one: the approved `tools queryesc --write` refresh for `rgb_study` U4.
+
+**Running.** `PYTHONPATH=src .venv/bin/python -m glm_universal.tools queryesc --write` is running in the background; log `/tmp/queryesc_write.log`; resume from the repository root with the same command if it is interrupted. Only this targeted measurement is released; the census and full retake stay locked.
+
+**Seen so far.** The owner directions are recorded in `WORK.yaml` and `source_material/INTAKE.yaml`; `brief --check` reports 16 rows and 267 study manifests, and `intake check` reports 66 records, 0 errors, 16 notes.
+
+**Next.** When the refresh writes `reasoning/_data/query_escalation.json`, run `PYTHONPATH=src .venv/bin/python -m glm_universal.evaluation --case report-query-escalation` and record what it shows. No held check ran and no Lean verification is claimed.
+
 ## No round in flight — owner-free work on three blocked items (17 December 2026, Phase 325)
 
 **The line.** Take the open work of blocked `source_material/ToDo` items that does not need the owner or held checks: `dimensions_aristotle` I5, `rgb_study` R2, and the unevaluated `cent_compiler_v12` open parts.

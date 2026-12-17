@@ -429,26 +429,37 @@
 # `cent_compiler_v12` parts and closes them, leaving the compiler's two known
 # certificate gaps as open work; the census and full retake stay locked;
 # Phase 326 is prepared on the supplied-items row).
+#
+# Also 17 December 2026 (Phase 326: the owner's directions are recorded in
+# decisions D-005 to D-011: one targeted `tools queryesc --write` refresh for
+# `report-query-escalation`; `erdos_lefttosolve_study` takes Lane A; `glm_patch`
+# is absorbed after retest and repair; `formula_wheel` is split into the
+# read-only 41-case adapter and evidence-envelope schema check, with Priority 2
+# and Priority 5 deferred; only the self-contained parts of
+# `HISTORY_RECORDED_NOW_V4_STUDY` are taken; `GLM_IMPROVEMENT_ROADMAP` P7 is
+# split off with the 210 unresolved cells kept explicit; the owner reports
+# `Lorentz boosts.pdf` in done and `GMHGL.zip` left in ToDo for later. The
+# target refresh is begun; the census and full retake stay locked).
 
 schema: glm-work/v1
-last_altered: 17 December 2026  # Phase 325: I5, R2, cent open parts; Phase 326 prepared
+last_altered: 17 December 2026  # Phase 326: owner directions recorded; targeted queryesc refresh begun
 
 # The active task card: tools brief prints this first.  The row names one
 # entry below; the focus, next action, files and checks stay structured.
 active_task:
   row: supplied-items
   phase: 326
-  focus: "Read the owner action list and take the next owner-free work that does not need the held checks."
-  next_action: "Phase 326: read `intake status` and the owner action list; take the next supplied source_material/ToDo work that does not need the owner or held checks, while the census and full retake stay locked until development slows."
+  focus: "Record the owner's directions, answer the four owner decisions and the P7 list, and take the approved targeted `tools queryesc --write` refresh for `rgb_study` U4."
+  next_action: "Phase 326: the targeted `tools queryesc --write` refresh for `report-query-escalation` is released; verify the case and record the result, while the census and full retake stay locked. Next owner-free work: `erdos_lefttosolve_study` Lane A, `glm_patch` absorption, `formula_wheel` split, `HISTORY_RECORDED_NOW_V4_STUDY` self-contained parts, and `GLM_IMPROVEMENT_ROADMAP` P7 split."
   files:
     - WORK.yaml
     - source_material/INTAKE.yaml
-    - studies/CENT_OPEN_PARTS_STUDY.md
-    - studies/DIMENSIONS_ARISTOTLE_STUDY.md
     - studies/RGB_STUDY.md
+    - studies/RGB_STUDY.yaml
   checks:
     - "PYTHONPATH=src .venv/bin/python -m glm_universal.intake check"
     - "PYTHONPATH=src .venv/bin/python -m glm_universal.tools brief --check"
+    - "PYTHONPATH=src .venv/bin/python -m glm_universal.evaluation --case report-query-escalation"
 
 decisions:
   - id: D-001
@@ -471,6 +482,41 @@ decisions:
     row: release-checks
     decision: "The census and full retake stay locked for now until development has slowed."
     why: "They take too long in this workspace and block the shorter owner-free work."
+  - id: D-005
+    date: 17 December 2026
+    row: release-checks
+    decision: "Approve one targeted `tools queryesc --write` refresh for the stale `report-query-escalation` measurement; the census and full retake stay locked."
+    why: "The owner released this one measurement to clear the `rgb_study` U4 case."
+  - id: D-006
+    date: 17 December 2026
+    row: supplied-items
+    decision: "`erdos_lefttosolve_study`: choose Lane A. Run the GLM on the surveyed problem set (including the solved ones and the trap) for exact enumerations, candidate verdicts and shown work; log every refusal, stall, wrong result or trap; drop the open-math-agents submission pipeline for now."
+    why: "The owner's choice of lane and scope."
+  - id: D-007
+    date: 17 December 2026
+    row: supplied-items
+    decision: "`glm_patch`: absorb; retest and fix where needed."
+    why: "The owner's decision on the reviewed patch."
+  - id: D-008
+    date: 17 December 2026
+    row: supplied-items
+    decision: "`formula_wheel`: split the work. 4.1 build a read-only adapter in `src/glm_universal` (`PYTHONPATH=src`) and run the 41 preregistered cases through the exact standalone reference, raw EXT10, EXT10 + rank/P/T/C, and the full Golay-Leech representation; do not mutate package data or adopt `ensure_physics_relations()` or `round(float())`; keep everything exact. 4.2 formalize the eleven evidence-envelope fields as a lightweight schema check against the existing protocol hashes. 4.3 defer Priority 2 (blind RF ranking on calibrated VNA S11(f) traces / real load) and Priority 5 (explicit physical operators in Lean) as blocked in the ledger; claim no measured RF validation or Lean verification. 4.4 run focused checks, update the `formula_wheel` record and commit locally; no held checks."
+    why: "The owner's split of what can run now from what needs external data or Lean."
+  - id: D-009
+    date: 17 December 2026
+    row: supplied-items
+    decision: "`HISTORY_RECORDED_NOW_V4_STUDY`: test, fix and re-implement only the self-contained parts (such as Phase 3's four-node network and Phase 5's 256-tick rollback) and wire them into the live GLM."
+    why: "The owner's scope for the self-contained parts of the supplied study."
+  - id: D-010
+    date: 17 December 2026
+    row: supplied-items
+    decision: "`GLM_IMPROVEMENT_ROADMAP`: preserve the 210 unresolved cells as explicitly unresolved; split P7 off as a deferred, low-priority data task so it does not block absorption of the roadmap document; give the exact list of 210 (element, property) pairs first."
+    why: "The owner wants the roadmap document absorbed without waiting on sparse chemistry data."
+  - id: D-011
+    date: 17 December 2026
+    row: supplied-items
+    decision: "The owner reports `Lorentz boosts.pdf` moved to `done` and `GLM-main.zip` renamed `GMHGL.zip`, left in `ToDo` for later review."
+    why: "The owner's filing note; no session file move is needed now."
 
 open_questions:
   - id: Q-001
@@ -499,6 +545,12 @@ open_questions:
     needs: session
     status: answered
     answer: "Phase 319: all 50 supplied YAML files carry 0 explicit tag events (0 parse errors), proved by 7 positive and 5 negative controls; no record is added, so no tag reader is built and Q-004 is answered."
+  - id: Q-005
+    date: 17 December 2026
+    row: supplied-items
+    question: "Which option does the owner choose for the four owner decisions: junction coordinate or keep the junction; write discrepancy back or report only; leave the aluminium melting point or amend it; keep the planner's DC power answer or refuse an alternating question with magnitudes only?"
+    needs: owner
+    status: open
 
 items:
 
@@ -674,7 +726,7 @@ waiting:
     section: "2.3"
     way: owner
     studies: [CORPUS_KNOWLEDGE_STUDY]
-    next: "The ledger already records them there; the files are kept out of version control by the owner's instruction."
+    next: "Owner reports on 17 December 2026 that Lorentz boosts.pdf is moved to done/ and GLM-main.zip is renamed GMHGL.zip and left in ToDo for later review; no session move is needed now."
 
   - id: decisions
     title: "Four decisions: junction coordinates, register-world write-back, the aluminium melting point, the planner's DC power question"

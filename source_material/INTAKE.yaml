@@ -419,8 +419,10 @@ items:
     status: open
     studies:
     - ELEMENT_COMPLETION_STUDY
-    note: 1,257 of 1,652 cells filled; 210 stay explicitly unresolved, and the package must not fill
-      them silently. It waits on sources for those cells.
+    note: 'Owner direction 17 December 2026: split P7 off as a deferred, low-priority data task;
+      1,257 of 1,652 cells filled; 210 stay explicitly unresolved, and the package must not fill
+      them silently; the exact 210 (element, property) pairs are listed first; it waits on sources
+      for those cells and does not block absorption of the roadmap document.'
   evidence:
   - 'taken 9 December 2026, the next package by the roadmap''s own order: P1 (typed semantic IR and
     planner) and P2 (held-out evaluation) are already absorbed in SEMANTIC_PLAN_STUDY, so the first
@@ -439,11 +441,12 @@ items:
     g/mol and 8/9. `check()` holds: 30 tasks, six per kind, unique ids, every control names its first
     unmet precondition and expects a refusal, no solvable task names one. 12 tests pass.'
   last_action: '12 December 2026: advanced to measured'
-  next_step: 'P7 is the next package: it waits on provenance for the 210 unresolved chemistry cells,
-    which is the owner''s, and the record stands at measured until it is taken -- absorption needs
-    an item-level absorbed_into, which is P7''s modules, so the item is not absorbed while P7 is open.
-    P6 records no Lean owed -- the Python source index states no finite claim for the build to check;
-    the Lean owed for P3, P4, P5, the adversarial set and the dashboard needs the owner''s toolchain.'
+  next_step: 'Owner direction 17 December 2026: preserve the 210 unresolved cells as explicitly
+    unresolved and split P7 off as a deferred, low-priority data task; P7 waits on provenance for
+    those cells, which is the owner''s, and must not block absorption of the roadmap document. The
+    exact 210 (element, property) pairs are supplied first. P6 records no Lean owed -- the Python
+    source index states no finite claim for the build to check; the Lean owed for P3, P4, P5, the
+    adversarial set and the dashboard needs the owner''s toolchain.'
 - id: HISTORY_RECORDED_NOW_V4_STUDY
   path: ToDo/HISTORY_RECORDED_NOW_V4_STUDY.md
   kind: full study
@@ -528,9 +531,11 @@ items:
     restored and passing (47 tests).'
   last_action: '13 December 2026: GLM use pass: python3 src/GLM.py -q "what is the nowmoment ladder"
     -- the question reaches the ladder through the toolbox: marks 3/5, N3 and N4 named'
-  next_step: the item's own query loop, or the earlier Construction Ladder study's rung code, would
-    settle whether the rungs are ordered as stated or the ambiguities are not what is stated; neither
-    was supplied. Phases 2 to 4 wait on code the item does not carry
+  next_step: 'Owner direction 17 December 2026: test, fix and re-implement only the self-contained
+    parts (Phase 3 four-node network and Phase 5 256-tick rollback) and wire them into the live GLM.
+    Earlier: the item own query loop, or the earlier Construction Ladder study rung code, would
+    settle whether the rungs are ordered as stated or the ambiguities are not what is stated;
+    neither was supplied.'
 - id: R_Calculus
   path: done/R_Calculus
   kind: code
@@ -1978,14 +1983,16 @@ items:
     status: open
     studies:
     - FORMULA_WHEEL_RANKING_STUDY
-    note: 'measured: the supplied table cannot carry the blind ranking (no glm_score, no held-out
-      row); open for calibrated VNA traces, a real load and held-out frequencies'
+    note: 'DEFERRED by the owner on 17 December 2026 (Priority 2): the supplied table cannot carry
+      the blind ranking (no glm_score, no held-out row); waits on calibrated VNA S11(f) traces, a
+      real load and held-out frequencies; no measured RF validation is claimed'
   - part: 'Priority 5: typed operators (complex power with conjugation)'
     status: open
     studies:
     - FORMULA_WHEEL_OPERATORS_STUDY
-    note: built and tested in engineering/operators.py (17 checks, 21 tests); not absorbed, Lean file
-      owed
+    note: 'DEFERRED by the owner on 17 December 2026 (Priority 5): built and tested in
+      engineering/operators.py (17 checks, 21 tests); not absorbed, Lean file owed; no Lean
+      verification is claimed'
   wheels:
   - name: formula wheel v2 (02_glm_formula_wheel_study_v2.py)
     file: 02_glm_formula_wheel_study_v2.py
@@ -2017,8 +2024,15 @@ items:
   last_action: '9 December 2026: the ranking part cut to what the instrument settles -- no score written
     where none could fail -- and Priority 5 built and tested: typed operators whose conjugation carries
     the reactive sign, refusing where the answer is not rational'
-  next_step: the ranking part needs calibrated VNA traces, a real load, held-out frequencies and a
-    filled `glm_score`; Priority 5 needs its Lean file and absorption through the gates
+  next_step: 'Owner split of 17 December 2026: (4.1) build a read-only adapter in src/glm_universal
+    with PYTHONPATH=src and run the 41 preregistered cases through the exact standalone reference,
+    raw EXT10, EXT10 + rank/P/T/C and the full Golay-Leech representation; do not mutate package
+    data or adopt ensure_physics_relations() or round(float()); keep everything exact. (4.2)
+    formalize the 11 evidence-envelope fields as a lightweight schema check against the existing
+    protocol hashes. (4.3) Priority 2 (blind RF ranking on calibrated VNA S11(f) traces / real
+    load) and Priority 5 (explicit physical operators in Lean) stay deferred and blocked in this
+    ledger; claim no measured RF validation or Lean verification. (4.4) run focused checks, update
+    this record and commit locally; no held checks.'
 - id: glm_vision_experiments_v14
   path: done/glm_vision_experiments_v14.py
   kind: code
@@ -4942,11 +4956,10 @@ items:
     their exact Lean targets, and the finding that no Erdos statement on the desk involves the Golay
     code or the Leech lattice -- reached by nothing: no module of this package reads the desk''s catalogue
     or its Lean targets, and the item supplies no code'
-  next_step: 'owner''s decision on the lane (the Erdos board, or the desk''s formalize lane which
-    does hold the substrate); then, on any candidate, the desk''s own Step 0 that day (three of the
-    four candidates surveyed are already solved upstream), and `scaffold erdos_lefttosolve_study`
-    with the question in 05-PLAN.md: does exact-search-first reach a submitted Lean proof in fewer
-    attempts than direct formalisation, with no false claims?'
+  next_step: 'Owner direction 17 December 2026: Lane A. Run the GLM on the surveyed problem set
+    (including the solved ones and the trap) purely for exact enumerations, candidate verdicts and
+    shown work; log every refusal, stall, wrong result or trap; drop the open-math-agents submission
+    pipeline for now. The earlier owner lane question is settled.'
 - id: catenary_hodge_package
   path: ToDo/catenary_hodge_package
   kind: full study
@@ -9479,8 +9492,8 @@ items:
       16777216 addresses, identity True, 4096 values in 12288 bytes, replay True; 64 frontier queries,
       0 mismatches, 64 of 64 certified tie-complete; RGB-nearest sets all at Hamming 8 on 3372 of
       4096, the control 281 of 4096 [read as `tool rgb space`]'
-  last_action: '17 December 2026: mark R2 met (RGB_STUDY §21): the stored read_perspective take is charged at checkpoint 7/8 under the rule stated before the count; absolute_index total 1,512,940 bytes (payload 1,445,050 + model 67,890) and temporal_delta total 2,089,354 bytes (payload 1,953,662 + model 135,692), both against raw 2,369,310 bytes and arithmetic closed; tests/test_read_perspective.py 15 passed'
-  next_step: 'R2 is met (17 December 2026, RGB_STUDY §21), while U4 remains stopped by the held corpus measurement (15 December 2026, §20: 244 of 245 CLI cases pass; report-query-escalation needs the owner to release the held check and its `tools queryesc --write` refresh); the item''s own data stage remains, and no held check ran'
+  last_action: '17 December 2026: mark R2 met (RGB_STUDY §21): the stored read_perspective take is charged at checkpoint 7/8 under the rule stated before the count; absolute_index total 1,512,940 bytes (payload 1,445,050 + model 67,890) and temporal_delta total 2,089,354 bytes (payload 1,953,662 + model 135,692), both against raw 2,369,310 bytes and arithmetic closed; tests/test_read_perspective.py 15 passed. The owner approved one targeted tools queryesc --write refresh for the stale report-query-escalation measurement (decision D-005); it is running in the background while the census and full retake stay locked'
+  next_step: 'R2 is met (17 December 2026, RGB_STUDY §21). U4 waited on the stale report-query-escalation measurement (15 December 2026, §20: 244 of 245 CLI cases pass); the owner approved one targeted `tools queryesc --write` refresh (decision D-005), now running; when it writes `reasoning/_data/query_escalation.json` run `PYTHONPATH=src .venv/bin/python -m glm_universal.evaluation --case report-query-escalation` and record the result. The census and full retake stay locked; the item''s own data stage remains'
 - id: ARC_AGI
   path: done/ARC_AGI
   kind: code
@@ -9596,6 +9609,5 @@ items:
     date: 15 December 2026
   stage: triaged
   last_action: '15 December 2026: advanced to triaged'
-  next_step: the triage is recorded, and its review and placement are in GLM_PATCH_REVIEW.md while
-    the aim documents are in use by Phases 293-297; the item stays in ToDo until the owner closes
-    or absorbs it, or a study manifest is opened for GLM_PATCH_REVIEW to take the study-drafted gate
+  next_step: 'Owner decision 17 December 2026: absorb, retest and fix where needed. Open the
+    GLM_PATCH_REVIEW study manifest and take the absorption steps; no held checks.'
