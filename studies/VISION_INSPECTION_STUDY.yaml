@@ -28,7 +28,6 @@ file_refs:
   missing: []
   prose: VISION_INSPECTION_STUDY.md
   test:
-  - test_vision_grid.py
   - test_vision_inspection.py
   wheel: []
 follow_ups: []
@@ -98,6 +97,8 @@ sections:
   heading: 7. Re-running it
 - anchor: 8-the-grid-half-at-scale-on-the-supplied-arc50-tasks
   heading: 8. The grid half at scale on the supplied ARC_50 tasks
+- anchor: 9-lean-obligations
+  heading: 9. Lean obligations
 status: closed
 successors: []
 superseded_by: ''

@@ -41,7 +41,7 @@
 
 *Last altered 15 December 2026 (Phase 300: `BUILD_ORDER.md` item 5's tie-forward case is declared in `TIE_FORWARD_STUDY.md` §2 before the layer and carried in `reasoning/tie_forward_tasks.py`, `reasoning/tie_forward.py` and `tool tie-forward`. `Dialogue` now routes a set-valued referent after a tie to `describe-many`, `field-of-each` and `extremum-over-present`: all 24 declared dialogues in four groups of six hold, with 4 of 4 group marks, 0 confident wrong, 0 silent, and 0 of 18 new cases as declared with set operations off while the old 30 keep 5 of 5 marks; `test_tie_forward.py` reads 27 tests. The fresh review normalized the phrasing regexes, made the control count the old 30 cases, and added tests for `no-antecedent`, `mixed-scale`, `not-ordered` and a carried new refusal. No held check ran and no Lean verification is claimed).*
 
-*Last altered 17 December 2026 (Phase 313: the grid half of `glm_vision_experiments_v14` is measured at scale on the supplied `ARC_50` 50 tasks in `VISION_INSPECTION_STUDY.md` §8 and reached as `tool vision grid`; 6 of 6 V marks met beside the five P marks, 7 new tests in `test_vision_grid.py`, and the earlier 14 vision-faculty tests stay green. No held check ran and no Lean verification is claimed).*
+*Last altered 17 December 2026 (Phase 314: the intake item `glm_vision_experiments_v14` is completed without Lean or held checks: `lean_not_owed` recorded, `glm_use` now the `tool vision grid` route, acceptance recorded against `VISION_INSPECTION_STUDY` with 11 of 11 marks, and the item advances `tested -> measured -> absorbed`, filed in `source_material/done/` and absorbed into `reasoning/substrate_inspection`, `reasoning/vision_faculties`, `reasoning/vision_grid` and `runtime/toolbox`; `intake check` is 0 errors).*
 
 *Last altered 15 December 2026 (Phase 302, `WORK.yaml` row `machine-reading`, prepared next task: the wider natural-language composition task is taken in `NL_COMPOSITION_STUDY.md` §2 before code: 10 dialogues, 14 compositions, 14 paraphrases, 8 refusal controls, 8 old controls and the marks H1, H2, M1, M2, M3, R1, R2, O1 are declared first; `reasoning/definition_harvest.py` harvests 1,213 rich `Meaning` records from 12 source groups, each with source and facets, and re-derives the 11 declared derivations (OK, 0 failed); `reasoning/nl_composition.py` reads meanings, relations, units, dimensions, chains and contextual measures and returns named refusals (`meaning incomplete` for `hot` without context, `class mismatch` for the wrong quantity class), and `runtime/router.py` consults it before the planner for the shapes it owns. All 8 of 8 marks are met on the re-take: dialogue 10/10, composition 14/14, paraphrase 14/14, refusal 8/8, old 8/8, with the first-run M2 miss on C10 recorded and fixed; `test_nl_composition.py` adds 26 tests after the review (full-record freshness check, formula and symbol aliases, and a refreshable live harvest; the source digest covers the register, rule and router modules; the class-mismatch refusal repeats no marker). No held check ran and no Lean verification is claimed).*
 
@@ -827,7 +827,7 @@ that need deeper investigation and fixing/testing.
    * `attention` is *tested*: its finite claims are owed Lean before it can
      be absorbed;
    * `conversation_experiment` and `formula_wheel` have drafted studies;
-     `GLM_IMPROVEMENT_ROADMAP`, `glm_vision_experiments_v14`, `hidden_memory`
+     `GLM_IMPROVEMENT_ROADMAP`, `hidden_memory`
      and `HISTORY_RECORDED_NOW_V4_STUDY` are triaged. `python3 -m
      glm_universal.intake status` gives each one's next step;
    * the thirteen missing Lean files
@@ -1621,7 +1621,7 @@ nothing in the owner's answers above closed a different open item.
 | `attention` | tested | finite claims need Lean verification (owner build), then promotion measured against the GLM |
 | `catenary_hodge_package` | tested | Lean lane decision open (`lean-defer` or owner build); supplied suite needs `mpmath`, which `.venv` does not have |
 | `dimensions_aristotle` | tested | Lean obligations L1-L5 written; owner build and the remaining marks |
-| `glm_vision_experiments_v14` | tested | the grid half at scale is measured (`VISION_INSPECTION_STUDY` §8, 6 of 6 V marks): 50 ARC_50 tasks, 600 proposals, 548 cut (137/150), 1 verified rule (`1e0a9b12`) solves its test, 0 wrong, 49 refused, 0 false cuts; `tool vision grid` answers it; next: owner close or absorb |
+| `glm_vision_experiments_v14` | absorbed | closed 17 December 2026 (Phase 314): `lean_not_owed`, `glm_use` on `tool vision grid`, acceptance against `VISION_INSPECTION_STUDY` with 11 of 11 marks, filed in `source_material/done/` and absorbed into `reasoning/substrate_inspection`, `reasoning/vision_faculties`, `reasoning/vision_grid` and `runtime/toolbox` |
 | `hidden_memory` | tested | `HiddenMemory.lean` for L1-L4 and the owner build |
 | `hiding_in_floats` | tested | LLL decimal recognizer and approximate-input floor carried as `tool recognize` and `tool measurement` (`EXACT_COMPARE_STUDY` §9, 6 of 6 marks, 18 tests); four `study4_*` scripts measured; ten cross-domain witnesses and the decision lattice remain open |
 | `pirg_lattice` | tested | its test passes in place; nothing wired and never run through the GLM — decide whether to wire the denominator cap |

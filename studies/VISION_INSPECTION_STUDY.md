@@ -13,9 +13,9 @@
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
 **Code:** [`substrate_inspection.py`](../src/glm_universal/reasoning/substrate_inspection.py), reached as `tool inspect`; the grid half is [`vision_faculties.py`](../src/glm_universal/reasoning/vision_faculties.py) and [`vision_grid.py`](../src/glm_universal/reasoning/vision_grid.py), reached as `tool vision grid`
-**Supplied item:** `source_material/ToDo/glm_vision_experiments_v14.py` (969 lines, byte as supplied)
+**Supplied item:** `source_material/done/glm_vision_experiments_v14.py` (969 lines, byte as supplied)
 **Created 10 December 2026.**
-**Last altered 17 December 2026** (Phase 313 measured §8's grid half at scale on the supplied ARC_50 tasks: 6 of 6 V marks met, 7 tests in `test_vision_grid.py`; the self-inspection P1–P5 stay met).
+**Last altered 17 December 2026** (Phase 314 closed the intake: §9 records that no Lean file is owed, and the item is absorbed into `reasoning/substrate_inspection`, `reasoning/vision_faculties`, `reasoning/vision_grid` and `runtime/toolbox`; the §8 grid marks and P1–P5 stay met).
 
 ---
 
@@ -120,14 +120,13 @@ All five hold; `holds` is true.
 * **Reaches:** `tool inspect <row> [in <register>]`, `tool inspect number|
   day|mask|compound ...`, the sentence router, and `GLM.py -q`.
 * **Shows:** the five marks of §4 and the 149-row census.
-* **Does not give:** the item's ARC half.  The inspection is promoted; the
-  grid half stays a library with its tests and no tool, because the registers
-  this machine answers about are not grids. The filter, understand and
-  cross-domain passes over grid puzzles stay in `vision_faculties` with their
-  tests and no tool, because the puzzles are not in this workspace and a grid
-  answer is not a question this machine is asked. That is recorded in the
-  intake record rather than counted as a gain.
-* **Open:** Lean, as everywhere: no toolchain here.
+* **Does not give:** the item's ARC half at the full vision-agent level.
+  The inspection is promoted. The grid half is measured at scale on the
+  supplied ARC_50 tasks and reached as `tool vision grid` (§8), while the
+  conditional recolour the item carries stays out of `vision_faculties` as §2
+  records. That is recorded in the intake record.
+* **Does not give:** Lean verification. No Lean file is owed for this item
+  (§9).
 
 ## 7. Re-running it
 
@@ -195,3 +194,10 @@ The study's old quarter-turn report still builds 13 candidates, keeps 12,
 cuts 1 and verifies 2.
 
 *Re-running §8:* `PYTHONPATH=src .venv/bin/python -c "from glm_universal.reasoning import vision_grid as vg; import json; print(json.dumps(vg.vision_grid_report(), indent=2, sort_keys=True))"`
+
+## 9. Lean obligations
+
+No Lean file is owed. The marks are exact counts and checks over supplied
+data; the study states no finite theorem to prove, and no Lean file is claimed
+or checked. The intake ledger records `lean_not_owed` with this study and the
+same date, 17 December 2026.

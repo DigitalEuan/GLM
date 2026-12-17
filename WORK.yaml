@@ -344,7 +344,7 @@
 # in `VISION_INSPECTION_STUDY.md` §8, 7 tests; the self-inspection P marks stay met).
 
 schema: glm-work/v1
-last_altered: 17 December 2026  # Phase 313: vision grid half at scale; 6 marks, 7 tests
+last_altered: 17 December 2026  # Phase 314: glm_vision_experiments_v14 absorbed; next task taken from hiding_in_floats
 
 items:
 

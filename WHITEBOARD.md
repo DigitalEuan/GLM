@@ -1,5 +1,15 @@
 # Whiteboard — the round in progress
 
+## No round in flight — glm_vision_experiments_v14 absorbed; exact cross-domain atlas report (17 December 2026, Phase 314)
+
+**The line.** Complete the supplied `glm_vision_experiments_v14` item through the intake ladder without Lean or held checks, then take the next open planned task: carry the ten cross-domain witnesses of the supplied `atlas_of_exact-arithmetic_discoveries` into a report subject.
+
+**What was done (vision intake).** `VISION_INSPECTION_STUDY.md` §9 records that no Lean file is owed; `lean_not_owed` is recorded; `glm_use` is the `tool vision grid` route; acceptance quotes the study criterion and `6 of 6 V marks met` with all eleven marks; the item advanced `tested -> measured -> absorbed` after re-running its four test files, and moved to `source_material/done/` with top-level `absorbed_into` naming `reasoning/substrate_inspection`, `reasoning/vision_faculties`, `reasoning/vision_grid` and `runtime/toolbox`. `intake check` reads 0 errors.
+
+**The next task (declared before code).** `EXACT_COMPARE_STUDY.md` §10 declares marks X1-X6 before `reasoning/cross_domain_atlas.py`; the report subject `report atlas` recomputes ten exact witnesses and the tool and English routes answer.
+
+**Not run.** No held check ran and no Lean verification is claimed.
+
 ## No round in flight — the grid half at scale on the supplied ARC_50 tasks (17 December 2026, Phase 313)
 
 **The line.** Finish the open limit of `VISION_INSPECTION_STUDY.md` §2: the
