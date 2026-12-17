@@ -300,6 +300,51 @@ duration:
 All six hold; `holds` is true. `tests/test_exact_input.py` adds 18 tests, all
 passing.
 
+## 10. The ten cross-domain witnesses of the supplied atlas
+
+Declared 17 December 2026 (Phase 314), before `reasoning/cross_domain_atlas.py`,
+its tool entry or its tests were written. §8 named the folder
+`atlas_of_exact-arithmetic_discoveries/` as unread. This section takes the ten
+cross-domain witnesses of case studies 1 to 10 from the supplied scripts
+`scripts/tct_01_gauss.py` and `scripts/tct_02_to_10_col3.py`, carries their
+exact arithmetic in the package, and exposes a recomputed census as
+`tool atlas` and the English route `read the cross-domain atlas`.
+
+Why a tool and not a `report` subject: adding a report subject changes
+`REPORT_SUBJECTS` and moves every pinned report answer, while the pinned takes
+are held by the owner. A tool census adds the same on-demand computation with
+no change to the report-subject list or any held answer. The ten witnesses are
+the supplied item's own ten; case studies 11 to 14, the Lean files and the
+stored output files stay named, not claimed.
+
+| mark | what it claims |
+|---|---|
+| **X1** | The Gauss-map witness `F_31 / F_32 = 1346269 / 2178309` terminates in 30 steps by both an exact `Fraction` Gauss map and the integer Euclidean algorithm; both continued fractions equal `[1] * 29 + [2]`, the backward reconstruction equals the starting fraction, and the supplied small witnesses `3/4 -> [1, 3]` and `5/8 -> [1, 1, 1, 2]` agree. |
+| **X2** | The Hilbert witness solves `H_12 x = 1` exactly with every coordinate `1`, and the closed-form integer inverse of `H_4` multiplies `H_4` to the exact identity. |
+| **X3** | The Cassini witness gives `F_18 F_20 - F_19^2 = -1`, `F_39 F_41 - F_40^2 = 1` and `F_40 F_42 - F_41^2 = -1`; the D'Hondt witness gives an exact tie `Fraction(1, N) == Fraction(3, N) / 3` for every `N` from 1 to 1000. |
+| **X4** | The ReLU pre-activation is exactly `-1/10^8 < 0`, the simplex reduced cost is exactly `1/10^9 > 0`, and the branching-process witness has `R0 = 100000000000000001/100000000000000000 > 1` and `surv = 6/1000000000000000003 > 0`. |
+| **X5** | The PageRank witness solves its six-state system exactly, with all six coordinates summing to `1` and the third greater than the second; the `(3/5, 4/5)` rotation keeps the squared length exactly `1` for 100 steps; the audio witness gives `Fraction(440, 48000) * 1200 = 11`; and the currency triangle returns `1000000` to `1000000` exactly. |
+| **X6** | `tool atlas` and the English route answer with all ten witnesses and 6 of 6 marks; a malformed argument is refused by name; and `reasoning/cross_domain_atlas.py` holds no float literal, no `float()` call and no certain float division. |
+
+The study fails as a whole if any mark fails. All ten witnesses come from the
+supplied scripts and are recomputed in exact `Fraction` arithmetic; no float
+is constructed on the path.
+
+Measured 17 December 2026 by `cross_domain_atlas.atlas_report()`:
+
+| mark | result |
+|---|---|
+| **X1** | met: both paths give 30 steps and `[1] * 29 + [2]`, reconstruction returns `1346269/2178309`, and both small witnesses agree |
+| **X2** | met: `H_12` gives twelve exact `1`s and `H_4 * H_4^-1` is the exact identity |
+| **X3** | met: the three Cassini determinants are `-1`, `1`, `-1` and all 1000 D'Hondt ties hold |
+| **X4** | met: `pre = -1/100000000 < 0`, `rc = 1/1000000000 > 0`, `R0 = 100000000000000001/100000000000000000 > 1` and `surv = 6/1000000000000000003 > 0` |
+| **X5** | met: PageRank sums to 1 with `pi[2] > pi[1]`, the rotation keeps norm 1 through 100 steps, audio gives 11, and the currency triangle returns 1000000 |
+| **X6** | met: `tool atlas` and the English route answer, a malformed argument is refused, and no float site or certain float division sits in `reasoning/cross_domain_atlas.py` |
+
+All six hold; `holds` is true. `tests/test_cross_domain_atlas.py` adds 8
+tests, all passing. No Lean file is owed: these are exact computations over
+supplied data, not a finite theorem claim.
+
 ## The folders, one at a time
 
 
@@ -312,11 +357,11 @@ it at all. Neither is a reading, and the census counts both.
 | folder | what it holds | verdict |
 |---|---|---|
 | `Process-Based Exact Arithmetic/` | 15 files: 7 Python, 4 Lean | taken in §8 |
-| `atlas_of_exact-arithmetic_discoveries/` | 27 files: 11 text, 9 Python, 6 Lean | unread |
+| `atlas_of_exact-arithmetic_discoveries/` | 27 files: 11 text, 9 Python, 6 Lean | named; case studies 1–10 taken in §10, 11–14 and Lean outputs named |
 | `elf/` | 137 files: 74 Word, 35 Python, 17 spreadsheets, 8 CSV | named |
 | `model_sketch/` | 10 files: 5 Python, 3 text, one Lean, one markdown | taken in §8 |
 | `pirg_lattice/` | 19 files: 11 Python, 4 JSON | named |
 | `sqloop/` | 117 files: 64 JSON, 36 Python, 5 C++ | named |
 | `square_packing/` | 4 files: 2 markdown, one Word, one HTML | no code |
 
-*Last altered 16 December 2026 (Phase 311: §9's follow-up from §8 is measured and carried as `reasoning/exact_input.py`, `tool recognize` and `tool measurement`; marks M1-M6 all hold, 18 tests pass, and the study now holds 45 tests).*
+*Last altered 17 December 2026 (Phase 314: §10 carries the ten cross-domain witnesses of the supplied atlas in `reasoning/cross_domain_atlas.py` and `tool atlas`; marks X1-X6 all hold, 8 tests pass, and the folder row is no longer unread).*

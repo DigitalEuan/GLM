@@ -1,12 +1,14 @@
 # Whiteboard — the round in progress
 
-## No round in flight — glm_vision_experiments_v14 absorbed; exact cross-domain atlas report (17 December 2026, Phase 314)
+## No round in flight — glm_vision_experiments_v14 absorbed; exact cross-domain atlas tool (17 December 2026, Phase 314)
 
-**The line.** Complete the supplied `glm_vision_experiments_v14` item through the intake ladder without Lean or held checks, then take the next open planned task: carry the ten cross-domain witnesses of the supplied `atlas_of_exact-arithmetic_discoveries` into a report subject.
+**The line.** Complete the supplied `glm_vision_experiments_v14` item through the intake ladder without Lean or held checks, then take the next open planned task: carry the ten cross-domain witnesses of the supplied `atlas_of_exact-arithmetic_discoveries` into the package.
 
-**What was done (vision intake).** `VISION_INSPECTION_STUDY.md` §9 records that no Lean file is owed; `lean_not_owed` is recorded; `glm_use` is the `tool vision grid` route; acceptance quotes the study criterion and `6 of 6 V marks met` with all eleven marks; the item advanced `tested -> measured -> absorbed` after re-running its four test files, and moved to `source_material/done/` with top-level `absorbed_into` naming `reasoning/substrate_inspection`, `reasoning/vision_faculties`, `reasoning/vision_grid` and `runtime/toolbox`. `intake check` reads 0 errors.
+**What was done (vision intake).** `VISION_INSPECTION_STUDY.md` §9 records that no Lean file is owed; `lean_not_owed` is recorded; `glm_use` is the `tool vision grid` route; acceptance quotes the study criterion and `6 of 6 V marks met` with all eleven marks; the item advanced `tested -> measured -> absorbed` after re-running its four test files, and moved to `source_material/done/` with `absorbed_into` naming `reasoning/substrate_inspection`, `reasoning/vision_faculties`, `reasoning/vision_grid` and `runtime/toolbox`. `intake check` reads 0 errors.
 
-**The next task (declared before code).** `EXACT_COMPARE_STUDY.md` §10 declares marks X1-X6 before `reasoning/cross_domain_atlas.py`; the report subject `report atlas` recomputes ten exact witnesses and the tool and English routes answer.
+**What was built (atlas).** `EXACT_COMPARE_STUDY.md` §10 declared marks X1-X6 before code. `reasoning/cross_domain_atlas.py` recomputes all ten supplied witnesses in exact `Fraction` arithmetic: Gauss map, Hilbert, Cassini, D'Hondt, dead ReLU, simplex reduced cost, PageRank, branching, rotation and audio, and currency triangulation. `tool atlas` and the English route `read the cross-domain atlas` answer; a malformed argument is refused by name. It is a tool census, not a new report subject, so the held report-subject list and pinned report answers do not move. The folder row is no longer unread; case studies 11–14, Lean files and output files stay named.
+
+**Seen.** All 6 of 6 X marks hold and all 10 of 10 witnesses are exact; `test_cross_domain_atlas.py` adds 8 tests, all passing; the toolbox contract test passes after its module set gains `vision_grid` and `cross_domain_atlas`; no float site or certain float division sits in the new module. The phrase route reaches `tool atlas` through `GLM.py -q`.
 
 **Not run.** No held check ran and no Lean verification is claimed.
 

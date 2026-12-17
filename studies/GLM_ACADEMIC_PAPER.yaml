@@ -33,6 +33,7 @@ file_refs:
   - figures.py
   - integrity.py
   - reasoning/arc_relation_graph.py
+  - reasoning/cross_domain_atlas.py
   - reasoning/deep_dive.py
   - reasoning/definition_harvest.py
   - reasoning/exact_input.py
@@ -222,6 +223,7 @@ file_refs:
   prose: GLM_ACADEMIC_PAPER.md
   test:
   - test_arc_agi.py
+  - test_cross_domain_atlas.py
   - test_exact_input.py
   - test_figures.py
   - test_inherited_graph.py
@@ -506,6 +508,9 @@ sections:
   heading: 20. Escalation and Ladders
 - anchor: 21-addressing-the-geometry-as-an-index
   heading: '21. Addressing: The Geometry as an Index'
+- anchor: 2066-the-grid-half-of-glmvisionexperimentsv14-at-scale-on-the-supplied-arc50-tasks-phase-313
+  heading: 20.66 The grid half of glm_vision_experiments_v14 at scale on the supplied ARC_50 tasks (Phase
+    313)
 - anchor: 22-measured-capability
   heading: 22. Measured Capability
 - anchor: 23-the-negative-results

@@ -4,6 +4,10 @@
 of formula wheels (:mod:`glm_universal.engineering.union`), held to the marks
 ``studies/CONNECTED_MACHINE_STUDY.md`` declared before any of them existed.
 
+*Last altered 17 December 2026 (Phase 314): the tool module set gains
+``vision_grid`` (``tool vision grid``) and ``cross_domain_atlas`` (``tool
+atlas``).*
+
 *Last altered 15 December 2026 (Phase 299): the tool module set gains
 ``exact_simplex``, the exact rational two-phase simplex, on the answering path
 as ``tool simplex``.*
@@ -255,8 +259,10 @@ class TestTheToolbox(unittest.TestCase):
                                    "layer_escalation", "exact_simplex",
                                    "tie_forward", "exact_input",
                                    # 16 December 2026: the rotated-rows frame
-                                   # tool was missing from this set.
-                                   "rotated_frame"})
+                                   # tool was missing from this set; then
+                                   # Phase 313's vision grid and Phase 314's atlas.
+                                   "rotated_frame", "vision_grid",
+                                   "cross_domain_atlas"})
 
     def test_every_tool_names_a_lean_file_and_a_study_that_exist(self):
         # 31 October 2026: a file lost in the October 2026 reorganisation

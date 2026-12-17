@@ -13,6 +13,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 17 December 2026 (Phase 314): the row for `test_cross_domain_atlas.py` counts 8 tests — the ten supplied cross-domain witnesses, marks X1-X6 of `EXACT_COMPARE_STUDY.md` §10, `tool atlas` and its English route, a malformed argument refusal, and no float site or certain float division.*
+
 *Last altered 17 December 2026 (Phase 313): the row for `test_vision_grid.py` counts 7 tests — the grid half at scale on the 50 supplied ARC_50 tasks, marks V1-V6 of `VISION_INSPECTION_STUDY.md` §8, `tool vision grid` and its English route, the stored report and no float site or certain float division.*
 
 *Last altered 16 December 2026 (Phase 312): the row for `test_arc_agi.py` counts 6 tests — the exact ARC_50 relation graph, its seven reconciled transform types, colours and exact numbers, `tool arc graph` and its English route, the byte-identical task check and solver tally, and the 04 folder evidence; marks G1-G6 of `ARC_AGI_STUDY.md` §3.*
@@ -467,6 +469,7 @@ if this README drifts from them.
 | `test_ubp_lexicon.py` | 21 | Tests for the fold of the two UBP tables (`ubp_system_kb` and `ubp_lang_kb_combined_v4`) | — |
 | `test_vision_faculties.py` | 14 | Tests for the three faculties ported from `glm_vision_experiments_v14` | — |
 | `test_vision_grid.py` | 7 | Tests for the grid half at scale on the 50 supplied ARC_50 tasks (`tool vision grid`) | 17 December 2026 |
+| `test_cross_domain_atlas.py` | 8 | Tests for the ten cross-domain atlas witnesses (`tool atlas`) | 17 December 2026 |
 | `test_word_address.py` | 8 | Tests for the certificate carried by a word's nearest list | — |
 | `test_bit_cost.py` | 12 | Tests for the wobble study's bit-cost instrument (`reasoning/bit_cost`) | 15 December 2026 |
 | `test_layer_escalation.py` | 13 | Tests for the layer-escalation instrument (`reasoning/layer_escalation`) | 15 December 2026 |

@@ -342,6 +342,12 @@
 # Also 17 December 2026 (Phase 313: the grid half of `glm_vision_experiments_v14` is
 # measured at scale on the supplied ARC_50 50 tasks as `tool vision grid`, marks V1-V6
 # in `VISION_INSPECTION_STUDY.md` §8, 7 tests; the self-inspection P marks stay met).
+#
+# Also 17 December 2026 (Phase 314: `glm_vision_experiments_v14` is completed and
+# absorbed without Lean, filed in `done/`; then `hiding_in_floats`' ten cross-domain
+# atlas witnesses are carried in `reasoning/cross_domain_atlas.py` as `tool atlas`,
+# marks X1-X6 in `EXACT_COMPARE_STUDY.md` §10, 8 tests; the folder row is no longer
+# unread).
 
 schema: glm-work/v1
 last_altered: 17 December 2026  # Phase 314: glm_vision_experiments_v14 absorbed; next task taken from hiding_in_floats

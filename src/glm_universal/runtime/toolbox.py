@@ -21,8 +21,10 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
-Last altered 17 December 2026 (Phase 313: `tool vision grid` reads the grid
- half at scale over the supplied ARC_50 tasks through
+Last altered 17 December 2026 (Phase 314: `tool atlas` recomputes the ten
+ cross-domain witnesses through `reasoning/cross_domain_atlas.py`, with its
+ English phrase route; marks X1-X6 in `studies/EXACT_COMPARE_STUDY.md` §10).
+Last altered 17 December 2026 (Phase 313: `tool vision grid` reads the grid half at scale over the supplied ARC_50 tasks through
  `reasoning/vision_grid.py`, with its English phrase route; marks V1-V6 in
  `studies/VISION_INSPECTION_STUDY.md` §8).
 Last altered 16 December 2026 (Phase 312: `tool arc graph` reads the supplied
@@ -2800,6 +2802,13 @@ def _arc_graph() -> ToolResult:
     return ToolResult(bool(report["holds"]), payload["text"], figures)
 
 
+def _atlas(arg: str) -> ToolResult:
+    """``tool atlas``: the ten supplied cross-domain exact witnesses."""
+    from ..reasoning import cross_domain_atlas as ca
+    ok, text, figures = ca.atlas_tool(arg)
+    return ToolResult(ok, text, figures)
+
+
 def _vision_grid(arg: str) -> ToolResult:
     """``tool vision grid``: the ported grid faculties at scale, exact."""
     from ..reasoning import vision_grid as vg
@@ -3722,6 +3731,14 @@ TOOLS: Tuple[Tool, ...] = (
          "derive, refusal", (),
          "studies/VISION_INSPECTION_STUDY.md", _vision_grid,
          takes="grid"),
+    Tool("atlas", "reasoning.cross_domain_atlas", "the ten exact "
+         "cross-domain witnesses of the supplied exact-arithmetic atlas, "
+         "recomputed in Fraction: Gauss-map termination, Hilbert solve and "
+         "inverse, Cassini and D'Hondt ties, dead-ReLU and simplex signs, "
+         "PageRank, branching, rotation and audio, and a currency triangle",
+         "derive, refusal", (),
+         "studies/EXACT_COMPARE_STUDY.md", _atlas,
+         takes=""),
     Tool("frame", "reasoning.frame_operators", "an operator on exact "
          "rational 2-vectors inferred from example pairs, layer by layer: the "
          "invariant kept (E^2-p^2 or E^2+p^2) says which family it can be, "
@@ -4028,6 +4045,8 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
      r"(?:relation )?graph", "tool arc graph"),
     (r"(?:read |show |give me )?(?:the )?vision grid(?: report)?",
      "tool vision grid"),
+    (r"(?:read |show |give me )?(?:the )?(?:cross[- ]domain )?atlas"
+     r"(?: report)?", "tool atlas"),
     (r"(?:solve|answer|try) (?:the )?arc (?:task|puzzle) ([0-9a-f]{8})",
      "tool arc {1}"),
     (r"(?:which|what) (?:frame )?operator (?:maps|takes|sends) (.+\?.+)",
