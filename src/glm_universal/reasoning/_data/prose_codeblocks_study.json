@@ -138,7 +138,7 @@
  "language": {
   "counts": {
    "prose": 45,
-   "yaml": 444
+   "yaml": 445
   },
   "fresh_records": 11,
   "minima": {
@@ -147,7 +147,7 @@
   },
   "study_minimum": 258,
   "verification": {
-   "checked": 1703,
+   "checked": 1704,
    "counts": {
     "chemistry": 118,
     "derivation": 11,
@@ -162,18 +162,18 @@
     "physics": 726,
     "prose": 45,
     "units": 17,
-    "yaml": 444
+    "yaml": 445
    },
    "derivations_rechecked": 11,
    "failed": [],
-   "fresh_total": 1703,
+   "fresh_total": 1704,
    "ok": true,
-   "records_total": 1703
+   "records_total": 1704
   },
   "yaml": {
-   "studies": 265,
+   "studies": 266,
    "witness": 1,
-   "yaml": 444
+   "yaml": 445
   }
  },
  "marks": {
@@ -201,7 +201,7 @@
   "C6"
  ],
  "marks_missed": [],
- "module_digest": "86f6e8f03c1e4956c7402fbdbec92fe6210039e288d600c31075a88b6459f521",
+ "module_digest": "27fbf71d70c22adab862dd52a1369550ad96968638c879aa672fe33bed862652",
  "of": 6,
  "phase": 306,
  "prior_studies": {

@@ -1,5 +1,19 @@
 # Whiteboard — the round in progress
 
+## No round in flight — YAML tags census and the ARC_AGI item absorbed (17 December 2026, Phase 319)
+
+**The line.** Take `Q-004`: how YAML tags should be read when the supplied documents carry no explicit tags. Also complete a supplied `source_material/ToDo` item that works and is tested.
+
+**Declared before code.** `YAML_TAGS_STUDY.md` §1 and `reasoning/yaml_tag_tasks.py` declare marks T1–T6, the census of the supplied YAML tree (at least 50 files: 33 `ToDo`, 16 `done`, 1 ledger; at least 78,890 lines), 7 positive and 5 negative controls, 2 refusal controls, 4 old controls and the counts 1,704 total / 445 YAML / 266 study manifests.
+
+**What was built.** `reasoning/yaml_tags.py` scans every `.yaml` and `.yml` file under `source_material/` with `yaml.parse` and `yaml.BaseLoader`; every parse event with a non-null `tag` is an explicit tag recorded with file, line, column, event and tag. `extract_records()` returns `()` and the reserved `yaml:tag` pattern matches nothing. The earlier language modules cover the new files in their digests. `ARC_AGI` was accepted with `lean_not_owed` and all 6 marks G1–G6, advanced `tested -> measured -> absorbed` into `source_material/done/ARC_AGI/`, and absorbed into `reasoning/arc_relation_graph` and `runtime/toolbox`.
+
+**Seen.** All 6 of 6 marks hold: 50 supplied YAML files (33 `ToDo`, 16 `done`, 1 ledger; 78,915 lines, 7,842,568 bytes) with 0 parse errors and 0 explicit tag events; 7 of 7 positive controls and 5 of 5 negative controls pass; the harvest holds 1,704 records (1,214 structured, 45 prose and 445 YAML: 266 study manifests, 1 witness, 61 scalar paths, 75 slice scalars, 2 slice aliases, 40 non-scalar nodes and 0 tags); 1,704 of 1,704 pass the live source check; 4 old answers stay kept; both unknown terms refuse; no float site is on the path; and the 302–310, 316 and 318 marks hold with stored measurements re-taken. `test_yaml_tags.py` has 30 tests. `intake check` reports 0 errors and `ARC_AGI` is filed in `done/`.
+
+**Not run.** No held check ran and no Lean verification is claimed.
+
+**Next.** `Q-004` is answered as: no supplied document carries a tag, so no tag reader is built. The next task takes the next ready `source_material/ToDo` item that does not wait on the owner or held checks.
+
 ## No round in flight — YAML non-scalar nodes read as records (17 December 2026, Phase 318)
 
 **The line.** Take `Q-001` from the task card: YAML tags or non-scalar nodes. The supplied YAML documents inspected carry empty collections but no explicit tags, so this round takes non-scalar nodes and leaves tags open.

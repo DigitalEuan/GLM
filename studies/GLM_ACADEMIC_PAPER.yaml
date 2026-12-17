@@ -58,6 +58,8 @@ file_refs:
   - reasoning/yaml_grammar_tasks.py
   - reasoning/yaml_node_tasks.py
   - reasoning/yaml_nodes.py
+  - reasoning/yaml_tag_tasks.py
+  - reasoning/yaml_tags.py
   - runtime/router.py
   - runtime/toolbox.py
   - substrate/leech_construct.py
@@ -237,6 +239,7 @@ file_refs:
   - test_vision_grid.py
   - test_yaml_aliases.py
   - test_yaml_nodes.py
+  - test_yaml_tags.py
   wheel: []
 follow_ups: []
 hand_fields: []
@@ -462,6 +465,7 @@ related:
 - YAML_ALIASES_STUDY
 - YAML_GRAMMAR_STUDY
 - YAML_NODES_STUDY
+- YAML_TAGS_STUDY
 - ZERO_STORAGE_STUDY
 - ZERO_STORAGE_V5_STUDY
 reversibility:
@@ -518,6 +522,8 @@ sections:
   heading: 20. Escalation and Ladders
 - anchor: 21-addressing-the-geometry-as-an-index
   heading: '21. Addressing: The Geometry as an Index'
+- anchor: 2072-the-yaml-tags-census-and-the-answer-to-q-004-phase-319
+  heading: 20.72 The YAML tags census and the answer to Q-004 (Phase 319)
 - anchor: 2071-yaml-non-scalar-nodes-below-the-root-phase-318
   heading: 20.71 YAML non-scalar nodes below the root (Phase 318)
 - anchor: 2070-the-structured-work-register-and-current-task-card-phase-317

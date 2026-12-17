@@ -7,6 +7,10 @@ path, and the stored measurement.
 
 *Created 17 December 2026 (Phase 318).*
 
+*Last altered 17 December 2026 (Phase 319: this round's manifest joins the
+harvest, so the live totals are 1,704 records, 445 YAML and 266 study
+manifests; the 40 non-scalar node records are unchanged).*
+
 *Last altered 17 December 2026 (Phase 318 review: the node records and live
 terms are checked in declared document order).*
 """
@@ -105,9 +109,9 @@ class TestTheNodeHarvest:
         checked = DH.verify_harvest(harvested)
         assert checked["ok"] is True
         assert checked["failed"] == []
-        assert checked["checked"] == checked["fresh_total"] == 1703
+        assert checked["checked"] == checked["fresh_total"] == 1704
         assert checked["counts"].get("prose", 0) == 45
-        assert checked["counts"].get("yaml", 0) == 444
+        assert checked["counts"].get("yaml", 0) == 445
         assert checked["derivations_rechecked"] == 11
         fresh = YN.extract_records()
         assert len(fresh) == T.MINIMUM_NEW_RECORDS
@@ -233,9 +237,9 @@ class TestTheNodeComposition:
         assert sum(1 for r in prose
                    if r.facet("pattern") == P307.PATTERN) == 7
         yaml_rows = [r for r in all_records if r.kind == "yaml"]
-        assert len(yaml_rows) == 444
+        assert len(yaml_rows) == 445
         assert sum(1 for r in yaml_rows
-                   if r.facet("pattern") == "yaml:verdict") == 265
+                   if r.facet("pattern") == "yaml:verdict") == 266
         assert sum(1 for r in yaml_rows
                    if r.facet("pattern") == "yaml:witness") == 1
         assert sum(1 for r in yaml_rows
@@ -264,9 +268,9 @@ class TestTheMeasurement:
         assert stored["held"] == stored["of"] == 6
         assert stored["shapes"]["records"] == 40
         assert stored["shapes"]["by_pattern"] == {T.PATTERN: 40}
-        assert stored["language"]["counts"] == {"prose": 45, "yaml": 444}
+        assert stored["language"]["counts"] == {"prose": 45, "yaml": 445}
         assert stored["language"]["yaml"] == {
-            "studies": 265, "witness": 1, "yaml": 444,
+            "studies": 266, "witness": 1, "yaml": 445,
             "scalar_paths": 61, "slice_scalars": 75, "slice_aliases": 2,
             "non_scalar": 40}
         assert stored["structured"]["records_total"] == 1214

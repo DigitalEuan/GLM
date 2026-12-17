@@ -1,6 +1,7 @@
 # source_material/done — items whose intake is finished
 
 *Created 31 October 2026 (repository check; directive D22).*
+*Last altered 17 December 2026: `ARC_AGI` filed here, absorbed into `reasoning/arc_relation_graph` and `runtime/toolbox` on its measured study (`ARC_AGI_STUDY`, 6 of 6 marks G1–G6) with no Lean owed (`lean_not_owed`); the snapshot is re-taken from the ledger.*
 *Last altered 7 December 2026: `pi+phi_e_deepdive_results` filed here, absorbed into `reasoning/frame_layers` on its measured study -- M3 the exact projection check over the package's eight frame-operator families (23 members, 11 of finite order, π, e and φ refused on all 23, φ admitted at the rotation of order ten in ℤ[ζ₁₀]) and M4 the surface `tool layer`, 14 tests; M1, the item's refined 196-check audit script, was never supplied and stays missed, the absorption resting on the material the item did carry. One legacy absorbed here: `dimension_ladder` on 5 December 2026.*
 *Last altered 5 December 2026 (the intake round): `dimension_ladder` filed here, absorbed on its measured study with no Lean owed (`lean_not_owed`); the snapshot re-taken from the ledger. Before that, 1 November 2026 (Phase 186): `glm_wheels_bundle` and `Rule30_GLM_Study` filed here, absorbed ahead of the owner's build by the owner's decision; the snapshot re-taken. Before that, 31 October 2026: the snapshot re-taken (`R_Calculus` closed); the absorbed items' build record explained.*
 

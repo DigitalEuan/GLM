@@ -7,11 +7,13 @@
 
 **Verdict.** Everything is exact `int` / `fractions.Fraction` / `F_2`; nothing here imports `random`.
 
-**Deciding figure.**<!--figure:reasoning-modules-->349<!--/figure--> modules, one frozen data file, and a runnable audit.
+**Deciding figure.**<!--figure:reasoning-modules-->351<!--/figure--> modules, one frozen data file, and a runnable audit.
 
 **Recomputed by.** `glm_universal.reasoning.reasoning_report`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
+
+*Last altered 17 December 2026 (Phase 319): `yaml_tags.py` and `yaml_tag_tasks.py` added and counted here -- the YAML tags census over all 50 supplied YAML files with 0 explicit tag events and no record added, marks T1-T6 in `YAML_TAGS_STUDY.md` §1 and 30 tests; the module count is 351.*
 
 *Last altered 17 December 2026 (Phase 318): `yaml_nodes.py` and `yaml_node_tasks.py` added and counted here -- YAML non-scalar nodes below the root of the supplied `LEECHLEAN_STUDY.yaml` (14 mappings and 26 sequences, 18 empty) as 40 records on the language harvest, marks N1-N6 in `YAML_NODES_STUDY.md` §1 and 25 tests; the module count is 349.*
 
@@ -74,7 +76,7 @@
 **Parent:** [`../README.md`](../README.md) · **Repository root:**
 [`../../README.md`](../../../README.md)
 
-**Status: implemented (GLM-3+ Step 3, extended since).** **349 modules**, one
+**Status: implemented (GLM-3+ Step 3, extended since).** **351 modules**, one
 frozen data file,
 and a runnable audit. Everything is exact `int` / `fractions.Fraction` /
 `F_2`; nothing here imports `random`; nothing here imports a third-party
@@ -177,6 +179,7 @@ Sections 1–4 below describe these in detail.
 | `cross_domain_atlas.py` | the ten exact cross-domain witnesses of the supplied exact-arithmetic atlas (Gauss map, Hilbert, Cassini, D'Hondt, dead ReLU, simplex sign, PageRank, branching, rotation and audio, currency triangle), recomputed in Fraction; no float on the path | `tool atlas` |
 | `pirg_decide.py` | the capped rational comparison from `pirg_lattice`: `decide(x, boundary, cap)` returns `cert_event` or `cert_not_event` with a Farey bracket witness, or `inconclusive` when the cap cannot force it; non-negative exact rationals only, no float on the path | `tool compare capped` |
 | `yaml_aliases.py` | YAML anchors and aliases over a declared two-record slice: `yaml.compose` with `yaml.BaseLoader` records unique scalar leaves once and alias paths with target and anchor, without duplicating aliased scalars | — (language harvest) |
+| `yaml_tags.py` | the YAML tags census over all 50 supplied YAML files under `source_material/` read with `yaml.parse` and `yaml.BaseLoader`: 0 explicit tag events and 0 parse errors, proved by 7 positive and 5 negative controls; adds no record | — (language census) |
 | `yaml_nodes.py` | YAML non-scalar nodes below the root of `LEECHLEAN_STUDY.yaml`: every mapping and sequence becomes a record with its path, kind, child count and emptiness (14 mappings, 26 sequences, 18 empty), without a float on the path | — (language harvest) |
 | `exact_input.py` | the supplied `Process-Based Exact Arithmetic` LLL decimal recognizer and approximate-input floor: `tool recognize <decimal> within <eps>` lifts a decimal to a small quadratic surd `a + b*sqrt(s)` by pure-integer LLL or answers undetermined, and `tool measurement <lo>, <hi> against <real>` answers below or above with an exact certificate, equal for a point floor, or undecided overlapping with the non-refinable floor; no float on the path | `tool recognize`, `tool measurement` |
 | `arc_relation_graph.py` | the supplied `ARC_AGI/ARC_50` colour-relation graph read with `parse_float=Fraction`: 161 unique nodes, 140 edges, weight 2,022 reconciled across seven transform types, 92 colour pairs, 10 global colour mappings with 7 distinct values, and exact position deltas and size ratios; also compares the 50 ARC_50 task files with `arc_agi_17` and records the `04` folder evidence; no float on the path | `tool arc graph` |

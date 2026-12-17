@@ -9118,7 +9118,7 @@ items:
     (a stored take''s byte cost) and the item''s own data stage, and U4 cannot read clean until the
     owner releases the corpus check that refreshes the stored measurement.'
 - id: ARC_AGI
-  path: ToDo/ARC_AGI
+  path: done/ARC_AGI
   kind: code
   offers: 'the ARC-AGI programme split out of spatial_arithmetic_study on 13 December 2026: 271 files
     in two folders -- 04 (218 files: the data-object encoding system, MOG/Golay element and molecule
@@ -9140,7 +9140,7 @@ items:
       folders supply an ARC corpus and a Golay/MOG data-object encoding system that the existing ARC
       and spatial tools can study and measure; read folder by folder before any study is drafted
     date: 16 December 2026
-  stage: tested
+  stage: absorbed
   studies:
   - ARC_AGI_STUDY
   tests:
@@ -9161,11 +9161,25 @@ items:
     detail: 'passed (exit 0): every collected test passed (pytest); 6 passed'
     date: 17 December 2026
     fingerprint: sha256:7586f4bd27ffafb806b9e033eef2cc7c7584657d42fe3c8c423e7e1eca9140fa
+  - test: tests/test_arc_agi.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 6 passed'
+    date: 17 December 2026
+    fingerprint: sha256:fe4da6216e3e1b9223efeda9e3447862e88c18354218b94a636364ead6b732d2
+  - test: tests/test_arc_agi.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 6 passed'
+    date: 17 December 2026
+    fingerprint: sha256:fe4da6216e3e1b9223efeda9e3447862e88c18354218b94a636364ead6b732d2
+  lean_check: '17 December 2026: OK'
+  lean_build: 'undated (): lake build passed with the axiom audit; 0 named file(s) and 0 file(s) in
+    their import closure match scripts/logs/lean_build_evidence.json (log not named)'
   lean_not_owed:
     study: ARC_AGI_STUDY
     why: the round states no finite claim to prove and adds no Lean file; it reads the supplied graph
       and folder evidence only
     date: 17 December 2026
+  measured: 'ARC_AGI_STUDY: all 6 of 6 marks hold'
   glm_use:
     command: .venv/bin/python src/GLM.py -q "read the arc relation graph"
     date: 17 December 2026
@@ -9177,12 +9191,23 @@ items:
       92 colour pairs; 10 global colour mappings with 7 distinct values; position deltas and size
       ratios are exact Fractions; the 50 ARC_50 tasks are byte-identical to arc_agi_17 (identical
       50 of 50) and the existin'
-  last_action: '17 December 2026: tests run again: 1 of 1 passed'
-  next_step: 'the item is read folder by folder in studies/ARC_AGI_STUDY.md §8 (6 of 6 marks G1-G6,
-    6 tests): reasoning/arc_relation_graph.py reads the ARC_50 colour-relation graph with parse_float=Fraction
-    and `tool arc graph` answers it; the 50 ARC_50 tasks are byte-identical to arc_agi_17 (existing
-    solver 2 right, 0 wrong, 48 refused), and the 04 encoding folder is set aside for float use and
-    absent GMHGL/KB files. Next: owner close or absorb.'
+  acceptance:
+    study: ARC_AGI_STUDY
+    criterion: The study fails as a whole if any mark fails.
+    result: all 6 of 6 marks hold
+    marks:
+    - G1
+    - G2
+    - G3
+    - G4
+    - G5
+    - G6
+    decision: accept
+    date: 17 December 2026
+  absorbed_into:
+  - reasoning/arc_relation_graph
+  - runtime/toolbox
+  last_action: '17 December 2026: advanced to absorbed'
 - id: glm_patch
   path: ToDo/glm_patch
   kind: plan

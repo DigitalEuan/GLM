@@ -14,6 +14,8 @@
 
 *Created 16 December 2026 by `python3 -m glm_universal.intake scaffold ARC_AGI` (directive D22). §3 was written before the module, tool route or tests existed.*
 
+*Last altered 17 December 2026 (Phase 319: the item is completed through the intake ladder — `lean_not_owed` is recorded, acceptance quotes §3 with all 6 marks G1–G6, and it advanced tested -> measured -> absorbed into `source_material/done/ARC_AGI/`).*
+
 ## 1. What the item offers, and what is taken from it
 
 `ARC_AGI` was split out of `spatial_arithmetic_study` on 13 December 2026. It holds two folders:
@@ -63,7 +65,7 @@ No Lean obligation is added this round. The supplied `04/encoding_definition_att
 
 ## 7. Files
 
-* The item: `source_material/ToDo/ARC_AGI/` (`04/` 223 files, `ARC_50/` 53 files).
+* The item: `source_material/done/ARC_AGI/` (`04/` 223 files, `ARC_50/` 53 files; filed here on absorption, 17 December 2026).
 * The intake record: `source_material/INTAKE.yaml`, id `ARC_AGI`.
 * The round's code: `src/glm_universal/reasoning/arc_relation_graph.py`, `src/glm_universal/runtime/toolbox.py` (`tool arc graph`), `src/glm_universal/tests/test_arc_agi.py`.
 

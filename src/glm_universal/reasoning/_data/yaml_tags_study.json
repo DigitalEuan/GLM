@@ -1,0 +1,736 @@
+{
+ "controls": {
+  "negative": [
+   {
+    "id": "N1",
+    "name": "implicit-types",
+    "passed": true,
+    "tag_count": 0
+   },
+   {
+    "id": "N2",
+    "name": "anchor-alias",
+    "passed": true,
+    "tag_count": 0
+   },
+   {
+    "id": "N3",
+    "name": "quoted-and-comment",
+    "passed": true,
+    "tag_count": 0
+   },
+   {
+    "id": "N4",
+    "name": "block-sequence",
+    "passed": true,
+    "tag_count": 0
+   },
+   {
+    "id": "N5",
+    "name": "literal-block",
+    "passed": true,
+    "tag_count": 0
+   }
+  ],
+  "positive": [
+   {
+    "expected": [
+     "tag:yaml.org,2002:str"
+    ],
+    "got": [
+     "tag:yaml.org,2002:str"
+    ],
+    "id": "P1",
+    "name": "scalar-str",
+    "passed": true
+   },
+   {
+    "expected": [
+     "tag:yaml.org,2002:int"
+    ],
+    "got": [
+     "tag:yaml.org,2002:int"
+    ],
+    "id": "P2",
+    "name": "scalar-int",
+    "passed": true
+   },
+   {
+    "expected": [
+     "!custom"
+    ],
+    "got": [
+     "!custom"
+    ],
+    "id": "P3",
+    "name": "local",
+    "passed": true
+   },
+   {
+    "expected": [
+     "tag:yaml.org,2002:seq"
+    ],
+    "got": [
+     "tag:yaml.org,2002:seq"
+    ],
+    "id": "P4",
+    "name": "seq",
+    "passed": true
+   },
+   {
+    "expected": [
+     "tag:yaml.org,2002:map"
+    ],
+    "got": [
+     "tag:yaml.org,2002:map"
+    ],
+    "id": "P5",
+    "name": "map",
+    "passed": true
+   },
+   {
+    "expected": [
+     "tag:yaml.org,2002:str"
+    ],
+    "got": [
+     "tag:yaml.org,2002:str"
+    ],
+    "id": "P6",
+    "name": "key",
+    "passed": true
+   },
+   {
+    "expected": [
+     "tag:yaml.org,2002:map"
+    ],
+    "got": [
+     "tag:yaml.org,2002:map"
+    ],
+    "id": "P7",
+    "name": "root",
+    "passed": true
+   }
+  ]
+ },
+ "float_sites": {},
+ "groups": {
+  "old": [
+   {
+    "answered": true,
+    "failure": "",
+    "id": "O1",
+    "missing": [],
+    "passed": true,
+    "question": "what is acceleration?",
+    "text": "acceleration: rate of change of velocity: quantity; symbol a; unit m/s^2; dimension L T^-2; domain kinematics; concept (noun); dimension L T^-2; relations: derivative_of velocity, related_to force, caused_by force, measured_in meter_per_second_squared; harvested: registers.physics:acceleration, registers.lexicon:acceleration"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "O2",
+    "missing": [],
+    "passed": true,
+    "question": "what is a packing?",
+    "text": "packing: prose definition (copula:is): A packing is a finite set of unit squares, each given by a centre `(x_i, y_i)` and a spinor `u_i = (c_i, s_i) = (cos θ_i, sin θ_i)`; harvested: prose:source_material/ToDo/squares_in_squares/128-EXACT-SYSTEM-DEFINITION.md#p6.s0"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "O3",
+    "missing": [],
+    "passed": true,
+    "question": "what is a contact?",
+    "text": "contact: prose definition (table:object-definition): a pair whose best-axis slack is exactly 0; why it matters: the only way the gate's side is held; no contact, no obstruction; harvested: prose:source_material/ToDo/squares_in_squares/70-RELATIONAL.md#l19"
+   },
+   {
+    "answered": true,
+    "failure": "",
+    "id": "O4",
+    "missing": [],
+    "passed": true,
+    "question": "what is the square table study?",
+    "text": "square table study: yaml record (yaml:verdict): title: The square table read exactly — the authoritative score, its bound, and a stale metadata record; question: The intake item `squares_in_squares` offers 1,000 packings of `n` unit squares with a side `L` each, scored as the sum of `L/sqrt(n) - 1`. Its own instruments score that sum in binary64, so the published number is rounded and no row's order against the grid is a fact. What does the table give the machine when it is read exactly, and can the machine be asked?; verdict: It gives an exact read and the authoritative score as a rational interval with its bound: 1,000 rows and 500,500 squares, 445 rows verified exactly (0 overlaps, 0 outside the box, 65,832,167 pairs decided), the other 555 refused by name because they carry a rotated square, 555 rows beating the grid decided in integers, and the exact score of `submission.csv`, `22.2084843954324771046923660249729295109987` within `1.767e-37`. All five of the five declared marks hold: S3 checks the exact rational interval of the supplied rows, and the stale metadata record `score_true = 22.217428576459...` is noted separately. The owner's decision of 16 December 2026 settles the reading: `submission.csv`'s exact score is authoritative, and the stale record had not been updated when the table was regenerated.; deciding figure: 1,000 rows, 500,500 submission rows in 1,000 puzzles, 445 rows verified, 555 refused as rotated, 0 overlaps, 65,832,167 pairs decided, 555 rows beating the grid, the authoritative score `22.2084843954324771046923660249729295109987` within `1.767e-37`, 5 of 5 marks, 21 tests, and 23.8 seconds for the whole report.; harvested: yaml:studies/SQUARE_TABLE_STUDY.yaml#verdict"
+   }
+  ],
+  "refusal": [
+   {
+    "answered": false,
+    "failure": "",
+    "id": "TR1",
+    "missing": [],
+    "passed": true,
+    "question": "what is the unit of the zarl tag?",
+    "text": "refused: no harvested definition: no harvested definition for 'zarl tag'"
+   },
+   {
+    "answered": false,
+    "failure": "",
+    "id": "TR2",
+    "missing": [],
+    "passed": true,
+    "question": "what is the unit of the flarg tag?",
+    "text": "refused: no harvested definition: no harvested definition for 'flarg tag'"
+   }
+  ]
+ },
+ "held": 6,
+ "language": {
+  "counts": {
+   "prose": 45,
+   "yaml": 445
+  },
+  "fresh_records": 0,
+  "minima": {
+   "prose": 45,
+   "yaml": 445
+  },
+  "study_minimum": 266,
+  "verification": {
+   "checked": 1704,
+   "counts": {
+    "chemistry": 118,
+    "derivation": 11,
+    "fact": 4,
+    "form": 22,
+    "harmonics": 28,
+    "law": 2,
+    "lexicon": 149,
+    "mathematics": 22,
+    "measure": 64,
+    "molecules": 51,
+    "physics": 726,
+    "prose": 45,
+    "units": 17,
+    "yaml": 445
+   },
+   "derivations_rechecked": 11,
+   "failed": [],
+   "fresh_total": 1704,
+   "ok": true,
+   "records_total": 1704
+  },
+  "yaml": {
+   "non_scalar": 40,
+   "scalar_paths": 61,
+   "slice_aliases": 2,
+   "slice_scalars": 75,
+   "studies": 266,
+   "tags": 0,
+   "witness": 1,
+   "yaml": 445
+  }
+ },
+ "marks": {
+  "T1": true,
+  "T2": true,
+  "T3": true,
+  "T4": true,
+  "T5": true,
+  "T6": true
+ },
+ "marks_declared": [
+  "T1",
+  "T2",
+  "T3",
+  "T4",
+  "T5",
+  "T6"
+ ],
+ "marks_met": [
+  "T1",
+  "T2",
+  "T3",
+  "T4",
+  "T5",
+  "T6"
+ ],
+ "marks_missed": [],
+ "module_digest": "1369ca389af1bb42957c7ec7793048da05a144c5e6d515e2eb12f3ebb9dd81fc",
+ "of": 6,
+ "phase": 319,
+ "prior_studies": {
+  "phase_302": {
+   "expected_held": 8,
+   "held": 8,
+   "marks_missed": [],
+   "of": 8,
+   "stored_current": true
+  },
+  "phase_303": {
+   "expected_held": 6,
+   "held": 6,
+   "marks_missed": [],
+   "of": 6,
+   "stored_current": true
+  },
+  "phase_304": {
+   "expected_held": 6,
+   "held": 6,
+   "marks_missed": [],
+   "of": 6,
+   "stored_current": true
+  },
+  "phase_305": {
+   "expected_held": 6,
+   "held": 6,
+   "marks_missed": [],
+   "of": 6,
+   "stored_current": true
+  },
+  "phase_306": {
+   "expected_held": 6,
+   "held": 6,
+   "marks_missed": [],
+   "of": 6,
+   "stored_current": true
+  },
+  "phase_307": {
+   "expected_held": 6,
+   "held": 6,
+   "marks_missed": [],
+   "of": 6,
+   "stored_current": true
+  },
+  "phase_308": {
+   "expected_held": 6,
+   "held": 6,
+   "marks_missed": [],
+   "of": 6,
+   "stored_current": true
+  },
+  "phase_309": {
+   "expected_held": 6,
+   "held": 6,
+   "marks_missed": [],
+   "of": 6,
+   "stored_current": true
+  },
+  "phase_310": {
+   "expected_held": 6,
+   "held": 6,
+   "marks_missed": [],
+   "of": 6,
+   "stored_current": true
+  },
+  "phase_316": {
+   "expected_held": 6,
+   "held": 6,
+   "marks_missed": [],
+   "of": 6,
+   "stored_current": true
+  },
+  "phase_318": {
+   "expected_held": 6,
+   "held": 6,
+   "marks_missed": [],
+   "of": 6,
+   "stored_current": true
+  }
+ },
+ "scan": {
+  "buckets": {
+   "ToDo": 33,
+   "done": 16,
+   "ledger": 1,
+   "other": 0
+  },
+  "bytes_total": 7842568,
+  "files": [
+   {
+    "bucket": "ledger",
+    "bytes": 612910,
+    "lines": 9237,
+    "path": "source_material/INTAKE.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "ToDo",
+    "bytes": 152232,
+    "lines": 3122,
+    "path": "source_material/ToDo/leechlean/2_LEECHLEAN_STUDY/INTAKE_snapshot.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "ToDo",
+    "bytes": 3784,
+    "lines": 109,
+    "path": "source_material/ToDo/leechlean/2_LEECHLEAN_STUDY/LEECHLEAN_STUDY.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "ToDo",
+    "bytes": 42574,
+    "lines": 938,
+    "path": "source_material/ToDo/squares_in_squares/workspace/sources/house163/n-127.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "ToDo",
+    "bytes": 236880,
+    "lines": 976,
+    "path": "source_material/ToDo/squares_in_squares/workspace/sources/house163/n-132.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "ToDo",
+    "bytes": 132523,
+    "lines": 1079,
+    "path": "source_material/ToDo/squares_in_squares/workspace/sources/house163/n-147.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "ToDo",
+    "bytes": 144094,
+    "lines": 1142,
+    "path": "source_material/ToDo/squares_in_squares/workspace/sources/house163/n-156.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "ToDo",
+    "bytes": 318914,
+    "lines": 1151,
+    "path": "source_material/ToDo/squares_in_squares/workspace/sources/house163/n-157.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "ToDo",
+    "bytes": 496568,
+    "lines": 1255,
+    "path": "source_material/ToDo/squares_in_squares/workspace/sources/house163/n-172.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "ToDo",
+    "bytes": 39533,
+    "lines": 2216,
+    "path": "source_material/ToDo/squares_in_squares/workspace/sources/house163/n-179.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "ToDo",
+    "bytes": 150562,
+    "lines": 1310,
+    "path": "source_material/ToDo/squares_in_squares/workspace/sources/house163/n-180.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "ToDo",
+    "bytes": 160081,
+    "lines": 1444,
+    "path": "source_material/ToDo/squares_in_squares/workspace/sources/house163/n-199.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "ToDo",
+    "bytes": 35165,
+    "lines": 1836,
+    "path": "source_material/ToDo/squares_in_squares/workspace/sources/house163/n-202.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "ToDo",
+    "bytes": 160909,
+    "lines": 1480,
+    "path": "source_material/ToDo/squares_in_squares/workspace/sources/house163/n-204.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "ToDo",
+    "bytes": 192568,
+    "lines": 1520,
+    "path": "source_material/ToDo/squares_in_squares/workspace/sources/house163/n-210.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "ToDo",
+    "bytes": 57115,
+    "lines": 1646,
+    "path": "source_material/ToDo/squares_in_squares/workspace/sources/house163/n-228.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "ToDo",
+    "bytes": 693292,
+    "lines": 1673,
+    "path": "source_material/ToDo/squares_in_squares/workspace/sources/house163/n-232.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "ToDo",
+    "bytes": 185775,
+    "lines": 1709,
+    "path": "source_material/ToDo/squares_in_squares/workspace/sources/house163/n-237.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "ToDo",
+    "bytes": 204064,
+    "lines": 1860,
+    "path": "source_material/ToDo/squares_in_squares/workspace/sources/house163/n-259.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "ToDo",
+    "bytes": 238796,
+    "lines": 1870,
+    "path": "source_material/ToDo/squares_in_squares/workspace/sources/house163/n-260.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "ToDo",
+    "bytes": 172509,
+    "lines": 1884,
+    "path": "source_material/ToDo/squares_in_squares/workspace/sources/house163/n-262.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "ToDo",
+    "bytes": 45439,
+    "lines": 2312,
+    "path": "source_material/ToDo/squares_in_squares/workspace/sources/house163/n-263.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "ToDo",
+    "bytes": 195744,
+    "lines": 1897,
+    "path": "source_material/ToDo/squares_in_squares/workspace/sources/house163/n-264.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "ToDo",
+    "bytes": 108529,
+    "lines": 1927,
+    "path": "source_material/ToDo/squares_in_squares/workspace/sources/house163/n-268.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "ToDo",
+    "bytes": 217276,
+    "lines": 1933,
+    "path": "source_material/ToDo/squares_in_squares/workspace/sources/house163/n-269.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "ToDo",
+    "bytes": 126252,
+    "lines": 1941,
+    "path": "source_material/ToDo/squares_in_squares/workspace/sources/house163/n-270.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "ToDo",
+    "bytes": 251644,
+    "lines": 1954,
+    "path": "source_material/ToDo/squares_in_squares/workspace/sources/house163/n-272.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "ToDo",
+    "bytes": 199469,
+    "lines": 2094,
+    "path": "source_material/ToDo/squares_in_squares/workspace/sources/house163/n-292.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "ToDo",
+    "bytes": 199053,
+    "lines": 2115,
+    "path": "source_material/ToDo/squares_in_squares/workspace/sources/house163/n-295.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "ToDo",
+    "bytes": 473358,
+    "lines": 2130,
+    "path": "source_material/ToDo/squares_in_squares/workspace/sources/house163/n-297.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "ToDo",
+    "bytes": 193194,
+    "lines": 2145,
+    "path": "source_material/ToDo/squares_in_squares/workspace/sources/house163/n-299.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "ToDo",
+    "bytes": 239275,
+    "lines": 2171,
+    "path": "source_material/ToDo/squares_in_squares/workspace/sources/house163/n-303.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "ToDo",
+    "bytes": 340189,
+    "lines": 2185,
+    "path": "source_material/ToDo/squares_in_squares/workspace/sources/house163/n-305.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "ToDo",
+    "bytes": 73526,
+    "lines": 2116,
+    "path": "source_material/ToDo/squares_in_squares/workspace/sources/s299_T263.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "done",
+    "bytes": 42365,
+    "lines": 852,
+    "path": "source_material/done/Rule30_GLM_Study/study/docs/Escalation/GLM_Escalation_Boundaries_Exploration_CORRECTED.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "done",
+    "bytes": 25274,
+    "lines": 422,
+    "path": "source_material/done/Rule30_GLM_Study/study/docs/Escalation/MASTER_VIEW.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "done",
+    "bytes": 9788,
+    "lines": 129,
+    "path": "source_material/done/Rule30_GLM_Study/study/docs/Escalation/README.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "done",
+    "bytes": 10235,
+    "lines": 185,
+    "path": "source_material/done/Rule30_GLM_Study/study/docs/README.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "done",
+    "bytes": 72012,
+    "lines": 1094,
+    "path": "source_material/done/Rule30_GLM_Study/study/docs/RULE30_STUDY.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "done",
+    "bytes": 338197,
+    "lines": 4922,
+    "path": "source_material/done/Rule30_GLM_Study/study/docs/Rule30/HISTORY.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "done",
+    "bytes": 51559,
+    "lines": 796,
+    "path": "source_material/done/Rule30_GLM_Study/study/docs/Rule30/HYPOTHESIS_ENGINE.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "done",
+    "bytes": 11839,
+    "lines": 232,
+    "path": "source_material/done/Rule30_GLM_Study/study/docs/Rule30/M24_ORBITS.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "done",
+    "bytes": 31187,
+    "lines": 447,
+    "path": "source_material/done/Rule30_GLM_Study/study/docs/Rule30/README.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "done",
+    "bytes": 14099,
+    "lines": 212,
+    "path": "source_material/done/Rule30_GLM_Study/study/docs/Rule30/TEST_COUNT.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "done",
+    "bytes": 17334,
+    "lines": 299,
+    "path": "source_material/done/Rule30_GLM_Study/study/docs/Rule30/TRIANGLES.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "done",
+    "bytes": 11676,
+    "lines": 234,
+    "path": "source_material/done/Rule30_GLM_Study/study/docs/Rule30/WHEEL.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "done",
+    "bytes": 96894,
+    "lines": 2353,
+    "path": "source_material/done/Rule30_GLM_Study/study/index.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "done",
+    "bytes": 10052,
+    "lines": 202,
+    "path": "source_material/done/Rule30_GLM_Study/study/rounds.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "done",
+    "bytes": 3562,
+    "lines": 78,
+    "path": "source_material/done/Rule30_GLM_Study/study/rule30.yaml",
+    "tags": 0
+   },
+   {
+    "bucket": "done",
+    "bytes": 2699,
+    "lines": 81,
+    "path": "source_material/done/Rule30_GLM_Study/tools/templates/STUDY_TEMPLATE.yaml",
+    "tags": 0
+   }
+  ],
+  "files_total": 50,
+  "files_with_tags": [],
+  "lines_total": 78915,
+  "parse_errors": [],
+  "tag_count": 0,
+  "tag_events": []
+ },
+ "shapes": {
+  "by_pattern": {},
+  "records": 0,
+  "sources": {
+   "yaml_tags": "a38c22b090991c95d9f8b25639dafa3e352cbf0476771429dc635cbdb534a834"
+  }
+ },
+ "structured": {
+  "counts": {
+   "chemistry": 118,
+   "derivations": 11,
+   "facts": 4,
+   "forms": 22,
+   "harmonics": 28,
+   "laws": 2,
+   "lexicon": 149,
+   "mathematics": 22,
+   "measure_words": 64,
+   "molecules": 51,
+   "physics": 726,
+   "units": 17
+  },
+  "expected": {
+   "chemistry": 118,
+   "derivations": 11,
+   "facts": 4,
+   "forms": 22,
+   "harmonics": 28,
+   "laws": 2,
+   "lexicon": 149,
+   "mathematics": 22,
+   "measure_words": 64,
+   "molecules": 51,
+   "physics": 726,
+   "units": 17
+  },
+  "intact": true,
+  "records_total": 1214
+ }
+}

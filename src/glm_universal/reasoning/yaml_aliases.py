@@ -5,6 +5,10 @@ declared slice.
 ``reasoning/yaml_alias_tasks.py`` and ``studies/YAML_ALIASES_STUDY.md``
 before this module).*
 
+*Last altered 17 December 2026 (Phase 319: the YAML tags census module and its
+declared tasks join the digest sources; the stored measurement is re-taken
+with this round's study manifest).*
+
 This module reads the declared two-record slice of the supplied
 ``INTAKE_snapshot.yaml`` with ``yaml.compose`` and ``yaml.BaseLoader`` so every
 scalar is kept as exact text and no float is built (D7).  Each unique scalar
@@ -44,6 +48,8 @@ _SOURCES: Tuple[str, ...] = (
     "reasoning/yaml_alias_tasks.py",
     "reasoning/yaml_grammar.py",
     "reasoning/yaml_grammar_tasks.py",
+    "reasoning/yaml_tags.py",
+    "reasoning/yaml_tag_tasks.py",
     "reasoning/yaml_nodes.py",
     "reasoning/yaml_node_tasks.py",
     "reasoning/prose_paragraphs.py",

@@ -13,6 +13,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 17 December 2026 (Phase 319): the row for `test_yaml_tags.py` counts 30 tests — marks T1-T6 of `YAML_TAGS_STUDY.md` §1, the census of all 50 supplied YAML files with 0 explicit tags, the 7 positive and 5 negative controls, the harvest totals, the live check, the refusals, the old answers, no float site, and the stored measurement.*
+
 *Last altered 17 December 2026 (Phase 318): the row for `test_yaml_nodes.py` counts 25 tests — marks N1-N6 of `YAML_NODES_STUDY.md` §1, the 40 non-scalar nodes below the root of `LEECHLEAN_STUDY.yaml` (14 mappings, 26 sequences, 18 empty), the live source check, the 8 questions, the refusals, the old answers, no float site, and the stored measurement.*
 
 *Last altered 17 December 2026 (Phase 317): the row for `test_session.py` counts 49 tests — the structured `active_task`, `decisions` and `open_questions` fields of `WORK.yaml`, the register's checks, the `task_card` in `brief --json`, the `CURRENT TASK CARD` text, the fallback for an older register, and the repository's own task card.*
@@ -481,6 +483,7 @@ if this README drifts from them.
 | `test_pirg_decide.py` | 9 | Tests for the capped rational comparison (`tool compare capped`) | 17 December 2026 |
 | `test_yaml_aliases.py` | 25 | Tests for YAML anchors and aliases over the declared slice (`YAML_ALIASES_STUDY`) | 17 December 2026 |
 | `test_yaml_nodes.py` | 25 | Tests for YAML non-scalar nodes below the root (`YAML_NODES_STUDY`) | 17 December 2026 |
+| `test_yaml_tags.py` | 30 | Tests for the YAML tags census over the supplied YAML files (`YAML_TAGS_STUDY`) | 17 December 2026 |
 | `test_word_address.py` | 8 | Tests for the certificate carried by a word's nearest list | — |
 | `test_bit_cost.py` | 12 | Tests for the wobble study's bit-cost instrument (`reasoning/bit_cost`) | 15 December 2026 |
 | `test_layer_escalation.py` | 13 | Tests for the layer-escalation instrument (`reasoning/layer_escalation`) | 15 December 2026 |

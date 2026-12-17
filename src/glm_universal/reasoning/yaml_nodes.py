@@ -5,6 +5,10 @@ records.
 ``reasoning/yaml_node_tasks.py`` and ``studies/YAML_NODES_STUDY.md``
 before this module).*
 
+*Last altered 17 December 2026 (Phase 319: the YAML tags census module and its
+ declared tasks join the digest sources; the stored measurement is re-taken
+ with this round's study manifest).*
+
 *Last altered 17 December 2026 (Phase 318 review: the unused ``_one_line``
 helper and its import are removed, and the shape check compares the node
 records in declared document order).*
@@ -43,6 +47,8 @@ DATA_PATH = (Path(__file__).resolve().parent / "_data"
              / "yaml_nodes_study.json")
 
 _SOURCES: Tuple[str, ...] = (
+    "reasoning/yaml_tags.py",
+    "reasoning/yaml_tag_tasks.py",
     "reasoning/yaml_nodes.py",
     "reasoning/yaml_node_tasks.py",
     "reasoning/yaml_aliases.py",
