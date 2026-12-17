@@ -221,7 +221,7 @@
   "L6"
  ],
  "marks_missed": [],
- "module_digest": "73d6bcd764bf2f7d5044c1fffb0e99eacc83713298d1e572f82c74360054785b",
+ "module_digest": "e2b6f1c644e2d65e27623939a2d08d2b4f7301c9c6f0e90ef9f9a463e8f50877",
  "of": 6,
  "phase": 304,
  "prior_studies": {
@@ -241,7 +241,7 @@
  "sources": {
   "prose_bullet": "0e1db34819ed485e517cc9294ebb8ca6e6687fd175bbd8992ef05915d621110c",
   "prose_canonical": "de6553d41a2445b54b6ee0cf71973a64a5f9580c44cc278e7cc402514357b051",
-  "yaml": "48f3df8257ef24b4cc9ddd8f676e799b539f2ad9cac5eb77db733f5158946226"
+  "yaml": "2dc048e508821a787ac943c65e05b679c28c9e2a2bc70b1a4026b633943bc2c6"
  },
  "structured": {
   "counts": {

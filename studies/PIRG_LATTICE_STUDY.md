@@ -6,7 +6,7 @@
 
 **Verdict.** It gives a **budgeted decision**. `decide(x, boundary, N)` answers `cert_event` or `cert_not_event` with a Farey bracket as the witness when the bracket forces the answer, and `inconclusive` when a declared denominator cap is too coarse to force it. The tree already holds the Farey witness (`rational_approx.farey_certificate`) and exact comparison, so the new part is the cap and the modular reconstruction from one residue. Its own application test passes 26 of 26 groups in place.
 
-**Deciding figure.** 26 of 26 groups; five battery cases; margins of 2^-60 decided; cap 3 returns `inconclusive` where the exact comparison still decides; the witness determinant is 1; `reconstruct_mod` recovers 1/3 from one residue mod 2^24.
+**Deciding figure.** 26 of 26 groups; five battery cases; margins of 2^-60 decided; cap 3 returns `inconclusive` where the exact comparison still decides; the witness determinant is 1; `reconstruct_mod` recovers 1/3 from one residue mod 2^24; all 8 of 8 marks G1–G4 and W1–W4 hold.
 
 **Recomputed by.** `glm_universal.reasoning.rational_approx.farey_certificate`
 
@@ -15,7 +15,7 @@ place, §5.
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being true.*
 
-**Code:** `source_material/ToDo/hiding_in_floats/pirg_lattice` (byte as supplied)
+**Code:** `source_material/done/pirg_lattice` (byte as supplied)
 **Created 11 December 2026.**
 
 ---
@@ -56,6 +56,8 @@ Four marks, written in `WHITEBOARD.md` before the battery ran.
 | **G3** | At a coarse cap it returns `inconclusive` where the exact comparison still decides. |
 | **G4** | The Farey witness is the tree's own condition, so the witness is not new; the gain is the cap and the modular reconstruction. |
 
+The study fails as a whole if any mark fails.
+
 ## 3. The measurement
 
 The item's own test, run in place:
@@ -84,7 +86,7 @@ alone.
 `reconstruct_mod` recovers `(1, 3)` from one residue mod 2^24; `terminates`
 gives `True` for `1/8` and `False` for `1/3`; `orbit(1/7)` gives period 6.
 
-All four marks hold. G4 holds as a *negative* finding: the witness is the
+G1, G2, G3 and G4 met; all four marks hold. G4 holds as a *negative* finding: the witness is the
 tree's own `farey_certificate` condition (`bc − ad = ±1`, denominators summing
 past the bound), and the tree already uses it in `tool_machine` and states it
 in Lean as `GLM.NearestFraction.farey_certificate`.
@@ -112,7 +114,7 @@ its budget, and a refusal is a result. It does not add a fourth lane.
 ## 5. Re-running it
 
 ```bash
-cd source_material/ToDo/hiding_in_floats
+cd source_material/done
 python3 -m pirg_lattice.app_test
 ```
 
@@ -167,7 +169,7 @@ holds `visible_points` and its closed form `2 sum phi(d) - 1` (named in §1 and
 tested by the item's group 5) and a `dilate` that returns its input unchanged;
 a dilation that does nothing is not taken. Neither is a reading this round.
 
-**Marks.** W1, W2, W3 and W4 met. `reasoning/residue_anchor.py` is the reader;
+**Marks.** W1, W2, W3 and W4 met. All 8 of 8 marks hold. `reasoning/residue_anchor.py` is the reader;
 `tools residue-anchor` is its front door; `tests/test_residue_anchor.py` holds
 six tests, and the tool reads 4 of 4 marks.
 
@@ -177,6 +179,11 @@ ladder -- and an honest `None` where the modulus splits. It joins the Farey
 bracket of §3 as a second witness kind: the bracket bounds the value between
 two rationals, the anchor pins it in a residue class. The audit is the part the
 tree can use on any claimed residue it is given.
+
+The supplied `pirg_lattice` item is completed through the intake ladder on
+17 December 2026 (Phase 322), absorbed into `reasoning/pirg_decide` and
+`reasoning/residue_anchor` and filed in
+`source_material/done/pirg_lattice`.
 
 ## 7. The capped comparison lane (Phase 315)
 
@@ -214,6 +221,8 @@ it at all. Neither is a reading, and the census counts both.
 | `expand/` | 4 Python files: `anchor.py` (the Hensel anchors), `depth.py` (one helper with no caller), `extent.py` (the coprime count and a `dilate` that returns its input) | taken in §6 |
 | `results/` | 4 JSON result files | no code |
 | `spec/` | 2 markdown specifications | no code |
+
+*Last altered 17 December 2026 (Phase 322: all eight marks G1–G4 and W1–W4 are met in the manifest and the study states its criterion and result; the supplied `pirg_lattice` item is completed through the intake ladder and filed in `source_material/done/pirg_lattice`).*
 
 *Last altered 17 December 2026 (Phase 315: §7 carries the capped comparison lane as `reasoning/pirg_decide.py` and `tool compare capped`; six marks C1-C6 in `EXACT_COMPARE_STUDY.md` §11 hold).*
 

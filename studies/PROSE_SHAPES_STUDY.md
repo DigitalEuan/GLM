@@ -14,6 +14,8 @@
 
 *Created 16 December 2026 (Phase 305; pre-registered before code).*
 
+*Last altered 17 December 2026 (Phase 322: the plain-term bullet source moves with the absorbed `pirg_lattice` item into `source_material/done/pirg_lattice`; the declared terms and records are unchanged).*
+
 *Last altered 16 December 2026 (Phase 310: the new `INDEFINITE_INTEGRAL_STUDY.md` manifest and the indefinite-integral form join the harvest; the live check now covers 1,583 records (1,214 structured, 45 prose and 324 YAML) and the stored measurement is re-taken).*
 
 *Last altered 16 December 2026 (Phase 309: the new `SCHOOL_PHRASES_STUDY.md` manifest joins the harvest; the live check now covers 1,583 records, the S1 baseline accepts later records, and the stored measurement is re-taken. The spoken-power round is in `SCHOOL_PHRASES_STUDY.md`).*
@@ -38,7 +40,7 @@ The declarations are in `reasoning/prose_shape_tasks.py`, written before `reason
 
 * an object definition table from `source_material/ToDo/squares_in_squares/70-RELATIONAL.md`, with header `object | definition | why it matters` and four terms: `contact`, `pin`, `bottleneck chain` and `void pocket`;
 * a term definition table from `source_material/ToDo/cent_compiler_v12/docs/TRANSFER_COMPILER_OBJECTIVE.md`, with header `Term | Meaning | Example` and eight terms: `operation contract`, `primitive chain`, `mechanism`, `domain interpretation`, `carrier / encoding`, `transfer mapping`, `artifact` and `evidence level`;
-* a plain-term colon bullet list from the declared `## Event definitions` section of `source_material/ToDo/hiding_in_floats/pirg_lattice/spec/PREREGISTRATION.md`, with three terms: `truth`, `f64 baseline verdict` and `pirg x verdict`;
+* a plain-term colon bullet list from the declared `## Event definitions` section of `source_material/done/pirg_lattice/spec/PREREGISTRATION.md`, with three terms: `truth`, `f64 baseline verdict` and `pirg x verdict`;
 * eight shape questions (`S1`–`S8`) with their required fragments and source addresses;
 * two unknown-term refusal controls (`SR1`, `SR2`) and four old controls (`O1`–`O4`);
 * six marks (`S1`–`S6`);

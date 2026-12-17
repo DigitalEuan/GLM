@@ -1,5 +1,17 @@
 # Whiteboard — the round in progress
 
+## No round in flight — supplied pirg lattice item absorbed (17 December 2026, Phase 322)
+
+**The line.** Complete the next supplied `source_material/ToDo` item that does not wait on the owner or held checks: `pirg_lattice`.
+
+**What was built.** `PIRG_LATTICE_STUDY.md` states its criterion and result, and its eight measured marks G1–G4 and W1–W4 are met in the manifest. `lean_not_owed` and `glm_use` are recorded, acceptance quotes the study with 8 of 8 marks, and the item advances `tested -> measured -> absorbed` into `source_material/done/pirg_lattice`, absorbed into `reasoning/pirg_decide` and `reasoning/residue_anchor`. The plain-term bullet source in `prose_shape_tasks.py` moves with the item, and the `EXACT_COMPARE_STUDY` folder row for `pirg_lattice/` reads `moved out`.
+
+**Seen.** All 8 of 8 marks G1–G4 and W1–W4 hold in the manifest; acceptance is recorded; `glm_use` passes on `tool compare capped 3 9/20, 2/5`; the named `pirg_lattice.app_test` passes again at absorption (26 of 26 groups); `intake check` reports 0 errors.
+
+**Not run.** No held check ran and no Lean verification is claimed.
+
+**Next.** Read `intake status` and take the next supplied item whose closed study can be accepted and absorbed without the owner or held checks; candidates include `squares_in_squares` and `hiding_in_floats`.
+
 ## No round in flight — supplied forty questions item absorbed (17 December 2026, Phase 321)
 
 **The line.** Complete the next supplied `source_material/ToDo` item that does not wait on the owner or held checks: `40_questions`.

@@ -9,7 +9,7 @@
 controls: []
 deciding_figure: 26 of 26 groups; five battery cases; margins of 2^-60 decided; cap 3 returns `inconclusive`
   where the exact comparison still decides; the witness determinant is 1; `reconstruct_mod` recovers 1/3
-  from one residue mod 2^24.
+  from one residue mod 2^24; all 8 of 8 marks G1–G4 and W1–W4 hold.
 directives:
 - D13
 evidence: []
@@ -52,6 +52,10 @@ marks:
   - W3
   - W4
   met:
+  - G1
+  - G2
+  - G3
+  - G4
   - W1
   - W2
   - W3

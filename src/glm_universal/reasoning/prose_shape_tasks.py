@@ -23,6 +23,9 @@ intact.
 *Last altered 16 December 2026 (Phase 310: one new school form raises the
 structured harvest total from 1,213 to 1,214; the Phase 305 minima and marks
 are unchanged).*
+
+*Last altered 17 December 2026 (Phase 322: the plain-term bullet source moves
+with the absorbed `pirg_lattice` item into `done/pirg_lattice`).*
 """
 
 from __future__ import annotations
@@ -71,7 +74,7 @@ TERM_TABLE_TERMS: Tuple[str, ...] = (
 
 #: Plain-term colon bullets inside one declared section, with no bold.
 BULLET_SOURCE: str = (
-    "source_material/ToDo/hiding_in_floats/pirg_lattice/spec/"
+    "source_material/done/pirg_lattice/spec/"
     "PREREGISTRATION.md"
 )
 BULLET_SECTION: str = "## Event definitions"

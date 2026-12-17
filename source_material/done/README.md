@@ -1,6 +1,7 @@
 # source_material/done — items whose intake is finished
 
 *Created 31 October 2026 (repository check; directive D22).*
+*Last altered 17 December 2026: `pirg_lattice` filed here at `done/pirg_lattice`, absorbed into `reasoning/pirg_decide` and `reasoning/residue_anchor` on its measured study (`PIRG_LATTICE_STUDY`, 8 of 8 marks G1–G4 and W1–W4) with no Lean owed (`lean_not_owed`); the snapshot is re-taken from the ledger.*
 *Last altered 17 December 2026: `40_questions` filed here, absorbed into `evaluation/school_forty` and `reasoning/school_forms` on its measured study (`SCHOOL_FORTY_STUDY`, 12 of 12 marks S1-S12) with no Lean owed (`lean_not_owed`); the snapshot is re-taken from the ledger.*
 *Last altered 17 December 2026: `school_facts` filed here, absorbed into `reasoning/science_facts` and `runtime/semantic_plan` on its measured study (`SCHOOL_FACTS_STUDY`, 4 of 4 marks I1–I4) with no Lean owed (`lean_not_owed`); the snapshot is re-taken from the ledger.*
 *Last altered 17 December 2026: `ARC_AGI` filed here, absorbed into `reasoning/arc_relation_graph` and `runtime/toolbox` on its measured study (`ARC_AGI_STUDY`, 6 of 6 marks G1–G6) with no Lean owed (`lean_not_owed`); the snapshot is re-taken from the ledger.*

@@ -12,6 +12,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 17 December 2026 (Phase 322: the supplied `pirg_lattice` item is completed and absorbed into `reasoning/pirg_decide` and `reasoning/residue_anchor`, 8 of 8 marks G1–G4 and W1–W4, filed in `source_material/done/pirg_lattice`; the supplied items paragraph notes the absorption).*
+
 *Last altered 17 December 2026 (Phase 321: the supplied `40_questions` item is completed and absorbed into `evaluation/school_forty` and `reasoning/school_forms`, 12 of 12 marks S1-S12, filed in `source_material/done/40_questions.txt`; the school forms paragraph notes the absorption).*
 
 *Last altered 17 December 2026 (Phase 320: the supplied school facts item is completed and absorbed into `reasoning/science_facts` and `runtime/semantic_plan`, 4 of 4 marks I1-I4, filed in `source_material/done/school_facts.txt`; the school facts paragraph notes the absorption).*
@@ -135,7 +137,11 @@ reader's five declared marks hold and the fifth fails as a finding: the table
 scores 22.208484395432477..., its own metadata records 22.217428576459..., and
 the project documents record 22.208484418. The two records are
 [`studies/ELF_PROGRAM_STUDY.md`](studies/ELF_PROGRAM_STUDY.md) and
-[`studies/SQUARE_TABLE_STUDY.md`](studies/SQUARE_TABLE_STUDY.md).
+[`studies/SQUARE_TABLE_STUDY.md`](studies/SQUARE_TABLE_STUDY.md). The supplied
+`pirg_lattice` package inside `hiding_in_floats` is completed and absorbed
+into `reasoning/pirg_decide` and `reasoning/residue_anchor` on 17 December
+2026 (Phase 322), 8 of 8 marks G1–G4 and W1–W4, and filed in
+`source_material/done/pirg_lattice`.
 
 **The elf method, on the answering path (11 December 2026).** The item's gain
 is its method, not its table: a small exact machine whose score is the number

@@ -63,7 +63,7 @@
     "missing": [],
     "passed": true,
     "question": "what is the truth?",
-    "text": "truth: prose definition (bullet:term-colon): with a=1, exact multiplier m = 1 - eta (eta given as exact decimal provenance). truth = diverge iff |m|>1; converge iff |m|<1; marginal iff |m|=1; harvested: prose:source_material/ToDo/hiding_in_floats/pirg_lattice/spec/PREREGISTRATION.md#l5"
+    "text": "truth: prose definition (bullet:term-colon): with a=1, exact multiplier m = 1 - eta (eta given as exact decimal provenance). truth = diverge iff |m|>1; converge iff |m|<1; marginal iff |m|=1; harvested: prose:source_material/done/pirg_lattice/spec/PREREGISTRATION.md#l5"
    },
    {
     "answered": true,
@@ -72,7 +72,7 @@
     "missing": [],
     "passed": true,
     "question": "what is the PIRG-X verdict?",
-    "text": "pirg x verdict: prose definition (bullet:term-colon): exact predicate on the provenance pair; certificate mode via Stern-Brocot bracket at height N=2^16; harvested: prose:source_material/ToDo/hiding_in_floats/pirg_lattice/spec/PREREGISTRATION.md#l8"
+    "text": "pirg x verdict: prose definition (bullet:term-colon): exact predicate on the provenance pair; certificate mode via Stern-Brocot bracket at height N=2^16; harvested: prose:source_material/done/pirg_lattice/spec/PREREGISTRATION.md#l8"
    }
   ],
   "old": [
@@ -201,7 +201,7 @@
   "S6"
  ],
  "marks_missed": [],
- "module_digest": "e53bc84689f28e884174ac3aac5ac79c3cd05880fc41afd4ee1abf5e1a570f90",
+ "module_digest": "4b40b04e09d9fcfcaf8a311cb77296208080cdbfc45f0cfe8cb51338757e62b0",
  "of": 6,
  "phase": 305,
  "prior_studies": {

@@ -110,7 +110,7 @@
     "missing": [],
     "passed": true,
     "question": "what is the PIRG-X verdict?",
-    "text": "pirg x verdict: prose definition (bullet:term-colon): exact predicate on the provenance pair; certificate mode via Stern-Brocot bracket at height N=2^16; harvested: prose:source_material/ToDo/hiding_in_floats/pirg_lattice/spec/PREREGISTRATION.md#l8"
+    "text": "pirg x verdict: prose definition (bullet:term-colon): exact predicate on the provenance pair; certificate mode via Stern-Brocot bracket at height N=2^16; harvested: prose:source_material/done/pirg_lattice/spec/PREREGISTRATION.md#l8"
    }
   ],
   "refusal": [
@@ -201,7 +201,7 @@
   "C6"
  ],
  "marks_missed": [],
- "module_digest": "27fbf71d70c22adab862dd52a1369550ad96968638c879aa672fe33bed862652",
+ "module_digest": "3702d3ac687dc7ba2e0c8bed1a22b03ce23303b6c98fa202556ef6ccd357d2fc",
  "of": 6,
  "phase": 306,
  "prior_studies": {

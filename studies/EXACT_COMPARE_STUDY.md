@@ -417,9 +417,11 @@ it at all. Neither is a reading, and the census counts both.
 | `atlas_of_exact-arithmetic_discoveries/` | 27 files: 11 text, 9 Python, 6 Lean | named; case studies 1–10 taken in §10, 11–14 and Lean outputs named |
 | `elf/` | 137 files: 74 Word, 35 Python, 17 spreadsheets, 8 CSV | named |
 | `model_sketch/` | 10 files: 5 Python, 3 text, one Lean, one markdown | taken in §8 |
-| `pirg_lattice/` | 19 files: 11 Python, 4 JSON | named |
+| `pirg_lattice/` | 19 files: 11 Python, 4 JSON | moved out (absorbed as the `pirg_lattice` item, filed in `done/pirg_lattice`) |
 | `sqloop/` | 117 files: 64 JSON, 36 Python, 5 C++ | named |
 | `square_packing/` | 4 files: 2 markdown, one Word, one HTML | no code |
+
+*Last altered 17 December 2026 (Phase 322: the `pirg_lattice` folder row is `moved out`, because the item is absorbed and filed in `done/pirg_lattice`).*
 
 *Last altered 17 December 2026 (Phase 315: §11 carries the capped comparison from `pirg_lattice` in `reasoning/pirg_decide.py` and `tool compare capped`; marks C1-C6 all hold, 9 tests pass, and the item's §6 open line is closed).*
 
