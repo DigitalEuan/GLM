@@ -3,6 +3,10 @@ out (Phase 163).
 
 *Created 19 October 2026.* Last altered 19 October 2026 (Phase 166: ``pi`` summed by the machine; the kissing number's REM line cites ``GLM.LeechKissing``).
 
+*Last altered 18 December 2026 (Phase 359: the machine counts the fifth Leech
+shell too -- ``entry shell_counts 48`` -- from the same census, by the same
+dodecad and octad counters the third shell reads).*
+
 *Last altered 18 December 2026 (Phase 358: the machine counts the fourth Leech
 shell too -- ``entry shell_counts 40`` -- from the same census, whose
 weight-16 counter it reads and whose lines are written only for this shell).*
@@ -97,9 +101,12 @@ that what the GLM answers is what its own machine computed
   every weight the code has (§7.4.4).  Since Phase 358 the machine counts
   the **fourth** shell too (``entry shell_counts 40``, the tool's norm 40:
   4,629,381,120 vectors), which also reads the weight-16 counter the census
-  writes only when a rule reads it (§7.4.5).  The shells beyond the fourth
-  are counted by :mod:`glm_universal.reasoning.leech_shells` for the tool's
-  own answer, but not by this machine: in a chain they stay carried.
+  writes only when a rule reads it (§7.4.5).  Since Phase 359 the machine
+  counts the **fifth** shell too (``entry shell_counts 48``, the tool's norm
+  48: 34,417,656,000 vectors), by the same counters the third shell reads
+  (§7.4.6).  The machine now counts every positive shell `tool llvq`
+  catalogues; the origin shell (``entry shell_counts 0``) has no rule, so in
+  a chain it stays carried.
 * **The rest.**  A conversion is the amount (read from the question) times the
   declared factors; an axiom's ``^`` is the power it means; ``choose`` copies
   the branch the machine's own verdict selects, and stops when the verdict
@@ -293,7 +300,8 @@ def handles(step) -> bool:
                 tuple(r[2:5]) in (("entry", "shell_counts", "16"),
                                   ("entry", "shell_counts", "24"),
                                   ("entry", "shell_counts", "32"),
-                                  ("entry", "shell_counts", "40")) or \
+                                  ("entry", "shell_counts", "40"),
+                                  ("entry", "shell_counts", "48")) or \
                 (len(r) > 5 and tuple(r[3:6]) == ("value", "kissing_number"))
         expr = args[1] if kind == "convergent" else args[0]
         return enclosure_kind(str(expr)) is not None
@@ -636,8 +644,9 @@ def golay_census_lines(twelve: bool = False,
     gone.  Both are cost, not result: the census is unchanged, and the same
     program is 7 lines shorter per step and measured cheaper (Phase 229).
 
-    ``twelve`` adds the dodecad counter (YN12), which the second, third and
-    fourth shells' rules read and the kissing number's does not (Phase 230);
+    ``twelve`` adds the dodecad counter (YN12), which the second, third,
+    fourth and fifth shells' rules read and the kissing number's does not
+    (Phase 230);
     ``sixteen`` adds the weight-16 counter (YN16), which the fourth shell's
     rule reads (Phase 358).  The two lines of each counter are written only
     into a program that reads the count, so the census the kissing number
@@ -793,6 +802,20 @@ def _figure(b, kind: str, args, sel: Sequence[str], k: int) -> str:
             raise Unsaid("best selector")
         return t
     if kind == "llvq":
+        if tuple(sel) == ("entry", "shell_counts", "48"):
+            _shell_lines(
+                b, t,
+                "the fifth shell (sum of squares 96): the Golay code counted "
+                "from its generator rows, then the lattice's next shell by "
+                "parity -- odd parity 4200352 on every codeword; even parity "
+                "8662720 on the zero word, 4226560 on an octad, 4194304 on a "
+                "dodecad, 4194304 on a weight-16 word and 8388608 on the "
+                "all-ones word, so 8420864 per octad and weight-16 "
+                "complement pair; the rule is worked out from the definition "
+                "(studies/TOOL_MACHINE_STUDY.md 7.4)",
+                "4200352*YNALL+8662720+8420864*YN8+4194304*YN12+8388608",
+                twelve=True)
+            return t
         if tuple(sel) == ("entry", "shell_counts", "40"):
             _shell_lines(
                 b, t,

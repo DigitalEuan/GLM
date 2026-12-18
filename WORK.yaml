@@ -687,6 +687,12 @@
 # confirmed reading's 55.65% at 9.90% -- the stored measurements are untouched, and the census and
 # full retake stay locked).
 
+# Also 18 December 2026 (Phase 359: GLM-BAT counts the fifth Leech shell on the
+# `machine-reading` line in `TOOL_MACHINE_STUDY.md` §7.4.6, with marks T1-T5, C1
+# and C2 declared before the run; `entry shell_counts 48` -> 34,417,656,000 at
+# 131,038 steps in a plan, the same counters as the third shell, the origin
+# shell (norm 0) stays carried, and no stored reading was retaken).
+
 # Also 18 December 2026 (Phase 358: GLM-BAT counts the fourth Leech shell on the
 # `machine-reading` line in `TOOL_MACHINE_STUDY.md` §7.4.5, with marks T1-T5, C1
 # and C2 declared before the run; `entry shell_counts 40` -> 4,629,381,120 at
@@ -701,15 +707,15 @@
 # reading was retaken).
 
 schema: glm-work/v1
-last_altered: 18 December 2026  # Phase 358: GLM-BAT counts the fourth Leech shell
+last_altered: 18 December 2026  # Phase 359: GLM-BAT counts the fifth Leech shell
 
 # The active task card: tools brief prints this first.  The row names one
 # entry below; the focus, next action, files and checks stay structured.
 active_task:
   row: machine-reading
-  phase: 358
-  focus: "Count the fourth Leech shell by GLM-BAT on the `machine-reading` line: declare the rule worked out from the definition and marks T1-T5, C1 and C2 before the run, answer `entry shell_counts 40` -> 4,629,381,120 from the same Golay census, its weight-16 counter written only for a rule that reads it, and record the figures in `TOOL_MACHINE_STUDY.md` §7.4.5."
-  next_action: "`source-tiers` stays at blocked-owner (STATUS.md §2.1 item 6): ship the confirmed reading with a label on every supplied-tier answer and retake the stored measurements when the owner releases them; the census and full retake stay locked. `machine-reading` stays ready: the shells beyond the fourth are still counted by the tool and not by the machine, the typed planner's other plan kinds are not yet said as GLM-BAT, and the stored step-count readings wait on the owner's release."
+  phase: 359
+  focus: "Count the fifth Leech shell by GLM-BAT on the `machine-reading` line: declare the rule worked out from the definition and marks T1-T5, C1 and C2 before the run, answer `entry shell_counts 48` -> 34,417,656,000 from the same Golay census, with the counters the third shell reads, and record the figures in `TOOL_MACHINE_STUDY.md` §7.4.6."
+  next_action: "`source-tiers` stays at blocked-owner (STATUS.md §2.1 item 6): ship the confirmed reading with a label on every supplied-tier answer and retake the stored measurements when the owner releases them; the census and full retake stay locked. `machine-reading` stays ready: the machine counts every positive shell the tool catalogues and the origin shell stays carried, the typed planner's other plan kinds are not yet said as GLM-BAT, and the stored step-count readings wait on the owner's release."
   files:
     - WORK.yaml
     - STATUS.md
@@ -873,7 +879,7 @@ items:
     stage: ready
     studies: [MACHINE_READING_STUDY, TOOL_MACHINE_STUDY, FOLD_MACHINE_STUDY, LEECH_SHELLS_STUDY, LEECH_KISSING_STUDY, LEECH_SHELL_COUNT_STUDY, PI_MACHINE_STUDY, CONVERSATION_LICENSING_STUDY, NL_COMPOSITION_STUDY, PROSE_DEFINITIONS_STUDY, LANGUAGE_SOURCES_STUDY, PROSE_SHAPES_STUDY, PROSE_CODEBLOCKS_STUDY, PROSE_PARAGRAPHS_STUDY, YAML_GRAMMAR_STUDY, SCHOOL_PHRASES_STUDY, INDEFINITE_INTEGRAL_STUDY, YAML_NODES_STUDY, YAML_TAGS_STUDY]
     read: "MACHINE_READING_STUDY.md §3-§4; TOOL_MACHINE_STUDY.md §7.4; FOLD_MACHINE_STUDY.md §7.4; LEECH_SHELLS_STUDY.md §7.3; LEECH_SHELL_COUNT_STUDY.md §7.3; YAML_NODES_STUDY.md §1-§4; YAML_TAGS_STUDY.md §1-§4"
-    next: "Phase 358 counted the fourth Leech shell by GLM-BAT (18 December 2026): `entry shell_counts 40` now answers 4,629,381,120 from the code's own generator rows, by a rule worked out from the lattice's definition (odd parity 565,248 on every codeword; even parity 0 on the zero word, 606,208 on an octad, 565,248 on a dodecad, 524,288 on a weight-16 word, 0 on the all-ones word), read back at every weight the code has; 135,135 steps in a plan and one walk of the census, whose weight-16 counter is written only when a rule reads it. The shells beyond the fourth stay with the tool; the typed planner's other plan kinds are not yet said as GLM-BAT; the stored step-count readings are not retaken."
+    next: "Phase 359 counted the fifth Leech shell by GLM-BAT (18 December 2026): `entry shell_counts 48` now answers 34,417,656,000 from the code's own generator rows, by a rule worked out from the lattice's definition (odd parity 4,200,352 on every codeword; even parity 8,662,720 on the zero word, 4,226,560 on an octad, 4,194,304 on a dodecad, 4,194,304 on a weight-16 word, 8,388,608 on the all-ones word; 8,420,864 per octad and weight-16 complement pair), read back at every weight the code has; 131,038 steps in a plan and one walk of the census, the same cost as the third shell. The machine counts every positive shell the tool catalogues; the origin shell (norm 0) stays carried; the typed planner's other plan kinds are not yet said as GLM-BAT; the stored step-count readings are not retaken."
 
   - id: corpus-fine
     marker: "3"

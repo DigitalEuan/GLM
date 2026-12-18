@@ -954,8 +954,12 @@ that need deeper investigation and fixing/testing.
    fourth shell too: `entry shell_counts 40` → 4,629,381,120, by a rule read
    back at every weight the code has, at 135,135 machine steps in a plan (one
    walk of the census; measured 18 December 2026; `TOOL_MACHINE_STUDY.md`
-   §7.4.5). The shells beyond the fourth are
-   still counted by the tool and not by the machine. Since Phase 165 the minimal shell is proved
+   §7.4.5). Since Phase 359 GLM-BAT counts the fifth shell too: `entry
+   shell_counts 48` → 34,417,656,000, by a rule read back at every weight the
+   code has, at 131,038 machine steps in a plan (one walk of the census, the
+   same counters as the third shell; measured 18 December 2026;
+   `TOOL_MACHINE_STUDY.md` §7.4.6). The machine counts every positive shell
+   the tool catalogues; the origin shell (norm 0) stays carried. Since Phase 165 the minimal shell is proved
    both ways and its 196,560 is a theorem (`LEECH_KISSING_STUDY.md`); since
    Phase 180 the procedure is proved correct for every shell and the first
    eight shells are theorems (`LEECH_SHELL_COUNT_STUDY.md`), though the

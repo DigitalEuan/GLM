@@ -1,6 +1,38 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — GLM-BAT counts the fifth Leech shell (18 December 2026, Phase 359)
+
+**The line.** After reviewing and pushing Phase 358 (`7ae08b1c`), continue the named open gap of
+`machine-reading` (STATUS.md §2.1 item 2): the shells beyond the fourth are counted by the tool and
+not by the machine.
+
+**Declared before code.** `studies/TOOL_MACHINE_STUDY.md` §7.4.6 fixes the rule worked out from the
+definition (odd parity 4,200,352 on every codeword; even parity 8,662,720 on the zero word,
+4,226,560 on an octad, 4,194,304 on a dodecad, 4,194,304 on a weight-16 word, 8,388,608 on the
+all-ones word; 8,420,864 per octad and weight-16 complement pair) and marks T1–T5, C1 and C2 before
+the machine's program is run.
+
+**What was built.** `reasoning/tool_machine.py` answers `entry shell_counts 48` → 34,417,656,000 from
+the Golay census by one line and three census checks, with the same counters as the third shell;
+`tests/test_tool_machine.py` adds 4 tests (fifth shell from the census, rule read back at every
+weight, plan admits and refuses a claim one below, five shells walk once) and moves the uncounted
+control to the origin shell (norm 0, tool key 0); `TOOL_MACHINE_STUDY.md` §7.4 and §7.4.6,
+`STATUS.md` item 2, `WORK.yaml` and this board are updated.
+
+**Seen.** Marks T1–T5, C1 and C2 met; plan 131,038 steps, output `34417656000/1`, exit 0; one-walk
+program 131,009 steps; census checks 4,096 / 759 / 2,576 hold; rule equals
+`leech_shells.pattern_count` at all 5 weights for both parities and sums to `shell_count(6)` =
+34,417,656,000; a claim one below refused; the origin shell (key 0) stays carried; five shells in
+one program walk the code once at 135,273 steps; `test_tool_machine.py` 26 passed, 1 skipped.
+
+**Not run.** No held check ran; no stored measurement was written or retaken; no Lean file was
+written and no Lean verification is claimed; the origin shell stays carried, and the tool
+catalogues no positive shell beyond the fifth.
+
+**Next.** The `machine-reading` row stays ready: the typed planner's other plan kinds said as
+GLM-BAT and the `llvq` citation wait; the stored step-count readings wait on the owner's release.
+
 ## No round in flight — GLM-BAT counts the fourth Leech shell (18 December 2026, Phase 358)
 
 **The line.** After reviewing and pushing Phase 357 (amend `a9dca1af`), continue the named open gap of
