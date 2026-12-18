@@ -1,0 +1,89 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 18 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: 4 of 4 marks F1-F4 met; fold map 5 paths at folds 0, 1, 2, 3 and 4; stable-add base 4
+  documents with 1 held and 3 training, after adding 1 document still 1 held (`notes/larch.md`) and 4
+  training; 0 float sites; 4 tests pass in `test_heldout_folds.py`.
+directives:
+- D21
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - integrity.py
+  - knowledge/confidence_curve.py
+  - knowledge/heldout_folds.py
+  - knowledge/heldout_folds_tasks.py
+  - knowledge/source_tiers.py
+  - knowledge/study.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: HELDOUT_FOLDS_STUDY.md
+  test:
+  - test_confidence_curve.py
+  - test_corpus_knowledge.py
+  - test_heldout_folds.py
+  - test_source_tiers.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: HELDOUT_FOLDS_STUDY
+junctions: []
+last_altered: 18 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - F1
+  - F2
+  - F3
+  - F4
+  met:
+  - F1
+  - F2
+  - F3
+  - F4
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: Can the held-out folds be dealt from each document's path digest in `knowledge/study.py`, so
+  that adding a document leaves every existing document's fold and train/held side unchanged, while the
+  old callers keep their shape and the stored measurements stay untouched?
+recomputed_by: '`glm_universal.knowledge.heldout_folds.folds_report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-the-rule-and-the-controls
+  heading: 1. The rule and the controls
+- anchor: 2-the-marks
+  heading: 2. The marks
+- anchor: 3-files-and-checks
+  heading: 3. Files and checks
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: The held-out folds dealt by path digest
+verdict: 'Yes. `knowledge.study.fold_of` assigns a document to `sha256(path) mod 5`; `heldout_split` holds
+  fold 4 out and sorts both lists. `confidence_curve` reads the same fold function, and the stored `corpus-knowledge`
+  and `source-tiers` measurements are neither retaken nor changed. Two small exact controls pin the rule:
+  the fold map reads five paths at folds 0 to 4 as declared, and adding `aaa/new.md` (fold 1) leaves `notes/larch.md`
+  held and every existing side unchanged, where the old index rule would hold `notes/pine.md`.'
+wobble_deps: []

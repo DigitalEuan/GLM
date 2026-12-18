@@ -1,6 +1,20 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — digest-based held-out folds (18 December 2026, Phase 351)
+
+**The line.** Take the prepared `source-tiers` task: declare small exact controls for digest-based held-out folds before code, give the folds a stable deal in `knowledge/study.py`, run the focused checks, and do not retake stored measurements or the locked census.
+
+**Declared before code.** `knowledge/heldout_folds_tasks.py` fixes marks F1-F4 and two small exact controls (`FOLD_MAP`: five paths at folds 0-4; `STABLE_ADD`: adding `aaa/new.md` leaves `notes/larch.md` held where the old index rule would hold `notes/pine.md`). `HELDOUT_FOLDS_STUDY.md` holds the declaration and the readings.
+
+**What was built.** `knowledge/study.py` now has `fold_of(path)` (`sha256(path) mod 5`) and `heldout_split` holds fold 4 out; `confidence_curve` shares the one definition. `knowledge/heldout_folds.py` reports F1-F4; `test_heldout_folds.py` adds 4 tests, `test_corpus_knowledge.py` reads the digest rule, and `tests/README.md` has the new row.
+
+**Seen.** Focused pytest passes 70 tests (`test_heldout_folds.py`, `test_corpus_knowledge.py`, `test_source_tiers.py`, `test_confidence_curve.py`); `study_manifest --check`, `brief --check`, `tools dates` and `git diff --check` checked before commit.
+
+**Not run.** No held check ran; the stored `corpus-knowledge` and `source-tiers` measurements were not retaken or changed; the census and full retake stay locked; no Lean verification is claimed.
+
+**Next.** The rest of `source-tiers`: ship the confirmed reading with a label on every supplied-tier answer after the owner releases the stored measurements.
+
 ## No round in flight — Phase 349 census code reviewed and pushed; next task prepared (18 December 2026, Phase 350)
 
 **The line.** Review the local Phase 349 commit with fresh eyes: check the census rule change, the C1-C4 marks, the two small exact controls and the tests; fix any gap, simplify unnecessary parts, run the focused checks and push it. Then prepare the next development task.

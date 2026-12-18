@@ -10,8 +10,9 @@ and how the supplied tier should count.
   ``source_material/``).  The **slices**: ``whole``, ``written`` (every tier
   but ``supplied``) and ``supplied``; the counted model is additive, so the
   slices are three readings of one model (``train_filter_add``).
-* **Prediction by slice** on the held-out rule of Phase 154 (every fifth
-  document of the sorted corpus), on the written and the supplied test (the
+* **Prediction by slice** on the held-out rule of Phase 154, now dealt by
+  path digest (documents in fold 4 of `knowledge/study.py`), on the written
+  and the supplied test (the
   novel held-out sentences of each slice): the backed-off accuracy and the
   K3' majority guard; each tier left out of the training documents in turn
   (written test), against a **size-matched pseudo-tier** -- a blind draw of as
@@ -54,6 +55,10 @@ are not recorded.*
 
 *Last altered 31 October 2026 (repository check): the Lean file's path is
 stored relative to the repository root, not as an absolute path.*
+
+*Last altered 18 December 2026 (Phase 351: the held-out split it reads is
+now dealt by path digest; the measurement itself is unchanged and not
+retaken).*
 """
 from __future__ import annotations
 

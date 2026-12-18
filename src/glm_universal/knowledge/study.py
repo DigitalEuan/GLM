@@ -5,9 +5,10 @@ measured against the marks declared before the measurement (§3: K1-K9) and
 the two amended marks (§3a: K3', K8'):
 
 * **K1-K4** -- next-token prediction on the *novel* sentences of the held-out
-  fifth of the documents (document ``i`` of the sorted corpus is held out
-  when ``i mod 5 = 4``; a held-out sentence is novel when its token sequence
-  occurs nowhere in the training documents): the counted model (two-token
+  fold of the documents (a document's fold is the SHA-256 of its path modulo
+  5, :func:`fold_of`; fold 4 is held out, so adding a document does not
+  re-deal another document's fold; a held-out sentence is novel when its
+  token sequence occurs nowhere in the training documents): the counted model (two-token
   context, backing off to one, then to the most frequent token) against the
   most frequent token (K1) and against the **order control** -- the same
   training documents with every sentence's tokens sorted (K2); the declared
@@ -41,6 +42,10 @@ MASTER_PLAN.md Phase 154, the report shape read by tools.py
 (``NUMBER_WORDS``, ``plural_pairs``).  ``NUMBER_WORDS`` is the study's twelve
 number words *one* ... *twelve* (K6, W2: 12 words, 120 neighbours); the
 placeholder had listed 32.*
+
+*Last altered 18 December 2026 (Phase 351: the held-out folds are dealt by
+path digest in :func:`fold_of` and :func:`heldout_split`, so adding a
+document leaves every existing fold and side unchanged).*
 """
 from __future__ import annotations
 
@@ -56,7 +61,7 @@ from . import model as mdl
 from . import reader as rd
 
 __all__ = [
-    "NUMBER_WORDS", "plural_pairs", "heldout_split", "novel_sentences",
+    "NUMBER_WORDS", "plural_pairs", "fold_of", "heldout_split", "novel_sentences",
     "prediction_stats", "frequency_terms", "bold_terms", "backwards",
     "define_rate", "number_word_share", "plural_rates", "additivity",
     "DATA_PATH", "_SOURCES", "compute", "measure", "write_measurements",
@@ -83,7 +88,8 @@ NUMBER_WORDS: Tuple[str, ...] = (
     "ten", "eleven", "twelve",
 )
 
-#: Held-out rule: document ``i`` of the sorted corpus when ``i % FOLDS == HELD``.
+#: Held-out rule: a document's fold is ``sha256(path) mod FOLDS``; fold ``HELD``
+#: is held out.  A path digest does not move when another document is added.
 FOLDS = 5
 HELD = 4
 
@@ -98,13 +104,18 @@ MIN_TERM_LETTERS = 4
 #  The split and the positions
 # ---------------------------------------------------------------------------
 
+def fold_of(path: str) -> int:
+    """The document's fold: ``int(sha256(path), 16) mod FOLDS``."""
+    return int(integrity.sha256_hex(path.encode("utf-8")), 16) % FOLDS
+
+
 def heldout_split(documents: Sequence[rd.Document]
                   ) -> Tuple[List[rd.Document], List[rd.Document]]:
-    """``(training, held_out)``: the document at index ``i`` of the sorted list
-    is held out when ``i mod 5 = 4``."""
+    """``(training, held_out)``: documents are sorted by path; those whose
+    ``fold_of(d.path) == HELD`` are held out and the rest train."""
     ordered = sorted(documents, key=lambda d: d.path)
-    train = [d for i, d in enumerate(ordered) if i % FOLDS != HELD]
-    held = [d for i, d in enumerate(ordered) if i % FOLDS == HELD]
+    train = [d for d in ordered if fold_of(d.path) != HELD]
+    held = [d for d in ordered if fold_of(d.path) == HELD]
     return train, held
 
 

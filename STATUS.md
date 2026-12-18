@@ -11,6 +11,8 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
+*Last altered 18 December 2026 (Phase 351, `WORK.yaml` row `source-tiers`: the held-out folds now follow path digest in `knowledge/study.py` (`fold_of`: SHA-256 of the path modulo 5; fold 4 held out), so adding a document leaves every existing fold and train/held side unchanged. `confidence_curve` shares the one definition; `HELDOUT_FOLDS_STUDY.md` records 4 of 4 marks F1-F4 met with two small exact controls and 4 focused tests. The stored `corpus-knowledge` and `source-tiers` measurements were not retaken or changed, the census and full retake stay locked, and no held check or Lean verification is claimed).*
+
 *Last altered 18 December 2026 (Phase 350 review, `WORK.yaml` row `domain-wheels`: the Phase 349 commit is reviewed and pushed. The stored census file's bytes are checked unchanged beside its state, C1 and C2 read the declared expectations directly, the stale `domains_reread` note is fixed, and a fourth test covers the report's `positive` and legacy `post_hoc` fields; 4 of 4 marks C1-C4 and 4 focused tests pass. Next task prepared on `source-tiers`: a digest-based held-out fold deal with a small exact stability control, the stored measurements left to the owner's release. No held check or Lean verification is claimed).*
 
 *Last altered 18 December 2026 (Phase 349, `WORK.yaml` row `domain-wheels`: the union census now uses its declared post-hoc reading as its rule in `DOMAIN_CENSUS_STUDY.md`: a one-wheel union answer counts as in-wheel, labels match up to any non-zero multiple on the main counts, and the positive-multiple comparison is kept beside it in `positive`; marks C1-C4 are met with two small exact controls and 3 tests, the old frame and report hold, and the stored census was not retaken. No held check or Lean verification is claimed).*
@@ -1044,16 +1046,13 @@ that need deeper investigation and fixing/testing.
    four bold terms are answered from supplied sentences only because the
    written rival is a stored measurement quoting an earlier answer; whether a
    stored measurement should be a definition source at all is the same kind
-   of change. The held-out rule (every fifth document of the sorted corpus)
-   re-deals every later fold when one document is added early in the sort, so
-   held-out figures are not comparable across rounds; folds by the digest of
-   the path would fix that and re-take `corpus-knowledge` and the studies
-   that read the split. `similar`, the word address, context sets and the
-   respeller's vocabulary are not yet read by tier, and a down-weighting that
-   keeps precision needs a guard read in the units of its decision. The next
-   development task is prepared: give the held-out folds a digest-based deal
-   with small exact controls, leaving the stored measurements for the owner's
-   release.
+   of change. The held-out rule now deals folds by path digest
+   (`HELDOUT_FOLDS_STUDY.md`; Phase 351), so adding a document leaves every
+   existing fold and side unchanged; `corpus-knowledge`, `source-tiers` and
+   the studies that read the split need a re-take when the owner releases it.
+   `similar`, the word address, context sets and the respeller's vocabulary
+   are not yet read by tier, and a down-weighting that keeps precision needs
+   a guard read in the units of its decision.
    [`SOURCE_TIERS_STUDY.md`](studies/SOURCE_TIERS_STUDY.md) §7.5.
 
 7. **The evidence model, in use, the rest** (left by Phases 169, 171 and

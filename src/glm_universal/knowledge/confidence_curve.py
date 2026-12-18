@@ -5,7 +5,8 @@ predictor declared before they are measured, and definitions that describe
 their own quality.
 
 * **The folds** (§1, :func:`fold_of`): a document's fold is the SHA-256 of its
-  path modulo 5 (taken through ``glm_universal.integrity``).  Fold 4 is held
+  path modulo 5, shared from :func:`glm_universal.knowledge.study.fold_of`.
+  Fold 4 is held
   out, fold 3 calibrates; folds 0-2 train the calibration model, folds 0-3
   the held-out model.  Positions are every token, and the end marker, of the
   novel sentences of the test fold.
@@ -40,6 +41,9 @@ report's shape only); rebuilt from studies/CONFIDENCE_CURVE_STUDY.md §§1-4
 and 7, MASTER_PLAN.md Phase 168, the report shape read by tools.py
 ``_confidence_curve`` and the Phase 154/155 machinery (knowledge/study.py,
 knowledge/answer.py, knowledge/glossary.py).*
+
+*Last altered 18 December 2026 (Phase 351: the fold rule and its constants
+read the one definition in knowledge/study.py; no measurement changes).*
 """
 from __future__ import annotations
 
@@ -52,6 +56,7 @@ from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 from .. import integrity
 from . import model as mdl
 from . import reader as rd
+from . import study as cks
 
 __all__ = [
     "DATA_PATH", "BASELINE_PATH", "_SOURCES", "compute", "measure", "write_measurements",
@@ -81,8 +86,8 @@ SHARES: Tuple[Fraction, ...] = (
     Fraction(9, 10))
 GUARDS: Tuple[Tuple[int, Fraction], ...] = tuple((c, s) for c in COUNTS for s in SHARES)
 
-FOLDS = 5
-HELD_FOLD = 4
+FOLDS = cks.FOLDS
+HELD_FOLD = cks.HELD
 CALIBRATION_FOLD = 3
 
 #: The modes the answering path reads (§8).  ``plain`` is the reading as it
@@ -116,9 +121,8 @@ _SOURCES: Tuple[str, ...] = (
 _cache: Optional[Dict[str, object]] = None
 
 
-def fold_of(path: str) -> int:
-    """``sha256(path) mod 5``."""
-    return int(integrity.sha256_hex(path.encode("utf-8")), 16) % FOLDS
+#: One definition of the fold rule, in ``knowledge/study.py``.
+fold_of = cks.fold_of
 
 
 def _ratio(a: int, b: int) -> Fraction:

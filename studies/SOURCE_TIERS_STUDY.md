@@ -16,6 +16,8 @@
 
 *Created 31 October 2026. Reconstructed 31 October 2026 from the round records; the original was lost in the October 2026 reorganisation.* The original was written on 18 October 2026 (the date of the Phase 162 record); its pre-registration (§§0–6) was written before the measurement, and one amendment (T5′, §3.1) was declared after the first measurement and before the second. *Last altered 31 October 2026 (repository check): §7.6 rewritten — the module reconstructed, its test back and the measurement re-taken; later the same day re-taken again after a change to the reader's skip list (the stored Lean path made repository-relative), every mark as before.*
 
+*Last altered 18 December 2026 (Phase 351: §7.5's digest-based held-out rule is built in `knowledge/study.py` and recorded in `HELDOUT_FOLDS_STUDY.md`; the stored measurements are not retaken).*
+
 > **How this reconstruction was made.** From the Phase 162 record of
 > [`MASTER_PLAN.md`](../MASTER_PLAN.md), the "corpus source tiers" row of
 > [`SYSTEM.md`](../SYSTEM.md), §20.36 and the study table of
@@ -207,7 +209,10 @@ it, and those were re-taken. The evaluation then ran 222 of 222.
 * `define`'s rank for stored data files (whether a stored measurement should be
   a definition source at all).
 * A held-out rule that does not re-deal when the corpus grows (folds by the
-  digest of the path).
+  digest of the path). **Done in Phase 351:** `knowledge/study.py` deals the
+  folds by `sha256(path) mod 5`, `confidence_curve` shares the rule, and
+  `HELDOUT_FOLDS_STUDY.md` records 4 of 4 marks F1-F4 met; the stored
+  measurements wait on the owner's release.
 * The other corpus readers by tier: `similar`, the word address, context sets
   and the respeller's vocabulary.
 * A guard read in the units of its decision, so that a down-weighting can keep

@@ -22,6 +22,9 @@ reconstructed modules.*
 
 *Last altered 12 December 2026 (Phase 216: the address answer costs one walk,
 and the tie it names is recounted in column 3 -- `studies/RGB_STUDY.md` §16).*
+
+*Last altered 18 December 2026 (Phase 351: `test_heldout_split` reads the
+path-digest fold rule in `knowledge/study.py`).*
 """
 from __future__ import annotations
 
@@ -498,8 +501,11 @@ class TestStudy(unittest.TestCase):
 
     def test_heldout_split(self):
         train, held = cks.heldout_split(DOCS)
-        ordered = sorted(d.path for d in DOCS)
-        self.assertEqual([d.path for d in held], ordered[4::5])
+        ordered = sorted(DOCS, key=lambda d: d.path)
+        self.assertEqual([d.path for d in held],
+                         [d.path for d in ordered if cks.fold_of(d.path) == cks.HELD])
+        self.assertEqual([d.path for d in train],
+                         [d.path for d in ordered if cks.fold_of(d.path) != cks.HELD])
         self.assertEqual(len(train) + len(held), len(DOCS))
 
     def test_distinct_and_novel(self):
