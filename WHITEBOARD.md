@@ -1,6 +1,20 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — task plan checked; next task prepared (18 December 2026, Phase 352)
+
+**The line.** Check the source-tiers task plan after Phase 351 and prepare the next unblocked development task, because the stored-measurement retake still waits on the owner's release.
+
+**What was checked.** `WORK.yaml` (row `source-tiers`, STATUS.md §2.1 item 6), `studies/SOURCE_TIERS_STUDY.md` §7.4-§7.5 and `knowledge/answer.py` (`SOURCES`, `source_of`, `define`) show that the next unblocked item is `define`'s rank for stored data files: `source_of` puts a JSON/CSV data file at rank 5, below `archive or supplied` at rank 4, and four bold terms are answered from supplied sentences only because the written rival is a stored measurement quoting an earlier answer. The ship-the-confirmed-reading step still waits on the owner's release of the stored measurements.
+
+**Next task prepared — `define`'s rule for stored data files.** Goal: decide whether a stored measurement (JSON or CSV) should be a definition source at all, declare the rule and small exact controls in `knowledge/answer.py` and a study before code, keep old answers that do not rest on a data file, and leave the stored measurements for the owner's release. First step: read `knowledge/answer.py` (`SOURCES`, `source_of`, `define`), `knowledge/glossary.py` (`grade_definitions`), `knowledge/source_tiers.py` (`define` block), `studies/SOURCE_TIERS_STUDY.md` §7.4-§7.5 and `tests/test_corpus_knowledge.py`, then declare the marks and controls. The stored `corpus-knowledge`, `source-tiers`, `confidence_curve` and `definition_grade` measurements stay untouched; the census and full retake stay locked.
+
+**Seen.** `brief --check`, `study_manifest --check`, `tools dates` and `git diff --check` checked before commit.
+
+**Not run.** No held check ran; no stored measurement was retaken or written; the census and full retake stay locked; no Lean verification is claimed.
+
+**Next.** Take the prepared `define` data-file rule task; the ship-the-confirmed-reading step waits on the owner's release.
+
 ## No round in flight — digest-based held-out folds (18 December 2026, Phase 351)
 
 **The line.** Take the prepared `source-tiers` task: declare small exact controls for digest-based held-out folds before code, give the folds a stable deal in `knowledge/study.py`, run the focused checks, and do not retake stored measurements or the locked census.

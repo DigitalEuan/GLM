@@ -11,6 +11,8 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
+*Last altered 18 December 2026 (Phase 352, `WORK.yaml` row `source-tiers`: the task plan is checked after Phase 351 and the next unblocked development task is prepared — decide whether a stored measurement is a definition source in `define`, with small exact controls declared before code, and carry the rule in `knowledge/answer.py`; the ship-the-confirmed-reading step and the stored measurements wait on the owner's release. No held check ran and no Lean verification is claimed).*
+
 *Last altered 18 December 2026 (Phase 351, `WORK.yaml` row `source-tiers`: the held-out folds now follow path digest in `knowledge/study.py` (`fold_of`: SHA-256 of the path modulo 5; fold 4 held out), so adding a document leaves every existing fold and train/held side unchanged. `confidence_curve` shares the one definition; `HELDOUT_FOLDS_STUDY.md` records 4 of 4 marks F1-F4 met with two small exact controls and 4 focused tests. The stored `corpus-knowledge` and `source-tiers` measurements were not retaken or changed, the census and full retake stay locked, and no held check or Lean verification is claimed).*
 
 *Last altered 18 December 2026 (Phase 350 review, `WORK.yaml` row `domain-wheels`: the Phase 349 commit is reviewed and pushed. The stored census file's bytes are checked unchanged beside its state, C1 and C2 read the declared expectations directly, the stale `domains_reread` note is fixed, and a fourth test covers the report's `positive` and legacy `post_hoc` fields; 4 of 4 marks C1-C4 and 4 focused tests pass. Next task prepared on `source-tiers`: a digest-based held-out fold deal with a small exact stability control, the stored measurements left to the owner's release. No held check or Lean verification is claimed).*
@@ -1052,7 +1054,11 @@ that need deeper investigation and fixing/testing.
    the studies that read the split need a re-take when the owner releases it.
    `similar`, the word address, context sets and the respeller's vocabulary
    are not yet read by tier, and a down-weighting that keeps precision needs
-   a guard read in the units of its decision.
+   a guard read in the units of its decision. The next unblocked development
+   task is prepared: decide whether a stored measurement should be a
+   definition source in `define` (`knowledge/answer.py`), with small exact
+   controls declared before code; the ship-the-confirmed-reading step waits
+   on the owner's release of the stored measurements.
    [`SOURCE_TIERS_STUDY.md`](studies/SOURCE_TIERS_STUDY.md) §7.5.
 
 7. **The evidence model, in use, the rest** (left by Phases 169, 171 and
