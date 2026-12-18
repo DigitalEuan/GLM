@@ -11,6 +11,8 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
+*Last altered 18 December 2026 (Phase 338, `WORK.yaml` row `domain-wheels`: the two other domain-wheel couplings are declared in `engineering/context_frames.py` and `CONTEXT_COUPLINGS_STUDY.md` holds 5 of 5 marks K1-K5 with 5 tests; `wave-drive` joins `angle` across W9/W13, `generator-lc` joins `angular_frequency` across W13/W14, the union table and the old six contexts are unchanged, and the exact path has no float site. No held check or Lean verification is claimed).*
+
 *Last altered 18 December 2026 (Phase 337 review: the Phase 336 P7 split commit is reviewed and pushed: the default `tool chemistry p7` answer lists the 210 unresolved (element, property) pairs before the summary, P1 checks `pairs_first_ok`, and P5/P6 read the real `tool_wired` and `exact_path_ok` checks; the test checks the default answer and the `pairs` answer line by line; 6 focused tests pass, and no held check or Lean verification is claimed).*
 
 *Last altered 18 December 2026 (Phase 336: under owner direction D-010 the `GLM_IMPROVEMENT_ROADMAP` P7 split is taken and the roadmap is absorbed: `reasoning/sparse_chemistry_p7.py` lists the exact 210 unresolved (element, property) pairs first (100 inputs absent, 97 no admitted rule, 13 not derivable); all 210 stay empty and unresolved, and the live view reconciles 1,257 measured + 87 estimated = 1,344 filled and 308 empty = 210 + 98 nested-gate demotions (75 covalent radius, 23 electron affinity), with no silent fill; `tool chemistry p7` and `tool chemistry p7 pairs` answer with English routes and `SPARSE_CHEMISTRY_P7_STUDY` holds 6 of 6 marks P1-P6 with 6 tests; P7 is closed as a deferred, low-priority data task waiting on sources, the roadmap record is absorbed into its delivered modules and the document is filed in `source_material/done/GLM_IMPROVEMENT_ROADMAP.md`; no held check or Lean verification is claimed).*
@@ -982,14 +984,16 @@ that need deeper investigation and fixing/testing.
    Since Phase 170 a question may name a declared context (*the energy is
    delivered over a time*, *stored in a capacitor*, *a rotating body drives
    the wave*, …), and *which energy* and *which body drives the wave* are
-   answered. The contexts are six declared phrases read by the engineering
+   answered. Since Phase 338 the frame declares eight contexts: a wave drives
+   the oscillator, and a generator drives the lc circuit, are declared beside
+   the six. The contexts are declared phrases read by the engineering
    surface only: reading them through the language descriptions, offering
-   them at a `nearest` tie (*which energy is meant?*), saying the stored
-   energy's reading in words, and declaring other couplings (a wave driving
-   an oscillator, a generator driving an LC circuit) are open. The union
-   census's code still reads its declaration more narrowly than its words,
-   and the naive control should be taken wheel pair by wheel pair.
+   them at a `nearest` tie (*which energy is meant?*), and saying the stored
+   energy's reading in words are open. The union census's code still reads
+   its declaration more narrowly than its words, and the naive control should
+   be taken wheel pair by wheel pair.
    [`CONTEXT_FRAMES_STUDY.md`](studies/CONTEXT_FRAMES_STUDY.md) §7.5,
+   [`CONTEXT_COUPLINGS_STUDY.md`](studies/CONTEXT_COUPLINGS_STUDY.md) §1,
    [`DOMAIN_WHEELS_STUDY.md`](studies/DOMAIN_WHEELS_STUDY.md) §7.5.
 
 6. **The source tiers, in use** (left by Phase 162). The confirmed reading

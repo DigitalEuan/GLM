@@ -16,6 +16,8 @@
 
 *Created 20 October 2026 (pre-registered 20 October 2026: §§0–6 were committed before the measurement of §7 was taken; measured 20 October 2026).*
 
+*Last altered 18 December 2026 (Phase 338: `CONTEXT_COUPLINGS_STUDY.md` adds two declared contexts, `wave-drive` and `generator-lc`; the six contexts of this study are unchanged).*
+
 *Last altered 31 October 2026 (repository check: 1 link repointed to where the file now lives after the October 2026 reorganisation — supplied items under `source_material/done/` or `source_material/ToDo/`; the text is unchanged; its run commands now start from the repository root (`PYTHONPATH=src`).)*
 
 ## 0. What this document is
@@ -49,8 +51,9 @@ inductor, and not the census of X6.
 
 `glm_universal/engineering/context_frames.py`. A question may end
 *across domains where* followed by one or more declared context phrases
-(joined by *and* or a comma). Six contexts are declared, each with its
-phrasings and its reason (`CONTEXTS`):
+(joined by *and* or a comma). Six contexts were declared in Phase 170, each
+with its phrasings and its reason (`CONTEXTS`); Phase 338 adds two more in
+`CONTEXT_COUPLINGS_STUDY.md`:
 
 | context | phrasing (one of) | what it does |
 |---|---|---|
@@ -198,9 +201,10 @@ that disagree are refused by name. **Not addressing.**
 
 ### 7.5 What is left
 
-* The contexts are six declared phrases; a context said in other words is
-  refused. Reading them through the language descriptions' slot shapes would
-  let the parser carry them.
+* The contexts are declared phrases; a context said in other words is
+  refused. Phase 338 adds two more (a wave drives the oscillator, a generator
+  drives the lc circuit). Reading them through the language descriptions'
+  slot shapes would let the parser carry them.
 * The stored energy's reading (a steady current, `power` at the final
   voltage) is in the certificate but not said in words.
 * Other couplings are not declared: a wave driving an oscillator, a generator

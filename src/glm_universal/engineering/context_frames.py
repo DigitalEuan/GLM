@@ -4,8 +4,9 @@ wave.
 
 Phase 170 (``studies/CONTEXT_FRAMES_STUDY.md`` §1).  A question may end
 *across domains where* followed by one or more declared context phrases
-(joined by *and* or a comma).  Six contexts are declared (:data:`CONTEXTS`),
-each with its phrasing and its reason:
+(joined by *and* or a comma).  Eight contexts are declared (:data:`CONTEXTS`),
+each with its phrasing and its reason.  The first six are Phase 170's; the
+last two are Phase 338's ``CONTEXT_COUPLINGS_STUDY``:
 
 =========================  =====================================  ==========================
 context                    phrasing                               what it does
@@ -16,6 +17,8 @@ energy-stored-inductor     the energy is stored in an inductor    pins ``energy`
 oscillator-spring          the oscillator is a mass on a spring   pins ``angular_frequency`` to W13
 oscillator-lc              the oscillator is an lc circuit        pins ``angular_frequency`` to W14
 rotating-drive             a rotating body drives the wave        joins ``angle`` across W9/W13
+wave-drive                 a wave drives the oscillator           joins ``angle`` across W9/W13
+generator-lc               a generator drives the lc circuit      joins ``angular_frequency`` across W13/W14
 =========================  =====================================  ==========================
 
 A **pin** keeps only the copies of the named quantity whose junction class
@@ -90,6 +93,15 @@ CONTEXTS: Dict[str, Context] = {c.key: c for c in (
             "the wave's source is a rotating body, so the oscillator's turn is "
             "the wave's turn for this question",
             join=(("W9", "W13"), ("angle",))),
+    Context("wave-drive", ("a wave drives the oscillator",),
+            "the oscillator is driven by the wave, so the oscillator's turn "
+            "and the wave's turn are one for this question (Phase 338)",
+            join=(("W9", "W13"), ("angle",))),
+    Context("generator-lc", ("a generator drives the lc circuit",),
+            "the LC circuit is driven at the mechanical oscillator's "
+            "frequency, so the mechanical and electrical angular frequencies "
+            "are one for this question (Phase 338)",
+            join=(("W13", "W14"), ("angular_frequency",))),
 )}
 
 #: phrase -> context key.

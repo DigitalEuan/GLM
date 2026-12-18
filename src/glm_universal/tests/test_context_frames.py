@@ -3,7 +3,7 @@
 :mod:`glm_universal.engineering.context_frames` and
 :mod:`glm_universal.engineering.context_frames_study`.
 
-Fast: the six declared contexts, the four declared refusals, the probes of
+Fast: the eight declared contexts, the four declared refusals, the probes of
 X3, X4, X5 and X8 (seconds of exact linear algebra), the pin census on a
 handful of names, and the report's shape.  The full pin census of X6 (a
 quarter of an hour) is not taken and nothing is written.
@@ -28,11 +28,11 @@ def ask(text):
 
 class TestContexts(unittest.TestCase):
 
-    def test_six_declared(self):
+    def test_eight_declared(self):
         self.assertEqual(set(cf.CONTEXTS), {
             "energy-delivered", "energy-stored-capacitor",
             "energy-stored-inductor", "oscillator-spring", "oscillator-lc",
-            "rotating-drive"})
+            "rotating-drive", "wave-drive", "generator-lc"})
         self.assertEqual(cf.CONTEXTS["energy-delivered"].pin, ("energy", "W15"))
         self.assertEqual(cf.CONTEXTS["energy-stored-capacitor"].pin,
                          ("energy", "W3"))
@@ -40,6 +40,10 @@ class TestContexts(unittest.TestCase):
                          ("angular_frequency", "W14"))
         self.assertEqual(cf.CONTEXTS["rotating-drive"].join,
                          (("W9", "W13"), ("angle",)))
+        self.assertEqual(cf.CONTEXTS["wave-drive"].join,
+                         (("W9", "W13"), ("angle",)))
+        self.assertEqual(cf.CONTEXTS["generator-lc"].join,
+                         (("W13", "W14"), ("angular_frequency",)))
 
     def test_read_where(self):
         got = cf.read_where("The energy is delivered over a time.")

@@ -13,6 +13,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 18 December 2026 (Phase 338): added the row for `test_context_couplings.py` (5 tests) -- the two new declared contexts, their answers and refusals, the unchanged union and old probes, and the exact-path check.*
+
 *Last altered 18 December 2026 (Phase 336): added the row for `test_sparse_chemistry_p7.py` (6 tests) -- the exact 210 unresolved pairs, the live 308-cell reconciliation, the deferred split, the tool and exactness checks.*
 
 *Last altered 18 December 2026 (Phase 335 review): added the row for `test_now_v4_parts.py` (10 tests) and noted the Phase 334 module's recovery-bound review.*
@@ -477,6 +479,7 @@ if this README drifts from them.
 | `test_nowmoment_ladder.py` | 13 | Tests for the Construction Ladder's *rule*, read against the item's own table | — |
 | `test_now_v4_parts.py` | 10 | Tests for the self-contained parts of `HISTORY_RECORDED_NOW_V4_STUDY`: the exact level-64 rollback, recovery and audit, zero-storage replay and controls, the four-node network, and `tool nowmoment v4` | 18 December 2026 |
 | `test_sparse_chemistry_p7.py` | 6 | Tests for the `GLM_IMPROVEMENT_ROADMAP` P7 split: the exact 210 unresolved pairs first, all empty and unresolved, the live 308-cell reconciliation, the deferred non-blocking status, `tool chemistry p7`, and exactness plus the unchanged supplied item | 18 December 2026 |
+| `test_context_couplings.py` | 5 | Tests for the Phase 338 context couplings: the two new declared contexts (`wave-drive`, `generator-lc`), their answers and without-context refusals, the unchanged union and old probes, and the exact-path check | 18 December 2026 |
 | `test_operators.py` | 21 | Tests for the typed physical operators the formula-wheel item's Priority 5 asks for | — |
 | `test_planner_worker.py` | 2 | The fallback rule computes in a pool worker, not under a second pool | — |
 | `test_read_perspective.py` | 12 | Tests for the read perspective on a GLM sequence | — |
