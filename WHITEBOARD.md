@@ -1,6 +1,18 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — the stored-energy reading said in words (18 December 2026, Phase 340)
+
+**The line.** Take the next `domain-wheels` item: say the capacitor's stored-energy reading in words and keep the other contexts, old probes and coupling marks unchanged.
+
+**What was built.** `engineering/context_frames.py` gives `Context` an optional `reading` field and declares it only on `energy-stored-capacitor`: the energy after a steady current has charged the capacitor, with power taken at the final voltage. `Context.says()` adds `; reading: ...`, so the stored-energy answers say the reading while the delivered-energy answer and the other seven contexts do not. `engineering/context_reading.py` and `CONTEXT_READING_STUDY.md` hold 4 of 4 marks R1-R4, `test_context_reading.py` adds 4 tests, and the old probes and five coupling marks still hold.
+
+**Seen.** Focused pytest passes 42/42 (`test_context_reading.py`, `test_context_couplings.py`, `test_context_frames.py`, `test_domains.py`); `reading_report()` reports R1-R4 met with no float site; `study_manifest --check`, `brief --check`, `tools dates` and `git diff --check` are checked before the commit.
+
+**Not run.** No held check ran and no Lean verification is claimed.
+
+**Next.** On `domain-wheels`: read the declared contexts through the language descriptions, offer them at a `nearest` tie (`which energy is meant?`), and take the naive control wheel pair by wheel pair; the census and full retake stay locked.
+
 ## No round in flight — Phase 338 context couplings reviewed and pushed (18 December 2026, Phase 339)
 
 **The line.** Review the local Phase 338 context-couplings commit with fresh eyes: check `wave-drive` and `generator-lc` and marks K1-K5, fix gaps, simplify, run focused checks and push it.

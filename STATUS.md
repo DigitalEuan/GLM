@@ -11,6 +11,8 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
+*Last altered 18 December 2026 (Phase 340, `WORK.yaml` row `domain-wheels`: the capacitor context now says its stored-energy reading in words -- after a steady current has charged the capacitor, with power taken at the final voltage -- and the stored-energy answers carry it, while the delivered answer and the other seven contexts do not; `CONTEXT_READING_STUDY.md` holds 4 of 4 marks R1-R4 with 4 tests, the old probes and five coupling marks still hold, and no held check or Lean verification is claimed).*
+
 *Last altered 18 December 2026 (Phase 339 review: the Phase 338 context-couplings commit is reviewed and pushed: the missing date lines are added, the module note names eight contexts, the stale "not declared" notes in `CONTEXT_FRAMES_STUDY.md` point to `CONTEXT_COUPLINGS_STUDY.md`, and the two answer helpers become one `_summary` helper; 38 focused tests pass, 5 of 5 marks K1-K5 hold, and no held check or Lean verification is claimed).*
 
 *Last altered 18 December 2026 (Phase 338, `WORK.yaml` row `domain-wheels`: the two other domain-wheel couplings are declared in `engineering/context_frames.py` and `CONTEXT_COUPLINGS_STUDY.md` holds 5 of 5 marks K1-K5 with 5 tests; `wave-drive` joins `angle` across W9/W13, `generator-lc` joins `angular_frequency` across W13/W14, the union table and the old six contexts are unchanged, and the exact path has no float site. No held check or Lean verification is claimed).*
@@ -989,13 +991,14 @@ that need deeper investigation and fixing/testing.
    answered. Since Phase 338 the frame declares eight contexts: a wave drives
    the oscillator, and a generator drives the lc circuit, are declared beside
    the six. The contexts are declared phrases read by the engineering
-   surface only: reading them through the language descriptions, offering
-   them at a `nearest` tie (*which energy is meant?*), and saying the stored
-   energy's reading in words are open. The union census's code still reads
+   surface only: reading them through the language descriptions and offering
+   them at a `nearest` tie (*which energy is meant?*) are open; Phase 340
+   says the stored energy's reading in words. The union census's code still reads
    its declaration more narrowly than its words, and the naive control should
    be taken wheel pair by wheel pair.
    [`CONTEXT_FRAMES_STUDY.md`](studies/CONTEXT_FRAMES_STUDY.md) §7.5,
    [`CONTEXT_COUPLINGS_STUDY.md`](studies/CONTEXT_COUPLINGS_STUDY.md) §1,
+   [`CONTEXT_READING_STUDY.md`](studies/CONTEXT_READING_STUDY.md) §1,
    [`DOMAIN_WHEELS_STUDY.md`](studies/DOMAIN_WHEELS_STUDY.md) §7.5.
 
 6. **The source tiers, in use** (left by Phase 162). The confirmed reading

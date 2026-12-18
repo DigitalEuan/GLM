@@ -1,0 +1,82 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 18 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: '4 of 4 marks R1-R4 met: 1 capacitor context declaring the reading, 2 stored answers
+  that say it and 1 delivered answer that does not, 0 moved old probes, 0 missed coupling marks, 0 float
+  sites; 4 tests pass in `test_context_reading.py`.'
+directives: []
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - engineering/context_frames.py
+  - engineering/context_reading.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: CONTEXT_READING_STUDY.md
+  test:
+  - test_context_couplings.py
+  - test_context_frames.py
+  - test_context_reading.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: CONTEXT_READING_STUDY
+junctions: []
+last_altered: 18 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - R1
+  - R2
+  - R3
+  - R4
+  met:
+  - R1
+  - R2
+  - R3
+  - R4
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: Can the capacitor context declare the reading of its stored energy in words, so the answer says
+  what that energy is, without moving any other context, probe or coupling mark?
+recomputed_by: '`glm_universal.engineering.context_reading.reading_report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-the-reading-declared-first
+  heading: 1. The reading, declared first
+- anchor: 2-the-marks
+  heading: 2. The marks
+- anchor: 3-files-and-checks
+  heading: 3. Files and checks
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: Context reading — the stored energy said in words
+verdict: 'Yes. The context `energy-stored-capacitor` now declares its reading in words: the energy after
+  a steady current has charged the capacitor, with power taken at the final voltage. The frame adds that
+  sentence to the capacitor context''s description, so the stored-energy answers say it, while the delivered-energy
+  answer and the other seven contexts do not. The old probes keep their grades and all five coupling marks
+  K1-K5 still hold. The union table is unchanged and the path has no float site.'
+wobble_deps: []

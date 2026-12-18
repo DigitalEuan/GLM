@@ -16,6 +16,8 @@
 
 *Created 20 October 2026 (pre-registered 20 October 2026: §§0–6 were committed before the measurement of §7 was taken; measured 20 October 2026).*
 
+*Last altered 18 December 2026 (Phase 340: the stored-energy reading is said in words in `CONTEXT_READING_STUDY.md`; §6 and §7.5 now name it).*
+
 *Last altered 18 December 2026 (Phase 339 review: the stale "not declared" notes in §6 and §7.5 now point to `CONTEXT_COUPLINGS_STUDY.md`).*
 
 *Last altered 18 December 2026 (Phase 338: `CONTEXT_COUPLINGS_STUDY.md` adds two declared contexts, `wave-drive` and `generator-lc`; the six contexts of this study are unchanged).*
@@ -120,8 +122,9 @@ frame invents a route.
 The contexts are declared, not read from free text: a context said in other
 words is refused. The stored-energy answer is the energy after a steady
 current has charged the capacitor, with `power` the power at the final
-voltage; the frame names its reading and its certificate but does not say
-that in words. At Phase 170 the join was one junction; Phase 338 adds the
+voltage; the frame names its reading and its certificate, and Phase 340 says
+that reading in words (`CONTEXT_READING_STUDY.md`). At Phase 170 the join was
+one junction; Phase 338 adds the
 wave-driven oscillator (`wave-drive`) and the generator-driven LC circuit
 (`generator-lc`) in `CONTEXT_COUPLINGS_STUDY.md`. The contexts are read by
 the engineering surface only; the planner's other surfaces do not offer
@@ -209,7 +212,8 @@ that disagree are refused by name. **Not addressing.**
   drives the lc circuit). Reading them through the language descriptions'
   slot shapes would let the parser carry them.
 * The stored energy's reading (a steady current, `power` at the final
-  voltage) is in the certificate but not said in words.
+  voltage) was in the certificate only at Phase 170; Phase 340 says it in
+  words in `CONTEXT_READING_STUDY.md`.
 * Other couplings are not declared: a heated body's energy against a moving
   body's. Phase 338 declares the wave-driven oscillator and the
 generator-driven LC circuit in `CONTEXT_COUPLINGS_STUDY.md`.

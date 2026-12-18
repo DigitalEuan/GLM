@@ -21,6 +21,10 @@ wave-drive                 a wave drives the oscillator           joins ``angle`
 generator-lc               a generator drives the lc circuit      joins ``angular_frequency`` across W13/W14
 =========================  =====================================  ==========================
 
+The capacitor context also declares its stored-energy reading in words
+(Phase 340): after a steady current has charged the capacitor, with power
+taken at the final voltage; :meth:`Context.says` includes it.
+
 A **pin** keeps only the copies of the named quantity whose junction class
 holds the named wheel; a **join** adds one junction to the union for this
 question only.  The fifteen-wheel union is never modified, and a question
@@ -40,8 +44,9 @@ the October 2026 reorganisation; rebuilt from studies/CONTEXT_FRAMES_STUDY.md
 engineering/domains.py (``derive_domains``'s ``pins`` and ``junctions``
 parameters), which it reads and does not modify.*
 
-*Last altered 18 December 2026 (Phase 339 review: the module note names eight
-contexts and this date line is added; the Phase 338 declarations are unchanged).*
+*Last altered 18 December 2026 (Phase 340: `energy-stored-capacitor` carries its
+stored-energy reading in words and :meth:`Context.says` includes it; the other
+seven contexts and all pins and joins are unchanged).*
 """
 from __future__ import annotations
 
@@ -53,8 +58,8 @@ from typing import Dict, List, Mapping, Optional, Sequence, Tuple
 from ..wheels import ALIASES
 from . import domains as dmn
 
-__all__ = ["Context", "CONTEXTS", "PHRASES", "ContextRefusal", "read_where",
-           "frame_of", "derive_in_context"]
+__all__ = ["Context", "CONTEXTS", "PHRASES", "STORED_ENERGY_READING",
+           "ContextRefusal", "read_where", "frame_of", "derive_in_context"]
 
 
 @dataclass(frozen=True)
@@ -67,13 +72,23 @@ class Context:
     reason: str
     pin: Optional[Tuple[str, str]] = None          # (quantity, wheel)
     join: Optional[Tuple[Tuple[str, str], Tuple[str, ...]]] = None
+    reading: Optional[str] = None                  # words for a stored reading
 
     def says(self) -> str:
         if self.pin is not None:
-            return f"{self.pin[0]} pinned to {self.pin[1]}"
-        (a, b), names = self.join
-        return f"{', '.join(names)} joined across {a}/{b} for this question"
+            said = f"{self.pin[0]} pinned to {self.pin[1]}"
+        else:
+            (a, b), names = self.join
+            said = f"{', '.join(names)} joined across {a}/{b} for this question"
+        if self.reading is not None:
+            said += f"; reading: {self.reading}"
+        return said
 
+
+#: The capacitor's stored-energy reading in words (Phase 340).
+STORED_ENERGY_READING: str = (
+    "the energy after a steady current has charged the capacitor, "
+    "with power taken at the final voltage")
 
 #: The eight declared contexts, keyed by name (the first six are §1 of
 #: CONTEXT_FRAMES_STUDY; the last two are §1 of CONTEXT_COUPLINGS_STUDY).
@@ -83,7 +98,7 @@ CONTEXTS: Dict[str, Context] = {c.key: c for c in (
             "not a stored energy", pin=("energy", "W15")),
     Context("energy-stored-capacitor", ("the energy is stored in a capacitor",),
             "the energy meant is the capacitor's stored energy (W3)",
-            pin=("energy", "W3")),
+            pin=("energy", "W3"), reading=STORED_ENERGY_READING),
     Context("energy-stored-inductor", ("the energy is stored in an inductor",),
             "the energy meant is the inductor's stored energy (W14)",
             pin=("energy", "W14")),
