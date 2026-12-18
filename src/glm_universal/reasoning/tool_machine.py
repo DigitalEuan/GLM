@@ -3,6 +3,10 @@ out (Phase 163).
 
 *Created 19 October 2026.* Last altered 19 October 2026 (Phase 166: ``pi`` summed by the machine; the kissing number's REM line cites ``GLM.LeechKissing``).
 
+*Last altered 18 December 2026 (Phase 358: the machine counts the fourth Leech
+shell too -- ``entry shell_counts 40`` -- from the same census, whose
+weight-16 counter it reads and whose lines are written only for this shell).*
+
 *Last altered 18 December 2026 (Phase 357: the machine counts the third Leech
 shell too -- ``entry shell_counts 32`` -- from the same census, by a rule
 worked out from the lattice's definition and read back at every weight the
@@ -90,9 +94,12 @@ that what the GLM answers is what its own machine computed
   has (``studies/TOOL_MACHINE_STUDY.md`` §7.4).  Since Phase 357 the machine
   counts the **third** shell too (``entry shell_counts 32``, the tool's norm
   32: 398,034,000 vectors), again from the census and a rule read back at
-  every weight the code has (§7.4.4).  The shells beyond the third are
-  counted by :mod:`glm_universal.reasoning.leech_shells` for the tool's own
-  answer, but not by this machine: in a chain they stay carried.
+  every weight the code has (§7.4.4).  Since Phase 358 the machine counts
+  the **fourth** shell too (``entry shell_counts 40``, the tool's norm 40:
+  4,629,381,120 vectors), which also reads the weight-16 counter the census
+  writes only when a rule reads it (§7.4.5).  The shells beyond the fourth
+  are counted by :mod:`glm_universal.reasoning.leech_shells` for the tool's
+  own answer, but not by this machine: in a chain they stay carried.
 * **The rest.**  A conversion is the amount (read from the question) times the
   declared factors; an axiom's ``^`` is the power it means; ``choose`` copies
   the branch the machine's own verdict selects, and stops when the verdict
@@ -285,7 +292,8 @@ def handles(step) -> bool:
             return tuple(r[2:4]) == ("value", "kissing_number") or \
                 tuple(r[2:5]) in (("entry", "shell_counts", "16"),
                                   ("entry", "shell_counts", "24"),
-                                  ("entry", "shell_counts", "32")) or \
+                                  ("entry", "shell_counts", "32"),
+                                  ("entry", "shell_counts", "40")) or \
                 (len(r) > 5 and tuple(r[3:6]) == ("value", "kissing_number"))
         expr = args[1] if kind == "convergent" else args[0]
         return enclosure_kind(str(expr)) is not None
@@ -312,20 +320,26 @@ def _census_line(b) -> str:
     return "CALL :GOLAY"
 
 
-def _shell_lines(b, t: str, why: str, rows: str, twelve: bool = False) -> None:
+def _shell_lines(b, t: str, why: str, rows: str, twelve: bool = False,
+                 sixteen: bool = False) -> None:
     """Write one Leech shell's rule: what it counts, the census (walked once
     per program), the counters the rule reads, checked, and the rule itself
     as one line.  ``twelve`` asks the census for the dodecad counter
-    (Phase 230; the one site the shell rules write their counters, Phase 357
-    review)."""
+    (Phase 230), ``sixteen`` for the weight-16 counter (Phase 358); the one
+    site the shell rules write their counters (Phase 357 review)."""
     checks = ["IF %YNALL% NEQ 4096 EXIT /B 2"]
+    if twelve or sixteen:
+        checks.append("IF %YN8% NEQ 759 EXIT /B 2")
     if twelve:
-        checks += ["IF %YN8% NEQ 759 EXIT /B 2",
-                   "IF %YN12% NEQ 2576 EXIT /B 2"]
+        checks.append("IF %YN12% NEQ 2576 EXIT /B 2")
+    if sixteen:
+        checks.append("IF %YN16% NEQ 759 EXIT /B 2")
     b.lines += [f"REM {why}", _census_line(b)] + checks + [
         f"SET /A {t}N={rows}", f"SET /A {t}D=1"]
     if twelve:
         _used(b).add("GOLAY12")
+    if sixteen:
+        _used(b).add("GOLAY16")
 
 
 def _sqrt_lines(b, m: int, why: str) -> None:
@@ -596,7 +610,8 @@ def subroutines(b) -> List[str]:
     if "GATES" in used:
         out.extend(_GATES)
     if "GOLAY" in used:
-        out.extend(golay_census_lines(twelve="GOLAY12" in used))
+        out.extend(golay_census_lines(twelve="GOLAY12" in used,
+                                      sixteen="GOLAY16" in used))
     return out
 
 
@@ -605,7 +620,8 @@ def subroutines(b) -> List[str]:
 _PARITY_SUM: str = "SET /A YWP=" + "+".join(f"YP{j}" for j in range(12))
 
 
-def golay_census_lines(twelve: bool = False) -> Tuple[str, ...]:
+def golay_census_lines(twelve: bool = False,
+                       sixteen: bool = False) -> Tuple[str, ...]:
     """The Golay census: the machine walks the 4,096 messages in Gray-code
     order, so each codeword is the last one with one generator row added
     (``GLM.LeechMachine.gray_step``), keeps the codeword's weight as it
@@ -620,16 +636,20 @@ def golay_census_lines(twelve: bool = False) -> Tuple[str, ...]:
     gone.  Both are cost, not result: the census is unchanged, and the same
     program is 7 lines shorter per step and measured cheaper (Phase 229).
 
-    ``twelve`` adds the dodecad counter (YN12), which the second shell's rule
-    reads and the kissing number's does not (Phase 230): the two lines are
-    written only into a program that reads the count, so the census the
-    kissing number pays for is the one Phase 229 measured."""
+    ``twelve`` adds the dodecad counter (YN12), which the second, third and
+    fourth shells' rules read and the kissing number's does not (Phase 230);
+    ``sixteen`` adds the weight-16 counter (YN16), which the fourth shell's
+    rule reads (Phase 358).  The two lines of each counter are written only
+    into a program that reads the count, so the census the kissing number
+    pays for is the one Phase 229 measured."""
     from ..substrate.mog import GolayCode
     B = GolayCode.B
     lines: List[str] = [":GOLAY", "SET /A YN8=0", "SET /A YNALL=1",
                         "SET /A YWM=0"]
     if twelve:
         lines.append("SET /A YN12=0")
+    if sixteen:
+        lines.append("SET /A YN16=0")
     lines += [f"SET /A YM{r}=0" for r in range(12)]
     lines += [f"SET /A YP{j}=0" for j in range(12)]
     lines += ["SET /A YI=1", ":GOLAYLOOP",
@@ -653,6 +673,8 @@ def golay_census_lines(twelve: bool = False) -> Tuple[str, ...]:
               "IF %YW% EQU 8 SET /A YN8=YN8+1"]
     if twelve:
         lines.append("IF %YW% EQU 12 SET /A YN12=YN12+1")
+    if sixteen:
+        lines.append("IF %YW% EQU 16 SET /A YN16=YN16+1")
     lines += ["SET /A YNALL=YNALL+1", "SET /A YI=YI+1", "GOTO GOLAYLOOP"]
     return tuple(lines)
 
@@ -771,6 +793,20 @@ def _figure(b, kind: str, args, sel: Sequence[str], k: int) -> str:
             raise Unsaid("best selector")
         return t
     if kind == "llvq":
+        if tuple(sel) == ("entry", "shell_counts", "40"):
+            _shell_lines(
+                b, t,
+                "the fourth shell (sum of squares 80): the Golay code "
+                "counted from its generator rows, then the lattice's next "
+                "shell by parity -- odd parity 565248 on every codeword; "
+                "even parity 0 on the zero word, 606208 on an octad, "
+                "565248 on a dodecad, 524288 on a weight-16 word and 0 on "
+                "the all-ones word (759 weight-16 words, the octads' "
+                "complements); the rule is worked out from the definition "
+                "(studies/TOOL_MACHINE_STUDY.md 7.4)",
+                "565248*YNALL+606208*YN8+565248*YN12+524288*YN16",
+                twelve=True, sixteen=True)
+            return t
         if tuple(sel) == ("entry", "shell_counts", "32"):
             _shell_lines(
                 b, t,

@@ -20,6 +20,10 @@ These tests pin:
 * the **switch off** carries the tool step;
 * the **stored measurement** (the original module's record).
 
+*Last altered 18 December 2026 (Phase 358: the fourth Leech shell counted by
+the machine, its weight-16 rule read back at every weight, the plan that
+admits it, and four shells in one walk).*
+
 *Last altered 18 December 2026 (Phase 357: the third Leech shell counted by
 the machine, its rule read back at every weight, and the plan that admits
 it).*
@@ -251,13 +255,85 @@ def test_the_machine_takes_the_third_shell_in_a_plan():
 
 
 def test_a_shell_the_machine_does_not_count_stays_carried():
-    """Control: a shell beyond the third has no rule to work it out; the step
+    """Control: a shell beyond the fourth has no rule to work it out; the step
     stays carried, it is not computed or checked."""
+    rec = ("tool", "tool llvq", "entry", "shell_counts", "48")
+    chain = tms.held_out_chain("the fifth Leech shell", rec,
+                               Fraction(34417656000))
+    c = pl.check_chain(chain, say=False, read=True, files=_FILES)
+    assert c["computed"] == [] and c["carried"] == [1]
+
+
+def test_the_fourth_leech_shell_from_the_same_census():
+    """Phase 358: the machine counts the lattice's fourth shell (the tool's
+    norm 40, its 4,629,381,120 vectors) from the same Golay census, by a rule
+    that reads the weight-16 counter as well."""
+    lines = ["CALL :GOLAY",
+             "IF %YNALL% NEQ 4096 EXIT /B 2",
+             "IF %YN8% NEQ 759 EXIT /B 2",
+             "IF %YN12% NEQ 2576 EXIT /B 2",
+             "IF %YN16% NEQ 759 EXIT /B 2",
+             "SET /A K=565248*YNALL+606208*YN8+565248*YN12+524288*YN16",
+             "EXIT /B 0"] + list(tm.golay_census_lines(twelve=True,
+                                                       sixteen=True))
+    run = bm.run_program(bm.parse_program(lines), None, {}, (),
+                         budget=1_000_000, inert=False, jump=False)
+    assert run.status == "halted" and run.exit_code == 0
+    assert (run.env["YN8"], run.env["YN12"], run.env["YN16"],
+            run.env["YNALL"]) == ("759", "2576", "759", "4096")
+    assert run.env["K"] == "4629381120"
+
+
+def test_the_fourth_shells_rule_reads_back_at_every_weight():
+    """The rule the machine writes (565,248 per codeword and per dodecad,
+    606,208 per octad, 524,288 per weight-16 word, 0 on the zero and
+    all-ones words) is the definition's count at every weight and parity:
+    the five weights are the whole census, so the reading is complete."""
+    from glm_universal.reasoning import leech_shells as ls
+    census = ls.weight_census()
+    assert sorted(census) == [0, 8, 12, 16, 24]
+    assert census[16] == census[8]
+    even = {0: 0, 8: 606208, 12: 565248, 16: 524288, 24: 0}
+    for w in census:
+        assert even[w] == ls.pattern_count(0, w, 5), w
+        assert 565248 == ls.pattern_count(1, w, 5), w
+    total = sum(a * (even[w] + 565248) for w, a in census.items())
+    assert total == ls.shell_count(5, census) == 4629381120
+
+
+def test_the_machine_takes_the_fourth_shell_in_a_plan():
+    """The step is the machine's, not carried: the chain halts, admits the
+    claim, and a claim one below is refused."""
     rec = ("tool", "tool llvq", "entry", "shell_counts", "40")
     chain = tms.held_out_chain("the fourth Leech shell", rec,
                                Fraction(4629381120))
     c = pl.check_chain(chain, say=False, read=True, files=_FILES)
-    assert c["computed"] == [] and c["carried"] == [1]
+    assert c["carried"] == [] and c["computed"] == [1]
+    assert c["status"] == "halted" and c["admitted"]
+    assert 0 < c["machine_steps"] <= pl.BUDGET
+    lie = pl.lie_chain(chain, 1, Fraction(4629381119))
+    d = pl.check_chain(lie, say=False, read=True, files=_FILES)
+    assert not d["admitted"]
+
+
+def test_four_shells_are_one_walk_of_the_census():
+    """Four shells in one program still walk the 4,096 codewords once, and
+    the fourth reads the weight-16 counter the census adds."""
+    from glm_universal.reasoning.stepwise_script import Chain, Step
+    steps = tuple(
+        Step(i, "planned", (), Fraction(value), name,
+             {"computation": "tool llvq", "question": "q",
+              "recompute": ["tool", "tool llvq", "entry", "shell_counts",
+                             str(norm)]})
+        for i, (norm, value, name) in enumerate(
+            ((16, 196560, "the kissing number"),
+             (24, 16773120, "the second shell"),
+             (32, 398034000, "the third shell"),
+             (40, 4629381120, "the fourth shell")), start=1))
+    c = pl.check_chain(Chain("the four shells", steps, "held-out"),
+                       say=False, read=True, files=_FILES)
+    assert c["computed"] == [1, 2, 3, 4] and c["admitted"]
+    assert c["machine_steps"] < pl.BUDGET
 
 
 def test_the_uncounted_shell_the_g1_control_names_stays_carried():

@@ -5,9 +5,9 @@ number computed in GLM-BAT.
 
 *Created 31 October 2026.*
 
-*Last altered 18 December 2026 (Phase 357 review: :data:`LEECH_UNCOUNTED`
-names norm 10, a shell the machine still does not count -- Phases 230 and
-357 count norms 6 and 8, so the old norm-6 control read carried 0).*
+*Last altered 18 December 2026 (Phase 358: :data:`LEECH_UNCOUNTED` names norm
+12, a shell the machine still does not count -- Phases 230, 357 and 358 count
+norms 6, 8 and 10, so the old norm-6 control read carried 0).*
 
 *Reconstructed 31 October 2026 (repository check): the original was lost in
 the October 2026 reorganisation; rebuilt from MASTER_PLAN.md (Phase 163),
@@ -102,7 +102,7 @@ LEECH_TEXTS: Tuple[str, ...] = (
 
 #: A Leech text whose shell the machine does not count (kept carried).
 LEECH_UNCOUNTED: Tuple[str, ...] = (
-    "the number of vectors of norm 10 in the leech lattice plus 1",
+    "the number of vectors of norm 12 in the leech lattice plus 1",
 )
 
 LEECH_LEAN_FILE: str = "LeechMachine.lean"

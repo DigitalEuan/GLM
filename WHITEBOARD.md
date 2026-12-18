@@ -1,6 +1,43 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — GLM-BAT counts the fourth Leech shell (18 December 2026, Phase 358)
+
+**The line.** After reviewing and pushing Phase 357 (amend `a9dca1af`), continue the named open gap of
+`machine-reading` (STATUS.md §2.1 item 2): the shells beyond the third are counted by the tool and not
+by the machine.
+
+**Declared before code.** `studies/TOOL_MACHINE_STUDY.md` §7.4.5 fixes the rule worked out from the
+definition (odd parity 565,248 on every codeword; even parity 0 on the zero word, 606,208 on an octad,
+565,248 on a dodecad, 524,288 on a weight-16 word, 0 on the all-ones word) and marks T1–T5, C1 and C2
+before the machine's program is run.
+
+**What was built.** `reasoning/tool_machine.py` answers `entry shell_counts 40` → 4,629,381,120 from
+the Golay census by one line and four census checks; the census writes the weight-16 counter `YN16`
+only for a program that reads it; `tests/test_tool_machine.py` adds 4 tests (fourth shell from the
+census, rule read back at every weight, plan admits and refuses a claim one below, four shells walk
+once) and moves the uncounted control to norm 48; `TOOL_MACHINE_STUDY.md` §7.4 and §7.4.5,
+`STATUS.md` item 2, `WORK.yaml` and this board are updated.
+
+**Seen.** Marks T1–T5, C1 and C2 met; plan 135,135 steps, output `4629381120/1`, exit 0; one-walk
+program 135,106 steps; census checks 4,096 / 759 / 2,576 / 759 hold; rule equals
+`leech_shells.pattern_count` at all 5 weights for both parities and sums to `shell_count(5)` =
+4,629,381,120; claim one below refused; norm 48 stays carried; four shells in one program walk the
+code once at 135,238 steps; `test_tool_machine.py` 22 passed, 1 skipped in 100.9 s. Phase 357 review
+fixed the stale G1 control (`LEECH_UNCOUNTED` named norm 6, counted since Phase 230), added a test
+holding it carried, and moved the three shell rules' census checks into one helper.
+
+**Review.** The fourth shell's REM line had a wrong figure (`1094400 per octad and dodecad
+pair`) that agreed with no part of the rule; removed, and the census docstring now names the
+fourth shell as a reader of the dodecad counter. The rule, its five-weight read-back, marks
+T1-T5, C1 and C2 and all 22 tests were re-checked after the fix.
+
+**Not run.** No held check ran; no stored measurement was written or retaken; no Lean file was
+written and no Lean verification is claimed; shells beyond the fourth stay with the tool.
+
+**Next.** The `machine-reading` row stays ready: the typed planner's other plan kinds said as GLM-BAT
+and the `llvq` citation wait; the stored step-count readings wait on the owner's release.
+
 ## No round in flight — GLM-BAT counts the third Leech shell (18 December 2026, Phase 357)
 
 **The line.** After reviewing and pushing Phase 356, take the first unblocked ready row of
