@@ -4565,6 +4565,19 @@ items:
   - RequestProject.GLM.IntakeChecks.RuleThirtyBits
   - RequestProject.GLM.IntakeChecks.SporadicOrderCheck
   lean_check: '9 December 2026: OK'
+  glm_use:
+    command: .venv/bin/python src/GLM.py -q "what are the lean parts"
+    date: 18 December 2026
+    shows: 'the supplied leechlean part lexer and codebook answer through tool lean parts: 438 of
+      438 Lean files round-trip byte-exact, 39,992 codebook parts at 39,992 distinct Leech addresses,
+      29,386 of 34,366 corpus token parts held, and the permuted control loses the rank agreement
+      (marks P1-P5 met)'
+    status: pass
+    output: 'ANSWER  lean parts: marks 5/5 met; 438 of 438 Lean files round-trip byte-exact (1527595
+      tokens, 34366 distinct token parts); 29386 distinct parts held by the codebook at 29386 distinct
+      addresses, 4980 new parts not held; codebook 39992 parts at 39992 distinct Leech addresses;
+      exact rank agreement energy against count 276753069/311666263 (undisplaced 474685303/526258160)
+      against the permuted contro'
   evidence:
   - 'repaired 9 December 2026, the import the record named: `2_LEECHLEAN_STUDY/LeechLeanCodec.lean`
     line 49 imported `RequestProject.GLM.IntakeChecks.LechLeanGolay`, which is not a module of this
@@ -4593,12 +4606,24 @@ items:
     plain text in ADDRESS_RETRIEVAL_STUDY, so a second one is measured before it is adopted. I1 is
     met (8 tests), I2 is half met (in the tree and imported; the build record is the owner''s, and
     nothing here is built), I3 is declared and not taken.'
-  last_action: '9 December 2026: `LEECHLEAN_STUDY` Tier 0, §1 and §3 filled from the six Lean files
-    and the test; the item advanced to *Lean written* on the static check'
+  - '18 December 2026 (Phase 354): I3 taken in `LEECH_LEAN_PARTS_STUDY.md` -- the part lexer is ported
+    to `reasoning/lean_parts.py` and the codebook read by `reasoning/leech_lean.py`; 438 of 438 Lean
+    files round-trip byte-exact with unchanged digests, the codebook''s 39,992 parts stand at 39,992
+    distinct Leech addresses (0 collisions, 0 not in the lattice, 0 energy mismatches), 29,386 of
+    34,366 distinct corpus token parts are held and 4,980 are counted and named, and the exact rank
+    agreement between energy and count is 474685303/526258160 undisplaced against the permuted control
+    88452717/174879037; marks P1-P5 met; the part address book is reached by `tool lean parts` (recorded
+    in `glm_use`). The owner''s build for I2 and the full Python bridge remain open.'
+  last_action: '18 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "what are the lean
+    parts" -- the supplied leechlean part lexer and codebook answer through tool lean parts: 438 of
+    438 Lean files round-trip byte-exact, 39,992 codebook parts at 39,992 distinct Leech addresses,
+    29,386 of 34,366 corpus token parts held, and the permuted control loses the rank agreement (marks
+    P1-P5 met)'
   next_step: 'owner: run `scripts/rebuild_lean.sh`; when its build record verifies the six files,
-    `confirm-build leechlean` takes it to *Lean verified*. Then, if the item is to go further, port
-    the Python bridge and take I3''s figure: byte-exact round trip over the corpus and a distinct
-    address for every part'
+    `confirm-build leechlean` takes it to *Lean verified*. I3 is taken (18 December 2026, `LEECH_LEAN_PARTS_STUDY.md`,
+    marks P1-P5 met, `tool lean parts`): 438 of 438 Lean files round-trip byte-exact, the codebook''s
+    39,992 parts stand at 39,992 distinct Leech addresses, and the permuted control loses the rank
+    agreement; the full Python bridge is left.'
 - id: squares_in_squares
   path: done/squares_in_squares
   kind: code

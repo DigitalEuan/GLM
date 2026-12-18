@@ -24,6 +24,12 @@ the eight is *reachable*, recorded there with the reason.
 Last altered 18 December 2026 (Phase 337 review: `tool chemistry p7` puts
  its 210 (element, property) pairs before the summary in the default answer,
  and the P7 marks check the pairs-first key, tool wiring and exact path.
+Last altered 18 December 2026 (Phase 354: `tool lean parts` answers from the
+ supplied `leechlean` codebook -- the part lexer round-trips every Lean file
+ byte-exact, 39,992 codebook parts at 39,992 distinct Leech addresses, and
+ the permuted control loses the rank agreement -- from
+ `reasoning/leech_lean.py`, with English routes; marks P1-P5 in
+ `studies/LEECH_LEAN_PARTS_STUDY.md`.
 Last altered 18 December 2026 (Phase 336: `tool chemistry p7` reports the
  sparse chemistry P7 split under owner direction D-010 -- the exact 210
  unresolved (element, property) pairs first, the live 308-cell
@@ -3280,6 +3286,71 @@ def _chemistry_p7(arg: str) -> ToolResult:
                       pairs_text + "\n\n" + summary, figures)
 
 
+def _lean_parts(arg: str) -> ToolResult:
+    """``tool lean parts [part key]`` -- the part address book, marks first.
+
+    The marks P1-P5 are declared in ``reasoning/leech_lean_parts_tasks.py``
+    before the code and printed by the report; with an argument, one codebook
+    part's address and energy are read, and an unknown part is refused.
+    """
+    from ..reasoning import leech_lean as parts
+    key = arg.strip()
+    try:
+        if key:
+            got = parts.load().parts.get(key)
+            if got is None:
+                return ToolResult(
+                    False, f"lean parts: refused -- no part {key!r} is in the "
+                    "supplied codebook",
+                    {"usage": "tool lean parts [part key]", "part": key})
+            text = (f"lean part {got.key}: address {list(got.address)}, "
+                    f"energy {got.energy}, count {got.count}, granularity "
+                    f"{got.granularity}, displaced {got.displaced}")
+            return ToolResult(True, text, {
+                "part": got.key, "address": list(got.address),
+                "energy": got.energy, "count": got.count,
+                "granularity": got.granularity,
+                "displaced": got.displaced})
+        report = parts.parts_report()
+    except (OSError, ValueError) as error:
+        return ToolResult(
+            False, f"lean parts: refused -- the supplied codebook cannot be "
+            f"read ({error})", {"usage": "tool lean parts [part key]"})
+    counts = report["marks"]
+    c, b, a = report["corpus"], report["codebook"], report["agreement"]
+    real, perm = a["real"], a["permuted"]
+    text = (
+        f"lean parts: marks {counts['met']}/{counts['marks']} met; "
+        f"{c['exact_round_trips']} of {c['files']} Lean files round-trip "
+        f"byte-exact ({c['tokens']} tokens, {c['distinct_parts']} distinct "
+        f"token parts); {c['held_parts']} distinct parts held by the codebook "
+        f"at {c['held_distinct_addresses']} distinct addresses, "
+        f"{len(c['missing_parts'])} new parts not held; codebook {b['parts']} "
+        f"parts at {b['distinct_addresses']} distinct Leech addresses; exact "
+        f"rank agreement energy against count {real['all']['fraction']} "
+        f"(undisplaced {real['undisplaced']['fraction']}) against the permuted "
+        f"control {perm['all']['fraction']} (undisplaced "
+        f"{perm['undisplaced']['fraction']})."
+    )
+    figures = {
+        "marks met": f"{counts['met']}/{counts['marks']}",
+        "missed": list(counts["missed"]),
+        "files": c["files"],
+        "exact_round_trips": c["exact_round_trips"],
+        "tokens": c["tokens"],
+        "distinct_parts": c["distinct_parts"],
+        "held_parts": c["held_parts"],
+        "missing_parts": len(c["missing_parts"]),
+        "codebook_parts": b["parts"],
+        "distinct_addresses": b["distinct_addresses"],
+        "agreement_all": str(real["all"]["fraction"]),
+        "agreement_undisplaced": str(real["undisplaced"]["fraction"]),
+        "permuted_all": str(perm["all"]["fraction"]),
+        "permuted_undisplaced": str(perm["undisplaced"]["fraction"]),
+    }
+    return ToolResult(counts["met"] == counts["marks"], text, figures)
+
+
 def _nowmoment_v4(arg: str) -> ToolResult:
     """``tool nowmoment v4 [network|rollback]`` -- the two self-contained parts.
 
@@ -4079,6 +4150,14 @@ TOOLS: Tuple[Tool, ...] = (
          "non-blocking", "address", (),
          "studies/SPARSE_CHEMISTRY_P7_STUDY.md", _chemistry_p7,
          takes="pairs or nothing"),
+    # 18 December 2026 (Phase 354): the `leechlean` part address book,
+    # reached by a question beside the declaration address book.
+    Tool("lean parts", "reasoning.leech_lean", "the supplied leechlean part "
+         "lexer and address book, marks first: 438 of 438 Lean files "
+         "round-trip byte-exact, 39,992 parts at distinct Leech addresses, "
+         "and the permuted control losing the rank agreement", "address", (),
+         "studies/LEECH_LEAN_PARTS_STUDY.md", _lean_parts,
+         takes="a part key, or nothing for the part address book"),
     Tool("ghost census", "substrate.ghost_census", "the NOISE=0 census on "
          "the MOG, marks first: 262,144 vectors labelled twice, the tree "
          "alignment and the identity labelling", "address",
@@ -4380,6 +4459,10 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
      r"(?: of (?:the )?mog)?", "tool ghost census"),
     (r"(?:what is |what's |read |show |give me )?(?:the )?ubp lexicon",
      "tool ubp lexicon"),
+    (r"(?:what is |what are |what's |read |show |give me )?(?:the )?lean "
+     r"parts(?: book| study)?", "tool lean parts"),
+    (r"(?:what is |what's |give me )?(?:the )?address of (?:the )?lean "
+     r"part (.+)", "tool lean parts {1}"),
     (r"(?:what is |what's |read |show |give me )?(?:the )?rgb space",
      "tool rgb space"),
     # 15 December 2026 (Phase 293): the layer-escalation instrument.

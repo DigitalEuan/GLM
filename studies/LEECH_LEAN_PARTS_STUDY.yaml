@@ -1,0 +1,100 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 18 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: 5 of 5 marks P1-P5 met; 438 of 438 Lean files round-trip byte-exact with unchanged digests;
+  39,992 codebook parts at 39,992 distinct Leech addresses with 0 collisions, 0 not in the lattice and
+  0 energy mismatches; 29,386 of 34,366 distinct corpus token parts held, 4,980 not held (5,510 of 1,527,595
+  occurrences); rank agreement `474685303/526258160` undisplaced against the permuted control `88452717/174879037`.
+directives:
+- D7
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - reasoning/lean_parts.py
+  - reasoning/leech_lean.py
+  - reasoning/leech_lean_parts_tasks.py
+  - runtime/toolbox.py
+  - tools.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: LEECH_LEAN_PARTS_STUDY.md
+  test:
+  - test_connected_two.py
+  - test_idle_parts.py
+  - test_leech_lean.py
+  - test_leech_lean_parts.py
+  - test_wiring.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: LEECH_LEAN_PARTS_STUDY
+junctions: []
+last_altered: 18 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - P1
+  - P2
+  - P3
+  - P4
+  - P5
+  met:
+  - P1
+  - P2
+  - P3
+  - P4
+  - P5
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: Does the supplied item `leechlean`'s part lexer round-trip the tree's Lean corpus byte-exact,
+  and does every part of its codebook get a distinct Leech address, with the permuted codebook losing
+  the addressing?
+recomputed_by: '`glm_universal.reasoning.leech_lean.parts_report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-the-task-and-the-declaration
+  heading: 1. The task and the declaration
+- anchor: 2-what-was-built
+  heading: 2. What was built
+- anchor: 3-the-readings
+  heading: 3. The readings
+- anchor: 4-what-the-figures-do-and-do-not-say
+  heading: 4. What the figures do and do not say
+- anchor: 5-files-and-checks
+  heading: 5. Files and checks
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: The `leechlean` part lexer and address book — I3 taken and reached by a question
+verdict: Yes. The ported part lexer round-trips all 438 `.lean` files under `src/lean` byte-exact with
+  no file changed, in 1,527,595 tokens. The supplied codebook's 39,992 parts stand at 39,992 distinct
+  Leech lattice addresses, each with its recorded integer energy. Of the current tree's 34,366 distinct
+  token parts, 29,386 are held by the codebook at as many distinct addresses; 4,980 parts — mostly new
+  comments and new identifiers — are not held, are counted and named, and no address is invented for them.
+  The exact rank agreement between lattice energy and part count is `474685303/526258160` on the undisplaced
+  parts and `276753069/311666263` on all parts, against the permuted control's `88452717/174879037` and
+  `103928674/205763123`. All five marks P1-P5 hold, and the part address book is reached by `tool lean
+  parts`.
+wobble_deps: []

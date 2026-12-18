@@ -13,6 +13,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 18 December 2026 (Phase 354): added the row for `test_leech_lean_parts.py` (6 tests) -- the supplied `leechlean` part lexer and codebook: 438 of 438 Lean files round-trip byte-exact, 39,992 parts at distinct Leech addresses, the corpus coverage with 4,980 new parts named, the permuted control losing the rank agreement, marks P1-P5 and no float site.*
+
 *Last altered 18 December 2026 (Phase 353): added the row for `test_define_data_rank.py` (5 tests) -- a stored measurement is not a definition source in `define`, the three small controls, old answers kept, stored measurements untouched, marks D1-D5 and no float site.*
 
 *Last altered 18 December 2026 (Phase 351): added the row for `test_heldout_folds.py` (4 tests) -- folds dealt by path digest, the stable-add control, the shared rule with `confidence_curve`, stored measurements untouched, marks F1-F4 and no float site.*
@@ -496,6 +498,7 @@ if this README drifts from them.
 | `test_intake_census.py` | 17 | Tests for the intake census and the triage gain gate | — |
 | `test_layout.py` | 10 | The repository's faces, and the moves the map declares | — |
 | `test_leech_lean.py` | 8 | Tests for the `leechlean` item's six Lean files, as they stand in the tree | — |
+| `test_leech_lean_parts.py` | 6 | Tests for the Phase 354 `leechlean` part lexer and address book: 438 of 438 Lean files round-trip byte-exact, 39,992 codebook parts at distinct Leech addresses with exact energy, 29,386 of 34,366 corpus token parts held and 4,980 named, the permuted control losing the rank agreement, marks P1-P5, no float site and `tool lean parts` | 18 December 2026 |
 | `test_noisecore_engine.py` | 4 | Tests for the item's noise-core engine, digested against the tree's own | — |
 | `test_noisecore_primality.py` | 7 | Tests for the item's primality rule, measured against the tree's own | — |
 | `test_nowmoment_ladder.py` | 13 | Tests for the Construction Ladder's *rule*, read against the item's own table | — |

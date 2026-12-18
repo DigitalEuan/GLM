@@ -15,6 +15,9 @@ here, one module above the core, next to :mod:`glm_universal.figures`.
     PYTHONPATH=src python3 -m glm_universal.tools directives
     PYTHONPATH=src python3 -m glm_universal.tools signoff
 
+*Last altered 18 December 2026 (Phase 354: ``tools lean-parts`` reads the
+supplied ``leechlean`` part lexer and address book, marks P1-P5 first).*
+
 *Last altered 18 December 2026 (Phase 349: ``tools domains`` prints the
 positive-multiple comparison kept beside the census's post-hoc main reading).*
 
@@ -5121,6 +5124,52 @@ def _ubp_lexicon(args) -> int:
     return 0
 
 
+def _lean_parts(args) -> int:
+    """The supplied ``leechlean`` part lexer and part address book."""
+    from .reasoning import leech_lean as parts
+    if args.part:
+        got = parts.load().parts.get(args.part)
+        if got is None:
+            print(f"lean parts: refused -- no part {args.part!r} is in the "
+                  "supplied codebook")
+            return 1
+        print(f"lean part {got.key}: address {list(got.address)}, energy "
+              f"{got.energy}, count {got.count}, granularity "
+              f"{got.granularity}, displaced {got.displaced}")
+        return 0
+    report = parts.parts_report()
+    got = parts.marks(report)
+    counts = report["marks"]
+    if args.json:
+        print(json.dumps({"marks": counts,
+                          "detail": {name: {"statement": statement,
+                                             "held": held}
+                                     for name, statement, held in got},
+                          "report": report}, indent=1, sort_keys=True,
+                         default=str))
+        return 0
+    print("the marks, declared before the figures")
+    for name, statement, held in got:
+        print(f"  {name:4}  {'met' if held else 'MISSED':<7} {statement}")
+    print()
+    c, b, a = report["corpus"], report["codebook"], report["agreement"]
+    print(f"  Lean files            {c['files']} ({c['exact_round_trips']} "
+          f"byte-exact round trips, {c['tokens']} tokens)")
+    print(f"  corpus parts          {c['distinct_parts']} distinct, "
+          f"{c['held_parts']} held by the codebook, "
+          f"{len(c['missing_parts'])} not held")
+    print(f"  codebook              {b['parts']} parts, "
+          f"{b['distinct_addresses']} distinct Leech addresses, "
+          f"{b['displaced']} displaced")
+    print(f"  rank agreement        real {a['real']['all']['fraction']} "
+          f"(undisplaced {a['real']['undisplaced']['fraction']}); permuted "
+          f"{a['permuted']['all']['fraction']} (undisplaced "
+          f"{a['permuted']['undisplaced']['fraction']})")
+    print(f"  marks met            {counts['met']}/{counts['marks']}, "
+          f"missed: {', '.join(counts['missed'])}")
+    return 0
+
+
 # ---------------------------------------------------------------------------
 #  cognition
 # ---------------------------------------------------------------------------
@@ -8883,6 +8932,16 @@ def _parser() -> argparse.ArgumentParser:
              "the grade and the rank agreement")
     lexicon_line.add_argument("--json", action="store_true")
     lexicon_line.set_defaults(handler=_ubp_lexicon)
+
+    lean_parts_line = sub.add_parser(
+        "lean-parts",
+        help="the supplied leechlean part lexer and address book: the Lean "
+             "round trip, the distinct Leech addresses and the permuted "
+             "control, marks first (about 12 s)")
+    lean_parts_line.add_argument("--part", default="",
+                                 help="one part key to look up in the codebook")
+    lean_parts_line.add_argument("--json", action="store_true")
+    lean_parts_line.set_defaults(handler=_lean_parts)
 
     speech = sub.add_parser(
         "python-speech",

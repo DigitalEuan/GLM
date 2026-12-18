@@ -11,6 +11,8 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
+*Last altered 18 December 2026 (Phase 354, `WORK.yaml` row `supplied-items`: the supplied `leechlean` item's declared I3 figure is taken in `LEECH_LEAN_PARTS_STUDY.md`: the ported part lexer round-trips 438 of 438 Lean files byte-exact, the supplied codebook's 39,992 parts stand at 39,992 distinct Leech addresses with exact energy, 29,386 of 34,366 corpus token parts are held and 4,980 are counted and named, and the permuted control loses the rank agreement (`474685303/526258160` undisplaced against `88452717/174879037`); marks P1-P5 met with 6 focused tests, and `tool lean parts` / `tools lean-parts` reach the part address book. No held check ran; the supplied bytes, stored measurements and locked census are untouched, and no Lean verification is claimed).*
+
 *Last altered 18 December 2026 (Phase 353, `WORK.yaml` row `source-tiers`: a stored measurement is not a definition source in `define`: `knowledge/answer.py` skips `data file` candidates under both rankings while `source_of` keeps the label, and `DEFINE_DATA_RANK_STUDY.md` records 5 of 5 marks D1-D5 met with three small exact controls and 5 focused tests. A read-only live read shows 50 of 60 bold terms still answer, 48 answers unchanged, and the 2 old data-file answers changed; stored measurements were not retaken or changed, the census and full retake stay locked, and no held check or Lean verification is claimed).*
 
 *Last altered 18 December 2026 (Phase 352, `WORK.yaml` row `source-tiers`: the task plan is checked after Phase 351 and the next unblocked development task is prepared — decide whether a stored measurement is a definition source in `define`, with small exact controls declared before code, and carry the rule in `knowledge/answer.py`; the ship-the-confirmed-reading step and the stored measurements wait on the owner's release. No held check ran and no Lean verification is claimed).*
@@ -1284,7 +1286,18 @@ that need deeper investigation and fixing/testing.
     against itself and non-denestable nested roots stay undecided.     All five section checks hold there. The declared follow-up is taken in §9:
     `reasoning/exact_input.py` carries the pure-integer LLL recognizer
     (`tool recognize`) and the non-refinable approximate-input floor
-    (`tool measurement`), with 6 of 6 marks and 18 tests (45 in the study).
+    (`tool measurement`),     with 6 of 6 marks and 18 tests (45 in the study).
+
+    Phase 354 took the declared I3 figure of the supplied `leechlean` item's
+    Python half in
+    [`LEECH_LEAN_PARTS_STUDY.md`](studies/LEECH_LEAN_PARTS_STUDY.md): the ported
+    part lexer round-trips 438 of 438 Lean files byte-exact, the supplied
+    codebook's 39,992 parts stand at 39,992 distinct Leech addresses, 29,386 of
+    34,366 corpus token parts are held and 4,980 are counted and named, and the
+    permuted control loses the rank agreement (`474685303/526258160` undisplaced
+    against `88452717/174879037`); 5 of 5 marks P1-P5 met, and `tool lean parts`
+    reaches the part address book. The item stays at Lean written for the
+    owner's build.
 
 14. **The repository, reorganised to the directive** (the owner's revaluation,
     13 December 2026). The directive is stated at the head of

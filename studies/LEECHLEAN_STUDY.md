@@ -4,17 +4,19 @@
 
 **Question.** Does the supplied item `leechlean` help the GLM as it offers, once its tests pass, its finite claims are proved in Lean and its help is measured?
 
-**Verdict.** **Half taken.** The Lean half is in the tree: six files, imported by `AxiomAuditAll.lean`, read by `lean_check` (434 files, 9,818 declarations, OK) and read again by `tests/test_leech_lean.py` (8 tests) — **audited here, not built**, because this workspace has no Lean build to run. The Python half is left (§1), and the measurement of the help is not taken.
+**Verdict.** **Half taken.** The Lean half is in the tree: six files, imported by `AxiomAuditAll.lean`, read by `lean_check` (434 files, 9,818 declarations, OK) and read again by `tests/test_leech_lean.py` (8 tests) — **audited here, not built**, because this workspace has no Lean build to run. The Python half's declared I3 figure is now taken (`LEECH_LEAN_PARTS_STUDY.md`; Phase 354): 438 of 438 Lean files round-trip byte-exact through the ported part lexer, and the supplied codebook's 39,992 parts stand at 39,992 distinct Leech addresses with the permuted control losing the rank agreement. The full Python bridge is left (§1).
 
 Three things the round can already say. The import bug that stopped the item building as supplied is fixed and pinned by a test: the codec imports `LeechLeanGolay`, not `LechLeanGolay`. The codec's codeword literal is the extended Golay code: 4,096 distinct 24-bit words, each zero or of weight at least eight, closed under XOR with its twelve `[I12 | B]` rows. And the six files carry their claims in `theorem` form with no `sorry`, `admit`, `native_decide` or `axiom` outside a comment.
 
-**Deciding figure.** The measurement is declared in §3 (I3) and not taken: the share of the corpus's Lean files that the item's part lexer round-trips **byte-exact**, and whether every part gets a distinct address. Until the Python half is ported, no figure exists.
+**Deciding figure.** I3 taken (Phase 354, `LEECH_LEAN_PARTS_STUDY.md`): 438 of 438 Lean files round-trip **byte-exact**, 39,992 codebook parts stand at 39,992 distinct Leech addresses, and the permuted control loses the rank agreement (`474685303/526258160` undisplaced against `88452717/174879037`); marks P1-P5 met.
 
 **Recomputed by.** `glm_universal.lean_check.check_tree`
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
 ---
+
+*Last altered 18 December 2026 (Phase 354: I3 taken in `LEECH_LEAN_PARTS_STUDY.md` — the part lexer round trip, the injective codebook and the permuted control; the marks P1-P5 met).*
 
 *Created 9 December 2026 by `python3 -m glm_universal.intake scaffold leechlean` (directive D22). Every passage still marked as to be written is filled in, and the marks of §3 fixed, before any code of the round exists; the intake's measured gate refuses the study while any is left. Last altered 9 December 2026: Tier 0, §1 and the §3 marks filled from the six files in the tree and from `tests/test_leech_lean.py`. Last altered 10 December 2026: the tier-0 verdict reworded to the body's own words (audited here, not built) and the recomputed-by cell made a name that resolves.*
 
@@ -56,7 +58,7 @@ So this round takes the formal half, fixes the import that stopped it building, 
 |---|---|---|
 | I1 | the item's named tests | every named test passes (`intake advance leechlean tested`) — **met 9 December 2026**: `tests/test_leech_lean.py`, 8 tests, all passing, which read the six files: present, imported by the audit, every import resolving, the codec's import spelled right, 4,096 distinct codewords, distance, XOR closure, and no hole outside a comment |
 | I2 | the Lean obligations of §5 | every file is in the build, imported by `AxiomAuditAll.lean`, and the build record of `scripts/rebuild_lean.sh` (a passing `lake build`) matches it and every file it imports — **half met 9 December 2026**: all six are in the tree and imported by the audit, `lean_check` reads 434 files and 9,818 declarations, OK; the build record is the owner's, and nothing here is *built* |
-| I3 | the help it gives | **the figure:** the share of the corpus's Lean files that the item's part lexer round-trips byte-exact, and whether every part receives a distinct address. **The control:** the package's existing text path over the same files, and the item's codebook with its addresses permuted. **The bar:** every file round-trips byte-exact with no file changed, every part gets a distinct address, and the permuted control must lose the addressing — otherwise the addresses carry nothing a position does not. Not taken: the Python half is not ported |
+| I3 | the help it gives | **the figure:** the share of the corpus's Lean files that the item's part lexer round-trips byte-exact, and whether every part receives a distinct address. **The control:** the package's existing text path over the same files, and the item's codebook with its addresses permuted. **The bar:** every file round-trips byte-exact with no file changed, every part gets a distinct address, and the permuted control must lose the addressing — otherwise the addresses carry nothing a position does not. **Met, 18 December 2026** (`LEECH_LEAN_PARTS_STUDY.md`): 438 of 438 files round-trip byte-exact, 39,992 codebook parts at 39,992 distinct Leech addresses, and the permuted control loses the rank agreement; marks P1-P5 met |
 | I4 | no regression | the package's tests pass after absorption — the Lean half adds six files and two import lines, and `lean_check` and the touched tests are run |
 
 ## 4. Controls
@@ -124,7 +126,7 @@ TO WRITE.
 
 ## 8. The measurement
 
-Not yet taken.
+**I3 taken, 18 December 2026 (Phase 354).** The part lexer is ported into `reasoning/lean_parts.py` and the codebook is read by `reasoning/leech_lean.py`, reached by `tool lean parts` (see `LEECH_LEAN_PARTS_STUDY.md`): 438 of 438 `.lean` files under `src/lean` round-trip byte-exact with unchanged file digests (1,527,595 tokens); the supplied codebook's 39,992 parts stand at 39,992 distinct Leech addresses (0 collisions, 0 not in the lattice, 0 energy mismatches); 29,386 of 34,366 distinct corpus token parts are held and 4,980 are counted and named; the exact rank agreement between energy and count is `474685303/526258160` undisplaced and `276753069/311666263` all, against the permuted control's `88452717/174879037` and `103928674/205763123`; 5 of 5 marks P1-P5 hold. The full help measurement of §7 and the Lean build remain as declared.
 
 ## The folders, one at a time
 

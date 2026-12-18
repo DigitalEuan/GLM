@@ -1,6 +1,20 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — `leechlean` part lexer and address book (18 December 2026, Phase 354)
+
+**The line.** Review and push Phase 353, then pick a `source_material/ToDo` item that can be tested and made available to the GLM. The item is `leechlean`: take its declared I3 figure for the Python half.
+
+**Declared before code.** `reasoning/leech_lean_parts_tasks.py` fixes marks P1-P5, the bars (drop of at least 1/10, real undisplaced agreement at least 3/4) and the permutation seed `20261218`.
+
+**What was built.** `reasoning/lean_parts.py` is the port of the item's part lexer; `reasoning/leech_lean.py` reads the codebook exactly (no float) and reports P1-P5; `tool lean parts` and `tools lean-parts` reach the part address book; `test_leech_lean_parts.py` adds 6 tests; `LEECH_LEAN_PARTS_STUDY.md` holds the declaration and readings; `LEECHLEAN_STUDY.md` §3 I3 and §8 record the taken figure; the intake record has the `glm_use` and updated next step.
+
+**Seen.** 438 of 438 Lean files round-trip byte-exact with unchanged digests (1,527,595 tokens); 39,992 codebook parts at 39,992 distinct Leech addresses, 0 not in the lattice, 0 energy mismatches; 29,386 of 34,366 distinct corpus token parts held and 4,980 counted and named; exact rank agreement `474685303/526258160` undisplaced and `276753069/311666263` all against the permuted control `88452717/174879037` and `103928674/205763123`; marks P1-P5 met; `GLM.py -q "what are the lean parts"` answers through the toolbox. Phase 353 review: two small simplifications (dropped an order-dependent `SOURCES` check and a tautological test assertion) and pushed as `e52faf97`.
+
+**Not run.** No held check ran; the supplied item's bytes, stored measurements and locked census are untouched; no Lean verification is claimed (the item stays at Lean written). Pre-existing failures at HEAD in `test_connected_two.py` (wiring census of 17 unrelated modules and one phrased battery question) were confirmed on a clean worktree.
+
+**Next.** `source-tiers`: read `similar`, the word address, context sets and the respeller's vocabulary by tier with small exact controls declared before code; ship the confirmed reading and retake stored measurements on the owner's release. The `leechlean` owner build and full Python bridge stay open.
+
 ## No round in flight — stored measurements are not definition sources (18 December 2026, Phase 353)
 
 **The line.** Take the prepared `source-tiers` task: decide whether a stored measurement is a definition source in `define`, declare small exact controls before code, run the focused checks, and do not retake stored measurements or the locked census.
