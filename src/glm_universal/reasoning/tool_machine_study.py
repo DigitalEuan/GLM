@@ -5,10 +5,10 @@ number computed in GLM-BAT.
 
 *Created 31 October 2026.*
 
-*Last altered 18 December 2026 (Phase 359: :data:`LEECH_UNCOUNTED` names the
-origin shell (norm 0, tool key 0), the one `tool llvq` shell row the machine
-does not count -- Phases 230, 357, 358 and 359 count every positive shell
-(norms 6, 8, 10 and 12), and the tool catalogues no shell beyond them).*
+*Last altered 18 December 2026 (Phase 363: :data:`LEECH_UNCOUNTED` names the
+shell of norm 14 (tool key 56), outside `tool llvq`'s catalogue, because
+Phase 363 counts the origin shell (norm 0, key 0) too and the machine now
+counts every shell the tool lists).*
 
 *Last altered 18 December 2026 (Phase 358: :data:`LEECH_UNCOUNTED` names norm
 12, a shell the machine still does not count -- Phases 230, 357 and 358 count
@@ -105,10 +105,11 @@ LEECH_TEXTS: Tuple[str, ...] = (
     "the number of vectors of norm 4 in the leech lattice plus 1",
 )
 
-#: A Leech text whose shell the machine does not count (kept carried): the
-#: origin shell (norm 0, tool key 0), the one tool llvq row left with no rule.
-LEECH_UNCOUNTED: Tuple[str, ...] = (
-    "the number of vectors of norm 0 in the leech lattice plus 1",
+#: A shell the machine does not count (kept carried): norm 14, tool key 56,
+#: outside `tool llvq`'s catalogue (the origin shell is counted since Phase
+#: 363).
+LEECH_UNCOUNTED: Tuple[Tuple[str, str], ...] = (
+    ("the shell of norm 14 (tool key 56, outside the catalogue)", "56"),
 )
 
 LEECH_LEAN_FILE: str = "LeechMachine.lean"
@@ -532,7 +533,7 @@ def leech_part(session) -> Dict[str, object]:
         return [s.index for s in chain.steps if s.op == "planned" and
                 "tool llvq" in str(s.detail.get("recompute"))]
 
-    for text in LEECH_TEXTS + LEECH_UNCOUNTED:
+    for text in LEECH_TEXTS:
         a = sw.answer(session, text)
         if not a.answered:
             failures.append(f"unanswered: {text}")
@@ -544,10 +545,6 @@ def leech_part(session) -> Dict[str, object]:
             off = pl.check_chain(chain, say=False, read=True, files=seed)
         with switches(True):
             on = pl.check_chain(chain, say=False, read=True, files=seed)
-        if text in LEECH_UNCOUNTED:
-            g["uncounted_carried"] += bool(ks) and all(
-                k in on["carried"] for k in ks) and on["admitted"]
-            continue
         g["answered"] += 1
         values[text] = str(chain.answer)
         g["admitted"] += on["admitted"]
@@ -567,6 +564,14 @@ def leech_part(session) -> Dict[str, object]:
             g["lies_found"] += ok
             if not ok:
                 failures.append(f"lie: {text}")
+    for label, key in LEECH_UNCOUNTED:
+        rec = ("tool", "tool llvq", "entry", "shell_counts", key)
+        chain = held_out_chain(label, rec, Fraction(0))
+        seed = cr.seed_files(chain, session)
+        with switches(True):
+            c = pl.check_chain(chain, say=False, read=True, files=seed)
+        g["uncounted_carried"] += int(bool(c["carried"]) and
+                                      c["admitted"] and 1 in c["carried"])
     g["values"] = values
     g["failures"] = failures
     return g

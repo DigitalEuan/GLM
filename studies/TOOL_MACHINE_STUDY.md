@@ -183,11 +183,11 @@ rule this round declared and counted every shell; Phase 166
 * *`π`'s enclosure is a declared constant (Mathlib's proved bounds), where a
   series the machine sums would make it computed like `e`* (the line Phase 166
   quotes and took).
-* The origin shell (norm 0, tool key 0), the one `tool llvq` shell row
-  GLM-BAT does not count (it counts the minimal shell, and since Phase 230
+* ~~The origin shell (norm 0, tool key 0), the one `tool llvq` shell row
+  GLM-BAT does not count~~ (it counts the minimal shell, and since Phase 230
   the second: §7.4.1; since Phase 357 the third: §7.4.4; since Phase 358 the
-  fourth: §7.4.5; since Phase 359 the fifth: §7.4.6), and the tool catalogues
-  no positive shell beyond it.
+  fourth: §7.4.5; since Phase 359 the fifth: §7.4.6; since Phase 363 the
+  origin: §7.4.7). The tool catalogues no positive shell beyond the fifth.
 * The census cached by digest: a kissing-number question costs machine steps.
   *Re-read 12 December 2026 (Phase 229):* the program the tree generates halts
   after **327,534** steps in both the plain and the jumped reading, so the
@@ -587,6 +587,62 @@ stops at the fifth. The stored readings that record a step count are not
 re-taken: the owner holds the re-takes.
 
 *Last altered 18 December 2026 (Phase 359).*
+
+### 7.4.7 The origin shell, counted by the machine (Phase 363)
+
+**What is counted now.** `tool llvq` catalogues six shells, from the origin
+(key 0, count 1) to the fifth shell (key 48, count 34,417,656,000). GLM-BAT
+counts the five positive shells; the origin shell is the one row left with no
+rule. It counts the origin shell now from the lattice's definition alone: a
+vector's squared norm is a sum of 24 squares, none negative, so the sum is 0
+only when every coordinate is 0. The rule is one line, `1`, and the program
+reads no census.
+
+**The marks, declared before the run** (D13).
+
+| mark | what it asks | pass mark | read |
+|---|---|---|---|
+| **T1** | the machine reaches the origin shell from the definition alone | halts, exit 0, output `1/1` | missed: the first run wrote `1` in `s1.txt`; the ladder renders a denominator-1 value without `/1` (see T1′) |
+| **T1′** | the same check, amended after the first run and before the second | halts, exit 0, output `1` in `s1.txt` | met: **33** steps in a one-step plan, output `1` in `s1.txt`, exit 0; the program has 34 lines |
+| **T2** | the rule agrees with the code's shell catalogue and the tool row | `leech_shells` norm-0 count = `tool llvq` key 0 = 1 | met: `shell_count(0)` 1, `LEECH_SHELLS[0]` `(0, 1, 'the origin')` |
+| **T3** | a plan reaches it within the stage budget | halts and admits, at most 200,000 steps | met: **33** steps, admitted |
+| **T4** | a plan reads no Golay census | no `GOLAY` call and no census counter read | met: no `GOLAY` or `YNALL`/`YN8`/`YN12`/`YN16` line in the program |
+| **C1** | a claim wrong at the origin shell (0 and 2) is refused (control) | not admitted | met: both refused |
+| **C2** | a shell outside the machine's rules (key 56, norm 14) stays carried (control) | computed `[]`, carried `[1]` | met: computed `[]`, carried `[1]` |
+
+**The amendment (T1′).** The first pre-registration wrote T1's output as
+`1/1`. The ladder renders an integer value with no `/1`
+(`stepwise_script.render_value`), so the first run wrote `1` in `s1.txt`.
+After that run and before the second, T1′ was declared with the output written
+as `1` in `s1.txt`. The second run of `test_tool_machine.py` measures T1′.
+All marks except the original T1 wording are met.
+
+The G1 control `LEECH_UNCOUNTED` moves from the origin shell to key 56
+(norm 14), because the machine counts every `tool llvq` shell row after this
+round. `tool llvq` still catalogues no positive shell beyond the fifth.
+
+**The cost and read.** The one-step plan costs **33** machine steps and 34
+lines, with no Golay census. The live G1 read gives 4 of 4 texts answered and
+admitted, 4 of 4 lies found, and `uncounted_carried` **1** of 1 (key 56).
+Measured on 18 December 2026 with `tests/test_tool_machine.py` (**27 passed,
+1 skipped**).
+
+**Review (18 December 2026).** Fresh-eyes review found that the first
+pre-registration's T1 wording (`1/1`) did not match the ladder's output (`1`).
+It restored that original wording as a missed mark, declared T1′ before the
+second run, and the second run passed (27 passed, 1 skipped in 116.94 s). The
+test condition `[1] == on["carried"]` became `on["carried"] == [1]`; no other
+code changed.
+
+**Not claimed.** The rule is worked out here, not proved in Lean, and no Lean
+file is written for it. The stored readings that record a step count are not
+re-taken: the owner holds the re-takes.
+
+*Last altered 18 December 2026 (Phase 363).*
+
+*Last altered 18 December 2026 (Phase 363: §7.4.7 new -- GLM-BAT counts the
+origin Leech shell, 1, from the definition alone in 33 steps, no census read;
+G1 control moves to norm 14, key 56).*
 
 ### 7.5 State of the files at this reconstruction (31 October 2026)
 

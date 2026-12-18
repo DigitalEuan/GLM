@@ -1,6 +1,50 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — GLM-BAT counts the origin Leech shell (18 December 2026, Phase 363)
+
+**The line.** After reviewing and pushing Phase 362 (`f5d33ec8`), take the named
+open gap of `machine-reading` (`TOOL_MACHINE_STUDY.md` §7.4, `STATUS.md` §2.1
+item 2): the origin Leech shell (norm 0, tool key 0) is counted by the tool and
+not by the machine. Substrate facts stay unsaid.
+
+**Declared before code.** `studies/TOOL_MACHINE_STUDY.md` §7.4.7 declares the
+rule (a squared norm is a sum of 24 nonnegative squares, so 0 means every
+coordinate is 0 and the count is 1, with no census read), the marks T1–T4,
+controls C1 and C2, and the G1 control move to norm 14 (tool key 56).
+
+**What was built.** `reasoning/tool_machine.py` accepts `entry shell_counts 0`
+and writes the origin-shell rule and `SET /A T1N=1`, `SET /A T1D=1` with no
+`CALL :GOLAY`; the docstrings name the rule. `reasoning/tool_machine_study.py`
+counts the four stored texts as before and keeps one uncounted shell (norm 14,
+key 56) carried through a direct chain. `tests/test_tool_machine.py` replaces
+the origin-shell carried control with the origin-shell computed test (33
+steps, no census line, wrong claims 0 and 2 refused), moves the outside-
+catalogue control to key 56, and moves G1's control test to norm 14;
+`TOOL_MACHINE_STUDY.md` §7.4 and §7.4.7, `STATUS.md`, `WORK.yaml` and the
+tests README are updated.
+
+**Seen.** Marks T1–T4, C1 and C2 met. The one-step plan halts at 33 machine
+steps, exit 0, output `1` in `s1.txt`, admitted with computed `[1]` and no
+carried step; the program has 34 lines and no `GOLAY` or `YN` counter line;
+`leech_shells.shell_count(0)` is 1 and `LEECH_SHELLS[0]` is
+`(0, 1, 'the origin')`; claims 0 and 2 are refused; key 56 stays carried.
+The live G1 read gives 4 of 4 answered and admitted, 4 of 4 lies found, and
+`uncounted_carried` 1 of 1. `test_tool_machine.py` 27 passed, 1 skipped in
+117.12 s. Fresh-eyes review before the push found that the first T1 pre-
+registration said output `1/1` while the ladder writes `1`; it restored that
+mark as missed and declared T1′ (`output 1 in s1.txt`) before the second run,
+which passed 27 tests (1 skipped) in 116.94 s.
+
+**Not run.** No held check ran; no stored measurement was written or retaken;
+no Lean file was written and no Lean verification is claimed; substrate facts
+and factorise above 10^8 stay unsaid; the stored step-count readings wait on
+the owner's release.
+
+**Next.** The `machine-reading` row stays ready: substrate facts are not yet
+said as GLM-BAT, the `llvq` citation waits, and the stored step-count readings
+wait on the owner's release.
+
 ## No round in flight — the typed planner's factorise certificate plans as GLM-BAT (18 December 2026, Phase 362)
 
 **The line.** After pushing Phase 361 (`2ac7e8d0`), take the next named gap of

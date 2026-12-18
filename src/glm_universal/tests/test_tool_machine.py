@@ -20,6 +20,10 @@ These tests pin:
 * the **switch off** carries the tool step;
 * the **stored measurement** (the original module's record).
 
+*Last altered 18 December 2026 (Phase 363: the origin Leech shell counted by
+the machine from the definition alone, no Golay census read, the plan that
+admits it, and the G1 control moved to norm 14 outside the tool's catalogue).*
+
 *Last altered 18 December 2026 (Phase 359: the fifth Leech shell counted by
 the machine, its rule read back at every weight, the plan that admits it, and
 five shells in one walk).*
@@ -258,13 +262,37 @@ def test_the_machine_takes_the_third_shell_in_a_plan():
     assert not d["admitted"]
 
 
-def test_a_shell_the_machine_does_not_count_stays_carried():
-    """Control: the origin shell (tool key 0), the one tool llvq row with no
-    rule, stays carried; it is not computed or checked."""
-    rec = ("tool", "tool llvq", "entry", "shell_counts", "0")
-    chain = tms.held_out_chain("the origin Leech shell", rec, Fraction(1))
+def test_a_shell_outside_the_machines_rules_stays_carried():
+    """Control: tool key 56 (norm 14, outside `tool llvq`'s catalogue) has no
+    rule and stays carried; it is not computed or checked."""
+    rec = ("tool", "tool llvq", "entry", "shell_counts", "56")
+    chain = tms.held_out_chain("the norm-14 Leech shell", rec, Fraction(0))
     c = pl.check_chain(chain, say=False, read=True, files=_FILES)
     assert c["computed"] == [] and c["carried"] == [1]
+
+
+def test_the_origin_shell_counts_one_without_the_census():
+    """Phase 363: the machine counts the origin shell (tool key 0, value 1)
+    from the definition alone -- squared norm 0 is all coordinates 0 -- and
+    reads no Golay census; the count agrees with the code's catalogue and the
+    tool's first shell row; wrong claims 0 and 2 are refused."""
+    from glm_universal.reasoning import leech_shells as ls, llvq as lq
+    assert ls.shell_count(0) == 1
+    assert lq.LEECH_SHELLS[0][:2] == (0, 1)
+    rec = ("tool", "tool llvq", "entry", "shell_counts", "0")
+    chain = tms.held_out_chain("the origin Leech shell", rec, Fraction(1))
+    c = pl.check_chain(chain, say=False, read=True, files=_FILES,
+                       ladder=True)
+    assert c["carried"] == [] and c["computed"] == [1]
+    assert c["status"] == "halted" and c["exit"] == 0 and c["admitted"]
+    assert 0 < c["machine_steps"] <= pl.BUDGET
+    program = "\n".join(c["ladder"].lines)
+    for word in ("GOLAY", "YNALL", "YN8", "YN12", "YN16"):
+        assert word not in program, word
+    for wrong in (Fraction(0), Fraction(2)):
+        d = pl.check_chain(pl.lie_chain(chain, 1, wrong), say=False,
+                           read=True, files=_FILES)
+        assert not d["admitted"]
 
 
 def test_the_fourth_leech_shell_from_the_same_census():
@@ -415,22 +443,15 @@ def test_five_shells_are_one_walk_of_the_census():
 
 
 def test_the_uncounted_shell_the_g1_control_names_stays_carried():
-    """G1's control: the text `LEECH_UNCOUNTED` names must be a shell the
-    machine still does not count. The constant named norm 6 after Phase 230
-    counted it, so the live G1 read carried none of it (Phase 357 review);
-    since Phase 359 counts every positive shell the tool lists, it names the
-    origin shell (norm 0)."""
-    from glm_universal.runtime import stepwise as sw
-    from glm_universal.reasoning import carried_read as cr
-    session = tms._session()
-    a = sw.answer(session, tms.LEECH_UNCOUNTED[0])
-    assert a.answered
-    ks = [s.index for s in a.chain.steps if s.op == "planned" and
-          "tool llvq" in str(s.detail.get("recompute"))]
-    assert ks
-    seed = cr.seed_files(a.chain, session)
-    on = pl.check_chain(a.chain, say=False, read=True, files=seed)
-    assert on["admitted"] and all(k in on["carried"] for k in ks)
+    """G1's control: `LEECH_UNCOUNTED` must name a shell the machine still does
+    not count, kept carried. The constant named norm 6 after Phase 230 counted
+    it (Phase 357 review), then the origin shell after Phase 363 counted it;
+    it now names norm 14 (tool key 56), outside `tool llvq`'s catalogue."""
+    label, key = tms.LEECH_UNCOUNTED[0]
+    rec = ("tool", "tool llvq", "entry", "shell_counts", key)
+    chain = tms.held_out_chain(label, rec, Fraction(0))
+    on = pl.check_chain(chain, say=False, read=True, files=_FILES)
+    assert on["admitted"] and on["computed"] == [] and on["carried"] == [1]
 
 
 def test_three_shells_are_one_walk_of_the_census():

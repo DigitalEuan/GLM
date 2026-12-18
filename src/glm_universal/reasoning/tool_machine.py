@@ -3,6 +3,11 @@ out (Phase 163).
 
 *Created 19 October 2026.* Last altered 19 October 2026 (Phase 166: ``pi`` summed by the machine; the kissing number's REM line cites ``GLM.LeechKissing``).
 
+*Last altered 18 December 2026 (Phase 363: the machine counts the origin
+Leech shell too -- ``entry shell_counts 0`` -- from the lattice's definition
+alone: a squared norm 0 is all coordinates 0, so the count is 1 and no census
+is read).*
+
 *Last altered 18 December 2026 (Phase 359: the machine counts the fifth Leech
 shell too -- ``entry shell_counts 48`` -- from the same census, by the same
 dodecad and octad counters the third shell reads).*
@@ -104,9 +109,11 @@ that what the GLM answers is what its own machine computed
   writes only when a rule reads it (§7.4.5).  Since Phase 359 the machine
   counts the **fifth** shell too (``entry shell_counts 48``, the tool's norm
   48: 34,417,656,000 vectors), by the same counters the third shell reads
-  (§7.4.6).  The machine now counts every positive shell `tool llvq`
-  catalogues; the origin shell (``entry shell_counts 0``) has no rule, so in
-  a chain it stays carried.
+  (§7.4.6).  Since Phase 363 the machine counts the **origin** shell too
+  (``entry shell_counts 0``, the tool's norm 0: 1 vector): a squared norm is
+  a sum of 24 nonnegative squares, so it is 0 only when every coordinate is
+  0; the count is 1 and no census is read (§7.4.7).  The machine now counts
+  every shell `tool llvq` catalogues.
 * **The rest.**  A conversion is the amount (read from the question) times the
   declared factors; an axiom's ``^`` is the power it means; ``choose`` copies
   the branch the machine's own verdict selects, and stops when the verdict
@@ -297,7 +304,8 @@ def handles(step) -> bool:
             return True
         if kind == "llvq":
             return tuple(r[2:4]) == ("value", "kissing_number") or \
-                tuple(r[2:5]) in (("entry", "shell_counts", "16"),
+                tuple(r[2:5]) in (("entry", "shell_counts", "0"),
+                                  ("entry", "shell_counts", "16"),
                                   ("entry", "shell_counts", "24"),
                                   ("entry", "shell_counts", "32"),
                                   ("entry", "shell_counts", "40"),
@@ -802,6 +810,13 @@ def _figure(b, kind: str, args, sel: Sequence[str], k: int) -> str:
             raise Unsaid("best selector")
         return t
     if kind == "llvq":
+        if tuple(sel) == ("entry", "shell_counts", "0"):
+            b.lines += [
+                "REM the origin shell (sum of squares 0): every coordinate's "
+                "square is nonnegative and the sum is 0 only when every "
+                "coordinate is 0, so the origin is the one vector",
+                f"SET /A {t}N=1", f"SET /A {t}D=1"]
+            return t
         if tuple(sel) == ("entry", "shell_counts", "48"):
             _shell_lines(
                 b, t,
