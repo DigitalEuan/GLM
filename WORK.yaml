@@ -542,6 +542,13 @@
 # verification or submission is claimed, and the census and full retake stay
 # locked).
 
+# Also 18 December 2026 (Phase 341: the domains question shape is described in
+# `language.descriptions.DOMAINS_QUESTION` with optional `where` and a
+# declared context slot, and `engineering.domains.read_question` reads it
+# through the generic slot-shape matcher; all eight declared contexts are
+# carried, old answers and marks hold, and `CONTEXT_LANGUAGE_STUDY` holds
+# 5 of 5 marks L1-L5 with 5 tests).
+#
 # Also 18 December 2026 (Phase 340: the stored-energy reading of the
 # capacitor context is said in words: `energy-stored-capacitor` declares the
 # reading "the energy after a steady current has charged the capacitor, with
@@ -562,28 +569,32 @@
 # contexts are unchanged).
 
 schema: glm-work/v1
-last_altered: 18 December 2026  # Phase 340: stored-energy reading said in words
+last_altered: 18 December 2026  # Phase 341: declared contexts read through language descriptions
 
 # The active task card: tools brief prints this first.  The row names one
 # entry below; the focus, next action, files and checks stay structured.
 active_task:
   row: domain-wheels
-  phase: 340
-  focus: "Take the next domain-wheels item: say the capacitor's stored-energy reading in words and keep the other contexts, old probes and coupling marks unchanged."
-  next_action: "Read the declared contexts through the language descriptions, offer them at a nearest tie (`which energy is meant?`), and take the naive control wheel pair by wheel pair; the union census's code still reads its declaration more narrowly than its words."
+  phase: 341
+  focus: "Take the next domain-wheels item: read the declared contexts through the language descriptions' slot shapes and keep the old parse boundaries and answers."
+  next_action: "Offer the declared contexts at a `nearest` tie (`which energy is meant?`) and take the naive control wheel pair by wheel pair; the union census's code still reads its declaration more narrowly than its words."
   files:
     - WORK.yaml
     - STATUS.md
     - WHITEBOARD.md
-    - studies/CONTEXT_READING_STUDY.md
-    - studies/CONTEXT_READING_STUDY.yaml
+    - studies/CONTEXT_LANGUAGE_STUDY.md
+    - studies/CONTEXT_LANGUAGE_STUDY.yaml
     - studies/CONTEXT_FRAMES_STUDY.md
-    - src/glm_universal/engineering/context_frames.py
-    - src/glm_universal/engineering/context_reading.py
-    - src/glm_universal/tests/test_context_reading.py
+    - src/glm_universal/language/descriptions.py
+    - src/glm_universal/language/build.py
+    - src/glm_universal/language/question.py
+    - src/glm_universal/language/__init__.py
+    - src/glm_universal/engineering/domains.py
+    - src/glm_universal/engineering/context_language.py
+    - src/glm_universal/tests/test_context_language.py
     - src/glm_universal/tests/README.md
   checks:
-    - "PYTHONPATH=src .venv/bin/python -m pytest src/glm_universal/tests/test_context_reading.py src/glm_universal/tests/test_context_couplings.py src/glm_universal/tests/test_context_frames.py src/glm_universal/tests/test_domains.py -q"
+    - "PYTHONPATH=src .venv/bin/python -m pytest src/glm_universal/tests/test_context_language.py src/glm_universal/tests/test_domains.py src/glm_universal/tests/test_context_frames.py src/glm_universal/tests/test_context_couplings.py src/glm_universal/tests/test_context_reading.py src/glm_universal/tests/test_language.py -q"
     - "PYTHONPATH=src .venv/bin/python -m glm_universal.corpus.study_manifest --check"
     - "PYTHONPATH=src .venv/bin/python -m glm_universal.tools brief --check"
     - "PYTHONPATH=src .venv/bin/python -m glm_universal.tools dates"
@@ -763,7 +774,7 @@ items:
     stage: ready
     studies: [CONTEXT_FRAMES_STUDY, CONTEXT_COUPLINGS_STUDY, DOMAIN_WHEELS_STUDY]
     read: "CONTEXT_FRAMES_STUDY.md §7.5; CONTEXT_COUPLINGS_STUDY.md §1; DOMAIN_WHEELS_STUDY.md §7.5"
-    next: "Phase 338 declared the two other couplings in `CONTEXT_COUPLINGS_STUDY.md`: `wave-drive` (a wave drives the oscillator, joining `angle` across W9/W13) and `generator-lc` (a generator drives the lc circuit, joining `angular_frequency` across W13/W14), with 5 of 5 marks K1-K5 met and 5 tests; Phase 339 review fixed the file dates and the module note, pointed the stale `CONTEXT_FRAMES_STUDY` notes to this study, and shared one summary helper, with 38 focused tests passing; Phase 340 says the stored-energy reading in words in `CONTEXT_READING_STUDY.md`, with 4 of 4 marks R1-R4 met and 4 tests. Open: read the declared contexts through the language descriptions, offer them at a `nearest` tie (`which energy is meant?`), and take the naive control wheel pair by wheel pair; the union census's code still reads its declaration more narrowly than its words."
+    next: "Phase 338 declared the two other couplings in `CONTEXT_COUPLINGS_STUDY.md`: `wave-drive` (a wave drives the oscillator, joining `angle` across W9/W13) and `generator-lc` (a generator drives the lc circuit, joining `angular_frequency` across W13/W14), with 5 of 5 marks K1-K5 met and 5 tests; Phase 339 review fixed the file dates and the module note, pointed the stale `CONTEXT_FRAMES_STUDY` notes to this study, and shared one summary helper, with 38 focused tests passing; Phase 340 says the stored-energy reading in words in `CONTEXT_READING_STUDY.md`, with 4 of 4 marks R1-R4 met and 4 tests; Phase 341 describes the domains shape and its context slot in `language.descriptions.DOMAINS_QUESTION` and reads all eight declared contexts through the generic matcher in `CONTEXT_LANGUAGE_STUDY.md`, with 5 of 5 marks L1-L5 met and 5 tests. Open: offer them at a `nearest` tie (`which energy is meant?`), and take the naive control wheel pair by wheel pair; the union census's code still reads its declaration more narrowly than its words."
 
   - id: source-tiers
     marker: "6"

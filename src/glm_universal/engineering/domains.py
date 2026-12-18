@@ -44,6 +44,10 @@ registry (glm_universal/wheels) and engineering/union.py.  The battery and
 the labels of §§2.4-2.5 lived in ``evaluation/domain_cases.py``, which was
 lost with this module and is not reconstructed here: without it D1 and D3
 are reported not measured (missed).*
+
+*Last altered 18 December 2026 (Phase 341: read_question reads the described
+DOMAINS_QUESTION shape and its declared context slot through
+language.build.match; the old parse boundaries are kept).*
 """
 from __future__ import annotations
 
@@ -462,10 +466,6 @@ def derive_domains(target: str, inputs: Sequence[str],
                         naive=naive.formula, **base)
 
 
-_QUESTION = re.compile(r"^(?:derive|express) (.+?) (?:from|in terms of) (.+?) "
-                       r"across domains(?: where (.+))?$")
-
-
 def _name(words: str) -> str:
     w = re.sub(r"^(?:the|a|an)\s+", "", words.strip())
     return re.sub(r"\s+", "_", w)
@@ -473,16 +473,33 @@ def _name(words: str) -> str:
 
 def read_question(text: str) -> Optional[Tuple[str, Tuple[str, ...], Optional[str]]]:
     """``(target, inputs, where-clause)`` of an *across domains* question
-    (lower-cased, trailing punctuation dropped), or ``None``."""
+    (lower-cased, trailing punctuation dropped), or ``None``.
+
+    The shape is read off ``language.descriptions.DOMAINS_QUESTION`` by the
+    generic slot-shape matcher; the declared context clause is carried in
+    the ``context`` slot and read by :mod:`context_frames`."""
+    from ..language.build import Match, match
+    from ..language.descriptions import DOMAINS_QUESTION
     t = re.sub(r"\s+", " ", text.strip().lower().rstrip("?.! "))
-    m = _QUESTION.match(t)
-    if not m:
+    out = match(DOMAINS_QUESTION, t)
+    if not isinstance(out, Match):
         return None
-    target, rest, where = m.group(1), m.group(2), m.group(3)
-    parts = [p for p in re.split(r",\s*(?:and\s+)?|\s+and\s+", rest) if p.strip()]
+    fills = out.fills
+    if "where" in out.surfaces:
+        context = re.sub(r"\s+,", ",", " ".join(fills["context"].split()))
+        if not context:
+            return None
+        where: Optional[str] = context
+    else:
+        if fills["context"]:
+            return None
+        where = None
+    target = _name(fills["target"])
+    parts = [fills[name] for name in ("input1", "input2", "input3")
+             if fills[name]]
     if not 1 <= len(parts) <= 3:
         return None
-    return _name(target), tuple(_name(p) for p in parts), where
+    return target, tuple(_name(p) for p in parts), where
 
 
 def frame_domains(t: str):

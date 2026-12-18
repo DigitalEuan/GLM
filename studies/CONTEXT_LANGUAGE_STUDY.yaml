@@ -1,0 +1,91 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 18 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: '5 of 5 marks L1-L5 met: 1 described shape with 1 context slot, 8 of 8 declared contexts
+  read through it, 0 old probe or mark changes, 0 moved boundaries, 0 float sites; 5 tests pass in `test_context_language.py`.'
+directives: []
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - engineering/context_frames.py
+  - engineering/context_language.py
+  - engineering/domains.py
+  - language/build.py
+  - language/descriptions.py
+  - language/question.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: CONTEXT_LANGUAGE_STUDY.md
+  test:
+  - test_context_couplings.py
+  - test_context_frames.py
+  - test_context_language.py
+  - test_context_reading.py
+  - test_domains.py
+  - test_language.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: CONTEXT_LANGUAGE_STUDY
+junctions: []
+last_altered: 18 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - L1
+  - L2
+  - L3
+  - L4
+  - L5
+  met:
+  - L1
+  - L2
+  - L3
+  - L4
+  - L5
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: Can the across-domains question shape, with its declared context clause, be read through the
+  language descriptions' slot shapes instead of the engineering frame's regular expression, without moving
+  any old answer?
+recomputed_by: '`glm_universal.engineering.context_language.context_language_report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-the-shape-described
+  heading: 1. The shape, described
+- anchor: 2-the-marks
+  heading: 2. The marks
+- anchor: 3-files-and-checks
+  heading: 3. Files and checks
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: Context language — the declared contexts read through the question shape
+verdict: Yes. `language.descriptions.DOMAINS_QUESTION` describes the across-domains shape with slots for
+  the target, one to three inputs, and an optional context after an optional `where`. `engineering.domains.read_question`
+  now uses the generic slot-shape matcher. All eight declared context phrases are carried in the `context`
+  slot and read by `context_frames`, the old probes and marks still hold, and no-context questions keep
+  their exact old parse and boundaries.
+wobble_deps: []

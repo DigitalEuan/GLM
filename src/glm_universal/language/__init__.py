@@ -37,6 +37,8 @@ generic matcher serves every described shape.
     query surface that reads a question with no hand-written phrase in the
     path.
 
+*Last altered 18 December 2026 (Phase 341: DOMAINS_QUESTION and the engineering frame description exports are added).*
+
 ``RequestProject/GLM/Question.lean`` proves the part of the matching that is
 not a measurement: that matching a written question returns the slots it was
 written from, that a shape whose opening is absent refuses, that a match
@@ -60,7 +62,9 @@ from .nested import (DegreeOperator, NestedDecline, NestedMatch,
 from .descriptions import (ANALOGY_QUESTION, COMPARATIVE_QUESTION,
                            COMPARE_LIST_QUESTION, COMPARE_QUESTION,
                            COURTESY_PREAMBLE, DERIVE_QUESTION,
-                           DESCRIBED_KINDS, INFIX_KINDS, INFIX_QUESTIONS,
+                           DESCRIBED_KINDS, DOMAINS_QUESTION,
+                           ENGINEERING_KINDS, ENGINEERING_QUESTIONS,
+                           INFIX_KINDS, INFIX_QUESTIONS,
                            MEASURE_QUESTION, NESTED_KINDS, NESTED_QUESTIONS,
                            QUESTIONS, STANDARD_PREAMBLE,
                            TASK_QUESTION, VERIFY_QUESTION, described_kinds,
@@ -86,7 +90,9 @@ __all__ = [
     "NestedSide", "NestedSpec", "match_nested",
     "ANALOGY_QUESTION", "COMPARATIVE_QUESTION", "COMPARE_LIST_QUESTION",
     "COMPARE_QUESTION", "COURTESY_PREAMBLE",
-    "DERIVE_QUESTION", "DESCRIBED_KINDS", "INFIX_KINDS", "INFIX_QUESTIONS",
+    "DERIVE_QUESTION", "DESCRIBED_KINDS", "DOMAINS_QUESTION",
+    "ENGINEERING_KINDS", "ENGINEERING_QUESTIONS",
+    "INFIX_KINDS", "INFIX_QUESTIONS",
     "MEASURE_QUESTION", "NESTED_KINDS", "NESTED_QUESTIONS",
     "QUESTIONS", "STANDARD_PREAMBLE", "TASK_QUESTION",
     "VERIFY_QUESTION", "described_kinds", "infix_by_kind",

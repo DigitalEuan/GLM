@@ -52,6 +52,9 @@ Exactness and determinism
 No randomness, no statistics, no float: the only arithmetic here is integer
 token counting.  The same string always matches the same shape and fills the
 same slots.
+
+*Last altered 18 December 2026 (Phase 341: an optional Phrasing, a ListSlot
+maximum and the context role, for the domains frame's described shape).*
 """
 
 from __future__ import annotations
@@ -74,6 +77,7 @@ ROLES: Tuple[str, ...] = (
     "coordinate",   # a description's name for a coordinate
     "object",       # an object some register holds
     "domain",       # one of the described domains
+    "context",      # a declared context phrase of the domain frames
     "subject",      # a measure word, or a magnitude to be read as one
     "class",        # a comparison class to read a measure word against
     "task",         # the name of a worked end-to-end task
@@ -143,6 +147,7 @@ class Phrasing:
 
     alternatives: Tuple[Tuple[str, ...], ...]
     why: str
+    optional: bool = False
 
     @property
     def is_judgement(self) -> bool:
@@ -151,9 +156,8 @@ class Phrasing:
 
     def render(self) -> str:
         written = [" ".join(words) for words in self.alternatives]
-        if len(written) == 1:
-            return written[0]
-        return "(" + " | ".join(written) + ")"
+        text = written[0] if len(written) == 1 else "(" + " | ".join(written) + ")"
+        return text + ("?" if self.optional else "")
 
     def match_at(self, tokens: Sequence[str], start: int
                  ) -> Optional[Tuple[int, str]]:
@@ -178,7 +182,7 @@ class Phrasing:
         return None
 
 
-def phrasing(*surfaces: str, why: str) -> Phrasing:
+def phrasing(*surfaces: str, why: str, optional: bool = False) -> Phrasing:
     """A :class:`Phrasing` from written surface forms, longest first."""
     if not surfaces:
         raise ValueError("phrasing: at least one surface form is needed")
@@ -188,7 +192,7 @@ def phrasing(*surfaces: str, why: str) -> Phrasing:
     if len(set(forms)) != len(forms):
         raise ValueError(f"phrasing: duplicate surface form in {surfaces!r}")
     ordered = tuple(sorted(forms, key=lambda words: (-len(words), words)))
-    return Phrasing(alternatives=ordered, why=why)
+    return Phrasing(alternatives=ordered, why=why, optional=optional)
 
 
 @dataclass(frozen=True)
@@ -266,6 +270,7 @@ class ListSlot(Slot):
     minimum: int = 2
     mark: str = ","
     fallback: Optional[Phrasing] = None
+    maximum: Optional[int] = None
 
     def __post_init__(self) -> None:
         super().__post_init__()
@@ -277,6 +282,10 @@ class ListSlot(Slot):
             raise ValueError(
                 f"ListSlot {self.name!r}: {self.minimum} items are required "
                 f"and only {len(self.names)} are named")
+        if self.maximum is not None and self.maximum < self.minimum:
+            raise ValueError(
+                f"ListSlot {self.name!r}: maximum {self.maximum} is below "
+                f"minimum {self.minimum}")
 
     def render(self) -> str:
         joint = self.separators.render() if self.separators else ""
@@ -353,11 +362,13 @@ class ListSlot(Slot):
 def list_slot(name: str, role: str, separators: Phrasing,
               names: Sequence[str], minimum: int = 2,
               preserve_case: bool = False, keep_articles: bool = False,
-              fallback: Optional[Phrasing] = None) -> ListSlot:
+              fallback: Optional[Phrasing] = None,
+              maximum: Optional[int] = None) -> ListSlot:
     """A named hole whose filling is a sequence of items."""
     return ListSlot(name=name, role=role, keep_articles=keep_articles,
                     preserve_case=preserve_case, separators=separators,
-                    names=tuple(names), minimum=minimum, fallback=fallback)
+                    names=tuple(names), minimum=minimum, fallback=fallback,
+                    maximum=maximum)
 
 
 #: A shape is a sequence of these: literal phrasings and named holes.

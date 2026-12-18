@@ -1,6 +1,18 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — declared contexts read through the language descriptions (18 December 2026, Phase 341)
+
+**The line.** Take the next `domain-wheels` item: read the declared contexts through the language descriptions' slot shapes and keep the old parse boundaries and answers.
+
+**What was built.** `language.descriptions.DOMAINS_QUESTION` describes the across-domains shape with target, one-to-three inputs, optional `where` and a context slot; the description language gains an optional `Phrasing` and a `ListSlot` maximum, and the old `derive` and `measure` optional tails mark their separators optional. `engineering.domains.read_question` drops its regular expression and uses `language.build.match`. `engineering/context_language.py` and `CONTEXT_LANGUAGE_STUDY.md` hold 5 of 5 marks L1-L5, `test_context_language.py` adds 5 tests, and all eight declared contexts are carried in the context slot.
+
+**Seen.** Focused pytest passes 169/169 (`test_context_language.py`, `test_domains.py`, `test_context_frames.py`, `test_context_couplings.py`, `test_context_reading.py`, `test_language.py`); `context_language_report()` reports L1-L5 met with no float site; `study_manifest --check`, `brief --check`, `tools dates` and `git diff --check` are checked before the commit.
+
+**Not run.** No held check ran and no Lean verification is claimed.
+
+**Next.** On `domain-wheels`: offer the declared contexts at a `nearest` tie (`which energy is meant?`), and take the naive control wheel pair by wheel pair; the census and full retake stay locked.
+
 ## No round in flight — the stored-energy reading said in words (18 December 2026, Phase 340)
 
 **The line.** Take the next `domain-wheels` item: say the capacitor's stored-energy reading in words and keep the other contexts, old probes and coupling marks unchanged.

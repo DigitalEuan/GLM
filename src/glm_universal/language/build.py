@@ -34,6 +34,8 @@ back-tracking and no regular expression, so the match is a function of the
 token list, and ``RequestProject/GLM/Question.lean`` proves the parts of it
 that are not a measurement.
 
+*Last altered 18 December 2026 (Phase 341: an optional Phrasing may be absent, an optional tail phrase must itself be optional, and a ListSlot maximum is checked; all existing shapes and counts are unchanged).*
+
 *Last altered 7 December 2026 (§5e round: a measurement takes the session it measures against from its caller, so no reasoning module names the runtime and the Lean development leaves its closure; studies/ITERATION_COST_STUDY.md §5l).*
 """
 
@@ -157,6 +159,11 @@ def walk(shape: Sequence[Any], tokens: Sequence[str],
         if isinstance(piece, Phrasing):
             hit = piece.match_at(tokens, position)
             if hit is None:
+                if piece.optional:
+                    trace.append(f"optional phrasing {piece.render()!r} "
+                                 f"is absent")
+                    index += 1
+                    continue
                 return Decline(
                     boundary="no_separator",
                     reason=_reason(spec, "no_separator", question, fills),
@@ -177,7 +184,8 @@ def walk(shape: Sequence[Any], tokens: Sequence[str],
             if hit is None:
                 later = [p for p in shape[index + 1:]
                          if isinstance(p, Slot)]
-                if not all(p.optional for p in later):
+                if not (following.optional
+                        and all(p.optional for p in later)):
                     trace.append(f"no {following.render()!r} after "
                                  f"{piece.name!r}")
                     return Decline(
@@ -187,8 +195,9 @@ def walk(shape: Sequence[Any], tokens: Sequence[str],
                 end_at, position = len(tokens), len(tokens)
                 consumed_to = len(shape)
                 trace.append(
-                    f"{following.render()!r} is absent and every slot after "
-                    f"{piece.name!r} is optional, so they stay empty")
+                    f"{following.render()!r} is an optional tail and every "
+                    f"slot after {piece.name!r} is optional, so they stay "
+                    f"empty")
             else:
                 begin, after, surface = hit
                 end_at = begin
@@ -209,6 +218,15 @@ def walk(shape: Sequence[Any], tokens: Sequence[str],
                 return Decline(
                     boundary=f"short_{piece.name}",
                     reason=_reason(spec, f"short_{piece.name}", question,
+                                   dict(fills, items=str(len(items)))),
+                    kind=spec.kind, trace=tuple(trace))
+            if piece.maximum is not None and len(items) > piece.maximum:
+                trace.append(f"the list {piece.name!r} holds "
+                             f"{len(items)} item(s), more than "
+                             f"{piece.maximum}")
+                return Decline(
+                    boundary=f"long_{piece.name}",
+                    reason=_reason(spec, f"long_{piece.name}", question,
                                    dict(fills, items=str(len(items)))),
                     kind=spec.kind, trace=tuple(trace))
             for name, item in zip(piece.names, items):

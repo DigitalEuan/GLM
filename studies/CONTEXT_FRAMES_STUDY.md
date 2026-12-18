@@ -16,6 +16,8 @@
 
 *Created 20 October 2026 (pre-registered 20 October 2026: §§0–6 were committed before the measurement of §7 was taken; measured 20 October 2026).*
 
+*Last altered 18 December 2026 (Phase 341: the domains question shape and its declared context slot are read through the language descriptions in `CONTEXT_LANGUAGE_STUDY.md`).*
+
 *Last altered 18 December 2026 (Phase 340: the stored-energy reading is said in words in `CONTEXT_READING_STUDY.md`; §6 and §7.5 now name it).*
 
 *Last altered 18 December 2026 (Phase 339 review: the stale "not declared" notes in §6 and §7.5 now point to `CONTEXT_COUPLINGS_STUDY.md`).*
@@ -209,8 +211,9 @@ that disagree are refused by name. **Not addressing.**
 
 * The contexts are declared phrases; a context said in other words is
   refused. Phase 338 adds two more (a wave drives the oscillator, a generator
-  drives the lc circuit). Reading them through the language descriptions'
-  slot shapes would let the parser carry them.
+  drives the lc circuit). Phase 341 reads the domains question shape and its
+  context slot through the language descriptions, so the matcher carries the
+  declared contexts (`CONTEXT_LANGUAGE_STUDY.md`).
 * The stored energy's reading (a steady current, `power` at the final
   voltage) was in the certificate only at Phase 170; Phase 340 says it in
   words in `CONTEXT_READING_STUDY.md`.

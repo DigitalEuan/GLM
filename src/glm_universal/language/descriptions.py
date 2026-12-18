@@ -40,6 +40,10 @@ shipped parser over a generated corpus: same kind, same options, or a refusal
 with the boundary named.  A question of a kind that is *not* described must
 be declined, not misread -- that is the false-positive half of the same
 measurement.
+
+*Last altered 18 December 2026 (Phase 341: DOMAINS_QUESTION describes the
+engineering domains frame, with its declared context slot; it stays outside
+the runtime QUESTIONS).*
 """
 
 from __future__ import annotations
@@ -60,6 +64,7 @@ __all__ = [
     "INFIX_QUESTIONS", "INFIX_KINDS", "infix_by_kind",
     "COMPARATIVE_QUESTION", "NESTED_QUESTIONS", "NESTED_KINDS",
     "nested_by_kind", "question_by_kind", "described_kinds",
+    "DOMAINS_QUESTION", "ENGINEERING_QUESTIONS", "ENGINEERING_KINDS",
 ]
 
 
@@ -170,7 +175,7 @@ DERIVE_QUESTION = QuestionSpec(
                 "it is the same one the shipped parser makes"),
         slot("object", "object", keep_articles=True),
         phrasing(
-            "in",
+            "in", optional=True,
             why="the one word that names the domain a coordinate is to be "
                 "read in. `within` and `under` would be defensible and are "
                 "deliberately not admitted: the domain tail is optional, so "
@@ -217,7 +222,7 @@ MEASURE_QUESTION = QuestionSpec(
                 "and not about the grammar"),
         slot("subject", "subject"),
         phrasing(
-            "in", "for", "against", "within", "relative to",
+            "in", "for", "against", "within", "relative to", optional=True,
             why="five ways of naming what a measure word is measured "
                 "against. `hot in tea`, `hot for tea` and `hot relative to "
                 "tea` are the same question; `hot against tea` is a stretch "
@@ -677,6 +682,70 @@ def infix_by_kind(kind: str) -> InfixSpec:
         raise KeyError(
             f"no described infix shape for {kind!r}; the described infix "
             f"kinds are {', '.join(INFIX_KINDS)}") from None
+
+
+# ===========================================================================
+# 6.  THE DOMAINS FRAME -- THE ENGINEERING SURFACE'S DESCRIBED SHAPE
+# ===========================================================================
+#
+#  The domains frame is not one of the runtime's query kinds: the router
+#  sends a question that ends ``across domains`` to the engineering surface
+#  before the parser.  Its shape is still described here, in the same
+#  slot language, so the declared contexts are carried by a slot and read
+#  by the one generic matcher rather than by a regular expression.
+
+DOMAINS_QUESTION = QuestionSpec(
+    kind="domains",
+    gloss="a relation across the domain wheels, optionally in declared contexts",
+    shape=(
+        phrasing(
+            "derive", "express",
+            why="the two openings the domains frame has always accepted. They "
+                "are one set because both ask for a relation to be derived "
+                "across the split union; `express X in terms of Y` is the same "
+                "request worded as an identity"),
+        slot("target", "coordinate"),
+        phrasing(
+            "from", "in terms of",
+            why="the two separators the frame admits. They are one set because "
+                "both attach the given quantities to the target as its inputs"),
+        list_slot(
+            "inputs", "object",
+            separators=phrasing(
+                "and",
+                why="the word and the comma that join the inputs of a relation. "
+                    "They are one set because both list quantities to derive "
+                    "from, and the comma is carried by the slot's mark"),
+            names=("input1", "input2", "input3"),
+            minimum=1, maximum=3, keep_articles=True),
+        phrasing(
+            "across domains",
+            why="the one closing phrase that marks the solve over the split "
+                "union of fifteen wheels rather than over one wheel. `across "
+                "wheels` is the union frame's phrase and a different surface"),
+        phrasing(
+            "where", optional=True,
+            why="the word that introduces the context clause. It is optional "
+                "because a question may ask across domains with no context; "
+                "when it stands, the next slot carries the declared phrase"),
+        slot("context", "context", optional=True, keep_articles=True),
+    ),
+    refusals=(
+        Refusal(
+            "long_inputs",
+            "{question!r} names {items} inputs; the domains frame reads one "
+            "to three", raises=False),
+    ),
+)
+
+#: Every described shape of an engineering frame that is not a runtime
+#: query kind.  The engineering surface matches its own question with
+#: :func:`glm_universal.language.build.match`.
+ENGINEERING_QUESTIONS: Tuple[QuestionSpec, ...] = (DOMAINS_QUESTION,)
+
+#: The engineering frame kinds the descriptions cover.
+ENGINEERING_KINDS: Tuple[str, ...] = tuple(spec.kind
+                                           for spec in ENGINEERING_QUESTIONS)
 
 
 #: Every described shape, in the order a question is tried against them.
