@@ -1,6 +1,63 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — a declared slice of substrate facts as GLM-BAT (18 December 2026, Phase 364)
+
+**The line.** After reviewing and pushing Phase 363 (`c537afed`), take the next
+named gap of `machine-reading` (`CARRIED_READ_STUDY.md` §7.4, `STATUS.md` §2.1
+item 2): the typed planner's `substrate` facts were not said as GLM-BAT.
+
+**Declared before code.** `studies/CARRIED_READ_STUDY.md` §7.8 declares the
+slice (codewords, rate, weight-count at 0, 8, 12 and 16, min-distance,
+perfect at 23 and 24, and kissing), the chain shape (one `certificate` step
+whose machine rule computes from the Golay census or plain arithmetic), the
+10 questions, the marks T1-T4, C1, C2 and P1, and the outside-slice controls.
+
+**What was built.** `reasoning/typed_ladder.py` adds `substrate` to `KINDS`
+and `_substrate_chain`, returning one `certificate` step for the declared
+facts and `None` otherwise. `reasoning/carried_read.py` adds the
+`kind = substrate` certificate: the machine counts the Golay codewords (with
+optional dodecad, weight-16 and minimum-weight counters), computes the rate
+and perfect-code ball, writes the answer from the computed number and checks
+its census counters. `reasoning/tool_machine.py` adds the optional
+`minimum` counter and one `census_lines_for` helper for the census flags.
+`tests/test_typed_substrate.py` adds 5 tests; `test_typed_certificates.py` and
+`test_typed_machine.py` move their unsaid substrate control to covering
+radius; `CARRIED_READ_STUDY.md` §7.4 and §7.8, `STATUS.md`, `WORK.yaml` and
+the tests README are updated.
+
+**Seen.** Marks T1-T4, C1, C2 and P1 met. All 10 declared questions admitted
+with computed `[1]`, no carried step, the last step value equals the plan
+value; largest program 131,011 steps and all ten sum to 1,154,920. Every
+last-step lie refused at step 1; gate on and off identical for all 10. The
+four outside-slice questions (covering radius, weight 6, closure xor,
+probability) return no chain; two facts in one program use one
+`CALL :GOLAY`. `test_typed_substrate.py` 5 passed in 175.78 s; the focused
+regression files pass 44 tests with 1 skipped in 193.10 s.
+
+**Review of Phase 363.** Fresh-eyes review found that the first T1
+pre-registration said output `1/1` while the ladder writes `1`; it restored
+that mark as missed and declared T1′ before the second run, which passed
+27 tests with 1 skipped in 116.94 s. Phase 363 is amended and pushed as
+`c537afed`.
+
+**Review of Phase 364.** Fresh-eyes review found no functional gap in the ten
+questions or the seven marks. It simplified the test fixture tuple (the
+unused plan object removed), fixed one stale sentence in
+`reasoning/tool_machine.py` (the dodecad counter is optional, not gone),
+added the least-weight check to the study's list, and recorded the review.
+The 5 tests pass; the ten declared questions and marks are unchanged. The
+commit is amended and pushed.
+
+**Not run.** No held check ran; no stored measurement was written or retaken;
+no Lean file was written and no Lean verification is claimed; the remaining
+substrate facts stay unsaid; the stored step-count readings wait on the
+owner's release.
+
+**Next.** The `machine-reading` row stays ready: the remaining substrate
+facts, factorise above 10^8 and the plan search stay unsaid; the `llvq`
+citation and stored step-count readings wait on the owner's release.
+
 ## No round in flight — GLM-BAT counts the origin Leech shell (18 December 2026, Phase 363)
 
 **The line.** After reviewing and pushing Phase 362 (`f5d33ec8`), take the named

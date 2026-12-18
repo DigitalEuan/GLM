@@ -3,6 +3,10 @@ out (Phase 163).
 
 *Created 19 October 2026.* Last altered 19 October 2026 (Phase 166: ``pi`` summed by the machine; the kissing number's REM line cites ``GLM.LeechKissing``).
 
+*Last altered 18 December 2026 (Phase 364: the Golay census can write the
+least nonzero codeword weight (``GOLAYMIN``) when a substrate fact reads it,
+and the census is asked through one helper; no existing program changes).*
+
 *Last altered 18 December 2026 (Phase 363: the machine counts the origin
 Leech shell too -- ``entry shell_counts 0`` -- from the lattice's definition
 alone: a squared norm 0 is all coordinates 0, so the count is 1 and no census
@@ -327,13 +331,28 @@ def _used(b) -> set:
 
 
 def _census_line(b) -> str:
-    """The line that makes the census current: the first shell a program asks
-    calls the subroutine, and a later shell reads the counters it left, so the
-    code is walked once however many shells the program asks (Phase 232)."""
+    """The line that makes the census current: the first step a program has
+    that reads the census calls the subroutine, and a later step reads the
+    counters it left, so the code is walked once however many steps ask
+    (Phase 232)."""
     if "GOLAY" in _used(b):
         return "REM the census is walked above: its counters are read again"
     _used(b).add("GOLAY")
     return "CALL :GOLAY"
+
+
+def census_lines_for(b, *, twelve: bool = False, sixteen: bool = False,
+                     minimum: bool = False) -> str:
+    """The census line, with the counters this step asks for marked; the
+    census is emitted once at the end with every marked counter (Phase 364:
+    the one place the census flags are set)."""
+    if twelve:
+        _used(b).add("GOLAY12")
+    if sixteen:
+        _used(b).add("GOLAY16")
+    if minimum:
+        _used(b).add("GOLAYMIN")
+    return _census_line(b)
 
 
 def _shell_lines(b, t: str, why: str, rows: str, twelve: bool = False,
@@ -350,12 +369,9 @@ def _shell_lines(b, t: str, why: str, rows: str, twelve: bool = False,
         checks.append("IF %YN12% NEQ 2576 EXIT /B 2")
     if sixteen:
         checks.append("IF %YN16% NEQ 759 EXIT /B 2")
-    b.lines += [f"REM {why}", _census_line(b)] + checks + [
+    b.lines += [f"REM {why}", census_lines_for(b, twelve=twelve,
+                                               sixteen=sixteen)] + checks + [
         f"SET /A {t}N={rows}", f"SET /A {t}D=1"]
-    if twelve:
-        _used(b).add("GOLAY12")
-    if sixteen:
-        _used(b).add("GOLAY16")
 
 
 def _sqrt_lines(b, m: int, why: str) -> None:
@@ -627,7 +643,8 @@ def subroutines(b) -> List[str]:
         out.extend(_GATES)
     if "GOLAY" in used:
         out.extend(golay_census_lines(twelve="GOLAY12" in used,
-                                      sixteen="GOLAY16" in used))
+                                      sixteen="GOLAY16" in used,
+                                      minimum="GOLAYMIN" in used))
     return out
 
 
@@ -637,7 +654,8 @@ _PARITY_SUM: str = "SET /A YWP=" + "+".join(f"YP{j}" for j in range(12))
 
 
 def golay_census_lines(twelve: bool = False,
-                       sixteen: bool = False) -> Tuple[str, ...]:
+                       sixteen: bool = False,
+                       minimum: bool = False) -> Tuple[str, ...]:
     """The Golay census: the machine walks the 4,096 messages in Gray-code
     order, so each codeword is the last one with one generator row added
     (``GLM.LeechMachine.gray_step``), keeps the codeword's weight as it
@@ -648,17 +666,19 @@ def golay_census_lines(twelve: bool = False,
 
     The weight is read once a row has been flipped (:data:`_PARITY_SUM`, one
     line) rather than kept as each bit goes (`YWP <- YWP + 1 - 2 * YP{j}`, one
-    line per set bit), and the dodecad counter -- which nothing reads -- is
-    gone.  Both are cost, not result: the census is unchanged, and the same
-    program is 7 lines shorter per step and measured cheaper (Phase 229).
+    line per set bit): the census is unchanged, and the same program is 7
+    lines shorter per step and measured cheaper (Phase 229).  The dodecad
+    counter is written only when ``twelve`` asks for it.
 
     ``twelve`` adds the dodecad counter (YN12), which the second, third,
     fourth and fifth shells' rules read and the kissing number's does not
     (Phase 230);
     ``sixteen`` adds the weight-16 counter (YN16), which the fourth shell's
-    rule reads (Phase 358).  The two lines of each counter are written only
-    into a program that reads the count, so the census the kissing number
-    pays for is the one Phase 229 measured."""
+    rule reads (Phase 358); ``minimum`` tracks the least nonzero weight
+    (YNMIN), which the substrate min-distance fact reads (Phase 364).  The
+    two lines of each counter are written only into a program that reads the
+    count, so the census the kissing number pays for is the one Phase 229
+    measured."""
     from ..substrate.mog import GolayCode
     B = GolayCode.B
     lines: List[str] = [":GOLAY", "SET /A YN8=0", "SET /A YNALL=1",
@@ -667,6 +687,8 @@ def golay_census_lines(twelve: bool = False,
         lines.append("SET /A YN12=0")
     if sixteen:
         lines.append("SET /A YN16=0")
+    if minimum:
+        lines.append("SET /A YNMIN=24")
     lines += [f"SET /A YM{r}=0" for r in range(12)]
     lines += [f"SET /A YP{j}=0" for j in range(12)]
     lines += ["SET /A YI=1", ":GOLAYLOOP",
@@ -692,6 +714,8 @@ def golay_census_lines(twelve: bool = False,
         lines.append("IF %YW% EQU 12 SET /A YN12=YN12+1")
     if sixteen:
         lines.append("IF %YW% EQU 16 SET /A YN16=YN16+1")
+    if minimum:
+        lines.append("IF %YW% GTR 0 IF %YW% LSS %YNMIN% SET /A YNMIN=YW")
     lines += ["SET /A YNALL=YNALL+1", "SET /A YI=YI+1", "GOTO GOLAYLOOP"]
     return tuple(lines)
 

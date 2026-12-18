@@ -7,6 +7,11 @@ session's field answers through the batch machine (Phase 153).
 the October 2026 reorganisation; rebuilt from studies/CARRIED_READ_STUDY.md
 (§0, marks T1, T2, S1, S2) and MASTER_PLAN.md (Phase 153).*
 
+*Last altered 18 December 2026 (Phase 364: a declared slice of the
+substrate facts as certificate chains -- codewords, rate, weight counts at
+0, 8, 12 and 16, min-distance, perfect at 23 and 24, and kissing;
+studies/CARRIED_READ_STUDY.md §7.8).*
+
 *Last altered 18 December 2026 (Phase 362: factorise certificate plans as
 chains -- the input read from the question and a certificate step whose
 offered factors the machine checks; studies/CARRIED_READ_STUDY.md §7.7).*
@@ -34,7 +39,12 @@ with the top fold; studies/FOLD_MACHINE_STUDY.md §7.7).*
   independently before it writes the answer text.  An answered ``factorise``
   certificate plan is said the same way when its input is at most 10^8:
   the machine checks the offered prime factors by trial division and product.
-  A plan the machine disagrees with is to be refused as ``MACHINE_DRIFT``.
+  A declared slice of the ``substrate`` facts is said as one ``certificate``
+  step whose machine rule computes the value from the Golay census or plain
+  arithmetic: ``codewords``, ``rate``, ``weight-count`` at 0, 8, 12 and 16,
+  ``min-distance``, ``perfect`` at 23 and 24, and ``kissing``.  The other
+  substrate facts stay unsaid.  A plan the machine disagrees with is to be
+  refused as ``MACHINE_DRIFT``.
 * **A field answer as one read.**  A ``field`` answer whose value is a
   scalar of a register table is one register read (:func:`field_check`);
   the machine must find it in its own copy of the register.
@@ -65,7 +75,7 @@ ON: bool = True
 
 #: The plan kinds said as chains.
 KINDS: Tuple[str, ...] = ("arith", "convert", "gcd", "lcm", "prime",
-                         "linear", "bezout", "factorise")
+                         "linear", "bezout", "factorise", "substrate")
 
 #: The query intents said as chains (Phase 360).
 INTENTS: Tuple[str, ...] = ("ordering", "extremum")
@@ -264,6 +274,50 @@ def _certificate_chain(planned, o, args) -> Optional[object]:
     return Chain(planned.text, tuple(steps), "typed")
 
 
+def _substrate_chain(planned, o) -> Optional[object]:
+    """One certificate step for a declared substrate fact the machine can
+    compute from the Golay census or plain arithmetic; ``None`` for a fact
+    outside the slice (Phase 364)."""
+    from .carried_read import _sayable
+    from .stepwise_script import Chain, Step
+    args = tuple(o.plan.args)
+    if not args:
+        return None
+    key, rest = str(args[0]), tuple(args[1:])
+    if key in ("codewords", "rate", "min-distance", "kissing"):
+        if rest:
+            return None
+        detail = {"kind": "substrate", "fact": key, "args": ()}
+    elif key == "weight-count":
+        if len(rest) != 1:
+            return None
+        try:
+            weight = int(str(rest[0]))
+        except ValueError:
+            return None
+        if weight not in (0, 8, 12, 16):
+            return None
+        detail = {"kind": "substrate", "fact": key, "args": (weight,)}
+    elif key == "perfect":
+        if len(rest) != 1:
+            return None
+        try:
+            length = int(str(rest[0]))
+        except ValueError:
+            return None
+        if length not in (23, 24):
+            return None
+        detail = {"kind": "substrate", "fact": key, "args": (length,)}
+    else:
+        return None
+    value = str(o.value)
+    if not _sayable(value):
+        return None
+    step = Step(1, "certificate", (), value, f"{key} substrate fact",
+                detail, "asked")
+    return Chain(planned.text, (step,), "typed")
+
+
 def plan_chain(planned, session=None) -> Optional[object]:
     """The stepwise chain of an answered typed plan of :data:`KINDS` or of
     an answered query plan of :data:`INTENTS`, or ``None`` for any other
@@ -283,6 +337,8 @@ def plan_chain(planned, session=None) -> Optional[object]:
         return None
     if kind in ("linear", "bezout", "factorise"):
         return _certificate_chain(planned, o, tuple(o.plan.args))
+    if kind == "substrate":
+        return _substrate_chain(planned, o)
     args = tuple(o.plan.args)
     steps = []
 

@@ -12,6 +12,10 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 18 December 2026 (Phase 364 review: §7.8's review fixes one stale sentence in the census docstring, adds the least-weight check to the list, and simplifies the test fixture; no answer or mark changes).*
+
+*Last altered 18 December 2026 (Phase 364: a declared slice of the typed planner's substrate facts is said as GLM-BAT in §7.8; the other substrate facts remain unsaid).*
+
 *Last altered 18 December 2026 (Phase 362: the typed planner's factorise certificate plans are said as GLM-BAT in §7.7; the substrate facts remain unsaid).*
 
 *Last altered 18 December 2026 (Phase 361: the typed planner's linear and Bezout certificate plans are said as GLM-BAT in §7.6; factorise and substrate facts remain unsaid).*
@@ -239,10 +243,11 @@ questions they withhold nothing, because nothing disagrees.
 * The number-word junctions are a short declared list; a junction table
   shared by the planner and the machine (so a word the planner reads is
   always a word the machine reads) would close the gap by construction.
-* The plan search and the typed planner's other plan kind (substrate facts)
-  are not yet said as GLM-BAT. Ordering and extremum were taken by Phase 360
+* The plan search and the remaining substrate facts are not yet said as
+  GLM-BAT. Ordering and extremum were taken by Phase 360
   (`FOLD_MACHINE_STUDY.md` §7.7); linear and Bezout by Phase 361 (§7.6);
-  factorise by Phase 362 (§7.7).
+  factorise by Phase 362 (§7.7); a declared slice of the substrate facts by
+  Phase 364 (§7.8); the other substrate facts stay unsaid.
 
 ### 7.5 Re-measured on 31 October 2026
 
@@ -432,3 +437,92 @@ checks: the product, strict order, exponent and trial-division checks cover
 the witness. It simplified the factor-list parse to one expression and added a
 zero-exponent witness control to C1. The 5 tests pass, and the 10 Phase 361
 tests pass beside them.
+
+### 7.8 A declared slice of the typed planner's substrate facts, said as GLM-BAT (Phase 364)
+
+**What is said now.** A declared slice of the answered substrate facts of the
+typed planner's ``substrate`` frame is read as a chain and run by the batch
+machine in its reading mode (``reasoning/typed_ladder.py``). The other
+substrate facts stay unsaid, as the factorise bound leaves factors above 10^8
+unsaid.
+
+**The slice, worked out from the definition.** The facts that follow from the
+Golay code's own generator rows and plain arithmetic:
+
+* ``codewords`` -- the four thousand and ninety-six codewords, counted by the
+  machine's Gray-code walk over the code's generator rows.
+* ``rate`` -- twelve information bits of twenty-four, from the same count.
+* ``weight-count`` at weight 0, 8, 12 or 16 -- zero is the all-zero word only;
+  eight, twelve and sixteen are read from the same census with its dodecad or
+  weight-16 counter when the rule asks (one census per program).
+* ``min-distance`` -- the least nonzero weight in the same census.
+* ``perfect`` at length 23 or 24 -- the machine sums the radius-3 ball and
+  compares ``codeword count x ball`` with ``2^length``.
+* ``kissing`` -- the minimal Leech vectors from the same census:
+  ``128 * octads + 4 * C(24,2) + 24 * codewords``.
+
+**The chain shape.**
+
+* One ``certificate`` step has the planner's answer text as its claim and
+  ``kind = substrate`` with the fact key and arguments in its detail. There is
+  no input literal: the fact and its argument are the plan's declaration.
+* The machine computes the value from the definition, checks the census
+  counters it reads (4,096 codewords; 759 octads; 2,576 dodecads; 759 words of
+  weight 16; least nonzero weight 8), and writes the answer text from the
+  computed number. It does not copy the planner's claim into the answer.
+* A wrong claim gives a drift at that step; the gate refuses it.
+* ``typed_ladder.KINDS`` gains ``substrate``; the ``certificate`` step is
+  computed in ``reasoning/carried_read.py`` and the optional minimum-weight
+  counter in ``reasoning/tool_machine.py``.
+
+**The declared ten questions.** ``how many golay codewords are there``,
+``what is the information rate of the golay code``, ``how many octads are
+there``, ``how many dodecads are there``,
+``how many codewords of weight 16 does the golay code have``,
+``how many codewords of weight 0 does the golay code have``,
+``what is the minimum distance of the golay code``,
+``is the golay code perfect``,
+``is the binary golay code of length 23 perfect``, and
+``what is the kissing number of the leech lattice``.
+
+**The marks, declared before the run** (D13).
+
+| mark | what it asks | pass mark | read |
+|---|---|---|---|
+| **T1** | every one of the ten substrate questions is said and computed | 10 of 10 admitted, last step computed, no carried | **met**: 10 of 10 admitted, last step (1) computed, no carried |
+| **T2** | the machine's value is the plan's own answer value | 10 of 10 admitted and last step value equals the plan value | **met**: 10 of 10 last step value equals the plan value |
+| **T3** | a lie at the last step of each said plan is refused at its step | 10 of 10 not admitted, first drift at the last step, nothing promoted | **met**: 10 of 10 not admitted, first drift at step 1, nothing promoted |
+| **T4** | no answer moves | the ten questions, asked with the gate on and off, have the same verdict, answer text and expected values | **met**: all 10 identical with the gate on and off (0 moved) |
+| **C1** | the substrate facts outside the slice stay unsaid (control) | covering radius, weight 6, closure xor and probability questions return ``None`` from ``plan_chain`` and ``plan_check`` | **met**: all 4 answered questions return ``None`` from both calls |
+| **C2** | two said facts in one program walk the census once (control) | one ``CALL :GOLAY``, both steps computed and admitted | **met**: one ``CALL :GOLAY``, both steps computed and admitted |
+| **P1** | every said program fits the stage budget | every program at most 200,000 machine steps | **met**: largest program 131,011 machine steps; all ten sum to 1,154,920 |
+
+**What the run showed.** The ten declared questions are said and admitted with
+no carried step and the last (only) step computed. The values are 4096
+(codewords), 1/2 (rate), 759 (octads and weight 16), 2576 (dodecads), 1
+(weight 0, six machine steps and no census), 8 (minimum distance), False and
+True (perfect at lengths 24 and 23), and 196560 (kissing number). The programs
+cost 126,913 to 131,011 steps except weight 0; the largest is 131,011 and all
+ten sum to 1,154,920. Every last-step lie is refused at step 1; no answer
+moves with the gate on and off; the four outside-slice questions return no
+chain. ``tests/test_typed_substrate.py`` holds 5 tests; all 5 pass in 175.78 s.
+The focused regression files (`test_typed_certificates.py`,
+`test_typed_machine.py`, `test_tool_machine.py`) pass 44 tests with 1 skipped
+in 193.10 s.
+
+**Not claimed.** The other substrate facts (covering radius, corrects, outcome,
+probability, always-right, confidence, unique-fraction, closure, descent and
+weights other than 0, 8, 12 and 16) stay unsaid. The rules are worked out here,
+not proved in Lean, and no Lean file is written for them. The stored readings
+that record a step count are not re-taken: the owner holds the re-takes.
+
+**Review (18 December 2026).** Fresh-eyes review found no functional gap in
+the ten questions or the seven marks: the machine computes each value from
+the census or plain arithmetic and checks the counters it reads. It simplified
+the test fixture tuple (the unused plan object removed), fixed one stale
+sentence in ``tool_machine``'s census docstring (the dodecad counter is
+optional, not gone), added the least-weight check to the list above, and
+recorded the review. The 5 tests pass; the ten declared questions and marks
+are unchanged.
+
+*Last altered 18 December 2026 (Phase 364).*

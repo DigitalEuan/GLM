@@ -23,8 +23,10 @@ Phase 151 carried every value that came from outside the machine.  Here:
   trial division in a loop), ``larger``, ``comparative``, a ``certificate``
   step (Phase 361: the offered linear or Bezout witness is checked and the
   answer text written from the checked numbers; Phase 362: the offered
-  factorisation is checked by trial division and product) and the exact folds
-  ``even``, ``odd``, ``max``, ``min`` are computed (:func:`compute`).
+  factorisation is checked by trial division and product; Phase 364: a
+  declared slice of the substrate facts is computed from the Golay census
+  and plain arithmetic) and the exact folds ``even``, ``odd``, ``max``,
+  ``min`` are computed (:func:`compute`).
 
 The found line goes to the output stream, which becomes the run's read log,
 never to a file: column 3's reader does not read a line with two
@@ -288,6 +290,122 @@ def _certificate(b, s, steps, pairs: Mapping[int, str]) -> str:
                     "IF %XK% NEQ 1 EXIT /B 2",
                     f"SET S{k}=x={x0}+{sx}k,y={y0}+{sy}k"]
         return "verdict"
+
+    if kind == "substrate":
+        from . import tool_machine as tm
+        fact = str(d.get("fact", ""))
+        args = tuple(d.get("args") or ())
+        if fact == "codewords":
+            b.lines += [
+                "REM the Golay code's codewords: the machine walks the "
+                "generator rows and counts them",
+                tm.census_lines_for(b),
+                "IF %YNALL% NEQ 4096 EXIT /B 2",
+                f"SET S{k}=%YNALL%"]
+            return "verdict"
+        if fact == "rate":
+            top, done = b.label("RATEP"), b.label("RATED")
+            gtop, gdone = b.label("RATEG"), b.label("RATEGD")
+            b.lines += [
+                "REM the information rate: twelve information bits of "
+                "twenty-four, from the codeword count",
+                tm.census_lines_for(b),
+                "IF %YNALL% NEQ 4096 EXIT /B 2",
+                "SET /A XN=YNALL", "SET /A XK=0",
+                f":{top}", f"IF %XN% LEQ 1 GOTO {done}",
+                "SET /A XQ=XN-(XN/2)*2", "IF %XQ% NEQ 0 EXIT /B 2",
+                "SET /A XN=XN/2", "SET /A XK=XK+1", f"GOTO {top}",
+                f":{done}", "IF %XK% NEQ 12 EXIT /B 2",
+                "SET /A XN=XK", "SET /A XD=24",
+                "SET /A XA=XN", "SET /A XB=XD",
+                f":{gtop}", f"IF %XB% EQU 0 GOTO {gdone}",
+                "SET /A XT=XA-(XA/XB)*XB", "SET /A XA=XB",
+                "SET /A XB=XT", f"GOTO {gtop}", f":{gdone}",
+                "SET /A XN=XN/XA", "SET /A XD=XD/XA",
+                f"SET S{k}=%XN%/%XD%"]
+            return "verdict"
+        if fact == "weight-count":
+            if len(args) != 1:
+                raise Unsaid("a substrate weight without one argument")
+            try:
+                weight = int(str(args[0]))
+            except ValueError:
+                raise Unsaid("a substrate weight that is not a number") from None
+            if weight == 0:
+                b.lines += [
+                    "REM a codeword of weight 0 is the all-zero word: the "
+                    "only one, and it is in the code",
+                    f"SET S{k}=1"]
+                return "verdict"
+            if weight not in (8, 12, 16):
+                raise Unsaid("a substrate weight outside the declared slice")
+            twelve, sixteen = weight == 12, weight == 16
+            var = {8: "YN8", 12: "YN12", 16: "YN16"}[weight]
+            checks = ["IF %YNALL% NEQ 4096 EXIT /B 2",
+                      "IF %YN8% NEQ 759 EXIT /B 2"]
+            if weight == 12:
+                checks.append("IF %YN12% NEQ 2576 EXIT /B 2")
+            elif weight == 16:
+                checks.append("IF %YN16% NEQ 759 EXIT /B 2")
+            b.lines += [
+                "REM the Golay words of the declared weight, counted over "
+                "the generator rows",
+                tm.census_lines_for(b, twelve=twelve, sixteen=sixteen)] + \
+                checks + [f"SET S{k}=%{var}%"]
+            return "verdict"
+        if fact == "min-distance":
+            b.lines += [
+                "REM the minimum nonzero codeword weight, tracked while "
+                "the codewords are counted",
+                tm.census_lines_for(b, minimum=True),
+                "IF %YNALL% NEQ 4096 EXIT /B 2",
+                "IF %YNMIN% NEQ 8 EXIT /B 2",
+                f"SET S{k}=%YNMIN%"]
+            return "verdict"
+        if fact == "perfect":
+            if len(args) != 1:
+                raise Unsaid("a perfect-code check without one length")
+            try:
+                length = int(str(args[0]))
+            except ValueError:
+                raise Unsaid("a perfect-code length that is not a number") from None
+            if length not in (23, 24):
+                raise Unsaid("a perfect-code length outside 23 and 24")
+            itop, idone = b.label("PERMI"), b.label("PERMID")
+            jtop, jdone = b.label("PERMJ"), b.label("PERMJD")
+            ptop, pdone = b.label("PERMP"), b.label("PERMPD")
+            b.lines += [
+                "REM perfect code check: codeword count times the radius-3 "
+                "ball equals 2^length",
+                tm.census_lines_for(b),
+                "IF %YNALL% NEQ 4096 EXIT /B 2",
+                f"SET /A XN={length}", "SET /A XB=1", "SET /A XI=1",
+                f":{itop}", f"IF %XI% GTR 3 GOTO {idone}",
+                "SET /A XT=1", "SET /A XJ=0",
+                f":{jtop}", f"IF %XJ% GEQ %XI% GOTO {jdone}",
+                "SET /A XT=XT*(XN-XJ)/(XJ+1)",
+                "SET /A XJ=XJ+1", f"GOTO {jtop}", f":{jdone}",
+                "SET /A XB=XB+XT", "SET /A XI=XI+1", f"GOTO {itop}",
+                f":{idone}",
+                "SET /A XL=YNALL*XB", "SET /A XR=1", "SET /A XI=0",
+                f":{ptop}", f"IF %XI% GEQ %XN% GOTO {pdone}",
+                "SET /A XR=XR*2", "SET /A XI=XI+1", f"GOTO {ptop}",
+                f":{pdone}",
+                f"SET S{k}=False",
+                f"IF %XL% EQU %XR% SET S{k}=True"]
+            return "verdict"
+        if fact == "kissing":
+            b.lines += [
+                "REM the minimal Leech vectors: two sign patterns on each "
+                "octad, four on each coordinate pair, and the odd shape on "
+                "each codeword",
+                tm.census_lines_for(b),
+                "IF %YNALL% NEQ 4096 EXIT /B 2",
+                "IF %YN8% NEQ 759 EXIT /B 2",
+                "SET /A XK=128*YN8+4*(24*23/2)+24*YNALL",
+                f"SET S{k}=%XK%"]
+            return "verdict"
+        raise Unsaid("a substrate fact the machine does not compute")
     raise Unsaid("a certificate the machine does not check")
 
 

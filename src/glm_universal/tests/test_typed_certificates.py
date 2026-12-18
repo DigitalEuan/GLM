@@ -17,7 +17,8 @@ These tests pin the marks of ``studies/CARRIED_READ_STUDY.md`` §7.6:
 * a linear plan whose literal is not written in the question returns no
   chain;
 * no answer moves with the gate on and off;
-* factorise above the 10^8 bound and substrate plans return no chain.
+* factorise above the 10^8 bound and substrate facts outside the declared
+  slice return no chain.
 """
 
 from __future__ import annotations
@@ -213,10 +214,10 @@ def test_a_scaled_direction_in_the_linear_witness_is_refused(session):
 
 
 def test_the_plan_kinds_not_yet_said_return_no_chain(session):
-    # C2: factorise above the bound and the unsaid substrate facts.
+    # C2: factorise above the bound and a substrate fact outside the slice.
     for text, kind in (
             ("factorise 998244353", "factorise"),
-            ("how many golay codewords are there", "substrate")):
+            ("what is the covering radius of the golay code", "substrate")):
         p = SP.plan_question(session, text)
         assert p.verdict == "answered", text
         assert p.chosen.plan.compute == kind, text

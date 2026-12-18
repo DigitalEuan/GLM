@@ -687,6 +687,15 @@
 # confirmed reading's 55.65% at 9.90% -- the stored measurements are untouched, and the census and
 # full retake stay locked).
 
+# Also 18 December 2026 (Phase 364: a declared slice of the typed planner's
+# substrate facts is said as GLM-BAT on the `machine-reading` line in
+# `CARRIED_READ_STUDY.md` §7.8, with marks T1-T4, C1, C2 and P1 declared
+# before the run; 10 questions (codewords, rate, octads, dodecads, weight 16,
+# weight 0, min-distance, perfect 24/23, kissing) are admitted with no carried
+# step, largest program 131,011 steps, a lie at the last step refused at step
+# 1, no answer moving with the gate on and off, the other substrate facts
+# returning no chain, and two facts in one program walking the census once).
+
 # Also 18 December 2026 (Phase 363: GLM-BAT counts the origin Leech shell on the
 # `machine-reading` line in `TOOL_MACHINE_STUDY.md` §7.4.7, with marks T1-T4,
 # C1 and C2 declared before the run; `entry shell_counts 0` -> 1 from the
@@ -748,26 +757,29 @@
 # reading was retaken).
 
 schema: glm-work/v1
-last_altered: 18 December 2026  # Phase 363: GLM-BAT counts the origin Leech shell from the definition alone
+last_altered: 18 December 2026  # Phase 364: a declared slice of substrate facts said as GLM-BAT
 
 # The active task card: tools brief prints this first.  The row names one
 # entry below; the focus, next action, files and checks stay structured.
 active_task:
   row: machine-reading
-  phase: 363
-  focus: "Count the origin Leech shell (tool key 0, value 1) in GLM-BAT from the lattice's definition alone: declare marks T1-T4, C1 and C2 before the run in `TOOL_MACHINE_STUDY.md` §7.4.7, add key 0 to the machine's llvq rules with a one-line count and no Golay census, admit it in a plan with wrong claims 0 and 2 refused, move the G1 control to norm 14 (tool key 56) outside the tool's catalogue and keep it carried, and record the figures."
-  next_action: "`source-tiers` stays at blocked-owner (STATUS.md §2.1 item 6): ship the confirmed reading with a label on every supplied-tier answer and retake the stored measurements when the owner releases them; the census and full retake stay locked. `machine-reading` stays ready: the typed planner's remaining plan kind (substrate facts) is not yet said as GLM-BAT, factorise plans above 10^8 stay unsaid, the `llvq` citation waits, and the stored step-count readings wait on the owner's release."
+  phase: 364
+  focus: "Say a declared slice of the typed planner's substrate facts as GLM-BAT chains on the `machine-reading` line: declare the slice and marks T1-T4, C1, C2 and P1 before the run in `CARRIED_READ_STUDY.md` §7.8, add `substrate` to `typed_ladder.KINDS` with one `certificate` step whose machine rule computes codewords, rate, weight-count at 0, 8, 12 and 16, min-distance, perfect at 23 and 24, and kissing from the Golay census or plain arithmetic, admit all 10 declared questions with no carried step, refuse a last-step lie at its step, leave the answers unchanged with the gate on and off, keep the other substrate facts and weights unsaid, and keep the Golay census to one walk per program."
+  next_action: "`source-tiers` stays at blocked-owner (STATUS.md §2.1 item 6): ship the confirmed reading with a label on every supplied-tier answer and retake the stored measurements when the owner releases them; the census and full retake stay locked. `machine-reading` stays ready: the remaining substrate facts (covering radius, corrects, outcome, probability, always-right, confidence, unique-fraction, closure, descent and weights other than 0, 8, 12 and 16), factorise above 10^8 and the plan search stay unsaid; the `llvq` citation and the stored step-count readings wait on the owner's release."
   files:
     - WORK.yaml
     - STATUS.md
     - WHITEBOARD.md
-    - studies/TOOL_MACHINE_STUDY.md
+    - studies/CARRIED_READ_STUDY.md
+    - src/glm_universal/reasoning/typed_ladder.py
+    - src/glm_universal/reasoning/carried_read.py
     - src/glm_universal/reasoning/tool_machine.py
-    - src/glm_universal/reasoning/tool_machine_study.py
-    - src/glm_universal/tests/test_tool_machine.py
+    - src/glm_universal/tests/test_typed_substrate.py
+    - src/glm_universal/tests/test_typed_certificates.py
+    - src/glm_universal/tests/test_typed_machine.py
     - src/glm_universal/tests/README.md
   checks:
-    - "PYTHONPATH=src .venv/bin/python -m pytest src/glm_universal/tests/test_tool_machine.py -q"
+    - "PYTHONPATH=src .venv/bin/python -m pytest src/glm_universal/tests/test_typed_substrate.py -q"
     - "PYTHONPATH=src .venv/bin/python -m glm_universal.tools brief --check"
     - "PYTHONPATH=src .venv/bin/python -m glm_universal.tools dates"
     - "git diff --check"
@@ -920,7 +932,7 @@ items:
     stage: ready
     studies: [MACHINE_READING_STUDY, TOOL_MACHINE_STUDY, FOLD_MACHINE_STUDY, CARRIED_READ_STUDY, LEECH_SHELLS_STUDY, LEECH_KISSING_STUDY, LEECH_SHELL_COUNT_STUDY, PI_MACHINE_STUDY, CONVERSATION_LICENSING_STUDY, NL_COMPOSITION_STUDY, PROSE_DEFINITIONS_STUDY, LANGUAGE_SOURCES_STUDY, PROSE_SHAPES_STUDY, PROSE_CODEBLOCKS_STUDY, PROSE_PARAGRAPHS_STUDY, YAML_GRAMMAR_STUDY, SCHOOL_PHRASES_STUDY, INDEFINITE_INTEGRAL_STUDY, YAML_NODES_STUDY, YAML_TAGS_STUDY]
     read: "MACHINE_READING_STUDY.md §3-§4; TOOL_MACHINE_STUDY.md §7.4; FOLD_MACHINE_STUDY.md §7.4, §7.7; CARRIED_READ_STUDY.md §7.4, §7.6, §7.7; LEECH_SHELLS_STUDY.md §7.3; LEECH_SHELL_COUNT_STUDY.md §7.3; YAML_NODES_STUDY.md §1-§4; YAML_TAGS_STUDY.md §1-§4"
-    next: "Phase 363 counted the origin Leech shell as GLM-BAT (18 December 2026, TOOL_MACHINE_STUDY.md §7.4.7): `entry shell_counts 0` gives 1 from the lattice's definition alone, no Golay census is read, the one-step plan costs 33 machine steps, wrong claims 0 and 2 are refused, the G1 control moved to norm 14 (tool key 56) outside the tool's catalogue and stays carried, and the 27 tests pass with 1 skipped. Substrate facts and factorise above 10^8 are still not said as GLM-BAT; the `llvq` citation and the stored step-count readings wait; no stored reading was retaken."
+    next: "Phase 364 said a declared slice of the typed planner's substrate facts as GLM-BAT (18 December 2026, CARRIED_READ_STUDY.md §7.8): codewords, rate, weight-count at 0, 8, 12 and 16, min-distance, perfect at 23 and 24, and kissing are admitted with no carried step, largest program 131,011 steps, a lie at the last step refused at step 1, the gate on and off leaves all 10 answers unchanged, the other substrate facts return no chain, and two facts in one program walk the census once; 5 focused tests pass and 44 regression tests pass with 1 skipped. The remaining substrate facts, factorise above 10^8 and the plan search stay unsaid; the `llvq` citation and stored step-count readings wait; no stored reading was retaken."
 
   - id: corpus-fine
     marker: "3"
