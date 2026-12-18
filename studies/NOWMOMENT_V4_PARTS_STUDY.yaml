@@ -1,0 +1,98 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 18 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: '6 of 6 marks P1-P6 met: the exact level-64 Phase 5 target reproduces the supplied 256-tick
+  state and 181 emitted bits and the tick-100 state and 70 emitted bits; recovery and audit match; replay
+  keeps 0 stored ticks; the four-node network total TAX strictly increases over 3 steps and the zero-seed
+  control is flat; 10 tests pass.'
+directives: []
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - reasoning/now_v4_parts.py
+  - runtime/toolbox.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: NOWMOMENT_V4_PARTS_STUDY.md
+  test:
+  - test_connected_machine.py
+  - test_now_v4_parts.py
+  - test_nowmoment_ladder.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: NOWMOMENT_V4_PARTS_STUDY
+junctions: []
+last_altered: 18 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - P1
+  - P2
+  - P3
+  - P4
+  - P5
+  - P6
+  met:
+  - P1
+  - P2
+  - P3
+  - P4
+  - P5
+  - P6
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: 'Under owner direction D-009, what do the two self-contained parts of `HISTORY_RECORDED_NOW_V4_STUDY`
+  deliver when re-implemented exactly and wired into the live GLM: the Phase 3 four-node network and the
+  Phase 5 256-tick zero-storage rollback?'
+recomputed_by: '`glm_universal.reasoning.now_v4_parts.v4_parts_report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-what-d-009-takes
+  heading: 1. What D-009 takes
+- anchor: 2-phase-5-the-exact-target-and-zero-storage-rollback
+  heading: '2. Phase 5: the exact target and zero-storage rollback'
+- anchor: 3-phase-3-the-four-node-network-and-the-declared-seeds
+  heading: '3. Phase 3: the four-node network and the declared seeds'
+- anchor: 4-the-marks-declared-before-the-code
+  heading: 4. The marks, declared before the code
+- anchor: 5-files-and-checks
+  heading: 5. Files and checks
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: History recorded in the now v4 — the self-contained parts
+verdict: 'Both self-contained parts work exactly within their stated boundaries. Phase 5''s supplied figures
+  identify the exact level-64 dyadic surrogate of `sqrt(2)/2`: replayed from zero, it gives the supplied
+  final state and 181 emitted bits, recovers 181 exactly, audits the state against `fract(target*256)`,
+  and replays to tick 100 to give the supplied state and 70 emitted bits in 100 steps with 0 stored ticks.
+  The controls separate: tick 99 gives a different state and the level-53 surrogate gives a different
+  final state. Phase 3''s supplied graph and update rule are re-implemented with declared 24-coordinate
+  seeds: total network TAX is non-decreasing and strictly increases over three steps from `4127542935/268435456`
+  to `68561797758543/4194304000000`, with the Hamming topology unchanged, while the zero-seed control
+  stays flat at 0. The supplied Phase 3 TAX table cannot be recomputed from the document alone because
+  the document gives no initial compositions and no dyadic read quantum, and its rationals are truncated;
+  the study records that boundary and does not claim those fractions.'
+wobble_deps: []

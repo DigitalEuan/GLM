@@ -262,7 +262,14 @@ class TestTheToolbox(unittest.TestCase):
                                    # tool was missing from this set; then
                                    # Phase 313's vision grid and Phase 314's atlas.
                                    "rotated_frame", "vision_grid",
-                                   "cross_domain_atlas"})
+                                   "cross_domain_atlas",
+                                   # Last altered 18 December 2026 (Phase 334):
+                                   # the tool set now names the Erdos Lane A tool
+                                   # (Phase 330),
+                                   # the formula-wheel layer adapter (Phase 332)
+                                   # and the v4 self-contained parts (D-009).
+                                   "erdos_lane_a", "formula_wheel_adapter",
+                                   "now_v4_parts"})
 
     def test_every_tool_names_a_lean_file_and_a_study_that_exist(self):
         # 31 October 2026: a file lost in the October 2026 reorganisation

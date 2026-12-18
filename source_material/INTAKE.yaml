@@ -80,7 +80,7 @@
 
 schema: glm-intake-ledger/v1
 created: 31 October 2026
-last_altered: 17 December 2026
+last_altered: 18 December 2026
 items:
 - id: GLM_IMPROVEMENT_ROADMAP
   path: ToDo/GLM_IMPROVEMENT_ROADMAP.md
@@ -455,22 +455,31 @@ items:
   glm_gain:
     gives: 'the item''s own rule audited against its own table: the five rungs with the ambiguity
       it gives each, its six rows verbatim, and the rule applied as written, so its claim of 6 of
-      6 resolves is read as 1 of 6'
-    reaches: tool nowmoment-ladder prints the rungs, the rows and the rule, and declares its five
-      marks before the figures; reasoning/nowmoment_ladder.py behind it
+      6 resolves is read as 1 of 6; and the self-contained v4 parts re-implemented: the Phase 5
+      256-tick zero-storage rollback on the exact level-64 sqrt(2)/2 surrogate and the Phase 3
+      four-node network with declared 24-coordinate seeds'
+    reaches: 'tool nowmoment ladder prints the rungs, the rows and the rule, and declares its five
+      marks before the figures; reasoning/nowmoment_ladder.py behind it; tool nowmoment v4 (network
+      and rollback) answers from reasoning/now_v4_parts.py'
     shows: 'nowmoment_ladder.audit: the rule own rate is 1 of 6 against the item 6 of 6; tool nowmoment-ladder
-      prints 3/5 marks met and misses N3 and N4'
+      prints 3/5 marks met and misses N3 and N4; NOWMOMENT_V4_PARTS_STUDY holds 6 of 6 marks P1-P6,
+      and tool nowmoment v4 prints 6/6 marks with 181/70 emitted and the four-node total TAX strictly
+      increasing'
   disposition:
-    decision: declined
-    basis: Its own rule yields 1 of 6 where the item claims 6 of 6 (audited 9 December 2026, `NOWMOMENT_V4_STUDY`);
-      the audited ladder is `reasoning/nowmoment_ladder.py` and that part is closed, and the other
-      three phases need code the item does not carry.
-    date: 10 December 2026
+    decision: helps
+    basis: 'Its own rule yields 1 of 6 where the item claims 6 of 6 (audited 9 December 2026,
+      `NOWMOMENT_V4_STUDY`); owner direction D-009 (17 December 2026) then took only the
+      self-contained Phase 3 four-node network and Phase 5 256-tick zero-storage rollback, which
+      were re-implemented, tested and wired on 18 December 2026 (Phase 334, NOWMOMENT_V4_PARTS_STUDY);
+      Phase 1 query loop and Phase 2 escalation remain open, and no Lean verification is claimed.'
+    date: 18 December 2026
   stage: study_drafted
   studies:
   - NOWMOMENT_V4_STUDY
+  - NOWMOMENT_V4_PARTS_STUDY
   tests:
   - tests/test_nowmoment_ladder.py
+  - tests/test_now_v4_parts.py
   test_results:
   - test: tests/test_construction_ladder.py
     result: pass
@@ -487,6 +496,10 @@ items:
     detail: 'passed (exit 0): every collected test passed (pytest); 9 passed'
     date: 9 December 2026
     fingerprint: sha256:3866b885d78b42130f736a211fc447f151c43471a6c129bb3fb739c317b20564
+  - test: tests/test_now_v4_parts.py
+    result: pass
+    detail: 'passed: 10 tests (Phase 3 four-node network and Phase 5 zero-storage rollback)'
+    date: 18 December 2026
   glm_use:
     command: python3 src/GLM.py -q "what is the nowmoment ladder"
     date: 13 December 2026
@@ -501,6 +514,27 @@ items:
     studies:
     - NOW_RECEIPT_STUDY
     note: reproduced; the v4 boundary is confirmed (NOW_RECEIPT_STUDY)
+  - part: 'Phase 3: the four-node N-body network (collide_network)'
+    status: absorbed
+    studies:
+    - NOWMOMENT_V4_PARTS_STUDY
+    note: '18 December 2026 (D-009): the supplied 4-node graph and weights are re-implemented;
+      the supplied initial compositions and read-quantum surrogate are absent and its TAX rationals
+      are truncated, so the study declares four 24-coordinate seeds and measures the qualitative
+      claim: active total TAX strictly increases over 3 steps and the zero-seed control is flat'
+    absorbed_into:
+    - reasoning/now_v4_parts
+  - part: 'Phase 5: the 256-tick zero-storage rollback'
+    status: absorbed
+    studies:
+    - NOWMOMENT_V4_PARTS_STUDY
+    note: '18 December 2026 (D-009): the supplied figures identify the exact level-64 dyadic
+      surrogate of sqrt(2)/2; replay reproduces the final state and 181 emitted and the tick-100
+      state and 70 emitted in 100 steps with 0 stored ticks; recovery and audit are exact; this is
+      deterministic O(k) replay, not instant rollback and not a claim that the state identifies
+      the history'
+    absorbed_into:
+    - reasoning/now_v4_parts
   - part: the query-loop integration ("6 of 6 resolved")
     status: open
     note: 'no control: nothing shows a nonsense string would not resolve at the same rung'
@@ -529,13 +563,28 @@ items:
     found no other collision among the files this round created -- every one of them is new against
     the branch head -- and the one file that was clobbered, `tests/test_construction_ladder.py`, is
     restored and passing (47 tests).'
-  last_action: '13 December 2026: GLM use pass: python3 src/GLM.py -q "what is the nowmoment ladder"
-    -- the question reaches the ladder through the toolbox: marks 3/5, N3 and N4 named'
-  next_step: 'Owner direction 17 December 2026: test, fix and re-implement only the self-contained
-    parts (Phase 3 four-node network and Phase 5 256-tick rollback) and wire them into the live GLM.
-    Earlier: the item own query loop, or the earlier Construction Ladder study rung code, would settle
-    whether the rungs are ordered as stated or the ambiguities are not what is stated; neither was
-    supplied.'
+  - 're-implemented 18 December 2026 (Phase 334, D-009): reasoning/now_v4_parts.py carries the
+    self-contained Phase 3 four-node network and Phase 5 256-tick zero-storage rollback, with
+    `tool nowmoment v4` and English routes. Phase 5: the supplied figures identify the exact
+    level-64 dyadic surrogate of sqrt(2)/2; final state 348326116956449/18014398509481984 and 181
+    emitted bits reproduced; recovery 181 and audit exact; replay to tick 100 gives
+    819356085850600505/1152921504606846976 and 70 emitted bits in 100 steps with 0 stored ticks;
+    tick-99 and level-53 controls differ. Phase 3: the supplied graph and weights are used with
+    declared 24-coordinate seeds because the document gives neither seeds nor a read quantum and
+    truncates its TAX table; active total TAX strictly increases over 3 steps from
+    4127542935/268435456 to 68561797758543/4194304000000, topology unchanged, zero-seed control
+    flat at 0. NOWMOMENT_V4_PARTS_STUDY holds 6 of 6 marks P1-P6; test_now_v4_parts.py has 10
+    tests; no Lean verification is claimed and no held check runs.'
+  last_action: '18 December 2026 (Phase 334): owner direction D-009 taken -- the Phase 3 four-node
+    network and Phase 5 256-tick zero-storage rollback are re-implemented exactly in
+    reasoning/now_v4_parts.py, wired as `tool nowmoment v4` with network and rollback arguments and
+    English routes; NOWMOMENT_V4_PARTS_STUDY holds 6 of 6 marks P1-P6 with 10 tests; the item stays
+    study_drafted in ToDo with the query-loop and higher-lattice parts open; no held check and no
+    Lean verification'
+  next_step: 'D-009 self-contained parts done (NOWMOMENT_V4_PARTS_STUDY, 6 of 6 marks P1-P6, 10
+    tests, `tool nowmoment v4`). The Phase 1 query loop and Phase 2 32D/48D escalation remain open:
+    the supplied item carries no code for either; Phase 1 earlier audit found its rule yields 1/6
+    against the item 6/6; no Lean verification is claimed; run no held checks.'
 - id: R_Calculus
   path: done/R_Calculus
   kind: code

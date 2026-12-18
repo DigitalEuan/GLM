@@ -461,6 +461,22 @@
 # RGB_STUDY §22; the item's own data stage remains study_drafted; the census
 # and full retake stay locked).
 #
+# Also 18 December 2026 (Phase 334: owner direction D-009, `HISTORY_RECORDED_NOW_V4_STUDY`
+# self-contained parts: `reasoning/now_v4_parts.py` re-implements the Phase 3
+# four-node network and the Phase 5 256-tick zero-storage rollback exactly and
+# `tool nowmoment v4` (with network and rollback arguments and English routes)
+# reaches them. Phase 5: the supplied figures identify the exact level-64
+# dyadic surrogate of sqrt(2)/2; final state and 181 emitted bits and tick-100
+# state and 70 emitted bits match exactly; recovery and audit are exact; replay
+# uses 0 stored ticks and 100 steps; tick-99 and level-53 controls separate.
+# Phase 3: the supplied graph and weights use declared 24-coordinate seeds (the
+# document gives no seeds or read quantum and truncates its TAX table); active
+# total TAX strictly increases over 3 steps and the zero-seed control is flat.
+# `NOWMOMENT_V4_PARTS_STUDY` holds 6 of 6 marks P1-P6 with 10 tests; the tool-set
+# test names the missed Erdos Lane A, formula-wheel adapter and new modules.
+# The item stays study_drafted with Phase 1 and Phase 2 open; no Lean
+# verification and no held check.
+#
 # Also 18 December 2026 (Phase 333: the Phase 332 `formula_wheel` split
 # commit is reviewed: the adapter disables bytecode writing while loading the
 # supplied script, so no `__pycache__` is written into the item folder; the
@@ -499,28 +515,29 @@
 # locked).
 
 schema: glm-work/v1
-last_altered: 18 December 2026  # Phase 333: formula_wheel split review
+last_altered: 18 December 2026  # Phase 334: history recorded now v4 self-contained parts (D-009)
 
 # The active task card: tools brief prints this first.  The row names one
 # entry below; the focus, next action, files and checks stay structured.
 active_task:
   row: supplied-items
-  phase: 333
-  focus: "Review the Phase 332 `formula_wheel` split commit with fresh eyes: fix gaps, simplify unnecessary parts, run the focused checks and push it to GitHub."
-  next_action: "Take `HISTORY_RECORDED_NOW_V4_STUDY` self-contained parts and `GLM_IMPROVEMENT_ROADMAP` P7 split; Priority 2 and Priority 5 remain deferred and blocked, and the census and full retake stay locked."
+  phase: 334
+  focus: "Take the self-contained parts of `HISTORY_RECORDED_NOW_V4_STUDY` under D-009: re-implement and wire the Phase 3 four-node network and the Phase 5 256-tick zero-storage rollback exactly, test the supplied figures and boundaries, and update the records."
+  next_action: "Take the `GLM_IMPROVEMENT_ROADMAP` P7 split next, keeping the 210 unresolved cells explicit; the remaining `HISTORY_RECORDED_NOW_V4_STUDY` phases stay open, Priority 2 and Priority 5 remain deferred and blocked, and the census and full retake stay locked."
   files:
     - WORK.yaml
     - STATUS.md
     - WHITEBOARD.md
     - source_material/INTAKE.yaml
-    - studies/FORMULA_WHEEL_LAYERS_STUDY.md
-    - studies/FORMULA_WHEEL_LAYERS_STUDY.yaml
-    - src/glm_universal/engineering/formula_wheel_adapter.py
-    - src/glm_universal/engineering/study.py
-    - src/glm_universal/tests/test_formula_wheel_adapter.py
+    - studies/NOWMOMENT_V4_PARTS_STUDY.md
+    - studies/NOWMOMENT_V4_PARTS_STUDY.yaml
+    - src/glm_universal/reasoning/now_v4_parts.py
+    - src/glm_universal/runtime/toolbox.py
+    - src/glm_universal/tests/test_now_v4_parts.py
+    - src/glm_universal/tests/test_connected_machine.py
   checks:
-    - "PYTHONPATH=src .venv/bin/python -m pytest src/glm_universal/tests/test_formula_wheel_adapter.py src/glm_universal/tests/test_engineering.py src/glm_universal/tests/test_wheels.py src/glm_universal/tests/test_formula_wheel_ranking.py -q"
-    - "PYTHONPATH=src .venv/bin/python src/GLM.py -q \"run the formula wheel layers study\""
+    - "PYTHONPATH=src .venv/bin/python -m pytest src/glm_universal/tests/test_now_v4_parts.py src/glm_universal/tests/test_nowmoment_ladder.py src/glm_universal/tests/test_connected_machine.py -q"
+    - "PYTHONPATH=src .venv/bin/python src/GLM.py -q \"run the nowmoment v4 parts\""
     - "PYTHONPATH=src .venv/bin/python -m glm_universal.corpus.study_manifest --check"
     - "PYTHONPATH=src .venv/bin/python -m glm_universal.tools brief --check"
     - "PYTHONPATH=src .venv/bin/python -m glm_universal.intake check"

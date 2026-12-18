@@ -1,6 +1,18 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — `HISTORY_RECORDED_NOW_V4_STUDY` self-contained parts (18 December 2026, Phase 334)
+
+**The line.** Take owner direction D-009: re-implement, test and wire only the self-contained parts of `HISTORY_RECORDED_NOW_V4_STUDY` — the Phase 3 four-node network and the Phase 5 256-tick zero-storage rollback — and keep the other phases open.
+
+**What was built.** `reasoning/now_v4_parts.py` holds both parts in exact arithmetic. Phase 5: the supplied figures identify the level-64 dyadic surrogate of `sqrt(2)/2`; replay reproduces the supplied final state and 181 emitted bits, recovery gives 181 and audit matches `fract(target*256)`, and replay to tick 100 gives the supplied state and 70 emitted bits in 100 steps with 0 stored ticks; recovery refuses a state that does not fit, and tick 99 and level 53 are different. Phase 3: the supplied A→B, B→C, C→D (1/10) and A→D (1/20) graph is re-implemented with declared constant 24-coordinate seeds because the document gives none and truncates its TAX table; total TAX rises from `4127542935/268435456` at step 0 to `68561797758543/4194304000000` at step 3, strictly increasing, topology unchanged, while the zero-seed control stays flat at 0. `tool nowmoment v4` with `network` and `rollback` arguments and English routes reaches them; `NOWMOMENT_V4_PARTS_STUDY` holds 6 of 6 marks P1-P6 with 10 tests. The tool-set test in `test_connected_machine.py` now also names the missed `erdos_lane_a`, `formula_wheel_adapter` and `now_v4_parts` modules.
+
+**Seen.** `test_now_v4_parts.py` 10/10, `test_nowmoment_ladder.py` 13/13, `test_connected_machine.py` 52 passed with 1 skipped and 129 subtests; `src/GLM.py -q "run the nowmoment v4 parts"` answers with 6/6 marks, 181/70 emitted and the network increase; `study_manifest --check` is current at 271/271; `brief --check` holds 16 rows, 4 waiting on the owner and 271 manifests; `intake check` holds 66 records with 0 errors and 17 notes; `tools dates` is sound; `git diff --check` is clean.
+
+**Not run.** No held check ran; no Lean verification is claimed; the supplied item is unchanged.
+
+**Next.** Take the `GLM_IMPROVEMENT_ROADMAP` P7 split with the 210 unresolved cells explicit; Phase 1 and Phase 2 of `HISTORY_RECORDED_NOW_V4_STUDY` stay open, and the census and full retake stay locked.
+
 ## No round in flight — Phase 332 `formula_wheel` split reviewed and pushed (18 December 2026, Phase 333)
 
 **The line.** Review the local Phase 332 commit with fresh eyes: fix gaps, simplify unnecessary parts, run the focused checks and push it to GitHub.

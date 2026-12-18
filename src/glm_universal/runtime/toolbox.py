@@ -21,6 +21,11 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 18 December 2026 (Phase 334: `tool nowmoment v4` runs the two
+ self-contained parts of `HISTORY_RECORDED_NOW_V4_STUDY` under owner direction
+ D-009 -- the Phase 3 four-node network and the Phase 5 256-tick zero-storage
+ rollback -- from `reasoning/now_v4_parts.py`, with English routes; marks
+ P1-P6 in `studies/NOWMOMENT_V4_PARTS_STUDY.md`.
 Last altered 17 December 2026 (Phase 332: `tool formula wheel layers` reads the
  41 preregistered formula-wheel cases through four exact representations from
  `engineering/formula_wheel_adapter.py`, with its English route; marks L1-L4
@@ -3222,6 +3227,89 @@ def _nowmoment_ladder(arg: str) -> ToolResult:
     return ToolResult(True, text, figures)
 
 
+def _nowmoment_v4(arg: str) -> ToolResult:
+    """``tool nowmoment v4 [network|rollback]`` -- the two self-contained parts.
+
+    Under owner direction D-009 the Phase 3 four-node network and the Phase 5
+    256-tick zero-storage rollback are re-implemented and wired here.  The
+    module declares its marks before the figures; the supplied item is read
+    only from its own exact figures.
+    """
+    from ..reasoning import now_v4_parts as parts
+    choice = arg.strip().lower()
+    if choice in ("", "all", "parts", "study"):
+        report = parts.v4_parts_report()
+        counts = parts.marks_report(report)
+        rb = report["rollback"]
+        net = report["network"]
+        zero = report["network_zero_control"]
+        text = (
+            f"nowmoment v4 parts: marks {counts['met']}/{counts['marks']} "
+            f"met. Rollback: {rb['ticks']} ticks on the level-"
+            f"{rb['target_level']} exact sqrt(2)/2 surrogate emits "
+            f"{rb['final_emitted']}; the state recovers "
+            f"{rb['recovered_emitted']} and audit matches "
+            f"{rb['audit_matches']}; replay to tick {rb['rollback_tick']} "
+            f"emits {rb['rollback_emitted']} in {rb['rollback_steps']} "
+            f"steps with {rb['stored_ticks']} stored ticks and matches "
+            f"{rb['rollback_matches']}. Four-node network: "
+            f"{len(net['nodes'])} nodes, {len(net['edges'])} edges, "
+            f"{net['steps']} steps; total TAX non-decreasing "
+            f"{net['non_decreasing']} and strictly increasing "
+            f"{net['strictly_increasing']}; zero-seed control flat "
+            f"{zero['all_zero'] and not zero['strictly_increasing']}."
+        )
+        figures = {
+            "marks met": f"{counts['met']}/{counts['marks']}",
+            "missed": list(counts["missed"]),
+            "target_level": rb["target_level"],
+            "final_emitted": rb["final_emitted"],
+            "recovered_emitted": rb["recovered_emitted"],
+            "audit_matches": rb["audit_matches"],
+            "rollback_tick": rb["rollback_tick"],
+            "rollback_emitted": rb["rollback_emitted"],
+            "rollback_steps": rb["rollback_steps"],
+            "stored_ticks": rb["stored_ticks"],
+            "rollback_matches": rb["rollback_matches"],
+            "non_decreasing": net["non_decreasing"],
+            "strictly_increasing": net["strictly_increasing"],
+            "total_by_step": list(net["total_by_step"]),
+            "zero_control_flat": zero["all_zero"],
+        }
+        return ToolResult(counts["met"] == counts["marks"], text, figures)
+    if choice == "network":
+        net = parts.network_report()
+        zero = parts.network_report(zero=True)
+        text = (
+            f"nowmoment v4 network: {len(net['nodes'])} nodes, "
+            f"{len(net['edges'])} edges, {net['steps']} steps; total TAX "
+            f"non-decreasing {net['non_decreasing']} and strictly "
+            f"increasing {net['strictly_increasing']}; topology unchanged "
+            f"{net['topology_unchanged']}; zero-seed control flat "
+            f"{zero['all_zero'] and not zero['strictly_increasing']}. "
+            f"Total TAX: {' -> '.join(net['total_by_step'])}."
+        )
+        return ToolResult(bool(net["strictly_increasing"]), text, dict(net))
+    if choice == "rollback":
+        rb = parts.rollback_report()
+        text = (
+            f"nowmoment v4 rollback: {rb['ticks']} ticks on the exact "
+            f"level-{rb['target_level']} sqrt(2)/2 surrogate: final state "
+            f"{rb['final_state']}, emitted {rb['final_emitted']}, recovered "
+            f"{rb['recovered_emitted']}, audit {rb['audit_matches']}; "
+            f"replay to tick {rb['rollback_tick']}: state "
+            f"{rb['rollback_state']}, emitted {rb['rollback_emitted']}, "
+            f"{rb['rollback_steps']} steps, {rb['stored_ticks']} stored ticks, "
+            f"matches {rb['rollback_matches']}; controls separate "
+            f"{rb['wrong_tick_state_differs'] and rb['wrong_target_final_state_differs']}."
+        )
+        return ToolResult(bool(rb["rollback_matches"] and rb["audit_matches"]),
+                          text, dict(rb))
+    return ToolResult(False, "nowmoment v4: refused -- choose network, "
+                      "rollback or no argument", {
+                          "usage": "tool nowmoment v4 [network|rollback]"})
+
+
 def _ghost_census(arg: str) -> ToolResult:
     """``tool ghost census`` -- the NOISE=0 census on the MOG, marks first.
 
@@ -3923,6 +4011,13 @@ TOOLS: Tuple[Tool, ...] = (
          "queries, 6/6 under the item's reading against 1/6 under the rule",
          "address", (), "studies/NOWMOMENT_V4_STUDY.md", _nowmoment_ladder,
          takes="nothing: the table is the item's own"),
+    # 18 December 2026 (Phase 334): `tool nowmoment v4`, owner direction D-009
+    # -- the self-contained Phase 3 network and Phase 5 zero-storage rollback.
+    Tool("nowmoment v4", "reasoning.now_v4_parts", "the supplied V4 "
+         "study's self-contained parts, marks first: the Phase 3 four-node "
+         "network and the Phase 5 256-tick zero-storage rollback",
+         "derive, refusal", (), "studies/NOWMOMENT_V4_PARTS_STUDY.md",
+         _nowmoment_v4, takes="network, rollback or nothing"),
     Tool("ghost census", "substrate.ghost_census", "the NOISE=0 census on "
          "the MOG, marks first: 262,144 vectors labelled twice, the tree "
          "alignment and the identity labelling", "address",
@@ -4206,6 +4301,15 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
     # surface matches one.
     (r"(?:what is |what's |read |show |give me )?(?:the )?nowmoment ladder",
      "tool nowmoment ladder"),
+    # 18 December 2026 (Phase 334): the self-contained v4 parts (D-009).
+    (r"(?:run |show |read |give me )?(?:the )?nowmoment v4 network",
+     "tool nowmoment v4 network"),
+    (r"(?:run |show |read |give me )?(?:the )?nowmoment v4 rollback",
+     "tool nowmoment v4 rollback"),
+    (r"(?:run |show |read |give me )?(?:the )?zero[- ]storage rollback"
+     r"(?: study)?", "tool nowmoment v4 rollback"),
+    (r"(?:run |show |read |give me )?(?:the )?nowmoment v4(?: parts)?"
+     r"(?: study)?", "tool nowmoment v4"),
     (r"(?:what is |what's |read |show |give me )?(?:the )?ghost census"
      r"(?: of (?:the )?mog)?", "tool ghost census"),
     (r"(?:what is |what's |read |show |give me )?(?:the )?ubp lexicon",
