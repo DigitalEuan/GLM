@@ -578,6 +578,13 @@
 # and the two identical answer helpers become one `_summary` helper; 38
 # focused tests pass, 5 of 5 marks K1-K5 hold, and the review is pushed).
 #
+# Also 18 December 2026 (Phase 345: the naive control over the domain wheels is
+# taken wheel pair by wheel pair, as `DOMAIN_WHEELS_STUDY` §7.5 asks: all 105
+# pairs and their 42,594 two-input questions give 90 naive cross-wheel
+# derivations, of which the licensed pair union refuses 72 (80%) and answers
+# 18 with the same formula (12 across a declared junction, 6 from one wheel),
+# 0 different; `DOMAIN_CONTROL_STUDY` holds 5 of 5 marks N1-N5 with 2 tests).
+#
 # Also 18 December 2026 (Phase 344 review: the Phase 343 context-offer commit
 # is reviewed: every offered choice is now a full across-domains follow-up
 # question checked to answer to its formula, join contexts are included when
@@ -592,29 +599,28 @@
 # contexts are unchanged).
 
 schema: glm-work/v1
-last_altered: 18 December 2026  # Phase 344 review: context offer follow-up questions
+last_altered: 18 December 2026  # Phase 345: naive control wheel pair by wheel pair
 
 # The active task card: tools brief prints this first.  The row names one
 # entry below; the focus, next action, files and checks stay structured.
 active_task:
   row: domain-wheels
-  phase: 344
-  focus: "Review the local Phase 343 context-offer commit: confirm the declared-context offer addresses the `nearest` tie item (`which energy is meant?`), fix any gap, simplify, run focused checks and push it."
-  next_action: "Take the naive control wheel pair by wheel pair; the union census's code still reads its declaration more narrowly than its words."
+  phase: 345
+  focus: "Take the next domain-wheels item: the naive control wheel pair by wheel pair, as Phase 66's was, not over all fifteen wheels at once."
+  next_action: "The union census's code still reads its declaration more narrowly than its words; the census and full retake stay locked."
   files:
     - WORK.yaml
     - STATUS.md
     - WHITEBOARD.md
-    - studies/CONTEXT_OFFER_STUDY.md
-    - studies/CONTEXT_OFFER_STUDY.yaml
+    - studies/DOMAIN_CONTROL_STUDY.md
+    - studies/DOMAIN_CONTROL_STUDY.yaml
+    - studies/DOMAIN_WHEELS_STUDY.md
     - studies/CONTEXT_FRAMES_STUDY.md
-    - src/glm_universal/engineering/context_frames.py
-    - src/glm_universal/engineering/domains.py
-    - src/glm_universal/engineering/context_offer.py
-    - src/glm_universal/tests/test_context_offer.py
+    - src/glm_universal/engineering/domains_control.py
+    - src/glm_universal/tests/test_domain_control.py
     - src/glm_universal/tests/README.md
   checks:
-    - "PYTHONPATH=src .venv/bin/python -m pytest src/glm_universal/tests/test_context_offer.py src/glm_universal/tests/test_context_language.py src/glm_universal/tests/test_domains.py src/glm_universal/tests/test_context_frames.py src/glm_universal/tests/test_context_couplings.py src/glm_universal/tests/test_context_reading.py -q"
+    - "PYTHONPATH=src .venv/bin/python -m pytest src/glm_universal/tests/test_domain_control.py src/glm_universal/tests/test_domains.py src/glm_universal/tests/test_context_offer.py -q"
     - "PYTHONPATH=src .venv/bin/python -m glm_universal.corpus.study_manifest --check"
     - "PYTHONPATH=src .venv/bin/python -m glm_universal.tools brief --check"
     - "PYTHONPATH=src .venv/bin/python -m glm_universal.tools dates"
@@ -792,9 +798,9 @@ items:
     title: "The domain wheels, the rest"
     section: "2.1"
     stage: ready
-    studies: [CONTEXT_FRAMES_STUDY, CONTEXT_COUPLINGS_STUDY, DOMAIN_WHEELS_STUDY]
-    read: "CONTEXT_FRAMES_STUDY.md §7.5; CONTEXT_COUPLINGS_STUDY.md §1; DOMAIN_WHEELS_STUDY.md §7.5"
-    next: "Phase 338 declared the two other couplings in `CONTEXT_COUPLINGS_STUDY.md`: `wave-drive` (a wave drives the oscillator, joining `angle` across W9/W13) and `generator-lc` (a generator drives the lc circuit, joining `angular_frequency` across W13/W14), with 5 of 5 marks K1-K5 met and 5 tests; Phase 339 review fixed the file dates and the module note, pointed the stale `CONTEXT_FRAMES_STUDY` notes to this study, and shared one summary helper, with 38 focused tests passing; Phase 340 says the stored-energy reading in words in `CONTEXT_READING_STUDY.md`, with 4 of 4 marks R1-R4 met and 4 tests; Phase 341 describes the domains shape and its context slot in `language.descriptions.DOMAINS_QUESTION` and reads all eight declared contexts through the generic matcher in `CONTEXT_LANGUAGE_STUDY.md`, with 5 of 5 marks L1-L5 met and 5 tests; Phase 342 reviews it and fixes the target article strip, the report slot field, the exact-path sources and the generic optional-tail and list checks, with 5 of 5 marks still met; Phase 343 offers the declared contexts at a derivation tie (`which energy is meant?`) in `CONTEXT_OFFER_STUDY.md`, with 5 of 5 marks O1-O5 met and 4 tests; Phase 344 reviews it, turns each choice into a full across-domains follow-up question checked to answer to its formula, includes join contexts when they resolve a tie, and records that the runtime `nearest` tie remains carrier-only. Open: take the naive control wheel pair by wheel pair; the union census's code still reads its declaration more narrowly than its words."
+    studies: [CONTEXT_FRAMES_STUDY, CONTEXT_COUPLINGS_STUDY, DOMAIN_WHEELS_STUDY, DOMAIN_CONTROL_STUDY]
+    read: "CONTEXT_FRAMES_STUDY.md §7.5; CONTEXT_COUPLINGS_STUDY.md §1; DOMAIN_WHEELS_STUDY.md §7.5; DOMAIN_CONTROL_STUDY.md §1"
+    next: "Phase 338 declared the two other couplings in `CONTEXT_COUPLINGS_STUDY.md`: `wave-drive` (a wave drives the oscillator, joining `angle` across W9/W13) and `generator-lc` (a generator drives the lc circuit, joining `angular_frequency` across W13/W14), with 5 of 5 marks K1-K5 met and 5 tests; Phase 339 review fixed the file dates and the module note, pointed the stale `CONTEXT_FRAMES_STUDY` notes to this study, and shared one summary helper, with 38 focused tests passing; Phase 340 says the stored-energy reading in words in `CONTEXT_READING_STUDY.md`, with 4 of 4 marks R1-R4 met and 4 tests; Phase 341 describes the domains shape and its context slot in `language.descriptions.DOMAINS_QUESTION` and reads all eight declared contexts through the generic matcher in `CONTEXT_LANGUAGE_STUDY.md`, with 5 of 5 marks L1-L5 met and 5 tests; Phase 342 reviews it and fixes the target article strip, the report slot field, the exact-path sources and the generic optional-tail and list checks, with 5 of 5 marks still met; Phase 343 offers the declared contexts at a derivation tie (`which energy is meant?`) in `CONTEXT_OFFER_STUDY.md`, with 5 of 5 marks O1-O5 met and 4 tests; Phase 344 reviews it, turns each choice into a full across-domains follow-up question checked to answer to its formula, includes join contexts when they resolve a tie, and records that the runtime `nearest` tie remains carrier-only; Phase 345 takes the naive control wheel pair by wheel pair in `DOMAIN_CONTROL_STUDY.md` over all 105 pairs and 42,594 questions (90 naive cross-wheel derivations, 72 refused by the licensed pair union, 18 same formula, 0 different), with 5 of 5 marks N1-N5 met and 2 tests. The union census's code still reads its declaration more narrowly than its words; the census and full retake stay locked."
 
   - id: source-tiers
     marker: "6"

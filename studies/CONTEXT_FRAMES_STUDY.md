@@ -16,6 +16,8 @@
 
 *Created 20 October 2026 (pre-registered 20 October 2026: §§0–6 were committed before the measurement of §7 was taken; measured 20 October 2026).*
 
+*Last altered 18 December 2026 (Phase 345: the naive control is taken wheel pair by wheel pair in `DOMAIN_CONTROL_STUDY.md`; §7.5 names it).*
+
 *Last altered 18 December 2026 (Phase 344 review: the offer at a domains ambiguity tie uses full follow-up questions, and the runtime `nearest` tie remains carrier-only; `CONTEXT_OFFER_STUDY.md` records the scope).*
 
 *Last altered 18 December 2026 (Phase 343: an ambiguity tie now offers the declared contexts that resolve it and asks which energy is meant, in `CONTEXT_OFFER_STUDY.md`).*
@@ -225,8 +227,8 @@ that disagree are refused by name. **Not addressing.**
   body's. Phase 338 declares the wave-driven oscillator and the
 generator-driven LC circuit in `CONTEXT_COUPLINGS_STUDY.md`.
 * The census's own code still reads its declaration more narrowly than its
-  words, and the naive control is still taken over all fifteen wheels at once
-  (To-Do item 5's last line, untouched here).
+  words; Phase 345 takes the naive control wheel pair by wheel pair in
+  `DOMAIN_CONTROL_STUDY.md`, and leaves the census code and retake unchanged.
 * The contexts reach the engineering surface only. Phase 343 offers the
   declared contexts at a domains ambiguity tie and asks which energy is meant,
   with a full follow-up question for each choice (`CONTEXT_OFFER_STUDY.md`).

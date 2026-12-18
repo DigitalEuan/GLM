@@ -12,6 +12,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 18 December 2026 (Phase 345: the naive control is taken wheel pair by wheel pair in `DOMAIN_CONTROL_STUDY.md`; §7.5 now names it).*
+
 ---
 
 ## 0. What this document is
@@ -339,8 +341,11 @@ of axioms).
 * **The census code against its words.** The post-hoc reading above is the
   declared intent; making it the census's rule is a change that needs a new
   mark declared before the census is re-taken.
-* **The naive union is not a control.** A naive comparison should be taken
-  wheel-pair by wheel-pair, as Phase 66's was, not over all fifteen at once.
+* **The naive union is taken wheel pair by wheel pair.** Phase 345 takes it
+  in `DOMAIN_CONTROL_STUDY.md` §1: over all 105 pairs, the naive pair union
+  makes 90 cross-wheel derivations; the licensed pair union refuses 72 of
+  them and answers 18 (12 across a declared junction, 6 from one wheel),
+  0 with a different formula.
 
 ### 7.6 After Phase 158: the W9/W13 junction changed
 

@@ -1,6 +1,18 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — naive control wheel pair by wheel pair (18 December 2026, Phase 345)
+
+**The line.** Take the next `domain-wheels` item: the naive control wheel pair by wheel pair, as Phase 66's was, not over all fifteen wheels at once.
+
+**What was built.** `engineering/domains_control.py` measures every unordered pair of the fifteen wheels on every two-input question over the pair's distinct names (105 pairs, 42,594 questions). A naive pair derivation is cross-wheel when its certificate uses both wheels; 90 such derivations occur on 11 pairs. The licensed pair union refuses 72 (80%) and answers 18 with the same formula: 12 cross-wheel answers across a declared junction of the pair, 6 one-wheel answers, 0 different. Over the ten engineering wheels alone, 4 pairs make 43 naive cross-wheel derivations (34 refused, 3 hydraulic-power answers, 6 one-wheel answers). `DOMAIN_CONTROL_STUDY.md` holds 5 of 5 marks N1-N5, `test_domain_control.py` adds 2 tests, and the old domain answers hold.
+
+**Seen.** Focused pytest passes 26/26 (`test_domain_control.py` 2 tests, `test_domains.py` and `test_context_offer.py`); `control_report()` reports N1-N5 met with no float site; `study_manifest --check`, `brief --check`, `tools dates` and `git diff --check` pass.
+
+**Not run.** No held check ran and no Lean verification is claimed.
+
+**Next.** The union census's code still reads its declaration more narrowly than its words; the census and full retake stay locked.
+
 ## No round in flight — Phase 343 context offer reviewed (18 December 2026, Phase 344)
 
 **The line.** Review the local Phase 343 context-offer commit: confirm it addresses the `nearest` tie item (`which energy is meant?`), fix any gap, simplify and push it.
