@@ -16,6 +16,8 @@
 
 *Created 31 October 2026. Reconstructed 31 October 2026 from the round records; the original was lost in the October 2026 reorganisation.* The original was written on 18 October 2026 (the date of the Phase 162 record); its pre-registration (§§0–6) was written before the measurement, and one amendment (T5′, §3.1) was declared after the first measurement and before the second. *Last altered 31 October 2026 (repository check): §7.6 rewritten — the module reconstructed, its test back and the measurement re-taken; later the same day re-taken again after a change to the reader's skip list (the stored Lean path made repository-relative), every mark as before.*
 
+*Last altered 18 December 2026 (Phase 353: §7.5's stored data file rule is built in `knowledge/answer.py` (`NON_DEFINITION_SOURCES = ("data file",)`) and recorded in `DEFINE_DATA_RANK_STUDY.md`; the stored measurements are not retaken).*
+
 *Last altered 18 December 2026 (Phase 351: §7.5's digest-based held-out rule is built in `knowledge/study.py` and recorded in `HELDOUT_FOLDS_STUDY.md`; the stored measurements are not retaken).*
 
 > **How this reconstruction was made.** From the Phase 162 record of
@@ -207,7 +209,11 @@ it, and those were re-taken. The evaluation then ran 222 of 222.
   the continuation and the guarded predictor, with a label on every answer that
   rests on the supplied tier, changes answers the evaluation pins.
 * `define`'s rank for stored data files (whether a stored measurement should be
-  a definition source at all).
+  a definition source at all). **Done in Phase 353:** a stored measurement is
+  not a definition source; `knowledge/answer.py` skips its `data file`
+  candidates in `define` while `source_of` keeps the label, and
+  `DEFINE_DATA_RANK_STUDY.md` records 5 of 5 marks D1-D5 met with three small
+  exact controls; the stored measurements wait on the owner's release.
 * A held-out rule that does not re-deal when the corpus grows (folds by the
   digest of the path). **Done in Phase 351:** `knowledge/study.py` deals the
   folds by `sha256(path) mod 5`, `confidence_curve` shares the rule, and

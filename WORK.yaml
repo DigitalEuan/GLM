@@ -592,6 +592,14 @@
 # the old report's five domain wheel ids and ten junctions, and the example
 # fields are removed; 5 of 5 marks N1-N5 hold with 2 tests in the file).
 #
+# Also 18 December 2026 (Phase 353: a stored measurement (JSON or CSV) is not a
+# definition source in `define`: `knowledge/answer.py` skips `data file`
+# candidates under both rankings (`NON_DEFINITION_SOURCES`), `source_of` keeps
+# the label, and `DEFINE_DATA_RANK_STUDY.md` holds 5 of 5 marks D1-D5 met with
+# three small exact controls and 5 tests; a read-only live read changed 2 of 60
+# bold terms and kept 48 answers; stored measurements untouched, census and full
+# retake stay locked).
+#
 # Also 18 December 2026 (Phase 352: the task plan is checked after Phase 351
 # and the next unblocked development task is prepared on `source-tiers`: decide
 # whether a stored measurement (JSON or CSV) is a definition source at all in
@@ -655,22 +663,33 @@
 # contexts are unchanged).
 
 schema: glm-work/v1
-last_altered: 18 December 2026  # Phase 352: task plan checked; define data-file rule prepared
+last_altered: 18 December 2026  # Phase 353: define skips stored data file candidates
 
 # The active task card: tools brief prints this first.  The row names one
 # entry below; the focus, next action, files and checks stay structured.
 active_task:
   row: source-tiers
-  phase: 352
-  focus: "Check the source-tiers task plan after Phase 351 and prepare the next unblocked development task, because the stored-measurement retake waits on the owner's release."
-  next_action: "Next task prepared on `source-tiers` (STATUS.md §2.1 item 6): decide whether a stored measurement is a definition source in `define` (`knowledge/answer.py`), declare small exact controls before code, and leave the stored measurements and locked census untouched; the ship-the-confirmed-reading step still waits on the owner's release."
+  phase: 353
+  focus: "Take the prepared source-tiers task: decide whether a stored measurement is a definition source in define, declare small exact controls before code, run focused checks, and leave the stored measurements and the locked census untouched."
+  next_action: "Move to the rest of `source-tiers` (STATUS.md §2.1 item 6): the next unblocked work is `similar`, the word address, context sets and the respeller's vocabulary read by tier (`SOURCE_TIERS_STUDY.md` §7.5), with small exact controls declared before code; ship the confirmed reading and the stored measurements on the owner's release; the census and full retake stay locked. Review the `source_material/ToDo` items for work that can be tested and made available to the GLM."
   files:
     - WORK.yaml
     - STATUS.md
     - WHITEBOARD.md
+    - studies/DEFINE_DATA_RANK_STUDY.md
+    - studies/DEFINE_DATA_RANK_STUDY.yaml
+    - studies/SOURCE_TIERS_STUDY.md
+    - studies/SOURCE_TIERS_STUDY.yaml
+    - src/glm_universal/knowledge/answer.py
+    - src/glm_universal/knowledge/define_data_rank.py
+    - src/glm_universal/knowledge/define_data_rank_tasks.py
+    - src/glm_universal/knowledge/source_tiers.py
+    - src/glm_universal/tests/test_define_data_rank.py
+    - src/glm_universal/tests/README.md
   checks:
-    - "PYTHONPATH=src .venv/bin/python -m glm_universal.tools brief --check"
+    - "PYTHONPATH=src .venv/bin/python -m pytest src/glm_universal/tests/test_define_data_rank.py src/glm_universal/tests/test_corpus_knowledge.py src/glm_universal/tests/test_source_tiers.py src/glm_universal/tests/test_confidence_curve.py src/glm_universal/tests/test_definition_grade.py -q"
     - "PYTHONPATH=src .venv/bin/python -m glm_universal.corpus.study_manifest --check"
+    - "PYTHONPATH=src .venv/bin/python -m glm_universal.tools brief --check"
     - "PYTHONPATH=src .venv/bin/python -m glm_universal.tools dates"
     - "git diff --check"
 
@@ -856,9 +875,9 @@ items:
     title: "The source tiers, in use"
     section: "2.1"
     stage: ready
-    studies: [SOURCE_TIERS_STUDY, HELDOUT_FOLDS_STUDY]
-    read: "SOURCE_TIERS_STUDY.md §7.4-§7.5; HELDOUT_FOLDS_STUDY.md §1"
-    next: "Phase 351 gives the held-out folds a path-digest deal in `HELDOUT_FOLDS_STUDY.md`: `knowledge/study.py` assigns folds by `sha256(path) mod 5`, adding a document leaves every existing fold and side unchanged, `confidence_curve` shares the rule, and the stored `corpus-knowledge` and `source-tiers` measurements are untouched; marks F1-F4 are met with two small exact controls and 4 tests. Next: ship the confirmed reading (the whole corpus's answer, given only where the written tier counted it) with a label on every supplied-tier answer after the stored measurements are re-taken when the owner releases them. Prepared next (Phase 353): decide whether a stored measurement (JSON or CSV) is a definition source at all in `define` and carry the rule in `knowledge/answer.py`, with small exact controls declared before code; keep old answers that do not rest on a data file, and leave the stored measurements and locked census untouched."
+    studies: [SOURCE_TIERS_STUDY, HELDOUT_FOLDS_STUDY, DEFINE_DATA_RANK_STUDY]
+    read: "SOURCE_TIERS_STUDY.md §7.5; HELDOUT_FOLDS_STUDY.md §1; DEFINE_DATA_RANK_STUDY.md §1"
+    next: "Phase 351 gives the held-out folds a path-digest deal in `HELDOUT_FOLDS_STUDY.md`: `knowledge/study.py` assigns folds by `sha256(path) mod 5`, adding a document leaves every existing fold and side unchanged, `confidence_curve` shares the rule, and the stored `corpus-knowledge` and `source-tiers` measurements are untouched; marks F1-F4 are met with two small exact controls and 4 tests. Phase 353 decides that a stored measurement (JSON or CSV) is not a definition source in `define`: `knowledge/answer.py` skips `data file` candidates under both rankings while `source_of` keeps the label, and `DEFINE_DATA_RANK_STUDY.md` records 5 of 5 marks D1-D5 met with three small exact controls and 5 tests; a read-only live read changed 2 of 60 bold terms (`deciding figure`, `refused`) and kept 48 answers, and the stored measurements are untouched. Next: ship the confirmed reading (the whole corpus's answer, given only where the written tier counted it) with a label on every supplied-tier answer, and retake the stored measurements, when the owner releases them; next unblocked work is `similar`, the word address, context sets and the respeller's vocabulary read by tier, with small exact controls declared before code."
 
   - id: evidence-rest
     marker: "7"

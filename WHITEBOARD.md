@@ -1,6 +1,20 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — stored measurements are not definition sources (18 December 2026, Phase 353)
+
+**The line.** Take the prepared `source-tiers` task: decide whether a stored measurement is a definition source in `define`, declare small exact controls before code, run the focused checks, and do not retake stored measurements or the locked census.
+
+**Declared before code.** `knowledge/define_data_rank_tasks.py` fixes the rule, marks D1-D5 and three small exact controls over a synthetic corpus: `EXCLUDED` (a higher-support data-file sentence loses to the written sentence), `DATA_FILE_ONLY` (a term defined only in a data file now refuses `no sentence defines it`), and `OLD_KEPT` (an old written answer stays). `DEFINE_DATA_RANK_STUDY.md` holds the declaration and the readings.
+
+**What was built.** `knowledge/answer.py` adds `NON_DEFINITION_SOURCES = ("data file",)` and `_candidates` skips those candidates under both rankings; `source_of` and `SOURCES` keep the `data file` label for the other readings. `knowledge/define_data_rank.py` reports D1-D5; `test_define_data_rank.py` adds 5 tests and `tests/README.md` has the row.
+
+**Seen.** Focused pytest passes 81 tests (`test_define_data_rank.py`, `test_corpus_knowledge.py`, `test_source_tiers.py`, `test_confidence_curve.py`, `test_definition_grade.py`); `study_manifest --check`, `brief --check`, `tools dates` and `git diff --check` checked before commit. A read-only live corpus read shows 50 of 60 bold terms still answer, none from a data file, 2 answers changed (`deciding figure` to `studies/INTEGER_WHEEL_STUDY.md#p45.s0`; `refused` to `src/lean/RequestProject/GLM/Admission.lean#p0.s1`), and 48 answers stayed identical.
+
+**Not run.** No held check ran; the stored `corpus-knowledge`, `source-tiers`, `confidence_curve` and `definition_grade` measurements were not retaken or changed; the census and full retake stay locked; no Lean verification is claimed.
+
+**Next.** The rest of `source-tiers`: read `similar`, the word address, context sets and the respeller's vocabulary by tier with small exact controls declared before code, and ship the confirmed reading after the owner releases the stored measurements. Also review the `source_material/ToDo` items for work that can be tested and made available to the GLM.
+
 ## No round in flight — task plan checked; next task prepared (18 December 2026, Phase 352)
 
 **The line.** Check the source-tiers task plan after Phase 351 and prepare the next unblocked development task, because the stored-measurement retake still waits on the owner's release.

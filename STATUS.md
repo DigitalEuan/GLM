@@ -11,6 +11,8 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
+*Last altered 18 December 2026 (Phase 353, `WORK.yaml` row `source-tiers`: a stored measurement is not a definition source in `define`: `knowledge/answer.py` skips `data file` candidates under both rankings while `source_of` keeps the label, and `DEFINE_DATA_RANK_STUDY.md` records 5 of 5 marks D1-D5 met with three small exact controls and 5 focused tests. A read-only live read shows 50 of 60 bold terms still answer, 48 answers unchanged, and the 2 old data-file answers changed; stored measurements were not retaken or changed, the census and full retake stay locked, and no held check or Lean verification is claimed).*
+
 *Last altered 18 December 2026 (Phase 352, `WORK.yaml` row `source-tiers`: the task plan is checked after Phase 351 and the next unblocked development task is prepared — decide whether a stored measurement is a definition source in `define`, with small exact controls declared before code, and carry the rule in `knowledge/answer.py`; the ship-the-confirmed-reading step and the stored measurements wait on the owner's release. No held check ran and no Lean verification is claimed).*
 
 *Last altered 18 December 2026 (Phase 351, `WORK.yaml` row `source-tiers`: the held-out folds now follow path digest in `knowledge/study.py` (`fold_of`: SHA-256 of the path modulo 5; fold 4 held out), so adding a document leaves every existing fold and train/held side unchanged. `confidence_curve` shares the one definition; `HELDOUT_FOLDS_STUDY.md` records 4 of 4 marks F1-F4 met with two small exact controls and 4 focused tests. The stored `corpus-knowledge` and `source-tiers` measurements were not retaken or changed, the census and full retake stay locked, and no held check or Lean verification is claimed).*
@@ -1044,21 +1046,18 @@ that need deeper investigation and fixing/testing.
    it — is measured, not shipped: putting it into the continuation and the
    guarded predictor, with a label on every answer that rests on the supplied
    tier, changes answers the evaluation pins and needs a frozen-path
-   comparison. `define` ranks a stored data file below the supplied tier, and
-   four bold terms are answered from supplied sentences only because the
-   written rival is a stored measurement quoting an earlier answer; whether a
-   stored measurement should be a definition source at all is the same kind
-   of change. The held-out rule now deals folds by path digest
+   comparison. A stored measurement is not a definition source in `define`
+   now (`DEFINE_DATA_RANK_STUDY.md`; Phase 353): `define` skips `data file`
+   candidates under both rankings while `source_of` keeps the label, 2 of 60
+   bold terms changed (`deciding figure` and `refused`), and 48 answers stay
+   identical. The held-out rule now deals folds by path digest
    (`HELDOUT_FOLDS_STUDY.md`; Phase 351), so adding a document leaves every
    existing fold and side unchanged; `corpus-knowledge`, `source-tiers` and
    the studies that read the split need a re-take when the owner releases it.
    `similar`, the word address, context sets and the respeller's vocabulary
    are not yet read by tier, and a down-weighting that keeps precision needs
-   a guard read in the units of its decision. The next unblocked development
-   task is prepared: decide whether a stored measurement should be a
-   definition source in `define` (`knowledge/answer.py`), with small exact
-   controls declared before code; the ship-the-confirmed-reading step waits
-   on the owner's release of the stored measurements.
+   a guard read in the units of its decision. The ship-the-confirmed-reading
+   step waits on the owner's release of the stored measurements.
    [`SOURCE_TIERS_STUDY.md`](studies/SOURCE_TIERS_STUDY.md) §7.5.
 
 7. **The evidence model, in use, the rest** (left by Phases 169, 171 and

@@ -26,7 +26,8 @@ and how the supplied tier should count.
   admitted only when the written tier has counted that word after that
   context (``confirm_some_iff``).
 * **define, the glossary grade and word use by slice**: ``define`` on the
-  corpus's bold terms (K8''s list) and the tier of each first answer; the
+  corpus's bold terms (K8''s list) and the tier of each first answer (a
+  stored data file is not a definition source; Phase 353); the
   context-ranked glossary grade (Phase 155); the number words' share of
   number-word neighbours under each slice's positional sets.
 
@@ -58,6 +59,10 @@ stored relative to the repository root, not as an absolute path.*
 
 *Last altered 18 December 2026 (Phase 351: the held-out split it reads is
 now dealt by path digest; the measurement itself is unchanged and not
+retaken).*
+
+*Last altered 18 December 2026 (Phase 353: ``define`` skips a stored data
+file as a definition source; the measurement itself is unchanged and not
 retaken).*
 """
 from __future__ import annotations

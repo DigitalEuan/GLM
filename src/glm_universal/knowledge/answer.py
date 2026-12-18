@@ -64,6 +64,10 @@ The declared rules the documents leave open, fixed here:
   ``docstring`` (and comments), ``archive or supplied`` (anything under
   ``archive/`` or ``source_material/``), ``data file`` (JSON and CSV).  A
   sentence copied into several documents is kept at its best-ranked copy.
+  A stored measurement (a ``data file`` sentence) is a report of an earlier
+  answer, not a definition source: ``define`` skips it
+  (:data:`NON_DEFINITION_SOURCES`), while ``source_of`` keeps its label for
+  the other readings.
 * **Context words**: the content words (``model.is_content``) other than the
   term's own that stand in at least :data:`MIN_SUPPORT` of the units
   mentioning the term and more often than independence predicts
@@ -86,6 +90,10 @@ source names and the context rule above are declared here; where the
 documents name them (``copula:is``, ``gloss::``, ``tier-0``, ``Lean doc
 comment``, ``docstring``, ``archive or supplied``, ``data file``) the names
 are the original's.*
+
+*Last altered 18 December 2026 (Phase 353: ``define`` skips candidates from
+``NON_DEFINITION_SOURCES``, so a stored measurement is not a definition
+source; ``source_of`` and ``SOURCES`` keep the ``data file`` label).*
 """
 
 from __future__ import annotations
@@ -101,8 +109,9 @@ __all__ = [
     "define", "context", "similar", "related", "continue_text", "spread",
     "predict", "tokens_of", "find_run", "mention_ids", "source_of",
     "match_pattern", "fold", "content_set", "support", "sqcos",
-    "PATTERNS", "SOURCES", "CONTEXT_WORDS", "NEIGHBOURS", "MAX_CONTINUATION",
-    "MIN_SUPPORT", "SCALES", "STRONG_STRENGTH", "STRONG_SUPPORT",
+    "PATTERNS", "SOURCES", "NON_DEFINITION_SOURCES", "CONTEXT_WORDS",
+    "NEIGHBOURS", "MAX_CONTINUATION", "MIN_SUPPORT", "SCALES",
+    "STRONG_STRENGTH", "STRONG_SUPPORT",
 ]
 
 #: The context words a term is ranked by (Phase 155 §2.3: "the term's 12
@@ -151,6 +160,10 @@ SOURCES: Tuple[str, ...] = (
     "tier-0", "state document", "Lean doc comment", "docstring",
     "archive or supplied", "data file",
 )
+
+#: Sources whose sentences are not definition sources: a stored measurement
+#: reports an earlier answer and does not define the term.
+NON_DEFINITION_SOURCES: Tuple[str, ...] = ("data file",)
 
 _ARCHIVE_TOPS: FrozenSet[str] = frozenset({"archive", "source_material"})
 _PROSE = (".md", ".markdown", ".txt")
@@ -448,6 +461,8 @@ def _candidates(term_tokens: Sequence[str], ids: Sequence[int],
         if hit is None:
             continue
         rank, label = source_of(s)
+        if label in NON_DEFINITION_SOURCES:
+            continue
         row = {"sid": sid, "address": s.address, "text": one_line(s.text),
                "rank": rank, "source": label, "pattern": hit[0],
                "strength": hit[1], "order": (rank, hit[1], sid)}

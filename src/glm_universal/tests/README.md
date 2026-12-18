@@ -13,6 +13,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 18 December 2026 (Phase 353): added the row for `test_define_data_rank.py` (5 tests) -- a stored measurement is not a definition source in `define`, the three small controls, old answers kept, stored measurements untouched, marks D1-D5 and no float site.*
+
 *Last altered 18 December 2026 (Phase 351): added the row for `test_heldout_folds.py` (4 tests) -- folds dealt by path digest, the stable-add control, the shared rule with `confidence_curve`, stored measurements untouched, marks F1-F4 and no float site.*
 
 *Last altered 18 December 2026 (Phase 350 review): the row for `test_domain_census.py` counts 4 tests -- the report's `positive` comparison and legacy `post_hoc` reading are checked beside the census; no other count changes.*
@@ -507,6 +509,7 @@ if this README drifts from them.
 | `test_domain_control.py` | 2 | Tests for the Phase 345 naive control over the domain wheels: every wheel pair measured, 105 pairs, 90 naive cross-wheel derivations, 72 refused by the licensed pair union, 18 same formula with all cross-wheel answers across declared junctions, examples per pair, old domain answers held, marks N1-N5 and no float site | 18 December 2026 |
 | `test_domain_census.py` | 4 | Tests for the Phase 349 union census rule: a one-wheel answer counts in-wheel, labels match up to any non-zero multiple with the positive comparison beside it, the report keeps the positive comparison and reads an old post_hoc entry, old frame and report hold, marks C1-C4 and no float site | 18 December 2026 |
 | `test_heldout_folds.py` | 4 | Tests for the Phase 351 digest-based held-out folds: each fold is the SHA-256 of the path modulo 5, adding a document keeps existing folds and sides, the rule is shared with `confidence_curve`, the stored measurements are untouched, marks F1-F4 and no float site | 18 December 2026 |
+| `test_define_data_rank.py` | 5 | Tests for the Phase 353 data-file rule in `define`: `source_of` still names a JSON data file, a higher-support data-file sentence is excluded for the written answer, a data-file-only term refuses, an old written answer stays, stored measurements are untouched, marks D1-D5 and no float site | 18 December 2026 |
 | `test_operators.py` | 21 | Tests for the typed physical operators the formula-wheel item's Priority 5 asks for | — |
 | `test_planner_worker.py` | 2 | The fallback rule computes in a pool worker, not under a second pool | — |
 | `test_read_perspective.py` | 12 | Tests for the read perspective on a GLM sequence | — |

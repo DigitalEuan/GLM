@@ -1,0 +1,95 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 18 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: '5 of 5 marks D1-D5 met; three controls hold (EXCLUDED, DATA_FILE_ONLY, OLD_KEPT); live
+  bold-term read: 50 of 60 answered before and after, 12 terms had data-file candidates, 0 answers from
+  a data file after, 2 top answers changed, 48 unchanged; 0 float sites; 5 tests pass in `test_define_data_rank.py`.'
+directives: []
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - knowledge/answer.py
+  - knowledge/confidence_curve.py
+  - knowledge/define_data_rank.py
+  - knowledge/define_data_rank_tasks.py
+  - knowledge/definition_grade.py
+  lean:
+  - Admission
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: DEFINE_DATA_RANK_STUDY.md
+  test:
+  - test_confidence_curve.py
+  - test_corpus_knowledge.py
+  - test_define_data_rank.py
+  - test_definition_grade.py
+  - test_source_tiers.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: DEFINE_DATA_RANK_STUDY
+junctions: []
+last_altered: 18 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - D1
+  - D2
+  - D3
+  - D4
+  - D5
+  met:
+  - D1
+  - D2
+  - D3
+  - D4
+  - D5
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: Should a stored measurement (JSON or CSV) be a definition source in `define`, or does `define`
+  skip its sentences while keeping the other answers and the stored measurements untouched?
+recomputed_by: '`glm_universal.knowledge.define_data_rank.data_rank_report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-the-rule-and-why
+  heading: 1. The rule and why
+- anchor: 2-the-controls
+  heading: 2. The controls
+- anchor: 3-the-marks
+  heading: 3. The marks
+- anchor: 4-files-and-checks
+  heading: 4. Files and checks
+status: negative
+successors: []
+superseded_by: ''
+supersedes: []
+title: A stored measurement is not a definition source (`define`'s data-file rule)
+verdict: 'No: a stored measurement is a report of an earlier answer, not a definition source. `define`
+  skips candidates whose source is `data file` under both rankings, while `source_of` and `SOURCES` keep
+  the `data file` label for the other readings. The three small exact controls hold: a higher-support
+  data-file sentence loses to the written sentence, a data-file-only term now refuses `no sentence defines
+  it`, and an old written answer stays. On a read-only live corpus read, 50 of 60 bold terms answer before
+  and after, 48 answers stay identical, and the two answers that rested on a data file change: `deciding
+  figure` now answers from `studies/INTEGER_WHEEL_STUDY.md#p45.s0` and `refused` from `src/lean/RequestProject/GLM/Admission.lean#p0.s1`.
+  The stored measurements are untouched.'
+wobble_deps: []

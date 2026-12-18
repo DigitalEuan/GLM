@@ -19,6 +19,7 @@ faculty: maintenance
 file_refs:
   code:
   - corpus/dates.py
+  - knowledge/answer.py
   - knowledge/confidence_curve.py
   - knowledge/source_tiers.py
   - knowledge/study.py
