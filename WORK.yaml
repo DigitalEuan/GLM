@@ -461,6 +461,13 @@
 # RGB_STUDY §22; the item's own data stage remains study_drafted; the census
 # and full retake stay locked).
 #
+# Also 18 December 2026 (Phase 337 review: the Phase 336 P7 split commit is
+# reviewed: the default `tool chemistry p7` answer now lists the 210
+# unresolved (element, property) pairs before the summary, P1 checks
+# `pairs_first_ok`, and P5/P6 read the real `tool_wired` and `exact_path_ok`
+# checks from the report; the test checks the default answer line by line,
+# 6 tests pass, the study manifest is synced and the review commit is pushed).
+#
 # Also 18 December 2026 (Phase 336: owner direction D-010, the `GLM_IMPROVEMENT_ROADMAP`
 # P7 split: `reasoning/sparse_chemistry_p7.py` lists the exact 210 unresolved
 # (element, property) pairs first (100 inputs absent, 97 no admitted rule, 13
@@ -536,15 +543,15 @@
 # locked).
 
 schema: glm-work/v1
-last_altered: 18 December 2026  # Phase 336: GLM_IMPROVEMENT_ROADMAP P7 split and absorption (D-010)
+last_altered: 18 December 2026  # Phase 337 review: P7 pairs-first tool output and real marks
 
 # The active task card: tools brief prints this first.  The row names one
 # entry below; the focus, next action, files and checks stay structured.
 active_task:
   row: supplied-items
-  phase: 336
-  focus: "Take the `GLM_IMPROVEMENT_ROADMAP` P7 split under D-010: list the exact 210 unresolved (element, property) pairs first, keep them unresolved, reconcile the live 308-cell empty view, split P7 off as a deferred low-priority data task, and absorb the roadmap document."
-  next_action: "No queued owner task remains in this round; the remaining `HISTORY_RECORDED_NOW_V4_STUDY` phases stay open, Priority 2 and Priority 5 remain deferred and blocked, and the census and full retake stay locked."
+  phase: 337
+  focus: "Review the local Phase 336 P7 split commit with fresh eyes: check the 210-pair-first ordering in the default tool output and marks, fix gaps, simplify unnecessary parts, run focused checks and push the review."
+  next_action: "Take the next development task from the first ready line of `WORK.yaml`; the remaining `HISTORY_RECORDED_NOW_V4_STUDY` phases stay open, Priority 2 and Priority 5 remain deferred and blocked, and the census and full retake stay locked."
   files:
     - WORK.yaml
     - STATUS.md

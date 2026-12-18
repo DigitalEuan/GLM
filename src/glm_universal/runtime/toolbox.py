@@ -21,6 +21,9 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 18 December 2026 (Phase 337 review: `tool chemistry p7` puts
+ its 210 (element, property) pairs before the summary in the default answer,
+ and the P7 marks check the pairs-first key, tool wiring and exact path.
 Last altered 18 December 2026 (Phase 336: `tool chemistry p7` reports the
  sparse chemistry P7 split under owner direction D-010 -- the exact 210
  unresolved (element, property) pairs first, the live 308-cell
@@ -3249,10 +3252,10 @@ def _chemistry_p7(arg: str) -> ToolResult:
         return ToolResult(False, "chemistry p7: refused -- choose pairs or "
                           "no argument", {
                               "usage": "tool chemistry p7 [pairs]"})
-    lines = ["the 210 unresolved chemistry (element, property) pairs:"]
-    lines.extend(
-        f"- {cell['symbol']} {cell['field']} ({cell['disposition']})"
-        for cell in cells)
+    pairs_text = "\n".join(
+        ["the 210 unresolved chemistry (element, property) pairs:"]
+        + [f"- {cell['symbol']} {cell['field']} ({cell['disposition']})"
+           for cell in cells])
     figures = {
         "p7 pairs": len(cells),
         "current unresolved": len(report["current_unresolved_pairs"]),
@@ -3264,7 +3267,7 @@ def _chemistry_p7(arg: str) -> ToolResult:
         "marks met": f"{counts['met']}/{counts['marks']}",
     }
     if choice == "pairs":
-        return ToolResult(True, "\n".join(lines), figures)
+        return ToolResult(True, pairs_text, figures)
     summary = (
         f"sparse chemistry P7 split: status {report['status']} (low "
         f"priority); waits on {report['waits_on']}; blocks roadmap "
@@ -3273,9 +3276,8 @@ def _chemistry_p7(arg: str) -> ToolResult:
         f"of 1652; 308 empty = the 210 above + 98 nested-gate demotions "
         f"(75 covalent radius, 23 electron affinity); none silently filled. "
         f"Marks {counts['met']}/{counts['marks']} met.")
-    lines.insert(0, summary)
     return ToolResult(bool(report["checks"]["holds"]),
-                      "\n".join(lines), figures)
+                      pairs_text + "\n\n" + summary, figures)
 
 
 def _nowmoment_v4(arg: str) -> ToolResult:

@@ -1,6 +1,18 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — Phase 336 P7 split reviewed and pushed (18 December 2026, Phase 337)
+
+**The line.** Review the local Phase 336 P7 split commit with fresh eyes: check the 210-pair-first ordering in the default tool output and marks, fix gaps, simplify unnecessary parts, run focused checks and push it.
+
+**What was fixed.** The default `tool chemistry p7` answer now lists the 210 unresolved (element, property) pairs before its summary; `tool chemistry p7 pairs` keeps the same pair block. P1 now checks `pairs_first_ok` from the report key order, and P5/P6 now read real `tool_wired` and `exact_path_ok` checks instead of fixed true values. The report reuses one pair set and one live set, removes a duplicate nested-demotion pass, and the test checks the default answer line by line and compares the `pairs` answer to the first 211 lines.
+
+**Seen.** Focused pytest passes 6/6; `show the sparse chemistry p7 split` answers with the 210 pairs first and the summary at line 213; `study_manifest --check`, `brief --check`, `intake check`, `tools dates` and `git diff --check` are checked before the push.
+
+**Not run.** No held check ran and no Lean verification is claimed.
+
+**Next.** Take the next development task from the first ready line of `WORK.yaml`; the remaining `HISTORY_RECORDED_NOW_V4_STUDY` phases stay open, and the census and full retake stay locked.
+
 ## No round in flight — `GLM_IMPROVEMENT_ROADMAP` P7 split and absorption (18 December 2026, Phase 336)
 
 **The line.** Take owner direction D-010: preserve the 210 unresolved cells as explicitly unresolved, give the exact 210 (element, property) pairs first, split P7 off as a deferred, low-priority data task, and absorb the roadmap document.

@@ -1,11 +1,11 @@
 """Tests for the P7 split of ``GLM_IMPROVEMENT_ROADMAP`` (D-010).
 
-*Created 18 December 2026 (Phase 336).*
+*Created 18 December 2026 (Phase 336). Last altered 18 December 2026 (Phase
+337 review): check the default tool pairs-first output and the real marks.*
 """
 
 from __future__ import annotations
 
-from collections import Counter
 from pathlib import Path
 
 from glm_universal import constants
@@ -19,6 +19,7 @@ from glm_universal.runtime.toolbox import phrase_tool, run_tool, tool_named
 def test_the_exact_210_pairs_come_first_and_have_the_stated_counts():
     report = p7.p7_report()
     assert next(iter(report)) == "unresolved_pairs"
+    assert report["checks"]["pairs_first_ok"] is True
     pairs = report["unresolved_pairs"]
     assert isinstance(pairs, tuple)
     assert len(pairs) == p7.UNRESOLVED_COUNT == 210
@@ -76,6 +77,8 @@ def test_p7_is_deferred_low_priority_and_does_not_block_absorption():
     assert report["priority"] == "low"
     assert "sources" in report["waits_on"]
     assert report["blocks_roadmap_absorption"] is False
+    assert report["checks"]["tool_wired"] is True
+    assert report["checks"]["exact_path_ok"] is True
     counts = p7.marks_report(report)
     assert counts == {"marks": 6, "met": 6, "missed": []}
     for name, statement, held in p7.marks(report):
@@ -93,19 +96,24 @@ def test_tool_answers_with_the_pairs_first_and_routes():
         assert phrase_tool(phrase) == "tool chemistry p7 pairs"
     got = run_tool("tool chemistry p7")
     assert got.ok, got.text
-    assert got.text.startswith("sparse chemistry P7 split")
-    assert "210" in got.text and "308" in got.text
+    got_lines = got.text.splitlines()
+    assert got_lines[0] == (
+        "the 210 unresolved chemistry (element, property) pairs:")
+    pair_lines = got_lines[1:211]
+    assert len(pair_lines) == 210
+    assert all(line.startswith("- ") for line in pair_lines)
+    first = p7.unresolved_cells()[0]
+    assert pair_lines[0] == (
+        f"- {first['symbol']} {first['field']} ({first['disposition']})")
+    assert sum(1 for line in got_lines if line.startswith("- ")) == 210
+    assert "sparse chemistry P7 split" in got_lines[212]
+    assert "308 empty" in got.text and "Marks 6/6 met" in got.text
     assert got.figures["p7 pairs"] == 210
     assert got.figures["current unresolved"] == 308
     assert got.figures["marks met"] == "6/6"
     listed = run_tool("tool chemistry p7 pairs")
     assert listed.ok
-    lines = [line for line in listed.text.splitlines()
-             if line.startswith("- ")]
-    assert len(lines) == 210
-    first = p7.unresolved_cells()[0]
-    assert lines[0] == (
-        f"- {first['symbol']} {first['field']} ({first['disposition']})")
+    assert listed.text == "\n".join(got_lines[:211])
     assert tool_named("chemistry p7") is not None
 
 

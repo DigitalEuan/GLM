@@ -12,7 +12,7 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
-*Created 18 December 2026 (Phase 336, owner direction D-010).*
+*Created 18 December 2026 (Phase 336, owner direction D-010). Last altered 18 December 2026 (Phase 337 review): the default tool answer lists the 210 pairs before the summary, P1 checks `pairs_first_ok`, and P5/P6 read the real `tool_wired` and `exact_path_ok` checks.*
 
 ## 1. The exact 210 unresolved pairs, first
 
@@ -255,12 +255,12 @@ The 98 nested-gate demotions are also kept explicit in the report and tool outpu
 
 | mark | what must hold | how it is read |
 |---|---|---|
-| **P1** | the exact 210 (element, property) pairs are listed first, unique, and split 100 inputs absent, 97 no admitted rule and 13 not derivable | `p7_report()["unresolved_pairs"]` is the first key; `unresolved_counts` and the uniqueness check |
+| **P1** | the exact 210 (element, property) pairs are listed first, unique, and split 100 inputs absent, 97 no admitted rule and 13 not derivable | `p7_report()["unresolved_pairs"]` is the first key with `pairs_first_ok` true; `unresolved_counts` and the uniqueness check |
 | **P2** | every one of the 210 pairs is empty in the element register and unresolved in the live completed view; none is filled silently | `all_empty_in_register`, `all_live_unresolved`, `no_silent_fill` |
 | **P3** | the live view reconciles 1,257 measured + 87 estimated = 1,344 filled and 308 empty = the 210 + 98 nested-gate demotions (75 covalent radius, 23 electron affinity) | `recount`, `current_coverage_ok`, `nested_demoted_ok`, `union_matches_live` |
 | **P4** | P7 is split off as a deferred, low-priority data task that waits on sources and does not block absorption of the roadmap document | `status`, `priority`, `waits_on`, `blocks_roadmap_absorption`, and the roadmap record's P7 part |
-| **P5** | `tool chemistry p7` and its `pairs` argument answer with the exact 210 pairs first and its English routes reach it | `run_tool`, `phrase_tool`, `tool_named` in `test_sparse_chemistry_p7.py` |
-| **P6** | the path uses exact integers only, the supplied roadmap item is byte-identical, and no held check or Lean verification is claimed | `module_float_sites`, read-only bytes check, this study |
+| **P5** | `tool chemistry p7` and its `pairs` argument answer with the exact 210 pairs first and its English routes reach it | `tool_wired` and `pairs_first_ok` from `p7_report()`; the default answer and `pairs` answer are checked line by line in `test_sparse_chemistry_p7.py` |
+| **P6** | the path uses exact integers only, the supplied roadmap item is byte-identical, and no held check or Lean verification is claimed | `exact_path_ok` from `p7_report()`; `module_float_sites`, read-only bytes check, this study |
 
 All six marks hold: P1-P6 met.
 
@@ -275,4 +275,4 @@ All six marks hold: P1-P6 met.
 
 `p7_report()` puts `unresolved_pairs` first, lists the 210 cells, checks that all are empty and unresolved, and reconciles the live 308-cell view. Focused checks: `test_sparse_chemistry_p7.py` 6/6, `test_element_completion.py`, `test_connected_machine.py` tool-set check; `tool chemistry p7` and `tool chemistry p7 pairs` at the GLM surface; `study_manifest --check`, `brief --check`, `intake check`, `tools dates` and `git diff --check`.
 
-*Last altered 18 December 2026 (Phase 336).*
+*Last altered 18 December 2026 (Phase 337 review).*

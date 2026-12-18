@@ -26,12 +26,15 @@ explicit here, and no cell is filled silently.
 ``p7_report`` puts ``unresolved_pairs`` first, as the owner asked.  The module
 is read-only: it does not write the register or any completion value.
 
-*Created 18 December 2026 (Phase 336, owner direction D-010).*
+*Created 18 December 2026 (Phase 336, owner direction D-010). Last altered
+18 December 2026 (Phase 337 review): P1 checks the pairs-first key, and P5/P6
+read real tool-wiring and exact-path checks instead of fixed true values.*
 """
 
 from __future__ import annotations
 
 from collections import Counter
+from pathlib import Path
 from typing import Dict, List, Tuple
 
 from ..data_objects import elements as el
@@ -138,13 +141,38 @@ def _pair(cell: Dict[str, object]) -> Tuple[str, str]:
 
 
 @memo
+def _tool_wired() -> bool:
+    """Whether the toolbox registers the tool and routes its English forms."""
+    try:
+        from ..runtime.toolbox import phrase_tool, tool_named
+    except Exception:
+        return False
+    return (tool_named("chemistry p7") is not None
+            and phrase_tool("show the sparse chemistry p7 split")
+            == "tool chemistry p7"
+            and phrase_tool("show the 210 unresolved chemistry pairs")
+            == "tool chemistry p7 pairs")
+
+
+def _exact_path_ok() -> bool:
+    """Whether this module has no float site and no certain float division."""
+    from . import exactness
+    path = Path(__file__)
+    return (exactness.module_float_sites(path) == {}
+            and not exactness.module_certain_float_divisions(path))
+
+
+@memo
 def p7_report() -> Dict[str, object]:
     """The P7 split: the exact 210 pairs first, then the reconciliation."""
     cells = unresolved_cells()
     live = current_unresolved_cells()
-    demoted = nested_demoted_cells()
     pairs = tuple(_pair(cell) for cell in cells)
+    pairs_set = set(pairs)
     live_pairs = tuple(_pair(cell) for cell in live)
+    live_set = set(live_pairs)
+    demoted = tuple(cell for cell in live
+                    if _pair(cell) not in pairs_set)
     demoted_pairs = tuple(_pair(cell) for cell in demoted)
     counts = dict(sorted(Counter(
         str(cell["disposition"]) for cell in cells).items()))
@@ -153,20 +181,19 @@ def p7_report() -> Dict[str, object]:
     demoted_counts = dict(sorted(Counter(
         field for _, field in demoted_pairs).items()))
     cover = ecp.coverage()
-    register_cells = el.load_element_register()
-    register = {e.symbol: e for e in register_cells}
+    register = {e.symbol: e for e in el.load_element_register()}
     coverage_table = eco.coverage_table()
 
     all_register_empty = all(
         getattr(register[symbol], field, None) is None
         for symbol, field in pairs)
-    all_live_unresolved = all(pair in set(live_pairs) for pair in pairs)
+    all_live_unresolved = all(pair in live_set for pair in pairs)
     no_silent_fill = all(
         cell.provenance == "" and cell.value is None
         for cell in ecp.completed_table()
-        if (cell.symbol, cell.field) in set(pairs))
-    union_matches = (set(live_pairs) == set(pairs) | set(demoted_pairs)
-                     and not (set(pairs) & set(demoted_pairs)))
+        if (cell.symbol, cell.field) in pairs_set)
+    union_matches = (live_set == pairs_set | set(demoted_pairs)
+                     and not (pairs_set & set(demoted_pairs)))
     recount = {
         "measured": cover["measured"],
         "estimated": cover["estimated"],
@@ -183,7 +210,7 @@ def p7_report() -> Dict[str, object]:
     }
     checks = {
         "length_ok": len(pairs) == UNRESOLVED_COUNT,
-        "unique_ok": len(set(pairs)) == len(pairs),
+        "unique_ok": len(pairs_set) == len(pairs),
         "counts_ok": counts == UNRESOLVED_COUNTS,
         "all_empty_in_register": all_register_empty,
         "all_live_unresolved": all_live_unresolved,
@@ -197,9 +224,10 @@ def p7_report() -> Dict[str, object]:
             len(demoted_pairs) == NESTED_DEMOTED_COUNT
             and demoted_counts == {"covalent_radius_pm": 75,
                                    "electron_affinity_eV": 23}),
+        "tool_wired": _tool_wired(),
+        "exact_path_ok": _exact_path_ok(),
     }
-    checks["holds"] = all(checks.values())
-    return {
+    result: Dict[str, object] = {
         # The owner asked for the exact 210 pairs first.
         "unresolved_pairs": pairs,
         "unresolved": cells,
@@ -234,6 +262,9 @@ def p7_report() -> Dict[str, object]:
         "recount": recount,
         "checks": checks,
     }
+    checks["pairs_first_ok"] = next(iter(result)) == "unresolved_pairs"
+    checks["holds"] = all(checks.values())
+    return result
 
 
 def marks(report: Dict[str, object]) -> Tuple[Tuple[str, str, bool], ...]:
@@ -242,7 +273,7 @@ def marks(report: Dict[str, object]) -> Tuple[Tuple[str, str, bool], ...]:
     assert isinstance(checks, dict)
     held = {
         "P1": bool(checks["length_ok"] and checks["unique_ok"]
-                   and checks["counts_ok"]),
+                   and checks["counts_ok"] and checks["pairs_first_ok"]),
         "P2": bool(checks["all_empty_in_register"]
                    and checks["all_live_unresolved"]
                    and checks["no_silent_fill"]),
@@ -252,8 +283,8 @@ def marks(report: Dict[str, object]) -> Tuple[Tuple[str, str, bool], ...]:
         "P4": (report["status"] == "deferred"
                and report["priority"] == "low"
                and report["blocks_roadmap_absorption"] is False),
-        "P5": True,
-        "P6": True,
+        "P5": bool(checks["tool_wired"] and checks["pairs_first_ok"]),
+        "P6": bool(checks["exact_path_ok"]),
     }
     return tuple((name, statement, held[name])
                  for name, statement in MARKS)
