@@ -44,6 +44,9 @@ the October 2026 reorganisation; rebuilt from studies/CONTEXT_FRAMES_STUDY.md
 engineering/domains.py (``derive_domains``'s ``pins`` and ``junctions``
 parameters), which it reads and does not modify.*
 
+*Last altered 18 December 2026 (Phase 343: :func:`tie_offer` offers the declared
+context phrases that resolve an ambiguous derivation tie).*
+
 *Last altered 18 December 2026 (Phase 340: `energy-stored-capacitor` carries its
 stored-energy reading in words and :meth:`Context.says` includes it; the other
 seven contexts and all pins and joins are unchanged).*
@@ -59,7 +62,8 @@ from ..wheels import ALIASES
 from . import domains as dmn
 
 __all__ = ["Context", "CONTEXTS", "PHRASES", "STORED_ENERGY_READING",
-           "ContextRefusal", "read_where", "frame_of", "derive_in_context"]
+           "ContextRefusal", "read_where", "frame_of", "derive_in_context",
+           "tie_offer"]
 
 
 @dataclass(frozen=True)
@@ -218,3 +222,44 @@ def derive_in_context(target: str, inputs: Sequence[str], where: str,
                    f"{' and '.join(ans.inputs)} with "
                    + ", ".join(f"{n} pinned to {w}" for n, w in pins.items()))
     return dataclasses.replace(ans, aliases=ans.aliases + (said,))
+
+
+def tie_offer(target: str, inputs: Sequence[str],
+              answer: Optional[dmn.DomainAnswer] = None
+              ) -> Optional[Dict[str, object]]:
+    """The declared context choices that resolve an ambiguous derivation.
+
+    ``None`` when the answer is not an ambiguity tie (or no declared pin
+    resolves it to one of its formulas).  Otherwise the question to ask --
+    ``which <quantity> is meant?`` when one pinned quantity is shared -- and
+    the phrase and formula of each offered context."""
+    ans = dmn.derive_domains(target, inputs) if answer is None else answer
+    if ans.answered or len(ans.found) < 2:
+        return None
+    asked = {ans.target, *ans.inputs}
+    wheels = {wheel for _, used in ans.found for wheel in used}
+    formulas = {formula for formula, _ in ans.found}
+    options: List[Tuple[str, str, str]] = []
+    for context in CONTEXTS.values():
+        if context.pin is None:
+            continue
+        quantity, wheel = context.pin
+        if quantity not in asked or wheel not in wheels:
+            continue
+        got = derive_in_context(ans.target, ans.inputs, context.phrases[0])
+        if got.answered and got.formula in formulas:
+            options.append((context.key, context.phrases[0], got.formula))
+    if not options:
+        return None
+    quantities = sorted({CONTEXTS[key].pin[0] for key, _, _ in options})
+    quantity_name = quantities[0] if len(quantities) == 1 else None
+    question = (f"which {quantity_name.replace('_', ' ')} is meant?"
+                if quantity_name is not None else "which context is meant?")
+    text = (f"{ans.reason}; {question} "
+            + "; ".join(f"say 'where {phrase}' for {ans.target} = {formula}"
+                        for _, phrase, formula in options))
+    return {"question": question, "quantity": quantity_name,
+            "options": tuple({"context": key, "phrase": phrase,
+                              "formula": formula}
+                             for key, phrase, formula in options),
+            "text": text}

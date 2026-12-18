@@ -1,0 +1,88 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 18 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: '5 of 5 marks O1-O5 met: 5 declared ties, 2 context choices each, 5 ties asking `which
+  energy is meant?`, 0 non-resolving offers, 0 moved old reasons, 0 float sites; 4 tests pass in `test_context_offer.py`.'
+directives: []
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - engineering/context_frames.py
+  - engineering/context_offer.py
+  - engineering/domains.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: CONTEXT_OFFER_STUDY.md
+  test:
+  - test_context_couplings.py
+  - test_context_frames.py
+  - test_context_language.py
+  - test_context_offer.py
+  - test_context_reading.py
+  - test_domains.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: CONTEXT_OFFER_STUDY
+junctions: []
+last_altered: 18 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - O1
+  - O2
+  - O3
+  - O4
+  - O5
+  met:
+  - O1
+  - O2
+  - O3
+  - O4
+  - O5
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: When an *across domains* derivation is ambiguous because two declared formulas tie, can the
+  engineering surface offer the declared context phrases that resolve the tie and ask which energy is
+  meant, without changing the core refusal or any old answer?
+recomputed_by: '`glm_universal.engineering.context_offer.offer_report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-the-offer
+  heading: 1. The offer
+- anchor: 2-the-marks
+  heading: 2. The marks
+- anchor: 3-files-and-checks
+  heading: 3. Files and checks
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: Context offer — which energy is meant at a derivation tie
+verdict: Yes. `engineering.context_frames.tie_offer` finds the declared contexts whose pins answer the
+  tie with one of its formulas, asks `which energy is meant?`, and names each context phrase with the
+  formula it gives. `engineering.domains.frame_domains` appends that offer to its refusal. The core `derive_domains`
+  refusal text stays unchanged, no non-resolving context is offered, and the old answers, probes, coupling
+  marks and reading marks hold.
+wobble_deps: []

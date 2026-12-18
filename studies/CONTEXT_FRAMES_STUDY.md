@@ -16,6 +16,8 @@
 
 *Created 20 October 2026 (pre-registered 20 October 2026: §§0–6 were committed before the measurement of §7 was taken; measured 20 October 2026).*
 
+*Last altered 18 December 2026 (Phase 343: an ambiguity tie now offers the declared contexts that resolve it and asks which energy is meant, in `CONTEXT_OFFER_STUDY.md`).*
+
 *Last altered 18 December 2026 (Phase 341: the domains question shape and its declared context slot are read through the language descriptions in `CONTEXT_LANGUAGE_STUDY.md`).*
 
 *Last altered 18 December 2026 (Phase 340: the stored-energy reading is said in words in `CONTEXT_READING_STUDY.md`; §6 and §7.5 now name it).*
@@ -223,9 +225,10 @@ generator-driven LC circuit in `CONTEXT_COUPLINGS_STUDY.md`.
 * The census's own code still reads its declaration more narrowly than its
   words, and the naive control is still taken over all fifteen wheels at once
   (To-Do item 5's last line, untouched here).
-* The contexts reach the engineering surface only: the planner and the
-  conversation do not offer them, and a `nearest` tie does not yet ask which
-  energy is meant.
+* The contexts reach the engineering surface only. Phase 343 offers the
+  declared contexts at an ambiguity tie and asks which energy is meant
+  (`CONTEXT_OFFER_STUDY.md`); the planner and the conversation still do not
+  offer them.
 
 ## In one paragraph
 

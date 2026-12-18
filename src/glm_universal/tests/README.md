@@ -13,6 +13,10 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 18 December 2026 (Phase 343): added the row for `test_context_offer.py` (4 tests) -- the declared contexts offered at a derivation tie with `which energy is meant?`, each offer resolving to its formula, old boundaries and marks held, and no float site.*
+
+*Last altered 18 December 2026 (Phase 342 review): the Phase 341 description's target slot keeps its articles and the report checks every phrase; no test count changes.*
+
 *Last altered 18 December 2026 (Phase 341): added the row for `test_context_language.py` (5 tests) -- the described domains shape and context slot, all eight declared contexts read through it, old answers and marks held, old boundaries and inputs unchanged, and no float site.*
 
 *Last altered 18 December 2026 (Phase 340): added the row for `test_context_reading.py` (4 tests) -- the stored-energy reading said in words on the capacitor context only, the stored answers saying it, the delivered answer not, the old probes and coupling marks holding, and no float site.*
@@ -486,6 +490,7 @@ if this README drifts from them.
 | `test_context_couplings.py` | 5 | Tests for the Phase 338 context couplings: the two new declared contexts (`wave-drive`, `generator-lc`), their answers and without-context refusals, the unchanged union and old probes, and the exact-path check | 18 December 2026 |
 | `test_context_reading.py` | 4 | Tests for the Phase 340 stored-energy reading in words: only the capacitor context declares it, the stored answers say it, the delivered answer does not, the old probes and five coupling marks hold, and the path has no float site | 18 December 2026 |
 | `test_context_language.py` | 5 | Tests for the Phase 341 described domains shape: the context slot, all eight declared contexts read through the language descriptions, old probes and marks held, old boundaries and inputs unchanged, and no float site | 18 December 2026 |
+| `test_context_offer.py` | 4 | Tests for the Phase 343 context offer at a derivation tie: `which energy is meant?`, the two resolving context choices, no offer outside a tie, the old refusal and marks held, and no float site | 18 December 2026 |
 | `test_operators.py` | 21 | Tests for the typed physical operators the formula-wheel item's Priority 5 asks for | — |
 | `test_planner_worker.py` | 2 | The fallback rule computes in a pool worker, not under a second pool | — |
 | `test_read_perspective.py` | 12 | Tests for the read perspective on a GLM sequence | — |

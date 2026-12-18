@@ -45,6 +45,9 @@ the labels of §§2.4-2.5 lived in ``evaluation/domain_cases.py``, which was
 lost with this module and is not reconstructed here: without it D1 and D3
 are reported not measured (missed).*
 
+*Last altered 18 December 2026 (Phase 343: frame_domains offers the declared
+contexts when a derivation tie asks which quantity is meant).*
+
 *Last altered 18 December 2026 (Phase 342 review: the language imports move
 to module level, the redundant input-count check is removed, and the target
 slot keeps articles so read_question strips exactly one leading article).*
@@ -513,13 +516,16 @@ def frame_domains(t: str):
     if got is None:
         return None
     target, inputs, where = got
+    from . import context_frames as cf
     if where is not None:
-        from . import context_frames as cf
         ans = cf.derive_in_context(target, inputs, where)
+        offer = None
     else:
         ans = derive_domains(target, inputs)
+        offer = cf.tie_offer(target, inputs, ans)
     if not ans.answered:
-        raise Refusal(ans.text()[len("refused: "):])
+        reason = ans.text()[len("refused: "):]
+        raise Refusal(offer["text"] if offer is not None else reason)
     return EngAnswer(
         "domains", ans.text(), "derive",
         (f"wheels used: {', '.join(ans.wheels)}",

@@ -1,6 +1,18 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — declared contexts offered at a derivation tie (18 December 2026, Phase 343)
+
+**The line.** Take the next `domain-wheels` item: offer the declared contexts at a derivation tie (`which energy is meant?`), keeping old answers and the core refusal unchanged.
+
+**What was built.** `context_frames.tie_offer` finds declared pin contexts whose wheel appears in the tied formulas and answers with one of them. It asks `which energy is meant?` and names each context phrase and its formula. `domains.frame_domains` appends the offer to its refusal for a question without a `where` clause; `derive_domains` keeps its old reason. `context_offer.py` and `CONTEXT_OFFER_STUDY.md` hold 5 of 5 marks O1-O5, `test_context_offer.py` adds 4 tests, and the old answers, probes, coupling marks and reading marks hold.
+
+**Seen.** Focused pytest passes 51/51 (`test_context_offer.py` 4 tests, plus the language, domain and context test files); `offer_report()` reports O1-O5 met with no float site; `study_manifest --check`, `brief --check`, `tools dates` and `git diff --check` pass.
+
+**Not run.** No held check ran and no Lean verification is claimed.
+
+**Next.** On `domain-wheels`: take the naive control wheel pair by wheel pair; the union census's code still reads its declaration more narrowly than its words.
+
 ## No round in flight — Phase 341 review (18 December 2026, Phase 342)
 
 **The line.** Review the local Phase 341 commit, fix gaps, simplify, run the focused checks and push it.
