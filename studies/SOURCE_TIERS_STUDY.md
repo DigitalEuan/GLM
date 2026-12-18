@@ -16,6 +16,8 @@
 
 *Created 31 October 2026. Reconstructed 31 October 2026 from the round records; the original was lost in the October 2026 reorganisation.* The original was written on 18 October 2026 (the date of the Phase 162 record); its pre-registration (§§0–6) was written before the measurement, and one amendment (T5′, §3.1) was declared after the first measurement and before the second. *Last altered 31 October 2026 (repository check): §7.6 rewritten — the module reconstructed, its test back and the measurement re-taken; later the same day re-taken again after a change to the reader's skip list (the stored Lean path made repository-relative), every mark as before.*
 
+*Last altered 18 December 2026 (Phase 355: §7.5's other corpus readers are read by tier in `knowledge/tier_readers.py` and recorded in `TIER_READERS_STUDY.md`; the stored measurements are not retaken).*
+
 *Last altered 18 December 2026 (Phase 353: §7.5's stored data file rule is built in `knowledge/answer.py` (`NON_DEFINITION_SOURCES = ("data file",)`) and recorded in `DEFINE_DATA_RANK_STUDY.md`; the stored measurements are not retaken).*
 
 *Last altered 18 December 2026 (Phase 351: §7.5's digest-based held-out rule is built in `knowledge/study.py` and recorded in `HELDOUT_FOLDS_STUDY.md`; the stored measurements are not retaken).*
@@ -220,7 +222,14 @@ it, and those were re-taken. The evaluation then ran 222 of 222.
   `HELDOUT_FOLDS_STUDY.md` records 4 of 4 marks F1-F4 met; the stored
   measurements wait on the owner's release.
 * The other corpus readers by tier: `similar`, the word address, context sets
-  and the respeller's vocabulary.
+  and the respeller's vocabulary. **Done in Phase 355:** read on the whole
+  corpus and the written slice in `TIER_READERS_STUDY.md`; on the control
+  corpus each reader changes as declared when the supplied documents are
+  added, and on the live corpus all 14 declared probes change under `similar`
+  and the word address, 9,507 of 11,892 shared words change address, 9,119
+  context sets grow and 541 change another way, and the respeller's vocabulary
+  loses 13,554 known words; 5 of 5 marks R1-R5 met, the readers are unchanged
+  and the stored measurements wait on the owner's release.
 * A guard read in the units of its decision, so that a down-weighting can keep
   precision.
 

@@ -1,0 +1,103 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 18 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: '5 of 5 marks R1-R5 met; control corpus 24 written and 14 supplied documents, 5 of 5
+  control checks hold (R1); live `similar`: 0 of 14 probes the same and 14 changed; word address: 19,875
+  whole words against 11,892 written, 2,385 shared words keep their address and 9,507 change, 0 of 14
+  probes the same, distinct vectors equal distinct addresses (7,155 whole, 4,891 written); context sets:
+  2,232 the same, 9,119 grown, 541 other changed, 0 written-only; respeller: 33,226 known words whole
+  against 19,672 written, 13,554 lost, 0 gained, 899 same coordinates and 6,092 changed; 0 float sites;
+  5 tests pass in `test_tier_readers.py`.'
+directives: []
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - knowledge/answer.py
+  - knowledge/confidence_curve.py
+  - knowledge/definition_grade.py
+  - knowledge/model.py
+  - knowledge/source_tiers.py
+  - knowledge/tier_readers.py
+  - knowledge/tier_readers_tasks.py
+  - knowledge/word_address.py
+  - runtime/respell.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: TIER_READERS_STUDY.md
+  test:
+  - test_corpus_knowledge.py
+  - test_define_data_rank.py
+  - test_heldout_folds.py
+  - test_source_tiers.py
+  - test_tier_readers.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: TIER_READERS_STUDY
+junctions: []
+last_altered: 18 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - R1
+  - R2
+  - R3
+  - R4
+  - R5
+  met:
+  - R1
+  - R2
+  - R3
+  - R4
+  - R5
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: How do the four corpus readers other than `define` — `similar`, the word address, context sets
+  and the respeller's vocabulary — read the corpus when the supplied tier is left out, and does each change
+  as declared when a supplied document is added?
+recomputed_by: '`glm_universal.knowledge.tier_readers.tier_readers_report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-what-is-read-and-how
+  heading: 1. What is read and how
+- anchor: 2-the-controls
+  heading: 2. The controls
+- anchor: 3-the-marks
+  heading: 3. The marks
+- anchor: 4-files-and-checks
+  heading: 4. Files and checks
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: The other corpus readers read by tier (`similar`, the word address, context sets and the respeller's
+  vocabulary)
+verdict: Each reader takes the corpus slice it is given and reads only that slice. On the declared 38-document
+  control corpus, every reader gives its declared written answer and changes as declared when the 14 supplied
+  documents are added. On the live corpus (6,396 documents, 2,936 written), all 14 declared probe words
+  change under `similar` and all 14 change their nearest list under the word address when the supplied
+  tier is left out; 9,507 of the 11,892 shared words move to a different address, 9,119 context sets grow
+  and 541 change another way, and the respeller's vocabulary loses 13,554 known words. No reader module
+  is changed, no stored measurement is written, and no held check or Lean claim is made.
+wobble_deps: []

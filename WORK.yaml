@@ -592,6 +592,15 @@
 # the old report's five domain wheel ids and ten junctions, and the example
 # fields are removed; 5 of 5 marks N1-N5 hold with 2 tests in the file).
 #
+# Also 18 December 2026 (Phase 355: the other corpus readers (`similar`, the word address,
+# context sets and the respeller's vocabulary) are read by tier in `TIER_READERS_STUDY.md`:
+# the 38-document control corpus holds 5 of 5 checks (24 written, 14 supplied documents) and
+# on the live corpus (6,396 documents, 2,936 written) all 14 declared probes change under
+# `similar` and the word address, 9,507 of 11,892 shared words change address, 9,119 context
+# sets grow and 541 change another way, and the respeller's vocabulary loses 13,554 known
+# words; marks R1-R5 are met with 5 tests, the readers are unchanged, no stored measurement
+# is written, and the census and full retake stay locked).
+#
 # Also 18 December 2026 (Phase 354: the supplied `leechlean` item's declared I3 figure is taken in
 # `LEECH_LEAN_PARTS_STUDY.md`: the ported part lexer round-trips 438 of 438 Lean files
 # byte-exact, the codebook's 39,992 parts stand at 39,992 distinct Leech addresses, 29,386
@@ -672,33 +681,29 @@
 # contexts are unchanged).
 
 schema: glm-work/v1
-last_altered: 18 December 2026  # Phase 354: leechlean part lexer and address book (I3)
+last_altered: 18 December 2026  # Phase 355: the other corpus readers read by tier
 
 # The active task card: tools brief prints this first.  The row names one
 # entry below; the focus, next action, files and checks stay structured.
 active_task:
-  row: supplied-items
-  phase: 354
-  focus: "Take the supplied `leechlean` item's Python half: port the part lexer and read the codebook exactly, take the declared I3 figure (byte-exact round trip, distinct Leech addresses, permuted control) with marks declared before code, and make the part address book available through `tool lean parts`."
-  next_action: "Continue the open `source_material/ToDo` items (STATUS.md §2.1 items 6 and 13): `similar`, the word address, context sets and the respeller's vocabulary read by tier with small exact controls declared before code; the ship-the-confirmed-reading step and the stored measurements wait on the owner's release; the census and full retake stay locked. `leechlean` stays at Lean written for the owner's build, with I3 taken."
+  row: source-tiers
+  phase: 355
+  focus: "Read the other corpus readers by tier (`similar`, the word address, context sets and the respeller's vocabulary): declare small exact controls and marks R1-R5 before code, read the whole corpus and the written slice live without writing any stored measurement, and record the figures in `TIER_READERS_STUDY.md`."
+  next_action: "Move to the rest of `source-tiers` (STATUS.md §2.1 item 6): a down-weighting that keeps precision needs a guard read in the units of its decision; the ship-the-confirmed-reading step and the retake of the stored measurements wait on the owner's release; the census and full retake stay locked. `leechlean` stays at Lean written for the owner's build, with I3 taken. Continue the open `source_material/ToDo` items if the owner asks."
   files:
     - WORK.yaml
     - STATUS.md
     - WHITEBOARD.md
-    - studies/LEECH_LEAN_PARTS_STUDY.md
-    - studies/LEECH_LEAN_PARTS_STUDY.yaml
-    - studies/LEECHLEAN_STUDY.md
-    - studies/LEECHLEAN_STUDY.yaml
-    - source_material/INTAKE.yaml
-    - src/glm_universal/reasoning/lean_parts.py
-    - src/glm_universal/reasoning/leech_lean.py
-    - src/glm_universal/reasoning/leech_lean_parts_tasks.py
-    - src/glm_universal/runtime/toolbox.py
-    - src/glm_universal/tools.py
-    - src/glm_universal/tests/test_leech_lean_parts.py
+    - studies/TIER_READERS_STUDY.md
+    - studies/TIER_READERS_STUDY.yaml
+    - studies/SOURCE_TIERS_STUDY.md
+    - studies/SOURCE_TIERS_STUDY.yaml
+    - src/glm_universal/knowledge/tier_readers.py
+    - src/glm_universal/knowledge/tier_readers_tasks.py
+    - src/glm_universal/tests/test_tier_readers.py
     - src/glm_universal/tests/README.md
   checks:
-    - "PYTHONPATH=src .venv/bin/python -m pytest src/glm_universal/tests/test_leech_lean_parts.py src/glm_universal/tests/test_leech_lean.py src/glm_universal/tests/test_intake.py src/glm_universal/tests/test_study_manifest.py src/glm_universal/tests/test_study_links.py -q"
+    - "PYTHONPATH=src .venv/bin/python -m pytest src/glm_universal/tests/test_tier_readers.py src/glm_universal/tests/test_source_tiers.py src/glm_universal/tests/test_heldout_folds.py src/glm_universal/tests/test_define_data_rank.py src/glm_universal/tests/test_corpus_knowledge.py -q"
     - "PYTHONPATH=src .venv/bin/python -m glm_universal.corpus.study_manifest --check"
     - "PYTHONPATH=src .venv/bin/python -m glm_universal.tools brief --check"
     - "PYTHONPATH=src .venv/bin/python -m glm_universal.tools dates"
@@ -886,9 +891,9 @@ items:
     title: "The source tiers, in use"
     section: "2.1"
     stage: ready
-    studies: [SOURCE_TIERS_STUDY, HELDOUT_FOLDS_STUDY, DEFINE_DATA_RANK_STUDY]
-    read: "SOURCE_TIERS_STUDY.md §7.5; HELDOUT_FOLDS_STUDY.md §1; DEFINE_DATA_RANK_STUDY.md §1"
-    next: "Phase 351 gives the held-out folds a path-digest deal in `HELDOUT_FOLDS_STUDY.md`: `knowledge/study.py` assigns folds by `sha256(path) mod 5`, adding a document leaves every existing fold and side unchanged, `confidence_curve` shares the rule, and the stored `corpus-knowledge` and `source-tiers` measurements are untouched; marks F1-F4 are met with two small exact controls and 4 tests. Phase 353 decides that a stored measurement (JSON or CSV) is not a definition source in `define`: `knowledge/answer.py` skips `data file` candidates under both rankings while `source_of` keeps the label, and `DEFINE_DATA_RANK_STUDY.md` records 5 of 5 marks D1-D5 met with three small exact controls and 5 tests; a read-only live read changed 2 of 60 bold terms (`deciding figure`, `refused`) and kept 48 answers, and the stored measurements are untouched. Next: ship the confirmed reading (the whole corpus's answer, given only where the written tier counted it) with a label on every supplied-tier answer, and retake the stored measurements, when the owner releases them; next unblocked work is `similar`, the word address, context sets and the respeller's vocabulary read by tier, with small exact controls declared before code."
+    studies: [SOURCE_TIERS_STUDY, HELDOUT_FOLDS_STUDY, DEFINE_DATA_RANK_STUDY, TIER_READERS_STUDY]
+    read: "SOURCE_TIERS_STUDY.md §7.5; HELDOUT_FOLDS_STUDY.md §1; DEFINE_DATA_RANK_STUDY.md §1; TIER_READERS_STUDY.md §1-§3"
+    next: "Phase 351 gives the held-out folds a path-digest deal in `HELDOUT_FOLDS_STUDY.md`: `knowledge/study.py` assigns folds by `sha256(path) mod 5`, adding a document leaves every existing fold and side unchanged, `confidence_curve` shares the rule, and the stored `corpus-knowledge` and `source-tiers` measurements are untouched; marks F1-F4 are met with two small exact controls and 4 tests. Phase 353 decides that a stored measurement (JSON or CSV) is not a definition source in `define`: `knowledge/answer.py` skips `data file` candidates under both rankings while `source_of` keeps the label, and `DEFINE_DATA_RANK_STUDY.md` records 5 of 5 marks D1-D5 met with three small exact controls and 5 tests; a read-only live read changed 2 of 60 bold terms (`deciding figure`, `refused`) and kept 48 answers, and the stored measurements are untouched. Next: ship the confirmed reading (the whole corpus's answer, given only where the written tier counted it) with a label on every supplied-tier answer, and retake the stored measurements, when the owner releases them; next unblocked work was `similar`, the word address, context sets and the respeller's vocabulary read by tier, with small exact controls declared before code. **Done in Phase 355** in `TIER_READERS_STUDY.md`: on the declared control corpus each reader changes as declared when the supplied documents are added, and on the live corpus (6,396 documents, 2,936 written) all 14 declared probes change under `similar` and the word address, 9,507 of 11,892 shared words change address, 9,119 context sets grow and 541 change another way, and the respeller's vocabulary loses 13,554 known words; marks R1-R5 are met with 5 focused tests, the readers are unchanged, and no stored measurement is written."
 
   - id: evidence-rest
     marker: "7"

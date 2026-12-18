@@ -1,6 +1,20 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — the other corpus readers read by tier (18 December 2026, Phase 355)
+
+**The line.** After pushing Phase 354, take the next unblocked `source-tiers` task from `SOURCE_TIERS_STUDY.md` §7.5: read `similar`, the word address, context sets and the respeller's vocabulary by tier.
+
+**Declared before code.** `knowledge/tier_readers_tasks.py` fixes the 38-document control corpus (24 written, 14 supplied), the 14 probe words (`alpha`, `beta`, the twelve number words), the exact declared reader answers on both slices, and marks R1-R5.
+
+**What was built.** `knowledge/tier_readers.py` reads the four readers unchanged on the whole corpus and the written slice, with the control checks and the live reading; `tests/test_tier_readers.py` adds 5 tests; `TIER_READERS_STUDY.md` holds the declaration and readings; `SOURCE_TIERS_STUDY.md` §7.5, `STATUS.md` item 6, `WORK.yaml`, `tests/README.md` and this board are updated. No reader module changed.
+
+**Seen.** Control: 5 of 5 checks hold (24 written / 38 whole documents; `similar("alpha")` `['beta']` -> `['beta', 'gamma', 'calm', 'the']`; `alpha` contexts `['fast', 'runs']` -> `['fast', 'gamma', 'joins', 'runs']`; book words 24 -> 26 with distinct vectors equal addresses; respeller known words 25 -> 27, 24 shared coordinates and 0 the same). Live (6,396 documents, 2,936 written): marks R1-R5 met; `similar` 0 same / 14 changed; word address 19,875 whole words against 11,892 written, 2,385 same address and 9,507 changed, distinct vectors equal addresses (7,155 / 4,891), probes 0 same / 14 changed; contexts 2,232 same, 9,119 grown, 541 other changed, 0 written-only; respeller 33,226 known words whole against 19,672 written, 13,554 lost, 0 gained, 899 same coordinates and 6,092 changed; stored measurements unchanged; no float site. Phase 354 was pushed as `709b7a6a`.
+
+**Not run.** No held check ran; no stored measurement was retaken or written; the readers were not changed; no Lean verification is claimed.
+
+**Next.** A down-weighting that keeps precision needs a guard read in the units of its decision; ship the confirmed reading and retake the stored measurements on the owner's release; the census and full retake stay locked. Continue the open `source_material/ToDo` items if the owner asks.
+
 ## No round in flight — `leechlean` part lexer and address book (18 December 2026, Phase 354)
 
 **The line.** Review and push Phase 353, then pick a `source_material/ToDo` item that can be tested and made available to the GLM. The item is `leechlean`: take its declared I3 figure for the Python half.

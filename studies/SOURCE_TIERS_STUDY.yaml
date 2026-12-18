@@ -23,6 +23,7 @@ file_refs:
   - knowledge/confidence_curve.py
   - knowledge/source_tiers.py
   - knowledge/study.py
+  - knowledge/tier_readers.py
   - tools.py
   lean: []
   lean_held: []
