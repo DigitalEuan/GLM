@@ -26,7 +26,8 @@ The rules that license answers are proved in
 register; everything is ``int`` and ``Fraction``.
 """
 
-from . import analogy, delta_sigma, smith, speak, study, union, wheels
+from . import (analogy, delta_sigma, formula_wheel_adapter, smith, speak,
+               study, union, wheels)
 
-__all__ = ["analogy", "delta_sigma", "smith", "speak", "study", "union",
-           "wheels"]
+__all__ = ["analogy", "delta_sigma", "formula_wheel_adapter", "smith",
+           "speak", "study", "union", "wheels"]

@@ -27,24 +27,29 @@ consumer can compare evidence without re-deriving what it means.
 Everything is recomputed on each call -- about two seconds -- so there is no
 cache to go stale.  Exact and float-free.
 
-*Last altered 13 December 2026 (Phase 239: the cross-wheel producer -- the four
-statements that carry the typed operators to wheel W5 -- and the declared
-mechanical set scored through the same frame.  Phase 238: the lossy line.)*
+*Last altered 17 December 2026 (Phase 332: the eleven-field evidence-envelope
+schema check against the existing protocol hashes, as the formula-wheel
+record's section 9 and owner direction D-008 4.2 ask.  Phase 239: the
+cross-wheel producer and the declared mechanical set.  Phase 238: the lossy
+line.)*
 """
 
 from __future__ import annotations
 
 import json
-from typing import Dict, List
+import re
+from typing import Dict, List, Mapping, Optional
 
 from . import analogy, delta_sigma, phasors, smith, speak, wheels
 from .. import integrity
 from ..evaluation import engineering_heldout as held
 
 __all__ = ["interference", "language_report", "engineering_report",
-           "evidence_envelopes", "phasor_language_report",
-           "lossy_language_report", "cross_wheel_language_report",
-           "rotating_language_report",
+           "evidence_envelopes", "validate_evidence_envelope",
+           "validate_evidence_envelopes", "EVIDENCE_FIELDS",
+           "PROTOCOL_HASHES", "KNOWN_PROTOCOL_HASHES", "FORMULA_REFERENCE_HASH",
+           "phasor_language_report", "lossy_language_report",
+           "cross_wheel_language_report", "rotating_language_report",
            "FACULTY_OF_FRAME"]
 
 #: D15: what a right answer from each frame is worth.
@@ -183,6 +188,41 @@ def _hash(obj) -> str:
                                            default=str).encode())
 
 
+#: The eleven evidence-envelope fields named by the formula-wheel session
+#: record section 9.
+EVIDENCE_FIELDS = (
+    "claim_id", "capability", "input_hash", "protocol_hash",
+    "outcome_type", "observations", "expected_outcome", "assumptions",
+    "provenance", "uncertainty_or_limitations", "execution_status",
+)
+
+#: The supplied reference protocol hash from the session record section 11.1.
+FORMULA_REFERENCE_HASH = (
+    "eb51121248cb63d1b8c8b083370e0f2b3385e34f9796204bc829e1a0d860afc1")
+
+#: The existing protocol hashes of the four engineering evidence producers.
+PROTOCOL_HASHES: Dict[str, str] = {
+    "ENG-WHEELS": _hash([(x.id, x.axioms, [c.equation for c in x.cases])
+                         for x in wheels.WHEELS]),
+    "ENG-SMITH": _hash([c for c, _ in smith.smith_checks()]),
+    "ENG-ANALOGY": _hash([analogy.ELECTRICAL_AXIOMS,
+                          analogy.MECHANICAL_AXIOMS]),
+    "ENG-DELTA-SIGMA": _hash(list(delta_sigma.CHECKS)),
+}
+
+#: All hashes an envelope may name, the engineering producers and the
+#: supplied formula reference.
+KNOWN_PROTOCOL_HASHES = frozenset(PROTOCOL_HASHES.values()) | {
+    FORMULA_REFERENCE_HASH}
+
+_HEX64 = re.compile(r"^[0-9a-f]{64}$")
+
+
+def _input_hash(obj) -> str:
+    """A deterministic digest of a producer's declared input."""
+    return _hash(obj)
+
+
 def evidence_envelopes() -> List[Dict[str, object]]:
     """One envelope per producer, in the record's recommended shape."""
     rep = engineering_report()
@@ -190,31 +230,125 @@ def evidence_envelopes() -> List[Dict[str, object]]:
                   rep["delta_sigma"])
     return [
         {"claim_id": "ENG-WHEELS", "capability": "formula wheels",
-         "protocol_hash": _hash([(x.id, x.axioms, [c.equation for c in
-                                                   x.cases])
-                                 for x in wheels.WHEELS]),
+         "input_hash": _input_hash([
+             (x.id, [c.id for c in x.cases], [c.equation for c in x.cases])
+             for x in wheels.WHEELS]),
+         "protocol_hash": PROTOCOL_HASHES["ENG-WHEELS"],
          "observations": w, "expected_outcome": "41/41 at every layer",
          "outcome_type": "algebraically_derived / dimensionally_consistent",
-         "limitations": "monomial laws only; no sums, signs, phase or "
-                        "tensor contraction"},
+         "assumptions": ["monomial laws only",
+                         "exact rational exponents",
+                         "declared register synonyms"],
+         "provenance": "glm_universal.engineering.wheels, transcribed from "
+                       "02_glm_formula_wheel_study_v2.py",
+         "uncertainty_or_limitations": "monomial laws only; no sums, signs, "
+                                       "phase or tensor contraction",
+         "execution_status": "completed"},
         {"claim_id": "ENG-SMITH", "capability": "Smith chart",
-         "protocol_hash": _hash([c for c, _ in smith.smith_checks()]),
+         "input_hash": _input_hash([
+             "declared 16 Smith checks", [c for c, _ in smith.smith_checks()]]),
+         "protocol_hash": PROTOCOL_HASHES["ENG-SMITH"],
          "observations": s, "expected_outcome": "16/16",
          "outcome_type": "exact transformation checks",
-         "limitations": "ideal lumped components, lossless, one synthetic "
-                        "load"},
+         "assumptions": ["ideal lumped components",
+                         "exact Gaussian rationals"],
+         "provenance": "glm_universal.engineering.smith",
+         "uncertainty_or_limitations": "ideal lumped components, lossless, "
+                                       "one synthetic load",
+         "execution_status": "completed"},
         {"claim_id": "ENG-ANALOGY", "capability": "electro-mechanical "
                                                   "analogy",
-         "protocol_hash": _hash([analogy.ELECTRICAL_AXIOMS,
-                                 analogy.MECHANICAL_AXIOMS]),
+         "input_hash": _input_hash([
+             [(a.name, list(a.to_electrical)) for a in analogy.ANALOGIES]]),
+         "protocol_hash": PROTOCOL_HASHES["ENG-ANALOGY"],
          "observations": a,
          "expected_outcome": "force-voltage 9/9 both ways",
          "outcome_type": "structure preservation",
-         "limitations": "series lumped topology only"},
+         "assumptions": ["declared force-voltage and force-current maps",
+                         "lumped series topology"],
+         "provenance": "glm_universal.engineering.analogy",
+         "uncertainty_or_limitations": "series lumped topology only",
+         "execution_status": "completed"},
         {"claim_id": "ENG-DELTA-SIGMA", "capability": "delta-sigma",
-         "protocol_hash": _hash(list(delta_sigma.CHECKS)),
+         "input_hash": _input_hash([delta_sigma.OSR, delta_sigma.WINDOW,
+                                     list(delta_sigma.CHECKS)]),
+         "protocol_hash": PROTOCOL_HASHES["ENG-DELTA-SIGMA"],
          "observations": d, "expected_outcome": "6/6",
          "outcome_type": "preregistered checks",
-         "limitations": "idealised one-bit loops, one window, no analogue "
-                        "effects"},
+         "assumptions": ["idealised one-bit loops",
+                         "one declared window"],
+         "provenance": "glm_universal.engineering.delta_sigma",
+         "uncertainty_or_limitations": "idealised one-bit loops, one window, "
+                                       "no analogue effects",
+         "execution_status": "completed"},
     ]
+
+
+def validate_evidence_envelope(
+        envelope: Mapping[str, object],
+        expected_protocol_hash: Optional[str] = None) -> Dict[str, object]:
+    """Lightweight schema check for one eleven-field evidence envelope.
+
+    ``expected_protocol_hash`` is the existing declared hash the envelope
+    must carry when one is known.  The check returns ``{"ok": bool,
+    "errors": [...]}`` and never raises on a malformed envelope.
+    """
+    errors: List[str] = []
+    if not isinstance(envelope, Mapping):
+        return {"ok": False, "errors": ["envelope is not a mapping"]}
+    missing = [name for name in EVIDENCE_FIELDS if name not in envelope]
+    extra = sorted(set(envelope) - set(EVIDENCE_FIELDS))
+    if missing:
+        errors.append(f"missing fields: {', '.join(missing)}")
+    if extra:
+        errors.append(f"unexpected fields: {', '.join(extra)}")
+    for name in ("claim_id", "capability", "outcome_type",
+                 "execution_status"):
+        value = envelope.get(name)
+        if not isinstance(value, str) or not value.strip():
+            errors.append(f"{name} must be a non-empty string")
+    for name in ("input_hash", "protocol_hash"):
+        value = envelope.get(name)
+        if not isinstance(value, str) or not _HEX64.fullmatch(value):
+            errors.append(f"{name} must be a 64-hex digest")
+    for name in ("observations", "expected_outcome", "assumptions",
+                 "provenance", "uncertainty_or_limitations"):
+        value = envelope.get(name)
+        if value is None or value == "" or value == [] or value == {}:
+            errors.append(f"{name} must be present and non-empty")
+    if expected_protocol_hash is not None:
+        if envelope.get("protocol_hash") != expected_protocol_hash:
+            errors.append(
+                "protocol_hash does not match the existing hash for this "
+                f"producer: expected {expected_protocol_hash}, got "
+                f"{envelope.get('protocol_hash')!r}")
+    elif isinstance(envelope.get("protocol_hash"), str):
+        if envelope.get("protocol_hash") not in KNOWN_PROTOCOL_HASHES:
+            errors.append("protocol_hash is not one of the known existing "
+                          "protocol hashes")
+    return {"ok": not errors, "errors": errors}
+
+
+def validate_evidence_envelopes(
+        envelopes: Optional[List[Dict[str, object]]] = None,
+        expected_protocol_hashes: Optional[Mapping[str, str]] = None
+        ) -> Dict[str, object]:
+    """Validate all envelopes against the existing protocol hashes."""
+    envs = evidence_envelopes() if envelopes is None else envelopes
+    expected = (PROTOCOL_HASHES if expected_protocol_hashes is None
+                else expected_protocol_hashes)
+    results: List[Dict[str, object]] = []
+    errors: List[str] = []
+    for index, envelope in enumerate(envs):
+        claim = envelope.get("claim_id") if isinstance(envelope, Mapping) else None
+        expected_hash = expected.get(claim) if isinstance(claim, str) else None
+        checked = validate_evidence_envelope(envelope, expected_hash)
+        if expected_hash is None:
+            checked["ok"] = False
+            checked["errors"] = list(checked["errors"]) + [
+                f"no existing protocol hash for claim {claim!r}"]
+        results.append({"index": index, "claim_id": claim,
+                        "ok": checked["ok"], "errors": checked["errors"]})
+        errors.extend(f"{claim}: {message}" for message in checked["errors"])
+    return {"fields": len(EVIDENCE_FIELDS), "checked": len(envs),
+            "ok": not errors, "errors": errors, "envelopes": results}

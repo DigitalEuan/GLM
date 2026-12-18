@@ -1960,25 +1960,31 @@ items:
   offers: The formula-wheel session record with three scripts (formula wheel v2, the suite, the multi-domain
     evidence suite) and a table of Smith-chart matching candidates.
   glm_gain:
-    gives: a formula answer read from 3,370 Smith-chart candidates, and exact magnitude, quarter-turn
-      phase and integer or rational powers
-    reaches: as `tool derive`'s formula wheels and `engineering/operators.py`
-    shows: FORMULA_WHEEL_OPERATORS_STUDY's marks; the ranking part waits on the owner's measured traces
+    gives: a formula answer read from 3,370 Smith-chart candidates, exact magnitude, quarter-turn
+      phase and integer or rational powers, and the 41 preregistered formula-wheel cases through
+      the exact standalone reference, raw EXT10, EXT10 + rank/P/T/C and the full 24-coordinate carrier
+    reaches: as `tool derive`'s formula wheels, `engineering/operators.py` and `tool formula wheel layers`
+      behind `engineering/formula_wheel_adapter.py` and the envelope schema in `engineering/study.py`
+    shows: FORMULA_WHEEL_OPERATORS_STUDY's marks and FORMULA_WHEEL_LAYERS_STUDY's four marks; the
+      ranking part waits on the owner's measured traces
   disposition:
     decision: helps
     basis: The formula wheels are absorbed and the typed operators are built (`engineering/operators.py`,
-      Priority 5, 9 December 2026); the open ranking part needs calibrated VNA traces the session
-      does not have.
-    date: 10 December 2026
+      Priority 5, 9 December 2026); under D-008 the read-only four-layer adapter and the eleven-field
+      envelope schema were added on 17 December 2026; the open ranking part needs calibrated VNA
+      traces the session does not have.
+    date: 17 December 2026
   stage: study_drafted
   studies:
   - ENGINEERING_LANGUAGE_STUDY
   - FORMULA_WHEEL_RANKING_STUDY
   - FORMULA_WHEEL_OPERATORS_STUDY
+  - FORMULA_WHEEL_LAYERS_STUDY
   tests:
   - item:02_glm_formula_wheel_study_v2.py
   - tests/test_formula_wheel_ranking.py
   - tests/test_operators.py
+  - tests/test_formula_wheel_adapter.py
   test_results:
   - test: item:02_glm_formula_wheel_study_v2.py
     result: pass
@@ -1994,16 +2000,34 @@ items:
     detail: 'failed (exit 1): the command ended without success; the script imports `glm_delta_sigma_audio_study`,
       which the item does not supply'
     date: 31 October 2026
+  - test: tests/test_formula_wheel_adapter.py
+    result: pass
+    detail: 'passed: 5 tests (four exact layers and the eleven-field evidence schema)'
+    date: 17 December 2026
   parts:
   - part: 'Priority 1: the cases through the real register'
     status: absorbed
     studies:
     - ENGINEERING_LANGUAGE_STUDY
+    - FORMULA_WHEEL_LAYERS_STUDY
+    note: '17 December 2026 (D-008 4.1): the read-only adapter adds the exact standalone reference
+      (41/41 dimensional and 41/41 derivable under both policies, protocol and source hashes matching
+      the record), raw EXT10 (41/41 agreement), EXT10 + rank/P/T/C (19/41 held, 31/41 agreeing)
+      and the full 24-coordinate carrier (19/41 held, 31/41 agreeing; 40/40 quantity carriers round-trip)'
     absorbed_into:
     - engineering/wheels
     - engineering/speak
+    - engineering/formula_wheel_adapter
     lean:
     - EngineeringWheels
+  - part: 'Priority 4: the eleven-field evidence-envelope schema'
+    status: closed
+    studies:
+    - FORMULA_WHEEL_LAYERS_STUDY
+    note: '17 December 2026 (D-008 4.2): the eleven fields of the session record section 9 are
+      formalized as a lightweight schema check in engineering/study.py against the four existing
+      producer protocol hashes and the supplied formula reference hash; malformed envelopes are
+      refused; no held check is run'
   - part: the blind ranking of glm_smith_matching_candidates.csv
     status: open
     studies:
@@ -2045,18 +2069,28 @@ items:
     of returning a float: |1 + j| and sqrt(1 + j) refuse, while |3 + 4j| = 5 and sqrt(3 + 4j) = 2
     + j are exact. 17 operator checks hold and 21 tests pass. The module is not absorbed through the
     gates and owes its Lean file.'
-  last_action: '9 December 2026: the ranking part cut to what the instrument settles -- no score written
-    where none could fail -- and Priority 5 built and tested: typed operators whose conjugation carries
-    the reactive sign, refusing where the answer is not rational'
-  next_step: 'Owner split of 17 December 2026: (4.1) build a read-only adapter in src/glm_universal
-    with PYTHONPATH=src and run the 41 preregistered cases through the exact standalone reference,
-    raw EXT10, EXT10 + rank/P/T/C and the full Golay-Leech representation; do not mutate package data
-    or adopt ensure_physics_relations() or round(float()); keep everything exact. (4.2) formalize
-    the 11 evidence-envelope fields as a lightweight schema check against the existing protocol hashes.
-    (4.3) Priority 2 (blind RF ranking on calibrated VNA S11(f) traces / real load) and Priority 5
-    (explicit physical operators in Lean) stay deferred and blocked in this ledger; claim no measured
-    RF validation or Lean verification. (4.4) run focused checks, update this record and commit locally;
-    no held checks.'
+  - 'built and checked 17 December 2026 (Phase 332, D-008 4.1 and 4.2): the read-only adapter
+    `engineering/formula_wheel_adapter.py` runs the 41 preregistered cases through the exact
+    standalone reference (41/41 dimensional and 41/41 derivable under SI and explicit; protocol
+    hash eb5112... and source SHA-256 matching the supplied record), raw EXT10 (41/41 agreement),
+    EXT10 + rank/P/T/C (19/41 held, 31/41 agreeing) and the full 24-coordinate carrier on the 2-adic
+    digit stack with Golay MOG facets (19/41 held, 31/41 agreeing; 40/40 quantity carriers round-trip);
+    the ten stricter mismatches are the vector and contraction laws where scalar dimension does not
+    include rank or parity. `engineering/study.py` formalizes the eleven evidence-envelope fields
+    and validates the four producer envelopes against their existing protocol hashes, refusing
+    missing fields, malformed digests and changed hashes. `tool formula wheel layers` answers with
+    its English route; `FORMULA_WHEEL_LAYERS_STUDY` holds 4 of 4 marks L1-L4 and 5 focused tests
+    pass. Priority 2 and Priority 5 remain deferred and blocked; no RF validation or Lean
+    verification is claimed.'
+  last_action: '17 December 2026 (Phase 332): D-008 split done -- read-only four-layer adapter,
+    eleven-field envelope schema check, tool route, study and focused checks; the formula_wheel
+    record stays study_drafted in ToDo with Priority 2 and Priority 5 deferred and blocked; no
+    held check and no Lean verification'
+  next_step: 'D-008 4.1 and 4.2 are done (FORMULA_WHEEL_LAYERS_STUDY, 4 of 4 marks L1-L4, 5 tests).
+    Priority 2 (blind RF ranking on calibrated VNA S11(f) traces / real load) and Priority 5
+    (explicit physical operators in Lean) remain deferred and blocked in this ledger; claim no
+    measured RF validation or Lean verification; the supplied 06 and 08 scripts still fail on
+    unsupplied modules; run no held checks.'
 - id: glm_vision_experiments_v14
   path: done/glm_vision_experiments_v14.py
   kind: code

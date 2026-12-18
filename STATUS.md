@@ -11,6 +11,8 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
+*Last altered 17 December 2026 (Phase 332: the `formula_wheel` split runs under D-008: the read-only adapter runs the 41 preregistered cases through the exact standalone reference (41/41 both policies), raw EXT10 (41/41 agreement), EXT10 + rank/P/T/C (19/41 held, 31/41 agreeing) and the full 24-coordinate carrier (19/41 held, 31/41 agreeing; 40/40 carriers round-trip); the eleven evidence-envelope fields are checked against the existing protocol hashes; `tool formula wheel layers` and `FORMULA_WHEEL_LAYERS_STUDY` hold 4 of 4 marks with 5 tests; Priority 2 and Priority 5 stay deferred and blocked; no RF validation or Lean verification is claimed and no held check runs).*
+
 *Last altered 17 December 2026 (Phase 331: the Phase 330 Lane A commit is reviewed: failed finite checks now become `wrong_result` log events (injected-violation control), the tool text derives from the report, duplicate boxes and fields are removed, and the study is re-synced; 8 tests pass).*
 
 *Last altered 17 December 2026 (Phase 330: `erdos_lefttosolve_study` Lane A is run and tested: `ERDOS_LANE_A_STUDY` holds 6 of 6 marks A1-A6 with 8 tests and `tool erdos lane`; exact work gives 113 Sidon sets, 556 AP checks with 0 perfect powers, 12 Harborth lattice cases, prime-power orders 2..11 with Bruck-Ryser excluding 6 only and 10 stalled, and logs 4 refusals, 1 stall, 1 trap and 0 wrong results; the item stays tested in ToDo with no Lean verification or submission claimed).*
@@ -1659,7 +1661,7 @@ nothing in the owner's answers above closed a different open item.
 | `lean_recovery` | triaged | waits on the owner's Lean build; `confirm-build` after it |
 | `lean_to_add` | triaged | port one sub-project at a time, each ending in `lean_check --write-audit` and the owner's build |
 | `ubp_system_kb` | triaged | left alone by the owner's instruction of 16 December 2026 |
-| `formula_wheel` | study drafted | blind ranking needs calibrated VNA traces / real load data the item does not supply; 06 and 08 need unsupplied modules |
+| `formula_wheel` | study drafted | D-008 split done 17 December 2026 (Phase 332): `FORMULA_WHEEL_LAYERS_STUDY` with 4 of 4 marks L1-L4 and 5 tests, the read-only four-layer adapter over the 41 cases (reference 41/41 both policies, raw EXT10 41/41 agreement, EXT10 + rank/P/T/C and full carrier 19/41 held / 31/41 agreeing, 40/40 carriers round-trip), the eleven-field envelope schema check against existing protocol hashes, and `tool formula wheel layers`; Priority 2 blind ranking still needs calibrated VNA traces / real load data the item does not supply, Priority 5 Lean operators stay deferred, and 06/08 need unsupplied modules |
 | `HISTORY_RECORDED_NOW_V4_STUDY` | study drafted | declined earlier on its own rule; kept at its stage |
 | `rgb_study` | study drafted | R2 met 17 December 2026 (Phase 325, §21): stored take byte contract closes exactly (absolute 1,512,940 and temporal 2,089,354 against raw 2,369,310 bytes); U4 met 17 December 2026 (Phase 329, §22): the targeted `tools queryesc --write` refresh made `report-query-escalation` pass 1/1, so the pinned set holds on all 245 cases (244 passed in the Phase 292 run); the item's own data stage remains `study_drafted` |
 | `ubp_lang_kb_combined_v4` | study drafted | left alone by the owner's instruction of 16 December 2026 |

@@ -1,6 +1,18 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — `formula_wheel` split and evidence schema (17 December 2026, Phase 332)
+
+**The line.** Take the `formula_wheel` split under owner direction D-008: build the read-only four-layer adapter over the 41 preregistered cases, formalize the eleven-field evidence-envelope schema against the existing protocol hashes, keep Priority 2 and Priority 5 deferred and blocked, run the focused checks, update the record and commit locally.
+
+**What was built.** `engineering/formula_wheel_adapter.py` loads `source_material/ToDo/formula_wheel/02_glm_formula_wheel_study_v2.py` read-only (protocol hash `eb5112…afc1` and source SHA-256 `c6dfbd…d201` match the record; the 41 cases equal the local transcription) and runs the 41 cases through the exact standalone reference, raw EXT10, EXT10 + rank/P/T/C and the full 24-coordinate carrier. The reference is 41/41 dimensional and 41/41 derivable under SI and explicit policies; raw EXT10 agrees on 41/41; EXT10 + rank/P/T/C and the full carrier each hold 19/41 and agree on 31/41, with the ten vector/contraction mismatches named; 40/40 named quantity carriers round-trip. The full carrier uses the 2-adic digit stack and Golay MOG facets in the standard basis (no Leech-basis or empirical advantage claim). `engineering/study.py` names the eleven envelope fields, fills them for all four producers and validates them against the existing producer hashes and the supplied formula reference hash. `tool formula wheel layers` and its English route answer; `FORMULA_WHEEL_LAYERS_STUDY` holds 4 of 4 marks L1-L4 with 5 tests; `formula_wheel` stays in ToDo at `study_drafted` with Priority 2 (calibrated VNA traces / real load) and Priority 5 (Lean operators) deferred and blocked, and no measured RF validation or Lean verification is claimed.
+
+**Seen.** `test_formula_wheel_adapter.py` 5/5, `test_engineering.py` 87/87, `test_wheels.py` 34/34, `test_formula_wheel_ranking.py` 10/10; `src/GLM.py -q "run the formula wheel layers study"` answers with the layer counts; `study_manifest --check` current at 270/270; `brief --check` holds 16 rows, 4 waiting on the owner and 270 manifests; `intake check` holds 66 records with 0 errors and 17 notes; `tools dates` is sound; `git diff --check` is clean.
+
+**Not run.** No held check ran, no Lean verification is claimed, and no empirical Golay–Leech advantage or RF validation is claimed.
+
+**Next.** Take `HISTORY_RECORDED_NOW_V4_STUDY` self-contained parts and the `GLM_IMPROVEMENT_ROADMAP` P7 split; Priority 2 and Priority 5 stay deferred and blocked, and the census and full retake stay locked.
+
 ## No round in flight — Phase 330 Lane A reviewed and pushed (17 December 2026, Phase 331)
 
 **The line.** Review the local Phase 330 commit with fresh eyes, fix gaps, simplify unnecessary parts, run the focused checks and push it to GitHub.

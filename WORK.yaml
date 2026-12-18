@@ -461,6 +461,21 @@
 # RGB_STUDY §22; the item's own data stage remains study_drafted; the census
 # and full retake stay locked).
 #
+# Also 17 December 2026 (Phase 332: the `formula_wheel` split runs under owner
+# direction D-008: the read-only `engineering/formula_wheel_adapter.py` puts
+# the 41 preregistered cases through the exact standalone reference (41/41
+# dimensional and 41/41 derivable under both policies, supplied protocol and
+# source hashes matching), raw EXT10 (41/41 agreement), EXT10 + rank/P/T/C
+# (19/41 held, 31/41 agreeing) and the full 24-coordinate carrier through the
+# 2-adic digit stack and Golay MOG facets (19/41 held, 31/41 agreeing; 40/40
+# quantity carriers round-trip); `engineering/study.py` formalizes the eleven
+# evidence-envelope fields and checks all four producer envelopes against
+# their existing protocol hashes; `tool formula wheel layers` and its English
+# route answer; `FORMULA_WHEEL_LAYERS_STUDY` holds 4 of 4 marks L1-L4 with 5
+# tests; Priority 2 and Priority 5 stay deferred and blocked, no measured RF
+# validation or Lean verification is claimed, and the census and full retake
+# stay locked).
+#
 # Also 17 December 2026 (Phase 331: the Phase 330 Lane A commit is reviewed:
 # wrong-result events derive from failed finite checks with an injected-
 # violation control, the tool text derives from the report, duplicate boxes
@@ -476,30 +491,30 @@
 # locked).
 
 schema: glm-work/v1
-last_altered: 17 December 2026  # Phase 331: Phase 330 Lane A commit reviewed
+last_altered: 17 December 2026  # Phase 332: formula_wheel split (D-008)
 
 # The active task card: tools brief prints this first.  The row names one
 # entry below; the focus, next action, files and checks stay structured.
 active_task:
   row: supplied-items
-  phase: 330
-  focus: "Run `erdos_lefttosolve_study` Lane A on the surveyed four candidates for exact enumerations, candidate verdicts and shown work, logging every refusal, stall, wrong result and trap."
-  next_action: "Take `formula_wheel` split, `HISTORY_RECORDED_NOW_V4_STUDY` self-contained parts, and `GLM_IMPROVEMENT_ROADMAP` P7 split; the census and full retake stay locked."
+  phase: 332
+  focus: "Take the `formula_wheel` split under D-008: the read-only four-layer adapter over the 41 preregistered cases, the eleven-field evidence-envelope schema check against the existing protocol hashes, and the deferred Priority 2 and Priority 5 boundaries."
+  next_action: "Take `HISTORY_RECORDED_NOW_V4_STUDY` self-contained parts and `GLM_IMPROVEMENT_ROADMAP` P7 split; Priority 2 and Priority 5 remain deferred and blocked, and the census and full retake stay locked."
   files:
     - WORK.yaml
     - STATUS.md
     - WHITEBOARD.md
     - source_material/INTAKE.yaml
-    - studies/ERDOS_LANE_A_STUDY.md
-    - studies/ERDOS_LANE_A_STUDY.yaml
-    - src/glm_universal/reasoning/erdos_lane_a.py
+    - studies/FORMULA_WHEEL_LAYERS_STUDY.md
+    - studies/FORMULA_WHEEL_LAYERS_STUDY.yaml
+    - src/glm_universal/engineering/formula_wheel_adapter.py
+    - src/glm_universal/engineering/study.py
+    - src/glm_universal/engineering/__init__.py
     - src/glm_universal/runtime/toolbox.py
-    - src/glm_universal/tests/test_erdos_lane_a.py
-    - src/glm_universal/reasoning/README.md
-    - src/glm_universal/tests/README.md
+    - src/glm_universal/tests/test_formula_wheel_adapter.py
   checks:
-    - "PYTHONPATH=src .venv/bin/python -m pytest src/glm_universal/tests/test_erdos_lane_a.py -q"
-    - "PYTHONPATH=src .venv/bin/python src/GLM.py -q \"run the erdos lane a study\""
+    - "PYTHONPATH=src .venv/bin/python -m pytest src/glm_universal/tests/test_formula_wheel_adapter.py src/glm_universal/tests/test_engineering.py -q"
+    - "PYTHONPATH=src .venv/bin/python src/GLM.py -q \"run the formula wheel layers study\""
     - "PYTHONPATH=src .venv/bin/python -m glm_universal.tools brief --check"
     - "PYTHONPATH=src .venv/bin/python -m glm_universal.corpus.study_manifest --check"
     - "PYTHONPATH=src .venv/bin/python -m glm_universal.intake check"

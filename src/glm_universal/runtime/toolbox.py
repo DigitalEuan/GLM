@@ -21,6 +21,10 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 17 December 2026 (Phase 332: `tool formula wheel layers` reads the
+ 41 preregistered formula-wheel cases through four exact representations from
+ `engineering/formula_wheel_adapter.py`, with its English route; marks L1-L4
+ in `studies/FORMULA_WHEEL_LAYERS_STUDY.md`).
 Last altered 17 December 2026 (Phase 330: `tool erdos lane` reads the supplied
  `erdos_lefttosolve_study` four candidates under Lane A through
  `reasoning/erdos_lane_a.py`, with two English routes; marks A1-A6 in
@@ -2859,6 +2863,20 @@ def _erdos_lane(arg: str) -> ToolResult:
                       dict(payload["figures"]))
 
 
+def _formula_wheel_layers(arg: str) -> ToolResult:
+    """``tool formula wheel layers``: the 41 cases through four exact layers."""
+    if arg.strip():
+        return ToolResult(False, "formula wheel layers: refused -- the 41 "
+                          "supplied cases are the whole input; use `tool "
+                          "formula wheel layers`",
+                          {"usage": "tool formula wheel layers"})
+    from ..engineering import formula_wheel_adapter as fwa
+    report = fwa.layers_report()
+    payload = fwa.layers_tool_text(report)
+    return ToolResult(bool(report["holds"]), payload["text"],
+                      dict(payload["figures"]))
+
+
 def _atlas(arg: str) -> ToolResult:
     """``tool atlas``: the ten supplied cross-domain exact witnesses."""
     from ..reasoning import cross_domain_atlas as ca
@@ -3983,6 +4001,15 @@ TOOLS: Tuple[Tool, ...] = (
          "wrong results", "derive, refusal", (),
          "studies/ERDOS_LANE_A_STUDY.md", _erdos_lane,
          takes="nothing: the four supplied survey candidates are the input"),
+    # 17 December 2026 (Phase 332): `tool formula wheel layers`, owner
+    # direction D-008 4.1 -- the 41 preregistered formula-wheel cases through
+    # the exact standalone reference, raw EXT10, EXT10 + rank/P/T/C and the
+    # full 24-coordinate carrier, all read-only.
+    Tool("formula wheel layers", "engineering.formula_wheel_adapter", "the "
+         "41 preregistered formula-wheel cases through four exact layers",
+         "derive, refusal", (),
+         "studies/FORMULA_WHEEL_LAYERS_STUDY.md", _formula_wheel_layers,
+         takes="nothing: the 41 supplied cases are the input"),
 )
 
 
@@ -4202,6 +4229,9 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
      "tool erdos lane"),
     (r"(?:run |show |read )?lane a on (?:the )?erdos "
      r"(?:problems|candidates|set)", "tool erdos lane"),
+    # 17 December 2026 (Phase 332): the formula-wheel four-layer adapter.
+    (r"(?:run |show |read |give me )?(?:the )?formula wheel layers"
+     r"(?: study| report)?", "tool formula wheel layers"),
 )
 
 

@@ -1,0 +1,103 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 17 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: '41 preregistered cases through four exact layers: reference 41/41 for both policies,
+  raw EXT10 41/41 agreement, EXT10 + rank/P/T/C and full carrier each 19/41 held and 31/41 agreeing, 40/40
+  carriers round-trip, 11 envelope fields checked against 4 existing producer hashes and the supplied
+  formula hash, 5 tests pass.'
+directives: []
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - engineering/__init__.py
+  - engineering/formula_wheel_adapter.py
+  - engineering/operators.py
+  - engineering/study.py
+  - engineering/wheels.py
+  - runtime/toolbox.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: FORMULA_WHEEL_LAYERS_STUDY.md
+  test:
+  - test_engineering.py
+  - test_formula_wheel_adapter.py
+  - test_formula_wheel_ranking.py
+  - test_wheels.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: FORMULA_WHEEL_LAYERS_STUDY
+junctions: []
+last_altered: 17 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - L1
+  - L2
+  - L3
+  - L4
+  met:
+  - L1
+  - L2
+  - L3
+  - L4
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: 'Can the `formula_wheel` item be split under owner direction D-008: run the 41 preregistered
+  cases through four exact, read-only layers (the exact standalone reference, raw EXT10, EXT10 + rank/P/T/C,
+  and the full 24-coordinate carrier); formalize the eleven evidence-envelope fields as a lightweight
+  schema check against the existing protocol hashes; and keep Priority 2 and Priority 5 deferred with
+  no measured RF validation or Lean verification claimed?'
+recomputed_by: '`glm_universal.engineering.formula_wheel_adapter.layers_report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-what-the-split-asks
+  heading: 1. What the split asks
+- anchor: 2-the-four-exact-layers
+  heading: 2. The four exact layers
+- anchor: 3-the-marks-declared-before-the-code
+  heading: 3. The marks, declared before the code
+- anchor: 4-the-evidence-envelope-schema
+  heading: 4. The evidence-envelope schema
+- anchor: 5-deferred-parts-and-the-claim-boundary
+  heading: 5. Deferred parts and the claim boundary
+- anchor: 6-files-and-checks
+  heading: 6. Files and checks
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: 'formula_wheel — the split: four exact layers and the evidence schema'
+verdict: Yes. The read-only adapter `engineering/formula_wheel_adapter.py` runs the same 41 cases through
+  the exact standalone reference (41/41 dimensional and 41/41 derivable under both SI and explicit angle
+  policies; protocol hash `eb5112…afc1` and source SHA-256 match the supplied record), raw EXT10 (41/41
+  dimensional agreement), EXT10 + rank/P/T/C (19/41 hold, 31/41 agree with the preregistered scalar-dimension
+  expectation), and the full 24-coordinate carrier through the 2-adic digit stack and Golay MOG facets
+  (19/41 hold, 31/41 agree; 40/40 named quantity carriers round-trip). The ten stricter mismatches are
+  the vector and contraction laws where the preregistered scalar-dimension expectation does not include
+  rank or parity; the adapter reports them instead of hiding them. The eleven-field envelope schema validates
+  all four engineering envelopes against their existing protocol hashes and rejects missing fields, malformed
+  digests, extra fields and changed hashes. Priority 2 and Priority 5 stay deferred and blocked in the
+  ledger; no RF validation or Lean verification is claimed.
+wobble_deps: []
