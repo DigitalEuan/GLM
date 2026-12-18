@@ -4,6 +4,11 @@
 oscillator) and ``generator-lc`` (a generator drives the lc circuit) to the
 six contexts of Phase 170.  This module reads those declarations and the
 answers they give, with exact arithmetic and no float site.
+
+*Created 18 December 2026 (Phase 338).*
+
+*Last altered 18 December 2026 (Phase 339 review: one summary helper replaces
+the two identical answer helpers; the marks are unchanged).*
 """
 from __future__ import annotations
 
@@ -49,16 +54,7 @@ MARKS: Tuple[Tuple[str, str], ...] = (
 )
 
 
-def _answered(target: str, inputs: Tuple[str, ...], where: str) -> Dict[str, Any]:
-    ans = cf.derive_in_context(target, inputs, where)
-    return {
-        "answered": ans.answered,
-        "equation": ans.equation,
-        "reason": ans.reason,
-    }
-
-
-def _plain_answer(ans: dmn.DomainAnswer) -> Dict[str, Any]:
+def _summary(ans: dmn.DomainAnswer) -> Dict[str, Any]:
     return {
         "answered": ans.answered,
         "equation": ans.equation,
@@ -96,19 +92,22 @@ def couplings_report() -> Dict[str, Any]:
     union_unchanged = dmn.union_junctions() == before
 
     wave = {
-        "angular_frequency from angular_velocity": _answered(
-            "angular_frequency", ("angular_velocity",), _WAVE),
-        "angular_velocity from angular_frequency": _answered(
-            "angular_velocity", ("angular_frequency",), _WAVE),
-        "angular_frequency from power and torque": _answered(
-            "angular_frequency", ("power", "torque"), _WAVE),
+        "angular_frequency from angular_velocity": _summary(
+            cf.derive_in_context("angular_frequency", ("angular_velocity",),
+                                 _WAVE)),
+        "angular_velocity from angular_frequency": _summary(
+            cf.derive_in_context("angular_velocity", ("angular_frequency",),
+                                 _WAVE)),
+        "angular_frequency from power and torque": _summary(
+            cf.derive_in_context("angular_frequency", ("power", "torque"),
+                                 _WAVE)),
     }
     wave_without = {
-        "angular_frequency from angular_velocity": _plain_answer(
+        "angular_frequency from angular_velocity": _summary(
             dmn.derive_domains("angular_frequency", ("angular_velocity",))),
-        "angular_velocity from angular_frequency": _plain_answer(
+        "angular_velocity from angular_frequency": _summary(
             dmn.derive_domains("angular_velocity", ("angular_frequency",))),
-        "angular_frequency from power and torque": _plain_answer(
+        "angular_frequency from power and torque": _summary(
             dmn.derive_domains("angular_frequency", ("power", "torque"))),
     }
     k2 = (
@@ -121,15 +120,17 @@ def couplings_report() -> Dict[str, Any]:
         and all(not row["answered"] for row in wave_without.values()))
 
     generator = {
-        "spring_constant from mass, inductance and capacitance": _answered(
-            "spring_constant", ("mass", "inductance", "capacitance"),
-            _GENERATOR),
-        "angular_frequency from inductance and capacitance": _answered(
-            "angular_frequency", ("inductance", "capacitance"), _GENERATOR),
+        "spring_constant from mass, inductance and capacitance": _summary(
+            cf.derive_in_context("spring_constant",
+                                 ("mass", "inductance", "capacitance"),
+                                 _GENERATOR)),
+        "angular_frequency from inductance and capacitance": _summary(
+            cf.derive_in_context("angular_frequency",
+                                 ("inductance", "capacitance"), _GENERATOR)),
     }
-    gen_without = _plain_answer(dmn.derive_domains(
+    gen_without = _summary(dmn.derive_domains(
         "spring_constant", ("mass", "inductance", "capacitance")))
-    lc_without = _plain_answer(dmn.derive_domains(
+    lc_without = _summary(dmn.derive_domains(
         "angular_frequency", ("inductance", "capacitance")))
     k3 = (
         generator[

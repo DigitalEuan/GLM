@@ -1,6 +1,18 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — Phase 338 context couplings reviewed and pushed (18 December 2026, Phase 339)
+
+**The line.** Review the local Phase 338 context-couplings commit with fresh eyes: check `wave-drive` and `generator-lc` and marks K1-K5, fix gaps, simplify, run focused checks and push it.
+
+**What was fixed.** The missing date lines are added to `context_frames.py`, `context_couplings.py` and `test_context_frames.py`; the comment on `CONTEXTS` now says eight contexts; the stale "not declared" notes in `CONTEXT_FRAMES_STUDY.md` §6 and §7.5 now point to `CONTEXT_COUPLINGS_STUDY.md`; and the two identical answer helpers `_answered` and `_plain_answer` become one `_summary` helper. The two new joins and all five marks are unchanged, and the union table and old probes still hold.
+
+**Seen.** Focused pytest passes 38/38 (`test_context_couplings.py`, `test_context_frames.py`, `test_domains.py`); `couplings_report()` reports K1-K5 met with no float site and the union unchanged; `study_manifest --check`, `brief --check`, `tools dates` and `git diff --check` are checked before the push.
+
+**Not run.** No held check ran and no Lean verification is claimed.
+
+**Next.** Take the next `domain-wheels` item: say the stored energy reading in words.
+
 ## No round in flight — the two other domain-wheel couplings declared (18 December 2026, Phase 338)
 
 **The line.** Take the next ready line, `domain-wheels`: declare the two other couplings open since Phase 170 — a wave driving an oscillator and a generator driving an LC circuit — and test them.

@@ -12,6 +12,9 @@ quarter of an hour) is not taken and nothing is written.
 tests/test_context_frames.py was lost in the October 2026 reorganisation;
 rebuilt from studies/CONTEXT_FRAMES_STUDY.md (§§1, 4, 7) and the
 reconstructed modules.*
+
+*Last altered 18 December 2026 (Phase 338: the eight declared contexts;
+Phase 339 review adds this date line).*
 """
 from __future__ import annotations
 

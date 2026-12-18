@@ -39,6 +39,9 @@ the October 2026 reorganisation; rebuilt from studies/CONTEXT_FRAMES_STUDY.md
 (§§1, 4, 7), MASTER_PLAN.md Phase 170 and the domains frame of
 engineering/domains.py (``derive_domains``'s ``pins`` and ``junctions``
 parameters), which it reads and does not modify.*
+
+*Last altered 18 December 2026 (Phase 339 review: the module note names eight
+contexts and this date line is added; the Phase 338 declarations are unchanged).*
 """
 from __future__ import annotations
 
@@ -72,7 +75,8 @@ class Context:
         return f"{', '.join(names)} joined across {a}/{b} for this question"
 
 
-#: The six declared contexts (§1), keyed by name.
+#: The eight declared contexts, keyed by name (the first six are §1 of
+#: CONTEXT_FRAMES_STUDY; the last two are §1 of CONTEXT_COUPLINGS_STUDY).
 CONTEXTS: Dict[str, Context] = {c.key: c for c in (
     Context("energy-delivered", ("the energy is delivered over a time",),
             "the energy meant is the energy delivered over a time (W15), "

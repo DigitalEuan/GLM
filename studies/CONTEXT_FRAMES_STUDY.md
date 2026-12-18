@@ -16,6 +16,8 @@
 
 *Created 20 October 2026 (pre-registered 20 October 2026: §§0–6 were committed before the measurement of §7 was taken; measured 20 October 2026).*
 
+*Last altered 18 December 2026 (Phase 339 review: the stale "not declared" notes in §6 and §7.5 now point to `CONTEXT_COUPLINGS_STUDY.md`).*
+
 *Last altered 18 December 2026 (Phase 338: `CONTEXT_COUPLINGS_STUDY.md` adds two declared contexts, `wave-drive` and `generator-lc`; the six contexts of this study are unchanged).*
 
 *Last altered 31 October 2026 (repository check: 1 link repointed to where the file now lives after the October 2026 reorganisation — supplied items under `source_material/done/` or `source_material/ToDo/`; the text is unchanged; its run commands now start from the repository root (`PYTHONPATH=src`).)*
@@ -119,10 +121,11 @@ The contexts are declared, not read from free text: a context said in other
 words is refused. The stored-energy answer is the energy after a steady
 current has charged the capacitor, with `power` the power at the final
 voltage; the frame names its reading and its certificate but does not say
-that in words. The join is one junction; other couplings (a wave driving an
-oscillator, an LC circuit driven by a generator) are not declared. The
-contexts are read by the engineering surface only; the planner's other
-surfaces do not offer them.
+that in words. At Phase 170 the join was one junction; Phase 338 adds the
+wave-driven oscillator (`wave-drive`) and the generator-driven LC circuit
+(`generator-lc`) in `CONTEXT_COUPLINGS_STUDY.md`. The contexts are read by
+the engineering surface only; the planner's other surfaces do not offer
+them.
 
 ## 7. What came out
 
@@ -207,8 +210,9 @@ that disagree are refused by name. **Not addressing.**
   slot shapes would let the parser carry them.
 * The stored energy's reading (a steady current, `power` at the final
   voltage) is in the certificate but not said in words.
-* Other couplings are not declared: a wave driving an oscillator, a generator
-  driving an LC circuit, a heated body's energy against a moving body's.
+* Other couplings are not declared: a heated body's energy against a moving
+  body's. Phase 338 declares the wave-driven oscillator and the
+generator-driven LC circuit in `CONTEXT_COUPLINGS_STUDY.md`.
 * The census's own code still reads its declaration more narrowly than its
   words, and the naive control is still taken over all fifteen wheels at once
   (To-Do item 5's last line, untouched here).

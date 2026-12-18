@@ -9,7 +9,7 @@
 controls: []
 deciding_figure: '5 of 5 marks K1-K5 met: 8 contexts (6 old, 2 new), 3 wave-drive answers and 3 without-context
   refusals, 1 generator-lc cross-wheel answer and 1 unchanged LC answer, 0 moved old probes, 0 float sites;
-  5 tests pass.'
+  5 tests pass in `test_context_couplings.py`.'
 directives: []
 evidence: []
 faculty: unknown

@@ -11,6 +11,8 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
+*Last altered 18 December 2026 (Phase 339 review: the Phase 338 context-couplings commit is reviewed and pushed: the missing date lines are added, the module note names eight contexts, the stale "not declared" notes in `CONTEXT_FRAMES_STUDY.md` point to `CONTEXT_COUPLINGS_STUDY.md`, and the two answer helpers become one `_summary` helper; 38 focused tests pass, 5 of 5 marks K1-K5 hold, and no held check or Lean verification is claimed).*
+
 *Last altered 18 December 2026 (Phase 338, `WORK.yaml` row `domain-wheels`: the two other domain-wheel couplings are declared in `engineering/context_frames.py` and `CONTEXT_COUPLINGS_STUDY.md` holds 5 of 5 marks K1-K5 with 5 tests; `wave-drive` joins `angle` across W9/W13, `generator-lc` joins `angular_frequency` across W13/W14, the union table and the old six contexts are unchanged, and the exact path has no float site. No held check or Lean verification is claimed).*
 
 *Last altered 18 December 2026 (Phase 337 review: the Phase 336 P7 split commit is reviewed and pushed: the default `tool chemistry p7` answer lists the 210 unresolved (element, property) pairs before the summary, P1 checks `pairs_first_ok`, and P5/P6 read the real `tool_wired` and `exact_path_ok` checks; the test checks the default answer and the `pairs` answer line by line; 6 focused tests pass, and no held check or Lean verification is claimed).*

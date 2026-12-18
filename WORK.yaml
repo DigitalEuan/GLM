@@ -542,16 +542,28 @@
 # verification or submission is claimed, and the census and full retake stay
 # locked).
 
+# Also 18 December 2026 (Phase 339 review: the Phase 338 context-couplings
+# commit is reviewed: dates and the module note are fixed, stale "not
+# declared" notes in CONTEXT_FRAMES_STUDY point to CONTEXT_COUPLINGS_STUDY,
+# and the two identical answer helpers become one `_summary` helper; 38
+# focused tests pass, 5 of 5 marks K1-K5 hold, and the review is pushed).
+#
+# Also 18 December 2026 (Phase 338: the two other domain-wheel couplings are
+# declared: `wave-drive` joins `angle` across W9/W13 and `generator-lc` joins
+# `angular_frequency` across W13/W14 for one question; `CONTEXT_COUPLINGS_STUDY`
+# holds 5 of 5 marks K1-K5 with 5 tests, and the union table and old six
+# contexts are unchanged).
+
 schema: glm-work/v1
-last_altered: 18 December 2026  # Phase 337 review: P7 pairs-first tool output and real marks
+last_altered: 18 December 2026  # Phase 339 review: Phase 338 couplings reviewed
 
 # The active task card: tools brief prints this first.  The row names one
 # entry below; the focus, next action, files and checks stay structured.
 active_task:
   row: domain-wheels
-  phase: 338
-  focus: "Take the next ready line: declare the two other domain-wheel couplings in `context_frames.py`, the wave-driven oscillator and the generator-driven LC circuit, and check them with exact tests."
-  next_action: "Read the contexts through the language descriptions, offer them at a nearest tie, say the stored energy reading in words, and take the naive control wheel pair by wheel pair."
+  phase: 339
+  focus: "Review the local Phase 338 context-couplings commit with fresh eyes: check wave-drive and generator-lc and marks K1-K5, fix gaps, simplify, run focused checks and push the review."
+  next_action: "Take the next domain-wheels item: say the stored energy reading in words, then read the contexts through the language descriptions, offer them at a nearest tie, and take the naive control wheel pair by wheel pair."
   files:
     - WORK.yaml
     - STATUS.md
@@ -559,12 +571,9 @@ active_task:
     - studies/CONTEXT_COUPLINGS_STUDY.md
     - studies/CONTEXT_COUPLINGS_STUDY.yaml
     - studies/CONTEXT_FRAMES_STUDY.md
-    - studies/CONTEXT_FRAMES_STUDY.yaml
     - src/glm_universal/engineering/context_frames.py
     - src/glm_universal/engineering/context_couplings.py
-    - src/glm_universal/tests/test_context_couplings.py
     - src/glm_universal/tests/test_context_frames.py
-    - src/glm_universal/tests/README.md
   checks:
     - "PYTHONPATH=src .venv/bin/python -m pytest src/glm_universal/tests/test_context_couplings.py src/glm_universal/tests/test_context_frames.py src/glm_universal/tests/test_domains.py -q"
     - "PYTHONPATH=src .venv/bin/python -m glm_universal.corpus.study_manifest --check"
@@ -746,7 +755,7 @@ items:
     stage: ready
     studies: [CONTEXT_FRAMES_STUDY, CONTEXT_COUPLINGS_STUDY, DOMAIN_WHEELS_STUDY]
     read: "CONTEXT_FRAMES_STUDY.md §7.5; CONTEXT_COUPLINGS_STUDY.md §1; DOMAIN_WHEELS_STUDY.md §7.5"
-    next: "Phase 338 declared the two other couplings in `CONTEXT_COUPLINGS_STUDY.md`: `wave-drive` (a wave drives the oscillator, joining `angle` across W9/W13) and `generator-lc` (a generator drives the lc circuit, joining `angular_frequency` across W13/W14), with 5 of 5 marks K1-K5 met and 5 tests. Open: read the declared contexts through the language descriptions, offer them at a `nearest` tie (`which energy is meant?`), say the stored energy's reading in words, and take the naive control wheel pair by wheel pair; the union census's code still reads its declaration more narrowly than its words."
+    next: "Phase 338 declared the two other couplings in `CONTEXT_COUPLINGS_STUDY.md`: `wave-drive` (a wave drives the oscillator, joining `angle` across W9/W13) and `generator-lc` (a generator drives the lc circuit, joining `angular_frequency` across W13/W14), with 5 of 5 marks K1-K5 met and 5 tests; Phase 339 review fixed the file dates and the module note, pointed the stale `CONTEXT_FRAMES_STUDY` notes to this study, and shared one summary helper, with 38 focused tests passing. Open: say the stored energy's reading in words, read the declared contexts through the language descriptions, offer them at a `nearest` tie (`which energy is meant?`), and take the naive control wheel pair by wheel pair; the union census's code still reads its declaration more narrowly than its words."
 
   - id: source-tiers
     marker: "6"

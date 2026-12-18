@@ -6,7 +6,7 @@
 
 **Verdict.** Yes. The frame now declares eight contexts: the six of Phase 170 unchanged, plus `wave-drive` (a wave drives the oscillator), which joins `angle` across W9/W13 for the question, and `generator-lc` (a generator drives the lc circuit), which joins `angular_frequency` across W13/W14 for the question. With the wave coupling, angular frequency from angular velocity answers `angular_frequency = angular_velocity` and its reverse answers `angular_velocity = angular_frequency`; with the generator coupling, spring constant from mass, inductance and capacitance answers `spring_constant = mass / inductance / capacitance`, while the LC angular frequency is unchanged. Without the contexts the same questions are refused. The union's junction table is unchanged, and every old probe keeps its result.
 
-**Deciding figure.** 5 of 5 marks K1-K5 met: 8 contexts (6 old, 2 new), 3 wave-drive answers and 3 without-context refusals, 1 generator-lc cross-wheel answer and 1 unchanged LC answer, 0 moved old probes, 0 float sites; 5 tests pass.
+**Deciding figure.** 5 of 5 marks K1-K5 met: 8 contexts (6 old, 2 new), 3 wave-drive answers and 3 without-context refusals, 1 generator-lc cross-wheel answer and 1 unchanged LC answer, 0 moved old probes, 0 float sites; 5 tests pass in `test_context_couplings.py`.
 
 **Recomputed by.** `glm_universal.engineering.context_couplings.couplings_report`
 
@@ -46,5 +46,7 @@ All five marks hold: K1-K5 met.
 * This study: `studies/CONTEXT_COUPLINGS_STUDY.md` and `studies/CONTEXT_COUPLINGS_STUDY.yaml`.
 
 Focused checks: `pytest src/glm_universal/tests/test_context_couplings.py src/glm_universal/tests/test_context_frames.py src/glm_universal/tests/test_domains.py -q`, `study_manifest --check`, `brief --check`, `tools dates`, `git diff --check`.
+
+*Last altered 18 December 2026 (Phase 339 review: dates and the module note fixed, the two answer helpers become one summary helper; 5 of 5 marks K1-K5 still met).*
 
 *Last altered 18 December 2026 (Phase 338).*
