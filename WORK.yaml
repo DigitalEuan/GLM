@@ -687,6 +687,18 @@
 # confirmed reading's 55.65% at 9.90% -- the stored measurements are untouched, and the census and
 # full retake stay locked).
 
+# Also 18 December 2026 (Phase 362: the typed planner's factorise certificate
+# plans are said as GLM-BAT chains on the `machine-reading` line in
+# `CARRIED_READ_STUDY.md` §7.7, with marks T1-T4, C1, C2 and P1 declared
+# before the run; 8 factorise questions at or below 10^8 are admitted with no
+# carried step, the input read from the question and one `certificate` step
+# whose offered prime factors the machine checks by trial division, strict
+# order and product and writes the answer text from (caret included), largest
+# program 60,017 steps, a lie at the last step refused at its step, three
+# witness lies halted at exit 2, all eight answers unchanged with the gate on
+# and off, column-3 scripts verify, and factorise above 10^8 and substrate
+# facts stay unsaid; no stored reading was retaken).
+
 # Also 18 December 2026 (Phase 361: the typed planner's linear and Bezout
 # certificate plans are said as GLM-BAT chains on the `machine-reading` line
 # in `CARRIED_READ_STUDY.md` §7.6, with marks T1-T5, C1, C2 and P1 declared
@@ -729,15 +741,15 @@
 # reading was retaken).
 
 schema: glm-work/v1
-last_altered: 18 December 2026  # Phase 361: typed planner linear and Bezout certificate plans said as GLM-BAT
+last_altered: 18 December 2026  # Phase 362: typed planner factorise certificate plans said as GLM-BAT
 
 # The active task card: tools brief prints this first.  The row names one
 # entry below; the focus, next action, files and checks stay structured.
 active_task:
   row: machine-reading
-  phase: 361
-  focus: "Say the typed planner's linear and Bezout certificate plans as GLM-BAT chains on the `machine-reading` line: declare the chain shape and marks T1-T5, C1, C2 and P1 before the run in `CARRIED_READ_STUDY.md` §7.6, read the inputs from the question, have the machine check the offered witness and write the answer text, admit all 9 declared questions with no carried step, refuse a lie at the last step and witness or input lies, leave the gate on and off answers unchanged, and record the figures."
-  next_action: "`source-tiers` stays at blocked-owner (STATUS.md §2.1 item 6): ship the confirmed reading with a label on every supplied-tier answer and retake the stored measurements when the owner releases them; the census and full retake stay locked. `machine-reading` stays ready: the typed planner's remaining plan kinds (factorise, substrate facts) are not yet said as GLM-BAT, the origin Leech shell stays carried, and the stored step-count readings wait on the owner's release."
+  phase: 362
+  focus: "Say the typed planner's factorise certificate plans as GLM-BAT chains on the `machine-reading` line: declare the chain shape and marks T1-T4, C1, C2 and P1 before the run in `CARRIED_READ_STUDY.md` §7.7, read the input from the question, have the machine check the offered prime factors by trial division, strict order and product and write the answer text from them (caret included), admit all 8 declared questions with no carried step, refuse a lie at the last step and witness lies, keep factorise above 10^8 and substrate facts unsaid, leave the gate on and off answers unchanged, and record the figures."
+  next_action: "`source-tiers` stays at blocked-owner (STATUS.md §2.1 item 6): ship the confirmed reading with a label on every supplied-tier answer and retake the stored measurements when the owner releases them; the census and full retake stay locked. `machine-reading` stays ready: the typed planner's remaining plan kind (substrate facts) is not yet said as GLM-BAT, factorise plans above 10^8 stay unsaid, the origin Leech shell stays carried, and the stored step-count readings wait on the owner's release."
   files:
     - WORK.yaml
     - STATUS.md
@@ -746,11 +758,13 @@ active_task:
     - studies/FOLD_MACHINE_STUDY.md
     - src/glm_universal/reasoning/typed_ladder.py
     - src/glm_universal/reasoning/carried_read.py
+    - src/glm_universal/reasoning/planner_ladder.py
+    - src/glm_universal/tests/test_typed_factorisations.py
     - src/glm_universal/tests/test_typed_certificates.py
     - src/glm_universal/tests/test_typed_machine.py
     - src/glm_universal/tests/README.md
   checks:
-    - "PYTHONPATH=src .venv/bin/python -m pytest src/glm_universal/tests/test_typed_certificates.py -q"
+    - "PYTHONPATH=src .venv/bin/python -m pytest src/glm_universal/tests/test_typed_factorisations.py -q"
     - "PYTHONPATH=src .venv/bin/python -m glm_universal.tools brief --check"
     - "PYTHONPATH=src .venv/bin/python -m glm_universal.tools dates"
     - "git diff --check"
@@ -902,8 +916,8 @@ items:
     section: "2.1"
     stage: ready
     studies: [MACHINE_READING_STUDY, TOOL_MACHINE_STUDY, FOLD_MACHINE_STUDY, CARRIED_READ_STUDY, LEECH_SHELLS_STUDY, LEECH_KISSING_STUDY, LEECH_SHELL_COUNT_STUDY, PI_MACHINE_STUDY, CONVERSATION_LICENSING_STUDY, NL_COMPOSITION_STUDY, PROSE_DEFINITIONS_STUDY, LANGUAGE_SOURCES_STUDY, PROSE_SHAPES_STUDY, PROSE_CODEBLOCKS_STUDY, PROSE_PARAGRAPHS_STUDY, YAML_GRAMMAR_STUDY, SCHOOL_PHRASES_STUDY, INDEFINITE_INTEGRAL_STUDY, YAML_NODES_STUDY, YAML_TAGS_STUDY]
-    read: "MACHINE_READING_STUDY.md §3-§4; TOOL_MACHINE_STUDY.md §7.4; FOLD_MACHINE_STUDY.md §7.4, §7.7; CARRIED_READ_STUDY.md §7.4, §7.6; LEECH_SHELLS_STUDY.md §7.3; LEECH_SHELL_COUNT_STUDY.md §7.3; YAML_NODES_STUDY.md §1-§4; YAML_TAGS_STUDY.md §1-§4"
-    next: "Phase 361 said the typed planner's linear and Bezout certificate plans as GLM-BAT (18 December 2026, CARRIED_READ_STUDY.md §7.6): 5 linear questions (family, none, everything) and 4 Bezout identities are admitted with no carried step, the inputs read from the question and one `certificate` step whose offered witness the machine checks independently and writes the answer text from, the largest program at 69 machine steps, a lie at the last step refused at its step, witness and input lies halted at exit 2, and the gate on and off leaves all nine answers unchanged. Factorise and substrate facts are not yet said as GLM-BAT; the origin shell (norm 0) stays carried; the stored step-count readings are not retaken."
+    read: "MACHINE_READING_STUDY.md §3-§4; TOOL_MACHINE_STUDY.md §7.4; FOLD_MACHINE_STUDY.md §7.4, §7.7; CARRIED_READ_STUDY.md §7.4, §7.6, §7.7; LEECH_SHELLS_STUDY.md §7.3; LEECH_SHELL_COUNT_STUDY.md §7.3; YAML_NODES_STUDY.md §1-§4; YAML_TAGS_STUDY.md §1-§4"
+    next: "Phase 362 said the typed planner's factorise certificate plans as GLM-BAT (18 December 2026, CARRIED_READ_STUDY.md §7.7): 8 factorise questions at or below 10^8 are admitted with no carried step, the input read from the question and one `certificate` step whose offered prime factors the machine checks by trial division, strict order and product and writes the answer text from (caret included), the largest program at 60,017 machine steps, a lie at the last step refused at its step, three witness lies halted at exit 2, the gate on and off leaves all eight answers unchanged, and factorise above 10^8 and substrate facts stay unsaid. Substrate facts are not yet said as GLM-BAT; the origin shell (norm 0) stays carried; the stored step-count readings are not retaken."
 
   - id: corpus-fine
     marker: "3"

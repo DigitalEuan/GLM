@@ -22,8 +22,9 @@ Phase 151 carried every value that came from outside the machine.  Here:
 * ``gcd``, ``lcm``, ``parity``, ``prime`` (up to :data:`PRIME_LIMIT`, by
   trial division in a loop), ``larger``, ``comparative``, a ``certificate``
   step (Phase 361: the offered linear or Bezout witness is checked and the
-  answer text written from the checked numbers) and the exact folds ``even``,
-  ``odd``, ``max``, ``min`` are computed (:func:`compute`).
+  answer text written from the checked numbers; Phase 362: the offered
+  factorisation is checked by trial division and product) and the exact folds
+  ``even``, ``odd``, ``max``, ``min`` are computed (:func:`compute`).
 
 The found line goes to the output stream, which becomes the run's read log,
 never to a file: column 3's reader does not read a line with two
@@ -196,6 +197,36 @@ def _certificate(b, s, steps, pairs: Mapping[int, str]) -> str:
         if j not in pairs:
             raise Unsaid("an input the machine does not hold as a number")
         return pairs[j]
+
+    if kind == "factorise":
+        pn = pair(ins[0])
+        _int(b, pn)
+        b.lines.append(f"IF %{pn}N% LSS 1 EXIT /B 2")
+        factors = tuple((int(str(p)), int(str(e)))
+                        for p, e in d.get("factors") or ())
+        b.lines.append("SET /A XPROD=1")
+        prev = None
+        for p, e in factors:
+            if prev is not None:
+                b.lines.append(f"IF {p} LEQ {prev} EXIT /B 2")
+            b.lines += [f"IF {e} LSS 1 EXIT /B 2", f"IF {p} LSS 2 EXIT /B 2"]
+            loop, done = b.label("FACM"), b.label("FACMD")
+            b.lines += ["SET /A XJ=0", f":{loop}",
+                        f"IF %XJ% GEQ {e} GOTO {done}",
+                        f"SET /A XPROD=XPROD*({p})",
+                        "SET /A XJ=XJ+1", f"GOTO {loop}", f":{done}"]
+            top, prime = b.label("FACP"), b.label("FACPD")
+            b.lines += ["SET /A XD=2", f":{top}", "SET /A XQ=XD*XD",
+                        f"IF %XQ% GTR {p} GOTO {prime}",
+                        f"SET /A XR={p}-({p}/XD)*XD",
+                        "IF %XR% EQU 0 EXIT /B 2",
+                        "SET /A XD=XD+1",
+                        f"GOTO {top}", f":{prime}"]
+            prev = p
+        b.lines.append(f"IF %XPROD% NEQ %{pn}N% EXIT /B 2")
+        text = ",".join(f"{p}^{e}" for p, e in factors) or "1"
+        b.lines.append(f"SET S{k}={text}")
+        return "verdict"
 
     if kind == "bezout":
         pa, pb = pair(ins[0]), pair(ins[1])

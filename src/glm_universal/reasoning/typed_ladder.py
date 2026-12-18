@@ -7,6 +7,10 @@ session's field answers through the batch machine (Phase 153).
 the October 2026 reorganisation; rebuilt from studies/CARRIED_READ_STUDY.md
 (§0, marks T1, T2, S1, S2) and MASTER_PLAN.md (Phase 153).*
 
+*Last altered 18 December 2026 (Phase 362: factorise certificate plans as
+chains -- the input read from the question and a certificate step whose
+offered factors the machine checks; studies/CARRIED_READ_STUDY.md §7.7).*
+
 *Last altered 18 December 2026 (Phase 361: linear and Bezout certificate
 plans as chains -- the inputs read from the question and a certificate step
 whose offered witness the machine checks; studies/CARRIED_READ_STUDY.md §7.6).*
@@ -27,8 +31,10 @@ with the top fold; studies/FOLD_MACHINE_STUDY.md §7.7).*
   fold of the column by counting.  An answered ``linear`` or ``bezout``
   certificate plan is said too: its inputs are read from the question and
   one ``certificate`` step offers the witness, which the machine checks
-  independently before it writes the answer text.  A plan the machine
-  disagrees with is to be refused as ``MACHINE_DRIFT``.
+  independently before it writes the answer text.  An answered ``factorise``
+  certificate plan is said the same way when its input is at most 10^8:
+  the machine checks the offered prime factors by trial division and product.
+  A plan the machine disagrees with is to be refused as ``MACHINE_DRIFT``.
 * **A field answer as one read.**  A ``field`` answer whose value is a
   scalar of a register table is one register read (:func:`field_check`);
   the machine must find it in its own copy of the register.
@@ -59,7 +65,7 @@ ON: bool = True
 
 #: The plan kinds said as chains.
 KINDS: Tuple[str, ...] = ("arith", "convert", "gcd", "lcm", "prime",
-                         "linear", "bezout")
+                         "linear", "bezout", "factorise")
 
 #: The query intents said as chains (Phase 360).
 INTENTS: Tuple[str, ...] = ("ordering", "extremum")
@@ -193,7 +199,7 @@ def _certificate_chain(planned, o, args) -> Optional[object]:
     """The inputs read from the question, then a certificate step whose
     offered witness the machine checks and writes the answer text from."""
     from . import certificates as cert
-    from .carried_read import question_numbers
+    from .carried_read import PRIME_LIMIT, question_numbers
     from .stepwise_script import Chain, Step
     vals = []
     for v in args:
@@ -212,7 +218,20 @@ def _certificate_chain(planned, o, args) -> Optional[object]:
                           "asked"))
         return len(steps)
 
-    if o.plan.compute == "bezout":
+    if o.plan.compute == "factorise":
+        if len(vals) != 1:
+            return None
+        n = vals[0]
+        if n < 1 or n > PRIME_LIMIT:
+            return None
+        got = cert.factorise(n)
+        claim = ",".join(f"{p}^{e}" for p, e in got.factors) or "1"
+        if claim != str(o.value):
+            return None
+        i = lit(n)
+        detail = {"kind": "factorise", "factors": got.factors}
+        inputs = (i,)
+    elif o.plan.compute == "bezout":
         if len(vals) != 2:
             return None
         a, b = vals
@@ -262,7 +281,7 @@ def plan_chain(planned, session=None) -> Optional[object]:
     kind = o.plan.compute
     if kind not in KINDS:
         return None
-    if kind in ("linear", "bezout"):
+    if kind in ("linear", "bezout", "factorise"):
         return _certificate_chain(planned, o, tuple(o.plan.args))
     args = tuple(o.plan.args)
     steps = []

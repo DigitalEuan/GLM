@@ -12,6 +12,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 18 December 2026 (Phase 362: the typed planner's factorise certificate plans are said as GLM-BAT in §7.7; the substrate facts remain unsaid).*
+
 *Last altered 18 December 2026 (Phase 361: the typed planner's linear and Bezout certificate plans are said as GLM-BAT in §7.6; factorise and substrate facts remain unsaid).*
 
 *Last altered 18 December 2026 (Phase 360: the typed planner's ordering and extremum plans are now said as GLM-BAT in `FOLD_MACHINE_STUDY.md` §7.7; linear, Bezout, factorise and substrate facts remain unsaid).*
@@ -237,10 +239,10 @@ questions they withhold nothing, because nothing disagrees.
 * The number-word junctions are a short declared list; a junction table
   shared by the planner and the machine (so a word the planner reads is
   always a word the machine reads) would close the gap by construction.
-* The plan search and the typed planner's other plan kinds (factorise,
-  substrate facts) are not yet said as GLM-BAT. Ordering and extremum were
-  taken by Phase 360 (`FOLD_MACHINE_STUDY.md` §7.7); linear and Bezout by
-  Phase 361 (§7.6).
+* The plan search and the typed planner's other plan kind (substrate facts)
+  are not yet said as GLM-BAT. Ordering and extremum were taken by Phase 360
+  (`FOLD_MACHINE_STUDY.md` §7.7); linear and Bezout by Phase 361 (§7.6);
+  factorise by Phase 362 (§7.7).
 
 ### 7.5 Re-measured on 31 October 2026
 
@@ -359,3 +361,74 @@ tuple was removed (``linear`` and ``bezout`` are already in ``KINDS``).
 Added controls: zero-coefficient families, the unwritten-literal boundary
 and a scaled direction in the witness (refused at exit 2). The 10 tests
 pass; the nine declared questions and marks are unchanged.
+
+### 7.7 The typed planner's factorise certificate plans, said as GLM-BAT (Phase 362)
+
+**What is said now.** An answered ``factorise`` plan of the typed planner's
+``certificate`` frame is read as a chain and run by the batch machine in its
+reading mode (``reasoning/typed_ladder.py``). This leaves the ``substrate``
+facts unsaid.
+
+**The chain shape, worked out from the definition.**
+
+* The input is one ``literal`` step read from the question.
+* One final ``certificate`` step has the planner's answer text
+  (``p^e`` pairs joined by commas, or ``1`` for 1) as its claim and the
+  offered prime factors ``(p, e)`` in its detail. The machine does not search
+  for factors: it checks the offered factors independently and writes the
+  answer text from them.
+  * It requires ``n >= 1``; an empty factor list is accepted only when the
+    product is 1.
+  * The factors must be strictly ascending primes ``p >= 2`` with ``e >= 1``;
+    the machine checks each ``p`` is prime by a trial-division loop and
+    multiplies ``p`` by itself ``e`` times.
+  * The product must equal the input ``n``; otherwise the run stops with
+    exit code 2.
+  * It writes ``p^e`` pairs joined by commas, or ``1`` when the list is
+    empty. The caret is carried by GLM-BAT (tested directly: ``SET``, the
+    gate and ``ECHO`` accept it); only the label check keeps its own strict
+    alphabet.
+* A plan with ``n > 10^8`` (the same trial-division bound as ``prime``) is
+  not said: the machine's trial-division loop would exceed the stage budget.
+* ``typed_ladder.KINDS`` gains ``factorise``; the ``certificate`` step is
+  computed in ``reasoning/carried_read.py``.
+
+**The declared eight questions.** ``factorise 1`` (empty product), ``factorise
+4``, ``factorise 12``, ``factorise 91``, ``factorise 97``, ``factorise 360``,
+``factorise 1000003`` and ``factorise 99999989``. All are at or below 10^8.
+
+**The marks, declared before the run** (D13).
+
+| mark | what it asks | pass mark | read |
+|---|---|---|---|
+| **T1** | every one of the eight factorise questions is said and computed | 8 of 8 admitted, literal read, last step computed, no carried | **met**: 8 of 8 admitted, 1 literal read each, last step (2) computed, no carried |
+| **T2** | a lie at the last step of each said plan is refused at its step | 8 of 8 not admitted, first drift at the last step, nothing promoted | **met**: 8 of 8 not admitted, first drift at step 2, nothing promoted |
+| **T3** | no answer moves | the eight questions, asked with the gate on and off, have the same verdict, answer text and expected values | **met**: all 8 questions identical with the gate on and off (0 moved) |
+| **T4** | the machine's value is the plan's own answer value | 8 of 8 admitted and last step value equals the plan value | **met**: 8 of 8 admitted, last step value equals the plan value |
+| **C1** | a lie in the offered factors stops the run (control) | a wrong exponent and a composite factor with the right product: both exit 2, not admitted | **met**: all four controls (wrong exponent, composite factor, unsorted factors, zero exponent) halted at exit 2, not admitted |
+| **C2** | the kinds not said stay unsaid (control) | ``factorise 998244353`` (answered, above 10^8) and a substrate question return ``None`` from ``plan_chain`` and ``plan_check`` | **met**: both answered questions return ``None`` from both calls |
+| **P1** | every said program fits the stage budget | every program at most 200,000 machine steps | **met**: largest program 60,017 machine steps; all eight sum to 66,349 |
+
+*Last altered 18 December 2026 (Phase 362).*
+
+**What the run showed.** All eight declared factorise questions are said and
+admitted with no carried step: 1 (empty product), 4, 12, 91, 97, 360 (two and
+three prime factors, repeated exponents), 1000003 and 99999989 (large primes
+checked by trial division). The machine reads the one input literal from the
+question, checks each offered factor is prime by trial division, checks the
+exponents and strict ascending order, multiplies the factors out, compares the
+product with the input, and writes the answer text (caret included) from the
+checked factors. Each program is 16 to 60,017 machine steps; the largest is
+60,017 and all eight sum to 66,349. A lie at the last step is refused at step
+2 in all eight; wrong exponent, composite factor with the right product,
+unsorted factors and a zero exponent all stop at exit 2. The gate on and off leaves all eight
+answers unchanged. ``factorise 998244353`` (answered, above 10^8) and the
+substrate question return no chain. ``tests/test_typed_factorisations.py``
+holds 5 tests; all 5 pass. The column-3 run and pipeline scripts of
+``factorise 91`` both verify.
+
+**Review (18 December 2026).** Fresh-eyes review found no gap in the machine
+checks: the product, strict order, exponent and trial-division checks cover
+the witness. It simplified the factor-list parse to one expression and added a
+zero-exponent witness control to C1. The 5 tests pass, and the 10 Phase 361
+tests pass beside them.

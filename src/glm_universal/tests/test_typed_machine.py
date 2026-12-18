@@ -14,8 +14,7 @@ These tests pin the marks of ``studies/FOLD_MACHINE_STUDY.md`` §7.7:
 * no answer moves: every question of the six sets gives the same verdict,
   answer text and expected values with the gate on and off;
 * a lie at a lookup step stops the run with exit code 2;
-* the plan kinds not yet said (linear, Bezout, factorise, substrate) still
-  return no chain;
+* the plan kind not yet said (substrate facts) still returns no chain;
 * a mapping coordinate is written as a dotted register line and read by
   ``FIND``.
 """
@@ -146,10 +145,10 @@ def test_a_lie_at_a_lookup_step_stops_the_run(checked):
 
 
 def test_the_plan_kinds_not_yet_said_return_no_chain(session):
-    # C2: linear and Bezout are said by Phase 361; these two stay unsaid.
+    # C2: linear and Bezout are said by Phase 361, factorise by Phase 362;
+    # the substrate facts stay unsaid.
     for text, kind in (
-            ("factorise 91", "factorise"),
-            ("how many golay codewords are there", "substrate")):
+            ("how many golay codewords are there", "substrate"),):
         p = SP.plan_question(session, text)
         assert p.verdict == "answered", text
         assert p.chosen.plan.compute == kind, text

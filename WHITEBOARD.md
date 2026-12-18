@@ -1,6 +1,51 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — the typed planner's factorise certificate plans as GLM-BAT (18 December 2026, Phase 362)
+
+**The line.** After pushing Phase 361 (`2ac7e8d0`), take the next named gap of
+`machine-reading` (`CARRIED_READ_STUDY.md` §7.4, `STATUS.md` §2.1 item 2): the
+typed planner's `factorise` certificate plans. Substrate facts stay unsaid.
+
+**Declared before code.** `studies/CARRIED_READ_STUDY.md` §7.7 declares the
+chain shape (the literal read from the question, then a `certificate` step
+whose offered prime factors the machine checks independently and writes the
+answer text from) and the marks T1–T4, controls C1, C2 and P1 over eight
+declared questions. Factors with `n > 10^8` stay unsaid.
+
+**What was built.** `reasoning/typed_ladder.py` says an answered `factorise`
+plan as a chain when `n <= 10^8`: the literal from the question and one
+`certificate` step whose detail offers the factors as `(p, e)` pairs.
+`reasoning/carried_read.py` checks `n >= 1`, strict ascending order, `e >= 1`,
+`p >= 2`, primality of each `p` by a trial-division loop, and the product
+against `n`, then writes `p^e` pairs joined by commas (or `1`).
+`reasoning/planner_ladder.py` now lets a step value carry the caret: the batch
+machine writes, gates and echoes it literally. `tests/test_typed_factorisations.py`
+adds 5 tests; `CARRIED_READ_STUDY.md` §7.7, `STATUS.md` item 2, `WORK.yaml`,
+the tests README and this board are updated.
+
+**Seen.** Marks T1–T4, C1, C2 and P1 met. All 8 declared questions admitted
+(1, 4, 12, 91, 97, 360, 1000003, 99999989): 1 literal read, step 2 computed,
+no carried step, last value the plan's value. Each program 16 to 60,017 machine
+steps; the largest 60,017 and all eight sum to 66,349. Last-step lies refused
+at step 2 in 8 of 8; wrong-exponent, composite-factor and unsorted-factor
+witnesses halted at exit 2; gate on and off unchanged for all 8 answers.
+`factorise 998244353` (above 10^8) and the substrate question return no chain.
+`test_typed_factorisations.py` 5 passed in 8.0 s; the updated C2 controls pass;
+the column-3 run and pipeline scripts of `factorise 91` verify. Fresh-eyes
+review before the push found no gap in the machine checks; it simplified the
+factor-list parse and added a zero-exponent witness control.
+
+**Not run.** No held check ran; no stored measurement was written or retaken;
+no Lean file was written and no Lean verification is claimed; substrate facts
+stay unsaid; factorise plans above 10^8 stay unsaid; the origin Leech shell
+stays carried; the stored step-count readings wait on the owner's release.
+
+**Next.** The `machine-reading` row stays ready: the typed planner's remaining
+plan kind (substrate facts) is not yet said as GLM-BAT, the origin Leech shell
+stays carried, and the `llvq` citation waits; the stored step-count readings
+wait on the owner's release.
+
 ## No round in flight — the typed planner's linear and Bezout certificate plans as GLM-BAT (18 December 2026, Phase 361)
 
 **The line.** After pushing Phase 360 (`54a57518`), take the next named gap of

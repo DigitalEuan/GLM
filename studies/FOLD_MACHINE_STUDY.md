@@ -294,7 +294,8 @@ counts 55 of 55 said, admitted and lies refused, with `by_kind` holding
 ordering 12 and extremum 2. The row-name check uses the carried read's own
 `_sayable` rule. Phase 361 says linear and Bezout plans too
 (`CARRIED_READ_STUDY.md` §7.6); the C2 test now names the remaining unsaid
-kinds only: factorise and substrate.
+kind only: substrate facts (Phase 362 says factorise,
+`CARRIED_READ_STUDY.md` §7.7).
 
 ## In one paragraph
 

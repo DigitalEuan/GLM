@@ -80,8 +80,9 @@ LEAN_THEOREMS: Tuple[str, ...] = (
     "machine_eq_honest", "drift_eq_lies", "no_drift_iff", "writeAll_append",
     "rollback_journal", "promoted_iff_no_drift")
 
-#: Characters a GLM-BAT line cannot carry inside a value.
-_UNSAYABLE = set('<>|&%"^')
+#: Characters a GLM-BAT line cannot carry inside a value.  The caret is
+#: carried literally by the batch machine (Phase 362).
+_UNSAYABLE = set('<>|&%"')
 
 
 class Carry(Exception):
