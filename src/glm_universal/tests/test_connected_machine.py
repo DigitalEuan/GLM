@@ -269,7 +269,9 @@ class TestTheToolbox(unittest.TestCase):
                                    # the formula-wheel layer adapter (Phase 332)
                                    # and the v4 self-contained parts (D-009).
                                    "erdos_lane_a", "formula_wheel_adapter",
-                                   "now_v4_parts"})
+                                   "now_v4_parts",
+                                   # 18 December 2026 (Phase 336): the P7 split.
+                                   "sparse_chemistry_p7"})
 
     def test_every_tool_names_a_lean_file_and_a_study_that_exist(self):
         # 31 October 2026: a file lost in the October 2026 reorganisation

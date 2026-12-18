@@ -83,7 +83,7 @@ created: 31 October 2026
 last_altered: 18 December 2026
 items:
 - id: GLM_IMPROVEMENT_ROADMAP
-  path: ToDo/GLM_IMPROVEMENT_ROADMAP.md
+  path: done/GLM_IMPROVEMENT_ROADMAP.md
   kind: plan
   offers: 'A prioritised roadmap: P0 reproducible release and evaluation hygiene; P1 a typed semantic
     IR and planner; P2 held-out and adversarial evaluation; P3 typed compositional derivation; P4
@@ -110,7 +110,7 @@ items:
       set does not); P3 is the next build; P4 is part done; P5 is built (`EXTERNAL_TRUTH_STUDY`);
       P6 a sandbox as the item asks; P7 partly'
     date: 10 December 2026
-  stage: measured
+  stage: absorbed
   studies:
   - SEMANTIC_PLAN_STUDY
   - GENERALIZATION_LAYER_STUDY
@@ -312,6 +312,36 @@ items:
     detail: 'passed (exit 0): every collected test passed (pytest); 19 passed'
     date: 12 December 2026
     fingerprint: sha256:6a27da29658f9d78c162d1a572f102268cc579f0d032388ae121ce2740b03887
+  - test: tests/test_derivation_tasks.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 12 passed'
+    date: 18 December 2026
+    fingerprint: sha256:144b20ac083bcc53a33b2647736721e4604c0577ae62bb5bebac0d0dbfa94f1c
+  - test: tests/test_derivation_planner.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 95 passed'
+    date: 18 December 2026
+    fingerprint: sha256:144b20ac083bcc53a33b2647736721e4604c0577ae62bb5bebac0d0dbfa94f1c
+  - test: tests/test_dialogue_state.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 23 passed'
+    date: 18 December 2026
+    fingerprint: sha256:144b20ac083bcc53a33b2647736721e4604c0577ae62bb5bebac0d0dbfa94f1c
+  - test: tests/test_adversarial_guard.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 24 passed'
+    date: 18 December 2026
+    fingerprint: sha256:144b20ac083bcc53a33b2647736721e4604c0577ae62bb5bebac0d0dbfa94f1c
+  - test: tests/test_answer_dashboard.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 25 passed'
+    date: 18 December 2026
+    fingerprint: sha256:144b20ac083bcc53a33b2647736721e4604c0577ae62bb5bebac0d0dbfa94f1c
+  - test: tests/test_external_truth.py
+    result: pass
+    detail: 'passed (exit 0): every collected test passed (pytest); 19 passed'
+    date: 18 December 2026
+    fingerprint: sha256:144b20ac083bcc53a33b2647736721e4604c0577ae62bb5bebac0d0dbfa94f1c
   lean_check: '12 December 2026: OK'
   lean_build: 'undated (): lake build passed with the axiom audit; 0 named file(s) and 0 file(s) in
     their import closure match scripts/logs/lean_build_evidence.json (log not named)'
@@ -324,12 +354,15 @@ items:
   measured: 'PROGRAM_REGISTER_STUDY: 30 of 30 unique names and 30 of 30 shared names answered, 0 wrong;
     20 of 20 disagreeing entries refused; 6 of 6 marks'
   glm_use:
-    command: .venv/bin/python src/GLM.py -q "show the answer dashboard"
-    date: 11 December 2026
-    shows: 'the dashboard on the answering path: seven scored sets, 1 confident wrong answer and 1
-      right value in the wrong form each counted apart, safe coverage 112/117'
+    command: .venv/bin/python src/GLM.py -q "tool chemistry p7" | head -3
+    date: 18 December 2026
+    shows: the P7 split lists the exact 210 unresolved (element, property) pairs first and reports
+      the deferred low-priority status and live 308-cell reconciliation
     status: pass
-    output: 7 of 7 marks hold [read as `tool dashboard`]
+    output: 'ANSWER  sparse chemistry P7 split: status deferred (low priority); waits on sources for
+      the 210 unresolved cells (owner provenance); blocks roadmap absorption False. Live reconciliation:
+      1257 measured + 87 estimated = 1344 filled of 1652; 308 empty = the 210 above + 98 nested-gate
+      demotions (75 covalent radius, 23 electron affinity); none silently filled. Marks 6/6 met.'
   acceptance:
     study: PROGRAM_REGISTER_STUDY
     criterion: on a held-out set of definitions, require zero confident wrong file claims, an independently
@@ -346,6 +379,18 @@ items:
     - R6
     decision: accept
     date: 12 December 2026
+  absorbed_into:
+  - runtime/semantic_plan
+  - reasoning/adversarial_guard
+  - reasoning/adversarial_tasks
+  - reasoning/answer_dashboard
+  - reasoning/derivation_planner
+  - reasoning/dialogue_state
+  - reasoning/dialogue_tasks
+  - reasoning/external_truth
+  - reasoning/program_register
+  - reasoning/sparse_chemistry_p7
+  - runtime/toolbox
   parts:
   - part: P0 reproducible release and evaluation hygiene
     status: closed
@@ -416,13 +461,18 @@ items:
       0 wrong, 20 of 20 disagreeing entries refused, 6 of 6 marks, on the answering path as `tool
       source`.
   - part: P7 sparse chemistry completion
-    status: open
+    status: closed
     studies:
     - ELEMENT_COMPLETION_STUDY
-    note: 'Owner direction 17 December 2026: split P7 off as a deferred, low-priority data task; 1,257
-      of 1,652 cells filled; 210 stay explicitly unresolved, and the package must not fill them silently;
-      the exact 210 (element, property) pairs are listed first; it waits on sources for those cells
-      and does not block absorption of the roadmap document.'
+    - SPARSE_CHEMISTRY_P7_STUDY
+    note: 'Owner direction D-010 (17 December 2026): split P7 off as a deferred, low-priority data
+      task. The exact 210 unresolved (element, property) pairs are listed first in SPARSE_CHEMISTRY_P7_STUDY
+      and reasoning/sparse_chemistry_p7.py: 100 inputs_absent, 97 no_admitted_rule and 13 not_derivable.
+      The first-gate completion study fills 185 cells (1,257 measured + 185 = 1,442 of 1,652). The
+      live completion view after Phase 93 nested gate fills 87 (1,257 + 87 = 1,344) and leaves 308
+      empty = the same 210 + 98 nested-gate demotions (75 covalent_radius_pm, 23 electron_affinity_eV);
+      none is filled silently. P7 waits on sources for those cells and does not block absorption of
+      the roadmap document.'
   evidence:
   - 'taken 9 December 2026, the next package by the roadmap''s own order: P1 (typed semantic IR and
     planner) and P2 (held-out evaluation) are already absorbed in SEMANTIC_PLAN_STUDY, so the first
@@ -440,13 +490,7 @@ items:
     answers are exact rationals: 6 m/s, 8 g/cm^3, 2500 m, 1.6 m (the greatest of three heights), 18
     g/mol and 8/9. `check()` holds: 30 tasks, six per kind, unique ids, every control names its first
     unmet precondition and expects a refusal, no solvable task names one. 12 tests pass.'
-  last_action: '12 December 2026: advanced to measured'
-  next_step: 'Owner direction 17 December 2026: preserve the 210 unresolved cells as explicitly unresolved
-    and split P7 off as a deferred, low-priority data task; P7 waits on provenance for those cells,
-    which is the owner''s, and must not block absorption of the roadmap document. The exact 210 (element,
-    property) pairs are supplied first. P6 records no Lean owed -- the Python source index states
-    no finite claim for the build to check; the Lean owed for P3, P4, P5, the adversarial set and
-    the dashboard needs the owner''s toolchain.'
+  last_action: '18 December 2026: advanced to absorbed'
 - id: HISTORY_RECORDED_NOW_V4_STUDY
   path: ToDo/HISTORY_RECORDED_NOW_V4_STUDY.md
   kind: full study

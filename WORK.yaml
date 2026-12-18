@@ -461,6 +461,20 @@
 # RGB_STUDY §22; the item's own data stage remains study_drafted; the census
 # and full retake stay locked).
 #
+# Also 18 December 2026 (Phase 336: owner direction D-010, the `GLM_IMPROVEMENT_ROADMAP`
+# P7 split: `reasoning/sparse_chemistry_p7.py` lists the exact 210 unresolved
+# (element, property) pairs first (100 inputs absent, 97 no admitted rule, 13
+# not derivable); the live completion view reconciles 1,257 measured + 87
+# estimated = 1,344 filled and 308 empty = the 210 + 98 nested-gate demotions
+# (75 covalent radius, 23 electron affinity), and no cell is filled silently.
+# `tool chemistry p7` (and `tool chemistry p7 pairs`) answers with English
+# routes; `SPARSE_CHEMISTRY_P7_STUDY` holds 6 of 6 marks P1-P6 with 6 tests.
+# P7 is split off as a deferred, low-priority data task in the roadmap record,
+# and the roadmap document is absorbed into `runtime/semantic_plan`,
+# `reasoning/sparse_chemistry_p7` and the other delivered modules, filed in
+# `source_material/done/GLM_IMPROVEMENT_ROADMAP.md`; no held check or Lean
+# verification is claimed).
+#
 # Also 18 December 2026 (Phase 335 review: the Phase 334 commit is reviewed:
 # `recover_count` refuses targets, states and tick counts outside their
 # declared bounds, the tests check parity with `exact_real.DeltaSigma`, the
@@ -522,29 +536,31 @@
 # locked).
 
 schema: glm-work/v1
-last_altered: 18 December 2026  # Phase 335 review: Phase 334 bounds and parity fixes
+last_altered: 18 December 2026  # Phase 336: GLM_IMPROVEMENT_ROADMAP P7 split and absorption (D-010)
 
 # The active task card: tools brief prints this first.  The row names one
 # entry below; the focus, next action, files and checks stay structured.
 active_task:
   row: supplied-items
-  phase: 335
-  focus: "Review the local Phase 334 commit with fresh eyes: validate clamp bounds in `recover_count`, add `exact_real.DeltaSigma` parity, refresh the `HISTORY_RECORDED_NOW_V4_STUDY` `glm_use` record, run the focused checks and push the review fixes."
-  next_action: "Take the `GLM_IMPROVEMENT_ROADMAP` P7 split next, keeping the 210 unresolved cells explicit and reconciling them with the current 308 unresolved after the Phase 93 nested gate; the remaining `HISTORY_RECORDED_NOW_V4_STUDY` phases stay open, Priority 2 and Priority 5 remain deferred and blocked, and the census and full retake stay locked."
+  phase: 336
+  focus: "Take the `GLM_IMPROVEMENT_ROADMAP` P7 split under D-010: list the exact 210 unresolved (element, property) pairs first, keep them unresolved, reconcile the live 308-cell empty view, split P7 off as a deferred low-priority data task, and absorb the roadmap document."
+  next_action: "No queued owner task remains in this round; the remaining `HISTORY_RECORDED_NOW_V4_STUDY` phases stay open, Priority 2 and Priority 5 remain deferred and blocked, and the census and full retake stay locked."
   files:
     - WORK.yaml
     - STATUS.md
     - WHITEBOARD.md
     - source_material/INTAKE.yaml
-    - studies/NOWMOMENT_V4_PARTS_STUDY.md
-    - studies/NOWMOMENT_V4_PARTS_STUDY.yaml
-    - src/glm_universal/reasoning/now_v4_parts.py
+    - source_material/done/GLM_IMPROVEMENT_ROADMAP.md
+    - studies/SPARSE_CHEMISTRY_P7_STUDY.md
+    - studies/SPARSE_CHEMISTRY_P7_STUDY.yaml
+    - src/glm_universal/reasoning/sparse_chemistry_p7.py
+    - src/glm_universal/reasoning/element_completion.py
     - src/glm_universal/runtime/toolbox.py
-    - src/glm_universal/tests/test_now_v4_parts.py
+    - src/glm_universal/tests/test_sparse_chemistry_p7.py
     - src/glm_universal/tests/test_connected_machine.py
   checks:
-    - "PYTHONPATH=src .venv/bin/python -m pytest src/glm_universal/tests/test_now_v4_parts.py src/glm_universal/tests/test_nowmoment_ladder.py src/glm_universal/tests/test_connected_machine.py -q"
-    - "PYTHONPATH=src .venv/bin/python src/GLM.py -q \"run the nowmoment v4 parts\""
+    - "PYTHONPATH=src .venv/bin/python -m pytest src/glm_universal/tests/test_sparse_chemistry_p7.py src/glm_universal/tests/test_element_completion.py src/glm_universal/tests/test_connected_machine.py -q"
+    - "PYTHONPATH=src .venv/bin/python src/GLM.py -q \"show the sparse chemistry p7 split\""
     - "PYTHONPATH=src .venv/bin/python -m glm_universal.corpus.study_manifest --check"
     - "PYTHONPATH=src .venv/bin/python -m glm_universal.tools brief --check"
     - "PYTHONPATH=src .venv/bin/python -m glm_universal.intake check"

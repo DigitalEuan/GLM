@@ -1,0 +1,96 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 18 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: '6 of 6 marks P1-P6 met: the exact 210 (element, property) pairs come first and split
+  100 inputs absent, 97 no admitted rule and 13 not derivable; all 210 are empty in the register and unresolved
+  now; the live view reconciles 1,257 measured + 87 estimated = 1,344 filled and 308 empty = 210 + 98;
+  P7 is deferred, low priority and non-blocking; `tool chemistry p7` answers; 6 tests pass.'
+directives: []
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - reasoning/element_completion.py
+  - reasoning/sparse_chemistry_p7.py
+  - runtime/toolbox.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: SPARSE_CHEMISTRY_P7_STUDY.md
+  test:
+  - test_connected_machine.py
+  - test_element_completion.py
+  - test_sparse_chemistry_p7.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: SPARSE_CHEMISTRY_P7_STUDY
+junctions: []
+last_altered: 18 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - P1
+  - P2
+  - P3
+  - P4
+  - P5
+  - P6
+  met:
+  - P1
+  - P2
+  - P3
+  - P4
+  - P5
+  - P6
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: Under owner direction D-010, which exact 210 (element, property) cells of the element register
+  stay unresolved, and how is P7 split off as a deferred, low-priority data task that does not block absorption
+  of `GLM_IMPROVEMENT_ROADMAP`?
+recomputed_by: '`glm_universal.reasoning.sparse_chemistry_p7.p7_report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-the-exact-210-unresolved-pairs-first
+  heading: 1. The exact 210 unresolved pairs, first
+- anchor: 2-what-d-010-takes
+  heading: 2. What D-010 takes
+- anchor: 3-reconciliation-with-the-live-completion-view
+  heading: 3. Reconciliation with the live completion view
+- anchor: 4-the-split-deferred-low-priority-non-blocking
+  heading: '4. The split: deferred, low priority, non-blocking'
+- anchor: 5-the-marks-declared-before-the-code
+  heading: 5. The marks, declared before the code
+- anchor: 6-files-and-checks
+  heading: 6. Files and checks
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: 'Sparse chemistry P7 split: the 210 unresolved cells kept explicit'
+verdict: 'The exact 210 pairs are listed first in §1; all 210 remain empty in the element register and
+  unresolved in the live completion view. P7 is recorded as a deferred, low-priority data task that waits
+  on sources for those cells and does not block absorption of the roadmap document. The live view after
+  the Phase 93 nested gate fills 1,344 of 1,652 cells (1,257 measured + 87 estimated) and leaves 308 empty:
+  the same 210 plus 98 nested-gate demotions (75 `covalent_radius_pm`, 23 `electron_affinity_eV`), all
+  explicit; none is filled silently.'
+wobble_deps: []

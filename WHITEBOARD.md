@@ -1,6 +1,18 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — `GLM_IMPROVEMENT_ROADMAP` P7 split and absorption (18 December 2026, Phase 336)
+
+**The line.** Take owner direction D-010: preserve the 210 unresolved cells as explicitly unresolved, give the exact 210 (element, property) pairs first, split P7 off as a deferred, low-priority data task, and absorb the roadmap document.
+
+**What was built.** `reasoning/sparse_chemistry_p7.py` puts the exact 210 pairs first: 100 `inputs_absent`, 97 `no_admitted_rule` and 13 `not_derivable`, all unique, all empty in the element register and all unresolved in the live completed view. The live view is reconciled as 1,257 measured + 87 estimated = 1,344 filled of 1,652 and 308 empty = the same 210 plus 98 nested-gate demotions (75 `covalent_radius_pm`, 23 `electron_affinity_eV`); none is filled silently. P7 is closed in the roadmap record as a deferred, low-priority data task that waits on sources and does not block absorption. `tool chemistry p7` and `tool chemistry p7 pairs` with English routes answer, `SPARSE_CHEMISTRY_P7_STUDY` holds 6 of 6 marks P1-P6 with 6 tests, and the roadmap record is absorbed and the supplied document filed in `source_material/done/GLM_IMPROVEMENT_ROADMAP.md`.
+
+**Seen.** `test_sparse_chemistry_p7.py` 6/6 and `test_element_completion.py` 24 passed with 8 subtests; `src/GLM.py -q "show the sparse chemistry p7 split"` and `tool chemistry p7 pairs` answer with the 210 pairs; `intake use` records a pass for `tool chemistry p7`; the roadmap advanced `measured -> absorbed` after its six named tests passed; `study_manifest --check` is current at 272/272; `brief --check` holds 16 rows, 4 waiting on the owner and 272 manifests; `intake check` holds 66 records with 0 errors and 16 notes; `tools dates` is sound; `git diff --check` is clean.
+
+**Not run.** No held check ran; no Lean verification is claimed; the supplied roadmap document is byte-identical apart from being filed in `done/` by the intake.
+
+**Next.** No queued owner task remains in this round; the remaining `HISTORY_RECORDED_NOW_V4_STUDY` phases stay open, Priority 2 and Priority 5 remain deferred and blocked, and the census and full retake stay locked.
+
 ## No round in flight — Phase 334 reviewed and pushed (18 December 2026, Phase 335)
 
 **The line.** Review the local Phase 334 commit with fresh eyes: fix gaps, simplify unnecessary parts, run the focused checks and push it to GitHub.

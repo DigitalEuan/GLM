@@ -104,7 +104,7 @@ __all__ = [
     "first_gate_rules", "nested_gate_table",
     "linear_rule", "group_rule", "rules_for_field", "admitted_rules",
     "empty_cells_by_field",
-    "rule_table", "estimate", "completed_table", "coverage",
+    "rule_table", "estimate", "first_gate_estimate", "completed_table", "coverage",
     "dispositions", "measured_view_is_the_register",
     "element_completion_report",
 ]
@@ -713,6 +713,16 @@ class Cell:
     basis: str
 
 
+def _rule_estimate(symbol: str, field: str, rule: Rule) -> Optional[Fraction]:
+    """One rule's value for one empty cell, or ``None`` when inputs are absent."""
+    if rule.family == "group":
+        return _group_estimate(field, symbol)
+    x = _value(el.element_by_symbol(symbol), rule.predictor)
+    if x is None or rule.slope is None or rule.intercept is None:
+        return None
+    return rule.slope * x + rule.intercept
+
+
 def estimate(symbol: str, field: str) -> Optional[Fraction]:
     """The admitted rule's value for one empty cell, or ``None``.
 
@@ -726,12 +736,24 @@ def estimate(symbol: str, field: str) -> Optional[Fraction]:
     rule = admitted_rules().get(field)
     if rule is None or not in_domain(symbol, rule.domain):
         return None
-    if rule.family == "group":
-        return _group_estimate(field, symbol)
-    x = _value(element, rule.predictor)
-    if x is None or rule.slope is None or rule.intercept is None:
+    return _rule_estimate(symbol, field, rule)
+
+
+def first_gate_estimate(symbol: str, field: str) -> Optional[Fraction]:
+    """The first-gate rule's value for an empty cell before the nested gate.
+
+    This reconstructs the completion study's 210-cell view: it ignores the
+    nested gate's narrowing or demotion of a rule, and returns ``None`` when
+    the field is not derivable, no rule passed the first gate, the cell is
+    measured, or the rule's inputs are absent.
+    """
+    element = el.element_by_symbol(symbol)
+    if field in NOT_DERIVABLE or _value(element, field) is not None:
         return None
-    return rule.slope * x + rule.intercept
+    rule = first_gate_rules().get(field)
+    if rule is None:
+        return None
+    return _rule_estimate(symbol, field, rule)
 
 
 def _cell(element: el.Element, field: str) -> Cell:

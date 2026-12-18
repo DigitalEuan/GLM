@@ -21,6 +21,12 @@ caller can actually ask of them; their censuses stay in their studies.
 ``studies/CONNECTED_MACHINE_STUDY.md`` is the study; the decision for each of
 the eight is *reachable*, recorded there with the reason.
 
+Last altered 18 December 2026 (Phase 336: `tool chemistry p7` reports the
+ sparse chemistry P7 split under owner direction D-010 -- the exact 210
+ unresolved (element, property) pairs first, the live 308-cell
+ reconciliation, and the deferred low-priority status -- from
+ `reasoning/sparse_chemistry_p7.py`, with English routes; marks P1-P6 in
+ `studies/SPARSE_CHEMISTRY_P7_STUDY.md`.
 Last altered 18 December 2026 (Phase 334: `tool nowmoment v4` runs the two
  self-contained parts of `HISTORY_RECORDED_NOW_V4_STUDY` under owner direction
  D-009 -- the Phase 3 four-node network and the Phase 5 256-tick zero-storage
@@ -3227,6 +3233,51 @@ def _nowmoment_ladder(arg: str) -> ToolResult:
     return ToolResult(True, text, figures)
 
 
+def _chemistry_p7(arg: str) -> ToolResult:
+    """``tool chemistry p7 [pairs]`` -- the P7 split, exact pairs first.
+
+    Under owner direction D-010 the 210 unresolved (element, property) pairs
+    are listed first, kept explicitly unresolved, and split off as a deferred,
+    low-priority data task that does not block roadmap absorption.
+    """
+    from ..reasoning import sparse_chemistry_p7 as p7
+    report = p7.p7_report()
+    counts = p7.marks_report(report)
+    cells = report["unresolved"]
+    choice = arg.strip().lower()
+    if choice not in ("", "pairs", "split", "study"):
+        return ToolResult(False, "chemistry p7: refused -- choose pairs or "
+                          "no argument", {
+                              "usage": "tool chemistry p7 [pairs]"})
+    lines = ["the 210 unresolved chemistry (element, property) pairs:"]
+    lines.extend(
+        f"- {cell['symbol']} {cell['field']} ({cell['disposition']})"
+        for cell in cells)
+    figures = {
+        "p7 pairs": len(cells),
+        "current unresolved": len(report["current_unresolved_pairs"]),
+        "nested demoted": len(report["nested_demoted_pairs"]),
+        "blocks roadmap absorption": report["blocks_roadmap_absorption"],
+        "inputs_absent": report["unresolved_counts"]["inputs_absent"],
+        "no_admitted_rule": report["unresolved_counts"]["no_admitted_rule"],
+        "not_derivable": report["unresolved_counts"]["not_derivable"],
+        "marks met": f"{counts['met']}/{counts['marks']}",
+    }
+    if choice == "pairs":
+        return ToolResult(True, "\n".join(lines), figures)
+    summary = (
+        f"sparse chemistry P7 split: status {report['status']} (low "
+        f"priority); waits on {report['waits_on']}; blocks roadmap "
+        f"absorption {report['blocks_roadmap_absorption']}. "
+        f"Live reconciliation: 1257 measured + 87 estimated = 1344 filled "
+        f"of 1652; 308 empty = the 210 above + 98 nested-gate demotions "
+        f"(75 covalent radius, 23 electron affinity); none silently filled. "
+        f"Marks {counts['met']}/{counts['marks']} met.")
+    lines.insert(0, summary)
+    return ToolResult(bool(report["checks"]["holds"]),
+                      "\n".join(lines), figures)
+
+
 def _nowmoment_v4(arg: str) -> ToolResult:
     """``tool nowmoment v4 [network|rollback]`` -- the two self-contained parts.
 
@@ -4018,6 +4069,14 @@ TOOLS: Tuple[Tool, ...] = (
          "network and the Phase 5 256-tick zero-storage rollback",
          "derive, refusal", (), "studies/NOWMOMENT_V4_PARTS_STUDY.md",
          _nowmoment_v4, takes="network, rollback or nothing"),
+    # 18 December 2026 (Phase 336): `tool chemistry p7`, owner direction D-010
+    # -- the 210 unresolved pairs first and the deferred P7 split.
+    Tool("chemistry p7", "reasoning.sparse_chemistry_p7", "the sparse "
+         "chemistry P7 split, pairs first: the exact 210 unresolved "
+         "(element, property) pairs, status deferred low priority and "
+         "non-blocking", "address", (),
+         "studies/SPARSE_CHEMISTRY_P7_STUDY.md", _chemistry_p7,
+         takes="pairs or nothing"),
     Tool("ghost census", "substrate.ghost_census", "the NOISE=0 census on "
          "the MOG, marks first: 262,144 vectors labelled twice, the tree "
          "alignment and the identity labelling", "address",
@@ -4310,6 +4369,11 @@ TOOL_PHRASES: Tuple[Tuple[str, str], ...] = (
      r"(?: study)?", "tool nowmoment v4 rollback"),
     (r"(?:run |show |read |give me )?(?:the )?nowmoment v4(?: parts)?"
      r"(?: study)?", "tool nowmoment v4"),
+    # 18 December 2026 (Phase 336): the P7 split (D-010).
+    (r"(?:run |show |read |give me )?(?:the )?(?:sparse )?chemistry p7"
+     r"(?: split)?(?: study)?", "tool chemistry p7"),
+    (r"(?:list |show |give me )?(?:the )?(?:exact )?210 unresolved "
+     r"chemistry (?:cells|pairs)", "tool chemistry p7 pairs"),
     (r"(?:what is |what's |read |show |give me )?(?:the )?ghost census"
      r"(?: of (?:the )?mog)?", "tool ghost census"),
     (r"(?:what is |what's |read |show |give me )?(?:the )?ubp lexicon",
