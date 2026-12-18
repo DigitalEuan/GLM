@@ -2,20 +2,23 @@
 the census of the union (``studies/DOMAIN_WHEELS_STUDY.md`` §7.3; not a
 mark).
 
-Two places where the census code is narrower than the declaration's words:
-*in-wheel* is declared as "some single wheel derives it", but the census asks
-only wheels holding all three names; and the labels are declared to match
-"any target" of a relation, but the census compares up to a *positive*
-multiple, which a rearrangement with the other side as target negates.
-:func:`reread` reads a census's gained rows with both words literally: a
-gained answer the union gives from one wheel alone moves to in-wheel, and a
-label matches up to any non-zero multiple.  Phase 158
+Before Phase 349 the census code was narrower than the declaration's words
+in two places: *in-wheel* was declared as "some single wheel derives it", but
+the census asked only wheels holding all three names; and the labels are
+declared to match "any target" of a relation, but the census compared up to a
+*positive* multiple, which a rearrangement with the other side as target
+negates.  :func:`reread` reads an older census's gained rows with both words
+literally: a gained answer the union gives from one wheel alone moves to
+in-wheel, and a label matches up to any non-zero multiple.  Phase 158
 (``OSCILLATOR_JUNCTION_STUDY.md`` §2.2) grades every variant's census in this
 reading.
 
 *Reconstructed 31 October 2026 (repository check): the original was lost in
 the October 2026 reorganisation; rebuilt from studies/DOMAIN_WHEELS_STUDY.md
 §7.3 and studies/OSCILLATOR_JUNCTION_STUDY.md §2.2.*
+
+*Last altered 18 December 2026 (Phase 350 review: the module note now says
+that the census code was narrower before Phase 349, not that it is now).*
 
 *Last altered 18 December 2026 (Phase 349: the census now uses this reading
 as its rule, with the positive-multiple comparison in ``positive``; this

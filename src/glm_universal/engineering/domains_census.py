@@ -10,11 +10,15 @@ multiple -- with the positive-multiple comparison kept beside it in
 stored census is never retaken or written here.  Exact and float-free (D7).
 
 *Created 18 December 2026 (Phase 349).*
+
+*Last altered 18 December 2026 (Phase 350 review: the stored census file's
+bytes are checked unchanged beside its state, and C1 and C2 read the declared
+expectations directly).*
 """
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Any, Dict, Tuple
+from typing import Any, Dict, Optional, Tuple
 
 from . import domains as dmn
 from . import domains_census_tasks as tasks
@@ -59,19 +63,27 @@ def _control(declared: Dict[str, Any]) -> Tuple[Dict[str, Any], Dict[str, Any]]:
     return cen, row
 
 
+def _stored_bytes() -> Optional[bytes]:
+    """The stored census file's bytes, or ``None`` when it cannot be read."""
+    try:
+        return dmn._CENSUS_PATH.read_bytes()
+    except OSError:
+        return None
+
+
 def census_report() -> Dict[str, Any]:
     """The live small controls, old checks and marks C1-C4."""
     before = dmn.census_state()
+    before_bytes = _stored_bytes()
     one_cen, one_row = _control(tasks.ONE_WHEEL)
     label_cen, label_row = _control(tasks.LABEL_MULTIPLE)
     after = dmn.census_state()
+    after_bytes = _stored_bytes()
 
     gained_rows = list(one_cen["rows"]) + list(label_cen["rows"])
     rows_ok = all(len(r["wheels"]) > 1 and not r.get("one_wheel")
                   for r in gained_rows)
-    c1 = (one_row["matches"] and label_row["matches"] and rows_ok
-          and one_row["got"]["in_wheel"] == 2
-          and one_row["got"]["gained"] == 0)
+    c1 = one_row["matches"] and rows_ok
 
     rr = drr.reread(label_cen, labels=list(tasks.LABEL_MULTIPLE["labels"]))
     reread_ok = (
@@ -79,18 +91,16 @@ def census_report() -> Dict[str, Any]:
         and rr["reread_gained"] == label_cen["gained"]
         and rr["right"] == label_cen["gained_right"]
     )
-    c2 = (label_row["matches"]
-          and label_row["got"]["gained_right"] == 3
-          and label_row["got"]["positive_gained_right"] == 2
-          and reread_ok)
+    c2 = label_row["matches"] and reread_ok
 
     old = dmn.domains_report(census=True)
     old_wheels = {w["id"] for w in old["wheels"]}
     density = dmn.derive_domains("density", ("mass", "volume"))
     energy = dmn.derive_domains("energy", ("power", "time"))
     state_ok = before == after
+    bytes_ok = before_bytes == after_bytes
     old_ok = (
-        state_ok
+        state_ok and bytes_ok
         and old_wheels == {"W11", "W12", "W13", "W14", "W15"}
         and len(old["junctions"]) == 10
         and old["marks"]["D4"] is True
@@ -116,6 +126,7 @@ def census_report() -> Dict[str, Any]:
             "one_wheel_ok": c1, "labels_ok": c2, "old_ok": old_ok,
             "exact_path_ok": c4, "reread_ok": reread_ok,
             "census_state_unchanged": state_ok,
+            "stored_census_unchanged": bytes_ok,
             "model_float_sites": sites,
             "certain_float_divisions": certain,
         },

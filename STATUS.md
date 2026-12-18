@@ -11,6 +11,8 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
+*Last altered 18 December 2026 (Phase 350 review, `WORK.yaml` row `domain-wheels`: the Phase 349 commit is reviewed and pushed. The stored census file's bytes are checked unchanged beside its state, C1 and C2 read the declared expectations directly, the stale `domains_reread` note is fixed, and a fourth test covers the report's `positive` and legacy `post_hoc` fields; 4 of 4 marks C1-C4 and 4 focused tests pass. Next task prepared on `source-tiers`: a digest-based held-out fold deal with a small exact stability control, the stored measurements left to the owner's release. No held check or Lean verification is claimed).*
+
 *Last altered 18 December 2026 (Phase 349, `WORK.yaml` row `domain-wheels`: the union census now uses its declared post-hoc reading as its rule in `DOMAIN_CENSUS_STUDY.md`: a one-wheel union answer counts as in-wheel, labels match up to any non-zero multiple on the main counts, and the positive-multiple comparison is kept beside it in `positive`; marks C1-C4 are met with two small exact controls and 3 tests, the old frame and report hold, and the stored census was not retaken. No held check or Lean verification is claimed).*
 
 *Last altered 18 December 2026 (Phase 348 review, `WORK.yaml` row `domain-wheels`: the Phase 347 commit is reviewed and pushed. `surfaces_report()` now compares each surface with `ask_engineering`, asks the offered context follow-ups in the same conversation after the tie, checks all five declared ties through the router, and covers the full bridge path in the float-site check; the study figure and S3-S4 wording are corrected and 3 tests pass. The stale note below is fixed: the planner and conversation now reach the contexts. No held check or Lean verification is claimed).*
@@ -1020,7 +1022,9 @@ that need deeper investigation and fixing/testing.
    tie offer, and Phase 348 reviews it. Phase 349 makes the union census code
    use its declared post-hoc reading (one-wheel answers in-wheel; labels up to
    any non-zero multiple) with the positive-multiple comparison kept beside
-   it in `DOMAIN_CENSUS_STUDY.md`; the census and full retake stay locked.
+   it in `DOMAIN_CENSUS_STUDY.md`; Phase 350 reviews it, checks the stored
+   census file bytes unchanged and tests the report's `positive` and legacy
+   `post_hoc` fields; the census and full retake stay locked.
    [`CONTEXT_FRAMES_STUDY.md`](studies/CONTEXT_FRAMES_STUDY.md) §7.5,
    [`CONTEXT_COUPLINGS_STUDY.md`](studies/CONTEXT_COUPLINGS_STUDY.md) §1,
    [`CONTEXT_READING_STUDY.md`](studies/CONTEXT_READING_STUDY.md) §1,
@@ -1046,7 +1050,10 @@ that need deeper investigation and fixing/testing.
    the path would fix that and re-take `corpus-knowledge` and the studies
    that read the split. `similar`, the word address, context sets and the
    respeller's vocabulary are not yet read by tier, and a down-weighting that
-   keeps precision needs a guard read in the units of its decision.
+   keeps precision needs a guard read in the units of its decision. The next
+   development task is prepared: give the held-out folds a digest-based deal
+   with small exact controls, leaving the stored measurements for the owner's
+   release.
    [`SOURCE_TIERS_STUDY.md`](studies/SOURCE_TIERS_STUDY.md) §7.5.
 
 7. **The evidence model, in use, the rest** (left by Phases 169, 171 and

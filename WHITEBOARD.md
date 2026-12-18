@@ -1,6 +1,18 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — Phase 349 census code reviewed and pushed; next task prepared (18 December 2026, Phase 350)
+
+**The line.** Review the local Phase 349 commit with fresh eyes: check the census rule change, the C1-C4 marks, the two small exact controls and the tests; fix any gap, simplify unnecessary parts, run the focused checks and push it. Then prepare the next development task.
+
+**What was fixed.** `census_report()` now checks the stored census file's bytes are unchanged beside its state, and C1 and C2 read the declared expectations directly. The stale `domains_reread` module note is fixed to past tense. A fourth test checks that `domains_report` keeps `positive` beside the census and still exposes the legacy `post_hoc` from an older stored census; no real stored census is written or retaken.
+
+**Seen.** Focused tests pass (`test_domain_census.py` 4 tests, `test_domains.py` 20, `test_domain_control.py` 2); `study_manifest --check`, `brief --check`, `tools dates` and `git diff --check` checked before the push.
+
+**Not run.** No held check ran; the stored census was not retaken or written; no Lean verification is claimed.
+
+**Next task prepared — digest-based held-out folds on `source-tiers`.** Goal: give the held-out folds a digest-based deal in `knowledge/study.py` (`heldout_split`), so adding a document leaves existing fold assignments unchanged, with small exact controls declared before code. First step: read `knowledge/study.py` (`heldout_split` and its callers), `knowledge/source_tiers.py` (`compute`), `studies/SOURCE_TIERS_STUDY.md` §7.4-§7.5 and `tests/test_source_tiers.py`, then declare the marks and controls. The stored `corpus-knowledge` and `source-tiers` measurements are left for the owner's release; the union census and full retake stay locked.
+
 ## No round in flight — union census reads its declared words (18 December 2026, Phase 349)
 
 **The line.** Take the prepared union census code task: declare the new marks before code, make the census use its declared post-hoc reading with the positive-multiple comparison kept beside it, add small exact controls, run the focused checks, and commit locally without retaking the locked census.
