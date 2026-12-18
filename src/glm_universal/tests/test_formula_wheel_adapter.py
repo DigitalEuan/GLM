@@ -1,6 +1,8 @@
 """``formula_wheel`` split (D-008): four exact layers and the envelope schema.
 
-Created 17 December 2026 (Phase 332).  The marks are those of
+Created 17 December 2026 (Phase 332).  Last altered 18 December 2026
+(Phase 333: the read-only test snapshots the whole supplied folder and
+checks that loading writes no bytecode cache).  The marks are those of
 ``studies/FORMULA_WHEEL_LAYERS_STUDY.md``.
 """
 
@@ -9,6 +11,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from glm_universal import constants
+from glm_universal.data_objects import physics as physics_data
 from glm_universal.engineering import formula_wheel_adapter as fwa
 from glm_universal.engineering import study
 from glm_universal.reasoning import exactness
@@ -113,13 +116,22 @@ def test_tool_route_and_exactness():
     assert exactness.module_float_sites(Path(fwa.__file__)) == {}
     assert not exactness.module_certain_float_divisions(Path(fwa.__file__))
     assert exactness.module_float_sites(Path(study.__file__)) == {}
+    assert not exactness.module_certain_float_divisions(Path(study.__file__))
+
+
+def _snapshot(root: Path):
+    return {str(path.relative_to(root)):
+            (path.read_bytes() if path.is_file() else None)
+            for path in root.rglob("*")}
 
 
 def test_adapter_is_read_only():
     source = constants.source_material_item(fwa.SOURCE_NAME)
-    register = Path(constants.__file__).resolve().parent / "data_objects" / (
-        "_data") / "physics_660.json"
-    before = (source.read_bytes(), register.read_bytes())
+    folder = source.parent
+    register = physics_data._DATA
+    fwa.load_reference.cache_clear()
+    before = (_snapshot(folder), register.read_bytes())
     fwa.layers_report()
-    after = (source.read_bytes(), register.read_bytes())
+    after = (_snapshot(folder), register.read_bytes())
     assert before == after
+    assert not (folder / "__pycache__").exists()

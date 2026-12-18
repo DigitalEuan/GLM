@@ -25,7 +25,7 @@ The session record's Priority 1 asks for the same held-out cases through four re
 
 ## 2. The four exact layers
 
-The adapter loads `source_material/ToDo/formula_wheel/02_glm_formula_wheel_study_v2.py` read-only, checks its SHA-256 (`c6dfbd…d201`) and protocol hash (`eb5112…afc1`) against the record, and verifies its 41 `(id, equation)` cases equal the local transcription in `engineering/wheels.py`.
+The adapter loads `source_material/ToDo/formula_wheel/02_glm_formula_wheel_study_v2.py` read-only, checks its SHA-256 (`c6dfbd…d201`) and protocol hash (`eb5112…afc1`) against the record, and verifies its 41 `(id, equation)` cases equal the local transcription in `engineering/wheels.py`. The load disables bytecode writing, so the supplied folder gains no `__pycache__` and stays byte-for-byte unchanged.
 
 | layer | representation | cases | held | agrees with preregistered dimensional expectation |
 |---|---|---:|---:|---:|
@@ -67,6 +67,6 @@ Priority 2 (blind RF ranking of `glm_smith_matching_candidates.csv`) remains def
 * The study: `studies/FORMULA_WHEEL_LAYERS_STUDY.md` and `studies/FORMULA_WHEEL_LAYERS_STUDY.yaml`.
 * The intake record: `source_material/INTAKE.yaml`, id `formula_wheel`.
 
-`layers_report()` recomputes the four layer counts and digests from the supplied script and the register; `tool formula wheel layers` prints the same summary. Focused checks: `test_formula_wheel_adapter.py` 5/5, `test_engineering.py` 87/87, `test_wheels.py` 34/34, `test_formula_wheel_ranking.py` 10/10; `src/GLM.py -q "run the formula wheel layers study"` answers; `study_manifest --check` is current at 270/270; `brief --check` holds 16 rows, 4 waiting on the owner and 270 manifests; `intake check` holds 66 records with 0 errors and 17 notes; `tools dates` is sound; `git diff --check` is clean.
+`layers_report()` recomputes the four layer counts and digests from the supplied script and the register; `tool formula wheel layers` prints the same summary. The read-only test snapshots the whole supplied `formula_wheel` folder and the physics register before and after a fresh load, and confirms that no `__pycache__` exists. Focused checks: `test_formula_wheel_adapter.py` 5/5, `test_engineering.py` 87/87, `test_wheels.py` 34/34, `test_formula_wheel_ranking.py` 10/10; `src/GLM.py -q "run the formula wheel layers study"` answers; `study_manifest --check` is current at 270/270; `brief --check` holds 16 rows, 4 waiting on the owner and 270 manifests; `intake check` holds 66 records with 0 errors and 17 notes; `tools dates` is sound; `git diff --check` is clean.
 
-*Last altered 17 December 2026 (Phase 332).*
+*Last altered 18 December 2026 (Phase 333: the review fixes the accidental bytecode cache, keeps one protocol-hash definition, shares the case-sense helper and strengthens the read-only test; Phase 332 created the study).*

@@ -9,10 +9,11 @@ The session record's Priority 1 asks for the same 41 cases through:
 3. ``EXT10`` plus tensor rank and the ``P``, ``T``, ``C`` gradings;
 4. the full 24-coordinate Golay-Leech carrier.
 
-The supplied item is read only: the reference module is loaded without
-writing beside it, no package register is edited, and the arithmetic is
-``int`` and :class:`~fractions.Fraction` throughout (D7).  This module does
-not call ``ensure_physics_relations()`` and does not adopt
+The supplied item is read only: the reference module is loaded with bytecode
+writing disabled for the load, so no ``__pycache__`` is written beside it and
+the item stays byte-identical; no package register is edited, and the
+arithmetic is ``int`` and :class:`~fractions.Fraction` throughout (D7).  This
+module does not call ``ensure_physics_relations()`` and does not adopt
 ``round(float(...))``.
 
 The four layers are deliberately not collapsed to one score.  The raw EXT10
@@ -33,6 +34,10 @@ uses the carrier dimension fixed by the Leech lattice and the Golay MOG
 facet geography of the substrate.
 
 *Created 17 December 2026 (Phase 332, owner direction D-008 4.1).*
+
+*Last altered 18 December 2026 (Phase 333: the loader disables bytecode
+writing, the protocol hash has one definition, and the case-sense code is
+shared).*
 """
 
 from __future__ import annotations
@@ -49,7 +54,7 @@ from .. import constants, integrity
 from ..data_objects.physics import PhysicsCodec, quantity_by_name
 from ..reasoning import verifier
 from ..substrate import digit_stack
-from . import wheels
+from . import study, wheels
 
 __all__ = [
     "LAYERS", "FORMULA_PROTOCOL_HASH", "SOURCE_SHA256", "load_reference",
@@ -62,9 +67,8 @@ LAYERS: Tuple[str, ...] = (
     "reference", "ext10", "ext10_rank_ptc", "golay_leech")
 
 #: The protocol hash the supplied reference prints for its 41 cases
-#: (session record section 11.1).
-FORMULA_PROTOCOL_HASH = (
-    "eb51121248cb63d1b8c8b083370e0f2b3385e34f9796204bc829e1a0d860afc1")
+#: (session record section 11.1), defined once in ``study``.
+FORMULA_PROTOCOL_HASH = study.FORMULA_REFERENCE_HASH
 
 #: The supplied reference script's SHA-256 snapshot (session record 11.2).
 SOURCE_SHA256 = (
@@ -89,7 +93,12 @@ def load_reference():
         raise ImportError(f"formula_wheel_adapter: cannot load {path}")
     module = importlib.util.module_from_spec(spec)
     sys.modules[module_name] = module
-    spec.loader.exec_module(module)
+    previous = sys.dont_write_bytecode
+    sys.dont_write_bytecode = True
+    try:
+        spec.loader.exec_module(module)
+    finally:
+        sys.dont_write_bytecode = previous
     return module, path, integrity.sha256_hex(raw)
 
 
@@ -117,6 +126,11 @@ def _monomial_sense(monomial):
             tuple(q.exps_ext10), q.scale, q.rank, q.p, q.t, q.c)
         out = out + sense.power(exponent)
     return out
+
+
+def _case_senses(case):
+    lhs, rhs = wheels.parse_equation(case.equation)
+    return _monomial_sense(lhs), _monomial_sense(rhs)
 
 
 def _stack_parameters(lhs: Sequence[Fraction],
@@ -206,9 +220,7 @@ def ext10_layer() -> Dict[str, object]:
     """Raw EXT10 dimensional consistency from the physics register."""
     rows: List[Dict[str, object]] = []
     for wheel, case in _all_cases():
-        lhs, rhs = wheels.parse_equation(case.equation)
-        left = _monomial_sense(lhs)
-        right = _monomial_sense(rhs)
+        left, right = _case_senses(case)
         residual = {
             axis: str(a - b)
             for axis, a, b in zip(verifier.AXES, left.exps, right.exps)
@@ -238,9 +250,7 @@ def rank_parity_layer() -> Dict[str, object]:
     """EXT10 plus tensor rank and the P, T and C anomaly fields."""
     rows: List[Dict[str, object]] = []
     for wheel, case in _all_cases():
-        lhs, rhs = wheels.parse_equation(case.equation)
-        left = _monomial_sense(lhs)
-        right = _monomial_sense(rhs)
+        left, right = _case_senses(case)
         held = _sense_signature(left) == _sense_signature(right)
         detail = {
             "lhs_rank": left.rank,
@@ -290,9 +300,7 @@ def full_carrier_layer() -> Dict[str, object]:
     """The full 24-coordinate carrier through the 2-adic digit stack."""
     rows: List[Dict[str, object]] = []
     for wheel, case in _all_cases():
-        lhs, rhs = wheels.parse_equation(case.equation)
-        left = _monomial_sense(lhs)
-        right = _monomial_sense(rhs)
+        left, right = _case_senses(case)
         lhs_carrier = verifier.sense_carrier(left, "full")
         rhs_carrier = verifier.sense_carrier(right, "full")
         offset, depth = _stack_parameters(lhs_carrier, rhs_carrier)
@@ -407,10 +415,11 @@ def layers_tool_text(report: Mapping[str, object]) -> Dict[str, object]:
 if __name__ == "__main__":  # pragma: no cover
     import json
 
+    report = layers_report()
     print(json.dumps(
-        {k: v for k, v in layers_report().items() if k != "layers"},
+        {k: v for k, v in report.items() if k != "layers"},
         indent=2, default=str))
     print(json.dumps(
         {name: {k: v for k, v in layer.items() if k != "rows"}
-         for name, layer in layers_report()["layers"].items()},
+         for name, layer in report["layers"].items()},
         indent=2, default=str))

@@ -2082,10 +2082,19 @@ items:
     its English route; `FORMULA_WHEEL_LAYERS_STUDY` holds 4 of 4 marks L1-L4 and 5 focused tests
     pass. Priority 2 and Priority 5 remain deferred and blocked; no RF validation or Lean
     verification is claimed.'
-  last_action: '17 December 2026 (Phase 332): D-008 split done -- read-only four-layer adapter,
-    eleven-field envelope schema check, tool route, study and focused checks; the formula_wheel
-    record stays study_drafted in ToDo with Priority 2 and Priority 5 deferred and blocked; no
-    held check and no Lean verification'
+  - 'reviewed 18 December 2026 (Phase 333): the read-only loader disables bytecode writing, so
+    the supplied formula_wheel folder keeps no `__pycache__` and stays byte-identical; the
+    protocol hash has one definition (study.FORMULA_REFERENCE_HASH), the repeated case-sense code
+    is shared, the module text states the eleven-field envelope, and the read-only test snapshots
+    the whole supplied folder and the register before and after a fresh load. Layer counts are
+    unchanged (reference 41/41 both policies, raw EXT10 41/41 agreement, EXT10 + rank/P/T/C and
+    full carrier 19/41 held and 31/41 agreeing, 40/40 carriers round-trip); 5 tests pass.'
+  last_action: '18 December 2026 (Phase 333): the Phase 332 split is reviewed -- the adapter disables
+    bytecode writing while loading the supplied script, so the item folder stays byte-identical
+    without a `__pycache__`; the protocol hash has one definition, the case-sense helper is shared,
+    the module text states the eleven-field schema, and the read-only test snapshots the whole
+    supplied folder and register; 5 focused tests pass; the record stays study_drafted with
+    Priority 2 and Priority 5 deferred and blocked'
   next_step: 'D-008 4.1 and 4.2 are done (FORMULA_WHEEL_LAYERS_STUDY, 4 of 4 marks L1-L4, 5 tests).
     Priority 2 (blind RF ranking on calibrated VNA S11(f) traces / real load) and Priority 5
     (explicit physical operators in Lean) remain deferred and blocked in this ledger; claim no

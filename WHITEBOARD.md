@@ -1,6 +1,18 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — Phase 332 `formula_wheel` split reviewed and pushed (18 December 2026, Phase 333)
+
+**The line.** Review the local Phase 332 commit with fresh eyes: fix gaps, simplify unnecessary parts, run the focused checks and push it to GitHub.
+
+**What was fixed.** Loading the supplied script wrote a `__pycache__` inside `source_material/ToDo/formula_wheel/`; that cache was removed and the loader now disables bytecode writing while it loads the script, so the item folder stays byte-identical. The protocol hash has one definition (`study.FORMULA_REFERENCE_HASH`, aliased as `FORMULA_PROTOCOL_HASH`), the three layers share one case-sense helper, the evidence-envelope digests use one helper, the module text states the eleven-field schema, and the `__main__` block builds the report once. The read-only test now snapshots the whole supplied folder and the physics register before and after a fresh load, confirms that no `__pycache__` exists, and checks that `study.py` has no certain float division.
+
+**Seen.** Focused pytest passes 136/136 (`test_formula_wheel_adapter.py` 5/5, `test_engineering.py` 87/87, `test_wheels.py` 34/34, `test_formula_wheel_ranking.py` 10/10); `src/GLM.py -q "run the formula wheel layers study"` answers with the same layer counts; the supplied folder holds no `__pycache__`; `study_manifest --check` is current at 270/270; `brief --check` holds 16 rows, 4 waiting on the owner and 270 manifests; `intake check` holds 66 records with 0 errors and 17 notes; `tools dates` is sound; `git diff --check` is clean.
+
+**Not run.** No held check ran, no Lean verification is claimed, and no empirical Golay–Leech advantage or RF validation is claimed.
+
+**Next.** Take `HISTORY_RECORDED_NOW_V4_STUDY` self-contained parts and the `GLM_IMPROVEMENT_ROADMAP` P7 split; Priority 2 and Priority 5 stay deferred and blocked, and the census and full retake stay locked.
+
 ## No round in flight — `formula_wheel` split and evidence schema (17 December 2026, Phase 332)
 
 **The line.** Take the `formula_wheel` split under owner direction D-008: build the read-only four-layer adapter over the 41 preregistered cases, formalize the eleven-field evidence-envelope schema against the existing protocol hashes, keep Priority 2 and Priority 5 deferred and blocked, run the focused checks, update the record and commit locally.

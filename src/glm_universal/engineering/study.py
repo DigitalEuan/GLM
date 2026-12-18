@@ -20,18 +20,20 @@ evidence and nothing here averages them into one "validity" figure.
   surface; the baseline (both existing paths, measured before this package
   existed) and the stress set's first run are frozen constants there.
 
-:func:`evidence_envelopes` wraps each producer in the envelope the record
-recommends (claim, capability, protocol hash, outcome, limitations) so a later
-consumer can compare evidence without re-deriving what it means.
+:func:`evidence_envelopes` wraps each producer in the eleven-field envelope
+the record names, and :func:`validate_evidence_envelope` checks its shape
+against the existing protocol hashes, so a later consumer can compare evidence
+without re-deriving what it means.
 
 Everything is recomputed on each call -- about two seconds -- so there is no
 cache to go stale.  Exact and float-free.
 
-*Last altered 17 December 2026 (Phase 332: the eleven-field evidence-envelope
-schema check against the existing protocol hashes, as the formula-wheel
-record's section 9 and owner direction D-008 4.2 ask.  Phase 239: the
-cross-wheel producer and the declared mechanical set.  Phase 238: the lossy
-line.)*
+*Last altered 18 December 2026 (Phase 333: the envelope digests use one helper
+and the module text states the eleven-field schema.  Phase 332: the
+eleven-field evidence-envelope schema check against the existing protocol
+hashes, as the formula-wheel record's section 9 and owner direction D-008 4.2
+ask.  Phase 239: the cross-wheel producer and the declared mechanical set.
+Phase 238: the lossy line.)*
 """
 
 from __future__ import annotations
@@ -218,11 +220,6 @@ KNOWN_PROTOCOL_HASHES = frozenset(PROTOCOL_HASHES.values()) | {
 _HEX64 = re.compile(r"^[0-9a-f]{64}$")
 
 
-def _input_hash(obj) -> str:
-    """A deterministic digest of a producer's declared input."""
-    return _hash(obj)
-
-
 def evidence_envelopes() -> List[Dict[str, object]]:
     """One envelope per producer, in the record's recommended shape."""
     rep = engineering_report()
@@ -230,7 +227,7 @@ def evidence_envelopes() -> List[Dict[str, object]]:
                   rep["delta_sigma"])
     return [
         {"claim_id": "ENG-WHEELS", "capability": "formula wheels",
-         "input_hash": _input_hash([
+         "input_hash": _hash([
              (x.id, [c.id for c in x.cases], [c.equation for c in x.cases])
              for x in wheels.WHEELS]),
          "protocol_hash": PROTOCOL_HASHES["ENG-WHEELS"],
@@ -245,7 +242,7 @@ def evidence_envelopes() -> List[Dict[str, object]]:
                                        "phase or tensor contraction",
          "execution_status": "completed"},
         {"claim_id": "ENG-SMITH", "capability": "Smith chart",
-         "input_hash": _input_hash([
+         "input_hash": _hash([
              "declared 16 Smith checks", [c for c, _ in smith.smith_checks()]]),
          "protocol_hash": PROTOCOL_HASHES["ENG-SMITH"],
          "observations": s, "expected_outcome": "16/16",
@@ -258,7 +255,7 @@ def evidence_envelopes() -> List[Dict[str, object]]:
          "execution_status": "completed"},
         {"claim_id": "ENG-ANALOGY", "capability": "electro-mechanical "
                                                   "analogy",
-         "input_hash": _input_hash([
+         "input_hash": _hash([
              [(a.name, list(a.to_electrical)) for a in analogy.ANALOGIES]]),
          "protocol_hash": PROTOCOL_HASHES["ENG-ANALOGY"],
          "observations": a,
@@ -270,8 +267,8 @@ def evidence_envelopes() -> List[Dict[str, object]]:
          "uncertainty_or_limitations": "series lumped topology only",
          "execution_status": "completed"},
         {"claim_id": "ENG-DELTA-SIGMA", "capability": "delta-sigma",
-         "input_hash": _input_hash([delta_sigma.OSR, delta_sigma.WINDOW,
-                                     list(delta_sigma.CHECKS)]),
+         "input_hash": _hash([delta_sigma.OSR, delta_sigma.WINDOW,
+                              list(delta_sigma.CHECKS)]),
          "protocol_hash": PROTOCOL_HASHES["ENG-DELTA-SIGMA"],
          "observations": d, "expected_outcome": "6/6",
          "outcome_type": "preregistered checks",

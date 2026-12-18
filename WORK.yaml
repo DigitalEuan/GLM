@@ -461,6 +461,14 @@
 # RGB_STUDY §22; the item's own data stage remains study_drafted; the census
 # and full retake stay locked).
 #
+# Also 18 December 2026 (Phase 333: the Phase 332 `formula_wheel` split
+# commit is reviewed: the adapter disables bytecode writing while loading the
+# supplied script, so no `__pycache__` is written into the item folder; the
+# protocol hash has one definition, the repeated case-sense code is shared,
+# the module text states the eleven-field schema, and the read-only test
+# snapshots the whole supplied folder and register; 5 focused tests pass; the
+# review commit is pushed).
+#
 # Also 17 December 2026 (Phase 332: the `formula_wheel` split runs under owner
 # direction D-008: the read-only `engineering/formula_wheel_adapter.py` puts
 # the 41 preregistered cases through the exact standalone reference (41/41
@@ -491,14 +499,14 @@
 # locked).
 
 schema: glm-work/v1
-last_altered: 17 December 2026  # Phase 332: formula_wheel split (D-008)
+last_altered: 18 December 2026  # Phase 333: formula_wheel split review
 
 # The active task card: tools brief prints this first.  The row names one
 # entry below; the focus, next action, files and checks stay structured.
 active_task:
   row: supplied-items
-  phase: 332
-  focus: "Take the `formula_wheel` split under D-008: the read-only four-layer adapter over the 41 preregistered cases, the eleven-field evidence-envelope schema check against the existing protocol hashes, and the deferred Priority 2 and Priority 5 boundaries."
+  phase: 333
+  focus: "Review the Phase 332 `formula_wheel` split commit with fresh eyes: fix gaps, simplify unnecessary parts, run the focused checks and push it to GitHub."
   next_action: "Take `HISTORY_RECORDED_NOW_V4_STUDY` self-contained parts and `GLM_IMPROVEMENT_ROADMAP` P7 split; Priority 2 and Priority 5 remain deferred and blocked, and the census and full retake stay locked."
   files:
     - WORK.yaml
@@ -509,14 +517,12 @@ active_task:
     - studies/FORMULA_WHEEL_LAYERS_STUDY.yaml
     - src/glm_universal/engineering/formula_wheel_adapter.py
     - src/glm_universal/engineering/study.py
-    - src/glm_universal/engineering/__init__.py
-    - src/glm_universal/runtime/toolbox.py
     - src/glm_universal/tests/test_formula_wheel_adapter.py
   checks:
-    - "PYTHONPATH=src .venv/bin/python -m pytest src/glm_universal/tests/test_formula_wheel_adapter.py src/glm_universal/tests/test_engineering.py -q"
+    - "PYTHONPATH=src .venv/bin/python -m pytest src/glm_universal/tests/test_formula_wheel_adapter.py src/glm_universal/tests/test_engineering.py src/glm_universal/tests/test_wheels.py src/glm_universal/tests/test_formula_wheel_ranking.py -q"
     - "PYTHONPATH=src .venv/bin/python src/GLM.py -q \"run the formula wheel layers study\""
-    - "PYTHONPATH=src .venv/bin/python -m glm_universal.tools brief --check"
     - "PYTHONPATH=src .venv/bin/python -m glm_universal.corpus.study_manifest --check"
+    - "PYTHONPATH=src .venv/bin/python -m glm_universal.tools brief --check"
     - "PYTHONPATH=src .venv/bin/python -m glm_universal.intake check"
     - "PYTHONPATH=src .venv/bin/python -m glm_universal.tools dates"
 
