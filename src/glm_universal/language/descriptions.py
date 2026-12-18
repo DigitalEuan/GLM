@@ -41,6 +41,10 @@ with the boundary named.  A question of a kind that is *not* described must
 be declined, not misread -- that is the false-positive half of the same
 measurement.
 
+*Last altered 18 December 2026 (Phase 342 review: the target slot keeps its
+articles so read_question strips exactly one leading article, matching the old
+parser).*
+
 *Last altered 18 December 2026 (Phase 341: DOMAINS_QUESTION describes the
 engineering domains frame, with its declared context slot; it stays outside
 the runtime QUESTIONS).*
@@ -704,7 +708,7 @@ DOMAINS_QUESTION = QuestionSpec(
                 "are one set because both ask for a relation to be derived "
                 "across the split union; `express X in terms of Y` is the same "
                 "request worded as an identity"),
-        slot("target", "coordinate"),
+        slot("target", "coordinate", keep_articles=True),
         phrasing(
             "from", "in terms of",
             why="the two separators the frame admits. They are one set because "

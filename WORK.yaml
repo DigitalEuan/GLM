@@ -542,6 +542,15 @@
 # verification or submission is claimed, and the census and full retake stay
 # locked).
 
+# Also 18 December 2026 (Phase 342 review: the Phase 341 commit is reviewed:
+# the target slot keeps its articles so `read_question` strips exactly one
+# leading article as the old parser did, the report field `platform` becomes
+# `slots` and every declared phrase is checked, the exact-path sources include
+# `context_frames.py`, the language imports move to module level and the
+# redundant input check is removed, and an optional tail now requires every
+# following piece (not only every slot) to be optional; 5 of 5 marks L1-L5
+# still hold and the review is pushed).
+#
 # Also 18 December 2026 (Phase 341: the domains question shape is described in
 # `language.descriptions.DOMAINS_QUESTION` with optional `where` and a
 # declared context slot, and `engineering.domains.read_question` reads it
@@ -569,15 +578,15 @@
 # contexts are unchanged).
 
 schema: glm-work/v1
-last_altered: 18 December 2026  # Phase 341: declared contexts read through language descriptions
+last_altered: 18 December 2026  # Phase 342 review: fixed target article, report field and validations
 
 # The active task card: tools brief prints this first.  The row names one
 # entry below; the focus, next action, files and checks stay structured.
 active_task:
   row: domain-wheels
-  phase: 341
-  focus: "Take the next domain-wheels item: read the declared contexts through the language descriptions' slot shapes and keep the old parse boundaries and answers."
-  next_action: "Offer the declared contexts at a `nearest` tie (`which energy is meant?`) and take the naive control wheel pair by wheel pair; the union census's code still reads its declaration more narrowly than its words."
+  phase: 342
+  focus: "Review the local Phase 341 commit with fresh eyes, fix gaps, simplify, run the focused checks and push it."
+  next_action: "Take the next domain-wheels item: offer the declared contexts at a `nearest` tie (`which energy is meant?`)."
   files:
     - WORK.yaml
     - STATUS.md
@@ -774,7 +783,7 @@ items:
     stage: ready
     studies: [CONTEXT_FRAMES_STUDY, CONTEXT_COUPLINGS_STUDY, DOMAIN_WHEELS_STUDY]
     read: "CONTEXT_FRAMES_STUDY.md §7.5; CONTEXT_COUPLINGS_STUDY.md §1; DOMAIN_WHEELS_STUDY.md §7.5"
-    next: "Phase 338 declared the two other couplings in `CONTEXT_COUPLINGS_STUDY.md`: `wave-drive` (a wave drives the oscillator, joining `angle` across W9/W13) and `generator-lc` (a generator drives the lc circuit, joining `angular_frequency` across W13/W14), with 5 of 5 marks K1-K5 met and 5 tests; Phase 339 review fixed the file dates and the module note, pointed the stale `CONTEXT_FRAMES_STUDY` notes to this study, and shared one summary helper, with 38 focused tests passing; Phase 340 says the stored-energy reading in words in `CONTEXT_READING_STUDY.md`, with 4 of 4 marks R1-R4 met and 4 tests; Phase 341 describes the domains shape and its context slot in `language.descriptions.DOMAINS_QUESTION` and reads all eight declared contexts through the generic matcher in `CONTEXT_LANGUAGE_STUDY.md`, with 5 of 5 marks L1-L5 met and 5 tests. Open: offer them at a `nearest` tie (`which energy is meant?`), and take the naive control wheel pair by wheel pair; the union census's code still reads its declaration more narrowly than its words."
+    next: "Phase 338 declared the two other couplings in `CONTEXT_COUPLINGS_STUDY.md`: `wave-drive` (a wave drives the oscillator, joining `angle` across W9/W13) and `generator-lc` (a generator drives the lc circuit, joining `angular_frequency` across W13/W14), with 5 of 5 marks K1-K5 met and 5 tests; Phase 339 review fixed the file dates and the module note, pointed the stale `CONTEXT_FRAMES_STUDY` notes to this study, and shared one summary helper, with 38 focused tests passing; Phase 340 says the stored-energy reading in words in `CONTEXT_READING_STUDY.md`, with 4 of 4 marks R1-R4 met and 4 tests; Phase 341 describes the domains shape and its context slot in `language.descriptions.DOMAINS_QUESTION` and reads all eight declared contexts through the generic matcher in `CONTEXT_LANGUAGE_STUDY.md`, with 5 of 5 marks L1-L5 met and 5 tests; Phase 342 reviews it and fixes the target article strip, the report slot field, the exact-path sources and the generic optional-tail and list checks, with 5 of 5 marks still met. Open: offer them at a `nearest` tie (`which energy is meant?`), and take the naive control wheel pair by wheel pair; the union census's code still reads its declaration more narrowly than its words."
 
   - id: source-tiers
     marker: "6"

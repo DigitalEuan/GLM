@@ -21,8 +21,8 @@ The rules, in full
 2. Each slot is filled with the tokens up to the **earliest** occurrence of
    the phrasing that follows it, and the search resumes after that phrasing.
 3. A slot with no phrasing after it takes the rest of the question.
-4. If the phrasing after a slot is absent and every slot from there on is
-   optional, the slot takes the rest and the optional ones are left empty.
+4. If the phrasing after a slot is absent and every piece from there on is
+   optional, the slot takes the rest and the optional pieces are left empty.
    Otherwise the question is declined at ``no_separator``.
 5. A required slot that comes out empty is declined at ``empty_<slot>``.
    An optional slot that comes out empty is empty, which is not a refusal.
@@ -33,6 +33,8 @@ Every one of those is integer token arithmetic.  There is no scoring, no
 back-tracking and no regular expression, so the match is a function of the
 token list, and ``RequestProject/GLM/Question.lean`` proves the parts of it
 that are not a measurement.
+
+*Last altered 18 December 2026 (Phase 342 review: an optional tail is allowed only when every following piece is optional, not only every following slot).*
 
 *Last altered 18 December 2026 (Phase 341: an optional Phrasing may be absent, an optional tail phrase must itself be optional, and a ListSlot maximum is checked; all existing shapes and counts are unchanged).*
 
@@ -182,10 +184,9 @@ def walk(shape: Sequence[Any], tokens: Sequence[str],
             assert isinstance(following, Phrasing)
             hit = following.first_match(tokens, position)
             if hit is None:
-                later = [p for p in shape[index + 1:]
-                         if isinstance(p, Slot)]
                 if not (following.optional
-                        and all(p.optional for p in later)):
+                        and all(p.optional
+                                for p in shape[index + 1:])):
                     trace.append(f"no {following.render()!r} after "
                                  f"{piece.name!r}")
                     return Decline(
@@ -196,7 +197,7 @@ def walk(shape: Sequence[Any], tokens: Sequence[str],
                 consumed_to = len(shape)
                 trace.append(
                     f"{following.render()!r} is an optional tail and every "
-                    f"slot after {piece.name!r} is optional, so they stay "
+                    f"piece after {piece.name!r} is optional, so they stay "
                     f"empty")
             else:
                 begin, after, surface = hit

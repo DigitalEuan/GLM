@@ -53,6 +53,9 @@ No randomness, no statistics, no float: the only arithmetic here is integer
 token counting.  The same string always matches the same shape and fills the
 same slots.
 
+*Last altered 18 December 2026 (Phase 342 review: a ListSlot maximum cannot
+exceed the number of named items).*
+
 *Last altered 18 December 2026 (Phase 341: an optional Phrasing, a ListSlot
 maximum and the context role, for the domains frame's described shape).*
 """
@@ -286,6 +289,10 @@ class ListSlot(Slot):
             raise ValueError(
                 f"ListSlot {self.name!r}: maximum {self.maximum} is below "
                 f"minimum {self.minimum}")
+        if self.maximum is not None and self.maximum > len(self.names):
+            raise ValueError(
+                f"ListSlot {self.name!r}: maximum {self.maximum} exceeds "
+                f"the {len(self.names)} named items")
 
     def render(self) -> str:
         joint = self.separators.render() if self.separators else ""

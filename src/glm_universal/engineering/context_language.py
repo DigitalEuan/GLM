@@ -6,6 +6,10 @@ carried in its ``context`` slot, so ``engineering.domains.read_question``
 uses the generic slot-shape matcher.  This module reads the marks L1-L5.
 
 *Created 18 December 2026 (Phase 341).*
+
+*Last altered 18 December 2026 (Phase 342 review: report field ``platform`` is
+renamed to ``slots``, every declared phrase is checked, and the exact-path
+sources include ``context_frames.py``).*
 """
 from __future__ import annotations
 
@@ -34,6 +38,7 @@ MARKS: Tuple[Tuple[str, str], ...] = (
 
 _SOURCES = (
     "engineering/domains.py",
+    "engineering/context_frames.py",
     "engineering/context_language.py",
     "language/descriptions.py",
     "language/build.py",
@@ -74,23 +79,26 @@ def context_language_report() -> Dict[str, Any]:
 
     rows: Dict[str, Any] = {}
     for key, ctx in cf.CONTEXTS.items():
-        phrase = ctx.phrases[0]
-        question = ("derive energy from power and time across domains where "
-                    + phrase)
-        out = lb.match(spec, question)
-        rows[key] = {
-            "phrase": phrase,
-            "read": dmn.read_question(question),
-            "matched": isinstance(out, lb.Match),
-            "slot": out.fills.get("context", "") if isinstance(out, lb.Match)
-            else "",
-        }
+        phrases = []
+        for phrase in ctx.phrases:
+            question = ("derive energy from power and time across domains "
+                        "where " + phrase)
+            out = lb.match(spec, question)
+            phrases.append({
+                "phrase": phrase,
+                "read": dmn.read_question(question),
+                "matched": isinstance(out, lb.Match),
+                "slot": out.fills.get("context", "")
+                if isinstance(out, lb.Match) else "",
+            })
+        rows[key] = phrases
     l2 = (
         len(rows) == 8
         and all(row["matched"] and row["slot"] == row["phrase"]
                 and row["read"] == ("energy", ("power", "time"),
                                     row["phrase"])
-                for row in rows.values()))
+                for phrases in rows.values() for row in phrases)
+        and all(phrases for phrases in rows.values()))
 
     stored = dmn.frame_domains(
         "derive energy from power and time across domains where the energy "
@@ -131,7 +139,7 @@ def context_language_report() -> Dict[str, Any]:
 
     report: Dict[str, Any] = {
         "shape": spec.render(),
-        "platform": slot_names,
+        "slots": slot_names,
         "contexts": rows,
         "boundaries": len(_BOUNDARIES),
         "checks": {

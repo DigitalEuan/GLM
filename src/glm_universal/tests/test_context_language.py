@@ -1,6 +1,9 @@
 """Tests for reading the declared contexts through the language descriptions.
 
 *Created 18 December 2026 (Phase 341).*
+
+*Last altered 18 December 2026 (Phase 342 review: every declared phrase is
+checked, the single-article boundary is tested, and the report field is read).*
 """
 from __future__ import annotations
 
@@ -33,14 +36,14 @@ def test_all_eight_contexts_are_read_through_the_description():
     spec = ld.DOMAINS_QUESTION
     assert len(cf.CONTEXTS) == 8
     for key, ctx in cf.CONTEXTS.items():
-        phrase = ctx.phrases[0]
-        question = ("derive energy from power and time across domains where "
-                    + phrase)
-        out = lb.match(spec, question)
-        assert isinstance(out, lb.Match), key
-        assert out.fills["context"] == phrase, key
-        assert dmn.read_question(question) == (
-            "energy", ("power", "time"), phrase), key
+        for phrase in ctx.phrases:
+            question = ("derive energy from power and time across domains "
+                        "where " + phrase)
+            out = lb.match(spec, question)
+            assert isinstance(out, lb.Match), key
+            assert out.fills["context"] == phrase, key
+            assert dmn.read_question(question) == (
+                "energy", ("power", "time"), phrase), key
     both = ("derive energy from power and time across domains where "
             "the energy is delivered over a time and the energy is stored "
             "in a capacitor")
@@ -64,7 +67,9 @@ def test_old_answers_probes_and_marks_hold():
         "is delivered over a time")
     assert stored.values["formula"] == "1/2 * power * time"
     assert delivered.values["formula"] == "power * time"
-    assert cl.context_language_report()["checks"]["old_ok"] is True
+    report = cl.context_language_report()
+    assert report["checks"]["old_ok"] is True
+    assert report["slots"] == ("target", "inputs", "context")
 
 
 def test_old_boundaries_inputs_and_no_context_are_unchanged():
@@ -77,6 +82,9 @@ def test_old_boundaries_inputs_and_no_context_are_unchanged():
     assert dmn.read_question(
         "express power in terms of energy and time across domains") == (
         "power", ("energy", "time"), None)
+    assert dmn.read_question(
+        "derive the a energy from the power across domains") == (
+        "a_energy", ("power",), None)
     assert dmn.read_question(
         "derive energy from power across domains") == (
         "energy", ("power",), None)

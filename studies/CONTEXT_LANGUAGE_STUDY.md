@@ -49,4 +49,6 @@ All five marks hold: L1-L5 met.
 
 Focused checks: `pytest src/glm_universal/tests/test_context_language.py src/glm_universal/tests/test_domains.py src/glm_universal/tests/test_context_frames.py src/glm_universal/tests/test_context_couplings.py src/glm_universal/tests/test_context_reading.py src/glm_universal/tests/test_language.py -q`, `study_manifest --check`, `brief --check`, `tools dates`, `git diff --check`.
 
+*Last altered 18 December 2026 (Phase 342 review: the target slot keeps its articles so read_question strips exactly one leading article as before; the report field is renamed to `slots`, every declared phrase is checked, the exact-path sources include `context_frames.py`, the language imports move to module level, and the generic matcher and list slot validations are tightened; 5 of 5 marks L1-L5 still met).*
+
 *Last altered 18 December 2026 (Phase 341).*

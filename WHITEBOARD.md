@@ -1,6 +1,18 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — Phase 341 review (18 December 2026, Phase 342)
+
+**The line.** Review the local Phase 341 commit, fix gaps, simplify, run the focused checks and push it.
+
+**What was fixed.** The target slot keeps its articles, so `read_question` strips exactly one leading article as the old parser did (`derive the a energy` gives `a_energy`). The report field `platform` becomes `slots`, every declared phrase is checked, and the exact-path sources include `context_frames.py`. `engineering.domains` moves the language imports to module level and removes a redundant input-count check. The generic matcher requires every following piece, not only every slot, to be optional before it skips an optional tail, and a `ListSlot` maximum cannot exceed its named items.
+
+**Seen.** Focused pytest passes 169/169 (`test_context_language.py`, `test_domains.py`, `test_context_frames.py`, `test_context_couplings.py`, `test_context_reading.py`, `test_language.py`); `context_language_report()` reports L1-L5 met with no float site; `study_manifest --check`, `brief --check`, `tools dates` and `git diff --check` pass.
+
+**Not run.** No held check ran and no Lean verification is claimed.
+
+**Next.** On `domain-wheels`: offer the declared contexts at a `nearest` tie (`which energy is meant?`), then take the naive control wheel pair by wheel pair.
+
 ## No round in flight — declared contexts read through the language descriptions (18 December 2026, Phase 341)
 
 **The line.** Take the next `domain-wheels` item: read the declared contexts through the language descriptions' slot shapes and keep the old parse boundaries and answers.

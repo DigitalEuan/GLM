@@ -45,6 +45,10 @@ the labels of §§2.4-2.5 lived in ``evaluation/domain_cases.py``, which was
 lost with this module and is not reconstructed here: without it D1 and D3
 are reported not measured (missed).*
 
+*Last altered 18 December 2026 (Phase 342 review: the language imports move
+to module level, the redundant input-count check is removed, and the target
+slot keeps articles so read_question strips exactly one leading article).*
+
 *Last altered 18 December 2026 (Phase 341: read_question reads the described
 DOMAINS_QUESTION shape and its declared context slot through
 language.build.match; the old parse boundaries are kept).*
@@ -63,6 +67,8 @@ from typing import (Any, Dict, FrozenSet, Iterable, List, Mapping, Optional,
                     Sequence, Tuple)
 
 from .. import integrity
+from ..language.build import Match, match
+from ..language.descriptions import DOMAINS_QUESTION
 from ..wheels import (ALL_WHEELS, DOMAIN_WHEELS, JUNCTIONS, NON_IDENTITIES,
                       ALIASES)
 from ..wheels.junctions import domain as _dj
@@ -478,8 +484,6 @@ def read_question(text: str) -> Optional[Tuple[str, Tuple[str, ...], Optional[st
     The shape is read off ``language.descriptions.DOMAINS_QUESTION`` by the
     generic slot-shape matcher; the declared context clause is carried in
     the ``context`` slot and read by :mod:`context_frames`."""
-    from ..language.build import Match, match
-    from ..language.descriptions import DOMAINS_QUESTION
     t = re.sub(r"\s+", " ", text.strip().lower().rstrip("?.! "))
     out = match(DOMAINS_QUESTION, t)
     if not isinstance(out, Match):
@@ -494,12 +498,9 @@ def read_question(text: str) -> Optional[Tuple[str, Tuple[str, ...], Optional[st
         if fills["context"]:
             return None
         where = None
-    target = _name(fills["target"])
     parts = [fills[name] for name in ("input1", "input2", "input3")
              if fills[name]]
-    if not 1 <= len(parts) <= 3:
-        return None
-    return target, tuple(_name(p) for p in parts), where
+    return _name(fills["target"]), tuple(_name(p) for p in parts), where
 
 
 def frame_domains(t: str):
