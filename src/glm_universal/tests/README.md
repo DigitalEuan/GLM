@@ -13,6 +13,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 18 December 2026 (Phase 335 review): added the row for `test_now_v4_parts.py` (10 tests) and noted the Phase 334 module's recovery-bound review.*
+
 *Last altered 17 December 2026 (Phase 319): the row for `test_yaml_tags.py` counts 30 tests — marks T1-T6 of `YAML_TAGS_STUDY.md` §1, the census of all 50 supplied YAML files with 0 explicit tags, the 7 positive and 5 negative controls, the harvest totals, the live check, the refusals, the old answers, no float site, and the stored measurement.*
 
 *Last altered 17 December 2026 (Phase 318): the row for `test_yaml_nodes.py` counts 25 tests — marks N1-N6 of `YAML_NODES_STUDY.md` §1, the 40 non-scalar nodes below the root of `LEECHLEAN_STUDY.yaml` (14 mappings, 26 sequences, 18 empty), the live source check, the 8 questions, the refusals, the old answers, no float site, and the stored measurement.*
@@ -471,6 +473,7 @@ if this README drifts from them.
 | `test_noisecore_engine.py` | 4 | Tests for the item's noise-core engine, digested against the tree's own | — |
 | `test_noisecore_primality.py` | 7 | Tests for the item's primality rule, measured against the tree's own | — |
 | `test_nowmoment_ladder.py` | 13 | Tests for the Construction Ladder's *rule*, read against the item's own table | — |
+| `test_now_v4_parts.py` | 10 | Tests for the self-contained parts of `HISTORY_RECORDED_NOW_V4_STUDY`: the exact level-64 rollback, recovery and audit, zero-storage replay and controls, the four-node network, and `tool nowmoment v4` | 18 December 2026 |
 | `test_operators.py` | 21 | Tests for the typed physical operators the formula-wheel item's Priority 5 asks for | — |
 | `test_planner_worker.py` | 2 | The fallback rule computes in a pool worker, not under a second pool | — |
 | `test_read_perspective.py` | 12 | Tests for the read perspective on a GLM sequence | — |

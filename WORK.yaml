@@ -461,6 +461,13 @@
 # RGB_STUDY §22; the item's own data stage remains study_drafted; the census
 # and full retake stay locked).
 #
+# Also 18 December 2026 (Phase 335 review: the Phase 334 commit is reviewed:
+# `recover_count` refuses targets, states and tick counts outside their
+# declared bounds, the tests check parity with `exact_real.DeltaSigma`, the
+# test README names `test_now_v4_parts.py`, and the intake record's `glm_use`
+# is refreshed to `tool nowmoment v4`; 10 focused tests pass and the review
+# commit is pushed).
+#
 # Also 18 December 2026 (Phase 334: owner direction D-009, `HISTORY_RECORDED_NOW_V4_STUDY`
 # self-contained parts: `reasoning/now_v4_parts.py` re-implements the Phase 3
 # four-node network and the Phase 5 256-tick zero-storage rollback exactly and
@@ -515,15 +522,15 @@
 # locked).
 
 schema: glm-work/v1
-last_altered: 18 December 2026  # Phase 334: history recorded now v4 self-contained parts (D-009)
+last_altered: 18 December 2026  # Phase 335 review: Phase 334 bounds and parity fixes
 
 # The active task card: tools brief prints this first.  The row names one
 # entry below; the focus, next action, files and checks stay structured.
 active_task:
   row: supplied-items
-  phase: 334
-  focus: "Take the self-contained parts of `HISTORY_RECORDED_NOW_V4_STUDY` under D-009: re-implement and wire the Phase 3 four-node network and the Phase 5 256-tick zero-storage rollback exactly, test the supplied figures and boundaries, and update the records."
-  next_action: "Take the `GLM_IMPROVEMENT_ROADMAP` P7 split next, keeping the 210 unresolved cells explicit; the remaining `HISTORY_RECORDED_NOW_V4_STUDY` phases stay open, Priority 2 and Priority 5 remain deferred and blocked, and the census and full retake stay locked."
+  phase: 335
+  focus: "Review the local Phase 334 commit with fresh eyes: validate clamp bounds in `recover_count`, add `exact_real.DeltaSigma` parity, refresh the `HISTORY_RECORDED_NOW_V4_STUDY` `glm_use` record, run the focused checks and push the review fixes."
+  next_action: "Take the `GLM_IMPROVEMENT_ROADMAP` P7 split next, keeping the 210 unresolved cells explicit and reconciling them with the current 308 unresolved after the Phase 93 nested gate; the remaining `HISTORY_RECORDED_NOW_V4_STUDY` phases stay open, Priority 2 and Priority 5 remain deferred and blocked, and the census and full retake stay locked."
   files:
     - WORK.yaml
     - STATUS.md

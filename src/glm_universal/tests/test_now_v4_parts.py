@@ -1,6 +1,7 @@
 """Tests for the self-contained parts of HISTORY_RECORDED_NOW_V4_STUDY.
 
-*Created 18 December 2026 (Phase 334, owner direction D-009).*
+*Created 18 December 2026 (Phase 334, owner direction D-009). Last altered
+18 December 2026 (Phase 335 review): recovery bounds and DeltaSigma parity.*
 """
 
 from __future__ import annotations
@@ -11,6 +12,7 @@ from pathlib import Path
 import pytest
 
 from glm_universal import constants
+from glm_universal.reasoning import exact_real as xr
 from glm_universal.reasoning import exactness
 from glm_universal.reasoning import now_receipt as nr
 from glm_universal.reasoning import now_v4_parts as parts
@@ -53,6 +55,20 @@ def test_recovery_and_audit_are_exact_and_refuse_a_bad_state():
     assert got["audit_matches"] is True
     with pytest.raises(ValueError, match="not an accumulator"):
         parts.recover_count(target_value, 256, state + Fraction(1, 7))
+    with pytest.raises(ValueError, match="target"):
+        parts.recover_count(Fraction(1), 256, state)
+    with pytest.raises(ValueError, match="ticks"):
+        parts.recover_count(target_value, -1, state)
+    with pytest.raises(ValueError, match="state"):
+        parts.recover_count(target_value, 256, Fraction(-1, 2))
+    modulator = xr.DeltaSigma(target_value)
+    modulator.run(256)
+    assert modulator.state == state
+    assert modulator.emitted == 181
+    partial = xr.DeltaSigma(target_value)
+    partial.run(100)
+    assert str(partial.state) == got["rollback_state"]
+    assert partial.emitted == 70
 
 
 def test_zero_storage_replay_matches_and_controls_separate():

@@ -455,23 +455,23 @@ items:
   glm_gain:
     gives: 'the item''s own rule audited against its own table: the five rungs with the ambiguity
       it gives each, its six rows verbatim, and the rule applied as written, so its claim of 6 of
-      6 resolves is read as 1 of 6; and the self-contained v4 parts re-implemented: the Phase 5
-      256-tick zero-storage rollback on the exact level-64 sqrt(2)/2 surrogate and the Phase 3
-      four-node network with declared 24-coordinate seeds'
-    reaches: 'tool nowmoment ladder prints the rungs, the rows and the rule, and declares its five
+      6 resolves is read as 1 of 6; and the self-contained v4 parts re-implemented: the Phase 5 256-tick
+      zero-storage rollback on the exact level-64 sqrt(2)/2 surrogate and the Phase 3 four-node network
+      with declared 24-coordinate seeds'
+    reaches: tool nowmoment ladder prints the rungs, the rows and the rule, and declares its five
       marks before the figures; reasoning/nowmoment_ladder.py behind it; tool nowmoment v4 (network
-      and rollback) answers from reasoning/now_v4_parts.py'
+      and rollback) answers from reasoning/now_v4_parts.py
     shows: 'nowmoment_ladder.audit: the rule own rate is 1 of 6 against the item 6 of 6; tool nowmoment-ladder
       prints 3/5 marks met and misses N3 and N4; NOWMOMENT_V4_PARTS_STUDY holds 6 of 6 marks P1-P6,
       and tool nowmoment v4 prints 6/6 marks with 181/70 emitted and the four-node total TAX strictly
       increasing'
   disposition:
     decision: helps
-    basis: 'Its own rule yields 1 of 6 where the item claims 6 of 6 (audited 9 December 2026,
-      `NOWMOMENT_V4_STUDY`); owner direction D-009 (17 December 2026) then took only the
-      self-contained Phase 3 four-node network and Phase 5 256-tick zero-storage rollback, which
-      were re-implemented, tested and wired on 18 December 2026 (Phase 334, NOWMOMENT_V4_PARTS_STUDY);
-      Phase 1 query loop and Phase 2 escalation remain open, and no Lean verification is claimed.'
+    basis: Its own rule yields 1 of 6 where the item claims 6 of 6 (audited 9 December 2026, `NOWMOMENT_V4_STUDY`);
+      owner direction D-009 (17 December 2026) then took only the self-contained Phase 3 four-node
+      network and Phase 5 256-tick zero-storage rollback, which were re-implemented, tested and wired
+      on 18 December 2026 (Phase 334, NOWMOMENT_V4_PARTS_STUDY); Phase 1 query loop and Phase 2 escalation
+      remain open, and no Lean verification is claimed.
     date: 18 December 2026
   stage: study_drafted
   studies:
@@ -501,13 +501,16 @@ items:
     detail: 'passed: 10 tests (Phase 3 four-node network and Phase 5 zero-storage rollback)'
     date: 18 December 2026
   glm_use:
-    command: python3 src/GLM.py -q "what is the nowmoment ladder"
-    date: 13 December 2026
-    shows: 'the question reaches the ladder through the toolbox: marks 3/5, N3 and N4 named'
+    command: .venv/bin/python src/GLM.py -q "run the nowmoment v4 parts"
+    date: 18 December 2026
+    shows: 'tool nowmoment v4 answers from reasoning/now_v4_parts.py: 6/6 marks, level-64 rollback
+      with 181 and 70 emitted, and the four-node network strictly increasing'
     status: pass
-    output: 'ANSWER  nowmoment ladder: the supplied table''s 6 queries resolve 6/6 under the item''s
-      reading and 1/6 under the rule; 1 consistent, 3 impossible and 2 at a rung that carries no number;
-      marks 3/5 met, missed N3, N4 [read as `tool nowmoment ladder`]'
+    output: 'ANSWER  nowmoment v4 parts: marks 6/6 met. Rollback: 256 ticks on the level-64 exact
+      sqrt(2)/2 surrogate emits 181; the state recovers 181 and audit matches True; replay to tick
+      100 emits 70 in 100 steps with 0 stored ticks and matches True. Four-node network: 4 nodes,
+      4 edges, 3 steps; total TAX non-decreasing True and strictly increasing True; zero-seed control
+      flat True. [read as `tool nowmomen'
   parts:
   - part: the differential tax max(0, dTAX)
     status: closed
@@ -518,21 +521,20 @@ items:
     status: absorbed
     studies:
     - NOWMOMENT_V4_PARTS_STUDY
-    note: '18 December 2026 (D-009): the supplied 4-node graph and weights are re-implemented;
-      the supplied initial compositions and read-quantum surrogate are absent and its TAX rationals
-      are truncated, so the study declares four 24-coordinate seeds and measures the qualitative
-      claim: active total TAX strictly increases over 3 steps and the zero-seed control is flat'
+    note: '18 December 2026 (D-009): the supplied 4-node graph and weights are re-implemented; the
+      supplied initial compositions and read-quantum surrogate are absent and its TAX rationals are
+      truncated, so the study declares four 24-coordinate seeds and measures the qualitative claim:
+      active total TAX strictly increases over 3 steps and the zero-seed control is flat'
     absorbed_into:
     - reasoning/now_v4_parts
   - part: 'Phase 5: the 256-tick zero-storage rollback'
     status: absorbed
     studies:
     - NOWMOMENT_V4_PARTS_STUDY
-    note: '18 December 2026 (D-009): the supplied figures identify the exact level-64 dyadic
-      surrogate of sqrt(2)/2; replay reproduces the final state and 181 emitted and the tick-100
-      state and 70 emitted in 100 steps with 0 stored ticks; recovery and audit are exact; this is
-      deterministic O(k) replay, not instant rollback and not a claim that the state identifies
-      the history'
+    note: '18 December 2026 (D-009): the supplied figures identify the exact level-64 dyadic surrogate
+      of sqrt(2)/2; replay reproduces the final state and 181 emitted and the tick-100 state and 70
+      emitted in 100 steps with 0 stored ticks; recovery and audit are exact; this is deterministic
+      O(k) replay, not instant rollback and not a claim that the state identifies the history'
     absorbed_into:
     - reasoning/now_v4_parts
   - part: the query-loop integration ("6 of 6 resolved")
@@ -563,28 +565,24 @@ items:
     found no other collision among the files this round created -- every one of them is new against
     the branch head -- and the one file that was clobbered, `tests/test_construction_ladder.py`, is
     restored and passing (47 tests).'
-  - 're-implemented 18 December 2026 (Phase 334, D-009): reasoning/now_v4_parts.py carries the
-    self-contained Phase 3 four-node network and Phase 5 256-tick zero-storage rollback, with
-    `tool nowmoment v4` and English routes. Phase 5: the supplied figures identify the exact
-    level-64 dyadic surrogate of sqrt(2)/2; final state 348326116956449/18014398509481984 and 181
-    emitted bits reproduced; recovery 181 and audit exact; replay to tick 100 gives
-    819356085850600505/1152921504606846976 and 70 emitted bits in 100 steps with 0 stored ticks;
-    tick-99 and level-53 controls differ. Phase 3: the supplied graph and weights are used with
-    declared 24-coordinate seeds because the document gives neither seeds nor a read quantum and
-    truncates its TAX table; active total TAX strictly increases over 3 steps from
-    4127542935/268435456 to 68561797758543/4194304000000, topology unchanged, zero-seed control
-    flat at 0. NOWMOMENT_V4_PARTS_STUDY holds 6 of 6 marks P1-P6; test_now_v4_parts.py has 10
-    tests; no Lean verification is claimed and no held check runs.'
-  last_action: '18 December 2026 (Phase 334): owner direction D-009 taken -- the Phase 3 four-node
-    network and Phase 5 256-tick zero-storage rollback are re-implemented exactly in
-    reasoning/now_v4_parts.py, wired as `tool nowmoment v4` with network and rollback arguments and
-    English routes; NOWMOMENT_V4_PARTS_STUDY holds 6 of 6 marks P1-P6 with 10 tests; the item stays
-    study_drafted in ToDo with the query-loop and higher-lattice parts open; no held check and no
-    Lean verification'
-  next_step: 'D-009 self-contained parts done (NOWMOMENT_V4_PARTS_STUDY, 6 of 6 marks P1-P6, 10
-    tests, `tool nowmoment v4`). The Phase 1 query loop and Phase 2 32D/48D escalation remain open:
-    the supplied item carries no code for either; Phase 1 earlier audit found its rule yields 1/6
-    against the item 6/6; no Lean verification is claimed; run no held checks.'
+  - 're-implemented 18 December 2026 (Phase 334, D-009): reasoning/now_v4_parts.py carries the self-contained
+    Phase 3 four-node network and Phase 5 256-tick zero-storage rollback, with `tool nowmoment v4`
+    and English routes. Phase 5: the supplied figures identify the exact level-64 dyadic surrogate
+    of sqrt(2)/2; final state 348326116956449/18014398509481984 and 181 emitted bits reproduced; recovery
+    181 and audit exact; replay to tick 100 gives 819356085850600505/1152921504606846976 and 70 emitted
+    bits in 100 steps with 0 stored ticks; tick-99 and level-53 controls differ. Phase 3: the supplied
+    graph and weights are used with declared 24-coordinate seeds because the document gives neither
+    seeds nor a read quantum and truncates its TAX table; active total TAX strictly increases over
+    3 steps from 4127542935/268435456 to 68561797758543/4194304000000, topology unchanged, zero-seed
+    control flat at 0. NOWMOMENT_V4_PARTS_STUDY holds 6 of 6 marks P1-P6; test_now_v4_parts.py has
+    10 tests; no Lean verification is claimed and no held check runs.'
+  last_action: '18 December 2026: GLM use pass: .venv/bin/python src/GLM.py -q "run the nowmoment
+    v4 parts" -- tool nowmoment v4 answers from reasoning/now_v4_parts.py: 6/6 marks, level-64 rollback
+    with 181 and 70 emitted, and the four-node network strictly increasing'
+  next_step: 'D-009 self-contained parts done (NOWMOMENT_V4_PARTS_STUDY, 6 of 6 marks P1-P6, 10 tests,
+    `tool nowmoment v4`). The Phase 1 query loop and Phase 2 32D/48D escalation remain open: the supplied
+    item carries no code for either; Phase 1 earlier audit found its rule yields 1/6 against the item
+    6/6; no Lean verification is claimed; run no held checks.'
 - id: R_Calculus
   path: done/R_Calculus
   kind: code
@@ -2010,18 +2008,18 @@ items:
     evidence suite) and a table of Smith-chart matching candidates.
   glm_gain:
     gives: a formula answer read from 3,370 Smith-chart candidates, exact magnitude, quarter-turn
-      phase and integer or rational powers, and the 41 preregistered formula-wheel cases through
-      the exact standalone reference, raw EXT10, EXT10 + rank/P/T/C and the full 24-coordinate carrier
-    reaches: as `tool derive`'s formula wheels, `engineering/operators.py` and `tool formula wheel layers`
-      behind `engineering/formula_wheel_adapter.py` and the envelope schema in `engineering/study.py`
+      phase and integer or rational powers, and the 41 preregistered formula-wheel cases through the
+      exact standalone reference, raw EXT10, EXT10 + rank/P/T/C and the full 24-coordinate carrier
+    reaches: as `tool derive`'s formula wheels, `engineering/operators.py` and `tool formula wheel
+      layers` behind `engineering/formula_wheel_adapter.py` and the envelope schema in `engineering/study.py`
     shows: FORMULA_WHEEL_OPERATORS_STUDY's marks and FORMULA_WHEEL_LAYERS_STUDY's four marks; the
       ranking part waits on the owner's measured traces
   disposition:
     decision: helps
     basis: The formula wheels are absorbed and the typed operators are built (`engineering/operators.py`,
       Priority 5, 9 December 2026); under D-008 the read-only four-layer adapter and the eleven-field
-      envelope schema were added on 17 December 2026; the open ranking part needs calibrated VNA
-      traces the session does not have.
+      envelope schema were added on 17 December 2026; the open ranking part needs calibrated VNA traces
+      the session does not have.
     date: 17 December 2026
   stage: study_drafted
   studies:
@@ -2061,8 +2059,8 @@ items:
     - FORMULA_WHEEL_LAYERS_STUDY
     note: '17 December 2026 (D-008 4.1): the read-only adapter adds the exact standalone reference
       (41/41 dimensional and 41/41 derivable under both policies, protocol and source hashes matching
-      the record), raw EXT10 (41/41 agreement), EXT10 + rank/P/T/C (19/41 held, 31/41 agreeing)
-      and the full 24-coordinate carrier (19/41 held, 31/41 agreeing; 40/40 quantity carriers round-trip)'
+      the record), raw EXT10 (41/41 agreement), EXT10 + rank/P/T/C (19/41 held, 31/41 agreeing) and
+      the full 24-coordinate carrier (19/41 held, 31/41 agreeing; 40/40 quantity carriers round-trip)'
     absorbed_into:
     - engineering/wheels
     - engineering/speak
@@ -2073,10 +2071,10 @@ items:
     status: closed
     studies:
     - FORMULA_WHEEL_LAYERS_STUDY
-    note: '17 December 2026 (D-008 4.2): the eleven fields of the session record section 9 are
-      formalized as a lightweight schema check in engineering/study.py against the four existing
-      producer protocol hashes and the supplied formula reference hash; malformed envelopes are
-      refused; no held check is run'
+    note: '17 December 2026 (D-008 4.2): the eleven fields of the session record section 9 are formalized
+      as a lightweight schema check in engineering/study.py against the four existing producer protocol
+      hashes and the supplied formula reference hash; malformed envelopes are refused; no held check
+      is run'
   - part: the blind ranking of glm_smith_matching_candidates.csv
     status: open
     studies:
@@ -2118,37 +2116,36 @@ items:
     of returning a float: |1 + j| and sqrt(1 + j) refuse, while |3 + 4j| = 5 and sqrt(3 + 4j) = 2
     + j are exact. 17 operator checks hold and 21 tests pass. The module is not absorbed through the
     gates and owes its Lean file.'
-  - 'built and checked 17 December 2026 (Phase 332, D-008 4.1 and 4.2): the read-only adapter
-    `engineering/formula_wheel_adapter.py` runs the 41 preregistered cases through the exact
-    standalone reference (41/41 dimensional and 41/41 derivable under SI and explicit; protocol
-    hash eb5112... and source SHA-256 matching the supplied record), raw EXT10 (41/41 agreement),
-    EXT10 + rank/P/T/C (19/41 held, 31/41 agreeing) and the full 24-coordinate carrier on the 2-adic
-    digit stack with Golay MOG facets (19/41 held, 31/41 agreeing; 40/40 quantity carriers round-trip);
-    the ten stricter mismatches are the vector and contraction laws where scalar dimension does not
-    include rank or parity. `engineering/study.py` formalizes the eleven evidence-envelope fields
-    and validates the four producer envelopes against their existing protocol hashes, refusing
-    missing fields, malformed digests and changed hashes. `tool formula wheel layers` answers with
-    its English route; `FORMULA_WHEEL_LAYERS_STUDY` holds 4 of 4 marks L1-L4 and 5 focused tests
-    pass. Priority 2 and Priority 5 remain deferred and blocked; no RF validation or Lean
-    verification is claimed.'
-  - 'reviewed 18 December 2026 (Phase 333): the read-only loader disables bytecode writing, so
-    the supplied formula_wheel folder keeps no `__pycache__` and stays byte-identical; the
-    protocol hash has one definition (study.FORMULA_REFERENCE_HASH), the repeated case-sense code
-    is shared, the module text states the eleven-field envelope, and the read-only test snapshots
-    the whole supplied folder and the register before and after a fresh load. Layer counts are
-    unchanged (reference 41/41 both policies, raw EXT10 41/41 agreement, EXT10 + rank/P/T/C and
-    full carrier 19/41 held and 31/41 agreeing, 40/40 carriers round-trip); 5 tests pass.'
+  - 'built and checked 17 December 2026 (Phase 332, D-008 4.1 and 4.2): the read-only adapter `engineering/formula_wheel_adapter.py`
+    runs the 41 preregistered cases through the exact standalone reference (41/41 dimensional and
+    41/41 derivable under SI and explicit; protocol hash eb5112... and source SHA-256 matching the
+    supplied record), raw EXT10 (41/41 agreement), EXT10 + rank/P/T/C (19/41 held, 31/41 agreeing)
+    and the full 24-coordinate carrier on the 2-adic digit stack with Golay MOG facets (19/41 held,
+    31/41 agreeing; 40/40 quantity carriers round-trip); the ten stricter mismatches are the vector
+    and contraction laws where scalar dimension does not include rank or parity. `engineering/study.py`
+    formalizes the eleven evidence-envelope fields and validates the four producer envelopes against
+    their existing protocol hashes, refusing missing fields, malformed digests and changed hashes.
+    `tool formula wheel layers` answers with its English route; `FORMULA_WHEEL_LAYERS_STUDY` holds
+    4 of 4 marks L1-L4 and 5 focused tests pass. Priority 2 and Priority 5 remain deferred and blocked;
+    no RF validation or Lean verification is claimed.'
+  - 'reviewed 18 December 2026 (Phase 333): the read-only loader disables bytecode writing, so the
+    supplied formula_wheel folder keeps no `__pycache__` and stays byte-identical; the protocol hash
+    has one definition (study.FORMULA_REFERENCE_HASH), the repeated case-sense code is shared, the
+    module text states the eleven-field envelope, and the read-only test snapshots the whole supplied
+    folder and the register before and after a fresh load. Layer counts are unchanged (reference 41/41
+    both policies, raw EXT10 41/41 agreement, EXT10 + rank/P/T/C and full carrier 19/41 held and 31/41
+    agreeing, 40/40 carriers round-trip); 5 tests pass.'
   last_action: '18 December 2026 (Phase 333): the Phase 332 split is reviewed -- the adapter disables
-    bytecode writing while loading the supplied script, so the item folder stays byte-identical
-    without a `__pycache__`; the protocol hash has one definition, the case-sense helper is shared,
-    the module text states the eleven-field schema, and the read-only test snapshots the whole
-    supplied folder and register; 5 focused tests pass; the record stays study_drafted with
-    Priority 2 and Priority 5 deferred and blocked'
-  next_step: 'D-008 4.1 and 4.2 are done (FORMULA_WHEEL_LAYERS_STUDY, 4 of 4 marks L1-L4, 5 tests).
-    Priority 2 (blind RF ranking on calibrated VNA S11(f) traces / real load) and Priority 5
-    (explicit physical operators in Lean) remain deferred and blocked in this ledger; claim no
-    measured RF validation or Lean verification; the supplied 06 and 08 scripts still fail on
-    unsupplied modules; run no held checks.'
+    bytecode writing while loading the supplied script, so the item folder stays byte-identical without
+    a `__pycache__`; the protocol hash has one definition, the case-sense helper is shared, the module
+    text states the eleven-field schema, and the read-only test snapshots the whole supplied folder
+    and register; 5 focused tests pass; the record stays study_drafted with Priority 2 and Priority
+    5 deferred and blocked'
+  next_step: D-008 4.1 and 4.2 are done (FORMULA_WHEEL_LAYERS_STUDY, 4 of 4 marks L1-L4, 5 tests).
+    Priority 2 (blind RF ranking on calibrated VNA S11(f) traces / real load) and Priority 5 (explicit
+    physical operators in Lean) remain deferred and blocked in this ledger; claim no measured RF validation
+    or Lean verification; the supplied 06 and 08 scripts still fail on unsupplied modules; run no
+    held checks.
 - id: glm_vision_experiments_v14
   path: done/glm_vision_experiments_v14.py
   kind: code

@@ -1,6 +1,18 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — Phase 334 reviewed and pushed (18 December 2026, Phase 335)
+
+**The line.** Review the local Phase 334 commit with fresh eyes: fix gaps, simplify unnecessary parts, run the focused checks and push it to GitHub.
+
+**What was fixed.** `recover_count` now validates its target, tick count and state (`target` in `[0, 1)`, non-negative ticks, `state` in `[0, 1)`) and still refuses a state that does not fit the accumulator. The test suite checks those bounds and adds parity against `exact_real.DeltaSigma` at 256 and 100 ticks. The test README row for `test_now_v4_parts.py` is added, and the `HISTORY_RECORDED_NOW_V4_STUDY` `glm_use` record now runs `tool nowmoment v4` instead of the older ladder command.
+
+**Seen.** Focused pytest passes 23/23 (`test_now_v4_parts.py` 10/10 and `test_nowmoment_ladder.py` 13/13); `intake use` recorded a pass for `run the nowmoment v4 parts`; `study_manifest --check`, `brief --check`, `intake check`, `tools dates` and `git diff --check` are checked before the push.
+
+**Not run.** No held check ran and no Lean verification is claimed.
+
+**Next.** Take the `GLM_IMPROVEMENT_ROADMAP` P7 split with the 210 unresolved cells explicit; Phase 1 and Phase 2 of `HISTORY_RECORDED_NOW_V4_STUDY` stay open, and the census and full retake stay locked.
+
 ## No round in flight — `HISTORY_RECORDED_NOW_V4_STUDY` self-contained parts (18 December 2026, Phase 334)
 
 **The line.** Take owner direction D-009: re-implement, test and wire only the self-contained parts of `HISTORY_RECORDED_NOW_V4_STUDY` — the Phase 3 four-node network and the Phase 5 256-tick zero-storage rollback — and keep the other phases open.

@@ -34,7 +34,9 @@ and the level-53 surrogate) give different states.  The module does not claim
 that the state identifies the history; that boundary is ``NOW_RECEIPT_STUDY``.
 
 Exact throughout: ``int`` and :class:`fractions.Fraction` only (D7).
-*Created 18 December 2026 (Phase 334, owner direction D-009).*
+*Created 18 December 2026 (Phase 334, owner direction D-009). Last altered
+18 December 2026 (Phase 335 review): ``recover_count`` refuses a target,
+state or tick count outside its declared bounds.*
 """
 
 from __future__ import annotations
@@ -130,7 +132,15 @@ def recover_count(target_value: Fraction, ticks: int,
     must be an exact non-negative integer; otherwise the state does not fit
     and the call refuses instead of rounding.
     """
-    value = Fraction(ticks) * Fraction(target_value) - Fraction(state)
+    target_value = Fraction(target_value)
+    if not 0 <= target_value < 1:
+        raise ValueError("recover_count: target must lie in [0, 1)")
+    if ticks < 0:
+        raise ValueError("recover_count: ticks must be non-negative")
+    state = Fraction(state)
+    if not 0 <= state < 1:
+        raise ValueError("recover_count: state must lie in [0, 1)")
+    value = Fraction(ticks) * target_value - state
     if value.denominator != 1 or value < 0:
         raise ValueError(
             "recover_count: the state is not an accumulator for this target "
