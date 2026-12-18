@@ -946,7 +946,11 @@ that need deeper investigation and fixing/testing.
    shell too: `entry shell_counts 24` → 16,773,120, by a rule worked out from
    the definition and read back at every weight the code has, at 131,009
    machine steps in one walk of the census and 131,038 in a plan (measured 13 December
-   2026; `TOOL_MACHINE_STUDY.md` §7.4.1). The shells beyond the second are
+   2026; `TOOL_MACHINE_STUDY.md` §7.4.1). Since Phase 357 GLM-BAT counts the third
+   shell too: `entry shell_counts 32` → 398,034,000, by a rule worked out from
+   the definition and read back at every weight the code has, at 131,038
+   machine steps in a plan (one walk of the census; measured 18 December
+   2026; `TOOL_MACHINE_STUDY.md` §7.4.4). The shells beyond the third are
    still counted by the tool and not by the machine. Since Phase 165 the minimal shell is proved
    both ways and its 196,560 is a theorem (`LEECH_KISSING_STUDY.md`); since
    Phase 180 the procedure is proved correct for every shell and the first

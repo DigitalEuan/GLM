@@ -3,6 +3,11 @@ out (Phase 163).
 
 *Created 19 October 2026.* Last altered 19 October 2026 (Phase 166: ``pi`` summed by the machine; the kissing number's REM line cites ``GLM.LeechKissing``).
 
+*Last altered 18 December 2026 (Phase 357: the machine counts the third Leech
+shell too -- ``entry shell_counts 32`` -- from the same census, by a rule
+worked out from the lattice's definition and read back at every weight the
+code has).*
+
 *Last altered 13 December 2026 (Phase 232: the review of Phase 231 -- one
 site checks a root (``_sqrt_lines``), each real's enclosure is written once per
 program, and a program that asks two shells walks the Golay code once).*
@@ -82,7 +87,10 @@ that what the GLM answers is what its own machine computed
   16,773,120 vectors): the census is the same -- and it is walked once however
   many shells a program asks (Phase 232) -- and the shapes rule is worked
   out from the lattice's definition and read back at every weight the code
-  has (``studies/TOOL_MACHINE_STUDY.md`` §7.4).  The shells beyond it are
+  has (``studies/TOOL_MACHINE_STUDY.md`` §7.4).  Since Phase 357 the machine
+  counts the **third** shell too (``entry shell_counts 32``, the tool's norm
+  32: 398,034,000 vectors), again from the census and a rule read back at
+  every weight the code has (§7.4.4).  The shells beyond the third are
   counted by :mod:`glm_universal.reasoning.leech_shells` for the tool's own
   answer, but not by this machine: in a chain they stay carried.
 * **The rest.**  A conversion is the amount (read from the question) times the
@@ -276,7 +284,8 @@ def handles(step) -> bool:
         if kind == "llvq":
             return tuple(r[2:4]) == ("value", "kissing_number") or \
                 tuple(r[2:5]) in (("entry", "shell_counts", "16"),
-                                  ("entry", "shell_counts", "24")) or \
+                                  ("entry", "shell_counts", "24"),
+                                  ("entry", "shell_counts", "32")) or \
                 (len(r) > 5 and tuple(r[3:6]) == ("value", "kissing_number"))
         expr = args[1] if kind == "convergent" else args[0]
         return enclosure_kind(str(expr)) is not None
@@ -301,6 +310,22 @@ def _census_line(b) -> str:
         return "REM the census is walked above: its counters are read again"
     _used(b).add("GOLAY")
     return "CALL :GOLAY"
+
+
+def _shell_lines(b, t: str, why: str, rows: str, twelve: bool = False) -> None:
+    """Write one Leech shell's rule: what it counts, the census (walked once
+    per program), the counters the rule reads, checked, and the rule itself
+    as one line.  ``twelve`` asks the census for the dodecad counter
+    (Phase 230; the one site the shell rules write their counters, Phase 357
+    review)."""
+    checks = ["IF %YNALL% NEQ 4096 EXIT /B 2"]
+    if twelve:
+        checks += ["IF %YN8% NEQ 759 EXIT /B 2",
+                   "IF %YN12% NEQ 2576 EXIT /B 2"]
+    b.lines += [f"REM {why}", _census_line(b)] + checks + [
+        f"SET /A {t}N={rows}", f"SET /A {t}D=1"]
+    if twelve:
+        _used(b).add("GOLAY12")
 
 
 def _sqrt_lines(b, m: int, why: str) -> None:
@@ -746,27 +771,37 @@ def _figure(b, kind: str, args, sel: Sequence[str], k: int) -> str:
             raise Unsaid("best selector")
         return t
     if kind == "llvq":
+        if tuple(sel) == ("entry", "shell_counts", "32"):
+            _shell_lines(
+                b, t,
+                "the third shell (sum of squares 64): the Golay code counted "
+                "from its generator rows, then the lattice's next shell by "
+                "parity -- odd parity 48576 on every codeword; even parity "
+                "170064 on the zero word, 62464 on an octad, 49152 on a "
+                "dodecad, 32768 on a weight-16 word (as many words as octads, "
+                "complements pairing them) and 0 on the all-ones word, so "
+                "95232 per octad and 170064 on the zero word; the rule is "
+                "worked out from the definition "
+                "(studies/TOOL_MACHINE_STUDY.md 7.4)",
+                "48576*YNALL+170064+95232*YN8+49152*YN12", twelve=True)
+            return t
         if tuple(sel) == ("entry", "shell_counts", "24"):
-            b.lines += [
-                "REM the second shell: the Golay code counted from its "
+            _shell_lines(
+                b, t,
+                "the second shell: the Golay code counted from its "
                 "generator rows, then the lattice's next shell by parity -- "
                 "even parity 4096 on an octad and 2048 on a dodecad, odd "
                 "parity 24 + 2024 = 2048 on every codeword; the rule is "
                 "worked out from the definition "
                 "(studies/TOOL_MACHINE_STUDY.md 7.4)",
-                _census_line(b),
-                "IF %YNALL% NEQ 4096 EXIT /B 2",
-                "IF %YN8% NEQ 759 EXIT /B 2",
-                "IF %YN12% NEQ 2576 EXIT /B 2",
-                f"SET /A {t}N=4096*YN8+2048*YN12+2048*YNALL",
-                f"SET /A {t}D=1"]
-            _used(b).add("GOLAY12")
+                "4096*YN8+2048*YN12+2048*YNALL", twelve=True)
             return t
         if not (tuple(sel) == ("value", "kissing_number")
                 or tuple(sel) == ("entry", "shell_counts", "16")):
             raise Unsaid("a Leech shell the machine does not count")
-        b.lines += [
-            "REM the Golay code counted from its generator rows "
+        _shell_lines(
+            b, t,
+            "the Golay code counted from its generator rows "
             "(GLM.LeechMachine.machine_octads), then the minimal vectors "
             "of the Leech lattice by their three shapes, proved both ways "
             "from the lattice's definition (GLM.LeechKissing.minimal_iff), "
@@ -774,10 +809,7 @@ def _figure(b, kind: str, args, sel: Sequence[str], k: int) -> str:
             "patterns on each octad, 4 sign pairs on each pair of "
             "coordinates, and 24 positions for the odd shape on each "
             "codeword",
-            _census_line(b),
-            "IF %YNALL% NEQ 4096 EXIT /B 2",
-            f"SET /A {t}N=128*YN8+4*(24*23/2)+24*YNALL",
-            f"SET /A {t}D=1"]
+            "128*YN8+4*(24*23/2)+24*YNALL")
         return t
     if kind == "gates":
         if how != "value" or len(sel) != 2 or sel[1] != "moves":

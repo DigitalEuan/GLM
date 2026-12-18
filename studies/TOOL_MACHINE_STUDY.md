@@ -183,8 +183,8 @@ rule this round declared and counted every shell; Phase 166
 * *`π`'s enclosure is a declared constant (Mathlib's proved bounds), where a
   series the machine sums would make it computed like `e`* (the line Phase 166
   quotes and took).
-* The Leech shells beyond the second one (GLM-BAT counts the minimal shell
-  and, since Phase 230, the second: §7.4.1).
+* The Leech shells beyond the third one (GLM-BAT counts the minimal shell,
+  and since Phase 230 the second: §7.4.1; since Phase 357 the third: §7.4.4).
 * The census cached by digest: a kissing-number question costs machine steps.
   *Re-read 12 December 2026 (Phase 229):* the program the tree generates halts
   after **327,534** steps in both the plain and the jumped reading, so the
@@ -197,6 +197,10 @@ rule this round declared and counted every shell; Phase 166
   holds the re-takes.
 * The typed planner's plans said as GLM-BAT (ordering and extremum, linear,
   Bezout, factorise, substrate facts).
+
+*Last altered 18 December 2026 (Phase 357: §7.4.4 new -- GLM-BAT counts the
+third Leech shell, 398,034,000 from the same census, by a rule worked out from
+the definition; 131,038 steps in a plan, the same as the second shell).*
 
 *Last altered 13 December 2026 (Phase 230: §7.4.1 new -- GLM-BAT counts the
 second Leech shell, 16,773,120 from the same census, by a rule worked out from
@@ -374,6 +378,73 @@ ratio once against 183 on the 18-step question, and seven lines of duplicated
 witness check removed from the module.
 
 *Last altered 13 December 2026 (Phase 232).*
+
+### 7.4.4 The third shell, counted by the machine (Phase 357)
+
+**What is counted now.** `tool llvq` counts the third shell too, from the Golay
+code's weight census: 398,034,000 vectors of the tool's norm 32 (sum of
+squares 64), as `reasoning/leech_shells.py` counts it from the definition.
+GLM-BAT counted the minimal shell and, since Phase 230, the second; it counts
+the third now (`entry shell_counts 32`), worked out from the code's own
+generator rows, and in a plan that step is computed, not carried.
+
+**The rule, worked out from the definition.** For the third shell the sum of
+squares is 64. The pattern counts per codeword of weight `w` were read first
+as exploration (`leech_shells.pattern_count`); the rule below was then worked
+out and the marks written before the machine's program was run.
+
+* *Odd parity* — every coordinate is odd, so each is at least 1 in absolute
+  value and the excess is 8 for ±3, 24 for ±5 and 48 for ±7, summing to 40.
+  The count is the same on every codeword: **48,576**.
+* *Even parity* — the count depends on the weight of the codeword: **170,064**
+  on the zero word, **62,464** on an octad (w = 8), **49,152** on a dodecad
+  (w = 12), **32,768** on a weight-16 word and 0 on the all-ones word. The
+  extended Golay code pairs each octad with its weight-16 complement, so the
+  two weights number the same 759 codewords.
+* The third shell is therefore
+  `48,576·YNALL + 170,064 + (62,464 + 32,768)·YN8 + 49,152·YN12`
+  `= 48,576·4096 + 170,064 + 95,232·759 + 49,152·2576`
+  `= 198,967,296 + 170,064 + 72,281,088 + 126,615,552 = 398,034,000`.
+
+`GLM-BAT` writes it as one line,
+`48576*YNALL+170064+95232*YN8+49152*YN12`, and checks the three counters the
+line reads (4096 codewords, 759 octads, 2576 dodecads).
+
+**The marks, declared before the run** (D13).
+
+| mark | what it asks | pass mark | read |
+|---|---|---|---|
+| **T1** | the machine reaches the third shell from the census alone | halts, exit 0, output `398034000/1` | met: **131,038** steps in a one-step plan, output `398034000/1`, exit 0; the program the plan builds is one walk of the census, and the standalone one-walk program halts at **131,009** steps |
+| **T2** | the census it walks is the code's | 4,096 codewords, 759 octads, 2,576 dodecads, checked in the program | met: exit 0, no check fired |
+| **T3** | the rule is the definition's count at every weight, parity by parity | 5 of 5 for each parity | met |
+| **T4** | the rule is complete and sums to the shell | 5 weights = the census; total = `shell_count(4)` = 398,034,000 | met |
+| **T5** | a plan reaches it within the stage budget | halts and admits, at most 200,000 steps | met: **131,038** steps, admitted |
+| **C1** | a claim one below is refused (control) | not admitted | met |
+| **C2** | a shell the machine does not count (norm 40) stays carried (control) | computed `[]`, carried `[1]` | met |
+
+**The cost.** A one-step plan for the third shell costs **131,038** steps --
+4,098 more than the kissing number's 126,940, the same as the second shell's
+131,038, because the rule is one line and reads the same three counters the
+second shell's rule reads. The standalone one-walk program (its REM line, the
+census, the three checks and the rule) halts at **131,009** steps, the second
+shell's one-walk cost. Measured on 18 December 2026 with
+`tests/test_tool_machine.py` (17 passed, 1 skipped): one walk of the census,
+the dodecad counter read by both the second and the third shell's lines.
+
+**The review (18 December 2026).** One line of `tests/test_tool_machine.py`
+and one constant changed: the G1 control `LEECH_UNCOUNTED` in
+`reasoning/tool_machine_study.py` named norm 6, which the machine has counted
+since Phase 230, so the live G1 read `uncounted_carried` 0; it now names norm
+10, the next shell the machine does not count, and the read is carried `[1]`.
+The shell rules also moved to one helper (`_shell_lines`) so the three shells'
+census checks are written once.
+
+**Not claimed.** The rule is worked out and checked here; it is not proved in
+Lean, and no Lean file is written for it. The shells beyond the third are
+still counted by the tool and not by the machine. The stored readings that
+record a step count are not re-taken: the owner holds the re-takes.
+
+*Last altered 18 December 2026 (Phase 357).*
 
 ### 7.5 State of the files at this reconstruction (31 October 2026)
 

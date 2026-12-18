@@ -1,6 +1,36 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — GLM-BAT counts the third Leech shell (18 December 2026, Phase 357)
+
+**The line.** After reviewing and pushing Phase 356, take the first unblocked ready row of
+`WORK.yaml`: `machine-reading` (STATUS.md §2.1 item 2). Its named open gap is that the shells
+beyond the second are counted by the tool and not by the machine.
+
+**Declared before code.** `studies/TOOL_MACHINE_STUDY.md` §7.4.4 fixes the rule worked out from the
+definition (odd parity 48,576 on every codeword; even parity 170,064 on the zero word, 62,464 on
+an octad, 49,152 on a dodecad, 32,768 on a weight-16 word, 0 on the all-ones word) and marks
+T1–T5, C1 and C2 before the machine's program is run.
+
+**What was built.** `reasoning/tool_machine.py` answers `entry shell_counts 32` → 398,034,000 from
+the Golay census by one line and the same three census checks; `tests/test_tool_machine.py` adds
+4 tests (third shell from the census, rule read back at every weight, plan admits and refuses a
+claim one below, a shell beyond the third stays carried, three shells walk once);
+`TOOL_MACHINE_STUDY.md` §7.4 and §7.4.4, `STATUS.md` item 2, `WORK.yaml` and this board are
+updated.
+
+**Seen.** Marks T1–T5, C1 and C2 met; plan 131,038 steps, output `398034000/1`, exit 0; census
+checks 4,096 / 759 / 2,576 hold; rule equals `leech_shells.pattern_count` at all 5 weights for
+both parities and sums to `shell_count(4)` = 398,034,000; claim one below refused; norm 40 stays
+carried; three shells in one program walk the code once; `test_tool_machine.py` 17 passed, 1
+skipped in 74.6 s.
+
+**Not run.** No held check ran; no stored measurement was written or retaken; no Lean file was
+written and no Lean verification is claimed; shells beyond the third stay with the tool.
+
+**Next.** The rest of `machine-reading` stays open: the other YAML grammar items are a ready
+road, and the stored step-count readings still wait on the owner's release.
+
 ## No round in flight — a guard read in the units of its decision (18 December 2026, Phase 356)
 
 **The line.** After reviewing and pushing Phase 355, take the last unblocked `source-tiers` task from `SOURCE_TIERS_STUDY.md` §7.5: a guard read in the units of its decision, so that a down-weighting can keep precision.
