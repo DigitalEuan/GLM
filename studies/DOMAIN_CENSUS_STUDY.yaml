@@ -1,0 +1,88 @@
+# GLM study manifest (glm-study-manifest/v1)
+# Derived from the paired .md and the tree by
+# `python3 -m glm_universal.corpus.study_manifest --sync`; the .md is the
+# prose, this YAML is the face the GLM reads.  Judgement fields (controls,
+# layer, junctions, wobble_deps, reversibility, evidence, follow_ups, ...)
+# are kept as written; a derived field listed in hand_fields is kept too.
+# Last altered 18 December 2026 (study_manifest --sync).
+
+controls: []
+deciding_figure: 4 of 4 marks C1-C4 met; one-wheel control 3 questions, 2 in-wheel (2 one-wheel answers
+  moved), 0 gained; label control 30 questions, 3 in-wheel, 3 gained, 3 right up to any non-zero multiple
+  and 2 under the positive-multiple comparison; 0 float sites; 3 tests pass in `test_domain_census.py`.
+directives: []
+evidence: []
+faculty: unknown
+file_refs:
+  code:
+  - engineering/domains.py
+  - engineering/domains_census.py
+  - engineering/domains_census_tasks.py
+  - engineering/domains_reread.py
+  lean: []
+  lean_held: []
+  lean_missing: []
+  missing: []
+  prose: DOMAIN_CENSUS_STUDY.md
+  test:
+  - test_domain_census.py
+  - test_domain_control.py
+  - test_domains.py
+  wheel: []
+follow_ups: []
+hand_fields: []
+id: DOMAIN_CENSUS_STUDY
+junctions: []
+last_altered: 18 December 2026
+layer:
+  non_edges: []
+  primary: ''
+  refinement_of: ''
+  resolutions_tried: []
+marks:
+  amended: []
+  declared:
+  - C1
+  - C2
+  - C3
+  - C4
+  met:
+  - C1
+  - C2
+  - C3
+  - C4
+  missed: []
+perturbations: []
+phase: 0
+predecessors: []
+question: Can the union census code use the post-hoc reading that `DOMAIN_WHEELS_STUDY.md` §7.3 and §7.5
+  already declared as its rule — a one-wheel answer counts as in-wheel, and a label matches up to any
+  non-zero multiple — while keeping the positive-multiple comparison beside it and leaving the stored
+  census untouched?
+recomputed_by: '`glm_universal.engineering.domains_census.census_report`'
+related: []
+reversibility:
+  class: unknown
+schema: glm-study-manifest/v1
+sections:
+- anchor: tier-0-the-coarse-read
+  heading: Tier 0 — the coarse read
+- anchor: 1-the-reading-and-the-controls
+  heading: 1. The reading and the controls
+- anchor: 2-the-marks
+  heading: 2. The marks
+- anchor: 3-files-and-checks
+  heading: 3. Files and checks
+status: closed
+successors: []
+superseded_by: ''
+supersedes: []
+title: The union census code read by its own words
+verdict: 'Yes. `engineering.domains.census` now counts an answer the licensed union gives from one wheel
+  alone as in-wheel, so every gained row uses more than one wheel; it matches labels up to any non-zero
+  multiple (`same_relation_any`) on `gained_right`, `naive_new` and `naive_refused`; and it reports the
+  positive-multiple comparison beside them in `positive`. Two small exact controls pin both changes: the
+  one-wheel control moves its two answers to in-wheel and leaves no gained row, and the label control
+  reads 3 of 3 gained answers right under any non-zero multiple against 2 of 3 under the positive-multiple
+  comparison. The old domain frame, answers and report hold, and the stored census was not retaken.'
+wobble_deps: []

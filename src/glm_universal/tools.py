@@ -15,6 +15,9 @@ here, one module above the core, next to :mod:`glm_universal.figures`.
     PYTHONPATH=src python3 -m glm_universal.tools directives
     PYTHONPATH=src python3 -m glm_universal.tools signoff
 
+*Last altered 18 December 2026 (Phase 349: ``tools domains`` prints the
+positive-multiple comparison kept beside the census's post-hoc main reading).*
+
 *Last altered 17 December 2026 (Phase 317: ``brief`` prints the current task
 card from the structured ``active_task``, ``decisions`` and ``open_questions``
 fields of ``WORK.yaml``).*
@@ -2261,11 +2264,17 @@ def _domains(args: argparse.Namespace) -> int:
         #  (Repository check, 31 October 2026: an absent census is said, not
         #  printed as a crash.)
         print("census   not taken (domains --write takes and stores it)")
-    if "post_hoc" in report:
+    if report.get("positive"):
+        p = report["positive"]
+        print(f"         positive-multiple comparison: gained right "
+              f"{p['gained_right']}; naive-new {p['naive_new']} "
+              f"(refused {p['naive_refused']})")
+    if report.get("post_hoc"):
         rr = report["post_hoc"]
-        print(f"         post hoc (not a mark): {rr['one_wheel']} one-wheel answers "
-              f"moved to in-wheel; gained {rr['gained']}, right {rr['right']} "
-              f"with labels matched up to any non-zero multiple")
+        print(f"         stored census post-hoc reading (not a mark): "
+              f"{rr['one_wheel']} one-wheel answers moved to in-wheel; "
+              f"gained {rr['gained']}, right {rr['right']} with labels "
+              f"matched up to any non-zero multiple")
     print("marks    " + "  ".join(f"{k}:{'met' if v else 'missed'}"
                                   for k, v in sorted(report["marks"].items())))
     return 0

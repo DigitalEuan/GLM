@@ -1,6 +1,20 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — union census reads its declared words (18 December 2026, Phase 349)
+
+**The line.** Take the prepared union census code task: declare the new marks before code, make the census use its declared post-hoc reading with the positive-multiple comparison kept beside it, add small exact controls, run the focused checks, and commit locally without retaking the locked census.
+
+**Declared before code.** `engineering/domains_census_tasks.py` fixes marks C1-C4 and two small exact controls (`one_wheel`: frequency, period, area; `label_multiple`: volume, volume_flow_rate, time, area, length). `DOMAIN_CENSUS_STUDY.md` holds the declaration and the readings.
+
+**What was built.** `engineering.domains.census` now counts a licensed union answer from one wheel alone as in-wheel (`one_wheel_in_wheel`), so every gained row uses more than one wheel; its main label counts use `same_relation_any` (any non-zero multiple) and the positive-multiple comparison stays beside them in `positive`. `domains_report` and `tools domains` print the positive comparison, and `domains_reread` still reads older censuses. `domains_census.py` reads C1-C4 from the two controls and the old checks; `test_domain_census.py` adds 3 tests.
+
+**Seen.** Focused tests pass (`test_domain_census.py` 3, `test_domains.py` 20, `test_domain_control.py` 2 -- 25 passed); `study_manifest --check`, `brief --check`, `tools dates` and `git diff --check` checked before commit.
+
+**Not run.** No held check ran; the stored census was not retaken or written; no Lean verification is claimed.
+
+**Next.** The census and full retake stay locked. Next ready line in `WORK.yaml`: `source-tiers` (STATUS.md §2.1 item 6).
+
 ## No round in flight — Phase 347 planner/conversation bridge reviewed and pushed (18 December 2026, Phase 348)
 
 **The line.** Review the local Phase 347 commit with fresh eyes: check the planner and conversation bridge to the across-domains frame, the S1-S5 marks and the tests; fix gaps, simplify, run the focused checks, and push it.

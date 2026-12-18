@@ -12,6 +12,9 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 18 December 2026 (Phase 349: the census now uses its declared
+post-hoc reading as its rule in `DOMAIN_CENSUS_STUDY.md`; §7.3 and §7.5 name it).*
+
 *Last altered 18 December 2026 (Phase 345: the naive control is taken wheel pair by wheel pair in `DOMAIN_CONTROL_STUDY.md`; §7.5 now names it).*
 
 ---
@@ -297,16 +300,19 @@ third name. Read:
   rearrangements (3 rows): the charging time of W15 read through the
   resistor and the capacitor; a real law, not declared.
 
-**Post hoc, not a mark** (`engineering/domains_reread.py`). Two places where
-the census code is narrower than the declaration's words: *in-wheel* is
-declared as "some single wheel derives it", but the code asks only wheels
-holding all three names; and the labels are declared, in
-`evaluation/domain_cases.py`, to match "any target" of a relation, but the
-comparison is up to a positive multiple, which a rearrangement with the other
-side as target negates. Read with both words literally, 84 one-wheel rows move
-to in-wheel and **104 of the remaining 116** gained answers match a label
-(89.7%) — still under 90%, the remainder the rotational chain and the RC time
-constant above. D3 stands missed.
+**Post hoc, then the rule** (`engineering/domains_reread.py`; Phase 349). Two
+places where the Phase 157 census code was narrower than the declaration's
+words: *in-wheel* is declared as "some single wheel derives it", but the
+code asked only wheels holding all three names; and the labels are declared,
+in `evaluation/domain_cases.py`, to match "any target" of a relation, but the
+comparison was up to a positive multiple, which a rearrangement with the
+other side as target negates. Read with both words literally, 84 one-wheel
+rows move to in-wheel and **104 of the remaining 116** gained answers match a
+label (89.7%) — still under 90%, the remainder the rotational chain and the RC
+time constant above. Phase 349 makes both readings the census's rule in
+`DOMAIN_CENSUS_STUDY.md`, with the positive-multiple comparison kept beside
+them; the figures above are the Phase 157 figures, and D3 stands missed on
+them.
 
 What the census says about the junctions: the W9/W13 junction is the one
 that does the most work, and it is a modelling choice the battery did not
@@ -338,9 +344,11 @@ of axioms).
 * **The W9/W13 junction.** Either declare its consequences as laws (the
   rotational chain is right for a rotating body), or split `angle` and keep
   only `frequency` across it, and re-take the census.
-* **The census code against its words.** The post-hoc reading above is the
-  declared intent; making it the census's rule is a change that needs a new
-  mark declared before the census is re-taken.
+* **The census code against its words.** Phase 349 makes the post-hoc reading
+  above the census's rule in `DOMAIN_CENSUS_STUDY.md`: a one-wheel answer is
+  in-wheel, labels match up to any non-zero multiple, and the positive-multiple
+  comparison stays beside it in `positive`; 4 of 4 marks C1-C4 hold with small
+  exact controls. The census and full retake stay locked.
 * **The naive union is taken wheel pair by wheel pair.** Phase 345 takes it
   in `DOMAIN_CONTROL_STUDY.md` §1: over all 105 pairs, the naive pair union
   makes 90 cross-wheel derivations; the licensed pair union refuses 72 of

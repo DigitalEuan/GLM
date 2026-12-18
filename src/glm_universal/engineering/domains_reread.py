@@ -15,9 +15,12 @@ reading.
 
 *Reconstructed 31 October 2026 (repository check): the original was lost in
 the October 2026 reorganisation; rebuilt from studies/DOMAIN_WHEELS_STUDY.md
-§7.3 and studies/OSCILLATOR_JUNCTION_STUDY.md §2.2.  The census itself
-(:func:`glm_universal.engineering.domains.census`) carries the same reading
-as its ``post_hoc`` entry.*
+§7.3 and studies/OSCILLATOR_JUNCTION_STUDY.md §2.2.*
+
+*Last altered 18 December 2026 (Phase 349: the census now uses this reading
+as its rule, with the positive-multiple comparison in ``positive``; this
+module remains to read older censuses whose gained rows still carry
+one-wheel answers).*
 """
 from __future__ import annotations
 

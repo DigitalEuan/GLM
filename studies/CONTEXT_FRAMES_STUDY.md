@@ -16,6 +16,8 @@
 
 *Created 20 October 2026 (pre-registered 20 October 2026: §§0–6 were committed before the measurement of §7 was taken; measured 20 October 2026).*
 
+*Last altered 18 December 2026 (Phase 349: the union census now uses its declared post-hoc reading in `DOMAIN_CENSUS_STUDY.md`; §7.5 names it).*
+
 *Last altered 18 December 2026 (Phase 347: the typed planner and the base conversation reach the across-domains frame in `CONTEXT_SURFACES_STUDY.md`; §7.5 names it).*
 
 *Last altered 18 December 2026 (Phase 345: the naive control is taken wheel pair by wheel pair in `DOMAIN_CONTROL_STUDY.md`; §7.5 names it).*
@@ -228,9 +230,11 @@ that disagree are refused by name. **Not addressing.**
 * Other couplings are not declared: a heated body's energy against a moving
   body's. Phase 338 declares the wave-driven oscillator and the
 generator-driven LC circuit in `CONTEXT_COUPLINGS_STUDY.md`.
-* The census's own code still reads its declaration more narrowly than its
-  words; Phase 345 takes the naive control wheel pair by wheel pair in
-  `DOMAIN_CONTROL_STUDY.md`, and leaves the census code and retake unchanged.
+* The census now uses its declared post-hoc reading in `DOMAIN_CENSUS_STUDY.md`
+  (Phase 349), with the positive-multiple comparison kept beside it; the
+  census and full retake stay locked. Phase 345 takes the naive control wheel
+  pair by wheel pair in `DOMAIN_CONTROL_STUDY.md`, and left the retake
+  unchanged.
 * Phase 343 offers the declared contexts at a domains ambiguity tie and asks
   which energy is meant, with a full follow-up question for each choice
   (`CONTEXT_OFFER_STUDY.md`). Phase 347 hands an across-domains question to the

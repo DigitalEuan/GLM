@@ -12,6 +12,9 @@ nothing is written.
 tests/test_domains.py (named in DOMAIN_WHEELS_STUDY.md §6) was lost in the
 October 2026 reorganisation; rebuilt from studies/DOMAIN_WHEELS_STUDY.md
 (§§2, 5, 7) and the reconstructed modules.*
+
+*Last altered 18 December 2026 (Phase 349: the small census checks the
+post-hoc reading as the main rule and the positive comparison beside it).*
 """
 from __future__ import annotations
 
@@ -173,9 +176,10 @@ class TestCensuses(unittest.TestCase):
                                 ("volume", "volume_flow_rate * time"),
                                 ("time", "volume / volume_flow_rate")})
         # a rearrangement with the other side as target is a negative
-        # multiple: right only under the post-hoc reading (§7.3)
-        self.assertEqual(cen["gained_right"], 2)
-        self.assertEqual(cen["post_hoc"]["right"], 3)
+        # multiple: the main rule reads it right, the positive comparison
+        # kept beside it reads 2 of 3
+        self.assertEqual(cen["gained_right"], 3)
+        self.assertEqual(cen["positive"]["gained_right"], 2)
         from glm_universal.engineering import domains_reread as drr
         rr = drr.reread(cen, labels=["volume_flow_rate = volume / time"])
         self.assertEqual((rr["one_wheel"], rr["reread_gained"], rr["right"]),

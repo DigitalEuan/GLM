@@ -45,6 +45,11 @@ the labels of §§2.4-2.5 lived in ``evaluation/domain_cases.py``, which was
 lost with this module and is not reconstructed here: without it D1 and D3
 are reported not measured (missed).*
 
+*Last altered 18 December 2026 (Phase 349: the census uses its declared
+post-hoc reading as its rule -- a one-wheel answer from the licensed union is
+in-wheel, and labels match up to any non-zero multiple -- with the
+positive-multiple comparison kept beside it in `positive`).*
+
 *Last altered 18 December 2026 (Phase 343: frame_domains offers the declared
 contexts when a derivation tie asks which quantity is meant).*
 
@@ -810,9 +815,12 @@ def _lean_clean(c: Mapping[str, Any]) -> bool:
 # ===========================================================================
 
 def in_one_wheel(target: str, y: str, z: str) -> Optional[str]:
-    """The one-wheel formula over the wheels holding all three names (the
-    census code's reading of *in-wheel*); ``"ambiguous"`` when they
-    disagree, ``None`` when none derives it."""
+    """The direct one-wheel formula over the wheels holding all three names;
+    ``"ambiguous"`` when they disagree, ``None`` when none derives it.
+
+    The census also counts a licensed union answer from one wheel alone as
+    in-wheel (Phase 349, the reading of §7.3), so this is the first of its two
+    in-wheel checks."""
     formulas = set()
     for w in ALL_WHEELS:
         qs = wh.wheel_quantities(w)
@@ -835,14 +843,16 @@ def _census_row(args) -> Optional[Dict[str, Any]]:
     row: Dict[str, Any] = {"kind": "other", "t": t, "y": y, "z": z}
     got = derive_domains(t, (y, z), junctions)
     if got.answered:
+        if len(got.wheels) == 1:
+            # §7.3's reading is the census rule: an answer the licensed union
+            # gives from one wheel alone is in-wheel, old or new.
+            return {"kind": "in_wheel", "one_wheel": True}
         ten = un.derive_across(t, y, z)
         if not ten.answered:
             row["kind"] = "gained"
             row["formula"] = got.formula
             row["wheels"] = list(got.wheels)
-            # §7.3's post-hoc reading: an answer the union gives from one
-            # wheel alone is in-wheel.
-            row["one_wheel"] = len(got.wheels) == 1
+            row["one_wheel"] = False
     naive = derive_relations(t, (y, z), split_system(junctions, False))
     if naive is not None:
         row["naive"] = naive.formula
@@ -856,12 +866,14 @@ def census(junctions: Optional[Mapping[Tuple[str, str], Sequence[str]]] = None,
            names: Optional[Sequence[str]] = None, jobs: int = 1,
            labels: Optional[Sequence[str]] = None) -> Dict[str, Any]:
     """§2.5 over every question *derive t from y and z* on the names of the
-    fifteen wheels (or ``names``): in-wheel, gained (the licensed fifteen
-    answer, no wheel holding all three names does, the licensed ten do not),
-    right (a declared law, positive multiple), naive-new and its refusals;
-    and the post-hoc reading (one-wheel answers in-wheel, labels up to any
-    non-zero multiple).  Tens of minutes for the whole union; ``jobs``
-    processes."""
+    fifteen wheels (or ``names``), read with §7.3's post-hoc rule as the rule:
+    in-wheel (a direct wheel answer, or a licensed union answer from one
+    wheel alone), gained (a multi-wheel licensed fifteen answer, no single
+    wheel does, the licensed ten do not), right up to any non-zero multiple
+    (a declared law), naive-new and its refusals.  ``positive`` keeps the
+    older positive-multiple comparison beside those counts.  Tens of minutes
+    for the whole union; ``jobs`` processes.
+    """
     junctions = union_junctions() if junctions is None else junctions
     if names is None:
         names = sorted({q for w in ALL_WHEELS for q in wh.wheel_quantities(w)})
@@ -875,39 +887,45 @@ def census(junctions: Optional[Mapping[Tuple[str, str], Sequence[str]]] = None,
     else:
         rows = [_census_row(q) for q in questions]
 
-    def declared(t: str, formula: str, any_multiple: bool = False) -> Optional[bool]:
+    def declared(t: str, formula: str,
+                 any_multiple: bool = True) -> Optional[bool]:
         if labels is None:
             return None
         eq = f"{t} = {formula}"
         test = same_relation_any if any_multiple else same_relation
         return any(test(eq, lab) for lab in labels)
 
-    in_wheel = sum(1 for r in rows if r and r["kind"] == "in_wheel")
+    in_wheel_rows = [r for r in rows if r and r["kind"] == "in_wheel"]
+    in_wheel = len(in_wheel_rows)
+    one_wheel_in_wheel = sum(1 for r in in_wheel_rows if r.get("one_wheel"))
     gained = [r for r in rows if r and r["kind"] == "gained"]
     naive_rows = [r for r in rows if r and "naive" in r]
-    naive_new = [r for r in naive_rows if declared(r["t"], r["naive"]) is not True]
-    gained_right = (None if labels is None else
-                    sum(1 for r in gained if declared(r["t"], r["formula"])))
-    naive_refused = (None if labels is None else
-                     sum(1 for r in naive_new if r["licensed"] is None
-                         or declared(r["t"], r["licensed"])))
-    reread = [r for r in gained if not r["one_wheel"]]
+
+    def counts(any_multiple: bool):
+        if labels is None:
+            return None, None, None
+        new = [r for r in naive_rows
+               if declared(r["t"], r["naive"], any_multiple) is not True]
+        right = sum(1 for r in gained
+                    if declared(r["t"], r["formula"], any_multiple))
+        refused = sum(1 for r in new if r["licensed"] is None
+                      or declared(r["t"], r["licensed"], any_multiple))
+        return right, len(new), refused
+
+    gained_right, naive_new, naive_refused = counts(True)
+    p_right, p_new, p_refused = counts(False)
     distinct = sorted({(r["t"], r["formula"], "+".join(r["wheels"]))
                        for r in gained})
     return {
         "names": len(names), "questions": len(questions),
-        "in_wheel": in_wheel, "gained": len(gained),
-        "gained_right": gained_right,
-        "naive_new": None if labels is None else len(naive_new),
-        "naive_answers": len(naive_rows),
-        "naive_refused": naive_refused,
-        "labelled": labels is not None,
+        "in_wheel": in_wheel, "one_wheel_in_wheel": one_wheel_in_wheel,
+        "gained": len(gained), "gained_right": gained_right,
+        "naive_new": naive_new, "naive_answers": len(naive_rows),
+        "naive_refused": naive_refused, "labelled": labels is not None,
+        "positive": (None if labels is None else {
+            "gained_right": p_right, "naive_new": p_new,
+            "naive_refused": p_refused}),
         "distinct": [list(d) for d in distinct],
-        "post_hoc": {"one_wheel": len(gained) - len(reread),
-                     "gained": len(reread),
-                     "right": (None if labels is None else
-                               sum(1 for r in reread
-                                   if declared(r["t"], r["formula"], True)))},
         "rows": gained,
     }
 
@@ -1043,7 +1061,10 @@ def domains_report(census: bool = False, jobs: int = 2,
     if cen is not None:
         report["census"] = {k: v for k, v in cen.items() if k != "rows"}
         report["census"].setdefault("taken", True)
-        report["post_hoc"] = cen.get("post_hoc", {})
+        if cen.get("positive") is not None:
+            report["positive"] = cen["positive"]
+        if "post_hoc" in cen:
+            report["post_hoc"] = cen["post_hoc"]
     elif census:
         report["census"] = dict(_NOT_TAKEN)
     marks = _marks(bat, cen if (cen is not None and report["census_fresh"])

@@ -13,6 +13,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 18 December 2026 (Phase 349): added the row for `test_domain_census.py` (3 tests) -- the census uses its declared post-hoc reading, keeps the positive-multiple comparison beside it, old frame and report hold, marks C1-C4 and no float site.*
+
 *Last altered 18 December 2026 (Phase 347): added the row for `test_context_surfaces.py` (3 tests) -- the typed planner, base conversation and Discourse reach the across-domains tie offer and context follow-ups, old answers held, marks S1-S5 and no float site.*
 
 *Last altered 18 December 2026 (Phase 345): added the row for `test_domain_control.py` (2 tests) -- the naive control wheel pair by wheel pair, the pair totals and examples, old domain answers held, and marks N1-N5 and no float site.*
@@ -499,6 +501,7 @@ if this README drifts from them.
 | `test_context_offer.py` | 4 | Tests for the Phase 343 context offer at a derivation tie: `which energy is meant?`, the two resolving context choices with full follow-up questions that answer to their formulas, no offer outside a tie, the old refusal and marks held, and no float site | 18 December 2026 |
 | `test_context_surfaces.py` | 3 | Tests for the Phase 347 across-domains bridge: the typed planner, base conversation and Discourse reach the tie offer and context follow-ups, answered and ordinary questions keep their answers, router and old offer marks hold, marks S1-S5 and no float site | 18 December 2026 |
 | `test_domain_control.py` | 2 | Tests for the Phase 345 naive control over the domain wheels: every wheel pair measured, 105 pairs, 90 naive cross-wheel derivations, 72 refused by the licensed pair union, 18 same formula with all cross-wheel answers across declared junctions, examples per pair, old domain answers held, marks N1-N5 and no float site | 18 December 2026 |
+| `test_domain_census.py` | 3 | Tests for the Phase 349 union census rule: a one-wheel answer counts in-wheel, labels match up to any non-zero multiple with the positive comparison beside it, old frame and report hold, marks C1-C4 and no float site | 18 December 2026 |
 | `test_operators.py` | 21 | Tests for the typed physical operators the formula-wheel item's Priority 5 asks for | — |
 | `test_planner_worker.py` | 2 | The fallback rule computes in a pool worker, not under a second pool | — |
 | `test_read_perspective.py` | 12 | Tests for the read perspective on a GLM sequence | — |
