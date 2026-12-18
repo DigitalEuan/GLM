@@ -21,6 +21,7 @@ file_refs:
   - corpus/dates.py
   - knowledge/answer.py
   - knowledge/confidence_curve.py
+  - knowledge/guard_units.py
   - knowledge/source_tiers.py
   - knowledge/study.py
   - knowledge/tier_readers.py

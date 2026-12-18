@@ -680,30 +680,37 @@
 # holds 5 of 5 marks K1-K5 with 5 tests, and the union table and old six
 # contexts are unchanged).
 
+# Also 18 December 2026 (Phase 356: the guard read in the units of its decision is taken on the
+# `source-tiers` line in `GUARD_UNITS_STUDY.md`, with marks G1-G5 declared before code; on the live
+# written test the three declared readings keep precision under the down-weighting -- the best,
+# `units_winner`, 55.53% at 9.98% coverage against the whole corpus's 52.13% at 10.76% beside the
+# confirmed reading's 55.65% at 9.90% -- the stored measurements are untouched, and the census and
+# full retake stay locked).
+
 schema: glm-work/v1
-last_altered: 18 December 2026  # Phase 355: the other corpus readers read by tier
+last_altered: 18 December 2026  # Phase 356: a guard read in the units of its decision
 
 # The active task card: tools brief prints this first.  The row names one
 # entry below; the focus, next action, files and checks stay structured.
 active_task:
   row: source-tiers
-  phase: 355
-  focus: "Read the other corpus readers by tier (`similar`, the word address, context sets and the respeller's vocabulary): declare small exact controls and marks R1-R5 before code, read the whole corpus and the written slice live without writing any stored measurement, and record the figures in `TIER_READERS_STUDY.md`."
-  next_action: "Move to the rest of `source-tiers` (STATUS.md §2.1 item 6): a down-weighting that keeps precision needs a guard read in the units of its decision; the ship-the-confirmed-reading step and the retake of the stored measurements wait on the owner's release; the census and full retake stay locked. `leechlean` stays at Lean written for the owner's build, with I3 taken. Continue the open `source_material/ToDo` items if the owner asks."
+  phase: 356
+  focus: "Read the guard in the units of its decision on the `source-tiers` line: declare the weighted row (written x2, supplied x1), three new guard readings (`units_observe`, `units_winner`, `units_scaled`), a six-context control corpus and marks G1-G5 before code, read the eight readings on the live written test without writing any stored measurement, and record the figures in `GUARD_UNITS_STUDY.md`."
+  next_action: "The `source-tiers` line is at blocked-owner (STATUS.md §2.1 item 6): ship the confirmed reading with a label on every supplied-tier answer and retake the stored measurements when the owner releases them; the census and full retake stay locked. `leechlean` stays at Lean written for the owner's build, with I3 taken. Continue the open `source_material/ToDo` items if the owner asks."
   files:
     - WORK.yaml
     - STATUS.md
     - WHITEBOARD.md
-    - studies/TIER_READERS_STUDY.md
-    - studies/TIER_READERS_STUDY.yaml
+    - studies/GUARD_UNITS_STUDY.md
+    - studies/GUARD_UNITS_STUDY.yaml
     - studies/SOURCE_TIERS_STUDY.md
     - studies/SOURCE_TIERS_STUDY.yaml
-    - src/glm_universal/knowledge/tier_readers.py
-    - src/glm_universal/knowledge/tier_readers_tasks.py
-    - src/glm_universal/tests/test_tier_readers.py
+    - src/glm_universal/knowledge/guard_units.py
+    - src/glm_universal/knowledge/guard_units_tasks.py
+    - src/glm_universal/tests/test_guard_units.py
     - src/glm_universal/tests/README.md
   checks:
-    - "PYTHONPATH=src .venv/bin/python -m pytest src/glm_universal/tests/test_tier_readers.py src/glm_universal/tests/test_source_tiers.py src/glm_universal/tests/test_heldout_folds.py src/glm_universal/tests/test_define_data_rank.py src/glm_universal/tests/test_corpus_knowledge.py -q"
+    - "PYTHONPATH=src .venv/bin/python -m pytest src/glm_universal/tests/test_guard_units.py src/glm_universal/tests/test_tier_readers.py src/glm_universal/tests/test_source_tiers.py src/glm_universal/tests/test_heldout_folds.py src/glm_universal/tests/test_define_data_rank.py src/glm_universal/tests/test_corpus_knowledge.py -q"
     - "PYTHONPATH=src .venv/bin/python -m glm_universal.corpus.study_manifest --check"
     - "PYTHONPATH=src .venv/bin/python -m glm_universal.tools brief --check"
     - "PYTHONPATH=src .venv/bin/python -m glm_universal.tools dates"
@@ -890,10 +897,10 @@ items:
     marker: "6"
     title: "The source tiers, in use"
     section: "2.1"
-    stage: ready
-    studies: [SOURCE_TIERS_STUDY, HELDOUT_FOLDS_STUDY, DEFINE_DATA_RANK_STUDY, TIER_READERS_STUDY]
-    read: "SOURCE_TIERS_STUDY.md §7.5; HELDOUT_FOLDS_STUDY.md §1; DEFINE_DATA_RANK_STUDY.md §1; TIER_READERS_STUDY.md §1-§3"
-    next: "Phase 351 gives the held-out folds a path-digest deal in `HELDOUT_FOLDS_STUDY.md`: `knowledge/study.py` assigns folds by `sha256(path) mod 5`, adding a document leaves every existing fold and side unchanged, `confidence_curve` shares the rule, and the stored `corpus-knowledge` and `source-tiers` measurements are untouched; marks F1-F4 are met with two small exact controls and 4 tests. Phase 353 decides that a stored measurement (JSON or CSV) is not a definition source in `define`: `knowledge/answer.py` skips `data file` candidates under both rankings while `source_of` keeps the label, and `DEFINE_DATA_RANK_STUDY.md` records 5 of 5 marks D1-D5 met with three small exact controls and 5 tests; a read-only live read changed 2 of 60 bold terms (`deciding figure`, `refused`) and kept 48 answers, and the stored measurements are untouched. Next: ship the confirmed reading (the whole corpus's answer, given only where the written tier counted it) with a label on every supplied-tier answer, and retake the stored measurements, when the owner releases them; next unblocked work was `similar`, the word address, context sets and the respeller's vocabulary read by tier, with small exact controls declared before code. **Done in Phase 355** in `TIER_READERS_STUDY.md`: on the declared control corpus each reader changes as declared when the supplied documents are added, and on the live corpus (6,396 documents, 2,936 written) all 14 declared probes change under `similar` and the word address, 9,507 of 11,892 shared words change address, 9,119 context sets grow and 541 change another way, and the respeller's vocabulary loses 13,554 known words; marks R1-R5 are met with 5 focused tests, the readers are unchanged, and no stored measurement is written."
+    stage: blocked-owner
+    studies: [SOURCE_TIERS_STUDY, HELDOUT_FOLDS_STUDY, DEFINE_DATA_RANK_STUDY, TIER_READERS_STUDY, GUARD_UNITS_STUDY]
+    read: "SOURCE_TIERS_STUDY.md §7.5; HELDOUT_FOLDS_STUDY.md §1; DEFINE_DATA_RANK_STUDY.md §1; TIER_READERS_STUDY.md §1-§3; GUARD_UNITS_STUDY.md §1-§3"
+    next: "Phase 351 gives the held-out folds a path-digest deal in `HELDOUT_FOLDS_STUDY.md`: `knowledge/study.py` assigns folds by `sha256(path) mod 5`, adding a document leaves every existing fold and side unchanged, `confidence_curve` shares the rule, and the stored `corpus-knowledge` and `source-tiers` measurements are untouched; marks F1-F4 are met with two small exact controls and 4 tests. Phase 353 decides that a stored measurement (JSON or CSV) is not a definition source in `define`: `knowledge/answer.py` skips `data file` candidates under both rankings while `source_of` keeps the label, and `DEFINE_DATA_RANK_STUDY.md` records 5 of 5 marks D1-D5 met with three small exact controls and 5 tests; a read-only live read changed 2 of 60 bold terms (`deciding figure`, `refused`) and kept 48 answers, and the stored measurements are untouched. Next: ship the confirmed reading (the whole corpus's answer, given only where the written tier counted it) with a label on every supplied-tier answer, and retake the stored measurements, when the owner releases them; next unblocked work was `similar`, the word address, context sets and the respeller's vocabulary read by tier, with small exact controls declared before code. **Done in Phase 355** in `TIER_READERS_STUDY.md`: on the declared control corpus each reader changes as declared when the supplied documents are added, and on the live corpus (6,396 documents, 2,936 written) all 14 declared probes change under `similar` and the word address, 9,507 of 11,892 shared words change address, 9,119 context sets grow and 541 change another way, and the respeller's vocabulary loses 13,554 known words; marks R1-R5 are met with 5 focused tests, the readers are unchanged, and no stored measurement is written. **Done in Phase 356** in `GUARD_UNITS_STUDY.md`: three declared readings in the units of the decision (`units_observe`, `units_winner`, `units_scaled`) are read on the live written test against the five Phase 162 policies; on the control corpus 13 written and 20 supplied documents, 6 contexts and 8 readings meet all four control checks, and on the live written test (24,394 sentences, 529,046 positions) all three new readings keep precision -- `units_winner` 55.53% at 9.98% coverage against the whole corpus's 52.13% at 10.76% beside the confirmed reading's 55.65% at 9.90% -- while the plain down-weighting loses (51.58%); marks G1-G5 are met with 4 focused tests and no stored measurement is written. What is left on this line waits on the owner's release: ship the confirmed reading with a label on every supplied-tier answer, and retake the stored measurements; the census and full retake stay locked."
 
   - id: evidence-rest
     marker: "7"

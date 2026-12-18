@@ -1,6 +1,20 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — a guard read in the units of its decision (18 December 2026, Phase 356)
+
+**The line.** After reviewing and pushing Phase 355, take the last unblocked `source-tiers` task from `SOURCE_TIERS_STUDY.md` §7.5: a guard read in the units of its decision, so that a down-weighting can keep precision.
+
+**Declared before code.** `knowledge/guard_units_tasks.py` fixes the weighted row (written x2, supplied x1), the five Phase 162 reference policies, three new readings (`units_observe`, `units_winner`, `units_scaled`), a six-context control corpus (13 written, 20 supplied documents) with exact declared answers, and marks G1-G5.
+
+**What was built.** `knowledge/guard_units.py` reads the eight readings on the live written test (exact, grouped by context row) with the control check and the stored snapshot; `tests/test_guard_units.py` adds 4 tests; `GUARD_UNITS_STUDY.md` holds the declaration and readings; `SOURCE_TIERS_STUDY.md` §7.5, `STATUS.md` item 6, `WORK.yaml`, `tests/README.md` and this board are updated. No reader or policy module changed.
+
+**Seen.** Control: all four checks hold (counts, answers, differences from every reference reading, slice tiers). Live written test (24,394 sentences, 529,046 positions): `whole` 52.13% precision at 10.76% coverage, `excluded` 53.81% at 10.60%, `downweighted` 51.58% at 12.82%, `downweighted_unweighted` 52.70% at 11.14%, `confirmed` 55.65% at 9.90%, `units_observe` 52.79% at 10.62%, `units_winner` 55.53% at 9.98%, `units_scaled` 54.20% at 10.38%; all three new readings keep precision and `units_winner` is the best (1.065 times the whole corpus); marks G1-G5 met; stored measurements unchanged; no float site. Phase 355 review fixed R2 to require both neighbour lists, dropped a redundant slice flag, built the respeller tables once in the control report, and was pushed as `52dd8589`.
+
+**Not run.** No held check ran; no stored measurement was retaken or written; the readers and policies were not changed; no Lean verification is claimed.
+
+**Next.** `source-tiers` is at blocked-owner: ship the confirmed reading with a label on every supplied-tier answer and retake the stored measurements on the owner's release; the census and full retake stay locked. Continue the open `source_material/ToDo` items if the owner asks.
+
 ## No round in flight — the other corpus readers read by tier (18 December 2026, Phase 355)
 
 **The line.** After pushing Phase 354, take the next unblocked `source-tiers` task from `SOURCE_TIERS_STUDY.md` §7.5: read `similar`, the word address, context sets and the respeller's vocabulary by tier.

@@ -16,6 +16,8 @@
 
 *Created 31 October 2026. Reconstructed 31 October 2026 from the round records; the original was lost in the October 2026 reorganisation.* The original was written on 18 October 2026 (the date of the Phase 162 record); its pre-registration (§§0–6) was written before the measurement, and one amendment (T5′, §3.1) was declared after the first measurement and before the second. *Last altered 31 October 2026 (repository check): §7.6 rewritten — the module reconstructed, its test back and the measurement re-taken; later the same day re-taken again after a change to the reader's skip list (the stored Lean path made repository-relative), every mark as before.*
 
+*Last altered 18 December 2026 (Phase 356: §7.5's guard read in the units of its decision is built in `knowledge/guard_units.py` and recorded in `GUARD_UNITS_STUDY.md`; on the live written test the three declared readings keep precision under the down-weighting, the best `units_winner` 55.53% at 9.98% coverage against the whole corpus's 52.13% at 10.76%; the stored measurements are not retaken).*
+
 *Last altered 18 December 2026 (Phase 355: §7.5's other corpus readers are read by tier in `knowledge/tier_readers.py` and recorded in `TIER_READERS_STUDY.md`; the stored measurements are not retaken).*
 
 *Last altered 18 December 2026 (Phase 353: §7.5's stored data file rule is built in `knowledge/answer.py` (`NON_DEFINITION_SOURCES = ("data file",)`) and recorded in `DEFINE_DATA_RANK_STUDY.md`; the stored measurements are not retaken).*
@@ -231,7 +233,13 @@ it, and those were re-taken. The evaluation then ran 222 of 222.
   loses 13,554 known words; 5 of 5 marks R1-R5 met, the readers are unchanged
   and the stored measurements wait on the owner's release.
 * A guard read in the units of its decision, so that a down-weighting can keep
-  precision.
+  precision. **Done in Phase 356:** three declared readings on the live
+  written test (`GUARD_UNITS_STUDY.md`): `units_observe`, `units_winner` and
+  `units_scaled`, each with precision at least the whole corpus's and
+  coverage at least half of it; the best, `units_winner`, reads 55.53% at
+  9.98% coverage against the whole corpus's 52.13% at 10.76% beside the
+  confirmed reading's 55.65% at 9.90%; 5 of 5 marks G1-G5 met on a six-context
+  control corpus, the stored measurements wait on the owner's release.
 
 ### 7.6 State of the files at this reconstruction (31 October 2026)
 

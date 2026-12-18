@@ -13,6 +13,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 18 December 2026 (Phase 356): added the row for `test_guard_units.py` (4 tests) -- the guard read in the units of its decision: the declared six-context control corpus and its eight readings, the reference policies matching the stored policy machine, the report's marks and shape, and no float site.*
+
 *Last altered 18 December 2026 (Phase 355): added the row for `test_tier_readers.py` (5 tests) -- the other corpus readers read by tier: the declared control corpus, each reader changing as declared when supplied documents are added, the slice reading with marks R1-R5, and no float site.*
 
 *Last altered 18 December 2026 (Phase 354): added the row for `test_leech_lean_parts.py` (6 tests) -- the supplied `leechlean` part lexer and codebook: 438 of 438 Lean files round-trip byte-exact, 39,992 parts at distinct Leech addresses, the corpus coverage with 4,980 new parts named, the permuted control losing the rank agreement, marks P1-P5 and no float site.*
@@ -501,6 +503,7 @@ if this README drifts from them.
 | `test_layout.py` | 10 | The repository's faces, and the moves the map declares | — |
 | `test_leech_lean.py` | 8 | Tests for the `leechlean` item's six Lean files, as they stand in the tree | — |
 | `test_leech_lean_parts.py` | 6 | Tests for the Phase 354 `leechlean` part lexer and address book: 438 of 438 Lean files round-trip byte-exact, 39,992 codebook parts at distinct Leech addresses with exact energy, 29,386 of 34,366 corpus token parts held and 4,980 named, the permuted control losing the rank agreement, marks P1-P5, no float site and `tool lean parts` | 18 December 2026 |
+| `test_guard_units.py` | 4 | Tests for the Phase 356 guard read in the units of its decision: the declared six-context control corpus and its eight readings, the reference policies matching the stored policy machine, the report's marks and shape, and no float site | 18 December 2026 |
 | `test_tier_readers.py` | 5 | Tests for the Phase 355 other corpus readers read by tier (`similar`, the word address, context sets and the respeller's vocabulary): the declared control corpus and its slice tiers, each reader changing as declared when supplied documents are added, the slice reading with the 14 probe words and marks R1-R5, and no float site | 18 December 2026 |
 | `test_noisecore_engine.py` | 4 | Tests for the item's noise-core engine, digested against the tree's own | — |
 | `test_noisecore_primality.py` | 7 | Tests for the item's primality rule, measured against the tree's own | — |

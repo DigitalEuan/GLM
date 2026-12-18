@@ -11,6 +11,8 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
+*Last altered 18 December 2026 (Phase 356, `WORK.yaml` row `source-tiers`: the guard read in the units of its decision is built in `GUARD_UNITS_STUDY.md`: on the live written test (24,394 sentences, 529,046 positions) all three declared readings keep precision under the down-weighting, the best `units_winner` 55.53% at 9.98% coverage against the whole corpus's 52.13% at 10.76% beside the confirmed reading's 55.65% at 9.90%, while the plain down-weighting loses (51.58%); 5 of 5 marks G1-G5 met with 4 focused tests, the stored measurements are untouched, and no held check or Lean verification is claimed).*
+
 *Last altered 18 December 2026 (Phase 355, `WORK.yaml` row `source-tiers`: the other corpus readers are read by tier in `TIER_READERS_STUDY.md`: on the control corpus each reader changes as declared when the supplied documents are added, and on the live corpus (6,396 documents, 2,936 written) all 14 declared probes change under `similar` and the word address, 9,507 of 11,892 shared words change address, 9,119 context sets grow and 541 change another way, and the respeller's vocabulary loses 13,554 known words; 5 of 5 marks R1-R5 met with 5 focused tests, the readers are unchanged, no held check ran, the stored measurements are untouched, and no Lean verification is claimed).*
 
 *Last altered 18 December 2026 (Phase 354, `WORK.yaml` row `supplied-items`: the supplied `leechlean` item's declared I3 figure is taken in `LEECH_LEAN_PARTS_STUDY.md`: the ported part lexer round-trips 438 of 438 Lean files byte-exact, the supplied codebook's 39,992 parts stand at 39,992 distinct Leech addresses with exact energy, 29,386 of 34,366 corpus token parts are held and 4,980 are counted and named, and the permuted control loses the rank agreement (`474685303/526258160` undisplaced against `88452717/174879037`); marks P1-P5 met with 6 focused tests, and `tool lean parts` / `tools lean-parts` reach the part address book. No held check ran; the supplied bytes, stored measurements and locked census are untouched, and no Lean verification is claimed).*
@@ -1064,9 +1066,15 @@ that need deeper investigation and fixing/testing.
    `similar` and the word address, 9,507 of 11,892 shared words change
    address, 9,119 context sets grow and 541 change another way, and the
    respeller's vocabulary loses 13,554 known words; 5 of 5 marks R1-R5 met,
-   the readers and stored measurements are unchanged. A down-weighting that
-   keeps precision still needs a guard read in the units of its decision. The ship-the-confirmed-reading
-   step waits on the owner's release of the stored measurements.
+   the readers and stored measurements are unchanged. A guard read in the units
+   of its decision now keeps precision under the down-weighting
+   (`GUARD_UNITS_STUDY.md`; Phase 356): on the live written test all three
+   declared readings have precision at least the whole corpus's and coverage
+   at least half of it, the best `units_winner` 55.53% at 9.98% coverage against
+   the whole corpus's 52.13% at 10.76% beside the confirmed reading's 55.65% at
+   9.90%; 5 of 5 marks G1-G5 met, the stored measurements are unchanged. The
+   ship-the-confirmed-reading step waits on the owner's release of the stored
+   measurements.
    [`SOURCE_TIERS_STUDY.md`](studies/SOURCE_TIERS_STUDY.md) §7.5.
 
 7. **The evidence model, in use, the rest** (left by Phases 169, 171 and
