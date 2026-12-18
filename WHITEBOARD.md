@@ -1,6 +1,56 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — the typed planner's linear and Bezout certificate plans as GLM-BAT (18 December 2026, Phase 361)
+
+**The line.** After pushing Phase 360 (`54a57518`), take the next named gap of
+`machine-reading` (`CARRIED_READ_STUDY.md` §7.4, `STATUS.md` §2.1 item 2): the
+typed planner's certificate plans. Linear and Bezout are taken; factorise (its
+answer text uses `^`, outside the machine's sayable alphabet) and substrate facts
+stay unsaid.
+
+**Declared before code.** `studies/CARRIED_READ_STUDY.md` §7.6 declares the chain
+shape (literal inputs read from the question, then a `certificate` step whose
+offered witness the machine checks independently and writes the answer text
+from) and the marks T1–T5, controls C1, C2 and P1 over the nine declared
+questions.
+
+**What was built.** `reasoning/typed_ladder.py` says an answered `linear` or
+`bezout` plan as a chain: its input literals read from the question and one
+`certificate` step with the answer claim and the offered witness in its detail.
+`reasoning/carried_read.py` checks the witness independently (Bezout: `g >= 0`,
+`a*x + b*y = g`, `g` divides both or both zero; linear: the particular solution,
+the step, Euclid's gcd and the sign of `(b/g, -a/g)`, or the none/everything
+conditions) and writes the answer text from the checked numbers.
+`tests/test_typed_certificates.py` adds 10 tests; `CARRIED_READ_STUDY.md` §7.6,
+`FOLD_MACHINE_STUDY.md` §7.7, `STATUS.md` item 2, `WORK.yaml` and this board are
+updated. Fresh-eyes review before the push fixed two gaps: the linear
+direction check for `b = 0` with `a > 0` now tests both vectors with nested
+conditions on one flag, and a linear plan whose literal is not written in the
+question returns no chain. The unused `CERT_KINDS` tuple was removed.
+
+**Seen.** Marks T1–T5, C1, C2 and P1 met. All 9 declared questions admitted with
+no carried step: 5 linear answers (family, none, everything, none with zero
+coefficients, family with a negative coefficient) and 4 Bezout identities,
+including `g = 0` and a negative input. The inputs are read from the question
+(3 literals for linear, 2 for Bezout); the last step is computed and its value
+the plan's value. Largest program 69 machine steps, the nine sum to 381. A lie
+at the last step refused at its step in 9 of 9; witness lies in one linear and
+one Bezout plan stopped at exit 2; an input lie to another number of the same
+question stopped at the certificate check at exit 2; gate on and off unchanged
+for all 9 answers. `test_typed_certificates.py` 10 passed in 10.2 s; the Phase
+360 C2 test passes for the remaining unsaid kinds.
+
+**Not run.** No held check ran; no stored measurement was written or retaken;
+no Lean file was written and no Lean verification is claimed; factorise and
+substrate facts stay unsaid; the origin Leech shell stays carried; the stored
+step-count readings wait on the owner's release.
+
+**Next.** The `machine-reading` row stays ready: the typed planner's remaining
+plan kinds (factorise, substrate facts) are not yet said as GLM-BAT, the origin
+Leech shell stays carried, and the `llvq` citation waits; the stored step-count
+readings wait on the owner's release.
+
 ## No round in flight — the typed planner's ordering and extremum plans as GLM-BAT (18 December 2026, Phase 360)
 
 **The line.** After Phase 359, take the next named gap of `machine-reading`

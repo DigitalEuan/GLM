@@ -7,6 +7,10 @@ session's field answers through the batch machine (Phase 153).
 the October 2026 reorganisation; rebuilt from studies/CARRIED_READ_STUDY.md
 (§0, marks T1, T2, S1, S2) and MASTER_PLAN.md (Phase 153).*
 
+*Last altered 18 December 2026 (Phase 361: linear and Bezout certificate
+plans as chains -- the inputs read from the question and a certificate step
+whose offered witness the machine checks; studies/CARRIED_READ_STUDY.md §7.6).*
+
 *Last altered 18 December 2026 (Phase 360: ordering and extremum plans as
 chains -- register lookups and the exact comparative, and one lookup per row
 with the top fold; studies/FOLD_MACHINE_STUDY.md §7.7).*
@@ -20,8 +24,11 @@ with the top fold; studies/FOLD_MACHINE_STUDY.md §7.7).*
   is said too: the two register readings (with any declared scale
   conversion) and the exact ``comparative`` writing ``winner=<word>`` or
   ``equal``; or one register lookup per row in sorted order and the ``top``
-  fold of the column by counting.  A plan the machine disagrees with is to
-  be refused as ``MACHINE_DRIFT``.
+  fold of the column by counting.  An answered ``linear`` or ``bezout``
+  certificate plan is said too: its inputs are read from the question and
+  one ``certificate`` step offers the witness, which the machine checks
+  independently before it writes the answer text.  A plan the machine
+  disagrees with is to be refused as ``MACHINE_DRIFT``.
 * **A field answer as one read.**  A ``field`` answer whose value is a
   scalar of a register table is one register read (:func:`field_check`);
   the machine must find it in its own copy of the register.
@@ -40,8 +47,9 @@ from __future__ import annotations
 from fractions import Fraction
 from typing import Dict, List, Optional, Tuple
 
-__all__ = ["KINDS", "INTENTS", "REFUSAL", "ON", "plan_chain", "plan_check",
-           "field_chain", "field_check", "field_lie", "typed_lie"]
+__all__ = ["KINDS", "INTENTS", "REFUSAL", "ON", "plan_chain",
+           "plan_check", "field_chain", "field_check", "field_lie",
+           "typed_lie"]
 
 #: The switch of this round's two answering-path gates (the typed planner's
 #: and the field answers').  The gates read it; the frozen-path baseline is
@@ -50,7 +58,8 @@ __all__ = ["KINDS", "INTENTS", "REFUSAL", "ON", "plan_chain", "plan_check",
 ON: bool = True
 
 #: The plan kinds said as chains.
-KINDS: Tuple[str, ...] = ("arith", "convert", "gcd", "lcm", "prime")
+KINDS: Tuple[str, ...] = ("arith", "convert", "gcd", "lcm", "prime",
+                         "linear", "bezout")
 
 #: The query intents said as chains (Phase 360).
 INTENTS: Tuple[str, ...] = ("ordering", "extremum")
@@ -180,6 +189,62 @@ def _extremum_chain(planned, o, session, steps: List[object]):
     return Chain(planned.text, tuple(steps), "typed")
 
 
+def _certificate_chain(planned, o, args) -> Optional[object]:
+    """The inputs read from the question, then a certificate step whose
+    offered witness the machine checks and writes the answer text from."""
+    from . import certificates as cert
+    from .carried_read import question_numbers
+    from .stepwise_script import Chain, Step
+    vals = []
+    for v in args:
+        f = Fraction(v)
+        if f.denominator != 1:
+            return None
+        vals.append(f.numerator)
+    written = set(question_numbers(planned.text))
+    if any(Fraction(v) not in written for v in vals):
+        return None
+    steps: List[object] = []
+
+    def lit(v: int) -> int:
+        f = Fraction(v)
+        steps.append(Step(len(steps) + 1, "literal", (), f, _text(f), {},
+                          "asked"))
+        return len(steps)
+
+    if o.plan.compute == "bezout":
+        if len(vals) != 2:
+            return None
+        a, b = vals
+        got = cert.bezout(a, b)
+        claim = f"{got.g}={got.x},{got.y}"
+        if claim != str(o.value):
+            return None
+        i, j = lit(a), lit(b)
+        detail = {"kind": "bezout", "g": got.g, "x": got.x,
+                  "y": got.y}
+        inputs = (i, j)
+    else:
+        if len(vals) != 3:
+            return None
+        a, b, c = vals
+        sol = cert.solve_linear(a, b, c)
+        if sol.kind == "family":
+            claim = f"x={sol.x0}+{sol.sx}k,y={sol.y0}+{sol.sy}k"
+            detail = {"kind": "family", "x0": sol.x0, "y0": sol.y0,
+                      "sx": sol.sx, "sy": sol.sy}
+        else:
+            claim = sol.kind
+            detail = {"kind": sol.kind}
+        if claim != str(o.value):
+            return None
+        i, j, k = lit(a), lit(b), lit(c)
+        inputs = (i, j, k)
+    steps.append(Step(len(steps) + 1, "certificate", inputs, str(o.value),
+                      f"{o.plan.compute} certificate", detail, "asked"))
+    return Chain(planned.text, tuple(steps), "typed")
+
+
 def plan_chain(planned, session=None) -> Optional[object]:
     """The stepwise chain of an answered typed plan of :data:`KINDS` or of
     an answered query plan of :data:`INTENTS`, or ``None`` for any other
@@ -197,6 +262,8 @@ def plan_chain(planned, session=None) -> Optional[object]:
     kind = o.plan.compute
     if kind not in KINDS:
         return None
+    if kind in ("linear", "bezout"):
+        return _certificate_chain(planned, o, tuple(o.plan.args))
     args = tuple(o.plan.args)
     steps = []
 

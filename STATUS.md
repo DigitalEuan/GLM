@@ -11,6 +11,8 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
+*Last altered 18 December 2026 (Phase 361, `WORK.yaml` row `machine-reading`: the typed planner's linear and Bezout certificate plans are said as GLM-BAT chains in `CARRIED_READ_STUDY.md` §7.6 -- 5 linear questions and 4 Bezout identities admitted with no carried step, the inputs read from the question and one `certificate` step whose offered witness the machine checks (Euclid's loop for the linear step) and writes the answer text from, largest program 69 machine steps, a lie at the last step refused at its step, witness and input lies halted at exit 2, and the gate on and off leaves all nine answers unchanged; 10 focused tests pass after the review fixed the zero-coefficient direction branch and made a plan with an unwritten literal return no chain; factorise and substrate stay unsaid; no held check ran, no stored measurement was retaken and no Lean verification is claimed).*
+
 *Last altered 18 December 2026 (Phase 360 review, `WORK.yaml` row `machine-reading`: the Phase 360 commit is reviewed before its push; `plan_check` passes the passed session's seed files, the study ledger names ordering and extremum plans by intent, and the row-name check uses the carried read's own rule; the typed ladder's 7 tests pass and the live ledger reads 55 of 55 said, admitted and lies refused with no failures. No held check or Lean verification is claimed).*
 
 *Last altered 18 December 2026 (Phase 360, `WORK.yaml` row `machine-reading`: the typed planner's ordering and extremum plans are said as GLM-BAT chains in `FOLD_MACHINE_STUDY.md` §7.7 -- 12 ordering plans (two register lookups and the exact comparative writing `winner=<word>` or `equal`, with a mapping coordinate read as a dotted register line) and 2 extremum plans (118 lookups and the `top` fold) admitted with no carried step, 1,496 machine steps for each extremum, a lie at the last step refused at its step, a lookup lie halted at exit 2, and the gate on and off leaves all 225 questions of the six sets unchanged; 7 focused tests pass; the remaining plan kinds (linear, Bezout, factorise, substrate facts) stay unsaid; no held check ran, no stored measurement was retaken and no Lean verification is claimed).*
@@ -990,10 +992,17 @@ that need deeper investigation and fixing/testing.
    extremum plans (118 lookups and the `top` fold) are admitted with no
    carried step, a lie at the last step is refused at its step, and the gate
    on and off leaves all 225 questions of the six sets unchanged
-   (`FOLD_MACHINE_STUDY.md` §7.7). The typed planner's remaining plan kinds
-   (linear, Bezout, factorise, substrate facts) are not yet said as GLM-BAT.
+   (`FOLD_MACHINE_STUDY.md` §7.7). Since Phase 361 the typed planner's
+   linear and Bezout certificate plans are said as GLM-BAT too: 5 linear
+   questions (family, none, everything) and 4 Bezout identities are admitted
+   with no carried step, the inputs read from the question and one
+   `certificate` step whose offered witness the machine checks and writes
+   the answer text from (`CARRIED_READ_STUDY.md` §7.6). The typed planner's
+   remaining plan kinds (factorise, substrate facts) are not yet said as
+   GLM-BAT.
    [`TOOL_MACHINE_STUDY.md`](studies/TOOL_MACHINE_STUDY.md) §7.4,
    [`FOLD_MACHINE_STUDY.md`](studies/FOLD_MACHINE_STUDY.md) §7.4, §7.7,
+   [`CARRIED_READ_STUDY.md`](studies/CARRIED_READ_STUDY.md) §7.6,
    [`LEECH_SHELLS_STUDY.md`](studies/LEECH_SHELLS_STUDY.md) §7.3,
    [`LEECH_KISSING_STUDY.md`](studies/LEECH_KISSING_STUDY.md) §7.3,
    [`LEECH_SHELL_COUNT_STUDY.md`](studies/LEECH_SHELL_COUNT_STUDY.md) §7.3,

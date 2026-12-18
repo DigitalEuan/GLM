@@ -146,10 +146,8 @@ def test_a_lie_at_a_lookup_step_stops_the_run(checked):
 
 
 def test_the_plan_kinds_not_yet_said_return_no_chain(session):
-    # C2.
+    # C2: linear and Bezout are said by Phase 361; these two stay unsaid.
     for text, kind in (
-            ("solve 2x + 3y = 5 in integers", "linear"),
-            ("the bezout coefficients of 12 and 18", "bezout"),
             ("factorise 91", "factorise"),
             ("how many golay codewords are there", "substrate")):
         p = SP.plan_question(session, text)

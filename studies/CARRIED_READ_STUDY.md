@@ -12,6 +12,8 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 18 December 2026 (Phase 361: the typed planner's linear and Bezout certificate plans are said as GLM-BAT in §7.6; factorise and substrate facts remain unsaid).*
+
 *Last altered 18 December 2026 (Phase 360: the typed planner's ordering and extremum plans are now said as GLM-BAT in `FOLD_MACHINE_STUDY.md` §7.7; linear, Bezout, factorise and substrate facts remain unsaid).*
 
 *Last altered 31 October 2026 (repository check: re-measured; 11 of 12 measured marks by the reconstructed module, where the round recorded 12 of 12 and L1 — F1 not met, its baseline lost, §7.5; the round's record is kept as written.)*
@@ -235,9 +237,10 @@ questions they withhold nothing, because nothing disagrees.
 * The number-word junctions are a short declared list; a junction table
   shared by the planner and the machine (so a word the planner reads is
   always a word the machine reads) would close the gap by construction.
-* The plan search and the typed planner's other plan kinds (linear,
-  Bezout, factorise, substrate facts) are not yet said as GLM-BAT. Ordering
-  and extremum were taken by Phase 360 (`FOLD_MACHINE_STUDY.md` §7.7).
+* The plan search and the typed planner's other plan kinds (factorise,
+  substrate facts) are not yet said as GLM-BAT. Ordering and extremum were
+  taken by Phase 360 (`FOLD_MACHINE_STUDY.md` §7.7); linear and Bezout by
+  Phase 361 (§7.6).
 
 ### 7.5 Re-measured on 31 October 2026
 
@@ -269,3 +272,90 @@ round's record beside the re-measured figure for every mark.
 So **11 of 12 measured marks** (L1 by the build: `CarriedRead.lean`, 8 of 8
 theorems, no `sorry`). F1 cannot come back as recorded: a baseline taken now
 would compare the answering path with itself.
+
+### 7.6 The typed planner's linear and Bezout certificate plans, said as GLM-BAT (Phase 361)
+
+**What is said now.** An answered ``linear`` or ``bezout`` plan of the typed
+planner's ``certificate`` frame is read as a chain and run by the batch
+machine in its reading mode (``reasoning/typed_ladder.py``). This leaves
+``factorise`` (its answer text uses ``^``, which the machine's sayable text
+alphabet excludes) and ``substrate`` facts unsaid.
+
+**The chain shape, worked out from the definition.**
+
+* The inputs are ``literal`` steps read from the question: ``a``, ``b`` for
+  Bezout; ``a``, ``b``, ``c`` for the linear equation.
+* One final ``certificate`` step has the planner's answer text as its claim
+  and the witness in its detail. The machine does not search for a witness:
+  it checks the offered witness independently and writes the answer text
+  from the numbers it checked.
+  * **Bezout**: details ``g``, ``x``, ``y``. The machine checks
+    ``g >= 0``, ``a*x + b*y = g``, and either ``g = 0`` with ``a = b = 0`` or
+    ``g`` divides both ``a`` and ``b``. It writes ``g=x,y``.
+  * **Linear, family**: details ``x0``, ``y0``, ``sx``, ``sy``. The machine
+    checks ``a*x0 + b*y0 = c`` and ``a*sx + b*sy = 0``, computes
+    ``g = gcd(|a|, |b|)`` by Euclid's loop, requires ``g > 0``, checks that
+    ``g`` divides ``a`` and ``b``, and checks that ``(sx, sy)`` is
+    ``(b/g, -a/g)`` or its negative. It writes
+    ``x=x0+sx*k,y=y0+sy*k``.
+  * **Linear, none**: the machine computes ``g = gcd(|a|, |b|)`` by Euclid;
+    if ``g = 0`` it requires ``c != 0``, otherwise it requires that ``g``
+    does not divide ``c``. It writes ``none``.
+  * **Linear, everything**: the machine checks ``a = b = c = 0`` and writes
+    ``everything``.
+* ``typed_ladder.KINDS`` gains ``linear`` and ``bezout``; the ``certificate``
+  step is computed in ``reasoning/carried_read.py`` and checked by the gate
+  like any other computed text step.
+
+**The declared nine questions.** Five linear equations: ``solve 2x + 3y = 5
+in integers`` (family), ``solve 2x + 4y = 5 in integers`` (none), ``solve 0x +
+0y = 0 in integers`` (everything), ``solve 0x + 0y = 1 in integers`` (none),
+``solve -2x + 3y = 1 in integers`` (family with a negative coefficient).
+Four Bezout identities: ``the bezout coefficients of 12 and 18``, ``the
+bezout coefficients of 0 and 0``, ``the bezout coefficients of -12 and 18``,
+``the bezout identity of 7 and 0``.
+
+**The marks, declared before the run** (D13).
+
+| mark | what it asks | pass mark | read |
+|---|---|---|---|
+| **T1** | every one of the five linear questions is said and computed | 5 of 5 admitted, literals read, last step computed, no carried | **met**: 5 of 5 admitted, 3 literals read each, last step (4) computed, no carried |
+| **T2** | every one of the four Bezout questions is said and computed | 4 of 4 admitted, literals read, last step computed, no carried | **met**: 4 of 4 admitted, 2 literals read each, last step (3) computed, no carried |
+| **T3** | a lie at the last step of each said plan is refused at its step | 9 of 9 not admitted, first drift at the last step, nothing promoted | **met**: 9 of 9 not admitted, first drift at step 4 (linear) or 3 (Bezout), nothing promoted |
+| **T4** | no answer moves | the nine questions, asked with the gate on and off, have the same verdict, answer text and expected values | **met**: all 9 questions identical with the gate on and off (0 moved) |
+| **T5** | the machine's value is the plan's own answer value | 9 of 9 admitted and last step value equals the plan value | **met**: 9 of 9 admitted, last step value equals the plan value |
+| **C1** | a lie in the offered witness stops the run (control) | one linear witness and one Bezout witness altered: exit 2, not admitted | **met**: both controls halted at exit 2, not admitted |
+| **C2** | the plan kinds not yet said stay unsaid (control) | `factorise` and `substrate` questions return `None` from `plan_chain` and `plan_check` | **met**: both answered questions return `None` from both calls |
+| **P1** | every said program fits the stage budget | every program at most 200,000 machine steps | **met**: largest program 69 machine steps; all nine sum to 381 |
+
+*Last altered 18 December 2026 (Phase 361).*
+
+**What the run showed.** All nine declared questions are said and admitted
+with no carried step: the five linear answers (family, none, everything, none
+with zero coefficients, family with a negative coefficient) and the four
+Bezout identities, including ``g = 0`` and a negative input. The machine
+reads every input literal from the question, checks the offered witness
+itself (including Euclid's loop for the linear step) and writes the answer
+text from the checked numbers. Each linear program is 32 to 69 machine steps
+and each Bezout program is 29 to 31; the largest is 69 and the nine sum to
+381. A lie at the last step is refused at that step in all nine; a witness
+lie in one linear and one Bezout plan stops at exit 2; an input lie to
+another number of the same question passes the read and stops at the
+certificate check with exit 2. The gate on and off leaves all nine answers
+unchanged. ``factorise`` and ``substrate`` return no chain.
+``tests/test_typed_certificates.py`` holds 10 tests; all 10 pass.
+
+**Review (18 December 2026).** Fresh-eyes review found two gaps and fixed
+them before the push. First, the linear family direction check used two
+GOTO branches that both started from the same first value when ``b = 0`` and
+``a > 0``, so an honest plan such as ``solve 2x + 0y = 4 in integers`` was
+refused; the two vector checks are now two nested conditions on one flag,
+which accepts ``(b/g, -a/g)`` or its negative in every case. Second, a plan
+whose literal is not written in the question (``solve x + y = 5`` has an
+implicit coefficient 1; ``solve 0x - 3y = 6`` writes ``3``, not ``-3``)
+is no longer said: ``_certificate_chain`` returns ``None`` when an input
+literal is not among the question's numbers. The unused ``CERT_KINDS``
+tuple was removed (``linear`` and ``bezout`` are already in ``KINDS``).
+Added controls: zero-coefficient families, the unwritten-literal boundary
+and a scaled direction in the witness (refused at exit 2). The 10 tests
+pass; the nine declared questions and marks are unchanged.

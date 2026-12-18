@@ -292,7 +292,9 @@ files to the run, not the default session's. The study ledger `typed_part`
 names ordering and extremum plans by their intent (`compute or intent`): it
 counts 55 of 55 said, admitted and lies refused, with `by_kind` holding
 ordering 12 and extremum 2. The row-name check uses the carried read's own
-`_sayable` rule.
+`_sayable` rule. Phase 361 says linear and Bezout plans too
+(`CARRIED_READ_STUDY.md` §7.6); the C2 test now names the remaining unsaid
+kinds only: factorise and substrate.
 
 ## In one paragraph
 

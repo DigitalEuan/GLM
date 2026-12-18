@@ -20,8 +20,10 @@ Phase 151 carried every value that came from outside the machine.  Here:
   numbers (:func:`question_numbers`) -- **membership**, so a lie that is
   another number of the same question is not seen (``find_iff_mem``);
 * ``gcd``, ``lcm``, ``parity``, ``prime`` (up to :data:`PRIME_LIMIT`, by
-  trial division in a loop), ``larger``, ``comparative`` and the exact folds
-  ``even``, ``odd``, ``max``, ``min`` are computed (:func:`compute`).
+  trial division in a loop), ``larger``, ``comparative``, a ``certificate``
+  step (Phase 361: the offered linear or Bezout witness is checked and the
+  answer text written from the checked numbers) and the exact folds ``even``,
+  ``odd``, ``max``, ``min`` are computed (:func:`compute`).
 
 The found line goes to the output stream, which becomes the run's read log,
 never to a file: column 3's reader does not read a line with two
@@ -180,6 +182,84 @@ def _literal(x):
     return x
 
 
+def _certificate(b, s, steps, pairs: Mapping[int, str]) -> str:
+    """Lines checking a certificate witness and writing the answer text from
+    the checked numbers (Phase 361).  The machine does not search for the
+    witness; a wrong witness stops the run with exit 2."""
+    from .tool_machine import Unsaid
+    k = s.index
+    d = s.detail
+    kind = str(d.get("kind", ""))
+    ins = tuple(int(j) for j in s.inputs)
+
+    def pair(j: int) -> str:
+        if j not in pairs:
+            raise Unsaid("an input the machine does not hold as a number")
+        return pairs[j]
+
+    if kind == "bezout":
+        pa, pb = pair(ins[0]), pair(ins[1])
+        _int(b, pa)
+        _int(b, pb)
+        g, x, y = (int(str(d[key])) for key in ("g", "x", "y"))
+        b.lines += [f"SET /A XC={pa}N*({x})+{pb}N*({y})",
+                    f"SET /A XG={g}",
+                    "IF %XC% NEQ %XG% EXIT /B 2",
+                    "IF %XG% LSS 0 EXIT /B 2"]
+        gone = b.label("BEZG")
+        b.lines += [f"IF %XG% NEQ 0 GOTO {gone}",
+                    f"IF %{pa}N% NEQ 0 EXIT /B 2",
+                    f"IF %{pb}N% NEQ 0 EXIT /B 2",
+                    f"GOTO {gone}D", f":{gone}"]
+        for p in (pa, pb):
+            b.lines += [f"SET /A XC={p}N-({p}N/{g})*{g}",
+                        "IF %XC% NEQ 0 EXIT /B 2"]
+        b.lines += [f":{gone}D", f"SET S{k}={g}={x},{y}"]
+        return "verdict"
+
+    if kind in ("family", "none", "everything"):
+        pa, pb, pc = pair(ins[0]), pair(ins[1]), pair(ins[2])
+        _int(b, pa)
+        _int(b, pb)
+        _int(b, pc)
+        if kind == "everything":
+            b.lines += [f"IF %{pa}N% NEQ 0 EXIT /B 2",
+                        f"IF %{pb}N% NEQ 0 EXIT /B 2",
+                        f"IF %{pc}N% NEQ 0 EXIT /B 2",
+                        f"SET S{k}=everything"]
+            return "verdict"
+        _euclid(b, pa, pb, "EG")
+        if kind == "none":
+            l0, ld = b.label("LINZ"), b.label("LINND")
+            b.lines += [f"IF %EG% NEQ 0 GOTO {l0}",
+                        f"IF %{pc}N% EQU 0 EXIT /B 2",
+                        f"GOTO {ld}", f":{l0}",
+                        f"SET /A XC={pc}N-({pc}N/EG)*EG",
+                        "IF %XC% EQU 0 EXIT /B 2",
+                        f":{ld}", f"SET S{k}=none"]
+            return "verdict"
+        x0, y0, sx, sy = (int(str(d[key])) for key in
+                          ("x0", "y0", "sx", "sy"))
+        b.lines += [f"SET /A XC={pa}N*({x0})+{pb}N*({y0})",
+                    f"IF %XC% NEQ %{pc}N% EXIT /B 2",
+                    f"SET /A XC={pa}N*({sx})+{pb}N*({sy})",
+                    "IF %XC% NEQ 0 EXIT /B 2",
+                    "IF %EG% LSS 1 EXIT /B 2"]
+        for p in (pa, pb):
+            b.lines += [f"SET /A XC={p}N-({p}N/EG)*EG",
+                        "IF %XC% NEQ 0 EXIT /B 2"]
+        b.lines += [f"SET /A XB={pb}N/EG", f"SET /A XA={pa}N/EG",
+                    "SET /A XNB=0-XB", "SET /A XNA=0-XA",
+                    f"SET /A XF={sx}", f"SET /A XS={sy}",
+                    "SET /A XK=0",
+                    "IF %XF% EQU %XB% IF %XS% EQU %XNA% SET /A XK=1",
+                    "IF %XF% EQU %XNB% IF %XS% EQU %XA% SET /A XK=1",
+                    "IF %XK% NEQ 1 EXIT /B 2",
+                    f"SET S{k}=x={x0}+{sx}k,y={y0}+{sy}k"]
+        return "verdict"
+    raise Unsaid("a certificate the machine does not check")
+
+
 def compute(b, s, steps, pairs: Mapping[int, str],
             verdicts: Mapping[int, bool]) -> Optional[str]:
     """Lines computing a step of the reading mode; ``"number"`` (left in
@@ -217,6 +297,8 @@ def compute(b, s, steps, pairs: Mapping[int, str],
                     f"SET S{k}={'False' if odd else 'True'}",
                     f"IF %XP% NEQ 0 SET S{k}={'True' if odd else 'False'}"]
         return "verdict"
+    if op == "certificate":
+        return _certificate(b, s, steps, pairs)
     if op == "prime":
         n = steps[ins[0] - 1].value
         if not isinstance(n, Fraction) or n.denominator != 1 or \
