@@ -38,7 +38,6 @@ QUESTIONS = (
 )
 UNSAID = (
     "what is the covering radius of the golay code",
-    "how many codewords of weight 6 does the golay code have",
     "is the xor of two golay codewords a codeword",
     "what is the probability that the golay decoder is right at a "
     "bit-flip rate of 1/10",

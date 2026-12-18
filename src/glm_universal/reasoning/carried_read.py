@@ -25,7 +25,8 @@ Phase 151 carried every value that came from outside the machine.  Here:
   answer text written from the checked numbers; Phase 362: the offered
   factorisation is checked by trial division and product; Phase 364: a
   declared slice of the substrate facts is computed from the Golay census
-  and plain arithmetic) and the exact folds ``even``, ``odd``, ``max``,
+  and plain arithmetic; Phase 365: every codeword weight 0..24 is counted)
+  and the exact folds ``even``, ``odd``, ``max``,
   ``min`` are computed (:func:`compute`).
 
 The found line goes to the output stream, which becomes the run's read log,
@@ -337,21 +338,30 @@ def _certificate(b, s, steps, pairs: Mapping[int, str]) -> str:
                     "only one, and it is in the code",
                     f"SET S{k}=1"]
                 return "verdict"
-            if weight not in (8, 12, 16):
-                raise Unsaid("a substrate weight outside the declared slice")
-            twelve, sixteen = weight == 12, weight == 16
-            var = {8: "YN8", 12: "YN12", 16: "YN16"}[weight]
-            checks = ["IF %YNALL% NEQ 4096 EXIT /B 2",
-                      "IF %YN8% NEQ 759 EXIT /B 2"]
-            if weight == 12:
-                checks.append("IF %YN12% NEQ 2576 EXIT /B 2")
-            elif weight == 16:
-                checks.append("IF %YN16% NEQ 759 EXIT /B 2")
+            if weight < 0 or weight > 24:
+                raise Unsaid("a substrate weight outside 0..24")
+            known = {8: ("YN8", 759), 12: ("YN12", 2576),
+                     16: ("YN16", 759)}
+            if weight in known:
+                var, count = known[weight]
+                twelve, sixteen = weight == 12, weight == 16
+                checks = ["IF %YNALL% NEQ 4096 EXIT /B 2",
+                          "IF %YN8% NEQ 759 EXIT /B 2"]
+                if weight != 8:
+                    checks.append(f"IF %{var}% NEQ {count} EXIT /B 2")
+                b.lines += [
+                    "REM the Golay words of the declared weight, counted "
+                    "over the generator rows",
+                    tm.census_lines_for(b, twelve=twelve,
+                                        sixteen=sixteen)] + \
+                    checks + [f"SET S{k}=%{var}%"]
+                return "verdict"
             b.lines += [
-                "REM the Golay words of the declared weight, counted over "
-                "the generator rows",
-                tm.census_lines_for(b, twelve=twelve, sixteen=sixteen)] + \
-                checks + [f"SET S{k}=%{var}%"]
+                f"REM the Golay words of weight {weight}, counted over the "
+                "generator rows",
+                tm.census_lines_for(b, weight=weight),
+                "IF %YNALL% NEQ 4096 EXIT /B 2",
+                f"SET S{k}=%YNW{weight}%"]
             return "verdict"
         if fact == "min-distance":
             b.lines += [

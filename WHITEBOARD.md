@@ -1,6 +1,51 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — the rest of the Golay codeword weights as GLM-BAT (18 December 2026, Phase 365)
+
+**The line.** After reviewing and pushing Phase 364 (`9cd3e72f`), take the next
+named gap of `machine-reading` (`CARRIED_READ_STUDY.md` §7.4, `STATUS.md` §2.1
+item 2): the weight counts other than 0, 8, 12 and 16 were not said as GLM-BAT.
+
+**Declared before code.** `studies/CARRIED_READ_STUDY.md` §7.9 declares every
+weight 1-24, the six questions (weight 24 gives 1; weights 6, 1, 4, 17 and 23
+give 0), and the marks T1-T4, C1, C2 and P1. Weight 0 stays the all-zero word.
+
+**What was built.** `reasoning/tool_machine.py` adds an optional
+`GOLAYW<weight>` counter for any requested weight other than 8, 12 and 16, so
+one census walk can answer more than one weight. `reasoning/carried_read.py`
+accepts every weight 0..24 and writes the answer from the computed counter.
+`reasoning/typed_ladder.py` says every weight 0..24. `tests/test_typed_weights.py`
+adds 5 tests; `test_typed_substrate.py` moves its outside control to covering
+radius, closure xor and probability; `CARRIED_READ_STUDY.md` §7.4 and §7.9,
+`STATUS.md`, `WORK.yaml` and the tests README are updated.
+
+**Seen.** Marks T1-T4, C1, C2 and P1 met. All 6 declared questions admitted
+with computed `[1]`, no carried step, the last step value equals the plan
+value; each program 131,009 machine steps, largest 131,009 and all six sum to
+786,054. Every last-step lie refused at step 1; gate on and off identical
+for all 6. The three outside-slice questions return no chain; two new weights
+in one program use one `CALL :GOLAY`. `test_typed_weights.py` 5 passed in
+126.07 s; `test_typed_substrate.py` 5 passed in 175.68 s; the focused
+regression files pass 44 tests with 1 skipped in 194.31 s.
+
+**Review of Phase 365.** Fresh-eyes review found no functional gap in the
+six questions or the seven marks. It simplified the branch for weights 8, 12
+and 16 to one table of counter and count, and recorded the two C2 values 0
+and 1. The 5 tests pass; the six declared questions and marks are unchanged.
+The commit is amended and pushed.
+
+**Not run.** No held check ran; no stored measurement was written or retaken;
+no Lean file was written and no Lean verification is claimed; the other
+substrate facts, factorise above 10^8 and the plan search stay unsaid; the
+stored step-count readings wait on the owner's release.
+
+**Next.** The `machine-reading` row stays ready: the remaining substrate facts
+(covering radius, corrects, outcome, probability, always-right, confidence,
+unique-fraction, closure, descent), factorise above 10^8 and the plan search
+stay unsaid; the `llvq` citation and stored step-count readings wait on the
+owner's release.
+
 ## No round in flight — a declared slice of substrate facts as GLM-BAT (18 December 2026, Phase 364)
 
 **The line.** After reviewing and pushing Phase 363 (`c537afed`), take the next

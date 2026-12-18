@@ -12,6 +12,10 @@
 
 *Tier 0 is a coarse read of what follows, never a claim of its own: the verdict and the figure above are grounded in the body below, and `glm_universal.corpus.checks.tier_report` fails if they stop being.*
 
+*Last altered 18 December 2026 (Phase 365 review: no functional gap; the branch for weights 8, 12 and 16 is simplified to one table and the C2 read names the values 0 and 1; no answer or mark changes).*
+
+*Last altered 18 December 2026 (Phase 365: the rest of the weight counts, weights 1-24 other than 8, 12 and 16, are said as GLM-BAT in §7.9 -- 6 questions admitted with no carried step, largest program 131,009 steps and all six sum to 786,054, a last-step lie refused at step 1, no answer moving with the gate on and off; the other substrate facts remain unsaid; no stored reading retaken).*
+
 *Last altered 18 December 2026 (Phase 364 review: §7.8's review fixes one stale sentence in the census docstring, adds the least-weight check to the list, and simplifies the test fixture; no answer or mark changes).*
 
 *Last altered 18 December 2026 (Phase 364: a declared slice of the typed planner's substrate facts is said as GLM-BAT in §7.8; the other substrate facts remain unsaid).*
@@ -247,7 +251,8 @@ questions they withhold nothing, because nothing disagrees.
   GLM-BAT. Ordering and extremum were taken by Phase 360
   (`FOLD_MACHINE_STUDY.md` §7.7); linear and Bezout by Phase 361 (§7.6);
   factorise by Phase 362 (§7.7); a declared slice of the substrate facts by
-  Phase 364 (§7.8); the other substrate facts stay unsaid.
+  Phase 364 (§7.8); the remaining weight counts by Phase 365 (§7.9); the
+  other substrate facts stay unsaid.
 
 ### 7.5 Re-measured on 31 October 2026
 
@@ -526,3 +531,74 @@ recorded the review. The 5 tests pass; the ten declared questions and marks
 are unchanged.
 
 *Last altered 18 December 2026 (Phase 364).*
+
+### 7.9 The rest of the codeword weights, said as GLM-BAT (Phase 365)
+
+**What is said now.** The ``weight-count`` substrate fact for every weight
+from 1 to 24 is read as a chain and run by the batch machine in its reading
+mode (``reasoning/typed_ladder.py``). Phase 364 said the counts at 0, 8, 12
+and 16 and left the others unsaid; this round closes that gap. Weight 0 stays
+the all-zero word (one codeword, no census). Weights 1 to 24 are counted over
+the Golay census; weights 8, 12 and 16 keep their existing counters and
+checks, and every other weight gets its own counter, written only when the
+program asks for it. The other substrate facts, factorise above 10^8 and the
+plan search stay unsaid.
+
+**The chain shape.**
+
+* One ``certificate`` step with the planner's answer text as its claim and
+  ``kind = substrate``, ``fact = weight-count``, ``args = (weight,)``. There
+  is no input literal: the weight is the plan's declaration.
+* The machine checks the question's weight is in 0..24 (otherwise it raises
+  ``Unsaid``; the planner does not say it), walks the census once, checks
+  ``YNALL = 4096`` and writes the answer from the computed counter. Weights
+  8, 12 and 16 also check their declared counts (759, 2,576 and 759); the
+  other weights write the counter the census produced, including 0.
+* A wrong claim gives a drift at that step; the gate refuses it.
+
+**The declared six questions.** Weights 24 (one), 6, 1, 4, 17 and 23 (each
+zero): ``how many codewords of weight 24 does the golay code have``, ``how
+many codewords of weight 6 does the golay code have``, ``how many codewords
+of weight 1 does the golay code have``, ``how many codewords of weight 4 does
+the golay code have``, ``how many codewords of weight 17 does the golay code
+have`` and ``how many codewords of weight 23 does the golay code have``.
+
+**The marks, declared before the run** (D13).
+
+| mark | what it asks | pass mark | read |
+|---|---|---|---|
+| **T1** | every one of the six new weight questions is said and computed | 6 of 6 admitted, last step computed, no carried | **met**: 6 of 6 admitted, last step (1) computed, no carried |
+| **T2** | the machine's value is the plan's own answer value | 6 of 6 admitted and last step value equals the plan value: 1 at weight 24 and 0 at weights 6, 1, 4, 17 and 23 | **met**: 6 of 6 last step value equals the plan value |
+| **T3** | a lie at the last step of each said plan is refused at its step | 6 of 6 not admitted, first drift at the last step, nothing promoted | **met**: 6 of 6 not admitted, first drift at step 1, nothing promoted |
+| **T4** | no answer moves | the six questions, asked with the gate on and off, have the same verdict, answer text and expected values | **met**: all 6 identical with the gate on and off (0 moved) |
+| **C1** | the substrate facts outside the slice stay unsaid (control) | covering radius, closure xor and probability questions return ``None`` from ``plan_chain`` and ``plan_check`` | **met**: all 3 answered questions return ``None`` from both calls |
+| **C2** | two new weight facts in one program walk the census once (control) | one ``CALL :GOLAY``, both steps computed and admitted, the values 0 (weight 4) and 1 (weight 24) | **met**: one ``CALL :GOLAY``, both steps computed and admitted (values 0 and 1) |
+| **P1** | every said program fits the stage budget | every program at most 200,000 machine steps | **met**: largest program 131,009 machine steps; all six sum to 786,054 |
+
+**What the run showed.** All six declared weight questions are said and
+admitted with no carried step and the last (only) step computed. The values
+are 1 at weight 24 and 0 at weights 6, 1, 4, 17 and 23. Each program costs
+131,009 machine steps; the largest is 131,009 and all six sum to 786,054.
+Every last-step lie is refused at step 1; no answer moves with the gate on
+and off; the three outside-slice questions return no chain; two new weight
+facts in one program use one ``CALL :GOLAY``. The old weight-6 control of
+§7.8 is now a said fact with computed value 0. ``tests/test_typed_weights.py``
+holds 5 tests; all 5 pass in 126.07 s. ``tests/test_typed_substrate.py``
+(after moving its outside control to the three facts above) holds 5 tests;
+all 5 pass in 175.68 s. The focused regression files
+(``test_typed_certificates.py``, ``test_typed_machine.py`` and
+``test_tool_machine.py``) pass 44 tests with 1 skipped in 194.31 s.
+
+**Review (18 December 2026).** Fresh-eyes review found no functional gap in
+the six questions or the seven marks. It simplified the branch for weights
+8, 12 and 16 to one table of counter and count, and recorded the two C2
+values 0 and 1. The six questions and marks are unchanged; the 5 tests pass.
+
+**Not claimed.** The other substrate facts (covering radius, corrects, outcome,
+probability, always-right, confidence, unique-fraction, closure, descent) stay
+unsaid; so do factorise above 10^8 and the plan search. The rules are worked
+out here, not proved in Lean, and no Lean file is written for them. The stored
+readings that record a step count are not re-taken: the owner holds the
+re-takes.
+
+*Last altered 18 December 2026 (Phase 365).*

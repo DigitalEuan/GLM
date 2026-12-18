@@ -3,6 +3,10 @@ out (Phase 163).
 
 *Created 19 October 2026.* Last altered 19 October 2026 (Phase 166: ``pi`` summed by the machine; the kissing number's REM line cites ``GLM.LeechKissing``).
 
+*Last altered 18 December 2026 (Phase 365: the Golay census can count any
+one extra codeword weight (``GOLAYW<weight>``) when a substrate weight fact
+reads it; no existing program changes).*
+
 *Last altered 18 December 2026 (Phase 364: the Golay census can write the
 least nonzero codeword weight (``GOLAYMIN``) when a substrate fact reads it,
 and the census is asked through one helper; no existing program changes).*
@@ -342,16 +346,19 @@ def _census_line(b) -> str:
 
 
 def census_lines_for(b, *, twelve: bool = False, sixteen: bool = False,
-                     minimum: bool = False) -> str:
+                     minimum: bool = False, weight=None) -> str:
     """The census line, with the counters this step asks for marked; the
     census is emitted once at the end with every marked counter (Phase 364:
-    the one place the census flags are set)."""
+    the one place the census flags are set; Phase 365: ``weight`` asks for
+    one codeword-weight counter)."""
     if twelve:
         _used(b).add("GOLAY12")
     if sixteen:
         _used(b).add("GOLAY16")
     if minimum:
         _used(b).add("GOLAYMIN")
+    if weight is not None:
+        _used(b).add(f"GOLAYW{weight}")
     return _census_line(b)
 
 
@@ -642,9 +649,12 @@ def subroutines(b) -> List[str]:
     if "GATES" in used:
         out.extend(_GATES)
     if "GOLAY" in used:
+        weights = tuple(sorted(int(tag[6:]) for tag in used
+                               if tag.startswith("GOLAYW")))
         out.extend(golay_census_lines(twelve="GOLAY12" in used,
                                       sixteen="GOLAY16" in used,
-                                      minimum="GOLAYMIN" in used))
+                                      minimum="GOLAYMIN" in used,
+                                      weights=weights))
     return out
 
 
@@ -655,7 +665,8 @@ _PARITY_SUM: str = "SET /A YWP=" + "+".join(f"YP{j}" for j in range(12))
 
 def golay_census_lines(twelve: bool = False,
                        sixteen: bool = False,
-                       minimum: bool = False) -> Tuple[str, ...]:
+                       minimum: bool = False,
+                       weights: Tuple[int, ...] = ()) -> Tuple[str, ...]:
     """The Golay census: the machine walks the 4,096 messages in Gray-code
     order, so each codeword is the last one with one generator row added
     (``GLM.LeechMachine.gray_step``), keeps the codeword's weight as it
@@ -675,7 +686,9 @@ def golay_census_lines(twelve: bool = False,
     (Phase 230);
     ``sixteen`` adds the weight-16 counter (YN16), which the fourth shell's
     rule reads (Phase 358); ``minimum`` tracks the least nonzero weight
-    (YNMIN), which the substrate min-distance fact reads (Phase 364).  The
+    (YNMIN), which the substrate min-distance fact reads (Phase 364);
+    ``weights`` adds one counter (``YNW<weight>``) for each requested weight
+    other than 8, 12 and 16, which have their own counters (Phase 365).  The
     two lines of each counter are written only into a program that reads the
     count, so the census the kissing number pays for is the one Phase 229
     measured."""
@@ -689,6 +702,8 @@ def golay_census_lines(twelve: bool = False,
         lines.append("SET /A YN16=0")
     if minimum:
         lines.append("SET /A YNMIN=24")
+    for w in weights:
+        lines.append(f"SET /A YNW{w}=0")
     lines += [f"SET /A YM{r}=0" for r in range(12)]
     lines += [f"SET /A YP{j}=0" for j in range(12)]
     lines += ["SET /A YI=1", ":GOLAYLOOP",
@@ -716,6 +731,8 @@ def golay_census_lines(twelve: bool = False,
         lines.append("IF %YW% EQU 16 SET /A YN16=YN16+1")
     if minimum:
         lines.append("IF %YW% GTR 0 IF %YW% LSS %YNMIN% SET /A YNMIN=YW")
+    for w in weights:
+        lines.append(f"IF %YW% EQU {w} SET /A YNW{w}=YNW{w}+1")
     lines += ["SET /A YNALL=YNALL+1", "SET /A YI=YI+1", "GOTO GOLAYLOOP"]
     return tuple(lines)
 

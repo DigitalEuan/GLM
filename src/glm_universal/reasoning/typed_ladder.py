@@ -7,6 +7,11 @@ session's field answers through the batch machine (Phase 153).
 the October 2026 reorganisation; rebuilt from studies/CARRIED_READ_STUDY.md
 (§0, marks T1, T2, S1, S2) and MASTER_PLAN.md (Phase 153).*
 
+*Last altered 18 December 2026 (Phase 365: every substrate weight count
+0..24 as a certificate chain -- weights 8, 12 and 16 keep their counters
+and the rest are counted by the census;
+studies/CARRIED_READ_STUDY.md §7.9).*
+
 *Last altered 18 December 2026 (Phase 364: a declared slice of the
 substrate facts as certificate chains -- codewords, rate, weight counts at
 0, 8, 12 and 16, min-distance, perfect at 23 and 24, and kissing;
@@ -41,9 +46,9 @@ with the top fold; studies/FOLD_MACHINE_STUDY.md §7.7).*
   the machine checks the offered prime factors by trial division and product.
   A declared slice of the ``substrate`` facts is said as one ``certificate``
   step whose machine rule computes the value from the Golay census or plain
-  arithmetic: ``codewords``, ``rate``, ``weight-count`` at 0, 8, 12 and 16,
-  ``min-distance``, ``perfect`` at 23 and 24, and ``kissing``.  The other
-  substrate facts stay unsaid.  A plan the machine disagrees with is to be
+  arithmetic: ``codewords``, ``rate``, ``weight-count`` at any weight
+  0..24, ``min-distance``, ``perfect`` at 23 and 24, and ``kissing``.  The
+  other substrate facts stay unsaid.  A plan the machine disagrees with is to be
   refused as ``MACHINE_DRIFT``.
 * **A field answer as one read.**  A ``field`` answer whose value is a
   scalar of a register table is one register read (:func:`field_check`);
@@ -275,9 +280,9 @@ def _certificate_chain(planned, o, args) -> Optional[object]:
 
 
 def _substrate_chain(planned, o) -> Optional[object]:
-    """One certificate step for a declared substrate fact the machine can
-    compute from the Golay census or plain arithmetic; ``None`` for a fact
-    outside the slice (Phase 364)."""
+    """One certificate step for a substrate fact the machine can compute
+    from the Golay census or plain arithmetic; ``None`` for a fact outside
+    the said slice (Phases 364 and 365)."""
     from .carried_read import _sayable
     from .stepwise_script import Chain, Step
     args = tuple(o.plan.args)
@@ -295,7 +300,7 @@ def _substrate_chain(planned, o) -> Optional[object]:
             weight = int(str(rest[0]))
         except ValueError:
             return None
-        if weight not in (0, 8, 12, 16):
+        if not 0 <= weight <= 24:
             return None
         detail = {"kind": "substrate", "fact": key, "args": (weight,)}
     elif key == "perfect":
