@@ -1,6 +1,18 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — Phase 345 naive control reviewed and pushed (18 December 2026, Phase 346)
+
+**The line.** Review the local Phase 345 commit with fresh eyes: check the wheel-pair naive control and its N1-N5 marks, fix gaps, simplify, run focused checks and push it.
+
+**What was fixed.** Every naive cross-wheel derivation and its licensed outcome is now recorded in `control_report()["control"]["derivations"]` (90 unique records, with pair, target, inputs, naive formula and wheels, and licensed outcome); the three-example fields are removed. N1 checks all 105 unordered pairs and every row's question count; N2 checks the recorded derivations and their outcome counts; N5 checks the old report's five domain wheel ids W11-W15 and ten junctions.
+
+**Seen.** Focused pytest passes 26/26; `control_report()` reports N1-N5 met with no float site; `study_manifest --check`, `brief --check`, `tools dates` and `git diff --check` pass.
+
+**Not run.** No held check ran and no Lean verification is claimed.
+
+**Next.** Take the next ready development row; the union census code and retake stay locked.
+
 ## No round in flight — naive control wheel pair by wheel pair (18 December 2026, Phase 345)
 
 **The line.** Take the next `domain-wheels` item: the naive control wheel pair by wheel pair, as Phase 66's was, not over all fifteen wheels at once.

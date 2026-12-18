@@ -23,6 +23,19 @@ def test_pair_control_is_wheel_pair_by_wheel_pair():
             c["licensed_cross"], c["licensed_one_wheel"],
             c["same_formula"], c["different_formula"]) == (90, 72, 12, 6, 18, 0)
     assert (c["with_junction"], c["without_junction"]) == (12, 0)
+    der = con["derivations"]
+    assert len(der) == 90
+    assert len({(d["pair"], d["target"], tuple(d["inputs"])) for d in der}) == 90
+    assert all(len(d["naive_wheels"]) == 2 for d in der)
+    assert sum(d["outcome"] == "refused" for d in der) == 72
+    assert sum(d["outcome"] == "cross_wheel" for d in der) == 12
+    assert sum(d["outcome"] == "one_wheel" for d in der) == 6
+    assert all(d["licensed"] is None for d in der if d["outcome"] == "refused")
+    assert all(d["licensed"]["formula"] == d["naive_formula"]
+               for d in der if d["licensed"] is not None)
+    for d in der:
+        if d["outcome"] == "cross_wheel":
+            assert d["licensed"]["junctions"], d
     assert con["ten_wheel"]["pairs"] == 4
     assert con["ten_wheel"]["counts"]["naive_cross"] == 43
     assert con["ten_wheel"]["counts"]["licensed_refused"] == 34
@@ -41,9 +54,11 @@ def test_pair_control_is_wheel_pair_by_wheel_pair():
 
 def test_pair_control_examples_split_naive_from_licensed():
     w1, w2 = wheel_by_id("W1"), wheel_by_id("W2")
-    one = dc.pair_control(pairs=[(w1, w2)])["counts"]
+    one_all = dc.pair_control(pairs=[(w1, w2)])
+    one = one_all["counts"]
     assert (one["naive_cross"], one["licensed_refused"],
             one["licensed_one_wheel"], one["different_formula"]) == (12, 6, 6, 0)
+    assert len(one_all["derivations"]) == 12
     w5, w10 = wheel_by_id("W5"), wheel_by_id("W10")
     two = dc.pair_control(pairs=[(w5, w10)])["counts"]
     assert (two["naive_cross"], two["licensed_refused"]) == (25, 25)

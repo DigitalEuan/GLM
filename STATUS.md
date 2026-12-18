@@ -11,6 +11,8 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
+*Last altered 18 December 2026 (Phase 346 review, `WORK.yaml` row `domain-wheels`: the Phase 345 naive-control commit is reviewed and pushed. Every naive cross-wheel derivation and its licensed outcome is now recorded in `control_report()` (90 records, up from three examples per pair), the N1 coverage and N5 old-report checks are tightened, and the three-example fields are removed; 5 of 5 marks N1-N5 hold and 26 focused tests pass; no held check or Lean verification is claimed).*
+
 *Last altered 18 December 2026 (Phase 345, `WORK.yaml` row `domain-wheels`: the naive control is taken wheel pair by wheel pair in `DOMAIN_CONTROL_STUDY.md`: 105 pairs, 42,594 two-input questions, 90 naive cross-wheel derivations, 72 refused by the licensed pair union (80%), 18 same formula (12 across a declared junction, 6 one-wheel), 0 different; 5 of 5 marks N1-N5 met with 2 focused tests; no held check or Lean verification is claimed).*
 
 *Last altered 18 December 2026 (Phase 344 review, `WORK.yaml` row `domain-wheels`: the Phase 343 context-offer commit is reviewed and pushed. Each offered context choice is now a full across-domains follow-up question checked to answer to the formula it names, join contexts are offered when they resolve a tie, and `CONTEXT_OFFER_STUDY.md` records that the offer is at the domains derivation tie while the runtime `nearest` tie remains carrier-only. 5 of 5 marks O1-O5 still hold with 4 focused tests; no held check or Lean verification is claimed).*
