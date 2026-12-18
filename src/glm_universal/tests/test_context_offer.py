@@ -1,6 +1,9 @@
 """Tests for offering the declared contexts at a derivation tie.
 
 *Created 18 December 2026 (Phase 343).*
+
+*Last altered 18 December 2026 (Phase 344 review: each offered choice is a
+full across-domains follow-up question that answers to its formula).*
 """
 from __future__ import annotations
 
@@ -22,17 +25,22 @@ def test_tie_offer_asks_which_energy_is_meant():
     assert tuple(offer["options"]) == (
         {"context": "energy-delivered",
          "phrase": "the energy is delivered over a time",
-         "formula": "power * time"},
+         "formula": "power * time",
+         "question": "derive energy from power and time across domains "
+                     "where the energy is delivered over a time"},
         {"context": "energy-stored-capacitor",
          "phrase": "the energy is stored in a capacitor",
-         "formula": "1/2 * power * time"},
+         "formula": "1/2 * power * time",
+         "question": "derive energy from power and time across domains "
+                     "where the energy is stored in a capacitor"},
     )
     assert offer["text"] == (
         "ambiguous: the licensed union gives energy = power * time (W15); "
         "energy = 1/2 * power * time (W1+W3+W15); which energy is meant? "
-        "say 'where the energy is delivered over a time' for "
-        "energy = power * time; say 'where the energy is stored in a "
-        "capacitor' for energy = 1/2 * power * time")
+        "ask 'derive energy from power and time across domains where the "
+        "energy is delivered over a time' for energy = power * time; "
+        "ask 'derive energy from power and time across domains where the "
+        "energy is stored in a capacitor' for energy = 1/2 * power * time")
 
 
 def test_each_tie_offer_resolves_to_its_formula():
@@ -58,6 +66,9 @@ def test_each_tie_offer_resolves_to_its_formula():
                                             option["phrase"])
             assert answered.answered, key
             assert answered.formula == option["formula"], key
+            verdict, got, _reason = sp.answer(option["question"])
+            assert verdict == "answered" and got is not None, key
+            assert got.values.get("formula") == option["formula"], key
 
 
 def test_no_offer_outside_a_tie_and_old_boundaries_hold():

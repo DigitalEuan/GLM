@@ -1,6 +1,18 @@
 # Whiteboard — the round in progress
 
 
+## No round in flight — Phase 343 context offer reviewed (18 December 2026, Phase 344)
+
+**The line.** Review the local Phase 343 context-offer commit: confirm it addresses the `nearest` tie item (`which energy is meant?`), fix any gap, simplify and push it.
+
+**What was fixed.** Each offered context choice is now a full across-domains follow-up question (`ask 'derive energy from power and time across domains where …' for energy = power * time`) instead of a bare `where …` hint that no surface reads; `offer_report` and the tests check every follow-up answers to the formula it names. `tie_offer` also considers declared join contexts when they resolve a tie. The study records the scope: the offer is at the domains derivation tie, while a runtime `nearest` tie ranks address-table carriers and asks carrier attributes, not domain contexts.
+
+**Seen.** Focused pytest passes 51/51; `offer_report()` reports O1-O5 met with no float site; `study_manifest --check`, `brief --check`, `tools dates` and `git diff --check` pass.
+
+**Not run.** No held check ran and no Lean verification is claimed.
+
+**Next.** On `domain-wheels`: take the naive control wheel pair by wheel pair; the union census's code still reads its declaration more narrowly than its words.
+
 ## No round in flight — declared contexts offered at a derivation tie (18 December 2026, Phase 343)
 
 **The line.** Take the next `domain-wheels` item: offer the declared contexts at a derivation tie (`which energy is meant?`), keeping old answers and the core refusal unchanged.

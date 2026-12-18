@@ -44,6 +44,10 @@ the October 2026 reorganisation; rebuilt from studies/CONTEXT_FRAMES_STUDY.md
 engineering/domains.py (``derive_domains``'s ``pins`` and ``junctions``
 parameters), which it reads and does not modify.*
 
+*Last altered 18 December 2026 (Phase 344 review: :func:`tie_offer` offers
+all declared pin and join contexts, and each choice is a full across-domains
+follow-up question that answers to its formula).*
+
 *Last altered 18 December 2026 (Phase 343: :func:`tie_offer` offers the declared
 context phrases that resolve an ambiguous derivation tie).*
 
@@ -229,37 +233,46 @@ def tie_offer(target: str, inputs: Sequence[str],
               ) -> Optional[Dict[str, object]]:
     """The declared context choices that resolve an ambiguous derivation.
 
-    ``None`` when the answer is not an ambiguity tie (or no declared pin
+    ``None`` when the answer is not an ambiguity tie (or no declared context
     resolves it to one of its formulas).  Otherwise the question to ask --
-    ``which <quantity> is meant?`` when one pinned quantity is shared -- and
-    the phrase and formula of each offered context."""
+    ``which <quantity> is meant?`` when every choice pins one shared quantity
+    -- and each choice's phrase, formula and full across-domains question."""
     ans = dmn.derive_domains(target, inputs) if answer is None else answer
     if ans.answered or len(ans.found) < 2:
         return None
     asked = {ans.target, *ans.inputs}
     wheels = {wheel for _, used in ans.found for wheel in used}
     formulas = {formula for formula, _ in ans.found}
-    options: List[Tuple[str, str, str]] = []
+    target_words = ans.target.replace('_', ' ')
+    input_words = " and ".join(name.replace('_', ' ') for name in ans.inputs)
+    options: List[Tuple[str, str, str, str]] = []
     for context in CONTEXTS.values():
-        if context.pin is None:
+        if context.pin is not None:
+            quantity, wheel = context.pin
+            if quantity not in asked or wheel not in wheels:
+                continue
+        elif context.join is None:
             continue
-        quantity, wheel = context.pin
-        if quantity not in asked or wheel not in wheels:
-            continue
-        got = derive_in_context(ans.target, ans.inputs, context.phrases[0])
+        phrase = context.phrases[0]
+        got = derive_in_context(ans.target, ans.inputs, phrase)
         if got.answered and got.formula in formulas:
-            options.append((context.key, context.phrases[0], got.formula))
+            follow_up = (f"derive {target_words} from {input_words} "
+                         f"across domains where {phrase}")
+            options.append((context.key, phrase, got.formula, follow_up))
     if not options:
         return None
-    quantities = sorted({CONTEXTS[key].pin[0] for key, _, _ in options})
-    quantity_name = quantities[0] if len(quantities) == 1 else None
+    pinned = {CONTEXTS[key].pin[0] for key, _, _, _ in options
+              if CONTEXTS[key].pin is not None}
+    all_pinned = all(CONTEXTS[key].pin is not None
+                     for key, _, _, _ in options)
+    quantity_name = next(iter(pinned)) if len(pinned) == 1 and all_pinned else None
     question = (f"which {quantity_name.replace('_', ' ')} is meant?"
                 if quantity_name is not None else "which context is meant?")
     text = (f"{ans.reason}; {question} "
-            + "; ".join(f"say 'where {phrase}' for {ans.target} = {formula}"
-                        for _, phrase, formula in options))
+            + "; ".join(f"ask '{follow_up}' for {ans.target} = {formula}"
+                        for _, _, formula, follow_up in options))
     return {"question": question, "quantity": quantity_name,
             "options": tuple({"context": key, "phrase": phrase,
-                              "formula": formula}
-                             for key, phrase, formula in options),
+                              "formula": formula, "question": follow_up}
+                             for key, phrase, formula, follow_up in options),
             "text": text}

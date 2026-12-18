@@ -11,6 +11,8 @@
 
 **Recomputed by.** `glm_universal.signoff.ledger.suite_totals`
 
+*Last altered 18 December 2026 (Phase 344 review, `WORK.yaml` row `domain-wheels`: the Phase 343 context-offer commit is reviewed and pushed. Each offered context choice is now a full across-domains follow-up question checked to answer to the formula it names, join contexts are offered when they resolve a tie, and `CONTEXT_OFFER_STUDY.md` records that the offer is at the domains derivation tie while the runtime `nearest` tie remains carrier-only. 5 of 5 marks O1-O5 still hold with 4 focused tests; no held check or Lean verification is claimed).*
+
 *Last altered 18 December 2026 (Phase 343, `WORK.yaml` row `domain-wheels`: the domains surface now offers the declared contexts at an ambiguity tie, asks `which energy is meant?`, and names the phrases and formulas that resolve it; the core refusal and old answers stay unchanged, `CONTEXT_OFFER_STUDY.md` holds 5 of 5 marks O1-O5 with 4 tests, and no held check or Lean verification is claimed).*
 
 *Last altered 18 December 2026 (Phase 342 review: the Phase 341 commit is reviewed and pushed: the target slot keeps its articles so `read_question` strips exactly one leading article as the old parser did, the report field `platform` becomes `slots` and every declared phrase is checked, the exact-path sources include `context_frames.py`, the language imports move to module level, the generic optional-tail and list checks are tightened, and 5 of 5 marks L1-L5 still hold; no held check or Lean verification is claimed).*
@@ -1000,8 +1002,9 @@ that need deeper investigation and fixing/testing.
    surface only; Phase 341 reads the domains shape and the declared context
    slot through the language descriptions, Phase 342 reviews it, Phase 343
    offers the declared contexts at a derivation tie (*which energy is meant?*),
-   and Phase 340 says the stored energy's reading in words. The planner and
-   conversation still do not offer the contexts. The union census's code still
+   Phase 344 reviews it and records that a runtime `nearest` tie remains
+   carrier-only, and Phase 340 says the stored energy's reading in words. The
+   planner and conversation still do not offer the contexts. The union census's code still
    reads its declaration more narrowly than its words, and the naive control
    should be taken wheel pair by wheel pair.
    [`CONTEXT_FRAMES_STUDY.md`](studies/CONTEXT_FRAMES_STUDY.md) §7.5,

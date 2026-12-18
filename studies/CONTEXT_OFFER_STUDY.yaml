@@ -8,7 +8,8 @@
 
 controls: []
 deciding_figure: '5 of 5 marks O1-O5 met: 5 declared ties, 2 context choices each, 5 ties asking `which
-  energy is meant?`, 0 non-resolving offers, 0 moved old reasons, 0 float sites; 4 tests pass in `test_context_offer.py`.'
+  energy is meant?`, each choice a validated follow-up question with its formula, 0 non-resolving offers,
+  0 moved old reasons, 0 float sites; 4 tests pass in `test_context_offer.py`.'
 directives: []
 evidence: []
 faculty: unknown
@@ -80,9 +81,9 @@ successors: []
 superseded_by: ''
 supersedes: []
 title: Context offer — which energy is meant at a derivation tie
-verdict: Yes. `engineering.context_frames.tie_offer` finds the declared contexts whose pins answer the
-  tie with one of its formulas, asks `which energy is meant?`, and names each context phrase with the
-  formula it gives. `engineering.domains.frame_domains` appends that offer to its refusal. The core `derive_domains`
-  refusal text stays unchanged, no non-resolving context is offered, and the old answers, probes, coupling
-  marks and reading marks hold.
+verdict: Yes. `engineering.context_frames.tie_offer` finds the declared contexts whose pins or joins answer
+  the tie with one of its formulas, asks `which energy is meant?`, and gives each context phrase with
+  the formula it answers and a full across-domains follow-up question. `engineering.domains.frame_domains`
+  appends that offer to its refusal. The core `derive_domains` refusal text stays unchanged, no non-resolving
+  context is offered, and the old answers, probes, coupling marks and reading marks hold.
 wobble_deps: []

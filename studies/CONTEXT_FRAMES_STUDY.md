@@ -16,6 +16,8 @@
 
 *Created 20 October 2026 (pre-registered 20 October 2026: §§0–6 were committed before the measurement of §7 was taken; measured 20 October 2026).*
 
+*Last altered 18 December 2026 (Phase 344 review: the offer at a domains ambiguity tie uses full follow-up questions, and the runtime `nearest` tie remains carrier-only; `CONTEXT_OFFER_STUDY.md` records the scope).*
+
 *Last altered 18 December 2026 (Phase 343: an ambiguity tie now offers the declared contexts that resolve it and asks which energy is meant, in `CONTEXT_OFFER_STUDY.md`).*
 
 *Last altered 18 December 2026 (Phase 341: the domains question shape and its declared context slot are read through the language descriptions in `CONTEXT_LANGUAGE_STUDY.md`).*
@@ -226,9 +228,10 @@ generator-driven LC circuit in `CONTEXT_COUPLINGS_STUDY.md`.
   words, and the naive control is still taken over all fifteen wheels at once
   (To-Do item 5's last line, untouched here).
 * The contexts reach the engineering surface only. Phase 343 offers the
-  declared contexts at an ambiguity tie and asks which energy is meant
-  (`CONTEXT_OFFER_STUDY.md`); the planner and the conversation still do not
-  offer them.
+  declared contexts at a domains ambiguity tie and asks which energy is meant,
+  with a full follow-up question for each choice (`CONTEXT_OFFER_STUDY.md`).
+  A runtime `nearest` tie still asks carrier attributes, not these contexts;
+  the planner and the conversation still do not offer them.
 
 ## In one paragraph
 

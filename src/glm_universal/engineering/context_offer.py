@@ -7,6 +7,10 @@ an ambiguity tie: ``engineering.context_frames.tie_offer`` names the question
 module reads the marks O1-O5.
 
 *Created 18 December 2026 (Phase 343).*
+
+*Last altered 18 December 2026 (Phase 344 review: every choice is a full
+across-domains follow-up question, checked to answer to the formula it
+names; join contexts are offered when they resolve a tie).*
 """
 from __future__ import annotations
 
@@ -41,11 +45,12 @@ TIES: Tuple[Tuple[str, str, str, str], ...] = (
 
 #: Declared marks O1-O5.
 MARKS: Tuple[Tuple[str, str], ...] = (
-    ("O1", "an ambiguous derivation tie asks which quantity is meant and names "
-           "the declared context phrases that resolve it, keeping the old "
-           "reason as a prefix"),
-    ("O2", "each offered context phrase resolves the tie to the formula it "
-           "names, and no non-resolving context is offered"),
+    ("O1", "an ambiguous derivation tie asks which quantity is meant and offers "
+           "full across-domains follow-up questions for the declared contexts "
+           "that resolve it, keeping the old reason as a prefix"),
+    ("O2", "each offered context phrase and its follow-up question resolve the "
+           "tie to the formula it names, and no non-resolving context is "
+           "offered"),
     ("O3", "the old answers, probes and coupling and reading marks still hold"),
     ("O4", "no offer appears for an answered question, a no-found refusal or "
            "a question already carrying a context; the core refusal is "
@@ -95,7 +100,13 @@ def offer_report() -> Dict[str, Any]:
         options_ok = tuple(
             (o["context"], o["phrase"], o["formula"]) for o in options
         ) == wanted
-        resolves = options_ok and all(
+        questions_ok = options_ok and all(
+            (lambda got: got[0] == "answered" and got[1] is not None
+             and got[1].values.get("formula") == o["formula"])(
+                sp.answer(o.get("question", "")))
+            for o in options
+        )
+        resolves = questions_ok and all(
             (lambda ans: ans.answered and ans.formula == o["formula"])(
                 cf.derive_in_context(target, inputs, o["phrase"]))
             for o in options
@@ -104,11 +115,11 @@ def offer_report() -> Dict[str, Any]:
             "question": question, "read": True, "asked": asked,
             "question_text": offer["question"] if offer is not None else "",
             "reason": reason, "options_ok": options_ok,
-            "resolves": resolves,
+            "questions_ok": questions_ok, "resolves": resolves,
         }
     o1 = all(row.get("asked") for row in rows.values())
-    o2 = all(row.get("options_ok") and row.get("resolves")
-             for row in rows.values())
+    o2 = all(row.get("options_ok") and row.get("questions_ok")
+             and row.get("resolves") for row in rows.values())
 
     amended = {p["key"]: p["grade"] for p in cfs.probes(True)}
     written = {p["key"]: p["grade"] for p in cfs.probes(False)}
